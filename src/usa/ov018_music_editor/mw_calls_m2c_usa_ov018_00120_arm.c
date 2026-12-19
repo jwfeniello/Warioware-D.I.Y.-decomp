@@ -3,7 +3,7 @@
 #define OpenScriptTextWindow ov018_021ebde8_usa_m2c
 #define ResetTrackPan ov018_021ebd6c_usa_m2c
 #define InitScriptSubobject32BC ov018_021ec014_usa_m2c
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define CopyTilemapCells target_02008f1c
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
@@ -17,7 +17,7 @@ typedef int s32;
  CopyTilemapCells();
  JumpObjectMotionToEnd();
  SetControlVisibility();
- SndPlayerSetTrackPan();
+ NNS_SndPlayerSetTrackPan();
 extern s32 gBgLayers;
 extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 
@@ -38,15 +38,15 @@ void OpenScriptTextWindow(NoteEditor *editor) {
     SetControlVisibility(&editor->widgets44D4[3]);
 }
 
-/* Calls SndPlayerSetTrackPan on the sound handle of `track` for all
+/* Calls NNS_SndPlayerSetTrackPan on the sound handle of `track` for all
  * sequence tracks (mask 0xFFFF). Both branches give the same address; the
  * retail code has the rhythm track as a separate case. */
 void ResetTrackPan(NoteEditor *editor, s32 track) {
     if (track != MUSIC_RHYTHM_TRACK) {
-        SndPlayerSetTrackPan(&editor->trackSounds[track], 0xFFFF);
+        NNS_SndPlayerSetTrackPan(&editor->trackSounds[track], 0xFFFF);
         return;
     }
-    SndPlayerSetTrackPan(&editor->trackSounds[MUSIC_RHYTHM_TRACK], 0xFFFF);
+    NNS_SndPlayerSetTrackPan(&editor->trackSounds[MUSIC_RHYTHM_TRACK], 0xFFFF);
 }
 
 /* Seeks the animation of widgets314C[1] to its end. */

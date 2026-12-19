@@ -1,76 +1,70 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DWCi_ChangeScene target_0222de28
-#define DWCi_SetParam_ target_0222de38
+#define sceneoptmovconfirm1_endScene2 ov030_02230a24_usa_context
+#define sceneoptmovfailure_endScene2 ov030_02230f84_usa_context
+#define DWCi_EFFlCheck target_022429bc
 #define DWCi_GXlInvisible target_02243524
-#define DWCi_FNTlDeleteBgLcd target_0224312c
+#define DWCi_SetParam_ target_0222de38
+#define DWCi_ChangeScene target_0222de28
+#define gDwcUtilMoveConfirmed target_02255718
 #define DWCi_BTNlIsEnd target_022297dc
+#define DWCi_FNTlDeleteBgLcd target_0224312c
+#define DWCi_COMMENTlDelete target_02229dc8
 #define DWCi_SceneOptMenu target_0222f9c4
+#define gDwcUtilMoveFailurePage target_02255720
+#define DWCi_SceneOptMovConfirm target_02230564
+#define DWCi_SceneOptMovWait target_02231424
 /* NAMES END */
+#include "wwdiy/dwc_util.h"
 
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* ---- "It will be erased on this system. Proceed?" (sceneoptmovconfirm1.c) ---- */
 
- target_02229dc8();
- DWCi_ChangeScene();
- DWCi_SetParam_();
- DWCi_FNTlDeleteBgLcd();
- DWCi_GXlInvisible();
-extern s32 DWCi_BTNlIsEnd();
-extern s32 DWCi_SceneOptMenu();
-extern s32 target_02230564();
-extern s32 target_02231424();
-extern s32 target_022429bc();
-extern u8 target_02255718;
-extern u8 target_02255720;
-
-void ov030_02230f84_usa_context(void) {
-    if (target_022429bc(1) != 0) {
+/* Once it is faded out, goes on, or back to the options menu. */
+void sceneoptmovconfirm1_endScene2(void) {
+    if (DWCi_EFFlCheck(DWC_UTIL_MAIN)) {
         return;
     }
-    if (target_022429bc(0) != 0) {
+    if ((gDwcUtilMoveConfirmed == 0) && DWCi_EFFlCheck(DWC_UTIL_SUB)) {
         return;
     }
-    if (DWCi_BTNlIsEnd() == 0) {
+    if (!DWCi_BTNlIsEnd()) {
         return;
     }
-    DWCi_FNTlDeleteBgLcd(0);
-    if (M2C_FIELD(&target_02255720, u8 *, 1) == 0) {
-        target_02229dc8();
-        DWCi_GXlInvisible(1, 1);
+    DWCi_FNTlDeleteBgLcd(DWC_UTIL_MAIN);
+    if (gDwcUtilMoveConfirmed == 0) {
+        DWCi_COMMENTlDelete();
+        DWCi_GXlInvisible(DWC_UTIL_SUB, DWC_UTIL_BG0);
     }
-    DWCi_GXlInvisible(0, 0x15);
-    if (M2C_FIELD(&target_02255720, u8 *, 1) == 0) {
+    DWCi_GXlInvisible(DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS);
+    if (gDwcUtilMoveConfirmed == 0) {
         DWCi_SetParam_(0, 1);
-        DWCi_ChangeScene((s32 *) DWCi_SceneOptMenu);
+        DWCi_ChangeScene(DWCi_SceneOptMenu);
         return;
     }
     DWCi_SetParam_(0, 1);
-    DWCi_ChangeScene((s32 *) target_02231424);
+    DWCi_ChangeScene(DWCi_SceneOptMovConfirm);
 }
 
-void ov030_02230a24_usa_context(void) {
-    if (target_022429bc(0) != 0) {
+/* ---- The transfer failed: again? (sceneoptmovfailure.c) ---- */
+
+/* Once it is faded out, tries again, or goes back to the options menu. */
+void sceneoptmovfailure_endScene2(void) {
+    if (DWCi_EFFlCheck(DWC_UTIL_SUB) || DWCi_EFFlCheck(DWC_UTIL_MAIN)) {
         return;
     }
-    if ((target_02255718 == 0) && (target_022429bc(1) != 0)) {
+    if (!DWCi_BTNlIsEnd()) {
         return;
     }
-    if (DWCi_BTNlIsEnd() == 0) {
-        return;
+    DWCi_FNTlDeleteBgLcd(DWC_UTIL_MAIN);
+    if (gDwcUtilMoveFailurePage.retry == 0) {
+        DWCi_COMMENTlDelete();
+        DWCi_GXlInvisible(DWC_UTIL_SUB, DWC_UTIL_BG0);
     }
-    DWCi_FNTlDeleteBgLcd(0);
-    if (target_02255718 == 0) {
-        target_02229dc8();
-        DWCi_GXlInvisible(1, 1);
-    }
-    DWCi_GXlInvisible(0, 0x15);
-    if (target_02255718 == 0) {
+    DWCi_GXlInvisible(DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS);
+    if (gDwcUtilMoveFailurePage.retry == 0) {
         DWCi_SetParam_(0, 1);
-        DWCi_ChangeScene((s32 *) DWCi_SceneOptMenu);
+        DWCi_ChangeScene(DWCi_SceneOptMenu);
         return;
     }
     DWCi_SetParam_(0, 1);
-    DWCi_ChangeScene((s32 *) target_02230564);
+    DWCi_ChangeScene(DWCi_SceneOptMovWait);
 }
-

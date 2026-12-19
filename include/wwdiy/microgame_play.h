@@ -473,7 +473,7 @@ enum PlayLabelIndex {
 };
 #define PLAY_LABELS 12
 
-/* Sizes, for DestroyArray. */
+/* Sizes, for __cxa_vec_cleanup. */
 #define PLAY_WIDGET_SIZE 0x170
 #define PLAY_BUTTON_SIZE 0x174
 #define PLAY_LIST_SIZE 0xD8

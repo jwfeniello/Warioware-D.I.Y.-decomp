@@ -1,22 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SearchChannelAsync ov030_0220e770_usa_ghidra
+#define gWcmChannelOptions target_0224bc40
 #define WCM_SearchAsync target_02084f54
 /* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-typedef unsigned char u8;
-
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-extern u8 target_0224bc40[];
+extern u32 gWcmChannelOptions[];
 extern void WCM_SearchAsync();
 
-void ov030_0220e770_usa_ghidra(undefined *arg0,int arg1,int arg2,int arg3)
-
+/* Starts a scan of one channel (0-12). */
+void SearchChannelAsync(const u8 *bssid,const u8 *ssid,int channel,int options)
 {
-  if (0xc < arg2) {
-    arg2 = 0xc;
+  if (0xc < channel) {
+    channel = 0xc;
   }
-  WCM_SearchAsync((int)arg0,arg1,arg3 | *(uint *)(&(*(u8 *)target_0224bc40) + arg2 * 4));
+  WCM_SearchAsync(bssid,ssid,options | gWcmChannelOptions[channel]);
   return;
 }
-

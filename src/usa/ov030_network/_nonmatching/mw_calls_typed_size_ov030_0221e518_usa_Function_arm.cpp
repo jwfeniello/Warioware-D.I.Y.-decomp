@@ -1,126 +1,131 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_CheckResvCommand ov030_0221e518_usa_Function
+#define DWCi_GetMatchCnt target_02221b20
 #define gpIsBuddy target_0205dd50
 #define DWCi_GetFriendListIndex target_02219704
+#define gMatchState target_02252a1c
 #define DWCi_GetAIDFromProfileID target_022209f4
 #define DWCi_IsFriendByIdxList target_02220984
 #define qr2_send_statechanged target_02071188
 #define DWCi_CancelReservation target_0221eff0
 #define DWCi_HandleMatchCommandError target_0221ea68
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-#define I32(p, o) (*(int *)((u8 *)(p) + (o)))
-#define U16(p, o) (*(u16 *)((u8 *)(p) + (o)))
+#include "wwdiy/dwc_core.h"
 
 extern "C" {
 int DWCi_GetAIDFromProfileID(int, int);
-u8 *target_02221b20(void);
-int gpIsBuddy(int, int);
+MatchControl *DWCi_GetMatchCnt(void);
+int gpIsBuddy(void **, int);
 int DWCi_GetFriendListIndex(int);
 int DWCi_IsFriendByIdxList(int);
-void qr2_send_statechanged(int);
+void qr2_send_statechanged(void *);
 void DWCi_CancelReservation(int);
 int DWCi_HandleMatchCommandError(void);
-extern u8 target_02252a1c[];
+extern MatchState gMatchState;
 }
 
-extern "C" int DWCi_CheckResvCommand(int id, int a, int b, int mode, int force) {
-    if (DWCi_GetAIDFromProfileID(id, 0) != 0xff)
+/* A field of GameSpy's qr2 object: whether the server asks this DS's keys. */
+#define QR2_FIELD_B4(qr2) (*(int *)((u8 *)(qr2) + 0xb4))
+
+/* Decides on somebody's wish to connect (ip and port are his): MATCH_COMMAND_
+ * RESV_OK, RESV_DENY, RESV_WAIT (not ready yet) or SC_CONN_BLOCK; 0xFF to
+ * ignore it. When two DSes ask each other, the one with the lower profile id
+ * gives way; force and priorProfileId overrule that. */
+extern "C" int DWCi_CheckResvCommand(int profileId, int ip, int port, int matchType, int force) {
+    if (DWCi_GetAIDFromProfileID(profileId, 0) != 0xff)
         return 0xff;
     int result;
-    u8 *g;
-    u8 *h;
-    switch (target_02221b20()[0x15]) {
-    case 1:
-        if (gpIsBuddy(*(int *)target_02221b20(), id) == 0 || DWCi_GetFriendListIndex(id) == -1) {
+    MatchControl *match;
+    MatchControl *match2;
+    switch (DWCi_GetMatchCnt()->matchType) {
+    case MATCH_TYPE_FRIEND:
+        if (gpIsBuddy(DWCi_GetMatchCnt()->gpConnection, profileId) == 0 || DWCi_GetFriendListIndex(profileId) == -1) {
             result = 0xff;
             break;
         }
-        if (DWCi_IsFriendByIdxList(id) == 0) {
-            result = 3;
+        if (DWCi_IsFriendByIdxList(profileId) == 0) {
+            result = MATCH_COMMAND_RESV_DENY;
             break;
         }
         // fall through
-    case 0: {
-        if (mode == target_02221b20()[0x15] && target_02221b20()[0x1a9] == 0) {
-            g = target_02221b20();
-            h = target_02221b20();
-            if (g[0x14] != h[0x16]) {
-                if (target_02221b20()[0x17] == 0)
+    case MATCH_TYPE_ANYBODY: {
+        if (matchType == DWCi_GetMatchCnt()->matchType && DWCi_GetMatchCnt()->cancelState == 0) {
+            match = DWCi_GetMatchCnt();
+            match2 = DWCi_GetMatchCnt();
+            if (match->natNegFinishCount != match2->wantedCount) {
+                if (DWCi_GetMatchCnt()->isReserved == 0)
                     goto proceed;
-                g = target_02221b20();
-                h = target_02221b20();
-                if (I32(g, 0x20) != I32(h, 0x200))
+                match = DWCi_GetMatchCnt();
+                match2 = DWCi_GetMatchCnt();
+                if (match->reservedProfileId != match2->profileId)
                     goto proceed;
             }
         }
-        result = 3;
-        if (target_02221b20()[0x15] == 0 &&
-            I32(I32(target_02221b20(), 0x10), 0xb4) == 0 &&
-            target_02221b20()[0x17] != 0) {
-            g = target_02221b20();
-            h = target_02221b20();
-            if (I32(g, 0x20) == I32(h, 0x200))
-                qr2_send_statechanged(I32(target_02221b20(), 0x10));
+        result = MATCH_COMMAND_RESV_DENY;
+        if (DWCi_GetMatchCnt()->matchType == MATCH_TYPE_ANYBODY &&
+            QR2_FIELD_B4(DWCi_GetMatchCnt()->qr2) == 0 &&
+            DWCi_GetMatchCnt()->isReserved != 0) {
+            match = DWCi_GetMatchCnt();
+            match2 = DWCi_GetMatchCnt();
+            if (match->reservedProfileId == match2->profileId)
+                qr2_send_statechanged(DWCi_GetMatchCnt()->qr2);
         }
         break;
     proceed:
-        if ((I32(target_02221b20(), 0x1a0) != 3 && I32(target_02221b20(), 0x1a0) != 4) ||
-            (I32(target_02221b20(), 0x1c) == 0 && U16(target_02221b20(), 0x1a) == 0) ||
-            (a == 0 && b == 0)) {
-            result = 4;
+        if ((DWCi_GetMatchCnt()->state != MATCH_STATE_CL_SEARCH_HOST && DWCi_GetMatchCnt()->state != MATCH_STATE_CL_WAIT_RESV) ||
+            (DWCi_GetMatchCnt()->publicIp == 0 && DWCi_GetMatchCnt()->publicPort == 0) ||
+            (ip == 0 && port == 0)) {
+            result = MATCH_COMMAND_RESV_WAIT;
             break;
         }
-        if (I32(target_02221b20(), 0x204) == 0) {
-            result = 2;
+        if (DWCi_GetMatchCnt()->requestProfileId == 0) {
+            result = MATCH_COMMAND_RESV_OK;
             break;
         }
-        if (id == I32(target_02221b20(), 0x204)) {
+        if (profileId == DWCi_GetMatchCnt()->requestProfileId) {
             if (force != 0 ||
-                (I32(target_02221b20(), 0x200) < id && id != I32(target_02221b20(), 0x208)))
-                result = 2;
+                (DWCi_GetMatchCnt()->profileId < profileId && profileId != DWCi_GetMatchCnt()->priorProfileId))
+                result = MATCH_COMMAND_RESV_OK;
             else
                 result = 0xff;
             break;
         }
         if (force == 0 &&
-            (I32(target_02221b20(), 0x200) >= id || I32(target_02221b20(), 0x208) != 0)) {
-            result = 3;
+            (DWCi_GetMatchCnt()->profileId >= profileId || DWCi_GetMatchCnt()->priorProfileId != 0)) {
+            result = MATCH_COMMAND_RESV_DENY;
             break;
         }
-        DWCi_CancelReservation(I32(target_02221b20(), 0x204));
+        DWCi_CancelReservation(DWCi_GetMatchCnt()->requestProfileId);
         if (DWCi_HandleMatchCommandError() != 0)
             return 0xff;
-        result = 2;
+        result = MATCH_COMMAND_RESV_OK;
         break;
     }
-    case 2:
-        if (gpIsBuddy(*(int *)target_02221b20(), id) == 0 || DWCi_GetFriendListIndex(id) == -1) {
+    case MATCH_TYPE_SC_SERVER:
+        if (gpIsBuddy(DWCi_GetMatchCnt()->gpConnection, profileId) == 0 || DWCi_GetFriendListIndex(profileId) == -1) {
             result = 0xff;
             break;
         }
-        if (mode != 3) {
-            result = 3;
+        if (matchType != MATCH_TYPE_SC_CLIENT) {
+            result = MATCH_COMMAND_RESV_DENY;
             break;
         }
-        g = target_02221b20();
-        h = target_02221b20();
-        if (g[0x14] == h[0x16]) {
-            result = 3;
+        match = DWCi_GetMatchCnt();
+        match2 = DWCi_GetMatchCnt();
+        if (match->natNegFinishCount == match2->wantedCount) {
+            result = MATCH_COMMAND_RESV_DENY;
             break;
         }
-        if (target_02252a1c[0x1c] == 1 && target_02252a1c[0x1d] == 1) {
-            result = 0x13;
+        if (gMatchState.scConnectBlock == 1 && gMatchState.scConnectBlocked == 1) {
+            result = MATCH_COMMAND_SC_CONN_BLOCK;
             break;
         }
-        if (I32(target_02221b20(), 0x1a0) == 10 &&
-            (I32(target_02221b20(), 0x1c) != 0 || U16(target_02221b20(), 0x1a) != 0) &&
-            (a != 0 || b != 0))
-            result = 2;
+        if (DWCi_GetMatchCnt()->state == MATCH_STATE_SV_WAITING &&
+            (DWCi_GetMatchCnt()->publicIp != 0 || DWCi_GetMatchCnt()->publicPort != 0) &&
+            (ip != 0 || port != 0))
+            result = MATCH_COMMAND_RESV_OK;
         else
-            result = 4;
+            result = MATCH_COMMAND_RESV_WAIT;
         break;
     }
     return result;

@@ -1,18 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleUnexpected main_020b5ad8_usa_HandleUnexpected
+#define EnterUnexpectedHandler main_020b5ad8_usa_HandleUnexpected
 #define ExecuteUnwindActions target_020b4fa4
 #define RestoreExceptionContextAndJump target_020b67b8
-#define GetExceptionActionType target_020b4c00
-#define NextAction target_020b4c1c
 /* NAMES END */
-typedef unsigned char u8;struct Frame {void *object,*type,*cleanup,*p12,*p16,*spec;};
- struct State {void *type,*object,*cleanup;Frame *latest;void *p16,*p20;u8 *base;int registers[21];};
- struct Info {u8 *start,*record,*action;void *p12,*p16,*p20;};struct Iter {Info info;State state;};
- struct Spec {unsigned count;int jump,offset;};
- extern "C" int GetExceptionActionType(Iter*),NextAction(Iter*);extern "C" void ExecuteUnwindActions(State*,Info*,u8*),RestoreExceptionContextAndJump(State*,Info*,u8*);
-extern "C" void HandleUnexpected(State *state,Info *info,Spec *spec,u8 *action){
- u8 *saved=action;ExecuteUnwindActions(state,info,saved);
- Frame *f=(Frame *)(state->base+spec->offset);
- f->object=state->object;f->type=state->type;f->cleanup=state->cleanup;f->spec=saved;
- RestoreExceptionContextAndJump(state,info,info->start+spec->jump);
+#include "wwdiy/nitro_libs.h"
+
+/* A function's throw() list. */
+struct Specification {
+    unsigned count;                /* 0x00 */
+    int handler;                   /* 0x04 offset in the function: the call of __unexpected */
+    int catchInfo;                 /* 0x08 offset in the frame */
+};
+
+extern "C" {
+void ExecuteUnwindActions(ThrowState *state, UnwindInfo *info, u8 *stop);
+void RestoreExceptionContextAndJump(ThrowState *state, UnwindInfo *info, u8 *address);
+}
+
+/* An exception broke a throw() list: leaves the functions below and goes on in
+ * the one with the list, where the compiler put a call of __unexpected. */
+extern "C" void EnterUnexpectedHandler(ThrowState *state, UnwindInfo *info, Specification *specification,
+                                       u8 *action) {
+    u8 *stop = action;
+    ExecuteUnwindActions(state, info, stop);
+    CatchInfo *caught = (CatchInfo *)(state->frame + specification->catchInfo);
+    caught->object = state->object;
+    caught->type = state->type;
+    caught->destructor = state->destructor;
+    caught->specification = stop;
+    RestoreExceptionContextAndJump(state, info, info->function + specification->handler);
 }

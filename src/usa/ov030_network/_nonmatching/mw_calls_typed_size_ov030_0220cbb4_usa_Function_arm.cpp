@@ -1,32 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CheckDuplicate ov030_0220cbb4_usa_Function
 #define strncmp target_020ab684
+#define gAcBlocks target_02252720
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/dwc_core.h"
 
 extern "C" {
 s32 strncmp(void *, void *, u32);
-extern u8 target_02252720[];
+extern AcBlocks gAcBlocks;
 }
 
-extern "C" s32 ov030_0220cbb4_usa_Function(void)
+/* 2 if another access point with one of the DS's settings has the name of
+ * the one connected to, else 1. */
+extern "C" s32 CheckDuplicate(void)
 {
-    u8 *p = *(u8 **)(target_02252720 + 0x10);
-    u8 me = p[0xd13];
-    u8 *base = p + 0x474;
-    u8 n;
+    AcSearchWork *search = gAcBlocks.search;
+    u8 connected = search->candidateNo;
+    u8 *firstBssid = search->beacons[0].bssid;
+    u8 count;
     u8 i;
-    if (p[0xd0d] >= 6)
+
+    if (search->connectType >= AC_TARGET_NWCUSBAP)
         return 1;
-    n = p[0xd12];
-    for (i = 0; i < n; i++) {
-        if (i == me)
+    count = search->candidateCount;
+    for (i = 0; i < count; i++) {
+        if (i == connected)
             continue;
-        if (p[0x445 + i * 4] >= 6)
+        if (search->candidates[i].type >= AC_TARGET_NWCUSBAP)
             continue;
-        if (strncmp(base + me * 0xc0, base + i * 0xc0, *(u16 *)(p + i * 0xc0 + 0x47a)) == 0)
+        if (strncmp(firstBssid + connected * 0xc0, firstBssid + i * 0xc0, search->beacons[i].ssidLength) == 0)
             return 2;
     }
     return 1;

@@ -1,30 +1,22 @@
+/* tr1::detail::shared_ptr_deleter_common: how often something is shared. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseRefAndDestroy main_020b1f78_usa_cppvirtual
-#define ReleaseRefCounted target_020b1fa8
+#define ReleaseSharedUse main_020b1f78_usa_cppvirtual
+#define ReleaseSharedWeak target_020b1fa8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-
-struct DispatchSlot3 {
-    virtual void method_0();
-    virtual void method_1();
-    virtual void method_2();
-    virtual int method_3(...);
+struct SharedCount {
+    virtual void destruct();       /* slot 0 */
+    virtual void destroy();        /* slot 1: destruct and free */
+    virtual void *getDeleter(const void *type);
+    virtual void dispose();        /* slot 3: frees what is shared */
+    int uses;                      /* 0x04 */
+    int weakUses;                  /* 0x08 */
 };
-extern "C" s32 ReleaseRefCounted(...);
+extern "C" void ReleaseSharedWeak(SharedCount *count);
 
-extern "C" int ReleaseRefAndDestroy(int arg0)
-
-{
-  int iVar1;
-  
-  iVar1 = *(int *)(arg0 + 4) + -1;
-  *(int *)(arg0 + 4) = iVar1;
-  if (iVar1 == 0) {
-    ((DispatchSlot3 *)(arg0))->method_3();
-    iVar1 = ReleaseRefCounted(arg0);
-    return iVar1;
-  }
-  return arg0;
+/* One user less; the last one frees what is shared. */
+extern "C" void ReleaseSharedUse(SharedCount *count) {
+    if (--count->uses == 0) {
+        count->dispose();
+        ReleaseSharedWeak(count);
+    }
 }
-

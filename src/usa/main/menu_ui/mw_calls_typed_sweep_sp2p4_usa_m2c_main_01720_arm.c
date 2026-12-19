@@ -5,7 +5,7 @@
 #define DeleteKeyboard main_0203ab78_usa_m2c_sweep_sp2p4_byte
 #define gSaveManager target_021a2d24
 #define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define gSaveManagerHigh target_021cad24
 #define WriteCreationToPairSlot target_0202c52c
 #define WriteCreationToSmallSlot target_0202c6c4
@@ -54,7 +54,7 @@ void WriteCreationToJobSlot();
 void FinishSavingWindow();
 void ReleaseKeyboardSprites();
 void SetUpTutorialBalloon();
-void DestroyArray();
+void __cxa_vec_cleanup();
 extern int gKeyboardVtable;        /* CKeyboard's vtable */
 extern int gBackupDevice;
 extern SaveManager gSaveManager;
@@ -300,13 +300,13 @@ Keyboard *DestructKeyboard(Keyboard *keyboard) {
     DestructSprite(&keyboard->randomButton);
     DestructSprite(&keyboard->cancelButton);
     DestructSprite(&keyboard->okButton);
-    DestroyArray(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), DestructSprite);
     DestructSprite(&keyboard->backspaceButton);
-    DestroyArray(keyboard->sprites68A0, 10, sizeof(MenuSprite), DestructSprite);
-    DestroyArray(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), DestructSprite);
-    DestroyArray(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(keyboard->sprites68A0, 10, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), DestructSprite);
     DestructSoundPlayer(keyboard->sound);
-    DestroyArray(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructImageBuffer(&keyboard->keyFacePressed);
     DestructImageBuffer(&keyboard->keyFace);
     DestructDisplayContainerBase(keyboard);
@@ -323,13 +323,13 @@ Keyboard *DeleteKeyboard(Keyboard *keyboard) {
     DestructSprite(&keyboard->randomButton);
     DestructSprite(&keyboard->cancelButton);
     DestructSprite(&keyboard->okButton);
-    DestroyArray(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), DestructSprite);
     DestructSprite(&keyboard->backspaceButton);
-    DestroyArray(keyboard->sprites68A0, 10, sizeof(MenuSprite), DestructSprite);
-    DestroyArray(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), DestructSprite);
-    DestroyArray(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(keyboard->sprites68A0, 10, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), DestructSprite);
     DestructSoundPlayer(keyboard->sound);
-    DestroyArray(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructImageBuffer(&keyboard->keyFacePressed);
     DestructImageBuffer(&keyboard->keyFace);
     DestructDisplayContainerBase(keyboard);

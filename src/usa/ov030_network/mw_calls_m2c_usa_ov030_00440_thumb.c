@@ -2,32 +2,38 @@
 #define aoss_aoss_set_error ov030_022239e8_usa_m2c
 #define aoss_aoss_release ov030_02223964_usa_m2c
 #define aoss_aoss_get_error ov030_022239f4_usa_m2c
+#define gAossState target_022531a8
+#define AOSS_FREE target_02222e35
 /* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+typedef struct AossState {     /* statics of aoss */
+    u32 unused_00;
+    void *packet;              /* 0x04 */
+    u32 unused_08;
+    void *work;                /* 0x0C */
+    s32 error;                 /* 0x10 */
+} AossState;
 
- target_02222e35();
-extern M2C_UNK target_022531a8;
+void AOSS_FREE();
+extern AossState gAossState;
 
-void aoss_aoss_set_error(s32 arg0) {
-    M2C_FIELD(&target_022531a8, s32 *, 0x10) = arg0;
+void aoss_aoss_set_error(s32 error) {
+    gAossState.error = error;
 }
 
+/* Frees the two blocks of memory of an AOSS run. */
 void aoss_aoss_release(void) {
-    if (M2C_FIELD(&target_022531a8, s32 *, 0xC) != 0) {
-        target_02222e35();
-        M2C_FIELD(&target_022531a8, s32 *, 0xC) = 0;
+    if (gAossState.work != 0) {
+        AOSS_FREE();
+        gAossState.work = 0;
     }
-    if (M2C_FIELD(&target_022531a8, s32 *, 4) != 0) {
-        target_02222e35();
-        M2C_FIELD(&target_022531a8, s32 *, 4) = 0;
+    if (gAossState.packet != 0) {
+        AOSS_FREE();
+        gAossState.packet = 0;
     }
 }
 
 s32 aoss_aoss_get_error(void) {
-    return M2C_FIELD(&target_022531a8, s32 *, 0x10);
+    return gAossState.error;
 }
-

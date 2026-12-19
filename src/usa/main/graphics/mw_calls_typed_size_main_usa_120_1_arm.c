@@ -2,8 +2,8 @@
 #define FinishSpriteImageAnimation main_0200ac00_usa_typed
 #define AddTilemapPalette main_02009718_usa_typed
 #define SetTilemapPalette main_020095d4_usa_typed
-#define GetArrayElement16 target_02088374
-#define UpdateNodeIfChanged target_02089b1c
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
+#define NNS_G2dTickCellAnimation target_02089b1c
 #define SetTilemapCellPalette target_0200952c
 #define AddTilemapCellPalette target_020096dc
 /* NAMES END */
@@ -21,8 +21,8 @@ typedef struct AnimSequence {
     AnimFrame *frames;                     /* 0x0C */
 } AnimSequence;
 
-AnimSequence *GetArrayElement16(const void *animations, unsigned int index);
-void UpdateNodeIfChanged(void *animation, int ticks);
+AnimSequence *NNS_G2dGetAnimSequenceByIdx(const void *animations, unsigned int index);
+void NNS_G2dTickCellAnimation(void *animation, int ticks);
 void SetTilemapCellPalette(Tilemap *map, unsigned int x, unsigned int y, int palette);
 void AddTilemapCellPalette(Tilemap *map, unsigned int x, unsigned int y, int palette);
 
@@ -30,7 +30,7 @@ void AddTilemapCellPalette(Tilemap *map, unsigned int x, unsigned int y, int pal
  * that is to its end. */
 void FinishSpriteImageAnimation(SpriteImage *image) {
     AnimSequence *sequence =
-        GetArrayElement16(image->animations, (unsigned short)image->sequence);
+        NNS_G2dGetAnimSequenceByIdx(image->animations, (unsigned short)image->sequence);
     int total = 0;
     unsigned int i;
 
@@ -39,7 +39,7 @@ void FinishSpriteImageAnimation(SpriteImage *image) {
         total += length;
     }
     if (image->animations != 0) {
-        UpdateNodeIfChanged(image->animation, total << 12);
+        NNS_G2dTickCellAnimation(image->animation, total << 12);
     }
 }
 

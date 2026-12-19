@@ -1,19 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadU8Advance main_0208bea0_usa_ghidra_stack
+#define NNSi_G2dSplitChar1Byte main_0208bea0_usa_ghidra_stack
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/nitro_libs.h"
 
-typedef unsigned char uchar;
-typedef int bool;
-typedef unsigned char undefined;
+/* Text reader: takes the next character of a one-byte encoding. */
+u8 NNSi_G2dSplitChar1Byte(const u8 **text) {
+    u8 character = **text;
 
-uchar ReadU8Advance(undefined *arg0)
-
-{
-  uchar uVar1;
-  
-  uVar1 = **(uchar **)arg0;
-  *(uchar **)arg0 = *(uchar **)arg0 + 1;
-  return uVar1;
+    *text += 1;
+    return character;
 }
-

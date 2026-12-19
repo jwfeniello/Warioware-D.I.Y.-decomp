@@ -3,7 +3,7 @@
 #define MI_CpuFill8 target_0209561c
 #define CompareScoreRecords target_021ebe98
 #define FreeHeapLocked target_0200274c
-#define QSort target_020ab0b0
+#define qsort target_020ab0b0
 #define IsRankableItem target_021ebd1c
 #define AllocWithFlags target_02002730
 #define CollectScoredMenuEntries target_021ebc28
@@ -23,7 +23,7 @@ typedef signed char s8;
 /* Declared without prototypes, as the matched code was compiled. */
 s32 FreeHeapLocked();
 s32 MI_CpuFill8();
-s32 QSort();
+s32 qsort();
 extern s32 gSaveManager;
 s16 IsRankableItem();
 s32 GetGameSalesToday();
@@ -78,9 +78,9 @@ void RankShopSales(s32 scene, s32 (*filter)(s32, s32 unused2, u32 unused3, s32),
         count1 = CollectScoredMenuEntries(scene, source, entries1, filter, IsRankableItem, GetGameSalesToday);
         count2 = CollectScoredMenuEntries(scene, source, entries2, filter, IsRankableItem, GetGameSalesLastWeek);
         count3 = CollectScoredMenuEntries(scene, source, entries3, filter, IsRankableItem, GetGameTotalSales);
-        QSort(entries1, count1, 0x30 /* sizeof(ShopRankEntry) */, CompareScoreRecords);
-        QSort(entries2, count2, 0x30, CompareScoreRecords);
-        QSort(entries3, count3, 0x30, CompareScoreRecords);
+        qsort(entries1, count1, 0x30 /* sizeof(ShopRankEntry) */, CompareScoreRecords);
+        qsort(entries2, count2, 0x30, CompareScoreRecords);
+        qsort(entries3, count3, 0x30, CompareScoreRecords);
         SplitRankingByGroup(scene, entries1, count1, scene + 0x2DD74, scene + 0x2E314,
                                scene + 0x2E8B4, scene + 0x2E968);
         SplitRankingByGroup(scene, entries2, count2, scene + 0x2DF54, scene + 0x2E4F4, 0, 0);

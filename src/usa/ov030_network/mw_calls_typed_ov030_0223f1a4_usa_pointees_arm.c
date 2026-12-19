@@ -1,54 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitFileHandle target_02098a98
-#define FileResetSeekState target_02098dc0
+#define DWCi_MOV_MBP_RegistFile ov030_0223f1a4_usa_pointees
+#define gMovMbp target_022557c0
+#define FS_InitFile target_02098a98
 #define FS_OpenFile target_02098d78
 #define MB_GetSegmentLength target_020a1ee0
 #define MB_ReadSegment target_020a1f60
 #define MB_RegisterFile target_020a2450
+#define FS_CloseFile target_02098dc0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/dwc_move.h"
 
-M2C_UNK InitFileHandle();
-M2C_UNK FileResetSeekState();
-extern u16 *target_022557c0;
-s32 FS_OpenFile();
-s32 MB_GetSegmentLength();
-s32 MB_ReadSegment();
-s32 MB_RegisterFile();
+/* Reads the child program (this game itself when no file is named) and
+ * registers it for Download Play. Returns 0 on failure. */
+int DWCi_MOV_MBP_RegistFile(const MbGame *game)
+{
+    FileHandle handle;
+    FileHandle *file;
+    int registered;
 
-M2C_UNK * ov030_0223f1a4_usa_pointees(s32 *arg0) {
-    union { M2C_UNK value; u8 bytes[72]; } sp0;
-    M2C_UNK *var_r4;
-    M2C_UNK *var_r5;
-    u16 *temp_r1;
-
-    var_r5 = NULL;
-    if (*arg0 == 0) {
-        var_r4 = NULL;
-        goto block_5;
+    registered = 0;
+    if (game->romFilePath == NULL) {
+        file = NULL;
+    } else {
+        FS_InitFile(&handle);
+        if (FS_OpenFile(&handle, game->romFilePath) == 0) {
+            return 0;
+        }
+        file = &handle;
     }
-    InitFileHandle(&sp0.value);
-    if (FS_OpenFile(&sp0.value, *arg0) == 0) {
-        return NULL;
-    }
-    var_r4 = &sp0.value;
-block_5:
-    if (MB_GetSegmentLength(var_r4) != 0) {
-        M2C_FIELD(target_022557c0, u16 **, 0x1B144) = (u16 *) (((u8 *)(target_022557c0) + 0x2C));
-        temp_r1 = M2C_FIELD(target_022557c0, u16 **, 0x1B144);
-        if ((temp_r1 != NULL) && (MB_ReadSegment(var_r4, temp_r1, 0x10000) != 0) && (MB_RegisterFile(arg0, M2C_FIELD(target_022557c0, u16 **, 0x1B144)) != 0)) {
-            var_r5 = (M2C_UNK *)1;
+    if (MB_GetSegmentLength(file) != 0) {
+        gMovMbp->fileBufferUsed = gMovMbp->fileBuffer;
+        if (gMovMbp->fileBufferUsed != NULL
+            && MB_ReadSegment(file, gMovMbp->fileBufferUsed, MOV_MBP_FILE_SIZE) != 0
+            && MB_RegisterFile(game, gMovMbp->fileBufferUsed) != 0) {
+            registered = 1;
         }
     }
-    if (var_r4 == &sp0.value) {
-        FileResetSeekState();
+    if (file == &handle) {
+        FS_CloseFile(&handle);
     }
-    return var_r5;
+    return registered;
 }
-

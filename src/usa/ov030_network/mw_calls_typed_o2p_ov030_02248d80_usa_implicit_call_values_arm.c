@@ -1,25 +1,22 @@
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_Ndi_freeAttr ov030_02248d80_usa_implicit_call_values
+#define gNdAttrs target_022566bc
+#define DWCi_NdSetAttr target_02248e94
+#define gNdFree target_022566b4
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int bool;
-typedef unsigned int undefined4;
-
-extern u8 target_022566b4[];
-extern u8 target_022566bc[];
-
-void ov030_02248d80_usa_implicit_call_values(void)
-
+/* Forgets the attributes of DWCi_NdSetAttr. */
+void DWCi_Ndi_freeAttr(void)
 {
-  int iVar1;
-  
-  iVar1 = 0;
-  do {
-    if (*(int *)(iVar1 * 4 + ((u32)target_022566bc)) != 0) {
-      (*(*(s32 (**)())target_022566b4))(*(int *)(iVar1 * 4 + ((u32)target_022566bc)));
-      *(undefined4 *)(iVar1 * 4 + ((u32)target_022566bc)) = 0;
-    }
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 3);
-  return;
+    int i;
+
+    i = 0;
+    do {
+        if (gNdAttrs[i] != 0) {
+            gNdFree(gNdAttrs[i]);
+            gNdAttrs[i] = 0;
+        }
+        i = i + 1;
+    } while (i < 3);
 }

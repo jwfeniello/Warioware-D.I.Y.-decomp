@@ -1,30 +1,21 @@
+/* GameSpy common: packets on the UDP engine's socket that are not gt2's. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gsUdpUnrecognizedMsgCB main_020543c4_usa_m2c_consensus_abi_sweep_sp2p4_natural
+#define gsUdpEngineGetEngine target_02053db0
 /* NAMES END */
+#include "wwdiy/gamespy.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+GSUdpEngine *gsUdpEngineGetEngine(void);
 
-M2C_UNK * target_02053db0(void);
+/* Passes such a packet to the app; returns 1 if the app used it. */
+int gsUdpUnrecognizedMsgCB(GTI2Socket *socket, unsigned int ip, int port,
+                           char *message, int length)
+{
+    GSUdpEngine *engine = gsUdpEngineGetEngine();
 
-s32 gsUdpUnrecognizedMsgCB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 (*temp_lr)(s32, s32, s32, s32, s32);
-    s32 *temp_r0;
-    s32 var_r0;
-
-    temp_r0 = target_02053db0();
-    temp_lr = M2C_FIELD(temp_r0, s32 (**)(s32, s32, s32, s32, s32), 0x28);
-    if (temp_lr != NULL) {
-        if (temp_lr(arg1, arg2, arg3, arg4, M2C_FIELD(temp_r0, s32 *, 0x2C)) != 0) {
-            var_r0 = 1;
-        } else {
-            var_r0 = 0;
-        }
-        return var_r0;
-    }
+    if (engine->unknownMessage != 0)
+        return engine->unknownMessage(ip, port, message, length, engine->userData)
+                   ? 1
+                   : 0;
     return 0;
 }
-

@@ -21,7 +21,7 @@
 #define InitCanvasBrushRectangle main_020138d0_usa_call
 #define InitCanvasPatternRectangle main_02013ae8_usa_call
 #define InitCanvasColorRectangle main_02013ba0_usa_call
-#define Abs_020a7c54 target_020a7c54
+#define labs target_020a7c54
 #define OperatorDelete_02002878 target_02002878
 #define DestructSoundPlayer target_02005b70
 #define DestructMotion target_0200cd04
@@ -54,7 +54,7 @@ void ConstructDisplayObject(DisplayObject *object);
 void SetControlVisibility(DisplayObject *object, int visible);
 void target_02011718(DisplaySpriteControl *sprite);   /* ConstructSprite, below */
 void DestructDisplayContainerBase(DisplayRadioGroup *group);
-int Abs_020a7c54(int value);
+int labs(int value);
 
 /* it++ of the child vector's reverse iterator: copies the iterator to
  * `previous` and moves it one child back. (Callers pass a third argument, the
@@ -278,8 +278,8 @@ void InitCanvasBrushRectangle(CanvasBitmap *canvas, int x, int y, int endX, int 
     rect->y = y;
     rect->endX = endX;
     rect->endY = endY;
-    rect->width = Abs_020a7c54(endX - x);
-    rect->height = Abs_020a7c54(endY - y);
+    rect->width = labs(endX - x);
+    rect->height = labs(endY - y);
     rect->step = 0;
 }
 
@@ -293,8 +293,8 @@ void InitCanvasPatternRectangle(CanvasBitmap *canvas, int x, int y, int endX, in
     rect->y = y;
     rect->endX = endX;
     rect->endY = endY;
-    rect->width = Abs_020a7c54(endX - x);
-    rect->height = Abs_020a7c54(endY - y);
+    rect->width = labs(endX - x);
+    rect->height = labs(endY - y);
     rect->step = 0;
 }
 
@@ -307,8 +307,8 @@ void InitCanvasColorRectangle(CanvasBitmap *canvas, int x, int y, int endX, int 
     rect->y = y;
     rect->endX = endX;
     rect->endY = endY;
-    rect->width = Abs_020a7c54(endX - x);
-    rect->height = Abs_020a7c54(endY - y);
+    rect->width = labs(endX - x);
+    rect->height = labs(endY - y);
     rect->step = 0;
     rect->color = color;
 }

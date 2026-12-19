@@ -3,7 +3,7 @@
 #define DestructSoundPlayer target_02005b70
 #define DestructPalette target_0200794c
 #define FreeHeapLocked target_0200274c
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructBitmapData target_02012b0c
 #define DestructDisplaySprite target_0203237c
 #define gMicrogameDisplayVtable target_020c0ea0
@@ -19,7 +19,7 @@ extern u8 gMicrogameDisplayVtable[];  /* the display's vtable */
 extern void FreeHeapLocked();
 extern void OperatorDelete_02002878();
 /* (array, count, element size, destructor) */
-extern void DestroyArray();
+extern void __cxa_vec_cleanup();
 
 #define SOUND_HANDLE_SIZE 8
 #define NOTE_PLAYERS 4
@@ -41,10 +41,10 @@ MicrogameDisplay * DeleteMicrogameDisplay(MicrogameDisplay *display)
   DestructSoundPlayer(display->soundPlayer);
   DestructSoundPlayer(display->sound10C0);
   DestructSoundPlayer(display->drumPlayer);
-  DestroyArray(display->notePlayers,NOTE_PLAYERS,SOUND_HANDLE_SIZE,DestructSoundPlayer);
+  __cxa_vec_cleanup(display->notePlayers,NOTE_PLAYERS,SOUND_HANDLE_SIZE,DestructSoundPlayer);
   DestructPalette(display->negativePalette);
   DestructPalette(display->normalPalette);
-  DestroyArray(display->sprites,MICROGAME_OBJECTS,sizeof(DisplaySprite),DestructDisplaySprite);
+  __cxa_vec_cleanup(display->sprites,MICROGAME_OBJECTS,sizeof(DisplaySprite),DestructDisplaySprite);
   OperatorDelete_02002878(display);
   return display;
 }

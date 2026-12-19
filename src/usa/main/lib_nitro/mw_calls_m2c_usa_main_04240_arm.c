@@ -1,50 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallWithZeroFlag3 main_0209ef90_usa_m2c
+#define WM_Initialize main_0209ef90_usa_m2c
 #define WM_Enable main_0209ee5c_usa_m2c
 #define WM_StartParent main_0209f218_usa_m2c
 #define WmCheckParentParameter main_0209f16c_usa_m2c
-#define StartWirelessScanRequest target_0209ee6c
+#define WMi_EnableEx target_0209ee6c
 #define WMi_InitializeEx target_0209efb8
 #define WMi_StartParentEx target_0209f1bc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- StartWirelessScanRequest();
- WMi_InitializeEx();
- WMi_StartParentEx();
+extern int WMi_EnableEx(void (*callback)(), u32 mode);
+extern int WMi_InitializeEx(void *buffer, void (*callback)(), u16 dmaChannel, u32 mode);
+extern int WMi_StartParentEx(void (*callback)(), BOOL powerSave);
 
-void CallWithZeroFlag3(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    WMi_InitializeEx(arg0, arg1, arg2, 0U);
+/* Starts the wireless manager on the caller's buffer, ready for a session. */
+int WM_Initialize(void *buffer, void (*callback)(), u16 dmaChannel) {
+    return WMi_InitializeEx(buffer, callback, dmaChannel, 0);
 }
 
-void WM_Enable(M2C_UNK arg0) {
-    StartWirelessScanRequest(arg0, 0U);
+/* The first step of that alone: READY to STOP. */
+int WM_Enable(void (*callback)()) {
+    return WMi_EnableEx(callback, 0);
 }
 
-void WM_StartParent(M2C_UNK arg0) {
-    WMi_StartParentEx(arg0, (u16 *)1);
+/* Opens a session with the settings of WM_SetParentParameter. */
+int WM_StartParent(void (*callback)()) {
+    return WMi_StartParentEx(callback, TRUE);
 }
 
-s32 WmCheckParentParameter(u16 *arg0) {
-    u16 temp_r0;
-    u16 temp_r1;
+#define WM_GAME_INFO_SIZE 0x70
 
-    if ((u32) M2C_FIELD(arg0, u16 *, 4) > 0x70U) {
-        return 0;
+/* Whether the settings of a session are in their limits. */
+BOOL WmCheckParentParameter(WMParentParam *param) {
+    u16 period;
+    u16 channel;
+
+    if (param->gameInfoLength > WM_GAME_INFO_SIZE) {
+        return FALSE;
     }
-    temp_r1 = M2C_FIELD(arg0, u16 *, 0x18);
-    if (((u32) temp_r1 < 0xAU) || ((u32) temp_r1 > 0x3E8U)) {
-        return 0;
+    period = param->beaconPeriod;
+    if (period < 10 || period > 1000) {
+        return FALSE;
     }
-    temp_r0 = M2C_FIELD(arg0, u16 *, 0x32);
-    if (((u32) temp_r0 < 1U) || ((u32) temp_r0 > 0xEU)) {
-        return 0;
+    channel = param->channel;
+    if (channel < 1 || channel > 14) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
-

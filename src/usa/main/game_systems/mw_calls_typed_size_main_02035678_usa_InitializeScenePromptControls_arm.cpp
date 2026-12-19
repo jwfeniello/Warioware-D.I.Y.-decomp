@@ -5,6 +5,11 @@
 #define AddDisplayChild target_02010eb0
 #define SetRomDirectory target_0200136c
 #define LoadObjCharFile target_0200aff0
+#define gPromptButton1Layout target_020c177c
+#define gPromptButton2Layout target_020c17bc
+#define gPromptButton3Layout target_020c17fc
+#define gPromptButton4Layout target_020c167c
+#define gPromptButton5Layout target_020c16bc
 #define DestroySceneWidgetResources target_02035ad4
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
@@ -43,12 +48,12 @@ struct SpriteControl {
 extern "C" {
 // str_Menu_Misc_020c1a88: the resources SetRomDirectory loads; str_MBaseO_NCGR_P,
 // str_MBaseBoard_NSCR, str_MBase_NCER, str_MBase_NANR: the character, tilemap,
-// palette and texture files of the prompt; data_020c173c ... data_020c16fc:
+// palette and texture files of the prompt; gPromptButton0Layout ... gPromptButton6Layout:
 // the descriptions of prompt buttons 0-6.
 extern u8 target_020c1a88[], target_020c1a94[], target_020c1aa4[],
     target_020c1ab4[], target_020c1ac0[], target_020c173c[],
-    target_020c177c[], target_020c17bc[], target_020c17fc[], target_020c167c[],
-    target_020c16bc[], target_020c16fc[];
+    gPromptButton1Layout[], gPromptButton2Layout[], gPromptButton3Layout[], gPromptButton4Layout[],
+    gPromptButton5Layout[], target_020c16fc[];
 extern SceneCallback gSceneNoCallback;
 void DestroySceneWidgetResources(SceneBase *), SetRomDirectory(u8 *),
     ResetScreenSettings(ScreenSettings *), ApplyDisplaySettings(ScreenSettings *),
@@ -104,22 +109,22 @@ extern "C" void InitializeScenePromptControls(SceneBase *scene) {
   PRIORITY(scene->promptButtons[0]) = 3;
   SetControlVisibility(&scene->promptButtons[0], 0);
   SetSpriteAnimParams(&scene->promptButtons[1], SPRITE_FILES(scene), 0);
-  ((SpriteControl *)&scene->promptButtons[1])->setup(target_020c177c, RECEIVER(scene));
+  ((SpriteControl *)&scene->promptButtons[1])->setup(gPromptButton1Layout, RECEIVER(scene));
   PRIORITY(scene->promptButtons[1]) = 3;
   SetControlVisibility(&scene->promptButtons[1], 0);
   SetSpriteAnimParams(&scene->promptButtons[2], SPRITE_FILES(scene), 0);
-  ((SpriteControl *)&scene->promptButtons[2])->setup(target_020c17bc, RECEIVER(scene));
+  ((SpriteControl *)&scene->promptButtons[2])->setup(gPromptButton2Layout, RECEIVER(scene));
   PRIORITY(scene->promptButtons[2]) = 3;
   SetControlVisibility(&scene->promptButtons[2], 0);
   SetSpriteAnimParams(&scene->promptButtons[3], SPRITE_FILES(scene), 0);
-  ((SpriteControl *)&scene->promptButtons[3])->setup(target_020c17fc, RECEIVER(scene));
+  ((SpriteControl *)&scene->promptButtons[3])->setup(gPromptButton3Layout, RECEIVER(scene));
   PRIORITY(scene->promptButtons[3]) = 3;
   SetControlVisibility(&scene->promptButtons[3], 0);
   SetSpriteAnimParams(&scene->promptButtons[4], SPRITE_FILES(scene), 0);
-  ((SpriteControl *)&scene->promptButtons[4])->setup(target_020c167c, RECEIVER(scene));
+  ((SpriteControl *)&scene->promptButtons[4])->setup(gPromptButton4Layout, RECEIVER(scene));
   SetControlVisibility(&scene->promptButtons[4], 0);
   SetSpriteAnimParams(&scene->promptButtons[5], SPRITE_FILES(scene), 0);
-  ((SpriteControl *)&scene->promptButtons[5])->setup(target_020c16bc, RECEIVER(scene));
+  ((SpriteControl *)&scene->promptButtons[5])->setup(gPromptButton5Layout, RECEIVER(scene));
   PRIORITY(scene->promptButtons[5]) = 3;
   SetControlVisibility(&scene->promptButtons[5], 0);
   SetSpriteAnimParams(&scene->promptButtons[6], SPRITE_FILES(scene), 0);

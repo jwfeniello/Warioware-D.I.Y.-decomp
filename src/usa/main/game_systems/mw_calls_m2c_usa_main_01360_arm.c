@@ -5,13 +5,13 @@
 #define WriteRuleBits target_0202d610
 #define gSaveManagerHigh target_021cad24
 #define ValidateLoadedCreation target_0202d79c
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 /* NAMES END */
 #include "wwdiy/save.h"
 
 void WriteRuleBits();
 void ValidateLoadedCreation();
-void MemFill32();
+void MIi_CpuClearFast();
 extern int gSaveManagerHigh;
 
 /* SaveManager.loadKind, reached through gSaveManagerHigh. */
@@ -24,7 +24,7 @@ void ValidateLastLoadedCreation(void *creation) {
 
 /* Clears the header of a creation. */
 void ClearCreationHeader(void *header) {
-    MemFill32(0, header, SAVE_HEADER_SIZE);
+    MIi_CpuClearFast(0, header, SAVE_HEADER_SIZE);
 }
 
 /* WriteRuleBits under a second name; the arguments pass through in their

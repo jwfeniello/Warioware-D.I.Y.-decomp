@@ -9,7 +9,7 @@
 #define gMessageBank target_021a2760
 #define ShowSongGeneratorIntro_data_0220c4b4 target_0220c4b4
 #define GetMessageString target_0200c3cc
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define HideSongGeneratorPages target_021f99f8
 /* NAMES END */
 typedef unsigned int u32;
@@ -28,7 +28,7 @@ extern u8 gMessageBank[];
 extern MusicCallback target_0220c3dc[]; /* callback table of the panel */
 extern MusicCallback ShowSongGeneratorIntro_data_0220c4b4;
 s32 GetMessageString();
-void * DynamicCast();
+void * __dynamic_cast();
 void HideSongGeneratorPages();
 
 /* Shows the first page of the song generator, "Allow me to compose a
@@ -42,7 +42,7 @@ void ShowSongGeneratorIntro(SongGeneratorPanel *panel) {
 
     window = panel->parent;
     if (window != NULL) {
-        window = DynamicCast(window, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
+        window = __dynamic_cast(window, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
     }
     HideSongGeneratorPages(panel);
     if (window != NULL) {

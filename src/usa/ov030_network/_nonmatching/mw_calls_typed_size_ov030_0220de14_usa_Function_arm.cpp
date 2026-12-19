@@ -1,20 +1,24 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define MakeDifferChannelList ov030_0220de14_usa_Function
+/* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-
-extern "C" u8 ov030_0220de14_usa_Function(u8 *p)
+/* Marks as still to be found the candidates that were heard on another
+ * channel than their own, and returns how many there are. */
+extern "C" u8 MakeDifferChannelList(AcSearchWork *search)
 {
     u8 count = 0;
     s32 i;
-    for (i = 0; i < p[0xd12]; i++) {
-        u8 *f = p + 0x447 + i * 4;
-        if (p[0x444 + i * 4] == 0 &&
-            *(u16 *)(p + i * 0xc0 + 0x4a6) - 1 != (*f & 0x7f)) {
-            *f &= ~0x80;
+
+    for (i = 0; i < search->candidateCount; i++) {
+        u8 *channelAndFound = &search->candidates[0].rssi + 1 + i * 4;
+
+        if (search->candidates[i].state == AC_RESULT_NONE &&
+            search->beacons[i].channel - 1 != (*channelAndFound & 0x7f)) {
+            *channelAndFound &= ~0x80;
             count++;
         } else {
-            *f |= 0x80;
+            *channelAndFound |= 0x80;
         }
     }
     return count;

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadPaletteFileToBuffer main_02007a6c_usa_refined
 #define FreeHeapLocked target_0200274c
-#define FindBlockPLTTAndInit target_02088554
+#define NNS_G2dGetUnpackedPaletteData target_02088554
 #define AllocPalette target_02007994
 #define LoadPaletteData target_02007a08
 #define LoadFile target_02001304
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 #define NULL 0
 
 s32 FreeHeapLocked();
-s32 FindBlockPLTTAndInit();
+s32 NNS_G2dGetUnpackedPaletteData();
 extern s32 AllocPalette();
 extern s32 LoadPaletteData();
 s32 LoadFile();
@@ -40,7 +40,7 @@ u32 LoadPaletteFileToBuffer(PaletteBuffer *palette, s32 *path, s32 dstOffset, s3
     pltt = NULL;
     copied = size;
     file = LoadFile(path, 0);
-    FindBlockPLTTAndInit(file, &pltt);
+    NNS_G2dGetUnpackedPaletteData(file, &pltt);
     paletteSize = pltt->size;
     if (copied == 0) {
         copied = paletteSize;

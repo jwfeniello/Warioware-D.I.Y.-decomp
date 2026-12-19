@@ -2,38 +2,38 @@
 #define Base64Decode ov030_0220f124_usa_Base64Decode
 #define codetovalue target_0220f0b4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/dwc_core.h"
 
 extern "C" {
 u32 codetovalue(u8);
 }
 
-extern "C" s32 Base64Decode(const u8 *src, u8 *dst, u32 len, u32 cap)
+/* Decodes Base64 text; returns the number of bytes, -1 if they do not fit. */
+extern "C" s32 Base64Decode(const u8 *text, u8 *out, u32 length, u32 outSize)
 {
-    u32 out = (len * 3) >> 2;
-    s32 rem, full, i, j, k;
-    if (cap < out)
+    u32 total = (length * 3) >> 2;
+    s32 rest, whole, i, group, k;
+
+    if (outSize < total)
         return -1;
-    rem = len & 3;
-    full = len - rem;
-    for (i = 0, j = 0; i < full; i += 4, j++) {
-        u32 v = 0;
+    rest = length & 3;
+    whole = length - rest;
+    for (i = 0, group = 0; i < whole; i += 4, group++) {
+        u32 bits = 0;
         for (k = 0; k < 4; k++)
-            v |= codetovalue(src[i + k]) << ((3 - k) * 6);
+            bits |= codetovalue(text[i + k]) << ((3 - k) * 6);
         for (k = 0; k < 3; k++)
-            dst[j * 3 + k] = (u8)(v >> ((2 - k) * 8));
+            out[group * 3 + k] = (u8)(bits >> ((2 - k) * 8));
     }
-    if (rem != 0) {
-        u32 acc = 0;
-        u32 v = 0;
-        for (k = 0; k < rem; k++) {
-            v |= codetovalue(src[full + k]) << ((3 - k) * 6);
-            acc |= v;
+    if (rest != 0) {
+        u32 all = 0;
+        u32 bits = 0;
+        for (k = 0; k < rest; k++) {
+            bits |= codetovalue(text[whole + k]) << ((3 - k) * 6);
+            all |= bits;
         }
-        for (k = 0; k < rem; k++)
-            dst[(full * 3) / 4 + k] = (u8)(acc >> ((2 - k) * 8));
+        for (k = 0; k < rest; k++)
+            out[(whole * 3) / 4 + k] = (u8)(all >> ((2 - k) * 8));
     }
-    return out;
+    return total;
 }

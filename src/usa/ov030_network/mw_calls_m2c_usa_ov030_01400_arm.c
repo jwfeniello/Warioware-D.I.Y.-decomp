@@ -1,203 +1,237 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_MOV_WH_StateOutEndParent ov030_02240368_usa_m2c
+#define DWCi_MOV_WH_SetGgid ov030_02240528_usa_m2c
+#define DWCi_MOV_WH_GetSystemState ov030_02240550_usa_m2c
+#define DWCi_MOV_WH_StateOutEndChild ov030_02240478_usa_m2c
+#define DWCi_MOV_WH_StateOutEnd ov030_02240500_usa_m2c
+#define DWCi_MOV_WH_GetBitmap ov030_0224053c_usa_m2c
 #define DWCi_MOV_WH_StateInStartParentKeyShare ov030_02240250_usa_m2c
 #define DWCi_MOV_WH_StateInStartParent ov030_0223feb8_usa_m2c
+#define DWCi_MOV_WH_StateOutReset ov030_022404cc_usa_m2c
 #define DWCi_MOV_WH_StateInEndParentKeyShare ov030_0224028c_usa_m2c
+#define DWCi_MOV_WH_StateOutEndChildMP ov030_0224040c_usa_m2c
 #define WHi_MeasureChannel ov030_022407b0_usa_m2c
 #define DWCi_MOV_WH_StateInInitialize ov030_022409c8_usa_m2c
 #define DWCi_MOV_WH_IndicateHandler ov030_022409a8_usa_m2c
 #define DWCi_MOV_WH_SetJudgeAcceptFunc ov030_02240bdc_usa_m2c
 #define DWCi_MOV_WH_Reset ov030_02240cc0_usa_m2c
+#define DWCi_MOV_WH_End ov030_02240de4_usa_m2c
 #define DWCi_MOV_WH_GetSharedDataAdr ov030_02240bf0_usa_m2c
 #define DWCi_MOV_WH_StateOutInitialize ov030_02240a14_usa_m2c
 #define DWCi_MOV_WH_ChangeSysState target_0223fcd0
+#define gMovWh target_022557c4
 #define DWCi_MOV_WH_SetError target_0223fd4c
-#define HaltForever target_02094ec0
-#define WM_GetSharedDataAddress target_020a0788
-#define WM_MeasureChannel target_020a0a8c
-#define DWCi_MOV_WH_Finalize target_02240cdc
-#define WM_SetIndCallback target_0209e740
-#define CallWithZeroFlag3 target_0209ef90
-#define WM_End target_0209f050
+#define OS_Terminate target_02094ec0
+#define WM_StartKeySharing target_020a080c
 #define WM_StartParent target_0209f218
-#define SendRequestDefault target_020a080c
-#define TailCall_0209fee0 target_020a0828
 #define DWCi_MOV_WH_StateOutStartParent target_0223ff1c
+#define WM_EndKeySharing target_020a0828
+#define DWCi_MOV_WH_Finalize target_02240cdc
+#define DWCi_MOV_WH_StateInEndChild target_02240440
+#define WM_MeasureChannel target_020a0a8c
+#define WM_Initialize target_0209ef90
+#define DWCi_MOV_WH_StateInReset target_0224049c
+#define WM_End target_0209f050
+#define WM_GetSharedDataAddress target_020a0788
+#define WM_SetIndCallback target_0209e740
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_move.h"
 
- HaltForever();
- WM_GetSharedDataAddress();
- WM_MeasureChannel();
- DWCi_MOV_WH_ChangeSysState();
- DWCi_MOV_WH_SetError();
- DWCi_MOV_WH_Finalize();
-extern M2C_UNK (*target_022557c4)(M2C_UNK, M2C_UNK *, u16, u16);
-extern s32 target_0224049c();
-s32 WM_SetIndCallback();
-s32 CallWithZeroFlag3();
-s32 WM_End();
-s32 WM_StartParent();
-s32 SendRequestDefault();
-s32 TailCall_0209fee0();
-s32 target_02240440();
-void DWCi_MOV_WH_StateOutStartParent();
-void target_02240500();
-void target_022409a8();
-void target_02240a14();
+/* The retail copies of functions of this file: calls have to name them by address. */
+#define DWCi_MOV_WH_IndicateHandler_ target_022409a8
+#define DWCi_MOV_WH_StateOutEnd_ target_02240500
+#define DWCi_MOV_WH_StateOutInitialize_ target_02240a14
+void DWCi_MOV_WH_IndicateHandler_(void *arg);
+void DWCi_MOV_WH_StateOutEnd_(void *arg);
+void DWCi_MOV_WH_StateOutInitialize_(void *arg);
 
-void ov030_02240368_usa_m2c(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
-        DWCi_MOV_WH_SetError();
+/* The wireless link's callbacks and steps: StateIn... asks the wireless
+ * manager for the next step and returns 1 if it was accepted, StateOut... is
+ * called when the step is over. */
+void DWCi_MOV_WH_StateOutEndParent(void *arg)
+{
+    if (((WmResult *)arg)->errcode != WM_ERRCODE_SUCCESS) {
+        DWCi_MOV_WH_SetError(((WmResult *)arg)->errcode);
         return;
     }
-    DWCi_MOV_WH_ChangeSysState(1);
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_IDLE);
 }
 
-void ov030_02240528_usa_m2c(s32 arg0) {
-    M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 8) = arg0;
+void DWCi_MOV_WH_SetGgid(u32 ggid)
+{
+    gMovWh.work->ggid = ggid;
 }
 
-s32 ov030_02240550_usa_m2c(void) {
-    return M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x40);
+int DWCi_MOV_WH_GetSystemState(void)
+{
+    return gMovWh.work->state;
 }
 
-void ov030_02240478_usa_m2c(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
-        DWCi_MOV_WH_SetError();
+void DWCi_MOV_WH_StateOutEndChild(void *arg)
+{
+    if (((WmResult *)arg)->errcode != WM_ERRCODE_SUCCESS) {
+        DWCi_MOV_WH_SetError(((WmResult *)arg)->errcode);
         return;
     }
-    DWCi_MOV_WH_ChangeSysState(1);
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_IDLE);
 }
 
-void ov030_02240500_usa_m2c(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
-        DWCi_MOV_WH_ChangeSysState(0xA);
+void DWCi_MOV_WH_StateOutEnd(void *arg)
+{
+    if (((WmResult *)arg)->errcode != WM_ERRCODE_SUCCESS) {
+        DWCi_MOV_WH_ChangeSysState(MOV_WH_FATAL);
         return;
     }
-    DWCi_MOV_WH_ChangeSysState(0);
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_STOP);
 }
 
-u16 ov030_0224053c_usa_m2c(void) {
-    return M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), u16 *, 0x52);
+/* The connected machines, one bit each. */
+int DWCi_MOV_WH_GetBitmap(void)
+{
+    return gMovWh.work->bitmap;
 }
 
-s32 DWCi_MOV_WH_StateInStartParentKeyShare(void) {
-    DWCi_MOV_WH_ChangeSysState(6);
-    if (SendRequestDefault(M2C_FIELD(&target_022557c4, s32 *, 4) + 0x1E00, 0xD) == 2) {
+int DWCi_MOV_WH_StateInStartParentKeyShare(void)
+{
+    int error;
+
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_KEYSHARING);
+    error = WM_StartKeySharing(gMovWh.work->keySharing, 13);
+    if (error == WM_ERRCODE_OPERATING) {
         return 1;
     }
-    DWCi_MOV_WH_SetError();
+    DWCi_MOV_WH_SetError(error);
     return 0;
 }
 
-s32 DWCi_MOV_WH_StateInStartParent(void) {
-    if ((u32) (M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x40) - 4) <= 2U) {
+int DWCi_MOV_WH_StateInStartParent(void)
+{
+    int error;
+
+    if (gMovWh.work->state - MOV_WH_CONNECTED <= 2U) {
         return 1;
     }
-    if (WM_StartParent(DWCi_MOV_WH_StateOutStartParent) != 2) {
-        DWCi_MOV_WH_SetError();
+    error = WM_StartParent(DWCi_MOV_WH_StateOutStartParent);
+    if (error != WM_ERRCODE_OPERATING) {
+        DWCi_MOV_WH_SetError(error);
         return 0;
     }
-    M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s16 *, 0x50) = 0;
-    M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s16 *, 0x52) = 1;
+    gMovWh.work->aid = 0;
+    gMovWh.work->bitmap = 1;
     return 1;
 }
 
-void ov030_022404cc_usa_m2c(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
-        DWCi_MOV_WH_ChangeSysState(9);
-        DWCi_MOV_WH_SetError(M2C_FIELD(arg0, u16 *, 2));
+void DWCi_MOV_WH_StateOutReset(void *arg)
+{
+    if (((WmResult *)arg)->errcode != WM_ERRCODE_SUCCESS) {
+        DWCi_MOV_WH_ChangeSysState(MOV_WH_ERROR);
+        DWCi_MOV_WH_SetError(((WmResult *)arg)->errcode);
         return;
     }
-    DWCi_MOV_WH_ChangeSysState(1);
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_IDLE);
 }
 
-s32 DWCi_MOV_WH_StateInEndParentKeyShare(void) {
-    if (TailCall_0209fee0(M2C_FIELD(&target_022557c4, s32 *, 4) + 0x1E00) == 2) {
+int DWCi_MOV_WH_StateInEndParentKeyShare(void)
+{
+    int error;
+
+    error = WM_EndKeySharing(gMovWh.work->keySharing);
+    if (error == WM_ERRCODE_OPERATING) {
         return 1;
     }
-    DWCi_MOV_WH_SetError();
+    DWCi_MOV_WH_SetError(error);
     return 0;
 }
 
-void ov030_0224040c_usa_m2c(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
-        DWCi_MOV_WH_SetError();
+void DWCi_MOV_WH_StateOutEndChildMP(void *arg)
+{
+    if (((WmResult *)arg)->errcode != WM_ERRCODE_SUCCESS) {
+        DWCi_MOV_WH_SetError(((WmResult *)arg)->errcode);
         DWCi_MOV_WH_Finalize();
         return;
     }
-    if (target_02240440() != 0) {
-        return;
+    if (!DWCi_MOV_WH_StateInEndChild()) {
+        DWCi_MOV_WH_ChangeSysState(MOV_WH_ERROR);
     }
-    DWCi_MOV_WH_ChangeSysState(9);
 }
 
-void WHi_MeasureChannel(void (*arg0)(void *), u16 arg1) {
-    WM_MeasureChannel(arg0, 3, 0x11, arg1, 0x1E);
+/* Measures how busy a radio channel is, for 30 milliseconds. */
+int WHi_MeasureChannel(WmCallback callback, u16 channel)
+{
+    return WM_MeasureChannel(callback, 3, 17, channel, 30);
 }
 
-s32 DWCi_MOV_WH_StateInInitialize(void) {
-    DWCi_MOV_WH_ChangeSysState(3);
-    if (CallWithZeroFlag3(M2C_FIELD(&target_022557c4, s32 *, 4) + 0x80, target_02240a14, 2) == 2) {
+int DWCi_MOV_WH_StateInInitialize(void)
+{
+    int error;
+
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_BUSY);
+    error = WM_Initialize(gMovWh.work->wmBuffer, DWCi_MOV_WH_StateOutInitialize_, 2);
+    if (error == WM_ERRCODE_OPERATING) {
         return 1;
     }
-    DWCi_MOV_WH_SetError();
-    DWCi_MOV_WH_ChangeSysState(0xA);
+    DWCi_MOV_WH_SetError(error);
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_FATAL);
     return 0;
 }
 
-void DWCi_MOV_WH_IndicateHandler(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 8) {
+/* Called for the wireless manager's own troubles; 8 stops the DS. */
+void DWCi_MOV_WH_IndicateHandler(void *arg)
+{
+    if (((WmResult *)arg)->errcode != 8) {
         return;
     }
-    DWCi_MOV_WH_ChangeSysState(9);
-    HaltForever();
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_ERROR);
+    OS_Terminate();
 }
 
-void DWCi_MOV_WH_SetJudgeAcceptFunc(s32 arg0) {
-    M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x4C) = arg0;
+/* Sets the function that decides whether a child may connect. */
+void DWCi_MOV_WH_SetJudgeAcceptFunc(void *judge)
+{
+    gMovWh.work->judgeAccept = judge;
 }
 
-void DWCi_MOV_WH_Reset(void) {
-    if (target_0224049c() != 0) {
-        return;
+void DWCi_MOV_WH_Reset(void)
+{
+    if (!DWCi_MOV_WH_StateInReset()) {
+        DWCi_MOV_WH_ChangeSysState(MOV_WH_FATAL);
     }
-    DWCi_MOV_WH_ChangeSysState(0xA);
 }
 
-s32 ov030_02240de4_usa_m2c(void) {
-    if (M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x40) != 1) {
-        HaltForever();
+/* Ends the wireless manager; the link has to be idle. */
+int DWCi_MOV_WH_End(void)
+{
+    if (gMovWh.work->state != MOV_WH_IDLE) {
+        OS_Terminate();
     }
-    DWCi_MOV_WH_ChangeSysState(3);
-    if (WM_End(target_02240500) == 2) {
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_BUSY);
+    if (WM_End(DWCi_MOV_WH_StateOutEnd_) == WM_ERRCODE_OPERATING) {
         return 1;
     }
-    DWCi_MOV_WH_ChangeSysState(9);
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_ERROR);
     return 0;
 }
 
-void DWCi_MOV_WH_GetSharedDataAdr(M2C_UNK arg0) {
-    WM_GetSharedDataAddress(M2C_FIELD(&target_022557c4, s32 *, 4) + 0x13E0, M2C_FIELD(&target_022557c4, s32 *, 4) + 0x1C00, arg0);
+/* What machine `aid` shares with the others. */
+void *DWCi_MOV_WH_GetSharedDataAdr(int aid)
+{
+    return WM_GetSharedDataAddress(gMovWh.work->dataSharing, gMovWh.work->dataSet, aid);
 }
 
-void DWCi_MOV_WH_StateOutInitialize(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 2) != 0) {
-        DWCi_MOV_WH_SetError();
-        DWCi_MOV_WH_ChangeSysState(0xA);
-        return;
-    }
-    if (WM_SetIndCallback(target_022409a8) != 0) {
-        DWCi_MOV_WH_SetError();
-        DWCi_MOV_WH_ChangeSysState(0xA);
-        return;
-    }
-    DWCi_MOV_WH_ChangeSysState(1);
-}
+void DWCi_MOV_WH_StateOutInitialize(void *arg)
+{
+    int error;
 
+    if (((WmResult *)arg)->errcode != WM_ERRCODE_SUCCESS) {
+        DWCi_MOV_WH_SetError(((WmResult *)arg)->errcode);
+        DWCi_MOV_WH_ChangeSysState(MOV_WH_FATAL);
+        return;
+    }
+    error = WM_SetIndCallback(DWCi_MOV_WH_IndicateHandler_);
+    if (error != WM_ERRCODE_SUCCESS) {
+        DWCi_MOV_WH_SetError(error);
+        DWCi_MOV_WH_ChangeSysState(MOV_WH_FATAL);
+        return;
+    }
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_IDLE);
+}

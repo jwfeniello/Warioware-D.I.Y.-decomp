@@ -3,7 +3,7 @@
 #define ClearFieldAndResetCastSprite_021ea334 ov017_021ea334_usa_m2c_abi_sweep_sp2p4_natural
 #define ClearFieldAndResetCastSprite_021ea418 ov017_021ea418_usa_m2c_abi_sweep_sp2p4_natural
 #define ClearFieldAndResetCastSprite_021ea4f8 ov017_021ea4f8_usa_m2c_abi_sweep_sp2p4_natural
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SetEntryAnimation target_02011960
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
@@ -15,9 +15,9 @@ typedef unsigned char u8;
 #define NULL 0
 
 void SetEntryAnimation();
-extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for DynamicCast */
+extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for __dynamic_cast */
 extern u8 gTypeInfoCSprite[];
-void * DynamicCast();
+void * __dynamic_cast();
 
 /* Probably the release callbacks of the four canvas scroll buttons: each
  * follows one StartCanvasScroll* press handler in the binary, stops
@@ -31,7 +31,7 @@ void ClearFieldAndResetCastSprite_021ea254(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirY = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+        entry = __dynamic_cast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;
@@ -46,7 +46,7 @@ void ClearFieldAndResetCastSprite_021ea334(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirY = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+        entry = __dynamic_cast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;
@@ -61,7 +61,7 @@ void ClearFieldAndResetCastSprite_021ea418(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirX = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+        entry = __dynamic_cast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;
@@ -76,7 +76,7 @@ void ClearFieldAndResetCastSprite_021ea4f8(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirX = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+        entry = __dynamic_cast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;

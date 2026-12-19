@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021e3f14 ov004_021e3f14_usa_idavirtual
+#define DrawSceneControls_021e3f14 ov004_021e3f14_usa_idavirtual
 /* NAMES END */
 typedef unsigned int u32;
 #include "wwdiy/company.h"
@@ -20,7 +20,7 @@ struct ControlMethods {
 
 /* Calls virtual slot 8 of the scene's control (a second build of the same
  * function). */
-extern "C" void  CallMember38Virtual08_021e3f14(CompanyScene *scene)
+extern "C" void  DrawSceneControls_021e3f14(CompanyScene *scene)
 {
   ((ControlMethods *)(&scene->base.control))->method_8();
 }

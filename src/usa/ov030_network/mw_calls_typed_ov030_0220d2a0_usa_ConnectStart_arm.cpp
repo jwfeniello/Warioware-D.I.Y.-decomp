@@ -1,41 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConnectStart ov030_0220d2a0_usa_ConnectStart
+#define GetConnectType target_0220d4d4
+#define GetWepKey target_0220d6a8
 #define MI_CpuFill8 target_0209561c
-#define OS_GetTick target_02094654
-#define UnsignedLongLongDivide target_020b3f00
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned long long u64;
-extern "C" u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
-extern "C" int target_0220e588(void *, int), target_0220e0bc(int);
-extern "C" u8 target_020ba8c8[], target_020ba8d0[];
+#include "wwdiy/dwc_core.h"
+
+extern "C" int GetConnectType(AcSearchWork *), GetWepKey(AcSearchWork *, int, AcWepKey *);
 extern "C" void MI_CpuFill8(void *, int, int);
-extern "C" int target_0220d4d4(void *), target_0220d6a8(void *, int, void *);
-struct Bits {
-  unsigned char a : 2, mode : 2, b : 4;
-};
-extern "C" int ConnectStart(u8 *state) {
-  u8 *ap = state + 0x470 + state[0xd13] * 0xc0;
-  state[0xd0d] = target_0220d4d4(state);
-  MI_CpuFill8(state + 0xcb8, 0, 0x52);
-  if (target_0220d6a8(state, state[0xd0d], state + 0xcb8)) {
-    ((Bits *)(state + 0xd0b))->mode = 1;
-    if (((*(unsigned short *)(ap + 0x2c) >> 4) & 1) == 0) {
-      (state + state[0xd13] * 4)[0x444] = 3;
-      return 9;
+
+/* Finds the setting and the WEP key for the chosen candidate. One with a
+ * key where it asks for none, or the other way round, is given up. */
+extern "C" int ConnectStart(AcSearchWork *search) {
+  AcBeacon *beacon = &search->beacons[search->candidateNo];
+  search->connectType = GetConnectType(search);
+  MI_CpuFill8(&search->wepKey, 0, sizeof(AcWepKey));
+  if (GetWepKey(search, search->connectType, &search->wepKey)) {
+    search->sharedKey = 1;
+    if (((beacon->capability >> 4) & 1) == 0) {
+      search->candidates[search->candidateNo].state = AC_RESULT_WRONG_KEY;
+      return AC_PHASE_CONNECT_RETRY;
     }
-    if (state[0xd0d] == 6 && ap[0x15] == 0) {
-      (state + state[0xd13] * 4)[0x444] = 3;
-      return 9;
+    if (search->connectType == AC_TARGET_NWCUSBAP && beacon->ssid[9] == 0) {
+      search->candidates[search->candidateNo].state = AC_RESULT_WRONG_KEY;
+      return AC_PHASE_CONNECT_RETRY;
     }
   } else {
-    ((Bits *)(state + 0xd0b))->mode = 0;
-    if (((*(unsigned short *)(ap + 0x2c) >> 4) & 1) == 1) {
-      (state + state[0xd13] * 4)[0x444] = 3;
-      return 9;
+    search->sharedKey = 0;
+    if (((beacon->capability >> 4) & 1) == 1) {
+      search->candidates[search->candidateNo].state = AC_RESULT_WRONG_KEY;
+      return AC_PHASE_CONNECT_RETRY;
     }
   }
-  state[0xd15] = 0;
-  state[0xd14] = 0;
-  return 8;
+  search->attempts = 0;
+  search->failureReason = 0;
+  return AC_PHASE_CONNECT;
 }

@@ -7,7 +7,7 @@
 #define SetControlVisibility target_0200ea20
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowTimedButtonHint target_02037cf8
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define HandleNoteEditorStopButton target_021e5240
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define LoadUpperScoreBackground target_021ea640
@@ -29,7 +29,7 @@ s32 IsEditedPatternLocked(void);
 void SetControlVisibility(void *, s32);
 void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void ShowTimedButtonHint(void *, void *, s32, s32);
-void MemCopyAsm(void *, u32, u32);
+void MI_CpuCopy8(void *, u32, u32);
 void HandleNoteEditorStopButton(void *, void *);
 void SetSoundEditorPanelFlags_021e6f48(void *, s32);
 void LoadUpperScoreBackground(void *);
@@ -50,7 +50,7 @@ void OpenSongGenerator(NoteEditor *editor, MusicWidget *button) {
     ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
     SetSoundEditorPanelFlags_021e6f48(editor, 1);
     SetControlVisibility(&editor->widgets44D4[3], 0);
-    MemCopyAsm(&gMusicEditSong->patterns[gMusicEditPatternIndex], (u32)&editor->backups[2], sizeof(MusicPattern));
+    MI_CpuCopy8(&gMusicEditSong->patterns[gMusicEditPatternIndex], (u32)&editor->backups[2], sizeof(MusicPattern));
     if ((u32)(editor->playState - 1) <= 1U) {
         HandleNoteEditorStopButton(editor, &editor->widgets44D4[0]);
     }

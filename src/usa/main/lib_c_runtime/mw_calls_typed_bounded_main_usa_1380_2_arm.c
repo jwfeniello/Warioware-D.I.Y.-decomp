@@ -1,19 +1,23 @@
+/* An entry in the list of global objects, see __register_global_object. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RunExitCallbackList main_020b5ed0_usa_typed_bounded
+#define __destroy_global_chain main_020b5ed0_usa_typed_bounded
+#define gGlobalObjects target_021de1c0
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+typedef struct GlobalObject {
+    struct GlobalObject *next;     /* 0x00 */
+    void (*destructor)(void *object, int what); /* 0x04 */
+    void *object;                  /* 0x08 */
+} GlobalObject;
 
-extern u8 target_021de1c0[];
+extern GlobalObject *gGlobalObjects;
 
-void  RunExitCallbackList()
-{
-  int i; 
+/* Destroys the global objects and runs the atexit functions, the last one
+ * made first. */
+void __destroy_global_chain(void) {
+    GlobalObject *entry;
 
-  for ( i = (*(u32 *)target_021de1c0); (*(u32 *)target_021de1c0) != 0; i = (*(u32 *)target_021de1c0) )
-  {
-    (*(u32 *)target_021de1c0) = *(u32 *)i;
-    (*(void ( **)(u32, int))(i + 4))(*(u32 *)(i + 8), -1);
-  }
+    for (entry = gGlobalObjects; gGlobalObjects != 0; entry = gGlobalObjects) {
+        gGlobalObjects = entry->next;
+        entry->destructor(entry->object, -1);
+    }
 }
-

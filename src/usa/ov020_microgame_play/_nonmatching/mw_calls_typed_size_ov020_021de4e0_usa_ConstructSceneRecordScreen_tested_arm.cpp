@@ -4,7 +4,7 @@
 #define ConstructPlayLabel target_021de8a0
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructPalette target_02007930
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructSoundPlayer target_02005b54
 #define ConstructTilemap target_02008c18
@@ -24,7 +24,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gPlayControlVtable[]; /* the control's vtable */
 void ConstructSceneBase(MicrogamePlay *, u8 *vtables);
-void ConstructArrayElements(void *, int count, int size, void (*construct)(void *),
+void __cxa_vec_ctor(void *, int count, int size, void (*construct)(void *),
                             void (*destruct)(void *));
 void ConstructImageBuffer(CanvasSurface *), ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *),
     ConstructSoundPlayer(void *), ConstructPalette(void *), ConstructTilemap(void *),
@@ -69,14 +69,14 @@ extern "C" MicrogamePlay *ConstructMicrogamePlayBase(MicrogamePlay *play, u8 *vt
     ConstructSpriteB(&play->countdown);
     ConstructSpriteB(&play->commandText);
     ConstructDisplayContainerB(&play->list2C2C);
-    ConstructArrayElements(play->widgets2D04, 40, sizeof(PlayWidget), ConstructSpriteB,
+    __cxa_vec_ctor(play->widgets2D04, 40, sizeof(PlayWidget), ConstructSpriteB,
                            DestructSprite);
     ConstructDisplayContainerB(&play->pauseMenu);
-    ConstructArrayElements(play->pauseMenuItems, 3, sizeof(PlayWidget), ConstructSpriteB,
+    __cxa_vec_ctor(play->pauseMenuItems, 3, sizeof(PlayWidget), ConstructSpriteB,
                            DestructSprite);
     ConstructDisplayContainerB(&play->gameOverPanel);
     ConstructDisplayContainerB(&play->scorePanel);
-    ConstructArrayElements(play->scoreButtons, 2, sizeof(PlayWidget), ConstructSpriteB,
+    __cxa_vec_ctor(play->scoreButtons, 2, sizeof(PlayWidget), ConstructSpriteB,
                            DestructSprite);
     ConstructDisplayContainerB(&play->openingList);
     ConstructSpriteB(&play->openingPictures[0]);
@@ -84,9 +84,9 @@ extern "C" MicrogamePlay *ConstructMicrogamePlayBase(MicrogamePlay *play, u8 *vt
     ConstructSpriteB(&play->openingPictures[2]);
     ConstructSpriteB(&play->openingPictures[3]);
     ConstructSpriteB(&play->openingPictures[4]);
-    ConstructArrayElements(play->cartridges, 48, sizeof(PlayButton), ConstructShelfMedia,
+    __cxa_vec_ctor(play->cartridges, 48, sizeof(PlayButton), ConstructShelfMedia,
                            DestructShelfMedia);
-    ConstructArrayElements(play->roundButtons, 8, sizeof(PlayButton), ConstructShelfMedia,
+    __cxa_vec_ctor(play->roundButtons, 8, sizeof(PlayButton), ConstructShelfMedia,
                            DestructShelfMedia);
     ConstructPlayLabel(&play->labels[0]);
     ConstructPlayLabel(&play->labels[1]);

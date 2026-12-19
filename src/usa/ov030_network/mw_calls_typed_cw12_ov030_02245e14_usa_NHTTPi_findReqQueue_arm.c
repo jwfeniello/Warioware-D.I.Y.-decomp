@@ -1,25 +1,25 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_findReqQueue ov030_02245e14_usa_NHTTPi_findReqQueue
+#define gNhttpQueue target_0225586c
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-
-struct Q {
-    struct Q *prev, *next;
-    int id;
-};
-extern struct Q *target_0225586c;
-
-struct Q *ov030_02245e14_usa_NHTTPi_findReqQueue(int id) {
-    struct Q *p;
-    struct Q *head;
-    struct Q *found;
+/* The waiting request with this ID, or 0. */
+HttpQueued *NHTTPi_findReqQueue(int id)
+{
+    HttpQueued *queued;
+    HttpQueued *first;
+    HttpQueued *found;
     found = 0;
-    p = target_0225586c;
-    head = p;
-    if (head) {
-        if (p->id == id)
-            found = p;
+    queued = gNhttpQueue;
+    first = queued;
+    if (first) {
+        if (queued->id == id)
+            found = queued;
         else
-            for (p = p->next; p != head; p = p->next) {
-                if (p->id == id) {
-                    found = p;
+            for (queued = queued->next; queued != first; queued = queued->next) {
+                if (queued->id == id) {
+                    found = queued;
                     break;
                 }
             }

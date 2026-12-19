@@ -7,8 +7,8 @@
 #define SelectMpSender target_0201c9d4
 #define SetMpPacketDestMask target_0201a73c
 #define CompleteMpSendRequest target_0201c3f8
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define DrainReceivedPackets target_0201d3a0
 #define GetMpPeerValue target_0201a64c
 #define QueuePeerStateRecords target_0201bb20
@@ -97,12 +97,12 @@ extern "C" void WirelessUpdate(MpSRMgr *manager) {
         if (manager->myAid == MP_PARENT_AID) {
             manager->field1515 = 1;
         } else {
-            u32 irq = DisableIrq();
+            u32 irq = OS_DisableInterrupts();
             if (manager->field1514 >= 2 && GetMpPeerValue(manager, MP_PARENT_AID) != 0) {
                 manager->field1515 = 1;
                 QueuePeerStateRecords(manager, manager->myAid, 1);
             }
-            SetIrqDisableBit(irq);
+            OS_RestoreInterrupts(irq);
         }
     }
     RemoveMarkedChannelEntries(manager);
@@ -171,7 +171,7 @@ extern "C" void WirelessUpdate(MpSRMgr *manager) {
                 u16 numberBits = number;
                 SetMpPacketNumber(&numberBits, packet, 0);
             }
-            u32 irq = DisableIrq();
+            u32 irq = OS_DisableInterrupts();
             for (u32 k = 0; k < MP_MAX_SEND_REQUESTS; k++) {
                 if (*(MpSendHandle **)((u8 *)manager + (REQUESTS_OFFSET + k * 16)) == 0) {
                     slot = k;
@@ -186,10 +186,10 @@ extern "C" void WirelessUpdate(MpSRMgr *manager) {
             request->packet = number;
             request->id = manager->field162C;
             manager->field162C = manager->field162C == -1 ? 0 : manager->field162C + 1;
-            SetIrqDisableBit(irq);
-            irq = DisableIrq();
+            OS_RestoreInterrupts(irq);
+            irq = OS_DisableInterrupts();
             manager->field1630++;
-            SetIrqDisableBit(irq);
+            OS_RestoreInterrupts(irq);
             if (manager->myAid == MP_PARENT_AID && GetMpPeerMask(manager, 0) == 0) {
                 CompleteMpSendRequest(manager, request->id, 0);
             } else if (WM_SetMPDataToPortEx((void *)Wireless_OnPortSend,

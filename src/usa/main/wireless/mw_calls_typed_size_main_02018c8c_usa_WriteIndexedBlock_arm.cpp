@@ -5,7 +5,7 @@
 #define GetMpHandlePacketNumber target_02018a0c
 #define SetMpHandleProgress target_02018b30
 #define IsExpectedPacket target_02018ba0
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned U;
@@ -17,7 +17,7 @@ U GetMpHandlePacketNumber(MpSimpleRecvHandle *);
 U GetSimpleRecvOffset(MpSimpleRecvHandle *, U packet);
 void SetMpHandleProgress(MpSimpleRecvHandle *, U progress);
 int IsExpectedPacket(MpSimpleRecvHandle *, U packet);
-void MemCopyAsm(const void *source, void *destination, U size);
+void MI_CpuCopy8(const void *source, void *destination, U size);
 }
 /* std::min, as a reference like the matched code has it. */
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }
@@ -34,7 +34,7 @@ extern "C" void ReceiveSimplePacket(MpSimpleRecvHandle *receiver, u8 *data, U si
     U count = smaller(receiver->bufferSize - offset, size);
     if (!count)
       MpAssertFailed(829);
-    MemCopyAsm(data, receiver->buffer + offset, count);
+    MI_CpuCopy8(data, receiver->buffer + offset, count);
     if (base->packetIndex >= base->windowSize)
       MpAssertFailed(834);
     ++base->packetIndex;

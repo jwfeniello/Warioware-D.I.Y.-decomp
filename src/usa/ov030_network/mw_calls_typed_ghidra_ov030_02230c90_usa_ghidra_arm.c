@@ -1,22 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define sceneoptmovdisconnect_wait ov030_02230c90_usa_ghidra
+#define gDwcUtilMoveNoticeFrames target_0225571c
+#define DWCUtilTimedNotice_FadeOut target_02230bf0
 #define DWCi_ChangeScene target_0222de28
 /* NAMES END */
+#include "wwdiy/dwc_util.h"
 
-typedef unsigned char u8;
+void DWCUtilTimedNotice_FadeOut(void);
 
-typedef int bool;
-extern u8 target_0225571c[];
-extern void DWCi_ChangeScene();
-extern void target_02230bf0();
-
-void ov030_02230c90_usa_ghidra(void)
-
-{
-  (*(u8 *)target_0225571c) = (*(u8 *)target_0225571c) + 1;
-  if ((*(u8 *)target_0225571c) < 0x78) {
-    return;
-  }
-  DWCi_ChangeScene(target_02230bf0);
-  return;
+/* Shows the notice for two seconds. */
+void sceneoptmovdisconnect_wait(void) {
+    gDwcUtilMoveNoticeFrames = gDwcUtilMoveNoticeFrames + 1;
+    if (gDwcUtilMoveNoticeFrames < 0x78) {
+        return;
+    }
+    DWCi_ChangeScene(DWCUtilTimedNotice_FadeOut);
 }
-

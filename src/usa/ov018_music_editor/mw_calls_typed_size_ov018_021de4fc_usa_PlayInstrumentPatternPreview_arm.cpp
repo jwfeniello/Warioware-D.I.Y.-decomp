@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayInstrumentPatternPreview ov018_021de4fc_usa_PlayInstrumentPatternPreview
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetVolume target_0208c368
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
@@ -13,12 +13,12 @@ extern "C" {
 extern u8 target_021fb128[]; /* volume index -> volume {0, 32, 64, 96, 127} */
 extern s8 target_021fb120[]; /* pan index -> pan */
 void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
-    SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, unsigned short);
+    NNS_SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, unsigned short);
 int _s32_div_f(int, int);
 }
 
 #define FULL_VOLUME 127
-#define ALL_TRACKS 0xFFFF /* track mask for SndPlayerSetTrackPan */
+#define ALL_TRACKS 0xFFFF /* track mask for NNS_SndPlayerSetTrackPan */
 
 /* Plays `note` of melodic track `track` of song pattern `pattern` on
  * `player`: the sequence archive is instrument / 8, the sequence
@@ -35,7 +35,7 @@ extern "C" void PlayInstrumentPatternPreview(
                   (instrument % MUSIC_INSTRUMENT_GROUP) * MUSIC_NOTE_SLOTS + note);
   if (fixedVolume) {
     NNS_SndPlayerSetVolume(player, FULL_VOLUME);
-    SndPlayerSetTrackPan(player, ALL_TRACKS, 0);
+    NNS_SndPlayerSetTrackPan(player, ALL_TRACKS, 0);
   } else {
     unsigned volume;
     int index = (u8)data->volume[track];
@@ -44,7 +44,7 @@ extern "C" void PlayInstrumentPatternPreview(
     else
       volume = target_021fb128[index];
     NNS_SndPlayerSetVolume(player, volume);
-    SndPlayerSetTrackPan(player, ALL_TRACKS, target_021fb120[(u8)data->pan[track]]);
+    NNS_SndPlayerSetTrackPan(player, ALL_TRACKS, target_021fb120[(u8)data->pan[track]]);
   }
   NNS_SndPlayerSetTempoRatio(player, _s32_div_f(MUSIC_TEMPO_BPM(tempo) * 256, 120));
 }

@@ -6,7 +6,7 @@
 #define GetGameSalesYesterday target_021ebdd8
 #define AllocWithFlags target_02002730
 #define CollectScoredMenuEntries target_021ebc28
-#define QSort target_020ab0b0
+#define qsort target_020ab0b0
 #define CopyRankEntry target_021eb97c
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
@@ -18,7 +18,7 @@ extern u8 gSaveManager[];
 void IsRankableItem(), GetGameSalesYesterday(), CompareScoreRecords();
 ShopRankEntry *AllocWithFlags(int, int);
 unsigned CollectScoredMenuEntries(ShopScene *, u8 *, ShopRankEntry *, int, void (*)(), void (*)());
-void QSort(ShopRankEntry *, unsigned, int, void (*)()),
+void qsort(ShopRankEntry *, unsigned, int, void (*)()),
     CopyRankEntry(ShopRankEntry *, ShopRankEntry *), FreeHeapLocked(ShopRankEntry *);
 }
 
@@ -40,7 +40,7 @@ extern "C" void BuildTopFiveMenuEntries(ShopScene *scene, int kind, u8 *save) {
     scene->topFive[i].index = -1;
   unsigned count = CollectScoredMenuEntries(scene, save, entries, kind,
                                             IsRankableItem, GetGameSalesYesterday);
-  QSort(entries, count, sizeof(ShopRankEntry), CompareScoreRecords);
+  qsort(entries, count, sizeof(ShopRankEntry), CompareScoreRecords);
   for (int i = 0; i < count && i < SHOP_TOP_FIVE; i++) {
     CopyRankEntry(&scene->topFive[i], entries + i);
     if (!scene->topFive[i].value)

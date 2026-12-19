@@ -4,14 +4,14 @@
 #define ClearComic main_020320d0_usa_m2c
 #define ClearComicB main_02032160_usa_m2c
 #define InitBlankRecord target_02031ebc
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define CopyMusicPattern target_02031da4
 /* NAMES END */
 #include "wwdiy/music.h"
 
 void CopyMusicPattern();                   /* (to, from) */
 void InitBlankRecord();
-void MemFill32();
+void MIi_CpuClearFast();
 
 #define COMIC_SIZE 0x3800                  /* GetCreationSize(SAVE_KIND_COMIC) */
 #define SONG_PATTERN(song, i) (&((MusicSong *)(song))->patterns[i])
@@ -29,10 +29,10 @@ void ClearRecord(void) {
 
 /* Clear a comic, header included. Two copies of the same function. */
 void ClearComic(void *comic) {
-    MemFill32(0, comic, COMIC_SIZE);
+    MIi_CpuClearFast(0, comic, COMIC_SIZE);
 }
 
 /* The second copy. */
 void ClearComicB(void *comic) {
-    MemFill32(0, comic, COMIC_SIZE);
+    MIi_CpuClearFast(0, comic, COMIC_SIZE);
 }

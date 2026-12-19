@@ -29,12 +29,12 @@ usa	main	func_020b4c00	0x20b4c00	arm	28	main_020b4c00_usa_angr
 usa	main	func_02002efc	0x2002efc	arm	344	main_02002efc_usa_WriteCardPages
 usa	main	func_02037ad4	0x2037ad4	arm	256	main_02037ad4_usa_DrawNumberAlt
 usa	main	func_0203d4f4	0x203d4f4	arm	108	main_0203d4f4_usa_RecoveredRoutine
-usa	main	func_02062b8c	0x2062b8c	arm	368	main_02062b8c_usa_field_method
+usa	main	gpiDisconnectCleanupProfile	0x2062b8c	arm	368	main_02062b8c_usa_field_method
 usa	main	func_02039d4c	0x2039d4c	arm	80	main_02039d4c_usa_IncrementCounter
 usa	ov002	func_ov002_021eb3c0	0x21eb3c0	arm	60	ov002_021eb3c0_usa_ClearModeInputFlag_v0
 usa	main	func_0201fc80	0x201fc80	arm	372	main_0201fc80_usa_optimizer_match
 usa	ov018	func_ov018_021ef460	0x21ef460	arm	336	ov018_021ef460_usa_ShowPatternSlotSelection_v0
-usa	ov030	func_ov030_0220e588	0x220e588	arm	196	ov030_0220e588_usa_Function
+usa	ov030	NextSearchCheck	0x220e588	arm	196	ov030_0220e588_usa_Function
 usa	main	func_0203c69c	0x203c69c	arm	144	main_0203c69c_usa_Function
 usa	main	func_0203f0ac	0x203f0ac	arm	136	main_0203f0ac_usa_ghidra_callback
 usa	main	func_020211f4	0x20211f4	arm	328	main_020211f4_usa_Function
@@ -80,7 +80,7 @@ usa	ov002	func_ov002_021e69a8	0x21e69a8	arm	1760	ov002_021e69a8_usa_LoadMenuScre
 usa	ov007	func_ov007_021e3cb0	0x21e3cb0	arm	656	ov007_021e3cb0_usa_DrawRecordListRow_v0
 usa	ov005	func_ov005_021e5da0	0x21e5da0	arm	60	ov005_021e5da0_usa_ResetTransferWidgets
 usa	ov005	func_ov005_021e4224	0x21e4224	arm	292	ov005_021e4224_usa_SetUpTransferMenuPrompt_v0
-usa	ov030	func_ov030_0221a324	0x221a324	arm	560	ov030_0221a324_usa_optimizer_match
+usa	ov030	DWCi_GPGetInfoCallback_RecvBuddyRequest	0x221a324	arm	560	ov030_0221a324_usa_optimizer_match
 usa	ov017	func_ov017_021e80e4	0x21e80e4	arm	1204	ov017_021e80e4_usa_Function
 usa	main	func_020208ec	0x20208ec	arm	272	main_020208ec_usa_relations_v0
 usa	ov005	func_ov005_021efbbc	0x21efbbc	arm	116	ov005_021efbbc_usa_HasMatchingTransferRecord
@@ -105,7 +105,7 @@ usa	ov019	func_ov019_021fb614	0x21fb614	arm	356	ov019_021fb614_usa_RefreshEditor
 usa	main	func_02039a64	0x2039a64	arm	372	main_02039a64_usa_Function
 usa	ov005	func_ov005_021ef5dc	0x21ef5dc	arm	336	ov005_021ef5dc_usa_FindTransferSlotIdentifier_v5
 usa	main	func_02017370	0x2017370	arm	628	main_02017370_usa_TickTicker
-usa	ov030	func_ov030_02212560	0x2212560	arm	224	ov030_02212560_usa_narrow_args
+usa	ov030	DWC_Netcheck_Create	0x2212560	arm	224	ov030_02212560_usa_narrow_args
 usa	ov017	func_ov017_021ef030	0x21ef030	arm	1428	ov017_021ef030_usa_paired_context_v0
 usa	main	func_020204f4	0x20204f4	arm	172	main_020204f4_usa_HandleDisconnectEvent
 usa	ov017	func_ov017_021f2358	0x21f2358	arm	788	ov017_021f2358_usa_Function

@@ -4,7 +4,7 @@
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define gTutorialBalloonVtable target_020c2164
 #define InitTextStringBuffer target_0200c034
 #define ConstructDisplayContainer target_0200fe84
@@ -21,7 +21,7 @@ void InitTextStringBuffer(MenuTextBuffer *);
 void ConstructDisplayContainer(MenuList *);  /* for a base class */
 void ConstructDisplayContainerB(MenuList *); /* for a member */
 void ConstructSpriteB(MenuSprite *);
-void ConstructArrayElements(void *, int count, int size, void *construct, void *destruct);
+void __cxa_vec_ctor(void *, int count, int size, void *construct, void *destruct);
 }
 
 /* Constructs the tutorial balloon (CTutorialBalloon, SceneBase.panel): the
@@ -43,10 +43,10 @@ extern "C" TutorialBalloon *ConstructTutorialBalloon(TutorialBalloon *balloon) {
     ConstructSpriteB(&balloon->nextIcon);
     ConstructSpriteB(&balloon->sprite918);
     ConstructDisplayContainerB(&balloon->pointer);
-    ConstructArrayElements(balloon->pointerSprites, 2, sizeof(MenuSprite),
+    __cxa_vec_ctor(balloon->pointerSprites, 2, sizeof(MenuSprite),
                            (void *)ConstructSpriteB, (void *)DestructSprite);
     ConstructDisplayContainerB(&balloon->groupE40);
-    ConstructArrayElements(balloon->spritesF18, 3, sizeof(MenuSprite), (void *)ConstructSpriteB,
+    __cxa_vec_ctor(balloon->spritesF18, 3, sizeof(MenuSprite), (void *)ConstructSpriteB,
                            (void *)DestructSprite);
     InitTextStringBuffer(&balloon->text);
     balloon->subTiles = 0;

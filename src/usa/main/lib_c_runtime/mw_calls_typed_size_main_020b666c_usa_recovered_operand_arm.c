@@ -1,33 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreUnwindRegisters main_020b666c_usa_recovered_operand
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
-s32 RestoreUnwindRegisters(void *arg0) {
-    s32 temp_ip;
-    s32 *var_lr;
-    s32 var_r4;
-    s32 var_r2;
+#define SAVED_ARGUMENTS_SIZE 16    /* r0 to r3 */
+#define REGISTER_LR 14
 
-    temp_ip = M2C_FIELD(arg0, s32 *, 0x60);
-    var_r4 = 0xF;
-    if (M2C_FIELD(arg0, u8 *, 0x6A) != 0) {
-        var_r2 = 0x10;
+/* Undoes a function's entry code: takes the registers it saved off the stack.
+ * Afterwards the state is that of the caller; returns the address there. */
+u32 RestoreUnwindRegisters(ThrowState *state) {
+    int frameSize;
+    u32 *saved;
+    int number;
+    int arguments;
+
+    frameSize = state->frameSize;
+    number = 15;
+    if (state->savesArguments) {
+        arguments = SAVED_ARGUMENTS_SIZE;
     } else {
-        var_r2 = 0;
+        arguments = 0;
     }
-    var_lr = (M2C_FIELD(arg0, s32 *, 0x18) + temp_ip) - var_r2;
+    saved = (u32 *)((u32)state->frame + frameSize - arguments);
     do {
-        if (M2C_FIELD(arg0, u16 *, 0x68) & (1 << var_r4)) {
-            --var_lr;
-            M2C_FIELD((arg0 + (var_r4 * 4)), s32 *, 0x1C) = (s32) *var_lr;
+        if (state->savedRegisters & (1 << number)) {
+            --saved;
+            state->registers[number] = *saved;
         }
-        var_r4 -= 1;
-    } while (var_r4 >= 0);
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) + temp_ip);
-    return M2C_FIELD(arg0, s32 *, 0x54);
+        number -= 1;
+    } while (number >= 0);
+    state->stackPointer = state->frame + frameSize;
+    return state->registers[REGISTER_LR];
 }

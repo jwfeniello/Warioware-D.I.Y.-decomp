@@ -4,7 +4,7 @@
 #define DeleteFriendAt target_02024eac
 #define TransferAssertFailed target_02020b8c
 #define GetFriendRecordFlags target_020249b4
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
 
@@ -15,7 +15,7 @@ void TransferAssertFailed(int);
 int target_02218f98();             /* probably DWC_CanChangeFriendList */
 int GetFriendRecordFlags(TransferFriend *);
 int IsSameFriend(TransferUserData *, TransferFriend *, TransferFriend *);
-void DeleteFriendAt(TransferWorker *, unsigned), MemCopyAsm(void *, void *, unsigned);
+void DeleteFriendAt(TransferWorker *, unsigned), MI_CpuCopy8(void *, void *, unsigned);
 }
 
 /* Writes a friend record into entry `index` of the friend list, clearing
@@ -37,7 +37,7 @@ extern "C" int SetFriendAt(TransferWorker *worker, TransferFriend *entry, int in
         IsSameFriend(worker->userData, &worker->friends[i], entry))
       DeleteFriendAt(worker, i);
   if (index >= 0 && index < (int)worker->friendCount) {
-    MemCopyAsm(entry, &worker->friends[index], sizeof(TransferFriend));
+    MI_CpuCopy8(entry, &worker->friends[index], sizeof(TransferFriend));
     worker->notice = 1;
     worker->noticeChanged = 1;
     return 0;

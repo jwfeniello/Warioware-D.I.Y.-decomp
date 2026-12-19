@@ -1,26 +1,27 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CheckDifferChannelStart ov030_0220dea4_usa_local
+/* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-u8 ov030_0220dea4_usa_local(void *arg0) {
-    u8 temp_ip;
-    u8 var_r2;
-    u8 var_r3;
+/* The first candidate that is still to be found on its own channel. */
+u8 CheckDifferChannelStart(AcSearchWork *search) {
+    u8 count;
+    u8 i;
+    u8 first;
 
-    temp_ip = M2C_FIELD(arg0, u8 *, 0xD12);
-    var_r3 = 0;
-    var_r2 = 0;
-    if ((u32) temp_ip > (u32) var_r3) {
-loop_1:
-        if (((u32) (M2C_FIELD((arg0 + (var_r2 * 4)), u8 *, 0x447) << 0x18) >> 0x1F) == 0) {
-            var_r3 = var_r2;
+    count = search->candidateCount;
+    first = 0;
+    i = 0;
+    if ((u32) count > (u32) first) {
+next:
+        if (search->candidates[i].found == 0) {
+            first = i;
         } else {
-            var_r2 += 1;
-            if ((u32) var_r2 < (u32) temp_ip) {
-                goto loop_1;
+            i += 1;
+            if ((u32) i < (u32) count) {
+                goto next;
             }
         }
     }
-    return var_r3;
+    return first;
 }
-

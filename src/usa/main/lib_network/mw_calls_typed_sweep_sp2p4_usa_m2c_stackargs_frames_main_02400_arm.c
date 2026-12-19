@@ -1,70 +1,69 @@
+/* GameSpy ghttp: the SSL handshake of a request. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ghiDoSecuringSession main_0205c2c4_usa_m2c_stackargs_sweep_sp2p4_frame_408
 #define ghiAppendDataToBuffer target_02056f1c
+#define ghiSendBufferedData target_02057324
 #define ghiDecryptReceivedData target_0205756c
 #define ghiDoReceive target_020576ac
+#define ghiResetBuffer target_02057304
+#define ghiCallProgressCallback target_020574bc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
+
 #define NULL 0
 
-s32 ghiAppendDataToBuffer(void *, M2C_UNK *, s32);
-s32 target_02057324(void *);
-s32 ghiDecryptReceivedData(void *);
-s32 ghiDoReceive(void *, u8 *, s32 *);
-void target_02057304(void *);
-void target_020574bc(void *, u8 *, u8 *);
+int ghiAppendDataToBuffer(GHIBuffer *buffer, const char *data, int length);
+int ghiSendBufferedData(GHIConnection *connection);
+int ghiDecryptReceivedData(GHIConnection *connection);
+int ghiDoReceive(GHIConnection *connection, char *buffer, int *length);
+void ghiResetBuffer(GHIBuffer *buffer);
+void ghiCallProgressCallback(GHIConnection *connection, const char *data, int length);
 
-void ghiDoSecuringSession(void *arg0) {
+#define RECEIVE_SIZE 0x401
+
+/* GHTTPSecuringSession: starts a session if there is none yet, sends what the
+ * handshake produced and feeds it what arrives until the session stands. */
+void ghiDoSecuringSession(GHIConnection *connection)
+{
     struct {
-        s32 sp0;
-        u8 sp4;
-        u8 pad_5[1027];
-    } frame;
+        int length;
+        char data[RECEIVE_SIZE + 3];
+    } received;
+    int result;
 
-    s32 temp_r0;
-
-    if ((M2C_FIELD(arg0, s32 *, 0x198) == 0) && (M2C_FIELD(arg0, s32 (**)(void *, void *), 0x1A0)(arg0, arg0 + 0x190) == 3)) {
-        M2C_FIELD(arg0, s32 *, 0x120) = 1;
-        M2C_FIELD(arg0, s32 *, 0x3C) = 0x11;
+    if (connection->encryptor.initialized == 0 &&
+        connection->encryptor.init(connection, &connection->encryptor) ==
+            GHIEncryptionResult_Error) {
+        connection->completed = 1;
+        connection->result = GHTTPEncryptionError;
         return;
     }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x64) < (s32) M2C_FIELD(arg0, s32 *, 0x60)) {
-        if (target_02057324(arg0) == 0) {
+    if (connection->sendBuffer.position < connection->sendBuffer.length) {
+        if (ghiSendBufferedData(connection) == 0)
             return;
-        }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x64) < (s32) M2C_FIELD(arg0, s32 *, 0x60)) {
+        if (connection->sendBuffer.position < connection->sendBuffer.length)
             return;
-        }
-        target_02057304(arg0 + 0x54);
-        goto block_9;
+        ghiResetBuffer(&connection->sendBuffer);
     }
-block_9:
-    frame.sp0 = 0x401;
-    temp_r0 = ghiDoReceive(arg0, &frame.sp4, &frame.sp0);
-    if ((u32) (temp_r0 - 2) <= 1U) {
-        M2C_FIELD(arg0, s32 *, 0x120) = 1;
-        M2C_FIELD(arg0, s32 *, 0x3C) = 0x11;
+    received.length = RECEIVE_SIZE;
+    result = ghiDoReceive(connection, received.data, &received.length);
+    if (result == GHIError || result == GHIConnClosed) {
+        connection->completed = 1;
+        connection->result = GHTTPEncryptionError;
         return;
     }
-    if (temp_r0 != 0) {
+    if (result != GHIRecvData)
+        return;
+    if (ghiAppendDataToBuffer(&connection->decodeBuffer, received.data,
+                              received.length) == 0)
+        return;
+    if (ghiDecryptReceivedData(connection) == 0) {
+        connection->completed = 1;
+        connection->result = GHTTPEncryptionError;
         return;
     }
-    if (ghiAppendDataToBuffer(arg0 + 0xC0, (s32 *) &frame.sp4, frame.sp0) == 0) {
+    if (connection->encryptor.sessionEstablished == 0)
         return;
-    }
-    if (ghiDecryptReceivedData(arg0) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x120) = 1;
-        M2C_FIELD(arg0, s32 *, 0x3C) = 0x11;
-        return;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x19C) == 0) {
-        return;
-    }
-    M2C_FIELD(arg0, s32 *, 0x10) = 5;
-    target_020574bc(arg0, NULL, NULL);
+    connection->state = GHTTPSendingRequest;
+    ghiCallProgressCallback(connection, NULL, 0);
 }
-

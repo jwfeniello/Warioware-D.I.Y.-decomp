@@ -1,63 +1,48 @@
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define dwc_ac_wcm_AddList ov030_0220cf60_usa_parameter_types
+#define SetDataListTail target_0220d028
+#define UpDateList target_0220d074
+/* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-struct Data_func_ov030_0220cf60_arg3 {
-    u8 padding_0[3346];
-    u8 field_d12;
-};
-struct Data_func_ov030_0220d028_arg3 {
-    u8 padding_0[1133];
-    u8 field_46d;
-    u8 field_46e;
-    u8 field_46f;
-};
-struct Data_func_ov030_0220d028_arg1 {
-    u8 padding_0[2];
-    u16 field_2;
-};
-struct Data_func_ov030_0220d074_arg1 {
-    u8 padding_0[2];
-    u16 field_2;
-};
-void target_0220d028(u8, struct Data_func_ov030_0220d028_arg1 *, u8, struct Data_func_ov030_0220d028_arg3 *);
-void target_0220d074(s32, struct Data_func_ov030_0220d074_arg1 *, u8, void *);
+void SetDataListTail(u8, AcBeacon *, u8, AcSearchWork *);
+void UpDateList(s32, AcBeacon *, u8, AcSearchWork *);
 
-s32 ov030_0220cf60_usa_parameter_types(int arg0, s32 *arg1, u8 arg2, struct Data_func_ov030_0220cf60_arg3 *arg3) {
-    s32 var_r3;
-    s32 var_r4;
-    u8 *var_ip;
-    u8 temp_r0;
-    u8 temp_r5;
+/* Adds a beacon to the candidates, or updates the entry with its address.
+ * Returns the entry's number; a new one is put at the end (10). */
+s32 dwc_ac_wcm_AddList(int type, AcBeacon *beacon, u8 channel, AcSearchWork *search) {
+    s32 i;
+    s32 index;
+    u8 *bssid;                 /* of candidate i */
+    u8 newCount;
+    u8 count;
 
-    temp_r5 = arg3->field_d12;
-    var_r4 = -1;
-    var_r3 = 0;
-    if ((s32) temp_r5 > 0) {
-        var_ip = &arg3->padding_0[0x74] + 0x400;
-loop_2:
-        if ((M2C_FIELD(arg1, u8 *, 4) == M2C_FIELD(var_ip, u8 *, 0)) && (M2C_FIELD(arg1, u8 *, 5) == M2C_FIELD(var_ip, u8 *, 1)) && (M2C_FIELD(arg1, u8 *, 6) == M2C_FIELD(var_ip, u8 *, 2)) && (M2C_FIELD(arg1, u8 *, 7) == M2C_FIELD(var_ip, u8 *, 3)) && (M2C_FIELD(arg1, u8 *, 8) == M2C_FIELD(var_ip, u8 *, 4)) && (M2C_FIELD(arg1, u8 *, 9) == M2C_FIELD(var_ip, u8 *, 5))) {
-            var_r4 = var_r3;
+    count = search->candidateCount;
+    index = -1;
+    i = 0;
+    if ((s32) count > 0) {
+        bssid = search->beacons[0].bssid;
+next:
+        if ((beacon->bssid[0] == bssid[0]) && (beacon->bssid[1] == bssid[1]) && (beacon->bssid[2] == bssid[2]) &&
+            (beacon->bssid[3] == bssid[3]) && (beacon->bssid[4] == bssid[4]) && (beacon->bssid[5] == bssid[5])) {
+            index = i;
         } else {
-            var_r3 += 1;
-            var_ip += 0xC0;
-            if (var_r3 < (s32) temp_r5) {
-                goto loop_2;
+            i += 1;
+            bssid += 0xC0;
+            if (i < (s32) count) {
+                goto next;
             }
         }
     }
-    if (var_r4 == -1) {
-        target_0220d028(arg0, (struct Data_func_ov030_0220d028_arg1 *) arg1, arg2, (struct Data_func_ov030_0220d028_arg3 *) arg3);
-        temp_r0 = arg3->field_d12;
-        var_r4 = 0xA;
-        if ((u32) temp_r0 < 0xAU) {
-            arg3->field_d12 = temp_r0 + 1;
+    if (index == -1) {
+        SetDataListTail(type, beacon, channel, search);
+        newCount = search->candidateCount;
+        index = AC_CANDIDATE_MAX;
+        if ((u32) newCount < AC_CANDIDATE_MAX) {
+            search->candidateCount = newCount + 1;
         }
     } else {
-        target_0220d074(var_r4, (struct Data_func_ov030_0220d074_arg1 *) arg1, arg2, arg3);
+        UpDateList(index, beacon, channel, search);
     }
-    return var_r4;
+    return index;
 }
-

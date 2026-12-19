@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallVirtualSlot3OnMember_021df210 ov020_021df210_usa_idavirtual
+#define RunSceneControls_021df210 ov020_021df210_usa_idavirtual
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 
@@ -15,7 +15,7 @@ struct SceneControl {
 
 /* Scene vtable slot 5: calls slot 3 of the control with the virtual base's
  * field +0x1C (PLAY_VIRTUAL_BASE_TIME). */
-extern "C" void CallVirtualSlot3OnMember_021df210(MicrogamePlay *play)
+extern "C" void RunSceneControls_021df210(MicrogamePlay *play)
 {
   ((SceneControl *)play->control)->slot3(
       *(int *)((unsigned char *)play + PLAY_VIRTUAL_BASE_OFFSET(play) + PLAY_VIRTUAL_BASE_TIME));

@@ -1,89 +1,98 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_GPGetInfoCallback_RecvBuddyRequest ov030_0221a324_usa_optimizer_match
+#define gFriendState target_02252a08
+#define DWC_GetFriendDataType target_02244edc
 #define DWCi_GetUserData target_02218530
 #define gpAuthBuddyRequest target_0205d9e0
+#define DWCi_Acc_SetBuddyFlag target_02244f70
+#define DWCi_Acc_SetFlag4 target_02244fa0
+#define DWC_IsBuddyFriendData target_02244e10
 #define gpDenyBuddyRequest target_0205da30
 #define OS_SNPrintf target_02092cfc
 #define DWC_SetGsProfileId target_02245758
 #define DWC_LoginIdToUserName target_0224578c
+#define gGameCodeFormat target_02250840
 #define memcmp target_020a8d1c
 #define strcmp target_020ab570
+#define DWCi_GPSendBuddyRequest target_02219f1c
 #define DWC_GetGsProfileId target_02245634
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
-M2C_UNK gpAuthBuddyRequest();
-M2C_UNK gpDenyBuddyRequest();
-M2C_UNK OS_SNPrintf();
-M2C_UNK target_02244f70();
-M2C_UNK target_02244fa0();
-M2C_UNK DWC_SetGsProfileId();
-M2C_UNK DWC_LoginIdToUserName();
-extern M2C_UNK target_02250840;
-extern M2C_UNK target_02252a08;
+void gpAuthBuddyRequest();
+void gpDenyBuddyRequest();
+void OS_SNPrintf();
+void DWCi_Acc_SetBuddyFlag();
+void DWCi_Acc_SetFlag4();
+void DWC_SetGsProfileId();
+void DWC_LoginIdToUserName();
+extern char gGameCodeFormat[]; /* "%c%c%c%c" */
+extern FriendState gFriendState;
 s32 memcmp();
 unsigned short strcmp();
-s32 target_02219f1c();
-s32 target_02244e10();
-s32 target_02244edc();
+s32 DWCi_GPSendBuddyRequest();
+s32 DWC_IsBuddyFriendData();
+s32 DWC_GetFriendDataType();
 s32 DWC_GetGsProfileId();
-void * DWCi_GetUserData();
+DwcUserData *DWCi_GetUserData();
+
+/* Friend number i, by its offset i * 0xC. */
+#define FRIEND ((s32) gFriendState.control->friends + offset)
 
 #pragma optimize_for_size off
-void ov030_0221a324_usa_optimizer_match(M2C_UNK arg0, void *arg1) {
-    struct { u8 bytes[23]; } sp11;
-    struct { u8 bytes[5]; } spC;
-    s32 temp_r8;
-    s32 var_r5;
-    s32 var_r6;
-    s32 var_r7;
-    u32 temp_r1_2;
-    void *temp_r1;
 
-    var_r6 = 0;
-    if (M2C_FIELD(arg1, s32 *, 0) != 0) {
+/* The profile of somebody who wants to be a buddy: he is accepted if he is
+ * on the friend list (and plays this game), and asked back; else denied. */
+void DWCi_GPGetInfoCallback_RecvBuddyRequest(void *connection, GpInfo *info) {
+    struct { u8 bytes[23]; } userName;
+    struct { u8 bytes[5]; } gameCodeText;
+    s32 profileId;
+    s32 i;
+    s32 accepted;
+    s32 offset;
+    u32 gameCode;
+
+    accepted = 0;
+    if (info->result != 0) {
         return;
     }
-    var_r5 = 0;
-    if ((s32) M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x14) > 0) {
-        var_r7 = 0;
+    i = 0;
+    if (gFriendState.control->friendCount > 0) {
+        offset = 0;
         do {
-            if (target_02244edc(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7) == 1) {
-                DWC_LoginIdToUserName(DWCi_GetUserData(), M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, &sp11);
-                if (strcmp(&sp11, arg1 + 0x8E) == 0) {
-                    gpAuthBuddyRequest(arg0, M2C_FIELD(arg1, s32 *, 4));
-                    DWC_SetGsProfileId(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, M2C_FIELD(arg1, s32 *, 4));
-                    target_02244f70(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, 1);
-                    if (target_02244e10(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7) != 0) {
-                        target_02244fa0(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, 1);
+            if (DWC_GetFriendDataType(FRIEND) == FRIEND_DATA_LOGIN_ID) {
+                DWC_LoginIdToUserName(DWCi_GetUserData(), FRIEND, &userName);
+                if (strcmp(&userName, info->userName) == 0) {
+                    gpAuthBuddyRequest(connection, info->profileId);
+                    DWC_SetGsProfileId(FRIEND, info->profileId);
+                    DWCi_Acc_SetBuddyFlag(FRIEND, 1);
+                    if (DWC_IsBuddyFriendData(FRIEND) != 0) {
+                        DWCi_Acc_SetFlag4(FRIEND, 1);
                     }
-                    var_r6 = 1;
+                    accepted = 1;
                 }
-            } else if ((target_02244edc(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7) == 3) || (target_02244edc(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7) == 2)) {
-                temp_r1_2 = M2C_FIELD(DWCi_GetUserData(), u32 *, 0x24);
-                OS_SNPrintf(&spC, 5, &target_02250840, (u8) (temp_r1_2 >> 0x18), (s32) (u8) (temp_r1_2 >> 0x10), (s32) (u8) (temp_r1_2 >> 8), (s32) (u8) temp_r1_2);
-                s32 field_value_33;
-                field_value_33 = M2C_FIELD(arg1, s32 *, 4);
-                temp_r8 = field_value_33;
-                if ((temp_r8 == DWC_GetGsProfileId(DWCi_GetUserData(), M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7)) && (memcmp(&spC, arg1 + 0x97, 4) == 0)) {
-                    gpAuthBuddyRequest(arg0, temp_r8);
-                    target_02244f70(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, 1);
-                    if (target_02244e10(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7) != 0) {
-                        target_02244fa0(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r7, 1);
+            } else if ((DWC_GetFriendDataType(FRIEND) == FRIEND_DATA_PROFILE_ID) || (DWC_GetFriendDataType(FRIEND) == FRIEND_DATA_FRIEND_KEY)) {
+                gameCode = DWCi_GetUserData()->gameCode;
+                OS_SNPrintf(&gameCodeText, 5, gGameCodeFormat, (u8) (gameCode >> 0x18), (s32) (u8) (gameCode >> 0x10), (s32) (u8) (gameCode >> 8), (s32) (u8) gameCode);
+                s32 infoProfileId;
+                infoProfileId = info->profileId;
+                profileId = infoProfileId;
+                if ((profileId == DWC_GetGsProfileId(DWCi_GetUserData(), FRIEND)) && (memcmp(&gameCodeText, info->userName + 9, 4) == 0)) {
+                    gpAuthBuddyRequest(connection, profileId);
+                    DWCi_Acc_SetBuddyFlag(FRIEND, 1);
+                    if (DWC_IsBuddyFriendData(FRIEND) != 0) {
+                        DWCi_Acc_SetFlag4(FRIEND, 1);
                     }
-                    var_r6 = 1;
+                    accepted = 1;
                 }
             }
-            var_r7 += 0xC;
-            var_r5 += 1;
-        } while (var_r5 < (s32) M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x14));
+            offset += 0xC;
+            i += 1;
+        } while (i < gFriendState.control->friendCount);
     }
-    if (var_r6 != 0) {
-        target_02219f1c(M2C_FIELD(arg1, s32 *, 4));
+    if (accepted != 0) {
+        DWCi_GPSendBuddyRequest(info->profileId);
         return;
     }
-    gpDenyBuddyRequest(arg0, M2C_FIELD(arg1, s32 *, 4));
+    gpDenyBuddyRequest(connection, info->profileId);
 }

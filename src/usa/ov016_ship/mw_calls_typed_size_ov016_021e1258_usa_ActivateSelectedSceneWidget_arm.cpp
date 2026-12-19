@@ -4,7 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define StartMotionDelay target_0200f274
 #define GetAnimationFrameCount target_0204f2b4
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
@@ -13,7 +13,7 @@ extern SceneCallback gNoCallback;
 extern int gShipKind;
 extern SceneCallback gShipCallbacks[];
 void SetControlVisibility(ShipSprite *, int), StartMotionDelay(ShipSprite *, unsigned short);
-int GetAnimationFrameCount(int), GetArrayElement16(void *, unsigned short);
+int GetAnimationFrameCount(int), NNS_G2dGetAnimSequenceByIdx(void *, unsigned short);
 }
 
 /* SHIP_CB_INTRO_FIRST, preview[0]'s `done` after the intro's first 30
@@ -25,7 +25,7 @@ extern "C" void PlayShipIntroFirst(ShipScreen *ship,
   sprite->done = gNoCallback;
   SetControlVisibility(&ship->preview[0], 1);
   ship->preview[0].imageF4 = 1;
-  unsigned short value = GetAnimationFrameCount(GetArrayElement16(
+  unsigned short value = GetAnimationFrameCount(NNS_G2dGetAnimSequenceByIdx(
       (void *)ship->sprites[0].animations,
       ((unsigned short *)ship->preview[0].layout + gShipKind)[SHIP_LAYOUT_ANIMATIONS]));
   StartMotionDelay(&ship->preview[0], value);

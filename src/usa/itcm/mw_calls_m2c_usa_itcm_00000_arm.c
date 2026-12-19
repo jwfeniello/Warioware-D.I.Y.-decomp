@@ -14,7 +14,7 @@
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvasRange target_01ff83b0
 #define QueueCanvasToVramDmaCopy target_01ff87fc
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 /* NAMES END */
 /* Canvas surface copies (CanvasSurface in wwdiy/canvas.h): whole
  * surface helpers, copies between a surface and VRAM, and surface to surface.
@@ -37,7 +37,7 @@ void QueueCanvasToVramDmaCopy(CanvasSurface *surface, int target, int offset, in
 void target_01ff88b4(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
 void CpuCopyCanvasRangeToVram(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
 void FlushAndDmaCopy(void *queue, int source, int dest, int size, int flush);
-void MemCopy32(int source, int dest, int size);
+void MIi_CpuCopyFast(int source, int dest, int size);
 int GetGraphicsTileBase(int target);
 
 /* Copies the whole surface to VRAM at `vramOffset` (FlushCopyCanvasToVram). */
@@ -60,7 +60,7 @@ void CopyClampedBufferRange(CanvasSurface *surface, int offset, int source, int 
             if ((unsigned int) (offset + count) > surfaceSize) {
                 count = surfaceSize - offset;
             }
-            MemCopy32(source + sourceOffset, pixels + offset, count);
+            MIi_CpuCopyFast(source + sourceOffset, pixels + offset, count);
         }
     }
 }

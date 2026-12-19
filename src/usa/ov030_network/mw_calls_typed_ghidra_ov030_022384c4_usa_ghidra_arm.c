@@ -1,22 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define scenesetrakucomplete_wait ov030_022384c4_usa_ghidra
+#define gDwcUtilRakuDoneFrames target_02255760
+#define scenesetrakucomplete_endScene target_02238418
 #define DWCi_ChangeScene target_0222de28
 /* NAMES END */
+#include "wwdiy/dwc_util.h"
 
-typedef unsigned char u8;
+void scenesetrakucomplete_endScene(void);
 
-typedef int bool;
-extern u8 target_02255760[];
-extern void DWCi_ChangeScene();
-extern void target_02238418();
-
-void ov030_022384c4_usa_ghidra(void)
-
-{
-  (*(u8 *)target_02255760) = (*(u8 *)target_02255760) + 1;
-  if ((*(u8 *)target_02255760) < 0x78) {
-    return;
-  }
-  DWCi_ChangeScene(target_02238418);
-  return;
+/* Shows the notice for two seconds. */
+void scenesetrakucomplete_wait(void) {
+    gDwcUtilRakuDoneFrames = gDwcUtilRakuDoneFrames + 1;
+    if (gDwcUtilRakuDoneFrames < 0x78) {
+        return;
+    }
+    DWCi_ChangeScene(scenesetrakucomplete_endScene);
 }
-

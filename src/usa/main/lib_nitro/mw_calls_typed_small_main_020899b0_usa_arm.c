@@ -1,343 +1,378 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitAffineIdentity main_020899b0_usa_call
-#define SetAnimationWithSequence main_02089ac8_usa_call
-#define SetAnimationAndReset main_02089b04_usa_call
-#define UpdateNodeIfChanged main_02089b1c_usa_call
-#define ResetNodeAndUpdate main_02089b3c_usa_call
-#define InitNodeWithParams main_02089ed8_usa_call
-#define ReadU16Advance main_0208bdbc_usa_body
-#define ProcessSoundUpdateLocked main_0208bf3c_usa_call
-#define ShutdownSoundSystem_0208bf78 main_0208bf78_usa_call
-#define StopAllSoundsAndReset main_0208bfcc_usa_call
+#define NNSi_G2dSrtcSetInitialValue main_020899b0_usa_call
+#define NNS_G2dInitCellAnimation main_02089ac8_usa_call
+#define NNS_G2dSetCellAnimationSequence main_02089b04_usa_call
+#define NNS_G2dTickCellAnimation main_02089b1c_usa_call
+#define NNS_G2dRestartCellAnimation main_02089b3c_usa_call
+#define NNS_G2dSetCellTransferStateRequested main_02089ed8_usa_call
+#define NNSi_G2dSplitCharUTF16 main_0208bdbc_usa_body
+#define NNS_SndMain main_0208bf3c_usa_call
+#define NNS_SndStopSoundAll main_0208bf78_usa_call
+#define sndmain_BeginSleep main_0208bfcc_usa_call
 #define NNS_SndHandleInit main_0208c33c_usa
 #define NNSi_SndPlayerAllocHeap main_0208c7e0_usa_call
 #define InsertPrioList main_0208c8cc_usa_call
 #define AllocSeqPlayer main_0208c958_usa_call
-#define ReleaseSoundTrack main_0208cc6c_usa_call
-#define ResetSoundGlobals main_0208cd74_usa
-#define GetGlobal021d38f0 main_0208d774_usa
-#define SetChannelField14 main_0208daf4_usa
-#define ClearField8C main_0208db10_usa
-#define ClearField84 main_0208db1c_usa
-#define ClearField88 main_0208db28_usa
-#define ReleaseHandle_0208dba4 main_0208dba4_usa_call
+#define stream_ShutdownStrm main_0208cc6c_usa_call
+#define NNSi_SndCaptureInit main_0208cd74_usa
+#define NNS_SndArcGetCurrent main_0208d774_usa
+#define NNS_SndArcSetFileAddress main_0208daf4_usa
+#define InfoDisposeCallback main_0208db10_usa
+#define FatDisposeCallback main_0208db1c_usa
+#define SymbolDisposeCallback main_0208db28_usa
+#define NNS_SndHeapDestroy main_0208dba4_usa_call
 #define NNS_SndHeapSaveState main_0208dce0_usa_call
-#define AllocAndAppendListNode main_0208de44_usa_call
+#define NewSection main_0208de44_usa_call
 #define NNS_FndGetNextListObject target_0208783c
+#define SND_FlushCommand target_020965f4
+#define gSndPrioSeqPlayerList target_021d2958
 #define NNS_FndRemoveListObject target_020877dc
 #define ApplyCurrentAnimResult_ target_020899d8
-#define SND_FlushCommand target_020965f4
 #define NNS_SndHeapClear target_0208dbbc
 #define SND_StopTimer target_02095ffc
 #define SND_WaitForCommandProc target_020967b0
-#define GetSoundStatusLocked target_0209681c
+#define SND_GetCurrentCommandTag target_0209681c
+#define gSndFreeSeqPlayerList target_021d294c
+#define gSndCaptureWork target_021d32f4
+#define gSndArcCurrent target_021d38f0
+#define NNS_FndAppendListObject target_020876d4
 #define NNS_FndInsertListObject target_02087778
 #define NNS_FndDestroyFrmHeap target_020880d0
 #define NNS_FndAllocFromFrmHeapEx target_020880dc
 #define NNS_FndRecordStateForFrmHeap target_0208813c
 #define NNS_FndFreeByStateToFrmHeap target_0208818c
 #define NNS_G2dTickAnimCtrl target_02088784
-#define InitAnimationState target_02088954
+#define NNS_G2dInitAnimCtrl target_02088954
 #define NNS_G2dResetAnimCtrlState target_020889ac
-#define SetField1CAndUpdate target_02088a0c
-#define ClearLockBit target_0208c110
+#define NNS_G2dBindAnimCtrl target_02088a0c
+#define NNSi_G2dSrtcInitControl target_020899a0
+#define NNSi_G2dGetCellTransferState target_02089ec0
+#define NNS_SndFreeAlarm target_0208c110
 #define NNS_SndPlayerStopSeqAll target_0208c29c
 #define NNSi_SndPlayerMain target_0208c514
-#define ForceStopSeq target_0208c920
 #define NNSi_SndCaptureMain target_0208cd8c
 #define NNSi_SndCaptureStop target_0208d180
 #define NNSi_SndCaptureBeginSleep target_0208d270
-#define CallWithZeroArg_0208de00 target_0208de00
+#define InitHeapSection target_0208de00
 #define NNS_SndArcStrmStopAll target_0208ec64
 #define NNSi_SndArcStrmMain target_0208eca8
-#define Fill16 target_020954c8
-#define SendSoundCommand16 target_0209628c
+#define player_ForceStopSeq target_0208c920
+#define MIi_CpuClear16 target_020954c8
+#define SNDi_SetSurroundDecay target_0209628c
 #define SND_RecvCommandReply target_02096424
+#define gSndPlayers target_021d2da4
+#define gSndStrmList target_021d3228
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/nitro_libs.h"
 
-extern int target_020876d4();
-extern int NNS_FndInsertListObject();
-extern int NNS_FndRemoveListObject();
-extern int NNS_FndGetNextListObject();
-extern int NNS_FndDestroyFrmHeap();
-extern int NNS_FndAllocFromFrmHeapEx();
-extern int NNS_FndRecordStateForFrmHeap();
-extern int NNS_FndFreeByStateToFrmHeap();
-extern int NNS_G2dTickAnimCtrl();
-extern int InitAnimationState();
-extern int NNS_G2dResetAnimCtrlState();
-extern int SetField1CAndUpdate();
-extern int target_020899a0();
-extern int ApplyCurrentAnimResult_();
-extern int target_02089b04();
-extern int target_02089ec0();
-extern int ClearLockBit();
-extern int NNS_SndPlayerStopSeqAll();
-extern int NNSi_SndPlayerMain();
-extern int target_0208c8cc();
-extern int ForceStopSeq();
-extern int NNSi_SndCaptureMain();
-extern int NNSi_SndCaptureStop();
-extern int NNSi_SndCaptureBeginSleep();
-extern int NNS_SndHeapClear();
-extern int CallWithZeroArg_0208de00();
-extern int target_0208de44();
-extern int NNS_SndArcStrmStopAll();
-extern int NNSi_SndArcStrmMain();
-extern int Fill16();
-extern int SND_StopTimer();
-extern int SendSoundCommand16();
-extern int SND_RecvCommandReply();
-extern int SND_FlushCommand();
-extern int SND_WaitForCommandProc();
-extern int GetSoundStatusLocked();
+/* The build links calls inside this file by address, so they need a name of
+ * their own. */
+#define NNS_G2dSetCellAnimationSequence_call target_02089b04
+#define InsertPrioList_call target_0208c8cc
+#define NewSection_call target_0208de44
 
-int  InitAffineIdentity(int a1)
-{
-  Fill16(0, a1 + 4, 24);
-  *(u32 *)(a1 + 4) = 4096;
-  *(u32 *)(a1 + 8) = 4096;
-  return 4096;
+extern void NNS_FndAppendListObject(NNSFndList *list, void *object);
+extern void NNS_FndInsertListObject(NNSFndList *list, void *before, void *object);
+extern void NNS_FndRemoveListObject(NNSFndList *list, void *object);
+extern void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
+extern void NNS_FndDestroyFrmHeap(void *heap);
+extern void *NNS_FndAllocFromFrmHeapEx(void *heap, u32 size, int alignment);
+extern BOOL NNS_FndRecordStateForFrmHeap(void *heap, u32 tag);
+extern BOOL NNS_FndFreeByStateToFrmHeap(void *heap, u32 tag);
+extern BOOL NNS_G2dTickAnimCtrl(G2dAnimCtrl *ctrl, s32 frames);
+extern void NNS_G2dInitAnimCtrl(G2dAnimCtrl *ctrl);
+extern void NNS_G2dResetAnimCtrlState(G2dAnimCtrl *ctrl);
+extern void NNS_G2dBindAnimCtrl(G2dAnimCtrl *ctrl, G2dAnimSequence *sequence);
+extern void NNSi_G2dSrtcInitControl(G2dSrtControl *control, s32 type);
+extern struct G2dCellTransferState *NNSi_G2dGetCellTransferState(u32 handle);
+extern void NNS_SndFreeAlarm(int alarm);
+extern void NNS_SndPlayerStopSeqAll(int fadeFrames);
+extern void NNSi_SndPlayerMain(void);
+extern void NNSi_SndCaptureMain(void);
+extern void NNSi_SndCaptureStop(void);
+extern void NNSi_SndCaptureBeginSleep(void);
+extern void NNS_SndHeapClear(SndHeap *heap);
+extern void InitHeapSection(void *section);
+extern void NNS_SndArcStrmStopAll(int fadeFrames);
+extern void NNSi_SndArcStrmMain(void);
+extern void player_ForceStopSeq(SndSeqPlayer *player);
+extern void MIi_CpuClear16(u32 value, void *destination, u32 size);
+extern void SND_StopTimer(u32 channels, u32 captures, u32 alarms, u32 flags);
+extern void SNDi_SetSurroundDecay(int decay);
+extern void *SND_RecvCommandReply(u32 flags);
+extern BOOL SND_FlushCommand(u32 flags);
+extern void SND_WaitForCommandProc(u32 tag);
+extern u32 SND_GetCurrentCommandTag(void);
+
+#define FX32_ONE 4096
+#define SND_COMMAND_BLOCK 1        /* SND_FlushCommand: wait until it is sent */
+
+/* ---- g2d: cell animations ---- */
+
+/* Scale 1, no rotation, no offset. */
+void NNSi_G2dSrtcSetInitialValue(G2dSrtControl *control) {
+    MIi_CpuClear16(0, &control->scaleX, sizeof(G2dSrtControl) - 4);
+    control->scaleX = FX32_ONE;
+    control->scaleY = FX32_ONE;
 }
 
-int  SetAnimationWithSequence(u32 *a1, int a2, int a3)
-{
-  a1[13] = a3;
-  a1[14] = -1;
-  target_020899a0(a1 + 15, 1);
-  InitAnimationState(a1);
-  return target_02089b04(a1, a2);
+/* A playing cell animation. */
+typedef struct G2dCellAnimation {
+    G2dAnimCtrl ctrl;              /* 0x00 */
+    void *cell;                    /* 0x30 the current cell */
+    void *cellBank;                /* 0x34 */
+    s32 transferHandle;            /* 0x38 cell transfer state, -1 for none */
+    G2dSrtControl srt;             /* 0x3C */
+} G2dCellAnimation;
+NITRO_FIELD(G2dCellAnimation, srt, 0x3C);
+
+extern void ApplyCurrentAnimResult_(G2dCellAnimation *animation);
+void NNS_G2dSetCellAnimationSequence_call(G2dCellAnimation *animation, G2dAnimSequence *sequence);
+
+/* Sets up a cell animation whose tiles are all in VRAM. */
+void NNS_G2dInitCellAnimation(G2dCellAnimation *animation, G2dAnimSequence *sequence, void *cellBank) {
+    animation->cellBank = cellBank;
+    animation->transferHandle = -1;
+    NNSi_G2dSrtcInitControl(&animation->srt, 1);
+    NNS_G2dInitAnimCtrl(&animation->ctrl);
+    NNS_G2dSetCellAnimationSequence_call(animation, sequence);
 }
 
-int  SetAnimationAndReset(unsigned int *a1, unsigned int a2)
-{
-  SetField1CAndUpdate(a1, a2);
-  return ApplyCurrentAnimResult_((int)a1);
+/* Switches to another sequence and starts it. */
+void NNS_G2dSetCellAnimationSequence(G2dCellAnimation *animation, G2dAnimSequence *sequence) {
+    NNS_G2dBindAnimCtrl(&animation->ctrl, sequence);
+    ApplyCurrentAnimResult_(animation);
 }
 
-int  UpdateNodeIfChanged(unsigned int *a1, int a2)
-{
-  int result;
-
-  result = NNS_G2dTickAnimCtrl(a1, a2);
-  if ( result != 0 )
-    return ApplyCurrentAnimResult_((int)a1);
-  return result;
-}
-
-int  ResetNodeAndUpdate(unsigned int *a1)
-{
-  NNS_G2dResetAnimCtrlState(a1);
-  a1[3] = 1;
-  return ApplyCurrentAnimResult_((int)a1);
-}
-
-u32 * InitNodeWithParams(int a1, int a2, int a3)
-{
-  u32 *result;
-
-  result = (u32 *)target_02089ec0(a1);
-  result[9] = -1;
-  result[10] = a2;
-  result[11] = a3;
-  return result;
-}
-
-int  ReadU16Advance(u32 *a1)
-{
-  int v1;
-
-  v1 = *(unsigned short *)*a1;
-  *a1 += 2;
-  return v1;
-}
-
-int ProcessSoundUpdateLocked()
-{
-  int v0;
-  int v1;
-
-  while ( SND_RecvCommandReply(0) != 0 )
-    ;
-  v0 = NNSi_SndPlayerMain();
-  v1 = NNSi_SndCaptureMain(v0);
-  NNSi_SndArcStrmMain(v1);
-  return SND_FlushCommand(0);
-}
-
-int ShutdownSoundSystem_0208bf78()
-{
-  int v0;
-  int v1;
-  int v2;
-
-  NNS_SndPlayerStopSeqAll(0);
-  v0 = NNS_SndArcStrmStopAll(0);
-  NNSi_SndCaptureStop(v0);
-  SendSoundCommand16(0);
-  v1 = SND_StopTimer(0xffffu, 0xffffu, 0xffffu, 0);
-  v2 = GetSoundStatusLocked(v1);
-  SND_FlushCommand(1);
-  return SND_WaitForCommandProc(v2);
-}
-
-int StopAllSoundsAndReset()
-{
-  int v0;
-  int v1;
-
-  NNSi_SndCaptureBeginSleep();
-  v0 = SND_StopTimer(0, 0, 0, 0);
-  v1 = GetSoundStatusLocked(v0);
-  SND_FlushCommand(1);
-  return SND_WaitForCommandProc(v1);
-}
-
-void NNS_SndHandleInit(u32 arg0)
-{
-    *(volatile u32 *)arg0 = 0u;
-}
-
-int  NNSi_SndPlayerAllocHeap(int a1, int a2)
-{
-  unsigned short *v2;
-  int v4;
-  int v5;
-
-  v2 = (unsigned short *)((char *)0x21d2da4u + 36 * a1);
-  v4 = NNS_FndGetNextListObject(v2 + 6, 0);
-  v5 = v4;
-  if ( v4 == 0 )
-    return 0;
-  NNS_FndRemoveListObject((int)(v2 + 6), v4);
-  *(u32 *)(v5 + 12) = a2;
-  *(u32 *)(a2 + 8) = v5;
-  NNS_SndHeapClear(*(u32 *)(v5 + 8));
-  return *(u32 *)(v5 + 8);
-}
-
-int  InsertPrioList(int a1)
-{
-  int v2;
-  unsigned short *v3;
-
-  v2 = NNS_FndGetNextListObject((unsigned short *)0x21d2958u, 0);
-  if ( v2 != 0 )
-  {
-    v3 = (unsigned short *)0x21d2958u;
-    do
-    {
-      if ( *(unsigned char *)(a1 + 61) < (unsigned int)*(unsigned char *)(v2 + 61) )
-        break;
-      v2 = NNS_FndGetNextListObject(v3, v2);
+/* Advances the animation; the cell is only looked up when the frame changed. */
+void NNS_G2dTickCellAnimation(G2dCellAnimation *animation, s32 frames) {
+    if (NNS_G2dTickAnimCtrl(&animation->ctrl, frames)) {
+        ApplyCurrentAnimResult_(animation);
     }
-    while ( v2 != 0 );
-  }
-  return NNS_FndInsertListObject((int)0x21d2958u, v2, a1);
 }
 
-int  AllocSeqPlayer(int a1)
-{
-  int v2;
-  int v3;
-
-  v2 = NNS_FndGetNextListObject((unsigned short *)0x21d294cu, 0);
-  if ( v2 == 0 )
-  {
-    v3 = NNS_FndGetNextListObject((unsigned short *)0x21d2958u, 0);
-    v2 = v3;
-    if ( a1 < *(unsigned char *)(v3 + 61) )
-      return 0;
-    ForceStopSeq(v3);
-  }
-  NNS_FndRemoveListObject((int)0x21d294cu, v2);
-  *(u8 *)(v2 + 61) = a1;
-  target_0208c8cc(v2);
-  return v2;
+/* Plays the sequence from its start again. */
+void NNS_G2dRestartCellAnimation(G2dCellAnimation *animation) {
+    NNS_G2dResetAnimCtrlState(&animation->ctrl);
+    animation->ctrl.active = TRUE;
+    ApplyCurrentAnimResult_(animation);
 }
 
-unsigned int  ReleaseSoundTrack(int a1)
-{
-  unsigned int result;
+typedef struct G2dCellTransferState {
+    u8 unused00[0x24];
+    s32 requested;                 /* 0x24 one bit per VRAM */
+    u32 sourceOffset;              /* 0x28 */
+    u32 size;                      /* 0x2C */
+} G2dCellTransferState;
+NITRO_SIZE(G2dCellTransferState, 0x30);
 
-  ClearLockBit(*(u32 *)(a1 + 64));
-  NNS_FndRemoveListObject((int)0x21d3228u, a1);
-  result = *(u32 *)(a1 + 36) & 0xFFFFFFFE;
-  *(u32 *)(a1 + 36) = result;
-  return result;
+/* Asks for the tiles of a cell to be copied to VRAM. */
+void NNS_G2dSetCellTransferStateRequested(u32 handle, u32 sourceOffset, u32 size) {
+    G2dCellTransferState *state = NNSi_G2dGetCellTransferState(handle);
+
+    state->requested = -1;
+    state->sourceOffset = sourceOffset;
+    state->size = size;
 }
 
-u32 ResetSoundGlobals(void)
-{
-    *(volatile u32 *)0x21d32f4u = 0u;
-    *(volatile u32 *)(0x21d32f4u + 0x48u) = 0u;
-    return 0x21d32f4u;
+/* Text reader: takes the next UTF-16 character. */
+u16 NNSi_G2dSplitCharUTF16(const u16 **text) {
+    u16 character = **text;
+
+    *text += 1;
+    return character;
 }
 
-u32 GetGlobal021d38f0(void)
-{
-    u32 v0 = *(volatile u32 *)0x21d38f0u;
-    return v0;
+/* ---- snd: main.c ---- */
+
+/* Call once a frame: frees answered commands, updates the sequences, captures
+ * and streams and sends this frame's commands to the ARM7. */
+void NNS_SndMain(void) {
+    while (SND_RecvCommandReply(0) != NULL) {
+    }
+    NNSi_SndPlayerMain();
+    NNSi_SndCaptureMain();
+    NNSi_SndArcStrmMain();
+    SND_FlushCommand(0);
 }
 
-u32 SetChannelField14(u32 arg0, u32 arg1)
-{
-    u32 v0 = *(volatile u32 *)0x21d38f0u;
-    u32 v1 = *(volatile u32 *)(v0 + 0x84u);
-    *(volatile u32 *)((v1 + (arg0 << 4)) + 0x14u) = arg1;
-    return (v1 + (arg0 << 4));
+/* Stops every sound at once and waits until the ARM7 has done so. */
+void NNS_SndStopSoundAll(void) {
+    u32 tag;
+
+    NNS_SndPlayerStopSeqAll(0);
+    NNS_SndArcStrmStopAll(0);
+    NNSi_SndCaptureStop();
+    SNDi_SetSurroundDecay(0);
+    SND_StopTimer(0xFFFF, 0xFFFF, 0xFFFF, 0);
+    tag = SND_GetCurrentCommandTag();
+    SND_FlushCommand(SND_COMMAND_BLOCK);
+    SND_WaitForCommandProc(tag);
 }
 
-u32 ClearField8C(u32 arg0, u32 arg1, u32 arg2)
-{
-    *(volatile u32 *)(arg2 + 0x8cu) = 0u;
-    return 0u;
+/* Runs before the DS sleeps: stops the captures and waits for the ARM7. */
+void sndmain_BeginSleep(void) {
+    u32 tag;
+
+    NNSi_SndCaptureBeginSleep();
+    SND_StopTimer(0, 0, 0, 0);
+    tag = SND_GetCurrentCommandTag();
+    SND_FlushCommand(SND_COMMAND_BLOCK);
+    SND_WaitForCommandProc(tag);
 }
 
-u32 ClearField84(u32 arg0, u32 arg1, u32 arg2)
-{
-    *(volatile u32 *)(arg2 + 0x84u) = 0u;
-    return 0u;
+/* ---- snd: player.c ---- */
+
+extern SndPlayer gSndPlayers[];
+extern NNSFndList gSndFreeSeqPlayerList;
+extern NNSFndList gSndPrioSeqPlayerList;
+
+/* An empty handle. */
+void NNS_SndHandleInit(SndHandle *handle) {
+    handle->player = NULL;
 }
 
-u32 ClearField88(u32 arg0, u32 arg1, u32 arg2)
-{
-    *(volatile u32 *)(arg2 + 0x88u) = 0u;
-    return 0u;
+/* Takes one of the heaps a player was given and ties it to a sequence. */
+SndHeap *NNSi_SndPlayerAllocHeap(int playerNo, SndSeqPlayer *sequence) {
+    SndPlayer *player = &gSndPlayers[playerNo];
+    SndPlayerHeap *heap = NNS_FndGetNextListObject(&player->freeHeaps, NULL);
+
+    if (heap == NULL) {
+        return NULL;
+    }
+    NNS_FndRemoveListObject(&player->freeHeaps, heap);
+    heap->player = sequence;
+    sequence->heap = heap;
+    NNS_SndHeapClear(heap->heap);
+    return heap->heap;
 }
 
-int  ReleaseHandle_0208dba4(unsigned int *a1)
-{
-  NNS_SndHeapClear(a1);
-  return NNS_FndDestroyFrmHeap(*a1);
+void InsertPrioList_call(SndSeqPlayer *player);
+
+/* Enters a sequence behind those of the same or a lower priority. */
+void InsertPrioList(SndSeqPlayer *player) {
+    SndSeqPlayer *next = NNS_FndGetNextListObject(&gSndPrioSeqPlayerList, NULL);
+
+    while (next != NULL) {
+        if (player->priority < next->priority) {
+            break;
+        }
+        next = NNS_FndGetNextListObject(&gSndPrioSeqPlayerList, next);
+    }
+    NNS_FndInsertListObject(&gSndPrioSeqPlayerList, next, player);
 }
 
-int  NNS_SndHeapSaveState(u32 **a1)
-{
-  if ( NNS_FndRecordStateForFrmHeap(*a1, *((unsigned short *)a1 + 6)) == 0 )
-    return -1;
-  if ( target_0208de44(a1) != 0 )
-    return *((unsigned short *)a1 + 6) - 1;
-  NNS_FndFreeByStateToFrmHeap(*a1, 0);
-  return -1;
+/* Takes an ARM7 player for a new sequence. With none free the playing
+ * sequence of the lowest priority has to end, unless that is above the new
+ * one's: then NULL. */
+SndSeqPlayer *AllocSeqPlayer(int priority) {
+    SndSeqPlayer *player = NNS_FndGetNextListObject(&gSndFreeSeqPlayerList, NULL);
+
+    if (player == NULL) {
+        player = NNS_FndGetNextListObject(&gSndPrioSeqPlayerList, NULL);
+        if (priority < player->priority) {
+            return NULL;
+        }
+        player_ForceStopSeq(player);
+    }
+    NNS_FndRemoveListObject(&gSndFreeSeqPlayerList, player);
+    player->priority = priority;
+    InsertPrioList_call(player);
+    return player;
 }
 
-int  AllocAndAppendListNode(int *a1)
-{
-  unsigned int v2;
-  int v3;
+/* ---- snd: streams and the capture ---- */
 
-  v2 = NNS_FndAllocFromFrmHeapEx(*a1, 20, 4);
-  v3 = v2;
-  if ( v2 == 0 )
-    return 0;
-  CallWithZeroArg_0208de00(v2);
-  target_020876d4((int)(a1 + 1), v3);
-  return 1;
+typedef struct SndStream {
+    u8 unused00[0x24];
+    u32 flags;                     /* 0x24 bit 0: active */
+    u8 unused28[0x18];
+    int alarm;                     /* 0x40 */
+} SndStream;
+
+extern NNSFndList gSndStrmList;
+
+/* Takes a stopped stream off the list. */
+void stream_ShutdownStrm(SndStream *stream) {
+    NNS_SndFreeAlarm(stream->alarm);
+    NNS_FndRemoveListObject(&gSndStrmList, stream);
+    stream->flags &= ~1;
+}
+
+typedef struct SndCaptureWork {
+    s32 initialized;               /* 0x00 */
+    u8 unused04[0x44];
+    s32 active;                    /* 0x48 */
+} SndCaptureWork;
+
+extern SndCaptureWork gSndCaptureWork;
+
+void NNSi_SndCaptureInit(void) {
+    gSndCaptureWork.initialized = FALSE;
+    gSndCaptureWork.active = FALSE;
+}
+
+/* ---- snd: sndarc.c ---- */
+
+extern SndArc *gSndArcCurrent;
+
+/* The sound archive in use. */
+SndArc *NNS_SndArcGetCurrent(void) {
+    return gSndArcCurrent;
+}
+
+/* Records where a file of the archive was loaded, NULL when it is gone. */
+void NNS_SndArcSetFileAddress(u32 fileId, void *address) {
+    gSndArcCurrent->fat->files[fileId].address = address;
+}
+
+/* The three blocks of an archive forget themselves when the heap they were
+ * loaded to is freed. */
+void InfoDisposeCallback(void *address, u32 size, SndArc *archive) {
+    archive->info = NULL;
+}
+
+void FatDisposeCallback(void *address, u32 size, SndArc *archive) {
+    archive->fat = NULL;
+}
+
+void SymbolDisposeCallback(void *address, u32 size, SndArc *archive) {
+    archive->symbols = NULL;
+}
+
+/* ---- snd: heap.c ---- */
+
+/* Frees everything in a sound heap (with the dispose callbacks) and the heap. */
+void NNS_SndHeapDestroy(SndHeap *heap) {
+    NNS_SndHeapClear(heap);
+    NNS_FndDestroyFrmHeap(heap->frameHeap);
+}
+
+BOOL NewSection_call(SndHeap *heap);
+
+/* Saves the fill level of a sound heap. Returns its number for
+ * NNS_SndHeapLoadState, -1 without memory. */
+int NNS_SndHeapSaveState(SndHeap *heap) {
+    if (!NNS_FndRecordStateForFrmHeap(heap->frameHeap, heap->sections.count)) {
+        return -1;
+    }
+    if (!NewSection_call(heap)) {
+        NNS_FndFreeByStateToFrmHeap(heap->frameHeap, 0);
+        return -1;
+    }
+    return heap->sections.count - 1;
+}
+
+#define SND_HEAP_SECTION_SIZE 20
+
+/* Starts the section that blocks allocated from now on belong to. */
+BOOL NewSection(SndHeap *heap) {
+    void *section = NNS_FndAllocFromFrmHeapEx(heap->frameHeap, SND_HEAP_SECTION_SIZE, 4);
+
+    if (section == NULL) {
+        return FALSE;
+    }
+    InitHeapSection(section);
+    NNS_FndAppendListObject(&heap->sections, section);
+    return TRUE;
 }

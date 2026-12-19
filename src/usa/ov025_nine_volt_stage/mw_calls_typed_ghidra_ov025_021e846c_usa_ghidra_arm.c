@@ -2,7 +2,7 @@
 #define DestructNineVoltStage ov025_021e846c_usa_ghidra
 #define DestructTilemap target_02008c44
 #define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructSoundPlayer target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define DestructImageBuffer target_01ff81fc
@@ -16,7 +16,7 @@ extern int DestructMicrogameRuntimeSceneBase();
 extern void *DestructImageBuffer();
 extern void *DestructTilemap();
 extern void FreeHeapLocked();
-extern void DestroyArray();
+extern void __cxa_vec_cleanup();
 
 #define FREE_FILE(file) \
     if ((file) != 0) { \
@@ -38,8 +38,8 @@ NineVoltStage *DestructNineVoltStage(NineVoltStage *stage)
     FREE_FILE(stage->castle.files[0]);
     FREE_FILE(stage->castle.files[1]);
     DestructSoundPlayer(stage->sound);
-    DestroyArray(stage->castleSprites, NINE_VOLT_CASTLE_SPRITES, sizeof(StageSprite), DestructSprite);
-    DestroyArray(stage->topScoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->castleSprites, NINE_VOLT_CASTLE_SPRITES, sizeof(StageSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->topScoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), DestructSprite);
     DestructSprite(&stage->goSign);
     DestructSprite(&stage->livesIcon);
     DestructSprite(&stage->nameLabel);
@@ -52,7 +52,7 @@ NineVoltStage *DestructNineVoltStage(NineVoltStage *stage)
     DestructSprite(&stage->block);
     DestructSprite(&stage->nineVolt);
     DestructSprite(&stage->livesLabel);
-    DestroyArray(stage->scoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->scoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), DestructSprite);
     DestructTilemap(&stage->castleSub);
     DestructTilemap(&stage->castleMain);
     DestructTilemap(&stage->castleSkySub);
@@ -71,13 +71,13 @@ NineVoltStage *DestructNineVoltStage(NineVoltStage *stage)
     DestructTilemap(&stage->skyMain);
     DestructTilemap(&stage->streetSub);
     DestructTilemap(&stage->streetMain);
-    DestroyArray(stage->pit, NINE_VOLT_PIT_FRAMES, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->bossOpenSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->bossOpenMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->openSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->openMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->introSub, 5, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->introMain, 5, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->pit, NINE_VOLT_PIT_FRAMES, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->bossOpenSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->bossOpenMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->openSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->openMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->introSub, 5, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->introMain, 5, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(&stage->blankTile);
     DestructMicrogameRuntimeSceneBase(stage, gNineVoltConstructionTables);
     return stage;

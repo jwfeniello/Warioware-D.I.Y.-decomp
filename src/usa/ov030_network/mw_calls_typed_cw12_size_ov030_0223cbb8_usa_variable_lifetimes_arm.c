@@ -1,65 +1,58 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_SETTINGlSetRaku ov030_0223cbb8_usa_variable_lifetimes
 #define MI_CpuFill8 target_0209561c
-#define MemCopyAsm target_020956d8
-#define SaveNetworkProfile target_0223cadc
+#define MI_CpuCopy8 target_020956d8
+#define gDwcUtilSettings target_022557a8
+#define DWCi_SETTINGlSet target_0223cadc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/dwc_move.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* Saves what "Rakuraku WLAN Start" set the access point up with: its name and
+ * WEP keys, all addresses automatic. The volatile accesses keep retail's
+ * order. */
+void DWCi_SETTINGlSetRaku(const RakuResult *result)
+{
+    int keyLength;
+    const u8 *from;
+    SettingWork *work;
+    u8 *to;
+    int i;
 
- MI_CpuFill8();
- MemCopyAsm();
- SaveNetworkProfile();
-extern void *target_022557a8;
-
-void DWCi_SETTINGlSetRaku(void *arg0) {
-    M2C_UNK var_r5;
-    s32 temp_r0;
-    void *var_r8;
-    void *temp_r4;
-    void *var_r7;
-    s32 var_r6;
-
-    temp_r4 = target_022557a8;
-    MI_CpuFill8(temp_r4 + 0x400, 0, 0xEF);
-    MemCopyAsm(arg0, (s32) (temp_r4 + 0x440), 0x20);
-    temp_r0 = VOL_FIELD(arg0, s32 *, 0x20);
-    switch (temp_r0) {
+    work = gDwcUtilSettings;
+    MI_CpuFill8(&work->edit, 0, 0xEF);
+    MI_CpuCopy8(result->ssid, work->edit.ssid, 32);
+    switch (*(volatile s32 *)&result->wepMode) {
+#define EDIT_WEP_MODE (*(volatile u8 *)&work->edit.wepMode)
     case 1:
-        var_r5 = 5;
-        VOL_FIELD(temp_r4, u8 *, 0x4E6) = (u8) ((VOL_FIELD(temp_r4, u8 *, 0x4E6) & ~3) | 1);
+        keyLength = 5;
+        EDIT_WEP_MODE = (EDIT_WEP_MODE & ~3) | 1;
         break;
     case 2:
-        var_r5 = 0xD;
-        VOL_FIELD(temp_r4, u8 *, 0x4E6) = (u8) ((VOL_FIELD(temp_r4, u8 *, 0x4E6) & ~3) | 2);
+        keyLength = 13;
+        EDIT_WEP_MODE = (EDIT_WEP_MODE & ~3) | 2;
         break;
     case 3:
-        var_r5 = 0x10;
-        VOL_FIELD(temp_r4, u8 *, 0x4E6) = (u8) ((VOL_FIELD(temp_r4, u8 *, 0x4E6) & ~3) | 3);
+        keyLength = 16;
+        EDIT_WEP_MODE = (EDIT_WEP_MODE & ~3) | 3;
         break;
     default:
-        var_r5 = 0;
-        VOL_FIELD(temp_r4, u8 *, 0x4E6) = (u8) (VOL_FIELD(temp_r4, u8 *, 0x4E6) & ~3);
+        keyLength = 0;
+        EDIT_WEP_MODE = EDIT_WEP_MODE & ~3;
         break;
     }
-    var_r8 = arg0 + 0x28;
-    var_r7 = temp_r4 + 0x480;
-    VOL_FIELD(temp_r4, u8 *, 0x4E6) = (u8) (VOL_FIELD(temp_r4, u8 *, 0x4E6) & ~0xFC);
-    var_r6 = 0;
+    from = result->wepKey[0];
+    to = work->edit.wepKey[0];
+    EDIT_WEP_MODE = EDIT_WEP_MODE & ~0xFC;
+    i = 0;
     do {
-        MemCopyAsm(var_r8, (s32) var_r7, var_r5);
-        var_r6 += 1;
-        var_r7 += 0x10;
-        var_r8 += 0x20;
-    } while (var_r6 < 4);
-    VOL_FIELD(temp_r4, s8 *, 0x4E7) = 2;
-    MI_CpuFill8(temp_r4 + 0x4F0, 0, 4);
-    VOL_FIELD(temp_r4, s8 *, 0x4F5) = 1;
-    VOL_FIELD(temp_r4, s8 *, 0x4F6) = 1;
-    SaveNetworkProfile();
+        MI_CpuCopy8(from, to, keyLength);
+        i++;
+        to += sizeof(work->edit.wepKey[0]);
+        from += sizeof(result->wepKey[0]);
+    } while (i < 4);
+    *(volatile u8 *)&work->edit.setType = AP_SET_BY_RAKU;
+    MI_CpuFill8(work->netmask, 0, 4);
+    *(volatile u8 *)&work->autoAddress = 1;
+    *(volatile u8 *)&work->autoDns = 1;
+    DWCi_SETTINGlSet();
 }

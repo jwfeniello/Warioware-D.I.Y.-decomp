@@ -1,35 +1,34 @@
+/* WCM: the list of access points found. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetIrqDisableBit target_02094b80
+#define WCM_PointApList main_02086d84_usa_ghidra
+#define OS_RestoreInterrupts target_02094b80
+#define WCMi_GetSystemWork target_0208578c
 #define WcmSearchIndexedApList target_02086fd0
-#define DisableIrq target_02094b6c
+#define OS_DisableInterrupts target_02094b6c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/net_stack.h"
 
-typedef int bool;
-extern s32 target_0208578c();
-extern s32 WcmSearchIndexedApList();
-extern s32 DisableIrq();
-extern s32 SetIrqDisableBit();
+extern WcmWork *WCMi_GetSystemWork();
+extern WcmAccessPoint *WcmSearchIndexedApList();
+extern int OS_DisableInterrupts();
+extern int OS_RestoreInterrupts();
 
-int main_02086d84_usa_ghidra(int arg0)
-
+/* Description of access point number `index`, NULL if there is none. */
+u8 *WCM_PointApList(int index)
 {
-  int arg0_00;
-  int iVar1;
-  
-  arg0_00 = DisableIrq();
-  iVar1 = target_0208578c();
-  if (iVar1 == 0) {
-    SetIrqDisableBit(arg0_00);
-    return 0;
-  }
-  iVar1 = WcmSearchIndexedApList(arg0);
-  if (iVar1 == 0) {
-    SetIrqDisableBit(arg0_00);
-    return 0;
-  }
-  SetIrqDisableBit(arg0_00);
-  return iVar1 + 0x10;
-}
+  int irq;
+  WcmAccessPoint *accessPoint;
 
+  irq = OS_DisableInterrupts();
+  if (WCMi_GetSystemWork() == 0) {
+    OS_RestoreInterrupts(irq);
+    return 0;
+  }
+  accessPoint = WcmSearchIndexedApList(index);
+  if (accessPoint == 0) {
+    OS_RestoreInterrupts(irq);
+    return 0;
+  }
+  OS_RestoreInterrupts(irq);
+  return accessPoint->description;
+}

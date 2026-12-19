@@ -18,7 +18,7 @@
 #define SetSpriteAnimParams target_020118bc
 #define NNS_G2dTextCanvasInit target_0203734c
 #define NNS_G2dCharCanvasInitForBG target_0208b098
-#define Strlen_020ab40c target_020ab40c
+#define strlen target_020ab40c
 #define StringReplaceRange target_020b1ab8
 #define GetStringLength target_02203820
 #define LoadObjCharFile target_0200aff0
@@ -158,7 +158,7 @@ FN(LoadCaseCharacters) FN(LoadCasePalette) FN(SetCaseTitleSprite) FN(SetCaseAuth
 FN(SetCaseTitleMark) FN(SetCaseBrandSprite) FN(SetCaseOriginSprite) FN(SetCaseSprite234)
 FN(SetCaseDateSprite) FN(SetCaseLengthDigits) FN(SetCaseBackDigit) FN(SetCaseChartMark)
 FN(LoadMessageWindowThunk) FN(OpenMessageWindow) FN(NNS_G2dCharCanvasInitForBG) FN(MI_StopDma)
-FN(Strlen_020ab40c) FN(StringDestruct) FN(StringReserve) FN(StringReplaceRange)
+FN(strlen) FN(StringDestruct) FN(StringReserve) FN(StringReplaceRange)
 FN(MoveCenterSprite) FN(SetKeyboardOkAnimation) FN(SetKeyboardCancelAnimation)
 FN(ClearThreeWords) FN(GetStringText) FN(ReplaceCenterKeyboard) FN(FreeCenterScreen)
 FN(ShowTopNoticeSprites) FN(LoadCenterSprite) FN(LockControl)
@@ -340,10 +340,10 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
             }
             name = *(const char **)(gSpriteSetPlaces + i * 8);
             r = GetStringLength(fileName);
-            length = Strlen_020ab40c(name);
+            length = strlen(name);
             StringReplaceRange(fileName, 0, r, name, name + length, spare3);
             r = GetStringLength(fileName);
-            length = Strlen_020ab40c(str_NCER);
+            length = strlen(str_NCER);
             StringReplaceRange(fileName, r, 0, str_NCER, str_NCER + length, spare2);
             r = GetStringText(fileName);
             *cellFile = LoadCellBankFile(&scene->spriteSets[i].cells, r, 0);
@@ -353,10 +353,10 @@ extern "C" void LoadCenterScreen(CenterScene *scene) {
                 *animationFile = 0;
             }
             r = GetStringLength(fileName);
-            length = Strlen_020ab40c(name);
+            length = strlen(name);
             StringReplaceRange(fileName, 0, r, name, name + length, spare1);
             r = GetStringLength(fileName);
-            length = Strlen_020ab40c(str_NANR);
+            length = strlen(str_NANR);
             StringReplaceRange(fileName, r, 0, str_NANR, str_NANR + length, spare0);
             r = GetStringText(fileName);
             *animationFile = LoadAnimationBankFile(&scene->spriteSets[i].animations, r, 0);

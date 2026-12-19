@@ -3,7 +3,7 @@
 #define GetStoreScrollDirection target_021f5d6c
 #define CanRunStep target_021fc1d8
 #define IsStoreListScrolling target_021f2d08
-#define Abs_020a7c48 target_020a7c48
+#define abs target_020a7c48
 #define ShowWifiErrorWhenClosed target_022005a0
 #define PlaceStoreScrollThumb target_021f6f20
 #define DrawThemeFlagNumbers target_021f5654
@@ -16,7 +16,7 @@ extern "C" {
 extern CenterWork *gCenterWork;
 extern SceneCallback gCenterSteps[], gCenterStepLeaveStoreShelfOffline;
 int CanRunStep(CenterScene *), IsStoreListScrolling(CenterScene *),
-    Abs_020a7c48(int), GetStoreScrollDirection(CenterScene *),
+    abs(int), GetStoreScrollDirection(CenterScene *),
     target_021f478c(CenterScene *, int draw, int), /* DrawStoreRows */
     ShowWifiErrorWhenClosed(CenterScene *, SceneCallback offline, SceneCallback retry);
 void PlaceStoreScrollThumb(CenterScene *), DrawThemeFlagNumbers(CenterScene *),
@@ -36,7 +36,7 @@ extern "C" void UpdateStoreShelf(CenterScene *scene) {
         value = (long)gCenterWork;
 #define STORE ((CenterWork *)value)->store
         int duration = SCROLL_FRAMES;
-        if (Abs_020a7c48(STORE.toRow - STORE.fromRow) >= 2)
+        if (abs(STORE.toRow - STORE.fromRow) >= 2)
             duration *= 2;
         scene->storeListDirty = 1;
         ++STORE.scrollFrame;

@@ -24,7 +24,7 @@ usa	main	func_02000a1c	0x2000a1c	arm	144	main_02000a1c_usa_asm
 usa	main	func_02000ab0	0x2000ab0	arm	232	main_02000ab0_usa_asm
 usa	main	func_0200c734	0x200c734	arm	372	main_0200c734_usa_asm
 usa	main	func_0203cf00	0x203cf00	arm	1112	main_0203cf00_usa_asm
-usa	main	func_020840dc	0x20840dc	arm	308	main_020840dc_usa_asm
+usa	main	CPSi_big_sqr	0x20840dc	arm	308	main_020840dc_usa_asm
 usa	main	func_020938a4	0x20938a4	arm	76	main_020938a4_usa_asm
 usa	main	func_020938f0	0x20938f0	arm	68	main_020938f0_usa_asm
 usa	main	func_02093dbc	0x2093dbc	arm	52	main_02093dbc_usa_asm
@@ -93,7 +93,7 @@ usa	itcm	func_01ffdedc	0x1ffdedc	arm	104	itcm_01ffdedc_usa_asm
 usa	main	func_020b67b8	0x20b67b8	arm	48	main_020b67b8_usa_asm
 usa	main	func_020b67e8	0x20b67e8	arm	72	main_020b67e8_usa_asm
 usa	main	func_020b6830	0x20b6830	arm	76	main_020b6830_usa_runtime__rethrow
-usa	main	func_02078778	0x2078778	arm	8	main_02078778_usa_asm
+usa	main	SOCLi_CommandPacketHandler_end	0x2078778	arm	8	main_02078778_usa_asm
 usa	main	func_020b584c	0x20b584c	arm	8	main_020b584c_usa_asm
 usa	main	func_02000954	0x2000954	arm	28	main_02000954_usa_asm
 usa	main	WcmCountBits	0x2085cb8	arm	44	main_02085cb8_usa_asm

@@ -1,72 +1,55 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AddHeaderList ov030_02245a7c_usa_AddHeaderList
-#define str_file_upload_failed_d target_02252630
-#define str_failed_to_find_Sake_File_Result_header target_0225264c
-#define str_failed_to_upload_file_Sake_File_Result_d target_02252674
-#define str_unable_to_parse_Sake_File_Id_header target_022526a4
-#define DWCi_Ndi_encodeBASE64 target_02248fcc
-#define Gdb_Printf target_0224b108
+#define NHTTPi_addHdrList ov030_02245a7c_usa_AddHeaderList
+#define NHTTPi_compareToken target_02248c08
+#define gNhttpAlloc target_02255854
+#define gNhttpError target_02255850
 /* NAMES END */
-struct Node {
-    Node *prev, *next;
-    char *key, *value;
-    int flags, size;
-};
+#include "wwdiy/dwc_move.h"
 
-typedef void *(*Alloc)(int, int);
-extern "C" {
-extern Alloc target_02255854, target_022566a0;
-extern int target_02255850, target_022566b0, target_022568b0[], target_022568c0[];
-extern char *target_022566bc[];
-extern char str_file_upload_failed_d[], str_failed_to_find_Sake_File_Result_header[], str_failed_to_upload_file_Sake_File_Result_d[], str_unable_to_parse_Sake_File_Id_header[];
-int target_02248c08(char *, char *);
-int target_0224a708(char *), target_02248fb0(int), DWCi_Ndi_encodeBASE64(char *, char *, int);
-void Gdb_Printf(int, char *, ...);
-int target_0205a414(int), target_0207682c(int, int *), target_0224bb54(int, int),
-    target_0224bbac(int, int), target_02076870(int, int);
-}
-
-extern "C" int AddHeaderList(Node **head, char *key, char *value, int size) {
-    Node *first = *head;
+/* Adds a field to a ring of header fields or post values, or changes it when
+ * the label is there already. Returns 0 without memory. */
+extern "C" int NHTTPi_addHdrList(HttpField **list, char *label, char *value, int size)
+{
+    HttpField *first = *list;
     int found = 0;
-    Node *p;
+    HttpField *field;
     if (first) {
-        p = first;
-        if (target_02248c08(key, p->key)) {
-            p = first->next;
-            if (p != *head)
+        field = first;
+        if (NHTTPi_compareToken(label, field->label)) {
+            field = first->next;
+            if (field != *list)
                 do {
-                    if (!target_02248c08(key, p->key)) {
+                    if (!NHTTPi_compareToken(label, field->label)) {
                         found = 1;
                         break;
                     }
-                    p = p->next;
-                } while (p != *head);
+                    field = field->next;
+                } while (field != *list);
         } else
             found = 1;
     }
     if (found)
-        p->value = value;
+        field->value = value;
     else {
-        p = (Node *)target_02255854(size, 4);
-        switch ((int)p) {
+        field = (HttpField *)gNhttpAlloc(size, 4);
+        switch ((int)field) { /* an `if` compiles differently */
         case 0:
-            target_02255850 = 1;
+            gNhttpError = NHTTP_ERROR_MEMORY;
             return 0;
         }
-        p->key = key;
-        p->value = value;
-        p->flags = 0;
-        p->size = 0;
-        if (!*head) {
-            p->next = p;
-            p->prev = p;
-            *head = p;
+        field->label = label;
+        field->value = value;
+        field->length = 0;
+        field->isBinary = 0;
+        if (!*list) {
+            field->next = field;
+            field->prev = field;
+            *list = field;
         } else {
-            p->prev = (*head)->prev;
-            p->next = *head;
-            (*head)->prev->next = p;
-            (*head)->prev = p;
+            field->prev = (*list)->prev;
+            field->next = *list;
+            (*list)->prev->next = field;
+            (*list)->prev = field;
         }
     }
     return 1;

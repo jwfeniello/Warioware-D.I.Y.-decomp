@@ -12,14 +12,14 @@
 #define gMessageBank target_021a2760
 #define GetTransferHolder target_020263b8
 #define ShowHint target_021fc71c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define MI_CpuFill8 target_0209561c
 #define LayoutKeyboard target_0203b250
 #define OpenCenterKeyboard target_02202bcc
 #define ClearThreeWords target_021e3bf0
 #define StringReserve target_020b18dc
 #define CallAndReturnNonZero target_020265e0
-#define Strlen_020ab40c target_020ab40c
+#define strlen target_020ab40c
 #define GetStringText target_021e3c0c
 #define StringDestruct target_020b18b4
 #define QueueCanvasToVram target_01ff87cc
@@ -40,7 +40,7 @@ int GetMessageString(void *, int);
 void ShowHint(void *, int, int);
 void SetFooterButton(void *, int button, int shown, int atOnce);
 // Copies a SAVE_NAME_BYTES record; the size and index are still in r2/r3.
-void MemCopyAsm(void *, void *, int, int);
+void MI_CpuCopy8(void *, void *, int, int);
 void MI_CpuFill8(void *, int, int);
 u64 Transfer_GetFriendCode(int worker, int friendIndex); /* the friend code, 0 none yet */
 void SetBoardScreen(void *, int);
@@ -52,7 +52,7 @@ void ClearThreeWords(void *);
 void StringReserve(void *, int);
 void CallAndReturnNonZero(void *, u32, u32);
 int GetStringLength(void *);
-int Strlen_020ab40c(const char *);
+int strlen(const char *);
 void StringReplaceRange(void *, int, int, const char *, const char *, Tag);
 void *GetStringText(void *);
 void DrawBoardText(void *, void *, int x, int y, int flags, int color);
@@ -91,7 +91,7 @@ extern "C" void RunFriendNamePage(CenterScene *scene, int show, int first,
       int friendIndex = gCenterFriendRow + gCenterFriendPage * CENTER_FRIEND_PAGE;
       u8 *work = (u8 *)gCenterWork;
       if (((CenterWifiWork *)(work + friendIndex))->friendUsed[0] != 0)
-        MemCopyAsm(work + CENTER_FRIEND_NAMES_OFFSET + friendIndex * SAVE_NAME_BYTES, ((CenterWifiWork *)work)->typedName,
+        MI_CpuCopy8(work + CENTER_FRIEND_NAMES_OFFSET + friendIndex * SAVE_NAME_BYTES, ((CenterWifiWork *)work)->typedName,
                    SAVE_NAME_BYTES, friendIndex);
       else
         MI_CpuFill8(((CenterWifiWork *)work)->typedName, 0, SAVE_NAME_BYTES);
@@ -128,7 +128,7 @@ extern "C" void RunFriendNamePage(CenterScene *scene, int show, int first,
           Tag t1;
           int length = GetStringLength(text);
           StringReplaceRange(text, length, 0, separator,
-                          separator + Strlen_020ab40c(separator),
+                          separator + strlen(separator),
                           t1);
         }
         char digit[1];

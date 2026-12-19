@@ -1,34 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define strchr main_020ab6b8_usa_m2c_records_sweep_sp2p4_byte
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef signed char s8;
+#include "wwdiy/nitro_libs.h"
 
-s32 strchr(s8 *arg0, s32 arg1) {
-    s8 *var_r0;
-    s8 temp_r1;
-    s8 var_r2;
+/* The first `wanted` in the text, or NULL. The end of the text can be looked
+ * for too. */
+const s8 *strchr(const s8 *text, int wanted) {
+    s8 character = *text++;
+    s8 target = wanted;
 
-    var_r2 = *arg0;
-    var_r0 = ((void *)arg0) + 1;
-    temp_r1 = (s8) arg1;
-    if (var_r2 != 0) {
-loop_1:
-        if (var_r2 == temp_r1) {
-            return ((void *)var_r0) - 1;
+    while (character != 0) {
+        if (character == target) {
+            return text - 1;
         }
-        var_r2 = *var_r0;
-        var_r0 += 1;
-        if (var_r2 == 0) {
-            goto block_4;
-        }
-        goto loop_1;
+        character = *text++;
     }
-block_4:
-    if (temp_r1 != 0) {
-        return 0;
+    if (target != 0) {
+        return NULL;
     }
-    return ((void *)var_r0) - 1;
+    return text - 1;
 }
-

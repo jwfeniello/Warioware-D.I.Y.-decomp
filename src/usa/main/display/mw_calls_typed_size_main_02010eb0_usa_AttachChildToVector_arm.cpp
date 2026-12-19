@@ -6,10 +6,10 @@
 #define AllocPointerArrayOrPanic target_02001e74
 #define InitVectorNode_02001e58 target_02001e58
 #define SwapVectorData target_02001c20
-#define Printf target_020aaedc
-#define AbortProgram target_020a78d0
-#define DestructAndReturnSelf_020a8cb0 target_020a8cb0
-#define MemCopyBytes target_020a8c44
+#define printf target_020aaedc
+#define abort target_020a78d0
+#define memset target_020a8cb0
+#define memcpy target_020a8c44
 #define str_vector_length_error_020c08a8 target_020c08a8
 /* NAMES END */
 #include "wwdiy/display.h"
@@ -29,9 +29,9 @@ void MemClear(char *, int);
 U GetPointerVectorCapacity(DisplayChildVector *, U);
 DisplayObject **AllocPointerArrayOrPanic(U *, U, int);
 void InitVectorNode_02001e58(GrowBuffer *), SwapVectorSizes(U *, U *),
-    SwapVectorData(DisplayObject ***, DisplayObject ***), Printf(char *),
-    AbortProgram(), DestructAndReturnSelf_020a8cb0(void *, int, U),
-    MemCopyBytes(void *, void *, U);
+    SwapVectorData(DisplayObject ***, DisplayObject ***), printf(char *),
+    abort(), memset(void *, int, U),
+    memcpy(void *, void *, U);
 /* "vector length error" */
 extern char str_vector_length_error_020c08a8[];
 }
@@ -65,8 +65,8 @@ AddDisplayChild(DisplayContainer *container, DisplayObject *volatile child, ...)
     U cap = GetPointerVectorCapacity(&v, v.size + 1 - v.capacity);
     MemClear(&tag[2], 1);
     if (cap > VECTOR_MAX_POINTERS) {
-      Printf(str_vector_length_error_020c08a8);
-      AbortProgram();
+      printf(str_vector_length_error_020c08a8);
+      abort();
     }
     grow.data = AllocPointerArrayOrPanic(grow.allocator, cap, 0);
     grow.cap = cap;
@@ -79,8 +79,8 @@ AddDisplayChild(DisplayContainer *container, DisplayObject *volatile child, ...)
     MemClear(&tag[4], 1);
     int count = ((char *)end - (char *)begin) / 4;
     grow.start -= count;
-    MemCopyBytes(grow.data + grow.start, begin, count * 4);
-    DestructAndReturnSelf_020a8cb0(begin, 0, count * 4);
+    memcpy(grow.data + grow.start, begin, count * 4);
+    memset(begin, 0, count * 4);
     grow.size += count;
     MemClear(&tag[5], 1);
     v.size = 0;

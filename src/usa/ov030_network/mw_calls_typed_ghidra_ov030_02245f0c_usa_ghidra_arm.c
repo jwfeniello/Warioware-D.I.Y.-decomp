@@ -1,20 +1,17 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_allFreeReqQueue ov030_02245f0c_usa_ghidra
+#define gNhttpQueue target_0225586c
+#define NHTTPi_freeReqQueue target_02245e6c
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-
-typedef int bool;
-extern s32 target_02245e6c();
-extern u8 target_0225586c[];
-
-void ov030_02245f0c_usa_ghidra(void)
-
+/* Cancels every waiting request. */
+void NHTTPi_allFreeReqQueue(void)
 {
-  if ((*(s32 *)target_0225586c) == 0) {
-    return;
-  }
-  do {
-    target_02245e6c(*(int *)((*(s32 *)target_0225586c) + 8));
-  } while ((*(s32 *)target_0225586c) != 0);
-  return;
+    if (gNhttpQueue == 0) {
+        return;
+    }
+    do {
+        NHTTPi_freeReqQueue(gNhttpQueue->id);
+    } while (gNhttpQueue != 0);
 }
-

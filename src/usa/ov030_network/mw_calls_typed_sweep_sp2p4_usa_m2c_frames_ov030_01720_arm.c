@@ -1,64 +1,55 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define Gdb_Printf target_0224b108
+#define DWC_GdbInitialize ov030_0224a894_usa_m2c_sweep_sp2p4_frame_1c
+#define gGdb target_022568b0
+#define gsCoreInitialize target_02051628
+#define DWC_InitGHTTP target_02222750
+#define DWCi_GdbPrintf target_0224b108
+#define str_DWCi_GetLoginTicket_failed target_022522d4
+#define DWCi_SetError target_02215b6c
+#define DWCi_GdbGetStartRequestErrorCode target_0224b8b4
+#define sakeStartup target_020764d8
+#define str_sakeStartup_failed_d target_022522f4
+#define DWCi_GdbShutdownGsCore target_0224b220
+#define DWCi_GdbHandleStartupResult target_0224b8cc
 #define sakeSetGame target_02076540
 #define sakeSetProfile target_02076574
-#define DWCi_SetError target_02215b6c
-#define str_DWCi_GetLoginTicket_failed target_022522d4
-#define str_sakeStartup_failed_d target_022522f4
-#define sakeStartup target_020764d8
 /* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+extern int target_02218e24(char *ticket); /* DWCi_GetLoginTicket */
+extern void gsCoreInitialize(void);        /* starts GameSpy's core */
+extern void DWC_InitGHTTP(int useProxy); /* starts the GameSpy HTTP requests; the argument is probable */
+extern char target_021ccdd4[], target_021cced4[]; /* GameSpy's name and secret key of the game */
 
-M2C_UNK target_02051628();
-M2C_UNK sakeSetGame();
-M2C_UNK sakeSetProfile();
-M2C_UNK DWCi_SetError();
-M2C_UNK target_02222750();
-M2C_UNK Gdb_Printf();
-M2C_UNK target_0224b220();
-extern M2C_UNK target_021ccdd4;
-extern M2C_UNK target_021cced4;
-extern M2C_UNK str_DWCi_GetLoginTicket_failed;
-extern M2C_UNK str_sakeStartup_failed_d;
-extern s32 target_022568b0;
-s32 sakeStartup();
-s32 target_02218e24();
-s32 target_0224b8b4();
-s32 target_0224b8cc();
-
-s32 ov030_0224a894_usa_m2c_sweep_sp2p4_frame_1c(M2C_UNK arg0, void *arg1) {
+/* Starts the game database client for GameSpy game `gameId`, as the player of
+ * `user`, who has to be logged in. Returns enum GdbError. */
+int DWC_GdbInitialize(int gameId, const UserData *user)
+{
     struct {
-        M2C_UNK sp0;
-        u8 pad_4[24];
-    } frame;
+        char text[28];
+    } ticket;
+    int sakeResult;
 
-    s32 temp_r0;
-
-    if (M2C_FIELD(&target_022568b0, s32 *, 4) != 0) {
-        return 0x12;
+    if (gGdb.state != GDB_STATE_NOT_INITIALIZED) {
+        return GDB_ERROR_ALREADY_INITIALIZED;
     }
-    if (target_02218e24(&frame.sp0) == 0) {
-        Gdb_Printf(0xE1, &str_DWCi_GetLoginTicket_failed);
-        DWCi_SetError(8, target_0224b8b4(1, 4));
-        return 4;
+    if (target_02218e24(ticket.text) == 0) {
+        DWCi_GdbPrintf(225, str_DWCi_GetLoginTicket_failed);
+        DWCi_SetError(GDB_DWC_NETWORK, DWCi_GdbGetStartRequestErrorCode(GDB_INITIALIZE, GDB_ERROR_LOGIN_TICKET));
+        return GDB_ERROR_LOGIN_TICKET;
     }
-    target_02051628();
-    temp_r0 = sakeStartup(&target_022568b0);
-    if (temp_r0 != 0) {
-        Gdb_Printf(0xED, &str_sakeStartup_failed_d, temp_r0);
-        target_0224b220();
-        return target_0224b8cc(temp_r0);
+    gsCoreInitialize();
+    sakeResult = sakeStartup(&gGdb.sake);
+    if (sakeResult != 0) {
+        DWCi_GdbPrintf(237, str_sakeStartup_failed_d, sakeResult);
+        DWCi_GdbShutdownGsCore();
+        return DWCi_GdbHandleStartupResult(sakeResult);
     }
-    sakeSetGame(M2C_FIELD(&target_022568b0, s32 *, 0), &target_021ccdd4, arg0, &target_021cced4);
-    sakeSetProfile(M2C_FIELD(&target_022568b0, s32 *, 0), M2C_FIELD(arg1, s32 *, 0x1C), &frame.sp0);
-    target_02222750(0);
-    M2C_FIELD(&target_022568b0, s32 *, 4) = 1;
-    M2C_FIELD(&target_022568b0, s32 *, 0xC) = 0;
-    M2C_FIELD(&target_022568b0, s32 *, 8) = 0;
-    return 0;
+    sakeSetGame(gGdb.sake, target_021ccdd4, gameId, target_021cced4);
+    sakeSetProfile(gGdb.sake, user->profileId, ticket.text);
+    DWC_InitGHTTP(0);
+    gGdb.state = GDB_STATE_READY;
+    gGdb.result = GDB_RESULT_NONE;
+    gGdb.operation = GDB_NONE;
+    return GDB_ERROR_NONE;
 }
-

@@ -28,7 +28,7 @@
 #define OperatorDelete_02002878 target_02002878
 #define DestructSoundPlayer target_02005b70
 #define DestructMotion target_0200cd04
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define WasTouchPressed target_020059d8
 #define CopyToVram target_020086d8
 #define UploadSpriteTilesToVram target_020087c8
@@ -78,7 +78,7 @@ void target_02033140(DisplaySprite *sprite);   /* UpdateDisplaySpriteFrame, belo
 void LoadMicrogameDisplayBackground(MicrogameDisplay *display);
 void BuildObjectAnimationTiles(MicrogameDisplay *display);
 void NNS_SndPlayerStopSeqByPlayerNo(int player, int fadeFrames);
-void MemCopyAsm(const void *source, void *destination, unsigned int size);
+void MI_CpuCopy8(const void *source, void *destination, unsigned int size);
 int _s32_div_f(int numerator, int denominator);
 
 /* The command the player sees when a game starts ("Dodge!"), with its end made
@@ -111,11 +111,11 @@ int InitRecordArchive(CreationHeader *record, const u8 *authorMac, u16 authorCre
         return 0;
     }
     InitBlankRecord(record);
-    MemCopyAsm(target_020b7d00, record->magic, 8);
+    MI_CpuCopy8(target_020b7d00, record->magic, 8);
     record->version = CREATION_VERSION;
     record->version2 = CREATION_VERSION;
     record->kind = SAVE_KIND_RECORD;
-    MemCopyAsm(authorMac, record->authorMac, 6);
+    MI_CpuCopy8(authorMac, record->authorMac, 6);
     record->authorCreatedDay = authorCreatedDay;
     record->authorSaveId = authorSaveId;
     return 1;

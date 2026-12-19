@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructRecordPlayer ov007_021de960_usa_DestroySceneResources
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestructSoundPlayer target_02005b70
@@ -24,7 +24,7 @@ extern "C" {
 extern u8 vtable_CRRoom_021e55d4[], vtable_CRRoom_021e56a4[], vtable_CRRoom[],
     gLid[], target_021e545c[];
 RecordPlayer *ShutdownSceneResources_021e009c(RecordPlayer *);
-u8 *DestroyArray(void *, int, int, void (*)(u8 *));
+u8 *__cxa_vec_cleanup(void *, int, int, void (*)(u8 *));
 void DestructImageBuffer(u8 *);
 void DestructSceneBase(RecordPlayer *, u8 *);
 void DestructSoundPlayer(u8 *);
@@ -43,35 +43,35 @@ extern "C" RecordPlayer *DestructRecordPlayer(RecordPlayer *player) {
   ShutdownSceneResources_021e009c(player);
   gLid[5] &= ~8;
   gLid[5] |= 192;
-  DestroyArray(player->cardTitles, RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
-  DestroyArray(player->rowTitles[2], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
-  DestroyArray(player->rowTitles[1], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
-  DestroyArray(player->rowTitles[0], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
+  __cxa_vec_cleanup(player->cardTitles, RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
+  __cxa_vec_cleanup(player->rowTitles[2], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
+  __cxa_vec_cleanup(player->rowTitles[1], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
+  __cxa_vec_cleanup(player->rowTitles[0], RECORD_PLAYLIST_MAX, sizeof(CanvasSurface), DestructImageBuffer);
   DestructSoundPlayer(player->soundB);
   DestructSoundPlayer(player->sound);
   DestructSoundPlayer(player->drumVoice);
-  DestroyArray(player->voices, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
+  __cxa_vec_cleanup(player->voices, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
   DestructSoundPlayer(player->fade.sound);
   DestructMotion(player->fade.motion);
-  DestroyArray(player->card, RECORD_CARDS, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(player->card, RECORD_CARDS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->cardList);
-  DestroyArray(player->meters, MUSIC_TRACKS * RECORD_LEVEL_BARS, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(player->meters, MUSIC_TRACKS * RECORD_LEVEL_BARS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->meterList);
-  DestroyArray(player->beatLights, 16, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(player->beatLights, 16, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->lightList);
-  DestroyArray(&player->playingSprite, 1, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(&player->playingSprite, 1, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->playingList);
-  DestroyArray(player->beatSprites, 2, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(player->beatSprites, 2, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->beatList);
-  DestroyArray(player->speakers, 2, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(player->speakers, 2, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->speakerList);
-  DestroyArray(player->list, RECORD_LIST_WIDGETS, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(player->list, RECORD_LIST_WIDGETS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->listList);
-  DestroyArray(player->banks, RECORD_BANK_WIDGETS, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(player->banks, RECORD_BANK_WIDGETS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->bankList);
-  DestroyArray(player->display, RECORD_DISPLAYS, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(player->display, RECORD_DISPLAYS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->displayList);
-  DestroyArray(player->buttons, RECORD_BUTTONS, sizeof(RecordSprite), DestructSprite);
+  __cxa_vec_cleanup(player->buttons, RECORD_BUTTONS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->buttonList);
   DestructTilemap(player->tiles);
   DestructSceneBase(player, target_021e545c);

@@ -7,7 +7,7 @@
 #define StopSoundPlayer target_02005be0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ShowBarTextThenDefault target_02039814
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define MarkNoteEditorEdited target_021e9834
 #define ShowEditorPromptMessage target_021ea080
 #define ClearScoreSelection target_021ea0ec
@@ -26,7 +26,7 @@ void PlaySoundEffect(void *, s32);
 void StopSoundPlayer(void *, s32);
 void SetSpriteAnimationIndex(void *, s16);
 void ShowBarTextThenDefault(void *, s32);
-void MemCopyAsm(void *, u32, u32);
+void MI_CpuCopy8(void *, u32, u32);
 void MarkNoteEditorEdited(void *);
 void ShowEditorPromptMessage(void *);
 void ClearScoreSelection(void *);
@@ -42,7 +42,7 @@ void RevertPendingScoreEdit(NoteEditor *editor) {
         StopSoundPlayer(&editor->sound23484, 0);
         PlaySoundEffect(&editor->soundEffects, 8);
         ShowBarTextThenDefault(editor, (s32)GetMessageString(&gMessageBank, 0x130065));
-        MemCopyAsm(&editor->backups[3], (u32)&editor->backups[0], sizeof(MusicPattern));
+        MI_CpuCopy8(&editor->backups[3], (u32)&editor->backups[0], sizeof(MusicPattern));
         editor->editPending = 0;
         MarkNoteEditorEdited(editor);
         ClearScoreSelection(editor);

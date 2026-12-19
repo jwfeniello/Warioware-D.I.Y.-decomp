@@ -19,7 +19,7 @@
 #define ShowMessageBarText target_02039324
 #define ResetInstrumentPickerSprites target_021deb10
 #define UploadDrumPreviewTiles target_021def24
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define SlideHelpTextIn target_02039834
 /* NAMES END */
 typedef unsigned int u32;
@@ -45,7 +45,7 @@ extern "C" void ShowMessageBarText(void *, void *);
 extern "C" void ShowTimedBarText(void *, void *, s32);
 extern "C" void ResetInstrumentPickerSprites(void *);
 extern "C" void UploadDrumPreviewTiles(void *);
-extern "C" void MemCopyAsm(void *, void *, s32);
+extern "C" void MI_CpuCopy8(void *, void *, s32);
 extern "C" void SetSongTrackInstrument(void *, s32, s32);
 extern "C" void SetSongTrackVolume(void *, s32, s32);
 extern "C" void SetSongTrackPan(void *, s32, s32);
@@ -104,7 +104,7 @@ extern "C" u8 gSongSettingsLayout[];
         for (i = 0; i < (u8)gMusicSong->pattern_slots; i++)    \
             F8(scene + i, dst) = SETTING(i, TRACK, field);     \
         F8(scene, 0x2244b) = 1;                                \
-        MemCopyAsm(gMusicSong, scene + 0x20a64, sizeof(MusicSong)); \
+        MI_CpuCopy8(gMusicSong, scene + 0x20a64, sizeof(MusicSong)); \
     } while (0)
 
 /* Opens the picker for one setting of a track (TRACK) in the pattern at

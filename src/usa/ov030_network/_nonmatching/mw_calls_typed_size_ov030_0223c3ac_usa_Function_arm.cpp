@@ -1,91 +1,73 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define search_renewInfo ov030_0223c3ac_usa_Function
+#define gDwcUtilApScan target_022557a4
 #define memcmp target_020a8d1c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define DC_InvalidateRange target_02093df0
+#define gDwcUtilNoBssid target_0224ee48
 #define WM_GetOtherElements target_0209ec90
+#define gDwcUtilWpaOui target_0224ee44
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/dwc_move.h"
 
-struct IeEntry {
-    u8 tag;
-    u8 len;
-    u8 pad[2];
-    u8 *data;
-};
-
-struct IeList {
-    u8 count;
-    u8 pad[3];
-    IeEntry entries[16];
-};
-
-extern "C" {
-extern u8 *target_022557a4;
-extern u8 target_0224ee48[];
-extern u8 target_0224ee44[];
-void DC_InvalidateRange(void *p, u32 size);
-s32 memcmp(const void *a, const void *b, u32 n);
-void MemCopyAsm(const void *src, void *dst, u32 n);
-void WM_GetOtherElements(IeList *out, u8 *bss);
-}
-
-#define SLOT(base, i) ((base) + (i) * 0x2a)
-
-extern "C" void ov030_0223c3ac_usa_Function(u8 *param)
+/* Takes a scan's results into the list of access points: each station that
+ * has a name and is no DS game updates its entry or takes a free one. (Plain
+ * indexing of bssDesc gives other registers.) */
+extern "C" void search_renewInfo(WmScanResult *result)
 {
-    struct { u8 *base; IeList list; } fr;
-    u8 *base;
-    s32 i;
+    struct {
+        ApEntry *entries;          /* unused; retail keeps the word before the elements */
+        WmOtherElements elements;
+    } frame;
+    ApEntry *entries;
+    int i;
 
-    base = target_022557a4 + 0x1300;
-    DC_InvalidateRange(target_022557a4 + 0xf00, 0x400);
-    for (i = 0; i < *(u16 *)(param + 0xe); i++) {
-        u8 *bss = *(u8 **)(param + 0x10 + i * 4);
-        u8 *slot;
-        s32 k;
+    entries = gDwcUtilApScan->entries;
+    DC_InvalidateRange(gDwcUtilApScan->scanBuffer, sizeof(gDwcUtilApScan->scanBuffer));
+    for (i = 0; i < result->bssDescCount; i++) {
+        WmBssDesc *desc = *(WmBssDesc **)((u8 *)result->bssDesc + i * 4);
+        ApEntry *entry;
+        int slot;
 
-        if (bss[0xc] == 0 || *(u16 *)(bss + 0x3c) != 0) {
+        if (desc->ssid[0] == 0 || desc->gameInfoLength != 0) {
             continue;
         }
-        for (k = 0; k < 0x14; k++) {
-            if (memcmp(bss + 4, SLOT(base, k) + 0x20, 6) == 0) {
+        for (slot = 0; slot < AP_SCAN_MAX; slot++) {
+            if (memcmp(desc->bssid, entries[slot].bssid, 6) == 0) {
                 break;
             }
         }
-        if (k == 0x14) {
-            for (k = 0; k < 0x14; k++) {
-                if (memcmp(SLOT(base, k) + 0x20, target_0224ee48, 6) == 0) {
+        if (slot == AP_SCAN_MAX) {
+            for (slot = 0; slot < AP_SCAN_MAX; slot++) {
+                if (memcmp(entries[slot].bssid, gDwcUtilNoBssid, 6) == 0) {
                     break;
                 }
             }
-            if (k == 0x14) {
+            if (slot == AP_SCAN_MAX) {
                 return;
             }
         }
-        slot = SLOT(base, k);
-        MemCopyAsm(bss + 4, slot + 0x20, 6);
-        MemCopyAsm(bss + 0xc, slot, 0x20);
-        *(u16 *)(slot + 0x26) = *(u16 *)(param + 0x50 + i * 2);
-        if ((*(u16 *)(bss + 0x2c) & 0x10) == 0) {
-            slot[0x28] = 0;
+        entry = &entries[slot];
+        MI_CpuCopy8(desc->bssid, entry->bssid, 6);
+        MI_CpuCopy8(desc->ssid, entry->ssid, 32);
+        entry->linkLevel = result->linkLevel[i];
+        if ((desc->capaInfo & WM_CAPA_PRIVACY) == 0) {
+            entry->security = AP_SECURITY_OPEN;
         } else {
-            s32 n;
-            s32 j;
-            slot[0x28] = 1;
-            WM_GetOtherElements(&fr.list, bss);
-            n = fr.list.count;
-            for (j = 0; j < n; j++) {
-                IeEntry *e = &fr.list.entries[j];
-                if (e->tag == 0x30) {
-                    slot[0x28] = 2;
+            int count;
+            int j;
+            entry->security = AP_SECURITY_WEP;
+            WM_GetOtherElements(&frame.elements, desc);
+            count = frame.elements.count;
+            for (j = 0; j < count; j++) {
+                WmElement *element = &frame.elements.element[j];
+                if (element->id == WM_ELEMENT_RSN) {
+                    entry->security = AP_SECURITY_WPA;
                     break;
                 }
-                if (e->tag == 0xdd && e->len >= 4) {
-                    if (memcmp(e->data, target_0224ee44, 4) == 0) {
-                        slot[0x28] = 2;
+                if (element->id == WM_ELEMENT_VENDOR && element->length >= 4) {
+                    if (memcmp(element->body, gDwcUtilWpaOui, 4) == 0) {
+                        entry->security = AP_SECURITY_WPA;
                         break;
                     }
                 }

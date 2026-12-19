@@ -18,7 +18,7 @@
 #define LoadCreationHeaderFrom target_0202bd54
 #define SetRomDirectory target_0200136c
 #define AllocWithFlags target_02002730
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define InitSpriteImage target_02009e34
 #define InitSpriteImageAnimation target_0200a9fc
 #define GetSpriteTileNumber target_0200aa84
@@ -58,7 +58,7 @@ typedef unsigned long long u64;
 
 extern "C" void SetRomDirectory(void *);
 extern "C" s32 AllocWithFlags(s32, s32);
-extern "C" void MemCopy32(void *, s32, s32);
+extern "C" void MIi_CpuCopyFast(void *, s32, s32);
 extern "C" void InitSpriteImage(void *);
 extern "C" void InitSpriteImageAnimation(void *);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
@@ -126,7 +126,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
     if (F(self, s32, 0x99E0) == 0) {
         F(self, s32, 0x99E0) = AllocWithFlags(0x3000, 0);
     }
-    MemCopy32(gSaveManager, F(self, s32, 0x99E0), 0x3000);
+    MIi_CpuCopyFast(gSaveManager, F(self, s32, 0x99E0), 0x3000);
     F(self, s32, 0x9988) = mode;
     F(self, s32, 0x9990) = sel;
     F(self, s32, 0xE4) = bg;

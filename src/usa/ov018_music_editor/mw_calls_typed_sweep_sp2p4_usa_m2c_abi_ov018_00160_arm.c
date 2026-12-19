@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSongArrangementScene ov018_021ec4d4_usa_m2c_abi_sweep_sp2p4_natural
 #define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
 #define ConstructTilemap target_02008c18
@@ -39,7 +39,7 @@ s32 ConstructTempoTiming();
 s32 ConstructSceneBase();
 s32 ConstructMask();
 s32 ConstructEventProc();
-s32 ConstructArrayElements();
+s32 __cxa_vec_ctor();
 s32 ConstructSoundMenuControl_021de6f0();
 extern void *target_021a2c20;
 extern u8 target_0220a600[];
@@ -66,38 +66,38 @@ ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     ConstructTilemap(&scene->images[3]);
     ConstructTilemap(&scene->images[4]);
     ConstructTilemap(&scene->images[5]);
-    ConstructArrayElements(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, ConstructSoundPlayer, DestructSoundPlayer);
+    __cxa_vec_ctor(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, ConstructSoundPlayer, DestructSoundPlayer);
     ConstructSoundPlayer(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
     ConstructSoundPlayer(&scene->soundEffects);
     ConstructSoundMenuControl_021de6f0(&scene->picker);
     ConstructDisplayContainerB(&scene->listA834);
-    ConstructArrayElements(scene->widgetsA90C, 4, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->widgetsA90C, 4, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->songSettingsList);
-    ConstructArrayElements(scene->songSettings, 6, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->songSettings, 6, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->usedSlotMenu);
-    ConstructArrayElements(scene->usedSlotButtons, 3, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->usedSlotButtons, 3, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->blankSlotMenu);
-    ConstructArrayElements(scene->blankSlotButtons, 2, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->blankSlotButtons, 2, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->listC124);
-    ConstructArrayElements(scene->widgetsC1FC, 3, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->widgetsC1FC, 3, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->listC64C);
-    ConstructArrayElements(scene->widgetsC724, 2, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->widgetsC724, 2, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->listCA04);
-    ConstructArrayElements(scene->widgetsCADC, 2, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->widgetsCADC, 2, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->listCDBC);
-    ConstructArrayElements(scene->widgetsCE94, 0x10, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->widgetsCE94, 0x10, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->widgetList);
-    ConstructArrayElements(scene->widgets, ARRANGE_WIDGETS, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->widgets, ARRANGE_WIDGETS, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->beatMarkList);
-    ConstructArrayElements(scene->beatMarks, 0x3B, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->beatMarks, 0x3B, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->timeDigitList);
-    ConstructArrayElements(scene->timeDigits, 6, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->timeDigits, 6, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->trackPickerList);
-    ConstructArrayElements(scene->trackPicker, 0xD, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->trackPicker, 0xD, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->volumePickerList);
-    ConstructArrayElements(scene->volumePicker, 8, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->volumePicker, 8, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->panPickerList);
-    ConstructArrayElements(scene->panPicker, 8, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->panPicker, 8, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayFade(scene->listControl);
     ConstructSpriteB(&scene->widget1BD60);
     ConstructMask(scene->sceneObject);

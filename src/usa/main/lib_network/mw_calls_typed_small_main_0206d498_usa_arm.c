@@ -1,148 +1,184 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gti2SetPendingAck main_0206d498_usa_call
+#define gti2Listen main_0206eb80_usa
+#define gti2SocketError main_0206f14c_usa_call
+#define OutputMapping main_0206f47c_usa_call
+#define qr2_register_natneg_callback main_02070f44_usa_call
+#define qr2_register_clientmessage_callback main_02070f5c_usa_call
+#define qr2_register_publicaddress_callback main_02070f74_usa_call
+#define qr2_think main_02070f8c_usa_call
 #define qr2_keybuffer_add main_02071268_usa_body
 #define encode_ct main_02071474_usa_body
 #define qr_add_packet_header main_020716c4_usa_body
 #define qr_build_query_reply main_02071aa8_usa_call
+#define gCurrentQr2 target_020c5bac
 #define qr_build_partial_query_reply target_02071844
 #define current_time target_02050664
 #define gti2SocketErrorCallback target_0206ba14
+#define gt2CloseAllConnectionsHard target_0206c938
+#define gti2CloseSocket target_0206eb3c
 #define qr2_check_queries target_02070fc8
 #define qr2_check_send_heartbeat target_02071074
 #define qr2_expire_ip_verify target_020722a8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+/* GameSpy: the rest of gt2's small functions, an empty one of natneg, and
+ * qr2, which announces a game server and answers queries about it. */
+#include "wwdiy/gamespy.h"
 
-extern int current_time();
-extern int gti2SocketErrorCallback();
-extern int target_0206c938();
-extern int target_0206eb3c();
-extern int qr2_check_queries();
-extern int qr2_check_send_heartbeat();
-extern int qr_build_partial_query_reply();
-extern int qr2_expire_ip_verify();
+#define QR2_MAX_DATA_SIZE 1400
+#define QR2_MAX_KEYS 254
 
-int  main_0206d498_usa_call(int a1)
+/* A packet that is being written. */
+typedef struct QR2Buffer {
+    char data[QR2_MAX_DATA_SIZE];
+    int length;                          /* 0x578 */
+} QR2Buffer;
+GAMESPY_FIELD(QR2Buffer, length, 0x578);
+
+/* Comes with a query and goes back in the answer. */
+typedef struct QR2RequestKey {
+    unsigned char bytes[4];
+} QR2RequestKey;
+
+/* Numbers of the values a game has. */
+typedef struct QR2KeyBuffer {
+    unsigned char keys[QR2_MAX_KEYS + 2];
+    int count;                           /* 0x100 */
+} QR2KeyBuffer;
+GAMESPY_FIELD(QR2KeyBuffer, count, 0x100);
+
+typedef struct QR2 {
+    unsigned char unused0[0xA0];
+    void *natnegCallback;                /* 0xA0 */
+    void *clientMessageCallback;         /* 0xA4 */
+    void *publicAddressCallback;         /* 0xA8 */
+    unsigned char unusedAC[0xBC - 0xAC];
+    int isPublic;                        /* 0xBC listed by the master server */
+} QR2;
+GAMESPY_FIELD(QR2, isPublic, 0xBC);
+
+/* Kinds of values a query asks for. */
+enum { key_server, key_player, key_team };
+
+extern QR2 *gCurrentQr2;
+
+extern unsigned int current_time(void);
+extern int gti2SocketErrorCallback(GTI2Socket *socket);
+extern void gt2CloseAllConnectionsHard(GTI2Socket *socket);
+extern void gti2CloseSocket(GTI2Socket *socket);
+extern void qr2_check_queries(QR2 *qr2);
+extern void qr2_check_send_heartbeat(QR2 *qr2);
+extern void qr_build_partial_query_reply(QR2 *qr2, QR2Buffer *buffer, int keyType,
+                                         int keyCount, unsigned char *keys);
+extern void qr2_expire_ip_verify(QR2 *qr2);
+
+/* Notes that a received message has to be acknowledged. */
+void gti2SetPendingAck(GTI2Connection *connection)
 {
-  int result;
-
-  result = *(u32 *)(a1 + 144);
-  if ( result == 0 )
-  {
-    *(u32 *)(a1 + 144) = 1;
-    result = current_time(1);
-    *(u32 *)(a1 + 148) = result;
-  }
-  return result;
+    if (connection->pendingAck == 0) {
+        connection->pendingAck = 1;
+        connection->pendingAckTime = current_time();
+    }
 }
 
-void main_0206eb80_usa(u32 arg0, u32 arg1)
+void gti2Listen(GTI2Socket *socket, void *callback)
 {
-    *(volatile u32 *)(arg0 + 0x20u) = arg1;
+    socket->connectAttemptCallback = callback;
 }
 
-void  main_0206f14c_usa_call(u32 *a1)
+/* Closes a socket that failed, after telling the app once. */
+void gti2SocketError(GTI2Socket *socket)
 {
-  if ( a1[6] == 0 )
-  {
-    a1[6] = 1;
-    target_0206c938((int)a1);
-    if ( gti2SocketErrorCallback(a1) != 0 )
-      target_0206eb3c((int)a1);
-  }
+    if (socket->error == 0) {
+        socket->error = 1;
+        gt2CloseAllConnectionsHard(socket);
+        if (gti2SocketErrorCallback(socket) != 0)
+            gti2CloseSocket(socket);
+    }
 }
 
-void main_0206f47c_usa_call(void)
+/* Empty; the NAT type detection calls it for each address it found. */
+void OutputMapping(void)
 {
 }
 
-int  main_02070f44_usa_call(int result, int a2)
+/* The callbacks of a server; NULL means the one that was started last. */
+void qr2_register_natneg_callback(QR2 *qr2, void *callback)
 {
-  if ( result == 0 )
-    result = (int)*(u32 *)0x20c5bacu;
-  *(u32 *)(result + 160) = a2;
-  return result;
+    if (qr2 == 0)
+        qr2 = gCurrentQr2;
+    qr2->natnegCallback = callback;
 }
 
-int  main_02070f5c_usa_call(int result, int a2)
+void qr2_register_clientmessage_callback(QR2 *qr2, void *callback)
 {
-  if ( result == 0 )
-    result = (int)*(u32 *)0x20c5bacu;
-  *(u32 *)(result + 164) = a2;
-  return result;
+    if (qr2 == 0)
+        qr2 = gCurrentQr2;
+    qr2->clientMessageCallback = callback;
 }
 
-int  main_02070f74_usa_call(int result, int a2)
+void qr2_register_publicaddress_callback(QR2 *qr2, void *callback)
 {
-  if ( result == 0 )
-    result = (int)*(u32 *)0x20c5bacu;
-  *(u32 *)(result + 168) = a2;
-  return result;
+    if (qr2 == 0)
+        qr2 = gCurrentQr2;
+    qr2->publicAddressCallback = callback;
 }
 
-int  main_02070f8c_usa_call(int a1)
+/* Tells the master server that the game is still there and answers queries;
+ * to be called all the time. */
+void qr2_think(QR2 *qr2)
 {
-  int v1;
-
-  v1 = a1;
-  if ( a1 == 0 )
-    v1 = (int)*(u32 *)0x20c5bacu;
-  if ( *(u32 *)(v1 + 188) != 0 )
-    qr2_check_send_heartbeat(v1);
-  qr2_check_queries(v1);
-  return qr2_expire_ip_verify(v1);
+    if (qr2 == 0)
+        qr2 = gCurrentQr2;
+    if (qr2->isPublic != 0)
+        qr2_check_send_heartbeat(qr2);
+    qr2_check_queries(qr2);
+    qr2_expire_ip_verify(qr2);
 }
 
-int  qr2_keybuffer_add(int a1, int a2)
+/* Adds a value's number; 0 if there is no room or the number is invalid. */
+int qr2_keybuffer_add(QR2KeyBuffer *buffer, int key)
 {
-  int v2;
+    if (buffer->count >= QR2_MAX_KEYS)
+        return 0;
+    if (key < 1 || key > QR2_MAX_KEYS)
+        return 0;
+    buffer->keys[buffer->count++] = key;
+    return 1;
+}
 
-  v2 = *(u32 *)(a1 + 256);
-  if ( v2 >= 254 )
+/* Base 64 character of 6 bits. */
+int encode_ct(unsigned int value)
+{
+    if (value < 26)
+        return (unsigned char)(value + 'A');
+    if (value < 52)
+        return (unsigned char)(value - 26 + 'a');
+    if (value < 62)
+        return (unsigned char)(value - 52 + '0');
+    if (value == 62)
+        return '+';
+    if (value == 63)
+        return '/';
     return 0;
-  if ( a2 < 1 || a2 > 254 )
-    return 0;
-  *(u32 *)(a1 + 256) = v2 + 1;
-  *(u8 *)(a1 + v2) = a2;
-  return 1;
 }
 
-int  encode_ct(unsigned int a1)
+/* Starts a packet with its type and the 4 byte key of the query. */
+void qr_add_packet_header(QR2Buffer *buffer, char type, const QR2RequestKey *requestKey)
 {
-  if ( a1 < 0x1A )
-    return (unsigned char)(a1 + 65);
-  if ( a1 < 0x34 )
-    return (unsigned char)(a1 + 71);
-  if ( a1 < 0x3E )
-    return (unsigned char)(a1 - 4);
-  if ( a1 == 62 )
-    return 43;
-  if ( a1 == 63 )
-    return 47;
-  return 0;
+    buffer->data[0] = type;
+    *(QR2RequestKey *)&buffer->data[1] = *requestKey;
+    buffer->length = 1 + sizeof(QR2RequestKey);
 }
 
-void qr_add_packet_header(u32 arg0, u32 arg1, u32 arg2)
+/* Writes the values that a query asks for: of the server, the players and the
+ * teams. */
+void qr_build_query_reply(QR2 *qr2, QR2Buffer *buffer, int serverKeyCount,
+                          unsigned char *serverKeys, int playerKeyCount,
+                          unsigned char *playerKeys, int teamKeyCount,
+                          unsigned char *teamKeys)
 {
-    *(volatile u8 *)arg0 = arg1;
-    u32 v1 = *(volatile u8 *)arg2;
-    u32 v2 = *(volatile u8 *)(arg2 + 1u);
-    *(volatile u8 *)(arg0 + 1u) = v1;
-    *(volatile u8 *)(arg0 + 2u) = v2;
-    u32 v5 = *(volatile u8 *)(arg2 + 2u);
-    u32 v6 = *(volatile u8 *)(arg2 + 3u);
-    *(volatile u8 *)(arg0 + 3u) = v5;
-    *(volatile u8 *)(arg0 + 4u) = v6;
-    *(volatile u32 *)(arg0 + 0x578u) = 5u;
-}
-
-unsigned int  qr_build_query_reply(unsigned int a1, int a2, int a3, u8 *a4, int a5, u8 *a6, int a7, u8 *a8)
-{
-  qr_build_partial_query_reply(a1, a2, 0, a3, a4);
-  qr_build_partial_query_reply(a1, a2, 1, a5, a6);
-  return qr_build_partial_query_reply(a1, a2, 2, a7, a8);
+    qr_build_partial_query_reply(qr2, buffer, key_server, serverKeyCount, serverKeys);
+    qr_build_partial_query_reply(qr2, buffer, key_player, playerKeyCount, playerKeys);
+    qr_build_partial_query_reply(qr2, buffer, key_team, teamKeyCount, teamKeys);
 }

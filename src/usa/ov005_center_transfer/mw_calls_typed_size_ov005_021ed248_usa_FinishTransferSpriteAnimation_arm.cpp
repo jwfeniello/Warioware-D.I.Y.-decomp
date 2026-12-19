@@ -3,7 +3,7 @@
 #define SetCenterStep target_021fc004
 #define gNoCallback target_020bfc00
 #define CanRunStep target_021fc1d8
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 #define MarkControl target_022026c4
 /* NAMES END */
 #include "wwdiy/center.h"
@@ -20,7 +20,7 @@ extern "C" {
 extern SceneCallback gCenterSteps[], gNoCallback;
 extern int gCenterCrateKind, gCenterCrateSlot;
 int CanRunStep(CenterScene *);
-Sequence *GetArrayElement16(void *, int);
+Sequence *NNS_G2dGetAnimSequenceByIdx(void *, int);
 void SetCenterStep(CenterScene *, int, SceneCallback),
     MarkControl(CenterScene *, MenuSprite *);
 }
@@ -32,7 +32,7 @@ extern "C" void FinishCrateDoorAnimation(CenterScene *scene) {
         return;
     MenuSprite *door = &CENTER_ARRAY(scene, MenuSprite, cards)[CENTER_CARD_DOORS];
     /* image + 0x1C the animation bank, image + 0x78 the animation's index */
-    Sequence *sequence = GetArrayElement16(*(void **)(door->image + 0x1c),
+    Sequence *sequence = NNS_G2dGetAnimSequenceByIdx(*(void **)(door->image + 0x1c),
                                            *(unsigned short *)(door->image + 0x78));
     unsigned total = 0;
     unsigned i = 0;

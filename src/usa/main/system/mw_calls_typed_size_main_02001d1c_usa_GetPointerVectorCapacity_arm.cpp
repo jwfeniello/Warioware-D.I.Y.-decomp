@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetPointerVectorCapacity main_02001d1c_usa_GetPointerVectorCapacity
 #define gVectorLengthErrorText target_020bfd68
-#define Printf target_020aaedc
-#define AbortProgram target_020a78d0
+#define printf target_020aaedc
+#define abort target_020a78d0
 /* NAMES END */
 #include "wwdiy/system.h"
 extern "C" {
 extern char gVectorLengthErrorText[];     /* the vector length error message */
-void Printf(const char *), AbortProgram();
+void printf(const char *), abort();
 }
 
 /* The capacity a pointer vector grows to when it needs `extra` more
@@ -19,8 +19,8 @@ void Printf(const char *), AbortProgram();
 extern "C" int GetPointerVectorCapacity(PointerVector *vector, unsigned extra) {
   unsigned capacity = vector->capacity;
   if (extra > POINTER_VECTOR_MAX - capacity) {
-    Printf(gVectorLengthErrorText);
-    AbortProgram();
+    printf(gVectorLengthErrorText);
+    abort();
   }
   if (capacity < POINTER_VECTOR_MAX / 3) {
     unsigned part = 3 * (capacity + 1) / 5;

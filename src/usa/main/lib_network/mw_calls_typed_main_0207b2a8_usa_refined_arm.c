@@ -1,34 +1,33 @@
+/* CPS: asking the stack to stop. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CPS_CalmDown main_0207b2a8_usa_refined
+#define gCpsScavengerThread target_021cdcec
+#define gCpsWork target_021cdb44
 #define OS_WakeupThreadDirect target_020934dc
-#define SetIrqDisableBit target_02094b80
+#define OS_RestoreInterrupts target_02094b80
 #define OS_IsThreadTerminated target_02093410
-#define DisableIrq target_02094b6c
+#define OS_DisableInterrupts target_02094b6c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/net_stack.h"
 
-M2C_UNK OS_WakeupThreadDirect();
-M2C_UNK SetIrqDisableBit();
-extern M2C_UNK target_021cdcec;
-extern s8 target_021cdb44;
-s32 OS_IsThreadTerminated();
-s32 DisableIrq();
+int OS_WakeupThreadDirect();
+int OS_RestoreInterrupts();
+extern u8 gCpsScavengerThread[];
+extern CpsWork gCpsWork;
+int OS_IsThreadTerminated();
+int OS_DisableInterrupts();
 
-s32 main_0207b2a8_usa_refined(void) {
-    s32 temp_r4;
-    s32 temp_r0;
+/* Asks the scavenger thread to end (once) and returns 1 when it has. */
+int CPS_CalmDown(void) {
+    int irq;
+    int hasEnded;
 
-    temp_r4 = DisableIrq();
-    temp_r0 = OS_IsThreadTerminated(&target_021cdcec);
-    if ((temp_r0 == 0) && (M2C_FIELD(&target_021cdb44, s32 *, 0x44) == 0)) {
-        M2C_FIELD(&target_021cdb44, s32 *, 0x44) = 1;
-        OS_WakeupThreadDirect(&target_021cdcec);
+    irq = OS_DisableInterrupts();
+    hasEnded = OS_IsThreadTerminated(gCpsScavengerThread);
+    if ((hasEnded == 0) && (gCpsWork.stopRequested == 0)) {
+        gCpsWork.stopRequested = 1;
+        OS_WakeupThreadDirect(gCpsScavengerThread);
     }
-    SetIrqDisableBit(temp_r4);
-    return temp_r0;
+    OS_RestoreInterrupts(irq);
+    return hasEnded;
 }
-

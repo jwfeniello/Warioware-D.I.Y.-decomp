@@ -7,8 +7,8 @@
 #define AllocWithFlags target_02002730
 #define InitCanvasSurface target_01ff82f0
 #define CopyClampedBufferRange target_01ff8488
-#define FindBlockCHARAndInit target_020884bc
-#define FindBlockCHARAndInitAlt target_02088508
+#define NNS_G2dGetUnpackedCharacterData target_020884bc
+#define NNS_G2dGetUnpackedBGCharacterData target_02088508
 /* NAMES END */
 #include "wwdiy/canvas.h"
 
@@ -26,8 +26,8 @@ typedef struct CharacterData {
 CANVAS_FIELD(CharacterData, size, 0x10);
 
 void FreeHeapLocked(unsigned int *block);
-void FindBlockCHARAndInit(unsigned int *file, CharacterData **data);
-void FindBlockCHARAndInitAlt(unsigned int *file, CharacterData **data);
+void NNS_G2dGetUnpackedCharacterData(unsigned int *file, CharacterData **data);
+void NNS_G2dGetUnpackedBGCharacterData(unsigned int *file, CharacterData **data);
 void MI_UncompressLZ8(unsigned int *compressed, unsigned int *dest);
 unsigned int *LoadFile(const char *path, int flags);
 unsigned int *AllocWithFlags(unsigned int size, int flags);
@@ -55,7 +55,7 @@ int LoadCanvasCharFileWithFormat(CanvasSurface *surface, const char *path, int o
         }
         file = unpacked;
     }
-    FindBlockCHARAndInitAlt(file, &data);
+    NNS_G2dGetUnpackedBGCharacterData(file, &data);
     pixelFormat = data->pixelFormat;
     switch (pixelFormat) {
     case CHAR_FORMAT_8BPP:
@@ -94,7 +94,7 @@ int LoadCanvasCharFile(CanvasSurface *surface, const char *path, int offset, int
         }
         file = unpacked;
     }
-    FindBlockCHARAndInit(file, &data);
+    NNS_G2dGetUnpackedCharacterData(file, &data);
     surface->format = CANVAS_4BPP;
     if (surface->pixels == 0) {
         InitCanvasSurface(surface, 32, (unsigned int) (data->size + 0x3FF) >> 10);

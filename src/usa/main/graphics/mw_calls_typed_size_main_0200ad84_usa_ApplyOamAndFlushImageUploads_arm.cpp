@@ -3,7 +3,7 @@
 #define NNS_G2dLoadImage1DMapping target_02089710
 #define NNS_G2dApplyOamManExToBaseModule target_02089364
 #define NNS_G2dApplyOamManagerToHW target_02088df0
-#define InitThreeSlotsInvalid target_020896ec
+#define NNS_G2dInitImageProxy target_020896ec
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
 #include "wwdiy/widget.h"
@@ -14,7 +14,7 @@ struct ImageProxy {
 };
 extern "C" {
 void NNS_G2dApplyOamManExToBaseModule(OamManagerEx *), NNS_G2dApplyOamManagerToHW(OamManager *),
-    InitThreeSlotsInvalid(ImageProxy *),
+    NNS_G2dInitImageProxy(ImageProxy *),
     NNS_G2dLoadImage1DMapping(const CharFileData *, int, int, ImageProxy *), FreeHeapLocked(void *);
 }
 
@@ -28,7 +28,7 @@ extern "C" void ApplyOamAndFlushImageUploads(OamSystem *system) {
   }
   if (system->uploadCount) {
     ImageProxy proxy;
-    InitThreeSlotsInvalid(&proxy);
+    NNS_G2dInitImageProxy(&proxy);
     for (unsigned i = 0; i < system->uploadCount; i++) {
       /* The upload is reached both through a pointer to its fields made by
        * byte arithmetic and through uploads[i]; the retail code mixes the

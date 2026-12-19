@@ -1,45 +1,49 @@
+/* GameSpy ghttp: functions on one request, named by its number. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghttpRequestThink main_0205a3dc_usa_m2c_register
+#define ghttpCancelRequest main_0205a3fc_usa_m2c_register
+#define ghttpGetHeaders main_0205a414_usa_m2c_register
 #define ghiRequestToConnection target_02057d10
+#define ghiFreeConnection target_02057bc0
+#define ghiProcessConnection target_02059e60
 /* NAMES END */
+#include "wwdiy/gamespy.h"
 
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+void ghiFreeConnection(GHIConnection *connection);
+int ghiProcessConnection(GHIConnection *connection);
+extern GHIConnection *ghiRequestToConnection(int request);
 
- target_02057bc0();
- target_02059e60();
-extern s32 ghiRequestToConnection();
+/* Lets one request work on; 0 if there is no such request. */
+int ghttpRequestThink(int request)
+{
+    GHIConnection *connection = ghiRequestToConnection(request);
 
-s32 main_0205a414_usa_m2c_register(void) {
-    s32 temp_r2;
-    s32 temp_r0;
-
-    temp_r0 = ghiRequestToConnection();
-    if (temp_r0 == 0) {
+    if (connection == 0)
         return 0;
-    }
-    if ((s32) M2C_FIELD(temp_r0, s32 *, 0x10) < 9) {
-        return 0;
-    }
-    temp_r2 = M2C_FIELD(temp_r0, s32 *, 0x11C);
-    if (temp_r2 >= (s32) M2C_FIELD(temp_r0, s32 *, 0xA8)) {
-        return 0;
-    }
-    return M2C_FIELD(temp_r0, s32 *, 0xA0) + temp_r2;
-}
-
-void main_0205a3fc_usa_m2c_register(void) {
-    if (ghiRequestToConnection() == 0) {
-        return;
-    }
-    target_02057bc0();
-}
-
-s32 main_0205a3dc_usa_m2c_register(void) {
-    if (ghiRequestToConnection() == 0) {
-        return 0;
-    }
-    target_02059e60();
+    ghiProcessConnection(connection);
     return 1;
 }
 
+/* Ends a request without telling its user. */
+void ghttpCancelRequest(int request)
+{
+    GHIConnection *connection = ghiRequestToConnection(request);
+
+    if (connection == 0)
+        return;
+    ghiFreeConnection(connection);
+}
+
+/* Headers of the answer as one text, NULL before they arrived. */
+const char *ghttpGetHeaders(int request)
+{
+    GHIConnection *connection = ghiRequestToConnection(request);
+
+    if (connection == 0)
+        return 0;
+    if (connection->state < GHTTPReceivingHeaders)
+        return 0;
+    if (connection->headerStringIndex >= connection->recvBuffer.length)
+        return 0;
+    return connection->recvBuffer.data + connection->headerStringIndex;
+}

@@ -1,63 +1,60 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetNotFoundInet ov030_0220d9d0_usa_record_member
+/* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-typedef unsigned char u8;
-
-typedef unsigned int uint;
-struct Data_func_ov030_0220d9d0_arg0 {
-    u8 padding_0[20];
-    u8 field_14;
-    u8 field_15;
-    u8 field_16;
-    u8 padding_17[11];
-    u8 field_22;
+/* The error code of an access point without internet: by the phase reached,
+ * then by the return code of the connection test. The kind of access point
+ * is taken off each. */
+struct AcResult : AcControl {
+  int GetError();
 };
 
-struct GameObject_ov030_0220d9d0_usa_record_member : Data_func_ov030_0220d9d0_arg0 { int update(void); };
-inline int GameObject_ov030_0220d9d0_usa_record_member::update(void) {
+inline int AcResult::GetError() {
+  int code;
+  u32 type;
 
-  int iVar1;
-  uint uVar2;
-  
-  uVar2 = (uint)this->field_22;
-  if (uVar2 == 0) {
-    uVar2 = (uint)this->field_15;
+  type = this->fixedApType;
+  if (type == 0) {
+    type = this->endType;
   }
-  if (this->field_16 < 10) {
-    if (this->field_14 == '\x03') {
-      return -0xc79c - uVar2;
+  if (this->endPhase < AC_PHASE_TEST_START) {
+    if (this->endState == AC_RESULT_WRONG_KEY) {
+      return -51100 - type;
     }
-    if (this->field_14 == '\x04') {
-      return -0xc800 - uVar2;
+    if (this->endState == AC_RESULT_FULL) {
+      return -51200 - type;
     }
-    return -0xc864 - uVar2;
+    return -51300 - type;
   }
-  if (this->field_16 < 0xd) {
-    return -52000 - uVar2;
+  if (this->endPhase < AC_PHASE_TEST_CREATE) {
+    return -52000 - type;
   }
-  iVar1 = *(int *)(this->padding_0 + 0x10);
-  if (iVar1 == 0) {
-    return -50000 - uVar2;
+  code = this->testError;
+  if (code == 0) {
+    return -50000 - type;
   }
-  if (iVar1 == -1) {
-    return -0xcb84 - uVar2;
+  if (code == -1) {
+    return -52100 - type;
   }
-  if (iVar1 == -2) {
-    return -0xcbe8 - uVar2;
+  if (code == -2) {
+    return -52200 - type;
   }
-  if (iVar1 == -3) {
-    return -0xcc4c - uVar2;
+  if (code == -3) {
+    return -52300 - type;
   }
-  if (iVar1 == -4) {
-    return -53000 - uVar2;
+  if (code == -4) {
+    return -53000 - type;
   }
-  if (iVar1 == -5) {
-    return -0xcf6c - uVar2;
+  if (code == -5) {
+    return -53100 - type;
   }
-  if (iVar1 == -6) {
-    iVar1 = -0xcfd0 - uVar2;
+  if (code == -6) {
+    code = -53200 - type;
   }
-  return iVar1;
-}
-extern "C" int ov030_0220d9d0_usa_record_member(struct Data_func_ov030_0220d9d0_arg0 *arg0) {
-    return ((GameObject_ov030_0220d9d0_usa_record_member *)arg0)->update();
+  return code;
 }
 
+extern "C" int GetNotFoundInet(AcControl *control) {
+  return ((AcResult *)control)->GetError();
+}

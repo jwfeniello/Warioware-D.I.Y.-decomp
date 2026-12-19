@@ -7,10 +7,10 @@
 #include "wwdiy/save.h"
 
 #define FreeSavedCreationCopy target_0202b2c0
-#define InitFileHandle target_02098a98
+#define FS_InitFile target_02098a98
 #define ReadDeviceDataWithRetry ReadBackupData
 #define ResetSaveData target_0202876c
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define FreeHeapLocked target_0200274c
 #define SetSoundOutputMode target_020060b8
 #define AllocWithFlags target_02002730
@@ -23,9 +23,9 @@
 extern "C" {
 extern u8 gBackupDevice[], SoundSettings[];
 extern int MenuEntryCounts[];
-void FreeSavedCreationCopy(SaveManager *), InitFileHandle(void *),
+void FreeSavedCreationCopy(SaveManager *), FS_InitFile(void *),
     ReadDeviceDataWithRetry(void *, unsigned, void *, unsigned),
-    ResetSaveData(SaveManager *), MemFill32(unsigned, void *, unsigned),
+    ResetSaveData(SaveManager *), MIi_CpuClearFast(unsigned, void *, unsigned),
     FreeHeapLocked(void *), SetSoundOutputMode(void *, int);
 u8 *AllocWithFlags(unsigned, int);
 int VerifySaveRecordChecksum(SaveManager *, SaveRecord *), SaveMatchesMacAddress(SaveManager *);
@@ -55,7 +55,7 @@ extern "C" void LoadLatestSave(SaveManager *manager) {
     manager->selection[i] = 0;
   }
   manager->unknown28b54 = 0;
-  InitFileHandle(manager->file);
+  FS_InitFile(manager->file);
   u8 *buffer = AllocWithFlags(SAVE_COPIES * SAVE_RECORD_SIZE, 0);
   ReadDeviceDataWithRetry(gBackupDevice, 0, buffer, SAVE_COPIES * SAVE_RECORD_SIZE);
   SaveRecord *copies[SAVE_COPIES];
@@ -164,8 +164,8 @@ extern "C" void LoadLatestSave(SaveManager *manager) {
     manager->copyIndex = 0;
     ResetSaveData(manager);
   }
-  MemFill32(0, manager->workBuffers[0], SAVE_WORK_BUFFER_SIZE);
-  MemFill32(0, manager->workBuffers[1], SAVE_WORK_BUFFER_SIZE);
+  MIi_CpuClearFast(0, manager->workBuffers[0], SAVE_WORK_BUFFER_SIZE);
+  MIi_CpuClearFast(0, manager->workBuffers[1], SAVE_WORK_BUFFER_SIZE);
   u16 day = GetCurrentDayNumber();
   if (!(dest->flags & SAVE_FLAG_STARTED)) {
     dest->saveDay = day;

@@ -1,55 +1,57 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWC_AC_GetApSpotInfo ov030_0220c614_usa_m2c_sweep_sp2p4_natural
+#define DWCi_AC_SetPhase ov030_0220ca10_usa_m2c_sweep_sp2p4_natural
+#define gAcBlocks target_02252720
 #define DWCi_AC_GetMemPtr target_0220c9b8
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
+#define DWCi_AC_GetPhase target_0220ca70
+#define DWCi_ConvConnectAPType target_0220cb6c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
- MemCopyAsm();
- DWCi_AC_GetMemPtr();
-extern M2C_UNK target_02252720;
-u32 target_0220ca70();
-u8 target_0220cb6c();
+extern AcBlocks gAcBlocks;
+void MI_CpuCopy8();
+void *DWCi_AC_GetMemPtr();
+u32 DWCi_AC_GetPhase();
+u8 DWCi_ConvConnectAPType();
 
-s32 DWC_AC_GetApSpotInfo(void *arg0) {
-    s32 var_r4;
-    u32 temp_r0;
-    u8 temp_r0_2;
+/* Copies the id of the hotspot connected to (10 bytes); 0 if it is none
+ * (only kinds 4, shop, and 8 have one). */
+s32 DWC_AC_GetApSpotInfo(u8 *spotInfo) {
+    s32 found;
+    u32 phase;
+    u8 type;
 
-    var_r4 = 0;
-    temp_r0 = target_0220ca70();
-    if ((temp_r0 >= 0xAU) && (temp_r0 <= 0x10U)) {
-        temp_r0_2 = M2C_FIELD(M2C_FIELD(&target_02252720, void **, 0xC), u8 *, 0x17);
-        if ((temp_r0_2 != 4) && (temp_r0_2 != 8)) {
+    found = 0;
+    phase = DWCi_AC_GetPhase();
+    if ((phase >= AC_PHASE_TEST_START) && (phase <= AC_PHASE_COMPLETE)) {
+        type = gAcBlocks.control->apType;
+        if ((type != 4) && (type != 8)) {
 
         } else {
-            MemCopyAsm(M2C_FIELD(&target_02252720, void **, 0xC) + 0x18, arg0, 0xA);
-            var_r4 = 1;
+            MI_CpuCopy8(gAcBlocks.control->spotInfo, spotInfo, 0xA);
+            found = 1;
         }
     }
-    return var_r4;
+    return found;
 }
 
-void ov030_0220ca10_usa_m2c_sweep_sp2p4_natural(u8 arg0) {
-    void *temp_r4;
-    void *temp_r5;
+/* Enters a phase, and notes how far the connection came for the error code. */
+void DWCi_AC_SetPhase(u8 phase) {
+    AcSearchWork *search;
+    AcControl *control;
 
-    temp_r5 = DWCi_AC_GetMemPtr(1);
-    temp_r4 = DWCi_AC_GetMemPtr(0x10);
-    M2C_FIELD(temp_r5, u8 *, 9) = arg0;
-    if ((u32) arg0 >= 0x10U) {
+    control = DWCi_AC_GetMemPtr(AC_MEM_CONTROL);
+    search = DWCi_AC_GetMemPtr(AC_MEM_SEARCH);
+    control->phase = phase;
+    if ((u32) phase >= AC_PHASE_COMPLETE) {
         return;
     }
-    if ((u32) arg0 > (u32) M2C_FIELD(temp_r5, u8 *, 0x16)) {
-        M2C_FIELD(temp_r5, u8 *, 0x16) = arg0;
-        if ((u32) arg0 > 7U) {
-            M2C_FIELD(temp_r5, u8 *, 0x15) = target_0220cb6c(M2C_FIELD(temp_r4, u8 *, 0xD0D));
-            M2C_FIELD(temp_r5, u8 *, 0x14) = (u8) M2C_FIELD((temp_r4 + (M2C_FIELD(temp_r4, u8 *, 0xD13) * 4)), u8 *, 0x444);
+    if ((u32) phase > (u32) control->endPhase) {
+        control->endPhase = phase;
+        if ((u32) phase > AC_PHASE_CONNECT_START) {
+            control->endType = DWCi_ConvConnectAPType(search->connectType);
+            control->endState = search->candidates[search->candidateNo].state;
         }
     }
 }
-

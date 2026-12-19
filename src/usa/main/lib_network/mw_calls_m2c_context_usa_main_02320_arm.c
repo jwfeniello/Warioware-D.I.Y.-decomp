@@ -1,60 +1,46 @@
+/* GameSpy: counting XML elements, and reading back from a ghttp buffer. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsXmlCountChildren main_02056cd8_usa_context
+#define ghiReadDataFromBuffer main_02057418_usa_context
+#define memcpy target_020a8c44
 #define ArrayLength target_0204f800
-#define MemCopyBytes target_020a8c44
 #define ArrayNth target_0204f808
 #define gsiXmlUtilTagMatches target_02056c44
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
 
- MemCopyBytes();
-extern s32 ArrayLength();
-extern s32 ArrayNth();
-extern s32 gsiXmlUtilTagMatches();
+void memcpy(void *destination, const void *source, unsigned int size);
+extern int ArrayLength(GSArray *array);
+extern GSXmlElement *ArrayNth(GSArray *array, int index);
+extern int gsiXmlUtilTagMatches(const char *tag, GSXmlElement *element);
 
-s32 main_02056cd8_usa_context(void *arg0, s32 arg1) {
-    s32 temp_r0_2;
-    s32 temp_r2;
-    s32 var_r4;
-    s32 var_r5;
-    void *temp_r0;
+/* Number of children of the current element with this tag (NULL = any). */
+int gsXmlCountChildren(GSXmlReader *reader, const char *tag)
+{
+    int i;
+    int count = 0;
 
-    var_r4 = M2C_FIELD(arg0, s32 *, 8) + 1;
-    var_r5 = 0;
-    if (var_r4 < ArrayLength(M2C_FIELD(arg0, s32 **, 0))) {
-loop_1:
-        temp_r0 = (void *) ArrayNth(M2C_FIELD(arg0, s32 **, 0), var_r4);
-        temp_r2 = M2C_FIELD(arg0, s32 *, 8);
-        temp_r0_2 = M2C_FIELD(temp_r0, s32 *, 0x14);
-        if (temp_r0_2 == temp_r2) {
-            if ((arg1 == 0) || (gsiXmlUtilTagMatches(arg1, temp_r0) != 0)) {
-                var_r5 += 1;
-            }
-            goto block_6;
-        }
-        if (temp_r0_2 >= temp_r2) {
-block_6:
-            var_r4 += 1;
-            if (var_r4 < ArrayLength(M2C_FIELD(arg0, s32 **, 0))) {
-                goto loop_1;
-            }
+    for (i = reader->elementIndex + 1; i < ArrayLength(reader->elements); i++) {
+        GSXmlElement *element = ArrayNth(reader->elements, i);
+        if (element->parentIndex == reader->elementIndex) {
+            if (tag == 0 || gsiXmlUtilTagMatches(tag, element) != 0)
+                count++;
+        } else if (element->parentIndex < reader->elementIndex) {
+            break;
         }
     }
-    return var_r5;
+    return count;
 }
 
-s32 main_02057418_usa_context(void *arg0, s32 arg1, s32 arg2) {
-    if (arg2 == 0) {
+/* Copies the next length bytes of a buffer. Returns 0 if it holds fewer bytes
+ * in total. */
+int ghiReadDataFromBuffer(GHIBuffer *buffer, char *destination, int length)
+{
+    if (length == 0)
         return 1;
-    }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0xC) < arg2) {
+    if (buffer->length < length)
         return 0;
-    }
-    MemCopyBytes((s8 *) arg1, M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg0, s32 *, 0x10), arg2);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + arg2);
+    memcpy(destination, buffer->data + buffer->position, length);
+    buffer->position += length;
     return 1;
 }
-

@@ -1,25 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PM_GetBackLight main_0209bc84_usa_loadtypes
-#define RunWithHandlerAndGetResult target_0209b9ac
+#define PM_SendUtilityCommand target_0209b9ac
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "wwdiy/nitro_libs.h"
 
-extern int RunWithHandlerAndGetResult();
+extern u32 PM_SendUtilityCommand(u32 request, u32 parameter, u16 *reply);
 
-int  PM_GetBackLight(int a1, int a2)
-{
-  int result; 
-  u16 v5; 
+#define PM_REQUEST_READ_REGISTER 15
+#define PM_REGISTER_CONTROL 1
+#define PM_CONTROL_LOWER_LIGHT 4
+#define PM_CONTROL_UPPER_LIGHT 8
 
-  result = RunWithHandlerAndGetResult(15, 1, (int)&v5);
-  if ( result == 0 )
-  {
-    if ( a1 != 0 )
-      *(u32 *)a1 = (v5 & 8) != 0;
-    if ( a2 != 0 )
-      *(u32 *)a2 = (v5 & 4) != 0;
-  }
-  return result;
+/* Asks which of the two screens is lit; 0 is success. */
+u32 PM_GetBackLight(BOOL *upper, BOOL *lower) {
+    u16 control;
+    u32 result = PM_SendUtilityCommand(PM_REQUEST_READ_REGISTER, PM_REGISTER_CONTROL, &control);
+
+    if (result == 0) {
+        if (upper != NULL) {
+            *upper = (control & PM_CONTROL_UPPER_LIGHT) != 0;
+        }
+        if (lower != NULL) {
+            *lower = (control & PM_CONTROL_LOWER_LIGHT) != 0;
+        }
+    }
+    return result;
 }
-

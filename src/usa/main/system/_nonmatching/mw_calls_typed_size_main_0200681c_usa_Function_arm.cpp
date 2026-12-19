@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StreamEffectPitchUp main_0200681c_usa_Function
 #define _s32_div_f target_020b3f68
-#define HwDivide64ThenConvert target_0208f6d8
+#define FX_Div target_0208f6d8
 /* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
@@ -16,7 +16,7 @@ struct EchoState {
 };
 
 extern "C" int _s32_div_f(int, int);
-extern "C" int HwDivide64ThenConvert(int, int);
+extern "C" int FX_Div(int, int);
 
 /* SOUND_EFFECT_5 of the sound stream: raises the pitch. Each block is squeezed
  * to a shorter time (level 127 makes it half as long), faded in and out, and
@@ -58,7 +58,7 @@ extern "C" void StreamEffectPitchUp(s16 *left, s16 *right, u32 len,
       g = _s32_div_f(scale * k, ramp);
     if (k > rampEnd)
       g = _s32_div_f(g * (n - k), ramp);
-    int p = HwDivide64ThenConvert(k << 12, scale);
+    int p = FX_Div(k << 12, scale);
     int pos = p >> 12;
     if (half <= (u32)pos)
       break;

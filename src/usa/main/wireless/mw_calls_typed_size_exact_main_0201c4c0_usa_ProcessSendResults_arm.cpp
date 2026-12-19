@@ -3,8 +3,8 @@
 #define IsSendSlotComplete target_020188dc
 #define RemoveOwnedChannelEntries target_0201b298
 #define ReleaseChannelSlotByPointer target_02019b7c
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define MpAssertFailed target_0201856c
 #define GetMpRecordSender target_0201b4fc
 #define AckMpSendWindow target_0201c868
@@ -16,8 +16,8 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern "C" u32 DisableIrq(void);
-extern "C" void SetIrqDisableBit(u32 state);
+extern "C" u32 OS_DisableInterrupts(void);
+extern "C" void OS_RestoreInterrupts(u32 state);
 extern "C" void MpAssertFailed(int line);
 extern "C" int IsSendSlotComplete(MpSendHandle *sender, u32 packet, u32 failed);
 extern "C" MpSysSendHandle *GetMpRecordSender(MpSRMgr *manager, u32 port);
@@ -52,11 +52,11 @@ extern "C" void ProcessSendResults(MpSRMgr *manager) {
     u8 done[MP_MAX_SEND_REQUESTS];
     {
         ScopeTag scope;
-        u32 s = DisableIrq();
+        u32 s = OS_DisableInterrupts();
         u32 i;
         for (i = 0; i < MP_MAX_SEND_REQUESTS; i++)
             done[i] = manager->requests[i].done;
-        SetIrqDisableBit(s);
+        OS_RestoreInterrupts(s);
     }
     u32 k;
     for (k = 0; k < MP_MAX_SEND_REQUESTS; k++) {

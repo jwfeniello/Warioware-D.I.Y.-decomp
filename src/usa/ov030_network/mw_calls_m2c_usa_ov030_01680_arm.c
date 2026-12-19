@@ -1,48 +1,54 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_memclr ov030_0224728c_usa_m2c
+#define NHTTPi_strcmp ov030_0224720c_usa_m2c
+#define NHTTPi_strlen ov030_02247280_usa_m2c
+#define nd_nhttpCleanupCallback ov030_022493e0_usa_m2c
+#define DWCi_NdCleanupAsync ov030_02249424_usa_m2c
+#define gNd target_02256694
 #define MI_CpuFill8 target_0209561c
-#define Strlen_020a6724 target_020a6724
 #define STD_CompareString target_020a674c
+#define STD_GetStringLength target_020a6724
+#define DWCi_Ndi_freeAttr target_02248d80
+#define DWCi_Ndi_freeLockGlobal target_0224a5c8
+#define DWCi_Ndi_freeHttpCallback target_0224a61c
+#define NHTTP_CleanupAsync target_022459f8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_move.h"
 
- MI_CpuFill8();
- Strlen_020a6724();
- STD_CompareString();
- target_022459f8();
- target_02248d80();
- target_0224a5c8();
- target_0224a61c();
-extern M2C_UNK target_02256694;
-void target_022493e0();
+/* The retail copies of functions of this file: calls have to name them by address. */
+#define nd_nhttpCleanupCallback_ target_022493e0
+void nd_nhttpCleanupCallback_(void);
 
-void ov030_0224728c_usa_m2c(M2C_UNK arg0, M2C_UNK arg1) {
-    MI_CpuFill8(arg0, 0, arg1);
+void NHTTPi_memclr(void *dest, int size)
+{
+    MI_CpuFill8(dest, 0, size);
 }
 
-void ov030_0224720c_usa_m2c(void) {
-    STD_CompareString();
+int NHTTPi_strcmp(const char *left, const char *right)
+{
+    return STD_CompareString(left, right);
 }
 
-void ov030_02247280_usa_m2c(void) {
-    Strlen_020a6724();
+int NHTTPi_strlen(const char *text)
+{
+    return STD_GetStringLength(text);
 }
 
-void ov030_022493e0_usa_m2c(void) {
-    target_02248d80();
-    target_0224a5c8();
-    target_0224a61c();
-    M2C_FIELD(&target_02256694, M2C_UNK (**)(s32), 0x20)(M2C_FIELD(&target_02256694, s32 *, 8));
-    M2C_FIELD(&target_02256694, M2C_UNK (**)(s32), 0x20)(M2C_FIELD(&target_02256694, s32 *, 0x10));
-    M2C_FIELD(&target_02256694, M2C_UNK (**)(), 0)();
+/* The HTTP client has ended: frees the download client's own memory. */
+void nd_nhttpCleanupCallback(void)
+{
+    DWCi_Ndi_freeAttr();
+    DWCi_Ndi_freeLockGlobal();
+    DWCi_Ndi_freeHttpCallback();
+    gNd.free(gNd.token);
+    gNd.free(gNd.url);
+    gNd.cleanedUp();
 }
 
-void ov030_02249424_usa_m2c(s32 arg0) {
-    M2C_FIELD(&target_02256694, s32 *, 0x14) = 0;
-    M2C_FIELD(&target_02256694, s32 *, 0) = arg0;
-    target_022459f8(target_022493e0);
+/* Ends the download client; calls `cleanedUp` when that is done. */
+void DWCi_NdCleanupAsync(void (*cleanedUp)(void))
+{
+    gNd.running = 0;
+    gNd.cleanedUp = cleanedUp;
+    NHTTP_CleanupAsync(nd_nhttpCleanupCallback_);
 }
-

@@ -1,65 +1,74 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitGame ov030_0222da90_usa_InitGame
+#define main_initGame ov030_0222da90_usa_InitGame
 #define GX_DispOff target_0208fd44
-#define HaltForever target_02094ec0
+#define OS_IsAlarmAvailable target_020947d0
+#define OS_Terminate target_02094ec0
+#define FX_Init target_0208fbc0
 #define OS_IsTickAvailable target_020945dc
-#define GetGlobalU16_021d49c4 target_020947d0
 #define GX_VBlankIntr target_0208fd10
-#define DoNothing_0208fbc0 target_0208fbc0
 #define FS_Init target_02098a70
 #define TP_Init target_0209a95c
 #define RTC_Init target_0209c4ac
-#define InitTaskPools target_02244974
+#define DWCi_ClearVram target_02244710
+#define DWCi_HEAPlInit target_02243804
+#define DWCi_ITRlIntr target_022440e8
+#define DWCi_TSKlInit target_02244974
+#define DWCi_ARClInit target_02241c8c
 #define DWCi_IPTlInit target_02243958
+#define DWCi_EFFlInit target_02242960
 #define DWC_BM_Init target_02214f28
+#define gDwcUtilMain target_022556cc
+#define DWCi_HEAPlAllocEx target_022438b4
+#define DWCi_HEAPlFree_ target_022438d8
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/dwc_util.h"
+
 extern "C" {
-extern int target_022556cc[];
-int GX_DispOff(int);
+void GX_DispOff();
 int OS_IsTickAvailable();
-int HaltForever();
-int GetGlobalU16_021d49c4();
-int GX_VBlankIntr(int);
-int DoNothing_0208fbc0();
-int FS_Init(int);
-int TP_Init();
-int RTC_Init();
-int target_02244710();
-int target_02243804(int);
-int target_022440e8();
-int InitTaskPools();
-int target_02241c8c();
-int DWCi_IPTlInit();
-int target_02242960();
-int target_022438b4(int, int);
-int DWC_BM_Init(int);
-int target_022438d8(int *);
+int OS_IsAlarmAvailable();                           /* probably OS_IsAlarmAvailable */
+void OS_Terminate();
+void GX_VBlankIntr(int enabled);
+void FX_Init();                             /* probably FX_Init */
+void FS_Init(int dma);
+void TP_Init();
+void RTC_Init();
+void DWCi_ClearVram();
+void DWCi_HEAPlInit(void *memory);
+void DWCi_ITRlIntr();
+void DWCi_TSKlInit();
+void DWCi_ARClInit();
+void DWCi_IPTlInit();
+void DWCi_EFFlInit();
+void DWC_BM_Init(void *work);
 }
-extern "C" void InitGame() {
-  volatile unsigned short *ime = (volatile unsigned short *)0x4000208;
-  unsigned short old = *ime;
-  *ime = 0;
-  GX_DispOff(0);
-  *(volatile unsigned *)0x4001000 &= ~0x10000;
-  if (!OS_IsTickAvailable())
-    HaltForever();
-  if (!GetGlobalU16_021d49c4())
-    HaltForever();
-  GX_VBlankIntr(0);
-  DoNothing_0208fbc0();
-  FS_Init(-1);
-  TP_Init();
-  GX_DispOff(RTC_Init());
-  *(volatile unsigned *)0x4001000 &= ~0x10000;
-  target_02244710();
-  target_02243804(target_022556cc[1]);
-  target_022440e8();
-  InitTaskPools();
-  target_02241c8c();
-  DWCi_IPTlInit();
-  target_02242960();
-  int work = target_022438b4(0x700, 32);
-  DWC_BM_Init(work);
-  target_022438d8(&work);
+
+/* Starts the system functions and the parts of the program. */
+extern "C" void main_initGame() {
+    volatile u16 *interruptsEnabled = (volatile u16 *)0x4000208;
+    u16 old = *interruptsEnabled;
+    *interruptsEnabled = 0;
+    GX_DispOff();
+    DWC_UTIL_SUB_DISPCNT &= ~DWC_UTIL_DISPLAY_ON;
+    if (!OS_IsTickAvailable())
+        OS_Terminate();
+    if (!OS_IsAlarmAvailable())
+        OS_Terminate();
+    GX_VBlankIntr(0);
+    FX_Init();
+    FS_Init(-1);
+    TP_Init();
+    RTC_Init();
+    GX_DispOff();
+    DWC_UTIL_SUB_DISPCNT &= ~DWC_UTIL_DISPLAY_ON;
+    DWCi_ClearVram();
+    DWCi_HEAPlInit(gDwcUtilMain.work);
+    DWCi_ITRlIntr();
+    DWCi_TSKlInit();
+    DWCi_ARClInit();
+    DWCi_IPTlInit();
+    DWCi_EFFlInit();
+    void *work = DWCi_HEAPlAllocEx(0x700, 32);
+    DWC_BM_Init(work);
+    DWCi_HEAPlFree_(&work);
 }

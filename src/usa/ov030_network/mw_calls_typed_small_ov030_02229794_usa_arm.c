@@ -3,7 +3,13 @@
 #define DWCi_BTNlSetForce ov030_022297c8_usa
 #define DWCi_BTNlEnable ov030_02229808_usa
 #define DWCi_BTNlDisable ov030_02229820_usa
+#define DWCi_COMMENTlInit ov030_02229ce0_usa
 #define DWCi_CMNlMsgDraw ov030_02229f28_usa_call
+#define DWCi_FOCUSlInit ov030_0222a070_usa_call
+#define DWCi_FOCUSlEnd ov030_0222a090_usa_call
+#define DWCi_HLlLoadSet ov030_0222a37c_usa_call
+#define DWCi_HLlLoadList ov030_0222a394_usa_call
+#define headline_taskLoad ov030_0222a3ac_usa_call
 #define DWCi_KBlEnd ov030_0222a8f4_usa_call
 #define DWCi_KBlGet ov030_0222a928_usa
 #define DWCi_KBlSetErase ov030_0222a93c_usa
@@ -11,9 +17,16 @@
 #define keyboard_taskMain ov030_0222ac5c_usa_call
 #define keyboard_pushCaps ov030_0222b144_usa_call
 #define keyboard_pushShift ov030_0222b174_usa_call
+#define gDwcUtilKeyboard target_022556bc
+#define gDwcUtilButton target_02255668
 #define DWCi_HLlLoad target_0222a320
 #define keyboard_changePage target_0222b8a8
-#define LoadBgScreenDataB target_02091b44
+#define DWCi_SETTINGlGet target_0223c5d8
+#define DWCi_SNDlPlay target_0223d1e0
+#define gDwcUtilCommentShown target_0225566c
+#define gDwcUtilFocusCells target_022556b0
+#define gDwcUtilHeadline target_022556b4
+#define GX_LoadBG1Scr target_02091b44
 #define DC_FlushRange target_02093e28
 #define DWCi_CMNlFontFlag target_0222a058
 #define DWCi_FOCUSlDelete target_0222a254
@@ -25,17 +38,33 @@
 #define DWCi_CELLlDelete target_02242388
 #define DWCi_FNTlFormBgEx target_02242ec8
 #define DWCi_FNTlDrawRect target_022432e8
+#define DWCi_FNTlRenewBg target_02243454
+#define DWCi_HEAPlAllocEx target_022438b4
+#define DWCi_HEAPlFree_ target_022438d8
 #define DWCi_TSKlChangeFunc target_02244c20
 #define DWCi_TSKlDelete target_02244c28
+#define keyboard_taskEnd0 target_0222bf08
+#define gDwcUtilMessageFile target_022556f8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/dwc_core.h"
 
-extern int LoadBgScreenDataB();
+typedef struct DwcUtilKeyboard {
+    u8 unused_000[0x114];
+    void *cell;                /* 0x114 */
+    void *task;                /* 0x118 */
+    volatile u8 pushed;        /* 0x11C the key */
+    u8 page;                   /* 0x11D 0 small letters, 1 shift, 2 caps lock */
+    u8 unused_11E[5];
+    volatile u8 erase;         /* 0x123 */
+    volatile u8 input;         /* 0x124 */
+} DwcUtilKeyboard;
+
+typedef struct DwcUtilParam {
+    u8 unused_00[0xf4];
+    u8 connectionNo;           /* 0xF4 probably which of the three settings is edited */
+} DwcUtilParam;
+
+extern int GX_LoadBG1Scr();
 extern int DC_FlushRange();
 extern int DWCi_CMNlFontFlag();
 extern int DWCi_FOCUSlDelete();
@@ -46,152 +75,156 @@ extern int keyboard_touch();
 extern int keyboard_key();
 extern int keyboard_changePage();
 extern int DWCi_MSGlGet();
-extern int target_0223c5d8();
-extern int target_0223d1e0();
+extern DwcUtilParam *DWCi_SETTINGlGet();
+extern int DWCi_SNDlPlay();          /* probably plays a sound */
 extern int DWCi_CELLlDelete();
 extern int DWCi_FNTlFormBgEx();
 extern int DWCi_FNTlDrawRect();
-extern int target_02243454();
-extern int target_022438b4();
-extern int target_022438d8();
+extern int DWCi_FNTlRenewBg();          /* frees a text form */
+extern int DWCi_HEAPlAllocEx();          /* allocates */
+extern int DWCi_HEAPlFree_();          /* frees, and clears the pointer */
 extern int DWCi_TSKlChangeFunc();
 extern int DWCi_TSKlDelete();
+extern void keyboard_taskEnd0();
+extern DwcUtilButton *volatile gDwcUtilButton;
+extern volatile u8 gDwcUtilCommentShown;
+extern void *gDwcUtilMessageFile;
+extern void *gDwcUtilFocusCells;
+extern void *gDwcUtilHeadline;
+extern DwcUtilKeyboard *volatile gDwcUtilKeyboard;
 
-u32 DWCi_BTNlGet(void)
+/* The button pushed, -1 for none. */
+s32 DWCi_BTNlGet(void)
 {
-    u32 v0 = *(volatile u32 *)0x2255668u;
-    u32 v1 = *(volatile s8 *)(v0 + 0x16u);
-    return v1;
+    DwcUtilButton *button = gDwcUtilButton;
+    return *(volatile s8 *)&button->pushed;
 }
 
-void DWCi_BTNlSetForce(u32 arg0)
+void DWCi_BTNlSetForce(u32 pushed)
 {
-    u32 v0 = *(volatile u32 *)0x2255668u;
-    *(volatile u8 *)(v0 + 0x16u) = arg0;
+    DwcUtilButton *button = gDwcUtilButton;
+    *(volatile u8 *)&button->pushed = pushed;
 }
 
 u32 DWCi_BTNlEnable(void)
 {
-    u32 v0 = *(volatile u32 *)0x2255668u;
-    *(volatile u8 *)(v0 + 0x18u) = 0u;
-    return v0;
+    DwcUtilButton *button = gDwcUtilButton;
+    *(volatile u8 *)&button->disabled = 0u;
+    return (u32)button;
 }
 
 u32 DWCi_BTNlDisable(void)
 {
-    u32 v0 = *(volatile u32 *)0x2255668u;
-    *(volatile u8 *)(v0 + 0x18u) = 1u;
-    return v0;
+    DwcUtilButton *button = gDwcUtilButton;
+    *(volatile u8 *)&button->disabled = 1u;
+    return (u32)button;
 }
 
-u32 ov030_02229ce0_usa(void)
+u32 DWCi_COMMENTlInit(void)
 {
-    *(volatile u8 *)0x225566cu = 0u;
-    return 0x225566cu;
+    gDwcUtilCommentShown = 0u;
+    return (u32)&gDwcUtilCommentShown;
 }
 
-int  DWCi_CMNlMsgDraw(int a1)
+/* Draws a message of the settings screens in the middle of the lower one. */
+int  DWCi_CMNlMsgDraw(int messageId)
 {
-  int v2;
-  int v3;
-  int v4;
+  int form;
+  int text;
+  int fontFlag;
 
-  v2 = DWCi_FNTlFormBgEx(0, 0);
-  v3 = DWCi_MSGlGet(*(u32 *)0x22556f8u, a1);
-  v4 = DWCi_CMNlFontFlag();
-  DWCi_FNTlDrawRect(v2, 13, 40, 230, 112, 2, v4, v3);
-  return target_02243454(v2);
+  form = DWCi_FNTlFormBgEx(0, 0);
+  text = DWCi_MSGlGet(gDwcUtilMessageFile, messageId);
+  fontFlag = DWCi_CMNlFontFlag();
+  DWCi_FNTlDrawRect(form, 13, 40, 230, 112, 2, fontFlag, text);
+  return DWCi_FNTlRenewBg(form);
 }
 
-int ov030_0222a070_usa_call()
+/* The frame around the chosen item, probably four corner cells. */
+int DWCi_FOCUSlInit(void)
 {
-  int result;
+  int cells;
 
-  result = target_022438b4(16, 4);
-  *(u32 *)0x22556b0u = result;
-  return result;
+  cells = DWCi_HEAPlAllocEx(16, 4);
+  gDwcUtilFocusCells = (void *)cells;
+  return cells;
 }
 
-int ov030_0222a090_usa_call()
+int DWCi_FOCUSlEnd(void)
 {
   DWCi_FOCUSlDelete();
-  return target_022438d8(0x22556b0u);
+  return DWCi_HEAPlFree_(&gDwcUtilFocusCells);
 }
 
-int ov030_0222a37c_usa_call()
+/* The headline for one of the connections, probably by its number: on the
+ * settings pages, and on the list of its settings. */
+int DWCi_HLlLoadSet(void)
 {
-  int v0;
-
-  v0 = target_0223c5d8();
-  return DWCi_HLlLoad(*(unsigned char *)(v0 + 244) + 5);
+  return DWCi_HLlLoad(DWCi_SETTINGlGet()->connectionNo + 5);
 }
 
-int ov030_0222a394_usa_call()
+int DWCi_HLlLoadList(void)
 {
-  int v0;
-
-  v0 = target_0223c5d8();
-  return DWCi_HLlLoad(*(unsigned char *)(v0 + 244) + 2);
+  return DWCi_HLlLoad(DWCi_SETTINGlGet()->connectionNo + 2);
 }
 
-int  ov030_0222a3ac_usa_call(int a1)
+/* Shows a headline that was loaded, then ends. */
+int headline_taskLoad(int task)
 {
-  DC_FlushRange(*(u32 *)0x22556b4u, 192);
-  LoadBgScreenDataB(*(u32 *)0x22556b4u, 0, 192);
-  return DWCi_TSKlDelete(1, a1);
+  DC_FlushRange(gDwcUtilHeadline, 192);
+  GX_LoadBG1Scr(gDwcUtilHeadline, 0, 192);
+  return DWCi_TSKlDelete(1, task);
 }
 
-int DWCi_KBlEnd()
+int DWCi_KBlEnd(void)
 {
-  DWCi_CELLlDelete(*(u32 *)(*(u32 *)0x22556bcu + 276));
-  return DWCi_TSKlChangeFunc(*(u32 *)(*(u32 *)0x22556bcu + 280), 0x222bf08u);
+  DWCi_CELLlDelete(gDwcUtilKeyboard->cell);
+  return DWCi_TSKlChangeFunc(gDwcUtilKeyboard->task, keyboard_taskEnd0);
 }
 
+/* The key pushed on the on-screen keyboard. */
 u32 DWCi_KBlGet(void)
 {
-    u32 v0 = *(volatile u32 *)0x22556bcu;
-    u32 v1 = *(volatile u8 *)(v0 + 0x11cu);
-    return v1;
+    DwcUtilKeyboard *keyboard = gDwcUtilKeyboard;
+    u32 pushed = keyboard->pushed;
+    return pushed;
 }
 
-void DWCi_KBlSetErase(u32 arg0)
+/* Probably: whether there is something to erase, and room for more text. */
+void DWCi_KBlSetErase(u32 enabled)
 {
-    u32 v0 = *(volatile u32 *)0x22556bcu;
-    *(volatile u8 *)(v0 + 0x123u) = arg0;
+    DwcUtilKeyboard *keyboard = gDwcUtilKeyboard;
+    keyboard->erase = enabled;
 }
 
-void DWCi_KBlSetInput(u32 arg0)
+void DWCi_KBlSetInput(u32 enabled)
 {
-    u32 v0 = *(volatile u32 *)0x22556bcu;
-    *(volatile u8 *)(v0 + 0x124u) = arg0;
+    DwcUtilKeyboard *keyboard = gDwcUtilKeyboard;
+    keyboard->input = enabled;
 }
 
-int keyboard_taskMain()
+int keyboard_taskMain(void)
 {
-  int v0;
-  int v1;
-  int v2;
-
-  v0 = keyboard_touchTriger();
-  v1 = keyboard_touchRelease(v0);
-  v2 = keyboard_touch(v1);
-  return keyboard_key(v2);
+  keyboard_touchTriger();
+  keyboard_touchRelease();
+  keyboard_touch();
+  return keyboard_key();
 }
 
-int keyboard_pushCaps()
+int keyboard_pushCaps(void)
 {
-  int v0;
+  int page;
 
-  if ( *(u8 *)(*(u32 *)0x22556bcu + 285) == 2 )
-    v0 = 0;
+  if ( gDwcUtilKeyboard->page == 2 )
+    page = 0;
   else
-    v0 = 2;
-  keyboard_changePage(v0);
-  return target_0223d1e0(1);
+    page = 2;
+  keyboard_changePage(page);
+  return DWCi_SNDlPlay(1);
 }
 
-int keyboard_pushShift()
+int keyboard_pushShift(void)
 {
-  keyboard_changePage(*(unsigned char *)(*(u32 *)0x22556bcu + 285) != 1);
-  return target_0223d1e0(1);
+  keyboard_changePage(gDwcUtilKeyboard->page != 1);
+  return DWCi_SNDlPlay(1);
 }

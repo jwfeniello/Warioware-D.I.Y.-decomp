@@ -3,7 +3,7 @@
 #define DeleteFactoryScene ov006_021de8b0_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructSoundPlayer target_02005b70
 #define DestructMotion target_0200cd04
 #define DestructTilemap target_02008c44
@@ -36,7 +36,7 @@ void *DestructImageBuffer(void *);
 void *DestructTilemap(void *);
 void *DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, int, int, void *);
+void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseFactoryResources(FactoryScene *);
 
 /* The scene destructor: releases the resources, then destroys the members
@@ -53,19 +53,19 @@ FactoryScene *DestructFactoryScene(FactoryScene *scene) {
     DestructSavingWindow(&scene->promptSprite);
     DestructSoundPlayer(scene->widget51E0.sound);
     DestructMotion(scene->widget51E0.motion);
-    DestroyArray(scene->titleSprites, 3, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->titleSprites, 3, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
-    DestroyArray(scene->buttons, 4, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->buttons, 4, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->buttonList);
-    DestroyArray(scene->eraseSprites, 3, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->eraseSprites, 3, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->eraseList);
-    DestroyArray(&scene->micMeter, 1, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(&scene->micMeter, 1, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->micList);
-    DestroyArray(scene->soundOptions, 3, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->soundOptions, 3, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->soundList);
-    DestroyArray(scene->brandSprites, 6, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->brandSprites, 6, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->brandList);
-    DestroyArray(scene->menuItems, 7, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->menuItems, 7, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->menuList);
     DestructTilemap(scene->windowFrames[1]);
     DestructTilemap(scene->windowFrames[0]);
@@ -88,19 +88,19 @@ FactoryScene *DeleteFactoryScene(FactoryScene *scene) {
     DestructSavingWindow(&scene->promptSprite);
     DestructSoundPlayer(scene->widget51E0.sound);
     DestructMotion(scene->widget51E0.motion);
-    DestroyArray(scene->titleSprites, 3, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->titleSprites, 3, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
-    DestroyArray(scene->buttons, 4, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->buttons, 4, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->buttonList);
-    DestroyArray(scene->eraseSprites, 3, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->eraseSprites, 3, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->eraseList);
-    DestroyArray(&scene->micMeter, 1, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(&scene->micMeter, 1, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->micList);
-    DestroyArray(scene->soundOptions, 3, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->soundOptions, 3, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->soundList);
-    DestroyArray(scene->brandSprites, 6, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->brandSprites, 6, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->brandList);
-    DestroyArray(scene->menuItems, 7, sizeof(FactorySprite), DestructSprite);
+    __cxa_vec_cleanup(scene->menuItems, 7, sizeof(FactorySprite), DestructSprite);
     DestructDisplayContainer(&scene->menuList);
     DestructTilemap(scene->windowFrames[1]);
     DestructTilemap(scene->windowFrames[0]);

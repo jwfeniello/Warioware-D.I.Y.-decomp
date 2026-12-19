@@ -1,29 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsRC4_swap_byte main_020531cc_usa_body
 #define swap_byte main_02071460_usa_call
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+/* Exchange of two bytes: the RC4 code of GameSpy's common part and of qr2
+ * (serverbrowsing has its own). */
 
-char * main_020531cc_usa_body(char *result, char *a2)
+void gsRC4_swap_byte(char *a, char *b)
 {
-  char v2;
+    char old = *a;
 
-  v2 = *result;
-  *result = *a2;
-  *a2 = v2;
-  return result;
+    *a = *b;
+    *b = old;
 }
 
-char * swap_byte(char *result, char *a2)
+void swap_byte(char *a, char *b)
 {
-  char v2;
+    char old = *a;
 
-  v2 = *result;
-  *result = *a2;
-  *a2 = v2;
-  return result;
+    *a = *b;
+    *b = old;
 }

@@ -23,12 +23,12 @@
 #define EnqueueDmaRequest main_02002b8c_usa_body
 #define ConstructRandomState main_02002bcc_usa_call
 #define ConstructGlobalRandom main_02002bf0_usa_call
-#define Printf target_020aaedc
-#define AbortProgram target_020a78d0
+#define OS_GetArenaHi target_02094058
+#define OS_GetArenaLo target_0209406c
+#define printf target_020aaedc
+#define abort target_020a78d0
 #define gSceneConstructionVtables target_020bfd94
 #define gMainHeap target_020c88a0
-#define GetSharedTableEntryDC4 target_02094058
-#define GetSharedTableEntryDA0 target_0209406c
 #define OperatorNew target_02002840
 #define OperatorDelete_02002878 target_02002878
 #define DestructPointerVector target_02001bf8
@@ -46,8 +46,8 @@
 #include "wwdiy/microgame.h"
 #include "wwdiy/system.h"
 
-void Printf(const char *format);
-void AbortProgram(void);
+void printf(const char *format);
+void abort(void);
 void *OperatorNew(unsigned int size);
 void OperatorDelete_02002878(void *block);
 void DestructPointerVector(PointerVector *vector);
@@ -67,8 +67,8 @@ RandomState *target_02002bcc(RandomState *random, unsigned int seed); /* Constru
 void AllocPointerVectorStorage(PointerVector *vector, unsigned int capacity)
 {
   if (capacity > POINTER_VECTOR_MAX) {
-    Printf(gVectorLengthErrorText);
-    AbortProgram();
+    printf(gVectorLengthErrorText);
+    abort();
   }
   vector->data = target_02001e74(&vector->capacity, capacity, 0);
   vector->capacity = capacity;
@@ -81,8 +81,8 @@ void **AllocPointerArrayOrPanic(unsigned int *allocator, unsigned int count, int
   void **pointers = OperatorNew(count * sizeof(void *));
 
   if (pointers == 0) {
-    Printf(gAllocationErrorText);
-    AbortProgram();
+    printf(gAllocationErrorText);
+    abort();
   }
   return pointers;
 }
@@ -245,8 +245,8 @@ void ConstructMainHeap(void)
 }
 
 void OS_InitArena(void);
-unsigned int GetSharedTableEntryDC4(int arena); /* OS_GetArenaHi */
-unsigned int GetSharedTableEntryDA0(int arena); /* OS_GetArenaLo */
+unsigned int OS_GetArenaHi(int arena); /* OS_GetArenaHi */
+unsigned int OS_GetArenaLo(int arena); /* OS_GetArenaLo */
 unsigned int OS_InitAlloc(int arena, unsigned int start, unsigned int end, int maxHeaps);
 void OS_SetArenaLo(int arena, unsigned int start);
 #define OS_ARENA_MAIN 0            /* the main memory the program does not use */
@@ -261,12 +261,12 @@ void InitMainHeap(int *heap)
   unsigned int end;
 
   OS_InitArena();
-  freeEnd = GetSharedTableEntryDC4(OS_ARENA_MAIN);
-  freeStart = GetSharedTableEntryDA0(OS_ARENA_MAIN);
+  freeEnd = OS_GetArenaHi(OS_ARENA_MAIN);
+  freeStart = OS_GetArenaLo(OS_ARENA_MAIN);
   unsigned int allocatorEnd = OS_InitAlloc(OS_ARENA_MAIN, freeStart, freeEnd, 2);
   OS_SetArenaLo(OS_ARENA_MAIN, allocatorEnd);
-  start = (GetSharedTableEntryDA0(OS_ARENA_MAIN) + 15) & ~15;
-  end = GetSharedTableEntryDC4(OS_ARENA_MAIN);
+  start = (OS_GetArenaLo(OS_ARENA_MAIN) + 15) & ~15;
+  end = OS_GetArenaHi(OS_ARENA_MAIN);
   *heap = NNS_FndCreateExpHeapEx(start, (end & ~15) - start, 0);
 }
 

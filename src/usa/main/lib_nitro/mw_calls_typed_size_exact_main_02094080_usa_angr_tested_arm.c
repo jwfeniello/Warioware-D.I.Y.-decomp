@@ -1,60 +1,58 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OS_GetInitArenaHi main_02094080_usa_angr
-#define SetCardCommandWord target_0209393c
+#define gOSArenaWork target_021d48d8
+#define OS_GetConsoleType target_0209393c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/nitro_libs.h"
 
-extern char target_027e0000[];
-extern char target_00000000[];
-extern char target_00000800[];
-extern char target_027e0080[];
-extern char target_023e0000[];
-extern char target_027ff680[];
-extern char target_037f8000[];
+/* Addresses and sizes the linker puts in. */
+extern char gLinkerDtcm[];
+extern char gLinkerSystemStackSize[];
+extern char gLinkerIrqStackSize[];
+extern char gLinkerDtcmDataEnd[];
+extern char gLinkerMainMemoryEnd[];
+extern char gLinkerSharedAreaEnd[];
+extern char gLinkerArm9WorkRamEnd[];
 
-struct MainExState {
-    u32 unk0;
-    u32 enabled;
-};
-extern struct MainExState target_021d48d8;
+extern OSArenaWork gOSArenaWork;
+extern u32 OS_GetConsoleType(void);
 
-extern u32 SetCardCommandWord(void);
+#define IRQ_STACK_END ((u32)gLinkerDtcm + 0x3F80)
 
-void *OS_GetInitArenaHi(int id)
-{
-    switch (id) {
-    case 0:
-        return (void *)target_023e0000;
-    case 2:
-        if (!target_021d48d8.enabled || (SetCardCommandWord() & 3) == 1) {
-            return 0;
+/* Where each memory area ends when nothing is allocated yet. */
+void *OS_GetInitArenaHi(int arena) {
+    switch (arena) {
+    case 0: /* main memory */
+        return (void *)gLinkerMainMemoryEnd;
+    case 2: /* extended main memory of development systems */
+        if (!gOSArenaWork.useExtendedMemory || (OS_GetConsoleType() & 3) == 1) {
+            return NULL;
         } else {
-            return (void *)0x2700000;
+            return (void *)0x02700000;
         }
-    case 3:
-        return (void *)0x2000000;
-    case 4:
+    case 3: /* ITCM */
+        return (void *)0x02000000;
+    case 4: /* DTCM: up to the system stack */
     {
-        u32 irqStackLo = (u32)target_027e0000 + 0x3f80 - (u32)target_00000800;
+        u32 irqStackLo = IRQ_STACK_END - (u32)gLinkerIrqStackSize;
         u32 sysStackLo;
-        if (!(s32)target_00000000) {
-            sysStackLo = (u32)target_027e0000;
-            if (sysStackLo < (u32)target_027e0080) {
-                sysStackLo = (u32)target_027e0080;
+        if (!(s32)gLinkerSystemStackSize) {
+            sysStackLo = (u32)gLinkerDtcm;
+            if (sysStackLo < (u32)gLinkerDtcmDataEnd) {
+                sysStackLo = (u32)gLinkerDtcmDataEnd;
             }
-        } else if ((s32)target_00000000 < 0) {
-            sysStackLo = (u32)target_027e0080 - (s32)target_00000000;
+        } else if ((s32)gLinkerSystemStackSize < 0) {
+            sysStackLo = (u32)gLinkerDtcmDataEnd - (s32)gLinkerSystemStackSize;
         } else {
-            sysStackLo = irqStackLo - (s32)target_00000000;
+            sysStackLo = irqStackLo - (s32)gLinkerSystemStackSize;
         }
         return (void *)sysStackLo;
     }
-    case 5:
-        return (void *)target_027ff680;
-    case 6:
-        return (void *)target_037f8000;
+    case 5: /* shared area */
+        return (void *)gLinkerSharedAreaEnd;
+    case 6: /* shared work RAM */
+        return (void *)gLinkerArm9WorkRamEnd;
     default:
-        return 0;
+        return NULL;
     }
 }

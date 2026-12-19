@@ -2,8 +2,8 @@
 #define QueueObjCharData main_0200b1c0_usa_LoadSceneResourceMemory
 #define AllocWithFlags target_02002730
 #define MI_UncompressLZ8 target_02095860
-#define MemCopy32 target_020955c4
-#define FindBlockCHARAndInit target_020884bc
+#define MIi_CpuCopyFast target_020955c4
+#define NNS_G2dGetUnpackedCharacterData target_020884bc
 #define CopyOamUpload target_0200b19c
 #define LoadFile target_02001304
 #define FreeHeapLocked target_0200274c
@@ -13,8 +13,8 @@ typedef unsigned char u8;
 extern "C" {
 void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
 void FreeHeapLocked(void *), MI_UncompressLZ8(const void *, void *),
-    MemCopy32(const void *, void *, unsigned),
-    FindBlockCHARAndInit(void *, CharFileData **), CopyOamUpload(OamUpload *, const OamUpload *);
+    MIi_CpuCopyFast(const void *, void *, unsigned),
+    NNS_G2dGetUnpackedCharacterData(void *, CharFileData **), CopyOamUpload(OamUpload *, const OamUpload *);
 }
 
 /* LoadSceneResourceFile for character data already in memory: unpacks
@@ -29,10 +29,10 @@ extern "C" void QueueObjCharData(OamSystem *system, int target, const unsigned *
   } else {
     unsigned size = source[2];
     file = AllocWithFlags(size, 0);
-    MemCopy32(source, file, size);
+    MIi_CpuCopyFast(source, file, size);
   }
   CharFileData *data = 0;
-  FindBlockCHARAndInit(file, &data);
+  NNS_G2dGetUnpackedCharacterData(file, &data);
   if (system->uploadCount < OAM_MAX_UPLOADS) {
     OamUpload upload;
     upload.target = target;

@@ -94,7 +94,7 @@ MENU_UI_FIELD(EventScriptState, level, 0xE8);
 
 /* The operations. Operands in order; [x] marks a boolean. "scene" is the
  * screen the event processor is attached to; a command for one screen does
- * nothing on another (it is cast with DynamicCast, see the type infos
+ * nothing on another (it is cast with __dynamic_cast, see the type infos
  * below). "slot" is one of EventProc.slots: the controls the player may
  * use; everything else is blocked while `SCRIPT_OP_BLOCK_INPUT` is on. */
 enum EventScriptOp {
@@ -242,7 +242,7 @@ typedef struct EventSlotBits {
 } EventSlotBits;
 
 /* RTTI type infos of the classes the commands cast the scene to with
- * DynamicCast(object, &gTypeInfoCDisplayObject, &..., -1). */
+ * __dynamic_cast(object, &gTypeInfoCDisplayObject, &..., -1). */
 #define gTypeInfoCDisplayObject target_020c0544  /* 14CDisplayObject */
 #define gTypeInfoIMenuBase target_020c165c       /* 9IMenuBase: SceneBase */
 #define gTypeInfoCTutorialBalloon target_020c213c /* 16CTutorialBalloon */
@@ -254,7 +254,7 @@ typedef struct EventSlotBits {
 #define gTypeInfoCEvent target_020c2810          /* 6CEvent: EventScene below */
 #define gTypeInfoCShop target_020c2828           /* 5CShop: ov002 ShopScene */
 #define gTypeInfoCRTEditor target_020c2840       /* 9CRTEditor: ov018 ArrangementScene */
-#define DYNAMIC_CAST_NO_HINT (-1)      /* DynamicCast's last argument */
+#define DYNAMIC_CAST_NO_HINT (-1)      /* __dynamic_cast's last argument */
 
 /* ---- The tutorial stage (CEvent) -------------------------------------------
  * SCENE_MODE_TUTORIAL (29): the stage where Penny and Wario explain, with

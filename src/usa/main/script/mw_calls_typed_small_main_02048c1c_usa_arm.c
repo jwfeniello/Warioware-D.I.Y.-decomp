@@ -30,8 +30,8 @@
 #define ResumeTutorialScript target_02046d6c
 #define ReadScriptU8 target_0204c6d4
 #define RestartEventScript target_0204eca4
-#define MemCopyBytes target_020a8c44
-#define MemMove target_020a8c64
+#define memcpy target_020a8c44
+#define memmove target_020a8c64
 #define ArrayInsertAt target_0204f84c
 #define mybsearch target_0204fb90
 #define TableNew2 target_0204fc1c
@@ -132,8 +132,8 @@ typedef int (*CompareFunction)(const void *a, const void *b);
 typedef int (*HashFunction)(const void *element, int buckets);
 
 void *gsimalloc(int size);
-void *MemCopyBytes(void *dest, const void *source, int size);
-void *MemMove(void *dest, const void *source, int size);
+void *memcpy(void *dest, const void *source, int size);
+void *memmove(void *dest, const void *source, int size);
 void *ArrayNth(DynamicArray *array, int index);
 void ArrayFreeElement(DynamicArray *array, int index);
 void ArrayInsertAt(DynamicArray *array, const void *element, int index);
@@ -147,7 +147,7 @@ void target_0204f97c(DynamicArray *array, int index);  /* ArrayDeleteAt */
 /* Copies a value over element `index`. */
 void ArraySetElement(DynamicArray *array, const void *element, int index)
 {
-  MemCopyBytes(ArrayNth(array, index), element, array->elementSize);
+  memcpy(ArrayNth(array, index), element, array->elementSize);
 }
 
 #define ARRAY_DEFAULT_GROWTH 8
@@ -198,7 +198,7 @@ void ArrayRemoveAt(DynamicArray *array, int index)
     void *hole = ArrayNth(array, index);
     void *next = ArrayNth(array, index + 1);
 
-    MemMove(hole, next, array->elementSize * (last - index));
+    memmove(hole, next, array->elementSize * (last - index));
   }
   --array->count;
 }

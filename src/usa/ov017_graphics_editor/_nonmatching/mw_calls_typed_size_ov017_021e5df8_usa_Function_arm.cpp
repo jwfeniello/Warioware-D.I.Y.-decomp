@@ -7,7 +7,7 @@
 #define gGraphicsEditFrame target_021a2c88
 #define BlitCanvasBrush target_0201308c
 #define SwapCoordinates target_021e5de4
-#define Abs_020a7c48 target_020a7c48
+#define abs target_020a7c48
 #define IsGraphicsEditLocked target_021f5f7c
 #define SnapSelectionRect target_021f6358
 #define SaveCanvasUndoSnapshot target_021f1a80
@@ -56,7 +56,7 @@ void PlaySoundOnce(u8 *a, int b);
 void SetControlVisibility(u8 *a, int b);
 void SetSlideInFromTop(u8 *a, int b);
 void SwapCoordinates(s32 *a, s32 *b);
-int Abs_020a7c48(int v);
+int abs(int v);
 void ClearFieldAndResetCastSprite_021ea254(u8 *o, u8 *p);
 void ClearFieldAndResetCastSprite_021ea334(u8 *o, u8 *p);
 void ClearFieldAndResetCastSprite_021ea418(u8 *o, u8 *p);
@@ -183,8 +183,8 @@ extern "C" void OnGraphicsCanvasTouchUp(u8 *o)
             SwapCoordinates(&X0, &X1);
         if (Y0 > Y1)
             SwapCoordinates(&Y0, &Y1);
-        O16(0x1de50) = (u16)(Abs_020a7c48(X1 - X0) + 1);
-        O16(0x1de52) = (u16)(Abs_020a7c48(Y1 - Y0) + 1);
+        O16(0x1de50) = (u16)(abs(X1 - X0) + 1);
+        O16(0x1de52) = (u16)(abs(Y1 - Y0) + 1);
         O32(0x1de48) = 0;
         *(u8 **)(o + 0x1de4c) = o + 0x1de54;
         SampleCanvasBrush(CUR, X0 + (O16(0x1de50) >> 1), Y0 + (O16(0x1de52) >> 1), o + 0x1de54);

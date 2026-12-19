@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MIC_GetLastSamplingAddress main_0209b2dc_usa
-#define SendPxiCommandRetry main_0209bce4_usa_call
+#define PMi_SendPxiData main_0209bce4_usa_call
 #define RTCi_ConvertTimeToSecond main_0209ce04_usa_body
 #define CARD_IsEnabled main_0209d3a4_usa
 #define CARD_Enable main_0209d3cc_usa
-#define LockAndSetup main_0209d464_usa_call
-#define UnlockAndTeardown main_0209d480_usa_call
-#define GetCallbackAddress main_0209db84_usa
-#define GetGlobal021d7020 main_0209dc94_usa
-#define ClearSharedFlagBit0 main_0209e6a0_usa_call
+#define CARD_LockRom main_0209d464_usa_call
+#define CARD_UnlockRom main_0209d480_usa_call
+#define CARDi_GetRomAccessor main_0209db84_usa
+#define CARD_IsPulledOut main_0209dc94_usa
+#define WmClearFifoRecvFlag main_0209e6a0_usa_call
 #define WM_SetIndCallback main_0209e740_usa_call
 #define WM_GetAllowedChannel main_0209eabc_usa_call
-#define StartWirelessScanRequest main_0209ee6c_usa_call
+#define WMi_EnableEx main_0209ee6c_usa_call
 #define WM_Disable main_0209eed0_usa_call
 #define WM_PowerOn main_0209ef10_usa_call
 #define WM_PowerOff main_0209ef50_usa_call
@@ -25,289 +25,316 @@
 #define WMi_SendCommand target_0209e0d0
 #define WMi_CheckStateEx target_0209e260
 #define WMi_GetSystemWork target_0209e1ec
-#define SetIrqDisableBit target_02094b80
+#define OS_RestoreInterrupts target_02094b80
+#define gCardEnabled target_021d6740
 #define WMi_CheckInitialized target_0209e1fc
-#define LockCartridge target_02092b80
-#define UnlockCartridge target_02092b9c
-#define DisableIrq target_02094b6c
+#define OS_LockCard target_02092b80
+#define OS_UnlockCard target_02092b9c
+#define OS_DisableInterrupts target_02094b6c
 #define PXI_SendWordByFifo target_020971d4
 #define CARDi_LockResource target_0209d184
 #define CARDi_UnlockResource target_0209d208
+#define CARDi_ReadCard target_0209d838
+#define gCardPulledOut target_021d7020
 #define WM_Init target_0209dde0
 #define WMi_CheckIdle target_0209e218
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/nitro_libs.h"
 
-extern int LockCartridge();
-extern int UnlockCartridge();
-extern int DisableIrq();
-extern int SetIrqDisableBit();
-extern int PXI_SendWordByFifo();
-extern int CARDi_LockResource();
-extern int CARDi_UnlockResource();
-extern int WM_Init();
-extern int WMi_SetCallbackTable();
-extern int WMi_SendCommand();
-extern int WMi_GetSystemWork();
-extern int WMi_CheckInitialized();
-extern int WMi_CheckIdle();
-extern int WMi_CheckStateEx();
+extern void OS_LockCard(u16 lockId);
+extern void OS_UnlockCard(u16 lockId);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
+extern int PXI_SendWordByFifo(int tag, u32 data, BOOL error);
+extern void CARDi_LockResource(int lockId, int target);
+extern void CARDi_UnlockResource(int lockId, int target);
+extern void CARDi_ReadCard(void);
 
-u32 MIC_GetLastSamplingAddress(void)
-{
-    u32 v0 = *(volatile u32 *)0x27fff90u;
-    return v0;
+/* ---- spi ---- */
+
+#define SHARED_MIC_LAST_ADDRESS (*(volatile u32 *)0x027FFF90)
+
+/* Where the ARM7 wrote the latest sample to. */
+u32 MIC_GetLastSamplingAddress(void) {
+    return SHARED_MIC_LAST_ADDRESS;
 }
 
-int  SendPxiCommandRetry(int a1)
-{
-  int result;
+#define PXI_POWER_MANAGEMENT 8
 
-  do
-    result = PXI_SendWordByFifo(8, a1, 0);
-  while ( result != 0 );
-  return result;
+/* Sends a word to the ARM7's power management, trying until it fits. */
+void PMi_SendPxiData(u32 data) {
+    while (PXI_SendWordByFifo(PXI_POWER_MANAGEMENT, data, FALSE) != 0) {
+    }
 }
 
-int  RTCi_ConvertTimeToSecond(u32 *a1)
-{
-  return a1[2] + 60 * (a1[1] + 60 * *a1);
+/* ---- rtc ---- */
+
+typedef struct RTCTime {
+    int hour;                      /* 0x00 */
+    int minute;                    /* 0x04 */
+    int second;                    /* 0x08 */
+} RTCTime;
+
+/* Seconds since midnight. */
+int RTCi_ConvertTimeToSecond(RTCTime *time) {
+    return time->second + 60 * (time->minute + 60 * time->hour);
 }
 
-u32 CARD_IsEnabled(void)
-{
-    u32 v0 = *(volatile u32 *)0x21d6740u;
-    return v0;
+/* ---- card ---- */
+
+extern BOOL gCardEnabled;
+extern BOOL gCardPulledOut;
+
+BOOL CARD_IsEnabled(void) {
+    return gCardEnabled;
 }
 
-void CARD_Enable(u32 arg0)
-{
-    *(volatile u32 *)0x21d6740u = arg0;
+void CARD_Enable(BOOL enable) {
+    gCardEnabled = enable;
 }
 
-int  LockAndSetup(int a1)
-{
-  CARDi_LockResource(a1, 1);
-  return LockCartridge(a1);
+#define CARD_TARGET_ROM 1
+
+/* Reserve the card for reading: from the other threads, then from the ARM7. */
+void CARD_LockRom(u16 lockId) {
+    CARDi_LockResource(lockId, CARD_TARGET_ROM);
+    OS_LockCard(lockId);
 }
 
-int  UnlockAndTeardown(int a1)
-{
-  UnlockCartridge(a1);
-  return CARDi_UnlockResource(a1, 1);
+void CARD_UnlockRom(u16 lockId) {
+    OS_UnlockCard(lockId);
+    CARDi_UnlockResource(lockId, CARD_TARGET_ROM);
 }
 
-u32 GetCallbackAddress(void)
-{
-    return 0x209d838u;
+/* The function that reads from the card. */
+void *CARDi_GetRomAccessor(void) {
+    return CARDi_ReadCard;
 }
 
-u32 GetGlobal021d7020(void)
-{
-    u32 v0 = *(volatile u32 *)0x21d7020u;
-    return v0;
+BOOL CARD_IsPulledOut(void) {
+    return gCardPulledOut;
 }
 
-int ClearSharedFlagBit0()
-{
-  int result;
+/* ---- wm: the wireless manager ---- */
 
-  result = *(unsigned short *)0x27fff96u;
-  if ( (result & 1) != 0 )
-  {
-    result &= ~1u;
-    *(u16 *)0x27fff96u = result;
-  }
-  return result;
+typedef struct WmSystemWork {
+    void *arm7Work;                /* 0x000 */
+    void *status;                  /* 0x004 */
+    u8 unused008[8];
+    void *fifo7to9;                /* 0x010 */
+    u8 unused014[0xB4];
+    void (*indicationCallback)();  /* 0x0C8 */
+    u8 unused0cc[0x80];
+    u32 connectedChildren;         /* 0x14C bit per child, probably */
+    u16 parentTgid;                /* 0x150 probably */
+} WmSystemWork;
+NITRO_FIELD(WmSystemWork, indicationCallback, 0xC8);
+NITRO_FIELD(WmSystemWork, connectedChildren, 0x14C);
+
+extern int WM_Init(void *buffer, u16 dmaChannel);
+extern void WMi_SetCallbackTable(int api, void (*callback)());
+extern int WMi_SendCommand(int api, int argumentCount, ...);
+extern WmSystemWork *WMi_GetSystemWork(void);
+extern int WMi_CheckInitialized(void);
+extern int WMi_CheckIdle(void);
+extern int WMi_CheckStateEx(int stateCount, ...);
+
+#define SHARED_WM_FLAGS (*(volatile u16 *)0x027FFF96)
+#define SHARED_WM_CHANNELS (*(u16 *)0x027FFCFA)
+
+/* Tells the ARM7 that its last message was read. */
+void WmClearFifoRecvFlag(void) {
+    u16 flags = SHARED_WM_FLAGS;
+
+    if (flags & 1) {
+        flags &= ~1;
+        SHARED_WM_FLAGS = flags;
+    }
 }
 
-int  WM_SetIndCallback(int a1)
-{
-  int v2;
-  int v3;
+/* Sets the function for events that answer no command. */
+int WM_SetIndCallback(void (*callback)()) {
+    u32 state = OS_DisableInterrupts();
+    int result = WMi_CheckInitialized();
 
-  v2 = DisableIrq();
-  v3 = WMi_CheckInitialized();
-  if ( v3 != 0 )
-  {
-    SetIrqDisableBit(v2);
-    return v3;
-  }
-  else
-  {
-    *(u32 *)(WMi_GetSystemWork() + 200) = a1;
-    SetIrqDisableBit(v2);
-    return 0;
-  }
+    if (result != WM_ERRCODE_SUCCESS) {
+        OS_RestoreInterrupts(state);
+        return result;
+    }
+    WMi_GetSystemWork()->indicationCallback = callback;
+    OS_RestoreInterrupts(state);
+    return WM_ERRCODE_SUCCESS;
 }
 
-int WM_GetAllowedChannel()
-{
-  if ( WMi_CheckInitialized() != 0 )
-    return 0x8000;
-  else
-    return *(unsigned short *)0x27ffcfau;
+#define WM_NO_CHANNELS 0x8000
+
+/* The wireless channels this DS may use, bit 0 for channel 1. */
+u16 WM_GetAllowedChannel(void) {
+    if (WMi_CheckInitialized() != WM_ERRCODE_SUCCESS) {
+        return WM_NO_CHANNELS;
+    }
+    return SHARED_WM_CHANNELS;
 }
 
-int  StartWirelessScanRequest(int a1, int a2)
-{
-  int result;
-  u32 *v5;
+/* The functions below order one step of the wireless hardware each. They give
+ * WM_ERRCODE_OPERATING when the order is on its way; the callback gets the
+ * result. First the state has to fit. */
 
-  result = WMi_CheckStateEx(1, 0);
-  if ( result == 0 )
-  {
-    WMi_SetCallbackTable(3, a1);
-    v5 = (u32 *)WMi_GetSystemWork();
-    result = WMi_SendCommand(3, 4, *v5, v5[1], v5[4], a2);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+/* READY to STOP; `mode` tells the kinds of WM_Enable apart. */
+int WMi_EnableEx(void (*callback)(), u32 mode) {
+    int result = WMi_CheckStateEx(1, WM_STATE_READY);
+    WmSystemWork *work;
+
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    WMi_SetCallbackTable(WM_APIID_ENABLE, callback);
+    work = WMi_GetSystemWork();
+    result = WMi_SendCommand(WM_APIID_ENABLE, 4, work->arm7Work, work->status, work->fifo7to9, mode);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }
 
-int  WM_Disable(int a1)
-{
-  int result;
+/* STOP to READY */
+int WM_Disable(void (*callback)()) {
+    int result = WMi_CheckStateEx(1, WM_STATE_STOP);
 
-  result = WMi_CheckStateEx(1, 1);
-  if ( result == 0 )
-  {
-    WMi_SetCallbackTable(4, a1);
-    result = WMi_SendCommand(4, 0);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    WMi_SetCallbackTable(WM_APIID_DISABLE, callback);
+    result = WMi_SendCommand(WM_APIID_DISABLE, 0);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }
 
-int  WM_PowerOn(int a1)
-{
-  int result;
+/* STOP to IDLE */
+int WM_PowerOn(void (*callback)()) {
+    int result = WMi_CheckStateEx(1, WM_STATE_STOP);
 
-  result = WMi_CheckStateEx(1, 1);
-  if ( result == 0 )
-  {
-    WMi_SetCallbackTable(5, a1);
-    result = WMi_SendCommand(5, 0);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    WMi_SetCallbackTable(WM_APIID_POWER_ON, callback);
+    result = WMi_SendCommand(WM_APIID_POWER_ON, 0);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }
 
-int  WM_PowerOff(int a1)
-{
-  int result;
+/* IDLE to STOP */
+int WM_PowerOff(void (*callback)()) {
+    int result = WMi_CheckStateEx(1, WM_STATE_IDLE);
 
-  result = WMi_CheckStateEx(1, 2);
-  if ( result == 0 )
-  {
-    WMi_SetCallbackTable(6, a1);
-    result = WMi_SendCommand(6, 0);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    WMi_SetCallbackTable(WM_APIID_POWER_OFF, callback);
+    result = WMi_SendCommand(WM_APIID_POWER_OFF, 0);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }
 
-int  WMi_InitializeEx(int a1, int a2, int a3, int a4)
-{
-  int result;
-  u32 *v7;
+/* Starts the wireless manager and goes to IDLE at once. */
+int WMi_InitializeEx(void *buffer, void (*callback)(), u16 dmaChannel, u32 mode) {
+    int result = WM_Init(buffer, dmaChannel);
+    WmSystemWork *work;
 
-  result = WM_Init(a1, a3);
-  if ( result == 0 )
-  {
-    WMi_SetCallbackTable(0, a2);
-    v7 = (u32 *)WMi_GetSystemWork();
-    result = WMi_SendCommand(0, 4, *v7, v7[1], v7[4], a4);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    WMi_SetCallbackTable(WM_APIID_INITIALIZE, callback);
+    work = WMi_GetSystemWork();
+    result = WMi_SendCommand(WM_APIID_INITIALIZE, 4, work->arm7Work, work->status, work->fifo7to9, mode);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }
 
-int  WM_Reset(int a1)
-{
-  int result;
+/* Back to IDLE from anywhere. */
+int WM_Reset(void (*callback)()) {
+    int result = WMi_CheckIdle();
 
-  result = WMi_CheckIdle();
-  if ( result == 0 )
-  {
-    WMi_SetCallbackTable(1, a1);
-    result = WMi_SendCommand(1, 0);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    WMi_SetCallbackTable(WM_APIID_RESET, callback);
+    result = WMi_SendCommand(WM_APIID_RESET, 0);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }
 
-int  WM_End(int a1)
-{
-  int result;
+/* IDLE to READY, and the wireless manager is done. */
+int WM_End(void (*callback)()) {
+    int result = WMi_CheckStateEx(1, WM_STATE_IDLE);
 
-  result = WMi_CheckStateEx(1, 2);
-  if ( result == 0 )
-  {
-    WMi_SetCallbackTable(2, a1);
-    result = WMi_SendCommand(2, 0);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    WMi_SetCallbackTable(WM_APIID_END, callback);
+    result = WMi_SendCommand(WM_APIID_END, 0);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }
 
-int  WMi_StartParentEx(int a1, int a2)
-{
-  int result;
-  int v5;
+/* IDLE to PARENT: opens a session that other systems can join. The argument
+ * is probably whether the hardware may save power. */
+int WMi_StartParentEx(void (*callback)(), BOOL powerSave) {
+    int result = WMi_CheckStateEx(1, WM_STATE_IDLE);
+    WmSystemWork *work;
 
-  result = WMi_CheckStateEx(1, 2);
-  if ( result == 0 )
-  {
-    v5 = WMi_GetSystemWork();
-    *(u16 *)(v5 + 336) = 0;
-    *(u32 *)(v5 + 332) = 0;
-    WMi_SetCallbackTable(8, a1);
-    result = WMi_SendCommand(8, 1, a2);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    work = WMi_GetSystemWork();
+    work->parentTgid = 0;
+    work->connectedChildren = 0;
+    WMi_SetCallbackTable(WM_APIID_START_PARENT, callback);
+    result = WMi_SendCommand(WM_APIID_START_PARENT, 1, powerSave);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }
 
-int  WM_EndParent(int a1)
-{
-  int result;
+/* PARENT to IDLE */
+int WM_EndParent(void (*callback)()) {
+    int result = WMi_CheckStateEx(1, WM_STATE_PARENT);
 
-  result = WMi_CheckStateEx(1, 7);
-  if ( result == 0 )
-  {
-    WMi_SetCallbackTable(9, a1);
-    result = WMi_SendCommand(9, 0);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    WMi_SetCallbackTable(WM_APIID_END_PARENT, callback);
+    result = WMi_SendCommand(WM_APIID_END_PARENT, 0);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }
 
-int  WM_EndScan(int a1)
-{
-  int result;
+/* SCAN to IDLE */
+int WM_EndScan(void (*callback)()) {
+    int result = WMi_CheckStateEx(1, WM_STATE_SCAN);
 
-  result = WMi_CheckStateEx(1, 5);
-  if ( result == 0 )
-  {
-    WMi_SetCallbackTable(11, a1);
-    result = WMi_SendCommand(11, 0);
-    if ( result == 0 )
-      return 2;
-  }
-  return result;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    WMi_SetCallbackTable(WM_APIID_END_SCAN, callback);
+    result = WMi_SendCommand(WM_APIID_END_SCAN, 0);
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
+    }
+    return WM_ERRCODE_OPERATING;
 }

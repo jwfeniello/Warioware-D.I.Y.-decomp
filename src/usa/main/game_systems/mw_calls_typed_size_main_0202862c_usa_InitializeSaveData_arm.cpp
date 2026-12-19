@@ -7,8 +7,8 @@
 /* NAMES END */
 #include "wwdiy/save.h"
 
-#define MemFill32 target_02095568
-#define MemCopyBytes target_020a8c44
+#define MIi_CpuClearFast target_02095568
+#define memcpy target_020a8c44
 #define ReadMacAddress OS_GetMacAddress
 #define GetLatestDate target_0202d3c4
 #define GetCurrentDayNumber target_0202d37c
@@ -17,7 +17,7 @@
 #define SaveRandom gRandom  // RandomState used for save ids
 #define MenuEntryCounts gMenuEntryCounts
 extern "C" {
-void MemFill32(int, void *, unsigned), MemCopyBytes(void *, const void *, int),
+void MIi_CpuClearFast(int, void *, unsigned), memcpy(void *, const void *, int),
     ReadMacAddress(void *);
 u16 GetLatestDate(), GetCurrentDayNumber();
 unsigned NextMicrogameRandomValue(void *);
@@ -36,13 +36,13 @@ extern "C" void InitializeSaveData(SaveRecord *save) {
            first = save->creationsShipped.words[0],
            second = save->creationsShipped.words[1],
            third = save->creationsShipped.words[2];
-  MemFill32(0, save, SAVE_RECORD_SIZE);
+  MIi_CpuClearFast(0, save, SAVE_RECORD_SIZE);
   save->version = SAVE_VERSION;
   save->sequence = retained;
   save->creationsShipped.words[0] = first;
   save->creationsShipped.words[1] = second;
   save->creationsShipped.words[2] = third;
-  MemCopyBytes(save->magic, SaveMagic, sizeof(save->magic));  // "DSMIO_S"
+  memcpy(save->magic, SaveMagic, sizeof(save->magic));  // "DSMIO_S"
   for (int i = 0; i < (int)sizeof(save->blockBank); ++i)
     save->blockBank[i] = -1;
   save->createdDay = GetLatestDate();

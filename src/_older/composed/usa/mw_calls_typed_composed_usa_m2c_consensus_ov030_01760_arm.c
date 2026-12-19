@@ -1,8 +1,11 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_GdbRequestResultToAsyncResult ov030_0224b974_usa_m2c_consensus_composed
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 
-u32 ov030_0224b974_usa_m2c_consensus_composed(u32 arg0, s32 *arg1) {
+u32 DWCi_GdbRequestResultToAsyncResult(u32 arg0, s32 *arg1) {
     *arg1 = 0x14;
     switch (arg0) {
     case 0:

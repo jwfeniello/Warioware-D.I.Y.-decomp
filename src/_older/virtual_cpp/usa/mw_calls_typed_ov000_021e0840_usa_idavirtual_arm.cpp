@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021e0840 ov000_021e0840_usa_idavirtual
+#define DrawSceneControls_021e0840 ov000_021e0840_usa_idavirtual
 /* NAMES END */
 typedef unsigned int u32;
 
@@ -19,7 +19,7 @@ struct TitleControl {
 };
 
 /* Calls virtual slot 8 of the title scene's control (meaning unknown). */
-extern "C" void  CallMember38Virtual08_021e0840(void *title)
+extern "C" void  DrawSceneControls_021e0840(void *title)
 {
   ((TitleControl *)((char *)title + 0x38))->method_8();
 }

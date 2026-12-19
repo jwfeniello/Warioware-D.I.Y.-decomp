@@ -1,81 +1,80 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_MOV_WH_StateInStartParentMP ov030_0224008c_usa_m2c_sweep_sp2p4_natural
-#define OS_GetTick target_02094654
+#define DWCi_MOV_WH_StateInEndChildKeyShare ov030_0224038c_usa_m2c_sweep_sp2p4_natural
+#define DWCi_MOVInit ov030_02240e34_usa_m2c_sweep_sp2p4_byte
+#define gMoveId target_022557cc
+#define gMovWh target_022557c4
 #define DWCi_MOV_WH_ChangeSysState target_0223fcd0
 #define DWCi_MOV_WH_SetError target_0223fd4c
-#define DWCi_BACKUPlRead target_02214570
-#define Parent_InitDataShare target_022419e4
+#define OS_GetTick target_02094654
 #define WM_StartMP target_0209f8ac
-#define TailCall_0209fee0 target_020a0828
-#define DWCi_SETTINGlGetMemMap target_0223cddc
 #define DWCi_MOV_WH_StateOutStartParentMP target_02240124
+#define WM_EndKeySharing target_020a0828
+#define DWCi_MOV_MBP_MemInit target_0223effc
+#define Parent_InitDataShare target_022419e4
+#define DWCi_BACKUPlRead target_02214570
+#define DWCi_SETTINGlGetMemMap target_0223cddc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_move.h"
 
- OS_GetTick();
- DWCi_BACKUPlRead();
- target_0223effc();
- DWCi_MOV_WH_ChangeSysState();
- DWCi_MOV_WH_SetError();
- Parent_InitDataShare();
-extern M2C_UNK (*target_022557c4)(M2C_UNK, M2C_UNK *, u16, u16);
-extern void *target_022557cc;
-s32 WM_StartMP();
-s32 TailCall_0209fee0();
-s32 DWCi_SETTINGlGetMemMap();
-void DWCi_MOV_WH_StateOutStartParentMP();
+/* Starts the exchange of data with the children. */
+int DWCi_MOV_WH_StateInStartParentMP(void)
+{
+    int error;
 
-s32 DWCi_MOV_WH_StateInStartParentMP(void) {
-    if ((u32) (M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x40) - 4) <= 2U) {
+    if (gMovWh.work->state - MOV_WH_CONNECTED <= 2U) {
         return 1;
     }
-    DWCi_MOV_WH_ChangeSysState(4);
-    if (WM_StartMP(DWCi_MOV_WH_StateOutStartParentMP, M2C_FIELD(&target_022557c4, void **, 4) + 0x1060, (u16) M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x12A4), M2C_FIELD(&target_022557c4, void **, 4) + 0xF80, (s32) (u16) M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x12A0), 1) == 2) {
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_CONNECTED);
+    error = WM_StartMP(DWCi_MOV_WH_StateOutStartParentMP, gMovWh.work->recvBuffer, (u16)gMovWh.work->recvBufferSize,
+                       gMovWh.work->sendBuffer, (u16)gMovWh.work->sendBufferSize, 1);
+    if (error == WM_ERRCODE_OPERATING) {
         return 1;
     }
-    DWCi_MOV_WH_SetError();
+    DWCi_MOV_WH_SetError(error);
     return 0;
 }
 
-s32 ov030_0224038c_usa_m2c_sweep_sp2p4_natural(void) {
-    if (M2C_FIELD(M2C_FIELD(&target_022557c4, void **, 4), s32 *, 0x40) != 6) {
+/* Ends the key sharing, if there is one. */
+int DWCi_MOV_WH_StateInEndChildKeyShare(void)
+{
+    int error;
+
+    if (gMovWh.work->state != MOV_WH_KEYSHARING) {
         return 0;
     }
-    DWCi_MOV_WH_ChangeSysState(3);
-    if (TailCall_0209fee0(M2C_FIELD(&target_022557c4, void **, 4) + 0x1E00) == 2) {
+    DWCi_MOV_WH_ChangeSysState(MOV_WH_BUSY);
+    error = WM_EndKeySharing(gMovWh.work->keySharing);
+    if (error == WM_ERRCODE_OPERATING) {
         return 1;
     }
-    DWCi_MOV_WH_SetError();
+    DWCi_MOV_WH_SetError(error);
     return 0;
 }
 
-void ov030_02240e34_usa_m2c_sweep_sp2p4_byte(void *arg0, void *arg1) {
-    target_022557cc = arg0;
-    target_0223effc(((void *)arg0) + 0xB00);
-    M2C_FIELD(target_022557cc, s16 *, 0x648) = 0;
-    M2C_FIELD(target_022557cc, s16 *, 0x64A) = 0;
-    M2C_FIELD(target_022557cc, s8 *, 0xA90) = 1;
-    M2C_FIELD(target_022557cc, s8 *, 0xA91) = 1;
-    M2C_FIELD(target_022557cc, s32 *, 0xA9C) = 0;
+/* Gets everything ready to send the user ID: `game` describes the program the
+ * other DS downloads; the settings to send are this DS's own. The two reads
+ * of the clock are not used. */
+void DWCi_MOVInit(MoveIdWork *work, const MbGame *game)
+{
+    gMoveId = work;
+    DWCi_MOV_MBP_MemInit((MovMbpWork *)work->parent);
+    gMoveId->tgid = 0;
+    gMoveId->channel = 0;
+    gMoveId->state = MOVE_ID_READY;
+    gMoveId->prevState = MOVE_ID_READY;
+    gMoveId->timer = 0;
     Parent_InitDataShare();
-    M2C_FIELD(target_022557cc, s32 *, 0xAB4) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(target_022557cc, s32 *, 0xAB8) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(target_022557cc, s32 *, 0xABC) = (s32) M2C_FIELD(arg1, s32 *, 8);
-    M2C_FIELD(target_022557cc, s32 *, 0xAC0) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
-    M2C_FIELD(target_022557cc, s32 *, 0xAC4) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
-    M2C_FIELD(target_022557cc, s32 *, 0xAC8) = (s32) M2C_FIELD(arg1, s32 *, 0x14);
-    M2C_FIELD(target_022557cc, u8 *, 0xA92) = (u8) M2C_FIELD(arg1, u8 *, 0x18);
-    M2C_FIELD(target_022557cc, s8 *, 0xACC) = 2;
+    gMoveId->game.romFilePath = game->romFilePath;
+    gMoveId->game.gameName = game->gameName;
+    gMoveId->game.gameIntroduction = game->gameIntroduction;
+    gMoveId->game.iconCharPath = game->iconCharPath;
+    gMoveId->game.iconPalettePath = game->iconPalettePath;
+    gMoveId->game.ggid = game->ggid;
+    gMoveId->maxPlayers = game->maxPlayers;
+    gMoveId->game.maxPlayers = 2;
     OS_GetTick();
-    DWCi_BACKUPlRead(target_022557cc + 0x64C);
+    DWCi_BACKUPlRead(gMoveId->backupPages);
     OS_GetTick();
-    M2C_FIELD(target_022557cc, s32 *, 0xAA4) = DWCi_SETTINGlGetMemMap();
+    gMoveId->sendData = DWCi_SETTINGlGetMemMap();
 }
-

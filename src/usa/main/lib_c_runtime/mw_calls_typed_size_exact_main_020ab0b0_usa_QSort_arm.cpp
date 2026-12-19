@@ -1,78 +1,79 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QSort main_020ab0b0_usa_QSort
+#define qsort main_020ab0b0_usa_QSort
 /* NAMES END */
 #pragma optimize_for_size off
+
 typedef unsigned long size_t;
-typedef int (*_compare_function)(const void *, const void *);
+typedef int (*CompareFunction)(const void *, const void *);
 
-#define table_ptr(i) (((char *)table_base) + (member_size * ((i) - 1)))
+/* Items are numbered from 1. */
+#define ITEM(number) ((char *)items + size * ((number) - 1))
 
-#define swap(dst, src, cnt)                 \
-    do {                                    \
-        char *p;                            \
-        char *q;                            \
-        size_t n = cnt;                     \
-        char tmp;                           \
-        for (p = src, q = dst, n++; --n;) { \
-            tmp = *q;                       \
-            *q++ = *p;                      \
-            *p++ = tmp;                     \
-        }                                   \
+/* Exchanges two items; each place in qsort has this loop for itself. */
+#define EXCHANGE(first, second) \
+    do { \
+        char *a; \
+        char *b; \
+        size_t left = size; \
+        char kept; \
+        for (a = second, b = first, left++; --left;) { \
+            kept = *b; \
+            *b++ = *a; \
+            *a++ = kept; \
+        } \
     } while (0)
 
-extern "C" void QSort(void *table_base, size_t num_members, size_t member_size, _compare_function compare_members) {
-    size_t l, r, j;
-    char *lp;
-    char *rp;
-    char *ip;
-    char *jp;
-    char *kp;
+/* The C library's sort, a heapsort: first makes a heap of the items, from the
+ * middle down to item 1, then moves the largest one behind the heap again and
+ * again. */
+extern "C" void qsort(void *items, size_t count, size_t size, CompareFunction compare) {
+    size_t root;                   /* items in front of it are not in the heap yet */
+    size_t last;                   /* end of the heap */
+    size_t node;
+    char *rootItem;
+    char *lastItem;
+    char *parent;
+    char *child;
+    char *sibling;
 
-    if (num_members < 2)
+    if (count < 2) {
         return;
-
-    r = num_members;
-    l = (r / 2) + 1;
-
-    lp = table_ptr(l);
-    rp = table_ptr(r);
+    }
+    last = count;
+    root = last / 2 + 1;
+    rootItem = ITEM(root);
+    lastItem = ITEM(last);
 
     for (;;) {
-        if (l > 1) {
-            l--;
-            lp -= member_size;
+        if (root > 1) {
+            root--;
+            rootItem -= size;
         } else {
-            swap(lp, rp, member_size);
-
-            if (--r == 1)
+            EXCHANGE(rootItem, lastItem);
+            if (--last == 1) {
                 return;
-
-            rp -= member_size;
+            }
+            lastItem -= size;
         }
-
-        j = l;
-
-        jp = table_ptr(j);
-
-        while (j * 2 <= r) {
-            j *= 2;
-
-            ip = jp;
-            jp = table_ptr(j);
-
-            if (j < r) {
-                kp = jp + member_size;
-
-                if (compare_members(jp, kp) < 0) {
-                    j++;
-                    jp = kp;
+        /* Let the item sink below the larger of its two children. */
+        node = root;
+        child = ITEM(node);
+        while (node * 2 <= last) {
+            node *= 2;
+            parent = child;
+            child = ITEM(node);
+            if (node < last) {
+                sibling = child + size;
+                if (compare(child, sibling) < 0) {
+                    node++;
+                    child = sibling;
                 }
             }
-
-            if (compare_members(ip, jp) < 0)
-                swap(ip, jp, member_size);
-            else
+            if (compare(parent, child) < 0) {
+                EXCHANGE(parent, child);
+            } else {
                 break;
+            }
         }
     }
 }

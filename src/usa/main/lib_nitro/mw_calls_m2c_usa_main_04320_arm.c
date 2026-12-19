@@ -1,212 +1,242 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartWirelessAndCheck main_020a4d0c_usa_m2c
-#define SetGlobalField26 main_020a4fac_usa_m2c
-#define CallStartWirelessAndCheck main_020a4d44_usa_m2c
-#define GetContextField8 main_020a50e8_usa_m2c
-#define GetWirelessStatusBitmask main_020a5110_usa_m2c
-#define IsValidBufferConfig main_020a4928_usa_m2c
-#define Clear70Bytes main_020a51c8_usa_m2c
-#define SendWirelessSetupCommands main_020a3554_usa_m2c
-#define GetContextFieldC main_020a50fc_usa_m2c
-#define IsNetStateFlagSet main_020a5170_usa_m2c
-#define IsWirelessSessionReady main_020a34f4_usa_m2c
-#define HaltIfNotInitializedLocked main_020a4de4_usa_m2c
-#define ResetWirelessState main_020a2eb4_usa_m2c
-#define StartWirelessSetup main_020a4a30_usa_m2c
+#define MBi_CallReset main_020a4d0c_usa_m2c
+#define MBi_SetMaxScanTime main_020a4fac_usa_m2c
+#define MBi_OnReset main_020a4d44_usa_m2c
+#define MBi_GetGgid main_020a50e8_usa_m2c
+#define MBi_GetAttribute main_020a5110_usa_m2c
+#define MBi_IsCommSizeValid main_020a4928_usa_m2c
+#define MBi_InitCache main_020a51c8_usa_m2c
+#define MBi_OnInitializeDone main_020a3554_usa_m2c
+#define MBi_GetTgid main_020a50fc_usa_m2c
+#define MBi_IsStarted main_020a5170_usa_m2c
+#define MBi_IsSendEnabled main_020a34f4_usa_m2c
+#define MB_EndToIdle main_020a4de4_usa_m2c
+#define MB_InitSendGameInfoStatus main_020a2eb4_usa_m2c
+#define MBi_StartCommon main_020a4a30_usa_m2c
 #define MBi_InitSendVolatBeacon main_020a31e8_usa_m2c
+#define gMBWork target_021dd620
+#define gMBBeaconWork target_021d7b80
+#define gMBLifeTime target_020c7ffc
 #define WM_SetIndCallback target_0209e740
 #define MBi_CheckWmErrcode target_020a5190
+#define WM_SetLifeTime target_020a0a2c
+#define WM_Initialize target_0209ef90
 #define MBi_ParentCallback target_020a35e8
-#define SetIrqDisableBit target_02094b80
-#define HaltForever target_02094ec0
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
+#define OS_Terminate target_02094ec0
 #define MI_CpuFill8 target_0209561c
-#define ClearGlobalFlags5 target_020a2ee0
-#define MBi_CommEnd target_020a4d50
 #define WM_Reset target_0209f018
-#define SendWirelessCommand29 target_020a0a2c
-#define DisableIrq target_02094b6c
-#define CallWithZeroFlag3 target_0209ef90
+#define MBi_ClearSendStatus target_020a2ee0
+#define MBi_CommEnd target_020a4d50
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- SetIrqDisableBit();
- HaltForever();
- MI_CpuFill8();
- WM_SetIndCallback();
- ClearGlobalFlags5();
- target_020a3554();
- target_020a4d0c();
- MBi_CommEnd();
- target_020a4fac();
- MBi_CheckWmErrcode();
-extern M2C_UNK target_020c7ffc;
-extern M2C_UNK target_021d7b80;
-extern M2C_UNK target_021dd620;
-s16 WM_Reset();
-s16 SendWirelessCommand29();
-s32 DisableIrq();
-s32 CallWithZeroFlag3();
-void MBi_ParentCallback();
+/* The build links calls inside this file by address, so they need a name of
+ * their own. */
+#define MBi_OnInitializeDone_call target_020a3554
+#define MBi_CallReset_call target_020a4d0c
+#define MBi_SetMaxScanTime_call target_020a4fac
 
-s16 StartWirelessAndCheck(void) {
-    s16 var_r4;
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
+extern void OS_Terminate(void);
+extern void MI_CpuFill8(void *destination, int value, u32 size);
+extern int WM_SetIndCallback(void (*callback)());
+extern int WM_SetLifeTime(void (*callback)(), int tables, int camEntries, int frames, int mp);
+extern int WM_Initialize(void *buffer, void (*callback)(), u16 dmaChannel);
+extern s16 WM_Reset(void (*callback)());
+extern void MBi_ParentCallback();
+extern void MBi_ClearSendStatus(void);
+extern void MBi_CommEnd(void);
+extern void MBi_CheckWmErrcode(int api, int result);
+extern MBWork gMBWork;
 
-    var_r4 = WM_Reset(M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s32 *, 0x508));
-    MBi_CheckWmErrcode(1, var_r4);
-    if (var_r4 == 2) {
-        var_r4 = 0;
+/* gMBBeaconWork: what the beacon of a download session says. One beacon is
+ * too small for all of it, so the parts take turns. */
+typedef struct MBBeaconWork {
+    u8 unused00[0x14];
+    void *volatileCallback;        /* 0x14 */
+    struct MBGameInfo *firstGame;  /* 0x18 the programs on offer */
+    struct MBGameInfo *game;       /* 0x1C the one being told about */
+    u8 unused20[4];
+    u8 state;                      /* 0x24 MB_BEACON_* */
+    u8 fixedSequence;              /* 0x25 */
+    u8 volatileSequence;           /* 0x26 */
+} MBBeaconWork;
+extern MBBeaconWork gMBBeaconWork;
+
+typedef struct MBGameInfo {
+    u8 unused000[0x4B0];
+    u16 playersTold;               /* 0x4B0 bit per player, bit 0 the parent */
+    u8 unused4b2[2];
+    u8 volatileSequence;           /* 0x4B4 goes up when the players change */
+} MBGameInfo;
+
+#define MB_BEACON_READY 1
+#define MB_BEACON_VOLATILE 5
+
+/* gMBLifeTime: the four values for WM_SetLifeTime */
+typedef struct MBLifeTime {
+    u16 frames;                    /* 0x00 */
+    u16 camEntries;                /* 0x02 */
+    u16 mp;                        /* 0x04 */
+    u16 tables;                    /* 0x06 */
+} MBLifeTime;
+extern MBLifeTime gMBLifeTime;
+
+#define MB_SUCCESS 0
+#define MB_WM_FAILURE 8
+
+/* Takes the wireless manager back to IDLE. */
+s16 MBi_CallReset(void) {
+    s16 result = WM_Reset(gMBWork.param->callback);
+
+    MBi_CheckWmErrcode(WM_APIID_RESET, result);
+    if (result == WM_ERRCODE_OPERATING) {
+        result = MB_SUCCESS;
     }
-    return var_r4;
+    return result;
 }
 
-void SetGlobalField26(s16 arg0) {
-    M2C_FIELD(&target_021dd620, s16 *, 0x26) = arg0;
+void MBi_SetMaxScanTime(u16 time) {
+    gMBWork.maxScanTime = time;
 }
 
-void CallStartWirelessAndCheck(void) {
-    target_020a4d0c();
+void MBi_OnReset(void) {
+    MBi_CallReset_call();
 }
 
-s32 GetContextField8(void) {
-    return M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s32 *, 8);
+/* The number that tells games apart. */
+u32 MBi_GetGgid(void) {
+    return gMBWork.param->parent.ggid;
 }
 
-u8 GetWirelessStatusBitmask(void) {
-    s32 var_ip;
-    s32 var_r1;
-    s32 var_r2;
-    s32 var_r3;
+#define WM_ATTRIBUTE_ENTRY 1       /* new children can join */
+#define WM_ATTRIBUTE_MULTIBOOT 2   /* download play */
+#define WM_ATTRIBUTE_KEY_SHARING 4
+#define WM_ATTRIBUTE_CONTINUOUS 8
 
-    if (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u16 *, 0x12) != 0) {
-        var_r2 = 2;
-    } else {
-        var_r2 = 0;
-    }
-    if (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u16 *, 0xE) != 0) {
-        var_r3 = 1;
-    } else {
-        var_r3 = 0;
-    }
-    if (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u16 *, 0x14) != 0) {
-        var_ip = 4;
-    } else {
-        var_ip = 0;
-    }
-    if (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u16 *, 0x16) != 0) {
-        var_r1 = 8;
-    } else {
-        var_r1 = 0;
-    }
-    return (u8) (var_r1 | (var_ip | (var_r3 | var_r2)));
+/* What the session allows, as bits for the beacon. */
+u8 MBi_GetAttribute(void) {
+    int multiBoot = gMBWork.param->parent.multiBootFlag ? WM_ATTRIBUTE_MULTIBOOT : 0;
+    int entry = gMBWork.param->parent.entryFlag ? WM_ATTRIBUTE_ENTRY : 0;
+    int keySharing = gMBWork.param->parent.keySharingFlag ? WM_ATTRIBUTE_KEY_SHARING : 0;
+    int continuous = gMBWork.param->parent.continuousFlag ? WM_ATTRIBUTE_CONTINUOUS : 0;
+
+    return continuous | (keySharing | (entry | multiBoot));
 }
 
-s32 IsValidBufferConfig(u32 arg0, u32 arg1, s16 arg2) {
-    if ((arg0 > 0x1FEU) || (arg0 < 0xE4U)) {
-        return 0;
+#define MB_SEND_MIN 0xE4
+#define MB_SEND_MAX 0x1FE
+#define MB_RECEIVE_MIN 8
+#define MB_RECEIVE_MAX 16
+#define MB_ROUND_LIMIT 5600
+
+/* Whether one round of messages of these sizes takes less than 5.6 ms: 330
+ * and 4 a byte for the parent, 112 and 4 a byte for each child, with the
+ * 38 and 32 bytes around the data. */
+BOOL MBi_IsCommSizeValid(u32 sendSize, u32 receiveSize, s16 children) {
+    if (sendSize > MB_SEND_MAX || sendSize < MB_SEND_MIN) {
+        return FALSE;
     }
-    if ((arg1 > 0x10U) || (arg1 < 8U)) {
-        return 0;
+    if (receiveSize > MB_RECEIVE_MAX || receiveSize < MB_RECEIVE_MIN) {
+        return FALSE;
     }
-    if ((s32) ((arg2 * (((arg1 + 0x20) * 4) + 0x70)) + (((arg0 + 0x26) * 4) + 0x14A)) < 0x15E0) {
-        return 1;
+    if ((int)(children * ((receiveSize + 32) * 4 + 112) + ((sendSize + 38) * 4 + 330)) < MB_ROUND_LIMIT) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void Clear70Bytes(void *arg0) {
-    MI_CpuFill8(arg0, 0, 0x70);
+#define MB_CACHE_LIST_SIZE 0x70
+
+/* Empties the list of file parts in memory. */
+void MBi_InitCache(void *cacheList) {
+    MI_CpuFill8(cacheList, 0, MB_CACHE_LIST_SIZE);
 }
 
-void SendWirelessSetupCommands(void) {
-    MBi_CheckWmErrcode(0x80, WM_SetIndCallback(MBi_ParentCallback));
-    MBi_CheckWmErrcode(0x1D, SendWirelessCommand29(MBi_ParentCallback, M2C_FIELD(&target_020c7ffc, u16 *, 6), M2C_FIELD(&target_020c7ffc, u16 *, 2), M2C_FIELD(&target_020c7ffc, u16 *, 0), (s32) M2C_FIELD(&target_020c7ffc, u16 *, 4)));
+/* After WM_Initialize: sets the callback and the timeouts. */
+void MBi_OnInitializeDone(void) {
+    MBi_CheckWmErrcode(WM_APIID_INDICATION, WM_SetIndCallback(MBi_ParentCallback));
+    MBi_CheckWmErrcode(WM_APIID_SET_LIFETIME,
+                       WM_SetLifeTime(MBi_ParentCallback, gMBLifeTime.tables, gMBLifeTime.camEntries, gMBLifeTime.frames,
+                                      gMBLifeTime.mp));
 }
 
-s32 GetContextFieldC(void) {
-    return (s32) M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u16 *, 0xC);
+/* The number that tells sessions of one parent apart. */
+int MBi_GetTgid(void) {
+    return gMBWork.param->parent.tgid;
 }
 
-s32 IsNetStateFlagSet(void) {
-    if (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u8 *, 0x50D) == 1) {
-        return 1;
+/* Whether the download session runs. */
+BOOL MBi_IsStarted(void) {
+    if (gMBWork.param->started == 1) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 IsWirelessSessionReady(void) {
-    s32 var_r0;
-    s32 var_r2;
-    s32 var_r3;
-
-    var_r0 = 0;
-    var_r3 = 0;
-    var_r2 = 0;
-    if ((M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u16 *, 0x528) == 1) && (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u8 *, 0x50C) == 0)) {
-        var_r3 = 1;
-    }
-    if ((var_r3 != 0) && (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u16 *, 0x526) == 0)) {
-        var_r2 = 1;
-    }
-    if ((var_r2 != 0) && (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u16 *, 0x52A) != 0)) {
-        var_r0 = 1;
-    }
-    return var_r0;
+/* Whether the parent can send now: messages are exchanged, the last one is
+ * out, the session is not being closed and somebody is there. */
+BOOL MBi_IsSendEnabled(void) {
+    return gMBWork.param->mpStarted == 1 && !gMBWork.param->mpBusy && !gMBWork.param->endRequested &&
+           gMBWork.param->children != 0;
 }
 
-void HaltIfNotInitializedLocked(void) {
-    s32 temp_r4;
+/* Ends a session that MB_StartParentFromIdle began; after another start the
+ * program stops here. */
+void MB_EndToIdle(void) {
+    u32 state = OS_DisableInterrupts();
 
-    temp_r4 = DisableIrq();
-    if (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 0xC), s32 *, 0x1320) == 0) {
-        HaltForever();
+    if (!gMBWork.parent->startedFromIdle) {
+        OS_Terminate();
     }
     MBi_CommEnd();
-    SetIrqDisableBit(temp_r4);
+    OS_RestoreInterrupts(state);
 }
 
-void ResetWirelessState(void) {
-    M2C_FIELD(&target_021d7b80, s32 *, 0x18) = 0;
-    M2C_FIELD(&target_021d7b80, s32 *, 0x1C) = 0;
-    M2C_FIELD(&target_021d7b80, s8 *, 0x24) = 1;
-    M2C_FIELD(&target_021d7b80, s32 *, 0x14) = 0;
-    ClearGlobalFlags5();
+/* Forgets all programs on offer. */
+void MB_InitSendGameInfoStatus(void) {
+    gMBBeaconWork.firstGame = NULL;
+    gMBBeaconWork.game = NULL;
+    gMBBeaconWork.state = MB_BEACON_READY;
+    gMBBeaconWork.volatileCallback = NULL;
+    MBi_ClearSendStatus();
 }
 
-s32 StartWirelessSetup(void) {
-    s32 temp_r0;
+#define MB_SCAN_TIME 10
 
-    M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s16 *, 0x528) = 0;
-    M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s16 *, 0x52A) = 0;
-    M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s16 *, 0x526) = 0;
-    M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s16 *, 0x548) = 0;
-    target_020a4fac(0xA);
-    if (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 0xC), s32 *, 0x1320) == 0) {
+/* Starts the wireless manager for a session, unless it is at IDLE already.
+ * 0 for success. */
+int MBi_StartCommon(void) {
+    int result;
+
+    gMBWork.param->mpStarted = FALSE;
+    gMBWork.param->children = 0;
+    gMBWork.param->endRequested = FALSE;
+    gMBWork.param->currentTgid = 0;
+    MBi_SetMaxScanTime_call(MB_SCAN_TIME);
+    if (!gMBWork.parent->startedFromIdle) {
         do {
-            temp_r0 = CallWithZeroFlag3(M2C_FIELD(&target_021dd620, s32 *, 4), M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), void (**)(void *), 0x508), M2C_FIELD(&target_021dd620, u16 *, 0));
-        } while (temp_r0 == 4);
-        if (temp_r0 != 2) {
-            return 8;
+            result = WM_Initialize(gMBWork.buffer, gMBWork.param->callback, gMBWork.dmaChannel);
+        } while (result == WM_ERRCODE_WM_DISABLE);
+        if (result != WM_ERRCODE_OPERATING) {
+            return MB_WM_FAILURE;
         }
-        WM_SetIndCallback(M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), void (**)(void *), 0x508));
-        M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s8 *, 0x50D) = 1;
-        return 0;
+        WM_SetIndCallback(gMBWork.param->callback);
+        gMBWork.param->started = TRUE;
+        return MB_SUCCESS;
     }
-    WM_SetIndCallback(M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), void (**)(void *), 0x508));
-    M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s8 *, 0x50D) = 1;
-    target_020a3554();
-    return 0;
+    WM_SetIndCallback(gMBWork.param->callback);
+    gMBWork.param->started = TRUE;
+    MBi_OnInitializeDone_call();
+    return MB_SUCCESS;
 }
 
+/* The next beacons tell who takes part in a program. */
 void MBi_InitSendVolatBeacon(void) {
-    M2C_FIELD(M2C_FIELD(&target_021d7b80, void **, 0x1C), s16 *, 0x4B0) = 1;
-    M2C_FIELD(&target_021d7b80, u8 *, 0x26) = (u8) M2C_FIELD(M2C_FIELD(&target_021d7b80, void **, 0x1C), u8 *, 0x4B4);
-    M2C_FIELD(&target_021d7b80, s8 *, 0x24) = 5;
+    gMBBeaconWork.game->playersTold = 1;
+    gMBBeaconWork.volatileSequence = gMBBeaconWork.game->volatileSequence;
+    gMBBeaconWork.state = MB_BEACON_VOLATILE;
 }
-

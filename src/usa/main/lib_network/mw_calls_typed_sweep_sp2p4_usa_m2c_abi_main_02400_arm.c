@@ -1,94 +1,86 @@
+/* GameSpy ghttp: the type of a post, and two states of a request. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiPostGetContentType main_0205a75c_usa_m2c_abi_sweep_sp2p4_natural
 #define ghiDoLookupPending main_0205bfe0_usa_m2c_abi_sweep_sp2p4_natural
 #define ghiDoWaiting main_0205c7e8_usa_m2c_abi_sweep_sp2p4_natural
+#define ghiCallProgressCallback target_020574bc
+#define str_empty_020c4500 target_020c4500
 #define str_application_dime target_020c4504
 #define str_multipart_form_data_boundary_Qr4G823s23d_7d118e0 target_020c4518
 #define str_text_xml target_020c455c
 #define str_application_x_www_form_urlencoded target_020c4568
+#define GOAGetLastError target_020501f4
 #define GSISocketSelect target_02050204
+#define gsiGetResolvedIP target_020505d0
 /* NAMES END */
+#include "wwdiy/gamespy.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-M2C_UNK target_020574bc();
-extern u8 target_020c4500;
-extern u8 str_application_dime;
-extern u8 str_multipart_form_data_boundary_Qr4G823s23d_7d118e0;
-extern u8 str_text_xml;
-extern u8 str_application_x_www_form_urlencoded;
-s32 target_020501f4();
-s32 GSISocketSelect();
-s32 target_020505d0();
+extern char str_empty_020c4500[];
+extern char str_application_dime[];
+extern char str_multipart_form_data_boundary_Qr4G823s23d_7d118e0[];
+extern char str_text_xml[];
+extern char str_application_x_www_form_urlencoded[];
 
-u8 * main_0205a75c_usa_m2c_abi_sweep_sp2p4_natural(void *arg0) {
-    void *temp_r1;
+void ghiCallProgressCallback(GHIConnection *connection, const char *data, int length);
+int GOAGetLastError(int socket);
+int GSISocketSelect(int socket, int *canRead, int *canWrite, int *hasError);
+int gsiGetResolvedIP(GSResolveHandle *handle);
 
-    temp_r1 = M2C_FIELD(arg0, void **, 0x160);
-    if (temp_r1 == NULL) {
-        return &target_020c4500;
-    }
-    if (M2C_FIELD(temp_r1, s32 *, 0x14) != 0) {
-        return &str_application_dime;
-    }
-    if (M2C_FIELD(temp_r1, s32 *, 0xC) != 0) {
-        return &str_multipart_form_data_boundary_Qr4G823s23d_7d118e0;
-    }
-    if (M2C_FIELD(temp_r1, s32 *, 0x10) != 0) {
-        return &str_text_xml;
-    }
-    return &str_application_x_www_form_urlencoded;
+/* Text of a request's Content-Type header. */
+const char *ghiPostGetContentType(GHIConnection *connection)
+{
+    GHIPost *post = connection->post;
+
+    if (post == NULL)
+        return str_empty_020c4500;
+    if (post->useDIME != 0)
+        return str_application_dime;
+    if (post->hasFiles != 0)
+        return str_multipart_form_data_boundary_Qr4G823s23d_7d118e0;
+    if (post->hasSoap != 0)
+        return str_text_xml;
+    return str_application_x_www_form_urlencoded;
 }
 
-void ghiDoLookupPending(void *arg0) {
-    s32 temp_r0;
-
-    temp_r0 = target_020505d0(M2C_FIELD(arg0, s32 *, 0x1B0));
-    M2C_FIELD(arg0, s32 *, 0x1C) = temp_r0;
-    if (temp_r0 == -1) {
-        M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-        M2C_FIELD(arg0, s32 *, 0x120) = 1;
-        M2C_FIELD(arg0, s32 *, 0x3C) = 4;
+/* GHTTPLookupPending: takes the server's address over once it is known. */
+void ghiDoLookupPending(GHIConnection *connection)
+{
+    connection->serverIP = gsiGetResolvedIP(connection->lookup);
+    if (connection->serverIP == -1) {
+        connection->lookup = NULL;
+        connection->completed = 1;
+        connection->result = GHTTPHostLookupFailed;
         return;
     }
-    if (temp_r0 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x10) = 2;
-        target_020574bc(arg0, NULL, NULL);
+    if (connection->serverIP == 0) {
+        connection->state = GHTTPLookupPending;
+        ghiCallProgressCallback(connection, NULL, 0);
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x1B0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 3;
-    target_020574bc(arg0, NULL, NULL);
+    connection->lookup = NULL;
+    connection->state = GHTTPConnecting;
+    ghiCallProgressCallback(connection, NULL, 0);
 }
 
-void ghiDoWaiting(void *arg0) {
-    s32 sp4;
-    s32 sp0;
-    s32 temp_r0;
-    s32 var_r0;
+/* GHTTPWaiting: until the first byte of the answer arrives. */
+void ghiDoWaiting(GHIConnection *connection)
+{
+    int canRead;
+    int hasError;
+    int result = GSISocketSelect(connection->socket, &canRead, NULL, &hasError);
 
-    temp_r0 = GSISocketSelect(M2C_FIELD(arg0, s32 *, 0x4C), &sp4, NULL, &sp0);
-    if ((temp_r0 == -1) || ((temp_r0 == 1) && (sp0 != 0))) {
-        M2C_FIELD(arg0, s32 *, 0x120) = 1;
-        M2C_FIELD(arg0, s32 *, 0x3C) = 5;
-        if (temp_r0 != -1) {
-            var_r0 = 0;
-        } else {
-            var_r0 = target_020501f4(M2C_FIELD(arg0, s32 *, 0x4C));
-        }
-        M2C_FIELD(arg0, s32 *, 0x50) = var_r0;
+    if (result == -1 || (result == 1 && hasError != 0)) {
+        connection->completed = 1;
+        connection->result = GHTTPSocketFailed;
+        connection->socketError = result != -1 ? 0 : GOAGetLastError(connection->socket);
         return;
     }
-    if (temp_r0 != 1) {
+    if (result != 1)
         return;
-    }
-    if (sp4 == 0) {
+    if (canRead == 0)
         return;
-    }
-    M2C_FIELD(arg0, s32 *, 0x10) = 8;
-    target_020574bc(arg0, NULL, NULL);
+    connection->state = GHTTPReceivingStatus;
+    ghiCallProgressCallback(connection, NULL, 0);
 }
-

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
 #define HighlightControl target_02201a5c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMessageBank target_021a2760
 #define HandleTextColorModeTag target_0200b8a0
@@ -37,7 +37,7 @@ void HandleTextColorModeTag(void);
 void MemClear(void *, int);
 void HighlightControl(CenterScene *, MenuSprite *, int, int);
 void SetControlVisibility(void *, int);
-void MemCopyAsm(void *, void *, int);
+void MI_CpuCopy8(void *, void *, int);
 u8 *GetMessageString(void *, int);
 void SetEntryAnimation(void *, int, int);
 void ShowFriendHint(CenterScene *);
@@ -87,12 +87,12 @@ extern "C" void ov005_021fee74_usa_Function(CenterScene *scene, int roster) {
     mark = -1;
     HighlightControl(scene, row, 0, 1);
     SetControlVisibility(row, 0);
-    MemCopyAsm(WORK_BYTES + CENTER_FRIEND_NAMES_OFFSET + index * NAME_BYTES, name, NAME_BYTES);
+    MI_CpuCopy8(WORK_BYTES + CENTER_FRIEND_NAMES_OFFSET + index * NAME_BYTES, name, NAME_BYTES);
     name[NAME_BYTES - 1] = 0;
     if (WORK_BYTES[index + 0x69a] == 0) {                          /* friendUsed */
       text = GetMessageString(gMessageBank, roster != 0 ? CENTER_MESSAGE(0xa2) : CENTER_MESSAGE(0x9e));
       if (text != 0) {
-        MemCopyAsm(text, name, NAME_BYTES);
+        MI_CpuCopy8(text, name, NAME_BYTES);
         name[NAME_BYTES - 1] = 0;
       }
       if (roster != 0)

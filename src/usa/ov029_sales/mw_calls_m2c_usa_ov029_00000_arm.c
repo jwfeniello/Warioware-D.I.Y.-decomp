@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComputeMusicScore ov029_021f2bf8_usa_m2c
 #define ClampS8_021f2a70 ov029_021f2a70_usa_m2c
-#define HwDivide64ThenConvert target_0208f6d8
+#define FX_Div target_0208f6d8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -9,10 +9,10 @@ typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/shop.h"
 
- HwDivide64ThenConvert();
+ FX_Div();
 
 /* The music score of `game`, 20.12 (0-1.0): the share of one hour
- * (SHOP_RATING_MUSIC_FRAMES) spent in editFrames[1]. The result of HwDivide64ThenConvert is returned in r0
+ * (SHOP_RATING_MUSIC_FRAMES) spent in editFrames[1]. The result of FX_Div is returned in r0
  * without a return statement, as the matched code was compiled. */
 void ComputeMusicScore(ShopRatedGame *game) {
     u32 frames;
@@ -24,7 +24,7 @@ void ComputeMusicScore(ShopRatedGame *game) {
     if ((s32) frames > 0x34BC0) {
         frames = 0x34BC0;
     }
-    HwDivide64ThenConvert((s32) frames, SHOP_RATING_MUSIC_FRAMES);
+    FX_Div((s32) frames, SHOP_RATING_MUSIC_FRAMES);
 }
 
 /* Clamps the byte at `value` to min-max. */

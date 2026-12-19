@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SocketGetSockName main_020501ac_usa_typed
+#define nonport_getsockname main_020501ac_usa_typed
 #define ArrayMapBackwards main_0204fa80_usa_typed
 #define ArrayFreeElement main_0204f6e8_usa_typed
 #define ArrayNth target_0204f808
@@ -25,7 +25,7 @@ int SOC_GetSockName(int socket, unsigned char *address);
 /* getsockname in its usual form: the DS library keeps the length of an address
  * in its first byte, so it is copied there and back. Returns -1 on failure and
  * keeps the error. */
-void SocketGetSockName(int socket, unsigned char *address, int *length)
+void nonport_getsockname(int socket, unsigned char *address, int *length)
 {
   int result;
 

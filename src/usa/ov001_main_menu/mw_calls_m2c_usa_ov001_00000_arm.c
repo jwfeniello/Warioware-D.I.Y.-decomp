@@ -6,7 +6,7 @@
 #define FreeMainMenuResources target_021df56c
 #define ReturnToPreviousScene target_020022b0
 #define WriteSaveAndWait target_0202c25c
-#define TerminateAndHalt target_0209bbe4
+#define PM_ForceToPowerOff target_0209bbe4
 #define gSaveManager target_021a2d24
 /* NAMES END */
 #include "wwdiy/main_menu.h"
@@ -14,7 +14,7 @@
 
  ReturnToPreviousScene();
  WriteSaveAndWait();
- TerminateAndHalt();
+ PM_ForceToPowerOff();
  FreeMainMenuResources();
 extern SaveManager gSaveManager;
 
@@ -32,7 +32,7 @@ void CallFreeMainMenuResources(void) {
 /* Turns the system off (MAIN_MENU_CALLBACK_POWER_OFF, after the player was
  * told to set the system date and time). */
 void PowerOffForDateChange(void) {
-    TerminateAndHalt();
+    PM_ForceToPowerOff();
 }
 
 /* Writes the save (MAIN_MENU_CALLBACK_SAVE, when the player confirms the

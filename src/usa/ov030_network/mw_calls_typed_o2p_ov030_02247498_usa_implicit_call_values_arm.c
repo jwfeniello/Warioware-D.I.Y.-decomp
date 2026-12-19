@@ -1,21 +1,16 @@
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_FreeSSL ov030_02247498_usa_implicit_call_values
+#define gNhttpFree target_02255858
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-
-extern u8 target_02255858[];
-
-void ov030_02247498_usa_implicit_call_values(undefined *arg0)
-
+void NHTTPi_FreeSSL(HttpSsl *ssl)
 {
-  if (arg0 == (undefined *)0x0) {
-    return;
-  }
-  if (*(int *)(arg0 + 0x800) != 0) {
-    (*(*(s32 (**)())target_02255858))(*(int *)(arg0 + 0x800));
-  }
-  (*(*(s32 (**)())target_02255858))(arg0);
-  return;
+    if (ssl == 0) {
+        return;
+    }
+    if (ssl->host != 0) {
+        gNhttpFree(ssl->host);
+    }
+    gNhttpFree(ssl);
 }

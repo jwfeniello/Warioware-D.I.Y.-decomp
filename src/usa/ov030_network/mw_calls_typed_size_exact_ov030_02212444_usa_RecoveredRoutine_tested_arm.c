@@ -1,38 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RecoveredRoutine_02212444 ov030_02212444_usa_RecoveredRoutine
-#define Strlen_020ab40c target_020ab40c
+#define DWC_Http_GetBase64DecodedResult ov030_02212444_usa_RecoveredRoutine
+#define strlen target_020ab40c
 #define DecodeBase64 target_022141e4
 #define DWC_Http_GetResult target_022123ec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef signed char s8;
+#include "wwdiy/dwc_core.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-
-extern s32 Strlen_020ab40c();
+extern s32 strlen();
 extern s32 DecodeBase64();
-extern s8 * DWC_Http_GetResult();
+extern char *DWC_Http_GetResult();
 
-int RecoveredRoutine_02212444(undefined *arg0,uint arg1,int arg2,int arg3)
-
+/* Decodes a Base64 field of the answer into out, with a 0 behind it if it
+ * fits. Returns its length, 0 if it is missing, -1 if it is too long. */
+int DWC_Http_GetBase64DecodedResult(HttpWork *http,const char *name,char *out,int outSize)
 {
-  undefined *arg0_00;
-  int arg1_00;
-  uint uVar1;
-  
-  arg0_00 = DWC_Http_GetResult(arg0,(undefined *)arg1);
-  if (arg0_00 == (undefined *)0x0) {
+  char *text;
+  int textLength;
+  unsigned int length;
+
+  text = DWC_Http_GetResult(http,name);
+  if (text == 0) {
     return 0;
   }
-  arg1_00 = Strlen_020ab40c(arg0_00);
-  uVar1 = DecodeBase64((int)arg0_00,arg1_00,arg2,arg3);
-  if (uVar1 == 0xffffffff || uVar1 >= (uint)arg3) {
-    return uVar1;
+  textLength = strlen(text);
+  length = DecodeBase64(text,textLength,out,outSize);
+  if (length == 0xffffffff || length >= (unsigned int)outSize) {
+    return length;
   }
-  *(undefined1 *)(arg2 + uVar1) = 0;
-  return uVar1;
+  out[length] = 0;
+  return length;
 }

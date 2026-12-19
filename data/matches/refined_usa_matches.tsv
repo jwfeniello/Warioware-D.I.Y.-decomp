@@ -10,11 +10,11 @@ usa	main	func_02020800	0x2020800	arm	116	main_02020800_usa_refined
 usa	main	func_02023de0	0x2023de0	arm	400	main_02023de0_usa_refined
 usa	main	func_0202cce8	0x202cce8	arm	316	main_0202cce8_usa_refined
 usa	main	func_0202d95c	0x202d95c	arm	120	main_0202d95c_usa_refined
-usa	main	func_02053e38	0x2053e38	arm	116	main_02053e38_usa_refined
+usa	main	gsUdpSocketError	0x2053e38	arm	116	main_02053e38_usa_refined
 usa	main	ghiPostCleanupState	0x205ada4	arm	120	main_0205ada4_usa_refined
 usa	main	gpiSendFromBuffer	0x2060f68	arm	236	main_02060f68_usa_refined
-usa	main	func_0206fe04	0x206fe04	arm	168	main_0206fe04_usa_refined
-usa	main	func_0207b2a8	0x207b2a8	arm	80	main_0207b2a8_usa_refined
+usa	main	StartReport	0x206fe04	arm	168	main_0206fe04_usa_refined
+usa	main	CPS_CalmDown	0x207b2a8	arm	80	main_0207b2a8_usa_refined
 usa	ov004	func_ov004_021e7ca8	0x21e7ca8	arm	236	ov004_021e7ca8_usa_refined
 usa	ov005	func_ov005_021f8c80	0x21f8c80	arm	172	ov005_021f8c80_usa_refined
 usa	ov012	func_ov012_021e3f2c	0x21e3f2c	arm	344	ov012_021e3f2c_usa_refined
@@ -26,4 +26,4 @@ usa	ov024	func_ov024_021ef77c	0x21ef77c	arm	108	ov024_021ef77c_usa_refined
 usa	ov030	DWC_Http_Add_HeaderItem	0x2211ae8	arm	220	ov030_02211ae8_usa_refined
 usa	ov030	APC_GetAPList	0x2225970	thumb	66	ov030_02225970_usa_refined
 usa	ov030	UtilAcWcm_GetApList	0x2226020	thumb	66	ov030_02226020_usa_refined
-usa	ov030	func_ov030_02245c0c	0x2245c0c	arm	160	ov030_02245c0c_usa_refined
+usa	ov030	NHTTPi_checkTagPost	0x2245c0c	arm	160	ov030_02245c0c_usa_refined

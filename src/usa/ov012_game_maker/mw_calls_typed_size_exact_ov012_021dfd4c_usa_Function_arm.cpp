@@ -4,7 +4,7 @@
 #define gSaveManagerHigh target_021cad24
 #define gWorkCreation target_021b5d24
 #define StartMakerObjectImport target_021e4774
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define gNoCallback target_020bfc00
 #define IsCreationHeaderValid target_0202da58
 #define AskImportMakerBackground target_021e5844
@@ -42,7 +42,7 @@ int IsCreationHeaderValid(void *);
 void SetUpMicrogameMaker(void *);
 void AskImportMakerBackground(void *);
 void StartMakerObjectImport(void *);
-void MemCopyAsm(void *, void *, int);
+void MI_CpuCopy8(void *, void *, int);
 void DrawSongOverviewNotes(void *);
 void UpdateSongOverviewMarks(void *);
 void DrawCreationModeBackgrounds(void *);
@@ -117,7 +117,7 @@ extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
           gMakerImporting[0] = 0;
           gMakerObject = gMakerArtItem - 1;
           SetUpMicrogameMaker(scene);
-          MemCopyAsm(ResumeMicrogameMaker_bss_021b1685, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
+          MI_CpuCopy8(ResumeMicrogameMaker_bss_021b1685, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
         } else {
           u8 **cb = &GAME;
           *cb = gWorkCreation;
@@ -125,7 +125,7 @@ extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
           gMakerImporting[0] = 0;
           gMakerObject = gMakerArtItem - 1;
           SetUpMicrogameMaker(scene);
-          MemCopyAsm(ResumeMicrogameMaker_bss_021a5e2b + target_021a2c9c * MUSIC_PATTERN_SIZE, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
+          MI_CpuCopy8(ResumeMicrogameMaker_bss_021a5e2b + target_021a2c9c * MUSIC_PATTERN_SIZE, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
         }
         DrawSongOverviewNotes(scene);
         UpdateSongOverviewMarks(scene);

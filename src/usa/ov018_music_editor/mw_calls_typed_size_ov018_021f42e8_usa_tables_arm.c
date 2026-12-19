@@ -4,7 +4,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define _s32_div_f target_020b3f68
@@ -21,7 +21,7 @@ typedef signed char s8;
 void SetSpriteAnimationIndex(u8 *, s32);
 void SetControlVisibility(MusicWidget *, s32);
 void NNS_SndPlayerSetVolume(MusicSound *, s32);
-void SndPlayerSetTrackPan(MusicSound *, s32, s32);
+void NNS_SndPlayerSetTrackPan(MusicSound *, s32, s32);
 void NNS_SndPlayerSetTempoRatio(MusicSound *, u16);
 void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, s32, s32, s32, s32, s32);
 extern u8 target_0219f010[];
@@ -51,7 +51,7 @@ void PlayArrangementDrumPreview(ArrangementScene *scene, s32 pattern, s32 player
                                       ((u8)p->drum_kit * MUSIC_DRUM_IDS) + drum);
         NNS_SndPlayerSetVolume(&scene->trackSounds[MUSIC_RHYTHM_TRACK],
                                target_021fef80[(u8)p->volume[MUSIC_RHYTHM_TRACK]]);
-        SndPlayerSetTrackPan(&scene->trackSounds[MUSIC_RHYTHM_TRACK], 0xFFFF,
+        NNS_SndPlayerSetTrackPan(&scene->trackSounds[MUSIC_RHYTHM_TRACK], 0xFFFF,
                              target_021fef78[(u8)p->pan[MUSIC_RHYTHM_TRACK]]);
         tempo = GetShownSongTempo(scene);
         if (tempo == -1U) {

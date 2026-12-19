@@ -9,7 +9,7 @@
 #define ConstructImageBuffer target_01ff81c4
 #define InitCanvasSurface target_01ff82f0
 #define DestructImageBuffer target_01ff81fc
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define DrawRemappedSpriteText_data_020b7f0c target_020b7f0c
 /* NAMES END */
 #include "generated/text_direction.h"
@@ -24,7 +24,7 @@ void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, 
 
 extern "C" void CountUtf8Characters(const char *), ConstructImageBuffer(CanvasSurface *),
     InitCanvasSurface(CanvasSurface *, int, int), DestructImageBuffer(CanvasSurface *),
-    MemCopy32(const u8 *, u8 *, int);
+    MIi_CpuCopyFast(const u8 *, u8 *, int);
 /* A colour index map applied to every pixel when `remap` is set. */
 extern "C" u8 DrawRemappedSpriteText_data_020b7f0c[];
 
@@ -65,6 +65,6 @@ extern "C" void DrawRemappedSpriteText(
     for (int i = 0; i < SPRITE_TEXT_BYTES; i++, p++)
       *p = DrawRemappedSpriteText_data_020b7f0c[*p];
   }
-  MemCopy32(image.pixels, out, SPRITE_TEXT_BYTES);
+  MIi_CpuCopyFast(image.pixels, out, SPRITE_TEXT_BYTES);
   DestructImageBuffer(&image);
 }

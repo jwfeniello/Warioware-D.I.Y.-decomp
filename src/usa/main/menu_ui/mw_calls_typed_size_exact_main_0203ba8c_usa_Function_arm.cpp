@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressKeyboardBackspace main_0203ba8c_usa_Function
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define PressKeyboardBackspace_data_020c1bf0 target_020c1bf0
@@ -21,12 +21,12 @@ typedef void (Receiver::*Callback)(void *);
 
 extern "C" {
 /* RTTI of CSprite (020c0544) and of the control class the handlers get
- * (020c0588), for DynamicCast. */
+ * (020c0588), for __dynamic_cast. */
 extern u8 gTypeInfoCDisplayObject[];
 extern u8 gTypeInfoCSprite[];
 extern const char PressKeyboardBackspace_data_020c1bf0[];   /* " ", the string the cell is drawn from */
 extern u8 gFont[];
-u8 *DynamicCast(void *, void *, void *, int);
+u8 *__dynamic_cast(void *, void *, void *, int);
 void SetSpriteAnimationIndex(void *, int);
 void PlaySoundEffect(void *, int);
 int IsBlankChar(void *, void *);
@@ -50,7 +50,7 @@ static inline bool IsFilled(Keyboard *keyboard, u8 *cell) {
  * draws it blank, calls onChange and updates OK. */
 extern "C" void PressKeyboardBackspace(Keyboard *keyboard, u8 *source) {
     if (source)
-        source = DynamicCast(source, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+        source = __dynamic_cast(source, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     SetSpriteAnimationIndex(((MenuSprite *)source)->image, KEYBOARD_ANIM_BACKSPACE + 1);
     PlaySoundEffect(keyboard->sound, KEYBOARD_SOUND_BACKSPACE);
     if (keyboard->cursorIndex == 0 && keyboard->text[keyboard->cursorIndex][0] == 0)

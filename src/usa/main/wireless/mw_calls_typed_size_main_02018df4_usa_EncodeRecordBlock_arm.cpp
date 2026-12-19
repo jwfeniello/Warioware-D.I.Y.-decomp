@@ -5,7 +5,7 @@
 #define GetRecordSendOffset target_02018dc0
 #define AppendRecordBytes target_0201c350
 #define SetMpHandleProgress target_02018b30
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ U GetMpHandlePacketNumber(MpSysSendHandle *);
 U GetRecordSendOffset(MpSysSendHandle *, U packet);
 /* appends `size` bytes from `field` to `out` at `pos`; returns the new pos */
 U AppendRecordBytes(MpSRMgr *manager, u8 *out, U pos, const void *field, U size);
-void SetMpHandleProgress(MpSysSendHandle *, U progress), MemCopyAsm(const void *source, void *destination, U size);
+void SetMpHandleProgress(MpSysSendHandle *, U progress), MI_CpuCopy8(const void *source, void *destination, U size);
 }
 /* std::min and std::max, as references like the matched code has them. */
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }
@@ -101,7 +101,7 @@ extern "C" int BuildRecordPacket(MpSysSendHandle *sender, MpPacket *packet,
     packet->header |= sequence & 255;
     /* read back through a volatile: a plain read compiles differently */
     U copySize = *(volatile U *)&len;
-    MemCopyAsm(encoded + GetRecordSendOffset(sender, GetMpHandlePacketNumber(sender)), packet->payload,
+    MI_CpuCopy8(encoded + GetRecordSendOffset(sender, GetMpHandlePacketNumber(sender)), packet->payload,
                copySize);
     if (base->packetIndex >= base->windowSize)
       MpAssertFailed(982);

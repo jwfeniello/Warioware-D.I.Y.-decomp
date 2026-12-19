@@ -4,7 +4,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define MoveMotionIntoPosition target_0200ee98
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
@@ -12,7 +12,7 @@ extern "C" {
 void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 void MoveMotionIntoPosition(FactorySprite *), StartMotionDelay(SceneList *, unsigned short),
     PlaySoundEffect(void *sound, int);
-u8 *GetArrayElement16(u8 *, unsigned short);
+u8 *NNS_G2dGetAnimSequenceByIdx(u8 *, unsigned short);
 }
 
 /* NitroSystem animation data (NNSG2dAnimSequence, NNSG2dAnimFrameData):
@@ -43,7 +43,7 @@ extern "C" void CheckEraseTimingHit(FactoryScene *scene) {
   if (result == FACTORY_ERASE_HIT) {
     const FactoryLayout *layout = scene->eraseSprites[2].layout;
     if (layout) {
-      u8 *anim = GetArrayElement16((u8 *)scene->sprites.animations,
+      u8 *anim = NNS_G2dGetAnimSequenceByIdx((u8 *)scene->sprites.animations,
                                  layout->animations[result]);
       int frames = 0;
       unsigned i;

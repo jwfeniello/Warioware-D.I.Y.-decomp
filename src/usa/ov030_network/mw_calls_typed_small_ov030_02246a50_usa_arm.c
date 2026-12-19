@@ -1,341 +1,349 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTP_DestroyRequest ov030_02246a50_usa_call
+#define NHTTPi_CpsAuthCallback ov030_02246fe4_usa_call
+#define NHTTPi_SetSSLseed ov030_02246ff0_usa_call
+#define NHTTPi_SocWaitClose ov030_022470a0_usa_call
+#define NHTTPi_SocRecv ov030_02247158_usa_call
+#define NHTTPi_SocSend ov030_022471a4_usa_call
+#define DWCi_NdSetAttr ov030_02248e94_usa_call
+#define nd_decodeChar ov030_02248f4c_usa_body
+#define DWCi_Ndi_getDecodeLenBASE64 ov030_02248fa4_usa
+#define nd_freeHttp ov030_02249968_usa_call
+#define DWCi_Ndi_initLockGlobal ov030_0224a5b0_usa_call
+#define DWCi_Ndi_freeLockGlobal ov030_0224a5c8_usa_call
+#define DWCi_Ndi_initHttpCallback ov030_0224a5f4_usa_call
+#define DWCi_Ndi_freeHttpCallback ov030_0224a61c_usa_call
+#define DWC_GdbProcess ov030_0224a9f4_usa_call
+#define DWCi_GdbShutdownGsCore ov030_0224b220_usa_call
+#define DWCi_GdbStartupResultToError ov030_0224b778_usa_body
+#define DWCi_GdbStartRequestResultToError ov030_0224b7d8_usa_body
+#define DWCi_GdbGetStartRequestErrorCode ov030_0224b8b4_usa_call
+#define DWCi_GdbFileResultToAsyncResult ov030_0224bab4_usa_body
+#define DWCi_GdbGetRequestResultErrorCode ov030_0224bb38_usa_call
+#define nd_setAttr target_02248dc4
 #define gsCoreThink target_02051894
-#define SetDownloadAttribute target_02248dc4
-#define gsCoreIsShutdown target_020519b0
+#define gNhttpSslSeed target_0225622c
 #define SOC_Close target_0207a810
-#define ClearQuad_02093bcc target_02093bcc
-#define gsCoreShutdown target_0205193c
+#define SOC_Recv target_0207a6a8
+#define SOC_Send target_0207a75c
+#define DWCi_Ndi_freeAttr target_02248d80
+#define DWCi_Ndi_unlockGlobal target_0224a5e0
+#define OS_InitMutex target_02093bcc
+#define DWC_ProcessGHTTP target_022227b4
+#define gsCoreIsShutdown target_020519b0
+#define gNhttpFree target_02255858
+#define NHTTPi_destroyRequestObject target_02246acc
+#define OS_GetLowEntropyData target_02094df0
 #define CPS_SslAddRandomSeed target_02081fa8
 #define OS_Sleep target_020936b0
-#define OS_GetLowEntropyData target_02094df0
+#define DWCi_Ndi_lockGlobal target_0224a5cc
+#define DWCi_Ndi_unprepareHttpCallback target_0224a668
+#define gNdFree target_022566b4
+#define gNdMutex target_02256898
+#define gNdHttpMutex target_02256880
+#define gNdHttpBusy target_0225687c
+#define gsCoreShutdown target_0205193c
+#define sakeStartup target_020764d8
+#define DWCi_SetError target_02215b6c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/dwc_move.h"
 
-extern int gsCoreThink();
-extern int gsCoreShutdown();
-extern int gsCoreIsShutdown();
-extern int target_0207a6a8();
-extern int target_0207a75c();
-extern int SOC_Close();
-extern int CPS_SslAddRandomSeed();
-extern int OS_Sleep();
-extern int ClearQuad_02093bcc();
-extern int OS_GetLowEntropyData();
-extern int target_022227b4();
-extern int target_02246a50();
-extern int target_02246acc();
-extern int target_02248d80();
-extern int SetDownloadAttribute();
-extern int target_0224a5cc();
-extern int target_0224a5e0();
-extern int target_0224a668();
+/* The retail copies of functions of this file: calls have to name them by address. */
+#define NHTTP_DestroyRequest_ target_02246a50
+int NHTTP_DestroyRequest_(HttpRequest *request);
 
-int  ov030_02246a50_usa_call(int a1)
+/* Frees a request that was not sent, and its response. */
+int NHTTP_DestroyRequest(HttpRequest *request)
 {
-  ((void ( *)(u32))*(u32 *)0x2255858u)(*(u32 *)(a1 + 48));
-  return target_02246acc(a1);
+    gNhttpFree(request->response);
+    return NHTTPi_destroyRequestObject(request);
 }
 
-unsigned int  ov030_02246fe4_usa_call(unsigned int result)
+/* Accepts certificates with the error 0x8000 (probably: out of date; the DS's
+ * clock may be wrong). */
+u32 NHTTPi_CpsAuthCallback(u32 result)
 {
-  if ( (result & 0x8000) != 0 )
-    result &= ~0x8000u;
-  return result;
+    if ((result & 0x8000) != 0)
+        result &= ~0x8000;
+    return result;
 }
 
-int ov030_02246ff0_usa_call()
+void NHTTPi_SetSSLseed(void)
 {
-  OS_GetLowEntropyData(0x225622cu);
-  return CPS_SslAddRandomSeed(0x225622cu, 32);
+    OS_GetLowEntropyData(gNhttpSslSeed);
+    CPS_SslAddRandomSeed(gNhttpSslSeed, 32);
 }
 
-int  ov030_022470a0_usa_call(int a1, int a2)
+/* Closes a socket and waits until it is really closed. */
+int NHTTPi_SocWaitClose(HttpRequest *request, int socket)
 {
-  int result;
+    int result;
 
-  for ( result = SOC_Close(a2); result == -26; result = SOC_Close(a2) )
-    OS_Sleep(500);
-  return result;
+    for (result = SOC_Close(socket); result == SOCKET_IN_PROGRESS; result = SOC_Close(socket))
+        OS_Sleep(500);
+    return result;
 }
 
-int  ov030_02247158_usa_call(int a1, int a2, int a3, int a4, int a5)
-{
-  int result;
+extern int SOC_Recv(int socket, void *dest, int size, int flags);       /* receives */
+extern int SOC_Send(int socket, const void *data, int size, int flags); /* sends */
 
-  result = target_0207a6a8(a2, a3, a4, a5);
-  if ( result < 0 )
-  {
-    if ( *(u32 *)(a1 + 4) != 0 )
-    {
-      return 0xfffffc16u;
-    }
-    else if ( result == -56 )
-    {
-      return 0;
-    }
-    else
-    {
-      return -1001;
-    }
-  }
-  return result;
+/* What a failed socket call means: canceled, the end of the connection (0) or
+ * an error. */
+#define SOCKET_RESULT(request, result)                 \
+    if (result < 0) {                                  \
+        if (request->canceled != 0) {                  \
+            return NHTTP_SOCKET_CANCELED;              \
+        } else if (result == SOCKET_NOT_CONNECTED) {   \
+            return 0;                                  \
+        } else {                                       \
+            return NHTTP_SOCKET_ERROR;                 \
+        }                                              \
+    }                                                  \
+    return result
+
+int NHTTPi_SocRecv(HttpRequest *request, int socket, void *dest, int size, int flags)
+{
+    int result;
+
+    result = SOC_Recv(socket, dest, size, flags);
+    SOCKET_RESULT(request, result);
 }
 
-int  ov030_022471a4_usa_call(int a1, int a2, int a3, int a4, int a5)
+int NHTTPi_SocSend(HttpRequest *request, int socket, const void *data, int size, int flags)
 {
-  int result;
+    int result;
 
-  result = target_0207a75c(a2, a3, a4, a5);
-  if ( result < 0 )
-  {
-    if ( *(u32 *)(a1 + 4) != 0 )
-    {
-      return 0xfffffc16u;
-    }
-    else if ( result == -56 )
-    {
-      return 0;
-    }
-    else
-    {
-      return -1001;
-    }
-  }
-  return result;
+    result = SOC_Send(socket, data, size, flags);
+    SOCKET_RESULT(request, result);
 }
 
-int  ov030_02248e94_usa_call(u8 *a1, u8 *a2, u8 *a3)
+/* Sets the three attributes by which the server's files are chosen. */
+int DWCi_NdSetAttr(const char *attr1, const char *attr2, const char *attr3)
 {
-  int v6;
-  int v8;
+    DWCi_Ndi_lockGlobal();
+    DWCi_Ndi_freeAttr();
+    if (nd_setAttr(0, attr1) != 0 && nd_setAttr(1, attr2) != 0 && nd_setAttr(2, attr3) != 0) {
+        DWCi_Ndi_unlockGlobal();
+        return 1;
+    } else {
+        DWCi_Ndi_freeAttr();
+        DWCi_Ndi_unlockGlobal();
+        return 0;
+    }
+}
 
-  target_0224a5cc();
-  target_02248d80();
-  if ( SetDownloadAttribute(0, a1) != 0
-    && SetDownloadAttribute(1, a2) != 0
-    && (v6 = SetDownloadAttribute(2, a3)) != 0 )
-  {
-    target_0224a5e0(v6);
+/* The value of a base64 character, -1 for any other. The server's base64 has
+ * "." and "-" in place of "+" and "/". */
+int nd_decodeChar(int text)
+{
+    u32 character = text;
+
+    if (character >= 'A' && character <= 'Z')
+        return character - 'A';
+    if (character >= 'a' && character <= 'z')
+        return character - ('a' - 26);
+    if (character >= '0' && character <= '9')
+        return character + (52 - '0');
+    if (character == '.')
+        return 62;
+    if (character == '-')
+        return 63;
+    return -1;
+}
+
+/* How many bytes `length` characters of base64 hold at most. */
+int DWCi_Ndi_getDecodeLenBASE64(int length)
+{
+    return (length >> 2) + ((length >> 2) << 1);
+}
+
+/* Gives a request up that was not sent. */
+void nd_freeHttp(NdRequest *request, HttpRequest *http)
+{
+    NHTTP_DestroyRequest_(http);
+    DWCi_Ndi_unprepareHttpCallback();
+    gNdFree(request);
+}
+
+int DWCi_Ndi_initLockGlobal(void)
+{
+    OS_InitMutex(gNdMutex);
     return 1;
-  }
-  else
-  {
-    v8 = target_02248d80();
-    target_0224a5e0(v8);
-    return 0;
-  }
 }
 
-int  ov030_02248f4c_usa_body(unsigned int a1)
-{
-  if ( a1 >= 0x41 && a1 <= 0x5A )
-    return a1 - 65;
-  if ( a1 >= 0x61 && a1 <= 0x7A )
-    return a1 - 71;
-  if ( a1 >= 0x30 && a1 <= 0x39 )
-    return a1 + 4;
-  if ( a1 == 46 )
-    return 62;
-  if ( a1 == 45 )
-    return 63;
-  return -1;
-}
-
-u32 ov030_02248fa4_usa(u32 arg0)
-{
-    return (((s32)arg0 >> 2) + (((s32)arg0 >> 2) << 1));
-}
-
-int  ov030_02249968_usa_call(int a1, int a2)
-{
-  int v3;
-
-  v3 = target_02246a50(a2);
-  target_0224a668(v3);
-  return ((int ( *)(int))*(u32 *)0x22566b4u)(a1);
-}
-
-int ov030_0224a5b0_usa_call()
-{
-  ClearQuad_02093bcc(0x2256898u);
-  return 1;
-}
-
-void ov030_0224a5c8_usa_call(void)
+void DWCi_Ndi_freeLockGlobal(void)
 {
 }
 
-int ov030_0224a5f4_usa_call()
+int DWCi_Ndi_initHttpCallback(void)
 {
-  ClearQuad_02093bcc(0x2256880u);
-  *(u32 *)0x225687cu = 0;
-  return 1;
+    OS_InitMutex(gNdHttpMutex);
+    gNdHttpBusy = 0;
+    return 1;
 }
 
-void ov030_0224a61c_usa_call(void)
+void DWCi_Ndi_freeHttpCallback(void)
 {
 }
 
-int ov030_0224a9f4_usa_call()
+extern void DWC_ProcessGHTTP(void); /* runs the GameSpy HTTP requests */
+
+/* Runs the game database client, once per frame. */
+void DWC_GdbProcess(void)
 {
-  if ( gsCoreIsShutdown() != 2 )
+    if (gsCoreIsShutdown() != 2)
+        gsCoreThink(0);
+    DWC_ProcessGHTTP();
+}
+
+/* Ends GameSpy's core. */
+void DWCi_GdbShutdownGsCore(void)
+{
+    gsCoreShutdown();
     gsCoreThink(0);
-  return target_022227b4();
+    if (gsCoreIsShutdown() != 2)
+        gsCoreThink(0);
 }
 
-int ov030_0224b220_usa_call()
+/* GameSpy Sake's results of sakeStartup as GDB_ERROR_*, and the DWC error
+ * they are reported as. */
+int DWCi_GdbStartupResultToError(int sakeResult, int *dwcError)
 {
-  int v0;
-  int result;
+    int error;
 
-  gsCoreShutdown();
-  v0 = gsCoreThink(0);
-  result = gsCoreIsShutdown(v0);
-  if ( result != 2 )
-    return gsCoreThink(0);
-  return result;
-}
-
-int  ov030_0224b778_usa_body(int a1, u32 *a2)
-{
-  int result;
-
-  switch ( a1 )
-  {
+    switch (sakeResult) {
     case 0:
-      *a2 = 0;
-      result = 0;
-      break;
+        *dwcError = GDB_DWC_NONE;
+        error = GDB_ERROR_NONE;
+        break;
     case 1:
-      *a2 = 8;
-      result = 2;
-      break;
+        *dwcError = GDB_DWC_NETWORK;
+        error = 2;
+        break;
     case 2:
-      *a2 = 8;
-      result = 3;
-      break;
+        *dwcError = GDB_DWC_NETWORK;
+        error = 3;
+        break;
     case 3:
-      *a2 = 9;
-      result = 1;
-      break;
+        *dwcError = GDB_DWC_MEMORY;
+        error = GDB_ERROR_MEMORY;
+        break;
     default:
-      result = 17;
-      break;
-  }
-  return result;
+        error = GDB_ERROR_UNKNOWN;
+        break;
+    }
+    return error;
 }
 
-int  ov030_0224b7d8_usa_body(int a1, u32 *a2)
+/* The same for the start of a request. */
+int DWCi_GdbStartRequestResultToError(int sakeResult, int *dwcError)
 {
-  int result;
+    int error;
 
-  *a2 = 20;
-  switch ( a1 )
-  {
+    *dwcError = GDB_DWC_GDB;
+    switch (sakeResult) {
     case 0:
-      *a2 = 0;
-      result = 0;
-      break;
+        *dwcError = GDB_DWC_NONE;
+        error = GDB_ERROR_NONE;
+        break;
     case 1:
-      result = 5;
-      break;
+        error = 5;
+        break;
     case 2:
-      *a2 = 9;
-      result = 1;
-      break;
+        *dwcError = GDB_DWC_MEMORY;
+        error = GDB_ERROR_MEMORY;
+        break;
     case 3:
-      result = 6;
-      break;
+        error = 6;
+        break;
     case 4:
-      result = 7;
-      break;
+        error = 7;
+        break;
     case 5:
-      result = 8;
-      break;
+        error = 8;
+        break;
     case 6:
-      result = 9;
-      break;
+        error = 9;
+        break;
     case 7:
-      result = 10;
-      break;
+        error = 10;
+        break;
     case 8:
-      result = 11;
-      break;
+        error = 11;
+        break;
     case 9:
-      result = 12;
-      break;
+        error = 12;
+        break;
     case 10:
-      result = 13;
-      break;
+        error = 13;
+        break;
     case 11:
-      result = 14;
-      break;
+        error = 14;
+        break;
     case 12:
-      result = 15;
-      break;
+        error = 15;
+        break;
     case 13:
-      result = 16;
-      break;
+        error = 16;
+        break;
     case 14:
-      result = 17;
-      break;
+        error = GDB_ERROR_UNKNOWN;
+        break;
     default:
-      result = 17;
-      break;
-  }
-  return result;
+        error = GDB_ERROR_UNKNOWN;
+        break;
+    }
+    return error;
 }
 
-int  ov030_0224b8b4_usa_call(int a1, int a2)
+/* The code DWCi_SetError gets: -40000, less 100 for each operation and 1 for
+ * each error. */
+int DWCi_GdbGetStartRequestErrorCode(int operation, int error)
 {
-  return 0xffff63c0u - (a2 + 100 * a1);
+    return -40000 - (error + 100 * operation);
 }
 
-int  ov030_0224bab4_usa_body(int a1, u32 *a2)
+/* The answer to an uploaded file as GDB_RESULT_*. */
+int DWCi_GdbFileResultToAsyncResult(int fileResult, int *dwcError)
 {
-  int result;
+    int result;
 
-  *a2 = 20;
-  switch ( a1 )
-  {
+    *dwcError = GDB_DWC_GDB;
+    switch (fileResult) {
     case 0:
-      *a2 = 0;
-      result = 1;
-      break;
+        *dwcError = GDB_DWC_NONE;
+        result = GDB_RESULT_SUCCESS;
+        break;
     case 1:
-      result = 23;
-      break;
+        result = 23;
+        break;
     case 2:
-      result = 24;
-      break;
+        result = 24;
+        break;
     case 3:
-      result = 25;
-      break;
+        result = 25;
+        break;
     case 4:
-      result = 26;
-      break;
+        result = 26;
+        break;
     case 5:
-      result = 27;
-      break;
+        result = 27;
+        break;
     case 6:
-      result = 31;
-      break;
+        result = 31;
+        break;
     case 7:
-      result = 28;
-      break;
+        result = GDB_RESULT_FILE_UNKNOWN;
+        break;
     default:
-      result = 28;
-      break;
-  }
-  return result;
+        result = GDB_RESULT_FILE_UNKNOWN;
+        break;
+    }
+    return result;
 }
 
-int  ov030_0224bb38_usa_call(int a1, int a2)
+/* As DWCi_GdbGetStartRequestErrorCode, 50 further, for an answer. */
+int DWCi_GdbGetRequestResultErrorCode(int operation, int result)
 {
-  return 0xffff63c0u - (a2 + 100 * a1 + 50);
+    return -40000 - (result + 100 * operation + 50);
 }

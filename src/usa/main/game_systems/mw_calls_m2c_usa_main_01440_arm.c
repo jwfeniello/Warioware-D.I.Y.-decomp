@@ -11,7 +11,7 @@
 #define IsObjectSlotUsed main_02030964_usa_m2c
 #define CopyGameSong main_0202fe9c_usa_m2c
 #define CopyGameWinConditions main_0202fee4_usa_m2c
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define IsMicrogameObjectReferenced target_0202df5c
 #define RemoveRuleAction target_0202dd00
 #define ShiftOutWinCondition target_0202dee0
@@ -26,7 +26,7 @@ void RemoveRuleAction();
 void ShiftOutWinCondition();
 int IsMicrogameObjectReferenced();
 void ClearObjectRule();
-void MemCopy32();
+void MIi_CpuCopyFast();
 int ReadRuleBits();
 int target_02030964();                     /* IsObjectSlotUsed, below */
 int IsObjectInWinConditions();
@@ -74,9 +74,9 @@ int HasObjectAnimationFrames(u8 *game, int object, int art) {
 }
 
 /* Copies the rules, and all that follows them up to the editing statistics,
- * from `source` to `dest`. MemCopy32 takes the source first. */
+ * from `source` to `dest`. MIi_CpuCopyFast takes the source first. */
 void CopyGameRules(u8 *dest, u8 *source) {
-    MemCopy32(source + GAME_RULES, dest + GAME_RULES, GAME_RULES_BLOCK_SIZE);
+    MIi_CpuCopyFast(source + GAME_RULES, dest + GAME_RULES, GAME_RULES_BLOCK_SIZE);
 }
 
 /* Whether a rule of the game or a win condition refers to the object. */
@@ -176,10 +176,10 @@ int IsObjectSlotUsed(u8 *game, int object) {
 
 /* Copies the song of a game. */
 void CopyGameSong(u8 *dest, u8 *source) {
-    MemCopy32(source + GAME_SONG, dest + GAME_SONG, GAME_SONG_SIZE);
+    MIi_CpuCopyFast(source + GAME_SONG, dest + GAME_SONG, GAME_SONG_SIZE);
 }
 
 /* Copies the win conditions of a game. */
 void CopyGameWinConditions(u8 *dest, u8 *source) {
-    MemCopy32(source + GAME_WIN_CONDITIONS, dest + GAME_WIN_CONDITIONS, GAME_WIN_CONDITIONS_SIZE);
+    MIi_CpuCopyFast(source + GAME_WIN_CONDITIONS, dest + GAME_WIN_CONDITIONS, GAME_WIN_CONDITIONS_SIZE);
 }

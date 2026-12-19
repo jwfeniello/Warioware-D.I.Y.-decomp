@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleEventMessageTag main_0204e9a8_usa_m2c_abi_sweep_sp2p4_byte_s
 #define ChangeEventObject target_0204eee8
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define MoveEventObject target_0204f2e8
 #define ShowEventPicture target_0204f318
 /* NAMES END */
@@ -9,7 +9,7 @@
 
 extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCTutorialBalloon;
-TutorialBalloon *DynamicCast();
+TutorialBalloon *__dynamic_cast();
 void ChangeEventObject();
 void MoveEventObject();
 void ShowEventPicture();
@@ -36,7 +36,7 @@ void HandleEventMessageTag(EventScene *scene, void *control) {
 
     balloon = control;
     if (balloon != 0) {
-        balloon = DynamicCast(balloon, &gTypeInfoCDisplayObject, &gTypeInfoCTutorialBalloon, DYNAMIC_CAST_NO_HINT);
+        balloon = __dynamic_cast(balloon, &gTypeInfoCDisplayObject, &gTypeInfoCTutorialBalloon, DYNAMIC_CAST_NO_HINT);
     }
     if (balloon != 0) {
         kind = balloon->command.kind;

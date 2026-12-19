@@ -3,14 +3,14 @@
 #define ConstructSpriteEx2 main_020119c8_usa_m2c
 #define RestartSpriteImageAnimation main_02011910_usa_m2c
 #define ConstructSprite target_02011718
-#define ResetNodeAndUpdate target_02089b3c
+#define NNS_G2dRestartCellAnimation target_02089b3c
 #define MemClear target_020b68d0
 #define vtable_CSpriteEx2 target_020c076c
 /* NAMES END */
 #include "wwdiy/display.h"
 
 void ConstructSprite();
-void ResetNodeAndUpdate();                 /* starts a NitroSystem animation over */
+void NNS_G2dRestartCellAnimation();                 /* starts a NitroSystem animation over */
 void MemClear();                           /* on a byte of the stack: left by inlined library helpers */
 extern int vtable_CSpriteEx2;                /* CSpriteEx2's vtable */
 
@@ -53,5 +53,5 @@ DisplaySpriteEx2 *ConstructSpriteEx2(DisplaySpriteEx2 *object) {
 
 /* Starts a sprite's animation over. */
 void RestartSpriteImageAnimation(DisplaySpriteControl *sprite) {
-    ResetNodeAndUpdate(sprite->frameTimer);
+    NNS_G2dRestartCellAnimation(sprite->frameTimer);
 }

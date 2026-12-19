@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EraseWidgetVectorItem main_020112ec_usa_EraseWidgetVectorItem
 #define MemClear target_020b68d0
-#define MemMove target_020a8c64
+#define memmove target_020a8c64
 /* NAMES END */
 #include "wwdiy/display.h"
 extern "C" {
 void MemClear(void *, unsigned);
-void *MemMove(void *, const void *, unsigned);
+void *memmove(void *, const void *, unsigned);
 }
 
 /* std::vector<CDisplayObject *>::erase(position): moves the elements after
@@ -20,7 +20,7 @@ extern "C" void EraseWidgetVectorItem(DisplayIterator *next, DisplayChildVector 
   char scratch;
   MemClear(&scratch, 1);
   int after = (int)((char *)(children->data + children->size) - (char *)p) / 4 - 1;
-  MemMove(p, p + 1, after * 4);
+  memmove(p, p + 1, after * 4);
   --children->size;
   next->position = p;
 }

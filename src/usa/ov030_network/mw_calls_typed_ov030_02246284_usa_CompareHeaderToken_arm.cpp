@@ -1,30 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CompareHeaderToken ov030_02246284_usa_CompareHeaderToken
+#define NHTTPi_compareTokenN_HdrRecvBuf ov030_02246284_usa_CompareHeaderToken
+#define getcharFromHdrRecvBuf target_022460c8
+#define setupGetcharFromHdrRecvBuf target_0224606c
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" {
-void target_0224606c(void *, int, int *, int *);
-int target_022460c8(void *, int *, int *);
-extern u8 target_02256294[];
-void target_022472a0(u8 *, u8 *, int);
-int target_022471a4(int *, void *, u8 *, int, int);
-}
-extern "C" int CompareHeaderToken(void *rsp, int pos,
-                                                     int end,
-                                                     signed char *token,
-                                                     int delim) {
-  int page, offset;
-  if (pos < end) {
-    target_0224606c(rsp, pos, &page, &offset);
-    int ch = target_022460c8(rsp, &page, &offset);
-    while ((ch >= 'A' && ch <= 'Z' ? ch + 32 : ch) ==
-           (*token >= 'A' && *token <= 'Z' ? *token + 32 : *token)) {
-      if (!*token || *token == ' ' || *token == delim || pos == end - 1)
-        return 0;
-      ch = target_022460c8(rsp, &page, &offset);
-      ++pos;
-      ++token;
+#include "wwdiy/dwc_move.h"
+
+#define LOWER(c) ((c) >= 'A' && (c) <= 'Z' ? (c) + 32 : (c))
+
+/* Compares a piece of the header with `token`, without regard to case, up to
+ * a space or `delimiter`. Returns 0 when they are the same, else -1. */
+extern "C" int NHTTPi_compareTokenN_HdrRecvBuf(HttpResponse *response, int position, int end,
+                                               const void *text, int delimiter)
+{
+    const s8 *token = (const s8 *)text;
+    HttpHeaderBlock *block;
+    int index;
+    if (position < end) {
+        setupGetcharFromHdrRecvBuf(response, position, &block, &index);
+        int character = getcharFromHdrRecvBuf(response, &block, &index);
+        while (LOWER(character) == LOWER(*token)) {
+            if (!*token || *token == ' ' || *token == delimiter || position == end - 1)
+                return 0;
+            character = getcharFromHdrRecvBuf(response, &block, &index);
+            ++position;
+            ++token;
+        }
     }
-  }
-  return -1;
+    return -1;
 }

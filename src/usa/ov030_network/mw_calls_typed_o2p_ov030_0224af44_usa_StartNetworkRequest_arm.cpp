@@ -1,37 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartDeleteRecord_0224af44 ov030_0224af44_usa_StartNetworkRequest
-#define str_sakeGetSpecificRecords_failed_d target_0225246c
+#define DWC_GdbGetRecordsAsync ov030_0224af44_usa_StartNetworkRequest
+#define gGdb target_022568b0
+#define DWCi_GdbCheckStateForAsyncProcess target_0224b160
+#define gGdbRequest target_022568c0
+#define DWCi_GdbSakeRequestCallback target_0224b248
 #define sakeGetStartRequestResult target_020765b8
-#define Gdb_Printf target_0224b108
+#define DWCi_GdbPrintf target_0224b108
+#define str_sakeGetSpecificRecords_failed_d target_0225246c
+#define DWCi_GdbHandleStartRequestResult target_0224b920
+#define DWCi_GdbSetAsyncStatus target_0224bc04
 /* NAMES END */
-extern "C" {
-extern void *target_022568b0;
-extern int target_022568c0[];
-extern char str_sakeGetSpecificRecords_failed_d[];
-void target_0224b248();
-int target_0224b160(int *), target_020766dc(void *, int *, void (*)(), int),
-    sakeGetStartRequestResult(void *), target_0224b920(int, int);
-void Gdb_Printf(int, char *, int), target_0224bc04(int);
-}
+#include "wwdiy/dwc_move.h"
 
-extern "C" int StartDeleteRecord_0224af44(int x, int y, int z,
-                                                      int w, int u, int v,
-                                                      int option) {
-  int result;
-  if (target_0224b160(&result))
-    return result;
-  int *const args = target_022568c0;
-  args[0] = x;
-  args[1] = y;
-  args[2] = z;
-  args[3] = w;
-  args[4] = u;
-  args[5] = v;
-  if (!target_020766dc(target_022568b0, args, target_0224b248, option)) {
-    int err = sakeGetStartRequestResult(target_022568b0);
-    Gdb_Printf(703, str_sakeGetSpecificRecords_failed_d, err);
-    return target_0224b920(9, err);
-  }
-  target_0224bc04(9);
-  return 0;
+/* Reads records by their numbers; they are handed to `callback`. */
+extern "C" int DWC_GdbGetRecordsAsync(const char *table, void *recordIds, int recordCount, void *fieldNames,
+                                      int fieldCount, GdbRecordsCallback callback, void *param)
+{
+    extern void *target_020766dc(void *sake, GdbRequest *, SakeCallback, void *); /* sakeGetSpecificRecords */
+    int error;
+    if (DWCi_GdbCheckStateForAsyncProcess(&error))
+        return error;
+    GdbRequest *const request = &gGdbRequest;
+    request->getRecords.table = table;
+    request->getRecords.recordIds = recordIds;
+    request->getRecords.recordCount = recordCount;
+    request->getRecords.fieldNames = fieldNames;
+    request->getRecords.fieldCount = fieldCount;
+    request->getRecords.callback = callback;
+    if (!target_020766dc(gGdb.sake, request, DWCi_GdbSakeRequestCallback, param)) {
+        int sakeResult = sakeGetStartRequestResult(gGdb.sake);
+        DWCi_GdbPrintf(703, str_sakeGetSpecificRecords_failed_d, sakeResult);
+        return DWCi_GdbHandleStartRequestResult(GDB_GET_RECORDS, sakeResult);
+    }
+    DWCi_GdbSetAsyncStatus(GDB_GET_RECORDS);
+    return GDB_ERROR_NONE;
 }

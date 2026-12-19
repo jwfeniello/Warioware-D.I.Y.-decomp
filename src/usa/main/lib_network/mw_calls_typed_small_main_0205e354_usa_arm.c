@@ -1,141 +1,154 @@
+/* GameSpy GP: small helpers of the presence client. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gpiResetProfile main_0205e354_usa
+#define gpiAppendStringToBuffer main_02060b9c_usa_call
+#define gpiSendOrBufferChar main_02060ce0_usa_call
 #define gpiSendOrBufferString main_02060de8_usa_call
+#define gpiSendLocalInfo main_02063b68_usa_call
+#define gpiSendUserInfo main_02063ba8_usa_call
+#define gpiStatusInfoKeyFree main_02064c80_usa_call
+#define gpiFreeMessage main_0206656c_usa_call
 #define gpiPeerPingReplyCallback main_02066b60_usa_call
 #define gpiProfilesTableCompare main_02066c54_usa_body
 #define gpiProfileMapCallback main_02067220_usa_call
+#define gpiRemoveBuddyStatus main_020672fc_usa_call
+#define gpiRemoveBuddyStatusInfo main_02067330_usa_call
 #define gsifree target_0205122c
-#define Strlen_020ab40c target_020ab40c
+#define strlen target_020ab40c
 #define ArrayFree target_0204f7b8
 #define gpiAppendStringToBufferLen target_02060af8
 #define gpiSendOrBufferStringLen target_02060ce8
+#define gpiReset target_0205e374
+#define gpiAddLocalInfo target_02063a80
+#define gpiProfileMap target_0206723c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/gamespy.h"
 
-extern int ArrayFree();
-extern int gsifree();
-extern int gpiAppendStringToBufferLen();
-extern int target_02060b9c();
-extern int gpiSendOrBufferStringLen();
-extern int Strlen_020ab40c();
+extern void ArrayFree(GSArray *array);
+extern void gsifree(void *memory);
+extern int gpiAppendStringToBufferLen(GPIConnection **connection, GPIBuffer *buffer,
+                                      const char *text, int length);
+extern int target_02060b9c(GPIConnection **connection, GPIBuffer *buffer,
+                                   const char *text);  /* gpiAppendStringToBuffer */
+extern int gpiSendOrBufferStringLen(GPIConnection **connection, GPIPeer *peer,
+                                    const char *text, int length);
+extern int strlen(const char *text);
 
-u32 main_0205e354_usa(u32 arg0, u32 arg1)
+/* Makes a known profile a stranger again (gpiReset does it for all). */
+int gpiResetProfile(GPIConnection **connection, GPIProfile *profile)
 {
-    *(volatile u32 *)(arg1 + 8u) = 0u;
-    *(volatile u32 *)(arg1 + 0xcu) = 0u;
-    *(volatile u32 *)(arg1 + 0x14u) = 0u;
-    *(volatile u32 *)(arg1 + 0x18u) = 0u;
-    *(volatile u32 *)(arg1 + 0x1cu) = 0u;
-    return 1u;
+    profile->buddyStatus = 0;
+    profile->buddyStatusInfo = 0;
+    profile->authSig = 0;
+    profile->requestCount = 0;
+    profile->peerSig = 0;
+    return 1;
 }
 
-int  main_02060b9c_usa_call(int a1, int *a2, int a3)
+int gpiAppendStringToBuffer(GPIConnection **connection, GPIBuffer *buffer,
+                            const char *text)
 {
-  int v6;
-
-  v6 = Strlen_020ab40c(a3);
-  return gpiAppendStringToBufferLen(a1, a2, a3, v6);
+    return gpiAppendStringToBufferLen(connection, buffer, text, strlen(text));
 }
 
-u32 main_02060ce0_usa_call(void)
+/* Does nothing in this build. */
+int gpiSendOrBufferChar(void)
 {
-    return 0u;
+    return GP_NO_ERROR;
 }
 
-int  gpiSendOrBufferString(int *a1, int a2, int a3)
+int gpiSendOrBufferString(GPIConnection **connection, GPIPeer *peer, const char *text)
 {
-  int v6;
-
-  v6 = Strlen_020ab40c(a3);
-  return gpiSendOrBufferStringLen(a1, a2, a3, v6);
+    return gpiSendOrBufferStringLen(connection, peer, text, strlen(text));
 }
 
-int  main_02063b68_usa_call(int a1, int a2, int a3)
+/* Queues a changed field of the own profile; gpiAddLocalInfo sends it. */
+int gpiSendLocalInfo(GPIConnection **connection, const char *key, const char *value)
 {
-  int v4;
-  int result;
+    GPIConnection *client = *connection;
+    int result;
 
-  v4 = *(u32 *)a1;
-  result = target_02060b9c(a1, (int *)(*(u32 *)a1 + 1504), a2);
-  if ( result == 0 )
-  {
-    result = target_02060b9c(a1, (int *)(v4 + 1504), a3);
-    if ( result == 0 )
-      return 0;
-  }
-  return result;
+    result = target_02060b9c(connection, &client->updateproBuffer, key);
+    if (result == 0) {
+        result = target_02060b9c(connection, &client->updateproBuffer, value);
+        if (result == 0)
+            return GP_NO_ERROR;
+    }
+    return result;
 }
 
-int  main_02063ba8_usa_call(int a1, int a2, int a3)
+/* The same for the fields that belong to the user, not to the profile. */
+int gpiSendUserInfo(GPIConnection **connection, const char *key, const char *value)
 {
-  int v4;
-  int result;
+    GPIConnection *client = *connection;
+    int result;
 
-  v4 = *(u32 *)a1;
-  result = target_02060b9c(a1, (int *)(*(u32 *)a1 + 1520), a2);
-  if ( result == 0 )
-  {
-    result = target_02060b9c(a1, (int *)(v4 + 1520), a3);
-    if ( result == 0 )
-      return 0;
-  }
-  return result;
+    result = target_02060b9c(connection, &client->updateuiBuffer, key);
+    if (result == 0) {
+        result = target_02060b9c(connection, &client->updateuiBuffer, value);
+        if (result == 0)
+            return GP_NO_ERROR;
+    }
+    return result;
 }
 
-int  main_02064c80_usa_call(int *a1)
+void gpiStatusInfoKeyFree(GPIKey *key)
 {
-  gsifree(*a1);
-  *a1 = 0;
-  gsifree(a1[1]);
-  a1[1] = 0;
-  return 0;
+    gsifree(key->name);
+    key->name = 0;
+    gsifree(key->value);
+    key->value = 0;
 }
 
-int  main_0206656c_usa_call(int *a1)
+void gpiFreeMessage(GPIMessage *message)
 {
-  gsifree(*a1);
-  *a1 = 0;
-  return 0;
+    gsifree(message->buffer.buffer);
+    message->buffer.buffer = 0;
 }
 
+/* Pings of the UDP engine are not used by GP. */
 void gpiPeerPingReplyCallback(void)
 {
 }
 
-int  gpiProfilesTableCompare(u32 *a1, u32 *a2)
+int gpiProfilesTableCompare(const GPIProfile *a, const GPIProfile *b)
 {
-  return *a1 - *a2;
+    return a->profileId - b->profileId;
 }
 
-int  gpiProfileMapCallback(int a1, int a2)
+/* What gpiProfileMap hands to the table's loop. */
+typedef struct GPIProfileMapData {
+    GPIConnection **connection;
+    int (*function)(GPIConnection **connection, GPIProfile *profile, void *data);
+    void *data;
+} GPIProfileMapData;
+
+int gpiProfileMapCallback(GPIProfile *profile, GPIProfileMapData *map)
 {
-  return (*(int ( **)(u32, int, u32))(a2 + 4))(*(u32 *)a2, a1, *(u32 *)(a2 + 8));
+    return map->function(map->connection, profile, map->data);
 }
 
-int  main_020672fc_usa_call(int a1)
+/* Frees both kinds of buddy status; the profile is no buddy any more. */
+void gpiRemoveBuddyStatus(GPIBuddyStatus *status)
 {
-  gsifree(*(u32 *)(a1 + 12));
-  *(u32 *)(a1 + 12) = 0;
-  gsifree(*(u32 *)(a1 + 8));
-  *(u32 *)(a1 + 8) = 0;
-  return gsifree(a1);
+    gsifree(status->locationString);
+    status->locationString = 0;
+    gsifree(status->statusString);
+    status->statusString = 0;
+    gsifree(status);
 }
 
-int  main_02067330_usa_call(int a1)
+void gpiRemoveBuddyStatusInfo(GPIBuddyStatusInfo *info)
 {
-  gsifree(*(u32 *)(a1 + 8));
-  *(u32 *)(a1 + 8) = 0;
-  gsifree(*(u32 *)(a1 + 12));
-  *(u32 *)(a1 + 12) = 0;
-  gsifree(*(u32 *)(a1 + 16));
-  *(u32 *)(a1 + 16) = 0;
-  gsifree(*(u32 *)(a1 + 20));
-  *(u32 *)(a1 + 20) = 0;
-  ArrayFree(*(u32 **)(a1 + 56));
-  *(u32 *)(a1 + 56) = 0;
-  return gsifree(a1);
+    gsifree(info->richStatus);
+    info->richStatus = 0;
+    gsifree(info->gameType);
+    info->gameType = 0;
+    gsifree(info->gameVariant);
+    info->gameVariant = 0;
+    gsifree(info->gameMapName);
+    info->gameMapName = 0;
+    ArrayFree(info->extendedInfoKeys);
+    info->extendedInfoKeys = 0;
+    gsifree(info);
 }

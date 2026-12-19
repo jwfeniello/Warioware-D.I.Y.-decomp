@@ -2,7 +2,7 @@
 #define IsCreationBodyChecksumValid main_0202d9d4_usa_m2c_abi_sweep_sp2p4_byte
 #define MakeBrandCode main_0202dba0_usa_m2c_abi_sweep_sp2p4_natural
 #define FreeHeapLocked target_0200274c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define ByteChecksum target_0202d3e8
 #define GetCreationSize target_0202d410
 #define AllocWithFlags target_02002730
@@ -11,7 +11,7 @@
 typedef unsigned long long u64;
 
 void FreeHeapLocked();
-void MemCopyAsm();
+void MI_CpuCopy8();
 extern u64 target_020b3f68_pair();         /* _s32_div_f: the quotient, and the remainder in the second register */
 int ByteChecksum();
 int GetCreationSize();
@@ -36,7 +36,7 @@ int IsCreationBodyChecksumValid(CreationHeader *creation, CreationHeader *work) 
     if (work == 0) {
         copy = AllocWithFlags(size, 0);
     }
-    MemCopyAsm(creation, copy, size);
+    MI_CpuCopy8(creation, copy, size);
     copy->headerChecksum = 0;
     copy->bodyChecksum = 0;
     copy->packedSize = 0;

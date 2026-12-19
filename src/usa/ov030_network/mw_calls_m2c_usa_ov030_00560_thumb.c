@@ -8,152 +8,160 @@
 #define UtilAcWcm_Disconnect ov030_0222614c_usa_m2c
 #define UtilAc_OnAlarm ov030_02226410_usa_m2c
 #define AtermApc_callback ov030_022263e0_usa_m2c
-#define SetIrqDisableBit target_02094b80
-#define DisableIrq target_02094b6c
+#define gAterm target_02254130
+#define OS_RestoreInterrupts target_02094b80
+#define OS_DisableInterrupts target_02094b6c
 #define AtermApc_GetEvent target_022263a9
 #define atermset_APCi_MoveIdleState target_02225fb9
 #define SOC_Cleanup target_0207ac30
 #define OS_Sleep target_020936b0
 #define OS_GetMacAddress target_02094c8c
-#define Copy32 target_02095540
+#define MIi_CpuCopy32 target_02095540
 #define MI_CpuFill8 target_0209561c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define atermset_APCi_Notify target_02225cad
+#define gAtermEvents target_022541b4
+#define gAtermWcmCallback target_022541b0
 #define WCM_StartupAsync target_02084c60
 #define WCM_CleanupAsync target_02084e64
 #define WCM_ConnectAsync target_02085190
 #define WCM_DisconnectAsync target_02085394
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
- SOC_Cleanup();
- OS_Sleep();
- DisableIrq();
- SetIrqDisableBit();
- OS_GetMacAddress();
- Copy32();
- MI_CpuFill8();
- MemCopyAsm();
- target_022263e1();
-extern M2C_UNK atermset_APCi_Notify;
-extern s32 target_0222614d();
+/* Functions of this file are called by address: the check against the
+ * retail code needs it. */
+#define Call_UtilAcWcm_Disconnect target_0222614d
+#define Call_AtermApc_callback target_022263e1
+
+void SOC_Cleanup();
+void OS_Sleep();
+s32 OS_DisableInterrupts();
+void OS_RestoreInterrupts();
+void OS_GetMacAddress();
+void MIi_CpuCopy32();
+void MI_CpuFill8();
+void MI_CpuCopy8();
+void Call_AtermApc_callback();
+extern void atermset_APCi_Notify();
+extern s32 Call_UtilAcWcm_Disconnect();
 extern s32 AtermApc_GetEvent();
-extern s32 target_022541b4;
-extern s8 target_02254130;
-extern void (*target_022541b0)(s32, s32);
-s32 target_02084af0();
+extern s32 gAtermEvents[4];
+extern AtermState gAterm;
+extern void (*gAtermWcmCallback)(s32, s32);
+s32 target_02084af0();         /* WCM_Init */
 s32 WCM_StartupAsync();
 s32 WCM_CleanupAsync();
 s32 WCM_ConnectAsync();
 s32 WCM_DisconnectAsync();
 s32 atermset_APCi_MoveIdleState();
 
-s32 UtilAcWcm_Start(void (*arg0)(s32, s32), s32 arg1, s32 arg2) {
-    s32 sp0;
-    s32 temp_r0;
-    s32 temp_r4;
-    s32 temp_r6;
-    s32 temp_r6_2;
+/* Starts the wireless manager in the caller's memory: its options, work
+ * and access point list share it. Returns 0 if that fails. */
+s32 UtilAcWcm_Start(void (*callback)(s32, s32), s32 memory, s32 size) {
+    s32 savedSize;
+    s32 config;
+    s32 irq;
+    s32 wcmWork;
+    s32 beacon;
 
-    sp0 = arg2;
-    temp_r4 = DisableIrq();
-    temp_r0 = (arg1 + 0x63) & ~3;
-    M2C_FIELD(&target_02254130, s32 *, 0x28) = arg1;
-    M2C_FIELD(&target_02254130, s32 *, 8) = temp_r0;
-    temp_r6 = (temp_r0 + 0x2F) & ~0x1F;
-    M2C_FIELD(&target_02254130, s32 *, 0x3C) = temp_r6;
-    temp_r6_2 = (temp_r6 + 0x231F) & ~0x1F;
-    M2C_FIELD(&target_02254130, s32 *, 0x4C) = temp_r6_2;
-    M2C_FIELD(temp_r0, s32 *, 4) = (s32) ((temp_r6_2 + 0xDF) & ~0x1F);
-    M2C_FIELD(M2C_FIELD(&target_02254130, s32 *, 8), s32 *, 8) = (s32) ((arg1 + sp0) - M2C_FIELD(M2C_FIELD(&target_02254130, s32 *, 8), s32 *, 4));
-    M2C_FIELD(M2C_FIELD(&target_02254130, s32 *, 8), s32 *, 0xC) = 0;
-    M2C_FIELD(M2C_FIELD(&target_02254130, s32 *, 8), s32 *, 0) = 3;
-    target_022541b0 = arg0;
-    if (M2C_FIELD(&target_02254130, s32 *, 0x2C) == 0) {
-        if (target_02084af0(M2C_FIELD(&target_02254130, s32 *, 0x3C), 0x2300) != 0) {
-            SetIrqDisableBit(temp_r4);
+    savedSize = size;
+    irq = OS_DisableInterrupts();
+    config = (memory + 0x63) & ~3;
+    gAterm.wepKey = (void *) memory;
+    gAterm.config = (WcmWrapperConfig *) config;
+    wcmWork = (config + 0x2F) & ~0x1F;
+    gAterm.wcmWork = (void *) wcmWork;
+    beacon = (wcmWork + 0x231F) & ~0x1F;
+    gAterm.beacon = (void *) beacon;
+    ((WcmWrapperConfig *) config)->apList = (beacon + 0xDF) & ~0x1F;
+    gAterm.config->apListSize = (memory + savedSize) - gAterm.config->apList;
+    gAterm.config->option_0C = 0;
+    gAterm.config->dmaNo = 3;
+    gAtermWcmCallback = callback;
+    if (gAterm.state == WCM_WRAPPER_NONE) {
+        if (target_02084af0(gAterm.wcmWork, 0x2300) != 0) {
+            OS_RestoreInterrupts(irq);
             return 0;
         }
-        M2C_FIELD(&target_02254130, s32 *, 0x2C) = 1;
-        goto block_4;
+        gAterm.state = WCM_WRAPPER_INITIALIZED;
+        goto startup;
     }
-block_4:
-    if (M2C_FIELD(&target_02254130, s32 *, 0x2C) == 1) {
-        if (WCM_StartupAsync(M2C_FIELD(&target_02254130, s32 *, 8), &atermset_APCi_Notify) != 3) {
-            SetIrqDisableBit(temp_r4);
+startup:
+    if (gAterm.state == WCM_WRAPPER_INITIALIZED) {
+        if (WCM_StartupAsync(gAterm.config, atermset_APCi_Notify) != 3) {
+            OS_RestoreInterrupts(irq);
             return 0;
         }
-        M2C_FIELD(&target_02254130, s32 *, 0x2C) = 4;
-        SetIrqDisableBit(temp_r4);
+        gAterm.state = WCM_WRAPPER_BUSY;
+        OS_RestoreInterrupts(irq);
         return 1;
     }
-    SetIrqDisableBit(temp_r4);
+    OS_RestoreInterrupts(irq);
     return 0;
 }
 
+/* Leaves the access point, waiting for that to end, and ends the sockets.
+ * Events 4 and 5 (found something) may still come in between. */
 void atermset_DisconnectAP(void) {
-    s32 var_r0;
-    s32 var_r5;
+    s32 event;
+    s32 waiting;
 
-    var_r5 = 1;
-    if (M2C_FIELD(&target_02254130, s32 *, 0x20) != 0) {
-        if (target_0222614d() != 0) {
+    waiting = 1;
+    if (gAterm.connected != 0) {
+        if (Call_UtilAcWcm_Disconnect() != 0) {
             do {
                 OS_Sleep(0xA);
-                var_r0 = AtermApc_GetEvent();
-                if (var_r0 != 0) {
+                event = AtermApc_GetEvent();
+                if (event != 0) {
                     do {
-                        switch (var_r0) {
+                        switch (event) {
                         case 4:
                         case 5:
                             break;
                         case 14:
-                            var_r5 = 0;
+                            waiting = 0;
                             break;
                         default:
-                            var_r5 = 0;
+                            waiting = 0;
                             break;
                         }
-                        var_r0 = AtermApc_GetEvent();
-                    } while (var_r0 != 0);
+                        event = AtermApc_GetEvent();
+                    } while (event != 0);
                 }
-            } while (var_r5 != 0);
+            } while (waiting != 0);
         }
-        M2C_FIELD(&target_02254130, s32 *, 0x20) = 0;
+        gAterm.connected = 0;
     }
-    if (M2C_FIELD(&target_02254130, s32 *, 0x24) != 0) {
-        M2C_FIELD(&target_02254130, s32 *, 0x24) = 0;
+    if (gAterm.socketsStarted != 0) {
+        gAterm.socketsStarted = 0;
         SOC_Cleanup();
     }
 }
 
-s32 UtilAcWcm_Connect(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_r4;
+/* Begins to join an access point, without a key if there is none. */
+s32 UtilAcWcm_Connect(AcBeacon *beacon, void *wepKey, s32 option) {
+    s32 irq;
 
-    temp_r4 = DisableIrq();
-    M2C_FIELD(&target_02254130, s32 *, 0x58) = arg2;
-    if (arg1 != 0) {
-        MemCopyAsm(arg1, M2C_FIELD(&target_02254130, u8 **, 0x28), 0x60);
+    irq = OS_DisableInterrupts();
+    gAterm.connectOption = option;
+    if (wepKey != 0) {
+        MI_CpuCopy8(wepKey, gAterm.wepKey, 0x60);
     } else {
-        MI_CpuFill8(M2C_FIELD(&target_02254130, u8 **, 0x28), 0, 0x60);
+        MI_CpuFill8(gAterm.wepKey, 0, 0x60);
     }
-    Copy32(arg0, M2C_FIELD(&target_02254130, s32 *, 0x4C), 0xC0);
+    MIi_CpuCopy32(beacon, gAterm.beacon, 0xC0);
     if (atermset_APCi_MoveIdleState() == 1) {
-        M2C_FIELD(&target_02254130, s32 *, 0x2C) = 8;
-        SetIrqDisableBit(temp_r4);
+        gAterm.state = WCM_WRAPPER_CONNECTING;
+        OS_RestoreInterrupts(irq);
         return 1;
     }
-    if ((M2C_FIELD(&target_02254130, s32 *, 0x2C) == 3) && (WCM_ConnectAsync(M2C_FIELD(&target_02254130, s32 *, 0x4C), M2C_FIELD(&target_02254130, u8 **, 0x28), M2C_FIELD(&target_02254130, s32 *, 0x58)) == 3)) {
-        M2C_FIELD(&target_02254130, s32 *, 0x2C) = 8;
-        SetIrqDisableBit(temp_r4);
+    if ((gAterm.state == WCM_WRAPPER_IDLE) && (WCM_ConnectAsync(gAterm.beacon, gAterm.wepKey, gAterm.connectOption) == 3)) {
+        gAterm.state = WCM_WRAPPER_CONNECTING;
+        OS_RestoreInterrupts(irq);
         return 1;
     }
-    SetIrqDisableBit(temp_r4);
+    OS_RestoreInterrupts(irq);
     return 0;
 }
 
@@ -162,59 +170,61 @@ s32 atermset_GetAdapterMac(void) {
     return 1;
 }
 
+/* Begins to switch the wireless off, or first what must end before that. */
 s32 UtilAcWcm_Cleanup(void) {
-    s32 temp_r4;
+    s32 irq;
 
-    temp_r4 = DisableIrq();
-    if (M2C_FIELD(&target_02254130, s32 *, 0x2C) == 3) {
+    irq = OS_DisableInterrupts();
+    if (gAterm.state == WCM_WRAPPER_IDLE) {
         if (WCM_CleanupAsync() != 3) {
-            SetIrqDisableBit(temp_r4);
+            OS_RestoreInterrupts(irq);
             return 0;
         }
-        M2C_FIELD(&target_02254130, s32 *, 0x2C) = 2;
-        SetIrqDisableBit(temp_r4);
+        gAterm.state = WCM_WRAPPER_ENDING;
+        OS_RestoreInterrupts(irq);
         return 1;
     }
     if (atermset_APCi_MoveIdleState() == 1) {
-        M2C_FIELD(&target_02254130, s32 *, 0x2C) = 2;
-        SetIrqDisableBit(temp_r4);
+        gAterm.state = WCM_WRAPPER_ENDING;
+        OS_RestoreInterrupts(irq);
         return 1;
     }
-    SetIrqDisableBit(temp_r4);
+    OS_RestoreInterrupts(irq);
     return 0;
 }
 
 s32 APC_GetState(void) {
-    return M2C_FIELD(&target_02254130, s32 *, 0x2C);
+    return gAterm.state;
 }
 
+/* Begins to leave the access point; 0 if there is none. */
 s32 UtilAcWcm_Disconnect(void) {
-    s32 temp_r4;
+    s32 irq;
 
-    temp_r4 = DisableIrq();
-    if ((M2C_FIELD(&target_02254130, s32 *, 0x2C) == 7) && (WCM_DisconnectAsync() == 3)) {
-        M2C_FIELD(&target_02254130, s32 *, 0x2C) = 4;
-        SetIrqDisableBit(temp_r4);
+    irq = OS_DisableInterrupts();
+    if ((gAterm.state == WCM_WRAPPER_CONNECTED) && (WCM_DisconnectAsync() == 3)) {
+        gAterm.state = WCM_WRAPPER_BUSY;
+        OS_RestoreInterrupts(irq);
         return 1;
     }
-    SetIrqDisableBit(temp_r4);
+    OS_RestoreInterrupts(irq);
     return 0;
 }
 
-void UtilAc_OnAlarm(s32 arg0) {
-    target_022263e1(arg0, 0);
+void UtilAc_OnAlarm(s32 event) {
+    Call_AtermApc_callback(event, 0);
 }
 
-void AtermApc_callback(s32 arg0) {
-    s32 temp_r4;
+/* Puts an event in the ring of 4; if it is full the event is lost. */
+void AtermApc_callback(s32 event) {
+    s32 next;
 
-    temp_r4 = M2C_FIELD(&target_02254130, s32 *, 0x68) + 1;
-    if ((temp_r4 != M2C_FIELD(&target_02254130, s32 *, 0x6C)) && (M2C_FIELD(&target_02254130, s32 *, 0x68) != (M2C_FIELD(&target_02254130, s32 *, 0x6C) + 3))) {
-        (&target_022541b4)[M2C_FIELD(&target_02254130, s32 *, 0x68)] = arg0;
-        M2C_FIELD(&target_02254130, s32 *, 0x68) = temp_r4;
-        if (temp_r4 >= 4) {
-            M2C_FIELD(&target_02254130, s32 *, 0x68) = 0;
+    next = gAterm.eventWrite + 1;
+    if ((next != gAterm.eventRead) && (gAterm.eventWrite != (gAterm.eventRead + 3))) {
+        gAtermEvents[gAterm.eventWrite] = event;
+        gAterm.eventWrite = next;
+        if (next >= 4) {
+            gAterm.eventWrite = 0;
         }
     }
 }
-

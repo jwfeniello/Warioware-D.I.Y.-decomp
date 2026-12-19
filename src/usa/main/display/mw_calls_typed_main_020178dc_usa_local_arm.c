@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StopMicSampling main_020178dc_usa_local
 #define MIC_StopAutoSampling target_0209b2a4
-#define ReturnZero_02093934 target_02093934
+#define OS_IsRunOnEmulator target_02093934
 /* NAMES END */
 typedef unsigned int u32;
 
@@ -16,7 +16,7 @@ typedef struct Mic {
 } Mic;
 
 int MIC_StopAutoSampling(void);
-int ReturnZero_02093934(void);
+int OS_IsRunOnEmulator(void);
 
 /* Stops the microphone's auto sampling if this sampler started it
  * (FreeMicSampling calls it first). */
@@ -24,7 +24,7 @@ void StopMicSampling(Mic *mic) {
     if (!mic->sampling) {
         return;
     }
-    if (ReturnZero_02093934() == 0) {
+    if (OS_IsRunOnEmulator() == 0) {
         MIC_StopAutoSampling();
     }
     mic->sampling = 0;

@@ -1,5 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define sakeiFreeOutputRecords main_02077b48_usa_m2c_stackargs_sweep_sp2p4_natural_s
 #define gsifree target_0205122c
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 
 void gsifree(void *);
 
-void main_02077b48_usa_m2c_stackargs_sweep_sp2p4_natural_s(s32 arg0, s32 arg1, s32 *arg2) {
+void sakeiFreeOutputRecords(s32 arg0, s32 arg1, s32 *arg2) {
     s32 var_r5;
     s32 var_r6;
     void *temp_r0;

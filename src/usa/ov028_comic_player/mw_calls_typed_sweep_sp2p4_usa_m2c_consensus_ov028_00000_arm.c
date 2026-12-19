@@ -6,7 +6,7 @@
 #define DestructSoundPlayer target_02005b70
 #define DestructActiveMessage target_02012838
 #define DestructMotion target_0200cd04
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructPalette target_0200794c
 #define vtable_CMPlay_021dfcb4 target_021dfcb4
 #define vtable_CMPlay target_021dfd14
@@ -34,7 +34,7 @@ void *DestructImageBuffer(void *);
 void *DestructTilemap(void *);
 void *DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, int, int, void *);
+void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseComicPlayerResources(ComicPlayer *);
 
 /* The scene destructor: releases the buffers, then destroys the members
@@ -54,9 +54,9 @@ ComicPlayer *DestructComicPlayer(ComicPlayer *scene) {
     DestructSprite(&scene->pageNumber);
     DestructSoundPlayer(scene->widget2B20.sound);
     DestructMotion(scene->widget2B20.motion);
-    DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->buttons, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->buttonList);
-    DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(&scene->titleSprite, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
     DestructPalette(&scene->palette);
     DestructTilemap(scene->frameTilemap);
@@ -81,9 +81,9 @@ ComicPlayer *DeleteComicPlayer(ComicPlayer *scene) {
     DestructSprite(&scene->pageNumber);
     DestructSoundPlayer(scene->widget2B20.sound);
     DestructMotion(scene->widget2B20.motion);
-    DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->buttons, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->buttonList);
-    DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(&scene->titleSprite, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
     DestructPalette(&scene->palette);
     DestructTilemap(scene->frameTilemap);

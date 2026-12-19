@@ -4,7 +4,7 @@
 #define ScriptCmdLockBars main_0204bc70_usa_m2c_stackargs_sweep_sp2p4_natural
 #define ScriptCmdHideControl9208 main_0204bd54_usa_m2c_stackargs_sweep_sp2p4_byte
 #define gTypeInfoCDisplayObject target_020c0544
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define gScriptOperands target_021cc99c
 #define ReadScriptBoolean target_0204c52c
 #define gTypeInfoCGTSEditor target_020c27c8
@@ -25,7 +25,7 @@ extern s32 gTypeInfoCGTSEditor;
 extern s32 gTypeInfoCGTGEditor;
 extern s32 gTypeInfoCRTEditor;
 extern u32 gScriptOperands;
-s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+s32 __dynamic_cast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 u8 ReadScriptBoolean(void **, u8 *, u32 *);
 void SetControlVisibility(void *, s32);
 void target_021ebdfc(void *);
@@ -35,7 +35,7 @@ s32 ScriptCmdRefreshInstruments(void *arg0) {
 
     var_r0 = M2C_FIELD(arg0, s32 **, 8);
     if (var_r0 != NULL) {
-        var_r0 = (s32 *) DynamicCast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, -1);
+        var_r0 = (s32 *) __dynamic_cast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, -1);
     }
     if (var_r0 != NULL) {
         target_021ebdfc(var_r0);
@@ -52,7 +52,7 @@ s32 ScriptCmdLockBars(void **arg0) {
     ReadScriptBoolean(arg0, &sp0, &gScriptOperands);
     var_r0 = M2C_FIELD(arg0, s32 **, 8);
     if (var_r0 != NULL) {
-        var_r0 = (s32 *) DynamicCast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCRTEditor, -1);
+        var_r0 = (s32 *) __dynamic_cast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCRTEditor, -1);
     }
     if (var_r0 != NULL) {
         if (sp0 == 0) {
@@ -74,7 +74,7 @@ s32 ScriptCmdHideControl9208(void **arg0) {
     ReadScriptBoolean(arg0, &sp0, &gScriptOperands);
     var_r0 = M2C_FIELD(arg0, s32 **, 8);
     if (var_r0 != NULL) {
-        var_r0 = (s32 *) DynamicCast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, -1);
+        var_r0 = (s32 *) __dynamic_cast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, -1);
     }
     if (var_r0 != NULL) {
         if (sp0 == 0) {

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CompactObjectArtBlocks main_02031728_usa_Function
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 extern "C" {
 u8 *AllocWithFlags(u32 size, u32 a);
 void FreeHeapLocked(void *p);
-void MemCopy32(void *src, void *dst, u32 size, u32 x);
+void MIi_CpuCopyFast(void *src, void *dst, u32 size, u32 x);
 }
 
 /* Closes the gaps in a game's art blocks after a picture was deleted: the frames
@@ -30,7 +30,7 @@ extern "C" void CompactObjectArtBlocks(u8 *self, u32 a1, u32 a2, u32 a3) {
                 u8 n = self[0xb104 + i * 0x88];
                 u8 *slot = &row[k + 0xb11b];
                 last = *slot;
-                MemCopy32(self + 0x3104 + last * 0x80, buf + pos * 0x80,
+                MIi_CpuCopyFast(self + 0x3104 + last * 0x80, buf + pos * 0x80,
                                 (u32)(u16)((n + 1) * (n + 1)) << 7, last);
                 *slot = pos;
                 n = self[0xb104 + i * 0x88];
@@ -38,6 +38,6 @@ extern "C" void CompactObjectArtBlocks(u8 *self, u32 a1, u32 a2, u32 a3) {
             }
         }
     }
-    MemCopy32(buf, self + 0x3104, 0x8000, last);
+    MIi_CpuCopyFast(buf, self + 0x3104, 0x8000, last);
     FreeHeapLocked(buf);
 }

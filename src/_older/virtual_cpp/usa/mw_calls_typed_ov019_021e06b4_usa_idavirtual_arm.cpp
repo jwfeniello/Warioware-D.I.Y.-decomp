@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021e06b4 ov019_021e06b4_usa_idavirtual
+#define DrawSceneControls_021e06b4 ov019_021e06b4_usa_idavirtual
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -20,7 +20,7 @@ struct VirtualInterface0 {
 };
 
 /* Calls virtual slot 8 of the scene's own control. */
-extern "C" void CallMember38Virtual08_021e06b4(MicrogameEditor *editor)
+extern "C" void DrawSceneControls_021e06b4(MicrogameEditor *editor)
 {
   ((VirtualInterface0 *)&editor->control)->invoke();
 }

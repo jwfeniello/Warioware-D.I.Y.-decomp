@@ -11,7 +11,7 @@
 #define CountMicrogameObjectOams target_020345d4
 #define NextMicrogameRandomValue target_01ff8024
 #define GetDisplayChild target_0201168c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/display.h"
@@ -27,7 +27,7 @@ void StopMicrogameDisplayEffects(MicrogameDisplay *), SetControlVisibility(void 
 int CountMicrogameObjectOams(MicrogameDisplay *);
 unsigned NextMicrogameRandomValue(RandomState *);
 DisplayObject *GetDisplayChild(DisplayContainer *, int);
-DisplaySpriteControl *DynamicCast(DisplayObject *, void *from, void *to, int);
+DisplaySpriteControl *__dynamic_cast(DisplayObject *, void *from, void *to, int);
 }
 
 #define PARTICLES(display) ((DisplayContainer *)(display)->particles)
@@ -64,7 +64,7 @@ extern "C" void PrepareConfettiFall(MicrogameDisplay *display) {
         DisplayObject *child = GetDisplayChild(PARTICLES(display), i);
         DisplaySpriteControl *particle = (DisplaySpriteControl *)child;
         if (child)
-            particle = DynamicCast(child, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+            particle = __dynamic_cast(child, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
         if (particle) {
             unsigned random = NextMicrogameRandomValue(&gRandom);
             SetControlVisibility(particle, 1);

@@ -1,4 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsXmlMoveToStart main_02056620_usa
+#define ghiAppendIntToBuffer main_020572cc_usa_call
+#define ghiResetBuffer main_02057304_usa_body
+#define ghiCallPostCallback main_0205750c_usa_call
+#define ghiCreateLock main_0205755c_usa_call
+#define ghiFreeLock main_02057560_usa_call
+#define ghiLock main_02057564_usa_call
+#define ghiUnlock main_02057568_usa_call
+#define ghiCertificateChainIsValid main_02058da4_usa
+#define ghttpPostA main_0205a244_usa_call
+#define ghttpPostSetAutoFree main_0205a460_usa_call
+#define ghttpFreePost main_0205a474_usa_call
+#define ghiPostSetAutoFree main_0205a610_usa
+#define ghiIsPostAutoFree main_0205a618_usa
+#define ghiFreePost main_0205a620_usa_call
+#define ghiPostAddXml main_0205a718_usa_call
+#define ghiPostGetContentLength main_0205ab64_usa_call
+#define str_decimal_020c43f4 target_020c43f4
 #define ArrayFree target_0204f7b8
 #define ArrayLength target_0204f800
 #define ArrayAppend target_0204f834
@@ -9,150 +27,141 @@
 #define ghiPostGetHasFilesContentLength target_0205a84c
 #define OS_SPrintf target_02092cbc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+/* GameSpy: XML reader position, and small parts of ghttp: buffers, the post
+ * callback, the (empty) locks and the posts. */
+#include "wwdiy/gamespy.h"
 
-extern int ArrayFree();
-extern int ArrayLength();
-extern int ArrayAppend();
-extern int gsifree();
-extern int ghiAppendDataToBuffer();
-extern int ghttpPostExA();
-extern int target_0205a610();
-extern int target_0205a620();
-extern int ghiPostGetNoFilesContentLength();
-extern int ghiPostGetHasFilesContentLength();
-extern int OS_SPrintf();
+extern char str_decimal_020c43f4[];
 
-u32 main_02056620_usa(u32 arg0)
+extern void ArrayFree(GSArray *array);
+extern int ArrayLength(GSArray *array);
+extern void ArrayAppend(GSArray *array, const void *element);
+extern void gsifree(void *memory);
+extern int ghiAppendDataToBuffer(GHIBuffer *buffer, const char *data, int length);
+extern int ghttpPostExA(const char *url, const char *headers, GHIPost *post,
+                        int throttle, int blocking, void *progressCallback,
+                        void *completedCallback, void *param);
+extern void target_0205a610(GHIPost *post, int autoFree);  /* ghiPostSetAutoFree */
+extern void target_0205a620(GHIPost *post);  /* ghiFreePost */
+extern int ghiPostGetNoFilesContentLength(GHIConnection *connection);
+extern int ghiPostGetHasFilesContentLength(GHIConnection *connection);
+extern int OS_SPrintf(char *destination, const char *format, ...);
+
+/* Puts the reader in front of the first element. */
+int gsXmlMoveToStart(GSXmlReader *reader)
 {
-    *(volatile u32 *)(arg0 + 8u) = (~0u);
-    *(volatile u32 *)(arg0 + 0xcu) = (~0u);
-    return 1u;
+    reader->elementIndex = -1;
+    reader->valueIndex = -1;
+    return 1;
 }
 
-int  main_020572cc_usa_call(u32 *a1, int a2)
+int ghiAppendIntToBuffer(GHIBuffer *buffer, int value)
 {
-  u8 v4[16];
+    char text[16];
 
-  OS_SPrintf(v4, 0x20c43f4u, a2);
-  return ghiAppendDataToBuffer(a1, (int)v4, 0);
+    OS_SPrintf(text, str_decimal_020c43f4, value);
+    return ghiAppendDataToBuffer(buffer, text, 0);
 }
 
-int  main_02057304_usa_body(int result)
+/* Empties a buffer but keeps its memory. */
+void ghiResetBuffer(GHIBuffer *buffer)
 {
-  *(u32 *)(result + 12) = 0;
-  *(u32 *)(result + 16) = 0;
-  if ( *(u32 *)(result + 32) == 0 )
-  {
-    result = *(u32 *)(result + 4);
-    *(u8 *)result = 0;
-  }
-  return result;
+    buffer->length = 0;
+    buffer->position = 0;
+    if (buffer->readOnly == 0)
+        buffer->data[0] = 0;
 }
 
-int  main_0205750c_usa_call(u32 *a1)
+/* Tells the user of a request how much of its post is sent. */
+void ghiCallPostCallback(GHIConnection *connection)
 {
-  int result;
-  int v3;
-
-  result = a1[93];
-  if ( result != 0 )
-  {
-    v3 = ArrayLength(a1[89]);
-    return ((int ( *)(u32, u32, u32, u32, int, u32))a1[93])(
-             a1[1],
-             a1[91],
-             a1[92],
-             a1[90],
-             v3,
-             a1[18]);
-  }
-  return result;
+    if (connection->postCallback != 0) {
+        int objectCount = ArrayLength(connection->postStates);
+        connection->postCallback(connection->request, connection->postBytesPosted,
+                                 connection->postTotalBytes, connection->postIndex,
+                                 objectCount, connection->callbackParam);
+    }
 }
 
-void main_0205755c_usa_call(void)
+/* The requests are only used from one thread here: the locks are empty. */
+void ghiCreateLock(void)
 {
 }
 
-void main_02057560_usa_call(void)
+void ghiFreeLock(void)
 {
 }
 
-void main_02057564_usa_call(void)
+void ghiLock(void)
 {
 }
 
-void main_02057568_usa_call(void)
+void ghiUnlock(void)
 {
 }
 
-u32 main_02058da4_usa(void)
+/* This version does not check the server's certificates. */
+int ghiCertificateChainIsValid(GHISslState *session)
 {
-    return 1u;
+    return 1;
 }
 
-int  main_0205a244_usa_call(int a1, int a2, int a3, int a4, int a5)
+/* Starts a POST request without own headers, throttle or progress callback;
+ * returns the request's number or a negative error. */
+int ghttpPostA(const char *url, GHIPost *post, int blocking, void *completedCallback,
+               void *param)
 {
-  return ghttpPostExA(a1, 0, a2, 0, a3, 0, a4, a5);
+    return ghttpPostExA(url, 0, post, 0, blocking, 0, completedCallback, param);
 }
 
-int  main_0205a460_usa_call(int result)
+void ghttpPostSetAutoFree(GHIPost *post, int autoFree)
 {
-  if ( result != 0 )
-    return target_0205a610();
-  return result;
+    if (post != 0)
+        target_0205a610(post, autoFree);
 }
 
-int  main_0205a474_usa_call(int result)
+void ghttpFreePost(GHIPost *post)
 {
-  if ( result != 0 )
-    return target_0205a620(result);
-  return result;
+    if (post != 0)
+        target_0205a620(post);
 }
 
-void main_0205a610_usa(u32 arg0, u32 arg1)
+void ghiPostSetAutoFree(GHIPost *post, int autoFree)
 {
-    *(volatile u32 *)(arg0 + 0x18u) = arg1;
+    post->autoFree = autoFree;
 }
 
-u32 main_0205a618_usa(u32 arg0)
+int ghiIsPostAutoFree(GHIPost *post)
 {
-    u32 v0 = *(volatile u32 *)(arg0 + 0x18u);
-    return v0;
+    return post->autoFree;
 }
 
-int  main_0205a620_usa_call(u32 **a1)
+void ghiFreePost(GHIPost *post)
 {
-  ArrayFree(*a1);
-  return gsifree((int)a1);
+    ArrayFree(post->data);
+    gsifree(post);
 }
 
-int  main_0205a718_usa_call(int a1, int a2)
+/* Adds the text of an XML writer to a post. Together with files the post
+ * becomes a DIME message. */
+int ghiPostAddXml(GHIPost *post, GSXmlWriter *xml)
 {
-  u32 v4[6];
+    GHIPostData data;
 
-  v4[2] = a2;
-  v4[0] = 3;
-  ArrayAppend(*(u32 **)a1, (int)v4);
-  *(u32 *)(a1 + 16) = 1;
-  if ( *(u32 *)(a1 + 12) == 1 )
-    *(u32 *)(a1 + 20) = 1;
-  return 1;
+    data.xml = xml;
+    data.type = GHIXmlData;
+    ArrayAppend(post->data, &data);
+    post->hasSoap = 1;
+    if (post->hasFiles == 1)
+        post->useDIME = 1;
+    return 1;
 }
 
-int  main_0205ab64_usa_call(int a1)
+int ghiPostGetContentLength(GHIConnection *connection)
 {
-  int v1;
-
-  v1 = *(u32 *)(a1 + 352);
-  if ( v1 == 0 )
-    return 0;
-  if ( *(u32 *)(v1 + 12) != 0 )
-    return ghiPostGetHasFilesContentLength(a1);
-  return ghiPostGetNoFilesContentLength(a1);
+    if (connection->post == 0)
+        return 0;
+    if (connection->post->hasFiles != 0)
+        return ghiPostGetHasFilesContentLength(connection);
+    return ghiPostGetNoFilesContentLength(connection);
 }

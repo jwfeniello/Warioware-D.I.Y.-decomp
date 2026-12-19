@@ -3,7 +3,12 @@
 #define StartUpdateRecord target_020258d0
 #define StartDownload target_02025bb8
 #define SetLocalTransferError target_020239dc
+#define DWC_GdbProcess target_0224a9f4
 #define TransferAssertFailed target_02020b8c
+#define DWC_GdbGetState target_0224aa14
+#define DWC_GdbGetAsyncResult target_0224aa34
+#define DWC_GdbShutdown target_0224a99c
+#define DWC_GdbInitialize target_0224a894
 #define BeginOperationFinish target_02020ce8
 #define EndTransferOperation target_02020d9c
 #define BeginTransferOperation target_02020c98
@@ -33,9 +38,9 @@ struct RankRecord {
  * 0x0224a99c DWC_RnkShutdown, 0x0224a894 DWC_RnkInitialize(initdata,
  * userData). */
 extern "C" {
-void target_0224a9f4(), TransferAssertFailed(int);
-int target_0224aa14(), target_0224aa34(), target_0224a99c(),
-    target_0224a894(const char *, TransferUserData *);
+void DWC_GdbProcess(), TransferAssertFailed(int);
+int DWC_GdbGetState(), DWC_GdbGetAsyncResult(), DWC_GdbShutdown(),
+    DWC_GdbInitialize(const char *, TransferUserData *);
 void StartUpdateRecord(TransferWorker *, int, int, RankRecord *, int),
     StartDownload(TransferWorker *, int, int, int), SetLocalTransferError(TransferWorker *, int, int);
 void BeginOperationFinish(TransferOperation *), EndTransferOperation(TransferOperation *),
@@ -54,10 +59,10 @@ void BeginOperationFinish(TransferOperation *), EndTransferOperation(TransferOpe
 extern "C" void UpdateStorageOperation(TransferWorker *worker) {
   TransferOperation *op = &worker->operationC;
   int failed = 0;
-  target_0224a9f4();
+  DWC_GdbProcess();
   if (worker->errorState)
     failed = 1;
-  switch (target_0224aa14()) {
+  switch (DWC_GdbGetState()) {
   case 0:
   case 1:
     break;
@@ -81,7 +86,7 @@ extern "C" void UpdateStorageOperation(TransferWorker *worker) {
     worker->rankCall = 0;
   }
   if (worker->rankCall) {
-    int status = target_0224aa34();
+    int status = DWC_GdbGetAsyncResult();
     int old = worker->rankFailed;
     int call = worker->rankCall;
     worker->rankFailed = (status != 1 || old);
@@ -111,14 +116,14 @@ extern "C" void UpdateStorageOperation(TransferWorker *worker) {
     }
   }
   if (!op->enabled && op->running) {
-    if (target_0224a99c())
+    if (DWC_GdbShutdown())
       SetLocalTransferError(worker, 4, 7692);
     BeginOperationFinish(op);
     EndTransferOperation(op);
   }
   if (op->enabled && op->idle && worker->loggedIn && !worker->levelStepWaiting &&
       worker->levelQueue[0] == TRANSFER_LEVEL_NONE) {
-    if (!target_0224a894(worker->config.rankInitData, worker->userData)) {
+    if (!DWC_GdbInitialize(worker->config.rankInitData, worker->userData)) {
       BeginTransferOperation(op);
       SetOperationRunning(op);
     } else

@@ -2,9 +2,9 @@
 #define AcquireDeviceLock main_02007780_usa_AcquireDeviceLock
 #define OS_GetThreadPriority target_020936a8
 #define OSi_ThreadInfo target_021d4680
+#define OS_LockCard target_02092b80
+#define OS_TryLockCard target_02092bb8
 #define OS_Sleep target_020936b0
-#define LockCartridge target_02092b80
-#define TryLockCartridge target_02092bb8
 /* NAMES END */
 #include "wwdiy/system.h"
 typedef unsigned char u8;
@@ -14,8 +14,8 @@ extern "C" {
  * +0x70, its priority (OS_GetThreadPriority). */
 extern int OSi_ThreadInfo[];
 unsigned OS_GetThreadPriority(int);
-void OS_Sleep(int), LockCartridge(u16);
-int TryLockCartridge(u16);
+void OS_Sleep(int), OS_LockCard(u16);
+int OS_TryLockCard(u16);
 }
 
 /* Takes the card bus lock with the device's lock ID (OS_LockCard): a
@@ -23,8 +23,8 @@ int TryLockCartridge(u16);
  * OS_TryLockCard and 5 ms sleeps; a lower-priority one blocks. */
 extern "C" void AcquireDeviceLock(BackupDevice *device) {
   if (OS_GetThreadPriority(OSi_ThreadInfo[1]) <= BACKUP_POLL_PRIORITY) {
-    while (TryLockCartridge((u16)device->lockId))
+    while (OS_TryLockCard((u16)device->lockId))
       OS_Sleep(BACKUP_SLEEP_MS);
   } else
-    LockCartridge((u16)device->lockId);
+    OS_LockCard((u16)device->lockId);
 }

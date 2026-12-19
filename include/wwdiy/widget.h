@@ -56,7 +56,7 @@
 #define POWCNT1_DISPLAY_SWAP 0x8000
 
 /* VRAM bank masks, as the SDK's GX_GetBankFor* calls return them
- * (GetHeaderU16_02 etc. read them), and their sizes; ClearGraphicsVram
+ * (GX_GetBankForBG etc. read them), and their sizes; ClearGraphicsVram
  * (ClearGraphicsVram) clears as many bytes as the banks
  * assigned to a target hold. */
 #define VRAM_BANK_A 0x001          /* 128 KB each, A-D */
@@ -113,7 +113,7 @@ enum TilemapSize {
 #define TILE_PALETTE_MASK 0xF000
 #define TILE_PALETTE_SHIFT 12
 
-/* The screen data of an NSCR file (GetNscrScreenData; NitroSystem's
+/* The screen data of an NSCR file (NNS_G2dGetUnpackedScreenData; NitroSystem's
  * NNSG2dScreenData). */
 typedef struct ScreenFileData {
     unsigned short width;          /* 0x00 in pixels */
@@ -132,7 +132,7 @@ WIDGET_FIELD(ScreenFileData, cells, 0x0C);
 #define SCREEN_FORMAT_AFFINE 1
 #define SCREEN_FORMAT_AFFINE_EXT 2
 
-/* The character data of an NCGR file (FindBlockCHARAndInit; NitroSystem's
+/* The character data of an NCGR file (NNS_G2dGetUnpackedCharacterData; NitroSystem's
  * NNSG2dCharacterData). */
 typedef struct CharFileData {
     unsigned short height;         /* 0x00 in tiles */
@@ -325,7 +325,7 @@ extern int gOamEntryCounts[2];
 }
 #endif
 /* The four functions a NitroSystem extended manager calls back
- * (NNSG2dOamExEntryFunctions, set by SetNonNullCallbacks). */
+ * (NNSG2dOamExEntryFunctions, set by NNS_G2dSetOamManExEntryFunctions). */
 typedef struct OamCallbacks {
     /* Main and sub engine functions; each forwards to the OAM manager of
      * its engine (the current names are misleading, see the renames). */

@@ -2,17 +2,21 @@
 #define StringDestruct main_020b18b4_usa_m2c_records_sweep_sp2p4_volatile
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-void OperatorDelete_02002878(void *);
+extern void OperatorDelete_02002878(void *memory);
 
-s32 StringDestruct(u32 *arg0) {
-    if (((u32) (VOL_FIELD(arg0, u32 *, 0) << 0x1F) >> 0x1F) != 0) {
-        OperatorDelete_02002878(VOL_FIELD(arg0, void **, 8));
+/* basic_string<char>: up to 10 characters are in the object itself. */
+typedef struct LongString {
+    volatile u32 isLong : 1;       /* 0x00 */
+    u32 capacity : 31;
+    u32 size;                      /* 0x04 */
+    char *volatile text;           /* 0x08 */
+} LongString;
+
+LongString *StringDestruct(LongString *string) {
+    if (string->isLong) {
+        OperatorDelete_02002878(string->text);
     }
-    return (s32) arg0;
+    return string;
 }
-

@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeBackgrounds main_02000ef0_usa_InitializeBackgrounds
 #define GX_SetGraphicsMode target_0208fdc8
-#define SetSubBgMode target_0208fe30
+#define GXS_SetGraphicsMode target_0208fe30
 #define G2x_SetBGyAffine_ target_02091324
 #define MI_StopDma target_0209528c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
 extern "C" {
-void GX_SetGraphicsMode(int, int, int), SetSubBgMode(int),
+void GX_SetGraphicsMode(int, int, int), GXS_SetGraphicsMode(int),
     G2x_SetBGyAffine_(unsigned, int *, int, int, int, int), MI_StopDma(int);
 }
 
@@ -38,7 +38,7 @@ struct Priority {
  * identity affine matrix for main BG2, and DMA channel 0 stopped. */
 extern "C" void InitializeBackgrounds() {
   GX_SetGraphicsMode(1, 0, 0);
-  SetSubBgMode(0);
+  GXS_SetGraphicsMode(0);
   REG_BGCNT(MAIN, 0) = (REG_BGCNT(MAIN, 0) & BGCNT_KEEP) | 4;
   REG_BGCNT(MAIN, 1) = (REG_BGCNT(MAIN, 1) & BGCNT_KEEP) | 516;
   REG_BGCNT(MAIN, 2) = (REG_BGCNT(MAIN, 2) & BGCNT_KEEP) | 1028;
@@ -64,7 +64,7 @@ extern "C" void InitializeBackgrounds() {
   REG_BGOFS(SUB, 2) = 0;
   REG_BGOFS(SUB, 3) = 0;
   GX_SetGraphicsMode(1, 3, 0);
-  SetSubBgMode(3);
+  GXS_SetGraphicsMode(3);
   /* BG3 as probably a 256x256 bitmap layer in BG mode 3 */
   REG_BGCNT(MAIN, 3) = (REG_BGCNT(MAIN, 3) & BGCNT_KEEP) | 0x4614;
   REG_BGCNT(SUB, 3) = (REG_BGCNT(SUB, 3) & BGCNT_KEEP) | 0x4614;

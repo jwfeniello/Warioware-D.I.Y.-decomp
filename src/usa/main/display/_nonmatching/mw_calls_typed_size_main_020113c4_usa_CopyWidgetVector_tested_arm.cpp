@@ -2,7 +2,7 @@
 #define CopyPointerVector main_020113c4_usa_CopyWidgetVector
 #define MemClear target_020b68d0
 #define AllocPointerVectorStorage target_02001e14
-#define MemMove target_020a8c64
+#define memmove target_020a8c64
 /* NAMES END */
 #include "wwdiy/display.h"
 
@@ -15,7 +15,7 @@ struct VectorAllocator {
 extern "C" {
 VectorAllocator *MemClear(VectorAllocator *, unsigned);
 void AllocPointerVectorStorage(DisplayChildVector *, unsigned capacity, VectorAllocator);
-void *MemMove(void *to, const void *from, unsigned bytes);
+void *memmove(void *to, const void *from, unsigned bytes);
 }
 
 /* The copy constructor of a container's child vector (std::vector of
@@ -34,7 +34,7 @@ extern "C" DisplayChildVector *CopyPointerVector(DisplayChildVector *copy,
         VectorAllocator storageAllocator, copyAllocator;
         AllocPointerVectorStorage(copy, count, *MemClear(&storageAllocator, 1));
         MemClear(&copyAllocator, 1);
-        MemMove(copy->data + copy->size, other->data, count * sizeof(DisplayObject *));
+        memmove(copy->data + copy->size, other->data, count * sizeof(DisplayObject *));
         copy->size += count;
     }
     return copy;

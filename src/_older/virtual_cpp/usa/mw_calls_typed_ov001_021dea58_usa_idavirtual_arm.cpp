@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021dea58 ov001_021dea58_usa_idavirtual
+#define DrawSceneControls_021dea58 ov001_021dea58_usa_idavirtual
 /* NAMES END */
 typedef unsigned int u32;
 
@@ -19,7 +19,7 @@ struct MenuControl {
 };
 
 /* Calls virtual slot 8 of the main menu scene's control (meaning unknown). */
-extern "C" void  CallMember38Virtual08_021dea58(void *menu)
+extern "C" void  DrawSceneControls_021dea58(void *menu)
 {
   ((MenuControl *)((char *)menu + 0x38))->method_8();
 }

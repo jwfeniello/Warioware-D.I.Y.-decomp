@@ -6,7 +6,7 @@
 #define ArrayFreeElement target_0204f6e8
 #define gsifree target_0205122c
 #define ArraySetElement target_0204f73c
-#define gLastSocketError target_021cca7c
+#define gNonport target_021cca7c
 /* NAMES END */
 /* GameSpy's dynamic array (darray), which the network libraries use; the
  * member names are descriptive, not the library's. */
@@ -23,7 +23,7 @@ void ArrayFreeElement();     /* frees element i */
 void ArraySetElement();              /* copies a value to element i */
 void gsifree();
 /* The last library error: [1] the code RecordErrorCode keeps. */
-extern int gLastSocketError[];
+extern int gNonport[];
 
 /* Frees every element, the storage and the array. */
 void ArrayFree(DynamicArray *array) {
@@ -61,7 +61,7 @@ int RecordErrorCode(int result, int failure) {
 
     value = result;
     if (value < 0) {
-        gLastSocketError[1] = value;
+        gNonport[1] = value;
         value = failure;
     }
     return value;

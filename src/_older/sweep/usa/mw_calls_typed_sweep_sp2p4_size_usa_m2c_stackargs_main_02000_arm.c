@@ -7,7 +7,7 @@
 #define gMusicEditTrack target_021a2c48
 #define gTutorialScript target_021cc990
 #define gScriptOperands target_021cc99c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define ReadScriptU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
 /* NAMES END */
@@ -24,7 +24,7 @@ extern s32 gTypeInfoCGTSEditor;
 extern s32 gMusicEditTrack;
 extern s32 gTutorialScript;
 extern u32 gScriptOperands;
-s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+s32 __dynamic_cast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 u8 ReadScriptU8(void **, u8 *, u32 *);
 void * GetScriptVariableSlot(M2C_UNK *, u32);
 
@@ -41,7 +41,7 @@ s32 ScriptCmdWaitPrompt(void *arg0) {
     }
     var_r0 = M2C_FIELD(arg0, s32 **, 8);
     if (var_r0 != NULL) {
-        var_r0 = (s32 *) DynamicCast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, -1);
+        var_r0 = (s32 *) __dynamic_cast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, -1);
     }
     if (var_r0 != NULL) {
         temp_r0_2 = ((void *)var_r0) + 0x234B4;

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterView ov002_021e501c_usa_Function
 #define SetControlVisibility target_0200ea20
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define LoadViewBackgrounds target_021e69a8
 #define FinishListAnimations target_021ea6d4
 #define gSaveManager target_021a2d24
@@ -28,7 +28,7 @@
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 #include "wwdiy/shop.h"
 extern "C" {
-void *DynamicCast(void *, void *, void *, int);
+void *__dynamic_cast(void *, void *, void *, int);
 void AbortShelfLoad(void *);
 void SetViewDisplay(void *, int, int, int);
 void LoadViewBackgrounds(void *, int, int, int);
@@ -46,7 +46,7 @@ void OpenStageMenu(void *, int);
 void OpenSalesRanking(void *, int, int, int);
 void SetSceneTransitionMode(void *, int);
 void StartDisplayFade(void *, int, int, int, int);
-/* RTTI descriptors for DynamicCast: the control base class and the fade's
+/* RTTI descriptors for __dynamic_cast: the control base class and the fade's
  * class. */
 extern u8 gTypeInfoCDisplayObject[], typeinfo_CDisplayObjectFade[];
 extern int gShopOption;
@@ -85,7 +85,7 @@ struct Pos { int x, y; };
 extern "C" void EnterView(ShopScene *scene, void *control)
 {
     u8 *fade = (u8 *)control;
-    if (fade) fade = (u8 *)DynamicCast(fade, gTypeInfoCDisplayObject, typeinfo_CDisplayObjectFade, -1);
+    if (fade) fade = (u8 *)__dynamic_cast(fade, gTypeInfoCDisplayObject, typeinfo_CDisplayObjectFade, -1);
     AbortShelfLoad(&scene->shelf);
     if (!fade) return;
     u32 engines = ((SceneFade *)fade)->engines;

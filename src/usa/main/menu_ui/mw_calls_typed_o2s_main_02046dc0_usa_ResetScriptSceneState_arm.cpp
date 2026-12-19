@@ -7,7 +7,7 @@
 #define StopTouchPlayback target_02005b48
 #define SetEventNextLesson target_0204f410
 #define StopTutorialScript target_02034e08
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTutorialScript target_021cc990
 /* NAMES END */
@@ -60,7 +60,7 @@ extern "C" void EndTutorialScript(EventProc *proc) {
   gTouchInput[0x812] = 0;
   u8 *scene = (u8 *)proc->list.parent;
   if (scene)
-    scene = DynamicCast(scene, gTypeInfoCDisplayObject, gTypeInfoCEvent, -1);
+    scene = __dynamic_cast(scene, gTypeInfoCDisplayObject, gTypeInfoCEvent, -1);
   if (scene)
     SetEventNextLesson(scene, GetNextLessonFile(proc));
   StopTutorialScript(gTutorialScript);

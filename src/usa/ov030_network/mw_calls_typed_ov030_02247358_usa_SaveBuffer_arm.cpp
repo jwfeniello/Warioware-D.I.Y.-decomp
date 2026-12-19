@@ -1,33 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SaveBuffer ov030_02247358_usa_SaveBuffer
+#define NHTTPi_SaveBuf ov030_02247358_usa_SaveBuffer
+#define gNhttpBuffer target_02256294
+#define NHTTPi_memcpy target_022472a0
+#define NHTTPi_SocSend target_022471a4
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" {
-void target_0224606c(void *, int, int *, int *);
-int target_022460c8(void *, int *, int *);
-extern u8 target_02256294[];
-void target_022472a0(u8 *, u8 *, int);
-int target_022471a4(int *, void *, u8 *, int, int);
-}
-extern "C" int SaveBuffer(int *request, void *connection,
-                                             int *used, u8 *data, int size) {
-  int left = size;
-  while (left > 0) {
-    if (request[1])
-      return -1;
-    int n = 1024 - *used;
-    if (left <= n)
-      n = left;
-    target_022472a0(target_02256294 + *used, data, n);
-    *used += n;
-    data += n;
-    left -= n;
-    if (*used == 1024) {
-      int sent = target_022471a4(request, connection, target_02256294, 1024, 0);
-      if (sent <= 0)
-        return sent;
-      *used -= sent;
+#include "wwdiy/dwc_move.h"
+
+/* Puts data that is to be sent into gNhttpBuffer, and sends the buffer each
+ * time it is full. Returns `size`, or what the failed send returned. */
+extern "C" int NHTTPi_SaveBuf(HttpRequest *request, int socket, int *used, const void *source, int size)
+{
+    const u8 *data = (const u8 *)source;
+    int left = size;
+    while (left > 0) {
+        if (request->canceled)
+            return -1;
+        int n = 1024 - *used;
+        if (left <= n)
+            n = left;
+        NHTTPi_memcpy(gNhttpBuffer + *used, data, n);
+        *used += n;
+        data += n;
+        left -= n;
+        if (*used == 1024) {
+            int sent = NHTTPi_SocSend(request, socket, gNhttpBuffer, 1024, 0);
+            if (sent <= 0)
+                return sent;
+            *used -= sent;
+        }
     }
-  }
-  return size;
+    return size;
 }

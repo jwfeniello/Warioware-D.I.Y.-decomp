@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RotateSelectionBuffer ov017_021f131c_usa_RotateSelectionClockwise_v0
 #define AllocWithFlags target_02002730
-#define Copy32 target_02095540
+#define MIi_CpuCopy32 target_02095540
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
 typedef unsigned char u8;
@@ -9,7 +9,7 @@ typedef unsigned char u8;
 
 extern "C" {
 u8 *AllocWithFlags(int bytes, int flags);
-void Copy32(u8 *from, u8 *to, int bytes), FreeHeapLocked(u8 *);
+void MIi_CpuCopy32(u8 *from, u8 *to, int bytes), FreeHeapLocked(u8 *);
 }
 
 /* Half of a number, a negative odd one rounded down. */
@@ -37,6 +37,6 @@ extern "C" void RotateSelectionBuffer(GraphicsEditor *editor) {
     editor->rectY0 = centerY - ((unsigned)editor->selectionHeight >> 1);
     editor->rectX1 = editor->rectX0 + editor->selectionWidth - 1;
     editor->rectY1 = editor->rectY0 + editor->selectionHeight - 1;
-    Copy32(turned, editor->selectionPixels, bytes);
+    MIi_CpuCopy32(turned, editor->selectionPixels, bytes);
     FreeHeapLocked(turned);
 }

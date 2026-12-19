@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitMicrogameArchive main_0202e96c_usa_InitMicrogameArchive
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define IsCreationHeaderValid target_0202da58
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define InitGameSongPatterns target_020304f0
 #define ClearGameBackground target_020302c0
 /* NAMES END */
@@ -14,8 +14,8 @@
 extern "C" {
 extern u8 gCreationMagic[];  // "DSMIO_S"
 int IsCreationHeaderValid(u8 *);
-void MemFill32(int value, void *destination, int size), InitGameSongPatterns(u8 *),
-    MemCopyAsm(const void *source, void *destination, int size),
+void MIi_CpuClearFast(int value, void *destination, int size), InitGameSongPatterns(u8 *),
+    MI_CpuCopy8(const void *source, void *destination, int size),
     ClearGameBackground(u8 *);
 }
 
@@ -32,14 +32,14 @@ extern "C" int InitMicrogameArchive(u8 *game, const u8 *authorMac, int authorDay
   int i;
   if (IsCreationHeaderValid(game))
     return 0;
-  MemFill32(0, game, GAME_SIZE);
+  MIi_CpuClearFast(0, game, GAME_SIZE);
   InitGameSongPatterns(game);
-  MemCopyAsm(gCreationMagic, HEADER->magic, 8);
+  MI_CpuCopy8(gCreationMagic, HEADER->magic, 8);
   HEADER->version = CREATION_VERSION;
   HEADER->version2 = CREATION_VERSION;
   HEADER->kind = SAVE_KIND_GAME;
   SONG->tempo = MUSIC_TEMPO_DEFAULT;
-  MemCopyAsm(authorMac, HEADER->authorMac, 6);
+  MI_CpuCopy8(authorMac, HEADER->authorMac, 6);
   HEADER->authorCreatedDay = authorDay;
   HEADER->authorSaveId = authorSaveId;
   ClearGameBackground(game);

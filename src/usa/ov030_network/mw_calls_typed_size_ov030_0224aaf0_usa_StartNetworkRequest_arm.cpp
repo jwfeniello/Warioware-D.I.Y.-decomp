@@ -1,31 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartDeleteRecord_0224aaf0 ov030_0224aaf0_usa_StartNetworkRequest
-#define str_sakeDeleteRecord_failed_d target_02252344
+#define DWC_GdbDeleteRecordAsync ov030_0224aaf0_usa_StartNetworkRequest
+#define gGdb target_022568b0
+#define DWCi_GdbCheckStateForAsyncProcess target_0224b160
+#define gGdbRequest target_022568c0
+#define DWCi_GdbSakeRequestCallback target_0224b248
 #define sakeGetStartRequestResult target_020765b8
-#define Gdb_Printf target_0224b108
+#define DWCi_GdbPrintf target_0224b108
+#define str_sakeDeleteRecord_failed_d target_02252344
+#define DWCi_GdbHandleStartRequestResult target_0224b920
+#define DWCi_GdbSetAsyncStatus target_0224bc04
 /* NAMES END */
-extern "C" {
-extern void *target_022568b0;
-extern int target_022568c0[];
-extern char str_sakeDeleteRecord_failed_d[];
-void target_0224b248();
-int target_0224b160(int *), target_02076664(void *, int *, void (*)(), int),
-    sakeGetStartRequestResult(void *), target_0224b920(int, int);
-void Gdb_Printf(int, char *, int), target_0224bc04(int);
-}
+#include "wwdiy/dwc_move.h"
 
-extern "C" int StartDeleteRecord_0224aaf0(int x, int y) {
-  int result;
-  if (target_0224b160(&result))
-    return result;
-  int *const args = target_022568c0;
-  args[0] = x;
-  args[1] = y;
-  if (!target_02076664(target_022568b0, args, target_0224b248, 0)) {
-    int err = sakeGetStartRequestResult(target_022568b0);
-    Gdb_Printf(407, str_sakeDeleteRecord_failed_d, err);
-    return target_0224b920(3, err);
-  }
-  target_0224bc04(3);
-  return 0;
+/* Deletes a record of this player. */
+extern "C" int DWC_GdbDeleteRecordAsync(const char *table, int recordId)
+{
+    extern void *target_02076664(void *sake, GdbRequest *, SakeCallback, void *); /* sakeDeleteRecord */
+    int error;
+    if (DWCi_GdbCheckStateForAsyncProcess(&error))
+        return error;
+    GdbRequest *const request = &gGdbRequest;
+    request->remove.table = table;
+    request->remove.recordId = recordId;
+    if (!target_02076664(gGdb.sake, request, DWCi_GdbSakeRequestCallback, 0)) {
+        int sakeResult = sakeGetStartRequestResult(gGdb.sake);
+        DWCi_GdbPrintf(407, str_sakeDeleteRecord_failed_d, sakeResult);
+        return DWCi_GdbHandleStartRequestResult(GDB_DELETE_RECORD, sakeResult);
+    }
+    DWCi_GdbSetAsyncStatus(GDB_DELETE_RECORD);
+    return GDB_ERROR_NONE;
 }

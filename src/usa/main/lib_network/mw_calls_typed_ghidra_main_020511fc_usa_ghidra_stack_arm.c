@@ -1,18 +1,14 @@
+/* GameSpy common: allocation through the callback of gsiMemoryCallbacksSet. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gsimalloc main_020511fc_usa_ghidra_stack
-#define gLastSocketError target_021cca7c
+#define gNonport target_021cca7c
+#define gsiMemoryCallbacksSet target_020511e0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/gamespy.h"
 
-typedef int bool;
-extern u8 gLastSocketError[];
+extern GSNonportState gNonport;
 
-void gsimalloc(int arg0)
-
+void *gsimalloc(unsigned int size)
 {
-  (*(*(s32 (**)())(gLastSocketError+0x8)))(arg0);
-  return;
+    return (*gNonport.mallocCallback)(size);
 }
-

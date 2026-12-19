@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021df8a0 ov011_021df8a0_usa_idavirtual
+#define DrawSceneControls_021df8a0 ov011_021df8a0_usa_idavirtual
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 
@@ -20,7 +20,7 @@ struct VirtualInterface0 {
 
 /* Slot 9 of the staff roll's vtable: calls virtual slot 8 of its control
  * (meaning unknown). */
-extern "C" void CallMember38Virtual08_021df8a0(StaffRoll *scene)
+extern "C" void DrawSceneControls_021df8a0(StaffRoll *scene)
 {
   ((VirtualInterface0 *)&scene->base.control)->invoke();
 }

@@ -6,10 +6,10 @@
 #define AllocPointerArrayOrPanic target_02001e74
 #define InitVectorNode_02001e58 target_02001e58
 #define SwapVectorData target_02001c20
-#define Printf target_020aaedc
-#define AbortProgram target_020a78d0
-#define DestructAndReturnSelf_020a8cb0 target_020a8cb0
-#define MemCopyBytes target_020a8c44
+#define printf target_020aaedc
+#define abort target_020a78d0
+#define memset target_020a8cb0
+#define memcpy target_020a8c44
 #define gVectorLengthErrorText target_020bfd68
 /* NAMES END */
 #include "wwdiy/system.h"
@@ -45,9 +45,9 @@ void MemClear(char *, int);
 U GetPointerVectorCapacity(Vec *, U);
 Child **AllocPointerArrayOrPanic(U *, U, int);
 void InitVectorNode_02001e58(Temp *), SwapVectorSizes(U *, U *),
-    SwapVectorData(Child ***, Child ***), Printf(char *),
-    AbortProgram(), DestructAndReturnSelf_020a8cb0(void *, int, U),
-    MemCopyBytes(void *, void *, U);
+    SwapVectorData(Child ***, Child ***), printf(char *),
+    abort(), memset(void *, int, U),
+    memcpy(void *, void *, U);
 extern char gVectorLengthErrorText[];     /* the vector length error message */
 }
 
@@ -79,8 +79,8 @@ AttachChildToVector_0200189c(Tree *tree, Child *volatile child, ...) {
     U cap = GetPointerVectorCapacity(&v, v.size + 1 - v.cap);
     MemClear(&tag[2], 1);
     if (cap > POINTER_VECTOR_MAX) {
-      Printf(gVectorLengthErrorText);
-      AbortProgram();
+      printf(gVectorLengthErrorText);
+      abort();
     }
     grown.data = AllocPointerArrayOrPanic(grown.allocator, cap, 0);
     grown.cap = cap;
@@ -93,8 +93,8 @@ AttachChildToVector_0200189c(Tree *tree, Child *volatile child, ...) {
     MemClear(&tag[4], 1);
     int count = ((char *)end - (char *)begin) / 4;
     grown.start -= count;
-    MemCopyBytes(grown.data + grown.start, begin, count * 4);
-    DestructAndReturnSelf_020a8cb0(begin, 0, count * 4);
+    memcpy(grown.data + grown.start, begin, count * 4);
+    memset(begin, 0, count * 4);
     grown.size += count;
     MemClear(&tag[5], 1);
     v.size = 0;

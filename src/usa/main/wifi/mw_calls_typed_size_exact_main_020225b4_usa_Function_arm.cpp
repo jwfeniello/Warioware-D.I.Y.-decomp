@@ -31,10 +31,11 @@
 #define GetReportedErrorState target_0202364c
 #define GetReportedErrorCode target_02023664
 #define ClassifyConnectionError target_02023684
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define GetUserDataFlags target_02024770
 #define DWC_GetGsProfileId target_02245634
 #define PublishFriendList target_02024fd8
+#define DWC_NdGetProgress target_02216c7c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -72,11 +73,11 @@ u8 IsTransferIdleState(...);
 u32 GetReportedErrorState(...);
 u32 GetReportedErrorCode(...);
 u32 ClassifyConnectionError(...);
-void MemCopyAsm(...);
+void MI_CpuCopy8(...);
 u32 GetUserDataFlags(...);
 u32 DWC_GetGsProfileId(...);
 void PublishFriendList(...);
-void target_02216c7c(...);
+void DWC_NdGetProgress(...);
 }
 
 /* Exchanges requests and status between the game and the worker; it runs
@@ -246,7 +247,7 @@ extern "C" void ExchangeTransferRequests(TransferWorker *worker) {
     worker->statusErrorDisconnects = worker->errorDisconnects;
     worker->statusErrorClass = ClassifyConnectionError(worker);
     if (worker->userData != 0 && worker->statusUserData != 0) {
-        MemCopyAsm(worker->userData, worker->statusUserData, sizeof(TransferUserData));
+        MI_CpuCopy8(worker->userData, worker->statusUserData, sizeof(TransferUserData));
     }
     worker->statusFlag4 = (GetUserDataFlags(worker) & 4) != 0;
     worker->status31C8 = DWC_GetGsProfileId(worker->userData, worker->selfFriend);
@@ -257,7 +258,7 @@ extern "C" void ExchangeTransferRequests(TransferWorker *worker) {
     worker->statusFC7 = worker->unknownFC7;
     worker->statusFCC = worker->unknownFCC;
     if (worker->statusOperationBRunning) {
-        target_02216c7c(&worker->status31EC, &worker->status31F0);
+        DWC_NdGetProgress(&worker->status31EC, &worker->status31F0);
     }
     worker->statusOperationCRunning = worker->operationC.running;
     worker->statusOperationCReady = (worker->operationC.idle != 0 && worker->operationC.enabled == 0);

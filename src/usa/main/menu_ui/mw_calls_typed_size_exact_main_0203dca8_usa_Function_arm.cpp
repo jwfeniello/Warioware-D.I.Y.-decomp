@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressShelfItem main_0203dca8_usa_Function
 #define gTouchInput target_020c97d8
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define GetShelfSlotX target_020402fc
 #define GetShelfSlotY target_02040340
 #define GetTouchHistoryEntry target_02005950
@@ -31,7 +31,7 @@ extern "C" {
 extern u8 gTouchInput[];
 extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
 extern SceneCallback gNoCallback;
-extern u8 gTypeInfoCDisplayObject[];              /* RTTI of the control classes (DynamicCast to CSprite) */
+extern u8 gTypeInfoCDisplayObject[];              /* RTTI of the control classes (__dynamic_cast to CSprite) */
 extern u8 gTypeInfoCSprite[];
 /* The position of slot `column` (0-17) of `page` on the strip; the extra
  * slot's position for page >= pageCount. GetShelfSlotX returns x,
@@ -43,7 +43,7 @@ s32 GetDisplayObjectY(void *control);
 s32 GetDisplayObjectX(void *control);
 s16 *GetTouchHistoryEntry(u8 *touch, s32 index);
 void SetMotionOffset(MenuSprite *sprite, s32 x, s32 y);
-MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
+MenuSprite *__dynamic_cast(MenuSprite *object, void *from, void *to, s32 offset);
 void SetControlVisibility(void *control, s32 visible);
 void PlaceDisplayObject(void *control, s32 x, s32 y);
 void PlaySoundOnce(u8 *sound, s32 id);
@@ -110,7 +110,7 @@ extern "C" void PressShelfItem(Shelf *shelf, MenuSprite *item)
         item->done = gNoCallback;
         MenuSprite *sprite = item;
         if (sprite != 0) {
-            sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+            sprite = __dynamic_cast(sprite, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
         }
         sprite->attributes = (sprite->attributes & ~SCENE_SPRITE_PRIORITY_MASK) | SCENE_SPRITE_PRIORITY_MASK;
         SetControlVisibility(&shelf->originMark, slot != shelf->pageCount * SHELF_PAGE_SLOTS);

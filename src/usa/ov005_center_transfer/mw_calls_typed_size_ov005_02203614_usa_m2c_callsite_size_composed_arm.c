@@ -7,7 +7,7 @@
 #define GetTransferHolder target_020263b8
 #define gMainHeap target_020c88a0
 #define GX_VBlankIntr target_0208fd10
-#define EnableIrq target_02094b58
+#define OS_EnableInterrupts target_02094b58
 #define PM_SetLCDPower target_0209c234
 #define EnableInterrupts_021ea1ec target_021ea1ec
 #define ReturnToPreviousScene target_020022b0_a2
@@ -30,7 +30,7 @@ extern s32 gTouchInput;
 extern s32 gSound;
 extern s32 gMainHeap;
 s32 GX_VBlankIntr();
-s32 EnableIrq();
+s32 OS_EnableInterrupts();
 s32 OS_WaitVBlankIntr();
 s32 PM_SetLCDPower();
 u16 EnableInterrupts_021ea1ec();
@@ -71,7 +71,7 @@ void RunWfcSettings(SceneBase *scene) {
     Transfer_RunWfcSetup(worker, (s32) &frame.config, 1, 0, last);
     GX_VBlankIntr(1);
     EnableInterrupts_021ea1ec();
-    EnableIrq();
+    OS_EnableInterrupts();
     StartTouchSampling(&gTouchInput);
     InitSoundStreamHeapAndThread(&gSound);
     *(s32 *) ((unsigned char *) gScreens + MAIN_BRIGHTNESS) = 0x10;

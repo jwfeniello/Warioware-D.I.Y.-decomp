@@ -42,7 +42,7 @@ void target_0200ea20(void *control, int visible);                               
  * others. */
 extern "C" {
 extern u8 target_020c0544[];                 /* gTypeInfoCDisplayObject */
-u8 *target_020b6384(void *object, const void *from, const void *to, int hint); /* DynamicCast */
+u8 *target_020b6384(void *object, const void *from, const void *to, int hint); /* __dynamic_cast */
 }
 extern "C" {
 extern u8 gTypeInfoIMenuBase[], gTypeInfoCTutorialBalloon[], gTypeInfoCGTHome[], gTypeInfoCGTCEditor[],

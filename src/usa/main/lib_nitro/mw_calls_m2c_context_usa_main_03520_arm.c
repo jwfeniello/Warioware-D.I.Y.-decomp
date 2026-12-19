@@ -3,42 +3,41 @@
 #define NNS_SndStrmStop main_0208cb70_usa_context
 #define InitPlayer target_0208c834
 #define stream_ForceStopStrm target_0208cbf8
-#define SendSoundCommand2 target_02095ec4
-#define SendSoundCommand9 target_02095fac
-#define GetSoundStatusLocked target_0209681c
+#define SND_PrepareSeq target_02095ec4
+#define SND_SetTrackAllocatableChannel target_02095fac
+#define SND_GetCurrentCommandTag target_0209681c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- InitPlayer();
- stream_ForceStopStrm();
- SendSoundCommand2();
- SendSoundCommand9();
-extern s32 GetSoundStatusLocked();
+extern void InitPlayer(SndSeqPlayer *player);
+extern void stream_ForceStopStrm(void *stream);
+extern void SND_PrepareSeq(int playerNo, void *sequence, u32 offset, void *bank);
+extern void SND_SetTrackAllocatableChannel(int playerNo, u32 trackMask, u32 channels);
+extern u32 SND_GetCurrentCommandTag(void);
 
-void NNSi_SndPlayerStartSeq(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_r2;
-    void *temp_r4;
+/* Hands a sequence to the ARM7, limited to the channels its player may use. */
+void NNSi_SndPlayerStartSeq(SndSeqPlayer *sequence, void *data, u32 offset, void *bank) {
+    SndPlayer *player = sequence->player;
 
-    temp_r4 = M2C_FIELD(arg0, void **, 4);
-    SendSoundCommand2((s32) M2C_FIELD(arg0, u8 *, 0x3C), arg1, arg2, arg3);
-    temp_r2 = M2C_FIELD(temp_r4, s32 *, 0x1C);
-    if (temp_r2 != 0) {
-        SendSoundCommand9((s32) M2C_FIELD(arg0, u8 *, 0x3C), 0xFFFF, temp_r2);
+    SND_PrepareSeq(sequence->playerNo, data, offset, bank);
+    if (player->allocatableChannels != 0) {
+        SND_SetTrackAllocatableChannel(sequence->playerNo, 0xFFFF, player->allocatableChannels);
     }
-    InitPlayer(arg0);
-    M2C_FIELD(arg0, s32 *, 0x30) = GetSoundStatusLocked();
-    M2C_FIELD(arg0, s8 *, 0x2F) = 1;
-    M2C_FIELD(arg0, s8 *, 0x2C) = 1;
+    InitPlayer(sequence);
+    sequence->commandTag = SND_GetCurrentCommandTag();
+    sequence->startFlag = TRUE;
+    sequence->status = 1;
 }
 
-void NNS_SndStrmStop(void *arg0) {
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0x24) << 0x1F) >> 0x1F) == 0) {
+typedef struct SndStream {
+    u8 unused00[0x24];
+    s32 active : 1;                /* 0x24 */
+} SndStream;
+
+/* Ends a stream if it plays. */
+void NNS_SndStrmStop(SndStream *stream) {
+    if (!stream->active) {
         return;
     }
-    stream_ForceStopStrm((s32 **) arg0);
+    stream_ForceStopStrm(stream);
 }
-

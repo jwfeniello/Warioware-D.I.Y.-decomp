@@ -1,34 +1,36 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RestartSearch ov030_0220e124_usa_RestartSearch
+#define DWCi_AC_SearchReStart ov030_0220e124_usa_RestartSearch
 #define OS_GetTick target_02094654
+#define SearchChannelAsync target_0220e770
+#define gAnyBssid target_020ba8c8
 #define DWCi_AC_GetMemPtr target_0220c9b8
-#define UnsignedLongLongDivide target_020b3f00
+#define gAnySsid target_020ba8d0
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned long long u64;
-extern "C" u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
-extern "C" void target_0220e770(void *, void *, int, int);
-extern "C" u8 *DWCi_AC_GetMemPtr(int);
-extern "C" u8 target_020ba8c8[], target_020ba8d0[];
-extern "C" void RestartSearch(int mode) {
-  u8 *state = DWCi_AC_GetMemPtr(16);
-  switch (mode) {
-  case 3:
-    *(u64 *)(state + 0xcb0) = OS_GetTick();
-    target_0220e770(target_020ba8c8, target_020ba8d0,
-                    *(signed char *)(state + 0xd11), 0x200000);
+#include "wwdiy/dwc_core.h"
+
+extern "C" u64 OS_GetTick();
+extern "C" void SearchChannelAsync(void *bssid, void *ssid, int channel, int options);
+extern "C" AcSearchWork *DWCi_AC_GetMemPtr(int);
+extern "C" u8 gAnyBssid[], gAnySsid[];
+
+/* Goes on with one of the three searches after a connection that failed. */
+extern "C" void DWCi_AC_SearchReStart(int phase) {
+  AcSearchWork *search = DWCi_AC_GetMemPtr(AC_MEM_SEARCH);
+  switch (phase) {
+  case AC_PHASE_SEARCH_AROUND:
+    search->startTick = OS_GetTick();
+    SearchChannelAsync(gAnyBssid, gAnySsid, search->channel, 0x200000);
     break;
-  case 4: {
-    *(u64 *)(state + 0xcb0) = OS_GetTick();
-    int offset = state[0xd0f] * 0xc0;
-    target_0220e770(state + 0x474 + offset, state + 0x47c + offset,
-                    *(unsigned short *)(state + offset + 0x4a6) - 1, 0x300000);
+  case AC_PHASE_SEARCH_DIFFER_CHANNEL: {
+    search->startTick = OS_GetTick();
+    int offset = search->targetNo * sizeof(AcBeacon);
+    SearchChannelAsync(search->beacons[0].bssid + offset, search->beacons[0].ssid + offset,
+                       ((AcSearchWork *)((u8 *)search + offset))->beacons[0].channel - 1, 0x300000);
     break;
   }
-  case 5:
-    *(u64 *)(state + 0xcb0) = OS_GetTick();
-    target_0220e770(target_020ba8c8, state + 0x304 + state[0xd0f] * 36,
-                    *(signed char *)(state + 0xd11), 0x300000);
+  case AC_PHASE_SEARCH_STEALTH:
+    search->startTick = OS_GetTick();
+    SearchChannelAsync(gAnyBssid, search->targets[search->targetNo].ssid, search->channel, 0x300000);
     break;
   }
 }

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateAnimationFrameHighlight ov017_021f9e10_usa_UpdateAnimationFrameHighlight
 #define gGraphicsSelectorObject target_021a2ba4
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gSaveManagerHigh target_021cad24
 #define gTypeInfoCDisplayObject target_020c0544
@@ -15,9 +15,9 @@ typedef unsigned char u8;
 extern "C" {
 extern int gGraphicsSelectorObject; /* object of the animation selector */
 extern GraphicsAppState gSaveManagerHigh;
-extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* type descriptors for DynamicCast */
+extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* type descriptors for __dynamic_cast */
 int GetObjectArtFrameCount(void *, int, int); /* frame count of an animation */
-GraphicsWidget *DynamicCast(GraphicsWidget *, void *, void *, int);
+GraphicsWidget *__dynamic_cast(GraphicsWidget *, void *, void *, int);
 void DrawObjectFrameTilePreview(GraphicsWidget *, GraphicsSurface *, int, int, int),
     SetSpriteAnimationIndex(u8 *, short);
 }
@@ -40,7 +40,7 @@ extern "C" void UpdateAnimationFrameHighlight(GraphicsObjectMenu *menu,
                                gGraphicsSelectorObject, animation);
   int frame = (*(unsigned *)widget->motion >> 12) % frames;
   if (widget)
-    widget = DynamicCast(widget, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    widget = __dynamic_cast(widget, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   DrawObjectFrameTilePreview(widget, &menu->animationPreviews[animation], gGraphicsSelectorObject, animation,
                   frame);
   /* the marks taken as rows of four: indexing frameMarks[animation * 4]

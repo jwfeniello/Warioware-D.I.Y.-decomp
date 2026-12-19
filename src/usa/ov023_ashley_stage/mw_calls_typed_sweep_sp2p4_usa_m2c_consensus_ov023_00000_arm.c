@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructAshleyStage ov023_021e8080_usa_m2c_consensus_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
 #define ConstructTilemap target_02008c18
@@ -29,7 +29,7 @@ void *ConstructPlayScene(void *, void *);
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
 void ConstructTilemap(void *);
-void ConstructArrayElements(void *, int count, int size, void *construct, void *destruct);
+void __cxa_vec_ctor(void *, int count, int size, void *construct, void *destruct);
 
 /* Ashley's stage: the constructor. Constructs the play scene and the
  * members; nothing is loaded yet (AshleyStage_SetUp does). */
@@ -39,29 +39,29 @@ void *ConstructAshleyStage(AshleyStage *stage) {
     stage->play.vtable = &vtable_CGPAs_021f00e8;
     stage->virtualBase = &vtable_CGPAs_021f0248;
     *(void **)stage->play.control = &vtable_CGPAs;
-    ConstructArrayElements(stage->demoImages, ASHLEY_DEMO_IMAGES, sizeof(CanvasSurface),
+    __cxa_vec_ctor(stage->demoImages, ASHLEY_DEMO_IMAGES, sizeof(CanvasSurface),
                            ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(&stage->blankTile);
-    ConstructArrayElements(stage->mainScreens, ASHLEY_MAIN_SCREENS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->mainScreens, ASHLEY_MAIN_SCREENS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->subScreens, ASHLEY_SUB_SCREENS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->subScreens, ASHLEY_SUB_SCREENS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->mainDemoScreens, ASHLEY_MAIN_DEMO_SCREENS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->mainDemoScreens, ASHLEY_MAIN_DEMO_SCREENS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->subDemoScreens, ASHLEY_SUB_DEMO_SCREENS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->subDemoScreens, ASHLEY_SUB_DEMO_SCREENS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->boutiqueScreens, ASHLEY_BOUTIQUE_SCREENS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->boutiqueScreens, ASHLEY_BOUTIQUE_SCREENS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->scoreDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
+    __cxa_vec_ctor(stage->scoreDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
                            ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(stage->books, STAGE_MAX_LIVES, sizeof(SceneSprite), ConstructSpriteB,
+    __cxa_vec_ctor(stage->books, STAGE_MAX_LIVES, sizeof(SceneSprite), ConstructSpriteB,
                            DestructSprite);
     ConstructSpriteB(&stage->caption);
-    ConstructArrayElements(stage->captionTrail, 3, sizeof(SceneSprite), ConstructSpriteB,
+    __cxa_vec_ctor(stage->captionTrail, 3, sizeof(SceneSprite), ConstructSpriteB,
                            DestructSprite);
-    ConstructArrayElements(stage->extras, 4, sizeof(SceneSprite), ConstructSpriteB,
+    __cxa_vec_ctor(stage->extras, 4, sizeof(SceneSprite), ConstructSpriteB,
                            DestructSprite);
-    ConstructArrayElements(stage->stars, ASHLEY_STARS, sizeof(SceneSprite), ConstructSpriteB,
+    __cxa_vec_ctor(stage->stars, ASHLEY_STARS, sizeof(SceneSprite), ConstructSpriteB,
                            DestructSprite);
     ConstructSpriteB(&stage->ashleyHead);
     ConstructSpriteB(&stage->red);

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMusicArrangeScene ov013_021de808_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructMusicArrangeSceneDeleting ov013_021dea8c_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestructSoundPlayer target_02005b70
@@ -43,7 +43,7 @@ void *DestructImageBuffer(void *);
 void *DestructTilemap(void *);
 void *DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, int, int, void *);
+void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseSceneResources_021dffd4(void *);
 
 /* The members in reverse order of construction, then the scene base. */
@@ -59,31 +59,31 @@ void ReleaseSceneResources_021dffd4(void *);
     DestructSoundPlayer((home)->fade.sound);                                             \
     DestructMotion((home)->fade.motion);                                             \
     DestructSavingWindow(&(home)->savingWindow);                                     \
-    DestroyArray((home)->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite), DestructSprite); \
+    __cxa_vec_cleanup((home)->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->patternList);                                  \
-    DestroyArray((home)->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite), DestructSprite); \
+    __cxa_vec_cleanup((home)->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->timeList);                                     \
-    DestroyArray((home)->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite), DestructSprite); \
+    __cxa_vec_cleanup((home)->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->topList);                                      \
-    DestroyArray(&(home)->nameButton, 1, sizeof(RecordHomeSprite), DestructSprite); \
+    __cxa_vec_cleanup(&(home)->nameButton, 1, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->nameList);                                     \
-    DestroyArray((home)->editButtons, 2, sizeof(RecordHomeSprite), DestructSprite); \
+    __cxa_vec_cleanup((home)->editButtons, 2, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->editList);                                     \
-    DestroyArray(&(home)->makeButton, 1, sizeof(RecordHomeSprite), DestructSprite); \
+    __cxa_vec_cleanup(&(home)->makeButton, 1, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->makeList);                                     \
-    DestroyArray((home)->titleSprites, 2, sizeof(RecordHomeSprite), DestructSprite); \
+    __cxa_vec_cleanup((home)->titleSprites, 2, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->titleList);                                    \
-    DestroyArray((home)->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite), DestructSprite); \
+    __cxa_vec_cleanup((home)->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->barList);                                      \
-    DestroyArray((home)->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite), DestructSprite); \
+    __cxa_vec_cleanup((home)->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->menuList);                                     \
-    DestroyArray((home)->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab), DestructDisplayButton); \
+    __cxa_vec_cleanup((home)->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab), DestructDisplayButton); \
     DestructRadioButtonContainer(&(home)->pageTabGroup);                                 \
     DestructSoundPlayer(&(home)->sound2580);                                             \
     DestructSoundPlayer(&(home)->effectSound);                                           \
     DestructSoundPlayer(&(home)->rhythmSound);                                           \
-    DestroyArray((home)->trackSounds, MUSIC_MELODIC_TRACKS, sizeof(MusicSound), DestructSoundPlayer); \
-    DestroyArray((home)->pageBackgrounds, RECORD_HOME_PAGES, sizeof((home)->pageBackgrounds[0]), DestructTilemap); \
+    __cxa_vec_cleanup((home)->trackSounds, MUSIC_MELODIC_TRACKS, sizeof(MusicSound), DestructSoundPlayer); \
+    __cxa_vec_cleanup((home)->pageBackgrounds, RECORD_HOME_PAGES, sizeof((home)->pageBackgrounds[0]), DestructTilemap); \
     DestructTilemap((home)->windowFrameAlt);                                       \
     DestructTilemap((home)->windowFrame);                                          \
     DestructImageBuffer(&(home)->windowImage);                                          \

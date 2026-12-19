@@ -1,51 +1,55 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DisplaySetupRow ov030_0222d038_usa_DisplaySetupRow
+#define keyboard10_disp ov030_0222d038_usa_DisplaySetupRow
+#define gDwcUtilNumberPad target_022556c0
+#define gNumberPadRowCounts target_0224e8d4
+#define gNumberPadKeyPositions target_0224e926
+#define gNumberPadArrowPositions target_0224e8fc
+#define gNumberPadButtonPositions target_0224e904
+#define DWCi_FNTlDisp target_022433bc
 #define DWCi_CELLlSetEffect target_0224241c
 #define DWCi_CELLlSetPosition target_02242540
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-
-struct Five {
-    u8 count[5];
-};
-
-struct Layout {
-    char pad[16];
-    Five actors, sprites, extras;
-};
+#include "wwdiy/dwc_util.h"
 
 extern "C" {
-extern Layout target_0224e8d4;
-extern u16 target_0224e926[], target_0224e8fc[], target_0224e904[];
-extern unsigned **target_022556c0;
-void target_022433bc(void *, int, int, void *, int);
-void DWCi_CELLlSetEffect(void *, int, int, int);
-void DWCi_CELLlSetPosition(void *, int, int, int);
-}
+/* How many of something each of the five rows has. */
+struct RowCounts {
+    u8 count[5];
+};
+/* From the size of a key at 0x0224e8d4 on. */
+struct NumberPadLayout {
+    char unused00[16];
+    RowCounts buttons, keys, arrows;
+};
+extern NumberPadLayout gNumberPadRowCounts;
+extern u16 gNumberPadKeyPositions[], gNumberPadArrowPositions[], gNumberPadButtonPositions[];
 
-extern "C" void DisplaySetupRow(int row, int y) {
-    Five sprites = target_0224e8d4.sprites, extras = target_0224e8d4.extras,
-         actors = target_0224e8d4.actors;
-    int base = row * 3;
-    for (int i = 0; i < sprites.count[row]; i++) {
-        int n = base + i;
-        unsigned x = target_0224e926[n * 2];
-        *target_022556c0[n + 4] &= 0xc1fffcff;
-        *target_022556c0[n + 4] =
-            (*target_022556c0[n + 4] & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
+/* Puts a row of the number pad at a height: rows 0-3 the keys, with the
+ * digits and the arrows on them, row 4 the two buttons. */
+void keyboard10_disp(int row, int y) {
+    RowCounts keys = gNumberPadRowCounts.keys, arrows = gNumberPadRowCounts.arrows,
+         buttons = gNumberPadRowCounts.buttons;
+    int first = row * 3;
+    for (int i = 0; i < keys.count[row]; i++) {
+        int key = first + i;
+        unsigned x = gNumberPadKeyPositions[key * 2];
+        gDwcUtilNumberPad->keys[key]->position &= DWC_UTIL_SPRITE_SHOWN;
+        gDwcUtilNumberPad->keys[key]->position =
+            (gDwcUtilNumberPad->keys[key]->position & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
     }
     if (row < 4)
-        target_022433bc(target_022556c0[row], target_0224e926[base * 2], y,
-                        target_022556c0[row + 18], 2);
-    for (int i = 0; i < extras.count[row]; i++) {
-        unsigned x = target_0224e8fc[i * 2];
-        *target_022556c0[i + 14] &= 0xc1fffcff;
-        *target_022556c0[i + 14] =
-            (*target_022556c0[i + 14] & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
+        DWCi_FNTlDisp(gDwcUtilNumberPad->rowTexts[row], gNumberPadKeyPositions[first * 2], y,
+                      ((DwcUtilCells **)gDwcUtilNumberPad)[row + 18], 2);     /* rowCells[row] */
+    for (int i = 0; i < arrows.count[row]; i++) {
+        unsigned x = gNumberPadArrowPositions[i * 2];
+        gDwcUtilNumberPad->arrows[i]->position &= DWC_UTIL_SPRITE_SHOWN;
+        gDwcUtilNumberPad->arrows[i]->position =
+            (gDwcUtilNumberPad->arrows[i]->position & 0xfe00ff00) | (y & 255) | ((x & 511) << 16);
     }
-    for (int i = 0; i < actors.count[row]; i++) {
-        DWCi_CELLlSetEffect(target_022556c0[i + 16], -1, 0, 0);
-        DWCi_CELLlSetPosition(target_022556c0[i + 16], -1, target_0224e904[i * 2], y);
+    for (int i = 0; i < buttons.count[row]; i++) {
+        DWCi_CELLlSetEffect(gDwcUtilNumberPad->buttons[i], -1, 0, 0);
+        DWCi_CELLlSetPosition(gDwcUtilNumberPad->buttons[i], -1, gNumberPadButtonPositions[i * 2], y);
     }
+}
+
 }

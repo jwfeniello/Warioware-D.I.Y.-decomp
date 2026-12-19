@@ -1,24 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupExceptionCatchInfo main_020b5d14_usa_typed
+#define FillCatchInfo main_020b5d14_usa_typed
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/nitro_libs.h"
 
-void  SetupExceptionCatchInfo(unsigned char **a1, int a2, int a3)
-{
-  unsigned char *v3; 
+/* Fills in what the catch block gets. A type name that starts with '*' is that
+ * of a pointer to a class: then the pointer is adjusted to the base class,
+ * otherwise the address of the object is. */
+void FillCatchInfo(ThrowState *state, int frameOffset, int baseOffset) {
+    CatchInfo *caught = (CatchInfo *)(state->frame + frameOffset);
 
-  v3 = &a1[6][a2];
-  *(u32 *)v3 = a1[1];
-  *((u32 *)v3 + 1) = *a1;
-  *((u32 *)v3 + 2) = a1[2];
-  if ( **a1 == 42 )
-  {
-    *((u32 *)v3 + 3) = v3 + 16;
-    *((u32 *)v3 + 4) = *(u32 *)a1[1] + a3;
-  }
-  else
-  {
-    *((u32 *)v3 + 3) = &a1[1][a3];
-  }
+    caught->object = state->object;
+    caught->type = state->type;
+    caught->destructor = state->destructor;
+    if (*(u8 *)state->type == '*') {
+        caught->caught = &caught->caughtPointer;
+        caught->caughtPointer = (void *)(*(u32 *)state->object + baseOffset);
+    } else {
+        caught->caught = (u8 *)state->object + baseOffset;
+    }
 }
-

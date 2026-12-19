@@ -1,130 +1,110 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define fwrite main_020a8200_usa_stack_v0
-#define FileSetOrientation target_020ad0b8
-#define ResetBitStreamState target_020a7c68
+#define fwide target_020ad0b8
+#define __prep_buffer target_020a7c68
 #define __flush_buffer target_020a7d24
-#define MemRChr target_020a8cf0
+#define __memrchr target_020a8cf0
+#define memcpy target_020a8c44
 /* NAMES END */
 #pragma optimize_for_size off
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-typedef struct {
-    unsigned int open_mode : 2;
-    unsigned int io_mode : 3;
-    unsigned int buffer_mode : 2;
-    unsigned int file_kind : 3;
-    unsigned int file_orientation : 2;
-    unsigned int binary_io : 1;
-} __file_modes;
+int fwide(StdioFile *file, int orientation);
+u8 *__memrchr(const u8 *data, int value, u32 size);
+void __prep_buffer(StdioFile *file);
+int __flush_buffer(StdioFile *file, u32 *written);
+void *memcpy(void *destination, const void *source, unsigned int size);
 
-typedef struct {
-    unsigned int io_state : 3;
-    unsigned int free_buffer : 1;
-    unsigned char eof;
-    unsigned char error;
-} __file_state;
+/* An error ends the use of the buffer. */
+#define FAIL(file) ((file)->state.error = TRUE, (file)->bufferLength = 0)
 
-typedef struct _FILE {
-    u32 handle;
-    __file_modes mode;
-    __file_state state;
-    u32 x10;
-    u32 x14;
-    u32 x18;
-    u8 *buffer;
-    u32 buffer_size;
-    u8 *buffer_ptr;
-    u32 buffer_len;
-} FILE;
+/* Writes `count` items of `size` bytes and returns how many were written.
+ * Text and buffered files go through the buffer, which is written out when it
+ * is full and, with line buffering, at each line end. Everything else is
+ * written straight from the caller's memory, which takes the buffer's place
+ * for a moment. */
+u32 fwrite(const void *data, u32 size, u32 count, StdioFile *file) {
+    u8 *source;
+    u32 part;
+    u32 left;
+    u32 written;
+    int failed;
+    int useBuffer;
+    u8 *lineEnd;
 
-int FileSetOrientation(FILE *file, int mode);
-u8 *MemRChr(const u8 *p, int c, u32 n);
-void ResetBitStreamState(FILE *file);
-int __flush_buffer(FILE *file, u32 *count);
-void *memcpy(void *dst, const void *src, unsigned int n);
-
-u32 fwrite(const void *ptr, u32 memb_size, u32 num_memb, FILE *file)
-{
-    u8 *write_ptr;
-    u32 num_bytes, bytes_to_go, bytes_written;
-    int ioresult;
-    int always_buffer;
-    u8 *newline;
-
-    if (FileSetOrientation(file, 0) == 0)
-        FileSetOrientation(file, -1);
-
-    bytes_to_go = memb_size * num_memb;
-
-    if (!bytes_to_go || file->state.error || file->mode.file_kind == 0)
-        return 0;
-
-    always_buffer = !file->mode.binary_io || file->mode.buffer_mode == 2 || file->mode.buffer_mode == 1;
-
-    if (file->state.io_state == 0 && (file->mode.io_mode & 2)) {
-        file->state.io_state = 1;
-        ResetBitStreamState(file);
+    if (fwide(file, 0) == 0) {
+        fwide(file, -1);
     }
-
-    if (file->state.io_state != 1) {
-        file->state.error = 1;
-        file->buffer_len = 0;
+    left = size * count;
+    if (!left || file->state.error || file->mode.kind == STDIO_CLOSED) {
         return 0;
     }
+    useBuffer = !file->mode.binary || file->mode.buffering == STDIO_FULLY_BUFFERED ||
+                file->mode.buffering == STDIO_LINE_BUFFERED;
+    if (file->state.phase == STDIO_IDLE && (file->mode.access & STDIO_WRITE)) {
+        file->state.phase = STDIO_WRITING;
+        __prep_buffer(file);
+    }
+    if (file->state.phase != STDIO_WRITING) {
+        FAIL(file);
+        return 0;
+    }
+    source = (u8 *)data;
+    written = 0;
 
-    write_ptr = (u8 *)ptr;
-    bytes_written = 0;
-
-    if (bytes_to_go && (file->buffer_ptr != file->buffer || always_buffer)) {
-        file->buffer_len = file->buffer_size - (file->buffer_ptr - file->buffer);
+    if (left && (file->bufferPosition != file->buffer || useBuffer)) {
+        file->bufferLength = file->bufferSize - (file->bufferPosition - file->buffer);
         do {
-            newline = 0;
-            num_bytes = file->buffer_len;
-            if (num_bytes > bytes_to_go)
-                num_bytes = bytes_to_go;
-            if (file->mode.buffer_mode == 1 && num_bytes)
-                if ((newline = MemRChr(write_ptr, '\n', num_bytes)) != 0)
-                    num_bytes = newline + 1 - write_ptr;
-            if (num_bytes) {
-                memcpy(file->buffer_ptr, write_ptr, num_bytes);
-                write_ptr += num_bytes;
-                bytes_to_go -= num_bytes;
-                file->buffer_ptr += num_bytes;
-                file->buffer_len -= num_bytes;
+            lineEnd = NULL;
+            part = file->bufferLength;
+            if (part > left) {
+                part = left;
             }
-            if (!file->buffer_len || newline != 0 || file->mode.buffer_mode == 0) {
-                ioresult = __flush_buffer(file, 0);
-                if (ioresult) {
-                    file->state.error = 1;
-                    file->buffer_len = 0;
-                    bytes_to_go = 0;
+            if (file->mode.buffering == STDIO_LINE_BUFFERED && part) {
+                lineEnd = __memrchr(source, '\n', part);
+                if (lineEnd != NULL) {
+                    part = lineEnd + 1 - source;
+                }
+            }
+            if (part) {
+                memcpy(file->bufferPosition, source, part);
+                source += part;
+                left -= part;
+                file->bufferPosition += part;
+                file->bufferLength -= part;
+            }
+            if (!file->bufferLength || lineEnd != NULL || file->mode.buffering == STDIO_UNBUFFERED) {
+                failed = __flush_buffer(file, NULL);
+                if (failed) {
+                    FAIL(file);
+                    left = 0;
                     break;
                 }
             }
-            bytes_written += num_bytes;
-        } while (bytes_to_go && always_buffer);
+            written += part;
+        } while (left && useBuffer);
     }
 
-    if (bytes_to_go && !always_buffer) {
-        u8 *save_buffer = file->buffer;
-        u32 save_size = file->buffer_size;
-        file->buffer = write_ptr;
-        file->buffer_size = bytes_to_go;
-        file->buffer_ptr = write_ptr + bytes_to_go;
-        if (__flush_buffer(file, &num_bytes) != 0) {
-            file->state.error = 1;
-            file->buffer_len = 0;
-        } else
-            bytes_written += num_bytes;
-        file->buffer = save_buffer;
-        file->buffer_size = save_size;
-        ResetBitStreamState(file);
-        file->buffer_len = 0;
+    if (left && !useBuffer) {
+        u8 *ownBuffer = file->buffer;
+        u32 ownSize = file->bufferSize;
+
+        file->buffer = source;
+        file->bufferSize = left;
+        file->bufferPosition = source + left;
+        if (__flush_buffer(file, &part) != 0) {
+            FAIL(file);
+        } else {
+            written += part;
+        }
+        file->buffer = ownBuffer;
+        file->bufferSize = ownSize;
+        __prep_buffer(file);
+        file->bufferLength = 0;
     }
 
-    if (file->mode.buffer_mode != 2)
-        file->buffer_len = 0;
-
-    return bytes_written / memb_size;
+    if (file->mode.buffering != STDIO_FULLY_BUFFERED) {
+        file->bufferLength = 0;
+    }
+    return written / size;
 }

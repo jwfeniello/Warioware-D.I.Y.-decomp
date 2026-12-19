@@ -1,20 +1,32 @@
+/* GameSpy GP: loop over the known profiles. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gpiProfileMap main_0206723c_usa_typed
 #define TableMapSafe2 target_0204feec
+#define gpiProfileMapCallback target_02067220
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/gamespy.h"
 
-extern int TableMapSafe2();
+typedef struct GPIProfileMapData {
+    GPIConnection **connection;
+    int (*function)(GPIConnection **connection, GPIProfile *profile, void *data);
+    void *data;
+} GPIProfileMapData;
 
-int  gpiProfileMap(void **a1, void *a2, int a3, int *a4)
+extern GPIProfile *TableMapSafe2(GSHashTable *table,
+                                 int (*function)(GPIProfile *, GPIProfileMapData *),
+                                 GPIProfileMapData *data);
+extern int gpiProfileMapCallback(GPIProfile *profile, GPIProfileMapData *map);
+
+/* Calls a function for every profile until one call returns 0; returns whether
+ * it got through all of them. */
+int gpiProfileMap(GPIConnection **connection,
+                  int (*function)(GPIConnection **, GPIProfile *, void *), void *data)
 {
-  void **v4; 
-  u32 v6[3]; 
+    GPIConnection *client = *connection;
+    GPIProfileMapData map;
 
-  v4 = (void **)*a1;
-  v6[1] = a2;
-  v6[2] = a3;
-  v6[0] = a1;
-  return TableMapSafe2(v4[370], 0x02067220u, (int)v6, (int)v4) == 0;
+    map.function = function;
+    map.data = data;
+    map.connection = connection;
+    return TableMapSafe2(client->profiles, gpiProfileMapCallback, &map) == 0;
 }
-

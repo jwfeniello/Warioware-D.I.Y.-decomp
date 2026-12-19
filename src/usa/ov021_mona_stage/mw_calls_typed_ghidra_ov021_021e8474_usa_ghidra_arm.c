@@ -2,7 +2,7 @@
 #define DestructMonaStage ov021_021e8474_usa_ghidra
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructImageBuffer target_01ff81fc
 #define DestructSoundPlayer target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
@@ -16,7 +16,7 @@ extern int DestructMicrogameRuntimeSceneBase();
 extern void *DestructImageBuffer();
 extern void *DestructTilemap();
 extern void FreeHeapLocked();
-extern void DestroyArray();
+extern void __cxa_vec_cleanup();
 extern void *gMonaStageBaseVtables[];
 extern void *gMonaStageVtable[], *gMonaStageVirtualBaseVtable[], *gMonaStageControlVtable[];
 
@@ -26,9 +26,9 @@ extern void *gMonaStageVtable[], *gMonaStageVirtualBaseVtable[], *gMonaStageCont
         (file) = 0; \
     }
 #define DESTROY_TILEMAPS(member, count) \
-    DestroyArray(stage->member, count, sizeof(Tilemap), DestructTilemap)
+    __cxa_vec_cleanup(stage->member, count, sizeof(Tilemap), DestructTilemap)
 #define DESTROY_SPRITES(member, count) \
-    DestroyArray(stage->member, count, sizeof(StageSprite), DestructSprite)
+    __cxa_vec_cleanup(stage->member, count, sizeof(StageSprite), DestructSprite)
 
 /* The destructor without the virtual base: frees the sprite bank files and
  * destroys the members in reverse order. */
@@ -49,7 +49,7 @@ MonaStage *DestructMonaStage(MonaStage *stage)
     DESTROY_SPRITES(shopSprites, MONA_SHOP_SPRITES);
     DestructSprite(&stage->logo);
     /* explorers and templeFace: an array of two in the original. */
-    DestroyArray(&stage->explorers, 2, sizeof(StageSprite), DestructSprite);
+    __cxa_vec_cleanup(&stage->explorers, 2, sizeof(StageSprite), DestructSprite);
     DestructSprite(&stage->corridorEnd);
     DESTROY_SPRITES(bats, MONA_BATS);
     DESTROY_SPRITES(fallingTorches, MONA_TORCHES);
@@ -74,7 +74,7 @@ MonaStage *DestructMonaStage(MonaStage *stage)
     DESTROY_TILEMAPS(jungleTilemaps, 3);
     DestructImageBuffer(&stage->blankImage);
     DestructImageBuffer(&stage->templeImage);
-    DestroyArray(stage->jungleImages, 3, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(stage->jungleImages, 3, sizeof(CanvasSurface), DestructImageBuffer);
     DestructMicrogameRuntimeSceneBase(stage, gMonaStageBaseVtables);
     return stage;
 }

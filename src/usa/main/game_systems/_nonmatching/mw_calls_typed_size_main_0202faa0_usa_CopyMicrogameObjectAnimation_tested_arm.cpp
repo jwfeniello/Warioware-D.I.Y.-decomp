@@ -2,7 +2,7 @@
 #define ImportObjectArt main_0202faa0_usa_CopyMicrogameObjectAnimation
 #define GetObjectSize target_02030fec
 #define CopyNameWithAlternateSuffix target_02031a70
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define GetObjectArtFrameCount target_02031458
 #define CreateObjectAnimation target_0202ed94
 #define IsObjectAnimationNameTaken target_020318e8
@@ -29,7 +29,7 @@ int GetObjectArtFrameCount(u8 *game, int object, int art),
 u8 GetObjectSize(u8 *game, int object), GetSavedArtRate(u8 *record, int art);
 void SetSavedArtRate(u8 *record, int art, u8 rate),
     CopyNameWithAlternateSuffix(u8 *game, u8 *from, u8 *to, int addSuffix),
-    MemCopy32(u8 *from, u8 *to, unsigned bytes);
+    MIi_CpuCopyFast(u8 *from, u8 *to, unsigned bytes);
 }
 
 /* Copies an art from one game to another (the import and the undo copies
@@ -78,14 +78,14 @@ extern "C" int ImportObjectArt(u8 *dest, u8 *source, int from, int to, int fromA
     if (sourceSize != destSize)
         return 0;
     int side = source[GAME_OBJECT_RECORDS + fromObject] + 1;
-    MemCopy32(ART_BLOCKS(source, source[fromObject + fromOffset + ART_FRAME_TILES]),
+    MIi_CpuCopyFast(ART_BLOCKS(source, source[fromObject + fromOffset + ART_FRAME_TILES]),
               ART_BLOCKS(dest, dest[toObject + toOffset + ART_FRAME_TILES]),
               (u16)(side * side) * GAME_ART_BLOCK_SIZE);
     for (int frame = 1; frame < source[fromObject + fromOffset + ART_FRAME_COUNT]; ++frame) {
         if (!AppendAnimationFrame(dest, to, toArt))
             return 0;
         int side = source[fromObject + GAME_OBJECT_RECORDS] + 1;
-        MemCopy32(ART_BLOCKS(source, source[fromObject + fromOffset + frame + ART_FRAME_TILES]),
+        MIi_CpuCopyFast(ART_BLOCKS(source, source[fromObject + fromOffset + frame + ART_FRAME_TILES]),
                   ART_BLOCKS(dest, dest[toObject + toOffset + frame + ART_FRAME_TILES]),
                   (u16)(side * side) * GAME_ART_BLOCK_SIZE);
     }

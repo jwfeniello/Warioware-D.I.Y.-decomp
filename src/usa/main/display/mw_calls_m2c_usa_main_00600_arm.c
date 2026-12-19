@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitCanvasBrushLine main_02013630_usa_m2c
-#define Abs_020a7c54 target_020a7c54
+#define labs target_020a7c54
 /* NAMES END */
 #include "wwdiy/canvas.h"
 
-int Abs_020a7c54();
+int labs();
 
 /* Sets up a line from (x, y) to (endX, endY) for StepCanvasBrushLine, which
  * draws it with the brush a little each frame. With `shrink`
@@ -42,8 +42,8 @@ void InitCanvasBrushLine(CanvasBitmap *canvas, int x, int y, int endX, int endY,
             line->y = startY + 1;
         }
     }
-    line->width = Abs_020a7c54(endX - x);
-    line->height = Abs_020a7c54(endY - y);
+    line->width = labs(endX - x);
+    line->height = labs(endY - y);
     if (x < endX) {
         stepX = 1;
     } else {

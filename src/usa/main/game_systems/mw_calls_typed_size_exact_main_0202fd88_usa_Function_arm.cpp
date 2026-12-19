@@ -3,7 +3,7 @@
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectSize target_02030fec
 #define GetObjectFrameTileCount target_0203127c
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
@@ -14,7 +14,7 @@ extern "C" {
 s32 GetObjectArtFrameCount(u8 *game, s32 object, s32 art);  // frame count
 s32 GetObjectSize(u8 *game, s32 object);             // art size n
 s32 GetObjectFrameTileCount(u8 *game, s32 object);            // (n + 1)^2 blocks
-void MemCopy32(void *src, void *dst, u32 size);
+void MIi_CpuCopyFast(void *src, void *dst, u32 size);
 }
 // SavedArt.frameTiles[frame] of art `art` of object `object`, read as a byte
 // of the game at the combined offset, as generated.
@@ -52,7 +52,7 @@ extern "C" s32 CopyObjectFrameTiles(u8 *dst, u8 *src, s32 object, s32 art, s32 f
     {
         u8 from = FRAME_TILE(src, object, art, frame);
         u8 to = FRAME_TILE(dst, object, art, frame);
-        MemCopy32(src + GAME_ART_BLOCKS + from * GAME_ART_BLOCK_SIZE,
+        MIi_CpuCopyFast(src + GAME_ART_BLOCKS + from * GAME_ART_BLOCK_SIZE,
                   dst + GAME_ART_BLOCKS + to * GAME_ART_BLOCK_SIZE, size);
     }
     return 1;

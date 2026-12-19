@@ -1,76 +1,83 @@
+/* SSL: receiving a record. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadRecord main_02081cd8_usa_ReadRecord
+#define parse_record main_02081cd8_usa_ReadRecord
+#define gCpsAlloc target_021cdb58
+#define gCpsFree target_021cdb84
 #define tcp_read_raw_nbytes target_020819c0
 #define CPSi_TcpReadRaw target_0207e2d4
 #define CPSi_SocConsumeRaw target_0207e3b4
 #define client_hello_v2 target_02080c30
 #define update_digest target_02081a2c
-#define ProcessRecord target_02081a58
+#define parse_record_in_buf target_02081a58
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/net_stack.h"
 
-typedef u8 *(*AllocFunc)(u32);
-typedef void (*FreeFunc)(u8 *);
-extern "C" AllocFunc target_021cdb58;
-extern "C" FreeFunc target_021cdb84;
-extern "C" u8 *CPSi_TcpReadRaw(u32 *, u8 *);
-extern "C" void CPSi_SocConsumeRaw(int, u8 *);
-extern "C" int tcp_read_raw_nbytes(u8 *, u32, u8 *);
-extern "C" void client_hello_v2(u8 *, u8 *);
-extern "C" void update_digest(u8 *, u8 *, u32);
-extern "C" void ProcessRecord(u8 *, u8 *);
+typedef u8 *(*AllocFunction)(u32);
+typedef void (*FreeFunction)(u8 *);
+extern "C" AllocFunction gCpsAlloc;
+extern "C" FreeFunction gCpsFree;
+extern "C" u8 *CPSi_TcpReadRaw(u32 *, CpsSocket *);
+extern "C" void CPSi_SocConsumeRaw(int, CpsSocket *);
+extern "C" int tcp_read_raw_nbytes(u8 *, u32, CpsSocket *);
+extern "C" void client_hello_v2(SslConnection *, u8 *);
+extern "C" void update_digest(SslConnection *, u8 *, u32);
+extern "C" void parse_record_in_buf(SslConnection *, u8 *);
 
+/* First byte of a hello in the format of SSL 2. */
+#define SSL2_HEADER 0x80
+
+/* Waits for the next record, reads all of it and acts on it. Returns the new
+ * state of the connection. A server also accepts an SSL 2 hello at first. */
 #pragma optimize_for_size off
-extern "C" u32 ReadRecord(u8 *conn)
+extern "C" u32 parse_record(CpsSocket *socket)
 {
-    u8 *self = *(u8 **)(conn + 0xc);
-    u32 n;
-    u8 *hdr;
-    u8 *buf;
+    SslConnection *connection = socket->ssl;
+    u32 length;
+    u8 *header;
+    u8 *record;
 
     do {
-        hdr = CPSi_TcpReadRaw(&n, conn);
-        if (n == 0) {
-            self[0x455] = 9;
-            return 9;
+        header = CPSi_TcpReadRaw(&length, socket);
+        if (length == 0) {
+            connection->state = SSL_STATE_ERROR;
+            return SSL_STATE_ERROR;
         }
-    } while (n < 5);
-    if (hdr[0] == 0x80) {
-        if (self[0x454] != 0 && self[0x455] == 0) {
-            n = hdr[1];
-            CPSi_SocConsumeRaw(2, conn);
-            buf = target_021cdb58(n);
-            if (buf == 0) {
-                self[0x455] = 9;
-                return 9;
+    } while (length < SSL_HEADER_SIZE);
+    if (header[0] == SSL2_HEADER) {
+        if (connection->isServer != 0 && connection->state == SSL_STATE_START) {
+            length = header[1];
+            CPSi_SocConsumeRaw(2, socket);
+            record = gCpsAlloc(length);
+            if (record == 0) {
+                connection->state = SSL_STATE_ERROR;
+                return SSL_STATE_ERROR;
             }
-            if (tcp_read_raw_nbytes(buf, n, conn) != 0 || buf[0] != 1)
-                self[0x455] = 9;
+            if (tcp_read_raw_nbytes(record, length, socket) != 0 || record[0] != SSL_MSG_CLIENT_HELLO)
+                connection->state = SSL_STATE_ERROR;
             else
-                client_hello_v2(self, buf + 1);
-            update_digest(self, buf, n);
-            target_021cdb84(buf);
+                client_hello_v2(connection, record + 1);
+            update_digest(connection, record, length);
+            gCpsFree(record);
         } else {
-            self[0x455] = 9;
+            connection->state = SSL_STATE_ERROR;
         }
     } else {
-        n = (hdr[3] << 8) + hdr[4] + 5;
-        if (n > 0x4805) {
-            self[0x455] = 9;
-            return 9;
+        length = (header[3] << 8) + header[4] + SSL_HEADER_SIZE;
+        if (length > SSL_MAX_RECORD) {
+            connection->state = SSL_STATE_ERROR;
+            return SSL_STATE_ERROR;
         }
-        buf = target_021cdb58(n);
-        if (buf == 0) {
-            self[0x455] = 9;
-            return 9;
+        record = gCpsAlloc(length);
+        if (record == 0) {
+            connection->state = SSL_STATE_ERROR;
+            return SSL_STATE_ERROR;
         }
-        if (tcp_read_raw_nbytes(buf, n, conn) != 0) {
-            target_021cdb84(buf);
-            self[0x455] = 9;
-            return 9;
+        if (tcp_read_raw_nbytes(record, length, socket) != 0) {
+            gCpsFree(record);
+            connection->state = SSL_STATE_ERROR;
+            return SSL_STATE_ERROR;
         }
-        ProcessRecord(self, buf);
+        parse_record_in_buf(connection, record);
     }
-    return self[0x455];
+    return connection->state;
 }

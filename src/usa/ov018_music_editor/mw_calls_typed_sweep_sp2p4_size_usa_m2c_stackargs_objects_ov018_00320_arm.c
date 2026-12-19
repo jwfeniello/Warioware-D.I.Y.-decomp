@@ -7,7 +7,7 @@
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoIMenuBase target_020c165c
 #define gMessageBank target_021a2760
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define GetMessageString target_0200c3cc
 #define SetPromptLayout target_02038880
 #define HideSongGeneratorPages target_021f99f8
@@ -38,7 +38,7 @@ extern MusicCallback ShowSongGeneratorMoodQuestion_data_0220c4cc;
 extern s32 gTypeInfoCDisplayObject;
 extern s32 gTypeInfoIMenuBase;
 extern s32 gMessageBank;
-s32 DynamicCast();
+s32 __dynamic_cast();
 s8 * GetMessageString();
 void JumpObjectMotionToStart();
 void SetControlVisibility();
@@ -63,7 +63,7 @@ void ShowSongGeneratorMoodQuestion(SongGeneratorPanel *panel) {
 
     window = panel->parent;
     if (window != NULL) {
-        window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
+        window = (s32 *) __dynamic_cast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
     HideSongGeneratorPages(panel);
     if (window != NULL) {
@@ -95,7 +95,7 @@ void ShowSongGeneratorStyleQuestion(SongGeneratorPanel *panel) {
 
     window = panel->parent;
     if (window != NULL) {
-        window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
+        window = (s32 *) __dynamic_cast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
     HideSongGeneratorPages(panel);
     if (window != NULL) {
@@ -130,7 +130,7 @@ void ShowSongGeneratorWorkPage(SongGeneratorPanel *panel) {
 
     window = panel->parent;
     if (window != NULL) {
-        window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
+        window = (s32 *) __dynamic_cast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
     HideSongGeneratorPages(panel);
     if (window != NULL) {

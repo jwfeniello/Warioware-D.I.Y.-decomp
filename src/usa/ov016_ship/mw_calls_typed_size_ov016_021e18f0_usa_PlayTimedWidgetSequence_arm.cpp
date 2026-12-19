@@ -7,7 +7,7 @@
 #define ClearMotion target_0200d814
 #define UpdateWidgetAbsoluteYAnimation target_021e1868
 #define StartMotionDelay target_0200f274
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 #define GetAnimationFrameCount target_0204f2b4
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
@@ -19,7 +19,7 @@ void UpdateWidgetAbsoluteYAnimation(ShipScreen *, ShipList *), ClearMotion(u8 *)
     PushShownMotionKeyframe(u8 *, u16, int, int, int, int),
     PushAnimationKeyframe(u8 *, u16, int, int, int, int, int, int),
     StartMotionDelay(SceneList *, u16);
-void *GetArrayElement16(void *, u16);
+void *NNS_G2dGetAnimSequenceByIdx(void *, u16);
 int GetAnimationFrameCount(void *);
 }
 
@@ -52,7 +52,7 @@ extern "C" void LiftShipFinaleBox(ShipScreen *ship, ShipList *list) {
   u8 *clip = (u8 *)ship->finale[6].layout;
   if (clip)
     duration = GetAnimationFrameCount(
-        GetArrayElement16((void *)ship->sprites[0].animations, *(u16 *)(clip + 8)));
+        NNS_G2dGetAnimSequenceByIdx((void *)ship->sprites[0].animations, *(u16 *)(clip + 8)));
   ClearMotion(ship->finale[3].motion);
   PushShownMotionKeyframe(ship->finale[3].motion, 0, -1, 0, 0, 0);
   PushAnimationKeyframe(ship->finale[3].motion, 20, -1, 0, 0, 0, 1, 245);

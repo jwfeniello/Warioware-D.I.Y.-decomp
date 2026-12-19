@@ -1,16 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseRefCounted main_020b1fa8_usa_typed
+#define ReleaseSharedWeak main_020b1fa8_usa_typed
 /* NAMES END */
-typedef unsigned int u32;
+struct SharedCount;
 
-int  ReleaseRefCounted(int a1)
-{
-  int v1; 
+typedef struct SharedCountVtable {
+    void (*destruct)(struct SharedCount *count);
+    void (*destroy)(struct SharedCount *count);
+} SharedCountVtable;
 
-  v1 = *(u32 *)(a1 + 8) - 1;
-  *(u32 *)(a1 + 8) = v1;
-  if ( v1 == 0 && a1 != 0 )
-    return (*(int ( **)(int))(*(u32 *)a1 + 4))(a1);
-  return a1;
+typedef struct SharedCount {
+    SharedCountVtable *vtable;     /* 0x00 */
+    int uses;                      /* 0x04 */
+    int weakUses;                  /* 0x08 all users together count as one */
+} SharedCount;
+
+/* One weak user less; the last one frees the count itself. */
+void ReleaseSharedWeak(SharedCount *count) {
+    if (--count->weakUses == 0 && count) {
+        count->vtable->destroy(count);
+    }
 }
-

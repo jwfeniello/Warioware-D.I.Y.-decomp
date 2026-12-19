@@ -9,7 +9,7 @@
 #define Transfer_AddFriendCode target_02026674
 #define strcmp target_020ab570
 #define GetKeyboardResult target_0203b55c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define CountRegisteredFriend target_021f8634
 #define ShowWindowText target_021fcb2c
 #define ShowPromptSingleA target_02038514
@@ -38,7 +38,7 @@ int Transfer_SetFriendByCode(unsigned char *worker, U64 code, int friendIndex),
     Transfer_AddFriendCode(unsigned char *worker, U64 code, int, int friendIndex, int);
 int strcmp(unsigned char *, unsigned char *);
 void GetKeyboardResult(Keyboard *, signed char *, int),
-    MemCopyAsm(unsigned char *, unsigned char *, int), CountRegisteredFriend(CenterScene *),
+    MI_CpuCopy8(unsigned char *, unsigned char *, int), CountRegisteredFriend(CenterScene *),
     ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *),
     ShowPromptSingleA(CenterScene *, SceneCallback onOk, SceneCallback),
     UseKeyboardButtons(CenterScene *, int),
@@ -93,7 +93,7 @@ extern "C" void AcceptFriendCode(CenterScene *scene) {
   case TRANSFER_FRIEND_DONE:
     if (!unchanged) {
       work = CENTER_WIFI;
-      MemCopyAsm(work->typedName, (unsigned char *)work + CENTER_FRIEND_NAMES_OFFSET + friendIndex * SAVE_NAME_BYTES,
+      MI_CpuCopy8(work->typedName, (unsigned char *)work + CENTER_FRIEND_NAMES_OFFSET + friendIndex * SAVE_NAME_BYTES,
                  SAVE_NAME_BYTES);
       CountRegisteredFriend(scene);
     }

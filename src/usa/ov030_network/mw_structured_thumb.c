@@ -1,20 +1,19 @@
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define aoss_aoss_IP_sta ov030_0222394c_usa_body
+/* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-unsigned int  ov030_0222394c_usa_body(int a1, int a2)
+/* AOSS: the next address in the same network, from 1 on again at its end. */
+unsigned int aoss_aoss_IP_sta(int address, int mask)
 {
-  int v2;
-  int v3;
-  unsigned int result;
+  int network;
+  int hostMask;
+  unsigned int next;
 
-  v2 = a1 & a2;
-  v3 = ~a2;
-  result = ((a1 & v3) + 1) | v2;
-  if ( result >= (v3 | (unsigned int)v2) )
-    return v2 | 1;
-  return result;
+  network = address & mask;
+  hostMask = ~mask;
+  next = ((address & hostMask) + 1) | network;
+  if ( next >= (hostMask | (unsigned int)network) )
+    return network | 1;
+  return next;
 }

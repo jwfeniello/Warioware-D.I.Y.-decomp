@@ -1,174 +1,200 @@
+/* SOCL: command pipes of a socket; small SOC and CPS helpers. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SOCLi_GetCtrlPipe main_020785b0_usa_body
 #define SOCLi_SendCommandPacketToCtrlPipe main_02078610_usa_call
 #define SOCLi_GetSizeCommandPipe main_02078918_usa_call
+#define SOCLi_InitSocketBuffer main_02078a3c_usa_call
+#define SOCLi_InitCommandPipe main_02078a64_usa_call
 #define SOCLi_ConsumeCPSBuffer main_020792d8_usa_call
+#define SOCLi_RoundUp4 main_0207a4d8_usa
+#define SOCLi_SocketRegisterList main_0207a4fc_usa
+#define SOC_Recv main_0207a6a8_usa_call
+#define SOC_Send main_0207a75c_usa_call
+#define SOC_U32to4U8 main_0207ad40_usa
+#define empty_func main_0207b060_usa_call
+#define default_link_is_on main_0207b064_usa_call
+#define invert_checksum main_0207b43c_usa_call
+#define maccmp main_0207b5f8_usa_body
 #define SOCLi_SendCommandPacket target_020785c4
 #define SOCL_ReadFrom target_02078d0c
 #define SOCL_WriteTo target_0207956c
 #define CPS_SocConsume target_0207e444
 #define OS_CreateThread target_02093140
 #define OS_WakeupThreadDirect target_020934dc
-#define InitQueueStruct target_02093954
-#define ClearQuad_02093bcc target_02093bcc
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_InitMessageQueue target_02093954
+#define OS_InitMutex target_02093bcc
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
+#define SOCLi_CommandPacketHandler target_020786d0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/net_stack.h"
 
-extern int target_020785b0();
+/* The build resolves calls by address, so a call to a function of this very
+ * file goes through these names. */
+#define CallSOCLi_GetCtrlPipe target_020785b0
+#define CallSOCLi_GetSizeCommandPipe target_02078918
+#define CallSOCLi_RoundUp4 target_0207a4d8
+
 extern int SOCLi_SendCommandPacket();
-extern int target_02078918();
 extern int SOCL_ReadFrom();
 extern int SOCL_WriteTo();
-extern int target_0207a4d8();
 extern int CPS_SocConsume();
 extern int OS_CreateThread();
 extern int OS_WakeupThreadDirect();
-extern int InitQueueStruct();
-extern int ClearQuad_02093bcc();
-extern int DisableIrq();
-extern int SetIrqDisableBit();
+extern int OS_InitMessageQueue();
+extern int OS_InitMutex();
+extern int OS_DisableInterrupts();
+extern int OS_RestoreInterrupts();
+extern void SOCLi_CommandPacketHandler();
+extern SoclCommandPipe *CallSOCLi_GetCtrlPipe();
+extern int CallSOCLi_GetSizeCommandPipe();
+extern int CallSOCLi_RoundUp4();
 
-int  SOCLi_GetCtrlPipe(int a1)
+/* The pipe that takes commands about the socket itself: the receive pipe, or
+ * the send pipe of a socket that has no other. */
+SoclCommandPipe *SOCLi_GetCtrlPipe(SoclSocket *socket)
 {
-  int v1;
+  SoclCommandPipe *pipe;
 
-  v1 = *(u32 *)(a1 + 100);
-  if ( v1 == 0 )
-    return *(u32 *)(a1 + 104);
-  return v1;
+  pipe = socket->receivePipe;
+  if ( pipe == 0 )
+    return socket->sendPipe;
+  return pipe;
 }
 
-int  SOCLi_SendCommandPacketToCtrlPipe(int a1, int a2)
+int SOCLi_SendCommandPacketToCtrlPipe(SoclSocket *socket, SoclCommand *command)
 {
-  int v3;
+  SoclCommandPipe *pipe;
 
-  v3 = target_020785b0(a1);
-  return SOCLi_SendCommandPacket(v3, a2);
+  pipe = CallSOCLi_GetCtrlPipe(socket);
+  return SOCLi_SendCommandPacket(pipe, command);
 }
 
-int  SOCLi_GetSizeCommandPipe(unsigned short *a1)
+/* Bytes a pipe needs behind it: its message queue and its thread's stack. */
+int SOCLi_GetSizeCommandPipe(SoclPipeParam *param)
 {
-  int v2;
+  int queueSize;
 
-  v2 = target_0207a4d8(4 * *((unsigned char *)a1 + 3));
-  return v2 + target_0207a4d8(*a1);
+  queueSize = CallSOCLi_RoundUp4(4 * param->queueLength);
+  return queueSize + CallSOCLi_RoundUp4(param->stackSize);
 }
 
-int  main_02078a3c_usa_call(int a1, u32 *a2, int a3)
+/* Gives `size` bytes at `memory` to a buffer; returns what is left. */
+int SOCLi_InitSocketBuffer(int memory, SoclBuffer *buffer, int size)
 {
-  int v3;
+  int start;
 
-  v3 = a1;
-  if ( a3 == 0 )
-    a1 = 0;
-  a2[1] = a1;
-  *a2 = a3;
-  return v3 + target_0207a4d8(a3);
+  start = memory;
+  if ( size == 0 )
+    memory = 0;
+  buffer->data = memory;
+  buffer->size = size;
+  return start + CallSOCLi_RoundUp4(size);
 }
 
-int  main_02078a64_usa_call(int a1, int a2, unsigned short *a3)
+/* Sets up a pipe and starts its thread; returns the memory left. */
+int SOCLi_InitCommandPipe(int memory, SoclCommandPipe *pipe, SoclPipeParam *param)
 {
-  int v6;
+  int size;
 
-  v6 = target_02078918(a3);
-  InitQueueStruct(a2, a1, *((unsigned char *)a3 + 3));
-  ClearQuad_02093bcc(a2 + 224);
-  OS_CreateThread(a2 + 32, 0x20786d0u, a2, a1 + v6, *a3, *((unsigned char *)a3 + 2));
-  OS_WakeupThreadDirect(a2 + 32);
-  return a1 + v6;
+  size = CallSOCLi_GetSizeCommandPipe(param);
+  OS_InitMessageQueue(pipe->queue, memory, param->queueLength);
+  OS_InitMutex(pipe->inUse);
+  OS_CreateThread(pipe->thread, SOCLi_CommandPacketHandler, pipe, memory + size, param->stackSize, param->priority);
+  OS_WakeupThreadDirect(pipe->thread);
+  return memory + size;
 }
 
-int  SOCLi_ConsumeCPSBuffer(int a1)
+/* Gives the bytes that were read back to the TCP window; returns how many. */
+int SOCLi_ConsumeCPSBuffer(SoclSocket *socket)
 {
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
+  SoclCommandPipe *pipe;
+  int irq;
+  int count;
+  int oldIrq;
+  int consumed;
 
-  v1 = *(u32 *)(a1 + 100);
-  v2 = DisableIrq(a1);
-  v3 = *(u32 *)(v1 + 248);
-  v4 = v2;
-  if ( v3 != 0 )
+  pipe = socket->receivePipe;
+  irq = OS_DisableInterrupts(socket);
+  count = pipe->consumed;
+  oldIrq = irq;
+  if ( count != 0 )
   {
-    v5 = *(u32 *)(v1 + 248);
-    *(u32 *)(v1 + 248) = 0;
-    CPS_SocConsume(v5);
+    consumed = pipe->consumed;
+    pipe->consumed = 0;
+    CPS_SocConsume(consumed);
   }
-  SetIrqDisableBit(v4);
-  return v3;
+  OS_RestoreInterrupts(oldIrq);
+  return count;
 }
 
-u32 main_0207a4d8_usa(u32 arg0)
+u32 SOCLi_RoundUp4(u32 size)
 {
-    return ((arg0 + 3u) & ~3u);
+    return ((size + 3u) & ~3u);
 }
 
-void main_0207a4fc_usa(u32 arg0, u32 arg1)
+/* Puts a socket in front of a list. */
+void SOCLi_SocketRegisterList(SoclSocket **list, SoclSocket *socket)
 {
-    u32 v0 = *(volatile u32 *)arg0;
-    *(volatile u32 *)(arg1 + 0x7cu) = v0;
-    *(volatile u32 *)arg0 = arg1;
+    socket->next = *list;
+    *list = socket;
 }
 
-int  main_0207a6a8_usa_call(int a1, int a2, int a3, int a4)
+/* Read and write on a connected socket. */
+int SOC_Recv(int socket, void *buffer, int length, int flags)
 {
-  return SOCL_ReadFrom(a1, a2, a3, 0, 0, a4);
+  return SOCL_ReadFrom(socket, buffer, length, 0, 0, flags);
 }
 
-int  main_0207a75c_usa_call(int a1, int a2, int a3, char a4)
+int SOC_Send(int socket, void *buffer, int length, char flags)
 {
-  return SOCL_WriteTo(a1, a2, a3, 0, 0, a4);
+  return SOCL_WriteTo(socket, buffer, length, 0, 0, flags);
 }
 
-void main_0207ad40_usa(u32 arg0, u32 arg1)
+/* Splits an address into bytes, the most significant first. */
+void SOC_U32to4U8(u32 value, u8 *bytes)
 {
-    *(volatile u8 *)arg1 = (arg0 >> 24);
-    *(volatile u8 *)(arg1 + 1u) = (arg0 >> 16);
-    *(volatile u8 *)(arg1 + 2u) = (arg0 >> 8);
-    *(volatile u8 *)(arg1 + 3u) = arg0;
+    bytes[0] = (value >> 24);
+    bytes[1] = (value >> 16);
+    bytes[2] = (value >> 8);
+    bytes[3] = value;
 }
 
-void main_0207b060_usa_call(void)
+/* CPS: stand-ins for callbacks the user did not give. */
+void empty_func(void)
 {
 }
 
-u32 main_0207b064_usa_call(void)
+u32 default_link_is_on(void)
 {
     return 1u;
 }
 
-int  main_0207b43c_usa_call(short a1)
+/* Final step of an IP checksum; 0 is sent as 0xFFFF. */
+int invert_checksum(short sum)
 {
   int result;
 
-  result = (unsigned short)(a1 ^ 0xffffu);
+  result = (unsigned short)(sum ^ 0xffffu);
   if ( result == 0 )
     return 0xffffu;
   return result;
 }
 
-int  main_0207b5f8_usa_body(unsigned short *a1, unsigned short *a2)
+/* 0 if two MAC addresses are the same. */
+int maccmp(unsigned short *left, unsigned short *right)
 {
   int i;
-  int v3;
-  int v4;
-  int v5;
+  int a;
+  int next;
+  int b;
 
   for ( i = 0; i < 3; ++i )
   {
-    v4 = *a1++;
-    v3 = v4;
-    v5 = *a2++;
-    if ( v3 != v5 )
+    next = *left++;
+    a = next;
+    b = *right++;
+    if ( a != b )
       return 1;
   }
   return 0;

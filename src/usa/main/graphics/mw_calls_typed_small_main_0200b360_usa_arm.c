@@ -27,10 +27,10 @@
 #define gTouchInput target_020c97d8
 #define FreeHeapLocked target_0200274c
 #define MI_UncompressLZ8 target_02095860
-#define CallFindBlockABNKAndInit target_02088218
+#define NNS_G2dGetUnpackedAnimBank target_02088218
 #define GetTouchPosition target_020059b4
 #define LoadFile target_02001304
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define GetTextMaxLineWidth target_0200b738
 #define DrawOrientedTaggedText target_0200bf04
 #define LoadMessageBank target_0200c2e0
@@ -55,9 +55,9 @@ extern unsigned char gTouchInput[];
 u32 *LoadFile(const char *path, int flags);
 u32 *AllocWithFlags(unsigned int size, int flags);
 void FreeHeapLocked(void *block);
-void MemCopy32(const void *source, void *destination, unsigned int size);
+void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
 void MI_UncompressLZ8(const void *source, void *destination);
-void CallFindBlockABNKAndInit(void *file, const void **animations);
+void NNS_G2dGetUnpackedAnimBank(void *file, const void **animations);
 unsigned short *GetTouchPosition(void *input); /* x, y */
 int GetTextMaxLineWidth(const void *font, int horizontalSpacing, const char *text);
 void DrawOrientedTaggedText(SceneTextCanvas *canvas, int x, int y, int color, const char *text,
@@ -96,7 +96,7 @@ void *LoadAnimationBankFile(const void **animations, const char *path, int compr
         }
         file = unpacked;
     }
-    CallFindBlockABNKAndInit(file, animations);
+    NNS_G2dGetUnpackedAnimBank(file, animations);
     return file;
 }
 
@@ -111,9 +111,9 @@ void *LoadAnimationBankFromMemory(const void **animations, void *file, int compr
     } else {
         u32 size = NITRO_FILE_SIZE(file);
         loaded = AllocWithFlags(size, 0);
-        MemCopy32(file, loaded, size);
+        MIi_CpuCopyFast(file, loaded, size);
     }
-    CallFindBlockABNKAndInit(loaded, animations);
+    NNS_G2dGetUnpackedAnimBank(loaded, animations);
     return loaded;
 }
 

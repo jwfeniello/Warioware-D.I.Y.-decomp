@@ -1,34 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_FNTlRenewBg ov030_02243454_usa_typed
+#define DWCi_LSTlForm ov030_022441c0_usa_typed
 #define DWCi_OBJlFormGx ov030_022443a0_usa_typed
+#define gDwcUtilText target_022557e4
+#define DWCi_HEAPlAllocEx target_022438b4
 #define DWCi_QUElPopBack target_02242908
+#define gDwcUtilOam target_0225580c
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/dwc_move.h"
 
-extern void * DWCi_QUElPopBack();
-extern void * target_022438b4();
-
-void  ov030_02243454_usa_typed(int a1)
+/* Marks a BG text as changed: the V-blank task uploads it. */
+void DWCi_FNTlRenewBg(UtilText *text)
 {
-  if ( (void *)a1 == (char *)(*(u32 *)0x22557e4u) + 1552 )
-    *((u8 *)(*(u32 *)0x22557e4u) + 1660) = 1;
-  else
-    *((u8 *)(*(u32 *)0x22557e4u) + 1661) = 1;
+    if (text == &gDwcUtilText->bgTexts[0])
+        gDwcUtilText->dirty[0] = 1;
+    else
+        gDwcUtilText->dirty[1] = 1;
 }
 
-void  ov030_022441c0_usa_typed()
+/* An empty list: its head and its tail. */
+UtilList *DWCi_LSTlForm(void)
 {
-  u32 *v0; 
+    UtilList *list;
 
-  v0 = target_022438b4(16, 4);
-  *v0 = 0;
-  v0[1] = v0 + 2;
-  v0[2] = v0;
-  v0[3] = 0;
+    list = DWCi_HEAPlAllocEx(sizeof(UtilList), 4);
+    list->head.prev = 0;
+    list->head.next = &list->tail;
+    list->tail.prev = &list->head;
+    list->tail.next = 0;
+    return list;
 }
 
-void  DWCi_OBJlFormGx(int a1)
+/* Takes one of a screen's sprites. */
+OamAttr *DWCi_OBJlFormGx(int screen)
 {
-  DWCi_QUElPopBack(*((void **)(*(u32 *)0x225580cu) + a1 + 512));
+    return DWCi_QUElPopBack(gDwcUtilOam->freeOam[screen]);
 }
-

@@ -1,84 +1,86 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_SETTINGlSetDnsP ov030_0223c834_usa_typed
+#define DWCi_SETTINGlInit ov030_0223c580_usa_typed
 #define DWCi_SETTINGlSetNetMask ov030_0223c7f8_usa_typed
 #define DWCi_SETTINGlSetIp ov030_0223c7dc_usa_typed
+#define scenesetusbready1_procBoth ov030_0223b74c_usa_typed
 #define DWCi_SETTINGlSetDnsS ov030_0223c854_usa_typed
 #define DWCi_SETTINGlSetGateway ov030_0223c814_usa_typed
 #define search_startScan ov030_0223c21c_usa_typed
+#define gDwcUtilSettings target_022557a8
 #define DWCi_SETTINGlConvAddress target_0223d040
-#define WM_StartScanEx target_0209f354
+#define gDwcUtilUsbState target_02255790
+#define DWCi_SNDlPlay target_0223d1e0
+#define DWCi_HEAPlAllocEx target_022438b4
 #define MATHi_CRC16InitTableRev target_020a6238
 #define DWCi_BACKUPlRead target_02214570
+#define DWCi_WINlGet target_0223e804
+#define DWCi_WINlEnd target_0223e7c0
 #define DWCi_ChangeScene target_0222de28
+#define scenesetusbready1_procBoth1 target_0223b7a8
+#define WM_StartScanEx target_0209f354
+#define search_callback target_0223c348
+#define gDwcUtilApScan target_022557a4
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/dwc_move.h"
 
-extern int WM_StartScanEx();
-extern int MATHi_CRC16InitTableRev();
-extern int DWCi_BACKUPlRead();
-extern signed char target_0223e804();
-extern void * target_022438b4();
-extern void DWCi_ChangeScene();
-extern void DWCi_SETTINGlConvAddress();
-extern void target_0223d1e0();
-extern void target_0223e7c0();
-
-void  DWCi_SETTINGlSetDnsP(int a1)
+/* The settings being edited: an address field's twelve digits go into the
+ * setting as four bytes. */
+void DWCi_SETTINGlSetDnsP(const u8 *digits)
 {
-  DWCi_SETTINGlConvAddress(a1, (int)(*(u32 *)0x22557a8u) + 1224);
+    DWCi_SETTINGlConvAddress(digits, gDwcUtilSettings->edit.dnsPrimary);
 }
 
-void  ov030_0223c580_usa_typed()
+/* Reads the saved connections from the DS's flash memory. */
+void DWCi_SETTINGlInit(void)
 {
-  (*(u32 *)0x22557a8u) = target_022438b4(1784, 32);
-  MATHi_CRC16InitTableRev((int)(*(u32 *)0x22557a8u) + 1272, 40961);
-  DWCi_BACKUPlRead((int)(*(u32 *)0x22557a8u));
+    gDwcUtilSettings = DWCi_HEAPlAllocEx(sizeof(SettingWork), 32);
+    MATHi_CRC16InitTableRev(gDwcUtilSettings->crcTable, 0xA001);
+    DWCi_BACKUPlRead(gDwcUtilSettings);
 }
 
-void  DWCi_SETTINGlSetNetMask(int a1)
+void DWCi_SETTINGlSetNetMask(const u8 *digits)
 {
-  DWCi_SETTINGlConvAddress(a1, (int)(*(u32 *)0x22557a8u) + 1264);
+    DWCi_SETTINGlConvAddress(digits, gDwcUtilSettings->netmask);
 }
 
-void  DWCi_SETTINGlSetIp(int a1)
+void DWCi_SETTINGlSetIp(const u8 *digits)
 {
-  DWCi_SETTINGlConvAddress(a1, (int)(*(u32 *)0x22557a8u) + 1216);
+    DWCi_SETTINGlConvAddress(digits, gDwcUtilSettings->edit.ip);
 }
 
-void  ov030_0223b74c_usa_typed()
+/* The USB Connector screen's question while a connector is found but not
+ * ready: waits for the dialog's button, notes the answer and goes on. */
+void scenesetusbready1_procBoth(void)
 {
-  int v0; 
+    int button;
 
-  v0 = target_0223e804();
-  if ( v0 != 0 )
-  {
-    if ( v0 != 1 )
-      return;
-    (*(u8 *)0x2255790u) = 3;
-    target_0223d1e0(6);
-  }
-  else
-  {
-    (*(u8 *)0x2255790u) = 1;
-    target_0223d1e0(7);
-  }
-  target_0223e7c0();
-  DWCi_ChangeScene((int *)0x0223b7a8u);
+    button = DWCi_WINlGet();
+    if (button != DIALOG_BUTTON_FIRST) {
+        if (button != DIALOG_BUTTON_SECOND)
+            return;
+        gDwcUtilUsbState = 3;
+        DWCi_SNDlPlay(UTIL_SOUND_CANCEL);
+    } else {
+        gDwcUtilUsbState = 1;
+        DWCi_SNDlPlay(UTIL_SOUND_DECIDE);
+    }
+    DWCi_WINlEnd();
+    DWCi_ChangeScene(scenesetusbready1_procBoth1);
 }
 
-void  DWCi_SETTINGlSetDnsS(int a1)
+void DWCi_SETTINGlSetDnsS(const u8 *digits)
 {
-  DWCi_SETTINGlConvAddress(a1, (int)(*(u32 *)0x22557a8u) + 1228);
+    DWCi_SETTINGlConvAddress(digits, gDwcUtilSettings->edit.dnsSecondary);
 }
 
-void  DWCi_SETTINGlSetGateway(int a1)
+void DWCi_SETTINGlSetGateway(const u8 *digits)
 {
-  DWCi_SETTINGlConvAddress(a1, (int)(*(u32 *)0x22557a8u) + 1220);
+    DWCi_SETTINGlConvAddress(digits, gDwcUtilSettings->edit.gateway);
 }
 
-int  search_startScan()
+/* Starts one scan for access points. */
+int search_startScan(void)
 {
-  return WM_StartScanEx((int)0x0223c348u, (char *)(*(u32 *)0x22557a4u) + 5704) == 2;
+    return WM_StartScanEx(search_callback, gDwcUtilApScan->param) == WM_ERRCODE_OPERATING;
 }
-

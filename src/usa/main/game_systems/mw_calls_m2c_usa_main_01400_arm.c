@@ -7,11 +7,11 @@
 #define IsLessonCondition main_0202e4c4_usa_m2c
 #define ReadRuleBits target_0202d690
 #define ClampRuleField target_0202dcec
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
-void MemFill32();
+void MIi_CpuClearFast();
 unsigned int ReadRuleBits();
 unsigned int ClampRuleField();
 
@@ -48,7 +48,7 @@ void SetSavedArtRate(SavedObject *object, int art, u8 rate) {
  * statistics: the win conditions, the command text, the object order and the
  * lesson settings. */
 void ClearGameRules(u8 *game) {
-    MemFill32(0, game + GAME_RULES, GAME_RULES_BLOCK_SIZE);
+    MIi_CpuClearFast(0, game + GAME_RULES, GAME_RULES_BLOCK_SIZE);
 }
 
 /* Whether an action is one of a lesson that the player has made. */

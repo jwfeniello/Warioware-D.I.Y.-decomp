@@ -3,7 +3,7 @@
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define gMusicSong target_021a2c1c
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define _s32_div_f target_020b3f68
 #define GetShownSongTempo target_021f78a0
@@ -19,7 +19,7 @@ extern MusicSong *gMusicSong;
 extern u8 target_021fef80[]; /* volume per index: 0, 32, 64, 96, 127 */
 extern s8 target_021fef78[]; /* pan per index: -64, -32, 0, +32, +64 */
 void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, int, int, int, int, int),
-    NNS_SndPlayerSetVolume(MusicSound *, int), SndPlayerSetTrackPan(MusicSound *, int, int),
+    NNS_SndPlayerSetVolume(MusicSound *, int), NNS_SndPlayerSetTrackPan(MusicSound *, int, int),
     NNS_SndPlayerSetTempoRatio(MusicSound *, unsigned short);
 int _s32_div_f(int, int);
 int GetShownSongTempo(ArrangementScene *);
@@ -52,7 +52,7 @@ extern "C" void PlayChannelPatternPreview_021f41a4(ArrangementScene *scene, int 
                                 (instrument % MUSIC_INSTRUMENT_GROUP) * NOTES_PER_INSTRUMENT + note);
   NNS_SndPlayerSetVolume(handle, target_021fef80[(u8)pattern->volume[track]]);
   int pan = target_021fef78[(u8)pattern->pan[track]];
-  SndPlayerSetTrackPan(handle, 65535, pan);
+  NNS_SndPlayerSetTrackPan(handle, 65535, pan);
   int tempo = GetShownSongTempo(scene);
   int bpm = tempo == -1 ? 120 : MUSIC_TEMPO_BPM(tempo);
   NNS_SndPlayerSetTempoRatio(handle, _s32_div_f(bpm * 256, 120));

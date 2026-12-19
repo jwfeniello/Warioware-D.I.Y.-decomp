@@ -1,86 +1,102 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SendCommand06 main_02095f44_usa_m2c
-#define SetTrackParam09 main_02095f90_usa_m2c
-#define AssertValidDmaRange main_020953b4_usa_m2c
-#define SendCommand04 main_02095f5c_usa_m2c
-#define SetTrackParam0C main_02095f74_usa_m2c
-#define SendCommand1A main_02095f2c_usa_m2c
-#define SendSoundCommand03 main_02095eec_usa_m2c
-#define SendSoundCommand01 main_02095ea4_usa_m2c
-#define SendSoundCommand2 main_02095ec4_usa_m2c
-#define SendSoundCommand9 main_02095fac_usa_m2c
+#define SND_SetPlayerVolume main_02095f44_usa_m2c
+#define SND_SetTrackPan main_02095f90_usa_m2c
+#define MIi_CheckDma0SourceAddress main_020953b4_usa_m2c
+#define SND_SetPlayerChannelPriority main_02095f5c_usa_m2c
+#define SND_SetTrackPitch main_02095f74_usa_m2c
+#define SND_SetPlayerTempoRatio main_02095f2c_usa_m2c
+#define SND_StartPreparedSeq main_02095eec_usa_m2c
+#define SND_StopSeq main_02095ea4_usa_m2c
+#define SND_PrepareSeq main_02095ec4_usa_m2c
+#define SND_SetTrackAllocatableChannel main_02095fac_usa_m2c
 #define PushCommand_impl target_020962ac
-#define SendSoundCommand6 target_0209623c
-#define SendSoundCommand7 target_02096264
-#define HaltForever target_02094ec0
+#define SNDi_SetPlayerParam target_0209623c
+#define SNDi_SetTrackParam target_02096264
+#define OS_Terminate target_02094ec0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/nitro_libs.h"
 
- HaltForever();
- SendSoundCommand6();
- SendSoundCommand7();
- PushCommand_impl();
+extern void OS_Terminate(void);
+extern void SNDi_SetPlayerParam(int playerNo, u32 offset, int value, int size);
+extern void SNDi_SetTrackParam(int playerNo, u32 trackMask, u32 offset, int value, int size);
+extern void PushCommand_impl(int command, u32 value0, u32 value1, u32 value2, u32 value3);
 
-void SendCommand06(M2C_UNK arg0, M2C_UNK arg1) {
-    SendSoundCommand6(arg0, 6, arg1, 2);
+/* Offsets in the ARM7 driver's records. */
+#define PLAYER_PARAM_PRIORITY 4
+#define PLAYER_PARAM_VOLUME 6
+#define PLAYER_PARAM_TEMPO 0x1A
+#define TRACK_PARAM_PAN 9
+#define TRACK_PARAM_PITCH 0xC
+
+/* Volume of a sequence, in 1/10 decibels. */
+void SND_SetPlayerVolume(int playerNo, int volume) {
+    SNDi_SetPlayerParam(playerNo, PLAYER_PARAM_VOLUME, volume, 2);
 }
 
-void SetTrackParam09(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    SendSoundCommand7(arg0, arg1, 9, arg2, 1);
+void SND_SetTrackPan(int playerNo, u32 trackMask, int pan) {
+    SNDi_SetTrackParam(playerNo, trackMask, TRACK_PARAM_PAN, pan, 1);
 }
 
-void AssertValidDmaRange(s32 arg0, s32 arg1, u32 arg2, s32 arg3) {
-    s32 var_r1;
-    u32 temp_ip;
-    u32 temp_r0;
+#define REGION(address) ((address) & 0xFF000000)
+#define REGION_IO 0x04000000
+#define REGION_CARTRIDGE 0x08000000
+#define DMA_SOURCE_INCREMENT 0
+#define DMA_SOURCE_DECREMENT 0x800000
 
-    var_r1 = arg1;
-    if (arg0 != 0) {
+/* DMA channel 0 cannot read the registers or slot 2. Stops the program when a
+ * transfer would try to. */
+void MIi_CheckDma0SourceAddress(int channel, u32 source, u32 size, u32 direction) {
+    u32 first;
+    u32 last;
+
+    if (channel != 0) {
         return;
     }
-    temp_ip = var_r1 & 0xFF000000;
-    switch (arg3) {
-    case 0x800000:
-        var_r1 -= arg2;
+    first = REGION(source);
+    switch (direction) {
+    case DMA_SOURCE_DECREMENT:
+        source -= size;
         break;
-    case 0x0:
-        var_r1 += arg2;
+    case DMA_SOURCE_INCREMENT:
+        source += size;
         break;
     }
-    temp_r0 = var_r1 & 0xFF000000;
-    if ((temp_ip != 0x04000000) && (temp_ip < 0x08000000U) && (temp_r0 != 0x04000000) && (temp_r0 < 0x08000000U)) {
+    last = REGION(source);
+    if (first != REGION_IO && first < REGION_CARTRIDGE && last != REGION_IO && last < REGION_CARTRIDGE) {
         return;
     }
-    HaltForever();
+    OS_Terminate();
 }
 
-void SendCommand04(M2C_UNK arg0, M2C_UNK arg1) {
-    SendSoundCommand6(arg0, 4, arg1, 1);
+/* How important the notes of a sequence are when channels run out. */
+void SND_SetPlayerChannelPriority(int playerNo, int priority) {
+    SNDi_SetPlayerParam(playerNo, PLAYER_PARAM_PRIORITY, priority, 1);
 }
 
-void SetTrackParam0C(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    SendSoundCommand7(arg0, arg1, 0xC, arg2, 2);
+void SND_SetTrackPitch(int playerNo, u32 trackMask, int pitch) {
+    SNDi_SetTrackParam(playerNo, trackMask, TRACK_PARAM_PITCH, pitch, 2);
 }
 
-void SendCommand1A(M2C_UNK arg0, M2C_UNK arg1) {
-    SendSoundCommand6(arg0, 0x1A, arg1, 2);
+/* Speed of a sequence, 256 for its own. */
+void SND_SetPlayerTempoRatio(int playerNo, int ratio) {
+    SNDi_SetPlayerParam(playerNo, PLAYER_PARAM_TEMPO, ratio, 2);
 }
 
-void SendSoundCommand03(M2C_UNK arg0) {
-    PushCommand_impl(3, arg0, 0, 0, 0);
+/* Starts a sequence made ready with SND_PrepareSeq. */
+void SND_StartPreparedSeq(int playerNo) {
+    PushCommand_impl(SND_COMMAND_START_PREPARED_SEQ, playerNo, 0, 0, 0);
 }
 
-void SendSoundCommand01(M2C_UNK arg0) {
-    PushCommand_impl(1, arg0, 0, 0, 0);
+void SND_StopSeq(int playerNo) {
+    PushCommand_impl(SND_COMMAND_STOP_SEQ, playerNo, 0, 0, 0);
 }
 
-void SendSoundCommand2(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
-    PushCommand_impl(2, arg0, arg1, arg2, arg3);
+/* Loads a sequence into a player without starting it. */
+void SND_PrepareSeq(int playerNo, void *sequence, u32 offset, void *bank) {
+    PushCommand_impl(SND_COMMAND_PREPARE_SEQ, playerNo, (u32)sequence, offset, (u32)bank);
 }
 
-void SendSoundCommand9(M2C_UNK arg0, M2C_UNK arg1, s32 arg2) {
-    PushCommand_impl(9, arg0, arg1, arg2, 0);
+/* Limits tracks to some of the 16 hardware channels. */
+void SND_SetTrackAllocatableChannel(int playerNo, u32 trackMask, u32 channels) {
+    PushCommand_impl(SND_COMMAND_ALLOCATABLE_CHANNEL, playerNo, trackMask, channels, 0);
 }
-

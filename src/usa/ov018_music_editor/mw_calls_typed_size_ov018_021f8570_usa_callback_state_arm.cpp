@@ -3,7 +3,7 @@
 #define ShowSongGeneratorIntro target_021f8ac0
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoIMenuBase target_020c165c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 extern "C" u8 gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[];
-extern "C" u8 *DynamicCast(void *, void *, void *, int);
+extern "C" u8 *__dynamic_cast(void *, void *, void *, int);
 extern "C" void ShowSongGeneratorIntro(SongGeneratorPanel *);
 
 /* Sets the prompt parameters of the song generator panel (promptE8,
@@ -31,7 +31,7 @@ extern "C" void SetPromptMessageAndShow(SongGeneratorPanel *panel, int promptE8,
   }
   u8 *p = (u8 *)panel->parent;
   if (p)
-    p = DynamicCast(p, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
+    p = __dynamic_cast(p, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
   if (p) {
     *(void **)(p + 0x154) = panel;
     ShowSongGeneratorIntro(panel);

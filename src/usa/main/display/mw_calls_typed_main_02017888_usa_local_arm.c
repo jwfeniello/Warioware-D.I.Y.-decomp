@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMicSampling main_02017888_usa_local
-#define ReturnZero_02093934 target_02093934
+#define OS_IsRunOnEmulator target_02093934
 #define DC_FlushRange target_02093e28
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 /* NAMES END */
 typedef unsigned int u32;
 
@@ -30,22 +30,22 @@ typedef struct Mic {
 } Mic;
 
 void DC_FlushRange(void *start, u32 size);
-void MemFill32(u32 value, void *destination, u32 size);
+void MIi_CpuClearFast(u32 value, void *destination, u32 size);
 /* MIC_StartAutoSampling (see the renames). */
 int target_0209b210(void *param);
-int ReturnZero_02093934(void);
+int OS_IsRunOnEmulator(void);
 
 /* Clears the sample buffer, flushes it from the cache and starts the
  * microphone's auto sampling into it, unless it is running already.
- * ReturnZero_02093934 always returns 0; the start is skipped when it
+ * OS_IsRunOnEmulator always returns 0; the start is skipped when it
  * does not (probably a check left from development). */
 void StartMicSampling(Mic *mic) {
-    MemFill32(0, mic->buffer, mic->bufferSize);
+    MIi_CpuClearFast(0, mic->buffer, mic->bufferSize);
     DC_FlushRange(mic->buffer, mic->bufferSize);
     if (mic->sampling) {
         return;
     }
-    if (ReturnZero_02093934() == 0) {
+    if (OS_IsRunOnEmulator() == 0) {
         target_0209b210(&mic->type);
     }
     mic->sampling = 1;

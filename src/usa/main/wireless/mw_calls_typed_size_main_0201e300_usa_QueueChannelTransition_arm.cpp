@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QueueMpStates main_0201e300_usa_QueueChannelTransition
 #define AppendMpState target_0201edc4
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define GetMpTargetState target_0201e430
 #define UpdateMpBusyFlag target_0201ebe0
 #define LookupMpStepHandler target_0201d52c
@@ -25,8 +25,8 @@ struct RouteDestination {
 };
 #define MP_ROUTES 6
 extern "C" {
-unsigned DisableIrq();
-void SetIrqDisableBit(unsigned);
+unsigned OS_DisableInterrupts();
+void OS_RestoreInterrupts(unsigned);
 int GetMpTargetState(MpMgr *);
 void AppendMpState(MpMgr *, int), UpdateMpBusyFlag(MpMgr *);
 StepHandler LookupMpStepHandler(int, int);
@@ -36,8 +36,8 @@ extern RouteDestination QueueMpStates_data_020b7820[];
 /* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
-  InterruptGuard() : prior(DisableIrq()) {}
-  ~InterruptGuard() { SetIrqDisableBit(prior); }
+  InterruptGuard() : prior(OS_DisableInterrupts()) {}
+  ~InterruptGuard() { OS_RestoreInterrupts(prior); }
 };
 
 /* Queues the states that lead from the last queued state to `dest`:

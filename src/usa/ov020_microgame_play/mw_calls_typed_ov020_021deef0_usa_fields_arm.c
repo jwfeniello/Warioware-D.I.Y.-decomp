@@ -4,7 +4,7 @@
 #define DestructSprite target_02012898_a1
 #define DestructDisplayContainer target_02012908_a1
 #define DestructPalette target_0200794c_a1
-#define DestroyArray target_020b6020_a4
+#define __cxa_vec_cleanup target_020b6020_a4
 #define DestructSoundPlayer target_02005b70_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define DestructTilemap target_02008c44_a1
@@ -41,7 +41,7 @@ extern unsigned char gSound[];
 extern unsigned char gPlayControlVtable[];
 extern void * DestructSceneBase(void *, void *);
 extern void FreeSoundDataBuffers(void *);
-extern void DestroyArray(void *, int, int, void *);
+extern void __cxa_vec_cleanup(void *, int, int, void *);
 extern void ShutdownSceneThread(MicrogamePlay *);
 
 /* The scene's base-object destructor, run by a subclass's destructor with
@@ -76,20 +76,20 @@ void * DestructMicrogameRuntimeSceneBase(MicrogamePlay *play, void **vtables)
   DestructActiveMessage(&play->labels[2]);
   DestructActiveMessage(&play->labels[1]);
   DestructActiveMessage(&play->labels[0]);
-  DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
-  DestroyArray(play->cartridges, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
+  __cxa_vec_cleanup(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
+  __cxa_vec_cleanup(play->cartridges, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
   DestructSprite(&play->openingPictures[4]);
   DestructSprite(&play->openingPictures[3]);
   DestructSprite(&play->openingPictures[2]);
   DestructSprite(&play->openingPictures[1]);
   DestructSprite(&play->openingPictures[0]);
   DestructDisplayContainer(&play->openingList);
-  DestroyArray(play->scoreButtons, 2, PLAY_WIDGET_SIZE, target_02012898);
+  __cxa_vec_cleanup(play->scoreButtons, 2, PLAY_WIDGET_SIZE, target_02012898);
   DestructDisplayContainer(&play->scorePanel);
   DestructDisplayContainer(&play->gameOverPanel);
-  DestroyArray(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, target_02012898);
+  __cxa_vec_cleanup(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, target_02012898);
   DestructDisplayContainer(&play->pauseMenu);
-  DestroyArray(play->widgets2D04, 40, PLAY_WIDGET_SIZE, target_02012898);
+  __cxa_vec_cleanup(play->widgets2D04, 40, PLAY_WIDGET_SIZE, target_02012898);
   DestructDisplayContainer(&play->list2C2C);
   DestructSprite(&play->commandText);
   DestructSprite(&play->countdown);

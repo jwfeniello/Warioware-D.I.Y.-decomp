@@ -2,13 +2,13 @@
 #define AllocSoundHeaps main_02005dc0_usa_AllocateWorkBuffers
 #define FreeSoundDataBuffers target_02005e68
 #define AllocWithFlags target_02002730
-#define CreateHeapInRegion target_0208db34
+#define NNS_SndHeapCreate target_0208db34
 /* NAMES END */
 #include "wwdiy/system.h"
 extern "C" {
 void FreeSoundDataBuffers(SoundSystem *);
 void *AllocWithFlags(unsigned, int);
-void *CreateHeapInRegion(void *, unsigned);
+void *NNS_SndHeapCreate(void *, unsigned);
 }
 
 /* Makes sure the sound system has its two extra sound heaps: if either is
@@ -22,7 +22,7 @@ extern "C" int AllocSoundHeaps(SoundSystem *sound) {
   for (int i = 0; i < 2; ++i) {
     sound->blocks[i] = AllocWithFlags(SOUND_BLOCK_SIZE, 0);
     if (sound->blocks[i])
-      sound->heaps[i] = CreateHeapInRegion(sound->blocks[i], SOUND_BLOCK_SIZE);
+      sound->heaps[i] = NNS_SndHeapCreate(sound->blocks[i], SOUND_BLOCK_SIZE);
   }
   if (sound->heaps[0] && sound->heaps[1])
     return 1;

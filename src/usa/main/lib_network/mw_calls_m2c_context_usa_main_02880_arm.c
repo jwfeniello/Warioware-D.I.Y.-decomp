@@ -1,20 +1,21 @@
+/* GameSpy serverbrowsing: servers waiting to be freed. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AddServerToDeadlist main_020743d8_usa_context
+#define SBServerSetNext target_02073918
+/* NAMES END */
+#include "wwdiy/net_stack.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+int SBServerSetNext();
 
- target_02073918();
+/* Puts a removed server in front of the list of servers to free. */
+void AddServerToDeadlist(SBServerList *list, SBServer *server) {
+    SBServer *first;
 
-void main_020743d8_usa_context(void *arg0, s8 *arg1) {
-    s32 temp_r1;
-
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x7D8);
-    if (temp_r1 == 0) {
-        target_02073918(arg1, 0);
+    first = list->deadList;
+    if (first == 0) {
+        SBServerSetNext(server, 0);
     } else {
-        target_02073918(arg1, temp_r1);
+        SBServerSetNext(server, first);
     }
-    M2C_FIELD(arg0, s32 *, 0x7D8) = (s32) arg1;
+    list->deadList = server;
 }
-

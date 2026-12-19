@@ -2,7 +2,7 @@
 #define ScriptCmdRefreshInstruments main_0204bb98_usa_m2c_abi_sweep_sp2p4_natural
 #define ScriptCmdLockBars main_0204bc70_usa_m2c_abi_sweep_sp2p4_natural
 #define ScriptCmdEditorFlag main_0204bce4_usa_m2c_abi_sweep_sp2p4_natural
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SetEditorFlagAndResetCursor target_021e02f4
 #define ReadScriptBoolean target_0204c52c
 /* NAMES END */
@@ -18,7 +18,7 @@ extern int gTypeInfoCGTSEditor;
 extern int gTypeInfoCRTEditor;
 extern unsigned int gScriptOperands;
 u8 ReadScriptBoolean();
-void **DynamicCast();
+void **__dynamic_cast();
 
 /* ov018 ArrangementScene.barDragAllowed (wwdiy/music_editor.h). */
 #define ARRANGEMENT_BAR_DRAG_ALLOWED(scene) (*(signed char *)((u8 *)(scene) + 0x22455))
@@ -30,7 +30,7 @@ int ScriptCmdRefreshInstruments(EventProc *proc) {
 
     editor = proc->list.parent;
     if (editor != 0) {
-        editor = DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
+        editor = __dynamic_cast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
     }
     if (editor != 0) {
         target_021ebdfc();
@@ -49,7 +49,7 @@ int ScriptCmdLockBars(EventProc *proc) {
     ReadScriptBoolean(proc, &locked, &gScriptOperands);
     scene = proc->list.parent;
     if (scene != 0) {
-        scene = DynamicCast(scene, &gTypeInfoCDisplayObject, &gTypeInfoCRTEditor, DYNAMIC_CAST_NO_HINT);
+        scene = __dynamic_cast(scene, &gTypeInfoCDisplayObject, &gTypeInfoCRTEditor, DYNAMIC_CAST_NO_HINT);
     }
     if (scene != 0) {
         if (locked == 0) {
@@ -74,7 +74,7 @@ int ScriptCmdEditorFlag(EventProc *proc) {
     ReadScriptBoolean(proc, &off, &gScriptOperands);
     editor = proc->list.parent;
     if (editor != 0) {
-        editor = DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTCEditor, DYNAMIC_CAST_NO_HINT);
+        editor = __dynamic_cast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTCEditor, DYNAMIC_CAST_NO_HINT);
     }
     if (editor != 0) {
         if (off == 0) {

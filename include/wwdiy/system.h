@@ -234,8 +234,8 @@ enum DisplayPlanes {
 };
 enum DisplayBlendMode {
     DISPLAY_BLEND_NONE = 0,        /* BLDCNT cleared */
-    DISPLAY_BLEND_ALPHA = 1,       /* BuildWindowControl (0x020913d4) */
-    DISPLAY_BLEND_BRIGHTNESS = 2   /* SetDisplayBlendParams (0x02091418) */
+    DISPLAY_BLEND_ALPHA = 1,       /* G2x_SetBlendAlpha_ (0x020913d4) */
+    DISPLAY_BLEND_BRIGHTNESS = 2   /* G2x_SetBlendBrightnessExt_ (0x02091418) */
 };
 /* A DMA fill that RunPendingDmaFill (0x02004d94) runs on DMA channel 0. */
 typedef struct DisplayFill {
@@ -362,7 +362,7 @@ typedef struct BackupDevice {
     unsigned char thread[0x6C];
     int threadId;                  /* 0x78 */
     unsigned char pad7C[0x10CC - 0x7C];
-    int lockId;                    /* 0x10CC from OS_GetLockID (AllocLowestFreeLockId) */
+    int lockId;                    /* 0x10CC from OS_GetLockID (OS_GetLockID) */
     unsigned char ready;           /* 0x10D0 the card header was read; else every call fails */
     unsigned char busy;            /* 0x10D1 a worker request runs */
     unsigned char pad10D2[2];

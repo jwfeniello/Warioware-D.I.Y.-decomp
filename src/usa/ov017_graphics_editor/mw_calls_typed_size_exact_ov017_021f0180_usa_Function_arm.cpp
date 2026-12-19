@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildRotatedStampImage ov017_021f0180_usa_Function
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define GetCanvasPixel target_01ff8a38
 #define SetCanvasPixel target_01ff89bc
 #define InitCanvasSurface target_01ff82f0
@@ -63,7 +63,7 @@ extern "C" void InitCanvasSurface(GraphicsSurface *, s32, s32);
 extern "C" void CopyClampedBufferRange(GraphicsSurface *, s32, const void *, s32, s32);
 extern "C" void FillCanvas(GraphicsSurface *, s32);
 extern "C" void CopyCanvasSurface(GraphicsSurface *, GraphicsSurface *);
-extern "C" void MemCopy32(const void *source, void *destination, s32 size);
+extern "C" void MIi_CpuCopyFast(const void *source, void *destination, s32 size);
 extern "C" void ReleaseImageBuffer(GraphicsSurface *);
 extern "C" s32 GetCanvasPixel(GraphicsSurface *, s32, s32);
 extern "C" void SetCanvasPixel(GraphicsSurface *, s32, s32, s32);
@@ -141,20 +141,20 @@ extern "C" void BuildRotatedStampImage(GraphicsEditor *editor, s32 vramTarget) {
         break;
     case 0x30:
         for (s32 x = 0; x < 4; x++) {
-            MemCopy32(pieces.pixels + (x << 7), image.pixels + x * 0xc0, 0x80);
-            MemCopy32(pieces.pixels + 0x200 + (x << 6), image.pixels + 0x80 + x * 0xc0, 0x40);
+            MIi_CpuCopyFast(pieces.pixels + (x << 7), image.pixels + x * 0xc0, 0x80);
+            MIi_CpuCopyFast(pieces.pixels + 0x200 + (x << 6), image.pixels + 0x80 + x * 0xc0, 0x40);
         }
         for (s32 x = 0; x < 2; x++) {
-            MemCopy32(pieces.pixels + 0x300 + (x << 7), image.pixels + 0x300 + x * 0xc0, 0x80);
-            MemCopy32(pieces.pixels + 0x400 + (x << 6), image.pixels + 0x380 + x * 0xc0, 0x40);
+            MIi_CpuCopyFast(pieces.pixels + 0x300 + (x << 7), image.pixels + 0x300 + x * 0xc0, 0x80);
+            MIi_CpuCopyFast(pieces.pixels + 0x400 + (x << 6), image.pixels + 0x380 + x * 0xc0, 0x40);
         }
         break;
     case 0x80:
         for (s32 x = 0; x < 8; x++) {
-            MemCopy32(pieces.pixels + (x << 8), image.pixels + (x << 9), 0x100);
-            MemCopy32(pieces.pixels + 0x800 + (x << 8), image.pixels + 0x100 + (x << 9), 0x100);
-            MemCopy32(pieces.pixels + 0x1000 + (x << 8), image.pixels + 0x1000 + (x << 9), 0x100);
-            MemCopy32(pieces.pixels + 0x1800 + (x << 8), image.pixels + 0x1100 + (x << 9), 0x100);
+            MIi_CpuCopyFast(pieces.pixels + (x << 8), image.pixels + (x << 9), 0x100);
+            MIi_CpuCopyFast(pieces.pixels + 0x800 + (x << 8), image.pixels + 0x100 + (x << 9), 0x100);
+            MIi_CpuCopyFast(pieces.pixels + 0x1000 + (x << 8), image.pixels + 0x1000 + (x << 9), 0x100);
+            MIi_CpuCopyFast(pieces.pixels + 0x1800 + (x << 8), image.pixels + 0x1100 + (x << 9), 0x100);
         }
         break;
     }
@@ -225,20 +225,20 @@ extern "C" void BuildRotatedStampImage(GraphicsEditor *editor, s32 vramTarget) {
         break;
     case 0x30:
         for (s32 x = 0; x < 4; x++) {
-            MemCopy32(image.pixels + x * 0xc0, editor->stampImage.pixels + (x << 7), 0x80);
-            MemCopy32(image.pixels + 0x80 + x * 0xc0, editor->stampImage.pixels + 0x200 + (x << 6), 0x40);
+            MIi_CpuCopyFast(image.pixels + x * 0xc0, editor->stampImage.pixels + (x << 7), 0x80);
+            MIi_CpuCopyFast(image.pixels + 0x80 + x * 0xc0, editor->stampImage.pixels + 0x200 + (x << 6), 0x40);
         }
         for (s32 x = 0; x < 2; x++) {
-            MemCopy32(image.pixels + 0x300 + x * 0xc0, editor->stampImage.pixels + 0x300 + (x << 7), 0x80);
-            MemCopy32(image.pixels + 0x380 + x * 0xc0, editor->stampImage.pixels + 0x400 + (x << 6), 0x40);
+            MIi_CpuCopyFast(image.pixels + 0x300 + x * 0xc0, editor->stampImage.pixels + 0x300 + (x << 7), 0x80);
+            MIi_CpuCopyFast(image.pixels + 0x380 + x * 0xc0, editor->stampImage.pixels + 0x400 + (x << 6), 0x40);
         }
         break;
     case 0x80:
         for (s32 x = 0; x < 8; x++) {
-            MemCopy32(image.pixels + (x << 9), editor->stampImage.pixels + (x << 8), 0x100);
-            MemCopy32(image.pixels + 0x100 + (x << 9), editor->stampImage.pixels + 0x800 + (x << 8), 0x100);
-            MemCopy32(image.pixels + 0x1000 + (x << 9), editor->stampImage.pixels + 0x1000 + (x << 8), 0x100);
-            MemCopy32(image.pixels + 0x1100 + (x << 9), editor->stampImage.pixels + 0x1800 + (x << 8), 0x100);
+            MIi_CpuCopyFast(image.pixels + (x << 9), editor->stampImage.pixels + (x << 8), 0x100);
+            MIi_CpuCopyFast(image.pixels + 0x100 + (x << 9), editor->stampImage.pixels + 0x800 + (x << 8), 0x100);
+            MIi_CpuCopyFast(image.pixels + 0x1000 + (x << 9), editor->stampImage.pixels + 0x1000 + (x << 8), 0x100);
+            MIi_CpuCopyFast(image.pixels + 0x1100 + (x << 9), editor->stampImage.pixels + 0x1800 + (x << 8), 0x100);
         }
         break;
     }

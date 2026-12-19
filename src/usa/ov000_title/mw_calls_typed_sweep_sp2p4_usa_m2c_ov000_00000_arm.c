@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructTitleScene ov000_021de508_usa_m2c_sweep_sp2p4_byte
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
@@ -28,7 +28,7 @@ s32 ConstructDisplayObjectB();
 s32 ConstructDisplayContainerB();
 s32 ConstructDisplayFade();
 s32 ConstructSceneBase();
-s32 ConstructArrayElements();
+s32 __cxa_vec_ctor();
 s32 ConstructTitleCaption();
 extern s32 ConstructImageBuffer;
 extern s32 DestructImageBuffer;
@@ -50,14 +50,14 @@ void * ConstructTitleScene(TitleScreen *title) {
     *(s32 **)&title->base.vtable = &vtable_CTitle_021e3200;
     *(s32 **)&title->virtualBaseVtable = &vtable_CTitle_021e32d0;
     *(s32 **)&title->base.control.vtable = &vtable_CTitle;
-    ConstructArrayElements(title->images, TITLE_IMAGES, sizeof(CanvasSurface), &ConstructImageBuffer, &DestructImageBuffer);
-    ConstructArrayElements(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), &ConstructTilemap, &DestructTilemap);
+    __cxa_vec_ctor(title->images, TITLE_IMAGES, sizeof(CanvasSurface), &ConstructImageBuffer, &DestructImageBuffer);
+    __cxa_vec_ctor(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), &ConstructTilemap, &DestructTilemap);
     ConstructDisplayContainerB(&title->actorList);
-    ConstructArrayElements(title->actors, TITLE_ACTORS, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(title->actors, TITLE_ACTORS, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&title->particleList);
-    ConstructArrayElements(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&title->logoList);
-    ConstructArrayElements(title->logo, 1, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(title->logo, 1, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayObjectB(&title->widget);
     ConstructDisplayFade(&title->fade);
     ConstructTitleCaption(&title->captions[0]);

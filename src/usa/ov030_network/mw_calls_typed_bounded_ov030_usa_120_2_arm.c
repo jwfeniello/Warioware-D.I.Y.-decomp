@@ -1,66 +1,83 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCs_ClearSendPool ov030_02221b5c_usa_typed_bounded
+#define scenesettest_taskAc ov030_0223a6ec_usa_typed_bounded
+#define gSendPool target_02253194
+#define gDwcUtilTestPage target_0225577c
 #define DWC_Free target_02215c0c
+#define DWCi_SNDlPlay target_0223d1e0
+#define DWC_AC_Process target_0220c4a8
+#define DWC_AC_GetStatus target_0220c578
 #define DWCi_ICONlEnd target_0222a4a4
 #define DWCi_ChangeScene target_0222de28
+#define DWCi_SetErrorCode target_0223537c
+#define DWCi_SNDlStop target_0223d248
 #define DWCi_TSKlDelete target_02244c28
+#define DWCUtilAutoConnect_FadeOut target_0223a5fc
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/dwc_core.h"
 
-extern int target_0220c4a8();
-extern int target_0220c578();
+typedef struct TestPage {      /* gDwcUtilTestPage */
+  u8 connected;
+  s32 connecting;              /* 0x04 */
+} TestPage;
+
+extern int DWC_AC_Process();
+extern int DWC_AC_GetStatus();
 extern int DWC_Free();
-extern u8 target_02253194[];
-extern u8 target_0225577c[];
+extern SendPool gSendPool;
+extern TestPage gDwcUtilTestPage;
 extern void DWCi_ICONlEnd();
 extern void DWCi_ChangeScene();
-extern void target_0223537c();
-extern void target_0223d1e0();
-extern void target_0223d248();
+extern void DWCi_SetErrorCode();         /* sets the error to show */
+extern void DWCi_SNDlPlay();         /* probably plays a sound */
+extern void DWCi_SNDlStop();
 extern void DWCi_TSKlDelete();
+extern void DWCUtilAutoConnect_FadeOut();
 
+/* Drops all messages that wait to be sent. */
 void  DWCs_ClearSendPool()
 {
-  int *i; 
+  PooledMessage *message;
 
-  for ( i = (int *)(*(u32 *)target_02253194); (*(u32 *)target_02253194) != 0; i = (int *)(*(u32 *)target_02253194) )
+  for ( message = gSendPool.first; gSendPool.first != 0; message = gSendPool.first )
   {
-    (*(u32 *)target_02253194) = i[3];
-    DWC_Free(4, i[1], i[2]);
-    DWC_Free(4, (int)i, 0);
+    gSendPool.first = message->next;
+    DWC_Free(4, message->data, message->size);
+    DWC_Free(4, message, 0);
   }
-  (*(u32 *)target_02253194) = 0;
-  (*(u32 *)(target_02253194 + 0x4)) = 0;
+  gSendPool.first = 0;
+  gSendPool.size = 0;
 }
 
-void  ov030_0223a6ec_usa_typed_bounded(int a1)
+/* Wi-Fi settings screens: the task of the connection test page. Runs
+ * auto-connect; when it ends, notes the error code if it
+ * failed and changes the scene. */
+void scenesettest_taskAc(int task)
 {
-  int v1; 
-  int v3; 
+  int result;
+  int error;
 
-  if ( (*(u32 *)(target_0225577c + 0x4)) == 0 || (v1 = target_0220c4a8()) != 0 )
+  if ( gDwcUtilTestPage.connecting == 0 || (result = DWC_AC_Process()) != 0 )
   {
     DWCi_ICONlEnd();
-    target_0223d248();
-    if ( (*(u32 *)(target_0225577c + 0x4)) != 0 && v1 > 0 )
+    DWCi_SNDlStop();
+    if ( gDwcUtilTestPage.connecting != 0 && result > 0 )
     {
-      (*(u8 *)target_0225577c) = 1;
-      target_0223d1e0(17);
+      gDwcUtilTestPage.connected = 1;
+      DWCi_SNDlPlay(17);
     }
     else
     {
-      if ( (*(u32 *)(target_0225577c + 0x4)) != 0 )
-        v3 = target_0220c578();
+      if ( gDwcUtilTestPage.connecting != 0 )
+        error = DWC_AC_GetStatus();
       else
-        v3 = -50199;
-      if ( v3 >= -10 )
-        v3 = -50199;
-      target_0223537c(v3);
-      target_0223d1e0(18);
+        error = -50199;
+      if ( error >= -10 )
+        error = -50199;
+      DWCi_SetErrorCode(error);
+      DWCi_SNDlPlay(18);
     }
-    DWCi_ChangeScene((int *)0x0223a5fcu);
-    DWCi_TSKlDelete(0, (void *)a1);
+    DWCi_ChangeScene(DWCUtilAutoConnect_FadeOut);
+    DWCi_TSKlDelete(0, task);
   }
 }
-

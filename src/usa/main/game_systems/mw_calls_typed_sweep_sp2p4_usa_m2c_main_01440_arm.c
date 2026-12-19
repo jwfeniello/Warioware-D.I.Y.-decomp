@@ -6,7 +6,7 @@
 #define ReadBackupChipId target_020075e0
 #define MakeBrandCode target_0202dba0
 #define BuildGamePreviewTiles target_02031678
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define gBackupDevice target_0219f920
 #define gSaveOwnerMac target_021a2d7a
 #define CountRuleActions target_0202de40
@@ -18,7 +18,7 @@
 void ReadBackupChipId();
 void MakeBrandCode();
 void BuildGamePreviewTiles();
-void MemCopyAsm();
+void MI_CpuCopy8();
 extern int gBackupDevice;
 extern SaveManager gSaveManager;
 extern u8 gSaveOwnerMac[6];              /* gSaveManager.record.ownerMac */
@@ -57,7 +57,7 @@ int CopyGameObjectOrder(int dest, int source) {
  * own. Also puts the song's settings back to their defaults and draws the
  * preview picture, with `seed` for its random start positions. */
 void StampShippedGame(CreationHeader *game, int number, int seed, u16 day) {
-    MemCopyAsm(gSaveOwnerMac, game->authorMac, 6);
+    MI_CpuCopy8(gSaveOwnerMac, game->authorMac, 6);
     game->authorCreatedDay = gSaveManager.record.createdDay;
     game->authorSaveId = gSaveManager.record.saveId;
     ReadBackupChipId(&gBackupDevice, game->deviceId);

@@ -2,7 +2,7 @@
 #define ConstructTvStage ov026_021e8080_usa_m2c_records_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
 #define ConstructTilemap target_02008c18
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
 #define ConstructSoundPlayer target_02005b54
@@ -19,7 +19,7 @@ void *target_021de4e0(void *scene, void *constructionTables); /* the play scene'
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
 void ConstructTilemap(void *);
-void ConstructArrayElements(void *array, int count, int size, void *construct, void *destruct);
+void __cxa_vec_ctor(void *array, int count, int size, void *construct, void *destruct);
 
 /* The constructor of the TV stage (CreateScene, SCENE_MODE_PLAY): the virtual
  * base and the play scene first, then ov026's members. TvStage_SetUp loads
@@ -34,27 +34,27 @@ TvStage *ConstructTvStage(TvStage *stage) {
     *(void ***)stage->play.control = gTvStageControlVtable;
     ConstructImageBuffer(&stage->blankTile);
     destruct = DestructTilemap;
-    ConstructArrayElements(stage->openMain, TV_OPEN_MAIN_FRAMES, sizeof(BgLayer), ConstructTilemap, destruct);
+    __cxa_vec_ctor(stage->openMain, TV_OPEN_MAIN_FRAMES, sizeof(BgLayer), ConstructTilemap, destruct);
     destruct = DestructTilemap;
-    ConstructArrayElements(stage->openSub, TV_OPEN_SUB_FRAMES, sizeof(BgLayer), ConstructTilemap, destruct);
+    __cxa_vec_ctor(stage->openSub, TV_OPEN_SUB_FRAMES, sizeof(BgLayer), ConstructTilemap, destruct);
     destruct = DestructTilemap;
-    ConstructArrayElements(stage->pictures, TV_PICTURES, sizeof(BgLayer), ConstructTilemap, destruct);
+    __cxa_vec_ctor(stage->pictures, TV_PICTURES, sizeof(BgLayer), ConstructTilemap, destruct);
     ConstructTilemap(&stage->frameMain);
     ConstructTilemap(&stage->frameSub);
     ConstructTilemap(&stage->gameOverMain);
     ConstructTilemap(&stage->gameOverSub);
     ConstructSoundPlayer(stage->sound);
     destruct = DestructSprite;
-    ConstructArrayElements(stage->scoreDigits, TV_SCORE_DIGITS, sizeof(StageSprite), ConstructSpriteB, destruct);
+    __cxa_vec_ctor(stage->scoreDigits, TV_SCORE_DIGITS, sizeof(StageSprite), ConstructSpriteB, destruct);
     destruct = DestructSprite;
-    ConstructArrayElements(stage->dials, TV_DIALS, sizeof(StageSprite), ConstructSpriteB, destruct);
+    __cxa_vec_ctor(stage->dials, TV_DIALS, sizeof(StageSprite), ConstructSpriteB, destruct);
     ConstructSpriteB(&stage->emblem);
     ConstructSpriteB(&stage->scoreBox);
     ConstructSpriteB(&stage->unused432D4);
     destruct = DestructSprite;
-    ConstructArrayElements(stage->mustache, 2, sizeof(StageSprite), ConstructSpriteB, destruct);
+    __cxa_vec_ctor(stage->mustache, 2, sizeof(StageSprite), ConstructSpriteB, destruct);
     destruct = DestructSprite;
-    ConstructArrayElements(stage->speakers, 2, sizeof(StageSprite), ConstructSpriteB, destruct);
+    __cxa_vec_ctor(stage->speakers, 2, sizeof(StageSprite), ConstructSpriteB, destruct);
     ConstructSpriteB(&stage->message);
     ConstructSpriteB(&stage->plate);
     ConstructSpriteB(&stage->signal);

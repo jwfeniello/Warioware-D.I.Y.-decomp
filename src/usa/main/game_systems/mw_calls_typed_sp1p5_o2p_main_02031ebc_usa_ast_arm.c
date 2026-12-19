@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitBlankRecord main_02031ebc_usa_ast
 #define InitBlankMusicPattern target_0202e688
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 /* NAMES END */
 #include "wwdiy/save.h"
 #include "wwdiy/music.h"
@@ -12,7 +12,7 @@
 #define RECORD_SONG(record) ((MusicSong *)((u8 *)(record) + SAVE_HEADER_SIZE))
 
 void InitBlankMusicPattern(MusicPattern *pattern);
-void MemFill32(int value, void *destination, unsigned size);
+void MIi_CpuClearFast(int value, void *destination, unsigned size);
 
 /* Makes an empty record: clears all of it, blanks the 24 patterns and sets
  * the song header to option 0, tempo 6 (120 bpm), 24 patterns played and
@@ -21,7 +21,7 @@ void InitBlankRecord(u8 *record)
 {
   int pattern;
   u8 *song;
-  MemFill32(0, record, RECORD_SIZE);
+  MIi_CpuClearFast(0, record, RECORD_SIZE);
   pattern = 0;
   song = record + SAVE_HEADER_SIZE;
   do

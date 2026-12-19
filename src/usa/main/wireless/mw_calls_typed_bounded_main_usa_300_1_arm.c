@@ -2,7 +2,7 @@
 #define PushMpPacket main_0201aa3c_usa_typed_bounded
 #define GetMpPacketSlot target_0201aa14
 #define MpAssertFailed target_0201856c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/multiplayer_calls.h"
 
@@ -21,7 +21,7 @@ int PushMpPacket(MpSRMgr *manager, unsigned char aid, const void *packet, unsign
   data = GetMpPacketSlot(manager, manager->packetHead);
   if (size > manager->packetSlotSize)
     MpAssertFailed(2228);
-  MemCopyAsm(packet, data, size);
+  MI_CpuCopy8(packet, data, size);
   manager->packetAids[slot] = aid;
   manager->packetSizes[slot] = size;
   if (manager->packetTail >= manager->packetSlots)   /* the ring was empty */

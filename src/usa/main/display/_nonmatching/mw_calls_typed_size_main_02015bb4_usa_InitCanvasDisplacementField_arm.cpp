@@ -4,9 +4,9 @@
 #define gRandom target_01ffe200
 #define AllocWithFlags target_02002730
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
-#define HwDivide64ThenConvert target_0208f6d8
-#define MemCopy32 target_020955c4
-#define MemFill32 target_02095568
+#define FX_Div target_0208f6d8
+#define MIi_CpuCopyFast target_020955c4
+#define MIi_CpuClearFast target_02095568
 #define NextMicrogameRandomValue target_01ff8024
 #define LoadFile target_02001304
 /* NAMES END */
@@ -23,15 +23,15 @@ struct Effect {
 extern "C" {
 void FreeHeapLocked(void *);
 void *AllocWithFlags(int, int);
-void MemCopy32(void *, void *, int);
+void MIi_CpuCopyFast(void *, void *, int);
 void *LoadFile(int, int);
 }
 struct Vector {
   short x, y;
 };
 extern "C" {
-void MemFill32(int, void *, int);
-int HwDivide64ThenConvert(int, int);
+void MIi_CpuClearFast(int, void *, int);
+int FX_Div(int, int);
 extern int gRandom;
 int NextMicrogameRandomValue(int *);
 int RandomRangeInclusive_01ff80b4(int *, int, int);
@@ -74,9 +74,9 @@ extern "C" void InitCanvasDisplacementField(Effect *s,
   s->y1 = a;
   s->active = 1;
   s->imageA = AllocWithFlags(s->size, 0);
-  MemCopy32(s->data, s->imageA, s->size);
+  MIi_CpuCopyFast(s->data, s->imageA, s->size);
   s->imageB = AllocWithFlags(s->size, 0);
-  MemFill32(0, s->imageB, s->size);
+  MIi_CpuClearFast(0, s->imageB, s->size);
   s->work = AllocWithFlags((s->width / 2 + 1) * (s->height / 2 + 1) * 4, 0);
   int x;
   int denom;
@@ -91,8 +91,8 @@ extern "C" void InitCanvasDisplacementField(Effect *s,
       xx = x + 1;
       yy = y + 1;
       denom = (xx * xx + yy * yy) << 12;
-      vx = HwDivide64ThenConvert(xx << 12, denom);
-      vy = HwDivide64ThenConvert(yy << 12, denom);
+      vx = FX_Div(xx << 12, denom);
+      vy = FX_Div(yy << 12, denom);
       int type = NextMicrogameRandomValue(&gRandom) & 3;
       int hi = 16, lo = -16;
       if (type == 0) {

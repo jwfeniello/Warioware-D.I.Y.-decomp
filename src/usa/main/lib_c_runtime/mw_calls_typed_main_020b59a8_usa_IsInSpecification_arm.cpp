@@ -2,13 +2,29 @@
 #define IsInSpecification main_020b59a8_usa_IsInSpecification
 #define ThrowCatchCompare target_020b64bc
 /* NAMES END */
-typedef unsigned char u8;typedef unsigned int u32;
-struct Specification {unsigned count;unsigned padding[2];u8 *types;};extern "C" int ThrowCatchCompare(void*,void*,int*);
-extern "C" int IsInSpecification(void *type,Specification *spec){
- u8 *p=spec->types;
- for(unsigned i=0;i<spec->count;i++,p+=4){
- u32 value=(u32)p[0]|((u32)p[1]<<8)|((u32)p[2]<<16)|((u32)p[3]<<24);
- volatile u32 decoded=value;int adjustment;
- if(ThrowCatchCompare(type,(void *)value,&adjustment))return 1;
- }return 0;
+#include "wwdiy/nitro_libs.h"
+
+/* A function's throw() list. */
+struct Specification {
+    unsigned count;                /* 0x00 */
+    unsigned handler;              /* 0x04 */
+    unsigned catchInfo;            /* 0x08 */
+    u8 *types;                     /* 0x0C addresses of the type names, not aligned */
+};
+extern "C" int ThrowCatchCompare(void *thrown, void *wanted, int *offset);
+
+/* Whether a function may throw this type. */
+extern "C" int IsInSpecification(void *type, Specification *specification) {
+    u8 *position = specification->types;
+
+    for (unsigned i = 0; i < specification->count; i++, position += 4) {
+        u32 allowed = UNALIGNED_WORD(position);
+        volatile u32 stored = allowed; /* the code keeps it on the stack too */
+        int offset;
+
+        if (ThrowCatchCompare(type, (void *)allowed, &offset)) {
+            return TRUE;
+        }
+    }
+    return FALSE;
 }

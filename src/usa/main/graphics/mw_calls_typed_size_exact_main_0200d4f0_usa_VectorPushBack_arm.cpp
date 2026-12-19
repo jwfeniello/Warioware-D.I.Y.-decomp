@@ -3,8 +3,8 @@
 #define MemClear target_020b68d0
 #define GetKeyframeVectorCapacity target_0200db7c
 #define CopyMotionKeyframe target_0200d6f4
-#define Printf target_020aaedc
-#define AbortProgram target_020a78d0
+#define printf target_020aaedc
+#define abort target_020a78d0
 #define SwapVectorSizes target_02001c0c
 #define InitVectorNode_0200dc38 target_0200dc38
 #define OperatorNew target_02002840
@@ -45,8 +45,8 @@ extern "C" {
 void MemClear(void *mark, int n);
 void CopyMotionKeyframe(Elem *dst, const Elem *src);
 u32 GetKeyframeVectorCapacity(Vec *vec, u32 extra);
-void Printf(const char *msg);
-void AbortProgram(void);
+void printf(const char *msg);
+void abort(void);
 Elem *OperatorNew(u32 size);
 void SwapVectorSizes(void *a, void *b);
 void InitVectorNode_0200dc38(void *buffer);
@@ -87,13 +87,13 @@ extern "C" void KeyframeVectorPushBack(Vec *vec, const Elem *value)
     capacity = GetKeyframeVectorCapacity(vec, vec->size + 1 - vec->cap);
     MemClear(&f.marks[2], 1);
     if (capacity > MOTION_MAX_KEYFRAMES) {
-        Printf(str_vector_length_error_020c04f0);
-        AbortProgram();
+        printf(str_vector_length_error_020c04f0);
+        abort();
     }
     storage = OperatorNew(capacity * sizeof(Elem));
     if (storage == 0) {
-        Printf(str_Memory_allocation_failure);
-        AbortProgram();
+        printf(str_Memory_allocation_failure);
+        abort();
     }
     f.buf = storage;
     f.cap = capacity;

@@ -7,7 +7,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 #define GetAnimationFrameCount target_0204f2b4
 #define ClearMotion target_0200d814
 #define OpenEditorSubPanelForMode target_021eeca0
@@ -24,7 +24,7 @@ extern "C" void ShowTimedButtonHint(void *, int, int, int);
 extern "C" void ApplyGraphicsSelection(void *);
 extern "C" void FinishGraphicsToolStep_021f4ea4(void *);
 extern "C" void WrapValueToRange(int *, int, int);
-extern "C" int GetArrayElement16(int, u16);
+extern "C" int NNS_G2dGetAnimSequenceByIdx(int, u16);
 extern "C" int GetAnimationFrameCount(int);
 extern "C" void ClearMotion(void *);
 extern "C" void PushMotionKeyframe(void *, int, int, int, int, int, int);
@@ -73,7 +73,7 @@ extern "C" void PressOrientationRotate(u8 *self, int arg) {
     offy = 0x1d4;
   }
   u16 glyph =
-      (u16)GetAnimationFrameCount(GetArrayElement16(I32(self, 0x24d4), (u16)a));
+      (u16)GetAnimationFrameCount(NNS_G2dGetAnimSequenceByIdx(I32(self, 0x24d4), (u16)a));
   for (int k = 0; k < 2; k++) {
     u8 *w = k == 0 ? self + 0x11990 : self + 0xdd08;
     ClearMotion(w + 0x24);

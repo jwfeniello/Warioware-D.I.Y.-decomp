@@ -9,7 +9,7 @@
 #define SelectRadioButton target_02011cc8
 #define ResetRadioButtons target_02011d3c
 #define WrapValueToRange target_021e98b0
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ShowTimedBarText target_0203956c
 #define gGraphicsEditColor target_021a2b78
@@ -34,14 +34,14 @@ typedef signed char s8;
 #define PAGE_ITEMS 11
 
 extern s16 gGraphicsEditColor;   /* the drawing colour */
-extern s32 gTypeInfoCDisplayObject;   /* RTTI descriptors for DynamicCast */
+extern s32 gTypeInfoCDisplayObject;   /* RTTI descriptors for __dynamic_cast */
 extern s32 gTypeInfoCSprite;
 extern s32 gMessageBank;
 extern u32 gGraphicsColorPage;   /* page of the drawing colour */
 extern u32 gGraphicsEditTarget;   /* enum GraphicsEditTarget */
 s32 CountUtf8Characters(u8 *);
 s32 _s32_div_f(s32, s32);
-s32 DynamicCast(void *, s32 *, s32 *, s32);
+s32 __dynamic_cast(void *, s32 *, s32 *, s32);
 s8 *GetMessageString(s32 *, s32);
 void PlaySoundEffect(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(unsigned char *, s16);
@@ -185,7 +185,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         break;
     }
     if (widget != NULL) {
-        widget = (void *) DynamicCast(widget, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+        widget = (void *) __dynamic_cast(widget, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (widget == NULL) {
         return;

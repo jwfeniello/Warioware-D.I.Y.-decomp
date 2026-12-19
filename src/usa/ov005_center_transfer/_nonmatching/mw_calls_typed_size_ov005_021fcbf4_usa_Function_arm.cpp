@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetKindIndex target_0220247c
 #define gSaveManager target_021a2d24
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define SetControlVisibility target_0200ea20
 #define MI_CpuFill8 target_0209561c
 #define PrepareExtraShelfSlot target_0202b428
@@ -21,7 +21,7 @@ extern u8 gShelfHeaders[];
 extern u8 gSaveManager[];
 extern SceneCallback gCenterSteps[];
 void MI_CpuFill8(void *, int, int);
-void MemCopyAsm(void *, void *, int);
+void MI_CpuCopy8(void *, void *, int);
 int GetKindIndex(int kind);
 void PrepareExtraShelfSlot(void *, int kind);
 void SetBoardScreen(CenterScene *, int);
@@ -60,9 +60,9 @@ extern "C" void ov005_021fcbf4_usa_Function(CenterScene *scene, int stocking, in
     canDrag = 0;
   if (scene->shelfExtraHeader != 0) {
     MI_CpuFill8(gShelfHeaders, 0, CENTER_CATALOG_SIZE);
-    MemCopyAsm(*(void **)&scene->shelfExtraHeader, gShelfHeaders, SAVE_HEADER_SIZE);
+    MI_CpuCopy8(*(void **)&scene->shelfExtraHeader, gShelfHeaders, SAVE_HEADER_SIZE);
   } else {
-    MemCopyAsm((void *)(kind * CENTER_CATALOG_SIZE + *(s32 *)&scene->catalogData), gShelfHeaders,
+    MI_CpuCopy8((void *)(kind * CENTER_CATALOG_SIZE + *(s32 *)&scene->catalogData), gShelfHeaders,
                     CENTER_CATALOG_SIZE);
   }
   if (stocking != 0)

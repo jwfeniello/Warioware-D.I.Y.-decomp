@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMpSRMgr main_0201d8cc_usa_SetChannelBuffer_v0
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define MpAssertFailed target_0201856c
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
-unsigned DisableIrq();
-void SetIrqDisableBit(unsigned);
+unsigned OS_DisableInterrupts();
+void OS_RestoreInterrupts(unsigned);
 void MpAssertFailed(int);
 }
 
@@ -20,12 +20,12 @@ struct ScopeTag { ScopeTag() {} ~ScopeTag() {} };
 extern "C" void SetMpSRMgr(MpMgr *session, MpSRMgr *manager)
 {
     ScopeTag scope;
-    unsigned prior = DisableIrq();
+    unsigned prior = OS_DisableInterrupts();
     if (session->wmBuffer)
         MpAssertFailed(0x14a4);
     if (!manager)
         manager = &session->sr;
     session->srMgr = manager;
-    SetIrqDisableBit(prior);
+    OS_RestoreInterrupts(prior);
 
 }

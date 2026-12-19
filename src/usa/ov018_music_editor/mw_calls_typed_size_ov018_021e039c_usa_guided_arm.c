@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSoundEditorScene_021e039c ov018_021e039c_usa_guided
 #define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
 #define ConstructTilemap target_02008c18
@@ -69,7 +69,7 @@ extern u8 vtable_CGTSEditor[]; /* vtable at 0x38 */
 extern u8 vtable_CGTSEditor_0220803c[]; /* vtable at 0x30548 */
 extern s32 ConstructSoundMenuControl_021de6f0();
 typedef s32 Function();
-void ConstructArrayElements(void *, unsigned, unsigned, Function *, Function *);
+void __cxa_vec_ctor(void *, unsigned, unsigned, Function *, Function *);
 
 #define WIDGET_SIZE 0x170
 #define BUTTON_SIZE 0x174
@@ -102,56 +102,56 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
   ConstructTilemap(&editor->images[11]);
   ConstructTilemap(&editor->images[12]);
   ConstructRadioButtonContainer(&editor->toolGroup);
-  ConstructArrayElements(editor->toolButtons, 4, BUTTON_SIZE, ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->toolButtons, 4, BUTTON_SIZE, ConstructDisplayButton, DestructDisplayButton);
   ConstructRadioButtonContainer(&editor->group2CA4);
-  ConstructArrayElements(editor->buttons2D8C, 2, BUTTON_SIZE, ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->buttons2D8C, 2, BUTTON_SIZE, ConstructDisplayButton, DestructDisplayButton);
   ConstructDisplayContainerB(&editor->list3074);
-  ConstructArrayElements(editor->widgets314C, 13, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets314C, 13, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->list43FC);
-  ConstructArrayElements(editor->widgets44D4, 4, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets44D4, 4, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->panelList);
-  ConstructArrayElements(editor->panelWidgets, 5, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->panelWidgets, 5, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->list529C);
-  ConstructArrayElements(editor->widgets5374, 7, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets5374, 7, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->list5D84);
-  ConstructArrayElements(editor->widgets5E5C, 2, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets5E5C, 2, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->overviewList);
-  ConstructArrayElements(editor->overview, 54, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->overview, 54, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->noteSpriteList);
-  ConstructArrayElements(editor->noteSprites, 4 * MUSIC_STEPS, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->noteSprites, 4 * MUSIC_STEPS, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->beatList);
-  ConstructArrayElements(editor->beatWidgets, MUSIC_BEATS, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->beatWidgets, MUSIC_BEATS, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->list174E4);
-  ConstructArrayElements(editor->widgets175BC, 32, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets175BC, 32, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->list1A3BC);
-  ConstructArrayElements(editor->widgets1A494, 2, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets1A494, 2, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->list1A774);
-  ConstructArrayElements(editor->widgets1A84C, 2, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets1A84C, 2, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->list1AB2C);
-  ConstructArrayElements(editor->widgets1AC04, 10, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets1AC04, 10, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->drumIconList);
-  ConstructArrayElements(editor->drumIcons, MUSIC_DRUM_IDS, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->drumIcons, MUSIC_DRUM_IDS, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->keyList);
-  ConstructArrayElements(editor->keys, MUSIC_NOTE_SLOTS, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->keys, MUSIC_NOTE_SLOTS, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->flyingNotesList);
-  ConstructArrayElements(editor->flyingNotes, 10, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->flyingNotes, 10, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->volumePickerList);
-  ConstructArrayElements(editor->volumePicker, 8, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->volumePicker, 8, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->panPickerList);
-  ConstructArrayElements(editor->panPicker, 8, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->panPicker, 8, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayObjectB(editor->listControl21C0C);
   ConstructDisplayObjectB(editor->listControl21CD4);
   ConstructSpriteB(&editor->noteLabel);
   ConstructSpriteB(&editor->widget21F0C);
   ConstructSpriteB(&editor->widget2207C);
-  ConstructArrayElements(editor->particles, 6, 0x18C, ConstructSpriteEx2, DestructSpriteEx2);
+  __cxa_vec_ctor(editor->particles, 6, 0x18C, ConstructSpriteEx2, DestructSpriteEx2);
   ConstructDisplayFade(editor->listControl22B34);
   ConstructMask(editor->sceneObject);
   ConstructSpriteB(&editor->widget23000);
   ConstructEventProc(editor->textPanel);
   ConstructSoundPlayer(&editor->soundEffects);
   ConstructSoundPlayer(&editor->sound23484);
-  ConstructArrayElements(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, ConstructSoundPlayer, DestructSoundPlayer);
+  __cxa_vec_ctor(editor->trackSounds, MUSIC_MELODIC_TRACKS, 8, ConstructSoundPlayer, DestructSoundPlayer);
   ConstructSoundPlayer(&editor->trackSounds[MUSIC_RHYTHM_TRACK]);
   ConstructSoundMenuControl_021de6f0(&editor->picker);
   ConstructTempoTiming(&editor->timing);

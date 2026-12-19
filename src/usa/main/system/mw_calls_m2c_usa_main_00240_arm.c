@@ -10,8 +10,8 @@
 #define gDmaQueue target_020c88a4
 #define ClearVramBytes target_020084d0
 #define QueueClearVramBytes target_020085d4
-#define Fill16 target_020954c8
-#define ConstructArrayElements target_020b5f70
+#define MIi_CpuClear16 target_020954c8
+#define __cxa_vec_ctor target_020b5f70
 #define DestructPalette target_0200794c
 #define ConstructPalette target_02007930
 /* NAMES END */
@@ -22,8 +22,8 @@
 void FlushAndDmaCopy();
 void ClearVramBytes();
 void QueueClearVramBytes();
-void Fill16();
-void ConstructArrayElements();
+void MIi_CpuClear16();
+void __cxa_vec_ctor();
 void *DestructPalette();
 void ConstructPalette();
 int GetGraphicsTileBase();
@@ -34,7 +34,7 @@ extern int gDmaQueue;
 
 /* Constructs the array of palette buffers (gPalettes). */
 PaletteBuffer *ConstructPaletteBuffers(PaletteBuffer *palettes) {
-    ConstructArrayElements(palettes, PALETTE_BUFFERS, sizeof(PaletteBuffer), ConstructPalette,
+    __cxa_vec_ctor(palettes, PALETTE_BUFFERS, sizeof(PaletteBuffer), ConstructPalette,
                            DestructPalette);
     return palettes;
 }
@@ -42,7 +42,7 @@ PaletteBuffer *ConstructPaletteBuffers(PaletteBuffer *palettes) {
 /* Fills a whole palette buffer with one colour. */
 void FillPaletteBuffer(PaletteBuffer *palette, int color) {
     /* Reads the low halfword of the size, so the cast stays. */
-    Fill16(color, palette->colors, *(unsigned short *)&palette->unknown8);
+    MIi_CpuClear16(color, palette->colors, *(unsigned short *)&palette->unknown8);
 }
 
 /* The index in gPalettes of the palette a VRAM target uses: PALETTE_MAIN_BG,

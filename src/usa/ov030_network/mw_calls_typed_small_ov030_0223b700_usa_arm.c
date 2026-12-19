@@ -1,291 +1,239 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define scenesetusbready1_procNotFound ov030_0223b700_usa_call
+#define scenesetusbready1_procNotFound1 ov030_0223b72c_usa_call
+#define DWCi_SCREENlInit ov030_0223b810_usa_call
+#define DWCi_SCREENlRenew ov030_0223b89c_usa
+#define DWCi_SCREENlCopy ov030_0223b8b4_usa_call
+#define screen_taskLoad ov030_0223b90c_usa_call
 #define DWCi_SBlGet ov030_0223bb38_usa
 #define DWCi_SBlGetState ov030_0223bb4c_usa
 #define DWCi_SBlEnable ov030_0223bb6c_usa
 #define DWCi_SBlDisable ov030_0223bb84_usa
+#define scrollbar_setPos ov030_0223c0ac_usa_call
+#define DWCi_SEARCHlInit ov030_0223c0e8_usa_call
+#define DWCi_SETTINGlGet ov030_0223c5d8_usa
+#define DWCi_SETTINGlSetIpAuto ov030_0223c5ec_usa
+#define DWCi_SETTINGlSetDnsAuto ov030_0223c600_usa
+#define DWCi_SETTINGlSetSsid ov030_0223c614_usa_call
 #define DWCi_SETTINGlGetIp ov030_0223c898_usa_call
 #define DWCi_SETTINGlGetNetMask ov030_0223c8d8_usa_call
 #define DWCi_SETTINGlGetSetType ov030_0223c9e4_usa
 #define DWCi_SETTINGlGetMemMap ov030_0223cddc_usa
 #define DWCi_SETTINGlErasePage ov030_0223cdec_usa_call
+#define step_taskChangeScr ov030_0223dd64_usa_call
 #define DWCi_USBAPlSetCallback ov030_0223e04c_usa_body
-#define OS_SPrintf target_02092cbc
+#define DWCi_WINlEnd ov030_0223e7c0_usa_call
+#define gDwcUtilSettings target_022557a8
+#define gDwcUtilScreen target_02255794
+#define gDwcUtilScrollBar target_022557a0
+#define str_3d_3d_3d_3d target_02251738
 #define DC_FlushRange target_02093e28
-#define DWCi_ChangeScene target_0222de28
-#define DWCi_TSKlForm target_02244b80
-#define DWCi_TSKlDelete target_02244c28
-#define LoadSubBg1ScreenData target_02091ba4
-#define LoadBgScreenDataD target_02091c04
-#define CopyHalfwords target_020954f0
-#define MemCopy32 target_020955c4
+#define OS_SPrintf target_02092cbc
+#define gDwcUtilStepScreen target_022557b0
+#define window_taskEnd target_0223ee24
+#define MIi_CpuCopyFast target_020955c4
+#define MIi_CpuCopy16 target_020954f0
+#define MI_CpuCopy8 target_020956d8
 #define MI_CpuFill8 target_0209561c
-#define MemCopyAsm target_020956d8
+#define GXS_LoadBG1Scr target_02091ba4
 #define setting_write target_0223ced8
-#define DWCi_ARClRelease target_02242078
+#define scenesetusbready1_endScene target_0223b494
+#define DWCi_ChangeScene target_0222de28
+#define DWCi_HEAPlAllocEx target_022438b4
+#define DWCi_TSKlForm target_02244b80
+#define gDwcUtilApScan target_022557a4
+#define DWCi_TSKlDelete target_02244c28
+#define gDwcUtilWindow target_022557bc
+#define DWCi_WINlGet target_0223e804
+#define DWCi_SNDlPlay target_0223d1e0
+#define DWCi_WINlIsInit target_0223e818
+#define GX_LoadBG2Scr target_02091c04
 #define DWCi_CELLlSetPosition target_02242540
+#define DWCi_ARClRelease target_02242078
+#define gDwcUtilUsbAp target_022557b8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/dwc_util.h"
 
-extern int LoadSubBg1ScreenData();
-extern int LoadBgScreenDataD();
-extern int OS_SPrintf();
-extern int DC_FlushRange();
-extern int CopyHalfwords();
-extern int MemCopy32();
-extern int MI_CpuFill8();
-extern int MemCopyAsm();
-extern int DWCi_ChangeScene();
-extern int setting_write();
-extern int target_0223d1e0();
-extern int target_0223e7c0();
-extern int target_0223e804();
-extern int target_0223e818();
-extern int DWCi_ARClRelease();
-extern int DWCi_CELLlSetPosition();
-extern int target_022438b4();
-extern int DWCi_TSKlForm();
-extern int DWCi_TSKlDelete();
+extern const char str_3d_3d_3d_3d[];                   /* the format of an address */
+void target_0223b90c(void);                            /* task, below */
+void window_taskEnd(void);
+void MIi_CpuCopyFast(const void *source, void *target, int size);
+void MIi_CpuCopy16(const void *source, void *target, int size);
+void MI_CpuCopy8(const void *source, void *target, int size);
+void MI_CpuFill8(void *data, int value, int size);
+void DC_FlushRange(const void *data, int size);
+void GXS_LoadBG1Scr(const void *data, int offset, int size);
+int OS_SPrintf(char *target, const char *format, ...);
+int setting_write(int connection);
 
-int  ov030_0223b700_usa_call(int a1)
-{
-  int result;
-  int v2;
+void scenesetusbready1_endScene(void);
+void target_0223b72c(void); /* scenesetusbready1_procNotFound1, below */
 
-  result = target_0223e804(a1);
-  if ( result == 0 )
-  {
-    v2 = target_0223d1e0(6);
-    target_0223e7c0(v2);
-    return DWCi_ChangeScene((int)0x223b72cu);
-  }
-  return result;
-}
+/* ---- Looking for the USB Connector (scenesetusbready1.c) ---- */
 
-int  ov030_0223b72c_usa_call(int a1)
-{
-  int result;
-
-  result = target_0223e818(a1);
-  if ( result == 0 )
-    return DWCi_ChangeScene((int)0x223b494u);
-  return result;
-}
-
-int  ov030_0223b810_usa_call(int a1)
-{
-  int v2;
-  int result;
-
-  v2 = target_022438b4(0x608u, 4);
-  *(u32 *)0x2255794u = v2;
-  MemCopy32(a1, v2 + 4, 1536);
-  result = DWCi_TSKlForm(1, 0x223b90cu, 0, 120);
-  **(u32 **)0x2255794u = result;
-  return result;
-}
-
-u32 ov030_0223b89c_usa(void)
-{
-    u32 v0 = *(volatile u32 *)0x2255794u;
-    *(volatile u8 *)(v0 + 0x604u) = 1u;
-    return v0;
-}
-
-int  ov030_0223b8b4_usa_call(int a1, int a2, int a3, int a4)
-{
-  int result;
-  int v7;
-  int v8;
-  int v9;
-
-  result = *(u32 *)0x2255794u + 4;
-  v7 = result + 2 * a2;
-  v8 = 0;
-  if ( a4 > 0 )
-  {
-    v9 = 2 * a3;
-    do
-    {
-      result = CopyHalfwords(a1, v7, v9);
-      ++v8;
-      a1 += 64;
-      v7 += 64;
+/* "Unable to find the USB Connector": closes the message window. */
+void scenesetusbready1_procNotFound(void) {
+    if (DWCi_WINlGet() == DWC_UTIL_WINDOW_FIRST) {
+        DWCi_SNDlPlay(DWC_UTIL_SOUND_CONFIRM);
+        target_0223e7c0(); /* DWCi_WINlEnd */
+        DWCi_ChangeScene(target_0223b72c); /* scenesetusbready1_procNotFound1 */
     }
-    while ( v8 < a4 );
-  }
-  return result;
 }
 
-int ov030_0223b90c_usa_call()
-{
-  int result;
-
-  result = *(unsigned char *)(*(u32 *)0x2255794u + 1540);
-  if ( *(u8 *)(*(u32 *)0x2255794u + 1540) != 0 )
-  {
-    DC_FlushRange(*(u32 *)0x2255794u + 4, 1536);
-    LoadBgScreenDataD(*(u32 *)0x2255794u + 4, 0, 1536);
-    result = *(u32 *)0x2255794u;
-    *(u8 *)(*(u32 *)0x2255794u + 1540) = 0;
-  }
-  return result;
+/* Once the message window is gone, leaves the page. */
+void scenesetusbready1_procNotFound1(void) {
+    if (!DWCi_WINlIsInit()) {
+        DWCi_ChangeScene(scenesetusbready1_endScene);
+    }
 }
 
-u32 DWCi_SBlGet(void)
-{
-    u32 v0 = *(volatile u32 *)0x22557a0u;
-    u32 v1 = *(volatile u8 *)(v0 + 0x1au);
-    return v1;
+/* ---- The copy of a background (screen.c) ---- */
+
+/* Starts a copy of the background that the list writes its rows to. */
+void DWCi_SCREENlInit(const void *tiles) {
+    DwcUtilScreenBuffer *buffer = DWCi_HEAPlAllocEx(sizeof(DwcUtilScreenBuffer), 4);
+
+    gDwcUtilScreen.buffer = buffer;
+    MIi_CpuCopyFast(tiles, buffer->tiles, DWC_UTIL_SCREEN_SIZE);
+    gDwcUtilScreen.buffer->task = DWCi_TSKlForm(DWC_UTIL_TASKS_VBLANK, target_0223b90c, NULL, DWC_UTIL_TASK_PRIORITY); /* screen_taskLoad */
 }
 
-u32 DWCi_SBlGetState(void)
-{
-    u32 v0 = *(volatile u32 *)0x22557a0u;
-    u32 v1 = *(volatile u8 *)(v0 + 0x1du);
-    return v1;
+/* Has the copy loaded at the next vertical blank. */
+void DWCi_SCREENlRenew(void) {
+    gDwcUtilScreen.buffer->changed = 1;
 }
 
-u32 DWCi_SBlEnable(void)
-{
-    u32 v0 = *(volatile u32 *)0x22557a0u;
-    *(volatile u8 *)(v0 + 0x1eu) = 0u;
-    return v0;
+/* Copies `rows` rows of `width` tiles out of a background 32 tiles wide. */
+void DWCi_SCREENlCopy(const u16 *source, int offset, int width, int rows) {
+    u16 *target = gDwcUtilScreen.buffer->tiles + offset;
+    int i;
+
+    for (i = 0; i < rows; i++) {
+        MIi_CpuCopy16(source, target, width * 2);
+        source += 32;
+        target += 32;
+    }
 }
 
-u32 DWCi_SBlDisable(void)
-{
-    u32 v0 = *(volatile u32 *)0x22557a0u;
-    *(volatile u8 *)(v0 + 0x1eu) = 1u;
-    return v0;
+/* Task of the vertical blank: loads the copy when it has changed. */
+void screen_taskLoad(void) {
+    if (gDwcUtilScreen.buffer->changed != 0) {
+        DC_FlushRange(gDwcUtilScreen.buffer->tiles, DWC_UTIL_SCREEN_SIZE);
+        GX_LoadBG2Scr(gDwcUtilScreen.buffer->tiles, 0, DWC_UTIL_SCREEN_SIZE);
+        gDwcUtilScreen.buffer->changed = 0;
+    }
 }
 
-int  ov030_0223c0ac_usa_call(int a1)
-{
-  char v1;
-  int result;
+/* ---- The scroll bar (scrollbar.c) ---- */
 
-  v1 = a1;
-  DWCi_CELLlSetPosition(
-    *(u32 *)*(u32 *)0x22557a0u,
-    -1,
-    *(unsigned short *)(*(u32 *)0x22557a0u + 16),
-    a1 + *(unsigned short *)(*(u32 *)0x22557a0u + 18));
-  result = *(u32 *)0x22557a0u;
-  *(u8 *)(*(u32 *)0x22557a0u + 26) = v1;
-  return result;
+/* The position of the handle. */
+u32 DWCi_SBlGet(void) {
+    return gDwcUtilScrollBar->position;
 }
 
-int ov030_0223c0e8_usa_call()
-{
-  int result;
-
-  result = *(u32 *)0x22557a4u;
-  if ( *(u32 *)0x22557a4u == 0 )
-  {
-    result = target_022438b4(0x1e60u, 32);
-    *(u32 *)0x22557a4u = result;
-  }
-  return result;
+/* What the stylus does to the scroll bar. */
+u32 DWCi_SBlGetState(void) {
+    return gDwcUtilScrollBar->state;
 }
 
-u32 ov030_0223c5d8_usa(void)
-{
-    u32 v0 = *(volatile u32 *)0x22557a8u;
-    return (v0 + 0x400u);
+/* Lets the stylus move the scroll bar, or not. */
+void DWCi_SBlEnable(void) {
+    gDwcUtilScrollBar->disabled = 0;
 }
 
-void ov030_0223c5ec_usa(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)0x22557a8u;
-    *(volatile u8 *)(v0 + 0x4f5u) = arg0;
+void DWCi_SBlDisable(void) {
+    gDwcUtilScrollBar->disabled = 1;
 }
 
-void ov030_0223c600_usa(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)0x22557a8u;
-    *(volatile u8 *)(v0 + 0x4f6u) = arg0;
+/* Moves the handle. */
+void scrollbar_setPos(int position) {
+    DWCi_CELLlSetPosition(gDwcUtilScrollBar->handle, -1, gDwcUtilScrollBar->x, position + gDwcUtilScrollBar->y);
+    gDwcUtilScrollBar->position = position;
 }
 
-int  ov030_0223c614_usa_call(int a1)
-{
-  int result;
+/* ---- Searching access points (search.c) ---- */
 
-  MemCopyAsm(a1, *(u32 *)0x22557a8u + 1088, 32);
-  result = *(u32 *)0x22557a8u;
-  *(u8 *)(*(u32 *)0x22557a8u + 1255) = 0;
-  return result;
+/* Gets the memory for a search of access points. */
+void DWCi_SEARCHlInit(void) {
+    if (gDwcUtilApScan == NULL) {
+        gDwcUtilApScan = DWCi_HEAPlAllocEx(0x1E60, 32);
+    }
 }
 
-int  DWCi_SETTINGlGetIp(int a1)
-{
-  return OS_SPrintf(
-           a1,
-           0x2251738u,
-           *(unsigned char *)(*(u32 *)0x22557a8u + 1216),
-           *(unsigned char *)(*(u32 *)0x22557a8u + 1217),
-           *(unsigned char *)(*(u32 *)0x22557a8u + 1218),
-           *(unsigned char *)(*(u32 *)0x22557a8u + 1219));
+/* ---- The settings (setting.c) ---- */
+
+/* The settings being edited. */
+DwcUtilSettingsEdit *DWCi_SETTINGlGet(void) {
+    return &gDwcUtilSettings->edit;
 }
 
-int  DWCi_SETTINGlGetNetMask(int a1)
-{
-  return OS_SPrintf(
-           a1,
-           0x2251738u,
-           *(unsigned char *)(*(u32 *)0x22557a8u + 1264),
-           *(unsigned char *)(*(u32 *)0x22557a8u + 1265),
-           *(unsigned char *)(*(u32 *)0x22557a8u + 1266),
-           *(unsigned char *)(*(u32 *)0x22557a8u + 1267));
+/* Whether the address and the DNS servers are obtained automatically. */
+void DWCi_SETTINGlSetIpAuto(u32 automatic) {
+    gDwcUtilSettings->edit.autoIp = automatic;
 }
 
-u32 DWCi_SETTINGlGetSetType(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)0x22557a8u;
-    u32 v1 = *(volatile u8 *)((v0 + (arg0 << 8)) + 0xe7u);
-    return v1;
+void DWCi_SETTINGlSetDnsAuto(u32 automatic) {
+    gDwcUtilSettings->edit.autoDns = automatic;
 }
 
-u32 DWCi_SETTINGlGetMemMap(void)
-{
-    u32 v0 = *(volatile u32 *)0x22557a8u;
-    return v0;
+/* Sets the SSID, which makes this a setup by hand. */
+void DWCi_SETTINGlSetSsid(const u8 *ssid) {
+    MI_CpuCopy8(ssid, gDwcUtilSettings->edit.ssid, sizeof(gDwcUtilSettings->edit.ssid));
+    gDwcUtilSettings->edit.setType = 0;
 }
 
-int  DWCi_SETTINGlErasePage(int a1)
-{
-  int v2;
-
-  v2 = *(u32 *)0x22557a8u + (a1 << 8);
-  MI_CpuFill8(v2, 0, 239);
-  *(u8 *)(v2 + 231) = -1;
-  return setting_write(a1);
+/* Writes the IP address as text. */
+void DWCi_SETTINGlGetIp(char *text) {
+    OS_SPrintf(text, str_3d_3d_3d_3d, gDwcUtilSettings->edit.ip[0], gDwcUtilSettings->edit.ip[1],
+               gDwcUtilSettings->edit.ip[2], gDwcUtilSettings->edit.ip[3]);
 }
 
-int  ov030_0223dd64_usa_call(int a1)
-{
-  DC_FlushRange(*(u32 *)0x22557b0u, 1536);
-  LoadSubBg1ScreenData(*(u32 *)0x22557b0u, 0, 1536);
-  DWCi_ARClRelease(*(u32 *)0x22557b0u);
-  return DWCi_TSKlDelete(1, a1);
+/* Writes the net mask as text. */
+void DWCi_SETTINGlGetNetMask(char *text) {
+    OS_SPrintf(text, str_3d_3d_3d_3d, gDwcUtilSettings->edit.netMask[0], gDwcUtilSettings->edit.netMask[1],
+               gDwcUtilSettings->edit.netMask[2], gDwcUtilSettings->edit.netMask[3]);
 }
 
-void DWCi_USBAPlSetCallback(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)0x22557b8u;
-    *(volatile u32 *)((v0 + 0x1000u) + 0x370u) = arg0;
+/* How a connection was set up (DWC_UTIL_SET_TYPE_...). */
+u32 DWCi_SETTINGlGetSetType(u32 connection) {
+    return gDwcUtilSettings->pages[connection].setType;
 }
 
-int ov030_0223e7c0_usa_call()
-{
-  int result;
+/* All the saved settings. */
+DwcUtilSettings *DWCi_SETTINGlGetMemMap(void) {
+    return gDwcUtilSettings;
+}
 
-  DWCi_TSKlDelete(0, *(u32 *)(*(u32 *)0x22557bcu + 20));
-  result = DWCi_TSKlForm(1, 0x223ee24u, 0, 120);
-  *(u32 *)(*(u32 *)0x22557bcu + 20) = result;
-  return result;
+/* Erases the settings of a connection, all but the Wi-Fi ID, and saves. */
+int DWCi_SETTINGlErasePage(int connection) {
+    DwcUtilSettingsPage *page = &gDwcUtilSettings->pages[connection];
+
+    MI_CpuFill8(page, 0, 239);
+    page->setType = DWC_UTIL_SET_TYPE_UNUSED;
+    return setting_write(connection);
+}
+
+/* ---- The step marks (step.c) ---- */
+
+/* Task of the vertical blank: loads another background for the step marks. */
+void step_taskChangeScr(DwcUtilTask *task) {
+    DC_FlushRange(gDwcUtilStepScreen, DWC_UTIL_SCREEN_SIZE);
+    GXS_LoadBG1Scr(gDwcUtilStepScreen, 0, DWC_UTIL_SCREEN_SIZE);
+    DWCi_ARClRelease(gDwcUtilStepScreen);
+    DWCi_TSKlDelete(DWC_UTIL_TASKS_VBLANK, task);
+}
+
+/* ---- The USB Connector (usbap.c) ---- */
+
+/* Who hears what the search for a USB Connector finds. */
+void DWCi_USBAPlSetCallback(void (*callback)()) {
+    gDwcUtilUsbAp->callback = callback;
+}
+
+/* ---- The message window (window.c) ---- */
+
+/* Closes the message window. */
+void DWCi_WINlEnd(void) {
+    DWCi_TSKlDelete(DWC_UTIL_TASKS_FRAME, gDwcUtilWindow->task);
+    gDwcUtilWindow->task = DWCi_TSKlForm(DWC_UTIL_TASKS_VBLANK, window_taskEnd, NULL, DWC_UTIL_TASK_PRIORITY);
 }

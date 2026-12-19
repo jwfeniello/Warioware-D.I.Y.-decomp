@@ -6,17 +6,17 @@
 #define StartDownload main_02025bb8_usa_m2c_consensus_sweep_sp2p4_natural
 #define CanStartStorageRequest target_02025d0c
 #define FinishStorageStart target_02025d84
-#define StartDeleteRecord_0224ae98 target_0224ae98
-#define OpenNamedNetworkTransfer target_0224ad2c
-#define OpenNetworkTransfer target_0224ac38
+#define DWC_GdbGetMyRecordsAsync target_0224ae98
+#define DWC_GdbUploadFileAsync target_0224ad2c
+#define DWC_GdbDownloadFileAsync target_0224ac38
 #define OnMyRecordIds target_02025fe8
 #define OnFileDownloaded target_020260d4
 /* NAMES END */
 #include "wwdiy/transfer_calls.h"
 
-#define FindMyRecords StartDeleteRecord_0224ae98        /* StartDeleteRecord_0224ae98 */
-#define UploadFile OpenNamedNetworkTransfer           /* OpenNamedNetworkTransfer */
-#define DownloadFile OpenNetworkTransfer         /* OpenNetworkTransfer */
+#define FindMyRecords DWC_GdbGetMyRecordsAsync        /* DWC_GdbGetMyRecordsAsync */
+#define UploadFile DWC_GdbUploadFileAsync           /* DWC_GdbUploadFileAsync */
+#define DownloadFile DWC_GdbDownloadFileAsync         /* DWC_GdbDownloadFileAsync */
 #define gRecordIdFieldName target_020c0b24   /* {"recordid"} */
 extern const char *gRecordIdFieldName[];
 

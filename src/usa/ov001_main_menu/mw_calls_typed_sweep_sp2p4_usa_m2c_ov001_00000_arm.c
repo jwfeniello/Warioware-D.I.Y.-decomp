@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMainMenuScene ov001_021de4e0_usa_m2c_sweep_sp2p4_byte
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
@@ -20,7 +20,7 @@
 #include "wwdiy/main_menu.h"
 
 /* All declared without prototypes, as in the matched code: with
- * prototypes the arguments of the last ConstructArrayElements call are
+ * prototypes the arguments of the last __cxa_vec_ctor call are
  * loaded in a different order. */
 int ConstructTask();
 int ConstructSoundPlayer();
@@ -29,7 +29,7 @@ int ConstructDisplayContainerB();
 int ConstructDisplayFade();
 int ConstructSceneBase();
 int ConstructEventProc();
-int ConstructArrayElements();
+int __cxa_vec_ctor();
 int ConstructImageBuffer();
 int DestructImageBuffer();
 int DestructTilemap();
@@ -50,20 +50,20 @@ void *ConstructMainMenuScene(MainMenu *menu) {
     *(int **)&menu->base.vtable = &vtable_CMainMenu_021e0aa8;
     *(int **)&menu->virtualBaseVtable = &vtable_CMainMenu_021e0b78;
     *(int **)&menu->base.control.vtable = &vtable_CMainMenu;
-    ConstructArrayElements(menu->pictures, MAIN_MENU_OPTIONS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
-    ConstructArrayElements(menu->pictureTilemaps, MAIN_MENU_OPTIONS, sizeof(MainMenuTilemap), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(menu->pictures, MAIN_MENU_OPTIONS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(menu->pictureTilemaps, MAIN_MENU_OPTIONS, sizeof(MainMenuTilemap), ConstructTilemap, DestructTilemap);
     ConstructTilemap(&menu->signTilemap);
     ConstructTilemap(&menu->windowTilemap);
     ConstructSoundPlayer(menu->sounds[0]);
     ConstructSoundPlayer(menu->sounds[1]);
     ConstructDisplayContainerB(&menu->buttonList);
-    ConstructArrayElements(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->list36E4);
-    ConstructArrayElements(menu->sprites37BC, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->sprites37BC, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->list3A9C);
-    ConstructArrayElements(menu->sprites3B74, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->sprites3B74, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->signList);
-    ConstructArrayElements(menu->sign, 1, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->sign, 1, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayFade(&menu->fade);
     ConstructEventProc(&menu->scriptPanel);
     menu->sprites.files[0] = 0;

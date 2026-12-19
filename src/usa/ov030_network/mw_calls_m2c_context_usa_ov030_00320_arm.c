@@ -1,40 +1,44 @@
-typedef unsigned int u32;
-typedef int s32;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_HandleFriendGPError ov030_0221a00c_usa_context
+#define DWCi_StopFriendProcess target_02219534
+/* NAMES END */
+#include "wwdiy/dwc_core.h"
 
- target_02219534();
+void DWCi_StopFriendProcess();
 
-u32 ov030_0221a00c_usa_context(u32 arg0, s32 arg1, s32 arg2) {
-    s32 var_r2;
-    u32 temp_r4;
-    u32 var_r0;
+/* Ends the friend service if GameSpy's result is an error (codes -71001
+ * and on). */
+u32 DWCi_HandleFriendGPError(u32 result, s32 unused, s32 code) {
+    s32 detail;
+    u32 gpResult;
+    u32 error;
 
-    var_r0 = arg0;
-    var_r2 = arg2;
-    temp_r4 = var_r0;
-    if (temp_r4 == 0) {
+    error = result;
+    detail = code;             /* never used: the results end at 4 */
+    gpResult = error;
+    if (gpResult == GP_NO_ERROR) {
         return 0U;
     }
-    switch (temp_r4) {
+    switch (gpResult) {
     default:
         break;
-    case 1:
-        var_r0 = 9;
-        var_r2 = -1;
+    case GP_MEMORY_ERROR:
+        error = DWC_ERROR_FATAL;
+        detail = -1;
         break;
-    case 2:
-        var_r0 = 9;
-        var_r2 = -2;
+    case GP_PARAMETER_ERROR:
+        error = DWC_ERROR_FATAL;
+        detail = -2;
         break;
-    case 3:
-        var_r0 = 6;
-        var_r2 = -0xA;
+    case GP_NETWORK_ERROR:
+        error = DWC_ERROR_NETWORK;
+        detail = -0xA;
         break;
-    case 4:
-        var_r0 = 6;
-        var_r2 = -0x14;
+    case GP_SERVER_ERROR:
+        error = DWC_ERROR_NETWORK;
+        detail = -0x14;
         break;
     }
-    target_02219534((s32) var_r0, var_r2 + 0xFFFEEAA8);
-    return temp_r4;
+    DWCi_StopFriendProcess((s32) error, detail + 0xFFFEEAA8);     /* -71000 */
+    return gpResult;
 }
-

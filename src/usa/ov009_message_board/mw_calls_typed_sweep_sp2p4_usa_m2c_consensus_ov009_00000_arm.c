@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMessageBoard ov009_021de704_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteMessageBoard ov009_021de85c_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define ReleaseMessageBoardResources target_021df5ac
@@ -28,7 +28,7 @@ int DestructSprite(void *);
 void * DestructImageBuffer(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, int, int, void *);
+void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseMessageBoardResources(MessageBoard *);
 
 /* The message board's destructor: frees the screen's files and the message
@@ -41,19 +41,19 @@ MessageBoard * DestructMessageBoard(MessageBoard *board) {
     ReleaseMessageBoardResources(board);
     DestructSoundPlayer(board->fade.sound);
     DestructMotion(board->fade.motion);
-    DestroyArray(board->startSprites, 2, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(board->startSprites, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->startList);
-    DestroyArray(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->detailList);
-    DestroyArray(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->scrollBarList);
-    DestroyArray(&board->cursor, 3, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(&board->cursor, 3, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->cursorList);
-    DestroyArray(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->rowList);
-    DestroyArray(&board->backButton, 1, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(&board->backButton, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->backList);
-    DestroyArray(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(board, &target_021e1cec);
     return board;
 }
@@ -66,19 +66,19 @@ MessageBoard * DeleteMessageBoard(MessageBoard *board) {
     ReleaseMessageBoardResources(board);
     DestructSoundPlayer(board->fade.sound);
     DestructMotion(board->fade.motion);
-    DestroyArray(board->startSprites, 2, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(board->startSprites, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->startList);
-    DestroyArray(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->detailList);
-    DestroyArray(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->scrollBarList);
-    DestroyArray(&board->cursor, 3, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(&board->cursor, 3, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->cursorList);
-    DestroyArray(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->rowList);
-    DestroyArray(&board->backButton, 1, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(&board->backButton, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->backList);
-    DestroyArray(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(board, &target_021e1cec);
     OperatorDelete_02002878(board);
     return board;

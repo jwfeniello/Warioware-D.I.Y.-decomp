@@ -7,7 +7,7 @@
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoIMenuBase target_020c165c
 #define gMessageBank target_021a2760
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define GetMessageString target_0200c3cc
 #define HideSongGeneratorPages target_021f99f8
 #define SetPromptLayout target_02038880
@@ -19,7 +19,7 @@
 extern "C" {
 extern MemberCallbackRecord gNoCallback, target_0220c3dc[], OpenSoundOptions_data_0220c434;
 extern u8 gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[], gMessageBank[];
-u8 *DynamicCast(void *, u8 *, u8 *, int);
+u8 *__dynamic_cast(void *, u8 *, u8 *, int);
 int GetMessageString(u8 *, int);
 void HideSongGeneratorPages(SongGeneratorPanel *),
     SetPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
@@ -39,7 +39,7 @@ void HideSongGeneratorPages(SongGeneratorPanel *),
 extern "C" void OpenSoundOptions(SongGeneratorPanel *panel) {
   u8 *editor = (u8 *)panel->parent;
   if (editor)
-    editor = DynamicCast(editor, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
+    editor = __dynamic_cast(editor, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
   HideSongGeneratorPages(panel);
   if (editor) {
     SetPromptLayout(

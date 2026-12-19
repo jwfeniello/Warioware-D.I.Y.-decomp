@@ -1,27 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MIC_StartAutoSampling main_0209b210_usa_family
-#define WaitWhileBusy_0209b550 target_0209b550_a1002
+#define gMicWork target_021d66ac_a1003
+#define MicWaitBusy target_0209b550_a1002
 #define MIC_StartAutoSamplingAsync target_0209b0e4_a1000
 #define MicGetResultCallback target_0209b540_a1001
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- WaitWhileBusy_0209b550();
-extern M2C_UNK target_021d66ac_a1003;
-extern s32 MIC_StartAutoSamplingAsync();
-void MicGetResultCallback();
+typedef struct MicWork {
+    u8 unused00[0x10];
+    s32 result;                    /* 0x10 of the request that was waited for */
+} MicWork;
+extern MicWork gMicWork;
 
-s32 MIC_StartAutoSampling(s32 arg0) {
-    s32 temp_r0;
+extern void MicWaitBusy(void);
+extern s32 MIC_StartAutoSamplingAsync(void *parameters, void (*callback)(), void *arg);
+extern void MicGetResultCallback();
 
-    temp_r0 = MIC_StartAutoSamplingAsync(arg0, MicGetResultCallback, 0);
-    M2C_FIELD(&target_021d66ac_a1003, s32 *, 0x10) = temp_r0;
-    if (temp_r0 == 0) {
-        WaitWhileBusy_0209b550();
+/* Starts the continuous recording into a ring buffer. Waits for the ARM7's
+ * answer and returns it, 0 for success. */
+s32 MIC_StartAutoSampling(void *parameters) {
+    gMicWork.result = MIC_StartAutoSamplingAsync(parameters, MicGetResultCallback, NULL);
+    if (gMicWork.result == 0) {
+        MicWaitBusy();
     }
-    return M2C_FIELD(&target_021d66ac_a1003, s32 *, 0x10);
+    return gMicWork.result;
 }

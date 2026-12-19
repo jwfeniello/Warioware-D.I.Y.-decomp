@@ -1,360 +1,381 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetStreamPosition_02088058 main_02088058_usa_body
-#define PropagateFieldToList main_0208806c_usa_body
-#define FindBlockABNKAndInit main_020881dc_usa_call
+#define frameheap_FreeHead main_02088058_usa_body
+#define frameheap_FreeTail main_0208806c_usa_body
+#define GetUnpackedAnimBankImpl_ main_020881dc_usa_call
 #define NNS_G2dGetUnpackedCellBank main_020883bc_usa_call
 #define NNS_G2dGetCellDataByIdx main_020883f8_usa_body
-#define FindBlockCHARAndInit main_020884bc_usa_call
-#define AddSelfToField14_020884f8 main_020884f8_usa
-#define FindBlockCHARAndInitAlt main_02088508_usa_call
-#define AddSelfToField14_02088544 main_02088544_usa_call
-#define FindBlockPLTTAndInit main_02088554_usa_call
-#define AddSelfToField0C main_02088590_usa
-#define GetNscrScreenData main_020885a0_usa_call
-#define GetIndirectField4 main_02088778_usa
-#define GetAnimationFrameIndex main_02088938_usa_body
-#define InitAnimationState main_02088954_usa_call
-#define ClearList main_02088994_usa
-#define FillBuffer16Wrapper main_02088a40_usa_call
-#define ResetRecordPairTable main_020891a4_usa_body
-#define InitBufferPool main_02089220_usa_call
-#define SetNonNullCallbacks main_02089290_usa_body
-#define StoreArrayWord main_02089708_usa_body
-#define SetNodeScale main_0208993c_usa_body
-#define SetNodeRotation main_02089960_usa_body
-#define SetNodeTranslation main_02089980_usa_body
-#define Fill16 target_020954c8
+#define NNS_G2dGetUnpackedCharacterData main_020884bc_usa_call
+#define NNS_G2dUnpackNCG main_020884f8_usa
+#define NNS_G2dGetUnpackedBGCharacterData main_02088508_usa_call
+#define NNS_G2dUnpackBGNCG main_02088544_usa_call
+#define NNS_G2dGetUnpackedPaletteData main_02088554_usa_call
+#define NNS_G2dUnpackNCL main_02088590_usa
+#define NNS_G2dGetUnpackedScreenData main_020885a0_usa_call
+#define NNS_G2dGetAnimCtrlCurrentElement main_02088778_usa
+#define NNS_G2dGetAnimCtrlCurrentFrame main_02088938_usa_body
+#define NNS_G2dInitAnimCtrl main_02088954_usa_call
+#define NNS_G2dInitAnimCtrlCallBackFunctor main_02088994_usa
+#define NNS_G2dInitOamManagerModule main_02088a40_usa_call
+#define NNS_G2dResetOamManExBuffer main_020891a4_usa_body
+#define NNS_G2dGetOamManExInstance main_02089220_usa_call
+#define NNS_G2dSetOamManExEntryFunctions main_02089290_usa_body
+#define NNS_G2dSetImageLocation main_02089708_usa_body
+#define NNSi_G2dSrtcSetTrans main_0208993c_usa_body
+#define NNSi_G2dSrtcSetSRTRotZ main_02089960_usa_body
+#define NNSi_G2dSrtcSetSRTScale main_02089980_usa_body
+#define gG2dOamBuffers target_021cf564
+#define MIi_CpuClear16 target_020954c8
 #define NNS_G2dFindBinaryBlock target_020885d4
 #define NNS_G2dUnpackNAN target_02088224
 #define NNS_G2dUnpackNCE target_02088420
-#define FillWords_02095524 target_02095524
+#define MIi_CpuClear32 target_02095524
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/nitro_libs.h"
 
-extern int NNS_G2dUnpackNAN();
-extern int NNS_G2dUnpackNCE();
-extern int target_020884f8();
-extern int target_02088544();
-extern int target_02088590();
-extern int NNS_G2dFindBinaryBlock();
-extern int target_02088994();
-extern int target_020891a4();
-extern int Fill16();
-extern int FillWords_02095524();
+/* The build links calls inside this file by address, so they need a name of
+ * their own. */
+#define NNS_G2dUnpackNCG_call target_020884f8
+#define NNS_G2dUnpackBGNCG_call target_02088544
+#define NNS_G2dUnpackNCL_call target_02088590
+#define NNS_G2dInitAnimCtrlCallBackFunctor_call target_02088994
+#define NNS_G2dResetOamManExBuffer_call target_020891a4
 
-u32 * ResetStreamPosition_02088058(u32 *result)
-{
-  result[9] = result[6];
-  result[11] = 0;
-  return result;
+extern void *NNS_G2dFindBinaryBlock(void *file, u32 kind);
+extern void NNS_G2dUnpackNAN(void *data);
+extern void NNS_G2dUnpackNCE(void *data);
+extern void MIi_CpuClear16(u32 value, void *destination, u32 size);
+extern void MIi_CpuClear32(u32 value, void *destination, u32 size);
+
+void NNS_G2dInitAnimCtrlCallBackFunctor_call(G2dCallBackFunctor *functor);
+
+/* Gives back everything allocated from the start of a frame heap. */
+void frameheap_FreeHead(FrameHeap *heap) {
+    heap->head = heap->start;
+    heap->state = NULL;
 }
 
-u32 * PropagateFieldToList(u32 *result)
-{
-  int i;
+/* Gives back everything allocated from the end of a frame heap, in the saved
+ * positions too. */
+void frameheap_FreeTail(FrameHeap *heap) {
+    FrameHeapState *state;
 
-  for ( i = result[11]; i != 0; i = *(u32 *)(i + 12) )
-    *(u32 *)(i + 8) = result[7];
-  result[10] = result[7];
-  return result;
+    for (state = heap->state; state != NULL; state = state->previous) {
+        state->tail = heap->end;
+    }
+    heap->tail = heap->end;
 }
 
-int  FindBlockABNKAndInit(int a1, u32 *a2)
-{
-  int v3;
-  int v4;
+/* Each NNS_G2dGetUnpacked... below finds one block of a 2D resource file,
+ * turns the offsets in it into pointers and gives the data behind its header.
+ * Returns FALSE when the file has no such block. */
 
-  v3 = NNS_G2dFindBinaryBlock(a1, 0x41424e4bu);
-  v4 = v3;
-  if ( v3 != 0 )
-  {
-    NNS_G2dUnpackNAN(v3 + 8);
-    *a2 = v4 + 8;
-    return 1;
-  }
-  else
-  {
-    *a2 = 0;
-    return 0;
-  }
+/* NANR: the animation bank. */
+BOOL GetUnpackedAnimBankImpl_(void *file, void **data) {
+    G2dBlockHeader *block = NNS_G2dFindBinaryBlock(file, 'ABNK');
+
+    if (block != NULL) {
+        NNS_G2dUnpackNAN(block + 1);
+        *data = block + 1;
+        return TRUE;
+    }
+    *data = NULL;
+    return FALSE;
 }
 
-int  NNS_G2dGetUnpackedCellBank(int a1, u32 *a2)
-{
-  int v3;
-  int v4;
+/* NCER: the cell bank. */
+BOOL NNS_G2dGetUnpackedCellBank(void *file, void **data) {
+    G2dBlockHeader *block = NNS_G2dFindBinaryBlock(file, 'CEBK');
 
-  v3 = NNS_G2dFindBinaryBlock(a1, 0x4345424bu);
-  v4 = v3;
-  if ( v3 != 0 )
-  {
-    NNS_G2dUnpackNCE(v3 + 8);
-    *a2 = v4 + 8;
-    return 1;
-  }
-  else
-  {
-    *a2 = 0;
-    return 0;
-  }
+    if (block != NULL) {
+        NNS_G2dUnpackNCE(block + 1);
+        *data = block + 1;
+        return TRUE;
+    }
+    *data = NULL;
+    return FALSE;
 }
 
-int  NNS_G2dGetCellDataByIdx(unsigned short *a1, unsigned int a2)
-{
-  unsigned short v3;
-  int v4;
+#define CELL_BANK_HAS_BOUNDS 1     /* each cell carries its bounding box */
 
-  if ( a2 >= *a1 )
-    return 0;
-  v3 = a1[1];
-  v4 = *((u32 *)a1 + 1);
-  if ( (v3 & 1) != 0 )
-    return v4 + 16 * a2;
-  else
-    return v4 + 8 * a2;
+typedef struct G2dCellBank {
+    u16 count;                     /* 0x00 */
+    u16 attributes;                /* 0x02 CELL_BANK_* */
+    u8 *cells;                     /* 0x04 */
+} G2dCellBank;
+
+/* The cell with this number, or NULL; a cell takes 16 bytes with its bounding
+ * box and 8 without. */
+void *NNS_G2dGetCellDataByIdx(G2dCellBank *bank, u32 index) {
+    u16 attributes;
+    u8 *cells;
+
+    if (index >= bank->count) {
+        return NULL;
+    }
+    attributes = bank->attributes;
+    cells = bank->cells;
+    if (attributes & CELL_BANK_HAS_BOUNDS) {
+        return cells + 16 * index;
+    }
+    return cells + 8 * index;
 }
 
-int  FindBlockCHARAndInit(int a1, u32 *a2)
-{
-  int v3;
-  int v4;
+typedef struct G2dCharacterData {
+    u8 unused00[0x14];
+    u32 tiles;                     /* 0x14 offset, then pointer */
+} G2dCharacterData;
 
-  v3 = NNS_G2dFindBinaryBlock(a1, 0x43484152u);
-  v4 = v3;
-  if ( v3 != 0 )
-  {
-    target_020884f8(v3 + 8);
-    *a2 = v4 + 8;
-    return 1;
-  }
-  else
-  {
-    *a2 = 0;
-    return 0;
-  }
+void NNS_G2dUnpackNCG_call(G2dCharacterData *data);
+void NNS_G2dUnpackBGNCG_call(G2dCharacterData *data);
+
+/* NCGR: the tiles of sprites. */
+BOOL NNS_G2dGetUnpackedCharacterData(void *file, void **data) {
+    G2dBlockHeader *block = NNS_G2dFindBinaryBlock(file, 'CHAR');
+
+    if (block != NULL) {
+        NNS_G2dUnpackNCG_call((G2dCharacterData *)(block + 1));
+        *data = block + 1;
+        return TRUE;
+    }
+    *data = NULL;
+    return FALSE;
 }
 
-void AddSelfToField14_020884f8(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)(arg0 + 0x14u);
-    *(volatile u32 *)(arg0 + 0x14u) = (v0 + arg0);
+void NNS_G2dUnpackNCG(G2dCharacterData *data) {
+    data->tiles += (u32)data;
 }
 
-int  FindBlockCHARAndInitAlt(int a1, u32 *a2)
-{
-  int v3;
-  int v4;
+/* NCGR: the tiles of a background. */
+BOOL NNS_G2dGetUnpackedBGCharacterData(void *file, void **data) {
+    G2dBlockHeader *block = NNS_G2dFindBinaryBlock(file, 'CHAR');
 
-  v3 = NNS_G2dFindBinaryBlock(a1, 0x43484152u);
-  v4 = v3;
-  if ( v3 != 0 )
-  {
-    target_02088544(v3 + 8);
-    *a2 = v4 + 8;
-    return 1;
-  }
-  else
-  {
-    *a2 = 0;
-    return 0;
-  }
+    if (block != NULL) {
+        NNS_G2dUnpackBGNCG_call((G2dCharacterData *)(block + 1));
+        *data = block + 1;
+        return TRUE;
+    }
+    *data = NULL;
+    return FALSE;
 }
 
-void AddSelfToField14_02088544(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)(arg0 + 0x14u);
-    *(volatile u32 *)(arg0 + 0x14u) = (v0 + arg0);
+void NNS_G2dUnpackBGNCG(G2dCharacterData *data) {
+    data->tiles += (u32)data;
 }
 
-int  FindBlockPLTTAndInit(int a1, u32 *a2)
-{
-  int v3;
-  int v4;
+typedef struct G2dPaletteData {
+    u8 unused00[0x0C];
+    u32 colors;                    /* 0x0C offset, then pointer */
+} G2dPaletteData;
 
-  v3 = NNS_G2dFindBinaryBlock(a1, 0x504c5454u);
-  v4 = v3;
-  if ( v3 != 0 )
-  {
-    target_02088590(v3 + 8);
-    *a2 = v4 + 8;
-    return 1;
-  }
-  else
-  {
-    *a2 = 0;
-    return 0;
-  }
+void NNS_G2dUnpackNCL_call(G2dPaletteData *data);
+
+/* NCLR: the palette. */
+BOOL NNS_G2dGetUnpackedPaletteData(void *file, void **data) {
+    G2dBlockHeader *block = NNS_G2dFindBinaryBlock(file, 'PLTT');
+
+    if (block != NULL) {
+        NNS_G2dUnpackNCL_call((G2dPaletteData *)(block + 1));
+        *data = block + 1;
+        return TRUE;
+    }
+    *data = NULL;
+    return FALSE;
 }
 
-void AddSelfToField0C(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)(arg0 + 0xcu);
-    *(volatile u32 *)(arg0 + 0xcu) = (v0 + arg0);
+void NNS_G2dUnpackNCL(G2dPaletteData *data) {
+    data->colors += (u32)data;
 }
 
-int  GetNscrScreenData(int a1, u32 *a2)
-{
-  int v3;
+/* NSCR: the tilemap; nothing in it needs unpacking. */
+BOOL NNS_G2dGetUnpackedScreenData(void *file, void **data) {
+    G2dBlockHeader *block = NNS_G2dFindBinaryBlock(file, 'SCRN');
 
-  v3 = NNS_G2dFindBinaryBlock(a1, 0x5343524eu);
-  if ( v3 != 0 )
-  {
-    *a2 = v3 + 8;
-    return 1;
-  }
-  else
-  {
-    *a2 = 0;
-    return 0;
-  }
+    if (block != NULL) {
+        *data = block + 1;
+        return TRUE;
+    }
+    *data = NULL;
+    return FALSE;
 }
 
-u32 GetIndirectField4(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)(arg0 + 4u);
-    u32 v1 = *(volatile u32 *)v0;
-    return v1;
+/* What the current frame shows: a cell or multicell record. */
+void *NNS_G2dGetAnimCtrlCurrentElement(G2dAnimCtrl *ctrl) {
+    return ctrl->shownFrame->content;
 }
 
-unsigned int  GetAnimationFrameIndex(u32 *a1)
-{
-  return (unsigned int)((*a1 - *(u32 *)(a1[7] + 12)) << 13) >> 16;
+/* Number of the current frame in the sequence. The unsigned byte distance is
+ * needed for the same code; a pointer difference rounds towards zero. */
+u16 NNS_G2dGetAnimCtrlCurrentFrame(G2dAnimCtrl *ctrl) {
+    return ((u32)ctrl->currentFrame - (u32)ctrl->sequence->frames) / sizeof(G2dAnimFrame);
 }
 
-int  InitAnimationState(u32 *a1)
-{
-  target_02088994(a1 + 8);
-  *a1 = 0;
-  a1[1] = 0;
-  a1[2] = 0;
-  a1[3] = 1;
-  a1[4] = 0;
-  a1[5] = 4096;
-  a1[6] = 0;
-  a1[7] = 0;
-  return 4096;
+/* Sets an animation control to its start values: playing, speed 1.0. */
+void NNS_G2dInitAnimCtrl(G2dAnimCtrl *ctrl) {
+    NNS_G2dInitAnimCtrlCallBackFunctor_call(&ctrl->callback);
+    ctrl->currentFrame = NULL;
+    ctrl->shownFrame = NULL;
+    ctrl->reverse = FALSE;
+    ctrl->active = TRUE;
+    ctrl->currentTime = 0;
+    ctrl->speed = 4096;
+    ctrl->playMode = 0;
+    ctrl->sequence = NULL;
 }
 
-void ClearList(u32 arg0)
-{
-    *(volatile u32 *)arg0 = 0u;
-    *(volatile u32 *)(arg0 + 4u) = 0u;
-    *(volatile u32 *)(arg0 + 8u) = 0u;
-    *(volatile u16 *)(arg0 + 0xcu) = 0u;
+/* No callback. */
+void NNS_G2dInitAnimCtrlCallBackFunctor(G2dCallBackFunctor *functor) {
+    functor->type = 0;
+    functor->param = 0;
+    functor->function = NULL;
+    functor->frame = 0;
 }
 
-int FillBuffer16Wrapper()
-{
-  Fill16(192, 0x21cf664u, 1024);
-  Fill16(192, 0x21cfba4u, 1024);
-  Fill16(192, 0x21d00e4u, 1024);
-  Fill16(0xffffu, 0x21cf564u, 256);
-  Fill16(0xffffu, 0x21cfaa4u, 256);
-  Fill16(0xffffu, 0x21cffe4u, 256);
-  Fill16(0xffffu, 0x21cfa64u, 64);
-  Fill16(0xffffu, 0x21cffa4u, 64);
-  return Fill16(0xffffu, 0x21d04e4u, 64);
+#define G2D_OAM_SLOTS 128
+#define G2D_AFFINE_SETS 32
+#define OAM_HIDDEN 0xC0
+#define SLOT_FREE 0xFFFF
+
+/* What each OAM (main screen, sub screen, 3D sprites) will look like, and
+ * which manager holds which slot. */
+typedef struct G2dOamBuffer {
+    u16 oamOwners[G2D_OAM_SLOTS];  /* 0x000 */
+    u16 oam[4 * G2D_OAM_SLOTS];    /* 0x100 */
+    u16 affineOwners[G2D_AFFINE_SETS]; /* 0x500 */
+} G2dOamBuffer;
+
+extern G2dOamBuffer gG2dOamBuffers[3];
+
+/* Hides all sprites and frees all slots of the three OAM copies. */
+void NNS_G2dInitOamManagerModule(void) {
+    MIi_CpuClear16(OAM_HIDDEN, gG2dOamBuffers[0].oam, sizeof(gG2dOamBuffers[0].oam));
+    MIi_CpuClear16(OAM_HIDDEN, gG2dOamBuffers[1].oam, sizeof(gG2dOamBuffers[1].oam));
+    MIi_CpuClear16(OAM_HIDDEN, gG2dOamBuffers[2].oam, sizeof(gG2dOamBuffers[2].oam));
+    MIi_CpuClear16(SLOT_FREE, gG2dOamBuffers[0].oamOwners, sizeof(gG2dOamBuffers[0].oamOwners));
+    MIi_CpuClear16(SLOT_FREE, gG2dOamBuffers[1].oamOwners, sizeof(gG2dOamBuffers[1].oamOwners));
+    MIi_CpuClear16(SLOT_FREE, gG2dOamBuffers[2].oamOwners, sizeof(gG2dOamBuffers[2].oamOwners));
+    MIi_CpuClear16(SLOT_FREE, gG2dOamBuffers[0].affineOwners, sizeof(gG2dOamBuffers[0].affineOwners));
+    MIi_CpuClear16(SLOT_FREE, gG2dOamBuffers[1].affineOwners, sizeof(gG2dOamBuffers[1].affineOwners));
+    MIi_CpuClear16(SLOT_FREE, gG2dOamBuffers[2].affineOwners, sizeof(gG2dOamBuffers[2].affineOwners));
 }
 
-int  ResetRecordPairTable(int result)
-{
-  unsigned int v1;
-  int v2;
+/* The sprites of one priority, in two lists. */
+typedef struct G2dOamChunkList {
+    u16 count;                     /* 0x00 */
+    u16 drawn;                     /* 0x02 */
+    void *chunks;                  /* 0x04 */
+    void *affineChunks;            /* 0x08 */
+    void *lastChunk;               /* 0x0C */
+    void *lastAffineChunk;         /* 0x10 */
+    void *unk14;                   /* 0x14 */
+} G2dOamChunkList;
 
-  v1 = 0;
-  *(u16 *)(result + 6) = 0;
-  for ( *(u16 *)(result + 16) = 0; *(unsigned short *)(result + 12) > v1; *(u32 *)(*(u32 *)result + v2 + 20) = 0 )
-  {
-    v2 = 24 * v1;
-    *(u16 *)(*(u32 *)result + v2) = 0;
-    *(u32 *)(*(u32 *)result + 24 * v1 + 8) = 0;
-    v1 = (unsigned short)(v1 + 1);
-    *(u32 *)(*(u32 *)result + v2 + 12) = 0;
-    *(u32 *)(*(u32 *)result + v2 + 16) = 0;
-  }
-  return result;
+typedef struct G2dOamEntryFunctions {
+    void *getOamCapacity;          /* 0x00 */
+    void *getAffineCapacity;       /* 0x04 */
+    void *entryNewOam;             /* 0x08 */
+    void *entryNewAffine;          /* 0x0C */
+} G2dOamEntryFunctions;
+
+/* An OAM manager that sorts its sprites by priority before it enters them
+ * into the real ones. */
+typedef struct G2dOamManagerEx {
+    G2dOamChunkList *priorities;   /* 0x00 */
+    u16 chunkCount;                /* 0x04 */
+    u16 usedChunks;                /* 0x06 */
+    void *chunks;                  /* 0x08 */
+    u16 priorityCount;             /* 0x0C */
+    u16 affineCount;               /* 0x0E */
+    u16 usedAffines;               /* 0x10 */
+    void *affines;                 /* 0x14 */
+    G2dOamEntryFunctions functions; /* 0x18 */
+    u8 unused28[4];
+    s32 drawOrder;                 /* 0x2C */
+} G2dOamManagerEx;
+
+void NNS_G2dResetOamManExBuffer_call(G2dOamManagerEx *manager);
+
+/* Forgets the sprites entered since the last frame. */
+void NNS_G2dResetOamManExBuffer(G2dOamManagerEx *manager) {
+    u16 i;
+
+    manager->usedChunks = 0;
+    manager->usedAffines = 0;
+    for (i = 0; i < manager->priorityCount; i++) {
+        manager->priorities[i].count = 0;
+        manager->priorities[i].affineChunks = NULL;
+        manager->priorities[i].lastChunk = NULL;
+        manager->priorities[i].lastAffineChunk = NULL;
+        manager->priorities[i].unk14 = NULL;
+    }
 }
 
-int  InitBufferPool(int a1, int a2, int a3, short a4, int a5, short a6, int a7)
-{
-  short v7;
+/* Sets up a sorting OAM manager on the caller's buffers. */
+BOOL NNS_G2dGetOamManExInstance(G2dOamManagerEx *manager, G2dOamChunkList *priorities, int priorityCount,
+                                u16 chunkCount, void *chunks, u16 affineCount, void *affines) {
+    u16 count = priorityCount;
 
-  v7 = a3;
-  *(u32 *)(a1 + 44) = 0;
-  FillWords_02095524(0, a2, 24 * a3);
-  *(u32 *)a1 = a2;
-  *(u16 *)(a1 + 12) = v7;
-  *(u16 *)(a1 + 4) = a4;
-  *(u32 *)(a1 + 8) = a5;
-  *(u16 *)(a1 + 14) = a6;
-  *(u32 *)(a1 + 20) = a7;
-  *(u32 *)(a1 + 24) = 0;
-  *(u32 *)(a1 + 28) = 0;
-  *(u32 *)(a1 + 32) = 0;
-  *(u32 *)(a1 + 36) = 0;
-  target_020891a4(a1);
-  return 1;
+    manager->drawOrder = 0;
+    MIi_CpuClear32(0, priorities, priorityCount * sizeof(G2dOamChunkList));
+    manager->priorities = priorities;
+    manager->priorityCount = count;
+    manager->chunkCount = chunkCount;
+    manager->chunks = chunks;
+    manager->affineCount = affineCount;
+    manager->affines = affines;
+    manager->functions.getOamCapacity = NULL;
+    manager->functions.getAffineCapacity = NULL;
+    manager->functions.entryNewOam = NULL;
+    manager->functions.entryNewAffine = NULL;
+    NNS_G2dResetOamManExBuffer_call(manager);
+    return TRUE;
 }
 
-u32 * SetNonNullCallbacks(u32 *result, u32 *a2)
-{
-  int v2;
-  int v3;
-  int v4;
-
-  if ( *a2 != 0 )
-    result[6] = *a2;
-  v2 = a2[1];
-  if ( v2 != 0 )
-    result[7] = v2;
-  v3 = a2[2];
-  if ( v3 != 0 )
-    result[8] = v3;
-  v4 = a2[3];
-  if ( v4 != 0 )
-    result[9] = v4;
-  return result;
+/* Sets the functions that enter sprites into a real manager; a NULL keeps the
+ * one that is there. */
+void NNS_G2dSetOamManExEntryFunctions(G2dOamManagerEx *manager, G2dOamEntryFunctions *functions) {
+    if (functions->getOamCapacity != NULL) {
+        manager->functions.getOamCapacity = functions->getOamCapacity;
+    }
+    if (functions->getAffineCapacity != NULL) {
+        manager->functions.getAffineCapacity = functions->getAffineCapacity;
+    }
+    if (functions->entryNewOam != NULL) {
+        manager->functions.entryNewOam = functions->entryNewOam;
+    }
+    if (functions->entryNewAffine != NULL) {
+        manager->functions.entryNewAffine = functions->entryNewAffine;
+    }
 }
 
-int  StoreArrayWord(int result, int a2, int a3)
-{
-  *(u32 *)(result + 4 * a2) = a3;
-  return result;
+/* Records where an image or palette is in one kind of VRAM (3D, main, sub). */
+void NNS_G2dSetImageLocation(u32 *vramAddresses, int vramType, u32 address) {
+    vramAddresses[vramType] = address;
 }
 
-int  SetNodeScale(int result, short a2, short a3)
-{
-  if ( *(u32 *)result == 1 )
-  {
-    *(u16 *)(result + 18) |= 8u;
-    *(u16 *)(result + 12) = a2;
-    *(u16 *)(result + 14) = a3;
-  }
-  return result;
+/* Parts of a G2dSrtControl that were set. */
+#define G2D_SRT_SCALE 2
+#define G2D_SRT_ROTATE 4
+#define G2D_SRT_TRANSLATE 8
+
+void NNSi_G2dSrtcSetTrans(G2dSrtControl *control, s16 x, s16 y) {
+    if (control->type == 1) {
+        control->enabled |= G2D_SRT_TRANSLATE;
+        control->x = x;
+        control->y = y;
+    }
 }
 
-int  SetNodeRotation(int result, short a2)
-{
-  if ( *(u32 *)result == 1 )
-  {
-    *(u16 *)(result + 18) |= 4u;
-    *(u16 *)(result + 16) = a2;
-  }
-  return result;
+void NNSi_G2dSrtcSetSRTRotZ(G2dSrtControl *control, u16 rotation) {
+    if (control->type == 1) {
+        control->enabled |= G2D_SRT_ROTATE;
+        control->rotation = rotation;
+    }
 }
 
-int  SetNodeTranslation(int result, int a2, int a3)
-{
-  if ( *(u32 *)result == 1 )
-  {
-    *(u16 *)(result + 18) |= 2u;
-    *(u32 *)(result + 4) = a2;
-    *(u32 *)(result + 8) = a3;
-  }
-  return result;
+void NNSi_G2dSrtcSetSRTScale(G2dSrtControl *control, s32 scaleX, s32 scaleY) {
+    if (control->type == 1) {
+        control->enabled |= G2D_SRT_SCALE;
+        control->scaleX = scaleX;
+        control->scaleY = scaleY;
+    }
 }

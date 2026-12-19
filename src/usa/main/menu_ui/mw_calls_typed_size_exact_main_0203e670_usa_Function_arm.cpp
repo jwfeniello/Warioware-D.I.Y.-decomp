@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowPreviousShelfPage main_0203e670_usa_Function
 #define gKeyInput target_020c975c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define PushAnimationChangeKeyframe target_0200d730
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
@@ -22,9 +22,9 @@ typedef unsigned int u32;
 extern "C" {
 /* gKeyInput: word 0 probably the held buttons; valid while byte 0x78 is set. */
 extern u8 gKeyInput[];
-extern u8 gTypeInfoCDisplayObject[];              /* RTTI of the control classes (DynamicCast to CSprite) */
+extern u8 gTypeInfoCDisplayObject[];              /* RTTI of the control classes (__dynamic_cast to CSprite) */
 extern u8 gTypeInfoCSprite[];
-MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
+MenuSprite *__dynamic_cast(MenuSprite *object, void *from, void *to, s32 offset);
 void SetEntryAnimation(MenuSprite *sprite, s32 a, s32 b);
 void ClearMotion(u8 *motion);
 /* Adds a keyframe at `time` showing animation `animation`. */
@@ -57,7 +57,7 @@ extern "C" void ShowPreviousShelfPage(Shelf *shelf, MenuSprite *arrow)
     }
     MenuSprite *sprite = arrow;
     if (sprite != 0) {
-        sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+        sprite = __dynamic_cast(sprite, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     const MenuLayout *layout = sprite->layout;
     SetEntryAnimation(sprite, 0, 1);

@@ -8,7 +8,7 @@
 #define MpAssertFailed target_0201856c
 #define ResetMpParentParam target_0201e9c0
 #define ResetMpConnections target_0201eb10
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define MeasureNextChannel target_0201f3d4
 #define RaiseMpError target_0201ef74
 /* NAMES END */
@@ -41,7 +41,7 @@ int MpStepMeasureChannels(MpMgr *session)
     ResetMpParentParam(session);
     ResetMpConnections(session);
     param = (MpParentParam *)session->parentParam;
-    MemCopyAsm(session->gameInfo, session->wmGameInfo, MP_GAME_INFO_SIZE);
+    MI_CpuCopy8(session->gameInfo, session->wmGameInfo, MP_GAME_INFO_SIZE);
     param->userGameInfo = session->wmGameInfo;
     param->userGameInfoLength = MP_GAME_INFO_SIZE;
     param->ggid = session->ggid;

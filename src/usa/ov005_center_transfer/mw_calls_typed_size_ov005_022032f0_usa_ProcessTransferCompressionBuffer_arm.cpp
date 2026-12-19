@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PackThreadMain ov005_022032f0_usa_ProcessTransferCompressionBuffer
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
 #define MI_UncompressLZ8 target_02095860
@@ -10,7 +10,7 @@
 typedef unsigned U;
 extern "C" {
 void *AllocWithFlags(int, int);
-void FreeHeapLocked(void *), MemCopyAsm(const void *, void *, U),
+void FreeHeapLocked(void *), MI_CpuCopy8(const void *, void *, U),
     MI_UncompressLZ8(const void *, void *);
 U MI_CompressLZFastImpl(const void *source, U size, void *target, void *work, int);
 }
@@ -37,7 +37,7 @@ U MI_CompressLZFastImpl(const void *source, U size, void *target, void *work, in
 extern "C" void PackThreadMain(unsigned char *scene) {
   U size = PACK_SIZE;
   if (size && PACKED_SIZE) {
-    MemCopyAsm((scene + TRANSFER_BUFFER) + PACK_OFFSET,
+    MI_CpuCopy8((scene + TRANSFER_BUFFER) + PACK_OFFSET,
                     PACK_TARGET, PACKED_SIZE);
   } else if (size) {
     void *input = PACK_SOURCE;
@@ -47,7 +47,7 @@ extern "C" void PackThreadMain(unsigned char *scene) {
       FreeHeapLocked(work);
     if (!length || length >= size) {
       length = size;
-      MemCopyAsm(input, scene + TRANSFER_BUFFER, size);
+      MI_CpuCopy8(input, scene + TRANSFER_BUFFER, size);
     }
     PACKED_SIZE = length;
   } else {

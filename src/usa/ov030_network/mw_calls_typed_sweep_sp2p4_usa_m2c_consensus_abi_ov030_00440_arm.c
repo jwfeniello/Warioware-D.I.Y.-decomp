@@ -1,20 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GHTTPProgressCallback ov030_02222870_usa_m2c_consensus_abi_sweep_sp2p4_natural
 /* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+typedef struct GhttpParam {    /* what DWC keeps for each request */
+    void *param;
+    u32 unused_04;
+    void (*progressCallback)(s32 state, const char *buffer, s32 bufferLength, s32 bytesReceived, void *totalSize, void *param);
+} GhttpParam;
 
-void GHTTPProgressCallback(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, void *arg6) {
-    M2C_UNK (*temp_lr)(s32, s32, s32, s32, void *, s32);
+/* Passes GameSpy's report on a transfer on to the game. */
+void GHTTPProgressCallback(s32 request, s32 state, const char *buffer, s32 bufferLength, s32 bytesReceived, void *totalSize, GhttpParam *param) {
+    void (*callback)(s32, const char *, s32, s32, void *, void *);
 
-    temp_lr = M2C_FIELD(arg6, M2C_UNK (**)(s32, s32, s32, s32, void *, s32), 8);
-    if (temp_lr == NULL) {
+    callback = param->progressCallback;
+    if (callback == NULL) {
         return;
     }
-    temp_lr(arg1, arg2, arg3, arg4, arg5, M2C_FIELD(arg6, s32 *, 0));
+    callback(state, buffer, bufferLength, bytesReceived, totalSize, param->param);
 }
-

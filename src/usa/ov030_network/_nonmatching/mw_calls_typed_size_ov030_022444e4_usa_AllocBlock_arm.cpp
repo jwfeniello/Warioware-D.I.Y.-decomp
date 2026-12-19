@@ -1,85 +1,69 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AllocBlock ov030_022444e4_usa_AllocBlock
+#define DWCi_OVRlAlloc ov030_022444e4_usa_AllocBlock
+#define gDwcUtilVram target_02255810
 #define DWCi_LSTlInsert target_02244240
-#define HaltForever target_02094ec0
+#define OS_Terminate target_02094ec0
 #define DWCi_QUElPopBack target_02242908
-#define DisableIrqMask target_0209284c
-#define EnableIrqMask target_0209281c
+#define OS_DisableIrqMask target_0209284c
+#define OS_EnableIrqMask target_0209281c
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/dwc_move.h"
 
-struct Block {
-    Block *prev;   /* 0x00 */
-    Block *next;   /* 0x04 */
-    u16 offset;    /* 0x08 */
-    u16 size;      /* 0x0a */
-};
+#define HEAD(screen) (&gDwcUtilVram[screen].head)
+#define TAIL(screen) (&gDwcUtilVram[screen].tail)
 
-extern "C" {
-extern u8 *target_02255810;
-Block *DWCi_QUElPopBack(void *pool);
-s32 DisableIrqMask(s32 v);
-void EnableIrqMask(s32 v);
-void DWCi_LSTlInsert(Block *at, Block *node);
-void HaltForever(void);
-}
-
-#define MGR(idx) (target_02255810 + (idx) * 0x1a0)
-#define HEAD(idx) ((Block *)(MGR(idx) + 0x180))
-#define TAIL(idx) ((Block *)(MGR(idx) + 0x18c))
-
-extern "C" Block *AllocBlock(s32 idx, s32 size, s32 fromFront, u32 *outOffset)
+/* Takes `size` characters of a screen's object VRAM: the first gap that is
+ * big enough, from the start or from the end. Stops the DS when there is
+ * none. */
+extern "C" VramBlock *DWCi_OVRlAlloc(int screen, int size, int fromFront, u32 *offset)
 {
-    Block *node;
-    Block *cur;
-    s32 units;
-    s32 saved;
+    VramBlock *block;
+    VramBlock *at;
+    int units;
+    int interrupts;
 
-    node = DWCi_QUElPopBack(*(void **)(MGR(idx) + 0x19c));
-    units = (s32)((size + 3) & ~3) >> 2;
-    node->size = units;
-    saved = DisableIrqMask(1);
+    block = (VramBlock *)DWCi_QUElPopBack(gDwcUtilVram[screen].freeBlocks);
+    units = (int)((size + 3) & ~3) >> 2;
+    block->size = units;
+    interrupts = OS_DisableIrqMask(1);
     if (fromFront) {
-        cur = HEAD(idx);
-        if (cur != TAIL(idx)) {
-            Block *end = TAIL(idx);
+        at = HEAD(screen);
+        if (at != TAIL(screen)) {
+            VramBlock *end = TAIL(screen);
             do {
-                Block *nxt = cur->next;
-                s32 start = cur->offset + cur->size;
-                if (start + units <= nxt->offset) {
-                    node->offset = start;
-                    DWCi_LSTlInsert(nxt, node);
+                VramBlock *next = at->next;
+                int start = at->offset + at->size;
+                if (start + units <= next->offset) {
+                    block->offset = start;
+                    DWCi_LSTlInsert(next, block);
                     break;
                 }
-                cur = nxt;
-            } while (cur != end);
+                at = next;
+            } while (at != end);
         }
-        if (cur == TAIL(idx)) {
-            HaltForever();
+        if (at == TAIL(screen)) {
+            OS_Terminate();
         }
     } else {
-        cur = TAIL(idx);
-        if (cur != HEAD(idx)) {
-            Block *stop = HEAD(idx);
+        at = TAIL(screen);
+        if (at != HEAD(screen)) {
+            VramBlock *stop = HEAD(screen);
             do {
-                Block *prv = cur->prev;
-                s32 start = cur->offset - units;
-                if (start >= prv->offset + prv->size) {
-                    node->offset = start;
-                    DWCi_LSTlInsert(cur, node);
+                VramBlock *prev = at->prev;
+                int start = at->offset - units;
+                if (start >= prev->offset + prev->size) {
+                    block->offset = start;
+                    DWCi_LSTlInsert(at, block);
                     break;
                 }
-                cur = prv;
-            } while (cur != stop);
+                at = prev;
+            } while (at != stop);
         }
-        if (cur == HEAD(idx)) {
-            HaltForever();
+        if (at == HEAD(screen)) {
+            OS_Terminate();
         }
     }
-    *outOffset = node->offset;
-    EnableIrqMask(saved);
-    return node;
+    *offset = block->offset;
+    OS_EnableIrqMask(interrupts);
+    return block;
 }

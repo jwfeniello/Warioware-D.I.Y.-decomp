@@ -1,24 +1,19 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SearchAround2ndLap ov030_0220e2f8_usa_recovered_types
+#define DWCi_AC_MakeSearchList target_0220dae0
+/* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-typedef int s32;
-typedef unsigned char u8;
+u8 DWCi_AC_MakeSearchList(s32);
 
-struct Data_func_ov030_0220e2f8_arg0 {
-    u8 padding_0[3339];
-    u8 field_d0b;
-    u8 padding_d0c[5];
-    u8 field_d11;
-    u8 padding_d12[3];
-    u8 field_d15;
-};
-u8 target_0220dae0(s32);
+/* Begins the search again, now on the channels that the first round left. */
+u8 SearchAround2ndLap(AcSearchWork *search) {
+    u8 flags;
 
-u8 ov030_0220e2f8_usa_recovered_types(struct Data_func_ov030_0220e2f8_arg0 *arg0) {
-    u8 temp_r2;
-
-    arg0->field_d15 = 0;
-    temp_r2 = arg0->field_d0b;
-    ((struct { unsigned char pad:4; unsigned char count:4; } *)&arg0->field_d0b)->count++;
-    target_0220dae0(0);
-    arg0->field_d11 = 1;
-    return 3U;
+    search->attempts = 0;
+    flags = ((u8 *)search)[0xd0b];
+    search->round++;
+    DWCi_AC_MakeSearchList(0);
+    search->channel = 1;
+    return AC_PHASE_SEARCH_AROUND;
 }

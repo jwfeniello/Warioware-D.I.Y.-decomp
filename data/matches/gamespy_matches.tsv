@@ -36,7 +36,7 @@ eur	main	func_02055a70	0x2055a70	arm	576	main_02055a70_eur_gamespy
 eur	main	func_0205669c	0x205669c	arm	748	main_0205669c_eur_gamespy
 eur	main	func_02056b3c	0x2056b3c	arm	168	main_02056b3c_eur_gamespy
 eur	main	func_02057258	0x2057258	arm	116	main_02057258_eur_gamespy
-eur	main	func_020572cc	0x20572cc	arm	156	main_020572cc_eur_gamespy
+eur	main	ghiAppendIntToBuffer	0x20572cc	arm	156	main_020572cc_eur_gamespy
 eur	main	func_02057868	0x2057868	arm	148	main_02057868_eur_gamespy
 eur	main	func_02057b40	0x2057b40	arm	256	main_02057b40_eur_gamespy
 eur	main	func_02057c40	0x2057c40	arm	372	main_02057c40_eur_gamespy
@@ -147,7 +147,7 @@ eur	main	func_02075d6c	0x2075d6c	arm	728	main_02075d6c_eur_gamespy
 eur	main	func_02077408	0x2077408	arm	72	main_02077408_eur_gamespy
 eur	main	func_02077a44	0x2077a44	arm	184	main_02077a44_eur_gamespy
 eur	main	func_02077afc	0x2077afc	arm	868	main_02077afc_eur_gamespy
-eur	main	func_020781d8	0x20781d8	arm	1320	main_020781d8_eur_gamespy
+eur	main	SOCL_Startup	0x20781d8	arm	1320	main_020781d8_eur_gamespy
 eur	ov054	func_ov054_02229ef8	0x2229ef8	thumb	28	ov054_02229ef8_eur_gamespy
 usa	main	func_0204f70c	0x204f70c	arm	48	main_0204f70c_usa_gamespy
 usa	main	current_time	0x2050664	arm	40	main_02050664_usa_gamespy
@@ -289,7 +289,7 @@ usa	main	QEStartQuery	0x2072dcc	arm	712	main_02072dcc_usa_gamespy
 usa	main	ParseSingleQR2Reply	0x20730dc	arm	452	main_020730dc_usa_gamespy
 usa	main	SBServerParseQR2FullKeysSplit	0x2073c68	arm	600	main_02073c68_usa_gamespy
 usa	main	ServerBrowserBeginUpdate2	0x2074090	arm	304	main_02074090_usa_gamespy
-usa	main	sb_server_StringHash_020746cc	0x20746cc	arm	88	main_020746cc_usa_gamespy
+usa	main	sb_serverlist_StringHash	0x20746cc	arm	88	main_020746cc_usa_gamespy
 usa	main	ServerListConnect	0x2074724	arm	300	main_02074724_usa_gamespy
 usa	main	SBServerListConnectAndQuery	0x2074b34	arm	572	main_02074b34_usa_gamespy
 usa	main	ParseServer	0x2075148	arm	728	main_02075148_usa_gamespy
@@ -297,4 +297,4 @@ usa	main	sakeiGetHeaderValueInt	0x20767e4	arm	72	main_020767e4_usa_gamespy
 usa	main	sakeiValidateRequestFields	0x2076e20	arm	184	main_02076e20_usa_gamespy
 usa	main	sakeiFillSoapRequestFieldValues	0x2076ed8	arm	868	main_02076ed8_usa_gamespy
 usa	main	sakeiReadOutputRecords	0x20775b4	arm	1320	main_020775b4_usa_gamespy
-usa	ov030	func_ov030_022291f8	0x22291f8	thumb	28	ov030_022291f8_usa_gamespy
+usa	ov030	atermset_GetTickCount	0x22291f8	thumb	28	ov030_022291f8_usa_gamespy

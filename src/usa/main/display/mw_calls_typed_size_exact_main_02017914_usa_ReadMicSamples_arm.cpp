@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadMicSamples main_02017914_usa_ReadMicSamples
 #define InvalidateAndCopySamples target_02017a84
-#define ReturnZero_02093934 target_02093934
+#define OS_IsRunOnEmulator target_02093934
 #define MI_CpuFill8 target_0209561c
 #define _s32_div_f target_020b3f68
 /* NAMES END */
@@ -21,7 +21,7 @@ struct Mic {
     u8 sampling : 1;       /* 0x2C auto sampling started */
 };
 
-extern "C" int ReturnZero_02093934(void);
+extern "C" int OS_IsRunOnEmulator(void);
 /* Probably MIC_GetLastSamplingAddress: the address of the newest sample. */
 extern "C" u32 target_0209b2dc(void);
 extern "C" void MI_CpuFill8(void *dst, int value, u32 size);
@@ -51,7 +51,7 @@ extern "C" int ReadMicSamples(Mic *mic, s16 *dst, u32 size) {
         switch (mic->type) {
         case MIC_TYPE_SIGNED_12BIT: {
             u32 last;
-            if (ReturnZero_02093934() != 0)
+            if (OS_IsRunOnEmulator() != 0)
                 last = 0;
             else
                 last = target_0209b2dc();

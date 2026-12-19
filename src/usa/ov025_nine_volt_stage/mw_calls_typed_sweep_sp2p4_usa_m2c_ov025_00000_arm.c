@@ -5,7 +5,7 @@
 #define ConstructTilemap target_02008c18
 #define CopyWholeTilemap target_02008fac
 #define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructTilemap target_02008c44
 #define gMainBg1 target_021a0ae4
 #define DestructSprite target_02012898
@@ -22,7 +22,7 @@
  * code depends on it. target_021de4e0 is the play scene's constructor (ov020). */
 extern int ConstructImageBuffer(), ConstructTask(), ConstructSoundPlayer(), ConstructTilemap(),
     DestructTilemap(), CopyWholeTilemap(), SetSpriteAnimationIfChanged(), SetControlVisibility(),
-    ConstructSpriteB(), DestructSprite(), ConstructArrayElements(), target_021de4e0(),
+    ConstructSpriteB(), DestructSprite(), __cxa_vec_ctor(), target_021de4e0(),
     PushNineVoltBlock();
 
 /* The constructor of 9-Volt's stage (CreateScene, SCENE_MODE_PLAY_NINE_VOLT):
@@ -35,13 +35,13 @@ NineVoltStage *ConstructNineVoltStage(NineVoltStage *stage) {
     *(void ***)(stage + 1) = gNineVoltStageVirtualBaseVtable;
     *(void ***)stage->play.control = gNineVoltStageControlVtable;
     ConstructImageBuffer(&stage->blankTile);
-    ConstructArrayElements(stage->introMain, 5, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->introSub, 5, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->openMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->openSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->bossOpenMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->bossOpenSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->pit, NINE_VOLT_PIT_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->introMain, 5, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->introSub, 5, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->openMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->openSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->bossOpenMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->bossOpenSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->pit, NINE_VOLT_PIT_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
     ConstructTilemap(&stage->streetMain);
     ConstructTilemap(&stage->streetSub);
     ConstructTilemap(&stage->skyMain);
@@ -60,7 +60,7 @@ NineVoltStage *ConstructNineVoltStage(NineVoltStage *stage) {
     ConstructTilemap(&stage->castleSkySub);
     ConstructTilemap(&stage->castleMain);
     ConstructTilemap(&stage->castleSub);
-    ConstructArrayElements(stage->scoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(stage->scoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&stage->livesLabel);
     ConstructSpriteB(&stage->nineVolt);
     ConstructSpriteB(&stage->block);
@@ -73,8 +73,8 @@ NineVoltStage *ConstructNineVoltStage(NineVoltStage *stage) {
     ConstructSpriteB(&stage->nameLabel);
     ConstructSpriteB(&stage->livesIcon);
     ConstructSpriteB(&stage->goSign);
-    ConstructArrayElements(stage->topScoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(stage->castleSprites, NINE_VOLT_CASTLE_SPRITES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(stage->topScoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(stage->castleSprites, NINE_VOLT_CASTLE_SPRITES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
     ConstructSoundPlayer(stage->sound);
     stage->mainSprites.files[0] = 0;
     stage->mainSprites.files[1] = 0;

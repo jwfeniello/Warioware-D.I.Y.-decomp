@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08B_021ed480 ov018_021ed480_usa_idavirtual
+#define DrawSceneControls_021ed480 ov018_021ed480_usa_idavirtual
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
@@ -19,7 +19,7 @@ struct VirtualInterface0 {
 };
 
 /* Calls virtual slot 8 of the arrangement scene's object at 0x38. */
-extern "C" void CallMember38Virtual08B_021ed480(ArrangementScene *scene)
+extern "C" void DrawSceneControls_021ed480(ArrangementScene *scene)
 {
   ((VirtualInterface0 *)&scene->vtable38)->invoke();
 }

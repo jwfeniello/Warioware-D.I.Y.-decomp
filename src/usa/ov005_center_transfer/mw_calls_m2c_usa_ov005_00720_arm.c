@@ -7,7 +7,7 @@
 #define CheckProductSlot ov005_02201464_usa_m2c
 #define IsReceivedCreationValid ov005_022013c0_usa_m2c
 #define IsFileEndNotPassed ov005_022016b0_usa_m2c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define DecodeStoreDate target_021eff84
 #define ParseDateText target_021de888
 #define IsDateReached target_02201504
@@ -35,7 +35,7 @@ typedef unsigned char u8;
  Transfer_CopyOwnExchangeToken();
  Transfer_CopyFriendRecords();
  CheckCreationHeaderStub();
- MemCopyAsm();
+ MI_CpuCopy8();
  ParseDateText();
  DecodeStoreDate();
  IsDateReached();
@@ -72,10 +72,10 @@ void CopyWifiDataToSave(void) {
     Transfer_CopyOwnExchangeToken(worker, &CENTER_WIFI->ownFriend);
     Transfer_CopyFriendRecords(worker, CENTER_WIFI->friends, CENTER_FRIENDS);
     Transfer_ClearUserDataDirty(worker);
-    MemCopyAsm(&CENTER_WIFI->userData, &gSaveUserData, sizeof(TransferUserData));
-    MemCopyAsm(&CENTER_WIFI->ownFriend, &gSaveOwnFriend, sizeof(TransferFriend));
-    MemCopyAsm(CENTER_WIFI->friends, &gSaveFriends, sizeof(CENTER_WIFI->friends));
-    MemCopyAsm(CENTER_WIFI->friendNames, &gSaveFriendNames, sizeof(CENTER_WIFI->friendNames));
+    MI_CpuCopy8(&CENTER_WIFI->userData, &gSaveUserData, sizeof(TransferUserData));
+    MI_CpuCopy8(&CENTER_WIFI->ownFriend, &gSaveOwnFriend, sizeof(TransferFriend));
+    MI_CpuCopy8(CENTER_WIFI->friends, &gSaveFriends, sizeof(CENTER_WIFI->friends));
+    MI_CpuCopy8(CENTER_WIFI->friendNames, &gSaveFriendNames, sizeof(CENTER_WIFI->friendNames));
     *((s8 *) &gSaveManagerHigh + 0xB08) = 1;   /* SaveManagerHigh.dirty */
 }
 

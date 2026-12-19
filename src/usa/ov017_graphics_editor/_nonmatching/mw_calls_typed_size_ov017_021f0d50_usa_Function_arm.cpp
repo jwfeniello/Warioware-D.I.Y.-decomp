@@ -2,7 +2,7 @@
 #define BuildTextToolImage ov017_021f0d50_usa_Function
 #define BuildTextToolImage_data_021ff8f0 target_021ff8f0
 #define NNS_G2dFontGetCharWidthsFromIndex target_0208a060
-#define FillWords_02095524 target_02095524
+#define MIi_CpuClear32 target_02095524
 #define GetMessageString target_0200c3cc
 #define NNS_G2dFontFindGlyphIndex target_0208a018
 #define FillCanvas target_01ff8398
@@ -26,7 +26,7 @@ typedef int s32;
 
 typedef int (*StepFn)(int *);
 
-extern "C" void FillWords_02095524(int, void *, int);
+extern "C" void MIi_CpuClear32(int, void *, int);
 extern "C" int GetMessageString(void *, int);
 extern "C" int NNS_G2dFontFindGlyphIndex(void *, int);
 extern "C" void FillCanvas(void *, int);
@@ -57,7 +57,7 @@ extern "C" void BuildTextToolImage(u8 *self, int arg) {
   I32(d, 0xe4c) = (s32)buf;
   I32(d, 0xe48) = 0;
   u8 *obj = self + 0x2504 + I32(d, 0xe38) * 8;
-  FillWords_02095524(0, buf, U16(self, 0x1de50) * U16(self, 0x1de52));
+  MIi_CpuClear32(0, buf, U16(self, 0x1de50) * U16(self, 0x1de52));
   int st = GetMessageString(gMessageBank, S16(self, 0x51fa) + 0xe001d);
   for (int i = 0; i < I32(d, 0xe24); i++) {
     for (int j = 0; j < 11; j++)

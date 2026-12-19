@@ -2,7 +2,7 @@
 #define GetScriptVariableSlot main_02048db8_usa_m2c_abi_sweep_sp2p4_byte
 #define ScriptCmdSaveCanvas main_0204a61c_usa_m2c_abi_sweep_sp2p4_natural
 #define ScriptCmdRestoreCanvas main_0204a65c_usa_m2c_abi_sweep_sp2p4_natural
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SaveFrameBuffersToBackup target_021f57ac
 #define RestoreFrameBuffersFromBackup target_021f5800
 /* NAMES END */
@@ -12,7 +12,7 @@ int SaveFrameBuffersToBackup();
 int RestoreFrameBuffersFromBackup();
 extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCGTGEditor;
-void *DynamicCast();
+void *__dynamic_cast();
 
 /* The interpreter's variable `index`, null if there is none. */
 EventScriptOperand *GetScriptVariableSlot(EventScriptState *script, unsigned int index) {
@@ -30,7 +30,7 @@ int ScriptCmdSaveCanvas(EventProc *proc) {
 
     editor = proc->list.parent;
     if (editor != 0) {
-        editor = DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, DYNAMIC_CAST_NO_HINT);
+        editor = __dynamic_cast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, DYNAMIC_CAST_NO_HINT);
     }
     if (editor == 0) {
         return 1;
@@ -46,7 +46,7 @@ int ScriptCmdRestoreCanvas(EventProc *proc) {
 
     editor = proc->list.parent;
     if (editor != 0) {
-        editor = DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, DYNAMIC_CAST_NO_HINT);
+        editor = __dynamic_cast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, DYNAMIC_CAST_NO_HINT);
     }
     if (editor == 0) {
         return 1;

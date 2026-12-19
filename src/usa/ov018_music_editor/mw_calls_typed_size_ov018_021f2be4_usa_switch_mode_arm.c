@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateArrangementPanFigure ov018_021f2be4_usa_switch_mode
 #define SetSpriteAnimationIfChanged target_0200aa6c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 /* NAMES END */
@@ -12,9 +12,9 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 #define NULL 0
 
-extern s32 gTypeInfoCDisplayObject; /* DynamicCast type descriptors */
+extern s32 gTypeInfoCDisplayObject; /* __dynamic_cast type descriptors */
 extern s32 gTypeInfoCSprite;
-MusicWidget *DynamicCast(MusicWidget *, s32 *, s32 *, s32);
+MusicWidget *__dynamic_cast(MusicWidget *, s32 *, s32 *, s32);
 void SetSpriteAnimationIfChanged(u8 *, s32);
 
 /* Animations of the pan picker's figure: each is a pair, even facing left,
@@ -42,7 +42,7 @@ void AnimateArrangementPanFigure(ArrangementScene *scene, MusicWidget *figure) {
 
     object = figure;
     if (figure != NULL) {
-        object = DynamicCast(object, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+        object = __dynamic_cast(object, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     x = figure->x;
     /* panPicker[pickerPan].x as byte arithmetic (index times the widget

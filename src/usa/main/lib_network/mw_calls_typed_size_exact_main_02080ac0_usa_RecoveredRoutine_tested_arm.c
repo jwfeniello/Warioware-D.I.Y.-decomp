@@ -1,65 +1,55 @@
+/* SSL: the server's first message. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define rcv_server_hello main_02080ac0_usa_RecoveredRoutine
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define memcmp target_020a8d1c
 #define purge_session target_0207fdb0
 /* NAMES END */
+#include "wwdiy/net_stack.h"
 
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef long long s64;
-typedef unsigned long long u64;
-inline static u32 ROTATE_RIGHT(u32 value, unsigned shift)
-{
-  return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-
-inline static s32 MULT_HI(s32 a, s32 b)
-{
-  return (s32) (((u64) (((s64) a) * b)) >> 32);
-}
-
-inline static u32 MULTU_HI(u32 a, u32 b)
-{
-  return (u32) ((((u64) a) * b) >> 32);
-}
 extern int memcmp();
 extern void purge_session();
-extern void MemCopyAsm();
-void rcv_server_hello(void *a1, void *a2)
+extern void MI_CpuCopy8();
+
+#define SSL_SESSION_ID_SIZE 32
+
+/* Server hello: version (2 bytes), random (32), length of the session id,
+ * the id, the cipher suite. If the id is the one we named, the old session
+ * goes on; else the old one is dropped and the new id kept. */
+void rcv_server_hello(SslConnection *connection, u8 *message)
 {
-  int v4;
-  char v7;
-  int v5;
-  char *v6;
-  MemCopyAsm(((char *) a2) + 2, ((unsigned int) a1) + 84, 0x20u);
-  v4 = *(((unsigned char *) a1) + 48);
-  v5 = (((((((*(((unsigned char *) a2) + 34)) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu) & 0xFFFFu;
-  v6 = ((char *) a2) + 35;
-  if ((((*(((u8 *) a1) + 48)) != 0) && (v5 == 32)) && (memcmp(((char *) a1) + 116, v6, 0x20u) == 0))
+  int wasCached;
+  char isCached;
+  int idLength;
+  u8 *id;
+
+  MI_CpuCopy8(message + 2, connection->serverRandom, 0x20u);
+  wasCached = connection->sessionCached;
+  idLength = message[34] & 0xFFFFu;
+  id = message + 35;
+  if (connection->sessionCached != 0 && idLength == SSL_SESSION_ID_SIZE &&
+      memcmp(connection->sessionId, id, SSL_SESSION_ID_SIZE) == 0)
   {
-    *(((u8 *) a1) + 49) = 1;
+    connection->reuseSession = 1;
   }
   else
   {
-    if (v4 != 0)
+    if (wasCached != 0)
     {
-      purge_session(a1);
+      purge_session(connection);
     }
-    if (v5 != 0)
+    if (idLength != 0)
     {
-      MemCopyAsm(v6, ((unsigned int) a1) + 116, 0x20u);
-      v7 = 1;
+      MI_CpuCopy8(id, connection->sessionId, SSL_SESSION_ID_SIZE);
+      isCached = 1;
     }
     else
     {
-      v7 = 0;
+      isCached = 0;
     }
-    *(((u8 *) a1) + 48) = v7;
-    *(((u8 *) a1) + 49) = 0;
+    connection->sessionCached = isCached;
+    connection->reuseSession = 0;
   }
-  *(((u16 *) a1) + 25) = (((unsigned char) v6[v5]) << 8) + ((unsigned char) (*((v6 + v5) + 1)));
-  *(((u8 *) a1) + 1109) = 2;
+  connection->method = (id[idLength] << 8) + *(id + idLength + 1);
+  connection->state = SSL_STATE_SERVER_HELLO;
 }

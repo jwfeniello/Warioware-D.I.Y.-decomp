@@ -414,7 +414,7 @@ conditions (`CheckLessonWinAllThreeOn`, `CheckLessonWinOneEachOn`,
   (`!(state != 64 && ...)`); the plain `==` form compiles differently.
 - `RestoreEditorModeControls` keeps states 52 and 55 apart from state 40:
   merged into one case, the code compiles differently.
-- `MemCopyAsm` (`020956d8`) is (source, destination, size), like the SDK's
+- `MI_CpuCopy8` (`020956d8`) is (source, destination, size), like the SDK's
   `MI_CpuCopy8`. So `StoreEditingRule` and
   `StoreObjectRule` write the editor's copies into the game.
 - The static initialiser (`0220a75c`, two identical sources) keeps the
@@ -434,7 +434,7 @@ when one fails. Shapes that matter there:
   closing brace (the port takes the function body alone): `021f668c`,
   `021fb9cc`, `021fcaf0` close the block before the definition and define
   the function `extern "C"`.
-- `DestroyArray` takes the element destructor through `...` in `021df03c`;
+- `__cxa_vec_cleanup` takes the element destructor through `...` in `021df03c`;
   the destructors have different types.
 - The port widens `unsigned short` parameters of declarations, so
   `DrawObjectRuleList`/`021f7188` pass their tag callback with a

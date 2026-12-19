@@ -10,7 +10,7 @@
 #define SetMotionReverse target_0200ee2c
 #define CopyCreationToWorkBuffer target_0202b244
 #define StartDisplayFade target_02012198
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define KeepSavedCreationCopy target_0202b26c
 #define PressMakerSlotEditOrNew_bss_021cb854 target_021cb854
 #define gSaveWriteRecord target_021cb850
@@ -62,7 +62,7 @@ void CopyCreationToWorkBuffer(u8 *, u8 *, s32);
 s32 IsCreationHeaderValid(u8 *);
 void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, s32, s32, s32);
 void StartDisplayFade(SceneFade *, s32, s32, s32, s32);
-void MemCopyAsm(u8 *, u8 *, s32);
+void MI_CpuCopy8(u8 *, u8 *, s32);
 void FreeSavedCreationCopy(u8 *);
 void KeepSavedCreationCopy(u8 *, u8 *, s32);
 void ClearGame(u8 *);
@@ -142,10 +142,10 @@ extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *but
             u8 *volatile *writeRecord = &gSaveWriteRecord;
             u8 *creation = *writeRecord;
             creation[HEADER_TEXT35 + HEADER_TEXT_LENGTH - 1] = 0;
-            MemCopyAsm(gSaveBrand, creation + HEADER_TEXT35, HEADER_TEXT_LENGTH);
+            MI_CpuCopy8(gSaveBrand, creation + HEADER_TEXT35, HEADER_TEXT_LENGTH);
             creation = *writeRecord;
             creation[HEADER_TEXT48 + HEADER_TEXT_LENGTH - 1] = 0;
-            MemCopyAsm(gPlayerName, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
+            MI_CpuCopy8(gPlayerName, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
             FreeSavedCreationCopy(gSaveManager);
             KeepSavedCreationCopy(gSaveManager, work, gMakerMaticKind);
             gEditLock = 0;

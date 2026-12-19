@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021deb18 ov006_021deb18_usa_idavirtual
+#define DrawSceneControls_021deb18 ov006_021deb18_usa_idavirtual
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 
@@ -19,7 +19,7 @@ struct SceneControlMethods {
 
 /* A scene virtual function: calls slot 8 of the scene control. A second
  * source of the same function as the _cppvirtual file. */
-extern "C" void CallMember38Virtual08_021deb18(FactoryScene *scene)
+extern "C" void DrawSceneControls_021deb18(FactoryScene *scene)
 {
   ((SceneControlMethods *)&scene->base.control)->method_8();
 }

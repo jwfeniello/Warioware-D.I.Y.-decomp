@@ -2,7 +2,7 @@
 #define PressKeyboardCancel main_0203c024_usa_callback_state
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -12,7 +12,7 @@ struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 /* RTTI of CSprite and of the control class the handlers get. */
 extern "C" u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
-extern "C" u8 *DynamicCast(void *, void *, void *, int);
+extern "C" u8 *__dynamic_cast(void *, void *, void *, int);
 extern "C" void SetSpriteAnimationIndex(void *, short), PlaySoundEffect(void *, int);
 
 /* The cancel button's press handler: shows the button pressed, sets
@@ -20,7 +20,7 @@ extern "C" void SetSpriteAnimationIndex(void *, short), PlaySoundEffect(void *, 
  * KEYBOARD_SOUND_CANCEL. */
 extern "C" void PressKeyboardCancel(Keyboard *keyboard, u8 *source) {
   if (source)
-    source = DynamicCast(source, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    source = __dynamic_cast(source, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   SetSpriteAnimationIndex(((MenuSprite *)source)->image,
                           (short)(keyboard->cancelAnimation + 1));
   keyboard->cancelled = 1;

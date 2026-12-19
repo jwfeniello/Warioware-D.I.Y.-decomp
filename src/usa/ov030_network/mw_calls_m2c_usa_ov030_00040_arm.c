@@ -1,12 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetNotFoundAP ov030_0220d9b4_usa_m2c
+/* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
-s32 ov030_0220d9b4_usa_m2c(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0xB) == 0) {
-        return 0xFFFF3C4D;
+/* Error -51099 if the search heard an access point, -50099 if it heard none. */
+s32 GetNotFoundAP(AcControl *control) {
+    if (control->foundAny == 0) {
+        return -50099;
     }
-    return 0xFFFF3865;
+    return -51099;
 }
-

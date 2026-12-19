@@ -3,7 +3,7 @@
 #define ActivateButtonWithSound ov019_021f0008_usa_m2c_stackargs_sweep_sp2p4_natural
 #define HandleEditorButtonRelease ov019_021f0064_usa_m2c_stackargs_sweep_sp2p4_natural
 #define HandleEditorButtonPress ov019_021f019c_usa_m2c_stackargs_sweep_sp2p4_byte
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define PlaySoundEffect target_02005ba4
@@ -16,11 +16,11 @@ typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 #define NULL 0
 
-/* Type descriptors for DynamicCast: the touched object is cast to the
+/* Type descriptors for __dynamic_cast: the touched object is cast to the
  * button class before its animation is set. */
 extern s32 gTypeInfoCDisplayObject;
 extern s32 gTypeInfoCSprite;
-s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+s32 __dynamic_cast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 void PlaySoundEffect(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
@@ -34,7 +34,7 @@ void ActivateButtonWithSound(MicrogameEditor *editor, void *button) {
 
     cast = button;
     if (cast != NULL) {
-        cast = (void *) DynamicCast((s32 *) cast, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+        cast = (void *) __dynamic_cast((s32 *) cast, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (cast != NULL) {
         SetEntryAnimation(cast, 0, 1);
@@ -51,7 +51,7 @@ void HandleEditorButtonRelease(MicrogameEditor *editor, EditorControl *button) {
         return;
     }
     if (cast != NULL) {
-        cast = (void *) DynamicCast((s32 *) cast, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+        cast = (void *) __dynamic_cast((s32 *) cast, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (cast != NULL) {
         SetEntryAnimation(cast, 0, 0);
@@ -69,7 +69,7 @@ void HandleEditorButtonPress(MicrogameEditor *editor, void *button) {
         return;
     }
     if (cast != NULL) {
-        cast = (void *) DynamicCast((s32 *) cast, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+        cast = (void *) __dynamic_cast((s32 *) cast, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (cast != NULL) {
         SetEntryAnimation(cast, 0, 1);

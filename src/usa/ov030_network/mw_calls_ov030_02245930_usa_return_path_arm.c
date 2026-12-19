@@ -1,41 +1,42 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTP_Startup ov030_02245930_usa_return_path
+#define gNhttp target_0225584c
+#define NHTTPi_exitLockReqList target_02245f68
+#define NHTTPi_initLockReqList target_02245f50
+#define NHTTPi_createCommThread target_02245f94
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* Starts the HTTP client: its memory, the request queue and the thread that
+ * runs the requests. */
+int NHTTP_Startup(NetAlloc alloc, NetFree free, int threadPriority)
+{
+    void *stack;
 
- target_02245f68();
-extern M2C_UNK target_0225584c;
-extern s32 target_02245f50();
-extern s32 target_02245f94();
-
-s32 ov030_02245930_usa_return_path(void *arg0, s32 arg1, void *arg2, s32 arg3) {
-    s32 temp_r0;
-
-    M2C_FIELD(&target_0225584c, void **, 8) = arg0;
-    M2C_FIELD(&target_0225584c, s32 *, 0xC) = arg1;
-    M2C_FIELD(&target_0225584c, s32 *, 4) = 0;
-    M2C_FIELD(&target_0225584c, s32 *, 0x1C) = 0;
-    M2C_FIELD(&target_0225584c, s32 *, 0x20) = 0;
-    M2C_FIELD(&target_0225584c, s32 *, 0x10) = 0;
-    M2C_FIELD(&target_0225584c, s32 *, 0x14) = 0;
-    if (target_02245f50() == 0) {
-        M2C_FIELD(&target_0225584c, s32 *, 4) = 9;
+    gNhttp.alloc = alloc;
+    gNhttp.free = free;
+    gNhttp.error = NHTTP_ERROR_NONE;
+    gNhttp.nextId = 0;
+    gNhttp.queue = 0;
+    gNhttp.current = 0;
+    gNhttp.quit = 0;
+    if (NHTTPi_initLockReqList() == 0) {
+        gNhttp.error = NHTTP_ERROR_SYSTEM;
         return 0;
     }
-    temp_r0 = ((s32 (*)(M2C_UNK, M2C_UNK)) M2C_FIELD(&target_0225584c, void **, 8))(0x2000, 8);
-    M2C_FIELD(&target_0225584c, s32 *, 0x18) = temp_r0;
-    if (temp_r0 == 0) {
-        M2C_FIELD(&target_0225584c, s32 *, 4) = 1;
-        target_02245f68();
+    stack = gNhttp.alloc(0x2000, 8);
+    gNhttp.stack = stack;
+    if (stack == 0) {
+        gNhttp.error = NHTTP_ERROR_MEMORY;
+        NHTTPi_exitLockReqList();
         return 0;
     }
-    if (target_02245f94((s32) arg2, temp_r0) == 0) {
-        M2C_FIELD(&target_0225584c, s32 *, 4) = 9;
-        ((M2C_UNK (*)(s32)) M2C_FIELD(&target_0225584c, s32 *, 0xC))(M2C_FIELD(&target_0225584c, s32 *, 0x18));
-        target_02245f68();
+    if (NHTTPi_createCommThread(threadPriority, stack) == 0) {
+        gNhttp.error = NHTTP_ERROR_SYSTEM;
+        gNhttp.free(gNhttp.stack);
+        NHTTPi_exitLockReqList();
         return 0;
     }
-    M2C_FIELD(&target_0225584c, s32 *, 0) = 1;
+    gNhttp.started = 1;
     return 1;
 }

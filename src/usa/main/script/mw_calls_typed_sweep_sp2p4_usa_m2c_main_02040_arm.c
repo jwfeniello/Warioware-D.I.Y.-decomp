@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructEventScene main_0204d474_usa_m2c_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructTask target_0200138c
 #define ConstructTilemap target_02008c18
 #define ConstructDisplayContainerB target_0200feb4
@@ -30,7 +30,7 @@ void ConstructSceneBase();
 void ConstructSavingWindow();
 void ConstructMask();
 void ConstructEventProc();
-void ConstructArrayElements();
+void __cxa_vec_ctor();
 int ConstructEventObject();       /* CEventObj's constructor */
 extern int target_020c295c;        /* the vtables of CEvent's base classes */
 extern int vtable_CEvent_020c2afc;        /* CEvent's vtables: the scene, */
@@ -48,13 +48,13 @@ EventScene *ConstructEventScene(EventScene *scene) {
     scene->base.control.vtable = &vtable_CEvent;
     ConstructTilemap(&scene->promptFrame);
     ConstructDisplayContainerB(&scene->spriteList);
-    ConstructArrayElements(scene->sprites, EVENT_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->sprites, EVENT_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructSavingWindow(&scene->savingSprite);
     ConstructSpriteB(&scene->hand);
     ConstructMask(&scene->mask);
     ConstructDisplayFade(&scene->fade);
     ConstructEventProc(&scene->script);
-    ConstructArrayElements(scene->objects, EVENT_OBJECTS, sizeof(EventObject), ConstructEventObject, DestructEventObject);
+    __cxa_vec_ctor(scene->objects, EVENT_OBJECTS, sizeof(EventObject), ConstructEventObject, DestructEventObject);
     scene->spriteSet.files[0] = 0;
     scene->spriteSet.files[1] = 0;
     scene->spriteSet.cells = 0;

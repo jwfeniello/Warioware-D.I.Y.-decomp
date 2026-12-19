@@ -2,8 +2,8 @@
 #define LoadObjCharFile main_0200aff0_usa_lines
 #define FreeHeapLocked target_0200274c
 #define NNS_G2dLoadImage1DMapping target_02089710
-#define FindBlockCHARAndInit target_020884bc
-#define InitThreeSlotsInvalid target_020896ec
+#define NNS_G2dGetUnpackedCharacterData target_020884bc
+#define NNS_G2dInitImageProxy target_020896ec
 #define MI_UncompressLZ8 target_02095860
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
@@ -12,8 +12,8 @@
 typedef unsigned int u32;
 
 void FreeHeapLocked();
-void FindBlockCHARAndInit();
-void InitThreeSlotsInvalid();
+void NNS_G2dGetUnpackedCharacterData();
+void NNS_G2dInitImageProxy();
 void NNS_G2dLoadImage1DMapping();
 void MI_UncompressLZ8();
 u32 *LoadFile();
@@ -42,8 +42,8 @@ void LoadObjCharFile(int target, const char *path, int offset, int compressed) {
         file = unpacked;
     }
     data = 0;
-    FindBlockCHARAndInit(file, &data);
-    InitThreeSlotsInvalid(&proxy);
+    NNS_G2dGetUnpackedCharacterData(file, &data);
+    NNS_G2dInitImageProxy(&proxy);
     mapping = data->mapping;
     if ((mapping >= CHAR_MAPPING_1D_FIRST) && (mapping <= CHAR_MAPPING_1D_LAST)) {
         if (target & GRAPHICS_MAIN_ENGINE) {

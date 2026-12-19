@@ -9,7 +9,7 @@
 #define gTransferWorkerHolder target_021a2b38
 #define OperatorDelete_02002878 target_02002878
 #define ReleaseWorkerResources target_0202178c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -23,7 +23,7 @@ extern s32 **gTransferWorkerHolder;
 void OperatorDelete_02002878(void *);
 void TransferAssertFailed(s32);
 void ReleaseWorkerResources(s32 *);
-void MemCopyAsm(void *, u32, u32);
+void MI_CpuCopy8(void *, u32, u32);
 
 void OnDownloadFileId(s32 arg0, void **arg1, void *arg2) {
     if (arg2 == NULL) {
@@ -46,7 +46,7 @@ void OnFileDownloaded(s32 arg0, s32 arg1, void *arg2) {
     if (M2C_FIELD(arg2, s32 *, 0x103C) != arg1) {
         TransferAssertFailed(0x1E69);
     }
-    MemCopyAsm((void *) arg0, M2C_FIELD(arg2, u32 *, 0x1038), (u32) arg1);
+    MI_CpuCopy8((void *) arg0, M2C_FIELD(arg2, u32 *, 0x1038), (u32) arg1);
 }
 
 s32 AllocWorkerBuffer(s32 *arg0, s32 arg1) {

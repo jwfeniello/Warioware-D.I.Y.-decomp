@@ -1,81 +1,82 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define keyboard10_touch ov030_0222cc60_usa_Function
+#define gDwcUtilNumberPad target_022556c0
 #define keyboard10_exchangeBack target_0222ce50
+#define DWCi_TPlCheck target_02243d7c
+#define DWCi_Coord2Rect target_0224349c
+#define gNumberPadKeyPositions target_0224e926
+#define gNumberPadRowCounts target_0224e8d4
+#define gNumberPadArrowPositions target_0224e8fc
+#define gNumberPadButtonPositions target_0224e904
+#define gNumberPadButtonSize target_0224e8e0
+#define gDwcUtilScreenRect target_0224f004
+#define DWCi_SNDlPlay target_0223d1e0
 /* NAMES END */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/dwc_util.h"
 
 extern "C" {
-extern u8 target_0224f004[];
-extern u8 target_0224e926[];
-extern u8 target_0224e8d4[];
-extern u8 target_0224e8fc[];
-extern u8 target_0224e8dc[];
-extern u8 target_0224e904[];
-extern u8 target_0224e8e0[];
-extern u8 *target_022556c0;
-s32 target_02243d7c(void *p);
-void target_0224349c(void *a, void *b, void *out);
-void keyboard10_exchangeBack(s32 v);
-void target_0223d1e0(s32 v);
-}
+extern DwcUtilPoint gNumberPadKeyPositions[], gNumberPadRowCounts, gNumberPadArrowPositions[], target_0224e8dc;
+extern DwcUtilPoint gNumberPadButtonPositions[], gNumberPadButtonSize;
+extern u16 gDwcUtilScreenRect[];
+void keyboard10_exchangeBack(int key);
 
-extern "C" void keyboard10_touch(void)
-{
-    u32 buf[2];
+/* While the stylus is down: draws the key under it pressed, as long as it is
+ * the one the touch began on, and repeats a held left arrow. */
+void keyboard10_touch(void) {
+    u32 rectangle[2];
     s32 i;
 
-    if (target_02243d7c(target_0224f004) == 0) {
-        goto fail;
+    if (!DWCi_TPlCheck(gDwcUtilScreenRect)) {
+        goto released;
     }
-    for (i = 0; i < 10; i++) {
-        target_0224349c(target_0224e926 + i * 4, target_0224e8d4, buf);
-        if (target_02243d7c(buf) != 0) {
-            if ((s8)target_022556c0[0x61] != i) {
-                goto fail;
+    for (i = 0; i < DWC_UTIL_ARROW_KEYS; i++) {
+        DWCi_Coord2Rect(gNumberPadKeyPositions + i, &gNumberPadRowCounts, rectangle);
+        if (DWCi_TPlCheck(rectangle)) {
+            if (gDwcUtilNumberPad->touched != i) {
+                goto released;
             }
             keyboard10_exchangeBack(i);
             goto done;
         }
     }
     for (i = 0; i < 2; i++) {
-        target_0224349c(target_0224e8fc + i * 4, target_0224e8dc, buf);
-        if (target_02243d7c(buf) != 0) {
-            if ((s8)target_022556c0[0x61] != i + 10) {
-                goto fail;
+        DWCi_Coord2Rect(gNumberPadArrowPositions + i, &target_0224e8dc, rectangle);
+        if (DWCi_TPlCheck(rectangle)) {
+            if (gDwcUtilNumberPad->touched != i + DWC_UTIL_ARROW_KEYS) {
+                goto released;
             }
-            keyboard10_exchangeBack(i + 10);
+            keyboard10_exchangeBack(i + DWC_UTIL_ARROW_KEYS);
             if (i != 0) {
                 goto done;
             }
-            target_022556c0[0x65]++;
-            if (target_022556c0[0x65] < 0x28) {
+            gDwcUtilNumberPad->repeatFrames++;
+            if (gDwcUtilNumberPad->repeatFrames < DWC_UTIL_REPEAT_DELAY) {
                 return;
             }
-            if (target_022556c0[0x66] == 0) {
-                target_0223d1e0(9);
-                target_022556c0[0x61] = 0xff;
+            if (gDwcUtilNumberPad->eraseEnabled == 0) {
+                DWCi_SNDlPlay(DWC_UTIL_SOUND_REFUSE);
+                *(u8 *)&gDwcUtilNumberPad->touched = 0xFF;        /* -1 */
                 return;
             }
-            target_022556c0[0x60] = 0x10;
-            target_022556c0[0x65] -= 7;
+            gDwcUtilNumberPad->code = DWC_UTIL_CODE_LEFT_ARROW;
+            gDwcUtilNumberPad->repeatFrames -= DWC_UTIL_REPEAT_FRAMES;
             return;
         }
     }
     for (i = 0; i < 2; i++) {
-        target_0224349c(target_0224e904 + i * 4, target_0224e8e0, buf);
-        if (target_02243d7c(buf) != 0) {
-            if ((s8)target_022556c0[0x61] != i + 12) {
-                goto fail;
+        DWCi_Coord2Rect(gNumberPadButtonPositions + i, &gNumberPadButtonSize, rectangle);
+        if (DWCi_TPlCheck(rectangle)) {
+            if (gDwcUtilNumberPad->touched != i + DWC_UTIL_PAD_BUTTONS) {
+                goto released;
             }
-            keyboard10_exchangeBack(i + 12);
+            keyboard10_exchangeBack(i + DWC_UTIL_PAD_BUTTONS);
             goto done;
         }
     }
-fail:
+released:
     keyboard10_exchangeBack(-1);
 done:
-    target_022556c0[0x65] = 0;
+    gDwcUtilNumberPad->repeatFrames = 0;
+}
+
 }

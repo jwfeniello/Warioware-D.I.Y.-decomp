@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructAshleyStage ov023_021e839c_usa_ghidra
 #define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define FreeHeapLocked target_0200274c
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
@@ -29,7 +29,7 @@ extern u8 vtable_CGPAs_021f0248[];
 extern void * DestructImageBuffer();
 extern void * DestructTilemap();
 extern void FreeHeapLocked();
-extern void DestroyArray();
+extern void __cxa_vec_cleanup();
 
 undefined * DestructAshleyStage(undefined *arg0)
 
@@ -83,19 +83,19 @@ undefined * DestructAshleyStage(undefined *arg0)
   DestructSprite((int)(arg0 + 0x45050));
   DestructSprite((int)(arg0 + 0x44e94));
   DestructSprite((int)(arg0 + 0x44d24));
-  DestroyArray((int)(arg0 + 0x448d4),3,0x170,DestructSprite);
-  DestroyArray((int)(arg0 + 0x44314),4,0x170,DestructSprite);
-  DestroyArray((int)(arg0 + 0x43ec4),3,0x170,DestructSprite);
+  __cxa_vec_cleanup((int)(arg0 + 0x448d4),3,0x170,DestructSprite);
+  __cxa_vec_cleanup((int)(arg0 + 0x44314),4,0x170,DestructSprite);
+  __cxa_vec_cleanup((int)(arg0 + 0x43ec4),3,0x170,DestructSprite);
   DestructSprite((int)(arg0 + 0x43d54));
-  DestroyArray((int)(arg0 + 0x43794),4,0x170,DestructSprite);
-  DestroyArray((int)(arg0 + 0x43344),3,0x170,DestructSprite);
-  DestroyArray((int)(arg0 + 0x432f4),4,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x4318c),0x12,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x42fd4),0x16,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x42d18),0x23,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x428f4),0x35,0x14,DestructTilemap);
+  __cxa_vec_cleanup((int)(arg0 + 0x43794),4,0x170,DestructSprite);
+  __cxa_vec_cleanup((int)(arg0 + 0x43344),3,0x170,DestructSprite);
+  __cxa_vec_cleanup((int)(arg0 + 0x432f4),4,0x14,DestructTilemap);
+  __cxa_vec_cleanup((int)(arg0 + 0x4318c),0x12,0x14,DestructTilemap);
+  __cxa_vec_cleanup((int)(arg0 + 0x42fd4),0x16,0x14,DestructTilemap);
+  __cxa_vec_cleanup((int)(arg0 + 0x42d18),0x23,0x14,DestructTilemap);
+  __cxa_vec_cleanup((int)(arg0 + 0x428f4),0x35,0x14,DestructTilemap);
   DestructImageBuffer(arg0 + 0x428cc);
-  DestroyArray((int)(arg0 + 0x4232c),0x24,0x28,DestructImageBuffer);
+  __cxa_vec_cleanup((int)(arg0 + 0x4232c),0x24,0x28,DestructImageBuffer);
   DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021eee60));
   return arg0;
 }

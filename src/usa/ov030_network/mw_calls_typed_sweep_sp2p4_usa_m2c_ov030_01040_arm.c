@@ -2,97 +2,94 @@
 #define DWCUtilAddressSettings_SetAutoAddress ov030_02235cf4_usa_m2c_sweep_sp2p4_natural
 #define DWCUtilAddressSettings_IsItemEnabled ov030_02236704_usa_m2c_sweep_sp2p4_natural
 #define scenesetlist_taskPushCount ov030_02237640_usa_m2c_sweep_sp2p4_natural
+#define gDwcUtilSettingsList target_0225574c
 #define DWCUtilAddressSettings_DrawRows target_02236354
+#define DWCi_SETTINGlGet target_0223c5d8
+#define DWCi_SETTINGlSetIpAuto target_0223c5ec
+#define DWCi_SETTINGlSetDnsAuto target_0223c600
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_util.h"
 
- DWCUtilAddressSettings_DrawRows();
- target_0223c5d8();
- target_0223c5ec();
- target_0223c600();
-extern M2C_UNK target_0225574c;
+void DWCUtilAddressSettings_DrawRows(void);
 
-void DWCUtilAddressSettings_SetAutoAddress(s32 arg0) {
-    s8 var_r5;
-    void *temp_r0;
+/* ---- The list of settings (scenesetlist.c) ---- */
 
-    temp_r0 = target_0223c5d8();
-    if (M2C_FIELD(temp_r0, u8 *, 0xF5) == arg0) {
+/* Answers "obtain the IP address automatically". Without it the DNS servers
+ * cannot be found automatically either; their answer comes back with it. */
+void DWCUtilAddressSettings_SetAutoAddress(s32 automatic) {
+    s8 autoDns;
+    DwcUtilSettingsEdit *settings;
+
+    settings = DWCi_SETTINGlGet();
+    if (settings->autoIp == automatic) {
         return;
     }
-    if (arg0 != 0) {
-        if (M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x43) != 0) {
-            var_r5 = 1;
+    if (automatic != 0) {
+        if (gDwcUtilSettingsList.list->savedAutoDns != 0) {
+            autoDns = 1;
         } else {
-            var_r5 = 0;
+            autoDns = 0;
         }
     } else {
-        var_r5 = 0;
-        M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x43) = (u8) M2C_FIELD(temp_r0, u8 *, 0xF6);
+        autoDns = 0;
+        gDwcUtilSettingsList.list->savedAutoDns = settings->autoDns;
     }
-    target_0223c5ec(arg0);
-    target_0223c600(var_r5);
+    DWCi_SETTINGlSetIpAuto(automatic);
+    DWCi_SETTINGlSetDnsAuto(autoDns);
     DWCUtilAddressSettings_DrawRows();
 }
 
-s32 DWCUtilAddressSettings_IsItemEnabled(u32 arg0) {
-    s32 var_r1;
-    void *temp_r0;
+/* Whether a row can be changed: not the SSID and key of a button setup, nor
+ * what is obtained automatically. */
+s32 DWCUtilAddressSettings_IsItemEnabled(u32 item) {
+    s32 enabled;
+    DwcUtilSettingsEdit *settings;
 
-    temp_r0 = target_0223c5d8();
-    var_r1 = 1;
-    switch (arg0) {
+    settings = DWCi_SETTINGlGet();
+    enabled = 1;
+    switch (item) {
     default:
         break;
-    case 7:
-        if (M2C_FIELD(temp_r0, u8 *, 0xF5) == 0) {
-            var_r1 = 0;
+    case DWC_UTIL_ITEM_AUTO_DNS:
+        if (settings->autoIp == 0) {
+            enabled = 0;
         }
         break;
-    case 0:
-    case 1:
-        if ((u32) (u8) (M2C_FIELD(temp_r0, u8 *, 0xE7) + 0xFF) <= 1U) {
-            var_r1 = 0;
+    case DWC_UTIL_ITEM_SSID:
+    case DWC_UTIL_ITEM_KEY:
+        if ((u8)(settings->setType + 0xFF) <= 1) {     /* 1 or 2 */
+            enabled = 0;
         }
         break;
-    case 4:
-    case 5:
-    case 6:
-        if (M2C_FIELD(temp_r0, u8 *, 0xF5) != 0) {
-            var_r1 = 0;
+    case DWC_UTIL_ITEM_IP:
+    case DWC_UTIL_ITEM_NET_MASK:
+    case DWC_UTIL_ITEM_GATEWAY:
+        if (settings->autoIp != 0) {
+            enabled = 0;
         }
         break;
-    case 9:
-    case 10:
-        if (M2C_FIELD(temp_r0, u8 *, 0xF6) != 0) {
-            var_r1 = 0;
+    case DWC_UTIL_ITEM_DNS1:
+    case DWC_UTIL_ITEM_DNS2:
+        if (settings->autoDns != 0) {
+            enabled = 0;
         }
         break;
     }
-    return var_r1;
+    return enabled;
 }
 
+/* Task: lets the yes/no answers go dark again after a touch. */
 void scenesetlist_taskPushCount(void) {
-    s32 var_r4;
-    u8 temp_r0;
-    void *temp_r1;
+    s32 i;
 
-    var_r4 = 0;
+    i = 0;
     do {
-        temp_r1 = M2C_FIELD(&target_0225574c, s32 *, 8) + var_r4;
-        temp_r0 = M2C_FIELD(temp_r1, u8 *, 4);
-        if (temp_r0 != 0) {
-            M2C_FIELD(temp_r1, u8 *, 4) = (u8) (temp_r0 - 1);
-            if (M2C_FIELD((M2C_FIELD(&target_0225574c, s32 *, 8) + var_r4), u8 *, 4) == 0) {
+        if (gDwcUtilSettingsList.list->litFrames[i] != 0) {
+            gDwcUtilSettingsList.list->litFrames[i]--;
+            if (gDwcUtilSettingsList.list->litFrames[i] == 0) {
                 DWCUtilAddressSettings_DrawRows();
             }
         }
-        var_r4 += 1;
-    } while (var_r4 < 4);
+        i += 1;
+    } while (i < 4);
 }
-

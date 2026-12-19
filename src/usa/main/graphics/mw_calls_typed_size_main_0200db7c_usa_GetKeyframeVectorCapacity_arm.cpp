@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetKeyframeVectorCapacity main_0200db7c_usa_GetKeyframeVectorCapacity
 #define str_vector_length_error_020c04f0 target_020c04f0
-#define Printf target_020aaedc
-#define AbortProgram target_020a78d0
+#define printf target_020aaedc
+#define abort target_020a78d0
 /* NAMES END */
 #include "wwdiy/widget.h"
 /* A motion's keyframe vector (WidgetMotion.keyframes and the two counts
@@ -14,7 +14,7 @@ struct Vector {
 extern "C" {
 /* The message printed when the vector would grow too large. */
 extern char str_vector_length_error_020c04f0[];
-void Printf(const char *), AbortProgram();
+void printf(const char *), abort();
 }
 
 /* The MSL vector growth rule for the keyframe vector: the capacity needed
@@ -24,8 +24,8 @@ void Printf(const char *), AbortProgram();
 extern "C" int GetKeyframeVectorCapacity(Vector *v, unsigned extra) {
   unsigned capacity = v->capacity;
   if (extra > MOTION_MAX_KEYFRAMES - capacity) {
-    Printf(str_vector_length_error_020c04f0);
-    AbortProgram();
+    printf(str_vector_length_error_020c04f0);
+    abort();
   }
   if (capacity < MOTION_MAX_KEYFRAMES / 3) {
     unsigned growth = 3 * (capacity + 1) / 5;

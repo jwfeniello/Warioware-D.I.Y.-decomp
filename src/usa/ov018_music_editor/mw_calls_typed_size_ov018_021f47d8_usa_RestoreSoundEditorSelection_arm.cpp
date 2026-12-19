@@ -5,7 +5,7 @@
 #define SetControlVisibility target_0200ea20
 #define GetShownSongOption target_021f78e4
 #define GetShownSongTempo target_021f78a0
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define RefreshSoundPatternView_021f4af8 target_021f4af8
 #define PlaySoundEffect target_02005ba4
 #define IsPatternInUse target_021ed3c8
@@ -16,7 +16,7 @@
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-void SaveArrangementRedo(ArrangementScene *, MusicWidget *), MemCopyAsm(u8 *, MusicSong *, int),
+void SaveArrangementRedo(ArrangementScene *, MusicWidget *), MI_CpuCopy8(u8 *, MusicSong *, int),
     RefreshSoundPatternView_021f4af8(ArrangementScene *, int, int),
     SetControlVisibility(MusicWidget *, int), PlaySoundEffect(MusicSound *, int);
 int GetShownSongOption(ArrangementScene *), GetShownSongTempo(ArrangementScene *),
@@ -43,7 +43,7 @@ extern "C" void UndoArrangementEdit(ArrangementScene *scene, MusicWidget *button
                               gArrangementCallbacks[29].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&button->callbackA4 = p;
   }
-  MemCopyAsm(scene->undoSong, gMusicSong, sizeof(MusicSong));
+  MI_CpuCopy8(scene->undoSong, gMusicSong, sizeof(MusicSong));
   int optionChanged = 0, tempoChanged = 0;
   if (option != GetShownSongOption(scene))
     optionChanged = 1;

@@ -1,5 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_LoginAsync ov030_02218400_usa_m2c
+#define DWCi_GetLoginTicket ov030_02218e24_usa_m2c
+#define DWCi_GT2PingCallback ov030_02218334_usa_m2c
+#define DWCi_GT2ReceivedCallback ov030_02217fc0_usa_m2c
+#define DWCi_GetProfileIDFromList ov030_022196bc_usa_m2c
+#define DWCi_GPRecvBuddyRequestCallback ov030_022195bc_usa_m2c
 #define DWCi_RemoteAuthCallback ov030_022187cc_usa_m2c
+#define DWCi_LoginInit ov030_0221837c_usa_m2c
+#define DWCi_GT2SocketErrorCallback ov030_02218340_usa_m2c
+#define gLoginState target_022529fc
+#define gFriendState target_02252a08
+#define gDwcControl target_02252874
 #define gpGetInfo target_0205d740
 #define MI_CpuFill8 target_0209561c
 #define DWCi_SetError target_02215b6c
@@ -12,100 +23,116 @@
 #define DWCi_CheckLogin target_02218df8
 #define gpGetLoginTicket target_0205e1a4
 #define DWC_GetGsProfileId target_02245634
+#define DWCi_GPGetInfoCallback_RecvBuddyRequest target_0221a324
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
- gpGetInfo();
- target_0206c9dc();
- MI_CpuFill8();
- DWCi_SetError();
- DWCi_GPConnectCallback();
- DWCi_GPConnect();
- DWCi_RemoteLogin();
- DWCi_RecvCallback();
- DWCi_PingCallback();
-extern M2C_UNK target_022529fc;
-extern M2C_UNK target_02252a08;
-extern s32 *target_02252874;
+/* Functions of this file are called by address: the check against the
+ * retail code needs it. */
+#define Call_DWCi_RemoteAuthCallback target_022187cc
+
+typedef struct LoginState {    /* statics of dwc_login */
+    u32 unused_00;
+    LoginControl *control;
+} LoginState;
+
+void gpGetInfo();
+void target_0206c9dc();        /* gt2GetSocketSOCKET */
+void MI_CpuFill8();
+void DWCi_SetError();
+void DWCi_GPConnectCallback();
+void DWCi_GPConnect();
+void DWCi_RemoteLogin();
+void DWCi_RecvCallback();
+void DWCi_PingCallback();
+extern LoginState gLoginState;
+extern FriendState gFriendState;
+extern DwcMainState gDwcControl;
 extern s32 DWCi_GetUserData();
 extern s32 DWCi_CheckLogin();
-s32 target_020501f4();
+s32 target_020501f4();         /* GOAGetLastError */
 s32 gpGetLoginTicket();
 s32 DWC_GetGsProfileId();
-void target_022187cc();
-void target_0221a324();
+void Call_DWCi_RemoteAuthCallback();
+void DWCi_GPGetInfoCallback_RecvBuddyRequest();
 
-void ov030_02218400_usa_m2c(void) {
-    DWCi_RemoteLogin(target_022187cc, 0);
-    M2C_FIELD(M2C_FIELD(&target_022529fc, void **, 4), s32 *, 4) = 1;
-    M2C_FIELD(M2C_FIELD(&target_022529fc, void **, 4), s32 *, 0x30) = 0;
+/* Begins to log in: first at Nintendo's authentication server. */
+void DWCi_LoginAsync(void) {
+    DWCi_RemoteLogin(Call_DWCi_RemoteAuthCallback, 0);
+    gLoginState.control->state = 1;
+    gLoginState.control->connectFlag = 0;
 }
 
-s32 ov030_02218e24_usa_m2c(M2C_UNK arg0) {
+/* Copies the ticket that GameSpy's other services take as a proof of the
+ * login; returns 1 if there is one. */
+s32 DWCi_GetLoginTicket(char *ticket) {
     if (DWCi_CheckLogin() == 0) {
         return 0;
     }
-    if (gpGetLoginTicket(*M2C_FIELD(&target_022529fc, s32 **, 4), arg0) == 0) {
+    if (gpGetLoginTicket(gLoginState.control->gpConnection, ticket) == 0) {
         return 1;
     }
     return 0;
 }
 
-void ov030_02218334_usa_m2c(void) {
+void DWCi_GT2PingCallback(void) {
     DWCi_PingCallback();
 }
 
-void ov030_02217fc0_usa_m2c(void) {
+void DWCi_GT2ReceivedCallback(void) {
     DWCi_RecvCallback();
 }
 
-s32 ov030_022196bc_usa_m2c(s32 arg0) {
-    s32 temp_r0;
-    s32 temp_r4;
+/* The GameSpy profile id of a friend in the list, 0 if it is not known. */
+s32 DWCi_GetProfileIDFromList(s32 index) {
+    s32 profileId;
+    DwcFriendData *friends;
 
-    temp_r4 = M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18);
-    if (temp_r4 == 0) {
+    friends = gFriendState.control->friends;
+    if (friends == 0) {
         return 0;
     }
-    temp_r0 = DWC_GetGsProfileId(DWCi_GetUserData(), (M2C_UNK *) ((arg0 * 0xC) + temp_r4));
-    if ((temp_r0 != 0) && (temp_r0 != -1)) {
-        return temp_r0;
+    profileId = DWC_GetGsProfileId(DWCi_GetUserData(), &friends[index]);
+    if ((profileId != 0) && (profileId != -1)) {
+        return profileId;
     }
     return 0;
 }
 
-void ov030_022195bc_usa_m2c(M2C_UNK arg0, s32 *arg1) {
-    if (M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) == 0) {
+/* Somebody wants to be a buddy: asks for his profile to see if he is on the
+ * friend list. */
+void DWCi_GPRecvBuddyRequestCallback(void *connection, s32 *profileId) {
+    if (gFriendState.control->friends == 0) {
         return;
     }
-    gpGetInfo(arg0, *arg1, 0, 0, target_0221a324, 0);
+    gpGetInfo(connection, *profileId, 0, 0, DWCi_GPGetInfoCallback_RecvBuddyRequest, 0);
 }
 
-void DWCi_RemoteAuthCallback(M2C_UNK *arg0, M2C_UNK *arg1) {
-    DWCi_GPConnect(arg0, arg1, DWCi_GPConnectCallback, 2);
+/* Nintendo's server accepted the login: now connects to GameSpy with what
+ * it gave. */
+void DWCi_RemoteAuthCallback(const char *authToken, const char *partnerChallenge) {
+    DWCi_GPConnect(authToken, partnerChallenge, DWCi_GPConnectCallback, 2);
 }
 
-void ov030_0221837c_usa_m2c(M2C_UNK *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    M2C_FIELD(&target_022529fc, M2C_UNK **, 4) = arg0;
-    MI_CpuFill8(arg0, 0, 0x280);
-    M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 0) = arg2;
-    M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 4) = 0;
-    M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 8) = arg3;
-    M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 0xC) = arg4;
-    M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 0x10) = arg5;
-    M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 0x14) = arg6;
-    M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 0x18) = arg7;
-    M2C_FIELD(M2C_FIELD(&target_022529fc, M2C_UNK **, 4), s32 *, 0x1C) = arg1;
+/* Sets up the control block of the login. */
+void DWCi_LoginInit(LoginControl *control, DwcUserData *userData, void **gpConnection, s32 productId,
+                    u32 gameCode, const u16 *playerName, void *callback, void *param) {
+    gLoginState.control = control;
+    MI_CpuFill8(control, 0, sizeof(LoginControl));
+    gLoginState.control->gpConnection = gpConnection;
+    gLoginState.control->state = 0;
+    gLoginState.control->productId = productId;
+    gLoginState.control->gameCode = gameCode;
+    gLoginState.control->playerName = playerName;
+    gLoginState.control->callback = callback;
+    gLoginState.control->param = param;
+    gLoginState.control->userData = userData;
 }
 
-void ov030_02218340_usa_m2c(void) {
+/* The socket of the peer to peer connections failed: a fatal error. */
+void DWCi_GT2SocketErrorCallback(void) {
     target_0206c9dc();
-    M2C_FIELD(&target_02252874, s32 *, 4) = target_020501f4();
-    DWCi_SetError(9, 0xFFFE8515);
-    *M2C_FIELD(&target_02252874, s32 **, 0) = 0;
+    gDwcControl.lastSocketError = target_020501f4();
+    DWCi_SetError(DWC_ERROR_FATAL, 0xFFFE8515);       /* -97003 */
+    gDwcControl.control->gt2Socket = 0;
 }
-

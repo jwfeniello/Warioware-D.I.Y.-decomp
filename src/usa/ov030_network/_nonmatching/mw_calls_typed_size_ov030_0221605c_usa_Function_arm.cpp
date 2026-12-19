@@ -1,100 +1,90 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_GetInetStatus ov030_0221605c_usa_Function
+#define gInet target_02252850
 #define DWCi_SetError target_02215b6c
+#define DWC_ProcessInet target_02215f40
+#define DWC_AC_GetStatus target_0220c578
 #define CPS_GetSslHandshakePriority target_0207fe50
+#define DWC_CleanupInet target_02216230
 #define DWC_InitInetEx target_02215d24
+#define DWC_AC_StartupGetWDSInfo target_0220f8b0
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef int s32;
-
-struct Conn {
-    s32 field0;     /* 0x00 */
-    u16 state;      /* 0x04 */
-    u16 field6;     /* 0x06 */
-    u16 field8;     /* 0x08 */
-    u16 fieldA;     /* 0x0a */
-    u8 flagC;       /* 0x0c */
-    u8 padD[3];
-    s32 phase;      /* 0x10 */
-    u8 sub14[4];    /* 0x14 */
-};
-
-struct Ctx {
-    s32 err;
-    Conn *conn;
-};
+#include "wwdiy/dwc_core.h"
 
 extern "C" {
-extern Ctx target_02252850;
-void target_02215f40(void);
-void DWCi_SetError(s32 a, s32 b);
-s32 target_0220c578(void);
+extern InetState gInet;
+void DWC_ProcessInet(void);
+void DWCi_SetError(s32 error, s32 code);
+s32 DWC_AC_GetStatus(void);
 s32 CPS_GetSslHandshakePriority(void);
-void target_02216230(void);
-void DWC_InitInetEx(Conn *c, u32 a, s32 b, u32 d);
-void target_0220f8b0(void *p, s32 v);
+void DWC_CleanupInet(void);
+void DWC_InitInetEx(InetControl *control, u32 dmaNo, s32 powerMode, u32 sslPriority);
+void DWC_AC_StartupGetWDSInfo(WdsFoundAp *out, s32 dmaNo);
 }
 
-extern "C" s32 ov030_0221605c_usa_Function(void)
+/* The state of the connection, INET_STATE_*. When auto-connect fails for
+ * the first time, the beacons are searched for a Nintendo hotspot; if that
+ * does not help either, the lower of the two error codes is reported. */
+extern "C" s32 DWC_GetInetStatus(void)
 {
-    Conn *c = target_02252850.conn;
-    s32 r;
+    InetControl *control = gInet.control;
+    s32 status;
 
-    if (c == 0) {
-        return 0;
+    if (control == 0) {
+        return INET_STATE_NONE;
     }
-    switch (c->phase) {
-    case 1:
-        return 2;
-    case 2:
-        return 2;
-    case 3:
-        target_02215f40();
-        DWCi_SetError(5, target_02252850.err);
-        target_02252850.conn->state = 7;
-        target_02252850.conn->phase = 4;
-        return 7;
-    case 4:
-        return 7;
-    case 5:
-        return 5;
+    switch (control->hotspotSearch) {
+    case INET_HOTSPOT_SEARCHING:
+        return INET_STATE_OPERATING;
+    case INET_HOTSPOT_FOUND:
+        return INET_STATE_OPERATING;
+    case INET_HOTSPOT_FAILED:
+        DWC_ProcessInet();
+        DWCi_SetError(DWC_ERROR_AC_ANY, gInet.firstError);
+        gInet.control->state = INET_STATE_ERROR;
+        gInet.control->hotspotSearch = INET_HOTSPOT_ENDED;
+        return INET_STATE_ERROR;
+    case INET_HOTSPOT_ENDED:
+        return INET_STATE_ERROR;
+    case INET_HOTSPOT_STOPPING:
+        return INET_STATE_DISCONNECTING;
     }
-    if (c->state == 1) {
-        return 1;
+    if (control->state == INET_STATE_IDLE) {
+        return INET_STATE_IDLE;
     }
-    r = target_0220c578();
-    if (r == 5) {
-        target_02252850.conn->state = 4;
-        target_02252850.conn->field6 = 1;
-        target_02252850.conn->flagC = 1;
-        return 4;
+    status = DWC_AC_GetStatus();
+    if (status == 5) {
+        gInet.control->state = INET_STATE_CONNECTED;
+        gInet.control->online = 1;
+        gInet.control->hotspotTried = 1;
+        return INET_STATE_CONNECTED;
     }
-    if (r >= 0) {
-        return 2;
+    if (status >= 0) {
+        return INET_STATE_OPERATING;
     }
-    if (r >= -10) {
-        target_02252850.conn->flagC = 1;
-        DWCi_SetError(9, (s32)0xffff3be9);
-        target_02252850.conn->state = 8;
-        return 8;
+    if (status >= -10) {
+        gInet.control->hotspotTried = 1;
+        DWCi_SetError(DWC_ERROR_FATAL, -50199);
+        gInet.control->state = INET_STATE_FATAL_ERROR;
+        return INET_STATE_FATAL_ERROR;
     }
-    c = target_02252850.conn;
-    if (c->flagC == 0) {
-        u32 f8 = c->field8;
-        s32 t = CPS_GetSslHandshakePriority();
-        target_02252850.err = r;
-        target_02216230();
-        DWC_InitInetEx(c, f8, 1, (u16)t);
-        target_0220f8b0(target_02252850.conn->sub14, 1);
-        target_02252850.conn->phase = 1;
-        target_02252850.conn->field0 = 0;
-        return 2;
+    control = gInet.control;
+    if (control->hotspotTried == 0) {
+        u32 dmaNo = control->dmaNo;
+        s32 sslPriority = CPS_GetSslHandshakePriority();
+
+        gInet.firstError = status;
+        DWC_CleanupInet();
+        DWC_InitInetEx(control, dmaNo, 1, (u16)sslPriority);
+        DWC_AC_StartupGetWDSInfo(&gInet.control->hotspot, 1);
+        gInet.control->hotspotSearch = INET_HOTSPOT_SEARCHING;
+        gInet.control->acResult = 0;
+        return INET_STATE_OPERATING;
     }
-    if (target_02252850.err < r) {
-        r = target_02252850.err;
+    if (gInet.firstError < status) {
+        status = gInet.firstError;
     }
-    DWCi_SetError(5, r);
-    target_02252850.conn->state = 7;
-    return 7;
+    DWCi_SetError(DWC_ERROR_AC_ANY, status);
+    gInet.control->state = INET_STATE_ERROR;
+    return INET_STATE_ERROR;
 }

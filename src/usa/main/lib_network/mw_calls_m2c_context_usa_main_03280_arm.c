@@ -1,87 +1,88 @@
+/* WCM: start and end of the library. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetIrqDisableBit target_02094b80
-#define DisableIrq target_02094b6c
+#define WCM_Finish main_02084c08_usa_context
+#define WCM_Init main_02084af0_usa_context
+#define gWcmWork target_021cf50c
+#define OS_RestoreInterrupts target_02094b80
+#define OS_DisableInterrupts target_02094b6c
 #define WcmInitOption target_02085a54
 #define WCMi_InitCpsif target_020870dc
 #define OS_InitTick target_02094564
 #define OS_InitAlarm target_02094790
-#define ClearWords0And8 target_020947e0
+#define OS_CreateAlarm target_020947e0
 #define OS_IsTickAvailable target_020945dc
-#define GetGlobalU16_021d49c4 target_020947d0
+#define OS_IsAlarmAvailable target_020947d0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/net_stack.h"
 
- WcmInitOption();
- WCMi_InitCpsif();
- OS_InitTick();
- OS_InitAlarm();
- ClearWords0And8();
- SetIrqDisableBit();
-extern s32 OS_IsTickAvailable();
-extern s32 GetGlobalU16_021d49c4();
-extern s32 DisableIrq();
-extern s32 target_021cf50c;
+int WcmInitOption();
+int WCMi_InitCpsif();
+int OS_InitTick();
+int OS_InitAlarm();
+int OS_CreateAlarm();
+int OS_RestoreInterrupts();
+extern int OS_IsTickAvailable();
+extern int OS_IsAlarmAvailable();
+extern int OS_DisableInterrupts();
+extern WcmWork *gWcmWork;
 
-s32 main_02084c08_usa_context(void) {
-    s32 temp_r0;
+/* Forgets the work area; fails unless the library is idle. */
+int WCM_Finish(void) {
+    int irq;
 
-    temp_r0 = DisableIrq();
-    if (target_021cf50c == 0) {
-        SetIrqDisableBit(temp_r0);
-        return 1;
+    irq = OS_DisableInterrupts();
+    if (gWcmWork == 0) {
+        OS_RestoreInterrupts(irq);
+        return WCM_RESULT_FAILED;
     }
-    if (M2C_FIELD(target_021cf50c, s32 *, 0x2260) != 1) {
-        SetIrqDisableBit(temp_r0);
-        return 1;
+    if (gWcmWork->phase != WCM_PHASE_WAITING) {
+        OS_RestoreInterrupts(irq);
+        return WCM_RESULT_FAILED;
     }
-    target_021cf50c = 0;
-    SetIrqDisableBit(temp_r0);
-    return 0;
+    gWcmWork = 0;
+    OS_RestoreInterrupts(irq);
+    return WCM_RESULT_OK;
 }
 
-s32 main_02084af0_usa_context(s32 arg0, u32 arg1) {
-    s32 temp_r0;
+/* Takes a work area of 0x2300 bytes, aligned to 32, and sets it up. Starts
+ * the OS tick and alarms if the game has not. */
+int WCM_Init(WcmWork *work, u32 size) {
+    int irq;
 
-    temp_r0 = DisableIrq();
-    if (target_021cf50c != 0) {
-        SetIrqDisableBit(temp_r0);
-        return 1;
+    irq = OS_DisableInterrupts();
+    if (gWcmWork != 0) {
+        OS_RestoreInterrupts(irq);
+        return WCM_RESULT_FAILED;
     }
-    if (arg0 == 0) {
-        SetIrqDisableBit(temp_r0);
-        return 1;
+    if (work == 0) {
+        OS_RestoreInterrupts(irq);
+        return WCM_RESULT_FAILED;
     }
-    if (arg0 & 0x1F) {
-        SetIrqDisableBit(temp_r0);
-        return 1;
+    if ((u32)work & 0x1F) {
+        OS_RestoreInterrupts(irq);
+        return WCM_RESULT_FAILED;
     }
-    if (arg1 < 0x2300U) {
-        SetIrqDisableBit(temp_r0);
-        return 6;
+    if (size < WCM_WORK_SIZE) {
+        OS_RestoreInterrupts(irq);
+        return WCM_RESULT_NO_MEMORY;
     }
-    target_021cf50c = arg0;
-    M2C_FIELD(arg0, s32 *, 0x2260) = 1;
-    M2C_FIELD(target_021cf50c, s16 *, 0x2280) = 0;
-    M2C_FIELD(target_021cf50c, s16 *, 0x2268) = 0;
-    M2C_FIELD(target_021cf50c, s8 *, 0x226A) = 0;
-    M2C_FIELD(target_021cf50c, s8 *, 0x226B) = 0;
-    M2C_FIELD(target_021cf50c, s16 *, 0x2282) = 0;
-    M2C_FIELD(target_021cf50c, s16 *, 0x22F8) = 0;
+    gWcmWork = work;
+    work->phase = WCM_PHASE_WAITING;
+    gWcmWork->notifyId = 0;
+    gWcmWork->maxScanTime = 0;
+    gWcmWork->apListLock = 0;
+    gWcmWork->resetting = 0;
+    gWcmWork->authId = 0;
+    gWcmWork->connectFailStatus = 0;
     WcmInitOption();
     WCMi_InitCpsif();
     if (OS_IsTickAvailable() == 0) {
         OS_InitTick();
     }
-    if (GetGlobalU16_021d49c4() == 0) {
+    if (OS_IsAlarmAvailable() == 0) {
         OS_InitAlarm();
     }
-    ClearWords0And8(target_021cf50c + 0x22CC);
-    SetIrqDisableBit(temp_r0);
-    return 0;
+    OS_CreateAlarm(gWcmWork->keepAliveAlarm);
+    OS_RestoreInterrupts(irq);
+    return WCM_RESULT_OK;
 }
-

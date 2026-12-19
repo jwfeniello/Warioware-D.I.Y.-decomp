@@ -1,34 +1,30 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_PushClosedSocket ov030_022474d4_usa_ghidra
+#define gNhttpClosedRing target_0225624c
+#define gNhttpClosedSockets target_02256254
+#define gNhttpClosedSsl target_02256258
+#define NHTTPi_SocWaitClose target_022470a0
+#define NHTTPi_FreeSSL target_02247498
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern u8 target_0225624c[];
-extern u8 target_02256254[];
-extern u8 target_02256258[];
-extern void target_022470a0();
-extern void target_02247498();
-
-void ov030_022474d4_usa_ghidra(int arg0,undefined *arg1)
-
+/* Remembers a closed https socket with its SSL work, which is needed until the
+ * socket is really closed. When all places are taken, waits for the oldest. */
+void NHTTPi_PushClosedSocket(int socket, HttpSsl **ssl)
 {
-  uint uVar1;
-  
-  uVar1 = (*(u32 *)target_0225624c) + 1 & 7;
-  if (uVar1 == (*(u32 *)(target_0225624c+0x4))) {
-    target_022470a0(0,*(int *)((*(u32 *)(target_0225624c+0x4)) * 8 + ((u32)target_02256254)));
-    target_02247498(*(undefined **)((*(u32 *)(target_0225624c+0x4)) * 8 + ((u32)target_02256258)));
-    (*(u32 *)(target_0225624c+0x4)) = (*(u32 *)(target_0225624c+0x4)) + 1 & 7;
-  }
-  if (*(int *)arg1 == 0) {
-    return;
-  }
-  *(int *)((*(u32 *)target_0225624c) * 8 + ((u32)target_02256254)) = arg0;
-  *(undefined4 *)((*(u32 *)target_0225624c) * 8 + ((u32)target_02256258)) = *(undefined4 *)arg1;
-  *(undefined4 *)arg1 = 0;
-  (*(u32 *)target_0225624c) = uVar1;
-  return;
-}
+    u32 next;
 
+    next = (gNhttpClosedRing[CLOSED_HEAD] + 1) & CLOSED_SOCKET_MASK;
+    if (next == gNhttpClosedRing[CLOSED_TAIL]) {
+        NHTTPi_SocWaitClose(0, gNhttpClosedSockets[gNhttpClosedRing[CLOSED_TAIL]].socket);
+        NHTTPi_FreeSSL(gNhttpClosedSsl[gNhttpClosedRing[CLOSED_TAIL]].ssl);
+        gNhttpClosedRing[CLOSED_TAIL] = (gNhttpClosedRing[CLOSED_TAIL] + 1) & CLOSED_SOCKET_MASK;
+    }
+    if (*ssl == 0) {
+        return;
+    }
+    gNhttpClosedSockets[gNhttpClosedRing[CLOSED_HEAD]].socket = socket;
+    gNhttpClosedSsl[gNhttpClosedRing[CLOSED_HEAD]].ssl = *ssl;
+    *ssl = 0;
+    gNhttpClosedRing[CLOSED_HEAD] = next;
+}

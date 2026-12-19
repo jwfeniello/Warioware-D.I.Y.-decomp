@@ -1,15 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WriteDtcmMagicValues main_020928a8_usa_angr
+#define OS_SetIrqStackChecker main_020928a8_usa_angr
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/nitro_libs.h"
 
-typedef _Bool bool;
+extern char gLinkerDtcm[];
+extern char gLinkerIrqStackSize[];
 
-extern char target_027e0000[];
-extern char target_00000800[];
+#define IRQ_STACK_END ((u32)gLinkerDtcm + 0x3F80)
 
-void WriteDtcmMagicValues(void)
-{
-    *(u32 *)((u32)target_027e0000 + 0x3f7c) = 4259010941u;
-    *(u32 *)((u32)target_027e0000 + 0x3f80 - (u32)target_00000800) = 2079972699u;
+/* Writes the marks at both ends of the interrupt stack by which an overflow
+ * can be seen. */
+void OS_SetIrqStackChecker(void) {
+    *(u32 *)((u32)gLinkerDtcm + 0x3F7C) = 0xFDDB597D;
+    *(u32 *)(IRQ_STACK_END - (u32)gLinkerIrqStackSize) = 0x7BF9DD5B;
 }

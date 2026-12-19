@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMessageBoard ov009_021de4e0_usa_m2c_consensus_control_sweep_sp2p4_indexed_0_0_do_s
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructSprite target_02012898
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
@@ -32,7 +32,7 @@ void * ConstructSceneBase(void *, void *);
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
 void ClearStepSequence(void *);
-void ConstructArrayElements(void *, int, int, void *, void *);
+void __cxa_vec_ctor(void *, int, int, void *, void *);
 
 /* The message board's constructor (scene mode 30): builds the scene base,
  * the title images, the sprite lists, the fade and the step sequence, and
@@ -46,19 +46,19 @@ MessageBoard * ConstructMessageBoard(MessageBoard *board) {
     board->base.vtable = &vtable_CBrowser_021e1e80;
     board->virtualBaseVtable = &vtable_CBrowser_021e1f50;
     board->base.control.vtable = &vtable_CBrowser;
-    ConstructArrayElements(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructDisplayContainerB(&board->backList);
-    ConstructArrayElements(&board->backButton, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(&board->backButton, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&board->rowList);
-    ConstructArrayElements(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&board->cursorList);
-    ConstructArrayElements(&board->cursor, 3, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(&board->cursor, 3, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&board->scrollBarList);
-    ConstructArrayElements(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&board->detailList);
-    ConstructArrayElements(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&board->startList);
-    ConstructArrayElements(board->startSprites, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(board->startSprites, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayFade(&board->fade);
     ClearStepSequence(&board->sequence);
     thread = 0;

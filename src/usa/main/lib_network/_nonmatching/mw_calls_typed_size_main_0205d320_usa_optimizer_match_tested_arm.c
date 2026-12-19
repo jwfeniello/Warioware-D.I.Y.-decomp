@@ -1,4 +1,6 @@
+/* GameSpy ghttp: receiving the file. Draft: the build uses the retail code. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiDoReceivingFile main_0205d320_usa_optimizer_match
 #define ghiProcessIncomingFileData target_0205cc78
 #define current_time target_02050664
 #define gsifree target_0205122c
@@ -7,82 +9,85 @@
 #define ghiDoReceive target_020576ac
 #define gsimalloc target_020511fc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
+
 #define NULL 0
 
-M2C_UNK gsifree();
-extern s32 ghiProcessIncomingFileData();
-s32 current_time();
-s32 ghiAppendDataToBuffer();
-s32 ghiDecryptReceivedData();
-s32 ghiDoReceive();
-u8 * gsimalloc();
+void gsifree(void *memory);
+extern int ghiProcessIncomingFileData(GHIConnection *connection, char *data, int length);
+int current_time(void);
+int ghiAppendDataToBuffer(GHIBuffer *buffer, const char *data, int length);
+int ghiDecryptReceivedData(GHIConnection *connection);
+int ghiDoReceive(GHIConnection *connection, char *buffer, int *length);
+char *gsimalloc(unsigned int size);
 
-void main_0205d320_usa_optimizer_match(void *arg0) {
-    u8 *temp_r0;
-    s32 temp_r7;
-    u32 var_r8;
-    s32 temp_r3;
-    s32 temp_r2;
-    s32 temp_r1;
-    s32 temp_r0_2;
-    u32 sp0;
+#define RECEIVE_SIZE 0x2000
 
-    temp_r7 = current_time();
-    var_r8 = 0;
-    temp_r0 = gsimalloc(0x2000);
-    if (temp_r0 == NULL) {
-        M2C_FIELD(arg0, s32 *, 0x120) = 1;
-        M2C_FIELD(arg0, s32 *, 0x3C) = 1;
+/* GHTTPReceivingFile: handles what arrives for up to maxRecvTime ms. The
+ * request is complete when the server closes the connection; before the
+ * announced size is reached the file is incomplete. */
+void ghiDoReceivingFile(GHIConnection *connection)
+{
+    char *buffer;
+    int startTime;
+    unsigned int elapsed;
+    int position;
+    int decodedLength;
+    int totalSize;
+    int result;
+    int length;
+
+    startTime = current_time();
+    elapsed = 0;
+    buffer = gsimalloc(RECEIVE_SIZE);
+    if (buffer == NULL) {
+        connection->completed = 1;
+        connection->result = GHTTPOutOfMemory;
         return;
     }
-loop_21:
-    if ((M2C_FIELD(arg0, s32 *, 0x120) == 0) && (var_r8 < (u32) M2C_FIELD(arg0, u32 *, 0x184))) {
-        sp0 = 0x2000;
-        temp_r0_2 = ghiDoReceive(arg0, temp_r0, &sp0);
-        switch (temp_r0_2) {
-        case 3:
-        case 2:
-            M2C_FIELD(arg0, s32 *, 0x120) = 1;
-            temp_r1 = M2C_FIELD(arg0, s32 *, 0x128);
-            if (temp_r1 > 0) {
-                if ((s32) M2C_FIELD(arg0, s32 *, 0x124) < temp_r1) {
-                    M2C_FIELD(arg0, s32 *, 0x3C) = 0xF;
-                }
+again:
+    if (connection->completed == 0 && elapsed < connection->maxRecvTime) {
+        length = RECEIVE_SIZE;
+        result = ghiDoReceive(connection, buffer, &length);
+        switch (result) {
+        case GHIError:
+        case GHIConnClosed:
+            connection->completed = 1;
+            totalSize = connection->totalSize;
+            if (totalSize > 0) {
+                if (connection->fileBytesReceived < totalSize)
+                    connection->result = GHTTPFileIncomplete;
             }
             break;
-        case 1:
+        case GHINoData:
             break;
         default:
-            if (M2C_FIELD(arg0, s32 *, 0x194) != 0) {
-                if (ghiAppendDataToBuffer(arg0 + 0xC0, temp_r0, sp0) != 0) {
-                    M2C_FIELD(arg0, s32 *, 0xA8) = (s32) M2C_FIELD(arg0, s32 *, 0xAC);
-                    if (ghiDecryptReceivedData(arg0) == 0) {
-                        M2C_FIELD(arg0, s32 *, 0x120) = 1;
-                        M2C_FIELD(arg0, s32 *, 0x3C) = 0x11;
+            if (connection->encryptor.engine != GHTTPEncryptionEngine_None) {
+                if (ghiAppendDataToBuffer(&connection->decodeBuffer, buffer, length) != 0) {
+                    connection->recvBuffer.length = connection->recvBuffer.position;
+                    if (ghiDecryptReceivedData(connection) == 0) {
+                        connection->completed = 1;
+                        connection->result = GHTTPEncryptionError;
                     } else {
-                        temp_r3 = M2C_FIELD(arg0, s32 *, 0xAC);
-                        temp_r2 = M2C_FIELD(arg0, s32 *, 0xA8) - temp_r3;
-                        if (temp_r2 != 0) {
-                            if (ghiProcessIncomingFileData(arg0, M2C_FIELD(arg0, s32 *, 0xA0) + temp_r3, temp_r2) != 0) {
-                                goto block_20;
-                            }
+                        position = connection->recvBuffer.position;
+                        decodedLength = connection->recvBuffer.length - position;
+                        if (decodedLength != 0) {
+                            if (ghiProcessIncomingFileData(
+                                    connection, connection->recvBuffer.data + position,
+                                    decodedLength) != 0)
+                                goto received;
                         } else {
-                            goto block_20;
+                            goto received;
                         }
                     }
                 }
-            } else if (ghiProcessIncomingFileData(arg0, temp_r0, (s32) sp0) != 0) {
-block_20:
-                var_r8 = current_time() - temp_r7;
-                goto loop_21;
+            } else if (ghiProcessIncomingFileData(connection, buffer, length) != 0) {
+received:
+                elapsed = current_time() - startTime;
+                goto again;
             }
             break;
         }
     }
-    gsifree(temp_r0);
+    gsifree(buffer);
 }

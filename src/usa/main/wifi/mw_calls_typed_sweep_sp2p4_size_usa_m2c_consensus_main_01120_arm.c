@@ -4,14 +4,14 @@
 #define StartSearchRecords main_02025c9c_usa_m2c_consensus_sweep_sp2p4_natural_s
 #define CanStartStorageRequest target_02025d0c
 #define FinishStorageStart target_02025d84
-#define StartDeleteRecord_0224af44 target_0224af44
-#define StartDeleteRecord_0224b010 target_0224b010
+#define DWC_GdbGetRecordsAsync target_0224af44
+#define DWC_GdbSearchRecordsAsync target_0224b010
 #define OnDownloadFileId target_02026090
 /* NAMES END */
 #include "wwdiy/transfer_calls.h"
 
-#define FindRecordsById StartDeleteRecord_0224af44      /* StartDeleteRecord_0224af44 */
-#define SearchRecords StartDeleteRecord_0224b010        /* StartDeleteRecord_0224b010 */
+#define FindRecordsById DWC_GdbGetRecordsAsync      /* DWC_GdbGetRecordsAsync */
+#define SearchRecords DWC_GdbSearchRecordsAsync        /* DWC_GdbSearchRecordsAsync */
 
 /* Storage command 9: downloads the file whose id is in a field of a
  * record. First it reads that field (OnDownloadFileId takes the

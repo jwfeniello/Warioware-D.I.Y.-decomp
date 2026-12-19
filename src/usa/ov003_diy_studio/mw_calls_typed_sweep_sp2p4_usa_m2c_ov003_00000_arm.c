@@ -5,7 +5,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ConstructDisplayContainerB target_0200feb4
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
 #define ConstructTask target_0200138c
@@ -24,7 +24,7 @@ void ConstructDisplayFade(SceneFade *fade);
 void ConstructSceneBase(void *scene, void *vtables);
 void SetMessageWindowText(unsigned char *window, int text);
 void ConstructMask(MenuMask *window);
-void ConstructArrayElements(void *array, int count, int size, void *constructor, void *destructor);
+void __cxa_vec_ctor(void *array, int count, int size, void *constructor, void *destructor);
 extern int ConstructSpriteB;
 extern int DestructSprite;
 extern int gMessageBank;
@@ -45,9 +45,9 @@ void *ConstructStudioScene(DiyStudio *studio) {
     *(int **)&studio->virtualBaseVtable = &vtable_CHouse_021dfc8c;
     *(int **)&studio->base.control.vtable = &vtable_CHouse;
     ConstructDisplayContainerB(&studio->buttonList);
-    ConstructArrayElements(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&studio->infoList);
-    ConstructArrayElements(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayFade(&studio->fade);
     ConstructMask(&studio->speech);
     studio->sprites.files[0] = 0;

@@ -1,34 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define keyboard10_taskStart3 ov030_0222c7a4_usa_taskStart3
-#define DisplaySetupRow target_0222d038
-#define DWCi_TSKlChangeFunc target_02244c20
+#define keyboard10_disp target_0222d038
 #define keyboard10_taskStart4 target_0222c828
+#define gDwcUtilNumberPad target_022556c0
+#define DWCi_TSKlChangeFunc target_02244c20
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/dwc_util.h"
 
-struct Oam {
-    u32 attr;
-};
+void keyboard10_disp(int row, int y);
+void keyboard10_taskStart4(DwcUtilTask *task);
 
-extern void *target_022556c0;
-extern void DisplaySetupRow(int, int);
-extern void DWCi_TSKlChangeFunc(void *, void *);
-extern void keyboard10_taskStart4(void);
-
-static inline void getPos(const struct Oam *obj, u32 *x, u32 *y) {
-    *x = (obj->attr & 33488896U) >> 16;
-    *y = obj->attr & 255U;
+/* Where a sprite is. */
+static inline void getPos(const DwcUtilSprite *sprite, u32 *x, u32 *y) {
+    *x = DWC_UTIL_SPRITE_X(sprite);
+    *y = DWC_UTIL_SPRITE_Y(sprite);
 }
 
-void keyboard10_taskStart3(void *task) {
+/* Task: row 3 moves up to its place, then the row of the buttons starts. */
+void keyboard10_taskStart3(DwcUtilTask *task) {
     int x, y;
-    getPos(*(struct Oam **)((char *)target_022556c0 + 52), (u32 *)&x, (u32 *)&y);
+
+    getPos(gDwcUtilNumberPad->keys[9], (u32 *)&x, (u32 *)&y);
     y -= 12;
     if (y > 145) {
-        DisplaySetupRow(3, y);
+        keyboard10_disp(3, y);
         return;
     }
-    DisplaySetupRow(3, 145);
-    DisplaySetupRow(4, 192);
+    keyboard10_disp(3, 145);
+    keyboard10_disp(4, 192);
     DWCi_TSKlChangeFunc(task, keyboard10_taskStart4);
 }

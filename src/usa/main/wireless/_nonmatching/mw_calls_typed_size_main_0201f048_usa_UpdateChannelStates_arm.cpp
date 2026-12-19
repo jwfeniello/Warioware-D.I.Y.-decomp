@@ -4,8 +4,8 @@
 #define GetMpOwnAid target_0201e18c
 #define SetMpOwnAid target_02019fe8
 #define DismissMpChild target_0201de24
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 /* NAMES END */
 #include "wwdiy/multiplayer_calls.h"
 typedef unsigned char u8;
@@ -25,7 +25,7 @@ extern "C" void UpdateMpConnections(MpMgr *session)
 {
     u8 wasConnected[MP_MAX_PEERS], came[MP_MAX_PEERS], left[MP_MAX_PEERS];
     u32 i;
-    u32 irq = DisableIrq();
+    u32 irq = OS_DisableInterrupts();
     for (i = 0; i < MP_MAX_PEERS; i++) {
         MpConnection *connection = &session->connections[i];
         wasConnected[i] = connection->field0;
@@ -35,7 +35,7 @@ extern "C" void UpdateMpConnections(MpMgr *session)
         connection->connectedEvent = 0;
         connection->disconnectedEvent = 0;
     }
-    SetIrqDisableBit(irq);
+    OS_RestoreInterrupts(irq);
     if ((u32)GetMpOwnAid(session) != MP_AID_UNKNOWN
         && came[GetMpOwnAid(session)] != 0)
         SetMpOwnAid(session->srMgr, GetMpOwnAid(session));

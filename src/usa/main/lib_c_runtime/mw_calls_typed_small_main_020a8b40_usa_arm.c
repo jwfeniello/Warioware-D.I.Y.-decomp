@@ -1,192 +1,200 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetStreamPosition_020a8b40 main_020a8b40_usa_call
-#define DestructAndReturnSelf_020a8cb0 main_020a8cb0_usa_call
-#define FileReadChecked main_020aae6c_usa_call
-#define WriteToMemoryStream main_020aae98_usa_call
-#define SetGlobal020c8370 main_020ab248_usa
-#define Wcslen main_020ad12c_usa_body
+#define rewind main_020a8b40_usa_call
+#define memset main_020a8cb0_usa_call
+#define __FileWrite main_020aae6c_usa_call
+#define __StringWrite main_020aae98_usa_call
+#define srand main_020ab248_usa
+#define wcslen main_020ad12c_usa_body
 #define DoNothing_020b1760 main_020b1760_usa_call
-#define FreeAndReturnSelf_020b17e4 main_020b17e4_usa_call
-#define DoNothing_020b17f8 main_020b17f8_usa_call
-#define GetTypeInfoIfMatch main_020b17fc_usa_call
-#define FreeOwnedPointer main_020b1874_usa_call
-#define FreeAndReturnSelf_020b1894 main_020b1894_usa_call
-#define DoNothing_020b18a8 main_020b18a8_usa_call
-#define GetField04 main_020b18ac_usa_call
-#define DestroyMemberAt4_020b1ed0 main_020b1ed0_usa_call
-#define DestroyAndFree_020b1ee8 main_020b1ee8_usa_call
-#define DestroyMemberAt4_020b1f08 main_020b1f08_usa_call
-#define DestroyAndFree_020b1f20 main_020b1f20_usa_call
-#define DestroyMemberAt4_020b1f40 main_020b1f40_usa_call
-#define DestroyAndFree_020b1f58 main_020b1f58_usa_call
-#define DestroyExceptionHolder target_020b1834
+#define DeleteSharedCount main_020b17e4_usa_call
+#define DestructSharedCount main_020b17f8_usa_call
+#define GetSharedCharArrayDeleter main_020b17fc_usa_call
+#define DestructOwnedCharArray main_020b1874_usa_call
+#define DeleteSharedCharArrayCount main_020b1894_usa_call
+#define DestructSharedCharArrayCount main_020b18a8_usa_call
+#define GetLogicErrorText main_020b18ac_usa_call
+#define DestructLogicError main_020b1ed0_usa_call
+#define DeleteLogicError main_020b1ee8_usa_call
+#define DestructLengthError main_020b1f08_usa_call
+#define DeleteLengthError main_020b1f20_usa_call
+#define DestructOutOfRange main_020b1f40_usa_call
+#define DeleteOutOfRange main_020b1f58_usa_call
+#define DestructSharedCharArray target_020b1834
 #define OperatorDelete_02002878 target_02002878
 #define OperatorDeleteArray target_02002884
 #define fwrite target_020a8200
 #define fseek target_020a8a14
-#define MemCopyBytes target_020a8c44
+#define memcpy target_020a8c44
 #define __fill_mem target_020a8d5c
 #define IsTypeInfoEqual target_020b6080
+#define gRandSeed target_020c8370
+#define gTypeInfoDefaultDeleteCharArray target_020c84c0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/nitro_libs.h"
 
-extern int OperatorDelete_02002878();
-extern int OperatorDeleteArray();
-extern int fwrite();
-extern int fseek();
-extern int MemCopyBytes();
-extern int __fill_mem();
-extern int DestroyExceptionHolder();
-extern int IsTypeInfoEqual();
+extern void OperatorDelete_02002878(void *memory);
+extern void OperatorDeleteArray(void *memory);
+extern u32 fwrite(const void *data, u32 size, u32 count, StdioFile *file);
+extern int fseek(StdioFile *file, int offset, int origin);
+extern void *memcpy(void *destination, const void *source, u32 size);
+extern void __fill_mem(void *destination, int value, u32 size);
+extern void DestructSharedCharArray(void *text);
+extern BOOL IsTypeInfoEqual(const void *first, const void *second);
 
-int  ResetStreamPosition_020a8b40(int a1)
-{
-  *(u8 *)(a1 + 13) = 0;
-  fseek((int *)a1, 0, 0);
-  *(u8 *)(a1 + 13) = 0;
-  return 0;
+/* ---- C runtime ---- */
+
+/* Back to the start of a file, with its error forgotten. */
+void rewind(StdioFile *file) {
+    file->state.error = FALSE;
+    fseek(file, 0, 0);
+    file->state.error = FALSE;
 }
 
-int  DestructAndReturnSelf_020a8cb0(int a1)
-{
-  __fill_mem();
-  return a1;
+void *memset(void *destination, int value, u32 size) {
+    __fill_mem(destination, value, size);
+    return destination;
 }
 
-int  FileReadChecked(int a1, int a2, int a3)
-{
-  int v3;
+/* Where printf puts its text: a file. Returns NULL when it took less. */
+StdioFile *__FileWrite(StdioFile *file, const char *text, u32 length) {
+    StdioFile *result = file;
 
-  v3 = a1;
-  if ( a3 != fwrite(a2, 1, a3, a1) )
-    return 0;
-  return v3;
+    if (length != fwrite(text, 1, length, file)) {
+        return NULL;
+    }
+    return result;
 }
 
-int  WriteToMemoryStream(int *a1, char *a2, int a3)
-{
-  int v4;
-  unsigned int v6;
-  int v7;
+typedef struct StringTarget {
+    char *text;                    /* 0x00 */
+    u32 size;                      /* 0x04 */
+    u32 used;                      /* 0x08 */
+} StringTarget;
 
-  v4 = a1[2];
-  v6 = a1[1];
-  v7 = *a1;
-  if ( v4 + a3 > v6 )
-    a3 = v6 - v4;
-  MemCopyBytes((u8 *)(v7 + v4), a2, a3);
-  a1[2] += a3;
-  return 1;
+/* Where sprintf puts its text. What does not fit is left out. */
+int __StringWrite(StringTarget *target, const char *text, u32 length) {
+    u32 used = target->used;
+    u32 size = target->size;
+    char *start = target->text;
+
+    if (used + length > size) {
+        length = size - used;
+    }
+    memcpy(start + used, text, length);
+    target->used += length;
+    return TRUE;
 }
 
-void SetGlobal020c8370(u32 arg0)
-{
-    *(volatile u32 *)0x20c8370u = arg0;
+extern u32 gRandSeed;
+
+void srand(u32 seed) {
+    gRandSeed = seed;
 }
 
-int  Wcslen(unsigned short *a1)
-{
-  int v1;
-  int v2;
+int wcslen(const u16 *text) {
+    int length = -1;
+    int character;
 
-  v1 = -1;
-  do
-  {
-    v2 = *a1++;
-    ++v1;
-  }
-  while ( v2 != 0 );
-  return v1;
+    do {
+        character = *text++;
+        length++;
+    } while (character != 0);
+    return length;
 }
 
-void DoNothing_020b1760(void)
-{
+/* ---- C++ library ----
+ * The text of std::logic_error is a reference counted array: a
+ * tr1::shared_ptr<char> made from new char[]. The destructors with slot 0 of a
+ * vtable return the object, those of slot 1 free it too. */
+
+void DoNothing_020b1760(void) {
 }
 
-int  FreeAndReturnSelf_020b17e4(int a1)
-{
-  OperatorDelete_02002878(a1);
-  return a1;
+/* Destructors of the count alone, without the knowledge of what it counts. */
+
+void *DeleteSharedCount(void *count) {
+    OperatorDelete_02002878(count);
+    return count;
 }
 
-void DoNothing_020b17f8(void)
-{
+void DestructSharedCount(void) {
 }
 
-int  GetTypeInfoIfMatch(int a1, int a2)
-{
-  if ( IsTypeInfoEqual(a2, 0x20c84c0u) != 0 )
-    return a1 + 12;
-  else
-    return 0;
+typedef struct SharedCharArrayCount {
+    void *vtable;                  /* 0x00 */
+    int uses;                      /* 0x04 */
+    int weakUses;                  /* 0x08 */
+    char *array;                   /* 0x0C, with the empty deleter in its place */
+} SharedCharArrayCount;
+
+extern u8 gTypeInfoDefaultDeleteCharArray[];
+
+/* The deleter, if the caller asks for it by the right type. */
+void *GetSharedCharArrayDeleter(SharedCharArrayCount *count, const void *type) {
+    if (IsTypeInfoEqual(type, gTypeInfoDefaultDeleteCharArray)) {
+        return &count->array;
+    }
+    return NULL;
 }
 
-int * FreeOwnedPointer(int *a1)
-{
-  int v2;
-
-  v2 = *a1;
-  if ( v2 != 0 )
-    OperatorDeleteArray(v2);
-  return a1;
+/* Frees an array that nobody took over. */
+void *DestructOwnedCharArray(char **array) {
+    if (*array != NULL) {
+        OperatorDeleteArray(*array);
+    }
+    return array;
 }
 
-int  FreeAndReturnSelf_020b1894(int a1)
-{
-  OperatorDelete_02002878(a1);
-  return a1;
+void *DeleteSharedCharArrayCount(void *count) {
+    OperatorDelete_02002878(count);
+    return count;
 }
 
-void DoNothing_020b18a8(void)
-{
+void DestructSharedCharArrayCount(void) {
 }
 
-u32 GetField04(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)(arg0 + 4u);
-    return v0;
+typedef struct LogicError {
+    void *vtable;                  /* 0x00 */
+    char *text;                    /* 0x04 */
+    SharedCharArrayCount *count;   /* 0x08 */
+} LogicError;
+
+/* what() */
+char *GetLogicErrorText(LogicError *error) {
+    return error->text;
 }
 
-int  DestroyMemberAt4_020b1ed0(int a1)
-{
-  DestroyExceptionHolder(a1 + 4);
-  return a1;
+/* std::logic_error, std::length_error and std::out_of_range. */
+
+LogicError *DestructLogicError(LogicError *error) {
+    DestructSharedCharArray(&error->text);
+    return error;
 }
 
-int  DestroyAndFree_020b1ee8(int a1)
-{
-  DestroyExceptionHolder(a1 + 4);
-  OperatorDelete_02002878(a1);
-  return a1;
+LogicError *DeleteLogicError(LogicError *error) {
+    DestructSharedCharArray(&error->text);
+    OperatorDelete_02002878(error);
+    return error;
 }
 
-int  DestroyMemberAt4_020b1f08(int a1)
-{
-  DestroyExceptionHolder(a1 + 4);
-  return a1;
+LogicError *DestructLengthError(LogicError *error) {
+    DestructSharedCharArray(&error->text);
+    return error;
 }
 
-int  DestroyAndFree_020b1f20(int a1)
-{
-  DestroyExceptionHolder(a1 + 4);
-  OperatorDelete_02002878(a1);
-  return a1;
+LogicError *DeleteLengthError(LogicError *error) {
+    DestructSharedCharArray(&error->text);
+    OperatorDelete_02002878(error);
+    return error;
 }
 
-int  DestroyMemberAt4_020b1f40(int a1)
-{
-  DestroyExceptionHolder(a1 + 4);
-  return a1;
+LogicError *DestructOutOfRange(LogicError *error) {
+    DestructSharedCharArray(&error->text);
+    return error;
 }
 
-int  DestroyAndFree_020b1f58(int a1)
-{
-  DestroyExceptionHolder(a1 + 4);
-  OperatorDelete_02002878(a1);
-  return a1;
+LogicError *DeleteOutOfRange(LogicError *error) {
+    DestructSharedCharArray(&error->text);
+    OperatorDelete_02002878(error);
+    return error;
 }

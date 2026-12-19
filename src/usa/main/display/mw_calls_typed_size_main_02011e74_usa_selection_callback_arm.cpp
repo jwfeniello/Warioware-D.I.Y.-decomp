@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OnRadioButtonPressed main_02011e74_usa_selection_callback
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define GetDisplayChild target_0201168c
 #define SelectRadioButton target_02011cc8
 #define gTypeInfoCDisplayObject target_020c0544
@@ -14,11 +14,11 @@ typedef void (Receiver::*Callback)(void *);
 #define gDisplayObjectTypeInfo gTypeInfoCDisplayObject
 #define gDisplayButtonTypeInfo typeinfo_CDisplayButton
 extern "C" unsigned char gDisplayObjectTypeInfo[], gDisplayButtonTypeInfo[];
-extern "C" void *DynamicCast(void *object, void *fromType, void *toType, int flags);
+extern "C" void *__dynamic_cast(void *object, void *fromType, void *toType, int flags);
 extern "C" void *GetDisplayChild(void *group, unsigned index);
 extern "C" void SelectRadioButton(void *group, short index);
 
-#define BUTTON(object) DynamicCast(object, gDisplayObjectTypeInfo, gDisplayButtonTypeInfo, -1)
+#define BUTTON(object) __dynamic_cast(object, gDisplayObjectTypeInfo, gDisplayButtonTypeInfo, -1)
 
 /* The press handler of a radio group's buttons (DisplayRadioHandler 1, 2
  * and 5), run on the group with the pressed button. Unless the group needs

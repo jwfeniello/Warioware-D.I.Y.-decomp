@@ -13,7 +13,7 @@
 #define StartSceneBase target_0203566c
 #define SetupStaffRoll target_021df8cc
 #define PlaySoundEffect target_02005ba4
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 
@@ -25,7 +25,7 @@ void SetupStaffRoll(StaffRoll *);
 void SetControlVisibility(void *, int);
 void SetSpriteAnimationIndex(unsigned char *, int);
 void PlaySoundEffect(unsigned char *, int);
-void SndPlayerSetTrackPan(unsigned char *, int, int);
+void NNS_SndPlayerSetTrackPan(unsigned char *, int, int);
 }
 
 #define HANGER_SUB scene->stageSprites[STAFF_STAGE_HANGER_SUB]
@@ -72,7 +72,7 @@ extern "C" void PokeHangingFigure(StaffRoll *scene) {
       pan = -128;
     if (pan > 127)
       pan = 127;
-    SndPlayerSetTrackPan(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_FULL_TRACKS, pan);
+    NNS_SndPlayerSetTrackPan(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_FULL_TRACKS, pan);
   }
   --scene->hangPokesLeft;
 }

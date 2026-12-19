@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UnregisterMpSender main_0201c6ac_usa_ReleaseChannelSlot
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define MpAssertFailed target_0201856c
 #define RemoveOwnedChannelEntries target_0201b298
 #define ClearMpSendRequest target_0201c3ac
@@ -9,8 +9,8 @@
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
-unsigned DisableIrq();
-void SetIrqDisableBit(unsigned), MpAssertFailed(int),
+unsigned OS_DisableInterrupts();
+void OS_RestoreInterrupts(unsigned), MpAssertFailed(int),
     RemoveOwnedChannelEntries(MpSRMgr *, MpSendHandle *, int),
     ClearMpSendRequest(MpSRMgr *, MpSendRequest *), SetMpHandleRegistered(MpSendHandle *, int);
 }
@@ -31,11 +31,11 @@ extern "C" void UnregisterMpSender(MpSRMgr *const manager, unsigned slot, int ke
     if (!keep) {
       ScopeTag scope;
       int i;
-      unsigned irq = DisableIrq();
+      unsigned irq = OS_DisableInterrupts();
       for (i = 0; i < MP_MAX_SEND_REQUESTS; ++i)
         if (manager->requests[i].sender == manager->senders[slot])
           ClearMpSendRequest(manager, &manager->requests[i]);
-      SetIrqDisableBit(irq);
+      OS_RestoreInterrupts(irq);
     }
     SetMpHandleRegistered(manager->senders[slot], 0);
     manager->senders[slot] = 0;

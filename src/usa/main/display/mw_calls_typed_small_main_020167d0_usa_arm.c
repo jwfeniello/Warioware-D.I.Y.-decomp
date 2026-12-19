@@ -15,13 +15,13 @@
 #define PushRingBufferByte main_02017ef0_usa_body
 #define FreeHeapLocked target_0200274c
 #define gMicVtable target_020c0904
-#define ReturnZero_02093934 target_02093934
+#define OS_IsRunOnEmulator target_02093934
 #define OperatorDelete_02002878 target_02002878
 #define StopMicSampling target_020178dc
 #define DC_InvalidateRange target_02093df0
-#define Copy32 target_02095540
+#define MIi_CpuCopy32 target_02095540
 #define MI_CpuFill8 target_0209561c
-#define SendWmCommand11 target_0209bc68
+#define PM_SetAmpGain target_0209bc68
 /* NAMES END */
 #include "wwdiy/canvas.h"
 #include "wwdiy/menu_ui.h"
@@ -66,11 +66,11 @@ void OperatorDelete_02002878(void *object);
 void target_02017330(SceneHelpText *help);     /* RestartHelpText, below */
 void target_02017828();                        /* FreeMicSampling, below */
 void StopMicSampling();
-int ReturnZero_02093934(void);
+int OS_IsRunOnEmulator(void);
 void DC_InvalidateRange(void *start, u32 size);
-void Copy32(const void *source, void *destination, u32 size);
+void MIi_CpuCopy32(const void *source, void *destination, u32 size);
 void MI_CpuFill8(void *destination, int value, u32 size);
-void SendWmCommand11(int amp);
+void PM_SetAmpGain(int amp);
 
 /* Frees the buffers of a canvas effect (InitCanvasEffectBuffers and the like)
  * when it has ended. */
@@ -189,13 +189,13 @@ void FreeMicSampling(Mic *mic)
 }
 
 /* Sets the microphone's amplification (probably the gain): a change is sent to
- * the ARM7. ReturnZero_02093934 always lets it. */
+ * the ARM7. OS_IsRunOnEmulator always lets it. */
 void SetMicAmpSetting(Mic *mic, int amp)
 {
     if (mic->amp != amp) {
         mic->amp = amp;
-        if (ReturnZero_02093934() == 0) {
-            SendWmCommand11(amp);
+        if (OS_IsRunOnEmulator() == 0) {
+            PM_SetAmpGain(amp);
         }
     }
 }
@@ -206,7 +206,7 @@ void InvalidateAndCopySamples(const void *samples, void *destination, u32 size)
 {
     if (size != 0) {
         DC_InvalidateRange((void *)samples, size);
-        Copy32(samples, destination, size);
+        MIi_CpuCopy32(samples, destination, size);
     }
 }
 

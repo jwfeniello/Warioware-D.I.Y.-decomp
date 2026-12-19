@@ -3,12 +3,12 @@
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 extern "C" {
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(unsigned char *, int);
-void PlaySoundEffect(unsigned char *, int), SndPlayerSetTrackPan(unsigned char *, int, int);
+void PlaySoundEffect(unsigned char *, int), NNS_SndPlayerSetTrackPan(unsigned char *, int, int);
 }
 
 /* Shows the next spark sprite (STAFF_SPARKS, used in turn) at (x, y) and
@@ -35,5 +35,5 @@ extern "C" void SpawnStaffSpark(StaffRoll *scene, short x, short y,
     pan = -128;
   if (pan > 127)
     pan = 127;
-  SndPlayerSetTrackPan(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_FULL_TRACKS, pan);
+  NNS_SndPlayerSetTrackPan(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_FULL_TRACKS, pan);
 }

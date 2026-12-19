@@ -3,69 +3,68 @@
 #define atermset_SendFrame ov030_02226b54_usa_context
 #define atermset_soFree ov030_02226358_usa_context
 #define AtermApc_GetEvent ov030_022263a8_usa_context
+#define gAterm target_02254130
+#define gAtermMutex target_022541c4
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
-#define SetIrqDisableBit target_02094b80
+#define OS_RestoreInterrupts target_02094b80
 #define atermset_SendBroadcast target_02226b19
-#define DisableIrq target_02094b6c
+#define OS_DisableInterrupts target_02094b6c
+#define gAtermEvents target_022541b4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
- OS_LockMutex();
- OS_UnlockMutex();
- SetIrqDisableBit();
- atermset_SendBroadcast();
-extern M2C_UNK target_022541c4;
-extern s32 DisableIrq();
-extern s32 target_022541b4;
-extern s8 target_02254130;
+void OS_LockMutex();
+void OS_UnlockMutex();
+void OS_RestoreInterrupts();
+void atermset_SendBroadcast();
+extern u8 gAtermMutex[];
+extern s32 OS_DisableInterrupts();
+extern s32 gAtermEvents[4];
+extern AtermState gAterm;
 
-s32 atermset_soAlloc(s32 arg0, s32 arg1) {
-    s32 temp_r4;
+/* The socket library's allocator: the caller's, behind a mutex. */
+s32 atermset_soAlloc(s32 name, s32 size) {
+    s32 memory;
 
-    if (arg1 > 0) {
-        OS_LockMutex(&target_022541c4);
-        temp_r4 = M2C_FIELD(&target_02254130, s32 (**)(s32), 4)(arg1);
-        OS_UnlockMutex(&target_022541c4);
-        return temp_r4;
+    if (size > 0) {
+        OS_LockMutex(gAtermMutex);
+        memory = gAterm.alloc(size);
+        OS_UnlockMutex(gAtermMutex);
+        return memory;
     }
     return 0;
 }
 
-void atermset_SendFrame(s32 arg0, s32 *arg1, u8 *arg2, s32 arg3) {
-    atermset_SendBroadcast(arg0, (s32 *) arg2, (u8 *) arg3);
+void atermset_SendFrame(s32 context, void *unused, void *frame, s32 length) {
+    atermset_SendBroadcast(context, frame, length);
 }
 
-void atermset_soFree(s32 arg0, s32 arg1, s32 arg2) {
-    if ((arg1 != 0) && (arg2 > 0)) {
-        OS_LockMutex(&target_022541c4);
-        M2C_FIELD(&target_02254130, M2C_UNK (**)(s32), 0xC)(arg1);
-        OS_UnlockMutex(&target_022541c4);
+void atermset_soFree(s32 name, s32 memory, s32 size) {
+    if ((memory != 0) && (size > 0)) {
+        OS_LockMutex(gAtermMutex);
+        gAterm.release(memory);
+        OS_UnlockMutex(gAtermMutex);
     }
 }
 
+/* Takes the oldest event out of the ring; 0 if there is none. */
 s32 AtermApc_GetEvent(void) {
-    s32 temp_r0;
-    s32 temp_r2;
-    s32 var_r4;
+    s32 irq;
+    s32 next;
+    s32 event;
 
-    temp_r0 = DisableIrq();
-    if (M2C_FIELD(&target_02254130, s32 *, 0x68) == M2C_FIELD(&target_02254130, s32 *, 0x6C)) {
-        var_r4 = 0;
+    irq = OS_DisableInterrupts();
+    if (gAterm.eventWrite == gAterm.eventRead) {
+        event = 0;
     } else {
-        var_r4 = (&target_022541b4)[M2C_FIELD(&target_02254130, s32 *, 0x6C)];
-        temp_r2 = M2C_FIELD(&target_02254130, s32 *, 0x6C) + 1;
-        M2C_FIELD(&target_02254130, s32 *, 0x6C) = temp_r2;
-        if (temp_r2 >= 4) {
-            M2C_FIELD(&target_02254130, s32 *, 0x6C) = 0;
+        event = gAtermEvents[gAterm.eventRead];
+        next = gAterm.eventRead + 1;
+        gAterm.eventRead = next;
+        if (next >= 4) {
+            gAterm.eventRead = 0;
         }
     }
-    SetIrqDisableBit(temp_r0);
-    return var_r4;
+    OS_RestoreInterrupts(irq);
+    return event;
 }
-

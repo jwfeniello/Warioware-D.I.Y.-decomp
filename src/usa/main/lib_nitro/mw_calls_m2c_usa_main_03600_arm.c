@@ -1,102 +1,127 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseRefAndNotify main_0208ef38_usa_m2c
-#define StartSoundStreamThread main_0208eff8_usa_m2c
+#define sndarc_stream_FreeChannel main_0208ef38_usa_m2c
+#define NNS_SndCaptureStartOutputEffect main_0208eff8_usa_m2c
 #define sndarc_stream_ForceStopStrm main_0208ee3c_usa_m2c
-#define SoundFrameUpdate main_0208f04c_usa_m2c
-#define IncrementCounterClamped main_0208f650_usa_m2c
-#define IsCounterAtLimit main_0208f668_usa_m2c
+#define NNS_SndCaptureStopOutputEffect main_0208f04c_usa_m2c
+#define NNSi_SndFaderUpdate main_0208f650_usa_m2c
+#define NNSi_SndFaderIsFinished main_0208f668_usa_m2c
+#define gSndArcStrmWork target_021d3930
+#define gSndArcStrmMutex target_021d3fa8
+#define gSndOutputEffect target_020c7bd0
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
-#define sndarc_stream_ForceStopStrm_bss_021d3fa8 target_021d3fa8
-#define StopSoundIfActive target_0208caf4
+#define NNS_SndStrmFreeChannel target_0208caf4
 #define NNS_SndStrmStop target_0208cb70
 #define NNS_SndCaptureStartEffect target_0208cc9c
-#define SoundUpdateIfActive target_0208cd48
+#define NNS_SndCaptureStopEffect target_0208cd48
 #define sndarc_stream_ShutdownPlayer target_0208eed4
 #define NNS_SndCaptureChangeOutputEffect target_0208f074
-#define SendSoundCommand16 target_0209628c
 #define EffectCallback target_0208f170
+#define SNDi_SetSurroundDecay target_0209628c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- StopSoundIfActive();
- NNS_SndStrmStop();
- NNS_SndCaptureStartEffect();
- SoundUpdateIfActive();
- sndarc_stream_ShutdownPlayer();
- NNS_SndCaptureChangeOutputEffect();
- OS_LockMutex();
- OS_UnlockMutex();
- SendSoundCommand16();
-extern M2C_UNK target_021d3930;
-extern M2C_UNK sndarc_stream_ForceStopStrm_bss_021d3fa8;
-extern u32 target_020c7bd0;
-void EffectCallback();
+/* A stream player of the sound archive. */
+typedef struct SndArcStreamPlayer {
+    u8 stream[0x110];              /* 0x000 the stream itself */
+    s32 fileOpen : 1;              /* 0x110 */
+    s32 playing : 1;
+    u8 unused114[0x0C];
+    s32 channelUsers;              /* 0x120 times the channels were allocated */
+    u8 unused124[0x4C];
+    void (*closeFile)(struct SndArcStreamPlayer *player); /* 0x170 */
+} SndArcStreamPlayer;
+NITRO_FIELD(SndArcStreamPlayer, channelUsers, 0x120);
 
-void ReleaseRefAndNotify(void *arg0) {
-    s32 temp_r1;
-    s32 temp_r1_2;
+typedef struct SndArcStrmWork {
+    u8 unused00[4];
+    struct StreamThread *thread;   /* 0x04 */
+} SndArcStrmWork;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x120);
-    if (temp_r1 == 0) {
+typedef struct StreamThread {
+    u8 unused00[0x4C8];
+    OSMutex mutex;                 /* 0x4C8 */
+} StreamThread;
+
+typedef struct SndOutputEffect {
+    u32 type;                      /* 0x00 0 normal, 1 surround, 2 headphones, 3 mono */
+} SndOutputEffect;
+
+#define SND_EFFECT_SURROUND 1
+#define SND_SAMPLE_RATE 32000
+
+extern SndArcStrmWork gSndArcStrmWork;
+extern OSMutex gSndArcStrmMutex;
+extern SndOutputEffect gSndOutputEffect;
+
+extern void NNS_SndStrmFreeChannel(void *stream);
+extern void NNS_SndStrmStop(void *stream);
+extern BOOL NNS_SndCaptureStartEffect(void *buffer, u32 size, int format, int sampleRate, int parts,
+                                      void (*callback)(), void *arg);
+extern void NNS_SndCaptureStopEffect(void);
+extern void sndarc_stream_ShutdownPlayer(SndArcStreamPlayer *player);
+extern void NNS_SndCaptureChangeOutputEffect(u32 type);
+extern void EffectCallback();
+extern void OS_LockMutex(OSMutex *mutex);
+extern void OS_UnlockMutex(OSMutex *mutex);
+extern void SNDi_SetSurroundDecay(int decay);
+
+/* Gives the channels of a stream player back once nobody uses them. */
+void sndarc_stream_FreeChannel(SndArcStreamPlayer *player) {
+    if (player->channelUsers == 0) {
         return;
     }
-    temp_r1_2 = temp_r1 - 1;
-    M2C_FIELD(arg0, s32 *, 0x120) = temp_r1_2;
-    if (temp_r1_2 != 0) {
+    player->channelUsers--;
+    if (player->channelUsers != 0) {
         return;
     }
-    StopSoundIfActive();
+    NNS_SndStrmFreeChannel(player);
 }
 
-void StartSoundStreamThread(M2C_UNK arg0, M2C_UNK arg1, u32 arg2) {
-    NNS_SndCaptureChangeOutputEffect(arg2);
-    NNS_SndCaptureStartEffect(arg0, arg1, 0, 0x7D00, 2, EffectCallback, &target_020c7bd0);
+/* Sends all sound through a capture and changes it on the way: `type` is
+ * surround, headphones or mono. */
+BOOL NNS_SndCaptureStartOutputEffect(void *buffer, u32 size, u32 type) {
+    NNS_SndCaptureChangeOutputEffect(type);
+    return NNS_SndCaptureStartEffect(buffer, size, 0, SND_SAMPLE_RATE, 2, EffectCallback, &gSndOutputEffect);
 }
 
-void sndarc_stream_ForceStopStrm(M2C_UNK *arg0) {
-    OS_LockMutex(&sndarc_stream_ForceStopStrm_bss_021d3fa8);
-    if (M2C_FIELD(&target_021d3930, s32 *, 4) != 0) {
-        OS_LockMutex(M2C_FIELD(&target_021d3930, s32 *, 4) + 0x4C8);
+/* Ends a stream at once and closes its file, with the stream thread held off. */
+void sndarc_stream_ForceStopStrm(SndArcStreamPlayer *player) {
+    OS_LockMutex(&gSndArcStrmMutex);
+    if (gSndArcStrmWork.thread != NULL) {
+        OS_LockMutex(&gSndArcStrmWork.thread->mutex);
     }
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0x110) << 0x1E) >> 0x1F) != 0) {
-        NNS_SndStrmStop(arg0);
+    if (player->playing) {
+        NNS_SndStrmStop(player);
     }
-    if (((s32) (M2C_FIELD(arg0, s32 *, 0x110) << 0x1F) >> 0x1F) != 0) {
-        M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK *), 0x170)(arg0);
+    if (player->fileOpen) {
+        player->closeFile(player);
     }
-    sndarc_stream_ShutdownPlayer(arg0);
-    OS_UnlockMutex(&sndarc_stream_ForceStopStrm_bss_021d3fa8);
-    if (M2C_FIELD(&target_021d3930, s32 *, 4) == 0) {
-        return;
-    }
-    OS_UnlockMutex(M2C_FIELD(&target_021d3930, s32 *, 4) + 0x4C8);
-}
-
-void SoundFrameUpdate(void) {
-    if (target_020c7bd0 == 1) {
-        SendSoundCommand16(0);
-    }
-    SoundUpdateIfActive();
-}
-
-void IncrementCounterClamped(void *arg0) {
-    s32 temp_r2;
-
-    temp_r2 = M2C_FIELD(arg0, s32 *, 8);
-    if (temp_r2 < (s32) M2C_FIELD(arg0, s32 *, 0xC)) {
-        M2C_FIELD(arg0, s32 *, 8) = (s32) (temp_r2 + 1);
+    sndarc_stream_ShutdownPlayer(player);
+    OS_UnlockMutex(&gSndArcStrmMutex);
+    if (gSndArcStrmWork.thread != NULL) {
+        OS_UnlockMutex(&gSndArcStrmWork.thread->mutex);
     }
 }
 
-s32 IsCounterAtLimit(void *arg0) {
-    if ((s32) M2C_FIELD(arg0, s32 *, 8) >= (s32) M2C_FIELD(arg0, s32 *, 0xC)) {
-        return 1;
+/* Ends the output effect. */
+void NNS_SndCaptureStopOutputEffect(void) {
+    if (gSndOutputEffect.type == SND_EFFECT_SURROUND) {
+        SNDi_SetSurroundDecay(0);
     }
-    return 0;
+    NNS_SndCaptureStopEffect();
 }
 
+/* One frame of a fader. */
+void NNSi_SndFaderUpdate(SndFader *fader) {
+    if (fader->counter < fader->frames) {
+        fader->counter++;
+    }
+}
+
+BOOL NNSi_SndFaderIsFinished(SndFader *fader) {
+    if (fader->counter >= fader->frames) {
+        return TRUE;
+    }
+    return FALSE;
+}

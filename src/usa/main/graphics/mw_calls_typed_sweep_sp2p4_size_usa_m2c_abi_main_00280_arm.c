@@ -2,7 +2,7 @@
 #define LoadCharacterDataFile main_0200897c_usa_m2c_abi_sweep_sp2p4_natural_s
 #define FreeHeapLocked target_0200274c
 #define CopyToVram target_020086d8
-#define FindBlockCHARAndInit target_020884bc
+#define NNS_G2dGetUnpackedCharacterData target_020884bc
 #define MI_UncompressLZ8 target_02095860
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
@@ -11,7 +11,7 @@
 
 void FreeHeapLocked();
 void CopyToVram();
-void FindBlockCHARAndInit();
+void NNS_G2dGetUnpackedCharacterData();
 void MI_UncompressLZ8();
 unsigned int *LoadFile();
 unsigned int *AllocWithFlags();
@@ -35,7 +35,7 @@ void LoadCharacterDataFile(int target, int path, int vramOffset, int sourceOffse
         file = unpacked;
     }
     data = 0;
-    FindBlockCHARAndInit(file, &data);
+    NNS_G2dGetUnpackedCharacterData(file, &data);
     CopyToVram(target, (int)data->pixels + sourceOffset, vramOffset, size);
     if (file != 0) {
         FreeHeapLocked(file);

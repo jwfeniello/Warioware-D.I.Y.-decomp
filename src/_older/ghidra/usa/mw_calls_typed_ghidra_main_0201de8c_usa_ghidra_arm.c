@@ -3,16 +3,16 @@
 #define StartMpChildSearch main_0201de8c_usa_ghidra
 #define GetMpTargetState target_0201e430
 #define QueueMpStates target_0201e300
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned char uchar;
 
 extern int QueueMpStates();
 extern int GetMpTargetState();
-extern int DisableIrq();
-extern int SetIrqDisableBit();
+extern int OS_DisableInterrupts();
+extern int OS_RestoreInterrupts();
 
 /* Starts looking for parents as a child: from an idle session queues the
  * step to MP_STATE_SCANNING; once that is queued, sets child mode and
@@ -27,10 +27,10 @@ uchar StartMpChildSearch(MpMgr *session,int value)
       QueueMpStates(session,MP_STATE_SCANNING);
     }
     if (GetMpTargetState(session) == MP_STATE_SCANNING) {
-      irq = DisableIrq();
+      irq = OS_DisableInterrupts();
       session->childMode = 1;
       session->sessionValue = value;
-      SetIrqDisableBit(irq);
+      OS_RestoreInterrupts(irq);
     }
   }
   return session->childMode;

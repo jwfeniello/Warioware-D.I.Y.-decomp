@@ -1,19 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCanvasLine main_0201321c_usa_DrawCanvasLine
-#define Abs_020a7c54 target_020a7c54
+#define labs target_020a7c54
 #define SetCanvasPixel target_01ff89bc
 /* NAMES END */
 #include "wwdiy/canvas.h"
 
-extern "C" int Abs_020a7c54(int);
+extern "C" int labs(int);
 extern "C" void SetCanvasPixel(CanvasBitmap *, int x, int y, int color);
 
 /* Draws a one-pixel line from (x, y) to (endX, endY) in `color`
  * (Bresenham), both ends included. */
 extern "C" void DrawCanvasLine(CanvasBitmap *canvas, int x, int y, int endX, int endY, int color) {
   int error;
-  int dx = Abs_020a7c54(endX - x);
-  int dy = Abs_020a7c54(endY - y);
+  int dx = labs(endX - x);
+  int dy = labs(endY - y);
   /* The step of the shorter axis: +1 when both coordinates grow; drawing
    * from the other end turns a line that falls on both axes into one
    * that grows on both. */

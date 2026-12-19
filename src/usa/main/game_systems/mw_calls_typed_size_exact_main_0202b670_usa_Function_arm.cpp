@@ -4,7 +4,7 @@
 #define SetRomDirectory target_0200136c
 #define GetBuiltinMnPath target_0202d188
 #define GetBuiltinGameBPath target_0202d284
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define StartBackupRead target_02006ec8
 #define ReadBackupData target_02006d1c
 #define ClearGameSlotTables target_02028b90
@@ -41,7 +41,7 @@ const char *GetBuiltinGameBPath(u32 kind, u32 index);         // G/B/Bnn.GP, kin
 const char *GetBuiltinGameDPath(u32 kind, u32 index);         // G/D/Dnn.GP, kind 0 only
 void ReadBuiltinCreationFile(SaveManager *manager, u8 *buffer, u32 kind, const char *path,
                            u32 withHeader, u32 size, u32 async);
-void MemCopy32(const void *source, void *dest, u32 size);
+void MIi_CpuCopyFast(const void *source, void *dest, u32 size);
 u32 GetSaveBlockOffset(u32 kind, u32 id);
 void StartBackupRead(void *device, u32 offset, void *dest, u32 size);
 void ReadBackupData(void *device, u32 offset, void *dest, u32 size);
@@ -170,11 +170,11 @@ extern "C" void LoadCreation(SaveManager *manager, u8 *buffer, u32 kind, u32 sou
         case SLOT_PLACEHOLDER:
             // Not written yet: the data is still in the second work buffer.
             if (withHeader) {
-                MemCopy32(manager->workBuffers[1], buffer, size);
+                MIi_CpuCopyFast(manager->workBuffers[1], buffer, size);
             } else {
                 // Indexed as rows of SAVE_HEADER_SIZE bytes; adding the size
                 // to the pointer compiles differently.
-                MemCopy32(((u8 (*)[SAVE_HEADER_SIZE])manager->workBuffers[1])[1],
+                MIi_CpuCopyFast(((u8 (*)[SAVE_HEADER_SIZE])manager->workBuffers[1])[1],
                           buffer + SAVE_HEADER_SIZE, size - SAVE_HEADER_SIZE);
             }
             return;

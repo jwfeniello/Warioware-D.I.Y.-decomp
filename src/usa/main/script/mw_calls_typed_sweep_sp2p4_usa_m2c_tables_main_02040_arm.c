@@ -3,7 +3,7 @@
 #define gPreviewRandomSequences target_020b83b8
 #define ScriptCmdPreviewRandom_data_020b83bc target_020b83bc
 #define ReadScriptS32 target_0204ce94
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 /* NAMES END */
 #include "wwdiy/event_script.h"
 
@@ -19,7 +19,7 @@ extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCGTCEditor;
 extern unsigned int gScriptOperands;
 int ReadScriptS32();
-void **DynamicCast();
+void **__dynamic_cast();
 
 /* Script command 0x42 (SCRIPT_OP_PREVIEW_RANDOM): gives the preview of the
  * microgame editor a fixed sequence of random values (operand 0, 0-1), so
@@ -33,7 +33,7 @@ int ScriptCmdPreviewRandom(EventProc *proc) {
     ReadScriptS32(proc, &sequence, &gScriptOperands);
     editor = proc->list.parent;
     if (editor != 0) {
-        editor = DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTCEditor, DYNAMIC_CAST_NO_HINT);
+        editor = __dynamic_cast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTCEditor, DYNAMIC_CAST_NO_HINT);
     }
     if (editor != 0) {
         if ((sequence >= 0) && (sequence < RANDOM_SEQUENCES)) {

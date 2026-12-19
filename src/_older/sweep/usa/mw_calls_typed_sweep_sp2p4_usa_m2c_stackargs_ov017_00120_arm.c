@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetWidgetAnimationForEditorMode ov017_021eef00_usa_m2c_stackargs_sweep_sp2p4_natural
 #define SetEntryAnimation target_02011960
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 /* NAMES END */
@@ -13,9 +13,9 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for DynamicCast */
+extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for __dynamic_cast */
 extern s32 gTypeInfoCSprite;
-void *DynamicCast(void *, s32 *, s32 *, s32);
+void *__dynamic_cast(void *, s32 *, s32 *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
 /* Callback for a widget: activates it and, cast to a sprite entry, sets
@@ -27,7 +27,7 @@ void SetWidgetAnimationForEditorMode(GraphicsEditor *editor, GraphicsWidget *wid
     entry = widget;
     GRAPHICS_SET_ACTIVE(entry, 1);
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+        entry = __dynamic_cast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;

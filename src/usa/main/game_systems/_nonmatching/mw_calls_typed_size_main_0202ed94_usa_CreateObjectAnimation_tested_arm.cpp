@@ -6,7 +6,7 @@
 #define GetMessageString target_0200c3cc
 #define CopyNameWithAlternateSuffix target_02031a70
 #define IsObjectAnimationNameTaken target_020318e8
-#define Strlen_020ab40c target_020ab40c
+#define strlen target_020ab40c
 #define SetSavedArtRate target_0202e5d4
 #define AppendAnimationFrame target_0202eed8
 /* NAMES END */
@@ -22,7 +22,7 @@ unsigned GetFreeObjectTileCount(SavedGameView *);
 const char *GetMessageString(void *, int);
 void CopyNameWithAlternateSuffix(SavedGameView *, const char *from, char *to, int addSuffix);
 int IsObjectAnimationNameTaken(SavedGameView *, char *name, int object, int art),
-    Strlen_020ab40c(const char *);
+    strlen(const char *);
 void SetSavedArtRate(SavedObjectView *, int art, int rate);
 int AppendAnimationFrame(SavedGameView *, int object, int art);
 }
@@ -53,7 +53,7 @@ extern "C" int CreateObjectAnimation(SavedGameView *game, int volatile object,
                 break;
             if (!IsObjectAnimationNameTaken(game, savedArt->name, object, art))
                 break;
-            savedArt->name[Strlen_020ab40c(savedArt->name) - 1]++; /* the next letter */
+            savedArt->name[strlen(savedArt->name) - 1]++; /* the next letter */
             ++tries;
         }
     }

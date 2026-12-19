@@ -7,17 +7,17 @@
 #define OS_IsThreadTerminated target_02093410
 #define FreeWorkerBufferB target_02021960
 #define FreeWorkerBufferA target_0202193c
-#define DisableIrq target_02094b6c
+#define OS_DisableInterrupts target_02094b6c
 #define RequestWorkerUpdate target_02020fe4
-#define SetIrqDisableBit target_02094b80
+#define OS_RestoreInterrupts target_02094b80
 #define OS_WakeupThreadDirect target_020934dc
 #define ClearTransferEvents target_02023c3c
 /* NAMES END */
 typedef unsigned char uchar;
 #include "wwdiy/transfer_worker.h"
 extern "C" {
-int ShutDownTransferWorker(TransferWorker *), OS_IsThreadTerminated(void *), DisableIrq();
-void RequestWorkerUpdate(TransferWorker *), OS_Sleep(int), SetIrqDisableBit(int),
+int ShutDownTransferWorker(TransferWorker *), OS_IsThreadTerminated(void *), OS_DisableInterrupts();
+void RequestWorkerUpdate(TransferWorker *), OS_Sleep(int), OS_RestoreInterrupts(int),
     OS_WakeupThreadDirect(void *), ClearTransferEvents(TransferWorker *);
 /* Each frees the buffer in *slot, if any, and clears the slot. */
 void FreeWorkerBufferD(TransferWorker *, TransferFriend **),
@@ -28,8 +28,8 @@ void FreeWorkerBufferD(TransferWorker *, TransferFriend **),
 /* Interrupts are off while one of these exists. */
 struct InterruptGuard {
   int saved;
-  InterruptGuard() : saved(DisableIrq()) {}
-  ~InterruptGuard() { SetIrqDisableBit(saved); }
+  InterruptGuard() : saved(OS_DisableInterrupts()) {}
+  ~InterruptGuard() { OS_RestoreInterrupts(saved); }
 };
 
 /* Shuts an initialized worker down: keeps requesting updates until

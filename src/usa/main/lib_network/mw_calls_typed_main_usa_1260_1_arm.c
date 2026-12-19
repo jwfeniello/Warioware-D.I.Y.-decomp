@@ -1,22 +1,21 @@
+/* GameSpy ghttp: end of a SSL session. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiEncryptorSslCleanupFunc main_02058930_usa_typed
 #define gsifree target_0205122c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/gamespy.h"
 
-extern void gsifree();
+extern void gsifree(void *memory);
 
-int  main_02058930_usa_typed(void *a1, int a2)
+int ghiEncryptorSslCleanupFunc(GHIConnection *connection, GHIEncryptor *encryptor)
 {
-  if ( a2 != 0 )
-  {
-    if ( *(u32 *)a2 != 0 )
-    {
-      gsifree(*(void **)a2);
-      *(u32 *)a2 = 0;
+    if (encryptor != 0) {
+        if (encryptor->session != 0) {
+            gsifree(encryptor->session);
+            encryptor->session = 0;
+        }
+        encryptor->initialized = 0;
+        encryptor->sessionEstablished = 0;
     }
-    *(u32 *)(a2 + 8) = 0;
-    *(u32 *)(a2 + 12) = 0;
-  }
-  return 1;
+    return GHIEncryptionResult_Success;
 }
-

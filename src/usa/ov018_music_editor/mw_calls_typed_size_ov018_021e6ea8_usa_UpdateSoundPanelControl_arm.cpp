@@ -4,7 +4,7 @@
 #define gNoCallback target_020bfc00
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define IsAnimationFinished target_02047940
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -17,7 +17,7 @@ struct Flag {
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* empty callback */
 extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* RTTI of the widget classes */
-MusicWidget *DynamicCast(void *, u8 *, u8 *, int);
+MusicWidget *__dynamic_cast(void *, u8 *, u8 *, int);
 void ToggleSoundSubPanel(NoteEditor *, int);
 int IsAnimationFinished(void *);
 }
@@ -30,7 +30,7 @@ int IsAnimationFinished(void *);
 extern "C" void UpdateSoundPanelControl(NoteEditor *editor,
                                         MusicWidget *control) {
   if (control)
-    control = DynamicCast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    control = __dynamic_cast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   if ((((Flag *)&control->motionFlags)->active) && ((MusicMotion *)control->motion)->time <= 0)
     ToggleSoundSubPanel(editor, 0);
   if (((Flag *)&control->motionFlags)->active)

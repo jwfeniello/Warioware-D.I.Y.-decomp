@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructOrbulonStage ov024_021e80a8_usa_m2c_consensus_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructTilemap target_02008c18
 #define DestructTilemap target_02008c44
 #define DestructSprite target_02012898
@@ -31,7 +31,7 @@ void *ConstructOrbulonLabel(void *);  /* in fact a CActiveMessage, a text label 
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
 void ConstructTilemap(void *);
-void ConstructArrayElements(void *, int count, int size, void *construct, void *destruct);
+void __cxa_vec_ctor(void *, int count, int size, void *construct, void *destruct);
 
 /* Orbulon's stage: the constructor. Constructs the play scene and the
  * members; nothing is loaded yet (OrbulonStage_SetUp does). */
@@ -42,53 +42,53 @@ void *ConstructOrbulonStage(OrbulonStage *stage) {
     stage->virtualBase = &vtable_CGPOb_021f15fc;
     *(void **)stage->play.control = &vtable_CGPOb;
     ConstructImageBuffer(&stage->blankTile);
-    ConstructArrayElements(stage->mainScreens, ORBULON_MAIN_SCREENS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->mainScreens, ORBULON_MAIN_SCREENS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->subScreens, ORBULON_SUB_SCREENS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->subScreens, ORBULON_SUB_SCREENS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->mainOpen, ORBULON_MAIN_OPEN_STEPS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->mainOpen, ORBULON_MAIN_OPEN_STEPS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->subOpen, ORBULON_SUB_OPEN_STEPS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->subOpen, ORBULON_SUB_OPEN_STEPS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->mainOpenRed, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->mainOpenRed, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->subOpenRed, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->subOpenRed, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->mainOpenViolet, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->mainOpenViolet, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->subOpenViolet, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->subOpenViolet, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
     ConstructTilemap(&stage->newsMainScreen);
     ConstructTilemap(&stage->newsSubScreen);
-    ConstructArrayElements(stage->heightDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
+    __cxa_vec_ctor(stage->heightDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&stage->rocket);
-    ConstructArrayElements(stage->loosePart, 2, sizeof(SceneSprite), ConstructSpriteB,
+    __cxa_vec_ctor(stage->loosePart, 2, sizeof(SceneSprite), ConstructSpriteB,
                            DestructSprite);
     ConstructSpriteB(&stage->live);
     ConstructSpriteB(&stage->metres);
-    ConstructArrayElements(stage->boosters, 4, sizeof(SceneSprite), ConstructSpriteB,
+    __cxa_vec_ctor(stage->boosters, 4, sizeof(SceneSprite), ConstructSpriteB,
                            DestructSprite);
     ConstructSpriteB(&stage->smokePuff);
     ConstructSpriteB(&stage->burst);
-    ConstructArrayElements(stage->flames, 2, sizeof(SceneSprite), ConstructSpriteB,
+    __cxa_vec_ctor(stage->flames, 2, sizeof(SceneSprite), ConstructSpriteB,
                            DestructSprite);
     ConstructSpriteB(&stage->caption);
     ConstructSpriteB(&stage->ticker);
-    ConstructArrayElements(stage->demoImages, ORBULON_DEMO_IMAGES, sizeof(CanvasSurface),
+    __cxa_vec_ctor(stage->demoImages, ORBULON_DEMO_IMAGES, sizeof(CanvasSurface),
                            ConstructImageBuffer, DestructImageBuffer);
     ConstructTilemap(&stage->logoScreen);
-    ConstructArrayElements(stage->demoScreens, ORBULON_DEMO_SCREENS, sizeof(BgLayer),
+    __cxa_vec_ctor(stage->demoScreens, ORBULON_DEMO_SCREENS, sizeof(BgLayer),
                            ConstructTilemap, DestructTilemap);
     ConstructSpriteB(&stage->demoLive);
     ConstructSpriteB(&stage->demoCloud);
     ConstructSpriteB(&stage->reporter);
     ConstructSpriteB(&stage->subtitleBand);
-    ConstructArrayElements(stage->demoRocket, 2, sizeof(SceneSprite), ConstructSpriteB,
+    __cxa_vec_ctor(stage->demoRocket, 2, sizeof(SceneSprite), ConstructSpriteB,
                            DestructSprite);
     ConstructSpriteB(&stage->oinker);
     ConstructSpriteB(&stage->demoSmoke);
-    ConstructArrayElements(stage->demoOrbulon, 2, sizeof(SceneSprite), ConstructSpriteB,
+    __cxa_vec_ctor(stage->demoOrbulon, 2, sizeof(SceneSprite), ConstructSpriteB,
                            DestructSprite);
     ConstructSpriteB(&stage->liftoff);
     ConstructSpriteB(&stage->demoPuff);

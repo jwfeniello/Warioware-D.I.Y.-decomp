@@ -1,161 +1,191 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DisableMainExtPaletteAlt main_02090dfc_usa_m2c
-#define DisableSubBgExtPalette main_02090ca8_usa_m2c
-#define DisableMainDisplayCaptureAlt main_02090dd8_usa_m2c
-#define ClearIrqFlag_021d45b4 main_02090e98_usa_m2c
-#define ClearIrqFlag_021d45b2 main_02090e84_usa_m2c
-#define DisableSubBgExtPaletteAlt main_02090ed4_usa_m2c
-#define GetHeaderU16_14 main_02090f2c_usa_m2c
-#define ClearIrqFlag_021d45a8 main_02090e20_usa_m2c
-#define ClearIrqFlag_021d45a6 main_02090e5c_usa_m2c
-#define ClearIrqFlag_021d45a4 main_02090dc4_usa_m2c
-#define ClearIrqFlag_021d45a2 main_02090db0_usa_m2c
-#define GetHeaderU16_12 main_02090f1c_usa_m2c
-#define SetBlendFadeBrightness main_02091460_usa_m2c
-#define GetHeaderU16_02 main_02090efc_usa_m2c
-#define DisableSubObjExtPaletteAlt main_02090eac_usa_m2c
-#define ClearIrqFlag_021d45ac main_02090e48_usa_m2c
-#define SetDisplayBlendParams main_02091418_usa_m2c
-#define ClearIrqFlag_021d45aa main_02090e34_usa_m2c
+#define GX_DisableBankForOBJExtPltt main_02090dfc_usa_m2c
+#define GX_ResetBankForSubOBJExtPltt main_02090ca8_usa_m2c
+#define GX_DisableBankForBGExtPltt main_02090dd8_usa_m2c
+#define GX_DisableBankForSubOBJ main_02090e98_usa_m2c
+#define GX_DisableBankForSubBG main_02090e84_usa_m2c
+#define GX_DisableBankForSubOBJExtPltt main_02090ed4_usa_m2c
+#define GX_GetBankForSubOBJ main_02090f2c_usa_m2c
+#define GX_DisableBankForTex main_02090e20_usa_m2c
+#define GX_DisableBankForARM7 main_02090e5c_usa_m2c
+#define GX_DisableBankForOBJ main_02090dc4_usa_m2c
+#define GX_DisableBankForBG main_02090db0_usa_m2c
+#define GX_GetBankForSubBG main_02090f1c_usa_m2c
+#define G2x_ChangeBlendBrightness_ main_02091460_usa_m2c
+#define GX_GetBankForBG main_02090efc_usa_m2c
+#define GX_DisableBankForSubBGExtPltt main_02090eac_usa_m2c
+#define GX_DisableBankForClearImage main_02090e48_usa_m2c
+#define G2x_SetBlendBrightnessExt_ main_02091418_usa_m2c
+#define GX_DisableBankForTexPltt main_02090e34_usa_m2c
 #define GX_DisableBankForLCDC main_02090e70_usa_m2c
-#define GetHeaderU16_04 main_02090f0c_usa_m2c
+#define GX_GetBankForOBJ main_02090f0c_usa_m2c
 #define disableBankForX_ target_02090cd0
-#define TakeAndProcessPendingFlags target_02090bf0
-#define ClearIrqFlag_021d45a2_bss_021d45a2 target_021d45a2
-#define ClearIrqFlag_021d45a4_bss_021d45a4 target_021d45a4
-#define ClearIrqFlag_021d45a6_bss_021d45a6 target_021d45a6
-#define ClearIrqFlag_021d45aa_bss_021d45aa target_021d45aa
-#define ClearIrqFlag_021d45ac_bss_021d45ac target_021d45ac
-#define ClearIrqFlag_021d45b2_bss_021d45b2 target_021d45b2
-#define ClearIrqFlag_021d45b4_bss_021d45b4 target_021d45b4
+#define gGXState target_021d45a0
+#define gGXBanksSubObjExtPalette target_021d45b8
+#define gGXBanksBg target_021d45a2
+#define gGXBanksObj target_021d45a4
+#define gGXBanksArm7 target_021d45a6
+#define gGXBanksTexture target_021d45a8
+#define gGXBanksTexturePalette target_021d45aa
+#define gGXBanksClearImage target_021d45ac
+#define gGXBanksBgExtPalette target_021d45ae
+#define gGXBanksObjExtPalette target_021d45b0
+#define gGXBanksSubBg target_021d45b2
+#define gGXBanksSubObj target_021d45b4
+#define gGXBanksSubBgExtPalette target_021d45b6
+#define resetBankForX_ target_02090bf0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- TakeAndProcessPendingFlags();
- disableBankForX_();
-extern u16 target_021d45a0;
-extern u16 ClearIrqFlag_021d45a2_bss_021d45a2;
-extern u16 ClearIrqFlag_021d45a4_bss_021d45a4;
-extern u16 ClearIrqFlag_021d45a6_bss_021d45a6;
-extern u16 target_021d45a8;
-extern u16 ClearIrqFlag_021d45aa_bss_021d45aa;
-extern u16 ClearIrqFlag_021d45ac_bss_021d45ac;
-extern u16 target_021d45ae;
-extern u16 target_021d45b0;
-extern u16 ClearIrqFlag_021d45b2_bss_021d45b2;
-extern u16 ClearIrqFlag_021d45b4_bss_021d45b4;
-extern u16 target_021d45b6;
-extern u16 target_021d45b8;
+#define REG_DISPCNT REG32(0x04000000)
+#define REG_DISPCNT_SUB REG32(0x04001000)
+#define DISPCNT_BG_EXT_PALETTE 0x40000000
+#define DISPCNT_OBJ_EXT_PALETTE 0x80000000
 
-void DisableMainExtPaletteAlt(void) {
-    *(s32 *)0x04000000 &= ~0x80000000;
-    disableBankForX_(&target_021d45b0);
+extern GXState gGXState;
+/* Its fields under their own names, as the code addresses them. */
+extern u16 gGXBanksBg;
+extern u16 gGXBanksObj;
+extern u16 gGXBanksArm7;
+extern u16 gGXBanksTexture;
+extern u16 gGXBanksTexturePalette;
+extern u16 gGXBanksClearImage;
+extern u16 gGXBanksBgExtPalette;
+extern u16 gGXBanksObjExtPalette;
+extern u16 gGXBanksSubBg;
+extern u16 gGXBanksSubObj;
+extern u16 gGXBanksSubBgExtPalette;
+extern u16 gGXBanksSubObjExtPalette;
+
+extern u16 resetBankForX_(u16 *banks);
+extern u16 disableBankForX_(u16 *banks);
+
+/* The GX_DisableBankFor... functions take the VRAM banks of one use away and
+ * switch them off; they return which banks these were. The extended palettes
+ * are switched off in the display control first. GX_ResetBankFor... leaves the
+ * banks mapped for the CPU instead. */
+
+u16 GX_DisableBankForOBJExtPltt(void) {
+    REG_DISPCNT &= ~DISPCNT_OBJ_EXT_PALETTE;
+    return disableBankForX_(&gGXBanksObjExtPalette);
 }
 
-void DisableSubBgExtPalette(void) {
-    *(s32 *)0x04001000 &= ~0x80000000;
-    TakeAndProcessPendingFlags(&target_021d45b8);
+u16 GX_ResetBankForSubOBJExtPltt(void) {
+    REG_DISPCNT_SUB &= ~DISPCNT_OBJ_EXT_PALETTE;
+    return resetBankForX_(&gGXBanksSubObjExtPalette);
 }
 
-void DisableMainDisplayCaptureAlt(void) {
-    *(s32 *)0x04000000 &= ~0x40000000;
-    disableBankForX_(&target_021d45ae);
+u16 GX_DisableBankForBGExtPltt(void) {
+    REG_DISPCNT &= ~DISPCNT_BG_EXT_PALETTE;
+    return disableBankForX_(&gGXBanksBgExtPalette);
 }
 
-void ClearIrqFlag_021d45b4(void) {
-    disableBankForX_(&ClearIrqFlag_021d45b4_bss_021d45b4);
+u16 GX_DisableBankForSubOBJ(void) {
+    return disableBankForX_(&gGXBanksSubObj);
 }
 
-void ClearIrqFlag_021d45b2(void) {
-    disableBankForX_(&ClearIrqFlag_021d45b2_bss_021d45b2);
+u16 GX_DisableBankForSubBG(void) {
+    return disableBankForX_(&gGXBanksSubBg);
 }
 
-void DisableSubBgExtPaletteAlt(void) {
-    *(s32 *)0x04001000 &= ~0x80000000;
-    disableBankForX_(&target_021d45b8);
+u16 GX_DisableBankForSubOBJExtPltt(void) {
+    REG_DISPCNT_SUB &= ~DISPCNT_OBJ_EXT_PALETTE;
+    return disableBankForX_(&gGXBanksSubObjExtPalette);
 }
 
-u16 GetHeaderU16_14(void) {
-    return M2C_FIELD(&target_021d45a0, u16 *, 0x14);
+/* The VRAM banks of the sub screen's sprites. */
+u16 GX_GetBankForSubOBJ(void) {
+    return gGXState.subObj;
 }
 
-void ClearIrqFlag_021d45a8(void) {
-    disableBankForX_(&target_021d45a8);
+u16 GX_DisableBankForTex(void) {
+    return disableBankForX_(&gGXBanksTexture);
 }
 
-void ClearIrqFlag_021d45a6(void) {
-    disableBankForX_(&ClearIrqFlag_021d45a6_bss_021d45a6);
+u16 GX_DisableBankForARM7(void) {
+    return disableBankForX_(&gGXBanksArm7);
 }
 
-void ClearIrqFlag_021d45a4(void) {
-    disableBankForX_(&ClearIrqFlag_021d45a4_bss_021d45a4);
+u16 GX_DisableBankForOBJ(void) {
+    return disableBankForX_(&gGXBanksObj);
 }
 
-void ClearIrqFlag_021d45a2(void) {
-    disableBankForX_(&ClearIrqFlag_021d45a2_bss_021d45a2);
+u16 GX_DisableBankForBG(void) {
+    return disableBankForX_(&gGXBanksBg);
 }
 
-u16 GetHeaderU16_12(void) {
-    return M2C_FIELD(&target_021d45a0, u16 *, 0x12);
+/* The VRAM banks of the sub screen's backgrounds. */
+u16 GX_GetBankForSubBG(void) {
+    return gGXState.subBg;
 }
 
-void SetBlendFadeBrightness(void *arg0, s32 arg1) {
-    s32 temp_r2;
-    u16 temp_r3;
+/* The blending registers of one screen. */
+typedef struct BlendRegisters {
+    u16 control;                   /* BLDCNT: planes and effect */
+    u16 alpha;                     /* BLDALPHA: two weights of 0-16 */
+    u16 brightness;                /* BLDY: 0-16 */
+} BlendRegisters;
+#define BLEND_EFFECT 0xC0
+#define BLEND_BRIGHTER 0x80
+#define BLEND_DARKER 0xC0
 
-    temp_r3 = M2C_FIELD(arg0, u16 *, 0);
-    temp_r2 = temp_r3 & 0xC0;
-    if (arg1 < 0) {
-        if (temp_r2 == 0x80) {
-            M2C_FIELD(arg0, u16 *, 0) = (u16) ((temp_r3 & ~0xC0) | 0xC0);
+/* Changes how much a screen is brightened (above 0) or darkened (below 0);
+ * the planes stay. */
+void G2x_ChangeBlendBrightness_(BlendRegisters *blend, int brightness) {
+    u16 control = blend->control;
+    int effect = control & BLEND_EFFECT;
+
+    if (brightness < 0) {
+        if (effect == BLEND_BRIGHTER) {
+            blend->control = control & ~BLEND_EFFECT | BLEND_DARKER;
         }
-        M2C_FIELD(arg0, s16 *, 4) = (s16) (0 - arg1);
+        blend->brightness = -brightness;
         return;
     }
-    if (temp_r2 == 0xC0) {
-        M2C_FIELD(arg0, u16 *, 0) = (u16) ((temp_r3 & ~0xC0) | 0x80);
+    if (effect == BLEND_DARKER) {
+        blend->control = control & ~BLEND_EFFECT | BLEND_BRIGHTER;
     }
-    M2C_FIELD(arg0, s16 *, 4) = (s16) arg1;
+    blend->brightness = brightness;
 }
 
-u16 GetHeaderU16_02(void) {
-    return M2C_FIELD(&target_021d45a0, u16 *, 2);
+/* The VRAM banks of the main screen's backgrounds. */
+u16 GX_GetBankForBG(void) {
+    return gGXState.bg;
 }
 
-void DisableSubObjExtPaletteAlt(void) {
-    *(s32 *)0x04001000 &= ~0x40000000;
-    disableBankForX_(&target_021d45b6);
+u16 GX_DisableBankForSubBGExtPltt(void) {
+    REG_DISPCNT_SUB &= ~DISPCNT_BG_EXT_PALETTE;
+    return disableBankForX_(&gGXBanksSubBgExtPalette);
 }
 
-void ClearIrqFlag_021d45ac(void) {
-    disableBankForX_(&ClearIrqFlag_021d45ac_bss_021d45ac);
+u16 GX_DisableBankForClearImage(void) {
+    return disableBankForX_(&gGXBanksClearImage);
 }
 
-void SetDisplayBlendParams(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_FIELD(arg0, s16 *, 2) = (s16) (arg3 | (arg4 << 8));
-    if (arg5 < 0) {
-        M2C_FIELD(arg0, s16 *, 0) = (s16) (arg1 | 0xC0 | (arg2 << 8));
-        M2C_FIELD(arg0, s16 *, 4) = (s16) (0 - arg5);
+/* Brightens or darkens planes; see-through sprites blend with the planes of
+ * `secondPlanes` by the two weights. */
+void G2x_SetBlendBrightnessExt_(BlendRegisters *blend, int firstPlanes, int secondPlanes, int weight1, int weight2,
+                                int brightness) {
+    blend->alpha = weight1 | (weight2 << 8);
+    if (brightness < 0) {
+        blend->control = firstPlanes | BLEND_DARKER | (secondPlanes << 8);
+        blend->brightness = -brightness;
         return;
     }
-    M2C_FIELD(arg0, s16 *, 0) = (s16) (arg1 | 0x80 | (arg2 << 8));
-    M2C_FIELD(arg0, s16 *, 4) = (s16) arg5;
+    blend->control = firstPlanes | BLEND_BRIGHTER | (secondPlanes << 8);
+    blend->brightness = brightness;
 }
 
-void ClearIrqFlag_021d45aa(void) {
-    disableBankForX_(&ClearIrqFlag_021d45aa_bss_021d45aa);
+u16 GX_DisableBankForTexPltt(void) {
+    return disableBankForX_(&gGXBanksTexturePalette);
 }
 
-void GX_DisableBankForLCDC(void) {
-    disableBankForX_(&target_021d45a0);
+/* Takes away the banks that are mapped for the CPU. */
+u16 GX_DisableBankForLCDC(void) {
+    return disableBankForX_(&gGXState.lcdc);
 }
 
-u16 GetHeaderU16_04(void) {
-    return M2C_FIELD(&target_021d45a0, u16 *, 4);
+/* The VRAM banks of the main screen's sprites. */
+u16 GX_GetBankForOBJ(void) {
+    return gGXState.obj;
 }
-

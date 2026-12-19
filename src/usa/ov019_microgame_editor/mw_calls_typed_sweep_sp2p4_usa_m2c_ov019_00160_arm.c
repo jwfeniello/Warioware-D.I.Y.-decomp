@@ -11,7 +11,7 @@
 #define QueueCanvasToVram target_01ff87cc
 #define QueueCanvasToVramDmaCopy target_01ff87fc
 #define JumpMotionToEnd target_0200d49c
-#define Copy32 target_02095540
+#define MIi_CpuCopy32 target_02095540
 #define AnimateEditorSlotControlMove target_021fd270
 #define GetCanvasPixelAddress target_02012d44
 #define ReadRuleBits target_0202d690
@@ -27,7 +27,7 @@ s32 InitCanvasSurface();
 s32 QueueCanvasToVram();
 s32 QueueCanvasToVramDmaCopy();
 s32 JumpMotionToEnd();
-s32 Copy32();
+s32 MIi_CpuCopy32();
 s32 AnimateEditorSlotControlMove();
 s32 GetSpriteTileNumber();
 s32 GetCanvasPixelAddress();
@@ -48,7 +48,7 @@ void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *editor, s32 target, s32 t
     InitCanvasSurface(EDITOR_IMAGE(editor, 4), 0x1C, heightTiles);
     size = ((volatile CanvasSurface *)EDITOR_IMAGE(editor, 4))->size;
     pixels = (s32) ((volatile CanvasSurface *)EDITOR_IMAGE(editor, 4))->pixels;
-    Copy32(GetCanvasPixelAddress(EDITOR_IMAGE(editor, 3), 0, row * CANVAS_TILE), pixels, size);
+    MIi_CpuCopy32(GetCanvasPixelAddress(EDITOR_IMAGE(editor, 3), 0, row * CANVAS_TILE), pixels, size);
     QueueCanvasToVram(EDITOR_IMAGE(editor, 4), target, tile * CANVAS_TILE_BYTES_4BPP);
 }
 
@@ -60,7 +60,7 @@ void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *editor, s32 target, s32 t
     InitCanvasSurface(EDITOR_IMAGE(editor, 5), 0x1C, heightTiles);
     size = ((volatile CanvasSurface *)EDITOR_IMAGE(editor, 5))->size;
     pixels = (s32) ((volatile CanvasSurface *)EDITOR_IMAGE(editor, 5))->pixels;
-    Copy32(GetCanvasPixelAddress(EDITOR_IMAGE(editor, 3), 0, row * CANVAS_TILE), pixels, size);
+    MIi_CpuCopy32(GetCanvasPixelAddress(EDITOR_IMAGE(editor, 3), 0, row * CANVAS_TILE), pixels, size);
     QueueCanvasToVram(EDITOR_IMAGE(editor, 5), target, tile * CANVAS_TILE_BYTES_4BPP);
 }
 

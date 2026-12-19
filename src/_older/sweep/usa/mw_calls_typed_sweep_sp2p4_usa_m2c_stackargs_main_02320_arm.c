@@ -1,3 +1,9 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiInitFixedBuffer main_02056e2c_usa_m2c_stackargs_sweep_sp2p4_natural
+#define ghiInitReadOnlyBuffer main_02056e8c_usa_m2c_stackargs_sweep_sp2p4_natural
+#define ghiCallCompletedCallback main_02057464_usa_m2c_stackargs_sweep_sp2p4_natural
+#define ghiCallProgressCallback main_020574bc_usa_m2c_stackargs_sweep_sp2p4_natural
+/* NAMES END */
 
 typedef int s32;
 typedef unsigned short u16;
@@ -7,7 +13,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-s32 main_02056e2c_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0, void *arg1, s8 *arg2, s32 arg3) {
+s32 ghiInitFixedBuffer(void *arg0, void *arg1, s8 *arg2, s32 arg3) {
     if (arg0 == NULL) {
         return 0;
     }
@@ -33,7 +39,7 @@ s32 main_02056e2c_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0, void *arg1, 
     return 1;
 }
 
-s32 main_02056e8c_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0, void *arg1, s32 *arg2, u16 arg3) {
+s32 ghiInitReadOnlyBuffer(void *arg0, void *arg1, s32 *arg2, u16 arg3) {
     if (arg0 == NULL) {
         return 0;
     }
@@ -58,7 +64,7 @@ s32 main_02056e8c_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0, void *arg1, 
     return 1;
 }
 
-void main_02057464_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0) {
+void ghiCallCompletedCallback(void *arg0) {
     M2C_UNK outgoing_0;
     s32 (*temp_ip)(s32, s32, s32, s32, M2C_UNK);
     s32 temp_r0;
@@ -83,7 +89,7 @@ void main_02057464_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0) {
     }
 }
 
-void main_020574bc_usa_m2c_stackargs_sweep_sp2p4_natural(void *arg0, u8 *arg1, u8 *arg2) {
+void ghiCallProgressCallback(void *arg0, u8 *arg1, u8 *arg2) {
     M2C_UNK outgoing_8;
     M2C_UNK outgoing_4;
     M2C_UNK outgoing_0;

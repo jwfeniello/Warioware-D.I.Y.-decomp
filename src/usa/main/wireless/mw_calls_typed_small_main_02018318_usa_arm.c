@@ -23,7 +23,7 @@
 #define FreeMpBuffer main_0201a9a0_usa_call
 #define FreeMpPacketBuffer main_0201a9c4_usa_call
 #define GetMpPacketSlot main_0201aa14_usa_body
-#define ReturnZero_02093934 target_02093934
+#define OS_IsRunOnEmulator target_02093934
 #define PM_SetAmp target_0209bc20
 #define StopMicInputSampling target_020183dc
 #define MIC_Init target_0209b074
@@ -46,7 +46,7 @@
 /* ---- Microphone (CMic with pitch detection, MicInput) ---- */
 
 void StopMicInputSampling(MicInput *mic);
-int ReturnZero_02093934(void);         /* always 0; probably "runs on a DSi" */
+int OS_IsRunOnEmulator(void);         /* always 0; probably "runs on a DSi" */
 void PM_SetAmp(int on);                /* power of the microphone's amplifier */
 void MIC_Init(void);
 void InitMicSampling(MicInput *mic, int rate, int bufferCount, int arg3, int arg4);
@@ -64,9 +64,9 @@ extern void *target_020c0904[];
 void StartMicInput(MicInput *mic)
 {
   StopMicInputSampling(mic);
-  if (ReturnZero_02093934() == 0)
+  if (OS_IsRunOnEmulator() == 0)
     PM_SetAmp(0);
-  if (ReturnZero_02093934() == 0) {
+  if (OS_IsRunOnEmulator() == 0) {
     MIC_Init();
     PM_SetAmp(1);
   }
@@ -78,7 +78,7 @@ void StartMicInput(MicInput *mic)
 void StopMicInput(MicInput *mic)
 {
   StopMicInputSampling(mic);
-  if (ReturnZero_02093934() == 0)
+  if (OS_IsRunOnEmulator() == 0)
     PM_SetAmp(0);
 }
 
@@ -112,7 +112,7 @@ MicInput *ConstructMicInput(MicInput *mic)
 MicInput *DestructMicInput(MicInput *mic)
 {
   StopMicInputSampling(mic);
-  if (ReturnZero_02093934() == 0)
+  if (OS_IsRunOnEmulator() == 0)
     PM_SetAmp(0);
   mic->vtable = gMicVtable;
   FreeMicSampling(mic);

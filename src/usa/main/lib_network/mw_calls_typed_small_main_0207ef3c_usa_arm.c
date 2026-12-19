@@ -1,14 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define pad_mem main_0207ef3c_usa_call
+#define resolve_sub main_0207f9f4_usa_call
 #define SSLi_Rc4Crypt main_02081574_usa_call
 #define update_digest main_02081a2c_usa_call
 #define CPSi_SslConnect main_020826c0_usa_call
 #define CPSi_md5_init main_02083160_usa_call
 #define CPSi_sha1_init main_02083a20_usa_call
+#define CPSi_big_sign main_02083ccc_usa_call
+#define get48bits_2 main_0208421c_usa
 #define WCM_GetPhase main_020856c0_usa_call
+#define WCMi_GetSystemWork main_0208578c_usa
 #define WcmInitOption main_02085a54_usa_body
 #define WcmKeepAliveAlarm main_02085ca8_usa_call
+#define gWcmWork target_021cf50c
 #define MI_CpuFill8 target_0209561c
+#define CPS_SocDatagramMode target_0207df64
 #define CPS_SocBind target_0207df90
 #define CPS_SocUse target_0207dff0
 #define CPS_SocRelease target_0207e024
@@ -18,175 +24,193 @@
 #define CPSi_md5_calc target_020831a8
 #define CPSi_sha1_calc target_02083a74
 #define CPSi_rc4_crypt target_02083c38
+#define count_digits target_02083ca4
 #define WCMi_ResetKeepAliveAlarm target_02085c34
 #define WCMi_CpsifSendNullPacket target_02087150
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+/* CPS: DHCP and DNS helpers; SSL: start of a connection, the hashes and big
+ * numbers; WCM: state of the access point connection. */
+#include "wwdiy/net_stack.h"
 
-extern int target_0207df64();
+/* The build resolves calls by address, so a call to a function of this very
+ * file goes through these names. */
+#define CallCPSi_md5_init target_02083160
+#define CallCPSi_sha1_init target_02083a20
+
+extern int CPS_SocDatagramMode();
 extern int CPS_SocBind();
 extern int CPS_SocUse();
 extern int CPS_SocRelease();
 extern int CPSi_TcpConnectRaw();
 extern int resolve_common();
 extern int ssl_connect_try();
-extern int target_02083160();
+extern int CallCPSi_md5_init();
 extern int CPSi_md5_calc();
-extern int target_02083a20();
+extern int CallCPSi_sha1_init();
 extern int CPSi_sha1_calc();
 extern int CPSi_rc4_crypt();
-extern int target_02083ca4();
+extern int count_digits();
 extern int WCMi_ResetKeepAliveAlarm();
 extern int WCMi_CpsifSendNullPacket();
-extern int DisableIrq();
-extern int SetIrqDisableBit();
+extern int OS_DisableInterrupts();
+extern int OS_RestoreInterrupts();
 extern int MI_CpuFill8();
+extern WcmWork *gWcmWork;
 
-int  pad_mem(int a1, unsigned int a2, int a3, unsigned int a4)
+#define DNS_TYPE_ADDRESS 1
+
+/* Fills up to `size` bytes with `value` when `used` is less; returns the end
+ * (`at` is the address after the bytes used). */
+int pad_mem(int value, unsigned int size, int at, unsigned int used)
 {
-  int v4;
-  unsigned int v5;
+  int end;
+  unsigned int rest;
 
-  v4 = a3;
-  if ( a4 < a2 )
+  end = at;
+  if ( used < size )
   {
-    v5 = a2 - a4;
-    MI_CpuFill8(a3, a1, a2 - a4);
-    v4 += v5;
+    rest = size - used;
+    MI_CpuFill8(at, value, size - used);
+    end += rest;
   }
-  return v4;
+  return end;
 }
 
-int  main_0207f9f4_usa_call(unsigned char *a1, int a2, int a3)
+/* Asks one DNS server for the address of `name`; -1 without a server. */
+int resolve_sub(unsigned char *name, int serverIp, int argument)
 {
-  int v7;
+  int ip;
 
-  if ( a2 == 0 )
+  if ( serverIp == 0 )
     return -1;
   CPS_SocUse();
-  target_0207df64();
-  CPS_SocBind(0, 53, a2);
-  v7 = resolve_common(a1, 1, a3, 0, 0);
+  CPS_SocDatagramMode();
+  CPS_SocBind(0, DNS_PORT, serverIp);
+  ip = resolve_common(name, DNS_TYPE_ADDRESS, argument, 0, 0);
   CPS_SocRelease();
-  return v7;
+  return ip;
 }
 
-int  SSLi_Rc4Crypt(int a1, int a2, int a3)
+/* Deciphers received data in place. */
+int SSLi_Rc4Crypt(SslConnection *connection, u8 *data, int length)
 {
-  CPSi_rc4_crypt(a1 + 480);
-  return a3;
+  CPSi_rc4_crypt(&connection->receiveCipher);
+  return length;
 }
 
-int  update_digest(int a1, int a2, int a3)
+/* Adds a handshake message to the two hashes that "finished" proves. */
+int update_digest(SslConnection *connection, u8 *data, int length)
 {
-  CPSi_sha1_calc(a1 + 748, a2, a3);
-  return CPSi_md5_calc(a1 + 932, a2, a3);
+  CPSi_sha1_calc(&connection->sha1, data, length);
+  return CPSi_md5_calc(&connection->md5, data, length);
 }
 
-int  CPSi_SslConnect(int a1)
+/* Connects as a client: TCP first, unless that is done, then the SSL
+ * handshake. 0 on success. */
+int CPSi_SslConnect(CpsSocket *socket)
 {
-  int v2;
+  SslConnection *connection;
 
-  v2 = *(u32 *)(a1 + 12);
-  if ( *(u8 *)(a1 + 8) != 4 && CPSi_TcpConnectRaw(a1) != 0 )
+  connection = socket->ssl;
+  if ( socket->state != CPS_STATE_ESTABLISHED && CPSi_TcpConnectRaw(socket) != 0 )
     return 1;
-  *(u8 *)(v2 + 1109) = 0;
-  *(u32 *)(v2 + 468) = 0;
-  *(u8 *)(v2 + 1108) = 0;
-  target_02083a20(v2 + 748);
-  target_02083160(v2 + 932);
-  return ssl_connect_try(a1);
+  connection->state = SSL_STATE_START;
+  connection->receiveMac = 0;
+  connection->isServer = 0;
+  CallCPSi_sha1_init(&connection->sha1);
+  CallCPSi_md5_init(&connection->md5);
+  return ssl_connect_try(socket);
 }
 
-int  CPSi_md5_init(u32 *a1)
+/* Start values of the two hashes. */
+int CPSi_md5_init(Md5Context *context)
 {
-  int v2;
-  int v3;
-  int result;
+  int b;
+  int c;
+  int d;
 
-  MI_CpuFill8(a1, 0, 88);
-  v2 = 0xefcdab89u;
-  *a1 = 0x67452301u;
-  v3 = 0x98badcfeu;
-  a1[1] = v2;
-  result = 0x10325476u;
-  a1[2] = v3;
-  a1[3] = result;
-  return result;
+  MI_CpuFill8(context, 0, sizeof(Md5Context));
+  b = 0xefcdab89u;
+  context->state[0] = 0x67452301u;
+  c = 0x98badcfeu;
+  context->state[1] = b;
+  d = 0x10325476u;
+  context->state[2] = c;
+  context->state[3] = d;
+  return d;
 }
 
-int  CPSi_sha1_init(u32 *a1)
+int CPSi_sha1_init(Sha1Context *context)
 {
-  int v2;
-  int v3;
-  int v4;
-  int result;
+  int b;
+  int c;
+  int d;
+  int e;
 
-  MI_CpuFill8(a1, 0, 92);
-  v2 = 0xefcdab89u;
-  *a1 = 0x67452301u;
-  v3 = 0x98badcfeu;
-  a1[1] = v2;
-  v4 = 0x10325476u;
-  a1[2] = v3;
-  result = 0xc3d2e1f0u;
-  a1[3] = v4;
-  a1[4] = result;
-  return result;
+  MI_CpuFill8(context, 0, sizeof(Sha1Context));
+  b = 0xefcdab89u;
+  context->state[0] = 0x67452301u;
+  c = 0x98badcfeu;
+  context->state[1] = b;
+  d = 0x10325476u;
+  context->state[2] = c;
+  e = 0xc3d2e1f0u;
+  context->state[3] = d;
+  context->state[4] = e;
+  return e;
 }
 
-int  main_02083ccc_usa_call(int a1, int a2)
+/* Sign of a big number of `size` 16-bit digits: -1, 0 or 1. */
+int CPSi_big_sign(u16 *number, int size)
 {
-  if ( (*(u16 *)(a1 + 2 * (a2 - 1)) & 0x8000) != 0 )
+  if ( (number[size - 1] & 0x8000) != 0 )
     return -1;
   else
-    return target_02083ca4(a1, a2) != 0;
+    return count_digits(number, size) != 0;
 }
 
-u32 main_0208421c_usa(u32 arg0)
+/* Two digits, going down from `digit`, as bits 47 to 16 of a 64-bit number.
+ * The upper word is returned in r1, where reading `high` leaves it: written
+ * as one 64-bit value it compiles differently. */
+u32 get48bits_2(volatile u16 *digit)
 {
-    u32 v0 = *(volatile u16 *)arg0;
-    u32 v1 = *(volatile u16 *)(arg0 + -2u);
-    return (v1 << 16);
+    u32 high = digit[0];
+    u32 low = digit[-1];
+    return (low << 16);
 }
 
-int  WCM_GetPhase(int a1)
+/* Where the connection to the access point stands (WCM_PHASE_*); 0 before
+ * the library is started. */
+int WCM_GetPhase(int unused)
 {
-  int v1;
-  int v2;
+  int irq;
+  int phase;
 
-  v1 = DisableIrq(a1);
-  v2 = 0;
-  if ( *(u32 *)0x21cf50cu != 0 )
-    v2 = *(u32 *)(*(u32 *)0x21cf50cu + 8800);
-  SetIrqDisableBit(v1);
-  return v2;
+  irq = OS_DisableInterrupts(unused);
+  phase = 0;
+  if ( gWcmWork != 0 )
+    phase = gWcmWork->phase;
+  OS_RestoreInterrupts(irq);
+  return phase;
 }
 
-u32 main_0208578c_usa(void)
+WcmWork *WCMi_GetSystemWork(void)
 {
-    u32 v0 = *(volatile u32 *)0x21cf50cu;
-    return v0;
+    return gWcmWork;
 }
 
-u32 WcmInitOption(void)
+void WcmInitOption(void)
 {
-    u32 v0 = *(volatile u32 *)0x21cf50cu;
-    *(volatile u32 *)((v0 + 0x2000u) + 0x264u) = 0xaaa082u;
-    return (v0 + 0x2000u);
+    gWcmWork->option = WCM_DEFAULT_OPTION;
 }
 
+/* Alarm: sends an empty packet so that the access point keeps us. */
 int WcmKeepAliveAlarm()
 {
-  int v0;
+  int result;
 
-  v0 = WCMi_CpsifSendNullPacket();
-  return WCMi_ResetKeepAliveAlarm(v0);
+  result = WCMi_CpsifSendNullPacket();
+  return WCMi_ResetKeepAliveAlarm(result);
 }

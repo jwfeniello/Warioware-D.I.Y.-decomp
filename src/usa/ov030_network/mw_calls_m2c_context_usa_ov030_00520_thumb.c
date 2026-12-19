@@ -1,22 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AOSS_Recvfrom ov030_02224ec0_usa_context
+#define AOSS_Sendto ov030_02224f28_usa_context
 #define SOC_RecvFrom target_0207a6cc
 #define SOC_SendTo target_0207a780
 /* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-typedef int s32;
-typedef signed char s8;
+void SOC_RecvFrom();
+void SOC_SendTo();
 
- SOC_RecvFrom();
- SOC_SendTo();
+/* Socket calls with the address length in its first byte. */
 
-void AOSS_Recvfrom(s8 *arg0, s32 *arg1, s32 arg2, s32 arg3, s8 *arg4, s32 *arg5) {
-    *arg4 = (s8) *arg5;
-    SOC_RecvFrom((s32) arg0, (s32) arg1, arg2, arg3, arg4);
+void AOSS_Recvfrom(s32 socket, void *buffer, s32 size, s32 flags, s8 *from, s32 *fromLength) {
+    *from = (s8) *fromLength;
+    SOC_RecvFrom(socket, buffer, size, flags, from);
 }
 
-void ov030_02224f28_usa_context(s8 *arg0, s32 arg1, s32 arg2, s32 arg3, s8 *arg4, s32 arg5) {
-    *arg4 = (s8) arg5;
-    SOC_SendTo((s32) arg0, arg1, arg2, arg3, arg4);
+void AOSS_Sendto(s32 socket, const void *buffer, s32 size, s32 flags, s8 *to, s32 toLength) {
+    *to = (s8) toLength;
+    SOC_SendTo(socket, buffer, size, flags, to);
 }
-

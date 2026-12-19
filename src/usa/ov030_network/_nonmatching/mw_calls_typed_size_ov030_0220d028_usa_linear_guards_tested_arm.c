@@ -1,24 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define Copy32 target_02095540
+#define SetDataListTail ov030_0220d028_usa_linear_guards
+#define MIi_CpuCopy32 target_02095540
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/dwc_core.h"
 
-extern void Copy32(u32, u32, u32);
+extern void MIi_CpuCopy32(AcBeacon *, AcBeacon *, u32);
 
-void ov030_0220d028_usa_linear_guards(u8 arg0, void * arg1, u8 arg2, void * arg3) {
-    u16 value0;
-    u8 value1;
-    *(u8 *)((((u32)arg3) + 0x46d)) = arg0;
-    value0 = *(u16 *)((((u32)arg1) + 0x2));
-    if (((u32)((value0 & 2)) == (u32)(0))) {
+/* Writes a beacon into the spare candidate at the end of the list. */
+void SetDataListTail(u8 type, AcBeacon *beacon, u8 channel, AcSearchWork *search) {
+    u16 rssi;
+
+    search->candidates[AC_CANDIDATE_MAX].type = type;
+    rssi = beacon->rssi;
+    if ((u32)(rssi & 2) == 0) {
     }
-    *(u8 *)((((u32)arg3) + 0x46e)) = ((((u32)((value0 & 2)) == (u32)(0)) ? (((s32)(value0) >> 2) + 0x19) : ((s32)(value0) >> 2)) & 0xffu);
-    value1 = *(u8 *)((((u32)arg3) + 0x46f));
-    *(u8 *)((((u32)arg3) + 0x46f)) = ((value1 & ~ 0x7fu) | (arg2 & 0x7fu));
-    Copy32(((u32)arg1), (((u32)arg3) + 0xbf0), 0xc0u);
+    search->candidates[AC_CANDIDATE_MAX].rssi = ((u32)(rssi & 2) == 0 ? ((s32)rssi >> 2) + 0x19 : (s32)rssi >> 2) & 0xffu;
+    search->candidates[AC_CANDIDATE_MAX].channel = channel;
+    MIi_CpuCopy32(beacon, &search->beacons[AC_CANDIDATE_MAX], sizeof(AcBeacon));
     return;
 }
-

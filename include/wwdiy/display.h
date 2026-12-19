@@ -484,8 +484,8 @@ typedef struct DisplaySpriteControl {
             unsigned char imagePadCA[0xE0 - 0xCA];
             const void *cells;        /* 0xE0 SetSpriteAnimParams */
             const void *animations;   /* 0xE4 the animation bank (SetSpriteAnimParams) */
-            /* 0xE8 the frame timer of the image (UpdateNodeIfChanged,
-             * ResetNodeAndUpdate, RestartSpriteImageAnimation). */
+            /* 0xE8 the frame timer of the image (NNS_G2dTickCellAnimation,
+             * NNS_G2dRestartCellAnimation, RestartSpriteImageAnimation). */
             unsigned char frameTimer[8];
             int imageF0;              /* 0xF0 cleared when the keyframe animation changes */
             unsigned char imagePadF4[0x100 - 0xF4];

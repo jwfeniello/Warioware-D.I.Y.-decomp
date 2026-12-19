@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitCanvasBurstEffect main_020162e4_usa_implicit_call_values
 #define FreeHeapLocked target_0200274c
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define AllocWithFlags target_02002730
 /* NAMES END */
 #include "wwdiy/canvas.h"
 
 void FreeHeapLocked(void *block);
-void MemFill32(unsigned int value, void *destination, int size);
+void MIi_CpuClearFast(unsigned int value, void *destination, int size);
 void *AllocWithFlags(int size, int flags);
 
 /* Entries of the two tables per 16 pixels of width (at least one group). */
@@ -56,6 +56,6 @@ void InitCanvasBurstEffect(CanvasBitmap *canvas, int fillColor) {
     effect->rowBytes = count;
     canvas->buffers[0] = AllocWithFlags(count * 4, 0);
     canvas->buffers[1] = AllocWithFlags(effect->rowBytes * 4, 0);
-    MemFill32(0, canvas->buffers[0], effect->rowBytes * 4);
-    MemFill32(0, canvas->buffers[1], effect->rowBytes * 4);
+    MIi_CpuClearFast(0, canvas->buffers[0], effect->rowBytes * 4);
+    MIi_CpuClearFast(0, canvas->buffers[1], effect->rowBytes * 4);
 }

@@ -446,7 +446,7 @@ enum StaffPauseSprite {
 #define STAFF_SOUND_RESUME 0x1F
 #define STAFF_SOUND_EFFECTS 0          /* StaffRoll.sounds */
 #define STAFF_SOUND_PEN_HANDLE 1
-#define STAFF_SOUND_FULL_TRACKS 0xFFFF /* track mask of SndPlayerSetTrackPan/Pitch */
+#define STAFF_SOUND_FULL_TRACKS 0xFFFF /* track mask of NNS_SndPlayerSetTrackPan/Pitch */
 #define STAFF_PAN_CENTER 128           /* pan = x - 128, clamped to -128..127 */
 #define STAFF_PITCH_CENTER_Y 96        /* pitch = (96 - y) * 8 */
 

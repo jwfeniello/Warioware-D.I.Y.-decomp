@@ -1,77 +1,67 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DownloadStartup ov030_02249238_usa_DownloadStartup
+#define DWCi_NdStartup ov030_02249238_usa_DownloadStartup
+#define gNd target_02256694
+#define nd_strAlloc target_022491ec
+#define gNdGameCodeText target_022566c8
 #define DWCi_Ndi_encodeBASE64 target_02248fcc
+#define gNdPasswordText target_02256700
 #define DWCi_Ndi_getMacAddress target_0224a6a8
+#define gNdMacAddressText target_022566d4
+#define DWCi_Ndi_getUserAgent target_02249614
+#define gNdUserAgent target_0225671c
+#define DWCi_Ndi_initHttpCallback target_0224a5f4
+#define DWCi_Ndi_initLockGlobal target_0224a5b0
+#define NHTTP_Startup target_02245930
+#define DWCi_Ndi_getApInfo target_02249488
+#define gNdApInfoText target_022566e8
+#define DWCi_Ndi_freeLockGlobal target_0224a5c8
 /* NAMES END */
-typedef unsigned char u8;
-typedef void *(*Alloc)(int, int);
-typedef void (*Free)(void *);
-struct Settings {
-  int pad, thread;
-  char *second;
-  Alloc alloc;
-  char *first;
-  int active;
-  void *callback;
-  int error;
-  Free release;
-  int index;
-  char *attrs[3];
-};
-extern "C" {
-extern Settings target_02256694;
-extern char target_022566d4[], target_0225671c[], target_022566c8[],
-    target_02256700[], target_022566e8[];
-void DWCi_Ndi_getMacAddress(char *), target_02249614(char *);
-char *target_022491ec(char *);
-int DWCi_Ndi_encodeBASE64(char *, char *, int);
-int target_0224a5f4(), target_0224a5b0(), target_02245930(Alloc, Free, int),
-    target_02249488(char *);
-void target_0224a5c8();
-int target_02248f04(u8 *, u8 *, int), target_02248f4c(int);
-}
-extern "C" int DownloadStartup(Alloc alloc, Free release,
-                                                  char *url, char *token,
-                                                  char *game, char *secret,
-                                                  void *callback) {
-  target_02256694.alloc = alloc;
-  target_02256694.release = release;
-  target_02256694.callback = callback;
-  target_02256694.error = 0;
-  target_02256694.attrs[0] = 0;
-  target_02256694.attrs[1] = 0;
-  target_02256694.attrs[2] = 0;
-  target_02256694.thread = 0;
-  target_02256694.index = -1;
-  target_02256694.second = 0;
-  target_02256694.first = 0;
-  DWCi_Ndi_getMacAddress(target_022566d4);
-  target_02249614(target_0225671c);
-  target_02256694.first = target_022491ec(url);
-  if (!target_02256694.first)
-    goto mem;
-  target_02256694.second = target_022491ec(token);
-  if (!target_02256694.second)
-    goto mem;
-  target_022566c8[DWCi_Ndi_encodeBASE64(target_022566c8, game, 4)] = 0;
-  target_02256700[DWCi_Ndi_encodeBASE64(target_02256700, secret, 16)] = 0;
-  if (target_0224a5f4() && target_0224a5b0()) {
-    if (target_02245930(alloc, release, 10)) {
-      target_02256694.thread = target_02249488(target_022566e8);
-      target_02256694.active = 1;
-      return 1;
+#include "wwdiy/dwc_move.h"
+
+/* Starts the download client: the server's address, the login token, the game
+ * code (4 characters) and the password (16), and what every request sends
+ * along. Returns 0 on failure, gNd.error tells why. */
+extern "C" int DWCi_NdStartup(NetAlloc alloc, NetFree free, const char *url, const char *token,
+                              const char *gameCode, const char *password, NdCallback callback)
+{
+    gNd.alloc = alloc;
+    gNd.free = free;
+    gNd.callback = callback;
+    gNd.error = ND_ERROR_NONE;
+    gNd.attrs[0] = 0;
+    gNd.attrs[1] = 0;
+    gNd.attrs[2] = 0;
+    gNd.hasApInfo = 0;
+    gNd.requestId = -1;
+    gNd.token = 0;
+    gNd.url = 0;
+    DWCi_Ndi_getMacAddress(gNdMacAddressText);
+    DWCi_Ndi_getUserAgent(gNdUserAgent);
+    gNd.url = nd_strAlloc(url);
+    if (!gNd.url)
+        goto noMemory;
+    gNd.token = nd_strAlloc(token);
+    if (!gNd.token)
+        goto noMemory;
+    gNdGameCodeText[DWCi_Ndi_encodeBASE64(gNdGameCodeText, gameCode, 4)] = 0;
+    gNdPasswordText[DWCi_Ndi_encodeBASE64(gNdPasswordText, password, 16)] = 0;
+    if (DWCi_Ndi_initHttpCallback() && DWCi_Ndi_initLockGlobal()) {
+        if (NHTTP_Startup(alloc, free, 10)) {
+            gNd.hasApInfo = DWCi_Ndi_getApInfo(gNdApInfoText);
+            gNd.running = 1;
+            return 1;
+        }
+        DWCi_Ndi_freeLockGlobal();
     }
-    target_0224a5c8();
-  }
-  target_02256694.release(target_02256694.second);
-  target_02256694.release(target_02256694.first);
-  target_02256694.error = 8;
-  return 0;
-mem:
-  if (target_02256694.second)
-    target_02256694.release(target_02256694.second);
-  if (target_02256694.first)
-    target_02256694.release(target_02256694.first);
-  target_02256694.error = 1;
-  return 0;
+    gNd.free(gNd.token);
+    gNd.free(gNd.url);
+    gNd.error = ND_ERROR_SYSTEM;
+    return 0;
+noMemory:
+    if (gNd.token)
+        gNd.free(gNd.token);
+    if (gNd.url)
+        gNd.free(gNd.url);
+    gNd.error = ND_ERROR_MEMORY;
+    return 0;
 }

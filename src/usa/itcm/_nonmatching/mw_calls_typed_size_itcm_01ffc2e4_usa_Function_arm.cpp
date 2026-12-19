@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMicrogameObjectMotion itcm_01ffc2e4_usa_Function
-#define Abs_020a7c48 target_020a7c48
+#define abs target_020a7c48
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define _s32_div_f target_020b3f68
 #define FindMicrogameObjectContact target_01ffd500
@@ -31,7 +31,7 @@ int NextMicrogameRandomValue(RandomState *rng);
 int RandomRangeInclusive_01ff80b4(RandomState *rng, int lo, int hi);
 int FX_Atan2(int y, int x);
 int FindMicrogameObjectContact(MicrogameRuntime *runtime, int idx, int *out);
-int Abs_020a7c48(int v);
+int abs(int v);
 int WaitSqrtResult(void);
 
 extern s32 gMicrogameSpeeds[];   // 20.12 pixels per tick, by speed setting
@@ -306,14 +306,14 @@ extern "C" void UpdateMicrogameObjectMotion(MicrogameRuntime *runtime, int idx)
                     o->x = cx;
                     o->velocityX = 0;
                 } else if (x < cx) {
-                    o->velocityX = Abs_020a7c48(vx);
+                    o->velocityX = abs(vx);
                 } else if (x > cx) {
-                    o->velocityX = -Abs_020a7c48(vx);
+                    o->velocityX = -abs(vx);
                 }
             } else if (leftOut) {
-                o->velocityX = Abs_020a7c48(vx);
+                o->velocityX = abs(vx);
             } else if (rightOut) {
-                o->velocityX = -Abs_020a7c48(vx);
+                o->velocityX = -abs(vx);
             }
 
             // Off the ground: jump so that it rises to the top of the area.
@@ -327,11 +327,11 @@ extern "C" void UpdateMicrogameObjectMotion(MicrogameRuntime *runtime, int idx)
             if (!ignoreOthers && FindMicrogameObjectContact(runtime, idx, &hitIdx)) {
                 SET_HIT(hitIdx);
                 if (away >= 0x6000 && away <= 0xa000) {
-                    o->velocityX = -Abs_020a7c48(o->velocityX);
+                    o->velocityX = -abs(o->velocityX);
                     return;
                 }
                 if (away >= 0xe000 || away <= 0x2000) {
-                    o->velocityX = Abs_020a7c48(o->velocityX);
+                    o->velocityX = abs(o->velocityX);
                     return;
                 }
                 if (away >= 0xa000 && away <= 0xe000) {

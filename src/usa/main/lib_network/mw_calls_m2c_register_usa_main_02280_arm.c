@@ -1,46 +1,42 @@
+/* GameSpy common: the XML reader. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define gsifree target_0205122c
+#define gsXmlCreateStreamReader main_0205508c_usa_m2c_register
 #define ArrayNew target_0204f760
+#define gsifree target_0205122c
 #define ArrayFree target_0204f7b8
 #define gsimalloc target_020511fc
+#define gsXmlMoveToStart target_02056620
+#define gsiXmlUtilElementFree target_020551f0
+#define gsiXmlUtilAttributeFree target_020551f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
 
- ArrayFree();
- gsifree();
- target_02056620();
-s16 gsimalloc();
-s32 ArrayNew();
-void target_020551f0();
-void target_020551f4();
+void ArrayFree(GSArray *array);
+GSArray *ArrayNew(int elementSize, int count, void (*freeElement)(void *));
+void *gsimalloc(unsigned int size);
+void gsifree(void *memory);
+void gsXmlMoveToStart(GSXmlReader *reader);
+void gsiXmlUtilElementFree(void *element);
+void gsiXmlUtilAttributeFree(void *attribute);
 
-s16 main_0205508c_usa_m2c_register(void) {
-    s16 var_r4;
-    s32 temp_r0;
-    s32 temp_r0_2;
+/* Creates an empty reader; NULL without memory. */
+GSXmlReader *gsXmlCreateStreamReader(void)
+{
+    GSXmlReader *reader = gsimalloc(sizeof(GSXmlReader));
 
-    var_r4 = gsimalloc(0x10);
-    if (var_r4 == 0) {
+    if (reader == 0)
+        return 0;
+    reader->elements = ArrayNew(sizeof(GSXmlElement), 32, gsiXmlUtilElementFree);
+    if (reader->elements == 0) {
+        gsifree(reader);
         return 0;
     }
-    temp_r0 = ArrayNew(0x18, 0x20, target_020551f0);
-    M2C_FIELD(var_r4, s32 *, 0) = temp_r0;
-    if (temp_r0 == 0) {
-        gsifree(var_r4);
+    reader->attributes = ArrayNew(sizeof(GSXmlAttribute), 16, gsiXmlUtilAttributeFree);
+    if (reader->attributes == 0) {
+        ArrayFree(reader->elements);
+        gsifree(reader);
         return 0;
     }
-    temp_r0_2 = ArrayNew(0x18, 0x10, target_020551f4);
-    M2C_FIELD(var_r4, s32 *, 4) = temp_r0_2;
-    if (temp_r0_2 == 0) {
-        ArrayFree(M2C_FIELD(var_r4, s32 *, 0));
-        gsifree(var_r4);
-        return 0;
-    }
-    target_02056620(var_r4);
-    return var_r4;
+    gsXmlMoveToStart(reader);
+    return reader;
 }
-

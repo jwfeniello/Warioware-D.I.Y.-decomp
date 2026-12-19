@@ -3,250 +3,255 @@
 #define G2S_GetBG1ScrPtr main_02090fc4_usa_body
 #define G2S_GetBG0CharPtr main_02091208_usa_body
 #define G2S_GetBG1CharPtr main_0209125c_usa_body
-#define BuildWindowControl main_020913d4_usa_body
-#define DoNothing_02092528 main_02092528_usa_call
-#define SetIrqEnableMask main_020927f0_usa_body
-#define EnableIrqMask main_0209281c_usa_body
-#define DisableIrqMask main_0209284c_usa_body
-#define SetIrqFlags main_0209287c_usa_body
-#define ClearExmemcntBit7 main_02092b50_usa_body
-#define SetExmemcntBit7 main_02092b68_usa_body
-#define ClearExmemcntBit11 main_02092bd4_usa_body
-#define SetExmemcntBit11 main_02092bec_usa_body
-#define GetHalfword04 main_02092c04_usa_call
-#define PopQueueHead main_02092dc0_usa_body
-#define PopThreadQueueHead main_02092e48_usa_body
+#define G2x_SetBlendAlpha_ main_020913d4_usa_body
+#define OS_IrqDummy main_02092528_usa_call
+#define OS_SetIrqMask main_020927f0_usa_body
+#define OS_EnableIrqMask main_0209281c_usa_body
+#define OS_DisableIrqMask main_0209284c_usa_body
+#define OS_ResetRequestIrqMask main_0209287c_usa_body
+#define OSi_AllocateCartridgeBus main_02092b50_usa_body
+#define OSi_FreeCartridgeBus main_02092b68_usa_body
+#define OSi_AllocateCardBus main_02092bd4_usa_body
+#define OSi_FreeCardBus main_02092bec_usa_body
+#define OS_ReadOwnerOfLockWord main_02092c04_usa_call
+#define OSi_RemoveLinkFromQueue main_02092dc0_usa_body
+#define OSi_RemoveMutexLinkFromQueue main_02092e48_usa_body
 #define OS_IsThreadAvailable main_02093130_usa
-#define ReleaseMemberB0 main_020933c8_usa_call
-#define WakeThreadIfNotDone main_020933e0_usa_call
+#define OSi_CancelThreadAlarmForSleep main_020933c8_usa_call
+#define OS_JoinThread main_020933e0_usa_call
 #define OS_WakeupThreadDirect main_020934dc_usa_call
 #define OS_RescheduleThread main_0209352c_usa_call
 #define OS_GetThreadPriority main_020936a8_usa
-#define SetFieldB4 main_02093818_usa
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_SetThreadDestructor main_02093818_usa
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define OSi_RescheduleThread target_02092f20
 #define OS_SleepThread target_02093424
 #define OS_CancelAlarm target_02094988
+#define gOSThreadInitialized target_021d4668
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/nitro_libs.h"
 
-extern int OSi_RescheduleThread();
-extern int OS_SleepThread();
-extern int OS_CancelAlarm();
-extern int DisableIrq();
-extern int SetIrqDisableBit();
+extern void OSi_RescheduleThread(void);
+extern void OS_SleepThread(OSThreadQueue *queue);
+extern void OS_CancelAlarm(void *alarm);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
 
-u32 G2S_GetBG0ScrPtr(void)
-{
-    u32 v0 = *(volatile u16 *)0x4001008u;
-    return ((((s32)(v0 & 0x1f00u) >> 8) << 11) + 0x6200000u);
+/* ---- gx ---- */
+
+#define REG_BG0CNT_SUB REG16(0x04001008)
+#define REG_BG1CNT_SUB REG16(0x0400100A)
+#define VRAM_SUB_BG 0x06200000
+#define BGCNT_SCREEN_BASE 0x1F00   /* tilemap, in steps of 0x800 */
+#define BGCNT_CHAR_BASE 0x3C       /* tiles, in steps of 0x4000 */
+
+/* Where the tilemap (Scr) and the tiles (Char) of backgrounds 0 and 1 of the
+ * sub screen are. */
+
+u32 G2S_GetBG0ScrPtr(void) {
+    return ((REG_BG0CNT_SUB & BGCNT_SCREEN_BASE) >> 8) * 0x800 + VRAM_SUB_BG;
 }
 
-u32 G2S_GetBG1ScrPtr(void)
-{
-    u32 v0 = *(volatile u16 *)0x400100au;
-    return ((((s32)(v0 & 0x1f00u) >> 8) << 11) + 0x6200000u);
+u32 G2S_GetBG1ScrPtr(void) {
+    return ((REG_BG1CNT_SUB & BGCNT_SCREEN_BASE) >> 8) * 0x800 + VRAM_SUB_BG;
 }
 
-u32 G2S_GetBG0CharPtr(void)
-{
-    u32 v0 = *(volatile u16 *)0x4001008u;
-    return ((((s32)(v0 & 0x3cu) >> 2) << 14) + 0x6200000u);
+u32 G2S_GetBG0CharPtr(void) {
+    return ((REG_BG0CNT_SUB & BGCNT_CHAR_BASE) >> 2) * 0x4000 + VRAM_SUB_BG;
 }
 
-u32 G2S_GetBG1CharPtr(void)
-{
-    u32 v0 = *(volatile u16 *)0x400100au;
-    return ((((s32)(v0 & 0x3cu) >> 2) << 14) + 0x6200000u);
+u32 G2S_GetBG1CharPtr(void) {
+    return ((REG_BG1CNT_SUB & BGCNT_CHAR_BASE) >> 2) * 0x4000 + VRAM_SUB_BG;
 }
 
-int * BuildWindowControl(int *result, int a2, int a3, int a4, int a5)
-{
-  *result = a2 | 0x40 | (a3 << 8) | ((a4 | (a5 << 8)) << 16);
-  return result;
+#define BLEND_ALPHA 0x40
+
+/* Lets `firstPlanes` show `secondPlanes` through, by two weights of 0 to 16.
+ * Writes BLDCNT and BLDALPHA of one screen at once. */
+void G2x_SetBlendAlpha_(volatile u32 *blendRegisters, int firstPlanes, int secondPlanes, int weight1, int weight2) {
+    *blendRegisters = firstPlanes | BLEND_ALPHA | (secondPlanes << 8) | ((weight1 | (weight2 << 8)) << 16);
 }
 
-void DoNothing_02092528(void)
-{
+/* ---- os: interrupts ---- */
+
+/* For interrupts without a handler. */
+void OS_IrqDummy(void) {
 }
 
-u32 SetIrqEnableMask(u32 arg0)
-{
-    u32 v0 = *(volatile u16 *)0x4000208u;
-    *(volatile u16 *)0x4000208u = 0u;
-    u32 v2 = *(volatile u32 *)(0x4000208u + 8u);
-    *(volatile u32 *)(0x4000208u + 8u) = arg0;
-    u32 v4 = *(volatile u16 *)0x4000208u;
-    *(volatile u16 *)0x4000208u = v0;
-    return v2;
+#define REG_IME REG16(0x04000208)  /* all interrupts on or off */
+#define REG_IE REG32(0x04000210)   /* enabled interrupts */
+#define REG_IF REG32(0x04000214)   /* requested interrupts */
+
+/* These four change an interrupt register with the interrupts off and return
+ * its old value. */
+
+u32 OS_SetIrqMask(u32 interrupts) {
+    u16 enabled = REG_IME;
+    u32 previous;
+
+    REG_IME = 0;
+    previous = REG_IE;
+    REG_IE = interrupts;
+    (void)REG_IME;
+    REG_IME = enabled;
+    return previous;
 }
 
-u32 EnableIrqMask(u32 arg0)
-{
-    u32 v0 = *(volatile u16 *)0x4000208u;
-    *(volatile u16 *)0x4000208u = 0u;
-    u32 v2 = *(volatile u32 *)(0x4000208u + 8u);
-    *(volatile u32 *)(0x4000208u + 8u) = (v2 | arg0);
-    u32 v4 = *(volatile u16 *)0x4000208u;
-    *(volatile u16 *)0x4000208u = v0;
-    return v2;
+u32 OS_EnableIrqMask(u32 interrupts) {
+    u16 enabled = REG_IME;
+    u32 previous;
+
+    REG_IME = 0;
+    previous = REG_IE;
+    REG_IE = previous | interrupts;
+    (void)REG_IME;
+    REG_IME = enabled;
+    return previous;
 }
 
-u32 DisableIrqMask(u32 arg0)
-{
-    u32 v0 = *(volatile u16 *)0x4000208u;
-    *(volatile u16 *)0x4000208u = 0u;
-    u32 v2 = *(volatile u32 *)(0x4000208u + 8u);
-    *(volatile u32 *)(0x4000208u + 8u) = (v2 & (~arg0));
-    u32 v4 = *(volatile u16 *)0x4000208u;
-    *(volatile u16 *)0x4000208u = v0;
-    return v2;
+u32 OS_DisableIrqMask(u32 interrupts) {
+    u16 enabled = REG_IME;
+    u32 previous;
+
+    REG_IME = 0;
+    previous = REG_IE;
+    REG_IE = previous & ~interrupts;
+    (void)REG_IME;
+    REG_IME = enabled;
+    return previous;
 }
 
-u32 SetIrqFlags(u32 arg0)
-{
-    u32 v0 = *(volatile u16 *)0x4000208u;
-    *(volatile u16 *)0x4000208u = 0u;
-    u32 v2 = *(volatile u32 *)(0x4000208u + 0xcu);
-    *(volatile u32 *)(0x4000208u + 0xcu) = arg0;
-    u32 v4 = *(volatile u16 *)0x4000208u;
-    *(volatile u16 *)0x4000208u = v0;
-    return v2;
+/* Writing a 1 clears a request. */
+u32 OS_ResetRequestIrqMask(u32 interrupts) {
+    u16 enabled = REG_IME;
+    u32 previous;
+
+    REG_IME = 0;
+    previous = REG_IF;
+    REG_IF = interrupts;
+    (void)REG_IME;
+    REG_IME = enabled;
+    return previous;
 }
 
-u32 ClearExmemcntBit7(void)
-{
-    u32 v0 = *(volatile u16 *)0x4000204u;
-    *(volatile u16 *)0x4000204u = (v0 & ~0x80u);
-    return (v0 & ~0x80u);
+/* ---- os: who owns the card slots ---- */
+
+#define REG_EXMEMCNT REG16(0x04000204)
+#define EXMEM_CARTRIDGE_ARM7 0x80  /* slot 2 (Game Boy Advance) is the ARM7's */
+#define EXMEM_CARD_ARM7 0x800      /* slot 1 (DS card) is the ARM7's */
+
+void OSi_AllocateCartridgeBus(void) {
+    REG_EXMEMCNT &= ~EXMEM_CARTRIDGE_ARM7;
 }
 
-u32 SetExmemcntBit7(void)
-{
-    u32 v0 = *(volatile u16 *)0x4000204u;
-    *(volatile u16 *)0x4000204u = (v0 | 0x80u);
-    return (v0 | 0x80u);
+void OSi_FreeCartridgeBus(void) {
+    REG_EXMEMCNT |= EXMEM_CARTRIDGE_ARM7;
 }
 
-u32 ClearExmemcntBit11(void)
-{
-    u32 v0 = *(volatile u16 *)0x4000204u;
-    *(volatile u16 *)0x4000204u = (v0 & ~0x800u);
-    return (v0 & ~0x800u);
+void OSi_AllocateCardBus(void) {
+    REG_EXMEMCNT &= ~EXMEM_CARD_ARM7;
 }
 
-u32 SetExmemcntBit11(void)
-{
-    u32 v0 = *(volatile u16 *)0x4000204u;
-    *(volatile u16 *)0x4000204u = (v0 | 0x800u);
-    return (v0 | 0x800u);
+void OSi_FreeCardBus(void) {
+    REG_EXMEMCNT |= EXMEM_CARD_ARM7;
 }
 
-u32 GetHalfword04(u32 arg0)
-{
-    u32 v0 = *(volatile u16 *)(arg0 + 4u);
-    return v0;
+/* A lock shared by the two CPUs. */
+typedef struct OSLockWord {
+    u32 locked;                    /* 0x00 */
+    u16 ownerId;                   /* 0x04 */
+} OSLockWord;
+
+u16 OS_ReadOwnerOfLockWord(volatile OSLockWord *lock) {
+    return lock->ownerId;
 }
 
-int  PopQueueHead(int *a1)
-{
-  int v1;
-  int v2;
+/* ---- os: threads ---- */
 
-  v1 = *a1;
-  if ( *a1 != 0 )
-  {
-    v2 = *(u32 *)(v1 + 128);
-    *a1 = v2;
-    if ( v2 != 0 )
-    {
-      *(u32 *)(v2 + 124) = 0;
+/* Takes the first thread out of a queue; NULL when it is empty. */
+OSThread *OSi_RemoveLinkFromQueue(OSThreadQueue *queue) {
+    OSThread *thread = queue->head;
+    OSThread *next;
+
+    if (thread != NULL) {
+        next = thread->nextInQueue;
+        queue->head = next;
+        if (next != NULL) {
+            next->previousInQueue = NULL;
+        } else {
+            queue->tail = NULL;
+            thread->queue = NULL;
+        }
     }
-    else
-    {
-      a1[1] = 0;
-      *(u32 *)(v1 + 120) = 0;
+    return thread;
+}
+
+/* Takes the first mutex out of a thread's list; NULL when it holds none. */
+OSMutex *OSi_RemoveMutexLinkFromQueue(OSMutexQueue *queue) {
+    OSMutex *mutex = queue->head;
+    OSMutex *next;
+
+    if (mutex != NULL) {
+        next = mutex->next;
+        queue->head = next;
+        if (next != NULL) {
+            next->previous = NULL;
+        } else {
+            queue->tail = NULL;
+        }
     }
-  }
-  return v1;
+    return mutex;
 }
 
-int  PopThreadQueueHead(int *a1)
-{
-  int v1;
-  int v2;
+extern BOOL gOSThreadInitialized;
 
-  v1 = *a1;
-  if ( *a1 != 0 )
-  {
-    v2 = *(u32 *)(v1 + 16);
-    *a1 = v2;
-    if ( v2 != 0 )
-      *(u32 *)(v2 + 20) = 0;
-    else
-      a1[1] = 0;
-  }
-  return v1;
+/* Whether OS_InitThread has run. */
+BOOL OS_IsThreadAvailable(void) {
+    return gOSThreadInitialized;
 }
 
-u32 OS_IsThreadAvailable(void)
-{
-    u32 v0 = *(volatile u32 *)0x21d4668u;
-    return v0;
+/* Stops the alarm that would wake a thread from OS_Sleep. */
+void OSi_CancelThreadAlarmForSleep(OSThread *thread) {
+    void *alarm = thread->sleepAlarm;
+
+    if (alarm != NULL) {
+        OS_CancelAlarm(alarm);
+    }
 }
 
-int  ReleaseMemberB0(int a1)
-{
-  int result;
+/* Waits until another thread has ended. */
+void OS_JoinThread(OSThread *thread) {
+    u32 state = OS_DisableInterrupts();
 
-  result = *(u32 *)(a1 + 176);
-  if ( result != 0 )
-    return OS_CancelAlarm(result);
-  return result;
+    if (thread->state != OS_THREAD_STATE_TERMINATED) {
+        OS_SleepThread(&thread->joinQueue);
+    }
+    OS_RestoreInterrupts(state);
 }
 
-int  WakeThreadIfNotDone(int a1)
-{
-  int v2;
+/* Makes a sleeping thread ready to run. */
+void OS_WakeupThreadDirect(OSThread *thread) {
+    u32 state = OS_DisableInterrupts();
 
-  v2 = DisableIrq(a1);
-  if ( *(u32 *)(a1 + 100) != 2 )
-    OS_SleepThread(a1 + 156);
-  return SetIrqDisableBit(v2);
+    thread->state = OS_THREAD_STATE_READY;
+    OSi_RescheduleThread();
+    OS_RestoreInterrupts(state);
 }
 
-int  OS_WakeupThreadDirect(int a1)
-{
-  int v2;
+/* Switches to the ready thread of the highest priority. */
+void OS_RescheduleThread(void) {
+    u32 state = OS_DisableInterrupts();
 
-  v2 = DisableIrq(a1);
-  *(u32 *)(a1 + 100) = 1;
-  OSi_RescheduleThread();
-  return SetIrqDisableBit(v2);
+    OSi_RescheduleThread();
+    OS_RestoreInterrupts(state);
 }
 
-int  OS_RescheduleThread(int a1)
-{
-  int v1;
-
-  v1 = DisableIrq(a1);
-  OSi_RescheduleThread();
-  return SetIrqDisableBit(v1);
+u32 OS_GetThreadPriority(OSThread *thread) {
+    return thread->priority;
 }
 
-u32 OS_GetThreadPriority(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)(arg0 + 0x70u);
-    return v0;
-}
-
-void SetFieldB4(u32 arg0, u32 arg1)
-{
-    *(volatile u32 *)(arg0 + 0xb4u) = arg1;
+/* Sets the function that runs when the thread ends. */
+void OS_SetThreadDestructor(OSThread *thread, void *destructor) {
+    thread->destructor = destructor;
 }

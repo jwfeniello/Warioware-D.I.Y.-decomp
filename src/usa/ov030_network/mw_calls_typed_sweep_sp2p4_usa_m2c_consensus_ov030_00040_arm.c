@@ -1,22 +1,24 @@
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CheckStartStealthSearch ov030_0220e710_usa_m2c_consensus_sweep_sp2p4_natural
+#define DWCi_AC_GetStealthChannel target_0220e0bc
+#define DWCi_AC_MakeSearchList target_0220dae0
+#define SearchAround2ndLap target_0220e2f8
+/* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-s8 target_0220e0bc(u8);
-u8 target_0220dae0(s32);
-u8 target_0220e2f8(void *);
+s8 DWCi_AC_GetStealthChannel(u8);
+u8 DWCi_AC_MakeSearchList(s32);
+u8 SearchAround2ndLap(AcSearchWork *);
 
-u8 ov030_0220e710_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0) {
-    if ((M2C_FIELD(arg0, u16 *, 0xD16) != 0) && (target_0220dae0(2) != 0)) {
-        M2C_FIELD(arg0, s8 *, 0xD11) = target_0220e0bc(0U);
-        return 5U;
+/* Begins the search for hidden access points if there are any; else the
+ * second round or the end. Returns the next phase. */
+u8 CheckStartStealthSearch(AcSearchWork *search) {
+    if ((search->stealthChannels != 0) && (DWCi_AC_MakeSearchList(2) != 0)) {
+        search->channel = DWCi_AC_GetStealthChannel(0U);
+        return AC_PHASE_SEARCH_STEALTH;
     }
-    if ((u32) ((u32) (M2C_FIELD(arg0, u8 *, 0xD0B) << 0x18) >> 0x1C) >= 1U) {
-        return 6U;
+    if ((u32) search->round >= 1U) {
+        return AC_PHASE_SEARCH_END;
     }
-    return target_0220e2f8(arg0);
+    return SearchAround2ndLap(search);
 }
-

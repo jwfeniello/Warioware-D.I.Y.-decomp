@@ -3,7 +3,7 @@
 #define DeleteTitleScene ov000_021de7dc_usa_m2c_consensus_sweep_sp2p4_byte
 #define ShowTitle ov000_021e1a88_usa_m2c_consensus_sweep_sp2p4_byte
 #define gScreens target_020c94f4
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestructActiveMessage target_02012838
@@ -51,7 +51,7 @@ void OperatorDelete_02002878(void *);
 void PlayMusicOnce(void *, s32);
 void StopMusic(void *, s32);
 void SetControlVisibility(void *, s32);
-void DestroyArray(void *, s32, s32, void *);
+void __cxa_vec_cleanup(void *, s32, s32, void *);
 void FreeTitleSceneResources(void *);
 void LoadTitlePanelMainBg0(void *, s32);
 void LoadTitlePanelSubBg0(void *, s32);
@@ -75,14 +75,14 @@ void * DestructTitleScene(TitleScreen *title) {
     DestructMotion(title->fade.motion);
     DestructSoundPlayer(title->widget.sound);
     DestructMotion(title->widget.motion);
-    DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(title->logo, 1, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((s32 **)&title->logoList);
-    DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((s32 **)&title->particleList);
-    DestroyArray(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((s32 **)&title->actorList);
-    DestroyArray(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), DestructTilemap);
-    DestroyArray(title->images, TITLE_IMAGES, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), DestructTilemap);
+    __cxa_vec_cleanup(title->images, TITLE_IMAGES, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(title, &target_021e2a34);
     return title;
 }
@@ -99,14 +99,14 @@ void * DeleteTitleScene(TitleScreen *title) {
     DestructMotion(title->fade.motion);
     DestructSoundPlayer(title->widget.sound);
     DestructMotion(title->widget.motion);
-    DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(title->logo, 1, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((s32 **)&title->logoList);
-    DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((s32 **)&title->particleList);
-    DestroyArray(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((s32 **)&title->actorList);
-    DestroyArray(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), DestructTilemap);
-    DestroyArray(title->images, TITLE_IMAGES, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), DestructTilemap);
+    __cxa_vec_cleanup(title->images, TITLE_IMAGES, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(title, &target_021e2a34);
     OperatorDelete_02002878(title);
     return title;

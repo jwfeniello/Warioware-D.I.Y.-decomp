@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructComicHome ov014_021de4e0_usa_m2c_sweep_sp2p4_byte
 #define ShowComicGuidePose ov014_021dfd2c_usa_m2c_sweep_sp2p4_byte
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructSpriteB target_02011758
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
@@ -30,8 +30,8 @@
 typedef int s32;
 typedef short s16;
 
-/* The constructors and destructors passed to ConstructArrayElements, and
- * ConstructArrayElements(array, count, size, constructor, destructor)
+/* The constructors and destructors passed to __cxa_vec_ctor, and
+ * __cxa_vec_ctor(array, count, size, constructor, destructor)
  * itself, are declared without prototypes and returning int: with
  * prototypes the argument loads are scheduled differently. */
 int ConstructImageBuffer();
@@ -51,7 +51,7 @@ void ConstructSavingWindow(MenuPromptSprite *window);
 void ConstructKeyboard(Keyboard *keyboard);
 void ConstructMask(void *text);
 void ConstructEventProc(ComicScript *script);
-int ConstructArrayElements();
+int __cxa_vec_ctor();
 s32 ConstructDisplayButton();
 s32 DestructDisplayButton();
 /* The vtables: the table passed to the scene base, the scene's, its virtual
@@ -72,31 +72,31 @@ ComicHome *ConstructComicHome(ComicHome *home) {
     home->base.control.vtable = &gComicHomeControlVtable;
     ConstructImageBuffer(&home->windowImage);
     ConstructImageBuffer(&home->preview);
-    ConstructArrayElements(home->thumbnails, COMIC_HOME_PANELS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(home->thumbnails, COMIC_HOME_PANELS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructTilemap(home->previewFrame);
-    ConstructArrayElements(home->tabBackgrounds, COMIC_HOME_TABS, sizeof(home->tabBackgrounds[0]), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(home->tabBackgrounds, COMIC_HOME_TABS, sizeof(home->tabBackgrounds[0]), ConstructTilemap, DestructTilemap);
     ConstructTilemap(home->windowFrame);
     ConstructTilemap(home->windowFrameAlt);
     ConstructRadioButtonContainer(&home->tabGroup);
-    ConstructArrayElements(home->tabs, COMIC_HOME_TABS, sizeof(ComicTab), ConstructDisplayButton, DestructDisplayButton);
+    __cxa_vec_ctor(home->tabs, COMIC_HOME_TABS, sizeof(ComicTab), ConstructDisplayButton, DestructDisplayButton);
     ConstructDisplayContainerB(&home->menuList);
-    ConstructArrayElements(home->menuButtons, COMIC_MENU_BUTTONS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(home->menuButtons, COMIC_MENU_BUTTONS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->emptyList);
-    ConstructArrayElements(home->emptyButtons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(home->emptyButtons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->panelButtonList);
-    ConstructArrayElements(home->panelButtons, 3, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(home->panelButtons, 3, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->copyList);
-    ConstructArrayElements(home->copyButtons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(home->copyButtons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->panelList);
-    ConstructArrayElements(home->panelSprites, COMIC_PANEL_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(home->panelSprites, COMIC_PANEL_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->titleList);
-    ConstructArrayElements(home->titleSprites, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(home->titleSprites, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->importList);
-    ConstructArrayElements(home->importSprites, COMIC_IMPORT_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(home->importSprites, COMIC_IMPORT_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->headerList);
-    ConstructArrayElements(home->headerSprites, COMIC_HEADER_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(home->headerSprites, COMIC_HEADER_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->guideList);
-    ConstructArrayElements(&home->guide, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(&home->guide, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructSavingWindow(&home->savingWindow);
     ConstructDisplayFade(&home->fade);
     ConstructSpriteB(&home->scriptSprite);

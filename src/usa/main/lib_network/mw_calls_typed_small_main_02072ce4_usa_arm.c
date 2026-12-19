@@ -1,5 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FIFOAddRear main_02072ce4_usa_body
+#define FIFOGetFirst main_02072d18_usa_body
+#define FIFOClear main_02072db8_usa
+#define ParseSingleICMPReply main_02073338_usa_call
+#define TimeoutOldQueries main_020734d4_usa_call
+#define SBQueryEngineAddQueryKey main_02073604_usa_body
+#define SBServerFree main_020736fc_usa_call
+#define SBServerGetPublicInetAddress main_020738a0_usa_call
+#define SBServerGetPublicQueryPort main_020738a8_usa_body
+#define SBServerGetPublicQueryPortNBO main_020738cc_usa_call
+#define SBServerGetPrivateInetAddress main_020738ec_usa
+#define SBServerGetPrivateQueryPort main_020738f4_usa_body
+#define SBServerSetNext main_02073918_usa
+#define SBServerGetNext main_02073920_usa
+#define KeyValFree main_02073f18_usa_call
 #define SBServerGetPing main_02073f70_usa
+#define SBServerSetFlags main_02074024_usa
+#define SBServerSetPrivateAddr main_0207402c_usa
+#define SBServerSetICMPIP main_02074038_usa
+#define SBServerSetState main_02074040_usa
+#define SBServerGetState main_02074048_usa
+#define ServerBrowserFree main_0207406c_usa_call
+#define ServerBrowserLimitUpdateA main_020741c0_usa_call
+#define ServerBrowserThink main_02074294_usa_call
 #define gsifree target_0205122c
 #define SBReleaseStr target_0207458c
 #define TableFree target_0204fc98
@@ -8,221 +31,232 @@
 #define ServerBrowserBeginUpdate2 target_02074090
 #define SBServerListCleanup target_02074e7c
 #define SBListThink target_0207648c
+#define SBQueryEngineThink target_020735a4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+/* GameSpy serverbrowsing: queues of the query engine, the fields of a
+ * server, and the calls of the server browser. */
+#include "wwdiy/net_stack.h"
+
+/* The build resolves calls by address, so a call to a function of this very
+ * file goes through these names. */
+#define CallFIFOGetFirst target_02072d18
 
 extern int TableFree();
-extern int current_time();
+extern u32 current_time();
 extern int gsifree();
-extern int target_02072d18();
 extern int SBEngineCleanup();
-extern int target_020735a4();
 extern int ServerBrowserBeginUpdate2();
 extern int SBReleaseStr();
 extern int SBServerListCleanup();
 extern int SBListThink();
+extern int SBQueryEngineThink();
+extern int CallFIFOGetFirst();
 
-u32 * main_02072ce4_usa_body(u32 *result, int a2)
+/* Appends a server to a queue. */
+SBServerFifo *FIFOAddRear(SBServerFifo *fifo, SBServer *server)
 {
-  int v2;
+  SBServer *last;
 
-  v2 = result[1];
-  if ( v2 != 0 )
-    *(u32 *)(v2 + 36) = a2;
-  result[1] = a2;
-  *(u32 *)(a2 + 36) = 0;
-  if ( *result == 0 )
-    *result = a2;
-  ++result[2];
-  return result;
+  last = fifo->last;
+  if ( last != 0 )
+    last->next = server;
+  fifo->last = server;
+  server->next = 0;
+  if ( fifo->first == 0 )
+    fifo->first = server;
+  ++fifo->count;
+  return fifo;
 }
 
-int  main_02072d18_usa_body(int *a1)
+/* Takes the first server out of a queue; NULL when it is empty. */
+SBServer *FIFOGetFirst(SBServerFifo *fifo)
 {
-  int v1;
-  int v2;
+  SBServer *server;
+  SBServer *next;
 
-  v1 = *a1;
-  if ( *a1 != 0 )
+  server = fifo->first;
+  if ( fifo->first != 0 )
   {
-    v2 = *(u32 *)(v1 + 36);
-    *a1 = v2;
-    if ( v2 == 0 )
-      a1[1] = 0;
-    --a1[2];
+    next = server->next;
+    fifo->first = next;
+    if ( next == 0 )
+      fifo->last = 0;
+    --fifo->count;
   }
-  return v1;
+  return server;
 }
 
-void main_02072db8_usa(u32 arg0)
+/* Empties a queue. */
+void FIFOClear(SBServerFifo *fifo)
 {
-    *(volatile u32 *)(arg0 + 4u) = 0u;
-    *(volatile u32 *)arg0 = 0u;
-    *(volatile u32 *)(arg0 + 8u) = 0u;
+    fifo->last = 0;
+    fifo->first = 0;
+    fifo->count = 0;
 }
 
-u32 main_02073338_usa_call(void)
+/* Ping replies are not used on the DS. */
+u32 ParseSingleICMPReply(void)
 {
     return 1u;
 }
 
-unsigned int  main_020734d4_usa_call(int a1)
+/* Gives up on the servers that have not answered for 2.5 seconds. The state
+ * bits go to the flags byte: this is how retail does it, probably a slip. */
+unsigned int TimeoutOldQueries(SBQueryEngine *engine)
 {
   unsigned int result;
-  int v3;
-  unsigned int v4;
-  int v5;
+  SBServer *server;
+  unsigned int now;
+  int ping;
 
-  result = current_time(a1);
-  v3 = *(u32 *)(a1 + 8);
-  v4 = result;
-  if ( v3 != 0 )
+  result = current_time(engine);
+  server = engine->queryList.first;
+  now = result;
+  if ( server != 0 )
   {
-    v5 = 0x9c4u;
+    ping = SB_QUERY_TIMEOUT_MS;
     do
     {
-      result = *(u32 *)(v3 + 28) + 2500;
-      if ( v4 <= result )
+      result = server->updateTime + SB_QUERY_TIMEOUT_MS;
+      if ( now <= result )
         break;
-      *(u8 *)(v3 + 21) |= 0x10u;
-      *(u32 *)(*(u32 *)(a1 + 8) + 28) = v5;
-      *(u8 *)(*(u32 *)(a1 + 8) + 21) &= 0xD3u;
-      (*(void ( **)(int, int, u32, u32))(a1 + 68))(
-        a1,
-        1,
-        *(u32 *)(a1 + 8),
-        *(u32 *)(a1 + 72));
-      result = target_02072d18((int *)(a1 + 8));
-      v3 = *(u32 *)(a1 + 8);
+      server->flags |= SB_STATE_QUERY_FAILED;
+      engine->queryList.first->updateTime = ping;
+      engine->queryList.first->flags &= (u8)~(SB_STATE_PENDING_BASIC_QUERY | SB_STATE_PENDING_FULL_QUERY |
+                                              SB_STATE_PENDING_ICMP_QUERY);
+      engine->callback(engine, SB_ENGINE_UPDATE_FAILED, engine->queryList.first, engine->instance);
+      result = (unsigned int)CallFIFOGetFirst(&engine->queryList);
+      server = engine->queryList.first;
     }
-    while ( v3 != 0 );
+    while ( server != 0 );
   }
   return result;
 }
 
-int  main_02073604_usa_body(int result, char a2)
+/* Adds one of the registered keys to those asked of every server, 20 at
+ * most. (The return value is what the register happens to hold.) */
+int SBQueryEngineAddQueryKey(SBQueryEngine *engine, char keyId)
 {
-  int v2;
+  int count;
 
-  v2 = *(u32 *)(result + 64);
-  if ( v2 < 20 )
+  count = engine->serverKeyCount;
+  if ( count < SB_MAX_QUERY_KEYS )
   {
-    *(u32 *)(result + 64) = v2 + 1;
-    result += v2;
-    *(u8 *)(result + 44) = a2;
+    engine->serverKeyCount = count + 1;
+    engine = (SBQueryEngine *)((u8 *)engine + count);
+    engine->serverKeys[0] = keyId;
   }
-  return result;
+  return (int)engine;
 }
 
-int  main_020736fc_usa_call(int *a1)
+/* Frees the server an entry of the server array points at. */
+int SBServerFree(SBServer **entry)
 {
-  int v1;
+  SBServer *server;
 
-  v1 = *a1;
-  TableFree(*(u32 *)(*a1 + 24));
-  *(u32 *)(v1 + 24) = 0;
-  return gsifree(v1);
+  server = *entry;
+  TableFree((*entry)->keyValues);
+  server->keyValues = 0;
+  return gsifree(server);
 }
 
-u32 main_020738a0_usa_call(u32 arg0)
+/* Field access; the "NBO" port stays in network byte order. */
+u32 SBServerGetPublicInetAddress(SBServer *server)
 {
-    u32 v0 = *(volatile u32 *)arg0;
-    return v0;
+    return server->publicIp;
 }
 
-u32 main_020738a8_usa_body(u32 arg0)
+u32 SBServerGetPublicQueryPort(SBServer *server)
 {
-    u32 v0 = *(volatile u16 *)(arg0 + 4u);
-    return ((((((s32)v0 >> 8) & 0xffu) | ((v0 << 8) & 0xff00u)) << 16) >> 16);
+    u32 port = server->publicPort;
+    return (u16)((((s32)port >> 8) & 0xffu) | ((port << 8) & 0xff00u));
 }
 
-u32 main_020738cc_usa_call(u32 arg0)
+u32 SBServerGetPublicQueryPortNBO(SBServer *server)
 {
-    u32 v0 = *(volatile u16 *)(arg0 + 4u);
-    return v0;
+    return server->publicPort;
 }
 
-u32 main_020738ec_usa(u32 arg0)
+u32 SBServerGetPrivateInetAddress(SBServer *server)
 {
-    u32 v0 = *(volatile u32 *)(arg0 + 8u);
-    return v0;
+    return server->privateIp;
 }
 
-u32 main_020738f4_usa_body(u32 arg0)
+u32 SBServerGetPrivateQueryPort(SBServer *server)
 {
-    u32 v0 = *(volatile u16 *)(arg0 + 0xcu);
-    return ((((((s32)v0 >> 8) & 0xffu) | ((v0 << 8) & 0xff00u)) << 16) >> 16);
+    u32 port = server->privatePort;
+    return (u16)((((s32)port >> 8) & 0xffu) | ((port << 8) & 0xff00u));
 }
 
-void main_02073918_usa(u32 arg0, u32 arg1)
+void SBServerSetNext(SBServer *server, SBServer *next)
 {
-    *(volatile u32 *)(arg0 + 0x24u) = arg1;
+    server->next = next;
 }
 
-u32 main_02073920_usa(u32 arg0)
+SBServer *SBServerGetNext(SBServer *server)
 {
-    u32 v0 = *(volatile u32 *)(arg0 + 0x24u);
-    return v0;
+    return server->next;
 }
 
-int  main_02073f18_usa_call(u32 *a1)
+/* Frees a key and its value; both are shared strings. */
+int KeyValFree(SBKeyValuePair *pair)
 {
-  SBReleaseStr(0, *a1);
-  return SBReleaseStr(0, a1[1]);
+  SBReleaseStr(0, pair->key);
+  return SBReleaseStr(0, pair->value);
 }
 
-u32 SBServerGetPing(u32 arg0)
+/* Milliseconds the server took to answer. */
+u32 SBServerGetPing(SBServer *server)
 {
-    u32 v0 = *(volatile u32 *)(arg0 + 0x1cu);
-    return v0;
+    return server->updateTime;
 }
 
-void main_02074024_usa(u32 arg0, u32 arg1)
+void SBServerSetFlags(SBServer *server, u32 flags)
 {
-    *(volatile u8 *)(arg0 + 0x15u) = arg1;
+    server->flags = flags;
 }
 
-void main_0207402c_usa(u32 arg0, u32 arg1, u32 arg2)
+void SBServerSetPrivateAddr(SBServer *server, u32 ip, u32 port)
 {
-    *(volatile u32 *)(arg0 + 8u) = arg1;
-    *(volatile u16 *)(arg0 + 0xcu) = arg2;
+    server->privateIp = ip;
+    server->privatePort = port;
 }
 
-void main_02074038_usa(u32 arg0, u32 arg1)
+void SBServerSetICMPIP(SBServer *server, u32 ip)
 {
-    *(volatile u32 *)(arg0 + 0x10u) = arg1;
+    server->icmpIp = ip;
 }
 
-void main_02074040_usa(u32 arg0, u32 arg1)
+void SBServerSetState(SBServer *server, u32 state)
 {
-    *(volatile u8 *)(arg0 + 0x14u) = arg1;
+    server->state = state;
 }
 
-u32 main_02074048_usa(u32 arg0)
+u32 SBServerGetState(SBServer *server)
 {
-    u32 v0 = *(volatile u8 *)(arg0 + 0x14u);
-    return v0;
+    return server->state;
 }
 
-int  main_0207406c_usa_call(u32 *a1)
+/* Ends and frees a server browser. */
+int ServerBrowserFree(SBServerBrowser *browser)
 {
-  SBServerListCleanup(a1 + 19);
-  SBEngineCleanup(a1);
-  return gsifree((int)a1);
+  SBServerListCleanup(&browser->list);
+  SBEngineCleanup(&browser->engine);
+  return gsifree(browser);
 }
 
-int  main_020741c0_usa_call(int *a1, int a2, int a3, int a4, int a5, int a6, int a7)
+/* Asks the master server for at most `maxServers` games that match `filter`,
+ * with the given basic keys. */
+int ServerBrowserLimitUpdateA(SBServerBrowser *browser, int async, int disconnectOnComplete, u8 *basicFields,
+                         int basicFieldCount, char *filter, int maxServers)
 {
-  return ServerBrowserBeginUpdate2(a1, a2, a3, a4, a5, a6, 128, a7);
+  return ServerBrowserBeginUpdate2(browser, async, disconnectOnComplete, basicFields, basicFieldCount, filter,
+                                   SB_OPTION_LIMIT_RESULT_COUNT, maxServers);
 }
 
-int  main_02074294_usa_call(u32 *a1)
+/* Per-frame work of a server browser. */
+int ServerBrowserThink(SBServerBrowser *browser)
 {
-  target_020735a4(a1);
-  return SBListThink(a1 + 19);
+  SBQueryEngineThink(&browser->engine);
+  return SBListThink(&browser->list);
 }

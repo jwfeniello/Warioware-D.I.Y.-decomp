@@ -1,45 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SaveNetworkProfile ov030_0223cadc_usa_SaveNetworkProfile
+#define DWCi_SETTINGlSet ov030_0223cadc_usa_SaveNetworkProfile
 #define MI_CpuFill8 target_0209561c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
+#define gDwcUtilSettings target_022557a8
 #define DWCi_BACKUPlConvMaskCidr target_022146d0
 #define setting_write target_0223ced8
-#define LoadNetworkProfile_data_0224ee94 target_0224ee94
-#define FormatDecimalWidth_data_0224f13c target_0224f13c
-#define memcmp target_020a8d1c
-#define DWCi_BACKUPlConvMaskAddr target_02214714
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned long long u64;
-struct Record {
-  u8 data[240];
-};
-extern "C" {
-extern u8 *target_022557a8, LoadNetworkProfile_data_0224ee94[];
-extern u64 FormatDecimalWidth_data_0224f13c[];
-void MI_CpuFill8(void *, int, int);
-void MemCopyAsm(void *, void *, int);
-int memcmp(void *, void *, int);
-void DWCi_BACKUPlConvMaskAddr(int, void *);
-int DWCi_BACKUPlConvMaskCidr(void *);
-void setting_write(int);
-}
-extern "C" void SaveNetworkProfile() {
-  u8 *base = target_022557a8, *edit = base + 0x400,
-     *slot = base + edit[0xf4] * 256;
-  *(Record *)slot = *(Record *)edit;
-  if (edit[0xf5]) {
-    MI_CpuFill8(slot + 0xc0, 0, 4);
-    MI_CpuFill8(slot + 0xc4, 0, 4);
-    slot[0xd0] = 0;
-  } else {
-    MemCopyAsm(edit + 0xc0, slot + 0xc0, 4);
-    MemCopyAsm(edit + 0xc4, slot + 0xc4, 4);
-    slot[0xd0] = DWCi_BACKUPlConvMaskCidr(edit + 0xf0);
-  }
-  if (edit[0xf6])
-    MI_CpuFill8(slot + 0xc8, 0, 8);
-  else
-    MemCopyAsm(edit + 0xc8, slot + 0xc8, 8);
-  setting_write(edit[0xf4]);
+#include "wwdiy/dwc_move.h"
+
+/* Saves the edited connection in its slot and in the flash memory; the
+ * addresses that are obtained automatically are saved as 0.0.0.0. */
+extern "C" void DWCi_SETTINGlSet()
+{
+    SettingWork *work = gDwcUtilSettings;
+    /* The saved slots and the edited one, with the flags after it, are all
+     * 0x100 bytes; retail addresses everything from the edited setting. */
+    struct Edited {
+        ApSetting setting;
+        u8 netmask[4];
+        u8 index, autoAddress, autoDns;
+    } *edit = (Edited *)&work->edit;
+    ApSetting *slot = &work->saved[edit->index].setting;
+    *(ApSettingBytes *)slot = *(ApSettingBytes *)&edit->setting;
+    if (edit->autoAddress) {
+        MI_CpuFill8(slot->ip, 0, 4);
+        MI_CpuFill8(slot->gateway, 0, 4);
+        slot->netmaskLength = 0;
+    } else {
+        MI_CpuCopy8(edit->setting.ip, slot->ip, 4);
+        MI_CpuCopy8(edit->setting.gateway, slot->gateway, 4);
+        slot->netmaskLength = DWCi_BACKUPlConvMaskCidr(edit->netmask);
+    }
+    if (edit->autoDns)
+        MI_CpuFill8(slot->dnsPrimary, 0, 8);
+    else
+        MI_CpuCopy8(edit->setting.dnsPrimary, slot->dnsPrimary, 8);
+    setting_write(edit->index);
 }

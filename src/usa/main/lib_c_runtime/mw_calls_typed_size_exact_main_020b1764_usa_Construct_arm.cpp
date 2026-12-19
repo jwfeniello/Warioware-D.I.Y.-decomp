@@ -1,42 +1,55 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define Construct main_020b1764_usa_Construct
-#define Construct_data_020c84ec target_020c84ec
-#define Construct_data_020c8504 target_020c8504
+#define ConstructSharedCharArray main_020b1764_usa_Construct
+#define gSharedCountVtable target_020c84ec
+#define gSharedCharArrayCountVtable target_020c8504
 #define OperatorNew target_02002840
-#define FreeOwnedPointer target_020b1874
+#define DestructOwnedCharArray target_020b1874
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "wwdiy/nitro_libs.h"
 
 extern "C" {
-extern u8 Construct_data_020c84ec[];
-extern u8 Construct_data_020c8504[];
-void *OperatorNew(u32);
-void FreeOwnedPointer(void *);
+extern u8 gSharedCountVtable[];
+extern u8 gSharedCharArrayCountVtable[];
+void *OperatorNew(u32 size);
+void DestructOwnedCharArray(void *owned);
 }
 
-struct VaState {
-    u32 value;
-    char *args;
+/* tr1::shared_ptr<char> for an array, and what it shares. */
+struct SharedCharArrayCount {
+    u8 *vtable;                    /* 0x00 */
+    int uses;                      /* 0x04 */
+    int weakUses;                  /* 0x08 */
+    char *array;                   /* 0x0C */
+};
+struct SharedCharArray {
+    char *array;                   /* 0x00 */
+    SharedCharArrayCount *count;   /* 0x04 */
 };
 
-// Variadic constructor: stores value, allocates a small ref-counted holder
-// for it and hands a (value, va_list) record to a helper.
-extern "C" u32 *Construct(u32 *self, u32 value, u32 rest, ...) {
-    self[0] = value;
-    VaState st;
-    st.value = value;
-    st.args = (char *)&rest;
-    u32 *p = (u32 *)OperatorNew(0x10);
-    if (p != 0) {
-        p[0] = (u32)Construct_data_020c84ec;
-        p[1] = 1;
-        p[2] = 1;
-        p[0] = (u32)Construct_data_020c8504;
-        p[3] = value;
+/* Frees the array if the count cannot be made. */
+struct OwnedCharArray {
+    char *array;
+    void *deleter;
+};
+
+/* Makes a shared_ptr of an array from new char[]. `deleter` is an empty object
+ * whose address is taken; the variable arguments put it on the stack as the
+ * original parameter was. */
+extern "C" SharedCharArray *ConstructSharedCharArray(SharedCharArray *self, char *array, u32 deleter, ...) {
+    self->array = array;
+    OwnedCharArray owned;
+    owned.array = array;
+    owned.deleter = &deleter;
+    SharedCharArrayCount *count = (SharedCharArrayCount *)OperatorNew(sizeof(SharedCharArrayCount));
+    if (count != 0) {
+        count->vtable = gSharedCountVtable; /* the base class first */
+        count->uses = 1;
+        count->weakUses = 1;
+        count->vtable = gSharedCharArrayCountVtable;
+        count->array = array;
     }
-    self[1] = (u32)p;
-    st.value = 0;
-    FreeOwnedPointer(&st);
+    self->count = count;
+    owned.array = NULL;
+    DestructOwnedCharArray(&owned);
     return self;
 }

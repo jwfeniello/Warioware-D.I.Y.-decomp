@@ -1,43 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_FOCUSlDisp4 ov030_0222a164_usa_calls
-#define DWCi_CELLlSetPosition target_02242540_a4
-#define DWCi_CEINlSetExCell target_022427d8_a3
-#define DWCi_FOCUSlDelete target_0222a254_a0
+#define gDwcUtilFocusCells target_022556b0
+#define DWCi_CELLlSetPosition target_02242540
+#define DWCi_FOCUSlDelete target_0222a254
+#define DWCi_CEINlSetExCell target_022427d8
+#define DWCi_CELLlSetPriority target_02242630
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/dwc_util.h"
 
-typedef int bool;
-typedef unsigned char undefined;
+/* Puts the four corners of the cursor around a button. */
+void DWCi_FOCUSlDisp4(int left, int right, int top, int bottom) {
+    int cell;
+    int corner;
 
-extern u8 target_022556b0[];
-extern void * DWCi_CEINlSetExCell(s32, s32, s32);
-extern void DWCi_FOCUSlDelete(void);
-extern void DWCi_CELLlSetPosition(void *, s32, s32, s32);
-extern void target_02242630_a3(void *, s32, s32);
-
-void DWCi_FOCUSlDisp4(int arg0,int arg1,int arg2,int arg3)
-
-{
-  int iVar1;
-  int arg1_00;
-  int iVar2;
-  
-  arg1_00 = 6;
-  DWCi_FOCUSlDelete();
-  iVar2 = 0;
-  do {
-    iVar1 = DWCi_CEINlSetExCell(0, arg1_00, 1);
-    (*(u32 * *)target_022556b0)[iVar2] = iVar1;
-    target_02242630_a3((undefined *)(*(u32 * *)target_022556b0)[iVar2], -1, 1);
-    iVar2 = iVar2 + 1;
-    arg1_00 = arg1_00 + 1;
-  } while (iVar2 < 4);
-  DWCi_CELLlSetPosition((void *)*(*(u32 * *)target_022556b0), -1, (u32)arg0, (u32)arg2);
-  DWCi_CELLlSetPosition((void *)(*(u32 * *)target_022556b0)[1], -1, (u32)arg1, (u32)arg2);
-  DWCi_CELLlSetPosition((void *)(*(u32 * *)target_022556b0)[2], -1, (u32)arg0, (u32)arg3);
-  DWCi_CELLlSetPosition((void *)(*(u32 * *)target_022556b0)[3], -1, (u32)arg1, (u32)arg3);
-  return;
+    cell = 6;
+    DWCi_FOCUSlDelete();
+    corner = 0;
+    do {
+        gDwcUtilFocusCells[corner] = DWCi_CEINlSetExCell(DWC_UTIL_MAIN, cell, 1);
+        DWCi_CELLlSetPriority(gDwcUtilFocusCells[corner], -1, 1);
+        corner++;
+        cell++;
+    } while (corner < 4);
+    DWCi_CELLlSetPosition(gDwcUtilFocusCells[0], -1, left, top);
+    DWCi_CELLlSetPosition(gDwcUtilFocusCells[1], -1, right, top);
+    DWCi_CELLlSetPosition(gDwcUtilFocusCells[2], -1, left, bottom);
+    DWCi_CELLlSetPosition(gDwcUtilFocusCells[3], -1, right, bottom);
 }
-

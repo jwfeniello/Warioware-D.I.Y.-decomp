@@ -10,7 +10,7 @@
 #define gMusicImportPattern target_021a2c9c
 #define CopySongPattern target_02031e70
 #define gArrangementSelectedSlot target_021a2bfc
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define InitBlankRecord target_02031ebc
 #define StartMotionDelay target_0200f274
 /* NAMES END */
@@ -41,7 +41,7 @@ extern int gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHT
 extern int gMusicImportPattern, gArrangementSelectedSlot /* selected slot */, target_021a2c20, target_021a2c08;
 void StartDisplayFade(u8 *, int, int, int, int),
     FadeArrangementVoices(ArrangementScene *, int),
-    MemCopyAsm(MusicSong *, u8 *, int), CopySongPattern(MusicSong *, MusicSong *, int, int),
+    MI_CpuCopy8(MusicSong *, u8 *, int), CopySongPattern(MusicSong *, MusicSong *, int, int),
     InitBlankRecord(u8 *), StartMotionDelay(void *, int);
 }
 
@@ -76,7 +76,7 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
     gMusicImportPattern = gArrangementHighlightedSlot;
     return;
   }
-  MemCopyAsm(gArrangementOwnSong, scene->undoSong, sizeof(MusicSong));
+  MI_CpuCopy8(gArrangementOwnSong, scene->undoSong, sizeof(MusicSong));
   scene->undoAvailable = 1;
   CopySongPattern(gArrangementOwnSong, gMusicSong, gArrangementHighlightedSlot,
                   gArrangementSelectedSlot);

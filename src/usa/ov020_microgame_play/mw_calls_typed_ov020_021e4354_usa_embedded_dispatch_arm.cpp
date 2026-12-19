@@ -5,7 +5,7 @@
 #define NNS_SndPlayerPause target_0208c2dc
 #define PlaySoundEffect target_02005ba4
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
-#define WakeThreadIfNotDone target_020933e0
+#define OS_JoinThread target_020933e0
 #define OS_IsThreadTerminated target_02093410
 #define OS_WakeupThreadDirect target_020934dc
 #define StopSoundEffect target_02005bb0
@@ -14,7 +14,7 @@
 
 /* data_021a2b3c, the object InitLidCallbacks gets at start-up. */
 extern unsigned char gLid[];
-extern "C" int WakeThreadIfNotDone(void *thread);
+extern "C" int OS_JoinThread(void *thread);
 extern "C" int OS_IsThreadTerminated(void *thread);
 extern "C" int OS_WakeupThreadDirect(void *thread);
 extern "C" void PlaySoundEffect(void *, int);
@@ -60,7 +60,7 @@ extern "C" void TogglePlayPause(MicrogamePlayScene *scene) {
         if (OS_IsThreadTerminated(play->thread) == 0) {
             OS_WakeupThreadDirect(play->thread);
         }
-        WakeThreadIfNotDone(play->thread);
+        OS_JoinThread(play->thread);
         SetControlVisibility(&play->list2C2C, 0);
         SetControlVisibility(&play->stepList, 0);
         SetControlVisibility(&play->openingList, 0);

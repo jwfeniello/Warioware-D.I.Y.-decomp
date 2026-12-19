@@ -1,96 +1,108 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MakeSOCConfig ov030_0220eae8_usa_m2c_sweep_sp2p4_byte
+#define DWCi_AC_MakeSearchList ov030_0220dae0_usa_m2c_sweep_sp2p4_byte
+#define DWCi_AC_ConnectRetryAP ov030_0220dee8_usa_m2c_sweep_sp2p4_natural
+#define DWCi_AC_ConnectTest ov030_0220e81c_usa_m2c_sweep_sp2p4_natural
+#define ConnectTestProcess ov030_0220ea38_usa_m2c_sweep_sp2p4_natural
 #define DWCi_AC_GetMemPtr target_0220c9b8
-#define ConvAddress target_0220eba8
-#define FillWords_02095524 target_02095524
+#define MIi_CpuClear32 target_02095524
+#define DWCi_AC_SetError target_0220ca8c
+#define DWC_Netcheck_Destroy target_02212640
 #define WCM_GetPhase target_020856c0
+#define ConnectTestEnd target_0220eaa4
 #define ConnectTestRetry target_0220eab8
 #define WCM_EndSearchAsync target_020850ec
 #define WCM_DisconnectAsync target_02085394
 #define WCM_TerminateAsync target_020854b0
-#define MemCopyAsm target_020956d8
-#define RestartSearch target_0220e124
-#define MakeSOCConfig_data_0224bc74 target_0224bc74
-#define ConvNetMask target_0220ebfc
-#define RecoveredRoutine_0220dbc0 target_0220dbc0
+#define DWCi_AC_SearchReStart target_0220e124
+#define DWC_Netcheck_Abort target_02212738
+#define DWCi_ConvConnectAPType target_0220cb6c
+#define DWC_Netcheck_GetError target_022127a0
+#define DWC_Netcheck_GetReturnCode target_022127e0
+#define DWCi_AC_GetPhase target_0220ca70
+#define MakeAroundList target_0220dbc0
+#define MakeStealthList target_0220dc20
+#define MakeDifferChannelList target_0220de14
+#define CheckDifferChannelStart target_0220dea4
+#define ConnectTestStart target_0220e918
 #define GetIPAddress target_0220e97c
+#define ConnectTestCreate target_0220ea0c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
- WCM_EndSearchAsync();
- WCM_DisconnectAsync();
- WCM_TerminateAsync();
- FillWords_02095524();
- MemCopyAsm();
- DWCi_AC_GetMemPtr();
- target_0220ca8c();
- RestartSearch();
- target_02212640();
- target_02212738();
-extern M2C_UNK MakeSOCConfig_data_0224bc74;
-s32 target_0220cb6c();
-s32 ConvAddress();
-s32 ConvNetMask();
-s32 target_022127a0();
-s32 target_022127e0();
+/* Functions of this file are called by address: the check against the
+ * retail code needs it. */
+#define Call_ConnectTestProcess target_0220ea38
+
+void WCM_EndSearchAsync();
+void WCM_DisconnectAsync();
+void WCM_TerminateAsync();
+void MIi_CpuClear32();
+void *DWCi_AC_GetMemPtr();
+void DWCi_AC_SetError();
+void DWCi_AC_SearchReStart();
+void DWC_Netcheck_Destroy();
+void DWC_Netcheck_Abort();
+s32 DWCi_ConvConnectAPType();
+s32 DWC_Netcheck_GetError();
+s32 DWC_Netcheck_GetReturnCode();
 u32 WCM_GetPhase();
-u8 target_0220ca70();
-u8 RecoveredRoutine_0220dbc0();
-u8 target_0220dc20();
-u8 target_0220de14();
-u8 target_0220dea4();
-u8 target_0220e918();
+u8 DWCi_AC_GetPhase();
+u8 MakeAroundList();
+u8 MakeStealthList();
+u8 MakeDifferChannelList();
+u8 CheckDifferChannelStart();
+u8 ConnectTestStart();
 u8 GetIPAddress();
-u8 target_0220ea0c();
-u8 target_0220ea38();
-u8 target_0220eaa4();
+u8 ConnectTestCreate();
+u8 Call_ConnectTestProcess();
+u8 ConnectTestEnd();
 u8 ConnectTestRetry();
 
-u8 ov030_0220dae0_usa_m2c_sweep_sp2p4_byte(s32 arg0) {
-    void *temp_r4;
+/* Lists what to search for: 0 the access points to hear, 1 the candidates
+ * heard on a channel that is not their own, 2 the hidden ones to call by
+ * name. Returns how many there are. */
+u8 DWCi_AC_MakeSearchList(s32 kind) {
+    AcSearchWork *search;
 
-    temp_r4 = DWCi_AC_GetMemPtr(0x10);
-    switch (arg0) {
+    search = DWCi_AC_GetMemPtr(AC_MEM_SEARCH);
+    switch (kind) {
     case 0:
-        FillWords_02095524(0, ((void *)temp_r4) + 0x300, 0x144);
-        M2C_FIELD(temp_r4, u8 *, 0xD10) = RecoveredRoutine_0220dbc0(temp_r4);
+        MIi_CpuClear32(0, search->targets, sizeof(search->targets));
+        search->targetCount = MakeAroundList(search);
         break;
     case 1:
-        M2C_FIELD(temp_r4, u8 *, 0xD10) = target_0220de14();
-        M2C_FIELD(temp_r4, u8 *, 0xD0F) = target_0220dea4(temp_r4);
+        search->targetCount = MakeDifferChannelList();
+        search->targetNo = CheckDifferChannelStart(search);
         break;
     case 2:
-        FillWords_02095524(0, ((void *)temp_r4) + 0x300, 0x144);
-        M2C_FIELD(temp_r4, u8 *, 0xD0F) = 0U;
-        M2C_FIELD(temp_r4, u8 *, 0xD10) = target_0220dc20(temp_r4);
+        MIi_CpuClear32(0, search->targets, sizeof(search->targets));
+        search->targetNo = 0U;
+        search->targetCount = MakeStealthList(search);
         break;
     }
-    return M2C_FIELD(temp_r4, u8 *, 0xD10);
+    return search->targetCount;
 }
 
-u8 ov030_0220dee8_usa_m2c_sweep_sp2p4_natural(void) {
-    u32 temp_r0;
-    u8 var_r5;
-    void *temp_r4;
+/* After a connection that failed: brings the wireless manager back to idle
+ * and goes on with the search, or tries the same one with its next setting. */
+u8 DWCi_AC_ConnectRetryAP(void) {
+    u32 wcmPhase;
+    u8 phase;
+    AcSearchWork *search;
 
-    temp_r4 = DWCi_AC_GetMemPtr(0x10);
-    var_r5 = 9;
-    temp_r0 = WCM_GetPhase();
-    switch (temp_r0) {
+    search = DWCi_AC_GetMemPtr(AC_MEM_SEARCH);
+    phase = AC_PHASE_CONNECT_RETRY;
+    wcmPhase = WCM_GetPhase();
+    switch (wcmPhase) {
     default:
         break;
     case 3:
-        var_r5 = M2C_FIELD(temp_r4, u8 *, 0xD0E);
-        if (((u32) (M2C_FIELD(temp_r4, u8 *, 0xD0C) << 0x18) >> 0x1E) == 1) {
-            var_r5 = 7;
-            M2C_FIELD((temp_r4 + (M2C_FIELD(temp_r4, u8 *, 0xD13) * 4)), s8 *, 0x444) = 0;
-        } else if (((u32) var_r5 >= 3U) && ((u32) var_r5 <= 5U)) {
-            RestartSearch(var_r5);
+        phase = search->resumePhase;
+        if (search->sameSsid == 1) {
+            phase = AC_PHASE_CONNECT_START;
+            search->candidates[search->candidateNo].state = AC_RESULT_NONE;
+        } else if (((u32) phase >= AC_PHASE_SEARCH_AROUND) && ((u32) phase <= AC_PHASE_SEARCH_STEALTH)) {
+            DWCi_AC_SearchReStart(phase);
         }
         break;
     case 6:
@@ -101,114 +113,89 @@ u8 ov030_0220dee8_usa_m2c_sweep_sp2p4_natural(void) {
         break;
     case 12:
         WCM_TerminateAsync();
-        target_0220ca8c(4);
-        var_r5 = 0x11;
+        DWCi_AC_SetError(AC_ERROR_IRREGULAR);
+        phase = AC_PHASE_ERROR;
         break;
     case 11:
-        target_0220ca8c(0);
-        var_r5 = 0x11;
+        DWCi_AC_SetError(AC_ERROR_WCM);
+        phase = AC_PHASE_ERROR;
         break;
     }
-    return var_r5;
+    return phase;
 }
 
-u8 ov030_0220e81c_usa_m2c_sweep_sp2p4_natural(void) {
-    u32 temp_r0;
-    u8 var_r4;
-    void *temp_r5;
+/* The phases that test the connection to the internet; if the access point
+ * is lost meanwhile, the next one is tried. */
+u8 DWCi_AC_ConnectTest(void) {
+    u32 step;
+    u8 phase;
+    AcSearchWork *search;
 
-    var_r4 = target_0220ca70();
-    temp_r5 = DWCi_AC_GetMemPtr(0x10);
+    phase = DWCi_AC_GetPhase();
+    search = DWCi_AC_GetMemPtr(AC_MEM_SEARCH);
     if (WCM_GetPhase() == 9) {
-        temp_r0 = var_r4 - 0xA;
-        switch (temp_r0) {
+        step = phase - AC_PHASE_TEST_START;
+        switch (step) {
         default:
             break;
-        case 0:
-            var_r4 = target_0220e918(temp_r5);
+        case AC_PHASE_TEST_START - AC_PHASE_TEST_START:
+            phase = ConnectTestStart(search);
             break;
-        case 2:
-            var_r4 = GetIPAddress(temp_r5);
+        case AC_PHASE_TEST_ADDRESS - AC_PHASE_TEST_START:
+            phase = GetIPAddress(search);
             break;
-        case 3:
-            var_r4 = target_0220ea0c();
+        case AC_PHASE_TEST_CREATE - AC_PHASE_TEST_START:
+            phase = ConnectTestCreate();
             break;
-        case 4:
-            var_r4 = target_0220ea38(temp_r5);
+        case AC_PHASE_TEST_PROCESS - AC_PHASE_TEST_START:
+            phase = Call_ConnectTestProcess(search);
             break;
-        case 5:
-            var_r4 = target_0220eaa4(temp_r5);
+        case AC_PHASE_TEST_END - AC_PHASE_TEST_START:
+            phase = ConnectTestEnd(search);
             break;
-        case 1:
-            var_r4 = ConnectTestRetry();
+        case AC_PHASE_TEST_RETRY - AC_PHASE_TEST_START:
+            phase = ConnectTestRetry();
             break;
         }
     } else {
-        switch (var_r4) {
-        case 15:
-            var_r4 = target_0220eaa4(temp_r5);
+        switch (phase) {
+        case AC_PHASE_TEST_END:
+            phase = ConnectTestEnd(search);
             break;
-        case 11:
-            var_r4 = ConnectTestRetry();
+        case AC_PHASE_TEST_RETRY:
+            phase = ConnectTestRetry();
             break;
-        case 14:
-            target_02212738();
-            target_02212640();
-            
+        case AC_PHASE_TEST_PROCESS:
+            DWC_Netcheck_Abort();
+            DWC_Netcheck_Destroy();
+
         default:
-            var_r4 = 0xB;
-            M2C_FIELD((temp_r5 + (M2C_FIELD(temp_r5, u8 *, 0xD13) * 4)), s8 *, 0x444) = 2;
+            phase = AC_PHASE_TEST_RETRY;
+            search->candidates[search->candidateNo].state = AC_RESULT_LOST;
             break;
         }
     }
-    return var_r4;
+    return phase;
 }
 
-u8 ov030_0220ea38_usa_m2c_sweep_sp2p4_natural(void *arg0) {
-    s32 temp_r0;
-    void *temp_r4;
+/* Waits for the HTTP check. 11 is its success; any other result gives the
+ * access point up and is kept for the error code. */
+u8 ConnectTestProcess(AcSearchWork *search) {
+    s32 error;
+    AcControl *control;
 
-    temp_r4 = DWCi_AC_GetMemPtr(1);
-    temp_r0 = target_022127a0();
-    if (temp_r0 != 0) {
-        if (M2C_FIELD(temp_r4, u8 *, 0x15) == target_0220cb6c(M2C_FIELD(arg0, u8 *, 0xD0D))) {
-            M2C_FIELD(temp_r4, s32 *, 0x10) = target_022127e0();
+    control = DWCi_AC_GetMemPtr(AC_MEM_CONTROL);
+    error = DWC_Netcheck_GetError();
+    if (error != 0) {
+        if (control->endType == DWCi_ConvConnectAPType(search->connectType)) {
+            control->testError = DWC_Netcheck_GetReturnCode();
         }
-        target_02212640();
-        if (temp_r0 == 0xB) {
-            return 0xFU;
+        DWC_Netcheck_Destroy();
+        if (error == 0xB) {
+            return AC_PHASE_TEST_END;
         }
-        M2C_FIELD((arg0 + (M2C_FIELD(arg0, u8 *, 0xD13) * 4)), s8 *, 0x444) = 1;
-        return 0xBU;
+        search->candidates[search->candidateNo].state = AC_RESULT_GAVE_UP;
+        return AC_PHASE_TEST_RETRY;
     }
-    return 0xEU;
+    return AC_PHASE_TEST_PROCESS;
 }
-
-/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov030_usa_0_1_arm.c. */
-void MakeSOCConfig(void *arg0, void *arg1, void *arg2) {
-    void *temp_r5;
-
-    MemCopyAsm(&MakeSOCConfig_data_0224bc74, arg2, 0x58);
-    M2C_FIELD(arg2, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
-    M2C_FIELD(arg2, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 4);
-    if ((u32) M2C_FIELD(arg1, u8 *, 0xD0D) >= 6U) {
-        return;
-    }
-    temp_r5 = arg1 + (target_0220cb6c() << 8);
-    if (M2C_FIELD(temp_r5, u8 *, 0xC0) != 0) {
-        M2C_FIELD(arg2, s32 *, 0xC) = 0;
-        M2C_FIELD(arg2, s32 *, 0x10) = ConvAddress(((void *)temp_r5) + 0xC0);
-        M2C_FIELD(arg2, s32 *, 0x14) = ConvNetMask(M2C_FIELD(temp_r5, u8 *, 0xD0));
-        M2C_FIELD(arg2, s32 *, 0x18) = ConvAddress(((void *)temp_r5) + 0xC4);
-        M2C_FIELD(arg2, s32 *, 0x1C) = ConvAddress(((void *)temp_r5) + 0xC8);
-        M2C_FIELD(arg2, s32 *, 0x20) = ConvAddress(((void *)temp_r5) + 0xCC);
-        return;
-    }
-    M2C_FIELD(arg2, s32 *, 0xC) = 1;
-    M2C_FIELD(arg2, s32 *, 0x10) = 0;
-    M2C_FIELD(arg2, s32 *, 0x14) = 0;
-    M2C_FIELD(arg2, s32 *, 0x18) = 0;
-    M2C_FIELD(arg2, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg2, s32 *, 0x20) = 0;
-}
-

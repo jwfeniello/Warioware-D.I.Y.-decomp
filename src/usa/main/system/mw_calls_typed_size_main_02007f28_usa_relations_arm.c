@@ -3,7 +3,7 @@
 #define LoadPaletteData target_02007a08
 #define LoadFile target_02001304
 #define FreeHeapLocked target_0200274c
-#define FindBlockPLTTAndInit target_02088554
+#define NNS_G2dGetUnpackedPaletteData target_02088554
 /* NAMES END */
 #include "wwdiy/scene.h"
 #include "wwdiy/system.h"
@@ -15,7 +15,7 @@ typedef _Bool bool;
 extern int LoadFile();
 extern int FreeHeapLocked();
 extern int LoadPaletteData();
-extern int FindBlockPLTTAndInit();
+extern int NNS_G2dGetUnpackedPaletteData();
 
 /* NNSG2dPaletteData, as words: [2] the size in bytes, [3] the colours. */
 #define PLTT_SIZE 2
@@ -38,7 +38,7 @@ void LoadPaletteFileToTarget(PaletteBuffer *palettes, unsigned int target, int p
 
     pltt = NULL;
     file = LoadFile(path, 0);
-    FindBlockPLTTAndInit(file, &pltt);
+    NNS_G2dGetUnpackedPaletteData(file, &pltt);
     paletteSize = pltt[PLTT_SIZE];
     if (!size)
         size = paletteSize - srcOffset;

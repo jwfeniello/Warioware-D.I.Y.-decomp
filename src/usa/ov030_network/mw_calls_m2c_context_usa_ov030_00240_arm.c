@@ -1,19 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_GPErrorCallback ov030_02217e30_usa_context
 #define dwc_main_DWCi_HandleGPError target_02217bc8
 /* NAMES END */
+#include "wwdiy/dwc_core.h"
 
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+void dwc_main_DWCi_HandleGPError();
 
- dwc_main_DWCi_HandleGPError();
+typedef struct GpErrorNotice {
+    s32 result;
+    s32 errorCode;
+} GpErrorNotice;
 
-void ov030_02217e30_usa_context(void *arg0, s32 arg1) {
-    s32 temp_r1;
+enum {                         /* GameSpy's codes for buddies */
+    GP_ADDBUDDY_ALREADY_BUDDY = 0x603,
+    GP_BM_NOT_BUDDY = 0x901,
+    GP_DELBUDDY_NOT_BUDDY = 0xB01
+};
 
-    temp_r1 = M2C_FIELD(arg1, s32 *, 4);
-    if ((temp_r1 != 0x603) && (temp_r1 != 0x901) && (temp_r1 != 0xB01)) {
+/* An error of the GameSpy login server ends the connection, except the ones
+ * about buddies that are or are not there. */
+void DWCi_GPErrorCallback(void *connection, GpErrorNotice *notice) {
+    s32 errorCode;
+
+    errorCode = notice->errorCode;
+    if ((errorCode != GP_ADDBUDDY_ALREADY_BUDDY) && (errorCode != GP_BM_NOT_BUDDY) && (errorCode != GP_DELBUDDY_NOT_BUDDY)) {
         dwc_main_DWCi_HandleGPError(3U);
     }
 }
-

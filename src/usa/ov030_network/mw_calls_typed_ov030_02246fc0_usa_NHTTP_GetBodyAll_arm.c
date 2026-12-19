@@ -1,10 +1,13 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTP_GetBodyAll ov030_02246fc0_usa_NHTTP_GetBodyAll
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
-int ov030_02246fc0_usa_NHTTP_GetBodyAll(void *res, char **value) {
-    if (!M2C_FIELD(res, int *, 8) || !M2C_FIELD(res, int *, 4))
+/* The body of a complete response. Returns its length, -1 without one. */
+int NHTTP_GetBodyAll(HttpResponse *response, char **body)
+{
+    if (!response->complete || !response->received)
         return -1;
-    *value = M2C_FIELD(res, char **, 24);
-    return M2C_FIELD(res, int *, 4);
+    *body = response->buffer;
+    return response->received;
 }

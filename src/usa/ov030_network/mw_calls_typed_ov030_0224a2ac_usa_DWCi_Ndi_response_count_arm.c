@@ -1,18 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_Ndi_response_count ov030_0224a2ac_usa_DWCi_Ndi_response_count
+#define NHTTP_GetBodyAll target_02246fc0
+#define DWCi_Ndi_strToInt target_0224a74c
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-
-struct Req {
-    int pad[4];
-    int *count;
-};
-
-extern int target_02246fc0(void *, char **), target_0224a74c(char *, int);
-
-int ov030_0224a2ac_usa_DWCi_Ndi_response_count(void *res, struct Req *req) {
+/* The answer to "count": a number. Returns 0 when it makes no sense. */
+int DWCi_Ndi_response_count(HttpResponse *response, NdRequest *request)
+{
     char *body;
-    int size = target_02246fc0(res, &body);
+    int size = NHTTP_GetBodyAll(response, &body);
     if (size >= 0) {
-        *req->count = target_0224a74c(body, size);
-        return *req->count >= 0;
+        *request->u.count = DWCi_Ndi_strToInt(body, size);
+        return *request->u.count >= 0;
     }
     return 0;
 }

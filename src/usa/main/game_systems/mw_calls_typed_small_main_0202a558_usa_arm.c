@@ -25,11 +25,11 @@
 #define StartGameBackground main_0202ea58_usa_call
 #define WaitForDeviceWorker target_02007580
 #define ValidateLoadedCreation target_0202d79c
-#define MemFill32 target_02095568
-#define MemCopy32 target_020955c4
+#define MIi_CpuClearFast target_02095568
+#define MIi_CpuCopyFast target_020955c4
 #define StartCreationLoadFrom target_0202bef8
 #define ByteChecksum target_0202d3e8
-#define FileResetSeekState target_02098dc0
+#define FS_CloseFile target_02098dc0
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
 #define StartBackupClear target_02007188
@@ -39,10 +39,10 @@
 #define StartSaveRecordWrite target_0202c364
 #define InitGameSongPatterns target_020304f0
 #define HasBackgroundPixels target_02030914
-#define WakeThreadIfNotDone target_020933e0
+#define OS_JoinThread target_020933e0
 #define FS_OpenFile target_02098d78
 #define FS_WaitAsync target_02098dfc
-#define FileRead target_02098f14
+#define FS_ReadFile target_02098f14
 /* NAMES END */
 #include "wwdiy/microgame.h"
 #include "wwdiy/save.h"
@@ -67,13 +67,13 @@ void target_0202d778(void *creation, int kind);   /* ClearCreation, below */
 void ValidateLoadedCreation(void *creation, int kind, void *scratch);
 void InitGameSongPatterns(u8 *game);
 int HasBackgroundPixels();
-void WakeThreadIfNotDone(u8 *thread);
-void MemFill32(unsigned int value, void *destination, unsigned int size);
-void MemCopy32(const void *source, void *destination, unsigned int size);
+void OS_JoinThread(u8 *thread);
+void MIi_CpuClearFast(unsigned int value, void *destination, unsigned int size);
+void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
 int FS_OpenFile(u8 *file, const char *path);
-void FileResetSeekState(u8 *file);
+void FS_CloseFile(u8 *file);
 void FS_WaitAsync(u8 *file);
-void FileRead(u8 *file, void *buffer, int size);
+void FS_ReadFile(u8 *file, void *buffer, int size);
 
 /* More sales figures of games, as GetSlotSalesToday (0 for another kind than
  * games): a built-in game today, */
@@ -139,7 +139,7 @@ void CopyCreationToWorkBuffer(SaveManager *manager, const CreationHeader *creati
 {
     int size = target_0202d410(kind);
 
-    MemCopy32(creation, manager->workBuffers[1], size);
+    MIi_CpuCopyFast(creation, manager->workBuffers[1], size);
 }
 
 /* Keeps a copy of a creation whose editing begins, as it is in the save, to
@@ -152,7 +152,7 @@ void KeepSavedCreationCopy(SaveManager *manager, const CreationHeader *creation,
 
         manager->savedCopy = AllocWithFlags(GAME_SIZE, 0);   /* room for the largest kind */
         size = target_0202d410(kind);
-        MemCopy32(creation, manager->savedCopy, size);
+        MIi_CpuCopyFast(creation, manager->savedCopy, size);
     }
 }
 
@@ -170,7 +170,7 @@ void UpdateSavedCreationCopy(SaveManager *manager, const CreationHeader *creatio
 {
     int size = target_0202d410(kind);
 
-    MemCopy32(creation, manager->savedCopy, size);
+    MIi_CpuCopyFast(creation, manager->savedCopy, size);
 }
 
 /* Reads a creation from a file of the ROM at once and checks it; the buffer is
@@ -183,8 +183,8 @@ void LoadCreationFile(SaveManager *manager, CreationHeader *creation, int kind, 
     size = target_0202d410(kind);
     if (FS_OpenFile(manager->file, path) != 0) {
         RetryCardOperation(&gBackupDevice);
-        FileRead(manager->file, creation, size);
-        FileResetSeekState(manager->file);
+        FS_ReadFile(manager->file, creation, size);
+        FS_CloseFile(manager->file);
     }
     ValidateLoadedCreation(creation, kind, 0);
 }
@@ -204,7 +204,7 @@ void FinishCreationLoad(SaveManager *manager, CreationHeader *creation)
     switch (manager->loadState) {
     case SAVE_LOAD_FILE:
         FS_WaitAsync(manager->file);
-        FileResetSeekState(manager->file);
+        FS_CloseFile(manager->file);
         ValidateLoadedCreation(creation, manager->loadKind, 0);
         manager->loadState = SAVE_LOAD_IDLE;
         break;
@@ -214,7 +214,7 @@ void FinishCreationLoad(SaveManager *manager, CreationHeader *creation)
         manager->loadState = SAVE_LOAD_IDLE;
         break;
     case SAVE_LOAD_THREAD:
-        WakeThreadIfNotDone(manager->thread);
+        OS_JoinThread(manager->thread);
         manager->loadState = SAVE_LOAD_IDLE;
         break;
     }
@@ -265,7 +265,7 @@ void ClearCreation(void *creation, int kind)
 {
     int size = target_0202d410(kind);
 
-    MemFill32(0, creation, size);
+    MIi_CpuClearFast(0, creation, size);
 }
 
 /* Called on every creation header that was read; probably a check or a
@@ -321,7 +321,7 @@ unsigned int ClampRuleField(unsigned int value, unsigned int min, unsigned int m
 /* Makes the game in the buffer a blank one, with an empty song. */
 void ClearGame(u8 *game)
 {
-    MemFill32(0, game, GAME_SIZE);
+    MIi_CpuClearFast(0, game, GAME_SIZE);
     InitGameSongPatterns(game);
 }
 
@@ -335,7 +335,7 @@ int StartGameBackground(u8 *game)
     if (HasBackgroundPixels() != 0) {      /* (game), still in its register */
         return 0;
     }
-    MemFill32(BLANK_BACKGROUND_PIXELS, game + GAME_BACKGROUND, GAME_BACKGROUND_WORDS * 4);
+    MIi_CpuClearFast(BLANK_BACKGROUND_PIXELS, game + GAME_BACKGROUND, GAME_BACKGROUND_WORDS * 4);
     game[GAME_NO_BACKGROUND] = 0;
     return 1;
 }

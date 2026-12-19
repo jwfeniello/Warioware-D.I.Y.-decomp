@@ -1,9 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearIrqFlag_021d45a2 target_02090db0
-#define ClearIrqFlag_021d45a4 target_02090dc4
-#define ClearIrqFlag_021d45b2 target_02090e84
-#define ClearIrqFlag_021d45b4 target_02090e98
+#define DWCi_IPTlCheckRelease ov030_02243d3c_usa_m2c
+#define DWCi_IPTlCheckRepeat ov030_02243cfc_usa_m2c
+#define DWCi_IPTlCheckTrigger ov030_02243cbc_usa_m2c
+#define DWCi_TPlCheckTrigger ov030_02243e04_usa_m2c
+#define DWCi_TPlCheck ov030_02243d7c_usa_m2c
+#define DWCi_TPlCheckRepeat ov030_02243e8c_usa_m2c
+#define DWCi_TPlCheckRelease ov030_02243f14_usa_m2c
+#define DWCi_LSTlPushFront ov030_02244280_usa_m2c
+#define DWCi_LSTlPushBack ov030_02244270_usa_m2c
+#define interrupt_intrVBlank ov030_02244198_usa_m2c
+#define DWCi_ClearVram ov030_02244710_usa_m2c
+#define DWCi_RepairVram ov030_022447c4_usa_m2c
+#define DWCi_ITRlIntr ov030_022440e8_usa_m2c
+#define gDwcUtilSavedVramBanks target_02255814
+#define gDwcUtilInput target_022557ec
 #define DWCi_LSTlInsert target_02244240
+#define GX_DisableBankForBG target_02090db0
+#define GX_DisableBankForOBJ target_02090dc4
+#define GX_DisableBankForSubBG target_02090e84
+#define GX_DisableBankForSubOBJ target_02090e98
+#define DWCi_ClearVramBanks target_022448b4
+#define gDwcUtilSavedInterrupts target_02255804
+#define DWCi_TSKlAct target_02244ad0
+#define GX_DisableBankForBGExtPltt target_02090dd8
+#define GX_DisableBankForOBJExtPltt target_02090dfc
+#define GX_DisableBankForTex target_02090e20
+#define GX_DisableBankForTexPltt target_02090e34
+#define GX_DisableBankForClearImage target_02090e48
+#define GX_DisableBankForSubBGExtPltt target_02090eac
+#define GX_DisableBankForSubOBJExtPltt target_02090ed4
+#define GX_DisableBankForARM7 target_02090e5c
+#define GX_DisableBankForLCDC target_02090e70
+#define GX_SetBankForARM7 target_0209090c
 #define GX_SetBankForBG target_0208ff8c
 #define GX_SetBankForOBJ target_0209021c
 #define GX_SetBankForBGExtPltt target_0209036c
@@ -11,288 +39,215 @@
 #define GX_SetBankForTex target_02090518
 #define GX_SetBankForTexPltt target_020906f0
 #define GX_SetBankForClearImage target_020907d8
-#define GX_SetBankForARM7 target_0209090c
-#define GX_SetBankForLCDC target_020909b8
 #define GX_SetBankForSubBG target_020909d8
 #define GX_SetBankForSubOBJ target_02090a80
 #define GX_SetBankForSubBGExtPltt target_02090af0
 #define GX_SetBankForSubOBJExtPltt target_02090b70
-#define OS_SetIrqFunction target_0209264c
-#define SetIrqEnableMask target_020927f0
-#define EnableIrqMask target_0209281c
-#define SetIrqFlags target_0209287c
-#define EnableIrq target_02094b58
-#define DWCi_TSKlAct target_02244ad0
-#define DisableMainDisplayCaptureAlt target_02090dd8
-#define DisableMainExtPaletteAlt target_02090dfc
-#define ClearIrqFlag_021d45a8 target_02090e20
-#define ClearIrqFlag_021d45aa target_02090e34
-#define ClearIrqFlag_021d45ac target_02090e48
-#define ClearIrqFlag_021d45a6 target_02090e5c
-#define GX_DisableBankForLCDC target_02090e70
-#define DisableSubObjExtPaletteAlt target_02090eac
-#define DisableSubBgExtPaletteAlt target_02090ed4
+#define GX_SetBankForLCDC target_020909b8
+#define OS_SetIrqMask target_020927f0
+#define OS_EnableIrqMask target_0209281c
 #define OS_GetIrqFunction target_020926d4
+#define OS_SetIrqFunction target_0209264c
+#define OS_ResetRequestIrqMask target_0209287c
+#define OS_EnableInterrupts target_02094b58
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_move.h"
 
- GX_SetBankForBG();
- GX_SetBankForOBJ();
- GX_SetBankForBGExtPltt();
- GX_SetBankForOBJExtPltt();
- GX_SetBankForTex();
- GX_SetBankForTexPltt();
- GX_SetBankForClearImage();
- GX_SetBankForARM7();
- GX_SetBankForLCDC();
- GX_SetBankForSubBG();
- GX_SetBankForSubOBJ();
- GX_SetBankForSubBGExtPltt();
- GX_SetBankForSubOBJExtPltt();
- ClearIrqFlag_021d45a2();
- ClearIrqFlag_021d45a4();
- ClearIrqFlag_021d45b2();
- ClearIrqFlag_021d45b4();
- OS_SetIrqFunction();
- SetIrqEnableMask();
- EnableIrqMask();
- SetIrqFlags();
- EnableIrq();
- DWCi_LSTlInsert();
- target_022448b4();
- DWCi_TSKlAct();
-extern M2C_UNK target_02255804;
-extern M2C_UNK target_02255814;
-extern M2C_UNK target_027e0000;
-extern u8 target_022557ec;
-s32 DisableMainDisplayCaptureAlt();
-s32 DisableMainExtPaletteAlt();
-s32 ClearIrqFlag_021d45a8();
-s32 ClearIrqFlag_021d45aa();
-s32 ClearIrqFlag_021d45ac();
-s32 ClearIrqFlag_021d45a6();
-s32 GX_DisableBankForLCDC();
-s32 DisableSubObjExtPaletteAlt();
-s32 DisableSubBgExtPaletteAlt();
-s32 OS_GetIrqFunction();
-void target_02244198();
+/* The retail copies of functions of this file: calls have to name them by address. */
+#define interrupt_intrVBlank_ target_02244198
+void interrupt_intrVBlank_(void);
 
-s32 ov030_02243d3c_usa_m2c(s32 arg0) {
-    if (((s32) (*(u16 *)0x027FFFA8 & 0x8000) >> 0xF) != 0) {
+extern s32 target_027e0000; /* OS_IRQTable, the start of the fast data memory */
+#define OS_IRQ_CHECK (*(s32 *)((u8 *)&target_027e0000 + 0x3FF8)) /* the interrupts that came */
+
+/* While the DS is closed no key and no touch counts. */
+#define LID_IS_CLOSED() (((int)(*(u16 *)0x027FFFA8 & SHARED_KEYS_LID) >> 15) != 0)
+
+/* Whether the pen is inside `rect`, for the checks below. */
+#define RETURN_PEN_INSIDE(rect)                                  \
+    if ((rect)->left > gDwcUtilInput.input->point.x) {           \
+        return 0;                                                \
+    }                                                            \
+    if ((rect)->right < gDwcUtilInput.input->point.x) {          \
+        return 0;                                                \
+    }                                                            \
+    if ((rect)->top > gDwcUtilInput.input->point.y) {            \
+        return 0;                                                \
+    }                                                            \
+    if ((rect)->bottom >= gDwcUtilInput.input->point.y) {        \
+        return 1;                                                \
+    }                                                            \
+    return 0
+
+/* Whether all of `keys` were released, repeated or pressed in this frame. */
+int DWCi_IPTlCheckRelease(int keys)
+{
+    if (LID_IS_CLOSED()) {
         return 0;
     }
-    if (arg0 == (arg0 & M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x36))) {
+    if (keys == (keys & gDwcUtilInput.input->released)) {
         return 1;
     }
     return 0;
 }
 
-s32 ov030_02243cfc_usa_m2c(s32 arg0) {
-    if (((s32) (*(u16 *)0x027FFFA8 & 0x8000) >> 0xF) != 0) {
+int DWCi_IPTlCheckRepeat(int keys)
+{
+    if (LID_IS_CLOSED()) {
         return 0;
     }
-    if (arg0 == (arg0 & M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x34))) {
+    if (keys == (keys & gDwcUtilInput.input->repeated)) {
         return 1;
     }
     return 0;
 }
 
-s32 ov030_02243cbc_usa_m2c(s32 arg0) {
-    if (((s32) (*(u16 *)0x027FFFA8 & 0x8000) >> 0xF) != 0) {
+int DWCi_IPTlCheckTrigger(int keys)
+{
+    if (LID_IS_CLOSED()) {
         return 0;
     }
-    if (arg0 == (arg0 & M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x32))) {
+    if (keys == (keys & gDwcUtilInput.input->pressed)) {
         return 1;
     }
     return 0;
 }
 
-s32 ov030_02243e04_usa_m2c(u16 *arg0) {
-    u16 temp_r2;
-    u16 temp_r2_2;
-
-    if (((s32) (*(u16 *)0x027FFFA8 & 0x8000) >> 0xF) != 0) {
+/* Whether the pen touched `rect` in this frame, ... */
+int DWCi_TPlCheckTrigger(const UtilRect *rect)
+{
+    if (LID_IS_CLOSED()) {
         return 0;
     }
-    if (((u32) (M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u8 *, 0x38) << 0x1E) >> 0x1F) == 0) {
+    if (gDwcUtilInput.input->touchTrigger == 0) {
         return 0;
     }
-    temp_r2 = M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x28);
-    if ((u32) M2C_FIELD(arg0, u16 *, 0) > (u32) temp_r2) {
-        return 0;
-    }
-    if ((u32) M2C_FIELD(arg0, u16 *, 4) < (u32) temp_r2) {
-        return 0;
-    }
-    temp_r2_2 = M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x2A);
-    if ((u32) M2C_FIELD(arg0, u16 *, 2) > (u32) temp_r2_2) {
-        return 0;
-    }
-    if ((u32) M2C_FIELD(arg0, u16 *, 6) >= (u32) temp_r2_2) {
-        return 1;
-    }
-    return 0;
+    RETURN_PEN_INSIDE(rect);
 }
 
-s32 ov030_02243d7c_usa_m2c(void *arg0) {
-    u16 temp_r2;
-    u16 temp_r2_2;
-
-    if (((s32) (*(u16 *)0x027FFFA8 & 0x8000) >> 0xF) != 0) {
+/* ... is on it, ... */
+int DWCi_TPlCheck(const UtilRect *rect)
+{
+    if (LID_IS_CLOSED()) {
         return 0;
     }
-    if (((u32) (M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u8 *, 0x38) << 0x1F) >> 0x1F) == 0) {
+    if (gDwcUtilInput.input->touching == 0) {
         return 0;
     }
-    temp_r2 = M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x28);
-    if ((u32) M2C_FIELD(arg0, u16 *, 0) > (u32) temp_r2) {
-        return 0;
-    }
-    if ((u32) M2C_FIELD(arg0, u16 *, 4) < (u32) temp_r2) {
-        return 0;
-    }
-    temp_r2_2 = M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x2A);
-    if ((u32) M2C_FIELD(arg0, u16 *, 2) > (u32) temp_r2_2) {
-        return 0;
-    }
-    if ((u32) M2C_FIELD(arg0, u16 *, 6) >= (u32) temp_r2_2) {
-        return 1;
-    }
-    return 0;
+    RETURN_PEN_INSIDE(rect);
 }
 
-s32 ov030_02243e8c_usa_m2c(void *arg0) {
-    u16 temp_r2;
-    u16 temp_r2_2;
-
-    if (((s32) (*(u16 *)0x027FFFA8 & 0x8000) >> 0xF) != 0) {
+/* ... touched it or has been on it for a repetition's time, ... */
+int DWCi_TPlCheckRepeat(const UtilRect *rect)
+{
+    if (LID_IS_CLOSED()) {
         return 0;
     }
-    if (((u32) (M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u8 *, 0x38) << 0x1D) >> 0x1F) == 0) {
+    if (gDwcUtilInput.input->touchRepeat == 0) {
         return 0;
     }
-    temp_r2 = M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x28);
-    if ((u32) M2C_FIELD(arg0, u16 *, 0) > (u32) temp_r2) {
-        return 0;
-    }
-    if ((u32) M2C_FIELD(arg0, u16 *, 4) < (u32) temp_r2) {
-        return 0;
-    }
-    temp_r2_2 = M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x2A);
-    if ((u32) M2C_FIELD(arg0, u16 *, 2) > (u32) temp_r2_2) {
-        return 0;
-    }
-    if ((u32) M2C_FIELD(arg0, u16 *, 6) >= (u32) temp_r2_2) {
-        return 1;
-    }
-    return 0;
+    RETURN_PEN_INSIDE(rect);
 }
 
-s32 ov030_02243f14_usa_m2c(void *arg0) {
-    u16 temp_r2;
-    u16 temp_r2_2;
-
-    if (((s32) (*(u16 *)0x027FFFA8 & 0x8000) >> 0xF) != 0) {
+/* ... or was lifted from it. */
+int DWCi_TPlCheckRelease(const UtilRect *rect)
+{
+    if (LID_IS_CLOSED()) {
         return 0;
     }
-    if (((u32) (M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u8 *, 0x38) << 0x1C) >> 0x1F) == 0) {
+    if (gDwcUtilInput.input->touchRelease == 0) {
         return 0;
     }
-    temp_r2 = M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x28);
-    if ((u32) M2C_FIELD(arg0, u16 *, 0) > (u32) temp_r2) {
-        return 0;
-    }
-    if ((u32) M2C_FIELD(arg0, u16 *, 4) < (u32) temp_r2) {
-        return 0;
-    }
-    temp_r2_2 = M2C_FIELD(M2C_FIELD(&target_022557ec, void **, 4), u16 *, 0x2A);
-    if ((u32) M2C_FIELD(arg0, u16 *, 2) > (u32) temp_r2_2) {
-        return 0;
-    }
-    if ((u32) M2C_FIELD(arg0, u16 *, 6) >= (u32) temp_r2_2) {
-        return 1;
-    }
-    return 0;
+    RETURN_PEN_INSIDE(rect);
 }
 
-void ov030_02244280_usa_m2c(void *arg0) {
-    DWCi_LSTlInsert(M2C_FIELD(arg0, M2C_UNK **, 4));
+void DWCi_LSTlPushFront(UtilList *list, void *node)
+{
+    DWCi_LSTlInsert(list->head.next, node);
 }
 
-void ov030_02244270_usa_m2c(s32 arg0) {
-    DWCi_LSTlInsert(arg0 + 8);
+void DWCi_LSTlPushBack(UtilList *list, void *node)
+{
+    DWCi_LSTlInsert(&list->tail, node);
 }
 
-void ov030_02244198_usa_m2c(void) {
-    DWCi_TSKlAct(1);
-    M2C_FIELD(&target_027e0000, s32 *, 0x3FF8) = (s32) (M2C_FIELD(&target_027e0000, s32 *, 0x3FF8) | 1);
+/* The utility's V-blank interrupt: runs the tasks that draw, and notes the
+ * interrupt for those who wait for it. */
+void interrupt_intrVBlank(void)
+{
+    DWCi_TSKlAct(TASKS_VBLANK);
+    OS_IRQ_CHECK |= 1;
 }
 
-void ov030_02244710_usa_m2c(void) {
-    M2C_FIELD(&target_02255814, s32 *, 0) = ClearIrqFlag_021d45a2();
-    M2C_FIELD(&target_02255814, s32 *, 4) = ClearIrqFlag_021d45a4();
-    M2C_FIELD(&target_02255814, s32 *, 8) = DisableMainDisplayCaptureAlt();
-    M2C_FIELD(&target_02255814, s32 *, 0xC) = DisableMainExtPaletteAlt();
-    M2C_FIELD(&target_02255814, s32 *, 0x10) = ClearIrqFlag_021d45a8();
-    M2C_FIELD(&target_02255814, s32 *, 0x14) = ClearIrqFlag_021d45aa();
-    M2C_FIELD(&target_02255814, s32 *, 0x18) = ClearIrqFlag_021d45ac();
-    M2C_FIELD(&target_02255814, s32 *, 0x1C) = ClearIrqFlag_021d45b2();
-    M2C_FIELD(&target_02255814, s32 *, 0x20) = ClearIrqFlag_021d45b4();
-    M2C_FIELD(&target_02255814, s32 *, 0x24) = DisableSubObjExtPaletteAlt();
-    M2C_FIELD(&target_02255814, s32 *, 0x28) = DisableSubBgExtPaletteAlt();
-    M2C_FIELD(&target_02255814, s32 *, 0x2C) = ClearIrqFlag_021d45a6();
-    M2C_FIELD(&target_02255814, s32 *, 0x30) = GX_DisableBankForLCDC();
-    GX_SetBankForARM7(M2C_FIELD(&target_02255814, s32 *, 0x2C));
-    target_022448b4();
+/* Remembers which VRAM banks the game uses for what, and clears them all. */
+void DWCi_ClearVram(void)
+{
+    gDwcUtilSavedVramBanks.bg = GX_DisableBankForBG();
+    gDwcUtilSavedVramBanks.obj = GX_DisableBankForOBJ();
+    gDwcUtilSavedVramBanks.bgExtPltt = GX_DisableBankForBGExtPltt();
+    gDwcUtilSavedVramBanks.objExtPltt = GX_DisableBankForOBJExtPltt();
+    gDwcUtilSavedVramBanks.tex = GX_DisableBankForTex();
+    gDwcUtilSavedVramBanks.texPltt = GX_DisableBankForTexPltt();
+    gDwcUtilSavedVramBanks.clearImage = GX_DisableBankForClearImage();
+    gDwcUtilSavedVramBanks.subBg = GX_DisableBankForSubBG();
+    gDwcUtilSavedVramBanks.subObj = GX_DisableBankForSubOBJ();
+    gDwcUtilSavedVramBanks.subBgExtPltt = GX_DisableBankForSubBGExtPltt();
+    gDwcUtilSavedVramBanks.subObjExtPltt = GX_DisableBankForSubOBJExtPltt();
+    gDwcUtilSavedVramBanks.arm7 = GX_DisableBankForARM7();
+    gDwcUtilSavedVramBanks.lcdc = GX_DisableBankForLCDC();
+    GX_SetBankForARM7(gDwcUtilSavedVramBanks.arm7);
+    DWCi_ClearVramBanks();
 }
 
-void ov030_022447c4_usa_m2c(void) {
-    ClearIrqFlag_021d45a2();
-    ClearIrqFlag_021d45a4();
-    ClearIrqFlag_021d45b2();
-    ClearIrqFlag_021d45b4();
-    target_022448b4();
-    GX_SetBankForBG(M2C_FIELD(&target_02255814, s32 *, 0));
-    GX_SetBankForOBJ(M2C_FIELD(&target_02255814, s32 *, 4));
-    GX_SetBankForBGExtPltt(M2C_FIELD(&target_02255814, s32 *, 8));
-    GX_SetBankForOBJExtPltt(M2C_FIELD(&target_02255814, s32 *, 0xC));
-    GX_SetBankForTex(M2C_FIELD(&target_02255814, s32 *, 0x10));
-    GX_SetBankForTexPltt(M2C_FIELD(&target_02255814, s32 *, 0x14));
-    GX_SetBankForClearImage(M2C_FIELD(&target_02255814, s32 *, 0x18));
-    GX_SetBankForSubBG(M2C_FIELD(&target_02255814, s32 *, 0x1C));
-    GX_SetBankForSubOBJ(M2C_FIELD(&target_02255814, s32 *, 0x20));
-    GX_SetBankForSubBGExtPltt(M2C_FIELD(&target_02255814, s32 *, 0x24));
-    GX_SetBankForSubOBJExtPltt(M2C_FIELD(&target_02255814, s32 *, 0x28));
-    GX_SetBankForLCDC(M2C_FIELD(&target_02255814, s32 *, 0x30));
-    M2C_FIELD((void *)0x04000050, s16 *, 0) = 0;
-    M2C_FIELD((void *)0x04000050, s16 *, 0x1000) = 0;
-    M2C_FIELD((void *)0x04000050, s32 *, -0x40) = 0;
-    M2C_FIELD((void *)0x04000050, s32 *, -0x3C) = 0;
-    M2C_FIELD((void *)0x04000050, s32 *, -0x38) = 0;
-    M2C_FIELD((void *)0x04000050, s32 *, -0x34) = 0;
-    M2C_FIELD((void *)0x04000050, s32 *, 0xFC0) = 0;
-    M2C_FIELD((void *)0x04001014, s32 *, 0) = 0;
-    M2C_FIELD((void *)0x04001014, s32 *, 4) = 0;
-    M2C_FIELD((void *)0x04001014, s32 *, 8) = 0;
+/* Gives the VRAM banks back to the game, cleared, with all blending and the
+ * backgrounds' positions at 0. */
+void DWCi_RepairVram(void)
+{
+    GX_DisableBankForBG();
+    GX_DisableBankForOBJ();
+    GX_DisableBankForSubBG();
+    GX_DisableBankForSubOBJ();
+    DWCi_ClearVramBanks();
+    GX_SetBankForBG(gDwcUtilSavedVramBanks.bg);
+    GX_SetBankForOBJ(gDwcUtilSavedVramBanks.obj);
+    GX_SetBankForBGExtPltt(gDwcUtilSavedVramBanks.bgExtPltt);
+    GX_SetBankForOBJExtPltt(gDwcUtilSavedVramBanks.objExtPltt);
+    GX_SetBankForTex(gDwcUtilSavedVramBanks.tex);
+    GX_SetBankForTexPltt(gDwcUtilSavedVramBanks.texPltt);
+    GX_SetBankForClearImage(gDwcUtilSavedVramBanks.clearImage);
+    GX_SetBankForSubBG(gDwcUtilSavedVramBanks.subBg);
+    GX_SetBankForSubOBJ(gDwcUtilSavedVramBanks.subObj);
+    GX_SetBankForSubBGExtPltt(gDwcUtilSavedVramBanks.subBgExtPltt);
+    GX_SetBankForSubOBJExtPltt(gDwcUtilSavedVramBanks.subObjExtPltt);
+    GX_SetBankForLCDC(gDwcUtilSavedVramBanks.lcdc);
+    /* Retail reaches these registers from the blend register. */
+#define FROM_BLEND(type, offset) (*(type *)((u8 *)0x04000050 + (offset)))
+#define FROM_SUB_SCROLL(offset) (*(s32 *)((u8 *)0x04001014 + (offset)))
+    FROM_BLEND(s16, 0) = 0;         /* blending, main screen */
+    FROM_BLEND(s16, 0x1000) = 0;    /* and sub screen */
+    FROM_BLEND(s32, -0x40) = 0;     /* scroll positions of BG0-BG3 */
+    FROM_BLEND(s32, -0x3C) = 0;
+    FROM_BLEND(s32, -0x38) = 0;
+    FROM_BLEND(s32, -0x34) = 0;
+    FROM_BLEND(s32, 0xFC0) = 0;
+    FROM_SUB_SCROLL(0) = 0;
+    FROM_SUB_SCROLL(4) = 0;
+    FROM_SUB_SCROLL(8) = 0;
 }
 
-void ov030_022440e8_usa_m2c(void) {
-    u16 temp_r1;
+/* Puts the utility's V-blank interrupt in place of the game's; only it, the
+ * timers of bit 4 and the FIFO of bit 18 stay on. */
+void DWCi_ITRlIntr(void)
+{
+    u16 masterEnable;
 
-    M2C_FIELD(&target_02255804, s32 *, 4) = (s32) *(s32 *)0x04000210;
-    SetIrqEnableMask(0x40018);
-    EnableIrqMask(1);
-    M2C_FIELD(&target_02255804, s32 *, 0) = OS_GetIrqFunction(1);
-    OS_SetIrqFunction(1, target_02244198);
-    SetIrqFlags(1);
-    temp_r1 = *(u16 *)0x04000208;
+    gDwcUtilSavedInterrupts.enabled = *(s32 *)0x04000210;
+    OS_SetIrqMask(0x40018);
+    OS_EnableIrqMask(1);
+    gDwcUtilSavedInterrupts.vblank = OS_GetIrqFunction(1);
+    OS_SetIrqFunction(1, interrupt_intrVBlank_);
+    OS_ResetRequestIrqMask(1);
+    masterEnable = *(u16 *)0x04000208;
     *(u16 *)0x04000208 = 1;
-    EnableIrq(1, temp_r1);
+    OS_EnableInterrupts(1, masterEnable);
 }
-

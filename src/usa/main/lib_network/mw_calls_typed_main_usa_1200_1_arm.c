@@ -1,19 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsLargeIntDiv main_0205218c_usa_typed
+#define gsUdpMsgHandlerCompare2 main_02053ddc_usa_typed
 #define gsiLargeIntDiv target_020521ac
 #define memcmp target_020a8d1c
 /* NAMES END */
-typedef unsigned int u32;
+/* GameSpy common: division of big numbers, and the search order of the UDP
+ * engine's message handlers by header. */
+#include "wwdiy/gamespy.h"
 
-extern int gsiLargeIntDiv();
-extern int memcmp();
+extern int gsiLargeIntDiv(const unsigned int *dividend, unsigned int length,
+                          const GSLargeInt *divisor, GSLargeInt *quotient,
+                          GSLargeInt *remainder);
+extern int memcmp(const void *a, const void *b, unsigned int size);
 
-void  main_0205218c_usa_typed(unsigned int *a1, unsigned int *a2, void *a3, void *a4)
+int gsLargeIntDiv(const GSLargeInt *dividend, const GSLargeInt *divisor,
+                  GSLargeInt *quotient, GSLargeInt *remainder)
 {
-  gsiLargeIntDiv(a1 + 1, *a1, a2, a3, a4);
+    return gsiLargeIntDiv(dividend->data, dividend->length, divisor, quotient,
+                          remainder);
 }
 
-void  main_02053ddc_usa_typed(void *a1, void *a2)
+int gsUdpMsgHandlerCompare2(const GSUdpMessageHandler *a,
+                            const GSUdpMessageHandler *b)
 {
-  memcmp((unsigned char *)a1 + 16, (unsigned char *)a2 + 16, 16);
+    return memcmp(a->header, b->header, GS_UDP_HEADER_LENGTH);
 }
-

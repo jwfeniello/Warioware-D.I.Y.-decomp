@@ -3,8 +3,8 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define TickSpriteImage target_02009ecc
 #define AnimateDisplayObject target_0200e344
-#define GetArrayElement16 target_02088374
-#define UpdateNodeIfChanged target_02089b1c
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
+#define NNS_G2dTickCellAnimation target_02089b1c
 /* NAMES END */
 #include "wwdiy/display.h"
 
@@ -21,8 +21,8 @@ typedef struct AnimSequence {
 extern int TickSpriteImage(void *image);
 extern int SetSpriteAnimationIndex(void *image, int animation);
 extern int AnimateDisplayObject(DisplaySpriteControl *sprite, int delta);
-extern AnimSequence *GetArrayElement16(const void *animations, unsigned int index);
-extern int UpdateNodeIfChanged(void *frameTimer, int length);
+extern AnimSequence *NNS_G2dGetAnimSequenceByIdx(const void *animations, unsigned int index);
+extern int NNS_G2dTickCellAnimation(void *frameTimer, int length);
 
 /* CSprite's ANIMATE (vtable slot 13): advances the image, then, when the
  * object has keyframes, the keyframe animation. When that moves to a
@@ -51,7 +51,7 @@ void AnimateSprite(DisplaySpriteControl *sprite, int delta) {
         }
         sprite->imageMode = DISPLAY_SPRITE_IMAGE_PLAY_ONCE;
         SetSpriteAnimationIndex(sprite->image, sprite->object.motionNextAnimation);
-        sequence = GetArrayElement16(sprite->animations, (unsigned short)sprite->object.motionNextAnimation);
+        sequence = NNS_G2dGetAnimSequenceByIdx(sprite->animations, (unsigned short)sprite->object.motionNextAnimation);
         length = 0;
         i = 0;
         frameCount = sequence->frameCount;
@@ -60,6 +60,6 @@ void AnimateSprite(DisplaySpriteControl *sprite, int delta) {
             i += 1;
             length += frameLength;
         }
-        UpdateNodeIfChanged(sprite->frameTimer, length << 12);
+        NNS_G2dTickCellAnimation(sprite->frameTimer, length << 12);
     }
 }

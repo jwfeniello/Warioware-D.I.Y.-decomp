@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021ded20 ov008_021ded20_usa_idavirtual
+#define DrawSceneControls_021ded20 ov008_021ded20_usa_idavirtual
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 
@@ -18,7 +18,7 @@ struct MakerMaticControl {
 };
 
 /* Calls virtual slot 8 of the scene's control (meaning unknown). */
-extern "C" void CallMember38Virtual08_021ded20(MakerMatic *scene)
+extern "C" void DrawSceneControls_021ded20(MakerMatic *scene)
 {
   ((MakerMaticControl *)&scene->base.control)->method_8();
 }

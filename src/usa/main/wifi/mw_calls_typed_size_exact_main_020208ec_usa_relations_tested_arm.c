@@ -3,7 +3,7 @@
 #define WM_SetGameInfo target_020a0924
 #define RaiseMpError target_0201ef74
 #define Wireless_OnSetGameInfo target_0201ff44
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -35,7 +35,7 @@ struct WirelessChannel {
 s32 WM_SetGameInfo(s32, s32 *, u32, s32, u16, u8);
 void RaiseMpError(struct WirelessChannel *, s32);
 void Wireless_OnSetGameInfo(void *);
-void MemCopyAsm(void *, u32, u32);
+void MI_CpuCopy8(void *, u32, u32);
 
 /* Sends the channel's beacon game info with WM_SetGameInfo when it has
  * changed, one call at a time: copies the staged info in if new, sets the
@@ -61,7 +61,7 @@ void UpdateChannelGameInfo(struct WirelessChannel *channel) {
         }
         flags = 0;
         if (0 != staged) {
-            MemCopyAsm(channel->stagedGameInfo, (u32) channel->gameInfo, GAME_INFO_SIZE);
+            MI_CpuCopy8(channel->stagedGameInfo, (u32) channel->gameInfo, GAME_INFO_SIZE);
         }
         if (channel->acceptingChildren != 0) {
             flags |= 1; /* WM_ATTR_FLAG_ENTRY */

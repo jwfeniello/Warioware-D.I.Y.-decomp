@@ -2,23 +2,23 @@
 #define RequestWorkerUpdate main_02020fe4_usa_RequestWorkerUpdate
 #define TransferAssertFailed target_02020b8c
 #define ExchangeTransferRequests target_020225b4
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define OS_WakeupThreadDirect target_020934dc
 #define MpAssertFailed target_0201856c
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/transfer_worker.h"
 extern "C" {
-int DisableIrq();
-void SetIrqDisableBit(int), MpAssertFailed(int), TransferAssertFailed(int),
+int OS_DisableInterrupts();
+void OS_RestoreInterrupts(int), MpAssertFailed(int), TransferAssertFailed(int),
     ExchangeTransferRequests(TransferWorker *), OS_WakeupThreadDirect(void *);
 }
 /* Interrupts are off while one of these exists. */
 struct InterruptGuard {
   int saved;
-  InterruptGuard() : saved(DisableIrq()) {}
-  ~InterruptGuard() { SetIrqDisableBit(saved); }
+  InterruptGuard() : saved(OS_DisableInterrupts()) {}
+  ~InterruptGuard() { OS_RestoreInterrupts(saved); }
 };
 
 /* Asks the worker thread for one more update (the game calls it once per

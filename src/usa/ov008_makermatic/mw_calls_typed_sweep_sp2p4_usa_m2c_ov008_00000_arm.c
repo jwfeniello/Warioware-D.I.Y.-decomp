@@ -4,7 +4,7 @@
 #define EndMakerSlotCopy ov008_021e0f7c_usa_m2c_sweep_sp2p4_byte
 #define SelectMakerSlot ov008_021e1748_usa_m2c_sweep_sp2p4_natural
 #define ReturnFromMakerNameEntry ov008_021e209c_usa_m2c_sweep_sp2p4_natural
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
@@ -87,7 +87,7 @@ void ShowButtonStateAndPlaySound(void *scene, void *button, int a, int b, int c)
 void DrawPromptTextLayer(void *scene, CanvasSurface *image, const char *text);
 int ConstructSavingWindow();
 int ConstructKeyboard();
-int ConstructArrayElements();
+int __cxa_vec_ctor();
 void SetUpMakerSlotScreen(MakerMatic *scene);
 void DrawMakerGameThumbnails(MakerMatic *scene);
 void ShowMakerGameThumbnail(MakerMatic *scene);
@@ -125,9 +125,9 @@ void *ConstructMakerMaticScene(MakerMatic *scene) {
     scene->base.vtable = vtable_CStudio_021e5978;
     MAKERMATIC_VIRTUAL_VTABLE(scene) = vtable_CStudio_021e5a48;
     scene->base.control.vtable = vtable_CStudio;
-    ConstructArrayElements(scene->thumbnails, MAKERMATIC_SLOTS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(scene->thumbnails, MAKERMATIC_SLOTS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(&scene->messageImage);
-    ConstructArrayElements(scene->comicPanels, MAKERMATIC_COMIC_PANELS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(scene->comicPanels, MAKERMATIC_COMIC_PANELS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructTilemap(&scene->canvasFrame);
     ConstructTilemap(&scene->windowFrames[0]);
     ConstructTilemap(&scene->windowFrames[1]);
@@ -137,21 +137,21 @@ void *ConstructMakerMaticScene(MakerMatic *scene) {
     ConstructSoundPlayer(scene->sounds[1]);
     ConstructSoundPlayer(scene->sounds[2]);
     ConstructDisplayContainerB(&scene->categoryList);
-    ConstructArrayElements(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->list23714);
-    ConstructArrayElements(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->slotButtonList);
-    ConstructArrayElements(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->slotList);
-    ConstructArrayElements(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->lengthList);
-    ConstructArrayElements(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->shortList);
-    ConstructArrayElements(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->longList);
-    ConstructArrayElements(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->patternList);
-    ConstructArrayElements(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->comicList);
     ConstructSavingWindow(&scene->promptSprite);
     ConstructDisplayFade(&scene->fade);

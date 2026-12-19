@@ -1,37 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartIrqBroadcastBuffer main_020a4998_usa_context
-#define SetIrqDisableBit target_02094b80
-#define DisableIrq target_02094b6c
-#define IsValidBufferConfig target_020a4928
+#define MB_SetParentCommSize main_020a4998_usa_context
+#define gMBWork target_021dd620
+#define OS_RestoreInterrupts target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define MBi_IsCommSizeValid target_020a4928
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- SetIrqDisableBit();
-extern M2C_UNK target_021dd620;
-extern s32 DisableIrq();
-extern s32 IsValidBufferConfig();
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
+extern BOOL MBi_IsCommSizeValid(int sendSize, int receiveSize, int children);
+extern MBWork gMBWork;
 
-s32 StartIrqBroadcastBuffer(u32 arg0, s16 arg1) {
-    s32 temp_r0;
+#define MB_RECEIVE_SIZE 8
 
-    temp_r0 = DisableIrq();
-    if (M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), u8 *, 0x50D) != 0) {
-        SetIrqDisableBit(temp_r0);
-        return 0;
+/* Sets how many bytes the parent sends at a time and how many children can
+ * join. FALSE when the session runs already or a round would take too long. */
+BOOL MB_SetParentCommSize(int sendSize, u16 children) {
+    u32 state = OS_DisableInterrupts();
+
+    if (gMBWork.param->started) {
+        OS_RestoreInterrupts(state);
+        return FALSE;
     }
-    if (IsValidBufferConfig(arg0, 8U, arg1) == 0) {
-        SetIrqDisableBit(temp_r0);
-        return 0;
+    if (!MBi_IsCommSizeValid(sendSize, MB_RECEIVE_SIZE, children)) {
+        OS_RestoreInterrupts(state);
+        return FALSE;
     }
-    M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s16 *, 0x10) = arg1;
-    M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s16 *, 0x500) = (s16) arg0;
-    M2C_FIELD(M2C_FIELD(&target_021dd620, void **, 8), s16 *, 0x502) = 8;
-    SetIrqDisableBit(temp_r0);
-    return 1;
+    gMBWork.param->parent.maxEntry = children;
+    gMBWork.param->sendSize = sendSize;
+    gMBWork.param->receiveSize = MB_RECEIVE_SIZE;
+    OS_RestoreInterrupts(state);
+    return TRUE;
 }
-

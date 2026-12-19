@@ -1,56 +1,55 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define Strlen_020ab40c main_020ab40c_usa_m2c
-#define GetFileStreamPosition main_020a8694_usa_m2c
-#define RandLcg main_020ab214_usa_m2c
+#define strlen main_020ab40c_usa_m2c
+#define _ftell main_020a8694_usa_m2c
+#define rand main_020ab214_usa_m2c
+#define gRandSeed target_020c8370
+#define gErrno target_021de1a0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
-extern s32 target_021de1a0;
-extern u32 target_020c8370;
+extern int gErrno;
+extern u32 gRandSeed;
 
-s32 Strlen_020ab40c(u8 *arg0) {
-    s32 var_r2;
-    s8 temp_r1;
-    u8 *var_r0;
+/* The signed byte is needed for the same code. */
+int strlen(const u8 *text) {
+    int length = -1;
+    s8 character;
 
-    var_r0 = arg0;
-    var_r2 = -1;
     do {
-        temp_r1 = *var_r0;
-        var_r0 += 1;
-        var_r2 += 1;
-    } while (temp_r1 != 0);
-    return var_r2;
+        character = *text;
+        text++;
+        length++;
+    } while (character != 0);
+    return length;
 }
 
-s32 GetFileStreamPosition(void *arg0) {
-    s32 var_r0;
-    u32 temp_ip;
+#define FILE_ERROR 40
 
-    if (((u32) (u8) ((u8) ((u32) (M2C_FIELD(arg0, s32 *, 4) << 0x16) >> 0x1D) + 0xFF) > 1U) || (M2C_FIELD(arg0, u8 *, 0xD) != 0)) {
-        target_021de1a0 = 0x28;
+/* Position in a file: that of the buffer plus what was used of it, less the
+ * characters ungetc gave back. */
+int _ftell(StdioFile *file) {
+    int position;
+    u32 phase;
+    u8 kind = file->mode.kind;
+
+    /* neither STDIO_DISK_FILE nor STDIO_CONSOLE; the code adds 255 */
+    if ((u8)(kind + 0xFF) > 1 || file->state.error) {
+        gErrno = FILE_ERROR;
         return -1;
     }
-    temp_ip = (u32) (M2C_FIELD(arg0, s32 *, 8) << 0x1D) >> 0x1D;
-    if (temp_ip == 0) {
-        return M2C_FIELD(arg0, s32 *, 0x18);
+    phase = file->state.phase;
+    if (phase == STDIO_IDLE) {
+        return file->position;
     }
-    var_r0 = M2C_FIELD(arg0, s32 *, 0x34) + (M2C_FIELD(arg0, s32 *, 0x24) - M2C_FIELD(arg0, s32 *, 0x1C));
-    if (temp_ip >= 3U) {
-        var_r0 -= temp_ip - 2;
+    position = file->bufferFilePosition + (file->bufferPosition - file->buffer);
+    if (phase >= STDIO_REREADING) {
+        position -= phase - STDIO_READING;
     }
-    return var_r0;
+    return position;
 }
 
-s32 RandLcg(void) {
-    u32 temp_r0;
-
-    temp_r0 = (target_020c8370 * 0x41C64E6D) + 0x3039;
-    target_020c8370 = temp_r0;
-    return 0x7FFF & (temp_r0 >> 0x10);
+/* A random number from 0 to 0x7FFF. */
+int rand(void) {
+    gRandSeed = gRandSeed * 0x41C64E6D + 12345;
+    return 0x7FFF & (gRandSeed >> 16);
 }
-

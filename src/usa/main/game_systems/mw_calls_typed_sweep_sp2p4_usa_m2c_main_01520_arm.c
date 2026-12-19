@@ -3,12 +3,12 @@
 #define InitComicArchive main_020320e8_usa_m2c_sweep_sp2p4_byte
 #define StampShippedComic main_02032178_usa_m2c_sweep_sp2p4_byte
 #define gSaveManager target_021a2d24
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define ReadBackupChipId target_020075e0
 #define MakeBrandCode target_0202dba0
 #define gBackupDevice target_0219f920
 #define gSaveOwnerMac target_021a2d7a
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define gCreationMagic target_020b7d00
 #define GetSongLengthSeconds target_02031e90
 #define IsCreationHeaderValid target_0202da58
@@ -17,8 +17,8 @@
 
 void ReadBackupChipId();
 void MakeBrandCode();
-void MemFill32();
-void MemCopyAsm();
+void MIi_CpuClearFast();
+void MI_CpuCopy8();
 extern u8 gCreationMagic[];
 extern int gBackupDevice;
 extern SaveManager gSaveManager;
@@ -32,7 +32,7 @@ int IsCreationHeaderValid();
  * number and the day. `seed` also goes into the header of a game, where the
  * preview picture uses it. */
 void StampShippedRecord(CreationHeader *record, int number, int seed, u16 day) {
-    MemCopyAsm(gSaveOwnerMac, record->authorMac, 6);
+    MI_CpuCopy8(gSaveOwnerMac, record->authorMac, 6);
     record->authorCreatedDay = gSaveManager.record.createdDay;
     record->authorSaveId = gSaveManager.record.saveId;
     ReadBackupChipId(&gBackupDevice, record->deviceId);
@@ -51,12 +51,12 @@ int InitComicArchive(CreationHeader *comic, int *authorMac, short authorCreatedD
     if (IsCreationHeaderValid() != 0) {     /* (comic), still in its register */
         return 0;
     }
-    MemFill32(0, comic, COMIC_SIZE);
-    MemCopyAsm(gCreationMagic, comic->magic, 8);
+    MIi_CpuClearFast(0, comic, COMIC_SIZE);
+    MI_CpuCopy8(gCreationMagic, comic->magic, 8);
     comic->version = CREATION_VERSION;
     comic->version2 = CREATION_VERSION;
     comic->kind = SAVE_KIND_COMIC;
-    MemCopyAsm(authorMac, comic->authorMac, 6);
+    MI_CpuCopy8(authorMac, comic->authorMac, 6);
     comic->authorCreatedDay = authorCreatedDay;
     comic->authorSaveId = authorSaveId;
     return 1;
@@ -64,7 +64,7 @@ int InitComicArchive(CreationHeader *comic, int *authorMac, short authorCreatedD
 
 /* StampShippedRecord for a comic, which has no length. */
 void StampShippedComic(CreationHeader *comic, int number, int seed, u16 day) {
-    MemCopyAsm(gSaveOwnerMac, comic->authorMac, 6);
+    MI_CpuCopy8(gSaveOwnerMac, comic->authorMac, 6);
     comic->authorCreatedDay = gSaveManager.record.createdDay;
     comic->authorSaveId = gSaveManager.record.saveId;
     ReadBackupChipId(&gBackupDevice, comic->deviceId);

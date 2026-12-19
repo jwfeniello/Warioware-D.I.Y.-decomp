@@ -3,23 +3,27 @@
 #define gShelfHandlers target_020c1bf4
 #define gShelfButtonLayouts target_020c1dbc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gShelfHandlers;
-extern M2C_UNK gShelfButtonLayouts;
+extern SceneCallback gShelfHandlers[]; /* enum ShelfHandler */
+extern MenuLayout gShelfButtonLayouts[]; /* enum ShelfButton */
 
+/* The first callback of a layout; a structure copy, as the code has it. The
+ * target is volatile to keep the order of the loads and stores. */
+typedef struct CallbackWords {
+    unsigned int words[2];
+} CallbackWords;
+#define LAYOUT_CALLBACK(button) (*(volatile CallbackWords *)((unsigned char *)gShelfButtonLayouts + 0x40 * (button) + 0x18))
+#define HANDLER(index) (*(const CallbackWords *)((unsigned char *)gShelfHandlers + 8 * (index)))
+
+/* Puts the callbacks of the shelf's buttons into their layouts before main
+ * runs: the five page tabs and the arrows. Button 5, the tab marker, has none. */
 void __sinit_020b7478(void) {
-    M2C_FIELD(&gShelfButtonLayouts, Copy2 *, 0x18) = M2C_FIELD(&gShelfHandlers, const Copy2 *, 0x10);
-    M2C_FIELD(&gShelfButtonLayouts, Copy2 *, 0x58) = M2C_FIELD(&gShelfHandlers, const Copy2 *, 0x68);
-    M2C_FIELD(&gShelfButtonLayouts, Copy2 *, 0x98) = M2C_FIELD(&gShelfHandlers, const Copy2 *, 0x20);
-    M2C_FIELD(&gShelfButtonLayouts, Copy2 *, 0xd8) = M2C_FIELD(&gShelfHandlers, const Copy2 *, 0x80);
-    M2C_FIELD(&gShelfButtonLayouts, Copy2 *, 0x118) = M2C_FIELD(&gShelfHandlers, const Copy2 *, 0x30);
-    M2C_FIELD(&gShelfButtonLayouts, Copy2 *, 0x198) = M2C_FIELD(&gShelfHandlers, const Copy2 *, 0x90);
-    M2C_FIELD(&gShelfButtonLayouts, Copy2 *, 0x1d8) = M2C_FIELD(&gShelfHandlers, const Copy2 *, 0x8);
+    LAYOUT_CALLBACK(0) = HANDLER(2);
+    LAYOUT_CALLBACK(1) = HANDLER(13);
+    LAYOUT_CALLBACK(2) = HANDLER(4);
+    LAYOUT_CALLBACK(3) = HANDLER(16);
+    LAYOUT_CALLBACK(4) = HANDLER(6);
+    LAYOUT_CALLBACK(6) = HANDLER(18);
+    LAYOUT_CALLBACK(7) = HANDLER(1);
 }
-

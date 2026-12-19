@@ -1,16 +1,16 @@
+/* GameSpy serverbrowsing: the cipher of the server list. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GOADecrypt main_02072ca8_usa_typed
 #define GOADecryptByte target_02072bdc
 /* NAMES END */
-
-typedef unsigned char u8;
+#include "wwdiy/net_stack.h"
 
 extern unsigned char GOADecryptByte();
 
-void  main_02072ca8_usa_typed(void *a1, int a2, int a3)
-{
-  int i; 
+/* Decrypts a buffer in place. */
+void GOADecrypt(void *state, u8 *data, int length) {
+    int i;
 
-  for ( i = 0; i < a3; ++i )
-    *(u8 *)(a2 + i) = GOADecryptByte(a1, *(u8 *)(a2 + i));
+    for (i = 0; i < length; ++i)
+        data[i] = GOADecryptByte(state, data[i]);
 }
-

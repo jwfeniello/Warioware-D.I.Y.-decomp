@@ -1,16 +1,22 @@
+/* GameSpy GP: creation of the presence client. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gpInitialize main_0205d470_usa_typed
+#define __GSIACResult target_021ccaf4
 #define gpiInitialize target_0205e1f0
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/gamespy.h"
 
-extern int gpiInitialize();
+extern int __GSIACResult;
+extern int gpiInitialize(GPIConnection **connection, int productId, int namespaceId,
+                         int partnerId);
 
-int  main_0205d470_usa_typed(int a1, int a2, int a3, int a4)
+/* Needs a finished check that the game's services are available. */
+int gpInitialize(GPIConnection **connection, int productId, int namespaceId,
+                 int partnerId)
 {
-  if ( (*(u32 *)0x21ccaf4u) != 1 )
-    return 2;
-  if ( a1 != 0 )
-    return gpiInitialize((int **)a1, a2, a3, a4);
-  return 2;
+    if (__GSIACResult != GSIACAvailable)
+        return GP_PARAMETER_ERROR;
+    if (connection != 0)
+        return gpiInitialize(connection, productId, namespaceId, partnerId);
+    return GP_PARAMETER_ERROR;
 }
-

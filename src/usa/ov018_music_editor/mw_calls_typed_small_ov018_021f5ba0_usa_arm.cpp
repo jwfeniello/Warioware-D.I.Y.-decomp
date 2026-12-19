@@ -5,7 +5,7 @@
 #define HideSongGeneratorPages ov018_021f99f8_usa_call
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define SetControlVisibility target_0200ea20
 #define gSongGeneratorVtable target_0220c528
 #define ReleaseSongGeneratorPanel target_021f8528
@@ -19,7 +19,7 @@ extern "C" {
 extern void *gSongGeneratorVtable[];  /* the song generator panel's vtable */
 void ReleaseSongGeneratorPanel(SongGeneratorPanel *panel);
 void DestructSprite(void *);
-void DestroyArray(void *array, int count, int size, void (*destruct)(void *));
+void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)(void *));
 void DestructDisplayContainer(void *);
 void DestructDisplayContainerBase(void *);
 void DestructTilemap(void *);
@@ -36,17 +36,17 @@ extern "C" void NotifyArrangementPattern(ArrangementScene *, int) {
 extern "C" SongGeneratorPanel *DestructSongGenerator(SongGeneratorPanel *panel) {
   panel->vtable = gSongGeneratorVtable;
   ReleaseSongGeneratorPanel(panel);
-  DestroyArray(panel->summary, 6, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->summary, 6, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->summaryList);
-  DestroyArray(panel->widgets2724, 3, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->widgets2724, 3, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->list264C);
-  DestroyArray(panel->widgets21FC, 3, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->widgets21FC, 3, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->list2124);
-  DestroyArray(panel->styleOptions, 9, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->styleOptions, 9, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->stylePrompt);
-  DestroyArray(panel->levelOptions, 6, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->levelOptions, 6, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->levelPrompt);
-  DestroyArray(panel->randomOptions, 5, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->randomOptions, 5, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->randomPrompt);
   DestructDisplayContainer(panel->prompt);
   DestructTilemap(panel->tilemap);
@@ -58,17 +58,17 @@ extern "C" SongGeneratorPanel *DestructSongGenerator(SongGeneratorPanel *panel) 
 extern "C" SongGeneratorPanel *DeletingDestructSongGenerator(SongGeneratorPanel *panel) {
   panel->vtable = gSongGeneratorVtable;
   ReleaseSongGeneratorPanel(panel);
-  DestroyArray(panel->summary, 6, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->summary, 6, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->summaryList);
-  DestroyArray(panel->widgets2724, 3, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->widgets2724, 3, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->list264C);
-  DestroyArray(panel->widgets21FC, 3, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->widgets21FC, 3, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->list2124);
-  DestroyArray(panel->styleOptions, 9, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->styleOptions, 9, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->stylePrompt);
-  DestroyArray(panel->levelOptions, 6, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->levelOptions, 6, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->levelPrompt);
-  DestroyArray(panel->randomOptions, 5, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(panel->randomOptions, 5, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&panel->randomPrompt);
   DestructDisplayContainer(panel->prompt);
   DestructTilemap(panel->tilemap);

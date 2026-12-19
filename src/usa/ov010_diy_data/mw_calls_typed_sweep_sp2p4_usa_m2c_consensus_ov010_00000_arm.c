@@ -4,10 +4,10 @@
 #define DeleteDiyData ov010_021de780_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define vtable_COData_021e1fa4 target_021e1fa4
 #define vtable_COData target_021e2004
 #define vtable_COData_021e2074 target_021e2074
@@ -44,8 +44,8 @@ void * DestructSceneBase(void *, void *);
 void ConstructTask(void *);
 void OperatorDelete_02002878(void *);
 void ConstructTilemap(void *);
-void ConstructArrayElements(void *, int, int, void *, void *);
-void DestroyArray(void *, int, int, void *);
+void __cxa_vec_ctor(void *, int, int, void *, void *);
+void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseDiyDataResources(DiyData *);
 
 /* The D.I.Y. Data screen's constructor (scene mode 31): builds the scene
@@ -59,15 +59,15 @@ DiyData * ConstructDiyData(DiyData *data) {
     data->base.control.vtable = &vtable_COData;
     ConstructTilemap(data->windowTilemap);
     ConstructDisplayContainerB(&data->buttonList);
-    ConstructArrayElements(data->buttons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(data->buttons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&data->statList);
-    ConstructArrayElements(data->statDigits, DIY_DATA_STAT_DIGITS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(data->statDigits, DIY_DATA_STAT_DIGITS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&data->detailList);
-    ConstructArrayElements(data->detail, DIY_DATA_DETAIL_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(data->detail, DIY_DATA_DETAIL_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&data->gridList);
-    ConstructArrayElements(data->gridSprites, 3 * DIY_DATA_MEDALS + 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(data->gridSprites, 3 * DIY_DATA_MEDALS + 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&data->pageList);
-    ConstructArrayElements(data->pageSprites, 3, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(data->pageSprites, 3, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayFade(&data->fade);
     data->sprites.files[0] = 0;
     data->sprites.files[1] = 0;
@@ -86,15 +86,15 @@ DiyData * DestructDiyData(DiyData *data) {
     ReleaseDiyDataResources(data);
     DestructSoundPlayer(data->fade.sound);
     DestructMotion(data->fade.motion);
-    DestroyArray(data->pageSprites, 3, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->pageSprites, 3, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->pageList);
-    DestroyArray(data->gridSprites, 3 * DIY_DATA_MEDALS + 1, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->gridSprites, 3 * DIY_DATA_MEDALS + 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->gridList);
-    DestroyArray(data->detail, DIY_DATA_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->detail, DIY_DATA_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->detailList);
-    DestroyArray(data->statDigits, DIY_DATA_STAT_DIGITS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->statDigits, DIY_DATA_STAT_DIGITS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->statList);
-    DestroyArray(data->buttons, 2, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->buttons, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->buttonList);
     DestructTilemap(data->windowTilemap);
     DestructSceneBase(data, &target_021e1d14);
@@ -109,15 +109,15 @@ DiyData * DeleteDiyData(DiyData *data) {
     ReleaseDiyDataResources(data);
     DestructSoundPlayer(data->fade.sound);
     DestructMotion(data->fade.motion);
-    DestroyArray(data->pageSprites, 3, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->pageSprites, 3, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->pageList);
-    DestroyArray(data->gridSprites, 3 * DIY_DATA_MEDALS + 1, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->gridSprites, 3 * DIY_DATA_MEDALS + 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->gridList);
-    DestroyArray(data->detail, DIY_DATA_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->detail, DIY_DATA_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->detailList);
-    DestroyArray(data->statDigits, DIY_DATA_STAT_DIGITS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->statDigits, DIY_DATA_STAT_DIGITS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->statList);
-    DestroyArray(data->buttons, 2, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(data->buttons, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&data->buttonList);
     DestructTilemap(data->windowTilemap);
     DestructSceneBase(data, &target_021e1d14);

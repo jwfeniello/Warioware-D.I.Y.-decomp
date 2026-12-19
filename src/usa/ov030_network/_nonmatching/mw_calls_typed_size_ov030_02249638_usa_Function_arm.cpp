@@ -1,147 +1,140 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetHeaderField target_02246ebc
-#define DownloadDecodeBase64 target_022490c4
-#define DownloadResponseList target_0224a32c
+#define nd_requestCallback ov030_02249638_usa_Function
+#define gNdFree target_022566b4
+#define DWCi_Ndi_strToInt target_0224a74c
+#define NHTTP_GetHeaderField target_02246ebc
 #define str_HTTPSTATUSCODE_0225210c target_0225210c
+#define NHTTP_GetBodyAll target_02246fc0
+#define DWCi_Ndi_strncmp target_0224a714
 #define str_returncd_0225211c target_0225211c
+#define DWCi_Ndi_decodeBASE64 target_022490c4
+#define DWCi_Ndi_response_count target_0224a2ac
+#define DWCi_Ndi_response_list target_0224a32c
+#define DWCi_Ndi_response_contents target_0224a300
+#define DWCi_Ndi_lockGlobal target_0224a5cc
+#define gNdRequestId target_022566b8
+#define DWCi_Ndi_unlockGlobal target_0224a5e0
+#define NHTTP_DestroyResponse target_02246d38
+#define DWCi_Ndi_unprepareHttpCallback target_0224a668
+#define gNdError target_022566b0
+#define DWCi_Ndi_kickThread target_0224a694
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/dwc_move.h"
 
-#define I32(p, o) (*(int *)((u8 *)(p) + (o)))
-
-typedef void (*DoneCallback)(int, int, int);
-typedef void (*FreeFunc)(void *);
-
-extern "C" {
-int GetHeaderField(void *, const char *, char **);
-int target_0224a74c(const char *, int);
-int target_02246fc0(void *, char **);
-int target_0224a714(const char *, const char *, int);
-int DownloadDecodeBase64(char *, const char *, int);
-int target_0224a2ac(void *, u8 *);
-int DownloadResponseList(void *, u8 *);
-int target_0224a300(void *, u8 *);
-void target_0224a5cc(void);
-void target_0224a5e0(void);
-void target_02246d38(void *);
-void target_0224a668(void);
-void target_0224a694(void);
-extern char str_HTTPSTATUSCODE_0225210c[];
-extern char str_returncd_0225211c[];
-extern FreeFunc target_022566b4;
-extern int target_022566b8;
-extern int target_022566b0;
-}
-
-// Stack frame layout as retail places it.
+/* Retail's order on the stack. */
 struct Frame {
-    int value;
-    int notify;
-    DoneCallback callback;
+    int serverError;
+    void *threadEvent;
+    NdCallback callback;
     char text[4];
     char *body;
     char *header;
 };
 
-extern "C" void ov030_02249638_usa_Function(int status, void *conn, u8 *req) {
-    int result;
+/* A download request is over: reads the answer, frees the request and tells
+ * the game. The server answers 302 with "returncd=" (base64) when it refuses;
+ * that number is handed on. */
+extern "C" void nd_requestCallback(int status, HttpResponse *response, void *param)
+{
+    NdRequest *request = (NdRequest *)param;
+    int error;
     Frame f;
-    f.callback = *(DoneCallback *)(req + 8);
-    f.notify = I32(req, 0xc);
-    int kind = I32(req, 4);
-    f.value = -1;
+    f.callback = request->callback;
+    f.threadEvent = request->threadEvent;
+    int reason = request->reason;
+    f.serverError = -1;
     switch (status) {
-    case 0: {
-        if (GetHeaderField(conn, str_HTTPSTATUSCODE_0225210c, &f.header) != 3) {
-            result = 3;
+    case NHTTP_ERROR_NONE: {
+        if (NHTTP_GetHeaderField(response, str_HTTPSTATUSCODE_0225210c, &f.header) != 3) {
+            error = ND_ERROR_HTTP;
             break;
         }
-        int code = target_0224a74c(f.header, 3);
-        if (code == 0x12e) {
+        int code = DWCi_Ndi_strToInt(f.header, 3);
+        if (code == 302) {
             int found = 0;
-            int len = target_02246fc0(conn, &f.body);
-            if (len < 0) {
-                result = 3;
+            int length = NHTTP_GetBodyAll(response, &f.body);
+            if (length < 0) {
+                error = ND_ERROR_HTTP;
                 break;
             }
             int i = 0;
-            while (i < len) {
+            while (i < length) {
                 int key = i;
-                while (f.body[i] != '=' && i < len)
+                while (f.body[i] != '=' && i < length)
                     i++;
-                int keyLen = i - key;
+                int keyLength = i - key;
                 i++;
-                if (keyLen == 8)
-                    found = target_0224a714(f.body + key, str_returncd_0225211c, 8) == 0;
+                if (keyLength == 8)
+                    found = DWCi_Ndi_strncmp(f.body + key, str_returncd_0225211c, 8) == 0;
                 int start = i;
-                while (f.body[i] != '&' && f.body[i] != '\r' && f.body[i] != 0 && i < len)
+                while (f.body[i] != '&' && f.body[i] != '\r' && f.body[i] != 0 && i < length)
                     i++;
-                int valueLen = i - start;
+                int valueLength = i - start;
                 i++;
                 if (found) {
-                    if (valueLen == 4) {
-                        int n = DownloadDecodeBase64(f.text, f.body + start, valueLen);
-                        f.text[n] = 0;
-                        f.value = target_0224a74c(f.text, n);
+                    if (valueLength == 4) {
+                        int size = DWCi_Ndi_decodeBASE64(f.text, f.body + start, valueLength);
+                        f.text[size] = 0;
+                        f.serverError = DWCi_Ndi_strToInt(f.text, size);
                     }
                     break;
                 }
             }
-            result = f.value < 0 ? 3 : 5;
+            error = f.serverError < 0 ? ND_ERROR_HTTP : ND_ERROR_SERVER;
             break;
         }
         if (code <= 0 || code != 200) {
-            result = 3;
+            error = ND_ERROR_HTTP;
             break;
         }
-        switch (kind) {
-        case 1:
-            result = target_0224a2ac(conn, req) ? 0 : 3;
+        switch (reason) {
+        case ND_REASON_COUNT:
+            error = DWCi_Ndi_response_count(response, request) ? ND_ERROR_NONE : ND_ERROR_HTTP;
             break;
-        case 2:
-            result = DownloadResponseList(conn, req) ? 0 : 3;
+        case ND_REASON_LIST:
+            error = DWCi_Ndi_response_list(response, request) ? ND_ERROR_NONE : ND_ERROR_HTTP;
             break;
-        case 3:
-            result = target_0224a300(conn, req) ? 0 : 3;
+        case ND_REASON_FILE:
+            error = DWCi_Ndi_response_contents(response, request) ? ND_ERROR_NONE : ND_ERROR_HTTP;
             break;
         }
         break;
     }
-    case 6:
-        result = 4;
+    case NHTTP_ERROR_BUFFER_FULL:
+        error = ND_ERROR_BUFFER_FULL;
         break;
-    case 8:
-        result = 6;
+    case NHTTP_ERROR_CANCELED:
+        error = ND_ERROR_CANCELED;
         break;
     default:
-        result = 3;
+        error = ND_ERROR_HTTP;
         break;
     }
 
-    switch (kind) {
-    case 1:
+    switch (reason) {
+    case ND_REASON_COUNT:
         break;
-    case 2:
-        if (I32(req, 0x20) != 0)
-            target_022566b4((void *)I32(req, 0x20));
-        if (I32(req, 0x1c) != 0)
-            target_022566b4((void *)I32(req, 0x1c));
-        target_022566b4((void *)I32(req, 0x18));
+    case ND_REASON_LIST:
+        if (request->u.list.countText != 0)
+            gNdFree(request->u.list.countText);
+        if (request->u.list.offsetText != 0)
+            gNdFree(request->u.list.offsetText);
+        gNdFree(request->u.list.buffer);
         break;
-    case 3:
-        target_022566b4((void *)I32(req, 0x10));
+    case ND_REASON_FILE:
+        gNdFree(request->u.file.nameText);
         break;
     }
-    target_0224a5cc();
-    target_022566b8 = -1;
-    target_0224a5e0();
-    target_02246d38(conn);
-    target_022566b4(req);
-    target_0224a668();
-    if (result != 0)
-        target_022566b0 = result;
+    DWCi_Ndi_lockGlobal();
+    gNdRequestId = -1;
+    DWCi_Ndi_unlockGlobal();
+    NHTTP_DestroyResponse(response);
+    gNdFree(request);
+    DWCi_Ndi_unprepareHttpCallback();
+    if (error != ND_ERROR_NONE)
+        gNdError = error;
     if (f.callback != 0)
-        f.callback(kind, result, f.value);
-    if (f.notify != 0)
-        target_0224a694();
+        f.callback(reason, error, f.serverError);
+    if (f.threadEvent != 0)
+        DWCi_Ndi_kickThread(f.threadEvent);
 }

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructJimmyTStage ov022_021e8250_usa_ghidra
 #define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
 #define DestructSoundPlayer target_02005b70
@@ -16,7 +16,7 @@ extern void DestructMicrogameRuntimeSceneBase();
 extern void *DestructImageBuffer();
 extern void *DestructTilemap();
 extern void FreeHeapLocked();
-extern void DestroyArray();
+extern void __cxa_vec_cleanup();
 extern void *gJimmyTStageBaseVtables[];
 extern void *gJimmyTStageVtable[], *gJimmyTStageVirtualBaseVtable[], *gJimmyTStageControlVtable[];
 
@@ -43,13 +43,13 @@ JimmyTStage *DestructJimmyTStage(JimmyTStage *stage)
     DestructSoundPlayer(stage->sound);
     DestructSprite(&stage->banner);
     DestructSprite(&stage->hair);
-    DestroyArray(stage->sparkles, JIMMY_SPARKLES, sizeof(StageSprite), DestructSprite);
-    DestroyArray(stage->lifeNotes, JIMMY_NOTES, sizeof(StageSprite), DestructSprite);
-    DestroyArray(stage->scoreDigits, JIMMY_SCORE_DIGITS, sizeof(StageSprite), DestructSprite);
-    DestroyArray(stage->frameTilemaps, JIMMY_FRAMES, sizeof(Tilemap), DestructTilemap);
-    DestroyArray(stage->introTilemaps, JIMMY_INTRO_PICTURES, sizeof(Tilemap), DestructTilemap);
+    __cxa_vec_cleanup(stage->sparkles, JIMMY_SPARKLES, sizeof(StageSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->lifeNotes, JIMMY_NOTES, sizeof(StageSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->scoreDigits, JIMMY_SCORE_DIGITS, sizeof(StageSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->frameTilemaps, JIMMY_FRAMES, sizeof(Tilemap), DestructTilemap);
+    __cxa_vec_cleanup(stage->introTilemaps, JIMMY_INTRO_PICTURES, sizeof(Tilemap), DestructTilemap);
     DestructImageBuffer(&stage->blankImage);
-    DestroyArray(stage->introImages, JIMMY_INTRO_PICTURES, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(stage->introImages, JIMMY_INTRO_PICTURES, sizeof(CanvasSurface), DestructImageBuffer);
     DestructMicrogameRuntimeSceneBase(stage, gJimmyTStageBaseVtables);
     return stage;
 }

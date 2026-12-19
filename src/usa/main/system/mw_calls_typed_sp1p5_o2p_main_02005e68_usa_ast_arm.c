@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FreeSoundDataBuffers main_02005e68_usa_ast
-#define ReleaseHandle_0208dba4 target_0208dba4
+#define NNS_SndHeapDestroy target_0208dba4
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
 #include "wwdiy/system.h"
@@ -11,9 +11,9 @@ typedef unsigned char u8;
 /* Declared without its argument: the block's address is already in r0
  * from the test before the call, as in the retail code. */
 void FreeHeapLocked(void);
-void ReleaseHandle_0208dba4(s32 *);
+void NNS_SndHeapDestroy(s32 *);
 
-/* Destroys the two extra sound heaps (ReleaseHandle_0208dba4, probably
+/* Destroys the two extra sound heaps (NNS_SndHeapDestroy, probably
  * NNS_FndDestroyExpHeap) and frees their blocks. The fields are addressed
  * by byte offsets as in the matched source; sound->heaps[i] and
  * sound->blocks[i] compile with other registers. */
@@ -30,7 +30,7 @@ void FreeSoundDataBuffers(SoundSystem *sound)
     heap = *((s32 **) (((u8 *) slot) + 4));
     if (heap != 0)
     {
-      ReleaseHandle_0208dba4(heap);
+      NNS_SndHeapDestroy(heap);
     }
     base = sound;
     base = base + (i * 4);

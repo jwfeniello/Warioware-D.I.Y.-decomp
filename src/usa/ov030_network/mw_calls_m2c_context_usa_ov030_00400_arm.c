@@ -3,86 +3,87 @@
 #define dwc_match_DWCi_HandleGPError ov030_02220f80_usa_context
 #define DWCi_StopMatching target_0221bebc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/dwc_core.h"
 
- DWCi_StopMatching();
+void DWCi_StopMatching();
 
-u32 DWCi_HandleSBError(u32 arg0, s32 arg1, s32 arg2) {
-    s32 var_r2;
-    u32 temp_r4;
-    u32 var_r0;
+/* Ends the matchmaking if GameSpy's server browser reports an error (codes
+ * -85001 and on). */
+u32 DWCi_HandleSBError(u32 result, s32 unused, s32 code) {
+    s32 detail;
+    u32 sbResult;
+    u32 error;
 
-    var_r0 = arg0;
-    var_r2 = arg2;
-    temp_r4 = var_r0;
-    if (temp_r4 == 0) {
+    error = result;
+    detail = code;             /* never used: the results end at 6 */
+    sbResult = error;
+    if (sbResult == 0) {
         return 0U;
     }
-    switch (temp_r4) {
+    switch (sbResult) {
     default:
         break;
-    case 1:
-        var_r0 = 6;
-        var_r2 = -0x32;
+    case 1:                    /* socket */
+        error = DWC_ERROR_NETWORK;
+        detail = -0x32;
         break;
-    case 2:
-        var_r0 = 6;
-        var_r2 = -0x1E;
+    case 2:                    /* name server */
+        error = DWC_ERROR_NETWORK;
+        detail = -0x1E;
         break;
-    case 3:
-        var_r0 = 6;
-        var_r2 = -0x14;
+    case 3:                    /* connection */
+        error = DWC_ERROR_NETWORK;
+        detail = -0x14;
         break;
-    case 4:
-        var_r0 = 6;
-        var_r2 = -0x28;
+    case 4:                    /* data */
+        error = DWC_ERROR_NETWORK;
+        detail = -0x28;
         break;
-    case 5:
-        var_r0 = 9;
-        var_r2 = -1;
+    case 5:                    /* memory */
+        error = DWC_ERROR_FATAL;
+        detail = -1;
         break;
-    case 6:
-        var_r0 = 9;
-        var_r2 = -2;
+    case 6:                    /* parameter */
+        error = DWC_ERROR_FATAL;
+        detail = -2;
         break;
     }
-    DWCi_StopMatching((s32) var_r0, var_r2 + 0xFFFEB3F8);
-    return temp_r4;
+    DWCi_StopMatching((s32) error, detail + 0xFFFEB3F8);       /* -85000 */
+    return sbResult;
 }
 
-u32 dwc_match_DWCi_HandleGPError(u32 arg0, s32 arg1, s32 arg2) {
-    s32 var_r2;
-    u32 temp_r4;
-    u32 var_r0;
+/* The same for the results of the gp functions (codes -81001 and on). */
+u32 dwc_match_DWCi_HandleGPError(u32 result, s32 unused, s32 code) {
+    s32 detail;
+    u32 gpResult;
+    u32 error;
 
-    var_r0 = arg0;
-    var_r2 = arg2;
-    temp_r4 = var_r0;
-    if (temp_r4 == 0) {
+    error = result;
+    detail = code;             /* never used: the results end at 4 */
+    gpResult = error;
+    if (gpResult == GP_NO_ERROR) {
         return 0U;
     }
-    switch (temp_r4) {
+    switch (gpResult) {
     default:
         break;
-    case 1:
-        var_r0 = 9;
-        var_r2 = -1;
+    case GP_MEMORY_ERROR:
+        error = DWC_ERROR_FATAL;
+        detail = -1;
         break;
-    case 2:
-        var_r0 = 9;
-        var_r2 = -2;
+    case GP_PARAMETER_ERROR:
+        error = DWC_ERROR_FATAL;
+        detail = -2;
         break;
-    case 3:
-        var_r0 = 6;
-        var_r2 = -0xA;
+    case GP_NETWORK_ERROR:
+        error = DWC_ERROR_NETWORK;
+        detail = -0xA;
         break;
-    case 4:
-        var_r0 = 6;
-        var_r2 = -0x14;
+    case GP_SERVER_ERROR:
+        error = DWC_ERROR_NETWORK;
+        detail = -0x14;
         break;
     }
-    DWCi_StopMatching((s32) var_r0, var_r2 + 0xFFFEC398);
-    return temp_r4;
+    DWCi_StopMatching((s32) error, detail + 0xFFFEC398);       /* -81000 */
+    return gpResult;
 }
-

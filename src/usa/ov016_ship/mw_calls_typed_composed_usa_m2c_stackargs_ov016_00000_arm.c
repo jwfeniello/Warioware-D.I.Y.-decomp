@@ -2,7 +2,7 @@
 #define ConstructShipScreen ov016_021de4e0_usa_m2c_stackargs_composed
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTilemap target_02008c18
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructDisplayObjectB target_0200dcd0
 #define vtable_CShip target_021e5abc
 #define vtable_CShip_021e5b2c target_021e5b2c
@@ -42,7 +42,7 @@ void * ConstructEventProc();
 void ConstructImageBuffer();
 void ConstructTask();
 void ConstructTilemap();
-void ConstructArrayElements();
+void __cxa_vec_ctor();
 
 /* The scene is addressed as bytes (PART(field)), as in the
  * matched source: member access schedules some of the calls' arguments
@@ -52,7 +52,7 @@ void ConstructArrayElements();
 /* A widget list and the sprites attached to it. */
 #define CONSTRUCT_SPRITES(sprites, count) \
     destruct = DestructSprite; \
-    ConstructArrayElements(PART(sprites), count, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct)
+    __cxa_vec_ctor(PART(sprites), count, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct)
 #define CONSTRUCT_LIST(list, sprites, count) \
     ConstructDisplayContainerB(PART(list)); \
     CONSTRUCT_SPRITES(sprites, count)
@@ -72,7 +72,7 @@ void * ConstructShipScreen(void *ship) {
     ConstructImageBuffer(PART(windowImage));
     ConstructImageBuffer(PART(helpImage));
     destruct = DestructTilemap;
-    ConstructArrayElements(PART(tilemaps), SHIP_TILEMAPS, sizeof(BgLayer), ConstructTilemap, destruct);
+    __cxa_vec_ctor(PART(tilemaps), SHIP_TILEMAPS, sizeof(BgLayer), ConstructTilemap, destruct);
     ConstructTilemap(PART(windowTilemap));
     CONSTRUCT_LIST(colorList, colors, SHIP_COLOR_SPRITES);
     CONSTRUCT_LIST(shapeList, shapes, SHIP_SHAPE_SPRITES);

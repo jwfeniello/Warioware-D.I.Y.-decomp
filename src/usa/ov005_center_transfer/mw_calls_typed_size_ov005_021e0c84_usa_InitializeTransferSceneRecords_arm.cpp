@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartCenterScene ov005_021e0c84_usa_InitializeTransferSceneRecords
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define gSaveRecord2000 target_021a4d24
 #define gCenterStepShowConnectMenu_5 target_02206248
 #define gGameApp target_021a2cd4
@@ -27,7 +27,7 @@ extern CenterWork *gCenterWork;
  * names */
 extern unsigned char target_021a2d80[], target_021a2dc0[], target_021a2dcc[], target_021a3024[],
     gSaveRecord2000[];
-void MemCopyAsm(void *source, void *destination, unsigned size), LoadCenterScreen(CenterScene *),
+void MI_CpuCopy8(void *source, void *destination, unsigned size), LoadCenterScreen(CenterScene *),
     ShowWirelessNotice(CenterScene *scene, int onEntry);
 }
 /* gSaveRecord2000: 2 once the Wireless Communication Notice was read. */
@@ -46,10 +46,10 @@ extern "C" void StartCenterScene(CenterScene *scene) {
   gCenterFriendPage = 0;
   gCenterFriendsChanged = 0;
   gCenterUserDataChanged = 0;
-  MemCopyAsm(target_021a2d80, gCenterWork->userData, 64);
-  MemCopyAsm(target_021a2dc0, gCenterWork->userData + 0x4C, 12);
-  MemCopyAsm(target_021a2dcc, gCenterWork->friends, sizeof(gCenterWork->friends));
-  MemCopyAsm(target_021a3024, gCenterWork->friendNames, sizeof(gCenterWork->friendNames));
+  MI_CpuCopy8(target_021a2d80, gCenterWork->userData, 64);
+  MI_CpuCopy8(target_021a2dc0, gCenterWork->userData + 0x4C, 12);
+  MI_CpuCopy8(target_021a2dcc, gCenterWork->friends, sizeof(gCenterWork->friends));
+  MI_CpuCopy8(target_021a3024, gCenterWork->friendNames, sizeof(gCenterWork->friendNames));
   for (unsigned i = 0; i < CENTER_FRIENDS; ++i)
     gCenterWork->friendNames[i][SAVE_NAME_BYTES - 1] = 0;
   LoadCenterScreen(scene);

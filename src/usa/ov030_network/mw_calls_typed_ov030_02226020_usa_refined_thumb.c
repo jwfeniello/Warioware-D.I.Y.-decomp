@@ -1,41 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UtilAcWcm_GetApList ov030_02226020_usa_refined
 #define WCM_LockApList target_02086d08
-#define Copy32 target_02095540
+#define MIi_CpuCopy32 target_02095540
 #define WCM_CountApList target_02086cb0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef s32 M2C_UNK;
+#include "wwdiy/dwc_core.h"
 
-M2C_UNK WCM_LockApList();
-M2C_UNK Copy32();
-s32 * target_02086d84();
+void WCM_LockApList();
+void MIi_CpuCopy32();
+s32 *target_02086d84();        /* WCM_PointApList */
 s32 WCM_CountApList();
 
-s32 UtilAcWcm_GetApList(s32 *arg0, s32 arg1) {
-    s32 var_r5 = arg0;
-    s32 temp_r0;
-    s32 var_r4;
+/* Copies up to maxCount of the access points found (AcBeacon); returns how
+ * many there are. */
+s32 UtilAcWcm_GetApList(s32 out, s32 maxCount) {
+    s32 dest = out;
+    s32 count;
+    s32 i;
 
     WCM_LockApList(1);
-    temp_r0 = WCM_CountApList();
-    if (temp_r0 > 0) {
-        var_r4 = 0;
-        if (temp_r0 > 0) {
-loop_2:
-            if (var_r4 < arg1) {
-                Copy32(target_02086d84((u16) var_r4), var_r5, 0xC0);
-                var_r4 += 1;
-                var_r5 += 0xC0;
-                if (var_r4 < temp_r0) {
-                    goto loop_2;
+    count = WCM_CountApList();
+    if (count > 0) {
+        i = 0;
+        if (count > 0) {
+next:
+            if (i < maxCount) {
+                MIi_CpuCopy32(target_02086d84((u16) i), dest, 0xC0);
+                i += 1;
+                dest += 0xC0;
+                if (i < count) {
+                    goto next;
                 }
             }
         }
     }
     WCM_LockApList(0);
-    return temp_r0;
+    return count;
 }
-

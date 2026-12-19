@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetRadioButtons main_02011d3c_usa_angr
-#define ResetNodeAndUpdate target_02089b3c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
+#define NNS_G2dRestartCellAnimation target_02089b3c
 #define GetDisplayChild target_0201168c
 #define SetEntryAnimation target_02011960
 #define gTypeInfoCDisplayObject target_020c0544
@@ -13,8 +13,8 @@
 #define gDisplayObjectTypeInfo gTypeInfoCDisplayObject
 #define gDisplayButtonTypeInfo typeinfo_CDisplayButton
 
-extern int ResetNodeAndUpdate(void *frameTimer);
-extern DisplayButton *DynamicCast(void *object, void *fromType, void *toType, int flags);
+extern int NNS_G2dRestartCellAnimation(void *frameTimer);
+extern DisplayButton *__dynamic_cast(void *object, void *fromType, void *toType, int flags);
 extern int gDisplayObjectTypeInfo;
 extern int gDisplayButtonTypeInfo;
 extern DisplayObject *GetDisplayChild(DisplayRadioGroup *group, unsigned int index);
@@ -32,9 +32,9 @@ void ResetRadioButtons(DisplayRadioGroup *group)
     {
         button = (DisplayButton *)GetDisplayChild(group, i);
         if (button)
-            button = DynamicCast(button, &gDisplayObjectTypeInfo, &gDisplayButtonTypeInfo, -0x1);
+            button = __dynamic_cast(button, &gDisplayObjectTypeInfo, &gDisplayButtonTypeInfo, -0x1);
         SetEntryAnimation(button, DISPLAY_BUTTON_UNSELECTED, 0);
-        ResetNodeAndUpdate(button->sprite.frameTimer);
+        NNS_G2dRestartCellAnimation(button->sprite.frameTimer);
     }
     return;
 }

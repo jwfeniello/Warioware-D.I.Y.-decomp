@@ -3,7 +3,7 @@
 #define ValidateLastLoadedCreation target_0202d360
 #define OS_WakeupThreadDirect target_020934dc
 #define FS_WaitAsync target_02098dfc
-#define FileResetSeekState target_02098dc0
+#define FS_CloseFile target_02098dc0
 #define OS_CreateThread target_02093140
 #define IsLidOrWorkerIdle target_02007558
 #define OS_IsThreadTerminated target_02093410
@@ -13,7 +13,7 @@
 #define gBackupDevice target_0219f920  // cartridge backup (save) device
 extern "C" {
 extern u8 gBackupDevice[];
-void ValidateLastLoadedCreation(void *), FS_WaitAsync(void *), FileResetSeekState(void *),
+void ValidateLastLoadedCreation(void *), FS_WaitAsync(void *), FS_CloseFile(void *),
     OS_CreateThread(void *, void (*)(void *), void *, void *, int, int),
     OS_WakeupThreadDirect(void *);
 int IsLidOrWorkerIdle(void *), OS_IsThreadTerminated(void *);
@@ -42,7 +42,7 @@ extern "C" int UpdateSaveLoad(SaveManager *manager, void *arg) {
     if ((*(unsigned *)(manager->file + FS_FILE_STAT) & FS_FILE_STATUS_BUSY) != 0 ? 1 : 0)
       break;
     FS_WaitAsync(manager->file);
-    FileResetSeekState(manager->file);
+    FS_CloseFile(manager->file);
     START_WORKER();
     OS_WakeupThreadDirect(manager->thread);
     manager->loadState = SAVE_LOAD_THREAD;

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructStaffRoll ov011_021de508_usa_recovered_types
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructSprite target_02012898
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
@@ -36,7 +36,7 @@ void *ConstructStaffCaption(void *);
 void ConstructTask(void *);
 void ClearStepSequence(void *);
 void ConstructTilemap(void *);
-void ConstructArrayElements(void *, int, int, void *, void *);
+void __cxa_vec_ctor(void *, int, int, void *, void *);
 
 #define TILEMAP_SIZE 0x14
 
@@ -55,26 +55,26 @@ StaffRoll *ConstructStaffRoll(StaffRoll *scene) {
     scene->base.vtable = &vtable_CStaff_021e5e98;
     scene->virtualBaseVtable = &vtable_CStaff_021e5f68;
     scene->base.control.vtable = &vtable_CStaff;
-    ConstructArrayElements(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, ConstructTilemap, DestructTilemap);
     ConstructDisplayContainerB(&scene->pauseButtonList);
-    ConstructArrayElements(&scene->pauseButton, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(&scene->pauseButton, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->targetList);
-    ConstructArrayElements(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->effectList);
-    ConstructArrayElements(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->fallerList);
-    ConstructArrayElements(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->trailList);
-    ConstructArrayElements(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->digitList);
-    ConstructArrayElements(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->stageList);
-    ConstructArrayElements(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->boardObjectList);
-    ConstructArrayElements(scene->boardObjects, 8, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->boardObjects, 8, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->pauseList);
-    ConstructArrayElements(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayFade(&scene->fade);
     ConstructStaffCaption(&scene->captions[0]);
     ConstructStaffCaption(&scene->captions[1]);

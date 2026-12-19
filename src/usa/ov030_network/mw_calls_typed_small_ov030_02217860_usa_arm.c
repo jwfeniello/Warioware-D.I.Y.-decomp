@@ -1,153 +1,164 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_IsValidAID ov030_02217860_usa_call
+#define DWC_GetState ov030_02217898_usa_call
+#define DWCi_GetConnectionAID ov030_022179e0_usa_call
+#define DWCi_GetConnectionIndex ov030_022179f0_usa_call
 #define DWCi_ClearGT2ConnectionList ov030_02217a2c_usa_call
 #define DWCi_GetGT2ConnectionByIdx ov030_02217a5c_usa
 #define DWCi_GetConnectionInfoByIdx ov030_02217ad4_usa
+#define DWCi_ClearOwnAID ov030_02217b2c_usa
+#define DWCs_ForceShutdown ov030_02217b44_usa_call
+#define DWCi_UpdateServersCallback ov030_02217de8_usa_call
+#define DWCi_GPRecvBuddyAuthCallback ov030_02219608_usa_call
 #define DWCi_StopResendingMatchCommand ov030_0221be9c_usa_call
 #define DWCi_ClearQR2Key ov030_0221bf78_usa_call
 #define DWCi_ProcessMatchSCClosing ov030_0221c2e8_usa_call
 #define DWCi_GetAllAIDList ov030_0221c57c_usa_call
-#define FillWords_02095524 target_02095524
+#define DWCi_GetMatchCnt target_02221b20
+#define gDwcControl target_02252874
+#define gGt2Connections target_0225287c
+#define gConnectionInfo target_022528fc
+#define MIi_CpuClear32 target_02095524
 #define gpGetInfo target_0205d740
 #define qr2_send_statechanged target_02071188
 #define DWCi_IsValidAID target_02217ae4
+#define DWCi_SetState target_02217b48
 #define DWCi_CancelPreConnectedServerProcess target_0221f044
+#define DWCi_GPGetInfoCallback_RecvAuthMessage target_0221a554
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/dwc_core.h"
 
 extern int gpGetInfo();
-extern int target_0206c9f4();
+extern ConnectionInfo *target_0206c9f4();      /* gt2GetConnectionData */
 extern int qr2_send_statechanged();
-extern int FillWords_02095524();
+extern int MIi_CpuClear32();
 extern int DWCi_IsValidAID();
-extern int target_02217b48();
+extern int DWCi_SetState();
 extern int DWCi_CancelPreConnectedServerProcess();
-extern int target_02221b20();
+extern MatchControl *DWCi_GetMatchCnt();
+extern void DWCi_GPGetInfoCallback_RecvAuthMessage();
+extern DwcControl *gDwcControl;
+extern void *gGt2Connections[DWC_CONNECTION_MAX];
+extern ConnectionInfo gConnectionInfo[DWC_CONNECTION_MAX];
 
-int  ov030_02217860_usa_call(char a1)
+/* Whether a player number belongs to somebody connected. */
+int DWC_IsValidAID(char aid)
 {
-  if ( *(u32 *)0x2252874u == 0 )
+  if ( gDwcControl == 0 )
     return 0;
-  if ( (*(u32 *)(*(u32 *)0x2252874u + 1640) & (1 << a1)) != 0 )
+  if ( (gDwcControl->match.validAidBits & (1 << aid)) != 0 )
     return DWCi_IsValidAID();
   return 0;
 }
 
-int ov030_02217898_usa_call()
+int DWC_GetState(void)
 {
-  if ( *(u32 *)0x2252874u != 0 )
-    return *(u32 *)(*(u32 *)0x2252874u + 36);
+  if ( gDwcControl != 0 )
+    return gDwcControl->state;
   else
     return 0;
 }
 
-int ov030_022179e0_usa_call()
+/* The player number of a GT2 connection. */
+int DWCi_GetConnectionAID(void *connection)
 {
-  return *(unsigned char *)(target_0206c9f4() + 1);
+  return target_0206c9f4()->aid;
 }
 
-int ov030_022179f0_usa_call()
+/* Its place in the two lists of connections. */
+int DWCi_GetConnectionIndex(void *connection)
 {
-  return *(unsigned char *)target_0206c9f4();
+  return target_0206c9f4()->index;
 }
 
-int DWCi_ClearGT2ConnectionList()
+int DWCi_ClearGT2ConnectionList(void)
 {
-  FillWords_02095524(0, 0x225287cu, 128);
-  return FillWords_02095524(0, 0x22528fcu, 256);
+  MIi_CpuClear32(0, gGt2Connections, sizeof(gGt2Connections));
+  return MIi_CpuClear32(0, gConnectionInfo, sizeof(gConnectionInfo));
 }
 
-u32 DWCi_GetGT2ConnectionByIdx(u32 arg0)
+void **DWCi_GetGT2ConnectionByIdx(u32 index)
 {
-    return (0x225287cu + (arg0 << 2));
+    return &gGt2Connections[index];
 }
 
-u32 DWCi_GetConnectionInfoByIdx(u32 arg0)
+ConnectionInfo *DWCi_GetConnectionInfoByIdx(u32 index)
 {
-    return (0x22528fcu + (arg0 << 3));
+    return &gConnectionInfo[index];
 }
 
-u32 ov030_02217b2c_usa(void)
+/* This DS is player 0 again. */
+u32 DWCi_ClearOwnAID(void)
 {
-    u32 v0 = *(volatile u32 *)0x2252874u;
-    *(volatile u8 *)(v0 + 0x2cu) = 0u;
-    return v0;
+    DwcControl *control = gDwcControl;
+    control->aid = 0;
+    return (u32)control;
 }
 
-void ov030_02217b44_usa_call(void)
+/* Called when the wireless connection was lost; empty in this version. */
+void DWCs_ForceShutdown(void)
 {
 }
 
-int  ov030_02217de8_usa_call(int a1, int a2)
+/* The friend list was brought up to date: back to the state before, and
+ * the game's callback. */
+int DWCi_UpdateServersCallback(int error, int changed)
 {
-  int v4;
+  int lastState;
 
-  v4 = *(u32 *)(*(u32 *)0x2252874u + 40);
-  if ( v4 != 4 )
-    target_02217b48(v4);
-  return (*(int ( **)(int, int, u32))(*(u32 *)0x2252874u + 120))(a1, a2, *(u32 *)(*(u32 *)0x2252874u + 124));
+  lastState = gDwcControl->lastState;
+  if ( lastState != DWC_STATE_UPDATE_SERVERS )
+    DWCi_SetState(lastState);
+  return ((int (*)(int, int, void *))gDwcControl->updateCallback)(error, changed, gDwcControl->updateParam);
 }
 
-int  ov030_02219608_usa_call(int a1, u32 *a2)
+/* Somebody accepted this DS as a buddy: asks for his profile. */
+int DWCi_GPRecvBuddyAuthCallback(void *connection, u32 *profileId)
 {
-  return gpGetInfo(a1, *a2, 0, 0, 0x221a554u, 0);
+  return gpGetInfo(connection, *profileId, 0, 0, DWCi_GPGetInfoCallback_RecvAuthMessage, 0);
 }
 
-int  DWCi_StopResendingMatchCommand(int a1)
+int DWCi_StopResendingMatchCommand(void)
 {
-  int v1;
-  int result;
+  int result;                  /* the MatchControl */
 
-  v1 = target_02221b20(a1);
-  *(u8 *)(v1 + 972) = -1;
-  result = target_02221b20(v1);
-  *(u8 *)(result + 973) = 0;
+  DWCi_GetMatchCnt()->command.command = -1;
+  result = (int)DWCi_GetMatchCnt();
+  ((MatchControl *)result)->command.count = 0;
   return result;
 }
 
-int  DWCi_ClearQR2Key(int a1)
+/* Publishes that this DS is not reserved and has no negotiations behind it
+ * (not while others can join its game). */
+int DWCi_ClearQR2Key(void)
 {
   int result;
-  int v2;
-  int v3;
-  int v4;
 
-  result = *(unsigned char *)(target_02221b20(a1) + 21);
-  if ( result != 2 )
+  result = DWCi_GetMatchCnt()->matchType;
+  if ( result != MATCH_TYPE_SC_SERVER )
   {
-    v2 = target_02221b20(result);
-    *(u8 *)(v2 + 20) = 0;
-    v3 = target_02221b20(v2);
-    *(u8 *)(v3 + 22) = 0;
-    v4 = target_02221b20(v3);
-    return qr2_send_statechanged(*(u32 *)(v4 + 16));
+    DWCi_GetMatchCnt()->natNegFinishCount = 0;
+    DWCi_GetMatchCnt()->wantedCount = 0;
+    return qr2_send_statechanged(DWCi_GetMatchCnt()->qr2);
   }
   return result;
 }
 
-int  DWCi_ProcessMatchSCClosing(int a1)
+int DWCi_ProcessMatchSCClosing(int param)
 {
   int result;
 
-  result = *(unsigned char *)(target_02221b20(a1) + 424);
+  result = DWCi_GetMatchCnt()->closeState;
   if ( result != 2 )
-    return DWCi_CancelPreConnectedServerProcess(a1);
+    return DWCi_CancelPreConnectedServerProcess(param);
   return result;
 }
 
-int  DWCi_GetAllAIDList(int *a1)
+/* Gives the list of player numbers; returns how many there are with this DS. */
+int DWCi_GetAllAIDList(u8 **aids)
 {
-  int v2;
-  int v4;
-
-  v2 = target_02221b20(a1);
-  if ( v2 == 0 )
+  if ( DWCi_GetMatchCnt() == 0 )
     return 0;
-  v4 = target_02221b20(v2) + 720;
-  *a1 = v4;
-  return *(unsigned char *)(target_02221b20(v4) + 13) + 1;
+  *aids = DWCi_GetMatchCnt()->aids;
+  return DWCi_GetMatchCnt()->connectionCount + 1;
 }

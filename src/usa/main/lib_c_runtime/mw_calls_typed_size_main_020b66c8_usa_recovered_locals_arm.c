@@ -1,72 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadExceptionActionEntry main_020b66c8_usa_recovered_locals
+#define ReadFrameRecord main_020b66c8_usa_recovered_locals
 #define DecodeUnsignedNumber target_020b4a08
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-struct Data_ReadExceptionActionEntry_arg1 {
-    u8 padding_0[4];
-    u32 field_4;
-};
-struct Data_ReadExceptionActionEntry_arg0 {
-    u8 padding_0[104];
-    u16 field_68;
-    u8 field_6a;
-    u8 field_6b;
-    u8 field_6c;
-};
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+extern u8 *DecodeUnsignedNumber(u8 *data, u32 *number);
 
-void * DecodeUnsignedNumber(u8 *, s32 *);
+#define RECORD_SAVES_ARGUMENTS 0x20
+#define RECORD_HAS_FRAME_POINTER 0x40 /* then a second number follows the frame size */
+#define RECORD_FRAME_POINTER_R7 0x80
+#define LR_BIT 0x4000
+/* Volatile, so that both stores of it stay apart as in the code. */
+#define FRAME(state) (*(u8 *volatile *)&(state)->frame)
 
-void ReadExceptionActionEntry(struct Data_ReadExceptionActionEntry_arg0 *arg0, struct Data_ReadExceptionActionEntry_arg1 *arg1) {
-    u32 temp_r1;
-    u8 var_r2;
-    u8 var_r0;
-    s32 temp_r4;
-    u8 var_r2_2;
-    u8 temp_r0;
-    u8 *temp_r0_2;
-    s32 temp_r5;
+/* Reads the start of a function's exception record: how its stack frame is
+ * made up. Sets the base of its variables. */
+void ReadFrameRecord(ThrowState *state, UnwindInfo *info) {
+    u8 *record = info->record;
+    u8 flags = *(volatile u8 *)record;
+    int hasFramePointer = flags & RECORD_HAS_FRAME_POINTER;
+    int framePointerIsR7;
+    u8 *data;
 
-    temp_r1 = arg1->field_4;
-    temp_r0 = VOL_FIELD(temp_r1, u8 *, 0);
-    temp_r4 = temp_r0 & 0x40;
-    if (temp_r4 != 0) {
-        var_r2 = 1;
-    } else {
-        var_r2 = 0;
+    state->hasFramePointer = hasFramePointer ? TRUE : FALSE;
+    state->savesArguments = flags & RECORD_SAVES_ARGUMENTS ? TRUE : FALSE;
+    framePointerIsR7 = flags & RECORD_FRAME_POINTER_R7;
+    state->framePointerIsR7 = framePointerIsR7 ? TRUE : FALSE;
+    /* r4 to r11, one bit each, and always the return address */
+    state->savedRegisters = ((volatile u8 *)record)[1] << 4;
+    state->savedRegisters |= LR_BIT;
+    data = DecodeUnsignedNumber(record + 2, &state->frameSize);
+    if (hasFramePointer) {
+        DecodeUnsignedNumber(data, &state->alignment);
     }
-    arg0->field_6b = var_r2;
-    if (temp_r0 & 0x20) {
-        var_r2_2 = 1;
-    } else {
-        var_r2_2 = 0;
-    }
-    temp_r5 = temp_r0 & 0x80;
-    arg0->field_6a = var_r2_2;
-    if (temp_r5 != 0) {
-        var_r0 = 1;
-    } else {
-        var_r0 = 0;
-    }
-    arg0->field_6c = var_r0;
-    arg0->field_68 = VOL_FIELD(temp_r1, u8 *, 1) * 0x10;
-    arg0->field_68 |= 0x4000;
-    temp_r0_2 = DecodeUnsignedNumber(temp_r1 + 2, (s32 *) &arg0->padding_0[0x60]);
-    if (temp_r4 != 0) {
-        DecodeUnsignedNumber(temp_r0_2, (s32 *) &arg0->padding_0[0x64]);
-    }
-    if (temp_r4 != 0) {
-        if (temp_r5 != 0) {
-            VOL_FIELD(arg0, s32 *, 0x18) = (s32) VOL_FIELD(arg0, s32 *, 0x38);
+    if (hasFramePointer) {
+        if (framePointerIsR7) {
+            FRAME(state) = (u8 *)state->registers[7];
         } else {
-            VOL_FIELD(arg0, s32 *, 0x18) = (s32) VOL_FIELD(arg0, s32 *, 0x48);
+            FRAME(state) = (u8 *)state->registers[11];
         }
         return;
     }
-    VOL_FIELD(arg0, s32 *, 0x18) = (s32) VOL_FIELD(arg0, s32 *, 0x14);
+    FRAME(state) = state->stackPointer;
 }

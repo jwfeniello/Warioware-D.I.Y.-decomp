@@ -1,60 +1,60 @@
+/* GameSpy GP: what is left of a profile after a disconnect. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gpiDisconnectCleanupProfile main_02062b8c_usa_field_method
 #define gsifree target_0205122c
 #define ArrayFree target_0204f7b8
+#define gpiRemoveProfile target_02067160
+#define gpiDisconnect target_02062cfc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
+
 #define NULL 0
 
-extern "C" void ArrayFree(s32 *);
-extern "C" void gsifree(void *);
+extern "C" void ArrayFree(GSArray *array);
+extern "C" void gsifree(void *memory);
+extern "C" void gpiRemoveProfile(GPIConnection **connection, GPIProfile *profile);
 
-struct Object_02067160 {
-    void method_02067160(s32);
-};
-extern "C" s32 main_02062b8c_usa_field_method(void **arg0, void *arg1) {
-    s32 *temp_r0;
-    void *temp_r1;
-    void *temp_r1_2;
-    void *temp_r4;
+/* Frees the buddy status and the signatures of a profile and removes it
+ * unless the info cache keeps it; the status stays while only buddies are
+ * cached. Returns 0 if the profile was removed, which stops the loop over the
+ * table, so that gpiDisconnect starts it again. */
+extern "C" int gpiDisconnectCleanupProfile(GPIConnection **connection, GPIProfile *profile)
+{
+    GPIConnection *client = *connection;
 
-    temp_r1 = M2C_FIELD(arg1, void **, 8);
-    temp_r4 = *arg0;
-    if ((temp_r1 != NULL) && (M2C_FIELD(temp_r4, s32 *, 0x104) == 0)) {
-        gsifree(M2C_FIELD(temp_r1, void **, 8));
-        M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 8) = NULL;
-        gsifree(M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 0xC));
-        M2C_FIELD(M2C_FIELD(arg1, void **, 8), void **, 0xC) = NULL;
-        gsifree(M2C_FIELD(arg1, void **, 8));
-        M2C_FIELD(arg1, void **, 8) = NULL;
+    if (profile->buddyStatus != NULL && client->infoCachingBuddyOnly == 0) {
+        gsifree(profile->buddyStatus->statusString);
+        profile->buddyStatus->statusString = NULL;
+        gsifree(profile->buddyStatus->locationString);
+        profile->buddyStatus->locationString = NULL;
+        gsifree(profile->buddyStatus);
+        profile->buddyStatus = NULL;
     }
-    temp_r1_2 = M2C_FIELD(arg1, void **, 0xC);
-    if ((temp_r1_2 != NULL) && (M2C_FIELD(temp_r4, s32 *, 0x104) == 0)) {
-        gsifree(M2C_FIELD(temp_r1_2, void **, 8));
-        M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 8) = NULL;
-        gsifree(M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0xC));
-        M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0xC) = NULL;
-        gsifree(M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x10));
-        M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x10) = NULL;
-        gsifree(M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x14));
-        M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x14) = NULL;
-        temp_r0 = M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), s32 **, 0x38);
-        if (temp_r0 != NULL) {
-            ArrayFree(temp_r0);
-            M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), s32 **, 0x38) = NULL;
+    if (profile->buddyStatusInfo != NULL && client->infoCachingBuddyOnly == 0) {
+        gsifree(profile->buddyStatusInfo->richStatus);
+        profile->buddyStatusInfo->richStatus = NULL;
+        gsifree(profile->buddyStatusInfo->gameType);
+        profile->buddyStatusInfo->gameType = NULL;
+        gsifree(profile->buddyStatusInfo->gameVariant);
+        profile->buddyStatusInfo->gameVariant = NULL;
+        gsifree(profile->buddyStatusInfo->gameMapName);
+        profile->buddyStatusInfo->gameMapName = NULL;
+        if (profile->buddyStatusInfo->extendedInfoKeys != NULL) {
+            ArrayFree(profile->buddyStatusInfo->extendedInfoKeys);
+            profile->buddyStatusInfo->extendedInfoKeys = NULL;
         }
-        gsifree(M2C_FIELD(arg1, void **, 0xC));
-        M2C_FIELD(arg1, void **, 0xC) = NULL;
+        gsifree(profile->buddyStatusInfo);
+        profile->buddyStatusInfo = NULL;
     }
-    gsifree(M2C_FIELD(arg1, void **, 0x14));
-    M2C_FIELD(arg1, void **, 0x14) = NULL;
-    gsifree(M2C_FIELD(arg1, void **, 0x1C));
-    M2C_FIELD(arg1, void **, 0x1C) = NULL;
-    M2C_FIELD(arg1, s32 *, 0x18) = 0;
-    if ((M2C_FIELD(arg1, s32 *, 0x10) == 0) || ((M2C_FIELD(temp_r4, s32 *, 0x104) == 1) && (M2C_FIELD(arg1, void **, 8) == NULL) && (M2C_FIELD(arg1, void **, 0xC) == NULL))) {
-        ((Object_02067160 *)(arg0))->method_02067160((s32)(arg1));
+    gsifree(profile->authSig);
+    profile->authSig = NULL;
+    gsifree(profile->peerSig);
+    profile->peerSig = NULL;
+    profile->requestCount = 0;
+    if (profile->cache == NULL ||
+        (client->infoCachingBuddyOnly == 1 && profile->buddyStatus == NULL &&
+         profile->buddyStatusInfo == NULL)) {
+        gpiRemoveProfile(connection, profile);
         return 0;
     }
     return 1;

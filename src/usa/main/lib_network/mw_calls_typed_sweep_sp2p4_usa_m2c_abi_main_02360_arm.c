@@ -1,131 +1,128 @@
+/* GameSpy ghttp: end and redirection of a request. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiFreeConnection main_02057bc0_usa_m2c_abi_sweep_sp2p4_byte
 #define ghiRedirectConnection main_02057dc8_usa_m2c_abi_sweep_sp2p4_byte
 #define gsifree target_0205122c
 #define ghiFreeBuffer target_02056ee4
-#define ghiPostCleanupState target_0205ada4
+#define ghiResetBuffer target_02057304
+#define ghiConnectionList target_021ccd6c
+#define nonport_closesocket target_02050014
+#define nonport_shutdown target_02050028
 #define str_https_020c4400 target_020c4400
+#define gsiCancelResolvingHostname target_020505c4
+#define ghiLock target_02057564
+#define ghiUnlock target_02057568
+#define ghiPostCleanupState target_0205ada4
+#define ghiIsPostAutoFree target_0205a618
+#define ghiFreePost target_0205a620
 #define strncmp target_020ab684
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
+
 #define NULL 0
 
-M2C_UNK target_02050014();
-M2C_UNK target_02050028();
-M2C_UNK target_020505c4();
-M2C_UNK gsifree();
-M2C_UNK ghiFreeBuffer();
-M2C_UNK target_02057304();
-M2C_UNK target_02057564();
-M2C_UNK target_02057568();
-M2C_UNK ghiPostCleanupState();
-extern M2C_UNK str_https_020c4400;
-extern M2C_UNK target_021ccd6c;
-s32 target_0205a618();
-s32 strncmp();
-void target_0205a620();
+extern GHIConnectionList ghiConnectionList;
+extern char str_https_020c4400[]; /* "https://" */
 
-s32 main_02057bc0_usa_m2c_abi_sweep_sp2p4_byte(void *arg0) {
-    M2C_UNK (*temp_r2)(void *, void *);
-    s32 temp_r0;
-    s32 temp_r1;
+void nonport_closesocket(int socket);
+void nonport_shutdown(int socket, int how);
+void gsiCancelResolvingHostname(GSResolveHandle *handle);
+void gsifree(void *memory);
+void ghiFreeBuffer(GHIBuffer *buffer);
+void ghiResetBuffer(GHIBuffer *buffer);
+void ghiLock(void);
+void ghiUnlock(void);
+void ghiPostCleanupState(GHIConnection *connection);
+int ghiIsPostAutoFree(GHIPost *post);
+void ghiFreePost(GHIPost *post);
+int strncmp(const char *a, const char *b, unsigned int size);
 
-    if (arg0 == NULL) {
+#define HTTPS_PREFIX_LENGTH 8
+
+/* Closes a request's socket, frees what it holds and gives its slot back.
+ * Returns 0 if it is not a request in use. */
+int ghiFreeConnection(GHIConnection *connection)
+{
+    if (connection == NULL)
         return 0;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0) == 0) {
+    if (connection->inUse == 0)
         return 0;
-    }
-    temp_r1 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r1 < 0) {
+    if (connection->request < 0)
         return 0;
-    }
-    if (temp_r1 >= (s32) M2C_FIELD(&target_021ccd6c, s32 *, 0)) {
+    if (connection->request >= ghiConnectionList.count)
         return 0;
+    ghiLock();
+    gsifree(connection->URL);
+    gsifree(connection->serverAddress);
+    gsifree(connection->requestPath);
+    gsifree(connection->sendHeaders);
+    gsifree(connection->redirectURL);
+    gsifree(connection->proxyServer);
+    if (connection->socket != GS_NO_SOCKET) {
+        nonport_shutdown(connection->socket, GS_SHUTDOWN_BOTH);
+        nonport_closesocket(connection->socket);
     }
-    target_02057564();
-    gsifree(M2C_FIELD(arg0, s32 **, 0x14));
-    gsifree(M2C_FIELD(arg0, s32 **, 0x18));
-    gsifree(M2C_FIELD(arg0, s32 **, 0x24));
-    gsifree(M2C_FIELD(arg0, s32 **, 0x2C));
-    gsifree(M2C_FIELD(arg0, s32 **, 0x12C));
-    gsifree(M2C_FIELD(arg0, s32 **, 0x188));
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x4C);
-    if (temp_r0 != -1) {
-        target_02050028(temp_r0, 2);
-        target_02050014(M2C_FIELD(arg0, s32 *, 0x4C));
+    ghiFreeBuffer(&connection->sendBuffer);
+    ghiFreeBuffer(&connection->encodeBuffer);
+    ghiFreeBuffer(&connection->recvBuffer);
+    ghiFreeBuffer(&connection->decodeBuffer);
+    ghiFreeBuffer(&connection->getFileBuffer);
+    if (connection->postStates != NULL)
+        ghiPostCleanupState(connection);
+    if (connection->post != NULL && ghiIsPostAutoFree(connection->post) != 0) {
+        ghiFreePost(connection->post);
+        connection->post = NULL;
     }
-    ghiFreeBuffer(((void *)arg0) + 0x54);
-    ghiFreeBuffer(((void *)arg0) + 0x78);
-    ghiFreeBuffer(((void *)arg0) + 0x9C);
-    ghiFreeBuffer(((void *)arg0) + 0xC0);
-    ghiFreeBuffer(((void *)arg0) + 0xE4);
-    if (M2C_FIELD(arg0, s32 *, 0x164) != 0) {
-        ghiPostCleanupState(arg0);
+    if (connection->encryptor.initialized != 0) {
+        if (connection->encryptor.cleanup != NULL)
+            connection->encryptor.cleanup(connection, &connection->encryptor);
+        connection->encryptor.initialized = 0;
     }
-    if ((M2C_FIELD(arg0, s32 **, 0x160) != NULL) && (target_0205a618() != 0)) {
-        target_0205a620(M2C_FIELD(arg0, s32 **, 0x160));
-        M2C_FIELD(arg0, s32 **, 0x160) = NULL;
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
-        temp_r2 = M2C_FIELD(arg0, M2C_UNK (**)(void *, void *), 0x1A4);
-        if (temp_r2 != NULL) {
-            temp_r2(arg0, ((void *)arg0) + 0x190);
-        }
-        M2C_FIELD(arg0, s32 *, 0x198) = 0;
-    }
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(&target_021ccd6c, s32 *, 4) = (s32) (M2C_FIELD(&target_021ccd6c, s32 *, 4) - 1);
-    target_02057568();
+    connection->inUse = 0;
+    ghiConnectionList.used--;
+    ghiUnlock();
     return 1;
 }
 
-void ghiRedirectConnection(void *arg0) {
-    M2C_UNK (*temp_r2)(void *, void *);
-
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    if (M2C_FIELD(arg0, s32 **, 0x1B0) != NULL) {
-        target_020505c4();
-        gsifree(M2C_FIELD(arg0, s32 **, 0x1B0));
-        M2C_FIELD(arg0, s32 **, 0x1B0) = NULL;
+/* Starts a request over with the URL the server sent it to. */
+void ghiRedirectConnection(GHIConnection *connection)
+{
+    connection->state = GHTTPSocketInit;
+    if (connection->lookup != NULL) {
+        gsiCancelResolvingHostname(connection->lookup);
+        gsifree(connection->lookup);
+        connection->lookup = NULL;
     }
-    gsifree(M2C_FIELD(arg0, s32 **, 0x14));
-    M2C_FIELD(arg0, s32 **, 0x14) = (s32 *) M2C_FIELD(arg0, s32 **, 0x12C);
-    M2C_FIELD(arg0, s32 **, 0x12C) = NULL;
-    gsifree(M2C_FIELD(arg0, s32 **, 0x18));
-    M2C_FIELD(arg0, s32 **, 0x18) = NULL;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0;
-    gsifree(M2C_FIELD(arg0, s32 **, 0x24));
-    M2C_FIELD(arg0, s32 **, 0x24) = NULL;
-    target_02050028(M2C_FIELD(arg0, s32 *, 0x4C), 2);
-    target_02050014(M2C_FIELD(arg0, s32 *, 0x4C));
-    M2C_FIELD(arg0, s32 *, 0x4C) = -1;
-    target_02057304(((void *)arg0) + 0x54);
-    target_02057304(((void *)arg0) + 0x78);
-    target_02057304(((void *)arg0) + 0x9C);
-    target_02057304(((void *)arg0) + 0xC0);
-    M2C_FIELD(arg0, s32 *, 0x10C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x110) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x154) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x198) != 0) {
-        temp_r2 = M2C_FIELD(arg0, M2C_UNK (**)(void *, void *), 0x1A4);
-        if (temp_r2 != NULL) {
-            temp_r2(arg0, ((void *)arg0) + 0x190);
-        }
-        M2C_FIELD(arg0, s32 *, 0x198) = 0;
-        if (strncmp(&str_https_020c4400, M2C_FIELD(arg0, s32 **, 0x14), 8) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x194) = 0;
-            M2C_FIELD(arg0, s32 *, 0x190) = 0;
+    gsifree(connection->URL);
+    connection->URL = connection->redirectURL;
+    connection->redirectURL = NULL;
+    gsifree(connection->serverAddress);
+    connection->serverAddress = NULL;
+    connection->serverIP = 0;
+    connection->serverPort = 0;
+    gsifree(connection->requestPath);
+    connection->requestPath = NULL;
+    nonport_shutdown(connection->socket, GS_SHUTDOWN_BOTH);
+    nonport_closesocket(connection->socket);
+    connection->socket = GS_NO_SOCKET;
+    ghiResetBuffer(&connection->sendBuffer);
+    ghiResetBuffer(&connection->encodeBuffer);
+    ghiResetBuffer(&connection->recvBuffer);
+    ghiResetBuffer(&connection->decodeBuffer);
+    connection->statusMajorVersion = 0;
+    connection->statusMinorVersion = 0;
+    connection->statusCode = 0;
+    connection->statusStringIndex = 0;
+    connection->headerStringIndex = 0;
+    connection->connectionClosed = 0;
+    if (connection->encryptor.initialized != 0) {
+        if (connection->encryptor.cleanup != NULL)
+            connection->encryptor.cleanup(connection, &connection->encryptor);
+        connection->encryptor.initialized = 0;
+        if (strncmp(str_https_020c4400, connection->URL, HTTPS_PREFIX_LENGTH) != 0) {
+            connection->encryptor.engine = GHTTPEncryptionEngine_None;
+            connection->encryptor.session = NULL;
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x130) = (s32) (M2C_FIELD(arg0, s32 *, 0x130) + 1);
+    connection->redirectCount++;
 }
-

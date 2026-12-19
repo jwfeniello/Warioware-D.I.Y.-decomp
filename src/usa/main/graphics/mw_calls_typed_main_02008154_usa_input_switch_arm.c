@@ -3,10 +3,10 @@
 #define GetGraphicsTileBase target_02008ac0
 #define FlushAndDmaFill32 target_02002ac0
 #define gDmaQueue target_020c88a4
-#define GetHeaderU16_02 target_02090efc
-#define GetHeaderU16_04 target_02090f0c
-#define GetHeaderU16_12 target_02090f1c
-#define GetHeaderU16_14 target_02090f2c
+#define GX_GetBankForBG target_02090efc
+#define GX_GetBankForOBJ target_02090f0c
+#define GX_GetBankForSubBG target_02090f1c
+#define GX_GetBankForSubOBJ target_02090f2c
 /* NAMES END */
 #include "wwdiy/widget.h"
 
@@ -18,10 +18,10 @@ int GetGraphicsTileBase();
 /* The SDK's VRAM bank queries (GX_GetBankForBG, GX_GetBankForOBJ,
  * GX_GetBankForSubBG, GX_GetBankForSubOBJ): the VRAM_BANK_* mask of the
  * banks assigned to each. */
-int GetHeaderU16_02();
-int GetHeaderU16_04();
-int GetHeaderU16_12();
-int GetHeaderU16_14();
+int GX_GetBankForBG();
+int GX_GetBankForOBJ();
+int GX_GetBankForSubBG();
+int GX_GetBankForSubOBJ();
 
 /* Clears the VRAM of the targets in `target` to 0: for main/sub BG and
  * OBJ, as many bytes from the character base (GetGraphicsTileBase) as the
@@ -51,7 +51,7 @@ void ClearGraphicsVram(int target)
     if (target & GRAPHICS_BG)
     {
       size = 0;
-      banks = GetHeaderU16_02();
+      banks = GX_GetBankForBG();
       switch (banks)
       {
         case VRAM_BANK_E | VRAM_BANK_F:
@@ -152,7 +152,7 @@ void ClearGraphicsVram(int target)
     if (target & GRAPHICS_OBJ)
     {
       objSize = 0;
-      banks = GetHeaderU16_04();
+      banks = GX_GetBankForOBJ();
       switch (banks)
       {
         case VRAM_BANK_F:
@@ -201,7 +201,7 @@ void ClearGraphicsVram(int target)
   if (target & GRAPHICS_BG)
   {
     subSize = 0;
-    banks = GetHeaderU16_12();
+    banks = GX_GetBankForSubBG();
     switch (banks)
     {
       case 0:
@@ -231,7 +231,7 @@ void ClearGraphicsVram(int target)
     return;
   }
   subObjSize = 0;
-  banks = GetHeaderU16_14();
+  banks = GX_GetBankForSubOBJ();
   switch (banks)
   {
     case 0:

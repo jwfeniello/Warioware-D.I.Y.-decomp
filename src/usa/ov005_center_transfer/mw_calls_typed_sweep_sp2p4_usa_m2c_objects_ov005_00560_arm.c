@@ -7,7 +7,7 @@
 #define SlideToPage target_021fbd50
 #define SetFooterButton target_0220185c
 #define Transfer_GetPendingFriend target_020265a4
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define Transfer_CopyOwnExchangeToken target_020265b0
 #define CancelPromptWindow target_020387d4
 #define SetCenterStep target_021fc004
@@ -30,7 +30,7 @@
 #define gStep112RunFriendListPage ReturnToFriendList_data_02205320
 #define gStep263SendFriendRecord StartFriendExchange_data_022057d8
 void CancelPromptWindow();
-void MemCopyAsm();
+void MI_CpuCopy8();
 void SlideToPage();
 void SetCenterStep();
 void StartLinkStep();
@@ -72,9 +72,9 @@ void StartFriendExchange(CenterScene *scene) {
 
     StartLinkStep(scene, gStep263SendFriendRecord);
     worker = GetTransferHolder();
-    MemCopyAsm(Transfer_GetPendingFriend(), (int) &CENTER_WIFI->ownToken, sizeof(TransferFriend));
+    MI_CpuCopy8(Transfer_GetPendingFriend(), (int) &CENTER_WIFI->ownToken, sizeof(TransferFriend));
     if ((Transfer_CopyOwnExchangeToken(worker, &CENTER_WIFI->ownFriend) == 0) && (Transfer_IsFriendRecordUsed(worker, &CENTER_WIFI->ownFriend) == 0)) {
-        MemCopyAsm(Transfer_GetPendingFriend(worker), (int) &CENTER_WIFI->ownFriend, sizeof(TransferFriend));
+        MI_CpuCopy8(Transfer_GetPendingFriend(worker), (int) &CENTER_WIFI->ownFriend, sizeof(TransferFriend));
     }
     SendToPartner(scene, CENTER_PORT_DATA, &CENTER_WIFI->ownToken, sizeof(TransferFriend));
     ReceiveFromPartner(scene, CENTER_PORT_DATA, &CENTER_WIFI->partnerToken, sizeof(TransferFriend));

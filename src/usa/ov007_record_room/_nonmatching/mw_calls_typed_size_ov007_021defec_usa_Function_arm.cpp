@@ -16,7 +16,7 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadObjCharFile target_0200aff0
 #define SetSpriteAnimationIndex target_0200aa2c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define str_RRoomB_NCLR target_021e6e4c
 #define str_RRoomO_NCLR target_021e6e58
 #define str_RRoomB_NCGR_P target_021e6e64
@@ -118,7 +118,7 @@ void SetSpriteAnimationIndex(void *, int);
 int LoadCreationHeader(void *, void *, int, int, int);
 void FinishCreationLoad(void *, void *);
 int IsCreationHeaderValid(void *);
-void MemCopyAsm(void *, void *, int);
+void MI_CpuCopy8(void *, void *, int);
 void InitCanvasSurface(void *, int, int);
 void NNS_G2dCharCanvasInitForBG(VObj *, int, int, int, int);
 void *GetBackgroundMapAddress(int);
@@ -296,8 +296,8 @@ extern "C" void SetUpRecordPlayer(u8 *self) {
         continue;
       }
       u8 *slot = self + i * 0x32a + j * 0x2d;
-      MemCopyAsm(f + 0x1c, slot + 0xf3dc, 0x19);
-      MemCopyAsm(f + 0x48, slot + 0xf3f5, 0x13);
+      MI_CpuCopy8(f + 0x1c, slot + 0xf3dc, 0x19);
+      MI_CpuCopy8(f + 0x48, slot + 0xf3f5, 0x13);
       slot[0xf408] = f[0xce];
       u8 *cell = self + (i * 0x12 + j) * 0x28;
       InitCanvasSurface(cell + 0x17418, 0x18, 4);

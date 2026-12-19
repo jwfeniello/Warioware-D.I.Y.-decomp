@@ -5,7 +5,7 @@
 #define gTypeInfoIMenuBase target_020c165c
 #define NextMicrogameRandomValue target_01ff8024
 #define RuntimeU32Div target_020b4174
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define PlaySoundEffect target_02005ba4
 #define CancelPromptWindow target_020387d4
 /* NAMES END */
@@ -26,7 +26,7 @@ extern "C" u8 gRandom[], gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[], target
 extern "C" unsigned NextMicrogameRandomValue(void *);
 /* Quotient in the low word, remainder in the high word (r1). */
 extern "C" unsigned long long RuntimeU32Div(unsigned, unsigned);
-extern "C" u8 *DynamicCast(void *, void *, void *, int);
+extern "C" u8 *__dynamic_cast(void *, void *, void *, int);
 extern "C" void PlaySoundEffect(void *, int), CancelPromptWindow(void *);
 #define RANDOM_BELOW(n) (RuntimeU32Div(NextMicrogameRandomValue(gRandom), (n)) >> 32)
 
@@ -44,7 +44,7 @@ extern "C" void ConfirmGeneratorOptionsAndRandomize(SongGeneratorPanel *panel) {
   }
   u8 *p = (u8 *)panel->parent;
   if (p)
-    p = DynamicCast(p, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
+    p = __dynamic_cast(p, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
   if (p) {
     CancelPromptWindow(p);
     *(Callback *)(p + 0x158) = *(Callback *)(target_0220c3dc + 0x20);

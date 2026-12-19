@@ -1,33 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define keyboard10_taskEnd0 ov030_0222d498_usa_taskEnd0
-#define DisplaySetupRow target_0222d038
-#define DWCi_TSKlChangeFunc target_02244c20
+#define keyboard10_disp target_0222d038
 #define keyboard10_taskEnd1 target_0222d510
 #define DWCi_CELLlGetObj target_02242408
+#define gDwcUtilNumberPad target_022556c0
+#define DWCi_TSKlChangeFunc target_02244c20
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/dwc_util.h"
 
-struct Oam {
-    u32 attr;
-};
+void keyboard10_disp(int row, int y);
+void keyboard10_taskEnd1(DwcUtilTask *task);
 
-extern void *target_022556c0;
-extern void DisplaySetupRow(int, int);
-extern void DWCi_TSKlChangeFunc(void *, void *);
-extern void keyboard10_taskEnd1(void);
-extern struct Oam *DWCi_CELLlGetObj(void *, int);
-
-static inline void getPos(const struct Oam *obj, u32 *x, u32 *y) {
-    *x = (obj->attr & 33488896U) >> 16;
-    *y = obj->attr & 255U;
+/* Where a sprite is. */
+static inline void getPos(const DwcUtilSprite *sprite, u32 *x, u32 *y) {
+    *x = DWC_UTIL_SPRITE_X(sprite);
+    *y = DWC_UTIL_SPRITE_Y(sprite);
 }
 
-void keyboard10_taskEnd0(void *task) {
+/* The number pad leaves one row after another: the row of the buttons moves
+ * down out of the screen, then row 3 starts. */
+void keyboard10_taskEnd0(DwcUtilTask *task) {
     int x, y;
-    struct Oam *obj = DWCi_CELLlGetObj(*(void **)((char *)target_022556c0 + 64), 0);
-    getPos(obj, (u32 *)&x, (u32 *)&y);
+    DwcUtilSprite *sprite = DWCi_CELLlGetObj(gDwcUtilNumberPad->buttons[0], 0);
+
+    getPos(sprite, (u32 *)&x, (u32 *)&y);
     y += 12;
-    DisplaySetupRow(4, y);
+    keyboard10_disp(4, y);
     if (y >= 192)
         DWCi_TSKlChangeFunc(task, keyboard10_taskEnd1);
 }

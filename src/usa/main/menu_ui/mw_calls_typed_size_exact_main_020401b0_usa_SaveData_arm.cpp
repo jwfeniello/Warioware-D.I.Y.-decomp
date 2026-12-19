@@ -2,7 +2,7 @@
 #define WriteShelfRecord main_020401b0_usa_SaveData
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -16,7 +16,7 @@ typedef unsigned int u32;
 extern "C" {
 extern u32 gSaveManager[];
 extern u8 gSaveManagerHigh[];
-void MemCopy32(const void *src, void *dst, u32 size);
+void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 }
 
 /* Copies the shelf's record copy back to the save record in gSaveManager,
@@ -29,5 +29,5 @@ extern "C" void WriteShelfRecord(Shelf *shelf)
         if (*src++ != *dst++) gSaveManagerHigh[SAVE_HIGH_DIRTY] = 1;
     }
 
-    MemCopy32(shelf->record, gSaveManager, SAVE_RECORD_BYTES);
+    MIi_CpuCopyFast(shelf->record, gSaveManager, SAVE_RECORD_BYTES);
 }

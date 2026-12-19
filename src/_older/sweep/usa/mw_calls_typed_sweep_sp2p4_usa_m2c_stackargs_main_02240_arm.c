@@ -1,3 +1,6 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define _UTF8ToUCS2ConversionLengthOnly main_02053c7c_usa_m2c_stackargs_sweep_sp2p4_natural
+/* NAMES END */
 
 typedef int s32;
 typedef unsigned char u8;
@@ -5,7 +8,7 @@ typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-s32 main_02053c7c_usa_m2c_stackargs_sweep_sp2p4_natural(s8 *arg0) {
+s32 _UTF8ToUCS2ConversionLengthOnly(s8 *arg0) {
     s32 var_r2;
     s8 *var_r0;
     u8 temp_r3;

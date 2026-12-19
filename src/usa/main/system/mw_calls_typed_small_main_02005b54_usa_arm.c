@@ -29,9 +29,9 @@
 #define AllocWithFlags target_02002730
 #define OperatorDelete_02002878 target_02002878
 #define NNS_SndHeapClear target_0208dbbc
-#define SetSoundParamsLocked target_0208f148
+#define NNS_SndCaptureSetOutputEffectCallback target_0208f148
 #define RetryCardOperation target_020076b4
-#define CopyHalfwords target_020954f0
+#define MIi_CpuCopy16 target_020954f0
 /* NAMES END */
 #include "wwdiy/scene.h"
 #include "wwdiy/system.h"
@@ -44,9 +44,9 @@ void NNS_SndPlayerStopSeq(void *handle, int fadeFrames); /* stops what the handl
 void NNS_SndHandleReleaseSeq(void *handle);
 void NNS_SndHeapClear(void *heap);
 void *GetSoundHeap(SoundSystem *sound, int heap);
-void SetSoundParamsLocked(void *callback, void *argument); /* the sound stream's effect */
+void NNS_SndCaptureSetOutputEffectCallback(void *callback, void *argument); /* the sound stream's effect */
 int RetryCardOperation(BackupDevice *device);
-void CopyHalfwords(const void *source, void *dest, int size);
+void MIi_CpuCopy16(const void *source, void *dest, int size);
 extern BackupDevice gBackupDevice;
 
 /* ---- Sound players: the handle a screen plays its effects with ---- */
@@ -120,7 +120,7 @@ void ClearSoundHeap(SoundSystem *sound, int heap)
 /* Turns the stream effect off (SetStreamEffect) and frees its work area. */
 void StopStreamEffect(SoundSystem *sound)
 {
-  SetSoundParamsLocked(0, 0);
+  NNS_SndCaptureSetOutputEffectCallback(0, 0);
   sound->effect.samples = 0;
   sound->effect.rate = 0;
   if (sound->effectBuffer != 0) {
@@ -266,7 +266,7 @@ void FreePalette(Palette *palette)
 void LoadPaletteData(Palette *palette, int destOffset, const unsigned char *colors, int sourceOffset,
                      int size)
 {
-  CopyHalfwords(colors + sourceOffset, palette->colors + destOffset, size);
+  MIi_CpuCopy16(colors + sourceOffset, palette->colors + destOffset, size);
 }
 
 /* The same from another palette: all of it... */

@@ -3,8 +3,8 @@
 #define OS_UnlockMutex target_02093c68
 #define RetryCardOperation target_020076b4
 #define AcquireDeviceLock target_02007780
-#define UnlockCartridge target_02092b9c
-#define MemFill32 target_02095568
+#define OS_UnlockCard target_02092b9c
+#define MIi_CpuClearFast target_02095568
 #define RetryDeviceTransfer target_02007600
 #define OS_LockMutex target_02093be4
 /* NAMES END */
@@ -17,10 +17,10 @@ typedef unsigned char u8;
 extern "C" s32 RetryDeviceTransfer(...);
 extern "C" s32 RetryCardOperation(...);
 extern "C" void AcquireDeviceLock(...);
-extern "C" void UnlockCartridge(...);
+extern "C" void OS_UnlockCard(...);
 extern "C" void OS_LockMutex(...);
 extern "C" void OS_UnlockMutex(...);
-extern "C" void MemFill32(...);
+extern "C" void MIi_CpuClearFast(...);
 
 /* gCardSectorBuffer (data_0219f120), one 2 KB page. Calls that take it as
  * their first argument are written as member calls, which link under
@@ -60,11 +60,11 @@ extern "C" int ClearBackupData(BackupDevice *self, u32 pos, u32 size) {
         u32 n = off;
         if (size < off)
             n = size;
-        MemFill32(0, &target_0219f120.data[PAGE - off], n);
+        MIi_CpuClearFast(0, &target_0219f120.data[PAGE - off], n);
         if (RetryCardOperation(self) != 0) {
             AcquireDeviceLock(self);
             target_0219f120.method_0200355c(base, PAGE, -1);
-            UnlockCartridge((u16)self->lockId);
+            OS_UnlockCard((u16)self->lockId);
         } else {
             OS_UnlockMutex(self->mutex);
             return 0;
@@ -72,7 +72,7 @@ extern "C" int ClearBackupData(BackupDevice *self, u32 pos, u32 size) {
         size -= n;
         pos += n;
     }
-    MemFill32(0, &target_0219f120, PAGE);
+    MIi_CpuClearFast(0, &target_0219f120, PAGE);
     while (size != 0) {
         if (size < PAGE) {
             target_0219f120.method_02093df0(PAGE);
@@ -80,11 +80,11 @@ extern "C" int ClearBackupData(BackupDevice *self, u32 pos, u32 size) {
                 OS_UnlockMutex(self->mutex);
                 return 0;
             }
-            MemFill32(0, &target_0219f120, size);
+            MIi_CpuClearFast(0, &target_0219f120, size);
             if (RetryCardOperation(self) != 0) {
                 AcquireDeviceLock(self);
                 target_0219f120.method_0200355c(pos, PAGE, -1);
-                UnlockCartridge((u16)self->lockId);
+                OS_UnlockCard((u16)self->lockId);
             } else {
                 OS_UnlockMutex(self->mutex);
                 return 0;
@@ -94,7 +94,7 @@ extern "C" int ClearBackupData(BackupDevice *self, u32 pos, u32 size) {
         if (RetryCardOperation(self) != 0) {
             AcquireDeviceLock(self);
             target_0219f120.method_0200355c(pos, PAGE, -1);
-            UnlockCartridge((u16)self->lockId);
+            OS_UnlockCard((u16)self->lockId);
         } else {
             OS_UnlockMutex(self->mutex);
             return 0;

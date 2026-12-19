@@ -20,13 +20,13 @@
 #define DestructSceneBase target_0203553c
 #define DestructStagePlate target_021dee4c
 #define ReleaseSceneResources_021e1964 target_021e1964
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 typedef int s32;
 #include "wwdiy/shop.h"
 /* Destroys every element of a member array. */
-#define DESTROY_ARRAY(array, destroy) DestroyArray(array, SHOP_COUNT(array), sizeof((array)[0]), destroy)
+#define DESTROY_ARRAY(array, destroy) __cxa_vec_cleanup(array, SHOP_COUNT(array), sizeof((array)[0]), destroy)
 
 void *DestructPalette(void *);
 void *DestructDisplayContainer(void *);
@@ -51,7 +51,7 @@ void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void * DestructStagePlate(void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
+void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseSceneResources_021e1964(void *);
 
 /* The scene's destructor (vtable slot 0): frees the resources, then destroys

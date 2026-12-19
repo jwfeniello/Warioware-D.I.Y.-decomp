@@ -2,13 +2,13 @@
 #define InitCanvasFloodFill main_02014d5c_usa_m2c_abi_sweep_sp2p4_natural
 #define FreeHeapLocked target_0200274c
 #define AllocWithFlags target_02002730
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define GetCanvasPixel target_01ff8a38
 /* NAMES END */
 #include "wwdiy/canvas.h"
 
 void FreeHeapLocked();
-void MemFill32();
+void MIi_CpuClearFast();
 signed char GetCanvasPixel();
 void *AllocWithFlags();
 
@@ -64,7 +64,7 @@ void InitCanvasFloodFill(CanvasBitmap *canvas, int x, int y, int color, unsigned
     canvas->buffers[2] = AllocWithFlags(CANVAS_BYTES(canvas), 0);
     canvas->replacedColor = GetCanvasPixel(canvas, x, y);
     canvas->fillColor = color;
-    MemFill32(0, canvas->buffers[2], CANVAS_BYTES(canvas));
+    MIi_CpuClearFast(0, canvas->buffers[2], CANVAS_BYTES(canvas));
     ((short *)canvas->buffers[1])[0] = x;
     ((short *)canvas->buffers[1])[1] = y;
     ((short *)canvas->buffers[1])[2] = -1;

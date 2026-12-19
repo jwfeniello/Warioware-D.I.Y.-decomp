@@ -5,7 +5,7 @@
 #define GetKeyboardResult target_0203b55c
 #define gNoCallback target_020bfc00
 #define StartDisplayFade target_02012198
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define gMessageBank target_021a2760
 #define gSaveWriteRecord target_021cb850
 #define gSaveBrand target_021a2d4c
@@ -34,7 +34,7 @@ void ShowPromptSingleA(MakerMatic *, SceneCallback, SceneCallback);
 int IsKeyboardTextBlank(Keyboard *);
 void GetKeyboardResult(Keyboard *, u8 *, int), ResetKeyboardResult(Keyboard *),
     StartMotionDelay(void *, int), SetMotionReverse(void *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), MemCopyAsm(u8 *, u8 *, int);
+    StartDisplayFade(SceneFade *, int, int, int, int), MI_CpuCopy8(u8 *, u8 *, int);
 }
 #define CREATION_TITLE_END 0x34
 #define HEADER_TEXT35 0x35
@@ -92,9 +92,9 @@ extern "C" void ConfirmMakerName(MakerMatic *scene) {
     u8 **const writeRecord = &gSaveWriteRecord;
     u8 *creation = *writeRecord;
     creation[HEADER_TEXT35 + HEADER_TEXT_LENGTH - 1] = 0;
-    MemCopyAsm(gSaveBrand, creation + HEADER_TEXT35, HEADER_TEXT_LENGTH);
+    MI_CpuCopy8(gSaveBrand, creation + HEADER_TEXT35, HEADER_TEXT_LENGTH);
     creation = *writeRecord;
     creation[HEADER_TEXT48 + HEADER_TEXT_LENGTH - 1] = 0;
-    MemCopyAsm(gPlayerName, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
+    MI_CpuCopy8(gPlayerName, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
   }
 }

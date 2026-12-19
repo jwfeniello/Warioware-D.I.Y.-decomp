@@ -4,7 +4,7 @@
 #define AddDisplayChild target_02010eb0
 #define PushMotionKeyframe target_0200d78c
 #define SetControlVisibility target_0200ea20
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 #define str_Menu_GTS target_0220cb34
 #define str_GTSEMaestro_NSCR target_0220cb40
 #define SetUpSongGeneratorControls_data_022007c4 target_022007c4
@@ -29,10 +29,10 @@ void SetRomDirectory(void *), LoadScreenTilemap(void *, void *, int, int),
     ClearMotion(void *),
     PushMotionKeyframe(void *, unsigned short, int, int, int, int, int),
     JumpObjectMotionToStart(void *), AddDisplayChild(void *, void *);
-u8 *GetArrayElement16(int, int);
+u8 *NNS_G2dGetAnimSequenceByIdx(int, int);
 }
 
-/* An animation as GetArrayElement16 returns it: a frame count and the
+/* An animation as NNS_G2dGetAnimSequenceByIdx returns it: a frame count and the
  * frames, 8 bytes each with the frame's duration at +4. */
 struct Animation {
   unsigned short frameCount;
@@ -83,7 +83,7 @@ extern "C" void SetUpSongGeneratorControls(SongGeneratorPanel *panel) {
   unsigned short duration = 30;
   if (layout) {
     Animation *animation =
-        (Animation *)GetArrayElement16(panel->animationFile, (unsigned short)layout->animation);
+        (Animation *)NNS_G2dGetAnimSequenceByIdx(panel->animationFile, (unsigned short)layout->animation);
     int total = 0;
     unsigned short frameCount = animation->frameCount;
     for (unsigned i = 0; i < frameCount; ++i)

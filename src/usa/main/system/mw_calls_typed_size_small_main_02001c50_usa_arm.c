@@ -10,14 +10,14 @@
 #define BeginBackupRequest target_0200772c
 #define OS_CreateThread target_02093140
 #define OS_WakeupThreadDirect target_020934dc
+#define NNS_SndHeapDestroy target_0208dba4
 #define AllocPalette target_02007994
 #define FreePalette target_020079c0
 #define FillPaletteBuffer target_020079ec
 #define FreeSoundDataBuffers target_02005e68
 #define StopStreamEffect target_020061c8
-#define ShutdownSoundSystem_0208bf78 target_0208bf78
-#define SoundFrameUpdate target_0208f04c
-#define ReleaseHandle_0208dba4 target_0208dba4
+#define NNS_SndStopSoundAll target_0208bf78
+#define NNS_SndCaptureStopOutputEffect target_0208f04c
 #define NNS_SndHeapClear target_0208dbbc
 #define RunBackupWrite target_02006c18
 #define RunBackupRead target_02006c44
@@ -35,9 +35,9 @@ void FreePalette(PaletteBuffer *palette);
 void FillPaletteBuffer(PaletteBuffer *palette, int color);
 void FreeSoundDataBuffers(SoundSystem *sound);
 void StopStreamEffect(SoundSystem *sound);
-void ShutdownSoundSystem_0208bf78(void);
-void SoundFrameUpdate(void);
-void ReleaseHandle_0208dba4(void *heap);       /* probably NNS_SndHeapDestroy */
+void NNS_SndStopSoundAll(void);
+void NNS_SndCaptureStopOutputEffect(void);
+void NNS_SndHeapDestroy(void *heap);       /* probably NNS_SndHeapDestroy */
 void NNS_SndHeapClear(void *heap);
 extern void RunBackupWrite();
 extern void RunBackupRead();
@@ -79,9 +79,9 @@ void ShutdownSound(SoundSystem *sound)
 {
   int i;
 
-  ShutdownSoundSystem_0208bf78();
+  NNS_SndStopSoundAll();
   StopStreamEffect(sound);
-  SoundFrameUpdate();
+  NNS_SndCaptureStopOutputEffect();
   FreeSoundDataBuffers(sound);
   for (i = 0; i < SOUND_HEAPS; ++i) {
     /* Heap i is reached by shifting the whole object by i words; indexing
@@ -92,7 +92,7 @@ void ShutdownSound(SoundSystem *sound)
 
     if (heap != 0) {
       NNS_SndHeapClear(heap);
-      ReleaseHandle_0208dba4(*slot);
+      NNS_SndHeapDestroy(*slot);
       *slot = 0;
     }
   }

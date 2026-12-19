@@ -2,45 +2,49 @@
 #define MakeSOCConfig ov030_0220eae8_usa_typed
 #define ConvAddress target_0220eba8
 #define ConvNetMask target_0220ebfc
-#define MemCopyAsm target_020956d8
+#define DWCi_ConvConnectAPType target_0220cb6c
+#define MI_CpuCopy8 target_020956d8
+#define MakeSOCConfig_data_0224bc74 target_0224bc74
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/dwc_core.h"
 
 extern int ConvAddress();
 extern int ConvNetMask();
-extern unsigned char target_0220cb6c();
-extern void MemCopyAsm();
+extern unsigned char DWCi_ConvConnectAPType();
+extern void MI_CpuCopy8();
+extern AcSocConfig MakeSOCConfig_data_0224bc74;   /* the defaults */
 
-void  MakeSOCConfig(void *a1, void *a2, void *a3, int a4)
+/* The socket library's options: the setting's fixed address, if it has
+ * one, else DHCP. */
+void MakeSOCConfig(AcControl *control, AcSearchWork *search, AcSocConfig *config, int unused)
 {
-  unsigned int v7; 
-  unsigned char *v8; 
+  unsigned int type;
+  AcUserSetting *setting;
 
-  MemCopyAsm((int)((void *)0x224BC74u), (unsigned int)a3, 0x58u, a4);
-  *((u32 *)a3 + 1) = *(u32 *)a1;
-  *((u32 *)a3 + 2) = *((u32 *)a1 + 1);
-  v7 = *((unsigned char *)a2 + 3341);
-  if ( v7 < 6 )
+  MI_CpuCopy8(&MakeSOCConfig_data_0224bc74, config, 0x58u, unused);
+  config->alloc = control->alloc;
+  config->release = control->release;
+  type = search->connectType;
+  if ( type < AC_TARGET_NWCUSBAP )
   {
-    v8 = (unsigned char *)a2 + 256 * target_0220cb6c(v7);
-    if ( v8[192] != 0 )
+    setting = &search->settings[DWCi_ConvConnectAPType(type)];
+    if ( setting->address[0] != 0 )
     {
-      *((u32 *)a3 + 3) = 0;
-      *((u32 *)a3 + 4) = ConvAddress(v8 + 192);
-      *((u32 *)a3 + 5) = ConvNetMask(v8[208]);
-      *((u32 *)a3 + 6) = ConvAddress(v8 + 196);
-      *((u32 *)a3 + 7) = ConvAddress(v8 + 200);
-      *((u32 *)a3 + 8) = ConvAddress(v8 + 204);
+      config->useDhcp = 0;
+      config->address = ConvAddress(setting->address);
+      config->netmask = ConvNetMask(setting->maskBits);
+      config->gateway = ConvAddress(setting->gateway);
+      config->dns1 = ConvAddress(setting->dns1);
+      config->dns2 = ConvAddress(setting->dns2);
     }
     else
     {
-      *((u32 *)a3 + 3) = 1;
-      *((u32 *)a3 + 4) = 0;
-      *((u32 *)a3 + 5) = 0;
-      *((u32 *)a3 + 6) = 0;
-      *((u32 *)a3 + 7) = 0;
-      *((u32 *)a3 + 8) = 0;
+      config->useDhcp = 1;
+      config->address = 0;
+      config->netmask = 0;
+      config->gateway = 0;
+      config->dns1 = 0;
+      config->dns2 = 0;
     }
   }
 }
-

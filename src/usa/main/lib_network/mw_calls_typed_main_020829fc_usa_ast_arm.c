@@ -1,85 +1,81 @@
+/* SSL: sending data. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CPSi_SslWrite2 main_020829fc_usa_ast
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
+#define gCpsFree target_021cdb84
 #define make_ciphertext target_020817bc
+#define gCpsAlloc target_021cdb58
 #define CPSi_TcpWrite2Raw target_0207e57c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/net_stack.h"
 
-M2C_UNK MemCopyAsm();
-extern M2C_UNK (*target_021cdb84)(u8 *);
-extern s32 make_ciphertext();
-extern u8 *(*target_021cdb58)(u32);
+int MI_CpuCopy8();
+extern int (*gCpsFree)(u8 *);
+extern u32 make_ciphertext();
+extern u8 *(*gCpsAlloc)(u32);
 u32 CPSi_TcpWrite2Raw();
 
-s32 CPSi_SslWrite2(u8 *arg0, u32 arg1, u8 *arg2, s32 arg3, void *arg4)
-{
-  u8 *sp8;
-  s32 sp4;
-  u8 *temp_r0;
-  s32 var_r5;
-  s32 var_r6;
-  s32 var_r7;
-  u32 temp_r0_2;
-  u32 temp_r11;
-  u32 var_r9;
-  u8 *var_r10;
-  u8 *var_r8;
-  var_r9 = arg1;
-  var_r10 = arg0;
-  sp8 = *((u8 **) (((u8 *) arg4) + 0xC));
-  var_r8 = arg2;
-  var_r5 = var_r9 + arg3;
-  sp4 = 0;
-  loop_1:
-  if (var_r5 > 0xB4F)
-  {
-    var_r6 = 0xB4F;
-  }
-  else
-  {
-    var_r6 = var_r5;
-  }
+/* Space for the checksum after the data. */
+#define SSL_MAC_SPACE 20
 
-  temp_r0 = target_021cdb58(var_r6 + 0x19);
-  if (temp_r0 != 0)
+/* Sends two pieces of data as one stream, cut into records of 0xB4F bytes at
+ * most. Returns the number of bytes sent: less than all if the memory or the
+ * connection gives out. */
+s32 CPSi_SslWrite2(u8 *data1, u32 length1, u8 *data2, s32 length2, CpsSocket *socket)
+{
+  SslConnection *connection;
+  s32 sent;
+  u8 *record;
+  s32 rest;
+  s32 size;
+  s32 size1;
+  u32 recordLength;
+  u32 size2;
+
+  connection = socket->ssl;
+  rest = length1 + length2;
+  sent = 0;
+  do
   {
-    if (var_r9 >= ((u32) var_r6))
+    if (rest > SSL_MAX_WRITE)
     {
-      var_r7 = var_r6;
+      size = SSL_MAX_WRITE;
     }
     else
     {
-      var_r7 = (s32) var_r9;
+      size = rest;
     }
-    temp_r11 = var_r6 - var_r7;
-    MemCopyAsm(var_r10, temp_r0 + 5, (u32) var_r7);
-    var_r10 = &var_r10[var_r7];
-    var_r9 -= var_r7;
-    MemCopyAsm(var_r8, &(temp_r0 + 5)[var_r7], temp_r11);
-    *((u8 *) (((u8 *) temp_r0) + 0)) = 0x17;
-    *((s8 *) (((u8 *) temp_r0) + 1)) = 3;
-    *((s8 *) (((u8 *) temp_r0) + 2)) = 0;
-    *((s8 *) (((u8 *) temp_r0) + 3)) = (s8) (var_r6 >> 8);
-    var_r8 = &var_r8[temp_r11];
-    *((s8 *) (((u8 *) temp_r0) + 4)) = (s8) var_r6;
-    temp_r0_2 = make_ciphertext(sp8, temp_r0);
-    if (CPSi_TcpWrite2Raw(temp_r0, temp_r0_2, 0, 0, arg4) < temp_r0_2)
-    {
-      var_r6 = 0;
-    }
-    target_021cdb84(temp_r0);
-    var_r5 -= var_r6;
-    sp4 += var_r6;
-    if ((var_r5 != 0) && (var_r6 != 0))
-    {
-      goto loop_1;
-    }
-  }
-  return sp4;
-}
 
+    record = gCpsAlloc(size + SSL_HEADER_SIZE + SSL_MAC_SPACE);
+    if (record == 0)
+      break;
+    if (length1 >= (u32)size)
+    {
+      size1 = size;
+    }
+    else
+    {
+      size1 = (s32)length1;
+    }
+    size2 = size - size1;
+    MI_CpuCopy8(data1, record + SSL_HEADER_SIZE, (u32)size1);
+    data1 = &data1[size1];
+    length1 -= size1;
+    MI_CpuCopy8(data2, &(record + SSL_HEADER_SIZE)[size1], size2);
+    record[0] = SSL_RECORD_APPLICATION_DATA;
+    record[1] = 3;
+    record[2] = 0;
+    record[3] = size >> 8;
+    data2 = &data2[size2];
+    record[4] = size;
+    recordLength = make_ciphertext(connection, record);
+    if (CPSi_TcpWrite2Raw(record, recordLength, 0, 0, socket) < recordLength)
+    {
+      size = 0;
+    }
+    gCpsFree(record);
+    rest -= size;
+    sent += size;
+  } while ((rest != 0) && (size != 0));
+  return sent;
+}

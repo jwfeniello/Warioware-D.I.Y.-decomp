@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021df020 ov013_021df020_usa_idavirtual
+#define DrawSceneControls_021df020 ov013_021df020_usa_idavirtual
 /* NAMES END */
 #include "wwdiy/record_home.h"
 
@@ -18,7 +18,7 @@ struct RecordHomeControl {
 };
 
 /* Calls virtual slot 8 of the scene's control (meaning unknown). */
-extern "C" void  CallMember38Virtual08_021df020(RecordHome *home)
+extern "C" void  DrawSceneControls_021df020(RecordHome *home)
 {
   ((RecordHomeControl *)&home->base.control)->invoke();
 }

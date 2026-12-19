@@ -4,20 +4,20 @@
 #define ClearMotion target_0200d814
 #define ShowTimedButtonHint target_02037cf8
 #define PlaySoundEffect target_02005ba4
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define gArrangementCallbacks target_0220a244
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 #define GetAnimationFrameCount target_0204f2b4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* DynamicCast type descriptors */
+extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* __dynamic_cast type descriptors */
 extern MemberCallbackRecord gArrangementCallbacks[];
-MusicWidget *DynamicCast(MusicWidget *, u8 *, u8 *, int);
-u8 *GetArrayElement16(void *, int);
+MusicWidget *__dynamic_cast(MusicWidget *, u8 *, u8 *, int);
+u8 *NNS_G2dGetAnimSequenceByIdx(void *, int);
 int GetAnimationFrameCount(u8 *);
 void ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, unsigned short, short, short, short, int, int),
@@ -39,7 +39,7 @@ void ClearMotion(u8 *),
 
 /* Frames of animation `id` of the scene's animation table (the texture
  * file). */
-#define DURATION(scene, id) GetAnimationFrameCount(GetArrayElement16((scene)->textureFile, id))
+#define DURATION(scene, id) GetAnimationFrameCount(NNS_G2dGetAnimSequenceByIdx((scene)->textureFile, id))
 
 /* Callback `field` of widget `w` set from entry `index` of the callback
  * table. */
@@ -62,7 +62,7 @@ extern "C" void AnimateArrangementUndoButton(ArrangementScene *scene, MusicWidge
   int end;
   MusicWidget *button = widget;
   if (widget)
-    button = DynamicCast(widget, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    button = __dynamic_cast(widget, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   if (scene->undoAvailable) {
     int t = DURATION(scene, ANIM_UNDO_PRESS);
     end = t + DURATION(scene, ANIM_AFTER_UNDO);

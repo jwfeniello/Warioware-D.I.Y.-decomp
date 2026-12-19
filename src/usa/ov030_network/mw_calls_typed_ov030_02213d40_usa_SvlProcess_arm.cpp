@@ -1,41 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SvlProcess ov030_02213d40_usa_SvlProcess
+#define DWC_Svl_Process ov030_02213d40_usa_SvlProcess
+#define gSvlWork target_022527f8
 #define DWC_Http_Destroy target_02211974
 #define OS_IsThreadTerminated target_02093410
-#define SvlParseHttp target_02213e14
+#define DWCi_Svl_ParseHttp target_02213e14
 #define DWCi_SetError target_02215b6c
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/dwc_core.h"
+
 extern "C" {
-extern u8 *target_022527f8;
+extern SvlWork *gSvlWork;
 int OS_IsThreadTerminated(u8 *);
-int SvlParseHttp();
-void DWC_Http_Destroy(u8 *);
+int DWCi_Svl_ParseHttp();
+void DWC_Http_Destroy(HttpWork *);
 void DWCi_SetError(int, int);
 }
-extern "C" int SvlProcess() {
-  if (!target_022527f8)
-    return 0;
-  if (!*(int *)(target_022527f8 + 0x1bac))
-    return 1;
-  if (OS_IsThreadTerminated(target_022527f8 + 0x1b40) == 1) {
-    int status = *(int *)(target_022527f8 + 0x1028);
-    switch (status) {
-    case 8:
-      if (!SvlParseHttp()) {
-        DWC_Http_Destroy(target_022527f8 + 8);
-        return 4;
+
+/* The state of the token request, SVL_STATE_*; reads the answer when the
+ * HTTP thread has ended. */
+extern "C" int DWC_Svl_Process() {
+  if (!gSvlWork)
+    return SVL_STATE_NONE;
+  if (!THREAD_ID(gSvlWork->http.thread))
+    return SVL_STATE_IDLE;
+  if (OS_IsThreadTerminated(gSvlWork->http.thread) == 1) {
+    int httpError = gSvlWork->http.error;
+    switch (httpError) {
+    case HTTP_FINISHED:
+      if (!DWCi_Svl_ParseHttp()) {
+        DWC_Http_Destroy(&gSvlWork->http);
+        return SVL_STATE_ERROR;
       }
-      DWC_Http_Destroy(target_022527f8 + 8);
-      return 3;
-    case 7:
-      DWC_Http_Destroy(target_022527f8 + 8);
-      return 5;
+      DWC_Http_Destroy(&gSvlWork->http);
+      return SVL_STATE_DONE;
+    case HTTP_ERROR_ABORTED:
+      DWC_Http_Destroy(&gSvlWork->http);
+      return SVL_STATE_ABORTED;
     default:
-      DWC_Http_Destroy(target_022527f8 + 8);
+      DWC_Http_Destroy(&gSvlWork->http);
       DWCi_SetError(17, -24101);
-      return 4;
+      return SVL_STATE_ERROR;
     }
   }
-  return 2;
+  return SVL_STATE_RUNNING;
 }

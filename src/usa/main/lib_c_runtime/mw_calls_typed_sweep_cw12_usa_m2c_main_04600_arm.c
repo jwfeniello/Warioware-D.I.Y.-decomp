@@ -1,14 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __FindExceptionTable main_020b6768_usa_m2c_sweep_cw12_natural
+#define gExceptionTableEnd target_020b6f98
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
-s32 __FindExceptionTable(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC) = 0x020B6A28;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0x020B6F98;
-    return 1;
+extern ExceptionTableEntry target_020b6a28[];
+extern ExceptionTableEntry gExceptionTableEnd[];
+
+/* The exception table for this address. The main program has the only one. */
+BOOL __FindExceptionTable(UnwindInfo *info) {
+    info->table = target_020b6a28;
+    info->tableEnd = gExceptionTableEnd;
+    return TRUE;
 }
-

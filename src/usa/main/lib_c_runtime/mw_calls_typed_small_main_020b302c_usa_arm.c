@@ -1,105 +1,107 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReturnIntMax main_020b302c_usa
-#define DoNothing_020b48b4 main_020b48b4_usa_call
-#define ReturnZero_020b4974 main_020b4974_usa_call
-#define DoNothing_020b5ad4 main_020b5ad4_usa_call
-#define FreeAndReturnSelf_020b5e84 main_020b5e84_usa_call
-#define GetStaticDataAddress main_020b5e98_usa
-#define DoNothing_020b607c main_020b607c_usa_call
-#define DestructAndReturnSelf_020b60b0 main_020b60b0_usa_call
-#define DestroyAndFree_020b60c4 main_020b60c4_usa_call
-#define DestructAndReturnSelf_020b60e0 main_020b60e0_usa_call
-#define DestructWrapper_020b60f4 main_020b60f4_usa_call
-#define DestroyAndFree_020b6108 main_020b6108_usa_call
-#define DestructWrapper_020b6124 main_020b6124_usa_call
-#define DestroyAndFree_020b6138 main_020b6138_usa_call
+#define ReturnFloatNan main_020b302c_usa
+#define _fp_init main_020b48b4_usa_call
+#define __close_console main_020b4974_usa_call
+#define DestructBadException main_020b5ad4_usa_call
+#define DeleteBadException main_020b5e84_usa_call
+#define GetBadExceptionText main_020b5e98_usa
+#define DestructTypeInfo main_020b607c_usa_call
+#define DestructClassTypeInfo main_020b60b0_usa_call
+#define DeleteClassTypeInfo main_020b60c4_usa_call
+#define DestructClassTypeInfoBase main_020b60e0_usa_call
+#define DestructSiClassTypeInfo main_020b60f4_usa_call
+#define DeleteSiClassTypeInfo main_020b6108_usa_call
+#define DestructVmiClassTypeInfo main_020b6124_usa_call
+#define DeleteVmiClassTypeInfo main_020b6138_usa_call
 #define OperatorDelete_02002878 target_02002878
+#define gBadExceptionText target_020c8724
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/nitro_libs.h"
 
-extern int OperatorDelete_02002878();
-extern int target_020b607c();
-extern int target_020b60e0();
+/* The build links calls inside this file by address, so they need a name of
+ * their own. */
+#define DestructTypeInfo_call target_020b607c
+#define DestructClassTypeInfoBase_call target_020b60e0
 
-u32 ReturnIntMax(void)
-{
-    return (~0x80000000u);
+extern void OperatorDelete_02002878(void *memory);
+
+/* The end of the float addition: 0x7FFFFFFF is "not a number". */
+u32 ReturnFloatNan(void) {
+    return 0x7FFFFFFF;
 }
 
-void DoNothing_020b48b4(void)
-{
+/* Start-up of the floating point library; nothing to do. */
+void _fp_init(void) {
 }
 
-u32 ReturnZero_020b4974(void)
-{
-    return 0u;
+int __close_console(void) {
+    return 0;
 }
 
-void DoNothing_020b5ad4(void)
-{
+/* ---- C++ library: std::bad_exception ---- */
+
+void DestructBadException(void) {
 }
 
-int  FreeAndReturnSelf_020b5e84(int a1)
-{
-  OperatorDelete_02002878(a1);
-  return a1;
+void *DeleteBadException(void *exception) {
+    OperatorDelete_02002878(exception);
+    return exception;
 }
 
-u32 GetStaticDataAddress(void)
-{
-    return 0x20c8724u;
+extern const char gBadExceptionText[];
+
+/* what() */
+const char *GetBadExceptionText(void) {
+    return gBadExceptionText;
 }
 
-void DoNothing_020b607c(void)
-{
+/* ---- C++ library: the kinds of type information ----
+ * __class_type_info for classes without a base, __si_class_type_info for those
+ * with one and __vmi_class_type_info for the rest. "Destruct" is slot 0 of the
+ * vtable, "Delete", which frees the object too, slot 1. */
+
+void DestructTypeInfo_call(void);
+
+/* std::type_info, the base of them. */
+void DestructTypeInfo(void) {
 }
 
-int  DestructAndReturnSelf_020b60b0(int a1)
-{
-  target_020b607c();
-  return a1;
+void *DestructClassTypeInfo(void *type) {
+    DestructTypeInfo_call();
+    return type;
 }
 
-int  DestroyAndFree_020b60c4(int a1)
-{
-  target_020b607c();
-  OperatorDelete_02002878(a1);
-  return a1;
+void *DeleteClassTypeInfo(void *type) {
+    DestructTypeInfo_call();
+    OperatorDelete_02002878(type);
+    return type;
 }
 
-int  DestructAndReturnSelf_020b60e0(int a1)
-{
-  target_020b607c();
-  return a1;
+void *DestructClassTypeInfoBase_call(void *type);
+
+void *DestructClassTypeInfoBase(void *type) {
+    DestructTypeInfo_call();
+    return type;
 }
 
-int  DestructWrapper_020b60f4(int a1)
-{
-  target_020b60e0(a1);
-  return a1;
+void *DestructSiClassTypeInfo(void *type) {
+    DestructClassTypeInfoBase_call(type);
+    return type;
 }
 
-int  DestroyAndFree_020b6108(int a1)
-{
-  target_020b60e0(a1);
-  OperatorDelete_02002878(a1);
-  return a1;
+void *DeleteSiClassTypeInfo(void *type) {
+    DestructClassTypeInfoBase_call(type);
+    OperatorDelete_02002878(type);
+    return type;
 }
 
-int  DestructWrapper_020b6124(int a1)
-{
-  target_020b60e0(a1);
-  return a1;
+void *DestructVmiClassTypeInfo(void *type) {
+    DestructClassTypeInfoBase_call(type);
+    return type;
 }
 
-int  DestroyAndFree_020b6138(int a1)
-{
-  target_020b60e0(a1);
-  OperatorDelete_02002878(a1);
-  return a1;
+void *DeleteVmiClassTypeInfo(void *type) {
+    DestructClassTypeInfoBase_call(type);
+    OperatorDelete_02002878(type);
+    return type;
 }

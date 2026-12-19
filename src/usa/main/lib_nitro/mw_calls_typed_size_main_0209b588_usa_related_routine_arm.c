@@ -1,31 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WaitForPendingCardOps main_0209b588_usa_related_routine
+#define PMi_WaitBusy main_0209b588_usa_related_routine
+#define PMi_Work target_021d66cc
 #define OS_GetProcMode target_02094bd0
 #define PXIi_HandlerRecvFifoNotEmpty target_0209725c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-extern s32 target_021d66e8;
-extern u16 target_021d66cc;
-s32 OS_GetProcMode(void);
-void PXIi_HandlerRecvFifoNotEmpty(void);
-
+extern PMWork PMi_Work;
 extern int OS_GetProcMode(void);
+extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
-void WaitForPendingCardOps(void)
-{
-  s32 *new_var;
-  new_var = &target_021d66e8;
-  if ((*((s32 *) (((u8 *) (&target_021d66cc)) + 0x1C))) == 0)
-  {
-    return;
-  }
-  do
-  {
-    if (OS_GetProcMode() == 0x12) PXIi_HandlerRecvFifoNotEmpty();
-  }
-  while ((*new_var) != 0);
+#define PROC_MODE_IRQ 0x12
+
+/* Waits for the ARM7's answer to a power management request. In an interrupt
+ * handler the one for the FIFO cannot run, so it is called here. The normal
+ * gPMWaitBusy. */
+void PMi_WaitBusy(void) {
+    volatile BOOL *lock = &PMi_Work.lock;
+
+    if (!PMi_Work.lock) {
+        return;
+    }
+    do {
+        if (OS_GetProcMode() == PROC_MODE_IRQ) {
+            PXIi_HandlerRecvFifoNotEmpty();
+        }
+    } while (*lock);
 }

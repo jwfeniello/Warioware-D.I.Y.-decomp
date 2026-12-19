@@ -1,32 +1,29 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_SkipLineBuf ov030_0224740c_usa_ast
+#define NHTTPi_SocRecv target_02247158
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-extern s32 target_02247158();
-
-int ov030_0224740c_usa_ast(undefined *arg0, int arg1)
+/* Receives up to and with the end of the line. Returns how many characters
+ * that were, or what the failed receive returned. */
+int NHTTPi_SkipLineBuf(HttpRequest *request, int socket)
 {
-  int iVar1;
-  uint uVar2;
-  int iVar3;
-  char acStack_24[4];
-  iVar3 = 0;
-  uVar2 = 0;
-  acStack_24[0] = '\0';
-  acStack_24[1] = 0;
-  while ((acStack_24[uVar2 & 1] != '\r') || (acStack_24[(uVar2 - 1) & 1] != '\n'))
-  {
-    iVar1 = target_02247158(arg0, arg1, acStack_24 + (uVar2 & 1), 1, 0);
-    if (((iVar1 + 1) - 1) <= (1 - 1))
-    {
-      return iVar1;
+    int received;
+    u32 i;
+    int length;
+    char last[4];              /* the last two characters, in turns */
+
+    length = 0;
+    i = 0;
+    last[0] = '\0';
+    last[1] = 0;
+    while ((last[i & 1] != '\r') || (last[(i - 1) & 1] != '\n')) {
+        received = NHTTPi_SocRecv(request, socket, last + (i & 1), 1, 0);
+        if (received <= 0) {
+            return received;
+        }
+        length = length + received;
+        i = i + 1;
     }
-    iVar3 = iVar3 + iVar1;
-    uVar2 = uVar2 + 1;
-  }
-
-  return iVar3;
+    return length;
 }
-

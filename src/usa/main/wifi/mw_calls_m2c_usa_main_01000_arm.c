@@ -13,7 +13,7 @@
 #define IsNdRequestPending main_020222e8_usa_m2c
 #define TransferAssertFailed target_02020b8c
 #define PublishFriendList target_02024fd8
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define QueueOfflineLevel target_02022ec4
 #define IsTransferIdleState target_02022f04
 #define SetFriendFromKey target_02024d68
@@ -47,7 +47,7 @@ unsigned char IsStorageRequestPending(TransferWorker *worker)
 void CopyWifiUserData(TransferWorker *worker, TransferUserData *userData)
 {
     if (worker->statusUserData != 0 && userData != 0) {
-        MemCopyAsm(worker->statusUserData, userData, sizeof(TransferUserData));
+        MI_CpuCopy8(worker->statusUserData, userData, sizeof(TransferUserData));
     }
 }
 
@@ -140,7 +140,7 @@ int CopyOwnExchangeToken(TransferWorker *worker, TransferFriend *record)
 {
     if (worker->selfIsToken != 0) {
         if (worker->scratchFriend != 0 && record != 0) {
-            MemCopyAsm(worker->scratchFriend, record, sizeof(TransferFriend));
+            MI_CpuCopy8(worker->scratchFriend, record, sizeof(TransferFriend));
             return 1;
         }
     }

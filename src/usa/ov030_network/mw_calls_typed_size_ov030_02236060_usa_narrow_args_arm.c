@@ -1,161 +1,135 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DWCi_ChangeScene target_0222de28
+#define DWCUtilAddressSettings_WaitFadeOut ov030_02236060_usa_narrow_args
+#define gDwcUtilSettingsList target_0225574c
 #define DWCi_SetParam_ target_0222de38
+#define DWCi_ChangeScene target_0222de28
 #define MI_CpuFill8 target_0209561c
 #define DWCi_SetParam2_ target_0222de74
+#define DWCUtilAddressSettings_WaitFadeOut_bss_02255754 target_02255754
+#define DWCi_BACKUPlConvMaskCidr target_022146d0
+#define str_char_ybObjMain_ncl_l_0225144c target_0225144c
+#define DWCi_EFFlCheck target_022429bc
+#define DWCi_TSKlDeleteEx target_02244c48
+#define DWCi_OBJlDelete target_022443c0
 #define DWCi_ARClRelease target_02242078
 #define DWCi_GXlInvisible target_02243524
-#define DWCi_OBJlDelete target_022443c0
-#define str_char_ybObjMain_ncl_l_0225144c target_0225144c
-#define DWCi_BACKUPlConvMaskCidr target_022146d0
-#define GX_LoadOBJPltt target_020918d8
-#define DWCi_CMNlLoadResource target_02229e60
-#define DWCi_FOCUSlDelete target_0222a254
-#define DWCi_SceneSetEdit32 target_02233548
-#define DWCi_SceneSetEditAddress target_02234088
-#define DWCi_SceneSetSelectWay target_02239bb0
-#define DWCi_SCREENlEnd target_0223b870
+#define DWCi_SETTINGlGet target_0223c5d8
 #define DWCi_SBlEnd target_0223bafc
 #define DWCi_FNTlDeleteBgLcd target_0224312c
-#define LoadNetworkProfile target_0223c9fc_a2702905393
+#define DWCi_FOCUSlDelete target_0222a254
+#define DWCi_COMMENTlDelete target_02229dc8
+#define DWCi_SCREENlEnd target_0223b870
+#define DWCi_CMNlLoadResource target_02229e60
+#define GX_LoadOBJPltt target_020918d8
+#define DWCi_SceneSetEdit32 target_02233548
+#define DWCi_SceneSetEditAddress target_02234088
+#define DWCi_SceneSetTest target_0223a368
+#define DWCi_SceneSetListSave target_02237868
+#define DWCi_SceneSetSelectAp target_02238e70
+#define DWCi_SETTINGlSetSetting target_0223c9fc
+#define DWCi_SceneSetSelectWay target_02239bb0
+#define DWCi_HEAPlFree_ target_022438d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/dwc_util.h"
 
-extern M2C_UNK str_char_ybObjMain_ncl_l_0225144c;
-extern M2C_UNK target_0225574c;
-extern void *target_02255754;
-s32 target_02229dc8(void);
-s8 DWCi_BACKUPlConvMaskCidr(s32);
-u8 target_022429bc(s32);
-void * target_0223c5d8(void);
-void GX_LoadOBJPltt(s32, s32, u32);
-void MI_CpuFill8(u32, s32, u32);
-void DWCi_CMNlLoadResource(void *, M2C_UNK *);
-void DWCi_FOCUSlDelete(void);
-void DWCi_ChangeScene(M2C_UNK *);
-void DWCi_SetParam_(s32, s32);
-void DWCi_SetParam2_(s32, s32);
-void DWCi_SceneSetEdit32(void);
-void DWCi_SceneSetEditAddress(void);
-void target_02237868(void);
-void target_02238e70(void);
-void DWCi_SceneSetSelectWay(void);
-void target_0223a368(void);
-void DWCi_SCREENlEnd(void);
-void DWCi_SBlEnd(void);
-void DWCi_ARClRelease(s32);
-void DWCi_FNTlDeleteBgLcd(s32);
-void DWCi_GXlInvisible(s32, s32);
-void target_022438d8(void **);
-void DWCi_OBJlDelete(s32 *);
-void target_02244c48(s32, s32);
+extern DwcUtilSettingsList *DWCUtilAddressSettings_WaitFadeOut_bss_02255754;           /* gDwcUtilSettingsList.list */
+s8 DWCi_BACKUPlConvMaskCidr(const u8 *netMask);
+void MI_CpuFill8(void *data, int value, u32 size);
 
-void ov030_02236060_usa_narrow_args(void) {
-    extern void LoadNetworkProfile(s32);
-    s32 *temp_r0;
-    s32 var_r4;
-    s32 var_r5;
-    s32 var_r5_2;
-    u8 temp_r0_2;
-    void *temp_r0_3;
+extern const char str_char_ybObjMain_ncl_l_0225144c[];
 
-    if (target_022429bc(1) != 0) {
+/* Once it is faded out: frees the list and starts the scene that belongs to
+ * what was chosen, the entry of a setting, the test, saving, or the scene
+ * before the list. */
+void DWCUtilAddressSettings_WaitFadeOut(void) {
+    DwcUtilSprite *setupIcon;
+    s32 field;
+    s32 i;
+    u8 chosen;
+    DwcUtilSettingsEdit *settings;
+
+    if (DWCi_EFFlCheck(DWC_UTIL_SUB) || DWCi_EFFlCheck(DWC_UTIL_MAIN)) {
         return;
     }
-    if (target_022429bc(0) != 0) {
-        return;
+    DWCi_TSKlDeleteEx(DWC_UTIL_TASKS_FRAME, gDwcUtilSettingsList.list->task);
+    DWCi_TSKlDeleteEx(DWC_UTIL_TASKS_VBLANK, gDwcUtilSettingsList.list->vblankTask);
+    for (i = 0; i < 7; i++) {
+        DWCi_OBJlDelete(gDwcUtilSettingsList.list->marks[i]);
     }
-    target_02244c48(0, M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), s32 *, 0));
-    target_02244c48(1, M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), s32 *, 0x3C));
-    var_r5 = 0;
-    do {
-        DWCi_OBJlDelete(M2C_FIELD((M2C_FIELD(&target_0225574c, void **, 8) + (var_r5 * 4)), s32 **, 0x18));
-        var_r5 += 1;
-    } while (var_r5 < 7);
-    temp_r0 = M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), s32 **, 0x34);
-    if (temp_r0 != NULL) {
-        DWCi_OBJlDelete(temp_r0);
+    setupIcon = gDwcUtilSettingsList.list->setupIcon;
+    if (setupIcon != NULL) {
+        DWCi_OBJlDelete(setupIcon);
     }
     DWCi_SBlEnd();
-    DWCi_FNTlDeleteBgLcd(0);
+    DWCi_FNTlDeleteBgLcd(DWC_UTIL_MAIN);
     DWCi_FOCUSlDelete();
-    if (M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x40) != 0xC) {
-        target_02229dc8();
+    if (gDwcUtilSettingsList.list->chosen != DWC_UTIL_ITEM_SAVE) {
+        DWCi_COMMENTlDelete();
     }
     DWCi_SCREENlEnd();
-    DWCi_ARClRelease(M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), s32 *, 8));
-    var_r5_2 = 0;
-    do {
-        DWCi_ARClRelease(M2C_FIELD((M2C_FIELD(&target_0225574c, void **, 8) + (var_r5_2 * 4)), s32 *, 0xC));
-        var_r5_2 += 1;
-    } while (var_r5_2 < 2);
-    DWCi_CMNlLoadResource(&str_char_ybObjMain_ncl_l_0225144c, (s32 *) GX_LoadOBJPltt);
-    DWCi_GXlInvisible(1, 1);
-    DWCi_GXlInvisible(0, 0x1D);
-    M2C_FIELD((void *)0x04000010, s32 *, 0) = 0;
-    M2C_FIELD((void *)0x04000010, s32 *, 8) = 0;
-    *(u16 *)0x0400000C = (*(u16 *)0x0400000C & 0x43) | 0xE10;
-    temp_r0_2 = M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x40);
-    switch (temp_r0_2) {
+    DWCi_ARClRelease(gDwcUtilSettingsList.list->backScreen);
+    for (i = 0; i < 2; i++) {
+        DWCi_ARClRelease(gDwcUtilSettingsList.list->palettes[i]);
+    }
+    DWCi_CMNlLoadResource(str_char_ybObjMain_ncl_l_0225144c, GX_LoadOBJPltt);
+    DWCi_GXlInvisible(DWC_UTIL_SUB, DWC_UTIL_BG0);
+    DWCi_GXlInvisible(DWC_UTIL_MAIN, DWC_UTIL_LIST_LAYERS);
+    DWC_UTIL_MAIN_BG0OFS = 0;
+    DWC_UTIL_MAIN_BG2OFS = 0;
+    DWC_UTIL_REG16(DWC_UTIL_MAIN_BG2CNT) = (DWC_UTIL_REG16(DWC_UTIL_MAIN_BG2CNT) & 0x43) | 0xE10;
+    chosen = gDwcUtilSettingsList.list->chosen;
+    switch (chosen) {
     default:
         break;
-    case 0:
-    case 1:
-        DWCi_SetParam2_((s32) temp_r0_2, 0);
+    case DWC_UTIL_ITEM_SSID:
+    case DWC_UTIL_ITEM_KEY:
+        DWCi_SetParam2_(chosen, 0);
         DWCi_SetParam_(2, 0);
-        DWCi_ChangeScene((s32 *) DWCi_SceneSetEdit32);
+        DWCi_ChangeScene(DWCi_SceneSetEdit32);
         break;
-    case 4:
-    case 5:
-    case 6:
-    case 9:
-    case 10:
-        var_r4 = temp_r0_2 - 4;
-        if ((u32) temp_r0_2 >= 9U) {
-            var_r4 -= 2;
+    case DWC_UTIL_ITEM_IP:
+    case DWC_UTIL_ITEM_NET_MASK:
+    case DWC_UTIL_ITEM_GATEWAY:
+    case DWC_UTIL_ITEM_DNS1:
+    case DWC_UTIL_ITEM_DNS2:
+        field = chosen - DWC_UTIL_ITEM_IP;          /* 0-4 without the gap before the DNS servers */
+        if (chosen >= DWC_UTIL_ITEM_DNS1) {
+            field -= 2;
         }
         DWCi_SetParam_(2, 0);
-        DWCi_SetParam2_(var_r4, 0);
-        DWCi_ChangeScene((s32 *) DWCi_SceneSetEditAddress);
+        DWCi_SetParam2_(field, 0);
+        DWCi_ChangeScene(DWCi_SceneSetEditAddress);
         break;
-    case 11:
-        temp_r0_3 = target_0223c5d8();
-        M2C_FIELD(temp_r0_3, s8 *, 0xD0) = DWCi_BACKUPlConvMaskCidr(temp_r0_3 + 0xF0);
-        if (M2C_FIELD(temp_r0_3, u8 *, 0xF5) != 0) {
-            MI_CpuFill8((u32) (temp_r0_3 + 0xC0), 0, 4U);
-            MI_CpuFill8((u32) (temp_r0_3 + 0xC4), 0, 4U);
-            MI_CpuFill8((u32) (temp_r0_3 + 0xF0), 0, 4U);
-            M2C_FIELD(temp_r0_3, s8 *, 0xD0) = 0;
+    case DWC_UTIL_ITEM_TEST:
+        settings = DWCi_SETTINGlGet();
+        settings->maskBits = DWCi_BACKUPlConvMaskCidr(settings->netMask);
+        if (settings->autoIp != 0) {
+            MI_CpuFill8(settings->ip, 0, 4);
+            MI_CpuFill8(settings->gateway, 0, 4);
+            MI_CpuFill8(settings->netMask, 0, 4);
+            settings->maskBits = 0;
         }
-        if (M2C_FIELD(temp_r0_3, u8 *, 0xF6) != 0) {
-            MI_CpuFill8((u32) (temp_r0_3 + 0xC8), 0, 8U);
+        if (settings->autoDns != 0) {
+            MI_CpuFill8(settings->dns, 0, 8);
         }
         DWCi_SetParam_(2, 0);
         DWCi_SetParam2_(0, 0);
-        DWCi_ChangeScene((s32 *) target_0223a368);
+        DWCi_ChangeScene(DWCi_SceneSetTest);
         break;
-    case 12:
+    case DWC_UTIL_ITEM_SAVE:
         DWCi_SetParam_(0, 0);
-        DWCi_ChangeScene((s32 *) target_02237868);
+        DWCi_ChangeScene(DWCi_SceneSetListSave);
         break;
-    case 13:
-        if (M2C_FIELD(&target_0225574c, u8 *, 1) == 0) {
+    case DWC_UTIL_ITEM_BACK:
+        if ((u8)gDwcUtilSettingsList.returnTo == 0) {
             DWCi_SetParam_(2, 1);
-            DWCi_ChangeScene((s32 *) target_02238e70);
+            DWCi_ChangeScene(DWCi_SceneSetSelectAp);
         } else {
-            LoadNetworkProfile(M2C_FIELD(target_0223c5d8(), u8 *, 0xF4));
+            DWCi_SETTINGlSetSetting(DWCi_SETTINGlGet()->connection);
             DWCi_SetParam_(0, 1);
-            DWCi_ChangeScene((s32 *) DWCi_SceneSetSelectWay);
+            DWCi_ChangeScene(DWCi_SceneSetSelectWay);
         }
         break;
     }
-    target_022438d8(&target_02255754);
+    DWCi_HEAPlFree_(&DWCUtilAddressSettings_WaitFadeOut_bss_02255754);
 }
-

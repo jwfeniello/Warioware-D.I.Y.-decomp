@@ -1,38 +1,40 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_encodeUrlChar ov030_0224893c_usa_local
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* Writes one character of a URL-encoded value: as it is, "+" for a space, or
+ * %XX. Returns how many characters it took. */
+int NHTTPi_encodeUrlChar(s8 *dest, int character)
+{
+    int low;
+    int high;
+    int digit;
+    int digit2;
 
-s32 ov030_0224893c_usa_local(s8 *arg0, s32 arg1) {
-    s32 temp_r1;
-    s32 temp_r3;
-    s32 var_r1;
-    s32 var_r2;
-
-    if (arg1 == 0x20) {
-        M2C_FIELD(arg0, s8 *, 0) = 0x2B;
+    if (character == ' ') {
+        dest[0] = '+';
         return 1;
     }
-    if (((arg1 >= 0x30) && (arg1 <= 0x39)) || ((arg1 >= 0x41) && (arg1 <= 0x5A)) || ((arg1 >= 0x61) && (arg1 <= 0x7A))) {
-        M2C_FIELD(arg0, s8 *, 0) = (s8) arg1;
+    if ((character >= '0' && character <= '9') || (character >= 'A' && character <= 'Z') ||
+        (character >= 'a' && character <= 'z')) {
+        dest[0] = character;
         return 1;
     }
-    temp_r3 = (arg1 >> 4) & 0xF;
-    M2C_FIELD(arg0, s8 *, 0) = 0x25;
-    if (temp_r3 < 0xA) {
-        var_r2 = temp_r3 + 0x30;
+    high = (character >> 4) & 0xF;
+    dest[0] = '%';
+    if (high < 10) {
+        digit2 = high + '0';
     } else {
-        var_r2 = temp_r3 + 0x37;
+        digit2 = high + ('A' - 10);
     }
-    temp_r1 = arg1 & 0xF;
-    M2C_FIELD(arg0, s8 *, 1) = var_r2;
-    if (temp_r1 < 0xA) {
-        var_r1 = temp_r1 + 0x30;
+    low = character & 0xF;
+    dest[1] = digit2;
+    if (low < 10) {
+        digit = low + '0';
     } else {
-        var_r1 = temp_r1 + 0x37;
+        digit = low + ('A' - 10);
     }
-    M2C_FIELD(arg0, s8 *, 2) = var_r1;
+    dest[2] = digit;
     return 3;
 }
-

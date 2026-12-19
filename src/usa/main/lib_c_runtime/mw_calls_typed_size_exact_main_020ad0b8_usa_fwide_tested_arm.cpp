@@ -1,19 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FileSetOrientation main_020ad0b8_usa_fwide
+#define fwide main_020ad0b8_usa_fwide
 /* NAMES END */
 #pragma optimize_for_size off
-typedef unsigned char u8;
-struct Flags {unsigned a:7,kind:3,orientation:2,rest:20;};struct File {unsigned handle;Flags flags;};
-extern "C" int FileSetOrientation(File *f,int mode){
- int res;
- if(!f || !f->flags.kind)return 0;
- switch(f->flags.orientation){
- case 0:
-  if(mode>0)f->flags.orientation=2;
-  else if(mode<0)f->flags.orientation=1;
-  res=mode;break;
- case 2:res=1;break;
- case 1:res=-1;break;
- }
- return res;
+#include "wwdiy/nitro_libs.h"
+
+enum { ORIENTATION_OPEN, ORIENTATION_BYTES, ORIENTATION_WIDE };
+
+/* Settles whether a file holds bytes (below 0) or wide characters (above 0),
+ * if that is still open, and returns what holds; 0 only asks. */
+extern "C" int fwide(StdioFile *file, int orientation) {
+    int result;
+
+    if (!file || !file->mode.kind) {
+        return 0;
+    }
+    switch (file->mode.orientation) {
+    case ORIENTATION_OPEN:
+        if (orientation > 0) {
+            file->mode.orientation = ORIENTATION_WIDE;
+        } else if (orientation < 0) {
+            file->mode.orientation = ORIENTATION_BYTES;
+        }
+        result = orientation;
+        break;
+    case ORIENTATION_WIDE:
+        result = 1;
+        break;
+    case ORIENTATION_BYTES:
+        result = -1;
+        break;
+    }
+    return result;
 }

@@ -8,7 +8,7 @@
 #define TransferAssertFailed target_02020b8c
 #define gTransferWorkerHolder target_021a2b38
 #define OperatorDelete_02002878 target_02002878
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define OperatorNew target_02002840
 #define CreateTransferWorker target_020262ec
 #define ReleaseWorkerResources target_0202178c
@@ -45,7 +45,7 @@ void OnFileDownloaded(const void *data, int size, TransferWorker *worker)
     if (worker->downloadSize != size) {
         TransferAssertFailed(0x1E69);
     }
-    MemCopyAsm(data, (void *)worker->downloadBuffer, size);
+    MI_CpuCopy8(data, (void *)worker->downloadBuffer, size);
 }
 
 /* Allocates a buffer with the game's allocator; it must succeed and give

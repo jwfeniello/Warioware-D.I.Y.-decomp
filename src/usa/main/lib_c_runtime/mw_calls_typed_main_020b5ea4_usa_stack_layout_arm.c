@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RunStaticInitializers main_020b5ea4_usa_stack_layout
+#define __call_static_initializers main_020b5ea4_usa_stack_layout
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+typedef void (*Function)(void);
 
-void RunStaticInitializers(void) {
-  M2C_UNK (**var_r4)();
-  M2C_UNK (*temp_r0)();
+extern Function target_020bfc08[]; /* ends with NULL */
 
-  var_r4 = (M2C_UNK(**)())0x020BFC08;
-  while (var_r4 && (temp_r0 = *var_r4) != 0) {
-    temp_r0();
-    var_r4++;
-  }
+/* Makes the program's global objects before main runs. */
+void __call_static_initializers(void) {
+    Function *position = target_020bfc08;
+    Function function;
+
+    while (position && (function = *position) != 0) {
+        function();
+        position++;
+    }
 }

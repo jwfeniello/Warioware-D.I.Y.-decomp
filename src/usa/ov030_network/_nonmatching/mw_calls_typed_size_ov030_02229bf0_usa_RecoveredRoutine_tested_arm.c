@@ -1,72 +1,55 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RecoveredRoutine_02229bf0 ov030_02229bf0_usa_RecoveredRoutine
+#define button_taskRelease ov030_02229bf0_usa_RecoveredRoutine
+#define gDwcUtilButton target_02255668
 #define DWCi_CELLlGetObj target_02242408_a2
 #define button_disp target_02229838_a1
+#define DWCi_CELLlSetPriority target_02242630_a3
 #define DWCi_CEINlSet target_02242718_a3
 #define DWCi_TSKlDelete target_02244c28_a2
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/dwc_core.h"
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef unsigned short ushort;
-typedef int bool;
-typedef unsigned char undefined1;
-typedef unsigned short undefined2;
-typedef unsigned int undefined4;
-struct Data_func_ov030_02242408_arg0 {
-    u8 padding_0[8];
-    u32 field_8;
-};
-struct Data_func_ov030_02242630_arg0 {
-    u8 padding_0[8];
-    u32 field_8;
-    u8 field_c;
-};
-extern s32 DWCi_CELLlGetObj(struct Data_func_ov030_02242408_arg0 *, s32);
-extern u8 target_0224e570[];
-extern u8 target_0224e58c[];
-extern u8 target_02255668[];
+extern s32 DWCi_CELLlGetObj(void *, s32);
+extern u8 target_0224e570[];           /* a number for each button, 2 in a layout; probably its cell */
+extern u8 target_0224e58c[];           /* how many buttons a layout has */
+extern DwcUtilButton *gDwcUtilButton;
 extern void button_disp(s32);
-extern void target_02242630_a3(struct Data_func_ov030_02242630_arg0 *, s32, s32);
+extern void DWCi_CELLlSetPriority(void *, s32, s32);
 extern void DWCi_CEINlSet(s32, s32, void *);
 extern void DWCi_TSKlDelete(s32, void *);
 
-void RecoveredRoutine_02229bf0(int arg0)
-
+/* 16 frames after a button was pushed: the buttons look as usual again, at
+ * the bottom (y 168); the task ends if it was asked to. */
+void button_taskRelease(void *task)
 {
-  byte bVar1;
-  byte bVar2;
-  void *arg2;
-  int iVar3;
-  
-  *(short *)((*(s32 *)target_02255668) + 0x14) = *(u16 *)((*(s32 *)target_02255668) + 0x14) + 1;
-  if (*(ushort *)((*(s32 *)target_02255668) + 0x14) < 0x10) {
+  u8 count;
+  u8 palette;
+  void *object;
+  int i;
+
+  gDwcUtilButton->frames = gDwcUtilButton->frames + 1;
+  if (gDwcUtilButton->frames < 0x10) {
     return;
   }
-  bVar1 = (&(*(u8 *)target_0224e58c))[*(byte *)((*(s32 *)target_02255668) + 0x17)];
-  iVar3 = 0;
-  if (bVar1 != 0) {
+  count = target_0224e58c[gDwcUtilButton->layout];
+  i = 0;
+  if (count != 0) {
     do {
-      bVar2 = (&(*(u8 *)target_0224e570))[iVar3 + (uint)*(byte *)((*(s32 *)target_02255668) + 0x17) * 2];
-      u32 call_value_19_1 = (u32)((uint)bVar2);
-      arg2 = (void *)DWCi_CELLlGetObj(*(struct Data_func_ov030_02242408_arg0 **)
-                                          ((*(s32 *)target_02255668) + iVar3 * 4),0);
-      DWCi_CEINlSet(0, call_value_19_1, arg2);
-      target_02242630_a3(*(struct Data_func_ov030_02242630_arg0 **)((*(s32 *)target_02255668) + iVar3 * 4),-1,1);
-      iVar3 = iVar3 + 1;
-    } while (iVar3 < (int)(uint)bVar1);
+      palette = target_0224e570[i + (u32)gDwcUtilButton->layout * 2];
+      u32 paletteArg = (u32)palette;
+      object = (void *)DWCi_CELLlGetObj(gDwcUtilButton->cells[i],0);
+      DWCi_CEINlSet(0, paletteArg, object);
+      DWCi_CELLlSetPriority(gDwcUtilButton->cells[i],-1,1);
+      i = i + 1;
+    } while (i < (int)(u32)count);
   }
   button_disp(0xa8);
-  *(undefined2 *)((*(s32 *)target_02255668) + 0x14) = 0;
-  *(undefined1 *)((*(s32 *)target_02255668) + 0x16) = 0xff;
-  if (*(int *)((*(s32 *)target_02255668) + 0x10) == 0) {
+  gDwcUtilButton->frames = 0;
+  *(u8 *)&gDwcUtilButton->pushed = 0xff;
+  if (gDwcUtilButton->releasing == 0) {
     return;
   }
-  *(undefined4 *)((*(s32 *)target_02255668) + 0x10) = 0;
-  DWCi_TSKlDelete(0,(void *)arg0);
+  gDwcUtilButton->releasing = 0;
+  DWCi_TSKlDelete(0,task);
   return;
 }

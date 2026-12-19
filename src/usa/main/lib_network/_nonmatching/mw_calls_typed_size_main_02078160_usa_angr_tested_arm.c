@@ -1,28 +1,32 @@
+/* Stand-alone RC4. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CRYPTO_RC4Encrypt main_02078160_usa_angr
+/* NAMES END */
+#include "wwdiy/net_stack.h"
 
-
-typedef _Bool bool;
-
-unsigned char *main_02078160_usa_angr(unsigned char *a0, const unsigned char *iter, int n, unsigned char *out)
+/* Encrypts or decrypts `length` bytes of `in` to `out` and moves the context
+ * on. Draft: not the retail code yet. */
+u8 *CRYPTO_RC4Encrypt(CryptoRc4Context *context, const u8 *in, int length, u8 *out)
 {
-    unsigned char *S = a0 + 4;
-    unsigned char x = a0[0] + 1;
-    unsigned char y = a0[1];
-    unsigned char sx = S[x];
-    while (--n >= 0) {
-        unsigned char sy;
-        unsigned char k;
-        unsigned char t;
-        y += sx;
-        sy = S[y];
-        k = *iter++;
-        S[x] = sy;
-        S[y] = sx;
-        t = S[(unsigned char)(sx + sy)];
+    u8 *table = context->table;
+    u8 x = context->x + 1;
+    u8 y = context->y;
+    u8 valueX = table[x];
+    while (--length >= 0) {
+        u8 valueY;
+        u8 data;
+        u8 mask;
+        y += valueX;
+        valueY = table[y];
+        data = *in++;
+        table[x] = valueY;
+        table[y] = valueX;
+        mask = table[(u8)(valueX + valueY)];
         x++;
-        sx = S[x];
-        *out++ = k ^ t;
+        valueX = table[x];
+        *out++ = data ^ mask;
     }
-    S[-4] = x - 1;
-    S[-3] = y;
-    return S;
+    table[-4] = x - 1; /* context->x and y, from the table's address */
+    table[-3] = y;
+    return table;
 }

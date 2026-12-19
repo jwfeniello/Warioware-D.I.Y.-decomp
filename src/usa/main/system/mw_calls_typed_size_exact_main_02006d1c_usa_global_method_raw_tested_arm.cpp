@@ -3,7 +3,7 @@
 #define RetryDeviceTransfer target_02007600
 #define OS_UnlockMutex target_02093c68
 #define DC_InvalidateRange target_02093df0
-#define Copy32 target_02095540
+#define MIi_CpuCopy32 target_02095540
 #define OS_LockMutex target_02093be4
 /* NAMES END */
 #include "wwdiy/system.h"
@@ -15,12 +15,12 @@ extern "C" s32 RetryDeviceTransfer(...);
 extern "C" void OS_LockMutex(...);
 extern "C" void OS_UnlockMutex(...);
 extern "C" void DC_InvalidateRange(...);
-extern "C" void Copy32(...);
+extern "C" void MIi_CpuCopy32(...);
 
 /* gCardSectorBuffer (data_0219f120). Calls that take it as their first
  * argument are written as member calls, which link under these names:
  * method_02093df0 is DC_InvalidateRange(buffer, size) and method_02095540
- * Copy32(buffer, dst, size). */
+ * MIi_CpuCopy32(buffer, dst, size). */
 struct Object_0219f120 {
     void method_02093df0(s32);
     void method_02095540(s32, s32);
@@ -56,7 +56,7 @@ extern "C" int ReadBackupData(BackupDevice *device, u32 address, u8 *dst, u32 si
     if (size < n) {
       n = size;
     }
-    Copy32((u8 *)&target_0219f120 + off, dst, n);
+    MIi_CpuCopy32((u8 *)&target_0219f120 + off, dst, n);
     size -= n;
     address += n;
     dst += n;

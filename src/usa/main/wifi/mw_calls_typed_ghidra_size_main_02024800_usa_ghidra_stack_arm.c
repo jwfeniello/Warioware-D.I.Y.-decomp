@@ -2,12 +2,14 @@
 #define StartLocalConnectionStage main_02024800_usa_ghidra_stack
 #define TransferAssertFailed target_02020b8c
 #define MarkUserDataDirty target_020248b0
+#define DWC_ClearBuddyFlagFriendData target_02244f50
+#define DWC_ReportUserData target_02245910
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
 
-extern int target_02244f50();
+extern int DWC_ClearBuddyFlagFriendData();
 extern int target_02245458();
-extern int target_02245910();
+extern int DWC_ReportUserData();
 extern void TransferAssertFailed();
 extern void MarkUserDataDirty();
 
@@ -32,9 +34,9 @@ void StartLocalConnectionStage(TransferWorker *worker)
     TransferAssertFailed(0x174f);
   }
   target_02245458(worker->userData, worker->config.gameCode);
-  target_02245910(worker->userData);
+  DWC_ReportUserData(worker->userData);
   for (i = 0; i < (int)worker->friendCount; i = i + 1) {
-    target_02244f50(&worker->friends[i]);
+    DWC_ClearBuddyFlagFriendData(&worker->friends[i]);
   }
   MarkUserDataDirty(worker);
   return;

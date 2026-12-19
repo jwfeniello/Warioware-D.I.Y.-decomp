@@ -1,23 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SndPlayerSetTrackPan main_0208c3d0_usa_NNS_SndPlayerSetTrackPan
-#define SetTrackParam09 target_02095f90
+#define NNS_SndPlayerSetTrackPan main_0208c3d0_usa_NNS_SndPlayerSetTrackPan
+#define SND_SetTrackPan target_02095f90
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-struct Player {
-    u8 data[60];
-    u8 playerNo;
-};
-struct Handle {
-    struct Player *player;
-};
-extern void SetTrackParam09(int, u32, int);
+extern void SND_SetTrackPan(int playerNo, u32 trackMask, int pan);
 
-void SndPlayerSetTrackPan(volatile struct Handle *handle, u16 trackMask,
-                                                int value) {
+/* Moves the tracks in `trackMask` left (-128) or right (127). */
+void NNS_SndPlayerSetTrackPan(volatile SndHandle *handle, u16 trackMask, int pan) {
     if (handle->player) {
-        SetTrackParam09(handle->player->playerNo, trackMask, value);
+        SND_SetTrackPan(handle->player->playerNo, trackMask, pan);
     }
 }

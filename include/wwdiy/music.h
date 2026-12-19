@@ -26,7 +26,7 @@
 /* Sizes as plain ints. Several matched functions need a signed
  * `index * MUSIC_PATTERN_SIZE`; sizeof is unsigned and compiles differently. */
 #define MUSIC_PATTERN_SIZE 0x114
-#define MUSIC_SONG_SIZE 0x19E7  /* whole-song copies (MemCopyAsm) */
+#define MUSIC_SONG_SIZE 0x19E7  /* whole-song copies (MI_CpuCopy8) */
 
 /* Playback position units of the editors' timing blocks. */
 #define MUSIC_STEP_TIME 0x7800

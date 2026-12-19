@@ -1,143 +1,163 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SendWmCommand12 target_0209c270
-#define KeepVersionText target_02000b98
-#define gsiMemoryCallbacksSet target_020511e0
-#define DWCi_AUTH_MakeWiFiID target_0221573c
+#define DWC_IsBuddyFriendData ov030_02244e10_usa_m2c
+#define DWCi_Acc_IsBuddyFlag ov030_02244ea4_usa_m2c
+#define DWC_CheckFriendKey ov030_02245088_usa_m2c
+#define DWCi_Acc_SetFlags ov030_02244ee8_usa_m2c
+#define DWCi_SetLedWireless ov030_02244938_usa_m2c
+#define DWCi_Acc_IsFlag4Only ov030_02244e78_usa_m2c
+#define DWC_Init ov030_02244cb0_usa_m2c
+#define DWCi_Acc_IsBuddyData ov030_02244e40_usa_m2c
+#define DWCi_SetLedNormal ov030_02244964_usa_m2c
+#define DWCi_Acc_IsFlag5 ov030_02244ec0_usa_m2c
+#define DWCi_TSKlDeleteEx ov030_02244c48_usa_m2c
+#define DWC_GetFriendDataType ov030_02244edc_usa_m2c
+#define DWCi_Acc_GetFlags target_02244dec
+#define PMi_SendLEDPatternCommand target_0209c270
+#define DWCi_Acc_GetFlag_DataType target_02244e00
 #define DWC_Acc_CheckFriendKey target_022450a8
-#define DWCi_GsMalloc target_02215cc8
-#define DWCi_GsRealloc target_02215cdc
-#define DWCi_GsFree target_02215cf8
-#define DWCi_GsMemalign target_02215d10
-#define ReadNvramWord0F target_0209c28c
+#define DWCi_Acc_SetMaskBits target_02244d3c
+#define PM_GetLEDPattern target_0209c28c
+#define KeepVersionText target_02000b98
 #define DWC_BM_Init target_02214f28
 #define DWC_Auth_CheckWiFiIDNeedCreate target_022159c4
+#define DWCi_AUTH_MakeWiFiID target_0221573c
+#define gsiMemoryCallbacksSet target_020511e0
+#define DWCi_GsMalloc target_02215cc8
+#define DWCi_GsFree target_02215cf8
+#define DWCi_GsRealloc target_02215cdc
+#define DWCi_GsMemalign target_02215d10
+#define task_deleteTcb target_02244c54
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_move.h"
 
- KeepVersionText();
- gsiMemoryCallbacksSet();
- SendWmCommand12();
- DWCi_AUTH_MakeWiFiID();
- target_02244c54();
- target_02244d3c();
- target_02244e00();
- DWC_Acc_CheckFriendKey();
-extern M2C_UNK DWCi_GsMalloc;
-extern M2C_UNK DWCi_GsRealloc;
-extern M2C_UNK DWCi_GsFree;
-extern M2C_UNK DWCi_GsMemalign;
-extern s32 target_02244dec();
-s32 ReadNvramWord0F();
-s32 DWC_BM_Init();
-s32 DWC_Auth_CheckWiFiIDNeedCreate();
-s32 target_02244e40();
-s32 target_02244ea4();
+/* The retail copies of functions of this file: calls have to name them by address. */
+#define DWCi_Acc_IsBuddyData_ target_02244e40
+#define DWCi_Acc_IsBuddyFlag_ target_02244ea4
+int DWCi_Acc_IsBuddyData_(const FriendData *data);
+int DWCi_Acc_IsBuddyFlag_(const FriendData *data);
 
-s32 ov030_02244e10_usa_m2c(M2C_UNK arg0) {
-    if ((target_02244e40() != 0) && (target_02244ea4(arg0) != 0)) {
+/* A buddy of ours in the friend list: a profile that is one, with the flag. */
+int DWC_IsBuddyFriendData(const FriendData *data)
+{
+    if (DWCi_Acc_IsBuddyData_(data) && DWCi_Acc_IsBuddyFlag_(data)) {
         return 1;
     }
     return 0;
 }
 
-s32 ov030_02244ea4_usa_m2c(void) {
-    if ((target_02244dec() & 8) == 8) {
+int DWCi_Acc_IsBuddyFlag(const FriendData *data)
+{
+    if ((DWCi_Acc_GetFlags(data) & ACC_BUDDY_FLAG) == ACC_BUDDY_FLAG) {
         return 1;
     }
     return 0;
 }
 
-void ov030_02245088_usa_m2c(void *arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    DWC_Acc_CheckFriendKey(arg1, arg2, M2C_FIELD(arg0, s32 *, 0x24), 1);
+/* Whether a friend key is a correct one for the game of this user data. */
+int DWC_CheckFriendKey(const UserData *user, u64 friendKey)
+{
+    return DWC_Acc_CheckFriendKey(friendKey, user->gameCode, 1);
 }
 
-void ov030_02244ee8_usa_m2c(u32 *arg0, s32 arg1) {
-    target_02244d3c(arg0, arg1, 0xB, 0x1FFFFF);
+void DWCi_Acc_SetFlags(FriendData *data, u32 flags)
+{
+    DWCi_Acc_SetMaskBits(&data->flags, flags, ACC_FLAGS_SHIFT, ACC_FLAGS_MASK);
 }
 
-void ov030_02244938_usa_m2c(void) {
-    s32 sp0;
+/* Lets the DS's power LED show that the wireless is on, unless it does. */
+void DWCi_SetLedWireless(void)
+{
+    int blink;
 
-    if (ReadNvramWord0F(&sp0) != 0) {
+    if (PM_GetLEDPattern(&blink) != 0) {
         return;
     }
-    if (sp0 == 0xF) {
+    if (blink == 0xF) {
         return;
     }
-    SendWmCommand12(0xF);
+    PMi_SendLEDPatternCommand(0xF);
 }
 
-s32 ov030_02244e78_usa_m2c(void) {
-    s32 temp_r0;
+/* Flag 4 without the buddy flag. */
+int DWCi_Acc_IsFlag4Only(const FriendData *data)
+{
+    int flags;
 
-    temp_r0 = target_02244dec();
-    if (((temp_r0 & 0x10) == 0x10) && ((temp_r0 & 8) != 8)) {
+    flags = DWCi_Acc_GetFlags(data);
+    if ((flags & ACC_FLAG_4) == ACC_FLAG_4 && (flags & ACC_BUDDY_FLAG) != ACC_BUDDY_FLAG) {
         return 1;
     }
     return 0;
 }
 
-s32 ov030_02244cb0_usa_m2c(M2C_UNK arg0) {
-    s32 temp_r4;
-    s32 var_r4;
-    s32 var_r5;
+/* Starts DWC in the memory at `work`: the settings in the flash memory, this
+ * DS's Wi-Fi user ID (made when there is none) and GameSpy's memory. Returns
+ * 1 when an ID was made, 2 (with a new ID) or 3 when the settings were
+ * broken, else 0. */
+int DWC_Init(void *work)
+{
+    int status;
+    int result;
+    int newId;
 
-    var_r5 = 0;
-    KeepVersionText(0x02000C18);
-    temp_r4 = DWC_BM_Init(arg0);
+    newId = 0;
+    KeepVersionText((const char *)0x02000C18);
+    status = DWC_BM_Init(work);
     if (DWC_Auth_CheckWiFiIDNeedCreate() != 0) {
-        DWCi_AUTH_MakeWiFiID(arg0);
-        var_r5 = 1;
+        DWCi_AUTH_MakeWiFiID(work);
+        newId = 1;
     }
-    if (temp_r4 < 0) {
-        if (var_r5 != 0) {
-            var_r4 = 2;
+    if (status < 0) {
+        if (newId != 0) {
+            result = 2;
         } else {
-            var_r4 = 3;
+            result = 3;
         }
-    } else if (var_r5 != 0) {
-        var_r4 = 1;
+    } else if (newId != 0) {
+        result = 1;
     } else {
-        var_r4 = 0;
+        result = 0;
     }
-    gsiMemoryCallbacksSet(&DWCi_GsMalloc, &DWCi_GsFree, &DWCi_GsRealloc, &DWCi_GsMemalign);
-    return var_r4;
+    gsiMemoryCallbacksSet(DWCi_GsMalloc, DWCi_GsFree, DWCi_GsRealloc, DWCi_GsMemalign);
+    return result;
 }
 
-s32 ov030_02244e40_usa_m2c(u32 *arg0) {
-    s32 var_r0;
+/* Whether this is a profile that has become a buddy. */
+int DWCi_Acc_IsBuddyData(const FriendData *data)
+{
+    int isBuddy;
 
-    if (target_02244e00() == 3) {
-        if ((target_02244dec(arg0) & 4) == 4) {
-            var_r0 = 1;
+    if (DWCi_Acc_GetFlag_DataType(data) == ACC_PROFILE_ID) {
+        if ((DWCi_Acc_GetFlags(data) & ACC_IS_BUDDY) == ACC_IS_BUDDY) {
+            isBuddy = 1;
         } else {
-            var_r0 = 0;
+            isBuddy = 0;
         }
-        return var_r0;
+        return isBuddy;
     }
     return 0;
 }
 
-void ov030_02244964_usa_m2c(void) {
-    SendWmCommand12(1);
+void DWCi_SetLedNormal(void)
+{
+    PMi_SendLEDPatternCommand(1);
 }
 
-s32 ov030_02244ec0_usa_m2c(void) {
-    if ((target_02244dec() & 0x20) == 0x20) {
+int DWCi_Acc_IsFlag5(const FriendData *data)
+{
+    if ((DWCi_Acc_GetFlags(data) & ACC_FLAG_5) == ACC_FLAG_5) {
         return 1;
     }
     return 0;
 }
 
-void ov030_02244c48_usa_m2c(void) {
-    target_02244c54();
+void DWCi_TSKlDeleteEx(int list, UtilTask *task)
+{
+    task_deleteTcb(list, task);
 }
 
-void ov030_02244edc_usa_m2c(void) {
-    target_02244e00();
+/* enum AccDataType */
+int DWC_GetFriendDataType(const FriendData *data)
+{
+    return DWCi_Acc_GetFlag_DataType(data);
 }
-

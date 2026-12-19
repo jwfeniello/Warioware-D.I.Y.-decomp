@@ -1,13 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SendSoundCommand04 main_02095f0c_usa_context
+#define SND_PauseSeq main_02095f0c_usa_context
 #define PushCommand_impl target_020962ac
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/nitro_libs.h"
 
- PushCommand_impl();
+extern void PushCommand_impl(int command, u32 value0, u32 value1, u32 value2, u32 value3);
 
-void SendSoundCommand04(s32 arg0, s32 arg1) {
-    PushCommand_impl(4, arg0, arg1, 0U, 0);
+/* Pauses a sequence or lets it run on. */
+void SND_PauseSeq(int playerNo, BOOL pause) {
+    PushCommand_impl(SND_COMMAND_PAUSE_SEQ, playerNo, pause, 0, 0);
 }
-

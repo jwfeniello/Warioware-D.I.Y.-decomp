@@ -3,7 +3,7 @@
 #define gNoCallback target_020bfc00
 #define StartCenterFadeOut target_0220276c
 #define SetCenterStep target_021fc004
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/center.h"
 extern "C" {
@@ -13,7 +13,7 @@ extern int gCenterFriendRow, gCenterFriendPage;
 extern u8 *gCenterCrateHeaders;
 void StartCenterFadeOut(CenterScene *, SceneCallback done, int fast, int top, int bottom),
     SetCenterStep(CenterScene *, int, SceneCallback);
-void MemCopyAsm(void *, void *, int);
+void MI_CpuCopy8(void *, void *, int);
 }
 
 /* OK on the friends' page: copies the chosen friend's crate (records and
@@ -32,7 +32,7 @@ extern "C" void OpenFriendCrate(CenterScene *scene) {
             to->fileSize = from->fileSize;
             to->downloads = from->downloads;
             who = gCenterFriendRow + gCenterFriendPage * CENTER_FRIEND_PAGE;
-            MemCopyAsm(gCenterWork->crates.headers[who][kind][slot],
+            MI_CpuCopy8(gCenterWork->crates.headers[who][kind][slot],
                        gCenterCrateHeaders + kind * (CENTER_CRATE_SLOTS * SAVE_HEADER_SIZE) +
                            slot * SAVE_HEADER_SIZE,
                        SAVE_HEADER_SIZE);

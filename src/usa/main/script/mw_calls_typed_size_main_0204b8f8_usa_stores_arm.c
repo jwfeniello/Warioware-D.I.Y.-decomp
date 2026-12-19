@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdEditorPanel main_0204b8f8_usa_stores
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SetSoundEditorFlagAndControlVisibility target_021ebfec
 #define SetSoundPanelButtonState target_021ebfc8
 #define InitScriptSubobject32BC target_021ec014
@@ -14,7 +14,7 @@ extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoIMenuBase;
 extern int gTypeInfoCGTSEditor;
 extern unsigned int gScriptOperands; /* the command's operands */
-int DynamicCast(void *, void *, void *, int);
+int __dynamic_cast(void *, void *, void *, int);
 u8 ReadScriptU8(EventProc *, u8 *, unsigned int *, int);
 void SetSoundPanelButtonState(int *editor, u8 state);
 void SetSoundEditorFlagAndControlVisibility(int *editor, signed char hidden);
@@ -46,7 +46,7 @@ unsigned int ScriptCmdEditorPanel(EventProc *proc) {
         ReadScriptU8(proc, &command, &gScriptOperands, 0);
         scene = proc->list.parent;
         if (scene != 0) {
-            scene = (int *)DynamicCast(scene, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, DYNAMIC_CAST_NO_HINT);
+            scene = (int *)__dynamic_cast(scene, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, DYNAMIC_CAST_NO_HINT);
         }
         if (scene != 0) {
             switch (command) {
@@ -75,7 +75,7 @@ unsigned int ScriptCmdEditorPanel(EventProc *proc) {
             case SCRIPT_PANEL_BUTTON_ON:
                 editor = proc->list.parent;
                 if (editor != 0) {
-                    editor = (int *)DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
+                    editor = (int *)__dynamic_cast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
                 if (editor != 0) {
                     SetSoundPanelButtonState(editor, 1);
@@ -85,7 +85,7 @@ unsigned int ScriptCmdEditorPanel(EventProc *proc) {
             case SCRIPT_PANEL_BUTTON_OFF:
                 editor6 = proc->list.parent;
                 if (editor6 != 0) {
-                    editor6 = (int *)DynamicCast(editor6, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
+                    editor6 = (int *)__dynamic_cast(editor6, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
                 if (editor6 != 0) {
                     SetSoundPanelButtonState(editor6, 0);
@@ -95,7 +95,7 @@ unsigned int ScriptCmdEditorPanel(EventProc *proc) {
             case SCRIPT_PANEL_BUTTON_FREE:
                 editor7 = proc->list.parent;
                 if (editor7 != 0) {
-                    editor7 = (int *)DynamicCast(editor7, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
+                    editor7 = (int *)__dynamic_cast(editor7, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
                 if (editor7 != 0) {
                     SetSoundEditorFlagAndControlVisibility(editor7, 0);
@@ -105,7 +105,7 @@ unsigned int ScriptCmdEditorPanel(EventProc *proc) {
             case SCRIPT_PANEL_BUTTON_HIDDEN:
                 editor8 = proc->list.parent;
                 if (editor8 != 0) {
-                    editor8 = (int *)DynamicCast(editor8, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
+                    editor8 = (int *)__dynamic_cast(editor8, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
                 if (editor8 != 0) {
                     SetSoundEditorFlagAndControlVisibility(editor8, 1);
@@ -115,7 +115,7 @@ unsigned int ScriptCmdEditorPanel(EventProc *proc) {
             case SCRIPT_PANEL_BUTTON_FREE_NOW:
                 editor9 = proc->list.parent;
                 if (editor9 != 0) {
-                    editor9 = (int *)DynamicCast(editor9, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
+                    editor9 = (int *)__dynamic_cast(editor9, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
                 if (editor9 != 0) {
                     SetSoundEditorFlagAndControlVisibility(editor9, 0);
@@ -126,7 +126,7 @@ unsigned int ScriptCmdEditorPanel(EventProc *proc) {
             case SCRIPT_PANEL_BUTTON_HIDDEN_NOW:
                 editor10 = proc->list.parent;
                 if (editor10 != 0) {
-                    editor10 = (int *)DynamicCast(editor10, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
+                    editor10 = (int *)__dynamic_cast(editor10, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
                 if (editor10 != 0) {
                     SetSoundEditorFlagAndControlVisibility(editor10, 1);

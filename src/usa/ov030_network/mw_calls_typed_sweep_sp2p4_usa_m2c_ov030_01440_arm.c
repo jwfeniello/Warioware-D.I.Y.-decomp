@@ -1,43 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define _DWCi_MOVPrepare ov030_02241000_usa_m2c_sweep_sp2p4_natural
 #define dwc_moveid_JudgeConnectableChild ov030_022419a8_usa_m2c_sweep_sp2p4_natural
-#define MemCopyAsm target_020956d8
-#define DWCi_MOV_MBP_GetChildInfo target_0223fbb8
-#define DWCi_MOV_MBP_GetPlayerNo target_0223fbec
+#define gMoveId target_022557cc
+#define DWCi_MOV_WH_SetGgid target_02240528
 #define WM_GetNextTgid target_0209ede8
+#define MI_CpuCopy8 target_020956d8
+#define DWCi_MOV_MBP_GetPlayerNo target_0223fbec
+#define DWCi_MOV_MBP_GetChildInfo target_0223fbb8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_move.h"
 
- MemCopyAsm();
- target_02240528();
-extern void *target_022557cc;
-s32 DWCi_MOV_MBP_GetChildInfo();
-s32 DWCi_MOV_MBP_GetPlayerNo();
-u16 WM_GetNextTgid();
-
-void _DWCi_MOVPrepare(void) {
-    target_02240528(M2C_FIELD(target_022557cc, s32 *, 0xAC8));
-    M2C_FIELD(target_022557cc, s8 *, 0xA90) = 1;
-    M2C_FIELD(target_022557cc, u16 *, 0x648) = WM_GetNextTgid();
-    MemCopyAsm(M2C_FIELD(target_022557cc, s32 *, 0xAA4), target_022557cc + 0xA50, 0x40);
-    M2C_FIELD(target_022557cc, s8 *, 0xA93) = 0;
-    M2C_FIELD(target_022557cc, s32 *, 0x204) = 0;
-    M2C_FIELD(target_022557cc, u16 *, 0x648) = (u16) (M2C_FIELD(target_022557cc, u16 *, 0x648) + 1);
+/* Before a session: a new session ID and the first of the data to send. */
+void _DWCi_MOVPrepare(void)
+{
+    DWCi_MOV_WH_SetGgid(gMoveId->game.ggid);
+    gMoveId->state = MOVE_ID_READY;
+    gMoveId->tgid = WM_GetNextTgid();
+    MI_CpuCopy8(gMoveId->sendData, gMoveId->dataHead, sizeof(gMoveId->dataHead));
+    gMoveId->host = 0;
+    gMoveId->messageCount = 0;
+    gMoveId->tgid++;
 }
 
-s32 dwc_moveid_JudgeConnectableChild(s32 arg0) {
-    s32 temp_r0;
+/* Only the DS that downloaded the program from us may connect for the user
+ * ID; notes who it is. */
+int dwc_moveid_JudgeConnectableChild(void *child)
+{
+    int player;
 
-    temp_r0 = DWCi_MOV_MBP_GetPlayerNo(arg0 + 0xA);
-    if (temp_r0 == 0) {
+    player = DWCi_MOV_MBP_GetPlayerNo((u8 *)child + 0xA);
+    if (player == 0) {
         return 0;
     }
-    M2C_FIELD((target_022557cc + ((temp_r0 - 1) * 4)), s32 *, 0xAA0) = DWCi_MOV_MBP_GetChildInfo();
+    gMoveId->childInfo[player - 1] = DWCi_MOV_MBP_GetChildInfo(player);
     return 1;
 }
-

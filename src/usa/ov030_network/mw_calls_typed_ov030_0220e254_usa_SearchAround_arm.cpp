@@ -2,22 +2,26 @@
 #define SearchAround ov030_0220e254_usa_SearchAround
 #define OS_GetTick target_02094654
 #define UnsignedLongLongDivide target_020b3f00
+#define NextSearchCheck target_0220e588
+#define SearchChannelAsync target_0220e770
+#define gAnyBssid target_020ba8c8
+#define gAnySsid target_020ba8d0
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned long long u64;
+#include "wwdiy/dwc_core.h"
+
 extern "C" u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
-extern "C" int target_0220e588(void *, int), target_0220e0bc(int);
-extern "C" void target_0220e770(void *, void *, int, int);
-extern "C" u8 target_020ba8c8[], target_020ba8d0[];
-extern "C" int SearchAround(u8 *state) {
-  if (UnsignedLongLongDivide((OS_GetTick() - *(u64 *)(state + 0xcb0)) << 6,
-                      0x82ea) >= 300) {
-    *(signed char *)(state + 0xd11) += 2;
-    if (*(signed char *)(state + 0xd11) >= 13)
-      return target_0220e588(state, 3);
-    *(u64 *)(state + 0xcb0) = OS_GetTick();
-    target_0220e770(target_020ba8c8, target_020ba8d0,
-                    *(signed char *)(state + 0xd11), 0x200000);
+extern "C" int NextSearchCheck(AcSearchWork *, int);
+extern "C" void SearchChannelAsync(void *bssid, void *ssid, int channel, int options);
+extern "C" u8 gAnyBssid[], gAnySsid[];
+
+/* Listens for any access point, 300 ms on every second channel. */
+extern "C" int SearchAround(AcSearchWork *search) {
+  if (UnsignedLongLongDivide((OS_GetTick() - search->startTick) << 6, DWC_TICKS_PER_MS) >= 300) {
+    search->channel += 2;
+    if (search->channel >= 13)
+      return NextSearchCheck(search, AC_PHASE_SEARCH_AROUND);
+    search->startTick = OS_GetTick();
+    SearchChannelAsync(gAnyBssid, gAnySsid, search->channel, 0x200000);
   }
-  return 3;
+  return AC_PHASE_SEARCH_AROUND;
 }

@@ -3,7 +3,7 @@
 #define GetCardNandError target_02003ab4
 #define RetryCardOperation target_020076b4
 #define AcquireDeviceLock target_02007780
-#define UnlockCartridge target_02092b9c
+#define OS_UnlockCard target_02092b9c
 #define RetryCardCommandB5 target_020038a0
 #define ReadCardWithRetry target_02003928
 /* NAMES END */
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
 void RetryCardOperation(BackupDevice *), AcquireDeviceLock(BackupDevice *),
-    UnlockCartridge(u16), RetryCardCommandB5();
+    OS_UnlockCard(u16), RetryCardCommandB5();
 int ReadCardWithRetry(void *, unsigned, unsigned, int), GetCardNandError();
 }
 
@@ -30,13 +30,13 @@ extern "C" int RetryDeviceTransfer(BackupDevice *device, void *dst,
   for (int i = 0; i < BACKUP_RETRIES; i++) {
     AcquireDeviceLock(device);
     ok = ReadCardWithRetry(dst, offset, size, -1);
-    UnlockCartridge((u16)device->lockId);
+    OS_UnlockCard((u16)device->lockId);
     if (ok)
       break;
     if (GetCardNandError() == CARD_STATUS_RECOVERABLE) {
       AcquireDeviceLock(device);
       RetryCardCommandB5();
-      UnlockCartridge((u16)device->lockId);
+      OS_UnlockCard((u16)device->lockId);
     } else
       return 0;
   }

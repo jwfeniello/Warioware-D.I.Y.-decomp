@@ -1,234 +1,249 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_Acc_GetPlayerId ov030_02244d88_usa_call
+#define DWCi_Acc_GetGsProfileId ov030_02244da4_usa_call
+#define DWCi_Acc_SetUserId ov030_02244dac_usa_call
+#define DWCi_Acc_SetPlayerId ov030_02244dd4_usa_call
+#define DWCi_Acc_SetFriendKey ov030_02244ddc_usa_call
+#define DWCi_Acc_SetGsProfileId ov030_02244de4_usa
+#define DWCi_Acc_GetFlags ov030_02244dec_usa_body
+#define DWCi_Acc_GetFlag_DataType ov030_02244e00_usa_call
+#define DWCi_Acc_SetFlag_DataType ov030_02244f00_usa_call
+#define DWC_ClearBuddyFlagFriendData ov030_02244f50_usa_call
+#define DWCi_Acc_SetBuddyFlag ov030_02244f70_usa_call
+#define DWCi_Acc_SetFlag4 ov030_02244fa0_usa_call
+#define DWCi_Acc_SetFlag5 ov030_02244fd0_usa_call
+#define DWCi_Acc_ClearDirty ov030_022455c8_usa_call
+#define DWC_CreateFriendKeyToken ov030_022456c8_usa_call
 #define DWC_SetGsProfileId ov030_02245758_usa_call
+#define DWC_ReportUserData ov030_02245910_usa_call
+#define NHTTP_AddHeaderField ov030_02245cac_usa_call
+#define NHTTP_AddPostDataAscii ov030_02245cd0_usa_call
+#define NHTTP_SetRootCA ov030_02245d44_usa_body
+#define NHTTPi_initLockReqList ov030_02245f50_usa_call
+#define NHTTPi_exitLockReqList ov030_02245f68_usa_call
+#define NHTTPi_destroyCommThread ov030_0224600c_usa_call
+#define NHTTPi_RecvBufN ov030_0224647c_usa_call
+#define DWCi_Acc_SetFlags target_02244ee8
 #define MI_CpuFill8 target_0209561c
 #define DWC_ReportFriendData target_02245888
-#define AddHeaderList target_02245a7c
-#define WakeThreadIfNotDone target_020933e0
-#define ClearQuad_02093bcc target_02093bcc
+#define NHTTPi_addHdrList target_02245a7c
+#define DWCi_Acc_SetMaskBits target_02244d3c
 #define MATHi_CRC32InitTableRev target_020a62bc
-#define ComputeCrc32 target_020a6388
+#define MATH_CalcCRC32 target_020a6388
+#define NHTTPi_strlen target_02247280
+#define NHTTPi_checkTagPost target_02245c0c
+#define OS_InitMutex target_02093bcc
+#define gNhttpMutex target_02256134
+#define gNhttpQuit target_02255860
+#define NHTTPi_kickCommThread target_02246050
+#define OS_JoinThread target_020933e0
+#define gNhttpThread target_0225616c
+#define NHTTPi_isRecvBufFull target_02246440
+#define NHTTPi_SocRecv target_02247158
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/dwc_move.h"
 
-extern int WakeThreadIfNotDone();
-extern int ClearQuad_02093bcc();
-extern int MI_CpuFill8();
-extern int MATHi_CRC32InitTableRev();
-extern int ComputeCrc32();
-extern int target_02244d3c();
-extern int target_02244ddc();
-extern int target_02244de4();
-extern int target_02244dec();
-extern int target_02244ee8();
-extern int target_02244f00();
-extern int DWC_ReportFriendData();
-extern int AddHeaderList();
-extern int target_02245c0c();
-extern int target_02246050();
-extern int target_02246440();
-extern int target_02247158();
-extern int target_02247280();
+/* The retail copies of functions of this file: calls have to name them by address. */
+#define DWCi_Acc_GetFlags_ target_02244dec
+#define DWCi_Acc_SetFlag_DataType_ target_02244f00
+#define DWCi_Acc_SetFriendKey_ target_02244ddc
+#define DWCi_Acc_SetGsProfileId_ target_02244de4
+int DWCi_Acc_GetFlags_(const FriendData *data);
+void DWCi_Acc_SetFlag_DataType_(FriendData *data, int type);
+void DWCi_Acc_SetFriendKey_(FriendData *data, u64 friendKey);
+void DWCi_Acc_SetGsProfileId_(FriendData *data, u32 profileId);
 
-u32 DWCi_Acc_GetPlayerId(u32 arg0)
+/* The parts of a friend's data. A login ID is a 43-bit user ID (its low part
+ * in `low`, the rest in bits 0-10 of `flags`) and a player ID in `high`. */
+u32 DWCi_Acc_GetPlayerId(const FriendData *data)
 {
-    u32 v0 = *(volatile u32 *)(arg0 + 8u);
-    return v0;
+    return data->high;
 }
 
-u32 ov030_02244da4_usa_call(u32 arg0)
+u32 DWCi_Acc_GetGsProfileId(const FriendData *data)
 {
-    u32 v0 = *(volatile u32 *)(arg0 + 4u);
-    return v0;
+    return data->low;
 }
 
-int  ov030_02244dac_usa_call(int *a1, int a2, int a3)
+void DWCi_Acc_SetUserId(FriendData *data, u64 userId)
 {
-  int result;
-
-  result = target_02244d3c(a1, a3, 0, 0x7ffu);
-  a1[1] = a2;
-  return result;
+    DWCi_Acc_SetMaskBits(&data->flags, (u32)(userId >> 32), 0, ACC_USER_ID_HIGH_MASK);
+    data->low = (u32)userId;
 }
 
-void ov030_02244dd4_usa_call(u32 arg0, u32 arg1)
+void DWCi_Acc_SetPlayerId(FriendData *data, u32 playerId)
 {
-    *(volatile u32 *)(arg0 + 8u) = arg1;
+    data->high = playerId;
 }
 
-int  ov030_02244ddc_usa_call(int result, int a2, int a3)
+void DWCi_Acc_SetFriendKey(FriendData *data, u64 friendKey)
 {
-  *(u32 *)(result + 4) = a2;
-  *(u32 *)(result + 8) = a3;
-  return result;
+    data->low = (u32)friendKey;
+    data->high = (u32)(friendKey >> 32);
 }
 
-void ov030_02244de4_usa(u32 arg0, u32 arg1)
+void DWCi_Acc_SetGsProfileId(FriendData *data, u32 profileId)
 {
-    *(volatile u32 *)(arg0 + 4u) = arg1;
+    data->low = profileId;
 }
 
-u32 ov030_02244dec_usa_body(u32 arg0)
+int DWCi_Acc_GetFlags(const FriendData *data)
 {
-    u32 v0 = *(volatile u32 *)arg0;
-    return (0x1fffffu & (v0 >> 11));
+    return (data->flags >> ACC_FLAGS_SHIFT) & ACC_FLAGS_MASK;
 }
 
-int  ov030_02244e00_usa_call(u32 *a1)
+/* enum AccDataType */
+int DWCi_Acc_GetFlag_DataType(const FriendData *data)
 {
-  return target_02244dec(a1) & 3;
+    return DWCi_Acc_GetFlags_(data) & ACC_TYPE_MASK;
 }
 
-int  ov030_02244f00_usa_call(int *a1, int a2)
+void DWCi_Acc_SetFlag_DataType(FriendData *data, int type)
 {
-  int v4;
+    int flags;
 
-  v4 = target_02244dec(a1);
-  return target_02244ee8(a1, v4 & 0xFFFFFFFC | a2);
+    flags = DWCi_Acc_GetFlags_(data);
+    DWCi_Acc_SetFlags(data, (flags & ~ACC_TYPE_MASK) | type);
 }
 
-int  ov030_02244f50_usa_call(int *a1)
+/* The friend is no buddy any more. */
+void DWC_ClearBuddyFlagFriendData(FriendData *data)
 {
-  int v2;
-
-  v2 = target_02244dec(a1);
-  return target_02244ee8(a1, v2 & 0xFFFFFFC3);
+    DWCi_Acc_SetFlags(data, DWCi_Acc_GetFlags_(data) & ~(ACC_IS_BUDDY | ACC_BUDDY_FLAG | ACC_FLAG_4 | ACC_FLAG_5));
 }
 
-int  ov030_02244f70_usa_call(int *a1, int a2)
+void DWCi_Acc_SetBuddyFlag(FriendData *data, int on)
 {
-  int v3;
+    int flags;
 
-  if ( a2 != 0 )
-    v3 = target_02244dec(a1) | 8;
-  else
-    v3 = target_02244dec(a1) & 0xFFFFFFF7;
-  return target_02244ee8(a1, v3);
+    if (on != 0)
+        flags = DWCi_Acc_GetFlags_(data) | ACC_BUDDY_FLAG;
+    else
+        flags = DWCi_Acc_GetFlags_(data) & ~ACC_BUDDY_FLAG;
+    DWCi_Acc_SetFlags(data, flags);
 }
 
-int  ov030_02244fa0_usa_call(int *a1, int a2)
+void DWCi_Acc_SetFlag4(FriendData *data, int on)
 {
-  int v3;
+    int flags;
 
-  if ( a2 != 0 )
-    v3 = target_02244dec(a1) | 0x10;
-  else
-    v3 = target_02244dec(a1) & 0xFFFFFFEF;
-  return target_02244ee8(a1, v3);
+    if (on != 0)
+        flags = DWCi_Acc_GetFlags_(data) | ACC_FLAG_4;
+    else
+        flags = DWCi_Acc_GetFlags_(data) & ~ACC_FLAG_4;
+    DWCi_Acc_SetFlags(data, flags);
 }
 
-int  ov030_02244fd0_usa_call(int *a1, int a2)
+void DWCi_Acc_SetFlag5(FriendData *data, int on)
 {
-  int v3;
+    int flags;
 
-  if ( a2 != 0 )
-    v3 = target_02244dec(a1) | 0x20;
-  else
-    v3 = target_02244dec(a1) & 0xFFFFFFDF;
-  return target_02244ee8(a1, v3);
+    if (on != 0)
+        flags = DWCi_Acc_GetFlags_(data) | ACC_FLAG_5;
+    else
+        flags = DWCi_Acc_GetFlags_(data) & ~ACC_FLAG_5;
+    DWCi_Acc_SetFlags(data, flags);
 }
 
-int  ov030_022455c8_usa_call(int a1)
+/* The user data has been saved: renews its checksum. */
+void DWCi_Acc_ClearDirty(UserData *user)
 {
-  int v2;
-  int result;
-  u8 v4[1024];
+    u8 table[0x400];
 
-  v2 = 0xedb88320u;
-  *(u32 *)(a1 + 32) &= ~1u;
-  MATHi_CRC32InitTableRev(v4, v2);
-  result = ComputeCrc32(v4, a1, 60);
-  *(u32 *)(a1 + 60) = result;
-  return result;
+    user->flags &= ~USER_DATA_DIRTY;
+    MATHi_CRC32InitTableRev(table, 0xEDB88320);
+    user->crc = MATH_CalcCRC32(table, user, sizeof(UserData) - 4);
 }
 
-int  ov030_022456c8_usa_call(int *a1, int a2, int a3)
+/* Makes friend data from a friend key that was typed in. */
+void DWC_CreateFriendKeyToken(FriendData *data, u64 friendKey)
 {
-  MI_CpuFill8(a1, 0, 12);
-  target_02244ddc((int)a1, a2, a3);
-  return target_02244f00(a1, 2);
+    MI_CpuFill8(data, 0, sizeof(FriendData));
+    DWCi_Acc_SetFriendKey_(data, friendKey);
+    DWCi_Acc_SetFlag_DataType_(data, ACC_FRIEND_KEY);
 }
 
-int  DWC_SetGsProfileId(int *a1, int a2)
+/* Makes friend data from a profile ID. */
+void DWC_SetGsProfileId(FriendData *data, u32 profileId)
 {
-  MI_CpuFill8(a1, 0, 12);
-  target_02244de4((int)a1, a2);
-  return target_02244f00(a1, 3);
+    MI_CpuFill8(data, 0, sizeof(FriendData));
+    DWCi_Acc_SetGsProfileId_(data, profileId);
+    DWCi_Acc_SetFlag_DataType_(data, ACC_PROFILE_ID);
 }
 
-int  ov030_02245910_usa_call(int a1)
+/* Debug output of both login IDs. */
+void DWC_ReportUserData(const UserData *user)
 {
-  DWC_ReportFriendData(a1, (u32 *)(a1 + 4));
-  return DWC_ReportFriendData(a1, (u32 *)(a1 + 16));
+    DWC_ReportFriendData(user, &user->tempLogin);
+    DWC_ReportFriendData(user, &user->login);
 }
 
-int  ov030_02245cac_usa_call(int a1, int a2, int a3)
+/* NHTTP, the HTTP client. The functions return 0 when they fail, and a
+ * request cannot be changed any more once it is sent. */
+int NHTTP_AddHeaderField(HttpRequest *request, const char *label, const char *value)
 {
-  if ( *(u32 *)a1 != 0 )
-    return 0;
-  else
-    return AddHeaderList((u32 **)(a1 + 52), a2, a3, 24);
+    if (request->sent != 0)
+        return 0;
+    return NHTTPi_addHdrList(&request->headers, (char *)label, (char *)value, sizeof(HttpField));
 }
 
-int  ov030_02245cd0_usa_call(int a1, int a2, int a3)
+/* Adds a value to a post; it must not contain the boundary text. */
+int NHTTP_AddPostDataAscii(HttpRequest *request, const char *label, const char *value)
 {
-  int v6;
-  int v8;
+    int added;
+    int length;
 
-  v6 = 0;
-  if ( *(u32 *)a1 != 0 )
-    return 0;
-  v8 = target_02247280(a3);
-  if ( target_02245c0c(a1, a3, v8) != 0 )
-  {
-    v6 = AddHeaderList((u32 **)(a1 + 56), a2, a3, 24);
-    if ( v6 != 0 )
-      *(u32 *)(**(u32 **)(a1 + 56) + 16) = v8;
-  }
-  return v6;
+    added = 0;
+    if (request->sent != 0)
+        return 0;
+    length = NHTTPi_strlen(value);
+    if (NHTTPi_checkTagPost(request, value, length) != 0) {
+        added = NHTTPi_addHdrList(&request->posts, (char *)label, (char *)value, sizeof(HttpField));
+        if (added != 0)
+            request->posts->prev->length = length;
+    }
+    return added;
 }
 
-int  ov030_02245d44_usa_body(u32 *a1, int a2, int a3)
+/* The root certificates that the server's one is checked against. */
+int NHTTP_SetRootCA(HttpRequest *request, const void *list, int count)
 {
-  if ( *a1 != 0 )
-    return 0;
-  a1[7] = a2;
-  a1[6] = a3;
-  return 1;
+    if (request->sent != 0)
+        return 0;
+    request->rootCa = (void *)list;
+    request->rootCaCount = count;
+    return 1;
 }
 
-int ov030_02245f50_usa_call()
+int NHTTPi_initLockReqList(void)
 {
-  ClearQuad_02093bcc(0x2256134u);
-  return 1;
+    OS_InitMutex(gNhttpMutex);
+    return 1;
 }
 
-void ov030_02245f68_usa_call(void)
+void NHTTPi_exitLockReqList(void)
 {
 }
 
-int ov030_0224600c_usa_call()
+/* Lets the thread run out and waits for that. */
+void NHTTPi_destroyCommThread(void)
 {
-  *(u32 *)0x2255860u = 1;
-  target_02246050();
-  return WakeThreadIfNotDone(0x225616cu);
+    gNhttpQuit = 1;
+    NHTTPi_kickCommThread();
+    OS_JoinThread(gNhttpThread);
 }
 
-int  ov030_0224647c_usa_call(int a1, int a2, unsigned int a3, signed int a4, int a5)
+/* Receives up to `size` bytes into the response's buffer at `position`. */
+int NHTTPi_RecvBufN(HttpRequest *request, int socket, u32 position, int size, int flags)
 {
-  int v6;
-  signed int v11;
+    HttpResponse *response;
+    int room;
 
-  v6 = *(u32 *)(a1 + 48);
-  if ( target_02246440(v6, a3) )
-    return 0xfffffc15u;
-  v11 = *(u32 *)(v6 + 12) - a3;
-  if ( a4 <= v11 )
-    v11 = a4;
-  return target_02247158(a1, a2, *(u32 *)(v6 + 24) + a3, v11, a5);
+    response = request->response;
+    if (NHTTPi_isRecvBufFull(response, position))
+        return NHTTP_SOCKET_BUFFER_FULL;
+    room = response->bufferSize - position;
+    if (size <= room)
+        room = size;
+    return NHTTPi_SocRecv(request, socket, response->buffer + position, room, flags);
 }

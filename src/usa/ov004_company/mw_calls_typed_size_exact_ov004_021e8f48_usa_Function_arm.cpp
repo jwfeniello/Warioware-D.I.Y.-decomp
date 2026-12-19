@@ -4,7 +4,7 @@
 #define gLessonStepCounts target_021ea6c4
 #define GetCompanyListTop target_021ea4b8
 #define GetDisplayObjectY target_0200eeec
-#define HwDivide64ThenConvert target_0208f6d8
+#define FX_Div target_0208f6d8
 #define DrawCachedRowLabel target_021de8ec
 #define gTouchInput target_020c97d8
 #define GetCurrentTouchY target_021e7c00
@@ -27,7 +27,7 @@ extern "C" u8 gTouchInput[];
 extern "C" u8 gLessonStepCounts[];
 extern "C" s32 GetCurrentTouchY(void *a);
 /* Fixed-point division: (a << 12) / b, probably. */
-extern "C" s32 HwDivide64ThenConvert(s32 a, s32 b);
+extern "C" s32 FX_Div(s32 a, s32 b);
 extern "C" s32 GetCompanyListTop(void *p, s32 mode);
 extern "C" void FinishListScroll(void *p, void *obj);
 extern "C" void PlaySoundOnce(void *a, s32 b);
@@ -123,7 +123,7 @@ extern "C" void UpdateListHandle(CompanyScene *s, Obj *obj)
         s32 travel = H(s->barTravel);
         s32 scale = 0;
         if (travel != 0) {
-            scale = HwDivide64ThenConvert(rows << 5, travel);
+            scale = FX_Div(rows << 5, travel);
         }
         s32 offset = scale * (handle->y - HANDLE_TOP);
         s32 top = GetCompanyListTop(s, room);
@@ -143,7 +143,7 @@ extern "C" void UpdateListHandle(CompanyScene *s, Obj *obj)
         u8 lastTop = s->listLastTop;
         s32 scale = 0;
         if (lastTop != 0) {
-            scale = HwDivide64ThenConvert(H(s->barTravel), lastTop << 5);
+            scale = FX_Div(H(s->barTravel), lastTop << 5);
         }
         H(s->listSprites[1].y) = (u16)(((d * scale) >> 12) + HANDLE_TOP);
     }

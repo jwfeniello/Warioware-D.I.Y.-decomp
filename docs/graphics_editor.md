@@ -558,7 +558,7 @@ that declared a function only under its alias then fail to compile as
 C++. The four scene destructors (021df070, 021df994, 021f6b84, 021f6fd0)
 and `LoadFrameResizeScreen` (021fe324, whose last call becomes a tail
 return) now also declare those functions under their plain names; the
-plain `DestroyArray` is variadic because the destructors passed to it have
+plain `__cxa_vec_cleanup` is variadic because the destructors passed to it have
 different types. `UpdateCanvasZoom` and `ClampCanvasScrollAndUpdateArrows`
 had lost their `/* NAMES END */` line, which hid their definitions from the
 port; it is back. With these, every ov017 function compiles natively

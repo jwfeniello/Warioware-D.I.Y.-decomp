@@ -6,7 +6,7 @@
 #define GetGameSongPan target_02031570
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
@@ -19,7 +19,7 @@ extern signed char target_021ea1c8[];
 int GetGameSongInstrument(u8 *game, int track), GetGameSongVolume(u8 *game, int track),
     GetGameSongPan(u8 *game, int track);
 void NNS_SndArcPlayerStartSeqArcEx(u8 *handle, int player, int bank, int priority, int seqArc, int index),
-    NNS_SndPlayerSetVolume(u8 *handle, int volume), SndPlayerSetTrackPan(u8 *handle, int tracks, int pan);
+    NNS_SndPlayerSetVolume(u8 *handle, int volume), NNS_SndPlayerSetTrackPan(u8 *handle, int tracks, int pan);
 }
 
 /* Sequences per instrument in a sequence archive: an instrument's notes
@@ -38,5 +38,5 @@ extern "C" void PlayMakerPreviewNote(MicrogameMaker *scene, int player, int trac
   NNS_SndArcPlayerStartSeqArcEx(handle, player, -1, -1, instrument / INSTRUMENTS_PER_ARCHIVE,
                                 note + (instrument % INSTRUMENTS_PER_ARCHIVE) * NOTES_PER_INSTRUMENT);
   NNS_SndPlayerSetVolume(handle, target_021ea1d0[GetGameSongVolume(*game, track)]);
-  SndPlayerSetTrackPan(handle, ALL_TRACKS, target_021ea1c8[GetGameSongPan(*game, track)]);
+  NNS_SndPlayerSetTrackPan(handle, ALL_TRACKS, target_021ea1c8[GetGameSongPan(*game, track)]);
 }

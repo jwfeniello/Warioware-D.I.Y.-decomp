@@ -24,7 +24,7 @@ extern "C" Global_021a2d24 gSaveManager;
 
 /* The calls below are member functions of objects named after their
  * addresses; the class and method names are part of the link names the
- * build resolves. MemCopyAsm (0x020956d8) from SaveRecord.ownerMac
+ * build resolves. MI_CpuCopy8 (0x020956d8) from SaveRecord.ownerMac
  * (gSaveManager + 0x56): */
 struct Object_021a2d7a {
     void method_020956d8(s32, s32);

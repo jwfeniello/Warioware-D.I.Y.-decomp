@@ -4,7 +4,7 @@
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
 #define MI_UncompressLZ8 target_02095860
-#define GetNscrScreenData target_020885a0
+#define NNS_G2dGetUnpackedScreenData target_020885a0
 #define AllocTilemapBuffer target_02008cb4
 #define CopyTilemapCells target_02008f1c
 /* NAMES END */
@@ -13,7 +13,7 @@ typedef unsigned short u16;
 extern "C" {
 void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
 void FreeHeapLocked(void *), MI_UncompressLZ8(void *, void *),
-    GetNscrScreenData(void *, ScreenFileData **), AllocTilemapBuffer(Tilemap *, u16, u16),
+    NNS_G2dGetUnpackedScreenData(void *, ScreenFileData **), AllocTilemapBuffer(Tilemap *, u16, u16),
     CopyTilemapCells(Tilemap *, int, void *, int, unsigned);
 }
 
@@ -32,7 +32,7 @@ extern "C" void LoadScreenTilemap(Tilemap *map, const char *path, int offset, in
     file = unpacked;
   }
   ScreenFileData *screen = 0;
-  GetNscrScreenData(file, &screen);
+  NNS_G2dGetUnpackedScreenData(file, &screen);
   switch (screen->format) {
   case SCREEN_FORMAT_TEXT:
     map->format = TILEMAP_TEXT;

@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdWaitPrompt main_02049064_usa_m2c_abi_sweep_sp2p4_byte_s
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 /* NAMES END */
 #include "wwdiy/event_script.h"
 
 extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCGTSEditor;
-void *DynamicCast();
+void *__dynamic_cast();
 
 /* ov018 NoteEditor.baseControl: a control at 0x234B4 (wwdiy/music_editor.h). */
 #define NOTE_EDITOR_CONTROL(editor) ((MenuSprite *)((unsigned char *)(editor) + 0x234B4))
@@ -28,7 +28,7 @@ int ScriptCmdWaitPrompt(EventProc *proc) {
     }
     editor = proc->list.parent;
     if (editor != 0) {
-        editor = DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
+        editor = __dynamic_cast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
     }
     if (editor != 0) {
         control = NOTE_EDITOR_CONTROL(editor);

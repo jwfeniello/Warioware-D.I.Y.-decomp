@@ -7,7 +7,7 @@
 #define GetVectorReverseBegin target_020017e4
 #define MakeReverseIterator target_02001840
 #define AllocPointerVectorStorage target_02001e14
-#define MemMove target_020a8c64
+#define memmove target_020a8c64
 #define DereferenceReverseIterator target_0200180c
 #define PostIncrementReverseIterator target_02001820
 #define DestroyVectorStorage_02001dd4 target_02001dd4
@@ -27,7 +27,7 @@ int IteratorNotEqual_020017cc(...);
 int GetVectorReverseBegin(...);
 int MakeReverseIterator(...);              /* the reverse end */
 int AllocPointerVectorStorage(...);
-int MemMove(...);
+int memmove(...);
 int MemClear(...);
 uint DereferenceReverseIterator(...);
 uint PostIncrementReverseIterator(...);
@@ -84,7 +84,7 @@ extern "C" void DeleteAllChildren(int object, int, int, int unused)
         MemClear(&tag2, 1);
         AllocPointerVectorStorage(&copyData, count);
         MemClear(&tag1, 1);
-        MemMove((char *)(copyData + copySize[0] * 4), data,
+        memmove((char *)(copyData + copySize[0] * 4), data,
                 ((int)(bytes + (bytesSigned >> 0x1e)) >> 2) << 2);
         copySize[0] = copySize[0] + ((int)(bytes + (bytesSigned >> 0x1e)) >> 2);
     }

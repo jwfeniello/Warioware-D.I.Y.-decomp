@@ -8,7 +8,7 @@
 #define CompleteMpStep target_0201eef0
 #define DC_InvalidateRange target_02093df0
 #define DC_WaitWriteBufferEmpty target_02093e4c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 #include "wwdiy/transfer_worker.h"
@@ -36,7 +36,7 @@ extern "C" void DC_InvalidateRange(void *, u32);
 extern "C" void DC_WaitWriteBufferEmpty(void);
 extern "C" int IsMpBeaconOfGame(u8 *, u8 *, u32);
 extern "C" int memcmp(const void *, const void *, u32);
-extern "C" void MemCopyAsm(const void *, void *, u32);
+extern "C" void MI_CpuCopy8(const void *, void *, u32);
 extern "C" void MpAssertFailed(int);
 
 /* WM_StartScan callback of the wireless channel. On an error the channel
@@ -94,7 +94,7 @@ extern "C" void HandleScanResult(u8 *channel, TransferWmScanResult *result)
                 }
                 if (found != -1) {
                     parent = CHANNEL_PARENT(channel, found);
-                    MemCopyAsm(bss, parent, BSS_DESC_SIZE);
+                    MI_CpuCopy8(bss, parent, BSS_DESC_SIZE);
                     PARENT_IN_USE(parent) = 1;
                 }
             }

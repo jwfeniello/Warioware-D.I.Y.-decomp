@@ -10,7 +10,7 @@
 #define SetMotionOffset target_0200e560
 #define PlaceDisplayObjectAt target_0200ef78
 #define PositionObjectSelectionCursor target_021e9ab0
-#define PlaySoundById target_0208e930
+#define NNS_SndArcPlayerStartSeq target_0208e930
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned char u8;
@@ -32,7 +32,7 @@ extern "C" void SetMotionOffset(void *, int, int);
 extern "C" void PlaceDisplayObjectAt(void *, void *);
 extern "C" void MoveDisplayObjectTo(void *, int, int, int, int);
 extern "C" void PositionObjectSelectionCursor(u8 *);
-extern "C" void PlaySoundById(void *, int);
+extern "C" void NNS_SndArcPlayerStartSeq(void *, int);
 extern "C" u8 gTouchInput[];
 extern "C" u8 gSaveManagerHigh[];
 
@@ -120,5 +120,5 @@ extern "C" void DragEditorOrderObject(u8 *self, u8 *p) {
     MoveDisplayObjectTo(self + 0x25e00 + off, (s16)(yx - 0x2e), yy, 8, 4);
   }
   PositionObjectSelectionCursor(self);
-  PlaySoundById(self + 0x29d8, 0xd6);
+  NNS_SndArcPlayerStartSeq(self + 0x29d8, 0xd6);
 }

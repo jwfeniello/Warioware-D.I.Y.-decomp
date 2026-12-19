@@ -1,38 +1,83 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RaiseSignal main_020ab2dc_usa_RaiseSignal
-#define RaiseSignal_bss_021de1a4 target_021de1a4
-#define RaiseSignal_bss_021dde70 target_021dde70
+#define raise main_020ab2dc_usa_RaiseSignal
+#define gRegionDepths target_021ddda4
+#define gSignalRegionMutex target_021dde70
+#define gRegionOwners target_021ddd80
+#define gSignalHandlers target_021de1a4
 #define OSi_ThreadInfo target_021d4680
 #define OS_TryLockMutex target_02093d00
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
-#define RunExitHandlersThenExit target_020a79c8
+#define exit target_020a79c8
 /* NAMES END */
 #pragma optimize_for_size off
-typedef unsigned char u8;typedef void (*Signal)(int);
-struct Mutex {int words[6];};
-extern "C" Mutex RaiseSignal_bss_021dde70[];
-#define MX(r) ((Mutex *)RaiseSignal_bss_021dde70)
-extern "C" int target_021ddd80[],target_021ddda4[];extern "C" u8 OSi_ThreadInfo[];
-extern "C" Signal RaiseSignal_bss_021de1a4[];extern "C" int OS_TryLockMutex(void*);extern "C" void OS_LockMutex(void*),OS_UnlockMutex(void*),RunExitHandlersThenExit(int);
+#include "wwdiy/nitro_libs.h"
+
+typedef void (*SignalHandler)(int signal);
+#define SIGNAL_DEFAULT ((SignalHandler)0)
+#define SIGNAL_IGNORE ((SignalHandler)1)
+#define SIGNALS 7
+#define SIGABRT 1
+
+extern "C" {
+extern OSMutex gSignalRegionMutex; /* gRegionMutexes[REGION_SIGNAL] */
+extern int gRegionOwners[CRITICAL_REGIONS];
+extern int gRegionDepths[CRITICAL_REGIONS];
+extern u8 OSi_ThreadInfo[];
+extern SignalHandler gSignalHandlers[SIGNALS];
+int OS_TryLockMutex(OSMutex *mutex);
+void OS_LockMutex(OSMutex *mutex);
+void OS_UnlockMutex(OSMutex *mutex);
+void exit(int status);
+}
+
 #pragma always_inline on
-#define CUR (*(int *)(*(u8 **)(OSi_ThreadInfo+4)+0x6c))
-static inline int Cur(){return CUR;}
-static inline void begin_region(int r){
- if(!OS_TryLockMutex(MX(r))){target_021ddd80[r]=CUR;target_021ddda4[r]=1;}
- else if(target_021ddd80[r]==Cur()){target_021ddda4[r]++;}
- else{OS_LockMutex(MX(r));target_021ddd80[r]=CUR;target_021ddda4[r]=1;}
+#define CURRENT_THREAD_ID ((int)(*(OSThread **)(OSi_ThreadInfo + 4))->id)
+
+/* Only one of the three reads of the ID goes through a function; the code
+ * shows the difference. */
+static inline int CurrentThreadId() {
+    return CURRENT_THREAD_ID;
 }
-static inline void end_region(int r){
- if(--target_021ddda4[r]==0)OS_UnlockMutex(MX(r));
+
+static inline void EnterRegion(int region) {
+    if (!OS_TryLockMutex(&gSignalRegionMutex)) {
+        gRegionOwners[region] = CURRENT_THREAD_ID;
+        gRegionDepths[region] = 1;
+    } else if (gRegionOwners[region] == CurrentThreadId()) {
+        gRegionDepths[region]++;
+    } else {
+        OS_LockMutex(&gSignalRegionMutex);
+        gRegionOwners[region] = CURRENT_THREAD_ID;
+        gRegionDepths[region] = 1;
+    }
 }
-extern "C" int RaiseSignal(int signal){
- if(signal<1 || signal>7)return -1;
- begin_region(7);
- Signal handler=RaiseSignal_bss_021de1a4[signal-1];
- if(handler!=(Signal)1)RaiseSignal_bss_021de1a4[signal-1]=0;
- end_region(7);
- if(handler==(Signal)1 || (!handler && signal==1))return 0;
- if(!handler)RunExitHandlersThenExit(0);
- handler(signal);return 0;
+
+static inline void LeaveRegion(int region) {
+    if (--gRegionDepths[region] == 0) {
+        OS_UnlockMutex(&gSignalRegionMutex);
+    }
+}
+
+/* Reports an error by its signal number. A handler runs once and is then
+ * taken out; without one the program ends, except for SIGABRT, after which
+ * abort() ends it itself. */
+extern "C" int raise(int signal) {
+    if (signal < 1 || signal > SIGNALS) {
+        return -1;
+    }
+    EnterRegion(REGION_SIGNAL);
+    SignalHandler handler = gSignalHandlers[signal - 1];
+    if (handler != SIGNAL_IGNORE) {
+        gSignalHandlers[signal - 1] = SIGNAL_DEFAULT;
+    }
+    LeaveRegion(REGION_SIGNAL);
+    if (handler == SIGNAL_IGNORE || (!handler && signal == SIGABRT)) {
+        return 0;
+    }
+    if (!handler) {
+        exit(0);
+    }
+    handler(signal);
+    return 0;
 }

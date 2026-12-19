@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMainMenuScene ov001_021de6d8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteMainMenuScene ov001_021de844_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestructSoundPlayer target_02005b70
@@ -35,7 +35,7 @@ void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, int, int, void *);
+void __cxa_vec_cleanup(void *, int, int, void *);
 void FreeMainMenuResources(void *);
 
 /* The main menu scene's destructor: frees what the menu loaded, then its
@@ -48,20 +48,20 @@ void *DestructMainMenuScene(MainMenu *menu) {
     DestructEventProc((int **)&menu->scriptPanel);
     DestructSoundPlayer(menu->fade.sound);
     DestructMotion(menu->fade.motion);
-    DestroyArray(menu->sign, 1, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(menu->sign, 1, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((int **)&menu->signList);
-    DestroyArray(menu->sprites3B74, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(menu->sprites3B74, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((int **)&menu->list3A9C);
-    DestroyArray(menu->sprites37BC, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(menu->sprites37BC, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((int **)&menu->list36E4);
-    DestroyArray(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((int **)&menu->buttonList);
     DestructSoundPlayer(menu->sounds[1]);
     DestructSoundPlayer(menu->sounds[0]);
     DestructTilemap(&menu->windowTilemap);
     DestructTilemap(&menu->signTilemap);
-    DestroyArray(menu->pictureTilemaps, MAIN_MENU_OPTIONS, sizeof(MainMenuTilemap), DestructTilemap);
-    DestroyArray(menu->pictures, MAIN_MENU_OPTIONS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(menu->pictureTilemaps, MAIN_MENU_OPTIONS, sizeof(MainMenuTilemap), DestructTilemap);
+    __cxa_vec_cleanup(menu->pictures, MAIN_MENU_OPTIONS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(menu, &target_021e0690);
     return menu;
 }
@@ -75,20 +75,20 @@ void *DeleteMainMenuScene(MainMenu *menu) {
     DestructEventProc((int **)&menu->scriptPanel);
     DestructSoundPlayer(menu->fade.sound);
     DestructMotion(menu->fade.motion);
-    DestroyArray(menu->sign, 1, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(menu->sign, 1, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((int **)&menu->signList);
-    DestroyArray(menu->sprites3B74, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(menu->sprites3B74, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((int **)&menu->list3A9C);
-    DestroyArray(menu->sprites37BC, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(menu->sprites37BC, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((int **)&menu->list36E4);
-    DestroyArray(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer((int **)&menu->buttonList);
     DestructSoundPlayer(menu->sounds[1]);
     DestructSoundPlayer(menu->sounds[0]);
     DestructTilemap(&menu->windowTilemap);
     DestructTilemap(&menu->signTilemap);
-    DestroyArray(menu->pictureTilemaps, MAIN_MENU_OPTIONS, sizeof(MainMenuTilemap), DestructTilemap);
-    DestroyArray(menu->pictures, MAIN_MENU_OPTIONS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(menu->pictureTilemaps, MAIN_MENU_OPTIONS, sizeof(MainMenuTilemap), DestructTilemap);
+    __cxa_vec_cleanup(menu->pictures, MAIN_MENU_OPTIONS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(menu, &target_021e0690);
     OperatorDelete_02002878(menu);
     return menu;

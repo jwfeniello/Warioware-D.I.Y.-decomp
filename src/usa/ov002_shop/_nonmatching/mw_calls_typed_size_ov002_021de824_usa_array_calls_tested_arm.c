@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructShopScene ov002_021de824_usa_array_calls
-#define ConstructArrayElements target_020b5f70_a5
+#define __cxa_vec_ctor target_020b5f70_a5
 #define ConstructTilemap target_02008c18_a1
 #define ConstructImageBuffer target_01ff81c4_a1
 #define ConstructDisplayObjectB target_0200dcd0_a1
@@ -30,7 +30,7 @@
 #include "wwdiy/shop.h"
 typedef unsigned char u8;
 
-/* Constructors and destructors ConstructArrayElements runs on each element.
+/* Constructors and destructors __cxa_vec_ctor runs on each element.
  * target_01ff81c4, target_02008c18, ConstructSoundPlayer and ConstructSpriteB
  * are ConstructImageBuffer, ConstructTilemap, target_02005b54 and
  * target_02011758 again, under the link names of their other prototypes. */
@@ -39,7 +39,7 @@ extern ElementFunction target_01ff81c4, DestructImageBuffer;
 extern ElementFunction target_02008c18, DestructTilemap;
 extern ElementFunction target_02005b54, DestructSoundPlayer;
 extern ElementFunction target_02011758, DestructSprite;
-extern void ConstructArrayElements(void *array, unsigned count, unsigned size,
+extern void __cxa_vec_ctor(void *array, unsigned count, unsigned size,
                                    ElementFunction *construct, ElementFunction *destruct);
 
 extern void ConstructImageBuffer(CanvasSurface *);
@@ -66,7 +66,7 @@ extern void *ConstructTempoTiming(u8 *timing);
 extern u8 target_021efd8c[], vtable_CShop_021f0420[], vtable_CShop[], vtable_CShop_021f04f0[];
 
 #define CONSTRUCT_SPRITES(sprites) \
-    ConstructArrayElements(sprites, SHOP_COUNT(sprites), sizeof(MenuSprite), \
+    __cxa_vec_ctor(sprites, SHOP_COUNT(sprites), sizeof(MenuSprite), \
                            target_02011758, DestructSprite)
 /* A widget list and the sprites that follow it. */
 #define CONSTRUCT_LIST(list, sprites) \
@@ -89,12 +89,12 @@ void *ConstructShopScene(ShopScene *scene)
   scene->base.vtable = vtable_CShop_021f0420;
   scene->virtualBaseVtable = vtable_CShop_021f04f0;
   scene->base.control.vtable = vtable_CShop;
-  ConstructArrayElements(scene->boothTopImages, SHOP_BOOTHS, sizeof(CanvasSurface), target_01ff81c4, DestructImageBuffer);
-  ConstructArrayElements(scene->boothImages, SHOP_BOOTHS, sizeof(CanvasSurface), target_01ff81c4, DestructImageBuffer);
+  __cxa_vec_ctor(scene->boothTopImages, SHOP_BOOTHS, sizeof(CanvasSurface), target_01ff81c4, DestructImageBuffer);
+  __cxa_vec_ctor(scene->boothImages, SHOP_BOOTHS, sizeof(CanvasSurface), target_01ff81c4, DestructImageBuffer);
   ConstructImageBuffer(&scene->homeImage);
   ConstructImageBuffer(&scene->logoImage);
   ConstructImageBuffer(&scene->image2688);
-  ConstructArrayElements(scene->boothTilemaps, SHOP_BOOTHS, sizeof(BgLayer), target_02008c18, DestructTilemap);
+  __cxa_vec_ctor(scene->boothTilemaps, SHOP_BOOTHS, sizeof(BgLayer), target_02008c18, DestructTilemap);
   ConstructTilemap(&scene->logoTilemap);
   ConstructTilemap(&scene->rackTilemap);
   ConstructTilemap(&scene->windowTilemap);
@@ -133,7 +133,7 @@ void *ConstructShopScene(ShopScene *scene)
   ConstructEventProc(scene->script);
   ConstructKeyboard(&scene->keyboard);
   ConstructTempoTiming(scene->musicTiming);
-  ConstructArrayElements(scene->musicSounds, SHOP_COUNT(scene->musicSounds), sizeof(scene->musicSounds[0]),
+  __cxa_vec_ctor(scene->musicSounds, SHOP_COUNT(scene->musicSounds), sizeof(scene->musicSounds[0]),
                          target_02005b54, DestructSoundPlayer);
   ConstructSoundPlayer(scene->sound2EA5C);
   scene->spriteSets[0].files[0] = 0;

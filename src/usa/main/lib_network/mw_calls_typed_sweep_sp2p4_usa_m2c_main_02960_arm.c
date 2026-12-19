@@ -1,37 +1,38 @@
+/* GameSpy sake: reading records out of the answers. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define sakeiSearchForRecordsProcessSoapResponse main_02077d50_usa_m2c_sweep_sp2p4_byte
+#define sakeiGetMyRecordsProcessSoapResponse main_02077e28_usa_m2c_sweep_sp2p4_byte
+#define sakeiGetSpecificRecordsProcessSoapResponse main_02077f30_usa_m2c_sweep_sp2p4_byte
 #define sakeiReadOutputRecords target_020775b4
 /* NAMES END */
+#include "wwdiy/net_stack.h"
 
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+int sakeiReadOutputRecords();
 
- sakeiReadOutputRecords();
+/* Read the records of the answer into the request's output. */
+void sakeiSearchForRecordsProcessSoapResponse(SakeRequest *request) {
+    SakeRecordsOutput *output;
+    SakeSearchForRecordsInput *input;
 
-void main_02077d50_usa_m2c_sweep_sp2p4_byte(void *arg0) {
-    s32 *temp_r2;
-    void *temp_ip;
-
-    temp_ip = M2C_FIELD(arg0, void **, 8);
-    temp_r2 = M2C_FIELD(arg0, s32 **, 0xC);
-    sakeiReadOutputRecords(arg0, ((void *)temp_r2) + 4, temp_r2, M2C_FIELD(temp_ip, s32 *, 8), M2C_FIELD(temp_ip, s32 *, 4));
+    input = (SakeSearchForRecordsInput *)request->input;
+    output = (SakeRecordsOutput *)request->output;
+    sakeiReadOutputRecords(request, &output->records, output, input->fieldCount, input->fieldNames);
 }
 
-void main_02077e28_usa_m2c_sweep_sp2p4_byte(void *arg0) {
-    s32 *temp_r2;
-    void *temp_ip;
+void sakeiGetMyRecordsProcessSoapResponse(SakeRequest *request) {
+    SakeRecordsOutput *output;
+    SakeGetMyRecordsInput *input;
 
-    temp_ip = M2C_FIELD(arg0, void **, 8);
-    temp_r2 = M2C_FIELD(arg0, s32 **, 0xC);
-    sakeiReadOutputRecords(arg0, ((void *)temp_r2) + 4, temp_r2, M2C_FIELD(temp_ip, s32 *, 8), M2C_FIELD(temp_ip, s32 *, 4));
+    input = (SakeGetMyRecordsInput *)request->input;
+    output = (SakeRecordsOutput *)request->output;
+    sakeiReadOutputRecords(request, &output->records, output, input->fieldCount, input->fieldNames);
 }
 
-void main_02077f30_usa_m2c_sweep_sp2p4_byte(void *arg0) {
-    s32 *temp_r2;
-    void *temp_ip;
+void sakeiGetSpecificRecordsProcessSoapResponse(SakeRequest *request) {
+    SakeRecordsOutput *output;
+    SakeGetSpecificRecordsInput *input;
 
-    temp_ip = M2C_FIELD(arg0, void **, 8);
-    temp_r2 = M2C_FIELD(arg0, s32 **, 0xC);
-    sakeiReadOutputRecords(arg0, ((void *)temp_r2) + 4, temp_r2, M2C_FIELD(temp_ip, s32 *, 0x10), M2C_FIELD(temp_ip, s32 *, 0xC));
+    input = (SakeGetSpecificRecordsInput *)request->input;
+    output = (SakeRecordsOutput *)request->output;
+    sakeiReadOutputRecords(request, &output->records, output, input->fieldCount, input->fieldNames);
 }
-

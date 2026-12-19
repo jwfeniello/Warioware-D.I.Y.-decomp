@@ -12,10 +12,10 @@
 #define EndMpChildSession target_0201def8
 #define RaiseMpError target_0201ef74
 #define RunMpSteps target_0201ec24
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define IsMpConnected target_0201e16c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define LatchChannelFlag target_0201f020
 #define UpdateMpConnections target_0201f048
 #define ResetMpStateMachine target_0201e908
@@ -25,11 +25,11 @@
 #include "wwdiy/multiplayer.h"
 typedef unsigned char u8;
 extern "C" {
-unsigned DisableIrq();
-void SetIrqDisableBit(unsigned);
+unsigned OS_DisableInterrupts();
+void OS_RestoreInterrupts(unsigned);
 void MpAssertFailed(int);
 int HasPendingMpError(MpMgr *), IsMpConnected(MpMgr *), QueueMpStates(MpMgr *, int);
-void MemCopyAsm(void *, void *, unsigned);
+void MI_CpuCopy8(void *, void *, unsigned);
 void UpdateMpBusyFlag(MpMgr *), ResetMpToIdle(MpMgr *), EndMpModes(MpMgr *, int),
     LatchChannelFlag(MpMgr *), UpdateMpConnections(MpMgr *), FinishMpStep(MpMgr *),
     WirelessUpdate(MpSRMgr *), EndMpChildSession(MpMgr *), RaiseMpError(MpMgr *, int),
@@ -39,8 +39,8 @@ void UpdateMpBusyFlag(MpMgr *), ResetMpToIdle(MpMgr *), EndMpModes(MpMgr *, int)
 /* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
-  InterruptGuard() : prior(DisableIrq()) {}
-  ~InterruptGuard() { SetIrqDisableBit(prior); }
+  InterruptGuard() : prior(OS_DisableInterrupts()) {}
+  ~InterruptGuard() { OS_RestoreInterrupts(prior); }
 };
 
 /* The session's per-frame update (nothing before the WM buffers exist):
@@ -168,7 +168,7 @@ extern "C" void UpdateMpSession(MpMgr *session) {
         parent.timer = 0;
       else if (result.timer == 1) {
         result.timer = 2;
-        MemCopyAsm(&result, &parent, MP_WM_BSS_DESC_SIZE);
+        MI_CpuCopy8(&result, &parent, MP_WM_BSS_DESC_SIZE);
         parent.timer = session->parentLifetime + 60;
       }
     }

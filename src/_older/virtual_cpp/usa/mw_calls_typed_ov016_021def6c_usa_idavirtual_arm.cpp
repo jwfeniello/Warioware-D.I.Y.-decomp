@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021def6c ov016_021def6c_usa_idavirtual
+#define DrawSceneControls_021def6c ov016_021def6c_usa_idavirtual
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 
@@ -20,7 +20,7 @@ struct VirtualInterface0 {
 
 /* Virtual slot 9 of the ship screen: calls virtual slot 8 of its control
  * (meaning unknown). */
-extern "C" void CallMember38Virtual08_021def6c(ShipScreen *ship)
+extern "C" void DrawSceneControls_021def6c(ShipScreen *ship)
 {
   ((VirtualInterface0 *)&ship->base.control)->invoke();
 }

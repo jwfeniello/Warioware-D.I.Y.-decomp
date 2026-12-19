@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyNameWithAlternateSuffix main_02031a70_usa_CopyNameWithAlternateSuffix
-#define Strlen_020ab40c target_020ab40c
+#define strlen target_020ab40c
 #define GetUtf8SequenceLength target_020011ec
 /* NAMES END */
 typedef unsigned char u8;
 extern "C" {
-unsigned Strlen_020ab40c(const u8 *);
+unsigned strlen(const u8 *);
 int GetUtf8SequenceLength(const u8 *);
 }
 
@@ -30,7 +30,7 @@ extern "C" void CopyNameWithAlternateSuffix(void *context, const u8 *src, u8 *ds
       *dst++ = *src++;
     return;
   }
-  unsigned length = Strlen_020ab40c(src);
+  unsigned length = strlen(src);
   if (length >= 3 && (src + length)[-1] >= SUFFIX_FIRST && (src + length)[-1] < SUFFIX_END &&
       (src + length)[-2] == SUFFIX_LEAD) {
     for (unsigned i = 0; i < length - 1; i++)

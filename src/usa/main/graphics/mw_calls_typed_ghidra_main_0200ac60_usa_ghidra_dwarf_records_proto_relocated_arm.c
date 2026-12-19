@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitOamSystem main_0200ac60_usa_ghidra_dwarf_records_proto_relocated
-#define InitBufferPool target_02089220_a7
-#define SetNonNullCallbacks target_02089290_a2
-#define FillBuffer16Wrapper target_02088a40_a0
+#define NNS_G2dInitOamManagerModule target_02088a40_a0
+#define NNS_G2dGetOamManExInstance target_02089220_a7
+#define NNS_G2dSetOamManExEntryFunctions target_02089290_a2
 #define NNS_G2dGetNewOamManagerInstanceAsFastTransferMode target_02088b00_a4
 #define GetMainOamCapacity target_0200b438
 #define GetSubOamCapacity target_0200b44c
@@ -16,14 +16,14 @@
 #include "wwdiy/widget.h"
 
 /* NitroSystem calls, by their probable SDK names:
- * FillBuffer16Wrapper NNS_G2dInitOamManagerModule, InitBufferPool
- * NNS_G2dGetNewManExInstance, SetNonNullCallbacks
+ * NNS_G2dInitOamManagerModule NNS_G2dInitOamManagerModule, NNS_G2dGetOamManExInstance
+ * NNS_G2dGetNewManExInstance, NNS_G2dSetOamManExEntryFunctions
  * NNS_G2dSetManExCallBackFunc. */
-extern int FillBuffer16Wrapper(void);
+extern int NNS_G2dInitOamManagerModule(void);
 extern int NNS_G2dGetNewOamManagerInstanceAsFastTransferMode(OamManager *manager, short first, int count, int type);
-extern int InitBufferPool(OamManagerEx *manager, void *orders, int orderCount, int chunkCount,
+extern int NNS_G2dGetOamManExInstance(OamManagerEx *manager, void *orders, int orderCount, int chunkCount,
                           void *chunks, int affineCount, void *affines);
-extern int SetNonNullCallbacks(OamManagerEx *manager, OamCallbacks *callbacks);
+extern int NNS_G2dSetOamManExEntryFunctions(OamManagerEx *manager, OamCallbacks *callbacks);
 extern void GetMainOamCapacity();
 extern void GetSubOamCapacity();
 extern void GetMainAffineCapacity();
@@ -41,23 +41,23 @@ void InitOamSystem(OamSystem *system)
 {
   OamCallbacks callbacks;
 
-  FillBuffer16Wrapper();
+  NNS_G2dInitOamManagerModule();
   NNS_G2dGetNewOamManagerInstanceAsFastTransferMode(&system->managers[SCREEN_MAIN], 0, OAM_ENTRIES, 0);
   NNS_G2dGetNewOamManagerInstanceAsFastTransferMode(&system->managers[SCREEN_SUB], 0, OAM_ENTRIES, 1);
-  InitBufferPool(&system->managersEx[SCREEN_MAIN], system->orders[SCREEN_MAIN], OAM_ORDERS,
+  NNS_G2dGetOamManExInstance(&system->managersEx[SCREEN_MAIN], system->orders[SCREEN_MAIN], OAM_ORDERS,
                  OAM_ENTRIES, system->chunks[SCREEN_MAIN], 32, system->affines[SCREEN_MAIN]);
-  InitBufferPool(&system->managersEx[SCREEN_SUB], system->orders[SCREEN_SUB], OAM_ORDERS,
+  NNS_G2dGetOamManExInstance(&system->managersEx[SCREEN_SUB], system->orders[SCREEN_SUB], OAM_ORDERS,
                  OAM_ENTRIES, system->chunks[SCREEN_SUB], 32, system->affines[SCREEN_SUB]);
   callbacks.getOamCapacity = (void *)GetMainOamCapacity;
   callbacks.getAffineCapacity = (void *)GetMainAffineCapacity;
   callbacks.entryOam = (void *)AddMainOamEntry;
   callbacks.entryAffine = (void *)AddMainAffineEntry;
-  SetNonNullCallbacks(&system->managersEx[SCREEN_MAIN], &callbacks);
+  NNS_G2dSetOamManExEntryFunctions(&system->managersEx[SCREEN_MAIN], &callbacks);
   callbacks.getOamCapacity = (void *)GetSubOamCapacity;
   callbacks.getAffineCapacity = (void *)GetSubAffineCapacity;
   callbacks.entryOam = (void *)AddSubOamEntry;
   callbacks.entryAffine = (void *)AddSubAffineEntry;
-  SetNonNullCallbacks(&system->managersEx[SCREEN_SUB], &callbacks);
+  NNS_G2dSetOamManExEntryFunctions(&system->managersEx[SCREEN_SUB], &callbacks);
   system->uploadCount = 0;
   return;
 }

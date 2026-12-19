@@ -60,7 +60,7 @@ extern TransferWorker **target_021a2b38;   /* gTransferWorkerHolder */
 void target_02020b8c(int line);
 void *target_02002840(unsigned size);      /* OperatorNew */
 void target_02002878(void *memory);        /* OperatorDelete */
-void target_020956d8(const void *source, void *destination, unsigned size); /* MemCopyAsm */
+void target_020956d8(const void *source, void *destination, unsigned size); /* MI_CpuCopy8 */
 
 /* -- operations (A, B, C) -- */
 void target_02020c78(TransferOperation *operation); /* InitTransferOperation */

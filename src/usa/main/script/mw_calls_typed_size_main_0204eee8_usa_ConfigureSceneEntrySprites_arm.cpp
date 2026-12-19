@@ -5,7 +5,7 @@
 #define SetEventObjectFrame target_0204f558
 #define gEventSceneCallbacks target_020c28d0
 #define GetEventObjectSprite target_0204f4e0
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 #define GetAnimationFrameCount target_0204f2b4
 #define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
@@ -36,7 +36,7 @@ extern SceneCallback gEventSceneCallbacks[];
 void SetEventObjectAnimation(EventObject *, int animation), SetEventObjectFrame(EventObject *, int frame),
     ShowEventObjectSprite(EventObject *, int sprite, int shown), DrawEventObjectFrame(EventObject *);
 MenuSprite *GetEventObjectSprite(EventObject *, int sprite);
-int GetArrayElement16(int animations, int index);      /* the animation's data */
+int NNS_G2dGetAnimSequenceByIdx(int animations, int index);      /* the animation's data */
 int GetAnimationFrameCount(int animation);
 void StartMotionDelay(MenuSprite *, int frames);       /* runs `done` after them */
 void PlaySoundEffect(u8 *player, int sound);
@@ -104,7 +104,7 @@ extern "C" void ChangeEventObject(EventScene *scene, int index, int look, int ch
     if (effect) {
       const MenuLayout *layout = effect->layout;
       if (layout) {
-        int animation = GetArrayElement16(scene->spriteSet.animations,
+        int animation = NNS_G2dGetAnimSequenceByIdx(scene->spriteSet.animations,
                                           (unsigned short)layout->animations[0]);
         StartMotionDelay(effect, (unsigned short)GetAnimationFrameCount(animation));
         SceneCallback callback = gEventSceneCallbacks[EVENT_CB_EFFECT_SHOWN];
@@ -125,7 +125,7 @@ extern "C" void ChangeEventObject(EventScene *scene, int index, int look, int ch
     if (effect) {
       const MenuLayout *layout = effect->layout;
       if (layout) {
-        int animation = GetArrayElement16(scene->spriteSet.animations,
+        int animation = NNS_G2dGetAnimSequenceByIdx(scene->spriteSet.animations,
                                           (unsigned short)layout->animations[0]);
         StartMotionDelay(effect, (unsigned short)GetAnimationFrameCount(animation));
         SceneCallback callback = gEventSceneCallbacks[EVENT_CB_EFFECT_SHOWN + 1];

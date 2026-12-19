@@ -3,7 +3,7 @@
 #define FreeHeapLocked target_0200274c
 #define DrawCanvasSpinEffectBand target_0201567c
 #define FillCanvas target_01ff8398
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 /* NAMES END */
 #include "wwdiy/canvas.h"
 
@@ -13,7 +13,7 @@
 int DrawCanvasSpinEffectBand(CanvasBitmap *canvas, int angle, int scale);
 void FillCanvas(CanvasBitmap *canvas, int color);
 void FreeHeapLocked(void *block);
-void MemCopy32(const void *source, void *destination, unsigned int size);
+void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
 
 /* Step function of the canvas clear effect that InitCanvasEffectBuffers
  * sets up (graphics editor tool step 59, ApplyCanvasToolStep_ResizeBuffer);
@@ -56,7 +56,7 @@ int StepCanvasSpinEffect(CanvasBitmap *canvas) {
             }
             return 1;
         }
-        MemCopy32(canvas->buffers[3], canvas->surface.pixels, canvas->surface.size);
+        MIi_CpuCopyFast(canvas->buffers[3], canvas->surface.pixels, canvas->surface.size);
         effect->frame = effect->frame + 1;
         angle = effect->angle + effect->angleStep;
         effect->angle = angle;

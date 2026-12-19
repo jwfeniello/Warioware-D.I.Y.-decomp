@@ -2,7 +2,7 @@
 #define ConstructShelf main_0203d560_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ConstructSpriteB target_02011758
 #define ConstructDisplayContainerB target_0200feb4
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define gNoCallback target_020bfc00
 #define gShelfVtable target_020c1d70
 #define DestructSprite target_02012898
@@ -25,19 +25,19 @@ void *ConstructDisplayContainer(void);
 void *ConstructDisplayContainerB(void *);
 void *ConstructSpriteB(void *);
 void *ConstructShelfMedia(void *);
-void ConstructArrayElements(void *, int count, int size, void *constructor, void *destructor);
+void __cxa_vec_ctor(void *, int count, int size, void *constructor, void *destructor);
 
 /* Builds a shelf (C++ class CShelf): nothing selected, dragging allowed,
  * the extra slot off. LoadShelf and SetUpShelf do the rest. */
 Shelf *ConstructShelf(Shelf *shelf) {
     ConstructDisplayContainer();
     shelf->list.vtable = &gShelfVtable;
-    ConstructArrayElements(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), ConstructShelfMedia, DestructShelfMedia);
+    __cxa_vec_ctor(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), ConstructShelfMedia, DestructShelfMedia);
     ConstructSpriteB(&shelf->slotCursor);
     ConstructSpriteB(&shelf->originMark);
     ConstructDisplayContainerB(&shelf->strip);
     ConstructDisplayContainerB(&shelf->buttonList);
-    ConstructArrayElements(shelf->buttons, SHELF_BUTTONS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(shelf->buttons, SHELF_BUTTONS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&shelf->sprite9534);
     ConstructSpriteB(&shelf->extraSlotButton);
     ConstructSpriteB(&shelf->slotMark);

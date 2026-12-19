@@ -1,77 +1,82 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSoundStatusLocked main_0209681c_usa_context
-#define SendSoundCommand1B main_02096100_usa_context
-#define SendSoundCommand1E main_02096194_usa_context
-#define SendSoundCommand1F main_020961b4_usa_context
-#define SendSoundCommand1A main_020960e0_usa_context
-#define SendSoundCommand20_020961d4 main_020961d4_usa_context
-#define IsTickBeforeCurrent main_02096848_usa_context
+#define SND_GetCurrentCommandTag main_0209681c_usa_context
+#define SND_UnlockChannel main_02096100_usa_context
+#define SND_InvalidateSeqData main_02096194_usa_context
+#define SND_InvalidateBankData main_020961b4_usa_context
+#define SND_LockChannel main_020960e0_usa_context
+#define SND_InvalidateWaveData main_020961d4_usa_context
+#define SND_IsFinishedCommandTag main_02096848_usa_context
+#define gSndCommandWork target_021d4a20
 #define PushCommand_impl target_020962ac
-#define SetIrqDisableBit target_02094b80
-#define DisableIrq target_02094b6c
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- SetIrqDisableBit();
- PushCommand_impl();
-extern M2C_UNK *target_021d4a20;
-extern s32 DisableIrq();
+extern void PushCommand_impl(int command, u32 value0, u32 value1, u32 value2, u32 value3);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32 state);
+extern SndCommandWork gSndCommandWork;
 
-s32 GetSoundStatusLocked(void) {
-    s32 temp_r0;
-    s32 var_r4;
+/* The tag the commands pushed last have, or will get when they are sent.
+ * Waiting for it (SND_WaitForCommandProc) waits for all of them. */
+u32 SND_GetCurrentCommandTag(void) {
+    u32 state = OS_DisableInterrupts();
+    u32 tag;
 
-    temp_r0 = DisableIrq();
-    if (M2C_FIELD(&target_021d4a20, s32 *, 8) == 0) {
-        var_r4 = M2C_FIELD(&target_021d4a20, s32 *, 4);
+    if (gSndCommandWork.reserveList == NULL) {
+        tag = gSndCommandWork.finishedTag;
     } else {
-        var_r4 = M2C_FIELD(&target_021d4a20, s32 *, 0x20);
+        tag = gSndCommandWork.currentTag;
     }
-    SetIrqDisableBit(temp_r0);
-    return var_r4;
+    OS_RestoreInterrupts(state);
+    return tag;
 }
 
-void SendSoundCommand1B(s32 arg0, s32 arg1) {
-    PushCommand_impl(0x1B, arg0, arg1, 0U, 0);
+/* Gives hardware channels back to the sound driver. */
+void SND_UnlockChannel(u32 channels, u32 flags) {
+    PushCommand_impl(SND_COMMAND_UNLOCK_CHANNEL, channels, flags, 0, 0);
 }
 
-void SendSoundCommand1E(s32 arg0, s32 arg1) {
-    PushCommand_impl(0x1E, arg0, arg1, 0U, 0);
+/* The SND_Invalidate... commands end everything that uses sequences, banks or
+ * waves in [start, end), because that memory is given up. */
+
+void SND_InvalidateSeqData(void *start, void *end) {
+    PushCommand_impl(SND_COMMAND_INVALIDATE_SEQ, (u32)start, (u32)end, 0, 0);
 }
 
-void SendSoundCommand1F(s32 arg0, s32 arg1) {
-    PushCommand_impl(0x1F, arg0, arg1, 0U, 0);
+void SND_InvalidateBankData(void *start, void *end) {
+    PushCommand_impl(SND_COMMAND_INVALIDATE_BANK, (u32)start, (u32)end, 0, 0);
 }
 
-void SendSoundCommand1A(s32 arg0, s32 arg1) {
-    PushCommand_impl(0x1A, arg0, arg1, 0U, 0);
+/* Takes hardware channels away from the sound driver. */
+void SND_LockChannel(u32 channels, u32 flags) {
+    PushCommand_impl(SND_COMMAND_LOCK_CHANNEL, channels, flags, 0, 0);
 }
 
-void SendSoundCommand20_020961d4(s32 arg0, s32 arg1) {
-    PushCommand_impl(0x20, arg0, arg1, 0U, 0);
+void SND_InvalidateWaveData(void *start, void *end) {
+    PushCommand_impl(SND_COMMAND_INVALIDATE_WAVE, (u32)start, (u32)end, 0, 0);
 }
 
-s32 IsTickBeforeCurrent(u32 arg0) {
-    s32 temp_r0;
-    s32 var_r4;
+/* Whether the ARM7 has worked off the list with this tag. Tags run on past
+ * the largest number, so the distance decides. */
+BOOL SND_IsFinishedCommandTag(u32 tag) {
+    u32 state = OS_DisableInterrupts();
+    BOOL finished;
 
-    temp_r0 = DisableIrq();
-    if (arg0 > (u32) M2C_FIELD(&target_021d4a20, u32 *, 4)) {
-        if ((u32) (arg0 - M2C_FIELD(&target_021d4a20, u32 *, 4)) < 0x80000000U) {
-            var_r4 = 0;
+    if (tag > gSndCommandWork.finishedTag) {
+        if (tag - gSndCommandWork.finishedTag < 0x80000000) {
+            finished = FALSE;
         } else {
-            var_r4 = 1;
+            finished = TRUE;
         }
-    } else if ((u32) (M2C_FIELD(&target_021d4a20, u32 *, 4) - arg0) < 0x80000000U) {
-        var_r4 = 1;
     } else {
-        var_r4 = 0;
+        if (gSndCommandWork.finishedTag - tag < 0x80000000) {
+            finished = TRUE;
+        } else {
+            finished = FALSE;
+        }
     }
-    SetIrqDisableBit(temp_r0);
-    return var_r4;
+    OS_RestoreInterrupts(state);
+    return finished;
 }
-

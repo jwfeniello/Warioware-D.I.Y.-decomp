@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructStaffRoll ov011_021de864_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructStaffRollDeleting ov011_021dea74_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestructSoundPlayer target_02005b70
@@ -30,7 +30,7 @@ int DestructSprite(void *);
 void *DestructTilemap(void *);
 void *DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, int, int, void *);
+void __cxa_vec_cleanup(void *, int, int, void *);
 void FreeStaffRollResources(StaffRoll *);
 
 #define TILEMAP_SIZE 0x14
@@ -48,26 +48,26 @@ StaffRoll *DestructStaffRoll(StaffRoll *scene) {
     DestructActiveMessage(&scene->captions[0]);
     DestructSoundPlayer(scene->fade.sound);
     DestructMotion(scene->fade.motion);
-    DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseList);
-    DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->boardObjects, 8, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->boardObjectList);
-    DestroyArray(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->stageList);
-    DestroyArray(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->digitList);
-    DestroyArray(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->trailList);
-    DestroyArray(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->fallerList);
-    DestroyArray(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->effectList);
-    DestroyArray(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->targetList);
-    DestroyArray(&scene->pauseButton, 1, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(&scene->pauseButton, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseButtonList);
-    DestroyArray(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
-    DestroyArray(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
+    __cxa_vec_cleanup(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
+    __cxa_vec_cleanup(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     DestructSceneBase(scene, &target_021e5bd4);
     return scene;
 }
@@ -84,26 +84,26 @@ StaffRoll *DestructStaffRollDeleting(StaffRoll *scene) {
     DestructActiveMessage(&scene->captions[0]);
     DestructSoundPlayer(scene->fade.sound);
     DestructMotion(scene->fade.motion);
-    DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseList);
-    DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->boardObjects, 8, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->boardObjectList);
-    DestroyArray(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->stageList);
-    DestroyArray(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->digitList);
-    DestroyArray(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->trailList);
-    DestroyArray(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->fallerList);
-    DestroyArray(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->effectList);
-    DestroyArray(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->targetList);
-    DestroyArray(&scene->pauseButton, 1, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(&scene->pauseButton, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseButtonList);
-    DestroyArray(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
-    DestroyArray(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
+    __cxa_vec_cleanup(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
+    __cxa_vec_cleanup(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     DestructSceneBase(scene, &target_021e5bd4);
     OperatorDelete_02002878(scene);
     return scene;

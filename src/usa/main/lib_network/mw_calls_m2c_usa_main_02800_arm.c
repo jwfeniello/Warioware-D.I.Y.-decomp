@@ -1,63 +1,81 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefStringCompare main_02073634_usa_m2c
+#define qr2_internal_is_master_only_key main_020729d0_usa_m2c
+#define RefStringFree main_02073648_usa_m2c
+#define RefStringHash main_02073624_usa_m2c
+#define SBQueryEngineThink main_020735a4_usa_m2c
+#define SBEngineHaltUpdates main_02073094_usa_m2c
+#define FIFOClear target_02072db8
 #define strcmp target_020ab570
+#define gQr2RegisteredKeyList target_020c6b8c
 #define gsifree target_0205122c
 #define ProcessIncomingReplies target_02073340
+#define TimeoutOldQueries target_020734d4
 #define QueueNextQueries target_02073564
-#define sb_server_StringHash_02073ec0 target_02073ec0
-#define OperatorDelete_020b1754 target_020b1754
+#define sb_server_StringHash target_02073ec0
+#define strcasecmp target_020b1754
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* GameSpy qr2 key check; serverbrowsing: the query engine's frame work and
+ * the callbacks of the shared string table. */
+#include "wwdiy/net_stack.h"
 
- gsifree();
- target_02072db8();
- ProcessIncomingReplies();
- target_020734d4();
- QueueNextQueries();
- sb_server_StringHash_02073ec0();
- OperatorDelete_020b1754();
-extern M2C_UNK target_020c6b8c;
-s32 strcmp();
+int gsifree();
+int FIFOClear();
+int ProcessIncomingReplies();
+int TimeoutOldQueries();
+int QueueNextQueries();
+int sb_server_StringHash();
+int strcasecmp();
+int strcmp();
 
-void main_02073634_usa_m2c(s32 *arg0, s32 *arg1) {
-    OperatorDelete_020b1754(*arg0, *arg1);
+/* Names of the registered keys by number. */
+extern char *gQr2RegisteredKeyList[];
+#define KEY_COUNTRY 31
+#define KEY_REGION 32
+
+/* Compares two shared strings, ignoring case. */
+void RefStringCompare(SBRefString *left, SBRefString *right) {
+    strcasecmp(left->text, right->text);
 }
 
-s32 main_020729d0_usa_m2c(s32 arg0) {
-    if ((strcmp(arg0, M2C_FIELD(&target_020c6b8c, s32 *, 0x7C)) == 0) || (strcmp(arg0, M2C_FIELD(&target_020c6b8c, s32 *, 0x80)) == 0)) {
+/* 1 for the keys "country" and "region", which the master
+ * server fills in. */
+int qr2_internal_is_master_only_key(char *name) {
+    if ((strcmp(name, gQr2RegisteredKeyList[KEY_COUNTRY]) == 0) || (strcmp(name, gQr2RegisteredKeyList[KEY_REGION]) == 0)) {
         return 1;
     }
     return 0;
 }
 
-void main_02073648_usa_m2c(s32 *arg0) {
-    gsifree(*arg0);
+/* Frees the text of a shared string. */
+void RefStringFree(SBRefString *string) {
+    gsifree(string->text);
 }
 
-void main_02073624_usa_m2c(s32 *arg0) {
-    sb_server_StringHash_02073ec0(*arg0);
+/* Hash of a shared string (the hash and its range are passed on). */
+void RefStringHash(SBRefString *string) {
+    sb_server_StringHash(string->text);
 }
 
-void main_020735a4_usa_m2c(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 0) {
+/* Per-frame work of the query engine: reads answers, drops servers that do
+ * not answer, asks the next ones, and reports when nothing is left to do. */
+void SBQueryEngineThink(SBQueryEngine *engine) {
+    if (engine->queryList.count == 0) {
         return;
     }
-    ProcessIncomingReplies(arg0, 0);
-    target_020734d4(arg0);
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x1C) > 0) {
-        QueueNextQueries(arg0);
+    ProcessIncomingReplies(engine, 0);
+    TimeoutOldQueries(engine);
+    if (engine->pendingList.count > 0) {
+        QueueNextQueries(engine);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x10) != 0) {
+    if (engine->queryList.count != 0) {
         return;
     }
-    M2C_FIELD(arg0, M2C_UNK (**)(void *, M2C_UNK, M2C_UNK, s32), 0x44)(arg0, 2, 0, M2C_FIELD(arg0, s32 *, 0x48));
+    engine->callback(engine, SB_ENGINE_IDLE, 0, engine->instance);
 }
 
-void main_02073094_usa_m2c(s32 arg0) {
-    target_02072db8(arg0 + 0x14);
-    target_02072db8(arg0 + 8);
+/* Forgets all queries, sent or not. */
+void SBEngineHaltUpdates(SBQueryEngine *engine) {
+    FIFOClear(&engine->pendingList);
+    FIFOClear(&engine->queryList);
 }
-

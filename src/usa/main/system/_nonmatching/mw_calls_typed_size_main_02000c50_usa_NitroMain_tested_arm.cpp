@@ -1,18 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define gGameApp target_021a2cd4
 #define G3X_Init target_020914a4
 #define G3X_InitTable target_02091698
-#define EnableIrqMask target_0209281c
+#define OS_EnableIrqMask target_0209281c
 #define GX_SetBankForSubBGExtPltt target_02090af0
 #define GX_SetBankForSubOBJExtPltt target_02090b70
 #define OS_SetIrqFunction target_0209264c
 #define RunSceneLoop target_02027d34
-#define FS_LoadTable target_02099220
+#define FS_TryLoadTable target_02099220
 #define gMainHeap target_020c88a0
 #define OS_InitTick target_02094564
 #define OS_InitAlarm target_02094790
-#define DoNothing_0208fbc0 target_0208fbc0
+#define FX_Init target_0208fbc0
 #define GX_Init target_0208fbc4
 #define GX_DispOff target_0208fd44
 #define TP_Init target_0209a95c
@@ -57,21 +57,21 @@ struct AppMethods {
 extern "C" {
 extern AppMethods gGameApp;
 extern u8 gMainHeap[];
-void OS_InitTick(), OS_InitAlarm(), DoNothing_0208fbc0(), GX_Init(), GX_DispOff(), G3X_Init(),
+void OS_InitTick(), OS_InitAlarm(), FX_Init(), GX_Init(), GX_DispOff(), G3X_Init(),
     G3X_InitTable(), TP_Init(), RTC_Init(), HandleVBlankIrq(), HandleIrq2000(),
     GX_VBlankIntr(), GX_DisableBankForLCDC(), G3X_InitMtxStack(), InitializeBackgrounds(),
     OS_WaitVBlankIntr(), GX_DispOn();
-void EnableIrqMask(int), FS_Init(int dma), GX_SetBankForLCDC(int),
+void OS_EnableIrqMask(int), FS_Init(int dma), GX_SetBankForLCDC(int),
     GX_SetBankForBG(int), GX_SetBankForOBJ(int), GX_SetBankForBGExtPltt(int),
     GX_SetBankForOBJExtPltt(int), GX_SetBankForTex(int), GX_SetBankForTexPltt(int),
     GX_SetBankForSubBG(int), GX_SetBankForSubOBJ(int), GX_SetBankForSubBGExtPltt(int),
     GX_SetBankForSubOBJExtPltt(int), CARD_SetThreadPriority(int);
-void OS_SetIrqFunction(int irqs, void (*)()), MemFill32(int value, u32 address, int bytes),
+void OS_SetIrqFunction(int irqs, void (*)()), MIi_CpuClearFast(int value, u32 address, int bytes),
     /* (colour, alpha, depth, polygon ID, fog) of the 3D clear plane */
     G3X_SetClearColor(int, int, int, int, int), RunSceneLoop(AppMethods *),
     ShutdownGameSystems(AppMethods *), FreeHeapLocked(int), CheckMainHeap(u8 *);
 /* Loads the cartridge's file tables into memory: returns the bytes needed. */
-int FS_LoadTable(int memory, int bytes);
+int FS_TryLoadTable(int memory, int bytes);
 int AllocWithFlags(int bytes, int flags);
 }
 
@@ -118,7 +118,7 @@ int AllocWithFlags(int bytes, int flags);
 extern "C" void main_02000c50_usa_NitroMain() {
     OS_InitTick();
     OS_InitAlarm();
-    DoNothing_0208fbc0();
+    FX_Init();
     GX_Init();
     GX_DispOff();
     REG_DISPCNT_SUB &= ~DISPCNT_DISPLAY_ON;
@@ -127,23 +127,23 @@ extern "C" void main_02000c50_usa_NitroMain() {
     TP_Init();
     RTC_Init(); /* the real-time clock */
     OS_SetIrqFunction(IRQ_VBLANK, HandleVBlankIrq);
-    EnableIrqMask(IRQ_VBLANK);
+    OS_EnableIrqMask(IRQ_VBLANK);
     OS_SetIrqFunction(IRQ_CARTRIDGE, HandleIrq2000);
-    EnableIrqMask(IRQ_CARTRIDGE);
+    OS_EnableIrqMask(IRQ_CARTRIDGE);
     REG_IME; /* OS_EnableIrq: read, then set */
     REG_IME = 1;
     GX_VBlankIntr();
     FS_Init(FILE_SYSTEM_DMA);
-    int tableBytes = FS_LoadTable(0, 0);
+    int tableBytes = FS_TryLoadTable(0, 0);
     int fileTables = AllocWithFlags(tableBytes, 0);
-    FS_LoadTable(fileTables, tableBytes);
+    FS_TryLoadTable(fileTables, tableBytes);
     GX_SetBankForLCDC(VRAM_ALL_BANKS);
-    MemFill32(0, LCDC_VRAM, LCDC_VRAM_BYTES);
+    MIi_CpuClearFast(0, LCDC_VRAM, LCDC_VRAM_BYTES);
     GX_DisableBankForLCDC(); /* takes the banks back from the LCDC */
-    MemFill32(OAM_HIDDEN, MAIN_OAM, OAM_BYTES);
-    MemFill32(0, MAIN_PALETTES, PALETTE_BYTES);
-    MemFill32(OAM_HIDDEN, SUB_OAM, OAM_BYTES);
-    MemFill32(0, SUB_PALETTES, PALETTE_BYTES);
+    MIi_CpuClearFast(OAM_HIDDEN, MAIN_OAM, OAM_BYTES);
+    MIi_CpuClearFast(0, MAIN_PALETTES, PALETTE_BYTES);
+    MIi_CpuClearFast(OAM_HIDDEN, SUB_OAM, OAM_BYTES);
+    MIi_CpuClearFast(0, SUB_PALETTES, PALETTE_BYTES);
     G3X_Init();
     G3X_InitTable();
     G3X_InitMtxStack();

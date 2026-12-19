@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadChecksummedSaveBlock main_0202b510_usa_m2c_sweep_sp2p4_byte
 #define ReadBackupData target_02006d1c
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define gBackupDevice target_0219f920
 #define ByteChecksum target_0202d3e8
 /* NAMES END */
 #include "wwdiy/save.h"
 
 void ReadBackupData();
-void MemFill32();
+void MIi_CpuClearFast();
 extern int gBackupDevice;
 int ByteChecksum();
 
@@ -30,5 +30,5 @@ void ReadChecksummedSaveBlock(SaveRecord *save, int block, int *dest, int size) 
     if (*dest == ByteChecksum(dest + 1, size)) {
         return;
     }
-    MemFill32(0, dest + 1, size);
+    MIi_CpuClearFast(0, dest + 1, size);
 }

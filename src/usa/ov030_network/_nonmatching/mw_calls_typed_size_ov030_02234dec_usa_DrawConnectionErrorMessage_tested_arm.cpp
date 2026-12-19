@@ -1,43 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawConnectionErrorMessage ov030_02234dec_usa_DrawConnectionErrorMessage
+#define sceneseterror_drawMessage ov030_02234dec_usa_DrawConnectionErrorMessage
+#define DWCi_Language target_0222deb0
 #define DrawConnectionErrorMessage_data_0224eb78 target_0224eb78
-#define DrawConnectionErrorMessage_data_0224eb8a target_0224eb8a
 #define DrawConnectionErrorMessage_data_0224eb88 target_0224eb88
+#define DrawConnectionErrorMessage_data_0224eb8a target_0224eb8a
 #define DrawConnectionErrorMessage_data_022513f0 target_022513f0
+#define OS_SNPrintf target_02092cfc
+#define gDwcUtilErrorCode target_02255748
 #define DWCi_GetParam2_ target_0222de88
 #define DWCi_FNTlFormBgEx target_02242ec8
 #define DWCi_MSGlGet target_0222e01c
-#define OS_SNPrintf target_02092cfc
-#define DWCi_CMNlFontFlag target_0222a058
+#define gDwcUtilMessageFile target_022556f8
+#define DWCi_STRlConvertStringAsciiToUnicode target_022446c8
 #define DWCi_FNTlDrawStringEx target_0224323c
 #define DWCi_FNTlDrawRect target_022432e8
+#define DWCi_CMNlFontFlag target_0222a058
+#define DWCi_FNTlRenewBg target_02243454
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-extern "C" {
-extern int target_02255748, target_022556f8;
-extern u8 DrawConnectionErrorMessage_data_0224eb78[];
-extern u16 DrawConnectionErrorMessage_data_0224eb8a[], DrawConnectionErrorMessage_data_0224eb88[];
-extern char DrawConnectionErrorMessage_data_022513f0[];
-void DWCi_GetParam2_(int, int *);
-int target_0222deb0(), DWCi_FNTlFormBgEx(int, int), DWCi_MSGlGet(int, int),
-    OS_SNPrintf(char *, int, char *, ...), DWCi_CMNlFontFlag();
-void target_022446c8(u16 *, char *, int), DWCi_FNTlDrawStringEx(int, int, int, int, int, u16 *, int),
-    DWCi_FNTlDrawRect(int, int, int, int, int, int, int, int), target_02243454(int);
-}
+#include "wwdiy/dwc_util.h"
 
-extern "C" void DrawConnectionErrorMessage() {
-    int screen;
+extern "C" {
+extern u8 DrawConnectionErrorMessage_data_0224eb78[];                 /* font for each language */
+extern u16 DrawConnectionErrorMessage_data_0224eb88[], DrawConnectionErrorMessage_data_0224eb8a[];  /* x and y of the code for each language */
+extern char DrawConnectionErrorMessage_data_022513f0[];               /* a number */
+int OS_SNPrintf(char *target, int size, const char *format, ...);
+
+/* Writes the error code and the message for its range. `testedAs` is value 3
+ * of the scene; with 2 (the USB Connector) the messages are about that. */
+void sceneseterror_drawMessage(void) {
+    DwcUtilText *screen;
     int y;
     int x;
     int code;
     int message;
-    int text;
+    const void *text;
     u16 wide[8];
-    int mode;
+    int testedAs;
     char number[8];
-    DWCi_GetParam2_(0, &mode);
-    code = target_02255748;
+    DWCi_GetParam2_(0, &testedAs);
+    code = gDwcUtilErrorCode;
     if (code >= -20099)
         message = 0;
     else if (code >= -20100)
@@ -67,11 +68,11 @@ extern "C" void DrawConnectionErrorMessage() {
     else if (code >= -50098)
         message = 0;
     else if (code >= -50099)
-        message = mode == 2 ? 5 : 7;
+        message = testedAs == 2 ? 5 : 7;
     else if (code >= -51098)
         message = 0;
     else if (code >= -51099)
-        message = mode == 2 ? 5 : 8;
+        message = testedAs == 2 ? 5 : 8;
     else if (code >= -51102)
         message = 9;
     else if (code >= -51103)
@@ -108,14 +109,16 @@ extern "C" void DrawConnectionErrorMessage() {
         message = 2;
     else
         message = 0;
-    screen = DWCi_FNTlFormBgEx(0, DrawConnectionErrorMessage_data_0224eb78[target_0222deb0()]);
-    text = DWCi_MSGlGet(target_022556f8, message);
-    OS_SNPrintf(number, 8, DrawConnectionErrorMessage_data_022513f0, -target_02255748);
-    target_022446c8(wide, number, 8);
-    y = DrawConnectionErrorMessage_data_0224eb8a[target_0222deb0() * 2];
-    x = DrawConnectionErrorMessage_data_0224eb88[target_0222deb0() * 2];
+    screen = DWCi_FNTlFormBgEx(DWC_UTIL_MAIN, DrawConnectionErrorMessage_data_0224eb78[DWCi_Language()]);
+    text = DWCi_MSGlGet(gDwcUtilMessageFile, message);
+    OS_SNPrintf(number, 8, DrawConnectionErrorMessage_data_022513f0, -gDwcUtilErrorCode);
+    DWCi_STRlConvertStringAsciiToUnicode(wide, number, 8);
+    y = DrawConnectionErrorMessage_data_0224eb8a[DWCi_Language() * 2];
+    x = DrawConnectionErrorMessage_data_0224eb88[DWCi_Language() * 2];
     DWCi_FNTlDrawStringEx(screen, x, y, 2, 10, wide, 0);
     if (message)
         DWCi_FNTlDrawRect(screen, 13, 60, 230, 94, 2, DWCi_CMNlFontFlag(), text);
-    target_02243454(screen);
+    DWCi_FNTlRenewBg(screen);
+}
+
 }

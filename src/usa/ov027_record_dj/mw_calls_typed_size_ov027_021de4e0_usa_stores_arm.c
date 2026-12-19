@@ -2,7 +2,7 @@
 #define ConstructRecordDj ov027_021de4e0_usa_stores
 #define ConstructDisplayContainerB target_0200feb4_a1
 #define ConstructSoundPlayer target_02005b54_a1
-#define ConstructArrayElements target_020b5f70_a5
+#define __cxa_vec_ctor target_020b5f70_a5
 #define DestructSoundPlayer target_02005b70
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
@@ -33,10 +33,10 @@ extern u8 vtable_CRPlay_021e25cc[];
 extern void * ConstructDisplayFade(void *);
 extern void * ConstructSceneBase(void *, void *);
 extern void ConstructTask(void *);
-extern void ConstructArrayElements(void *, s32, s32, void *, void *);
+extern void __cxa_vec_ctor(void *, s32, s32, void *, void *);
 
 #define VTABLE_AT(dj, offset) (*(u32 *)((u8 *)(dj) + (offset)))
-#define CONSTRUCT_SPRITES(array, count)     ConstructArrayElements(array, count, RECORD_DJ_SPRITE_SIZE, ConstructSpriteB, DestructSprite)
+#define CONSTRUCT_SPRITES(array, count)     __cxa_vec_ctor(array, count, RECORD_DJ_SPRITE_SIZE, ConstructSpriteB, DestructSprite)
 
 /* The constructor: builds the virtual base, the scene base and every
  * member, and sets the start values: no pattern, all tracks on, volume,
@@ -71,7 +71,7 @@ void * ConstructRecordDj(RecordDj *dj)
   ConstructDisplayContainerB(&dj->cardList);
   CONSTRUCT_SPRITES(dj->card, RECORD_DJ_CARDS);
   ConstructDisplayFade(&dj->fade);
-  ConstructArrayElements(dj->voices,MUSIC_MELODIC_TRACKS,8,target_02005b54,DestructSoundPlayer);
+  __cxa_vec_ctor(dj->voices,MUSIC_MELODIC_TRACKS,8,target_02005b54,DestructSoundPlayer);
   ConstructSoundPlayer(dj->drumVoice);
   ConstructSoundPlayer(dj->sound);
   ConstructTempoTiming(&dj->timing);

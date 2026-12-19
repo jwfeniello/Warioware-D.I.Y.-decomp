@@ -14,7 +14,7 @@
 #define AdvanceStepSequence target_02001c50
 #define PlaySoundEffect target_02005ba4
 #define StopSoundEffect target_02005bb0
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
 #define UpdateFallingSceneParticles target_021e24f4
 #define UpdateHangingFigure target_021e2804
@@ -54,7 +54,7 @@ TouchPosition *GetTouchPosition(u8 *);
 void SpawnStaffPenTrail(StaffRoll *, int, int);
 void PlaySoundEffect(u8 *, int);
 void StopSoundEffect(u8 *, int);
-void SndPlayerSetTrackPan(u8 *, int, int);
+void NNS_SndPlayerSetTrackPan(u8 *, int, int);
 void NNS_SndPlayerSetTrackPitch(u8 *, int, int);
 void UpdateFallingSceneParticles(StaffRoll *);
 void UpdateHangingFigure(StaffRoll *);
@@ -167,7 +167,7 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
             pan = PAN_MIN;
         if (pan > PAN_MAX)
             pan = PAN_MAX;
-        SndPlayerSetTrackPan(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_FULL_TRACKS, pan);
+        NNS_SndPlayerSetTrackPan(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_FULL_TRACKS, pan);
         int pitch = -(int)(y - STAFF_PITCH_CENTER_Y) * 8;
         if (pitch < PITCH_MIN)
             pitch = PITCH_MIN;

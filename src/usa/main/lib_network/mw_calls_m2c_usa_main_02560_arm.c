@@ -1,107 +1,127 @@
+/* GameSpy: searches of GP, its error text, and parts of gstats. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gpiStartSearch main_02067660_usa_m2c
+#define gpiOthersBuddyList main_020678dc_usa_m2c
+#define gpiSetErrorString main_0206a260_usa_m2c
+#define bint main_0206a700_usa_m2c
+#define bfloat main_0206a718_usa_m2c
+#define CloseStatsConnection main_0206a830_usa_m2c
+#define gStatsState target_021ccda4
+#define gStatsSocketData target_020c5a00
+#define gBucketValues target_021ccd94
+#define gBucketIntValue target_021ccd98
+#define gBucketFloatValue target_021ccd9c
+#define nonport_closesocket target_02050014
+#define nonport_shutdown target_02050028
 #define gsifree target_0205122c
+#define strzcpy target_02069ec4
 #define ClosePendingCallbacks target_0206b168
 #define gpiStartProfileSearch target_020673d4
 #define gpiInitSearchData target_020675b0
 #define gpiProcess target_0205e918
 #define gpiAddOperation target_020655d0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
 
- target_02050014();
- target_02050028();
- gsifree();
- target_02069ec4();
- ClosePendingCallbacks();
-extern M2C_UNK *target_021ccd94;
-extern M2C_UNK target_020c5a00;
-extern M2C_UNK target_021ccda4;
-extern s32 gpiStartProfileSearch();
-extern s32 gpiInitSearchData();
-extern s32 target_02067660();
-extern s32 target_021ccd98;
-extern s32 target_021ccd9c;
-s32 gpiProcess();
-s32 gpiAddOperation();
+/* Variables of gbucket.c; bint and bfloat return the addresses of two of them,
+ * which have symbols of their own. */
+extern GSBucketValues gBucketValues;
+extern int gBucketIntValue;
+extern int gBucketFloatValue[];
+extern GSStatsSocketData gStatsSocketData;
+extern GSStatsState gStatsState;
 
-s32 main_020678dc_usa_m2c(s8 **arg0, s32 arg1, s32 arg2, s32 arg3, M2C_UNK (*arg4)(s8 **, s32 *), s32 arg5) {
-    s32 *sp4;
-    s32 temp_r0;
-    s32 var_r0;
+void nonport_closesocket(int socket);
+void nonport_shutdown(int socket, int how);
+void gsifree(void *memory);
+char *strzcpy(char *destination, const char *source, int size);
+void ClosePendingCallbacks(void);
+int gpiStartProfileSearch(GPIConnection **connection, GPIOperation *operation);
+int gpiInitSearchData(GPIConnection **connection, GPISearchData **data, int type);
+int target_02067660(GPIConnection **connection, GPISearchData *data, int blocking,
+                   void *callback, void *param);  /* gpiStartSearch */
+int gpiProcess(GPIConnection **connection, int blockingOperationId);
+int gpiAddOperation(GPIConnection **connection, int type, void *data,
+                    GPIOperation **operation, int blocking, void *callback, void *param);
 
-    temp_r0 = gpiInitSearchData(arg0, &sp4, 9);
-    if (temp_r0 != 0) {
-        return temp_r0;
+/* Starts a search on the search manager, a server of its own. A blocking one
+ * is finished when this returns. */
+int gpiStartSearch(GPIConnection **connection, GPISearchData *data, int blocking,
+                   void *callback, void *param)
+{
+    GPIOperation *operation;
+    GPIConnection *client = *connection;
+    int result;
+
+    client->searchCount++;
+    result = gpiAddOperation(connection, GPI_PROFILE_SEARCH, data, &operation, blocking,
+                             callback, param);
+    if (result != GP_NO_ERROR)
+        return result;
+    result = gpiStartProfileSearch(connection, operation);
+    if (result != GP_NO_ERROR)
+        return result;
+    if (operation->blocking != 0) {
+        result = gpiProcess(connection, operation->id);
+        if (result != GP_NO_ERROR)
+            return result;
     }
-    M2C_FIELD(sp4, s32 *, 0x14C) = arg1;
-    M2C_FIELD(sp4, s32 *, 0x150) = arg2;
-    var_r0 = target_02067660(arg0, sp4, arg3, arg4, arg5);
-    if (var_r0 == 0) {
-        var_r0 = 0;
-    }
-    return var_r0;
+    return GP_NO_ERROR;
 }
 
-void main_0206a260_usa_m2c(s8 **arg0, s8 *arg1) {
-    target_02069ec4(*arg0, arg1, 0x100);
+/* Asks which of the given profiles have us as a buddy. */
+int gpiOthersBuddyList(GPIConnection **connection, int *profileIds, int profileCount,
+                       int blocking, void *callback, void *param)
+{
+    GPISearchData *data;
+    int result;
+
+    result = gpiInitSearchData(connection, &data, GPI_SEARCH_OTHERS_BUDDY_LIST);
+    if (result != GP_NO_ERROR)
+        return result;
+    data->buddyProfileIds = profileIds;
+    data->buddyProfileCount = profileCount;
+    result = target_02067660(connection, data, blocking, callback, param);
+    if (result != GP_NO_ERROR)
+        return result;
+    return GP_NO_ERROR;
 }
 
-void main_0206a830_usa_m2c(void) {
-    if (M2C_FIELD(&target_020c5a00, s32 *, 4) != -1) {
-        target_02050028(M2C_FIELD(&target_020c5a00, s32 *, 4), 2);
-        target_02050014(M2C_FIELD(&target_020c5a00, s32 *, 4));
+/* Notes a text that describes the last error. */
+void gpiSetErrorString(GPIConnection **connection, const char *text)
+{
+    strzcpy((*connection)->errorString, text, GP_ERROR_STRING_LENGTH);
+}
+
+/* Give a number an address, as the bucket functions take all values by
+ * pointer. */
+int *bint(int value)
+{
+    gBucketValues.integer = value;
+    return &gBucketIntValue;
+}
+
+/* low and high are the two words of a double. */
+int *bfloat(int low, int high)
+{
+    gBucketValues.number[0] = low;
+    gBucketValues.number[1] = high;
+    return gBucketFloatValue;
+}
+
+/* Closes the connection to the stats server; requests without an answer fail. */
+void CloseStatsConnection(void)
+{
+    if (gStatsSocketData.socket != GS_NO_SOCKET) {
+        nonport_shutdown(gStatsSocketData.socket, GS_SHUTDOWN_BOTH);
+        nonport_closesocket(gStatsSocketData.socket);
     }
-    M2C_FIELD(&target_020c5a00, s32 *, 4) = -1;
+    gStatsSocketData.socket = GS_NO_SOCKET;
     ClosePendingCallbacks();
-    if (M2C_FIELD(&target_021ccda4, s32 *, 0x28) == 0) {
+    if (gStatsState.receiveBuffer == 0)
         return;
-    }
-    gsifree();
-    M2C_FIELD(&target_021ccda4, s32 *, 0x28) = 0;
-    M2C_FIELD(&target_021ccda4, s32 *, 0x18) = 0;
-    M2C_FIELD(&target_021ccda4, s32 *, 8) = 0;
+    gsifree(gStatsState.receiveBuffer);
+    gStatsState.receiveBuffer = 0;
+    gStatsState.receiveBufferSize = 0;
+    gStatsState.receivedLength = 0;
 }
-
-s32 gpiStartSearch(s8 **arg0, s32 *arg1, s32 arg2, M2C_UNK (*arg3)(s8 **, s32 *), s32 arg4) {
-    void *spC;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s8 *temp_r4;
-
-    temp_r4 = *arg0;
-    M2C_FIELD(temp_r4, s32 *, 0x238) = (s32) (M2C_FIELD(temp_r4, s32 *, 0x238) + 1);
-    temp_r0_3 = gpiAddOperation(arg0, 3, arg1, &spC, arg2, arg3, arg4);
-    if (temp_r0_3 != 0) {
-        return temp_r0_3;
-    }
-    temp_r0_2 = gpiStartProfileSearch(arg0, spC);
-    if (temp_r0_2 != 0) {
-        return temp_r0_2;
-    }
-    if (M2C_FIELD(spC, s32 *, 8) != 0) {
-        temp_r0 = gpiProcess(arg0, M2C_FIELD(spC, s32 *, 0x18));
-        if (temp_r0 != 0) {
-            return temp_r0;
-        }
-    }
-    return 0;
-}
-
-s32 * main_0206a718_usa_m2c(s32 arg0, s32 arg1) {
-    M2C_FIELD(&target_021ccd94, s32 *, 8) = arg0;
-    M2C_FIELD(&target_021ccd94, s32 *, 0xC) = arg1;
-    return &target_021ccd9c;
-}
-
-s32 * main_0206a700_usa_m2c(s32 arg0) {
-    M2C_FIELD(&target_021ccd94, s32 *, 4) = arg0;
-    return &target_021ccd98;
-}
-

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayMicrogameSound main_02033f14_usa_narrow_args
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
-#define SndPlayerSetTrackPan target_0208c3d0_a2397056289
+#define NNS_SndPlayerSetTrackPan target_0208c3d0_a2397056289
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 typedef int s32;
@@ -17,7 +17,7 @@ s32 NNS_SndArcPlayerStartSeqArcEx(s32, s32, s32, s32, s32, s32);
  * sequence archive 7, on sound player 7, panned by the x position of its
  * source: (x + 32) / 2 - 64, clamped to -128..127. */
 void PlayMicrogameSound(MicrogameDisplay *display, s32 sound, s32 x) {
-    extern void SndPlayerSetTrackPan(void **, s32, s32);
+    extern void NNS_SndPlayerSetTrackPan(void **, s32, s32);
     s32 index;
     s32 archive;
     s32 pan;
@@ -32,5 +32,5 @@ void PlayMicrogameSound(MicrogameDisplay *display, s32 sound, s32 x) {
         pan = PAN_MAX;
     }
     NNS_SndArcPlayerStartSeqArcEx((s32) display->soundPlayer, DISPLAY_SOUND_PLAYER, -1, -1, archive, index);
-    SndPlayerSetTrackPan((void **) display->soundPlayer, ALL_TRACKS, pan);
+    NNS_SndPlayerSetTrackPan((void **) display->soundPlayer, ALL_TRACKS, pan);
 }

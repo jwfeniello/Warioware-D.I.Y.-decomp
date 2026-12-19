@@ -1,123 +1,110 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DownloadResponseList ov030_0224a32c_usa_DownloadResponseList
+#define DWCi_Ndi_response_list ov030_0224a32c_usa_DownloadResponseList
+#define DWCi_Ndi_memcpy target_0224a734
+#define DWCi_Ndi_strToInt target_0224a74c
+#define DWCi_Ndi_memclr target_0224a720
+#define NHTTP_GetHeaderField target_02246ebc
 #define str_Content_Length_022521b8 target_022521b8
-#define GetHeaderField target_02246ebc
-#define DownloadDecodeBase64 target_022490c4
+#define NHTTP_GetBodyAll target_02246fc0
+#define DWCi_Ndi_getDecodeLenBASE64 target_02248fa4
+#define DWCi_Ndi_decodeBASE64 target_022490c4
 /* NAMES END */
-typedef unsigned char u8;
-struct Entry {
-  char name[33];
-  char pad;
-  unsigned short description[51];
-  char attr1[11], attr2[11], attr3[11];
-  char spare[3];
-  int size;
-};
-struct Request {
-  int pad[4];
-  Entry *entries;
-  int count;
-};
-extern "C" {
-extern char str_Content_Length_022521b8[];
-void target_0224a720(void *, int);
-int GetHeaderField(void *, char *, char **), target_02246fc0(void *, char **),
-    target_0224a74c(char *, int);
-void target_0224a734(void *, char *, int);
-unsigned target_02248fa4(int);
-int DownloadDecodeBase64(void *, char *, int);
-}
-extern "C" int DownloadResponseList(void *res,
-                                                       Request *req) {
-  char *body, *header;
-  int ok = 0;
-  target_0224a720(req->entries, req->count * sizeof(Entry));
-  if (GetHeaderField(res, str_Content_Length_022521b8, &header) > 0 && header[0] == '0' &&
-      !header[1])
-    return 1;
-  int length = target_02246fc0(res, &body);
-  if (length > 0) {
-    int pos = 0;
-    for (int row = 0; row < req->count; row++) {
-      if (pos >= length) {
-        ok = 1;
-        break;
-      }
-      int field;
-      int start;
-      int cr;
-      Entry *e;
-      e = &req->entries[row];
-      field = 0;
-      start = pos;
-      cr = 0;
-      ok = 0;
-      for (; pos < length; pos++) {
-        if (body[pos] == 13) {
-          cr = 1;
-          continue;
-        }
-        if (cr) {
-          if (body[pos] == 10) {
-            if (field == 5) {
-              int n = (pos - 1) - start;
-              if (n > 8)
-                goto done;
-              int size = target_0224a74c(body + start, n);
-              if (size < 0)
-                goto done;
-              e->size = size;
+#include "wwdiy/dwc_move.h"
+
+/* The answer to "list": one line for each file with its name, description
+ * (base64 of 16-bit text), three attributes and size, with tabs between
+ * them. Returns 0 when a field is too long or a line too short. */
+extern "C" int DWCi_Ndi_response_list(HttpResponse *response, NdRequest *request)
+{
+    char *body, *header;
+    int ok = 0;
+    DWCi_Ndi_memclr(request->u.list.files, request->u.list.count * sizeof(NdFileInfo));
+    if (NHTTP_GetHeaderField(response, str_Content_Length_022521b8, &header) > 0 && header[0] == '0' &&
+        !header[1])
+        return 1;
+    int length = NHTTP_GetBodyAll(response, &body);
+    if (length > 0) {
+        int pos = 0;
+        for (int row = 0; row < request->u.list.count; row++) {
+            if (pos >= length) {
+                ok = 1;
+                break;
             }
-            ++pos;
-            ok = field >= 5;
-            break;
-          }
-        } else if (body[pos] == 9) {
-          switch (field) {
-          case 0:
-            if ((unsigned)(pos - start) > 32)
-              goto done;
-            target_0224a734(e->name, body + start, (pos - start));
-            break;
-          case 1:
-            if (target_02248fa4((pos - start)) > 102)
-              goto done;
-            DownloadDecodeBase64(e->description, body + start, (pos - start));
-            e->description[50] = 0;
-            break;
-          case 2:
-            if ((unsigned)(pos - start) > 10)
-              goto done;
-            target_0224a734(e->attr1, body + start, (pos - start));
-            break;
-          case 3:
-            if ((unsigned)(pos - start) > 10)
-              goto done;
-            target_0224a734(e->attr2, body + start, (pos - start));
-            break;
-          case 4:
-            if ((unsigned)(pos - start) > 10)
-              goto done;
-            target_0224a734(e->attr3, body + start, (pos - start));
-            break;
-          case 5:
-            if ((pos - start) > 8)
-              goto done;
-            {
-              int size = target_0224a74c(body + start, (pos - start));
-              if (size < 0)
-                goto done;
-              e->size = size;
+            int field;
+            int start;
+            int afterReturn;
+            NdFileInfo *file;
+            file = &request->u.list.files[row];
+            field = 0;
+            start = pos;
+            afterReturn = 0;
+            ok = 0;
+            for (; pos < length; pos++) {
+                if (body[pos] == '\r') {
+                    afterReturn = 1;
+                    continue;
+                }
+                if (afterReturn) {
+                    if (body[pos] == '\n') {
+                        if (field == 5) {
+                            int digits = (pos - 1) - start;
+                            if (digits > 8)
+                                goto done;
+                            int size = DWCi_Ndi_strToInt(body + start, digits);
+                            if (size < 0)
+                                goto done;
+                            file->size = size;
+                        }
+                        ++pos;
+                        ok = field >= 5;
+                        break;
+                    }
+                } else if (body[pos] == '\t') {
+                    switch (field) {
+                    case 0:
+                        if ((u32)(pos - start) > 32)
+                            goto done;
+                        DWCi_Ndi_memcpy(file->name, body + start, (pos - start));
+                        break;
+                    case 1:
+                        if ((u32)DWCi_Ndi_getDecodeLenBASE64((pos - start)) > 102)
+                            goto done;
+                        DWCi_Ndi_decodeBASE64(file->description, body + start, (pos - start));
+                        file->description[50] = 0;
+                        break;
+                    case 2:
+                        if ((u32)(pos - start) > 10)
+                            goto done;
+                        DWCi_Ndi_memcpy(file->attr1, body + start, (pos - start));
+                        break;
+                    case 3:
+                        if ((u32)(pos - start) > 10)
+                            goto done;
+                        DWCi_Ndi_memcpy(file->attr2, body + start, (pos - start));
+                        break;
+                    case 4:
+                        if ((u32)(pos - start) > 10)
+                            goto done;
+                        DWCi_Ndi_memcpy(file->attr3, body + start, (pos - start));
+                        break;
+                    case 5:
+                        if ((pos - start) > 8)
+                            goto done;
+                        {
+                            int size = DWCi_Ndi_strToInt(body + start, (pos - start));
+                            if (size < 0)
+                                goto done;
+                            file->size = size;
+                        }
+                        break;
+                    }
+                    ++field;
+                    start = pos + 1;
+                }
+                afterReturn = 0;
             }
-            break;
-          }
-          ++field;
-          start = pos + 1;
         }
-        cr = 0;
-      }
     }
-  }
 done:
-  return ok;
+    return ok;
 }

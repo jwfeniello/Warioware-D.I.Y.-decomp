@@ -1,3 +1,4 @@
+/* SSL: priority of the slow arithmetic, and parts of the handshake. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define enter_computebound main_0207fe70_usa_m2c
 #define version_ok main_02080c20_usa_m2c
@@ -5,6 +6,7 @@
 #define add1_be8 main_02081550_usa_m2c
 #define CPS_GetSslHandshakePriority main_0207fe50_usa_m2c
 #define rcv_client_key_exchange main_0208129c_usa_m2c
+#define gSslPriorities target_020c798c
 #define cache_session target_0207fcc4
 #define decrypt_premaster_secret target_02080d94
 #define create_master_secret target_02081070
@@ -13,76 +15,72 @@
 #define OSi_ThreadInfo target_021d4680
 #define OS_GetThreadPriority target_020936a8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/net_stack.h"
 
- cache_session();
- decrypt_premaster_secret();
- create_master_secret();
- create_key_block();
- OS_SetThreadPriority();
-extern M2C_UNK target_020c798c;
-extern M2C_UNK OSi_ThreadInfo;
+int cache_session();
+int decrypt_premaster_secret();
+int create_master_secret();
+int create_key_block();
+int OS_SetThreadPriority();
+extern SslPriorities gSslPriorities;
+extern NetThreadInfo OSi_ThreadInfo;
 u32 OS_GetThreadPriority();
 
-u32 enter_computebound(void) {
-    s32 temp_r5;
-    u32 temp_r4;
+#define SSL_MAJOR_VERSION 3
 
-    if ((u32) M2C_FIELD(&target_020c798c, u32 *, 4) >= 0x20U) {
+/* Gives the running thread the priority for long calculations and returns
+ * its old one; -1 if no such priority is set. */
+u32 enter_computebound(void) {
+    NetThread *thread;
+    u32 oldPriority;
+
+    if (gSslPriorities.handshake >= OS_PRIORITY_COUNT) {
         return -1U;
     }
-    temp_r5 = M2C_FIELD(&OSi_ThreadInfo, s32 *, 4);
-    temp_r4 = OS_GetThreadPriority(temp_r5);
-    OS_SetThreadPriority(temp_r5, M2C_FIELD(&target_020c798c, u32 *, 4));
-    return temp_r4;
+    thread = OSi_ThreadInfo.current;
+    oldPriority = OS_GetThreadPriority(thread);
+    OS_SetThreadPriority(thread, gSslPriorities.handshake);
+    return oldPriority;
 }
 
-s32 version_ok(u8 arg0) {
-    if (arg0 == 3) {
+int version_ok(u8 majorVersion) {
+    if (majorVersion == SSL_MAJOR_VERSION) {
         return 1;
     }
     return 0;
 }
 
-void CPS_SetSslHandshakePriority(s32 arg0) {
-    M2C_FIELD(&target_020c798c, s32 *, 4) = arg0;
+void CPS_SetSslHandshakePriority(int priority) {
+    gSslPriorities.handshake = priority;
 }
 
-void add1_be8(u8 *arg0) {
-    s32 var_r2;
-    u8 *var_r0;
-    u8 temp_r1;
+/* Adds 1 to the 8-byte big-endian number that ends before `end`. */
+void add1_be8(u8 *end) {
+    int count;
+    u8 value;
 
-    var_r0 = arg0;
-    var_r2 = 8;
-loop_1:
-    var_r0 -= 1;
-    temp_r1 = *var_r0 + 1;
-    *var_r0 = temp_r1;
-    if (temp_r1 != 0) {
-        return;
-    }
-    var_r2 -= 1;
-    if (var_r2 == 0) {
-        return;
-    }
-    goto loop_1;
+    count = 8;
+    do {
+        end -= 1;
+        value = *end + 1;
+        *end = value;
+        if (value != 0) {
+            return;
+        }
+        count -= 1;
+    } while (count != 0);
 }
 
-s32 CPS_GetSslHandshakePriority(void) {
-    return M2C_FIELD(&target_020c798c, s32 *, 4);
+int CPS_GetSslHandshakePriority(void) {
+    return gSslPriorities.handshake;
 }
 
-void rcv_client_key_exchange(u8 *arg0, s32 arg1) {
-    decrypt_premaster_secret(arg0, arg1, M2C_FIELD(arg0, void **, 0x81C));
-    create_master_secret(arg0);
-    cache_session(arg0, 0, 0);
-    create_key_block(arg0);
-    M2C_FIELD(arg0, s8 *, 0x455) = 5;
+/* Server side: the client's secret came. Makes the keys and keeps the
+ * session for later connections. */
+void rcv_client_key_exchange(SslConnection *connection, u8 *message) {
+    decrypt_premaster_secret(connection, message, connection->privateKey);
+    create_master_secret(connection);
+    cache_session(connection, 0, 0);
+    create_key_block(connection);
+    connection->state = SSL_STATE_CLIENT_KEY_EXCHANGE;
 }
-

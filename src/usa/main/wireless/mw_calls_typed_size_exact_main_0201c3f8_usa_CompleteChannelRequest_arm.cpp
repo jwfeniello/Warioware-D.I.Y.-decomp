@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CompleteMpSendRequest main_0201c3f8_usa_CompleteChannelRequest
 #define MpAssertFailed target_0201856c
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
-unsigned DisableIrq();
-void SetIrqDisableBit(unsigned), MpAssertFailed(int);
+unsigned OS_DisableInterrupts();
+void OS_RestoreInterrupts(unsigned), MpAssertFailed(int);
 }
 
 // Empty scope object with a user-declared constructor and destructor; it
@@ -24,7 +24,7 @@ extern "C" void
 CompleteMpSendRequest(MpSRMgr *manager, unsigned id, int failed) {
   MpSendRequest *found;
   ScopeTag scope;
-  unsigned irq = DisableIrq();
+  unsigned irq = OS_DisableInterrupts();
   found = 0;
   if (!manager->field1630)
     MpAssertFailed(3769);
@@ -42,5 +42,5 @@ CompleteMpSendRequest(MpSRMgr *manager, unsigned id, int failed) {
     found->done = 1;
     found->failed = failed;
   }
-  SetIrqDisableBit(irq);
+  OS_RestoreInterrupts(irq);
 }

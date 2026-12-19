@@ -5,7 +5,7 @@
 #define IsObjectSlotUsed target_02030964
 #define IsMicrogameObjectNameTaken target_0203187c
 #define GetFreeObjectTileCount target_0203135c
-#define Strlen_020ab40c target_020ab40c
+#define strlen target_020ab40c
 #define GetMessageString target_0200c3cc
 #define CopyNameWithCyclingSuffix target_02031964
 /* NAMES END */
@@ -27,7 +27,7 @@ extern "C" {
 extern char gMessageBank[];
 int IsObjectSlotUsed(SavedGameView *, signed char object),
     IsMicrogameObjectNameTaken(SavedGameView *, char *name, int object);
-unsigned GetFreeObjectTileCount(SavedGameView *), Strlen_020ab40c(const char *);
+unsigned GetFreeObjectTileCount(SavedGameView *), strlen(const char *);
 char *GetMessageString(void *, int);
 void CopyNameWithCyclingSuffix(SavedGameView *, char *from, char *to, int addSuffix),
     WriteRuleBits(u8 *, unsigned bit, unsigned width, unsigned value);
@@ -59,7 +59,7 @@ extern "C" int CreateMicrogameObject(SavedGameView *game, int object, int size) 
         /* The suffix letter, reached from the record's start (+ 1, the
          * name's offset less one). */
         SavedObjectView *named = game->objects + object;
-        ((u8 *)named)[Strlen_020ab40c(named->name) + 1]++;
+        ((u8 *)named)[strlen(named->name) + 1]++;
     }
     for (int rule = 0; rule < MICROGAME_RULES; ++rule) {
         for (int i = 0; i < MICROGAME_RULE_ITEMS; ++i) {

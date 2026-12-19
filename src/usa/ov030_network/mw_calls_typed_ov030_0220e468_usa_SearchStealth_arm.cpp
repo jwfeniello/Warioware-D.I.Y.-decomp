@@ -2,36 +2,38 @@
 #define SearchStealth ov030_0220e468_usa_SearchStealth
 #define OS_GetTick target_02094654
 #define UnsignedLongLongDivide target_020b3f00
+#define NextSearchCheck target_0220e588
+#define DWCi_AC_GetStealthChannel target_0220e0bc
+#define SearchChannelAsync target_0220e770
+#define gAnyBssid target_020ba8c8
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned long long u64;
+#include "wwdiy/dwc_core.h"
+
 extern "C" u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
-extern "C" int target_0220e588(void *, int), target_0220e0bc(int);
-extern "C" void target_0220e770(void *, void *, int, int);
-extern "C" u8 target_020ba8c8[], target_020ba8d0[];
-struct ChannelFlags {
-  unsigned char mode : 4, other : 4;
-};
-extern "C" int SearchStealth(u8 *state) {
-  if (UnsignedLongLongDivide((OS_GetTick() - *(u64 *)(state + 0xcb0)) << 6,
-                      0x82ea) >= 150 ||
-      ((ChannelFlags *)(state + state[0xd0f] * 36 + 0x300))->mode == 1) {
-    ((ChannelFlags *)(state + 0x300 + state[0xd0f] * 36))->mode = 0;
-    ++state[0xd0f];
-    if (state[0xd10] <= state[0xd0f]) {
-      ++state[0xd15];
-      state[0xd0f] = 0;
-      state[0xd11] = target_0220e0bc(state[0xd15]);
+extern "C" int NextSearchCheck(AcSearchWork *, int), DWCi_AC_GetStealthChannel(int);
+extern "C" void SearchChannelAsync(void *bssid, void *ssid, int channel, int options);
+extern "C" u8 gAnyBssid[];
+
+/* Calls each target by its name, 150 ms each, on every channel where a
+ * nameless access point was heard. */
+extern "C" int SearchStealth(AcSearchWork *search) {
+  if (UnsignedLongLongDivide((OS_GetTick() - search->startTick) << 6, DWC_TICKS_PER_MS) >= 150 ||
+      search->targets[search->targetNo].found == 1) {
+    search->targets[search->targetNo].found = 0;
+    ++search->targetNo;
+    if (search->targetCount <= search->targetNo) {
+      ++search->attempts;
+      search->targetNo = 0;
+      search->channel = DWCi_AC_GetStealthChannel(search->attempts);
     }
-    if (*(signed char *)(state + 0xd11) < 0) {
-      state[0xd15] = 0;
-      return target_0220e588(state, 5);
+    if (search->channel < 0) {
+      search->attempts = 0;
+      return NextSearchCheck(search, AC_PHASE_SEARCH_STEALTH);
     }
     {
-      *(u64 *)(state + 0xcb0) = OS_GetTick();
-      target_0220e770(target_020ba8c8, state + 0x304 + state[0xd0f] * 36,
-                      *(signed char *)(state + 0xd11), 0x300000);
+      search->startTick = OS_GetTick();
+      SearchChannelAsync(gAnyBssid, search->targets[search->targetNo].ssid, search->channel, 0x300000);
     }
   }
-  return 5;
+  return AC_PHASE_SEARCH_STEALTH;
 }

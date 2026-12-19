@@ -4,7 +4,7 @@
 #define UpdateTransferCountDisplay ov028_021df880_usa_m2c_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
 #define ConstructDisplayContainerB target_0200feb4
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructSprite target_02012898
 #define ConstructComicText target_021de4e0
 #define SetControlVisibility target_0200ea20
@@ -38,7 +38,7 @@
  ConstructDisplayContainerB();
  ConstructDisplayFade();
  ConstructSceneBase();
- ConstructArrayElements();
+ __cxa_vec_ctor();
  ConstructSpriteB();
  DestructSprite();
  ConstructComicText();
@@ -74,9 +74,9 @@ ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
     ConstructTilemap(scene->frameTilemap);
     ConstructPalette(&scene->palette);
     ConstructDisplayContainerB(&scene->titleList);
-    ConstructArrayElements(&scene->titleSprite, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(&scene->titleSprite, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&scene->buttonList);
-    ConstructArrayElements(scene->buttons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(scene->buttons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayObjectB(&scene->widget2B20);
     ConstructSpriteB(&scene->pageNumber);
     ConstructSpriteB(&scene->transferCount);

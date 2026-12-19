@@ -2,7 +2,7 @@
 #define ConstructMicrogameRuntime_01ff9bc0 itcm_01ff9bc0_usa_m2c_sweep_sp2p4_byte_s
 #define ConstructMicrogameRandom target_01ff8000
 #define ConstructTempoTiming target_020346c0
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructMicrogameObject target_01ff90cc
 #define DestructMicrogameObject target_01ff90e0
 /* NAMES END */
@@ -10,7 +10,7 @@
 
 void ConstructMicrogameRandom(RandomState *random, int seed);
 void ConstructTempoTiming(int *timing);
-void ConstructArrayElements(void *array, int count, int size, void *construct, void *destruct);
+void __cxa_vec_ctor(void *array, int count, int size, void *construct, void *destruct);
 /* The MicrogameObject constructor and (empty) destructor. */
 extern int ConstructMicrogameObject;
 extern int DestructMicrogameObject;
@@ -22,7 +22,7 @@ MicrogameRuntime *ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *runtime) 
     int slot;
 
     ConstructTempoTiming(runtime->clock);
-    ConstructArrayElements(runtime->objects, MICROGAME_OBJECTS, sizeof(MicrogameObject),
+    __cxa_vec_ctor(runtime->objects, MICROGAME_OBJECTS, sizeof(MicrogameObject),
                            &ConstructMicrogameObject, &DestructMicrogameObject);
     ConstructMicrogameRandom(&runtime->random, 0);
     slot = 0;

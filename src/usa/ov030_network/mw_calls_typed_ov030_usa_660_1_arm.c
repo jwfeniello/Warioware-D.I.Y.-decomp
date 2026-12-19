@@ -1,19 +1,19 @@
-typedef unsigned int u32;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_RecvBuf ov030_02246454_usa_typed
+#define DWCi_Ndi_getEncodeLenBASE64 ov030_02248fb0_usa_typed
+#define NHTTPi_SocRecv target_02247158
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-extern int target_02247158();
-
-void  ov030_02246454_usa_typed(void *a1, int a2, int a3, int a4)
+/* Receives into the rest of the response's buffer. */
+int NHTTPi_RecvBuf(HttpRequest *request, int socket, int position, int flags)
 {
-  target_02247158(
-    a1,
-    a2,
-    (char *)(*(u32 *)(*((u32 *)a1 + 12) + 24) + a3),
-    *(u32 *)(*((u32 *)a1 + 12) + 12) - a3,
-    a4);
+    return NHTTPi_SocRecv(request, socket, request->response->buffer + position,
+                          request->response->bufferSize - position, flags);
 }
 
-int  ov030_02248fb0_usa_typed(int a1)
+/* The length of `length` bytes as base64. */
+int DWCi_Ndi_getEncodeLenBASE64(int length)
 {
-  return 4 * ((a1 + 2) / 3);
+    return 4 * ((length + 2) / 3);
 }
-

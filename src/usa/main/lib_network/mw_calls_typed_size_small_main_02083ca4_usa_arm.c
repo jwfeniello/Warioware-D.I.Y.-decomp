@@ -1,13 +1,13 @@
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+/* SSL: big numbers, arrays of 16-bit digits, the lowest first. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define count_digits main_02083ca4_usa_call
+/* NAMES END */
+#include "wwdiy/net_stack.h"
 
-int  main_02083ca4_usa_call(int a1, int a2)
+/* Number of digits without the zeros at the top. */
+int count_digits(u16 *number, int size)
 {
-  while ( a2 != 0 && *(u16 *)(a1 + 2 * a2 - 2) == 0 )
-    --a2;
-  return a2;
+  while ( size != 0 && number[size - 1] == 0 )
+    --size;
+  return size;
 }

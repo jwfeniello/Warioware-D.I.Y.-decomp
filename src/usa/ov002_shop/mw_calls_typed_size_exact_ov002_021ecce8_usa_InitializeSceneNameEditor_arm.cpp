@@ -13,7 +13,7 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
 #define HideShopControls target_021e751c
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define LoadKeyboard target_0203ac8c
 #define ShowKeyboardRandomButton target_0203cd4c
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -36,7 +36,7 @@ extern MemberCallbackRecord target_021ef7c0[];
 void PickRandomMessageFromBank54(), SetRomDirectory(u8 *),
     LoadPaletteFileForTarget(u8 *, int, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
     LoadScreenTilemap(u8 *, u8 *, int, int), HideShopControls(u8 *),
-    SetWidgetListVisibility(u8 *, int), MemFill32(int, u8 *, int),
+    SetWidgetListVisibility(u8 *, int), MIi_CpuClearFast(int, u8 *, int),
     LoadKeyboard(u8 *, int, int, int, int), ShowKeyboardRandomButton(u8 *, int),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
     SetKeyboardPage(u8 *, int), ResetKeyboardResult(u8 *),
@@ -83,7 +83,7 @@ extern "C" void OpenNameKeyboard(u8 *s) {
   LoadCharacterGraphicsFile(20, str_FactBB_NCGR_P_ov002, 0, 1);
   LoadScreenTilemap(gBgLayers, str_FactNam_NSCR_ov002, 0, 0);
   HideShopControls(s);
-  MemFill32(0, EDITED_NAME, 19);
+  MIi_CpuClearFast(0, EDITED_NAME, 19);
   *(u8 **)KEYBOARD_RECEIVER = (u8 *)static_cast<Secondary *>((Scene *)s);
   LoadKeyboard(KEYBOARD, 880, 9, 104, 52);
   ALLOW_BLANK = 0;

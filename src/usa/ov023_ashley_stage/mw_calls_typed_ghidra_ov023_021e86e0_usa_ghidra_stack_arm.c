@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DeletingDestructAshleyStage ov023_021e86e0_usa_ghidra_stack
 #define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
 #define vtable_CGPAs_021f00e8 target_021f00e8
@@ -23,7 +23,7 @@ int DestructSoundPlayer();
 int DestructMicrogameRuntimeSceneBase();
 void *DestructImageBuffer();
 void *DestructTilemap();
-void DestroyArray();
+void __cxa_vec_cleanup();
 void OperatorDelete_02002878();
 /* Called with the pointer already in r0, from the test before. */
 void FreeHeapLocked();
@@ -63,21 +63,21 @@ AshleyStage *DeletingDestructAshleyStage(AshleyStage *stage)
     DestructSprite(&stage->countdownDigit);
     DestructSprite(&stage->red);
     DestructSprite(&stage->ashleyHead);
-    DestroyArray(stage->stars, ASHLEY_STARS, sizeof(SceneSprite), DestructSprite);
-    DestroyArray(stage->extras, 4, sizeof(SceneSprite), DestructSprite);
-    DestroyArray(stage->captionTrail, 3, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->stars, ASHLEY_STARS, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->extras, 4, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->captionTrail, 3, sizeof(SceneSprite), DestructSprite);
     DestructSprite(&stage->caption);
-    DestroyArray(stage->books, STAGE_MAX_LIVES, sizeof(SceneSprite), DestructSprite);
-    DestroyArray(stage->scoreDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
+    __cxa_vec_cleanup(stage->books, STAGE_MAX_LIVES, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->scoreDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
                  DestructSprite);
-    DestroyArray(stage->boutiqueScreens, ASHLEY_BOUTIQUE_SCREENS, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->subDemoScreens, ASHLEY_SUB_DEMO_SCREENS, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->mainDemoScreens, ASHLEY_MAIN_DEMO_SCREENS, sizeof(BgLayer),
+    __cxa_vec_cleanup(stage->boutiqueScreens, ASHLEY_BOUTIQUE_SCREENS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->subDemoScreens, ASHLEY_SUB_DEMO_SCREENS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->mainDemoScreens, ASHLEY_MAIN_DEMO_SCREENS, sizeof(BgLayer),
                  DestructTilemap);
-    DestroyArray(stage->subScreens, ASHLEY_SUB_SCREENS, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->mainScreens, ASHLEY_MAIN_SCREENS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->subScreens, ASHLEY_SUB_SCREENS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->mainScreens, ASHLEY_MAIN_SCREENS, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(&stage->blankTile);
-    DestroyArray(stage->demoImages, ASHLEY_DEMO_IMAGES, sizeof(CanvasSurface),
+    __cxa_vec_cleanup(stage->demoImages, ASHLEY_DEMO_IMAGES, sizeof(CanvasSurface),
                  DestructImageBuffer);
     DestructMicrogameRuntimeSceneBase(stage, target_021eee60);
     OperatorDelete_02002878(stage);

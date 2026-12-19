@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCanvasScatterBand main_02015f54_usa_Function
 #define Get8bppTiledPixelAddress target_02012d9c
-#define MemCopy32 target_020955c4
-#define MemFill32 target_02095568
+#define MIi_CpuCopyFast target_020955c4
+#define MIi_CpuClearFast target_02095568
 /* NAMES END */
 #include "wwdiy/canvas.h"
 
@@ -10,8 +10,8 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern "C" u8 *Get8bppTiledPixelAddress(void *pixels, int x, int y, int widthTiles);
-extern "C" void MemCopy32(void *source, void *destination, int size);
-extern "C" void MemFill32(u32 value, void *destination, int size);
+extern "C" void MIi_CpuCopyFast(void *source, void *destination, int size);
+extern "C" void MIi_CpuClearFast(u32 value, void *destination, int size);
 
 /* 20.12 fixed-point multiply, rounded. */
 static inline int FX_MUL(int a, int b) {
@@ -125,9 +125,9 @@ extern "C" int DrawCanvasScatterBand(CanvasBitmap *canvas) {
     next = limit;
   effect->rowEnd = next;
   if (done) {
-    MemCopy32(canvas->buffers[3], canvas->surface.pixels, canvas->surface.size);
+    MIi_CpuCopyFast(canvas->buffers[3], canvas->surface.pixels, canvas->surface.size);
     u32 color = canvas->fillColor;
-    MemFill32(color | ((color << 24) | (color << 16) | (color << 8)), canvas->buffers[3],
+    MIi_CpuClearFast(color | ((color << 24) | (color << 16) | (color << 8)), canvas->buffers[3],
               canvas->surface.size);
     effect->frame++;
   }

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructGraphicsEditorPaintScene ov017_021de4e0_usa_ConstructSceneWidgetArrays
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
 #define ConstructDisplayContainerB target_0200feb4
@@ -34,7 +34,7 @@ extern u8 vtable_CGTGEditor_02203358[];  /* the scene's vtable */
 extern u8 vtable_CGTGEditor[];  /* its control's, at 0x38 */
 extern u8 vtable_CGTGEditor_02203428[];  /* its task's, at 0x23E5C */
 void ConstructSceneBase(void *, void *);
-void ConstructArrayElements(void *, int, int, void (*)(void *), void (*)(void *));
+void __cxa_vec_ctor(void *, int, int, void (*)(void *), void (*)(void *));
 void ConstructImageBuffer(void *);
 void DestructImageBuffer(void *);
 void ConstructTask(void *);
@@ -80,8 +80,8 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
   ConstructImageBuffer(&editor->promptImages[1]);
   ConstructImageBuffer(&editor->stampSheet);
   ConstructImageBuffer(&editor->stampImage);
-  ConstructArrayElements(editor->colorIcons, 14, sizeof(GraphicsSurface), ConstructImageBuffer, DestructImageBuffer);
-  ConstructArrayElements(editor->pageItemIcons, 11, sizeof(GraphicsSurface), ConstructImageBuffer, DestructImageBuffer);
+  __cxa_vec_ctor(editor->colorIcons, 14, sizeof(GraphicsSurface), ConstructImageBuffer, DestructImageBuffer);
+  __cxa_vec_ctor(editor->pageItemIcons, 11, sizeof(GraphicsSurface), ConstructImageBuffer, DestructImageBuffer);
   ConstructTilemap(editor->tilemaps);
   ConstructTilemap(&editor->tilemaps[1]);
   ConstructTilemap(&editor->tilemaps[2]);
@@ -105,65 +105,65 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
 
   /* the button groups and the widgets */
   ConstructRadioButtonContainer(&editor->toolGroup);
-  ConstructArrayElements(editor->toolButtons, 10, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->toolButtons, 10, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructRadioButtonContainer(&editor->shapeGroup);
-  ConstructArrayElements(editor->shapeButtons, 9, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->shapeButtons, 9, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructRadioButtonContainer(&editor->stampCategoryGroup);
-  ConstructArrayElements(editor->stampCategoryButtons, 5, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->stampCategoryButtons, 5, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructRadioButtonContainer(&editor->textOptionGroup);
-  ConstructArrayElements(editor->textOptionButtons, 5, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->textOptionButtons, 5, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructRadioButtonContainer(&editor->selectionOptionGroup);
-  ConstructArrayElements(editor->selectionOptionButtons, 2, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->selectionOptionButtons, 2, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructRadioButtonContainer(&editor->tool9OptionGroup);
-  ConstructArrayElements(editor->tool9OptionButtons, 5, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->tool9OptionButtons, 5, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructRadioButtonContainer(&editor->colorGroup);
-  ConstructArrayElements(editor->colorButtons, 14, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->colorButtons, 14, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructSpriteB(&editor->colorMark);
   ConstructRadioButtonContainer(&editor->pageItemGroup);
-  ConstructArrayElements(editor->pageItemButtons, 11, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(editor->pageItemButtons, 11, sizeof(GraphicsButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructSpriteB(&editor->pageItemMark);
   ConstructDisplayContainerB(&editor->buttonList);
-  ConstructArrayElements(editor->buttons, 32, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->buttons, 32, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->frameList);
-  ConstructArrayElements(editor->frameWidgets, 18, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->frameWidgets, 18, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->toolPanelList);
-  ConstructArrayElements(editor->toolPanel, 9, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->toolPanel, 9, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->slidePanel);
-  ConstructArrayElements(editor->slideWidgets, 6, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->slideWidgets, 6, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->playerList);
-  ConstructArrayElements(editor->playerFrames, 4, sizeof(GraphicsWidgetList), ConstructDisplayContainerB, DestructDisplayContainer);
-  ConstructArrayElements(editor->widgetsF358, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->objectFrameSprites, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->widgetsFED8, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->widgets10498, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->widgets10A58, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->playerFrames, 4, sizeof(GraphicsWidgetList), ConstructDisplayContainerB, DestructDisplayContainer);
+  __cxa_vec_ctor(editor->widgetsF358, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->objectFrameSprites, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgetsFED8, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets10498, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets10A58, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructSpriteB(editor->widgets11018);
   ConstructSpriteB(&editor->widgets11018[1]);
   ConstructSpriteB(&editor->widgets11018[2]);
   ConstructSpriteB(&editor->widgets11018[3]);
   ConstructDisplayContainerB(&editor->subPanelList);
-  ConstructArrayElements(editor->subPanelWidgets, 3, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->subPanelWidgets, 3, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->textColorList);
-  ConstructArrayElements(editor->textColorWidgets, 15, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->textColorWidgets, 15, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->fontList);
-  ConstructArrayElements(editor->fontWidgets, 9, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->fontWidgets, 9, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->speedList);
-  ConstructArrayElements(editor->speedWidgets, 7, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->speedWidgets, 7, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->pickerList);
-  ConstructArrayElements(editor->pickerWidgets, 37, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->pickerWidgets, 37, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->pickerAnimationPanel);
-  ConstructArrayElements(editor->lists180F8, 4, sizeof(GraphicsWidgetList), ConstructDisplayContainerB, DestructDisplayContainer);
-  ConstructArrayElements(editor->widgets18458, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->framePreviewSprites, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->widgets18FD8, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->widgets19598, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->lists180F8, 4, sizeof(GraphicsWidgetList), ConstructDisplayContainerB, DestructDisplayContainer);
+  __cxa_vec_ctor(editor->widgets18458, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->framePreviewSprites, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets18FD8, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets19598, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructSpriteB(&editor->widget19B58);
   ConstructDisplayContainerB(&editor->pickerFramePanel);
-  ConstructArrayElements(editor->pickerFrameSlots, 4, sizeof(GraphicsWidgetList), ConstructDisplayContainerB, DestructDisplayContainer);
-  ConstructArrayElements(editor->widgets1A100, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->pickerFrames, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->widgets1AC80, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(editor->widgets1B240, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->pickerFrameSlots, 4, sizeof(GraphicsWidgetList), ConstructDisplayContainerB, DestructDisplayContainer);
+  __cxa_vec_ctor(editor->widgets1A100, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->pickerFrames, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets1AC80, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->widgets1B240, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructSpriteB(&editor->widget1B800);
   ConstructDisplayObjectB(&editor->canvasControl);
   ConstructMask(editor->canvasControl.object);
@@ -175,7 +175,7 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
   ConstructSpriteB(&editor->toolCursors[2]);
   ConstructSpriteB(&editor->toolCursors[3]);
   ConstructSpriteB(&editor->toolCursors[4]);
-  ConstructArrayElements(editor->sweepWidgets, 2, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->sweepWidgets, 2, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
 
   /* the canvases and the layers that show them */
   layer = editor->mainLayers;
@@ -190,14 +190,14 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
     subLayer++;
   } while (subLayer < background);
   InitTileLayer(background);
-  ConstructArrayElements(editor->canvas, 8, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
-  ConstructArrayElements(editor->mainCanvas, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
-  ConstructArrayElements(editor->subCanvas, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
+  __cxa_vec_ctor(editor->canvas, 8, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
+  __cxa_vec_ctor(editor->mainCanvas, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
+  __cxa_vec_ctor(editor->subCanvas, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
   ConstructBitmapData(&editor->backgroundCanvas);
-  ConstructArrayElements(editor->framesWithoutSelection, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
+  __cxa_vec_ctor(editor->framesWithoutSelection, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
   ConstructBitmapData(&editor->backgroundUnderObject);
-  ConstructArrayElements(editor->loadedFrames, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
-  ConstructArrayElements(editor->frameBackups, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
+  __cxa_vec_ctor(editor->loadedFrames, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
+  __cxa_vec_ctor(editor->frameBackups, 4, sizeof(GraphicsCanvas), ConstructBitmapData, DestructBitmapData);
 
   editor->heap24C8 = 0;
   editor->heap24CC = 0;

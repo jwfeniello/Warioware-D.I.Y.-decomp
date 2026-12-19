@@ -10,7 +10,7 @@
 #define Transfer_AddFriendRecord target_0202669c
 #define Transfer_IsFriendMutual target_02026634
 #define Transfer_DeleteFriend target_020266d4
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define CountRegisteredFriend target_021f8634
 #define SaveFriendRoster target_021f8284
 #define MemClear target_020b68d0
@@ -42,7 +42,7 @@ int Transfer_FindFriendIndex(unsigned char *worker, TransferFriend *),
     Transfer_IsFriendMutual(unsigned char *worker, int friendIndex);
 void Transfer_SetFriendAt(unsigned char *worker, TransferFriend *, int friendIndex),
     Transfer_DeleteFriend(unsigned char *worker, int friendIndex), /* deletes the friend */
-    MemCopyAsm(unsigned char *, unsigned char *, int), CountRegisteredFriend(CenterScene *),
+    MI_CpuCopy8(unsigned char *, unsigned char *, int), CountRegisteredFriend(CenterScene *),
     SaveFriendRoster(CenterScene *), MemClear(unsigned char *, int),
     SetMessageArg(MenuTextBuffer *, int, unsigned char *), ExpandTextMarkers(MenuTextBuffer *, unsigned char *),
     ShowWindowText(CenterScene *, unsigned char *, MenuWidget *, BgLayer *),
@@ -67,7 +67,7 @@ extern "C" void RegisterPartner(CenterScene *scene) {
     old = -1;
   if (old < 0 && current < 0) {
     if (!Transfer_AddFriendRecord(worker, &CENTER_WIFI->partnerToken, &index, friendIndex, 0)) {
-      MemCopyAsm((unsigned char *)scene->partnerName,
+      MI_CpuCopy8((unsigned char *)scene->partnerName,
                       (unsigned char *)gCenterWork + CENTER_FRIEND_NAMES_OFFSET + friendIndex * SAVE_NAME_BYTES,
                       SAVE_NAME_BYTES);
       CountRegisteredFriend(scene);

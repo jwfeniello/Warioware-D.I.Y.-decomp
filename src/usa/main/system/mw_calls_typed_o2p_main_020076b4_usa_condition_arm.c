@@ -3,7 +3,7 @@
 #define RetryCardCommandB5 target_020038a0
 #define ReadCardNandStatusBits target_02003acc
 #define AcquireDeviceLock target_02007780
-#define UnlockCartridge target_02092b9c
+#define OS_UnlockCard target_02092b9c
 /* NAMES END */
 #include "wwdiy/system.h"
 typedef unsigned int u32;
@@ -12,7 +12,7 @@ typedef int s32;
 extern s32 RetryCardCommandB5();
 extern s32 ReadCardNandStatusBits();
 extern void AcquireDeviceLock();
-extern void UnlockCartridge();
+extern void OS_UnlockCard();
 
 /* Checks the save chip (ReadCardNandStatusBits under the card lock) and,
  * while it reports a problem, tries a 0xB5 recovery (RetryCardCommandB5),
@@ -27,11 +27,11 @@ int RetryCardOperation(BackupDevice *device)
   for (i = 0; i < BACKUP_RETRIES; i = i + 1) {
     AcquireDeviceLock(device);
     status = ReadCardNandStatusBits();
-    UnlockCartridge((u32)device->lockId & 0xffff);
+    OS_UnlockCard((u32)device->lockId & 0xffff);
     if (status == 0) break;
     AcquireDeviceLock(device);
     RetryCardCommandB5();
-    UnlockCartridge((u32)device->lockId & 0xffff);
+    OS_UnlockCard((u32)device->lockId & 0xffff);
   }
   {
       int good;

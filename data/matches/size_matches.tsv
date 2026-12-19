@@ -61,7 +61,7 @@ eur	main	func_020459b0	0x20459b0	arm	36	main_02044d8c_usa_call
 usa	main	func_02046620	0x2046620	arm	108	main_02046620_usa_call
 usa	main	func_0204668c	0x204668c	arm	116	main_0204668c_usa_call
 usa	main	func_02046700	0x2046700	arm	76	main_02046700_usa_call
-usa	main	func_02083ca4	0x2083ca4	arm	40	main_02083ca4_usa_call
+usa	main	count_digits	0x2083ca4	arm	40	main_02083ca4_usa_call
 eur	main	func_020848c8	0x20848c8	arm	40	main_02083ca4_usa_call
 usa	main	func_020896ec	0x20896ec	arm	28	main_020896ec_usa_call
 eur	main	func_0208a310	0x208a310	arm	28	main_020896ec_usa_call

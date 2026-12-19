@@ -7,7 +7,7 @@
 #define GetGameSongPan target_02031570
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
 #define GetGameSongNote target_02031538
@@ -31,7 +31,7 @@ int GetGameSongNote(u8 *game, int track, int step),
 u8 GetGameSongPan(u8 *game, int track);
 // (handle, player, bank, priority, sequence archive, index in the archive)
 void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
-    SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
+    NNS_SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
     NNS_SndPlayerSetTrackPitch(u8 *, int, int);
 }
 
@@ -67,7 +67,7 @@ extern "C" void PlayMicrogameMusicStep(MicrogameDisplay *display, int step,
         pan = 4 - pan;
       if (pan > PAN_LAST)
         pan = PAN_LAST;
-      SndPlayerSetTrackPan(display->notePlayers[track], ALL_TRACKS, gMusicPanLevels[pan]);
+      NNS_SndPlayerSetTrackPan(display->notePlayers[track], ALL_TRACKS, gMusicPanLevels[pan]);
       int pitch = ((tempo * DISPLAY_PITCH_PER_TEMPO) / MICROGAME_TEMPO_BASE - DISPLAY_PITCH_PER_TEMPO) &
                   ~(DISPLAY_SEMITONE - 1);
       NNS_SndPlayerSetTempoRatio(display->notePlayers[track], speed);
@@ -88,7 +88,7 @@ extern "C" void PlayMicrogameMusicStep(MicrogameDisplay *display, int step,
         pan = 4 - pan;
       if (pan > PAN_LAST)
         pan = PAN_LAST;
-      SndPlayerSetTrackPan(handle, ALL_TRACKS, gMusicPanLevels[pan]);
+      NNS_SndPlayerSetTrackPan(handle, ALL_TRACKS, gMusicPanLevels[pan]);
       int pitch = ((tempo * DISPLAY_PITCH_PER_TEMPO) / MICROGAME_TEMPO_BASE - DISPLAY_PITCH_PER_TEMPO) &
                   ~(DISPLAY_SEMITONE - 1);
       NNS_SndPlayerSetTempoRatio(handle, speed);

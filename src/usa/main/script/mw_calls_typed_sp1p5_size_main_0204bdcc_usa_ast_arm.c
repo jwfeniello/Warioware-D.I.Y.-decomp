@@ -4,7 +4,7 @@
 #define GetMessageString target_0200c3cc
 #define SetMessageWindowText target_02043ae4
 #define ReadScriptS32 target_0204ce94
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 /* NAMES END */
 #include "wwdiy/event_script.h"
 
@@ -13,7 +13,7 @@ extern int gMessageBank;
 extern int GetMessageString();
 extern int SetMessageWindowText();
 extern int ReadScriptS32();
-extern int DynamicCast();
+extern int __dynamic_cast();
 extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoIMenuBase;
 extern unsigned int gScriptOperands;
@@ -30,7 +30,7 @@ int ScriptCmdWindowMessage(EventProc *proc)
 
     scene = proc->list.parent;
     if (scene != 0) {
-        scene = (SceneBase *)DynamicCast(scene, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, DYNAMIC_CAST_NO_HINT);
+        scene = (SceneBase *)__dynamic_cast(scene, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, DYNAMIC_CAST_NO_HINT);
     }
     if (scene == 0) {
         return 1;

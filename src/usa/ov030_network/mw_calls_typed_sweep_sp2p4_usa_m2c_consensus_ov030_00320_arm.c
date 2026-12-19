@@ -1,128 +1,113 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FillWords_02095524 target_02095524
-#define Fill16 target_020954c8
+#define DWCi_ResetMatchParam ov030_0221c7b4_usa_m2c_consensus_sweep_sp2p4_natural
+#define DWCi_GetMatchCnt target_02221b20
+#define MIi_CpuClear32 target_02095524
+#define DWCi_SetMatchStatus target_02221b30
+#define MIi_CpuClear16 target_020954c8
 #define DWCi_GetMathRand32 target_02216e1c
 #define MI_CpuFill8 target_0209561c
+#define DWCi_ClearOwnAID target_02217b2c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
 s32 DWCi_GetMathRand32(s32);
-void * target_02221b20(void);
-void Fill16(s16, M2C_UNK *, s32);
-void FillWords_02095524(s32, void *, s32);
+MatchControl *DWCi_GetMatchCnt(void);
+void MIi_CpuClear16(s16, u16 *, s32);
+void MIi_CpuClear32(s32, void *, s32);
 void MI_CpuFill8(u32, s32, u32);
-void target_02217b2c(void);
-void target_02221b30(s32);
+void DWCi_ClearOwnAID(void);
+void DWCi_SetMatchStatus(s32);
 
-void ov030_0221c7b4_usa_m2c_consensus_sweep_sp2p4_natural(s32 arg0) {
-    void *temp_r0;
-    void *temp_r0_2;
-    void *temp_r0_3;
-    void *temp_r0_4;
-    void *temp_r0_5;
-    void *temp_r0_6;
-    void *temp_r0_7;
-    void *temp_r4;
-    void *temp_r5;
+/* A 64-bit tick, cleared as two words of the same control block. */
+#define CLEAR_TICK(field)          \
+    match = DWCi_GetMatchCnt();    \
+    match->field[0] = 0;           \
+    match->field[1] = 0
 
-    M2C_FIELD(target_02221b20(), s8 *, 0xC) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x17C) = 0;
-    temp_r5 = target_02221b20();
-    M2C_FIELD(temp_r5, s16 *, 0x17E) = (s16) DWCi_GetMathRand32(0x10000);
-    M2C_FIELD(target_02221b20(), s32 *, 0x180) = 0;
-    temp_r0 = target_02221b20();
-    M2C_FIELD(temp_r0, s32 *, 0x184) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x188) = 0;
-    temp_r0_2 = target_02221b20();
-    M2C_FIELD(temp_r0_2, s32 *, 0x18C) = 0;
-    M2C_FIELD(temp_r0_2, s32 *, 0x190) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1A4) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1A9) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1AA) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1AB) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1AC) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1A7) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1A8) = 0;
-    M2C_FIELD(target_02221b20(), s16 *, 0x1B2) = 0;
-    M2C_FIELD(target_02221b20(), s16 *, 0x1B4) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x1B8) = 0;
-    temp_r0_3 = target_02221b20();
-    M2C_FIELD(temp_r0_3, s32 *, 0x1E0) = 0;
-    M2C_FIELD(temp_r0_3, s32 *, 0x1E4) = 0;
-    temp_r0_4 = target_02221b20();
-    M2C_FIELD(temp_r0_4, s32 *, 0x1F0) = 0;
-    M2C_FIELD(temp_r0_4, s32 *, 0x1F4) = 0;
-    FillWords_02095524(0, target_02221b20() + 0x3CC, 0x98);
-    if (arg0 == 2) {
-        temp_r4 = target_02221b20();
-        M2C_FIELD(temp_r4, u8 *, 0x14) = (u8) M2C_FIELD(target_02221b20(), u8 *, 0xD);
-        if (M2C_FIELD(target_02221b20(), u8 *, 0x15) == 3) {
-            target_02221b30(1);
+/* Sets the matchmaking back: wholly (0), to begin again (1), or to go on
+ * with the players that are there (2). */
+void DWCi_ResetMatchParam(s32 level) {
+    MatchControl *match;
+    MatchControl *cookieMatch;
+    MatchControl *countMatch;
+
+    DWCi_GetMatchCnt()->gt2ConnectCount = 0;
+    DWCi_GetMatchCnt()->natNegRecvCount = 0;
+    cookieMatch = DWCi_GetMatchCnt();
+    cookieMatch->natNegCookieRandom = (s16) DWCi_GetMathRand32(0x10000);
+    DWCi_GetMatchCnt()->natNegLastCookie = 0;
+    CLEAR_TICK(natNegFailedTime);
+    CLEAR_TICK(natNegFinishTime);
+    DWCi_GetMatchCnt()->clientLinkProgress = 0;
+    DWCi_GetMatchCnt()->cancelState = 0;
+    DWCi_GetMatchCnt()->scReserveRetryCount = 0;
+    DWCi_GetMatchCnt()->synResendCount = 0;
+    DWCi_GetMatchCnt()->cancelSynResendCount = 0;
+    DWCi_GetMatchCnt()->reserveWaitCount = 0;
+    DWCi_GetMatchCnt()->closeState = 0;
+    DWCi_GetMatchCnt()->cancelBaseLatency = 0;
+    DWCi_GetMatchCnt()->searchPort = 0;
+    DWCi_GetMatchCnt()->searchIp = 0;
+    CLEAR_TICK(lastSynSent);
+    CLEAR_TICK(closedTime);
+    MIi_CpuClear32(0, &DWCi_GetMatchCnt()->command, sizeof(MatchCommand));
+    if (level == 2) {
+        countMatch = DWCi_GetMatchCnt();
+        countMatch->natNegFinishCount = DWCi_GetMatchCnt()->connectionCount;
+        if (DWCi_GetMatchCnt()->matchType == MATCH_TYPE_SC_CLIENT) {
+            DWCi_SetMatchStatus(MATCH_STATE_CL_WAITING);
             return;
         }
-        if (M2C_FIELD(target_02221b20(), u8 *, 0x15) != 2) {
+        if (DWCi_GetMatchCnt()->matchType != MATCH_TYPE_SC_SERVER) {
             return;
         }
-        target_02221b30(0xA);
+        DWCi_SetMatchStatus(MATCH_STATE_SV_WAITING);
         return;
     }
-    M2C_FIELD(target_02221b20(), s8 *, 0xD) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0xE) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x14) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x17) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x20) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0xE8) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1A5) = 0;
-    M2C_FIELD(target_02221b20(), s16 *, 0x1B0) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x1BC) = 0;
-    temp_r0_5 = target_02221b20();
-    M2C_FIELD(temp_r0_5, s32 *, 0x1C0) = 0;
-    M2C_FIELD(temp_r0_5, s32 *, 0x1C4) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x1C8) = 0;
-    temp_r0_6 = target_02221b20();
-    M2C_FIELD(temp_r0_6, s32 *, 0x1CC) = 0;
-    M2C_FIELD(temp_r0_6, s32 *, 0x1D0) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x1D4) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x204) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x208) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x2F0) = 0;
-    target_02217b2c();
-    FillWords_02095524(0, target_02221b20() + 0x24, 0x80);
-    Fill16(0, target_02221b20() + 0xA4, 0x40);
-    FillWords_02095524(0, target_02221b20() + 0xF4, 0x80);
-    FillWords_02095524(0, target_02221b20() + 0x194, 0xC);
-    FillWords_02095524(0, target_02221b20() + 0x210, 0x80);
-    Fill16(0, target_02221b20() + 0x290, 0x40);
-    MI_CpuFill8(target_02221b20() + 0x2D0, 0, 0x20U);
-    FillWords_02095524(0, target_02221b20() + 0x348, 0x84);
-    if (arg0 == 1) {
-        if (M2C_FIELD(target_02221b20(), u8 *, 0x15) == 0) {
-            target_02221b30(3);
+    DWCi_GetMatchCnt()->connectionCount = 0;
+    DWCi_GetMatchCnt()->validConnectionCount = 0;
+    DWCi_GetMatchCnt()->natNegFinishCount = 0;
+    DWCi_GetMatchCnt()->isReserved = 0;
+    DWCi_GetMatchCnt()->reservedProfileId = 0;
+    DWCi_GetMatchCnt()->serverUpdateFlag = 0;
+    DWCi_GetMatchCnt()->friendNo = 0;
+    DWCi_GetMatchCnt()->baseLatency = 0;
+    DWCi_GetMatchCnt()->commandResendFlag = 0;
+    CLEAR_TICK(commandResendTick);
+    DWCi_GetMatchCnt()->commandTimeout = 0;
+    CLEAR_TICK(commandTimeoutStart);
+    DWCi_GetMatchCnt()->synAckBits = 0;
+    DWCi_GetMatchCnt()->requestProfileId = 0;
+    DWCi_GetMatchCnt()->priorProfileId = 0;
+    DWCi_GetMatchCnt()->validAidBits = 0;
+    DWCi_ClearOwnAID();
+    MIi_CpuClear32(0, DWCi_GetMatchCnt()->serverIps, 0x80);
+    MIi_CpuClear16(0, DWCi_GetMatchCnt()->serverPorts, 0x40);
+    MIi_CpuClear32(0, DWCi_GetMatchCnt()->serverProfileIds, 0x80);
+    MIi_CpuClear32(0, &DWCi_GetMatchCnt()->natNeg, sizeof(NatNegInfo));
+    MIi_CpuClear32(0, DWCi_GetMatchCnt()->ips, 0x80);
+    MIi_CpuClear16(0, DWCi_GetMatchCnt()->ports, 0x40);
+    MI_CpuFill8((u32) DWCi_GetMatchCnt()->aids, 0, 0x20U);
+    MIi_CpuClear32(0, DWCi_GetMatchCnt()->serverDataBackup, 0x84);
+    if (level == 1) {
+        if (DWCi_GetMatchCnt()->matchType == MATCH_TYPE_ANYBODY) {
+            DWCi_SetMatchStatus(MATCH_STATE_CL_SEARCH_HOST);
             return;
         }
-        if (M2C_FIELD(target_02221b20(), u8 *, 0x15) != 1) {
+        if (DWCi_GetMatchCnt()->matchType != MATCH_TYPE_FRIEND) {
             return;
         }
-        target_02221b30(4);
+        DWCi_SetMatchStatus(MATCH_STATE_CL_WAIT_RESV);
         return;
     }
-    M2C_FIELD(target_02221b20(), s8 *, 0x15) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x16) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x18) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x20C) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1A6) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1AE) = 0;
-    M2C_FIELD(target_02221b20(), s8 *, 0x1AD) = 0;
-    temp_r0_7 = target_02221b20();
-    M2C_FIELD(temp_r0_7, s32 *, 0x1F8) = 0;
-    M2C_FIELD(temp_r0_7, s32 *, 0x1FC) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x46C) = 0;
-    M2C_FIELD(target_02221b20(), s32 *, 0x470) = 0;
+    DWCi_GetMatchCnt()->matchType = MATCH_TYPE_ANYBODY;
+    DWCi_GetMatchCnt()->wantedCount = 0;
+    DWCi_GetMatchCnt()->qr2ShutdownFlag = 0;
+    DWCi_GetMatchCnt()->eventProfileId = 0;
+    DWCi_GetMatchCnt()->distantFriend = 0;
+    DWCi_GetMatchCnt()->stopScFlag = 0;
+    DWCi_GetMatchCnt()->clientWaitTimeouts = 0;
+    CLEAR_TICK(clientWaitTime);
+    DWCi_GetMatchCnt()->newClientCallback = 0;
+    DWCi_GetMatchCnt()->newClientParam = 0;
 }
-

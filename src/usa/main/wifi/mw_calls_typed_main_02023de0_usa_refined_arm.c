@@ -1,8 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConnectInternetStep main_02023de0_usa_refined
 #define EndLevelStep target_02023524
+#define DWC_CleanupInet target_02216230
 #define PollErrorFlags target_0202359c
 #define DWC_CheckInet target_02215ee8
+#define DWC_GetInetStatus target_0221605c
+#define DWC_CleanupInetAsync target_022162bc
 #define ClearTransferError target_02023970
 /* NAMES END */
 typedef unsigned int u32;
@@ -18,12 +21,12 @@ typedef s32 M2C_UNK;
 M2C_UNK target_02215d24();
 M2C_UNK target_02215d88();
 M2C_UNK target_02215dd8();
-M2C_UNK target_02216230();
+M2C_UNK DWC_CleanupInet();
 extern s32 EndLevelStep();
 extern s32 PollErrorFlags();
 s32 DWC_CheckInet();
-s32 target_0221605c();
-s32 target_022162bc();
+s32 DWC_GetInetStatus();
+s32 DWC_CleanupInetAsync();
 void ClearTransferError();
 
 /* The step routine of the move from level 0 to level 1 (connecting to the
@@ -77,7 +80,7 @@ void ConnectInternetStep(TransferWorker *worker) {
         finished = 0;
         break;
     case 3:
-        if (target_022162bc() != 0) {
+        if (DWC_CleanupInetAsync() != 0) {
             worker->inetStarted = 0U;
         } else {
             poll = 0;
@@ -105,8 +108,8 @@ void ConnectInternetStep(TransferWorker *worker) {
     if (aborting == 0) {
         return;
     }
-    if ((worker->inetStarted != 0) && (target_0221605c() != 2)) {
-        target_02216230();
+    if ((worker->inetStarted != 0) && (DWC_GetInetStatus() != 2)) {
+        DWC_CleanupInet();
         worker->inetStarted = 0U;
     }
     if (worker->inetStarted != 0) {

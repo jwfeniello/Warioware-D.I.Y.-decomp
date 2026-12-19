@@ -1,33 +1,20 @@
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_TPlGet ov030_02244004_usa_DWCi_TPlGet
+#define gDwcUtilInput target_022557ec
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-struct Point {
-    u16 x, y;
-};
-
-struct Input {
-    char pad[0x28];
-    struct Point pressed, released;
-    char tail[8];
-    unsigned char active : 1;
-};
-
-struct State {
-    u8 folded;
-    struct Input *input;
-};
-extern struct State target_022557ec;
-
-u8 ov030_02244004_usa_DWCi_TPlGet(struct Point *pos) {
-    struct Input *input;
-    if ((*(volatile u16 *)0x027fffa8 & 0x8000) >> 15)
+/* Where the pen is, or where it was last. Returns whether it is down. */
+u8 DWCi_TPlGet(UtilPoint *point)
+{
+    UtilInput *input;
+    if ((SHARED_KEYS & SHARED_KEYS_LID) >> 15)
         return 0;
-    input = target_022557ec.input;
-    if (!target_022557ec.input->active) {
-        *pos = target_022557ec.input->released;
+    input = gDwcUtilInput.input;
+    if (!gDwcUtilInput.input->touching) {
+        *point = gDwcUtilInput.input->prevPoint;
         return 0;
     }
-    *pos = target_022557ec.input->pressed;
+    *point = gDwcUtilInput.input->point;
     return 1;
 }

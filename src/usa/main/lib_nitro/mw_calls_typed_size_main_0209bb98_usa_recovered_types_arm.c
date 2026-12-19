@@ -1,30 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RunWithSwappedHandler main_0209bb98_usa_recovered_types
-#define StoreIfNonNullAndReturn target_0209b674
-#define CallWithTempHandler target_0209bb44
-#define WaitForPendingCardOps target_0209b588
-#define WaitForPendingInterrupts target_0209b5c8
+#define PMi_ForceToPowerOff main_0209bb98_usa_recovered_types
+#define gPMWaitBusy target_020c7fb4
+#define PMi_DummyCallback target_0209b674
+#define PM_ForceToPowerOffAsync target_0209bb44
+#define PMi_WaitBusy target_0209b588
+#define PMi_WaitBusyIrqMasked target_0209b5c8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/nitro_libs.h"
 
-extern M2C_UNK StoreIfNonNullAndReturn;
-extern u32 target_020c7fb4[];
-s32 CallWithTempHandler();
-void WaitForPendingCardOps();
-void WaitForPendingInterrupts();
+extern void PMi_DummyCallback(u32 result, void *arg);
+extern u32 PM_ForceToPowerOffAsync(void (*callback)(u32, void *), void *arg);
+extern void PMi_WaitBusy(void);
+extern void PMi_WaitBusyIrqMasked(void);
+extern void (*gPMWaitBusy)(void);
 
-s32 RunWithSwappedHandler(void) {
-    s32 sp0;
-    s32 temp_r0;
+/* Asks for the power-off and waits for the answer; 0 is success. */
+u32 PMi_ForceToPowerOff(void) {
+    u32 result;
+    u32 sent = PM_ForceToPowerOffAsync(PMi_DummyCallback, &result);
 
-    temp_r0 = CallWithTempHandler(&StoreIfNonNullAndReturn, &sp0);
-    if (temp_r0 != 0) {
-        return temp_r0;
+    if (sent != 0) {
+        return sent;
     }
-    *target_020c7fb4 = (u32) WaitForPendingInterrupts;
-    ((void (*)(void))*target_020c7fb4)();
-    *target_020c7fb4 = (u32) WaitForPendingCardOps;
-    return sp0;
+    gPMWaitBusy = PMi_WaitBusyIrqMasked;
+    gPMWaitBusy();
+    gPMWaitBusy = PMi_WaitBusy;
+    return result;
 }

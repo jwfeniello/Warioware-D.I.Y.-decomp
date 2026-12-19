@@ -1,108 +1,121 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define TailCall_0209fee0 main_020a0828_usa_m2c
+#define WM_EndKeySharing main_020a0828_usa_m2c
 #define MBi_CommChangeParentState main_020a0ce4_usa_m2c
-#define SendWirelessCommand19 main_020a09dc_usa_m2c
+#define WM_SetBeaconIndication main_020a09dc_usa_m2c
 #define MBi_ReadSegmentHeader main_020a23d8_usa_m2c
-#define SendParam0D main_020a1ec8_usa_m2c
-#define IsValidChannel main_020a1eac_usa_m2c
+#define MBi_CommCallParentError main_020a1ec8_usa_m2c
+#define IsChildAidValid main_020a1eac_usa_m2c
 #define MBi_CommChangeParentStateCallbackOnly target_020a0d30
 #define MI_CpuFill8 target_0209561c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define WMi_SetCallbackTable target_0209e060
-#define WM_EndDataSharing target_0209fee0
 #define WMi_SendCommand target_0209e0d0
 #define WMi_CheckIdle target_0209e218
+#define WM_EndDataSharing target_0209fee0
+#define gMBParentWork target_021dd62c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- MI_CpuFill8();
- MemCopyAsm();
- WMi_SetCallbackTable();
- WM_EndDataSharing();
- MBi_CommChangeParentStateCallbackOnly();
-extern s32 *target_021dd62c;
-s32 WMi_SendCommand();
-s32 WMi_CheckIdle();
-s32 target_020a1eac();
+/* The build links calls inside this file by address, so they need a name of
+ * their own. */
+#define IsChildAidValid_call target_020a1eac
 
-void TailCall_0209fee0(void) {
-    WM_EndDataSharing();
+extern void MI_CpuFill8(void *destination, int value, u32 size);
+extern void MI_CpuCopy8(const void *source, void *destination, u32 size);
+extern void WMi_SetCallbackTable(int api, void (*callback)());
+extern int WMi_SendCommand(int api, int argumentCount, ...);
+extern int WMi_CheckIdle(void);
+extern int WM_EndDataSharing(void *info);
+extern void MBi_CommChangeParentStateCallbackOnly(u16 child, int state, void *arg);
+extern MBParentWork *gMBParentWork;
+
+int WM_EndKeySharing(void *info) {
+    return WM_EndDataSharing(info);
 }
 
-void MBi_CommChangeParentState(u16 arg0, s32 arg1, u16 *arg2) {
-    if (target_020a1eac() != 0) {
-        M2C_FIELD(&target_021dd62c[arg0 - 1], s32 *, 0x14E8) = arg1;
+BOOL IsChildAidValid_call(u16 child);
+
+/* Download play: a child came to another state. Remembers it and tells the
+ * program. */
+void MBi_CommChangeParentState(u16 child, int state, void *arg) {
+    if (IsChildAidValid_call(child)) {
+        gMBParentWork->childStates[child - 1] = state;
     }
-    MBi_CommChangeParentStateCallbackOnly(arg0, arg1, arg2);
+    MBi_CommChangeParentStateCallbackOnly(child, state, arg);
 }
 
-s32 SendWirelessCommand19(M2C_UNK arg0, u32 arg1) {
-    s32 temp_r0;
-    s32 var_r0;
+/* Whether beacons of other sessions are reported while connected. */
+int WM_SetBeaconIndication(void (*callback)(), u32 on) {
+    int result = WMi_CheckIdle();
 
-    temp_r0 = WMi_CheckIdle();
-    if (temp_r0 != 0) {
-        return temp_r0;
+    if (result != WM_ERRCODE_SUCCESS) {
+        return result;
     }
-    if ((arg1 != 0) && (arg1 != 1)) {
-        return 6;
+    if (on != 0 && on != 1) {
+        return WM_ERRCODE_INVALID_PARAM;
     }
-    WMi_SetCallbackTable(0x19, arg0);
-    var_r0 = WMi_SendCommand(0x19, 1, arg1);
-    if (var_r0 == 0) {
-        var_r0 = 2;
+    WMi_SetCallbackTable(WM_APIID_SET_BEACON_IND, callback);
+    result = WMi_SendCommand(WM_APIID_SET_BEACON_IND, 1, on);
+    if (result == WM_ERRCODE_SUCCESS) {
+        result = WM_ERRCODE_OPERATING;
     }
-    return var_r0;
+    return result;
 }
 
-void MBi_ReadSegmentHeader(u32 *arg0, u32 arg1, u32 arg2, s32 arg3) {
-    u32 temp_ip;
-    u32 temp_r1;
-    u32 var_lr;
-    u32 var_r2;
+/* A piece of the program to send, in memory. Addresses are offsets in the ROM
+ * added to `source` and `destination`. */
+typedef struct MBSegmentHeaderInfo {
+    u32 start;                     /* 0x00 ROM offset of the piece */
+    u32 source;                    /* 0x04 */
+    u32 destination;               /* 0x08 */
+    u32 size;                      /* 0x0C */
+} MBSegmentHeaderInfo;
 
-    var_r2 = arg2;
-    var_lr = arg1;
-    temp_ip = M2C_FIELD(arg0, u32 *, 0);
-    if (var_lr < 0x4000U) {
-        var_lr = 0x4000;
+/* The part of the ROM that cannot be read from the card like the rest. */
+#define MB_SEGMENT_HEADER_MIN 0x4000
+#define MB_SEGMENT_HEADER_MAX 0x8000
+
+/* Copies (or with `clear` zeroes) what [top, bottom), the piece and that part
+ * of the ROM have in common. */
+void MBi_ReadSegmentHeader(MBSegmentHeaderInfo *info, u32 top, u32 bottom, BOOL clear) {
+    u32 start = info->start;
+    u32 end;
+
+    if (top < MB_SEGMENT_HEADER_MIN) {
+        top = MB_SEGMENT_HEADER_MIN;
     }
-    if (var_r2 > 0x8000U) {
-        var_r2 = 0x8000;
+    if (bottom > MB_SEGMENT_HEADER_MAX) {
+        bottom = MB_SEGMENT_HEADER_MAX;
     }
-    temp_r1 = temp_ip + M2C_FIELD(arg0, s32 *, 0xC);
-    if (var_lr < temp_ip) {
-        var_lr = temp_ip;
+    end = start + info->size;
+    if (top < start) {
+        top = start;
     }
-    if (var_r2 > temp_r1) {
-        var_r2 = temp_r1;
+    if (bottom > end) {
+        bottom = end;
     }
-    if (var_lr >= var_r2) {
+    if (top >= bottom) {
         return;
     }
-    if (arg3 != 0) {
-        MI_CpuFill8(M2C_FIELD(arg0, s32 *, 8) + var_lr, 0, var_r2 - var_lr);
+    if (clear) {
+        MI_CpuFill8((void *)(info->destination + top), 0, bottom - top);
         return;
     }
-    MemCopyAsm(M2C_FIELD(arg0, s32 *, 4) + var_lr, M2C_FIELD(arg0, s32 *, 8) + var_lr, var_r2 - var_lr);
+    MI_CpuCopy8((void *)(info->source + top), (void *)(info->destination + top), bottom - top);
 }
 
-void SendParam0D(u16 arg0, u16 arg1) {
-    u16 sp0;
+#define MB_CHILD_STATE_ERROR 13
 
-    sp0 = arg1;
-    MBi_CommChangeParentStateCallbackOnly(arg0, 0xD, &sp0);
+/* Reports an error of a child. */
+void MBi_CommCallParentError(u16 child, u16 error) {
+    u16 status = error;
+
+    MBi_CommChangeParentStateCallbackOnly(child, MB_CHILD_STATE_ERROR, &status);
 }
 
-s32 IsValidChannel(u32 arg0) {
-    if ((arg0 >= 1U) && (arg0 <= 0xFU)) {
-        return 1;
+BOOL IsChildAidValid(u16 child) {
+    if (child >= 1 && child <= MB_CHILDREN) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
-

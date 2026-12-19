@@ -10,7 +10,7 @@
 #define IsExpectedPacket target_02018ba0
 #define GetEncodedRecordSize target_0201bebc
 #define CopyChannelRecord target_020196a0
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned char u8;
@@ -22,7 +22,7 @@ void ResetMpHandle(MpSysRecvHandle *), SetMpRecvTag(MpSysRecvHandle *, U tag),
 U IsExpectedPacket(MpSysRecvHandle *, U packet), GetRecordRecvOffset(MpSysRecvHandle *, U packet),
     GetMpHandlePacketNumber(MpSysRecvHandle *), CopyBoundedBytes(u8 *, U, U, u8 *, U),
     GetEncodedRecordSize(MpSRMgr *, u8 *);
-void CopyChannelRecord(u8 *, u8 *), MemCopyAsm(const void *source, void *destination, U size);
+void CopyChannelRecord(u8 *, u8 *), MI_CpuCopy8(const void *source, void *destination, U size);
 }
 /* std::min, as a reference like the matched code has it. */
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }
@@ -51,7 +51,7 @@ extern "C" void ReceiveRecordPacket(MpSysRecvHandle *receiver, MpPacket *packet,
   amount = smaller(base->size - offset, amount);
   if (!amount)
     MpAssertFailed(1060);
-  MemCopyAsm(packet->payload, receiver->data + offset, amount);
+  MI_CpuCopy8(packet->payload, receiver->data + offset, amount);
   if (base->packetIndex >= base->windowSize)
     MpAssertFailed(1068);
   ++base->packetIndex;

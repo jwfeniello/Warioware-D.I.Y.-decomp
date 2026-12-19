@@ -5,7 +5,7 @@
 #define ScriptCmdRestoreCanvas main_0204a65c_usa_m2c_stackargs_sweep_sp2p4_natural
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCGTGEditor target_020c27f8
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SaveFrameBuffersToBackup target_021f57ac
 #define RestoreFrameBuffersFromBackup target_021f5800
 /* NAMES END */
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK;
 
 extern s32 gTypeInfoCDisplayObject;
 extern s32 gTypeInfoCGTGEditor;
-s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+s32 __dynamic_cast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 void SaveFrameBuffersToBackup(void *);
 void RestoreFrameBuffersFromBackup(void *);
 
@@ -34,7 +34,7 @@ s32 ScriptCmdSaveCanvas(void *arg0) {
 
     var_r0 = M2C_FIELD(arg0, s32 **, 8);
     if (var_r0 != NULL) {
-        var_r0 = (s32 *) DynamicCast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, -1);
+        var_r0 = (s32 *) __dynamic_cast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, -1);
     }
     if (var_r0 == NULL) {
         return 1;
@@ -48,7 +48,7 @@ s32 ScriptCmdRestoreCanvas(void *arg0) {
 
     var_r0 = M2C_FIELD(arg0, s32 **, 8);
     if (var_r0 != NULL) {
-        var_r0 = (s32 *) DynamicCast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, -1);
+        var_r0 = (s32 *) __dynamic_cast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, -1);
     }
     if (var_r0 == NULL) {
         return 1;

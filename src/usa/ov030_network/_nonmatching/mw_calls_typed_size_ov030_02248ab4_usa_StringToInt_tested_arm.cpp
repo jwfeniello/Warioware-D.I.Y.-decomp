@@ -1,10 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StringToInt ov030_02248ab4_usa_StringToInt
-#define SOC_InetAtoN target_0207ac6c
-#define SOCL_Resolve target_0207a228
-#define IntToString_data_0224f09c target_0224f09c
+#define NHTTPi_strToInt ov030_02248ab4_usa_StringToInt
 /* NAMES END */
-typedef unsigned char u8;struct Powers{unsigned value[9];};extern "C"{int SOC_InetAtoN(char*,unsigned*);unsigned SOCL_Resolve(char*);extern Powers IntToString_data_0224f09c;}
-extern "C" int StringToInt(signed char *s,int n){if(n>10)return -1;int started,value,i;started=0;value=0;i=0;
- for(;i<n;i++){int c=s[i];if(started&&(c==' '||!c))break;if(!started&&c==' ')continue;
- if(c<'0'||c>'9')return -1;int old=value;value=c+value*10-'0';started=1;if(old>value)return -1;}return value;}
+#include "wwdiy/dwc_move.h"
+
+/* The value of up to 10 decimal digits, with spaces before and after them; -1
+ * for anything else or a value that is too big. */
+extern "C" int NHTTPi_strToInt(const void *source, int length)
+{
+    const signed char *text = (const signed char *)source;
+    if (length > 10)
+        return -1;
+    int started, value, i;
+    started = 0;
+    value = 0;
+    i = 0;
+    for (; i < length; i++) {
+        int character = text[i];
+        if (started && (character == ' ' || !character))
+            break;
+        if (!started && character == ' ')
+            continue;
+        if (character < '0' || character > '9')
+            return -1;
+        int old = value;
+        value = character + value * 10 - '0';
+        started = 1;
+        if (old > value)
+            return -1;
+    }
+    return value;
+}

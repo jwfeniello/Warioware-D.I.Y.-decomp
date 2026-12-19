@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMakerMaticScene ov008_021de7b8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructMakerMaticSceneDeleting ov008_021dea04_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
@@ -28,7 +28,7 @@ void *DestructImageBuffer(void *image);
 void *DestructTilemap(void *tilemap);
 void *DestructSceneBase(void *scene, void *vtables);
 void OperatorDelete_02002878(void *block);
-void DestroyArray(void *array, int count, int size, void *destructor);
+void __cxa_vec_cleanup(void *array, int count, int size, void *destructor);
 void ReleaseSceneResources_021dfc30(MakerMatic *scene);
 
 /* The vtables of the scene class: vtable_CStudio_021e5978 for the scene,
@@ -56,21 +56,21 @@ void *DestructMakerMaticScene(MakerMatic *scene) {
     DestructMotion(scene->fade.motion);
     DestructSavingWindow(&scene->promptSprite);
     DestructDisplayContainer(&scene->comicList);
-    DestroyArray(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->patternList);
-    DestroyArray(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->longList);
-    DestroyArray(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->shortList);
-    DestroyArray(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->lengthList);
-    DestroyArray(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->slotList);
-    DestroyArray(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->slotButtonList);
-    DestroyArray(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->list23714);
-    DestroyArray(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->categoryList);
     DestructSoundPlayer(scene->sounds[2]);
     DestructSoundPlayer(scene->sounds[1]);
@@ -80,9 +80,9 @@ void *DestructMakerMaticScene(MakerMatic *scene) {
     DestructTilemap(&scene->windowFrames[1]);
     DestructTilemap(&scene->windowFrames[0]);
     DestructTilemap(&scene->canvasFrame);
-    DestroyArray(scene->comicPanels, MAKERMATIC_COMIC_PANELS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(scene->comicPanels, MAKERMATIC_COMIC_PANELS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructImageBuffer(&scene->messageImage);
-    DestroyArray(scene->thumbnails, MAKERMATIC_SLOTS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(scene->thumbnails, MAKERMATIC_SLOTS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(scene, target_021e5710);
     return scene;
 }
@@ -98,21 +98,21 @@ void *DestructMakerMaticSceneDeleting(MakerMatic *scene) {
     DestructMotion(scene->fade.motion);
     DestructSavingWindow(&scene->promptSprite);
     DestructDisplayContainer(&scene->comicList);
-    DestroyArray(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->patternList);
-    DestroyArray(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->longList);
-    DestroyArray(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->shortList);
-    DestroyArray(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->lengthList);
-    DestroyArray(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->slotList);
-    DestroyArray(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->slotButtonList);
-    DestroyArray(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->list23714);
-    DestroyArray(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
+    __cxa_vec_cleanup(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->categoryList);
     DestructSoundPlayer(scene->sounds[2]);
     DestructSoundPlayer(scene->sounds[1]);
@@ -122,9 +122,9 @@ void *DestructMakerMaticSceneDeleting(MakerMatic *scene) {
     DestructTilemap(&scene->windowFrames[1]);
     DestructTilemap(&scene->windowFrames[0]);
     DestructTilemap(&scene->canvasFrame);
-    DestroyArray(scene->comicPanels, MAKERMATIC_COMIC_PANELS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(scene->comicPanels, MAKERMATIC_COMIC_PANELS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructImageBuffer(&scene->messageImage);
-    DestroyArray(scene->thumbnails, MAKERMATIC_SLOTS, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(scene->thumbnails, MAKERMATIC_SLOTS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(scene, target_021e5710);
     OperatorDelete_02002878(scene);
     return scene;

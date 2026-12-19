@@ -1,4 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define scenesettestconfirm_procInit ov030_0223aaec_usa_call
+#define DWCUtilAutoConnectIntro_WaitDialog ov030_0223abc8_usa_call
+#define scenesettestconfirm_draw ov030_0223ac04_usa_call
+#define DWCUtilAutoConnectIntro_Input ov030_0223ac08_usa_call
+#define scenesettestconfirm_endScene1 ov030_0223ac0c_usa_call
+#define DWCUtilAutoConnectIntro_WaitFadeOut ov030_0223ac40_usa_call
+#define scenesetusbcomplete_procInit ov030_0223ad3c_usa_call
+#define scenesetusbcomplete_procInit1 ov030_0223ad70_usa_call
+#define scenesetusbcomplete_procScene ov030_0223ad94_usa_call
+#define scenesetusbcomplete_draw ov030_0223ada4_usa_call
+#define DWCUtilUsbDone_FadeOut ov030_0223ada8_usa_call
+#define scenesetusbcomplete_endScene1 ov030_0223ade4_usa_call
+#define scenesetusbready_procInit ov030_0223af80_usa_call
+#define scenesetusbready_procInit2 ov030_0223b010_usa_call
+#define scenesetusbready_procScene ov030_0223b038_usa_call
+#define scenesetusbready_input ov030_0223b04c_usa_call
+#define scenesetusbready_draw ov030_0223b084_usa_call
+#define scenesetusbready_endScene ov030_0223b0d8_usa_call
 #define scenesetusbready1_procInit ov030_0223b370_usa_call
 #define scenesetusbready1_procInit2 ov030_0223b3d0_usa_call
 #define scenesetusbready1_procScene ov030_0223b3f8_usa_call
@@ -8,281 +26,243 @@
 #define DWCi_ChangeScene target_0222de28
 #define DWCi_EFFlFade target_022429e0
 #define DWCi_GXlVisible target_022434d0
+#define DWCi_EFFlCheck target_022429bc
 #define DWCi_BTNlSet target_022297a8
 #define DWCi_GXlInvisible target_02243524
+#define DWCi_IPTlCheckTrigger target_02243cbc
+#define scenesettestconfirm_procInit1 target_0223ab40
+#define scenesetusbcomplete_wait target_0223ae54
+#define scenesetusbready_procInit1 target_0223afd4
+#define scenesetusbready_button target_0223b088
+#define scenesetusbready_endScene1 target_0223b0f8
+#define scenesetusbready1_isFold target_0223b214
+#define scenesetusbready1_procInit1 target_0223b3a4
+#define scenesetusbready1_button target_0223b448
+#define scenesetusbready1_endScene1 target_0223b4b4
+#define DWCi_SNDlPlay target_0223d1e0
+#define DWCi_SetParam_ target_0222de38
 #define DWCi_BTNlGet target_02229794
 #define DWCi_BTNlEnable target_02229808
 #define DWCi_BTNlDisable target_02229820
-#define DWCi_SetParam_ target_0222de38
-#define DWCi_SetParam2_ target_0222de74
-#define scenesetusbready_button_0223b088 target_0223b088
-#define scenesetusbready1_button target_0223b448
+#define DWCi_EFFlWait target_02242be0
+#define DWCi_WINlGet target_0223e804
+#define DWCi_WINlEnd target_0223e7c0
+#define DWCi_WINlIsInit target_0223e818
+#define DWCi_SceneSetTest target_0223a368
 #define DWCi_FNTlDeleteBgLcd target_0224312c
+#define DWCi_COMMENTlDelete target_02229dc8
+#define DWCi_SetParam2_ target_0222de74
+#define DWCi_SceneSetTestConfirm target_0223aa28
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/dwc_util.h"
 
-extern int DWCi_BTNlGet();
-extern int DWCi_BTNlSet();
-extern int DWCi_BTNlEnable();
-extern int DWCi_BTNlDisable();
-extern int target_02229dc8();
-extern int DWCi_ChangeScene();
-extern int DWCi_SetParam_();
-extern int DWCi_SetParam2_();
-extern int target_0223ac04();
-extern int target_0223ac08();
-extern int target_0223ada4();
-extern int target_0223ae54();
-extern int target_0223b04c();
-extern int target_0223b084();
-extern int scenesetusbready_button_0223b088();
-extern int target_0223b214();
-extern int target_0223b40c();
-extern int target_0223b444();
-extern int scenesetusbready1_button();
-extern int target_0223d1e0();
-extern int target_0223e7c0();
-extern int target_0223e804();
-extern int target_0223e818();
-extern int target_022429bc();
-extern int DWCi_EFFlFade();
-extern int target_02242be0();
-extern int DWCi_FNTlDeleteBgLcd();
-extern int DWCi_GXlVisible();
-extern int DWCi_GXlInvisible();
-extern int target_02243cbc();
+void scenesettestconfirm_procInit1(void);
+void target_0223ac04(void); /* scenesettestconfirm_draw, below */
+void target_0223ac08(void); /* DWCUtilAutoConnectIntro_Input, below */
+void target_0223ac0c(void); /* scenesettestconfirm_endScene1, below */
+void target_0223ac40(void); /* DWCUtilAutoConnectIntro_WaitFadeOut, below */
+void target_0223ad70(void); /* scenesetusbcomplete_procInit1, below */
+void target_0223ad94(void); /* scenesetusbcomplete_procScene, below */
+void target_0223ada4(void); /* scenesetusbcomplete_draw, below */
+void target_0223ade4(void); /* scenesetusbcomplete_endScene1, below */
+void scenesetusbcomplete_wait(void);
+void scenesetusbready_procInit1(void);
+void target_0223b038(void); /* scenesetusbready_procScene, below */
+void target_0223b04c(void); /* scenesetusbready_input, below */
+void target_0223b084(void); /* scenesetusbready_draw, below */
+void scenesetusbready_button(void);
+void scenesetusbready_endScene1(void);
+int scenesetusbready1_isFold(void);
+void scenesetusbready1_procInit1(void);
+void target_0223b3f8(void); /* scenesetusbready1_procScene, below */
+void target_0223b40c(void); /* scenesetusbready1_input, below */
+void target_0223b444(void); /* scenesetusbready1_draw, below */
+void scenesetusbready1_button(void);
+void scenesetusbready1_endScene1(void);
 
-int ov030_0223aaec_usa_call()
-{
-  DWCi_EFFlFade(2, 1, 1, 8);
-  DWCi_EFFlFade(2, 0, 20, 8);
-  DWCi_GXlVisible(1, 1);
-  DWCi_GXlVisible(0, 20);
-  return DWCi_ChangeScene((int)0x223ab40u);
+/* ---- "Tap OK to start a connection test." (scenesettestconfirm.c) ---- */
+
+/* Fades the page in. */
+void scenesettestconfirm_procInit(void) {
+    DWCi_EFFlFade(DWC_UTIL_FADE_FROM_WHITE, DWC_UTIL_SUB, DWC_UTIL_BG0, DWC_UTIL_FADE_FRAMES);
+    DWCi_EFFlFade(DWC_UTIL_FADE_FROM_WHITE, DWC_UTIL_MAIN, DWC_UTIL_MENU_LAYERS, DWC_UTIL_FADE_FRAMES);
+    DWCi_GXlVisible(DWC_UTIL_SUB, DWC_UTIL_BG0);
+    DWCi_GXlVisible(DWC_UTIL_MAIN, DWC_UTIL_MENU_LAYERS);
+    DWCi_ChangeScene(scenesettestconfirm_procInit1);
 }
 
-int ov030_0223abc8_usa_call()
-{
-  int v0;
-  int v1;
-  int result;
-  int v3;
-
-  v0 = target_0223ac04();
-  v1 = target_0223ac08(v0);
-  result = target_0223e804(v1);
-  if ( result == 0 )
-  {
-    v3 = target_0223d1e0(6);
-    target_0223e7c0(v3);
-    target_0223d1e0(6);
-    return DWCi_ChangeScene((int)0x223ac0cu);
-  }
-  return result;
-}
-
-void ov030_0223ac04_usa_call(void)
-{
-}
-
-void ov030_0223ac08_usa_call(void)
-{
-}
-
-int  ov030_0223ac0c_usa_call(int a1)
-{
-  int result;
-
-  result = target_0223e818(a1);
-  if ( result == 0 )
-  {
-    DWCi_EFFlFade(3, 0, 20, 8);
-    return DWCi_ChangeScene((int)0x223ac40u);
-  }
-  return result;
-}
-
-int ov030_0223ac40_usa_call()
-{
-  int result;
-
-  result = target_022429bc(0);
-  if ( result == 0 )
-  {
-    DWCi_GXlInvisible(0, 20);
-    DWCi_SetParam_(0, 1);
-    return DWCi_ChangeScene((int)0x223a368u);
-  }
-  return result;
-}
-
-int ov030_0223ad3c_usa_call()
-{
-  DWCi_EFFlFade(2, 0, 21, 8);
-  DWCi_GXlVisible(0, 21);
-  return DWCi_ChangeScene((int)0x223ad70u);
-}
-
-int ov030_0223ad70_usa_call()
-{
-  int result;
-
-  result = target_022429bc(0);
-  if ( result == 0 )
-    return DWCi_ChangeScene((int)0x223ad94u);
-  return result;
-}
-
-int ov030_0223ad94_usa_call()
-{
-  int v0;
-
-  v0 = target_0223ae54();
-  return target_0223ada4(v0);
-}
-
-void ov030_0223ada4_usa_call(void)
-{
-}
-
-int ov030_0223ada8_usa_call()
-{
-  DWCi_EFFlFade(3, 1, 1, 8);
-  DWCi_EFFlFade(3, 0, 21, 8);
-  return DWCi_ChangeScene((int)0x223ade4u);
-}
-
-int ov030_0223ade4_usa_call()
-{
-  int result;
-
-  result = target_022429bc(1);
-  if ( result == 0 )
-  {
-    result = target_022429bc(0);
-    if ( result == 0 )
-    {
-      DWCi_FNTlDeleteBgLcd(0);
-      target_02229dc8();
-      DWCi_GXlInvisible(1, 1);
-      DWCi_GXlInvisible(0, 21);
-      DWCi_SetParam_(0, 0);
-      DWCi_SetParam2_(0, 2);
-      return DWCi_ChangeScene((int)0x223aa28u);
+/* Waits for the button of the message window. */
+void DWCUtilAutoConnectIntro_WaitDialog(void) {
+    target_0223ac04(); /* scenesettestconfirm_draw */
+    target_0223ac08(); /* DWCUtilAutoConnectIntro_Input */
+    if (DWCi_WINlGet() == DWC_UTIL_WINDOW_FIRST) {
+        DWCi_SNDlPlay(DWC_UTIL_SOUND_CONFIRM);
+        DWCi_WINlEnd();
+        DWCi_SNDlPlay(DWC_UTIL_SOUND_CONFIRM);
+        DWCi_ChangeScene(target_0223ac0c); /* scenesettestconfirm_endScene1 */
     }
-  }
-  return result;
 }
 
-int ov030_0223af80_usa_call()
-{
-  DWCi_EFFlFade(2, 1, 1, 8);
-  DWCi_EFFlFade(2, 0, 21, 8);
-  DWCi_GXlVisible(1, 1);
-  DWCi_GXlVisible(0, 21);
-  return DWCi_ChangeScene((int)0x223afd4u);
+/* Nothing on this page moves. */
+void scenesettestconfirm_draw(void) {
 }
 
-int ov030_0223b010_usa_call()
-{
-  int result;
-
-  result = DWCi_BTNlGet();
-  if ( result != -2 )
-  {
-    DWCi_BTNlEnable();
-    return DWCi_ChangeScene((int)0x223b038u);
-  }
-  return result;
+/* The message window handles the keys. */
+void DWCUtilAutoConnectIntro_Input(void) {
 }
 
-int ov030_0223b038_usa_call()
-{
-  int v0;
-  int v1;
-
-  v0 = target_0223b04c();
-  v1 = target_0223b084(v0);
-  return scenesetusbready_button_0223b088(v1);
+/* Once the message window is gone, fades the page out. */
+void scenesettestconfirm_endScene1(void) {
+    if (!DWCi_WINlIsInit()) {
+        DWCi_EFFlFade(DWC_UTIL_FADE_TO_WHITE, DWC_UTIL_MAIN, DWC_UTIL_MENU_LAYERS, DWC_UTIL_FADE_FRAMES);
+        DWCi_ChangeScene(target_0223ac40); /* DWCUtilAutoConnectIntro_WaitFadeOut */
+    }
 }
 
-int ov030_0223b04c_usa_call()
-{
-  int result;
-
-  if ( target_02243cbc(1) != 0 )
-    DWCi_BTNlSet(1);
-  result = target_02243cbc(2);
-  if ( result != 0 )
-    return DWCi_BTNlSet(0);
-  return result;
+/* Once it is faded out, starts the test. */
+void DWCUtilAutoConnectIntro_WaitFadeOut(void) {
+    if (!DWCi_EFFlCheck(DWC_UTIL_MAIN)) {
+        DWCi_GXlInvisible(DWC_UTIL_MAIN, DWC_UTIL_MENU_LAYERS);
+        DWCi_SetParam_(0, 1);
+        DWCi_ChangeScene(DWCi_SceneSetTest);
+    }
 }
 
-void ov030_0223b084_usa_call(void)
-{
+/* ---- The USB Connector is set up (scenesetusbcomplete.c) ---- */
+
+/* Fades the page in. */
+void scenesetusbcomplete_procInit(void) {
+    DWCi_EFFlFade(DWC_UTIL_FADE_FROM_WHITE, DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS, DWC_UTIL_FADE_FRAMES);
+    DWCi_GXlVisible(DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS);
+    DWCi_ChangeScene(target_0223ad70); /* scenesetusbcomplete_procInit1 */
 }
 
-int ov030_0223b0d8_usa_call()
-{
-  DWCi_BTNlDisable();
-  target_02242be0(8);
-  return DWCi_ChangeScene((int)0x223b0f8u);
+/* Waits for the page to fade in. */
+void scenesetusbcomplete_procInit1(void) {
+    if (!DWCi_EFFlCheck(DWC_UTIL_MAIN)) {
+        DWCi_ChangeScene(target_0223ad94); /* scenesetusbcomplete_procScene */
+    }
 }
 
-int scenesetusbready1_procInit()
-{
-  DWCi_EFFlFade(2, 0, 21, 8);
-  DWCi_GXlVisible(0, 21);
-  return DWCi_ChangeScene((int)0x223b3a4u);
+/* One frame of the page. */
+void scenesetusbcomplete_procScene(void) {
+    scenesetusbcomplete_wait();
+    target_0223ada4(); /* scenesetusbcomplete_draw */
 }
 
-int scenesetusbready1_procInit2()
-{
-  int result;
-
-  result = DWCi_BTNlGet();
-  if ( result != -2 )
-  {
-    DWCi_BTNlEnable();
-    return DWCi_ChangeScene((int)0x223b3f8u);
-  }
-  return result;
+/* Nothing on this page moves. */
+void scenesetusbcomplete_draw(void) {
 }
 
-int scenesetusbready1_procScene()
-{
-  int v0;
-  int v1;
-
-  v0 = target_0223b40c();
-  v1 = target_0223b444(v0);
-  return scenesetusbready1_button(v1);
+/* Fades the page out. */
+void DWCUtilUsbDone_FadeOut(void) {
+    DWCi_EFFlFade(DWC_UTIL_FADE_TO_WHITE, DWC_UTIL_SUB, DWC_UTIL_BG0, DWC_UTIL_FADE_FRAMES);
+    DWCi_EFFlFade(DWC_UTIL_FADE_TO_WHITE, DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS, DWC_UTIL_FADE_FRAMES);
+    DWCi_ChangeScene(target_0223ade4); /* scenesetusbcomplete_endScene1 */
 }
 
-int scenesetusbready1_input()
-{
-  int result;
-
-  if ( target_02243cbc(2) != 0 )
-    return DWCi_BTNlSet(0);
-  result = target_0223b214();
-  if ( result != 0 )
-    return DWCi_BTNlSet(0);
-  return result;
+/* Once it is faded out, goes on to the connection test. */
+void scenesetusbcomplete_endScene1(void) {
+    if (!DWCi_EFFlCheck(DWC_UTIL_SUB) && !DWCi_EFFlCheck(DWC_UTIL_MAIN)) {
+        DWCi_FNTlDeleteBgLcd(DWC_UTIL_MAIN);
+        DWCi_COMMENTlDelete();
+        DWCi_GXlInvisible(DWC_UTIL_SUB, DWC_UTIL_BG0);
+        DWCi_GXlInvisible(DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS);
+        DWCi_SetParam_(0, 0);
+        DWCi_SetParam2_(0, 2);
+        DWCi_ChangeScene(DWCi_SceneSetTestConfirm);
+    }
 }
 
-void scenesetusbready1_draw(void)
-{
+/* ---- "Insert the Nintendo Wi-Fi USB Connector" (scenesetusbready.c) ---- */
+
+/* Fades the page in. */
+void scenesetusbready_procInit(void) {
+    DWCi_EFFlFade(DWC_UTIL_FADE_FROM_WHITE, DWC_UTIL_SUB, DWC_UTIL_BG0, DWC_UTIL_FADE_FRAMES);
+    DWCi_EFFlFade(DWC_UTIL_FADE_FROM_WHITE, DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS, DWC_UTIL_FADE_FRAMES);
+    DWCi_GXlVisible(DWC_UTIL_SUB, DWC_UTIL_BG0);
+    DWCi_GXlVisible(DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS);
+    DWCi_ChangeScene(scenesetusbready_procInit1);
 }
 
-int scenesetusbready1_endScene()
-{
-  DWCi_BTNlDisable();
-  target_02242be0(8);
-  return DWCi_ChangeScene((int)0x223b4b4u);
+/* Once the buttons are in place, lets the player press them. */
+void scenesetusbready_procInit2(void) {
+    if (DWCi_BTNlGet() != DWC_UTIL_BUTTON_HIDDEN) {
+        DWCi_BTNlEnable();
+        DWCi_ChangeScene(target_0223b038); /* scenesetusbready_procScene */
+    }
+}
+
+/* One frame of the page. */
+void scenesetusbready_procScene(void) {
+    target_0223b04c(); /* scenesetusbready_input */
+    target_0223b084(); /* scenesetusbready_draw */
+    scenesetusbready_button();
+}
+
+/* A and B press the buttons. */
+void scenesetusbready_input(void) {
+    if (DWCi_IPTlCheckTrigger(DWC_UTIL_KEY_A)) {
+        DWCi_BTNlSet(DWC_UTIL_BUTTON_CONFIRM);
+    }
+    if (DWCi_IPTlCheckTrigger(DWC_UTIL_KEY_B)) {
+        DWCi_BTNlSet(DWC_UTIL_BUTTON_CANCEL);
+    }
+}
+
+/* Nothing on this page moves. */
+void scenesetusbready_draw(void) {
+}
+
+/* A button was pressed: lets it be seen. */
+void scenesetusbready_endScene(void) {
+    DWCi_BTNlDisable();
+    DWCi_EFFlWait(DWC_UTIL_FADE_FRAMES);
+    DWCi_ChangeScene(scenesetusbready_endScene1);
+}
+
+/* ---- Looking for the USB Connector (scenesetusbready1.c) ---- */
+
+/* Fades the page in. */
+void scenesetusbready1_procInit(void) {
+    DWCi_EFFlFade(DWC_UTIL_FADE_FROM_WHITE, DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS, DWC_UTIL_FADE_FRAMES);
+    DWCi_GXlVisible(DWC_UTIL_MAIN, DWC_UTIL_PAGE_LAYERS);
+    DWCi_ChangeScene(scenesetusbready1_procInit1);
+}
+
+/* Once the buttons are in place, lets the player press them. */
+void scenesetusbready1_procInit2(void) {
+    if (DWCi_BTNlGet() != DWC_UTIL_BUTTON_HIDDEN) {
+        DWCi_BTNlEnable();
+        DWCi_ChangeScene(target_0223b3f8); /* scenesetusbready1_procScene */
+    }
+}
+
+/* One frame of the page. */
+void scenesetusbready1_procScene(void) {
+    target_0223b40c(); /* scenesetusbready1_input */
+    target_0223b444(); /* scenesetusbready1_draw */
+    scenesetusbready1_button();
+}
+
+/* B or a closed lid presses "cancel". */
+void scenesetusbready1_input(void) {
+    if (DWCi_IPTlCheckTrigger(DWC_UTIL_KEY_B)) {
+        DWCi_BTNlSet(DWC_UTIL_BUTTON_CANCEL);
+        return;
+    }
+    if (scenesetusbready1_isFold()) {
+        DWCi_BTNlSet(DWC_UTIL_BUTTON_CANCEL);
+    }
+}
+
+/* Nothing on this page moves. */
+void scenesetusbready1_draw(void) {
+}
+
+/* A button was pressed: lets it be seen. */
+void scenesetusbready1_endScene(void) {
+    DWCi_BTNlDisable();
+    DWCi_EFFlWait(DWC_UTIL_FADE_FRAMES);
+    DWCi_ChangeScene(scenesetusbready1_endScene1);
 }

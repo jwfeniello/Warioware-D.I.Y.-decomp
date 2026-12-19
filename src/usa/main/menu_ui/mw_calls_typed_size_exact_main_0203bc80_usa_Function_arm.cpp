@@ -2,7 +2,7 @@
 #define PressKeyboardOk main_0203bc80_usa_Function
 #define PlaySoundEffect target_02005ba4
 #define IsBlankChar target_0203ce5c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsKeyboardTextBlank target_0203cd60
 #define IsKeyboardOriginalBlank target_0203cdd0
@@ -20,7 +20,7 @@ typedef void (Receiver::*Callback)(Keyboard *);
 #define KEYBOARD_CALLBACK(field) (*(Callback *)&(field))
 #define KEYBOARD_RECEIVER(keyboard) ((Receiver *)(keyboard)->list.receiver)
 
-extern "C" u8 *DynamicCast(u8 *, void *, void *, int);
+extern "C" u8 *__dynamic_cast(u8 *, void *, void *, int);
 extern "C" void SetSpriteAnimationIndex(u8 *, int);
 extern "C" int IsKeyboardTextBlank(Keyboard *);
 extern "C" int IsKeyboardOriginalBlank(Keyboard *);
@@ -43,7 +43,7 @@ extern "C" u8 gFont[];
  * KEYBOARD_SOUND_OK either way. */
 extern "C" void PressKeyboardOk(Keyboard *keyboard, u8 *source) {
   if (source != 0)
-    source = DynamicCast(source, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    source = __dynamic_cast(source, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   SetSpriteAnimationIndex(((MenuSprite *)source)->image, (s16)(keyboard->okAnimation + 1));
 
   for (int i = 0; i < keyboard->length; i++) {

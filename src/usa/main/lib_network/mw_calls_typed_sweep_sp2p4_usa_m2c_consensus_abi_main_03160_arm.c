@@ -1,33 +1,32 @@
+/* CPS: bytes waiting on the socket of the running thread. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CPS_SocGetLength main_0207e8f0_usa_m2c_consensus_abi_sweep_sp2p4_natural
 #define OSi_ThreadInfo target_021d4680
 #define CPSi_SslGetLength target_02082980
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/net_stack.h"
 
-extern M2C_UNK OSi_ThreadInfo;
-s32 CPSi_SslGetLength(void *);
+extern NetThreadInfo OSi_ThreadInfo;
+int CPSi_SslGetLength(CpsSocket *);
 
-s32 main_0207e8f0_usa_m2c_consensus_abi_sweep_sp2p4_natural(void) {
-    s32 temp_r1;
-    u8 temp_r0_2;
-    void *temp_r0;
+/* Number of bytes that can be read now; -1 if none are left and the
+ * connection is over. */
+int CPS_SocGetLength(void) {
+    int length;
+    u8 state;
+    CpsSocket *socket;
 
-    temp_r0 = M2C_FIELD(M2C_FIELD(&OSi_ThreadInfo, void **, 4), void **, 0xA4);
-    if (temp_r0 != NULL) {
-        if (M2C_FIELD(temp_r0, u8 *, 9) != 0) {
-            return CPSi_SslGetLength(temp_r0);
+    socket = OSi_ThreadInfo.current->socket;
+    if (socket != NULL) {
+        if (socket->useSsl != 0) {
+            return CPSi_SslGetLength(socket);
         }
-        temp_r1 = M2C_FIELD(temp_r0, s32 *, 0x44);
-        if ((temp_r1 != 0) || (temp_r0_2 = M2C_FIELD(temp_r0, u8 *, 8), (temp_r0_2 == 4)) || ((u32) (u8) (temp_r0_2 + 0xF6) <= 1U)) {
-            return temp_r1;
+        length = socket->receivedLength;
+        if ((length != 0) || (state = socket->state, (state == CPS_STATE_ESTABLISHED)) ||
+            (state == CPS_STATE_DATAGRAM || state == CPS_STATE_PING)) {
+            return length;
         }
         return -1;
     }
     return 0;
 }
-

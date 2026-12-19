@@ -7,8 +7,8 @@
 #define ApplyMicrogameObjectVelocity target_01ffd0e0
 #define UpdateAttachedObjectPositions target_01ffd420
 #define DrawMicrogameObjectFrame target_01ffdbdc
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/system.h"
@@ -18,8 +18,8 @@ void UpdateMicrogameObjectMotion(MicrogameRuntime *runtime, int object);
 void ApplyMicrogameObjectVelocity(MicrogameRuntime *runtime, int object);
 void UpdateAttachedObjectPositions(MicrogameRuntime *runtime, int parent, unsigned char *visited);
 void DrawMicrogameObjectFrame(MicrogameRuntime *runtime, int object);
-int DisableIrq(void);
-void SetIrqDisableBit(int state);
+int OS_DisableInterrupts(void);
+void OS_RestoreInterrupts(int state);
 
 /* Puts the microgame's background on the screen: the display's slot 9 gives
  * it to its BG (MicrogameDisplay.backgroundLayer). */
@@ -62,12 +62,12 @@ void SetMicrogameObjectPosAndUpdateOthers(MicrogameRuntime *runtime, int object,
  * so that the code is not fetched from main memory while the DMA runs. */
 void MIi_DmaSetParams(int channel, unsigned int source, unsigned int dest, unsigned int control)
 {
-  int interrupts = DisableIrq();
+  int interrupts = OS_DisableInterrupts();
   DmaRegisters *dma = &DMA_REGISTERS[channel];
 
   dma->source = source;
   dma->destination = dest;
   dma->control = control;
-  SetIrqDisableBit(interrupts);
+  OS_RestoreInterrupts(interrupts);
 }
 }

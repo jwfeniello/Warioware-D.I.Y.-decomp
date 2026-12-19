@@ -1,64 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StepBlendFade ov030_02242ab8_usa_StepBlendFade
-#define SetBlendFadeBrightness target_02091460
+#define effect_taskFade ov030_02242ab8_usa_StepBlendFade
+#define gDwcUtilFadeTable target_0224efec
+#define G2x_ChangeBlendBrightness_ target_02091460
+#define gDwcUtilFades target_022557e0
 #define FX_DivS32 target_0208f7e8
 #define DWCi_TSKlDelete target_02244c28
 /* NAMES END */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef short s16;
-
-// Fade state stepped once per frame.
-struct Fade {
-    u8 pad0[4];
-    s16 frame;
-    u16 duration;
-    u8 mode;
-    u8 active;
-};
-
-struct FadeTable {
-    s8 finalLevel[4];
-    u8 flags[4];
-};
-
-extern "C" {
-extern FadeTable target_0224efec;
-extern Fade *target_022557e0;
-int FX_DivS32(int, int);
-void SetBlendFadeBrightness(volatile void *, int);
-void DWCi_TSKlDelete(int, int);
-}
+#include "wwdiy/dwc_move.h"
 
 #pragma optimize_for_size off
-extern "C" void StepBlendFade(int owner, Fade *fade) {
-    FadeTable table;
-    table.flags[0] = target_0224efec.flags[0];
-    table.flags[1] = target_0224efec.flags[1];
-    table.flags[2] = target_0224efec.flags[2];
-    table.flags[3] = target_0224efec.flags[3];
-    table.finalLevel[0] = ((u8 *)target_0224efec.finalLevel)[0];
-    table.finalLevel[1] = ((u8 *)target_0224efec.finalLevel)[1];
-    table.finalLevel[2] = ((u8 *)target_0224efec.finalLevel)[2];
-    table.finalLevel[3] = ((u8 *)target_0224efec.finalLevel)[3];
+/* One frame of a screen's fade; the task ends with it. The table is copied
+ * byte by byte, as retail does. */
+extern "C" void effect_taskFade(UtilTask *task, void *arg)
+{
+    UtilFade *fade = (UtilFade *)arg;
+    UtilFadeTable table;
+    table.flags[0] = gDwcUtilFadeTable.flags[0];
+    table.flags[1] = gDwcUtilFadeTable.flags[1];
+    table.flags[2] = gDwcUtilFadeTable.flags[2];
+    table.flags[3] = gDwcUtilFadeTable.flags[3];
+    table.finalLevel[0] = ((u8 *)gDwcUtilFadeTable.finalLevel)[0];
+    table.finalLevel[1] = ((u8 *)gDwcUtilFadeTable.finalLevel)[1];
+    table.finalLevel[2] = ((u8 *)gDwcUtilFadeTable.finalLevel)[2];
+    table.finalLevel[3] = ((u8 *)gDwcUtilFadeTable.finalLevel)[3];
     fade->frame++;
-    int level = FX_DivS32(fade->frame << 4, fade->duration);
-    u8 flags = table.flags[fade->mode];
+    int level = FX_DivS32(fade->frame << 4, fade->length);
+    u8 flags = table.flags[fade->type];
     if (flags & 1)
-        level = 0x10 - level;
+        level = 16 - level;
     if (flags & 0x10)
         level = -level;
-    if (fade == target_022557e0)
-        SetBlendFadeBrightness((volatile void *)0x4001050, level);
+    if (fade == gDwcUtilFades)
+        G2x_ChangeBlendBrightness_(REG_BLEND_SUB, level);
     else
-        SetBlendFadeBrightness((volatile void *)0x4000050, level);
-    if (fade->frame < fade->duration)
+        G2x_ChangeBlendBrightness_(REG_BLEND_MAIN, level);
+    if (fade->frame < fade->length)
         return;
-    if (fade == target_022557e0)
-        SetBlendFadeBrightness((volatile void *)0x4001050, table.finalLevel[fade->mode]);
+    if (fade == gDwcUtilFades)
+        G2x_ChangeBlendBrightness_(REG_BLEND_SUB, table.finalLevel[fade->type]);
     else
-        SetBlendFadeBrightness((volatile void *)0x4000050, table.finalLevel[fade->mode]);
+        G2x_ChangeBlendBrightness_(REG_BLEND_MAIN, table.finalLevel[fade->type]);
     fade->active = 0;
-    DWCi_TSKlDelete(1, owner);
+    DWCi_TSKlDelete(TASKS_VBLANK, task);
 }

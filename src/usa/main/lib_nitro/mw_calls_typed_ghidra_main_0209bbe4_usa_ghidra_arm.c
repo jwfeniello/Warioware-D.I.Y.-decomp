@@ -1,36 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define TerminateAndHalt main_0209bbe4_usa_ghidra
-#define RunWithSwappedHandler target_0209bb98
-#define DisableIrq target_02094b6c
+#define PM_ForceToPowerOff main_0209bbe4_usa_ghidra
+#define PMi_ForceToPowerOff target_0209bb98
+#define OS_DisableInterrupts target_02094b6c
 #define SVC_WaitByLoop target_02094bdc
 #define OS_Halt target_02094ed0
-#define ResetAllDmaChannels target_02095308
+#define MI_StopAllDma target_02095308
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/nitro_libs.h"
 
-typedef int bool;
-#define true 1
-extern s32 DisableIrq();
-extern s32 SVC_WaitByLoop();
-extern s32 OS_Halt();
-extern s32 RunWithSwappedHandler();
-extern void ResetAllDmaChannels();
+extern u32 PMi_ForceToPowerOff(void);
+extern u32 OS_DisableInterrupts(void);
+extern void SVC_WaitByLoop(u32 count);
+extern void OS_Halt(void);
+extern void MI_StopAllDma(void);
 
-int TerminateAndHalt(void)
-
-{
-  int iVar1;
-  
-  iVar1 = RunWithSwappedHandler();
-  while (iVar1 != 0) {
-    SVC_WaitByLoop(0xa3a47);
-    iVar1 = RunWithSwappedHandler();
-  }
-  DisableIrq();
-  ResetAllDmaChannels();
-  do {
-    OS_Halt();
-  } while( true );
+/* Switches the DS off and stops here until it is. */
+void PM_ForceToPowerOff(void) {
+    while (PMi_ForceToPowerOff() != 0) {
+        SVC_WaitByLoop(0xA3A47);
+    }
+    OS_DisableInterrupts();
+    MI_StopAllDma();
+    do {
+        OS_Halt();
+    } while (TRUE);
 }
-

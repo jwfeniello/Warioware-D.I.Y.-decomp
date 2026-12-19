@@ -1,45 +1,40 @@
-typedef unsigned int u32;
-typedef unsigned char u8;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTP_GetProgress ov030_022472b8_usa_linear_guards
+#define gNhttpCurrent target_0225585c
+#define NHTTPi_lockReqList target_02245f6c
+#define gNhttpQueue target_0225586c
+#define NHTTPi_unlockReqList target_02245f80
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-extern u8 target_0225585c[];
-extern u8 target_0225586c[];
-extern void target_02245f6c(void);
-extern void target_02245f80(void);
+/* How far the running request is: the bytes of the body that were received,
+ * and the whole length (0 while or when it is not known). The addresses are
+ * numbers here for the sake of the registers. */
+void NHTTP_GetProgress(u32 *received, u32 *total)
+{
+    HttpQueued *current;
+    HttpQueued *running;
+    u32 length;
+    u32 known;
 
-void ov030_022472b8_usa_linear_guards(void * arg0, void * arg1) {
-    u32 value0;
-    u32 value1;
-    u32 value2;
-    u32 value3;
-    u32 value4;
-    u32 value5;
-    u32 value6;
-    u32 value7;
-    u32 value8;
-    u32 value9;
-    u32 value10;
-    u32 value11;
-    *(u32 *)(((u32)arg0)) = 0;
-    *(u32 *)(((u32)arg1)) = 0;
-    target_02245f6c();
-    value0 = *(u32 *)(((u32)target_0225585c));
-    if (((u32)(value0) != (u32)(0))) {
-        if (((u32)((*(u32 *)(((*(u32 *)((value0 + 0xc))) + 0x14)))) != (u32)(0))) {
-            *(u32 *)(((u32)arg0)) = (*(u32 *)(((*(u32 *)(((*(u32 *)((value0 + 0xc))) + 0x30))) + 0x4)));
-            value6 = *(u32 *)(((u32)target_0225585c));
-            value8 = *(u32 *)(((*(u32 *)((value6 + 0xc))) + 0x14));
-            if (((u32)(value8) == (u32)(0xffffffffu))) {
-            } else {
-                value10 = *(u32 *)(((*(u32 *)((value6 + 0xc))) + 0x14));
+    *received = 0;
+    *total = 0;
+    NHTTPi_lockReqList();
+    current = *(HttpQueued **)(u32)&gNhttpCurrent;
+    if (current != 0) {
+        if (current->request->contentLength != 0) {
+            *received = current->request->response->received;
+            running = *(HttpQueued **)(u32)&gNhttpCurrent;
+            length = running->request->contentLength;
+            if (length != (u32)-1) {
+                known = running->request->contentLength;
             }
-            *(u32 *)(((u32)arg1)) = (((u32)(value8) == (u32)(0xffffffffu)) ? 0 : value10);
+            *total = length == (u32)-1 ? 0 : known;
         }
     } else {
-        if (((u32)((*(u32 *)(((u32)target_0225586c)))) != (u32)(0))) {
-        } else {
+        if (gNhttpQueue != 0) {
+            /* waiting: nothing to tell */
         }
     }
-    target_02245f80();
-    return;
+    NHTTPi_unlockReqList();
 }
-

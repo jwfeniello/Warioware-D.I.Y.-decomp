@@ -1,36 +1,36 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_SocConnect ov030_022470dc_usa_cache_types
+#define SOC_Connect target_0207a64c
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+extern int SOC_Connect(int socket, const void *address); /* connects */
 
-s32 target_0207a64c();
-
-s32 ov030_022470dc_usa_cache_types(void *arg0, s32 arg1, s32 arg2, short arg3) {
+/* Connects to a server. Returns 0, or one of NHTTP_SOCKET_*. */
+int NHTTPi_SocConnect(HttpRequest *request, int socket, u32 address, int port)
+{
     struct {
-        s8 sp0;
-        s8 sp1;
-        s16 sp2;
-        s32 sp4;
-    } frame;
+        s8 length;
+        s8 family;
+        s16 port;                  /* high byte first */
+        u32 address;
+    } server;
 
-    s32 var_r0;
-    u16 temp_r3;
+    int error;
+    u16 hostPort;
 
-    temp_r3 = arg3;
-    frame.sp0 = 8;
-    frame.sp1 = 2;
-    frame.sp2 = (u8) ((s32) temp_r3 >> 8) | ((temp_r3 << 8) & 0xFF00);
-    frame.sp4 = arg2;
-    if (target_0207a64c(arg1, &frame.sp0) < 0) {
-        if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-            var_r0 = -0x3EA;
+    hostPort = port;
+    server.length = 8;
+    server.family = 2;
+    server.port = (u8)((int)hostPort >> 8) | ((hostPort << 8) & 0xFF00);
+    server.address = address;
+    if (SOC_Connect(socket, &server) < 0) {
+        if (request->canceled != 0) {
+            error = NHTTP_SOCKET_CANCELED;
         } else {
-            var_r0 = -0x3E9;
+            error = NHTTP_SOCKET_ERROR;
         }
-        return var_r0;
+        return error;
     }
     return 0;
 }

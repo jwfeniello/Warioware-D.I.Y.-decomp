@@ -1,51 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define Copy32 target_02095540
+#define scenesettest_initAc ov030_0223a49c_usa_m2c_sweep_sp2p4_frame_10
+#define DWC_AC_Create target_0220c300
+#define gTestAccessPointConfig target_0224ee24
+#define MIi_CpuCopy32 target_02095540
+#define DWCi_AC_InsertApInfo target_0220c7c4
+#define scenesettest_taskAc target_0223a6ec
+#define DWCi_SETTINGlGet target_0223c5d8
 #define DWCi_GetParam2_ target_0222de88
+#define gDwcUtilTestPage target_0225577c
 #define DWCi_TSKlForm target_02244b80
-#define AccessPointCreate target_0220c300
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_util.h"
 
-M2C_UNK Copy32();
-M2C_UNK target_0220c7c4();
-M2C_UNK DWCi_GetParam2_();
-M2C_UNK DWCi_TSKlForm();
-extern M2C_UNK target_0223a6ec;
-extern M2C_UNK target_0224ee24;
-extern s8 target_0225577c;
-s32 AccessPointCreate();
-void * target_0223c5d8();
+extern u32 gTestAccessPointConfig[3];
+void MIi_CpuCopy32(const void *source, void *target, int size);
+int DWC_AC_Create(void *config);
+void DWCi_AC_InsertApInfo(int connection, DwcUtilSettingsEdit *settings);   /* gives the connection these settings */
+void scenesettest_taskAc();
 
-void ov030_0223a49c_usa_m2c_sweep_sp2p4_frame_10(void) {
+/* Starts connecting. A test of the settings being edited (value 3 of the
+ * scene 0) uses them before they are saved; 2 tests the USB Connector. */
+void scenesettest_initAc(void) {
     struct {
-        s32 sp0;
-        M2C_UNK sp4;
-        u8 pad_8[6];
-        s8 spE;
-        u8 pad_f[1];
+        s32 testedAs;
+        u32 config[2];                              /* 0x04 for DWC_AC_Create, 12 bytes */
+        u8 unused0C[2];
+        s8 connection;                              /* 0x0E 1-3, 4 the USB Connector */
+        u8 unused0F[1];
     } frame;
+    s32 started;
+    DwcUtilSettingsEdit *settings;
 
-    s32 temp_r0;
-    void *temp_r4;
-
-    temp_r4 = target_0223c5d8();
-    Copy32(&target_0224ee24, &frame.sp4, 0xC);
-    DWCi_GetParam2_(0, &frame.sp0);
-    if (frame.sp0 == 2) {
-        frame.spE = 4;
+    settings = DWCi_SETTINGlGet();
+    MIi_CpuCopy32(gTestAccessPointConfig, frame.config, 12);
+    DWCi_GetParam2_(NULL, &frame.testedAs);
+    if (frame.testedAs == 2) {
+        frame.connection = 4;
     } else {
-        frame.spE = M2C_FIELD(temp_r4, u8 *, 0xF4) + 1;
+        frame.connection = settings->connection + 1;
     }
-    temp_r0 = AccessPointCreate(&frame.sp4);
-    M2C_FIELD(&target_0225577c, s32 *, 4) = temp_r0;
-    if ((temp_r0 != 0) && (frame.sp0 == 0)) {
-        target_0220c7c4(M2C_FIELD(temp_r4, u8 *, 0xF4), temp_r4);
+    started = DWC_AC_Create(frame.config);
+    gDwcUtilTestPage.started = started;
+    if (started != 0 && frame.testedAs == 0) {
+        DWCi_AC_InsertApInfo(settings->connection, settings);
     }
-    DWCi_TSKlForm(0, &target_0223a6ec, 0, 0x78);
+    DWCi_TSKlForm(DWC_UTIL_TASKS_FRAME, scenesettest_taskAc, NULL, DWC_UTIL_TASK_PRIORITY);
 }
-

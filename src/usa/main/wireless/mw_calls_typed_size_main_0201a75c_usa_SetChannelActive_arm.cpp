@@ -7,8 +7,8 @@
 #define MarkChannelEntries target_0201b098
 #define DropQueuedRecordsForAid target_0201c168
 #define MarkMpReceiversDone target_0201cfc8
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
@@ -20,8 +20,8 @@ void SetMpPeer(MpSRMgr *, int aid, int connected, int value, int data),
     MarkChannelEntries(MpSRMgr *, int aid),
     DropQueuedRecordsForAid(MpSRMgr *, int aid), ResetMpHandle(MpSysRecvHandle *),
     MarkMpReceiversDone(MpSRMgr *, int aid);
-unsigned DisableIrq();
-void SetIrqDisableBit(unsigned);
+unsigned OS_DisableInterrupts();
+void OS_RestoreInterrupts(unsigned);
 }
 
 /* On the parent, records that child `aid` connected or disconnected. A
@@ -40,12 +40,12 @@ extern "C" void SetChannelActive(MpSRMgr *manager, int aid, int connected) {
       QueuePeerStateRecords(manager, MP_PARENT_AID, 1);
     } else {
       MarkChannelEntries(manager, aid);
-      volatile unsigned irq = DisableIrq();
+      volatile unsigned irq = OS_DisableInterrupts();
       DropQueuedRecordsForAid(manager, aid);
       ResetMpHandle(&manager->recordReceivers[aid]);
       ResetMpHandle(&manager->recordReceivers14[aid]);
       manager->peerBits &= ~(1 << aid);
-      SetIrqDisableBit(irq);
+      OS_RestoreInterrupts(irq);
       MarkMpReceiversDone(manager, aid);
       SetMpPeer(manager, aid, 0, 0, 0);
     }

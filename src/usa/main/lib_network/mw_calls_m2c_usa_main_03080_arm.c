@@ -1,84 +1,106 @@
+/* SOC: the socket API of the Wi-Fi library; CPS: checks of addresses. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SOC_Shutdown main_0207a804_usa_m2c
+#define CPS_SetScavengerCallback main_0207b2f8_usa_m2c
+#define send_packet main_0207b624_usa_m2c
+#define SOC_SetResolver main_0207a9a8_usa_m2c
+#define yield_thread main_0207b038_usa_m2c
 #define SOC_Cleanup main_0207ac30_usa_m2c
 #define ip_islocal main_0207b4c4_usa_m2c
 #define SOC_Startup main_0207aabc_usa_m2c
 #define is_multicast main_0207b564_usa_m2c
+#define CPS_SetThreadPriority main_0207b350_usa_m2c
 #define get_targetip main_0207b504_usa_m2c
 #define SOC_Close main_0207a810_usa_m2c
+#define SOC_GetHostID main_0207a970_usa_m2c
 #define is_broadcast main_0207b528_usa_m2c
+#define gSocWork target_021cd9b8
+#define gCpsWork target_021cdb44
 #define OS_SetThreadPriority target_02093600
+#define SOCL_Startup target_020781d8
 #define SOCL_Shutdown target_02079c0c
 #define SOCL_Close target_02079d1c
 #define SOCL_Cleanup target_0207a060
+#define SOCL_SetResolver target_0207a324
 #define OS_YieldThread target_02093548
 #define OS_Sleep target_020936b0
-#define MemCopyAsm target_020956d8
-#define SOC_Startup_bss_021cd9f8 target_021cd9f8
+#define MI_CpuCopy8 target_020956d8
+#define gLlcSnapHeader target_020c796c
+#define gSoclConfig target_021cd9f8
+#define gCpsScavengerThread target_021cdcec
+#define gCpsTcpipThread target_021cddac
+#define gCpsThreadPriority target_020c7960
 #define AllocFunc_SOCL target_0207aa64
 #define WCM_SendDCFDataEx target_02087284
+#define SOCL_GetHostID target_0207a358
 #define FreeFunc_SOCL target_0207aa90
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/net_stack.h"
 
- target_020781d8();
- SOCL_Shutdown();
- SOCL_Close();
- SOCL_Cleanup();
- target_0207a324();
- OS_YieldThread();
- OS_SetThreadPriority();
- OS_Sleep();
- MemCopyAsm();
-extern M2C_UNK target_020c796c;
-extern M2C_UNK target_021cd9b8;
-extern M2C_UNK SOC_Startup_bss_021cd9f8;
-extern M2C_UNK target_021cdcec;
-extern M2C_UNK target_021cddac;
-extern s32 target_0207b4c4();
-extern s32 target_020c7960;
-extern s8 target_021cdb44;
-s32 * AllocFunc_SOCL();
-s32 WCM_SendDCFDataEx();
-u32 target_0207a358();
+/* The build resolves calls by address, so a call to a function of this very
+ * file goes through these names. */
+#define Callip_islocal target_0207b4c4
+
+int SOCL_Startup();
+int SOCL_Shutdown();
+int SOCL_Close();
+int SOCL_Cleanup();
+int SOCL_SetResolver();
+int OS_YieldThread();
+int OS_SetThreadPriority();
+int OS_Sleep();
+int MI_CpuCopy8();
+extern u8 gLlcSnapHeader[];
+extern SocWork gSocWork;
+extern SoclConfig gSoclConfig;
+extern u8 gCpsScavengerThread[];
+extern u8 gCpsTcpipThread[];
+extern int Callip_islocal();
+extern int gCpsThreadPriority;
+extern CpsWork gCpsWork;
+void *AllocFunc_SOCL();
+int WCM_SendDCFDataEx();
+u32 SOCL_GetHostID();
 void FreeFunc_SOCL();
 
+/* Some of these only pass their arguments on to the layer below, which the
+ * code does not show. */
 void SOC_Shutdown(void) {
     SOCL_Shutdown();
 }
 
-void main_0207b2f8_usa_m2c(s32 arg0) {
-    M2C_FIELD(&target_021cdb44, s32 *, 0x3C) = arg0;
+/* Function the scavenger thread calls each round. */
+void CPS_SetScavengerCallback(void *callback) {
+    gCpsWork.scavengerCallback = callback;
 }
 
-void main_0207b624_usa_m2c(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3) {
-    s8 var_r1;
+/* Hands a packet to WCM. The LLC/SNAP header takes the place of the last 6
+ * bytes of the MAC addresses in front of the packet. */
+void send_packet(u8 *header, int headerLength, u8 *body, int bodyLength) {
+    s8 failed;
 
-    MemCopyAsm(&target_020c796c, arg0 + 6, 6);
-    if (WCM_SendDCFDataEx(arg0, arg0 + 6, arg1 - 6, arg2, arg3) < 0) {
-        var_r1 = 1;
+    MI_CpuCopy8(gLlcSnapHeader, header + 6, 6);
+    if (WCM_SendDCFDataEx(header, header + 6, headerLength - 6, body, bodyLength) < 0) {
+        failed = 1;
     } else {
-        var_r1 = 0;
+        failed = 0;
     }
-    target_021cdb44 = var_r1;
+    gCpsWork.sendFailed = failed;
 }
 
-void main_0207a9a8_usa_m2c(u32 *arg0, u32 *arg1) {
-    u32 temp_ip;
-    u32 temp_r0;
+/* Sets the two DNS servers, given in network byte order. */
+void SOC_SetResolver(u32 *dns1, u32 *dns2) {
+    u32 ip2;
+    u32 ip1;
 
-    temp_ip = *arg1;
-    temp_r0 = *arg0;
-    target_0207a324(((temp_r0 << 0x18) & 0xFF000000) | (((temp_r0 << 8) & 0xFF0000) | ((u8) (temp_r0 >> 0x18) | ((temp_r0 >> 8) & 0xFF00))), ((temp_ip << 0x18) & 0xFF000000) | (((temp_ip << 8) & 0xFF0000) | ((u8) (temp_ip >> 0x18) | ((temp_ip >> 8) & 0xFF00))));
+    ip2 = *dns2;
+    ip1 = *dns1;
+    SOCL_SetResolver(NET_SWAP32(ip1), NET_SWAP32(ip2));
 }
 
-void main_0207b038_usa_m2c(void) {
-    if (M2C_FIELD(&target_021cdb44, s32 *, 0x24) == 0) {
+/* Lets other threads run for a moment. */
+void yield_thread(void) {
+    if (gCpsWork.yieldWait == 0) {
         OS_YieldThread();
         return;
     }
@@ -89,97 +111,104 @@ void SOC_Cleanup(void) {
     SOCL_Cleanup();
 }
 
-s32 ip_islocal(s32 arg0) {
-    s32 var_ip;
+/* 1 if the address needs no gateway: broadcast, ourselves, or in our own
+ * network. */
+int ip_islocal(int ip) {
+    int isLocal;
 
-    var_ip = 1;
-    if ((arg0 != -1) && (arg0 != 0x7F000001)) {
-        if ((arg0 & M2C_FIELD(&target_021cdb44, s32 *, 0x1C)) != (M2C_FIELD(&target_021cdb44, s32 *, 0x50) & M2C_FIELD(&target_021cdb44, s32 *, 0x1C))) {
-            var_ip = 0;
+    isLocal = 1;
+    if ((ip != BROADCAST_IP) && (ip != LOOPBACK_IP)) {
+        if ((ip & gCpsWork.netMask) != (gCpsWork.myIp & gCpsWork.netMask)) {
+            isLocal = 0;
         }
     }
-    return var_ip;
+    return isLocal;
 }
 
-void SOC_Startup(void *arg0) {
-    s32 var_r2;
-    u32 temp_lr;
-    u32 temp_lr_2;
-    u32 temp_lr_3;
-    u32 temp_r6;
-    u32 temp_r6_2;
+/* Turns the user's configuration into the one of SOCL and starts it. */
+void SOC_Startup(SocConfig *config) {
+    int useDhcp;
+    u32 netMask;
+    u32 gatewayIp;
+    u32 dnsIp1;
+    u32 hostIp;
+    u32 dnsIp2;
 
-    if (M2C_FIELD(arg0, s32 *, 0xC) == 1) {
-        var_r2 = 1;
+    if (config->flag == 1) {
+        useDhcp = 1;
     } else {
-        var_r2 = 0;
+        useDhcp = 0;
     }
-    M2C_FIELD(&target_021cd9b8, s32 *, 0x40) = var_r2;
-    temp_r6 = M2C_FIELD(arg0, u32 *, 0x10);
-    M2C_FIELD(&target_021cd9b8, s32 *, 0x44) = (s32) (((temp_r6 << 0x18) & 0xFF000000) | (((temp_r6 << 8) & 0xFF0000) | ((u8) (temp_r6 >> 0x18) | ((temp_r6 >> 8) & 0xFF00))));
-    temp_lr = M2C_FIELD(arg0, u32 *, 0x14);
-    M2C_FIELD(&target_021cd9b8, s32 *, 0x48) = (s32) (((temp_lr << 0x18) & 0xFF000000) | (((temp_lr << 8) & 0xFF0000) | ((u8) (temp_lr >> 0x18) | ((temp_lr >> 8) & 0xFF00))));
-    temp_lr_2 = M2C_FIELD(arg0, u32 *, 0x18);
-    M2C_FIELD(&target_021cd9b8, s32 *, 0x4C) = (s32) (((temp_lr_2 << 0x18) & 0xFF000000) | (((temp_lr_2 << 8) & 0xFF0000) | ((u8) (temp_lr_2 >> 0x18) | ((temp_lr_2 >> 8) & 0xFF00))));
-    temp_lr_3 = M2C_FIELD(arg0, u32 *, 0x1C);
-    M2C_FIELD(&target_021cd9b8, s32 *, 0x50) = (s32) (((temp_lr_3 << 0x18) & 0xFF000000) | (((temp_lr_3 << 8) & 0xFF0000) | ((u8) (temp_lr_3 >> 0x18) | ((temp_lr_3 >> 8) & 0xFF00))));
-    temp_r6_2 = M2C_FIELD(arg0, u32 *, 0x20);
-    M2C_FIELD(&target_021cd9b8, s32 *, 0x54) = (s32) (((temp_r6_2 << 0x18) & 0xFF000000) | (((temp_r6_2 << 8) & 0xFF0000) | ((u8) (temp_r6_2 >> 0x18) | ((temp_r6_2 >> 8) & 0xFF00))));
-    M2C_FIELD(&target_021cd9b8, s32 *(**)(s32), 0x58) = AllocFunc_SOCL;
-    M2C_FIELD(&target_021cd9b8, void (**)(void *), 0x5C) = FreeFunc_SOCL;
-    M2C_FIELD(&target_021cd9b8, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 4);
-    M2C_FIELD(&target_021cd9b8, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(&target_021cd9b8, s32 *, 0x60) = 0x40;
-    M2C_FIELD(&target_021cd9b8, s32 *, 0x70) = (s32) M2C_FIELD(arg0, s32 *, 0x2C);
-    M2C_FIELD(&target_021cd9b8, s32 *, 0x74) = (s32) M2C_FIELD(arg0, s32 *, 0x30);
-    target_020781d8(&SOC_Startup_bss_021cd9f8);
+    gSocWork.config.useDhcp = useDhcp;
+    hostIp = config->hostIp;
+    gSocWork.config.hostIp = NET_SWAP32(hostIp);
+    netMask = config->netMask;
+    gSocWork.config.netMask = NET_SWAP32(netMask);
+    gatewayIp = config->gatewayIp;
+    gSocWork.config.gatewayIp = NET_SWAP32(gatewayIp);
+    dnsIp1 = config->dnsIp1;
+    gSocWork.config.dnsIp[0] = NET_SWAP32(dnsIp1);
+    dnsIp2 = config->dnsIp2;
+    gSocWork.config.dnsIp[1] = NET_SWAP32(dnsIp2);
+    gSocWork.config.alloc = AllocFunc_SOCL;
+    gSocWork.config.free = FreeFunc_SOCL;
+    gSocWork.userAlloc = config->alloc;
+    gSocWork.userFree = config->free;
+    gSocWork.config.commandPacketCount = 64;
+    gSocWork.config.maxSegmentSize = config->maxSegmentSize;
+    gSocWork.config.receiveWindow = config->receiveWindow;
+    SOCL_Startup(&gSoclConfig);
 }
 
-s32 is_multicast(s32 arg0) {
-    if ((arg0 & 0xF0000000) == 0xE0000000) {
+/* 1 for 224.0.0.0 to 239.255.255.255. */
+int is_multicast(int ip) {
+    if ((ip & 0xF0000000) == 0xE0000000) {
         return 1;
     }
     return 0;
 }
 
-void main_0207b350_usa_m2c(s32 arg0) {
-    target_020c7960 = arg0;
-    OS_SetThreadPriority(&target_021cddac, arg0);
-    OS_SetThreadPriority(&target_021cdcec, arg0);
+/* Priority of the two threads of CPS. */
+void CPS_SetThreadPriority(int priority) {
+    gCpsThreadPriority = priority;
+    OS_SetThreadPriority(gCpsTcpipThread, priority);
+    OS_SetThreadPriority(gCpsScavengerThread, priority);
 }
 
-s32 get_targetip(s32 arg0) {
-    s32 var_r4;
+/* Where a packet for `ip` goes first: there, or to the gateway. */
+int get_targetip(int ip) {
+    int target;
 
-    var_r4 = arg0;
-    if (target_0207b4c4() == 0) {
-        var_r4 = M2C_FIELD(&target_021cdb44, s32 *, 0x2C);
+    target = ip;
+    if (Callip_islocal() == 0) {
+        target = gCpsWork.gatewayIp;
     }
-    return var_r4;
+    return target;
 }
 
 void SOC_Close(void) {
     SOCL_Close();
 }
 
-s32 main_0207a970_usa_m2c(void) {
-    u32 temp_r0;
+/* Our own address in network byte order, 0 if there is none. */
+u32 SOC_GetHostID(void) {
+    u32 ip;
 
-    temp_r0 = target_0207a358();
-    return ((temp_r0 << 0x18) & 0xFF000000) | (((temp_r0 << 8) & 0xFF0000) | ((u8) (temp_r0 >> 0x18) | ((temp_r0 >> 8) & 0xFF00)));
+    ip = SOCL_GetHostID();
+    return NET_SWAP32(ip);
 }
 
-s32 is_broadcast(s32 arg0) {
-    s32 temp_r1;
-    s32 var_r4;
+/* 1 for the address that reaches everyone in our own network. */
+int is_broadcast(int ip) {
+    int hostBits;
+    int isBroadcast;
 
-    var_r4 = 0;
-    if (target_0207b4c4() != 0) {
-        temp_r1 = ~M2C_FIELD(&target_021cdb44, s32 *, 0x1C);
-        if (temp_r1 == (temp_r1 & arg0)) {
-            var_r4 = 1;
+    isBroadcast = 0;
+    if (Callip_islocal() != 0) {
+        hostBits = ~gCpsWork.netMask;
+        if (hostBits == (hostBits & ip)) {
+            isBroadcast = 1;
         }
     }
-    return var_r4;
+    return isBroadcast;
 }
-

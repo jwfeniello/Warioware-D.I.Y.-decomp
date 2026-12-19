@@ -1,5 +1,6 @@
-﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_SendResvCommandToFriend ov030_0221ec50_usa_Function
+#define DWCi_GetMatchCnt target_02221b20
 #define DWC_GetCommonValueString target_02216d20
 #define strtoul target_020acf44
 #define OS_GetTick target_02094654
@@ -12,105 +13,102 @@
 #define DWCi_SendResvCommandToFriend_data_02250854 target_02250854
 #define DWCi_SendResvCommandToFriend_data_02250858 target_02250858
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned long long u64;
-
-#define I32(p, o) (*(int *)((u8 *)(p) + (o)))
-#define U64(p, o) (*(u64 *)((u8 *)(p) + (o)))
+#include "wwdiy/dwc_core.h"
 
 extern "C" {
-u8 *target_02221b20(void);
+MatchControl *DWCi_GetMatchCnt(void);
 u64 OS_GetTick(void);
 int DWCi_GetUserData(void);
 int DWC_GetGsProfileId(int, int);
 int DWCi_Acc_IsValidFriendData(int);
-int gpGetBuddyIndex(int, int, int *);
-int gpGetBuddyStatus(int, int, int *);
+int gpGetBuddyIndex(void **, int, int *);
+int gpGetBuddyStatus(void **, int, GpBuddyStatus *);
 int DWC_GetCommonValueString(const char *, char *, char *, int);
 long strtoul(const char *, char **, int);
 int DWCi_SendResvCommand(int, int);
-extern char target_0225085c[];
-extern char DWCi_SendResvCommandToFriend_data_02250854[];
-extern char DWCi_SendResvCommandToFriend_data_02250858[];
+extern char target_0225085c[];                                 /* "VER" */
+extern char DWCi_SendResvCommandToFriend_data_02250854[];      /* "FME" */
+extern char DWCi_SendResvCommandToFriend_data_02250858[];      /* "MDF" */
 }
 
 // Stack frame layout as retail places it.
 struct Frame {
-    char patch[4];
-    int node;
-    char minor[4];
-    char major[12];
-    int info[2];
-    char text[0x20c];
+    char mdf[4];
+    int buddyIndex;
+    char playersWanted[4];
+    char version[12];
+    GpBuddyStatus status;
 };
 
-extern "C" int DWCi_SendResvCommandToFriend(int flag, int keep, int wanted) {
+/* Goes on through the friends to play with and asks the next one who is
+ * looking for a friends' match (status 4) of the same version and size for a
+ * connection; one round without any: tries again in 3 seconds. With
+ * sameAgain it begins at the friend asked last. */
+extern "C" int DWCi_SendResvCommandToFriend(int later, int sameAgain, int deniedId) {
     int start;
-    if (keep != 0) {
-        start = target_02221b20()[0x1a5];
+    if (sameAgain != 0) {
+        start = DWCi_GetMatchCnt()->friendNo;
     } else {
-        u8 *g = target_02221b20();
-        if (g[0x1a5] >= I32(target_02221b20(), 0x344) - 1)
+        MatchControl *match = DWCi_GetMatchCnt();
+        if (match->friendNo >= DWCi_GetMatchCnt()->friendIndexCount - 1)
             start = 0;
         else
-            start = target_02221b20()[0x1a5] + 1;
+            start = DWCi_GetMatchCnt()->friendNo + 1;
     }
-    int first = keep == 0;
+    int first = sameAgain == 0;
     int looped = 0;
     for (;;) {
         if (first || looped) {
-            target_02221b20()[0x1a5]++;
-            u8 *g = target_02221b20();
-            if (g[0x1a5] >= I32(target_02221b20(), 0x344))
-                target_02221b20()[0x1a5] = 0;
+            DWCi_GetMatchCnt()->friendNo++;
+            MatchControl *match = DWCi_GetMatchCnt();
+            if (match->friendNo >= DWCi_GetMatchCnt()->friendIndexCount)
+                DWCi_GetMatchCnt()->friendNo = 0;
         }
-        if (looped && start == target_02221b20()[0x1a5]) {
-            I32(target_02221b20(), 0x1c8) = 3000;
-            u8 *g = target_02221b20();
-            U64(g, 0x1cc) = OS_GetTick();
-            I32(target_02221b20(), 0x1bc) = 0;
+        if (looped && start == DWCi_GetMatchCnt()->friendNo) {
+            DWCi_GetMatchCnt()->commandTimeout = 3000;
+            MatchControl *match = DWCi_GetMatchCnt();
+            *(u64 *)match->commandTimeoutStart = OS_GetTick();
+            DWCi_GetMatchCnt()->commandResendFlag = 0;
             return 0;
         }
         looped = 1;
-
-        int ctx = DWCi_GetUserData();
-        u8 *list = target_02221b20();
-        u8 *map = target_02221b20();
-        u8 *cur = target_02221b20();
-        int handle = DWC_GetGsProfileId(ctx, I32(list, 0x2fc) + map[0x304 + cur[0x1a5]] * 12);
-        if (handle == 0 || handle == -1)
+        /* The friend's data: friends[friendIndexes[friendNo]] */
+        int userData = DWCi_GetUserData();
+        MatchControl *list = DWCi_GetMatchCnt();
+        MatchControl *indexes = DWCi_GetMatchCnt();
+        MatchControl *current = DWCi_GetMatchCnt();
+        int profileId = DWC_GetGsProfileId(userData, (int)list->friends + ((u8 *)indexes)[0x304 + current->friendNo] * 12);
+        if (profileId == 0 || profileId == -1)
             continue;
-        list = target_02221b20();
-        map = target_02221b20();
-        cur = target_02221b20();
-        if (DWCi_Acc_IsValidFriendData(I32(list, 0x2fc) + map[0x304 + cur[0x1a5]] * 12) == 0)
+        list = DWCi_GetMatchCnt();
+        indexes = DWCi_GetMatchCnt();
+        current = DWCi_GetMatchCnt();
+        if (DWCi_Acc_IsValidFriendData((int)list->friends + ((u8 *)indexes)[0x304 + current->friendNo] * 12) == 0)
             continue;
-
         int i;
-        for (i = 1; i <= target_02221b20()[0xd]; i++) {
-            if (handle == I32(target_02221b20() + i * 4, 0xf4))
+        for (i = 1; i <= DWCi_GetMatchCnt()->connectionCount; i++) {
+            if (profileId == ((MatchControl *)((u8 *)DWCi_GetMatchCnt() + i * 4))->serverProfileIds[0])
                 break;
         }
-        if (i <= target_02221b20()[0xd])
+        if (i <= DWCi_GetMatchCnt()->connectionCount)
             continue;
-
-        Frame f;
-        int e1 = gpGetBuddyIndex(*(int *)target_02221b20(), handle, &f.node);
-        int e2 = gpGetBuddyStatus(*(int *)target_02221b20(), f.node, f.info);
-        if ((e1 | e2) != 0 || f.info[1] != 4)
+        Frame frame;
+        int indexError = gpGetBuddyIndex(DWCi_GetMatchCnt()->gpConnection, profileId, &frame.buddyIndex);
+        int statusError = gpGetBuddyStatus(DWCi_GetMatchCnt()->gpConnection, frame.buddyIndex, &frame.status);
+        if ((indexError | statusError) != 0 || frame.status.status != FRIEND_STATUS_MATCH_FRIEND)
             continue;
-        int n1 = DWC_GetCommonValueString(target_0225085c, f.major, f.text, 0x2f);
-        int n2 = DWC_GetCommonValueString(DWCi_SendResvCommandToFriend_data_02250854, f.minor, f.text, 0x2f);
-        int n3 = DWC_GetCommonValueString(DWCi_SendResvCommandToFriend_data_02250858, f.patch, f.text, 0x2f);
-        if (n1 <= 0 || n2 <= 0 || n3 <= 0)
+        int versionLength = DWC_GetCommonValueString(target_0225085c, frame.version, frame.status.statusString, '/');
+        int wantedLength = DWC_GetCommonValueString(DWCi_SendResvCommandToFriend_data_02250854, frame.playersWanted, frame.status.statusString, '/');
+        int mdfLength = DWC_GetCommonValueString(DWCi_SendResvCommandToFriend_data_02250858, frame.mdf, frame.status.statusString, '/');
+        if (versionLength <= 0 || wantedLength <= 0 || mdfLength <= 0)
             continue;
-        if (strtoul(f.major, 0, 10) != 3)
+        if (strtoul(frame.version, 0, 10) != 3)
             continue;
-        int v = strtoul(f.minor, 0, 10);
-        if (v != target_02221b20()[0x16])
+        int playersWanted = strtoul(frame.playersWanted, 0, 10);
+        if (playersWanted != DWCi_GetMatchCnt()->wantedCount)
             continue;
-        if (handle == wanted)
-            flag = 1;
-        return DWCi_SendResvCommand(handle, flag);
+        if (profileId == deniedId)
+            later = 1;
+        return DWCi_SendResvCommand(profileId, later);
     }
 }

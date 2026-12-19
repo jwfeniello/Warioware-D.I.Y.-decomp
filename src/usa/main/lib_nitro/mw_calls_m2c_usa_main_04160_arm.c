@@ -1,157 +1,176 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WaitRtcCommand_c66c main_0209c6e8_usa_m2c
-#define SendCommand12 main_0209cd28_usa_m2c
-#define SendCommand27 main_0209cd38_usa_m2c
-#define WaitForFsSyncCompletion main_0209c420_usa_m2c
-#define SendPxiCommand5 main_0209cd48_usa_m2c
+#define RTC_GetDateTime main_0209c6e8_usa_m2c
+#define RTCi_ReadRawTimeAsync main_0209cd28_usa_m2c
+#define RTCi_WriteRawStatus2Async main_0209cd38_usa_m2c
+#define PMi_LCDOnAvoidReset main_0209c420_usa_m2c
+#define RtcSendPxiCommand main_0209cd48_usa_m2c
 #define RTC_GetTime main_0209c634_usa_m2c
-#define SendCommand10 main_0209cd08_usa_m2c
+#define RTCi_ReadRawDateTimeAsync main_0209cd08_usa_m2c
 #define CARD_CheckEnabled main_0209d3b4_usa_m2c
-#define SendCommand11 main_0209cd18_usa_m2c
-#define SetGlobalField2C main_0209cce0_usa_m2c
+#define RTCi_ReadRawDateAsync main_0209cd18_usa_m2c
+#define RtcGetResultCallback main_0209cce0_usa_m2c
 #define RTC_Init main_0209c4ac_usa_m2c
 #define RTC_GetDate main_0209c588_usa_m2c
+#define gRtcWork target_021d66f8
 #define SVC_WaitByLoop target_02094bdc
-#define WaitWhileBusy_0209ccf0 target_0209ccf0
+#define RtcWaitBusy target_0209ccf0
 #define PM_SetBackLight target_0209bb10
 #define PM_SetLCDPower target_0209c234
-#define HaltForever target_02094ec0
-#define TailCall_02097064 target_02097058
+#define PM_GetLCDPower target_0209c254
+#define OS_Terminate target_02094ec0
+#define PXI_Init target_02097058
 #define PXI_SetFifoRecvCallback target_02097164
+#define PXI_IsCallbackReady target_020971b0
+#define PXI_SendWordByFifo target_020971d4
 #define RTC_GetDateAsync target_0209c518
 #define RTC_GetTimeAsync target_0209c5c0
 #define RTC_GetDateTimeAsync target_0209c66c
-#define CARD_IsEnabled target_0209d3a4
-#define PXI_IsCallbackReady target_020971b0
-#define PXI_SendWordByFifo target_020971d4
-#define PM_GetLCDPower target_0209c254
 #define RtcCommonCallback target_0209c720
+#define CARD_IsEnabled target_0209d3a4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- SVC_WaitByLoop();
- HaltForever();
- TailCall_02097064();
- PXI_SetFifoRecvCallback();
- WaitWhileBusy_0209ccf0();
- target_0209cd48();
-extern M2C_UNK target_021d66f8;
-extern s32 RTC_GetDateAsync();
-extern s32 RTC_GetTimeAsync();
-extern s32 RTC_GetDateTimeAsync();
-extern s32 CARD_IsEnabled();
-s32 PXI_IsCallbackReady();
-s32 PXI_SendWordByFifo();
-s32 PM_SetBackLight();
-s32 PM_SetLCDPower();
-s32 PM_GetLCDPower();
-void RtcCommonCallback();
-void target_0209cce0();
+/* The build links calls inside this file by address, so they need a name of
+ * their own. */
+#define RtcGetResultCallback_call target_0209cce0
+#define RtcSendPxiCommand_call target_0209cd48
 
-s32 WaitRtcCommand_c66c(s32 arg0, s32 arg1) {
-    s32 temp_r0;
+extern void SVC_WaitByLoop(u32 count);
+extern void RtcWaitBusy(void);
+extern u32 PM_SetBackLight(u32 screens, u32 on);
+extern BOOL PM_SetLCDPower(BOOL on);
+extern BOOL PM_GetLCDPower(void);
+extern void OS_Terminate(void);
+extern void PXI_Init(void);
+extern void PXI_SetFifoRecvCallback(int tag, void *callback);
+extern BOOL PXI_IsCallbackReady(int tag, int processor);
+extern int PXI_SendWordByFifo(int tag, u32 data, BOOL error);
+extern int RTC_GetDateAsync(void *date, void (*callback)(int, void *), void *arg);
+extern int RTC_GetTimeAsync(void *time, void (*callback)(int, void *), void *arg);
+extern int RTC_GetDateTimeAsync(void *date, void *time, void (*callback)(int, void *), void *arg);
+extern void RtcCommonCallback();
+extern BOOL CARD_IsEnabled(void);
 
-    temp_r0 = RTC_GetDateTimeAsync(arg0, arg1, target_0209cce0, 0);
-    M2C_FIELD(&target_021d66f8, s32 *, 0x2C) = temp_r0;
-    if (temp_r0 == 0) {
-        WaitWhileBusy_0209ccf0();
+#define PXI_RTC 5
+#define PXI_ARM7 1
+
+/* gRtcWork: the request to the clock that runs */
+typedef struct RtcWork {
+    u16 initialized;               /* 0x00 */
+    u8 unused02[0x0A];
+    s32 lock;                      /* 0x0C */
+    void *callback;                /* 0x10 */
+    void *buffers[2];              /* 0x14 */
+    u8 unused1c[0x0C];
+    s32 sequence;                  /* 0x28 */
+    s32 result;                    /* 0x2C of a request that is waited for */
+} RtcWork;
+NITRO_FIELD(RtcWork, result, 0x2C);
+extern RtcWork gRtcWork;
+
+void RtcGetResultCallback_call(int result, void *arg);
+BOOL RtcSendPxiCommand_call(u32 command);
+
+/* Reads the date and the time at once. These three wait for the clock and
+ * return 0 for success. */
+int RTC_GetDateTime(void *date, void *time) {
+    gRtcWork.result = RTC_GetDateTimeAsync(date, time, RtcGetResultCallback_call, NULL);
+    if (gRtcWork.result == 0) {
+        RtcWaitBusy();
     }
-    return M2C_FIELD(&target_021d66f8, s32 *, 0x2C);
+    return gRtcWork.result;
 }
 
-void SendCommand12(void) {
-    target_0209cd48(0x12);
+/* Orders to the clock; the ARM7 puts what it read into shared memory. */
+
+BOOL RTCi_ReadRawTimeAsync(void) {
+    return RtcSendPxiCommand_call(0x12);
 }
 
-void SendCommand27(void) {
-    target_0209cd48(0x27);
+BOOL RTCi_WriteRawStatus2Async(void) {
+    return RtcSendPxiCommand_call(0x27);
 }
 
-void WaitForFsSyncCompletion(void) {
+#define PM_LCD_BOTH 2
+
+/* Before the power-off: if the screens are off, switches both lights off and
+ * the screens on. */
+void PMi_LCDOnAvoidReset(void) {
     SVC_WaitByLoop(0x360000);
-    if (PM_GetLCDPower() == 1) {
+    if (PM_GetLCDPower() == TRUE) {
         return;
     }
-    if (PM_SetBackLight(2, 0) != 0) {
+    if (PM_SetBackLight(PM_LCD_BOTH, FALSE) != 0) {
         do {
             SVC_WaitByLoop(0xA3A47);
-        } while (PM_SetBackLight(2, 0) != 0);
+        } while (PM_SetBackLight(PM_LCD_BOTH, FALSE) != 0);
     }
-    if (PM_SetLCDPower(1) != 0) {
+    if (PM_SetLCDPower(TRUE)) {
         return;
     }
     do {
-        SVC_WaitByLoop(0xA);
-    } while (PM_SetLCDPower(1) == 0);
+        SVC_WaitByLoop(10);
+    } while (!PM_SetLCDPower(TRUE));
 }
 
-s32 SendPxiCommand5(s32 arg0) {
-    if (PXI_SendWordByFifo(5, (arg0 << 8) & 0x7F00, 0) >= 0) {
-        return 1;
+/* Sends an order to the ARM7's clock part. FALSE when it did not fit. */
+BOOL RtcSendPxiCommand(u32 command) {
+    if (PXI_SendWordByFifo(PXI_RTC, (command << 8) & 0x7F00, FALSE) >= 0) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 RTC_GetTime(s32 arg0) {
-    s32 temp_r0;
-
-    temp_r0 = RTC_GetTimeAsync(arg0, target_0209cce0, 0);
-    M2C_FIELD(&target_021d66f8, s32 *, 0x2C) = temp_r0;
-    if (temp_r0 == 0) {
-        WaitWhileBusy_0209ccf0();
+int RTC_GetTime(void *time) {
+    gRtcWork.result = RTC_GetTimeAsync(time, RtcGetResultCallback_call, NULL);
+    if (gRtcWork.result == 0) {
+        RtcWaitBusy();
     }
-    return M2C_FIELD(&target_021d66f8, s32 *, 0x2C);
+    return gRtcWork.result;
 }
 
-void SendCommand10(void) {
-    target_0209cd48(0x10);
+BOOL RTCi_ReadRawDateTimeAsync(void) {
+    return RtcSendPxiCommand_call(0x10);
 }
 
+/* Stops the program if the card may not be used. */
 void CARD_CheckEnabled(void) {
-    if (CARD_IsEnabled() != 0) {
+    if (CARD_IsEnabled()) {
         return;
     }
-    HaltForever();
+    OS_Terminate();
 }
 
-void SendCommand11(void) {
-    target_0209cd48(0x11);
+BOOL RTCi_ReadRawDateAsync(void) {
+    return RtcSendPxiCommand_call(0x11);
 }
 
-void SetGlobalField2C(s32 arg0) {
-    M2C_FIELD(&target_021d66f8, s32 *, 0x2C) = arg0;
+/* Keeps the result for the function that waits for it. */
+void RtcGetResultCallback(int result, void *arg) {
+    gRtcWork.result = result;
 }
 
+/* Opens the line to the ARM7's clock part and waits for its side. */
 void RTC_Init(void) {
-    if (M2C_FIELD(&target_021d66f8, u16 *, 0) != 0) {
+    if (gRtcWork.initialized) {
         return;
     }
-    M2C_FIELD(&target_021d66f8, u16 *, 0) = 1U;
-    M2C_FIELD(&target_021d66f8, s32 *, 0xC) = 0;
-    M2C_FIELD(&target_021d66f8, s32 *, 0x10) = 0;
-    M2C_FIELD(&target_021d66f8, s32 *, 0x28) = 0;
-    M2C_FIELD(&target_021d66f8, s32 *, 0x14) = 0;
-    M2C_FIELD(&target_021d66f8, s32 *, 0x18) = 0;
-    TailCall_02097064();
-    do {
-
-    } while (PXI_IsCallbackReady(5, 1) == 0);
-    PXI_SetFifoRecvCallback(5, RtcCommonCallback);
-}
-
-s32 RTC_GetDate(s32 arg0) {
-    s32 temp_r0;
-
-    temp_r0 = RTC_GetDateAsync(arg0, target_0209cce0, 0);
-    M2C_FIELD(&target_021d66f8, s32 *, 0x2C) = temp_r0;
-    if (temp_r0 == 0) {
-        WaitWhileBusy_0209ccf0();
+    gRtcWork.initialized = TRUE;
+    gRtcWork.lock = FALSE;
+    gRtcWork.callback = NULL;
+    gRtcWork.sequence = 0;
+    gRtcWork.buffers[0] = NULL;
+    gRtcWork.buffers[1] = NULL;
+    PXI_Init();
+    while (!PXI_IsCallbackReady(PXI_RTC, PXI_ARM7)) {
     }
-    return M2C_FIELD(&target_021d66f8, s32 *, 0x2C);
+    PXI_SetFifoRecvCallback(PXI_RTC, RtcCommonCallback);
 }
 
+int RTC_GetDate(void *date) {
+    gRtcWork.result = RTC_GetDateAsync(date, RtcGetResultCallback_call, NULL);
+    if (gRtcWork.result == 0) {
+        RtcWaitBusy();
+    }
+    return gRtcWork.result;
+}

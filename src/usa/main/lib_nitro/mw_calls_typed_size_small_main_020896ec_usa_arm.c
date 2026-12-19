@@ -1,18 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitThreeSlotsInvalid main_020896ec_usa_call
+#define NNS_G2dInitImageProxy main_020896ec_usa_call
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/nitro_libs.h"
 
-int  InitThreeSlotsInvalid(int result)
-{
-  int i;
+#define G2D_VRAM_TYPES 3           /* 3D, main screen, sub screen */
+#define G2D_VRAM_NOT_LOADED (-1)
 
-  for ( i = 0; i < 3; ++i )
-    *(u32 *)(result + 4 * i) = -1;
-  return result;
+/* Marks an image (or palette) as not in VRAM yet. */
+void NNS_G2dInitImageProxy(s32 *vramAddresses) {
+    int type;
+
+    for (type = 0; type < G2D_VRAM_TYPES; type++) {
+        vramAddresses[type] = G2D_VRAM_NOT_LOADED;
+    }
 }

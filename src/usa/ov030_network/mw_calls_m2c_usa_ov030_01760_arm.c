@@ -1,94 +1,99 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define Gdb_Printf target_0224b108
+#define DWCi_GdbDownloadCallback ov030_0224b70c_usa_m2c
+#define DWCi_GdbHandleFileResult ov030_0224bbac_usa_m2c
+#define DWCi_GdbHandleStartRequestResult ov030_0224b920_usa_m2c
+#define DWCi_GdbSetAsyncStatus ov030_0224bc04_usa_m2c
+#define DWCi_GdbHandleRequestResult ov030_0224bb54_usa_m2c
+#define DWCi_GdbHandleStartupResult ov030_0224b8cc_usa_m2c
+#define gGdb target_022568b0
+#define DWCi_GdbPrintf target_0224b108
 #define DWCi_SetError target_02215b6c
-#define str_DWCGdbError_d target_022526e8
 #define str_DWCGdbAsyncResult_d target_022526fc
+#define DWCi_GdbGetRequestResultErrorCode target_0224bb38
+#define str_DWCGdbError_d target_022526e8
+#define DWCi_GdbGetStartRequestErrorCode target_0224b8b4
 #define str_file_download_failed_d target_022526cc
+#define DWCi_GdbFileResultToAsyncResult target_0224bab4
+#define DWCi_GdbStartRequestResultToError target_0224b7d8
+#define DWCi_GdbRequestResultToAsyncResult target_0224b974
+#define DWCi_GdbStartupResultToError target_0224b778
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_move.h"
 
- DWCi_SetError();
- Gdb_Printf();
-extern M2C_UNK str_file_download_failed_d;
-extern M2C_UNK str_DWCGdbError_d;
-extern M2C_UNK str_DWCGdbAsyncResult_d;
-extern s32 target_0224b778();
-extern s32 target_0224b7d8();
-extern s32 target_0224b8b4();
-extern s32 target_0224b974();
-extern s32 target_0224bab4();
-extern s32 target_0224bb38();
-extern s32 target_022568b0;
-
-void ov030_0224b70c_usa_m2c(M2C_UNK arg0, M2C_UNK arg1, s32 arg2, M2C_UNK arg3) {
-    if (arg2 != 0) {
-        Gdb_Printf(0x4FD, &str_file_download_failed_d);
-        M2C_FIELD(&target_022568b0, s32 *, 4) = 1;
-        M2C_FIELD(&target_022568b0, s32 *, 8) = 0;
-        M2C_FIELD(&target_022568b0, s32 *, 0xC) = 0x1D;
+/* The download is over: hands the file to whoever asked. */
+void DWCi_GdbDownloadCallback(const char *buffer, int size, int error, void *param)
+{
+    if (error != 0) {
+        DWCi_GdbPrintf(1277, str_file_download_failed_d, error);
+        gGdb.state = GDB_STATE_READY;
+        gGdb.operation = GDB_NONE;
+        gGdb.result = GDB_RESULT_GHTTP;
         return;
     }
-    M2C_FIELD(&target_022568b0, s32 *, 4) = 1;
-    M2C_FIELD(&target_022568b0, s32 *, 8) = 0;
-    M2C_FIELD(&target_022568b0, s32 *, 0xC) = 1;
-    M2C_FIELD(&target_022568b0, M2C_UNK (**)(M2C_UNK, M2C_UNK, M2C_UNK), 0x14)(arg0, arg1, arg3);
+    ((GdbWork *)&gGdb)->context.state = GDB_STATE_READY;
+    ((GdbWork *)&gGdb)->context.operation = GDB_NONE;
+    ((GdbWork *)&gGdb)->context.result = GDB_RESULT_SUCCESS;
+    ((GdbWork *)&gGdb)->request.download.callback((void *)buffer, size, param);
 }
 
-u32 ov030_0224bbac_usa_m2c(u32 arg0, u32 arg1) {
-    s32 sp0;
-    u32 temp_r0;
+/* Logs what went wrong with a file, reports it to DWC and returns it as
+ * GDB_RESULT_*; the next ones do the same for other requests. */
+int DWCi_GdbHandleFileResult(int operation, int fileResult)
+{
+    int dwcError;
+    int result;
 
-    temp_r0 = target_0224bab4(arg1, &sp0);
-    if (temp_r0 != 1) {
-        Gdb_Printf(0x5E3, &str_DWCGdbAsyncResult_d, temp_r0);
-        DWCi_SetError(sp0, target_0224bb38(arg0, temp_r0));
+    result = DWCi_GdbFileResultToAsyncResult(fileResult, &dwcError);
+    if (result != GDB_RESULT_SUCCESS) {
+        DWCi_GdbPrintf(1507, str_DWCGdbAsyncResult_d, result);
+        DWCi_SetError(dwcError, DWCi_GdbGetRequestResultErrorCode(operation, result));
     }
-    return temp_r0;
+    return result;
 }
 
-u32 ov030_0224b920_usa_m2c(s32 arg0, u32 arg1) {
-    s32 sp0;
-    u32 temp_r0;
+int DWCi_GdbHandleStartRequestResult(int operation, int sakeResult)
+{
+    int dwcError;
+    int error;
 
-    temp_r0 = target_0224b7d8(arg1, &sp0);
-    if (temp_r0 != 0) {
-        Gdb_Printf(0x569, &str_DWCGdbError_d, temp_r0);
-        DWCi_SetError(sp0, target_0224b8b4(arg0, temp_r0));
+    error = DWCi_GdbStartRequestResultToError(sakeResult, &dwcError);
+    if (error != GDB_ERROR_NONE) {
+        DWCi_GdbPrintf(1385, str_DWCGdbError_d, error);
+        DWCi_SetError(dwcError, DWCi_GdbGetStartRequestErrorCode(operation, error));
     }
-    return temp_r0;
+    return error;
 }
 
-void ov030_0224bc04_usa_m2c(s32 arg0) {
-    M2C_FIELD(&target_022568b0, s32 *, 4) = 2;
-    M2C_FIELD(&target_022568b0, s32 *, 8) = arg0;
-    M2C_FIELD(&target_022568b0, s32 *, 0xC) = 0;
+/* A request has been started. */
+void DWCi_GdbSetAsyncStatus(int operation)
+{
+    gGdb.state = GDB_STATE_IN_ASYNC;
+    gGdb.operation = operation;
+    gGdb.result = GDB_RESULT_NONE;
 }
 
-u32 ov030_0224bb54_usa_m2c(u32 arg0, u32 arg1) {
-    s32 sp0;
-    u32 temp_r0;
+int DWCi_GdbHandleRequestResult(int operation, int sakeResult)
+{
+    int dwcError;
+    int result;
 
-    temp_r0 = target_0224b974(arg1, &sp0);
-    if (temp_r0 != 1) {
-        Gdb_Printf(0x5D3, &str_DWCGdbAsyncResult_d, temp_r0);
-        DWCi_SetError(sp0, target_0224bb38(arg0, temp_r0));
+    result = DWCi_GdbRequestResultToAsyncResult(sakeResult, &dwcError);
+    if (result != GDB_RESULT_SUCCESS) {
+        DWCi_GdbPrintf(1491, str_DWCGdbAsyncResult_d, result);
+        DWCi_SetError(dwcError, DWCi_GdbGetRequestResultErrorCode(operation, result));
     }
-    return temp_r0;
+    return result;
 }
 
-u32 ov030_0224b8cc_usa_m2c(u32 arg0) {
-    s32 sp0;
-    u32 temp_r0;
+int DWCi_GdbHandleStartupResult(int sakeResult)
+{
+    int dwcError;
+    int error;
 
-    temp_r0 = target_0224b778(arg0, &sp0);
-    if (temp_r0 != 0) {
-        Gdb_Printf(0x559, &str_DWCGdbError_d, temp_r0);
-        DWCi_SetError(sp0, target_0224b8b4(1, temp_r0));
+    error = DWCi_GdbStartupResultToError(sakeResult, &dwcError);
+    if (error != GDB_ERROR_NONE) {
+        DWCi_GdbPrintf(1369, str_DWCGdbError_d, error);
+        DWCi_SetError(dwcError, DWCi_GdbGetStartRequestErrorCode(GDB_INITIALIZE, error));
     }
-    return temp_r0;
+    return error;
 }
-

@@ -1,87 +1,56 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DynamicCast main_020b6384_usa_DynamicCast
+#define __dynamic_cast main_020b6384_usa_DynamicCast
 #define DynamicCastSearch target_020b6154
-#define GetExceptionActionType target_020b4c00
-#define NextAction target_020b4c1c
-#define ExecuteUnwindActions target_020b4fa4
-#define RestoreExceptionContextAndJump target_020b67b8
-#define FindExceptionRecord target_020b4af8
-#define CallTerminate target_020b646c
-#define ReadExceptionActionEntry target_020b66c8
-#define SetupExceptionCatchInfo target_020b5d14
-#define HandleUnexpected target_020b5ad8
-#define FindExceptionHandler target_020b5b38
-#define DecodeUnsignedNumber target_020b4a08
-#define ThrowCatchCompare target_020b64bc
-#define IsInSpecification target_020b59a8
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-struct Frame {
-    void *object, *type, *cleanup, *p12, *p16, *spec;
+/* The question of one dynamic_cast, and what DynamicCastSearch found. */
+struct CastSearch {
+    void *object;                  /* 0x00 */
+    void *from;                    /* 0x04 */
+    void *to;                      /* 0x08 */
+    void *found;                   /* 0x0C an object of the wanted type beside this one */
+    bool foundPublic;              /* 0x10 */
+    bool foundTwice;               /* 0x11 */
+    bool objectPublic;             /* 0x12 */
+    void *derived;                 /* 0x14 one of the wanted type that contains this one */
+    bool derivedPublic;            /* 0x18 */
+    bool derivedTwice;             /* 0x19 */
+    void *inside;                  /* 0x1C */
+    bool publicFromInside;         /* 0x20 */
+    bool publicFromWhole;          /* 0x21 */
 };
 
-struct State {
-    void *type, *object, *cleanup;
-    Frame *latest;
-    void *p16, *p20;
-    u8 *base;
-    int registers[21];
-};
+extern "C" void DynamicCastSearch(void *object, void *type, CastSearch *search);
 
-struct Info {
-    u8 *start, *record, *action;
-    void *p12, *p16, *p20;
-};
+/* dynamic_cast: the object as `to`, or NULL if it is none. The two words in
+ * front of the vtable are the distance to the whole object and its type. */
+extern "C" void *__dynamic_cast(u8 *object, void *from, void *to, int hint) {
+    int *vtableHeader = *(int **)object - 2;
 
-struct Iter {
-    Info info;
-    State state;
-};
-
-extern "C" int GetExceptionActionType(Iter *), NextAction(Iter *);
-extern "C" void ExecuteUnwindActions(State *, Info *, u8 *),
-    RestoreExceptionContextAndJump(State *, Info *, u8 *);
-extern "C" void FindExceptionRecord(void *, Info *), CallTerminate(),
-    ReadExceptionActionEntry(State *, Info *), SetupExceptionCatchInfo(State *, int, int),
-    HandleUnexpected(State *, Info *, void *, u8 *);
-extern "C" u8 *FindExceptionHandler(State *, Info *, int *),
-    *DecodeUnsignedNumber(u8 *, unsigned *);
-extern "C" int ThrowCatchCompare(void *, void *, int *), IsInSpecification(void *, void *);
-
-struct Search {
-    void *object, *from, *to, *cross;
-    bool crossPublic, crossAmbig, basePublic;
-    void *down;
-    bool downPublic, downAmbig;
-    void *last;
-    bool found, active;
-};
-
-extern "C" void DynamicCastSearch(void *, void *, Search *);
-
-extern "C" void *DynamicCast(u8 *object, void *from, void *to, int) {
-    int *prefix = *(int **)object - 2;
-    if (!prefix[1])
-        return 0;
-    Search q;
-    q.object = object;
-    q.from = from;
-    q.to = to;
-    q.cross = 0;
-    q.crossPublic = false;
-    q.crossAmbig = false;
-    q.basePublic = false;
-    q.down = 0;
-    q.downPublic = false;
-    q.downAmbig = false;
-    q.last = 0;
-    q.found = false;
-    q.active = true;
-    DynamicCastSearch(object + prefix[0], (void *)prefix[1], &q);
-    if (q.down && q.downPublic && !q.downAmbig)
-        return q.down;
-    if (q.cross && q.crossPublic && q.basePublic && !q.crossAmbig)
-        return q.cross;
-    return 0;
+    if (!vtableHeader[1]) {
+        return NULL;
+    }
+    CastSearch search;
+    search.object = object;
+    search.from = from;
+    search.to = to;
+    search.found = NULL;
+    search.foundPublic = false;
+    search.foundTwice = false;
+    search.objectPublic = false;
+    search.derived = NULL;
+    search.derivedPublic = false;
+    search.derivedTwice = false;
+    search.inside = NULL;
+    search.publicFromInside = false;
+    search.publicFromWhole = true;
+    DynamicCastSearch(object + vtableHeader[0], (void *)vtableHeader[1], &search);
+    if (search.derived && search.derivedPublic && !search.derivedTwice) {
+        return search.derived;
+    }
+    if (search.found && search.foundPublic && search.objectPublic && !search.foundTwice) {
+        return search.found;
+    }
+    return NULL;
 }

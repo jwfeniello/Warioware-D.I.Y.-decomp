@@ -1,16 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NNS_G2dCharCanvasInitForBG main_0208b098_usa_context
 #define InitCharCanvas target_0208af4c
-#define NNS_G2dCharCanvasInitForBG_data_020ba948 target_020ba948
+#define gG2dCanvasDrawForBG target_020ba948
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/nitro_libs.h"
 
- InitCharCanvas();
-extern M2C_UNK NNS_G2dCharCanvasInitForBG_data_020ba948;
+extern void InitCharCanvas();
+extern const u32 gG2dCanvasDrawForBG[]; /* the draw and clear functions of this layout */
 
-void NNS_G2dCharCanvasInitForBG(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    InitCharCanvas(arg0, arg1, arg2, arg3, arg4, &NNS_G2dCharCanvasInitForBG_data_020ba948, arg2);
+/* Sets up text drawing into the tiles of a background. `width` is also the
+ * number of tiles from one row to the next. */
+void NNS_G2dCharCanvasInitForBG(void *canvas, void *tiles, int width, int height, int colorMode) {
+    InitCharCanvas(canvas, tiles, width, height, colorMode, gG2dCanvasDrawForBG, width);
 }
-

@@ -1,23 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MemClear main_020b68d0_usa_record_access
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef signed char s8;
-#define NULL 0
+/* Sets `size` bytes to 0; NULL is allowed. The game's constructors call it for
+ * "new X()". */
+void *MemClear(signed char *destination, int size) {
+    signed char *position = destination;
 
-void * MemClear(s8 *arg0, s32 arg1) {
-    s32 var_r1;
-    s8 *var_r3;
-
-    var_r1 = arg1;
-    var_r3 = arg0;
-    if ((arg0 != NULL) && (var_r1 != 0)) {
+    if (destination != 0 && size != 0) {
         do {
-            *var_r3 = 0;
-            var_r3 += 1;
-            var_r1 -= 1;
-        } while (var_r1 != 0);
+            *position = 0;
+            position++;
+            size--;
+        } while (size != 0);
     }
-    return arg0;
+    return destination;
 }

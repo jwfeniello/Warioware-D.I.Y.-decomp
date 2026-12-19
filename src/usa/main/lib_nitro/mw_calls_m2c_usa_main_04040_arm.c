@@ -1,75 +1,86 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FS_OpenFileDirect main_02098cc0_usa_m2c
-#define FileResetSeekState main_02098dc0_usa_m2c
-#define FlushAndClearCodeRange main_0209925c_usa_m2c
-#define FileReadAsync main_02098f04_usa_m2c
-#define FileRead main_02098f14_usa_m2c
-#define FS_LoadTable main_02099220_usa_m2c
+#define FS_CloseFile main_02098dc0_usa_m2c
+#define FS_ClearOverlayImage main_0209925c_usa_m2c
+#define FS_ReadFileAsync main_02098f04_usa_m2c
+#define FS_ReadFile main_02098f14_usa_m2c
+#define FS_TryLoadTable main_02099220_usa_m2c
 #define FSi_SendCommand target_02098298
 #define FSi_ReadFileCore target_02098c04
 #define DC_InvalidateRange target_02093df0
 #define IC_InvalidateRange target_02093e64
 #define MI_CpuFill8 target_0209561c
 #define FS_LoadArchiveTables target_02098710
+#define gFSRomArchive target_021d6614
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- DC_InvalidateRange();
- IC_InvalidateRange();
- MI_CpuFill8();
- FSi_SendCommand();
- FS_LoadArchiveTables();
- FSi_ReadFileCore();
-extern M2C_UNK target_021d6614;
+extern void DC_InvalidateRange(void *start, u32 size);
+extern void IC_InvalidateRange(void *start, u32 size);
+extern void MI_CpuFill8(void *destination, int value, u32 size);
+extern BOOL FSi_SendCommand(FSFile *file, int command);
+extern u32 FS_LoadArchiveTables(void *archive, void *buffer, u32 size);
+extern int FSi_ReadFileCore(FSFile *file, void *destination, u32 size, BOOL async);
+extern u8 gFSRomArchive[];
 
-s32 FS_OpenFileDirect(M2C_UNK *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, M2C_UNK **, 8) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x38) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x30) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x34) = arg3;
-    if (FSi_SendCommand(arg0, 7) == 0) {
-        return 0;
+#define FS_FILE_IS_FILE 0x10
+#define FS_FILE_IS_DIRECTORY 0x20
+
+/* Opens bytes [top, bottom) of an archive as a file. */
+BOOL FS_OpenFileDirect(FSFile *file, struct FSArchive *archive, u32 top, u32 bottom, u32 fileId) {
+    file->archive = archive;
+    file->args[2] = fileId;
+    file->args[0] = top;
+    file->args[1] = bottom;
+    if (!FSi_SendCommand(file, FS_COMMAND_OPENFILEDIRECT)) {
+        return FALSE;
     }
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) ((M2C_FIELD(arg0, s32 *, 0xC) | 0x10) & ~0x20);
-    return 1;
+    file->flags = (file->flags | FS_FILE_IS_FILE) & ~FS_FILE_IS_DIRECTORY;
+    return TRUE;
 }
 
-s32 FileResetSeekState(M2C_UNK *arg0) {
-    if (FSi_SendCommand(arg0, 8) == 0) {
-        return 0;
+BOOL FS_CloseFile(FSFile *file) {
+    if (!FSi_SendCommand(file, FS_COMMAND_CLOSEFILE)) {
+        return FALSE;
     }
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0xE;
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) & ~0x30);
-    return 1;
+    file->archive = NULL;
+    file->command = FS_COMMAND_NONE;
+    file->flags &= ~(FS_FILE_IS_FILE | FS_FILE_IS_DIRECTORY);
+    return TRUE;
 }
 
-void FlushAndClearCodeRange(void *arg0) {
-    s32 temp_r4;
-    s32 temp_r5;
-    s32 temp_r6;
+typedef struct FSOverlayInfo {
+    u32 id;                        /* 0x00 */
+    u8 *address;                   /* 0x04 */
+    u32 size;                      /* 0x08 code and data */
+    u32 bssSize;                   /* 0x0C */
+} FSOverlayInfo;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    temp_r5 = M2C_FIELD(arg0, s32 *, 8);
-    temp_r6 = temp_r5 + M2C_FIELD(arg0, s32 *, 0xC);
-    IC_InvalidateRange(temp_r4, temp_r6);
-    DC_InvalidateRange(temp_r4, temp_r6);
-    MI_CpuFill8(temp_r4 + temp_r5, 0, temp_r6 - temp_r5);
+/* Before an overlay is loaded: drops the caches of its place and clears its
+ * variables. */
+void FS_ClearOverlayImage(FSOverlayInfo *overlay) {
+    u8 *address = overlay->address;
+    u32 size = overlay->size;
+    u32 total = size + overlay->bssSize;
+
+    IC_InvalidateRange(address, total);
+    DC_InvalidateRange(address, total);
+    MI_CpuFill8(address + size, 0, total - size);
 }
 
-void FileReadAsync(M2C_UNK *arg0, s32 arg1, s32 arg2) {
-    FSi_ReadFileCore(arg0, arg1, arg2, 1);
+/* Read on from the present position; return the number of bytes, -1 for an
+ * error. The first one does not wait for the data. */
+
+int FS_ReadFileAsync(FSFile *file, void *destination, u32 size) {
+    return FSi_ReadFileCore(file, destination, size, TRUE);
 }
 
-void FileRead(M2C_UNK *arg0, s32 arg1, s32 arg2) {
-    FSi_ReadFileCore(arg0, arg1, arg2, 0);
+int FS_ReadFile(FSFile *file, void *destination, u32 size) {
+    return FSi_ReadFileCore(file, destination, size, FALSE);
 }
 
-void FS_LoadTable(s32 arg0, u32 arg1) {
-    FS_LoadArchiveTables(&target_021d6614, arg0, arg1);
+/* Keeps the ROM's file tables in memory, which makes opening files faster.
+ * Returns the size they need. */
+u32 FS_TryLoadTable(void *buffer, u32 size) {
+    return FS_LoadArchiveTables(gFSRomArchive, buffer, size);
 }
-

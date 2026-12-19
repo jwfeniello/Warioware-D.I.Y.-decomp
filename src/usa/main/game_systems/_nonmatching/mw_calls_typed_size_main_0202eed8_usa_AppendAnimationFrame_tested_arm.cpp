@@ -4,7 +4,7 @@
 #define IsObjectSlotUsed target_02030964
 #define FindEndOfObjectTiles target_020312bc
 #define GetFreeObjectTileCount target_0203135c
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 /* NAMES END */
 #include "wwdiy/saved_game_view.h"
 
@@ -17,7 +17,7 @@ int IsObjectSlotUsed(SavedGameView *, int object),
     GetObjectArtFrameCount(SavedGameView *, int object, int art),
     FindEndOfObjectTiles(SavedGameView *);
 unsigned GetFreeObjectTileCount(SavedGameView *);
-void MemFill32(unsigned value, void *, unsigned bytes);
+void MIi_CpuClearFast(unsigned value, void *, unsigned bytes);
 }
 
 /* Adds an empty frame at the end of an object's art: takes the (size + 1)^2
@@ -40,7 +40,7 @@ extern "C" int AppendAnimationFrame(SavedGameView *game, int object, int art) {
     int firstBlock = FindEndOfObjectTiles(game);
     ART(game, object, art).frameTiles[GetObjectArtFrameCount(game, object, art)] =
         firstBlock;
-    MemFill32(0, (u8 *)game + GAME_ART_BLOCKS + firstBlock * GAME_ART_BLOCK_SIZE,
+    MIi_CpuClearFast(0, (u8 *)game + GAME_ART_BLOCKS + firstBlock * GAME_ART_BLOCK_SIZE,
               blocks * GAME_ART_BLOCK_SIZE);
     ++ART(game, object, art).frameCount;
     return 1;

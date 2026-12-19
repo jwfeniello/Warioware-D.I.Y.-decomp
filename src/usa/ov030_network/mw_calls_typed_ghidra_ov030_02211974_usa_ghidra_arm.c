@@ -4,42 +4,36 @@
 #define str_FREE_http_lowrecvbuf target_0224f530
 #define str_FREE_http_lowsendbuf target_0224f548
 #define MI_CpuFill8 target_0209561c
+#define DWCi_Http_DestroyResult target_022124d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/dwc_core.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-typedef int code();
-extern u8 str_FREE_http_lowrecvbuf[];
-extern u8 str_FREE_http_lowsendbuf[];
+extern char str_FREE_http_lowrecvbuf[];
+extern char str_FREE_http_lowsendbuf[];
 extern void MI_CpuFill8();
 extern void DWCi_Http_FreeBuffer();
-extern void target_022124d8();
+extern void DWCi_Http_DestroyResult();
 
-void DWC_Http_Destroy(undefined *arg0)
-
+/* Frees everything of a request (not the HttpWork itself) and clears it. */
+void DWC_Http_Destroy(HttpWork *http)
 {
-  code *pcVar1;
-  
-  pcVar1 = *(code **)(arg0 + 0x1014);
-  if (arg0 == (undefined *)0x0) {
+  DwcFree release;
+
+  release = http->param.release;
+  if (http == 0) {
     return;
   }
-  target_022124d8(arg0,arg0 + 0x1a38,0x20);
-  DWCi_Http_FreeBuffer(arg0,arg0 + 0x1a08);
-  DWCi_Http_FreeBuffer(arg0,arg0 + 0x19f8);
-  if (*(int *)(arg0 + 0x19cc) != 0) {
-    (*pcVar1)(((u32)str_FREE_http_lowrecvbuf),*(int *)(arg0 + 0x19cc),0);
-    *(undefined4 *)(arg0 + 0x19cc) = 0;
+  DWCi_Http_DestroyResult(http,http->results,0x20);
+  DWCi_Http_FreeBuffer(http,&http->response);
+  DWCi_Http_FreeBuffer(http,&http->request);
+  if (http->lowRecvBuffer != 0) {
+    release(str_FREE_http_lowrecvbuf,http->lowRecvBuffer,0);
+    http->lowRecvBuffer = 0;
   }
-  if (*(int *)(arg0 + 0x19d0) != 0) {
-    (*pcVar1)(((u32)str_FREE_http_lowsendbuf),*(int *)(arg0 + 0x19d0),0);
-    *(undefined4 *)(arg0 + 0x19d0) = 0;
+  if (http->lowSendBuffer != 0) {
+    release(str_FREE_http_lowsendbuf,http->lowSendBuffer,0);
+    http->lowSendBuffer = 0;
   }
-  MI_CpuFill8((uint)arg0,0,0x1c14);
+  MI_CpuFill8(http,0,sizeof(HttpWork));
   return;
 }
-

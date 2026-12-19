@@ -5,7 +5,7 @@
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestructImageBuffer target_01ff81fc
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define gTutorialBalloonVtable target_020c2164
 #define DestructDisplayContainerBase target_02011b80
 #define FreeTextStringBuffer target_0200c05c
@@ -29,7 +29,7 @@ void DestructSprite(MenuSprite *sprite);
 void DestructImageBuffer(CanvasSurface *surface);
 void FreeTextStringBuffer(MenuTextBuffer *text);
 void ReleaseTutorialBalloon(TutorialBalloon *balloon);
-void DestroyArray(void *array, int count, int size, void (*destruct)());
+void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)());
 int IsCreationHeaderValid(const void *header);
 int GetGamePreview(const void *game);
 void CopyClampedBufferRange(CanvasSurface *surface, int offset, int source, int sourceOffset, int size);
@@ -45,9 +45,9 @@ TutorialBalloon *DestructTutorialBalloon(TutorialBalloon *balloon) {
     balloon->list.vtable = gTutorialBalloonVtable;
     ReleaseTutorialBalloon(balloon);
     FreeTextStringBuffer(&balloon->text);
-    DestroyArray(balloon->spritesF18, 3, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(balloon->spritesF18, 3, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&balloon->groupE40);
-    DestroyArray(balloon->pointerSprites, 2, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(balloon->pointerSprites, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&balloon->pointer);
     DestructSprite(&balloon->sprite918);
     DestructSprite(&balloon->nextIcon);

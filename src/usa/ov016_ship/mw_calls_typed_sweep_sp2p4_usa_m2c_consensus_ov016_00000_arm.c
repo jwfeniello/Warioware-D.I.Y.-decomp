@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructShipScreen ov016_021de828_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteShipScreen ov016_021deab4_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestructSoundPlayer target_02005b70
@@ -40,7 +40,7 @@ void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
+void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseShipScreenResources(void *);
 
 /* The ship screen's destructor (vtable slot 0): restores the vtables,
@@ -56,34 +56,34 @@ void * DestructShipScreen(ShipScreen *ship) {
     DestructSoundPlayer(&ship->fade.sound);
     DestructMotion(&ship->fade.motion);
     DestructSavingWindow(&ship->savingWindow);
-    DestroyArray(&ship->caseSprites, SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->caseSprites, SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructCase(&ship->packageCase);
-    DestroyArray(&ship->saved, SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->saved, SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->savedList);
     DestructSoundPlayer(&ship->timer.sound);
     DestructMotion(&ship->timer.motion);
-    DestroyArray(&ship->truck, SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->truck, SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->truckList);
-    DestroyArray(&ship->sprite8B30, 1, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->sprite8B30, 1, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->list8A58);
-    DestroyArray(&ship->conveyor, SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->conveyor, SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->conveyorList);
-    DestroyArray(&ship->finale, SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->finale, SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->finaleList);
-    DestroyArray(&ship->preview, SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->preview, SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->previewList);
-    DestroyArray(&ship->navButtons, SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->navButtons, SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->navList);
-    DestroyArray(&ship->locks, SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->locks, SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->lockList);
-    DestroyArray(&ship->logos, SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->logos, SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->logoList);
-    DestroyArray(&ship->shapes, SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->shapes, SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->shapeList);
-    DestroyArray(&ship->colors, SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->colors, SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->colorList);
     DestructTilemap(&ship->windowTilemap);
-    DestroyArray(&ship->tilemaps, SHIP_TILEMAPS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(&ship->tilemaps, SHIP_TILEMAPS, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(&ship->helpImage);
     DestructImageBuffer(&ship->windowImage);
     DestructSceneBase(ship, &target_021e55fc);
@@ -102,34 +102,34 @@ void * DeleteShipScreen(ShipScreen *ship) {
     DestructSoundPlayer(&ship->fade.sound);
     DestructMotion(&ship->fade.motion);
     DestructSavingWindow(&ship->savingWindow);
-    DestroyArray(&ship->caseSprites, SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->caseSprites, SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructCase(&ship->packageCase);
-    DestroyArray(&ship->saved, SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->saved, SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->savedList);
     DestructSoundPlayer(&ship->timer.sound);
     DestructMotion(&ship->timer.motion);
-    DestroyArray(&ship->truck, SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->truck, SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->truckList);
-    DestroyArray(&ship->sprite8B30, 1, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->sprite8B30, 1, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->list8A58);
-    DestroyArray(&ship->conveyor, SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->conveyor, SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->conveyorList);
-    DestroyArray(&ship->finale, SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->finale, SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->finaleList);
-    DestroyArray(&ship->preview, SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->preview, SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->previewList);
-    DestroyArray(&ship->navButtons, SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->navButtons, SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->navList);
-    DestroyArray(&ship->locks, SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->locks, SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->lockList);
-    DestroyArray(&ship->logos, SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->logos, SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->logoList);
-    DestroyArray(&ship->shapes, SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->shapes, SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->shapeList);
-    DestroyArray(&ship->colors, SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
+    __cxa_vec_cleanup(&ship->colors, SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, DestructSprite);
     DestructDisplayContainer(&ship->colorList);
     DestructTilemap(&ship->windowTilemap);
-    DestroyArray(&ship->tilemaps, SHIP_TILEMAPS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(&ship->tilemaps, SHIP_TILEMAPS, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(&ship->helpImage);
     DestructImageBuffer(&ship->windowImage);
     DestructSceneBase(ship, &target_021e55fc);

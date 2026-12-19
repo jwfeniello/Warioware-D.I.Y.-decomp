@@ -1,232 +1,259 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define WcmGetOldestApList main_02086f34_usa_call
+#define WcmSearchApList main_02086f64_usa_call
 #define WCMi_CpsifSendNullPacket main_02087150_usa_call
+#define WCM_CompareBssID main_020874e8_usa_body
+#define WCM_GetLinkLevel main_02087514_usa_call
 #define NNS_FndInitList main_02087690_usa
+#define list_SetFirstObject main_020876a8_usa_body
+#define NNS_FndAppendListObject main_020876d4_usa_call
+#define NNS_FndPrependListObject main_02087728_usa_call
+#define RemoveMBlock main_020879b8_usa_body
+#define InsertMBlock main_020879e0_usa_body
+#define InitFreeMBlock main_02087a10_usa_body
+#define InitFrameHeap main_02087f5c_usa_call
+#define WCMi_GetSystemWork target_0208578c
+#define gWcmCpsifMutex target_021cf51c
 #define WcmCpsifTryLockMutexInIRQ target_02087460
 #define WCMi_CpsifUnlockMutexInIRQ target_020874b0
 #define WcmGetLinkLevel target_020875d8
 #define NNSi_FndInitHeapHead target_020878f8
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define WM_SetDCFData target_0209fb54
+#define WcmCpsifKACallback target_0208744c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+/* WCM: searching the access points, keep-alive packets; NNS_Fnd: linked lists
+ * and the blocks of heaps. */
+#include "wwdiy/net_stack.h"
 
-extern int target_0208578c();
+/* The build resolves calls by address, so a call to a function of this very
+ * file goes through these names. */
+#define CallWCM_CompareBssID target_020874e8
+#define Calllist_SetFirstObject target_020876a8
+
+extern WcmWork *WCMi_GetSystemWork();
 extern int WcmCpsifTryLockMutexInIRQ();
 extern int WCMi_CpsifUnlockMutexInIRQ();
-extern int target_020874e8();
+extern int CallWCM_CompareBssID();
 extern int WcmGetLinkLevel();
-extern int target_020876a8();
+extern FndList *Calllist_SetFirstObject();
 extern int NNSi_FndInitHeapHead();
-extern int DisableIrq();
-extern int SetIrqDisableBit();
+extern int OS_DisableInterrupts();
+extern int OS_RestoreInterrupts();
 extern int WM_SetDCFData();
+extern void WcmCpsifKACallback();
+extern u8 gWcmCpsifMutex[];
 
-int main_02086f34_usa_call()
+#define WM_ERROR_OPERATING 2
+
+/* The access point that has been in the list longest, NULL if the list is
+ * empty or has no memory. */
+WcmAccessPoint *WcmGetOldestApList()
 {
-  int v0;
-  int v1;
+  WcmWork *work;
+  WcmAccessPointList *list;
 
-  v0 = target_0208578c() + 0x2000;
-  v1 = *(u32 *)(v0 + 624);
-  if ( v1 != 0 && *(u32 *)(v0 + 628) > 0xCu )
-    return *(u32 *)(v1 + 4);
+  work = WCMi_GetSystemWork();
+  list = work->apList;
+  if ( list != 0 && work->apListSize > sizeof(WcmAccessPointList) )
+    return list->head;
   else
     return 0;
 }
 
-int  main_02086f64_usa_call(int a1)
+/* The access point with the given MAC address, or NULL. */
+WcmAccessPoint *WcmSearchApList(u8 *bssid)
 {
-  int v2;
-  int i;
-  int v4;
+  WcmWork *work;
+  WcmAccessPoint *accessPoint;
+  WcmAccessPointList *list;
 
-  v2 = target_0208578c() + 0x2000;
-  i = 0;
-  v4 = *(u32 *)(v2 + 624);
-  if ( a1 == 0 )
+  work = WCMi_GetSystemWork();
+  accessPoint = 0;
+  list = work->apList;
+  if ( bssid == 0 )
     return 0;
-  if ( v4 != 0 && *(u32 *)(v2 + 628) > 0xCu )
+  if ( list != 0 && work->apListSize > sizeof(WcmAccessPointList) )
   {
-    for ( i = *(u32 *)(v4 + 4); i != 0; i = *(u32 *)(i + 12) )
+    for ( accessPoint = list->head; accessPoint != 0; accessPoint = accessPoint->next )
     {
-      if ( target_020874e8(i + 20, a1) != 0 )
+      if ( CallWCM_CompareBssID(accessPoint->bssid, bssid) != 0 )
         break;
     }
   }
-  return i;
+  return accessPoint;
 }
 
-int WCMi_CpsifSendNullPacket()
+/* Sends an empty packet to the access point while connected, unless another
+ * packet is on its way. */
+void WCMi_CpsifSendNullPacket()
 {
-  int result;
-  int v1;
+  WcmWork *work;
 
-  result = target_0208578c();
-  v1 = result;
-  if ( result != 0 )
+  work = WCMi_GetSystemWork();
+  if ( work != 0 )
   {
-    result += 0x2000;
-    if ( *(u32 *)(v1 + 8800) == 9 )
+    if ( work->phase == WCM_PHASE_CONNECTED )
     {
-      result = *(unsigned char *)(v1 + 8811);
-      if ( result != 1 )
+      if ( work->resetting != 1 )
       {
-        result = WcmCpsifTryLockMutexInIRQ(0x21cf51cu);
-        if ( result != 0 )
+        if ( WcmCpsifTryLockMutexInIRQ(gWcmCpsifMutex) != 0 )
         {
-          result = WM_SetDCFData(0x208744cu, v1 + 8516, v1 + 3840, 0);
-          if ( result != 2 )
-            return WCMi_CpsifUnlockMutexInIRQ(0x21cf51cu);
+          if ( WM_SetDCFData(WcmCpsifKACallback, work->apMacAddress, work->sendBuffer, 0) != WM_ERROR_OPERATING )
+            WCMi_CpsifUnlockMutexInIRQ(gWcmCpsifMutex);
         }
       }
     }
   }
-  return result;
 }
 
-int  main_020874e8_usa_body(int a1, int a2)
+/* 1 if two MAC addresses are the same. */
+int WCM_CompareBssID(u8 *left, u8 *right)
 {
   int i;
 
   for ( i = 0; i < 6; ++i )
   {
-    if ( *(unsigned char *)(a1 + i) != *(unsigned char *)(a2 + i) )
+    if ( left[i] != right[i] )
       return 0;
   }
   return 1;
 }
 
-int  main_02087514_usa_call(int a1)
+/* Signal strength while connected, 0 to 3. */
+int WCM_GetLinkLevel(int unused)
 {
-  int v1;
-  int v2;
-  int v3;
+  int irq;
+  WcmWork *work;
+  int level;
 
-  v1 = DisableIrq(a1);
-  v2 = target_0208578c();
-  v3 = 0;
-  if ( v2 != 0 && *(u32 *)(v2 + 8800) == 9 )
-    v3 = WcmGetLinkLevel();
-  SetIrqDisableBit(v1);
-  return v3;
+  irq = OS_DisableInterrupts(unused);
+  work = WCMi_GetSystemWork();
+  level = 0;
+  if ( work != 0 && work->phase == WCM_PHASE_CONNECTED )
+    level = WcmGetLinkLevel();
+  OS_RestoreInterrupts(irq);
+  return level;
 }
 
-void NNS_FndInitList(u32 arg0, u32 arg1)
+/* Empties a list; `linkOffset` is where its objects keep their FndLink. */
+void NNS_FndInitList(FndList *list, u32 linkOffset)
 {
-    *(volatile u32 *)arg0 = 0u;
-    *(volatile u32 *)(arg0 + 4u) = 0u;
-    *(volatile u16 *)(arg0 + 8u) = 0u;
-    *(volatile u16 *)(arg0 + 0xau) = arg1;
+    list->head = 0;
+    list->tail = 0;
+    list->count = 0;
+    list->linkOffset = linkOffset;
 }
 
-int  main_020876a8_usa_body(int result, int a2)
+/* Adds the first object to an empty list. */
+FndList *list_SetFirstObject(FndList *list, void *object)
 {
-  u32 *v2;
+  FndLink *link;
 
-  v2 = (u32 *)(a2 + *(unsigned short *)(result + 10));
-  v2[1] = 0;
-  *v2 = 0;
-  *(u32 *)result = a2;
-  *(u32 *)(result + 4) = a2;
-  ++*(u16 *)(result + 8);
-  return result;
+  link = FND_LINK(list, object);
+  link->next = 0;
+  link->previous = 0;
+  list->head = object;
+  list->tail = object;
+  ++list->count;
+  return list;
 }
 
-int  main_020876d4_usa_call(int result, int a2)
+/* Adds an object at the end of a list, or at the front. */
+FndList *NNS_FndAppendListObject(FndList *list, void *object)
 {
-  int v2;
+  u32 offset;
 
-  if ( *(u32 *)result == 0 )
-    return target_020876a8(result, a2);
-  v2 = *(unsigned short *)(result + 10);
-  *(u32 *)(a2 + v2) = *(u32 *)(result + 4);
-  *(u32 *)(a2 + v2 + 4) = 0;
-  *(u32 *)(*(u32 *)(result + 4) + *(unsigned short *)(result + 10) + 4) = a2;
-  *(u32 *)(result + 4) = a2;
-  ++*(u16 *)(result + 8);
-  return result;
+  if ( list->head == 0 )
+    return Calllist_SetFirstObject(list, object);
+  offset = list->linkOffset;
+  ((FndLink *)((u32)object + offset))->previous = list->tail;
+  ((FndLink *)((u32)object + offset))->next = 0;
+  FND_LINK(list, list->tail)->next = object;
+  list->tail = object;
+  ++list->count;
+  return list;
 }
 
-int  main_02087728_usa_call(int result, int a2)
+FndList *NNS_FndPrependListObject(FndList *list, void *object)
 {
-  int v2;
+  u32 offset;
 
-  if ( *(u32 *)result == 0 )
-    return target_020876a8(result, a2);
-  v2 = *(unsigned short *)(result + 10);
-  *(u32 *)(a2 + v2) = 0;
-  *(u32 *)(a2 + v2 + 4) = *(u32 *)result;
-  *(u32 *)(*(u32 *)result + *(unsigned short *)(result + 10)) = a2;
-  *(u32 *)result = a2;
-  ++*(u16 *)(result + 8);
-  return result;
+  if ( list->head == 0 )
+    return Calllist_SetFirstObject(list, object);
+  offset = list->linkOffset;
+  ((FndLink *)((u32)object + offset))->previous = 0;
+  ((FndLink *)((u32)object + offset))->next = list->head;
+  FND_LINK(list, list->head)->previous = object;
+  list->head = object;
+  ++list->count;
+  return list;
 }
 
-int  main_020879b8_usa_body(u32 *a1, int a2)
+/* Expanded heap: takes a block out of a list; returns the one before it. */
+ExpHeapBlock *RemoveMBlock(ExpHeapBlockList *list, ExpHeapBlock *block)
 {
-  int v2;
-  int v3;
+  ExpHeapBlock *previous;
+  ExpHeapBlock *next;
 
-  v2 = *(u32 *)(a2 + 8);
-  v3 = *(u32 *)(a2 + 12);
-  if ( v2 != 0 )
-    *(u32 *)(v2 + 12) = v3;
+  previous = block->previous;
+  next = block->next;
+  if ( previous != 0 )
+    previous->next = next;
   else
-    *a1 = v3;
-  if ( v3 != 0 )
-    *(u32 *)(v3 + 8) = v2;
+    list->head = next;
+  if ( next != 0 )
+    next->previous = previous;
   else
-    a1[1] = v2;
-  return v2;
+    list->tail = previous;
+  return previous;
 }
 
-int  main_020879e0_usa_body(int *a1, int a2, int a3)
+/* Puts a block into a list after `previous`, or first if that is NULL. */
+ExpHeapBlock *InsertMBlock(ExpHeapBlockList *list, ExpHeapBlock *block, ExpHeapBlock *previous)
 {
-  int v3;
+  ExpHeapBlock *next;
 
-  *(u32 *)(a2 + 8) = a3;
-  if ( a3 != 0 )
+  block->previous = previous;
+  if ( previous != 0 )
   {
-    v3 = *(u32 *)(a3 + 12);
-    *(u32 *)(a3 + 12) = a2;
+    next = previous->next;
+    previous->next = block;
   }
   else
   {
-    v3 = *a1;
-    *a1 = a2;
+    next = list->head;
+    list->head = block;
   }
-  *(u32 *)(a2 + 12) = v3;
-  if ( v3 != 0 )
-    *(u32 *)(v3 + 8) = a2;
+  block->next = next;
+  if ( next != 0 )
+    next->previous = block;
   else
-    a1[1] = a2;
-  return a2;
+    list->tail = block;
+  return block;
 }
 
-int  main_02087a10_usa_body(int *a1, short a2)
+/* Makes a region of memory into one block: its header, then the rest. */
+ExpHeapBlock *InitFreeMBlock(ExpHeapRegion *region, short signature)
 {
-  int v2;
+  ExpHeapBlock *block;
 
-  v2 = *a1;
-  *(u16 *)v2 = a2;
-  *(u16 *)(v2 + 2) = 0;
-  *(u32 *)(v2 + 4) = a1[1] - (v2 + 16);
-  *(u32 *)(v2 + 8) = 0;
-  *(u32 *)(v2 + 12) = 0;
-  return v2;
+  block = region->start;
+  block->signature = signature;
+  block->attribute = 0;
+  block->size = region->end - (u32)(block + 1);
+  block->previous = 0;
+  block->next = 0;
+  return block;
 }
 
-u32 * main_02087f5c_usa_call(u32 *a1, int a2, unsigned char a3)
+/* Frame heap: sets up the header; everything after it is free. */
+FrameHeap *InitFrameHeap(FrameHeap *heap, u32 end, unsigned char options)
 {
-  NNSi_FndInitHeapHead(a1, 0x46524d48u, (int)(a1 + 12), a2, a3);
-  a1[9] = a1[6];
-  a1[10] = a1[7];
-  a1[11] = 0;
-  return a1;
+  NNSi_FndInitHeapHead(heap, FRAME_HEAP_SIGNATURE, heap + 1, end, options);
+  heap->freeStart = heap->heapStart;
+  heap->freeEnd = heap->heapEnd;
+  heap->savedStates = 0;
+  return heap;
 }

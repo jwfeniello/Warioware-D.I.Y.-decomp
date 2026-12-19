@@ -1,25 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadNvramWord0F main_0209c28c_usa_m2c_records_members_sweep_sp2p4_natural
-#define RunWithHandlerAndGetResult target_0209b9ac
+#define PM_GetLEDPattern main_0209c28c_usa_m2c_records_members_sweep_sp2p4_natural
+#define PM_SendUtilityCommand target_0209b9ac
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-#define NULL 0
+#include "wwdiy/nitro_libs.h"
 
-s32 RunWithHandlerAndGetResult();
+extern u32 PM_SendUtilityCommand(u32 request, u32 parameter, u16 *reply);
 
-s32 ReadNvramWord0F(u32 *arg0) {
-    u16 sp0;
-    s32 temp_r0;
+#define PM_REQUEST_READ_REGISTER 15
+#define PM_REGISTER_LED_PATTERN 6
 
-    temp_r0 = RunWithHandlerAndGetResult(0xF, 6, &sp0);
-    if (temp_r0 != 0) {
-        return temp_r0;
+/* Asks how the power light blinks; 0 is success. */
+u32 PM_GetLEDPattern(u32 *pattern) {
+    u16 value;
+    u32 result = PM_SendUtilityCommand(PM_REQUEST_READ_REGISTER, PM_REGISTER_LED_PATTERN, &value);
+
+    if (result != 0) {
+        return result;
     }
-    if (arg0 != NULL) {
-        *arg0 = (u32) sp0;
+    if (pattern != NULL) {
+        *pattern = value;
     }
-    return temp_r0;
+    return result;
 }
-

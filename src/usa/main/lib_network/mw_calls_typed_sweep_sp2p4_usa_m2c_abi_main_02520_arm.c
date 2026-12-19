@@ -1,122 +1,114 @@
+/* GameSpy GP: the list of direct connections and their operations. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gpiRemovePeer main_0206639c_usa_m2c_abi_sweep_sp2p4_natural
+#define gpiAddPeer main_02066588_usa_m2c_abi_sweep_sp2p4_natural
 #define gpiPeerAddOp main_02066b64_usa_m2c_abi_sweep_sp2p4_natural
-#define ArrayLength target_0204f800
 #define ArrayDeleteAt target_0204f97c
 #define gpiSendServerBuddyMessage target_0205ffb4
-#define DestructAndReturnSelf_020a8cb0 target_020a8cb0
+#define memset target_020a8cb0
 #define gpiDestroyPeer target_02066350
 #define gsimalloc target_020511fc
 #define ArrayNew target_0204f760
+#define ArrayLength target_0204f800
 #define gsiTimeInSec target_02050548
 #define ArrayNth target_0204f808
+#define gpiFreeMessage target_0206656c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
+
 #define NULL 0
 
-M2C_UNK ArrayDeleteAt();
-M2C_UNK gpiSendServerBuddyMessage();
-M2C_UNK DestructAndReturnSelf_020a8cb0();
-extern s32 gpiDestroyPeer();
-s32 * gsimalloc();
-s32 ArrayNew();
-s32 ArrayLength();
-s32 gsiTimeInSec();
-void * ArrayNth();
-void target_0206656c();
+void ArrayDeleteAt(GSArray *array, int index);
+void gpiSendServerBuddyMessage(GPIConnection **connection, int profileId, int type,
+                               const char *text);
+void memset(void *memory, int value, unsigned int size);
+extern int gpiDestroyPeer(GPIConnection **connection, GPIPeer *peer);
+void *gsimalloc(unsigned int size);
+GSArray *ArrayNew(int elementSize, int count, void (*freeElement)(void *));
+int ArrayLength(GSArray *array);
+int gsiTimeInSec(int unused);
+void *ArrayNth(GSArray *array, int index);
+void gpiFreeMessage(void *message);
 
-void main_0206639c_usa_m2c_abi_sweep_sp2p4_natural(void **arg0, void *arg1) {
-    s32 temp_r2;
-    void *temp_r0;
-    void *temp_r1;
-    void *var_r0;
-    void *var_r2;
+#define PEER_TIMEOUT 10000 /* seconds */
 
-    temp_r1 = *arg0;
-    if (arg1 != NULL) {
-        var_r2 = M2C_FIELD(temp_r1, void **, 0x5D4);
-        if (var_r2 != NULL) {
-            if (var_r2 == arg1) {
-                M2C_FIELD(temp_r1, void **, 0x5D4) = (void *) M2C_FIELD(arg1, void **, 0x4C);
-                goto block_11;
-            }
-            var_r0 = M2C_FIELD(var_r2, void **, 0x4C);
-            if (var_r0 != arg1) {
-loop_7:
-                if (var_r0 == NULL) {
-                    return;
-                }
-                var_r2 = var_r0;
-                var_r0 = M2C_FIELD(var_r0, void **, 0x4C);
-                if (var_r0 == arg1) {
-                    goto block_10;
-                }
-                goto loop_7;
-            }
-block_10:
-            M2C_FIELD(var_r2, void **, 0x4C) = (void *) M2C_FIELD(arg1, void **, 0x4C);
-block_11:
-            if (ArrayLength(M2C_FIELD(arg1, s32 *, 0x3C)) != 0) {
-                do {
-                    temp_r0 = ArrayNth(M2C_FIELD(arg1, s32 *, 0x3C), 0);
-                    temp_r2 = M2C_FIELD(temp_r0, s32 *, 0x10);
-                    if (temp_r2 < 0x64) {
-                        gpiSendServerBuddyMessage(arg0, M2C_FIELD(arg1, s32 *, 0x10), temp_r2, M2C_FIELD(temp_r0, s32 *, 0) + M2C_FIELD(temp_r0, s32 *, 0x14));
-                    }
-                    ArrayDeleteAt(M2C_FIELD(arg1, s32 *, 0x3C), 0);
-                } while (ArrayLength(M2C_FIELD(arg1, s32 *, 0x3C)) != 0);
-            }
-            gpiDestroyPeer(arg0, arg1);
+/* Takes a peer out of the list and frees it. Buddy messages that did not get
+ * through yet go over the server instead. */
+void gpiRemovePeer(GPIConnection **connection, GPIPeer *peer)
+{
+    GPIConnection *client = *connection;
+    GPIPeer *previous;
+    GPIMessage *message;
+
+    if (peer == NULL)
+        return;
+    previous = client->peers;
+    if (previous == NULL)
+        return;
+    if (previous == peer) {
+        client->peers = peer->next;
+    } else {
+        while (previous->next != peer) {
+            if (previous->next == NULL)
+                return;
+            previous = previous->next;
         }
+        previous->next = peer->next;
     }
+    while (ArrayLength(peer->messages) != 0) {
+        message = ArrayNth(peer->messages, 0);
+        if (message->type < GPI_BM_NUM_TYPES)
+            gpiSendServerBuddyMessage(connection, peer->profile, message->type,
+                                      message->buffer.buffer + message->start);
+        ArrayDeleteAt(peer->messages, 0);
+    }
+    gpiDestroyPeer(connection, peer);
 }
 
-s32 * main_02066588_usa_m2c_abi_sweep_sp2p4_natural(void **arg0, s32 arg1, s32 arg2) {
-    s32 *temp_r0;
-    void *temp_r5;
+/* Starts an entry for a direct connection to a profile; NULL without
+ * memory. */
+GPIPeer *gpiAddPeer(GPIConnection **connection, int profileId, int isInitiated)
+{
+    GPIConnection *client = *connection;
+    GPIPeer *peer = gsimalloc(sizeof(GPIPeer));
 
-    temp_r5 = *arg0;
-    temp_r0 = gsimalloc(0x50);
-    if (temp_r0 == NULL) {
+    if (peer == NULL)
         return NULL;
-    }
-    DestructAndReturnSelf_020a8cb0(temp_r0, 0, 0x50);
-    M2C_FIELD(temp_r0, s32 *, 0) = 0x64;
-    M2C_FIELD(temp_r0, s32 *, 4) = arg2;
-    M2C_FIELD(temp_r0, s32 *, 0x10) = arg1;
-    M2C_FIELD(temp_r0, s32 *, 0x14) = (s32) (gsiTimeInSec(0) + 0x2710);
-    M2C_FIELD(temp_r0, s32 **, 0x4C) = (s32 *) M2C_FIELD(temp_r5, s32 **, 0x5D4);
-    M2C_FIELD(temp_r0, s32 *, 0x3C) = ArrayNew(0x18, 0, target_0206656c);
-    M2C_FIELD(temp_r5, s32 **, 0x5D4) = temp_r0;
-    M2C_FIELD(temp_r0, s32 *, 0x44) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x48) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x40) = 0;
-    return temp_r0;
+    memset(peer, 0, sizeof(GPIPeer));
+    peer->state = GPI_PEER_NOT_CONNECTED;
+    peer->initiated = isInitiated;
+    peer->profile = profileId;
+    peer->timeout = gsiTimeInSec(0) + PEER_TIMEOUT;
+    peer->next = client->peers;
+    peer->messages = ArrayNew(sizeof(GPIMessage), 0, gpiFreeMessage);
+    client->peers = peer;
+    peer->firstOp = NULL;
+    peer->lastOp = NULL;
+    peer->opList = NULL;
+    return peer;
 }
 
-void gpiPeerAddOp(void *arg0, void *arg1) {
-    void *temp_r2;
-    void *temp_r3;
+/* Puts an operation at the end of a peer's queue. */
+void gpiPeerAddOp(GPIPeer *peer, GPIPeerOp *operation)
+{
+    if (peer != NULL && operation != NULL) {
+        GPIPeerOp *last;
+        GPIPeerOp *first;
 
-    if ((arg0 != NULL) && (arg1 != NULL)) {
-        if (M2C_FIELD(arg0, void **, 0x40) == NULL) {
-            M2C_FIELD(arg0, void **, 0x44) = arg1;
-            M2C_FIELD(arg0, void **, 0x48) = arg1;
-            M2C_FIELD(arg0, void **, 0x40) = arg1;
+        if (peer->opList == NULL) {
+            peer->firstOp = operation;
+            peer->lastOp = operation;
+            peer->opList = operation;
             return;
         }
-        temp_r3 = M2C_FIELD(arg0, void **, 0x48);
-        temp_r2 = M2C_FIELD(arg0, void **, 0x44);
-        if (temp_r2 == temp_r3) {
-            M2C_FIELD(temp_r2, void **, 0xC) = arg1;
-            M2C_FIELD(arg0, void **, 0x48) = arg1;
+        last = peer->lastOp;
+        first = peer->firstOp;
+        if (first == last) {
+            first->next = operation;
+            peer->lastOp = operation;
             return;
         }
-        M2C_FIELD(temp_r3, void **, 0xC) = arg1;
-        M2C_FIELD(arg0, void **, 0x48) = arg1;
+        last->next = operation;
+        peer->lastOp = operation;
     }
 }
-

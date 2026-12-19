@@ -3,7 +3,7 @@
 #define DestructShelfDeleting main_0203d7c8_usa_m2c_sweep_sp2p4_byte
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructSoundPlayer target_02005b70
 #define DestructDisplayContainerBase target_02011b80
 #define ReleaseShelf target_0203dc58
@@ -19,7 +19,7 @@ void DestructDisplayContainerBase();
 void DestructSprite();
 void DestructDisplayContainer();
 void ReleaseShelf();
-void DestroyArray();
+void __cxa_vec_cleanup();
 int DestructShelfMedia();
 extern int gShelfVtable;        /* CShelf's vtable */
 
@@ -32,12 +32,12 @@ Shelf *DestructShelf(Shelf *shelf) {
     DestructSprite(&shelf->slotMark);
     DestructSprite(&shelf->extraSlotButton);
     DestructSprite(&shelf->sprite9534);
-    DestroyArray(shelf->buttons, SHELF_BUTTONS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(shelf->buttons, SHELF_BUTTONS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&shelf->buttonList);
     DestructDisplayContainer(&shelf->strip);
     DestructSprite(&shelf->originMark);
     DestructSprite(&shelf->slotCursor);
-    DestroyArray(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), DestructShelfMedia);
+    __cxa_vec_cleanup(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), DestructShelfMedia);
     DestructDisplayContainerBase(shelf);
     return shelf;
 }
@@ -50,12 +50,12 @@ Shelf *DestructShelfDeleting(Shelf *shelf) {
     DestructSprite(&shelf->slotMark);
     DestructSprite(&shelf->extraSlotButton);
     DestructSprite(&shelf->sprite9534);
-    DestroyArray(shelf->buttons, SHELF_BUTTONS, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(shelf->buttons, SHELF_BUTTONS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&shelf->buttonList);
     DestructDisplayContainer(&shelf->strip);
     DestructSprite(&shelf->originMark);
     DestructSprite(&shelf->slotCursor);
-    DestroyArray(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), DestructShelfMedia);
+    __cxa_vec_cleanup(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), DestructShelfMedia);
     DestructDisplayContainerBase(shelf);
     OperatorDelete_02002878(shelf);
     return shelf;

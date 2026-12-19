@@ -6,7 +6,7 @@
 #define SaveRedoPattern ov018_021e97b8_usa_m2c_consensus_sweep_sp2p4_byte
 #define RestoreRedoPattern ov018_021e97f8_usa_m2c_consensus_sweep_sp2p4_byte
 #define CopySceneTrackRowToSave ov018_021e98dc_usa_m2c_consensus_sweep_sp2p4_byte
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define InitBlankMusicPattern target_0202e688
 #define CopySoundTrackIcon target_021dee6c
 #define UploadDrumPreviewTiles target_021def24
@@ -37,7 +37,7 @@ void SetControlVisibility(void *, s32);
 void InitBlankMusicPattern(void *);
 void InitTempoTiming(void *, s32);
 void ReturnMessageBar(void *);
-void MemCopyAsm(void *, u32, u32);
+void MI_CpuCopy8(void *, u32, u32);
 void CopySoundTrackIcon(void *, void *);
 void UploadDrumPreviewTiles(void *);
 void SetSoundEditorPanelFlags_021e6f48(void *, s32);
@@ -81,7 +81,7 @@ void RestoreTrackSettingsFromBackup(NoteEditor *editor) {
     editor->settingsOpen = 0;
     SetSoundEditorPanelFlags_021e6f48(editor, 0);
     SetControlVisibility(&editor->widgets44D4[3], 1);
-    MemCopyAsm(&editor->backups[2], (u32)EDIT_PATTERN, sizeof(MusicPattern));
+    MI_CpuCopy8(&editor->backups[2], (u32)EDIT_PATTERN, sizeof(MusicPattern));
     ConfigureScoreWindow(editor);
     CopySoundTrackIcon(&editor->picker, &editor->widgets314C[3]);
     UploadDrumPreviewTiles(&editor->picker);
@@ -96,25 +96,25 @@ void RestoreTrackSettingsFromBackup(NoteEditor *editor) {
 
 /* Copies the edited pattern to backups[0]. */
 void SaveUndoPattern(NoteEditor *editor) {
-    MemCopyAsm(EDIT_PATTERN, (u32)&editor->backups[0], sizeof(MusicPattern));
+    MI_CpuCopy8(EDIT_PATTERN, (u32)&editor->backups[0], sizeof(MusicPattern));
 }
 
 /* Copies backups[0] back into the edited pattern. */
 void RestoreUndoPattern(NoteEditor *editor) {
-    MemCopyAsm(&editor->backups[0], (u32)EDIT_PATTERN, sizeof(MusicPattern));
+    MI_CpuCopy8(&editor->backups[0], (u32)EDIT_PATTERN, sizeof(MusicPattern));
 }
 
 /* Copies the edited pattern to backups[1]. */
 void SaveRedoPattern(NoteEditor *editor) {
-    MemCopyAsm(EDIT_PATTERN, (u32)&editor->backups[1], sizeof(MusicPattern));
+    MI_CpuCopy8(EDIT_PATTERN, (u32)&editor->backups[1], sizeof(MusicPattern));
 }
 
 /* Copies backups[1] back into the edited pattern. */
 void RestoreRedoPattern(NoteEditor *editor) {
-    MemCopyAsm(&editor->backups[1], (u32)EDIT_PATTERN, sizeof(MusicPattern));
+    MI_CpuCopy8(&editor->backups[1], (u32)EDIT_PATTERN, sizeof(MusicPattern));
 }
 
 /* Copies the edited pattern to backups[3]. */
 void CopySceneTrackRowToSave(NoteEditor *editor) {
-    MemCopyAsm(EDIT_PATTERN, (u32)&editor->backups[3], sizeof(MusicPattern));
+    MI_CpuCopy8(EDIT_PATTERN, (u32)&editor->backups[3], sizeof(MusicPattern));
 }

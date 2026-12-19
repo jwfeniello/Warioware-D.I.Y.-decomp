@@ -1,94 +1,80 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OS_InitThread main_02092fe8_usa_linear_guards
+#define gOSThreadWork target_021d465c
 #define OS_CreateThread target_02093140
 #define OS_SetSwitchThreadCallback target_02093778
-#define InitThenHaltLoop target_020937a0
+#define OSi_IdleThreadProc target_020937a0
+#define gOSArenaWork target_021d48d8
 /* NAMES END */
 #pragma optimize_for_size off
-/* NitroSDK OS_InitThread. */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-typedef struct Thread {
-    u8 pad0[0x64];
-    u32 state;          /* 0x64 */
-    struct Thread *next; /* 0x68 */
-    u32 id;             /* 0x6c */
-    u32 priority;       /* 0x70 */
-    void *profiler;     /* 0x74 */
-    u8 pad78[0x90 - 0x78];
-    u32 stackTop;       /* 0x90 */
-    u32 stackBottom;    /* 0x94 */
-    u32 stackWarningOffset; /* 0x98 */
-    void *joinHead;     /* 0x9c */
-    void *joinTail;     /* 0xa0 */
-} Thread;
+/* gOSThreadWork */
+typedef struct OSThreadWork {
+    u8 unused00[8];
+    OSThread **current;            /* 0x08 */
+    BOOL initialized;              /* 0x0C */
+    u8 unused10[0x24 - 0x10];
+    OSThreadInfo info;             /* 0x24 OSi_ThreadInfo */
+    OSThread idle;                 /* 0x34 runs when no other thread can */
+    OSThread launcher;             /* 0xF4 the thread of main() */
+} OSThreadWork;
+NITRO_FIELD(OSThreadWork, launcher, 0xF4);
 
-typedef struct ThreadInfo {
-    u16 isNeedRescheduling;
-    u16 irqDepth;
-    Thread *current;
-    Thread *list;
-    void *switchCallback;
-} ThreadInfo;
+extern void OS_CreateThread(OSThread *thread, void (*function)(void *), void *arg, void *stack, u32 stackSize,
+                            u32 priority);
+extern void OS_SetSwitchThreadCallback(void *callback);
+extern void OSi_IdleThreadProc(void *arg);
+extern OSThreadWork gOSThreadWork;
+extern u8 gOSArenaWork[];          /* the idle thread's stack ends here */
 
-typedef struct ThreadData {
-    u8 pad0[8];
-    Thread **currentPtr;  /* 0x08 */
-    s32 initialized;      /* 0x0c */
-    u8 pad10[0x24 - 0x10];
-    ThreadInfo info;      /* 0x24 */
-    Thread idle;          /* 0x34 */
-    u8 padd8[0xf4 - 0xd8];
-    Thread launcher;      /* 0xf4 */
-} ThreadData;
+extern unsigned long gLinkerSystemStackSize[];
+extern unsigned long gLinkerIrqStackSize[];
+extern u8 gLinkerDtcm[];
+extern u8 gLinkerDtcmDataEnd[];
 
-extern u32 OS_CreateThread(Thread *, void (*)(void *), void *, void *, u32, u32);
-extern u32 OS_SetSwitchThreadCallback(void *);
-extern void InitThenHaltLoop(void *);
-extern ThreadData target_021d465c;
-extern u8 target_021d48d8[];
-extern unsigned long target_00000000[]; /* SDK_SYS_STACKSIZE */
-extern unsigned long target_00000800[]; /* SDK_IRQ_STACKSIZE */
-extern u8 target_027e0000[]; /* HW_DTCM */
-extern u8 target_027e0080[]; /* arena DTCM start */
+#define SYS_STACKSIZE ((s32)gLinkerSystemStackSize)
+#define IRQ_STACKSIZE ((s32)gLinkerIrqStackSize)
+#define STACK_BOTTOM ((u32)gLinkerDtcm + 0x3F80 - IRQ_STACKSIZE)
+/* A size of 0 or less means: everything but that many bytes. */
+#define STACK_TOP ((SYS_STACKSIZE <= 0) ? ((void *)((u32)gLinkerDtcmDataEnd - SYS_STACKSIZE)) : ((void *)(STACK_BOTTOM - SYS_STACKSIZE)))
 
-#define SYS_STACKSIZE ((s32)target_00000000)
-#define IRQ_STACKSIZE ((s32)target_00000800)
-#define STACK_HI_MAX ((u32)target_027e0000 + 0x3f80 - IRQ_STACKSIZE)
-#define STACK_TOP ((SYS_STACKSIZE <= 0) ? ((void *)((u32)target_027e0080 - SYS_STACKSIZE)) : ((void *)(STACK_HI_MAX - SYS_STACKSIZE)))
+#define STACK_MARK_BOTTOM 0xFDDB597D
+#define STACK_MARK_TOP 0x7BF9DD5B
+#define SHARED_THREAD_INFO (*(OSThreadInfo **)0x027FFFA0)
 
+/* Starts the thread system: what runs now becomes a thread of priority 16 on
+ * the system stack, and the idle thread is made. */
 void OS_InitThread(void) {
     void *stackTop;
-    if (target_021d465c.initialized) {
+
+    if (gOSThreadWork.initialized) {
         return;
     }
-    target_021d465c.initialized = 1;
-    target_021d465c.currentPtr = &target_021d465c.info.current;
-    target_021d465c.launcher.priority = 0x10;
-    target_021d465c.launcher.id = 0;
-    target_021d465c.launcher.state = 1;
-    target_021d465c.launcher.next = 0;
-    target_021d465c.launcher.profiler = 0;
-    target_021d465c.info.list = &target_021d465c.launcher;
-    target_021d465c.info.current = &target_021d465c.launcher;
+    gOSThreadWork.initialized = TRUE;
+    gOSThreadWork.current = &gOSThreadWork.info.current;
+    gOSThreadWork.launcher.priority = 16;
+    gOSThreadWork.launcher.id = 0;
+    gOSThreadWork.launcher.state = OS_THREAD_STATE_READY;
+    gOSThreadWork.launcher.next = NULL;
+    gOSThreadWork.launcher.profiler = NULL;
+    gOSThreadWork.info.list = &gOSThreadWork.launcher;
+    gOSThreadWork.info.current = &gOSThreadWork.launcher;
     stackTop = STACK_TOP;
-    target_021d465c.launcher.stackBottom = STACK_HI_MAX;
-    target_021d465c.launcher.stackTop = (u32)stackTop;
+    gOSThreadWork.launcher.stackBottom = STACK_BOTTOM;
+    gOSThreadWork.launcher.stackTop = (u32)stackTop;
 
-    target_021d465c.launcher.stackWarningOffset = 0;
-    *(u32 *)(STACK_HI_MAX - sizeof(u32)) = 0xfddb597du;
+    gOSThreadWork.launcher.stackWarningOffset = 0;
+    *(u32 *)(STACK_BOTTOM - sizeof(u32)) = STACK_MARK_BOTTOM;
 
-    *(u32 *)target_021d465c.launcher.stackTop = 0x7bf9dd5bu;
-    target_021d465c.launcher.joinTail = 0;
-    target_021d465c.launcher.joinHead = 0;
-    target_021d465c.info.isNeedRescheduling = 0;
-    target_021d465c.info.irqDepth = 0;
-    *(ThreadInfo **)0x27fffa0u = &target_021d465c.info;
-    OS_SetSwitchThreadCallback(0);
-    OS_CreateThread(&target_021d465c.idle, InitThenHaltLoop, 0, target_021d48d8, 0xc8u, 0x1fu);
-    target_021d465c.idle.priority = 0x20u;
-    target_021d465c.idle.state = 1;
+    *(u32 *)gOSThreadWork.launcher.stackTop = STACK_MARK_TOP;
+    gOSThreadWork.launcher.joinQueue.tail = NULL;
+    gOSThreadWork.launcher.joinQueue.head = NULL;
+    gOSThreadWork.info.isNeedRescheduling = FALSE;
+    gOSThreadWork.info.irqDepth = 0;
+    SHARED_THREAD_INFO = &gOSThreadWork.info;
+    OS_SetSwitchThreadCallback(NULL);
+    OS_CreateThread(&gOSThreadWork.idle, OSi_IdleThreadProc, NULL, gOSArenaWork, 200, 31);
+    gOSThreadWork.idle.priority = 32;
+    gOSThreadWork.idle.state = OS_THREAD_STATE_READY;
 }

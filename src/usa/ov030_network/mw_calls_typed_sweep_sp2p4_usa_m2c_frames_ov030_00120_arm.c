@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_Auth_SetCalInfoToHttp ov030_02210e74_usa_m2c_sweep_sp2p4_frame_28
 #define DWC_Http_Add_PostBase64Item target_02211bc4
-#define Strlen_020ab40c target_020ab40c
 #define OS_SNPrintf target_02092cfc
 #define DWC_Http_Add_HeaderItem target_02211ae8
+#define strlen target_020ab40c
 #define str_03d_03d target_0224f3d8
 #define str_sdkver target_0224f3e4
 #define str_userid_0224f3ec target_0224f3ec
@@ -21,12 +22,9 @@
 #define str_Nitro_WiFi_SDK_d_d_0224f454 target_0224f454
 #define str_User_Agent_0224f46c target_0224f46c
 #define str_HTTP_X_GAMECD target_0224f478
-#define Wcslen target_020ad12c
+#define wcslen target_020ad12c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/dwc_core.h"
 
 extern s8 str_03d_03d;
 extern s8 str_sdkver;
@@ -47,67 +45,52 @@ extern s8 str_Nitro_WiFi_SDK_d_d_0224f454;
 extern s8 str_User_Agent_0224f46c;
 extern s8 str_HTTP_X_GAMECD;
 s32 OS_SNPrintf();
-s32 Wcslen();
+s32 wcslen();
 s32 DWC_Http_Add_HeaderItem();
 s32 DWC_Http_Add_PostBase64Item();
-u32 Strlen_020ab40c();
+u32 strlen();
 
-s32 ov030_02210e74_usa_m2c_sweep_sp2p4_frame_28(s8 *arg0, s8 *arg1, s32 arg2) {
+/* DWC's version, sent as "sdkver" and in the User-Agent. */
+#define SDK_VERSION 3U, (s8 *)1
+
+/* Adds a text of the DwcCalInfo to the form; a full buffer ends it with 0. */
+#define ADD_TEXT(name, text)                                                              \
+    if (DWC_Http_Add_PostBase64Item(http, &name, text, strlen(text)) != 0) {     \
+        return 0;                                                                         \
+    }
+
+/* Writes the DS's and the owner's data into the HTTP request; the SSID only
+ * if it is asked for. Returns 1 if all went in. */
+s32 DWC_Auth_SetCalInfoToHttp(HttpWork *http, DwcCalInfo *info, s32 sendSsid) {
     struct {
-        s8 sp4;
-        u8 pad_5[35];
+        s8 text[0x24];
     } frame;
 
-    OS_SNPrintf(&frame.sp4, 0x21, &str_03d_03d, 3U, (s8 *)1);
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_sdkver, &frame.sp4, Strlen_020ab40c(&frame.sp4)) != 0) {
+    OS_SNPrintf(frame.text, 0x21, &str_03d_03d, SDK_VERSION);
+    ADD_TEXT(str_sdkver, frame.text)
+    ADD_TEXT(str_userid_0224f3ec, info->userId)
+    ADD_TEXT(str_passwd_0224f3f4, info->password)
+    ADD_TEXT(str_bssid, info->bssid)
+    ADD_TEXT(str_apinfo_0224f404, info->apInfo)
+    ADD_TEXT(str_gamecd_0224f40c, info->gameCode)
+    ADD_TEXT(str_makercd, info->makerCode)
+    ADD_TEXT(str_unitcd, info->unitCode)
+    ADD_TEXT(str_macadr_0224f424, info->macAddress)
+    ADD_TEXT(str_lang, info->language)
+    ADD_TEXT(str_birth, info->birthday)
+    ADD_TEXT(str_devtime, info->time)
+    if (DWC_Http_Add_PostBase64Item(http, &str_devname, info->nickname, wcslen(info->nickname) * 2) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_userid_0224f3ec, arg1, Strlen_020ab40c(arg1)) != 0) {
+    if ((sendSsid == 1) && (DWC_Http_Add_PostBase64Item(http, &str_ssid, info->ssid, strlen(info->ssid)) != 0)) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_passwd_0224f3f4, arg1 + 0xE, Strlen_020ab40c(arg1 + 0xE)) != 0) {
+    OS_SNPrintf(frame.text, 0x21, &str_Nitro_WiFi_SDK_d_d_0224f454, SDK_VERSION);
+    if (DWC_Http_Add_HeaderItem(http, &str_User_Agent_0224f46c, frame.text) != 0) {
         return 0;
     }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_bssid, arg1 + 0x41, Strlen_020ab40c(arg1 + 0x41)) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_apinfo_0224f404, arg1 + 0x6F, Strlen_020ab40c(arg1 + 0x6F)) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_gamecd_0224f40c, arg1 + 0x15, Strlen_020ab40c(arg1 + 0x15)) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_makercd, arg1 + 0x1A, Strlen_020ab40c(arg1 + 0x1A)) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_unitcd, arg1 + 0x1D, Strlen_020ab40c(arg1 + 0x1D)) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_macadr_0224f424, arg1 + 0x1F, Strlen_020ab40c(arg1 + 0x1F)) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_lang, arg1 + 0x2C, Strlen_020ab40c(arg1 + 0x2C)) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_birth, arg1 + 0x2F, Strlen_020ab40c(arg1 + 0x2F)) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_devtime, arg1 + 0x34, Strlen_020ab40c(arg1 + 0x34)) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_PostBase64Item(arg0, &str_devname, arg1 + 0x7E, Wcslen(arg1 + 0x7E) * 2) != 0) {
-        return 0;
-    }
-    if ((arg2 == 1) && (DWC_Http_Add_PostBase64Item(arg0, &str_ssid, arg1 + 0x4E, Strlen_020ab40c(arg1 + 0x4E)) != 0)) {
-        return 0;
-    }
-    OS_SNPrintf(&frame.sp4, 0x21, &str_Nitro_WiFi_SDK_d_d_0224f454, 3U, (s8 *)1);
-    if (DWC_Http_Add_HeaderItem(arg0, &str_User_Agent_0224f46c, &frame.sp4) != 0) {
-        return 0;
-    }
-    if (DWC_Http_Add_HeaderItem(arg0, &str_HTTP_X_GAMECD, arg1 + 0x15) == 0) {
+    if (DWC_Http_Add_HeaderItem(http, &str_HTTP_X_GAMECD, info->gameCode) == 0) {
         return 1;
     }
     return 0;
 }
-

@@ -1,96 +1,103 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ghiEncryptorParseASN1Sequence main_020580f4_usa_m2c
+#define ghttpCleanup main_0205a01c_usa_m2c
+#define ghttpThink main_0205a3c8_usa_m2c
+#define ghttpNewPost main_0205a454_usa_m2c
+#define ghttpPostAddXml main_0205a508_usa_m2c
+#define ghiProxyAddress target_021ccd68
+#define ghiUnlock target_02057568
+#define ghiReadDataFromBuffer target_02057418
+#define ghiReferenceCount target_021ccd7c
 #define gsifree target_0205122c
+#define ghiFreeLock target_02057560
+#define ghiLock target_02057564
 #define ghiEnumConnections target_02057d64
 #define ghiCleanupConnections target_02057ef0
+#define ghiProcessConnection target_02059e60
 #define ghiNewPost target_0205a59c
+#define ghiPostAddXml target_0205a718
 #define ghiEncryptorReadNBOLength target_0205808c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* GameSpy ghttp: the ends of a certificate's fields, and public functions
+ * that only pass on to the internal ones. */
+#include "wwdiy/gamespy.h"
 
- gsifree();
- target_02057560();
- target_02057564();
- target_02057568();
- ghiEnumConnections();
- ghiCleanupConnections();
- target_02059e60();
- ghiNewPost();
- target_0205a718();
-extern s32 ghiEncryptorReadNBOLength();
-extern s32 target_021ccd68;
-extern s32 target_021ccd7c;
-s32 target_02057418();
+extern char *ghiProxyAddress;
+extern int ghiReferenceCount;
 
-void main_0205a508_usa_m2c(void) {
-    target_0205a718();
-}
+void gsifree(void *memory);
+void ghiFreeLock(void);
+void ghiLock(void);
+void ghiUnlock(void);
+void ghiEnumConnections(int (*function)(GHIConnection *));
+void ghiCleanupConnections(void);
+int ghiProcessConnection(GHIConnection *connection);
+GHIPost *ghiNewPost(void);
+int ghiPostAddXml(GHIPost *post, GSXmlWriter *xml);
+int ghiEncryptorReadNBOLength(GHIBuffer *data, int *value, int size);
+int ghiReadDataFromBuffer(GHIBuffer *data, char *destination, int length);
 
-void main_0205a01c_usa_m2c(void) {
-    s32 temp_r1;
+#define ASN1_SEQUENCE 0x30
+#define ASN1_LONG_LENGTH 0x80 /* the rest is the number of length bytes */
 
-    target_02057564();
-    temp_r1 = target_021ccd7c - 1;
-    target_021ccd7c = temp_r1;
-    if (temp_r1 == 0) {
-        ghiCleanupConnections();
-        if (target_021ccd68 != 0) {
-            gsifree();
-            target_021ccd68 = 0;
-        }
-        target_02057568();
-        target_02057560();
-        return;
-    }
-    target_02057568();
-}
+/* Reads the head of an ASN.1 sequence (a part of a certificate) and returns
+ * its length; 0 if it is none or longer than the data. */
+int ghiEncryptorParseASN1Sequence(GHIBuffer *data, int *length)
+{
+    int longLength;
+    signed char byte = 0;
 
-s32 ghiEncryptorParseASN1Sequence(M2C_UNK *arg0, u32 *arg1) {
-    u32 sp4;
-    s8 sp0;
-    s32 var_r0;
-
-    sp0 = 0;
-    if (target_02057418(arg0, &sp0, 1) == 0) {
+    if (ghiReadDataFromBuffer(data, (char *)&byte, 1) == 0)
         return 0;
-    }
-    if (sp0 != 0x30) {
+    if (byte != ASN1_SEQUENCE)
         return 0;
-    }
-    if (target_02057418(arg0, &sp0, 1) == 0) {
+    if (ghiReadDataFromBuffer(data, (char *)&byte, 1) == 0)
         return 0;
-    }
-    if ((sp0 & 0x80) == 0x80) {
-        sp0 ^= 0x80;
-        sp4 = 0;
-        if (ghiEncryptorReadNBOLength(arg0, &sp4, (u32) sp0) == 0) {
+    if ((byte & ASN1_LONG_LENGTH) == ASN1_LONG_LENGTH) {
+        byte ^= ASN1_LONG_LENGTH;
+        longLength = 0;
+        if (ghiEncryptorReadNBOLength(data, &longLength, byte) == 0)
             return 0;
-        }
-        if ((s32) sp4 > (s32) (M2C_FIELD(arg0, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0x10))) {
-            var_r0 = 0;
-        } else {
-            *arg1 = sp4;
-            var_r0 = 1;
-        }
-        return var_r0;
+        if (longLength > data->length - data->position)
+            return 0;
+        *length = longLength;
+        return 1;
     }
-    if ((s32) sp0 > (s32) (M2C_FIELD(arg0, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0x10))) {
+    if (byte > data->length - data->position)
         return 0;
-    }
-    *arg1 = (u32) sp0;
+    *length = byte;
     return 1;
 }
 
-void main_0205a454_usa_m2c(void) {
-    ghiNewPost();
+/* Gives ghttp up for one user; the last one ends all requests. */
+void ghttpCleanup(void)
+{
+    ghiLock();
+    if (--ghiReferenceCount == 0) {
+        ghiCleanupConnections();
+        if (ghiProxyAddress != 0) {
+            gsifree(ghiProxyAddress);
+            ghiProxyAddress = 0;
+        }
+        ghiUnlock();
+        ghiFreeLock();
+        return;
+    }
+    ghiUnlock();
 }
 
-void main_0205a3c8_usa_m2c(void) {
-    ghiEnumConnections(target_02059e60);
+/* Lets every request work on; to be called all the time. */
+void ghttpThink(void)
+{
+    ghiEnumConnections(ghiProcessConnection);
 }
 
+GHIPost *ghttpNewPost(void)
+{
+    return ghiNewPost();
+}
+
+int ghttpPostAddXml(GHIPost *post, GSXmlWriter *xml)
+{
+    return ghiPostAddXml(post, xml);
+}

@@ -1,29 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_NdGetFileListNumAsync ov030_02249d9c_usa_m2c_abi_sweep_sp2p4_natural
+#define nd_setupHttp target_02249994
 #define str_Y291bnQ target_0224f114
+#define gNdCountBuffer target_022567fc
+#define nd_runHttp target_02249d3c
 /* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+/* Asks how many files the server has for this game (the action is "count" in
+ * base64); the number is written to *count. */
+int DWCi_NdGetFileListNumAsync(int *count)
+{
+    NdRequest *request;
+    HttpRequest *http;
 
-extern s32 target_02249994();
-extern s32 target_02249d3c();
-extern s32 str_Y291bnQ;
-extern s32 target_022567fc;
-
-s32 ov030_02249d9c_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0) {
-    s32 *spC;
-    s32 sp8;
-
-    if (target_02249994(&spC, &sp8, &str_Y291bnQ, &target_022567fc, 0x80, NULL) == 0) {
+    if (nd_setupHttp(&request, &http, str_Y291bnQ, gNdCountBuffer, 128, NULL) == 0) {
         return 0;
     }
-    M2C_FIELD(spC, s32 *, 4) = 1;
-    M2C_FIELD(spC, s32 *, 0x10) = arg0;
-    if (target_02249d3c(spC, sp8) != 0) {
+    request->reason = ND_REASON_COUNT;
+    request->u.count = count;
+    if (nd_runHttp(request, http) != 0) {
         return 1;
     }
     return 0;
 }
-

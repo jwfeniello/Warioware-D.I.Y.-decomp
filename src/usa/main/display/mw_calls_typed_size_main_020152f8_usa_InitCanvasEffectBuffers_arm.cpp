@@ -2,7 +2,7 @@
 #define InitCanvasEffectBuffers main_020152f8_usa_InitCanvasEffectBuffers
 #define FreeHeapLocked target_0200274c
 #define AllocWithFlags target_02002730
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define LoadFile target_02001304
 /* NAMES END */
 #include "wwdiy/canvas.h"
@@ -10,7 +10,7 @@
 extern "C" {
 void FreeHeapLocked(void *);
 void *AllocWithFlags(int size, int flags);
-void MemCopy32(const void *source, void *destination, int size);
+void MIi_CpuCopyFast(const void *source, void *destination, int size);
 void *LoadFile(const void *file, int flags);
 }
 
@@ -85,8 +85,8 @@ extern "C" void InitCanvasEffectBuffers(CanvasBitmap *canvas, int fillColor,
     break;
   }
   canvas->buffers[2] = AllocWithFlags(canvas->surface.size, 0);
-  MemCopy32(canvas->surface.pixels, canvas->buffers[2], canvas->surface.size);
+  MIi_CpuCopyFast(canvas->surface.pixels, canvas->buffers[2], canvas->surface.size);
   canvas->buffers[3] = AllocWithFlags(canvas->surface.size, 0);
-  MemCopy32(canvas->surface.pixels, canvas->buffers[3], canvas->surface.size);
+  MIi_CpuCopyFast(canvas->surface.pixels, canvas->buffers[3], canvas->surface.size);
   canvas->buffers[0] = LoadFile(file, 0);
 }

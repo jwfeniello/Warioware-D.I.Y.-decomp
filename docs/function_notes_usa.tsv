@@ -155,7 +155,7 @@ ov018	0x021e9080	ScrollScorePageRight	medium	Increments the score page (clamped 
 ov018	0x021e919c	ScrollScorePageLeft	medium	Decrements the score page (clamped to 0), drops an out-of-range selection, and redraws grid, notes, highlight and playhead; stops the scroll callback at 0.
 ov018	0x021e92bc	AnimateTrackSliderTowardValue	low	Steps a track setting knob widget by 2 toward the current track's stored value, updating its animation frame and applying the scaled value to the track.
 ov018	0x021e94b0	AnimateTilemapRevealStep	medium	Per-frame callback that copies a growing-width tilemap strip and, once full width (0x18), shows a control and clears its own callback.
-ov018	0x021e9918	RestoreSongNoteBackup	high	Copies the note rows and drum rows of the editor's saved pattern copy (+0x2BCE5) back into the pattern being edited (MemCopyAsm takes source first).
+ov018	0x021e9918	RestoreSongNoteBackup	high	Copies the note rows and drum rows of the editor's saved pattern copy (+0x2BCE5) back into the pattern being edited (MI_CpuCopy8 takes source first).
 ov018	0x021e9fbc	RevertPendingScoreEdit	low	If no pending edit flag, calls the normal handler; otherwise restores the 0x114-byte backup record, shows a message, clears the selection; then sets the track tab sprite.
 ov018	0x021ea0ec	ClearScoreSelection	medium	Stops the preview sound, resets selection range (-1/0/0), restores control visibility, hides highlight and sets edit mode 4.
 ov018	0x021ea214	ConfigureScoreWindow	low	Fills the global touch/window config with default score bounds and adjusts it for the current tool mode (e.g. selection range bounds in mode 2).

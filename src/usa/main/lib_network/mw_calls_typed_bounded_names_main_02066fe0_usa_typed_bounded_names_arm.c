@@ -1,22 +1,22 @@
+/* GameSpy GP: finding a profile. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gpiGetProfile main_02066fe0_usa_typed_bounded_names
 #define TableLookup target_0204fe2c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/gamespy.h"
 
-extern int TableLookup();
+extern GPIProfile *TableLookup(GSHashTable *table, const GPIProfile *key);
 
-int  gpiGetProfile(void **a1, int a2, void **a3)
+/* Looks a profile up by its id; returns whether it is known. */
+int gpiGetProfile(GPIConnection **connection, int profileId, GPIProfile **profile)
 {
-  u32 *v3; 
-  void *v5; 
-  int v7[8]; 
+    GPIConnection *client = *connection;
+    GPIProfile key;
+    GPIProfile *found;
 
-  v3 = *a1;
-  v7[0] = a2;
-  v5 = (void *)TableLookup(v3[370], (int)v7);
-  if ( a3 != 0 )
-    *a3 = v5;
-  return v5 != 0;
+    key.profileId = profileId;
+    found = TableLookup(client->profiles, &key);
+    if (profile != 0)
+        *profile = found;
+    return found != 0;
 }
-

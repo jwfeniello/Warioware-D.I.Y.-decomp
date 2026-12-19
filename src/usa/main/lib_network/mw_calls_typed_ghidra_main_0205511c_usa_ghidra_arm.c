@@ -1,28 +1,22 @@
+/* GameSpy common: the XML parser's outer loop. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsXmlParseBuffer main_0205511c_usa_ghidra
 #define gsiXmlUtilParseElement target_02055260
 /* NAMES END */
+#include "wwdiy/gamespy.h"
 
-typedef int s32;
+extern int gsiXmlUtilParseElement(GSXmlReader *reader, const char *text, int length,
+                                  int *position, int parentIndex);
 
-typedef int bool;
-typedef unsigned char undefined;
-extern s32 gsiXmlUtilParseElement();
-
-int main_0205511c_usa_ghidra(undefined *arg0,int arg1,int arg2)
-
+/* Parses a whole text into the reader's elements; they keep pointing into the
+ * text. Returns 0 if it is not well formed. */
+int gsXmlParseBuffer(GSXmlReader *reader, const char *text, int length)
 {
-  int iVar1;
-  int iStack_1c;
-  
-  iStack_1c = 0;
-  if (0 < arg2) {
-    do {
-      iVar1 = gsiXmlUtilParseElement(arg0,arg1,arg2,(undefined *)&iStack_1c,-1);
-      if (iVar1 == 0) {
-        return 0;
-      }
-    } while (iStack_1c < arg2);
-  }
-  return 1;
-}
+    int position = 0;
 
+    while (position < length) {
+        if (gsiXmlUtilParseElement(reader, text, length, &position, -1) == 0)
+            return 0;
+    }
+    return 1;
+}

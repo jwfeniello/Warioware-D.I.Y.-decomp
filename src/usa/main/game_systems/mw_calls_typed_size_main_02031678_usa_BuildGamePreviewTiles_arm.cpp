@@ -6,7 +6,7 @@
 #define DecodeMicrogameRulesAndInitializeObjects target_01ff9e48
 #define ConstructImageBuffer target_01ff81c4
 #define InitCanvasSurface target_01ff82f0
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define DestructMicrogameRuntime target_01ff9ca0
 #define OperatorDelete_02002878 target_02002878
 #define DestructImageBuffer target_01ff81fc
@@ -26,7 +26,7 @@ void ResetMicrogameRuntime(MicrogameRuntime *, int seed),
     ConstructImageBuffer(CanvasSurface *),
     InitCanvasSurface(CanvasSurface *, int widthTiles, int heightTiles),
     DrawMicrogameThumbnail(MicrogameRuntime *, CanvasSurface *, int, int, int),
-    MemCopy32(const void *source, void *destination, unsigned size),
+    MIi_CpuCopyFast(const void *source, void *destination, unsigned size),
     DestructMicrogameRuntime(MicrogameRuntime *),  // the destructor (renames file)
     OperatorDelete_02002878(MicrogameRuntime *), DestructImageBuffer(CanvasSurface *);
 }
@@ -45,7 +45,7 @@ extern "C" void BuildGamePreviewTiles(u8 *game) {
   ConstructImageBuffer(&canvas);
   InitCanvasSurface(&canvas, GAME_PREVIEW_WIDTH_TILES, GAME_PREVIEW_HEIGHT_TILES);
   DrawMicrogameThumbnail(preview, &canvas, 1, 0, 2);
-  MemCopy32(canvas.pixels, game + GAME_PREVIEW, GAME_PREVIEW_SIZE);
+  MIi_CpuCopyFast(canvas.pixels, game + GAME_PREVIEW, GAME_PREVIEW_SIZE);
   if (preview) {
     DestructMicrogameRuntime(preview);
     OperatorDelete_02002878(preview);

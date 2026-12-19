@@ -1,125 +1,159 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearLockBit main_0208c110_usa_m2c
-#define StopSoundChannels main_0208c058_usa_m2c
+#define NNS_SndFreeAlarm main_0208c110_usa_m2c
+#define NNS_SndUnlockChannel main_0208c058_usa_m2c
 #define NNS_SndPlayerPause main_0208c2dc_usa_m2c
-#define ClearSoundFlags main_0208c0ac_usa_m2c
-#define LockSoundChannels main_0208c010_usa_m2c
+#define NNS_SndUnlockCapture main_0208c0ac_usa_m2c
+#define NNS_SndLockChannel main_0208c010_usa_m2c
 #define NNS_SndSetMasterVolume main_0208bf6c_usa_m2c
 #define NNS_SndPlayerStopSeq main_0208c230_usa_m2c
-#define ShutdownSoundSystem main_0208beb4_usa_m2c
-#define TailCall_0208d2d0 main_0208c004_usa_m2c
-#define TryAcquireLockBit main_0208c088_usa_m2c
-#define ShutdownSoundSystem_bss_021d0540 target_021d0540
-#define ClearSoundGlobals target_0208c130
+#define NNS_SndInit main_0208beb4_usa_m2c
+#define sndmain_EndSleep main_0208c004_usa_m2c
+#define NNS_SndLockCapture main_0208c088_usa_m2c
+#define gSndMainWork target_021d0540
+#define gSndLockedResources target_021d2940
+#define NNSi_SndInitResourceMgr target_0208c130
 #define NNSi_SndPlayerInit target_0208c460
 #define NNSi_SndPlayerStopSeq target_0208c76c
 #define NNSi_SndPlayerPause target_0208c7b8
-#define ResetSoundGlobals target_0208cd74
+#define NNSi_SndCaptureInit target_0208cd74
 #define NNSi_SndCaptureEndSleep target_0208d2d0
-#define SendSoundCommand1A target_020960e0
-#define SendSoundCommand1B target_02096100
-#define SendSoundCommand17 target_020961f4
-#define InitSoundSystemOnce target_020962f0
-#define FreeToHeapA0B70_0209c3c0 target_0209c3c0
+#define SND_LockChannel target_020960e0
+#define SND_UnlockChannel target_02096100
+#define SND_SetMasterVolume target_020961f4
+#define SND_Init target_020962f0
+#define sndmain_BeginSleep target_0208bfcc
+#define PM_PrependPreSleepCallback target_0209c3c0
 #define PM_AppendPostSleepCallback target_0209c3d8
-#define ShutdownSoundSystem_bss_021d0550 target_021d0550
-#define ShutdownSoundSystem_bss_021d055c target_021d055c
-#define StopAllSoundsAndReset target_0208bfcc
+#define gSndBeginSleepCallback target_021d0550
+#define gSndEndSleepCallback target_021d055c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- ClearSoundGlobals();
- NNSi_SndPlayerInit();
- NNSi_SndPlayerStopSeq();
- NNSi_SndPlayerPause();
- ResetSoundGlobals();
- NNSi_SndCaptureEndSleep();
- SendSoundCommand1A();
- SendSoundCommand1B();
- SendSoundCommand17();
- InitSoundSystemOnce();
- FreeToHeapA0B70_0209c3c0();
- PM_AppendPostSleepCallback();
-extern M2C_UNK ShutdownSoundSystem_bss_021d0540;
-extern M2C_UNK ShutdownSoundSystem_bss_021d0550;
-extern M2C_UNK ShutdownSoundSystem_bss_021d055c;
-extern s32 target_021d2940;
-void StopAllSoundsAndReset();
-void target_0208c004();
+/* The build links calls inside this file by address, so they need a name of
+ * their own. */
+#define sndmain_EndSleep_call target_0208c004
 
-void ClearLockBit(s32 arg0) {
-    M2C_FIELD(&target_021d2940, s32 *, 4) = (s32) (M2C_FIELD(&target_021d2940, s32 *, 4) & ~(1 << arg0));
+extern void NNSi_SndInitResourceMgr(void);
+extern void NNSi_SndPlayerInit(void);
+extern void NNSi_SndPlayerStopSeq(SndSeqPlayer *player, int fadeFrames);
+extern void NNSi_SndPlayerPause(SndSeqPlayer *player, BOOL pause);
+extern void NNSi_SndCaptureInit(void);
+extern void NNSi_SndCaptureEndSleep(void);
+extern void SND_LockChannel(u32 channels, u32 flags);
+extern void SND_UnlockChannel(u32 channels, u32 flags);
+extern void SND_SetMasterVolume(int volume);
+extern void SND_Init(void);
+extern void sndmain_BeginSleep(void);
+
+/* What parts of the sound hardware are taken, one bit each. */
+typedef struct SndLockedResources {
+    u32 captures;                  /* 0x00 */
+    u32 alarms;                    /* 0x04 */
+    u32 channels;                  /* 0x08 */
+} SndLockedResources;
+extern SndLockedResources gSndLockedResources;
+
+/* A function to run before or after the DS sleeps. */
+typedef struct PMSleepCallback {
+    void (*function)(void *arg);   /* 0x00 */
+    void *arg;                     /* 0x04 */
+    struct PMSleepCallback *next;  /* 0x08 */
+} PMSleepCallback;
+
+extern void PM_PrependPreSleepCallback(PMSleepCallback *callback);
+extern void PM_AppendPostSleepCallback(PMSleepCallback *callback);
+
+typedef struct SndMainWork {
+    s8 unk00;                      /* 0x00 */
+    u8 unused01[3];
+    s32 unk04;                     /* 0x04 */
+    u8 unused08[4];
+    BOOL initialized;              /* 0x0C */
+    PMSleepCallback beforeSleep;   /* 0x10 */
+    PMSleepCallback afterSleep;    /* 0x1C */
+} SndMainWork;
+extern SndMainWork gSndMainWork;
+extern PMSleepCallback gSndBeginSleepCallback; /* gSndMainWork.beforeSleep */
+extern PMSleepCallback gSndEndSleepCallback;   /* gSndMainWork.afterSleep */
+
+void NNS_SndFreeAlarm(int alarm) {
+    gSndLockedResources.alarms &= ~(1 << alarm);
 }
 
-void StopSoundChannels(s32 arg0) {
-    if (arg0 == 0) {
+/* Gives channels back to the sound driver. */
+void NNS_SndUnlockChannel(u32 channels) {
+    if (channels == 0) {
         return;
     }
-    SendSoundCommand1B(arg0, 0);
-    M2C_FIELD(&target_021d2940, s32 *, 8) = (s32) (M2C_FIELD(&target_021d2940, s32 *, 8) & ~arg0);
+    SND_UnlockChannel(channels, 0);
+    gSndLockedResources.channels &= ~channels;
 }
 
-void NNS_SndPlayerPause(s32 *arg0) {
-    NNSi_SndPlayerPause(*arg0);
+/* Pauses a sequence or lets it run on. */
+void NNS_SndPlayerPause(SndHandle *handle, BOOL pause) {
+    NNSi_SndPlayerPause(handle->player, pause);
 }
 
-void ClearSoundFlags(s32 arg0) {
-    target_021d2940 &= ~arg0;
+void NNS_SndUnlockCapture(u32 captures) {
+    gSndLockedResources.captures &= ~captures;
 }
 
-s32 LockSoundChannels(s32 arg0) {
-    if (arg0 == 0) {
-        return 1;
+/* Keeps channels from the sound driver. FALSE when one is taken already. */
+BOOL NNS_SndLockChannel(u32 channels) {
+    if (channels == 0) {
+        return TRUE;
     }
-    if (arg0 & M2C_FIELD(&target_021d2940, s32 *, 8)) {
-        return 0;
+    if (channels & gSndLockedResources.channels) {
+        return FALSE;
     }
-    SendSoundCommand1A(arg0, 0);
-    M2C_FIELD(&target_021d2940, s32 *, 8) = (s32) (M2C_FIELD(&target_021d2940, s32 *, 8) | arg0);
-    return 1;
+    SND_LockChannel(channels, 0);
+    gSndLockedResources.channels |= channels;
+    return TRUE;
 }
 
-void NNS_SndSetMasterVolume(void) {
-    SendSoundCommand17();
+/* Volume of everything, 0 to 127. */
+void NNS_SndSetMasterVolume(int volume) {
+    SND_SetMasterVolume(volume);
 }
 
-void NNS_SndPlayerStopSeq(M2C_UNK **arg0) {
-    NNSi_SndPlayerStopSeq(*arg0);
+/* Fades a sequence out and ends it. */
+void NNS_SndPlayerStopSeq(SndHandle *handle, int fadeFrames) {
+    NNSi_SndPlayerStopSeq(handle->player, fadeFrames);
 }
 
-void ShutdownSoundSystem(void) {
-    if (M2C_FIELD(&ShutdownSoundSystem_bss_021d0540, s32 *, 0xC) != 0) {
+void sndmain_EndSleep_call(void);
+
+/* Starts the sound library: the driver, the sleep callbacks, the resources,
+ * captures and players. */
+void NNS_SndInit(void) {
+    if (gSndMainWork.initialized) {
         return;
     }
-    M2C_FIELD(&ShutdownSoundSystem_bss_021d0540, s32 *, 0xC) = 1;
-    InitSoundSystemOnce();
-    M2C_FIELD(&ShutdownSoundSystem_bss_021d0540, void (**)(), 0x10) = StopAllSoundsAndReset;
-    M2C_FIELD(&ShutdownSoundSystem_bss_021d0540, s32 *, 0x14) = 0;
-    M2C_FIELD(&ShutdownSoundSystem_bss_021d0540, void (**)(), 0x1C) = target_0208c004;
-    M2C_FIELD(&ShutdownSoundSystem_bss_021d0540, s32 *, 0x20) = 0;
-    FreeToHeapA0B70_0209c3c0(&ShutdownSoundSystem_bss_021d0550);
-    PM_AppendPostSleepCallback(&ShutdownSoundSystem_bss_021d055c);
-    ClearSoundGlobals();
-    ResetSoundGlobals();
+    gSndMainWork.initialized = TRUE;
+    SND_Init();
+    gSndMainWork.beforeSleep.function = (void (*)(void *))sndmain_BeginSleep;
+    gSndMainWork.beforeSleep.arg = NULL;
+    gSndMainWork.afterSleep.function = (void (*)(void *))sndmain_EndSleep_call;
+    gSndMainWork.afterSleep.arg = NULL;
+    PM_PrependPreSleepCallback(&gSndBeginSleepCallback);
+    PM_AppendPostSleepCallback(&gSndEndSleepCallback);
+    NNSi_SndInitResourceMgr();
+    NNSi_SndCaptureInit();
     NNSi_SndPlayerInit();
-    M2C_FIELD(&ShutdownSoundSystem_bss_021d0540, s8 *, 0) = -1;
-    M2C_FIELD(&ShutdownSoundSystem_bss_021d0540, s32 *, 4) = 1;
+    gSndMainWork.unk00 = -1;
+    gSndMainWork.unk04 = 1;
 }
 
-void TailCall_0208d2d0(void) {
+/* Runs after the DS slept. */
+void sndmain_EndSleep(void) {
     NNSi_SndCaptureEndSleep();
 }
 
-s32 TryAcquireLockBit(s32 arg0) {
-    if (arg0 & target_021d2940) {
-        return 0;
+/* Takes sound captures. FALSE when one is taken already. */
+BOOL NNS_SndLockCapture(u32 captures) {
+    if (captures & gSndLockedResources.captures) {
+        return FALSE;
     }
-    target_021d2940 |= arg0;
-    return 1;
+    gSndLockedResources.captures |= captures;
+    return TRUE;
 }
-

@@ -1,80 +1,80 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_AC_Free ov030_0220c830_usa_m2c_abi_sweep_sp2p4_natural
+#define DWCi_AC_FreeAll ov030_0220c894_usa_m2c_abi_sweep_sp2p4_natural
+#define DWCi_AC_GetPhase ov030_0220ca70_usa_m2c_abi_sweep_sp2p4_natural
 #define DWCi_AC_GetMemPtr target_0220c9b8
+#define gAcBlocks target_02252720
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/dwc_core.h"
 
-extern M2C_UNK target_02252720;
-void * DWCi_AC_GetMemPtr();
+extern AcBlocks gAcBlocks;
+void *DWCi_AC_GetMemPtr();
 
-void ov030_0220c830_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0, s32 arg1, s32 arg2) {
-    u8 temp_r2;
-    void *temp_r0;
+/* Gives a block back to the caller's allocator, if it exists. */
+void DWCi_AC_Free(s32 block, void *memory, s32 size) {
+    u8 allocated;
+    AcControl *control;
 
-    temp_r0 = DWCi_AC_GetMemPtr(1);
-    if (temp_r0 == NULL) {
+    control = DWCi_AC_GetMemPtr(AC_MEM_CONTROL);
+    if (control == NULL) {
         return;
     }
-    temp_r2 = M2C_FIELD(temp_r0, u8 *, 8);
-    if (!(temp_r2 & arg0)) {
+    allocated = control->allocated;
+    if (!(allocated & block)) {
         return;
     }
-    M2C_FIELD(temp_r0, u8 *, 8) = (u8) (temp_r2 & ~arg0);
-    M2C_FIELD(temp_r0, M2C_UNK (**)(s32, s32, s32), 4)(arg0, arg1, arg2);
-    if (arg0 == 1) {
-        M2C_FIELD(&target_02252720, s32 *, 0xC) = 0;
+    control->allocated = (u8) (allocated & ~block);
+    control->release(block, memory, size);
+    if (block == AC_MEM_CONTROL) {
+        gAcBlocks.control = NULL;
     }
 }
 
-void ov030_0220c894_usa_m2c_abi_sweep_sp2p4_natural(void) {
-    u8 temp_r0_2;
-    void *temp_r0;
-    void *temp_r1;
-    void *temp_r1_2;
-    void *temp_r1_3;
-    void *temp_r1_4;
+/* Frees every block that still exists, the control block last. */
+void DWCi_AC_FreeAll(void) {
+    u8 allocated;
+    AcControl *control;
+    void *search;
+    void *netcheck;
+    void *socConfig;
+    void *wcm;
 
-    temp_r0 = DWCi_AC_GetMemPtr(1);
-    if (temp_r0 == NULL) {
+    control = DWCi_AC_GetMemPtr(AC_MEM_CONTROL);
+    if (control == NULL) {
         return;
     }
-    if (M2C_FIELD(temp_r0, u8 *, 8) & 0x10) {
-        temp_r1 = DWCi_AC_GetMemPtr(0x10);
-        M2C_FIELD(temp_r0, u8 *, 8) = (u8) (M2C_FIELD(temp_r0, u8 *, 8) & ~0x10);
-        M2C_FIELD(temp_r0, M2C_UNK (**)(M2C_UNK, void *, s32), 4)(0x10, temp_r1, 0xD18);
+    if (control->allocated & AC_MEM_SEARCH) {
+        search = DWCi_AC_GetMemPtr(AC_MEM_SEARCH);
+        control->allocated = (u8) (control->allocated & ~AC_MEM_SEARCH);
+        control->release(AC_MEM_SEARCH, search, sizeof(AcSearchWork));
     }
-    if (M2C_FIELD(temp_r0, u8 *, 8) & 8) {
-        temp_r1_2 = DWCi_AC_GetMemPtr(8);
-        M2C_FIELD(temp_r0, u8 *, 8) = (u8) (M2C_FIELD(temp_r0, u8 *, 8) & ~8);
-        M2C_FIELD(temp_r0, M2C_UNK (**)(M2C_UNK, void *, s32), 4)(8, temp_r1_2, 0xC);
+    if (control->allocated & AC_MEM_NETCHECK) {
+        netcheck = DWCi_AC_GetMemPtr(AC_MEM_NETCHECK);
+        control->allocated = (u8) (control->allocated & ~AC_MEM_NETCHECK);
+        control->release(AC_MEM_NETCHECK, netcheck, sizeof(AcNetcheckParam));
     }
-    if (M2C_FIELD(temp_r0, u8 *, 8) & 4) {
-        temp_r1_3 = DWCi_AC_GetMemPtr(4);
-        M2C_FIELD(temp_r0, u8 *, 8) = (u8) (M2C_FIELD(temp_r0, u8 *, 8) & ~4);
-        M2C_FIELD(temp_r0, M2C_UNK (**)(M2C_UNK, void *, s32), 4)(4, temp_r1_3, 0x58);
+    if (control->allocated & AC_MEM_SOC_CONFIG) {
+        socConfig = DWCi_AC_GetMemPtr(AC_MEM_SOC_CONFIG);
+        control->allocated = (u8) (control->allocated & ~AC_MEM_SOC_CONFIG);
+        control->release(AC_MEM_SOC_CONFIG, socConfig, sizeof(AcSocConfig));
     }
-    if (M2C_FIELD(temp_r0, u8 *, 8) & 2) {
-        temp_r1_4 = DWCi_AC_GetMemPtr(2);
-        M2C_FIELD(temp_r0, u8 *, 8) = (u8) (M2C_FIELD(temp_r0, u8 *, 8) & ~2);
-        M2C_FIELD(temp_r0, M2C_UNK (**)(M2C_UNK, void *, s32), 4)(2, temp_r1_4, 0x2300);
+    if (control->allocated & AC_MEM_WCM) {
+        wcm = DWCi_AC_GetMemPtr(AC_MEM_WCM);
+        control->allocated = (u8) (control->allocated & ~AC_MEM_WCM);
+        control->release(AC_MEM_WCM, wcm, 0x2300);
     }
-    temp_r0_2 = M2C_FIELD(temp_r0, u8 *, 8);
-    if (!(temp_r0_2 & 1)) {
+    allocated = control->allocated;
+    if (!(allocated & AC_MEM_CONTROL)) {
         return;
     }
-    M2C_FIELD(temp_r0, u8 *, 8) = (u8) (temp_r0_2 & ~1);
-    M2C_FIELD(temp_r0, M2C_UNK (**)(M2C_UNK, void *, s32), 4)(1, temp_r0, 0x24);
-    M2C_FIELD(&target_02252720, s32 *, 0xC) = 0;
+    control->allocated = (u8) (allocated & ~AC_MEM_CONTROL);
+    control->release(AC_MEM_CONTROL, control, sizeof(AcControl));
+    gAcBlocks.control = NULL;
 }
 
-u32 ov030_0220ca70_usa_m2c_abi_sweep_sp2p4_natural(void) {
-    if (M2C_FIELD(&target_02252720, void **, 0xC) != NULL) {
-        return (u32) M2C_FIELD(M2C_FIELD(&target_02252720, void **, 0xC), u8 *, 9);
+u32 DWCi_AC_GetPhase(void) {
+    if (gAcBlocks.control != NULL) {
+        return (u32) gAcBlocks.control->phase;
     }
-    return 0U;
+    return AC_PHASE_NULL;
 }
-

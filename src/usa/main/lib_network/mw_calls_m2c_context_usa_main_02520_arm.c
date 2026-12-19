@@ -1,39 +1,35 @@
+/* GameSpy GP: the state machine of a direct connection. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gpiProcessPeer main_020662d4_usa_context
 #define gpiCheckTimedOutPeerOperations target_0206620c
 #define gpiProcessPeerInitiatingConnection target_02065864
 #define gpiProcessPeerAcceptingConnection target_02065b74
 #define gpiProcessPeerConnected target_02065e90
 /* NAMES END */
+#include "wwdiy/gamespy.h"
 
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+void gpiCheckTimedOutPeerOperations(GPIConnection **connection, GPIPeer *peer);
+extern int gpiProcessPeerInitiatingConnection(GPIConnection **connection, GPIPeer *peer);
+extern int gpiProcessPeerAcceptingConnection(GPIConnection **connection, GPIPeer *peer);
+extern int gpiProcessPeerConnected(GPIConnection **connection, GPIPeer *peer);
 
- gpiCheckTimedOutPeerOperations();
-extern s32 gpiProcessPeerInitiatingConnection();
-extern s32 gpiProcessPeerAcceptingConnection();
-extern s32 gpiProcessPeerConnected();
+/* Lets the connection to another client work on; returns a GPResult. */
+int gpiProcessPeer(GPIConnection **connection, GPIPeer *peer)
+{
+    int state = peer->state;
+    int result = GP_NO_ERROR;
 
-s32 main_020662d4_usa_context(void **arg0, void *arg1) {
-    s32 temp_r2;
-    s32 var_r4;
-
-    temp_r2 = M2C_FIELD(arg1, s32 *, 0);
-    var_r4 = 0;
-    if (temp_r2 == 0x64) {
-        return 3;
+    if (state == GPI_PEER_NOT_CONNECTED)
+        return GP_NETWORK_ERROR;
+    if (state != GPI_PEER_CONNECTED) {
+        if (peer->initiated != 0)
+            result = gpiProcessPeerInitiatingConnection(connection, peer);
+        else
+            result = gpiProcessPeerAcceptingConnection(connection, peer);
     }
-    if (temp_r2 != 0x69) {
-        if (M2C_FIELD(arg1, s32 *, 4) != 0) {
-            var_r4 = gpiProcessPeerInitiatingConnection(arg0, arg1);
-        } else {
-            var_r4 = gpiProcessPeerAcceptingConnection(arg0, arg1);
-        }
+    if (result == GP_NO_ERROR && peer->state == GPI_PEER_CONNECTED) {
+        result = gpiProcessPeerConnected(connection, peer);
+        gpiCheckTimedOutPeerOperations(connection, peer);
     }
-    if ((var_r4 == 0) && (M2C_FIELD(arg1, s32 *, 0) == 0x69)) {
-        var_r4 = gpiProcessPeerConnected(arg0, arg1);
-        gpiCheckTimedOutPeerOperations(arg0, arg1);
-    }
-    return var_r4;
+    return result;
 }
-

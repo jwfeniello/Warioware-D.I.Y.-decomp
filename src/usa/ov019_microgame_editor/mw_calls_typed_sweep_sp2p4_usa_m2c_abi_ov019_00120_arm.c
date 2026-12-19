@@ -3,7 +3,7 @@
 #define HandleEditorButtonRelease ov019_021f0064_usa_m2c_abi_sweep_sp2p4_natural
 #define HandleEditorButtonPress ov019_021f019c_usa_m2c_abi_sweep_sp2p4_byte
 #define PlaySoundEffect target_02005ba4
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define SetEntryAnimation target_02011960
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
@@ -15,11 +15,11 @@ typedef unsigned char u8;
 #define NULL 0
 
 void SetEntryAnimation();
-/* Type descriptors for DynamicCast(object, from type, to type, -1). */
+/* Type descriptors for __dynamic_cast(object, from type, to type, -1). */
 extern u8 gTypeInfoCDisplayObject[];
 extern u8 gTypeInfoCSprite[];
 u32 PlaySoundEffect();
-void * DynamicCast();
+void * __dynamic_cast();
 
 #define SOUND_BUTTON_PRESS 0xD9
 #define SOUND_BUTTON_RELEASE 0xDA
@@ -31,7 +31,7 @@ void ActivateButtonWithSound(MicrogameEditor *editor, void *control) {
 
     animated = control;
     if (animated != NULL) {
-        animated = DynamicCast(animated, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+        animated = __dynamic_cast(animated, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (animated != NULL) {
         SetEntryAnimation(animated, 0, 1);
@@ -52,7 +52,7 @@ u32 HandleEditorButtonRelease(MicrogameEditor *editor, EditorControl *control) {
     }
     animated = control;
     if (animated != NULL) {
-        animated = DynamicCast(animated, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+        animated = __dynamic_cast(animated, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (animated != NULL) {
         SetEntryAnimation(animated, 0, 0);
@@ -73,7 +73,7 @@ u32 HandleEditorButtonPress(MicrogameEditor *editor, void *control) {
         return blocked;
     }
     if (animated != NULL) {
-        animated = DynamicCast(animated, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+        animated = __dynamic_cast(animated, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (animated != NULL) {
         SetEntryAnimation(animated, 0, 1);

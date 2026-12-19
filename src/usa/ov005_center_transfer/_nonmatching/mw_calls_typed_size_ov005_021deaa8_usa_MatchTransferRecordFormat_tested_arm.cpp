@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MatchesFilePattern ov005_021deaa8_usa_MatchTransferRecordFormat
-#define Strlen_020ab40c target_020ab40c
+#define strlen target_020ab40c
 /* NAMES END */
-extern "C" unsigned Strlen_020ab40c(const char *);
+extern "C" unsigned strlen(const char *);
 
 /* Whether a file name of the download server fits a pattern such as
  * "WH000_000_0000-00-00" or "CT000.txt": a "0" stands for any digit, a "."
@@ -10,7 +10,7 @@ extern "C" unsigned Strlen_020ab40c(const char *);
 extern "C" int MatchesFilePattern(const char *text, const char *pattern) {
     if (!text || !pattern)
         return 0;
-    for (unsigned i = 0; i < Strlen_020ab40c(pattern); i++) {
+    for (unsigned i = 0; i < strlen(pattern); i++) {
         char p = pattern[i];
         if (p == '.')
             break;

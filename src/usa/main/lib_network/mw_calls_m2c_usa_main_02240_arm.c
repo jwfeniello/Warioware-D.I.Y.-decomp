@@ -1,55 +1,62 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define _UCS2CharToUTF8String main_02053be8_usa_m2c
+#define gsUdpMsgHandlerFree main_02053dbc_usa_m2c
+#define gsUdpMsgHandlerCompare main_02053dcc_usa_m2c
+#define gsUdpRemotePeerCompare main_02053df4_usa_m2c
+#define gsUdpRemotePeerCompare2 main_02053e20_usa_m2c
 #define ArrayFree target_0204f7b8
 #define memcmp target_020a8d1c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* GameSpy common: one character to UTF-8, and how the UDP engine finds and
+ * frees its list entries (0 = equal). */
+#include "wwdiy/gamespy.h"
 
- ArrayFree();
- memcmp();
+void ArrayFree(GSArray *array);
+int memcmp(const void *a, const void *b, unsigned int size);
 
-void main_02053dcc_usa_m2c(s32 arg0, s32 arg1) {
-    memcmp(arg0, arg1, 0x10);
-}
-
-s32 main_02053e20_usa_m2c(void *arg0, void *arg1) {
-    if (M2C_FIELD(arg0, s32 *, 8) != M2C_FIELD(arg1, s32 *, 8)) {
+/* Writes a 16 bit character as 1 to 3 bytes; returns how many. */
+int _UCS2CharToUTF8String(unsigned int character, char *text)
+{
+    if (character <= 0x7F) {
+        text[0] = character;
         return 1;
     }
-    return 0;
-}
-
-s32 main_02053df4_usa_m2c(void *arg0, void *arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0) != M2C_FIELD(arg1, s32 *, 0)) {
-        return 1;
-    }
-    if (M2C_FIELD(arg0, u16 *, 4) != M2C_FIELD(arg1, u16 *, 4)) {
-        return 1;
-    }
-    return 0;
-}
-
-void main_02053dbc_usa_m2c(void *arg0) {
-    ArrayFree(M2C_FIELD(arg0, s32 *, 0x20));
-}
-
-s32 main_02053be8_usa_m2c(u32 arg0, void *arg1) {
-    if (arg0 <= 0x7FU) {
-        M2C_FIELD(arg1, s8 *, 0) = (s8) arg0;
-        return 1;
-    }
-    if (arg0 <= 0x7FFU) {
-        M2C_FIELD(arg1, s8 *, 0) = (s8) (((s32) arg0 >> 6) | 0xC0);
-        M2C_FIELD(arg1, s8 *, 1) = (s8) ((arg0 & 0x3F) | 0x80);
+    if (character <= 0x7FF) {
+        text[0] = ((int)character >> 6) | 0xC0;
+        text[1] = (character & 0x3F) | 0x80;
         return 2;
     }
-    M2C_FIELD(arg1, s8 *, 0) = (s8) (((s32) arg0 >> 0xC) | 0xE0);
-    M2C_FIELD(arg1, s8 *, 1) = (s8) ((((s32) arg0 >> 6) & 0x3F) | 0x80);
-    M2C_FIELD(arg1, s8 *, 2) = (s8) ((arg0 & 0x3F) | 0x80);
+    text[0] = ((int)character >> 12) | 0xE0;
+    text[1] = (((int)character >> 6) & 0x3F) | 0x80;
+    text[2] = (character & 0x3F) | 0x80;
     return 3;
 }
 
+void gsUdpMsgHandlerFree(GSUdpMessageHandler *handler)
+{
+    ArrayFree(handler->pendingConnections);
+}
+
+/* By the message a connection attempt starts with. */
+int gsUdpMsgHandlerCompare(const GSUdpMessageHandler *a, const GSUdpMessageHandler *b)
+{
+    return memcmp(a->initialMessage, b->initialMessage, GS_UDP_HEADER_LENGTH);
+}
+
+/* By address. */
+int gsUdpRemotePeerCompare(const GSUdpRemotePeer *a, const GSUdpRemotePeer *b)
+{
+    if (a->ip != b->ip)
+        return 1;
+    if (a->port != b->port)
+        return 1;
+    return 0;
+}
+
+/* By connection. */
+int gsUdpRemotePeerCompare2(const GSUdpRemotePeer *a, const GSUdpRemotePeer *b)
+{
+    if (a->connection != b->connection)
+        return 1;
+    return 0;
+}

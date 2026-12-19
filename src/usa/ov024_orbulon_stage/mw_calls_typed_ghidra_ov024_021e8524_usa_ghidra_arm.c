@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructOrbulonStage ov024_021e8524_usa_ghidra
 #define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
 #define vtable_CGPOb_021f149c target_021f149c
@@ -25,7 +25,7 @@ void *DestructActiveMessage();
 void *DestructImageBuffer();
 void *DestructTilemap();
 void FreeHeapLocked();
-void DestroyArray();
+void __cxa_vec_cleanup();
 
 #define FREE_FILE(file) \
     if ((file) != 0) { \
@@ -57,43 +57,43 @@ OrbulonStage *DestructOrbulonStage(OrbulonStage *stage)
     DestructActiveMessage(&stage->subtitle);
     DestructSprite(&stage->demoPuff);
     DestructSprite(&stage->liftoff);
-    DestroyArray(stage->demoOrbulon, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->demoOrbulon, 2, sizeof(SceneSprite), DestructSprite);
     DestructSprite(&stage->demoSmoke);
     DestructSprite(&stage->oinker);
-    DestroyArray(stage->demoRocket, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->demoRocket, 2, sizeof(SceneSprite), DestructSprite);
     DestructSprite(&stage->subtitleBand);
     DestructSprite(&stage->reporter);
     DestructSprite(&stage->demoCloud);
     DestructSprite(&stage->demoLive);
-    DestroyArray(stage->demoScreens, ORBULON_DEMO_SCREENS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->demoScreens, ORBULON_DEMO_SCREENS, sizeof(BgLayer), DestructTilemap);
     DestructTilemap(&stage->logoScreen);
-    DestroyArray(stage->demoImages, ORBULON_DEMO_IMAGES, sizeof(CanvasSurface),
+    __cxa_vec_cleanup(stage->demoImages, ORBULON_DEMO_IMAGES, sizeof(CanvasSurface),
                  DestructImageBuffer);
     DestructSprite(&stage->ticker);
     DestructSprite(&stage->caption);
-    DestroyArray(stage->flames, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->flames, 2, sizeof(SceneSprite), DestructSprite);
     DestructSprite(&stage->burst);
     DestructSprite(&stage->smokePuff);
-    DestroyArray(stage->boosters, 4, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->boosters, 4, sizeof(SceneSprite), DestructSprite);
     DestructSprite(&stage->metres);
     DestructSprite(&stage->live);
-    DestroyArray(stage->loosePart, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(stage->loosePart, 2, sizeof(SceneSprite), DestructSprite);
     DestructSprite(&stage->rocket);
-    DestroyArray(stage->heightDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
+    __cxa_vec_cleanup(stage->heightDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
                  DestructSprite);
     DestructTilemap(&stage->newsSubScreen);
     DestructTilemap(&stage->newsMainScreen);
-    DestroyArray(stage->subOpenViolet, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer),
+    __cxa_vec_cleanup(stage->subOpenViolet, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer),
                  DestructTilemap);
-    DestroyArray(stage->mainOpenViolet, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
+    __cxa_vec_cleanup(stage->mainOpenViolet, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
                  DestructTilemap);
-    DestroyArray(stage->subOpenRed, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->mainOpenRed, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
+    __cxa_vec_cleanup(stage->subOpenRed, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->mainOpenRed, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
                  DestructTilemap);
-    DestroyArray(stage->subOpen, ORBULON_SUB_OPEN_STEPS, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->mainOpen, ORBULON_MAIN_OPEN_STEPS, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->subScreens, ORBULON_SUB_SCREENS, sizeof(BgLayer), DestructTilemap);
-    DestroyArray(stage->mainScreens, ORBULON_MAIN_SCREENS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->subOpen, ORBULON_SUB_OPEN_STEPS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->mainOpen, ORBULON_MAIN_OPEN_STEPS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->subScreens, ORBULON_SUB_SCREENS, sizeof(BgLayer), DestructTilemap);
+    __cxa_vec_cleanup(stage->mainScreens, ORBULON_MAIN_SCREENS, sizeof(BgLayer), DestructTilemap);
     DestructImageBuffer(&stage->blankTile);
     DestructMicrogameRuntimeSceneBase(stage, target_021f05ac);
     return stage;

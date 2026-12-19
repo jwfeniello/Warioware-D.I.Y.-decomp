@@ -3,7 +3,7 @@
 #define gScreens target_020c94f4
 #define LoadUpperScoreBackground target_021ea640
 #define OpenScriptTextWindow target_021ebde8
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCGTSEditor target_020c27c8
 #define gTypeInfoCRTEditor target_020c2840
@@ -92,7 +92,7 @@ extern "C" int ScriptCmdMask(Proc *proc) {
     {
       u8 *object = proc->parent;
       if (object)
-        object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCGTSEditor, -1);
+        object = __dynamic_cast(object, gTypeInfoCDisplayObject, gTypeInfoCGTSEditor, -1);
       if (object) {
         LoadUpperScoreBackground(object);
         OpenScriptTextWindow(object, 0);
@@ -101,7 +101,7 @@ extern "C" int ScriptCmdMask(Proc *proc) {
     {
       u8 *object = proc->parent;
       if (object)
-        object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCRTEditor, -1);
+        object = __dynamic_cast(object, gTypeInfoCDisplayObject, gTypeInfoCRTEditor, -1);
       if (object)
         object[SCENE_BYTE_22458] = 0;
     }
@@ -133,7 +133,7 @@ extern "C" int ScriptCmdMask(Proc *proc) {
     {
       u8 *object = proc->parent;
       if (object)
-        object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCGTSEditor, -1);
+        object = __dynamic_cast(object, gTypeInfoCDisplayObject, gTypeInfoCGTSEditor, -1);
       if (object) {
         LoadUpperScoreBackground(object);
         OpenScriptTextWindow(object, 1);
@@ -142,7 +142,7 @@ extern "C" int ScriptCmdMask(Proc *proc) {
     {
       u8 *object = proc->parent;
       if (object)
-        object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCRTEditor, -1);
+        object = __dynamic_cast(object, gTypeInfoCDisplayObject, gTypeInfoCRTEditor, -1);
       if (object)
         object[SCENE_BYTE_22458] = 1;
     }

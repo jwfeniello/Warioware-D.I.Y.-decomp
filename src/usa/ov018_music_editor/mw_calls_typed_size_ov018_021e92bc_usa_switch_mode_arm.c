@@ -3,7 +3,7 @@
 #define SetSpriteAnimationIfChanged target_0200aa6c
 #define gMusicEditTrack target_021a2c48
 #define ResetTrackPan target_021ebd6c_a3
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define _s32_div_f target_020b3f68
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
@@ -17,13 +17,13 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 #define NULL 0
 
-extern s32 gTypeInfoCDisplayObject; /* DynamicCast type descriptors */
+extern s32 gTypeInfoCDisplayObject; /* __dynamic_cast type descriptors */
 extern s32 gTypeInfoCSprite;
 extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
 extern s32 gMusicEditSong; /* MusicSong *, used as an integer here */
 s32 _s32_div_f(s32, s32);
-MusicWidget *DynamicCast(MusicWidget *, s32 *, s32 *, s32);
+MusicWidget *__dynamic_cast(MusicWidget *, s32 *, s32 *, s32);
 void  ResetTrackPan(NoteEditor *, s32, s32);
 void SetSpriteAnimationIfChanged(void *, s32);
 
@@ -60,7 +60,7 @@ void AnimateTrackSliderTowardValue(NoteEditor *editor, MusicWidget *slider) {
 
     object = slider;
     if (slider != NULL) {
-        object = DynamicCast(object, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+        object = __dynamic_cast(object, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     x = slider->x;
     target_x = editor->panPicker[2 + EDIT_TRACK_PAN].x;

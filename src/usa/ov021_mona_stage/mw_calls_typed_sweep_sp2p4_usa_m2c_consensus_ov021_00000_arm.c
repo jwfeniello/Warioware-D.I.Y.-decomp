@@ -2,7 +2,7 @@
 #define ConstructMonaStage ov021_021e8080_usa_m2c_consensus_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
 #define ConstructTilemap target_02008c18
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructImageBuffer target_01ff81c4
 #define DestructSprite target_02012898
 #define DestructImageBuffer target_01ff81fc
@@ -23,14 +23,14 @@ void *ConstructMicrogamePlayBase(void *, void *);
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
 void ConstructTilemap(void *);
-void ConstructArrayElements(void *, int, int, void *, void *);
+void __cxa_vec_ctor(void *, int, int, void *, void *);
 extern void *gMonaStageBaseVtables[];
 extern void *gMonaStageVtable[], *gMonaStageVirtualBaseVtable[], *gMonaStageControlVtable[];
 
 #define CONSTRUCT_TILEMAPS(member, count) \
-    ConstructArrayElements(stage->member, count, sizeof(Tilemap), ConstructTilemap, DestructTilemap)
+    __cxa_vec_ctor(stage->member, count, sizeof(Tilemap), ConstructTilemap, DestructTilemap)
 #define CONSTRUCT_SPRITES(member, count) \
-    ConstructArrayElements(stage->member, count, sizeof(StageSprite), ConstructSpriteB, DestructSprite)
+    __cxa_vec_ctor(stage->member, count, sizeof(StageSprite), ConstructSpriteB, DestructSprite)
 
 /* The constructor: the virtual base (at the end of the object), the play
  * scene, then the stage's own members. */
@@ -40,7 +40,7 @@ void *ConstructMonaStage(MonaStage *stage) {
     *(void ***)stage = gMonaStageVtable;
     *(void ***)(stage + 1) = gMonaStageVirtualBaseVtable;
     *(void ***)stage->play.control = gMonaStageControlVtable;
-    ConstructArrayElements(stage->jungleImages, 3, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(stage->jungleImages, 3, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(&stage->templeImage);
     ConstructImageBuffer(&stage->blankImage);
     CONSTRUCT_TILEMAPS(jungleTilemaps, 3);
@@ -66,7 +66,7 @@ void *ConstructMonaStage(MonaStage *stage) {
     CONSTRUCT_SPRITES(bats, MONA_BATS);
     ConstructSpriteB(&stage->corridorEnd);
     /* explorers and templeFace: an array of two in the original. */
-    ConstructArrayElements(&stage->explorers, 2, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(&stage->explorers, 2, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&stage->logo);
     CONSTRUCT_SPRITES(shopSprites, MONA_SHOP_SPRITES);
     ConstructSpriteB(&stage->banner);

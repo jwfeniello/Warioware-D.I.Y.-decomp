@@ -5,7 +5,7 @@
 #define GetGameSongInstrument target_02031580
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -22,7 +22,7 @@ extern u8 MAKER_GAME_SYMBOL[];
 extern s8 target_021ea1c8[];
 extern u8 target_021ea1d0[];
 extern void NNS_SndPlayerSetVolume(void *handle, s32 volume);
-extern void SndPlayerSetTrackPan(void *handle, s32 tracks, s8 pan);
+extern void NNS_SndPlayerSetTrackPan(void *handle, s32 tracks, s8 pan);
 
 /* The rhythm track (MUSIC_RHYTHM_TRACK in wwdiy/music.h): its
  * "instrument" is the drum kit; the drums are sequence archive 6, 14 per
@@ -44,6 +44,6 @@ void PlayMakerPreviewDrum(MicrogameMaker *scene, s32 player, s32 drum) {
                                   (kit * DRUMS_PER_KIT) + drum);
     NNS_SndPlayerSetVolume(scene->drumSound,
                            target_021ea1d0[GetGameSongVolume(GAME, RHYTHM_TRACK)]);
-    SndPlayerSetTrackPan(scene->drumSound, 0xffffu,
+    NNS_SndPlayerSetTrackPan(scene->drumSound, 0xffffu,
                          target_021ea1c8[GetGameSongPan(GAME, RHYTHM_TRACK)]);
 }

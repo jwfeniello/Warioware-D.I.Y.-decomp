@@ -12,7 +12,7 @@
 #define GetMessageString target_0200c3cc
 #define GetOpenCrateSlot target_021ed528
 #define GetSendBuffer target_0220298c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define ShowWindowText target_021fcb2c
 #define ShowPromptSingleA target_02038514
 /* NAMES END */
@@ -34,7 +34,7 @@ extern u8 *gCenterCrateHeaders;
 int GetMessageString(void *, int);
 CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
 u8 *GetSendBuffer(CenterScene *, int kind, int);
-void MemCopyAsm(u8 *, u8 *, int),
+void MI_CpuCopy8(u8 *, u8 *, int),
     ShowWindowText(CenterScene *, int text, void *window, void *frame),
     ShowPromptSingleA(CenterScene *, SceneCallback, SceneCallback);
 }
@@ -52,7 +52,7 @@ extern "C" void FinishCrateShip(CenterScene *scene) {
     record->downloads = 0;
     record->filled = 1;
     u8 *header = GetSendBuffer(scene, gCenterCrateKind, 0);
-    MemCopyAsm(header, gCenterCrateKind * 512 + gCenterCrateHeaders + gCenterCrateSlot * 256, 256);
+    MI_CpuCopy8(header, gCenterCrateKind * 512 + gCenterCrateHeaders + gCenterCrateSlot * 256, 256);
     ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x4B)),
                            &scene->control28610, &scene->baseWindow1);
     SceneCallback onClose = gCenterSteps[CENTER_STEP_CLOSE_SHELF_AFTER_CRATE_SHIP];

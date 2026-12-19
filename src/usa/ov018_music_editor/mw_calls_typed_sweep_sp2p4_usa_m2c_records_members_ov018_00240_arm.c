@@ -2,7 +2,7 @@
 #define SaveSongUndoSnapshot ov018_021f4584_usa_m2c_records_members_sweep_sp2p4_byte
 #define SaveSongUndoSnapshotNoAnim ov018_021f4620_usa_m2c_records_members_sweep_sp2p4_natural
 #define SaveSongUndoSnapshotFromSource ov018_021f46b4_usa_m2c_records_members_sweep_sp2p4_byte
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define gMusicSong target_021a2c1c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClearMotion target_0200d814
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 extern MusicSong *gMusicSong;
 void SetSpriteAnimationIndex(void *, s16);
 void ClearMotion(void *);
-void MemCopyAsm(void *, u32, u32);
+void MI_CpuCopy8(void *, u32, u32);
 
 #define UNDO_BUTTON widgetsCADC[0]
 
@@ -35,14 +35,14 @@ void MemCopyAsm(void *, u32, u32);
 /* Copies the song to the undo buffer, restarts the undo button's motion
  * and updates the undo sprite and flags. */
 void SaveSongUndoSnapshot(ArrangementScene *scene) {
-    MemCopyAsm(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
+    MI_CpuCopy8(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
     ClearMotion(scene->UNDO_BUTTON.motion);
     MARK_SNAPSHOT_SAVED();
 }
 
 /* As SaveSongUndoSnapshot, without restarting the motion. */
 void SaveSongUndoSnapshotNoAnim(ArrangementScene *scene) {
-    MemCopyAsm(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
+    MI_CpuCopy8(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
     MARK_SNAPSHOT_SAVED();
 }
 
@@ -50,9 +50,9 @@ void SaveSongUndoSnapshotNoAnim(ArrangementScene *scene) {
  * picker opened, if that copy was made. */
 void SaveSongUndoSnapshotFromSource(ArrangementScene *scene) {
     if (scene->pickerSongSaved != 0) {
-        MemCopyAsm(scene->pickerSong, (u32)scene->undoSong, sizeof(MusicSong));
+        MI_CpuCopy8(scene->pickerSong, (u32)scene->undoSong, sizeof(MusicSong));
     } else {
-        MemCopyAsm(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
+        MI_CpuCopy8(gMusicSong, (u32)scene->undoSong, sizeof(MusicSong));
     }
     ClearMotion(scene->UNDO_BUTTON.motion);
     MARK_SNAPSHOT_SAVED();

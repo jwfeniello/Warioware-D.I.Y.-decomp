@@ -2,7 +2,7 @@
 #define LoadCharacterGraphicsFile main_020088e0_usa_refined
 #define FreeHeapLocked target_0200274c
 #define CopyToVram target_020086d8
-#define FindBlockCHARAndInit target_020884bc
+#define NNS_G2dGetUnpackedCharacterData target_020884bc
 #define MI_UncompressLZ8 target_02095860
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
@@ -12,7 +12,7 @@ typedef unsigned int u32;
 
 void FreeHeapLocked(void *block);
 void CopyToVram(int target, void *pixels, int offset, unsigned int size);
-void FindBlockCHARAndInit(void *file, CharFileData **data);
+void NNS_G2dGetUnpackedCharacterData(void *file, CharFileData **data);
 void MI_UncompressLZ8(void *source, void *destination);
 u32 *LoadFile(int path, int flags);
 u32 *AllocWithFlags(unsigned int size, int flags);
@@ -36,7 +36,7 @@ void LoadCharacterGraphicsFile(int target, int path, int offset, int compressed)
         file = unpacked;
     }
     data = 0;
-    FindBlockCHARAndInit(file, &data);
+    NNS_G2dGetUnpackedCharacterData(file, &data);
     CopyToVram(target, data->pixels, offset, data->size);
     if (file == 0) {
         return;

@@ -2,7 +2,7 @@
 #define ConstructMicrogameDisplay main_02033220_usa_ast
 #define ConstructSoundPlayer target_02005b54
 #define ConstructPalette target_02007930
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructSoundPlayer target_02005b70
 #define DestructDisplaySprite target_0203237c
 #define gMicrogameDisplayVtable target_020c0ea0
@@ -25,7 +25,7 @@ extern void * ConstructDisplaySprite();
 extern void ConstructPalette();
 extern void InitTileLayer();
 /* (array, count, element size, constructor, destructor) */
-extern void ConstructArrayElements();
+extern void __cxa_vec_ctor();
 
 #define SOUND_HANDLE_SIZE 8
 #define NOTE_PLAYERS 4             /* one per melodic track */
@@ -42,10 +42,10 @@ MicrogameDisplay *ConstructMicrogameDisplay(MicrogameDisplay *display)
   display->vtable = (void **) (&gDisplayInterfaceVtable);
   display->game = 0;
   display->vtable = (void **) (&gMicrogameDisplayVtable);
-  ConstructArrayElements((int) display->sprites, MICROGAME_OBJECTS, sizeof(DisplaySprite), ConstructDisplaySprite, (u32) DestructDisplaySprite);
+  __cxa_vec_ctor((int) display->sprites, MICROGAME_OBJECTS, sizeof(DisplaySprite), ConstructDisplaySprite, (u32) DestructDisplaySprite);
   ConstructPalette(display->normalPalette);
   ConstructPalette(display->negativePalette);
-  ConstructArrayElements((int) display->notePlayers, NOTE_PLAYERS, SOUND_HANDLE_SIZE, ConstructSoundPlayer, (u32) DestructSoundPlayer);
+  __cxa_vec_ctor((int) display->notePlayers, NOTE_PLAYERS, SOUND_HANDLE_SIZE, ConstructSoundPlayer, (u32) DestructSoundPlayer);
   ConstructSoundPlayer(display->drumPlayer);
   ConstructSoundPlayer(display->sound10C0);
   ConstructSoundPlayer(display->soundPlayer);

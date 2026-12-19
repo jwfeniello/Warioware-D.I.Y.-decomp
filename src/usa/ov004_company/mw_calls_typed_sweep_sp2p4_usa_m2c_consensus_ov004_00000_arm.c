@@ -13,8 +13,8 @@
 #define DestructPalette target_0200794c
 #define ConstructPalette target_02007930
 #define ConstructTilemap target_02008c18
-#define ConstructArrayElements target_020b5f70
-#define DestroyArray target_020b6020
+#define __cxa_vec_ctor target_020b5f70
+#define __cxa_vec_cleanup target_020b6020
 #define vtable_CCompany_021ed46c target_021ed46c
 #define vtable_CCompany target_021ed4cc
 #define vtable_CCompany_021ed53c target_021ed53c
@@ -79,18 +79,18 @@ void ConstructTask(void *);
 void OperatorDelete_02002878(void *);
 void ConstructPalette(void *);
 void ConstructTilemap(void *);
-void ConstructArrayElements(void *, int, int, void *, void *);
-void DestroyArray(void *, int, int, void *);
+void __cxa_vec_ctor(void *, int, int, void *, void *);
+void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseCompanySceneResources(void *);
 
 #define SPRITE_SIZE sizeof(CompanySprite)
 #define TILEMAP_SIZE sizeof(CompanyTilemap)
 #define CONSTRUCT_TILEMAPS(array) \
-    ConstructArrayElements((array), sizeof(array) / TILEMAP_SIZE, TILEMAP_SIZE, ConstructTilemap, DestructTilemap)
+    __cxa_vec_ctor((array), sizeof(array) / TILEMAP_SIZE, TILEMAP_SIZE, ConstructTilemap, DestructTilemap)
 #define CONSTRUCT_SPRITES(array) \
-    ConstructArrayElements((array), sizeof(array) / SPRITE_SIZE, SPRITE_SIZE, ConstructSpriteB, DestructSprite)
-#define DESTROY_TILEMAPS(array) DestroyArray((array), sizeof(array) / TILEMAP_SIZE, TILEMAP_SIZE, DestructTilemap)
-#define DESTROY_SPRITES(array) DestroyArray((array), sizeof(array) / SPRITE_SIZE, SPRITE_SIZE, DestructSprite)
+    __cxa_vec_ctor((array), sizeof(array) / SPRITE_SIZE, SPRITE_SIZE, ConstructSpriteB, DestructSprite)
+#define DESTROY_TILEMAPS(array) __cxa_vec_cleanup((array), sizeof(array) / TILEMAP_SIZE, TILEMAP_SIZE, DestructTilemap)
+#define DESTROY_SPRITES(array) __cxa_vec_cleanup((array), sizeof(array) / SPRITE_SIZE, SPRITE_SIZE, DestructSprite)
 
 /* Constructs the company scene: the second base (resourceVtable) first,
  * the scene base, the vtables, then every member in order. Reads the
@@ -139,7 +139,7 @@ void *ConstructCompanyScene(CompanyScene *scene) {
     ConstructDisplayContainerB(&scene->lists[COMPANY_GROUP_12]);
     ConstructDisplayContainerB(&scene->lists[COMPANY_GROUP_HINT]);
     CONSTRUCT_SPRITES(scene->lobbySprites);
-    ConstructArrayElements(scene->zoomSprites, 2, sizeof(CompanySwingSprite), ConstructSwingSprite, DestructSwingSprite);
+    __cxa_vec_ctor(scene->zoomSprites, 2, sizeof(CompanySwingSprite), ConstructSwingSprite, DestructSwingSprite);
     CONSTRUCT_SPRITES(scene->jobSprites);
     CONSTRUCT_SPRITES(scene->jobListSprites);
     CONSTRUCT_SPRITES(scene->jobDetailSprites);
@@ -205,7 +205,7 @@ void *ConstructCompanyScene(CompanyScene *scene) {
     DESTROY_SPRITES(scene->jobDetailSprites); \
     DESTROY_SPRITES(scene->jobListSprites); \
     DESTROY_SPRITES(scene->jobSprites); \
-    DestroyArray(scene->zoomSprites, 2, sizeof(CompanySwingSprite), DestructSwingSprite); \
+    __cxa_vec_cleanup(scene->zoomSprites, 2, sizeof(CompanySwingSprite), DestructSwingSprite); \
     DESTROY_SPRITES(scene->lobbySprites); \
     DestructDisplayContainer(&scene->lists[COMPANY_GROUP_HINT]); \
     DestructDisplayContainer(&scene->lists[COMPANY_GROUP_12]); \

@@ -1,52 +1,47 @@
+/* GameSpy ghttp: sending with a buffer behind it. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiTrySendThenBuffer main_02057848_usa_m2c_consensus_sweep_sp2p4_byte
 #define ghiAppendDataToBuffer target_02056f1c
 #define ghiEncryptDataToBuffer target_0205701c
+#define ghiSendBufferedData target_02057324
 #define ghiDoSend target_020577b4
+#define ghiResetBuffer target_02057304
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
 
-s32 ghiAppendDataToBuffer(void *, M2C_UNK *, s32);
-s32 ghiEncryptDataToBuffer(void *, M2C_UNK *, u32);
-s32 target_02057324(void *);
-s32 ghiDoSend(void *, s32, s32);
-void target_02057304(void *);
+int ghiAppendDataToBuffer(GHIBuffer *buffer, const char *data, int length);
+int ghiEncryptDataToBuffer(GHIBuffer *buffer, const char *data, unsigned int length);
+int ghiSendBufferedData(GHIConnection *connection);
+int ghiDoSend(GHIConnection *connection, const char *data, int length);
+void ghiResetBuffer(GHIBuffer *buffer);
 
-s32 main_02057848_usa_m2c_consensus_sweep_sp2p4_byte(void *arg0, s8 *arg1, u32 arg2) {
-    s32 var_r3;
+/* Sends data, encrypted once an https session stands, and buffers what the
+ * socket does not take. Returns a GHITrySendResult. */
+int ghiTrySendThenBuffer(GHIConnection *connection, const char *data,
+                         unsigned int length)
+{
+    int sent = 0;
 
-    var_r3 = 0;
-    if ((M2C_FIELD(arg0, s32 *, 0x194) != 0) && (M2C_FIELD(arg0, s32 *, 0x19C) == 1)) {
-        if (ghiEncryptDataToBuffer(((void *)arg0) + 0x54, (s32 *) arg1, arg2) == 0) {
-            return 0;
-        }
-        if (target_02057324(arg0) == 0) {
-            return 0;
-        }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x64) < (s32) M2C_FIELD(arg0, s32 *, 0x60)) {
-            return 2;
-        }
-        target_02057304(((void *)arg0) + 0x54);
-        return 1;
+    if (connection->encryptor.engine != GHTTPEncryptionEngine_None &&
+        connection->encryptor.sessionEstablished == 1) {
+        if (ghiEncryptDataToBuffer(&connection->sendBuffer, data, length) == 0)
+            return GHITrySendError;
+        if (ghiSendBufferedData(connection) == 0)
+            return GHITrySendError;
+        if (connection->sendBuffer.position < connection->sendBuffer.length)
+            return GHITrySendBuffered;
+        ghiResetBuffer(&connection->sendBuffer);
+        return GHITrySendSent;
     }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x64) >= (s32) M2C_FIELD(arg0, s32 *, 0x60)) {
-        var_r3 = ghiDoSend(arg0, (s32) arg1, (s32) arg2);
-        if (var_r3 == -1) {
-            return 0;
-        }
-        if (var_r3 == arg2) {
-            return 1;
-        }
-        goto block_14;
+    /* What waits already has to go first. */
+    if (connection->sendBuffer.position >= connection->sendBuffer.length) {
+        sent = ghiDoSend(connection, data, length);
+        if (sent == -1)
+            return GHITrySendError;
+        if (sent == length)
+            return GHITrySendSent;
     }
-block_14:
-    if (ghiAppendDataToBuffer(((void *)arg0) + 0x54, (s32 *) &arg1[var_r3], arg2 - var_r3) == 0) {
-        return 0;
-    }
-    return 2;
+    if (ghiAppendDataToBuffer(&connection->sendBuffer, data + sent, length - sent) == 0)
+        return GHITrySendError;
+    return GHITrySendBuffered;
 }
-

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructJobEditor ov015_021de4e0_usa_m2c_sweep_sp2p4_byte
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
@@ -40,7 +40,7 @@ int ConstructSceneBase();
 int ConstructSavingWindow();
 int ConstructKeyboard();
 int ConstructEventProc();
-int ConstructArrayElements();
+int __cxa_vec_ctor();
 int ConstructSpriteB();
 int ConstructDisplayButton();
 int DestructSprite();
@@ -66,25 +66,25 @@ void * ConstructJobEditor(JobEditor *editor) {
     ConstructTilemap(editor->tilemap12534);
     ConstructTilemap(editor->promptFrame);
     ConstructTilemap(editor->deletePromptFrame);
-    ConstructArrayElements(editor->tabBackgrounds, JOB_TABS, 0x14, ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(editor->tabBackgrounds, JOB_TABS, 0x14, ConstructTilemap, DestructTilemap);
     ConstructTilemap(editor->partFrame);
     ConstructSoundPlayer(editor->sound);
     ConstructRadioButtonContainer(&editor->tabGroup);
-    ConstructArrayElements(editor->tabs, JOB_TABS, sizeof(JobTabButton), ConstructDisplayButton, DestructDisplayButton);
+    __cxa_vec_ctor(editor->tabs, JOB_TABS, sizeof(JobTabButton), ConstructDisplayButton, DestructDisplayButton);
     ConstructDisplayContainerB(&editor->menuList);
-    ConstructArrayElements(editor->menuButtons, 4, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(editor->menuButtons, 4, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&editor->list1301C);
-    ConstructArrayElements(editor->widgets130F4, 4, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(editor->widgets130F4, 4, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&editor->titleList);
-    ConstructArrayElements(editor->titleWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(editor->titleWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&editor->labelPanel);
-    ConstructArrayElements(editor->labelWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(editor->labelWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&editor->partList);
-    ConstructArrayElements(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&editor->titleTabList);
-    ConstructArrayElements(editor->titleTabWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(editor->titleTabWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&editor->partButtonList);
-    ConstructArrayElements(editor->partButtons, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(editor->partButtons, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructSavingWindow(&editor->savingSprite);
     ConstructDisplayFade(&editor->fade);
     ConstructEventProc(&editor->scriptPanel);

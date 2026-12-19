@@ -39,7 +39,7 @@
 #define Transfer_IsStorageRequestPending target_020267e0
 #define Transfer_HasStorageFailed target_020267f0
 #define Transfer_ClearStorageFailed target_02026800
-#define WakeThreadIfNotDone target_020933e0
+#define OS_JoinThread target_020933e0
 #define OS_IsThreadTerminated target_02093410
 #define OS_WakeupThreadDirect target_020934dc
 #define ResetLinkHandles target_021fd420
@@ -73,7 +73,7 @@ void Transfer_ClearDownloadFailed(void *transfer);
 int Transfer_IsStorageRequestPending(void *transfer);
 int Transfer_HasStorageFailed(void *transfer);
 void Transfer_ClearStorageFailed(void *transfer);
-void WakeThreadIfNotDone(void *thread);
+void OS_JoinThread(void *thread);
 int OS_IsThreadTerminated(void *thread);
 void OS_WakeupThreadDirect(void *thread);
 void ResetLinkHandles(CenterLink *link);
@@ -258,7 +258,7 @@ void StopPackThread(CenterScene *scene)
     if (scene->packThreadStarted) {
         if (!OS_IsThreadTerminated(PACK_THREAD(scene))) {
             OS_WakeupThreadDirect(PACK_THREAD(scene));
-            WakeThreadIfNotDone(PACK_THREAD(scene));
+            OS_JoinThread(PACK_THREAD(scene));
         }
         scene->packThreadStarted = 0;
     }

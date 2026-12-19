@@ -102,9 +102,9 @@ extern MpMgr *target_021a2b34;     /* gMpMgr */
 
 /* A failed check; `line` is the line of the original source. It hangs. */
 void target_0201856c(int line);
-int target_02094b6c(void);                 /* DisableIrq, returns the old state */
-int target_02094b80(int state);            /* SetIrqDisableBit: restores it */
-void target_020956d8(const void *source, void *destination, unsigned size); /* MemCopyAsm */
+int target_02094b6c(void);                 /* OS_DisableInterrupts, returns the old state */
+int target_02094b80(int state);            /* OS_RestoreInterrupts: restores it */
+void target_020956d8(const void *source, void *destination, unsigned size); /* MI_CpuCopy8 */
 
 /* -- handles -- */
 MpSRHandle *target_020185d8(MpSRHandle *handle);    /* ConstructMpSRHandle */

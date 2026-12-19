@@ -1,15 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DecodeUnsignedNumber main_020b4a08_usa_DecodeUnsignedNumber
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned Value;typedef unsigned char First;
-extern "C" u8 *DecodeUnsignedNumber(u8 *p,Value *out){
- Value first=*(First *)p;
- if(!(first&1)){*out=first>>1;return p+1;}
- unsigned b=p[1];
- if(!(first&2)){*out=((unsigned)(first>>2)<<8)|b;return p+2;}
- unsigned c=p[2];
- if(!(first&4)){*out=((unsigned)(first>>3)<<16)|(b<<8)|c;return p+3;}
- unsigned d=p[3];
- *out=((unsigned)(first>>3)<<24)|(b<<16)|(c<<8)|d;return p+4;
+#include "wwdiy/nitro_libs.h"
+
+/* DecodeSignedNumber for numbers without a sign. */
+extern "C" u8 *DecodeUnsignedNumber(u8 *data, unsigned *number) {
+    unsigned first = *data;
+
+    if (!(first & 1)) {
+        *number = first >> 1;
+        return data + 1;
+    }
+    unsigned second = data[1];
+    if (!(first & 2)) {
+        *number = ((unsigned)(first >> 2) << 8) | second;
+        return data + 2;
+    }
+    unsigned third = data[2];
+    if (!(first & 4)) {
+        *number = ((unsigned)(first >> 3) << 16) | (second << 8) | third;
+        return data + 3;
+    }
+    unsigned fourth = data[3];
+    *number = ((unsigned)(first >> 3) << 24) | (second << 16) | (third << 8) | fourth;
+    return data + 4;
 }

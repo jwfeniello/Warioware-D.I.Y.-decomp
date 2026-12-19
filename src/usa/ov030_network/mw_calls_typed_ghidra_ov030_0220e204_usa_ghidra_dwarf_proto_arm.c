@@ -1,31 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SearchStart ov030_0220e204_usa_ghidra_dwarf_proto
 #define OS_GetTick target_02094654_a0
+#define gAnyBssid target_020ba8c8
+#define gAnySsid target_020ba8d0
+#define SearchChannelAsync target_0220e770_a4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef unsigned long long u64;
+#include "wwdiy/dwc_core.h"
 
-typedef unsigned char uchar;
-typedef int bool;
-typedef unsigned char undefined1;
-typedef unsigned long long ulonglong;
 extern u64 OS_GetTick(void);
-extern u8 target_020ba8c8[];
-extern u8 target_020ba8d0[];
-extern void target_0220e770_a4(u8 *, s32, s32, s32);
+extern u8 gAnyBssid[];
+extern u8 gAnySsid[];
+extern void SearchChannelAsync(u8 *, s32, s32, s32);
 
-uchar ov030_0220e204_usa_ghidra_dwarf_proto(void *arg0)
-
+/* Begins the search for any access point at the first channel. */
+u8 SearchStart(AcSearchWork *search)
 {
-  ulonglong uVar1;
-  
-  uVar1 = OS_GetTick();
-  *(ulonglong *)((int)arg0 + 0xcb0) = uVar1;
-  *(undefined1 *)((int)arg0 + 0xd11) = 0;
-  uVar1 = OS_GetTick();
-  *(ulonglong *)((int)arg0 + 0xcb0) = uVar1;
-  target_0220e770_a4(&(*(u8 *)target_020ba8c8),((u32)target_020ba8d0),(int)*(char *)((int)arg0 + 0xd11),0x200000);
-  return '\x03';
+  search->startTick = OS_GetTick();
+  search->channel = 0;
+  search->startTick = OS_GetTick();
+  SearchChannelAsync(gAnyBssid,(s32)gAnySsid,search->channel,0x200000);
+  return AC_PHASE_SEARCH_AROUND;
 }
-

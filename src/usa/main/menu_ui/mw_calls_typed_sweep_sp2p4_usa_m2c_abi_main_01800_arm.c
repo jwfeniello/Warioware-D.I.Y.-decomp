@@ -2,7 +2,7 @@
 #define ScrollShelfBackground main_0203fd00_usa_m2c_abi_sweep_sp2p4_byte
 #define GetShelfSlotX main_020402fc_usa_m2c_abi_sweep_sp2p4_natural
 #define GetTilemapCellAddress target_020099ec
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define GetDisplayObjectX target_0200eed4
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -11,7 +11,7 @@
 extern unsigned long long target_020b3f68_pair(); /* _s32_div_f, both results */
 #define REMAINDER(value, divisor) SECOND_REG(target_020b3f68_pair(value, divisor))
 
-int MemCopy32();
+int MIi_CpuCopyFast();
 short GetDisplayObjectX();
 int GetTilemapCellAddress();
 
@@ -39,12 +39,12 @@ void ScrollShelfBackground(Shelf *shelf) {
     tiles = (scroll / 8) - 4;
     piece = tiles / 32;
     if (piece & 1) {
-        MemCopy32((int *)GetTilemapCellAddress(shelf->unknownE4, 0, (piece + 1) * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
-        MemCopy32((int *)GetTilemapCellAddress(shelf->unknownE4, 0, piece * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
+        MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->unknownE4, 0, (piece + 1) * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
+        MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->unknownE4, 0, piece * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
         return;
     }
-    MemCopy32((int *)GetTilemapCellAddress(shelf->unknownE4, 0, piece * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
-    MemCopy32((int *)GetTilemapCellAddress(shelf->unknownE4, 0, (piece + 1) * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
+    MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->unknownE4, 0, piece * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
+    MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->unknownE4, 0, (piece + 1) * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
 }
 
 /* The x of slot `slot` of a page on the strip; the extra slot's when `page`

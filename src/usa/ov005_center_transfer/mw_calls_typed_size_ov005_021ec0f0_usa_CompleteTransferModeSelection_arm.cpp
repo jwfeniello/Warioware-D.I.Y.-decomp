@@ -5,7 +5,7 @@
 #define StopStepAndLock target_021fc6c4
 #define ShowPendingWifiError target_02200620
 #define StartCenterFadeOut target_0220276c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define DoNothing_02027bb4 target_02027bb4
 #define SlideToPage target_021fbd50
 /* NAMES END */
@@ -21,7 +21,7 @@ int StopStepAndLock(CenterScene *),
     ShowPendingWifiError(CenterScene *, SceneCallback offline, SceneCallback retry);
 void StartCenterFadeOut(CenterScene *, SceneCallback done, int fast, int top, int bottom),
     SetCenterStep(CenterScene *, int, SceneCallback);
-void MemCopyAsm(void *, void *, int), DoNothing_02027bb4(),
+void MI_CpuCopy8(void *, void *, int), DoNothing_02027bb4(),
     SlideToPage(CenterScene *, int button, SceneCallback page, int first);
 }
 
@@ -38,7 +38,7 @@ extern "C" void FinishCrateCheck(CenterScene *scene) {
     SetCenterStep(scene, 0, gNoCallback);
     scene->root.flags &= ~SCENE_CONTROL_LOCKED;
     if (!gCenterCrateOwner) {
-        MemCopyAsm(gCenterWork->ownHeaders, gCenterCrateHeaders, CENTER_CRATE_HEADERS_SIZE);
+        MI_CpuCopy8(gCenterWork->ownHeaders, gCenterCrateHeaders, CENTER_CRATE_HEADERS_SIZE);
         StartCenterFadeOut(scene, gCenterStepOpenCratePage_2, 1, 0, 1);
         SetCenterStep(scene, 0, gNoCallback);
     } else {

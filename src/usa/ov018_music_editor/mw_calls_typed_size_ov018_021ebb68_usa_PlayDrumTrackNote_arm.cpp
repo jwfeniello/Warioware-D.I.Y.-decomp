@@ -2,7 +2,7 @@
 #define PlayDrumTrackNote ov018_021ebb68_usa_PlayDrumTrackNote
 #define gMusicEditTempo target_020c0b60
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
@@ -22,7 +22,7 @@ extern int gMusicEditTempo; /* tempo index, or -1 for 120 BPM */
 extern const u8 target_021fb128[];
 extern const signed char target_021fb120[];
 void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, int, int, int, int, int), NNS_SndPlayerSetVolume(MusicSound *, int),
-    SndPlayerSetTrackPan(MusicSound *, int, int), NNS_SndPlayerSetTempoRatio(MusicSound *, unsigned short),
+    NNS_SndPlayerSetTrackPan(MusicSound *, int, int), NNS_SndPlayerSetTempoRatio(MusicSound *, unsigned short),
     SetSpriteAnimationIndex(u8 *, short);
 }
 extern "C" int _s32_div_f(int, int);
@@ -44,12 +44,12 @@ extern "C" void PlayDrumTrackNote(NoteEditor *editor, int seq, int note,
                   (u8)EDIT_PATTERN.drum_kit * MUSIC_DRUM_IDS + note);
   if (solo) {
     NNS_SndPlayerSetVolume(DRUM_HANDLE, 127);
-    SndPlayerSetTrackPan(DRUM_HANDLE, 65535, 0);
+    NNS_SndPlayerSetTrackPan(DRUM_HANDLE, 65535, 0);
   } else {
     NNS_SndPlayerSetVolume(
         DRUM_HANDLE,
         target_021fb128[(u8)EDIT_PATTERN.volume[MUSIC_RHYTHM_TRACK]]);
-    SndPlayerSetTrackPan(
+    NNS_SndPlayerSetTrackPan(
         DRUM_HANDLE, 65535,
         target_021fb120[(u8)EDIT_PATTERN.pan[MUSIC_RHYTHM_TRACK]]);
   }

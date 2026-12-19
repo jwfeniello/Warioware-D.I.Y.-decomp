@@ -339,14 +339,14 @@ typedef char generator_rhythm_preset_size_check[sizeof(GeneratorRhythmPreset) ==
 typedef struct SongGeneratorPanel {
     void *vtable;                        /* 0x00 set to 0220c528 by InitializeSongGenerator */
     unsigned char pad4[8 - 4];
-    /* 0x08 Receiver of the panel's callbacks; DynamicCast to the class at
+    /* 0x08 Receiver of the panel's callbacks; __dynamic_cast to the class at
      * 020c165c before its prompt functions are used. */
     void *parent;
     unsigned char padC[0xC0 - 0xC];
     MusicSound sound;                    /* 0xC0 PlaySoundEffect player (sounds 7 and 14) */
     unsigned char padC8[0xD8 - 0xC8];
     int paramD8;                         /* 0xD8 SetSongGeneratorParams; passed to AttachSpriteWidgetToVector */
-    int animationFile;                   /* 0xDC SetSongGeneratorParams; GetArrayElement16 reads animations from it */
+    int animationFile;                   /* 0xDC SetSongGeneratorParams; NNS_G2dGetAnimSequenceByIdx reads animations from it */
     short paramE0;                       /* 0xE0 */
     unsigned short promptE2;             /* 0xE2 passed to SetSelectionPromptLayout */
     unsigned short animBase;             /* 0xE4 last SetSongGeneratorParams argument - 318 */
@@ -639,7 +639,7 @@ typedef struct NoteEditor {
     /* 0x24C8 Palette and texture handles from LoadCellBankFile /
      * LoadAnimationBankFile, freed with FreeHeapLocked, and the files
      * they were loaded from. The texture file is also read as the animation
-     * table (GetArrayElement16). */
+     * table (NNS_G2dGetAnimSequenceByIdx). */
     int paletteHandle;
     int textureHandle;                   /* 0x24CC */
     void *paletteFile;                   /* 0x24D0 */
@@ -957,7 +957,7 @@ typedef struct ArrangementScene {
     /* 0x24C8 Palette and texture handles from LoadCellBankFile /
      * LoadAnimationBankFile, freed with FreeHeapLocked, and the files
      * they were loaded from. The texture file is also read as the animation
-     * table (GetArrayElement16). */
+     * table (NNS_G2dGetAnimSequenceByIdx). */
     int paletteHandle;
     int textureHandle;                   /* 0x24CC */
     void *paletteFile;                   /* 0x24D0 */

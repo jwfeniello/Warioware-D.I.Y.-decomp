@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructGraphicsEditorScene_021f669c ov017_021f669c_usa_m2c_sweep_sp2p4_byte
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
 #define ConstructDisplayContainerB target_0200feb4
@@ -27,7 +27,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
 
-/* Constructors of the member types; ConstructArrayElements(array, count,
+/* Constructors of the member types; __cxa_vec_ctor(array, count,
  * size, constructor, destructor) runs one over an array. Declared without
  * parameters and returning int: declared void, the calls are scheduled
  * differently. */
@@ -46,7 +46,7 @@ int ConstructSceneBase();
 int ConstructKeyboard();
 int ConstructMask();
 int ConstructEventProc();
-int ConstructArrayElements();
+int __cxa_vec_ctor();
 extern u8 target_02205888[]; /* passed to ConstructSceneBase */
 extern u8 vtable_CGTOEditor_022059f8[]; /* vtable at 0 */
 extern u8 vtable_CGTOEditor[]; /* vtable of the scene's control at 0x38 */
@@ -64,7 +64,7 @@ GraphicsObjectMenu *ConstructGraphicsEditorScene_021f669c(GraphicsObjectMenu *me
     menu->vtable1B230 = vtable_CGTOEditor_02205ac8;
     menu->vtable38 = vtable_CGTOEditor;
     ConstructImageBuffer(&menu->promptImage);
-    ConstructArrayElements(menu->animationPreviews, 4, 0x28, ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(menu->animationPreviews, 4, 0x28, ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(&menu->images25A0[0]);
     ConstructImageBuffer(&menu->images25A0[1]);
     ConstructTilemap(&menu->tilemaps[0]);
@@ -76,42 +76,42 @@ GraphicsObjectMenu *ConstructGraphicsEditorScene_021f669c(GraphicsObjectMenu *me
     ConstructSoundPlayer(&menu->soundEffects);
     ConstructSoundPlayer(&menu->dragSound);
     ConstructDisplayContainerB(&menu->menuList);
-    ConstructArrayElements(menu->menuButtons, 0xA, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->menuButtons, 0xA, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->animationList);
-    ConstructArrayElements(menu->animationWidgets, 0x22, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->animationWidgets, 0x22, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->objectList);
-    ConstructArrayElements(menu->objectWidgets, 0x10, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->objectWidgets, 0x10, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->sizePickerList);
-    ConstructArrayElements(menu->sizePickerWidgets, 7, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->sizePickerWidgets, 7, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->resizePanel);
-    ConstructArrayElements(menu->resizeWidgets, 3, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->resizeWidgets, 3, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->slidePanel);
-    ConstructArrayElements(menu->slideWidgets, 6, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->slideWidgets, 6, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->modeIconList);
-    ConstructArrayElements(&menu->modeIcon, 1, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(&menu->modeIcon, 1, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->sourceNameList);
-    ConstructArrayElements(menu->sourceNameWidgets, 2, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->sourceNameWidgets, 2, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->framePanel);
-    ConstructArrayElements(menu->framePanelWidgets, 2, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->framePanelWidgets, 2, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->costList);
-    ConstructArrayElements(menu->costWidgets, 4, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->costWidgets, 4, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->digitList);
-    ConstructArrayElements(menu->digits, 4, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->digits, 4, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->previewList);
-    ConstructArrayElements(menu->previewFrames, 4, 0xD8, ConstructDisplayContainerB, DestructDisplayContainer);
-    ConstructArrayElements(menu->previewFrameSprites, 4, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->previewFrames, 4, 0xD8, ConstructDisplayContainerB, DestructDisplayContainer);
+    __cxa_vec_ctor(menu->previewFrameSprites, 4, 0x170, ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&menu->previewSizeIcon);
     ConstructSpriteB(&menu->widgetBB18);
-    ConstructArrayElements(menu->previewFrameNumbers, 4, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->previewFrameNumbers, 4, 0x170, ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&menu->previewSpeedIcon);
     ConstructDisplayContainerB(&menu->listC3B8);
-    ConstructArrayElements(menu->listsC490, 4, 0xD8, ConstructDisplayContainerB, DestructDisplayContainer);
-    ConstructArrayElements(menu->widgetsC7F0, 4, 0x170, ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(menu->widgetsCDB0, 4, 0x170, ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(menu->animationPreviewSprites, 4, 0x170, ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(menu->frameMarks, 0x10, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->listsC490, 4, 0xD8, ConstructDisplayContainerB, DestructDisplayContainer);
+    __cxa_vec_ctor(menu->widgetsC7F0, 4, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->widgetsCDB0, 4, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->animationPreviewSprites, 4, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(menu->frameMarks, 0x10, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&menu->sizeIconList);
-    ConstructArrayElements(&menu->sizeIcon, 1, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(&menu->sizeIcon, 1, 0x170, ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&menu->widgetF278);
     ConstructMask(menu->textWidget);
     ConstructDisplayFade(menu->fadeControl);

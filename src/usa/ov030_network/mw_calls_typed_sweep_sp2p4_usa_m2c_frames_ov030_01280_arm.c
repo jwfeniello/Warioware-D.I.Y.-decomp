@@ -1,42 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define scrollbar_isTrigger ov030_0223befc_usa_m2c_sweep_sp2p4_frame_8
 #define scrollbar_calcRect target_0223bfd4
+#define DWCi_TPlCheckRepeat target_02243e8c
+#define DWCi_TPlCheckTrigger target_02243e04
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/dwc_move.h"
 
-s32 target_02243e04();
-s32 target_02243e8c();
-void scrollbar_calcRect();
+/* The part of the scroll bar the pen pushes, 0 for none: parts 1-3 repeat
+ * while the pen stays down, part 4 (the bar itself) does not. */
+u32 scrollbar_isTrigger(void)
+{
+    UtilRect rect;
+    u32 part;
 
-u32 scrollbar_isTrigger(void) {
-    struct {
-        M2C_UNK sp0;
-        u8 pad_4[4];
-    } frame;
-
-    u32 var_r5;
-
-    scrollbar_calcRect(1U, &frame.sp0);
-    if (target_02243e8c(&frame.sp0) != 0) {
-        return 1U;
+    scrollbar_calcRect(1, &rect);
+    if (DWCi_TPlCheckRepeat(&rect)) {
+        return 1;
     }
-    var_r5 = 2;
-loop_3:
-    scrollbar_calcRect(var_r5, &frame.sp0);
-    if (target_02243e8c(&frame.sp0) != 0) {
-        return var_r5;
-    }
-    var_r5 += 1;
-    if ((s32) var_r5 > 3) {
-        scrollbar_calcRect(4U, &frame.sp0);
-        if (target_02243e04(&frame.sp0) != 0) {
-            return 4U;
+    for (part = 2; (int)part <= 3; part++) {
+        scrollbar_calcRect(part, &rect);
+        if (DWCi_TPlCheckRepeat(&rect)) {
+            return part;
         }
-        return 0U;
     }
-    goto loop_3;
+    scrollbar_calcRect(4, &rect);
+    if (DWCi_TPlCheckTrigger(&rect)) {
+        return 4;
+    }
+    return 0;
 }
-

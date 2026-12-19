@@ -3,8 +3,8 @@
 #define SelectRadioButton main_02011cc8_usa_m2c_stackargs_sweep_sp2p4_byte
 #define gTypeInfoCDisplayObject target_020c0544
 #define typeinfo_CDisplayButton target_020c0594
-#define ResetNodeAndUpdate target_02089b3c
-#define DynamicCast target_020b6384
+#define NNS_G2dRestartCellAnimation target_02089b3c
+#define __dynamic_cast target_020b6384
 #define GetDisplayChild target_0201168c
 #define SetEntryAnimation target_02011960
 #define ResetRadioButtons target_02011d3c
@@ -19,8 +19,8 @@ typedef s32 M2C_UNK;
 
 extern s32 gTypeInfoCDisplayObject;
 extern s32 typeinfo_CDisplayButton;
-s32 ResetNodeAndUpdate(void *);
-s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
+s32 NNS_G2dRestartCellAnimation(void *);
+s32 __dynamic_cast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 void * GetDisplayChild(void *, u32);
 void SetEntryAnimation(void *, s32, s32);
 void ResetRadioButtons(void **);
@@ -38,9 +38,9 @@ void SelectRadioButton(void *arg0, s16 arg1) {
     temp_r0 = GetDisplayChild(arg0, (u32) arg1);
     var_r4 = temp_r0;
     if (var_r4 != NULL) {
-        var_r4 = (s32 *) DynamicCast(temp_r0, &gTypeInfoCDisplayObject, &typeinfo_CDisplayButton, -1);
+        var_r4 = (s32 *) __dynamic_cast(temp_r0, &gTypeInfoCDisplayObject, &typeinfo_CDisplayButton, -1);
     }
     SetEntryAnimation(var_r4, 0, 0);
-    ResetNodeAndUpdate(((void *)var_r4) + 0xE8);
+    NNS_G2dRestartCellAnimation(((void *)var_r4) + 0xE8);
 }
 

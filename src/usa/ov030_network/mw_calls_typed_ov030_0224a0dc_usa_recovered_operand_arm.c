@@ -1,70 +1,69 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define str_contents target_022521ac
+#define DWCi_NdGetFileAsync ov030_0224a0dc_usa_recovered_operand
+#define gNdError target_022566b0
+#define gNdFree target_022566b4
+#define DWCi_Ndi_strlen target_0224a708
+#define DWCi_Ndi_getEncodeLenBASE64 target_02248fb0
+#define gNdAlloc target_022566a0
+#define nd_setupHttp target_02249994
 #define str_Y29udGVudHM target_0224f12c
 #define DWCi_Ndi_encodeBASE64 target_02248fcc
+#define NHTTP_AddPostDataAscii target_02245cd0
+#define str_contents target_022521ac
+#define nd_runHttp target_02249d3c
+#define nd_freeHttp target_02249968
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/dwc_move.h"
 
-extern M2C_UNK (*target_022566b4)(s32 *);
-extern M2C_UNK str_contents;
-extern s32 *(*target_022566a0)(s32, M2C_UNK);
-extern s32 target_02249968();
-extern s32 target_02249994();
-extern s32 target_02249d3c();
-extern s32 str_Y29udGVudHM;
-extern s32 target_022566b0;
-s32 target_02245cd0();
-s32 target_02248fb0();
-s32 DWCi_Ndi_encodeBASE64();
-s32 target_0224a708(void *);
+/* Asks for a file of the list, into a buffer that has to be big enough for it
+ * (the action is "contents" in base64). */
+int DWCi_NdGetFileAsync(NdFileInfo *file, void *buffer, u32 bufferSize, const char *logData)
+{
+    NdRequest *request;
+    HttpRequest *http;
+    int nameLength;
+    int textLength;
+    char *nameText;
 
-s32 ov030_0224a0dc_usa_recovered_operand(M2C_UNK *arg0, s32 *arg1, u32 arg2, M2C_UNK *arg3) {
-    s32 *spC;
-    s32 sp8;
-    s32 temp_r0;
-    s32 var_r6;
-    s32 *temp_r0_2;
-
-    s32 required = M2C_FIELD(arg0, u32 *, 0xAC); if (arg2 < (u32) required) {
-        target_022566b0 = 7;
+    if (bufferSize < file->size) {
+        gNdError = ND_ERROR_PARAMETER;
         return 0;
     }
-    temp_r0 = target_0224a708(arg0);
-    if (temp_r0 > 0x20) {
-        target_022566b0 = 7;
+    nameLength = DWCi_Ndi_strlen(file->name);
+    if (nameLength > 32) {
+        gNdError = ND_ERROR_PARAMETER;
         return 0;
     }
-    if (temp_r0 <= 0) {
-        var_r6 = 0;
+    if (nameLength <= 0) {
+        textLength = 0;
     } else {
-        var_r6 = target_02248fb0();
+        textLength = DWCi_Ndi_getEncodeLenBASE64(nameLength);
     }
-    temp_r0_2 = target_022566a0(var_r6 + 1, 4);
-    if (temp_r0_2 == NULL) {
-        target_022566b0 = 1;
+    nameText = gNdAlloc(textLength + 1, 4);
+    if (nameText == NULL) {
+        gNdError = ND_ERROR_MEMORY;
         return 0;
     }
-    if (target_02249994(&spC, &sp8, &str_Y29udGVudHM, arg1, (s32) M2C_FIELD(arg0, u32 *, 0xAC), arg3) == 0) {
-        target_022566b4(temp_r0_2);
+    if (nd_setupHttp(&request, &http, str_Y29udGVudHM, buffer, file->size, logData) == 0) {
+        gNdFree(nameText);
         return 0;
     }
-    if ((var_r6 <= 0) || (*((u8 *)temp_r0_2 + DWCi_Ndi_encodeBASE64(temp_r0_2, arg0, temp_r0)) = 0, (target_02245cd0(sp8, &str_contents, temp_r0_2) != 0))) {
-        M2C_FIELD(spC, s32 *, 4) = 3;
-        M2C_FIELD(spC, s32 **, 0x10) = temp_r0_2;
-        M2C_FIELD(spC, u32 *, 0x14) = (u32) M2C_FIELD(arg0, u32 *, 0xAC);
-        if (target_02249d3c(spC, sp8) != 0) {
-            return 1;
-        }
-        target_022566b4(temp_r0_2);
-        return 0;
+    if (textLength > 0) {
+        nameText[DWCi_Ndi_encodeBASE64(nameText, file->name, nameLength)] = 0;
+        if (NHTTP_AddPostDataAscii(http, str_contents, nameText) == 0)
+            goto fail;
     }
-    target_02249968(spC, sp8);
-    target_022566b4(temp_r0_2);
-    target_022566b0 = 1;
+    request->reason = ND_REASON_FILE;
+    request->u.file.nameText = nameText;
+    request->u.file.size = file->size;
+    if (nd_runHttp(request, http) != 0) {
+        return 1;
+    }
+    gNdFree(nameText);
+    return 0;
+fail:
+    nd_freeHttp(request, http);
+    gNdFree(nameText);
+    gNdError = ND_ERROR_MEMORY;
     return 0;
 }

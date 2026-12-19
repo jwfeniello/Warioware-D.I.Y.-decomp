@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildTextPrefix main_0200c184_usa_BuildTextPrefix
-#define MemCopyBytes target_020a8c44
+#define memcpy target_020a8c44
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
 #define GetUtf8SequenceLength target_020011ec
@@ -9,7 +9,7 @@
 typedef unsigned char u8;
 extern "C" {
 u8 *AllocWithFlags(unsigned, int);
-void FreeHeapLocked(void *), MemCopyBytes(void *, const void *, unsigned);
+void FreeHeapLocked(void *), memcpy(void *, const void *, unsigned);
 int GetUtf8SequenceLength(const u8 *);
 }
 
@@ -32,13 +32,13 @@ extern "C" u8 *BuildTextPrefix(MessageText *message, const u8 *text,
   while (*text) {
     if (*text == TEXT_TAG) {
       int length = (signed char)text[TEXT_TAG_LENGTH];
-      MemCopyBytes(out, text, length);
+      memcpy(out, text, length);
       text += length;
       out += length;
       *out = 0;
     } else {
       int length = GetUtf8SequenceLength(text);
-      MemCopyBytes(out, text, length);
+      memcpy(out, text, length);
       text += length;
       out += length;
       *out = 0;

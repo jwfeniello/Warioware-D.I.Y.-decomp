@@ -7,7 +7,7 @@
 #define ConstructTilemap target_02008c18
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
@@ -16,11 +16,11 @@ extern u8 gSongGeneratorVtable[]; /* the panel's vtable */
 void ConstructDisplayContainer(void *), ConstructTilemap(void *),
     ConstructDisplayContainerB(void *), ConstructSpriteB(u8 *),
     DestructSprite(u8 *);
-void ConstructArrayElements(void *, int, int, void (*)(u8 *), void (*)(u8 *));
+void __cxa_vec_ctor(void *, int, int, void (*)(u8 *), void (*)(u8 *));
 }
 
 #define CONSTRUCT_WIDGETS(array, count)                                         \
-  ConstructArrayElements(array, count, sizeof(MusicWidget), ConstructSpriteB, \
+  __cxa_vec_ctor(array, count, sizeof(MusicWidget), ConstructSpriteB, \
                          DestructSprite)
 
 /* Constructor of the song generator panel: builds the base control, the

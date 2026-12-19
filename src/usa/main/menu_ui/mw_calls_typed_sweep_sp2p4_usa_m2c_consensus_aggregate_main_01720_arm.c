@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructKeyboard main_0203a888_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructSprite target_02012898
 #define ConstructImageBuffer target_01ff81c4
 #define gNoCallback target_020bfc00
@@ -27,7 +27,7 @@ void *ConstructSpriteB(void *);
 void ConstructImageBuffer(void *);
 void SetControlVisibility(void *, int);
 void ClearKeyboardText(Keyboard *);
-void ConstructArrayElements(void *, int count, int size, void *constructor, void *destructor);
+void __cxa_vec_ctor(void *, int count, int size, void *constructor, void *destructor);
 
 /* Builds a keyboard (C++ class CKeyboard): the full layout, no text, the
  * random button hidden, no callbacks. */
@@ -36,13 +36,13 @@ Keyboard *ConstructKeyboard(Keyboard *keyboard) {
     keyboard->list.vtable = &gKeyboardVtable;
     ConstructImageBuffer(&keyboard->keyFace);
     ConstructImageBuffer(&keyboard->keyFacePressed);
-    ConstructArrayElements(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructSoundPlayer(keyboard->sound);
-    ConstructArrayElements(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(keyboard->sprites68A0, 10, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(keyboard->sprites68A0, 10, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&keyboard->backspaceButton);
-    ConstructArrayElements(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&keyboard->okButton);
     ConstructSpriteB(&keyboard->cancelButton);
     ConstructSpriteB(&keyboard->randomButton);

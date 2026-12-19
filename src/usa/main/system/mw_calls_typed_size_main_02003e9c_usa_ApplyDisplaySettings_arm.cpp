@@ -9,15 +9,15 @@
 #define SetBg2ControlText target_02004bcc
 #define SetSubBg2ControlText target_02004ce4
 #define SetSubBg3ControlExtended target_02004d68
-#define EncodeSignedBrightness target_0208fe4c
+#define GXx_SetMasterBrightness_ target_0208fe4c
 #define SetBg3ControlAffine target_02004bf8
 #define SetBg2ControlAffine target_02004c24
 #define SetSubBg3ControlAffine target_02004d10
 #define SetSubBg2ControlAffine target_02004d3c
-#define BuildWindowControl target_020913d4
-#define SetDisplayBlendParams target_02091418
+#define G2x_SetBlendAlpha_ target_020913d4
+#define G2x_SetBlendBrightnessExt_ target_02091418
 #define GX_SetGraphicsMode target_0208fdc8
-#define SetSubBgMode target_0208fe30
+#define GXS_SetGraphicsMode target_0208fe30
 /* NAMES END */
 /* The register writers below are inlined into ApplyDisplaySettings; each
  * keeps the expression shape of the matched source (some write through a
@@ -39,8 +39,8 @@ static inline DisplayControl ReadDisplayControl(unsigned address) {
 }
 extern "C" {
 void GX_SetGraphicsMode(unsigned, unsigned, unsigned);
-void SetSubBgMode(unsigned);
-void EncodeSignedBrightness(unsigned, unsigned);
+void GXS_SetGraphicsMode(unsigned);
+void GXx_SetMasterBrightness_(unsigned, unsigned);
 void SetBg0Control(unsigned, unsigned, unsigned, unsigned, unsigned);
 void SetBg1Control(unsigned, unsigned, unsigned, unsigned, unsigned);
 void SetBg2ControlText(unsigned, unsigned, unsigned, unsigned);
@@ -55,8 +55,8 @@ void SetSubBg2ControlAffine(unsigned, unsigned, unsigned, unsigned);
 void SetSubBg3ControlExtended(unsigned, unsigned, unsigned, unsigned);
 void G2x_SetBGyAffine_(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
-void BuildWindowControl(unsigned, unsigned, unsigned, unsigned, unsigned);
-void SetDisplayBlendParams(unsigned, unsigned, unsigned, unsigned, unsigned,
+void G2x_SetBlendAlpha_(unsigned, unsigned, unsigned, unsigned, unsigned);
+void G2x_SetBlendBrightnessExt_(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
 }
 /* WININ and WINOUT: the layers (bits 0-4) and the colour effect enable
@@ -263,9 +263,9 @@ static inline void SetSubAffineBackground(AffineScreenSize size,
 extern "C" void ApplyDisplaySettings(const DisplaySettings *settings) {
   GX_SetGraphicsMode(settings->displayMode, (unsigned)settings->bgMode,
                   settings->bg0Mode);
-  SetSubBgMode((unsigned)settings->subBgMode);
-  EncodeSignedBrightness(0x0400006C, settings->main.brightness);
-  EncodeSignedBrightness(0x0400106C, settings->sub.brightness);
+  GXS_SetGraphicsMode((unsigned)settings->subBgMode);
+  GXx_SetMasterBrightness_(0x0400006C, settings->main.brightness);
+  GXx_SetMasterBrightness_(0x0400106C, settings->sub.brightness);
   SetMainVisibleLayers(settings->main.layers);
   SetSubVisibleLayers(settings->sub.layers);
   unsigned bgMode = (unsigned)settings->bgMode;
@@ -543,13 +543,13 @@ extern "C" void ApplyDisplaySettings(const DisplaySettings *settings) {
     *(volatile s16 *)0x04000050 = 0;
     break;
   case DISPLAY_BLEND_ALPHA:
-    BuildWindowControl(0x04000050, settings->main.blend[0],
+    G2x_SetBlendAlpha_(0x04000050, settings->main.blend[0],
                     settings->main.blend[1],
                     settings->main.blend[2],
                     settings->main.blend[3]);
     break;
   case DISPLAY_BLEND_BRIGHTNESS:
-    SetDisplayBlendParams(
+    G2x_SetBlendBrightnessExt_(
         0x04000050, settings->main.blend[0],
         settings->main.blend[1], settings->main.blend[2],
         settings->main.blend[3], settings->main.blend[4]);
@@ -561,13 +561,13 @@ extern "C" void ApplyDisplaySettings(const DisplaySettings *settings) {
     *(volatile s16 *)0x04001050 = 0;
     break;
   case DISPLAY_BLEND_ALPHA:
-    BuildWindowControl(0x04001050, settings->sub.blend[0],
+    G2x_SetBlendAlpha_(0x04001050, settings->sub.blend[0],
                     settings->sub.blend[1],
                     settings->sub.blend[2],
                     settings->sub.blend[3]);
     break;
   case DISPLAY_BLEND_BRIGHTNESS:
-    SetDisplayBlendParams(
+    G2x_SetBlendBrightnessExt_(
         0x04001050, settings->sub.blend[0],
         settings->sub.blend[1], settings->sub.blend[2],
         settings->sub.blend[3], settings->sub.blend[4]);

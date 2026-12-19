@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayDrumPatternPreview ov018_021de614_usa_lines
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define _s32_div_f target_020b3f68
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
@@ -16,7 +16,7 @@ extern s8 target_021fb120[]; /* pan index -> pan */
 extern u8 target_021fb128[]; /* volume index -> volume */
 extern unsigned long long _s32_div_f();
 extern void NNS_SndPlayerSetVolume();
-extern void SndPlayerSetTrackPan();
+extern void NNS_SndPlayerSetTrackPan();
 extern void NNS_SndPlayerSetTempoRatio();
 
 #define DRUM_SEQ_ARC 6 /* sequence archive of the drum sounds */
@@ -36,12 +36,12 @@ void  PlayDrumPatternPreview(MusicSong *song, int pattern, int tempo, unsigned c
   if ( fixedVolume != 0 )
   {
     NNS_SndPlayerSetVolume(player, 127);
-    SndPlayerSetTrackPan(player, 0xFFFF, 0);
+    NNS_SndPlayerSetTrackPan(player, 0xFFFF, 0);
   }
   else
   {
     NNS_SndPlayerSetVolume(player, target_021fb128[(u8)data->volume[MUSIC_RHYTHM_TRACK]]);
-    SndPlayerSetTrackPan(player, 0xFFFF, target_021fb120[(u8)data->pan[MUSIC_RHYTHM_TRACK]]);
+    NNS_SndPlayerSetTrackPan(player, 0xFFFF, target_021fb120[(u8)data->pan[MUSIC_RHYTHM_TRACK]]);
   }
   ratio = _s32_div_f(MUSIC_TEMPO_BPM(tempo) << 8, 120);
   NNS_SndPlayerSetTempoRatio(player, ratio);

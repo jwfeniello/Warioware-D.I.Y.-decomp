@@ -11,7 +11,7 @@
 #define PreviewCreation target_022021d4
 #define SetNoteCount target_02202ec4
 #define UpdateNote target_02202f1c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define GetOpenCrateSlot target_021ed528
 #define IsInCatalog target_02202ae0
 /* NAMES END */
@@ -25,7 +25,7 @@ void ShowButtonStateAndPlaySound(CenterScene *, MenuSprite *, int, int, int),
     ShowCase(CenterScene *, int open, int hideAtOnce, int type),
     PreviewCreation(CenterScene *, int kind, int slot, int),
     SetNoteCount(CenterScene *, int), UpdateNote(CenterScene *, int);
-MenuSprite *DynamicCast(MenuSprite *, u8 *, u8 *, int);
+MenuSprite *__dynamic_cast(MenuSprite *, u8 *, u8 *, int);
 CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
 int IsInCatalog(CenterScene *, int kind, u8 *header, int *slot);
 }
@@ -41,7 +41,7 @@ extern "C" void FocusCrateSlot(CenterScene *scene, MenuSprite *door) {
         else {
             MenuSprite *control = door;
             if (control)
-                control = DynamicCast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+                control = __dynamic_cast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
             SetEntryAnimation(control, gCenterCrateOwner != CENTER_CRATE_OWN, 0);
         }
         MarkControl(scene, door);

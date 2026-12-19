@@ -13,11 +13,11 @@ The [microgame action dispatcher](src/usa/itcm/_nonmatching/mw_calls_typed_size_
 Curious what was hiding in the game? See the [interesting findings](docs/interesting_findings.md): a debug boot menu's buttons, test tutorials, a hidden button combination and a few bugs in the original.
 
 > **Project status: byte matching is finished as far as this project goes.**
-> The game builds from this source into a ROM that works the same as retail: 83.18% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
+> The game builds from this source into a ROM that works the same as retail: 83.20% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
 >
 > From here on, the work is organizing and naming: giving functions, structs and fields real names and adding comments so the code is easy to read.
 >
-> **Readability today:** matching proves the code does what the game does, but it does not make it readable. Nearly all of the game's own code has now had a readability pass: named parameters, shared struct headers ([include/wwdiy](include/wwdiy)) and a comment per function. That covers the [engine](docs/engine.md), the [menus](docs/game_menus.md), the three editors ([graphics](docs/graphics_editor.md), [music](docs/music_editor.md), [AI](docs/microgame_editor.md)), the [microgame engine](docs/microgame_engine.md) the [character stages](docs/stages.md) and the [Distribution Center](docs/distribution_center.md). Still generated-looking (`arg0`, `temp_r5`, raw offsets, unnamed functions): the network code (ov030) and the SDK, Wi-Fi and C runtime libraries in main. See [docs/game_map.md](docs/game_map.md) for what each overlay and region of the code does and [docs/mio_format.md](docs/mio_format.md) for the files players share. Renaming and restructuring are safe to contribute: `scripts/same_code.py` and `scripts/verify.py` reject any change that alters a byte-matched function (see [Editing for readability](docs/game_map.md#editing-for-readability)).
+> **Readability today:** matching proves the code does what the game does, but it does not make it readable. Nearly all of the code, the game's own and the libraries linked into it, has now had a readability pass: named parameters, shared struct headers ([include/wwdiy](include/wwdiy)) and a comment per function. That covers the [engine](docs/engine.md), the [menus](docs/game_menus.md), the three editors ([graphics](docs/graphics_editor.md), [music](docs/music_editor.md), [AI](docs/microgame_editor.md)), the [microgame engine](docs/microgame_engine.md), the [character stages](docs/stages.md) and the [Distribution Center](docs/distribution_center.md). The network code (ov030) and the SDK, Wi-Fi and C runtime libraries were done last and more quickly: every function has a name, taken from the published library sources where one matches. A name or comment that is only inferred can still be wrong. See [docs/game_map.md](docs/game_map.md) for what each overlay and region of the code does and [docs/mio_format.md](docs/mio_format.md) for the files players share. Renaming and restructuring are safe to contribute: `scripts/same_code.py` and `scripts/verify.py` reject any change that alters a byte-matched function (see [Editing for readability](docs/game_map.md#editing-for-readability)).
 >
 > Every USA game function now has a name in the symbol tables (`config/usa/arm9/**/symbols.txt`, mirrored in `functions.tsv`). Most are first-pass names. The microgame engine (itcm) and the three editors have had a careful pass, with a one-line description and a confidence rating for each larger function in [docs/function_notes_usa.tsv](docs/function_notes_usa.tsv). The editors are ov017 (graphics), ov018 (music, including the song arrangement screen) and ov019 (microgame rules).
 
@@ -30,9 +30,11 @@ Curious what was hiding in the game? See the [interesting findings](docs/interes
 
 | USA ARM9 coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 1,823,650 (83.18%) | 10,011 |
-| Fuzzy-only | 368,760 (16.82%) | 296 |
+| Byte-matched | 1,823,990 (83.20%) | 10,012 |
+| Fuzzy-only | 368,420 (16.80%) | 295 |
 | **Combined** | **2,192,410 (100.00%)** | **10,307** |
+
+The same sources also give the exact bytes of 10,969 functions of the European version (77.0% of its function bytes).
 
 The denominator is 2,192,410 original function bytes. Each function counts once. Run `python scripts/count_usa_coverage.py` to reproduce the totals.
 

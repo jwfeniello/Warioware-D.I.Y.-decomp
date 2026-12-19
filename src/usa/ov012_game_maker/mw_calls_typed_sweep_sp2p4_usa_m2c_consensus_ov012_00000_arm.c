@@ -2,7 +2,7 @@
 #define DestructMicrogameMaker ov012_021deca4_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteMicrogameMaker ov012_021df2ac_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructImageBuffer target_01ff81fc
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructTilemap target_02008c44
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
@@ -45,12 +45,12 @@ void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
+void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseMakerResources(void *);
 
 /* Frees a widget array and then the list in front of it. */
 #define DESTROY_WIDGETS(widgets, list) \
-    DestroyArray(scene->widgets, sizeof(scene->widgets) / sizeof(MakerWidget), sizeof(MakerWidget), DestructSprite); \
+    __cxa_vec_cleanup(scene->widgets, sizeof(scene->widgets) / sizeof(MakerWidget), sizeof(MakerWidget), DestructSprite); \
     DestructDisplayContainer((s32 **)&scene->list)
 
 /* Destroys the hub scene: restores the vtables, releases the loaded
@@ -79,18 +79,18 @@ void * DestructMicrogameMaker(MicrogameMaker *scene) {
     DESTROY_WIDGETS(songWidgets, songList);
     DESTROY_WIDGETS(musicButtons, musicList);
     DestructDisplayContainer((s32 **)&scene->musicPanel);
-    DestroyArray(scene->frameMarks, 16, sizeof(MakerWidget), DestructSprite);
-    DestroyArray(scene->animationPreviews, 4, sizeof(MakerWidget), DestructSprite);
-    DestroyArray(scene->widgetsE784, 4, sizeof(MakerWidget), DestructSprite);
-    DestroyArray(scene->widgetsE1C4, 4, sizeof(MakerWidget), DestructSprite);
-    DestroyArray(scene->animationRows, 4, sizeof(MakerList), DestructDisplayContainer);
+    __cxa_vec_cleanup(scene->frameMarks, 16, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(scene->animationPreviews, 4, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsE784, 4, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsE1C4, 4, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(scene->animationRows, 4, sizeof(MakerList), DestructDisplayContainer);
     DestructDisplayContainer((s32 **)&scene->animationPanel);
     DESTROY_WIDGETS(capacityDigits, capacityList);
     DESTROY_WIDGETS(costDigits, costList);
     DESTROY_WIDGETS(objectNameWidgets, objectNameList);
     DESTROY_WIDGETS(artButtons, artList);
     DestructDisplayContainer((s32 **)&scene->artPanel);
-    DestroyArray(&scene->icon, 1, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(&scene->icon, 1, sizeof(MakerWidget), DestructSprite);
     DestructDisplayContainer((s32 **)&scene->iconList);
     DESTROY_WIDGETS(fadeWidgets, fadeList);
     DESTROY_WIDGETS(importAnimationWidgets, importAnimationList);
@@ -100,19 +100,19 @@ void * DestructMicrogameMaker(MicrogameMaker *scene) {
     DESTROY_WIDGETS(partButtons, partPanel);
     DESTROY_WIDGETS(newPartButtons, newPartPanel);
     DESTROY_WIDGETS(gameButtons, gameButtonList);
-    DestroyArray(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), DestructDisplayButton);
+    __cxa_vec_cleanup(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), DestructDisplayButton);
     DestructRadioButtonContainer(&scene->tabGroup);
     DestructSoundPlayer(scene->drumSound);
-    DestroyArray(scene->trackSounds, 4, 8, DestructSoundPlayer);
+    __cxa_vec_cleanup(scene->trackSounds, 4, 8, DestructSoundPlayer);
     DestructSoundPlayer(scene->sound2864);
     DestructSoundPlayer(scene->sound);
-    DestroyArray(scene->blinkTilemaps, 2, sizeof(MakerTilemap), DestructTilemap);
+    __cxa_vec_cleanup(scene->blinkTilemaps, 2, sizeof(MakerTilemap), DestructTilemap);
     DestructTilemap(&scene->refundTiles);
     DestructTilemap(&scene->spendTiles);
     DestructTilemap(&scene->errorPromptTiles);
     DestructTilemap(&scene->promptTiles);
     DestructTilemap(&scene->tilemap27D0);
-    DestroyArray(scene->tabTilemaps, 4, sizeof(MakerTilemap), DestructTilemap);
+    __cxa_vec_cleanup(scene->tabTilemaps, 4, sizeof(MakerTilemap), DestructTilemap);
     DestructTilemap(&scene->tilemap276C);
     DestructTilemap(&scene->tilemap2758);
     DestructTilemap(&scene->panelTilemap);
@@ -128,7 +128,7 @@ void * DestructMicrogameMaker(MicrogameMaker *scene) {
     DestructImageBuffer(&scene->scenePicture);
     DestructImageBuffer(&scene->backgroundPicture);
     DestructImageBuffer(&scene->promptImage);
-    DestroyArray(scene->animationFrames, 4, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(scene->animationFrames, 4, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(scene, &target_021ed184);
     return scene;
 }
@@ -157,18 +157,18 @@ void * DeleteMicrogameMaker(MicrogameMaker *scene) {
     DESTROY_WIDGETS(songWidgets, songList);
     DESTROY_WIDGETS(musicButtons, musicList);
     DestructDisplayContainer((s32 **)&scene->musicPanel);
-    DestroyArray(scene->frameMarks, 16, sizeof(MakerWidget), DestructSprite);
-    DestroyArray(scene->animationPreviews, 4, sizeof(MakerWidget), DestructSprite);
-    DestroyArray(scene->widgetsE784, 4, sizeof(MakerWidget), DestructSprite);
-    DestroyArray(scene->widgetsE1C4, 4, sizeof(MakerWidget), DestructSprite);
-    DestroyArray(scene->animationRows, 4, sizeof(MakerList), DestructDisplayContainer);
+    __cxa_vec_cleanup(scene->frameMarks, 16, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(scene->animationPreviews, 4, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsE784, 4, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsE1C4, 4, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(scene->animationRows, 4, sizeof(MakerList), DestructDisplayContainer);
     DestructDisplayContainer((s32 **)&scene->animationPanel);
     DESTROY_WIDGETS(capacityDigits, capacityList);
     DESTROY_WIDGETS(costDigits, costList);
     DESTROY_WIDGETS(objectNameWidgets, objectNameList);
     DESTROY_WIDGETS(artButtons, artList);
     DestructDisplayContainer((s32 **)&scene->artPanel);
-    DestroyArray(&scene->icon, 1, sizeof(MakerWidget), DestructSprite);
+    __cxa_vec_cleanup(&scene->icon, 1, sizeof(MakerWidget), DestructSprite);
     DestructDisplayContainer((s32 **)&scene->iconList);
     DESTROY_WIDGETS(fadeWidgets, fadeList);
     DESTROY_WIDGETS(importAnimationWidgets, importAnimationList);
@@ -178,19 +178,19 @@ void * DeleteMicrogameMaker(MicrogameMaker *scene) {
     DESTROY_WIDGETS(partButtons, partPanel);
     DESTROY_WIDGETS(newPartButtons, newPartPanel);
     DESTROY_WIDGETS(gameButtons, gameButtonList);
-    DestroyArray(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), DestructDisplayButton);
+    __cxa_vec_cleanup(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), DestructDisplayButton);
     DestructRadioButtonContainer(&scene->tabGroup);
     DestructSoundPlayer(scene->drumSound);
-    DestroyArray(scene->trackSounds, 4, 8, DestructSoundPlayer);
+    __cxa_vec_cleanup(scene->trackSounds, 4, 8, DestructSoundPlayer);
     DestructSoundPlayer(scene->sound2864);
     DestructSoundPlayer(scene->sound);
-    DestroyArray(scene->blinkTilemaps, 2, sizeof(MakerTilemap), DestructTilemap);
+    __cxa_vec_cleanup(scene->blinkTilemaps, 2, sizeof(MakerTilemap), DestructTilemap);
     DestructTilemap(&scene->refundTiles);
     DestructTilemap(&scene->spendTiles);
     DestructTilemap(&scene->errorPromptTiles);
     DestructTilemap(&scene->promptTiles);
     DestructTilemap(&scene->tilemap27D0);
-    DestroyArray(scene->tabTilemaps, 4, sizeof(MakerTilemap), DestructTilemap);
+    __cxa_vec_cleanup(scene->tabTilemaps, 4, sizeof(MakerTilemap), DestructTilemap);
     DestructTilemap(&scene->tilemap276C);
     DestructTilemap(&scene->tilemap2758);
     DestructTilemap(&scene->panelTilemap);
@@ -206,7 +206,7 @@ void * DeleteMicrogameMaker(MicrogameMaker *scene) {
     DestructImageBuffer(&scene->scenePicture);
     DestructImageBuffer(&scene->backgroundPicture);
     DestructImageBuffer(&scene->promptImage);
-    DestroyArray(scene->animationFrames, 4, sizeof(CanvasSurface), DestructImageBuffer);
+    __cxa_vec_cleanup(scene->animationFrames, 4, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(scene, &target_021ed184);
     OperatorDelete_02002878(scene);
     return scene;

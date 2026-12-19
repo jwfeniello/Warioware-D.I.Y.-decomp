@@ -17,7 +17,7 @@
 #define SaveArrangementRedo ov018_021f4778_usa_call
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define DestructImageBuffer target_01ff81fc
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define ToggleSoundEditorMode target_021e5934
 #define DestructSoundPlayer target_02005b70
 #define DestructSprite target_02012898
@@ -39,7 +39,7 @@
 #define SetMusicWidgetPosition target_021dee60
 #define SetMotionOffset target_0200e560
 #define SetSpriteAnimationIndex target_0200aa2c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/music_editor.h"
 #include "wwdiy/scene.h"
@@ -54,7 +54,7 @@ void ToggleSoundEditorMode(NoteEditor *editor, MusicWidget *button);
 void DestructSoundPlayer(void *);
 void DestructSprite(void *);
 void DestructImageBuffer(void *);
-void DestroyArray(void *array, int count, int size, void (*destruct)(void *));
+void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)(void *));
 void DestructDisplayContainer(void *);
 void DestructDisplayContainerBase(void *);
 void OperatorDelete_02002878(void *);
@@ -70,7 +70,7 @@ void ClearMotion(void *motion);
 void SetMusicWidgetPosition(MusicWidget *widget, int x, int y);
 void SetMotionOffset(MusicWidget *widget, int x, int y);
 void SetSpriteAnimationIndex(void *image, int animation);
-void MemCopyAsm(const void *source, void *destination, unsigned size);
+void MI_CpuCopy8(const void *source, void *destination, unsigned size);
 }
 
 #define FIRST_TRACK_PLAYER 11  /* sequence player of the song's track 0 */
@@ -111,12 +111,12 @@ extern "C" void StopSongForTutorial(NoteEditor *editor) {
  * DestructInstrumentPicker, then frees the object. */
 extern "C" MusicInstrumentPicker *DeletingDestructInstrumentPicker(MusicInstrumentPicker *picker) {
   DestructSoundPlayer(&picker->sounds[4]);
-  DestroyArray(picker->sounds, 4, sizeof(MusicSound), DestructSoundPlayer);
-  DestroyArray(picker->widgets3EB0, 47, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(picker->sounds, 4, sizeof(MusicSound), DestructSoundPlayer);
+  __cxa_vec_cleanup(picker->widgets3EB0, 47, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&picker->list3DD8);
-  DestroyArray(picker->widgets458, 40, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(picker->widgets458, 40, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&picker->list380);
-  DestroyArray(picker->images[PICKER_DRUM_PREVIEWS], 14, sizeof(picker->images[0]), DestructImageBuffer);
+  __cxa_vec_cleanup(picker->images[PICKER_DRUM_PREVIEWS], 14, sizeof(picker->images[0]), DestructImageBuffer);
   DestructImageBuffer(picker->images[PICKER_DRUM_ICONS]);
   DestructImageBuffer(picker->images[PICKER_INSTRUMENT_ICONS]);
   DestructImageBuffer(picker->images[PICKER_ICON_BUFFER]);
@@ -217,7 +217,7 @@ extern "C" void PlaceArrangementBar(ArrangementScene *scene, int slot, short x, 
 extern "C" void SaveArrangementRedo(ArrangementScene *scene) {
   if (scene->undoAvailable != 0)
     SetSpriteAnimationIndex(&scene->widgetsCADC[0].image, ANIM_UNDO_REDO);
-  MemCopyAsm(gMusicSong, scene->redoSong, MUSIC_SONG_SIZE);
+  MI_CpuCopy8(gMusicSong, scene->redoSong, MUSIC_SONG_SIZE);
   scene->undoAvailable = 0;
   scene->redoAvailable = 1;
 }

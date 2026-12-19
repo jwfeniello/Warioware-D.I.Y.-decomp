@@ -3,7 +3,7 @@
 #define GetFriendRecordFlags target_020249b4
 #define IsSameFriend target_02024aec
 #define TransferAssertFailed target_02020b8c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/transfer_worker.h"
 
@@ -23,7 +23,7 @@ void TransferAssertFailed(int);
 int target_02218f98();             /* probably DWC_CanChangeFriendList */
 int GetFriendRecordFlags(TransferFriend *);
 int IsSameFriend(TransferUserData *, TransferFriend *, TransferFriend *);
-void MemCopyAsm(void *, void *, unsigned);
+void MI_CpuCopy8(void *, void *, unsigned);
 }
 
 /* Adds a friend record to the friend list: refused while the list cannot
@@ -62,7 +62,7 @@ extern "C" int AddFriend(TransferWorker *worker, TransferFriend *entry,
   }
   if (index >= 0 && index < (int)worker->friendCount) {
     if (!probe) {
-      MemCopyAsm(entry, &worker->friends[index], sizeof(TransferFriend));
+      MI_CpuCopy8(entry, &worker->friends[index], sizeof(TransferFriend));
       worker->notice = 1;
       worker->noticeChanged = 1;
     }

@@ -1,34 +1,33 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTP_CancelRequestAsync ov030_02246bd0_usa_ast
+#define gNhttpCurrent target_0225585c
+#define NHTTPi_lockReqList target_02245f6c
+#define NHTTPi_SocCancel target_022471f0
+#define NHTTPi_freeReqQueue target_02245e6c
+#define NHTTPi_unlockReqList target_02245f80
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-
-extern void *target_0225585c;
-s32  target_02245e6c_a1(s32);
-void  target_022471f0_a3(s32, s32, s32);
-void target_02245f6c(void);
-void target_02245f80(void);
-
-s32 ov030_02246bd0_usa_ast(s32 arg0)
+/* Cancels a request: the running one by shutting its socket down, a waiting
+ * one by taking it out of the queue. Returns 0 when it is over already. */
+int NHTTP_CancelRequestAsync(int id)
 {
-  u8 *new_var;
-  s32 var_r5;
-  var_r5 = 0;
-  target_02245f6c();
-  new_var = ((u8 *) target_0225585c) + 0xC;
-  if (target_0225585c != 0)
-  {
-    if (((*((s32 *) (((u8 *) target_0225585c) + 8))) == arg0) && ((*((s32 *) (((u8 *) (*((void **) new_var))) + 4))) == 0))
-    {
-      *((s32 *) (((u8 *) (*((void **) (((u8 *) target_0225585c) + 0xC)))) + 4)) = 1;
-      target_022471f0_a3((s32) (*((void **) (((u8 *) target_0225585c) + 0xC))), *((s32 *) (((u8 *) target_0225585c) + 0x10)), 1);
-      var_r5 = 1;
-    }
-  }
-  if (var_r5 == 0)
-  {
-    var_r5 = target_02245e6c_a1(arg0);
-  }
-  target_02245f80();
-  return var_r5;
-}
+    HttpRequest **running;
+    int canceled;
 
+    canceled = 0;
+    NHTTPi_lockReqList();
+    running = &gNhttpCurrent->request;
+    if (gNhttpCurrent != 0) {
+        if (gNhttpCurrent->id == id && (*running)->canceled == 0) {
+            gNhttpCurrent->request->canceled = 1;
+            NHTTPi_SocCancel(gNhttpCurrent->request, gNhttpCurrent->socket);
+            canceled = 1;
+        }
+    }
+    if (canceled == 0) {
+        canceled = NHTTPi_freeReqQueue(id);
+    }
+    NHTTPi_unlockReqList();
+    return canceled;
+}

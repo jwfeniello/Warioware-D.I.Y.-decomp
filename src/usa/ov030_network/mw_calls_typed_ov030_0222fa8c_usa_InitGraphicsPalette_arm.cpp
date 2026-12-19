@@ -1,90 +1,65 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitGraphicsPalette ov030_0222fa8c_usa_InitGraphicsPalette
-#define DWCi_CMNlLoadResource target_02229e60
-#define DWCi_Char target_02229e00
-#define DWCi_ARClReadEx target_02241f84
+#define sceneoptmenu_initGraphics ov030_0222fa8c_usa_InitGraphicsPalette
 #define str_char_ybBgOption_ncl_l target_0224ea18
 #define str_char_ybBgOption1_ncl_l target_0224ea2e
 #define str_char_jbBgOption_ncg_l target_022511dc
 #define str_char_jb5OptMenu_nsc_l target_022511f4
-#define LoadBgCharDataE target_02091e44
-#define LoadBgScreenDataD target_02091c04
-#define GX_LoadBGPltt target_0209182c
 #define DWCi_BM_GetWiFiInfo target_02214378
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define DC_FlushRange target_02093e28
+#define DWCi_CMNlLoadResource target_02229e60
+#define DWCi_ARClReadEx target_02241f84
+#define DWCi_Char target_02229e00
+#define GX_LoadBG2Char target_02091e44
+#define GX_LoadBG2Scr target_02091c04
+#define gDwcUtilOptionMenu target_02255708
+#define GX_LoadBGPltt target_0209182c
 #define DWCi_ARClRelease target_02242078
-#define str_char_ybBgStep21_ncl_l_0224ec09 target_0224ec09
-#define str_char_jb3ListBack_nsc_l target_0224ec1f
-#define str_char_ybBgStep2_ncl_l_0224ebf4 target_0224ebf4
-#define str_char_ybObjKb_ncl_l_022513f4 target_022513f4
-#define str_char_jbBgStep2_ncg_l_02251408 target_02251408
-#define str_char_jbBgStep21_ncg_l target_02251420
-#define str_char_jb3List_nsc_l target_02251438
-#define GX_LoadOBJPltt target_020918d8
-#define LoadBgCharDataF target_02091ea4
-#define LoadBgScreenDataE target_02091c64
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "wwdiy/dwc_util.h"
+
 struct Path22 {
-  char path[22];
+    char text[22];
 };
 struct Path23 {
-  char path[23];
-};
-struct Path21 {
-  char path[21];
+    char text[23];
 };
 extern "C" {
-extern Path22 str_char_ybBgOption_ncl_l, str_char_ybBgStep21_ncl_l_0224ec09;
-extern Path23 str_char_ybBgOption1_ncl_l, str_char_jb3ListBack_nsc_l;
-extern Path21 str_char_ybBgStep2_ncl_l_0224ebf4;
-extern u8 str_char_jbBgOption_ncg_l[], str_char_jb5OptMenu_nsc_l[], str_char_ybObjKb_ncl_l_022513f4[],
-    str_char_jbBgStep2_ncg_l_02251408[], str_char_jbBgStep21_ncg_l[], str_char_jb3List_nsc_l[], target_02255708[],
-    target_0225574c[];
-typedef void (*Load)(void *, int, int);
-void LoadBgCharDataE(void *, int, int);
-void LoadBgScreenDataD(void *, int, int);
-void GX_LoadOBJPltt(void *, int, int);
-void LoadBgCharDataF(void *, int, int);
-void GX_LoadBGPltt(void *, int, int);
-void LoadBgScreenDataE(void *, int, int);
-void DWCi_CMNlLoadResource(void *, Load);
-void *DWCi_Char(void *);
-u8 *DWCi_ARClReadEx(void *, int, int);
-void DWCi_BM_GetWiFiInfo(void *);
-void MemCopyAsm(void *, void *, int);
-void DC_FlushRange(void *, int);
-void DWCi_ARClRelease(void *);
-void target_0223b810(u8 *);
-void target_0223b89c();
+extern Path22 str_char_ybBgOption_ncl_l;
+extern Path23 str_char_ybBgOption1_ncl_l;
+extern const char str_char_jbBgOption_ncg_l[], str_char_jb5OptMenu_nsc_l[];
+void DWCi_BM_GetWiFiInfo(void *info);
+void MI_CpuCopy8(const void *source, void *target, int size);
+void DC_FlushRange(const void *data, int size);
 }
-extern "C" void InitGraphicsPalette() {
-  u8 *src;
-  u8 *dst;
-  int i;
-  u8 *palette;
-  Path22 first = str_char_ybBgOption_ncl_l;
-  Path23 second = str_char_ybBgOption1_ncl_l;
-  unsigned settings[5];
-  DWCi_CMNlLoadResource(str_char_jbBgOption_ncg_l, LoadBgCharDataE);
-  DWCi_CMNlLoadResource(str_char_jb5OptMenu_nsc_l, LoadBgScreenDataD);
-  *(u8 **)(target_02255708 + 4) =
-      DWCi_ARClReadEx(DWCi_Char(&second), 0, 4);
-  palette = DWCi_ARClReadEx(DWCi_Char(&first), 0, 4);
-  DWCi_BM_GetWiFiInfo(settings);
-  if (*(unsigned long long *)settings == 0) {
-    src = palette + 0xc0;
-    dst = palette + 0x40;
-    for (i = 0; i < 2; i++, src += 32, dst += 32)
-      MemCopyAsm(src, dst, 32);
-  }
-  DC_FlushRange(palette, 512);
-  GX_LoadBGPltt(palette, 0, 512);
-  DWCi_ARClRelease(palette);
-  *(volatile u16 *)0x4001008 = (*(volatile u16 *)0x4001008 & ~3) | 3;
-  *(volatile u16 *)0x400100a = (*(volatile u16 *)0x400100a & ~3) | 3;
-  *(volatile u16 *)0x400000a = (*(volatile u16 *)0x400000a & ~3) | 3;
-  *(volatile u16 *)0x400000c = (*(volatile u16 *)0x400000c & ~3) | 3;
+
+/* Loads the background. Until the console has a Wi-Fi ID, the palettes of
+ * two of the buttons are replaced (probably: they are greyed out). */
+extern "C" void sceneoptmenu_initGraphics() {
+    u8 *source;
+    u8 *target;
+    int i;
+    u8 *palette;
+    Path22 path = str_char_ybBgOption_ncl_l;
+    Path23 litPath = str_char_ybBgOption1_ncl_l;
+    unsigned wifiInfo[5];
+
+    DWCi_CMNlLoadResource(str_char_jbBgOption_ncg_l, GX_LoadBG2Char);
+    DWCi_CMNlLoadResource(str_char_jb5OptMenu_nsc_l, GX_LoadBG2Scr);
+    gDwcUtilOptionMenu.palette = DWCi_ARClReadEx(DWCi_Char(&litPath), 0, 4);
+    palette = (u8 *)DWCi_ARClReadEx(DWCi_Char(&path), 0, 4);
+    DWCi_BM_GetWiFiInfo(wifiInfo);
+    if (*(unsigned long long *)wifiInfo == 0) {
+        source = palette + 0xc0;
+        target = palette + 0x40;
+        for (i = 0; i < 2; i++, source += 32, target += 32)
+            MI_CpuCopy8(source, target, 32);
+    }
+    DC_FlushRange(palette, 512);
+    GX_LoadBGPltt(palette, 0, 512);
+    DWCi_ARClRelease(palette);
+    DWC_UTIL_SET_BG_PRIORITY(DWC_UTIL_SUB_BG0CNT, 3);
+    DWC_UTIL_SET_BG_PRIORITY(DWC_UTIL_SUB_BG1CNT, 3);
+    DWC_UTIL_SET_BG_PRIORITY(DWC_UTIL_MAIN_BG1CNT, 3);
+    DWC_UTIL_SET_BG_PRIORITY(DWC_UTIL_MAIN_BG2CNT, 3);
 }

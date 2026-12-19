@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ImportObjectAnimations main_0202f1a8_usa_Function
 #define IsObjectSlotUsed target_02030964
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define IsMicrogameObjectNameTaken target_0203187c
 #define CopyNameWithCyclingSuffix target_02031964
 #define GetObjectArtFrameCount target_02031458
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define CountArtBlocks target_02031200
 #define CountObjectArtBlocks target_02031188
 #define GetFreeObjectTileCount target_0203135c
@@ -25,7 +25,7 @@ extern "C" u16 CountArtBlocks(u8 *, int, int);
 extern "C" u16 CountObjectArtBlocks(u8 *, int);
 extern "C" u32 GetFreeObjectTileCount(u8 *);
 extern "C" void CreateMicrogameObject(u8 *, int, u8);
-extern "C" void MemCopyAsm(const void *, void *, u32, ...);
+extern "C" void MI_CpuCopy8(const void *, void *, u32, ...);
 extern "C" int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
 extern "C" void CopyNameWithCyclingSuffix(u8 *, u8 *, u8 *, int);
 extern "C" void MI_CpuFill8(void *, int, u32);
@@ -33,7 +33,7 @@ extern "C" int GetObjectArtFrameCount(u8 *, int, int);
 extern "C" int CreateObjectAnimation(u8 *, int, int);
 extern "C" int GetSavedArtRate(u8 *, int, ...);
 extern "C" void SetSavedArtRate(u8 *, int, int);
-extern "C" void MemCopy32(const void *, void *, u32);
+extern "C" void MIi_CpuCopyFast(const void *, void *, u32);
 extern "C" int AppendAnimationFrame(u8 *, int, int);
 
 /* Copies the arts chosen in `mask` from an object of one game to an object of
@@ -64,7 +64,7 @@ extern "C" int ImportObjectAnimations(u8 *dst, u8 *src, int srcIdx,
   u8 *sRec = src + 0xb104 + srcIdx * 0x88;
   CreateMicrogameObject(dst, dstIdx, sRec[0]);
   u8 *dRec = dst + 0xb104 + dstIdx * 0x88;
-  MemCopyAsm(sRec + 2, dRec + 2, 0x13, sRec);
+  MI_CpuCopy8(sRec + 2, dRec + 2, 0x13, sRec);
   int found = 0;
   for (int k = 0; k < 15; k++) {
     if (IsMicrogameObjectNameTaken(dst, dRec + 2, dstIdx)) {
@@ -88,17 +88,17 @@ extern "C" int ImportObjectAnimations(u8 *dst, u8 *src, int srcIdx,
     if (CreateObjectAnimation(dst, dstIdx, i) == 0)
       continue;
     SetSavedArtRate(dRec, i, GetSavedArtRate(sRec, i, dst + 0xb104));
-    MemCopyAsm(sRec + 0x1b + i * 0x1c, dRec + 0x1b + i * 0x1c, 0x13);
+    MI_CpuCopy8(sRec + 0x1b + i * 0x1c, dRec + 0x1b + i * 0x1c, 0x13);
     u8 *sCh = src + srcIdx * 0x88 + i * 0x1c;
     u8 *dCh = dst + dstIdx * 0x88 + i * 0x1c;
     u32 n = sRec[0] + 1;
-    MemCopy32(src + 0x3104 + sCh[0xb11b] * 128,
+    MIi_CpuCopyFast(src + 0x3104 + sCh[0xb11b] * 128,
                     dst + 0x3104 + dCh[0xb11b] * 128, (u16)(n * n) * 128);
     for (int j = 1; j < GetObjectArtFrameCount(src, srcIdx, i); j++) {
       if (AppendAnimationFrame(dst, dstIdx, i) == 0)
         return 0;
       u32 m = sRec[0] + 1;
-      MemCopy32(src + 0x3104 + (sCh + j)[0xb11b] * 128,
+      MIi_CpuCopyFast(src + 0x3104 + (sCh + j)[0xb11b] * 128,
                       dst + 0x3104 + (dCh + j)[0xb11b] * 128,
                       (u16)(m * m) * 128);
     }

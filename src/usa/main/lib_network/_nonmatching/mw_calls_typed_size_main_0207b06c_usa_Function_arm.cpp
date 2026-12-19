@@ -1,25 +1,34 @@
+/* CPS: start of the TCP/IP stack. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CPS_Startup main_0207b06c_usa_Function
+#define gCpsWork target_021cdb44
+#define empty_func target_0207b060
+#define gCpsTcpipThread target_021cddac
+#define gCpsScavengerThread target_021cdcec
+#define gCpsThreadPriority target_020c7960
 #define OS_CreateThread target_02093140
 #define OS_WakeupThreadDirect target_020934dc
+#define gCpsMyMac target_021ce02c
+#define gCpsTcpipStackEnd target_021cf380
+#define gCpsScavengerStackEnd target_021ceb80
+#define default_link_is_on target_0207b064
 #define cps_tcpip target_0207dddc
 #define network_scavenger target_0207ea40
 #define KeepVersionText target_02000b98
 #define OS_GetTick target_02094654
 #define OS_GetMacAddress target_02094c8c
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/net_stack.h"
+
 typedef unsigned long long u64;
 
-#define F32(o) (*(u32 *)(target_021cdb44 + (o)))
-
-extern "C" u8 target_021cdb44[], target_021ce02c[], target_021cddac[], target_021cdcec[];
-extern "C" u8 target_021cf380[], target_021ceb80[];
-extern "C" u32 target_020c7960;
-extern "C" void target_02000be8(void);
-extern "C" void target_0207b060(void);
-extern "C" void target_0207b064(void);
+extern "C" CpsWork gCpsWork;
+extern "C" u8 gCpsMyMac[], gCpsTcpipThread[], gCpsScavengerThread[];
+extern "C" u8 gCpsTcpipStackEnd[], gCpsScavengerStackEnd[];
+extern "C" u32 gCpsThreadPriority;
+extern "C" void target_02000be8(void); /* version text of the library */
+extern "C" void empty_func(void);
+extern "C" void default_link_is_on(void);
 extern "C" void cps_tcpip(void);
 extern "C" void network_scavenger(void);
 extern "C" void KeepVersionText(void *);
@@ -28,47 +37,55 @@ extern "C" void OS_GetMacAddress(void *);
 extern "C" void OS_CreateThread(void *, void *, int, void *, int, u32);
 extern "C" void OS_WakeupThreadDirect(void *);
 
-extern "C" void main_0207b06c_usa_Function(u32 *cfg)
+#define CPS_STACK_SIZE 0x800
+#define MAKE_U64(high, low) ((u64)(high) << 32 | (low))
+
+/* Copies the configuration, seeds the random numbers (from the clock unless
+ * a seed is given), draws the first local port, and starts the threads that
+ * take packets in and that look after timeouts. Draft: not retail's code. */
+extern "C" void CPS_Startup(CpsConfig *config)
 {
     u64 seed;
-    u64 x;
+    u64 random;
 
     KeepVersionText((void *)target_02000be8);
-    seed = ((u64)cfg[6] << 32) | cfg[5];
+    seed = ((u64)config->randomSeedHigh << 32) | config->randomSeedLow;
     if (seed == 0)
         seed = OS_GetTick();
-    F32(0x68) = (u32)seed;
-    F32(0x6c) = (u32)(seed >> 32);
-    F32(0x70) = 0x6c078965;
-    F32(0x74) = 0x5d588b65;
-    F32(0x78) = 0x269ec3;
-    F32(0x7c) = 0;
-    if (cfg[1] != 0 && cfg[2] != 0) {
-        F32(0x14) = cfg[1];
-        F32(0x40) = cfg[2];
+    gCpsWork.randomState[0] = (u32)seed;
+    gCpsWork.randomState[1] = (u32)(seed >> 32);
+    gCpsWork.randomFactor[0] = 0x6c078965;
+    gCpsWork.randomFactor[1] = 0x5d588b65;
+    gCpsWork.randomAdd[0] = 0x269ec3;
+    gCpsWork.randomAdd[1] = 0;
+    if (config->alloc != 0 && config->free != 0) {
+        gCpsWork.alloc = config->alloc;
+        gCpsWork.free = config->free;
     } else {
-        F32(0x14) = (u32)target_0207b060;
-        F32(0x40) = (u32)target_0207b060;
+        gCpsWork.alloc = (u32)empty_func;
+        gCpsWork.free = (u32)empty_func;
     }
-    F32(0x10) = cfg[0];
-    *(u16 *)(target_021cdb44 + 2) = (u16)(cfg[9] ? cfg[9] : 0x5b4);
-    F32(0x34) = cfg[10];
-    F32(0x24) = cfg[11];
-    F32(0x18) = cfg[3] ? cfg[3] : (u32)target_0207b060;
-    F32(0x48) = cfg[4] ? cfg[4] : (u32)target_0207b064;
-    F32(0x58) = cfg[7];
-    F32(0x5c) = cfg[8];
-    F32(0x30) = 0;
-    F32(0x28) = 0;
-    x = ((u64)F32(0x6c) << 32 | F32(0x68)) * ((u64)F32(0x74) << 32 | F32(0x70)) +
-        ((u64)F32(0x7c) << 32 | F32(0x78));
-    F32(0x68) = (u32)x;
-    F32(0x6c) = (u32)(x >> 32);
-    *(u16 *)(target_021cdb44 + 8) = (u16)((u32)(((x >> 32) * 0xf88) >> 32) + 0x400);
-    OS_GetMacAddress(target_021ce02c);
-    target_021cdb44[1] = 0;
-    OS_CreateThread(target_021cddac, (void *)cps_tcpip, 0, target_021cf380, 0x800, target_020c7960);
-    OS_CreateThread(target_021cdcec, (void *)network_scavenger, 0, target_021ceb80, 0x800, target_020c7960);
-    OS_WakeupThreadDirect(target_021cddac);
-    OS_WakeupThreadDirect(target_021cdcec);
+    gCpsWork.mode = config->mode;
+    gCpsWork.maxSegmentSize = (u16)(config->maxSegmentSize ? config->maxSegmentSize : CPS_DEFAULT_SEGMENT_SIZE);
+    gCpsWork.requestedIp = config->requestedIp;
+    gCpsWork.yieldWait = config->yieldWait;
+    gCpsWork.dhcpCallback = config->dhcpCallback ? config->dhcpCallback : (u32)empty_func;
+    gCpsWork.linkIsOn = config->linkIsOn ? config->linkIsOn : (u32)default_link_is_on;
+    gCpsWork.lanBuffer = config->lanBuffer;
+    gCpsWork.lanBufferLength = config->lanBufferLength;
+    gCpsWork.unknown30 = 0;
+    gCpsWork.unknown28 = 0;
+    random = MAKE_U64(gCpsWork.randomState[1], gCpsWork.randomState[0]) *
+                 MAKE_U64(gCpsWork.randomFactor[1], gCpsWork.randomFactor[0]) +
+             MAKE_U64(gCpsWork.randomAdd[1], gCpsWork.randomAdd[0]);
+    gCpsWork.randomState[0] = (u32)random;
+    gCpsWork.randomState[1] = (u32)(random >> 32);
+    gCpsWork.nextLocalPort = (u16)((u32)(((random >> 32) * 0xf88) >> 32) + 0x400);
+    OS_GetMacAddress(gCpsMyMac);
+    gCpsWork.unknown01 = 0;
+    OS_CreateThread(gCpsTcpipThread, (void *)cps_tcpip, 0, gCpsTcpipStackEnd, CPS_STACK_SIZE, gCpsThreadPriority);
+    OS_CreateThread(gCpsScavengerThread, (void *)network_scavenger, 0, gCpsScavengerStackEnd, CPS_STACK_SIZE,
+                    gCpsThreadPriority);
+    OS_WakeupThreadDirect(gCpsTcpipThread);
+    OS_WakeupThreadDirect(gCpsScavengerThread);
 }

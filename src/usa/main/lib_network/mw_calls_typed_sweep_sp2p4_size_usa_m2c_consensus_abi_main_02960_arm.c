@@ -1,48 +1,43 @@
+/* GameSpy sake: freeing records. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define sakeiFreeOutputRecords main_02077b48_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
 #define gsifree target_0205122c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/net_stack.h"
 
 void gsifree(void *);
 
-void main_02077b48_usa_m2c_consensus_abi_sweep_sp2p4_natural_s(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 var_r5;
-    s32 var_r6;
-    void *temp_r0;
-    void *temp_r1;
-    void *temp_r1_2;
+/* Frees records: first the values that own memory, then each record's field
+ * array, then the array of records. */
+void sakeiFreeOutputRecords(int fieldCount, int recordCount, SakeField **records) {
+    int i;
+    int j;
+    void *value;
 
-    if (arg2 == NULL) {
+    if (records == NULL) {
         return;
     }
-    var_r5 = 0;
-    if (arg1 > 0) {
+    i = 0;
+    if (recordCount > 0) {
         do {
-            var_r6 = 0;
-            if (arg0 > 0) {
+            j = 0;
+            if (fieldCount > 0) {
                 do {
-                    temp_r1 = arg2[var_r5] + (var_r6 * 0x10);
-                    if (M2C_FIELD(temp_r1, s32 *, 4) == 8) {
-                        temp_r0 = M2C_FIELD(temp_r1, void **, 8);
-                        if (temp_r0 != NULL) {
-                            gsifree(temp_r0);
+                    if (records[i][j].type == SAKE_FIELD_BINARY_DATA) {
+                        value = records[i][j].value;
+                        if (value != NULL) {
+                            gsifree(value);
                         }
                     }
-                    temp_r1_2 = arg2[var_r5] + (var_r6 * 0x10);
-                    if (M2C_FIELD(temp_r1_2, s32 *, 4) == 5) {
-                        gsifree(M2C_FIELD(temp_r1_2, void **, 8));
+                    if (records[i][j].type == SAKE_FIELD_UNICODE_STRING) {
+                        gsifree(records[i][j].value);
                     }
-                    var_r6 += 1;
-                } while (var_r6 < arg0);
+                    j += 1;
+                } while (j < fieldCount);
             }
-            gsifree((void *) arg2[var_r5]);
-            var_r5 += 1;
-        } while (var_r5 < arg1);
+            gsifree(records[i]);
+            i += 1;
+        } while (i < recordCount);
     }
-    gsifree(arg2);
+    gsifree(records);
 }
-

@@ -1,32 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WakeThreadIfNotDone target_020933e0
+#define DWC_Netcheck_Abort ov030_02212738_usa_m2c_abi_sweep_sp2p4_natural
+#define gNetcheck target_02252768
+#define OS_JoinThread target_020933e0
 #define DWC_Auth_Abort target_0220ff60
 #define DWC_Http_Abort target_02211430
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/dwc_core.h"
 
-M2C_UNK WakeThreadIfNotDone();
-M2C_UNK DWC_Auth_Abort();
+void OS_JoinThread();
+void DWC_Auth_Abort();
 extern s32 DWC_Http_Abort();
-extern s8 *target_02252768;
+extern Netcheck gNetcheck;
 
-void ov030_02212738_usa_m2c_abi_sweep_sp2p4_natural(void) {
-    if (M2C_FIELD(&target_02252768, s8 **, 0) == NULL) {
+/* Stops the connection test and waits for its thread; its code is then -7. */
+void DWC_Netcheck_Abort(void) {
+    if (gNetcheck.work == NULL) {
         return;
     }
-    if (M2C_FIELD(&target_02252768, s32 *, 0x14) != 0) {
+    if (gNetcheck.http != 0) {
         DWC_Http_Abort();
     }
     DWC_Auth_Abort();
-    if (M2C_FIELD(M2C_FIELD(&target_02252768, s8 **, 0), s32 *, 0x1188) != 0) {
-        WakeThreadIfNotDone(M2C_FIELD(&target_02252768, s8 **, 0) + 0x111C);
+    if (THREAD_ID(gNetcheck.work->thread) != 0) {
+        OS_JoinThread(gNetcheck.work->thread);
     }
-    M2C_FIELD(M2C_FIELD(&target_02252768, s8 **, 0), s32 *, 0x1004) = -7;
+    gNetcheck.work->returnCode = -7;
 }
-

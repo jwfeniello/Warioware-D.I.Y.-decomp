@@ -2,13 +2,13 @@
 #define AnimateUndoButton ov018_021e6414_usa_AnimateInstrumentToggleButton
 #define PushMotionKeyframe target_0200d78c
 #define GetAnimationFrameCount target_0204f2b4
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 #define gNoteEditorCallbacks target_02207820
 #define PlaySoundEffect target_02005ba4
 #define ClearMotion target_0200d814
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define ShowTimedButtonHint target_02037cf8
 /* NAMES END */
 typedef unsigned char u8;
@@ -30,11 +30,11 @@ typedef void (Parent::*Binding)();
 extern "C" {
 extern Action gNoteEditorCallbacks[];
 extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* RTTI of the widget classes */
-MusicWidget *DynamicCast(void *, u8 *, u8 *, int);
+MusicWidget *__dynamic_cast(void *, u8 *, u8 *, int);
 void PlaySoundEffect(MusicSound *, int), ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, int, int, int, int, int, int),
     ShowTimedButtonHint(NoteEditor *, void *, int, int);
-u8 *GetArrayElement16(void *, int);
+u8 *NNS_G2dGetAnimSequenceByIdx(void *, int);
 int GetAnimationFrameCount(u8 *);
 }
 
@@ -59,11 +59,11 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
   MusicWidget *button;
   button = control;
   if (button)
-    button = DynamicCast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    button = __dynamic_cast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   if (!editor->undoAvailable) {
     PlaySoundEffect(&editor->soundEffects, 3);
     u16 firstFrameCount =
-        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_PRESS));
+        GetAnimationFrameCount(NNS_G2dGetAnimSequenceByIdx(editor->textureFile, ANIM_PRESS));
     button->motionFlags &= ~1;
     ClearMotion(button->motion);
     PushMotionKeyframe(button->motion, 0, ANIM_PRESS, 0, 0, 0, 1);
@@ -73,10 +73,10 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
   } else if (!editor->undone) {
     editor->undone = 1;
     firstDuration =
-        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_ON));
+        GetAnimationFrameCount(NNS_G2dGetAnimSequenceByIdx(editor->textureFile, ANIM_ON));
     totalDuration =
         firstDuration +
-        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_ON_END));
+        GetAnimationFrameCount(NNS_G2dGetAnimSequenceByIdx(editor->textureFile, ANIM_ON_END));
     button->motionFlags &= ~1;
     ClearMotion(button->motion);
     PushMotionKeyframe(button->motion, 0, ANIM_ON, 0, 0, 0, 1);
@@ -87,10 +87,10 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
   } else {
     editor->undone = 0;
     int firstFrameCount =
-        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_OFF));
+        GetAnimationFrameCount(NNS_G2dGetAnimSequenceByIdx(editor->textureFile, ANIM_OFF));
     int endFrame =
         firstFrameCount +
-        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_OFF_END));
+        GetAnimationFrameCount(NNS_G2dGetAnimSequenceByIdx(editor->textureFile, ANIM_OFF_END));
     button->motionFlags &= ~1;
     ClearMotion(button->motion);
     PushMotionKeyframe(button->motion, 0, ANIM_OFF, 0, 0, 0, 1);

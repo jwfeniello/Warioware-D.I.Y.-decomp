@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ParseDateText ov005_021de888_usa_ParseTransferDate
-#define StrToLongBase10 target_020ad0a4
+#define atoi target_020ad0a4
 /* NAMES END */
 #pragma always_inline on
-extern "C" int StrToLongBase10(const char *);
+extern "C" int atoi(const char *);
 
 /* Copies n characters, a "0" for each that is no digit, and puts the end of
  * the string over the last one, which is the separator. */
@@ -40,9 +40,9 @@ extern "C" void ParseDateText(int *year, int *month, int *day, const char *text)
         text = ReadDigits(d, text, 3);
     }
     if (year)
-        *year = StrToLongBase10(y);
+        *year = atoi(y);
     if (month)
-        *month = StrToLongBase10(m);
+        *month = atoi(m);
     if (day)
-        *day = StrToLongBase10(d);
+        *day = atoi(d);
 }

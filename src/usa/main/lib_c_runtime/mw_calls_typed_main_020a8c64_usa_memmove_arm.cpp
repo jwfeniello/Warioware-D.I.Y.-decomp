@@ -1,23 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MemMove main_020a8c64_usa_memmove
+#define memmove main_020a8c64_usa_memmove
 /* NAMES END */
-typedef unsigned char u8;
-
-extern "C" void *MemMove(void *dest, const void *src, unsigned n) {
-    if ((const unsigned char *)src >= (const unsigned char *)dest) {
-        signed char *to = (signed char *)dest;
-        const signed char *from = (const signed char *)src;
-        if (n)
+/* The C library's memmove: copies from the end when the areas overlap in the
+ * wrong way. */
+extern "C" void *memmove(void *destination, const void *source, unsigned size) {
+    if ((const unsigned char *)source >= (const unsigned char *)destination) {
+        signed char *to = (signed char *)destination;
+        const signed char *from = (const signed char *)source;
+        if (size) {
             do {
                 *to++ = *from++;
-            } while (--n);
+            } while (--size);
+        }
     } else {
-        const signed char *from = (const signed char *)src + n;
-        signed char *to = (signed char *)dest + n;
-        if (n)
+        const signed char *from = (const signed char *)source + size;
+        signed char *to = (signed char *)destination + size;
+        if (size) {
             do {
                 *--to = *--from;
-            } while (--n);
+            } while (--size);
+        }
     }
-    return dest;
+    return destination;
 }

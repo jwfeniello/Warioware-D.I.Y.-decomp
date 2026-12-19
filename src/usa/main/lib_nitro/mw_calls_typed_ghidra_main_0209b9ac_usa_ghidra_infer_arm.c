@@ -1,32 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RunWithHandlerAndGetResult main_0209b9ac_usa_ghidra_infer
-#define StoreIfNonNullAndReturn target_0209b674
-#define SendPxiCommandLocked target_0209b928
+#define PM_SendUtilityCommand main_0209b9ac_usa_ghidra_infer
+#define PMi_DummyCallback target_0209b674
+#define PM_SendUtilityCommandAsync target_0209b928
+#define gPMWaitBusy target_020c7fb4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned int undefined4;
-extern s32 StoreIfNonNullAndReturn();
-extern s32 SendPxiCommandLocked();
-extern u8 target_020c7fb4[];
+extern void PMi_DummyCallback(u32 result, void *arg);
+extern u32 PM_SendUtilityCommandAsync(u32 request, u32 parameter, u16 *reply, void (*callback)(u32, void *),
+                                      void *arg);
+extern void (*gPMWaitBusy)(void);
 
-int RunWithHandlerAndGetResult(int param_1,int param_2,int param_3,undefined4 param_4)
+/* Sends a request to the ARM7 and waits for the answer; 0 is success. The
+ * code keeps the fourth register argument on the stack, so the function has
+ * one parameter more than it uses. */
+u32 PM_SendUtilityCommand(u32 request, u32 parameter, u16 *reply, u32 unused) {
+    u32 result;
+    u32 kept = unused;
+    u32 sent = PM_SendUtilityCommandAsync(request, parameter, reply, PMi_DummyCallback, &result);
 
-{
-  int iVar1;
-  int iStack_c;
-  undefined4 uStack_8;
-  
-  uStack_8 = param_4;
-  iVar1 = SendPxiCommandLocked(param_1,param_2,param_3,((u32)StoreIfNonNullAndReturn),(uint)&iStack_c);
-  if (iVar1 == 0) {
-    (*(*(s32 (**)())target_020c7fb4))();
-    return iStack_c;
-  }
-  return iVar1;
+    if (sent == 0) {
+        gPMWaitBusy();
+        return result;
+    }
+    return sent;
 }
-

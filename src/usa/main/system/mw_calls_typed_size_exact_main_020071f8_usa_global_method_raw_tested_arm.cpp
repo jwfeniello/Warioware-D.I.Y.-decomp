@@ -3,8 +3,8 @@
 #define OS_UnlockMutex target_02093c68
 #define RetryCardOperation target_020076b4
 #define AcquireDeviceLock target_02007780
-#define UnlockCartridge target_02092b9c
-#define Copy32 target_02095540
+#define OS_UnlockCard target_02092b9c
+#define MIi_CpuCopy32 target_02095540
 #define WriteCardData target_0200355c
 #define RetryDeviceTransfer target_02007600
 #define OS_LockMutex target_02093be4
@@ -19,10 +19,10 @@ extern "C" s32 WriteCardData(...);
 extern "C" s32 RetryDeviceTransfer(...);
 extern "C" s32 RetryCardOperation(...);
 extern "C" void AcquireDeviceLock(...);
-extern "C" void UnlockCartridge(...);
+extern "C" void OS_UnlockCard(...);
 extern "C" void OS_LockMutex(...);
 extern "C" void OS_UnlockMutex(...);
-extern "C" void Copy32(...);
+extern "C" void MIi_CpuCopy32(...);
 
 /* gCardSectorBuffer (data_0219f120), one 2 KB page. Calls that take it as
  * their first argument are written as member calls, which link under
@@ -66,11 +66,11 @@ extern "C" int WriteBackupData(BackupDevice *device, u32 pos, u8 *src, u32 size)
         u32 n = off;
         if (size < off)
             n = size;
-        Copy32(src, (u8 *)&target_0219f120 + (PAGE - off), n);
+        MIi_CpuCopy32(src, (u8 *)&target_0219f120 + (PAGE - off), n);
         if (RetryCardOperation(device) != 0) {
             AcquireDeviceLock(device);
             target_0219f120.method_0200355c(base, PAGE, -1);
-            UnlockCartridge((u16)device->lockId);
+            OS_UnlockCard((u16)device->lockId);
         } else {
             OS_UnlockMutex(device->mutex);
             return 0;
@@ -87,24 +87,24 @@ extern "C" int WriteBackupData(BackupDevice *device, u32 pos, u8 *src, u32 size)
                     OS_UnlockMutex(device->mutex);
                     return 0;
                 }
-                Copy32(src, &target_0219f120, size);
+                MIi_CpuCopy32(src, &target_0219f120, size);
                 target_0219f120.method_02093e0c(size);
                 if (RetryCardOperation(device) != 0) {
                     AcquireDeviceLock(device);
                     target_0219f120.method_0200355c(pos, PAGE, -1);
-                    UnlockCartridge((u16)device->lockId);
+                    OS_UnlockCard((u16)device->lockId);
                 } else {
                     OS_UnlockMutex(device->mutex);
                     return 0;
                 }
                 break;
             }
-            Copy32(src, &target_0219f120, PAGE);
+            MIi_CpuCopy32(src, &target_0219f120, PAGE);
             target_0219f120.method_02093e0c(PAGE);
             if (RetryCardOperation(device) != 0) {
                 AcquireDeviceLock(device);
                 target_0219f120.method_0200355c(pos, PAGE, -1);
-                UnlockCartridge((u16)device->lockId);
+                OS_UnlockCard((u16)device->lockId);
             } else {
                 OS_UnlockMutex(device->mutex);
                 return 0;
@@ -114,7 +114,7 @@ extern "C" int WriteBackupData(BackupDevice *device, u32 pos, u8 *src, u32 size)
         if (RetryCardOperation(device) != 0) {
             AcquireDeviceLock(device);
             WriteCardData(src, pos, size, -1);
-            UnlockCartridge((u16)device->lockId);
+            OS_UnlockCard((u16)device->lockId);
         } else {
             OS_UnlockMutex(device->mutex);
             return 0;

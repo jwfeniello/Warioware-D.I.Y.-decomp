@@ -1,125 +1,132 @@
+/* GameSpy common: upkeep of the UDP engine, and XML tags. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsUdpEngineThink main_02054ae0_usa_m2c
+#define gsUdpEngineShutdown main_02054b08_usa_m2c
+#define gsUdpEngineGetLocalPort main_02054b48_usa_m2c
 #define gsUdpEngineNoMoreMsgHandlers main_02054d1c_usa_m2c
+#define gsXmlWriteOpenTag main_02055e04_usa_m2c
+#define gsXmlWriteCloseTag main_02055e84_usa_m2c
+#define gsXmlWriteUnicodeStringElement main_02055fc0_usa_m2c
 #define gsiXmlUtilWriteChar target_02056340
+#define gsUdpEngineGetEngine target_02053db0
 #define gsiXmlUtilWriteString target_0205638c
 #define ArrayFree target_0204f7b8
 #define ArrayLength target_0204f800
+#define gt2CloseSocket target_0206c62c
+#define gt2Think target_0206c644
+#define gsUnicodeStringLen target_02054e28
 #define gsiXmlUtilWriteUnicodeString target_0205640c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
 
- ArrayFree();
- target_0206c62c();
- target_0206c644();
-extern s32 target_02054e28();
-extern s32 target_02055e04();
-extern s32 target_02055e84();
-s32 ArrayLength();
-s32 gsiXmlUtilWriteChar();
-s32 gsiXmlUtilWriteString();
-s32 gsiXmlUtilWriteUnicodeString();
-void * target_02053db0();
+void ArrayFree(GSArray *array);
+int ArrayLength(GSArray *array);
+void gt2CloseSocket(GTI2Socket *socket);
+void gt2Think(GTI2Socket *socket);
+GSUdpEngine *gsUdpEngineGetEngine(void);
+int gsUnicodeStringLen(const unsigned short *text);
+int gsiXmlUtilWriteChar(GSXmlWriter *writer, int character);
+int gsiXmlUtilWriteString(GSXmlWriter *writer, const char *text);
+int gsiXmlUtilWriteUnicodeString(GSXmlWriter *writer, const unsigned short *text);
+int target_02055e04(GSXmlWriter *writer, const char *nameSpace, const char *tag);  /* gsXmlWriteOpenTag */
+int target_02055e84(GSXmlWriter *writer, const char *nameSpace, const char *tag);  /* gsXmlWriteCloseTag */
 
-u16 main_02054b48_usa_m2c(void) {
-    void *temp_r0;
+/* Return value of the engine's functions while it is not running. */
+#define ENGINE_NOT_INITIALIZED GS_UDP_NETWORK_ERROR
 
-    temp_r0 = target_02053db0();
-    if (M2C_FIELD(temp_r0, s32 *, 0xC) != 0) {
-        return M2C_FIELD(temp_r0, u16 *, 0x38);
-    }
-    return 0U;
+/* Receives and answers packets; to be called all the time. */
+int gsUdpEngineThink(void)
+{
+    GSUdpEngine *engine = gsUdpEngineGetEngine();
+
+    if (engine->initialized == 0)
+        return ENGINE_NOT_INITIALIZED;
+    gt2Think(engine->socket);
+    return GS_UDP_NO_ERROR;
 }
 
-s32 main_02054b08_usa_m2c(void) {
-    void *temp_r0;
+/* Closes the socket and forgets the peers and the message handlers. */
+int gsUdpEngineShutdown(void)
+{
+    GSUdpEngine *engine = gsUdpEngineGetEngine();
 
-    temp_r0 = target_02053db0();
-    if (M2C_FIELD(temp_r0, s32 *, 0xC) == 0) {
-        return 3;
-    }
-    target_0206c62c(M2C_FIELD(temp_r0, s32 *, 0));
-    ArrayFree(M2C_FIELD(temp_r0, s32 *, 8));
-    ArrayFree(M2C_FIELD(temp_r0, s32 *, 4));
-    M2C_FIELD(temp_r0, s32 *, 0xC) = 0;
+    if (engine->initialized == 0)
+        return ENGINE_NOT_INITIALIZED;
+    gt2CloseSocket(engine->socket);
+    ArrayFree(engine->messageHandlers);
+    ArrayFree(engine->remotePeers);
+    engine->initialized = 0;
+    return GS_UDP_NO_ERROR;
+}
+
+unsigned short gsUdpEngineGetLocalPort(void)
+{
+    GSUdpEngine *engine = gsUdpEngineGetEngine();
+
+    if (engine->initialized != 0)
+        return engine->localPort;
     return 0;
 }
 
-s32 main_02054ae0_usa_m2c(void) {
-    void *temp_r0;
+/* Whether no part of the SDK uses the engine any more. */
+int gsUdpEngineNoMoreMsgHandlers(void)
+{
+    GSUdpEngine *engine = gsUdpEngineGetEngine();
 
-    temp_r0 = target_02053db0();
-    if (M2C_FIELD(temp_r0, s32 *, 0xC) == 0) {
-        return 3;
-    }
-    target_0206c644(M2C_FIELD(temp_r0, s32 *, 0));
-    return 0;
-}
-
-s32 gsUdpEngineNoMoreMsgHandlers(void) {
-    void *temp_r0;
-
-    temp_r0 = target_02053db0();
-    if (M2C_FIELD(temp_r0, s32 *, 0xC) == 0) {
+    if (engine->initialized == 0)
         return 1;
-    }
-    if (ArrayLength(M2C_FIELD(temp_r0, s32 *, 8)) == 0) {
+    if (ArrayLength(engine->messageHandlers) == 0)
         return 1;
-    }
     return 0;
 }
 
-s32 main_02055e04_usa_m2c(u8 *arg0, M2C_UNK *arg1, M2C_UNK *arg2) {
-    if ((gsiXmlUtilWriteChar(arg0, 0x3C) == 0) || (gsiXmlUtilWriteString(arg0, arg1) == 0) || (gsiXmlUtilWriteChar(arg0, 0x3A) == 0) || (gsiXmlUtilWriteString(arg0, arg2) == 0) || (gsiXmlUtilWriteChar(arg0, 0x3E) == 0)) {
+/* Writes "<nameSpace:tag>". Like all of the writer's functions it returns 0
+ * if the text cannot grow. */
+int gsXmlWriteOpenTag(GSXmlWriter *writer, const char *nameSpace, const char *tag)
+{
+    if (gsiXmlUtilWriteChar(writer, '<') == 0 ||
+        gsiXmlUtilWriteString(writer, nameSpace) == 0 ||
+        gsiXmlUtilWriteChar(writer, ':') == 0 ||
+        gsiXmlUtilWriteString(writer, tag) == 0 ||
+        gsiXmlUtilWriteChar(writer, '>') == 0)
         return 0;
-    }
     return 1;
 }
 
-s32 main_02055e84_usa_m2c(u8 *arg0, M2C_UNK *arg1, M2C_UNK *arg2) {
-    if ((gsiXmlUtilWriteChar(arg0, 0x3C) == 0) || (gsiXmlUtilWriteChar(arg0, 0x2F) == 0) || (gsiXmlUtilWriteString(arg0, arg1) == 0) || (gsiXmlUtilWriteChar(arg0, 0x3A) == 0) || (gsiXmlUtilWriteString(arg0, arg2) == 0) || (gsiXmlUtilWriteChar(arg0, 0x3E) == 0)) {
+/* Writes "</nameSpace:tag>". */
+int gsXmlWriteCloseTag(GSXmlWriter *writer, const char *nameSpace, const char *tag)
+{
+    if (gsiXmlUtilWriteChar(writer, '<') == 0 ||
+        gsiXmlUtilWriteChar(writer, '/') == 0 ||
+        gsiXmlUtilWriteString(writer, nameSpace) == 0 ||
+        gsiXmlUtilWriteChar(writer, ':') == 0 ||
+        gsiXmlUtilWriteString(writer, tag) == 0 ||
+        gsiXmlUtilWriteChar(writer, '>') == 0)
         return 0;
-    }
     return 1;
 }
 
-s32 main_02055fc0_usa_m2c(u8 *arg0, M2C_UNK *arg1, M2C_UNK *arg2, u16 *arg3) {
-    s32 temp_r0;
-    s32 var_ip;
-    u16 temp_r3;
+/* Writes a 16 bit text as one element; 0 if it holds a character that XML
+ * does not allow. */
+int gsXmlWriteUnicodeStringElement(GSXmlWriter *writer, const char *nameSpace,
+                                   const char *tag, const unsigned short *text)
+{
+    int length = gsUnicodeStringLen(text);
+    int i;
 
-    temp_r0 = target_02054e28(arg3);
-    var_ip = 0;
-    if (temp_r0 > 0) {
-loop_2:
-        temp_r3 = arg3[var_ip];
-        if ((u32) temp_r3 < 0x20U) {
-            if ((temp_r3 != 9) && (temp_r3 != 0xA) && (temp_r3 != 0xD)) {
+    for (i = 0; i < length; i++) {
+        if (text[i] < 0x20) {
+            if (text[i] != '\t' && text[i] != '\n' && text[i] != '\r')
                 return 0;
-            }
-            goto block_14;
-        }
-        if (((u32) temp_r3 > 0xD7FFU) && ((u32) temp_r3 < 0xE000U)) {
+        } else if (text[i] > 0xD7FF && text[i] < 0xE000) {
+            return 0;
+        } else if (text[i] > 0xFFFD) {
             return 0;
         }
-        if ((u32) temp_r3 > 0xFFFDU) {
-            return 0;
-        }
-block_14:
-        var_ip += 1;
-        if (var_ip >= temp_r0) {
-            goto block_15;
-        }
-        goto loop_2;
     }
-block_15:
-    if ((target_02055e04(arg0, arg1, arg2) == 0) || (gsiXmlUtilWriteUnicodeString(arg0, arg3) == 0) || (target_02055e84(arg0, arg1, arg2) == 0)) {
+    if (target_02055e04(writer, nameSpace, tag) == 0 ||
+        gsiXmlUtilWriteUnicodeString(writer, text) == 0 ||
+        target_02055e84(writer, nameSpace, tag) == 0)
         return 0;
-    }
     return 1;
 }
-

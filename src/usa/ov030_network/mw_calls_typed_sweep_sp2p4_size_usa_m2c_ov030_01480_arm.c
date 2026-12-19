@@ -1,28 +1,27 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_QUElFormEx ov030_02242854_usa_m2c_sweep_sp2p4_natural_s
+#define DWCi_QUElForm target_02242820
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* A ring that starts full: with `count` items of `stride` bytes. */
+UtilStack *DWCi_QUElFormEx(int count, void *first, int stride)
+{
+    int i;
+    u8 *item;
+    UtilStack *stack;
 
-extern s32 target_02242820();
-
-void ov030_02242854_usa_m2c_sweep_sp2p4_natural_s(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_r2;
-    s32 var_r5;
-    void *temp_r0;
-    void *temp_r1;
-
-    var_r5 = arg1;
-    temp_r0 = (void *) target_02242820();
-    var_r2 = 0;
-    if (arg0 > 0) {
+    item = first;
+    stack = DWCi_QUElForm(count);
+    i = 0;
+    if (count > 0) {
         do {
-            temp_r1 = temp_r0 + (var_r2 * 4);
-            var_r2 += 1;
-            M2C_FIELD(temp_r1, s32 *, 4) = var_r5;
-            var_r5 += arg2;
-        } while (var_r2 < arg0);
+            void **place = (void **)stack + i; /* the items start one word later */
+            i++;
+            place[1] = item;
+            item += stride;
+        } while (i < count);
     }
-    M2C_FIELD(temp_r0, s8 *, 3) = (s8) arg0;
+    stack->tail = count;
+    return stack;
 }
-

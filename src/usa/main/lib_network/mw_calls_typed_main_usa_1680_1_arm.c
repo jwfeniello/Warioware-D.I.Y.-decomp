@@ -1,3 +1,4 @@
+/* CPS: TCP helpers. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define tcp_send_finack main_0207cd6c_usa_typed
 #define no_need_inq main_0207ccc8_usa_typed
@@ -10,55 +11,57 @@
 #define OS_WakeupThreadDirect target_020934dc
 #define OS_YieldThread target_02093548
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/net_stack.h"
 
 extern int get_targetip();
 extern int inq_arpcache();
-extern int find_socket();
+extern CpsSocket *find_socket();
 extern int tcp_send_handshake();
 extern int OS_WakeupThreadDirect();
 extern int OS_YieldThread();
 
-int  tcp_send_finack(int a1, int a2)
+/* Sends FIN and ACK: we have nothing more to send. */
+int tcp_send_finack(CpsSocket *socket, int urgent)
 {
-  return tcp_send_handshake(a1, 17, a2);
+  return tcp_send_handshake(socket, TCP_ACK | TCP_FIN, urgent);
 }
 
-int  no_need_inq(int a1)
+/* Not 0 if the MAC address for `ip` is known, or none is needed. */
+int no_need_inq(int ip)
 {
-  int v1; 
+  int target;
 
-  v1 = get_targetip(a1);
-  if ( v1 != 0 )
-    return inq_arpcache(v1);
+  target = get_targetip(ip);
+  if ( target != 0 )
+    return inq_arpcache(target);
   else
     return 1;
 }
 
-int  dt_rst(int a1, int a2)
+/* An RST packet came: closes the socket it is for and wakes a thread that
+ * waits to connect or to receive. (The return value is left over.) */
+int dt_rst(u8 *ipHeader, u8 *tcpHeader)
 {
-  int result; 
-  int v3; 
+  int result;
+  CpsSocket *socket;
 
-  result = find_socket(a1, a2);
-  v3 = result;
-  if ( result != 0 )
+  socket = find_socket(ipHeader, tcpHeader);
+  result = (int)socket;
+  if ( socket != 0 )
   {
     OS_YieldThread();
-    *(u8 *)(v3 + 8) = 0;
-    result = *(u32 *)(v3 + 4) - 1;
+    socket->state = CPS_STATE_CLOSED;
+    result = socket->blockType - 1;
     if ( (unsigned int)result <= 1 )
     {
-      *(u32 *)(v3 + 4) = 0;
-      return OS_WakeupThreadDirect(*(u32 *)v3);
+      socket->blockType = 0;
+      return OS_WakeupThreadDirect(socket->thread);
     }
   }
   return result;
 }
 
-int  tcp_send_ack(int a1, int a2)
+int tcp_send_ack(CpsSocket *socket, int urgent)
 {
-  return tcp_send_handshake(a1, 16, a2);
+  return tcp_send_handshake(socket, TCP_ACK, urgent);
 }
-

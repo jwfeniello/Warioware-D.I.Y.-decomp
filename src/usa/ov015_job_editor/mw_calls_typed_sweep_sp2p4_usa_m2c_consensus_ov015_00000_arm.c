@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructJobEditor ov015_021de788_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructJobEditorDeleting ov015_021de9a8_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
@@ -44,7 +44,7 @@ void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
+void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseJobEditorResources(void *);
 
 /* The destructor of the job editor: releases the screen's resources, then
@@ -60,25 +60,25 @@ void * DestructJobEditor(JobEditor *editor) {
     DestructSoundPlayer(editor->fade.sound);
     DestructMotion(editor->fade.motion);
     DestructSavingWindow(&editor->savingSprite);
-    DestroyArray(editor->partButtons, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->partButtons, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partButtonList);
-    DestroyArray(editor->titleTabWidgets, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->titleTabWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->titleTabList);
-    DestroyArray(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partList);
-    DestroyArray(editor->labelWidgets, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->labelWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->labelPanel);
-    DestroyArray(editor->titleWidgets, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->titleWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->titleList);
-    DestroyArray(editor->widgets130F4, 4, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->widgets130F4, 4, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->list1301C);
-    DestroyArray(editor->menuButtons, 4, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->menuButtons, 4, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->menuList);
-    DestroyArray(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructDisplayButton);
+    __cxa_vec_cleanup(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructDisplayButton);
     DestructRadioButtonContainer(&editor->tabGroup);
     DestructSoundPlayer(editor->sound);
     DestructTilemap(editor->partFrame);
-    DestroyArray(editor->tabBackgrounds, JOB_TABS, 0x14, DestructTilemap);
+    __cxa_vec_cleanup(editor->tabBackgrounds, JOB_TABS, 0x14, DestructTilemap);
     DestructTilemap(editor->deletePromptFrame);
     DestructTilemap(editor->promptFrame);
     DestructTilemap(editor->tilemap12534);
@@ -99,25 +99,25 @@ void * DestructJobEditorDeleting(JobEditor *editor) {
     DestructSoundPlayer(editor->fade.sound);
     DestructMotion(editor->fade.motion);
     DestructSavingWindow(&editor->savingSprite);
-    DestroyArray(editor->partButtons, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->partButtons, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partButtonList);
-    DestroyArray(editor->titleTabWidgets, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->titleTabWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->titleTabList);
-    DestroyArray(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partList);
-    DestroyArray(editor->labelWidgets, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->labelWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->labelPanel);
-    DestroyArray(editor->titleWidgets, 2, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->titleWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->titleList);
-    DestroyArray(editor->widgets130F4, 4, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->widgets130F4, 4, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->list1301C);
-    DestroyArray(editor->menuButtons, 4, sizeof(SceneSprite), DestructSprite);
+    __cxa_vec_cleanup(editor->menuButtons, 4, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->menuList);
-    DestroyArray(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructDisplayButton);
+    __cxa_vec_cleanup(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructDisplayButton);
     DestructRadioButtonContainer(&editor->tabGroup);
     DestructSoundPlayer(editor->sound);
     DestructTilemap(editor->partFrame);
-    DestroyArray(editor->tabBackgrounds, JOB_TABS, 0x14, DestructTilemap);
+    __cxa_vec_cleanup(editor->tabBackgrounds, JOB_TABS, 0x14, DestructTilemap);
     DestructTilemap(editor->deletePromptFrame);
     DestructTilemap(editor->promptFrame);
     DestructTilemap(editor->tilemap12534);

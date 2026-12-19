@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ZoomOutGraphicsCanvas ov017_021e877c_usa_recovered_operand
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define GetZoomLevelIndex target_021f5e64
 #define PlaySoundEffect target_02005ba4
 #define PushAnimationChangeKeyframe target_0200d730
@@ -21,10 +21,10 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for DynamicCast */
+extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for __dynamic_cast */
 extern s32 gTypeInfoCSprite;
 extern s16 ZoomOutGraphicsCanvas_data_021ff8da[]; /* sound per zoom level index */
-void *DynamicCast(void *, s32 *, s32 *, s32);
+void *__dynamic_cast(void *, s32 *, s32 *, s32);
 s32 GetZoomLevelIndex(GraphicsEditor *); /* 0-4 for zoom 1, 2, 4, 8, 16 */
 void PlaySoundEffect(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(void *, s16);
@@ -54,7 +54,7 @@ void ZoomOutGraphicsCanvas(GraphicsEditor *editor, GraphicsWidget *button) {
     entry = button;
     editor->zoomChanged = 1;
     if (button != NULL) {
-        entry = DynamicCast(button, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+        entry = __dynamic_cast(button, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (editor->zoomScale == (editor->zoom << 0xC)) {
         editor->brushPanelSetting = editor->brushPanelShown;

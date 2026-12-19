@@ -2,7 +2,7 @@
 #define DestructSongArrangementScene ov018_021ec908_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteSongArrangementScene ov018_021ecc1c_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructTilemap target_02008c44
 #define DestructSoundPlayer target_02005b70
@@ -38,7 +38,7 @@ void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
 void * DestructInstrumentPicker(void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
+void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseSongArrangementResources(void *);
 
 /* Destructor of the arrangement scene: sets the three vtables back,
@@ -54,38 +54,38 @@ ArrangementScene *DestructSongArrangementScene(ArrangementScene *scene) {
     DestructSprite(&scene->widget1BD60);
     DestructSoundPlayer(&scene->sound1BD44);
     DestructMotion(scene->listControl + 0x24);
-    DestroyArray(scene->panPicker, 8, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->panPicker, 8, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->panPickerList);
-    DestroyArray(scene->volumePicker, 8, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->volumePicker, 8, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->volumePickerList);
-    DestroyArray(scene->trackPicker, 0xD, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->trackPicker, 0xD, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->trackPickerList);
-    DestroyArray(scene->timeDigits, 6, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->timeDigits, 6, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->timeDigitList);
-    DestroyArray(scene->beatMarks, 0x3B, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->beatMarks, 0x3B, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->beatMarkList);
-    DestroyArray(scene->widgets, ARRANGE_WIDGETS, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgets, ARRANGE_WIDGETS, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->widgetList);
-    DestroyArray(scene->widgetsCE94, 0x10, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsCE94, 0x10, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listCDBC);
-    DestroyArray(scene->widgetsCADC, 2, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsCADC, 2, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listCA04);
-    DestroyArray(scene->widgetsC724, 2, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsC724, 2, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listC64C);
-    DestroyArray(scene->widgetsC1FC, 3, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsC1FC, 3, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listC124);
-    DestroyArray(scene->blankSlotButtons, 2, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->blankSlotButtons, 2, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->blankSlotMenu);
-    DestroyArray(scene->usedSlotButtons, 3, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->usedSlotButtons, 3, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->usedSlotMenu);
-    DestroyArray(scene->songSettings, 6, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->songSettings, 6, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->songSettingsList);
-    DestroyArray(scene->widgetsA90C, 4, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsA90C, 4, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listA834);
     DestructInstrumentPicker(&scene->picker);
     DestructSoundPlayer(&scene->soundEffects);
     DestructSoundPlayer(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
-    DestroyArray(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
+    __cxa_vec_cleanup(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
     DestructTilemap(&scene->images[5]);
     DestructTilemap(&scene->images[4]);
     DestructTilemap(&scene->images[3]);
@@ -108,38 +108,38 @@ ArrangementScene *DeleteSongArrangementScene(ArrangementScene *scene) {
     DestructSprite(&scene->widget1BD60);
     DestructSoundPlayer(&scene->sound1BD44);
     DestructMotion(scene->listControl + 0x24);
-    DestroyArray(scene->panPicker, 8, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->panPicker, 8, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->panPickerList);
-    DestroyArray(scene->volumePicker, 8, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->volumePicker, 8, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->volumePickerList);
-    DestroyArray(scene->trackPicker, 0xD, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->trackPicker, 0xD, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->trackPickerList);
-    DestroyArray(scene->timeDigits, 6, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->timeDigits, 6, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->timeDigitList);
-    DestroyArray(scene->beatMarks, 0x3B, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->beatMarks, 0x3B, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->beatMarkList);
-    DestroyArray(scene->widgets, ARRANGE_WIDGETS, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgets, ARRANGE_WIDGETS, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->widgetList);
-    DestroyArray(scene->widgetsCE94, 0x10, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsCE94, 0x10, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listCDBC);
-    DestroyArray(scene->widgetsCADC, 2, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsCADC, 2, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listCA04);
-    DestroyArray(scene->widgetsC724, 2, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsC724, 2, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listC64C);
-    DestroyArray(scene->widgetsC1FC, 3, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsC1FC, 3, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listC124);
-    DestroyArray(scene->blankSlotButtons, 2, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->blankSlotButtons, 2, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->blankSlotMenu);
-    DestroyArray(scene->usedSlotButtons, 3, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->usedSlotButtons, 3, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->usedSlotMenu);
-    DestroyArray(scene->songSettings, 6, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->songSettings, 6, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->songSettingsList);
-    DestroyArray(scene->widgetsA90C, 4, 0x170, DestructSprite);
+    __cxa_vec_cleanup(scene->widgetsA90C, 4, 0x170, DestructSprite);
     DestructDisplayContainer(&scene->listA834);
     DestructInstrumentPicker(&scene->picker);
     DestructSoundPlayer(&scene->soundEffects);
     DestructSoundPlayer(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
-    DestroyArray(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
+    __cxa_vec_cleanup(scene->trackSounds, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer);
     DestructTilemap(&scene->images[5]);
     DestructTilemap(&scene->images[4]);
     DestructTilemap(&scene->images[3]);

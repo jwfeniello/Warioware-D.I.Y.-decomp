@@ -1,68 +1,70 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define NNS_FndDestroyExpHeap target_02087ebc
-#define EnableIrqMask target_0209281c
-#define HaltForever target_02094ec0
+#define DWCi_QUElForm ov030_02242820_usa_m2c
+#define effect_taskWait ov030_02242c38_usa_m2c
+#define DWCi_EFFlEnd ov030_022429a8_usa_m2c
+#define DWCi_HEAPlEnd ov030_02243844_usa_m2c
+#define DWCi_HEAPlAlloc ov030_02243868_usa_m2c
+#define gDwcUtilHeap target_022557e8
+#define DWCi_HEAPlAllocEx target_022438b4
+#define DWCi_EFFlWait target_02242be0
 #define DWCi_TSKlDelete target_02244c28
+#define DWCi_HEAPlFree_ target_022438d8
+#define gDwcUtilFades target_022557e0
+#define NNS_FndDestroyExpHeap target_02087ebc
+#define OS_DisableIrqMask target_0209284c
 #define NNS_FndAllocFromExpHeapEx target_02087ec8
-#define DisableIrqMask target_0209284c
+#define OS_Terminate target_02094ec0
+#define OS_EnableIrqMask target_0209281c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_move.h"
 
- NNS_FndDestroyExpHeap();
- EnableIrqMask();
- HaltForever();
- target_022438d8();
- DWCi_TSKlDelete();
-extern s32 target_022557e8;
-extern void *target_022557e0;
-s32 NNS_FndAllocFromExpHeapEx();
-s32 DisableIrqMask();
-void * target_022438b4();
+/* A ring for `count` items, empty. */
+UtilStack *DWCi_QUElForm(int count)
+{
+    UtilStack *stack;
 
-void ov030_02242820_usa_m2c(s32 arg0) {
-    void *temp_r0;
-
-    temp_r0 = target_022438b4(((arg0 + 1) * 4) + 8, 4);
-    M2C_FIELD(temp_r0, s16 *, 0) = (s16) (arg0 + 1);
-    M2C_FIELD(temp_r0, s8 *, 2) = 0;
-    M2C_FIELD(temp_r0, s8 *, 3) = 0;
+    stack = DWCi_HEAPlAllocEx((count + 1) * 4 + 8, 4);
+    stack->capacity = count + 1;
+    stack->head = 0;
+    stack->tail = 0;
+    return stack;
 }
 
-void ov030_02242c38_usa_m2c(u8 *arg0, void *arg1) {
-    M2C_FIELD(arg1, s16 *, 4) = (s16) (M2C_FIELD(arg1, s16 *, 4) + 1);
-    if ((s32) M2C_FIELD(arg1, s16 *, 4) < (s32) M2C_FIELD(arg1, u16 *, 6)) {
+/* Counts the frames of DWCi_EFFlWait. */
+void effect_taskWait(UtilTask *task, void *arg)
+{
+    UtilFade *fade = arg;
+
+    fade->frame++;
+    if (fade->frame < fade->length) {
         return;
     }
-    M2C_FIELD(arg1, s8 *, 9) = 0;
-    DWCi_TSKlDelete(1, arg0);
+    fade->active = 0;
+    DWCi_TSKlDelete(TASKS_VBLANK, task);
 }
 
-void ov030_022429a8_usa_m2c(void) {
-    target_022438d8(&target_022557e0);
+void DWCi_EFFlEnd(void)
+{
+    DWCi_HEAPlFree_(&gDwcUtilFades);
 }
 
-void ov030_02243844_usa_m2c(void) {
-    NNS_FndDestroyExpHeap(target_022557e8);
-    target_022557e8 = 0;
+void DWCi_HEAPlEnd(void)
+{
+    NNS_FndDestroyExpHeap(gDwcUtilHeap);
+    gDwcUtilHeap = 0;
 }
 
-s32 ov030_02243868_usa_m2c(M2C_UNK arg0, M2C_UNK arg1) {
-    s32 temp_r0;
-    s32 temp_r5;
+/* Memory for the utility; stops the DS when there is none left. */
+void *DWCi_HEAPlAlloc(int size, int align)
+{
+    void *block;
+    int interrupts;
 
-    temp_r5 = DisableIrqMask(1);
-    temp_r0 = NNS_FndAllocFromExpHeapEx(target_022557e8, arg0, arg1);
-    if (temp_r0 == 0) {
-        HaltForever();
+    interrupts = OS_DisableIrqMask(1);
+    block = NNS_FndAllocFromExpHeapEx(gDwcUtilHeap, size, align);
+    if (block == 0) {
+        OS_Terminate();
     }
-    EnableIrqMask(temp_r5);
-    return temp_r0;
+    OS_EnableIrqMask(interrupts);
+    return block;
 }
-

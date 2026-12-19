@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMicrogameMaker ov012_021de4e0_usa_event_array
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructSpriteB target_02011758
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
@@ -60,7 +60,7 @@ extern void * ConstructMask();
 extern void * ConstructEventProc();
 extern void ConstructTask();
 extern void InitTileLayer();
-extern void ConstructArrayElements(void *, unsigned, unsigned, ArrayElement *, ArrayElement *);
+extern void __cxa_vec_ctor(void *, unsigned, unsigned, ArrayElement *, ArrayElement *);
 
 /* Builds the hub scene: the scene base, then every member in order (the
  * canvases, tilemaps and sound handles, the tab group and its buttons, each
@@ -76,7 +76,7 @@ MicrogameMaker * ConstructMicrogameMaker(MicrogameMaker *scene)
   scene->base.vtable = vtable_CGTHome_021ed6e0;
   scene->vtable29EAC = vtable_CGTHome_021ed7b0;
   scene->base.control.vtable = vtable_CGTHome;
-  ConstructArrayElements(scene->animationFrames, 4, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+  __cxa_vec_ctor(scene->animationFrames, 4, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
   ConstructImageBuffer(&scene->promptImage);
   ConstructImageBuffer(&scene->backgroundPicture);
   ConstructImageBuffer(&scene->scenePicture);
@@ -92,71 +92,71 @@ MicrogameMaker * ConstructMicrogameMaker(MicrogameMaker *scene)
   ConstructTilemap(&scene->panelTilemap);
   ConstructTilemap(&scene->tilemap2758);
   ConstructTilemap(&scene->tilemap276C);
-  ConstructArrayElements(scene->tabTilemaps, 4, sizeof(MakerTilemap), ConstructTilemap, DestructTilemap);
+  __cxa_vec_ctor(scene->tabTilemaps, 4, sizeof(MakerTilemap), ConstructTilemap, DestructTilemap);
   ConstructTilemap(&scene->tilemap27D0);
   ConstructTilemap(&scene->promptTiles);
   ConstructTilemap(&scene->errorPromptTiles);
   ConstructTilemap(&scene->spendTiles);
   ConstructTilemap(&scene->refundTiles);
-  ConstructArrayElements(scene->blinkTilemaps, 2, sizeof(MakerTilemap), ConstructTilemap, DestructTilemap);
+  __cxa_vec_ctor(scene->blinkTilemaps, 2, sizeof(MakerTilemap), ConstructTilemap, DestructTilemap);
   ConstructSoundPlayer(scene->sound);
   ConstructSoundPlayer(scene->sound2864);
-  ConstructArrayElements(scene->trackSounds, 4, 8, ConstructSoundPlayer, DestructSoundPlayer);
+  __cxa_vec_ctor(scene->trackSounds, 4, 8, ConstructSoundPlayer, DestructSoundPlayer);
   ConstructSoundPlayer(scene->drumSound);
   ConstructRadioButtonContainer(&scene->tabGroup);
-  ConstructArrayElements(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), ConstructDisplayButton, DestructDisplayButton);
+  __cxa_vec_ctor(scene->tabButtons, MAKER_TABS, sizeof(MakerButton), ConstructDisplayButton, DestructDisplayButton);
   ConstructDisplayContainerB(&scene->gameButtonList);
-  ConstructArrayElements(scene->gameButtons, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->gameButtons, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->newPartPanel);
-  ConstructArrayElements(scene->newPartButtons, 2, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->newPartButtons, 2, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->partPanel);
-  ConstructArrayElements(scene->partButtons, 2, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->partButtons, 2, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->objectPanel);
-  ConstructArrayElements(scene->objectButtons, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->objectButtons, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->copyPanel);
-  ConstructArrayElements(scene->copyPanelWidgets, 2, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->copyPanelWidgets, 2, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->importList);
-  ConstructArrayElements(scene->importWidgets, 19, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->importWidgets, 19, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->importAnimationList);
-  ConstructArrayElements(scene->importAnimationWidgets, 30, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->importAnimationWidgets, 30, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->fadeList);
-  ConstructArrayElements(scene->fadeWidgets, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->fadeWidgets, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->iconList);
-  ConstructArrayElements(&scene->icon, 1, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(&scene->icon, 1, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->artPanel);
   ConstructDisplayContainerB(&scene->artList);
-  ConstructArrayElements(scene->artButtons, ART_BUTTONS, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->artButtons, ART_BUTTONS, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->objectNameList);
-  ConstructArrayElements(scene->objectNameWidgets, 2, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->objectNameWidgets, 2, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->costList);
-  ConstructArrayElements(scene->costDigits, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->costDigits, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->capacityList);
-  ConstructArrayElements(scene->capacityDigits, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->capacityDigits, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->animationPanel);
-  ConstructArrayElements(scene->animationRows, 4, sizeof(MakerList), ConstructDisplayContainerB, DestructDisplayContainer);
-  ConstructArrayElements(scene->widgetsE1C4, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(scene->widgetsE784, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(scene->animationPreviews, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
-  ConstructArrayElements(scene->frameMarks, 16, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->animationRows, 4, sizeof(MakerList), ConstructDisplayContainerB, DestructDisplayContainer);
+  __cxa_vec_ctor(scene->widgetsE1C4, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->widgetsE784, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->animationPreviews, 4, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->frameMarks, 16, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->musicPanel);
   ConstructDisplayContainerB(&scene->musicList);
-  ConstructArrayElements(scene->musicButtons, 6, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->musicButtons, 6, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->songList);
-  ConstructArrayElements(scene->songWidgets, 50, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->songWidgets, 50, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->barList);
-  ConstructArrayElements(scene->barMarks, 9, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->barMarks, 9, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->secondBarList);
-  ConstructArrayElements(scene->secondBarMarks, 9, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->secondBarMarks, 9, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->assemblyList);
-  ConstructArrayElements(scene->assemblyItems, 3, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->assemblyItems, 3, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->infoList);
-  ConstructArrayElements(scene->infoWidgets, 3, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->infoWidgets, 3, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->lengthPicker);
-  ConstructArrayElements(scene->lengthWidgets, 6, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->lengthWidgets, 6, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->shortPreviewList);
-  ConstructArrayElements(scene->shortPreview, 19, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->shortPreview, 19, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&scene->longPreviewList);
-  ConstructArrayElements(scene->longPreview, 35, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(scene->longPreview, 35, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructSpriteB(&scene->commandSprite);
   ConstructSavingWindow(scene->promptSprite);
   ConstructSpriteB(&scene->scriptSprite);

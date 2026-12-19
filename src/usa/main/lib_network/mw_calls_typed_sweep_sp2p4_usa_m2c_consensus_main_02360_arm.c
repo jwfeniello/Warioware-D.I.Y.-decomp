@@ -1,5 +1,9 @@
+/* GameSpy ghttp: the state machine of a request. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ghiProcessConnection main_02059e60_usa_m2c_consensus_sweep_sp2p4_natural
 #define CanReceiveOnSocket target_02050380
+#define ghiFreeConnection target_02057bc0
+#define ghiCallCompletedCallback target_02057464
 #define ghiRedirectConnection target_02057dc8
 #define ghiHandleStatus target_02059da4
 #define ghiDoSocketInit target_0205be6c
@@ -11,86 +15,74 @@
 #define ghiDoPosting target_0205c708
 #define ghiDoWaiting target_0205c7e8
 #define ghiDoReceivingStatus target_0205c994
-#define ReceiveHeaders target_0205ce00
+#define ghiDoReceivingHeaders target_0205ce00
+#define ghiDoReceivingFile target_0205d320
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
 
-s32 CanReceiveOnSocket(s32);
-s32 target_02057bc0(void *);
-void target_02057464(void *);
-void ghiRedirectConnection(void *);
-void ghiHandleStatus(void *);
-void ghiDoSocketInit(void *);
-void ghiDoHostLookup(void *);
-void ghiDoLookupPending(void *);
-void ghiDoConnecting(void *);
-void ghiDoSecuringSession(void *);
-void ghiDoSendingRequest(void *);
-void ghiDoPosting(void *);
-void ghiDoWaiting(void *);
-void ghiDoReceivingStatus(void *);
-void ReceiveHeaders(void *);
-void target_0205d320(void *);
+int CanReceiveOnSocket(int socket);
+int ghiFreeConnection(GHIConnection *connection);
+void ghiCallCompletedCallback(GHIConnection *connection);
+void ghiRedirectConnection(GHIConnection *connection);
+void ghiHandleStatus(GHIConnection *connection);
+void ghiDoSocketInit(GHIConnection *connection);
+void ghiDoHostLookup(GHIConnection *connection);
+void ghiDoLookupPending(GHIConnection *connection);
+void ghiDoConnecting(GHIConnection *connection);
+void ghiDoSecuringSession(GHIConnection *connection);
+void ghiDoSendingRequest(GHIConnection *connection);
+void ghiDoPosting(GHIConnection *connection);
+void ghiDoWaiting(GHIConnection *connection);
+void ghiDoReceivingStatus(GHIConnection *connection);
+void ghiDoReceivingHeaders(GHIConnection *connection);
+void ghiDoReceivingFile(GHIConnection *connection);
 
-s32 main_02059e60_usa_m2c_consensus_sweep_sp2p4_natural(void *arg0) {
-    s32 temp_r5;
+/* Lets a request work on: each state that finishes goes over to the next. A
+ * request that is done tells its user and gives its slot back. Returns
+ * whether it was done. */
+int ghiProcessConnection(GHIConnection *connection)
+{
+    int completed;
 
-    if (M2C_FIELD(arg0, s32 *, 0x150) != 0) {
+    if (connection->processing != 0)
         return 0;
+    connection->processing = 1;
+    if (connection->state == GHTTPSocketInit)
+        ghiDoSocketInit(connection);
+    if (connection->state == GHTTPHostLookup)
+        ghiDoHostLookup(connection);
+    if (connection->state == GHTTPLookupPending)
+        ghiDoLookupPending(connection);
+    if (connection->state == GHTTPConnecting)
+        ghiDoConnecting(connection);
+    if (connection->state == GHTTPSecuringSession)
+        ghiDoSecuringSession(connection);
+    if (connection->state == GHTTPSendingRequest)
+        ghiDoSendingRequest(connection);
+    if (connection->state == GHTTPPosting)
+        ghiDoPosting(connection);
+    if (connection->state == GHTTPWaiting)
+        ghiDoWaiting(connection);
+    if (connection->state == GHTTPReceivingStatus)
+        ghiDoReceivingStatus(connection);
+    if (connection->state == GHTTPReceivingHeaders)
+        ghiDoReceivingHeaders(connection);
+    if (connection->state == GHTTPReceivingFile)
+        ghiDoReceivingFile(connection);
+    if (connection->redirectURL != 0)
+        ghiRedirectConnection(connection);
+    completed = connection->completed;
+    /* A canceled request waits until the socket has nothing more to say. */
+    if (connection->result == GHTTPRequestCancelled && completed == 0) {
+        if (CanReceiveOnSocket(connection->socket) == 0)
+            connection->completed = 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x150) = 1;
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 0) {
-        ghiDoSocketInit(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 1) {
-        ghiDoHostLookup(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 2) {
-        ghiDoLookupPending(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 3) {
-        ghiDoConnecting(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 4) {
-        ghiDoSecuringSession(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 5) {
-        ghiDoSendingRequest(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 6) {
-        ghiDoPosting(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 7) {
-        ghiDoWaiting(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 8) {
-        ghiDoReceivingStatus(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 9) {
-        ReceiveHeaders(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x10) == 0xA) {
-        target_0205d320(arg0);
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x12C) != 0) {
-        ghiRedirectConnection(arg0);
-    }
-    temp_r5 = M2C_FIELD(arg0, s32 *, 0x120);
-    if ((M2C_FIELD(arg0, s32 *, 0x3C) == 0x12) && (temp_r5 == 0)) {
-        if (CanReceiveOnSocket(M2C_FIELD(arg0, s32 *, 0x4C)) == 0) {
-            M2C_FIELD(arg0, s32 *, 0x120) = 1;
-        }
-    }
-    if (M2C_FIELD(arg0, s32 *, 0x120) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x150) = 0;
+    if (connection->completed == 0) {
+        connection->processing = 0;
     } else {
-        ghiHandleStatus(arg0);
-        target_02057464(arg0);
-        target_02057bc0(arg0);
+        ghiHandleStatus(connection);
+        ghiCallCompletedCallback(connection);
+        ghiFreeConnection(connection);
     }
-    return temp_r5;
+    return completed;
 }
-

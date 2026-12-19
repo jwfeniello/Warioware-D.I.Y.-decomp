@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlaySoundOnce main_02005bbc_usa_context
 #define PlaySoundIfEnabled main_02005b84_usa_context
-#define PlaySoundById target_0208e930
+#define NNS_SndArcPlayerStartSeq target_0208e930
 /* NAMES END */
 #include "wwdiy/system.h"
 
-void PlaySoundById();
+void NNS_SndArcPlayerStartSeq();
 
 /* The word block at data_0219f010; the byte at 0xD0 (BSS before the backup
  * device) allows sounds, probably a sound option. */
@@ -24,7 +24,7 @@ void PlaySoundOnce(SoundPlayer *player, int sound) {
     if (player->playing != 0) {
         return;
     }
-    PlaySoundById(player, sound);
+    NNS_SndArcPlayerStartSeq(player, sound);
     player->playing = 1;
 }
 
@@ -33,5 +33,5 @@ void PlaySoundIfEnabled(int player, int sound) {
     if (SOUND_ALLOWED == 0) {
         return;
     }
-    PlaySoundById(player, sound);
+    NNS_SndArcPlayerStartSeq(player, sound);
 }

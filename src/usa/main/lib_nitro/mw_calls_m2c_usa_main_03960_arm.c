@@ -1,85 +1,96 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UnlockMutex_021d4a04 main_0209633c_usa_m2c
-#define InitSoundSystemOnce main_020962f0_usa_m2c
-#define SendSoundCommand17 main_020961f4_usa_m2c
-#define LockMutex_021d4a04 main_02096328_usa_m2c
-#define SendSoundCommand20_02096120 main_02096120_usa_m2c
-#define SendSoundCommand12 main_02095fd4_usa_m2c
-#define SendSoundCommand16 main_0209628c_usa_m2c
-#define SendSoundCommand7 main_02096264_usa_m2c
-#define SendSoundCommand25 main_02096214_usa_m2c
-#define SendSoundCommand6 main_0209623c_usa_m2c
-#define SendWirelessCommand12 main_020960a0_usa_m2c
+#define SNDi_UnlockMutex main_0209633c_usa_m2c
+#define SND_Init main_020962f0_usa_m2c
+#define SND_SetMasterVolume main_020961f4_usa_m2c
+#define SNDi_LockMutex main_02096328_usa_m2c
+#define SND_SetChannelVolume main_02096120_usa_m2c
+#define SND_StartTimer main_02095fd4_usa_m2c
+#define SNDi_SetSurroundDecay main_0209628c_usa_m2c
+#define SNDi_SetTrackParam main_02096264_usa_m2c
+#define SND_SetOutputSelector main_02096214_usa_m2c
+#define SNDi_SetPlayerParam main_0209623c_usa_m2c
+#define SND_SetupAlarm main_020960a0_usa_m2c
 #define PushCommand_impl target_020962ac
-#define InitSoundSystemOnce_bss_021d4a00 target_021d4a00
-#define ClearQuad_02093bcc target_02093bcc
+#define gSndMutex target_021d4a04
+#define gSndInitialized target_021d4a00
+#define OS_InitMutex target_02093bcc
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
 #define SND_CommandInit target_02096350
 #define SND_AlarmInit target_02096a60
 #define SNDi_SetAlarmHandler target_02096ab0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/nitro_libs.h"
 
- ClearQuad_02093bcc();
- OS_LockMutex();
- OS_UnlockMutex();
- PushCommand_impl();
- SND_CommandInit();
- SND_AlarmInit();
-extern M2C_UNK target_021d4a04;
-extern s32 InitSoundSystemOnce_bss_021d4a00;
-s32 SNDi_SetAlarmHandler();
+extern void OS_InitMutex(OSMutex *mutex);
+extern void OS_LockMutex(OSMutex *mutex);
+extern void OS_UnlockMutex(OSMutex *mutex);
+extern void SND_CommandInit(void);
+extern void SND_AlarmInit(void);
+extern int SNDi_SetAlarmHandler(int alarm, void *handler, void *arg);
+extern void PushCommand_impl(int command, u32 value0, u32 value1, u32 value2, u32 value3);
+extern BOOL gSndInitialized;
+extern OSMutex gSndMutex;          /* guards the wave and bank tables */
 
-void UnlockMutex_021d4a04(void) {
-    OS_UnlockMutex(&target_021d4a04);
+void SNDi_UnlockMutex(void) {
+    OS_UnlockMutex(&gSndMutex);
 }
 
-void InitSoundSystemOnce(void) {
-    if (InitSoundSystemOnce_bss_021d4a00 != 0) {
+/* Starts the sound driver of the SDK, once. */
+void SND_Init(void) {
+    if (gSndInitialized) {
         return;
     }
-    InitSoundSystemOnce_bss_021d4a00 = 1;
-    ClearQuad_02093bcc(&target_021d4a04);
+    gSndInitialized = TRUE;
+    OS_InitMutex(&gSndMutex);
     SND_CommandInit();
     SND_AlarmInit();
 }
 
-void SendSoundCommand17(s32 arg0) {
-    PushCommand_impl(0x17, arg0, 0, 0U, 0);
+/* The functions below put one command each into the list that
+ * SND_FlushCommand sends to the ARM7. */
+
+/* Volume of everything, 0 to 127. */
+void SND_SetMasterVolume(int volume) {
+    PushCommand_impl(SND_COMMAND_MASTER_VOLUME, volume, 0, 0, 0);
 }
 
-void LockMutex_021d4a04(void) {
-    OS_LockMutex(&target_021d4a04);
+void SNDi_LockMutex(void) {
+    OS_LockMutex(&gSndMutex);
 }
 
-void SendSoundCommand20_02096120(s32 arg0, s32 arg1, u32 arg2) {
-    PushCommand_impl(0x14, arg0, arg1, arg2, 0);
+/* Volume of single hardware channels; `shift` divides it by 1, 2, 4 or 16. */
+void SND_SetChannelVolume(u32 channels, int volume, int shift) {
+    PushCommand_impl(SND_COMMAND_CHANNEL_VOLUME, channels, volume, shift, 0);
 }
 
-void SendSoundCommand12(s32 arg0, s32 arg1, u32 arg2, s32 arg3) {
-    PushCommand_impl(0xC, arg0, arg1, arg2, arg3);
+/* Starts hardware channels, captures and alarms at the same moment. */
+void SND_StartTimer(u32 channels, u32 captures, u32 alarms, u32 flags) {
+    PushCommand_impl(SND_COMMAND_START_TIMER, channels, captures, alarms, flags);
 }
 
-void SendSoundCommand16(s32 arg0) {
-    PushCommand_impl(0x16, arg0, 0, 0U, 0);
+/* Strength of the "surround" effect, 0 for none. */
+void SNDi_SetSurroundDecay(int decay) {
+    PushCommand_impl(SND_COMMAND_SURROUND_DECAY, decay, 0, 0, 0);
 }
 
-void SendSoundCommand7(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
-    PushCommand_impl(7, arg0 | (arg4 << 0x18), arg1, arg2, arg3);
+/* Writes one field of 1, 2 or 4 bytes of the tracks in `trackMask`. */
+void SNDi_SetTrackParam(int playerNo, u32 trackMask, u32 offset, int value, int size) {
+    PushCommand_impl(SND_COMMAND_TRACK_PARAM, playerNo | (size << 24), trackMask, offset, value);
 }
 
-void SendSoundCommand25(s32 arg0, s32 arg1, u32 arg2, s32 arg3) {
-    PushCommand_impl(0x19, arg0, arg1, arg2, arg3);
+/* Where the left and right output come from, and whether channels 1 and 3
+ * (the captures' own) are heard directly. */
+void SND_SetOutputSelector(int left, int right, int channel1, int channel3) {
+    PushCommand_impl(SND_COMMAND_OUTPUT_SELECTOR, left, right, channel1, channel3);
 }
 
-void SendSoundCommand6(s32 arg0, s32 arg1, u32 arg2, s32 arg3) {
-    PushCommand_impl(6, arg0, arg1, arg2, arg3);
+/* Writes one field of a sequence player. */
+void SNDi_SetPlayerParam(int playerNo, u32 offset, int value, int size) {
+    PushCommand_impl(SND_COMMAND_PLAYER_PARAM, playerNo, offset, value, size);
 }
 
-void SendWirelessCommand12(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
-    PushCommand_impl(0x12, arg0, arg1, arg2, SNDi_SetAlarmHandler(arg0, arg3, arg4));
+/* Sets a sound alarm: `handler` runs after `delay`, then every `period`. */
+void SND_SetupAlarm(int alarm, u32 delay, u32 period, void *handler, void *arg) {
+    PushCommand_impl(SND_COMMAND_SETUP_ALARM, alarm, delay, period, SNDi_SetAlarmHandler(alarm, handler, arg));
 }
-

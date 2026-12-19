@@ -16,7 +16,7 @@
 #define ForgetTouchedKey ov018_021e8f1c_usa_body
 #define SetControlVisibility target_0200ea20
 #define DestructImageBuffer target_01ff81fc
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define SetMotionReverse target_0200ee2c
 #define ConfigureScoreWindow target_021ea214
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
@@ -34,7 +34,7 @@
 #define ShowDefaultBarText target_02039548
 #define PlaySoundEffect target_02005ba4
 #define GetTouchHistoryEntry target_02005950
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define MarkNoteEditorEdited target_021e9834
 #define UpdateTrackIndicatorSprite target_021eb0cc
 /* NAMES END */
@@ -46,7 +46,7 @@ extern unsigned char gTouchInput[];
 void DestructSoundPlayer(void *);
 void DestructSprite(void *);
 void DestructImageBuffer(void *);
-void DestroyArray(void *array, int count, int size, void (*destruct)(void *));
+void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)(void *));
 void DestructDisplayContainer(void *);
 void DestructDisplayContainerBase(void *);
 void SetControlVisibility(void *, int);
@@ -59,7 +59,7 @@ void ReturnMessageBar(void *scene);
 void ShowDefaultBarText(void *scene);
 void PlaySoundEffect(MusicSound *, int);
 unsigned short *GetTouchHistoryEntry(void *touch, int index);
-void MemCopyAsm(const void *source, void *destination, unsigned size);
+void MI_CpuCopy8(const void *source, void *destination, unsigned size);
 void HandleSoundPanelListTouch(NoteEditor *editor, MusicWidget *area);
 void ConfigureScoreWindow(NoteEditor *editor);
 void SetSoundEditorPanelFlags_021e6f48(NoteEditor *editor, int locked);
@@ -88,12 +88,12 @@ extern "C" void RestartPickerDemo(MusicInstrumentPicker *picker) {
  * music scenes. */
 extern "C" MusicInstrumentPicker *DestructInstrumentPicker(MusicInstrumentPicker *picker) {
   DestructSoundPlayer(&picker->sounds[4]);
-  DestroyArray(picker->sounds, 4, sizeof(MusicSound), DestructSoundPlayer);
-  DestroyArray(picker->widgets3EB0, 47, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(picker->sounds, 4, sizeof(MusicSound), DestructSoundPlayer);
+  __cxa_vec_cleanup(picker->widgets3EB0, 47, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&picker->list3DD8);
-  DestroyArray(picker->widgets458, 40, sizeof(MusicWidget), DestructSprite);
+  __cxa_vec_cleanup(picker->widgets458, 40, sizeof(MusicWidget), DestructSprite);
   DestructDisplayContainer(&picker->list380);
-  DestroyArray(picker->images[PICKER_DRUM_PREVIEWS], 14, sizeof(picker->images[0]), DestructImageBuffer);
+  __cxa_vec_cleanup(picker->images[PICKER_DRUM_PREVIEWS], 14, sizeof(picker->images[0]), DestructImageBuffer);
   DestructImageBuffer(picker->images[PICKER_DRUM_ICONS]);
   DestructImageBuffer(picker->images[PICKER_INSTRUMENT_ICONS]);
   DestructImageBuffer(picker->images[PICKER_ICON_BUFFER]);
@@ -178,7 +178,7 @@ extern "C" void KeepMusicSettings(NoteEditor *editor) {
   editor->settingsOpen = 0;
   SetSoundEditorPanelFlags_021e6f48(editor, 0);
   SetControlVisibility(&editor->widgets44D4[3], 1);
-  MemCopyAsm(&editor->backups[2], &editor->backups[0], sizeof(MusicPattern));
+  MI_CpuCopy8(&editor->backups[2], &editor->backups[0], sizeof(MusicPattern));
   MarkNoteEditorEdited(editor);
   ConfigureScoreWindow(editor);
   UpdateTrackIndicatorSprite(editor);

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ErasePointerVectorItem main_02001590_usa_ErasePointerVectorItem
 #define MemClear target_020b68d0
-#define MemMove target_020a8c64
+#define memmove target_020a8c64
 /* NAMES END */
 struct Iter {
   void **position;
@@ -12,7 +12,7 @@ struct Vector {                    /* PointerVector (wwdiy/system.h) */
 };
 extern "C" {
 void MemClear(void *, unsigned);
-void *MemMove(void *, const void *, unsigned);
+void *memmove(void *, const void *, unsigned);
 }
 
 /* std::vector<T *>::erase(position): moves the elements after `position`
@@ -26,7 +26,7 @@ extern "C" void ErasePointerVectorItem(Iter *out, Vector *vector,
   char scratch;
   MemClear(&scratch, 1);
   int after = (int)((char *)(vector->data + vector->size) - (char *)erased) / 4 - 1;
-  MemMove(erased, erased + 1, after * 4);
+  memmove(erased, erased + 1, after * 4);
   --vector->size;
   out->position = erased;
 }

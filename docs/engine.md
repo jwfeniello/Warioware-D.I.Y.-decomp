@@ -1055,7 +1055,7 @@ These are *probably* the voice effects of the microphone recording.
 `PlayMusicOnce` plays the music once, only while the byte at
 0x0219f010 + 0xD0 is set (*probably* a music option).
 `InitSoundStreamHeapAndThread` calls 0x0208beb4 (named
-`ShutdownSoundSystem`) first; the name is *probably* wrong (NNS_SndInit?).
+`NNS_SndInit`) first; the name is *probably* wrong (NNS_SndInit?).
 
 ## Local wireless
 
@@ -1563,9 +1563,9 @@ From the notes; not applied to those files yet.
 - graphics_editor.h `GraphicsTileLayer` and microgame_maker.h
   `MakerTileLayer` are `CanvasTileLayer`; the names "ResizeBuffer",
   "FreeBuffer" and "BurstParticle" in graphics_editor.md are guesses.
-- Library names that fit (not renamed): `BuildWindowControl` (0x020913d4)
-  *probably* G2x_SetBlendAlpha_, `SetDisplayBlendParams` (0x02091418)
-  G2x_SetBlendBrightnessExt_, `EncodeSignedBrightness` (0x0208fe4c)
+- Library names that fit (not renamed): `G2x_SetBlendAlpha_` (0x020913d4)
+  *probably* G2x_SetBlendAlpha_, `G2x_SetBlendBrightnessExt_` (0x02091418)
+  G2x_SetBlendBrightnessExt_, `GXx_SetMasterBrightness_` (0x0208fe4c)
   GXx_SetMasterBrightness_; several NitroSystem OAM and cell animation
   functions in 0x02088000-0x02089b20.
 

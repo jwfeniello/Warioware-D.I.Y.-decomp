@@ -1,64 +1,62 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_AC_SearchAP ov030_0220dfc4_usa_connection_state
+#define SearchEndCheck target_0220e64c
 #define WCM_GetPhase target_020856c0
+#define DWCi_AC_GetPhase target_0220ca70
+#define SearchStart target_0220e204
 #define SearchAround target_0220e254
-#define SearchDifferentChannel target_0220e340
+#define SearchDifferChannel target_0220e340
 #define SearchStealth target_0220e468
 #define DWCi_AC_GetMemPtr target_0220c9b8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef int bool;
-typedef unsigned char undefined;
+#include "wwdiy/dwc_core.h"
 
 extern s32 WCM_GetPhase();
-extern u32 target_0220ca70();
-extern u8 target_0220e204();
+extern u32 DWCi_AC_GetPhase();
+extern u8 SearchStart();
 extern u8 SearchAround();
-extern u8 SearchDifferentChannel();
+extern u8 SearchDifferChannel();
 extern u8 SearchStealth();
-extern u8 target_0220e64c();
-extern void * DWCi_AC_GetMemPtr();
+extern u8 SearchEndCheck();
+extern void *DWCi_AC_GetMemPtr();
 
-int ov030_0220dfc4_usa_connection_state(void)
-
+/* The phases that search. Returns the next phase: 7 once there is an access
+ * point to connect to. */
+int DWCi_AC_SearchAP(void)
 {
-  byte bVar1;
-  undefined *arg0;
-  int uVar2;
-  int iVar3;
-  
-  arg0 = DWCi_AC_GetMemPtr(0x10);
-  uVar2 = target_0220ca70();
-  iVar3 = WCM_GetPhase();
-  if (uVar2 == 2 && iVar3 == 3) {
-    bVar1 = target_0220e204(arg0);
-    uVar2 = (uint)bVar1;
+  u8 next;
+  AcSearchWork *search;
+  int phase;
+  int wcmPhase;
+
+  search = DWCi_AC_GetMemPtr(AC_MEM_SEARCH);
+  phase = DWCi_AC_GetPhase();
+  wcmPhase = WCM_GetPhase();
+  if (phase == AC_PHASE_SEARCH_START && wcmPhase == 3) {
+    next = SearchStart(search);
+    phase = (u32)next;
   }
-  else if (uVar2 == 6) {
-    bVar1 = target_0220e64c(arg0,uVar2);
-    uVar2 = (uint)bVar1;
+  else if (phase == AC_PHASE_SEARCH_END) {
+    next = SearchEndCheck(search,phase);
+    phase = (u32)next;
   }
-  else if (iVar3 == 3 || iVar3 == 6) {
-    bVar1 = target_0220e64c(arg0,uVar2);
-    uVar2 = (uint)bVar1;
-    if (uVar2 != 7) {
-      if (uVar2 == 3) {
-        bVar1 = SearchAround(arg0);
-        uVar2 = (uint)bVar1;
+  else if (wcmPhase == 3 || wcmPhase == 6) {
+    next = SearchEndCheck(search,phase);
+    phase = (u32)next;
+    if (phase != AC_PHASE_CONNECT_START) {
+      if (phase == AC_PHASE_SEARCH_AROUND) {
+        next = SearchAround(search);
+        phase = (u32)next;
       }
-      else if (uVar2 == 4) {
-        bVar1 = SearchDifferentChannel(arg0);
-        uVar2 = (uint)bVar1;
+      else if (phase == AC_PHASE_SEARCH_DIFFER_CHANNEL) {
+        next = SearchDifferChannel(search);
+        phase = (u32)next;
       }
-      else if (uVar2 == 5) {
-        bVar1 = SearchStealth(arg0);
-        uVar2 = (uint)bVar1;
+      else if (phase == AC_PHASE_SEARCH_STEALTH) {
+        next = SearchStealth(search);
+        phase = (u32)next;
       }
     }
   }
-  return uVar2;
+  return phase;
 }

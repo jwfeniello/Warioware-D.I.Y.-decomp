@@ -13,7 +13,7 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
 #define SetWidgetListVisibility target_020116a4
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define ShowKeyboardRandomButton target_0203cd4c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetKeyboardPage target_0203b2b8
@@ -35,7 +35,7 @@ extern SceneCallback gNoCallback;
 void PickRandomMessageFromBank55(), SetRomDirectory(u8 *),
     LoadPaletteFileForTarget(PaletteBuffer *, int, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
     LoadScreenTilemap(BgLayer *, u8 *, int, int), SetWidgetListVisibility(SceneList *, int),
-    MemFill32(int, u8 *, int), LoadKeyboard(Keyboard *, int, int, int, int),
+    MIi_CpuClearFast(int, u8 *, int), LoadKeyboard(Keyboard *, int, int, int, int),
     ShowKeyboardRandomButton(Keyboard *, int), SetSpriteAnimationIndex(u8 *, int),
     SetControlVisibility(void *, int), SetKeyboardPage(Keyboard *, int),
     ResetKeyboardResult(Keyboard *), SetKeyboardText(Keyboard *, u8 *),
@@ -74,7 +74,7 @@ extern "C" void OpenBrandKeyboard(CompanyScene *s) {
   SetControlVisibility(&s->classSprites[0], 1);
   SetControlVisibility(&s->classSprites[1], 1);
   SetControlVisibility(&s->classSprites[2], 1);
-  MemFill32(0, s->brand, COMPANY_BRAND_SIZE);
+  MIi_CpuClearFast(0, s->brand, COMPANY_BRAND_SIZE);
   s->keyboard.list.receiver = (u8 *)static_cast<Secondary *>((Scene *)s);
   LoadKeyboard(&s->keyboard, KEYBOARD_FIRST_TILE, 9, 104, 52);
   s->keyboard.allowBlank = 0;

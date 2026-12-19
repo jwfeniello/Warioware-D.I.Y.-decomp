@@ -586,7 +586,7 @@ different code:
 - **Run-time division.** Digit code keeps `_s32_div_f` and reads the
   remainder from the 64-bit result; `%` is inlined.
 - **Prototypes.** Several scene constructors need the constructors they
-  pass to `ConstructArrayElements` declared without prototypes (or
+  pass to `__cxa_vec_ctor` declared without prototypes (or
   returning int); with prototypes the address loads are scheduled
   differently.
 - **Link names.** Classes named after addresses (`Object_0200ea20`, ...) are

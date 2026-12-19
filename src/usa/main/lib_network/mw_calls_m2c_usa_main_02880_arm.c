@@ -1,107 +1,123 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SBFreeDeadList main_0207446c_usa_m2c
+#define ServerBrowserGetServer main_02074314_usa_m2c
 #define SBServerListCleanup main_02074e7c_usa_m2c
+#define IncomingListParseServer main_02075420_usa_m2c
 #define ArrayFree target_0204f7b8
+#define SBRefStrHashCleanup target_020736bc
+#define SBServerFree target_020736fc
 #define SBServerListAppendServer target_0207432c
+#define SBServerListNth target_02074458
 #define SBServerListClear target_020744c4
 #define SBServerListDisconnect target_02074e18
 #define ParseServerIPPort target_020750d8
+#define gSBTerminatorAddress target_020c7020
 #define ServerSizeForFlags target_02074f50
 #define FullRulesPresent target_02074f7c
 #define AllKeysPresent target_02075000
 #define ParseServer target_02075148
+#define SBServerGetNext target_02073920
 #define SBAllocServer target_02073f78
+#define SBIsNullServer target_02074050
 #define memcmp target_020a8d1c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* GameSpy serverbrowsing: the list of servers and what the master server
+ * sends about each. */
+#include "wwdiy/net_stack.h"
 
- ArrayFree();
- target_020736bc();
- target_020736fc();
- SBServerListAppendServer();
- target_02074458();
- SBServerListClear();
- SBServerListDisconnect();
- ParseServerIPPort();
-extern M2C_UNK target_020c7020;
-extern s32 ServerSizeForFlags();
-extern s32 FullRulesPresent();
-extern s32 AllKeysPresent();
-extern s32 ParseServer();
-s32 target_02073920();
-s32 SBAllocServer();
-s32 target_02074050();
-s32 memcmp();
+int ArrayFree();
+int SBRefStrHashCleanup();
+int SBServerFree();
+int SBServerListAppendServer();
+int SBServerListNth();
+int SBServerListClear();
+int SBServerListDisconnect();
+int ParseServerIPPort();
+extern u8 gSBTerminatorAddress[];
+extern int ServerSizeForFlags();
+extern int FullRulesPresent();
+extern int AllKeysPresent();
+extern int ParseServer();
+SBServer *SBServerGetNext();
+SBServer *SBAllocServer();
+int SBIsNullServer();
+int memcmp();
 
-void main_0207446c_usa_m2c(void *arg0) {
-    s32 sp0;
-    s32 var_r5;
+/* What IncomingListParseServer returns when it used no bytes. */
+#define SB_PARSE_INCOMPLETE 0
+#define SB_PARSE_LAST_SERVER (-1)
+#define SB_PARSE_NO_MEMORY (-2)
 
-    var_r5 = M2C_FIELD(arg0, s32 *, 0x7D8);
-    if (var_r5 == 0) {
+/* Frees the servers that were removed from the list. */
+void SBFreeDeadList(SBServerList *list) {
+    SBServer *server;
+    SBServer *next;
+
+    next = list->deadList;
+    if (next == 0) {
         return;
     }
-    sp0 = var_r5;
-    if (var_r5 != 0) {
+    server = next;
+    if (next != 0) {
         do {
-            var_r5 = target_02073920(var_r5);
-            target_020736fc(&sp0);
-            sp0 = var_r5;
-        } while (var_r5 != 0);
+            next = SBServerGetNext(next);
+            SBServerFree(&server);
+            server = next;
+        } while (next != 0);
     }
-    M2C_FIELD(arg0, s32 *, 0x7D8) = 0;
+    list->deadList = 0;
 }
 
-void main_02074314_usa_m2c(s32 arg0) {
-    target_02074458(arg0 + 0x4C);
+/* Server number `index` of the list (the result is passed on). */
+void ServerBrowserGetServer(SBServerBrowser *browser) {
+    SBServerListNth(&browser->list);
 }
 
-void SBServerListCleanup(void *arg0) {
+/* Leaves the master server and frees everything the list holds. */
+void SBServerListCleanup(SBServerList *list) {
     SBServerListDisconnect();
-    SBServerListClear(arg0);
-    target_020736bc(arg0);
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+    SBServerListClear(list);
+    SBRefStrHashCleanup(list);
+    if (list->servers != 0) {
         ArrayFree();
     }
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    list->servers = 0;
 }
 
-s32 main_02075420_usa_m2c(void *arg0, u8 *arg1, s32 arg2) {
-    s32 sp8;
-    u16 sp4;
-    s32 temp_r0;
-    s32 temp_r4;
-    s32 temp_r7;
-    u8 temp_r8;
+/* Reads one server from the bytes received and adds it to the list. Returns
+ * the number of bytes used, or one of SB_PARSE_*: more bytes are needed, the
+ * address that ends the list came, or the server could not be allocated. */
+int IncomingListParseServer(SBServerList *list, u8 *data, int length) {
+    u32 ip;
+    u16 port;
+    int fixedSize;
+    int used;
+    SBServer *server;
+    u8 flags;
 
-    if (arg2 < 1) {
-        return 0;
+    if (length < 1) {
+        return SB_PARSE_INCOMPLETE;
     }
-    temp_r8 = *arg1;
-    temp_r0 = ServerSizeForFlags(temp_r8);
-    if (arg2 < temp_r0) {
-        return 0;
+    flags = *data;
+    fixedSize = ServerSizeForFlags(flags);
+    if (length < fixedSize) {
+        return SB_PARSE_INCOMPLETE;
     }
-    if ((temp_r8 & 0x40) && (AllKeysPresent(arg0, arg1 + temp_r0, arg2 - temp_r0) == 0)) {
-        return 0;
+    if ((flags & SB_FLAG_HAS_KEYS) && (AllKeysPresent(list, data + fixedSize, length - fixedSize) == 0)) {
+        return SB_PARSE_INCOMPLETE;
     }
-    if ((temp_r8 & 0x80) && (FullRulesPresent(arg1 + temp_r0, arg2 - temp_r0) == 0)) {
-        return 0;
+    if ((flags & SB_FLAG_HAS_FULL_RULES) && (FullRulesPresent(data + fixedSize, length - fixedSize) == 0)) {
+        return SB_PARSE_INCOMPLETE;
     }
-    if (memcmp(arg1 + 1, &target_020c7020, 4) == 0) {
-        return -1;
+    if (memcmp(data + 1, gSBTerminatorAddress, 4) == 0) {
+        return SB_PARSE_LAST_SERVER;
     }
-    ParseServerIPPort(arg0, arg1, arg2, &sp8, &sp4);
-    temp_r7 = SBAllocServer(arg0, sp8, sp4);
-    if (target_02074050() != 0) {
-        return -2;
+    ParseServerIPPort(list, data, length, &ip, &port);
+    server = SBAllocServer(list, ip, port);
+    if (SBIsNullServer() != 0) {
+        return SB_PARSE_NO_MEMORY;
     }
-    temp_r4 = ParseServer(arg0, temp_r7, arg1, arg2, 1);
-    SBServerListAppendServer(arg0, temp_r7);
-    return temp_r4;
+    used = ParseServer(list, server, data, length, 1);
+    SBServerListAppendServer(list, server);
+    return used;
 }
-

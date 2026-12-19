@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenShipPageAfterFade ov016_021e2688_usa_point_update
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define JumpObjectMotionToEnd target_0200e360
 #define gShipFiles target_021e419c
 #define str_Menu_Ship target_021e6108
@@ -20,12 +20,12 @@
 extern unsigned char gShipFiles[];
 #define SHIP_FILE_SHIPB1 0x1C
 extern SceneCallback gShipCallbacks[];
-/* The C++ type descriptors DynamicCast converts between (gTypeInfoCDisplayObject and
+/* The C++ type descriptors __dynamic_cast converts between (gTypeInfoCDisplayObject and
  * typeinfo_CDisplayObjectFade, probably the fade's class). */
 extern int target_020c0544;
 extern int target_020c0570;
 extern unsigned char str_Menu_Ship[];  /* "Menu/Ship" */
-SceneFade *DynamicCast(SceneFade *, int *, int *, int);
+SceneFade *__dynamic_cast(SceneFade *, int *, int *, int);
 unsigned int JumpObjectMotionToEnd(void *);
 void SetRomDirectory(unsigned char *);
 void LoadCharacterGraphicsFile(int, char *, int, int);
@@ -47,7 +47,7 @@ void OpenShipPageAfterFade(ShipScreen *ship, SceneFade *fade) {
     SetRomDirectory(str_Menu_Ship);
     ship->base.control.flags &= ~SCENE_CONTROL_LOCKED;
     if (fade != NULL) {
-        fade = DynamicCast(fade, &target_020c0544, &target_020c0570, -1);
+        fade = __dynamic_cast(fade, &target_020c0544, &target_020c0570, -1);
     }
     if (fade != NULL) {
         page = ship->nextPage;

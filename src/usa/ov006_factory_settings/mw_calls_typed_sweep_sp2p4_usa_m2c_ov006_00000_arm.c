@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructFactoryScene ov006_021de4e0_usa_m2c_sweep_sp2p4_byte
 #define ConstructDisplayContainerB target_0200feb4
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructSpriteB target_02011758
 #define DestructSprite target_02012898
 #define ConstructTilemap target_02008c18
@@ -30,7 +30,7 @@
  ConstructSceneBase();
  ConstructSavingWindow();
  ConstructKeyboard();
- ConstructArrayElements();
+ __cxa_vec_ctor();
 extern int ConstructSpriteB;
 extern int DestructSprite;
 /* data_ov006_021e18e4: the vtables the base class constructor and
@@ -55,19 +55,19 @@ FactoryScene *ConstructFactoryScene(FactoryScene *scene) {
     ConstructTilemap(scene->windowFrames[0]);
     ConstructTilemap(scene->windowFrames[1]);
     ConstructDisplayContainerB(&scene->menuList);
-    ConstructArrayElements(scene->menuItems, 7, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(scene->menuItems, 7, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&scene->brandList);
-    ConstructArrayElements(scene->brandSprites, 6, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(scene->brandSprites, 6, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&scene->soundList);
-    ConstructArrayElements(scene->soundOptions, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(scene->soundOptions, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&scene->micList);
-    ConstructArrayElements(&scene->micMeter, 1, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(&scene->micMeter, 1, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&scene->eraseList);
-    ConstructArrayElements(scene->eraseSprites, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(scene->eraseSprites, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&scene->buttonList);
-    ConstructArrayElements(scene->buttons, 4, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(scene->buttons, 4, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayContainerB(&scene->titleList);
-    ConstructArrayElements(scene->titleSprites, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    __cxa_vec_ctor(scene->titleSprites, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayObjectB(&scene->widget51E0);
     ConstructSavingWindow(&scene->promptSprite);
     ConstructDisplayFade(&scene->fade);

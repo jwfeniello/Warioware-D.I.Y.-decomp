@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMusicArrangeScene ov013_021de4e0_usa_m2c_sweep_sp2p4_natural
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructSpriteB target_02011758
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
@@ -45,7 +45,7 @@ int ConstructSavingWindow();
 int ConstructKeyboard();
 int ConstructMask();
 int ConstructEventProc();
-int ConstructArrayElements();
+int __cxa_vec_ctor();
 int ConstructDisplayButton();
 int DestructDisplayButton();
 /* The vtables of the scene, its virtual base and its control, and the
@@ -67,42 +67,42 @@ void *ConstructMusicArrangeScene(RecordHome *home) {
     ConstructImageBuffer(&home->windowImage);
     ConstructTilemap(home->windowFrame);
     ConstructTilemap(home->windowFrameAlt);
-    ConstructArrayElements(home->pageBackgrounds, RECORD_HOME_PAGES, sizeof(home->pageBackgrounds[0]),
+    __cxa_vec_ctor(home->pageBackgrounds, RECORD_HOME_PAGES, sizeof(home->pageBackgrounds[0]),
                            ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(home->trackSounds, MUSIC_MELODIC_TRACKS, sizeof(MusicSound),
+    __cxa_vec_ctor(home->trackSounds, MUSIC_MELODIC_TRACKS, sizeof(MusicSound),
                            ConstructSoundPlayer, DestructSoundPlayer);
     ConstructSoundPlayer(&home->rhythmSound);
     ConstructSoundPlayer(&home->effectSound);
     ConstructSoundPlayer(&home->sound2580);
     ConstructRadioButtonContainer(&home->pageTabGroup);
-    ConstructArrayElements(home->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab),
+    __cxa_vec_ctor(home->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab),
                            ConstructDisplayButton, DestructDisplayButton);
     ConstructDisplayContainerB(&home->menuList);
-    ConstructArrayElements(home->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite),
+    __cxa_vec_ctor(home->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->barList);
-    ConstructArrayElements(home->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite),
+    __cxa_vec_ctor(home->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->titleList);
-    ConstructArrayElements(home->titleSprites, 2, sizeof(RecordHomeSprite),
+    __cxa_vec_ctor(home->titleSprites, 2, sizeof(RecordHomeSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->makeList);
-    ConstructArrayElements(&home->makeButton, 1, sizeof(RecordHomeSprite),
+    __cxa_vec_ctor(&home->makeButton, 1, sizeof(RecordHomeSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->editList);
-    ConstructArrayElements(home->editButtons, 2, sizeof(RecordHomeSprite),
+    __cxa_vec_ctor(home->editButtons, 2, sizeof(RecordHomeSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->nameList);
-    ConstructArrayElements(&home->nameButton, 1, sizeof(RecordHomeSprite),
+    __cxa_vec_ctor(&home->nameButton, 1, sizeof(RecordHomeSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->topList);
-    ConstructArrayElements(home->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite),
+    __cxa_vec_ctor(home->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->timeList);
-    ConstructArrayElements(home->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite),
+    __cxa_vec_ctor(home->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&home->patternList);
-    ConstructArrayElements(home->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite),
+    __cxa_vec_ctor(home->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite),
                            ConstructSpriteB, DestructSprite);
     ConstructSavingWindow(&home->savingWindow);
     ConstructDisplayFade(&home->fade);

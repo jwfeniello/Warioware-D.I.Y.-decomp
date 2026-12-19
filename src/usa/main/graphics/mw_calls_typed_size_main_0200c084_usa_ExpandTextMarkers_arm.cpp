@@ -2,9 +2,9 @@
 #define ExpandTextMarkers main_0200c084_usa_ExpandTextMarkers
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
-#define MemCopyBytes target_020a8c44
+#define memcpy target_020a8c44
 #define GetUtf8SequenceLength target_020011ec
-#define Strlen_020ab40c target_020ab40c
+#define strlen target_020ab40c
 #define strcpy target_020ab428
 #define strncpy target_020ab4f0
 /* NAMES END */
@@ -12,11 +12,11 @@
 typedef unsigned char u8;
 extern "C" {
 u8 *AllocWithFlags(unsigned, int);
-void FreeHeapLocked(void *), MemCopyBytes(void *, const void *, unsigned);
+void FreeHeapLocked(void *), memcpy(void *, const void *, unsigned);
 int GetUtf8SequenceLength(const u8 *);
 }
 extern "C" {
-unsigned Strlen_020ab40c(const u8 *);
+unsigned strlen(const u8 *);
 u8 *strcpy(u8 *, const u8 *);
 void *strncpy(void *, const void *, unsigned);
 }
@@ -42,11 +42,11 @@ extern "C" u8 *ExpandTextMarkers(MessageText *message, const u8 *text) {
         int index = tag[TEXT_TAG_ARG0];
         if (index >= 0 && index < MESSAGE_ARGS && message->args[index]) {
           strcpy(out, message->args[index]);
-          out += Strlen_020ab40c(message->args[index]);
+          out += strlen(message->args[index]);
           *out = 0;
         }
       } else {
-        MemCopyBytes(out, tag, length);
+        memcpy(out, tag, length);
         out += length;
         *out = 0;
       }

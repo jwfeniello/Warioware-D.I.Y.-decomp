@@ -4,7 +4,7 @@
 #define gSaveManagerHigh target_021cad24
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define GetObjectFrameTiles_02031498 target_02031498
 #define GetObjectArtFrameCount target_02031458
 #define GetSpriteTileNumber target_0200aa84
@@ -19,7 +19,7 @@ extern u8 gSaveManagerHigh[];
  * to. */
 extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
 extern int gMakerObject;
-u8 *DynamicCast(u8 *object, u8 *fromType, u8 *toType, int);
+u8 *__dynamic_cast(u8 *object, u8 *fromType, u8 *toType, int);
 u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int animation, int frame);
 int GetObjectArtFrameCount(u8 *game, int object, int animation), GetSpriteTileNumber(u8 *image);
 void WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles),
@@ -39,7 +39,7 @@ void WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles),
 extern "C" void CycleObjectAnimationPreview(MicrogameMaker *scene, MakerWidget *preview) {
   MakerWidget *control = preview;
   if (control)
-    control = (MakerWidget *)DynamicCast((u8 *)control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    control = (MakerWidget *)__dynamic_cast((u8 *)control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   if (!control)
     return;
   u8 **game = (u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET);

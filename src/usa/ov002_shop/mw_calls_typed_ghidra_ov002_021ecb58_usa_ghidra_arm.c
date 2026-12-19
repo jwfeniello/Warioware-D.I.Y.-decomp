@@ -7,7 +7,7 @@
 #define gShopVolumeByIndex target_021ed43c
 #define NNS_SndPlayerSetVolume target_0208c368
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 /* NAMES END */
 typedef unsigned int u32;
@@ -26,7 +26,7 @@ extern u8 gShopPanByIndex[];   /* pan by index, {-64, -32, 0, 32, 64} */
 extern u8 gShopVolumeByIndex[];   /* volume by index, {0, 32, 64, 96, 127} */
 extern void NNS_SndPlayerSetVolume();
 extern void NNS_SndPlayerSetTrackPitch();
-extern void SndPlayerSetTrackPan();
+extern void NNS_SndPlayerSetTrackPan();
 extern void NNS_SndPlayerSetTempoRatio();
 
 /* ShopScene.sound2EA5C, the drums' sound handle (wwdiy/shop.h). */
@@ -50,7 +50,7 @@ void PlayPreviewDrum(undefined *scene,undefined *song,undefined *pattern,int pla
   NNS_SndArcPlayerStartSeqArcEx((int)DRUM_HANDLE(scene),player,-1,-1,DRUM_ARCHIVE,(uint)(byte)pattern[0x10e] * KIT_DRUMS + drum);
   pan = pattern[0x109];
   NNS_SndPlayerSetVolume(DRUM_HANDLE(scene),(&(*(u8 *)gShopVolumeByIndex))[(byte)pattern[0x104]]);
-  SndPlayerSetTrackPan(DRUM_HANDLE(scene),0xffff,(int)(char)(&(*(u8 *)gShopPanByIndex))[pan]);
+  NNS_SndPlayerSetTrackPan(DRUM_HANDLE(scene),0xffff,(int)(char)(&(*(u8 *)gShopPanByIndex))[pan]);
   if ((byte)song[1] == 0xffffffff) {
     bpm = 0x78;
   }

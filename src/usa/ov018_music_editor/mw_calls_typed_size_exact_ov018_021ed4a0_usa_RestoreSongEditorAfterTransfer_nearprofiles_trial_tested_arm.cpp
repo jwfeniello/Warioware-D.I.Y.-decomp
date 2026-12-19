@@ -20,7 +20,7 @@
 #define gArrangementCallbacks target_0220a244
 #define IsPatternInUse target_021ed3c8
 #define ShowPromptSingleA target_02038514
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define ClearGame target_0202e7c0
 #define DrawPromptTextLayer target_02038ca0
 #define SizePromptToText target_020388fc
@@ -59,7 +59,7 @@ extern int gArrangementSelectedSlot;              /* selected slot */
 u8 *GetMessageString(u8 *, int);
 int IsCreationHeaderValid(u8 *), IsPatternInUse(MusicSong *, int);
 void ShowPromptSingleA(ArrangementScene *, Binding, Binding),
-    MemCopyAsm(void *source, void *destination, unsigned size),
+    MI_CpuCopy8(void *source, void *destination, unsigned size),
     CopySongPattern(MusicSong *, u8 *, int, int), ClearGame(u8 *),
     DrawPromptTextLayer(ArrangementScene *, u8 *, u8 *),
     SizePromptToText(ArrangementScene *, MusicImage *, u8 *, int, int, int, int, int),
@@ -97,7 +97,7 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(ArrangementScene *scene)
     if (*(s32 *)(gSaveManagerHigh + 0xB0C) == 0) {
       record = gSaveWorkBuffer;
       if (IsCreationHeaderValid(record) != 0) {
-        MemCopyAsm(gArrangementOwnSong, scene->undoSong, sizeof(MusicSong));
+        MI_CpuCopy8(gArrangementOwnSong, scene->undoSong, sizeof(MusicSong));
         scene->undoAvailable = 1;
         CopySongPattern(gArrangementOwnSong, gShopGameSong, 0, gArrangementSelectedSlot);
         target_021a2c20 = target_021a2c08;

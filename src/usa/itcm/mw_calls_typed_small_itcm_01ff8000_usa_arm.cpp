@@ -14,10 +14,10 @@
 #define gCanvasSurfaceVtable target_020bffcc
 #define FreeHeapLocked target_0200274c
 #define GetGraphicsTileBase target_02008ac0
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define SeedMicrogameRandomState target_01ff813c
 #define ResetMicrogameObjectState target_01ff90e4
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 typedef unsigned int u32;
@@ -27,8 +27,8 @@ void SeedMicrogameRandomState(RandomState *random, u32 seed);
 void ResetMicrogameObjectState(MicrogameObject *object);
 void FreeHeapLocked(void *block);
 int GetGraphicsTileBase(int target);
-void MemCopy32(int source, int dest, int size);
-void DestroyArray(void *array, int count, int size, void (*destruct)(MicrogameObject *));
+void MIi_CpuCopyFast(int source, int dest, int size);
+void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)(MicrogameObject *));
 void target_01ff90e0(MicrogameObject *object);   /* DestructMicrogameObject, below */
 extern void *gCanvasSurfaceVtable[];                  /* the vtable of the canvas surfaces */
 
@@ -118,9 +118,9 @@ void CpuCopyCanvasRangeToVram(CanvasSurface *surface, int target, int offset, in
 
   if (pixels != 0) {
     if (target & GRAPHICS_MAIN_ENGINE)
-      MemCopy32(offset + pixels, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_SUB_ENGINE), size);
+      MIi_CpuCopyFast(offset + pixels, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_SUB_ENGINE), size);
     if (target & GRAPHICS_SUB_ENGINE)
-      MemCopy32(offset + pixels, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_MAIN_ENGINE), size);
+      MIi_CpuCopyFast(offset + pixels, vramOffset + GetGraphicsTileBase(target & ~GRAPHICS_MAIN_ENGINE), size);
   }
 }
 
@@ -139,7 +139,7 @@ void DestructMicrogameObject(MicrogameObject *object)
 /* Destructor of a running microgame. */
 MicrogameRuntime *DestructMicrogameRuntime(MicrogameRuntime *runtime)
 {
-  DestroyArray(runtime->objects, MICROGAME_OBJECTS, sizeof(MicrogameObject), target_01ff90e0);
+  __cxa_vec_cleanup(runtime->objects, MICROGAME_OBJECTS, sizeof(MicrogameObject), target_01ff90e0);
   return runtime;
 }
 

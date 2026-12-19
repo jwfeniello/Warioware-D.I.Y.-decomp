@@ -1,22 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HaltForever main_02094ec0_usa_ghidra
-#define DisableIrq target_02094b6c
+#define OS_Terminate main_02094ec0_usa_ghidra
+#define OS_DisableInterrupts target_02094b6c
 #define OS_Halt target_02094ed0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/nitro_libs.h"
 
-typedef int bool;
-#define true 1
-extern s32 DisableIrq();
-extern s32 OS_Halt();
+extern u32 OS_DisableInterrupts(void);
+extern void OS_Halt(void);
 
-int HaltForever(void)
-
-{
-  do {
-    DisableIrq();
-    OS_Halt();
-  } while( true );
+/* Stops the program for good; the library does this on fatal errors. */
+void OS_Terminate(void) {
+    do {
+        OS_DisableInterrupts();
+        OS_Halt();
+    } while (TRUE);
 }
-

@@ -1,45 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_checkTagPost ov030_02245c0c_usa_refined
 #define NHTTPi_memfind target_02248cfc
+#define str_t9Sf4yfjf1RtvDu3AA target_0224f010
 #define incAscii target_02245bd8
 /* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#define BOUNDARY ((HttpRequest *)request)->boundary
 
-extern s8 target_0224f023;
-s32 NHTTPi_memfind(s32, s32, s8 *, s32);
-s8 incAscii(u8);
+/* Makes sure the boundary of a multipart post does not occur in `value`:
+ * counts its last characters on until it does not. Returns 0 when every
+ * boundary occurs. (`request` is a HttpRequest; with that type the registers
+ * differ.) */
+int NHTTPi_checkTagPost(void *request, const char *value, int length)
+{
+    int index;
+    s8 character;
+    const s8 *first;
+    s8 *place;
 
-s32 ov030_02245c0c_usa_refined(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_r11;
-    s8 var_r5;
-    s8 *var_r6;
-    void *temp_r7;
-
-    if (NHTTPi_memfind(arg1, arg2, arg0 + 0x46, 0x12) < 0) {
+    if (NHTTPi_memfind(value, length, BOUNDARY + 2, HTTP_BOUNDARY_LENGTH - 2) < 0) {
         return 1;
     }
-    var_r6 = &target_0224f023;
-    var_r11 = 0x13;
-loop_3:
-    temp_r7 = arg0 + var_r11;
-    var_r5 = M2C_FIELD(temp_r7, s8 *, 0x44);
-loop_4:
-    var_r5 = incAscii((u8) var_r5);
-    M2C_FIELD(temp_r7, s8 *, 0x44) = var_r5;
-    if (var_r5 != *var_r6) {
-        if (NHTTPi_memfind(arg1, arg2, arg0 + 0x46, 0x12) < 0) {
-            return 1;
+    first = &str_t9Sf4yfjf1RtvDu3AA[HTTP_BOUNDARY_LENGTH - 1];
+    index = HTTP_BOUNDARY_LENGTH - 1;
+    do {
+        place = request + index;
+        character = place[0x44]; /* BOUNDARY[index] */
+        for (;;) {
+            character = incAscii((u8)character);
+            place[0x44] = character;
+            if (character == *first) {
+                break;
+            }
+            if (NHTTPi_memfind(value, length, BOUNDARY + 2, HTTP_BOUNDARY_LENGTH - 2) < 0) {
+                return 1;
+            }
         }
-        goto loop_4;
-    }
-    var_r11 -= 1;
-    var_r6 -= 1;
-    if (var_r11 < 2) {
-        return 0;
-    }
-    goto loop_3;
+        index -= 1;
+        first -= 1;
+    } while (index >= 2);
+    return 0;
 }
-

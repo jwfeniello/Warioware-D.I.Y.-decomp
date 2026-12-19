@@ -39,7 +39,7 @@ struct Object_0200feb4 { void method_0200feb4(); };       /* ConstructDisplayCon
 struct Object_02011f90 { void method_02011f90(); };       /* ConstructDisplayFade */
 struct Object_02005b54 { void method_02005b54(); };       /* ConstructSoundPlayer */
 struct Object_020346c0 { void method_020346c0(); };       /* ConstructTempoTiming */
-struct Object_020b5f70 {                                  /* ConstructArrayElements */
+struct Object_020b5f70 {                                  /* __cxa_vec_ctor */
     void method_020b5f70(s32 count, s32 size, s32 construct, s32 destruct);
 };
 #define CONSTRUCT_TASK(object) ((Object_0200138c *)(object))->method_0200138c()

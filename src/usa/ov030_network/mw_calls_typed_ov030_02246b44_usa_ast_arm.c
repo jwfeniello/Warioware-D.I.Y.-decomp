@@ -1,41 +1,36 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetRequestQueue target_02245d60
+#define NHTTP_SendRequestAsync ov030_02246b44_usa_ast
+#define gNhttpError target_02255850
+#define NHTTPi_lockReqList target_02245f6c
+#define NHTTPi_setReqQueue target_02245d60
+#define NHTTPi_kickCommThread target_02246050
+#define NHTTPi_unlockReqList target_02245f80
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/dwc_move.h"
 
-extern s32 SetRequestQueue();
-extern s32 target_02245f6c();
-extern s32 target_02245f80();
-extern s32 target_02255850;
-void target_02246050();
-
-s32 ov030_02246b44_usa_ast(void *arg0)
+/* Sends a request: puts it into the queue and wakes the thread. Returns its
+ * ID, or -1 for one that was sent before, a post without data or without
+ * memory. */
+int NHTTP_SendRequestAsync(HttpRequest *request)
 {
-  s32 temp_r0;
-  if ((*((s32 *) (((u8 *) arg0) + 0))) != 0)
-  {
-    target_02255850 = 0xB;
-    return -1;
-  }
-  if (((*((s32 *) (((u8 *) arg0) + 0x40))) == 1) && ((*((s32 *) (((u8 *) arg0) + 0x38))) == 0))
-  {
-    target_02255850 = 0xB;
-    return -1;
-  }
-  target_02245f6c();
-  temp_r0 = SetRequestQueue(arg0);
-  if (!(temp_r0 < 0))
-  {
-    *((s32 *) (((u8 *) arg0) + 0)) = 1;
-    target_02246050();
-  }
-  else
-  {
-    target_02255850 = 1;
-  }
-  target_02245f80();
-  return temp_r0;
-}
+    int id;
 
+    if (request->sent != 0) {
+        gNhttpError = NHTTP_ERROR_PARAMETER;
+        return -1;
+    }
+    if (request->method == NHTTP_POST && request->posts == 0) {
+        gNhttpError = NHTTP_ERROR_PARAMETER;
+        return -1;
+    }
+    NHTTPi_lockReqList();
+    id = NHTTPi_setReqQueue(request);
+    if (!(id < 0)) {
+        request->sent = 1;
+        NHTTPi_kickCommThread();
+    } else {
+        gNhttpError = NHTTP_ERROR_MEMORY;
+    }
+    NHTTPi_unlockReqList();
+    return id;
+}

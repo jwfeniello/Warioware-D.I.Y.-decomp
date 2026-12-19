@@ -1,18 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MemRChr main_020a8cf0_usa_MemRChr
+#define __memrchr main_020a8cf0_usa_MemRChr
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "wwdiy/nitro_libs.h"
 
-// memrchr: last occurrence of byte c in the first n bytes of s, or null.
-extern "C" void *MemRChr(const void *s, int c, u32 n) {
-    u8 ch = (u8)c;
-    const u8 *p = (const u8 *)s + n;
-    if (n != 0) {
+/* The last byte with this value, or NULL; fwrite looks for line ends with it. */
+extern "C" void *__memrchr(const void *data, int value, u32 size) {
+    u8 wanted = (u8)value;
+    const u8 *position = (const u8 *)data + size;
+
+    if (size != 0) {
         do {
-            if (*--p == ch)
-                return (void *)p;
-        } while (--n);
+            if (*--position == wanted) {
+                return (void *)position;
+            }
+        } while (--size);
     }
-    return 0;
+    return NULL;
 }

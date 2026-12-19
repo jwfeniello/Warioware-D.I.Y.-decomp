@@ -2,7 +2,7 @@
 #define IsCreationHeaderChecksumValid main_0202d95c_usa_refined
 #define ByteChecksum target_0202d3e8
 #define FreeHeapLocked target_0200274c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define AllocWithFlags target_02002730
 /* NAMES END */
 #include "wwdiy/save.h"
@@ -12,7 +12,7 @@ typedef int s32;
 #define FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 s32 FreeHeapLocked();
-s32 MemCopyAsm();       /* (source, destination, size) */
+s32 MI_CpuCopy8();       /* (source, destination, size) */
 s32 ByteChecksum();     /* (data, size) */
 void *AllocWithFlags();
 
@@ -28,7 +28,7 @@ s32 IsCreationHeaderChecksumValid(CreationHeader *creation, void *scratch) {
     if (copy == NULL) {
         copy = AllocWithFlags(SAVE_HEADER_SIZE, 0);
     }
-    MemCopyAsm(creation, copy, SAVE_HEADER_SIZE);
+    MI_CpuCopy8(creation, copy, SAVE_HEADER_SIZE);
     FIELD(copy, s32 *, OFFSET_OF(CreationHeader, headerChecksum)) = 0;
     FIELD(copy, s32 *, OFFSET_OF(CreationHeader, bodyChecksum)) = 0;
     FIELD(copy, s32 *, OFFSET_OF(CreationHeader, packedSize)) = 0;

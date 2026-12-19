@@ -1,114 +1,118 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ProcessWdsInfo ov030_0220f920_usa_ProcessWdsInfo
-#define MemCopyAsm target_020956d8
+#define DWC_AC_ProcessGetWDSInfo ov030_0220f920_usa_ProcessWdsInfo
+#define gWdsScan target_02252738
+#define MI_CpuCopy8 target_020956d8
 #define WDS_End target_0220f630
 #define OS_GetTick target_02094654
+#define WDS_Initialize_CB target_0220fd04
+#define WDS_StartScan_CB target_0220fd18
+#define WDS_EndScan_CB target_0220fd2c
+#define WDS_End_CB target_0220fd40
+#define WDS_Error_End_CB target_0220fd54
 #define WDS_Initialize target_0220f598
 #define WDS_StartScan target_0220f670
 #define WDS_EndScan target_0220f738
 #define WDS_GetApInfoAll target_0220f80c
+#define WDS_IsValidSpotInfo target_0220fcd0
 #define UnsignedLongLongDivide target_020b3f00
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned long long u64;
-struct Globals {
-  u8 *state, *context;
-  int step;
-};
+#include "wwdiy/dwc_core.h"
+
 extern "C" {
-extern Globals target_02252738;
-extern char target_0220fd04[], target_0220fd18[], target_0220fd2c[],
-    target_0220fd40[], target_0220fd54[];
+extern WdsScan gWdsScan;
+extern char WDS_Initialize_CB[], WDS_StartScan_CB[], WDS_EndScan_CB[],
+    WDS_End_CB[], WDS_Error_End_CB[];
 int WDS_Initialize(void *, char *, int, int), WDS_StartScan(char *),
-    WDS_EndScan(char *), WDS_GetApInfoAll(void *), target_0220fcd0(void *),
+    WDS_EndScan(char *), WDS_GetApInfoAll(void *), WDS_IsValidSpotInfo(void *),
     WDS_End(char *);
 u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
-void MemCopyAsm(void *, void *, int);
+void MI_CpuCopy8(void *, void *, int);
 }
-extern "C" int ProcessWdsInfo() {
+
+/* Offsets from the work, as the code adds them; with the index after them. */
+#define WORK_BYTES ((u8 *)gWdsScan.work)
+#define INFO_AT(offset) ((WdsApInfo *)(WORK_BYTES + (offset) + 12))
+#define START_TICK (gWdsScan.work->startTick)
+
+/* Runs one step of the search for Nintendo hotspots: scans for 3 seconds and
+ * takes the strongest with a valid id. Returns 1 while it runs, 2 with the
+ * access point found, 3 if there is none or it failed. */
+extern "C" int DWC_AC_ProcessGetWDSInfo() {
   int i;
   u16 best;
   int result;
-  int off;
-  if (!target_02252738.context || !target_02252738.state)
+  int offset;
+  if (!gWdsScan.wds || !gWdsScan.work)
     return 3;
   result = 1;
-  switch (target_02252738.step) {
-  case 0:
-    target_02252738.step = 1;
-    if (WDS_Initialize(target_02252738.context, target_0220fd04, 0,
-                        *(int *)(target_02252738.state + 0x790)))
-      target_02252738.step = 11;
+  switch (gWdsScan.step) {
+  case WDS_SCAN_INITIALIZE:
+    gWdsScan.step = WDS_SCAN_INITIALIZE + 1;
+    if (WDS_Initialize(gWdsScan.wds, WDS_Initialize_CB, 0, gWdsScan.work->dmaNo))
+      gWdsScan.step = WDS_SCAN_FAILED;
     break;
-  case 2:
-    target_02252738.step = 3;
-    if (!WDS_StartScan(target_0220fd18)) {
-      if (!*(u64 *)(target_02252738.state + 4))
-        *(u64 *)(target_02252738.state + 4) = OS_GetTick();
+  case WDS_SCAN_START:
+    gWdsScan.step = WDS_SCAN_START + 1;
+    if (!WDS_StartScan(WDS_StartScan_CB)) {
+      if (!START_TICK)
+        START_TICK = OS_GetTick();
     } else
-      target_02252738.step = 10;
+      gWdsScan.step = WDS_SCAN_ABORT;
     break;
-  case 4:
-    if (UnsignedLongLongDivide(
-            (OS_GetTick() - *(u64 *)(target_02252738.state + 4)) << 6,
-            0x82ea) < 3000)
-      target_02252738.step = 2;
+  case WDS_SCAN_CHECK:
+    if (UnsignedLongLongDivide((OS_GetTick() - START_TICK) << 6, DWC_TICKS_PER_MS) < 3000)
+      gWdsScan.step = WDS_SCAN_START;
     else
-      target_02252738.step = 5;
+      gWdsScan.step = WDS_SCAN_END_SCAN;
     break;
-  case 5:
-    target_02252738.step = 6;
-    if (WDS_EndScan(target_0220fd2c))
-      target_02252738.step = 10;
+  case WDS_SCAN_END_SCAN:
+    gWdsScan.step = WDS_SCAN_END_SCAN + 1;
+    if (WDS_EndScan(WDS_EndScan_CB))
+      gWdsScan.step = WDS_SCAN_ABORT;
     break;
-  case 7: {
-    if (WDS_GetApInfoAll(target_02252738.state + 12))
-      target_02252738.step = 10;
+  case WDS_SCAN_READ: {
+    if (WDS_GetApInfoAll(gWdsScan.work->info))
+      gWdsScan.step = WDS_SCAN_ABORT;
     i = 0;
     best = 0;
-    (*(int *)(target_02252738.state + 0x78c)) = -1;
+    gWdsScan.work->best = -1;
     for (; i < 16; i++) {
-      off = i * 120;
-      if (*(int *)(target_02252738.state + off + 12) &&
-          ((target_02252738.state + off)[0x78] & 2) &&
-          (target_02252738.state + off)[0x77] <= 3 &&
-          target_0220fcd0(target_02252738.state + 0x32 + off) &&
-          *(u16 *)(target_02252738.state + off + 16) >= best) {
-        (*(int *)(target_02252738.state + 0x78c)) = i;
-        best = *(u16 *)(target_02252738.state + off + 16);
+      offset = i * (int)sizeof(WdsApInfo);
+      if (INFO_AT(offset)->valid &&
+          ((WORK_BYTES + offset)[0x78] & 2) &&         /* .flags */
+          (WORK_BYTES + offset)[0x77] <= 3 &&          /* .wepMode */
+          WDS_IsValidSpotInfo(gWdsScan.work->info[0].spotInfo + offset) &&
+          INFO_AT(offset)->rssi >= best) {
+        gWdsScan.work->best = i;
+        best = INFO_AT(offset)->rssi;
       }
     }
-    target_02252738.step = 8;
-    if (WDS_End(target_0220fd40))
-      target_02252738.step = 11;
+    gWdsScan.step = WDS_SCAN_ENDING;
+    if (WDS_End(WDS_End_CB))
+      gWdsScan.step = WDS_SCAN_FAILED;
     break;
   }
-  case 9:
-    if ((*(int *)(target_02252738.state + 0x78c)) < 0) {
-      target_02252738.step = 11;
+  case WDS_SCAN_DONE:
+    if (gWdsScan.work->best < 0) {
+      gWdsScan.step = WDS_SCAN_FAILED;
       break;
     }
-    MemCopyAsm(target_02252738.state + 0x12 +
-                        (*(int *)(target_02252738.state + 0x78c)) * 120,
-                    (*(u8 **)target_02252738.state), 32);
-    MemCopyAsm(target_02252738.state + 0x56 +
-                        (*(int *)(target_02252738.state + 0x78c)) * 120,
-                    (*(u8 **)target_02252738.state) + 32, 32);
-    *(int *)((*(u8 **)target_02252738.state) + 0x40) =
-        (target_02252738.state +
-         (*(int *)(target_02252738.state + 0x78c)) * 120)[0x77];
-    MemCopyAsm(target_02252738.state + 0x32 +
-                        (*(int *)(target_02252738.state + 0x78c)) * 120,
-                    (*(u8 **)target_02252738.state) + 0x44, 10);
+    MI_CpuCopy8(gWdsScan.work->info[0].ssid + gWdsScan.work->best * sizeof(WdsApInfo),
+                    gWdsScan.work->out->ssid, 32);
+    MI_CpuCopy8(gWdsScan.work->info[0].wepKey + gWdsScan.work->best * sizeof(WdsApInfo),
+                    gWdsScan.work->out->wepKey, 32);
+    gWdsScan.work->out->wepMode =
+        (WORK_BYTES + gWdsScan.work->best * sizeof(WdsApInfo))[0x77];
+    MI_CpuCopy8(gWdsScan.work->info[0].spotInfo + gWdsScan.work->best * sizeof(WdsApInfo),
+                    gWdsScan.work->out->spotInfo, 10);
     result = 2;
     break;
-  case 10:
-    target_02252738.step = 8;
-    if (WDS_End(target_0220fd54))
-      target_02252738.step = 11;
+  case WDS_SCAN_ABORT:
+    gWdsScan.step = WDS_SCAN_ENDING;
+    if (WDS_End(WDS_Error_End_CB))
+      gWdsScan.step = WDS_SCAN_FAILED;
     break;
-  case 11:
+  case WDS_SCAN_FAILED:
     result = 3;
     break;
   }

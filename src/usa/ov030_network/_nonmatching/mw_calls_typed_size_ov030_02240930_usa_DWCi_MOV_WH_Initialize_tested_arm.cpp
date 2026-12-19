@@ -1,18 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_MOV_WH_Initialize ov030_02240930_usa_DWCi_MOV_WH_Initialize
+#define gMovWh target_022557c4
 #define DWCi_MOV_WH_StateInInitialize target_022409c8
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" u8 target_022557c4[];extern "C" int DWCi_MOV_WH_StateInInitialize();
-extern "C" int DWCi_MOV_WH_Initialize(){
-*(int *)(*(u8 *volatile *)(target_022557c4+4)+0x12a4)=0;
-*(int *)(*(u8 *volatile *)(target_022557c4+4)+0x12a0)=0;
-*(int *)(*(u8 *volatile *)(target_022557c4+4)+0x48)=0;
-*(short *)(*(u8 *volatile *)(target_022557c4+4)+0x50)=0;
-*(short *)(*(u8 *volatile *)(target_022557c4+4)+0x52)=1;
-*(int *)(*(u8 *volatile *)(target_022557c4+4)+0x54)=0;
-*(int *)(*(u8 *volatile *)(target_022557c4+4)+0x0)=0;
-*(short *)(*(u8 *volatile *)(target_022557c4+4)+0x4)=0;
-*(int *)(*(u8 *volatile *)(target_022557c4+4)+0x4c)=0;
-int ok=DWCi_MOV_WH_StateInInitialize();if(ok)ok=1;return ok;
+#include "wwdiy/dwc_move.h"
+
+/* Clears the link's variables and starts the wireless manager. (Retail loads
+ * the work's address again for every store.) */
+extern "C" int DWCi_MOV_WH_Initialize()
+{
+#define WORK (*(MovWhWork *volatile *)&gMovWh.work)
+    WORK->recvBufferSize = 0;
+    WORK->sendBufferSize = 0;
+    WORK->unknown48 = 0;
+    WORK->aid = 0;
+    WORK->bitmap = 1;
+    WORK->lastError = 0;
+    WORK->userGameInfo = 0;
+    WORK->userGameInfoLength = 0;
+    WORK->judgeAccept = 0;
+    int ok = DWCi_MOV_WH_StateInInitialize();
+    if (ok)
+        ok = 1;
+    return ok;
 }

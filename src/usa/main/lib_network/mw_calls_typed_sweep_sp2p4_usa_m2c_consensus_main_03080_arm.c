@@ -1,30 +1,32 @@
+/* CPS: end of the stack. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CPS_Cleanup main_0207b308_usa_m2c_consensus_sweep_sp2p4_natural
+#define gCpsWork target_021cdb44
+#define gCpsScavengerThread target_021cdcec
+#define gCpsTcpipThread target_021cddac
+#define CPS_CalmDown target_0207b2a8
 #define OS_DestroyThread target_0209334c
-#define WakeThreadIfNotDone target_020933e0
+#define OS_JoinThread target_020933e0
 #define reset_network_vars target_0207af34
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/net_stack.h"
 
-extern s32 target_021cdcec;
-extern s32 target_021cddac;
-extern s8 target_021cdb44;
-s32 target_0207b2a8(void);
-s32 OS_DestroyThread(M2C_UNK *);
-s32 WakeThreadIfNotDone(void *);
-void reset_network_vars(s32);
+extern u8 gCpsScavengerThread[];
+extern u8 gCpsTcpipThread[];
+extern CpsWork gCpsWork;
+int CPS_CalmDown(void);
+int OS_DestroyThread(void *);
+int OS_JoinThread(void *);
+void reset_network_vars(int);
 
-void main_0207b308_usa_m2c_consensus_sweep_sp2p4_natural(void) {
-    target_0207b2a8();
-    WakeThreadIfNotDone(&target_021cdcec);
-    OS_DestroyThread(&target_021cddac);
-    M2C_FIELD(&target_021cdb44, s32 *, 0x54) = 0;
+/* Ends both threads and forgets the addresses and the receive buffer.
+ * The second call waits for the scavenger thread to end. */
+void CPS_Cleanup(void) {
+    CPS_CalmDown();
+    OS_JoinThread(gCpsScavengerThread);
+    OS_DestroyThread(gCpsTcpipThread);
+    gCpsWork.idleThread = 0;
     reset_network_vars(0);
-    M2C_FIELD(&target_021cdb44, s32 *, 0x58) = 0;
-    M2C_FIELD(&target_021cdb44, s32 *, 0x5C) = 0;
+    gCpsWork.lanBuffer = 0;
+    gCpsWork.lanBufferLength = 0;
 }
-

@@ -3,8 +3,8 @@
 #define LoadFile target_02001304
 #define StopStreamEffect target_020061c8
 #define AllocWithFlags target_02002730
-#define SetSoundParamsLocked target_0208f148
-#define MemFill32 target_02095568
+#define NNS_SndCaptureSetOutputEffectCallback target_0208f148
+#define MIi_CpuClearFast target_02095568
 #define gStreamEffects target_020b7508
 #define str_Sound_NoiseData1_32k_bin target_020bff18
 #define str_Sound_NoiseData2_Grange_32k_bin target_020bff34
@@ -13,8 +13,8 @@
 
 int *LoadFile();
 int *AllocWithFlags();
-void SetSoundParamsLocked();
-void MemFill32();
+void NNS_SndCaptureSetOutputEffectCallback();
+void MIi_CpuClearFast();
 void StopStreamEffect();
 extern unsigned int gStreamEffects[SOUND_EFFECT_COUNT];  /* the effect callbacks, enum SoundEffect */
 extern char str_Sound_NoiseData1_32k_bin[];     /* "/Sound/NoiseData1_32k.bin" */
@@ -36,7 +36,7 @@ int SetStreamEffect(SoundSystem *sound, int effect) {
     if ((effect < 0) || (effect >= SOUND_EFFECT_COUNT)) {
         return 0;
     }
-    SetSoundParamsLocked(gStreamEffects[effect], &sound->effect);
+    NNS_SndCaptureSetOutputEffectCallback(gStreamEffects[effect], &sound->effect);
     sound->effect.counter = 0;
     switch (effect) {
     default:
@@ -47,7 +47,7 @@ int SetStreamEffect(SoundSystem *sound, int effect) {
         sound->effectBuffer = buffer;
         sound->effect.samples = (short *)buffer;
         sound->effect.rate = (unsigned int *)((unsigned char *)sound->effectBuffer + EFFECT_WORK_SIZE / 2);
-        MemFill32(0, sound->effectBuffer, EFFECT_WORK_SIZE);
+        MIi_CpuClearFast(0, sound->effectBuffer, EFFECT_WORK_SIZE);
         break;
     case SOUND_EFFECT_NOISE:
         noise1 = LoadFile(str_Sound_NoiseData1_32k_bin);

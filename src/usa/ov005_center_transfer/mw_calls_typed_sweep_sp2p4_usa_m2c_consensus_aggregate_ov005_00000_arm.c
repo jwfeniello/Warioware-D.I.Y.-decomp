@@ -8,7 +8,7 @@
 #define DestructSprite target_02012898
 #define DestructMotion target_0200cd04
 #define DestructImageBuffer target_01ff81fc
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructSavingWindow target_0203a420
 #define ConstructCenterSender target_021defa8
 #define ConstructCenterReceiver target_021defd8
@@ -52,16 +52,16 @@ void *ConstructCenterSender(void *sendHandle);
 void *ConstructCenterReceiver(void *receiveHandle);
 void *DestructCenterLink(void *link);
 void OperatorDelete_02002878(void *block);
-void DestroyArray(void *array, int count, int size, void *destructor);
+void __cxa_vec_cleanup(void *array, int count, int size, void *destructor);
 void ShutDownCenterScene(void *scene);
 
 #define COUNT(array, type) (sizeof(array) / sizeof(type))
 #define DESTROY_SPRITES(array) \
-    DestroyArray(array, COUNT(array, MenuSprite), sizeof(MenuSprite), DestructSprite)
+    __cxa_vec_cleanup(array, COUNT(array, MenuSprite), sizeof(MenuSprite), DestructSprite)
 #define DESTROY_PRODUCTS(array) \
-    DestroyArray(array, COUNT(array, ShelfMedia), sizeof(ShelfMedia), DestructShelfMedia)
+    __cxa_vec_cleanup(array, COUNT(array, ShelfMedia), sizeof(ShelfMedia), DestructShelfMedia)
 #define DESTROY_TILEMAPS(array) \
-    DestroyArray(array, COUNT(array, BgLayer), sizeof(BgLayer), DestructTilemap)
+    __cxa_vec_cleanup(array, COUNT(array, BgLayer), sizeof(BgLayer), DestructTilemap)
 
 /* Constructor of CenterLink, the 0x128 bytes of CenterScene.link: not
  * connected, a sending and a receiving handle for data and the same for the

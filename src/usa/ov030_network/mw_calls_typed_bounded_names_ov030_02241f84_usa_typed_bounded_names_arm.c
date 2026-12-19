@@ -1,58 +1,52 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_ARClReadEx ov030_02241f84_usa_typed_bounded_names
-#define HaltForever target_02094ec0
-#define FS_OpenFile target_02098d78
-#define FileResetSeekState target_02098dc0
-#define archive_cmpBack target_022420ac
-#define InitFileHandle target_02098a98
+#define DWCi_HEAPlAllocEx target_022438b4
 #define DWCi_QUElPopBack target_02242908
+#define gDwcUtilArchive target_022557d0
+#define FS_InitFile target_02098a98
+#define FS_OpenFile target_02098d78
+#define OS_Terminate target_02094ec0
+#define archive_cmpBack target_022420ac
+#define FS_ReadFile target_02098f14
+#define FS_CloseFile target_02098dc0
 #define MI_UncompressLZ8 target_02095860
-#define FileRead target_02098f14
+#define DWCi_HEAPlFree_ target_022438d8
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/dwc_move.h"
 
-extern int HaltForever();
-extern int FS_OpenFile();
-extern int FileResetSeekState();
-extern int archive_cmpBack();
-extern int target_022438b4();
-extern int target_022438d8();
-extern unsigned int * InitFileHandle();
-extern void * DWCi_QUElPopBack();
-extern void MI_UncompressLZ8();
-extern void FileRead();
-
-int * DWCi_ARClReadEx(int *a1, unsigned int *a2, int a3)
+/* Reads a file into new memory and decompresses it when its name ends in
+ * ".l". `align` below 0 takes the memory from the end of the heap; the packed
+ * file goes there. */
+void *DWCi_ARClReadEx(const char *path, u32 *size, int align)
 {
-  unsigned int v6; 
-  int v7; 
-  unsigned int v9; 
-  unsigned int *v10; 
-  unsigned int *v11; 
-  unsigned int v12[18]; 
+    u32 length;
+    int fileAlign;
+    u32 unpackedLength;
+    void *unpacked;
+    u32 *data;
+    FileHandle file;
 
-  DWCi_QUElPopBack(*(void **)((*(u32 *)0x22557d0u) + 132));
-  InitFileHandle(v12);
-  if ( FS_OpenFile(v12, (char *)a1) == 0 )
-    HaltForever();
-  v6 = v12[10] - v12[9];
-  if ( a2 != 0 )
-    *a2 = v6;
-  if ( archive_cmpBack((unsigned char *)a1, (0x2251e54u), 2) != 0 )
-    v7 = -4;
-  else
-    v7 = a3;
-  v11 = (unsigned int *)target_022438b4(v6, v7);
-  FileRead(v12, (int)v11, v6);
-  FileResetSeekState(v12);
-  if ( v7 > 0 )
-    return (int *)v11;
-  v9 = *v11 >> 8;
-  if ( a2 != 0 )
-    *a2 = v9;
-  v10 = (unsigned int *)target_022438b4(v9, a3);
-  MI_UncompressLZ8(v11, v10);
-  target_022438d8((unsigned int *)&v11);
-  return (int *)v10;
+    DWCi_QUElPopBack(gDwcUtilArchive->openFileStack);
+    FS_InitFile(&file);
+    if (FS_OpenFile(&file, path) == 0)
+        OS_Terminate();
+    length = file.bottom - file.top;
+    if (size != 0)
+        *size = length;
+    if (archive_cmpBack(path, (const char *)0x02251E54 /* ".l" */, 2) != 0)
+        fileAlign = -4;
+    else
+        fileAlign = align;
+    data = DWCi_HEAPlAllocEx(length, fileAlign);
+    FS_ReadFile(&file, data, length);
+    FS_CloseFile(&file);
+    if (fileAlign > 0)
+        return data;
+    unpackedLength = *data >> 8;
+    if (size != 0)
+        *size = unpackedLength;
+    unpacked = DWCi_HEAPlAllocEx(unpackedLength, align);
+    MI_UncompressLZ8(data, unpacked);
+    DWCi_HEAPlFree_(&data);
+    return unpacked;
 }
-

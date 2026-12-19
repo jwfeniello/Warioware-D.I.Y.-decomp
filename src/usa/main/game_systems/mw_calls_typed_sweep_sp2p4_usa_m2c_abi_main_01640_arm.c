@@ -4,7 +4,7 @@
 #define SetEntryAnimation target_02011960
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 /* NAMES END */
 #include "wwdiy/display.h"
 
@@ -12,7 +12,7 @@ void PlaySoundEffect();
 void SetEntryAnimation();
 extern int gTypeInfoCDisplayObject;                /* typeinfo of CDisplayObject */
 extern int gTypeInfoCSprite;                /* typeinfo of CSprite */
-void *DynamicCast();
+void *__dynamic_cast();
 
 #define NO_SOUND (-1)
 
@@ -27,7 +27,7 @@ void ShowButtonStateAndPlaySound(SceneBase *scene, void *button, unsigned char s
 
     sprite = button;
     if (sprite != 0) {
-        sprite = DynamicCast(sprite, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+        sprite = __dynamic_cast(sprite, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     layout = sprite->object.layout;
     SetEntryAnimation(sprite, state, animationOffset);

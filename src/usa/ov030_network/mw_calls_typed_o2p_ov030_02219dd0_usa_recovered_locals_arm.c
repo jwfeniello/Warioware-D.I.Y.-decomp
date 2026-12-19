@@ -1,82 +1,90 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_RefreshFriendListAll ov030_02219dd0_usa_recovered_locals
+#define gFriendState target_02252a08
+#define DWCi_GetProfileIDFromList target_022196bc
+#define DWC_GetFriendDataType target_02244edc
 #define DWCi_SetBuddyFriendData target_02244f24
+#define DWCi_Acc_SetFlag4 target_02244fa0
 #define DWC_SetGsProfileId target_02245758
 #define DWCi_DeleteFriendFromList target_02219cb4
+#define DWC_IsBuddyFriendData target_02244e10
+#define DWCi_Acc_IsBuddyData target_02244e40
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
-M2C_UNK DWCi_SetBuddyFriendData();
-M2C_UNK target_02244fa0();
-M2C_UNK DWC_SetGsProfileId();
-extern M2C_UNK target_02252a08;
+void DWCi_SetBuddyFriendData();
+void DWCi_Acc_SetFlag4();
+void DWC_SetGsProfileId();
+extern FriendState gFriendState;
 extern s32 DWCi_DeleteFriendFromList();
-s32 target_022196bc();
-s32 target_02244e10();
-s32 target_02244e40();
-s32 target_02244edc();
+s32 DWCi_GetProfileIDFromList();
+s32 DWC_IsBuddyFriendData();
+s32 DWCi_Acc_IsBuddyData();
+s32 DWC_GetFriendDataType();
 
-s32 ov030_02219dd0_usa_recovered_locals(s32 arg0, s32 arg1, s32 arg2) {
-    s32 spC;
-    s32 sp8;
-    s32 sp4;
-    s32 sp0;
-    s32 var_r5;
-    s32 var_r6;
-    s32 var_r7;
-    s32 var_r8;
-    s32 var_r9;
-    s32 var_r11;
-    s32 var_r10;
-    M2C_UNK *var_r4;
+/* Friends are 0xC bytes; the addresses are kept as numbers. */
+#define LISTED_FRIEND(offset) ((s32) gFriendState.control->friends + (offset))
 
-    var_r11 = arg1;
-    sp0 = arg0;
-    sp4 = arg2;
-    spC = -1;
-    var_r6 = 0;
-    if (var_r11 > 0) {
-        var_r9 = 0;
-        sp8 = sp0;
-        var_r8 = sp0;
+/* Removes friends that are in the list twice, keeping what is known about
+ * them. Returns the last entry with the profile id asked for, or -1. */
+s32 DWCi_RefreshFriendListAll(s32 friendsArg, s32 countArg, s32 wantedArg) {
+    s32 found;
+    s32 typeFriend;            /* entry i, as is friendData */
+    s32 wantedId;
+    s32 friends;
+    s32 profileId;
+    s32 i;
+    s32 j;
+    s32 friendData;
+    s32 offset;
+    s32 count;
+    s32 otherFriend;           /* entry j */
+    FriendState *state;
+
+    count = countArg;
+    friends = friendsArg;
+    wantedId = wantedArg;
+    found = -1;
+    i = 0;
+    if (count > 0) {
+        offset = 0;
+        typeFriend = friends;
+        friendData = friends;
         do {
-            var_r5 = target_022196bc(var_r6);
-            if (var_r5 != 0) {
-                var_r7 = var_r6 + 1;
-                if (var_r5 == sp4) {
-                    spC = var_r6;
+            profileId = DWCi_GetProfileIDFromList(i);
+            if (profileId != 0) {
+                j = i + 1;
+                if (profileId == wantedId) {
+                    found = i;
                 }
-                if (var_r7 < var_r11) {
-                    var_r10 = (var_r7 * 0xC) + sp0;
-                    var_r4 = &target_02252a08;
+                if (j < count) {
+                    otherFriend = (j * 0xC) + friends;
+                    state = &gFriendState;
                     do {
-                        if (var_r5 == target_022196bc(var_r7)) {
-                            if ((target_02244edc(sp8) == 2) && (target_02244edc(var_r10) == 3)) {
-                                DWC_SetGsProfileId(var_r8, var_r5);
+                        if (profileId == DWCi_GetProfileIDFromList(j)) {
+                            if ((DWC_GetFriendDataType(typeFriend) == FRIEND_DATA_FRIEND_KEY) &&
+                                (DWC_GetFriendDataType(otherFriend) == FRIEND_DATA_PROFILE_ID)) {
+                                DWC_SetGsProfileId(friendData, profileId);
                             }
-                            if (target_02244e40(var_r10) != 0) {
-                                DWCi_SetBuddyFriendData(var_r8);
-                                if (target_02244e10(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r9) != 0) {
-                                    target_02244fa0(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x18) + var_r9, 1);
+                            if (DWCi_Acc_IsBuddyData(otherFriend) != 0) {
+                                DWCi_SetBuddyFriendData(friendData);
+                                if (DWC_IsBuddyFriendData(LISTED_FRIEND(offset)) != 0) {
+                                    DWCi_Acc_SetFlag4(LISTED_FRIEND(offset), 1);
                                 }
                             }
-                            DWCi_DeleteFriendFromList(sp0, var_r7, var_r6);
-                            M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s8 *, 0x1D) = 1;
+                            DWCi_DeleteFriendFromList(friends, j, i);
+                            gFriendState.control->changed = 1;
                         }
-                        var_r10 += 0xC;
-                        var_r7 += 1;
-                    } while (var_r7 < var_r11);
+                        otherFriend += 0xC;
+                        j += 1;
+                    } while (j < count);
                 }
             }
-            var_r6 += 1;
-            sp8 += 0xC;
-            var_r8 += 0xC;
-            var_r9 += 0xC;
-        } while (var_r6 < var_r11);
+            i += 1;
+            typeFriend += 0xC;
+            friendData += 0xC;
+            offset += 0xC;
+        } while (i < count);
     }
-    return spC;
+    return found;
 }

@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_Http_Thread ov030_02211658_usa_HttpThread
 #define CPS_SocRelease target_0207e024
+#define CPS_SocUnRegister target_0207df4c
 #define OS_GetTick target_02094654
 #define DWCi_Http_Yield target_0221148c
 #define CPS_SocConsume target_0207e444
@@ -8,6 +9,7 @@
 #define CPS_TcpClose target_0207e1f8
 #define DWCi_Http_CPSCallback target_02211d58
 #define DWCi_Http_Thread_data_0224f488 target_0224f488
+#define gCpsMyIp target_021cdb94
 #define DWCi_Http_InitCpsSocket target_02211504
 #define DWCi_Http_Resolve target_0221155c
 #define CPS_SocUse target_0207dff0
@@ -16,25 +18,24 @@
 #define CPS_SetSsl target_02082be8
 #define CPS_SocBind target_0207df90
 #define CPS_TcpConnect target_0207e12c
-#define Strlen_020ab40c target_020ab40c
+#define strlen target_020ab40c
+#define CPS_SocWrite target_0207e858
+#define CPS_SocFlush target_0207e960
+#define CPS_SocGetLength target_0207e8f0
 #define CPS_SocRead target_0207e350
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define OS_LockMutex target_02093be4
 #define OS_UnlockMutex target_02093c68
 #define DWCi_Http_CheckHeaderReceived target_02211570
 #define UnsignedLongLongDivide target_020b3f00
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned long long u64;
-struct Buffer {
-  u8 *base, *pos, *end;
-  int capacity;
-};
+#include "wwdiy/dwc_core.h"
+
 extern "C" {
 extern u8 DWCi_Http_CPSCallback[], DWCi_Http_Thread_data_0224f488[];
-extern int target_021cdb94;
-void DWCi_Http_InitCpsSocket(u8 *);
-int DWCi_Http_Resolve(u8 *);
+extern int gCpsMyIp;    /* of the socket library; 0: closed by the other side */
+void DWCi_Http_InitCpsSocket(HttpWork *);
+int DWCi_Http_Resolve(HttpWork *);
 void CPS_SocUse();
 void MI_CpuFill8(u8 *, int, int);
 void CPS_SetRootCa(u8 *, int);
@@ -42,109 +43,116 @@ void CPS_SetSsl(int);
 void CPS_SocBind(int, int, int);
 int CPS_TcpConnect();
 void CPS_SocRelease();
-void target_0207df4c();
-int Strlen_020ab40c(u8 *);
-int target_0207e858(u8 *, int);
-void target_0207e960();
-int DWCi_Http_Yield(u8 *);
+void CPS_SocUnRegister();        /* ends the socket's use by this thread */
+int strlen(char *);
+int CPS_SocWrite(char *, int);   /* sends text */
+void CPS_SocFlush();        /* sends what is left in the buffer */
+int DWCi_Http_Yield(HttpWork *);
 u64 OS_GetTick();
-int target_0207e8f0();
-u8 *CPS_SocRead(int *);
-void MemCopyAsm(u8 *, u8 *, int);
+int CPS_SocGetLength();         /* bytes received, negative: end */
+char *CPS_SocRead(int *);
+void MI_CpuCopy8(char *, char *, int);
 void OS_LockMutex(u8 *);
 void OS_UnlockMutex(u8 *);
-int DWCi_Http_CheckHeaderReceived(u8 *);
+int DWCi_Http_CheckHeaderReceived(HttpWork *);
 void CPS_SocConsume(unsigned);
 u64 UnsignedLongLongDivide(u64, u64);
 void CPS_TcpShutdown();
 void CPS_TcpClose();
 }
-extern "C" void DWCi_Http_Thread(u8 *s) {
-  u8 *socket = s + 0x1138, *ssl = s + 0x119c;
-  Buffer *buf = (Buffer *)(s + 0x1a08);
-  int timeout = (*(int *)(s + 0x101c));
-  int headers = 0;
+
+/* Fields of the socket library's structures that DWC sets. */
+#define SOCKET_SSL(socket) (*(u8 **)((socket) + 12))
+#define SSL_HOST(ssl) (*(char **)((ssl) + 0x800))
+#define SSL_CHECK_CALLBACK(ssl) (*(u8 **)((ssl) + 0x810))
+
+/* The thread of a request: connects, sends it and reads the answer until
+ * the length it names, the end of the connection, a full buffer, the time
+ * limit or an abort. http->error says how it ended. */
+extern "C" void DWCi_Http_Thread(HttpWork *http) {
+  u8 *socket = http->socket, *ssl = http->ssl;
+  HttpBuffer *response = &http->response;
+  int timeout = http->param.timeout;
+  int headerDone = 0;
   if (timeout <= 0)
     timeout = 60000;
-  DWCi_Http_InitCpsSocket(s);
-  int addr = DWCi_Http_Resolve(s);
-  if (!addr) {
-    (*(int *)(s + 0x1020)) = 2;
+  DWCi_Http_InitCpsSocket(http);
+  int address = DWCi_Http_Resolve(http);
+  if (!address) {
+    http->error = HTTP_ERROR_RESOLVE;
     return;
   }
-  (*(int *)(s + 0x112c)) = addr;
+  http->address = address;
   CPS_SocUse();
-  if ((*(int *)(s + 0x1130)) == 1) {
+  if (http->isHttps == 1) {
     MI_CpuFill8(ssl, 0, 0x830);
-    *(u8 **)(ssl + 0x810) = DWCi_Http_CPSCallback;
-    *(int *)(ssl + 0x800) = (*(int *)(s + 0x1124));
-    *(u8 **)(socket + 12) = ssl;
+    SSL_CHECK_CALLBACK(ssl) = DWCi_Http_CPSCallback;
+    SSL_HOST(ssl) = http->host;
+    SOCKET_SSL(socket) = ssl;
     CPS_SetRootCa(DWCi_Http_Thread_data_0224f488, 12);
     CPS_SetSsl(1);
   }
-  CPS_SocBind(0, *(unsigned short *)(s + 0x1134), addr);
+  CPS_SocBind(0, http->port, address);
   if (CPS_TcpConnect()) {
-    (*(int *)(s + 0x1020)) = 3;
+    http->error = HTTP_ERROR_CONNECT;
     CPS_SocRelease();
-    target_0207df4c();
+    CPS_SocUnRegister();
     return;
   }
-  u8 *send = *(u8 **)(s + 0x19f8);
-  int count = target_0207e858(send, Strlen_020ab40c(send));
+  char *request = http->request.base;
+  int count = CPS_SocWrite(request, strlen(request));
   if (count <= 0) {
-    (*(int *)(s + 0x1020)) = 5;
+    http->error = HTTP_ERROR_SOCKET;
     goto fail;
   }
-  target_0207e960();
-  if (!DWCi_Http_Yield(s)) {
-    (*(int *)(s + 0x1020)) = 7;
+  CPS_SocFlush();
+  if (!DWCi_Http_Yield(http)) {
+    http->error = HTTP_ERROR_ABORTED;
     goto fail;
   }
   {
-    buf->pos = buf->base;
-    buf->end = buf->base + buf->capacity;
-    u64 tick = OS_GetTick();
+    response->pos = response->base;
+    response->end = response->base + response->capacity;
+    u64 lastTick = OS_GetTick();
     for (;;) {
-      if (!target_021cdb94) {
-        (*(int *)(s + 0x1020)) = 5;
+      if (!gCpsMyIp) {
+        http->error = HTTP_ERROR_SOCKET;
         goto fail;
       }
-      count = target_0207e8f0();
+      count = CPS_SocGetLength();
       if (count < 0)
         break;
       if (count > 0) {
-        tick = OS_GetTick();
-        u8 *data = CPS_SocRead(&count);
+        lastTick = OS_GetTick();
+        char *data = CPS_SocRead(&count);
         if (!data)
           break;
-        int length = count, remaining = buf->end - 1 - buf->pos;
-        if (length >= remaining)
-          length = remaining;
-        MemCopyAsm(data, buf->pos, length);
-        buf->pos += length;
-        *buf->pos = 0;
-        if (headers == 1) {
-          OS_LockMutex(s + 0x1a18);
-          (*(int *)(s + 0x1a34)) += length;
-          OS_UnlockMutex(s + 0x1a18);
+        int length = count, room = response->end - 1 - response->pos;
+        if (length >= room)
+          length = room;
+        MI_CpuCopy8(data, response->pos, length);
+        response->pos += length;
+        *response->pos = 0;
+        if (headerDone == 1) {
+          OS_LockMutex(http->countMutex);
+          http->received += length;
+          OS_UnlockMutex(http->countMutex);
         } else
-          headers = DWCi_Http_CheckHeaderReceived(s);
+          headerDone = DWCi_Http_CheckHeaderReceived(http);
         if ((unsigned)count > (unsigned)length) {
           CPS_SocConsume(count);
           break;
         }
         CPS_SocConsume(length);
       }
-      if ((*(int *)(s + 0x1a30)) >= 0 &&
-          (*(int *)(s + 0x1a34)) >= (*(int *)(s + 0x1a30)))
+      if (http->contentLength >= 0 && http->received >= http->contentLength)
         break;
-      if (UnsignedLongLongDivide((OS_GetTick() - tick) << 6, 0x82ea) >
-          (u64)timeout) {
-        (*(int *)(s + 0x1020)) = 6;
+      if (UnsignedLongLongDivide((OS_GetTick() - lastTick) << 6, DWC_TICKS_PER_MS) > (u64)timeout) {
+        http->error = HTTP_ERROR_TIMEOUT;
         goto fail;
       }
-      if (!DWCi_Http_Yield(s)) {
-        (*(int *)(s + 0x1020)) = 7;
+      if (!DWCi_Http_Yield(http)) {
+        http->error = HTTP_ERROR_ABORTED;
         goto fail;
       }
     }
@@ -152,12 +160,12 @@ extern "C" void DWCi_Http_Thread(u8 *s) {
   CPS_TcpShutdown();
   CPS_TcpClose();
   CPS_SocRelease();
-  target_0207df4c();
-  (*(int *)(s + 0x1020)) = 8;
+  CPS_SocUnRegister();
+  http->error = HTTP_FINISHED;
   return;
 fail:
   CPS_TcpShutdown();
   CPS_TcpClose();
   CPS_SocRelease();
-  target_0207df4c();
+  CPS_SocUnRegister();
 }

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructJimmyTStage ov022_021e8080_usa_m2c_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructSprite target_02012898
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTilemap target_02008c18
@@ -20,7 +20,7 @@ void ConstructTask();
 void ConstructSoundPlayer();
 void ConstructSpriteB();
 void DestructSprite();
-void ConstructArrayElements();
+void __cxa_vec_ctor();
 void ConstructMicrogamePlayBase();
 void ConstructTilemap();
 void DestructTilemap();
@@ -35,13 +35,13 @@ void *ConstructJimmyTStage(JimmyTStage *stage) {
     *(void ***)stage = gJimmyTStageVtable;
     *(void ***)(stage + 1) = gJimmyTStageVirtualBaseVtable;
     *(void ***)stage->play.control = gJimmyTStageControlVtable;
-    ConstructArrayElements(stage->introImages, JIMMY_INTRO_PICTURES, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(stage->introImages, JIMMY_INTRO_PICTURES, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
     ConstructImageBuffer(&stage->blankImage);
-    ConstructArrayElements(stage->introTilemaps, JIMMY_INTRO_PICTURES, sizeof(Tilemap), ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->frameTilemaps, JIMMY_FRAMES, sizeof(Tilemap), ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(stage->scoreDigits, JIMMY_SCORE_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(stage->lifeNotes, JIMMY_NOTES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(stage->sparkles, JIMMY_SPARKLES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(stage->introTilemaps, JIMMY_INTRO_PICTURES, sizeof(Tilemap), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->frameTilemaps, JIMMY_FRAMES, sizeof(Tilemap), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->scoreDigits, JIMMY_SCORE_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(stage->lifeNotes, JIMMY_NOTES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(stage->sparkles, JIMMY_SPARKLES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
     ConstructSpriteB(&stage->hair);
     ConstructSpriteB(&stage->banner);
     ConstructSoundPlayer(stage->sound);

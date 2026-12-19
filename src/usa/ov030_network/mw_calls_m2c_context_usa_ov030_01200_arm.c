@@ -1,14 +1,18 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define scenesettest_acAlloc ov030_0223a790_usa_context
+#define scenesettest_acFree ov030_0223a7a4_usa_context
+#define DWCi_HEAPlAllocEx target_022438b4
+#define DWCi_HEAPlFree2 target_0224391c
+/* NAMES END */
+#include "wwdiy/dwc_util.h"
 
-typedef int s32;
+/* ---- "Testing connection..." (scenesettest.c) ---- */
 
- target_022438b4();
- target_0224391c();
-
-void ov030_0223a7a4_usa_context(s32 arg0, s32 arg1) {
-    target_0224391c(arg1);
+/* The memory of the connection library. */
+void *scenesettest_acAlloc(int name, int size) {
+    return DWCi_HEAPlAllocEx(size, 32);
 }
 
-void ov030_0223a790_usa_context(s32 arg0, s32 arg1) {
-    target_022438b4(arg1, 0x20);
+void scenesettest_acFree(int name, void *block) {
+    DWCi_HEAPlFree2(block);
 }
-

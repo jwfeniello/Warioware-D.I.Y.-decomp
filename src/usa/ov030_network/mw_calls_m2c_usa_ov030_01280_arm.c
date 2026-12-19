@@ -1,62 +1,63 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_SETTINGlEnd ov030_0223c5c4_usa_m2c
 #define scrollbar_stepBar ov030_0223be68_usa_m2c
 #define scrollbar_playSound ov030_0223bdf0_usa_m2c
+#define gDwcUtilScrollBar target_022557a0
 #define FX_DivS32 target_0208f7e8
+#define DWCi_HEAPlFree_ target_022438d8
+#define gDwcUtilSettings target_022557a8
+#define DWCi_SNDlSetVolume target_0223d204
+#define DWCi_SNDlSetPitch target_0223d224
 /* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
- target_0223d204();
- target_0223d224();
- target_022438d8();
-extern void *target_022557a0;
-extern void *target_022557a8;
-s32 FX_DivS32();
-
-void ov030_0223c5c4_usa_m2c(void) {
-    target_022438d8(&target_022557a8);
+void DWCi_SETTINGlEnd(void)
+{
+    DWCi_HEAPlFree_(&gDwcUtilSettings);
 }
 
-void scrollbar_stepBar(s8 arg0) {
-    s8 var_r1;
+/* Notes which part of the scroll bar was pushed and how long until the next
+ * step: shorter for 2. */
+void scrollbar_stepBar(s8 part)
+{
+    s8 interval;
 
-    M2C_FIELD(target_022557a0, s8 *, 0x1C) = arg0;
-    if (arg0 == 2) {
-        var_r1 = 4;
+    gDwcUtilScrollBar->pushed = part;
+    if (part == 2) {
+        interval = 4;
     } else {
-        var_r1 = 6;
+        interval = 6;
     }
-    M2C_FIELD(target_022557a0, s8 *, 0x1D) = var_r1;
+    gDwcUtilScrollBar->interval = interval;
 }
 
-void scrollbar_playSound(s32 arg0) {
-    s32 var_r0;
-    s32 var_r1;
-    s32 var_r4;
+/* The sound of dragging the bar to `pos`: the farther it jumps, the louder
+ * and higher, from 6 steps on at its full volume. */
+void scrollbar_playSound(int pos)
+{
+    int volume;
+    int pitch;
+    int distance;
 
-    var_r4 = M2C_FIELD(target_022557a0, u8 *, 0x1A) - arg0;
-    if (var_r4 < 0) {
-        var_r4 = 0 - var_r4;
+    distance = gDwcUtilScrollBar->pos - pos;
+    if (distance < 0) {
+        distance = 0 - distance;
     }
-    if (var_r4 < 2) {
-        var_r0 = 0;
+    if (distance < 2) {
+        volume = 0;
     } else {
-        var_r0 = 0x7F;
-        if (var_r4 < 6) {
-            var_r0 = FX_DivS32(0x7F, 6 - var_r4);
+        volume = 127;
+        if (distance < 6) {
+            volume = FX_DivS32(127, 6 - distance);
         }
     }
-    target_0223d204(var_r0);
-    if (var_r4 < 2) {
-        var_r1 = -0x100;
-    } else if (var_r4 >= 6) {
-        var_r1 = 0x100;
+    DWCi_SNDlSetVolume(volume);
+    if (distance < 2) {
+        pitch = -0x100;
+    } else if (distance >= 6) {
+        pitch = 0x100;
     } else {
-        var_r1 = FX_DivS32(0x200, 6 - var_r4) - 0x100;
+        pitch = FX_DivS32(0x200, 6 - distance) - 0x100;
     }
-    target_0223d224(0xFFFF, var_r1);
+    DWCi_SNDlSetPitch(0xFFFF, pitch);
 }
-

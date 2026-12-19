@@ -31,18 +31,18 @@
 #define MI_UncompressLZ8 target_02095860
 #define gCanvasSurfaceVtable target_020bffcc
 #define OperatorDelete_02002878 target_02002878
-#define DestroyArray target_020b6020
-#define MemCopy32 target_020955c4
+#define __cxa_vec_cleanup target_020b6020
+#define MIi_CpuCopyFast target_020955c4
 #define CopyTilemapCells target_02008f1c
 #define NNS_G2dGetUnpackedCellBank target_020883bc
 #define LoadFile target_02001304
 #define DestructPalette target_0200794c
 #define UploadSpriteTilesToVram target_020087c8
 #define SetSpriteAnimationIndex target_0200aa2c
-#define GetArrayElement16 target_02088374
+#define NNS_G2dGetAnimSequenceByIdx target_02088374
 #define NNS_G2dGetCellDataByIdx target_020883f8
-#define SetAnimationWithSequence target_02089ac8
-#define FindBlockCHARAndInit target_020884bc
+#define NNS_G2dInitCellAnimation target_02089ac8
+#define NNS_G2dGetUnpackedCharacterData target_020884bc
 #define G2_GetBG0ScrPtr target_02090f3c
 #define G2_GetBG1ScrPtr target_02090f90
 #define G2_GetBG2ScrPtr target_02090fe4
@@ -66,20 +66,20 @@ u32 *LoadFile(const char *path, int flags);
 u32 *AllocWithFlags(unsigned int size, int flags);
 void FreeHeapLocked(void *block);
 void OperatorDelete_02002878(void *object);
-void DestroyArray(void *array, int count, int size, void (*destruct)(void *));
+void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)(void *));
 void DestructPalette(void *palette);
-void MemCopy32(const void *source, void *destination, unsigned int size);
+void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
 void MI_UncompressLZ8(const void *source, void *destination);
 void UploadSpriteTilesToVram(int target, void *source, int offset, unsigned int size, void *extra);
 void CopyTilemapCells(Tilemap *map, int offset, void *source, int sourceOffset, unsigned int size);
 void UploadTilemapCells(Tilemap *map, void *screen);
 void DrawSpriteImageOnScreen(SpriteImage *image, int engine, int yOffset);
 void SetSpriteAnimationIndex(SpriteImage *image, int sequence);
-const void *GetArrayElement16(const void *animations, unsigned int index); /* a sequence of an animation bank */
+const void *NNS_G2dGetAnimSequenceByIdx(const void *animations, unsigned int index); /* a sequence of an animation bank */
 const void *NNS_G2dGetCellDataByIdx(const void *cells, unsigned short cell);
-void SetAnimationWithSequence(void *animation, const void *sequence, const void *cells);
+void NNS_G2dInitCellAnimation(void *animation, const void *sequence, const void *cells);
 void NNS_G2dGetUnpackedCellBank(void *file, const void **cells);
-void FindBlockCHARAndInit(void *file, CharFileData **data);
+void NNS_G2dGetUnpackedCharacterData(void *file, CharFileData **data);
 void *G2_GetBG0ScrPtr(void);
 void *G2_GetBG1ScrPtr(void);
 void *G2_GetBG2ScrPtr(void);
@@ -96,7 +96,7 @@ void *G2S_GetBG3ScrPtr(void);
 
 /* Destroys the game's palette buffers at exit (registered with gPalettes). */
 void *DestructPaletteBuffers(void *palettes) {
-    DestroyArray(palettes, PALETTE_BUFFERS, sizeof(PaletteBuffer), DestructPalette);
+    __cxa_vec_cleanup(palettes, PALETTE_BUFFERS, sizeof(PaletteBuffer), DestructPalette);
     return palettes;
 }
 
@@ -121,7 +121,7 @@ CanvasSurface *DestructImageBufferB(CanvasSurface *surface) {
     return surface;
 }
 
-/* Empty. The first is the constructor of the static object data_021a0ac0,
+/* Empty. The first is the constructor of the static object gEmptyObject,
  * which has no state; nothing calls the second. */
 void ConstructEmptyObject_021a0ac0(void) {
 }
@@ -143,10 +143,10 @@ void LoadCharacterGraphicsMemory(int target, void *file, int offset, int compres
     } else {
         u32 size = NITRO_FILE_SIZE(file);
         loaded = AllocWithFlags(size, 0);
-        MemCopy32(file, loaded, size);
+        MIi_CpuCopyFast(file, loaded, size);
     }
     data = 0;
-    FindBlockCHARAndInit(loaded, &data);
+    NNS_G2dGetUnpackedCharacterData(loaded, &data);
     UploadSpriteTilesToVram(target, data->pixels, offset, data->size, loaded);
 }
 
@@ -229,7 +229,7 @@ void UploadBgLayers(Tilemap *layers) {
 Tilemap *DestructBgLayers(Tilemap *layers) {
     extern void target_02008c44(void *);   /* DestructTilemap above, as a destructor */
 
-    DestroyArray(layers, BG_LAYERS, sizeof(Tilemap), target_02008c44);
+    __cxa_vec_cleanup(layers, BG_LAYERS, sizeof(Tilemap), target_02008c44);
     return layers;
 }
 
@@ -274,7 +274,7 @@ void DrawSpriteImage(SpriteImage *image, char target) {
  * once `cells` and `animations` are set; nothing without a bank. */
 void InitSpriteImageAnimation(SpriteImage *image) {
     if (image->animations != 0) {
-        SetAnimationWithSequence(image->animation, GetArrayElement16(image->animations, 0), image->cells);
+        NNS_G2dInitCellAnimation(image->animation, NNS_G2dGetAnimSequenceByIdx(image->animations, 0), image->cells);
     }
 }
 
@@ -326,7 +326,7 @@ void *LoadCellBankFromMemory(const void **cells, void *file, int compressed) {
     } else {
         u32 size = NITRO_FILE_SIZE(file);
         loaded = AllocWithFlags(size, 0);
-        MemCopy32(file, loaded, size);
+        MIi_CpuCopyFast(file, loaded, size);
     }
     NNS_G2dGetUnpackedCellBank(loaded, cells);
     return loaded;

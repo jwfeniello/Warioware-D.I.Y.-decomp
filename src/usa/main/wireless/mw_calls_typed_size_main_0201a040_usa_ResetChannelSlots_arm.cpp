@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetChannelSlots main_0201a040_usa_ResetChannelSlots
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 #define ResetPacketRing target_0201a9e8
 #define ClearMpRemotePorts target_0201aef4
 #define UnregisterMpSender target_0201c6ac
@@ -11,8 +11,8 @@
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
-unsigned DisableIrq();
-void SetIrqDisableBit(unsigned);
+unsigned OS_DisableInterrupts();
+void OS_RestoreInterrupts(unsigned);
 void ResetPacketRing(MpSRMgr *);
 void ClearMpRemotePorts(MpSRMgr *);
 void UnregisterMpSender(MpSRMgr *, unsigned index, int);
@@ -27,7 +27,7 @@ void InitChannelRecords(MpSRMgr *);
  * the receiver tags restarted at 1 and the record queue and record
  * handles reset. */
 extern "C" void ResetChannelSlots(MpSRMgr *manager) {
-  volatile unsigned irq = DisableIrq();
+  volatile unsigned irq = OS_DisableInterrupts();
   manager->myAid = MP_NO_AID;
   ResetPacketRing(manager);
   ClearMpRemotePorts(manager);
@@ -47,5 +47,5 @@ extern "C" void ResetChannelSlots(MpSRMgr *manager) {
   }
   manager->nextTag = 1;
   InitChannelRecords(manager);
-  SetIrqDisableBit(irq);
+  OS_RestoreInterrupts(irq);
 }

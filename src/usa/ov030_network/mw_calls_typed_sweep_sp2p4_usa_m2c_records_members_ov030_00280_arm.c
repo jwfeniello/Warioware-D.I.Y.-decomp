@@ -1,46 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_GPRecvBuddyStatusCallback ov030_02219638_usa_m2c_records_members_sweep_sp2p4_natural
+#define gFriendState target_02252a08
 #define gpGetBuddyStatus target_0205db20
 #define DWCi_GetFriendListIndex target_02219704
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/dwc_core.h"
 
-struct Data_gpGetBuddyStatus_arg2 {
-    u32 field_0;
-    u32 field_4;
-    u8 field_8;
-    u8 padding_9[255];
-    u8 field_108;
-    u8 padding_109[255];
-    u32 field_208;
-    u32 field_20c;
-    u32 field_210;
-};
-struct Data_func_ov030_02219638_arg1 {
-    u32 field_0;
-    u8 padding_4[4];
-    u32 field_8;
-};
-extern M2C_UNK target_02252a08;
-s32 gpGetBuddyStatus(u32 *, s32, struct Data_gpGetBuddyStatus_arg2 *);
+typedef struct GpStatusNotice {
+    s32 profileId;
+    u32 date;
+    s32 index;                 /* in GameSpy's buddy list */
+} GpStatusNotice;
+
+extern FriendState gFriendState;
+s32 gpGetBuddyStatus(void *, s32, GpBuddyStatus *);
 s32 DWCi_GetFriendListIndex(s32);
 
-void ov030_02219638_usa_m2c_records_members_sweep_sp2p4_natural(s32 arg0, struct Data_func_ov030_02219638_arg1 *arg1) {
-    struct Data_gpGetBuddyStatus_arg2 sp0;
-    s32 temp_r0;
+/* A friend's status changed: tells the game, with his place in the list. */
+void DWCi_GPRecvBuddyStatusCallback(void *connection, GpStatusNotice *notice) {
+    GpBuddyStatus status;
+    s32 index;
 
-    if (M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), M2C_UNK (**)(s32, u8, u8 *, s32), 0x34) == NULL) {
+    if (gFriendState.control->statusCallback == NULL) {
         return;
     }
-    temp_r0 = DWCi_GetFriendListIndex((s32) arg1->field_0);
-    if (temp_r0 == -1) {
+    index = DWCi_GetFriendListIndex(notice->profileId);
+    if (index == -1) {
         return;
     }
-    gpGetBuddyStatus((u32 *) arg0, (s32) arg1->field_8, &sp0);
-    M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), M2C_UNK (**)(s32, u8, u8 *, s32), 0x34)(temp_r0, (u8) sp0.field_4, &sp0.field_108, M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x38));
+    gpGetBuddyStatus(connection, notice->index, &status);
+    gFriendState.control->statusCallback(index, (u8) status.status, status.locationString, gFriendState.control->statusParam);
 }
-

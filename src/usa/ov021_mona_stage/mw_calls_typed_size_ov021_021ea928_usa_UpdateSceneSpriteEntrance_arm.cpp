@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_UpdateWonLifeOutro ov021_021ea928_usa_UpdateSceneSpriteEntrance
-#define GetAnimationFrameIndex target_02088938
+#define NNS_G2dGetAnimCtrlCurrentFrame target_02088938
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MonaStage_SlideBannerOut target_021ece3c
 #define gPlayMaxLives target_021a2c44
@@ -10,7 +10,7 @@
 
 extern "C" {
 void SetSpriteAnimationIndex(SpriteImage *, int);
-int GetAnimationFrameIndex(u8 *);
+int NNS_G2dGetAnimCtrlCurrentFrame(u8 *);
 void MonaStage_SlideBannerOut(MonaStage *);
 }
 
@@ -21,9 +21,9 @@ void MonaStage_SlideBannerOut(MonaStage *);
 extern "C" void MonaStage_UpdateWonLifeOutro(MonaStage *stage, int time) {
   int tick = STAGE_TICKS(time);
   ((MicrogamePlayScene *)stage)->updateWonOutro(time);
-  /* GetAnimationFrameIndex: probably the number of the cell animation's
+  /* NNS_G2dGetAnimCtrlCurrentFrame: probably the number of the cell animation's
    * current frame; 6 is the last one of MONA_SEQUENCE_TORCH_LIT. */
-  if (GetAnimationFrameIndex(MONA_TORCH(stage)[stage->play.lives].image.animation) == 6 &&
+  if (NNS_G2dGetAnimCtrlCurrentFrame(MONA_TORCH(stage)[stage->play.lives].image.animation) == 6 &&
       stage->torches[stage->play.lives].image.sequence == MONA_SEQUENCE_TORCH_LIT) {
     for (int i = 0; i < gPlayMaxLives; ++i) {
       StageSprite *torch = &stage->torches[i];

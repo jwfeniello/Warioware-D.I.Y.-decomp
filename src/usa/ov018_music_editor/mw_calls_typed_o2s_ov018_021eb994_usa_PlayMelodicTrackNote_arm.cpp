@@ -2,7 +2,7 @@
 #define PlayMelodicTrackNote ov018_021eb994_usa_PlayMelodicTrackNote
 #define gMusicEditTempo target_020c0b60
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
 #define gKeyboardKeyShapes target_021fb13c
@@ -24,7 +24,7 @@ extern int gMusicEditTempo; /* tempo index, or -1 for 120 BPM */
 extern const u8 target_021fb128[], gKeyboardKeyShapes[];
 extern const signed char target_021fb120[];
 void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, int, int, int, int, int), NNS_SndPlayerSetVolume(MusicSound *, int),
-    SndPlayerSetTrackPan(MusicSound *, int, int), NNS_SndPlayerSetTempoRatio(MusicSound *, unsigned short),
+    NNS_SndPlayerSetTrackPan(MusicSound *, int, int), NNS_SndPlayerSetTempoRatio(MusicSound *, unsigned short),
     SetSpriteAnimationIndex(u8 *, short);
 }
 extern "C" int _s32_div_f(int, int);
@@ -49,13 +49,13 @@ extern "C" void PlayMelodicTrackNote(NoteEditor *editor, int seq,
                   (inst % MUSIC_INSTRUMENT_GROUP) * NOTES_PER_INSTRUMENT + note);
   if (solo) {
     NNS_SndPlayerSetVolume(TRACK_HANDLE(track), 127);
-    SndPlayerSetTrackPan(TRACK_HANDLE(track), 65535, 0);
+    NNS_SndPlayerSetTrackPan(TRACK_HANDLE(track), 65535, 0);
   } else {
     int level = (u8)EDIT_PATTERN.volume[track];
     int vol = editor->toolGroup.selected == NOTE_TOOL_MICROPHONE ? (unsigned)target_021fb128[level] >> 1
                                                                  : target_021fb128[level];
     NNS_SndPlayerSetVolume(TRACK_HANDLE(track), vol);
-    SndPlayerSetTrackPan(TRACK_HANDLE(track), 65535,
+    NNS_SndPlayerSetTrackPan(TRACK_HANDLE(track), 65535,
                     target_021fb120[(u8)EDIT_PATTERN.pan[track]]);
   }
   int tempo = gMusicEditTempo;

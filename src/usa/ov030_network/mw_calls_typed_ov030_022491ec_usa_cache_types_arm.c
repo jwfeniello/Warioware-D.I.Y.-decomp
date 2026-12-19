@@ -1,23 +1,22 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define nd_strAlloc ov030_022491ec_usa_cache_types
+#define DWCi_Ndi_strlen target_0224a708
+#define gNd target_02256694
+#define DWCi_Ndi_memcpy target_0224a734
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+/* A copy of a text in the download client's memory, or 0. */
+char *nd_strAlloc(const char *text)
+{
+    char *copy;
+    int length;
 
-M2C_UNK target_0224a734();
-extern M2C_UNK target_02256694;
-s32 target_0224a708();
-
-M2C_UNK * ov030_022491ec_usa_cache_types(M2C_UNK *arg0) {
-    unsigned char *temp_r0;
-    s32 temp_r0_2;
-
-    temp_r0_2 = target_0224a708();
-    temp_r0 = M2C_FIELD(&target_02256694, M2C_UNK *(**)(s32, M2C_UNK), 0xC)(temp_r0_2 + 1, 4);
-    if (temp_r0 != NULL) {
-        target_0224a734(temp_r0, arg0, temp_r0_2);
-        *(temp_r0 + temp_r0_2) = 0;
+    length = DWCi_Ndi_strlen(text);
+    copy = gNd.alloc(length + 1, 4);
+    if (copy != NULL) {
+        DWCi_Ndi_memcpy(copy, text, length);
+        copy[length] = 0;
     }
-    return temp_r0;
+    return copy;
 }

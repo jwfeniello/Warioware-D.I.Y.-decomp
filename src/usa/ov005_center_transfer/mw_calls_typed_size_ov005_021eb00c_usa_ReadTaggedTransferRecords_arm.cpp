@@ -2,7 +2,7 @@
 #define SortListFiles ov005_021eb00c_usa_ReadTaggedTransferRecords
 #define MatchesFilePattern target_021deaa8
 #define ParseNumberText target_021dea28
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define str_WH000_000_0000_00_00 target_02203bb0
 #define str_FH000_000_0000_00_00 target_02203bc8
 #define str_TH000_000_0000_00_00_0000_00_00 target_02203bf8
@@ -23,7 +23,7 @@ extern unsigned char str_WH000_000_0000_00_00[], str_FH000_000_0000_00_00[], str
 int GetTransferHolder(), MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
     ParseNumberText(char *text), IsFileStartReached(CenterScene *, CenterNdFile *),
     IsFileEndNotPassed(CenterScene *, CenterNdFile *);
-void MemCopyAsm(CenterNdFile *source, CenterNdFile *destination, int size),
+void MI_CpuCopy8(CenterNdFile *source, CenterNdFile *destination, int size),
     SetWeeklyGameCount(CenterScene *, int games), SetBigNameGameCount(CenterScene *, int games),
     SetThemeGameCount(CenterScene *, int theme, int games), RequestThemeCount(CenterScene *);
 }
@@ -51,20 +51,20 @@ extern "C" void SortListFiles(CenterScene *scene) {
     switch ((signed char)file->name[0]) {
     case 'W':
       if (MatchesFilePattern(file, str_WH000_000_0000_00_00)) {
-        MemCopyAsm(file, WEEKLY_FILE, sizeof(CenterNdFile));
+        MI_CpuCopy8(file, WEEKLY_FILE, sizeof(CenterNdFile));
         SetWeeklyGameCount(scene, ParseNumberText(GAME_COUNT_TEXT(WEEKLY_FILE)));
       }
       break;
     case 'F':
       if (MatchesFilePattern(file, str_FH000_000_0000_00_00)) {
-        MemCopyAsm(file, BIG_NAME_FILE, sizeof(CenterNdFile));
+        MI_CpuCopy8(file, BIG_NAME_FILE, sizeof(CenterNdFile));
         SetBigNameGameCount(scene, ParseNumberText(GAME_COUNT_TEXT(BIG_NAME_FILE)));
       }
       break;
     case 'T':
       if (themes < CENTER_THEMES && MatchesFilePattern(file, str_TH000_000_0000_00_00_0000_00_00) &&
           IsFileStartReached(scene, file) && IsFileEndNotPassed(scene, file)) {
-        MemCopyAsm(file, THEME_FILES + themes, sizeof(CenterNdFile));
+        MI_CpuCopy8(file, THEME_FILES + themes, sizeof(CenterNdFile));
         SetThemeGameCount(scene, themes, ParseNumberText(GAME_COUNT_TEXT(THEME_FILES + themes)));
         THEME_COUNT = ++themes;
       }

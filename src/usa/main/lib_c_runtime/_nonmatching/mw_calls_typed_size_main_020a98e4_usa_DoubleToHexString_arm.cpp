@@ -6,141 +6,153 @@
 #define str_0x0p0 target_020c8330
 #define str_INF target_020c8338
 #define str_inf target_020c8340
+#define gTextInfUpper target_020c8348
+#define gTextInfLower target_020c834c
 #define str_NAN_020c8350 target_020c8350
 #define str_nan target_020c8358
+#define gTextNanUpper target_020c8360
+#define gTextNanLower target_020c8364
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-// MSL printf: format a double for %a / %A, writing backwards from buff.
+/* One % format of printf. */
 struct PrintFormat {
-  u8 justification;
-  u8 sign;
-  u8 precision_specified;
-  u8 alternate_form;
-  u8 argument;
-  u8 conversion;
-  int field_width;
-  int precision;
+    u8 justification;
+    u8 sign;                       /* PRINT_SIGN_* */
+    u8 precisionGiven;
+    u8 alternate;                  /* '#' */
+    u8 argument;                   /* size of the argument */
+    u8 conversion;                 /* the letter */
+    int width;
+    int precision;
+};
+enum { PRINT_SIGN_MINUS, PRINT_SIGN_ALWAYS, PRINT_SIGN_SPACE };
+
+struct DecimalForm {
+    char style;
+    short digits;
 };
 
-struct DecForm {
-  char style;
-  short digits;
-};
-
-struct Decimal {
-  signed char sgn;
-  char unused;
-  short exp;
-  u8 length;
-  u8 text[36];
+struct DecimalNumber {
+    signed char negative;
+    char unused;
+    short exponent;
+    u8 length;
+    u8 text[36];                   /* the digits, "I" for infinity or "N" for no number */
 };
 
 extern "C" {
-void __num2dec(DecForm *, double, Decimal *);
-double fabs(double);
-char *long2str(long, char *, PrintFormat);
-extern const char str_0x0p0[]; // "0x0p0"
-extern const char str_INF[]; // "-INF"
-extern const char str_inf[]; // "-inf"
-extern const char target_020c8348[]; // "INF"
-extern const char target_020c834c[]; // "inf"
-extern const char str_NAN_020c8350[]; // "-NAN"
-extern const char str_nan[]; // "-nan"
-extern const char target_020c8360[]; // "NAN"
-extern const char target_020c8364[]; // "nan"
+void __num2dec(DecimalForm *form, double value, DecimalNumber *number);
+double fabs(double value);
+char *long2str(long value, char *end, PrintFormat format);
+extern const char str_0x0p0[];
+extern const char str_INF[];       /* "-INF" */
+extern const char str_inf[];       /* "-inf" */
+extern const char gTextInfUpper[]; /* "INF" */
+extern const char gTextInfLower[]; /* "inf" */
+extern const char str_NAN_020c8350[]; /* "-NAN" */
+extern const char str_nan[];       /* "-nan" */
+extern const char gTextNanUpper[]; /* "NAN" */
+extern const char gTextNanLower[]; /* "nan" */
 }
 
-extern "C" char *double2hex(double num, char *buff,
-                                                     PrintFormat format) {
-  if (format.precision > 0x1fd)
-    return 0;
-  DecForm form;
-  Decimal dec;
-  const char *text;
-  int n;
-  form.style = 0;
-  form.digits = 0x20;
-  __num2dec(&form, num, &dec);
-  if (fabs(num) == 0.0)
-    { text = str_0x0p0; n = 6; goto copy; }
-  if (dec.text[0] == 'I') {
-    if (dec.sgn) {
-      if (format.conversion == 'A')
-        { text = str_INF; n = 5; goto copy; }
-      { text = str_inf; n = 5; goto copy; }
+#define BUFFER_PRECISION 509
+#define USE_TEXT(string, size) { text = string; length = size; goto copy; }
+
+/* printf's %a and %A: writes a double in hexadecimal, as 0x1.8p+3, backwards
+ * from `end`, and returns the start of the text; NULL for a precision that
+ * does not fit. The lengths include the 0 at the end. */
+extern "C" char *double2hex(double value, char *end, PrintFormat format) {
+    if (format.precision > BUFFER_PRECISION)
+        return 0;
+    DecimalForm form;
+    DecimalNumber number;
+    const char *text;
+    int length;
+    form.style = 0;
+    form.digits = 32;
+    __num2dec(&form, value, &number);
+    if (fabs(value) == 0.0)
+        USE_TEXT(str_0x0p0, 6)
+    if (number.text[0] == 'I') {
+        if (number.negative) {
+            if (format.conversion == 'A')
+                USE_TEXT(str_INF, 5)
+            USE_TEXT(str_inf, 5)
+        }
+        if (format.conversion == 'A')
+            USE_TEXT(gTextInfUpper, 4)
+        USE_TEXT(gTextInfLower, 4)
     }
-    if (format.conversion == 'A')
-      { text = target_020c8348; n = 4; goto copy; }
-    { text = target_020c834c; n = 4; goto copy; }
-  }
-  if (dec.text[0] == 'N') {
-    if (dec.sgn) {
-      if (format.conversion == 'A')
-        { text = str_NAN_020c8350; n = 5; goto copy; }
-      { text = str_nan; n = 5; goto copy; }
+    if (number.text[0] == 'N') {
+        if (number.negative) {
+            if (format.conversion == 'A')
+                USE_TEXT(str_NAN_020c8350, 5)
+            USE_TEXT(str_nan, 5)
+        }
+        if (format.conversion == 'A')
+            USE_TEXT(gTextNanUpper, 4)
+        USE_TEXT(gTextNanLower, 4)
     }
-    if (format.conversion == 'A')
-      { text = target_020c8360; n = 4; goto copy; }
-    { text = target_020c8364; n = 4; goto copy; }
-  }
-  {
-    PrintFormat expfmt;
-  expfmt.justification = 1;
-  expfmt.sign = 1;
-  expfmt.precision_specified = 0;
-  expfmt.alternate_form = 0;
-  expfmt.argument = 0;
-  expfmt.field_width = 0;
-  expfmt.precision = 1;
-  expfmt.conversion = 'd';
-  u8 *b = (u8 *)&num;
-  for (int i = 0; i < 4; i++) {
-    u8 t = b[i];
-    b[i] = b[7 - i];
-    b[7 - i] = t;
-  }
-  long exp = (((b[1] << 17) | (b[0] << 25)) >> 21) & 0x7ff;
-  char *p = long2str(exp - 0x3ff, buff, expfmt);
-  *--p = format.conversion == 'a' ? 'p' : 'P';
-  int bit = format.precision * 4 + 11;
-  for (int n = format.precision; n >= 1; n--) {
-    char c;
-    if (bit < 64) {
-      int shift = 7 - (bit & 7);
-      int v = (u8)(b[bit >> 3] >> shift);
-      if ((bit & ~7) != ((bit - 4) & ~7))
-        v = (u8)(v | ((b[(bit >> 3) - 1] << 8) >> shift));
-      v &= 0xf;
-      if (v < 10)
-        c = v + '0';
-      else if (format.conversion == 'a')
-        c = v + 0x57;
-      else
-        c = v + 0x37;
-    } else {
-      c = '0';
+    {
+        PrintFormat exponentFormat;
+        exponentFormat.justification = 1;
+        exponentFormat.sign = PRINT_SIGN_ALWAYS;
+        exponentFormat.precisionGiven = 0;
+        exponentFormat.alternate = 0;
+        exponentFormat.argument = 0;
+        exponentFormat.width = 0;
+        exponentFormat.precision = 1;
+        exponentFormat.conversion = 'd';
+        /* the highest byte first */
+        u8 *bytes = (u8 *)&value;
+        for (int i = 0; i < 4; i++) {
+            u8 swapped = bytes[i];
+            bytes[i] = bytes[7 - i];
+            bytes[7 - i] = swapped;
+        }
+        long exponent = (((bytes[1] << 17) | (bytes[0] << 25)) >> 21) & 0x7ff;
+        char *position = long2str(exponent - 0x3ff, end, exponentFormat);
+        *--position = format.conversion == 'a' ? 'p' : 'P';
+        /* the digits of the fraction, from the last one; bit 12 is its first */
+        int bit = format.precision * 4 + 11;
+        for (int digitsLeft = format.precision; digitsLeft >= 1; digitsLeft--) {
+            char character;
+            if (bit < 64) {
+                int shift = 7 - (bit & 7);
+                int digit = (u8)(bytes[bit >> 3] >> shift);
+                if ((bit & ~7) != ((bit - 4) & ~7))
+                    digit = (u8)(digit | ((bytes[(bit >> 3) - 1] << 8) >> shift));
+                digit &= 0xf;
+                if (digit < 10)
+                    character = digit + '0';
+                else if (format.conversion == 'a')
+                    character = digit + ('a' - 10);
+                else
+                    character = digit + ('A' - 10);
+            } else {
+                character = '0';
+            }
+            *--position = character;
+            bit -= 4;
+        }
+        if (format.precision != 0 || format.alternate != 0)
+            *--position = '.';
+        *--position = '1';
+        *--position = format.conversion == 'a' ? 'x' : 'X';
+        *--position = '0';
+        if (number.negative) {
+            *--position = '-';
+        } else if (format.sign == PRINT_SIGN_ALWAYS) {
+            *--position = '+';
+        } else if (format.sign == PRINT_SIGN_SPACE) {
+            *--position = ' ';
+        }
+        return position;
     }
-    *--p = c;
-    bit -= 4;
-  }
-  if (format.precision != 0 || format.alternate_form != 0)
-    *--p = '.';
-  *--p = '1';
-  *--p = format.conversion == 'a' ? 'x' : 'X';
-  *--p = '0';
-  if (dec.sgn) {
-    *--p = '-';
-  } else if (format.sign == 1) {
-    *--p = '+';
-  } else if (format.sign == 2) {
-    *--p = ' ';
-  }
-  return p;
-  }
 copy:
-  char *q = buff - n;
-  for (int i = 0; i < n; i++)
-    q[i] = text[i];
-  return q;
+    char *start = end - length;
+    for (int i = 0; i < length; i++)
+        start[i] = text[i];
+    return start;
 }

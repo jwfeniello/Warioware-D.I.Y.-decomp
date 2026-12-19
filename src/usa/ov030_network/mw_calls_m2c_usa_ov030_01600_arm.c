@@ -3,87 +3,101 @@
 #define DWCi_Acc_IsValidFriendData ov030_0224544c_usa_m2c
 #define DWCi_Acc_IsValidLoginId ov030_0224540c_usa_m2c
 #define DWC_CreateUserData ov030_02245458_usa_m2c
-#define OS_SNPrintf target_02092cfc
-#define OS_CreateThread target_02093140
-#define OS_WakeupThreadDirect target_020934dc
+#define DWC_FriendKeyToString ov030_02245140_usa_m2c
+#define DWC_CheckDirtyFlag ov030_02245598_usa_m2c
+#define DWCi_Acc_IsDirty ov030_022455a4_usa_m2c
+#define DWC_ClearDirtyFlag ov030_022455bc_usa_m2c
+#define NHTTP_CleanupAsync ov030_022459f8_usa_m2c
+#define NHTTPi_CleanupThreadProc ov030_02245a40_usa_m2c
+#define gNhttp target_0225584c
+#define DWCi_Acc_GetFlag_DataType target_02244e00
+#define gNhttpCleanupThread target_02255870
 #define DWCi_Acc_CreateUserData target_02245260
+#define OS_SNPrintf target_02092cfc
 #define str_012llu target_02251e98
+#define DWCi_Acc_ClearDirty target_022455c8
+#define OS_CreateThread target_02093140
+#define gNhttpMessageBuffer target_02256130
+#define OS_WakeupThreadDirect target_020934dc
+#define NHTTPi_cancelAllRequests target_02246c4c
+#define NHTTPi_destroyCommThread target_0224600c
+#define NHTTPi_exitLockReqList target_02245f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_move.h"
 
- OS_SNPrintf();
- OS_CreateThread();
- OS_WakeupThreadDirect();
- DWCi_Acc_CreateUserData();
- target_02245434();
- target_022455a4();
- target_022455c8();
- target_02245f68();
- target_0224600c();
- target_02246c4c();
-extern M2C_UNK str_012llu;
-extern M2C_UNK target_0225584c;
-extern M2C_UNK target_02255870;
-extern M2C_UNK target_02256130;
-s32 target_02244e00();
-void target_02245a40();
+/* The retail copies of functions of this file: calls have to name them by address. */
+#define DWC_IsValidFriendData_ target_02245434
+#define DWCi_Acc_IsDirty_ target_022455a4
+#define NHTTPi_CleanupThreadProc_ target_02245a40
+int DWC_IsValidFriendData_(const FriendData *data);
+int DWCi_Acc_IsDirty_(const UserData *user);
+void NHTTPi_CleanupThreadProc_(void *finished);
 
-s32 DWC_IsValidFriendData(void) {
-    if (target_02244e00() != 0) {
+int DWC_IsValidFriendData(const FriendData *data)
+{
+    if (DWCi_Acc_GetFlag_DataType(data) != ACC_NO_DATA) {
         return 1;
     }
     return 0;
 }
 
-void DWCi_Acc_IsValidFriendData(void) {
-    target_02245434();
+int DWCi_Acc_IsValidFriendData(const FriendData *data)
+{
+    return DWC_IsValidFriendData_(data);
 }
 
-s32 DWCi_Acc_IsValidLoginId(void) {
-    if (target_02244e00() == 1) {
+int DWCi_Acc_IsValidLoginId(const FriendData *data)
+{
+    if (DWCi_Acc_GetFlag_DataType(data) == ACC_LOGIN_ID) {
         return 1;
     }
     return 0;
 }
 
-void DWC_CreateUserData(void) {
-    DWCi_Acc_CreateUserData();
+/* New user data for a player of the game `gameCode`. */
+void DWC_CreateUserData(UserData *user, u32 gameCode)
+{
+    DWCi_Acc_CreateUserData(user, gameCode);
 }
 
-void ov030_02245140_usa_m2c(M2C_UNK *arg0, M2C_UNK *arg1, s32 arg2) {
-    OS_SNPrintf(arg0, 0xD, &str_012llu, arg1, arg2);
+/* The twelve digits of a friend key. */
+void DWC_FriendKeyToString(char *text, u64 friendKey)
+{
+    OS_SNPrintf(text, 13, str_012llu, friendKey);
 }
 
-void ov030_02245598_usa_m2c(void) {
-    target_022455a4();
+/* Whether the user data has to be saved. */
+int DWC_CheckDirtyFlag(const UserData *user)
+{
+    return DWCi_Acc_IsDirty_(user);
 }
 
-s32 ov030_022455a4_usa_m2c(void *arg0) {
-    if ((M2C_FIELD(arg0, s32 *, 0x20) & 1) == 1) {
+int DWCi_Acc_IsDirty(const UserData *user)
+{
+    if ((user->flags & USER_DATA_DIRTY) == USER_DATA_DIRTY) {
         return 1;
     }
     return 0;
 }
 
-void ov030_022455bc_usa_m2c(void) {
-    target_022455c8();
+void DWC_ClearDirtyFlag(UserData *user)
+{
+    DWCi_Acc_ClearDirty(user);
 }
 
-void ov030_022459f8_usa_m2c(M2C_UNK arg0) {
-    OS_CreateThread(&target_02255870, target_02245a40, arg0, &target_02256130, 0x800, 0x10);
-    OS_WakeupThreadDirect(&target_02255870);
+/* Ends the HTTP client in a thread of its own, which calls `finished`. */
+void NHTTP_CleanupAsync(void (*finished)(void))
+{
+    OS_CreateThread(gNhttpCleanupThread, NHTTPi_CleanupThreadProc_, (void *)finished, gNhttpMessageBuffer, 0x800, 16);
+    OS_WakeupThreadDirect(gNhttpCleanupThread);
 }
 
-void ov030_02245a40_usa_m2c(M2C_UNK (*arg0)()) {
-    target_02246c4c();
-    target_0224600c();
-    M2C_FIELD(&target_0225584c, M2C_UNK (**)(s32), 0xC)(M2C_FIELD(&target_0225584c, s32 *, 0x18));
-    target_02245f68();
-    M2C_FIELD(&target_0225584c, s32 *, 0) = 0;
-    arg0();
+void NHTTPi_CleanupThreadProc(void *finished)
+{
+    NHTTPi_cancelAllRequests();
+    NHTTPi_destroyCommThread();
+    gNhttp.free(gNhttp.stack);
+    NHTTPi_exitLockReqList();
+    gNhttp.started = 0;
+    ((void (*)(void))finished)();
 }
-

@@ -4,7 +4,7 @@
 #define GetMpHandlePacketNumber target_02018a0c
 #define GetSimpleSendOffset target_020189dc
 #define SetMpHandleProgress target_02018b30
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned U;
@@ -16,7 +16,7 @@ U GetMpHandlePacketNumber(MpSimpleSendHandle *);
 /* byte offset of a packet: packet * packetSize, clamped to size */
 U GetSimpleSendOffset(MpSimpleSendHandle *, U packet);
 void SetMpHandleProgress(MpSimpleSendHandle *, U progress);
-void MemCopyAsm(const void *source, void *destination, U size);
+void MI_CpuCopy8(const void *source, void *destination, U size);
 }
 /* std::min and std::max, as references like the matched code has them. */
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }
@@ -39,7 +39,7 @@ extern "C" int BuildSimpleSendPacket(MpSimpleSendHandle *sender, u8 *packet, U c
   amount = smaller(capacity, amount);
   if (sender->send.field30 < 1)
     MpAssertFailed(696);
-  MemCopyAsm(sender->data + offset, packet, amount);
+  MI_CpuCopy8(sender->data + offset, packet, amount);
   ++base->packetIndex;
   SetMpHandleProgress(sender,
                       larger(GetSimpleSendOffset(sender, GetMpHandlePacketNumber(sender)),

@@ -2,7 +2,7 @@
 #define ClearRecordSlotIfUnused ov014_021e2378_usa_ast
 #define GetRecordSlotData target_02032274
 #define IsRecordSlotUsed target_021e2330
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 /* NAMES END */
 #include "wwdiy/comic_home.h"
 typedef unsigned int u32;
@@ -13,7 +13,7 @@ extern s32 GetRecordSlotData();
 extern s32 IsRecordSlotUsed();
 extern u8 gComicWork[];
 extern u8 gComicWorkPanelStarted[];
-extern void MemFill32();
+extern void MIi_CpuClearFast();
 
 /* Starts `panel` of the work comic before it is painted (proposed
  * StartComicPanel): an unused panel is cleared and marked started. Returns
@@ -30,7 +30,7 @@ int ClearRecordSlotIfUnused(ComicHome *home, int panel)
   if (result == 0)
   {
     result = GetRecordSlotData((u32) gComicWork, panel);
-    MemFill32(0, result, COMIC_PANEL_BYTES);
+    MIi_CpuClearFast(0, result, COMIC_PANEL_BYTES);
     gComicWorkPanelStarted[panel] = 1;
     return 1;
   }

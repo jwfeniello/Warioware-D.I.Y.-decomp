@@ -2,19 +2,19 @@
 #define FinishMpStep main_0201ee1c_usa_AdvanceChannelEntry
 #define ResetMpToIdle target_0201eb48
 #define EndMpModes target_0201eab0
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 extern "C" {
-unsigned DisableIrq();
-void SetIrqDisableBit(unsigned);
+unsigned OS_DisableInterrupts();
+void OS_RestoreInterrupts(unsigned);
 }
 /* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned prior;
-  InterruptGuard() : prior(DisableIrq()) {}
-  ~InterruptGuard() { SetIrqDisableBit(prior); }
+  InterruptGuard() : prior(OS_DisableInterrupts()) {}
+  ~InterruptGuard() { OS_RestoreInterrupts(prior); }
 };
 extern "C" void ResetMpToIdle(MpMgr *), EndMpModes(MpMgr *, int);
 

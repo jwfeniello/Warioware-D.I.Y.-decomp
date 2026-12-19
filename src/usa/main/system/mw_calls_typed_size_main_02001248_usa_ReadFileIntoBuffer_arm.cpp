@@ -2,12 +2,12 @@
 #define ReadFileIntoBuffer main_02001248_usa_ReadFileIntoBuffer
 #define RetryCardOperation target_020076b4
 #define gBackupDevice target_0219f920
-#define InitFileHandle target_02098a98
+#define FS_InitFile target_02098a98
 #define DC_FlushRange target_02093e28
 #define FreeHeapLocked target_0200274c
-#define FileResetSeekState target_02098dc0
+#define FS_CloseFile target_02098dc0
 #define FS_OpenFile target_02098d78
-#define FileRead target_02098f14
+#define FS_ReadFile target_02098f14
 #define AllocWithFlags target_02002730
 /* NAMES END */
 #include "wwdiy/system.h"
@@ -22,11 +22,11 @@ struct File {
 };
 extern "C" {
 extern BackupDevice gBackupDevice;
-void InitFileHandle(File *), RetryCardOperation(BackupDevice *),
+void FS_InitFile(File *), RetryCardOperation(BackupDevice *),
     DC_FlushRange(void *, unsigned), FreeHeapLocked(void *),
-    FileResetSeekState(File *);
+    FS_CloseFile(File *);
 int FS_OpenFile(File *, const char *),
-    FileRead(File *, void *, unsigned);
+    FS_ReadFile(File *, void *, unsigned);
 void *AllocWithFlags(unsigned, int);
 }
 
@@ -39,7 +39,7 @@ void *AllocWithFlags(unsigned, int);
 extern "C" void *ReadFileIntoBuffer(const char *path, void *data,
                                     unsigned *length) {
   File file;
-  InitFileHandle(&file);
+  FS_InitFile(&file);
   int opened = FS_OpenFile(&file, path);
   RetryCardOperation(&gBackupDevice);
   if (opened) {
@@ -48,11 +48,11 @@ extern "C" void *ReadFileIntoBuffer(const char *path, void *data,
     if (!data)
       data = AllocWithFlags(*length, 0);
     DC_FlushRange(data, *length);
-    if (FileRead(&file, data, *length) != *length && data) {
+    if (FS_ReadFile(&file, data, *length) != *length && data) {
       FreeHeapLocked(data);
       data = 0;
     }
-    FileResetSeekState(&file);
+    FS_CloseFile(&file);
   }
   return data;
 }

@@ -4,73 +4,89 @@
 #define NNFreeNegotiateList main_0206fb74_usa_m2c
 #define send_heartbeat target_0207274c
 #define current_time target_02050664
+#define gNegotiateList target_021cd454
 #define ArrayFree target_0204f7b8
 #define send_keepalive target_020726ec
-#define str_No_challenge_value_was_received_from_the_master target_020c6964
 #define memcmp target_020a8d1c
+#define gNatNegMagic target_020c5b48
+#define str_No_challenge_value_was_received_from_the_master target_020c6964
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* GameSpy natneg: list clean-up and packet check; qr2: when to send the
+ * heartbeat of a hosted game. */
+#include "wwdiy/net_stack.h"
 
- ArrayFree();
- current_time();
- send_keepalive();
- send_heartbeat();
-extern M2C_UNK target_020c5b48;
-extern M2C_UNK str_No_challenge_value_was_received_from_the_master;
-extern s32 target_021cd454;
-s32 memcmp();
+int ArrayFree();
+u32 current_time();
+int send_keepalive();
+int send_heartbeat();
+int memcmp();
+extern u8 gNatNegMagic[];
+extern const char str_No_challenge_value_was_received_from_the_master[];
+extern void *gNegotiateList;
 
-s32 CheckMagic(M2C_UNK arg0) {
-    if (memcmp(arg0, &target_020c5b48, 6) == 0) {
+#define NATNEG_MAGIC_SIZE 6
+
+/* Times in milliseconds, and types of heartbeat. */
+#define HEARTBEAT_RETRY_TIME 10000
+#define HEARTBEAT_TIME 60000
+#define KEEP_ALIVE_TIME 20000
+#define HEARTBEAT_LIMIT 4
+#define QR2_ERROR_NO_CHALLENGE 5
+enum {
+    HEARTBEAT_NORMAL = 0,
+    HEARTBEAT_STATE_CHANGED = 1,
+    HEARTBEAT_FIRST = 3
+};
+
+/* 1 if a received packet starts with the bytes of natneg. */
+int CheckMagic(u8 *packet) {
+    if (memcmp(packet, gNatNegMagic, NATNEG_MAGIC_SIZE) == 0) {
         return 1;
     }
     return 0;
 }
 
-void qr2_check_send_heartbeat(void *arg0) {
-    s32 temp_r3;
-    u32 temp_r0;
-    u32 temp_r3_2;
+/* Sends the heartbeat that keeps the game on the master server's list: every
+ * 10 s until the first answer, giving up with an error after 4; soon after
+ * the state changed; else once a minute. A keep-alive goes out each 20 s. */
+void qr2_check_send_heartbeat(Qr2Record *record) {
+    int listedState;
+    u32 now;
+    u32 last;
 
-    temp_r0 = current_time();
-    if (M2C_FIELD(arg0, s32 *, 0) == -1) {
+    now = current_time();
+    if (record->heartbeatSocket == -1) {
         return;
     }
-    temp_r3 = M2C_FIELD(arg0, s32 *, 0xB8);
-    if ((temp_r3 > 0) && ((u32) (temp_r0 - M2C_FIELD(arg0, u32 *, 0xAC)) > 0x2710U)) {
-        if (temp_r3 >= 4) {
-            M2C_FIELD(arg0, s32 *, 0xB8) = 0;
-            M2C_FIELD(arg0, M2C_UNK (**)(M2C_UNK, M2C_UNK *, s32), 0x9C)(5, &str_No_challenge_value_was_received_from_the_master, M2C_FIELD(arg0, s32 *, 0x10C));
+    listedState = record->listedState;
+    if ((listedState > 0) && ((u32)(now - record->lastHeartbeat) > HEARTBEAT_RETRY_TIME)) {
+        if (listedState >= HEARTBEAT_LIMIT) {
+            record->listedState = 0;
+            record->addErrorCallback(QR2_ERROR_NO_CHALLENGE, str_No_challenge_value_was_received_from_the_master,
+                                     record->userData);
             return;
         }
-        send_heartbeat(arg0, 3);
-        M2C_FIELD(arg0, s32 *, 0xB8) = (s32) (M2C_FIELD(arg0, s32 *, 0xB8) + 1);
-        goto block_14;
-    }
-    if ((M2C_FIELD(arg0, s32 *, 0xB4) != 0) && ((u32) (temp_r0 - M2C_FIELD(arg0, u32 *, 0xAC)) > 0x2710U)) {
-        send_heartbeat(arg0, 1);
+        send_heartbeat(record, HEARTBEAT_FIRST);
+        record->listedState = record->listedState + 1;
+    } else if ((record->stateChangeRequested != 0) && ((u32)(now - record->lastHeartbeat) > HEARTBEAT_RETRY_TIME)) {
+        send_heartbeat(record, HEARTBEAT_STATE_CHANGED);
     } else {
-        temp_r3_2 = M2C_FIELD(arg0, u32 *, 0xAC);
-        if (((u32) (temp_r0 - temp_r3_2) > 0xEA60U) || (temp_r3_2 == 0) || (temp_r0 < temp_r3_2)) {
-            send_heartbeat(arg0, 0);
+        last = record->lastHeartbeat;
+        if (((u32)(now - last) > HEARTBEAT_TIME) || (last == 0) || (now < last)) {
+            send_heartbeat(record, HEARTBEAT_NORMAL);
         }
     }
-block_14:
-    if ((u32) (current_time() - M2C_FIELD(arg0, s32 *, 0xB0)) <= 0x4E20U) {
+    if ((u32)(current_time() - record->lastKeepAlive) <= KEEP_ALIVE_TIME) {
         return;
     }
-    send_keepalive(arg0);
+    send_keepalive(record);
 }
 
+/* Drops all running negotiations. */
 void NNFreeNegotiateList(void) {
-    if (target_021cd454 == 0) {
+    if (gNegotiateList == 0) {
         return;
     }
     ArrayFree();
-    target_021cd454 = 0;
+    gNegotiateList = 0;
 }
-

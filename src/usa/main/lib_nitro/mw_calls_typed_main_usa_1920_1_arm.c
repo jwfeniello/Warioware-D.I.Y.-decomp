@@ -1,73 +1,87 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsReadyAndNotBusy main_020a59b4_usa_typed
-#define SendWmCommand11 main_0209bc68_usa_typed
-#define SendWmCommand12 main_0209c270_usa_typed
+#define CTRDG_IsOptionCartridge main_020a59b4_usa_typed
+#define PM_SetAmpGain main_0209bc68_usa_typed
+#define PMi_SendLEDPatternCommand main_0209c270_usa_typed
 #define WMi_CheckInitialized main_0209e1fc_usa_typed
-#define AllocateWirelessCommandBuffer main_0209e078_usa_typed
-#define StoreIfNonNullAndReturn main_0209b674_usa_typed
+#define WmGetCommandBuffer4Arm7 main_0209e078_usa_typed
+#define PMi_DummyCallback main_0209b674_usa_typed
 #define MBi_IsTaskAvailable main_020a5474_usa_typed
-#define RunWithHandlerAndGetResult target_0209b9ac
+#define PM_SendUtilityCommand target_0209b9ac
+#define gWmCommandQueue target_021d7048
 #define OS_ReceiveMessage target_02093a10
 #define OS_JamMessage target_02093ab4
 #define CTRDGi_IsAgbCartridgeAtInit target_020a59dc
 #define CTRDG_IsExisting target_020a59f4
 #define DC_InvalidateRange target_02093df0
+#define gWmWork target_021d7040
+#define gMBTaskWork target_021dd660
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned short u16;
+#include "wwdiy/nitro_libs.h"
 
-extern int OS_ReceiveMessage();
-extern int OS_JamMessage();
-extern int RunWithHandlerAndGetResult();
-extern int CTRDGi_IsAgbCartridgeAtInit();
-extern int CTRDG_IsExisting();
-extern void DC_InvalidateRange();
+extern BOOL OS_ReceiveMessage(void *queue, void *message, u32 flags);
+extern BOOL OS_JamMessage(void *queue, void *message, u32 flags);
+extern u32 PM_SendUtilityCommand(u32 request, u16 parameter, u16 *reply);
+extern BOOL CTRDGi_IsAgbCartridgeAtInit(void);
+extern BOOL CTRDG_IsExisting(void);
+extern void DC_InvalidateRange(void *start, u32 size);
 
-int  IsReadyAndNotBusy()
-{
-  return CTRDG_IsExisting() != 0 && CTRDGi_IsAgbCartridgeAtInit() == 0;
+extern u16 gWmWork;                /* its first field: initialized */
+extern u8 gWmCommandQueue[];
+extern void *gMBTaskWork;
+
+/* Whether slot 2 holds something other than a game: a Rumble Pak or the like. */
+BOOL CTRDG_IsOptionCartridge(void) {
+    return CTRDG_IsExisting() && !CTRDGi_IsAgbCartridgeAtInit();
 }
 
-int  SendWmCommand11(int a1)
-{
-  return RunWithHandlerAndGetResult(17, (unsigned short)a1, 0);
+/* Requests of PM_SendUtilityCommand. */
+#define PM_REQUEST_AMP_GAIN 17
+#define PM_REQUEST_LED_PATTERN 18
+
+/* Amplification of the microphone: 20, 40, 80 or 160 times (0 to 3). */
+u32 PM_SetAmpGain(u32 gain) {
+    return PM_SendUtilityCommand(PM_REQUEST_AMP_GAIN, gain, NULL);
 }
 
-int  SendWmCommand12(int a1)
-{
-  return RunWithHandlerAndGetResult(18, (unsigned short)a1, 0);
+/* How the power light blinks. */
+u32 PMi_SendLEDPatternCommand(u32 pattern) {
+    return PM_SendUtilityCommand(PM_REQUEST_LED_PATTERN, pattern, NULL);
 }
 
-int  WMi_CheckInitialized()
-{
-  if ( (*(u16 *)0x21d7040u) != 0 )
-    return 0;
-  else
-    return 3;
+int WMi_CheckInitialized(void) {
+    if (gWmWork) {
+        return WM_ERRCODE_SUCCESS;
+    }
+    return WM_ERRCODE_ILLEGAL_STATE;
 }
 
-int  AllocateWirelessCommandBuffer()
-{
-  int v1; 
+#define WM_COMMAND_DONE 0x8000     /* the ARM7 has read the command */
 
-  if ( OS_ReceiveMessage(((void *)0x21D7048u), &v1, 0) == 0 )
-    return 0;
-  DC_InvalidateRange(v1, 2);
-  if ( (*(u16 *)v1 & 0x8000) != 0 )
-    return v1;
-  OS_JamMessage(((void *)0x21D7048u), v1, 1);
-  return 0;
+/* Takes the oldest command buffer if the ARM7 is done with it; NULL when all
+ * of them are on their way. */
+u16 *WmGetCommandBuffer4Arm7(void) {
+    u16 *buffer;
+
+    if (!OS_ReceiveMessage(gWmCommandQueue, &buffer, 0)) {
+        return NULL;
+    }
+    DC_InvalidateRange(buffer, 2);
+    if (*buffer & WM_COMMAND_DONE) {
+        return buffer;
+    }
+    OS_JamMessage(gWmCommandQueue, buffer, 1);
+    return NULL;
 }
 
-int  StoreIfNonNullAndReturn(int a1, int a2)
-{
-  if ( a2 != 0 )
-    *(u32 *)a2 = a1;
-  return a1;
+/* Callback for requests that are waited for: passes the result on to the
+ * waiting function's variable. */
+void PMi_DummyCallback(u32 result, void *arg) {
+    if (arg != NULL) {
+        *(u32 *)arg = result;
+    }
 }
 
-int  MBi_IsTaskAvailable()
-{
-  return (*(u32 *)0x21dd660u) != 0;
+/* Whether the download-play file thread runs. */
+BOOL MBi_IsTaskAvailable(void) {
+    return gMBTaskWork != NULL;
 }
-

@@ -3,7 +3,7 @@
 #define HandleHelpTextColorTag target_0200b7d4
 #define DrawOrientedText target_020175e4
 #define GetUtf8SequenceLength target_020011ec
-#define MemCopyBytes target_020a8c44
+#define memcpy target_020a8c44
 #define GetTextMaxLineWidth target_0200b738
 /* NAMES END */
 #include "wwdiy/scene.h"
@@ -33,7 +33,7 @@ struct Frame {
 
 extern "C" void HandleHelpTextColorTag(int c, GlyphState *st);
 extern "C" int GetUtf8SequenceLength(const u8 *s);
-extern "C" void MemCopyBytes(void *dst, const void *src, int n);
+extern "C" void memcpy(void *dst, const void *src, int n);
 extern "C" void DrawOrientedText(SceneTextCanvas *canvas, int x, int y, int color, int flags,
                                  char *s);
 extern "C" int GetTextMaxLineWidth(u32 font, int a, char *s);
@@ -99,7 +99,7 @@ extern "C" void DrawNextHelpTextCharacter(SceneHelpText *help) {
             HandleHelpTextColorTag(c, &f.st);
         } else {
             int n = GetUtf8SequenceLength(f.st.ptr);
-            MemCopyBytes(f.buf, (const u8 *)help->text + help->textIndex, n);
+            memcpy(f.buf, (const u8 *)help->text + help->textIndex, n);
             help->textIndex += n;
             f.buf[n] = 0;
             break;

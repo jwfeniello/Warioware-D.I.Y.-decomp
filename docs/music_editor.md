@@ -154,7 +154,7 @@ so `patterns[0]` lands at +0xB961, the microgame's one pattern.
 | `0x1C620` | `beatMasks[5][192]` | Per track and beat (8 per pattern): bit n set for step n of the beat (`BuildSoundPatternBeatMasks`, not matched) |
 | `0x1C9E0` | `beatMarkX` | x of the first beat mark column, 20.12 (47 px) |
 | `0x1C9E4` | `otherSongShown` | Set by `EnterSongArrangementScene` when the previous scene (last entry of the scene manager's history, +0x4C with the count at +0x6C) is 10: the scene then shows the song of the record at `021A5D24` (song at `021A5E24`) in mode 5, with tempo `021A2B6A` (6) and option `021A2B60` (0). Cleared by `RestoreSongEditorAfterTransfer_021ed4a0`. Read unsigned. |
-| `0x1C9E8` / `0x1E9E8` | undo / redo song | `MemCopyAsm(source, destination, MUSIC_SONG_SIZE)` |
+| `0x1C9E8` / `0x1E9E8` | undo / redo song | `MI_CpuCopy8(source, destination, MUSIC_SONG_SIZE)` |
 | `0x209E8` / `0x209E9` | undo / redo available | Read unsigned |
 | `0x209EC` / `0x209F0` | `pickerTrack` / `pickerKind` | Kind: `enum ArrangementPicker`. The track is set by `SelectArrangementPickerTrack`. `ResetArrangementPickerCursors` resets both to 0. |
 | `0x209F4` / `0x209F8` / `0x209FC` | value chosen in each picker | Constructor and `ResetArrangementPickerCursors` start them at 0, 3, 2. `SelectPanPickerOption` stores the pan and writes it to pan[track] of every pattern through `SetSongTrackPan`; `SelectArrangementVolumeOption` does the same for the volume (0x209F8) through `SetSongTrackVolume`, which confirms the volume. *The instrument reading of 0x209F4 is inferred from the default.* |
@@ -255,9 +255,9 @@ prompt chose random.
 
 | Offset | Field | Evidence |
 | --- | --- | --- |
-| `0x08` | `parent` | Receiver of the callbacks; DynamicCast to class `020c165c` |
+| `0x08` | `parent` | Receiver of the callbacks; __dynamic_cast to class `020c165c` |
 | `0xC0` | `sound` | `PlaySoundEffect` player (sounds 7, 14) |
-| `0xD8`-`0xE4` | `paramD8`, `animationFile`, `paramE0`, `animBase` | `SetSongGeneratorParams`; passed to `AttachSpriteWidgetToVector`; `GetArrayElement16(animationFile, ...)` reads animations; `animBase` = last argument - 318 |
+| `0xD8`-`0xE4` | `paramD8`, `animationFile`, `paramE0`, `animBase` | `SetSongGeneratorParams`; passed to `AttachSpriteWidgetToVector`; `NNS_G2dGetAnimSequenceByIdx(animationFile, ...)` reads animations; `animBase` = last argument - 318 |
 | `0xE2` / `0xE8` / `0x100` | `promptE2` / `promptE8` / `messageBase` | `SetPromptMessageAndShow`; prompt layout and message ids |
 | `0xEC` | `tilemap` | `ConstructSceneControlBase`, `LoadScreenTilemap`, `ReleaseTilemapCells` |
 | `0x104` | `prompt` | Built like the lists (`ConstructDisplayContainerB`); the lists are attached to it and it to the panel; owner at +0x58 (0x15C) is the panel; bit 3 of its flags (`hideOption`) tested by `HidePanelIfFlagSet` |

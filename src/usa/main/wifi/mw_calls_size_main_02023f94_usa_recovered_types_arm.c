@@ -5,6 +5,7 @@
 #define PollErrorFlags target_0202359c
 #define ClearTransferError target_02023970
 #define UpdateErrorReported target_02023a14
+#define DWC_CleanupInetAsync target_022162bc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +19,7 @@ typedef signed char s8;
  ClearTransferError();
  UpdateErrorReported();
 s32 StopNdAndStorage();
-s32 target_022162bc();
+s32 DWC_CleanupInetAsync();
 
 /* The step routine of the move from level 1 to level 0 (going offline),
  * run every update. Polls the error flags; while an error is being
@@ -42,7 +43,7 @@ void DisconnectInternetStep(TransferWorker *worker) {
             return;
         }
         if (worker->inetStarted != 0) {
-            if (target_022162bc() == 1) {
+            if (DWC_CleanupInetAsync() == 1) {
                 cleanedUp = 1;
             } else {
                 cleanedUp = 0;

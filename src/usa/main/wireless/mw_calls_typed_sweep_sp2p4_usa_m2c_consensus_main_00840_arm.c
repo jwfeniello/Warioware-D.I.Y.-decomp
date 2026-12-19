@@ -6,7 +6,7 @@
 #define MpAssertFailed target_0201856c
 #define QueueMpStates target_0201e300
 #define ClearMpFoundParents target_0201ea74
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/multiplayer_calls.h"
 
@@ -57,6 +57,6 @@ int ChooseMpParent(MpMgr *session, unsigned index)
     if (parent->timer <= MP_PARENT_FADING_FRAMES) {
         return 0;
     }
-    MemCopyAsm(parent, &session->chosenParent, sizeof(MpFoundParent));
+    MI_CpuCopy8(parent, &session->chosenParent, sizeof(MpFoundParent));
     return 1;
 }

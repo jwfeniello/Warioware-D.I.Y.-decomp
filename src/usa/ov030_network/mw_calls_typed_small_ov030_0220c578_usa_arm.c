@@ -1,285 +1,340 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_AC_GetStatus ov030_0220c578_usa_call
+#define DWCi_AC_InsertApInfo ov030_0220c7c4_usa_call
+#define DWCi_AC_Alloc ov030_0220c7f0_usa_call
+#define DWCi_AC_SetError ov030_0220ca8c_usa_call
+#define DWCi_ConvConnectAPType ov030_0220cb6c_usa_body
+#define DWCi_AC_CallBackWCM ov030_0220d1d0_usa_call
+#define GetAuthMode ov030_0220d68c_usa_body
+#define DWCi_AC_Error ov030_0220d8f4_usa_call
+#define DWCi_AC_GetResult ov030_0220d918_usa_call
+#define GetIrregularError ov030_0220d9ac_usa
+#define ConnectTestStart ov030_0220e918_usa_call
+#define ConnectTestCreate ov030_0220ea0c_usa_call
+#define ConnectTestEnd ov030_0220eaa4_usa_call
 #define DWCi_AC_GetNintendoShopWepKey ov030_0220ed10_usa_call
 #define DWCi_AC_GetPostalCode ov030_0220ed38_usa_call
 #define makeShopWepKey ov030_0220eebc_usa_call
 #define WDS_GetWorkAreaSize ov030_0220f58c_usa_body
+#define WDS_IsValidSpotInfo ov030_0220fcd0_usa_body
+#define DWC_Auth_SetCustomNas ov030_0220fd68_usa
+#define DWCi_Auth_GetCustomNas ov030_0220fd78_usa
 #define DWCi_AC_GetMemPtr target_0220c9b8
-#define MemCopyAsm target_020956d8
-#define decodeSSID target_0220edb8
 #define SOC_Startup target_0207aabc
-#define Copy32 target_02095540
+#define MI_CpuCopy8 target_020956d8
+#define DWCi_AC_GetPhase target_0220ca70
+#define decodeSSID target_0220edb8
+#define gCustomNas target_0224f258
+#define MIi_CpuCopy32 target_02095540
 #define DGT_Hash1Reset target_0209986c
 #define MATH_MD5Update target_020998ac
 #define DGT_Hash1GetDigest_R target_02099974
 #define memcmp target_020a8d1c
-#define GetBeacon target_0220cc54
+#define DWCi_AC_GetError target_0220cab0
+#define DWCi_AC_SetApType target_0220cac4
+#define DWCi_AC_GetBeacon target_0220cc54
 #define DWCi_AC_CloseNetwork target_0220d794
 #define GetProgramaError target_0220d968
+#define GetNotFoundAP target_0220d9b4
+#define GetNotFoundInet target_0220d9d0
 #define MakeSOCConfig target_0220eae8
+#define DWC_Netcheck_Create target_02212560
+#define gSoclGlobals target_021cd944
+#define str_NDWCSHAP target_0224f240
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/dwc_core.h"
+
+/* Functions of this file are called by address: the check against the
+ * retail code needs it. */
+#define Call_makeShopWepKey target_0220eebc
+#define Call_DWCi_AC_SetError target_0220ca8c
+#define Call_DWCi_AC_GetResult target_0220d918
+#define Call_GetIrregularError target_0220d9ac
+
+typedef struct WcmNotice {     /* what the wireless manager tells */
+    s16 kind;
+    s16 result;
+    AcBeacon *beacon;
+    s32 reason;
+} WcmNotice;
 
 extern int SOC_Startup();
-extern int Copy32();
-extern int MemCopyAsm();
+extern int MIi_CpuCopy32();
+extern int MI_CpuCopy8();
 extern int DGT_Hash1Reset();
 extern int MATH_MD5Update();
 extern int DGT_Hash1GetDigest_R();
 extern int memcmp();
-extern int DWCi_AC_GetMemPtr();
-extern int target_0220ca70();
-extern int target_0220ca8c();
-extern int target_0220cab0();
-extern int target_0220cac4();
-extern int GetBeacon();
+extern void *DWCi_AC_GetMemPtr();
+extern int DWCi_AC_GetPhase();
+extern int Call_DWCi_AC_SetError();
+extern int DWCi_AC_GetError();
+extern int DWCi_AC_SetApType();
+extern int DWCi_AC_GetBeacon();
 extern int DWCi_AC_CloseNetwork();
-extern int target_0220d918();
+extern int Call_DWCi_AC_GetResult();
 extern int GetProgramaError();
-extern int target_0220d9ac();
-extern int target_0220d9b4();
-extern int target_0220d9d0();
+extern u32 Call_GetIrregularError();
+extern int GetNotFoundAP();
+extern int GetNotFoundInet();
 extern int MakeSOCConfig();
 extern int decodeSSID();
-extern int target_0220eebc();
-extern int target_02212560();
+extern int Call_makeShopWepKey();
+extern int DWC_Netcheck_Create();
+extern int gSoclGlobals;    /* of the socket library; 4 before SOC_Startup */
+extern char str_NDWCSHAP[];
+extern volatile u32 gCustomNas;
 
-int ov030_0220c578_usa_call()
+/* What auto-connect is at: 0 not started, 1 searching, 2 connecting,
+ * 3 testing the connection, 4 ending a failed try, 5 connected, or the
+ * negative error code. */
+int DWC_AC_GetStatus(void)
 {
-  unsigned int v0;
+  unsigned int phase;
 
-  v0 = target_0220ca70();
-  if ( v0 <= 1 )
+  phase = DWCi_AC_GetPhase();
+  if ( phase <= AC_PHASE_START )
     return 0;
-  if ( v0 < 7 )
+  if ( phase < AC_PHASE_CONNECT_START )
     return 1;
-  if ( v0 == 9 )
+  if ( phase == AC_PHASE_CONNECT_RETRY )
     return 4;
-  if ( v0 < 0xA )
+  if ( phase < AC_PHASE_TEST_START )
     return 2;
-  if ( v0 == 11 )
+  if ( phase == AC_PHASE_TEST_RETRY )
     return 4;
-  if ( v0 < 0x10 )
+  if ( phase < AC_PHASE_COMPLETE )
     return 3;
-  if ( v0 == 16 )
+  if ( phase == AC_PHASE_COMPLETE )
     return 5;
-  if ( v0 == 17 )
+  if ( phase == AC_PHASE_ERROR )
     return 4;
-  return target_0220d918();
+  return Call_DWCi_AC_GetResult();
 }
 
-int  ov030_0220c7c4_usa_call(int a1, int a2)
+/* Puts a connection setting in one of the three places. */
+int DWCi_AC_InsertApInfo(int index, const void *setting)
 {
-  int v4;
+  AcSearchWork *search;
 
-  v4 = DWCi_AC_GetMemPtr(16);
-  return Copy32(a2, v4 + (a1 << 8), 240);
+  search = DWCi_AC_GetMemPtr(AC_MEM_SEARCH);
+  return MIi_CpuCopy32(setting, &search->settings[index], 0xf0);
 }
 
-int  ov030_0220c7f0_usa_call(int a1, int a2)
+/* Allocates one of the blocks with the caller's allocator; 0 if it exists. */
+int DWCi_AC_Alloc(int block, int size)
 {
-  int v4;
-  int v5;
+  AcControl *control;
+  int allocated;
 
-  v4 = DWCi_AC_GetMemPtr(1);
-  v5 = *(unsigned char *)(v4 + 8);
-  if ( (v5 & a1) != 0 )
+  control = DWCi_AC_GetMemPtr(AC_MEM_CONTROL);
+  allocated = control->allocated;
+  if ( (allocated & block) != 0 )
     return 0;
-  *(u8 *)(v4 + 8) = v5 | a1;
-  return (*(int ( **)(int, int))v4)(a1, a2);
+  control->allocated = allocated | block;
+  return (int)control->alloc(block, size);
 }
 
-int  ov030_0220ca8c_usa_call(int a1)
+/* Notes an error and the phase it came in. */
+int DWCi_AC_SetError(int error)
 {
-  int v2;
-  int result;
+  AcControl *control;
+  int phase;
 
-  v2 = DWCi_AC_GetMemPtr(1);
-  *(u32 *)(v2 + 12) = a1;
-  result = target_0220ca70();
-  *(u8 *)(v2 + 10) = result;
-  return result;
+  control = DWCi_AC_GetMemPtr(AC_MEM_CONTROL);
+  control->error = error;
+  phase = DWCi_AC_GetPhase();
+  control->phaseAtError = phase;
+  return phase;
 }
 
-unsigned int  ov030_0220cb6c_usa_body(unsigned int result)
+/* Turns the second SSID of a setting (3-5) into the setting (0-2); also
+ * makes 3 of the USB connector and 4 of a shop's access point. */
+unsigned int DWCi_ConvConnectAPType(unsigned int type)
 {
-  if ( result > 2 )
-    return (unsigned char)(result - 3);
-  return result;
+  if ( type > AC_TARGET_USER3 )
+    return (unsigned char)(type - 3);
+  return type;
 }
 
-int  ov030_0220d1d0_usa_call(short *a1)
+/* The wireless manager's callback: a refused connection or a beacon. */
+int DWCi_AC_CallBackWCM(WcmNotice *notice)
 {
-  int result;
-  int v3;
-  int v4;
+  int result;                  /* the AcSearchWork */
+  int kind;
 
-  result = DWCi_AC_GetMemPtr(16);
-  v3 = *a1;
-  if ( v3 == 5 )
+  result = (int)DWCi_AC_GetMemPtr(AC_MEM_SEARCH);
+  kind = notice->kind;
+  if ( kind == 5 )
   {
-    if ( a1[1] != 0 )
+    if ( notice->result != 0 )
     {
-      v4 = *((u32 *)a1 + 2);
-      switch ( v4 )
+      switch ( notice->reason )
       {
         case 13:
-          *(u8 *)(result + 3348) = 1;
+          ((AcSearchWork *)result)->failureReason = AC_FAILURE_AUTH_ALG;
           break;
         case 15:
-          *(u8 *)(result + 3348) = 2;
+          ((AcSearchWork *)result)->failureReason = AC_FAILURE_CHALLENGE;
           break;
         case 17:
-          *(u8 *)(result + 3348) = 3;
+          ((AcSearchWork *)result)->failureReason = AC_FAILURE_FULL;
           break;
         default:
-          *(u8 *)(result + 3348) = 4;
+          ((AcSearchWork *)result)->failureReason = AC_FAILURE_OTHER;
           break;
       }
     }
   }
-  else if ( v3 == 7 )
+  else if ( kind == 7 )
   {
-    return GetBeacon(*((u32 *)a1 + 1));
+    return DWCi_AC_GetBeacon(notice->beacon);
   }
   return result;
 }
 
-int  ov030_0220d68c_usa_body(int a1)
+/* The authentication option for WCM_ConnectAsync. */
+int GetAuthMode(AcSearchWork *search)
 {
-  if ( (unsigned int)(*(unsigned char *)(a1 + 3339) << 28) >> 30 == 1 )
-    return 786432;
+  if ( search->sharedKey == 1 )
+    return 0xc0000;
   else
     return 0x80000;
 }
 
-int ov030_0220d8f4_usa_call()
+/* Closes the network after an error; returns the next phase. */
+int DWCi_AC_Error(void)
 {
-  int v0;
+  AcControl *control;
 
-  v0 = DWCi_AC_GetMemPtr(1);
-  if ( DWCi_AC_CloseNetwork((u8 *)(v0 + 10)) == 1 )
-    return 18;
+  control = DWCi_AC_GetMemPtr(AC_MEM_CONTROL);
+  if ( DWCi_AC_CloseNetwork(&control->phaseAtError) == 1 )
+    return AC_PHASE_FAILED;
   else
-    return 17;
+    return AC_PHASE_ERROR;
 }
 
-int ov030_0220d918_usa_call()
+/* The error code of a connection that failed, by the kind of error. */
+int DWCi_AC_GetResult(void)
 {
-  int v0;
-  int v1;
+  AcControl *control;
+  int error;
 
-  v0 = DWCi_AC_GetMemPtr(1);
-  v1 = target_0220cab0();
-  if ( v1 < 4 )
+  control = DWCi_AC_GetMemPtr(AC_MEM_CONTROL);
+  error = DWCi_AC_GetError();
+  if ( error < AC_ERROR_IRREGULAR )
     return GetProgramaError();
-  if ( v1 < 5 )
-    return target_0220d9ac();
-  if ( v1 == 5 )
-    return target_0220d9b4(v0);
-  return target_0220d9d0(v0);
+  if ( error < AC_ERROR_NO_AP )
+    return Call_GetIrregularError();
+  if ( error == AC_ERROR_NO_AP )
+    return GetNotFoundAP(control);
+  return GetNotFoundInet(control);
 }
 
-u32 ov030_0220d9ac_usa(void)
+u32 GetIrregularError(void)
 {
-    return (~5u);
+    return -6;
 }
 
-int  ov030_0220e918_usa_call(int a1)
+/* Connection test, first step: starts the socket library. */
+int ConnectTestStart(AcSearchWork *search)
 {
-  int v2;
-  int v3;
+  AcControl *control;
+  AcSocConfig *config;
 
-  v2 = DWCi_AC_GetMemPtr(1);
-  v3 = DWCi_AC_GetMemPtr(4);
-  MakeSOCConfig(v2, a1, v3);
-  *(u32 *)0x21cd944u = 4;
-  if ( SOC_Startup(v3) == 0 )
-    return 12;
-  target_0220ca8c(2);
-  return 17;
+  control = DWCi_AC_GetMemPtr(AC_MEM_CONTROL);
+  config = DWCi_AC_GetMemPtr(AC_MEM_SOC_CONFIG);
+  MakeSOCConfig(control, search, config);
+  gSoclGlobals = 4;
+  if ( SOC_Startup(config) == 0 )
+    return AC_PHASE_TEST_ADDRESS;
+  Call_DWCi_AC_SetError(AC_ERROR_SOC_START);
+  return AC_PHASE_ERROR;
 }
 
-int ov030_0220ea0c_usa_call()
+/* Connection test: starts the HTTP check of the internet connection. */
+int ConnectTestCreate(void)
 {
-  int v0;
+  AcNetcheckParam *param;
 
-  v0 = DWCi_AC_GetMemPtr(8);
-  if ( target_02212560(v0) == 0 )
-    return 14;
-  target_0220ca8c(3);
-  return 17;
+  param = DWCi_AC_GetMemPtr(AC_MEM_NETCHECK);
+  if ( DWC_Netcheck_Create(param) == 0 )
+    return AC_PHASE_TEST_PROCESS;
+  Call_DWCi_AC_SetError(AC_ERROR_NETCHECK_CREATE);
+  return AC_PHASE_ERROR;
 }
 
-int  ov030_0220eaa4_usa_call(int a1)
+/* Connection test passed: notes the kind of access point. */
+int ConnectTestEnd(AcSearchWork *search)
 {
-  target_0220cac4(*(unsigned char *)(a1 + 3341));
-  return 16;
+  DWCi_AC_SetApType(search->connectType);
+  return AC_PHASE_COMPLETE;
 }
 
-int  DWCi_AC_GetNintendoShopWepKey(int a1, int a2)
+/* The WEP key that a shop access point's SSID stands for. */
+int DWCi_AC_GetNintendoShopWepKey(const u8 *ssid, u8 *key)
 {
-  u8 v4[24];
+  u8 decoded[24];
 
-  decodeSSID(a1, v4);
-  return target_0220eebc(v4, a2);
+  decodeSSID(ssid, decoded);
+  return Call_makeShopWepKey(decoded, key);
 }
 
-int  DWCi_AC_GetPostalCode(int a1, int a2)
+/* The 10 characters after "NDWCSHAP" in a decoded shop SSID. */
+int DWCi_AC_GetPostalCode(const u8 *ssid, u8 *code)
 {
-  int result;
-  u8 v4[8];
-  u8 v5[16];
+  int differ;
+  u8 decoded[8];
+  u8 postalCode[16];           /* goes on from decoded[] */
 
-  decodeSSID(a1, v4);
-  result = memcmp(v4, 0x224f240u, 8);
-  if ( result == 0 )
-    return MemCopyAsm(v5, a2, 10);
-  return result;
+  decodeSSID(ssid, decoded);
+  differ = memcmp(decoded, str_NDWCSHAP, 8);
+  if ( differ == 0 )
+    return MI_CpuCopy8(postalCode, code, 10);
+  return differ;
 }
 
-int  makeShopWepKey(int a1, int a2)
+/* A shop's WEP key: 13 bytes out of the MD5 digest of the decoded SSID. */
+int makeShopWepKey(const u8 *decoded, u8 *key)
 {
-  u8 v5[3];
-  u8 v6[17];
-  u8 v7[88];
+  u8 digest[3];
+  u8 digestFrom3[17];          /* goes on from digest[] */
+  u8 context[88];
 
-  DGT_Hash1Reset(v7);
-  MATH_MD5Update(v7, a1, 24);
-  DGT_Hash1GetDigest_R(v5, v7);
-  return MemCopyAsm(v6, a2, 13);
+  DGT_Hash1Reset(context);
+  MATH_MD5Update(context, decoded, 24);
+  DGT_Hash1GetDigest_R(digest, context);
+  return MI_CpuCopy8(digestFrom3, key, 13);
 }
 
 u32 WDS_GetWorkAreaSize(void)
 {
-    return 0x1da0u;
+    return 0x1da0;
 }
 
-int  ov030_0220fcd0_usa_body(int a1)
+/* Whether a hotspot's 10-byte id is made of printable characters. */
+int WDS_IsValidSpotInfo(const u8 *spotInfo)
 {
   int i;
-  unsigned int v2;
+  unsigned int c;
 
   for ( i = 0; i < 10; ++i )
   {
-    v2 = *(unsigned char *)(a1 + i);
-    if ( v2 < 0x20 || v2 > 0x7E )
+    c = spotInfo[i];
+    if ( c < 0x20 || c > 0x7E )
       return 0;
   }
   return 1;
 }
 
-void ov030_0220fd68_usa(u32 arg0)
+/* The authentication server's address to use instead of the usual one. */
+void DWC_Auth_SetCustomNas(u32 url)
 {
-    *(volatile u32 *)0x224f258u = arg0;
+    gCustomNas = url;
 }
 
-u32 ov030_0220fd78_usa(void)
+u32 DWCi_Auth_GetCustomNas(void)
 {
-    u32 v0 = *(volatile u32 *)0x224f258u;
-    return v0;
+    u32 url = gCustomNas;
+    return url;
 }

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartWidgetMotionPath main_02037d88_usa_optimizer_match
 #define PushMotionKeyframe target_0200d78c_a7
-#define Abs_020a7c48 target_020a7c48_a1
+#define abs target_020a7c48_a1
 #define _s32_div_f target_020b3f68_a2
 #define SetSpriteAnimationIndex target_0200aa2c_a2
 #define ClearMotion target_0200d814_a1
@@ -9,7 +9,7 @@
 /* NAMES END */
 #include "wwdiy/scene.h"
 
-extern int Abs_020a7c48(int);
+extern int abs(int);
 /* The run-time library's signed division: the quotient in the low word.
  * Written as `/ 10`, the call compiles differently. */
 extern unsigned long long _s32_div_f(int, int);
@@ -40,10 +40,10 @@ void StartWidgetMotionPath(SceneSprite *sprite, short animation, short startX,
   ClearMotion(sprite->motion);
   PushMotionKeyframe(sprite->motion, 0, animation, startX, startY, 1, 1);
   PushMotionKeyframe(sprite->motion, 2, animation, startX, startY, 1, 1);
-  distance = Abs_020a7c48((int)startX - (int)endX);
+  distance = abs((int)startX - (int)endX);
   division = _s32_div_f(distance, 10);
   arrival = (int)division + 2;
   PushMotionKeyframe(sprite->motion, arrival, animation, endX, startY, 4, 1);
-  distance = Abs_020a7c48((int)startY - (int)endY);
+  distance = abs((int)startY - (int)endY);
   PushMotionKeyframe(sprite->motion, arrival + distance / 8, animation, endX, endY, 0, 9);
 }

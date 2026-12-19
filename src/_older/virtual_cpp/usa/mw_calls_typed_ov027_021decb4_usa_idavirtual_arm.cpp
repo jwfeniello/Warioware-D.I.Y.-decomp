@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021decb4 ov027_021decb4_usa_idavirtual
+#define DrawSceneControls_021decb4 ov027_021decb4_usa_idavirtual
 /* NAMES END */
 #include "wwdiy/record_dj.h"
 
@@ -20,7 +20,7 @@ struct VirtualInterface0 {
 
 /* A second source of the same function as the _cppvirtual file: calls
  * virtual slot 8 of the scene's control. */
-extern "C" void  CallMember38Virtual08_021decb4(RecordDj *dj)
+extern "C" void  DrawSceneControls_021decb4(RecordDj *dj)
 {
   ((VirtualInterface0 *)&dj->base.control)->invoke();
 }

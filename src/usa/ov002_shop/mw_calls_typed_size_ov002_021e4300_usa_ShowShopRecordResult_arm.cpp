@@ -2,7 +2,7 @@
 #define FinishPlacingItem ov002_021e4300_usa_ShowShopRecordResult
 #define gNoCallback target_020bfc00
 #define SaveShelfAndLeave target_021e4448
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define IsShelfEntryInExtraSlot target_02040060
 #define HasShelfExtraItem target_02040038
 #define gMessageBank target_021a2760
@@ -22,12 +22,12 @@ extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
 extern int gShopKind;
 extern u8 gMessageBank[];
-/* RTTI descriptors for DynamicCast: the control base class and the sprite
+/* RTTI descriptors for __dynamic_cast: the control base class and the sprite
  * class the pressed control is cast to. */
 extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
 int IsShelfEntryInExtraSlot(Shelf *), HasShelfExtraItem(Shelf *),
     GetMessageString(u8 *, int);
-u8 *DynamicCast(u8 *, u8 *, u8 *, int);
+u8 *__dynamic_cast(u8 *, u8 *, u8 *, int);
 void SetEntryAnimation(u8 *, int, int), PlaySoundEffect(u8 *, int),
     SaveShelfAndLeave(ShopScene *, u8 *),
     SizePromptToText(ShopScene *, BgLayer *, int, int, int, int, int, int),
@@ -50,7 +50,7 @@ extern "C" void FinishPlacingItem(ShopScene *scene, u8 *control) {
     return;
   u8 *sprite = control;
   if (control)
-    sprite = DynamicCast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    sprite = __dynamic_cast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   SetEntryAnimation(sprite, 0, 1);
   if (HasShelfExtraItem(&scene->shelf)) {
     PlaySoundEffect(scene->base.sounds[0], PROMPT_SOUND_CHOSEN);

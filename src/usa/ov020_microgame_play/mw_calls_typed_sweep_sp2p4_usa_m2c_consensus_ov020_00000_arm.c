@@ -5,7 +5,7 @@
 #define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestructPalette target_0200794c
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructSoundPlayer target_02005b70
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
@@ -49,7 +49,7 @@ void * DestructMicrogameDisplay(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
 void FreeSoundDataBuffers(void *);
-void DestroyArray(void *, int, int, void *);
+void __cxa_vec_cleanup(void *, int, int, void *);
 void ShutdownSceneThread(MicrogamePlay *);
 
 /* The scene's destructor (vtable slot 0): restores the class's vtables,
@@ -84,20 +84,20 @@ MicrogamePlay * DestructMicrogameRuntimeScene(MicrogamePlay *play) {
     DestructActiveMessage(&play->labels[2]);
     DestructActiveMessage(&play->labels[1]);
     DestructActiveMessage(&play->labels[0]);
-    DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
-    DestroyArray(play->cartridges, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
+    __cxa_vec_cleanup(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
+    __cxa_vec_cleanup(play->cartridges, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
     DestructSprite(&play->openingPictures[4]);
     DestructSprite(&play->openingPictures[3]);
     DestructSprite(&play->openingPictures[2]);
     DestructSprite(&play->openingPictures[1]);
     DestructSprite(&play->openingPictures[0]);
     DestructDisplayContainer(&play->openingList);
-    DestroyArray(play->scoreButtons, 2, PLAY_WIDGET_SIZE, DestructSprite);
+    __cxa_vec_cleanup(play->scoreButtons, 2, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->scorePanel);
     DestructDisplayContainer(&play->gameOverPanel);
-    DestroyArray(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, DestructSprite);
+    __cxa_vec_cleanup(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->pauseMenu);
-    DestroyArray(play->widgets2D04, 40, PLAY_WIDGET_SIZE, DestructSprite);
+    __cxa_vec_cleanup(play->widgets2D04, 40, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->list2C2C);
     DestructSprite(&play->commandText);
     DestructSprite(&play->countdown);
@@ -148,20 +148,20 @@ MicrogamePlay * DestructMicrogameRuntimeSceneDeleting(MicrogamePlay *play) {
     DestructActiveMessage(&play->labels[2]);
     DestructActiveMessage(&play->labels[1]);
     DestructActiveMessage(&play->labels[0]);
-    DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
-    DestroyArray(play->cartridges, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
+    __cxa_vec_cleanup(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
+    __cxa_vec_cleanup(play->cartridges, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
     DestructSprite(&play->openingPictures[4]);
     DestructSprite(&play->openingPictures[3]);
     DestructSprite(&play->openingPictures[2]);
     DestructSprite(&play->openingPictures[1]);
     DestructSprite(&play->openingPictures[0]);
     DestructDisplayContainer(&play->openingList);
-    DestroyArray(play->scoreButtons, 2, PLAY_WIDGET_SIZE, DestructSprite);
+    __cxa_vec_cleanup(play->scoreButtons, 2, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->scorePanel);
     DestructDisplayContainer(&play->gameOverPanel);
-    DestroyArray(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, DestructSprite);
+    __cxa_vec_cleanup(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->pauseMenu);
-    DestroyArray(play->widgets2D04, 40, PLAY_WIDGET_SIZE, DestructSprite);
+    __cxa_vec_cleanup(play->widgets2D04, 40, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->list2C2C);
     DestructSprite(&play->commandText);
     DestructSprite(&play->countdown);

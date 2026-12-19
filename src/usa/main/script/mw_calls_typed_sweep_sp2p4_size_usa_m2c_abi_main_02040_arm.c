@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdEnterName main_0204bf48_usa_m2c_abi_sweep_sp2p4_natural_s
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define StartNameKeyboard target_021ed10c
 /* NAMES END */
 #include "wwdiy/event_script.h"
@@ -8,7 +8,7 @@
 int StartNameKeyboard();
 extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCShop;
-void **DynamicCast();
+void **__dynamic_cast();
 
 /* ShopScene.flags2 (wwdiy/shop.h), bit 2: the name keyboard is open. */
 typedef struct ShopFlagBits {
@@ -29,7 +29,7 @@ int ScriptCmdEnterName(EventProc *proc) {
         proc->waiting = 1;
         shop = proc->list.parent;
         if (shop != 0) {
-            shop = DynamicCast(shop, &gTypeInfoCDisplayObject, &gTypeInfoCShop, DYNAMIC_CAST_NO_HINT);
+            shop = __dynamic_cast(shop, &gTypeInfoCDisplayObject, &gTypeInfoCShop, DYNAMIC_CAST_NO_HINT);
         }
         if (shop != 0) {
             StartNameKeyboard();
@@ -38,7 +38,7 @@ int ScriptCmdEnterName(EventProc *proc) {
     }
     openShop = proc->list.parent;
     if (openShop != 0) {
-        openShop = DynamicCast(openShop, &gTypeInfoCDisplayObject, &gTypeInfoCShop, DYNAMIC_CAST_NO_HINT);
+        openShop = __dynamic_cast(openShop, &gTypeInfoCDisplayObject, &gTypeInfoCShop, DYNAMIC_CAST_NO_HINT);
     }
     if ((openShop != 0) && SHOP_FLAGS(openShop)->nameKeyboardOpen != 0) {
         proc->list.flags21 = (unsigned char)(proc->list.flags21 & ~1);

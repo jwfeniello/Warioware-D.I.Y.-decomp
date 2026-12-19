@@ -1,39 +1,36 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define nd_getNchar ov030_02248f04_usa_ast
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int s32;
-typedef signed char s8;
-
-s32 ov030_02248f04_usa_ast(s8 *arg0, s8 *arg1, s32 arg2)
+/* Takes the next `count` characters of a text, filled up with 0 after its
+ * end. Returns how many there were. */
+int nd_getNchar(u8 *group, const u8 *text, int count)
 {
-  s32 var_lr;
-  s32 var_r4;
-  s8 *var_r0;
-  s8 *var_r1;
-  s8 temp_ip;
-  var_r0 = arg0;
-  var_r1 = arg1;
-  var_r4 = 0;
-  var_lr = 0;
-  if (arg2 > 0)
-  {
-    do
-    {
-      temp_ip = *var_r1;
-      if (!(temp_ip == 0))
-      {
-        var_r4 += 1;
-        var_r1 += 1;
-        *var_r0 = temp_ip;
-        var_r0 += 1;
-      }
-      else
-      {
-        *var_r0 = 0;
-        var_r0 += 1;
-      }
-      var_lr = var_lr + 1;
-    }
-    while (var_lr < arg2);
-  }
-  return var_r4;
-}
+    int i;
+    int taken;
+    s8 *to;
+    const s8 *from;
+    s8 character;
 
+    to = (s8 *)group;
+    from = (const s8 *)text;
+    taken = 0;
+    i = 0;
+    if (count > 0) {
+        do {
+            character = *from;
+            if (!(character == 0)) {
+                taken += 1;
+                from += 1;
+                *to = character;
+                to += 1;
+            } else {
+                *to = 0;
+                to += 1;
+            }
+            i = i + 1;
+        } while (i < count);
+    }
+    return taken;
+}

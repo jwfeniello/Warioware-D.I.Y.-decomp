@@ -1,29 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RecoveredRoutine_0220dbc0 ov030_0220dbc0_usa_RecoveredRoutine
+#define MakeAroundList ov030_0220dbc0_usa_RecoveredRoutine
 #define str_FREESPOTNINTENDOWFC target_0224bc2c
-#define MemCopyAsm target_020956d8
+#define MakeUserList target_0220dd0c
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
-extern s32 str_FREESPOTNINTENDOWFC;
-u8 target_0220dd0c(void *);
-void MemCopyAsm(void *, u32, u32);
+extern u8 str_FREESPOTNINTENDOWFC[];
+u8 MakeUserList(AcSearchWork *);
+void MI_CpuCopy8(void *, u32, u32);
 
-typedef struct Entry { u8 a; u8 b; u8 c; u8 d; u8 data[0x20]; } Entry;
-u8 RecoveredRoutine_0220dbc0(void *arg0) {
-    Entry *entry = (Entry *)((u8 *)arg0 + 0x300);
-    u8 index = target_0220dd0c(arg0);
+/* Lists the SSIDs that answer by themselves: the settings' and "FREESPOT". */
+u8 MakeAroundList(AcSearchWork *search) {
+    AcTarget *target = search->targets;
+    u8 count = MakeUserList(search);
     u32 mode;
-    entry += index;
-    mode = (u32)(M2C_FIELD(arg0, u8 *, 0xD0C) << 0x1C) >> 0x1C;
-    if (mode == 0 || mode == 6) {
-        MemCopyAsm(&str_FREESPOTNINTENDOWFC, (u32)entry->data, 8U);
-        entry->d = 8;
-        entry->b = 8;
-        index += 1;
+
+    target += count;
+    mode = search->mode;
+    if (mode == AC_MODE_ALL || mode == AC_MODE_FREESPOT) {
+        MI_CpuCopy8(str_FREESPOTNINTENDOWFC, (u32)target->ssid, 8U);
+        target->length = 8;
+        target->type = AC_TARGET_FREESPOT;
+        count += 1;
     }
-    return index;
+    return count;
 }

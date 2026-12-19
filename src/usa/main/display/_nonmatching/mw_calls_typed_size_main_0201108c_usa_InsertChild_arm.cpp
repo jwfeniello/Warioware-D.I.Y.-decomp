@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InsertChild main_0201108c_usa_InsertChild
 #define MemClear target_020b68d0
-#define MemMove target_020a8c64
+#define memmove target_020a8c64
 #define GetPointerVectorCapacity target_02001d1c
 #define IteratorAdd target_02010c90
 #define AllocPointerVectorStorage target_02001e14
@@ -17,7 +17,7 @@ extern "C" void IteratorAdd(u8 ***out, u8 ***base, int index);
 extern "C" void *MemClear(void *p, u32 n);
 extern "C" u32 GetPointerVectorCapacity(PtrVec *v, u32 n);
 extern "C" void AllocPointerVectorStorage(PtrVec *v, u32 cap, Alloc a);
-extern "C" void MemMove(void *dst, const void *src, u32 n);
+extern "C" void memmove(void *dst, const void *src, u32 n);
 extern "C" void OperatorDelete_02002878(void *p);
 
 /* Frame mirrors retail: allocator temporaries, then iterator words. */
@@ -46,7 +46,7 @@ extern "C" u8 *InsertChild(u8 *self, u8 *item, int index) {
             src++;
         int n = end - pos;
         v->size++;
-        MemMove(end + 1 - n, pos, n * 4);
+        memmove(end + 1 - n, pos, n * 4);
         *pos = *src;
     } else {
         MemClear(&f.a1, 1);
@@ -59,8 +59,8 @@ extern "C" u8 *InsertChild(u8 *self, u8 *item, int index) {
         v->data[idx] = item;
         if (old != 0) {
             u8 **nd = v->data;
-            MemMove(nd, old, idx * 4);
-            MemMove(nd + idx + 1, old + idx, (old + v->size - (old + idx)) * 4);
+            memmove(nd, old, idx * 4);
+            memmove(nd + idx + 1, old + idx, (old + v->size - (old + idx)) * 4);
             OperatorDelete_02002878(old);
         }
         v->size++;

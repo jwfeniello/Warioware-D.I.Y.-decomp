@@ -3,9 +3,10 @@
 #define AllocWorkerBuffer target_020261ac
 #define MI_CpuFill8 target_0209561c
 #define TransferAssertFailed target_02020b8c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define RunBackgroundWorker target_02026130
 #define OS_CreateThread target_02093140
+#define DWC_SetMemFunc target_02215bb4
 #define CopyTransferConfig target_02022510
 #define ExchangeTransferRequests target_020225b4
 #define ResetTransferConnectionState target_02022f34
@@ -31,7 +32,7 @@ struct Data_OS_CreateThread_arg0;
 s32 AllocWorkerBuffer(TransferWorker *, s32);
 s32 OS_CreateThread(struct Data_OS_CreateThread_arg0 *, M2C_UNK *, s32, void *,
                     s32, s32);
-s32 target_02215bb4(M2C_UNK *, M2C_UNK *);
+s32 DWC_SetMemFunc(M2C_UNK *, M2C_UNK *);
 s32 target_02244cb0(void *);
 void TransferAssertFailed(s32);
 void CopyTransferConfig(TransferConfig *, const TransferConfig *);
@@ -45,7 +46,7 @@ void FreeWorkerBuffer(TransferWorker *, s32);
 void AllocFromTransferWorker(s32, s32);
 void FreeFromTransferWorker(void);
 void MI_CpuFill8(u32, s32, u32);
-void MemCopyAsm(const void *, u32, u32);
+void MI_CpuCopy8(const void *, u32, u32);
 }
 
 /* Sets the worker up once: copies the settings, runs ov030 0x02244cb0
@@ -100,7 +101,7 @@ extern "C" void InitTransferWorker(
     if (workspace != 0) {
       FreeWorkerBuffer(worker, workspace);
     }
-    target_02215bb4((s32 *)AllocFromTransferWorker, (s32 *)FreeFromTransferWorker);
+    DWC_SetMemFunc((s32 *)AllocFromTransferWorker, (s32 *)FreeFromTransferWorker);
     if (worker->userData != 0) {
       TransferAssertFailed(0x4E1);
     }
@@ -108,14 +109,14 @@ extern "C" void InitTransferWorker(
     worker->userData = (TransferUserData *)header;
     MI_CpuFill8(header, 0, sizeof(TransferUserData));
     if (userData != 0) {
-      MemCopyAsm(userData, (u32)worker->userData, sizeof(TransferUserData));
+      MI_CpuCopy8(userData, (u32)worker->userData, sizeof(TransferUserData));
     }
     if (worker->statusUserData != 0) {
       TransferAssertFailed(0x4EC);
     }
     worker->statusUserData =
         (TransferUserData *)AllocWorkerBuffer(worker, sizeof(TransferUserData));
-    MemCopyAsm(worker->userData, (u32)worker->statusUserData, sizeof(TransferUserData));
+    MI_CpuCopy8(worker->userData, (u32)worker->statusUserData, sizeof(TransferUserData));
     if (worker->friends != 0) {
       TransferAssertFailed(0x4F3);
     }
@@ -162,8 +163,8 @@ extern "C" void InitTransferWorker(
       recordsToCopy = *countLimit;
       if (recordsToCopy != 0) {
         copyBytes = recordsToCopy * sizeof(TransferFriend);
-        MemCopyAsm(friends, (u32)worker->friends, copyBytes);
-        MemCopyAsm(friends, (u32)worker->statusFriends, copyBytes);
+        MI_CpuCopy8(friends, (u32)worker->friends, copyBytes);
+        MI_CpuCopy8(friends, (u32)worker->statusFriends, copyBytes);
       }
     }
     worker->friendFlags = (u8 *)AllocWorkerBuffer(worker, (s32)worker->friendCount);

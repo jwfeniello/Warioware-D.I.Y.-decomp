@@ -1,189 +1,196 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCUtilAddressSettings_InitCursor ov030_0223579c_usa_m2c
 #define DWCUtilAddressSettings_HandleInput ov030_02235870_usa_m2c
 #define scenesetlist_calcColumnIdx ov030_02236f0c_usa_m2c
-#define DWCUtilAddressSettings_InitCursor ov030_0223579c_usa_m2c
+#define scenesetlist_procError ov030_022377f8_usa_m2c
+#define DWCi_SetListReturn ov030_02237858_usa_m2c
+#define scenesetlistsave_initGraphics ov030_02237888_usa_m2c
+#define gDwcUtilSettingsList target_0225574c
+#define DWCi_SNDlPlay target_0223d1e0
+#define DWCi_IPTlCheckRepeat target_02243cfc
 #define scenesetlist_moveFocus target_0223731c
+#define DWCi_IPTlCheckRelease target_02243d3c
 #define DWCi_CMNlLoadResource target_02229e60
-#define DWCi_ChangeScene target_0222de28
-#define DWCi_TSKlForm target_02244b80
-#define DWCi_GetParam2_ target_0222de88
 #define DWCUtilAddressSettings_ChooseItem target_02235b74
-#define GX_LoadBGPltt target_0209182c
-#define LoadBgScreenDataD target_02091c04
-#define LoadBgCharDataE target_02091e44
+#define DWCUtilAddressSettings_HandleTouch target_02235af0
+#define FX_DivS32 target_0208f7e8
 #define str_char_jbBgStep3_ncg_l_02251474 target_02251474
 #define str_char_ybBgStep3_ncl_l_0225148c target_0225148c
 #define str_char_xb4None_nsc_l_022514a4 target_022514a4
-#define DWCUtilAddressSettings_HandleTouch target_02235af0
-#define FX_DivS32 target_0208f7e8
+#define DWCUtilAddressSettings_StartExit target_02235ff4
 #define scenesetlist_taskUp target_02236f74
 #define scenesetlist_taskDown target_0223703c
+#define scenesetlist_procError1 target_02237838
+#define DWCi_IPTlCheckTrigger target_02243cbc
+#define DWCi_ChangeScene target_0222de28
+#define DWCi_TSKlForm target_02244b80
+#define DWCi_SETTINGlGet target_0223c5d8
+#define DWCi_GetParam2_ target_0222de88
+#define DWCi_WINlGet target_0223e804
+#define DWCi_WINlEnd target_0223e7c0
+#define DWCi_SCREENlSetPalette target_0223b9c8
+#define GX_LoadBG2Char target_02091e44
+#define GX_LoadBGPltt target_0209182c
+#define GX_LoadBG2Scr target_02091c04
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_util.h"
 
- DWCi_CMNlLoadResource();
- DWCi_ChangeScene();
- DWCi_GetParam2_();
- DWCUtilAddressSettings_ChooseItem();
- scenesetlist_moveFocus();
- target_0223b9c8();
- target_0223c5d8();
- target_0223d1e0();
- target_0223e7c0();
-extern M2C_UNK GX_LoadBGPltt;
-extern M2C_UNK LoadBgScreenDataD;
-extern M2C_UNK LoadBgCharDataE;
-extern M2C_UNK str_char_jbBgStep3_ncg_l_02251474;
-extern M2C_UNK str_char_ybBgStep3_ncl_l_0225148c;
-extern M2C_UNK str_char_xb4None_nsc_l_022514a4;
-extern M2C_UNK target_0225574c;
-s32 DWCUtilAddressSettings_HandleTouch();
-s32 target_0223e804();
-s32 target_02243cbc();
-s32 target_02243cfc();
-s32 target_02243d3c();
-s32 DWCi_TSKlForm();
-u32 FX_DivS32();
-void target_02235ff4();
-void scenesetlist_taskUp();
-void scenesetlist_taskDown();
-void target_02237838();
+void DWCUtilAddressSettings_ChooseItem(int item);
+int DWCUtilAddressSettings_HandleTouch(void);
+void scenesetlist_moveFocus(int direction);
+u32 FX_DivS32(int dividend, int divisor);
 
-void ov030_02237858_usa_m2c(s8 arg0) {
-    M2C_FIELD(&target_0225574c, s8 *, 1) = arg0;
-}
+extern const char str_char_jbBgStep3_ncg_l_02251474[];
+extern const char str_char_ybBgStep3_ncl_l_0225148c[];
+extern const char str_char_xb4None_nsc_l_022514a4[];
 
-void ov030_022377f8_usa_m2c(void) {
-    if (target_0223e804() != 0) {
-        return;
-    }
-    target_0223d1e0(6);
-    target_0223e7c0();
-    target_0223b9c8(M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), s32 *, 0xC));
-    DWCi_ChangeScene(target_02237838);
-}
+void DWCUtilAddressSettings_StartExit(void);
+void scenesetlist_taskUp(void);
+void scenesetlist_taskDown(void);
+void scenesetlist_procError1(void);
 
-void ov030_02237888_usa_m2c(void) {
-    DWCi_CMNlLoadResource(&str_char_jbBgStep3_ncg_l_02251474, &LoadBgCharDataE);
-    DWCi_CMNlLoadResource(&str_char_ybBgStep3_ncl_l_0225148c, &GX_LoadBGPltt);
-    DWCi_CMNlLoadResource(&str_char_xb4None_nsc_l_022514a4, &LoadBgScreenDataD);
-    M2C_FIELD((void *)0x04001008, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3);
-    M2C_FIELD((void *)0x04001008, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3);
-    M2C_FIELD((void *)0x0400000A, u16 *, 0) = (u16) ((M2C_FIELD((void *)0x0400000A, u16 *, 0) & ~3) | 3);
-    M2C_FIELD((void *)0x0400000A, u16 *, 2) = (u16) ((M2C_FIELD((void *)0x0400000A, u16 *, 2) & ~3) | 3);
-}
+/* ---- The list of settings (scenesetlist.c) ---- */
 
-void DWCUtilAddressSettings_HandleInput(void) {
-    if ((M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), s32 *, 0x38) == 0) && (M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x45) == 0)) {
-        if (DWCUtilAddressSettings_HandleTouch() != 0) {
-            return;
-        }
-        if (target_02243cbc(1) != 0) {
-            DWCUtilAddressSettings_ChooseItem(M2C_FIELD(&target_0225574c, u8 *, 0));
-            return;
-        }
-        if (target_02243cbc(2) != 0) {
-            target_0223d1e0(7);
-            M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), s8 *, 0x40) = 0xD;
-            DWCi_ChangeScene(target_02235ff4);
-            return;
-        }
-        if (target_02243cfc(0x200) != 0) {
-            if (M2C_FIELD(&target_0225574c, u16 *, 4) == 0x91) {
-                if (M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x47) != 0) {
-                    return;
-                }
-                target_0223d1e0(9);
-                M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x47) = 1U;
-                return;
-            }
-            target_0223d1e0(0x13);
-            M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), s32 *, 0x38) = DWCi_TSKlForm(0, scenesetlist_taskDown, 0, 0x78);
-            return;
-        }
-        if (target_02243d3c(0x200) != 0) {
-            M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x47) = 0U;
-            return;
-        }
-        if (target_02243cfc(0x100) != 0) {
-            if (M2C_FIELD(&target_0225574c, u16 *, 4) == 0) {
-                if (M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x47) != 0) {
-                    return;
-                }
-                target_0223d1e0(9);
-                M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x47) = 1U;
-                return;
-            }
-            target_0223d1e0(0x13);
-            M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), s32 *, 0x38) = DWCi_TSKlForm(0, scenesetlist_taskUp, 0, 0x78);
-            return;
-        }
-        if (target_02243d3c(0x100) != 0) {
-            M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x47) = 0U;
-            return;
-        }
-        if (target_02243cfc(0x40) != 0) {
-            scenesetlist_moveFocus(1);
-            return;
-        }
-        if (target_02243d3c(0x40) != 0) {
-            M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x47) = 0U;
-            return;
-        }
-        if (target_02243cfc(0x80) != 0) {
-            scenesetlist_moveFocus(3);
-            return;
-        }
-        if (target_02243d3c(0x80) != 0) {
-            M2C_FIELD(M2C_FIELD(&target_0225574c, void **, 8), u8 *, 0x47) = 0U;
-            return;
-        }
-        if (target_02243cfc(0x20) != 0) {
-            scenesetlist_moveFocus(0);
-            return;
-        }
-        if (target_02243cfc(0x10) == 0) {
-            return;
-        }
-        scenesetlist_moveFocus(2);
-    }
-}
-
-s32 scenesetlist_calcColumnIdx(u8 arg0) {
-    s32 var_r1;
-    u32 var_r0;
-
-    var_r0 = FX_DivS32(M2C_FIELD(&target_0225574c, u16 *, 4), 0x1D);
-    var_r1 = 0;
-loop_1:
-    if (var_r0 == arg0) {
-        return var_r1;
-    }
-    var_r1 += 1;
-    var_r0 += 1;
-    if (var_r1 >= 4) {
-        return -1;
-    }
-    goto loop_1;
-}
-
+/* Puts the list at its start when the settings are opened, not when coming
+ * back from one. */
 void DWCUtilAddressSettings_InitCursor(void) {
-    s32 sp0;
+    s32 from;
 
-    target_0223c5d8();
-    DWCi_GetParam2_(0, &sp0);
-    if (sp0 != 0) {
+    DWCi_SETTINGlGet();
+    DWCi_GetParam2_(NULL, &from);
+    if (from != 0) {
         return;
     }
-    M2C_FIELD(&target_0225574c, s16 *, 4) = 0;
-    M2C_FIELD(&target_0225574c, s8 *, 0) = 0;
-    M2C_FIELD(&target_0225574c, s8 *, 2) = 0;
+    gDwcUtilSettingsList.scroll = 0;
+    gDwcUtilSettingsList.focus = 0;
+    gDwcUtilSettingsList.row = 0;
 }
 
+/* The stylus, then the keys: A chooses, B goes back, L and R scroll, the pad
+ * moves the cursor. The end of the list plays its sound once for each press. */
+void DWCUtilAddressSettings_HandleInput(void) {
+    if ((gDwcUtilSettingsList.list->scrollTask == NULL) && (gDwcUtilSettingsList.list->dragging == 0)) {
+        if (DWCUtilAddressSettings_HandleTouch()) {
+            return;
+        }
+        if (DWCi_IPTlCheckTrigger(DWC_UTIL_KEY_A)) {
+            DWCUtilAddressSettings_ChooseItem(gDwcUtilSettingsList.focus);
+            return;
+        }
+        if (DWCi_IPTlCheckTrigger(DWC_UTIL_KEY_B)) {
+            DWCi_SNDlPlay(DWC_UTIL_SOUND_CANCEL);
+            gDwcUtilSettingsList.list->chosen = DWC_UTIL_ITEM_BACK;
+            DWCi_ChangeScene(DWCUtilAddressSettings_StartExit);
+            return;
+        }
+        if (DWCi_IPTlCheckRepeat(DWC_UTIL_KEY_L)) {
+            if (gDwcUtilSettingsList.scroll == DWC_UTIL_SETTINGS_SCROLL_MAX) {
+                if (gDwcUtilSettingsList.list->atEnd != 0) {
+                    return;
+                }
+                DWCi_SNDlPlay(DWC_UTIL_SOUND_REFUSE);
+                gDwcUtilSettingsList.list->atEnd = 1;
+                return;
+            }
+            DWCi_SNDlPlay(DWC_UTIL_SOUND_SCROLL);
+            gDwcUtilSettingsList.list->scrollTask = DWCi_TSKlForm(DWC_UTIL_TASKS_FRAME, scenesetlist_taskDown,
+                                                                  NULL, DWC_UTIL_TASK_PRIORITY);
+            return;
+        }
+        if (DWCi_IPTlCheckRelease(DWC_UTIL_KEY_L)) {
+            gDwcUtilSettingsList.list->atEnd = 0;
+            return;
+        }
+        if (DWCi_IPTlCheckRepeat(DWC_UTIL_KEY_R)) {
+            if (gDwcUtilSettingsList.scroll == 0) {
+                if (gDwcUtilSettingsList.list->atEnd != 0) {
+                    return;
+                }
+                DWCi_SNDlPlay(DWC_UTIL_SOUND_REFUSE);
+                gDwcUtilSettingsList.list->atEnd = 1;
+                return;
+            }
+            DWCi_SNDlPlay(DWC_UTIL_SOUND_SCROLL);
+            gDwcUtilSettingsList.list->scrollTask = DWCi_TSKlForm(DWC_UTIL_TASKS_FRAME, scenesetlist_taskUp,
+                                                                  NULL, DWC_UTIL_TASK_PRIORITY);
+            return;
+        }
+        if (DWCi_IPTlCheckRelease(DWC_UTIL_KEY_R)) {
+            gDwcUtilSettingsList.list->atEnd = 0;
+            return;
+        }
+        if (DWCi_IPTlCheckRepeat(DWC_UTIL_KEY_UP)) {
+            scenesetlist_moveFocus(DWC_UTIL_UP);
+            return;
+        }
+        if (DWCi_IPTlCheckRelease(DWC_UTIL_KEY_UP)) {
+            gDwcUtilSettingsList.list->atEnd = 0;
+            return;
+        }
+        if (DWCi_IPTlCheckRepeat(DWC_UTIL_KEY_DOWN)) {
+            scenesetlist_moveFocus(DWC_UTIL_DOWN);
+            return;
+        }
+        if (DWCi_IPTlCheckRelease(DWC_UTIL_KEY_DOWN)) {
+            gDwcUtilSettingsList.list->atEnd = 0;
+            return;
+        }
+        if (DWCi_IPTlCheckRepeat(DWC_UTIL_KEY_LEFT)) {
+            scenesetlist_moveFocus(DWC_UTIL_LEFT);
+            return;
+        }
+        if (!DWCi_IPTlCheckRepeat(DWC_UTIL_KEY_RIGHT)) {
+            return;
+        }
+        scenesetlist_moveFocus(DWC_UTIL_RIGHT);
+    }
+}
+
+/* The place on the screen (0-3) of a row of the list, or -1 when it is
+ * scrolled away. */
+s32 scenesetlist_calcColumnIdx(u8 row) {
+    s32 place;
+    u32 shown;
+
+    shown = FX_DivS32(gDwcUtilSettingsList.scroll, DWC_UTIL_SETTINGS_ROW_HEIGHT);
+    place = 0;
+    do {
+        if (shown == row) {
+            return place;
+        }
+        place += 1;
+        shown += 1;
+    } while (place < 4);
+    return -1;
+}
+
+/* Closes the message window and restores the palette that the window
+ * darkened. */
+void scenesetlist_procError(void) {
+    if (DWCi_WINlGet() != DWC_UTIL_WINDOW_FIRST) {
+        return;
+    }
+    DWCi_SNDlPlay(DWC_UTIL_SOUND_CONFIRM);
+    DWCi_WINlEnd();
+    DWCi_SCREENlSetPalette(gDwcUtilSettingsList.list->palettes[0]);
+    DWCi_ChangeScene(scenesetlist_procError1);
+}
+
+/* Says where "back" leads: 0 to the connections, else to the ways to
+ * connect. */
+void DWCi_SetListReturn(s8 returnTo) {
+    gDwcUtilSettingsList.returnTo = returnTo;
+}
+
+/* ---- Saving the settings (scenesetlistsave.c) ---- */
+
+/* Loads the background of the page. */
+void scenesetlistsave_initGraphics(void) {
+    DWCi_CMNlLoadResource(str_char_jbBgStep3_ncg_l_02251474, GX_LoadBG2Char);
+    DWCi_CMNlLoadResource(str_char_ybBgStep3_ncl_l_0225148c, GX_LoadBGPltt);
+    DWCi_CMNlLoadResource(str_char_xb4None_nsc_l_022514a4, GX_LoadBG2Scr);
+    DWC_UTIL_SET_BG_PRIORITY(DWC_UTIL_SUB_BG0CNT, 3);
+    DWC_UTIL_SET_BG_PRIORITY(DWC_UTIL_SUB_BG1CNT, 3);
+    DWC_UTIL_SET_BG_PRIORITY(DWC_UTIL_MAIN_BG1CNT, 3);
+    DWC_UTIL_SET_BG_PRIORITY(DWC_UTIL_MAIN_BG2CNT, 3);
+}

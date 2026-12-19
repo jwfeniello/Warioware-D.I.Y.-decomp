@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructShipScreen ov016_021de4e0_usa_m2c_stackargs_control_sweep_sp2p4_init_chain_54
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define DestructSprite target_02012898
 #define ConstructSpriteB target_02011758
 #define ConstructDisplayContainerB target_0200feb4
@@ -49,7 +49,7 @@ void * ConstructEventProc(void *);
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
 void ConstructTilemap(void *);
-void ConstructArrayElements(void *, s32, s32, void *, void *);
+void __cxa_vec_ctor(void *, s32, s32, void *, void *);
 
 /* The scene is addressed as bytes (ship + SHIP_OFFSET(field)), as in the
  * matched source: member access schedules some of the calls' arguments
@@ -69,45 +69,45 @@ void * ConstructShipScreen(void *ship) {
     ConstructImageBuffer(ship + SHIP_OFFSET(windowImage));
     ConstructImageBuffer(ship + SHIP_OFFSET(helpImage));
     destruct = DestructTilemap;
-    ConstructArrayElements(ship + SHIP_OFFSET(tilemaps), SHIP_TILEMAPS, sizeof(BgLayer), ConstructTilemap, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(tilemaps), SHIP_TILEMAPS, sizeof(BgLayer), ConstructTilemap, destruct);
     ConstructTilemap(ship + SHIP_OFFSET(windowTilemap));
     ConstructDisplayContainerB(ship + SHIP_OFFSET(colorList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(colors), SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(colors), SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayContainerB(ship + SHIP_OFFSET(shapeList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(shapes), SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(shapes), SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayContainerB(ship + SHIP_OFFSET(logoList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(logos), SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(logos), SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayContainerB(ship + SHIP_OFFSET(lockList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(locks), SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(locks), SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayContainerB(ship + SHIP_OFFSET(navList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(navButtons), SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(navButtons), SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayContainerB(ship + SHIP_OFFSET(previewList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(preview), SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(preview), SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayContainerB(ship + SHIP_OFFSET(finaleList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(finale), SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(finale), SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayContainerB(ship + SHIP_OFFSET(conveyorList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(conveyor), SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(conveyor), SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayContainerB(ship + SHIP_OFFSET(list8A58));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(sprite8B30), 1, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(sprite8B30), 1, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayContainerB(ship + SHIP_OFFSET(truckList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(truck), SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(truck), SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayObjectB(ship + SHIP_OFFSET(timer));
     ConstructDisplayContainerB(ship + SHIP_OFFSET(savedList));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(saved), SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(saved), SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructCaseBase(ship + SHIP_OFFSET(packageCase));
     destruct = DestructSprite;
-    ConstructArrayElements(ship + SHIP_OFFSET(caseSprites), SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
+    __cxa_vec_ctor(ship + SHIP_OFFSET(caseSprites), SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructSavingWindow(ship + SHIP_OFFSET(savingWindow));
     ConstructDisplayFade(ship + SHIP_OFFSET(fade));
     ConstructEventProc(ship + SHIP_OFFSET(scriptPanel));

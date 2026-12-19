@@ -24,7 +24,7 @@
 #define gSound target_020ca010
 #define OS_CreateThread target_02093140
 #define OS_IsThreadTerminated target_02093410
-#define WakeThreadIfNotDone target_020933e0
+#define OS_JoinThread target_020933e0
 #define IsTouchPanelTouched target_021e1980
 #define ShowsRoundButtons target_021e4c80
 #define GetItemStatus target_0202a48c
@@ -67,7 +67,7 @@ s32 _s32_div_f(...);
 s32 GetPaletteIndexForTarget(s32 target);
 s32 OS_CreateThread(u8 *thread, void (*entry)(MicrogamePlay *), void *arg, u8 *stackTop, s32 stackSize, s32 priority);
 s32 OS_IsThreadTerminated(u8 *thread);
-s32 WakeThreadIfNotDone(u8 *thread);
+s32 OS_JoinThread(u8 *thread);
 s32 OS_WakeupThreadDirect(u8 *thread);
 s32 IsTouchPanelTouched(u8 *touch);
 s32 ShowsRoundButtons();
@@ -255,7 +255,7 @@ extern "C" void StepPlayRoundIntro(MicrogamePlay *play) {
                && before < PLAY_COMMAND_ZOOM_TICKS * PLAY_TICK && PLAY_TIME >= PLAY_COMMAND_ZOOM_TICKS * PLAY_TICK) {
         if (OS_IsThreadTerminated(AT(thread)) == 0) {
             OS_WakeupThreadDirect(AT(thread));
-            WakeThreadIfNotDone(AT(thread));
+            OS_JoinThread(AT(thread));
         }
         AddDisplayChild(AT(stepList), AT(labels[PLAY_LABEL_TITLE]));
         AddDisplayChild(AT(stepList), AT(labels[PLAY_LABEL_SUBTITLE]));

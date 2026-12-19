@@ -4,7 +4,7 @@
 #define DestructSprite target_02012898
 #define DestructImageBuffer target_01ff81fc
 #define DestructDisplayContainer target_02012908
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define FreeTextStringBuffer target_0200c05c
 #define DestructDisplayContainerBase target_02011b80
 #define ReleaseTutorialBalloon target_02044530
@@ -20,7 +20,7 @@ void DestructDisplayContainerBase();
 void DestructSprite();
 void DestructDisplayContainer();
 void ReleaseTutorialBalloon();
-void DestroyArray();
+void __cxa_vec_cleanup();
 extern int gTutorialBalloonVtable;        /* CTutorialBalloon's vtable */
 
 /* Destroys the tutorial balloon (CTutorialBalloon): releases what it
@@ -29,9 +29,9 @@ TutorialBalloon *DestructTutorialBalloon(TutorialBalloon *balloon) {
     balloon->list.vtable = &gTutorialBalloonVtable;
     ReleaseTutorialBalloon();
     FreeTextStringBuffer(&balloon->text);
-    DestroyArray(balloon->spritesF18, 3, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(balloon->spritesF18, 3, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&balloon->groupE40);
-    DestroyArray(balloon->pointerSprites, 2, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(balloon->pointerSprites, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&balloon->pointer);
     DestructSprite(&balloon->sprite918);
     DestructSprite(&balloon->nextIcon);
@@ -53,9 +53,9 @@ TutorialBalloon *DeleteTutorialBalloon(TutorialBalloon *balloon) {
     balloon->list.vtable = &gTutorialBalloonVtable;
     ReleaseTutorialBalloon();
     FreeTextStringBuffer(&balloon->text);
-    DestroyArray(balloon->spritesF18, 3, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(balloon->spritesF18, 3, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&balloon->groupE40);
-    DestroyArray(balloon->pointerSprites, 2, sizeof(MenuSprite), DestructSprite);
+    __cxa_vec_cleanup(balloon->pointerSprites, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&balloon->pointer);
     DestructSprite(&balloon->sprite918);
     DestructSprite(&balloon->nextIcon);

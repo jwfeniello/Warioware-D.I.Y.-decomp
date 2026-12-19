@@ -1,26 +1,22 @@
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_destroyRequestObject ov030_02246acc_usa_recovered_operand
+#define gNhttpFree target_02255858
+#define NHTTPi_deleteStrList target_02246a78
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-
-extern u8 target_02255858[];
-extern void target_02246a78();
-
-int ov030_02246acc_usa_recovered_operand(undefined *arg0)
-
+/* Frees a request, but not its response. */
+int NHTTPi_destroyRequestObject(HttpRequest *request)
 {
-  target_02246a78(*(undefined **)(arg0 + 0x34));
-  target_02246a78(*(undefined **)(arg0 + 0x38));
-  if (*(int *)(arg0 + 0x20) != 0) {
-    if (*(int *)(*(int *)(arg0 + 0x20) + 0x800) != 0) {
-      (*(*(s32 (**)())target_02255858))(*(int *)(*(int *)(arg0 + 0x20) + 0x800));
+    NHTTPi_deleteStrList(request->headers);
+    NHTTPi_deleteStrList(request->posts);
+    if (request->ssl != 0) {
+        if (request->ssl->host != 0) {
+            gNhttpFree(request->ssl->host);
+        }
+        gNhttpFree(request->ssl);
     }
-    (*(*(s32 (**)())target_02255858))(*(undefined4 *)(arg0 + 0x20));
-  }
-  (*(*(s32 (**)())target_02255858))(*(undefined4 *)(arg0 + 0x24));
-  (*(*(s32 (**)())target_02255858))(arg0);
-  return 1;
+    gNhttpFree(request->url);
+    gNhttpFree(request);
+    return 1;
 }

@@ -5,7 +5,7 @@
 #define gHelpTextTopRowGuard target_021a2b30
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNS_G2dMapScrToCharText target_0208b14c
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define GetGraphicsTileBase target_02008ac0
 #define GetBackgroundLayerIndex target_02009c9c
 #define gBgLayers target_021a0ad0
@@ -22,7 +22,7 @@ void NNS_G2dCharCanvasInitForBG(SceneCharCanvas *canvas, void *characters, int w
                                 int height, int colorMode);
 void NNS_G2dMapScrToCharText(void *screen, int width, int height, int left, int top,
                              int screenWidth, int firstCharacter, int palette);
-void MemFill32(unsigned int value, void *destination, int size);
+void MIi_CpuClearFast(unsigned int value, void *destination, int size);
 int GetGraphicsTileBase(unsigned int target);
 int GetBackgroundLayerIndex(unsigned int target);
 void *GetBackgroundMapAddress(unsigned int target);
@@ -64,7 +64,7 @@ void SetupHelpTextLayer(SceneHelpText *help, unsigned int target, int firstTile,
     NNS_G2dCharCanvasInitForBG(&help->charCanvas,
                                (void *)(GetGraphicsTileBase(help->target) + (firstTile << 5)),
                                HELP_MAP_WIDTH, help->heightTiles, CHAR_COLORMODE_16);
-    MemFill32(0, GetBackgroundMapAddress(help->target), HELP_MAP_BYTES);
+    MIi_CpuClearFast(0, GetBackgroundMapAddress(help->target), HELP_MAP_BYTES);
     NNS_G2dMapScrToCharText(GetBackgroundMapAddress(help->target), HELP_MAP_WIDTH,
                             help->heightTiles, 0, gHelpTextTopRow, HELP_MAP_WIDTH, firstTile,
                             HELP_TEXT_PALETTE);

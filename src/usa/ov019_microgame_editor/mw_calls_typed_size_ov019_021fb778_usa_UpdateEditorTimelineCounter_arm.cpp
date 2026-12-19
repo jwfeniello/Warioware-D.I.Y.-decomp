@@ -5,7 +5,7 @@
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define GetDisplayChild target_0201168c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define GetEditorTimelineScale target_02206258
 /* NAMES END */
 typedef unsigned char u8;
@@ -15,7 +15,7 @@ extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* RTTI of the widget c
 /* Length of the timeline in time units (chosen by the game length). */
 int GetEditorTimelineScale(MicrogameEditor *);
 EditorControl *GetDisplayChild(EditorPanel *, int),
-    *DynamicCast(EditorControl *, u8 *, u8 *, int);
+    *__dynamic_cast(EditorControl *, u8 *, u8 *, int);
 void SetEntryAnimation(EditorControl *, int, int), SetControlVisibility(EditorControl *, int);
 }
 
@@ -39,19 +39,19 @@ extern "C" void UpdateEditorTimelineCounter(MicrogameEditor *editor,
   short position = time * TIMELINE_WIDTH / duration;
   EditorControl *frame = GetDisplayChild(counter, 0);
   if (frame)
-    frame = DynamicCast(frame, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    frame = __dynamic_cast(frame, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   EditorControl *tens = GetDisplayChild(counter, 1);
   if (tens)
-    tens = DynamicCast(tens, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    tens = __dynamic_cast(tens, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   EditorControl *ones = GetDisplayChild(counter, 2);
   if (ones)
-    ones = DynamicCast(ones, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    ones = __dynamic_cast(ones, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   EditorControl *quarter = GetDisplayChild(counter, 3);
   if (quarter)
-    quarter = DynamicCast(quarter, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    quarter = __dynamic_cast(quarter, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   EditorControl *marker = GetDisplayChild(counter, 4);
   if (marker)
-    marker = DynamicCast(marker, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    marker = __dynamic_cast(marker, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   cursor->originX = position;
   frame->originX = position;
   tens->originX = position;

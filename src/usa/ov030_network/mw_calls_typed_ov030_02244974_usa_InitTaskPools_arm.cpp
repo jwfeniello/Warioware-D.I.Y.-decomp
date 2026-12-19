@@ -1,48 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitTaskPools ov030_02244974_usa_InitTaskPools
-#define InitTaskPools_data_0224f00c target_0224f00c
-#define ReadMenuKeys_bss_022557f4 target_022557f4
-#define str_NWCUSBAP_0224eed4 target_0224eed4
-#define DC_InvalidateRange target_02093df0
-#define memcmp target_020a8d1c
+#define DWCi_TSKlInit ov030_02244974_usa_InitTaskPools
+#define gDwcUtilTasks target_02255848
+#define gDwcUtilTaskCapacity target_0224f00c
+#define DWCi_HEAPlAllocEx target_022438b4
+#define DWCi_QUElFormEx target_02242854
+#define DWCi_QUElForm target_02242820
+#define DWCi_LSTlForm target_022441c0
+#define DWCi_LSTlPushFront target_02244280
+#define DWCi_LSTlPushBack target_02244270
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-struct TaskPool {
-  void *storage, *queue, *list;
-  u8 first[20], last[20];
-  int count;
-  u8 active, pad[3];
-  void *items;
-};
-struct Keys {
-  u8 pad[48];
-  u16 held, down, repeat, up;
-};
-extern "C" {
-extern TaskPool *target_02255848;
-extern u8 InitTaskPools_data_0224f00c[], ReadMenuKeys_bss_022557f4[], *target_022557b8,
-    str_NWCUSBAP_0224eed4[];
-extern Keys *target_022557ec[];
-void *target_022438b4(int, int), *target_02242854(int, void *, int),
-    *target_02242820(int), *target_022441c0();
-void target_02244280(void *, void *), target_02244270(void *, void *),
-    DC_InvalidateRange(void *, int);
-int memcmp(void *, void *, int);
-}
-extern "C" void InitTaskPools() {
-  target_02255848 = (TaskPool *)target_022438b4(128, 4);
-  for (int i = 0; i < 2; i++) {
-    target_02255848[i].count = InitTaskPools_data_0224f00c[i];
-    target_02255848[i].items = target_022438b4(InitTaskPools_data_0224f00c[i] * 20, 4);
-    target_02255848[i].storage =
-        target_02242854(InitTaskPools_data_0224f00c[i], target_02255848[i].items, 20);
-    target_02255848[i].queue = target_02242820(InitTaskPools_data_0224f00c[i]);
-    target_02255848[i].list = target_022441c0();
-    target_02255848[i].first[16] = 0;
-    target_02255848[i].last[16] = 255;
-    target_02244280(target_02255848[i].list, target_02255848[i].first);
-    target_02244270(target_02255848[i].list, target_02255848[i].last);
-    target_02255848[i].active = 1;
-  }
+#include "wwdiy/dwc_move.h"
+
+/* The two task lists, with all their tasks free and nothing to run. */
+extern "C" void DWCi_TSKlInit()
+{
+    gDwcUtilTasks = (UtilTaskPool *)DWCi_HEAPlAllocEx(2 * sizeof(UtilTaskPool), 4);
+    for (int i = 0; i < 2; i++) {
+        gDwcUtilTasks[i].capacity = gDwcUtilTaskCapacity[i];
+        gDwcUtilTasks[i].tasks = (UtilTask *)DWCi_HEAPlAllocEx(gDwcUtilTaskCapacity[i] * sizeof(UtilTask), 4);
+        gDwcUtilTasks[i].freeTasks =
+            DWCi_QUElFormEx(gDwcUtilTaskCapacity[i], gDwcUtilTasks[i].tasks, sizeof(UtilTask));
+        gDwcUtilTasks[i].deleted = DWCi_QUElForm(gDwcUtilTaskCapacity[i]);
+        gDwcUtilTasks[i].list = DWCi_LSTlForm();
+        gDwcUtilTasks[i].first.priority = 0;
+        gDwcUtilTasks[i].last.priority = 255;
+        DWCi_LSTlPushFront(gDwcUtilTasks[i].list, &gDwcUtilTasks[i].first);
+        DWCi_LSTlPushBack(gDwcUtilTasks[i].list, &gDwcUtilTasks[i].last);
+        gDwcUtilTasks[i].active = 1;
+    }
 }

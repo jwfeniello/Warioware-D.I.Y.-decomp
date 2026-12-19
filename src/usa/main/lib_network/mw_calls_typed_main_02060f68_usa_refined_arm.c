@@ -1,66 +1,59 @@
+/* GameSpy GP: sending. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gpiSendFromBuffer main_02060f68_usa_refined
-#define MemMove target_020a8c64
+#define memmove target_020a8c64
 #define gpiSendData target_02060c04
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
+
 #define NULL 0
 
-M2C_UNK MemMove();
-extern s32 gpiSendData();
+void memmove(void *destination, const void *source, unsigned int size);
+extern int gpiSendData(GPIConnection **connection, int socket, const char *data,
+                       int length, int *isClosed, int *bytesSent, const char *name);
 
-s32 gpiSendFromBuffer(s32 **arg0, s32 arg1, void *arg2, s32 *arg3, s32 arg4, M2C_UNK *arg5) {
-    s32 sp18;
-    s32 sp14;
-    s32 *sp10;
-    void *spC;
-    s32 temp_r0;
-    s32 var_r11;
-    s32 var_r4;
-    s32 var_r5;
-    s8 *temp_r6;
-    s32 var_r7;
+/* Sends a buffer as far as the socket takes it. With clipSentData the sent
+ * part is removed from the buffer, otherwise only its position moves. */
+int gpiSendFromBuffer(GPIConnection **connection, int socket, GPIBuffer *buffer,
+                      int *isClosed, int clipSentData, const char *name)
+{
+    int closed;
+    int sent;
+    int result;
+    int length;
+    int total;
+    int remaining;
+    char *data;
+    int position;
 
-    var_r11 = M2C_FIELD(arg2, s32 *, 8);
-    var_r7 = M2C_FIELD(arg2, s32 *, 0xC);
-    temp_r6 = M2C_FIELD(arg2, s8 **, 0);
-    spC = arg2;
-    sp10 = arg3;
-    var_r5 = var_r11 - var_r7;
-    var_r4 = 0;
-    if (var_r5 == 0) {
-        return 0;
-    }
-loop_2:
-    temp_r0 = gpiSendData(arg0, arg1, temp_r6 + (var_r7 + var_r4), var_r5, &sp18, &sp14, arg5);
-    if (temp_r0 != 0) {
-        return temp_r0;
-    }
-    if (sp14 != 0) {
-        var_r5 -= sp14;
-        var_r4 += sp14;
-    }
-    if ((sp14 != 0) && (var_r5 != 0)) {
-        goto loop_2;
-    }
-    if (arg4 != 0) {
-        if (var_r4 > 0) {
-            MemMove(temp_r6, temp_r6 + var_r4, var_r5 + 1);
-            var_r11 -= var_r4;
+    length = buffer->length;
+    position = buffer->position;
+    data = buffer->buffer;
+    remaining = length - position;
+    total = 0;
+    if (remaining == 0)
+        return GP_NO_ERROR;
+    do {
+        result = gpiSendData(connection, socket, data + (position + total), remaining,
+                             &closed, &sent, name);
+        if (result != GP_NO_ERROR)
+            return result;
+        if (sent != 0) {
+            remaining -= sent;
+            total += sent;
+        }
+    } while (sent != 0 && remaining != 0);
+    if (clipSentData != 0) {
+        if (total > 0) {
+            memmove(data, data + total, remaining + 1);
+            length -= total;
         }
     } else {
-        var_r7 += var_r4;
+        position += total;
     }
-    M2C_FIELD(spC, s32 *, 8) = var_r11;
-    M2C_FIELD(spC, s32 *, 0xC) = var_r7;
-    if (sp10 != NULL) {
-        *sp10 = sp18;
-    }
-    return 0;
+    buffer->length = length;
+    buffer->position = position;
+    if (isClosed != NULL)
+        *isClosed = closed;
+    return GP_NO_ERROR;
 }
-

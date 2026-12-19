@@ -1,18 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildObjectAnimationTiles main_02034190_usa_BuildObjectAnimationTiles
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define GetObjectSize target_02030fec
 #define GetObjectFrameTileCount target_0203127c
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectFrameTile target_020310dc
 #define GetObjectFrameTiles_02031498 target_02031498
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define IsObjectSlotUsed target_02030964
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 extern "C" {
-void MemFill32(unsigned value, void *destination, unsigned size),
-    MemCopy32(const void *source, void *destination, unsigned size);
+void MIi_CpuClearFast(unsigned value, void *destination, unsigned size),
+    MIi_CpuCopyFast(const void *source, void *destination, unsigned size);
 // GetObjectSize: the art size n; GetObjectFrameTileCount: the art
 // blocks of one frame, (n + 1)^2; GetObjectArtFrameCount: an art's frame
 // count; GetObjectFrameTile: a frame's first art block;
@@ -29,7 +29,7 @@ u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
 #define TILE_BYTES 32
 #define ROW_48 (6 * TILE_BYTES)
 #define COPY_48(row, column, offset, count)                                    \
-  MemCopy32(src + (row) * ROW_48 + (column) * TILE_BYTES,                      \
+  MIi_CpuCopyFast(src + (row) * ROW_48 + (column) * TILE_BYTES,                      \
             display->objectTiles + (block << DISPLAY_BLOCK_SHIFT) + (offset),  \
             (count) * TILE_BYTES)
 
@@ -43,7 +43,7 @@ u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
 extern "C" void BuildObjectAnimationTiles(MicrogameDisplay *display) {
   if (!display->game)
     return;
-  MemFill32(0, display->objectTiles, DISPLAY_OBJECT_TILES_SIZE);
+  MIi_CpuClearFast(0, display->objectTiles, DISPLAY_OBJECT_TILES_SIZE);
   for (int object = 0; object < MICROGAME_OBJECTS; object++) {
     if (IsObjectSlotUsed(display->game, object)) {
       int artSize = GetObjectSize(display->game, object);
@@ -67,7 +67,7 @@ extern "C" void BuildObjectAnimationTiles(MicrogameDisplay *display) {
             COPY_48(4, 4, 0x400, 2);
             COPY_48(5, 4, 0x440, 2);
           } else
-            MemCopy32(src, display->objectTiles + (block << DISPLAY_BLOCK_SHIFT), size);
+            MIi_CpuCopyFast(src, display->objectTiles + (block << DISPLAY_BLOCK_SHIFT), size);
         }
       }
     }

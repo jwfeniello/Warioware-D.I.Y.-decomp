@@ -1,5 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWC_CanChangeFriendList ov030_02218f98_usa_m2c_abi_sweep_sp2p4_natural
+#define DWC_DeleteBuddyFriendData ov030_02218fcc_usa_m2c_abi_sweep_sp2p4_natural
+#define DWC_SetBuddyFriendCallback ov030_02219060_usa_m2c_abi_sweep_sp2p4_natural
 #define DWCi_SetGPStatus ov030_022197a0_usa_m2c_abi_sweep_sp2p4_natural
+#define gFriendState target_02252a08
 #define DWCi_GetUserData target_02218530
 #define DWCi_CheckLogin target_02218df8
 #define gpDeleteBuddy target_0205ddc8
@@ -8,72 +12,81 @@
 #define gpSetStatusA target_0205de24
 #define DWC_GetGsProfileId target_02245634
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/dwc_core.h"
 
-M2C_UNK gpDeleteBuddy();
-M2C_UNK MI_CpuFill8();
-extern M2C_UNK target_02252a08;
+typedef struct GpConnection {  /* GameSpy's GPIConnection */
+    u8 unused_000[0x23c];
+    s32 lastStatus;            /* 0x23C */
+    u8 unused_240[0x178];
+    char lastStatusString[256];    /* 0x3B8 */
+    char lastLocationString[256];  /* 0x4B8 */
+} GpConnection;
+
+#define GP_CONNECTION ((GpConnection **) gFriendState.control->gpConnection)
+
+void gpDeleteBuddy();
+void MI_CpuFill8();
+extern FriendState gFriendState;
 extern s32 DWCi_GetUserData();
 extern s32 DWCi_CheckLogin();
 s32 gpIsBuddy();
 s32 gpSetStatusA();
 s32 DWC_GetGsProfileId();
 
-s32 ov030_02218f98_usa_m2c_abi_sweep_sp2p4_natural(void) {
-    if ((M2C_FIELD(&target_02252a08, void **, 0xC) != NULL) && ((u32) (u8) (M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), u8 *, 0x1E) + 0xFF) <= 1U)) {
+/* Whether the game may change its friend list: not while it is updated. */
+s32 DWC_CanChangeFriendList(void) {
+    if ((gFriendState.control != NULL) && ((u32) (u8) (gFriendState.control->updateState + 0xFF) <= 1U)) {
         return 0;
     }
     return 1;
 }
 
-void ov030_02218fcc_usa_m2c_abi_sweep_sp2p4_natural(M2C_UNK *arg0) {
-    s32 temp_r0;
+/* Removes a friend: from the server's buddy list, and clears the entry. */
+void DWC_DeleteBuddyFriendData(DwcFriendData *friendData) {
+    s32 profileId;
 
-    if ((M2C_FIELD(&target_02252a08, void **, 0xC) != NULL) && (DWCi_CheckLogin() != 0) && (DWCi_GetUserData() != 0)) {
-        temp_r0 = DWC_GetGsProfileId(DWCi_GetUserData(), arg0);
-        if ((temp_r0 != 0) && (temp_r0 != -1)) {
-            if (gpIsBuddy(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 4), temp_r0) != 0) {
-                gpDeleteBuddy(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 4), temp_r0);
+    if ((gFriendState.control != NULL) && (DWCi_CheckLogin() != 0) && (DWCi_GetUserData() != 0)) {
+        profileId = DWC_GetGsProfileId(DWCi_GetUserData(), friendData);
+        if ((profileId != 0) && (profileId != -1)) {
+            if (gpIsBuddy(gFriendState.control->gpConnection, profileId) != 0) {
+                gpDeleteBuddy(gFriendState.control->gpConnection, profileId);
             }
         }
     }
-    MI_CpuFill8(arg0, 0, 0xC);
+    MI_CpuFill8(friendData, 0, sizeof(DwcFriendData));
 }
 
-s32 ov030_02219060_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0, s32 arg1) {
-    if (M2C_FIELD(&target_02252a08, void **, 0xC) == NULL) {
+/* The callback for "somebody of the list is now a friend on both sides". */
+s32 DWC_SetBuddyFriendCallback(BuddyFriendCallback callback, void *param) {
+    if (gFriendState.control == NULL) {
         return 0;
     }
-    M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x44) = arg0;
-    M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), s32 *, 0x48) = arg1;
+    gFriendState.control->buddyCallback = callback;
+    gFriendState.control->buddyParam = param;
     return 1;
 }
 
-s32 DWCi_SetGPStatus(s32 arg0, M2C_UNK *arg1, s32 arg2) {
-    M2C_UNK *var_r5;
-    s32 var_r4;
-    s32 var_r6;
+/* Tells the friends what this DS is doing. -1 or NULL leave the status or
+ * one of the strings as it was. */
+s32 DWCi_SetGPStatus(s32 newStatus, const char *newStatusString, const char *newLocationString) {
+    const char *statusString;
+    const char *locationString;
+    s32 status;
 
-    var_r6 = arg0;
-    var_r5 = arg1;
-    var_r4 = arg2;
-    if ((M2C_FIELD(&target_02252a08, void **, 0xC) == NULL) || (DWCi_CheckLogin() == 0)) {
+    status = newStatus;
+    statusString = newStatusString;
+    locationString = newLocationString;
+    if ((gFriendState.control == NULL) || (DWCi_CheckLogin() == 0)) {
         return 0;
     }
-    if (var_r6 == -1) {
-        var_r6 = M2C_FIELD(*M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), void ***, 4), s32 *, 0x23C);
+    if (status == -1) {
+        status = (*GP_CONNECTION)->lastStatus;
     }
-    if (var_r5 == NULL) {
-        var_r5 = *M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), void ***, 4) + 0x3B8;
+    if (statusString == NULL) {
+        statusString = (*GP_CONNECTION)->lastStatusString;
     }
-    if (var_r4 == 0) {
-        var_r4 = *M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), void ***, 4) + 0x4B8;
+    if (locationString == 0) {
+        locationString = (*GP_CONNECTION)->lastLocationString;
     }
-    return gpSetStatusA(M2C_FIELD(M2C_FIELD(&target_02252a08, void **, 0xC), void ***, 4), var_r6, var_r5, var_r4);
+    return gpSetStatusA(gFriendState.control->gpConnection, status, statusString, locationString);
 }
-

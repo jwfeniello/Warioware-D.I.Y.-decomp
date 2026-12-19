@@ -1,103 +1,98 @@
-﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define Gdb_Printf target_0224b108
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_GdbSakeRequestCallback ov030_0224b248_usa_Function
+#define DWCi_GdbPrintf target_0224b108
+#define gGdbOperationNames target_0225229c
+#define str_record_num_d target_02252570
+#define gGdb target_022568b0
+#define gGdbRequest target_022568c0
+#define str_s_failed_d target_022524e8
+#define DWCi_GdbHandleRequestResult target_0224bb54
+#define str_table_field_num_record_id target_022524f8
+#define str_table_record_id target_02252524
+#define str_table_record_id_field_num target_02252544
+#define str_table_limit_num_owned_num target_02252588
+#define str_table_record_id_rating target_022525b4
+#define str_record_num_1 target_022525e0
+#define str_record_num_0 target_022525f4
+#define str_count_d target_02252608
 #define str_illegal_process_d target_02252618
 /* NAMES END */
-typedef unsigned char u8;
-typedef int s32;
+#include "wwdiy/dwc_move.h"
 
-#define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
+typedef void (*RandomRecordCallback)(int found, int *record, void *param);
 
-typedef void (*Callback)(int, int, int);
-typedef void (*ResultCallback)(int, int *, int);
-
-extern "C" {
-extern u8 target_022568b0[];
-extern u8 target_022568c0[];
-extern const char *target_0225229c[];
-extern const char target_022524e8[];
-extern const char target_022524f8[];
-extern const char target_02252524[];
-extern const char target_02252544[];
-extern const char target_02252570[];
-extern const char target_02252588[];
-extern const char target_022525b4[];
-extern const char target_022525e0[];
-extern const char target_022525f4[];
-extern const char target_02252608[];
-extern const char str_illegal_process_d[];
-void Gdb_Printf(int line, const char *fmt, ...);
-int target_0224bb54(int, int);
-}
-
-extern "C" void ov030_0224b248_usa_Function(int a0, int a1, int result,
-                                            int a3, int *data, int extra) {
-  u8 *g = target_022568b0;
-  u8 *p = target_022568c0;
-  if (I32(g, 4) != 2)
-    return;
-  int op = I32(g, 8);
-  if (result != 0) {
-    Gdb_Printf(0x453, target_022524e8, target_0225229c[op], result);
-    I32(g, 0xc) = target_0224bb54(I32(g, 8), result);
-    I32(g, 4) = 1;
-    I32(g, 8) = 0;
-    return;
-  }
-  I32(g, 0xc) = 1;
-  switch (op) {
-  case 2:
-    **(s32 **)(p + 0xc) = data[0];
-    Gdb_Printf(0x465, target_022524f8, target_0225229c[op], I32(p, 0),
-                    I32(p, 8), **(s32 **)(p + 0xc));
-    break;
-  case 3:
-    Gdb_Printf(0x46e, target_02252524, target_0225229c[op], I32(p, 0),
-                    I32(p, 4));
-    break;
-  case 4:
-    Gdb_Printf(0x478, target_02252544, target_0225229c[op], I32(p, 0),
-                    I32(p, 4), I32(p, 0xc));
-    break;
-  case 7:
-    Gdb_Printf(0x481, target_02252570, target_0225229c[op], data[0]);
-    ((Callback)I32(g, 0x1c))(data[0], data[1], extra);
-    break;
-  case 8:
-    **(s32 **)(p + 4) = data[0];
-    **(s32 **)(p + 8) = data[1];
-    Gdb_Printf(0x48e, target_02252588, target_0225229c[op], I32(p, 0),
-                    **(s32 **)(p + 4), **(s32 **)(p + 8));
-    break;
-  case 9:
-    Gdb_Printf(0x497, target_02252570, target_0225229c[op], data[0]);
-    ((Callback)I32(g, 0x24))(data[0], data[1], extra);
-    break;
-  case 10:
-    Gdb_Printf(0x4a2, target_022525b4, target_0225229c[op], I32(p, 0),
-                    I32(p, 4), (int)p[8]);
-    break;
-  case 11:
-    Gdb_Printf(0x4ab, target_02252570, target_0225229c[op], data[0]);
-    ((Callback)I32(g, 0x40))(data[0], data[1], extra);
-    break;
-  case 12:
-    if (data[0] != 0) {
-      Gdb_Printf(0x4b4, target_022525e0, target_0225229c[op]);
-      ((ResultCallback)I32(p, 0x10))(1, data, extra);
-    } else {
-      Gdb_Printf(0x4b7, target_022525f4, target_0225229c[op]);
-      ((ResultCallback)I32(p, 0x10))(0, 0, extra);
+/* Sake has answered a request: hands the answer to whoever asked, logs it,
+ * and is ready for the next one. `output` depends on the operation: the
+ * record's number, or how many records and where they are. */
+extern "C" void DWCi_GdbSakeRequestCallback(void *sake, void *sakeRequest, int sakeResult, void *input,
+                                            int *output, void *param)
+{
+    GdbWork *work = (GdbWork *)&gGdb;
+    GdbRequest *request = &gGdbRequest;
+    if (work->context.state != GDB_STATE_IN_ASYNC)
+        return;
+    int operation = work->context.operation;
+    if (sakeResult != 0) {
+        DWCi_GdbPrintf(1107, str_s_failed_d, gGdbOperationNames[operation], sakeResult);
+        work->context.result = DWCi_GdbHandleRequestResult(work->context.operation, sakeResult);
+        work->context.state = GDB_STATE_READY;
+        work->context.operation = GDB_NONE;
+        return;
     }
-    break;
-  case 13:
-    **(s32 **)(p + 0xc) = data[0];
-    Gdb_Printf(0x4c0, target_02252608, target_0225229c[op],
-                    **(s32 **)(p + 0xc));
-    break;
-  default:
-    Gdb_Printf(0x4c6, str_illegal_process_d);
-    break;
-  }
-  I32(g, 4) = 1;
-  I32(g, 8) = 0;
+    work->context.result = GDB_RESULT_SUCCESS;
+    switch (operation) {
+    case GDB_CREATE_RECORD:
+        *request->create.recordId = output[0];
+        DWCi_GdbPrintf(1125, str_table_field_num_record_id, gGdbOperationNames[operation], request->create.table,
+                       request->create.fieldCount, *request->create.recordId);
+        break;
+    case GDB_DELETE_RECORD:
+        DWCi_GdbPrintf(1134, str_table_record_id, gGdbOperationNames[operation], request->remove.table,
+                       request->remove.recordId);
+        break;
+    case GDB_UPDATE_RECORD:
+        DWCi_GdbPrintf(1144, str_table_record_id_field_num, gGdbOperationNames[operation], request->update.table,
+                       request->update.recordId, request->update.fieldCount);
+        break;
+    case GDB_GET_MY_RECORDS:
+        DWCi_GdbPrintf(1153, str_record_num_d, gGdbOperationNames[operation], output[0]);
+        work->request.getMy.callback(output[0], (void *)output[1], param);
+        break;
+    case GDB_GET_RECORD_LIMIT:
+        *request->recordLimit.limit = output[0];
+        *request->recordLimit.owned = output[1];
+        DWCi_GdbPrintf(1166, str_table_limit_num_owned_num, gGdbOperationNames[operation],
+                       request->recordLimit.table, *request->recordLimit.limit, *request->recordLimit.owned);
+        break;
+    case GDB_GET_RECORDS:
+        DWCi_GdbPrintf(1175, str_record_num_d, gGdbOperationNames[operation], output[0]);
+        work->request.getRecords.callback(output[0], (void *)output[1], param);
+        break;
+    case GDB_RATE_RECORD:
+        DWCi_GdbPrintf(1186, str_table_record_id_rating, gGdbOperationNames[operation], request->rate.table,
+                       request->rate.recordId, (int)request->rate.rating);
+        break;
+    case GDB_SEARCH_RECORDS:
+        DWCi_GdbPrintf(1195, str_record_num_d, gGdbOperationNames[operation], output[0]);
+        work->request.search.callback(output[0], (void *)output[1], param);
+        break;
+    case GDB_GET_RANDOM_RECORD:
+        if (output[0] != 0) {
+            DWCi_GdbPrintf(1204, str_record_num_1, gGdbOperationNames[operation]);
+            request->random.callback(1, output, param);
+        } else {
+            DWCi_GdbPrintf(1207, str_record_num_0, gGdbOperationNames[operation]);
+            request->random.callback(0, 0, param);
+        }
+        break;
+    case GDB_GET_RECORD_COUNT:
+        *request->recordCount.count = output[0];
+        DWCi_GdbPrintf(1216, str_count_d, gGdbOperationNames[operation], *request->recordCount.count);
+        break;
+    default:
+        DWCi_GdbPrintf(1222, str_illegal_process_d);
+        break;
+    }
+    work->context.state = GDB_STATE_READY;
+    work->context.operation = GDB_NONE;
 }

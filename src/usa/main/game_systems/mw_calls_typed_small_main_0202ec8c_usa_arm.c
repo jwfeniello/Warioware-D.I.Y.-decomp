@@ -24,7 +24,7 @@
 #define GetGameSongPan main_02031570_usa_body
 #define GetGameSongInstrument main_02031580_usa_body
 #define IsObjectSlotUsed target_02030964
-#define MemFill32 target_02095568
+#define MIi_CpuClearFast target_02095568
 #define GetObjectFrameTile target_020310dc
 #define GetObjectArtFrameCount target_02031458
 #define DeleteObjectArt target_02030328
@@ -34,7 +34,7 @@
 #define IsObjectRuleSlotUsed target_02030a34
 #define FirstObjectFrameTile target_02031118
 #define CompactObjectArtBlocks target_02031728
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/music.h"
@@ -49,8 +49,8 @@ int GetObjectFrameTile(u8 *game, int object, int art, int frame);
 int FirstObjectFrameTile(u8 *game, int object);
 int GetObjectArtFrameCount(u8 *game, int object, int art);
 void CompactObjectArtBlocks(u8 *game);
-void MemFill32(unsigned int value, void *destination, unsigned int size);
-void MemCopy32(const void *source, void *destination, unsigned int size);
+void MIi_CpuClearFast(unsigned int value, void *destination, unsigned int size);
+void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
 
 #define GAME_OBJECT(game, object) (&((SavedObject *)((game) + GAME_OBJECT_RECORDS))[object])
 #define GAME_PATTERN(game, pattern) (&((MusicSong *)((game) + GAME_SONG))->patterns[pattern])
@@ -70,21 +70,21 @@ int MarkGamePatternEdited(u8 *game, int pattern)
 /* Copies the background of another game. */
 void CopyGameBackground(u8 *game, const u8 *source)
 {
-    MemCopy32(source + GAME_BACKGROUND, game + GAME_BACKGROUND, GAME_BACKGROUND_SIZE);
+    MIi_CpuCopyFast(source + GAME_BACKGROUND, game + GAME_BACKGROUND, GAME_BACKGROUND_SIZE);
     game[GAME_NO_BACKGROUND] = 0;
 }
 
 /* A second copy of ClearGame: makes the game a blank one. */
 void ClearGameB(u8 *game)
 {
-    MemFill32(0, game, GAME_SIZE);
+    MIi_CpuClearFast(0, game, GAME_SIZE);
     InitGameSongPatterns(game);
 }
 
 /* Takes the background of a game away. */
 void ClearGameBackground(u8 *game)
 {
-    MemFill32(BLANK_BACKGROUND_PIXELS, game + GAME_BACKGROUND, GAME_BACKGROUND_SIZE);
+    MIi_CpuClearFast(BLANK_BACKGROUND_PIXELS, game + GAME_BACKGROUND, GAME_BACKGROUND_SIZE);
     game[GAME_NO_BACKGROUND] = 1;
 }
 
@@ -93,7 +93,7 @@ void ClearAllGameObjects(u8 *game)
 {
     int object;
 
-    MemFill32(0, game + GAME_ART_BLOCKS, GAME_ART_BLOCK_COUNT * GAME_ART_BLOCK_SIZE);
+    MIi_CpuClearFast(0, game + GAME_ART_BLOCKS, GAME_ART_BLOCK_COUNT * GAME_ART_BLOCK_SIZE);
     for (object = 0; object < MICROGAME_OBJECTS; ++object) {
         DeleteObjectArt(game, object);
     }

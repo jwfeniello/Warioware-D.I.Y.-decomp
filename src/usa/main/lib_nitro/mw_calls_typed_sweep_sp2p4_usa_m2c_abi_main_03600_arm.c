@@ -1,38 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadWaveArc main_0208e450_usa_m2c_abi_sweep_sp2p4_natural
+#define NNS_SndArcGetCurrent target_0208d774
 #define NNS_SndArcGetFileAddress target_0208dacc
+#define NNS_SndArcSetFileAddress target_0208daf4
 #define NNSi_SndArcLoadFile target_0208e26c
-#define SetChannelField14 target_0208daf4
-#define GetGlobal021d38f0 target_0208d774
 #define WaveArcDisposeCallback target_0208e674
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
-#define NULL 0
+#include "wwdiy/nitro_libs.h"
 
-M2C_UNK * NNS_SndArcGetFileAddress();
-M2C_UNK * NNSi_SndArcLoadFile();
-M2C_UNK SetChannelField14();
-void * GetGlobal021d38f0();
-void WaveArcDisposeCallback();
+extern SndArc *NNS_SndArcGetCurrent(void);
+extern void *NNS_SndArcGetFileAddress(u32 fileId);
+extern void NNS_SndArcSetFileAddress(u32 fileId, void *address);
+extern void *NNSi_SndArcLoadFile(u32 fileId, void *disposeCallback, void *callbackArg1, u32 callbackArg2,
+                                 SndHeap *heap);
+extern void WaveArcDisposeCallback();
 
-M2C_UNK * LoadWaveArc(u32 arg0, s32 arg1, s32 arg2) {
-    M2C_UNK *var_r4;
-    void *var_r2;
+/* Gives the address of a wave archive (samples), loading it into the heap if
+ * it is not in memory. With `setAddress` the sound archive remembers the
+ * address, so that the file is found the next time. */
+void *LoadWaveArc(u32 fileId, SndHeap *heap, BOOL setAddress) {
+    void *address = NNS_SndArcGetFileAddress(fileId);
 
-    var_r4 = NNS_SndArcGetFileAddress();
-    if (var_r4 == NULL) {
-        if (arg2 == 0) {
-            var_r2 = NULL;
-        } else {
-            var_r2 = GetGlobal021d38f0();
-        }
-        var_r4 = NNSi_SndArcLoadFile(arg0, WaveArcDisposeCallback, var_r2, arg0, arg1);
-        if ((arg2 != 0) && (var_r4 != NULL)) {
-            SetChannelField14(arg0, var_r4);
+    if (address == NULL) {
+        SndArc *archive = setAddress ? NNS_SndArcGetCurrent() : NULL;
+
+        address = NNSi_SndArcLoadFile(fileId, WaveArcDisposeCallback, archive, fileId, heap);
+        if (setAddress && address != NULL) {
+            NNS_SndArcSetFileAddress(fileId, address);
         }
     }
-    return var_r4;
+    return address;
 }
-

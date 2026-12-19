@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMpPeer main_0201ae58_usa_indexed_structs
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned int u32;
@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 
- MemCopyAsm();
+ MI_CpuCopy8();
 
 /* Byte offsets of the fields of MpSRMgr.peers[0]. The retail code
  * addresses them from the manager and the peer's byte offset; the
@@ -51,6 +51,6 @@ void SetMpPeer(u8 *manager, u32 aid, u8 connected, u16 value, s32 data) {
     AT(peer, s8, PEER_UPDATED) = 1;
     size = ((MpSRMgr *)manager)->peerDataSize;
     if ((size != 0) && (data != 0)) {
-        MemCopyAsm(data, AT(peer, u32, PEER_DATA), size, value);
+        MI_CpuCopy8(data, AT(peer, u32, PEER_DATA), size, value);
     }
 }

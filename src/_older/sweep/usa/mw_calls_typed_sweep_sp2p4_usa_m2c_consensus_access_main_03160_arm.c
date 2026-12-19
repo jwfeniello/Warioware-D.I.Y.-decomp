@@ -1,5 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CPS_SocGetLength main_0207e8f0_usa_m2c_consensus_access_sweep_sp2p4_calls
 #define OSi_ThreadInfo target_021d4680
 #define CPSi_SslGetLength target_02082980
 /* NAMES END */
@@ -13,7 +14,7 @@ typedef s32 M2C_UNK;
 extern M2C_UNK OSi_ThreadInfo;
 s32 CPSi_SslGetLength();
 
-s32 main_0207e8f0_usa_m2c_consensus_access_sweep_sp2p4_calls(void) {
+s32 CPS_SocGetLength(void) {
     s32 temp_r1;
     u8 temp_r0_2;
     void *temp_r0;

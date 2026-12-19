@@ -1,40 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RestartSearch target_0220e124
+#define NextSearchCheck ov030_0220e588_usa_Function
+#define CheckStartStealthSearch target_0220e710
+#define DWCi_AC_MakeSearchList target_0220dae0
+#define SearchAround2ndLap target_0220e2f8
+#define DWCi_AC_SearchReStart target_0220e124
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/dwc_core.h"
 
 extern "C" {
-s32 target_0220dae0(s32);
-s32 target_0220e710(u8 *);
-s32 target_0220e2f8(u8 *);
-void RestartSearch(s32);
+s32 DWCi_AC_MakeSearchList(s32);
+s32 CheckStartStealthSearch(AcSearchWork *);
+s32 SearchAround2ndLap(AcSearchWork *);
+void DWCi_AC_SearchReStart(s32);
 }
 
-struct Nib { u8 lo : 4; u8 hi : 4; };
-#define NAME_OR_6(p) (((Nib *)((p) + 0xd0b))->hi >= 1 ? 6 : target_0220e2f8(p))
+/* There are two rounds. */
+#define NEXT_ROUND(search) ((search)->round >= 1 ? AC_PHASE_SEARCH_END : SearchAround2ndLap(search))
 
-extern "C" s32 ov030_0220e588_usa_Function(u8 *p, s32 s)
+/* Chooses and begins the search that follows a finished one. */
+extern "C" s32 NextSearchCheck(AcSearchWork *search, s32 phase)
 {
-    switch (s) {
-    case 3:
-        if (p[0xd12] != 0 || *(u16 *)(p + 0xd16) != 0) {
-            if (target_0220dae0(1) != 0)
-                s = 4;
+    switch (phase) {
+    case AC_PHASE_SEARCH_AROUND:
+        if (search->candidateCount != 0 || search->stealthChannels != 0) {
+            if (DWCi_AC_MakeSearchList(1) != 0)
+                phase = AC_PHASE_SEARCH_DIFFER_CHANNEL;
             else
-                s = target_0220e710(p);
+                phase = CheckStartStealthSearch(search);
         } else
-            s = NAME_OR_6(p);
+            phase = NEXT_ROUND(search);
         break;
-    case 4:
-        s = target_0220e710(p);
+    case AC_PHASE_SEARCH_DIFFER_CHANNEL:
+        phase = CheckStartStealthSearch(search);
         break;
-    case 5:
-        s = NAME_OR_6(p);
+    case AC_PHASE_SEARCH_STEALTH:
+        phase = NEXT_ROUND(search);
         break;
     }
-    RestartSearch(s);
-    return s;
+    DWCi_AC_SearchReStart(phase);
+    return phase;
 }

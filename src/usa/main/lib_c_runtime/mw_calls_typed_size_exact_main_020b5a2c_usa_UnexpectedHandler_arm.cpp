@@ -1,73 +1,66 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UnexpectedHandler main_020b5a2c_usa_UnexpectedHandler
+#define __unexpected main_020b5a2c_usa_UnexpectedHandler
 #define DecodeUnsignedNumber target_020b4a08
 #define IsInSpecification target_020b59a8
-#define CallUnexpected target_020b6484
-#define CallTerminate target_020b646c
+#define std_unexpected target_020b6484
+#define std_terminate target_020b646c
 #define DecodeSignedNumber target_020b497c
 #define ThrowException target_020b67e8
-#define DoNothing_020b5ad4 target_020b5ad4
-#define UnexpectedHandler_data_020c8750 target_020c8750
+#define DestructBadException target_020b5ad4
+#define gBadExceptionVtable target_020c8750
 #define str_std_bad_exception target_020c875c
 #define str_std_exception_std_bad_exception target_020c8774
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned int u32;
+#include "wwdiy/nitro_libs.h"
 
-extern "C" {
-void CallUnexpected(void);   /* unexpected */
-void CallTerminate(void);   /* terminate */
-const char *DecodeUnsignedNumber(const char *p, u32 *out);
-u32 DecodeSignedNumber(const char *p, u32 *out);
-int IsInSpecification(void *typeinfo, void *spec);
-void ThrowException(void *throwtype, void *object, void *dtor);
-void DoNothing_020b5ad4(void *);
-extern u8 UnexpectedHandler_data_020c8750[]; /* bad_exception vtable */
-extern u8 str_std_bad_exception[]; /* bad_exception catch type */
-extern u8 str_std_exception_std_bad_exception[]; /* bad_exception throw type */
-}
-
-struct CatchInfo {
-    void *location;
-    void *typeinfo;
-    void *dtor;
-    void *sublocation;
-    long pointercopy;
-    void *stacktop;
-};
-
-struct ExceptionSpec {
-    u32 count;
-    u32 flags;
-    u32 offset;
-    u32 types;
+/* A function's throw() list. */
+struct Specification {
+    u32 count;                     /* 0x00 */
+    u32 handler;                   /* 0x04 */
+    u32 catchInfo;                 /* 0x08 */
+    u32 types;                     /* 0x0C addresses of the type names, not aligned */
 };
 
 struct BadException {
     void *vtable;
 };
 
-// MSL __unexpected: call unexpected(); if it throws, rethrow when the new
-// exception matches the specification, or throw bad_exception when that is
-// allowed; otherwise terminate().
-extern "C" void UnexpectedHandler(CatchInfo *info) {
-    const char *unexp = (const char *)info->stacktop;
-    ExceptionSpec spec;
-    const char *p;
+extern "C" {
+void std_unexpected(void);
+void std_terminate(void);
+const char *DecodeUnsignedNumber(const char *data, u32 *number);
+u32 DecodeSignedNumber(const char *data, u32 *number);
+int IsInSpecification(void *type, Specification *specification);
+void ThrowException(void *type, void *object, void *destructor);
+void DestructBadException(void *exception);
+extern u8 gBadExceptionVtable[];
+extern u8 str_std_bad_exception[]; /* its name in a throw() list */
+extern u8 str_std_exception_std_bad_exception[]; /* its name for throw */
+}
+
+/* Runs when a function throws something that is not in its throw() list: calls
+ * the unexpected handler. That one may throw another exception, which goes on
+ * if the list has it; else std::bad_exception does, if the list has that. In
+ * all other cases the program ends. */
+extern "C" void __unexpected(CatchInfo *caught) {
+    const char *action = (const char *)caught->specification;
+    Specification allowed;
+    const char *data;
 #pragma exception_magic
     try {
-        CallUnexpected();
+        std_unexpected();
     } catch (...) {
-        p = DecodeUnsignedNumber(unexp + 1, &spec.count);
-        p = DecodeUnsignedNumber(p, &spec.flags);
-        spec.types = DecodeSignedNumber(p, &spec.offset);
-        if (IsInSpecification(((CatchInfo *)&__exception_magic)->typeinfo, &spec))
+        data = DecodeUnsignedNumber(action + 1, &allowed.count);
+        data = DecodeUnsignedNumber(data, &allowed.handler);
+        allowed.types = DecodeSignedNumber(data, &allowed.catchInfo);
+        if (IsInSpecification(((CatchInfo *)&__exception_magic)->type, &allowed)) {
             throw;
-        if (IsInSpecification(str_std_bad_exception, &spec)) {
-            BadException e;
-            e.vtable = UnexpectedHandler_data_020c8750;
-            ThrowException(str_std_exception_std_bad_exception, &e, (void *)DoNothing_020b5ad4);
+        }
+        if (IsInSpecification(str_std_bad_exception, &allowed)) {
+            BadException exception;
+            exception.vtable = gBadExceptionVtable;
+            ThrowException(str_std_exception_std_bad_exception, &exception, (void *)DestructBadException);
         }
     }
-    CallTerminate();
+    std_terminate();
 }

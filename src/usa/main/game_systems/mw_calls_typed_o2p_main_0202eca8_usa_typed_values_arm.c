@@ -3,7 +3,7 @@
 #define IsObjectSlotUsed target_02030964
 #define IsObjectRuleSlotUsed target_02030a34
 #define CountActiveMicrogameObjects target_020313b4
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
@@ -21,7 +21,7 @@ struct GameOrderView {
 s32 IsObjectSlotUsed(s32, s32);
 s32 IsObjectRuleSlotUsed(void *, s32, s32);
 s32 CountActiveMicrogameObjects(s32);
-void MemCopyAsm(SavedRule *source, u32 destination, u32 size);
+void MI_CpuCopy8(SavedRule *source, u32 destination, u32 size);
 
 /* Stores the packed rule `source` as rule `rule` of `object`, if the object
  * has art. When the object gets its start rule (rule 0) for the first time,
@@ -49,6 +49,6 @@ s32 StoreObjectRule(struct GameOrderView *game, s32 object, s32 rule, SavedRule 
         game->order0 = (u8) object;
     }
     /* Destination: the rule in the packed rules at GAME_RULES. */
-    MemCopyAsm(source, (rule * GAME_RULE_SIZE) + ((object * GAME_RULES_PER_OBJECT) + (s32) (&game->bytes[GAME_RULES])), GAME_RULE_SIZE);
+    MI_CpuCopy8(source, (rule * GAME_RULE_SIZE) + ((object * GAME_RULES_PER_OBJECT) + (s32) (&game->bytes[GAME_RULES])), GAME_RULE_SIZE);
     return 1;
 }

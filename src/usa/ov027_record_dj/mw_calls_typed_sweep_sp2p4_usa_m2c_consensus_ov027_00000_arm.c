@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructRecordDj ov027_021de7ac_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteRecordDj ov027_021de98c_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestroyArray target_020b6020
+#define __cxa_vec_cleanup target_020b6020
 #define DestructDisplayContainer target_02012908
 #define DestructSprite target_02012898
 #define DestructSoundPlayer target_02005b70
@@ -29,7 +29,7 @@ s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
+void __cxa_vec_cleanup(void *, s32, s32, void *);
 void DestroySceneBuffers(RecordDj *);
 
 #define VTABLE_AT(dj, offset) (*(s32 **)((u8 *)(dj) + (offset)))
@@ -42,26 +42,26 @@ void DestroySceneBuffers(RecordDj *);
     DestroySceneBuffers(dj); \
     DestructSoundPlayer(dj->sound); \
     DestructSoundPlayer(dj->drumVoice); \
-    DestroyArray(dj->voices, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer); \
+    __cxa_vec_cleanup(dj->voices, MUSIC_MELODIC_TRACKS, 8, DestructSoundPlayer); \
     DestructSoundPlayer(dj->fade.sound); \
     DestructMotion(dj->fade.motion); \
-    DestroyArray(dj->card, RECORD_DJ_CARDS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
+    __cxa_vec_cleanup(dj->card, RECORD_DJ_CARDS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->cardList); \
-    DestroyArray(dj->meters, MUSIC_TRACKS * RECORD_DJ_LEVEL_BARS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
+    __cxa_vec_cleanup(dj->meters, MUSIC_TRACKS * RECORD_DJ_LEVEL_BARS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->meterList); \
-    DestroyArray(dj->speakers, 2, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
+    __cxa_vec_cleanup(dj->speakers, 2, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->speakerList); \
-    DestroyArray(dj->pads, RECORD_DJ_PADS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
+    __cxa_vec_cleanup(dj->pads, RECORD_DJ_PADS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->padList); \
-    DestroyArray(dj->effectControls, RECORD_DJ_EFFECT_CONTROLS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
+    __cxa_vec_cleanup(dj->effectControls, RECORD_DJ_EFFECT_CONTROLS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->effectList); \
-    DestroyArray(dj->trackButtons, MUSIC_TRACKS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
+    __cxa_vec_cleanup(dj->trackButtons, MUSIC_TRACKS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->trackList); \
-    DestroyArray(dj->patternButtons, RECORD_DJ_PATTERN_BUTTONS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
+    __cxa_vec_cleanup(dj->patternButtons, RECORD_DJ_PATTERN_BUTTONS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->patternList); \
-    DestroyArray(dj->controls, RECORD_DJ_CONTROLS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
+    __cxa_vec_cleanup(dj->controls, RECORD_DJ_CONTROLS, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->controlList); \
-    DestroyArray(&dj->exitButton, 1, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
+    __cxa_vec_cleanup(&dj->exitButton, 1, RECORD_DJ_SPRITE_SIZE, DestructSprite); \
     DestructDisplayContainer(&dj->exitList); \
     DestructSceneBase(dj, &target_021e236c)
 

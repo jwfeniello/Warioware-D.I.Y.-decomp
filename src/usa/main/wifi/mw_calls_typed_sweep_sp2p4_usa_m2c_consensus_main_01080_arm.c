@@ -4,15 +4,15 @@
 #define StartDeleteRecord main_02025928_usa_m2c_consensus_sweep_sp2p4_natural
 #define CanStartStorageRequest target_02025d0c
 #define FinishStorageStart target_02025d84
-#define StartDeleteRecord_0224aa44 target_0224aa44
-#define StartDeleteRecord_0224aaf0 target_0224aaf0
-#define StartDeleteRecord_0224ab8c target_0224ab8c
+#define DWC_GdbCreateRecordAsync target_0224aa44
+#define DWC_GdbDeleteRecordAsync target_0224aaf0
+#define DWC_GdbUpdateRecordAsync target_0224ab8c
 /* NAMES END */
 #include "wwdiy/transfer_calls.h"
 
-#define CreateRecord StartDeleteRecord_0224aa44         /* StartDeleteRecord_0224aa44 */
-#define DeleteRecord StartDeleteRecord_0224aaf0         /* StartDeleteRecord_0224aaf0 */
-#define UpdateRecord StartDeleteRecord_0224ab8c         /* StartDeleteRecord_0224ab8c */
+#define CreateRecord DWC_GdbCreateRecordAsync         /* DWC_GdbCreateRecordAsync */
+#define DeleteRecord DWC_GdbDeleteRecordAsync         /* DWC_GdbDeleteRecordAsync */
+#define UpdateRecord DWC_GdbUpdateRecordAsync         /* DWC_GdbUpdateRecordAsync */
 
 /* Storage command 1: creates a record in `table` with the given fields; its
  * id goes to `recordId`. Like the others it returns whether the request was

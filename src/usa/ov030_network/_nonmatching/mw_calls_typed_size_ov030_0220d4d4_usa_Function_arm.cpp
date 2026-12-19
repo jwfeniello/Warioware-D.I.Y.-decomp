@@ -1,65 +1,75 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define GetConnectType ov030_0220d4d4_usa_Function
 #define strncmp target_020ab684
+#define DWCi_AC_CheckNintendoSSID target_0220cdc0
+#define DWCi_AC_CheckFreespot target_0220db74
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/dwc_core.h"
 
 extern "C" {
 s32 strncmp(void *, void *, u32);
-s32 target_0220cdc0(u8 *);
-s32 target_0220db74(u8 *);
+s32 DWCi_AC_CheckNintendoSSID(AcBeacon *);
+s32 DWCi_AC_CheckFreespot(AcBeacon *);
 }
 
-extern "C" u8 ov030_0220d4d4_usa_Function(u8 *p)
+/* Which setting or kind of access point (AC_TARGET_*) the chosen candidate
+ * is. If several targets have its SSID, sameSsid is set, they are marked,
+ * and each further call gives the next of them. */
+/* The flag nibbles are written by hand: bit fields compile differently. */
+#define SAME_SSID_BYTE ((u8 *)search)[0xd0c]      /* .sameSsid is its bits 6 and 7 */
+
+extern "C" u8 GetConnectType(AcSearchWork *search)
 {
-    u8 *rec = p + 0x470 + p[0xd13] * 0xc0;
-    s32 res = 0;
-    s32 cnt, i;
-    if (((p[0xd0c] >> 6) & 3) == 0) {
-        cnt = 0;
-        if (*(u16 *)(rec + 0xa) == 0x20) {
-            res = target_0220cdc0(rec);
-            if (res > 0)
-                cnt++;
+    AcBeacon *beacon = &search->beacons[search->candidateNo];
+    s32 type = 0;
+    s32 matches, i;
+
+    if (((SAME_SSID_BYTE >> 6) & 3) == 0) {
+        matches = 0;
+        if (beacon->ssidLength == 0x20) {
+            type = DWCi_AC_CheckNintendoSSID(beacon);
+            if (type > 0)
+                matches++;
             else
-                res = 0;
-        } else if (*(u16 *)(rec + 0xa) == 8) {
-            res = target_0220db74(rec);
-            if (res != 0)
-                cnt++;
+                type = 0;
+        } else if (beacon->ssidLength == 8) {
+            type = DWCi_AC_CheckFreespot(beacon);
+            if (type != 0)
+                matches++;
             else
-                res = 0;
+                type = 0;
         }
-        for (i = 0; i < p[0xd10]; i++) {
-            u8 *e = p + i * 0x24;
-            u16 key = *(u16 *)(rec + 0xa);
-            if (key == e[0x303] && strncmp(rec + 0xc, e + 0x304, key) == 0) {
-                if (cnt == 0) {
-                    res = e[0x301];
+        for (i = 0; i < search->targetCount; i++) {
+#define TARGET ((AcSearchWork *)target)->targets[0]
+            u8 *target = (u8 *)search + i * sizeof(AcTarget);
+            u16 length = beacon->ssidLength;
+
+            if (length == TARGET.length && strncmp(beacon->ssid, TARGET.ssid, length) == 0) {
+                if (matches == 0) {
+                    type = TARGET.type;
                 } else {
-                    e[0x300] = (e[0x300] & ~0xf0) | 0x10;
-                    p[0xd0c] = (p[0xd0c] & ~0xc0) | 0x40;
+                    target[0x300] = (target[0x300] & ~0xf0) | 0x10;         /* TARGET.duplicate = 1 */
+                    SAME_SSID_BYTE = (SAME_SSID_BYTE & ~0xc0) | 0x40;
                 }
-                cnt++;
+                matches++;
             }
         }
     } else {
-        cnt = 0;
-        for (i = 0; i < p[0xd10]; i++) {
-            u8 *e = p + 0x300 + i * 0x24;
-            u8 b = e[0];
-            if (((b >> 4) & 0xf) == 1) {
-                if (cnt == 0) {
-                    e[0] = b & ~0xf0;
-                    res = e[1];
+        matches = 0;
+        for (i = 0; i < search->targetCount; i++) {
+            AcTarget *target = &search->targets[i];
+            u8 flags = *(u8 *)target;
+
+            if (((flags >> 4) & 0xf) == 1) {
+                if (matches == 0) {
+                    *(u8 *)target = flags & ~0xf0;          /* .duplicate = 0 */
+                    type = target->type;
                 }
-                cnt++;
+                matches++;
             }
         }
-        if (cnt == 1)
-            p[0xd0c] &= ~0xc0;
+        if (matches == 1)
+            SAME_SSID_BYTE &= ~0xc0;
     }
-    return (u8)res;
+    return (u8)type;
 }

@@ -3,7 +3,7 @@
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 #define ShowButtonStateAndPlaySound target_02037bd4
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define SetMakerSlotEntry target_0202a3dc
 #define SetMotionReverse target_0200ee2c
 #define StartMotionDelay target_0200f274
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gSaveManager[], gSaveManagerHigh[];
 void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int),
-    MemCopy32(u8 *, u8 *, unsigned), SetMakerSlotEntry(u8 *, int, int, int),
+    MIi_CpuCopyFast(u8 *, u8 *, unsigned), SetMakerSlotEntry(u8 *, int, int, int),
     SetMotionReverse(MakerMaticSprite *, int), StartMotionDelay(SceneList *, int),
     PlaySoundEffect(u8 *, int);
 unsigned GetCreationSize(int);
@@ -33,7 +33,7 @@ extern "C" void CopyMakerSlot(MakerMatic *scene, MakerMaticSprite *button) {
   ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   u8 *source = scene->slotData[scene->copySource];
   u8 *target = scene->slotData[gMakerMaticSlot];
-  MemCopy32(source, target, GetCreationSize(gMakerMaticKind));
+  MIi_CpuCopyFast(source, target, GetCreationSize(gMakerMaticKind));
   SetMakerSlotEntry(
       gSaveManager, gMakerMaticKind, gMakerMaticSlot,
       GetMakerSlotEntry(gSaveManager, gMakerMaticKind, scene->copySource));

@@ -5,7 +5,7 @@
 #define GetTempoRatioForPitch target_02034698
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
 /* NAMES END */
@@ -15,7 +15,7 @@ extern u8 gRecordDjVolumeValues[], target_0219f010[];
 extern signed char gRecordDjPanValues[];
 void SetEntryAnimation(void *, int, int),
     NNS_SndArcPlayerStartSeqArcEx(void *, int, int, int, int, int), NNS_SndPlayerSetVolume(void *, int),
-    SndPlayerSetTrackPan(void *, int, int), NNS_SndPlayerSetTempoRatio(void *, int),
+    NNS_SndPlayerSetTrackPan(void *, int, int), NNS_SndPlayerSetTempoRatio(void *, int),
     NNS_SndPlayerSetTrackPitch(void *, int, int);
 /* GetTrackPitchForPitch(bpm, pitch) returns pitch << 6, the track pitch of `pitch`
  * semitones; GetTempoRatioForPitch(bpm, pitch) the tempo ratio (256 for
@@ -55,7 +55,7 @@ extern "C" void PlayRecordDjNote(RecordDj *dj, int pattern,
                     instrument / MUSIC_INSTRUMENT_GROUP,
                     note + (instrument % MUSIC_INSTRUMENT_GROUP) * MUSIC_NOTE_SLOTS);
     NNS_SndPlayerSetVolume(dj->voices[track], level);
-    SndPlayerSetTrackPan(dj->voices[track], 65535, gRecordDjPanValues[pan]);
+    NNS_SndPlayerSetTrackPan(dj->voices[track], 65535, gRecordDjPanValues[pan]);
     int tempo;
     int pitchShift;
     int tempoRatio;

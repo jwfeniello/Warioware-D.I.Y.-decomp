@@ -3,348 +3,303 @@
 #define DWCUtilText_UploadTask ov030_02243040_usa_call
 #define DWCi_FNTlDeleteBg ov030_022430c8_usa_call
 #define DWCi_FNTlDrawCharEx ov030_02243200_usa_call
+#define DWCi_FNTlDisp ov030_022433bc_usa_call
+#define DWCi_InputCoord ov030_02243478_usa
+#define DWCi_InputRect ov030_02243484_usa_body
+#define DWCi_Coord2Rect ov030_0224349c_usa_body
+#define DWCi_HEAPlInit ov030_02243804_usa_call
+#define DWCi_HEAPlAllocEx ov030_022438b4_usa_call
+#define DWCi_HEAPlFree_ ov030_022438d8_usa_call
+#define DWCi_HEAPlFree2 ov030_0224391c_usa_call
 #define DWCi_IPTlEnd ov030_022439d4_usa_call
 #define DWCi_IPTlRead ov030_02243a0c_usa_call
+#define DWCi_LSTlErase ov030_02244208_usa_call
+#define obj_taskTransfer ov030_0224432c_usa_call
+#define DWCi_OBJlGetOam ov030_0224440c_usa_body
+#define DWCi_STRlNLen ov030_0224469c_usa_body
+#define DWCi_STRlConvertStringAsciiToUnicode ov030_022446c8_usa_body
+#define DWCi_ClearVramBanks ov030_022448b4_usa_call
 #define DWCi_TSKlChangeFunc ov030_02244c20_usa
-#define MemFill32 target_02095568
-#define EnableIrqMask target_0209281c
-#define DisableIrqMask target_0209284c
+#define task_deleteTcb ov030_02244c54_usa_call
+#define DWCi_TSKlOperate ov030_02244c98_usa
+#define DWCi_Acc_SetMaskBits ov030_02244d3c_usa_body
+#define gDwcUtilText target_022557e4
+#define MIi_CpuClearFast target_02095568
+#define gDwcUtilHeap target_022557e8
+#define gDwcUtilOam target_0225580c
 #define DC_FlushRange target_02093e28
-#define NNS_FndFreeToExpHeap target_02087ef8
+#define OS_DisableIrqMask target_0209284c
+#define OS_EnableIrqMask target_0209281c
+#define DWCi_QUElPushBack target_022428b0
+#define MIi_CpuClear16 target_020954c8
 #define G2_GetBG0CharPtr target_020911d4
-#define Fill16 target_020954c8
 #define MI_CpuFill8 target_0209561c
-#define NNS_FndCreateExpHeapEx target_02087e84
+#define NNS_FndFreeToExpHeap target_02087ef8
+#define gDwcUtilTasks target_02255848
+#define DWCi_OVRlFree target_0224465c
+#define GX_LoadBG0Char target_02091cc4
+#define GXS_LoadBG0Char target_02091d24
+#define DWCi_TSKlDeleteEx target_02244c48
 #define NNS_G2dCharCanvasDrawChar target_0208af74
-#define NNS_G2dArrangeOBJ1D target_0208b2b4
-#define GX_SetBankForLCDC target_020909b8
-#define GX_DisableBankForLCDC target_02090e70
-#define GX_LoadOAM target_02091988
-#define GXS_LoadOAM target_020919dc
-#define LoadBgCharDataA target_02091cc4
-#define LoadSubBg0CharData target_02091d24
-#define HaltForever target_02094ec0
-#define TP_RequestAutoSamplingStopAsync target_0209ac90
-#define TP_WaitBusy target_0209b048
-#define TP_CheckError target_0209b060
 #define DWCi_CELLlGetObj target_02242408
 #define DWCi_CELLlSetEffect target_0224241c
 #define DWCi_CELLlSetPalette target_022424c0
-#define ReadMenuKeys target_02243a1c
+#define DWCi_CELLlSetPriority target_02242630
+#define NNS_G2dArrangeOBJ1D target_0208b2b4
+#define NNS_FndCreateExpHeapEx target_02087e84
+#define OS_Terminate target_02094ec0
+#define DWCi_HEAPlAlloc target_02243868
+#define TP_RequestAutoSamplingStopAsync target_0209ac90
+#define TP_WaitBusy target_0209b048
+#define TP_CheckError target_0209b060
+#define gDwcUtilInputWork target_022557f0
+#define input_readKey target_02243a1c
 #define input_readTouch target_02243b20
+#define GX_LoadOAM target_02091988
+#define GXS_LoadOAM target_020919dc
+#define GX_SetBankForLCDC target_020909b8
+#define GX_DisableBankForLCDC target_02090e70
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/dwc_move.h"
 
-extern int NNS_FndCreateExpHeapEx();
-extern int NNS_FndFreeToExpHeap();
-extern int NNS_G2dCharCanvasDrawChar();
-extern int NNS_G2dArrangeOBJ1D();
-extern int GX_SetBankForLCDC();
-extern int GX_DisableBankForLCDC();
-extern int G2_GetBG0CharPtr();
-extern int GX_LoadOAM();
-extern int GXS_LoadOAM();
-extern int LoadBgCharDataA();
-extern int LoadSubBg0CharData();
-extern int EnableIrqMask();
-extern int DisableIrqMask();
-extern int DC_FlushRange();
-extern int HaltForever();
-extern int Fill16();
-extern int MemFill32();
-extern int MI_CpuFill8();
-extern int TP_RequestAutoSamplingStopAsync();
-extern int TP_WaitBusy();
-extern int TP_CheckError();
-extern int DWCi_CELLlGetObj();
-extern int DWCi_CELLlSetEffect();
-extern int DWCi_CELLlSetPalette();
-extern int target_02242630();
-extern int target_022428b0();
-extern int target_02243868();
-extern int target_022438d8();
-extern int ReadMenuKeys();
-extern int input_readTouch();
-extern int target_02244208();
-extern int target_0224465c();
-extern int target_02244c48();
+/* The retail copies of functions of this file: calls have to name them by address. */
+#define DWCi_HEAPlFree__ target_022438d8
+#define DWCi_LSTlErase_ target_02244208
+void DWCi_HEAPlFree__(void *pointer);
+void DWCi_LSTlErase_(void *node);
 
-int  DWCi_FNTlDelete(int a1)
+/* Frees the VRAM and the place of a text that is shown as sprites. */
+void DWCi_FNTlDelete(UtilText *text)
 {
-  target_0224465c(*(u32 *)(a1 + 40));
-  return target_022428b0(*(unsigned short **)(*(u32 *)0x22557e4u + 1648), a1);
+    DWCi_OVRlFree(text->buffer);
+    DWCi_QUElPushBack(gDwcUtilText->freeObjTexts, text);
 }
 
-int  DWCUtilText_UploadTask(int a1, u8 *a2)
+/* In the V-blank: uploads a screen's text characters when they were changed.
+ * `arg` is the screen's byte of TextWork.dirty. */
+void DWCUtilText_UploadTask(UtilTask *task, void *arg)
 {
-  int result;
-  int v4;
+    u8 *dirty = arg;
+    TextWork *work;
 
-  result = (unsigned char)*a2;
-  if ( *a2 != 0 )
-  {
-    v4 = *(u32 *)0x22557e4u;
-    if ( a2 == (u8 *)(*(u32 *)0x22557e4u + 1660) )
-    {
-      DC_FlushRange(*(u32 *)(v4 + 1592), 24576);
-      LoadBgCharDataA(*(u32 *)(*(u32 *)0x22557e4u + 1592), 0, 24576);
+    if (*dirty == 0)
+        return;
+    work = gDwcUtilText;
+    if (dirty == &gDwcUtilText->dirty[0]) {
+        DC_FlushRange(work->bgTexts[0].buffer, 0x6000);
+        GX_LoadBG0Char(gDwcUtilText->bgTexts[0].buffer, 0, 0x6000);
+    } else {
+        DC_FlushRange(work->bgTexts[1].buffer, 0x3000);
+        GXS_LoadBG0Char(gDwcUtilText->bgTexts[1].buffer, 0x3000, 0x3000);
     }
-    else
-    {
-      DC_FlushRange(*(u32 *)(v4 + 1640), 12288);
-      LoadSubBg0CharData(*(u32 *)(*(u32 *)0x22557e4u + 1640), 12288, 12288);
+    *dirty = 0;
+}
+
+/* Ends a screen's BG0 text and clears its characters. */
+void DWCi_FNTlDeleteBg(UtilText *text)
+{
+    DWCi_TSKlDeleteEx(TASKS_VBLANK, text->u.task);
+    if (text == &gDwcUtilText->bgTexts[0]) {
+        MIi_CpuClear16(0, G2_GetBG0CharPtr(), 0x6000);
+    } else {
+        MIi_CpuClear16(0, G2_GetBG0CharPtr(), 0x3000);
     }
-    *a2 = 0;
-    return 0;
-  }
-  return result;
+    DWCi_HEAPlFree__(&text->buffer);
 }
 
-int  DWCi_FNTlDeleteBg(int a1)
+void DWCi_FNTlDrawCharEx(UtilText *text, int x, int y, int color, u16 character, int font)
 {
-  int v2;
-  int v3;
-
-  target_02244c48(1, *(u32 *)(a1 + 44));
-  if ( a1 == *(u32 *)0x22557e4u + 1552 )
-  {
-    v2 = G2_GetBG0CharPtr();
-    Fill16(0, v2, 24576);
-  }
-  else
-  {
-    v3 = G2_GetBG0CharPtr();
-    Fill16(0, v3, 12288);
-  }
-  return target_022438d8(a1 + 40);
+    NNS_G2dCharCanvasDrawChar(text, gDwcUtilText->fonts[font], x, y, color, character);
 }
 
-int  DWCi_FNTlDrawCharEx(int a1, int a2, int a3, int a4, unsigned short a5, int a6)
+/* Shows a text as sprites at x, y, in palette 15. */
+void DWCi_FNTlDisp(UtilText *text, int x, int y, UtilCell *cell, int priority)
 {
-  return NNS_G2dCharCanvasDrawChar(a1, *(u32 *)0x22557e4u + 8 * a6, a2, a3, a4, a5);
+    OamAttr *oam;
+
+    oam = DWCi_CELLlGetObj(cell, 0);
+    DWCi_CELLlSetEffect(cell, -1, 0, 0);
+    DWCi_CELLlSetPalette(cell, -1, 0, 15);
+    DWCi_CELLlSetPriority(cell, -1, priority);
+    NNS_G2dArrangeOBJ1D(oam, text->u.obj.width, text->u.obj.height, x, y, 0, text->u.obj.charName, 2);
 }
 
-int  ov030_022433bc_usa_call(int a1, int a2, int a3, int a4, int a5)
+void DWCi_InputCoord(u16 x, u16 y, UtilPoint *point)
 {
-  int v9;
-
-  v9 = DWCi_CELLlGetObj(a4, 0);
-  DWCi_CELLlSetEffect(a4, -1, 0, 0);
-  DWCi_CELLlSetPalette(a4, -1, 0, 15);
-  target_02242630(a4, -1, a5);
-  return NNS_G2dArrangeOBJ1D(
-           v9,
-           *(unsigned char *)(a1 + 46),
-           *(unsigned char *)(a1 + 47),
-           a2,
-           a3,
-           0,
-           *(unsigned short *)(a1 + 44),
-           2);
+    *(volatile u16 *)&point->x = x;
+    *(volatile u16 *)&point->y = y;
 }
 
-void ov030_02243478_usa(u32 arg0, u32 arg1, u32 arg2)
+void DWCi_InputRect(int left, int top, int right, int bottom, UtilRect *rect)
 {
-    *(volatile u16 *)arg2 = arg0;
-    *(volatile u16 *)(arg2 + 2u) = arg1;
+    rect->left = left;
+    rect->top = top;
+    rect->right = right;
+    rect->bottom = bottom;
 }
 
-short  ov030_02243484_usa_body(short result, short a2, short a3, short a4, u16 *a5)
+void DWCi_Coord2Rect(const UtilPoint *position, const UtilPoint *size, UtilRect *rect)
 {
-  *a5 = result;
-  a5[1] = a2;
-  a5[2] = a3;
-  a5[3] = a4;
-  return result;
+    rect->left = position->x;
+    rect->top = position->y;
+    rect->right = position->x + size->x;
+    rect->bottom = position->y + size->y;
 }
 
-int  ov030_0224349c_usa_body(u16 *a1, u16 *a2, u16 *a3)
+/* The utility's heap: the 256 KB its caller gives it. */
+void DWCi_HEAPlInit(void *memory)
 {
-  int result;
-
-  *a3 = *a1;
-  a3[1] = a1[1];
-  a3[2] = *a1 + *a2;
-  result = (unsigned short)a1[1] + (unsigned short)a2[1];
-  a3[3] = result;
-  return result;
+    MI_CpuFill8(memory, 0, 0x40000);
+    gDwcUtilHeap = NNS_FndCreateExpHeapEx(memory, 0x40000, 0);
+    if (gDwcUtilHeap == 0)
+        OS_Terminate();
 }
 
-int  ov030_02243804_usa_call(int a1)
+/* Memory for the utility, filled with 0. */
+void *DWCi_HEAPlAllocEx(int size, int align)
 {
-  int result;
+    void *block;
 
-  MI_CpuFill8(a1, 0, 0x40000);
-  result = NNS_FndCreateExpHeapEx(a1, 0x40000, 0);
-  *(u32 *)0x22557e8u = result;
-  if ( result == 0 )
-    return HaltForever();
-  return result;
+    block = DWCi_HEAPlAlloc(size, align);
+    MI_CpuFill8(block, 0, size);
+    return block;
 }
 
-int  ov030_022438b4_usa_call(int a1, int a2)
+/* Frees the block that `pointer` points at and clears the pointer. (With no
+ * block the V-blank interrupt stays off.) */
+void DWCi_HEAPlFree_(void *pointer)
 {
-  int v3;
-  int v4;
-  int v5;
+    int interrupts;
 
-  v3 = target_02243868(a1, a2);
-  v4 = a1;
-  v5 = v3;
-  MI_CpuFill8(v3, 0, v4);
-  return v5;
+    interrupts = OS_DisableIrqMask(1);
+    if (*(void **)pointer != 0) {
+        NNS_FndFreeToExpHeap(gDwcUtilHeap, *(void **)pointer);
+        OS_EnableIrqMask(interrupts);
+        *(void **)pointer = 0;
+    }
 }
 
-int  ov030_022438d8_usa_call(u32 *a1)
+void DWCi_HEAPlFree2(void *block)
 {
-  int result;
-  int v3;
+    int interrupts;
 
-  result = DisableIrqMask(1);
-  v3 = result;
-  if ( *a1 != 0 )
-  {
-    NNS_FndFreeToExpHeap(*(u32 *)0x22557e8u);
-    EnableIrqMask(v3);
-    *a1 = 0;
-    return 0;
-  }
-  return result;
+    interrupts = OS_DisableIrqMask(1);
+    if (block != 0) {
+        NNS_FndFreeToExpHeap(gDwcUtilHeap, block);
+        OS_EnableIrqMask(interrupts);
+    }
 }
 
-int  ov030_0224391c_usa_call(int a1)
+/* Ends the pen's sampling and the utility's input. */
+void DWCi_IPTlEnd(void)
 {
-  int result;
-  int v3;
-
-  result = DisableIrqMask(1);
-  v3 = result;
-  if ( a1 != 0 )
-  {
-    NNS_FndFreeToExpHeap(*(u32 *)0x22557e8u, a1);
-    return EnableIrqMask(v3);
-  }
-  return result;
+    do {
+        TP_RequestAutoSamplingStopAsync();
+        TP_WaitBusy(4);
+    } while (TP_CheckError(4) != 0);
+    DWCi_HEAPlFree__(&gDwcUtilInputWork);
 }
 
-int DWCi_IPTlEnd()
+/* Once per frame: the keys, then the pen. */
+void DWCi_IPTlRead(void)
 {
-  do
-  {
-    TP_RequestAutoSamplingStopAsync();
-    TP_WaitBusy(4);
-  }
-  while ( TP_CheckError(4) != 0 );
-  return target_022438d8(0x22557f0u);
+    input_readKey();
+    input_readTouch();
 }
 
-int DWCi_IPTlRead()
+/* Takes a node out of its list. */
+void DWCi_LSTlErase(void *item)
 {
-  int v0;
+    UtilNode *node = item;
+    int interrupts;
 
-  v0 = ReadMenuKeys();
-  return input_readTouch(v0);
+    interrupts = OS_DisableIrqMask(1);
+    node->prev->next = node->next;
+    node->next->prev = node->prev;
+    node->next = 0;
+    node->prev = 0;
+    OS_EnableIrqMask(interrupts);
 }
 
-int  ov030_02244208_usa_call(u32 *a1)
+/* In the V-blank: uploads both screens' sprites. */
+void obj_taskTransfer(UtilTask *task, void *arg)
 {
-  int v2;
-
-  v2 = DisableIrqMask(1);
-  *(u32 *)(*a1 + 4) = a1[1];
-  *(u32 *)a1[1] = *a1;
-  a1[1] = 0;
-  *a1 = 0;
-  return EnableIrqMask(v2);
+    DC_FlushRange(gDwcUtilOam, 0x800);
+    GX_LoadOAM(gDwcUtilOam->oam[0], 0, 0x400);
+    GXS_LoadOAM(gDwcUtilOam->oam[1], 0, 0x400);
 }
 
-int ov030_0224432c_usa_call()
+OamAttr *DWCi_OBJlGetOam(int screen, int index)
 {
-  DC_FlushRange(*(u32 *)0x225580cu, 2048);
-  GX_LoadOAM(*(u32 *)0x225580cu, 0, 1024);
-  return GXS_LoadOAM(*(u32 *)0x225580cu + 1024, 0, 1024);
+    return &gDwcUtilOam->oam[screen][index];
 }
 
-u32 ov030_0224440c_usa_body(u32 arg0, u32 arg1)
+/* The length of a text of at most `size` characters. */
+int DWCi_STRlNLen(const u8 *text, int size)
 {
-    u32 v0 = *(volatile u32 *)0x225580cu;
-    return ((v0 + (arg0 << 10)) + (arg1 << 3));
+    int i;
+
+    for (i = 0; i < size; ++i) {
+        if (text[i] == 0)
+            break;
+    }
+    return i;
 }
 
-int  ov030_0224469c_usa_body(int a1, int a2)
+/* Widens a text into `dest`, which has room for `size` characters with the
+ * end. Returns its length. */
+int DWCi_STRlConvertStringAsciiToUnicode(u16 *dest, const u8 *text, int size)
 {
-  int i;
+    int i;
 
-  for ( i = 0; i < a2; ++i )
-  {
-    if ( *(u8 *)(a1 + i) == 0 )
-      break;
-  }
-  return i;
+    for (i = 0; i < size - 1; i++) {
+        if (text[i] == 0)
+            break;
+        dest[i] = text[i];
+    }
+    dest[i] = 0;
+    return i;
 }
 
-int  ov030_022446c8_usa_body(int a1, int a2, int a3)
+/* Clears all video memory: the graphics banks, the palettes and the sprites
+ * of both screens. */
+void DWCi_ClearVramBanks(void)
 {
-  int v3;
-  int i;
-  short v5;
-  int v6;
-
-  v3 = a3 - 1;
-  for ( i = 0; i < v3; *(u16 *)(a1 + v6) = v5 )
-  {
-    v5 = *(unsigned char *)(a2 + i);
-    if ( *(u8 *)(a2 + i) == 0 )
-      break;
-    v6 = 2 * i++;
-  }
-  *(u16 *)(a1 + 2 * i) = 0;
-  return i;
+    GX_SetBankForLCDC(0x1F3);
+    MIi_CpuClearFast(0, (void *)0x06800000, 0x40000);
+    MIi_CpuClearFast(0, (void *)0x06880000, 0x24000);
+    GX_DisableBankForLCDC();
+    MIi_CpuClearFast(0x200, (void *)0x07000000, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
+    MIi_CpuClearFast(0x200, (void *)0x07000400, 0x400);
+    MIi_CpuClearFast(0, (void *)0x05000400, 0x400);
 }
 
-int ov030_022448b4_usa_call()
+void DWCi_TSKlChangeFunc(UtilTask *task, UtilTaskFunc func)
 {
-  int v0;
-
-  GX_SetBankForLCDC(0x1f3u);
-  MemFill32(0, 109051904, 0x40000);
-  v0 = MemFill32(0, 0x6880000u, 147456);
-  GX_DisableBankForLCDC(v0);
-  MemFill32(512, 117440512, 1024);
-  MemFill32(0, 83886080, 1024);
-  MemFill32(512, 0x7000400u, 1024);
-  return MemFill32(0, 0x5000400u, 1024);
+    task->func = func;
 }
 
-void DWCi_TSKlChangeFunc(u32 arg0, u32 arg1)
+/* Takes a task out of its list and back among the free ones. */
+void task_deleteTcb(int list, UtilTask *task)
 {
-    *(volatile u32 *)(arg0 + 8u) = arg1;
+    if (task->freeArg != 0)
+        DWCi_HEAPlFree__(&task->arg);
+    DWCi_LSTlErase_(task);
+    DWCi_QUElPushBack(gDwcUtilTasks[list].freeTasks, task);
 }
 
-int  ov030_02244c54_usa_call(int a1, int a2)
+/* Lets a task list run or stand still. */
+void DWCi_TSKlOperate(int list, int active)
 {
-  if ( *(u8 *)(a2 + 17) != 0 )
-    target_022438d8((u32 *)(a2 + 12));
-  target_02244208((u32 *)a2);
-  return target_022428b0(*(unsigned short **)(*(u32 *)0x2255848u + (a1 << 6)), a2);
+    gDwcUtilTasks[list].active = active;
 }
 
-u32 ov030_02244c98_usa(u32 arg0, u32 arg1)
+/* Puts `value` into the bits `mask << shift`; returns 0 when it is too big. */
+int DWCi_Acc_SetMaskBits(u32 *bits, u32 value, int shift, u32 mask)
 {
-    u32 v0 = *(volatile u32 *)0x2255848u;
-    *(volatile u8 *)((v0 + (arg0 << 6)) + 0x38u) = arg1;
-    return (v0 + (arg0 << 6));
-}
-
-int  ov030_02244d3c_usa_body(int *a1, int a2, char a3, int a4)
-{
-  if ( (a2 & ~a4) != 0 )
-    return 0;
-  *a1 = *a1 & ~(a4 << a3) | (a2 << a3);
-  return 1;
+    if ((value & ~mask) != 0)
+        return 0;
+    *bits = (*bits & ~(mask << shift)) | (value << shift);
+    return 1;
 }

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSoundMenuControl_021de6f0 ov018_021de6f0_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ConstructImageBuffer target_01ff81c4
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define gNoCallback target_020bfc00
 #define DestructSprite target_02012898
 #define ConstructSoundPlayer target_02005b54
@@ -28,7 +28,7 @@ void * ConstructDisplayContainer(void);
 void * ConstructDisplayContainerB(void *);
 void * ConstructSpriteB(void *);
 void ConstructImageBuffer(void *);
-void ConstructArrayElements(void *, s32, s32, void *, void *);
+void __cxa_vec_ctor(void *, s32, s32, void *, void *);
 
 /* Constructor of the instrument picker panel. ConstructDisplayContainer is
  * called without an argument: `picker` is still in r0. */
@@ -38,12 +38,12 @@ MusicInstrumentPicker *ConstructSoundMenuControl_021de6f0(MusicInstrumentPicker 
     ConstructImageBuffer(picker->images[0]);
     ConstructImageBuffer(picker->images[1]);
     ConstructImageBuffer(picker->images[2]);
-    ConstructArrayElements(picker->images[3], 14, 0x28, ConstructImageBuffer, DestructImageBuffer);
+    __cxa_vec_ctor(picker->images[3], 14, 0x28, ConstructImageBuffer, DestructImageBuffer);
     ConstructDisplayContainerB(&picker->list380);
-    ConstructArrayElements(picker->widgets458, 40, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(picker->widgets458, 40, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayContainerB(&picker->list3DD8);
-    ConstructArrayElements(picker->widgets3EB0, 47, 0x170, ConstructSpriteB, DestructSprite);
-    ConstructArrayElements(picker->sounds, MUSIC_MELODIC_TRACKS, 8, ConstructSoundPlayer, DestructSoundPlayer);
+    __cxa_vec_ctor(picker->widgets3EB0, 47, 0x170, ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(picker->sounds, MUSIC_MELODIC_TRACKS, 8, ConstructSoundPlayer, DestructSoundPlayer);
     ConstructSoundPlayer(&picker->sounds[MUSIC_RHYTHM_TRACK]);
     picker->song = 0;
     picker->pattern = 0;

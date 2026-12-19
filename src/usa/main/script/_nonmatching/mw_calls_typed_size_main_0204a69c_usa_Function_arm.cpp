@@ -42,7 +42,7 @@
 #define StampShippedGame target_020307fc
 #define RefreshShopAfterScript target_021ed180
 #define gWorkCreationCode target_021b5df3
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
 #define ReadScriptU8 target_0204c6d4
 #define gScriptOperands target_021cc99c
@@ -134,7 +134,7 @@ void RefreshShopAfterScript(void *shop);
 static inline void *CAST(void *scene, void *typeInfo)
 {
     if (scene)
-        scene = DynamicCast(scene, gTypeInfoCDisplayObject, typeInfo, DYNAMIC_CAST_NO_HINT);
+        scene = __dynamic_cast(scene, gTypeInfoCDisplayObject, typeInfo, DYNAMIC_CAST_NO_HINT);
     return scene;
 }
 #pragma always_inline off

@@ -25,7 +25,7 @@
 #define DestructTask main_02001d18_usa_call
 #define InitMainHeap target_02002784
 #define FS_ChangeDir target_02098f90
-#define InitOsSubsystems target_02093ea0
+#define OS_Init target_02093ea0
 #define ReadFileIntoBuffer target_02001248
 #define DestroyVectorStorage_02001dd4 target_02001dd4
 #define OperatorDelete_02002878 target_02002878
@@ -36,7 +36,7 @@
 /* NAMES END */
 #include "wwdiy/system_small.h"
 
-void InitOsSubsystems(void);
+void OS_Init(void);
 void InitMainHeap(int *heap);
 void *ReadFileIntoBuffer(const char *path, void *data, int *length);
 void FS_ChangeDir(const char *path);
@@ -83,7 +83,7 @@ void KeepVersionText(void)
  * operating system library and makes the main heap. */
 void InitSystemAndHeap(void)
 {
-  InitOsSubsystems();
+  OS_Init();
   InitMainHeap(&gMainHeap);
 }
 

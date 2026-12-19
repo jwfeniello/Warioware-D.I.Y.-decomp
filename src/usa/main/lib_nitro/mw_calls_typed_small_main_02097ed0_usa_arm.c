@@ -1,145 +1,160 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetFileRange main_02097ed0_usa
-#define ReturnZero_02097ef8 main_02097ef8_usa_call
+#define FSi_OpenFileDirectCommand main_02097ed0_usa
+#define FSi_CloseFileCommand main_02097ef8_usa_call
 #define FSi_ReadMemCallback main_02097f58_usa_call
 #define FSi_WriteMemCallback main_02097f74_usa_call
 #define FSi_ReadMemoryCore main_02097f94_usa_call
-#define InitFileStruct main_0209843c_usa_call
-#define InitFileHandle main_02098a98_usa_body
-#define SetModeByCheck main_02098fe8_usa_call
-#define ReturnOne_02099054 main_02099054_usa_call
-#define ReturnOne_020990c8 main_020990c8_usa_call
-#define ReturnFour main_020990d0_usa
-#define CallAndReturnTrue main_020997bc_usa_call
+#define FS_InitArchive main_0209843c_usa_call
+#define FS_InitFile main_02098a98_usa_body
+#define FSi_OnRomReadDone main_02098fe8_usa_call
+#define FSi_WriteDummyCallback main_02099054_usa_call
+#define FSi_ReadDummyCallback main_020990c8_usa_call
+#define FSi_EmptyArchiveProc main_020990d0_usa
+#define FS_UnloadOverlayImage main_020997bc_usa_call
 #define DGT_Hash1Reset main_0209986c_usa_body
-#define Sha1Init main_02099de0_usa_body
-#define MemCopyAsm target_020956d8
+#define DGT_Hash2Reset main_02099de0_usa_body
+#define MI_CpuCopy8 target_020956d8
 #define MI_CpuFill8 target_0209561c
 #define FS_NotifyArchiveAsyncEnd target_020989ec
 #define FS_EndOverlay target_020996cc
-#define GetGlobal021d7020 target_0209dc94
+#define CARD_IsPulledOut target_0209dc94
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/nitro_libs.h"
 
-extern int MI_CpuFill8();
-extern int MemCopyAsm();
-extern int FS_NotifyArchiveAsyncEnd();
-extern int FS_EndOverlay();
-extern int GetGlobal021d7020();
+extern void MI_CpuFill8(void *destination, int value, u32 size);
+extern void MI_CpuCopy8(const void *source, void *destination, u32 size);
+extern void FS_NotifyArchiveAsyncEnd(struct FSArchive *archive, int result);
+extern BOOL FS_EndOverlay(void *overlay);
+extern BOOL CARD_IsPulledOut(void);
 
-u32 ResetFileRange(u32 arg0)
-{
-    u32 v0 = *(volatile u32 *)(arg0 + 0x30u);
-    *(volatile u32 *)(arg0 + 0x24u) = v0;
-    u32 v2 = *(volatile u32 *)(arg0 + 0x30u);
-    *(volatile u32 *)(arg0 + 0x2cu) = v2;
-    u32 v4 = *(volatile u32 *)(arg0 + 0x34u);
-    *(volatile u32 *)(arg0 + 0x28u) = v4;
-    u32 v6 = *(volatile u32 *)(arg0 + 0x38u);
-    *(volatile u32 *)(arg0 + 0x20u) = v6;
-    return 0u;
+/* ---- fs ---- */
+
+typedef struct FSArchive {
+    u8 unused00[0x0C];
+    OSThreadQueue syncQueue;       /* 0x0C */
+    OSThreadQueue statusQueue;     /* 0x14 */
+    u8 unused1c[0x0C];
+    u8 *base;                      /* 0x28 */
+    u8 unused2c[0x30];
+} FSArchive;
+NITRO_FIELD(FSArchive, base, 0x28);
+NITRO_SIZE(FSArchive, 0x5C);
+
+/* Opens the part [args[0], args[1]) of an archive as file args[2]. */
+int FSi_OpenFileDirectCommand(FSFile *file) {
+    file->top = file->args[0];
+    file->position = file->args[0];
+    file->bottom = file->args[1];
+    file->fileId = file->args[2];
+    return FS_RESULT_SUCCESS;
 }
 
-u32 ReturnZero_02097ef8(void)
-{
-    return 0u;
+/* Nothing to do for the ROM. */
+int FSi_CloseFileCommand(void) {
+    return FS_RESULT_SUCCESS;
 }
 
-int  FSi_ReadMemCallback(int a1, unsigned int a2, int a3, unsigned int a4)
-{
-  MemCopyAsm(*(u32 *)(a1 + 40) + a3, a2, a4);
-  return 0;
+/* Archives in memory: read and write by copying. */
+
+int FSi_ReadMemCallback(FSArchive *archive, void *destination, u32 offset, u32 size) {
+    MI_CpuCopy8(archive->base + offset, destination, size);
+    return FS_RESULT_SUCCESS;
 }
 
-int  FSi_WriteMemCallback(int a1, int a2, int a3, unsigned int a4)
-{
-  MemCopyAsm(a2, *(u32 *)(a1 + 40) + a3, a4);
-  return 0;
+int FSi_WriteMemCallback(FSArchive *archive, const void *source, u32 offset, u32 size) {
+    MI_CpuCopy8(source, archive->base + offset, size);
+    return FS_RESULT_SUCCESS;
 }
 
-int  FSi_ReadMemoryCore(int a1, unsigned int a2, int a3, unsigned int a4)
-{
-  MemCopyAsm(a3, a2, a4);
-  return 0;
+/* Reads a file table that was loaded to memory. */
+int FSi_ReadMemoryCore(FSArchive *archive, void *destination, const void *source, u32 size) {
+    MI_CpuCopy8(source, destination, size);
+    return FS_RESULT_SUCCESS;
 }
 
-int  InitFileStruct(int a1)
-{
-  MI_CpuFill8((char *)a1, 0, 0x5Cu);
-  *(u32 *)(a1 + 16) = 0;
-  *(u32 *)(a1 + 12) = 0;
-  *(u32 *)(a1 + 24) = 0;
-  *(u32 *)(a1 + 20) = 0;
-  return 0;
+void FS_InitArchive(FSArchive *archive) {
+    MI_CpuFill8(archive, 0, sizeof(FSArchive));
+    archive->syncQueue.tail = NULL;
+    archive->syncQueue.head = NULL;
+    archive->statusQueue.tail = NULL;
+    archive->statusQueue.head = NULL;
 }
 
-u32 * InitFileHandle(u32 *result)
-{
-  *result = 0;
-  result[1] = 0;
-  result[7] = 0;
-  result[6] = 0;
-  result[2] = 0;
-  result[4] = 14;
-  result[3] = 0;
-  return result;
+void FS_InitFile(FSFile *file) {
+    file->next = NULL;
+    file->arg = NULL;
+    file->waiting.tail = NULL;
+    file->waiting.head = NULL;
+    file->archive = NULL;
+    file->command = FS_COMMAND_NONE;
+    file->flags = 0;
 }
 
-int  SetModeByCheck(int *a1)
-{
-  int v2;
+/* The ROM archive's data has arrived, unless the card was pulled out. */
+void FSi_OnRomReadDone(FSArchive *archive) {
+    int result;
 
-  if ( GetGlobal021d7020() != 0 )
-    v2 = 5;
-  else
-    v2 = 0;
-  return FS_NotifyArchiveAsyncEnd(a1, v2);
+    if (CARD_IsPulledOut()) {
+        result = FS_RESULT_ERROR;
+    } else {
+        result = FS_RESULT_SUCCESS;
+    }
+    FS_NotifyArchiveAsyncEnd(archive, result);
 }
 
-u32 ReturnOne_02099054(void)
-{
-    return 1u;
+/* Nothing can be written to the ROM. */
+int FSi_WriteDummyCallback(void) {
+    return FS_RESULT_FAILURE;
 }
 
-u32 ReturnOne_020990c8(void)
-{
-    return 1u;
+/* For the ROM archive of a program that was not started from a card: there is
+ * nothing to read either. */
+
+int FSi_ReadDummyCallback(void) {
+    return FS_RESULT_FAILURE;
 }
 
-u32 ReturnFour(void)
-{
-    return 4u;
+int FSi_EmptyArchiveProc(void) {
+    return FS_RESULT_UNSUPPORTED;
 }
 
-int  CallAndReturnTrue(u32 *a1)
-{
-  FS_EndOverlay(a1);
-  return 1;
+/* Runs the static destructors of an overlay. */
+BOOL FS_UnloadOverlayImage(void *overlay) {
+    FS_EndOverlay(overlay);
+    return TRUE;
 }
 
-void DGT_Hash1Reset(u32 arg0)
-{
-    *(volatile u32 *)arg0 = 0x67452301u;
-    *(volatile u32 *)(arg0 + 4u) = 0xefcdab89u;
-    *(volatile u32 *)(arg0 + 8u) = 0x98badcfeu;
-    *(volatile u32 *)(arg0 + 0xcu) = 0x10325476u;
-    *(volatile u32 *)(arg0 + 0x10u) = 0u;
-    *(volatile u32 *)(arg0 + 0x14u) = 0u;
+/* ---- checksums ---- */
+
+typedef struct MD5Context {
+    u32 hash[4];                   /* 0x00 */
+    u32 length[2];                 /* 0x10 */
+} MD5Context;
+
+/* Starts an MD5 sum. */
+void DGT_Hash1Reset(MD5Context *context) {
+    context->hash[0] = 0x67452301;
+    context->hash[1] = 0xEFCDAB89;
+    context->hash[2] = 0x98BADCFE;
+    context->hash[3] = 0x10325476;
+    context->length[0] = 0;
+    context->length[1] = 0;
 }
 
-void Sha1Init(u32 arg0)
-{
-    *(volatile u32 *)arg0 = 0x67452301u;
-    *(volatile u32 *)(arg0 + 4u) = 0xefcdab89u;
-    *(volatile u32 *)(arg0 + 8u) = 0x98badcfeu;
-    *(volatile u32 *)(arg0 + 0xcu) = 0x10325476u;
-    *(volatile u32 *)(arg0 + 0x10u) = 0xc3d2e1f0u;
-    *(volatile u32 *)(arg0 + 0x14u) = 0u;
-    *(volatile u32 *)(arg0 + 0x18u) = 0u;
-    *(volatile u32 *)(arg0 + 0x1cu) = 0u;
+typedef struct SHA1Context {
+    u32 hash[5];                   /* 0x00 */
+    u32 length[2];                 /* 0x14 */
+    u32 used;                      /* 0x1C bytes waiting for a full block */
+} SHA1Context;
+
+/* Starts an SHA-1 sum. */
+void DGT_Hash2Reset(SHA1Context *context) {
+    context->hash[0] = 0x67452301;
+    context->hash[1] = 0xEFCDAB89;
+    context->hash[2] = 0x98BADCFE;
+    context->hash[3] = 0x10325476;
+    context->hash[4] = 0xC3D2E1F0;
+    context->length[0] = 0;
+    context->length[1] = 0;
+    context->used = 0;
 }

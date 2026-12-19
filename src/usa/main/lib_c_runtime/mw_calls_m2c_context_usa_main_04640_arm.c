@@ -1,26 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RegisterAtExit main_020b6888_usa_context
-#define RegisterAtExit_bss_021de1c4 target_021de1c4
-#define RegisterGlobalDestructor target_020b649c
-#define RegisterAtExit_bss_021de1c8 target_021de1c8
+#define __register_atexit main_020b6888_usa_context
+#define gAtExitNodeCount target_021de1c4
+#define __register_global_object target_020b649c
+#define gAtExitNodes target_021de1c8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/nitro_libs.h"
 
- RegisterGlobalDestructor();
-extern M2C_UNK RegisterAtExit_bss_021de1c8;
-extern s32 RegisterAtExit_bss_021de1c4;
+/* An entry in the list of global objects. */
+typedef struct GlobalObject {
+    u32 words[3];
+} GlobalObject;
 
-s32 RegisterAtExit(s32 *arg0) {
-    s32 temp_r2;
+#define ATEXIT_FUNCTIONS 64
 
-    if (RegisterAtExit_bss_021de1c4 == 0x40) {
+extern void __register_global_object(void *object, void *destructor, GlobalObject *entry);
+extern GlobalObject gAtExitNodes[ATEXIT_FUNCTIONS];
+extern s32 gAtExitNodeCount;
+
+/* Has a function called at the end of the program; -1 when all 64 places are
+ * taken. It goes into the list of global objects as a destructor without an
+ * object. */
+int __register_atexit(void (*function)(void)) {
+    GlobalObject *entry;
+
+    if (gAtExitNodeCount == ATEXIT_FUNCTIONS) {
         return -1;
     }
-    temp_r2 = (RegisterAtExit_bss_021de1c4 * 0xC) + (s32) &RegisterAtExit_bss_021de1c8;
-    RegisterAtExit_bss_021de1c4 += 1;
-    RegisterGlobalDestructor(0, (s32) arg0, (void *) temp_r2);
+    entry = &gAtExitNodes[gAtExitNodeCount];
+    gAtExitNodeCount++;
+    __register_global_object(NULL, function, entry);
     return 0;
 }
-

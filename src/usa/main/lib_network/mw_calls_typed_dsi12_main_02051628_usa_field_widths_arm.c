@@ -1,64 +1,60 @@
+/* GameSpy common: start of the task core. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsCoreInitialize main_02051628_usa_field_widths
 #define gsPlatformUtil_msleep target_020506bc
+#define gsiEnterCriticalSection target_0205052c
+#define gsiLeaveCriticalSection target_02050538
+#define gsiInitializeCriticalSection target_02050520
 #define ghttpStartup target_02059fc8
-#define InitStaticObjectsWithAtExit target_020a78f4
-#define DestructAndReturnSelf_020a8cb0 target_020a8cb0
+#define atexit target_020a78f4
+#define memset target_020a8cb0
+#define gsiGetStaticCore target_02051608
+#define gsiInterlockedIncrement target_020504d8
+#define gsiCoreAtExitShutdown target_02051614
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/gamespy.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
- target_02050520();
- target_0205052c();
- target_02050538();
- gsPlatformUtil_msleep();
- ghttpStartup();
- InitStaticObjectsWithAtExit();
- DestructAndReturnSelf_020a8cb0();
-extern s32 target_02051608();
-s32 target_020504d8();
-void target_02051614();
+void gsiInitializeCriticalSection(void *lock);
+void gsiEnterCriticalSection(void *lock);
+void gsiLeaveCriticalSection(void *lock);
+void gsPlatformUtil_msleep(int milliseconds);
+void ghttpStartup(void);
+void atexit(void (*function)(void));
+void memset(void *memory, int value, unsigned int size);
+volatile GSCore *gsiGetStaticCore(void);
+int gsiInterlockedIncrement(volatile int *counter);
+void gsiCoreAtExitShutdown(void);
 
-void main_02051628_usa_field_widths(void) {
-    M2C_UNK *temp_r0;
+#define CORE_POLL_DELAY 100 /* ms */
 
-    temp_r0 = target_02051608();
-    if (VOL_FIELD(temp_r0, s32 *, 0xC) != 0) {
-        do {
-            gsPlatformUtil_msleep(0x64);
-        } while (VOL_FIELD(temp_r0, s32 *, 0xC) != 0);
-    }
-    if (target_020504d8(temp_r0) == 1) {
-        if (VOL_FIELD(temp_r0, s32 *, 4) == 0) {
-            target_02050520((u8 *)temp_r0 + 0x10);
-            InitStaticObjectsWithAtExit(target_02051614);
-            VOL_FIELD(temp_r0, s32 *, 4) = 1;
+/* Starts the core for one more user. Waits for a shutdown in progress; the
+ * first user creates the lock, clears the task list and starts ghttp, a later
+ * one waits until that is done. */
+void gsCoreInitialize(void)
+{
+    volatile GSCore *core = gsiGetStaticCore();
+
+    while (core->isShuttingDown)
+        gsPlatformUtil_msleep(CORE_POLL_DELAY);
+    if (gsiInterlockedIncrement(&core->refCount) == 1) {
+        if (core->isStaticInitialized == 0) {
+            gsiInitializeCriticalSection((void *)core->queueLock);
+            atexit(gsiCoreAtExitShutdown);
+            core->isStaticInitialized = 1;
         }
-        target_0205052c((u8 *)temp_r0 + 0x10);
-        target_02050538((u8 *)temp_r0 + 0x10);
-        if (VOL_FIELD(temp_r0, s32 *, 0xC) != 0) {
-            do {
-                gsPlatformUtil_msleep(0x64);
-            } while (VOL_FIELD(temp_r0, s32 *, 0xC) != 0);
-        }
-        DestructAndReturnSelf_020a8cb0((u8 *)temp_r0 + 0x28, 0, 0xA0);
+        gsiEnterCriticalSection((void *)core->queueLock);
+        gsiLeaveCriticalSection((void *)core->queueLock);
+        while (core->isShuttingDown)
+            gsPlatformUtil_msleep(CORE_POLL_DELAY);
+        memset((void *)core->tasks, 0, sizeof(core->tasks));
         ghttpStartup();
-        VOL_FIELD(temp_r0, s32 *, 8) = 1;
+        core->isInitialized = 1;
         return;
     }
-    if (VOL_FIELD(temp_r0, s32 *, 4) == 0) {
-        do {
-            gsPlatformUtil_msleep(0x64);
-        } while (VOL_FIELD(temp_r0, s32 *, 4) == 0);
-    }
-    target_0205052c((u8 *)temp_r0 + 0x10);
-    target_02050538((u8 *)temp_r0 + 0x10);
-    if (VOL_FIELD(temp_r0, s32 *, 8) != 0) {
-        return;
-    }
-    do {
-        gsPlatformUtil_msleep(0x64);
-    } while (VOL_FIELD(temp_r0, s32 *, 8) == 0);
+    while (core->isStaticInitialized == 0)
+        gsPlatformUtil_msleep(CORE_POLL_DELAY);
+    gsiEnterCriticalSection((void *)core->queueLock);
+    gsiLeaveCriticalSection((void *)core->queueLock);
+    while (core->isInitialized == 0)
+        gsPlatformUtil_msleep(CORE_POLL_DELAY);
 }

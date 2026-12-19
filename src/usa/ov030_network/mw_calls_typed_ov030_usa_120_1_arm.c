@@ -1,10 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DWCi_IsError ov030_02215b50_usa_typed
+#define gDwcError target_02252840
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/dwc_core.h"
 
-int  DWCi_IsError()
+extern DwcError gDwcError;
+
+int DWCi_IsError()
 {
-  return (*(u32 *)0x2252840u) != 0;
+  return gDwcError.error != 0;
 }
-

@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSpritePulse main_0200fab4_usa_ConfigureWidgetPriority
+#define __dynamic_cast target_020b6384
 #define gNoCallback target_020bfc00
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define gRadioButtonHandlers target_020c050c
-#define DynamicCast target_020b6384
 #define UpdateSpriteImageMatrix target_0200a90c
 /* NAMES END */
 #include "wwdiy/display.h"
@@ -22,7 +22,7 @@ extern char gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
 /* data_020c050c: the callback table's entry 0, CastAndDispatchObject
  * (DISPLAY_RADIO_CAST_DISPATCH); gNoCallback the empty callback. */
 extern Callback gRadioButtonHandlers, gNoCallback;
-DisplaySpriteControl *DynamicCast(void *, void *, void *, int);
+DisplaySpriteControl *__dynamic_cast(void *, void *, void *, int);
 void UpdateSpriteImageMatrix(SpriteImage *);
 }
 
@@ -35,7 +35,7 @@ extern "C" void SetSpritePulse(DisplayObject *object, int enable,
                                         int priority) {
   DisplaySpriteControl *sprite = (DisplaySpriteControl *)object;
   if (sprite)
-    sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+    sprite = __dynamic_cast(sprite, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   if (!sprite)
     return;
   ((OamAttribute2 *)&sprite->attributes)->priority = (u8)priority;

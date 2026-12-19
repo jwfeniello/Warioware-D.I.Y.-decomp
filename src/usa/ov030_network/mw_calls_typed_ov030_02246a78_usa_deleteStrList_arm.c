@@ -1,21 +1,22 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NHTTPi_deleteStrList ov030_02246a78_usa_deleteStrList
+#define gNhttpFree target_02255858
+/* NAMES END */
+#include "wwdiy/dwc_move.h"
 
-
-struct Node {
-    struct Node *prev;
-};
-extern void (*target_02255858)(void *);
-
-void ov030_02246a78_usa_deleteStrList(struct Node *list) {
+/* Frees a ring of header fields or post values. */
+void NHTTPi_deleteStrList(HttpField *list)
+{
     if (!list)
         return;
     do {
-        struct Node *item = list->prev;
+        HttpField *item = list->prev;
         if (list != item) {
-            struct Node *prev = item->prev;
-            target_02255858(item);
+            HttpField *prev = item->prev;
+            gNhttpFree(item);
             list->prev = prev;
         } else {
-            target_02255858(list);
+            gNhttpFree(list);
             list = 0;
         }
     } while (list);

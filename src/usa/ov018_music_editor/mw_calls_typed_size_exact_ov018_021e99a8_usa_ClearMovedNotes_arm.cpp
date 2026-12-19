@@ -3,7 +3,7 @@
 #define gMusicEditSong target_021a2c50
 #define gMusicEditTrack target_021a2c48
 #define gMusicEditPatternIndex target_021a2bac
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
@@ -13,7 +13,7 @@ extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 }
 /* Copies `size` bytes from `source` to `destination`. */
-extern "C" void MemCopyAsm(void *source, void *destination, unsigned size);
+extern "C" void MI_CpuCopy8(void *source, void *destination, unsigned size);
 
 /* The 8 rows of 32 steps (4 melodic tracks, then 4 drum rows) of the pattern
  * being edited. The retail code adds the 7-byte song header after the pattern
@@ -29,7 +29,7 @@ extern "C" void ClearMovedNotes(NoteEditor *editor) {
   if (editor->selectState != NOTE_SELECT_SELECTED)
     return;
   if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
-    MemCopyAsm(editor->backups[3].notes[gMusicEditTrack],
+    MI_CpuCopy8(editor->backups[3].notes[gMusicEditTrack],
                gMusicEditSong->patterns[gMusicEditPatternIndex].notes[gMusicEditTrack], MUSIC_STEPS);
     int dx = editor->moveX, first = editor->firstVisibleStep;
     int end = first + (editor->selectRight + dx) / NOTE_EDITOR_STEP_WIDTH;
@@ -42,7 +42,7 @@ extern "C" void ClearMovedNotes(NoteEditor *editor) {
     }
   } else {
     MusicPattern *pattern = &gMusicEditSong->patterns[gMusicEditPatternIndex];
-    MemCopyAsm(editor->backups[3].drums, pattern->drums, sizeof(pattern->drums));
+    MI_CpuCopy8(editor->backups[3].drums, pattern->drums, sizeof(pattern->drums));
     int dx = editor->moveX, first = editor->firstVisibleStep;
     int end = first + (editor->selectRight + dx) / NOTE_EDITOR_STEP_WIDTH;
     for (int step = first + (editor->selectLeft + dx) / NOTE_EDITOR_STEP_WIDTH; step < end; ++step) {

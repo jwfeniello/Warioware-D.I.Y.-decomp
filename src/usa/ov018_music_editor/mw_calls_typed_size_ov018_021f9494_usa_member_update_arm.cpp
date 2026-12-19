@@ -2,7 +2,7 @@
 #define InvokeCallbackAndRefreshChild ov018_021f9494_usa_member_update
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoIMenuBase target_020c165c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define CancelPromptWindow target_020387d4
 /* NAMES END */
 typedef unsigned char u8;
@@ -19,7 +19,7 @@ typedef void (Receiver::*Callback)(void *);
       (obj->*(*(Callback *)&(panel)->field))(panel);                           \
   }
 extern "C" u8 gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[];
-extern "C" void *DynamicCast(void *, void *, void *, int);
+extern "C" void *__dynamic_cast(void *, void *, void *, int);
 extern "C" void CancelPromptWindow(void *);
 
 /* Calls callback34F4 on the parent, then hides the parent's prompt
@@ -28,7 +28,7 @@ extern "C" void InvokeCallbackAndRefreshChild(SongGeneratorPanel *panel) {
   CALL_PANEL_CALLBACK(panel, callback34F4)
   void *p = panel->parent;
   if (p)
-    p = DynamicCast(p, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
+    p = __dynamic_cast(p, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
   if (p)
     CancelPromptWindow(p);
 }

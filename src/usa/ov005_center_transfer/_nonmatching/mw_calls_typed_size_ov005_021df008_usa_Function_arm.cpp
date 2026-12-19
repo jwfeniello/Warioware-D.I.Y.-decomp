@@ -5,7 +5,7 @@
 #define ConstructSpriteB target_02011758
 #define ConstructDisplayObjectB target_0200dcd0
 #define ConstructImageBuffer target_01ff81c4
-#define ConstructArrayElements target_020b5f70
+#define __cxa_vec_ctor target_020b5f70
 #define ConstructSoundPlayer target_02005b54
 #define ConstructSavingWindow target_02039e10
 #define AllocWithFlags target_02002730
@@ -65,7 +65,7 @@ void *OperatorNew(...);
 void ConstructTilemap(...);
 void InitTextStringBuffer(...);
 void MI_CpuFill8(...);
-void ConstructArrayElements(...);
+void __cxa_vec_ctor(...);
 void ClearCenterSpriteSet(...);
 void ReplaceCenterLink(...);
 }
@@ -73,13 +73,13 @@ void ReplaceCenterLink(...);
 /* Writes the null member pointer; a plain 0 compiles differently. */
 #define CLEAR_CALLBACK(field) *reinterpret_cast<Callback *>(&(field)) = 0
 #define CONSTRUCT_SPRITES(array) \
-  ConstructArrayElements(array, sizeof(array) / sizeof(MenuSprite), sizeof(MenuSprite), \
+  __cxa_vec_ctor(array, sizeof(array) / sizeof(MenuSprite), sizeof(MenuSprite), \
                          ConstructSpriteB, ((u32)DestructSprite))
 #define CONSTRUCT_PRODUCTS(array) \
-  ConstructArrayElements(array, sizeof(array) / sizeof(ShelfMedia), sizeof(ShelfMedia), \
+  __cxa_vec_ctor(array, sizeof(array) / sizeof(ShelfMedia), sizeof(ShelfMedia), \
                          ConstructShelfMedia, ((u32)DestructShelfMedia))
 #define CONSTRUCT_TILEMAPS(array) \
-  ConstructArrayElements(array, sizeof(array) / sizeof(BgLayer), sizeof(BgLayer), \
+  __cxa_vec_ctor(array, sizeof(array) / sizeof(BgLayer), sizeof(BgLayer), \
                          ConstructTilemap, ((u32)DestructTilemap))
 
 /* Constructor of CCenter, the Distribution Center: clears every field and

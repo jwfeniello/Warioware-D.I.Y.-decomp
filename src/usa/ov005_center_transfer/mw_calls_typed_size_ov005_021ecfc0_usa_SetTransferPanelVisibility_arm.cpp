@@ -8,7 +8,7 @@
 #define SetBoardScreen target_021fa784
 #define HideNote target_02202e40
 #define ShowCase target_02201e48
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define FocusCrateSlot target_021ede64
 #define SetSpriteAnimationIndex target_0200aa2c
 #define HideSelectionMarks target_02202574
@@ -24,7 +24,7 @@ void SetSignalShown(CenterScene *, int, int),
     SetFooterButton(CenterScene *, int button, int enabled, int atOnce),
     SetSelectionMarkShape(CenterScene *, int), SetBoardScreen(CenterScene *, int),
     HideNote(CenterScene *), ShowCase(CenterScene *, int, int, int),
-    MemCopyAsm(void *, void *, int), SetControlVisibility(void *, int),
+    MI_CpuCopy8(void *, void *, int), SetControlVisibility(void *, int),
     FocusCrateSlot(CenterScene *, void *), JumpObjectMotionToEnd(void *),
     target_021eda80(CenterScene *, int, int) /* DrawCrateItems */,
     SetSpriteAnimationIndex(void *, int), HideSelectionMarks(CenterScene *);
@@ -51,7 +51,7 @@ extern "C" void ShowCratePage(CenterScene *scene, int show, int first, int prepa
         SetSelectionMarkShape(scene, 3);
         ShowCase(scene, 0, 0, 0);
         if (!gCenterCrateOwner)
-            MemCopyAsm(gCenterCrateHeaders, gCenterWork->ownHeaders, CENTER_CRATE_HEADERS_SIZE);
+            MI_CpuCopy8(gCenterCrateHeaders, gCenterWork->ownHeaders, CENTER_CRATE_HEADERS_SIZE);
     }
     SetControlVisibility(&scene->boardList, !show && !first);
     if (show)

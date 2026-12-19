@@ -13,7 +13,7 @@
 #define gCenterFieldFileDownloads target_02203b9c
 #define IsCreationHeaderValid target_0202da58
 #define IsCreationHeaderChecksumValid target_0202d95c
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/center.h"
 #define CRATE_RECORD_FIELDS 10
@@ -32,7 +32,7 @@ extern const char gCenterFieldFileTime[]; /* "m_file_id.create_time" */
 extern const char gCenterFieldFileDownloads[]; /* "m_file_id.downloads" */
 int strcmp(const char *, const char *), IsCreationHeaderValid(u8 *),
     IsCreationHeaderChecksumValid(u8 *, u8 *);
-void MemCopyAsm(void *, void *, int);
+void MI_CpuCopy8(void *, void *, int);
 }
 
 /* Callback of the storage service: the crate records of up to five friends.
@@ -74,7 +74,7 @@ extern "C" void ReadFriendCrateRecords(int count, CenterField **records, CenterS
             else if (!strcmp(name, gCenterFieldFileId))
                 record->fileId = fields[j].number;
             else if (!strcmp(name, gCenterFieldHeader))
-                MemCopyAsm(fields[j].data, gCenterWork->crates.headers[who][kind][slot], SAVE_HEADER_SIZE);
+                MI_CpuCopy8(fields[j].data, gCenterWork->crates.headers[who][kind][slot], SAVE_HEADER_SIZE);
             else if (!strcmp(name, gCenterFieldFileSize))
                 record->fileSize = fields[j].number;
             else if (!strcmp(name, gCenterFieldFileTime))

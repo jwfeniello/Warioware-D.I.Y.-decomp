@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdHideControl9208 main_0204bd54_usa_m2c_consensus_abi_sweep_sp2p4_byte
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define ReadScriptBoolean target_0204c52c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -9,7 +9,7 @@
 extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCGTGEditor;
 extern unsigned int gScriptOperands;
-int DynamicCast(void *, void *, void *, int);
+int __dynamic_cast(void *, void *, void *, int);
 unsigned char ReadScriptBoolean(EventProc *, unsigned char *, unsigned int *);
 void SetControlVisibility(void *, int);
 
@@ -28,7 +28,7 @@ int ScriptCmdHideControl9208(EventProc *proc) {
     ReadScriptBoolean(proc, &hidden, &gScriptOperands);
     editor = proc->list.parent;
     if (editor != 0) {
-        editor = (int *)DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, DYNAMIC_CAST_NO_HINT);
+        editor = (int *)__dynamic_cast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTGEditor, DYNAMIC_CAST_NO_HINT);
     }
     if (editor != 0) {
         if (hidden == 0) {

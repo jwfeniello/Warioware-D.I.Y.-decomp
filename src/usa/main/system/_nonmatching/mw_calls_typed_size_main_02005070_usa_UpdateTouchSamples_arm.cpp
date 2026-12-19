@@ -4,9 +4,9 @@
 #define GetTouchHistoryEntry target_02005950
 #define gLid target_021a2b3c
 #define TP_GetCalibratedPoint target_0209af24
-#define Abs_020a7c48 target_020a7c48
+#define abs target_020a7c48
 #define gEmptyTouchSample target_020b7500
-#define GetTouchStateField10 target_0209ad28
+#define TP_GetLatestIndexInAuto target_0209ad28
 #define WrapTouchHistoryIndex target_02005000
 /* NAMES END */
 typedef unsigned char u8;
@@ -36,12 +36,12 @@ struct Touch {
 extern "C" {
 extern u8 gLid[];
 extern Sample gEmptyTouchSample;
-int GetTouchStateField10(void);
+int TP_GetLatestIndexInAuto(void);
 int WrapTouchHistoryIndex(int);
 void TP_GetCalibratedPoint(Sample *, Sample *);
 void CopyTouchSample(Sample *, Sample *);
 Sample *GetTouchHistoryEntry(Touch *, int);
-int Abs_020a7c48(int);
+int abs(int);
 }
 
 #define W(n) WrapTouchHistoryIndex(n)
@@ -60,7 +60,7 @@ extern "C" void UpdateTouchSamples(Touch *t) {
     int wasDown = t->latest.touch != 0;
     for (int i = 0; i < 4; ++i)
         (&f.saved.x)[i] = (&t->latest.x)[i];
-    int raw = GetTouchStateField10();
+    int raw = TP_GetLatestIndexInAuto();
     int last = raw - 1;
     if (last < 0)
         last += 0x100;
@@ -147,8 +147,8 @@ extern "C" void UpdateTouchSamples(Touch *t) {
     for (int i = 0; i < n; ++i) {
         int idx = W(t->cur + 1 + i);
         Sample *p = S(idx);
-        int dx = Abs_020a7c48(p->x - f.saved.x);
-        int dy = Abs_020a7c48(p->y - f.saved.y);
+        int dx = abs(p->x - f.saved.x);
+        int dy = abs(p->y - f.saved.y);
         if (p->touch) {
             if (dx > 2 || dy > 2) {
                 steady = 0;

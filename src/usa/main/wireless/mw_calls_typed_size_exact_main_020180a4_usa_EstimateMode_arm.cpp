@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EstimateMode main_020180a4_usa_EstimateMode
-#define Abs_020a7c48 target_020a7c48
+#define abs target_020a7c48
 #define GetRingBufferEntry target_02018080
-#define HwDivide64ThenConvert target_0208f6d8
+#define FX_Div target_0208f6d8
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -28,8 +28,8 @@ struct PitchSmoother {
 #define MAX_PITCH 0x100
 
 extern "C" u8 *GetRingBufferEntry(PitchRing *ring, u32 back);
-extern "C" int Abs_020a7c48(int v);
-extern "C" int HwDivide64ThenConvert(int a, int b);
+extern "C" int abs(int v);
+extern "C" int FX_Div(int a, int b);
 
 /* Returns the most frequent of the last `n` raw pitch values (0 = no pitch),
  * or 0 when there are fewer than n values, at most 4 nonzero ones, or 3 or
@@ -65,7 +65,7 @@ extern "C" u32 EstimateMode(PitchSmoother *smoother, u32 n) {
         if (vals[i] == 0)
             continue;
         for (u32 j = 0; j < n; j++) {
-            if (i != j && Abs_020a7c48(vals[i] - vals[j]) <= 1)
+            if (i != j && abs(vals[i] - vals[j]) <= 1)
                 near[i]++;
         }
         if (near[i] != 0 && (int)i < 2)
@@ -83,7 +83,7 @@ extern "C" u32 EstimateMode(PitchSmoother *smoother, u32 n) {
             }
         }
         if (count != 0)
-            HwDivide64ThenConvert((sum << 12) + 0x800, count << 12);
+            FX_Div((sum << 12) + 0x800, count << 12);
         else
             return 0;
     } else {
@@ -93,7 +93,7 @@ extern "C" u32 EstimateMode(PitchSmoother *smoother, u32 n) {
                 low = vals[i];
         }
         for (u32 i = 0; i < n; i++) {
-            if (Abs_020a7c48(vals[i] - low) > 1)
+            if (abs(vals[i] - low) > 1)
                 vals[i] = 0;
         }
     }

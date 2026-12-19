@@ -3,7 +3,7 @@
 #define CopyNameWithAlternateSuffix target_02031a70
 #define Get4bppTiledPixelAddress target_0200811c
 #define GetObjectSize target_02030fec
-#define MemCopy32 target_020955c4
+#define MIi_CpuCopyFast target_020955c4
 #define AppendAnimationFrame target_0202eed8
 #define GetObjectArtFrameCount target_02031458
 #define CreateObjectAnimation target_0202ed94
@@ -24,7 +24,7 @@ int GetSavedArtRate(u8 *, int);
 void SetSavedArtRate(u8 *, int, int);
 // Block copy; the comparator treats r3 as read (conditional ldm), so the
 // value retail leaves there is passed too.
-void MemCopy32(u8 *, u8 *, unsigned int, int);
+void MIi_CpuCopyFast(u8 *, u8 *, unsigned int, int);
 int AppendAnimationFrame(u8 *, int, int);
 u8 *Get4bppTiledPixelAddress(u8 *, int, int, int);
 }
@@ -68,13 +68,13 @@ extern "C" int CopyObjectAnimation(u8 *s, int a, int b, int c, int d,
   u8 *sb = s + gb + ed + 0xb000;
   if (ka == kb) {
     int n = s[0xb104 + ga] + 1;
-    MemCopy32(tiles + sa[0x11b] * 128, tiles + sb[0x11b] * 128,
+    MIi_CpuCopyFast(tiles + sa[0x11b] * 128, tiles + sb[0x11b] * 128,
                     (u16)(n * n) << 7, sb[0x11b]);
     for (int i = 1; i < sa[0x11a]; i++) {
       if (!AppendAnimationFrame(s, b, d))
         return 0;
       n = s[0xb104 + ga] + 1;
-      MemCopy32(tiles + sa[0x11b + i] * 128, tiles + sb[0x11b + i] * 128,
+      MIi_CpuCopyFast(tiles + sa[0x11b + i] * 128, tiles + sb[0x11b + i] * 128,
                       (u16)(n * n) << 7, (int)(s + ga + ec + i));
     }
   } else {

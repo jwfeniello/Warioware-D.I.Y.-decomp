@@ -3,7 +3,7 @@
 #define SetEntryAnimation target_02011960
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SndPlayerSetTrackPan target_0208c3d0
+#define NNS_SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 /* NAMES END */
 #include "wwdiy/record_player.h"
@@ -16,7 +16,7 @@ extern u8 gRecordVolumeValues[];
 extern signed char gRecordPanValues[];
 void SetEntryAnimation(void *, int, int),
     NNS_SndArcPlayerStartSeqArcEx(void *, int, int, int, int, int), NNS_SndPlayerSetVolume(void *, int),
-    SndPlayerSetTrackPan(void *, int, int), NNS_SndPlayerSetTempoRatio(void *, int);
+    NNS_SndPlayerSetTrackPan(void *, int, int), NNS_SndPlayerSetTempoRatio(void *, int);
 }
 
 /* Plays drum `drum` of the rhythm track of pattern `pattern` of the loaded
@@ -45,7 +45,7 @@ extern "C" void PlayRecordDrum(RecordPlayer *scene, int pattern,
     NNS_SndArcPlayerStartSeqArcEx(scene->drumVoice, sequencePlayer, -1, -1, 6,
                     drum + (u8)voice->drum_kit * MUSIC_DRUM_IDS);
     NNS_SndPlayerSetVolume(scene->drumVoice, level);
-    SndPlayerSetTrackPan(scene->drumVoice, 65535, gRecordPanValues[pan]);
+    NNS_SndPlayerSetTrackPan(scene->drumVoice, 65535, gRecordPanValues[pan]);
     int tempo = (u8)scene->record->song.tempo;
     /* Never true: the tempo is read unsigned. */
     tempo = tempo == -1 ? RECORD_DEFAULT_BPM : MUSIC_TEMPO_BPM(tempo);

@@ -1,53 +1,59 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FS_Init main_02098a70_usa_context
-#define SendAsyncCommand main_0209900c_usa_context
-#define HandleLockCommand main_0209905c_usa_context
-#define FS_Init_bss_021d65f8 target_021d65f8
+#define FSi_ReadRomCallback main_0209900c_usa_context
+#define FSi_RomArchiveProc main_0209905c_usa_context
+#define gFSRomLock target_021d65fc
+#define FSi_OnRomReadDone target_02098fe8
+#define gFSInitialized target_021d65f8
 #define FSi_InitRom target_020990d8
-#define LockAndSetup target_0209d464
-#define UnlockAndTeardown target_0209d480
+#define CARD_LockRom target_0209d464
+#define CARD_UnlockRom target_0209d480
 #define CARDi_ReadRom target_0209da1c
-#define SetModeByCheck target_02098fe8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nitro_libs.h"
 
- FSi_InitRom();
- LockAndSetup();
- UnlockAndTeardown();
- CARDi_ReadRom();
-extern s32 SetModeByCheck();
-extern s32 FS_Init_bss_021d65f8;
-extern s32 target_021d65fc;
+extern void FSi_InitRom(u32 defaultDma);
+extern void CARD_LockRom(u16 lockId);
+extern void CARD_UnlockRom(u16 lockId);
+extern void CARDi_ReadRom(int dma, u32 source, void *destination, u32 size, void *callback, void *arg, BOOL async);
+extern void FSi_OnRomReadDone(void *archive);
 
-void FS_Init(s32 arg0) {
-    if (FS_Init_bss_021d65f8 != 0) {
+typedef struct FSRomLock {
+    s32 lockId;                    /* 0x00 */
+    int dma;                       /* 0x04 channel to read with */
+} FSRomLock;
+
+extern BOOL gFSInitialized;
+extern FSRomLock gFSRomLock;
+
+/* Starts the file system, once. */
+void FS_Init(u32 defaultDma) {
+    if (gFSInitialized) {
         return;
     }
-    FS_Init_bss_021d65f8 = 1;
-    FSi_InitRom(arg0);
+    gFSInitialized = TRUE;
+    FSi_InitRom(defaultDma);
 }
 
-s32 SendAsyncCommand(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    CARDi_ReadRom(M2C_FIELD(&target_021d65fc, s32 *, 4), arg2, arg1, arg3, SetModeByCheck, arg0, 1);
-    return 6;
+/* Reads from the card in the background; FSi_OnRomReadDone ends the command. */
+int FSi_ReadRomCallback(void *archive, void *destination, u32 source, u32 size) {
+    CARDi_ReadRom(gFSRomLock.dma, source, destination, size, FSi_OnRomReadDone, archive, TRUE);
+    return FS_RESULT_PROC_ASYNC;
 }
 
-s32 HandleLockCommand(s32 arg0, s32 arg1) {
-    switch (arg1) {
-    case 9:
-        LockAndSetup((s32) (u16) target_021d65fc);
-        return 0;
-    case 10:
-        UnlockAndTeardown((s32) (u16) target_021d65fc);
-        return 0;
-    case 1:
-        return 4;
+/* The ROM archive's own commands: take the card before the first one of a
+ * row, give it back after the last, refuse to write. */
+int FSi_RomArchiveProc(FSFile *file, int command) {
+    switch (command) {
+    case FS_COMMAND_ACTIVATE:
+        CARD_LockRom((u16)gFSRomLock.lockId);
+        return FS_RESULT_SUCCESS;
+    case FS_COMMAND_IDLE:
+        CARD_UnlockRom((u16)gFSRomLock.lockId);
+        return FS_RESULT_SUCCESS;
+    case FS_COMMAND_WRITEFILE:
+        return FS_RESULT_UNSUPPORTED;
     default:
-        return 8;
+        return FS_RESULT_PROC_UNKNOWN;
     }
 }
-

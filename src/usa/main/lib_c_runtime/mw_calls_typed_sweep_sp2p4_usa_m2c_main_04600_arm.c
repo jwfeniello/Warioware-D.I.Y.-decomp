@@ -2,22 +2,21 @@
 #define SkipExceptionRecordHeader main_020b6788_usa_m2c_sweep_sp2p4_byte
 #define DecodeUnsignedNumber target_020b4a08
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
- DecodeUnsignedNumber();
+extern u8 *DecodeUnsignedNumber(u8 *data, u32 *number);
 
-void SkipExceptionRecordHeader(u8 *arg0) {
-    s32 sp0;
-    u8 temp_r4;
-    void *temp_r0;
+#define RECORD_HAS_FRAME_POINTER 0x40
 
-    temp_r4 = *arg0;
-    temp_r0 = DecodeUnsignedNumber(((void *)arg0) + 2, &sp0);
-    if (!(temp_r4 & 0x40)) {
-        return;
+/* The list of ranges in an exception record, behind the description of the
+ * stack frame (see ReadFrameRecord). */
+u8 *SkipExceptionRecordHeader(u8 *record) {
+    u8 flags = *record;
+    u32 number;
+    u8 *data = DecodeUnsignedNumber(record + 2, &number);
+
+    if (!(flags & RECORD_HAS_FRAME_POINTER)) {
+        return data;
     }
-    DecodeUnsignedNumber(temp_r0, &sp0);
+    return DecodeUnsignedNumber(data, &number);
 }
-

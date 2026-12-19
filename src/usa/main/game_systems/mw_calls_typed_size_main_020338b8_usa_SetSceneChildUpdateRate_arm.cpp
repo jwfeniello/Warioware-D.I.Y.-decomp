@@ -3,7 +3,7 @@
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoCSprite target_020c0588
 #define GetDisplayChild target_0201168c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 
@@ -15,7 +15,7 @@ extern "C" {
 // RTTI of the list entry type and of the particle widget type.
 extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
 u8 *GetDisplayChild(u8 *, unsigned),
-    *DynamicCast(u8 *, const void *, const void *, int);
+    *__dynamic_cast(u8 *, const void *, const void *, int);
 }
 
 // Display slot 7: gives every particle widget a step of
@@ -26,7 +26,7 @@ extern "C" void SetMicrogameDisplayTempo(MicrogameDisplay *display, int tempo) {
   for (; i < *(unsigned *)(display->particles + LIST_COUNT); i++) {
     u8 *particle = GetDisplayChild(display->particles, i);
     if (particle)
-      particle = DynamicCast(particle, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+      particle = __dynamic_cast(particle, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     *(int *)(particle + PARTICLE_STEP) = step;
   }
 }

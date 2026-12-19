@@ -1,101 +1,105 @@
+/* GameSpy common: start of a SOAP request, and UTF-8 to 16 bit text. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define gsiExecuteSoap main_02053858_usa_m2c_abi_sweep_sp2p4_natural
+#define _UTF8ToUCS2ConversionLengthOnly main_02053c7c_usa_m2c_abi_sweep_sp2p4_natural
+#define UTF8ToUCS2StringAlloc main_02053cf8_usa_m2c_abi_sweep_sp2p4_natural
 #define gsimalloc target_020511fc
 #define gsifree target_0205122c
-#define gsiCoreExecuteTask target_020519dc
-#define gsiSoapTaskThink target_02053980
 #define gsiCoreCreateTask target_02051abc
+#define gsiCoreExecuteTask target_020519dc
 #define gsiSoapTaskExecute target_020539a4
+#define gsiSoapTaskThink target_02053980
+#define gsiSoapTaskCancel target_02053a40
+#define gsiSoapTaskCallback target_02053a78
+#define gsiSoapTaskCleanup target_02053a9c
+#define UTF8ToUCS2String target_02053c58
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/gamespy.h"
+
 #define NULL 0
 
-M2C_UNK gsifree();
-M2C_UNK gsiCoreExecuteTask();
-extern s32 target_02053c58();
-extern s32 target_02053c7c();
-s16 * gsimalloc();
-s32 gsiSoapTaskThink();
-s32 target_02053a9c();
-void * gsiCoreCreateTask();
-void gsiSoapTaskExecute();
-void target_02053a40();
-void target_02053a78();
+void *gsimalloc(unsigned int size);
+void gsifree(void *memory);
+GSTask *gsiCoreCreateTask(void);
+void gsiCoreExecuteTask(GSTask *task, unsigned int timeout);
+void gsiSoapTaskExecute(void *soap);
+int gsiSoapTaskThink(void *soap);
+void gsiSoapTaskCancel(void *soap);
+void gsiSoapTaskCallback(void *soap, int result);
+int gsiSoapTaskCleanup(void *soap);
+int UTF8ToUCS2String(const char *text, unsigned short *wide);
+int target_02053c7c(const char *text);  /* _UTF8ToUCS2ConversionLengthOnly */
 
-s16 * main_02053858_usa_m2c_abi_sweep_sp2p4_natural(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s16 *temp_r0;
-    void *temp_r0_2;
+/* Sends a SOAP request over HTTP as a core task; the callback gets the answer.
+ * Returns NULL without memory. */
+GSSoapTask *gsiExecuteSoap(const char *url, const char *service,
+                           GSXmlWriter *request,
+                           void (*callback)(int, GSXmlWriter *, GSXmlReader *, void *),
+                           void *userData)
+{
+    GSSoapTask *soap;
+    GSTask *task;
 
-    temp_r0 = gsimalloc(0x34);
-    if (temp_r0 == NULL) {
+    soap = gsimalloc(sizeof(GSSoapTask));
+    if (soap == NULL)
+        return NULL;
+    soap->callback = callback;
+    soap->customCallback = NULL;
+    soap->url = url;
+    soap->service = service;
+    soap->request = request;
+    soap->post = NULL;
+    soap->response = NULL;
+    soap->responseText = NULL;
+    soap->userData = userData;
+    soap->httpResult = GHTTPSuccess;
+    soap->completed = 0;
+    task = gsiCoreCreateTask();
+    if (task == NULL) {
+        gsifree(soap);
         return NULL;
     }
-    M2C_FIELD(temp_r0, s32 *, 0) = arg3;
-    M2C_FIELD(temp_r0, s32 *, 4) = 0;
-    M2C_FIELD(temp_r0, s32 *, 8) = arg0;
-    M2C_FIELD(temp_r0, s32 *, 0xC) = arg1;
-    M2C_FIELD(temp_r0, s32 *, 0x10) = arg2;
-    M2C_FIELD(temp_r0, s32 *, 0x1C) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x14) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x18) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x20) = arg4;
-    M2C_FIELD(temp_r0, s32 *, 0x2C) = 0;
-    M2C_FIELD(temp_r0, s32 *, 0x30) = 0;
-    temp_r0_2 = gsiCoreCreateTask();
-    if (temp_r0_2 == NULL) {
-        gsifree(temp_r0);
-        return NULL;
-    }
-    M2C_FIELD(temp_r0_2, void (**)(void *), 0x28) = target_02053a78;
-    M2C_FIELD(temp_r0_2, void (**)(void *), 0x24) = gsiSoapTaskExecute;
-    M2C_FIELD(temp_r0_2, s32 (**)(void *), 0x34) = gsiSoapTaskThink;
-    M2C_FIELD(temp_r0_2, s32 (**)(s16 *), 0x30) = target_02053a9c;
-    M2C_FIELD(temp_r0_2, void (**)(void *), 0x2C) = target_02053a40;
-    M2C_FIELD(temp_r0_2, s16 **, 0x20) = temp_r0;
-    M2C_FIELD(temp_r0, void **, 0x24) = temp_r0_2;
-    gsiCoreExecuteTask(temp_r0_2, 0);
-    return temp_r0;
+    task->callback = gsiSoapTaskCallback;
+    task->execute = gsiSoapTaskExecute;
+    task->think = gsiSoapTaskThink;
+    task->cleanup = gsiSoapTaskCleanup;
+    task->cancel = gsiSoapTaskCancel;
+    task->data = soap;
+    soap->task = task;
+    gsiCoreExecuteTask(task, 0);
+    return soap;
 }
 
-s32 main_02053c7c_usa_m2c_abi_sweep_sp2p4_natural(s8 *arg0) {
-    s32 var_r2;
-    s8 *var_r0;
-    u8 temp_r3;
+/* Number of 16 bit characters an UTF-8 text becomes. A broken sequence counts
+ * byte by byte. */
+int _UTF8ToUCS2ConversionLengthOnly(const char *text)
+{
+    const unsigned char *next = (const unsigned char *)text;
+    int length = 0;
 
-    var_r0 = arg0;
-    var_r2 = 0;
-    if (var_r0 == NULL) {
+    if (next == NULL)
         return 0;
+    while (*(const char *)next != 0) {
+        if ((next[0] & 0xE0) == 0xC0 && (next[1] & 0xC0) == 0x80)
+            next += 2;
+        else if ((next[0] & 0xF0) == 0xE0 && (next[1] & 0xC0) == 0x80 &&
+                 (next[2] & 0xC0) == 0x80)
+            next += 3;
+        else
+            next += 1;
+        length += 1;
     }
-    if (*var_r0 != 0) {
-        do {
-            temp_r3 = M2C_FIELD(var_r0, u8 *, 0);
-            if (((temp_r3 & 0xE0) == 0xC0) && ((M2C_FIELD(var_r0, u8 *, 1) & 0xC0) == 0x80)) {
-                var_r0 += 2;
-            } else if (((temp_r3 & 0xF0) == 0xE0) && ((M2C_FIELD(var_r0, u8 *, 1) & 0xC0) == 0x80) && ((M2C_FIELD(var_r0, u8 *, 2) & 0xC0) == 0x80)) {
-                var_r0 += 3;
-            } else {
-                var_r0 += 1;
-            }
-            var_r2 += 1;
-        } while (*var_r0 != 0);
-    }
-    return var_r2;
+    return length;
 }
 
-s16 * main_02053cf8_usa_m2c_abi_sweep_sp2p4_natural(u8 *arg0) {
-    s16 *temp_r0;
+/* Converts a text into newly allocated memory. */
+unsigned short *UTF8ToUCS2StringAlloc(const char *text)
+{
+    unsigned short *wide;
 
-    if (arg0 == NULL) {
+    if (text == NULL)
         return NULL;
-    }
-    temp_r0 = gsimalloc((target_02053c7c() + 1) * 2);
-    target_02053c58(arg0, temp_r0);
-    return temp_r0;
+    wide = gsimalloc((target_02053c7c(text) + 1) * 2);
+    UTF8ToUCS2String(text, wide);
+    return wide;
 }
-

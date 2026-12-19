@@ -1,9 +1,14 @@
+/* The C library's memcpy, for areas that do not overlap. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MemCopyBytes main_020a8c44_usa_indexed_structs
+#define memcpy main_020a8c44_usa_indexed_structs
 /* NAMES END */
-typedef unsigned int u32;
+char *memcpy(char *destination, char *source, unsigned int size) {
+    char *to = destination;
 
-typedef _Bool bool;
-
-char * MemCopyBytes(char *a0, char *a1, unsigned int a2)
-{char *dst=a0;if(a2){do{*dst++=*a1++;}while(--a2);}return a0;}
+    if (size) {
+        do {
+            *to++ = *source++;
+        } while (--size);
+    }
+    return destination;
+}

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FlipSelectionBufferHorizontally ov017_021f1474_usa_FlipEditorSelectionHorizontally_v0
-#define Copy32 target_02095540
+#define MIi_CpuCopy32 target_02095540
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
@@ -9,7 +9,7 @@ typedef unsigned char u8;
 
 extern "C" {
 u8 *AllocWithFlags(int size, int flags);
-void Copy32(const void *source, void *destination, unsigned size);
+void MIi_CpuCopy32(const void *source, void *destination, unsigned size);
 void FreeHeapLocked(void *block);
 }
 
@@ -27,7 +27,7 @@ extern "C" void FlipSelectionBufferHorizontally(GraphicsEditor *editor) {
   int x;
   u8 *row;
   int size = width * height;
-  rounded = ((size + 3) / 4) * 4; /* Copy32 copies whole words */
+  rounded = ((size + 3) / 4) * 4; /* MIi_CpuCopy32 copies whole words */
   flipped = AllocWithFlags(size, 0);
   for (y = 0; y < height; ++y) {
     x = 0; /* set before row: for (x = 0; ...) compiles differently */
@@ -35,6 +35,6 @@ extern "C" void FlipSelectionBufferHorizontally(GraphicsEditor *editor) {
     for (; x < width; ++x)
       flipped[y * width + width - 1 - x] = row[x];
   }
-  Copy32(flipped, editor->selectionPixels, rounded);
+  MIi_CpuCopy32(flipped, editor->selectionPixels, rounded);
   FreeHeapLocked(flipped);
 }

@@ -6,7 +6,7 @@
 #define SetMotionReverse target_0200ee2c
 #define gTypeInfoCDisplayObject target_020c0544
 #define gTypeInfoIMenuBase target_020c165c
-#define DynamicCast target_020b6384
+#define __dynamic_cast target_020b6384
 #define JumpObjectMotionToStart target_0200e47c
 #define RestartSpriteImageAnimation target_02011910
 #define SetEntryAnimation target_02011960
@@ -20,7 +20,7 @@ extern MusicCallback gNoCallback; /* empty callback */
 extern MusicCallback target_0220c3dc[]; /* callback table of the panel */
 extern s32 gTypeInfoCDisplayObject;
 extern s32 gTypeInfoIMenuBase;
-s32 DynamicCast(s32 *, void *, void *, s32);
+s32 __dynamic_cast(s32 *, void *, void *, s32);
 void JumpObjectMotionToStart(void *);
 void SetMotionReverse(void *, s32);
 void RestartSpriteImageAnimation(void *);
@@ -33,7 +33,7 @@ void LinkCastChildToSelfAndResetPos(SongGeneratorPanel *panel) {
 
     window = panel->parent;
     if (window != NULL) {
-        window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
+        window = (s32 *) __dynamic_cast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
     if (window == NULL) {
         return;

@@ -11,7 +11,7 @@
 #define GetTouchPosition target_020059b4
 #define SetEntryAnimation target_02011960
 #define ShowBarTextThenDefault target_02039814
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 
@@ -23,7 +23,7 @@ int IsSoundOptionFlag4Clear(ArrangementScene *, MusicWidget *), GetMessageString
     GetDisplayObjectX(MusicWidget *), GetShownSongTempo(ArrangementScene *);
 unsigned short *GetTouchPosition(u8 *);
 void SetEntryAnimation(MusicWidget *, int, int), ShowBarTextThenDefault(ArrangementScene *, int),
-    MemCopyAsm(u8 *, u8 *, int), PlaySoundEffect(MusicSound *, int);
+    MI_CpuCopy8(u8 *, u8 *, int), PlaySoundEffect(MusicSound *, int);
 }
 
 #define SOUND_GRAB 56
@@ -56,6 +56,6 @@ extern "C" void BeginSoundControlEdit(ArrangementScene *scene, MusicWidget *knob
   scene->flag1C5E0 = 0;
   scene->dragStartTempo = GetShownSongTempo(scene);
   scene->pickerSongSaved = 1;
-  MemCopyAsm(gMusicSong, scene->pickerSong, sizeof(MusicSong));
+  MI_CpuCopy8(gMusicSong, scene->pickerSong, sizeof(MusicSong));
   PlaySoundEffect(&scene->soundEffects, SOUND_GRAB);
 }

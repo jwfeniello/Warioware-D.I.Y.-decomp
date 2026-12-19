@@ -1,50 +1,57 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define sakeiSearchForRecordsFreeData main_02077d74_usa_typed
+#define sakeiGetMyRecordsFreeData main_02077e4c_usa_typed
+#define sakeiGetSpecificRecordsFreeData main_02077f54_usa_typed
 #define sakeSetGame main_02076540_usa_typed
+#define sakeiFreeOutputRecords target_02077b48
 #define strcpy target_020ab428
 /* NAMES END */
-typedef unsigned int u32;
+/* GameSpy sake: freeing the records a request returned, and the game's
+ * identity. */
+#include "wwdiy/net_stack.h"
 
-extern void target_02077b48();
+extern void sakeiFreeOutputRecords();
 extern void strcpy();
 
-void  main_02077d74_usa_typed(void *a1)
+/* Frees the output of each kind of request that returns records. */
+void sakeiSearchForRecordsFreeData(SakeRequest *request)
 {
-  int v1; 
-  int v2; 
+  SakeRecordsOutput *output;
+  SakeSearchForRecordsInput *input;
 
-  v1 = *((u32 *)a1 + 3);
-  v2 = *((u32 *)a1 + 2);
-  if ( v1 != 0 )
-    target_02077b48(*(u32 *)(v2 + 8), *(u32 *)v1, *(int **)(v1 + 4));
+  output = (SakeRecordsOutput *)request->output;
+  input = (SakeSearchForRecordsInput *)request->input;
+  if ( output != 0 )
+    sakeiFreeOutputRecords(input->fieldCount, output->recordCount, output->records);
 }
 
-void  main_02077e4c_usa_typed(void *a1)
+void sakeiGetMyRecordsFreeData(SakeRequest *request)
 {
-  int v1; 
-  int v2; 
+  SakeRecordsOutput *output;
+  SakeGetMyRecordsInput *input;
 
-  v1 = *((u32 *)a1 + 3);
-  v2 = *((u32 *)a1 + 2);
-  if ( v1 != 0 )
-    target_02077b48(*(u32 *)(v2 + 8), *(u32 *)v1, *(int **)(v1 + 4));
+  output = (SakeRecordsOutput *)request->output;
+  input = (SakeGetMyRecordsInput *)request->input;
+  if ( output != 0 )
+    sakeiFreeOutputRecords(input->fieldCount, output->recordCount, output->records);
 }
 
-void  main_02077f54_usa_typed(void *a1)
+void sakeiGetSpecificRecordsFreeData(SakeRequest *request)
 {
-  int v1; 
-  int v2; 
+  SakeRecordsOutput *output;
+  SakeGetSpecificRecordsInput *input;
 
-  v1 = *((u32 *)a1 + 3);
-  v2 = *((u32 *)a1 + 2);
-  if ( v1 != 0 )
-    target_02077b48(*(u32 *)(v2 + 16), *(u32 *)v1, *(int **)(v1 + 4));
+  output = (SakeRecordsOutput *)request->output;
+  input = (SakeGetSpecificRecordsInput *)request->input;
+  if ( output != 0 )
+    sakeiFreeOutputRecords(input->fieldCount, output->recordCount, output->records);
 }
 
-void  sakeSetGame(void *a1, int a2, int a3, int a4)
+/* Tells sake which game this is; needed before any request. */
+void sakeSetGame(SakeState *sake, char *gameName, int gameId, char *secretKey)
 {
-  strcpy((int)a1 + 4, a2);
-  strcpy((int)a1 + 24, a4);
-  *((u32 *)a1 + 5) = a3;
-  *(u32 *)a1 = 1;
+  strcpy(sake->gameName, gameName);
+  strcpy(sake->secretKey, secretKey);
+  sake->gameId = gameId;
+  sake->isGameAuthenticated = 1;
 }
-

@@ -1,23 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NNS_SndPlayerSetTrackPitch main_0208c3b0_usa_NNS_SndPlayerSetTrackPitch
-#define SetTrackParam0C target_02095f74
+#define SND_SetTrackPitch target_02095f74
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/nitro_libs.h"
 
-struct Player {
-    u8 data[60];
-    u8 playerNo;
-};
-struct Handle {
-    struct Player *player;
-};
-extern void SetTrackParam0C(int, u32, int);
+extern void SND_SetTrackPitch(int playerNo, u32 trackMask, int pitch);
 
-void NNS_SndPlayerSetTrackPitch(volatile struct Handle *handle, u16 trackMask,
-                                                  int value) {
+/* Bends the tracks in `trackMask`, in 1/64 semitones. */
+void NNS_SndPlayerSetTrackPitch(volatile SndHandle *handle, u16 trackMask, int pitch) {
     if (handle->player) {
-        SetTrackParam0C(handle->player->playerNo, trackMask, value);
+        SND_SetTrackPitch(handle->player->playerNo, trackMask, pitch);
     }
 }

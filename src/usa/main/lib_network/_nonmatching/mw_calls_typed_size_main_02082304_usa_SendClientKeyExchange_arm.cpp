@@ -1,108 +1,114 @@
+/* SSL: sending the secret the keys are made of. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define send_client_key_exchange main_02082304_usa_SendClientKeyExchange
+#define gCpsFree target_021cdb84
+#define gCpsAlloc target_021cdb58
 #define CPSi_big_from_char target_02084a50
 #define CPSi_TcpWrite2Raw target_0207e57c
 #define set_random target_02081e78
 #define send_client_key_exchange_data_020ba8c0 target_020ba8c0
-#define MemCopyAsm target_020956d8
+#define MI_CpuCopy8 target_020956d8
 #define enter_computebound target_0207fe70
 #define CPSi_big_power target_0208443c
 #define exit_computebound target_0207febc
 #define update_digest target_02081a2c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/net_stack.h"
 
-typedef u8 *(*AllocFunc)(u32);
-typedef void (*FreeFunc)(void *);
-extern "C" AllocFunc target_021cdb58;
-extern "C" FreeFunc target_021cdb84;
+typedef u8 *(*AllocFunction)(u32);
+typedef void (*FreeFunction)(void *);
+extern "C" AllocFunction gCpsAlloc;
+extern "C" FreeFunction gCpsFree;
 extern "C" u8 send_client_key_exchange_data_020ba8c0[];
-extern "C" void CPSi_TcpWrite2Raw(void *, u32, int, int, u8 *);
+extern "C" void CPSi_TcpWrite2Raw(void *, u32, int, int, CpsSocket *);
 extern "C" void set_random(u8 *, s32);
-extern "C" void MemCopyAsm(void *, void *, u32);
+extern "C" void MI_CpuCopy8(void *, void *, u32);
 extern "C" void CPSi_big_from_char(u16 *, void *, s32, s32);
 extern "C" u32 enter_computebound(void);
 extern "C" void CPSi_big_power(u16 *, u16 *, u16 *, s32, u16 *);
 extern "C" void exit_computebound(u32);
-extern "C" void update_digest(u8 *, u8 *, s32);
+extern "C" void update_digest(SslConnection *, u8 *, s32);
 
-extern "C" void send_client_key_exchange(u8 *conn)
+#define PREMASTER_SIZE 0x30
+
+/* Makes a random premaster secret, encrypts it with the server's RSA key
+ * (text: 0, 2, random bytes, 0, secret) and sends it. If the server asked for
+ * a certificate it gets the alert "no certificate" first. Draft: not retail's
+ * code. */
+extern "C" void send_client_key_exchange(CpsSocket *socket)
 {
-    u8 *self = *(u8 **)(conn + 0xc);
-    s32 k;
-    s32 words;
-    u8 *msg;
-    u16 *big;
-    u16 *a;
-    u16 *b;
-    u16 *c;
+    SslConnection *connection = socket->ssl;
+    s32 keyLength;
+    s32 digits;
+    u8 *text;
+    u16 *encrypted;
+    u16 *number;
+    u16 *exponent;
+    u16 *modulus;
+    u8 *record;
     u8 *out;
-    u8 *p;
-    u32 lock;
+    u32 oldPriority;
     s32 i;
 
-    if (self[0x5ac] != 0)
-        CPSi_TcpWrite2Raw(send_client_key_exchange_data_020ba8c0, 7, 0, 0, conn);
-    self[0] = 3;
-    self[1] = 0;
-    set_random(self + 2, 0x2e);
-    k = *(s32 *)(self + 0x594);
-    words = (s32)((u32)k << 1) / 2;
-    msg = target_021cdb58(k);
-    if (msg == 0) {
-        self[0x455] = 9;
+    if (connection->certificateRequested != 0)
+        CPSi_TcpWrite2Raw(send_client_key_exchange_data_020ba8c0, 7, 0, 0, socket);
+    connection->masterSecret[0] = 3;
+    connection->masterSecret[1] = 0;
+    set_random(connection->masterSecret + 2, PREMASTER_SIZE - 2);
+    keyLength = connection->modulusLength;
+    digits = (s32)((u32)keyLength << 1) / 2;
+    text = gCpsAlloc(keyLength);
+    if (text == 0) {
+        connection->state = SSL_STATE_ERROR;
         return;
     }
-    msg[0] = 0;
-    msg[1] = 2;
-    set_random(msg + 2, k - 0x33);
-    msg[k - 0x31] = 0;
-    MemCopyAsm(self, msg + k - 0x30, 0x30);
-    big = (u16 *)target_021cdb58(words << 3);
-    if (big == 0) {
-        target_021cdb84(msg);
-        self[0x455] = 9;
+    text[0] = 0;
+    text[1] = 2;
+    set_random(text + 2, keyLength - (PREMASTER_SIZE + 3));
+    text[keyLength - (PREMASTER_SIZE + 1)] = 0;
+    MI_CpuCopy8(connection, text + keyLength - PREMASTER_SIZE, PREMASTER_SIZE);
+    encrypted = (u16 *)gCpsAlloc(digits << 3);
+    if (encrypted == 0) {
+        gCpsFree(text);
+        connection->state = SSL_STATE_ERROR;
         return;
     }
-    a = big + words;
-    b = a + words;
-    c = b + words;
-    CPSi_big_from_char(a, msg, k, words);
-    CPSi_big_from_char(b, self + 0x598, *(s32 *)(self + 0x5a0), words);
-    CPSi_big_from_char(c, self + 0x494, k, words);
-    lock = enter_computebound();
-    CPSi_big_power(big, a, b, words, c);
-    exit_computebound(lock);
-    out = target_021cdb58(k + 0x49);
-    if (out == 0) {
-        target_021cdb84(msg);
-        target_021cdb84(big);
-        self[0x455] = 9;
+    number = encrypted + digits;
+    exponent = number + digits;
+    modulus = exponent + digits;
+    CPSi_big_from_char(number, text, keyLength, digits);
+    CPSi_big_from_char(exponent, connection->exponent, connection->exponentLength, digits);
+    CPSi_big_from_char(modulus, connection->modulus, keyLength, digits);
+    oldPriority = enter_computebound();
+    CPSi_big_power(encrypted, number, exponent, digits, modulus);
+    exit_computebound(oldPriority);
+    record = gCpsAlloc(keyLength + 0x49);
+    if (record == 0) {
+        gCpsFree(text);
+        gCpsFree(encrypted);
+        connection->state = SSL_STATE_ERROR;
         return;
     }
-    out[0] = 0x16;
-    out[1] = 3;
-    out[2] = 0;
-    out[3] = (u8)((k + 4) >> 8);
-    out[4] = (u8)(k + 4);
-    out[5] = 0x10;
-    out[6] = (u8)(k >> 16);
-    out[7] = (u8)(k >> 8);
-    out[8] = (u8)k;
-    p = out + 9;
-    if (k & 1) {
-        *p++ = (u8)big[k / 2];
+    record[0] = SSL_RECORD_HANDSHAKE;
+    record[1] = 3;
+    record[2] = 0;
+    record[3] = (u8)((keyLength + 4) >> 8);
+    record[4] = (u8)(keyLength + 4);
+    record[5] = SSL_MSG_CLIENT_KEY_EXCHANGE;
+    record[6] = (u8)(keyLength >> 16);
+    record[7] = (u8)(keyLength >> 8);
+    record[8] = (u8)keyLength;
+    out = record + 9;
+    if (keyLength & 1) {
+        *out++ = (u8)encrypted[keyLength / 2];
     }
-    for (i = k / 2 - 1; i >= 0; i--) {
-        *p++ = (u8)(big[i] >> 8);
-        *p++ = (u8)big[i];
+    for (i = keyLength / 2 - 1; i >= 0; i--) {
+        *out++ = (u8)(encrypted[i] >> 8);
+        *out++ = (u8)encrypted[i];
     }
-    CPSi_TcpWrite2Raw(out, k + 9, 0, 0, conn);
-    update_digest(self, out + 5, k + 4);
-    target_021cdb84(out);
-    target_021cdb84(big);
-    target_021cdb84(msg);
+    CPSi_TcpWrite2Raw(record, keyLength + 9, 0, 0, socket);
+    update_digest(connection, record + SSL_HEADER_SIZE, keyLength + 4);
+    gCpsFree(record);
+    gCpsFree(encrypted);
+    gCpsFree(text);
 }

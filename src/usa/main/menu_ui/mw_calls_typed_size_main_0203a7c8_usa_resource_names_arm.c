@@ -8,7 +8,7 @@
 #define gRandom target_01ffe200
 #define LoadMessageBank target_0200c2e0
 #define FreeMessageBank target_0200c390
-#define MemCopyBytes target_020a8c44
+#define memcpy target_020a8c44
 #define MemClear target_020b68d0
 /* NAMES END */
 typedef unsigned int u32;
@@ -23,7 +23,7 @@ extern u8 gRandom[];
 extern u8 gMessageBank[];
 extern void LoadMessageBank();
 extern void FreeMessageBank();
-extern void MemCopyBytes();
+extern void memcpy();
 extern void MemClear();
 
 #define RANDOM_BANK 55
@@ -64,6 +64,6 @@ void PickRandomMessageFromBank55(char *destination)
       buffer[CELL_BYTES * character + offset] = byte;
     }
   }
-  MemCopyBytes(destination, buffer, RANDOM_TEXT_CELLS * CELL_BYTES);
+  memcpy(destination, buffer, RANDOM_TEXT_CELLS * CELL_BYTES);
   FreeMessageBank((void *)gMessageBank, RANDOM_BANK);
 }

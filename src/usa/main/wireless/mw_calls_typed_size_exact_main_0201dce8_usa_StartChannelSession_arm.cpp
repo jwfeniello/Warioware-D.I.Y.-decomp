@@ -3,18 +3,18 @@
 #define GetMpTargetState target_0201e430
 #define IsMpStepPending target_0201e46c
 #define QueueMpStates target_0201e300
-#define DisableIrq target_02094b6c
-#define SetIrqDisableBit target_02094b80
-#define MemCopyAsm target_020956d8
+#define OS_DisableInterrupts target_02094b6c
+#define OS_RestoreInterrupts target_02094b80
+#define MI_CpuCopy8 target_020956d8
 /* NAMES END */
 #include "wwdiy/multiplayer.h"
 typedef unsigned char u8; typedef unsigned int u32;
 extern "C" int GetMpTargetState(MpMgr *);
 extern "C" int IsMpStepPending(MpMgr *);
 extern "C" void QueueMpStates(MpMgr *, int);
-extern "C" u32 DisableIrq(void);
-extern "C" void SetIrqDisableBit(u32);
-extern "C" void MemCopyAsm(const void *, void *, u32);
+extern "C" u32 OS_DisableInterrupts(void);
+extern "C" void OS_RestoreInterrupts(u32);
+extern "C" void MI_CpuCopy8(const void *, void *, u32);
 
 /* Starts a parent session: from an idle session with no step in progress,
  * queues the steps to MP_STATE_PARENT_MP. When they were queued, sets
@@ -27,15 +27,15 @@ extern "C" int StartMpParentSession(MpMgr *session, u32 value, u8 flag)
     if (GetMpTargetState(session) == MP_STATE_IDLE && IsMpStepPending(session) == 0) {
         QueueMpStates(session, MP_STATE_PARENT_MP);
         if (GetMpTargetState(session) == MP_STATE_PARENT_MP) {
-            volatile u32 irq = DisableIrq();
+            volatile u32 irq = OS_DisableInterrupts();
             session->parentMode = 1;
             session->sessionValue = value;
             session->field1A60 = flag;
             session->acceptingChildren = flag;
             *(u32 *)session->gameInfo = value;
             session->gameInfoChanged = 1;
-            MemCopyAsm(session->gameInfo, session->stagedGameInfo, MP_GAME_INFO_SIZE);
-            SetIrqDisableBit(irq);
+            MI_CpuCopy8(session->gameInfo, session->stagedGameInfo, MP_GAME_INFO_SIZE);
+            OS_RestoreInterrupts(irq);
             return 1;
         }
     }

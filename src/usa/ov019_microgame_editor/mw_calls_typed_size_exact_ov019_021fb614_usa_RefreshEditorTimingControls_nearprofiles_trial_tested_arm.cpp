@@ -2,7 +2,7 @@
 #define RefreshEditorRangeControls ov019_021fb614_usa_RefreshEditorTimingControls_v0
 #define SetEntryAnimation target_02011960
 #define UpdateEditorTimelineCounter target_021fb778
-#define Abs_020a7c48 target_020a7c48
+#define abs target_020a7c48
 #define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8;
@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern "C" {
 void SetEntryAnimation(EditorControl *, int, int),
     UpdateEditorTimelineCounter(MicrogameEditor *, EditorControl *cursor, EditorPanel *counter, int time);
-int Abs_020a7c48(int);
+int abs(int);
 /* data_021a2d24 + 0x28B2C is CurrentGame (021cb850), the game being
  * edited; the relocation names 021a2d24. */
 extern u8 gSaveManager[];
@@ -52,9 +52,9 @@ extern "C" void RefreshEditorRangeControls(MicrogameEditor *editor)
     UpdateEditorTimelineCounter(editor, &editor->timeRangeControls[5], &editor->rangeEndCounter, editor->areaRight);
     if (LONG_GAME() == 1) {
         ((EnabledBit *)&editor->rangeEndCounter.inputFlags)->enabled =
-            Abs_020a7c48(editor->areaLeft - editor->areaRight) >= 14;
+            abs(editor->areaLeft - editor->areaRight) >= 14;
     } else {
         ((EnabledBit *)&editor->rangeEndCounter.inputFlags)->enabled =
-            Abs_020a7c48(editor->areaLeft - editor->areaRight) >= 7;
+            abs(editor->areaLeft - editor->areaRight) >= 7;
     }
 }

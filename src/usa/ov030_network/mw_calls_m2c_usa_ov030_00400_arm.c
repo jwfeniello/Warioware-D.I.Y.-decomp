@@ -1,59 +1,74 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DWCi_SetMatchCnt ov030_02221b10_usa_m2c
+#define DWCi_IsSendableReliable ov030_02221dc0_usa_m2c
 #define DWCs_FlushSendPool ov030_02221be0_usa_m2c
+#define DWCi_InitTransport ov030_02221ffc_usa_m2c
+#define DWCi_GetMatchCnt ov030_02221b20_usa_m2c
+#define DWCi_SetMatchStatus ov030_02221b30_usa_m2c
 #define DWCi_QR2AddErrorCallback ov030_022214cc_usa_m2c
 #define DWCs_HasSendPoolSpace ov030_02221bc4_usa_m2c
+#define DWCi_ProcessNNFailure ov030_02221aa0_usa_m2c
+#define gMatchState target_02252a1c
+#define gTransport target_0225319c
 #define MI_CpuFill8 target_0209561c
 #define DWCi_StopMatching target_0221bebc
 #define DWCi_HandleQR2Error target_02221088
+#define DWCs_InitSendPool target_02221b44
 #define DWCs_FlushSendPoolWith target_02221bf4
+#define gSendPool target_02253194
 #define gt2Send target_0206c814
 #define DWCi_IsError target_02215b50
+#define DWC_IsValidAID target_02217860
 #define DWCi_IsValidAID target_02217ae4
 #define DWCs_GetRequiredHeaderSize target_02221fdc
+#define DWCs_GetSendState target_02222310
+#define DWCs_GetOutgoingBufferFreeSize target_0222272c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/dwc_core.h"
 
- MI_CpuFill8();
- DWCi_StopMatching();
- DWCi_HandleQR2Error();
- target_02221b44();
- DWCs_FlushSendPoolWith();
-extern M2C_UNK *target_02253194;
-extern s32 target_02221bc4();
-extern void *target_02252a1c;
-extern void *target_0225319c;
+/* Functions of this file are called by address: the check against the
+ * retail code needs it. */
+#define Call_DWCs_HasSendPoolSpace target_02221bc4
+#define Call_DWCi_GetMatchCnt target_02221b20
+
+void MI_CpuFill8();
+void DWCi_StopMatching();
+void DWCi_HandleQR2Error();
+void DWCs_InitSendPool();
+void DWCs_FlushSendPoolWith();
+extern SendPool gSendPool;
+extern s32 Call_DWCs_HasSendPoolSpace();
+extern MatchState gMatchState;
+extern Transport *gTransport;
 s32 gt2Send();
 s32 DWCi_IsError();
-s32 target_02217860();
+s32 DWC_IsValidAID();
 s32 DWCi_IsValidAID();
 s32 DWCs_GetRequiredHeaderSize();
-s32 target_02222310();
-s32 target_0222272c();
-void * target_02221b20();
+s32 DWCs_GetSendState();
+s32 DWCs_GetOutgoingBufferFreeSize();
+MatchControl *Call_DWCi_GetMatchCnt();
 
-void ov030_02221b10_usa_m2c(s32 arg0) {
-    M2C_FIELD(&target_02252a1c, s32 *, 4) = arg0;
+void DWCi_SetMatchCnt(MatchControl *control) {
+    gMatchState.control = control;
 }
 
-s32 ov030_02221dc0_usa_m2c(u8 arg0, s16 arg1) {
-    s32 temp_r4;
+/* Whether a message of a type (1: the game's) can be sent to a player now:
+ * he is connected, nothing is being sent and the header fits. */
+s32 DWCi_IsSendableReliable(u8 aid, s16 type) {
+    s32 freeSize;
 
-    if ((DWCi_IsError() != 0) || ((arg1 == 1) && (target_02217860(arg0) == 0)) || (DWCi_IsValidAID(arg0) == 0)) {
+    if ((DWCi_IsError() != 0) || ((type == 1) && (DWC_IsValidAID(aid) == 0)) || (DWCi_IsValidAID(aid) == 0)) {
         return 0;
     }
-    if (target_02222310(arg0) == 1) {
+    if (DWCs_GetSendState(aid) == 1) {
         return 0;
     }
-    temp_r4 = target_0222272c(arg0);
-    if (temp_r4 < DWCs_GetRequiredHeaderSize(arg1)) {
+    freeSize = DWCs_GetOutgoingBufferFreeSize(aid);
+    if (freeSize < DWCs_GetRequiredHeaderSize(type)) {
         return 0;
     }
-    if (target_02221bc4() != 0) {
+    if (Call_DWCs_HasSendPoolSpace() != 0) {
         return 1;
     }
     return 0;
@@ -63,46 +78,50 @@ void DWCs_FlushSendPool(void) {
     DWCs_FlushSendPoolWith(gt2Send);
 }
 
-void ov030_02221ffc_usa_m2c(void *arg0) {
-    target_0225319c = arg0;
-    MI_CpuFill8(arg0, 0, 0x614);
-    M2C_FIELD(target_0225319c, s16 *, 0x610) = 0x5B9;
-    target_02221b44();
+/* Clears the block for the transfers; messages go out in parts of at most
+ * 1465 bytes. */
+void DWCi_InitTransport(Transport *transport) {
+    gTransport = transport;
+    MI_CpuFill8(transport, 0, sizeof(Transport));
+    gTransport->sendSplitMax = 0x5B9;
+    DWCs_InitSendPool();
 }
 
-void * ov030_02221b20_usa_m2c(void) {
-    return M2C_FIELD(&target_02252a1c, void **, 4);
+MatchControl *DWCi_GetMatchCnt(void) {
+    return gMatchState.control;
 }
 
-void ov030_02221b30_usa_m2c(s32 arg0) {
-    M2C_FIELD(M2C_FIELD(&target_02252a1c, void **, 4), s32 *, 0x1A0) = arg0;
+void DWCi_SetMatchStatus(s32 state) {
+    gMatchState.control->state = state;
 }
 
 void DWCi_QR2AddErrorCallback(void) {
     DWCi_HandleQR2Error();
 }
 
+/* Up to 0x6000 bytes may wait to be sent. */
 s32 DWCs_HasSendPoolSpace(void) {
-    if ((s32) M2C_FIELD(&target_02253194, s32 *, 4) < 0x6000) {
+    if (gSendPool.size < 0x6000) {
         return 1;
     }
     return 0;
 }
 
-s32 ov030_02221aa0_usa_m2c(s32 arg0) {
-    void *temp_r0;
+/* Counts a NAT negotiation that failed: after 5, or at once when joining
+ * somebody's game, the matchmaking ends with -86420. */
+s32 DWCi_ProcessNNFailure(s32 ignoreError) {
+    MatchControl *match;
 
-    if (arg0 != 0) {
+    if (ignoreError != 0) {
         return 1;
     }
-    if (M2C_FIELD(target_02221b20(), u8 *, 0x15) != 3) {
-        temp_r0 = target_02221b20();
-        M2C_FIELD(temp_r0, u8 *, 0x17D) = (u8) (M2C_FIELD(temp_r0, u8 *, 0x17D) + 1);
+    if (Call_DWCi_GetMatchCnt()->matchType != MATCH_TYPE_SC_CLIENT) {
+        match = Call_DWCi_GetMatchCnt();
+        match->natNegFailureCount = (u8) (match->natNegFailureCount + 1);
     }
-    if ((M2C_FIELD(target_02221b20(), u8 *, 0x15) == 3) || ((u32) M2C_FIELD(target_02221b20(), u8 *, 0x17D) >= 5U)) {
-        DWCi_StopMatching(6U, 0xFFFEAE6C);
+    if ((Call_DWCi_GetMatchCnt()->matchType == MATCH_TYPE_SC_CLIENT) || ((u32) Call_DWCi_GetMatchCnt()->natNegFailureCount >= 5U)) {
+        DWCi_StopMatching(DWC_ERROR_NETWORK, 0xFFFEAE6C);      /* -86420 */
         return 0;
     }
     return 1;
 }
-

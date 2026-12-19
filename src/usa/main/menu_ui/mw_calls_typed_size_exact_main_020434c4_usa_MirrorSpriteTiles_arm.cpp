@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MirrorSpriteTiles main_020434c4_usa_MirrorSpriteTiles
-#define MemCopy32 target_020955c4
-#define MemFill32 target_02095568
+#define MIi_CpuCopyFast target_020955c4
+#define MIi_CpuClearFast target_02095568
 /* NAMES END */
 
 typedef unsigned char u8;
-extern "C" void MemCopy32(const u8 *, u8 *, unsigned);
-extern "C" void MemFill32(int, u8 *, unsigned);
+extern "C" void MIi_CpuCopyFast(const u8 *, u8 *, unsigned);
+extern "C" void MIi_CpuClearFast(int, u8 *, unsigned);
 /* One tile row of the tutorial balloon at `width` tiles for the right
  * speaker, the mirror image of CopyTileRowsAndClearPadding
  * (FillScenePanelCanvasRows): the balloon's right end tile (src +
@@ -25,7 +25,7 @@ extern "C" void MirrorSpriteTiles(u8 *dest, const u8 *src, int leftOffset, int r
   int pos[2]; /* pos[0] = row, pos[1] = column */
   if (width > 3)
   {
-    MemCopy32((src + sourceLeft) + 32, dest + middleOffset, 32);
+    MIi_CpuCopyFast((src + sourceLeft) + 32, dest + middleOffset, 32);
   }
   pos[0] = 0;
   readLeft = src + sourceLeft;
@@ -54,6 +54,6 @@ extern "C" void MirrorSpriteTiles(u8 *dest, const u8 *src, int leftOffset, int r
   if (tail > 0)
   {
     int tiles = 8 - tail;
-    MemFill32(0, (dest + leftOffset) - (tiles * 32), tiles * 32);
+    MIi_CpuClearFast(0, (dest + leftOffset) - (tiles * 32), tiles * 32);
   }
 }

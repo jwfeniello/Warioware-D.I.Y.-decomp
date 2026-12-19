@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08B_021f75ac ov017_021f75ac_usa_idavirtual
+#define DrawSceneControls_021f75ac ov017_021f75ac_usa_idavirtual
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -20,7 +20,7 @@ struct VirtualInterface0 {
 };
 
 /* Calls virtual slot 8 of the object screen's own control (at 0x38). */
-extern "C" void CallMember38Virtual08B_021f75ac(GraphicsObjectMenu *menu)
+extern "C" void DrawSceneControls_021f75ac(GraphicsObjectMenu *menu)
 {
   ((VirtualInterface0 *)&menu->vtable38)->invoke();
 }

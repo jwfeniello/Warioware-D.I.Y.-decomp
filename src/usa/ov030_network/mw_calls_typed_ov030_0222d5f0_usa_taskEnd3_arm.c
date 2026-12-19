@@ -1,30 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define keyboard10_taskEnd3 ov030_0222d5f0_usa_taskEnd3
-#define DisplaySetupRow target_0222d038
-#define DWCi_TSKlChangeFunc target_02244c20
+#define keyboard10_disp target_0222d038
 #define keyboard10_taskEnd4 target_0222d660
+#define gDwcUtilNumberPad target_022556c0
+#define DWCi_TSKlChangeFunc target_02244c20
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/dwc_util.h"
 
-extern void *target_022556c0;
-extern void DisplaySetupRow(int, int);
-extern void DWCi_TSKlChangeFunc(void *, void *);
-extern void keyboard10_taskEnd4(void);
+void keyboard10_disp(int row, int y);
+void keyboard10_taskEnd4(DwcUtilTask *task);
 
-struct Oam {
-    u32 attr;
-};
-
-static inline void getPos(const struct Oam *obj, u32 *x, u32 *y) {
-    *x = (obj->attr & 33488896U) >> 16;
-    *y = obj->attr & 255U;
+/* Where a sprite is. */
+static inline void getPos(const DwcUtilSprite *sprite, u32 *x, u32 *y) {
+    *x = DWC_UTIL_SPRITE_X(sprite);
+    *y = DWC_UTIL_SPRITE_Y(sprite);
 }
 
-void keyboard10_taskEnd3(void *task) {
+/* Task: row 1 of the number pad moves down out of the screen, then row 0 starts. */
+void keyboard10_taskEnd3(DwcUtilTask *task) {
     int x, y;
-    getPos(*(struct Oam **)((char *)target_022556c0 + 28), (u32 *)&x, (u32 *)&y);
+
+    getPos(gDwcUtilNumberPad->keys[3], (u32 *)&x, (u32 *)&y);
     y += 12;
-    DisplaySetupRow(1, y);
+    keyboard10_disp(1, y);
     if (y >= 192)
         DWCi_TSKlChangeFunc(task, keyboard10_taskEnd4);
 }
