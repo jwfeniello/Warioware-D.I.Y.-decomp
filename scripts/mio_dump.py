@@ -15,9 +15,7 @@ to the file) holding:
 The colours are the game's own: Menu/Misc/BNorm.NCLR from the ROM when it can
 be found (--rom, or orig/usa/game.nds), else a copy of it below.
 
-Layouts: include/wwdiy/save.h (header), include/wwdiy/microgame.h and
-docs/microgame_engine.md (games), docs/diy_music_format.md (music),
-docs/game_menus.md "Comic maker home" (comics).
+The format is in docs/mio_format.md.
 """
 import os
 import struct

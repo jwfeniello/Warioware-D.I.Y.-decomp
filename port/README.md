@@ -38,7 +38,8 @@ the first empty slot of its shelf and is saved at once; a shelf already open
 shows it the next time it is opened. An item already on its shelf is skipped.
 F7 exports every creation on the shelves to `mio_export\games`,
 `mio_export\records` and `mio_export\comics` next to the ROM. A .mio file is
-the creation's block of the save as it is (`runtime/mio.c`).
+the creation's block of the save as it is (`runtime/mio.c`); the format is in
+[docs/mio_format.md](../docs/mio_format.md).
 `python scripts/mio_dump.py FILE.mio [FOLDER ...] [-o OUTDIR]` unpacks .mio
 files into readable ones: a game's background, thumbnail and object art as
 PNGs, its rules and win conditions as text, and its music as MIDI; a record's
