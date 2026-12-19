@@ -8,6 +8,7 @@
 #define IsKeyboardOriginalBlank target_0203cdd0
 #define DrawKeyboardText target_0203c5c4
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define gFont target_021a0a38
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -28,7 +29,7 @@ extern "C" void PlaySoundEffect(u8 *, int);
 extern "C" int IsBlankChar(Keyboard *, u8 *);
 /* RTTI of CSprite and of the control class the handlers get. */
 extern "C" u8 gTypeInfoCDisplayObject[];
-extern "C" u8 target_020c0588[];
+extern "C" u8 gTypeInfoCSprite[];
 extern "C" u8 gFont[];
 
 /* The OK button's press handler. Shows the button pressed, then fills the
@@ -42,7 +43,7 @@ extern "C" u8 gFont[];
  * KEYBOARD_SOUND_OK either way. */
 extern "C" void PressKeyboardOk(Keyboard *keyboard, u8 *source) {
   if (source != 0)
-    source = DynamicCast(source, gTypeInfoCDisplayObject, target_020c0588, -1);
+    source = DynamicCast(source, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   SetSpriteAnimationIndex(((MenuSprite *)source)->image, (s16)(keyboard->okAnimation + 1));
 
   for (int i = 0; i < keyboard->length; i++) {

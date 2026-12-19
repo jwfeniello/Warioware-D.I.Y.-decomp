@@ -1,50 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckTransferChoiceResult ov005_021fea1c_usa_CheckTransferChoiceResult
+#define HasPartnerAccepted ov005_021fea1c_usa_CheckTransferChoiceResult
 #define gNoCallback target_020bfc00
-#define HandleTransferPromptChoiceState target_021fe940
+#define AreHandlesDone target_021fe940
 #define StopSoundEffect target_02005bb0
-#define ReadTransferSelectionAndReply target_021e5a34
-#define gMpMgr target_021a2b34
-#define IsTransferChannelIdle target_021ff5a0
-#define HasTransferChannelResult target_0201dc60
-#define ConfigureTransferPrompt target_021fff34
-#define SetTransferChannelByte target_0220137c
-#define RegisterTransferChannelItem target_021e9e20
-#define RequestTransferChannelItem target_021ff748
-#define SetTransferChoiceFlags target_0201de60
-#define UpdateTransferChannelInfo target_021ff8f0
+#define ReadPartnerCommand target_021e5a34
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern u8 *gMpMgr;
-extern MemberCallbackRecord target_02204fa0[], gNoCallback;
-int HandleTransferPromptChoiceState(u8 *, int, int, int), IsTransferChannelIdle(u8 *),
-    HasTransferChannelResult(u8 *);
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StopSoundEffect(u8 *, int), SetTransferChannelByte(u8 *), RegisterTransferChannelItem(u8 *),
-    RequestTransferChannelItem(u8 *, int);
-}
-extern "C" {
-void SetTransferChoiceFlags(u8 *), UpdateTransferChannelInfo(u8 *);
-int ReadTransferSelectionAndReply(u8 *, int);
+extern SceneCallback gCenterSteps[], gNoCallback;
+int AreHandlesDone(CenterScene *, int commands, int send, int receive);
+void StopSoundEffect(unsigned char *, int);
+int ReadPartnerCommand(CenterLink *, int again);
 }
 
-extern "C" int CheckTransferChoiceResult(u8 *s, int close,
-                                                            int mode,
-                                                            int check) {
-  if (HandleTransferPromptChoiceState(s, 1, mode, check)) {
-    if (check) {
-      int state = ReadTransferSelectionAndReply(*(u8 **)(s + 0x28e7c), 1);
-      if (state == 3)
+/* Whether the partner has answered yes. `send` also waits until the own answer
+ * has gone out; `receive` 0 only waits for that. On a no, the window closes
+ * and ShowRefusedByPartner follows when `closes` is set; otherwise a no counts
+ * as an answer, too. */
+extern "C" int HasPartnerAccepted(CenterScene *scene, int closes, int send, int receive) {
+  if (AreHandlesDone(scene, 1, send, receive)) {
+    if (receive) {
+      int command = ReadPartnerCommand(scene->link, 1);
+      if (command == CENTER_LINK_YES)
         return 1;
-      if (state == 4) {
-        if (close) {
-          StopSoundEffect(s + 0x4bb80, 15);
-          MemberCallbackRecord action = target_02204fa0[39];
-          action.encodedThisAdjustment -= 112;
-          *(MemberCallbackRecord *)(s + 0x158) = action;
-          *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
+      if (command == CENTER_LINK_NO) {
+        if (closes) {
+          StopSoundEffect(scene->soundA, 15);
+          SceneCallback onClose = gCenterSteps[39] /* ShowRefusedByPartner */;
+          onClose.adjust -= SCENE_CALLBACK_ADJUST;
+          scene->base.onClose = onClose;
+          scene->requestStep = gNoCallback;
         } else
           return 1;
       }

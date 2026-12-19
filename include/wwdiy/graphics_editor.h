@@ -596,7 +596,7 @@ typedef struct GraphicsEditor {
     unsigned char brushPanelShown;       /* 0x1CDA5 */
     unsigned char brushPanelSetting;     /* 0x1CDA6 copied to brushPanelShown by RefreshGraphicsEditorState */
     unsigned char patternTiled;          /* 0x1CDA7 toggled by TogglePatternTilingButton; while set in a 16x16
-                                          *         piece edit, DrawGraphicsCanvasBorder (021f311c) repeats
+                                          *         piece edit, ShowEditedImageOnSubScreen (021f311c) repeats
                                           *         the piece over the screen */
     unsigned char animationPlaying;      /* 0x1CDA8 toggled by ToggleAnimationPlayback, which refuses for a
                                           *         one-frame animation; probably plays the animation.

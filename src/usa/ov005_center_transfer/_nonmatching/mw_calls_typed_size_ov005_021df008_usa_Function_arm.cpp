@@ -1,352 +1,366 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructSpriteB target_02011758
-#define ConstructArrayElements target_020b5f70
-#define DestructSprite target_02012898
-#define ConstructWithVtable_021def14 target_021def14
+#define ConstructCenterScene ov005_021df008_usa_Function
+#define ConstructCenterList target_021def14
 #define ConstructTilemap target_02008c18
+#define ConstructSpriteB target_02011758
 #define ConstructDisplayObjectB target_0200dcd0
 #define ConstructImageBuffer target_01ff81c4
-#define DestructShelfMedia target_0203d6e4
+#define ConstructArrayElements target_020b5f70
 #define InitSoundHandle target_02005b54
-#define DestructTilemap target_02008c44
 #define ConstructSavingWindow target_02039e10
-#define ConstructShelfMedia target_0203d4f4
 #define AllocWithFlags target_02002730
+#define DestructSprite target_02012898
+#define DestructShelfMedia target_0203d6e4
 #define OS_GetMacAddress target_02094c8c
 #define ExpandTextMarkers target_0200c084
+#define gCenterVtables target_02206464
+#define gCenterVtable target_02206e84
+#define gCenterControlVtable target_02206ee4
+#define gCenterTaskVtable target_02206f54
+#define DestructTilemap target_02008c44
 #define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
+#define ConstructShelfMedia target_0203d4f4
 #define ConstructShelf target_0203d560
 #define ConstructCaseBase target_02040814
-#define ConstructTransferPanelState target_021def48
+#define ConstructCenterLink target_021def48
 #define ConstructTask target_0200138c
 #define OperatorNew target_02002840
 #define InitTextStringBuffer target_0200c034
 #define MI_CpuFill8 target_0209561c
 #define ClearQuad_021deefc target_021deefc
-#define ReplaceOwnedObject_021dfba8 target_021dfba8
+#define ReplaceCenterLink target_021dfba8
 /* NAMES END */
+#include "wwdiy/center.h"
 typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-
-typedef unsigned int uint;
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" M2C_UNK ** ConstructDisplayObjectB(...);
-extern "C" M2C_UNK ** ConstructWithVtable_021def14(...);
-extern "C" s32 DestructSprite(...);
-extern "C" s32 DestructShelfMedia(...);
-extern "C" s32 OS_GetMacAddress(...);
-extern "C" s8 * ExpandTextMarkers(...);
-extern "C" u8 target_02206464[];
-extern "C" u8 target_02206e84[];
-extern "C" u8 target_02206ee4[];
-extern "C" u8 target_02206f54[];
-extern "C" u8 target_022082b0[];
-extern "C" void * InitSoundHandle(...);
-extern "C" void * DestructTilemap(...);
-extern "C" void * ConstructSpriteB(...);
-extern "C" void * ConstructDisplayFade(...);
-extern "C" void * ConstructSceneBase(...);
-extern "C" void * ConstructSavingWindow(...);
-extern "C" void * ConstructShelfMedia(...);
-extern "C" void * ConstructShelf(...);
-extern "C" void * ConstructCaseBase(...);
-extern "C" void * ConstructTransferPanelState(...);
-extern "C" void ConstructImageBuffer(...);
-extern "C" void ConstructTask(...);
-extern "C" u32 AllocWithFlags(...);
-extern "C" void *OperatorNew(...);
-extern "C" void ConstructTilemap(...);
-extern "C" void InitTextStringBuffer(...);
-extern "C" void MI_CpuFill8(...);
-extern "C" void ConstructArrayElements(...);
-extern "C" void ClearQuad_021deefc(...);
-extern "C" void ReplaceOwnedObject_021dfba8(...);
-
-extern "C" undefined * ov005_021df008_usa_Function(undefined *arg0)
-
-{
-  undefined *arg0_00;
-  undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  undefined *puVar4;
-  undefined1 auStack_1c [8];
-  
-  ConstructTask(arg0 + 0x4bb9c);
-  ConstructSceneBase(arg0,(undefined *)((u32)target_02206464));
-  *(undefined4 *)arg0 = ((u32)target_02206e84);
-  *(undefined4 *)(arg0 + 0x4bb9c) = ((u32)target_02206f54);
-  *(undefined4 *)(arg0 + 0x38) = ((u32)target_02206ee4);
-  puVar4 = arg0 + 0x24c8;
-  do {
-    ClearQuad_021deefc(puVar4);
-    puVar4 = puVar4 + 0x10;
-  } while (puVar4 < arg0 + 0x2528);
-  *(undefined4 *)(arg0 + 0x2528) = 0;
-  *(undefined4 *)(arg0 + 0x252c) = 0;
-  arg0[0x2530] = 0;
-  *(undefined4 *)(arg0 + 0x2534) = 0;
-  arg0[0x2538] = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x253c))) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x2544))) = 0;
-  arg0[0x254c] = 0;
-  arg0[0x254d] = 0;
-  arg0[0x254e] = 0;
-  arg0[0x254f] = 0;
-  arg0[0x2550] = 0;
-  arg0[0x2551] = 1;
-  *(undefined4 *)(arg0 + 0x2554) = 0;
-  *(undefined4 *)(arg0 + 0x2558) = 0;
-  *(undefined4 *)(arg0 + 0x255c) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x2560))) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x2568))) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x2570))) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x2578))) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x2580))) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x2588))) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x2590))) = 0;
-  arg0[0x25a0] = 0;
-  arg0[0x25a1] = 0;
-  *(undefined4 *)(arg0 + 0x25a4) = 0;
-  arg0[0x25a8] = 0;
-  arg0[0x25a9] = 0;
-  arg0[0x25aa] = 0;
-  arg0[0x25ab] = 0;
-  arg0[0x25ac] = 0;
-  arg0[0x25ad] = 0;
-  arg0[0x25ae] = 0;
-  arg0[0x25af] = 0;
-  *(undefined4 *)(arg0 + 0x25b0) = 0;
-  arg0[0x25b4] = 0;
-  arg0[0x25b5] = 0;
-  *(undefined4 *)(arg0 + 0x25b8) = 0;
-  *(undefined4 *)(arg0 + 0x25bc) = 0;
-  *(undefined4 *)(arg0 + 0x25c0) = 0;
-  *(undefined4 *)(arg0 + 0x25c4) = 0;
-  *(undefined4 *)(arg0 + 0x25c8) = 0;
-  *(undefined4 *)(arg0 + 0x25cc) = 0;
-  *(undefined4 *)(arg0 + 0x25d0) = 0;
-  *(undefined4 *)(arg0 + 0x25d4) = 0;
-  *(undefined4 *)(arg0 + 0x25d8) = 0;
-  arg0[0x25dc] = 0;
-  arg0[0x25dd] = 0;
-  arg0[0x25de] = 1;
-  arg0[0x25df] = 0;
-  *(undefined4 *)(arg0 + 0x25e0) = 0;
-  *(undefined4 *)(arg0 + 0x25e4) = 0;
-  *(undefined4 *)(arg0 + 0x25e8) = 0;
-  *(undefined4 *)(arg0 + 0x25ec) = 0;
-  *(undefined4 *)(arg0 + 0x25f0) = 0;
-  arg0[0x25f4] = 0;
-  arg0[0x25f5] = 0;
-  arg0[0x25f6] = 0;
-  arg0[0x25f7] = 0;
-  *(undefined4 *)(arg0 + 0x25f8) = 0;
-  *(undefined4 *)(arg0 + 0x25fc) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x2600))) = 0;
-  *(undefined4 *)(arg0 + 0x2608) = 0;
-  *(undefined4 *)(arg0 + 0x260c) = 0;
-  *(undefined4 *)(arg0 + 0x2610) = 0;
-  *(undefined4 *)(arg0 + 0x2614) = 0;
-  *(undefined4 *)(arg0 + 0x2618) = 0;
-  arg0[0x261c] = 0;
-  arg0[0x261d] = 0;
-  arg0[0x261e] = 0;
-  arg0[0x261f] = 0;
-  arg0[0x2620] = 0;
-  arg0[0x2621] = 0;
-  ConstructWithVtable_021def14(arg0 + 0x262c);
-  ConstructWithVtable_021def14(arg0 + 0x2704);
-  ConstructArrayElements((int)(arg0 + 0x27dc),7,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x31ec);
-  ConstructArrayElements((int)(arg0 + 0x32c4),3,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x3714);
-  ConstructArrayElements((int)(arg0 + 0x37ec),2,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0x3acc),4,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0x408c),3,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x44dc);
-  ConstructArrayElements((int)(arg0 + 0x45b4),3,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x4a04);
-  ConstructArrayElements((int)(arg0 + 0x4adc),0x17,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x6bec);
-  ConstructWithVtable_021def14(arg0 + 0x6cc4);
-  ConstructWithVtable_021def14(arg0 + 0x6d9c);
-  ConstructArrayElements((int)(arg0 + 0x6e74),0x1a,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x93d4);
-  ConstructArrayElements((int)(arg0 + 0x94ac),4,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x9a6c);
-  ConstructArrayElements((int)(arg0 + 0x9b44),5,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0xa274),5,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0xa9a4),10,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0xb804),0x1e,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0xe324);
-  ConstructArrayElements((int)(arg0 + 0xe3fc),10,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0xf25c),10,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x100bc);
-  ConstructArrayElements((int)(arg0 + 0x10194),2,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x10474);
-  ConstructArrayElements((int)(arg0 + 0x1054c),3,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0x1099c),6,0x174,ConstructShelfMedia,((u32)DestructShelfMedia));
-  ConstructArrayElements((int)(arg0 + 0x11254),6,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x11af4);
-  ConstructArrayElements((int)(arg0 + 0x11bcc),0x18,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x13e4c);
-  ConstructArrayElements((int)(arg0 + 0x13f24),4,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x144e4);
-  ConstructWithVtable_021def14(arg0 + 0x145bc);
-  ConstructArrayElements((int)(arg0 + 0x14694),8,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0x15214),8,0x174,ConstructShelfMedia,((u32)DestructShelfMedia));
-  ConstructArrayElements((int)(arg0 + 0x15db4),8,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0x16934),8,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructWithVtable_021def14(arg0 + 0x174b4);
-  ConstructArrayElements((int)(arg0 + 0x1758c),8,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructSpriteB(arg0 + 0x1810c);
-  ConstructWithVtable_021def14(arg0 + 0x1827c);
-  ConstructSpriteB(arg0 + 0x18354);
-  ConstructSpriteB(arg0 + 0x184c4);
-  ConstructWithVtable_021def14(arg0 + 0x18634);
-  ConstructWithVtable_021def14(arg0 + 0x1870c);
-  ConstructArrayElements((int)(arg0 + 0x187e4),3,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0x18c34),3,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructSpriteB(arg0 + 0x19084);
-  ConstructShelf(arg0 + 0x191f4);
-  *(undefined4 *)(arg0 + 0x22bd8) = 0;
-  ConstructCaseBase(arg0 + 0x22bdc);
-  ConstructArrayElements((int)(arg0 + 0x22e98),0x24,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructSpriteB(arg0 + 0x26258);
-  ConstructSpriteB(arg0 + 0x263c8);
-  ConstructWithVtable_021def14(arg0 + 0x26538);
-  ConstructArrayElements((int)(arg0 + 0x26610),0xc,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructSavingWindow(arg0 + 0x27750);
-  ConstructSavingWindow(arg0 + 0x278e0);
-  ConstructArrayElements((int)(arg0 + 0x27a70),3,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructArrayElements((int)(arg0 + 0x27ec0),4,0x170,ConstructSpriteB,((u32)DestructSprite));
-  ConstructDisplayObjectB(arg0 + 0x28480);
-  ConstructDisplayObjectB(arg0 + 0x28548);
-  ConstructDisplayObjectB(arg0 + 0x28610);
-  ConstructDisplayObjectB(arg0 + 0x286d8);
-  ConstructDisplayFade(arg0 + 0x287a0);
-  ConstructArrayElements((int)(arg0 + 0x2887c),4,0x14,ConstructTilemap,((u32)DestructTilemap));
-  ConstructArrayElements((int)(arg0 + 0x288cc),0x1a,0x14,ConstructTilemap,((u32)DestructTilemap));
-  ConstructTilemap(arg0 + 0x28ad4);
-  ConstructTilemap(arg0 + 0x28ae8);
-  ConstructTilemap(arg0 + 0x28afc);
-  ConstructTilemap(arg0 + 0x28b10);
-  ConstructTilemap(arg0 + 0x28b24);
-  ConstructTilemap(arg0 + 0x28b38);
-  ConstructTilemap(arg0 + 0x28b4c);
-  ConstructTilemap(arg0 + 0x28b60);
-  ConstructTilemap(arg0 + 0x28b74);
-  ConstructImageBuffer(arg0 + 0x28b88);
-  ConstructImageBuffer(arg0 + 0x28bd8);
-  ConstructImageBuffer(arg0 + 0x28c28);
-  ConstructImageBuffer(arg0 + 0x28c78);
-  InitTextStringBuffer(arg0 + 0x28cc8);
-  *(undefined4 *)(arg0 + 0x28d14) = 3;
-  *(undefined4 *)(arg0 + 0x28d18) = 0;
-  *(undefined4 *)(arg0 + 0x28d1c) = 0;
-  *(undefined4 *)(arg0 + 0x28d20) = 0;
-  arg0[0x28d2c] = 0;
-  *(undefined4 *)(arg0 + 0x28d30) = 0;
-  arg0[0x28d34] = 1;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x28d38))) = 0;
-  *(undefined4 *)(arg0 + 0x28d40) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x28d44))) = 0;
-  *(undefined4 *)(arg0 + 0x28d4c) = 0;
-  *(undefined4 *)(arg0 + 0x28d50) = 0;
-  *(undefined4 *)(arg0 + 0x28e0c) = 0;
-  arg0[0x28e10] = 0;
-  arg0[0x28e11] = 0;
-  arg0[0x28e12] = 0;
-  *(undefined4 *)(arg0 + 0x28e14) = 3;
-  *(undefined4 *)(arg0 + 0x28e18) = 0;
-  *(undefined4 *)(arg0 + 0x28e1c) = 0;
-  *(undefined4 *)(arg0 + 0x28e20) = 3;
-  *(undefined4 *)(arg0 + 0x28e24) = 0;
-  *(undefined4 *)(arg0 + 0x28e28) = 0;
-  *(undefined4 *)(arg0 + 0x28e2c) = 0;
-  *(undefined4 *)(arg0 + 0x28e30) = 3;
-  *(undefined4 *)(arg0 + 0x28e34) = 0;
-  arg0[0x28e38] = 0;
-  *(undefined4 *)(arg0 + 0x28e3c) = 0;
-  arg0[0x28e40] = 0;
-  arg0[0x28e41] = 0;
-  arg0[0x28e42] = 0;
-  *(undefined4 *)(arg0 + 0x28e44) = 0;
-  *(undefined4 *)(arg0 + 0x28e48) = 0;
-  *(undefined4 *)(arg0 + 0x28e4c) = 0;
-  *(undefined4 *)(arg0 + 0x28e50) = 0;
-  *(undefined4 *)(arg0 + 0x28e54) = 0;
-  *(undefined4 *)(arg0 + 0x28e58) = 0;
-  *(undefined4 *)(arg0 + 0x28e5c) = 0;
-  arg0[0x28e60] = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x28e64))) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x28e6c))) = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x28e74))) = 0;
-  *(undefined4 *)(arg0 + 0x28e7c) = 0;
-  arg0[0x28e80] = 0;
-  arg0[0x28e81] = 0;
-  arg0[0x28e82] = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x28e84))) = 0;
-  arg0[0x28e8c] = 0;
-  arg0[0x28e8d] = 0;
-  *(undefined4 *)(arg0 + 0x28e90) = 0;
-  arg0[0x28e94] = 0;
-  arg0[0x28e95] = 0;
-  *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + 0x28e98))) = 0;
-  arg0[0x28ea0] = 0;
-  arg0[0x28ea1] = 0;
-  *(undefined **)(arg0 + 0x39fa4) = arg0 + 0x28ea4;
-  *(undefined4 *)(arg0 + 0x39fa8) = 0;
-  *(undefined4 *)(arg0 + 0x39fac) = 0;
-  *(undefined4 *)(arg0 + 0x39fb0) = 0;
-  *(undefined4 *)(arg0 + 0x4b1a8) = 0;
-  *(undefined4 *)(arg0 + 0x4b1ac) = 0;
-  *(undefined4 *)(arg0 + 0x4b1b0) = 0;
-  *(undefined4 *)(arg0 + 0x4b1b4) = 0;
-  *(undefined4 *)(arg0 + 0x4b1b8) = 0;
-  arg0[0x4ba7c] = 0;
-  InitSoundHandle(arg0 + 0x4bb80);
-  InitSoundHandle(arg0 + 0x4bb88);
-  *(undefined4 *)(arg0 + 0x4bb90) = 0;
-  *(undefined4 *)(arg0 + 0x4bb94) = 0;
-  arg0[0x4bb98] = 0;
-  iVar2 = 0;
-  do {
-    iVar3 = iVar2 + 1;
-    *reinterpret_cast<Callback *>(&(*(undefined4 *)(arg0 + iVar2 * 8 + 0x28d54))) = 0;
-    iVar2 = iVar3;
-  } while (iVar3 < 0x17);
-  arg0_00 = (undefined *)OperatorNew(0x128);
-  puVar4 = arg0_00;
-  if (arg0_00 != (undefined *)0x0) {
-    puVar4 = (unsigned char *)(ConstructTransferPanelState(arg0_00));
-  }
-  ReplaceOwnedObject_021dfba8(arg0 + 0x28e7c,puVar4);
-  MI_CpuFill8(*(uint *)(arg0 + 0x39fa4),0,0x11100);
-  *(undefined4 *)(arg0 + 0x39fac) = AllocWithFlags(0x20,0);
-  *(undefined4 *)(arg0 + 0x39fb0) = AllocWithFlags(0x20,0);
-  ExpandTextMarkers(arg0 + 0x28cc8,(undefined *)((u32)target_022082b0));
-  iVar2 = 0;
-  do {
-    iVar3 = iVar2 + 1;
-    arg0[iVar2 + 0x28d24] = 1;
-    iVar2 = iVar3;
-  } while (iVar3 < 8);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0x90) = puVar4;
-  OS_GetMacAddress((int)auStack_1c);
-  return arg0;
+extern "C" {
+int **ConstructDisplayObjectB(...);
+int **ConstructCenterList(...);   /* a MenuList */
+int DestructSprite(...);
+int DestructShelfMedia(...);
+int OS_GetMacAddress(...);
+signed char *ExpandTextMarkers(...);
+/* CCenter's vtables: the table of them, the scene, its control, its task. */
+extern unsigned char gCenterVtables[];
+extern unsigned char gCenterVtable[];
+extern unsigned char gCenterControlVtable[];
+extern unsigned char gCenterTaskVtable[];
+extern unsigned char target_022082b0[];    /* "" */
+void *InitSoundHandle(...);
+void *DestructTilemap(...);
+void *ConstructSpriteB(...);
+void *ConstructDisplayFade(...);
+void *ConstructSceneBase(...);
+void *ConstructSavingWindow(...);
+void *ConstructShelfMedia(...);
+void *ConstructShelf(...);
+void *ConstructCaseBase(...);
+void *ConstructCenterLink(...);
+void ConstructImageBuffer(...);
+void ConstructTask(...);
+u32 AllocWithFlags(...);
+void *OperatorNew(...);
+void ConstructTilemap(...);
+void InitTextStringBuffer(...);
+void MI_CpuFill8(...);
+void ConstructArrayElements(...);
+void ClearQuad_021deefc(...);
+void ReplaceCenterLink(...);
 }
 
+/* Writes the null member pointer; a plain 0 compiles differently. */
+#define CLEAR_CALLBACK(field) *reinterpret_cast<Callback *>(&(field)) = 0
+#define CONSTRUCT_SPRITES(array) \
+  ConstructArrayElements(array, sizeof(array) / sizeof(MenuSprite), sizeof(MenuSprite), \
+                         ConstructSpriteB, ((u32)DestructSprite))
+#define CONSTRUCT_PRODUCTS(array) \
+  ConstructArrayElements(array, sizeof(array) / sizeof(ShelfMedia), sizeof(ShelfMedia), \
+                         ConstructShelfMedia, ((u32)DestructShelfMedia))
+#define CONSTRUCT_TILEMAPS(array) \
+  ConstructArrayElements(array, sizeof(array) / sizeof(BgLayer), sizeof(BgLayer), \
+                         ConstructTilemap, ((u32)DestructTilemap))
+
+/* Constructor of CCenter, the Distribution Center: clears every field and
+ * constructs the members in the order they lie in CenterScene. The
+ * graphics come later (LoadCenterScreen, 0x021e1134). */
+extern "C" CenterScene *ConstructCenterScene(CenterScene *scene)
+{
+  CenterLink *link;
+  int i;
+  int next;
+  CenterLink *built;
+  CenterSpriteSet *set;
+  void *control;
+  unsigned char macAddress[8];
+
+  ConstructTask(scene->task);
+  ConstructSceneBase(scene, (unsigned char *)((u32)gCenterVtables));
+  scene->base.vtable = gCenterVtable;
+  *(void **)&scene->task = gCenterTaskVtable;
+  scene->base.control.vtable = gCenterControlVtable;
+  set = scene->spriteSets;
+  do {
+    ClearQuad_021deefc(set);
+    set = set + 1;
+  } while ((unsigned char *)set < (unsigned char *)&scene->sortTable);
+  scene->sortTable = 0;
+  scene->sortTableSize = 0;
+  scene->loaded = 0;
+  scene->timer = 0;
+  scene->unknown2538 = 0;
+  CLEAR_CALLBACK(scene->page);
+  CLEAR_CALLBACK(scene->nextPage);
+  scene->nextPageFirst = 0;
+  scene->stepRan = 0;
+  scene->stepSet = 0;
+  scene->quietButtons = 0;
+  scene->unknown2550 = 0;
+  scene->saveIdle = 1;
+  scene->thumbnailSource = 0;
+  scene->unknown2558 = 0;
+  scene->focused = 0;
+  CLEAR_CALLBACK(scene->onShelfBack);
+  CLEAR_CALLBACK(scene->onStocked);
+  CLEAR_CALLBACK(scene->onPicked2);
+  CLEAR_CALLBACK(scene->onPicked3);
+  CLEAR_CALLBACK(scene->onShelfOk);
+  CLEAR_CALLBACK(scene->requestStep);
+  CLEAR_CALLBACK(scene->afterDisconnect);
+  scene->unknown25A0 = 0;
+  scene->isHost = 0;
+  scene->partnerRow = 0;
+  scene->choosingBox = 0;
+  scene->keepShelf = 0;
+  scene->sending = 0;
+  scene->ownShelf = 0;
+  scene->stocking = 0;
+  scene->requestOpen = 0;
+  scene->partnerWasFirst = 0;
+  scene->tellRequestWasFirst = 0;
+  scene->partnerCommand = 0;
+  scene->answeringRequest = 0;
+  scene->sendsCatalog = 0;
+  scene->productKind = 0;
+  scene->productSpace = 0;
+  scene->productSlot = 0;
+  scene->accepted = 0;
+  scene->kindTab = 0;
+  scene->previewKind = 0;
+  scene->shelfKind = 0;
+  scene->shelfSlot = 0;
+  scene->savingKind = 0;
+  scene->storeListDirty = 0;
+  scene->sortArrowFlip = 0;
+  scene->shelfActive = 1;
+  scene->noticeOnEntry = 0;
+  scene->noticePage = 0;
+  scene->connection = 0;
+  scene->wiiChoice = 0;
+  scene->wfcChoice = 0;
+  scene->storeChoice = 0;
+  scene->inWarehouse = 0;
+  scene->inStore = 0;
+  scene->signalOfWifi = 0;
+  scene->caseTurned = 0;
+  scene->thumbnailDelay = 0;
+  scene->deliveryRoute = 0;
+  CLEAR_CALLBACK(scene->afterDelivery);
+  scene->streetScroll = 0;
+  scene->carrierX = 0;
+  scene->carrierAcceleration = 0;
+  scene->deliveryTotal = 0;
+  scene->deliveryDone = 0;
+  scene->deliveryTimed = 0;
+  scene->deliveryReturns = 0;
+  scene->deliveryLoaded = 0;
+  scene->deliveryArrived = 0;
+  scene->deliveryShown = 0;
+  scene->deliveryFailed = 0;
+  ConstructCenterList(&scene->root);
+  ConstructCenterList(&scene->topList);
+  CONSTRUCT_SPRITES(scene->topSprites);
+  ConstructCenterList(&scene->noticeList);
+  CONSTRUCT_SPRITES(scene->noticeSprites);
+  ConstructCenterList(&scene->shelfInfoList);
+  CONSTRUCT_SPRITES(scene->shelfInfoSprites);
+  CONSTRUCT_SPRITES(scene->untilDigits);
+  CONSTRUCT_SPRITES(scene->shippedDigits);
+  ConstructCenterList(&scene->titleList);
+  CONSTRUCT_SPRITES(scene->titleSprites);
+  ConstructCenterList(&scene->footerList);
+  CONSTRUCT_SPRITES(scene->footerButtons);
+  ConstructCenterList(&scene->boardList);
+  ConstructCenterList(&scene->paperList);
+  ConstructCenterList(&scene->crateList);
+  CONSTRUCT_SPRITES(scene->cards);
+  ConstructCenterList(&scene->friendChoiceList);
+  CONSTRUCT_SPRITES(scene->friendChoices);
+  ConstructCenterList(&scene->friendList);
+  CONSTRUCT_SPRITES(scene->friendRows);
+  CONSTRUCT_SPRITES(scene->friendMarks);
+  CONSTRUCT_SPRITES(scene->friendNumbers);
+  CONSTRUCT_SPRITES(scene->friendCrateIcons);
+  ConstructCenterList(&scene->friendPageList);
+  CONSTRUCT_SPRITES(scene->friendPageTabs);
+  CONSTRUCT_SPRITES(scene->friendPageNumbers);
+  ConstructCenterList(&scene->choiceList);
+  CONSTRUCT_SPRITES(scene->choiceSprites);
+  ConstructCenterList(&scene->kindTabList);
+  CONSTRUCT_SPRITES(scene->kindTabs);
+  CONSTRUCT_PRODUCTS(scene->crateItems);
+  CONSTRUCT_SPRITES(scene->crateEmptyMarks);
+  ConstructCenterList(&scene->storeList);
+  CONSTRUCT_SPRITES(scene->storeSprites);
+  ConstructCenterList(&scene->storeDigitList);
+  CONSTRUCT_SPRITES(scene->storeDigits);
+  ConstructCenterList(&scene->storeRowList);
+  ConstructCenterList(&scene->storeRowContents);
+  CONSTRUCT_SPRITES(scene->storeRows);
+  CONSTRUCT_PRODUCTS(scene->storeItems);
+  CONSTRUCT_SPRITES(scene->storeLoadingMarks);
+  CONSTRUCT_SPRITES(scene->storeRowSprites);
+  ConstructCenterList(&scene->storeCountList);
+  CONSTRUCT_SPRITES(scene->storeCountDigits);
+  ConstructSpriteB(&scene->enteredStamp);
+  ConstructCenterList(&scene->bioList);
+  ConstructSpriteB(&scene->bioFace);
+  ConstructSpriteB(&scene->bioText);
+  ConstructCenterList(&scene->sortList);
+  ConstructCenterList(&scene->sortRowList);
+  CONSTRUCT_SPRITES(scene->sortRows);
+  CONSTRUCT_SPRITES(scene->sortLabels);
+  ConstructSpriteB(&scene->sortArrow);
+  ConstructShelf(&scene->shelf);
+  scene->keyboard = 0;
+  ConstructCaseBase(&scene->packageCase);
+  CONSTRUCT_SPRITES(scene->caseSprites);
+  ConstructSpriteB(&scene->movingBox);
+  ConstructSpriteB(&scene->movingBoxB);
+  ConstructCenterList(&scene->carrierList);
+  CONSTRUCT_SPRITES(scene->carriers);
+  ConstructSavingWindow(&scene->savingWindow);
+  ConstructSavingWindow(&scene->savingWindowB);
+  CONSTRUCT_SPRITES(scene->wirelessMarks);
+  CONSTRUCT_SPRITES(scene->selectionMarks);
+  ConstructDisplayObjectB(&scene->control28480);
+  ConstructDisplayObjectB(&scene->control28548);
+  ConstructDisplayObjectB(&scene->control28610);
+  ConstructDisplayObjectB(&scene->control286D8);
+  ConstructDisplayFade(&scene->fade);
+  CONSTRUCT_TILEMAPS(scene->roomScreens);
+  CONSTRUCT_TILEMAPS(scene->screens);
+  ConstructTilemap(&scene->frameMine);
+  ConstructTilemap(&scene->frameOther);
+  ConstructTilemap(&scene->catalogMine0);
+  ConstructTilemap(&scene->catalogOther);
+  ConstructTilemap(&scene->catalogMine1);
+  ConstructTilemap(&scene->titleScreen);
+  ConstructTilemap(&scene->baseWindow1);
+  ConstructTilemap(&scene->baseWindow2);
+  ConstructTilemap(&scene->buffer28B74);
+  ConstructImageBuffer(&scene->text28B88);
+  ConstructImageBuffer(&scene->text28BD8);
+  ConstructImageBuffer(&scene->text28C28);
+  ConstructImageBuffer(&scene->text28C78);
+  InitTextStringBuffer(&scene->textBuffer);
+  scene->topLayout = 3;
+  scene->layout = 0;
+  scene->topScreenSets = 0;
+  scene->boardScreenSets = 0;
+  scene->dimmed = 0;
+  scene->brightness = 0;
+  scene->unknown28D34 = 1;
+  CLEAR_CALLBACK(scene->onBoardOut);
+  scene->onBoardOutArgument = 0;
+  CLEAR_CALLBACK(scene->onPageShown);
+  scene->boardPaper = 0;
+  scene->heading = 0;
+  scene->hint = 0;
+  scene->caseLoading = 0;
+  scene->casePending = 0;
+  scene->caseCancelled = 0;
+  scene->loadKind = 3;
+  scene->loadSlot = 0;
+  scene->loadSource = 0;
+  scene->queuedKind = 3;
+  scene->queuedSlot = 0;
+  scene->queuedSource = 0;
+  scene->caseWait = 0;
+  scene->caseKind = 3;
+  scene->caseSlot = 0;
+  scene->caseHasBody = 0;
+  scene->caseSource = 0;
+  scene->untilMonth = 0;
+  scene->untilDay = 0;
+  scene->noteChanged = 0;
+  scene->shippedCount = 0;
+  scene->searchHint = 0;
+  scene->hostLabel = 0;
+  scene->askText = 0;
+  scene->refusedText = 0;
+  scene->refusingText = 0;
+  scene->startText = 0;
+  scene->childAsks = 0;
+  CLEAR_CALLBACK(scene->onPartner);
+  CLEAR_CALLBACK(scene->onExchanged);
+  CLEAR_CALLBACK(scene->onSearchCancel);
+  scene->link = 0;
+  scene->unknown28E80 = 0;
+  scene->watchesLink = 0;
+  scene->watchesLinkInput = 0;
+  CLEAR_CALLBACK(scene->onLinkLost);
+  scene->linkFailed = 0;
+  scene->linkErrorShown = 0;
+  scene->wiiCommand = 0;
+  scene->unknown28E94 = 0;
+  scene->unknown28E95 = 0;
+  CLEAR_CALLBACK(scene->unknown28E98);
+  scene->unknown28EA0 = 0;
+  scene->unknown28EA1 = 0;
+  scene->catalogData = scene->catalogs;
+  scene->shelfExtraHeader = 0;
+  scene->ownName = 0;
+  scene->partnerName = 0;
+  scene->packSource = 0;
+  scene->packSize = 0;
+  scene->packOffset = 0;
+  scene->packTarget = 0;
+  scene->transferSize = 0;
+  scene->packThreadStarted = 0;
+  InitSoundHandle(scene->soundA);
+  InitSoundHandle(scene->soundB);
+  scene->soundDelay = 0;
+  scene->delayedSound = 0;
+  scene->delayedSoundNeedsWindow = 0;
+  i = 0;
+  do {
+    next = i + 1;
+    CLEAR_CALLBACK(scene->footerCallbacks[i]);
+    i = next;
+  } while (next < CENTER_BUTTONS);
+  link = (CenterLink *)OperatorNew(sizeof(CenterLink));
+  built = link;
+  if (link != 0) {
+    built = (CenterLink *)ConstructCenterLink(link);
+  }
+  ReplaceCenterLink(&scene->link, built);
+  MI_CpuFill8(scene->catalogData, 0, sizeof(scene->catalogs));
+  scene->ownName = (void *)AllocWithFlags(0x20, 0);
+  scene->partnerName = (void *)AllocWithFlags(0x20, 0);
+  ExpandTextMarkers(&scene->textBuffer, (unsigned char *)((u32)target_022082b0));
+  i = 0;
+  do {
+    next = i + 1;
+    scene->uploadLayer[i] = 1;
+    i = next;
+  } while (next < 8);
+  control = scene;
+  if (scene != 0) {
+    control = &scene->base.control;
+  }
+  scene->base.control.receiver = control;
+  OS_GetMacAddress((int)macAddress);
+  return scene;
+}

@@ -1,79 +1,83 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearTransferRecordsAndRequest ov005_021eb210_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define SetStateHandler_021eb4b4 ov005_021eb4b4_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define EnterTransferContextState ov005_021ebd90_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define AdvanceTransferWidgetSequence ov005_021ec084_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define RequestThemeFiles ov005_021eb210_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define FinishStoreDownload ov005_021eb4b4_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define RefreshCrateFriends ov005_021ebd90_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define CopyShelfHeaders ov005_021ec084_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define GetTransferContext_020263b8 target_020263b8
-#define gNoCallback target_020bfc00
 #define Transfer_GetWord31E8 target_02026780
-#define IsTransferWidgetActive target_02202b54
 #define SetTransferRequest15D target_02026790
-#define ClearTransferRecordSlots target_021f0c44
-#define UpdateTransferContextByte target_021ffffc
-#define LoadTransferRecordData target_02202a90
+#define ClearThemeShelves target_021f0c44
+#define CopyFriendFlags target_021ffffc
+#define LoadCatalog target_02202a90
+#define IsWindowOpen target_02202b54
+#define gNoCallback target_020bfc00
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK * GetTransferContext_020263b8(void);
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02204fa0;
-extern s32 target_021a2b80;
-extern void *target_021a2b90;
-s32 Transfer_GetWord31E8(void);
-s32 IsTransferWidgetActive(void *);
-void SetTransferRequest15D(void **, void *, s32, s32);
-void ClearTransferRecordSlots(void *);
-void UpdateTransferContextByte(void *);
-void LoadTransferRecordData(void *, s32, s32);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kRequestThemeText gCenterSteps[368]  /* 021eb2c8 */
+#define kFinishStoreDownload gCenterSteps[367]  /* 021eb4b4 */
+#define kClearStoreStep gCenterSteps[363]  /* 021eb4d4 */
+#define kEnumerateTransferEntries gCenterSteps[345]  /* 021ebdc4 */
+int *GetTransferContext_020263b8(void);            /* the Wi-Fi worker */
+extern int gCenterCrateKind;
+extern CenterWork *gCenterWork;
+int Transfer_GetWord31E8(void);                    /* files that fit the last question */
+/* Asks for `count` entries of the file list from `first` on. */
+void SetTransferRequest15D(void *worker, CenterNdFile *files, int first, int count);
+void ClearThemeShelves(CenterScene *scene);
+void CopyFriendFlags(CenterScene *scene);
+void LoadCatalog(CenterScene *scene, int kind, int copy);
 
-void ClearTransferRecordsAndRequest(void *arg0) {
-    s32 *temp_r4;
-    s32 temp_r0;
-    s32 temp_r3;
+/* Step of the store's download: asks for the texts of the themes on sale,
+ * the last files of "t". Without a text for each the themes are dropped. */
+void RequestThemeFiles(CenterScene *scene) {
+    int *worker;
+    int found;
+    int themes;
 
-    temp_r4 = GetTransferContext_020263b8();
-    temp_r0 = Transfer_GetWord31E8();
-    if ((s32) M2C_FIELD(target_021a2b90, s32 *, 0x1738) > temp_r0) {
-        ClearTransferRecordSlots(arg0);
+    worker = GetTransferContext_020263b8();
+    found = Transfer_GetWord31E8();
+    if ((int) gCenterWork->store.themeCount > found) {
+        ClearThemeShelves(scene);
     }
-    M2C_FIELD(target_021a2b90, s32 *, 0xF94) = 0;
-    temp_r3 = M2C_FIELD(target_021a2b90, s32 *, 0x1738);
-    if ((temp_r3 > 0) && (temp_r0 >= temp_r3)) {
-        SetTransferRequest15D((void **) temp_r4, target_021a2b90 + 0x173C, temp_r0 - temp_r3, temp_r3);
-        M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xb80);
+    gCenterWork->store.theme = 0;
+    themes = gCenterWork->store.themeCount;
+    if ((themes > 0) && (found >= themes)) {
+        SetTransferRequest15D(worker, gCenterWork->store.themeTextFiles, found - themes, themes);
+        scene->requestStep = kRequestThemeText;
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xb78);
+    scene->requestStep = kFinishStoreDownload;
 }
 
-void SetStateHandler_021eb4b4(void *arg0) {
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xb58);
+/* The download is complete; one more frame, then no step. */
+void FinishStoreDownload(CenterScene *scene) {
+    scene->requestStep = kClearStoreStep;
 }
 
-void EnterTransferContextState(void *arg0) {
+/* Step before the friends' crates: which friends have this player on their
+ * roster, too. */
+void RefreshCrateFriends(CenterScene *scene) {
     GetTransferContext_020263b8();
-    UpdateTransferContextByte(arg0);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xac8);
+    CopyFriendFlags(scene);
+    scene->requestStep = kEnumerateTransferEntries;
 }
 
-void AdvanceTransferWidgetSequence(void *arg0) {
-    s32 temp_r0;
+/* Step in the Warehouse: loads the headers of the own products, one kind a
+ * frame, so that products already owned can be marked. */
+void CopyShelfHeaders(CenterScene *scene) {
+    int next;
 
-    if (IsTransferWidgetActive(arg0) == 0) {
+    if (IsWindowOpen(scene) == 0) {
         return;
     }
-    LoadTransferRecordData(arg0, target_021a2b80, 1);
-    temp_r0 = target_021a2b80 + 1;
-    target_021a2b80 = temp_r0;
-    if (temp_r0 < 3) {
+    LoadCatalog(scene, gCenterCrateKind, 1);
+    next = gCenterCrateKind + 1;
+    gCenterCrateKind = next;
+    if (next < CENTER_CRATE_KINDS) {
         return;
     }
-    target_021a2b80 = 0;
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    gCenterCrateKind = SAVE_KIND_GAME;
+    scene->requestStep = gNoCallback;
 }
-

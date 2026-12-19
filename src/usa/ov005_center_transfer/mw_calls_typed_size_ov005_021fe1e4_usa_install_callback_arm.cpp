@@ -1,26 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferReceivePrompt ov005_021fe1e4_usa_install_callback
-#define IsTransferReceiveModeActive target_021ea9f4
+#define JoinStartExchange ov005_021fe1e4_usa_install_callback
+#define IsInStore target_021ea9f4
 #define gMessageBank target_021a2760
-#define ConfigureTransferPrompt target_021fff34
-#define ShowTransferMenuPrompt target_021fcb2c
+#define WatchLink target_021fff34
+#define ShowWindowText target_021fcb2c
 #define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
 #define GetMessageString target_0200c3cc
 /* NAMES END */
-typedef unsigned char u8;
- struct Header {char prefix[0x38];};struct Base {int field;};struct Scene:Header,Base {};
- typedef void (Scene::*SceneAction)();typedef void (Base::*BaseAction)();
- extern "C" u8 target_02204fa0[],gMessageBank[];
- extern "C" void ConfigureTransferPrompt(void*,int,int,SceneAction),ShowTransferMenuPrompt(void*,int,void*,void*),ShowPromptPlain(void*,void*,BaseAction),PlaySoundEffect(void*,int);
- extern "C" int IsTransferReceiveModeActive(void*),GetMessageString(void*,int);
-extern "C" void OpenTransferReceivePrompt(u8 *self){
- ConfigureTransferPrompt(self,1,1,*(SceneAction *)(target_02204fa0+0xf80));
- u8 *slot=IsTransferReceiveModeActive(self)?self+0x263c8:self+0x26258;
- int value=GetMessageString(gMessageBank,*(int *)(self+0x28e5c));
- ShowTransferMenuPrompt(self,value,slot,self+0x28b4c);
- 
- ShowPromptPlain(self,(IsTransferReceiveModeActive(self)?self+0x263c8:self+0x26258),static_cast<BaseAction>(*(SceneAction *)(self+0x28e6c)));
- (((Scene *)self)->*(*(SceneAction *)(self+0x28e64)))();
- PlaySoundEffect(self+0x4bb80,38);
+#include "wwdiy/center_exchange.h"
+/* Member pointers of the scene converted to its control, the receiver. */
+struct Header {
+  char prefix[0x38];
+};
+struct Base {
+  int field;
+};
+struct Scene : Header, Base {};
+typedef void (Scene::*SceneAction)();
+typedef void (Base::*BaseAction)();
+extern "C" SceneAction gCenterSteps[];
+extern "C" unsigned char gMessageBank[];
+extern "C" void WatchLink(void *, int watch, int needPartner, SceneAction onLost),
+    ShowWindowText(void *, int text, void *, void *), ShowPromptPlain(void *, void *, BaseAction onClose),
+    PlaySoundEffect(void *, int);
+extern "C" int IsInStore(void *), GetMessageString(void *, int);
+
+/* Both accepted: opens the exchange's window (startText), which runs
+ * onExchanged when it closes, and calls onPartner to start the exchange. */
+extern "C" void JoinStartExchange(CenterScene *scene) {
+  WatchLink(scene, 1, 1, gCenterSteps[496] /* CancelPartnerSearch */);
+  MenuSprite *box = IsInStore(scene) ? &scene->movingBoxB : &scene->movingBox;
+  int text = GetMessageString(gMessageBank, scene->startText);
+  ShowWindowText(scene, text, box, &scene->baseWindow1);
+
+  ShowPromptPlain(scene, (IsInStore(scene) ? &scene->movingBoxB : &scene->movingBox),
+                  static_cast<BaseAction>(*(SceneAction *)&scene->onExchanged));
+  (((Scene *)scene)->*(*(SceneAction *)&scene->onPartner))();
+  PlaySoundEffect(scene->soundA, 38);
 }

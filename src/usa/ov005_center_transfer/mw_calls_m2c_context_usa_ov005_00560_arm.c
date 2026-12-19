@@ -1,32 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyTransferEntryData ov005_021fa554_usa_context
+#define CopyScreenToLayer ov005_021fa554_usa_context
 #define CopyTilemapCells target_02008f1c
 #define MI_CpuFill8 target_0209561c
 #define gBgLayers target_021a0ad0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/center_exchange.h"
 typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  CopyTilemapCells();
  MI_CpuFill8();
-extern M2C_UNK gBgLayers;
 
-void CopyTransferEntryData(s32 arg0, void *arg1, s32 arg2) {
-    s32 temp_r4;
-    u16 temp_r1;
-    u16 temp_r2;
+/* Copies a whole screen into BG layer `layer` (an index of gBgLayers) and
+ * clears what is left of the layer if the screen is smaller. */
+void CopyScreenToLayer(CenterScene *scene, void *layer, BgLayer *screen) {
+    BgLayer *target;
+    u16 screenSize;
+    u16 targetSize;
 
-    temp_r4 = ((s32) arg1 * 0x14) + (s32) &gBgLayers;
-    CopyTilemapCells((void *) temp_r4, 0, M2C_FIELD(arg2, void **, 4), 0, (u32) M2C_FIELD(arg2, u16 *, 8));
-    temp_r2 = M2C_FIELD(temp_r4, u16 *, 8);
-    temp_r1 = M2C_FIELD(arg2, u16 *, 8);
-    if ((u32) temp_r2 <= (u32) temp_r1) {
+    target = (BgLayer *) ((int) layer * sizeof(BgLayer) + (int) gBgLayers);
+    CopyTilemapCells((void *) target, 0, screen->cells, 0, (unsigned int) screen->size);
+    targetSize = target->size;
+    screenSize = screen->size;
+    if ((unsigned int) targetSize <= (unsigned int) screenSize) {
         return;
     }
-    MI_CpuFill8(M2C_FIELD(temp_r4, s32 *, 4) + temp_r1, 0, temp_r2 - temp_r1);
+    MI_CpuFill8((int) target->cells + screenSize, 0, targetSize - screenSize);
 }
-

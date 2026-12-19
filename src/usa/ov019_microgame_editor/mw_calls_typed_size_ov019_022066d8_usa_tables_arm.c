@@ -1,9 +1,9 @@
+/* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitLessonCursorShown ov019_022066d8_usa_tables
 #define gSaveManagerHigh target_021cad24
 #define gLessonShowsCursor target_02208a1c
 /* NAMES END */
-/* WarioWare D.I.Y., ARM946E-S. */
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"

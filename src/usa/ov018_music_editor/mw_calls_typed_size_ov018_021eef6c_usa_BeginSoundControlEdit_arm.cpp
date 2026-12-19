@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginSoundControlEdit ov018_021eef6c_usa_BeginSoundControlEdit
+#define gArrangementCallbacks target_0220a244
 #define gMusicSong target_021a2c1c
 #define IsSoundOptionFlag4Clear target_021f79c0
 #define gMessageBank target_021a2760
@@ -38,13 +39,13 @@ extern "C" void BeginSoundControlEdit(ArrangementScene *scene, MusicWidget *knob
   if (!IsSoundOptionFlag4Clear(scene, knob))
     return;
   {
-    MemberCallbackRecord p = {target_0220a244[22].functionAddress,
-                              target_0220a244[22].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gArrangementCallbacks[22].functionAddress,
+                              gArrangementCallbacks[22].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&knob->callback74 = p;
   }
   {
-    MemberCallbackRecord p = {target_0220a244[73].functionAddress,
-                              target_0220a244[73].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gArrangementCallbacks[73].functionAddress,
+                              gArrangementCallbacks[73].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&knob->callback5C = p;
   }
   SetEntryAnimation(&scene->songSettings[5], 0, 1);

@@ -1,72 +1,75 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RouteTransferPrompt ov005_02200620_usa_RouteTransferPrompt
+#define ShowPendingWifiError ov005_02200620_usa_RouteTransferPrompt
 #define gNoCallback target_020bfc00
-#define ShowMenuStatusDetails target_02200164
+#define ShowWifiError target_02200164
 #define IsTransferStateBReady target_020264d8
 #define Transfer_GetWord31B0 target_02026504
-#define OpenMenuActionDialog target_02200344
-#define SetTransferPromptCallback target_021fc004
+#define ShowRequestFailed target_02200344
+#define SetCenterStep target_021fc004
 #define GetTransferContext_020263b8 target_020263b8
-#define IsTransferStatus3Or5 target_02200328
+#define IsFatalWifiError target_02200328
 #define IsTransferStateAReady target_020264ac
 #define Transfer_GetByte31F7 target_020267f0
 #define Transfer_GetByte31E7 target_02026714
 #define Transfer_Call0202178c target_02026418
 #define SetTransferFlag317E target_02026800
 #define SetTransferFlag314B target_02026724
-#define ClearTransferContextFlags target_022003f0
+#define ClearWifiErrors target_022003f0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
-extern u8 *target_021a2b90;
+extern CenterWork *gCenterWork;
 extern Callback gNoCallback;
-int GetTransferContext_020263b8(), IsTransferStateBReady(int), Transfer_GetWord31B0(int),
-    IsTransferStatus3Or5(int), IsTransferStateAReady(int), Transfer_GetByte31F7(int),
-    Transfer_GetByte31E7(int);
-void ShowMenuStatusDetails(u8 *, Callback), Transfer_Call0202178c(int),
-    SetTransferFlag317E(int), SetTransferFlag314B(int), OpenMenuActionDialog(u8 *, Callback),
-    SetTransferPromptCallback(u8 *, int, Callback), ClearTransferContextFlags(u8 *);
+int GetTransferContext_020263b8(), IsTransferStateBReady(int worker), Transfer_GetWord31B0(int worker),
+    IsFatalWifiError(int), IsTransferStateAReady(int worker), Transfer_GetByte31F7(int worker),
+    Transfer_GetByte31E7(int worker);
+void ShowWifiError(CenterScene *, Callback), Transfer_Call0202178c(int worker), /* ReleaseWorkerResources */
+    SetTransferFlag317E(int worker), SetTransferFlag314B(int worker), ShowRequestFailed(CenterScene *, Callback),
+    SetCenterStep(CenterScene *, int, Callback), ClearWifiErrors(CenterScene *);
 }
 
-extern "C" int RouteTransferPrompt(u8 *s, Callback first,
-                                                      Callback second) {
-  int slot = GetTransferContext_020263b8();
-  int pending = 0;
-  int previous = *target_021a2b90;
-  *target_021a2b90 = 0;
-  if (IsTransferStateBReady(slot)) {
-    int mode = Transfer_GetWord31B0(slot);
-    if (mode == 2 ? 1 : mode == 4 ? 1 : 0) {
-      ShowMenuStatusDetails(s, first);
-      Transfer_Call0202178c(slot);
+/* Shows the error of Nintendo WFC that is pending, if any, and returns whether
+ * it did. After a disconnection the worker is shut down and OK runs
+ * `onDisconnected`; a fatal error has no OK; when only a request failed, the
+ * connection stays and OK runs `onFailed`. */
+extern "C" int ShowPendingWifiError(CenterScene *scene, Callback onDisconnected, Callback onFailed) {
+  int worker = GetTransferContext_020263b8();
+  int reported = 0;
+  int badFile = gCenterWork->failed;
+  gCenterWork->failed = 0;
+  if (IsTransferStateBReady(worker)) {
+    int state = Transfer_GetWord31B0(worker);
+    if (state == TRANSFER_ERROR_DISCONNECT ? 1 : state == TRANSFER_ERROR_LOCAL_DISCONNECT ? 1 : 0) {
+      ShowWifiError(scene, onDisconnected);
+      Transfer_Call0202178c(worker);
       return 1;
     }
-    if (IsTransferStatus3Or5(Transfer_GetWord31B0(slot))) {
-      ShowMenuStatusDetails(s, gNoCallback);
+    if (IsFatalWifiError(Transfer_GetWord31B0(worker))) {
+      ShowWifiError(scene, gNoCallback);
       return 1;
     }
-    pending = 1;
+    reported = 1;
   }
-  if (!IsTransferStateBReady(slot) && IsTransferStateAReady(slot))
+  if (!IsTransferStateBReady(worker) && IsTransferStateAReady(worker))
     return 0;
-  if (second && (Transfer_GetByte31F7(slot) || Transfer_GetByte31E7(slot))) {
-    SetTransferFlag317E(slot);
-    SetTransferFlag314B(slot);
-    if (pending)
-      ShowMenuStatusDetails(s, second);
+  if (onFailed && (Transfer_GetByte31F7(worker) || Transfer_GetByte31E7(worker))) {
+    SetTransferFlag317E(worker);
+    SetTransferFlag314B(worker);
+    if (reported)
+      ShowWifiError(scene, onFailed);
     else
-      OpenMenuActionDialog(s, second);
-    SetTransferPromptCallback(s, 0, gNoCallback);
+      ShowRequestFailed(scene, onFailed);
+    SetCenterStep(scene, 0, gNoCallback);
     return 1;
   }
-  if (previous) {
-    OpenMenuActionDialog(s, second);
-    SetTransferPromptCallback(s, 0, gNoCallback);
+  if (badFile) {
+    ShowRequestFailed(scene, onFailed);
+    SetCenterStep(scene, 0, gNoCallback);
     return 1;
   }
-  if (pending)
-    ClearTransferContextFlags(s);
+  if (reported)
+    ClearWifiErrors(scene);
   return 0;
 }

@@ -1,58 +1,49 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferModePrompt_Slot15 ov005_021f1d2c_usa_point_update
+#define PressChallengeNoticeNext ov005_021f1d2c_usa_point_update
 #define gNoCallback target_020bfc00
 #define StartMotionDelay target_0200f274
-#define SetTransferSlotEnabled target_0220185c
-#define ShowTransferModeIndicator target_0220356c
-#define SetTransferPromptCallback target_021fc004_a2268080218
-#define ConfigureTransferTransition target_0220276c_a1051944562
+#define SetFooterButton target_0220185c
+#define ShowTopNotice target_0220356c
+#define SetCenterStep target_021fc004_a2268080218
+#define StartCenterFadeOut target_0220276c_a1051944562
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/center.h"
+extern SceneCallback gNoCallback;
+extern SceneCallback gCenterSteps[];
+extern SceneCallback gCenterStepOpenChallengeShelf;
+void StartMotionDelay(void *, unsigned short frames);
+void SetFooterButton(CenterScene *, int, int, int);
+void ShowTopNotice(CenterScene *, int show, int);
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_022056f8;
-void StartMotionDelay(void *, u16);
-void SetTransferSlotEnabled(void *, s32, s32, s32);
-void ShowTransferModeIndicator(void *, s32, s32);
+/* "Next" or "OK" on the challenge's notice: turns to the second page after
+ * 8 frames (ShowNextChallengeNotice), or goes on to the shelf. */
+void PressChallengeNoticeNext(CenterScene *scene) {
+    extern void SetCenterStep(CenterScene *, int, SceneCallback);
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
+    void *receiver;
 
-void ShowTransferModePrompt_Slot15(void *arg0) {
-    extern void SetTransferPromptCallback(void *, s32, Copy2);
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_c;
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r2;
-    void *var_r3;
-
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x25E0) < 1) {
-        SetTransferSlotEnabled(arg0, 0xF, 0, 0);
-        var_r3 = arg0;
-        if (arg0 != NULL) {
-            var_r3 = arg0 + 0x38;
+    if (scene->noticePage < 1) {
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 0, 0);
+        receiver = scene;
+        if (scene != 0) {
+            receiver = &scene->base.control;
         }
-        M2C_FIELD(arg0, void **, 0x2684) = var_r3;
-        StartMotionDelay(arg0 + 0x262C, 8U);
+        scene->root.receiver = receiver;
+        StartMotionDelay(&scene->root, 8U);
         {
-            struct Point { s32 x, y; } point;
-            point.x = M2C_FIELD(&target_02204fa0, s32 *, 0x760);
-            point.y = M2C_FIELD(&target_02204fa0, s32 *, 0x764) - 0x70;
-            *(struct Point *)&(M2C_FIELD(arg0, s32 *, 0x26E0)) = point;
+            struct Point { int x, y; } point;
+            point.x = gCenterSteps[CENTER_STEP_SHOW_NEXT_CHALLENGE_NOTICE].function;
+            point.y = gCenterSteps[CENTER_STEP_SHOW_NEXT_CHALLENGE_NOTICE].adjust - SCENE_CALLBACK_ADJUST;
+            *(struct Point *)&scene->root.done = point;
         }
-        M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) | 0x80);
+        scene->root.flags = (unsigned char)(scene->root.flags | SCENE_CONTROL_LOCKED);
         return;
     }
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_022056f8, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    ShowTransferModeIndicator(arg0, 0, 0);
+    topScreen = 0;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepOpenChallengeShelf, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
+    ShowTopNotice(scene, 0, 0);
 }

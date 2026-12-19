@@ -1,93 +1,101 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferPromptDefault ov005_021f9400_usa_m2c_objects_sweep_sp2p4_args
-#define ShowTransferPromptWithArg ov005_021f9590_usa_m2c_objects_sweep_sp2p4_args
-#define StartTransferChannelPrompt ov005_021f95d0_usa_m2c_objects_sweep_sp2p4_args
-#define FinishTransferPromptWhenIdle ov005_021f9cb0_usa_m2c_objects_sweep_sp2p4_args
-#define ShowTransferPromptAlt ov005_021f9d10_usa_m2c_objects_sweep_sp2p4_args
-#define HideTransferPromptAndRestart target_021fbd50
-#define SetTransferSlotEnabled target_0220185c
-#define MemCopyAsm target_020956d8
+#define LeaveWirelessRegister ov005_021f9400_usa_m2c_objects_sweep_sp2p4_args
+#define BackFromWirelessRegister ov005_021f9590_usa_m2c_objects_sweep_sp2p4_args
+#define StartFriendExchange ov005_021f95d0_usa_m2c_objects_sweep_sp2p4_args
+#define CloseWhenLinkOff ov005_021f9cb0_usa_m2c_objects_sweep_sp2p4_args
+#define ReturnToFriendList ov005_021f9d10_usa_m2c_objects_sweep_sp2p4_args
+#define SlideToPage target_021fbd50
+#define SetFooterButton target_0220185c
 #define GetInnerField94 target_020265a4
+#define MemCopyAsm target_020956d8
+#define Transfer_CopyHeader target_020265b0
 #define CancelPromptWindow target_020387d4
-#define SetTransferPromptCallback target_021fc004
-#define StartTransferPromptAction target_021fc26c
-#define QueueTransferChannelRequest target_021ff5e0
-#define QueueTransferChannelItem target_021ff694
+#define SetCenterStep target_021fc004
+#define StartLinkStep target_021fc26c
+#define SendToPartner target_021ff5e0
+#define ReceiveFromPartner target_021ff694
 #define gNoCallback target_020bfc00
 #define gMpMgr target_021a2b34
 #define IsChannelIdle target_0201dc28
 #define GetTransferContext_020263b8 target_020263b8
-#define Transfer_CopyHeader target_020265b0
 #define Transfer_IsStatusBit0Set target_020265d0
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define CanRunStep target_021fc1d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK CancelPromptWindow();
-M2C_UNK MemCopyAsm();
-M2C_UNK HideTransferPromptAndRestart();
-M2C_UNK SetTransferPromptCallback();
-M2C_UNK StartTransferPromptAction();
-M2C_UNK QueueTransferChannelRequest();
-M2C_UNK QueueTransferChannelItem();
-M2C_UNK SetTransferSlotEnabled();
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02205140;
-extern M2C_UNK target_02205320;
-extern M2C_UNK target_022057d8;
-extern s32 gMpMgr;
-extern void *target_021a2b90;
-s32 IsChannelIdle();
-s32 GetTransferContext_020263b8();
-s32 GetInnerField94();
-s32 Transfer_CopyHeader();
-s32 Transfer_IsStatusBit0Set();
-s32 MarkTransferPromptRequestAndCheckIdle();
+/* Entries of the callback table, by number. */
+#define gStep52RunFriendListPage target_02205140
+#define gStep112RunFriendListPage target_02205320
+#define gStep263SendFriendRecord target_022057d8
+void CancelPromptWindow();
+void MemCopyAsm();
+void SlideToPage();
+void SetCenterStep();
+void StartLinkStep();
+void SendToPartner();
+void ReceiveFromPartner();
+void SetFooterButton();
+extern SceneCallback gNoCallback;
+extern SceneCallback gStep52RunFriendListPage;
+extern SceneCallback gStep112RunFriendListPage;
+extern SceneCallback gStep263SendFriendRecord;
+extern int gMpMgr;
+extern CenterWork *gCenterWork;
+int IsChannelIdle();
+int GetTransferContext_020263b8();
+int GetInnerField94();
+int Transfer_CopyHeader();
+int Transfer_IsStatusBit0Set();
+int CanRunStep();
 
-void ShowTransferPromptDefault(void *arg0) {
-    SetTransferSlotEnabled(arg0, 2, 0, 0);
-    HideTransferPromptAndRestart(arg0, 0, M2C_FIELD(&target_02205140, const Copy2 *, 0x0), 0);
+/* Back from registering wirelessly: returns to the friend roster. */
+void LeaveWirelessRegister(CenterScene *scene) {
+    SetFooterButton(scene, CENTER_BUTTON_OK, 0, 0);
+    SlideToPage(scene, 0, gStep52RunFriendListPage, 0);
 }
 
-void ShowTransferPromptWithArg(void *arg0, M2C_UNK arg1) {
-    SetTransferSlotEnabled(arg0, 2, 0, 0);
-    HideTransferPromptAndRestart(arg0, arg1, M2C_FIELD(&target_02205140, const Copy2 *, 0x0), 0);
+/* The same, from the Back button of the page (it is animated). */
+void BackFromWirelessRegister(CenterScene *scene, int button) {
+    SetFooterButton(scene, CENTER_BUTTON_OK, 0, 0);
+    SlideToPage(scene, button, gStep52RunFriendListPage, 0);
 }
 
-void StartTransferChannelPrompt(void *arg0) {
-    s32 temp_r4;
+/* Both players agreed to register each other: exchanges the first of two
+ * friend records. The worker's own record (GetInnerField94, pendingFriend)
+ * goes out as ownToken and the partner's comes in as partnerToken; ownFriend
+ * is prepared for the second exchange (Transfer_CopyHeader takes the friend
+ * record, the token replaces it when there is no valid one yet). */
+void StartFriendExchange(CenterScene *scene) {
+    int worker;
 
-    StartTransferPromptAction(arg0, M2C_FIELD(&target_022057d8, const Copy2 *, 0x0));
-    temp_r4 = GetTransferContext_020263b8();
-    MemCopyAsm(GetInnerField94(), (s32) (target_021a2b90 + 0x5C), 0xC);
-    if ((Transfer_CopyHeader(temp_r4, target_021a2b90 + 0x68) == 0) && (Transfer_IsStatusBit0Set(temp_r4, target_021a2b90 + 0x68) == 0)) {
-        MemCopyAsm(GetInnerField94(temp_r4), (s32) (target_021a2b90 + 0x68), 0xC);
+    StartLinkStep(scene, gStep263SendFriendRecord);
+    worker = GetTransferContext_020263b8();
+    MemCopyAsm(GetInnerField94(), (int) &CENTER_WIFI->ownToken, sizeof(TransferFriend));
+    if ((Transfer_CopyHeader(worker, &CENTER_WIFI->ownFriend) == 0) && (Transfer_IsStatusBit0Set(worker, &CENTER_WIFI->ownFriend) == 0)) {
+        MemCopyAsm(GetInnerField94(worker), (int) &CENTER_WIFI->ownFriend, sizeof(TransferFriend));
     }
-    QueueTransferChannelRequest(arg0, 0, target_021a2b90 + 0x5C, 0xC);
-    QueueTransferChannelItem(arg0, 0, target_021a2b90 + 0x74, 0xC);
+    SendToPartner(scene, CENTER_PORT_DATA, &CENTER_WIFI->ownToken, sizeof(TransferFriend));
+    ReceiveFromPartner(scene, CENTER_PORT_DATA, &CENTER_WIFI->partnerToken, sizeof(TransferFriend));
 }
 
-void FinishTransferPromptWhenIdle(void *arg0) {
-    if (MarkTransferPromptRequestAndCheckIdle() == 0) {
+/* Step behind "Now disconnecting... Please wait.": closes the window once the
+ * wireless hardware is off and a second has passed. */
+void CloseWhenLinkOff(CenterScene *scene) {
+    if (CanRunStep() == 0) {
         return;
     }
     if (IsChannelIdle(gMpMgr) == 0) {
         return;
     }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x2534) < 0x3C) {
+    if (scene->timer < CENTER_WINDOW_FRAMES) {
         return;
     }
-    CancelPromptWindow(arg0);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    CancelPromptWindow(scene);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void ShowTransferPromptAlt(void *arg0) {
-    SetTransferSlotEnabled(arg0, 2, 0, 0);
-    HideTransferPromptAndRestart(arg0, 0, M2C_FIELD(&target_02205320, const Copy2 *, 0x0), 0);
+/* The wireless registration is over: returns to the friend roster. */
+void ReturnToFriendList(CenterScene *scene) {
+    SetFooterButton(scene, CENTER_BUTTON_OK, 0, 0);
+    SlideToPage(scene, 0, gStep112RunFriendListPage, 0);
 }
-

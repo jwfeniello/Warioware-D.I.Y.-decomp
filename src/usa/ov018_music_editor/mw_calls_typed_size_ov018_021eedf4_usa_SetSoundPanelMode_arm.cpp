@@ -6,6 +6,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define SetPromptTextImmediate target_02039814
 #define SetArrangementMode target_021f66a4
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
@@ -25,8 +26,8 @@ void SetSpriteAnimationIndex(u8 *, int);
 extern "C" void HandleArrangementPlayButton(ArrangementScene *scene, MusicWidget *button) {
   ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170005));
-  MemberCallbackRecord p = {target_0220a244[20].functionAddress,
-                            target_0220a244[20].encodedThisAdjustment - 112};
+  MemberCallbackRecord p = {gArrangementCallbacks[20].functionAddress,
+                            gArrangementCallbacks[20].encodedThisAdjustment - 112};
   *(MemberCallbackRecord *)&button->callback6C = p;
   SetArrangementMode(scene, ARRANGE_PLAYING);
   scene->widgetsCE94[8].motionFlags &= ~4;

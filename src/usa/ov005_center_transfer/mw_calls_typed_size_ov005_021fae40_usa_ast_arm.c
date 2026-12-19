@@ -1,49 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferSelectionPreview ov005_021fae40_usa_ast
-#define SetTransferSelectionPreview target_02201e48
-#define ConfigureTransferTransition target_0220276c
+#define StartDelivery ov005_021fae40_usa_ast
+#define ShowCase target_02201e48
+#define StartCenterFadeOut target_0220276c
 #define gNoCallback target_020bfc00
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_exchange.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK SetTransferSelectionPreview();
-M2C_UNK ConfigureTransferTransition();
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02206328;
-void target_021fb0bc();
+/* Entries of the callback table, by number. */
+#define gStep625SetUpDeliveryStep target_02206328
+void ShowCase();
+void StartCenterFadeOut();
+extern SceneCallback gNoCallback;
+extern SceneCallback gStep625SetUpDeliveryStep;
+void target_021fb0bc();                /* SetUpDelivery */
 
-void ShowTransferSelectionPreview(void *arg0, s32 arg1, s8 arg2, s8 arg3)
+/* Starts a delivery on the top screen: after a fade a carrier walks over the
+ * street with the product (gCenterDeliveries[route]), as far as deliveryDone
+ * of deliveryTotal bytes have moved (the steps of the exchange set them;
+ * 0 of 1 here). `returns` has it come in instead of leave, `loaded` with the
+ * product in its hands. While a delivery is shown the next one starts without
+ * a fade. */
+void StartDelivery(CenterScene *scene, int route, signed char returns, signed char loaded)
 {
-  u8 *new_var;
-  new_var = (u8 *) arg0;
-  *((s32 *) (new_var + 0x25FC)) = arg1;
-  if ((*((u8 *) (new_var + 0x2620))) == 0)
+  CenterScene *target;
+  target = scene;
+  target->deliveryRoute = route;
+  if (target->deliveryShown == 0)
   {
-    *((s32 *) (new_var + 0x2608)) = 0;
+    target->streetScroll = 0;
   }
-  *((s32 *) (new_var + 0x260C)) = -0x1E;
-  *((s32 *) (new_var + 0x2610)) = 0;
-  *((s32 *) (new_var + 0x2614)) = 1;
-  *((s32 *) (new_var + 0x2618)) = 0;
-  *((s8 *) (new_var + 0x261C)) = 1;
-  *((s8 *) (new_var + 0x261D)) = arg2;
-  *((s8 *) (new_var + 0x261E)) = arg3;
-  *((s8 *) (new_var + 0x261F)) = 0;
-  *((Copy2 *) (new_var + 0x2600)) = *((const Copy2 *) (((u8 *) (&gNoCallback)) + 0x0));
-  if ((*((u8 *) (new_var + 0x2620))) == 0)
+  target->carrierX = -0x1E;
+  target->carrierAcceleration = 0;
+  target->deliveryTotal = 1;
+  target->deliveryDone = 0;
+  target->deliveryTimed = 1;
+  target->deliveryReturns = returns;
+  target->deliveryLoaded = loaded;
+  target->deliveryArrived = 0;
+  target->afterDelivery = gNoCallback;
+  if (target->deliveryShown == 0)
   {
-    ConfigureTransferTransition(arg0, *((const Copy2 *) (((u8 *) (&target_02206328)) + 0x0)), 0, 1, 0);
-    SetTransferSelectionPreview(arg0, 0, 0, 0);
+    StartCenterFadeOut(scene, gStep625SetUpDeliveryStep, 0, 1, 0);
+    ShowCase(scene, 0, 0, 0);
   }
   else
   {
-    target_021fb0bc(arg0);
+    target_021fb0bc(scene);
   }
-  *((u8 *) (new_var + 0x2620)) = 1U;
+  target->deliveryShown = 1U;
 }
-

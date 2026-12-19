@@ -41,7 +41,7 @@ data_ov003_021dfc1c kind:data(any) addr:0x021dfc1c
 data_ov003_021dfc8c kind:data(any) addr:0x021dfc8c
 data_ov003_021dfcb8 kind:data(any) addr:0x021dfcb8
 data_ov003_021dfd88 kind:data(any) addr:0x021dfd88
-data_ov003_021dfda8 kind:data(any) addr:0x021dfda8
+gStudioButtonLayouts kind:data(any) addr:0x021dfda8
 data_ov003_021dfdaa kind:data(any) addr:0x021dfdaa
 data_ov003_021dfdac kind:data(any) addr:0x021dfdac
 data_ov003_021dffe8 kind:data(any) addr:0x021dffe8

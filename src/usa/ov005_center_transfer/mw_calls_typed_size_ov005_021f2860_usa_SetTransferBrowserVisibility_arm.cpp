@@ -1,129 +1,91 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferBrowserVisibility ov005_021f2860_usa_SetTransferBrowserVisibility
-#define SetTransferSlotEnabled target_0220185c
+#define ShowStoreShelf ov005_021f2860_usa_SetTransferBrowserVisibility
+#define SetFooterButton target_0220185c
 #define SetControlVisibility target_0200ea20
+#define SetSignalShown target_02201bec
+#define HideNote target_02202e40
+#define ShowCase target_02201e48
+#define SetCenterStep target_021fc004
+#define SetTopScreen target_021fa5b0
+#define HideFooterButtons target_0220193c
+#define HideStoreSprites target_021f46a4
 #define gScreens target_020c94f4
-#define SetTransferPromptEnabled target_02201bec
-#define HideTransferPanel target_02202e40
-#define SetTransferSelectionPreview target_02201e48
-#define SetTransferPromptCallback target_021fc004
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define DisableAllTransferSlots target_0220193c
-#define SetTransferBrowserControlsVisibility target_021f46a4
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define SetTransferWidgetAnimations target_022025a8
-#define ShowTransferModePanelLayout target_021fa784
-#define MemCopyAsm target_020956d8
-#define FocusTransferRecordEntry target_021ede64
-#define JumpObjectMotionToEnd target_0200e360
-#define SetSpriteAnimationIndex target_0200aa2c
-#define HideTransferPanelControls4 target_02202574
-#define DrawTransferModeTilemap target_021fb9c4
-#define QueueCanvasToVram target_01ff87cc
-#define ResetTransferModeWidgets11To12 target_021ebcf4
-#define SetupTransferModePanelText target_021ebd38
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern int target_021a2b80, target_021a2bd0, target_021a2bd8;
-extern u8 *target_021a2b90, *target_021a2bb8;
-void SetTransferPromptEnabled(u8 *, int, int), SetTransferSlotEnabled(u8 *, int, int, int),
-    SetTransferWidgetAnimations(u8 *, int), ShowTransferModePanelLayout(u8 *, int),
-    HideTransferPanel(u8 *), SetTransferSelectionPreview(u8 *, int, int, int),
-    MemCopyAsm(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    FocusTransferRecordEntry(u8 *, u8 *), JumpObjectMotionToEnd(u8 *),
-    target_021eda80(u8 *, int, int), SetSpriteAnimationIndex(u8 *, short),
-    HideTransferPanelControls4(u8 *);
-}
-extern "C" {
-void DrawTransferModeTilemap(u8 *), SetTransferPromptCallback(u8 *, int, MemberCallbackRecord),
-    QueueCanvasToVram(u8 *, int, int), ConfigureTransferSceneLayers(u8 *, int),
-    ResetTransferModeWidgets11To12(u8 *), SetupTransferModePanelText(u8 *, u8 *);
-}
-extern "C" {
-extern u8 gScreens[];
-void DisableAllTransferSlots(u8 *), SetTransferBrowserControlsVisibility(u8 *),
-    target_021f478c(u8 *, int, int), target_021f3d1c(u8 *, int, int, int);
+extern SceneCallback gCenterSteps[];
+extern CenterWork *gCenterWork;
+void SetSignalShown(CenterScene *, int, int),
+    SetFooterButton(CenterScene *, int button, int enabled, int atOnce),
+    HideNote(CenterScene *), ShowCase(CenterScene *, int, int, int),
+    SetControlVisibility(void *, int), SetCenterStep(CenterScene *, int, SceneCallback),
+    SetTopScreen(CenterScene *, int), HideFooterButtons(CenterScene *),
+    HideStoreSprites(CenterScene *),
+    target_021f478c(CenterScene *, int, int),      /* DrawStoreRows */
+    target_021f3d1c(CenterScene *, int, int, int); /* SelectStoreTab */
 }
 
-extern "C" void SetTransferBrowserVisibility(u8 *s, int show,
-                                                                int reset,
-                                                                int busy) {
-  if (busy)
-    return;
-  int entering = 0;
-  if (show && reset)
-    entering = 1;
-  int leaving = 0;
-  if (!show && !reset)
-    leaving = 1;
-  target_021a2b90[0x1d90] = 0;
-  target_021a2b90[0x1d92] = 0;
-  target_021a2b90[0x1d93] = 0;
-  *(int *)(target_021a2b90 + 0x1da4) = 0;
-  if (show) {
-    SetTransferPromptEnabled(s, 1, 1);
-    MemberCallbackRecord cb = target_02204fa0[211];
-    cb.encodedThisAdjustment -= 112;
-    SetTransferPromptCallback(s, 1, cb);
-    DisableAllTransferSlots(s);
-    *(MemberCallbackRecord *)(s + 167372) = target_02204fa0[213];
-    SetTransferSlotEnabled(s, 15, 1, 0);
-    *(MemberCallbackRecord *)(s + 167380) = target_02204fa0[214];
-    SetTransferSlotEnabled(s, 16, 1, 0);
-    *(MemberCallbackRecord *)(s + 167388) = target_02204fa0[305];
-    SetTransferSlotEnabled(s, 17, 1, 0);
-    SetTransferSlotEnabled(s, 15, 1, 1);
-    SetTransferSlotEnabled(s, 16, 0, 1);
-    SetTransferSlotEnabled(s, 17, 0, 1);
-    if (reset) {
-      *(int *)(target_021a2b90 + 0xf64) = 0;
-      if (*(int *)(target_021a2b90 + 0x15c8))
-        *(int *)(target_021a2b90 + 0xf64) = 0;
-      else if (*(int *)(target_021a2b90 + 0x1680))
-        *(int *)(target_021a2b90 + 0xf64) = 1;
-      else if (*(int *)(target_021a2b90 + 0x1738))
-        *(int *)(target_021a2b90 + 0xf64) = 2;
-      int count = *(int *)(target_021a2b90 + 0x1738);
-      *(int *)(target_021a2b90 + 0xf94) = count > 0 ? count - 1 : 0;
-      ConfigureTransferSceneLayers(s, 1);
+/* Page function: the store's shelves with their three tabs. Entered from
+ * the store's menu it opens the first tab that has games, and the newest
+ * theme. */
+extern "C" void ShowStoreShelf(CenterScene *scene, int show, int first, int prepare) {
+    if (prepare)
+        return;
+    int entering = 0;
+    if (show && first)
+        entering = 1;
+    int leaving = 0;
+    if (!show && !first)
+        leaving = 1;
+    gCenterWork->store.loading = 0;
+    gCenterWork->store.unpacking = 0;
+    gCenterWork->store.loadFailed = 0;
+    gCenterWork->store.loadDelay = 0;
+    if (show) {
+        SetSignalShown(scene, 1, 1);
+        SceneCallback step = gCenterSteps[CENTER_STEP_UPDATE_STORE_SHELF_2];
+        step.adjust -= SCENE_CALLBACK_ADJUST;
+        SetCenterStep(scene, 1, step);
+        HideFooterButtons(scene);
+        scene->footerCallbacks[CENTER_BUTTON_STORE_BACK] = gCenterSteps[CENTER_STEP_PRESS_STORE_SHELF_BACK];
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 1, 0);
+        scene->footerCallbacks[CENTER_BUTTON_STORE_RECEIVE] = gCenterSteps[CENTER_STEP_PRESS_STORE_RECEIVE];
+        SetFooterButton(scene, CENTER_BUTTON_STORE_RECEIVE, 1, 0);
+        scene->footerCallbacks[CENTER_BUTTON_STORE_BIO] = gCenterSteps[CENTER_STEP_START_BIO_DOWNLOAD];
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BIO, 1, 0);
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 1, 1);
+        SetFooterButton(scene, CENTER_BUTTON_STORE_RECEIVE, 0, 1);
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BIO, 0, 1);
+        if (first) {
+            gCenterWork->store.tab = CENTER_TAB_WEEKLY;
+            if (gCenterWork->store.weeklyCount)
+                gCenterWork->store.tab = CENTER_TAB_WEEKLY;
+            else if (gCenterWork->store.bigNameCount)
+                gCenterWork->store.tab = CENTER_TAB_BIG_NAMES;
+            else if (gCenterWork->store.themeCount)
+                gCenterWork->store.tab = CENTER_TAB_THEMES;
+            int themes = gCenterWork->store.themeCount;
+            gCenterWork->store.theme = themes > 0 ? themes - 1 : 0;
+            SetTopScreen(scene, 1);
+        }
     }
-  }
-  SetTransferBrowserControlsVisibility(s);
-  if (leaving) {
-    SetTransferSelectionPreview(s, 0, 0, 0);
-    *(int *)(gScreens + 0xc8) = 0;
-    *(int *)(gScreens + 0xd0) = 0;
-  }
-  if (entering || leaving)
-    HideTransferPanel(s);
-  SetControlVisibility(s + 0x11af4, !leaving);
-  SetControlVisibility(s + 0x13e4c, !leaving);
-  SetControlVisibility(s + 0x144e4, !leaving);
-  if (show) {
-    *(int *)(s + 0x255c) = 0;
-    s[0x25dc] = 1;
-    target_021f478c(s, 0, 0);
-    int tab = *(int *)(target_021a2b90 + 0xf64);
-    *(int *)(target_021a2b90 + 0xf64) = 3;
-    target_021f3d1c(s, tab, !reset, 0);
-  }
+    HideStoreSprites(scene);
+    if (leaving) {
+        ShowCase(scene, 0, 0, 0);
+        gScreens[SCREEN_MAIN].bgScroll[2][1] = 0;
+        gScreens[SCREEN_MAIN].bgScroll[3][1] = 0;
+    }
+    if (entering || leaving)
+        HideNote(scene);
+    SetControlVisibility(&scene->storeList, !leaving);
+    SetControlVisibility(&scene->storeDigitList, !leaving);
+    SetControlVisibility(&scene->storeRowList, !leaving);
+    if (show) {
+        scene->focused = 0;
+        scene->storeListDirty = 1;
+        target_021f478c(scene, 0, 0);
+        int tab = gCenterWork->store.tab;
+        gCenterWork->store.tab = CENTER_TAB_NONE;
+        target_021f3d1c(scene, tab, !first, 0);
+    }
 }

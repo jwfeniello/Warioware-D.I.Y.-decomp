@@ -1,119 +1,126 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferSlotEnabled target_0220185c
-#define ShowTransferModePanelLayout target_021fa784
-#define SetTransferMenuAction target_021f8598
+#define SetFooterButton target_0220185c
+#define SetBoardScreen target_021fa784
+#define SetOkFollowsKeyboard target_021f8598
 #define SetControlVisibility target_0200ea20
 #define GetTransferContext_020263b8 target_020263b8
 #define GetMessageString target_0200c3cc
-#define SetTransferDialogText target_021fc71c
+#define ShowHint target_021fc71c
 #define Transfer_ReleaseWorkerEntry target_02026614
-#define FormatTransferMessageText target_021decc0
+#define FormatFriendCodeText target_021decc0
 #define LayoutKeyboard target_0203b250
-#define ShowTextEditorControls target_02202bcc
+#define OpenCenterKeyboard target_02202bcc
 #define gMessageBank target_021a2760
 /* NAMES END */
+#include "wwdiy/center_exchange.h"
+
+/* Entries of the callback table, by number. */
+#define gStep129RunFriendListPage target_022053a8
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned long long u64;
-
-#define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
-
 extern "C" int GetTransferContext_020263b8(void);
 extern "C" int GetMessageString(void *, int);
-extern "C" void SetTransferDialogText(void *, int, int);
-extern "C" void SetTransferSlotEnabled(void *, int, int, int);
-extern "C" u64 Transfer_ReleaseWorkerEntry(int, int, u8 *, int);
-extern "C" void ShowTransferModePanelLayout(void *, int, int, int);
-extern "C" void FormatTransferMessageText(u8 *, u32, u32, int);
-extern "C" void LayoutKeyboard(int, int, int, int, int);
-extern "C" void ShowTextEditorControls(void *, u8 *, int, int, int, int, int, int);
-extern "C" void SetTransferMenuAction(void *, int);
+extern "C" void ShowHint(void *, int, int);
+extern "C" void SetFooterButton(void *, int button, int shown, int atOnce);
+extern "C" u64 Transfer_ReleaseWorkerEntry(int worker, int friendIndex, u8 *, int);
+extern "C" void SetBoardScreen(void *, int, int, int);
+extern "C" void FormatFriendCodeText(u8 *, u32 low, u32 high, int);
+extern "C" void LayoutKeyboard(Keyboard *, int layout, int cells, int x, int y);
+extern "C" void OpenCenterKeyboard(void *, u8 *text, int, int onOk, int, int onCancel, int okShown, int okHidden);
+extern "C" void SetOkFollowsKeyboard(void *, int);
 extern "C" void SetControlVisibility(void *, int);
 extern "C" u8 gMessageBank[];
-extern "C" u8 target_02204fa0[];
-extern "C" u8 target_022053a8[];
-extern "C" int target_021a2bc8;
-extern "C" int target_021a2b84;
-extern "C" u8 *target_021a2b90;
+extern "C" SceneCallback gCenterSteps[];
+extern "C" SceneCallback gStep129RunFriendListPage;
+extern "C" int gCenterFriendPage;
+extern "C" int gCenterFriendRow;
+extern "C" CenterWork *gCenterWork;
 
-extern "C" void ov005_021f8d2c_usa_Function(u8 *self, int show, int quiet,
-                                             int skip) {
-  if (skip != 0)
+/* Page (RunFriendCodePage): typing a friend code ("What's the friend code?")
+ * on the number keyboard, 12 digits in groups of four. It starts with the
+ * friend's code if one is known. OK leads to AcceptFriendCode; Back returns
+ * to the name. */
+extern "C" void ov005_021f8d2c_usa_Function(CenterScene *scene, int show, int first,
+                                             int prepare) {
+  if (prepare != 0)
     return;
-  int h = GetTransferContext_020263b8();
+  int worker = GetTransferContext_020263b8();
   if (show) {
-    SetTransferDialogText(self, GetMessageString(gMessageBank, 0x70013), 0);
-    I32(self, 0x28d5c) = I32(target_02204fa0, 0x430);
-    I32(self, 0x28d60) = I32(target_02204fa0, 0x434);
-    SetTransferSlotEnabled(self, 1, 1, 0);
-    I32(self, 0x28d64) = I32(target_02204fa0, 0x428);
-    I32(self, 0x28d68) = I32(target_02204fa0, 0x42c);
-    SetTransferSlotEnabled(self, 2, 1, 0);
-    self[0x4c6c] |= 0x80;
-    self[0x4ddc] |= 0x80;
+    ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x13)), 0);
+    scene->footerCallbacks[CENTER_BUTTON_BACK].function = gCenterSteps[134] /* CancelFriendCode */.function;
+    scene->footerCallbacks[CENTER_BUTTON_BACK].adjust = gCenterSteps[134].adjust;
+    SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 0);
+    scene->footerCallbacks[CENTER_BUTTON_OK].function = gCenterSteps[133] /* AcceptFriendCode */.function;
+    scene->footerCallbacks[CENTER_BUTTON_OK].adjust = gCenterSteps[133].adjust;
+    SetFooterButton(scene, CENTER_BUTTON_OK, 1, 0);
+    scene->footerButtons[CENTER_BUTTON_BACK].flags |= SCENE_CONTROL_LOCKED;
+    scene->footerButtons[CENTER_BUTTON_OK].flags |= SCENE_CONTROL_LOCKED;
     // Several callees save r3 on entry, so its leftover value is compared.
     int left = 0;
-    if (quiet) {
-      u8 *g = target_021a2b90;
-      I32(g, 0x744) = 0;
-      I32(g, 0x748) = 0;
-      int base = target_021a2b84;
-      int off = base + target_021a2bc8 * 5;
-      left = base;
-      if (g[off + 0x69a] != 0) {
+    if (first) {
+      CenterWifiWork *work = CENTER_WIFI;
+      work->typedCodeWords[0] = 0;
+      work->typedCodeWords[1] = 0;
+      int row = gCenterFriendRow;
+      int friendIndex = row + gCenterFriendPage * CENTER_FRIEND_PAGE;
+      left = row;
+      if (((u8 *)work)[friendIndex + 0x69a] != 0) { /* friendUsed */
         // The conversion also sees the scratch registers left by the test.
-        u64 v = Transfer_ReleaseWorkerEntry(h, off, g, base);
-        I32(target_021a2b90, 0x744) = (u32)v;
-        I32(target_021a2b90, 0x748) = (u32)(v >> 32);
+        u64 code = Transfer_ReleaseWorkerEntry(worker, friendIndex, (u8 *)work, row);
+        CENTER_WIFI->typedCodeWords[0] = (u32)code;
+        CENTER_WIFI->typedCodeWords[1] = (u32)(code >> 32);
       }
     }
-    ShowTransferModePanelLayout(self, 0x16, 0, left);
-    u8 buf[0x28];
-    u8 *g = target_021a2b90;
-    u32 hi = I32(g, 0x748), lo = I32(g, 0x744);
-    if (hi == 0 && lo == 0)
-      buf[0] = 0;
+    SetBoardScreen(scene, CENTER_LAYOUT_CODE, 0, left);
+    u8 digits[0x28];
+    CenterWifiWork *work = CENTER_WIFI;
+    u32 high = work->typedCodeWords[1], low = work->typedCodeWords[0];
+    if (high == 0 && low == 0)
+      digits[0] = 0;
     else
-      FormatTransferMessageText(buf, lo, hi, 0);
-    LayoutKeyboard(I32(self, 0x22bd8), 1, 0xc, 0x18, 0x50);
-    g = target_021a2b90;
-    hi = I32(g, 0x748);
-    lo = I32(g, 0x744);
-    int nz = (hi != 0 || lo != 0);
-    int z = (hi == 0 && lo == 0);
-    ShowTextEditorControls(self, buf, I32(target_02204fa0, 0xab0),
-                    I32(target_02204fa0, 0xab4) - 0x70,
-                    I32(target_02204fa0, 0xaa0),
-                    I32(target_02204fa0, 0xaa4) - 0x70, nz, z);
-    SetTransferMenuAction(self, 1);
-    I32(self, 0x28d44) = I32(target_02204fa0, 0x98);
-    I32(self, 0x28d48) = I32(target_02204fa0, 0x9c);
+      FormatFriendCodeText(digits, low, high, 0);
+    LayoutKeyboard(scene->keyboard, KEYBOARD_LAYOUT_NUMBERS, 0xc, 0x18, 0x50);
+    work = CENTER_WIFI;
+    high = work->typedCodeWords[1];
+    low = work->typedCodeWords[0];
+    int hasCode = (high != 0 || low != 0);
+    int noCode = (high == 0 && low == 0);
+    OpenCenterKeyboard(scene, digits, gCenterSteps[342] /* AcceptFriendCode */.function,
+                    gCenterSteps[342].adjust - SCENE_CALLBACK_ADJUST,
+                    gCenterSteps[340] /* CancelFriendCode */.function,
+                    gCenterSteps[340].adjust - SCENE_CALLBACK_ADJUST, hasCode, noCode);
+    SetOkFollowsKeyboard(scene, 1);
+    scene->onPageShown.function = gCenterSteps[19] /* ShowFriendCodeKeys */.function;
+    scene->onPageShown.adjust = gCenterSteps[19].adjust;
   } else {
-    SetTransferMenuAction(self, 0);
-    self[0x4c6c] &= ~0x80;
-    self[0x4ddc] &= ~0x80;
-    if (!quiet) {
-      SetControlVisibility((void *)I32(self, 0x22bd8), 0);
-      int x = I32(self, 0x2544);
-      int y = I32(self, 0x2548);
-      int differ = 1;
-      if (x == I32(target_02204fa0, 0x408)) {
-        int r = 0;
-        if (y != I32(target_022053a8, 4)) {
-          if (I32(self, 0x2544) != 0)
-            r = 1;
+    SetOkFollowsKeyboard(scene, 0);
+    scene->footerButtons[CENTER_BUTTON_BACK].flags &= ~SCENE_CONTROL_LOCKED;
+    scene->footerButtons[CENTER_BUTTON_OK].flags &= ~SCENE_CONTROL_LOCKED;
+    if (!first) {
+      SetControlVisibility(scene->keyboard, 0);
+      // nextPage == gStep129RunFriendListPage, the friend roster, written out as the comparison of
+      // two member pointers.
+      int function = scene->nextPage.function;
+      int adjust = scene->nextPage.adjust;
+      int otherPage = 1;
+      if (function == gCenterSteps[129] /* RunFriendListPage */.function) {
+        int differs = 0;
+        if (adjust != gStep129RunFriendListPage.adjust) {
+          if (scene->nextPage.function != 0)
+            differs = 1;
         }
-        if (r == 0)
-          differ = 0;
+        if (differs == 0)
+          otherPage = 0;
       }
-      if (!differ) {
-        ShowTransferModePanelLayout(self, 0xa, y, 0);
-        SetTransferSlotEnabled(self, 2, 0, 1);
+      if (!otherPage) {
+        SetBoardScreen(scene, CENTER_LAYOUT_FRIENDS, adjust, 0);
+        SetFooterButton(scene, CENTER_BUTTON_OK, 0, 1);
       } else {
-        SetTransferSlotEnabled(self, 2, 1, 0);
+        SetFooterButton(scene, CENTER_BUTTON_OK, 1, 0);
       }
     }
   }
-  SetControlVisibility(self + 0x6e74, show == 0);
+  SetControlVisibility(&scene->cards[CENTER_CARD_CLIP], show == 0);
 }

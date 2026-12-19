@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DispatchTransferPromptCallback ov005_021ffc0c_usa_DispatchTransferPromptCallback
+#define RunAfterDisconnect ov005_021ffc0c_usa_DispatchTransferPromptCallback
 #define gNoCallback target_020bfc00
 /* NAMES END */
-typedef unsigned char u8;
-class Listener;
-typedef void (Listener::*Callback)();
+#include "wwdiy/center_exchange.h"
+typedef void (CenterScene::*Callback)();
 extern "C" {
 extern Callback gNoCallback;
 }
 
-extern "C" void DispatchTransferPromptCallback(u8 *s) {
-  if ((*(Callback *)(s + 0x2590))) {
-    (((Listener *)s)->*(*(Callback *)(s + 0x2590)))();
+/* Runs afterDisconnect once. */
+extern "C" void RunAfterDisconnect(CenterScene *scene) {
+  if (*(Callback *)&scene->afterDisconnect) {
+    (scene->*(*(Callback *)&scene->afterDisconnect))();
   }
-  (*(Callback *)(s + 0x2590)) = gNoCallback;
+  *(Callback *)&scene->afterDisconnect = gNoCallback;
 }

@@ -1,10 +1,10 @@
+/* Compared as unsigned words, as the matched source did. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowRecordSongLength ov013_021e1f64_usa_linear_guards
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
 #define GetSongLengthSeconds target_02031e90
 /* NAMES END */
-/* Compared as unsigned words, as the matched source did. */
 #define PATTERN_COUNT_IS_ZERO(count) ((u32)(count) == (u32)(0))
 #include "wwdiy/record_home.h"
 

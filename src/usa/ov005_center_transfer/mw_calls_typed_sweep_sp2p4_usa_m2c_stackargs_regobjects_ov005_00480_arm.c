@@ -1,63 +1,62 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferPromptTransition_021f5f18 ov005_021f5f18_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define OpenTransferPrompt ov005_021f5f64_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define OpenTransferPromptTransition_021f66bc ov005_021f66bc_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define SetTransferPromptCallback target_021fc004_a1051944562
-#define ConfigureTransferTransition target_0220276c_a1051944562
+#define LeaveStoreShelf ov005_021f5f18_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define LeaveStoreShelfOffline ov005_021f5f64_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define PressSkipStoreTry ov005_021f66bc_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define StartCenterFadeOut target_0220276c_a1051944562
+#define SetCenterStep target_021fc004_a1051944562
 #define gNoCallback target_020bfc00
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+extern SceneCallback gNoCallback;
+extern SceneCallback gCenterStepReturnToStoreMenuFromShelf;
+extern SceneCallback gCenterStepShowWfcMenuAfterStoreShelf;
+extern SceneCallback gCenterStepOpenStorePlacement;
+extern CenterWork *gCenterWork;
+/* StartCenterFadeOut(scene, done, fast, top, bottom) fades the
+ * screens out and calls `done`. */
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02205da0;
-extern M2C_UNK target_02205db0;
-extern M2C_UNK target_02206338;
-extern s8 *target_021a2b90;
+/* Leaves the store's shelves for its menu. */
+void LeaveStoreShelf(CenterScene *scene) {
+    extern void SetCenterStep();
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
 
-void OpenTransferPromptTransition_021f5f18(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205da0, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    topScreen = 0;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepReturnToStoreMenuFromShelf, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void OpenTransferPrompt(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s8 *temp_r1;
+/* The connection was lost on the store's shelves: forgets the running
+ * download and leaves the store. */
+void LeaveStoreShelfOffline(CenterScene *scene) {
+    extern void SetCenterStep();
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
+    CenterStore *store;
 
-    temp_r1 = target_021a2b90 + 0xF64;
-    if (M2C_FIELD(temp_r1, u8 *, 0xE2C) != 0) {
-        M2C_FIELD(temp_r1, u8 *, 0xE2C) = 0U;
+    store = &gCenterWork->store;
+    if (store->loading != 0) {
+        store->loading = 0U;
     }
-    outgoing_0 = 1;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205db0, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    topScreen = 1;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepShowWfcMenuAfterStoreShelf, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void OpenTransferPromptTransition_021f66bc(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
+/* "Try this out?" for a game from the store, answered with no: goes on to
+ * putting it on the shelf. */
+void PressSkipStoreTry(CenterScene *scene) {
+    extern void SetCenterStep();
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
 
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02206338, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    topScreen = 0;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepOpenStorePlacement, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
 }
-

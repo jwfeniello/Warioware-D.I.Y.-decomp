@@ -1,34 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueueTransferRecordBuffers ov005_022024a8_usa_context
-#define LoadShelfHeaders target_0202b44c
-#define QueueTransferChannelRequest target_021ff5e0
-#define QueueTransferChannelItem target_021ff694
+#define ExchangeCatalogs ov005_022024a8_usa_context
+#define SendToPartner target_021ff5e0
+#define ReceiveFromPartner target_021ff694
 #define gSaveManager target_021a2d24
-#define NormalizeTransferMode target_0220247c
+#define LoadShelfHeaders target_0202b44c
+#define GetKindIndex target_0220247c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
 
  LoadShelfHeaders();
- QueueTransferChannelRequest();
- QueueTransferChannelItem();
-extern M2C_UNK target_021c5d28;
-extern s32 gSaveManager;
-extern s32 NormalizeTransferMode();
+ SendToPartner();        /* SendToPartner */
+ ReceiveFromPartner();           /* ReceiveFromPartner */
+#define gShelfHeaders target_021c5d28  /* gSaveManager.headers */
+extern int gShelfHeaders;
+extern int gSaveManager;
+extern int GetKindIndex();
 
-void QueueTransferRecordBuffers(void *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
-    if (arg2 != 0) {
-        if (arg4 != 0) {
-            LoadShelfHeaders((s32) &gSaveManager, NormalizeTransferMode(arg1));
+/* Exchanges the catalogs of one kind with the partner: the headers of all 91
+ * slots of the shelf go out (`send`, read from the card first with `load`) and
+ * the partner's come into catalogs[kind] (`receive`). */
+void ExchangeCatalogs(CenterScene *scene, int kind, int send, int receive, unsigned char load) {
+    if (send != 0) {
+        if (load != 0) {
+            LoadShelfHeaders((int) &gSaveManager, GetKindIndex(kind));
         }
-        QueueTransferChannelRequest(arg0, 0, &target_021c5d28, 0x5B00);
+        SendToPartner(scene, CENTER_PORT_DATA, &gShelfHeaders, CENTER_CATALOG_SIZE);
     }
-    if (arg3 == 0) {
+    if (receive == 0) {
         return;
     }
-    QueueTransferChannelItem(arg0, 0, (arg1 * 0x5B00) + M2C_FIELD(arg0, s32 *, 0x39FA4), 0x5B00);
+    ReceiveFromPartner(scene, CENTER_PORT_DATA, (kind * CENTER_CATALOG_SIZE) + (int) scene->catalogData, CENTER_CATALOG_SIZE);
 }
-

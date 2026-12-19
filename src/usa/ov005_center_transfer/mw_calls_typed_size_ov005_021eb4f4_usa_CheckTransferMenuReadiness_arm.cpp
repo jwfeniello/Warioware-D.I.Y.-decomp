@@ -1,57 +1,47 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckTransferMenuReadiness ov005_021eb4f4_usa_CheckTransferMenuReadiness
-#define SetTransferPromptCallback target_021fc004
+#define OpenStoreAfterDownload ov005_021eb4f4_usa_CheckTransferMenuReadiness
 #define gNoCallback target_020bfc00
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ClearTransferPromptIfIdle target_021fc6c4
-#define RouteTransferPrompt target_02200620
-#define ConfigureTransferTransition target_0220276c
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
+#define gCenterStepUnlockWfcMenu target_02205af0
+#define gCenterStepOpenStorePage target_02205ad8
+#define StopStepAndLock target_021fc6c4
+#define ShowPendingWifiError target_02200620
+#define SetCenterStep target_021fc004
+#define ShowWindowText target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ShowPromptSingleA target_02038514
+#define StartCenterFadeOut target_0220276c
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepUnlockWfcMenu;
+extern "C" SceneCallback gCenterStepOpenStorePage;
+#define kUnlockWfcMenu gCenterStepUnlockWfcMenu  /* 021ea7c8 */
+#define kLeaveStoreAfterError gCenterSteps[142]  /* 021eb6f4 */
+#define kLeaveClosedStore gCenterSteps[360]  /* 021eb6ac */
+#define kOpenStorePage gCenterStepOpenStorePage  /* 021eb640 */
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern u8 *target_021a2b90;
-extern MemberCallbackRecord target_02205af0, target_02205ad8;
-int ClearTransferPromptIfIdle(u8 *),
-    RouteTransferPrompt(u8 *, MemberCallbackRecord, MemberCallbackRecord);
-void ConfigureTransferTransition(u8 *, MemberCallbackRecord, int, int, int),
-    SetTransferPromptCallback(u8 *, int, MemberCallbackRecord);
+extern CenterWork *gCenterWork;
+int StopStepAndLock(CenterScene *),
+    ShowPendingWifiError(CenterScene *, SceneCallback onDisconnected, SceneCallback onFailed);
 }
 
-extern "C" void CheckTransferMenuReadiness(u8 *s) {
-  if (ClearTransferPromptIfIdle(s) ||
-      RouteTransferPrompt(s, target_02205af0, target_02204fa0[142]))
+/* The window "Downloading information..." has closed. After an error its
+ * message is shown instead; "The NinSoft Store is closed." or the store. */
+extern "C" void OpenStoreAfterDownload(CenterScene *scene) {
+  if (StopStepAndLock(scene) || ShowPendingWifiError(scene, kUnlockWfcMenu, kLeaveStoreAfterError))
     return;
-  SetTransferPromptCallback(s, 0, gNoCallback);
-  s[0x264c] &= ~128;
-  if (target_021a2b90[0x1041]) {
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7007d), s + 0x28610,
-                    s + 0x28b4c);
-    MemberCallbackRecord cb = target_02204fa0[360];
-    cb.encodedThisAdjustment -= 112;
-    ShowPromptSingleA(s, cb, gNoCallback);
+  SetCenterStep(scene, 0, gNoCallback);
+  scene->root.flags &= ~SCENE_CONTROL_LOCKED;
+  if (gCenterWork->store.closed) {
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x7d)), &scene->control28610,
+                           &scene->baseWindow1);
+    SceneCallback onOk = kLeaveClosedStore;
+    onOk.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptSingleA(scene, onOk, gNoCallback);
   } else {
-    ConfigureTransferTransition(s, target_02205ad8, 1, 1, 1);
-    SetTransferPromptCallback(s, 0, gNoCallback);
+    StartCenterFadeOut(scene, kOpenStorePage, 1, 1, 1);
+    SetCenterStep(scene, 0, gNoCallback);
   }
 }

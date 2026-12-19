@@ -5,38 +5,38 @@
 #define FreeHeapLocked target_0200274c
 /* NAMES END */
 typedef unsigned char u8;
-typedef unsigned short u16;
-
-struct Selection {
-    u8 pad[0x1dda0];
-    int x0, y0, x1, y1;
-    u8 pad2[160];
-    u16 width, height;
-    u8 pixels[1];
-};
+#include "wwdiy/graphics_editor.h"
 
 extern "C" {
-u8 *AllocWithFlags(int, int);
-void Copy32(u8 *, u8 *, int), FreeHeapLocked(u8 *);
+u8 *AllocWithFlags(int bytes, int flags);
+void Copy32(u8 *from, u8 *to, int bytes), FreeHeapLocked(u8 *);
 }
 
-extern "C" void RotateSelectionBuffer(Selection *s) {
-    int w = s->width, h = s->height;
-    int bytes = ((h * w + 3) / 4) * 4;
-    u8 *dst = AllocWithFlags(bytes, 0);
-    u8 *pixels = s->pixels;
-    for (int y = 0; y < h; y++)
-        for (int x = 0; x < w; x++)
-            (dst + ((x + 1) * h - y))[-1] = (pixels + y * w)[x];
-    s->width = h;
-    s->height = w;
-    int cx = s->x0 + s->x1 + 1, cy = s->y0 + s->y1 + 1;
-    cx = cx >= 0 ? cx / 2 : (cx - 1) / 2;
-    cy = cy >= 0 ? cy / 2 : (cy - 1) / 2;
-    s->x0 = cx - ((unsigned)s->width >> 1);
-    s->y0 = cy - ((unsigned)s->height >> 1);
-    s->x1 = s->x0 + s->width - 1;
-    s->y1 = s->y0 + s->height - 1;
-    Copy32(dst, s->pixels, bytes);
-    FreeHeapLocked(dst);
+/* Half of a number, a negative odd one rounded down. */
+#define HALF(n) ((n) >= 0 ? (n) / 2 : ((n) - 1) / 2)
+
+/* Turns the selected piece a quarter clockwise: turns the image
+ * (selectionPixels, one byte a pixel) through a heap copy, swaps its width
+ * and height and moves the selection rectangle so that its centre stays. */
+extern "C" void RotateSelectionBuffer(GraphicsEditor *editor) {
+    int width = editor->selectionWidth, height = editor->selectionHeight;
+    int bytes = ((height * width + 3) / 4) * 4;
+    u8 *turned = AllocWithFlags(bytes, 0);
+    u8 *pixels = editor->selectionPixels;
+    for (int y = 0; y < height; y++)
+        for (int x = 0; x < width; x++)
+            /* row x, column height - 1 - y */
+            (turned + ((x + 1) * height - y))[-1] = (pixels + y * width)[x];
+    editor->selectionWidth = height;
+    editor->selectionHeight = width;
+    int centerX = editor->rectX0 + editor->rectX1 + 1;
+    int centerY = editor->rectY0 + editor->rectY1 + 1;
+    centerX = HALF(centerX);
+    centerY = HALF(centerY);
+    editor->rectX0 = centerX - ((unsigned)editor->selectionWidth >> 1);
+    editor->rectY0 = centerY - ((unsigned)editor->selectionHeight >> 1);
+    editor->rectX1 = editor->rectX0 + editor->selectionWidth - 1;
+    editor->rectY1 = editor->rectY0 + editor->selectionHeight - 1;
+    Copy32(turned, editor->selectionPixels, bytes);
+    FreeHeapLocked(turned);
 }

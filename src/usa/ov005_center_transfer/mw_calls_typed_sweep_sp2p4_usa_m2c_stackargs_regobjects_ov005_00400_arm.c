@@ -1,83 +1,83 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferPromptTransitionAlt_021f142c ov005_021f142c_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define OpenTransferPromptTransitionAlt_021f1768 ov005_021f1768_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define OpenTransferPromptTransition_021f1aac ov005_021f1aac_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define OpenTransferPromptTransition_021f1af8 ov005_021f1af8_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define OpenTransferPromptTransitionAlt_021f1b44 ov005_021f1b44_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define SetTransferPromptCallback target_021fc004_a1051944562
-#define ConfigureTransferTransition target_0220276c_a1051944562
+#define LeaveStoreMenuOffline ov005_021f142c_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define LeaveStore ov005_021f1768_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define PressChallengeBack ov005_021f1aac_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define PressChallengeEnter ov005_021f1af8_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define LeaveChallengeOffline ov005_021f1b44_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define StartCenterFadeOut target_0220276c_a1051944562
+#define SetCenterStep target_021fc004_a1051944562
 #define gNoCallback target_020bfc00
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+extern SceneCallback gNoCallback;
+extern SceneCallback gCenterStepShowWfcMenuAfterStore;
+extern SceneCallback gCenterStepShowWfcMenuAfterChallenge;
+extern SceneCallback gCenterStepOpenChallengeNotice;
+extern SceneCallback gCenterStepReturnToStoreMenuFromChallenge;
+/* StartCenterFadeOut(scene, done, fast, top, bottom) fades the
+ * screens out and calls `done`. */
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02205258;
-extern M2C_UNK target_02205548;
-extern M2C_UNK target_02205730;
-extern M2C_UNK target_02205738;
+/* The connection was lost in the store's menu: leaves the store. */
+void LeaveStoreMenuOffline(CenterScene *scene) {
+    extern void SetCenterStep();
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
 
-void OpenTransferPromptTransitionAlt_021f142c(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-
-    outgoing_0 = 1;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205258, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    topScreen = 1;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepShowWfcMenuAfterStore, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void OpenTransferPromptTransitionAlt_021f1768(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
+/* Leaves the store for the Nintendo WFC menu. */
+void LeaveStore(CenterScene *scene) {
+    extern void SetCenterStep();
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
 
-    outgoing_0 = 1;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205258, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    topScreen = 1;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepShowWfcMenuAfterStore, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void OpenTransferPromptTransition_021f1aac(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
+/* The back button of the challenge's page: to the store's menu. */
+void PressChallengeBack(CenterScene *scene) {
+    extern void SetCenterStep();
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
 
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205738, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    topScreen = 0;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepReturnToStoreMenuFromChallenge, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void OpenTransferPromptTransition_021f1af8(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
+/* "Enter" on the challenge's page: to the entry notice. */
+void PressChallengeEnter(CenterScene *scene) {
+    extern void SetCenterStep();
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
 
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205730, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    topScreen = 0;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepOpenChallengeNotice, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void OpenTransferPromptTransitionAlt_021f1b44(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
+/* The connection was lost on the challenge's page: leaves the store. */
+void LeaveChallengeOffline(CenterScene *scene) {
+    extern void SetCenterStep();
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
 
-    outgoing_0 = 1;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205548, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    topScreen = 1;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepShowWfcMenuAfterChallenge, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
 }
-

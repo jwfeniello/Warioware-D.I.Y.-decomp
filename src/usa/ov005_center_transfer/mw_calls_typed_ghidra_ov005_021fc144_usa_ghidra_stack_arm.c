@@ -1,40 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferPromptState ov005_021fc144_usa_ghidra_stack
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
-#define CheckScenePromptState target_02203548
-#define UpdateTransferPromptWidgetState target_021fc050
-#define InvokeTransferStateCallback target_021fc198
+#define RunPlainStep ov005_021fc144_usa_ghidra_stack
+#define CanRunStep target_021fc1d8
+#define IsPackStepBlocked target_02203548
+#define FinishStepWindow target_021fc050
+#define RunStepAction target_021fc198
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/center_exchange.h"
+extern int CanRunStep();
+extern int IsPackStepBlocked();
+extern void FinishStepWindow();
+extern void RunStepAction();
 
-typedef int bool;
-typedef unsigned char undefined;
-extern s32 MarkTransferPromptRequestAndCheckIdle();
-extern s32 CheckScenePromptState();
-extern void UpdateTransferPromptWidgetState();
-extern void InvokeTransferStateCallback();
-
-void UpdateTransferPromptState(undefined *arg0)
-
+/* The step of StartPlainStep. */
+void RunPlainStep(CenterScene *scene)
 {
-  int iVar1;
-  
-  iVar1 = MarkTransferPromptRequestAndCheckIdle();
-  if (iVar1 == 0) {
+  int answer;
+
+  answer = CanRunStep();
+  if (answer == 0) {
     return;
   }
-  if (*(int *)(arg0 + 0x2588) != 0) {
-    if (arg0[0x2551] == '\0') {
+  if (scene->requestStep.function != 0) {
+    if (scene->saveIdle == '\0') {
       return;
     }
-    iVar1 = CheckScenePromptState(arg0);
-    if (iVar1 != 0) {
+    answer = IsPackStepBlocked(scene);
+    if (answer != 0) {
       return;
     }
-    InvokeTransferStateCallback(arg0);
+    RunStepAction(scene);
   }
-  UpdateTransferPromptWidgetState(arg0);
+  FinishStepWindow(scene);
   return;
 }
-

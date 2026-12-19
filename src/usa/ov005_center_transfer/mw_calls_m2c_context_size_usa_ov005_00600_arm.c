@@ -1,43 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HideTransferPromptWidgets ov005_021fba44_usa_context
-#define ApplyTouchScrollOffset ov005_021fbc68_usa_context
+#define SlideBoardOut ov005_021fba44_usa_context
+#define ScrollTopNotice ov005_021fbc68_usa_context
 #define gScreens target_020c94f4
-#define ClampInt_021f384c target_021f384c
-#define IsTransferStateActive target_021fbc44
+#define ClampStoreValue target_021f384c
+#define IsBoardOnPaper target_021fbc44
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* gScreens as an int: with its own type the compiler moves the two stores of
+ * ScrollTopNotice together. */
+#define target_020c94f4 gScreensTyped
+#include "wwdiy/center_exchange.h"
+#undef target_020c94f4
+#define gScreenWords target_020c94f4
+extern int gScreenWords;
 
- ClampInt_021f384c();
-extern s32 gScreens;
-extern s32 IsTransferStateActive();
+ ClampStoreValue();
+#define SUB_BG3_SCROLL 0x1F4           /* gScreens[SCREEN_SUB].bgScroll[3] */
+extern int IsBoardOnPaper();    /* the page lies on its own paper */
 
-void HideTransferPromptWidgets(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x6CF0) = (u8) (M2C_FIELD(arg0, u8 *, 0x6CF0) & ~1);
-    M2C_FIELD(arg0, u8 *, 0x6DC8) = (u8) (M2C_FIELD(arg0, u8 *, 0x6DC8) & ~1);
-    if (IsTransferStateActive(arg0) == 0) {
-        M2C_FIELD(arg0, u8 *, 0x6C18) = (u8) (M2C_FIELD(arg0, u8 *, 0x6C18) & ~1);
+/* Slides the page out: the paper and the crate go back along their motion,
+ * and the board with them unless the page lay on a paper over it. */
+void SlideBoardOut(CenterScene *scene) {
+    scene->paperList.motion[8] = (unsigned char) (scene->paperList.motion[8] & ~CENTER_MOTION_FORWARD);
+    scene->crateList.motion[8] = (unsigned char) (scene->crateList.motion[8] & ~CENTER_MOTION_FORWARD);
+    if (IsBoardOnPaper(scene) == 0) {
+        scene->boardList.motion[8] = (unsigned char) (scene->boardList.motion[8] & ~CENTER_MOTION_FORWARD);
     }
 }
 
-s32 * ApplyTouchScrollOffset(void *arg0, s32 arg1) {
-    s32 sp4;
-    s32 sp0;
-    u32 var_r0;
+/* After each frame of the clipboard on the top screen: scrolls its picture on
+ * sub BG3 along with the list, while the list is shown. */
+int * ScrollTopNotice(CenterScene *scene, MenuSprite *list) {
+    int x;
+    int y;
+    unsigned int display;
 
-    var_r0 = (u32) (M2C_FIELD(arg1, u8 *, 0x20) << 0x1C) >> 0x1F;
-    if (var_r0 != 0) {
-        sp4 = 0 - M2C_FIELD(arg1, s16 *, 0x38);
-        sp0 = 0 - M2C_FIELD(arg1, s16 *, 0x3A);
-        ClampInt_021f384c(&sp0, -0xC0, 0xC0);
-        ClampInt_021f384c(&sp4, -0xFF, 0xFF);
-        var_r0 = (u32) &gScreens;
-        M2C_FIELD((u32) &gScreens, s32 *, 0x1F4) = sp4;
-        M2C_FIELD((u32) &gScreens, s32 *, 0x1F8) = sp0;
+    display = (unsigned int) (list->flags << 0x1C) >> 0x1F;
+    if (display != 0) {
+        x = 0 - list->motionX;
+        y = 0 - list->motionY;
+        ClampStoreValue(&y, -0xC0, 0xC0);
+        ClampStoreValue(&x, -0xFF, 0xFF);
+        display = (unsigned int) &gScreenWords;
+        *(int *) ((unsigned char *) (unsigned int) &gScreenWords + SUB_BG3_SCROLL) = x;
+        *(int *) ((unsigned char *) (unsigned int) &gScreenWords + SUB_BG3_SCROLL + 4) = y;
     }
-    return (s32 *) var_r0;
+    return (int *) display;
 }
-

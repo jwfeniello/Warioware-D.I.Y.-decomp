@@ -1,57 +1,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RecordMenuResult ov005_021e50d0_usa_RecordMenuResult
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
+#define ShowWiiFound ov005_021e50d0_usa_RecordMenuResult
+#define gCenterStepDoNothing target_02205708
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
-#define StopSoundEffect target_02005bb0
-#define WriteSaveAndWait target_0202c25c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define ResetTransferPromptFields target_021fff00
-#define ShowPromptSingleB target_02038600
-#define SetTransferPromptEnabled target_02201bec
-#define SetTransferDialogText target_021fc71c
+#define WatchLink target_021fff34
+#define StartLinkStep target_021fc26c
+#define ShowWindowText target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ShowPromptSingleA target_02038514
 #define gNoCallback target_020bfc00
+#define StopSoundEffect target_02005bb0
+#define WriteSaveAndWait target_0202c25c
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepDoNothing;
+#define kResumeConnectMenu gCenterSteps2[41]  /* 021e506c */
+#define kDoNothing_021e51ec gCenterStepDoNothing  /* 021e51ec */
+#define kOpenWiiMenu gCenterSteps2[39]  /* 021e51f0 */
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02206148, target_02205708;
-extern unsigned target_021a59e8, target_021a59f0;
-extern u8 gSaveManagerHigh[], gSaveManager[];
-void ResetTransferPromptFields(u8 *),
-    ShowPromptSingleB(u8 *, MemberCallbackRecord, MemberCallbackRecord),
-    SetTransferPromptEnabled(u8 *, int, int), SetTransferDialogText(u8 *, int, int),
-    StopSoundEffect(u8 *, int), WriteSaveAndWait(u8 *);
+extern unsigned target_021a59e8;           /* SaveRecord.wiiConnections of the current save */
+extern unsigned char gSaveManagerHigh[], gSaveManager[];
 }
 
-extern "C" void RecordMenuResult(u8 *s) {
-  ConfigureTransferPrompt(s, 1, 1, target_02205fa0[41]);
-  StartTransferPromptAction(s, target_02205708);
-  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70096), s + 0x28610,
-                  s + 0x28b4c);
-  MemberCallbackRecord cb = target_02205fa0[39];
-  cb.encodedThisAdjustment -= 112;
-  ShowPromptSingleA(s, cb, gNoCallback);
-  StopSoundEffect(s + 0x4bb80, 15);
+/* "Found a Wii!" The save counts it (up to 9999); "OK" opens the Wii menu. */
+extern "C" void ShowWiiFound(CenterScene *scene) {
+  WatchLink(scene, 1, 1, kResumeConnectMenu);
+  StartLinkStep(scene, kDoNothing_021e51ec);
+  ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x96)), &scene->control28610,
+                         &scene->baseWindow1);
+  SceneCallback onOk = kOpenWiiMenu;
+  onOk.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptSingleA(scene, onOk, gNoCallback);
+  StopSoundEffect(scene->soundA, CENTER_SOUND_STOP_FRAMES);
   {
     unsigned maximum = 9999;
     unsigned *const counter = &target_021a59e8;
@@ -60,6 +43,6 @@ extern "C" void RecordMenuResult(u8 *s) {
     if (next > maximum)
       *counter = maximum;
   }
-  gSaveManagerHigh[0xb08] = 1;
+  gSaveManagerHigh[0xb08] = 1;             /* the save has to be written */
   WriteSaveAndWait(gSaveManager);
 }

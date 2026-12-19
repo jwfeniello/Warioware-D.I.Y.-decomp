@@ -1,50 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenMenuModePrompt ov005_021e648c_usa_OpenMenuModePrompt
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define SelectTransferDialogSprites target_021fc8ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
+#define SendOrRequest ov005_021e648c_usa_OpenMenuModePrompt
+#define ShowCarriers target_021fc8ec
+#define ShowWindowText target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define QueueTransferChannelRequest target_021ff5e0
+#define ShowPromptPlain target_020386ec
+#define PlaySoundEffect target_02005ba4
+#define SendLinkCommand target_021ff748
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void OpenMenuModePrompt(u8 *s) {
-  s[0x264c] |= 128;
-  if (s[0x25aa]) {
-    u8 *window = SelectTransferDialogSprites(s, 2);
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70048), window,
-                    s + 0x28b4c);
-    MemberCallbackRecord cb = target_02205fa0[5];
-    cb.encodedThisAdjustment -= 112;
-    ShowPromptPlain(s, window, cb);
-    s[0x25b4] = 0;
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kContinueAfterSendRefused gCenterSteps2[5]  /* 021e719c */
+#define kHandleRequestAnswer gCenterSteps2[4]  /* 021e7444 */
+
+/* Yes: tells the partner with one command (send or request) and shows
+ * "Transmitting... Please wait." or "Waiting for reply..." until the answer
+ * closes the window. */
+extern "C" void SendOrRequest(CenterScene *scene) {
+  scene->root.flags |= SCENE_CONTROL_LOCKED;
+  if (scene->sending) {
+    MenuSprite *carrier = ShowCarriers(scene, CENTER_CARRIER_DS_OUT);
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x48)), carrier, &scene->baseWindow1);
+    SceneCallback onClose = kContinueAfterSendRefused;
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptPlain(scene, carrier, onClose);
+    scene->answeringRequest = 0;
   } else {
-    u8 *window = SelectTransferDialogSprites(s, 1);
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7008b), window,
-                    s + 0x28b4c);
-    MemberCallbackRecord cb = target_02205fa0[4];
-    cb.encodedThisAdjustment -= 112;
-    ShowPromptPlain(s, window, cb);
-    PlaySoundEffect(s + 0x4bb80, 38);
+    MenuSprite *carrier = ShowCarriers(scene, CENTER_CARRIER_WAITING);
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x8b)), carrier, &scene->baseWindow1);
+    SceneCallback onClose = kHandleRequestAnswer;
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptPlain(scene, carrier, onClose);
+    PlaySoundEffect(scene->soundA, CENTER_SOUND_WAITING);
   }
-  RequestTransferChannelItem(s, s[0x25aa] ? 1 : 2);
-  s[0x25ad] = 1;
-  s[0x25ae] = 0;
-  *(int *)(s + 0x2534) = 0;
+  SendLinkCommand(scene, scene->sending ? CENTER_LINK_SEND : CENTER_LINK_REQUEST);
+  scene->requestOpen = 1;
+  scene->partnerWasFirst = 0;
+  scene->timer = 0;
 }

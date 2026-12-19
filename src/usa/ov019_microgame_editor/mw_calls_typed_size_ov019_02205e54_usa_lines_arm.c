@@ -1,10 +1,10 @@
+/* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawPositionPreviewIcon ov019_02205e54_usa_lines
 #define SetCanvasPixel target_01ff89bc
 #define ClampInt_021e93b8 target_021e93b8
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-/* WarioWare D.I.Y., ARM946E-S. */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;

@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreSoundControlGrid ov018_021f1d08_usa_RestoreSoundControlGrid
+#define gArrangementCallbacks target_0220a244
+#define gSongSettingsLayout target_0220ad1c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define MoveDisplayObjectTo target_0200f084
 #define gMessageBank target_021a2760
@@ -17,7 +19,7 @@ struct Flags {
 extern "C" {
 extern u8 gMessageBank[];
 /* Layout records of songSettings (same format as the table at 0220b5dc). */
-extern ArrangementLayout target_0220ad1c[];
+extern ArrangementLayout gSongSettingsLayout[];
 int GetMessageString(u8 *, int);
 void SetPromptLayout(ArrangementScene *, int, int, int, int, int, int, int, int, MusicImage *, int,
                      int, int, int, int, int, int),
@@ -44,13 +46,13 @@ extern "C" void RestoreSoundControlGrid(ArrangementScene *scene) {
                   GetMessageString(gMessageBank, 0x160009), 544, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord p97, p45, p44, p43;
-  p43 = target_0220a244[43];
+  p43 = gArrangementCallbacks[43];
   p43.encodedThisAdjustment -= 112;
-  p44 = target_0220a244[44];
+  p44 = gArrangementCallbacks[44];
   p44.encodedThisAdjustment -= 112;
-  p45 = target_0220a244[45];
+  p45 = gArrangementCallbacks[45];
   p45.encodedThisAdjustment -= 112;
-  p97 = target_0220a244[97];
+  p97 = gArrangementCallbacks[97];
   p97.encodedThisAdjustment -= 112;
   ShowPromptPair(scene, &scene->trackPickerList, p97, p45, p44, p43);
   scene->gridFlags[0] = 1;
@@ -68,7 +70,7 @@ extern "C" void RestoreSoundControlGrid(ArrangementScene *scene) {
   }
   if (scene->flags22458[0])
     SetControlVisibility(&scene->widgetsA90C[3], 1);
-  short y = target_0220ad1c[1].y, x = target_0220ad1c[1].x;
+  short y = gSongSettingsLayout[1].y, x = gSongSettingsLayout[1].x;
   MoveDisplayObjectTo(&scene->widgetsA90C[2], x, y, 8, 4);
   MoveDisplayObjectTo(&scene->songSettings[1], x, y + 32, 8, 4);
 }

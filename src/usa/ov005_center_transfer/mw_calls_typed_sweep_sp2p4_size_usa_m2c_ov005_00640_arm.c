@@ -1,18 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetTransferWidgets4At94AC ov005_021fdb18_usa_m2c_sweep_sp2p4_byte_s
-#define UpdateTransferChoiceWidgets target_02201a5c
+#define UnselectPartners ov005_021fdb18_usa_m2c_sweep_sp2p4_byte_s
+#define HighlightControl target_02201a5c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
 
- UpdateTransferChoiceWidgets();
+ HighlightControl();
 
-void ResetTransferWidgets4At94AC(void *arg0) {
-    u32 var_r8;
+/* Puts all four rows of the partner search back to their plain look. */
+void UnselectPartners(CenterScene *scene) {
+    unsigned int i;
 
-    var_r8 = 0;
+    i = 0;
     do {
-        UpdateTransferChoiceWidgets(arg0, (var_r8 * 0x170) + (((void *)arg0) + 0x94AC), 0, 1);
-        var_r8 += 1;
-    } while (var_r8 <= 3U);
+        HighlightControl(scene, (i * sizeof(MenuSprite)) + (void *) scene->friendChoices, 0, 1);
+        i += 1;
+    } while (i <= 3U);
 }
-

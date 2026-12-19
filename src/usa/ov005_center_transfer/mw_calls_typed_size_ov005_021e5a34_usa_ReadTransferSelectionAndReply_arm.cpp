@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadTransferSelectionAndReply ov005_021e5a34_usa_ReadTransferSelectionAndReply
+#define ReadPartnerCommand ov005_021e5a34_usa_ReadTransferSelectionAndReply
 #define AssertMpHandleBusy target_02018744
 #define gMpMgr target_021a2b34
 #define GetTransferChannelChecked target_0201d91c
@@ -7,48 +7,54 @@
 #define SetChannelItemParams target_02018c48
 #define RegisterPendingChannelItem target_02019c64
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center.h"
 extern "C" {
-extern u8 *gMpMgr;
-u8 *GetTransferChannelChecked(u8 *);
-void ResetMpHandle(u8 *), AssertMpHandleBusy(u8 *, int),
-    SetChannelItemParams(u8 *, u8 *, int), RegisterPendingChannelItem(u8 *, u8 *);
+extern unsigned char *gMpMgr;
+unsigned char *GetTransferChannelChecked(unsigned char *manager);
+void ResetMpHandle(void *handle), AssertMpHandleBusy(void *handle, int busy),
+    SetChannelItemParams(void *handle, unsigned char *data, int size),
+    RegisterPendingChannelItem(unsigned char *receiver, void *handle);
 }
+#define COMMAND_PORT 12
+#define COMMANDS 10                        /* enum CenterLinkCommand */
 
-extern "C" int ReadTransferSelectionAndReply(u8 *s,
-                                                                int reply) {
-  u8 *manager = gMpMgr;
-  u8 *connection = GetTransferChannelChecked(manager);
-  u8 choice = 0;
-  int ready = 0;
-  switch (*(unsigned *)(s + 232)) {
-  case 0:
-    ready = 1;
+/* The command the partner has sent, CENTER_LINK_NONE while there is none.
+ * An unknown command or a failed transfer sets link->badCommand. `take`
+ * makes the receiver ready for the next command; without it the same one
+ * is read again. */
+extern "C" int ReadPartnerCommand(CenterLink *link, int take) {
+  unsigned char *manager = gMpMgr;
+  unsigned char *channel = GetTransferChannelChecked(manager);
+  unsigned char command = CENTER_LINK_NONE;
+  int ended = 0;
+  switch ((unsigned)link->commandIn.recv.base.state) {
+  case MP_HANDLE_IDLE:
+    ended = 1;
     break;
-  case 1:
-  case 2:
+  case MP_HANDLE_REGISTERED:
+  case MP_HANDLE_ACTIVE:
     break;
-  case 3:
-    if (s[293] < 10)
-      choice = s[293];
+  case MP_HANDLE_DONE:
+    if (link->receivedCommand < COMMANDS)
+      command = link->receivedCommand;
     else
-      s[1] = 1;
-    ready = 1;
+      link->badCommand = 1;
+    ended = 1;
     break;
-  case 4:
-    ready = 1;
-    s[1] = 1;
+  case MP_HANDLE_FAILED:
+    ended = 1;
+    link->badCommand = 1;
     break;
   }
-  if (ready && reply) {
-    ResetMpHandle(s + 228);
-    AssertMpHandleBusy(s + 228, 0);
-    *(int *)(s + 268) = 12;
-    int id = manager[0x23c3];
-    AssertMpHandleBusy(s + 228, 0);
-    *(int *)(s + 272) = id;
-    SetChannelItemParams(s + 228, s + 293, 1);
-    RegisterPendingChannelItem(connection, s + 228);
+  if (ended && take) {
+    ResetMpHandle(&link->commandIn);
+    AssertMpHandleBusy(&link->commandIn, 0);
+    *(int *)&link->commandIn.recv.port = COMMAND_PORT;
+    int partner = manager[0x23c3];
+    AssertMpHandleBusy(&link->commandIn, 0);
+    *(int *)&link->commandIn.recv.aid = partner;
+    SetChannelItemParams(&link->commandIn, &link->receivedCommand, 1);
+    RegisterPendingChannelItem(channel, &link->commandIn);
   }
-  return choice;
+  return command;
 }

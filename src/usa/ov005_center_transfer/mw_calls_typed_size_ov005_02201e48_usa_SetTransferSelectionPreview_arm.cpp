@@ -1,69 +1,70 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferSelectionPreview ov005_02201e48_usa_SetTransferSelectionPreview
-#define GetTransferRecordSlotAtOffset target_021f5b68
-#define RequestTransferPreviewRefresh target_022022b0
+#define ShowCase ov005_02201e48_usa_SetTransferSelectionPreview
+#define GetStoreCellGame target_021f5b68
+#define CancelCaseLoad target_022022b0
 #define SlideCaseOut target_02042710
 #define JumpObjectMotionToEnd target_0200e360
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern int target_021a2b80, target_021a2bd0;
-extern u8 *target_021a2b90;
-extern MemberCallbackRecord target_02205fa0[];
-int GetTransferRecordSlotAtOffset(u8 *, int);
-void RequestTransferPreviewRefresh(u8 *), SlideCaseOut(u8 *), JumpObjectMotionToEnd(u8 *),
-    SetControlVisibility(u8 *, int);
+extern int gCenterCrateKind, gCenterCrateSlot;
+extern CenterWork *gCenterWork;
+extern SceneCallback gCenterSteps2[];
+int GetStoreCellGame(CenterScene *, int cell);    /* the game in a cell of the store's list */
+void CancelCaseLoad(CenterScene *), SlideCaseOut(CreationCase *), JumpObjectMotionToEnd(CreationCase *),
+    SetControlVisibility(CreationCase *, int);
 }
 
-extern "C" void SetTransferSelectionPreview(u8 *s, int open,
-                                                               int hide,
-                                                               int type) {
-  if (open) {
-    *(int *)(s + 0x28e3c) = type;
-    switch (type) {
-    case 0:
-      *(int *)(s + 0x28e30) = *(int *)(s + 0x25cc);
-      *(int *)(s + 0x28e34) = -1;
-      s[0x28e38] = s[0x25ab];
+/* Shows or hides the case on the top screen. Showing: `source` (enum
+ * CenterCaseSource) says which product, and DrawCase draws it a frame later.
+ * Hiding: the case slides out, or is gone at once with `atOnce`. Either way
+ * the creation that was being loaded is forgotten. */
+extern "C" void ShowCase(CenterScene *scene, int show, int atOnce, int source) {
+  if (show) {
+    scene->caseSource = source;
+    switch (source) {
+    case CENTER_CASE_SHELF:
+      scene->caseKind = scene->previewKind;
+      scene->caseSlot = -1;
+      scene->caseHasBody = scene->ownShelf;
       break;
-    case 1:
-      *(int *)(s + 0x28e30) = target_021a2b80;
-      *(int *)(s + 0x28e34) = target_021a2bd0;
-      s[0x28e38] = 0;
+    case CENTER_CASE_CRATE:
+      scene->caseKind = gCenterCrateKind;
+      scene->caseSlot = gCenterCrateSlot;
+      scene->caseHasBody = 0;
       break;
-    case 2:
-      *(int *)(s + 0x28e30) = target_021a2b80;
-      *(int *)(s + 0x28e34) = target_021a2bd0;
-      s[0x28e38] = 1;
+    case CENTER_CASE_CRATE_LOADED:
+      scene->caseKind = gCenterCrateKind;
+      scene->caseSlot = gCenterCrateSlot;
+      scene->caseHasBody = 1;
       break;
-    case 3:
-      *(int *)(s + 0x28e30) = 0;
-      *(int *)(s + 0x28e34) =
-          GetTransferRecordSlotAtOffset(s, *(int *)(target_021a2b90 + 0xf84));
-      s[0x28e38] = 0;
+    case CENTER_CASE_STORE:
+      scene->caseKind = SAVE_KIND_GAME;
+      scene->caseSlot =
+          GetStoreCellGame(scene, gCenterWork->store.cell);
+      scene->caseHasBody = 0;
       break;
-    case 4:
-      *(int *)(s + 0x28e30) = 0;
-      *(int *)(s + 0x28e34) =
-          GetTransferRecordSlotAtOffset(s, *(int *)(target_021a2b90 + 0xf84));
-      s[0x28e38] = 1;
+    case CENTER_CASE_STORE_LOADED:
+      scene->caseKind = SAVE_KIND_GAME;
+      scene->caseSlot =
+          GetStoreCellGame(scene, gCenterWork->store.cell);
+      scene->caseHasBody = 1;
       break;
     }
-    RequestTransferPreviewRefresh(s);
-    s[0x28e11] = 1;
-    *(int *)(s + 0x28e2c) = 0;
+    CancelCaseLoad(scene);
+    scene->casePending = 1;
+    scene->caseWait = 0;
   } else {
-    RequestTransferPreviewRefresh(s);
-    SlideCaseOut(s + 0x22bdc);
-    MemberCallbackRecord action = target_02205fa0[97];
-    action.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0x22e90) = action;
-    *(int *)(s + 0x2554) = 0;
-    if (hide) {
-      JumpObjectMotionToEnd(s + 0x22bdc);
-      SetControlVisibility(s + 0x22bdc, 0);
+    CancelCaseLoad(scene);
+    SlideCaseOut(&scene->packageCase);
+    SceneCallback onOut = CENTER_STEPS2(609) /* OnCaseSlidOut */;
+    onOut.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->packageCase.onScroll = onOut;
+    scene->thumbnailSource = 0;
+    if (atOnce) {
+      JumpObjectMotionToEnd(&scene->packageCase);
+      SetControlVisibility(&scene->packageCase, 0);
     }
   }
 }

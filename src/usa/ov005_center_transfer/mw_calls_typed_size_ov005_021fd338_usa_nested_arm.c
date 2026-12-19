@@ -1,57 +1,58 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferModeTilemap ov005_021fd338_usa_nested
-#define ReleaseTransferLists target_021fd420
-#define SetTransferWidgetAnimations target_022025a8
+#define OpenPartnerSearch ov005_021fd338_usa_nested
+#define ResetLinkHandles target_021fd420
+#define SetSelectionMarkShape target_022025a8
 #define SetControlVisibility target_0200ea20
-#define DrawTransferModeTilemap target_021fb9c4
-#define ShowTransferChoiceWidgets_021fd478 target_021fd478
-#define ResetTransferWidgets4At94AC target_021fdb18
-#define RefreshTransferPanelEntrySprites target_02201b00_a2906135866
-#define SetTransferPromptEnabled target_02201bec
+#define DrawBoardHeading target_021fb9c4
+#define StartPartnerSearch target_021fd478
+#define UnselectPartners target_021fdb18
+#define SelectControl target_02201b00_a2906135866
+#define SetSignalShown target_02201bec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/center_exchange.h"
 
-typedef struct { u32 words[2]; } GameWords2;
-extern s32 ReleaseTransferLists(s32);
-extern s32 SetTransferWidgetAnimations(s32, s32);
-extern u8 target_022055f8[];
-extern void SetControlVisibility(void *, s32);
-extern void DrawTransferModeTilemap(void *);
-extern void ShowTransferChoiceWidgets_021fd478(void *);
-extern void ResetTransferWidgets4At94AC(void *);
-extern void RefreshTransferPanelEntrySprites(void *, void *, GameWords2);
-extern void SetTransferPromptEnabled(void *, s32, s8);
+/* Entries of the callback table, by number. */
+#define gStep203UnselectPartners target_022055f8
+extern int ResetLinkHandles(CenterLink *);
+extern int SetSelectionMarkShape(CenterScene *, int shape);
+extern SceneCallback gStep203UnselectPartners[];
+extern void SetControlVisibility(void *, int);
+extern void DrawBoardHeading(void *);
+extern void StartPartnerSearch(void *);
+extern void UnselectPartners(void *);
+extern void SelectControl(void *, void *, SceneCallback);
+extern void SetSignalShown(void *, int, signed char);
 
-void ShowTransferModeTilemap(void * arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u8 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13) {
-    struct Node_94ac { u8 prefix[1104]; u8 value; };
-
-    *(u32 *)((((u32)arg0) + 0x28e48)) = arg1;
-    *(u32 *)((((u32)arg0) + 0x28e4c)) = arg2;
-    *(u32 *)((((u32)arg0) + 0x28e50)) = arg3;
-    *(u32 *)((((u32)arg0) + 0x28e54)) = arg4;
-    *(u32 *)((((u32)arg0) + 0x28e58)) = arg5;
-    *(u32 *)((((u32)arg0) + 0x28e5c)) = arg6;
-    *(u8 *)((((u32)arg0) + 0x28e60)) = (u8)(arg7);
-    *(u32 *)((((u32)arg0) + 0x28e64)) = arg8;
-    *(u32 *)((((u32)arg0) + 0x28e68)) = arg9;
-    *(u32 *)((((u32)arg0) + 0x28e6c)) = arg10;
-    *(u32 *)((((u32)arg0) + 0x28e70)) = arg11;
-    *(u32 *)((((u32)arg0) + 0x28e74)) = arg12;
-    *(u32 *)((((u32)arg0) + 0x28e78)) = arg13;
-    *(u32 *)((((u32)arg0) + 0x28d50)) = 1;
-    DrawTransferModeTilemap((void *)(((u32)arg0)));
-    SetTransferWidgetAnimations(((u32)arg0), 1);
-    ResetTransferWidgets4At94AC((void *)(((u32)arg0)));
-    SetControlVisibility((void *)((((u32)arg0) + 0x93d4)), 1);
-    *(u8 *)((((u32)arg0) + 0x25a1)) = 1;
-    SetTransferPromptEnabled((void *)(((u32)arg0)), 1, (s8)(0));
-    GameWords2 value1 = *(GameWords2 *)(((u32)target_022055f8));
-    RefreshTransferPanelEntrySprites((void *)(((u32)arg0)), (void *)((((u32)((u8 *)((struct Node_94ac *)((u8 *)arg0 + 38060)) + 1104)))), value1);
-    u32 value2 = *(u32 *)((((u32)arg0) + 0x28e7c));
-    ReleaseTransferLists(value2);
-    ShowTransferChoiceWidgets_021fd478((void *)(((u32)arg0)));
+/* Opens the list in which two players find each other: the three nearest hosts
+ * and "Be the Host". The texts are message ids: hint, label of the last row,
+ * question when a partner answers, refused by the partner, refused by this
+ * player, and the window of the exchange. `childAsks`: the player who joins is
+ * asked the question, too. The callbacks: both accepted, the exchange's window
+ * has closed, and nothing came of it. */
+void OpenPartnerSearch(CenterScene *scene, int searchHintText, int hostLabelText, int ask, int refused, int refusing, int start, unsigned char childIsAsked, int partner, int partnerAdjust, int exchanged, int exchangedAdjust, int cancel, int cancelAdjust) {
+    scene->searchHint = searchHintText;
+    scene->hostLabel = hostLabelText;
+    scene->askText = ask;
+    scene->refusedText = refused;
+    scene->refusingText = refusing;
+    scene->startText = start;
+    scene->childAsks = childIsAsked;
+    scene->onPartner.function = partner;
+    scene->onPartner.adjust = partnerAdjust;
+    scene->onExchanged.function = exchanged;
+    scene->onExchanged.adjust = exchangedAdjust;
+    scene->onSearchCancel.function = cancel;
+    scene->onSearchCancel.adjust = cancelAdjust;
+    scene->heading = 1;                 /* row 2 of the headings picture */
+    DrawBoardHeading(scene);
+    SetSelectionMarkShape(scene, 1);
+    UnselectPartners(scene);
+    SetControlVisibility(&scene->friendChoiceList, 1);
+    scene->isHost = 1;
+    SetSignalShown(scene, 1, 0);
+    SceneCallback unselect = gStep203UnselectPartners[0];
+    /* &scene->friendChoices[3], "Be the Host" */
+    SelectControl(scene, (void *)((unsigned)scene->friendChoices + 3 * sizeof(MenuSprite)), unselect);
+    ResetLinkHandles(scene->link);
+    StartPartnerSearch(scene);
 }
-

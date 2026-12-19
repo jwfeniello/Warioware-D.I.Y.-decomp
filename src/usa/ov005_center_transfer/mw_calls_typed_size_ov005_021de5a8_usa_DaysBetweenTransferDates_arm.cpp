@@ -1,42 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DaysBetweenTransferDates ov005_021de5a8_usa_DaysBetweenTransferDates
-#define DaysInTransferMonth target_021de52c
+#define CountDaysBetween ov005_021de5a8_usa_DaysBetweenTransferDates
+#define GetDaysInMonth target_021de52c
 #define SwapWords_021de774 target_021de774
 #define IsLeapYear target_021de4e0
 /* NAMES END */
 extern "C" {
-int IsLeapYear(int), DaysInTransferMonth(int, int);
-void SwapWords_021de774(int *, int *);
+int IsLeapYear(int year), GetDaysInMonth(int year, int month);
+void SwapWords_021de774(int *a, int *b);
 }
 
-extern "C" int DaysBetweenTransferDates(int y, int m, int d,
-                                                           int y2, int m2,
-                                                           int d2) {
+/* The days from the first date to the second, negative when the second is
+ * the earlier one. The store counts with it how long a game stays and
+ * whether a challenge is open. */
+extern "C" int CountDaysBetween(int year1, int month1, int day1, int year2, int month2,
+                                        int day2) {
   int days = 0, reverse = 0;
-  if (y > y2 || (y == y2 && m > m2) || (y == y2 && m == m2 && d > d2)) {
-    SwapWords_021de774(&y, &y2);
-    SwapWords_021de774(&m, &m2);
-    SwapWords_021de774(&d, &d2);
+  if (year1 > year2 || (year1 == year2 && month1 > month2) ||
+      (year1 == year2 && month1 == month2 && day1 > day2)) {
+    SwapWords_021de774(&year1, &year2);
+    SwapWords_021de774(&month1, &month2);
+    SwapWords_021de774(&day1, &day2);
     reverse = 1;
   }
-  if (y == y2) {
-    if (m == m2)
-      days = d2 - d;
+  if (year1 == year2) {
+    if (month1 == month2)
+      days = day2 - day1;
     else {
-      for (int month = m + 1; month <= m2 - 1; month++)
-        days += DaysInTransferMonth(y, month);
-      days += DaysInTransferMonth(y, m) - d;
-      days += d2;
+      for (int month = month1 + 1; month <= month2 - 1; month++)
+        days += GetDaysInMonth(year1, month);
+      days += GetDaysInMonth(year1, month1) - day1;
+      days += day2;
     }
   } else {
-    for (int year = y + 1; year <= y2 - 1; year++)
+    /* whole years between, the rest of the first year, the start of the last */
+    for (int year = year1 + 1; year <= year2 - 1; year++)
       days += IsLeapYear(year) ? 366 : 365;
-    for (int month = m + 1; month <= 12; month++)
-      days += DaysInTransferMonth(y, month);
-    days += DaysInTransferMonth(y, m) - d;
-    for (int month = 1; month <= m2 - 1; month++)
-      days += DaysInTransferMonth(y2, month);
-    days += d2;
+    for (int month = month1 + 1; month <= 12; month++)
+      days += GetDaysInMonth(year1, month);
+    days += GetDaysInMonth(year1, month1) - day1;
+    for (int month = 1; month <= month2 - 1; month++)
+      days += GetDaysInMonth(year2, month);
+    days += day2;
   }
   if (reverse)
     days *= -1;

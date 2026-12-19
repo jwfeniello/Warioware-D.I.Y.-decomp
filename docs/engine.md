@@ -1455,13 +1455,13 @@ finishing, idle; `BeginTransferOperation`, `EndTransferOperation`):
   (`StartNdFileRequest`) requests, and DWC_NdCleanupAsync when stopped.
   `ndFailed` (0xFC7) is set by a refused request or a failed call; the
   game clears it.
-- **C**: *probably* the ranking library (DWC_Rnk*),
-  `UpdateRankingOperation` (0x02025da4): an init with the config's data
+- **C**: GameSpy Sake, online record and file storage (ov030 has its error texts;
+  tables `box_us_eu` and `contest_us`),
+  `UpdateStorageOperation` (0x02025da4): an init with the config's data
   and the user data, a process and a state call, a shutdown; three call
   kinds, the second two with a follow-up request; a 7200-update timeout in
   state 2. The state numbers the code acts on (2 busy, 3 failed) do not
   fit DWCRnkState in tools/NitroDWC (2 PUT_ASYNC, 3 GET_ASYNC), so
-  "ranking" stays a guess.
 
 The game's numbered commands (`reqCommand` 1-12, the StartNetwork*
 routines) run only while C is running; requests for B only while B is

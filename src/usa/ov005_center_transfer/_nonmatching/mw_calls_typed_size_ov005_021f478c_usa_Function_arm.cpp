@@ -1,348 +1,367 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawStoreRows ov005_021f478c_usa_Function
 #define SetControlVisibility target_0200ea20
-#define DecodeClampedDate target_021eff84
+#define DecodeStoreDate target_021eff84
 #define _s32_div_f target_020b3f68
-#define CopyTransferThreeCharCode target_021deb70
+#define CopyWideDigit target_021deb70
 #define GetMessageString target_0200c3cc
-#define CopyNumberSeparatorString target_021debb4
+#define CopyWideSpace target_021debb4
 #define gMessageBank target_021a2760
-#define IsTransferEntryRecent target_021efa98
-#define GetTransferColumn0A24 target_021f0a24
-#define GetTransferColumn0B84 target_021f0b84
-#define DrawSceneText_02201974 target_02201974
-#define gScreens target_020c94f4
-#define IsTransferWidgetInactive target_02202b90
-#define IsTransferRecordScrolling target_021f2d08
-#define ParseTransferDate target_021de888
+#define IsWithinLastWeek target_021efa98
+#define GetWeeklyDate target_021f0a24
+#define GetBigNameDate target_021f0b84
+#define DrawBoardText target_02201974
+#define IsWindowClosed target_02202b90
+#define IsStoreListScrolling target_021f2d08
+#define ParseDateText target_021de888
 #define SetupBgWithResource target_02008fc8
-#define GetTransferRecordSlotAtOffset target_021f5b68
-#define GetTransferRecordData target_021f5bb4
-#define GetTransferRecordByte target_021f5c58
+#define GetStoreCellGame target_021f5b68
+#define GetStoreGameHeader target_021f5bb4
+#define GetStoreGameState target_021f5c58
 #define SetShelfMediaLook target_0203d36c
-#define GetTransferRecordActionValue target_021f5cd0
+#define IsStoreGameOwned target_021f5cd0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define QueueCanvasToVramDmaCopy target_01ff87fc
+#define gCenterStoreRows target_02203af8
+#define gCenterStoreColumns target_02203aec
+#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/center.h"
 typedef unsigned long long u64;
 
-extern "C" s32 IsTransferWidgetInactive(u8 *self);
-extern "C" s32 IsTransferRecordScrolling(u8 *self);
-extern "C" void ParseTransferDate(s32 *a, s32 *b, s32 *c, u8 *entry);
-extern "C" s32 IsTransferEntryRecent(u8 *self, s32 a, s32 b, s32 c);
-extern "C" void SetControlVisibility(u8 *obj, s32 visible);
-extern "C" u8 *GetMessageString(void *obj, s32 id);
-extern "C" void SetupBgWithResource(void *obj, s32 a, u8 *tex, s32 b, s32 c);
-extern "C" s32 GetTransferRecordSlotAtOffset(u8 *self, s32 index);
-extern "C" u8 *GetTransferRecordData(u8 *self, s32 id);
-extern "C" s32 GetTransferRecordByte(u8 *self, s32 id);
-extern "C" void SetShelfMediaLook(u8 *obj, u8 *item, s32 zero);
-extern "C" s32 GetTransferRecordActionValue(u8 *self, s32 id);
-extern "C" u8 *GetTransferColumn0A24(u8 *self, s32 id);
-extern "C" u8 *GetTransferColumn0B84(u8 *self, s32 id);
-extern "C" void DecodeClampedDate(u8 *self, s32 *a, s32 *b, s32 *c, u8 *entry);
-extern "C" void SetSpriteAnimationIndex(u8 *obj, s32 anim);
-extern "C" void DrawSceneText_02201974(u8 *self, u8 *text, s32 x, s32 y, s32 a, s32 b);
-extern "C" u64 _s32_div_f(s32 num, s32 den);
-extern "C" void CopyTransferThreeCharCode(u8 *buf, s32 digit);
-extern "C" void CopyNumberSeparatorString(u8 *buf);
-extern "C" void QueueCanvasToVramDmaCopy(u8 *obj, s32 a, s32 b, s32 c, s32 d);
+extern "C" int IsWindowClosed(CenterScene *);
+extern "C" int IsStoreListScrolling(CenterScene *);
+extern "C" void ParseDateText(int *year, int *month, int *day, char *text);
+extern "C" int IsWithinLastWeek(CenterScene *, int year, int month, int day);
+extern "C" void SetControlVisibility(void *, int visible);
+extern "C" char *GetMessageString(void *, int id);
+extern "C" void SetupBgWithResource(BgLayer *, int toCell, BgLayer *from, int fromCell, int cells);
+extern "C" int GetStoreCellGame(CenterScene *, int cell);
+extern "C" CreationHeader *GetStoreGameHeader(CenterScene *, int item);
+extern "C" int GetStoreGameState(CenterScene *, int item);
+extern "C" void SetShelfMediaLook(ShelfMedia *, CreationHeader *, int kind);
+extern "C" int IsStoreGameOwned(CenterScene *, int item);
+extern "C" u8 *GetWeeklyDate(CenterScene *, int item);
+extern "C" u8 *GetBigNameDate(CenterScene *, int item);
+extern "C" void DecodeStoreDate(CenterScene *, int *year, int *month, int *day, u8 *date);
+extern "C" void SetSpriteAnimationIndex(void *, int animation);
+extern "C" void DrawBoardText(CenterScene *, char *text, int x, int y, int align, int color);
+extern "C" u64 _s32_div_f(int number, int divisor); /* quotient low, remainder high */
+extern "C" void CopyWideDigit(char *, int digit);
+extern "C" void CopyWideSpace(char *);
+extern "C" void QueueCanvasToVramDmaCopy(void *, int target, int from, int to, int size);
 
-extern "C" u8 *target_021a2b90;
-extern "C" s8 target_02203af8[];
-extern "C" s8 target_02203aec[];
-extern "C" u8 target_021a0b0c[];
+extern "C" CenterWork *gCenterWork;
+extern "C" signed char gCenterStoreRows[]; /* rows of a shelf shown: {3, 3, 2} */
+extern "C" signed char gCenterStoreColumns[]; /* games in a row: {2, 1, 2} */
 extern "C" u8 gMessageBank[];
-extern "C" u8 gScreens[];
 
-#define GI(g, o) (*(s32 *)((g) + (o)))
+#define ROW_HEIGHT 40
+#define COLUMN_WIDTH 0x72
+#define CELLS 8
+/* The store's part of the work block, seen from CenterWork + 0x364 as the
+ * code does. */
+#define STORE_BASE 0x364
+#define STORE ((CenterStore *)(base + (OFFSET_OF(CenterWork, store) - STORE_BASE)))
 
+/* The order the compiler gave the locals whose address is taken. */
 struct Locals {
-    s32 ec;
-    s32 f0;
-    s32 c4;
-    s32 b4;
-    s32 a4;
-    s32 c;
-    s32 b;
-    s32 a;
-    u8 buf[0x20];
+    int day;
+    int month;
+    int newDay;
+    int newMonth;
+    int newYear;
+    int themeDay;
+    int themeMonth;
+    int themeYear;
+    char dateText[0x20];
 };
 
-extern "C" s32 ov005_021f478c_usa_Function(u8 *self, s32 draw, s32 force)
+/* Draws the rows of the store's list that are on the screen (one more while
+ * it scrolls): for each game its cartridge, title, the maker (themes) or the
+ * date it came ("mm/dd"), and the mark "Now Loading" (88) or "NEW" (102,
+ * for a week). A game out of stock shows "Out of Stock" (0x0700a7), one
+ * still loading "????????????" (0x0700a9). Does nothing while storeListDirty
+ * is clear; without `draw` it only places the sprites. Returns 1 when it
+ * drew. */
+extern "C" int DrawStoreRows(CenterScene *scene, int draw, int force)
 {
     Locals l;
-    u8 *G;
-    s32 page, isMode1, isMode2, hide, kind, count, rows, cols;
-    u8 *tex;
-    s32 scroll, okA, top, bottom, scale;
-    u8 *str0, *str1, *str2;
-    s32 nrows, total;
-    s32 x1, y88, y84, y80, x8c, h10;
-    s32 row;
+    u8 *base;
+    int firstRow, isBigNames, isThemes, scrolling, tab, count, rows, columns;
+    BgLayer *rowImage;
+    int scroll, themeIsNew, top, bottom, rowCells;
+    char *loadingText, *noDateText, *outOfStockText;
+    int rowsDrawn, cells;
+    int columnX, cellY, itemX, itemY, cellX, cellWidth;
+    int row;
 
-    if (self[0x25dc] == 0 && force == 0) {
+    if (scene->storeListDirty == 0 && force == 0) {
         return 0;
     }
-    if (IsTransferWidgetInactive(self) == 0 && force == 0) {
+    if (IsWindowClosed(scene) == 0 && force == 0) {
         return 0;
     }
-    G = target_021a2b90 + 0x364;
-    page = GI(G, 0xc04);
-    if (page < 0) {
-        page = 0;
+    base = (u8 *)gCenterWork + STORE_BASE;
+    firstRow = STORE->row;
+    if (firstRow < 0) {
+        firstRow = 0;
     }
-    isMode1 = GI(target_021a2b90, 0xf64) == 1;
-    isMode2 = GI(target_021a2b90, 0xf64) == 2;
-    hide = IsTransferRecordScrolling(self);
-    kind = GI(G, 0xc00);
-    count = GI(G, 0xc38);
-    rows = target_02203af8[kind];
-    cols = target_02203aec[kind];
-    tex = 0;
+    isBigNames = gCenterWork->store.tab == CENTER_TAB_BIG_NAMES;
+    isThemes = gCenterWork->store.tab == CENTER_TAB_THEMES;
+    scrolling = IsStoreListScrolling(scene);
+    tab = STORE->tab;
+    count = STORE->itemCount;
+    rows = gCenterStoreRows[tab];
+    columns = gCenterStoreColumns[tab];
+    rowImage = 0;
     if (draw != 0) {
-        if (kind == 0) {
-            tex = self + 0x28a20;
-        } else if (kind == 1) {
-            tex = self + 0x28a48;
-        } else if (kind == 2) {
-            tex = self + 0x28a70;
+        /* three pictures of a row: full, with one game, empty */
+        if (tab == CENTER_TAB_WEEKLY) {
+            rowImage = &scene->screens[CENTER_SCREEN_NTD_H1];
+        } else if (tab == CENTER_TAB_BIG_NAMES) {
+            rowImage = &scene->screens[CENTER_SCREEN_NTD_N1];
+        } else if (tab == CENTER_TAB_THEMES) {
+            rowImage = &scene->screens[CENTER_SCREEN_NTD_T1];
         }
     }
-    scroll = GI(G, 0xc14);
-    okA = 0;
-    if (isMode2 && GI(target_021a2b90, 0x1738) != 0) {
-        u8 *g2 = target_021a2b90;
-        l.a = 2000;
-        l.b = 1;
-        l.c = 1;
-        ParseTransferDate(&l.a, &l.b, &l.c, g2 + 0x1a64 + GI(G, 0xc30) * 0xb0 + 0xa);
-        okA = IsTransferEntryRecent(self, l.a, l.b, l.c);
+    scroll = STORE->scrollOffset;
+    themeIsNew = 0;
+    if (isThemes && gCenterWork->store.themeCount != 0) {
+        CenterWork *work = gCenterWork;
+        l.themeYear = CENTER_YEAR_BASE;
+        l.themeMonth = 1;
+        l.themeDay = 1;
+        ParseDateText(&l.themeYear, &l.themeMonth, &l.themeDay,
+                          (char *)work + OFFSET_OF(CenterWork, store.themeFiles) +
+                              STORE->theme * sizeof(CenterNdFile) + CENTER_FILE_DATE);
+        themeIsNew = IsWithinLastWeek(scene, l.themeYear, l.themeMonth, l.themeDay);
     }
     {
-        s32 m = GI(target_021a2b90, 0xf64) == 2 ? 0x58 : 0x35;
-        s32 t = (isMode2 ? 0x58 : 0x30) - scroll;
-        top = m - t;
-        bottom = 0xa6 - t;
+        int listTop = gCenterWork->store.tab == CENTER_TAB_THEMES ? 0x58 : 0x35;
+        int origin = (isThemes ? 0x58 : 0x30) - scroll;
+        top = listTop - origin;
+        bottom = 0xa6 - origin;
     }
     if (draw != 0) {
-        u8 *obj = self + 0x28c00;
-        s32 i;
-        (*(void (**)(u8 *, s32))(*(u8 **)(self + 0x28c14) + 4))(obj, 0);
-        for (i = 0; i < 8; i++) {
-            SetControlVisibility(self + 0x14694 + i * 0x170, 0);
-            SetControlVisibility(self + 0x15214 + i * 0x174, 0);
-            SetControlVisibility(self + 0x15db4 + i * 0x170, 0);
-            SetControlVisibility(self + 0x16934 + i * 0x170, 0);
+        int i;
+        CENTER_CANVAS_METHODS(&scene->text28BD8.charCanvas)->clear(&scene->text28BD8.charCanvas, 0);
+        for (i = 0; i < CELLS; i++) {
+            SetControlVisibility((u8 *)scene->storeRows + i * sizeof(MenuSprite), 0);
+            SetControlVisibility((u8 *)scene->storeItems + i * sizeof(ShelfMedia), 0);
+            SetControlVisibility((u8 *)scene->storeLoadingMarks + i * sizeof(MenuSprite), 0);
+            SetControlVisibility((u8 *)scene->storeRowSprites + i * sizeof(MenuSprite), 0);
         }
     }
-    scale = (*(u16 *)(target_021a0b0c + 0xe) == 1 ? 1 : 2) * 0xa0;
-    str0 = 0;
-    str1 = 0;
-    str2 = 0;
+    rowCells = (gMainBg3.format == 1 ? 1 : 2) * 0xa0;
+    loadingText = 0;
+    noDateText = 0;
+    outOfStockText = 0;
     if (draw != 0) {
-        str0 = GetMessageString(gMessageBank, 0x700a9);
-        str1 = GetMessageString(gMessageBank, 0x700a8);
-        str2 = GetMessageString(gMessageBank, 0x700a7);
+        loadingText = GetMessageString(gMessageBank, CENTER_MESSAGE(0xA9));
+        noDateText = GetMessageString(gMessageBank, CENTER_MESSAGE(0xA8));
+        outOfStockText = GetMessageString(gMessageBank, CENTER_MESSAGE(0xA7));
     }
-    nrows = rows + (scroll != 0 ? 1 : 0);
-    total = nrows * cols;
-    x1 = cols == 1 ? 0x72 : 0;
-    x8c = 0x76 - (cols == 1 ? 0 : 0x39);
-    h10 = cols == 1 ? 0x72 : 0x39;
-    y88 = (isMode2 ? 0x28 : 0) + 0x46;
-    y84 = (cols == 1 ? 0x72 : 0) + 0x15;
-    y80 = (isMode2 ? 0x28 : 0) + 0x49;
+    rowsDrawn = rows + (scroll != 0 ? 1 : 0);
+    cells = rowsDrawn * columns;
+    columnX = columns == 1 ? COLUMN_WIDTH : 0;
+    cellX = 0x76 - (columns == 1 ? 0 : COLUMN_WIDTH / 2);
+    cellWidth = columns == 1 ? COLUMN_WIDTH : COLUMN_WIDTH / 2;
+    cellY = (isThemes ? 0x28 : 0) + 0x46;
+    itemX = (columns == 1 ? COLUMN_WIDTH : 0) + 0x15;
+    itemY = (isThemes ? 0x28 : 0) + 0x49;
 
-    for (row = 0; row < nrows; row++) {
-        s32 rowBase = row * cols;
-        s32 first = page * cols + rowBase;
-        s32 x0, rowY, dy;
-        s16 yA, yB, yC;
-        s32 col;
+    for (row = 0; row < rowsDrawn; row++) {
+        int rowCell = row * columns;
+        int first = firstRow * columns + rowCell;
+        int textX, textY, rowOffset;
+        short rowY, rowItemY, rowNameY;
+        int column;
 
         if (draw != 0) {
-            s32 v;
+            int background; /* 0 full, 1 one game, 2 empty */
             if (first >= count) {
-                v = isMode1 ? 1 : 2;
+                background = isBigNames ? 1 : 2;
             } else {
-                v = first + cols > count ? 1 : 0;
+                background = first + columns > count ? 1 : 0;
             }
-            SetupBgWithResource(target_021a0b0c, scale * row, tex, scale * v, scale);
+            SetupBgWithResource(&gMainBg3, rowCells * row, rowImage, rowCells * background, rowCells);
         }
-        x0 = x1 + 0x25;
-        dy = row * 0x28 - scroll;
-        rowY = row * 0x28 + 0xa;
-        yA = y88 + dy;
-        yB = y80 + dy;
-        yC = y88 + 9 + dy;
+        textX = columnX + 0x25;
+        rowOffset = row * ROW_HEIGHT - scroll;
+        textY = row * ROW_HEIGHT + 0xa;
+        rowY = cellY + rowOffset;
+        rowItemY = itemY + rowOffset;
+        rowNameY = cellY + 9 + rowOffset;
 
-        for (col = 0; col < cols; col++) {
-            s32 idx = first + col;
-            s32 id, isNone, isDone, has, slot, st;
-            u8 *item;
+        for (column = 0; column < columns; column++) {
+            int place = first + column;
+            int item, isLoading, isOut, hasHeader, cell, state;
+            CreationHeader *header;
 
-            if (idx >= GI(G, 0xc38)) {
+            if (place >= STORE->itemCount) {
                 break;
             }
-            id = GetTransferRecordSlotAtOffset(self, idx - GI(G, 0xc04) * cols);
-            item = GetTransferRecordData(self, id);
-            st = GetTransferRecordByte(self, id);
-            isNone = st == 0;
-            isDone = st == 2;
-            has = item != 0;
-            slot = col + rowBase;
-            if (slot < 8 && slot < total) {
-                s16 xa = x8c + col * 0x72;
-                s16 xb;
-                u8 *o;
-                s32 vis, anim;
+            item = GetStoreCellGame(scene, place - STORE->row * columns);
+            header = GetStoreGameHeader(scene, item);
+            state = GetStoreGameState(scene, item);
+            isLoading = state == CENTER_GAME_LOADING;
+            isOut = state == CENTER_GAME_OUT_OF_STOCK;
+            hasHeader = header != 0;
+            cell = column + rowCell;
+            if (cell < CELLS && cell < cells) {
+                short x = cellX + column * COLUMN_WIDTH;
+                short mediaX;
+                MenuSprite *sprite; /* the row's touch area, its cartridge, its mark, the name */
+                int visible, animation;
 
-                if (!hide) {
-                    o = self + 0x14694 + slot * 0x170;
-                    SetControlVisibility(o, has);
-                    *(s16 *)(o + 0x14) = xa;
-                    *(s16 *)(o + 0x16) = yA;
-                    *(u16 *)(o + 0x1a) = (u16)h10;
+                if (!scrolling) {
+                    sprite = (MenuSprite *)((u8 *)scene->storeRows + cell * sizeof(MenuSprite));
+                    SetControlVisibility(sprite, hasHeader);
+                    sprite->x = x;
+                    sprite->y = rowY;
+                    *(u16 *)&sprite->touchWidth = (u16)cellWidth;
                 }
-                xb = y84 + col * 0x72;
-                o = self + 0x15214 + slot * 0x174;
-                SetControlVisibility(o, has);
-                if (has && item != 0) {
-                    *(s16 *)(o + 0x14) = xb;
-                    *(s16 *)(o + 0x16) = yB;
-                    SetShelfMediaLook(o, item, 0);
-                    o[0x172] = (o[0x172] & ~1) | (GetTransferRecordActionValue(self, id) & 1);
+                mediaX = itemX + column * COLUMN_WIDTH;
+                sprite = (MenuSprite *)((u8 *)scene->storeItems + cell * sizeof(ShelfMedia));
+                SetControlVisibility(sprite, hasHeader);
+                if (hasHeader && header != 0) {
+                    sprite->x = mediaX;
+                    sprite->y = rowItemY;
+                    SetShelfMediaLook((ShelfMedia *)sprite, header, SAVE_KIND_GAME);
+                    /* ShelfMedia.bit0: the player has it */
+                    ((u8 *)sprite)[0x172] = (((u8 *)sprite)[0x172] & ~1) |
+                                           (IsStoreGameOwned(scene, item) & 1);
                 }
-                o = self + 0x15db4 + slot * 0x170;
-                vis = 1;
-                anim = 0x58;
-                if (!isNone) {
-                    if (isDone) {
-                        vis = 0;
+                sprite = (MenuSprite *)((u8 *)scene->storeLoadingMarks + cell * sizeof(MenuSprite));
+                visible = 1;
+                animation = 0x58; /* "Now Loading" */
+                if (!isLoading) {
+                    if (isOut) {
+                        visible = 0;
                     } else {
-                        s32 ok = 0;
-                        s32 k;
-                        l.a4 = 0;
-                        l.b4 = 1;
-                        l.c4 = 1;
-                        k = GI(G, 0xc00);
-                        if (k == 0) {
-                            DecodeClampedDate(self, &l.a4, &l.b4, &l.c4, GetTransferColumn0A24(self, id));
-                        } else if (k == 1) {
-                            DecodeClampedDate(self, &l.a4, &l.b4, &l.c4, GetTransferColumn0B84(self, id));
-                        } else if (k == 2) {
-                            ok = okA;
+                        int isNew = 0;
+                        int t;
+                        l.newYear = 0;
+                        l.newMonth = 1;
+                        l.newDay = 1;
+                        t = STORE->tab;
+                        if (t == CENTER_TAB_WEEKLY) {
+                            DecodeStoreDate(scene, &l.newYear, &l.newMonth, &l.newDay,
+                                              GetWeeklyDate(scene, item));
+                        } else if (t == CENTER_TAB_BIG_NAMES) {
+                            DecodeStoreDate(scene, &l.newYear, &l.newMonth, &l.newDay,
+                                              GetBigNameDate(scene, item));
+                        } else if (t == CENTER_TAB_THEMES) {
+                            isNew = themeIsNew;
                         }
-                        if (l.a4 != 0) {
-                            ok = IsTransferEntryRecent(self, l.a4, l.b4, l.c4);
+                        if (l.newYear != 0) {
+                            isNew = IsWithinLastWeek(scene, l.newYear, l.newMonth, l.newDay);
                         }
-                        if (ok != 0) {
-                            anim = 0x66;
+                        if (isNew != 0) {
+                            animation = 0x66; /* "NEW" */
                         } else {
-                            vis = 0;
+                            visible = 0;
                         }
                     }
                 }
-                SetControlVisibility(o, vis);
-                SetSpriteAnimationIndex(o + 0xc8, anim);
-                *(s16 *)(o + 0x14) = xb;
-                *(s16 *)(o + 0x16) = yB;
-                if (isMode1) {
-                    u16 n;
-                    o = self + 0x16934 + slot * 0x170;
-                    SetControlVisibility(o, (slot < total && !isDone) ? 1 : 0);
-                    *(s16 *)(o + 0x14) = 0x46;
-                    *(s16 *)(o + 0x16) = yC;
-                    n = (u16)((has ? (id + 1) * 5 : 0) + 0x1c5);
-                    *(u16 *)(o + 0x164) = (*(u16 *)(o + 0x164) & 0xfc00) | (n & 0x3ff);
+                SetControlVisibility(sprite, visible);
+                SetSpriteAnimationIndex(sprite->image, animation);
+                sprite->x = mediaX;
+                sprite->y = rowItemY;
+                if (isBigNames) {
+                    /* the maker's name: 5 tiles of each game, 0x1C5 empty */
+                    u16 tile;
+                    sprite = (MenuSprite *)((u8 *)scene->storeRowSprites + cell * sizeof(MenuSprite));
+                    SetControlVisibility(sprite, (cell < cells && !isOut) ? 1 : 0);
+                    sprite->x = 0x46;
+                    sprite->y = rowNameY;
+                    tile = (u16)((hasHeader ? (item + 1) * 5 : 0) + 0x1c5);
+                    sprite->attributes = (sprite->attributes & 0xfc00) | (tile & 0x3ff);
                 }
             }
             if (draw != 0) {
-                s32 y = rowY;
-                s32 xoff = 0;
-                u8 *s;
-                if (rowY + 9 >= top && rowY < bottom) {
-                    if (isNone) {
-                        s = str0;
-                    } else if (isDone) {
-                        s = str2;
+                int y = textY;
+                int indent = 0;
+                char *text;
+                if (textY + 9 >= top && textY < bottom) {
+                    if (isLoading) {
+                        text = loadingText;
+                    } else if (isOut) {
+                        text = outOfStockText;
                     } else {
-                        item[0x34] = 0;
-                        s = item + 0x1c;
+                        header->title[SAVE_GAME_NAME_BYTES - 1] = 0;
+                        text = (char *)header->title;
                     }
-                    DrawSceneText_02201974(self, s, x0, rowY, 0, 1);
+                    DrawBoardText(scene, text, textX, textY, 0, 1);
                 }
-                if (isMode2) {
+                if (isThemes) {
                     y += 0xf;
                 } else {
                     y += 0xd;
-                    xoff = 6;
+                    indent = 6;
                 }
                 if (y + 9 >= top && y < bottom) {
-                    if (isMode2) {
-                        if (isNone) {
-                            s = str0;
-                        } else if (isDone) {
-                            s = str0;
+                    if (isThemes) {
+                        if (isLoading) {
+                            text = loadingText;
+                        } else if (isOut) {
+                            text = loadingText;
                         } else {
-                            item[0x5a] = 0;
-                            s = item + 0x48;
+                            header->author[SAVE_NAME_BYTES - 1] = 0;
+                            text = (char *)header->author;
                         }
-                    } else if (isNone || isDone) {
-                        s = str1;
+                    } else if (isLoading || isOut) {
+                        text = noDateText;
                     } else {
-                        s32 k;
-                        u64 d;
-                        l.f0 = 1;
-                        l.ec = 1;
-                        k = GI(G, 0xc00);
-                        if (k == 0) {
-                            DecodeClampedDate(self, 0, &l.f0, &l.ec, GetTransferColumn0A24(self, id));
-                        } else if (k == 1) {
-                            DecodeClampedDate(self, 0, &l.f0, &l.ec, GetTransferColumn0B84(self, id));
+                        int t;
+                        u64 digits;
+                        l.month = 1;
+                        l.day = 1;
+                        t = STORE->tab;
+                        if (t == CENTER_TAB_WEEKLY) {
+                            DecodeStoreDate(scene, 0, &l.month, &l.day, GetWeeklyDate(scene, item));
+                        } else if (t == CENTER_TAB_BIG_NAMES) {
+                            DecodeStoreDate(scene, 0, &l.month, &l.day, GetBigNameDate(scene, item));
                         }
-                        if (l.f0 >= 10) {
-                            d = _s32_div_f(l.f0, 10);
-                            CopyTransferThreeCharCode(l.buf, (s32)d);
+                        if (l.month >= 10) {
+                            digits = _s32_div_f(l.month, 10);
+                            CopyWideDigit(l.dateText, (int)digits);
                         } else {
-                            CopyNumberSeparatorString(l.buf);
+                            CopyWideSpace(l.dateText);
                         }
-                        d = _s32_div_f(l.f0, 10);
-                        CopyTransferThreeCharCode(l.buf + 3, (s32)(d >> 32));
-                        CopyNumberSeparatorString(l.buf + 6);
-                        if (l.ec >= 10) {
-                            d = _s32_div_f(l.ec, 10);
-                            CopyTransferThreeCharCode(l.buf + 9, (s32)d);
+                        digits = _s32_div_f(l.month, 10);
+                        CopyWideDigit(l.dateText + 3, (int)(digits >> 32));
+                        CopyWideSpace(l.dateText + 6);
+                        if (l.day >= 10) {
+                            digits = _s32_div_f(l.day, 10);
+                            CopyWideDigit(l.dateText + 9, (int)digits);
                         } else {
-                            CopyNumberSeparatorString(l.buf + 9);
+                            CopyWideSpace(l.dateText + 9);
                         }
-                        d = _s32_div_f(l.ec, 10);
-                        CopyTransferThreeCharCode(l.buf + 0xc, (s32)(d >> 32));
-                        l.buf[0xf] = 0;
-                        s = l.buf;
+                        digits = _s32_div_f(l.day, 10);
+                        CopyWideDigit(l.dateText + 0xc, (int)(digits >> 32));
+                        l.dateText[0xf] = 0;
+                        text = l.dateText;
                     }
-                    DrawSceneText_02201974(self, s, x0 + xoff, y, 0, 1);
+                    DrawBoardText(scene, text, textX + indent, y, 0, 1);
                 }
             }
-            x0 += 0x72;
+            textX += COLUMN_WIDTH;
         }
     }
 
     if (draw != 0) {
-        s32 sc = GI(G, 0xc14);
-        s32 b = (sc / 8) << 10;
-        s32 v;
-        QueueCanvasToVramDmaCopy(self + 0x28bd8, 0x16, b, b + 0x20, ((isMode2 ? 2 : 3) * 5 + 1) << 10);
-        v = scroll + (isMode2 ? -0x58 : -0x30);
-        *(s32 *)(gScreens + 0xc8) = v;
-        *(s32 *)(gScreens + 0xd0) = v;
-        self[0x25dc] = 0;
+        /* Uploads only the tile rows that are on the screen, and scrolls the
+         * rows' two layers. */
+        int offset = STORE->scrollOffset;
+        int from = (offset / 8) << 10;
+        int y;
+        QueueCanvasToVramDmaCopy(&scene->text28BD8, 0x16, from, from + 0x20, ((isThemes ? 2 : 3) * 5 + 1) << 10);
+        y = scroll + (isThemes ? -0x58 : -0x30);
+        gScreens[SCREEN_MAIN].bgScroll[2][1] = y;
+        gScreens[SCREEN_MAIN].bgScroll[3][1] = y;
+        scene->storeListDirty = 0;
     }
     return 1;
 }

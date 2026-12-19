@@ -1,59 +1,60 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetTransferSelectionPreviewBThunkD ov005_021f2840_usa_m2c
-#define ClampInt_021f384c ov005_021f384c_usa_m2c
-#define CallOpenSelectedMenuPrompt_021f5de0 ov005_021f338c_usa_m2c
-#define ResetTransferSelectionPreviewBThunkE ov005_021f2850_usa_m2c
-#define EnableTransferRecordActionButtons ov005_021f3790_usa_m2c
-#define SelectTransferPage2 ov005_021f3544_usa_m2c
-#define SelectTransferPage1 ov005_021f352c_usa_m2c
-#define SelectTransferPage0 ov005_021f3514_usa_m2c
-#define ResetTransferSelectionPreview_StoredMode target_021f9f98
-#define SetTransferRecordActionButtons target_021f5a68
-#define OpenSelectedMenuPrompt_021f5de0 target_021f5de0
+#define CloseShelfAfterEntry ov005_021f2840_usa_m2c
+#define ClampStoreValue ov005_021f384c_usa_m2c
+#define PressStoreShelfBack ov005_021f338c_usa_m2c
+#define CloseShelfAfterEntryError ov005_021f2850_usa_m2c
+#define EnableStoreShelfButtons ov005_021f3790_usa_m2c
+#define PressThemeTab ov005_021f3544_usa_m2c
+#define PressBigNameTab ov005_021f352c_usa_m2c
+#define PressWeeklyTab ov005_021f3514_usa_m2c
+#define PressShelfBack target_021f9f98
+#define SetStoreShelfButtons target_021f5a68
+#define StartStoreShelfExit target_021f5de0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/center.h"
+void target_021f3d1c(); /* SelectStoreTab(scene, tab, keepPlace, themeOnly) */
+void SetStoreShelfButtons();
+void StartStoreShelfExit();
+void PressShelfBack();
 
- target_021f3d1c();
- SetTransferRecordActionButtons();
- OpenSelectedMenuPrompt_021f5de0();
- ResetTransferSelectionPreview_StoredMode();
-
-void ResetTransferSelectionPreviewBThunkD(M2C_UNK arg0) {
-    ResetTransferSelectionPreview_StoredMode(arg0, 0);
+/* After the entry's last window: closes the shelf, back to the challenge. */
+void CloseShelfAfterEntry(CenterScene *scene) {
+    PressShelfBack(scene, 0);
 }
 
-void ClampInt_021f384c(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+void ClampStoreValue(int *value, int minimum, int maximum) {
+    if (*value < minimum) {
+        *value = minimum;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if (*value > maximum) {
+        *value = maximum;
     }
 }
 
-void CallOpenSelectedMenuPrompt_021f5de0(void) {
-    OpenSelectedMenuPrompt_021f5de0();
+/* The back button of the store's shelves. */
+void PressStoreShelfBack(void) {
+    StartStoreShelfExit();
 }
 
-void ResetTransferSelectionPreviewBThunkE(M2C_UNK arg0) {
-    ResetTransferSelectionPreview_StoredMode(arg0, 0);
+/* The entry failed: closes the shelf, back to the challenge. */
+void CloseShelfAfterEntryError(CenterScene *scene) {
+    PressShelfBack(scene, 0);
 }
 
-void EnableTransferRecordActionButtons(void *arg0) {
-    SetTransferRecordActionButtons(arg0, 1);
+/* A window over the store's shelves has closed: the buttons work again. */
+void EnableStoreShelfButtons(CenterScene *scene) {
+    SetStoreShelfButtons(scene, 1);
 }
 
-void SelectTransferPage2(void *arg0) {
-    target_021f3d1c(arg0, 2, 0, 0);
+/* The tabs "Theme Games", "Big Name Games" and "Weekly Games". */
+void PressThemeTab(CenterScene *scene) {
+    target_021f3d1c(scene, CENTER_TAB_THEMES, 0, 0);
 }
 
-void SelectTransferPage1(void *arg0) {
-    target_021f3d1c(arg0, 1, 0, 0);
+void PressBigNameTab(CenterScene *scene) {
+    target_021f3d1c(scene, CENTER_TAB_BIG_NAMES, 0, 0);
 }
 
-void SelectTransferPage0(void *arg0) {
-    target_021f3d1c(arg0, 0, 0, 0);
+void PressWeeklyTab(CenterScene *scene) {
+    target_021f3d1c(scene, CENTER_TAB_WEEKLY, 0, 0);
 }
-

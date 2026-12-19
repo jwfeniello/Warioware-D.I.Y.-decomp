@@ -10,7 +10,7 @@
  * the ov027 notes file (later docs/game_menus.md).
  *
  * The shop (ov002, StartItemPlayer), the record maker's home
- * screen (ov013) and the transfer code (ov005, OpenTransferredItemScene)
+ * screen (ov013) and the transfer code (ov005, TryProduct)
  * open it with RequestSceneMode(manager, 25); for a game they open mode 19
  * and for a comic mode 27 (wwdiy/comic_player.h).
  *

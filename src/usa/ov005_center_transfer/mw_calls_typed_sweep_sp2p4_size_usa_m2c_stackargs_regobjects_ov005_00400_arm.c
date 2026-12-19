@@ -1,33 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferPromptForMode ov005_021f14ec_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s
+#define PressStoreMenuOk ov005_021f14ec_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s
 #define gNoCallback target_020bfc00
-#define SetTransferPromptCallback target_021fc004_a1051944562
-#define ConfigureTransferTransition target_0220276c_a1051944562
+#define SetCenterStep target_021fc004_a1051944562
+#define StartCenterFadeOut target_0220276c_a1051944562
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+extern SceneCallback gNoCallback;
+extern SceneCallback gCenterStepOpenStoreChoice;
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02205790;
+/* OK in the store's menu: opens the choice (OpenStoreChoice) with a fade. */
+void PressStoreMenuOk(CenterScene *scene) {
+    extern void SetCenterStep();
+    extern void StartCenterFadeOut();
+    int bottomScreen;
+    int topScreen;
+    int choice;
 
-void OpenTransferPromptForMode(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r0;
-
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x25F0);
-    if ((temp_r0 != 0) && (temp_r0 != 1)) {
+    choice = scene->storeChoice;
+    if ((choice != 0) && (choice != 1)) {
         return;
     }
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205790, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    topScreen = 0;
+    bottomScreen = 1;
+    StartCenterFadeOut(scene, gCenterStepOpenStoreChoice, 1U, topScreen, bottomScreen);
+    SetCenterStep(scene, 0, gNoCallback);
 }
-

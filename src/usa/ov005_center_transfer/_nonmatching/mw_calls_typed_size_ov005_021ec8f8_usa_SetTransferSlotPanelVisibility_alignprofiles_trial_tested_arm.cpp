@@ -1,137 +1,109 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferSlotEnabled target_0220185c
+#define ShowCrateFriendPage ov005_021ec8f8_usa_SetTransferSlotPanelVisibility_v0
+#define SetFooterButton target_0220185c
 #define SetControlVisibility target_0200ea20
-#define SetTransferModePanelVisibility target_021eb764
-#define SetTransferPromptEnabled target_02201bec
-#define SetTransferWidgetAnimations target_022025a8
-#define ShowTransferModePanelLayout target_021fa784
-#define DrawTransferModeTilemap target_021fb9c4
-#define SetTransferPromptCallback target_021fc004
-#define SetTransferDialogText target_021fc71c
-#define SetTransferRowCallbacksAndPositions target_021febdc
-#define ResetTransferWidgets10AtE3FC target_021fecd8
-#define ResetTransferWidgets5At9B44 target_021fed1c
-#define SetAnimationTotalDuration target_0200ac00
-#define SelectTransferSlotButton target_021eccdc
-#define ResetTransferWidgetsAndRefresh target_021ff318
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define HideTransferPanel target_02202e40
-#define SetTransferSelectionPreview target_02201e48
-#define MemCopyAsm target_020956d8
-#define FocusTransferRecordEntry target_021ede64
-#define JumpObjectMotionToEnd target_0200e360
-#define SetSpriteAnimationIndex target_0200aa2c
-#define HideTransferPanelControls4 target_02202574
-#define QueueCanvasToVram target_01ff87cc
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define ResetTransferModeWidgets11To12 target_021ebcf4
-#define SetupTransferModePanelText target_021ebd38
-#define GetMessageString target_0200c3cc
+#define ShowCrateOwnerPage target_021eb764
 #define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define SetSignalShown target_02201bec
+#define SetSelectionMarkShape target_022025a8
+#define SetBoardScreen target_021fa784
+#define DrawBoardHeading target_021fb9c4
+#define SetCenterStep target_021fc004
+#define ShowHint target_021fc71c
+#define LayOutFriendList target_021febdc
+#define UnselectFriendPages target_021fecd8
+#define UnselectFriendRows target_021fed1c
+#define SetAnimationTotalDuration target_0200ac00
+#define PressCrateFriend target_021eccdc
+#define SelectFriendPage target_021ff318
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[], target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord), PlaySoundEffect(u8 *, int),
-    RequestTransferChannelItem(u8 *, u8), QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern int target_021a2b80, target_021a2bd0, target_021a2bd8;
-extern u8 *target_021a2b90, *target_021a2bb8;
-void SetTransferPromptEnabled(u8 *, int, int), SetTransferSlotEnabled(u8 *, int, int, int),
-    SetTransferWidgetAnimations(u8 *, int), ShowTransferModePanelLayout(u8 *, int),
-    HideTransferPanel(u8 *), SetTransferSelectionPreview(u8 *, int, int, int),
-    MemCopyAsm(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    FocusTransferRecordEntry(u8 *, u8 *), JumpObjectMotionToEnd(u8 *),
-    target_021eda80(u8 *, int, int), SetSpriteAnimationIndex(u8 *, short),
-    HideTransferPanelControls4(u8 *);
-}
-extern "C" {
-void DrawTransferModeTilemap(u8 *), SetTransferPromptCallback(u8 *, int, MemberCallbackRecord),
-    QueueCanvasToVram(u8 *, int, int), ConfigureTransferSceneLayers(u8 *, int),
-    ResetTransferModeWidgets11To12(u8 *), SetupTransferModePanelText(u8 *, u8 *);
+extern SceneCallback gCenterSteps[], gCenterSteps2[];
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+void SetSignalShown(CenterScene *, int, int),
+    SetFooterButton(CenterScene *, int button, int enabled, int atOnce),
+    SetSelectionMarkShape(CenterScene *, int), SetBoardScreen(CenterScene *, int),
+    SetControlVisibility(void *, int), DrawBoardHeading(CenterScene *),
+    SetCenterStep(CenterScene *, int, SceneCallback);
 }
 
 struct Receiver {};
 
 typedef void (Receiver::*Callback)();
 extern "C" {
-extern Callback target_022059d0;
-extern int target_021a2bc8, target_021a2b84;
-void SetTransferDialogText(u8 *, int, int),
-    SetTransferRowCallbacksAndPositions(u8 *, MemberCallbackRecord, MemberCallbackRecord, int),
-    ResetTransferWidgets10AtE3FC(u8 *), ResetTransferWidgets5At9B44(u8 *),
-    SetAnimationTotalDuration(u8 *), SelectTransferSlotButton(u8 *, u8 *),
-    SetTransferModePanelVisibility(u8 *, int, int, int);
-int ResetTransferWidgetsAndRefresh(u8 *, u8 *, int);
+extern Callback gCenterStepShowCrateOwnerPage_3;
+extern int gCenterFriendPage, gCenterFriendRow;
+void ShowHint(CenterScene *, int text, int),
+    LayOutFriendList(CenterScene *, SceneCallback pressTab, SceneCallback pressRow, int),
+    UnselectFriendPages(CenterScene *), UnselectFriendRows(CenterScene *),
+    SetAnimationTotalDuration(void *), PressCrateFriend(CenterScene *, void *),
+    ShowCrateOwnerPage(CenterScene *, int, int, int);
+int SelectFriendPage(CenterScene *, void *tab, int);
 }
 
-static inline Callback current(u8 *s) {
-    return *(Callback *)(s + 0x2544);
+static inline Callback nextPage(CenterScene *scene) {
+    return *(Callback *)&scene->nextPage;
 }
 
-extern "C" void ov005_021ec8f8_usa_SetTransferSlotPanelVisibility_v0(u8 *s, int show, int reset,
-                                                                     int busy) {
-    if (busy)
+/* Page function: the friends whose crates can be opened, in pages of five,
+ * with marks for what is in each crate ("Whose Crates do you want to look
+ * in? Reference the marks on the right.", 0x070007). `first` is set when the
+ * page is entered from the choice before it: no friend is chosen then. */
+extern "C" void ShowCrateFriendPage(CenterScene *scene, int show,
+                                                                     int first, int prepare) {
+    if (prepare)
         return;
     if (show) {
-        *(int *)(s + 0x28d50) = 6;
-        DrawTransferModeTilemap(s);
-        SetTransferPromptEnabled(s, 1, 1);
-        MemberCallbackRecord cb = target_02204fa0[331];
-        cb.encodedThisAdjustment -= 112;
-        SetTransferPromptCallback(s, 1, cb);
-        SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70007), 0);
-        *(MemberCallbackRecord *)(s + 0x28d5c) = target_02204fa0[330];
-        SetTransferSlotEnabled(s, 1, 1, 0);
-        *(MemberCallbackRecord *)(s + 0x28d64) = target_02204fa0[126];
-        SetTransferSlotEnabled(s, 2, 1, 0);
-        SetTransferWidgetAnimations(s, 5);
-        if (reset) {
-            target_021a2bc8 = -1;
-            target_021a2b84 = -1;
+        scene->heading = 6;
+        DrawBoardHeading(scene);
+        SetSignalShown(scene, 1, 1);
+        SceneCallback step = gCenterSteps[CENTER_STEP_UPDATE_CRATE_FRIEND_PAGE];
+        step.adjust -= SCENE_CALLBACK_ADJUST;
+        SetCenterStep(scene, 1, step);
+        ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x07)), 0);
+        scene->footerCallbacks[CENTER_BUTTON_BACK] = gCenterSteps[CENTER_STEP_PRESS_CRATE_FRIEND_BACK];
+        SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 0);
+        scene->footerCallbacks[CENTER_BUTTON_OK] = gCenterSteps[CENTER_STEP_OPEN_FRIEND_CRATE];
+        SetFooterButton(scene, CENTER_BUTTON_OK, 1, 0);
+        SetSelectionMarkShape(scene, 5);
+        if (first) {
+            gCenterFriendPage = -1;
+            gCenterFriendRow = -1;
         }
-        ShowTransferModePanelLayout(s, 6);
-        MemberCallbackRecord first, second;
-        second = target_02204fa0[327];
-        second.encodedThisAdjustment -= 112;
-        first = target_02205fa0[103];
-        first.encodedThisAdjustment -= 112;
-        SetTransferRowCallbacksAndPositions(s, first, second, 0);
+        SetBoardScreen(scene, CENTER_LAYOUT_PAPER2);
+        SceneCallback pressTab, pressRow;
+        pressRow = gCenterSteps[CENTER_STEP_PRESS_CRATE_FRIEND];
+        pressRow.adjust -= SCENE_CALLBACK_ADJUST;
+        pressTab = gCenterSteps2[CENTER_STEP_PRESS_CRATE_FRIEND_TAB - 512];
+        pressTab.adjust -= SCENE_CALLBACK_ADJUST;
+        LayOutFriendList(scene, pressTab, pressRow, 0);
     }
-    SetControlVisibility(s + 0x9a6c, show);
-    SetControlVisibility(s + 0xe324, show);
-    ResetTransferWidgets10AtE3FC(s);
-    ResetTransferWidgets5At9B44(s);
+    SetControlVisibility(&scene->friendList, show);
+    SetControlVisibility(&scene->friendPageList, show);
+    UnselectFriendPages(scene);
+    UnselectFriendRows(scene);
     if (show) {
-        int page = target_021a2bc8;
-        int saved = target_021a2b84;
-        target_021a2b84 = -1;
-        target_021a2bc8 = -1;
+        int page = gCenterFriendPage;
+        int row = gCenterFriendRow;
+        gCenterFriendRow = -1;
+        gCenterFriendPage = -1;
         if (page < 0)
             page = 0;
-        u8 *button = s + 0xe3fc + page * 368;
-        if (ResetTransferWidgetsAndRefresh(s, button, 0))
-            SetTransferSlotEnabled(s, 2, target_021a2b84 >= 0, 0);
-        SetAnimationTotalDuration(button + 0xc8);
-        if (!reset && saved >= 0 && target_021a2b84 != saved)
-            SelectTransferSlotButton(s, s + 0x9b44 + saved * 368);
+        u8 *tab = (u8 *)scene->friendPageTabs + page * sizeof(MenuSprite);
+        if (SelectFriendPage(scene, tab, 0))
+            SetFooterButton(scene, CENTER_BUTTON_OK, gCenterFriendRow >= 0, 0);
+        SetAnimationTotalDuration(tab + 0xc8);
+        if (!first && row >= 0 && gCenterFriendRow != row)
+            PressCrateFriend(scene, (u8 *)scene->friendRows + row * sizeof(MenuSprite));
     }
-    if (!show && !reset) {
-        if (current(s) != target_022059d0) {
-            SetTransferModePanelVisibility(s, 1, 0, 0);
-            SetTransferModePanelVisibility(s, 0, 0, 0);
+    if (!show && !first) {
+        if (nextPage(scene) != gCenterStepShowCrateOwnerPage_3) {
+            ShowCrateOwnerPage(scene, 1, 0, 0);
+            ShowCrateOwnerPage(scene, 0, 0, 0);
         }
     }
 }

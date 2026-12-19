@@ -1,65 +1,71 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckFlag10Condition ov005_022028e4_usa_typed
-#define CheckFlag20Condition ov005_02202898_usa_typed
-#define CheckScenePromptState ov005_02203548_usa_typed
-#define IsTransferPromptChoiceActive ov005_02201324_usa_typed
-#define IsScenePromptReady ov005_02201358_usa_typed
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
-#define IsTransferStateReady target_02200448
-#define UpdateTransferPromptChoice target_022004ac
-#define IsTransferPromptIdle target_022012ec
-#define IsTransferIdleFlagClear target_0220286c
-#define IsTransferIdleFlagSet target_022028b8
-#define IsTransferPromptFinished target_02203400
+#define IsTouchScreenDark ov005_022028e4_usa_typed
+#define IsTopScreenShown ov005_02202898_usa_typed
+#define IsPackStepBlocked ov005_02203548_usa_typed
+#define HasWifiStepError ov005_02201324_usa_typed
+#define IsWifiStepBlocked ov005_02201358_usa_typed
+#define CanRunStep target_021fc1d8
+#define HasWifiRequestFailed target_02200448
+#define CloseWindowOnWifiError target_022004ac
+#define IsWifiBusy target_022012ec
+#define IsScreenShown target_0220286c
+#define IsScreenDark target_022028b8
+#define IsPacking target_02203400
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
+extern int CanRunStep();
+extern int HasWifiRequestFailed();
+extern int CloseWindowOnWifiError();
+extern int IsWifiBusy();
+extern int target_02201324();          /* the last but one function here */
+extern int IsScreenShown();
+extern int IsScreenDark();
+extern int IsPacking();
+#define FADE_ENGINES 41498             /* CenterScene.fade.engines, as a word index */
 
-extern int MarkTransferPromptRequestAndCheckIdle();
-extern int IsTransferStateReady();
-extern int UpdateTransferPromptChoice();
-extern int IsTransferPromptIdle();
-extern int target_02201324();
-extern int IsTransferIdleFlagClear();
-extern int IsTransferIdleFlagSet();
-extern int IsTransferPromptFinished();
-
-int  CheckFlag10Condition(void *a1)
+/* Whether the screens with the main engine's bit in the fade are dark. */
+int  IsTouchScreenDark(void *scene)
 {
-  if ( (*((u32 *)a1 + 41498) & 0x10) != 0 )
-    return IsTransferIdleFlagSet(a1);
+  if ( (*((unsigned int *)scene + FADE_ENGINES) & GRAPHICS_MAIN_ENGINE) != 0 )
+    return IsScreenDark(scene);
   else
     return 0;
 }
 
-int  CheckFlag20Condition(void *a1)
+/* Whether the screen with the sub engine's bit is lit. */
+int  IsTopScreenShown(void *scene)
 {
-  if ( (*((u32 *)a1 + 41498) & 0x20) != 0 )
-    return IsTransferIdleFlagClear(a1);
+  if ( (*((unsigned int *)scene + FADE_ENGINES) & GRAPHICS_SUB_ENGINE) != 0 )
+    return IsScreenShown(scene);
   else
     return 1;
 }
 
-int  CheckScenePromptState(void *a1)
+/* Whether a step has to wait: the page is changing or the pack thread works. */
+int  IsPackStepBlocked(void *scene)
 {
-  if ( MarkTransferPromptRequestAndCheckIdle(a1) != 0 )
-    return IsTransferPromptFinished(a1);
+  if ( CanRunStep(scene) != 0 )
+    return IsPacking(scene);
   else
     return 1;
 }
 
-int  IsTransferPromptChoiceActive(void *a1)
+/* Whether Nintendo WFC has an error, of any kind; the waiting window is then
+ * being closed. */
+int  HasWifiStepError(void *scene)
 {
-  if ( UpdateTransferPromptChoice(a1, 1, 1) != 0 )
+  if ( CloseWindowOnWifiError(scene, 1, 1) != 0 )
     return 1;
   else
-    return IsTransferStateReady(a1, 1, 1);
+    return HasWifiRequestFailed(scene, 1, 1);
 }
 
-int  IsScenePromptReady(void *a1)
+/* Whether a step of Nintendo WFC has to wait: a request is still running, or
+ * there is an error. */
+int  IsWifiStepBlocked(void *scene)
 {
-  if ( IsTransferPromptIdle((int)a1) != 0 )
+  if ( IsWifiBusy((int)scene) != 0 )
     return 1;
   else
-    return target_02201324(a1);
+    return target_02201324(scene);
 }
-

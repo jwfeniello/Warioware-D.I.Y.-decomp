@@ -1,28 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupScenePrompt_021e5b30 ov005_021e5b30_usa_SetupScenePrompt
+#define AskEndConnection ov005_021e5b30_usa_SetupScenePrompt
 #define gNoCallback target_020bfc00
-#define ExpandTextMarkers target_0200c084
 #define SetMessageArg target_0200c250
-#define ShowTransferMenuPrompt target_021fcb2c
+#define ExpandTextMarkers target_0200c084
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define ShowWindowText target_021fcb2c
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02205fa0[];
-void ExpandTextMarkers(u8 *, int);
-void SetMessageArg(u8 *, int, int);
-void ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *);
-}
-extern "C" void SetupScenePrompt_021e5b30(u8 *editor) {
-  SetMessageArg(editor + 0x28cc8, 11, *(int *)(editor + 0x39fb0));
-  ExpandTextMarkers(editor + 0x28cc8, GetMessageString(gMessageBank, 458829));
-  ShowTransferMenuPrompt(editor, *(int *)(editor + 0x28ccc), editor + 0x28610,
-                  editor + 0x28b4c);
-  MemberCallbackRecord pos0;
-  pos0 = target_02205fa0[22];
-  pos0.encodedThisAdjustment -= 112;
-  ShowPromptChoice2(editor, editor + 0x28610, pos0, gNoCallback,
-                  gNoCallback, gNoCallback, gNoCallback);
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kEndConnection gCenterSteps2[22]  /* 021e5c08 */
+
+/* "Back" in the box choice: "End connection with {0}?" The name is set as
+ * {11} here; {0} has it since the partner connected, probably. */
+extern "C" void AskEndConnection(CenterScene *scene) {
+  SetMessageArg(&scene->textBuffer, 11, (const char *)scene->partnerName);
+  ExpandTextMarkers(&scene->textBuffer, GetMessageString(gMessageBank, CENTER_MESSAGE(0x4d)));
+  ShowWindowText(scene, scene->textBuffer.text, &scene->control28610, &scene->baseWindow1);
+  SceneCallback onYes;
+  onYes = kEndConnection;
+  onYes.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptChoice2(scene, &scene->control28610, onYes, gNoCallback, gNoCallback, gNoCallback, gNoCallback);
 }

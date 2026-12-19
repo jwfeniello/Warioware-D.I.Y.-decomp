@@ -7,6 +7,7 @@
 #define PlaySoundOnce target_02005bbc
 #define SetEntryAnimation target_02011960
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned int u32;
@@ -18,7 +19,7 @@ typedef unsigned char u8;
 void PlaySoundOnce();
 void SetEntryAnimation();
 extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for DynamicCast */
-extern u8 target_020c0588[];
+extern u8 gTypeInfoCSprite[];
 u32 PlaySoundEffect();
 void * DynamicCast();
 
@@ -37,7 +38,7 @@ void StartScrollArrowYNegative(GraphicsEditor *editor, GraphicsWidget *button) {
     PlaySoundEffect(&editor->soundEffects, 0x31);
     PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
-        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (entry != NULL) {
         SetEntryAnimation(entry, 0, 1);
@@ -56,7 +57,7 @@ void StartScrollArrowYPositive(GraphicsEditor *editor, GraphicsWidget *button) {
     PlaySoundEffect(&editor->soundEffects, 0x31);
     PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
-        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (entry != NULL) {
         SetEntryAnimation(entry, 0, 1);
@@ -75,7 +76,7 @@ void StartScrollArrowXNegative(GraphicsEditor *editor, GraphicsWidget *button) {
     PlaySoundEffect(&editor->soundEffects, 0x31);
     PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
-        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (entry != NULL) {
         SetEntryAnimation(entry, 0, 1);
@@ -94,7 +95,7 @@ void StartScrollArrowXPositive(GraphicsEditor *editor, GraphicsWidget *button) {
     PlaySoundEffect(&editor->soundEffects, 0x31);
     PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
-        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (entry != NULL) {
         SetEntryAnimation(entry, 0, 1);

@@ -1,99 +1,78 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferModePanel ov005_021e4690_usa_ShowTransferModePanel
-#define SetTransferSlotEnabled target_0220185c
+#define ShowConnectMenu ov005_021e4690_usa_ShowTransferModePanel
+#define SetFooterButton target_0220185c
+#define SelectConnectCard target_021e4b50
 #define SetControlVisibility target_0200ea20
-#define SetTransferPanelMode target_021e4b50
-#define ShowTransferSelectionMarker target_02201c10
-#define DrawTransferModeTilemap target_021fb9c4
-#define SetTransferWidgetAnimations target_022025a8
-#define ShowTransferModePanelLayout target_021fa784
-#define IsTransferIdleFlagClear target_0220286c
-#define SetTransferDialogText target_021fc71c
-#define ResetTransferPromptFields target_021fff00
-#define ResetTransferModeWidgets2To4 target_021e4b0c
-#define SetTransferPromptEnabled target_02201bec
-#define ReleaseTransferChannelItem target_021e6cbc
-#define ConfigureTransferPrompt target_021fff34
-#define ResetTransferChoiceWidgets5To6 target_021e8744
-#define ShowTransferChoiceMessage target_021e8788
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define ResetTransferSelectionWidgets7To10 target_021ea668
-#define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
+#define ResetConnectCards target_021e4b0c
+#define ShowWirelessMark target_02201c10
+#define DrawBoardHeading target_021fb9c4
+#define ShowHint target_021fc71c
+#define IsScreenShown target_0220286c
+#define SetSelectionMarkShape target_022025a8
+#define SetBoardScreen target_021fa784
+#define StopWatchingLink target_021fff00
 /* NAMES END */
-#include "generated/prompt_positions.h"
-typedef MemberCallbackRecord CB;
-struct Widget {
-  u8 data[0x170];
-};
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kConfirmConnectMenu gCenterSteps2[60]  /* 021e49f4 */
+#define kOpenWirelessNotice gCenterSteps2[59]  /* 021e4ac0 */
 extern "C" {
-extern CB target_02204fa0[];
-void DrawTransferModeTilemap(u8 *), SetTransferPromptEnabled(u8 *, int, int),
-    SetTransferSlotEnabled(u8 *, int, int, int), SetTransferWidgetAnimations(u8 *, int),
-    ReleaseTransferChannelItem(u8 *), ShowTransferModePanelLayout(u8 *, int),
-    SetControlVisibility(void *, int), ConfigureTransferPrompt(u8 *, int, int, CB),
-    ResetTransferChoiceWidgets5To6(u8 *), ShowTransferChoiceMessage(u8 *, void *);
-}
-extern "C" {
-int IsTransferIdleFlagClear(u8 *);
-void ConfigureTransferSceneLayers(u8 *, int), ShowTransferSelectionMarker(u8 *, int, void *, int),
-    ResetTransferSelectionWidgets7To10(u8 *), ShowTransferSelectionDialog_021ea6ac(u8 *, void *);
-}
-extern "C" {
-extern CB target_02205fa0[];
-extern u8 target_022082b0[];
-void SetTransferDialogText(u8 *, void *, int), ResetTransferPromptFields(u8 *),
-    ResetTransferModeWidgets2To4(u8 *), SetTransferPanelMode(u8 *, void *, int, int);
+void ResetConnectCards(CenterScene *),
+    SelectConnectCard(CenterScene *, MenuSprite *card, int connection, int message);
 }
 
-extern "C" void ShowTransferModePanel(u8 *s, int show,
-                                                         int reset, int busy) {
-  if (busy)
+/* Page: the first menu, "Connect with...?", with the cards Wii, DS and WFC.
+ * Opening it puts the red frame on the card chosen last and hides every
+ * button but the globe, "OK" and the notice. */
+extern "C" void ShowConnectMenu(CenterScene *scene, int show, int enter, int moving) {
+  if (moving)
     return;
   if (show) {
-    *(int *)(s + 0x28d50) = 2;
-    DrawTransferModeTilemap(s);
-    SetTransferDialogText(s, target_022082b0, 0);
-    int disable = reset || !IsTransferIdleFlagClear(s);
-    SetTransferSlotEnabled(s, 0, 1, disable);
-    SetTransferSlotEnabled(s, 1, 0, 1);
-    SetTransferSlotEnabled(s, 2, 1, disable);
-    SetTransferSlotEnabled(s, 3, 0, disable);
-    SetTransferSlotEnabled(s, 4, 0, disable);
-    SetTransferSlotEnabled(s, 5, 0, disable);
-    SetTransferSlotEnabled(s, 6, 0, disable);
-    SetTransferSlotEnabled(s, 7, 0, disable);
-    SetTransferSlotEnabled(s, 8, 0, disable);
-    SetTransferSlotEnabled(s, 10, 0, disable);
-    SetTransferSlotEnabled(s, 9, 0, disable);
-    SetTransferSlotEnabled(s, 11, 0, disable);
-    SetTransferSlotEnabled(s, 12, 1, disable);
-    SetTransferSlotEnabled(s, 13, 0, disable);
-    SetTransferSlotEnabled(s, 14, 0, disable);
-    *(CB *)(s + 0x28d64) = target_02205fa0[60];
-    *(CB *)(s + 0x28db4) = target_02205fa0[59];
-    SetTransferWidgetAnimations(s, 0);
-    ShowTransferSelectionMarker(s, 0, &((Widget *)(s + 0x6e74))[2], 0);
-    ShowTransferSelectionMarker(s, 1, &((Widget *)(s + 0x6e74))[3], 0);
-    ShowTransferModePanelLayout(s, *(int *)(s + 0x6c10) <= 0 ? 2 : 3);
-    SetControlVisibility(s + 0x6bec, 1);
-    ResetTransferPromptFields(s);
+    scene->heading = CENTER_HEADING_CONNECT;
+    DrawBoardHeading(scene);
+    ShowHint(scene, target_022082b0, 0);
+    int now = enter || !IsScreenShown(scene);
+    SetFooterButton(scene, CENTER_BUTTON_LEAVE, 1, now);
+    SetFooterButton(scene, CENTER_BUTTON_BACK, 0, 1);
+    SetFooterButton(scene, CENTER_BUTTON_OK, 1, now);
+    SetFooterButton(scene, CENTER_BUTTON_SEND, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_REQUEST, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_SHIP, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_RECEIVE, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_DELETE, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_CHANGE, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_REGISTER_CODE, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_REGISTER_WIRELESS, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_STAMP_OK, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_NOTICE, 1, now);
+    SetFooterButton(scene, CENTER_BUTTON_NEXT, 0, now);
+    SetFooterButton(scene, CENTER_BUTTON_PREVIOUS, 0, now);
+    scene->footerCallbacks[CENTER_BUTTON_OK] = kConfirmConnectMenu;
+    scene->footerCallbacks[CENTER_BUTTON_NOTICE] = kOpenWirelessNotice;
+    SetSelectionMarkShape(scene, 0);
+    ShowWirelessMark(scene, 0, CENTER_CARD_SPRITE(scene, CENTER_CARD_WII), 0);
+    ShowWirelessMark(scene, 1, CENTER_CARD_SPRITE(scene, CENTER_CARD_DS), 0);
+    SetBoardScreen(scene, *(int *)scene->boardList.motion <= 0 ? 2 : 3);
+    SetControlVisibility(&scene->boardList, 1);
+    StopWatchingLink(scene);
   }
-  SetControlVisibility(&((Widget *)(s + 0x6e74))[2], show);
-  SetControlVisibility(&((Widget *)(s + 0x6e74))[3], show);
-  SetControlVisibility(&((Widget *)(s + 0x6e74))[4], show);
-  ResetTransferModeWidgets2To4(s);
+  SetControlVisibility(CENTER_CARD_SPRITE(scene, CENTER_CARD_WII), show);
+  SetControlVisibility(CENTER_CARD_SPRITE(scene, CENTER_CARD_DS), show);
+  SetControlVisibility(CENTER_CARD_SPRITE(scene, CENTER_CARD_WFC), show);
+  ResetConnectCards(scene);
   if (show) {
-    int mode = *(int *)(s + 0x25e4);
-    *(int *)(s + 0x25e4) = -1;
-    switch (mode) {
-    case 0:
-      SetTransferPanelMode(s, &((Widget *)(s + 0x6e74))[2], 0, 458781);
+    int connection = scene->connection;
+    scene->connection = -1;
+    switch (connection) {
+    case CENTER_CONNECTION_WII:
+      SelectConnectCard(scene, CENTER_CARD_SPRITE(scene, CENTER_CARD_WII), CENTER_CONNECTION_WII, CENTER_MESSAGE(0x1D));
       break;
-    case 1:
-      SetTransferPanelMode(s, &((Widget *)(s + 0x6e74))[3], 1, 458779);
+    case CENTER_CONNECTION_DS:
+      SelectConnectCard(scene, CENTER_CARD_SPRITE(scene, CENTER_CARD_DS), CENTER_CONNECTION_DS, CENTER_MESSAGE(0x1B));
       break;
-    case 2:
-      SetTransferPanelMode(s, &((Widget *)(s + 0x6e74))[4], 2, 458780);
+    case CENTER_CONNECTION_WFC:
+      SelectConnectCard(scene, CENTER_CARD_SPRITE(scene, CENTER_CARD_WFC), CENTER_CONNECTION_WFC, CENTER_MESSAGE(0x1C));
       break;
     }
   }

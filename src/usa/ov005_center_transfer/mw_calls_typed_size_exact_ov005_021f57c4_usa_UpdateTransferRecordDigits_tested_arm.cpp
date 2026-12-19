@@ -1,91 +1,85 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferRecordDigits_021f57c4 ov005_021f57c4_usa_UpdateTransferRecordDigits
-#define ParseTransferDate target_021de888
+#define DrawThemeDates ov005_021f57c4_usa_UpdateTransferRecordDigits
+#define ParseDateText target_021de888
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define SplitNumberIntoDigits target_021de7d4
 /* NAMES END */
-typedef unsigned char u8;
-
-struct Widget {
-    u8 base[200], animation[168];
-};
-
-typedef Widget DigitGrid[2][2][2];
+#include "wwdiy/center.h"
+/* [date][month, day reversed][digit, ones first] */
+typedef MenuSprite DigitGrid[2][2][2];
 extern "C" {
-extern u8 *target_021a2b90;
-void ParseTransferDate(void *, int *, int *, u8 *), SplitNumberIntoDigits(int *, int, int),
+extern CenterWork *gCenterWork;
+void ParseDateText(void *, int *, int *, char *), SplitNumberIntoDigits(int *, int, int),
     SetSpriteAnimationIndex(void *, short), SetControlVisibility(void *, int);
 }
 
-struct Record {
-    u8 header[10], first[11], second[155];
+/* A theme's file name with its two dates. */
+struct ThemeFile {
+    char prefix[CENTER_FILE_DATE], first[CENTER_FILE_END_DATE - CENTER_FILE_DATE],
+        second[sizeof(CenterNdFile) - CENTER_FILE_END_DATE];
 };
 
-struct TransferScene {
-    u8 prefix[0x1758c];
-    DigitGrid widgets;
-};
-
-extern "C" void UpdateTransferRecordDigits_021f57c4(u8 *s) {
-    int group, row, col, digit;
-    Widget(*g)[2][2];
-    Widget(*r)[2];
-    Widget *w;
-    if (*(int *)(target_021a2b90 + 0x1738)) {
-        group = 0;
+/* Shows the two dates (month and day) in the chosen theme's file name,
+ * probably the first and last day of its entries; dashes (animation 44)
+ * when there is no theme. */
+extern "C" void DrawThemeDates(CenterScene *scene) {
+    int date, part, place, digit;
+    MenuSprite(*dateDigits)[2][2];
+    MenuSprite(*partDigits)[2];
+    MenuSprite *sprite;
+    if (gCenterWork->store.themeCount) {
+        date = 0;
         do {
-            int values[2], digits[2];
-            if (group == 0)
-                ParseTransferDate(
+            int values[2], digits[2]; /* values: day, month */
+            if (date == 0)
+                ParseDateText(
                     0, values + 1, values,
-                    ((Record *)(target_021a2b90 + 0x1a64))[*(int *)(target_021a2b90 + 0xf94)]
-                        .first);
+                    ((ThemeFile *)gCenterWork->store.themeFiles)[gCenterWork->store.theme].first);
             else
-                ParseTransferDate(
+                ParseDateText(
                     0, values + 1, values,
-                    ((Record *)(target_021a2b90 + 0x1a64))[*(int *)(target_021a2b90 + 0xf94)]
-                        .second);
-            g = &((TransferScene *)s)->widgets[group];
-            row = 0;
+                    ((ThemeFile *)gCenterWork->store.themeFiles)[gCenterWork->store.theme].second);
+            dateDigits = &(*(DigitGrid *)&scene->storeCountDigits)[date];
+            part = 0;
             do {
-                SplitNumberIntoDigits(digits, 2, values[row]);
-                r = &(*g)[row];
-                col = 0;
+                SplitNumberIntoDigits(digits, 2, values[part]);
+                partDigits = &(*dateDigits)[part];
+                place = 0;
                 do {
-                    digit = digits[col];
-                    w = &(*r)[col];
-                    SetSpriteAnimationIndex(w->animation, digit + 34);
-                    SetControlVisibility(w, col == 0 || digit > 0);
-                    ++col;
-                } while (col < 2);
-                ++row;
-            } while (row < 2);
-            ++group;
-        } while (group < 2);
+                    digit = digits[place];
+                    sprite = &(*partDigits)[place];
+                    SetSpriteAnimationIndex(sprite->image, digit + 34);
+                    SetControlVisibility(sprite, place == 0 || digit > 0);
+                    ++place;
+                } while (place < 2);
+                ++part;
+            } while (part < 2);
+            ++date;
+        } while (date < 2);
         return;
     }
     {
-        int group2, row2, col2;
-        Widget(*g2)[2][2];
-        Widget(*r2)[2];
-        Widget *w2;
-        group2 = 0;
+        int date2, part2, place2;
+        MenuSprite(*dateDigits2)[2][2];
+        MenuSprite(*partDigits2)[2];
+        MenuSprite *sprite2;
+        date2 = 0;
         do {
-            g2 = &((TransferScene *)s)->widgets[group2];
-            row2 = 0;
+            dateDigits2 = &(*(DigitGrid *)&scene->storeCountDigits)[date2];
+            part2 = 0;
             do {
-                r2 = &(*g2)[row2];
-                col2 = 0;
+                partDigits2 = &(*dateDigits2)[part2];
+                place2 = 0;
                 do {
-                    w2 = &(*r2)[col2];
-                    SetSpriteAnimationIndex(w2->animation, 44);
-                    SetControlVisibility(w2, col2 == 0);
-                    ++col2;
-                } while (col2 < 2);
-                ++row2;
-            } while (row2 < 2);
-            ++group2;
-        } while (group2 < 2);
+                    sprite2 = &(*partDigits2)[place2];
+                    SetSpriteAnimationIndex(sprite2->image, 44);
+                    SetControlVisibility(sprite2, place2 == 0);
+                    ++place2;
+                } while (place2 < 2);
+                ++part2;
+            } while (part2 < 2);
+            ++date2;
+        } while (date2 < 2);
     }
 }

@@ -2,6 +2,7 @@
 #define BeginPatternCopySelection ov018_021ef460_usa_ShowPatternSlotSelection_v0
 #define gMusicSong target_021a2c1c
 #define gArrangementSelectedSlot target_021a2bfc
+#define gArrangementCallbacks target_0220a244
 #define ReturnMessageBar target_02039864
 #define StartMotionDelay target_0200f274
 #define DrawPromptTextLayer target_02038ca0
@@ -13,7 +14,7 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220a244[];
+extern MemberCallbackRecord gArrangementCallbacks[];
 extern MusicSong *gMusicSong;
 extern int gArrangementSelectedSlot; /* selected slot */
 void ReturnMessageBar(ArrangementScene *), StartMotionDelay(void *, int),
@@ -43,7 +44,7 @@ extern "C" void BeginPatternCopySelection(ArrangementScene *scene, MusicWidget *
   ReturnMessageBar(scene);
   scene->selectSlot = gArrangementSelectedSlot;
   StartMotionDelay(&scene->vtable38, 8);
-  MemberCallbackRecord cb = target_0220a244[31];
+  MemberCallbackRecord cb = gArrangementCallbacks[31];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&scene->callbackEC = cb;
   scene->flags58 |= 0x80;

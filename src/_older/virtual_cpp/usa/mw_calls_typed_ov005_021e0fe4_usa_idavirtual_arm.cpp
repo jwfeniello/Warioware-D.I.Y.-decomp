@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021e0fe4 ov005_021e0fe4_usa_idavirtual
+#define DrawCenterScene ov005_021e0fe4_usa_idavirtual
 /* NAMES END */
 typedef unsigned int u32;
 
@@ -16,7 +16,7 @@ struct VirtualInterface0 {
     virtual void invoke();
 };
 
-extern "C" void  CallMember38Virtual08_021e0fe4(void *a1)
+extern "C" void  DrawCenterScene(void *a1)
 {
   ((VirtualInterface0 *)((char *)a1 + 56))->invoke();
 }

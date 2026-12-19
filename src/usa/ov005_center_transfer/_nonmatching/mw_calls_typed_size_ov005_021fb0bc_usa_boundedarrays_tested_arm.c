@@ -1,156 +1,167 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUpDelivery ov005_021fb0bc_usa_boundedarrays_v0
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
 #define SetSpriteAnimationIndex target_0200aa2c
-#define IsTransferEntryIdMismatched target_021fb094
-#define IsTransferIdleFlagClear target_0220286c
+#define IsDeliveryLeftward target_021fb094
+#define IsScreenShown target_0220286c
 #define PlaySoundEffect target_02005ba4
 #define UpdateSpriteImageMatrix target_0200a90c
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define StartTransferPromptAnimation target_02202800
+#define SetTopScreen target_021fa5b0
+#define StartCenterFadeIn target_02202800
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
 typedef int s32;
-typedef short s16;
+typedef unsigned int u32;
 typedef unsigned char u8;
+typedef short s16;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02205fa0;
-extern u8 target_02203c80[];
-s32 IsTransferEntryIdMismatched(void *);
-s32 IsTransferIdleFlagClear(void *);
+extern SceneCallback gNoCallback;
+extern SceneCallback gCenterSteps2[];
+extern CenterDelivery gCenterDeliveries[];
+s32 IsDeliveryLeftward(CenterScene *);    /* right to left */
+s32 IsScreenShown(CenterScene *);        /* the screen is shown */
 void PlaySoundEffect(void *, s32);
 void UpdateSpriteImageMatrix(void *);
 void SetSpriteAnimationIndex(void *, s16);
 void SetControlVisibility(void *, s32);
-void ConfigureTransferSceneLayers(void *, s32);
-void StartTransferPromptAnimation(void *, s32, s32);
+void SetTopScreen(CenterScene *, s32);
+void StartCenterFadeIn(CenterScene *, s32, s32);
 
-void ov005_021fb0bc_usa_boundedarrays_v0(void *arg0) {
-    struct ObjectArray_arg0_27dc_170_7 { u8 before[10204]; u8 items[7][368]; };
-    s32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
-    s32 sp4;
-    s32 sp0;
-    s16 temp_r0_4;
-    s16 temp_r1_2;
-    s16 var_r5_2;
-    s16 var_r6;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 var_r0;
-    s32 var_r2;
-    s32 var_r5;
-    s32 var_r8;
-    s32 var_r9;
-    s8 var_r3;
-    u8 temp_r1;
-    void *temp_r4;
-    void *temp_r4_2;
-    void *temp_r7;
+/* Fields of MenuSprite.image: byte 0x17 bit 0 mirrored, words 0xC and 0x10 the
+ * horizontal and vertical scale (20.12). */
+#define IMAGE_MIRROR 0x17
+#define IMAGE_SCALE_X(sprite) (*(s32 *)&(sprite)->image[0xC])
+#define IMAGE_SCALE_Y(sprite) (*(s32 *)&(sprite)->image[0x10])
 
-    temp_r7 = target_02203c80 + (M2C_FIELD(arg0, s32 *, 0x25FC) * 0x10);
-    if (IsTransferIdleFlagClear(arg0) == 0) {
-        var_r9 = 1;
+/* scene->deliveryReturns, as the original reads it. */
+#define DELIVERY_RETURNS(scene) (*((u8 *)(scene) + 0x261D))
+
+/* Places the picture of the delivery chosen (gCenterDeliveries): the screen,
+ * the carrier at the left edge, mirrored as needed, the pile of boxes and the
+ * sound; the top list's step walks the carrier. Run behind a dark screen
+ * (SetUpDeliveryStep), it also hides the Center's own sprites but the signal,
+ * remembers which were shown, and fades in; run while the screen is shown, it
+ * only changes the route. */
+void SetUpDelivery(CenterScene *scene) {
+    s32 rightStepAdjust;
+    s32 rightStepFunction;
+    s32 leftStepAdjust;
+    s32 leftStepFunction;
+    s32 stepAdjust;
+    s32 stepFunction;
+    s16 loadedAnimation;
+    s16 sound;
+    s16 boxesX;
+    s16 animation;
+    s32 adjust;
+    MenuSprite *sprite;
+    s32 scale;
+    s32 mirrored;
+    s32 loaded;
+    s32 i;
+    s32 fromDark;
+    s8 wasShown;
+    u8 returns;
+    MenuSprite *carrier;
+    MenuSprite *boxes;
+    CenterDelivery *delivery;
+
+    delivery = &gCenterDeliveries[scene->deliveryRoute];
+    if (IsScreenShown(scene) == 0) {
+        fromDark = 1;
     } else {
-        var_r9 = 0;
+        fromDark = 0;
     }
-    if (IsTransferEntryIdMismatched(arg0) != 0) {
-        temp_r0 = M2C_FIELD(&target_02205fa0, s32 *, 0x34C) - 0x70;
-        sp10 = M2C_FIELD(&target_02205fa0, s32 *, 0x348);
-        sp14 = temp_r0;
-        sp0 = M2C_FIELD(&target_02205fa0, s32 *, 0x348);
-        sp4 = temp_r0;
+    if (IsDeliveryLeftward(scene) != 0) {
+        adjust = CENTER_STEPS2(617) /* StepDeliveryLeft */.adjust - SCENE_CALLBACK_ADJUST;
+        leftStepFunction = CENTER_STEPS2(617).function;
+        leftStepAdjust = adjust;
+        stepFunction = CENTER_STEPS2(617).function;
+        stepAdjust = adjust;
     } else {
-        temp_r0_2 = M2C_FIELD(&target_02205fa0, s32 *, 0x32C) - 0x70;
-        sp8 = M2C_FIELD(&target_02205fa0, s32 *, 0x328);
-        spC = temp_r0_2;
-        sp0 = M2C_FIELD(&target_02205fa0, s32 *, 0x328);
-        sp4 = temp_r0_2;
+        s32 adjustRight = CENTER_STEPS2(613) /* StepDeliveryRight */.adjust - SCENE_CALLBACK_ADJUST;
+        rightStepFunction = CENTER_STEPS2(613).function;
+        rightStepAdjust = adjustRight;
+        stepFunction = CENTER_STEPS2(613).function;
+        stepAdjust = adjustRight;
     }
-    M2C_FIELD(arg0, s32 *, 0x284DC) = sp0;
-    M2C_FIELD(arg0, s32 *, 0x284E0) = sp4;
-    if (var_r9 != 0) {
-        ConfigureTransferSceneLayers(arg0, (s32) M2C_FIELD(temp_r7, u8 *, 2));
-        SetControlVisibility(arg0 + 0x22BDC, 0);
-        var_r8 = 0;
+    scene->control28480.step.function = stepFunction;
+    scene->control28480.step.adjust = stepAdjust;
+    if (fromDark != 0) {
+        SetTopScreen(scene, (s32) delivery->topScreen);
+        SetControlVisibility(&scene->packageCase, 0);
+        i = 0;
         do {
-            temp_r0_3 = (s32)(((struct ObjectArray_arg0_27dc_170_7 *)arg0)->items[var_r8]);
-            if (((u32) (M2C_FIELD(temp_r0_3, u8 *, 0x20) << 0x1C) >> 0x1F) != 0) {
-                var_r3 = 1;
+            sprite = &scene->topSprites[i];
+            if (((u32) (sprite->flags << 0x1C) >> 0x1F) != 0) {
+                wasShown = 1;
             } else {
-                var_r3 = 0;
+                wasShown = 0;
             }
-            M2C_FIELD((arg0 + var_r8), s8 *, 0x2622) = var_r3;
-            SetControlVisibility((void *) temp_r0_3, 0);
-            var_r8 += 1;
-        } while (var_r8 < 7);
-        SetControlVisibility(arg0 + 0x27DC, 1);
+            scene->topSpriteShown[i] = wasShown;
+            SetControlVisibility((void *) sprite, 0);
+            i += 1;
+        } while (i < 7);
+        SetControlVisibility(&scene->topSprites[CENTER_TOP_SIGNAL], 1);
     }
-    temp_r4 = arg0 + 0x2F0C;
-    var_r6 = M2C_FIELD(temp_r7, s16 *, 4);
-    if ((M2C_FIELD(arg0, u8 *, 0x261D) != 0) && (M2C_FIELD(arg0, u8 *, 0x261E) != 0)) {
-        var_r5 = 1;
+    carrier = &scene->topSprites[CENTER_TOP_CARRIER];
+    animation = delivery->animation;
+    if ((DELIVERY_RETURNS(scene) != 0) && (scene->deliveryLoaded != 0)) {
+        loaded = 1;
     } else {
-        var_r5 = 0;
+        loaded = 0;
     }
-    temp_r0_4 = M2C_FIELD(temp_r7, s16 *, 6);
-    if ((var_r6 == temp_r0_4) || ((s32) temp_r0_4 < 0)) {
-        var_r5 = 0;
+    loadedAnimation = delivery->loadedAnimation;
+    if ((animation == loadedAnimation) || ((s32) loadedAnimation < 0)) {
+        loaded = 0;
     }
-    if ((var_r5 != 0) && ((s32) temp_r0_4 >= 0)) {
-        var_r6 = temp_r0_4;
+    if ((loaded != 0) && ((s32) loadedAnimation >= 0)) {
+        animation = loadedAnimation;
     }
-    SetControlVisibility(temp_r4, 1);
-    SetSpriteAnimationIndex(temp_r4 + 0xC8, var_r6);
-    M2C_FIELD(temp_r4, s16 *, 0x14) = -0x32;
-    M2C_FIELD(temp_r4, s16 *, 0x16) = (s16) M2C_FIELD(temp_r7, s16 *, 8);
-    if ((M2C_FIELD(arg0, u8 *, 0x261D) != 0) && (var_r5 == 0)) {
-        var_r2 = 1;
+    SetControlVisibility(carrier, 1);
+    SetSpriteAnimationIndex(carrier->image, animation);
+    carrier->x = -0x32;
+    carrier->y = (s16) delivery->y;
+    if ((DELIVERY_RETURNS(scene) != 0) && (loaded == 0)) {
+        mirrored = 1;
     } else {
-        var_r2 = 0;
+        mirrored = 0;
     }
-    if (M2C_FIELD(temp_r7, u8 *, 1) != 0) {
-        if (var_r2 == 0) {
-            var_r2 = 1;
+    if (delivery->mirrored != 0) {
+        if (mirrored == 0) {
+            mirrored = 1;
         } else {
-            var_r2 = 0;
+            mirrored = 0;
         }
     }
-    M2C_FIELD(temp_r4, u8 *, 0xDF) = (u8) ((M2C_FIELD(temp_r4, u8 *, 0xDF) & ~1) | (var_r2 & 1));
-    var_r0 = 0x1000;
-    if (var_r2 != 0) {
-        var_r0 = -0x1000;
+    carrier->image[IMAGE_MIRROR] = (u8) ((carrier->image[IMAGE_MIRROR] & ~1) | (mirrored & 1));
+    scale = 0x1000;
+    if (mirrored != 0) {
+        scale = -0x1000;
     }
-    M2C_FIELD(temp_r4, s32 *, 0xD4) = var_r0;
-    M2C_FIELD(temp_r4, s32 *, 0xD8) = 0x1000;
-    UpdateSpriteImageMatrix(temp_r4 + 0xC8);
-    M2C_FIELD(arg0, s32 *, 0x260C) = -0x1E000;
-    temp_r1 = M2C_FIELD(arg0, u8 *, 0x261D);
-    if ((temp_r1 == 0) && ((s32) M2C_FIELD(temp_r7, s16 *, 0xA) >= 0)) {
-        temp_r4_2 = arg0 + 0x307C;
-        var_r5_2 = 0x128;
-        if (M2C_FIELD(temp_r7, u8 *, 0) != 0) {
-            var_r5_2 = -0x29;
+    IMAGE_SCALE_X(carrier) = scale;
+    IMAGE_SCALE_Y(carrier) = 0x1000;
+    UpdateSpriteImageMatrix(carrier->image);
+    scene->carrierX = -0x1E * CENTER_DELIVERY_PIXEL;
+    returns = DELIVERY_RETURNS(scene);
+    if ((returns == 0) && ((s32) delivery->boxesAnimation >= 0)) {
+        boxes = &scene->topSprites[CENTER_TOP_BOXES];
+        boxesX = 0x128;
+        if (delivery->incoming != 0) {
+            boxesX = -0x29;
         }
-        SetControlVisibility(temp_r4_2, 1);
-        SetSpriteAnimationIndex(temp_r4_2 + 0xC8, M2C_FIELD(temp_r7, s16 *, 0xA));
-        M2C_FIELD(temp_r4_2, s16 *, 0x14) = var_r5_2;
-    } else if ((temp_r1 != 0) && ((s32) M2C_FIELD(temp_r7, s16 *, 0xA) >= 0)) {
-        SetControlVisibility(arg0 + 0x307C, 1);
+        SetControlVisibility(boxes, 1);
+        SetSpriteAnimationIndex(boxes->image, delivery->boxesAnimation);
+        boxes->x = boxesX;
+    } else if ((returns != 0) && ((s32) delivery->boxesAnimation >= 0)) {
+        SetControlVisibility(&scene->topSprites[CENTER_TOP_BOXES], 1);
     }
-    if (var_r9 != 0) {
-        StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, s32 *, 0), M2C_FIELD(&gNoCallback, s32 *, 4));
+    if (fromDark != 0) {
+        StartCenterFadeIn(scene, gNoCallback.function, gNoCallback.adjust);
     }
-    temp_r1_2 = M2C_FIELD(temp_r7, s16 *, 0xE);
-    if ((s32) temp_r1_2 >= 0) {
-        PlaySoundEffect(arg0 + 0x4BB88, (s32) temp_r1_2);
+    sound = delivery->sound;
+    if ((s32) sound >= 0) {
+        PlaySoundEffect(scene->soundB, (s32) sound);
     }
 }
-

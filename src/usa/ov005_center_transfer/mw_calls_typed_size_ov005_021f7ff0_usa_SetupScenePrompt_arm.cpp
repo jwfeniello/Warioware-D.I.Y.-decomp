@@ -1,22 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupScenePrompt_021f7ff0 ov005_021f7ff0_usa_SetupScenePrompt
+#define AskDeleteFriend ov005_021f7ff0_usa_SetupScenePrompt
 #define gNoCallback target_020bfc00
-#define ShowTransferMenuPrompt target_021fcb2c
-#define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define ShowWindowText target_021fcb2c
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[];
-void ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *);
+extern SceneCallback gCenterSteps[], gNoCallback;
+extern unsigned char gMessageBank[];
+int GetMessageString(unsigned char *, int);
+void ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *);
+void ShowPromptChoice2(CenterScene *, int, SceneCallback first, SceneCallback second,
+                       SceneCallback, SceneCallback, SceneCallback);
 }
-extern "C" void SetupScenePrompt_021f7ff0(u8 *editor) {
-  ShowTransferMenuPrompt(editor, GetMessageString(gMessageBank, 458866),
-                  editor + 0x28610, editor + 0x28b4c);
-  MemberCallbackRecord pos0;
-  pos0 = target_02204fa0[151];
-  pos0.encodedThisAdjustment -= 112;
-  ShowPromptChoice2(editor, 0, pos0, gNoCallback, gNoCallback,
-                  gNoCallback, gNoCallback);
+
+/* The Delete button of the friend roster: "Delete this friend code? Warning:
+ * Deleted data cannot be recovered!" Yes deletes the friend. */
+extern "C" void AskDeleteFriend(CenterScene *scene) {
+  ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x72)),
+                         &scene->control28610, &scene->baseWindow1);
+  SceneCallback onYes;
+  onYes = gCenterSteps[151] /* DeleteFriend */;
+  onYes.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptChoice2(scene, 0, onYes, gNoCallback, gNoCallback, gNoCallback, gNoCallback);
 }

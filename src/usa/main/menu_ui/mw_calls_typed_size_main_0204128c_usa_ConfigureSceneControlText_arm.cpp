@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCaseHeader main_0204128c_usa_ConfigureSceneControlText
 #define DrawPackageNumber target_02041808
-#define GetCharacterSpriteWidth target_020406a0
+#define GetCaseTextColor target_020406a0
 #define DrawCaseDate target_020419f4
 #define GetCaseShippedDay target_02042cfc
 #define LayoutCaseFront target_02041be4
@@ -31,7 +31,7 @@ void LayoutCaseFront(CreationCase *), DrawPackageNumber(CreationCase *, int, int
     DrawAlignedSpriteLabel(CreationCase *, void *, u8 *, int, int, int, int, int, int, int),
     SetControlVisibility(void *, int), SetEntryAnimation(void *, int, int),
     PlaceCaseLengthDigit(CreationCase *, void *, int);
-int GetCaseShippedDay(CreationCase *, u8 *), GetCharacterSpriteWidth(int),
+int GetCaseShippedDay(CreationCase *, u8 *), GetCaseTextColor(int),
     GetTextMaxLineWidth(u8 *, int, u8 *);
 }
 
@@ -61,12 +61,12 @@ extern "C" void DrawCaseHeader(CreationCase *box,
     DrawPackageNumber(box, box->accentColor,
                     target_020b8038[box->kind], header);
     int count = GetCaseShippedDay(box, header);
-    int alternate = GetCharacterSpriteWidth(box->accentColor) == 1;
+    int alternate = GetCaseTextColor(box->accentColor) == 1;
     DrawCaseDate(box, box->caseDateDigits, count, (u8)alternate, 1);
     break;
   }
   case 2: {
-    int style = GetCharacterSpriteWidth(box->color);
+    int style = GetCaseTextColor(box->color);
     if (box->caseAuthor) {
       header[HEADER_TITLE_END] = 0;
       DrawAlignedSpriteLabel(box, box->caseAuthor, header + HEADER_TITLE, 8, 2,
@@ -82,7 +82,7 @@ extern "C" void DrawCaseHeader(CreationCase *box,
     DrawPackageNumber(box, box->color,
                     target_020b8038[box->kind], header);
     int count = GetCaseShippedDay(box, header);
-    int alternate = GetCharacterSpriteWidth(box->color) == 1;
+    int alternate = GetCaseTextColor(box->color) == 1;
     DrawCaseDate(box, box->caseDateDigits, count, (u8)alternate, 1);
     break;
   }

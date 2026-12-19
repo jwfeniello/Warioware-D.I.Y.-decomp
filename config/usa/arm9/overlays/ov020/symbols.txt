@@ -1,5 +1,5 @@
-ConstructSceneRecordScreen kind:function(arm,size=0x3c0) addr:0x021de4e0
-ConstructSceneBase_021de8a0 kind:function(arm,size=0x28) addr:0x021de8a0
+ConstructMicrogamePlayBase kind:function(arm,size=0x3c0) addr:0x021de4e0
+ConstructPlayLabel kind:function(arm,size=0x28) addr:0x021de8a0
 DestructMicrogameRuntimeScene kind:function(arm,size=0x310) addr:0x021de8c8
 DestructMicrogameRuntimeSceneDeleting kind:function(arm,size=0x318) addr:0x021debd8
 DestructMicrogameRuntimeSceneBase kind:function(arm,size=0x308) addr:0x021deef0
@@ -155,7 +155,7 @@ data_ov020_021e7a94 kind:data(any) addr:0x021e7a94
 data_ov020_021e7b60 kind:data(any) addr:0x021e7b60
 data_ov020_021e7c30 kind:data(any) addr:0x021e7c30
 data_ov020_021e7c5c kind:data(any) addr:0x021e7c5c
-data_ov020_021e7cbc kind:data(any) addr:0x021e7cbc
+gPlayControlVtable kind:data(any) addr:0x021e7cbc
 data_ov020_021e7dbc kind:data(any) addr:0x021e7dbc
 data_ov020_021e7ddc kind:data(any) addr:0x021e7ddc
 data_ov020_021e7de8 kind:data(any) addr:0x021e7de8

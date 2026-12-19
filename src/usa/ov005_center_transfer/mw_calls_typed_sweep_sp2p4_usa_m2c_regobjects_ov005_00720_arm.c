@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferPromptChoice ov005_022004ac_usa_m2c_regobjects_sweep_sp2p4_registers_open
+#define CloseWindowOnWifiError ov005_022004ac_usa_m2c_regobjects_sweep_sp2p4_registers_open
 #define StopSoundEffect target_02005bb0
 #define CancelPromptWindow target_020387d4
 #define gNoCallback target_020bfc00
@@ -8,58 +8,54 @@
 #define IsTransferStateBReady target_020264d8
 #define Transfer_GetByte31E7 target_02026714
 #define Transfer_GetByte31F7 target_020267f0
-#define IsTransferWidgetActive target_02202b54
-#define IsTransferWidgetInactive target_02202b90
-#define SetTransferPromptCallback target_021fc004_a3846334523
+#define IsWindowOpen target_02202b54
+#define IsWindowClosed target_02202b90
+#define SetCenterStep target_021fc004_a3846334523
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
+void StopSoundEffect();
+void CancelPromptWindow();
+extern SceneCallback gNoCallback;
+extern unsigned char *gCenterWork;
+int GetTransferContext_020263b8();
+int IsTransferStateAReady();           /* there is an error, reported or not */
+int IsTransferStateBReady();           /* an error is reported */
+int Transfer_GetByte31E7();            /* statusNdFailed */
+int Transfer_GetByte31F7();            /* statusStorageFailed */
+int IsWindowOpen();          /* the window is open */
+int IsWindowClosed();        /* the window is closed */
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK StopSoundEffect();
-M2C_UNK CancelPromptWindow();
-extern M2C_UNK gNoCallback;
-extern u8 *target_021a2b90;
-s32 GetTransferContext_020263b8();
-s32 IsTransferStateAReady();
-s32 IsTransferStateBReady();
-s32 Transfer_GetByte31E7();
-s32 Transfer_GetByte31F7();
-s32 IsTransferWidgetActive();
-s32 IsTransferWidgetInactive();
+/* Whether Nintendo WFC has an error to show: of the connection, of a storage
+ * request (`storage`), a download (`download`) or a bad file. The waiting
+ * window that is open is closed after its second, and the step cleared. */
+int CloseWindowOnWifiError(CenterScene *scene, int storage, int download) {
+    extern void SetCenterStep();
+    int worker;
+    int hasError;
 
-s32 UpdateTransferPromptChoice(void *arg0, s32 arg1, s32 arg2) {
-    extern M2C_UNK SetTransferPromptCallback();
-    s32 temp_r5;
-    s32 var_r6;
-
-    if (IsTransferWidgetInactive() != 0) {
+    if (IsWindowClosed() != 0) {
         return 0;
     }
-    temp_r5 = GetTransferContext_020263b8();
-    var_r6 = IsTransferStateBReady();
-    if ((var_r6 == 0) && (IsTransferStateAReady(temp_r5) == 0)) {
-        if ((arg1 != 0) && (Transfer_GetByte31F7(temp_r5) != 0)) {
-            var_r6 = 1;
+    worker = GetTransferContext_020263b8();
+    hasError = IsTransferStateBReady();
+    if ((hasError == 0) && (IsTransferStateAReady(worker) == 0)) {
+        if ((storage != 0) && (Transfer_GetByte31F7(worker) != 0)) {
+            hasError = 1;
         }
-        if ((arg2 != 0) && (Transfer_GetByte31E7(temp_r5) != 0)) {
-            var_r6 = 1;
+        if ((download != 0) && (Transfer_GetByte31E7(worker) != 0)) {
+            hasError = 1;
         }
-        if (*target_021a2b90 != 0) {
-            var_r6 = 1;
+        if (CENTER_WIFI->failed != 0) {
+            hasError = 1;
         }
     }
-    if (var_r6 != 0) {
-        if ((IsTransferWidgetActive(arg0) != 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x2534) >= 0x3C)) {
-            CancelPromptWindow(arg0);
-            SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-            StopSoundEffect(arg0 + 0x4BB80, 0xF);
+    if (hasError != 0) {
+        if ((IsWindowOpen(scene) != 0) && (scene->timer >= CENTER_WINDOW_FRAMES)) {
+            CancelPromptWindow(scene);
+            SetCenterStep(scene, 0, gNoCallback);
+            StopSoundEffect(scene->soundA, 0xF);
         }
         return 1;
     }
     return 0;
 }
-

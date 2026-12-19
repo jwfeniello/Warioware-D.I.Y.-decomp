@@ -1,23 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferPanelCallback ov005_021fbcd8_usa_callback_event
-#define ChangeTransferPanel target_021fbe44
-#define gNoCallback target_020bfc00
+#define SetPage ov005_021fbcd8_usa_callback_event
+#define ChangePage target_021fbe44
 /* NAMES END */
-typedef unsigned char u8;
-struct Receiver {};
-struct Pair {
-  int x, y;
-};
-extern "C" Pair gNoCallback;
-extern "C" void ChangeTransferPanel(void *);
-typedef void (Receiver::*Callback)(int, u8, int);
-extern "C" void SetTransferPanelCallback(u8 *self, Callback function,
-                                                  u8 flag) {
-  *(Callback *)(self + 0x2544) = function;
-  self[0x254c] = flag;
-  Receiver *obj = (Receiver *)self;
-  if ((*(Callback *)(self + 0x2544))) {
-    (obj->*(*(Callback *)(self + 0x2544)))(1, flag, 1);
+#include "wwdiy/center_exchange.h"
+extern "C" void ChangePage(CenterScene *);
+typedef void (CenterScene::*Page)(int show, unsigned char first, int prepare);
+
+/* Changes to a page at once, without the board's slide: used behind a dark
+ * screen and when the Center opens. */
+extern "C" void SetPage(CenterScene *scene, Page page, unsigned char first) {
+  *(Page *)&scene->nextPage = page;
+  scene->nextPageFirst = first;
+  CenterScene *receiver = scene;
+  if (*(Page *)&scene->nextPage) {
+    (receiver->*(*(Page *)&scene->nextPage))(1, first, 1);
   }
-  ChangeTransferPanel(self);
+  ChangePage(scene);
 }

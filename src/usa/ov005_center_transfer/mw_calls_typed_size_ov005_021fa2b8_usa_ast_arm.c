@@ -1,22 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferPromptCallbackSetFlag ov005_021fa2b8_usa_ast
-#define SetTransferPromptCallback target_021fc004_a2268080218
+#define StartStockProduct ov005_021fa2b8_usa_ast
+#define SetCenterStep target_021fc004_a2268080218
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_exchange.h"
+extern SceneCallback gCenterSteps[];
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02204fa0;
-
-void SetTransferPromptCallbackSetFlag(void *arg0)
+/* Starts the step that saves the shelf with the received product on it, with
+ * the controls locked. */
+void StartStockProduct(CenterScene *scene)
 {
-  extern void SetTransferPromptCallback(void *, s32, Copy2);
-  Copy2 local_0_2;
-  *((u8 *) (((u8 *) arg0) + 0x264C)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x264C))) | 0x80);
-  *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_02204fa0)) + 0x900));
-  *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02204fa0)) + 0x904))) - 0x70;
-  SetTransferPromptCallback(arg0, 1, local_0_2);
+  extern void SetCenterStep(CenterScene *, int, SceneCallback);
+  SceneCallback step;
+  scene->root.flags = (unsigned char) (scene->root.flags | SCENE_CONTROL_LOCKED);
+  step.function = gCenterSteps[288] /* StockProduct */.function;
+  step.adjust = gCenterSteps[288].adjust - SCENE_CALLBACK_ADJUST;
+  SetCenterStep(scene, 1, step);
 }
-

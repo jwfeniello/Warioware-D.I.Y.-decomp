@@ -1,37 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectTransferGridWidget ov005_021ee064_usa_SelectTransferGridWidget
+#define SelectCrateSlot ov005_021ee064_usa_SelectTransferGridWidget
 #define QueueCanvasToVram target_01ff87cc
-#define FocusTransferRecordEntry target_021ede64
+#define FocusCrateSlot target_021ede64
 /* NAMES END */
-typedef unsigned char u8;
-struct Widget {
-  u8 data[368];
-};
-typedef void (*Draw)(u8 *, int, int, int, int, int);
+#include "wwdiy/center.h"
 extern "C" {
-extern int target_021a2b80, target_021a2bd0;
-void QueueCanvasToVram(u8 *, int, int), FocusTransferRecordEntry(u8 *, Widget *);
+extern int gCenterCrateKind, gCenterCrateSlot;
+void QueueCanvasToVram(void *, int, int), FocusCrateSlot(CenterScene *, MenuSprite *);
 }
 
-extern "C" void SelectTransferGridWidget(u8 *s,
-                                                            Widget *selected,
-                                                            int column) {
-  int row = -1;
-  int i = 0;
-  int first = column + 14;
-  for (; i < 2; i++) {
-    if (selected == ((Widget *)(s + 0x6e74)) + (first + i * 3)) {
-      row = i;
-      break;
+/* A door of the open crate was pressed: finds which of the kind's two slots
+ * it is and selects it. Wipes the record numbers UpdateCratePage may have
+ * written. */
+extern "C" void SelectCrateSlot(CenterScene *scene, MenuSprite *pressed, int kind) {
+    int slot = -1;
+    int i = 0;
+    int first = kind + CENTER_CARD_DOORS;
+    for (; i < CENTER_CRATE_SLOTS; i++) {
+        if (pressed == CENTER_ARRAY(scene, MenuSprite, cards) + (first + i * 3)) {
+            slot = i;
+            break;
+        }
     }
-  }
-  if (row < 0 || row >= 2)
-    return;
-  if (target_021a2b80 == column && target_021a2bd0 == row)
-    return;
-  (*(Draw **)(s + 0x28c14))[2](s + 0x28c00, 0, 96, 0, 160, 16);
-  QueueCanvasToVram(s + 0x28bd8, 22, 32);
-  target_021a2b80 = column;
-  target_021a2bd0 = row;
-  FocusTransferRecordEntry(s, selected);
+    if (slot < 0 || slot >= CENTER_CRATE_SLOTS)
+        return;
+    if (gCenterCrateKind == kind && gCenterCrateSlot == slot)
+        return;
+    CENTER_CANVAS_METHODS(&scene->text28BD8.charCanvas)
+        ->clearArea(&scene->text28BD8.charCanvas, 0, 96, 0, 160, 16);
+    QueueCanvasToVram(&scene->text28BD8, 22, 32);
+    gCenterCrateKind = kind;
+    gCenterCrateSlot = slot;
+    FocusCrateSlot(scene, pressed);
 }

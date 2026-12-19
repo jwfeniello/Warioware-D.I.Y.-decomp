@@ -1,23 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DisplayTransferName ov005_02201dd8_usa_DisplayTransferName
+#define ShowCatalogOwner ov005_02201dd8_usa_DisplayTransferName
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define DrawSceneText_021fc840 target_021fc840
+#define DrawCatalogOwner target_021fc840
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
+/* gSaveManager.record.playerName */
+#define gPlayerName target_021a2d5f
 extern "C" {
-extern u8 target_021a2d5f[];
-void SetControlVisibility(u8 *, int), SetSpriteAnimationIndex(u8 *, short),
-    DrawSceneText_021fc840(u8 *, const char *);
+extern unsigned char gPlayerName[];
+void SetControlVisibility(MenuSprite *, int), SetSpriteAnimationIndex(unsigned char *, short),
+    DrawCatalogOwner(CenterScene *, const char *);
 }
+#define ANIM_TAB_OWN 121
+#define ANIM_TAB_PARTNER 122
 
-extern "C" void DisplayTransferName(u8 *s, int useName) {
+/* The tab over the shelf: whose products it shows, the player's or the
+ * partner's. Nintendo WFC has no tab. */
+extern "C" void ShowCatalogOwner(CenterScene *scene, int own) {
   const char *name = 0;
-  if (*(int *)(s + 0x25e4) != 2) {
-    SetControlVisibility(s + 0x45b4, 1);
-    SetSpriteAnimationIndex(s + 0x467c, useName ? 121 : 122);
+  if (scene->connection != CENTER_CONNECTION_WFC) {
+    SetControlVisibility(&scene->titleSprites[0], 1);
+    SetSpriteAnimationIndex(scene->titleSprites[0].image, own ? ANIM_TAB_OWN : ANIM_TAB_PARTNER);
     name =
-        useName ? (const char *)target_021a2d5f : *(const char **)(s + 0x39fb0);
+        own ? (const char *)gPlayerName : (const char *)scene->partnerName;
   }
-  DrawSceneText_021fc840(s, name);
+  DrawCatalogOwner(scene, name);
 }

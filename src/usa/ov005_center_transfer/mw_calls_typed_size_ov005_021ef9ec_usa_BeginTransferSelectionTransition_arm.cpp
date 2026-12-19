@@ -1,35 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define BeginTransferSelectionTransition ov005_021ef9ec_usa_BeginTransferSelectionTransition
+#define ChangePageFromStore ov005_021ef9ec_usa_BeginTransferSelectionTransition
 #define gNoCallback target_020bfc00
-#define DisableAllTransferSlots target_0220193c
-#define SetTransferPanelCallback target_021fbcd8
-#define StartTransferPromptAnimation target_02202800
-#define SetTransferBrowserControlsVisibility target_021f46a4
-#define UpdateTransferNumberWidgets target_02202f1c
-#define LoadTransferScreenAssets target_021ef884
-#define HideTransferPanel target_02202e40
-#define SetTransferSlotEnabled target_0220185c
+#define HideFooterButtons target_0220193c
+#define SetPage target_021fbcd8
+#define StartCenterFadeIn target_02202800
+#define HideStoreSprites target_021f46a4
+#define UpdateNote target_02202f1c
+#define LoadStoreGraphics target_021ef884
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
 extern Callback gNoCallback;
-void HideTransferPanel(u8 *), DisableAllTransferSlots(u8 *),
-    SetTransferSlotEnabled(u8 *, int, int, int), SetTransferPanelCallback(u8 *, Callback, int),
-    StartTransferPromptAnimation(u8 *, Callback);
-}
-extern "C" {
-void SetTransferBrowserControlsVisibility(u8 *), UpdateTransferNumberWidgets(u8 *, int),
-    LoadTransferScreenAssets(u8 *, int, int);
+void HideFooterButtons(CenterScene *), SetPage(CenterScene *, Callback page, int first),
+    StartCenterFadeIn(CenterScene *, Callback done);
+void HideStoreSprites(CenterScene *), UpdateNote(CenterScene *, int),
+    LoadStoreGraphics(CenterScene *, int show, int first);
 }
 
+/* Behind the dark screen: changes from a page of the NinSoft Store to the
+ * player's shelf (the page `next`), with the Center's palettes, and fades
+ * in. */
 extern "C" void
-BeginTransferSelectionTransition(u8 *s, Callback next) {
-  DisableAllTransferSlots(s);
-  SetTransferPanelCallback(s, next, 1);
-  StartTransferPromptAnimation(s, gNoCallback);
-  SetTransferBrowserControlsVisibility(s);
-  UpdateTransferNumberWidgets(s, 0);
-  LoadTransferScreenAssets(s, 0, 1);
+ChangePageFromStore(CenterScene *scene, Callback next) {
+    HideFooterButtons(scene);
+    SetPage(scene, next, 1);
+    StartCenterFadeIn(scene, gNoCallback);
+    HideStoreSprites(scene);
+    UpdateNote(scene, 0);
+    LoadStoreGraphics(scene, 0, 1);
 }

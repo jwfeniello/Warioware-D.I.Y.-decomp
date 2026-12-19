@@ -1,22 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferPromptCallbackClearFlag_021eec90 ov005_021eec90_usa_ast
-#define SetTransferPromptCallback target_021fc004_a2268080218
+#define ResumeCratePageB ov005_021eec90_usa_ast
+#define SetCenterStep target_021fc004_a2268080218
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center.h"
+extern SceneCallback gCenterSteps2[];
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02205fa0;
-
-void SetTransferPromptCallbackClearFlag_021eec90(void *arg0)
+/* Receiving from a crate failed: unlocks the screen and goes on with the
+ * open crate. */
+void ResumeCratePageB(CenterScene *scene)
 {
-  extern void SetTransferPromptCallback(void *, s32, Copy2);
-  Copy2 local_0_2;
-  *((u8 *) (((u8 *) arg0) + 0x264C)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x264C))) & (~0x80));
-  *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_02205fa0)) + 0x428));
-  *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02205fa0)) + 0x42C))) - 0x70;
-  SetTransferPromptCallback(arg0, 1, local_0_2);
+    extern void SetCenterStep(CenterScene *, int, SceneCallback);
+    SceneCallback step;
+    scene->root.flags = (unsigned char)(scene->root.flags & (~SCENE_CONTROL_LOCKED));
+    step.function = gCenterSteps2[CENTER_STEP_UPDATE_CRATE_PAGE_4 - 512].function;
+    step.adjust = gCenterSteps2[CENTER_STEP_UPDATE_CRATE_PAGE_4 - 512].adjust - SCENE_CALLBACK_ADJUST;
+    SetCenterStep(scene, 1, step);
 }
-

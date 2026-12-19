@@ -1,107 +1,127 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __sinit_ov018_02207008 ov018_02207008_usa_linear
 #define gArrangementLayout target_0220b5dc
+#define gArrangementC1FCLayout target_0220a964
+#define gArrangementC724Layout target_0220a71c
+#define gArrangementPlaybackLayout target_0220ac1c
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+
+/* The arrangement scene's callback table (ArrangementScene): 119 member
+ * functions, {function, `this` adjustment}. */
+#define gArrangementCallbacks target_0220a244
+/* The layout tables of the scene's widgets, one ArrangementLayout a widget,
+ * by the array each belongs to (LOAD_WIDGETS in the
+ * scene's set-up); gArrangementLayout is that of `widgets`. */
+#define gSongSettingsLayout   target_0220ad1c /* songSettings (6) */
+#define gUsedSlotLayout       target_0220a8a4 /* usedSlotButtons (3) */
+#define gBlankSlotLayout      target_0220a69c /* blankSlotButtons (2) */
+#define gC1FCLayout           gArrangementC1FCLayout /* widgetsC1FC (3) */
+#define gC724Layout           gArrangementC724Layout /* widgetsC724 (2) */
+#define gUndoButtonLayout     target_0220a79c /* widgetsCADC (2); [0] is the undo button */
+#define gPlaybackLayout           gArrangementPlaybackLayout /* widgetsA90C (4): stop, play, play toggle */
+#define gTrackPickerLayout    target_0220b29c /* trackPicker (13) */
+#define gVolumePickerLayout   target_0220ae9c /* volumePicker (8) */
+#define gPanPickerLayout      target_0220b09c /* panPicker (8) */
+extern u8 gArrangementCallbacks[], gSongSettingsLayout[], gUsedSlotLayout[], gBlankSlotLayout[],
+    gC1FCLayout[], gC724Layout[], gUndoButtonLayout[], gPlaybackLayout[], gTrackPickerLayout[],
+    gVolumePickerLayout[], gPanPickerLayout[], gArrangementLayout[];
 
 #define WORD(table, offset) (*(u32 *)((u32)(table) + (offset)))
-/* The editor's objects keep pointers to member functions as two words: the
- * function and the adjustment to `this`. Each copy here takes a record from
- * target_0220a244 and lowers its adjustment by 0x70. */
+/* Table entry `entry`: the function and the adjustment. */
+#define FUNCTION(entry) WORD(gArrangementCallbacks, (entry) * 8)
+#define ADJUSTMENT(entry) WORD(gArrangementCallbacks, (entry) * 8 + 4)
+/* The press callback of a widget's layout record (64 bytes a record). */
+#define PRESS_FUNCTION(layout, widget) WORD(layout, (widget) * 0x40 + 0x18)
+#define PRESS_ADJUSTMENT(layout, widget) WORD(layout, (widget) * 0x40 + 0x1c)
+/* The callbacks run on the scene's control at 0x38: the (doubled)
+ * adjustment of a stored copy is lowered by 2 * 0x38. */
 #define THIS_ADJUST 0x70
-#define COPY_CALLBACK(dst, dstOffset, srcOffset)                                                   \
+/* Gives a widget callback `entry` as its press handler. */
+#define SET_PRESS(layout, widget, entry)                                                           \
     do {                                                                                           \
-        u32 adjust = WORD(target_0220a244, (srcOffset) + 4);                                       \
-        WORD(dst, dstOffset) = WORD(target_0220a244, srcOffset);                                   \
-        WORD(dst, (dstOffset) + 4) = adjust - THIS_ADJUST;                                         \
+        u32 adjustment = ADJUSTMENT(entry);                                                        \
+        PRESS_FUNCTION(layout, widget) = FUNCTION(entry);                                          \
+        PRESS_ADJUSTMENT(layout, widget) = adjustment - THIS_ADJUST;                               \
     } while (0)
+/* The bars, gArrangementLayout widgets 25-48, all select themselves
+ * (SelectArrangementBar), each through a table entry of its own. */
 
-extern u8 target_0220a244[];
-extern u8 target_0220a69c[];
-extern u8 target_0220a71c[];
-extern u8 target_0220a79c[];
-extern u8 target_0220a8a4[];
-extern u8 target_0220a964[];
-extern u8 target_0220ac1c[];
-extern u8 target_0220ad1c[];
-extern u8 target_0220ae9c[];
-extern u8 target_0220b09c[];
-extern u8 target_0220b29c[];
-extern u8 gArrangementLayout[];
-
-/* Static initializer of overlay 18: fills the callback records of several
- * tables from target_0220a244, each with its `this` adjustment lowered by
- * 0x70. A few copies are interleaved, as in the retail code. */
+/* Static initializer of the arrangement scene's layouts: gives every
+ * button its press handler from the callback table. The handler's name
+ * follows each entry. Three copies are interleaved, as in the retail code. */
 void __sinit_ov018_02207008(void) {
-    COPY_CALLBACK(target_0220ad1c, 0x18, 0x138);
-    COPY_CALLBACK(target_0220ad1c, 0x58, 0x360);
-    COPY_CALLBACK(target_0220ad1c, 0x158, 0x230);
-    COPY_CALLBACK(target_0220a8a4, 0x18, 0x90);
-    COPY_CALLBACK(target_0220a8a4, 0x58, 0x100);
-    COPY_CALLBACK(target_0220a8a4, 0x98, 0x48);
-    COPY_CALLBACK(target_0220a69c, 0x18, 0x200);
-    COPY_CALLBACK(target_0220a69c, 0x58, 0x118);
-    /* records 0x110 and 0x70 go to target_0220a964, 0xf0 to target_0220ac1c */
-    u32 function110 = WORD(target_0220a244, 0x110);
-    u32 adjust114 = WORD(target_0220a244, 0x114);
-    u32 function70 = WORD(target_0220a244, 0x70);
-    u32 adjust74 = WORD(target_0220a244, 0x74);
-    COPY_CALLBACK(target_0220a71c, 0x18, 0x140);
-    COPY_CALLBACK(target_0220a71c, 0x58, 0x80);
-    COPY_CALLBACK(target_0220ac1c, 0x18, 0x98);
-    WORD(target_0220a964, 0x18) = function110;
-    u32 functionF0 = WORD(target_0220a244, 0xf0);
-    u32 adjustF4 = WORD(target_0220a244, 0xf4);
-    WORD(target_0220a964, 0x1c) = adjust114 - THIS_ADJUST;
-    WORD(target_0220a964, 0x58) = function70;
-    WORD(target_0220ac1c, 0x58) = functionF0;
-    WORD(target_0220a964, 0x5c) = adjust74 - THIS_ADJUST;
-    WORD(target_0220ac1c, 0x5c) = adjustF4 - THIS_ADJUST;
-    COPY_CALLBACK(target_0220ac1c, 0x98, 0xc0);
-    COPY_CALLBACK(target_0220a79c, 0x18, 0x30);
-    COPY_CALLBACK(target_0220a79c, 0x58, 0x40);
-    COPY_CALLBACK(gArrangementLayout, 0x618, 0xc8);
-    COPY_CALLBACK(gArrangementLayout, 0x658, 0xb8);
-    COPY_CALLBACK(gArrangementLayout, 0x698, 0x10);
-    COPY_CALLBACK(gArrangementLayout, 0x6d8, 0x1c8);
-    COPY_CALLBACK(gArrangementLayout, 0x718, 0x20);
-    COPY_CALLBACK(gArrangementLayout, 0x758, 0x50);
-    COPY_CALLBACK(gArrangementLayout, 0x798, 0xd0);
-    COPY_CALLBACK(gArrangementLayout, 0x7d8, 0x28);
-    COPY_CALLBACK(gArrangementLayout, 0x818, 0x1d0);
-    COPY_CALLBACK(gArrangementLayout, 0x858, 0x268);
-    COPY_CALLBACK(gArrangementLayout, 0x898, 0x8);
-    COPY_CALLBACK(gArrangementLayout, 0x8d8, 0x2d8);
-    COPY_CALLBACK(gArrangementLayout, 0x918, 0x58);
-    COPY_CALLBACK(gArrangementLayout, 0x958, 0x18);
-    COPY_CALLBACK(gArrangementLayout, 0x998, 0x0);
-    COPY_CALLBACK(gArrangementLayout, 0x9d8, 0x3b0);
-    COPY_CALLBACK(gArrangementLayout, 0xa18, 0x3a8);
-    COPY_CALLBACK(gArrangementLayout, 0xa58, 0x3a0);
-    COPY_CALLBACK(gArrangementLayout, 0xa98, 0x398);
-    COPY_CALLBACK(gArrangementLayout, 0xad8, 0x390);
-    COPY_CALLBACK(gArrangementLayout, 0xb18, 0x388);
-    COPY_CALLBACK(gArrangementLayout, 0xb58, 0x380);
-    COPY_CALLBACK(gArrangementLayout, 0xb98, 0x378);
-    COPY_CALLBACK(gArrangementLayout, 0xbd8, 0x370);
-    COPY_CALLBACK(gArrangementLayout, 0xc18, 0x368);
-    COPY_CALLBACK(target_0220b29c, 0x18, 0x348);
-    COPY_CALLBACK(target_0220b29c, 0x58, 0x340);
-    COPY_CALLBACK(target_0220b29c, 0x98, 0x338);
-    COPY_CALLBACK(target_0220b29c, 0xd8, 0x330);
-    COPY_CALLBACK(target_0220b29c, 0x118, 0x328);
-    COPY_CALLBACK(target_0220b29c, 0x198, 0x320);
-    COPY_CALLBACK(target_0220b29c, 0x1d8, 0x318);
-    COPY_CALLBACK(target_0220b29c, 0x218, 0x310);
-    COPY_CALLBACK(target_0220ae9c, 0x18, 0x300);
-    COPY_CALLBACK(target_0220ae9c, 0x58, 0x2f8);
-    COPY_CALLBACK(target_0220ae9c, 0x98, 0x2f0);
-    COPY_CALLBACK(target_0220ae9c, 0xd8, 0x2e8);
-    COPY_CALLBACK(target_0220ae9c, 0x118, 0x2e0);
-    COPY_CALLBACK(target_0220b09c, 0x18, 0x2d0);
-    COPY_CALLBACK(target_0220b09c, 0x58, 0x2c8);
-    COPY_CALLBACK(target_0220b09c, 0x98, 0x2c0);
-    COPY_CALLBACK(target_0220b09c, 0xd8, 0x2b8);
-    COPY_CALLBACK(target_0220b09c, 0x118, 0x2b0);
+    SET_PRESS(gSongSettingsLayout, 0, 39); /* ShowSoundPanelPrompt */
+    SET_PRESS(gSongSettingsLayout, 1, 108); /* ToggleSongOptionButton */
+    SET_PRESS(gSongSettingsLayout, 5, 70); /* BeginSoundControlEdit */
+    SET_PRESS(gUsedSlotLayout, 0, 18); /* BeginPatternCopySelection */
+    SET_PRESS(gUsedSlotLayout, 1, 32); /* SetupPanelPrompt_021ef5b0 */
+    SET_PRESS(gUsedSlotLayout, 2, 9); /* OpenArrangementBarMenu */
+    SET_PRESS(gBlankSlotLayout, 0, 64); /* BeginSoundSelection */
+    SET_PRESS(gBlankSlotLayout, 1, 35); /* OpenArrangementBarMenu */
+    /* 34 StartTransitionAndSetCursor_021ef888, 14 ActivateArrangementPanel and
+     * 30 HandleArrangementPlayButton */
+    u32 function34 = FUNCTION(34);
+    u32 adjustment34 = ADJUSTMENT(34);
+    u32 function14 = FUNCTION(14);
+    u32 adjustment14 = ADJUSTMENT(14);
+    SET_PRESS(gC724Layout, 0, 40); /* InitSoundControlPositionAndHide */
+    SET_PRESS(gC724Layout, 1, 16); /* ChooseSoundPanelPosition */
+    SET_PRESS(gPlaybackLayout, 0, 19); /* HandleArrangementStopButton */
+    PRESS_FUNCTION(gC1FCLayout, 0) = function34;
+    u32 function30 = FUNCTION(30);
+    u32 adjustment30 = ADJUSTMENT(30);
+    PRESS_ADJUSTMENT(gC1FCLayout, 0) = adjustment34 - THIS_ADJUST;
+    PRESS_FUNCTION(gC1FCLayout, 1) = function14;
+    PRESS_FUNCTION(gPlaybackLayout, 1) = function30;
+    PRESS_ADJUSTMENT(gC1FCLayout, 1) = adjustment14 - THIS_ADJUST;
+    PRESS_ADJUSTMENT(gPlaybackLayout, 1) = adjustment30 - THIS_ADJUST;
+    SET_PRESS(gPlaybackLayout, 2, 24); /* TogglePlayButton */
+    SET_PRESS(gUndoButtonLayout, 0, 6); /* AnimateArrangementUndoButton */
+    SET_PRESS(gUndoButtonLayout, 1, 8); /* OpenSoundControlSelectionPrompt_021f1c64 */
+    SET_PRESS(gArrangementLayout, 24, 25); /* GrabArrangementEndMarker */
+    SET_PRESS(gArrangementLayout, 25, 23);
+    SET_PRESS(gArrangementLayout, 26, 2);
+    SET_PRESS(gArrangementLayout, 27, 57);
+    SET_PRESS(gArrangementLayout, 28, 4);
+    SET_PRESS(gArrangementLayout, 29, 10);
+    SET_PRESS(gArrangementLayout, 30, 26);
+    SET_PRESS(gArrangementLayout, 31, 5);
+    SET_PRESS(gArrangementLayout, 32, 58);
+    SET_PRESS(gArrangementLayout, 33, 77);
+    SET_PRESS(gArrangementLayout, 34, 1);
+    SET_PRESS(gArrangementLayout, 35, 91);
+    SET_PRESS(gArrangementLayout, 36, 11);
+    SET_PRESS(gArrangementLayout, 37, 3);
+    SET_PRESS(gArrangementLayout, 38, 0);
+    SET_PRESS(gArrangementLayout, 39, 118);
+    SET_PRESS(gArrangementLayout, 40, 117);
+    SET_PRESS(gArrangementLayout, 41, 116);
+    SET_PRESS(gArrangementLayout, 42, 115);
+    SET_PRESS(gArrangementLayout, 43, 114);
+    SET_PRESS(gArrangementLayout, 44, 113);
+    SET_PRESS(gArrangementLayout, 45, 112);
+    SET_PRESS(gArrangementLayout, 46, 111);
+    SET_PRESS(gArrangementLayout, 47, 110);
+    SET_PRESS(gArrangementLayout, 48, 109);
+    SET_PRESS(gTrackPickerLayout, 0, 105); /* SelectArrangementPickerTrack */
+    SET_PRESS(gTrackPickerLayout, 1, 104); /* SelectArrangementPickerTrack */
+    SET_PRESS(gTrackPickerLayout, 2, 103); /* SelectArrangementPickerTrack */
+    SET_PRESS(gTrackPickerLayout, 3, 102); /* SelectArrangementPickerTrack */
+    SET_PRESS(gTrackPickerLayout, 4, 101); /* SelectArrangementPickerTrack */
+    SET_PRESS(gTrackPickerLayout, 6, 100); /* SelectEditorTabAndMoveCursor */
+    SET_PRESS(gTrackPickerLayout, 7, 99); /* SelectEditorTabAndMoveCursor */
+    SET_PRESS(gTrackPickerLayout, 8, 98); /* SelectEditorTabAndMoveCursor */
+    SET_PRESS(gVolumePickerLayout, 0, 96); /* SelectArrangementVolumeOption */
+    SET_PRESS(gVolumePickerLayout, 1, 95); /* SelectArrangementVolumeOption */
+    SET_PRESS(gVolumePickerLayout, 2, 94); /* SelectArrangementVolumeOption */
+    SET_PRESS(gVolumePickerLayout, 3, 93); /* SelectArrangementVolumeOption */
+    SET_PRESS(gVolumePickerLayout, 4, 92); /* SelectArrangementVolumeOption */
+    SET_PRESS(gPanPickerLayout, 0, 90); /* SelectPanPickerOption */
+    SET_PRESS(gPanPickerLayout, 1, 89); /* SelectPanPickerOption */
+    SET_PRESS(gPanPickerLayout, 2, 88); /* SelectPanPickerOption */
+    SET_PRESS(gPanPickerLayout, 3, 87); /* SelectPanPickerOption */
+    SET_PRESS(gPanPickerLayout, 4, 86); /* SelectPanPickerOption */
 }

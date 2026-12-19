@@ -1,39 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PrepareTransferBufferAndPrompt ov005_021ef0e0_usa_m2c_composed
+#define PackCrateItem ov005_021ef0e0_usa_m2c_composed
 #define SetCreationHeaderChecksum target_0202d8dc
 #define SetCreationBodyChecksum target_0202d914
-#define ResetTransferStreamState target_0220348c
-#define GetTransferBuffer_0220298c target_0220298c
-#define GetTransferPromptPayloadBuffer target_022029dc
+#define PackCreation target_0220348c
+#define GetSendBuffer target_0220298c
+#define GetSendBody target_022029dc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/center.h"
+void SetCreationHeaderChecksum();
+void SetCreationBodyChecksum();
+void PackCreation();
+extern SceneCallback gCenterSteps2[];
+extern int gCenterCrateKind;
+int GetSendBuffer();
+int GetSendBody();
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK SetCreationHeaderChecksum();
-M2C_UNK SetCreationBodyChecksum();
-M2C_UNK ResetTransferStreamState();
-extern M2C_UNK target_02205fa0;
-extern s32 target_021a2b80;
-s32 GetTransferBuffer_0220298c();
-s32 GetTransferPromptPayloadBuffer();
-
-void PrepareTransferBufferAndPrompt(void *arg0) {
+/* Request step: sets the checksums of the product to ship and starts packing
+ * it into transferBuffer on a thread. */
+void PackCrateItem(CenterScene *scene) {
     struct {
-        s32 sp0;
+        int size;
     } frame;
 
-    s32 temp_r4;
+    int product;
 
-    temp_r4 = GetTransferBuffer_0220298c(arg0, target_021a2b80, NULL);
+    product = GetSendBuffer(scene, gCenterCrateKind, 0);
     SetCreationHeaderChecksum();
-    SetCreationBodyChecksum(temp_r4);
-    frame.sp0 = 0;
-    ResetTransferStreamState(arg0, GetTransferPromptPayloadBuffer(arg0, target_021a2b80, &frame.sp0), frame.sp0);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x360);
+    SetCreationBodyChecksum(product);
+    frame.size = 0;
+    PackCreation(scene, GetSendBody(scene, gCenterCrateKind, &frame.size), frame.size);
+    scene->requestStep = gCenterSteps2[CENTER_STEP_UPLOAD_CRATE_ITEM - 512];
 }
-

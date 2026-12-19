@@ -1,86 +1,57 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ProcessTransferRecordPair ov005_021ef5dc_usa_FindTransferSlotIdentifier_v5
+#define FindCrateSlotRecord ov005_021ef5dc_usa_FindTransferSlotIdentifier_v5
 #define strcmp target_020ab570
-#define GetTransferRecordInPair target_021ed528
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define IsCreationHeaderValid target_0202da58
-#define IsCreationHeaderChecksumValid target_0202d95c
-#define MemCopyAsm target_020956d8
+#define gCenterFieldType target_02203b20
+#define gCenterFieldIndex target_02203b28
+#define gCenterFieldRecordId target_02203b38
+#define GetOpenCrateSlot target_021ed528
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
+#define SLOT_FIELDS 3
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[], target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord), PlaySoundEffect(u8 *, int),
-    RequestTransferChannelItem(u8 *, u8), QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
+/* Field names of "box_us_eu" */
+extern const char gCenterFieldType[]; /* "m_type" */
+extern const char gCenterFieldIndex[]; /* "m_index" */
+extern const char gCenterFieldRecordId[]; /* "recordid" */
+int strcmp(const char *, const char *);
+extern int gCenterCrateKind, gCenterCrateSlot;
+CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
 }
 
-struct Field {
-    u8 *name;
-    int type;
-
-    union {
-        int number;
-        u8 *data;
-    };
-
-    int size;
-};
-
-extern "C" {
-extern u8 *target_021a2b90;
-extern u8 target_02203b20[], target_02203b28[], target_02203b38[], target_02203b44[],
-    target_02203b68[], target_02203b50[], target_02203b8c[], target_02203be0[], target_02203b9c[];
-int strcmp(u8 *, u8 *), IsCreationHeaderValid(u8 *), IsCreationHeaderChecksumValid(u8 *, u8 *);
-void MemCopyAsm(u8 *, u8 *, int);
-}
-extern "C" {
-extern int target_021a2b80, target_021a2bd0;
-u8 *GetTransferRecordInPair(u8 *, int, int);
-}
-
-extern "C" void ProcessTransferRecordPair(int count, Field **rows, u8 *s) {
+/* Callback of the storage service while shipping: looks in the player's
+ * crate records for the one of the selected slot and keeps its number. */
+extern "C" void FindCrateSlotRecord(int count, CenterField **records, CenterScene *scene) {
     int i;
-    Field *row;
-    int a, b, id, seen;
-    u8 *entry;
-    if (count < 0 || count > 6)
+    CenterField *fields;
+    int kind, slot, id, hasId;
+    CenterCrateSlot *record;
+    if (count < 0 || count > CENTER_CRATE_RECORDS)
         return;
-    entry = GetTransferRecordInPair(s, target_021a2b80, target_021a2bd0);
-    *entry = 0;
-    int bank = target_021a2b80, slot = target_021a2bd0;
+    record = GetOpenCrateSlot(scene, gCenterCrateKind, gCenterCrateSlot);
+    record->exists = 0;
+    int wantedKind = gCenterCrateKind, wantedSlot = gCenterCrateSlot;
     for (i = 0; i < count; i++) {
-        row = rows[i];
-        a = -1;
-        b = -1;
+        fields = records[i];
+        kind = -1;
+        slot = -1;
         id = 0;
-        seen = 0;
-        for (int j = 0; j < 3; j++) {
-            u8 *name = row[j].name;
-            if (!strcmp(name, target_02203b20))
-                a = row[j].number;
-            if (!strcmp(name, target_02203b28))
-                b = row[j].number;
-            if (!strcmp(name, target_02203b38)) {
-                id = row[j].number;
-                seen = 1;
+        hasId = 0;
+        for (int j = 0; j < SLOT_FIELDS; j++) {
+            const char *name = fields[j].name;
+            if (!strcmp(name, gCenterFieldType))
+                kind = fields[j].number;
+            if (!strcmp(name, gCenterFieldIndex))
+                slot = fields[j].number;
+            if (!strcmp(name, gCenterFieldRecordId)) {
+                id = fields[j].number;
+                hasId = 1;
             }
         }
-        if (!seen || a < 0 || b < 0 || a >= 3 || b >= 2)
+        if (!hasId || kind < 0 || slot < 0 || kind >= CENTER_CRATE_KINDS || slot >= CENTER_CRATE_SLOTS)
             continue;
-        if (a == bank && b == slot) {
-            *(int *)(entry + 4) = id;
-            entry[0] = 1;
+        if (kind == wantedKind && slot == wantedSlot) {
+            record->recordId = id;
+            record->exists = 1;
             break;
         }
     }

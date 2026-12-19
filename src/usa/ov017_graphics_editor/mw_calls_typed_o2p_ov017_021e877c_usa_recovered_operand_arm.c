@@ -7,6 +7,7 @@
 #define ClearMotion target_0200d814
 #define AnimatePromptTextFromTable target_02037cf8
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClampInt_021e4664 target_021e4664
 #define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
@@ -20,7 +21,7 @@ typedef unsigned char u8;
 #define NULL 0
 
 extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for DynamicCast */
-extern s32 target_020c0588;
+extern s32 gTypeInfoCSprite;
 extern s16 target_021ff8da[]; /* sound per zoom level index */
 void *DynamicCast(void *, s32 *, s32 *, s32);
 s32 GetZoomLevelIndex(GraphicsEditor *); /* 0-4 for zoom 1, 2, 4, 8, 16 */
@@ -52,7 +53,7 @@ void ZoomOutGraphicsCanvas(GraphicsEditor *editor, GraphicsWidget *button) {
     entry = button;
     editor->zoomChanged = 1;
     if (button != NULL) {
-        entry = DynamicCast(button, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(button, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (editor->zoomScale == (editor->zoom << 0xC)) {
         editor->brushPanelSetting = editor->brushPanelShown;

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructSceneRecordScreen ov020_021de4e0_usa_ConstructSceneRecordScreen
+#define ConstructMicrogamePlayBase ov020_021de4e0_usa_ConstructSceneRecordScreen
 #define ConstructSpriteB target_02011758
-#define ConstructSceneBase_021de8a0 target_021de8a0
+#define ConstructPlayLabel target_021de8a0
 #define ConstructDisplayContainerB target_0200feb4
 #define ConstructPaletteResource target_02007930
 #define ConstructArrayElements target_020b5f70
@@ -11,6 +11,7 @@
 #define DestructSprite target_02012898
 #define ConstructShelfMedia target_0203d4f4
 #define DestructShelfMedia target_0203d6e4
+#define gPlayControlVtable target_021e7cbc
 #define ConstructSceneBase target_02035084
 #define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
 #define ConstructDisplayFade target_02011f90
@@ -18,109 +19,129 @@
 #define ResetRecordBuffer_021e4de0 target_021e4de0
 /* NAMES END */
 typedef unsigned char u8;
+#include "wwdiy/microgame_play.h"
+
 extern "C" {
-extern u8 target_021e7cbc[];
-void ConstructSceneBase(u8 *, u8 *);
-void ConstructArrayElements(u8 *, int, int, void (*)(u8 *), void (*)(u8 *));
-void ConstructImageBuffer(u8 *), ConstructMicrogameRuntime_01ff9bc0(u8 *), InitSoundHandle(u8 *),
-    ConstructPaletteResource(u8 *), ConstructTilemap(u8 *), ConstructDisplayContainerB(u8 *),
-    ConstructSpriteB(u8 *), ConstructDisplayFade(u8 *), DestructSprite(u8 *),
-    ConstructMicrogameDisplay(u8 *), ConstructShelfMedia(u8 *), DestructShelfMedia(u8 *),
-    ConstructSceneBase_021de8a0(u8 *), ResetRecordBuffer_021e4de0(u8 *);
+extern u8 gPlayControlVtable[]; /* the control's vtable */
+void ConstructSceneBase(MicrogamePlay *, u8 *vtables);
+void ConstructArrayElements(void *, int count, int size, void (*construct)(void *),
+                            void (*destruct)(void *));
+void ConstructImageBuffer(CanvasSurface *), ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *),
+    InitSoundHandle(void *), ConstructPaletteResource(void *), ConstructTilemap(void *),
+    ConstructDisplayContainerB(void *), ConstructSpriteB(void *), ConstructDisplayFade(SceneFade *),
+    DestructSprite(void *), ConstructMicrogameDisplay(void *), ConstructShelfMedia(void *),
+    DestructShelfMedia(void *), ConstructPlayLabel(PlayLabel *),
+    ResetRecordBuffer_021e4de0(PlayRoundList *);
 }
 
-extern "C" u8 *ConstructSceneRecordScreen(u8 *s, u8 *vt) {
-    ConstructSceneBase(s, vt + 4);
-    *(int **)s = *(int **)vt;
-    int *t = *(int **)s;
-    *(int *)(s + t[-3]) = *(int *)(vt + 28);
-    *(u8 **)(s + 56) = target_021e7cbc;
-    ConstructImageBuffer(s + 0x2508);
-    ConstructImageBuffer(s + 0x2530);
-    ConstructImageBuffer(s + 0x2558);
-    ConstructImageBuffer(s + 0x2580);
-    ConstructPaletteResource(s + 0x25A8);
-    ConstructPaletteResource(s + 0x25B4);
-    ConstructPaletteResource(s + 0x25C0);
-    ConstructPaletteResource(s + 0x25CC);
-    ConstructPaletteResource(s + 0x25D8);
-    ConstructPaletteResource(s + 0x25E4);
-    ConstructTilemap(s + 0x25F0);
-    ConstructTilemap(s + 0x2604);
-    ConstructTilemap(s + 0x2618);
-    ConstructDisplayContainerB(s + 0x262C);
-    ConstructDisplayContainerB(s + 0x2704);
-    ConstructSpriteB(s + 0x27DC);
-    ConstructSpriteB(s + 0x294C);
-    ConstructSpriteB(s + 0x2ABC);
-    ConstructDisplayContainerB(s + 0x2C2C);
-    ConstructArrayElements(s + 0x2D04, 0x28, 0x170, ConstructSpriteB, DestructSprite);
-    ConstructDisplayContainerB(s + 0x6684);
-    ConstructArrayElements(s + 0x675C, 3, 0x170, ConstructSpriteB, DestructSprite);
-    ConstructDisplayContainerB(s + 0x6BAC);
-    ConstructDisplayContainerB(s + 0x6C84);
-    ConstructArrayElements(s + 0x6D5C, 2, 0x170, ConstructSpriteB, DestructSprite);
-    ConstructDisplayContainerB(s + 0x703C);
-    ConstructSpriteB(s + 0x7114);
-    ConstructSpriteB(s + 0x7284);
-    ConstructSpriteB(s + 0x73F4);
-    ConstructSpriteB(s + 0x7564);
-    ConstructSpriteB(s + 0x76D4);
-    ConstructArrayElements(s + 0x7844, 0x30, 0x174, ConstructShelfMedia, DestructShelfMedia);
-    ConstructArrayElements(s + 0xBE04, 8, 0x174, ConstructShelfMedia, DestructShelfMedia);
-    ConstructSceneBase_021de8a0(s + 0xC9A4);
-    ConstructSceneBase_021de8a0(s + 0xCA80);
-    ConstructSceneBase_021de8a0(s + 0xCB5C);
-    ConstructSceneBase_021de8a0(s + 0xCC38);
-    ConstructSceneBase_021de8a0(s + 0xCD14);
-    ConstructSceneBase_021de8a0(s + 0xCDF0);
-    ConstructSceneBase_021de8a0(s + 0xCECC);
-    ConstructSceneBase_021de8a0(s + 0xCFA8);
-    ConstructSceneBase_021de8a0(s + 0xD084);
-    ConstructSceneBase_021de8a0(s + 0xD160);
-    ConstructSceneBase_021de8a0(s + 0xD23C);
-    ConstructSceneBase_021de8a0(s + 0xD318);
-    ConstructSpriteB(s + 0xD3F4);
-    ConstructDisplayFade(s + 0xD564);
-    ConstructMicrogameRuntime_01ff9bc0(s + 0xD640);
-    ConstructMicrogameDisplay(s + 0x3F824);
-    ResetRecordBuffer_021e4de0(s + 0x409AC);
-    InitSoundHandle(s + 0x411C0);
-    InitSoundHandle(s + 0x411C8);
-    InitSoundHandle(s + 0x411D0);
-    *(int *)(s + 0x24C8) = 0;
-    *(int *)(s + 0x24CC) = 0;
-    *(int *)(s + 0x24D0) = 0;
-    *(int *)(s + 0x24D4) = 0;
-    *(int *)(s + 0x24D8) = 0;
-    *(int *)(s + 0x24DC) = 0;
-    *(int *)(s + 0x24E0) = 0;
-    *(int *)(s + 0x24E4) = 0;
-    *(int *)(s + 0x24E8) = 0;
-    *(int *)(s + 0x24EC) = 0;
-    *(int *)(s + 0x24F0) = 0;
-    *(int *)(s + 0x24F4) = 0;
-    *(int *)(s + 0x24F8) = 0;
-    *(int *)(s + 0x24FC) = 0;
-    *(int *)(s + 0x2500) = 0;
-    *(int *)(s + 0x2504) = 0;
-    *(u8 *)(s + 0x411D8) = 0;
-    *(int *)(s + 0x411DC) = 0;
-    *(int *)(s + 0x411E0) = 0;
-    *(int *)(s + 0x411E4) = 0;
-    *(int *)(s + 0x411E8) = 0;
-    *(int *)(s + 0x411EC) = 0;
-    *(int *)(s + 0x411F0) = 0;
-    *(int *)(s + 0x411F4) = 0;
-    *(int *)(s + 0x411F8) = 0;
-    *(int *)(s + 0x411FC) = 0;
-    *(int *)(s + 0x41200) = 0;
-    *(int *)(s + 0x41204) = 0;
-    *(u8 *)(s + 0x41208) = 0;
-    *(int *)(s + 0x4120C) = 0;
-    *(int *)(s + 0x41210) = 0;
-    *(int *)(s + 0x41214) = 0;
-    *(int *)(s + 0x41220) = 0;
-    *(int *)(s + 0x41290) = 2;
-    return s;
+/* thread's `state` (an OSThread's, at + 0x64): 2 is terminated. */
+#define PLAY_THREAD_STATE(play) (*(int *)((play)->thread + 0x64))
+#define THREAD_TERMINATED 2
+
+/* The base-object constructor of the play scene, run by a subclass's
+ * constructor with its table of vtables (DestructMicrogameRuntimeSceneBase is
+ * its counterpart): constructs the base class with the rest of the table,
+ * sets the scene's, the virtual base's (found through vtable[-3]) and the
+ * control's vtables, constructs every member in order and clears the
+ * session state. */
+extern "C" MicrogamePlay *ConstructMicrogamePlayBase(MicrogamePlay *play, u8 *vtables) {
+    ConstructSceneBase(play, vtables + 4);
+    *(int **)play = *(int **)vtables;
+    int *vtable = *(int **)play;
+    *(int *)((u8 *)play + vtable[-3]) = *(int *)(vtables + 28);
+    *(u8 **)play->control = gPlayControlVtable;
+    ConstructImageBuffer(&play->surfaces[0]);
+    ConstructImageBuffer(&play->surfaces[1]);
+    ConstructImageBuffer(&play->surfaces[2]);
+    ConstructImageBuffer(&play->surfaces[3]);
+    ConstructPaletteResource(play->resources[0]);
+    ConstructPaletteResource(play->resources[1]);
+    ConstructPaletteResource(play->resources[2]);
+    ConstructPaletteResource(play->resources[3]);
+    ConstructPaletteResource(play->resources[4]);
+    ConstructPaletteResource(play->resources[5]);
+    ConstructTilemap(play->bgResources[0]);
+    ConstructTilemap(play->bgResources[1]);
+    ConstructTilemap(play->bgResources[2]);
+    ConstructDisplayContainerB(&play->list262C);
+    ConstructDisplayContainerB(&play->stepList);
+    ConstructSpriteB(&play->widget27DC);
+    ConstructSpriteB(&play->countdown);
+    ConstructSpriteB(&play->commandText);
+    ConstructDisplayContainerB(&play->list2C2C);
+    ConstructArrayElements(play->widgets2D04, 40, sizeof(PlayWidget), ConstructSpriteB,
+                           DestructSprite);
+    ConstructDisplayContainerB(&play->pauseMenu);
+    ConstructArrayElements(play->pauseMenuItems, 3, sizeof(PlayWidget), ConstructSpriteB,
+                           DestructSprite);
+    ConstructDisplayContainerB(&play->gameOverPanel);
+    ConstructDisplayContainerB(&play->scorePanel);
+    ConstructArrayElements(play->scoreButtons, 2, sizeof(PlayWidget), ConstructSpriteB,
+                           DestructSprite);
+    ConstructDisplayContainerB(&play->openingList);
+    ConstructSpriteB(&play->openingPictures[0]);
+    ConstructSpriteB(&play->openingPictures[1]);
+    ConstructSpriteB(&play->openingPictures[2]);
+    ConstructSpriteB(&play->openingPictures[3]);
+    ConstructSpriteB(&play->openingPictures[4]);
+    ConstructArrayElements(play->cartridges, 48, sizeof(PlayButton), ConstructShelfMedia,
+                           DestructShelfMedia);
+    ConstructArrayElements(play->roundButtons, 8, sizeof(PlayButton), ConstructShelfMedia,
+                           DestructShelfMedia);
+    ConstructPlayLabel(&play->labels[0]);
+    ConstructPlayLabel(&play->labels[1]);
+    ConstructPlayLabel(&play->labels[2]);
+    ConstructPlayLabel(&play->labels[3]);
+    ConstructPlayLabel(&play->labels[4]);
+    ConstructPlayLabel(&play->labels[5]);
+    ConstructPlayLabel(&play->labels[6]);
+    ConstructPlayLabel(&play->labels[7]);
+    ConstructPlayLabel(&play->labels[8]);
+    ConstructPlayLabel(&play->labels[9]);
+    ConstructPlayLabel(&play->labels[10]);
+    ConstructPlayLabel(&play->labels[11]);
+    ConstructSpriteB(&play->pauseButton);
+    ConstructDisplayFade(&play->fade);
+    ConstructMicrogameRuntime_01ff9bc0(&play->runtime);
+    ConstructMicrogameDisplay(play->display);
+    ResetRecordBuffer_021e4de0(&play->rounds);
+    InitSoundHandle(play->effectSounds);
+    InitSoundHandle(play->music);
+    InitSoundHandle(play->music2);
+    /* Word by word, as the retail code does. */
+    play->sprites[0].files[0] = 0;
+    play->sprites[0].files[1] = 0;
+    play->sprites[0].cells = 0;
+    play->sprites[0].animations = 0;
+    play->sprites[1].files[0] = 0;
+    play->sprites[1].files[1] = 0;
+    play->sprites[1].cells = 0;
+    play->sprites[1].animations = 0;
+    play->sprites[2].files[0] = 0;
+    play->sprites[2].files[1] = 0;
+    play->sprites[2].cells = 0;
+    play->sprites[2].animations = 0;
+    play->sprites[3].files[0] = 0;
+    play->sprites[3].files[1] = 0;
+    play->sprites[3].cells = 0;
+    play->sprites[3].animations = 0;
+    play->paused = 0;
+    play->savedLayers[0] = 0;
+    play->savedLayers[1] = 0;
+    play->time = 0;
+    play->previousTime = 0;
+    play->loadTime = 0;
+    play->unknown411F0 = 0;
+    play->lives = 0;
+    play->gamesPlayed = 0;
+    play->level = 0;
+    play->playLength = 0;
+    play->paletteCycleTime = 0;
+    play->newHighScore = 0;
+    play->gamesInLevel = 0;
+    play->roundButtonCount = 0;
+    play->buffer41214 = 0;
+    play->buffer41220 = 0;
+    PLAY_THREAD_STATE(play) = THREAD_TERMINATED;
+    return play;
 }

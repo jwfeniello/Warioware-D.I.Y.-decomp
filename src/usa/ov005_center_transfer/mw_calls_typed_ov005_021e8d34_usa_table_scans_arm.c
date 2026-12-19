@@ -1,18 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferPromptEC0 ov005_021e8d34_usa_table_scans
-#define ConfigureTransferPrompt target_021fff34
+#define StopWaitingForWii ov005_021e8d34_usa_table_scans
+#define WatchLink target_021fff34
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/center_calls.h"
 
-extern u8 target_02204fa0[];
-extern void ConfigureTransferPrompt();
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kReturnToConnectMenuFromWii gCenterSteps[472]  /* 021e87f8 */
 
-typedef struct {
-  u32 x, y;
-} Coord;
-
-void ShowTransferPromptEC0(void *arg0) {
-  ConfigureTransferPrompt(arg0, 1, 1,
-                  *(const Coord *)((const u8 *)target_02204fa0 + 0xEC0));
+/* The Wii sends nothing: the Wii menu is free again, only its link guard is
+ * set. */
+void StopWaitingForWii(CenterScene *scene) {
+  WatchLink(scene, 1, 1, kReturnToConnectMenuFromWii);
 }

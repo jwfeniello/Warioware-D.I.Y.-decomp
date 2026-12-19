@@ -1,67 +1,57 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferStatePrompt ov005_021fa0cc_usa_ShowTransferStatePrompt
+#define PressShelfOk ov005_021fa0cc_usa_ShowTransferStatePrompt
 #define gNoCallback target_020bfc00
-#define ShowTransferMenuPrompt target_021fcb2c
-#define IsShelfEntryInExtraSlot target_02040060
-#define HasShelfExtraItem target_02040038
-#define IsTransferSendModeActive target_021fa288
-#define SetTransferPromptCallbackSetFlag target_021fa2b8
-#define GetMessageString target_0200c3cc
+#define StartStockProduct target_021fa2b8
 #define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define IsShelfEntryInExtraSlot target_02040060
+#define ShowWindowText target_021fcb2c
 #define ShowPromptChoice2 target_02038290
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define SetTransferDialogText target_021fc71c
-#define IncrementTransferCountAndShowPrompt target_021e8054
+#define HasShelfExtraItem target_02040038
+#define IsInWarehouse target_021fa288
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_exchange.h"
+/* Medal 105, seen from the shelf's save record. */
+#define MEDAL_OFFSET (0x2c31 + 105)
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-int IsShelfEntryInExtraSlot(u8 *), HasShelfExtraItem(u8 *);
-void SetTransferDialogText(u8 *, int, int), IncrementTransferCountAndShowPrompt(u8 *);
-}
-extern "C" {
-int IsTransferSendModeActive(u8 *);
-void SetTransferPromptCallbackSetFlag(u8 *);
+extern SceneCallback gCenterSteps[], gNoCallback;
+extern unsigned char gMessageBank[];
+int GetMessageString(unsigned char *, int);
+int IsShelfEntryInExtraSlot(Shelf *), HasShelfExtraItem(Shelf *);
+void ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *);
+void ShowPromptChoice2(CenterScene *, int, SceneCallback first, SceneCallback second,
+                       SceneCallback, SceneCallback, SceneCallback);
+int IsInWarehouse(CenterScene *);
+void StartStockProduct(CenterScene *);
 }
 
-extern "C" void ShowTransferStatePrompt(u8 *s) {
-  *(int *)(s + 0x25c4) = 1;
-  if (!IsShelfEntryInExtraSlot(s + 0x191f4) && IsTransferSendModeActive(s)) {
-    u8 *save = *(u8 **)(s + 0x22bd4);
-    if (!save[0x2c9a])
-      save[0x2c9a] = 1;
+/* OK on the shelf page while a received product is put away. If the product
+ * (or another one swapped for it) is still in the hand, "The product in the
+ * hand will be deleted. Is this OK?" is asked; yes goes on. `accepted` tells
+ * the sender whether the product was kept. Keeping one in the Warehouse gives
+ * medal 105. */
+extern "C" void PressShelfOk(CenterScene *scene) {
+  scene->accepted = 1;
+  if (!IsShelfEntryInExtraSlot(&scene->shelf) && IsInWarehouse(scene)) {
+    unsigned char *record = (unsigned char *)scene->shelf.record;
+    if (!record[MEDAL_OFFSET])
+      record[MEDAL_OFFSET] = 1;
   }
-  if (IsShelfEntryInExtraSlot(s + 0x191f4)) {
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7004c), s + 0x28610,
-                    s + 0x28b60);
-    MemberCallbackRecord next = target_02204fa0[291];
-    next.encodedThisAdjustment -= 112;
-    ShowPromptChoice2(s, 0, next, gNoCallback, gNoCallback,
+  if (IsShelfEntryInExtraSlot(&scene->shelf)) {
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x4c)), &scene->control28610,
+                    &scene->baseWindow2);
+    SceneCallback onYes = gCenterSteps[291] /* StartStockProduct */;
+    onYes.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptChoice2(scene, 0, onYes, gNoCallback, gNoCallback,
                     gNoCallback, gNoCallback);
-    *(int *)(s + 0x25c4) = 0;
-  } else if (HasShelfExtraItem(s + 0x191f4)) {
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7004c), s + 0x28610,
-                    s + 0x28b60);
-    MemberCallbackRecord next = target_02204fa0[290];
-    next.encodedThisAdjustment -= 112;
-    ShowPromptChoice2(s, 0, next, gNoCallback, gNoCallback,
+    scene->accepted = 0;
+  } else if (HasShelfExtraItem(&scene->shelf)) {
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x4c)), &scene->control28610,
+                    &scene->baseWindow2);
+    SceneCallback onYes = gCenterSteps[290] /* StartStockProduct */;
+    onYes.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptChoice2(scene, 0, onYes, gNoCallback, gNoCallback,
                     gNoCallback, gNoCallback);
   } else
-    SetTransferPromptCallbackSetFlag(s);
+    StartStockProduct(scene);
 }

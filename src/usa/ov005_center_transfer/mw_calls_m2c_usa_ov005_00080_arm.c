@@ -1,80 +1,80 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferSelectionPreviewControlsMode0 ov005_021e65dc_usa_m2c
-#define UpdateTransferSelectionPreviewControlsMode1 ov005_021e65ec_usa_m2c
-#define ResumeTransferPromptIfIdleNoFlag ov005_021e6284_usa_m2c
-#define ResumeTransferPromptIfIdleWithFlag ov005_021e6294_usa_m2c
-#define UpdateTransferSelectionResponse ov005_021e59a8_usa_m2c
-#define SetTransferToggleOn ov005_021e5d18_usa_m2c
-#define SetTransferToggleOff ov005_021e5d28_usa_m2c
-#define SetTransferToggleState target_021e5cbc
-#define ResumeTransferPromptIfIdle target_021e6204
-#define UpdateTransferSelectionPreviewControls target_021e660c
+#define SelectGamesTab ov005_021e65dc_usa_m2c
+#define SelectRecordsTab ov005_021e65ec_usa_m2c
+#define ReturnToBoxChoiceStep ov005_021e6284_usa_m2c
+#define ReturnAfterLossStep ov005_021e6294_usa_m2c
+#define WatchPartnerAtBoxChoice ov005_021e59a8_usa_m2c
+#define ChooseSendBox ov005_021e5d18_usa_m2c
+#define ChooseCatalogBox ov005_021e5d28_usa_m2c
+#define SetSendingBox target_021e5cbc
+#define ReturnToBoxChoice target_021e6204
+#define ChangeShelfTab target_021e660c
+#define HandlePartnerCommand target_021e69ec
+#define IsScreenShown target_0220286c
+#define ReadPartnerCommand target_021e5a34
+#define IsWindowOpen target_02202b54
 #define PressPromptChoiceSecond target_020360ac
-#define DispatchTransferResponse target_021e69ec
-#define IsTransferIdleFlagClear target_0220286c
-#define IsTransferWidgetActive target_02202b54
-#define ReadTransferSelectionAndReply target_021e5a34
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
+ SetSendingBox();
+ ReturnToBoxChoice();
+ ChangeShelfTab();
+ HandlePartnerCommand();
 
- PressPromptChoiceSecond();
- SetTransferToggleState();
- ResumeTransferPromptIfIdle();
- UpdateTransferSelectionPreviewControls();
- DispatchTransferResponse();
-s32 IsTransferIdleFlagClear();
-s32 IsTransferWidgetActive();
-u8 ReadTransferSelectionAndReply();
+/* The tabs "Games" and "Records" of an exchange shelf ("Comics" is
+ * SelectComicsTab). */
 
-void UpdateTransferSelectionPreviewControlsMode0(M2C_UNK arg0, M2C_UNK arg1) {
-    UpdateTransferSelectionPreviewControls(arg0, arg1, 0);
+void SelectGamesTab(CenterScene *scene, MenuSprite *tab) {
+    ChangeShelfTab(scene, tab, SAVE_KIND_GAME);
 }
 
-void UpdateTransferSelectionPreviewControlsMode1(M2C_UNK arg0, M2C_UNK arg1) {
-    UpdateTransferSelectionPreviewControls(arg0, arg1, 1);
+void SelectRecordsTab(CenterScene *scene, MenuSprite *tab) {
+    ChangeShelfTab(scene, tab, SAVE_KIND_RECORD);
 }
 
-void ResumeTransferPromptIfIdleNoFlag(void *arg0) {
-    ResumeTransferPromptIfIdle(arg0, 0);
+/* The scene control's step while the shelf closes: after "Back", and after
+ * a lost connection. */
+
+void ReturnToBoxChoiceStep(CenterScene *scene) {
+    ReturnToBoxChoice(scene, 0);
 }
 
-void ResumeTransferPromptIfIdleWithFlag(void *arg0) {
-    ResumeTransferPromptIfIdle(arg0, 1);
+void ReturnAfterLossStep(CenterScene *scene) {
+    ReturnToBoxChoice(scene, 1);
 }
 
-void UpdateTransferSelectionResponse(void *arg0) {
-    u8 temp_r5;
+/* Step of the box choice: waits for the partner's command. If "End
+ * connection?" is open then, it is answered "No" after 60 frames. */
+void WatchPartnerAtBoxChoice(CenterScene *scene) {
+    unsigned char command;
 
-    if (IsTransferIdleFlagClear() == 0) {
+    if (IsScreenShown(scene) == 0) {
         return;
     }
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x1BC) << 0x1C) >> 0x1F) != 0) {
-        temp_r5 = ReadTransferSelectionAndReply(M2C_FIELD(arg0, void **, 0x28E7C), 0);
-        if (IsTransferWidgetActive(arg0) == 0) {
+    if (MENU_CONTROL_BITS(&scene->base.promptList)->visible != 0) {
+        command = ReadPartnerCommand(scene->link, 0);
+        if (IsWindowOpen(scene) == 0) {
             return;
         }
-        if ((u32) (temp_r5 - 1) > 1U) {
+        if ((unsigned int) (command - CENTER_LINK_SEND) > CENTER_LINK_REQUEST - CENTER_LINK_SEND) {
             return;
         }
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x2534) < 0x3C) {
+        if (scene->timer < 60) {
             return;
         }
-        PressPromptChoiceSecond(arg0);
-        M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) | 0x80);
+        PressPromptChoiceSecond(scene);
+        scene->root.flags |= SCENE_CONTROL_LOCKED;
         return;
     }
-    DispatchTransferResponse(arg0);
+    HandlePartnerCommand(scene);
 }
 
-void SetTransferToggleOn(void *arg0, void *arg1) {
-    SetTransferToggleState(arg0, arg1, 1U);
+/* The box "Send" and the catalog "View" touched. */
+
+void ChooseSendBox(CenterScene *scene, MenuSprite *box) {
+    SetSendingBox(scene, box, 1U);
 }
 
-void SetTransferToggleOff(void *arg0, void *arg1) {
-    SetTransferToggleState(arg0, arg1, 0U);
+void ChooseCatalogBox(CenterScene *scene, MenuSprite *catalog) {
+    SetSendingBox(scene, catalog, 0U);
 }
-

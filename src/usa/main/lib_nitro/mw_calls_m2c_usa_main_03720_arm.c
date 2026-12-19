@@ -10,7 +10,7 @@
 #define LoadSubBg1CharData main_02091de4_usa_m2c
 #define LoadBgCharDataF main_02091ea4_usa_m2c
 #define LoadBgCharDataE main_02091e44_usa_m2c
-#define SetCaptureControl main_02091670_usa_m2c
+#define G3X_SetClearColor main_02091670_usa_m2c
 #define GXS_BeginLoadBGExtPltt main_02092154_usa_m2c
 #define LoadSubBg1ScreenData main_02091ba4_usa_m2c
 #define GXS_BeginLoadOBJExtPltt main_02092210_usa_m2c
@@ -187,7 +187,7 @@ void LoadBgCharDataE(s32 arg0, s32 arg1, u32 arg2) {
     Copy32(arg0, temp_ip + arg1, arg2);
 }
 
-void SetCaptureControl(s32 arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
+void G3X_SetClearColor(s32 arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
     s32 var_r1;
 
     var_r1 = arg0 | (arg1 << 0x10) | (arg3 << 0x18);

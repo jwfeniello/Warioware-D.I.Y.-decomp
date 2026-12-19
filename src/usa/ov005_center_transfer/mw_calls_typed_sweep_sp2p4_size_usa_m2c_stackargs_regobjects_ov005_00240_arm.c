@@ -1,39 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleTransferPromptChoice ov005_021ea75c_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s
+#define OpenWfcService ov005_021ea75c_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s
+#define gCenterStepOpenCrateOwnerPage target_02205ba0
+#define SetCenterStep target_021fc004_a1051944562
+#define StartCenterFadeOut target_0220276c_a1051944562
+#define BeginStoreDownload target_021ea880
 #define gNoCallback target_020bfc00
-#define ClearTransferMenuRecords target_021ea880
-#define SetTransferPromptCallback target_021fc004_a1051944562
-#define ConfigureTransferTransition target_0220276c_a1051944562
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02205ba0;
-void ClearTransferMenuRecords(void *);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepOpenCrateOwnerPage;
+extern void SetCenterStep(CenterScene *scene, int set, SceneCallback step);
+extern void StartCenterFadeOut(CenterScene *scene, SceneCallback done, int slow, int top, int touch);
+#define kOpenCrateOwnerPage gCenterStepOpenCrateOwnerPage  /* 021ea814 */
+void BeginStoreDownload(CenterScene *scene);
 
-void HandleTransferPromptChoice(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r1;
+/* Connected to Nintendo WFC: fades to the Warehouse, or downloads what the
+ * NinSoft Store has. */
+void OpenWfcService(CenterScene *scene) {
+    int choice;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x25EC);
-    switch (temp_r1) {
-    case 0:
-        outgoing_0 = 1;
-        outgoing_4 = 1;
-        ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205ba0, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-        SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    choice = scene->wfcChoice;
+    switch (choice) {
+    case CENTER_WFC_WAREHOUSE:
+        StartCenterFadeOut(scene, kOpenCrateOwnerPage, 1U, 1, 1);
+        SetCenterStep(scene, 0, gNoCallback);
         return;
-    case 1:
-        ClearTransferMenuRecords(arg0);
+    case CENTER_WFC_STORE:
+        BeginStoreDownload(scene);
         return;
     }
 }
-

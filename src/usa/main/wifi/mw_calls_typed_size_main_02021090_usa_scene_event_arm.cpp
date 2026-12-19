@@ -4,7 +4,7 @@
 #define TransferAssertFailed target_02020b8c
 #define CheckForTransferError target_02023ab0
 #define UpdateNdOperation target_02025334
-#define UpdateRankingOperation target_02025da4
+#define UpdateStorageOperation target_02025da4
 #define UpdateStateBusyFlag target_020262cc
 #define ClearTransferError target_02023970
 #define QueueStateTransition target_02023130
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 typedef void (TransferWorker::*TransferAction)();
 extern "C" {
 void target_02215f40(), ProcessFriendsMatch(), CheckForTransferError(TransferWorker *),
-    UpdateNdOperation(TransferWorker *), UpdateRankingOperation(TransferWorker *),
+    UpdateNdOperation(TransferWorker *), UpdateStorageOperation(TransferWorker *),
     UpdateStateBusyFlag(TransferWorker *), TransferAssertFailed(int),
     ClearTransferError(TransferWorker *), QueueStateTransition(TransferWorker *, int),
     RunQueuedStateTransitions(TransferWorker *);
@@ -53,7 +53,7 @@ extern "C" void UpdateTransferWorker(TransferWorker *worker) {
   if (worker->errorState == TRANSFER_ERROR_FATAL || worker->errorState == TRANSFER_ERROR_LOCAL_FATAL)
     return;
   UpdateNdOperation(worker);
-  UpdateRankingOperation(worker);
+  UpdateStorageOperation(worker);
   if (*(TransferAction *)&worker->levelStep)
     (worker->*(*(TransferAction *)&worker->levelStep))();
   UpdateStateBusyFlag(worker);

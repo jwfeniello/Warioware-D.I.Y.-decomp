@@ -1,63 +1,65 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferEntryScrollAnimationForwardA ov005_021f8c70_usa_m2c
-#define ProcessField22BD8 ov005_021f93dc_usa_m2c
-#define CommitTransferSlotChanges ov005_021f8528_usa_m2c
-#define UpdateTransferEntryScrollAnimationForwardB ov005_021f93f0_usa_m2c
-#define IsTransferSendModeActive ov005_021fa288_usa_m2c
-#define UpdateTransferEntryScrollAnimation target_021f8c80
-#define GetTransferContext_020263b8 target_020263b8
+#define ShowFriendNameKeys ov005_021f8c70_usa_m2c
+#define ReopenCodeKeyboard ov005_021f93dc_usa_m2c
+#define DeleteFriend ov005_021f8528_usa_m2c
+#define ShowFriendCodeKeys ov005_021f93f0_usa_m2c
+#define IsInWarehouse ov005_021fa288_usa_m2c
 #define Transfer_ProcessStateUpdate target_020266d4
+#define UseKeyboardButtons target_021f8c80
+#define GetTransferContext_020263b8 target_020263b8
 #define ResetKeyboardResult target_0203b330
-#define SaveTransferChanges target_021f8284
-#define RefreshTransferSlotActions target_021f8304
-#define DrawTransferEntryStatusText target_021f84b0
-#define UpdateTransferContextByte target_021ffffc
+#define SaveFriendRoster target_021f8284
+#define ShowFriendButtons target_021f8304
+#define ShowFriendHint target_021f84b0
+#define CopyFriendFlags target_021ffffc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
 
  GetTransferContext_020263b8();
  Transfer_ProcessStateUpdate();
  ResetKeyboardResult();
- SaveTransferChanges();
- RefreshTransferSlotActions();
- DrawTransferEntryStatusText();
- UpdateTransferEntryScrollAnimation();
- target_021fee74();
- UpdateTransferContextByte();
-extern s32 target_021a2b84;
-extern s32 target_021a2bc8;
-extern s8 target_021a2b5f;
+ SaveFriendRoster();
+ ShowFriendButtons();
+ ShowFriendHint();
+ UseKeyboardButtons();
+ target_021fee74();                     /* DrawFriendList */
+ CopyFriendFlags();
+extern int gCenterFriendRow;
+extern int gCenterFriendPage;
+extern signed char gCenterFriendsChanged;
 
-void UpdateTransferEntryScrollAnimationForwardA(void *arg0) {
-    UpdateTransferEntryScrollAnimation(arg0, 1);
+/* Once the friend's name page has slid in, the keyboard's own OK and Cancel
+ * take over from the footer's buttons. */
+void ShowFriendNameKeys(CenterScene *scene) {
+    UseKeyboardButtons(scene, 1);
 }
 
-void ProcessField22BD8(void *arg0) {
-    ResetKeyboardResult(M2C_FIELD(arg0, s32 *, 0x22BD8));
+/* After an error about the friend code: the keyboard accepts OK again. */
+void ReopenCodeKeyboard(CenterScene *scene) {
+    ResetKeyboardResult(scene->keyboard);
 }
 
-void CommitTransferSlotChanges(void *arg0) {
-    Transfer_ProcessStateUpdate(GetTransferContext_020263b8(), target_021a2b84 + (target_021a2bc8 * 5));
-    UpdateTransferContextByte(arg0);
-    target_021a2b5f = 1;
-    SaveTransferChanges(arg0);
-    target_021fee74(arg0, 1);
-    RefreshTransferSlotActions(arg0);
-    DrawTransferEntryStatusText(arg0);
+/* Deletes the selected friend (Transfer_ProcessStateUpdate empties the entry),
+ * saves the roster and draws the page again. */
+void DeleteFriend(CenterScene *scene) {
+    Transfer_ProcessStateUpdate(GetTransferContext_020263b8(), gCenterFriendRow + (gCenterFriendPage * 5));
+    CopyFriendFlags(scene);
+    gCenterFriendsChanged = 1;
+    SaveFriendRoster(scene);
+    target_021fee74(scene, 1);
+    ShowFriendButtons(scene);
+    ShowFriendHint(scene);
 }
 
-void UpdateTransferEntryScrollAnimationForwardB(void *arg0) {
-    UpdateTransferEntryScrollAnimation(arg0, 1);
+/* The same as the first function, for the friend code page. */
+void ShowFriendCodeKeys(CenterScene *scene) {
+    UseKeyboardButtons(scene, 1);
 }
 
-s32 IsTransferSendModeActive(void *arg0) {
-    if ((M2C_FIELD(arg0, u8 *, 0x25F4) != 0) && (M2C_FIELD(arg0, s32 *, 0x25E4) == 2) && (M2C_FIELD(arg0, s32 *, 0x25EC) == 0)) {
+/* Whether the player is in the Warehouse of Nintendo WFC. */
+int IsInWarehouse(CenterScene *scene) {
+    if ((scene->inWarehouse != 0) && (scene->connection == CENTER_CONNECTION_WFC) && (scene->wfcChoice == CENTER_WFC_WAREHOUSE)) {
         return 1;
     }
     return 0;
 }
-

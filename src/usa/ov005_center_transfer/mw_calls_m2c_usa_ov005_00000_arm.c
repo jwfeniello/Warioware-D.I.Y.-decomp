@@ -1,64 +1,69 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyNumberSeparatorString ov005_021debb4_usa_m2c
-#define CallInspectRelease ov005_021e0ff8_usa_m2c
-#define UnloadTransferOverlay ov005_021e0b80_usa_m2c
-#define IsModeNot3 ov005_021e09b8_usa_m2c
-#define IsModeNot2 ov005_021e09d4_usa_m2c
+#define CopyWideSpace ov005_021debb4_usa_m2c
+#define ExitCenterScene ov005_021e0ff8_usa_m2c
+#define LeaveCenterNetworkIdle ov005_021e0b80_usa_m2c
+#define IsReturningToCenter ov005_021e09b8_usa_m2c
+#define IsCenterOverlayNeeded ov005_021e09d4_usa_m2c
 #define gLid target_021a2b3c
 #define DoNothing_02027bb4 target_02027bb4
-#define ReleaseMenuLabelSprites target_021deb3c
-#define InspectRelease target_021e3c58
+#define ReleaseScreenTilemaps target_021deb3c
+#define FreeCenterScreen target_021e3c58
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+/* The questions the scene factory asks ov005 (CreateScene,
+ * UnloadSceneOverlays), CCenter's exit slot and a text helper. */
 
  DoNothing_02027bb4();
- ReleaseMenuLabelSprites();
- InspectRelease();
-extern M2C_UNK gMessageBank;
-extern M2C_UNK gLid;
-extern s32 target_020c0b78;
-void * GetMessageString();
+ ReleaseScreenTilemaps();
+ FreeCenterScreen();
+extern int gMessageBank;
+extern unsigned char gLid[];
+extern int gCenterEntry;
+void *GetMessageString();
 
-void CopyNumberSeparatorString(s8 *arg0) {
-    void *temp_r0;
+/* Copies the full-width space of message 0x0700AF, three bytes. */
+void CopyWideSpace(signed char *text) {
+    signed char *space;
 
-    temp_r0 = GetMessageString(&gMessageBank, 0x700AF);
-    M2C_FIELD(arg0, s8 *, 0) = M2C_FIELD(temp_r0, s8 *, 0);
-    M2C_FIELD(arg0, s8 *, 1) = (s8) M2C_FIELD(temp_r0, s8 *, 1);
-    M2C_FIELD(arg0, s8 *, 2) = (s8) M2C_FIELD(temp_r0, s8 *, 2);
+    space = GetMessageString(&gMessageBank, CENTER_MESSAGE(0xAF));
+    text[0] = space[0];
+    text[1] = space[1];
+    text[2] = space[2];
 }
 
-void CallInspectRelease(void) {
-    InspectRelease();
+/* CCenter's virtual slot 12: the screen is left. The scene stays in r0. */
+void ExitCenterScene(void) {
+    FreeCenterScreen();
 }
 
-void UnloadTransferOverlay(void) {
-    if (target_020c0b78 == 3) {
+/* The Center's overlay goes away while the player will come back to it
+ * (gCenterEntry was set): the lid may put the DS to sleep again, probably
+ * (gLid byte 5 bit 7). */
+void LeaveCenterNetworkIdle(void) {
+    if (gCenterEntry == CENTER_ENTRY_START) {
         return;
     }
-    ReleaseMenuLabelSprites();
+    ReleaseScreenTilemaps();
     DoNothing_02027bb4();
-    M2C_FIELD(&gLid, u8 *, 5) = (u8) (M2C_FIELD(&gLid, u8 *, 5) | 0x80);
+    gLid[5] |= 0x80;
 }
 
-s32 IsModeNot3(void) {
-    if (target_020c0b78 != 3) {
+/* 1 when the Center is left only for a while, to try a product or change
+ * the connection settings: the network overlay (ov030) stays loaded. */
+int IsReturningToCenter(void) {
+    if (gCenterEntry != CENTER_ENTRY_START) {
         return 1;
     }
     return 0;
 }
 
-s32 IsModeNot2(void) {
-    if (target_020c0b78 != 2) {
+/* 0 when it is left for the connection settings: scene mode 8 needs ov005
+ * itself, so it stays too. */
+int IsCenterOverlayNeeded(void) {
+    if (gCenterEntry != CENTER_ENTRY_WFC_SETTINGS) {
         return 1;
     }
     return 0;
 }
-

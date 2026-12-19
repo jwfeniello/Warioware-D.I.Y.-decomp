@@ -1,41 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferPromptWithSound ov005_021f3474_usa_coord_pairs
+#define StartBioDownload ov005_021f3474_usa_coord_pairs
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SelectTransferDialogSprites target_021fc8ec
+#define ShowCarriers target_021fc8ec
 #define PlaySoundEffect target_02005ba4
-#define ShowTransferMenuPrompt target_021fcb2c
+#define ShowWindowText target_021fcb2c
 #define ShowPromptPlain target_020386ec_a296093163
-#define StartAlternateTransferPromptAction target_021fc350_a3935904891
+#define StartWifiStep target_021fc350_a3935904891
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+extern SceneCallback gCenterSteps[];
+extern SceneCallback gCenterStepStepBioRequest;
+extern int gMessageBank;
+char * GetMessageString(int *, int);
+void * ShowCarriers(CenterScene *, unsigned int);
+void PlaySoundEffect(void *, int);
+void ShowWindowText(CenterScene *, char *, void *, void *);
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_02205ca0;
-extern s32 gMessageBank;
-s8 * GetMessageString(M2C_UNK *, s32);
-void * SelectTransferDialogSprites(void *, u32);
-void PlaySoundEffect(void *, s32);
-void ShowTransferMenuPrompt(void *, s8 *, void *, void *);
+/* "Big Name Bio": "Downloading Big Name Bio... Please wait." (0x070081).
+ * The bio is in the game's own file, after the game. */
+void StartBioDownload(CenterScene *scene) {
+    extern void ShowPromptPlain(CenterScene *, void *, SceneCallback);
+    extern void StartWifiStep(CenterScene *, SceneCallback);
+    SceneCallback onOpen;
 
-void ShowTransferPromptWithSound(void *arg0) {
-    extern void ShowPromptPlain(void *, void *, Copy2);
-    extern void StartAlternateTransferPromptAction(void *, Copy2);
-    Copy2 local_0_2;
+    void *window;
 
-    void *temp_r5;
-
-    StartAlternateTransferPromptAction(arg0, M2C_FIELD(&target_02205ca0, const Copy2 *, 0x0));
-    temp_r5 = SelectTransferDialogSprites(arg0, 1U);
-    ShowTransferMenuPrompt(arg0, GetMessageString(&gMessageBank, 0x70081), temp_r5, arg0 + 0x28B4C);
-    local_0_2 = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xD80);
-    local_0_2.word[1] = local_0_2.word[1] - 0x70;
-    ShowPromptPlain(arg0, temp_r5, local_0_2);
-    PlaySoundEffect(arg0 + 0x4BB80, 0x26);
+    StartWifiStep(scene, gCenterStepStepBioRequest);
+    window = ShowCarriers(scene, 1U);
+    ShowWindowText(scene, GetMessageString(&gMessageBank, CENTER_MESSAGE(0x81)), window,
+                           &scene->baseWindow1);
+    onOpen = gCenterSteps[CENTER_STEP_OPEN_BIO_PAGE];
+    onOpen.adjust = onOpen.adjust - SCENE_CALLBACK_ADJUST;
+    ShowPromptPlain(scene, window, onOpen);
+    PlaySoundEffect(scene->soundA, 0x26);
 }

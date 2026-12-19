@@ -1,74 +1,64 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateMenuTransferStatus ov005_021e9f28_usa_UpdateMenuTransferStatus
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define SelectTransferDialogSprites target_021fc8ec
-#define ShowTransferSelectionPreview target_021fae40
-#define QueueTransferChannelItem target_021ff694
-#define UpdateTransferAndResetPosition target_021ea128
+#define ShowWiiStockingResult ov005_021e9f28_usa_UpdateMenuTransferStatus
+#define gCenterStepFinishWiiShipping target_02205c08
+#define gCenterStepWaitForWiiCatalog target_02205c00
+#define FinishWiiShipping target_021ea128
+#define StartDelivery target_021fae40
+#define ShowCarriers target_021fc8ec
+#define ShowWindowText target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ConfigureTransferPrompt target_021fff34
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SetTransferPromptEnabled target_02201bec
+#define ShowPromptPlain target_020386ec
+#define StartLinkStep target_021fc26c
+#define ReceiveFromPartner target_021ff694
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02205e98, target_02205c00, target_02205c08;
-void SetTransferPromptEnabled(u8 *, int, int), QueueTransferChannelItem(u8 *, int, u8 *, int),
-    ShowTransferSelectionPreview(u8 *, int, int, int), UpdateTransferAndResetPosition(u8 *);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void UpdateMenuTransferStatus(u8 *s) {
-  int status = *(int *)(s + 0x28e90);
-  switch (status) {
-  case 0:
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepFinishWiiShipping;
+extern "C" SceneCallback gCenterStepWaitForWiiCatalog;
+#define kGuardWiiShipShelf_2 gCenterSteps[398]  /* 021e9638 */
+#define kFinishWiiShipping gCenterStepFinishWiiShipping  /* 021ea128 */
+#define kWaitForWiiCatalog gCenterStepWaitForWiiCatalog  /* 021ea0e8 */
+#define kGuardWiiShipShelf_1 gCenterSteps[395]  /* 021e9638 */
+extern "C" void FinishWiiShipping(CenterScene *);
+
+/* Shipping: the carrier returns from the Wii, with or without the box;
+ * when the Wii's catalog has changed, the new one is received meanwhile. */
+extern "C" void ShowWiiStockingResult(CenterScene *scene) {
+  int command = scene->wiiCommand;
+  switch (command) {
+  case CENTER_LINK_NONE:
     break;
-  case 7: {
-    ShowTransferSelectionPreview(s, 2, 1, 0);
-    u8 *window = SelectTransferDialogSprites(s, 9);
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70048), window,
-                    s + 0x28b4c);
-    MemberCallbackRecord cb = target_02204fa0[398];
-    cb.encodedThisAdjustment -= 112;
-    ShowPromptPlain(s, window, cb);
-    StartTransferPromptAction(s, target_02205c08);
-    UpdateTransferAndResetPosition(s);
+  case CENTER_LINK_KEPT: {
+    StartDelivery(scene, CENTER_ROUTE_WII_OUT, 1, 0);
+    MenuSprite *carrier = ShowCarriers(scene, CENTER_CARRIER_WII_OUT_BACK);
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x48)), carrier, &scene->baseWindow1);
+    SceneCallback onClose = kGuardWiiShipShelf_2;
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptPlain(scene, carrier, onClose);
+    StartLinkStep(scene, kFinishWiiShipping);
+    FinishWiiShipping(scene);
     break;
   }
-  case 8:
-  case 9: {
-    int index = *(volatile int *)(s + 0x25b8);
-    u8 *data = *(u8 **)(s + 0x39fa4);
-    QueueTransferChannelItem(s, 0, index * 0x5b00 + data, 0x5b00);
-    StartTransferPromptAction(s, target_02205c00);
-    ShowTransferSelectionPreview(s, 2, 1, status == 9);
-    *(int *)(s + 0x2614) = 0x5b00;
-    s[0x261c] = 0;
-    u8 *window = SelectTransferDialogSprites(s, 9);
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70048), window,
-                    s + 0x28b4c);
-    MemberCallbackRecord cb = target_02204fa0[395];
-    cb.encodedThisAdjustment -= 112;
-    ShowPromptPlain(s, window, cb);
+  case CENTER_LINK_RETURNED:
+  case CENTER_LINK_KEPT_CATALOG: {
+    int kind = *(volatile int *)&scene->productKind;   /* volatile: the retail code loads it early */
+    unsigned char *catalogs = scene->catalogData;
+    ReceiveFromPartner(scene, 0, kind * CENTER_CATALOG_SIZE + catalogs, CENTER_CATALOG_SIZE);
+    StartLinkStep(scene, kWaitForWiiCatalog);
+    StartDelivery(scene, CENTER_ROUTE_WII_OUT, 1, command == CENTER_LINK_KEPT_CATALOG);
+    scene->deliveryTotal = CENTER_CATALOG_SIZE;
+    scene->deliveryTimed = 0;
+    MenuSprite *carrier = ShowCarriers(scene, CENTER_CARRIER_WII_OUT_BACK);
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x48)), carrier, &scene->baseWindow1);
+    SceneCallback onClose = kGuardWiiShipShelf_1;
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptPlain(scene, carrier, onClose);
     break;
   }
   default:
-    s[0x28e8c] = 1;
+    scene->linkFailed = 1;
     break;
   }
 }

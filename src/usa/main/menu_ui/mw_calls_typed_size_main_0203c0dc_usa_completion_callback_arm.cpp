@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressKeyboardRandom main_0203c0dc_usa_completion_callback
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define gFont target_021a0a38
 #define DynamicCast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -14,7 +15,7 @@ struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 typedef void (*RandomTextFunction)(void *);
 /* RTTI of CSprite and of the control class the handlers get. */
-extern "C" u8 gTypeInfoCDisplayObject[], target_020c0588[], gFont[];
+extern "C" u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[], gFont[];
 extern "C" u8 *DynamicCast(void *, void *, void *, int);
 extern "C" void SetSpriteAnimationIndex(void *, short), DrawKeyboardText(void *, void *),
     UpdateKeyboardOkButton(void *), PlaySoundEffect(void *, int);
@@ -24,7 +25,7 @@ extern "C" void SetSpriteAnimationIndex(void *, short), DrawKeyboardText(void *,
  * text and updates OK. Plays KEYBOARD_SOUND_OK and calls onChange. */
 extern "C" void PressKeyboardRandom(Keyboard *keyboard, u8 *source) {
   if (source)
-    source = DynamicCast(source, gTypeInfoCDisplayObject, target_020c0588, -1);
+    source = DynamicCast(source, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   SetSpriteAnimationIndex(((MenuSprite *)source)->image, KEYBOARD_ANIM_RANDOM + 1);
   RandomTextFunction randomText = (RandomTextFunction)keyboard->randomText;
   if (randomText) {

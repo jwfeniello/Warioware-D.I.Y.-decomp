@@ -1,31 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsValidTransferDate ov005_022015f0_usa_context
+#define IsDateNotPassed ov005_022015f0_usa_context
 #define CompareDates target_021de788
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
+extern int CompareDates();             /* year, month, day, year, month, day: 1 if the first is earlier, 0, -1 */
+extern unsigned char *gCenterWork;
 
-extern s32 CompareDates();
-extern u8 *target_021a2b90;
-
-s32 IsValidTransferDate(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 == 0x7D0) {
+/* Whether the last day given is today or still to come, by the server's clock.
+ * The year 2000 ("00" in a file's name) means there is no end. */
+int IsDateNotPassed(int scene, int year, int month, int day) {
+    if (year == CENTER_YEAR_BASE) {
         return 1;
     }
-    if (arg1 <= 0x7D0) {
+    if (year <= CENTER_YEAR_BASE) {
         return 0;
     }
-    if (arg2 <= 0) {
+    if (month <= 0) {
         return 0;
     }
-    if (arg3 <= 0) {
+    if (day <= 0) {
         return 0;
     }
-    if (CompareDates(M2C_FIELD(target_021a2b90, s32 *, 0x754) + 0x7D0, M2C_FIELD(target_021a2b90, s32 *, 0x758), M2C_FIELD(target_021a2b90, s32 *, 0x75C), arg1, arg2, arg3) >= 0) {
+    if (CompareDates(CENTER_WIFI->date.year + CENTER_YEAR_BASE, CENTER_WIFI->date.month, CENTER_WIFI->date.day, year, month, day) >= 0) {
         return 1;
     }
     return 0;
 }
-

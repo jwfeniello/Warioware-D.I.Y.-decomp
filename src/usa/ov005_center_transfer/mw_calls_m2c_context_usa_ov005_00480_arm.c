@@ -1,26 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitTransferWidgetPriorities ov005_021f3c80_usa_context
+#define HideThemeDetails ov005_021f3c80_usa_context
+#define SetStoreSpritePriorities target_021f3acc
 #define gScreens target_020c94f4
-#define SetTransferWidgetPriorities target_021f3acc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+/* The BG priorities, probably: BG0 at 0x64 to BG3 at 0x70 */
+#define BG_PRIORITY(n) (*(int *)((unsigned char *)gScreens + 0x64 + (n) * 4))
+void SetStoreSpritePriorities();
+void target_021f478c(); /* DrawStoreRows */
 
- SetTransferWidgetPriorities();
- target_021f478c();
-extern M2C_UNK gScreens;
-
-void InitTransferWidgetPriorities(void *arg0) {
-    M2C_FIELD(&gScreens, s32 *, 0x68) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x64) = 1;
-    M2C_FIELD(&gScreens, s32 *, 0x6C) = 2;
-    M2C_FIELD(&gScreens, s32 *, 0x70) = 3;
-    SetTransferWidgetPriorities(arg0, 0);
-    M2C_FIELD(arg0, s8 *, 0x25DC) = 1;
-    target_021f478c(arg0, 1, 1);
+/* The theme's details are closed: puts the layers of the theme shelf back
+ * and draws its rows again. */
+void HideThemeDetails(CenterScene *scene) {
+    BG_PRIORITY(1) = 0;
+    BG_PRIORITY(0) = 1;
+    BG_PRIORITY(2) = 2;
+    BG_PRIORITY(3) = 3;
+    SetStoreSpritePriorities(scene, 0);
+    scene->storeListDirty = 1;
+    target_021f478c(scene, 1, 1);
 }
-

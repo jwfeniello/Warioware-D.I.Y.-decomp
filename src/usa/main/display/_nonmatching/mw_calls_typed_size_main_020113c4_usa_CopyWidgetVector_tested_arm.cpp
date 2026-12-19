@@ -1,36 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyWidgetVector main_020113c4_usa_CopyWidgetVector
+#define CopyPointerVector main_020113c4_usa_CopyWidgetVector
 #define MemClear target_020b68d0
 #define AllocPointerVectorStorage target_02001e14
 #define MemMove target_020a8c64
 /* NAMES END */
-struct Vector {
-    void **data;
-    unsigned size, capacity;
-};
+#include "wwdiy/display.h"
 
-struct Allocator {
+/* The empty allocator object of the MSL vector: one byte, cleared with
+ * MemClear before each use. */
+struct VectorAllocator {
     char tag;
 };
 
 extern "C" {
-Allocator *MemClear(Allocator *, unsigned);
-void AllocPointerVectorStorage(Vector *, unsigned, Allocator);
-void *MemMove(void *, const void *, unsigned);
+VectorAllocator *MemClear(VectorAllocator *, unsigned);
+void AllocPointerVectorStorage(DisplayChildVector *, unsigned capacity, VectorAllocator);
+void *MemMove(void *to, const void *from, unsigned bytes);
 }
 
-extern "C" Vector *CopyWidgetVector(Vector *v, const Vector *volatile other) {
-    v->data = 0;
-    v->size = 0;
-    v->capacity = 0;
-    void **end = (other->data) + other->size;
-    int count = ((char *)end - (char *)(other->data)) / 4;
+/* The copy constructor of a container's child vector (std::vector of
+ * pointers): builds `copy` with room for exactly the children of `other`.
+ * DeleteAllMessageChildren uses it to give a vector's storage back.
+ * `other` is volatile to make the compiler keep it on the stack, as the
+ * retail code does. */
+extern "C" DisplayChildVector *CopyPointerVector(DisplayChildVector *copy,
+                                                const DisplayChildVector *volatile other) {
+    copy->data = 0;
+    copy->size = 0;
+    copy->capacity = 0;
+    DisplayObject **end = other->data + other->size;
+    int count = ((char *)end - (char *)other->data) / (int)sizeof(DisplayObject *);
     if (count) {
-        Allocator a, b;
-        AllocPointerVectorStorage(v, count, *MemClear(&a, 1));
-        MemClear(&b, 1);
-        MemMove(v->data + v->size, (other->data), (count) * 4);
-        v->size += (count);
+        VectorAllocator storageAllocator, copyAllocator;
+        AllocPointerVectorStorage(copy, count, *MemClear(&storageAllocator, 1));
+        MemClear(&copyAllocator, 1);
+        MemMove(copy->data + copy->size, other->data, count * sizeof(DisplayObject *));
+        copy->size += count;
     }
-    return v;
+    return copy;
 }

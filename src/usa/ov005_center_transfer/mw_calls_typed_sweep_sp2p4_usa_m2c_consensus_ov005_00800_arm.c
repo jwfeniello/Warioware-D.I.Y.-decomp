@@ -1,27 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadTransferRecordData ov005_02202a90_usa_m2c_consensus_sweep_sp2p4_natural
+#define LoadCatalog ov005_02202a90_usa_m2c_consensus_sweep_sp2p4_natural
 #define gSaveManager target_021a2d24
-#define NormalizeTransferMode target_0220247c
+#define GetKindIndex target_0220247c
 #define LoadShelfHeaders target_0202b44c
 #define MemCopyAsm target_020956d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
+#define gShelfHeaders target_021c5d28  /* gSaveManager.headers */
+extern int gShelfHeaders;
+extern int gSaveManager;
+int GetKindIndex(int);
+void LoadShelfHeaders(int *, int);
+void MemCopyAsm(void *, unsigned int, unsigned int);
 
-extern M2C_UNK target_021c5d28;
-extern s32 gSaveManager;
-s32 NormalizeTransferMode(s32);
-void LoadShelfHeaders(M2C_UNK *, s32);
-void MemCopyAsm(void *, u32, u32);
-
-void LoadTransferRecordData(void *arg0, s32 arg1, s32 arg2) {
-    LoadShelfHeaders(&gSaveManager, NormalizeTransferMode(arg1));
-    if (arg2 == 0) {
+/* Reads the headers of the player's creations of one kind from the card and,
+ * with `copy`, keeps them in catalogs[kind], which the shelf pages show. */
+void LoadCatalog(CenterScene *scene, int kind, int copy) {
+    LoadShelfHeaders(&gSaveManager, GetKindIndex(kind));
+    if (copy == 0) {
         return;
     }
-    MemCopyAsm(&target_021c5d28, (arg1 * 0x5B00) + M2C_FIELD(arg0, s32 *, 0x39FA4), 0x5B00U);
+    MemCopyAsm(&gShelfHeaders, (kind * CENTER_CATALOG_SIZE) + (int) scene->catalogData, CENTER_CATALOG_SIZE);
 }
-

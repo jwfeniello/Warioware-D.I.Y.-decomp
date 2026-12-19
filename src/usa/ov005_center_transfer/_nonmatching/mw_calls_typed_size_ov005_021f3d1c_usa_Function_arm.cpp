@@ -1,226 +1,240 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SelectStoreTab ov005_021f3d1c_usa_Function
 #define SetControlVisibility target_0200ea20
-#define SetTransferSlotEnabled target_0220185c
-#define SelectTransferRecordIndex target_021f5b2c
-#define UpdateTransferChoiceWidgets target_02201a5c
-#define UpdateTransferRecordDigits_021f57c4 target_021f57c4
-#define DrawSceneText_021f5970 target_021f5970
-#define UpdateTransferRecordDigits_021f5654 target_021f5654
-#define RefreshTransferRecordList target_021f43c0
+#define SetFooterButton target_0220185c
+#define gCenterStoreColumns target_02203aec
+#define SetSelectedStoreCell target_021f5b2c
+#define HighlightControl target_02201a5c
+#define DrawThemeDates target_021f57c4
+#define DrawThemeTitle target_021f5970
+#define DrawThemeFlagNumbers target_021f5654
+#define SelectStoreCell target_021f43c0
 #define gMessageBank target_021a2760
+#define gCenterStoreRows target_02203af8
 #define gNoCallback target_020bfc00
-#define RefreshTransferRecordDisplay target_021f3868
+#define ShowChosenTheme target_021f3868
 #define JumpObjectMotionToEnd target_0200e360
 #define SetAnimationTotalDuration target_0200ac00
 #define _s32_div_f target_020b3f68
-#define SortAndRefreshTransferRecordColumn target_021f5310
+#define SortStoreGames target_021f5310
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SizeTransferScrollThumb target_021f6de4
-#define SetTransferGridControlsVisible target_021f473c
-#define ShowTransferModePanelLayout target_021fa784
-#define SetTransferWidgetAnimations target_022025a8
-#define GetTransferRecordSlotAtOffset target_021f5b68
-#define GetTransferRecordActionValue target_021f5cd0
-#define RefreshTransferPanelEntrySprites target_02201b00
+#define SizeStoreScrollThumb target_021f6de4
+#define ShowThemeFlagNumbers target_021f473c
+#define SetBoardScreen target_021fa784
+#define SetSelectionMarkShape target_022025a8
+#define GetStoreCellGame target_021f5b68
+#define IsStoreGameOwned target_021f5cd0
+#define SelectControl target_02201b00
 #define GetMessageString target_0200c3cc
-#define SetTransferDialogText target_021fc71c
+#define ShowHint target_021fc71c
 /* NAMES END */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef short s16;
-typedef int s32;
-typedef unsigned int u32;
-
-struct Pair { u32 a; u32 b; };
-
-extern "C" u8 *target_021a2b90;
+#include "wwdiy/center.h"
+#include "wwdiy/center_exchange.h"
+extern "C" CenterWork *gCenterWork;
 extern "C" u8 gMessageBank[];
-extern "C" s8 target_02203aec[];
-extern "C" s8 target_02203af8[];
-extern "C" s32 target_02204fa4;
-extern "C" Pair gNoCallback;
+extern "C" signed char gCenterStoreColumns[]; /* games in a row of a shelf: {2, 1, 2} */
+extern "C" signed char gCenterStoreRows[]; /* rows shown: {3, 3, 2} */
+extern "C" int target_02204fa4;           /* 1 */
+extern "C" SceneCallback gNoCallback;
 
-extern "C" void SelectTransferRecordIndex(u8 *p, s32 a);
-extern "C" void SetControlVisibility(void *p, s32 a);
-extern "C" void UpdateTransferChoiceWidgets(u8 *p, void *o, s32 a, s32 b);
-extern "C" void RefreshTransferRecordDisplay(u8 *p, void *o);
-extern "C" void JumpObjectMotionToEnd(void *o);
-extern "C" void SetAnimationTotalDuration(void *o);
-extern "C" void UpdateTransferRecordDigits_021f57c4(u8 *p);
-extern "C" void DrawSceneText_021f5970(u8 *p);
-extern "C" void UpdateTransferRecordDigits_021f5654(u8 *p);
-extern "C" s32 _s32_div_f(s32 a, s32 b);
-extern "C" void SortAndRefreshTransferRecordColumn(u8 *p, s32 a);
-extern "C" void SetSpriteAnimationIndex(void *o, s32 a);
-extern "C" void SizeTransferScrollThumb(u8 *p);
-extern "C" void SetTransferGridControlsVisible(u8 *p, s32 a);
-extern "C" void ShowTransferModePanelLayout(u8 *p, s32 a);
-extern "C" void SetTransferWidgetAnimations(u8 *p, s32 a);
-extern "C" void RefreshTransferRecordList(u8 *p, s32 a);
-extern "C" s32 GetTransferRecordSlotAtOffset(u8 *p, s32 a);
-extern "C" s32 GetTransferRecordActionValue(u8 *p, s32 a);
-extern "C" void SetTransferSlotEnabled(u8 *p, s32 a, s32 b, s32 c);
-extern "C" void RefreshTransferPanelEntrySprites(u8 *p, void *o, Pair s);
-extern "C" void *GetMessageString(void *o, u32 id);
-extern "C" void SetTransferDialogText(u8 *p, void *r, s32 b);
+extern "C" void SetSelectedStoreCell(CenterScene *, int cell);
+extern "C" void SetControlVisibility(void *, int);
+extern "C" void HighlightControl(CenterScene *, void *, int pressed, int);
+extern "C" void ShowChosenTheme(CenterScene *, void *flag);
+extern "C" void JumpObjectMotionToEnd(void *);
+extern "C" void SetAnimationTotalDuration(void *);
+extern "C" void DrawThemeDates(CenterScene *);
+extern "C" void DrawThemeTitle(CenterScene *);
+extern "C" void DrawThemeFlagNumbers(CenterScene *);
+extern "C" int _s32_div_f(int, int);
+extern "C" void SortStoreGames(CenterScene *, int sort);
+extern "C" void SetSpriteAnimationIndex(void *, int);
+extern "C" void SizeStoreScrollThumb(CenterScene *);
+extern "C" void ShowThemeFlagNumbers(CenterScene *, int);
+extern "C" void SetBoardScreen(CenterScene *, int);
+extern "C" void SetSelectionMarkShape(CenterScene *, int);
+extern "C" void SelectStoreCell(CenterScene *, int cell);
+extern "C" int GetStoreCellGame(CenterScene *, int cell);
+extern "C" int IsStoreGameOwned(CenterScene *, int item);
+extern "C" void SetFooterButton(CenterScene *, int button, int enabled, int atOnce);
+extern "C" void SelectControl(CenterScene *, void *, SceneCallback);
+extern "C" void *GetMessageString(void *, unsigned id);
+extern "C" void ShowHint(CenterScene *, void *text, int);
 
-#define G target_021a2b90
-#define GS32(g, o) (*(s32 *)((g) + (o)))
-#define GU32(g, o) (*(u32 *)((g) + (o)))
-#define S16(o) (*(s16 *)(p + (o)))
-#define SLOT(i) (p + 0x11bcc + (i) * 0x170)
+#define SPRITE(i) ((u8 *)scene->storeSprites + (i) * sizeof(MenuSprite))
 
-extern "C" void ov005_021f3d1c_usa_Function(u8 *p, s32 a, s32 b, s32 c)
+/* Opens a tab of the store's shelves: shows the controls it has (the theme
+ * shelf adds the flags, dates and "Details"), counts its rows, sets the
+ * scroll bar, the sort order's label, the help text and the layout.
+ * keepPlace keeps the list's place and the selected game (coming back to the
+ * page); themeOnly is a change of theme on the same tab, without the flags'
+ * motion. */
+extern "C" void SelectStoreTab(CenterScene *scene, int tab, int keepPlace, int themeOnly)
 {
-    u8 buf[24];
-    s32 val;
-    u32 id;
-    s32 flag;
-    s32 i;
-    u8 *g;
+    u8 shown[CENTER_STORE_SPRITES];
+    int maxRows;
+    unsigned int message;
+    int hasThemes;
+    int i;
+    CenterWork *work;
 
-    g = G;
-    if (a == GS32(g, 0xf64))
+    work = gCenterWork;
+    if (tab == work->store.tab)
         return;
-    GS32(g, 0xf64) = a;
-    if (b == 0) {
-        GS32(G, 0xf68) = 0;
-        GS32(G, 0xf6c) = 0;
-        GS32(G, 0xf70) = 0;
-        GS32(G, 0xf98) = 0;
-        GS32(G, 0xf78) = 0;
-        SelectTransferRecordIndex(p, -1);
+    work->store.tab = tab;
+    if (keepPlace == 0) {
+        gCenterWork->store.row = 0;
+        gCenterWork->store.fromRow = 0;
+        gCenterWork->store.toRow = 0;
+        gCenterWork->store.rowCount = 0;
+        gCenterWork->store.scrollOffset = 0;
+        SetSelectedStoreCell(scene, -1);
     }
-    val = 1;
-    flag = 0;
-    id = 0;
-    for (i = 0; i < 24; i++) {
-        SetControlVisibility(SLOT(i), 0);
-        buf[i] = 0;
+    maxRows = 1;
+    hasThemes = 0;
+    message = 0;
+    for (i = 0; i < CENTER_STORE_SPRITES; i++) {
+        SetControlVisibility(SPRITE(i), 0);
+        shown[i] = 0;
     }
-    for (i = 6; i < 9; i++) {
-        SetControlVisibility(SLOT(i), 1);
-        UpdateTransferChoiceWidgets(p, SLOT(i), 0, 1);
+    for (i = CENTER_STORE_WEEKLY; i < CENTER_STORE_THEME + 1; i++) {
+        SetControlVisibility(SPRITE(i), 1);
+        HighlightControl(scene, SPRITE(i), 0, 1);
     }
-    UpdateTransferChoiceWidgets(p, SLOT(GS32(G, 0xf64) + 6), 1, c == 0);
-    g = G;
-    switch (GS32(g, 0xf64)) {
-    case 0: {
-        s32 v = GS32(g, 0x15c8);
-        buf[4] = v > 0;
-        buf[9] = 1;
-        GS32(g, 0xf9c) = v;
-        g = G;
-        val = 0x32;
-        id = g[0x1042] ? 0x7002e : 0x7002d;
+    HighlightControl(scene, SPRITE(gCenterWork->store.tab + CENTER_STORE_WEEKLY), 1, themeOnly == 0);
+    work = gCenterWork;
+    switch (work->store.tab) {
+    case CENTER_TAB_WEEKLY: {
+        int count = work->store.weeklyCount;
+        shown[CENTER_STORE_SORT] = count > 0;
+        shown[CENTER_STORE_SORT_NAME] = 1;
+        work->store.itemCount = count;
+        work = gCenterWork;
+        maxRows = 0x32;
+        /* "Weekly Games additions have ended ...", "There'll be two new
+         * games here just about every week! ..." */
+        message = work->store.weeklyEnded ? CENTER_MESSAGE(0x2E) : CENTER_MESSAGE(0x2D);
         break;
     }
-    case 1: {
-        s32 v = GS32(g, 0x1680);
-        buf[9] = 1;
-        buf[4] = v > 0;
-        GS32(g, 0xf9c) = v;
-        g = G;
-        val = 0x1e;
-        id = GS32(g, 0xf9c) ? 0x70022 : 0x70024;
+    case CENTER_TAB_BIG_NAMES: {
+        int count = work->store.bigNameCount;
+        shown[CENTER_STORE_SORT_NAME] = 1;
+        shown[CENTER_STORE_SORT] = count > 0;
+        work->store.itemCount = count;
+        work = gCenterWork;
+        maxRows = 0x1e;
+        /* "Games made by BIG, famous names! ...", "This is where games made
+         * by Big Names will eventually show up." */
+        message = work->store.itemCount ? CENTER_MESSAGE(0x22) : CENTER_MESSAGE(0x24);
         break;
     }
-    case 2: {
-        u32 n = GU32(g, 0x1738);
-        flag = 1;
-        buf[5] = n != 0;
-        if (n != 0) {
-            s32 y = (n - 1) * 0x2b + 0x21;
-            u32 j;
-            for (j = 0; j < GU32(G, 0x1738); j++) {
-                buf[j + 2] = 1;
-                if (c == 0) {
-                    *(s16 *)(p + (j + 2) * 0x170 + 0x11be0) = y;
-                    y -= 0x2b;
+    case CENTER_TAB_THEMES: {
+        unsigned int count = work->store.themeCount;
+        hasThemes = 1;
+        shown[CENTER_STORE_DETAILS] = count != 0;
+        if (count != 0) {
+            int x = (count - 1) * 0x2b + 0x21;
+            unsigned int j;
+            for (j = 0; j < gCenterWork->store.themeCount; j++) {
+                shown[j + CENTER_STORE_THEME_NEXT] = 1;
+                if (themeOnly == 0) {
+                    ((MenuSprite *)SPRITE(j + CENTER_STORE_THEME_NEXT))->x = x;
+                    x -= 0x2b;
                 }
             }
-            if (c == 0) {
-                u8 *o = p + 0x11eac + GS32(G, 0xf94) * 0x170;
-                RefreshTransferRecordDisplay(p, o);
-                JumpObjectMotionToEnd(o);
-                SetAnimationTotalDuration(o + 0xc8);
+            if (themeOnly == 0) {
+                u8 *flag = (u8 *)&scene->storeSprites[CENTER_STORE_THEME_NEXT] +
+                           gCenterWork->store.theme * sizeof(MenuSprite);
+                ShowChosenTheme(scene, flag);
+                JumpObjectMotionToEnd(flag);
+                SetAnimationTotalDuration(flag + 0xc8);
             } else {
-                UpdateTransferRecordDigits_021f57c4(p);
-                DrawSceneText_021f5970(p);
+                DrawThemeDates(scene);
+                DrawThemeTitle(scene);
             }
         } else {
-            if (c == 0)
-                UpdateTransferRecordDigits_021f5654(p);
-            UpdateTransferRecordDigits_021f57c4(p);
-            DrawSceneText_021f5970(p);
+            if (themeOnly == 0)
+                DrawThemeFlagNumbers(scene);
+            DrawThemeDates(scene);
+            DrawThemeTitle(scene);
         }
-        g = G;
-        GS32(g, 0xf9c) = GS32(g, GS32(g, 0xf94) * 4 + 0x1a58);
-        g = G;
-        val = 0x18;
-        id = GS32(g, 0xf9c) ? 0x7002a : 0x7002b;
+        work = gCenterWork;
+        /* work->store.themeItemCounts[theme]; the index is added to the
+         * offset first */
+        work->store.itemCount = *(int *)((u8 *)work + (work->store.theme * 4 +
+                                                       OFFSET_OF(CenterWork, store.themeItemCounts)));
+        work = gCenterWork;
+        maxRows = 0x18;
+        /* "Announcing challenge winners! ...", "This is where
+         * challenge-winning games will show up...eventually." */
+        message = work->store.itemCount ? CENTER_MESSAGE(0x2A) : CENTER_MESSAGE(0x2B);
         break;
     }
     }
     {
-        u8 *h = G;
-        s32 k = GS32(h, 0xf64);
-        s32 d = target_02203aec[k];
-        s32 q = _s32_div_f(d + GS32(h, 0xf9c) - 1, d) - (target_02203af8[k] - 1);
-        GS32(g, 0xf98) = (target_02204fa4 < q) ? q : target_02204fa4;
-        h = G;
-        GS32(h, 0xf98) = (val < GS32(h, 0xf98)) ? val : GS32(h, 0xf98);
+        CenterWork *w = gCenterWork;
+        int t = w->store.tab;
+        int columns = gCenterStoreColumns[t];
+        int positions = _s32_div_f(columns + w->store.itemCount - 1, columns) - (gCenterStoreRows[t] - 1);
+        work->store.rowCount = (target_02204fa4 < positions) ? positions : target_02204fa4;
+        w = gCenterWork;
+        w->store.rowCount = (maxRows < w->store.rowCount) ? maxRows : w->store.rowCount;
     }
-    if (b == 0) {
-        SortAndRefreshTransferRecordColumn(p, GS32(G, 0xf8c));
+    if (keepPlace == 0) {
+        SortStoreGames(scene, gCenterWork->store.sort);
     } else {
-        u8 *h = G;
-        s32 x = GS32(h, 0xf8c);
-        s32 s = (s16)(x + 0x54);
-        if (GS32(h, 0xf64) == 1 && x == 2)
-            s = 0x57;
-        SetSpriteAnimationIndex(p + 0x12984, s);
+        CenterWork *w = gCenterWork;
+        int sort = w->store.sort;
+        int animation = (short)(sort + 0x54);
+        if (w->store.tab == CENTER_TAB_BIG_NAMES && sort == CENTER_SORT_NAME)
+            animation = 0x57;
+        SetSpriteAnimationIndex(scene->storeSprites[CENTER_STORE_SORT_NAME].image, animation);
     }
-    for (i = 10; i <= 23; i++)
-        buf[i] = 1;
-    S16(0x12bb2) = (GS32(G, 0xf64) == 2) ? 0x62 : 0x3f;
+    for (i = CENTER_STORE_SCROLL_TRACK; i <= CENTER_STORE_THUMB_BOTTOM; i++)
+        shown[i] = 1;
+    scene->storeSprites[CENTER_STORE_SCROLL_UP].y = (gCenterWork->store.tab == CENTER_TAB_THEMES) ? 0x62 : 0x3f;
     {
-        s32 r = S16(0x12d22);
-        s32 l = S16(0x12bb2);
-        S16(0x12a42) = (l + r) / 2;
-        S16(0x12a48) = (r - l) / 2;
+        int bottom = scene->storeSprites[CENTER_STORE_SCROLL_DOWN].y;
+        int top = scene->storeSprites[CENTER_STORE_SCROLL_UP].y;
+        scene->storeSprites[CENTER_STORE_SCROLL_TRACK].y = (top + bottom) / 2;
+        scene->storeSprites[CENTER_STORE_SCROLL_TRACK].touchHeight = (bottom - top) / 2;
     }
-    SizeTransferScrollThumb(p);
-    for (i = 0; i < 24; i++) {
-        if (buf[i] != 0)
-            SetControlVisibility(SLOT(i), 1);
+    SizeStoreScrollThumb(scene);
+    for (i = 0; i < CENTER_STORE_SPRITES; i++) {
+        if (shown[i] != 0)
+            SetControlVisibility(SPRITE(i), 1);
     }
-    SetControlVisibility(p + 0x174b4, GS32(G, 0xf64) == 2);
-    SetTransferGridControlsVisible(p, flag);
-    if (flag != 0)
-        UpdateTransferRecordDigits_021f5654(p);
-    ShowTransferModePanelLayout(p, GS32(G, 0xf64) + 0x10);
-    SetControlVisibility(p + 0x6bec, 0);
-    SetControlVisibility(p + 0x6cc4, 0);
-    SetControlVisibility(p + 0x6d9c, 0);
-    p[0x25dc] = 1;
-    SetTransferWidgetAnimations(p, target_02203aec[GS32(G, 0xf64)] == 1 ? 10 : 9);
-    if (b == 0) {
-        RefreshTransferRecordList(p, -1);
+    SetControlVisibility(&scene->storeCountList, gCenterWork->store.tab == CENTER_TAB_THEMES);
+    ShowThemeFlagNumbers(scene, hasThemes);
+    if (hasThemes != 0)
+        DrawThemeFlagNumbers(scene);
+    SetBoardScreen(scene, gCenterWork->store.tab + CENTER_LAYOUT_STORE_H0);
+    SetControlVisibility(&scene->boardList, 0);
+    SetControlVisibility(&scene->paperList, 0);
+    SetControlVisibility(&scene->crateList, 0);
+    scene->storeListDirty = 1;
+    SetSelectionMarkShape(scene, gCenterStoreColumns[gCenterWork->store.tab] == 1 ? 10 : 9);
+    if (keepPlace == 0) {
+        SelectStoreCell(scene, -1);
     } else {
-        if (GS32(G, 0xf84) >= 0) {
-            s32 r = GetTransferRecordSlotAtOffset(p, GS32(G, 0xf84));
-            SetTransferSlotEnabled(p, 0x10, GetTransferRecordActionValue(p, r) == 0, 1);
-            SetTransferSlotEnabled(p, 0x11, GS32(G, 0xf64) == 1, 1);
-            RefreshTransferPanelEntrySprites(p, p + 0x14694 + GS32(G, 0xf84) * 0x170, gNoCallback);
+        if (gCenterWork->store.cell >= 0) {
+            int item = GetStoreCellGame(scene, gCenterWork->store.cell);
+            SetFooterButton(scene, CENTER_BUTTON_STORE_RECEIVE,
+                                   IsStoreGameOwned(scene, item) == 0, 1);
+            SetFooterButton(scene, CENTER_BUTTON_STORE_BIO,
+                                   gCenterWork->store.tab == CENTER_TAB_BIG_NAMES, 1);
+            SelectControl(scene, (u8 *)scene->storeRows +
+                                                        gCenterWork->store.cell * sizeof(MenuSprite),
+                                             gNoCallback);
         } else {
-            SetTransferSlotEnabled(p, 0x10, 0, 1);
+            SetFooterButton(scene, CENTER_BUTTON_STORE_RECEIVE, 0, 1);
         }
-        if (S16(0x22c14) != 0) {
-            s32 t = GS32(G, 0xf84);
-            SelectTransferRecordIndex(p, -1);
-            RefreshTransferRecordList(p, t);
+        /* The case on the top screen is still moving: select again. */
+        if (((MenuSprite *)&scene->packageCase)->motionX != 0) {
+            int cell = gCenterWork->store.cell;
+            SetSelectedStoreCell(scene, -1);
+            SelectStoreCell(scene, cell);
         }
     }
-    SetTransferDialogText(p, GetMessageString(gMessageBank, id), 0);
+    ShowHint(scene, GetMessageString(gMessageBank, message), 0);
 }

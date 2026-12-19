@@ -1,19 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearCallbacksAndHideControl ov005_021fb8d0_usa_native_null
+#define HideBoardPaper ov005_021fb8d0_usa_native_null
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
+#include "wwdiy/center_exchange.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" s32 SetControlVisibility(...);
+extern "C" int SetControlVisibility(...);
 
-extern "C" void ClearCallbacksAndHideControl(void *arg0, s32 arg1) {
-    M2C_FIELD(arg1, Callback *, 0x5C) = 0;
-    M2C_FIELD(arg1, Callback *, 0xAC) = 0;
-    SetControlVisibility((void *) arg1, 0);
+/* Takes a paper off the board: hides the list and drops its step and the
+ * callback at 0xAC, which scroll the board's screens with it. */
+extern "C" void HideBoardPaper(CenterScene *scene, MenuList *list) {
+    *(Callback *)&list->step = 0;
+    *(Callback *)list->padAC = 0;
+    SetControlVisibility((void *) list, 0);
 }
-

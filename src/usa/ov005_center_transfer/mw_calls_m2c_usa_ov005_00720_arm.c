@@ -1,17 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CommitTransferAndSave ov005_02200088_usa_m2c
-#define ParseAndCheckTransferDateAt0A ov005_022015a0_usa_m2c
-#define SetTransferChannelByte ov005_0220137c_usa_m2c
-#define GetTransferRecordDateAndApply ov005_02201554_usa_m2c
-#define GetTransferRecordDateAndApplyAlt ov005_02201664_usa_m2c
-#define IsTransferSlotIndexValid ov005_02201464_usa_m2c
-#define ValidateTransferArchive ov005_022013c0_usa_m2c
-#define ParseAndCheckTransferDateAt15 ov005_022016b0_usa_m2c
+#define CopyWifiDataToSave ov005_02200088_usa_m2c
+#define IsFileStartReached ov005_022015a0_usa_m2c
+#define TerminatePartnerName ov005_0220137c_usa_m2c
+#define IsPackedDateReached ov005_02201554_usa_m2c
+#define IsPackedDateNotPassed ov005_02201664_usa_m2c
+#define CheckProductSlot ov005_02201464_usa_m2c
+#define IsReceivedCreationValid ov005_022013c0_usa_m2c
+#define IsFileEndNotPassed ov005_022016b0_usa_m2c
 #define MemCopyAsm target_020956d8
-#define ParseTransferDate target_021de888
-#define DecodeClampedDate target_021eff84
-#define IsTransferDateValid target_02201504
-#define IsValidTransferDate target_022015f0
+#define DecodeStoreDate target_021eff84
+#define ParseDateText target_021de888
+#define IsDateReached target_02201504
+#define IsDateNotPassed target_022015f0
+#define GetReceiveBuffer target_02202904
 #define GetTransferContext_020263b8 target_020263b8
 #define ClearTransferFlag31F8 target_02026438
 #define Transfer_CopyToWorkerBuffer target_02026594
@@ -22,14 +23,11 @@
 #define IsCreationHeaderChecksumValid target_0202d95c
 #define IsCreationBodyChecksumValid target_0202d9d4
 #define IsCreationHeaderValid target_0202da58
-#define GetTransferBuffer_02202904 target_02202904
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
 typedef int s32;
-typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+typedef unsigned char u8;
 
  GetTransferContext_020263b8();
  ClearTransferFlag31F8();
@@ -38,128 +36,150 @@ typedef s32 M2C_UNK;
  Transfer_CopyFriendRecords();
  DoNothing_0202d8d8();
  MemCopyAsm();
- ParseTransferDate();
- DecodeClampedDate();
- IsTransferDateValid();
- IsValidTransferDate();
-extern M2C_UNK target_021a2d80;
-extern M2C_UNK target_021a2dc0;
-extern M2C_UNK target_021a2dcc;
-extern M2C_UNK target_021a3024;
-extern M2C_UNK gSaveManagerHigh;
-extern M2C_UNK target_02204fa0;
-extern u8 *target_021a2b90;
+ ParseDateText();
+ DecodeStoreDate();
+ IsDateReached();
+ IsDateNotPassed();
+/* Parts of the save record: CENTER_SAVE_USER_DATA, _OWN_FRIEND, _FRIENDS and
+ * _FRIEND_NAMES. */
+#define gSaveUserData target_021a2d80
+#define gSaveOwnFriend target_021a2dc0
+#define gSaveFriends target_021a2dcc
+#define gSaveFriendNames target_021a3024
+/* CenterScene.checksumWork and transferBuffer, work memory for the checks. */
+#define CHECKSUM_WORK 0x4BA80
+#define TRANSFER_BUFFER 0x39FB4
+extern s32 gSaveUserData;
+extern s32 gSaveOwnFriend;
+extern s32 gSaveFriends;
+extern s32 gSaveFriendNames;
+extern s32 gSaveManagerHigh;
+extern s32 gCenterSteps;
+extern u8 *gCenterWork;
 s32 IsCreationHeaderChecksumValid();
 s32 IsCreationBodyChecksumValid();
 s32 IsCreationHeaderValid();
-s32 GetTransferBuffer_02202904();
+s32 GetReceiveBuffer();      /* GetReceiveBuffer */
 
-void CommitTransferAndSave(void) {
-    s32 temp_r0;
+/* Takes the user data, the player's friend record and the roster from the
+ * worker and puts them, with the friends' names, in the save record, to be
+ * written to the card. */
+void CopyWifiDataToSave(void) {
+    s32 worker;
 
-    temp_r0 = GetTransferContext_020263b8();
-    Transfer_CopyToWorkerBuffer(temp_r0, target_021a2b90 + 0x1C);
-    Transfer_CopyHeader(temp_r0, target_021a2b90 + 0x68);
-    Transfer_CopyFriendRecords(temp_r0, target_021a2b90 + 0x8C, 0x32);
-    ClearTransferFlag31F8(temp_r0);
-    MemCopyAsm(target_021a2b90 + 0x1C, &target_021a2d80, 0x40);
-    MemCopyAsm(target_021a2b90 + 0x68, &target_021a2dc0, 0xC);
-    MemCopyAsm(target_021a2b90 + 0x8C, &target_021a2dcc, 0x258);
-    MemCopyAsm(target_021a2b90 + 0x2E4, &target_021a3024, 0x3B6);
-    M2C_FIELD(&gSaveManagerHigh, s8 *, 0xB08) = 1;
+    worker = GetTransferContext_020263b8();
+    Transfer_CopyToWorkerBuffer(worker, &CENTER_WIFI->userData);
+    Transfer_CopyHeader(worker, &CENTER_WIFI->ownFriend);
+    Transfer_CopyFriendRecords(worker, CENTER_WIFI->friends, CENTER_FRIENDS);
+    ClearTransferFlag31F8(worker);
+    MemCopyAsm(&CENTER_WIFI->userData, &gSaveUserData, sizeof(TransferUserData));
+    MemCopyAsm(&CENTER_WIFI->ownFriend, &gSaveOwnFriend, sizeof(TransferFriend));
+    MemCopyAsm(CENTER_WIFI->friends, &gSaveFriends, sizeof(CENTER_WIFI->friends));
+    MemCopyAsm(CENTER_WIFI->friendNames, &gSaveFriendNames, sizeof(CENTER_WIFI->friendNames));
+    *((s8 *) &gSaveManagerHigh + 0xB08) = 1;   /* SaveManagerHigh.dirty */
 }
 
-void ParseAndCheckTransferDateAt0A(s32 arg0, s32 arg1) {
-    s32 sp8;
-    s32 sp4;
-    s32 sp0;
+/* Whether the first date in a store file's name ("TH000_000_|0000-00-00") has
+ * come. */
+void IsFileStartReached(s32 scene, s32 fileName) {
+    s32 year;
+    s32 month;
+    s32 day;
 
-    sp8 = 0;
-    sp4 = 0;
-    sp0 = 0;
-    ParseTransferDate(&sp8, &sp4, &sp0, arg1 + 0xA);
-    IsTransferDateValid(arg0, sp8, sp4, sp0);
+    year = 0;
+    month = 0;
+    day = 0;
+    ParseDateText(&year, &month, &day, fileName + CENTER_FILE_DATE);
+    IsDateReached(scene, year, month, day);
 }
 
-s32 SetTransferChannelByte(void *arg0) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x39FB0), u8 *, 0x12) = (u8) M2C_FIELD(&target_02204fa0, u8 *, 3);
+/* Ends the partner's name, whatever was received, with a zero byte (taken from
+ * the callback table). */
+s32 TerminatePartnerName(CenterScene *scene) {
+    ((u8 *) scene->partnerName)[SAVE_NAME_BYTES - 1] = (u8) *((u8 *) &gCenterSteps + 3);
     return 1;
 }
 
-void GetTransferRecordDateAndApply(s32 arg0, s32 arg1) {
-    s32 spC;
-    s32 sp8;
-    s32 sp4;
+/* Whether the packed date `date` (DecodeStoreDate) has come. */
+void IsPackedDateReached(s32 scene, s32 date) {
+    s32 year;
+    s32 month;
+    s32 day;
 
-    spC = 0;
-    sp8 = 0;
-    sp4 = 0;
-    DecodeClampedDate(arg0, &spC, &sp8, &sp4, arg1);
-    IsTransferDateValid(arg0, spC, sp8, sp4);
+    year = 0;
+    month = 0;
+    day = 0;
+    DecodeStoreDate(scene, &year, &month, &day, date);
+    IsDateReached(scene, year, month, day);
 }
 
-void GetTransferRecordDateAndApplyAlt(s32 arg0, s32 arg1) {
-    s32 spC;
-    s32 sp8;
-    s32 sp4;
+/* Whether the packed date is today or still to come. */
+void IsPackedDateNotPassed(s32 scene, s32 date) {
+    s32 year;
+    s32 month;
+    s32 day;
 
-    spC = 0;
-    sp8 = 0;
-    sp4 = 0;
-    DecodeClampedDate(arg0, &spC, &sp8, &sp4, arg1);
-    IsValidTransferDate(arg0, spC, sp8, sp4);
+    year = 0;
+    month = 0;
+    day = 0;
+    DecodeStoreDate(scene, &year, &month, &day, date);
+    IsDateNotPassed(scene, year, month, day);
 }
 
-s32 IsTransferSlotIndexValid(void *arg0) {
-    s32 temp_r1;
+/* Checks the shelf slot the partner sent: one of the 90. */
+s32 CheckProductSlot(CenterScene *scene) {
+    s32 slot;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x25C0);
-    if ((temp_r1 < 0) || (temp_r1 >= 0x5A)) {
-        M2C_FIELD(arg0, s8 *, 0x28E8C) = 1;
+    slot = scene->productSlot;
+    if ((slot < 0) || (slot >= SAVE_ITEMS)) {
+        scene->linkFailed = 1;
         return 0;
     }
     return 1;
 }
 
-s32 ValidateTransferArchive(s32 arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 var_r4;
-    s32 var_r5;
+/* Whether the creation received is sound: the version in its header and the
+ * checksums of header and body. */
+s32 IsReceivedCreationValid(s32 scene, s32 kind) {
+    s32 buffer;
+    s32 creation;
+    s32 valid;
 
-    var_r4 = 0;
-    var_r5 = 0;
-    temp_r0 = GetTransferBuffer_02202904(arg0, arg1, 0);
-    switch (arg1) {
-    case 2:
-        var_r4 = temp_r0;
+    creation = 0;
+    valid = 0;
+    buffer = GetReceiveBuffer(scene, kind, 0);
+    switch (kind) {
+    case SAVE_KIND_COMIC:
+        creation = buffer;
         break;
-    case 0:
-        var_r4 = temp_r0;
+    case SAVE_KIND_GAME:
+        creation = buffer;
         break;
-    case 1:
-        var_r4 = temp_r0;
+    case SAVE_KIND_RECORD:
+        creation = buffer;
         break;
     }
-    DoNothing_0202d8d8(var_r4);
-    if (var_r4 != 0) {
-        if ((IsCreationHeaderValid(var_r4) != 0) && (IsCreationHeaderChecksumValid(var_r4, arg0 + 0x4BA80) != 0) && (IsCreationBodyChecksumValid(var_r4, arg0 + 0x39FB4) != 0)) {
-            var_r5 = 1;
+    DoNothing_0202d8d8(creation);
+    if (creation != 0) {
+        if ((IsCreationHeaderValid(creation) != 0) && (IsCreationHeaderChecksumValid(creation, scene + CHECKSUM_WORK) != 0) && (IsCreationBodyChecksumValid(creation, scene + TRANSFER_BUFFER) != 0)) {
+            valid = 1;
         } else {
-            var_r5 = 0;
+            valid = 0;
         }
     }
-    return var_r5;
+    return valid;
 }
 
-void ParseAndCheckTransferDateAt15(s32 arg0, s32 arg1) {
-    s32 sp8;
-    s32 sp4;
-    s32 sp0;
+/* Whether the second date in a store file's name
+ * ("TH000_000_0000-00-00_|0000-00-00") is today or still to come. */
+void IsFileEndNotPassed(s32 scene, s32 fileName) {
+    s32 year;
+    s32 month;
+    s32 day;
 
-    sp8 = 0;
-    sp4 = 0;
-    sp0 = 0;
-    ParseTransferDate(&sp8, &sp4, &sp0, arg1 + 0x15);
-    IsValidTransferDate(arg0, sp8, sp4, sp0);
+    year = 0;
+    month = 0;
+    day = 0;
+    ParseDateText(&year, &month, &day, fileName + CENTER_FILE_END_DATE);
+    IsDateNotPassed(scene, year, month, day);
 }
-

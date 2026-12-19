@@ -8,43 +8,47 @@
 #define StopSoundEffect target_02005bb0
 #define PlayMusicOnce target_02005f30
 #define PlaySoundEffect target_02005ba4
-#define gMakerMaticKind target_021a2c34
-#define gGraphicsColorPage target_021a2bb4
-#define gGraphicsLastTool target_020c0b5c
-#define gGraphicsEditColor target_021a2b78
-#define gMakerMaticCallbacks target_021e5540
-#define MoveDisplayObjectTo target_0200f084
-#define StartDisplayFade target_02012198
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/save.h"
+#include "wwdiy/makermatic.h"
+
 extern "C" {
-extern u8 gSaveManagerHigh[], gSound[], target_021a33da[], target_0219f010[];
-extern unsigned gSaveFlags;
-extern int gMakerMaticKind, gGraphicsColorPage;
-extern short gGraphicsLastTool, gGraphicsEditColor;
-extern MemberCallbackRecord gMakerMaticCallbacks[];
-void ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int), ResetMenuSoundState(u8 *, int),
-    StopSoundEffect(u8 *, int), PlayMusicOnce(u8 *, int), PlaySoundEffect(u8 *, short),
-    MoveDisplayObjectTo(u8 *, int, int, int, int), StartDisplayFade(u8 *, int, int, int, int);
+extern u8 gSaveManagerHigh[], gSound[];
+extern unsigned gSaveFlags; /* SaveRecord.flags */
+void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int state, int),
+    ResetMenuSoundState(u8 *, int fadeFrames), StopSoundEffect(u8 *, int),
+    PlayMusicOnce(u8 *, int sequence), PlaySoundEffect(u8 *, short);
 }
 
-extern "C" void ToggleMakerMaticMusic(u8 *s, u8 *b) {
-    unsigned *setting = &gSaveFlags;
-    bool mute = !(*setting & 2);
-    ShowButtonStateAndPlaySound(s, b, 0, mute ? 3 : 2, 0);
-    if (mute != ((*setting & 2) != 0)) {
-        gSaveManagerHigh[0xb08] = 1;
-        unsigned opts = gSaveFlags;
-        opts &= ~2;
-        opts |= mute << 1;
-        gSaveFlags = opts;
+/* SaveManagerHigh.dirty; written through the struct the compiler orders the
+ * loads around it differently. */
+#define SAVE_DIRTY gSaveManagerHigh[0xb08]
+/* SaveRecord.flags bit 1: the MakerMatic's music is off. */
+#define SAVE_FLAG_MAKER_MUSIC_OFF 2
+/* The music button's states, by what the press does. */
+#define BUTTON_TURNED_ON 2
+#define BUTTON_TURNED_OFF 3
+#define SOUND_MUSIC_ON 313
+
+/* The music button of the category screen (MAKERMATIC_CATEGORY_MUSIC):
+ * switches the MakerMatic's music on or off, keeps the choice in the save
+ * record and marks the save as changed. */
+extern "C" void ToggleMakerMaticMusic(MakerMatic *scene, MakerMaticSprite *button) {
+    unsigned *flags = &gSaveFlags;
+    bool mute = !(*flags & SAVE_FLAG_MAKER_MUSIC_OFF);
+    ShowButtonStateAndPlaySound(scene, button, 0, mute ? BUTTON_TURNED_OFF : BUTTON_TURNED_ON, 0);
+    if (mute != ((*flags & SAVE_FLAG_MAKER_MUSIC_OFF) != 0)) {
+        SAVE_DIRTY = 1;
+        unsigned changed = gSaveFlags;
+        changed &= ~SAVE_FLAG_MAKER_MUSIC_OFF;
+        changed |= mute << 1;
+        gSaveFlags = changed;
     }
-    if (*setting & 2) {
-        ResetMenuSoundState(gSound, 16);
-        StopSoundEffect(s + 0x2265c, 0);
+    if (*flags & SAVE_FLAG_MAKER_MUSIC_OFF) {
+        ResetMenuSoundState(gSound, MAKERMATIC_MUSIC_FADE_FRAMES);
+        StopSoundEffect(scene->sounds[1], 0);
     } else {
-        PlayMusicOnce(gSound, 336);
-        PlaySoundEffect(s + 0x2265c, 313);
+        PlayMusicOnce(gSound, MAKERMATIC_MUSIC_CATEGORY);
+        PlaySoundEffect(scene->sounds[1], SOUND_MUSIC_ON);
     }
 }

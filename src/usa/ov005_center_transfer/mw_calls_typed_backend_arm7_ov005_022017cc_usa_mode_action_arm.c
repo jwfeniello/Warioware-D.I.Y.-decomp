@@ -1,22 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ClearGlobalFlagD3AndCall ov005_022017cc_usa_mode_action
+#define EndSavingWindow ov005_022017cc_usa_mode_action
 #define CancelPromptWindow target_020387d4
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
-
-typedef int bool;
-typedef unsigned char undefined;
-
-extern u8 target_0219f010[];
+#include "wwdiy/center_exchange.h"
+extern unsigned char target_0219f010[];
 extern void CancelPromptWindow();
+#define SAVE_IN_PROGRESS 0xd3
 
-void ClearGlobalFlagD3AndCall(undefined * slot_0)
-
+/* The saving window's animation has finished: closes the window. */
+void EndSavingWindow(CenterScene *scene)
 {
 
-  
-  (*(u8 *)(target_0219f010+0xd3)) = 0;
-  CancelPromptWindow(slot_0);
+  (*(unsigned char *)(target_0219f010+SAVE_IN_PROGRESS)) = 0;
+  CancelPromptWindow(scene);
   return;
 }

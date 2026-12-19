@@ -1,60 +1,62 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferTimeRemaining ov005_021efc98_usa_GetTransferTimeRemaining
+#define GetChallengeTimeLeft ov005_021efc98_usa_GetTransferTimeRemaining
+#define ReadChallengeDate target_021efdc0
 #define MemClear target_020b68d0
-#define ReadTransferDateField target_021efdc0
-#define DaysBetweenTransferDates target_021de5a8
+#define CountDaysBetween target_021de5a8
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center.h"
 struct Date {
-  int year, month, day;
+    int year, month, day;
 };
+enum { CONTEST_ENTRY_END = 1 };    /* a field of ReadChallengeDate */
 extern "C" {
-extern u8 *target_021a2b90;
+extern CenterWork *gCenterWork;
 void MemClear(void *, int),
-    ReadTransferDateField(u8 *, int, int *, int *, int *, const char *);
-int DaysBetweenTransferDates(int, int, int, int, int, int);
+    ReadChallengeDate(CenterScene *, int field, int *year, int *month, int *day,
+                          const char *contestText);
+int CountDaysBetween(int, int, int, int, int, int);
 }
 
-extern "C" void GetTransferTimeRemaining(u8 *s, int *days,
-                                                            int *hours,
-                                                            int *minutes,
-                                                            const char *entry) {
-  Date end, start;
-  MemClear(&end, 12);
-  MemClear(&start, 12);
-  int d = 0;
-  int h = 0;
-  int m = 0;
-  ReadTransferDateField(s, 1, &end.year, &end.month, &end.day, entry);
-  start.year = *(int *)(target_021a2b90 + 0x754) + 2000;
-  start.month = *(int *)(target_021a2b90 + 0x758);
-  start.day = *(int *)(target_021a2b90 + 0x75c);
-  int delta = DaysBetweenTransferDates(start.year, start.month, start.day, end.year,
-                              end.month, end.day);
-  int hr = 23 - *(int *)(target_021a2b90 + 0x764);
-  int mn = 60 - *(int *)(target_021a2b90 + 0x768);
-  if (mn >= 60) {
-    hr++;
-    mn = 0;
-  }
-  if (hr >= 24) {
-    hr = 0;
-    mn = 0;
-    delta++;
-  }
-  if (!delta && !hr && !mn)
-    delta = -1;
-  if (delta >= 0) {
-    d = delta;
-    h = hr;
-    m = mn;
-  }
-  if (d >= 100)
-    d = 99;
-  if (days)
-    *days = d;
-  if (hours)
-    *hours = h;
-  if (minutes)
-    *minutes = m;
+/* Days, hours and minutes until the design challenge closes (midnight after
+ * the end date in its text); all 0 once it is over. Days stop at 99. */
+extern "C" void GetChallengeTimeLeft(CenterScene *scene, int *days, int *hours,
+                                         int *minutes, const char *contestText) {
+    Date end, today;
+    MemClear(&end, sizeof(end));
+    MemClear(&today, sizeof(today));
+    int daysLeft = 0;
+    int hoursLeft = 0;
+    int minutesLeft = 0;
+    ReadChallengeDate(scene, CONTEST_ENTRY_END, &end.year, &end.month, &end.day, contestText);
+    today.year = gCenterWork->year + CENTER_YEAR_BASE;
+    today.month = gCenterWork->month;
+    today.day = gCenterWork->day;
+    int dayDelta = CountDaysBetween(today.year, today.month, today.day, end.year,
+                                            end.month, end.day);
+    int hour = 23 - gCenterWork->hour;
+    int minute = 60 - gCenterWork->minute;
+    if (minute >= 60) {
+        hour++;
+        minute = 0;
+    }
+    if (hour >= 24) {
+        hour = 0;
+        minute = 0;
+        dayDelta++;
+    }
+    if (!dayDelta && !hour && !minute)
+        dayDelta = -1;
+    if (dayDelta >= 0) {
+        daysLeft = dayDelta;
+        hoursLeft = hour;
+        minutesLeft = minute;
+    }
+    if (daysLeft >= 100)
+        daysLeft = 99;
+    if (days)
+        *days = daysLeft;
+    if (hours)
+        *hours = hoursLeft;
+    if (minutes)
+        *minutes = minutesLeft;
 }

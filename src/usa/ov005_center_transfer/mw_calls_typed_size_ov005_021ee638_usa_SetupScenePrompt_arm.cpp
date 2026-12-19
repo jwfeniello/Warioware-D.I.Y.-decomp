@@ -1,37 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupScenePrompt_021ee638 ov005_021ee638_usa_SetupScenePrompt
-#define GetTransferRecordInPair target_021ed528
-#define ClearTransferPromptIfIdle target_021fc6c4
-#define ShowTransferMenuPrompt target_021fcb2c
-#define RouteTransferPrompt target_02200620
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
-#define ShowPromptSingleA target_02038514
+#define FinishCrateDelete ov005_021ee638_usa_SetupScenePrompt
 #define gNoCallback target_020bfc00
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define GetOpenCrateSlot target_021ed528
+#define StopStepAndLock target_021fc6c4
+#define ShowWindowText target_021fcb2c
+#define ShowPendingWifiError target_02200620
+#define ShowPromptSingleA target_02038514
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern u8 target_021a2b80[];
-extern u8 target_021a2bd0[];
-extern MemberCallbackRecord target_02204fa0[];
-extern MemberCallbackRecord target_022052c8[];
-u8 *GetTransferRecordInPair(u8 *, int, int);
-int ClearTransferPromptIfIdle(u8 *);
-void ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *);
-int RouteTransferPrompt(u8 *, MemberCallbackRecord, MemberCallbackRecord);
+extern int gCenterCrateKind;
+extern int gCenterCrateSlot;
+extern SceneCallback gNoCallback, gCenterSteps[];
+extern SceneCallback gCenterStepLeaveCrateOffline_2;
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
+int StopStepAndLock(CenterScene *);
+void ShowWindowText(CenterScene *, int text, void *window, void *frame);
+int ShowPendingWifiError(CenterScene *, SceneCallback offline, SceneCallback retry);
+void ShowPromptSingleA(CenterScene *, SceneCallback, SceneCallback);
 }
-extern "C" void SetupScenePrompt_021ee638(u8 *editor) {
-  if (ClearTransferPromptIfIdle(editor) != 0)
-    return;
-  if (RouteTransferPrompt(editor, target_022052c8[0], target_02204fa0[110]) != 0)
-    return;
-  u8 *selectedResource = GetTransferRecordInPair(editor, *(int *)(target_021a2b80),
-                                         *(int *)(target_021a2bd0));
-  *(int *)(selectedResource + 0x8) = 0;
-  ShowTransferMenuPrompt(editor, GetMessageString(gMessageBank, 458816),
-                  editor + 0x28610, editor + 0x28b4c);
-  MemberCallbackRecord pos0;
-  pos0 = target_02204fa0[109];
-  pos0.encodedThisAdjustment -= 112;
-  ShowPromptSingleA(editor, pos0, gNoCallback);
+
+/* The product is deleted from the crate: "Crate is now empty." (0x070040). */
+extern "C" void FinishCrateDelete(CenterScene *scene) {
+    if (StopStepAndLock(scene) != 0)
+        return;
+    if (ShowPendingWifiError(scene, gCenterStepLeaveCrateOffline_2,
+                            gCenterSteps[CENTER_STEP_RESUME_CRATE_PAGE]) != 0)
+        return;
+    CenterCrateSlot *record = GetOpenCrateSlot(scene, gCenterCrateKind, gCenterCrateSlot);
+    record->filled = 0;
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x40)),
+                           &scene->control28610, &scene->baseWindow1);
+    SceneCallback onClose;
+    onClose = gCenterSteps[CENTER_STEP_REFRESH_CRATE_AFTER_DELETE];
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptSingleA(scene, onClose, gNoCallback);
 }

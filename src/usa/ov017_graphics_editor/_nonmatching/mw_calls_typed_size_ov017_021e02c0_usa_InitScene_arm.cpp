@@ -107,7 +107,7 @@
 #define LoadBackgroundBehindObject target_021f2a18
 #define RenderPreviousFrameOnionSkin target_021f2aa4
 #define DrawSelectionFrame target_021f2d0c
-#define DrawGraphicsCanvasBorder target_021f311c
+#define ShowEditedImageOnSubScreen target_021f311c
 #define PlaceColorMark target_021f35e0
 #define UpdateFrameIndicator target_021f3720
 #define UpdateFrameAddDeleteButtons target_021f37f0
@@ -261,7 +261,7 @@ extern "C" s32 DrawEditedAnimationName(...);
 extern "C" s32 LoadBackgroundBehindObject(...);
 extern "C" s32 RenderPreviousFrameOnionSkin(...);
 extern "C" s32 DrawSelectionFrame(...);
-extern "C" s32 DrawGraphicsCanvasBorder(...);
+extern "C" s32 ShowEditedImageOnSubScreen(...);
 extern "C" s32 PlaceColorMark(...);
 extern "C" s32 UpdateFrameIndicator(...);
 extern "C" s32 UpdateFrameAddDeleteButtons(...);
@@ -1231,7 +1231,7 @@ extern "C" void InitGraphicsEditorScene(void *scene) {
     editor->targetScrollY = (s32) ((s32) (height + (height >> 0x1F)) >> 1);
     ClampCanvasScrollAndUpdateArrows(scene);
     DrawSelectionFrame(scene);
-    DrawGraphicsCanvasBorder(scene);
+    ShowEditedImageOnSubScreen(scene);
     switch (gGraphicsEditTarget) {
     default:
         break;

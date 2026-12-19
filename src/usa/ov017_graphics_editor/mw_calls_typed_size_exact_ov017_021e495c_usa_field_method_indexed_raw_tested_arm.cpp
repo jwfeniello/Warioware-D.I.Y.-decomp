@@ -82,7 +82,7 @@ void DrawScaledTileMask(void *p, s32 a, s32 b, s32 c, s32 d);
 void SetSpriteAnimationIndex(void *p, s16 v);
 void MapTileLayerToBg(void *p, s32 x, s32 y, s32 a, s32 b, s32 c, s32 d);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *editor);
-void target_021f311c(GraphicsEditor *editor); /* DrawGraphicsCanvasBorder in the differential sources */
+void target_021f311c(GraphicsEditor *editor); /* ShowEditedImageOnSubScreen in the differential sources */
 void SetZoomLevelIcon(GraphicsEditor *editor);
 }
 

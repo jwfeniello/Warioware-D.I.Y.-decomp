@@ -1,20 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdatePendingTransferPrompt ov005_021e4c8c_usa_UpdatePendingTransferPrompt
-#define InitializeTransferChannel target_021ff3b8
-#define ConfigureTransferPrompt target_021fff34
+#define StartWiiSearch ov005_021e4c8c_usa_UpdatePendingTransferPrompt
+#define OpenLink target_021ff3b8
+#define WatchLink target_021fff34
 /* NAMES END */
-typedef unsigned char u8;
-class Listener;
-typedef void (Listener::*Callback)();
-extern "C" {
-extern Callback target_02205fa0[];
-void InitializeTransferChannel(u8 *), ConfigureTransferPrompt(u8 *, int, int, Callback);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void UpdatePendingTransferPrompt(u8 *s) {
-  InitializeTransferChannel(s);
-  if (**(u8 **)(s + 0x28e7c)) {
-    ConfigureTransferPrompt(s, 1, 0, target_02205fa0[51]);
-    *(Callback *)(s + 0x2588) = target_02205fa0[50];
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kResumeConnectMenu gCenterSteps2[51]  /* 021e506c */
+#define kConnectToWii gCenterSteps2[50]  /* 021e4d00 */
+extern "C" void OpenLink(CenterScene *);
+
+/* Step: makes the link ready and starts looking for a Wii. A lost link
+ * brings the first menu back. */
+extern "C" void StartWiiSearch(CenterScene *scene) {
+  OpenLink(scene);
+  if (scene->link->connected) {
+    WatchLink(scene, 1, 0, kResumeConnectMenu);
+    scene->requestStep = kConnectToWii;
   }
 }

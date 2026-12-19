@@ -1,10 +1,10 @@
+/* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SlidePreviewPanelDown ov019_02204f40_usa_point_update
 #define PushShownMotionKeyframe target_0200d75c
 #define gMicrogameEditorCallbacks target_0220b5e0
 #define ClearMotion target_0200d814
 /* NAMES END */
-/* WarioWare D.I.Y., ARM946E-S. */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;

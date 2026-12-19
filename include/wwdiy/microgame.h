@@ -167,7 +167,7 @@ typedef struct SoundQueue {
 // MicrogameDisplay layout in microgame_engine.h) fills the slots with:
 // 0 and 1 the destructors (DestructMicrogameDisplay, DeleteMicrogameDisplay),
 // 2 InitMicrogameDisplay (loads its palettes and buffers), 3
-// ResetMicrogameDisplay (resets the effects), 4 AnimateSceneChildSprites,
+// ResetMicrogameDisplay (resets the effects), 4 PrepareConfettiFall,
 // 5 PauseMicrogameDisplay, 6 ResumeMicrogameDisplay, 7
 // SetMicrogameDisplayTempo, 8 UpdateSceneFlashAndShake, 9
 // DrawMicrogameDisplayBackground (draws the background), 10 DrawMicrogameDisplayObject,

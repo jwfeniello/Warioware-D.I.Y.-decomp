@@ -1,43 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SizeTransferScrollThumb ov005_021f6de4_usa_SizeTransferScrollThumb
-#define PositionTransferScrollRows target_021f6f20
+#define SizeStoreScrollThumb ov005_021f6de4_usa_SizeTransferScrollThumb
+#define gCenterStoreCells target_02203af0
+#define gCenterSteps target_02204fa0
+#define PlaceStoreScrollThumb target_021f6f20
 /* NAMES END */
-typedef unsigned char u8;
-struct Scroll {
-  int mode;
-  u8 pad[0x30];
-  int count, total;
-  u8 rest[0xa0 - 0x3c];
-  int size, segments, origins[9], range;
-};
-struct State {
-  u8 pad[0xf64];
-  Scroll list;
-};
+#include "wwdiy/center.h"
 extern "C" {
-extern State *target_021a2b90;
-extern signed char target_02203af0[];
-extern int target_02204fa0[], target_02204fa8;
-void PositionTransferScrollRows(u8 *);
+extern CenterWork *gCenterWork;
+extern signed char gCenterStoreCells[]; /* rows or games on the screen: {6, 3, 4} */
+/* The smallest thumb, 8 pixels. The code compares with it through the step
+ * table's symbol, which it lies 8 bytes after. */
+extern int gCenterSteps[], target_02204fa8;
+void PlaceStoreScrollThumb(CenterScene *);
 }
 
-extern "C" void SizeTransferScrollThumb(u8 *s) {
-  State *state = target_021a2b90;
-  Scroll *p = &state->list;
-  int ratio =
-      p->count <= 1 ? 4096 : (target_02203af0[p->mode] << 12) / p->total;
-  int size = ratio * (state->list.mode == 2 ? 36 : 71) / 4096;
-  int *selected = target_02204fa0[2] < size ? &size : &target_02204fa8;
-  p->size = *selected;
-  p->segments = p->size / 8;
-  int remain = p->size;
-  int start = target_021a2b90->list.mode == 2 ? 113 : 78;
-  for (int i = 0; i < p->segments + 1; i++) {
-    p->origins[i] = remain >= 8 ? start + i * 8 : start + remain + (i - 1) * 8;
-    remain -= 8;
-  }
-  for (int i = p->segments + 1; i < 9; i++)
-    p->origins[i] = p->origins[p->segments];
-  p->range = 141 - p->origins[8];
-  PositionTransferScrollRows(s);
+/* Sizes the scroll bar's thumb to the part of the list that is on the
+ * screen: whole pieces of 8 pixels from the top and a last one that
+ * overlaps them; unused pieces lie on the last. */
+extern "C" void SizeStoreScrollThumb(CenterScene *scene) {
+    CenterWork *work = gCenterWork;
+    CenterStore *store = &work->store;
+    int part = store->rowCount <= 1 ? 4096 : (gCenterStoreCells[store->tab] << 12) / store->itemCount;
+    int size = part * (work->store.tab == CENTER_TAB_THEMES ? 36 : 71) / 4096;
+    int *height = gCenterSteps[2] < size ? &size : &target_02204fa8;
+    store->thumbHeight = *height;
+    store->thumbSegments = store->thumbHeight / 8;
+    int remain = store->thumbHeight;
+    int top = gCenterWork->store.tab == CENTER_TAB_THEMES ? 113 : 78;
+    for (int i = 0; i < store->thumbSegments + 1; i++) {
+        store->thumbY[i] = remain >= 8 ? top + i * 8 : top + remain + (i - 1) * 8;
+        remain -= 8;
+    }
+    for (int i = store->thumbSegments + 1; i < 9; i++)
+        store->thumbY[i] = store->thumbY[store->thumbSegments];
+    store->thumbRange = 141 - store->thumbY[8];
+    PlaceStoreScrollThumb(scene);
 }

@@ -10,7 +10,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define DrawSelectionFrame target_021f2d0c
-#define DrawGraphicsCanvasBorder target_021f311c
+#define ShowEditedImageOnSubScreen target_021f311c
 #define UpdateGraphicsMenuObjects target_021f3ae8
 #define SetZoomLevelIcon target_021f3518
 #define SetControlVisibility target_0200ea20
@@ -25,7 +25,7 @@ int GetObjectArtFrameCount(u8 *, int, int); /* frame count */
 void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, int, int), PlaySoundEffect(GraphicsSound *, int),
     ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
     ClampCanvasScrollAndUpdateArrows(GraphicsEditor *),
-    DrawSelectionFrame(GraphicsEditor *), DrawGraphicsCanvasBorder(GraphicsEditor *), UpdatePlayButtonIcon(GraphicsEditor *, int),
+    DrawSelectionFrame(GraphicsEditor *), ShowEditedImageOnSubScreen(GraphicsEditor *), UpdatePlayButtonIcon(GraphicsEditor *, int),
     UpdateGraphicsMenuObjects(GraphicsEditor *, int), SetZoomLevelIcon(GraphicsEditor *),
     SetControlVisibility(GraphicsWidget *, int);
 }
@@ -50,7 +50,7 @@ extern "C" void ToggleAnimationPlayback(GraphicsEditor *editor,
   editor->playerList.timer = -32768;
   ClampCanvasScrollAndUpdateArrows(editor);
   DrawSelectionFrame(editor);
-  DrawGraphicsCanvasBorder(editor);
+  ShowEditedImageOnSubScreen(editor);
   UpdatePlayButtonIcon(editor, 0);
   UpdateGraphicsMenuObjects(editor, 0);
   SetZoomLevelIcon(editor);

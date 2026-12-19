@@ -154,7 +154,7 @@ Thunk_ShowCreationModeControl_021ea13c kind:function(arm,size=0x10) addr:0x021ea
 Thunk_DestructCreationModeScene_021ea14c kind:function(arm,size=0x10) addr:0x021ea14c
 Thunk_DeletingDestructCreationModeScene_021ea15c kind:function(arm,size=0x10) addr:0x021ea15c
 Thunk_DestructCreationModeScene_021ea16c kind:function(arm,size=0x10) addr:0x021ea16c
-data_ov012_021ea19c kind:data(any) addr:0x021ea19c
+gSongOverviewMarkAnimations kind:data(any) addr:0x021ea19c
 data_ov012_021ea1a8 kind:data(any) addr:0x021ea1a8
 data_ov012_021ea1b4 kind:data(any) addr:0x021ea1b4
 data_ov012_021ea1c8 kind:data(any) addr:0x021ea1c8

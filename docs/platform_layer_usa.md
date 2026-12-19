@@ -80,7 +80,7 @@ before them, so their area is a best guess.
 | routine | `TP_WaitBusy` | 2 | 1 |
 | routine | `GetSharedMicWord` | 1 | 1 |
 | routine | `GetTouchStateField10` | 1 | 1 |
-| routine | `InitPxiSubsystemOnce` | 1 | 1 |
+| routine | `RTC_Init` | 1 | 1 |
 | routine | `MIC_Init` | 1 | 1 |
 | routine | `MIC_StopAutoSampling` | 1 | 1 |
 | routine | `PM_GetBackLight` | 1 | 1 |
@@ -141,7 +141,7 @@ before them, so their area is a best guess.
 | routine | `FS_SeekFile` | 1 | 1 |
 | routine | `FS_UnloadOverlay` | 1 | 1 |
 | routine | `FileReadAsync` | 1 | 1 |
-| routine | `InitFileSystemOnce` | 1 | 1 |
+| routine | `FS_Init` | 1 | 1 |
 | routine | `WaitCardCommand` | 1 | 1 |
 
 ## memory

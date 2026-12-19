@@ -1,58 +1,47 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferModePrompt_Slot11 ov005_021e414c_usa_point_update
-#define gNoCallback target_020bfc00
+#define GoBackInNotice ov005_021e414c_usa_point_update
+#define gCenterStepCloseWirelessNotice_2 target_02206198
+#define SetCenterStep target_021fc004_a2268080218
+#define StartCenterFadeOut target_0220276c_a1051944562
+#define ShowTopNotice target_0220356c
+#define SetFooterButton target_0220185c
 #define StartMotionDelay target_0200f274
-#define SetTransferSlotEnabled target_0220185c
-#define ShowTransferModeIndicator target_0220356c
-#define SetTransferPromptCallback target_021fc004_a2268080218
-#define ConfigureTransferTransition target_0220276c_a1051944562
+#define gNoCallback target_020bfc00
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_02206198;
-void StartMotionDelay(void *, u16);
-void SetTransferSlotEnabled(void *, s32, s32, s32);
-void ShowTransferModeIndicator(void *, s32, s32);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepCloseWirelessNotice_2;
+extern void SetCenterStep(CenterScene *scene, int set, SceneCallback step);
+extern void StartCenterFadeOut(CenterScene *scene, SceneCallback done, int slow, int top, int touch);
+#define kShowPreviousNoticePage gCenterSteps[86]  /* 021e43f4 */
+#define kCloseWirelessNotice gCenterStepCloseWirelessNotice_2  /* 021e44b0 */
+void ShowTopNotice(CenterScene *scene, int shown, int wireless);
 
-void ShowTransferModePrompt_Slot11(void *arg0) {
-    extern void SetTransferPromptCallback(void *, s32, Copy2);
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_c;
-    M2C_UNK outgoing_8;
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-    s32 temp_r2;
-    void *var_r3;
+/* "Back" in the notice, both the footer button and the one of the second
+ * page: on the second page the first one again, after 8 frames; on the
+ * first page closes the notice. */
+void GoBackInNotice(CenterScene *scene) {
+    SceneList *control;
 
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x25E0) > 0) {
-        SetTransferSlotEnabled(arg0, 0xB, 0, 0);
-        var_r3 = arg0;
-        if (arg0 != NULL) {
-            var_r3 = arg0 + 0x38;
+    if (scene->noticePage > 0) {
+        SetFooterButton(scene, CENTER_BUTTON_STAMP_OK, 0, 0);
+        control = (SceneList *)scene;
+        if (scene != 0) {
+            control = &scene->base.control;
         }
-        M2C_FIELD(arg0, void **, 0x2684) = var_r3;
-        StartMotionDelay(arg0 + 0x262C, 8U);
+        scene->root.receiver = control;
+        StartMotionDelay(&scene->root, 8U);
         {
-            struct Point { s32 x, y; } point;
-            point.x = M2C_FIELD(&target_02204fa0, s32 *, 0x2B0);
-            point.y = M2C_FIELD(&target_02204fa0, s32 *, 0x2B4) - 0x70;
-            *(struct Point *)&(M2C_FIELD(arg0, s32 *, 0x26E0)) = point;
+            SceneCallback done;
+            done.words[0] = kShowPreviousNoticePage.words[0];
+            done.words[1] = kShowPreviousNoticePage.words[1] - SCENE_CALLBACK_ADJUST;
+            scene->root.done = done;
         }
-        M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) | 0x80);
+        scene->root.flags |= SCENE_CONTROL_LOCKED;
         return;
     }
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02206198, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    ShowTransferModeIndicator(arg0, 0, 1);
+    StartCenterFadeOut(scene, kCloseWirelessNotice, 1U, 0, 1);
+    SetCenterStep(scene, 0, gNoCallback);
+    ShowTopNotice(scene, 0, 1);
 }

@@ -1,45 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTextEditorControls ov005_02202bcc_usa_ShowTextEditorControls
+#define OpenCenterKeyboard ov005_02202bcc_usa_ShowTextEditorControls
 #define SetControlVisibility target_0200ea20
 #define JumpObjectMotionToStart target_0200e47c
-#define SetTransferSlotEnabled target_0220185c
+#define SetFooterButton target_0220185c
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardPage target_0203b2b8
 #define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
-#define SetScrollValueBottom_021e3bd0 target_021e3bd0
-#define SetScrollValueTop target_021e3bb0
+#define SetKeyboardCancelAnimation target_021e3bd0
+#define SetKeyboardOkAnimation target_021e3bb0
 #define SetKeyboardText target_0203b350
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_exchange.h"
 extern "C" {
-void ResetKeyboardResult(u8 *), SetKeyboardPage(u8 *, int),
-    SetControlVisibility(u8 *, int), JumpObjectMotionToStart(u8 *), JumpObjectMotionForward(u8 *),
-    SetTransferSlotEnabled(u8 *, int, int, int), SetMotionReverse(u8 *, int),
-    SetScrollValueBottom_021e3bd0(u8 *, int), SetScrollValueTop(u8 *, int),
-    SetKeyboardText(u8 *, u8 *);
+void ResetKeyboardResult(Keyboard *), SetKeyboardPage(Keyboard *, int),
+    SetControlVisibility(void *, int), JumpObjectMotionToStart(MenuSprite *), JumpObjectMotionForward(MenuSprite *),
+    SetFooterButton(CenterScene *, int button, int shown, int atOnce), SetMotionReverse(MenuSprite *, int),
+    SetKeyboardCancelAnimation(Keyboard *, int),   /* cancelAnimation */
+    SetKeyboardOkAnimation(Keyboard *, int),               /* okAnimation */
+    SetKeyboardText(Keyboard *, unsigned char *);
 }
+#define ANIM_BLANK 170
 
-extern "C" void ShowTextEditorControls(
-    u8 *s, u8 *text, MemberCallbackRecord first, MemberCallbackRecord second,
-    u8 show, u8 hide) {
-  ResetKeyboardResult((*(u8 **)(s + 0x22bd8)));
-  SetKeyboardPage((*(u8 **)(s + 0x22bd8)), 0);
-  SetControlVisibility((*(u8 **)(s + 0x22bd8)), 1);
-  *(MemberCallbackRecord *)((*(u8 **)(s + 0x22bd8)) + 0xb630) = first;
-  *(MemberCallbackRecord *)((*(u8 **)(s + 0x22bd8)) + 0xb638) = second;
-  if (show) {
-    JumpObjectMotionToStart((*(u8 **)(s + 0x22bd8)) + 0xac30);
-    SetTransferSlotEnabled(s, 2, 1, 1);
+/* Opens the keyboard on the board with a starting text. `okShown` and
+ * `okHidden` say whether the footer's OK is there already; the keyboard's own
+ * OK and Cancel start blank (UseKeyboardButtons shows them later). */
+extern "C" void OpenCenterKeyboard(
+    CenterScene *scene, unsigned char *text, SceneCallback onOk, SceneCallback onCancel,
+    unsigned char okShown, unsigned char okHidden) {
+  ResetKeyboardResult(scene->keyboard);
+  SetKeyboardPage(scene->keyboard, 0);
+  SetControlVisibility(scene->keyboard, 1);
+  scene->keyboard->onConfirm = onOk;
+  scene->keyboard->onCancel = onCancel;
+  if (okShown) {
+    JumpObjectMotionToStart(&scene->keyboard->okButton);
+    SetFooterButton(scene, CENTER_BUTTON_OK, 1, 1);
   }
-  if (hide) {
-    JumpObjectMotionForward((*(u8 **)(s + 0x22bd8)) + 0xac30);
-    SetTransferSlotEnabled(s, 2, 0, 1);
+  if (okHidden) {
+    JumpObjectMotionForward(&scene->keyboard->okButton);
+    SetFooterButton(scene, CENTER_BUTTON_OK, 0, 1);
   }
-  JumpObjectMotionToStart((*(u8 **)(s + 0x22bd8)) + 0xada0);
-  SetMotionReverse((*(u8 **)(s + 0x22bd8)) + 0xada0, 1);
-  SetScrollValueBottom_021e3bd0((*(u8 **)(s + 0x22bd8)), 170);
-  SetScrollValueTop((*(u8 **)(s + 0x22bd8)), 170);
-  SetKeyboardText((*(u8 **)(s + 0x22bd8)), text);
-  SetControlVisibility(s + 0x6bec, 1);
+  JumpObjectMotionToStart(&scene->keyboard->cancelButton);
+  SetMotionReverse(&scene->keyboard->cancelButton, 1);
+  SetKeyboardCancelAnimation(scene->keyboard, ANIM_BLANK);
+  SetKeyboardOkAnimation(scene->keyboard, ANIM_BLANK);
+  SetKeyboardText(scene->keyboard, text);
+  SetControlVisibility(&scene->boardList, 1);
 }

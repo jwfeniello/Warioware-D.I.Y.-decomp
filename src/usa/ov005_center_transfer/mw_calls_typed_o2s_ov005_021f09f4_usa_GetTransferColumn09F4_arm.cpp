@@ -1,19 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferColumn09F4 ov005_021f09f4_usa_GetTransferColumn09F4
+#define GetWeeklyFileNumber ov005_021f09f4_usa_GetTransferColumn09F4
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" u8 *target_021a2b90;
+#include "wwdiy/center.h"
+extern "C" CenterWork *gCenterWork;
+/* The width of the columns before this one, read as a member's address. */
 struct Layout {
-  u8 pad[276];
-  u8 bytes[8];
+    u8 before[0x114];
+    u8 column[8];
 };
 
-extern "C" u8 *GetTransferColumn09F4(void *, int i) {
-  u8 *s = target_021a2b90;
-  u8 *p = 0;
-  p = ((Layout *)p)->bytes;
-  int count = *(int *)(s + 5576);
-  unsigned off = (unsigned)p * count + i * 1;
-  u8 *r = off + (s + 7768);
-  return r;
+/* The file number of weekly game `index` (the 5 of "WB005"). */
+extern "C" u8 *GetWeeklyFileNumber(CenterScene *scene, int index) {
+    CenterWork *work = gCenterWork;
+    u8 *width = 0;
+    width = ((Layout *)width)->column;
+    int count = work->store.weeklyCount;
+    unsigned offset = (unsigned)width * count + index * 1;
+    u8 *result = offset + work->store.weeklyData;
+    return result;
 }

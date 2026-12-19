@@ -1,79 +1,87 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferLocalClock ov005_02201128_usa_UpdateTransferLocalClock
-#define DaysInTransferMonth target_021de52c
+#define UpdateServerClock ov005_02201128_usa_UpdateTransferLocalClock
+#define GetDaysInMonth target_021de52c
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetByte31A9 target_0202648c
 /* NAMES END */
+#include "wwdiy/center_exchange.h"
 typedef unsigned U;
+/* CenterWork.date and time, with the types this code has. */
 struct Date {
   U year, month, day, weekday;
 };
 struct Time {
   U hour, minute, second;
 };
-struct Transfer {
+struct Clock {
   char pad[0x754];
   Date date;
   Time time;
 };
+#define gClock gCenterWork
+#define STORE_TIME_ZONE (-8)           /* Pacific Standard Time */
 extern "C" {
-extern Transfer *target_021a2b90;
-int GetTransferContext_020263b8(), Transfer_GetByte31A9(int), target_02216590(Date *, Time *),
-    DaysInTransferMonth(int, int);
+extern Clock *gClock;
+int GetTransferContext_020263b8(), Transfer_GetByte31A9(int worker), /* online */
+    target_02216590(Date *, Time *),   /* ov030, probably DWC_GetDateTime: the server's clock, UTC */
+    GetDaysInMonth(int year, int month);
 }
 
-extern "C" void UpdateTransferLocalClock() {
+/* Every frame while online: takes the date and time from the server and turns
+ * them from UTC into the store's time zone, over days, months and years. The
+ * dates of the NinSoft Store go by this clock, not by the system's. */
+extern "C" void UpdateServerClock() {
   if (Transfer_GetByte31A9(GetTransferContext_020263b8())) {
     Date date;
     Time time;
     if (target_02216590(&date, &time)) {
       {
-        Date *out = &target_021a2b90->date;
+        Date *out = &gClock->date;
         out->year = date.year;
         out->month = date.month;
         out->day = date.day;
         out->weekday = date.weekday;
       }
       {
-        Time *out = &target_021a2b90->time;
+        Time *out = &gClock->time;
         out->hour = time.hour;
         out->minute = time.minute;
         out->second = time.second;
       }
-      int hour = target_021a2b90->time.hour - 8;
-      while (target_021a2b90->time.minute >= 60) {
-        target_021a2b90->time.minute -= 60;
+      int hour = gClock->time.hour + STORE_TIME_ZONE;
+      while (gClock->time.minute >= 60) {
+        gClock->time.minute -= 60;
         ++hour;
       }
       while (hour >= 24) {
         hour -= 24;
-        target_021a2b90->date.day++;
-        if (target_021a2b90->date.day >
-            (U)DaysInTransferMonth(target_021a2b90->date.year + 2000,
-                               target_021a2b90->date.month)) {
-          target_021a2b90->date.day = 1;
-          ++target_021a2b90->date.month;
-          if (target_021a2b90->date.month > 12) {
-            target_021a2b90->date.month = 1;
-            ++target_021a2b90->date.year;
+        gClock->date.day++;
+        if (gClock->date.day >
+            (U)GetDaysInMonth(gClock->date.year + CENTER_YEAR_BASE,
+                               gClock->date.month)) {
+          gClock->date.day = 1;
+          ++gClock->date.month;
+          if (gClock->date.month > 12) {
+            gClock->date.month = 1;
+            ++gClock->date.year;
           }
         }
       }
       while (hour < 0) {
         hour += 24;
-        --target_021a2b90->date.day;
-        if (target_021a2b90->date.day < 1) {
-          --target_021a2b90->date.month;
-          if (target_021a2b90->date.month < 1) {
-            target_021a2b90->date.month = 12;
-            if (target_021a2b90->date.year)
-              target_021a2b90->date.year--;
+        --gClock->date.day;
+        if (gClock->date.day < 1) {
+          --gClock->date.month;
+          if (gClock->date.month < 1) {
+            gClock->date.month = 12;
+            if (gClock->date.year)
+              gClock->date.year--;
           }
-          target_021a2b90->date.day = DaysInTransferMonth(
-              target_021a2b90->date.year + 2000, target_021a2b90->date.month);
+          gClock->date.day = GetDaysInMonth(
+              gClock->date.year + CENTER_YEAR_BASE, gClock->date.month);
         }
       }
-      target_021a2b90->time.hour = hour;
+      gClock->time.hour = hour;
     }
   }
 }

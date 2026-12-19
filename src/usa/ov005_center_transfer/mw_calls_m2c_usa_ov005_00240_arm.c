@@ -1,32 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallCheckTransferRecordRequestTimeout ov005_021eaebc_usa_m2c
-#define IsTransferReceiveModeActive ov005_021ea9f4_usa_m2c
-#define SetGlobalStateAndChangeScene ov005_021ea7f0_usa_m2c
+#define ReadContestTextStep ov005_021eaebc_usa_m2c
+#define IsInStore ov005_021ea9f4_usa_m2c
+#define OpenWfcSettings ov005_021ea7f0_usa_m2c
+#define ReadContestText target_021eaec8
 #define RequestSceneMode target_02002298
-#define CheckTransferRecordRequestTimeout target_021eaec8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
+#include "wwdiy/center_calls.h"
  RequestSceneMode();
- CheckTransferRecordRequestTimeout();
-extern s32 target_020c0b78;
+ ReadContestText();
+extern int gCenterEntry;
+#define SCENE_MODE_WFC_SETTINGS 8
 
-void CallCheckTransferRecordRequestTimeout(void) {
-    CheckTransferRecordRequestTimeout();
+/* ReadContestText as a step. */
+void ReadContestTextStep(void) {
+    ReadContestText();
 }
 
-s32 IsTransferReceiveModeActive(void *arg0) {
-    if ((M2C_FIELD(arg0, u8 *, 0x25F5) != 0) && (M2C_FIELD(arg0, s32 *, 0x25E4) == 2) && (M2C_FIELD(arg0, s32 *, 0x25EC) == 1)) {
+/* Whether the NinSoft Store is open: its own sprites and buttons are
+ * loaded then. */
+int IsInStore(CenterScene *scene) {
+    if ((scene->inStore != 0) && (scene->connection == CENTER_CONNECTION_WFC) &&
+        (scene->wfcChoice == CENTER_WFC_STORE)) {
         return 1;
     }
     return 0;
 }
 
-void SetGlobalStateAndChangeScene(void *arg0) {
-    target_020c0b78 = 2;
-    RequestSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 8);
+/* "WFC Settings": the screen is dark; goes to the settings' scene, which
+ * returns to the Wi-Fi menu. */
+void OpenWfcSettings(CenterScene *scene) {
+    gCenterEntry = CENTER_ENTRY_WFC_SETTINGS;
+    RequestSceneMode((int)scene->base.manager, SCENE_MODE_WFC_SETTINGS);
 }
-

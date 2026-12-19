@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShutdownTransferScene ov005_021e0900_usa_ghidra_stack
+#define ShutDownCenterScene ov005_021e0900_usa_ghidra_stack
 #define FreeHeapLocked target_0200274c
 #define gSound target_020ca010
 #define gMpMgr target_021a2b34
@@ -7,51 +7,46 @@
 #define SetMasterVolume target_0200620c
 #define ShutDownMpSession target_0201db08
 #define AbortShelfLoad target_020402b8
-#define ReleaseTransferSceneResources target_021e0aa8
-#define InspectRelease target_021e3c58
-#define ClearSceneSlots target_021e3e18
+#define ReleaseCenterNetwork target_021e0aa8
+#define FreeCenterScreen target_021e3c58
+#define FreeCenterSprites target_021e3e18
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern u8 target_020c0b78[];
-extern u8 gSound[];
-extern u8 target_0219f010[];
-extern u8 gMpMgr[];
+#include "wwdiy/center.h"
+extern int gCenterEntry;
+extern unsigned char gSound[];
+extern unsigned char target_0219f010[];    /* + 0xDC: the master volume */
+extern unsigned char gMpMgr[];
 extern void FreeHeapLocked();
 extern void StopSoundEffect();
 extern void SetMasterVolume();
 extern void ShutDownMpSession();
 extern void AbortShelfLoad();
-extern void ReleaseTransferSceneResources();
-extern void InspectRelease();
-extern void ClearSceneSlots();
+extern void ReleaseCenterNetwork();
+extern void FreeCenterScreen();
+extern void FreeCenterSprites();
 
-void ShutdownTransferScene(undefined *arg0)
-
+/* What both destructors do first: frees the screen, ends the sounds, the
+ * wireless and a load that still runs. The network part goes too, unless
+ * the player only tries a product and will be back. */
+void ShutDownCenterScene(CenterScene *scene)
 {
-  InspectRelease(arg0);
-  StopSoundEffect(arg0 + 0x4bb80,0xf);
-  SetMasterVolume((undefined *)((u32)gSound),(*(s32 *)(target_0219f010+0xdc)),0);
-  ShutDownMpSession((*(u32 * *)gMpMgr));
-  AbortShelfLoad((int)(arg0 + 0x191f4));
-  ClearSceneSlots(arg0);
-  if (*(int *)(arg0 + 0x39fac) != 0) {
+  FreeCenterScreen(scene);
+  StopSoundEffect(scene->soundA, 0xf);
+  SetMasterVolume((void *)((unsigned int)gSound), (*(int *)(target_0219f010 + 0xdc)), 0);
+  ShutDownMpSession((*(unsigned int **)gMpMgr));
+  AbortShelfLoad((int)&scene->shelf);
+  FreeCenterSprites(scene);
+  if (scene->ownName != 0) {
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x39fac) = 0;
+    scene->ownName = 0;
   }
-  if (*(int *)(arg0 + 0x39fb0) != 0) {
+  if (scene->partnerName != 0) {
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x39fb0) = 0;
+    scene->partnerName = 0;
   }
-  if ((*(s32 *)target_020c0b78) == 3) {
-    ReleaseTransferSceneResources();
+  if (gCenterEntry == CENTER_ENTRY_START) {
+    ReleaseCenterNetwork();
     return;
   }
   return;
 }
-

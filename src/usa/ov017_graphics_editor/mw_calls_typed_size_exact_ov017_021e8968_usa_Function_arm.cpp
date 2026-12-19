@@ -11,6 +11,7 @@
 #define GetAnimationFrameCount target_0204f2b4
 #define AnimatePromptTextFromTable target_02037cf8
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -29,7 +30,7 @@ void AnimatePromptTextFromTable(GraphicsEditor *editor, u8 *obj, int a, int b);
 void PlaySoundEffect(GraphicsSound *p, int v);
 
 extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for DynamicCast */
-extern u8 target_020c0588[];
+extern u8 gTypeInfoCSprite[];
 extern u8 gPaintScreenCallbacks[]; /* member function pointer table */
 }
 
@@ -73,7 +74,7 @@ extern "C" void HandleGraphicsToolOptionButton(GraphicsEditor *editor, u8 *obj)
 
     if (FinishGraphicsToolStep_021f4ea4(editor) != 0)
         return;
-    button = (GraphicsWidget *)obj; if (obj != 0) button = (GraphicsWidget *)DynamicCast(obj, gTypeInfoCDisplayObject, target_020c0588, -1);
+    button = (GraphicsWidget *)obj; if (obj != 0) button = (GraphicsWidget *)DynamicCast(obj, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     ApplyGraphicsSelection(editor);
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;

@@ -7,13 +7,15 @@
 #define gMusicSong target_021a2c1c
 #define SetPromptLayout target_02038880
 #define ShowPromptPairAlt target_0203822c
-#define AnimatePromptText target_0203956c
+#define gArrangementCallbacks target_0220a244
+#define ShowTimedBarText target_0203956c
 #define SetSongTrackInstrument target_021f4d20
 #define SetSongTrackVolume target_021f4ca0
 #define SetSongTrackPan target_021f4ce0
 #define SetControlVisibility target_0200ea20
 #define PlaceDisplayObject target_0200ef44
 #define MoveDisplayObjectTo target_0200f084
+#define gSongSettingsLayout target_0220ad1c
 #define ShowMessageBarText target_02039324
 #define ResetInstrumentPickerSprites target_021deb10
 #define UploadDrumPreviewTiles target_021def24
@@ -40,7 +42,7 @@ extern "C" void SetPromptLayout(void *, s32, s32, s32, s32, s32, s32, s32, s32, 
                                 s32, s32, s32);
 extern "C" void ShowPromptPairAlt(void *, void *, Pt, Pt, Pt, Pt);
 extern "C" void ShowMessageBarText(void *, void *);
-extern "C" void AnimatePromptText(void *, void *, s32);
+extern "C" void ShowTimedBarText(void *, void *, s32);
 extern "C" void ResetInstrumentPickerSprites(void *);
 extern "C" void UploadDrumPreviewTiles(void *);
 extern "C" void MemCopyAsm(void *, void *, s32);
@@ -55,24 +57,24 @@ extern "C" void MoveDisplayObjectTo(void *, s32, s32, s32, s32);
 extern "C" void SlideHelpTextIn(void *);
 
 extern "C" u8 gMessageBank[];
-extern "C" u8 target_0220a244[];
+extern "C" u8 gArrangementCallbacks[];
 extern "C" MusicSong *gMusicSong;
 extern "C" u8 target_0220ae9e[];
 extern "C" u8 target_0220aea0[];
 extern "C" u8 target_0220b09e[];
 extern "C" u8 target_0220b0a0[];
-extern "C" u8 target_0220ad1c[];
+extern "C" u8 gSongSettingsLayout[];
 
 /* Track (0-3 melodic, 4 rhythm) whose setting is being changed. */
 #define TRACK F32(scene, 0x209ec)
 /* Which setting: 0 instrument (or drum kit), 1 volume, 2 pan. */
 #define SETTING_KIND F32(scene, 0x209f0)
 
-/* Point from the layout table target_0220a244, y shifted up by 0x70. */
+/* Point from the layout table gArrangementCallbacks, y shifted up by 0x70. */
 #define MKPT(p, off)                                    \
     do {                                                \
-        (p).x = F32(target_0220a244, (off));            \
-        (p).y = F32(target_0220a244, (off) + 4) - 0x70; \
+        (p).x = F32(gArrangementCallbacks, (off));            \
+        (p).y = F32(gArrangementCallbacks, (off) + 4) - 0x70; \
     } while (0)
 
 /* Sets the flag at 0x1c5d0 and the sprite at 0xddbc: animation 0xb0 placed
@@ -156,7 +158,7 @@ extern "C" void OpenTrackSettingPicker(u8 *scene)
         MKPT(p3, 0x260);
         ShowPromptPairAlt(scene, scene + 0x1a3d4, p0, p1, p2, p3);
         F32(scene, 0x209f8) = SETTING(pattern, TRACK, MUSIC_PATTERN_VOLUME_OFFSET);
-        AnimatePromptText(scene, GetMessageString(gMessageBank, F32(scene, 0x209f8) + 0x13004e), 0);
+        ShowTimedBarText(scene, GetMessageString(gMessageBank, F32(scene, 0x209f8) + 0x13004e), 0);
         v = F32(scene, 0x209f8);
         PlaceDisplayObject(scene + 0x1abdc, FS16(target_0220ae9e, v << 6), FS16(target_0220aea0, v << 6));
         SetSpriteAnimationIndex(scene + 0x1ae14, (s16)(F32(scene, 0x209f8) + 0x6a));
@@ -180,7 +182,7 @@ extern "C" void OpenTrackSettingPicker(u8 *scene)
         MKPT(p3, 0x218);
         ShowPromptPairAlt(scene, scene + 0x1b02c, p0, p1, p2, p3);
         F32(scene, 0x209fc) = SETTING(pattern, TRACK, MUSIC_PATTERN_PAN_OFFSET);
-        AnimatePromptText(scene, GetMessageString(gMessageBank, F32(scene, 0x209fc) + 0x130001), 0);
+        ShowTimedBarText(scene, GetMessageString(gMessageBank, F32(scene, 0x209fc) + 0x130001), 0);
         v = F32(scene, 0x209fc);
         PlaceDisplayObject(scene + 0x1b834, FS16(target_0220b09e, v << 6), FS16(target_0220b0a0, v << 6));
         FS16(scene, 0x1bb28) = FS16(scene + F32(scene, 0x209fc) * 0x170, 0x1b118);
@@ -217,8 +219,8 @@ extern "C" void OpenTrackSettingPicker(u8 *scene)
         TAIL();
         break;
     }
-    y = FS16(target_0220ad1c, 0x44);
-    x = FS16(target_0220ad1c, 0x42);
+    y = FS16(gSongSettingsLayout, 0x44);
+    x = FS16(gSongSettingsLayout, 0x42);
     MoveDisplayObjectTo(scene + 0xabec, x, y, 8, 4);
     MoveDisplayObjectTo(scene + 0xb114, x, (s16)(y + 0x20), 8, 4);
     F8(scene, 0x1c5d1) = 0;

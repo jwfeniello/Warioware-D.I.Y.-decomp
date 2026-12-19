@@ -1,41 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartTransferTransitionIfWidgetActive ov005_021e5418_usa_m2c_consensus_sweep_sp2p4_aggregate_s
-#define StartTransferPromptOption1 ov005_021e546c_usa_m2c_consensus_sweep_sp2p4_aggregate_s
-#define StartTransferPromptOption2 ov005_021e54cc_usa_m2c_consensus_sweep_sp2p4_aggregate_s
-#define QueueTransferRecordBuffers target_022024a8
-#define HandleTransferPromptChoiceState target_021fe940
-#define IsTransferWidgetActive target_02202b54
+#define SwapGameCatalogs ov005_021e5418_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define SwapRecordCatalogs ov005_021e546c_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define SwapComicCatalogs ov005_021e54cc_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define ExchangeCatalogs target_022024a8
+#define AreHandlesDone target_021fe940
+#define IsWindowOpen target_02202b54
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02205fa0;
-s32 HandleTransferPromptChoiceState(void *, s32, s32, s32);
-s32 IsTransferWidgetActive(void *);
-void QueueTransferRecordBuffers(void *, s32, s32, s32, u8);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kSwapRecordCatalogs gCenterSteps2[31]  /* 021e546c */
+#define kSwapComicCatalogs gCenterSteps2[30]  /* 021e54cc */
+#define kFinishCatalogSwap gCenterSteps2[29]  /* 021e5530 */
 
-void StartTransferTransitionIfWidgetActive(void *arg0) {
-    if (IsTransferWidgetActive(arg0) != 0) {
-        M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0xf8);
-        QueueTransferRecordBuffers(arg0, 0, 1, 1, 1U);
+/* Steps while "Exchanging catalogs... Please wait." is shown: the two DS
+ * systems send each other the headers of everything on their shelves, one
+ * kind after the other. */
+
+void SwapGameCatalogs(CenterScene *scene) {
+    if (IsWindowOpen(scene) != 0) {
+        scene->requestStep = kSwapRecordCatalogs;
+        ExchangeCatalogs(scene, SAVE_KIND_GAME, 1, 1, 1);
     }
 }
 
-void StartTransferPromptOption1(void *arg0) {
-    if (HandleTransferPromptChoiceState(arg0, 0, 1, 1) != 0) {
-        M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0xf0);
-        QueueTransferRecordBuffers(arg0, 1, 1, 1, 1U);
+void SwapRecordCatalogs(CenterScene *scene) {
+    if (AreHandlesDone(scene, 0, 1, 1) != 0) {
+        scene->requestStep = kSwapComicCatalogs;
+        ExchangeCatalogs(scene, SAVE_KIND_RECORD, 1, 1, 1);
     }
 }
 
-void StartTransferPromptOption2(void *arg0) {
-    if (HandleTransferPromptChoiceState(arg0, 0, 1, 1) != 0) {
-        M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0xe8);
-        QueueTransferRecordBuffers(arg0, 2, 1, 1, 1U);
+void SwapComicCatalogs(CenterScene *scene) {
+    if (AreHandlesDone(scene, 0, 1, 1) != 0) {
+        scene->requestStep = kFinishCatalogSwap;
+        ExchangeCatalogs(scene, SAVE_KIND_COMIC, 1, 1, 1);
     }
 }
-

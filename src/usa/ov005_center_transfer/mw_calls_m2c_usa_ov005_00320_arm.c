@@ -1,41 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallShowTransferSelectionPrompt ov005_021ed584_usa_m2c
-#define SelectTransferGridWidgetMode0 ov005_021ed590_usa_m2c
-#define ResetGlobalStateAndOpenPrompt ov005_021eec68_usa_m2c
-#define SelectTransferGridWidgetMode2 ov005_021ed5b0_usa_m2c
-#define SelectTransferGridWidgetMode1 ov005_021ed5a0_usa_m2c
-#define SelectTransferGridWidget target_021ee064
-#define ShowTransferSelectionPrompt target_021ee190
-#define OpenTransferredItemScene target_02202d18
+#define PressCrateBack ov005_021ed584_usa_m2c
+#define PressGameCrate ov005_021ed590_usa_m2c
+#define TryCrateItem ov005_021eec68_usa_m2c
+#define PressComicCrate ov005_021ed5b0_usa_m2c
+#define PressRecordCrate ov005_021ed5a0_usa_m2c
+#define SelectCrateSlot target_021ee064
+#define LeaveCratePage target_021ee190
+#define TryProduct target_02202d18
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/center.h"
+void SelectCrateSlot();
+void LeaveCratePage();
+void TryProduct();
+extern int gCenterEntry;        /* enum CenterEntry */
+extern int gCenterCrateKind;
 
- SelectTransferGridWidget();
- ShowTransferSelectionPrompt();
- OpenTransferredItemScene();
-extern s32 target_020c0b78;
-extern s32 target_021a2b80;
-
-void CallShowTransferSelectionPrompt(void) {
-    ShowTransferSelectionPrompt();
+/* The back button of an open crate. */
+void PressCrateBack(void) {
+    LeaveCratePage();
 }
 
-void SelectTransferGridWidgetMode0(void *arg0, s32 arg1) {
-    SelectTransferGridWidget(arg0, arg1, 0);
+/* The doors of the open crate, one function per kind: SelectCrateSlot finds
+ * which of the two was pressed. */
+void PressGameCrate(CenterScene *scene, MenuSprite *door) {
+    SelectCrateSlot(scene, door, SAVE_KIND_GAME);
 }
 
-void ResetGlobalStateAndOpenPrompt(M2C_UNK arg0) {
-    target_020c0b78 = 0;
-    OpenTransferredItemScene(arg0, target_021a2b80);
+/* "Try this out?" answered with yes, after the fade: plays the received
+ * game, record or comic in its own scene. */
+void TryCrateItem(CenterScene *scene) {
+    gCenterEntry = CENTER_ENTRY_WAREHOUSE;
+    TryProduct(scene, gCenterCrateKind);
 }
 
-void SelectTransferGridWidgetMode2(void *arg0, s32 arg1) {
-    SelectTransferGridWidget(arg0, arg1, 2);
+void PressComicCrate(CenterScene *scene, MenuSprite *door) {
+    SelectCrateSlot(scene, door, SAVE_KIND_COMIC);
 }
 
-void SelectTransferGridWidgetMode1(void *arg0, s32 arg1) {
-    SelectTransferGridWidget(arg0, arg1, 1);
+void PressRecordCrate(CenterScene *scene, MenuSprite *door) {
+    SelectCrateSlot(scene, door, SAVE_KIND_RECORD);
 }
-

@@ -1,145 +1,99 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferSlotAvailability ov005_021fcf48_usa_graphics_state
-#define SetTransferSlotEnabled target_0220185c
+#define UpdateShelfButtons ov005_021fcf48_usa_graphics_state
 #define gSaveWorkBuffer target_021a5d24
-#define IsCreationHeaderValid target_0202da58
+#define SetFooterButton target_0220185c
 #define IsCreationFromThisSave target_0202878c
+#define IsCreationHeaderValid target_0202da58
 #define GetShelfItemBit0 target_020400d8
-#define IsTransferReceiveModeActive target_021ea9f4
-#define IsTransferSendModeActive target_021fa288
+#define IsInStore target_021ea9f4
+#define IsInWarehouse target_021fa288
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
+extern CreationHeader gSaveWorkBuffer;
+int IsCreationFromThisSave(SaveRecord *, CreationHeader *, int);
+int IsCreationHeaderValid(CreationHeader *);
+int GetShelfItemBit0(int shelf, int slot);
+int IsInStore(CenterScene *);
+int IsInWarehouse(CenterScene *);
+void SetFooterButton(void *, int button, int shown, int atOnce);
 
-struct Data_ClearSaveRecordIfEnabled_arg0 {
-    u8 padding_0[80];
-    u32 field_50;
-    u16 field_54;
-};
-struct Data_ClearSaveRecordIfEnabled_arg1 {
-    u8 padding_0[165];
-    u8 field_a5;
-    u8 field_a6;
-    u8 padding_a7[57];
-    u16 field_e0;
-    u8 padding_e2[2];
-    u32 field_e4;
-};
-struct Data_IsValidArchiveHeader_arg0 {
-    u16 field_0;
-    u16 field_2;
-};
-struct Data_func_ov005_021ea9f4_arg0 {
-    u8 padding_0[9700];
-    u32 field_25e4;
-    u8 padding_25e8[4];
-    u32 field_25ec;
-    u8 padding_25f0[5];
-    u8 field_25f5;
-};
-struct Data_func_ov005_021fa288_arg0 {
-    u8 padding_0[9700];
-    u32 field_25e4;
-    u8 padding_25e8[4];
-    u32 field_25ec;
-    u8 padding_25f0[4];
-    u8 field_25f4;
-};
-struct Data_func_ov005_021fcf48_arg0 {
-    u8 padding_0[9643];
-    u8 field_25ab;
-    u8 field_25ac;
-    u8 padding_25ad[49];
-    u8 field_25de;
-    u8 padding_25df[5];
-    u32 field_25e4;
-    u8 padding_25e8[132508];
-    s32 field_22b84;
-    u8 padding_22b88[76];
-    u32 field_22bd4;
-};
-extern struct Data_IsValidArchiveHeader_arg0 gSaveWorkBuffer;
-s32 IsCreationFromThisSave(struct Data_ClearSaveRecordIfEnabled_arg0 *, struct Data_ClearSaveRecordIfEnabled_arg1 *, s32);
-s32 IsCreationHeaderValid(struct Data_IsValidArchiveHeader_arg0 *);
-s32 GetShelfItemBit0(s32, s32);
-s32 IsTransferReceiveModeActive(struct Data_func_ov005_021ea9f4_arg0 *);
-s32 IsTransferSendModeActive(struct Data_func_ov005_021fa288_arg0 *);
-void SetTransferSlotEnabled(void *, s32, s32, s32);
-
-void UpdateTransferSlotAvailability(struct Data_func_ov005_021fcf48_arg0 *arg0, s32 arg1, s32 arg2) {
-    s32 var_r1;
-    s32 var_r4_2;
-    s32 var_r4;
-    s32 var_r2;
-    u8 temp_r0;
-    s32 var_r5;
-    s32 var_r6;
-    s32 var_r2_2;
-    void *data; s32 temp_r1;
-
-    temp_r1 = arg0->field_22b84;
-    var_r5 = 0;
-    if ((temp_r1 >= 0) && (GetShelfItemBit0((s32) (&arg0->padding_0[0x1F4] + 0x19000), temp_r1) != 0)) {
-        var_r5 = 1;
+/* The buttons under the shelf for the product selected. Between two systems
+ * (Wii or DS): Send over the own shelf, Request over the partner's catalog.
+ * In the Warehouse OK for any product; in the NinSoft Store's design challenge
+ * OK only for a game made on this save (CREATION_OWN and the like,
+ * IsCreationFromThisSave), and only once it is `loaded`. Products marked with
+ * bit 0 on the shelf and ones that failed to load cannot be chosen. */
+void UpdateShelfButtons(CenterScene *scene, int atOnce, int loaded) {
+    int button;
+    int ownProduct;
+    int damaged;
+    int shown;
+    unsigned char own;
+    int marked;
+    int otherButton;
+    int storeShown;
+    void *data; int slot;
+    slot = scene->shelf.selected;
+    marked = 0;
+    if ((slot >= 0) && (GetShelfItemBit0((int) &scene->shelf, slot) != 0)) {
+        marked = 1;
     }
-    var_r4 = 0;
-    if (((s32) arg0->field_22b84 >= 0) && (IsCreationHeaderValid(&gSaveWorkBuffer) == 0)) {
-        var_r4 = 1;
+    damaged = 0;
+    if ((scene->shelf.selected >= 0) && (IsCreationHeaderValid(&gSaveWorkBuffer) == 0)) {
+        damaged = 1;
     }
-    if ((u32) arg0->field_25e4 <= 1U) {
-        temp_r0 = arg0->field_25ab;
-        if (temp_r0 != 0) {
-            var_r1 = 3;
+    if ((unsigned int) scene->connection <= 1U) {
+        own = scene->ownShelf;
+        if (own != 0) {
+            button = CENTER_BUTTON_SEND;
         } else {
-            var_r1 = 4;
+            button = CENTER_BUTTON_REQUEST;
         }
-        if (temp_r0 == 0) {
-            var_r6 = 3;
+        if (own == 0) {
+            otherButton = CENTER_BUTTON_SEND;
         } else {
-            var_r6 = 4;
+            otherButton = CENTER_BUTTON_REQUEST;
         }
-        if (((s32) arg0->field_22b84 >= 0) && (var_r4 == 0)) {
-            var_r2 = 1;
+        if ((scene->shelf.selected >= 0) && (damaged == 0)) {
+            shown = 1;
         } else {
-            var_r2 = 0;
+            shown = 0;
         }
-        if (var_r5 != 0) {
-            var_r2 = 0;
+        if (marked != 0) {
+            shown = 0;
         }
-        if (arg0->field_25ac != 0) {
-            var_r2 = 0;
+        if (scene->stocking != 0) {
+            shown = 0;
         }
-        if (arg0->field_25de == 0) {
-            var_r2 = 0;
+        if (scene->shelfActive == 0) {
+            shown = 0;
         }
-        SetTransferSlotEnabled(arg0, var_r1, var_r2, arg1);
-        SetTransferSlotEnabled(arg0, var_r6, 0, 1);
+        SetFooterButton(scene, button, shown, atOnce);
+        SetFooterButton(scene, otherButton, 0, 1);
         return;
     }
-    if (IsTransferSendModeActive((struct Data_func_ov005_021fa288_arg0 *) arg0) != 0) {
-        if ((var_r5 == 0) && (var_r4 == 0)) {
-            var_r2_2 = 1;
+    if (IsInWarehouse(scene) != 0) {
+        if ((marked == 0) && (damaged == 0)) {
+            storeShown = 1;
         } else {
-            var_r2_2 = 0;
+            storeShown = 0;
         }
-        SetTransferSlotEnabled(arg0, 2, var_r2_2, arg1);
+        SetFooterButton(scene, CENTER_BUTTON_OK, storeShown, atOnce);
         return;
     }
-    if (IsTransferReceiveModeActive((struct Data_func_ov005_021ea9f4_arg0 *) arg0) == 0) {
+    if (IsInStore(scene) == 0) {
         return;
     }
-    if (arg0->field_25ac != 0) {
+    if (scene->stocking != 0) {
         return;
     }
-    if (arg2 == 0) {
+    if (loaded == 0) {
         return;
     }
-    var_r4_2 = 0;
-    if ((s32)arg0->field_22b84 >= 0) { data=&gSaveWorkBuffer; if (IsCreationHeaderValid(data)!=0) {
-        var_r4_2 = IsCreationFromThisSave((struct Data_ClearSaveRecordIfEnabled_arg0 *) arg0->field_22bd4, (struct Data_ClearSaveRecordIfEnabled_arg1 *) data, 0);
+    ownProduct = 0;
+    if (scene->shelf.selected >= 0) { data=&gSaveWorkBuffer; if (IsCreationHeaderValid(data)!=0) {
+        ownProduct = IsCreationFromThisSave(scene->shelf.record, data, 0);
     }
     }
-    SetTransferSlotEnabled(arg0, 0x12, var_r4_2, arg1);
+    SetFooterButton(scene, CENTER_BUTTON_STORE_OK, ownProduct, atOnce);
 }

@@ -1,26 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferViewOffsets ov005_021fbbb4_usa_UpdateTransferViewOffsets
+#define ScrollBoardScreens ov005_021fbbb4_usa_UpdateTransferViewOffsets
 #define gScreens target_020c94f4
-#define ClampInt_021f384c target_021f384c
+#define ClampStoreValue target_021f384c
 /* NAMES END */
-typedef unsigned char u8;
-struct Flags {
-  unsigned char reserved : 3, active : 1, other : 4;
-};
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern u8 gScreens[];
-void ClampInt_021f384c(int *, int, int);
+void ClampStoreValue(int *, int, int);
 }
 
-extern "C" void UpdateTransferViewOffsets(u8 *s, u8 *view) {
-  if (((Flags *)(s + 0x11b14))->active || ((Flags *)(s + 0x1829c))->active)
+/* Step of the paper on the board: scrolls main BG2 and BG3, the page's text
+ * and picture, along with the list as it slides. The NinSoft Store scrolls
+ * its screens itself. */
+extern "C" void ScrollBoardScreens(CenterScene *scene, MenuSprite *list) {
+  if (MENU_CONTROL_BITS(&scene->storeList)->visible || MENU_CONTROL_BITS(&scene->bioList)->visible)
     return;
-  int x = -*(short *)(view + 0x38);
-  int y = -*(short *)(view + 0x3a);
-  ClampInt_021f384c(&y, -192, 192);
-  ClampInt_021f384c(&x, -255, 255);
-  *(int *)(gScreens + 196) = x;
-  *(int *)(gScreens + 200) = y;
-  *(int *)(gScreens + 204) = x;
-  *(int *)(gScreens + 208) = y;
+  int x = -list->motionX;
+  int y = -list->motionY;
+  ClampStoreValue(&y, -192, 192);
+  ClampStoreValue(&x, -255, 255);
+  gScreens[SCREEN_MAIN].bgScroll[2][0] = x;
+  gScreens[SCREEN_MAIN].bgScroll[2][1] = y;
+  gScreens[SCREEN_MAIN].bgScroll[3][0] = x;
+  gScreens[SCREEN_MAIN].bgScroll[3][1] = y;
 }

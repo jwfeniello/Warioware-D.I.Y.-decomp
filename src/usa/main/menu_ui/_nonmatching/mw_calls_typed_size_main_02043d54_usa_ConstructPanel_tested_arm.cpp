@@ -5,74 +5,83 @@
 #define ConstructDisplayContainerB target_0200feb4
 #define DestructSprite target_02012898
 #define ConstructArrayElements target_020b5f70
+#define gTutorialBalloonVtable target_020c2164
 #define InitTextStringBuffer target_0200c034
 #define ConstructDisplayContainer target_0200fe84
 /* NAMES END */
+#include "wwdiy/menu_ui.h"
 
-typedef unsigned char u8;
+#define BALLOON_NO_TAG 24 /* command.kind, one past the last BalloonTag */
+
 extern "C" {
-extern u8 DestructSprite[];
-extern u8 target_020c2164[];
-void ConstructImageBuffer(u8 *);
-void InitTextStringBuffer(u8 *);
-void ConstructDisplayContainer(u8 *);
-void ConstructDisplayContainerB(u8 *);
-void ConstructSpriteB(u8 *);
-void ConstructArrayElements(u8 *, int, int, void *, void *);
+extern unsigned char DestructSprite[];
+extern unsigned char gTutorialBalloonVtable[]; /* the class's vtable (16CTutorialBalloon) */
+void ConstructImageBuffer(CanvasSurface *);
+void InitTextStringBuffer(MenuTextBuffer *);
+void ConstructDisplayContainer(MenuList *);  /* for a base class */
+void ConstructDisplayContainerB(MenuList *); /* for a member */
+void ConstructSpriteB(MenuSprite *);
+void ConstructArrayElements(void *, int count, int size, void *construct, void *destruct);
 }
 
-extern "C" u8 *ConstructTutorialBalloon(u8 *editor) {
-    ConstructDisplayContainer(editor);
-    *(u8 **)(editor) = target_020c2164;
-    ConstructImageBuffer(editor + 0xd8);
-    ConstructImageBuffer(editor + 0x100);
-    ConstructImageBuffer(editor + 0x128);
-    ConstructImageBuffer(editor + 0x150);
-    ConstructDisplayContainerB(editor + 0x1a8);
-    ConstructSpriteB(editor + 0x280);
-    ConstructSpriteB(editor + 0x3f0);
-    ConstructDisplayContainerB(editor + 0x560);
-    ConstructSpriteB(editor + 0x638);
-    ConstructSpriteB(editor + 0x7a8);
-    ConstructSpriteB(editor + 0x918);
-    ConstructDisplayContainerB(editor + 0xa88);
-    ConstructArrayElements(editor + 0xb60, 2, 368, (void *)ConstructSpriteB,
+/* Constructs the tutorial balloon (CTutorialBalloon, SceneBase.panel): the
+ * speakers, the balloon with its text and the pointer, idle and without a
+ * message: no entry, one frame between characters, full width, text
+ * colour 8, the left speaker, all BalloonBits clear. */
+extern "C" TutorialBalloon *ConstructTutorialBalloon(TutorialBalloon *balloon) {
+    ConstructDisplayContainer(&balloon->list);
+    balloon->list.vtable = gTutorialBalloonVtable;
+    ConstructImageBuffer(&balloon->blankImage);
+    ConstructImageBuffer(&balloon->image);
+    ConstructImageBuffer(&balloon->image128);
+    ConstructImageBuffer(&balloon->image150);
+    ConstructDisplayContainerB(&balloon->panel);
+    ConstructSpriteB(&balloon->leftSpeaker);
+    ConstructSpriteB(&balloon->rightSpeaker);
+    ConstructDisplayContainerB(&balloon->balloon);
+    ConstructSpriteB(&balloon->body);
+    ConstructSpriteB(&balloon->nextIcon);
+    ConstructSpriteB(&balloon->sprite918);
+    ConstructDisplayContainerB(&balloon->pointer);
+    ConstructArrayElements(balloon->pointerSprites, 2, sizeof(MenuSprite),
+                           (void *)ConstructSpriteB, (void *)DestructSprite);
+    ConstructDisplayContainerB(&balloon->groupE40);
+    ConstructArrayElements(balloon->spritesF18, 3, sizeof(MenuSprite), (void *)ConstructSpriteB,
                            (void *)DestructSprite);
-    ConstructDisplayContainerB(editor + 0xe40);
-    ConstructArrayElements(editor + 0xf18, 3, 368, (void *)ConstructSpriteB,
-                           (void *)DestructSprite);
-    InitTextStringBuffer(editor + 0x1390);
-    *(int *)(editor + 0x1a0) = 0;
-    *(int *)(editor + 0x1a4) = 0;
-    *(int *)(editor + 0x13e8) = 0;
-    *(int *)(editor + 0x13ec) = 0;
-    *(u8 *)(editor + 0x13f0) = 1;
-    *(u8 *)(editor + 0x13f1) = 0;
-    *(u8 *)(editor + 0x13f2) = 24;
-    *(u8 *)(editor + 0x13f3) = 0;
+    InitTextStringBuffer(&balloon->text);
+    balloon->subTiles = 0;
+    balloon->mainTiles = 0;
+    balloon->delay = 0;
+    balloon->wait = 0;
+    balloon->speed = 1;
+    balloon->width = 0;
+    balloon->fullWidth = BALLOON_MAX_WIDTH;
+    balloon->scrollFrames = 0;
     {
-        u8 v = editor[0x1400];
-        v &= ~1;
-        v &= ~2;
-        editor[0x1400] = v;
-        v &= ~4;
-        v &= ~8;
-        editor[0x1400] = v;
-        v &= ~16;
-        v &= ~32;
-        editor[0x1400] = v;
+        /* Clears stopped, open, done, scrolling, paused and skip one by
+         * one, as the retail code does, probably from bit fields. */
+        unsigned char bits = balloon->flags;
+        bits &= ~1;
+        bits &= ~2;
+        balloon->flags = bits;
+        bits &= ~4;
+        bits &= ~8;
+        balloon->flags = bits;
+        bits &= ~16;
+        bits &= ~32;
+        balloon->flags = bits;
     }
-    *(int *)(editor + 0x13dc) = -1;
-    *(int *)(editor + 0x13e0) = -1;
-    *(int *)(editor + 0x13e4) = 0;
-    *(short *)(editor + 0x13fa) = 2;
-    *(short *)(editor + 0x13fc) = 2;
-    *(short *)(editor + 0x13fe) = 0;
-    *(u8 *)(editor + 0x13f4) = 8;
-    *(u8 *)(editor + 0x13f5) = 0;
+    balloon->entry = BALLOON_NO_ENTRY;
+    balloon->nextEntry = BALLOON_NO_ENTRY;
+    balloon->position = 0;
+    balloon->penStartX = 2;
+    balloon->penX = 2;
+    balloon->penY = 0;
+    balloon->color = 8;
+    balloon->speaker = BALLOON_SPEAKER_LEFT;
     for (int i = 0; i < 2; ++i)
-        editor[0x13f6 + i] = 0;
-    *(u8 *)(editor + 0x13f8) = 0;
-    *(short *)(editor + 0x1368) = 24;
-    return editor;
+        balloon->speakerFrames[i] = 0;
+    balloon->talkTimer = 0;
+    *(short *)&balloon->command.kind = BALLOON_NO_TAG;
+    return balloon;
 }

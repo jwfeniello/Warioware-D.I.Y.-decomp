@@ -1,25 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferPromptAtPosition ov005_021e96c8_usa_ast
-#define StartTransferPromptWithSound target_021fb6cc
-#define SetTransferPromptCallback target_021fc004_a2268080218
+#define StartReturnAfterWiiLoss ov005_021e96c8_usa_ast
+#define SetCenterStep target_021fc004_a2268080218
+#define CloseDelivery target_021fb6cc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02204fa0;
-void StartTransferPromptWithSound(void *);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern void SetCenterStep(CenterScene *scene, int set, SceneCallback step);
+#define kReturnAfterWiiLoss gCenterSteps[415]  /* 021e9720 */
 
-void ShowTransferPromptAtPosition(void *arg0)
+/* Dark after a lost connection while shipping: takes the delivery off the
+ * top screen, then every frame ReturnAfterWiiLoss. */
+void StartReturnAfterWiiLoss(CenterScene *scene)
 {
-  extern void SetTransferPromptCallback(void *, s32, Copy2);
-  Copy2 local_0_2;
-  StartTransferPromptWithSound(arg0);
-  *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_02204fa0)) + 0xCF8));
-  *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02204fa0)) + 0xCFC))) - 0x70;
-  SetTransferPromptCallback(arg0, 1, local_0_2);
-  *((u8 *) (((u8 *) arg0) + 0x264C)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x264C))) | 0x80);
+  SceneCallback step;
+  CloseDelivery(scene);
+  step.words[0] = kReturnAfterWiiLoss.words[0];
+  step.words[1] = kReturnAfterWiiLoss.words[1] - SCENE_CALLBACK_ADJUST;
+  SetCenterStep(scene, 1, step);
+  scene->root.flags |= SCENE_CONTROL_LOCKED;
 }
-

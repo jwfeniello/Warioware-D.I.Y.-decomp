@@ -1,38 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferChoiceWidgets ov005_02201a5c_usa_narrow_args
+#define HighlightControl ov005_02201a5c_usa_narrow_args
 #define gTypeInfoCDisplayObject target_020c0544
 #define DynamicCast target_020b6384
-#define IsTransferIdleFlagClear target_0220286c
+#define IsScreenShown target_0220286c
 #define SetEntryAnimation target_02011960
 #define ShowButtonStateAndPlaySound target_02037bd4_a3731669319
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
 typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-
+#define gTypeInfoCSprite target_020c0588    /* the type cast to, probably CSprite's */
 extern s32 gTypeInfoCDisplayObject;
-extern s32 target_020c0588;
-s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
-s32 IsTransferIdleFlagClear(void *);
-void SetEntryAnimation(void *, s32, s32);
+extern s32 gTypeInfoCSprite;
+s32 DynamicCast(s32 *, s32 *, s32 *, s32);
+s32 IsScreenShown(CenterScene *);       /* the screen is shown, no fade */
+void SetEntryAnimation(void *, s32 frame, s32);
 
-void UpdateTransferChoiceWidgets(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+/* Shows a control plain (0), chosen (1) or grey (2): with the press animation
+ * and its sound if `animated` is set and the screen is shown, else at once. */
+void HighlightControl(CenterScene *scene, void *control, s32 frame, s32 animated) {
     extern void ShowButtonStateAndPlaySound(void *, void *, s32, s32, s32);
-    s32 outgoing_0;
-    void *var_r4;
+    s32 last;
+    void *sprite;
 
-    var_r4 = arg1;
-    if (arg1 != NULL) {
-        var_r4 = (void *) DynamicCast((s32 *) arg1, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+    sprite = control;
+    if (control != 0) {
+        sprite = (void *) DynamicCast((s32 *) control, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
-    if ((arg2 != 0) && (M2C_FIELD(arg0, u8 *, 0x254F) == 0) && (arg3 != 0) && (IsTransferIdleFlagClear(arg0) != 0)) {
-        outgoing_0 = 0;
-        ShowButtonStateAndPlaySound(arg0, arg1, arg2, 0, outgoing_0);
+    if ((frame != 0) && (scene->quietButtons == 0) && (animated != 0) && (IsScreenShown(scene) != 0)) {
+        last = 0;
+        ShowButtonStateAndPlaySound(scene, control, frame, 0, last);
         return;
     }
-    SetEntryAnimation(var_r4, arg2, 0);
+    SetEntryAnimation(sprite, frame, 0);
 }
-

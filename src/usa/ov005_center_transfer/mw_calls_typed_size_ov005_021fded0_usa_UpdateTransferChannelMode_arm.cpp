@@ -1,48 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferChannelMode ov005_021fded0_usa_UpdateTransferChannelMode
+#define JoinHost ov005_021fded0_usa_UpdateTransferChannelMode
 #define gMpMgr target_021a2b34
 #define gNoCallback target_020bfc00
 #define GetTransferChannelMode target_0201dc78
 #define GetChannelCurrentState target_0201e16c
-#define ConfigureTransferPrompt target_021fff34
+#define WatchLink target_021fff34
 #define StopSoundEffect target_02005bb0
-#define QueueTransferProfileName target_021ff878
+#define ExchangeNames target_021ff878
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern u8 *gMpMgr;
-extern MemberCallbackRecord target_02204fa0[], gNoCallback;
-int GetTransferChannelMode(u8 *), GetChannelCurrentState(u8 *);
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StopSoundEffect(u8 *, int), QueueTransferProfileName(u8 *);
+extern unsigned char *gMpMgr;
+extern SceneCallback gCenterSteps[], gNoCallback;
+int GetTransferChannelMode(unsigned char *session),   /* MpMgr.error */
+    GetChannelCurrentState(unsigned char *session);   /* connected to the host */
+void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
+    StopSoundEffect(unsigned char *, int), ExchangeNames(CenterScene *);
 }
 
-extern "C" void UpdateTransferChannelMode(u8 *s) {
-  u8 *channel = gMpMgr;
-  int wait = 0;
-  switch (GetTransferChannelMode(channel)) {
+/* Joining a host: once connected, exchanges the names. If the host has gone or
+ * the connection failed (errors 2-4), the window closes after its second and
+ * "Connection failed." follows; a fatal error is left to WatchLinkErrors. */
+extern "C" void JoinHost(CenterScene *scene) {
+  unsigned char *session = gMpMgr;
+  int failed = 0;
+  switch (GetTransferChannelMode(session)) {
   case 0:
     break;
   case 2:
   case 3:
   case 4:
-    wait = 1;
+    failed = 1;
     break;
   default:
-    ConfigureTransferPrompt(s, 1, 1, target_02204fa0[424]);
+    WatchLink(scene, 1, 1, gCenterSteps[424] /* CancelPartnerSearch */);
     return;
   }
-  if (wait) {
-    if (*(int *)(s + 0x2534) >= 60) {
-      StopSoundEffect(s + 0x4bb80, 15);
-      MemberCallbackRecord action = target_02204fa0[434];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 0x158) = action;
-      *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
+  if (failed) {
+    if (scene->timer >= CENTER_WINDOW_FRAMES) {
+      StopSoundEffect(scene->soundA, 15);
+      SceneCallback onClose = gCenterSteps[434] /* ShowPartnerSearchFailed */;
+      onClose.adjust -= SCENE_CALLBACK_ADJUST;
+      scene->base.onClose = onClose;
+      scene->requestStep = gNoCallback;
     }
-  } else if (GetChannelCurrentState(channel)) {
-    QueueTransferProfileName(s);
-    *(MemberCallbackRecord *)(s + 0x2588) = target_02204fa0[439];
+  } else if (GetChannelCurrentState(session)) {
+    ExchangeNames(scene);
+    scene->requestStep = gCenterSteps[439] /* JoinExchangeNames */;
   }
 }

@@ -1,30 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HideTransferPanelControls3 ov005_02201c78_usa_m2c
-#define HideTransferPanelControls4 ov005_02202574_usa_m2c
+#define HideWirelessMarks ov005_02201c78_usa_m2c
+#define HideSelectionMarks ov005_02202574_usa_m2c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/center_exchange.h"
 
  SetControlVisibility();
+#define WIRELESS_MARKS 0x27A70         /* CenterScene.wirelessMarks */
+#define SELECTION_MARKS 0x27EC0        /* CenterScene.selectionMarks */
 
-void HideTransferPanelControls3(s32 arg0) {
-    s32 var_r7;
+/* Hides the three wireless marks of the menu cards. */
+void HideWirelessMarks(int scene) {
+    int i;
 
-    var_r7 = 0;
+    i = 0;
     do {
-        SetControlVisibility((var_r7 * 0x170) + (arg0 + 0x27A70), 0);
-        var_r7 += 1;
-    } while (var_r7 < 3);
+        SetControlVisibility((i * (int) sizeof(MenuSprite)) + (scene + WIRELESS_MARKS), 0);
+        i += 1;
+    } while (i < 3);
 }
 
-void HideTransferPanelControls4(s32 arg0) {
-    s32 var_r7;
+/* Hides the four red frames. */
+void HideSelectionMarks(int scene) {
+    int i;
 
-    var_r7 = 0;
+    i = 0;
     do {
-        SetControlVisibility((var_r7 * 0x170) + (arg0 + 0x27EC0), 0);
-        var_r7 += 1;
-    } while (var_r7 < 4);
+        SetControlVisibility((i * (int) sizeof(MenuSprite)) + (scene + SELECTION_MARKS), 0);
+        i += 1;
+    } while (i < 4);
 }
-

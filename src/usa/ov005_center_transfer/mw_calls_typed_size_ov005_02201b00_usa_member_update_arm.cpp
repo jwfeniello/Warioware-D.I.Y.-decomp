@@ -1,21 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshTransferPanelEntrySprites ov005_02201b00_usa_member_update
-#define UpdateTransferChoiceWidgets target_02201a5c
-#define UpdateTransferEntrySprites target_022026c4
+#define SelectControl ov005_02201b00_usa_member_update
+#define HighlightControl target_02201a5c
+#define MarkControl target_022026c4
 /* NAMES END */
-typedef unsigned char u8;
-struct Receiver {};
-extern "C" void UpdateTransferChoiceWidgets(void *, int, int, int),
-    UpdateTransferEntrySprites(void *, int);
-typedef void (Receiver::*Callback)();
-extern "C" void RefreshTransferPanelEntrySprites(u8 *self, int value,
-                                                 Callback handler) {
-  if (*(int *)(self + 0x255c) == value)
+#include "wwdiy/center_exchange.h"
+extern "C" void HighlightControl(CenterScene *, int, int, int),
+    MarkControl(CenterScene *, int);
+typedef void (CenterScene::*Callback)();
+
+/* Selects one of a group of controls: runs `unselect`, which puts the group
+ * back to its plain look, highlights the control and moves the red frame to
+ * it. Nothing happens if it is selected already. */
+extern "C" void SelectControl(CenterScene *scene, int control,
+                                                 Callback unselect) {
+  if (scene->focused == control)
     return;
-  Receiver *obj = (Receiver *)self;
-  if (handler)
-    (obj->*handler)();
-  UpdateTransferChoiceWidgets(self, value, 1, 1);
-  UpdateTransferEntrySprites(self, value);
-  *(int *)(self + 0x255c) = value;
+  CenterScene *receiver = scene;
+  if (unselect)
+    (receiver->*unselect)();
+  HighlightControl(scene, control, 1, 1);
+  MarkControl(scene, control);
+  scene->focused = control;
 }

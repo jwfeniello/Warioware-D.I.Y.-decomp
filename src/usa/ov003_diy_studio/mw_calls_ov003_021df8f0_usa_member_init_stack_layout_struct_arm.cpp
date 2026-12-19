@@ -38,7 +38,7 @@ struct StudioCallbackTable {
 
 extern "C" StudioCallbackTable gStudioCallbacks;
 
-/* data_ov003_021dfda8, the layout records of the buttons (enum StudioButton),
+/* gStudioButtonLayouts, the layout records of the buttons (enum StudioButton),
  * 64 bytes each with the callback run when the button is pressed at +0x18. */
 struct StudioButtonLayouts {
     char reserved_0[24];

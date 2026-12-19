@@ -1,35 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetTransferWidgetsAndRefresh ov005_021ff318_usa_stack_layout
-#define ResetTransferWidgets10AtE3FC target_021fecd8
-#define UpdateTransferChoiceWidgets target_02201a5c
+#define SelectFriendPage ov005_021ff318_usa_stack_layout
+#define UnselectFriendPages target_021fecd8
+#define HighlightControl target_02201a5c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
 typedef int s32;
+extern s32 gCenterFriendRow;
+extern s32 gCenterFriendPage;
+void UnselectFriendPages(CenterScene *);
+void target_021fee74(CenterScene *, s32 roster);       /* DrawFriendList */
+void HighlightControl(CenterScene *, void *, s32, s32);
 
-extern s32 target_021a2b84;
-extern s32 target_021a2bc8;
-void ResetTransferWidgets10AtE3FC(void *);
-void target_021fee74(void *, s32);
-void UpdateTransferChoiceWidgets(void *, void *, s32, s32);
-
-s32 ResetTransferWidgetsAndRefresh(void *arg0, s32 arg1, s32 arg2) {
-  s32 var_ip;
-  s32 var_r3;
-
-  var_r3 = 0;
-  for (var_ip = 0; var_ip < 10; var_ip++) {
-    if (arg1 == ((var_ip * 0x170) + (s32)(arg0 + 0xe3fc))) {
-      var_r3 = var_ip;
+/* A tab of the friend list was touched: shows that page of five friends, with
+ * the first one selected. Returns 0 if it is the page shown. */
+s32 SelectFriendPage(CenterScene *scene, s32 tab, s32 roster) {
+  s32 i;
+  s32 page;
+  page = 0;
+  for (i = 0; i < 10; i++) {
+    if (tab == ((i * (s32)sizeof(MenuSprite)) + (s32)scene->friendPageTabs)) {
+      page = i;
       break;
     }
   }
-  if (var_r3 == target_021a2bc8) {
+  if (page == gCenterFriendPage) {
     return 0;
   }
-  target_021a2bc8 = var_r3;
-  target_021a2b84 = -1;
-  ResetTransferWidgets10AtE3FC(arg0);
-  UpdateTransferChoiceWidgets(arg0, (void *)arg1, 1, 1);
-  target_021fee74(arg0, arg2);
+  gCenterFriendPage = page;
+  gCenterFriendRow = -1;
+  UnselectFriendPages(scene);
+  HighlightControl(scene, (void *)tab, 1, 1);
+  target_021fee74(scene, roster);
   return 1;
 }

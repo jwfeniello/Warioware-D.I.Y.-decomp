@@ -6,9 +6,9 @@
 #define GetGlobalU16_021d49c4 target_020947d0
 #define GX_VBlankIntr target_0208fd10
 #define DoNothing_0208fbc0 target_0208fbc0
-#define InitFileSystemOnce target_02098a70
+#define FS_Init target_02098a70
 #define TP_Init target_0209a95c
-#define InitPxiSubsystemOnce target_0209c4ac
+#define RTC_Init target_0209c4ac
 #define InitTaskPools target_02244974
 /* NAMES END */
 typedef unsigned char u8;
@@ -20,9 +20,9 @@ int HaltForever();
 int GetGlobalU16_021d49c4();
 int GX_VBlankIntr(int);
 int DoNothing_0208fbc0();
-int InitFileSystemOnce(int);
+int FS_Init(int);
 int TP_Init();
-int InitPxiSubsystemOnce();
+int RTC_Init();
 int target_02244710();
 int target_02243804(int);
 int target_022440e8();
@@ -46,9 +46,9 @@ extern "C" void InitGame() {
     HaltForever();
   GX_VBlankIntr(0);
   DoNothing_0208fbc0();
-  InitFileSystemOnce(-1);
+  FS_Init(-1);
   TP_Init();
-  GX_DispOff(InitPxiSubsystemOnce());
+  GX_DispOff(RTC_Init());
   *(volatile unsigned *)0x4001000 &= ~0x10000;
   target_02244710();
   target_02243804(target_022556cc[1]);

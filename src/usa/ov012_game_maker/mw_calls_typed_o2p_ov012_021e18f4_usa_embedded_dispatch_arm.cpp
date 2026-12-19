@@ -31,7 +31,7 @@ struct CallTable9 {
     virtual int method6();
     virtual int method7();
     virtual int method8();
-    virtual int method9();
+    virtual int releaseChildren();
 };
 
 /* Message banks 10 and 11, loaded for the hub. */
@@ -51,7 +51,7 @@ extern "C" void ReleaseMakerResources(MicrogameMaker *scene) {
     do {
         ReleaseImageBuffer(&scene->animationFrames[i]);
         i += 1;
-    } while (i < 4);
+    } while (i < MAKER_ANIMATIONS);
     ReleaseImageBuffer(&scene->promptImage);
     ReleaseImageBuffer(&scene->backgroundPicture);
     ReleaseImageBuffer(&scene->scenePicture);
@@ -64,13 +64,13 @@ extern "C" void ReleaseMakerResources(MicrogameMaker *scene) {
     do {
         ReleaseTileBuffer(&scene->tabTilemaps[j]);
         j += 1;
-    } while (j < 4);
+    } while (j < MAKER_TABS);
     ReleaseTileBuffer(&scene->tilemap27D0);
     ReleaseTileBuffer(&scene->promptTiles);
     ReleaseTileBuffer(&scene->errorPromptTiles);
     ReleaseTileBuffer(&scene->spendTiles);
     ReleaseTileBuffer(&scene->refundTiles);
-    ((CallTable9 *)&scene->base.control)->method9();
+    ((CallTable9 *)&scene->base.control)->releaseChildren();
     if (scene->paletteFile != 0) {
         FreeHeapLocked(scene->paletteFile);
         scene->paletteFile = 0;

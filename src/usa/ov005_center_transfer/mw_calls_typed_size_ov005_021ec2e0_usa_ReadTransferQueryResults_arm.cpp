@@ -1,87 +1,77 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadTransferQueryResults ov005_021ec2e0_usa_ReadTransferQueryResults
+#define ReadOwnCrateRecords ov005_021ec2e0_usa_ReadTransferQueryResults
 #define strcmp target_020ab570
+#define gCenterFieldType target_02203b20
+#define gCenterFieldIndex target_02203b28
+#define gCenterFieldRecordId target_02203b38
+#define gCenterFieldEnable target_02203b44
+#define gCenterFieldFileId target_02203b68
+#define gCenterFieldHeader target_02203b50
+#define gCenterFieldFileSize target_02203b8c
+#define gCenterFieldFileTime target_02203be0
+#define gCenterFieldFileDownloads target_02203b9c
 #define IsCreationHeaderValid target_0202da58
 #define IsCreationHeaderChecksumValid target_0202d95c
 #define MemCopyAsm target_020956d8
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
+#define CRATE_RECORD_FIELDS 10
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-struct Field {
-  u8 *name;
-  int type;
-  union {
-    int number;
-    u8 *data;
-  };
-  int size;
-};
-extern "C" {
-extern u8 *target_021a2b90;
-extern u8 target_02203b20[], target_02203b28[], target_02203b38[],
-    target_02203b44[], target_02203b68[], target_02203b50[], target_02203b8c[],
-    target_02203be0[], target_02203b9c[];
-int strcmp(u8 *, u8 *), IsCreationHeaderValid(u8 *),
+extern CenterWork *gCenterWork;
+/* Field names of "box_us_eu" */
+extern const char gCenterFieldType[]; /* "m_type" */
+extern const char gCenterFieldIndex[]; /* "m_index" */
+extern const char gCenterFieldRecordId[]; /* "recordid" */
+extern const char gCenterFieldEnable[]; /* "m_enable" */
+extern const char gCenterFieldFileId[]; /* "m_file_id" */
+extern const char gCenterFieldHeader[]; /* "m_header" */
+extern const char gCenterFieldFileSize[]; /* "m_file_id.size" */
+extern const char gCenterFieldFileTime[]; /* "m_file_id.create_time" */
+extern const char gCenterFieldFileDownloads[]; /* "m_file_id.downloads" */
+int strcmp(const char *, const char *), IsCreationHeaderValid(u8 *),
     IsCreationHeaderChecksumValid(u8 *, u8 *);
-void MemCopyAsm(u8 *, u8 *, int);
+void MemCopyAsm(void *, void *, int);
 }
 
-extern "C" void
-ReadTransferQueryResults(int count, Field **rows, u8 *s) {
-  if (count < 0 || count > 6)
-    return;
-  for (int i = 0; i < count; i++) {
-    Field *row = rows[i];
-    int a = -1, b = -1;
-    for (int j = 0; j < 10; j++) {
-      u8 *name = row[j].name;
-      if (!strcmp(name, target_02203b20))
-        a = row[j].number;
-      else if (!strcmp(name, target_02203b28))
-        b = row[j].number;
+/* Callback of the storage service: the records of the player's own crate,
+ * one per slot (m_type the kind, m_index the slot). A slot whose header is
+ * not valid counts as empty. */
+extern "C" void ReadOwnCrateRecords(int count, CenterField **records, CenterScene *scene) {
+    if (count < 0 || count > CENTER_CRATE_RECORDS)
+        return;
+    for (int i = 0; i < count; i++) {
+        CenterField *fields = records[i];
+        int kind = -1, slot = -1;
+        for (int j = 0; j < CRATE_RECORD_FIELDS; j++) {
+            const char *name = fields[j].name;
+            if (!strcmp(name, gCenterFieldType))
+                kind = fields[j].number;
+            else if (!strcmp(name, gCenterFieldIndex))
+                slot = fields[j].number;
+        }
+        if (kind < 0 || slot < 0 || kind >= CENTER_CRATE_KINDS || slot >= CENTER_CRATE_SLOTS)
+            continue;
+        CenterCrateSlot *record = &gCenterWork->ownSlots[kind][slot];
+        record->exists = 1;
+        for (int j = 0; j < CRATE_RECORD_FIELDS; j++) {
+            const char *name = fields[j].name;
+            if (!strcmp(name, gCenterFieldRecordId))
+                record->recordId = fields[j].number;
+            else if (!strcmp(name, gCenterFieldEnable))
+                record->filled = fields[j].number;
+            else if (!strcmp(name, gCenterFieldFileId))
+                record->fileId = fields[j].number;
+            else if (!strcmp(name, gCenterFieldHeader))
+                MemCopyAsm(fields[j].data, gCenterWork->ownHeaders[kind][slot], SAVE_HEADER_SIZE);
+            else if (!strcmp(name, gCenterFieldFileSize))
+                record->fileSize = fields[j].number;
+            else if (!strcmp(name, gCenterFieldFileTime))
+                record->createTime = fields[j].number;
+            else if (!strcmp(name, gCenterFieldFileDownloads))
+                record->downloads = fields[j].number;
+        }
+        u8 *header = gCenterWork->ownHeaders[kind][slot];
+        if (!IsCreationHeaderValid(header) || !IsCreationHeaderChecksumValid(header, scene->checksumWork))
+            record->filled = 0;
     }
-    if (a < 0 || b < 0 || a >= 3 || b >= 2)
-      continue;
-    u8 *target = target_021a2b90 + 0x818 + a * 56 + b * 28;
-    target[0] = 1;
-    for (int j = 0; j < 10; j++) {
-      u8 *name = row[j].name;
-      if (!strcmp(name, target_02203b38))
-        *(int *)(target + 4) = row[j].number;
-      else if (!strcmp(name, target_02203b44))
-        *(int *)(target + 8) = row[j].number;
-      else if (!strcmp(name, target_02203b68))
-        *(int *)(target + 16) = row[j].number;
-      else if (!strcmp(name, target_02203b50))
-        MemCopyAsm(row[j].data,
-                        target_021a2b90 + 0x964 + a * 512 + b * 256, 256);
-      else if (!strcmp(name, target_02203b8c))
-        *(int *)(target + 20) = row[j].number;
-      else if (!strcmp(name, target_02203be0))
-        *(int *)(target + 12) = row[j].number;
-      else if (!strcmp(name, target_02203b9c))
-        *(int *)(target + 24) = row[j].number;
-    }
-    u8 *data = target_021a2b90 + 0x964 + a * 512 + b * 256;
-    if (!IsCreationHeaderValid(data) || !IsCreationHeaderChecksumValid(data, s + 0x4ba80))
-      *(int *)(target + 8) = 0;
-  }
 }

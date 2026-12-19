@@ -1,130 +1,132 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FindLatestTransferRecordByDate ov005_021f60fc_usa_Function
+#define RequestStoreGame ov005_021f60fc_usa_Function
 #define sprintf target_020ab084
 #define strcat target_020ab540
-#define GetTransferColumnEntryPtr target_021f09b0
-#define GetTransferColumn09F4 target_021f09f4
-#define GetTransferColumn0B54 target_021f0b54
-#define GetTransferColumn0BBC target_021f0bbc
-#define DecodeClampedDate target_021eff84
-#define ProcessTransferEntry target_021f0d7c
-#define GetTransferBankColumn0CF0 target_021f0cf0
-#define GetTransferBankColumn0D38 target_021f0d38
-#define ParseTransferDate target_021de888
+#define gCenterWeeklyPrefix target_02203ae8
+#define gCenterBigNamePrefix target_02203af4
+#define gCenterThemePrefix target_02203ae4
+#define GetWeeklyFileSize target_021f09b0
+#define GetWeeklyFileNumber target_021f09f4
+#define GetBigNameFileNumber target_021f0b54
+#define GetBigNameLastDay target_021f0bbc
+#define DecodeStoreDate target_021eff84
+#define GetStoreThemeNumber target_021f0d7c
+#define GetThemeFileSize target_021f0cf0
+#define GetThemeFileNumber target_021f0d38
+#define ParseDateText target_021de888
 #define CompareDates target_021de788
-#define UpdateTransferSessionCheckState target_021effe0
+#define MarkStoreGameOutOfStock target_021effe0
 #define MI_CpuFill8 target_0209561c
 #define strcpy target_020ab428
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_SetPendingRequest target_02026738
 #define SetTransferRequest16C target_020267b0
 /* NAMES END */
-typedef unsigned char u8;
-typedef int s32;
-typedef unsigned int u32;
+#include "wwdiy/center.h"
+extern "C" CenterWork *gCenterWork;
+extern "C" char target_022082b0[]; /* "" */
+extern "C" char gCenterWeeklyPrefix[]; /* "WB" */
+extern "C" char gCenterBigNamePrefix[]; /* "FB" */
+extern "C" char gCenterThemePrefix[]; /* "TB" */
+extern "C" char target_022084c8[]; /* "%03d" */
+extern "C" char target_022084d0[]; /* "_%03d" */
 
-extern "C" u8 *target_021a2b90;
-extern "C" char target_022082b0[];
-extern "C" char target_02203ae8[];
-extern "C" char target_02203af4[];
-extern "C" char target_02203ae4[];
-extern "C" char target_022084c8[];
-extern "C" char target_022084d0[];
-
-extern "C" u32 *GetTransferColumnEntryPtr(u8 *p, s32 i);
-extern "C" u8 *GetTransferColumn09F4(u8 *p, s32 i);
-extern "C" u32 *target_021f0b10(u8 *p, s32 i);
-extern "C" u8 *GetTransferColumn0B54(u8 *p, s32 i);
-extern "C" s32 GetTransferColumn0BBC(u8 *p, s32 i);
-extern "C" void DecodeClampedDate(u8 *p, s32 *x, s32 *y, s32 *z, s32 t);
-extern "C" u32 ProcessTransferEntry(u8 *p, s32 k);
-extern "C" u32 *GetTransferBankColumn0CF0(u8 *p, s32 k, s32 i);
-extern "C" u8 *GetTransferBankColumn0D38(u8 *p, s32 k, s32 i);
-extern "C" void ParseTransferDate(s32 *x, s32 *y, s32 *z, void *s);
-extern "C" s32 CompareDates(s32 a, s32 b, s32 c, s32 x, s32 y, s32 z);
-extern "C" void UpdateTransferSessionCheckState(u8 *p);
-extern "C" void MI_CpuFill8(void *d, s32 v, u32 n);
-extern "C" void strcpy(char *d, const char *s);
-extern "C" void sprintf(char *d, const char *f, u32 v);
-extern "C" void strcat(char *d, const char *s);
+extern "C" unsigned int *GetWeeklyFileSize(CenterScene *, int item);
+extern "C" u8 *GetWeeklyFileNumber(CenterScene *, int item);
+extern "C" unsigned int *target_021f0b10(CenterScene *, int item); /* GetBigNameFileSize */
+extern "C" u8 *GetBigNameFileNumber(CenterScene *, int item);
+extern "C" int GetBigNameLastDay(CenterScene *, int item);
+extern "C" void DecodeStoreDate(CenterScene *, int *year, int *month, int *day, int date);
+extern "C" unsigned int GetStoreThemeNumber(CenterScene *, int theme);
+extern "C" unsigned int *GetThemeFileSize(CenterScene *, int theme, int item);
+extern "C" u8 *GetThemeFileNumber(CenterScene *, int theme, int item);
+extern "C" void ParseDateText(int *year, int *month, int *day, void *text);
+extern "C" int CompareDates(int, int, int, int, int, int);
+extern "C" void MarkStoreGameOutOfStock(CenterScene *);
+extern "C" void MI_CpuFill8(void *, int, unsigned int);
+extern "C" void strcpy(char *, const char *);
+extern "C" void sprintf(char *, const char *, unsigned int);
+extern "C" void strcat(char *, const char *);
 extern "C" void *GetTransferContext_020263b8(void);
-extern "C" void Transfer_SetPendingRequest(void *o, void *a, void *b, void *c);
-extern "C" void SetTransferRequest16C(void *o, void *buf, void *d, u32 n);
+extern "C" void Transfer_SetPendingRequest(void *, void *, void *, void *);
+extern "C" void SetTransferRequest16C(void *, void *file, void *buffer, unsigned int);
 
-struct Rec { u8 pad[0x15]; u8 data[0xb0 - 0x15]; };
-#define G target_021a2b90
+/* A theme's file, with the second date of its name. */
+struct ThemeFile { char head[CENTER_FILE_END_DATE]; char endDate[sizeof(CenterNdFile) - CENTER_FILE_END_DATE]; };
 
-#define GS32(g, o) (*(s32 *)((g) + (o)))
-
-extern "C" s32 FindLatestTransferRecordByDate(u8 *p)
+/* Asks the download service for the selected game's file: "WB012", "FB003",
+ * or "TB005_002" (theme, game). A Big Name game after its last day, or a
+ * theme's after the theme's second date, is marked "Out of Stock" instead.
+ * Returns 0 when nothing was asked. */
+extern "C" int RequestStoreGame(CenterScene *scene)
 {
-    u8 *g = G;
-    s32 x, y, z;
-    char tmp[16];
-    void *o;
-    char *buf;
-    const char *str;
-    u32 v, n, m;
-    s32 idx;
+    CenterWork *work = gCenterWork;
+    int year, month, day;
+    char digits[16];
+    void *worker;
+    char *file;
+    const char *prefix;
+    unsigned int size, number, themeGame;
+    int item;
 
-    idx = GS32(g, 0xf88);
+    item = work->store.item;
 
-    if (idx < 0)
+    if (item < 0)
         goto fail;
-    x = 0;
-    y = 0;
-    z = 0;
-    v = 0;
-    n = 0;
-    m = 0;
-    buf = (char *)(g + 0x1da8);
-    str = target_022082b0;
-    switch (GS32(g, 0xf64)) {
-    case 0:
-        str = target_02203ae8;
-        v = *GetTransferColumnEntryPtr(p, idx);
-        n = *GetTransferColumn09F4(p, idx);
+    year = 0;
+    month = 0;
+    day = 0;
+    size = 0;
+    number = 0;
+    themeGame = 0;
+    file = (char *)&work->store.gameFile;
+    prefix = target_022082b0;
+    switch (work->store.tab) {
+    case CENTER_TAB_WEEKLY:
+        prefix = gCenterWeeklyPrefix;
+        size = *GetWeeklyFileSize(scene, item);
+        number = *GetWeeklyFileNumber(scene, item);
         break;
-    case 1:
-        str = target_02203af4;
-        v = *target_021f0b10(p, idx);
-        n = *GetTransferColumn0B54(p, idx);
-        DecodeClampedDate(p, &x, &y, &z, GetTransferColumn0BBC(p, idx));
+    case CENTER_TAB_BIG_NAMES:
+        prefix = gCenterBigNamePrefix;
+        size = *target_021f0b10(scene, item);
+        number = *GetBigNameFileNumber(scene, item);
+        DecodeStoreDate(scene, &year, &month, &day, GetBigNameLastDay(scene, item));
         break;
-    case 2: {
-        u8 *h;
-        str = target_02203ae4;
-        n = ProcessTransferEntry(p, GS32(g, 0xf94));
-        v = *GetTransferBankColumn0CF0(p, GS32(G, 0xf94), idx);
-        m = *GetTransferBankColumn0D38(p, GS32(G, 0xf94), idx);
-        h = G;
-        ParseTransferDate(&x, &y, &z, ((Rec *)(h + 0x1a64))[GS32(h, 0xf94)].data);
+    case CENTER_TAB_THEMES: {
+        CenterWork *w;
+        prefix = gCenterThemePrefix;
+        number = GetStoreThemeNumber(scene, work->store.theme);
+        size = *GetThemeFileSize(scene, gCenterWork->store.theme, item);
+        themeGame = *GetThemeFileNumber(scene, gCenterWork->store.theme, item);
+        w = gCenterWork;
+        ParseDateText(&year, &month, &day, ((ThemeFile *)w->store.themeFiles)[w->store.theme].endDate);
         break;
     }
     }
-    if (x != 0 && x != 0x7d0) {
-        u8 *h = G;
-        if (CompareDates(GS32(h, 0x754) + 0x7d0, GS32(h, 0x758), GS32(h, 0x75c), x, y, z) < 0) {
-            UpdateTransferSessionCheckState(p);
+    if (year != 0 && year != CENTER_YEAR_BASE) {
+        CenterWork *w = gCenterWork;
+        if (CompareDates(w->year + CENTER_YEAR_BASE, w->month, w->day, year, month, day) < 0) {
+            MarkStoreGameOutOfStock(scene);
             goto fail;
         }
     }
-    MI_CpuFill8(buf, 0, 0xb0);
-    strcpy(buf, str);
-    if (n > 0x3e7)
-        n = 0x3e7;
-    sprintf(tmp, target_022084c8, n);
-    strcat(buf, tmp);
-    if (m != 0) {
-        sprintf(tmp, target_022084d0, m);
-        strcat(buf, tmp);
+    MI_CpuFill8(file, 0, sizeof(CenterNdFile));
+    strcpy(file, prefix);
+    if (number > 999)
+        number = 999;
+    sprintf(digits, target_022084c8, number);
+    strcat(file, digits);
+    if (themeGame != 0) {
+        sprintf(digits, target_022084d0, themeGame);
+        strcat(file, digits);
     }
-    *(u32 *)(buf + 0xac) = v;
-    o = GetTransferContext_020263b8();
-    Transfer_SetPendingRequest(o, buf + 0x88, buf + 0x93, buf + 0x9e);
-    SetTransferRequest16C(o, buf, p + 0x39fb4, 0x111f4);
+    ((CenterNdFile *)file)->size = size;
+    worker = GetTransferContext_020263b8();
+    Transfer_SetPendingRequest(worker, ((CenterNdFile *)file)->attributes[0],
+                               ((CenterNdFile *)file)->attributes[1], ((CenterNdFile *)file)->attributes[2]);
+    SetTransferRequest16C(worker, file, scene->transferBuffer, sizeof(scene->transferBuffer));
     return 1;
 fail:
     return 0;
 }
-

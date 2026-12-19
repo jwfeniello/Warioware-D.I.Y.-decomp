@@ -1,20 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckTransferModeValid ov005_021ff718_usa_m2c
-#define IsTransferModeNot1Or2 target_021e8a3c
+#define CheckCommandSent ov005_021ff718_usa_m2c
+#define IsCommandOutIdle target_021e8a3c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
+int IsCommandOutIdle();           /* the command handle is not under way */
 
-s32 IsTransferModeNot1Or2();
-
-s32 CheckTransferModeValid(void *arg0) {
-    if (IsTransferModeNot1Or2(M2C_FIELD(arg0, s32 *, 0x28E7C)) == 0) {
-        M2C_FIELD(arg0, s8 *, 0x28E8C) = 1;
+/* Whether the last command has gone out; if it is still under way, the link
+ * is marked as failed. */
+int CheckCommandSent(CenterScene *scene) {
+    if (IsCommandOutIdle(scene->link) == 0) {
+        scene->linkFailed = 1;
         return 0;
     }
     return 1;
 }
-

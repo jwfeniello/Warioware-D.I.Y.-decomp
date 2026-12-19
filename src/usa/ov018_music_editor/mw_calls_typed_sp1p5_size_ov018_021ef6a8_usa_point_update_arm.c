@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenArrangementBarMenu ov018_021ef6a8_usa_point_update
+#define gArrangementCallbacks target_0220a244
 #define gArrangementSelectedSlot target_021a2bfc
 #define StartDisplayFade target_02012198
 #define ShowButtonStateAndPlaySound target_02037bd4
@@ -9,7 +10,7 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
-extern MusicCallback target_0220a244[]; /* the scene's callback table */
+extern MusicCallback gArrangementCallbacks[]; /* the scene's callback table */
 extern s32 gArrangementSelectedSlot;             /* selected slot */
 void StartDisplayFade(void *, s32, s32, s32, s32);
 void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, s32, s32, s32);
@@ -30,8 +31,8 @@ void OpenArrangementBarMenu(ArrangementScene *scene, MusicWidget *button) {
     StartDisplayFade(scene->listControl, 2, 0x10, 8, 1);
     {
         MusicCallback cb;
-        cb.word[0] = target_0220a244[63].word[0];
-        cb.word[1] = target_0220a244[63].word[1] - 0x70;
+        cb.word[0] = gArrangementCallbacks[63].word[0];
+        cb.word[1] = gArrangementCallbacks[63].word[1] - 0x70;
         ((MusicListControl *)scene->listControl)->callback = cb;
     }
 }

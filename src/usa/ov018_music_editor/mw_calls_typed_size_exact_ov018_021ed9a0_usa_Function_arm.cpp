@@ -8,6 +8,7 @@
 #define FillTilemapRange target_02008e20
 #define ClearVramTile target_020085c0
 #define gMusicSong target_021a2c1c
+#define gArrangementCallbacks target_0220a244
 #define SetEntryAnimation target_02011960
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsArrangementHighlighting target_021f7928
@@ -60,7 +61,17 @@
 #define gPalettes target_021a0a6c
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
+#define gSongSettingsLayout target_0220ad1c
+#define gUsedSlotLayout target_0220a8a4
+#define gBlankSlotLayout target_0220a69c
+#define gArrangementC1FCLayout target_0220a964
+#define gArrangementC724Layout target_0220a71c
+#define gUndoButtonLayout target_0220a79c
 #define gArrangementLayout target_0220b5dc
+#define gArrangementPlaybackLayout target_0220ac1c
+#define gTrackPickerLayout target_0220b29c
+#define gVolumePickerLayout target_0220ae9c
+#define gPanPickerLayout target_0220b09c
 #define gArrangementSelectedSlot target_021a2bfc
 #define gSound target_020ca010
 /* NAMES END */
@@ -151,23 +162,23 @@ extern "C" u8 target_0220c394[];
 extern "C" u8 target_0220c3a0[];
 extern "C" u8 target_0220c3b4[];
 extern "C" u8 target_0220c3c8[];
-extern "C" MusicCallback target_0220a244[]; /* the arrangement scene's callback table */
+extern "C" MusicCallback gArrangementCallbacks[]; /* the arrangement scene's callback table */
 extern "C" MusicSong *gMusicSong;
 /* Widget layout tables, one per widget array. */
-extern "C" u8 target_0220ad1c[];
-extern "C" u8 target_0220a8a4[];
-extern "C" u8 target_0220a69c[];
-extern "C" u8 target_0220a964[];
-extern "C" u8 target_0220a71c[];
-extern "C" u8 target_0220a79c[];
+extern "C" u8 gSongSettingsLayout[];
+extern "C" u8 gUsedSlotLayout[];
+extern "C" u8 gBlankSlotLayout[];
+extern "C" u8 gArrangementC1FCLayout[];
+extern "C" u8 gArrangementC724Layout[];
+extern "C" u8 gUndoButtonLayout[];
 extern "C" u8 target_021ff1ac[];
 extern "C" u8 gArrangementLayout[];
-extern "C" u8 target_0220ac1c[];
+extern "C" u8 gArrangementPlaybackLayout[];
 extern "C" u8 target_021ff5ac[];
 extern "C" u8 target_021ff02c[];
-extern "C" u8 target_0220b29c[];
-extern "C" u8 target_0220ae9c[];
-extern "C" u8 target_0220b09c[];
+extern "C" u8 gTrackPickerLayout[];
+extern "C" u8 gVolumePickerLayout[];
+extern "C" u8 gPanPickerLayout[];
 extern "C" u8 target_021fefec[];
 extern "C" u8 *target_021a2c20;    /* record whose song is shown; its title is at +0x1C */
 extern "C" u8 target_021a2b6b;
@@ -298,31 +309,31 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     scene->picker.base.owner = RECEIVER;
     {
         MusicCallback a, b;
-        a.word[0] = target_0220a244[82].word[0];
-        a.word[1] = target_0220a244[82].word[1] - 0x70;
+        a.word[0] = gArrangementCallbacks[82].word[0];
+        a.word[1] = gArrangementCallbacks[82].word[1] - 0x70;
         scene->picker.onInstrumentSelect = a;
-        b.word[0] = target_0220a244[81].word[0];
-        b.word[1] = target_0220a244[81].word[1] - 0x70;
+        b.word[0] = gArrangementCallbacks[81].word[0];
+        b.word[1] = gArrangementCallbacks[81].word[1] - 0x70;
         scene->picker.onGroupSelect = b;
     }
     scene->picker.song = gMusicSong;
     scene->picker.pattern = 0;
     scene->picker.track = 0;
 
-    LOAD_WIDGETS(songSettingsList, songSettings, target_0220ad1c, 6);
-    LOAD_WIDGETS(usedSlotMenu, usedSlotButtons, target_0220a8a4, 3);
-    LOAD_WIDGETS(blankSlotMenu, blankSlotButtons, target_0220a69c, 2);
-    LOAD_WIDGETS(listC124, widgetsC1FC, target_0220a964, 3);
-    LOAD_WIDGETS(listC64C, widgetsC724, target_0220a71c, 2);
-    LOAD_WIDGETS(listCA04, widgetsCADC, target_0220a79c, 2);
+    LOAD_WIDGETS(songSettingsList, songSettings, gSongSettingsLayout, 6);
+    LOAD_WIDGETS(usedSlotMenu, usedSlotButtons, gUsedSlotLayout, 3);
+    LOAD_WIDGETS(blankSlotMenu, blankSlotButtons, gBlankSlotLayout, 2);
+    LOAD_WIDGETS(listC124, widgetsC1FC, gArrangementC1FCLayout, 3);
+    LOAD_WIDGETS(listC64C, widgetsC724, gArrangementC724Layout, 2);
+    LOAD_WIDGETS(listCA04, widgetsCADC, gUndoButtonLayout, 2);
     LOAD_WIDGETS(listCDBC, widgetsCE94, target_021ff1ac, 0x10);
     LOAD_WIDGETS(widgetList, widgets, gArrangementLayout, ARRANGE_WIDGETS);
-    LOAD_WIDGETS(listA834, widgetsA90C, target_0220ac1c, 4);
+    LOAD_WIDGETS(listA834, widgetsA90C, gArrangementPlaybackLayout, 4);
     LOAD_WIDGETS(beatMarkList, beatMarks, target_021ff5ac, 0x3b);
     LOAD_WIDGETS(timeDigitList, timeDigits, target_021ff02c, 6);
-    LOAD_WIDGETS(trackPickerList, trackPicker, target_0220b29c, 0xd);
-    LOAD_WIDGETS(volumePickerList, volumePicker, target_0220ae9c, 8);
-    LOAD_WIDGETS(panPickerList, panPicker, target_0220b09c, 8);
+    LOAD_WIDGETS(trackPickerList, trackPicker, gTrackPickerLayout, 0xd);
+    LOAD_WIDGETS(volumePickerList, volumePicker, gVolumePickerLayout, 8);
+    LOAD_WIDGETS(panPickerList, panPicker, gPanPickerLayout, 8);
 
     AddDisplayChild(&scene->vtable38, &scene->songSettingsList);
     AddDisplayChild(&scene->vtable38, &scene->usedSlotMenu);
@@ -482,8 +493,8 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     ResetArrangementPickerCursors(scene);
     {
         MusicCallback c;
-        c.word[0] = target_0220a244[80].word[0];
-        c.word[1] = target_0220a244[80].word[1] - 0x70;
+        c.word[0] = gArrangementCallbacks[80].word[0];
+        c.word[1] = gArrangementCallbacks[80].word[1] - 0x70;
         scene->panPicker[7].callback5C = c;
     }
     scene->listCDBC.flags &= ~0x20;

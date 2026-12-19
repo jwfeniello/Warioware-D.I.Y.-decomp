@@ -12,7 +12,7 @@
 #define GetObjectArtRate target_020310a4
 #define ShowFramePreviewPage target_02203dd0
 #define DrawObjectAnimationName target_021f1790
-#define DrawMenuLabels_021f6f14 target_021f6f14
+#define DrawArtPlaybackLabels target_021f6f14
 #define LoadEditorOptionTilemap_021f80f8 target_021f80f8
 #define RefreshAnimationFrameControls target_021f9654
 /* NAMES END */
@@ -30,7 +30,7 @@ void PlaceDisplayObjectAt(EditorControl *, EditorControl *),
 /* Byte 0x15 of the art's entry: its speed. */
 int GetObjectArtRate(u8 *game, int object, int art);
 void ShowFramePreviewPage(MicrogameEditor *), DrawObjectAnimationName(MicrogameEditor *, int object, int art),
-    DrawMenuLabels_021f6f14(MicrogameEditor *), LoadEditorOptionTilemap_021f80f8(MicrogameEditor *),
+    DrawArtPlaybackLabels(MicrogameEditor *), LoadEditorOptionTilemap_021f80f8(MicrogameEditor *),
     RefreshAnimationFrameControls(MicrogameEditor *);
 }
 /* EditorControl.inputFlags bit 0 (CONTROL_ENABLED) as a bit-field, as
@@ -102,7 +102,7 @@ extern "C" void OpenEditorArtPlaybackChoice(MicrogameEditor *editor, int refresh
   DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14008F));
   ResetEditorPanelControlVisibility(editor);
   DrawObjectAnimationName(editor, editor->chosenObject, editor->chosenArt);
-  DrawMenuLabels_021f6f14(editor);
+  DrawArtPlaybackLabels(editor);
   LoadEditorOptionTilemap_021f80f8(editor);
   RefreshAnimationFrameControls(editor);
 }

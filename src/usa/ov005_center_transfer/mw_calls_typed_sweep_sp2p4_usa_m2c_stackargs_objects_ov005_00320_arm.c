@@ -1,39 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferAlternatePromptA ov005_021ee820_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define StartCrateReceive ov005_021ee820_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define SelectTransferDialogSprites target_021fc8ec
+#define ShowCarriers target_021fc8ec
 #define ShowPromptPlain target_020386ec
-#define StartAlternateTransferPromptAction target_021fc350
-#define ShowTransferMenuPrompt target_021fcb2c
+#define StartWifiStep target_021fc350
+#define ShowWindowText target_021fcb2c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_022058c8;
-extern s32 gMessageBank;
-s8 * GetMessageString();
-void * SelectTransferDialogSprites();
+#include "wwdiy/center.h"
+extern SceneCallback gCenterSteps[];
+extern SceneCallback gCenterStepRequestCrateDownload;
+extern int gMessageBank;
+char * GetMessageString();
+void * ShowCarriers();
 void ShowPromptPlain();
-void StartAlternateTransferPromptAction();
-void ShowTransferMenuPrompt();
+void StartWifiStep();
+void ShowWindowText();
 
-void ShowTransferAlternatePromptA(void *arg0) {
-    Copy2 local_0_2;
+/* "Receive {11}?" was confirmed: "Receiving product... Please wait."
+ * (0x07003e) while it downloads. */
+void StartCrateReceive(CenterScene *scene) {
+    SceneCallback onOpen;
 
-    void *temp_r4;
+    void *window;
 
-    StartAlternateTransferPromptAction(arg0, M2C_FIELD(&target_022058c8, const Copy2 *, 0x0));
-    temp_r4 = SelectTransferDialogSprites(arg0, 0xBU);
-    ShowTransferMenuPrompt(arg0, GetMessageString(&gMessageBank, 0x7003E), temp_r4, arg0 + 0x28B4C);
-    (*(s32 *)&local_0_2.word[0]) = M2C_FIELD(&target_02204fa0, s32 *, 0x5C8);
-    (*(s32 *)&local_0_2.word[1]) = M2C_FIELD(&target_02204fa0, s32 *, 0x5CC) - 0x70;
-    ShowPromptPlain(arg0, temp_r4, local_0_2);
+    StartWifiStep(scene, gCenterStepRequestCrateDownload);
+    window = ShowCarriers(scene, 0xBU);
+    ShowWindowText(scene, GetMessageString(&gMessageBank, CENTER_MESSAGE(0x3E)), window,
+                           &scene->baseWindow1);
+    onOpen.function = gCenterSteps[CENTER_STEP_FINISH_CRATE_RECEIVE].function;
+    onOpen.adjust = gCenterSteps[CENTER_STEP_FINISH_CRATE_RECEIVE].adjust - SCENE_CALLBACK_ADJUST;
+    ShowPromptPlain(scene, window, onOpen);
 }
-

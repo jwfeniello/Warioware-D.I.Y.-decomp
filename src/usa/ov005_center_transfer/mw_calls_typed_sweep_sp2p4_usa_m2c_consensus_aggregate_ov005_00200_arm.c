@@ -1,107 +1,110 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WaitTransferPanelTransitionStateB ov005_021e8e5c_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define ShowTransferStatusMessage ov005_021e915c_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define QueueTransferBufferAndPrompt ov005_021e91b0_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define AdvanceWhenTransferPanelTransitioned ov005_021e9290_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define ClearCallbackWhenTransferChoiceDone ov005_021e92d0_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define ResetTransferPositionAndUpdate ov005_021e9338_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define QueueTransferRequestIfModeAllows_021e9b08 ov005_021e9b08_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define QueueTransferRequestIfReady ov005_021e9b50_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define HandleTransferChannelChoiceState target_021ffa80
-#define RequestTransferChannelItem target_021ff748
+#define WaitForWiiDelivery ov005_021e8e5c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SendWiiStockingResult ov005_021e915c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SendWiiCatalog ov005_021e91b0_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SendWiiDone ov005_021e9290_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define WaitForWiiDone ov005_021e92d0_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define ReturnToConnectMenuFromShelf ov005_021e9338_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define TellWiiProductComes ov005_021e9b08_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SendWiiKind ov005_021e9b50_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define SendLinkCommand target_021ff748
+#define AreHandlesDoneB target_021ffa80
+#define IsCommandOutIdle target_021e8a3c
+#define PressShelfBack target_021f9f98
+#define IsDeliveryPastEnd target_021fafc0
 #define gNoCallback target_020bfc00
-#define IsTransferPanelTransitionComplete target_021fafc0
-#define QueueTransferChannelRequest target_021ff5e0
-#define IsTransferModeNot1Or2 target_021e8a3c
-#define IsTransferWidgetActive target_02202b54
-#define ResetTransferSelectionPreview_StoredMode target_021f9f98
+#define SendToPartner target_021ff5e0
+#define IsWindowOpen target_02202b54
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_021c5d28;
-extern M2C_UNK target_02204fa0;
-s32 IsTransferModeNot1Or2(void *);
-s32 IsTransferPanelTransitionComplete(void);
-s32 HandleTransferChannelChoiceState(void *, s32, s32, s32);
-s32 IsTransferWidgetActive(void *);
-void ResetTransferSelectionPreview_StoredMode(void *, s32);
-void QueueTransferChannelRequest(void *, s32, void *, s32);
-void RequestTransferChannelItem(void *, s8);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kSendWiiCatalog gCenterSteps[428]  /* 021e91b0 */
+#define kWaitForWiiCatalogSent gCenterSteps[427]  /* 021e9228 */
+#define kWaitForWiiDone gCenterSteps[425]  /* 021e92d0 */
+#define kShowConnectMenuPage gCenterSteps[423]  /* 021e93ec */
+#define kSendWiiKind gCenterSteps[405]  /* 021e9b50 */
+#define kSendWiiSize gCenterSteps[404]  /* 021e9bb4 */
+extern unsigned char target_021c5d28[];    /* the headers LoadShelfHeaders collected */
+int IsCommandOutIdle(CenterLink *link);
+void PressShelfBack(CenterScene *scene, int keepShelf);
 
-void WaitTransferPanelTransitionStateB(void *arg0) {
-    if (IsTransferPanelTransitionComplete() == 0) {
+/* Steps of the exchange with a Wii. */
+
+/* Receiving: the carrier has arrived, the window closes. */
+void WaitForWiiDelivery(CenterScene *scene) {
+    if (IsDeliveryPastEnd(scene) == 0) {
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    scene->requestStep = gNoCallback;
 }
 
-void ShowTransferStatusMessage(void *arg0) {
-    s8 var_r1;
+/* Stocked: tells the Wii whether the product was kept, and whether the own
+ * catalog, which then follows, has changed. */
+void SendWiiStockingResult(CenterScene *scene) {
+    unsigned char command;
 
-    var_r1 = 9;
-    if (M2C_FIELD(arg0, u8 *, 0x25B5) == 0) {
-        var_r1 = 7;
-    } else if (M2C_FIELD(arg0, s32 *, 0x25C4) == 0) {
-        var_r1 = 8;
+    command = CENTER_LINK_KEPT_CATALOG;
+    if (scene->sendsCatalog == 0) {
+        command = CENTER_LINK_KEPT;
+    } else if (scene->accepted == 0) {
+        command = CENTER_LINK_RETURNED;
     }
-    RequestTransferChannelItem(arg0, var_r1);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xd60);
+    SendLinkCommand(scene, command);
+    scene->requestStep = kSendWiiCatalog;
 }
 
-void QueueTransferBufferAndPrompt(void *arg0) {
-    if (IsTransferWidgetActive(arg0) == 0) {
+void SendWiiCatalog(CenterScene *scene) {
+    if (IsWindowOpen(scene) == 0) {
         return;
     }
-    if (HandleTransferChannelChoiceState(arg0, 1, 0, 1) == 0) {
+    if (AreHandlesDoneB(scene, 1, 0, 1) == 0) {
         return;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x25B5) != 0) {
-        QueueTransferChannelRequest(arg0, 0, &target_021c5d28, 0x5B00);
+    if (scene->sendsCatalog != 0) {
+        SendToPartner(scene, 0, target_021c5d28, CENTER_CATALOG_SIZE);
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xd58);
+    scene->requestStep = kWaitForWiiCatalogSent;
 }
 
-void AdvanceWhenTransferPanelTransitioned(void *arg0) {
-    if (IsTransferPanelTransitionComplete() == 0) {
+/* The carrier is back; tells the Wii that this is the end. */
+void SendWiiDone(CenterScene *scene) {
+    if (IsDeliveryPastEnd(scene) == 0) {
         return;
     }
-    RequestTransferChannelItem(arg0, 3);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xd48);
+    SendLinkCommand(scene, CENTER_LINK_YES);
+    scene->requestStep = kWaitForWiiDone;
 }
 
-void ClearCallbackWhenTransferChoiceDone(void *arg0) {
-    if (HandleTransferChannelChoiceState(arg0, 1, 0, 1) == 0) {
+void WaitForWiiDone(CenterScene *scene) {
+    if (AreHandlesDoneB(scene, 1, 0, 1) == 0) {
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    scene->requestStep = gNoCallback;
 }
 
-void ResetTransferPositionAndUpdate(void *arg0) {
-    M2C_FIELD(arg0, Copy2 *, 0x2560) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xd38);
-    ResetTransferSelectionPreview_StoredMode(arg0, 0);
+/* The connection broke off while stocking: the first menu after the shelf
+ * has closed. */
+void ReturnToConnectMenuFromShelf(CenterScene *scene) {
+    scene->onShelfBack = kShowConnectMenuPage;
+    PressShelfBack(scene, 0);
 }
 
-void QueueTransferRequestIfModeAllows_021e9b08(void *arg0) {
-    if (IsTransferModeNot1Or2(M2C_FIELD(arg0, void **, 0x28E7C)) == 0) {
+/* Shipping: announces a product. */
+void TellWiiProductComes(CenterScene *scene) {
+    if (IsCommandOutIdle(scene->link) == 0) {
         return;
     }
-    RequestTransferChannelItem(arg0, 1);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xca8);
+    SendLinkCommand(scene, CENTER_LINK_SEND);
+    scene->requestStep = kSendWiiKind;
 }
 
-void QueueTransferRequestIfReady(void *arg0) {
-    if (HandleTransferChannelChoiceState(arg0, 1, 0, 1) == 0) {
+/* Then its kind. */
+void SendWiiKind(CenterScene *scene) {
+    if (AreHandlesDoneB(scene, 1, 0, 1) == 0) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0x25B8) = (s32) M2C_FIELD(arg0, s32 *, 0x25CC);
-    QueueTransferChannelRequest(arg0, 0, arg0 + 0x25B8, 4);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xca0);
+    scene->productKind = scene->previewKind;
+    SendToPartner(scene, 0, &scene->productKind, 4);
+    scene->requestStep = kSendWiiSize;
 }
-

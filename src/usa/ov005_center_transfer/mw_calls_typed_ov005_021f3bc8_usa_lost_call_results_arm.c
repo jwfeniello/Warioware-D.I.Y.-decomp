@@ -1,38 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ProcessTransferEntryTilemap ov005_021f3bc8_usa_lost_call_results
+#define ShowThemeDetails ov005_021f3bc8_usa_lost_call_results
+#define DrawChallengeTheme target_021f031c
 #define gScreens target_020c94f4
-#define gMainBg1 target_021a0ae4
 #define CopyTilemapRectangle target_0200906c
-#define DrawTransferRecordDates target_021f031c
-#define ProcessTransferEntry target_021f0d7c
-#define SetTransferWidgetPriorities target_021f3acc
+#define GetStoreThemeNumber target_021f0d7c
+#define SetStoreSpritePriorities target_021f3acc
+#define gMainBg1 target_021a0ae4
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
-
-extern u8 gScreens[];
-extern u8 gMainBg1[];
-extern u8 target_021a2b90[];
+#include "wwdiy/center.h"
+/* The BG priorities, probably: BG0 at 0x64 to BG3 at 0x70 */
+#define BG_PRIORITY(n) (*(unsigned int *)((unsigned char *)gScreens + 0x64 + (n) * 4))
+extern unsigned char gCenterWork[];
 extern void CopyTilemapRectangle();
-extern void DrawTransferRecordDates();
-extern unsigned int ProcessTransferEntry();
-extern void SetTransferWidgetPriorities();
+extern void DrawChallengeTheme();
+extern unsigned int GetStoreThemeNumber();
+extern void SetStoreSpritePriorities();
 
-void  ProcessTransferEntryTilemap(void *a1)
+/* The details window of the theme shelf is open: puts its layer in front and
+ * draws the theme's sheet and text (DrawChallengeTheme) in it. */
+void  ShowThemeDetails(CenterScene *scene)
 {
-  int v2; 
-  int v3; 
-  unsigned int v4; 
+    int work;
+    int theme;
+    unsigned int number;
 
-  (*(u32 *)(gScreens + 0x6c)) = 0;
-  (*(u32 *)(gScreens + 0x68)) = 1;
-  (*(u32 *)(gScreens + 0x64)) = 2;
-  (*(u32 *)(gScreens + 0x70)) = 3;
-  SetTransferWidgetPriorities(a1, 1);
-  (*(u32 *)(gScreens + 0xc8)) = 0;
-  CopyTilemapRectangle(((void *)gMainBg1), 2, 8, 0x1Cu, 0xEu, (char *)a1 + 166592, 0, 0);
-  v2 = (*(u32 *)target_021a2b90);
-  v3 = *(u32 *)((*(u32 *)target_021a2b90) + 3988);
-  v4 = ProcessTransferEntry((int)a1, v3);
-  DrawTransferRecordDates(a1, v4, (int *)(v2 + 6300 + 221 * v3), 0);
+    BG_PRIORITY(2) = 0;
+    BG_PRIORITY(1) = 1;
+    BG_PRIORITY(0) = 2;
+    BG_PRIORITY(3) = 3;
+    SetStoreSpritePriorities(scene, 1);
+    gScreens[SCREEN_MAIN].bgScroll[2][1] = 0;
+    CopyTilemapRectangle(((void *)&gMainBg1), 2, 8, 0x1Cu, 0xEu, &scene->screens[CENTER_SCREEN_NTD_T2], 0, 0);
+    work = *(unsigned int *)gCenterWork;
+    theme = ((CenterWork *)*(unsigned int *)gCenterWork)->store.theme;
+    number = GetStoreThemeNumber((int)scene, theme);
+    DrawChallengeTheme(scene, number, (int *)(work + OFFSET_OF(CenterWork, store.themeTexts) + CENTER_THEME_TEXT * theme), 0);
 }

@@ -1,27 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferStateDialog ov005_02201084_usa_m2c_consensus_bulk_sweep_sp2p4_value_0
+#define ShowWifiDialogueError ov005_02201084_usa_m2c_consensus_bulk_sweep_sp2p4_value_0
 #define GetTransferContext_020263b8 target_020263b8
 #define IsTransferStateBReady target_020264d8
-#define ShowMenuStatusDetails target_02200164
-#define OpenMenuActionDialog target_02200344
+#define ShowWifiError target_02200164
+#define ShowRequestFailed target_02200344
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_exchange.h"
+int * GetTransferContext_020263b8();
+int IsTransferStateBReady();
+void ShowWifiError();
+void ShowRequestFailed();
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK * GetTransferContext_020263b8();
-s32 IsTransferStateBReady();
-void ShowMenuStatusDetails();
-void OpenMenuActionDialog();
+/* The progress window of the Wi-Fi dialogue has closed because of an error:
+ * shows it; then the dialogue goes on (ResumeWifiDialogue, entries 63 and
+ * 296). */
+void ShowWifiDialogueError(CenterScene *scene) {
+    extern const SceneCallback target_02205198_a902;
+    extern const SceneCallback target_022058e0_a902;
 
-void OpenTransferStateDialog(void *arg0) {
-    extern const Copy2 target_02205198_a902;
-    extern const Copy2 target_022058e0_a902;
     if (IsTransferStateBReady((void **) GetTransferContext_020263b8()) != 0) {
-        ShowMenuStatusDetails(arg0, target_02205198_a902);
+        ShowWifiError(scene, target_02205198_a902);
         return;
     }
-    OpenMenuActionDialog(arg0, target_022058e0_a902);
+    ShowRequestFailed(scene, target_022058e0_a902);
 }
-

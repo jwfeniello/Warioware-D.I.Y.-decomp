@@ -1,56 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PreviewTransferPair ov005_021eed24_usa_PreviewTransferPair
-#define GetTransferRecordInPair target_021ed528
-#define SetTransferDialogText target_021fc71c
-#define ConfigureTransferSelectionBindings target_021f9d50
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
+#define ShowCrateShipShelf ov005_021eed24_usa_PreviewTransferPair
 #define gNoCallback target_020bfc00
-#define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define GetOpenCrateSlot target_021ed528
+#define ShowHint target_021fc71c
+#define RunShelfPage target_021f9d50
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern int target_021a2b80;
-extern u8 *target_021a2bb8;
-u8 *GetTransferRecordInPair(u8 *, int, int);
-void SetTransferDialogText(u8 *, int, int),
-    ConfigureTransferSelectionBindings(u8 *, int, int, int, int, MemberCallbackRecord,
-                    MemberCallbackRecord, MemberCallbackRecord,
-                    MemberCallbackRecord, MemberCallbackRecord);
+extern SceneCallback gNoCallback, gCenterSteps[], gCenterSteps2[];
+extern int gCenterCrateKind;
+extern u8 *gCenterCrateHeaders, gMessageBank[];
+int GetMessageString(void *, int);
+CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
+void ShowHint(CenterScene *, int text, int),
+    RunShelfPage(CenterScene *, int picking, int show, int first, int prepare,
+                                       SceneCallback back, SceneCallback, SceneCallback toMenu,
+                                       SceneCallback toOwnerPage, SceneCallback ok);
 }
 
-extern "C" void PreviewTransferPair(u8 *s, int first,
-                                                       int second, int mode) {
-  *(u8 **)(s + 0x39fa8) = 0;
-  for (int i = 0; i < 2; i++) {
-    if (*(int *)(GetTransferRecordInPair(s, target_021a2b80, i) + 8)) {
-      int b = *(volatile int *)&target_021a2b80;
-      u8 *p = target_021a2bb8;
-      *(u8 **)(s + 0x39fa8) = p + b * 512 + i * 256;
-      break;
+/* Page function: the player's shelf, to choose the product to ship to a
+ * crate ("What do you want to ship? Select it, then tap OK!", 0x070009).
+ * While the shelf is set up, 0x39FA8 points to the header of the product of
+ * this kind that is in the crate already, so that it can be left out,
+ * probably. */
+extern "C" void ShowCrateShipShelf(CenterScene *scene, int show, int first, int prepare) {
+    *(u8 **)&scene->shelfExtraHeader = 0;
+    for (int i = 0; i < CENTER_CRATE_SLOTS; i++) {
+        if (GetOpenCrateSlot(scene, gCenterCrateKind, i)->filled) {
+            int kind = *(volatile int *)&gCenterCrateKind;
+            u8 *headers = gCenterCrateHeaders;
+            *(u8 **)&scene->shelfExtraHeader = headers + kind * 512 + i * SAVE_HEADER_SIZE;
+            break;
+        }
     }
-  }
-  ConfigureTransferSelectionBindings(s, 1, first, second, mode, target_02204fa0[281],
-                  gNoCallback, target_02204fa0[280], target_02205fa0[124],
-                  target_02205fa0[122]);
-  *(u8 **)(s + 0x39fa8) = 0;
-  SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70009), 0);
+    RunShelfPage(scene, 1, show, first, prepare,
+                                       gCenterSteps[CENTER_STEP_RETURN_TO_CRATE_FROM_SHELF], gNoCallback,
+                                       gCenterSteps[CENTER_STEP_SHOW_WFC_MENU_AFTER_CRATE_SHELF],
+                                       gCenterSteps2[CENTER_STEP_RETURN_TO_CRATE_OWNER_FROM_SHELF - 512],
+                                       gCenterSteps2[CENTER_STEP_PRESS_SHIP_TO_CRATE - 512]);
+    *(u8 **)&scene->shelfExtraHeader = 0;
+    ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x09)), 0);
 }

@@ -1,29 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshTransferRecordButtons ov005_021f52d8_usa_semantic_lines
-#define SortAndRefreshTransferRecordColumn target_021f5310_a2
-#define SetTransferRecordActionButtons target_021f5a68_a2
+#define CloseStoreSort ov005_021f52d8_usa_semantic_lines
+#define SortStoreGames target_021f5310_a2
+#define SetStoreShelfButtons target_021f5a68_a2
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/center.h"
+extern unsigned char gCenterWork[];
+extern void SortStoreGames(CenterScene *, int sort);
+extern void SetStoreShelfButtons(void *, int);
 
-typedef int bool;
-struct Data_func_ov005_021f5310_arg0 {
-    u8 padding_0[9692];
-    u8 field_25dc;
-};
-extern u8 target_021a2b90[];
-extern void SortAndRefreshTransferRecordColumn(struct Data_func_ov005_021f5310_arg0 *, s32);
-extern void SetTransferRecordActionButtons(void *, s32);
+/* A field of the store, addressed through bytes (the order of the two loads
+ * depends on it). */
+#define SORT_FIELD(field) (*(int *)((unsigned char *)(*(int *)gCenterWork) + OFFSET_OF(CenterWork, store.field)))
 
-void RefreshTransferRecordButtons(void *arg0)
-
+/* OK in the window "Game Sorting": the buttons work again, and the shelf is
+ * sorted anew when another order was chosen. */
+void CloseStoreSort(CenterScene *scene)
 {
-  SetTransferRecordActionButtons(arg0,1);
-  if (*(int *)(((u8 *)((*(s32 *)target_021a2b90)) + 0xf8c)) == *(int *)(((u8 *)((*(s32 *)target_021a2b90)) + 0xf90))) {
+  SetStoreShelfButtons(scene,1);
+  if (SORT_FIELD(sort) == SORT_FIELD(sortChoice)) {
     return;
   }
-  SortAndRefreshTransferRecordColumn(arg0,*(int *)((*(s32 *)target_021a2b90) + 0xf90));
+  SortStoreGames(scene,*(int *)((*(int *)gCenterWork) + OFFSET_OF(CenterWork, store.sortChoice)));
   return;
 }
-

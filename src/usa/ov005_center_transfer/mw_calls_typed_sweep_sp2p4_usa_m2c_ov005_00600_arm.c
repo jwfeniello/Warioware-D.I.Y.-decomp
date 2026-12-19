@@ -1,31 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferErrorIndicator ov005_021fb020_usa_m2c_sweep_sp2p4_byte
+#define StopDelivery ov005_021fb020_usa_m2c_sweep_sp2p4_byte
 #define StopSoundEffect target_02005bb0
 #define UpdateSpriteImageMatrix target_0200a90c
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
 typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  StopSoundEffect();
  UpdateSpriteImageMatrix();
  SetSpriteAnimationIndex();
+/* MenuSprite.image byte 0x17, bit 0: mirrored. */
+#define IMAGE_MIRROR 0x17
 
-void ShowTransferErrorIndicator(void *arg0) {
-    void *temp_r4;
+/* Something went wrong while a product is on its way: the carrier stops and
+ * lies there (animation 63). */
+void StopDelivery(CenterScene *scene) {
+    MenuSprite *carrier;
 
-    if (M2C_FIELD(arg0, u8 *, 0x2620) == 0) {
+    if (scene->deliveryShown == 0) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0x2621) = 1;
-    temp_r4 = ((void *)arg0) + 0x2F0C;
-    if (((u32) (M2C_FIELD(temp_r4, u8 *, 0x20) << 0x1C) >> 0x1F) != 0) {
-        M2C_FIELD(temp_r4, u8 *, 0xDF) = (u8) ((M2C_FIELD(temp_r4, u8 *, 0xDF) & ~1) | 1);
-        SetSpriteAnimationIndex(((void *)temp_r4) + 0xC8, 0x3F);
-        UpdateSpriteImageMatrix(((void *)temp_r4) + 0xC8);
+    scene->deliveryFailed = 1;
+    carrier = &scene->topSprites[CENTER_TOP_CARRIER];
+    if (((unsigned int) (carrier->flags << 0x1C) >> 0x1F) != 0) {
+        carrier->image[IMAGE_MIRROR] = (u8) ((carrier->image[IMAGE_MIRROR] & ~1) | 1);
+        SetSpriteAnimationIndex(carrier->image, 0x3F);
+        UpdateSpriteImageMatrix(carrier->image);
     }
-    StopSoundEffect(((void *)arg0) + 0x4BB88, 0xF);
+    StopSoundEffect(scene->soundB, 0xF);
 }
-

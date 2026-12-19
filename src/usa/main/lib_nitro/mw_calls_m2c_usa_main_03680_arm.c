@@ -17,7 +17,7 @@
 #define ClearIrqFlag_021d45ac main_02090e48_usa_m2c
 #define SetDisplayBlendParams main_02091418_usa_m2c
 #define ClearIrqFlag_021d45aa main_02090e34_usa_m2c
-#define ClearIrqFlag_021d45a0 main_02090e70_usa_m2c
+#define GX_DisableBankForLCDC main_02090e70_usa_m2c
 #define GetHeaderU16_04 main_02090f0c_usa_m2c
 #define TakeAndProcessPendingFlags target_02090bf0
 /* NAMES END */
@@ -143,7 +143,7 @@ void ClearIrqFlag_021d45aa(void) {
     target_02090cd0(&target_021d45aa);
 }
 
-void ClearIrqFlag_021d45a0(void) {
+void GX_DisableBankForLCDC(void) {
     target_02090cd0(&target_021d45a0);
 }
 

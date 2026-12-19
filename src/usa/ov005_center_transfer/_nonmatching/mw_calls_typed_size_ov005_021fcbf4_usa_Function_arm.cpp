@@ -1,89 +1,95 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define NormalizeTransferMode target_0220247c
+#define GetKindIndex target_0220247c
+#define gSaveManager target_021a2d24
 #define MemCopyAsm target_020956d8
 #define SetControlVisibility target_0200ea20
-#define gSaveManager target_021a2d24
 #define MI_CpuFill8 target_0209561c
 #define ReserveExtraShelfSlot target_0202b428
-#define ShowTransferModePanelLayout target_021fa784
+#define SetBoardScreen target_021fa784
 #define SetCaseKind target_020422a8
 #define SetUpShelf target_0203f134
-#define DisplayTransferName target_02201dd8
-#define CheckFlag10Condition target_022028e4
-#define UpdateTransferSlotAvailability target_021fcf48
+#define ShowCatalogOwner target_02201dd8
+#define IsTouchScreenDark target_022028e4
+#define UpdateShelfButtons target_021fcf48
 /* NAMES END */
+#include "wwdiy/center_exchange.h"
 typedef unsigned char u8;
 typedef int s32;
-
+#define gShelfHeaders target_021c5d28  /* gSaveManager.headers */
 extern "C" {
-extern u8 target_021c5d28[];
+extern u8 gShelfHeaders[];
 extern u8 gSaveManager[];
-extern u8 target_02204fa0[];
+extern SceneCallback gCenterSteps[];
 void MI_CpuFill8(void *, int, int);
 void MemCopyAsm(void *, void *, int);
-int NormalizeTransferMode(int);
-void ReserveExtraShelfSlot(void *, int);
-void ShowTransferModePanelLayout(u8 *, int);
-void SetCaseKind(void *, int);
+int GetKindIndex(int kind);
+void ReserveExtraShelfSlot(void *, int kind);
+void SetBoardScreen(CenterScene *, int);
+void SetCaseKind(CreationCase *, int kind);
 void SetControlVisibility(void *, int);
-void SetUpShelf(void *, int, int, int, void *, int, int, int, int, int,
-                     int, int, int, int);
-void DisplayTransferName(u8 *, int);
-int CheckFlag10Condition(u8 *);
-void UpdateTransferSlotAvailability(u8 *, int, int);
+void SetUpShelf(Shelf *, int source, int slot, int, void *frame, int, int, int,
+                     int onDrop, int, int onLoaded, int, int onLoadStart, int);
+void ShowCatalogOwner(CenterScene *, int own);
+int IsTouchScreenDark(CenterScene *);
+void UpdateShelfButtons(CenterScene *, int, int);
 }
 
-#define W(o) (*(s32 *)(self + (o)))
-#define B(o) (*(u8 *)(self + (o)))
-#define G(o) (*(s32 *)(target_02204fa0 + (o)))
-
-extern "C" void ov005_021fcbf4_usa_Function(u8 *self, int a, int b, int slot,
-                                            int e) {
-  int mode = W(0x25e4);
-  int flag = 1;
-  u8 *dst;
-  int x1, y1, x2, y2, x3, y3;
-  if (!(mode == 1 || mode == 0) && W(0x39fa8) == 0)
-    flag = 0;
-  B(0x2551) = 0;
-  B(0x25ab) = b;
-  W(0x25cc) = slot;
-  B(0x25ac) = a;
-  B(0x25de) = 1;
-  if (a != 0)
-    flag = 0;
-  if (W(0x39fa8) != 0) {
-    MI_CpuFill8(target_021c5d28, 0, 0x5b00);
-    MemCopyAsm(*(void **)(self + 0x39fa8), target_021c5d28, 0x100);
+/* OpenShelf: shows the shelf with the products of one kind.
+ *   own       the player's shelf; else the partner's catalog (catalogData)
+ *   stocking  a received product waits in the extra slot to be dragged to the
+ *             shelf
+ *   slot      the slot selected at first, -1 none
+ * With shelfExtraHeader set, the shelf shows just that product (a Storage
+ * Crate's). The headers shown are put where the shelf reads them, in the save
+ * manager. The shelf's callbacks turn off and on the buttons around a
+ * product's loading. */
+extern "C" void ov005_021fcbf4_usa_Function(CenterScene *scene, int stocking, int own, int kind,
+                                            int slot) {
+  int connection = scene->connection;
+  int canDrag = 1;
+  void *frame;
+  int loadStart, loadStartAdjust, loaded, loadedAdjust, drop, dropAdjust;
+  if (!(connection == CENTER_CONNECTION_DS || connection == CENTER_CONNECTION_WII) && scene->shelfExtraHeader == 0)
+    canDrag = 0;
+  scene->saveIdle = 0;
+  scene->ownShelf = own;
+  scene->previewKind = kind;
+  scene->stocking = stocking;
+  scene->shelfActive = 1;
+  if (stocking != 0)
+    canDrag = 0;
+  if (scene->shelfExtraHeader != 0) {
+    MI_CpuFill8(gShelfHeaders, 0, CENTER_CATALOG_SIZE);
+    MemCopyAsm(*(void **)&scene->shelfExtraHeader, gShelfHeaders, SAVE_HEADER_SIZE);
   } else {
-    MemCopyAsm((void *)(slot * 0x5b00 + W(0x39fa4)), target_021c5d28,
-                    0x5b00);
+    MemCopyAsm((void *)(kind * CENTER_CATALOG_SIZE + *(s32 *)&scene->catalogData), gShelfHeaders,
+                    CENTER_CATALOG_SIZE);
   }
-  if (a != 0)
-    ReserveExtraShelfSlot(gSaveManager, NormalizeTransferMode(slot));
-  ShowTransferModePanelLayout(self, 0xc);
-  SetCaseKind(self + 0x22bdc, NormalizeTransferMode(slot));
-  W(0x22b78) = NormalizeTransferMode(slot);
-  W(0x22bb4) = x1 = G(0x598);
-  W(0x22bb8) = y1 = G(0x59c) - 0x70;
-  W(0x22bc4) = x2 = G(0x5b0);
-  W(0x22bc8) = y2 = G(0x5b4) - 0x70;
-  W(0x22bcc) = x3 = G(0x5d0);
-  W(0x22bd0) = y3 = G(0x5d4) - 0x70;
-  B(0x22b92) = a;
-  SetControlVisibility(self + 0x22728, (u8)a);
-  B(0x22b93) = a;
-  W(0x22b98) = b;
-  B(0x22b95) = W(0x25e4) == 0;
-  if (b != 0)
-    dst = a != 0 ? self + 0x28b24 : self + 0x28afc;
+  if (stocking != 0)
+    ReserveExtraShelfSlot(gSaveManager, GetKindIndex(kind));
+  SetBoardScreen(scene, CENTER_LAYOUT_SHELF);
+  SetCaseKind(&scene->packageCase, GetKindIndex(kind));
+  scene->shelf.kind = GetKindIndex(kind);
+  scene->shelf.onLoadStart.function = loadStart = gCenterSteps[179] /* OnShelfLoadStart */.function;
+  scene->shelf.onLoadStart.adjust = loadStartAdjust = gCenterSteps[179].adjust - SCENE_CALLBACK_ADJUST;
+  scene->shelf.onLoaded.function = loaded = gCenterSteps[182] /* OnShelfLoaded */.function;
+  scene->shelf.onLoaded.adjust = loadedAdjust = gCenterSteps[182].adjust - SCENE_CALLBACK_ADJUST;
+  scene->shelf.onDrop.function = drop = gCenterSteps[186] /* DoNothing_021fd1dc */.function;
+  scene->shelf.onDrop.adjust = dropAdjust = gCenterSteps[186].adjust - SCENE_CALLBACK_ADJUST;
+  scene->shelf.extraSlotEnabled = stocking;
+  SetControlVisibility(&scene->shelf.sprite9534, (u8)stocking);
+  scene->shelf.dragEnabled = stocking;
+  *(s32 *)&scene->shelf.unknown99A4 = own;
+  scene->shelf.unknown99A1 = scene->connection == CENTER_CONNECTION_WII;
+  if (own != 0)
+    frame = stocking != 0 ? &scene->catalogMine1 : &scene->catalogMine0;
   else
-    dst = self + 0x28b10;
-  SetUpShelf(self + 0x191f4, b != 0 ? 0 : 2, e & ~(e >> 31), -1, dst, 0,
-                  (unsigned)e >> 31, flag, x3, y3, x2, y2, x1, y1);
-  SetControlVisibility(self + 0x191f4, 1);
-  if (W(0x22b84) < 0)
-    B(0x2551) = 1;
-  DisplayTransferName(self, b);
-  UpdateTransferSlotAvailability(self, CheckFlag10Condition(self), 0);
+    frame = &scene->catalogOther;
+  SetUpShelf(&scene->shelf, own != 0 ? 0 : 2, slot & ~(slot >> 31), -1, frame, 0,
+                  (unsigned)slot >> 31, canDrag, drop, dropAdjust, loaded, loadedAdjust, loadStart, loadStartAdjust);
+  SetControlVisibility(&scene->shelf, 1);
+  if (scene->shelf.selected < 0)
+    scene->saveIdle = 1;
+  ShowCatalogOwner(scene, own);
+  UpdateShelfButtons(scene, IsTouchScreenDark(scene), 0);
 }

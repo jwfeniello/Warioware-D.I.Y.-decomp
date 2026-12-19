@@ -1,25 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferColumn0BBC ov005_021f0bbc_usa_GetTransferColumn0BBC
+#define GetBigNameLastDay ov005_021f0bbc_usa_GetTransferColumn0BBC
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" u8 *target_021a2b90;
+#include "wwdiy/center.h"
+extern "C" u8 *gCenterWork;        /* CenterWork *, as bytes */
+/* The width of the columns before this one, read as a member's address. */
 struct Layout {
-  u8 pad[920];
-  u8 bytes[8];
-};
-struct Store {
-  u8 reserved[5760];
-  int count;
-  u8 rest[30204];
-  u8 data[1];
+    u8 before[0x398];
+    u8 column[8];
 };
 
-extern "C" u8 *GetTransferColumn0BBC(void *, int i) {
-  u8 *s = target_021a2b90;
-  u8 *p = 0;
-  p = ((Layout *)p)->bytes;
-  int count = ((Store *)s)->count;
-  int off = (unsigned)p * count + i * 3;
-  u8 *r = &((Store *)s)->data[(unsigned)p * count + i * 3];
-  return r;
+/* The last day Big Name game `index` is on sale (year 2000: no limit). */
+extern "C" u8 *GetBigNameLastDay(CenterScene *scene, int index) {
+    u8 *work = gCenterWork;
+    u8 *width = 0;
+    width = ((Layout *)width)->column;
+    int count = ((CenterWork *)work)->store.bigNameCount;
+    int offset = (unsigned)width * count + index * 3; /* not used, keeps the code the same */
+    u8 *result = &((CenterWork *)work)->store.bigNameData[(unsigned)width * count + index * 3];
+    return result;
 }

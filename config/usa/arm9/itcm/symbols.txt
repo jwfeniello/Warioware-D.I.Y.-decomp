@@ -82,8 +82,8 @@ IsMicrogameCountdown1Due kind:function(arm,size=0x58) addr:0x01ffde14
 PropagateObjectRuleFlags kind:function(arm,size=0x70) addr:0x01ffde6c
 OS_IrqHandler kind:function(arm,size=0x68) addr:0x01ffdedc
 OS_IrqHandler_ThreadSwitch kind:function(arm,size=0x17c) addr:0x01ffdf44
-SetDmaChannelRegisters kind:function(arm,size=0x40) addr:0x01ffe0c0
-func_01ffe100 kind:function(arm,size=0x70) addr:0x01ffe100
-func_01ffe170 kind:function(arm,size=0x24) addr:0x01ffe170
-func_01ffe194 kind:function(arm,size=0x64) addr:0x01ffe194
+MIi_DmaSetParams kind:function(arm,size=0x40) addr:0x01ffe0c0
+MIi_DmaSetParams_wait kind:function(arm,size=0x70) addr:0x01ffe100
+MIi_DmaSetParams_noInt kind:function(arm,size=0x24) addr:0x01ffe170
+MIi_DmaSetParams_wait_noInt kind:function(arm,size=0x64) addr:0x01ffe194
 gRandom kind:bss addr:0x01ffe200

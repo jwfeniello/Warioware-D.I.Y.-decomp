@@ -17,7 +17,7 @@
 #define ResetEditorPanelControlVisibility target_021fc9c0
 #define MoveDisplayObjectTo target_0200f084
 #define PlayMotionWithCallback target_0200ee5c
-#define RefreshEditorOptionFocus target_021fe774
+#define RedrawEditorOptionButtons target_021fe774
 #define NNS_SndPlayerSetVolume target_0208c368
 /* NAMES END */
 typedef unsigned char u8;
@@ -36,7 +36,7 @@ void SetControlVisibility(EditorControl *, int), PlaceDisplayObjectAt(EditorCont
     DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *),
     MoveDisplayObjectTo(EditorPanel *, int x, int y, int, int),
-    PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord), RefreshEditorOptionFocus(MicrogameEditor *),
+    PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord), RedrawEditorOptionButtons(MicrogameEditor *),
     NNS_SndPlayerSetVolume(u8 *sound, int volume);
 }
 /* EditorControl.flags bit 7 (CONTROL_BUSY, probably "disabled") as a
@@ -207,7 +207,7 @@ extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
     break;
   }
   ResetEditorPanelControlVisibility(editor);
-  RefreshEditorOptionFocus(editor);
+  RedrawEditorOptionButtons(editor);
   if (editor->state.current == EDITOR_SOUND)
     NNS_SndPlayerSetVolume(editor->sound29E8, STATE_61_VOLUME);
 }

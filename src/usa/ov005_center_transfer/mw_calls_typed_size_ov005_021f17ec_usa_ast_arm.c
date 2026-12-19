@@ -1,99 +1,98 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferEntryPanel ov005_021f17ec_usa_ast
-#define SetTransferSlotEnabled target_0220185c
+#define ShowChallengePage ov005_021f17ec_usa_ast
+#define SetFooterButton target_0220185c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define DrawTransferRecordDates target_021f031c
-#define SetTransferBrowserControlsVisibility target_021f46a4
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define ShowTransferModePanelLayout target_021fa784
-#define SetTransferPromptCallback target_021fc004
-#define SetTransferDialogText target_021fc71c
-#define DisableAllTransferSlots target_0220193c
-#define SetTransferPromptEnabled target_02201bec
-#define SetTransferSelectionPreview target_02201e48
+#define DrawChallengeTheme target_021f031c
+#define HideStoreSprites target_021f46a4
+#define SetTopScreen target_021fa5b0
+#define SetBoardScreen target_021fa784
+#define SetCenterStep target_021fc004
+#define ShowHint target_021fc71c
+#define HideFooterButtons target_0220193c
+#define SetSignalShown target_02201bec
+#define ShowCase target_02201e48
 #define gMessageBank target_021a2760
-#define CanShowTransferEntry target_021f0880
-#define GetCappedSceneCounter target_021f08d0
-#define GetActiveTransferEntry target_021f0910
+#define CanEnterChallenge target_021f0880
+#define GetChallengeThemeNumber target_021f08d0
+#define GetChallengeText target_021f0910
 #define GetMessageString target_0200c3cc
-#define GetTransferEntryCappedCounter target_021f0774
+#define HasEnteredChallenge target_021f0774
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center.h"
+#include "wwdiy/center_exchange.h"
+void SetSpriteAnimationIndex();
+void SetControlVisibility();
+void DrawChallengeTheme();
+void HideStoreSprites();
+void SetTopScreen();
+void SetBoardScreen();
+void SetCenterStep();
+void ShowHint();
+void SetFooterButton();
+void HideFooterButtons();
+void SetSignalShown();
+void ShowCase();
+extern unsigned char gMessageBank[];
+extern SceneCallback gCenterSteps[];
+extern int CanEnterChallenge();
+extern int GetChallengeThemeNumber();
+extern int GetChallengeText();
+int GetMessageString();
+int HasEnteredChallenge();
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK SetSpriteAnimationIndex();
-M2C_UNK SetControlVisibility();
-M2C_UNK DrawTransferRecordDates();
-M2C_UNK SetTransferBrowserControlsVisibility();
-M2C_UNK ConfigureTransferSceneLayers();
-M2C_UNK ShowTransferModePanelLayout();
-M2C_UNK SetTransferPromptCallback();
-M2C_UNK SetTransferDialogText();
-M2C_UNK SetTransferSlotEnabled();
-M2C_UNK DisableAllTransferSlots();
-M2C_UNK SetTransferPromptEnabled();
-M2C_UNK SetTransferSelectionPreview();
-extern M2C_UNK gMessageBank;
-extern M2C_UNK target_02204fa0;
-extern s32 CanShowTransferEntry();
-extern s32 GetCappedSceneCounter();
-extern s32 GetActiveTransferEntry();
-s32 GetMessageString();
-s32 GetTransferEntryCappedCounter();
-
-void ShowTransferEntryPanel(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+/* Page function: the design challenge ("This time around, we're looking for
+ * games with this theme:", 0x070020) with its theme, dates and time left.
+ * "Enter" works while the player can send in a game; a stamp shows that
+ * one was sent. */
+void ShowChallengePage(CenterScene *scene, int show, int first, int prepare)
 {
-  Copy2 local_0_2;
-  s32 var_r4;
-  unsigned int new_var;
-  u32 temp_r4;
-  if (arg3 == 0)
+  SceneCallback step;
+  int leaving;
+  unsigned int function;
+  unsigned int theme;
+  if (prepare == 0)
   {
-    var_r4 = 0;
-    if ((arg1 == 0) && (arg2 == 0))
+    leaving = 0;
+    if ((show == 0) && (first == 0))
     {
-      var_r4 = 1;
+      leaving = 1;
     }
-    if (arg1 != 0)
+    if (show != 0)
     {
-      SetTransferPromptEnabled(arg0, 1, 1);
-      new_var = *((s32 *) (((u8 *) (&target_02204fa0)) + 0x7B8));
-      *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02204fa0)) + 0x7BC))) - 0x70;
-      *((s32 *) (&local_0_2.word[0])) = new_var;
-      SetTransferPromptCallback(arg0, 1, local_0_2);
-      SetTransferDialogText(arg0, GetMessageString(&gMessageBank, 0x70020), 0);
-      DisableAllTransferSlots(arg0);
-      *((Copy2 *) (((u8 *) arg0) + 0x28dcc)) = *((const Copy2 *) (((u8 *) (&target_02204fa0)) + 0x7b0));
-      SetTransferSlotEnabled(arg0, 0xF, 1, 0);
-      *((Copy2 *) (((u8 *) arg0) + 0x28dec)) = *((const Copy2 *) (((u8 *) (&target_02204fa0)) + 0x590));
-      SetTransferSlotEnabled(arg0, 0x13, 1, 0);
-      SetTransferSlotEnabled(arg0, 0xF, 1, 1);
-      SetTransferSlotEnabled(arg0, 0x13, CanShowTransferEntry(arg0), 1);
-      if (arg2 != 0)
+      SetSignalShown(scene, 1, 1);
+      /* The casts keep the order of the two stores. */
+      function = *(int *)&gCenterSteps[CENTER_STEP_UPDATE_CHALLENGE_PAGE].function;
+      *(int *)&step.adjust = gCenterSteps[CENTER_STEP_UPDATE_CHALLENGE_PAGE].adjust - SCENE_CALLBACK_ADJUST;
+      *(int *)&step.function = function;
+      SetCenterStep(scene, 1, step);
+      ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x20)), 0);
+      HideFooterButtons(scene);
+      scene->footerCallbacks[CENTER_BUTTON_STORE_BACK] = gCenterSteps[CENTER_STEP_PRESS_CHALLENGE_BACK];
+      SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 1, 0);
+      scene->footerCallbacks[CENTER_BUTTON_STORE_ENTER] = gCenterSteps[CENTER_STEP_PRESS_CHALLENGE_ENTER];
+      SetFooterButton(scene, CENTER_BUTTON_STORE_ENTER, 1, 0);
+      SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 1, 1);
+      SetFooterButton(scene, CENTER_BUTTON_STORE_ENTER, CanEnterChallenge(scene), 1);
+      if (first != 0)
       {
-        ConfigureTransferSceneLayers(arg0, 1);
+        SetTopScreen(scene, 1);
       }
-      ShowTransferModePanelLayout(arg0, 0xF);
+      SetBoardScreen(scene, CENTER_LAYOUT_STORE_T3);
     }
-    SetTransferBrowserControlsVisibility(arg0);
-    if (var_r4 != 0)
+    HideStoreSprites(scene);
+    if (leaving != 0)
     {
-      SetTransferSelectionPreview(arg0, 0, 1, 0);
+      ShowCase(scene, 0, 1, 0);
     }
-    if (arg1 != 0)
+    if (show != 0)
     {
-      SetControlVisibility(arg0 + 0x1810C, GetTransferEntryCappedCounter(arg0));
-      *((s16 *) (((u8 *) arg0) + 0x18120)) = 0xCB;
-      *((s16 *) (((u8 *) arg0) + 0x18122)) = 0x8D;
-      SetSpriteAnimationIndex(arg0 + 0x181D4, 0x60);
-      temp_r4 = GetCappedSceneCounter(arg0);
-      DrawTransferRecordDates(arg0, temp_r4, GetActiveTransferEntry(arg0), 1);
+      SetControlVisibility(&scene->enteredStamp, HasEnteredChallenge(scene));
+      scene->enteredStamp.x = 0xCB;
+      scene->enteredStamp.y = 0x8D;
+      SetSpriteAnimationIndex(scene->enteredStamp.image, 0x60);
+      theme = GetChallengeThemeNumber(scene);
+      DrawChallengeTheme(scene, theme, GetChallengeText(scene), 1);
     }
   }
 }
-

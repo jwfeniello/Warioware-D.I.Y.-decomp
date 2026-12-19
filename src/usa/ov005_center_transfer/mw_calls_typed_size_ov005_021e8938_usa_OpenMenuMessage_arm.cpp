@@ -1,32 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenMenuMessage_021e8938 ov005_021e8938_usa_OpenMenuMessage
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define SelectTransferDialogSprites target_021fc8ec
-#define ShowTransferSelectionPreview target_021fae40
+#define WaitForWiiProduct ov005_021e8938_usa_OpenMenuMessage
+#define gCenterStepTellWiiReady target_022060a8
+#define WatchLink target_021fff34
+#define StartLinkStep target_021fc26c
+#define ShowCarriers target_021fc8ec
+#define ShowWindowText target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define ShowPromptPlain target_020386ec
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02205fa0[], target_022060a8;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    ShowTransferSelectionPreview(u8 *, int, int, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void OpenMenuMessage_021e8938(u8 *s) {
-  ConfigureTransferPrompt(s, 1, 1, target_02205fa0[32]);
-  StartTransferPromptAction(s, target_022060a8);
-  u8 *window = SelectTransferDialogSprites(s, 1);
-  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 458903), window,
-                  s + 0x28b4c);
-  MemberCallbackRecord cb = target_02205fa0[48];
-  cb.encodedThisAdjustment -= 112;
-  ShowPromptPlain(s, window, cb);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepTellWiiReady;
+#define kStopWiiExchange gCenterSteps2[32]  /* 021e8f1c */
+#define kTellWiiReady gCenterStepTellWiiReady  /* 021e89f4 */
+#define kBeginWiiDelivery gCenterSteps2[48]  /* 021e8c58 */
+
+/* The card "Receive" of the Wii menu: "Awaiting input from Wii." until the
+ * player there has chosen a product. */
+extern "C" void WaitForWiiProduct(CenterScene *scene) {
+  WatchLink(scene, 1, 1, kStopWiiExchange);
+  StartLinkStep(scene, kTellWiiReady);
+  MenuSprite *carrier = ShowCarriers(scene, CENTER_CARRIER_WAITING);
+  ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x97)), carrier, &scene->baseWindow1);
+  SceneCallback onClose = kBeginWiiDelivery;
+  onClose.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptPlain(scene, carrier, onClose);
 }

@@ -1,23 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ChooseDelayedTransferAction ov005_021fe7b8_usa_ChooseDelayedTransferAction
+#define CloseRefusalWindow ov005_021fe7b8_usa_ChooseDelayedTransferAction
 #define gNoCallback target_020bfc00
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], gNoCallback;
+extern SceneCallback gCenterSteps[], gNoCallback;
 }
 
-extern "C" void ChooseDelayedTransferAction(u8 *s) {
-  if (*(int *)(s + 0x2534) >= 60) {
-    MemberCallbackRecord next;
-    if (*(int *)(s + 0x28e58) >= 0)
-      next = target_02204fa0[44];
+/* The "no" has been sent and the window has had its second: says that this
+ * player refused (refusingText), or returns to the search at once when the
+ * search has no such text. */
+extern "C" void CloseRefusalWindow(CenterScene *scene) {
+  if (scene->timer >= CENTER_WINDOW_FRAMES) {
+    SceneCallback next;
+    if (scene->refusingText >= 0)
+      next = gCenterSteps[44] /* ShowRefusedByPlayer */;
     else
-      next = target_02204fa0[6];
-    MemberCallbackRecord action = next;
-    action.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0x158) = action;
-    *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
+      next = gCenterSteps[6] /* RestartPartnerSearch */;
+    SceneCallback onClose = next;
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->base.onClose = onClose;
+    scene->requestStep = gNoCallback;
   }
 }

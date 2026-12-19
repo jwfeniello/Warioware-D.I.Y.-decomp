@@ -1,52 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateActiveTransferChoice ov005_021fdc7c_usa_UpdateActiveTransferChoice
+#define HostExchangeNames ov005_021fdc7c_usa_UpdateActiveTransferChoice
 #define gMpMgr target_021a2b34
 #define gNoCallback target_020bfc00
-#define HandleTransferPromptChoiceState target_021fe940
-#define IsTransferChannelIdle target_021ff5a0
+#define AreHandlesDone target_021fe940
+#define IsPartnerGone target_021ff5a0
 #define StopSoundEffect target_02005bb0
-#define SetTransferChannelByte target_0220137c
+#define TerminatePartnerName target_0220137c
 #define SetTransferChoiceFlags target_0201de60
-#define UpdateTransferChannelInfo target_021ff8f0
-#define HasTransferChannelResult target_0201dc60
-#define ConfigureTransferPrompt target_021fff34
-#define RegisterTransferChannelItem target_021e9e20
-#define RequestTransferChannelItem target_021ff748
-#define ReadTransferSelectionAndReply target_021e5a34
+#define StopLinkTransfers target_021ff8f0
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern u8 *gMpMgr;
-extern MemberCallbackRecord target_02204fa0[], gNoCallback;
-int HandleTransferPromptChoiceState(u8 *, int, int, int), IsTransferChannelIdle(u8 *),
-    HasTransferChannelResult(u8 *);
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StopSoundEffect(u8 *, int), SetTransferChannelByte(u8 *), RegisterTransferChannelItem(u8 *),
-    RequestTransferChannelItem(u8 *, int);
-}
-struct Flags {
-  unsigned char low : 3, active : 1, high : 4;
-};
-extern "C" {
-void SetTransferChoiceFlags(u8 *), UpdateTransferChannelInfo(u8 *);
-int ReadTransferSelectionAndReply(u8 *, int);
+extern unsigned char *gMpMgr;
+extern SceneCallback gCenterSteps[], gNoCallback;
+int AreHandlesDone(CenterScene *, int commands, int send, int receive),
+    IsPartnerGone(CenterScene *);             /* the partner has gone */
+void StopSoundEffect(unsigned char *, int), TerminatePartnerName(CenterScene *),
+    SetTransferChoiceFlags(unsigned char *session),   /* accepts children again, probably */
+    StopLinkTransfers(CenterScene *);
 }
 
-extern "C" void UpdateActiveTransferChoice(u8 *s) {
-  int active = ((Flags *)(s + 0xb34))->active ? 1 : 0;
-  if (HandleTransferPromptChoiceState(s, 0, 1, 1)) {
-    if (active && *(int *)(s + 0x2534) >= 60) {
-      SetTransferChannelByte(s);
-      StopSoundEffect(s + 0x4bb80, 15);
-      MemberCallbackRecord action = target_02204fa0[206];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 0x158) = action;
-      *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
+/* Host, waiting for the two names to cross. When both are there (and the
+ * window has been up for a second) the window closes and the question about
+ * the partner follows. When the player who joined leaves again, waits for the
+ * next one. */
+extern "C" void HostExchangeNames(CenterScene *scene) {
+  /* The Cancel button of the window is shown: it was not pressed. */
+  int waiting = MENU_CONTROL_BITS(&scene->base.promptButtons[PROMPT_SINGLE_B])->visible ? 1 : 0;
+  if (AreHandlesDone(scene, 0, 1, 1)) {
+    if (waiting && scene->timer >= CENTER_WINDOW_FRAMES) {
+      TerminatePartnerName(scene);
+      StopSoundEffect(scene->soundA, 15);
+      SceneCallback onClose = gCenterSteps[206] /* HostAskPartner */;
+      onClose.adjust -= SCENE_CALLBACK_ADJUST;
+      scene->base.onClose = onClose;
+      scene->requestStep = gNoCallback;
     }
-  } else if (active && IsTransferChannelIdle(s)) {
+  } else if (waiting && IsPartnerGone(scene)) {
     SetTransferChoiceFlags(gMpMgr);
-    UpdateTransferChannelInfo(s);
-    *(MemberCallbackRecord *)(s + 0x2588) = target_02204fa0[208];
+    StopLinkTransfers(scene);
+    scene->requestStep = gCenterSteps[208] /* HostWaitForPartner */;
   }
 }

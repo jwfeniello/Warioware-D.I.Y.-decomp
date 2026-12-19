@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define gScreens target_020c94f4
-#define SetTransferSlotEnabled target_0220185c
+#define ShowBioPage ov005_021f69a4_usa_Function
+#define SetFooterButton target_0220185c
 #define gMessageBank target_021a2760
-#define SetTransferPromptEnabled target_02201bec
+#define SetSignalShown target_02201bec
 #define GetMessageString target_0200c3cc
-#define SetTransferDialogText target_021fc71c
-#define DisableAllTransferSlots target_0220193c
-#define ShowTransferModePanelLayout target_021fa784
+#define ShowHint target_021fc71c
+#define HideFooterButtons target_0220193c
+#define SetBoardScreen target_021fa784
 #define DC_FlushRange target_02093e28
 #define InitMainExtPaletteAddress target_0209205c
 #define GX_LoadOBJExtPltt target_020920a4
@@ -16,106 +16,107 @@
 #define NNSi_G2dGetTextDirection target_02037360
 #define NNSi_G2dTextCanvasDrawString target_0208b5ac
 #define QueueCanvasToVram target_01ff87cc
-#define SetTransferBrowserControlsVisibility target_021f46a4
-#define HideTransferPanelControls4 target_02202574
+#define HideStoreSprites target_021f46a4
+#define HideSelectionMarks target_02202574
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
-
+#include "wwdiy/center.h"
+#include "wwdiy/center_exchange.h"
 struct Two { u8 a; u8 b; };
 
-extern "C" u8 *target_021a2b90;
+extern "C" CenterWork *gCenterWork;
 extern "C" u8 gMessageBank[];
-extern "C" u8 target_02204fa0[];
-extern "C" u8 gScreens[];
+extern "C" SceneCallback gCenterSteps[];
 
-extern "C" void SetTransferPromptEnabled(u8 *p, s32 a, s32 b);
-extern "C" void *GetMessageString(void *o, u32 id);
-extern "C" void SetTransferDialogText(u8 *p, void *r, s32 b);
-extern "C" void DisableAllTransferSlots(u8 *p);
-extern "C" void SetTransferSlotEnabled(u8 *p, s32 a, s32 b, s32 c);
-extern "C" void ShowTransferModePanelLayout(u8 *p, s32 a);
-extern "C" void DC_FlushRange(void *p, u32 n);
+extern "C" void SetSignalShown(CenterScene *, int, int);
+extern "C" void *GetMessageString(void *, unsigned int id);
+extern "C" void ShowHint(CenterScene *, void *text, int);
+extern "C" void HideFooterButtons(CenterScene *);
+extern "C" void SetFooterButton(CenterScene *, int button, int enabled, int atOnce);
+extern "C" void SetBoardScreen(CenterScene *, int);
+extern "C" void DC_FlushRange(void *, unsigned int);
 extern "C" void InitMainExtPaletteAddress(void);
-extern "C" void GX_LoadOBJExtPltt(void *p, u32 a, u32 n);
+extern "C" void GX_LoadOBJExtPltt(void *, unsigned int, unsigned int);
 extern "C" void GX_EndLoadOBJExtPltt(void);
-extern "C" void CopyToVram(s32 ch, void *src, u32 dst, u32 n);
-extern "C" void ClearVramBytes(s32 ch, u32 dst, u32 n);
-extern "C" u32 NNSi_G2dGetTextDirection(u32 x);
-extern "C" void NNSi_G2dTextCanvasDrawString(void *o, s32 x, s32 y, s32 d, void *s, void **out, Two c);
-extern "C" void QueueCanvasToVram(void *p, s32 a, s32 b);
-extern "C" void SetTransferBrowserControlsVisibility(u8 *p);
-extern "C" void HideTransferPanelControls4(u8 *p);
-extern "C" void SetControlVisibility(void *p, s32 a);
+extern "C" void CopyToVram(int target, void *from, unsigned int to, unsigned int size);
+extern "C" void ClearVramBytes(int target, unsigned int to, unsigned int size);
+extern "C" unsigned int NNSi_G2dGetTextDirection(const void *);
+extern "C" void NNSi_G2dTextCanvasDrawString(void *, int x, int y, int color, void *text, void **rest, Two);
+extern "C" void QueueCanvasToVram(void *, int, int);
+extern "C" void HideStoreSprites(CenterScene *);
+extern "C" void HideSelectionMarks(CenterScene *);
+extern "C" void SetControlVisibility(void *, int);
 
-typedef void (*VFn)(void *, s32);
-
-extern "C" void ov005_021f69a4_usa_Function(u8 *p, s32 a, s32 b, s32 c)
+/* Page function: the Big Name Bio ("This is information on the person who
+ * made this game. Neat, huh?", 0x070023). The first 0x11F4 bytes of
+ * transferBuffer are the bio: the portrait, 8 rows of 7 tiles of 8 bits a
+ * pixel, its palette at 0xE00 and the text at 0x1000, nine lines: three
+ * beside the portrait and six below it. */
+extern "C" void ShowBioPage(CenterScene *scene, int show, int first, int prepare)
 {
-    s32 both;
-    if (c != 0)
+    int entering;
+    if (prepare != 0)
         return;
-    both = 0;
-    if (a != 0 && b != 0)
-        both = 1;
-    if (a != 0) {
-        SetTransferPromptEnabled(p, 1, 1);
-        SetTransferDialogText(p, GetMessageString(gMessageBank, 0x70023), 0);
-        DisableAllTransferSlots(p);
-        *(u32 *)(p + 0x28dcc) = *(u32 *)(target_02204fa0 + 0x568);
-        *(u32 *)(p + 0x28dd0) = *(u32 *)(target_02204fa0 + 0x56c);
-        SetTransferSlotEnabled(p, 0xf, 1, 0);
-        SetTransferSlotEnabled(p, 0xf, 1, 1);
-        ShowTransferModePanelLayout(p, 0x13);
+    entering = 0;
+    if (show != 0 && first != 0)
+        entering = 1;
+    if (show != 0) {
+        SetSignalShown(scene, 1, 1);
+        ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x23)), 0);
+        HideFooterButtons(scene);
+        scene->footerCallbacks[CENTER_BUTTON_STORE_BACK].function = gCenterSteps[CENTER_STEP_PRESS_BIO_BACK].function;
+        scene->footerCallbacks[CENTER_BUTTON_STORE_BACK].adjust = gCenterSteps[CENTER_STEP_PRESS_BIO_BACK].adjust;
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 1, 0);
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 1, 1);
+        SetBoardScreen(scene, CENTER_LAYOUT_STORE_N2);
     }
-    if (both) {
-        u8 *base = p + 0x39fb4;
-        u8 *text = base + 0x1000;
-        void *out;
-        s32 i, col, row;
+    if (entering) {
+        u8 *portrait = scene->transferBuffer;
+        u8 *text = portrait + 0x1000;
+        void *rest;
+        int i, x, y;
         for (i = 0; i < 6; i++)
             text[0x1f3 - i] = 0;
-        DC_FlushRange(base, 0x11f4);
+        DC_FlushRange(portrait, 0x11f4);
         InitMainExtPaletteAddress();
-        GX_LoadOBJExtPltt(base + 0xe00, 0, 0x200);
+        GX_LoadOBJExtPltt(portrait + 0xe00, 0, 0x200);
         GX_EndLoadOBJExtPltt();
         for (i = 0; i < 8; i++) {
-            u32 dst = (i << 9) + 0x13000;
-            CopyToVram(0x18, base, dst, 0x1c0);
-            ClearVramBytes(0x18, dst + 0x1c0, 0x40);
-            base += 0x1c0;
+            unsigned int to = (i << 9) + 0x13000;
+            CopyToVram(0x18, portrait, to, 0x1c0);
+            ClearVramBytes(0x18, to + 0x1c0, 0x40);
+            portrait += 0x1c0;
         }
-        ((VFn *)(*(u8 **)(p + 0x28c14)))[1](p + 0x28c00, 0);
-        out = 0;
-        col = 0x5c;
-        row = 0x23;
+        CENTER_CANVAS_METHODS(&scene->text28BD8.charCanvas)->clear(&scene->text28BD8.charCanvas, 0);
+        rest = 0;
+        x = 0x5c;
+        y = 0x23;
         for (i = 0; i < 9 && text != 0; i++) {
-            u32 r;
-            Two t;
+            unsigned int direction;
+            Two directionBytes;
             if (i == 3)
-                col = 0x20;
-            r = NNSi_G2dGetTextDirection(*(u32 *)(p + 0x28c1c));
-            t.a = (u8)r;
-            t.b = (u8)(r >> 8);
-            NNSi_G2dTextCanvasDrawString(p + 0x28c18, col, row, 1, text, &out, t);
-            text = (u8 *)out;
-            row += 0xb;
+                x = 0x20;
+            direction = NNSi_G2dGetTextDirection(scene->text28BD8.textCanvas.font);
+            directionBytes.a = (u8)direction;
+            directionBytes.b = (u8)(direction >> 8);
+            NNSi_G2dTextCanvasDrawString(&scene->text28BD8.textCanvas, x, y, 1, text, &rest, directionBytes);
+            text = (u8 *)rest;
+            y += 0xb;
         }
-        QueueCanvasToVram(p + 0x28bd8, 0x16, 0x20);
+        QueueCanvasToVram(&scene->text28BD8, 0x16, 0x20);
         {
-            u16 h = *(u16 *)(p + 0x18628);
-            u32 v = (*(s32 *)(target_021a2b90 + 0xf88) + 1) * 5 + 0x1c5;
-            *(u16 *)(p + 0x18628) = (h & 0xfc00) | (v & 0x3ff);
+            /* the maker's name, as in the shelf's rows (DrawStoreRows) */
+            u16 attributes = scene->bioText.attributes;
+            unsigned int tile = (gCenterWork->store.item + 1) * 5 + 0x1c5;
+            scene->bioText.attributes = (attributes & 0xfc00) | (tile & 0x3ff);
         }
-        *(s32 *)(gScreens + 0xc8) = -0x20;
-        *(s32 *)(gScreens + 0xd0) = 0;
+        gScreens[SCREEN_MAIN].bgScroll[2][1] = -0x20;
+        gScreens[SCREEN_MAIN].bgScroll[3][1] = 0;
     }
-    if (a != 0) {
-        SetTransferBrowserControlsVisibility(p);
-        HideTransferPanelControls4(p);
-        SetControlVisibility(p + 0x1827c, 1);
+    if (show != 0) {
+        HideStoreSprites(scene);
+        HideSelectionMarks(scene);
+        SetControlVisibility(&scene->bioList, 1);
     }
 }

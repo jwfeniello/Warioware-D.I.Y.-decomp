@@ -13,7 +13,7 @@ void DrawSelectionFrame(GraphicsEditor *);
 void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, s32, s32, s32);
 void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *);
-void target_021f311c(GraphicsEditor *); /* DrawGraphicsCanvasBorder: repeats a 16x16 piece while patternTiled */
+void target_021f311c(GraphicsEditor *); /* ShowEditedImageOnSubScreen: repeats a 16x16 piece while patternTiled */
 
 /* Press handler of the pattern tiling button: toggles patternTiled, redraws
  * the canvas view, frame and border, animates the button by whether

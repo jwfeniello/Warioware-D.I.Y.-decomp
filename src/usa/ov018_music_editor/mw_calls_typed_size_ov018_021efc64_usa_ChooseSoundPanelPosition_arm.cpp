@@ -3,6 +3,7 @@
 #define StartDisplayFade target_02012198
 #define SetBgLayersVisibility_021f4430 target_021f4430
 #define ShowButtonStateAndPlaySound target_02037bd4
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 
 #include "generated/ov018_sound_panel.h"
@@ -20,8 +21,8 @@ void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, in
  * callback table. */
 #define SET_LIST_CALLBACK(scene, index)                                        \
   {                                                                            \
-    MemberCallbackRecord p = {target_0220a244[index].functionAddress,          \
-                              target_0220a244[index].encodedThisAdjustment -   \
+    MemberCallbackRecord p = {gArrangementCallbacks[index].functionAddress,          \
+                              gArrangementCallbacks[index].encodedThisAdjustment -   \
                                   112};                                        \
     *(MemberCallbackRecord *)&((MusicListControl *)(scene)->listControl)       \
          ->callback = p;                                                       \

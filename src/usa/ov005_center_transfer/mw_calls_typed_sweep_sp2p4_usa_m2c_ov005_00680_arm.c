@@ -1,132 +1,131 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleTransferPromptChoiceState ov005_021fe940_usa_m2c_sweep_sp2p4_natural
-#define HandleTransferChannelChoiceState ov005_021ffa80_usa_m2c_sweep_sp2p4_natural
+#define AreHandlesDone ov005_021fe940_usa_m2c_sweep_sp2p4_natural
+#define AreHandlesDoneB ov005_021ffa80_usa_m2c_sweep_sp2p4_natural
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
 
-s32 HandleTransferPromptChoiceState(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_r1;
-    s32 temp_r4;
-    s32 var_ip;
-    s32 var_lr;
-    s32 var_r2;
-    void *var_r1;
-    void *var_r4;
+/* Whether the link's transfers are done: the sending and/or the receiving
+ * handle of the data (`commands` 0) or of the commands. A handle that is idle
+ * or failed marks the link as failed, which WatchLinkErrors reports. */
+int AreHandlesDone(CenterScene *scene, int commands, int send, int receive) {
+    int receiveState;
+    int sendState;
+    int sendDone;
+    int receiveDone;
+    int failed;
+    MpSRHandle *receiver;
+    MpSRHandle *sender;
 
-    if (arg2 == 0) {
-        var_ip = 1;
+    if (send == 0) {
+        sendDone = 1;
     } else {
-        var_ip = 0;
+        sendDone = 0;
     }
-    if (arg3 == 0) {
-        var_lr = 1;
+    if (receive == 0) {
+        receiveDone = 1;
     } else {
-        var_lr = 0;
+        receiveDone = 0;
     }
-    var_r2 = 0;
-    if (arg2 != 0) {
-        if (arg1 != 0) {
-            var_r4 = M2C_FIELD(arg0, s32 *, 0x28E7C) + 0x98;
+    failed = 0;
+    if (send != 0) {
+        if (commands != 0) {
+            sender = (MpSRHandle *) &scene->link->commandOut;
         } else {
-            var_r4 = M2C_FIELD(arg0, s32 *, 0x28E7C) + 0xC;
+            sender = (MpSRHandle *) &scene->link->dataOut;
         }
-        temp_r4 = M2C_FIELD(var_r4, s32 *, 4);
-        switch (temp_r4) {
-        case 3:
-            var_ip = 1;
+        sendState = sender->state;
+        switch (sendState) {
+        case MP_HANDLE_DONE:
+            sendDone = 1;
             break;
-        case 0:
-        case 4:
-            var_r2 = 1;
+        case MP_HANDLE_IDLE:
+        case MP_HANDLE_FAILED:
+            failed = 1;
             break;
         }
     }
-    if (arg3 != 0) {
-        if (arg1 != 0) {
-            var_r1 = M2C_FIELD(arg0, s32 *, 0x28E7C) + 0xE4;
+    if (receive != 0) {
+        if (commands != 0) {
+            receiver = (MpSRHandle *) &scene->link->commandIn;
         } else {
-            var_r1 = M2C_FIELD(arg0, s32 *, 0x28E7C) + 0x58;
+            receiver = (MpSRHandle *) &scene->link->dataIn;
         }
-        temp_r1 = M2C_FIELD(var_r1, s32 *, 4);
-        switch (temp_r1) {
-        case 3:
-            var_lr = 1;
+        receiveState = receiver->state;
+        switch (receiveState) {
+        case MP_HANDLE_DONE:
+            receiveDone = 1;
             break;
-        case 0:
-        case 4:
-            var_r2 = 1;
+        case MP_HANDLE_IDLE:
+        case MP_HANDLE_FAILED:
+            failed = 1;
             break;
         }
     }
-    if (var_r2 != 0) {
-        M2C_FIELD(arg0, s8 *, 0x28E8C) = 1;
+    if (failed != 0) {
+        scene->linkFailed = 1;
     }
-    if ((var_ip != 0) && (var_lr != 0)) {
+    if ((sendDone != 0) && (receiveDone != 0)) {
         return 1;
     }
     return 0;
 }
 
-s32 HandleTransferChannelChoiceState(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 var_ip;
-    s32 var_lr;
-    s32 var_r4;
-    void *var_r1;
-    void *var_r1_2;
+/* The same with the arguments in another order. */
+int AreHandlesDoneB(CenterScene *scene, int send, int receive, int commands) {
+    int sendState;
+    int receiveState;
+    int sendDone;
+    int receiveDone;
+    int failed;
+    MpSRHandle *sender;
+    MpSRHandle *receiver;
 
-    var_ip = 0;
-    var_lr = 0;
-    var_r4 = 0;
-    if (arg1 != 0) {
-        if (arg3 != 0) {
-            var_r1 = M2C_FIELD(arg0, s32 *, 0x28E7C) + 0x98;
+    sendDone = 0;
+    receiveDone = 0;
+    failed = 0;
+    if (send != 0) {
+        if (commands != 0) {
+            sender = (MpSRHandle *) &scene->link->commandOut;
         } else {
-            var_r1 = M2C_FIELD(arg0, s32 *, 0x28E7C) + 0xC;
+            sender = (MpSRHandle *) &scene->link->dataOut;
         }
-        temp_r1 = M2C_FIELD(var_r1, s32 *, 4);
-        switch (temp_r1) {
-        case 3:
-            var_ip = 1;
+        sendState = sender->state;
+        switch (sendState) {
+        case MP_HANDLE_DONE:
+            sendDone = 1;
             break;
-        case 0:
-        case 4:
-            var_r4 = 1;
+        case MP_HANDLE_IDLE:
+        case MP_HANDLE_FAILED:
+            failed = 1;
             break;
         }
     } else {
-        var_ip = 1;
+        sendDone = 1;
     }
-    if (arg2 != 0) {
-        if (arg3 != 0) {
-            var_r1_2 = M2C_FIELD(arg0, s32 *, 0x28E7C) + 0xE4;
+    if (receive != 0) {
+        if (commands != 0) {
+            receiver = (MpSRHandle *) &scene->link->commandIn;
         } else {
-            var_r1_2 = M2C_FIELD(arg0, s32 *, 0x28E7C) + 0x58;
+            receiver = (MpSRHandle *) &scene->link->dataIn;
         }
-        temp_r1_2 = M2C_FIELD(var_r1_2, s32 *, 4);
-        switch (temp_r1_2) {
-        case 3:
-            var_lr = 1;
+        receiveState = receiver->state;
+        switch (receiveState) {
+        case MP_HANDLE_DONE:
+            receiveDone = 1;
             break;
-        case 0:
-        case 4:
-            var_r4 = 1;
+        case MP_HANDLE_IDLE:
+        case MP_HANDLE_FAILED:
+            failed = 1;
             break;
         }
     } else {
-        var_lr = 1;
+        receiveDone = 1;
     }
-    if (var_r4 != 0) {
-        M2C_FIELD(arg0, s8 *, 0x28E8C) = 1;
+    if (failed != 0) {
+        scene->linkFailed = 1;
     }
-    if ((var_ip != 0) && (var_lr != 0)) {
+    if ((sendDone != 0) && (receiveDone != 0)) {
         return 1;
     }
     return 0;
 }
-

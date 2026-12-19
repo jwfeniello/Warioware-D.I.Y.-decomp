@@ -1,58 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenSelectedMenuPrompt_021f5de0 ov005_021f5de0_usa_OpenSelectedMenuPrompt
-#define IsTransferReceiveModeActive target_021ea9f4
-#define ShowTransferMenuPrompt target_021fcb2c
+#define StartStoreShelfExit ov005_021f5de0_usa_OpenSelectedMenuPrompt
+#define IsInStore target_021ea9f4
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define ShowWindowText target_021fcb2c
 #define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
-#define SetTransferPromptCallback target_021fc004
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define CanShowTransferEntry target_021f0880
-#define GetTransferMessageBuffer target_02202524
-#define StartAlternateTransferPromptAction target_021fc350
-#define SetMessageArg target_0200c250
-#define ExpandTextMarkers target_0200c084
-#define ShowTransferSelectionPreview target_021fae40
-#define CloseTransferDialog target_021ff514
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
+#define SetCenterStep target_021fc004
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02205690;
-int CanShowTransferEntry(u8 *), GetTransferMessageBuffer(u8 *, int), IsTransferReceiveModeActive(u8 *);
-void StartAlternateTransferPromptAction(u8 *, MemberCallbackRecord),
-    SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    ShowTransferSelectionPreview(u8 *, int, int, int), CloseTransferDialog(u8 *, int),
-    SetTransferPromptCallback(u8 *, int, MemberCallbackRecord);
+extern SceneCallback gCenterSteps[];
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+int IsInStore(CenterScene *);
+void ShowWindowText(CenterScene *, int text, void *window, void *frame),
+    ShowPromptPlain(CenterScene *, void *window, SceneCallback done), PlaySoundEffect(void *, int),
+    SetCenterStep(CenterScene *, int, SceneCallback);
 }
 
-extern "C" void OpenSelectedMenuPrompt_021f5de0(u8 *s) {
-  u8 *window = (IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258);
-  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 458878), window,
-                  s + 0x28b4c);
-  MemberCallbackRecord cb0 = target_02204fa0[445];
-  cb0.encodedThisAdjustment -= 112;
-  MemberCallbackRecord *pending = &cb0;
-  ShowPromptPlain(s, (IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258),
-                  *pending);
-  PlaySoundEffect(s + 0x4bb80, 38);
-  MemberCallbackRecord cb1 = target_02204fa0[447];
-  cb1.encodedThisAdjustment -= 112;
-  SetTransferPromptCallback(s, 1, cb1);
-  *(int *)(s + 0x2534) = 0;
+/* Leaves the store's shelves: "Please wait!" (0x07007e) until the running
+ * download is put away, then LeaveStoreShelf. */
+extern "C" void StartStoreShelfExit(CenterScene *scene) {
+    MenuSprite *window = (IsInStore(scene) ? &scene->movingBoxB : &scene->movingBox);
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x7E)), window,
+                           &scene->baseWindow1);
+    SceneCallback done = gCenterSteps[CENTER_STEP_LEAVE_STORE_SHELF];
+    done.adjust -= SCENE_CALLBACK_ADJUST;
+    SceneCallback *pending = &done;
+    ShowPromptPlain(scene, (IsInStore(scene) ? &scene->movingBoxB : &scene->movingBox),
+                    *pending);
+    PlaySoundEffect(scene->soundA, 38);
+    SceneCallback step = gCenterSteps[CENTER_STEP_WAIT_FOR_STORE_SHELF_EXIT];
+    step.adjust -= SCENE_CALLBACK_ADJUST;
+    SetCenterStep(scene, 1, step);
+    scene->timer = 0;
 }

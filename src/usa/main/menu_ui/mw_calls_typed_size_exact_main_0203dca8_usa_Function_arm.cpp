@@ -9,6 +9,7 @@
 #define gShelfHandlers target_020c1bf4
 #define gNoCallback target_020bfc00
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define ClearMotion target_0200d814
 #define GetAbsoluteY target_0200eeec
 #define GetAbsoluteX target_0200eed4
@@ -31,7 +32,7 @@ extern u8 gTouchInput[];
 extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
 extern SceneCallback gNoCallback;
 extern u8 gTypeInfoCDisplayObject[];              /* RTTI of the control classes (DynamicCast to CSprite) */
-extern u8 target_020c0588[];
+extern u8 gTypeInfoCSprite[];
 /* The position of slot `column` (0-17) of `page` on the strip; the extra
  * slot's position for page >= pageCount. GetShelfSlotX returns x,
  * GetShelfSlotY y. */
@@ -109,7 +110,7 @@ extern "C" void PressShelfItem(Shelf *shelf, MenuSprite *item)
         item->done = gNoCallback;
         MenuSprite *sprite = item;
         if (sprite != 0) {
-            sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, target_020c0588, -1);
+            sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
         }
         sprite->attributes = (sprite->attributes & ~SCENE_SPRITE_PRIORITY_MASK) | SCENE_SPRITE_PRIORITY_MASK;
         SetControlVisibility(&shelf->originMark, slot != shelf->pageCount * SHELF_PAGE_SLOTS);

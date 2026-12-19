@@ -1,49 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenMenuTransferPrompt ov005_021e7ab0_usa_OpenMenuTransferPrompt
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define SelectTransferDialogSprites target_021fc8ec
-#define SetTransferPromptEnabled target_02201bec
-#define QueueTransferChannelItem target_021ff694
-#define ShowTransferSelectionPreview target_021fae40
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define UpdateTransferAndResetPosition target_021ea128
+#define BeginReceiving ov005_021e7ab0_usa_OpenMenuTransferPrompt
+#define gCenterStepReceiveProduct target_02205e98
+#define SetSignalShown target_02201bec
+#define ShowCarriers target_021fc8ec
+#define ShowWindowText target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define ShowPromptPlain target_020386ec
+#define ReceiveFromPartner target_021ff694
+#define StartDelivery target_021fae40
+#define StartLinkStep target_021fc26c
+#define WatchLink target_021fff34
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02205e98, target_02205c00, target_02205c08;
-void SetTransferPromptEnabled(u8 *, int, int), QueueTransferChannelItem(u8 *, int, u8 *, int),
-    ShowTransferSelectionPreview(u8 *, int, int, int), UpdateTransferAndResetPosition(u8 *);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void OpenMenuTransferPrompt(u8 *s) {
-  SetTransferPromptEnabled(s, 1, 0);
-  u8 *window = SelectTransferDialogSprites(s, 7);
-  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70048), window,
-                  s + 0x28b4c);
-  MemberCallbackRecord cb = target_02204fa0[437];
-  cb.encodedThisAdjustment -= 112;
-  ShowPromptPlain(s, window, cb);
-  QueueTransferChannelItem(s, 0, s + 0x25b8, 4);
-  ShowTransferSelectionPreview(s, s[0x25a1] ? 5 : 6, 0, 0);
-  s[0x261c] = 0;
-  StartTransferPromptAction(s, target_02205e98);
-  ConfigureTransferPrompt(s, 1, 1, target_02204fa0[478]);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepReceiveProduct;
+#define kOpenStockingShelf gCenterSteps[437]  /* 021e7d20 */
+#define kReceiveProduct gCenterStepReceiveProduct  /* 021e7bc4 */
+#define kStopExchange gCenterSteps[478]  /* 021e61b4 */
+
+/* The partner sends a product (asked for or not): "Transmitting... Please
+ * wait." while its kind and then the product come in; a carrier brings it
+ * over the top screen. */
+extern "C" void BeginReceiving(CenterScene *scene) {
+  SetSignalShown(scene, 1, 0);
+  MenuSprite *carrier = ShowCarriers(scene, CENTER_CARRIER_DS_IN);
+  ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x48)), carrier, &scene->baseWindow1);
+  SceneCallback onClose = kOpenStockingShelf;
+  onClose.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptPlain(scene, carrier, onClose);
+  ReceiveFromPartner(scene, 0, &scene->productKind, 4);
+  StartDelivery(scene, scene->isHost ? CENTER_ROUTE_DS_IN_HOST : CENTER_ROUTE_DS_IN_GUEST, 0, 0);
+  scene->deliveryTimed = 0;
+  StartLinkStep(scene, kReceiveProduct);
+  WatchLink(scene, 1, 1, kStopExchange);
 }

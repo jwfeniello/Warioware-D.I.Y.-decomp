@@ -1,38 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectMenuStatusMessage ov005_021e8130_usa_SelectMenuStatusMessage
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
+#define SendStockingResult ov005_021e8130_usa_SelectMenuStatusMessage
+#define gCenterStepSendNewCatalog target_02205e38
+#define StartLinkStep target_021fc26c
+#define WatchLink target_021fff34
+#define SendToPartner target_021ff5e0
+#define ShowCarriers target_021fc8ec
+#define ShowWindowText target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define ShowPromptPlain target_020386ec
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void SelectMenuStatusMessage(u8 *s) {
-  StartTransferPromptAction(s, target_02205e38);
-  ConfigureTransferPrompt(s, 1, 1, target_02204fa0[466]);
-  QueueTransferChannelRequest(s, 0, s + 0x25c4, 4);
-  u8 *window = SelectTransferDialogSprites(s, 8);
-  ShowTransferMenuPrompt(
-      s, GetMessageString(gMessageBank, s[0x25b5] ? 0x7008d : 0x7008e),
-      window, s + 0x28b4c);
-  MemberCallbackRecord cb = target_02204fa0[465];
-  cb.encodedThisAdjustment -= 112;
-  ShowPromptPlain(s, window, cb);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepSendNewCatalog;
+#define kSendNewCatalog gCenterStepSendNewCatalog  /* 021e8218 */
+#define kStopExchangeAfterStocking gCenterSteps[466]  /* 021e8480 */
+#define kShowStockingResult gCenterSteps[465]  /* 021e8368 */
+
+/* The shelf is saved: tells the sender whether the product was kept.
+ * "Sending new catalog... Please wait." when his copy of the catalog is out
+ * of date, else "Transmitting..."; the carrier walks back. */
+extern "C" void SendStockingResult(CenterScene *scene) {
+  StartLinkStep(scene, kSendNewCatalog);
+  WatchLink(scene, 1, 1, kStopExchangeAfterStocking);
+  SendToPartner(scene, 0, &scene->accepted, 4);
+  MenuSprite *carrier = ShowCarriers(scene, CENTER_CARRIER_DS_IN_BACK);
+  ShowWindowText(
+      scene, GetMessageString(gMessageBank, scene->sendsCatalog ? CENTER_MESSAGE(0x8d) : CENTER_MESSAGE(0x8e)),
+      carrier, &scene->baseWindow1);
+  SceneCallback onClose = kShowStockingResult;
+  onClose.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptPlain(scene, carrier, onClose);
 }

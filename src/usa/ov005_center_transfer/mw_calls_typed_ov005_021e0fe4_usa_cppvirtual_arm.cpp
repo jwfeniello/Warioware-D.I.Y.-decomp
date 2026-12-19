@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_021e0fe4 ov005_021e0fe4_usa_cppvirtual
+#define DrawCenterScene ov005_021e0fe4_usa_cppvirtual
 /* NAMES END */
-typedef unsigned int u32;
-
-struct DispatchSlot8 {
+#include "wwdiy/center.h"
+/* The control's virtual functions; number 8 draws it, probably. */
+struct Control {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -12,13 +12,13 @@ struct DispatchSlot8 {
     virtual void method_5();
     virtual void method_6();
     virtual void method_7();
-    virtual int method_8(...);
+    virtual int draw(...);
 };
 
-extern "C" void CallMember38Virtual08_021e0fe4(void *arg0)
-
+/* CCenter's virtual slot 9: draws the scene's control with everything
+ * attached to it. */
+extern "C" void DrawCenterScene(CenterScene *scene)
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
+  ((Control *)&scene->base.control)->draw();
   return;
 }
-

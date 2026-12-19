@@ -1,76 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferEntryScrollAnimation ov005_021f8c80_usa_refined
+#define UseKeyboardButtons ov005_021f8c80_usa_refined
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetEntryAnimation target_02011960
-#define SetScrollValueTop target_021e3bb0
-#define SetScrollValueBottom_021e3bd0 target_021e3bd0
+#define SetKeyboardOkAnimation target_021e3bb0
+#define SetKeyboardCancelAnimation target_021e3bd0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
+void SetSpriteAnimationIndex(void *, short);
+void SetEntryAnimation(MenuSprite *, int, int);
+void SetKeyboardOkAnimation(Keyboard *, short);               /* okAnimation */
+void SetKeyboardCancelAnimation(Keyboard *, short);   /* cancelAnimation */
+#define ANIM_CANCEL 0x37
+#define ANIM_OK 0x3B
+#define ANIM_BLANK 0xAA
 
-struct Data_SetSpriteAnimationIndex_arg0 {
-    u8 padding_0[28];
-    u32 field_1c;
-    u8 padding_20[12];
-    u32 field_2c;
-    u8 padding_30[72];
-    s16 field_78;
-};
-struct Data_SetEntryAnimation_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u8 padding_8[358];
-    s16 field_16e;
-};
-struct Data_func_ov005_021e3bb0_arg0 {
-    u8 padding_0[46632];
-    s16 field_b628;
-};
-struct Data_func_ov005_021e3bd0_arg0 {
-    u8 padding_0[46634];
-    s16 field_b62a;
-};
-struct Data_func_ov005_021f8c80_arg0 {
-    u8 padding_0[142296];
-    u32 field_22bd8;
-};
-void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
-void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
-void SetScrollValueTop(struct Data_func_ov005_021e3bb0_arg0 *, s16);
-void SetScrollValueBottom_021e3bd0(struct Data_func_ov005_021e3bd0_arg0 *, s16);
+/* The typing pages have two pairs of buttons in the same places: the footer's
+ * Back and OK, which slide in with the page, and the keyboard's Cancel and
+ * OK, which take the touches. Only one pair is drawn: the keyboard's when
+ * `keyboardsOwn` is set (the page is in place), else the footer's. */
+void UseKeyboardButtons(CenterScene *scene, int keyboardsOwn) {
+    unsigned short cancel;
+    unsigned short ok;
+    MenuSprite *buttons;
+    MenuSprite *buttonsAgain;
 
-void UpdateTransferEntryScrollAnimation(struct Data_func_ov005_021f8c80_arg0 *arg0, s32 arg1) {
-    u16 var_r1;
-    u16 var_r1_2;
-    u8 *temp_r0;
-    u8 *temp_r0_2;
-
-    if (arg1 != 0) {
-        var_r1 = 0x37;
+    if (keyboardsOwn != 0) {
+        cancel = ANIM_CANCEL;
     } else {
-        var_r1 = 0xAA;
+        cancel = ANIM_BLANK;
     }
-    SetScrollValueBottom_021e3bd0((struct Data_func_ov005_021e3bd0_arg0 *) arg0->field_22bd8, var_r1);
-    temp_r0 = &arg0->padding_0[0x2DC] + 0x4800;
-    if (arg1 != 0) {
-        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (temp_r0 + 0x238), 0xAA);
+    SetKeyboardCancelAnimation(scene->keyboard, cancel);
+    buttons = scene->footerButtons;
+    if (keyboardsOwn != 0) {
+        SetSpriteAnimationIndex(buttons[CENTER_BUTTON_BACK].image, ANIM_BLANK);
     } else {
-        SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (temp_r0 + 0x170), 0, 0);
+        SetEntryAnimation(&buttons[CENTER_BUTTON_BACK], 0, 0);
     }
-    if (arg1 != 0) {
-        var_r1_2 = 0x3B;
+    if (keyboardsOwn != 0) {
+        ok = ANIM_OK;
     } else {
-        var_r1_2 = 0xAA;
+        ok = ANIM_BLANK;
     }
-    SetScrollValueTop((struct Data_func_ov005_021e3bb0_arg0 *) arg0->field_22bd8, var_r1_2);
-    temp_r0_2 = &arg0->padding_0[0x2DC] + 0x4800;
-    if (arg1 != 0) {
-        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (temp_r0_2 + 0x3A8), 0xAA);
+    SetKeyboardOkAnimation(scene->keyboard, ok);
+    buttonsAgain = scene->footerButtons;
+    if (keyboardsOwn != 0) {
+        SetSpriteAnimationIndex(buttonsAgain[CENTER_BUTTON_OK].image, ANIM_BLANK);
         return;
     }
-    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (temp_r0_2 + 0x2E0), 0, 0);
+    SetEntryAnimation(&buttonsAgain[CENTER_BUTTON_OK], 0, 0);
 }
-

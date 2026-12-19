@@ -1,36 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LookUpTransferRecordSlot ov005_021f9718_usa_LookUpTransferRecordSlot
-#define HandleTransferPromptChoiceState target_021fe940
+#define CheckNewFriend ov005_021f9718_usa_LookUpTransferRecordSlot
+#define AreHandlesDone target_021fe940
 #define Transfer_FindFriendIndex target_02026664
 #define LookUpSaveRecordSlot target_0202669c
 #define GetTransferContext_020263b8 target_020263b8
-#define QueueTransferChannelRequest target_021ff5e0
-#define QueueTransferChannelItem target_021ff694
+#define SendToPartner target_021ff5e0
+#define ReceiveFromPartner target_021ff694
 /* NAMES END */
-typedef unsigned char u8;
-struct Scene;
-typedef void (Scene::*Action)();
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern u8 *target_021a2b90, target_02204fa0[];
-extern int target_021a2bc8, target_021a2b84;
-int HandleTransferPromptChoiceState(u8 *, int, int, int), Transfer_FindFriendIndex(u8 *, u8 *),
-    LookUpSaveRecordSlot(u8 *, u8 *, int, int, int);
-u8 *GetTransferContext_020263b8();
-void QueueTransferChannelRequest(u8 *, int, u8 *, int),
-    QueueTransferChannelItem(u8 *, int, u8 *, int);
+extern CenterWork *gCenterWork;
+extern SceneCallback gCenterSteps[];
+extern int gCenterFriendPage, gCenterFriendRow;
+int AreHandlesDone(CenterScene *, int, int, int),
+    Transfer_FindFriendIndex(unsigned char *worker, TransferFriend *),
+    LookUpSaveRecordSlot(unsigned char *worker, TransferFriend *, int, int friendIndex, int probe);
+unsigned char *GetTransferContext_020263b8();
+void SendToPartner(CenterScene *, int, int *, int),
+    ReceiveFromPartner(CenterScene *, int, int *, int);
 }
 
-extern "C" void LookUpTransferRecordSlot(u8 *s) {
-    if (!HandleTransferPromptChoiceState(s, 0, 1, 1))
+/* Registering wirelessly: finds out whether this system can take the partner
+ * (already known, or tried without writing), tells the partner the result and
+ * waits for the partner's own. */
+extern "C" void CheckNewFriend(CenterScene *scene) {
+    if (!AreHandlesDone(scene, 0, 1, 1))
         return;
-    u8 *context = GetTransferContext_020263b8();
-    int idx = target_021a2b84 + target_021a2bc8 * 5;
-    int result = 4;
-    if (Transfer_FindFriendIndex(context, target_021a2b90 + 0x80) < 0)
-        result = LookUpSaveRecordSlot(context, target_021a2b90 + 0x74, 0, idx, 1);
-    *(int *)(target_021a2b90 + 0x74c) = result;
-    *(int *)(target_021a2b90 + 0x750) = 0;
-    QueueTransferChannelRequest(s, 0, target_021a2b90 + 0x74c, 4);
-    QueueTransferChannelItem(s, 0, target_021a2b90 + 0x750, 4);
-    *(Action *)(s + 0x2588) = *(Action *)(target_02204fa0 + 0x9b8);
+    unsigned char *worker = GetTransferContext_020263b8();
+    int friendIndex = gCenterFriendRow + gCenterFriendPage * CENTER_FRIEND_PAGE;
+    int result = TRANSFER_FRIEND_KNOWN;
+    if (Transfer_FindFriendIndex(worker, &CENTER_WIFI->partnerFriend) < 0)
+        result = LookUpSaveRecordSlot(worker, &CENTER_WIFI->partnerToken, 0, friendIndex, 1);
+    CENTER_WIFI->friendResult = result;
+    CENTER_WIFI->partnerFriendResult = 0;
+    SendToPartner(scene, CENTER_PORT_DATA, &CENTER_WIFI->friendResult, 4);
+    ReceiveFromPartner(scene, CENTER_PORT_DATA, &CENTER_WIFI->partnerFriendResult, 4);
+    scene->requestStep = gCenterSteps[311] /* FinishFriendExchange */;
 }

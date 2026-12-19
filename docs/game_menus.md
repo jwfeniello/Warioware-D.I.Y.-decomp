@@ -3,8 +3,8 @@
 This document covers the screens around the editors and the microgame
 player: the title, the main menu (the town), the five buildings and what
 they open, the Super MakerMatic 21 and the three makers' home screens, the
-ship screen, and the players for records and comics. The transfer screens
-(ov005, the Center) are not covered.
+ship screen, and the players for records and comics. The Distribution
+Center (ov005) has its own page, [distribution_center.md](distribution_center.md).
 
 The code all these screens share (prompt windows, the message bar and
 message window, the keyboard, the shelf of creations, the case view, the
@@ -123,7 +123,7 @@ What each building leads to:
 - **Factory** (ov006): name, brand, sound, microphone test, erase all data,
   and the staff roll (mode 32, ov011).
 - **Center** (ov005): transfers; it also opens the record DJ and the
-  players for received items (`OpenTransferredItemScene`).
+  players for received items (`TryProduct`).
 
 ### The studio and the Super MakerMatic
 
@@ -1130,7 +1130,7 @@ DJ, `OpenScene25`), Ship. Make (`OnRecordMakeButton`) fades out and
 `GoToShipScene`) sets `gShipKind` 1 and replaces the scene with mode 28.
 Quit asks to save when `AreRecordsEqual(writeRecord, *data_021c5d24)` fails
 (`AskSaveRecordBeforeQuit`, `AskDiscardRecordChanges`). Delete ("Delete
-this music?") runs `func_ov013_021e0dc0` (not matched).
+this music?") runs `ClearEditedSong` (not matched).
 
 | Id | Text |
 | --- | --- |
@@ -1351,7 +1351,7 @@ Scene mode 25, class `CRPlay`, type `RecordDj` (0xD1DC bytes and a virtual
 base). Plays one record on a turntable: the counterpart of the comic
 player. Files `Menu/RPlay`; no message bank. Opened by the shop's play
 button for a record, by the record home's third button and by the
-transfer code (`OpenTransferredItemScene`, type 1). The record is
+transfer code (`TryProduct`, type 1). The record is
 `SaveManager.writeRecord`, a `RecordFile`. The exit button's fade ends in
 `ExitRecordDj` (stops the voices and the effect, `ReturnToPreviousScene`).
 

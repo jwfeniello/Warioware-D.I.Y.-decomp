@@ -1,69 +1,74 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SaveFlagC9BAndShowTransferPrompt ov005_021eb640_usa_m2c_objects_sweep_sp2p4_args
-#define StartTransferPromptAnimationWithDigits ov005_021ec298_usa_m2c_objects_sweep_sp2p4_args
-#define StartTransferPromptAnim5a00 ov005_021ec8c4_usa_m2c_objects_sweep_sp2p4_args
-#define ChangeTransferStateWithArg_021ecc58 ov005_021ecc58_usa_m2c_objects_sweep_sp2p4_args
-#define ChangeTransferState_021ecc78 ov005_021ecc78_usa_m2c_objects_sweep_sp2p4_args
-#define SetTransferPanelCallback target_021fbcd8
-#define StartTransferPromptAnimation target_02202800
-#define HideTransferPromptAndRestart target_021fbd50
-#define gNoCallback target_020bfc00
+#define OpenStorePage ov005_021eb640_usa_m2c_objects_sweep_sp2p4_args
+#define OpenCratePage ov005_021ec298_usa_m2c_objects_sweep_sp2p4_args
+#define ReturnToWfcMenu ov005_021ec8c4_usa_m2c_objects_sweep_sp2p4_args
+#define PressCrateFriendBack ov005_021ecc58_usa_m2c_objects_sweep_sp2p4_args
+#define LeaveCrateFriendsOffline ov005_021ecc78_usa_m2c_objects_sweep_sp2p4_args
 #define gSaveRecord2000 target_021a4d24
-#define WriteSaveAndWait target_0202c25c
-#define SetTransferSlotEnabled target_0220185c
+#define SetPage target_021fbcd8
+#define StartCenterFadeIn target_02202800
+#define gCenterStepShowStoreMenu_5 target_02205ad0
+#define gCenterStepShowCratePage_3 target_02205a20
+#define gCenterStepStartCrateDoorAnimation_3 target_02205a18
+#define gCenterStepShowWfcMenu_7 target_02205a00
+#define gCenterStepShowCrateOwnerPage_2 target_022059c0
+#define gCenterStepShowWfcMenu_6 target_022059b8
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
+#define gNoCallback target_020bfc00
+#define SlideToPage target_021fbd50
+#define WriteSaveAndWait target_0202c25c
+#define SetFooterButton target_0220185c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK WriteSaveAndWait();
-M2C_UNK SetTransferPanelCallback();
-M2C_UNK HideTransferPromptAndRestart();
-M2C_UNK SetTransferSlotEnabled();
-M2C_UNK StartTransferPromptAnimation();
-extern M2C_UNK gNoCallback;
-extern M2C_UNK gSaveManager;
-extern M2C_UNK gSaveRecord2000;
-extern M2C_UNK gSaveManagerHigh;
-extern M2C_UNK target_022059b8;
-extern M2C_UNK target_022059c0;
-extern M2C_UNK target_02205a00;
-extern M2C_UNK target_02205a18;
-extern M2C_UNK target_02205a20;
-extern M2C_UNK target_02205ad0;
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepShowStoreMenu_5;
+extern SceneCallback gCenterStepShowCratePage_3;
+extern SceneCallback gCenterStepStartCrateDoorAnimation_3;
+extern SceneCallback gCenterStepShowWfcMenu_7;
+extern SceneCallback gCenterStepShowCrateOwnerPage_2;
+extern SceneCallback gCenterStepShowWfcMenu_6;
+#define kShowStoreMenu gCenterStepShowStoreMenu_5  /* 021f0da8 */
+#define kShowCratePage gCenterStepShowCratePage_3  /* 021ecfc0 */
+#define kStartCrateDoorAnimation gCenterStepStartCrateDoorAnimation_3  /* 021ed19c */
+#define kShowWfcMenu_2 gCenterStepShowWfcMenu_7  /* 021ea2b8 */
+#define kShowCrateOwnerPage gCenterStepShowCrateOwnerPage_2  /* 021eb764 */
+#define kShowWfcMenu_1 gCenterStepShowWfcMenu_6  /* 021ea2b8 */
+extern int gSaveManager;
+extern int gSaveRecord2000;
+extern int gSaveManagerHigh;
 
-void SaveFlagC9BAndShowTransferPrompt(void *arg0) {
-    if (M2C_FIELD(&gSaveRecord2000, u8 *, 0xC9B) == 0) {
-        M2C_FIELD(&gSaveRecord2000, u8 *, 0xC9B) = 1U;
-        M2C_FIELD(&gSaveManagerHigh, s8 *, 0xB08) = 1;
+/* Page changes of the Wi-Fi part, behind a dark screen or by sliding. */
+
+/* The store's page. The first time sets a flag in the save (record +
+ * 0x2C9B: the player has been in the store). */
+void OpenStorePage(CenterScene *scene) {
+    if (((unsigned char *)&gSaveRecord2000)[0xC9B] == 0) {
+        ((unsigned char *)&gSaveRecord2000)[0xC9B] = 1U;
+        ((signed char *)&gSaveManagerHigh)[0xB08] = 1;
         WriteSaveAndWait(&gSaveManager);
     }
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205ad0, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    SetPage(scene, kShowStoreMenu, 1);
+    StartCenterFadeIn(scene, gNoCallback);
 }
 
-void StartTransferPromptAnimationWithDigits(void *arg0) {
-    SetTransferSlotEnabled(arg0, 2, 0, 1);
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205a20, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_02205a18, const Copy2 *, 0x0));
+/* The page of a crate. */
+void OpenCratePage(CenterScene *scene) {
+    SetFooterButton(scene, CENTER_BUTTON_OK, 0, 1);
+    SetPage(scene, kShowCratePage, 1);
+    StartCenterFadeIn(scene, kStartCrateDoorAnimation);
 }
 
-void StartTransferPromptAnim5a00(void *arg0) {
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205a00, const Copy2 *, 0x0), 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+void ReturnToWfcMenu(CenterScene *scene) {
+    SetPage(scene, kShowWfcMenu_2, 0);
+    StartCenterFadeIn(scene, gNoCallback);
 }
 
-void ChangeTransferStateWithArg_021ecc58(void *arg0, M2C_UNK arg1) {
-    HideTransferPromptAndRestart(arg0, arg1, M2C_FIELD(&target_022059c0, const Copy2 *, 0x0), 0);
+void PressCrateFriendBack(CenterScene *scene, MenuSprite *button) {
+    SlideToPage(scene, button, kShowCrateOwnerPage, 0);
 }
 
-void ChangeTransferState_021ecc78(void *arg0) {
-    HideTransferPromptAndRestart(arg0, 0, M2C_FIELD(&target_022059b8, const Copy2 *, 0x0), 0);
+void LeaveCrateFriendsOffline(CenterScene *scene) {
+    SlideToPage(scene, 0, kShowWfcMenu_1, 0);
 }
-

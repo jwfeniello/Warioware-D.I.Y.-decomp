@@ -1,69 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawSceneText_02201974 ov005_02201974_usa_DrawSceneText
-#define NNSi_G2dGetTextDirection target_02037360
+#define DrawBoardText ov005_02201974_usa_DrawSceneText
 #define HandleTextColorModeTag target_0200b8a0
+#define NNSi_G2dGetTextDirection target_02037360
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
-#define DrawTextWithRect target_021f7e90
-#define gFont target_021a0a38
-#define GetSpriteTileNumber target_0200aa84
-#define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
-#define NNS_G2dTextCanvasInit target_0203734c
-#define NNSi_G2dTextCanvasDrawText target_0208b7c8
-#define GetUtf8SequenceLength target_020011ec
-#define NNSi_G2dFontGetTextWidth target_0208a1cc
-#define gMessageBank target_021a2760
-#define gBgLayers target_021a0ad0
-#define NNSi_G2dTextCanvasDrawString target_0208b5ac
-#define QueueCanvasToVram target_01ff87cc
-#define GetMessageString target_0200c3cc
-#define FindTransferTextLine target_021de820
+#define MeasureCanvasText target_021f7e90
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 struct Direction {
   signed char x, y;
 };
-#include "generated/prompt_char_canvas.h"
-extern "C" {
-extern u8 gFont[];
-int GetSpriteTileNumber(u8 *);
-void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
-void NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
-Direction NNSi_G2dGetTextDirection(void *);
-void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
-int GetUtf8SequenceLength(const char *);
-int NNSi_G2dFontGetTextWidth(void *, int, const char *);
-}
-
 struct TextExtent {
   int width, height;
 };
 extern "C" {
-extern u8 HandleTextColorModeTag[], gMessageBank[], gBgLayers[],
-    *target_021a2b90;
-void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, u8 *, void *,
+extern unsigned char HandleTextColorModeTag[];
+Direction NNSi_G2dGetTextDirection(const void *);
+void NNSi_G2dTextCanvasDrawTaggedText(SceneTextCanvas *, int x, int y, int color, const char *, unsigned char *, void *,
                      Direction);
-void NNSi_G2dTextCanvasDrawString(TextCanvas *, int, int, int, const char *, int, Direction);
-void QueueCanvasToVram(u8 *, int, int);
-const char *GetMessageString(u8 *, int), *FindTransferTextLine(u8 *, int, int);
-TextExtent DrawTextWithRect(TextCanvas *, const char *);
+TextExtent MeasureCanvasText(SceneTextCanvas *, const char *);
 }
+/* Where (x, y) is in the text, as NitroSystem's flags. */
+#define TEXT_MIDDLE 2
+#define TEXT_BOTTOM 4
+#define TEXT_TOP 8
+#define TEXT_CENTER 16
+#define TEXT_RIGHT 32
+#define TEXT_LEFT 64
 
-extern "C" void DrawSceneText_02201974(u8 *scene, const char *text,
+/* Draws `text` on the page's text layer (text28BD8), aligned to (x, y). */
+extern "C" void DrawBoardText(CenterScene *scene, const char *text,
                                                  int x, int y, int flags,
-                                                 u8 color) {
-
-  if (!(flags & 8) || !(flags & 64)) {
-    TextExtent size = DrawTextWithRect((TextCanvas *)(scene + 0x28c18), text);
-    if (flags & 16)
+                                                 unsigned char color) {
+  if (!(flags & TEXT_TOP) || !(flags & TEXT_LEFT)) {
+    TextExtent size = MeasureCanvasText(&scene->text28BD8.textCanvas, text);
+    if (flags & TEXT_CENTER)
       x -= size.width / 2;
-    else if (flags & 32)
+    else if (flags & TEXT_RIGHT)
       x -= size.width;
-    if (flags & 2)
+    if (flags & TEXT_MIDDLE)
       y -= size.height / 2;
-    else if (flags & 4)
+    else if (flags & TEXT_BOTTOM)
       y -= size.height;
   }
-  NNSi_G2dTextCanvasDrawTaggedText((TextCanvas *)(scene + 0x28c18), x, y, color, text,
+  NNSi_G2dTextCanvasDrawTaggedText(&scene->text28BD8.textCanvas, x, y, color, text,
                   HandleTextColorModeTag, 0,
-                  NNSi_G2dGetTextDirection(((TextCanvas *)(scene + 0x28c18))->font));
+                  NNSi_G2dGetTextDirection(scene->text28BD8.textCanvas.font));
 }

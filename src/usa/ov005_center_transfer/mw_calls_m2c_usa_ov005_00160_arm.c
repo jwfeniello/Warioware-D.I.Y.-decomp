@@ -1,12 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallShowTransferButtonDialog ov005_021e7aa4_usa_m2c
-#define ShowTransferButtonDialog target_021e68d8
+#define ReturnToExchangeShelfStep ov005_021e7aa4_usa_m2c
+#define ReturnToExchangeShelf target_021e68d8
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_calls.h"
+ ReturnToExchangeShelf();
 
- ShowTransferButtonDialog();
-
-void CallShowTransferButtonDialog(void) {
-    ShowTransferButtonDialog();
+/* ReturnToExchangeShelf as a step. */
+void ReturnToExchangeShelfStep(void) {
+    ReturnToExchangeShelf();
 }
-

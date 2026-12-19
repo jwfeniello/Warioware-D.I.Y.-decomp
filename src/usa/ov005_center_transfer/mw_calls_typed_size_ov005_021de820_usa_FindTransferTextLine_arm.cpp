@@ -1,24 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FindTransferTextLine ov005_021de820_usa_FindTransferTextLine
+#define FindTextLine ov005_021de820_usa_FindTransferTextLine
 #define GetUtf8SequenceLength target_020011ec
 /* NAMES END */
-extern "C" int GetUtf8SequenceLength(const char *);
+extern "C" int GetUtf8SequenceLength(const char *text);
 
-extern "C" const char *
-FindTransferTextLine(const char *p, int length, int line) {
-  if (!p || line <= 0)
-    return p;
-  const char *start = p;
-  const char *end = p + length;
+/* The start of line `line` (0 the first) of a UTF-8 text of `length` bytes,
+ * or the whole text when it has fewer lines. The text files of the store
+ * (a challenge's theme) keep one value a line. */
+extern "C" const char *FindTextLine(const char *text, int length, int line) {
+  if (!text || line <= 0)
+    return text;
+  const char *start = text;
+  const char *end = text + length;
   int n = 0;
   for (;;) {
-    if (p >= end)
+    if (text >= end)
       return start;
-    if (n == line || !*p)
+    if (n == line || !*text)
       break;
-    if (*p == 10)
+    if (*text == '\n')
       n++;
-    p += GetUtf8SequenceLength(p);
+    text += GetUtf8SequenceLength(text);
   }
-  return p;
+  return text;
 }

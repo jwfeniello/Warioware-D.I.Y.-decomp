@@ -1,40 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define TransferPromptRegisterChannelItem ov005_021e9d5c_usa_coord_pairs
-#define gMessageBank target_021a2760
-#define GetMessageString target_0200c3cc
-#define CloseTransferChannelSlots target_021e9df4
-#define RegisterTransferChannelItem target_021e9e20
-#define ShowTransferMenuPrompt target_021fcb2c
+#define WaitForWiiStocking ov005_021e9d5c_usa_coord_pairs
+#define gCenterStepReadWiiStocking target_022050f8
 #define ShowPromptPlain target_020386ec_a296093163
-#define StartTransferPromptAction target_021fc26c_a3935904891
+#define StartLinkStep target_021fc26c_a3935904891
+#define StopListeningForCommand target_021e9df4
+#define ListenForCommand target_021e9e20
+#define ShowWindowText target_021fcb2c
+#define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_022050f8;
-extern s32 gMessageBank;
-s8 * GetMessageString(M2C_UNK *, s32);
-void CloseTransferChannelSlots(void *);
-void RegisterTransferChannelItem(void *);
-void ShowTransferMenuPrompt(void *, s8 *, void *, void *);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepReadWiiStocking;
+extern void ShowPromptPlain(CenterScene *scene, void *control, SceneCallback onClose);
+extern void StartLinkStep(CenterScene *scene, SceneCallback step);
+#define kReadWiiStocking gCenterStepReadWiiStocking  /* 021e9e98 */
+#define kShowWiiStockingResult gCenterSteps[399]  /* 021e9f28 */
+void StopListeningForCommand(CenterLink *link);
+void ListenForCommand(CenterLink *link);
 
-void TransferPromptRegisterChannelItem(void *arg0) {
-    extern void ShowPromptPlain(void *, void *, Copy2);
-    extern void StartTransferPromptAction(void *, Copy2);
-    Copy2 local_0_2;
+/* "Place the product on the shelf on the Wii." Listens afresh for the
+ * Wii's command. */
+void WaitForWiiStocking(CenterScene *scene) {
+    SceneCallback onClose;
 
-    StartTransferPromptAction(arg0, M2C_FIELD(&target_022050f8, const Copy2 *, 0x0));
-    ShowTransferMenuPrompt(arg0, GetMessageString(&gMessageBank, 0x70098), NULL, arg0 + 0x28B4C);
-    local_0_2 = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xC78);
-    local_0_2.word[1] = local_0_2.word[1] - 0x70;
-    ShowPromptPlain(arg0, NULL, local_0_2);
-    CloseTransferChannelSlots(M2C_FIELD(arg0, void **, 0x28E7C));
-    RegisterTransferChannelItem(M2C_FIELD(arg0, void **, 0x28E7C));
+    StartLinkStep(scene, kReadWiiStocking);
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x98)), 0, &scene->baseWindow1);
+    onClose = kShowWiiStockingResult;
+    onClose.words[1] = onClose.words[1] - SCENE_CALLBACK_ADJUST;
+    ShowPromptPlain(scene, 0, onClose);
+    StopListeningForCommand(scene->link);
+    ListenForCommand(scene->link);
 }

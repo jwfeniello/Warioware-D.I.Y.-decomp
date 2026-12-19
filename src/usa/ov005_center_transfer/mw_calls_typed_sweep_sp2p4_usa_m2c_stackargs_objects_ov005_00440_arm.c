@@ -1,106 +1,109 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferModeSlotsDialog ov005_021f1c24_usa_m2c_stackargs_objects_sweep_sp2p4_both
-#define HideTransferPanelAndLoadAssets ov005_021f2004_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define HideControlAndBeginTransition ov005_021f2058_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define SendTransferSaveData ov005_021f24b0_usa_m2c_stackargs_objects_sweep_sp2p4_both
-#define SetTransferPromptCallbackOffset ov005_021f2d50_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define SetTransferSlotEnabled target_0220185c
+#define OpenChallengeNotice ov005_021f1c24_usa_m2c_stackargs_objects_sweep_sp2p4_both
+#define ReturnToChallengeFromNotice ov005_021f2004_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define OpenChallengeShelf ov005_021f2058_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define UploadChallengeGame ov005_021f24b0_usa_m2c_stackargs_objects_sweep_sp2p4_both
+#define ResumeStoreShelf ov005_021f2d50_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define SetFooterButton target_0220185c
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
-#define StartTransferPromptAnimation target_02202800
+#define StartCenterFadeIn target_02202800
 #define GetTransferContext_020263b8 target_020263b8
 #define gMessageBank target_021a2760
 #define Transfer_QueueWorkerCommand8 target_0202686c
 #define GetMessageString target_0200c3cc
-#define DrawTransferMessageText target_021e452c
-#define LoadTransferScreenAssets target_021ef884
-#define BeginTransferSelectionTransition target_021ef9ec
-#define ShowTransferEntryPanel target_021f17ec
-#define SetTransferPromptCallback target_021fc004
-#define SetTransferDialogText target_021fc71c
-#define DisableAllTransferSlots target_0220193c
-#define ShowTransferModeIndicator target_0220356c
+#define DrawNoticePage target_021e452c
+#define LoadStoreGraphics target_021ef884
+#define ChangePageFromStore target_021ef9ec
+#define ShowChallengePage target_021f17ec
+#define SetCenterStep target_021fc004
+#define ShowHint target_021fc71c
+#define HideFooterButtons target_0220193c
+#define ShowTopNotice target_0220356c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK * GetTransferContext_020263b8();
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_022056e0;
-extern s32 gMessageBank;
-extern void *target_021a2b90;
-s32 Transfer_QueueWorkerCommand8();
-s8 * GetMessageString();
+#include "wwdiy/center.h"
+int * GetTransferContext_020263b8();
+extern SceneCallback gNoCallback;
+extern SceneCallback gCenterSteps[];
+extern SceneCallback gCenterStepShowChallengeShelf;
+extern int gMessageBank;
+extern CenterWork *gCenterWork;
+int Transfer_QueueWorkerCommand8();
+char * GetMessageString();
 void SetControlVisibility();
-void DrawTransferMessageText();
-void LoadTransferScreenAssets();
-void BeginTransferSelectionTransition();
-void ShowTransferEntryPanel();
-void SetTransferPromptCallback();
-void SetTransferDialogText();
-void SetTransferSlotEnabled();
-void DisableAllTransferSlots();
-void StartTransferPromptAnimation();
-void ShowTransferModeIndicator();
+void DrawNoticePage();
+void LoadStoreGraphics();
+void ChangePageFromStore();
+void ShowChallengePage();
+void SetCenterStep();
+void ShowHint();
+void SetFooterButton();
+void HideFooterButtons();
+void StartCenterFadeIn();
+void ShowTopNotice();
 
-void ShowTransferModeSlotsDialog(void *arg0) {
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    SetTransferDialogText(arg0, GetMessageString(&gMessageBank, 0x7000A), 0);
-    DisableAllTransferSlots(arg0);
-    SetTransferSlotEnabled(arg0, 0xF, 1, 1);
-    SetTransferSlotEnabled(arg0, 0x16, 1, 1);
-    M2C_FIELD(arg0, Copy2 *, 0x28dcc) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x770);
-    M2C_FIELD(arg0, Copy2 *, 0x28e04) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x5d8);
-    M2C_FIELD(arg0, s32 *, 0x25E0) = 0;
-    SetTransferSlotEnabled(arg0, 0x14, 1, 1);
-    SetTransferSlotEnabled(arg0, 0x15, 0, 1);
-    SetTransferSlotEnabled(arg0, 0x16, 0, 1);
-    ShowTransferModeIndicator(arg0, 1, 0);
-    DrawTransferMessageText(arg0, 0x7009D, 0x7009B);
+/* "Enter" on the challenge's page, behind the dark screen: the
+ * "[Challenge Entry Notice]" (0x07009d) in two pages (0x07009b, 0x07009c)
+ * that must be read first. */
+void OpenChallengeNotice(CenterScene *scene) {
+    StartCenterFadeIn(scene, gNoCallback);
+    ShowHint(scene, GetMessageString(&gMessageBank, CENTER_MESSAGE(0x0A)), 0);
+    HideFooterButtons(scene);
+    SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 1, 1);
+    SetFooterButton(scene, CENTER_BUTTON_STORE_STAMP_OK, 1, 1);
+    scene->footerCallbacks[CENTER_BUTTON_STORE_BACK] = gCenterSteps[CENTER_STEP_PRESS_CHALLENGE_NOTICE_BACK];
+    scene->footerCallbacks[CENTER_BUTTON_STORE_STAMP_OK] = gCenterSteps[CENTER_STEP_PRESS_CHALLENGE_NOTICE_NEXT];
+    scene->noticePage = 0;
+    SetFooterButton(scene, CENTER_BUTTON_STORE_NEXT, 1, 1);
+    SetFooterButton(scene, CENTER_BUTTON_STORE_PREVIOUS, 0, 1);
+    SetFooterButton(scene, CENTER_BUTTON_STORE_STAMP_OK, 0, 1);
+    ShowTopNotice(scene, 1, 0);
+    DrawNoticePage(scene, CENTER_MESSAGE(0x9D), CENTER_MESSAGE(0x9B));
 }
 
-void HideTransferPanelAndLoadAssets(void *arg0) {
-    SetControlVisibility(arg0 + 0x31EC, 0);
-    LoadTransferScreenAssets(arg0, 1, 0);
-    ShowTransferEntryPanel(arg0, 1, 0, 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+/* "Back" on the notice's first page, behind the dark screen: the
+ * challenge's page again. */
+void ReturnToChallengeFromNotice(CenterScene *scene) {
+    SetControlVisibility(&scene->noticeList, 0);
+    LoadStoreGraphics(scene, 1, 0);
+    ShowChallengePage(scene, 1, 0, 0);
+    StartCenterFadeIn(scene, gNoCallback);
 }
 
-void HideControlAndBeginTransition(s32 arg0) {
-    SetControlVisibility(arg0 + 0x31EC, 0);
-    BeginTransferSelectionTransition((void *) arg0, M2C_FIELD(&target_022056e0, const Copy2 *, 0x0));
+/* "OK" on the notice's last page, behind the dark screen: the shelf to
+ * choose a game. */
+void OpenChallengeShelf(CenterScene *scene) {
+    SetControlVisibility(&scene->noticeList, 0);
+    ChangePageFromStore(scene, gCenterStepShowChallengeShelf);
 }
 
-void SendTransferSaveData(void *arg0) {
-    u8 *outgoing_0;
-    s32 *temp_r0;
-    s32 temp_r4;
+/* Request step: uploads the packed game; its file number goes to the
+ * contest record. */
+void UploadChallengeGame(CenterScene *scene) {
+    int *fileId;
+    int *worker;
+    int size;
 
-    temp_r0 = GetTransferContext_020263b8();
-    temp_r4 = M2C_FIELD(arg0, s32 *, 0x4B1B8);
-    outgoing_0 = target_021a2b90 + 0x1D68;
-    Transfer_QueueWorkerCommand8((s32) temp_r0, arg0 + 0x39FB4, temp_r4, 0, outgoing_0);
-    M2C_FIELD(arg0, s32 *, 0x2614) = temp_r4;
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x6d8);
+    worker = GetTransferContext_020263b8();
+    size = scene->transferSize;
+    fileId = &gCenterWork->store.contestEntry.fileId;
+    Transfer_QueueWorkerCommand8((int) worker, scene->transferBuffer, size, 0, fileId);
+    scene->deliveryTotal = size;
+    scene->requestStep = gCenterSteps[CENTER_STEP_REQUEST_CHALLENGE_ENTRY_WRITE];
 }
 
-void SetTransferPromptCallbackOffset(void *arg0) {
-    Copy2 local_0_2;
+/* After an error window in the store: ends the running list download as
+ * failed and goes on with the shelf. */
+void ResumeStoreShelf(CenterScene *scene) {
+    SceneCallback step;
 
-    void *temp_r2;
+    CenterStore *store;
 
-    temp_r2 = target_021a2b90 + 0xF64;
-    if (M2C_FIELD(temp_r2, u8 *, 0xE2C) != 0) {
-        M2C_FIELD(temp_r2, s8 *, 0xE2F) = 1;
+    store = &gCenterWork->store;
+    if (store->loading != 0) {
+        store->loadFailed = 1;
     }
-    (*(s32 *)&local_0_2.word[0]) = M2C_FIELD(&target_02204fa0, s32 *, 0xC40);
-    (*(s32 *)&local_0_2.word[1]) = M2C_FIELD(&target_02204fa0, s32 *, 0xC44) - 0x70;
-    SetTransferPromptCallback(arg0, 1, local_0_2);
+    step.function = gCenterSteps[CENTER_STEP_UPDATE_STORE_SHELF_3].function;
+    step.adjust = gCenterSteps[CENTER_STEP_UPDATE_STORE_SHELF_3].adjust - SCENE_CALLBACK_ADJUST;
+    SetCenterStep(scene, 1, step);
 }
-

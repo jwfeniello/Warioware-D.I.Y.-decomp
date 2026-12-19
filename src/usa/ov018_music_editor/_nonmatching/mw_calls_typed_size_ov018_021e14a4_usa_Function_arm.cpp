@@ -29,7 +29,7 @@
 #define SelectSoundPanelEntry_021e50c4 target_021e50c4
 #define ShowMessageBarText target_02039324
 #define GetMessageString target_0200c3cc
-#define AnimatePromptText target_0203956c
+#define ShowTimedBarText target_0203956c
 #define CopyTilemapRectangle target_0200906c
 #define NNS_SndPlayerSetVolume target_0208c368
 #define GetSampledValueByte target_02018490
@@ -92,7 +92,7 @@ void PushShownMotionKeyframe(void *, int, int, int, int, int);
 void SelectSoundPanelEntry_021e50c4(void *, void *);
 void ShowMessageBarText(void *, int);
 int GetMessageString(void *, int);
-void AnimatePromptText(void *, int, int);
+void ShowTimedBarText(void *, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void NNS_SndPlayerSetVolume(void *, int);
 int GetSampledValueByte(void *, int);
@@ -284,7 +284,7 @@ extern "C" void UpdateNoteEditorFrame(u8 *editor) {
         if (MODE() == 3) {
           SelectSoundPanelEntry_021e50c4(editor, editor + 0x342c);
           ShowMessageBarText(editor, 0);
-          AnimatePromptText(editor, GetMessageString(gMessageBank, 0x130062), 0);
+          ShowTimedBarText(editor, GetMessageString(gMessageBank, 0x130062), 0);
         }
       } else {
         if (MODE() == 3) {

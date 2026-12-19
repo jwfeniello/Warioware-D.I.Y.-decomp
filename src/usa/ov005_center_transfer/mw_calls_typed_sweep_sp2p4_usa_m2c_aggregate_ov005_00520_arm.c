@@ -1,52 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferWidgetState ov005_021f678c_usa_m2c_sweep_sp2p4_aggregate
+#define StepBioRequest ov005_021f678c_usa_m2c_sweep_sp2p4_aggregate
 #define GetTransferContext_020263b8 target_020263b8
 #define gNoCallback target_020bfc00
 #define Transfer_RequestOperationBEnabled target_020266e4
-#define FindLatestTransferRecordByDate target_021f60fc
-#define IsTransferWidgetActive target_02202b54
+#define RequestStoreGame target_021f60fc
+#define IsWindowOpen target_02202b54
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+void target_021f2db0(); /* StepStoreDownload */
+extern SceneCallback gNoCallback;
+extern SceneCallback gCenterSteps2[];
+extern CenterWork *gCenterWork;
+int GetTransferContext_020263b8();
+int Transfer_RequestOperationBEnabled();
+int RequestStoreGame();
+int IsWindowOpen();
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK target_021f2db0();
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02205fa0;
-extern void *target_021a2b90;
-s32 GetTransferContext_020263b8();
-s32 Transfer_RequestOperationBEnabled();
-s32 FindLatestTransferRecordByDate();
-s32 IsTransferWidgetActive();
+/* First request step of a Big Name Bio: lets a running list download end,
+ * then downloads the game's file, which has the bio after the game. */
+void StepBioRequest(CenterScene *scene) {
+    int unavailable;
 
-void UpdateTransferWidgetState(void *arg0) {
-    s32 var_r0;
-
-    target_021f2db0(arg0, 1);
-    if (M2C_FIELD(target_021a2b90, u8 *, 0x1D90) != 0) {
+    target_021f2db0(scene, 1);
+    if (gCenterWork->store.loading != 0) {
         return;
     }
-    if (IsTransferWidgetActive(arg0) == 0) {
+    if (IsWindowOpen(scene) == 0) {
         return;
     }
     if (Transfer_RequestOperationBEnabled(GetTransferContext_020263b8(), 1) == 0) {
-        var_r0 = 1;
+        unavailable = 1;
     } else {
-        var_r0 = 0;
+        unavailable = 0;
     }
-    if (var_r0 != 0) {
+    if (unavailable != 0) {
         return;
     }
     GetTransferContext_020263b8();
-    if (FindLatestTransferRecordByDate(arg0) != 0) {
-        M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x418);
+    if (RequestStoreGame(scene) != 0) {
+        scene->requestStep = gCenterSteps2[CENTER_STEP_UNPACK_BIO - 512];
         return;
     }
-    M2C_FIELD(target_021a2b90, s8 *, 0) = 1;
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    gCenterWork->failed = 1;
+    scene->requestStep = gNoCallback;
 }
-

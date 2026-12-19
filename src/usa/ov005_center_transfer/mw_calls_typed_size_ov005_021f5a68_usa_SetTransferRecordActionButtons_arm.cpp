@@ -1,44 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferRecordActionButtons ov005_021f5a68_usa_SetTransferRecordActionButtons
-#define SetTransferSlotEnabled target_0220185c
-#define GetTransferRecordSlotAtOffset target_021f5b68
-#define GetTransferRecordActionValue target_021f5cd0
-#define UpdateTransferChoiceWidgets target_02201a5c
-#define SetSpriteAnimationIndex target_0200aa2c
-#define ShowTransferRecordMessage target_021f5544
-#define SetControlVisibility target_0200ea20
-#define SetTransferWidgetAnimations target_022025a8
-#define MoveTransferPromptCursor target_022026f8
+#define SetStoreShelfButtons ov005_021f5a68_usa_SetTransferRecordActionButtons
+#define SetFooterButton target_0220185c
+#define GetStoreCellGame target_021f5b68
+#define IsStoreGameOwned target_021f5cd0
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef MemberCallbackRecord CB;
-typedef unsigned char u8;
-struct Store {
-  u8 pad[0xf64];
-  u8 list[0xb10];
-};
+#include "wwdiy/center.h"
 extern "C" {
-extern Store *target_021a2b90;
-extern CB target_02204fa0[];
-void UpdateTransferChoiceWidgets(u8 *, void *, int, int), SetSpriteAnimationIndex(void *, short),
-    ShowTransferRecordMessage(u8 *, int, CB), SetControlVisibility(void *, int),
-    SetTransferWidgetAnimations(u8 *, int), MoveTransferPromptCursor(u8 *, void *, int),
-    target_021f5a68(u8 *, int);
-}
-extern "C" {
-int GetTransferRecordSlotAtOffset(u8 *, int), GetTransferRecordActionValue(u8 *, int);
-void SetTransferSlotEnabled(u8 *, int, int, int);
+extern CenterWork *gCenterWork;
+int GetStoreCellGame(CenterScene *, int), IsStoreGameOwned(CenterScene *, int);
+void SetFooterButton(CenterScene *, int button, int enabled, int atOnce);
 }
 
-extern "C" void SetTransferRecordActionButtons(u8 *s,
-                                                                  int enabled) {
-  int index = *(int *)(target_021a2b90->list + 0x20);
-  int exists = index >= 0;
-  int locked = 0;
-  if (exists)
-    locked = GetTransferRecordActionValue(s, GetTransferRecordSlotAtOffset(s, index));
-  SetTransferSlotEnabled(s, 15, enabled, 0);
-  SetTransferSlotEnabled(s, 16, enabled && exists && !locked, 0);
-  if (*(int *)target_021a2b90->list == 1)
-    SetTransferSlotEnabled(s, 17, enabled && exists, 0);
+/* Turns the buttons of the store's shelves on or off around a window:
+ * "Receive" only for a game the player does not have, "Big Name Bio" only on
+ * that shelf. */
+extern "C" void SetStoreShelfButtons(CenterScene *scene, int enabled) {
+    int cell = gCenterWork->store.cell;
+    int selected = cell >= 0;
+    int owned = 0;
+    if (selected)
+        owned = IsStoreGameOwned(scene, GetStoreCellGame(scene, cell));
+    SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, enabled, 0);
+    SetFooterButton(scene, CENTER_BUTTON_STORE_RECEIVE, enabled && selected && !owned, 0);
+    if (gCenterWork->store.tab == CENTER_TAB_BIG_NAMES)
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BIO, enabled && selected, 0);
 }

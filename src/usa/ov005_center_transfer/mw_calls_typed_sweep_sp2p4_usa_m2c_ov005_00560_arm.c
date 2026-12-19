@@ -1,41 +1,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawTransferEntryStatusText ov005_021f84b0_usa_m2c_sweep_sp2p4_natural
-#define SyncTransferSlotFlag ov005_021f85fc_usa_m2c_sweep_sp2p4_byte
-#define SetTransferDialogText target_021fc71c
+#define ShowFriendHint ov005_021f84b0_usa_m2c_sweep_sp2p4_natural
+#define UpdateOkFromKeyboard ov005_021f85fc_usa_m2c_sweep_sp2p4_byte
+#define ShowHint target_021fc71c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
 
- SetTransferDialogText();
-extern M2C_UNK gMessageBank;
-extern s32 target_021a2b84;
-extern s32 target_021a2bc8;
-extern void *target_021a2b90;
-s32 GetMessageString();
+ ShowHint();
+extern int gMessageBank;
+extern int gCenterFriendRow;
+extern int gCenterFriendPage;
+extern CenterWork *gCenterWork;
+int GetMessageString();
 
-void DrawTransferEntryStatusText(void *arg0) {
-    s32 var_r1;
+/* The hint for the selected entry of the friend roster: "You can edit or
+ * delete friend names here." for a friend, "Select how you want to register
+ * your friend from the buttons below." for an empty entry. */
+void ShowFriendHint(CenterScene *scene) {
+    int message;
 
-    if ((s32) target_021a2b84 < 0) {
+    if (gCenterFriendRow < 0) {
         return;
     }
-    if (M2C_FIELD((target_021a2b90 + (target_021a2b84 + (target_021a2bc8 * 5))), u8 *, 0x69A) != 0) {
-        var_r1 = 0x70012;
+    if (CENTER_WIFI->friendUsed[gCenterFriendRow + (gCenterFriendPage * 5)] != 0) {
+        message = CENTER_MESSAGE(0x12);
     } else {
-        var_r1 = 0x70015;
+        message = CENTER_MESSAGE(0x15);
     }
-    SetTransferDialogText(arg0, GetMessageString(&gMessageBank, var_r1), 0);
+    ShowHint(scene, GetMessageString(&gMessageBank, message), 0);
 }
 
-void SyncTransferSlotFlag(void *arg0) {
-    void *temp_r3;
+/* Step of the footer's OK button on the typing pages: it comes and goes with
+ * the keyboard's own OK button. */
+void UpdateOkFromKeyboard(CenterScene *scene) {
+    MenuSprite *buttons = scene->footerButtons;
 
-    temp_r3 = ((void *)arg0) + 0x4ADC;
-    M2C_FIELD(temp_r3, u8 *, 0x30C) = (u8) ((M2C_FIELD(temp_r3, u8 *, 0x30C) & ~1) | (((u32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x22BD8), u8 *, 0xAC5C) << 0x1F) >> 0x1F) & 1));
+    buttons[CENTER_BUTTON_OK].motionFlags = (unsigned char) ((buttons[CENTER_BUTTON_OK].motionFlags & ~CENTER_MOTION_FORWARD) | (((unsigned int) (scene->keyboard->okButton.motionFlags << 0x1F) >> 0x1F) & 1));
 }
-

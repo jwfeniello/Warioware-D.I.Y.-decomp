@@ -1,45 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferRecordActionValue ov005_021f5cd0_usa_recovered_types
+#define IsStoreGameOwned ov005_021f5cd0_usa_recovered_types
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+extern CenterWork *gCenterWork;
 
-extern s8 *target_021a2b90;
+/* Does the player already have game `index` of the open store shelf? */
+int IsStoreGameOwned(CenterScene *scene, int index) {
+    int tab;
+    int weekly;
+    int bigName;
+    int theme;
+    CenterStore *store;
 
-s32 GetTransferRecordActionValue(void *arg0, s32 arg1) {
-    s32 temp_r2;
-    s32 var_r0;
-    s32 var_r0_2;
-    s32 var_r0_3;
-    s8 *temp_r3;
-
-    temp_r2 = M2C_FIELD(target_021a2b90, s32 *, 0xF64);
-    temp_r3 = target_021a2b90 + 0xF64;
-    switch (temp_r2) {
-    case 0:
-        if (M2C_FIELD(&temp_r3[arg1], u8 *, 0x7CB8) != 0) {
-            var_r0 = 1;
+    tab = gCenterWork->store.tab;
+    store = &gCenterWork->store;
+    switch (tab) {
+    case CENTER_TAB_WEEKLY:
+        if (store->weeklyOwned[index] != 0) {
+            weekly = 1;
         } else {
-            var_r0 = 0;
+            weekly = 0;
         }
-        return var_r0;
-    case 1:
-        if (M2C_FIELD(&temp_r3[arg1], u8 *, 0xE966) != 0) {
-            var_r0_2 = 1;
+        return weekly;
+    case CENTER_TAB_BIG_NAMES:
+        if (store->bigNameOwned[index] != 0) {
+            bigName = 1;
         } else {
-            var_r0_2 = 0;
+            bigName = 0;
         }
-        return var_r0_2;
-    case 2:
-        if (M2C_FIELD(((u8 *)((M2C_FIELD(temp_r3, s32 *, 0x30) * 0x30) + (s32) temp_r3) + arg1), u8 *, 0x14BC4) != 0) {
-            var_r0_3 = 1;
+        return bigName;
+    case CENTER_TAB_THEMES:
+        if (store->themeOwned[store->theme][index] != 0) {
+            theme = 1;
         } else {
-            var_r0_3 = 0;
+            theme = 0;
         }
-        return var_r0_3;
+        return theme;
     default:
         return 0;
     }

@@ -8,6 +8,7 @@
 #define SetControlVisibility target_0200ea20
 #define PushAnimationKeyframe target_0200d7bc
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define DynamicCast target_020b6384
 #define SetEntryAnimation target_02011960
 /* NAMES END */
@@ -19,7 +20,7 @@ typedef short s16;
 
 extern "C" {
 extern u8 gTypeInfoCDisplayObject[];
-extern u8 target_020c0588[];
+extern u8 gTypeInfoCSprite[];
 extern u8 gRandom[];
 extern u8 target_02207820[];
 void *DynamicCast(void *p, void *from, void *to, int a);
@@ -71,7 +72,7 @@ extern "C" void PressRandomInstrumentButton(Scene *self, void *obj)
     Slot *o;
 
     if (obj != 0)
-        obj = DynamicCast(obj, gTypeInfoCDisplayObject, target_020c0588, -1);
+        obj = DynamicCast(obj, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     SetEntryAnimation(obj, 1, 0);
 
     if (self->track != 4) {

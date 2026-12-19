@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitTransferDeviceAndDisplay ov005_02203614_usa_m2c_callsite_size_composed
+#define RunWfcSettings ov005_02203614_usa_m2c_callsite_size_composed
 #define gScreens target_020c94f4
 #define gTouchInput target_020c97d8
 #define gSound target_020ca010
@@ -19,19 +19,14 @@
 #define InitSoundStreamHeapAndThread target_02005cb4
 #define ShutdownSoundSystem_02005d5c target_02005d5c
 #define GX_DispOn target_0208fd80
-#define InitializeUoreSettings target_021e0bbc
+#define InitCenterTransferConfig target_021e0bbc
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
 typedef int s32;
 typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
-M2C_UNK * GetTransferContext_020263b8();
-extern M2C_UNK gScreens;
-extern M2C_UNK gTouchInput;
-extern M2C_UNK gSound;
+s32 * GetTransferContext_020263b8();
+extern s32 gTouchInput;
+extern s32 gSound;
 extern s32 target_020c88a0;
 s32 GX_VBlankIntr();
 s32 EnableIrq();
@@ -40,7 +35,7 @@ s32 PM_SetLCDPower();
 u16 EnableInterrupts_021ea1ec();
 void  ReturnToPreviousScene();
 void  ApplyDisplaySettings();
-void  Call_InitSaveWorkerSession();
+void  Call_InitSaveWorkerSession();    /* RunWfcSetupUtility */
 void * InitTransferConfig();
 void DoNothing_0200283c();
 void StartTouchSampling();
@@ -48,40 +43,43 @@ void StopTouchSampling();
 void InitSoundStreamHeapAndThread();
 void ShutdownSoundSystem_02005d5c();
 void GX_DispOn();
-void InitializeUoreSettings();
+void InitCenterTransferConfig();
+#define MAIN_BRIGHTNESS 0xC            /* in gScreens, and the same for the sub screen */
+#define SUB_BRIGHTNESS 0x134
+#define REG_DISPCNT 0x04001000         /* the sub engine's display control */
 
-void InitTransferDeviceAndDisplay(void *arg0) {
+/* Update of the scene of mode 8 ("You can change Nintendo WFC settings."):
+ * stops touch and sound, runs the Wi-Fi setup utility of the DS, which takes
+ * the whole system over, then starts everything again with a white screen and
+ * returns to the Center. */
+void RunWfcSettings(SceneBase *scene) {
     struct {
-        M2C_UNK sp4;
-        u8 pad_8[108];
+        TransferConfig config;
     } frame;
-    s32 outgoing_0;
+    s32 last;
+    s32 *worker;
 
-    s32 *temp_r4;
-
-    temp_r4 = GetTransferContext_020263b8();
+    worker = GetTransferContext_020263b8();
     StopTouchSampling(&gTouchInput);
     ShutdownSoundSystem_02005d5c(&gSound);
     OS_WaitVBlankIntr();
     DoNothing_0200283c(&target_020c88a0);
-    InitTransferConfig(&frame.sp4);
-    InitializeUoreSettings(&frame.sp4);
-    outgoing_0 = 0;
-    Call_InitSaveWorkerSession(temp_r4, (s32) &frame.sp4, 1, 0, outgoing_0);
+    InitTransferConfig(&frame.config);
+    InitCenterTransferConfig(&frame.config);
+    last = 0;
+    Call_InitSaveWorkerSession(worker, (s32) &frame.config, 1, 0, last);
     GX_VBlankIntr(1);
     EnableInterrupts_021ea1ec();
     EnableIrq();
     StartTouchSampling(&gTouchInput);
     InitSoundStreamHeapAndThread(&gSound);
-    M2C_FIELD(&gScreens, s32 *, 0xC) = 0x10;
-    M2C_FIELD(&gScreens, s32 *, 0x134) = 0x10;
-    ApplyDisplaySettings((s32) &gScreens, 0x10);
+    *(s32 *) ((unsigned char *) gScreens + MAIN_BRIGHTNESS) = 0x10;
+    *(s32 *) ((unsigned char *) gScreens + SUB_BRIGHTNESS) = 0x10;
+    ApplyDisplaySettings((s32) gScreens, 0x10);
     do {
-
     } while (PM_SetLCDPower(1) == 0);
     OS_WaitVBlankIntr();
     GX_DispOn();
-    *(s32 *)0x04001000 |= 0x10000;
-    ReturnToPreviousScene(M2C_FIELD(arg0, void **, 0x10), 0x04001000);
+    *(s32 *)REG_DISPCNT |= 0x10000;
+    ReturnToPreviousScene(scene->manager, REG_DISPCNT);
 }
-

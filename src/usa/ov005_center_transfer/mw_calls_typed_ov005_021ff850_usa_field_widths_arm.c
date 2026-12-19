@@ -1,15 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsTransferSecondaryStatusIdleOrDone ov005_021ff850_usa_field_widths
+#define HasReceiveStopped ov005_021ff850_usa_field_widths
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-s32 IsTransferSecondaryStatusIdleOrDone(void *arg0) {
-    s32 temp_r0;
-
-    temp_r0 = VOL_FIELD(VOL_FIELD(arg0, void **, 0x28E7C), s32 *, 0x5C);
-    switch(temp_r0){case 0:case 4:return 1; default:return 0;}
+/* The same for the receiving handle. */
+int HasReceiveStopped(CenterScene *scene) {
+    int state;
+    state = *(volatile int *)&(*(CenterLink *volatile *)&scene->link)->dataIn.recv.base.state;
+    switch (state) { case MP_HANDLE_IDLE: case MP_HANDLE_FAILED: return 1; default: return 0; }
 }

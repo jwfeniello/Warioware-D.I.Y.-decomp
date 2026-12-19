@@ -1,36 +1,36 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectTransferListWidget_021f7ecc ov005_021f7ecc_usa_SelectTransferListWidget
-#define RefreshTransferPanelEntrySprites target_02201b00
-#define RefreshTransferSlotActions target_021f8304
-#define DrawTransferEntryStatusText target_021f84b0
-#define gNoCallback target_020bfc00
-#define SetTransferPanelCallback target_021fbcd8
-#define StartTransferPromptAnimation target_02202800
+#define SelectFriendRow ov005_021f7ecc_usa_SelectTransferListWidget
+#define SelectControl target_02201b00
+#define ShowFriendButtons target_021f8304
+#define ShowFriendHint target_021f84b0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
+
+/* Entries of the callback table, by number. */
+#define gStep153UnselectFriendRows target_02205468
 struct Screen;
 typedef void (Screen::*Callback)();
 extern "C" {
-extern Callback gNoCallback, target_02204fa0[], target_02205468;
-extern int target_021a2b84;
-void SetTransferPanelCallback(u8 *, Callback, int), StartTransferPromptAnimation(u8 *, Callback),
-    RefreshTransferPanelEntrySprites(u8 *, u8 *, Callback), RefreshTransferSlotActions(u8 *),
-    DrawTransferEntryStatusText(u8 *);
+extern Callback gStep153UnselectFriendRows;
+extern int gCenterFriendRow;
+void SelectControl(CenterScene *, MenuSprite *, Callback),
+    ShowFriendButtons(CenterScene *), ShowFriendHint(CenterScene *);
 }
 
-extern "C" void SelectTransferListWidget_021f7ecc(u8 *s,
-                                                            u8 *selected) {
-  int index = -1;
-  for (int i = 0; i < 5; ++i) {
-    if (selected == s + 0x9b44 + i * 368) {
-      index = i;
+/* Press handler of the five name bars of the friend roster: selects the
+ * friend touched, then shows the buttons and the hint that fit the entry. */
+extern "C" void SelectFriendRow(CenterScene *scene, MenuSprite *touched) {
+  int row = -1;
+  for (int i = 0; i < CENTER_FRIEND_PAGE; ++i) {
+    if (touched == &scene->friendRows[i]) {
+      row = i;
       break;
     }
   }
-  if (index < 0 || index == target_021a2b84)
+  if (row < 0 || row == gCenterFriendRow)
     return;
-  target_021a2b84 = index;
-  RefreshTransferPanelEntrySprites(s, selected, target_02205468);
-  RefreshTransferSlotActions(s);
-  DrawTransferEntryStatusText(s);
+  gCenterFriendRow = row;
+  SelectControl(scene, touched, gStep153UnselectFriendRows);
+  ShowFriendButtons(scene);
+  ShowFriendHint(scene);
 }

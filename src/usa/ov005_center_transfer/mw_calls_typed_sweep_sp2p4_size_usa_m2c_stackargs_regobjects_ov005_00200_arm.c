@@ -1,41 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartTransferPromptAction_021e9730 ov005_021e9730_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s
+#define LeaveWiiShipShelf ov005_021e9730_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s
+#define CheckCommandSent target_021ff718
+#define gCenterStepStartLeavingWiiShelf target_02205c90
+#define SetCenterStep target_021fc004_a1051944562
+#define StartLinkStep target_021fc26c_a1051944562
+#define StartCenterFadeOut target_0220276c_a1051944562
 #define gNoCallback target_020bfc00
-#define CheckTransferModeValid target_021ff718
-#define ResetTransferPromptFields target_021fff00
-#define SetTransferSelectionPreview target_02201e48
-#define SetTransferPromptCallback target_021fc004_a1051944562
-#define StartTransferPromptAction target_021fc26c_a1051944562
-#define ConfigureTransferTransition target_0220276c_a1051944562
+#define ShowCase target_02201e48
+#define StopWatchingLink target_021fff00
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02205c90;
-s32 CheckTransferModeValid(void *);
-void ResetTransferPromptFields(void *);
-void SetTransferSelectionPreview(void *, s32, s32, u32);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepStartLeavingWiiShelf;
+extern void SetCenterStep(CenterScene *scene, int set, SceneCallback step);
+extern void StartLinkStep(CenterScene *scene, SceneCallback step);
+extern void StartCenterFadeOut(CenterScene *scene, SceneCallback done, int slow, int top, int touch);
+#define kStartLeavingWiiShelf gCenterStepStartLeavingWiiShelf  /* 021e97b8 */
+int CheckCommandSent(CenterScene *scene);
 
-void StartTransferPromptAction_021e9730(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void StartTransferPromptAction();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-
-    if (CheckTransferModeValid(arg0) != 0) {
-        SetTransferSelectionPreview(arg0, 0, 0, 0U);
-        outgoing_0 = 0;
-        outgoing_4 = 1;
-        ConfigureTransferTransition(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-        SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-        ResetTransferPromptFields(arg0);
-        StartTransferPromptAction(arg0, M2C_FIELD(&target_02205c90, const Copy2 *, 0x0));
+/* "Back" on the shipping shelf: closes the case and fades the touch screen
+ * out, then the Wii menu. Does nothing while CheckCommandSent says
+ * no. */
+void LeaveWiiShipShelf(CenterScene *scene) {
+    if (CheckCommandSent(scene) != 0) {
+        ShowCase(scene, 0, 0, 0);
+        StartCenterFadeOut(scene, gNoCallback, 1U, 0, 1);
+        SetCenterStep(scene, 0, gNoCallback);
+        StopWatchingLink(scene);
+        StartLinkStep(scene, kStartLeavingWiiShelf);
     }
 }
-

@@ -1,5 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CommitFriendCode ov005_021f90c4_usa_CommitFriendCode
+#define AcceptFriendCode ov005_021f90c4_usa_CommitFriendCode
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define gNoCallback target_020bfc00
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_ReleaseWorkerEntry target_02026614
 #define Transfer_LookupAndFinalize target_020266b4
@@ -7,104 +10,117 @@
 #define strcmp target_020ab570
 #define GetKeyboardResult target_0203b55c
 #define MemCopyAsm target_020956d8
-#define IncrementTransferCounter target_021f8634
-#define ShowTransferMenuPrompt target_021fcb2c
-#define UpdateTransferEntryScrollAnimation target_021f8c80
-#define UpdateTransferChoiceWidgets target_02201a5c
-#define SetTransferMenuAction target_021f8598
-#define HideTransferPromptAndRestart target_021fbd50
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
+#define CountRegisteredFriend target_021f8634
+#define ShowWindowText target_021fcb2c
 #define ShowPromptSingleA target_02038514
-#define gNoCallback target_020bfc00
+#define UseKeyboardButtons target_021f8c80
+#define HighlightControl target_02201a5c
+#define SetOkFollowsKeyboard target_021f8598
+#define SlideToPage target_021fbd50
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_exchange.h"
+
+/* Entries of the callback table, by number. */
+#define gStep21RunFriendListPage target_02205048
 typedef unsigned long long U64;
+/* A text cell is three UTF-8 bytes; the digits differ in the last one. */
+#define DIGIT_BYTE(text, cell) (text)[KEYBOARD_CELL_BYTES * (cell) + 2]
 extern "C" {
-extern u8 *target_021a2b90;
-extern int target_021a2bc8, target_021a2b84;
-extern MemberCallbackRecord target_02204fa0[], target_02205048;
-u8 *GetTransferContext_020263b8();
-U64 Transfer_ReleaseWorkerEntry(u8 *, int);
-int Transfer_LookupAndFinalize(u8 *, U64, int), TransferCommitFriendCode(u8 *, U64, int, int, int),
-    strcmp(u8 *, u8 *);
-void GetKeyboardResult(u8 *, signed char *, int),
-    MemCopyAsm(u8 *, u8 *, int), IncrementTransferCounter(u8 *),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *), UpdateTransferEntryScrollAnimation(u8 *, int),
-    UpdateTransferChoiceWidgets(u8 *, u8 *, int, int), SetTransferMenuAction(u8 *, int),
-    HideTransferPromptAndRestart(u8 *, int, MemberCallbackRecord, int);
+extern CenterWork *gCenterWork;
+extern int gCenterFriendPage, gCenterFriendRow;
+extern SceneCallback gCenterSteps[], gStep21RunFriendListPage, gNoCallback;
+extern unsigned char gMessageBank[];
+int GetMessageString(unsigned char *, int);
+unsigned char *GetTransferContext_020263b8();
+U64 Transfer_ReleaseWorkerEntry(unsigned char *worker, int friendIndex);
+int Transfer_LookupAndFinalize(unsigned char *worker, U64 code, int friendIndex),
+    TransferCommitFriendCode(unsigned char *worker, U64 code, int, int friendIndex, int);
+int strcmp(unsigned char *, unsigned char *);
+void GetKeyboardResult(Keyboard *, signed char *, int),
+    MemCopyAsm(unsigned char *, unsigned char *, int), CountRegisteredFriend(CenterScene *),
+    ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *),
+    ShowPromptSingleA(CenterScene *, SceneCallback onOk, SceneCallback),
+    UseKeyboardButtons(CenterScene *, int),
+    HighlightControl(CenterScene *, void *, int, int), SetOkFollowsKeyboard(CenterScene *, int),
+    SlideToPage(CenterScene *, int, SceneCallback page, int first);
 }
 
-extern "C" void CommitFriendCode(u8 *s) {
+/* OK on the friend code: reads the 12 digits typed into a number and asks the
+ * Wi-Fi worker to register it for the selected entry (with the name typed
+ * before), or to change a registered friend's code. A refused code shows "The
+ * friend code is incorrect.", "This friend code has already been registered."
+ * or "This is your own friend code."; else back to the roster. */
+extern "C" void AcceptFriendCode(CenterScene *scene) {
   int unchanged = 0;
   int i;
-  u8 *data;
+  CenterWifiWork *work;
   int error;
-  int index;
-  u8 *save = GetTransferContext_020263b8();
-  signed char *digits = (signed char *)GetMessageString(gMessageBank, 31);
-  *(U64 *)(target_021a2b90 + 0x744) = 0;
-  signed char text[37];
-  GetKeyboardResult(*(u8 **)(s + 0x22bd8), text, 1);
-  data = target_021a2b90;
+  int friendIndex;
+  unsigned char *worker = GetTransferContext_020263b8();
+  signed char *digits = (signed char *)GetMessageString(gMessageBank, 31); /* the number keys, 0 first */
+  CENTER_WIFI->typedCode = 0;
+  signed char text[12 * KEYBOARD_CELL_BYTES + 1];
+  GetKeyboardResult(scene->keyboard, text, 1);
+  work = CENTER_WIFI;
   U64 place = 100000000000ULL;
   for (i = 0; i < 12; ++i) {
-    if (!text[3 * i])
+    if (!text[KEYBOARD_CELL_BYTES * i])
       break;
     for (int j = 0; j < 10; ++j) {
-      if (text[3 * i + 2] == digits[3 * j + 2]) {
-        *(U64 *)(data + 0x744) += place * j;
+      if (DIGIT_BYTE(text, i) == DIGIT_BYTE(digits, j)) {
+        work->typedCode += place * j;
         break;
       }
     }
     place /= 10;
   }
-  index = target_021a2b84 + 5 * target_021a2bc8;
+  friendIndex = gCenterFriendRow + CENTER_FRIEND_PAGE * gCenterFriendPage;
   int status;
   error = -1;
-  if ((data + index)[0x69a]) {
-    U64 code = *(U64 *)(data + 0x744);
-    if (code == Transfer_ReleaseWorkerEntry(save, index)) {
-      status = 0;
-      data = target_021a2b90;
-      if (!strcmp(data + 0x730, data + 0x2e4 + index * 19))
+  if (((CenterWifiWork *)((unsigned char *)work + friendIndex))->friendUsed[0]) {
+    U64 code = work->typedCode;
+    if (code == Transfer_ReleaseWorkerEntry(worker, friendIndex)) {
+      status = TRANSFER_FRIEND_DONE;
+      work = CENTER_WIFI;
+      if (!strcmp(work->typedName, (unsigned char *)work + CENTER_FRIEND_NAMES_OFFSET + friendIndex * SAVE_NAME_BYTES))
         unchanged = 1;
     } else
-      status = Transfer_LookupAndFinalize(save, code, index);
+      status = Transfer_LookupAndFinalize(worker, code, friendIndex);
   } else
-    status = TransferCommitFriendCode(save, *(U64 *)(data + 0x744), 0, index, 0);
+    status = TransferCommitFriendCode(worker, work->typedCode, 0, friendIndex, 0);
   switch (status) {
-  case 0:
+  case TRANSFER_FRIEND_DONE:
     if (!unchanged) {
-      data = target_021a2b90;
-      MemCopyAsm(data + 0x730, data + 0x2e4 + index * 19, 19);
-      IncrementTransferCounter(s);
+      work = CENTER_WIFI;
+      MemCopyAsm(work->typedName, (unsigned char *)work + CENTER_FRIEND_NAMES_OFFSET + friendIndex * SAVE_NAME_BYTES,
+                 SAVE_NAME_BYTES);
+      CountRegisteredFriend(scene);
     }
     break;
-  case 1:
-  case 3:
-    error = 0x70076;
+  case TRANSFER_FRIEND_LOCKED:
+  case TRANSFER_FRIEND_FULL:
+    error = CENTER_MESSAGE(0x76);
     break;
-  case 2:
-    error = 0x70076;
+  case TRANSFER_FRIEND_INVALID:
+    error = CENTER_MESSAGE(0x76);
     break;
-  case 4:
-    error = 0x70070;
+  case TRANSFER_FRIEND_KNOWN:
+    error = CENTER_MESSAGE(0x70);
     break;
-  case 5:
-    error = 0x70079;
+  case TRANSFER_FRIEND_SELF:
+    error = CENTER_MESSAGE(0x79);
     break;
   }
   if (error >= 0) {
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, error), s + 0x28610,
-                    s + 0x28b4c);
-    MemberCallbackRecord cb = target_02204fa0[127];
-    cb.encodedThisAdjustment -= 112;
-    ShowPromptSingleA(s, cb, gNoCallback);
+    ShowWindowText(scene, GetMessageString(gMessageBank, error), &scene->control28610,
+                    &scene->baseWindow1);
+    SceneCallback onOk = gCenterSteps[127] /* ReopenCodeKeyboard */;
+    onOk.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptSingleA(scene, onOk, gNoCallback);
   } else {
-    UpdateTransferEntryScrollAnimation(s, 0);
-    UpdateTransferChoiceWidgets(s, (u8 *)((unsigned)(s + 0x4adc) + 0x2e0), 1, 0);
-    SetTransferMenuAction(s, 0);
-    HideTransferPromptAndRestart(s, 0, target_02205048, 0);
+    UseKeyboardButtons(scene, 0);
+    HighlightControl(scene, CENTER_FOOTER_BUTTON(scene, CENTER_BUTTON_OK), 1, 0);
+    SetOkFollowsKeyboard(scene, 0);
+    SlideToPage(scene, 0, gStep21RunFriendListPage, 0);
   }
 }

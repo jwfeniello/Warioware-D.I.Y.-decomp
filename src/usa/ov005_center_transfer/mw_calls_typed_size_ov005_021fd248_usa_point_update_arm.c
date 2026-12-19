@@ -1,71 +1,49 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ToggleTransferPanelLayout ov005_021fd248_usa_point_update
+#define ShowCaseSide ov005_021fd248_usa_point_update
 #define gSaveWorkBuffer target_021a5d24
+#define ShowCase target_02201e48
 #define DrawCaseBack target_02041490
 #define LayoutCaseView target_02041bbc
 #define SlideCaseIn target_02042694
 #define SetField2AC target_02042c20
-#define SetTransferSelectionPreview target_02201e48
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
 typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define NULL 0
+/* Fields that retail reads again each time. */
+#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((unsigned char *)(base) + (offset)))
+#define SHELF_RECORD 0x22BD4           /* scene->shelf.record */
+#define SHELF_SELECTED 0x22B84         /* scene->shelf.selected */
+extern SceneCallback gCenterSteps;
+extern CreationHeader gSaveWorkBuffer;
+void DrawCaseBack(void *, void *, void *, s32 slot);
+void LayoutCaseView(void *, unsigned int back);
+void SlideCaseIn(void *);
+void SetField2AC(void *, void *);      /* CreationCase.backSprite2AC */
+void ShowCase(void *, s32, s32, unsigned int);
 
-struct Data_ClearSaveRecordIfEnabled_arg1 {
-    u8 padding_0[165];
-    u8 field_a5;
-};
-struct Data_StartWidgetFadeOutAnimation_arg0 {
-    u8 padding_0[92];
-    u32 field_5c;
-    u32 field_60;
-    u8 padding_64[80];
-    u32 field_b4;
-    u32 field_b8;
-};
-struct Data_SetField2AC_arg0 {
-    u8 padding_0[684];
-    u32 field_2ac;
-};
-struct Data_func_ov005_021fd248_arg0 {
-    u8 padding_0[9719];
-    u8 field_25f7;
-};
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
+/* Draws the side of the case that caseTurned asks for: the back of the product
+ * loaded, with the mark of the week only for the player's own products, or the
+ * front again (ShowCase). */
+void ShowCaseSide(CenterScene *scene) {
+    void *mark;
 
-extern M2C_UNK target_02204fa0;
-extern struct Data_ClearSaveRecordIfEnabled_arg1 gSaveWorkBuffer;
-void DrawCaseBack(void *, M2C_UNK *, M2C_UNK *, s32);
-void LayoutCaseView(void *, u32);
-void SlideCaseIn(struct Data_StartWidgetFadeOutAnimation_arg0 *);
-void SetField2AC(struct Data_SetField2AC_arg0 *, void *);
-void SetTransferSelectionPreview(void *, s32, s32, u32);
-
-void ToggleTransferPanelLayout(struct Data_func_ov005_021fd248_arg0 *arg0) {
-    M2C_UNK outgoing_4;
-    M2C_UNK outgoing_0;
-    s32 temp_r1;
-    u8 *var_r1;
-
-    if (arg0->field_25f7 != 0) {
-        if (arg0->padding_0[0x25AB] != 0) {
-            var_r1 = &arg0->padding_0[0xE8] + 0x26000;
+    if (scene->caseTurned != 0) {
+        if (scene->ownShelf != 0) {
+            mark = &scene->caseSprites[35];
         } else {
-            var_r1 = NULL;
+            mark = 0;
         }
-        SetField2AC((struct Data_SetField2AC_arg0 *) (&arg0->padding_0[0x3DC] + 0x22800), var_r1);
-        DrawCaseBack(&arg0->padding_0[0x3DC] + 0x22800, (s32 *) &gSaveWorkBuffer, VOL_FIELD(arg0, s32 **, 0x22BD4), VOL_FIELD(arg0, s32 *, 0x22B84));
-        LayoutCaseView(&arg0->padding_0[0x3DC] + 0x22800, (u32) arg0->field_25f7);
-        SlideCaseIn((struct Data_StartWidgetFadeOutAnimation_arg0 *) (&arg0->padding_0[0x3DC] + 0x22800));
+        SetField2AC(&scene->packageCase, mark);
+        DrawCaseBack(&scene->packageCase, (s32 *) &gSaveWorkBuffer, VOL_FIELD(scene, s32 **, SHELF_RECORD), VOL_FIELD(scene, s32 *, SHELF_SELECTED));
+        LayoutCaseView(&scene->packageCase, (unsigned int) scene->caseTurned);
+        SlideCaseIn(&scene->packageCase);
         {
-            struct Point { s32 x, y; } point;
-            point.x = VOL_FIELD(&target_02204fa0, s32 *, 0x5E0);
-            point.y = VOL_FIELD(&target_02204fa0, s32 *, 0x5E4) - 0x70;
-            *(struct Point *)&(VOL_FIELD(arg0, s32 *, 0x22E90)) = point;
+            struct Step { s32 function, adjust; } done;
+            done.function = VOL_FIELD(&gCenterSteps, s32 *, 188 * 8);           /* OnCaseTurned */
+            done.adjust = VOL_FIELD(&gCenterSteps, s32 *, 188 * 8 + 4) - SCENE_CALLBACK_ADJUST;
+            *(struct Step *)&(VOL_FIELD(scene, s32 *, 0x22E90)) = done;         /* packageCase.onScroll */
         }
         return;
     }
-    SetTransferSelectionPreview(arg0, 1, 0, 0U);
+    ShowCase(scene, 1, 0, 0U);
 }

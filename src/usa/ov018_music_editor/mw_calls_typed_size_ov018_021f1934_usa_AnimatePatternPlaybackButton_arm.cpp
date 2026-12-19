@@ -6,14 +6,16 @@
 #define PlaySoundEffect target_02005ba4
 #define DynamicCast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
+#define gArrangementCallbacks target_0220a244
 #define GetArrayElement16 target_02088374
 #define GetAnimationFrameCount target_0204f2b4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 gTypeInfoCDisplayObject[], target_020c0588[]; /* DynamicCast type descriptors */
-extern MemberCallbackRecord target_0220a244[];
+extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* DynamicCast type descriptors */
+extern MemberCallbackRecord gArrangementCallbacks[];
 MusicWidget *DynamicCast(MusicWidget *, u8 *, u8 *, int);
 u8 *GetArrayElement16(void *, int);
 int GetAnimationFrameCount(u8 *);
@@ -43,7 +45,7 @@ void ClearMotion(u8 *),
  * table. */
 #define SET_CALLBACK(w, field, index)                                          \
   {                                                                            \
-    MemberCallbackRecord cb = target_0220a244[index];                          \
+    MemberCallbackRecord cb = gArrangementCallbacks[index];                          \
     cb.encodedThisAdjustment -= 112;                                           \
     *(MemberCallbackRecord *)&(w)->field = cb;                                 \
   }
@@ -60,7 +62,7 @@ extern "C" void AnimateArrangementUndoButton(ArrangementScene *scene, MusicWidge
   int end;
   MusicWidget *button = widget;
   if (widget)
-    button = DynamicCast(widget, gTypeInfoCDisplayObject, target_020c0588, -1);
+    button = DynamicCast(widget, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   if (scene->undoAvailable) {
     int t = DURATION(scene, ANIM_UNDO_PRESS);
     end = t + DURATION(scene, ANIM_AFTER_UNDO);

@@ -174,7 +174,7 @@ field's offset at compile time, so a wrong size fails to build.
 | ov002 | 82 KB | 223 | Shop (`CShop`, mode 4): booths for games, records and comics with their shelves, the 22 stages, the sales charts; plays or edits an item, places a shipped one. ov029 is loaded on top of it. See [game_menus.md](game_menus.md#shop-ov002-ov029). | high |
 | ov003 | 7 KB | 28 | D.I.Y. Studio (`CHouse`, mode 5): opens the Super MakerMatic 21, D.I.Y. Data and the message board; a desk calendar. See [game_menus.md](game_menus.md#diy-studio-ov003). | high |
 | ov004 | 77 KB | 163 | Company, WarioWare, Inc. (`CCompany`, mode 6): lessons, freelance graphics jobs, the assembly dojo, the brand name. See [game_menus.md](game_menus.md#company-warioware-inc-ov004). | high |
-| ov005 | 172 KB | 837 | Transfer: sending and receiving games, records and comics. Channels, queues, prompts, date checks. | medium |
+| ov005 | 172 KB | 837 | Distribution Center (`CCenter`, mode 7): exchanging creations with a DS or Wii, the Warehouse, the NinSoft Store and the friend roster. See [distribution_center.md](distribution_center.md). | high |
 | ov006 | 16 KB | 55 | Factory (`CFactory`, mode 9): name, brand, sound setting, microphone test, erase all data, the staff roll. See [game_menus.md](game_menus.md#factory-ov006). | high |
 | ov007 | 35 KB | 74 | Record room (`CRRoom`, mode 26): a jukebox of all records with banks, a playlist, shuffle and repeat. See [game_menus.md](game_menus.md#record-room-ov007). | high |
 | ov008 | 33 KB | 68 | Super MakerMatic 21 (`CStudio`, mode 3): two slots per kind for games, records and comics (new, edit, import, copy, delete), name entry, game length; opens the makers. See [game_menus.md](game_menus.md#super-makermatic-21-ov008). | high |

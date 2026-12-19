@@ -1,76 +1,79 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReplaceOwnedObject_021dfba8 ov005_021dfba8_usa_m2c_abi_sweep_sp2p4_natural
-#define CreateTransferScene ov005_021e09f0_usa_m2c_abi_sweep_sp2p4_natural
-#define ReleaseMenuLabelSprites target_021deb3c
+#define ReplaceCenterLink ov005_021dfba8_usa_m2c_abi_sweep_sp2p4_natural
+#define CreateCenterNetwork ov005_021e09f0_usa_m2c_abi_sweep_sp2p4_natural
+#define gCenterNetworkHeapMemory target_021a2bb0
+#define ReleaseScreenTilemaps target_021deb3c
 #define OperatorNew target_02002840
 #define OperatorDelete_02002878 target_02002878
 #define GetOrCreateChannelManager target_0201d754
 #define GetOrCreateTransferWorker target_02026318
 #define NNS_FndSetAllocModeForExpHeap target_02087f34
-#define LoadTransferResourceData target_021ded54
-#define DestroyTransferChannelMembers target_021dfb78
+#define ConstructCenterWork target_021ded54
+#define DestructCenterLink target_021dfb78
 #define AllocWithFlags target_02002730
 #define NNS_FndCreateExpHeapEx target_02087e84
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
-#define NULL 0
+#include "wwdiy/center.h"
+#define NETWORK_HEAP_BYTES 0x4B000
+#define CENTER_WORK_BYTES 0x15DCC
+extern int OperatorDelete_02002878();
+extern int GetOrCreateChannelManager();
+extern int GetOrCreateTransferWorker();
+extern int NNS_FndSetAllocModeForExpHeap();
+extern int target_021a2b9c;                /* the network heap's handle (AllocateSceneMemory) */
+extern int gCenterNetworkHeapMemory;                /* its memory */
+extern int ReleaseScreenTilemaps();
+extern int ConstructCenterWork();
+extern int DestructCenterLink();
+extern void *gCenterWork;
+extern void *gCenterCrateHeaders;
+int AllocWithFlags();
+int NNS_FndCreateExpHeapEx();
+void *OperatorNew();
 
-M2C_UNK OperatorDelete_02002878();
-M2C_UNK GetOrCreateChannelManager();
-M2C_UNK GetOrCreateTransferWorker();
-M2C_UNK NNS_FndSetAllocModeForExpHeap();
-extern s32 target_021a2b9c;
-extern s32 target_021a2bb0;
-extern s32 ReleaseMenuLabelSprites();
-extern s32 LoadTransferResourceData();
-extern s32 DestroyTransferChannelMembers();
-extern void *target_021a2b90;
-extern void *target_021a2bb8;
-s32 AllocWithFlags();
-s32 NNS_FndCreateExpHeapEx();
-void * OperatorNew();
+/* Stores a CenterLink in its holder and deletes the one before. */
+void ReplaceCenterLink(void **holder, void *link) {
+    void *old;
 
-void ReplaceOwnedObject_021dfba8(void **arg0, void *arg1) {
-    void *temp_r4;
-
-    temp_r4 = *arg0;
-    if (temp_r4 == arg1) {
+    old = *holder;
+    if (old == link) {
         return;
     }
-    if (temp_r4 != NULL) {
-        DestroyTransferChannelMembers(temp_r4);
-        OperatorDelete_02002878(temp_r4);
+    if (old != 0) {
+        DestructCenterLink(old);
+        OperatorDelete_02002878(old);
     }
-    *arg0 = arg1;
+    *holder = link;
 }
 
-void CreateTransferScene(void) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    void *var_r0;
+/* Called by the scene factory before it builds CCenter: makes what outlives
+ * the screen while a product is tried, unless it is still there: the local
+ * wireless manager (gMpMgr), the Wi-Fi worker, gCenterWork, the headers of
+ * a crate and the heap of the network libraries. */
+void CreateCenterNetwork(void) {
+    int memory;
+    int heap;
+    void *work;
 
-    ReleaseMenuLabelSprites();
+    ReleaseScreenTilemaps();
     GetOrCreateChannelManager();
     GetOrCreateTransferWorker();
-    if (target_021a2b90 == NULL) {
-        var_r0 = OperatorNew(0x15DCC);
-        if (var_r0 != NULL) {
-            var_r0 = LoadTransferResourceData();
+    if (gCenterWork == 0) {
+        work = OperatorNew(CENTER_WORK_BYTES);
+        if (work != 0) {
+            work = ConstructCenterWork();
         }
-        target_021a2b90 = var_r0;
+        gCenterWork = work;
     }
-    if (target_021a2bb8 == NULL) {
-        target_021a2bb8 = OperatorNew(0x600);
+    if (gCenterCrateHeaders == 0) {
+        gCenterCrateHeaders = OperatorNew(CENTER_CRATE_HEADERS_SIZE);
     }
-    if (target_021a2bb0 == 0) {
-        temp_r0 = AllocWithFlags(0x4B000, 0);
-        target_021a2bb0 = temp_r0;
-        temp_r0_2 = NNS_FndCreateExpHeapEx(temp_r0, 0x4B000, 0);
-        target_021a2b9c = temp_r0_2;
-        NNS_FndSetAllocModeForExpHeap(temp_r0_2, 1);
+    if (gCenterNetworkHeapMemory == 0) {
+        memory = AllocWithFlags(NETWORK_HEAP_BYTES, 0);
+        gCenterNetworkHeapMemory = memory;
+        heap = NNS_FndCreateExpHeapEx(memory, NETWORK_HEAP_BYTES, 0);
+        target_021a2b9c = heap;
+        NNS_FndSetAllocModeForExpHeap(heap, 1);
     }
-    ReleaseMenuLabelSprites();
+    ReleaseScreenTilemaps();
 }
-

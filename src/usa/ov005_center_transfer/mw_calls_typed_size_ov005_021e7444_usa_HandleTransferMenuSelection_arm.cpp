@@ -1,68 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleTransferMenuSelection ov005_021e7444_usa_HandleTransferMenuSelection
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowMenuTransferMessage target_021e7218
-#define OpenMenuTransferPrompt target_021e7ab0
+#define HandleRequestAnswer ov005_021e7444_usa_HandleTransferMenuSelection
+#define ShowPartnerWasFirst target_021e7218
+#define BeginReceiving target_021e7ab0
+#define ReadPartnerCommand target_021e5a34
 #define SetMessageArg target_0200c250
+#define GetLoadedTitle target_02202524
 #define ExpandTextMarkers target_0200c084
-#define ReadTransferSelectionAndReply target_021e5a34
-#define GetTransferMessageBuffer target_02202524
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define CloseTransferDialog target_021ff514
-#define StopSoundEffect target_02005bb0
-#define ShowTransferErrorIndicator target_021fb020
-#define IsTransferReceiveModeActive target_021ea9f4
-#define GetTransferChannelStatus target_021ff998
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define ShowWindowText target_021fcb2c
 #define ShowPromptSingleA target_02038514
 #define gNoCallback target_020bfc00
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02205120;
-void ShowMenuTransferMessage(u8 *), OpenMenuTransferPrompt(u8 *),
-    SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    CloseTransferDialog(u8 *, int), StopSoundEffect(u8 *, int),
-    ShowTransferErrorIndicator(u8 *);
-int ReadTransferSelectionAndReply(u8 *, int), GetTransferMessageBuffer(u8 *, int),
-    IsTransferReceiveModeActive(u8 *), GetTransferChannelStatus(u8 *);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void HandleTransferMenuSelection(u8 *s) {
-  if (s[0x25ad])
-    ShowMenuTransferMessage(s);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kResumeExchangeShelfStep gCenterSteps[494]  /* 021e7564 */
+extern "C" void ShowPartnerWasFirst(CenterScene *), BeginReceiving(CenterScene *);
+
+/* "Waiting for reply..." has closed: yes starts receiving, no gives "You
+ * couldn't receive {11}." */
+extern "C" void HandleRequestAnswer(CenterScene *scene) {
+  if (scene->requestOpen)
+    ShowPartnerWasFirst(scene);
   else {
-    switch (ReadTransferSelectionAndReply(*(u8 **)(s + 0x28e7c), 1)) {
-    case 3:
-      OpenMenuTransferPrompt(s);
+    switch ((int)ReadPartnerCommand(scene->link, 1)) {
+    case CENTER_LINK_YES:
+      BeginReceiving(scene);
       break;
-    case 4: {
-      SetMessageArg(s + 0x28cc8, 11,
-                      GetTransferMessageBuffer(s, *(int *)(s + 0x25b8)));
-      ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, 0x7008a));
-      ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
-      MemberCallbackRecord cb = target_02204fa0[494];
-      cb.encodedThisAdjustment -= 112;
-      ShowPromptSingleA(s, cb, gNoCallback);
-      s[0x264c] &= ~128;
+    case CENTER_LINK_NO: {
+      SetMessageArg(&scene->textBuffer, 11, GetLoadedTitle(scene, scene->productKind));
+      ExpandTextMarkers(&scene->textBuffer, GetMessageString(gMessageBank, CENTER_MESSAGE(0x8a)));
+      ShowWindowText(scene, scene->textBuffer.text, &scene->control28610, &scene->baseWindow1);
+      SceneCallback onOk = kResumeExchangeShelfStep;
+      onOk.adjust -= SCENE_CALLBACK_ADJUST;
+      ShowPromptSingleA(scene, onOk, gNoCallback);
+      scene->root.flags &= ~SCENE_CONTROL_LOCKED;
       break;
     }
     }

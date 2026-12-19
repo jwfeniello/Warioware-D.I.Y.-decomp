@@ -1,27 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferPromptIfReady ov005_021ecc98_usa_m2c
-#define SetTransferSlotEnabled target_0220185c
-#define ResetTransferWidgetsAndRefresh target_021ff318
+#define PressCrateFriendTab ov005_021ecc98_usa_m2c
+#define SetFooterButton target_0220185c
+#define SelectFriendPage target_021ff318
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/center.h"
+void SetFooterButton();
+extern int gCenterFriendRow;
+int SelectFriendPage();
 
- SetTransferSlotEnabled();
-extern s32 target_021a2b84;
-s32 ResetTransferWidgetsAndRefresh();
+/* A page tab of the friends' crates (1, 6, 11 ... 46) was pressed: OK waits
+ * until a friend is chosen again. */
+void PressCrateFriendTab(CenterScene *scene, MenuSprite *tab) {
+    int chosen;
 
-void UpdateTransferPromptIfReady(void *arg0, s32 arg1) {
-    M2C_UNK var_r2;
-
-    if (ResetTransferWidgetsAndRefresh(arg0, arg1, 0) == 0) {
+    if (SelectFriendPage(scene, tab, 0) == 0) {
         return;
     }
-    if ((s32) target_021a2b84 >= 0) {
-        var_r2 = 1;
+    if (gCenterFriendRow >= 0) {
+        chosen = 1;
     } else {
-        var_r2 = 0;
+        chosen = 0;
     }
-    SetTransferSlotEnabled(arg0, 2, var_r2, 0);
+    SetFooterButton(scene, CENTER_BUTTON_OK, chosen, 0);
 }
-

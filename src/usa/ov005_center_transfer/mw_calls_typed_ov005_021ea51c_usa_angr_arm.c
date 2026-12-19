@@ -1,21 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferSubMode2 ov005_021ea51c_usa_angr
-#define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
+#define SelectWfcSettingsCard ov005_021ea51c_usa_angr
+#define HighlightWfcCard target_021ea6ac
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_calls.h"
+extern void HighlightWfcCard(CenterScene *scene, MenuSprite *card);
 
-typedef _Bool bool;
-typedef struct st_21ea51c_0 {
-    char padding_0[9708];
-    unsigned int field_25ec;
-} st_21ea51c_0;
-
-extern void ShowTransferSelectionDialog_021ea6ac(void *, void *);
-
-void SetTransferSubMode2(st_21ea51c_0 *a0, void* a1)
+/* The card "WFC Settings". */
+void SelectWfcSettingsCard(CenterScene *scene, MenuSprite *card)
 {
-    a0->field_25ec = 2;
-    ShowTransferSelectionDialog_021ea6ac(a0, a1);
+    scene->wfcChoice = CENTER_WFC_SETTINGS;
+    HighlightWfcCard(scene, card);
     return;
 }
-

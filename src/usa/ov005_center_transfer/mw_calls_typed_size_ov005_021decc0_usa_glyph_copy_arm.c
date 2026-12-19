@@ -1,44 +1,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FormatTransferMessageText ov005_021decc0_usa_glyph_copy
-#define GetTransferContext_020263b8 target_020263b8
+#define FormatFriendCodeText ov005_021decc0_usa_glyph_copy
 #define CallAndReturnNonZero target_020265e0
+#define GetTransferContext_020263b8 target_020263b8
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#define FRIEND_CODE_DIGITS 12
+extern int *GetTransferContext_020263b8();
+extern int CallAndReturnNonZero();
+extern signed char *GetMessageString();
+extern unsigned char gMessageBank[];
 
-typedef int bool;
-extern M2C_UNK * GetTransferContext_020263b8();
-extern s32 CallAndReturnNonZero();
-extern s8 * GetMessageString();
-extern u8 gMessageBank[];
-
-void FormatTransferMessageText(signed char *arg0,int arg1,int arg2)
-
+/* Writes a friend key (64 bits, in two words) as the 12 full-width digits
+ * of a friend code; message 0x1F holds the digits, three bytes each.
+ * CallAndReturnNonZero probably prints the key in ASCII. */
+void FormatFriendCodeText(signed char *text, int keyLow, int keyHigh)
 {
-  char cVar1;
-  signed char *puVar2;
-  int iVar3;
-  int iVar4;
-  char acStack_28 [16];
-  
-  puVar2 = (signed char *)GetMessageString(((u32)gMessageBank),0x1f);
+  char digit;
+  signed char *wideDigits;
+  int i;
+  int byte;
+  char code[16];
+
+  wideDigits = (signed char *)GetMessageString(((unsigned int)gMessageBank), 0x1f);
   GetTransferContext_020263b8();
-  CallAndReturnNonZero((int)acStack_28,arg1,arg2);
-  iVar3 = 0;
+  CallAndReturnNonZero((int)code, keyLow, keyHigh);
+  i = 0;
   do {
-    cVar1 = acStack_28[iVar3];
-    iVar4 = 0;
+    digit = code[i];
+    byte = 0;
     do {
-      arg0[iVar4 + iVar3 * 3] = puVar2[iVar4 + (cVar1 + -0x30) * 3];
-      iVar4 = iVar4 + 1;
-    } while (iVar4 < 3);
-    iVar3 = iVar3 + 1;
-  } while (iVar3 < 0xc);
-  arg0[0x24] = 0;
+      text[byte + i * 3] = wideDigits[byte + (digit + -'0') * 3];
+      byte = byte + 1;
+    } while (byte < 3);
+    i = i + 1;
+  } while (i < FRIEND_CODE_DIGITS);
+  text[FRIEND_CODE_DIGITS * 3] = 0;
   return;
 }

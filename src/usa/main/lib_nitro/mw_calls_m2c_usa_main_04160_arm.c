@@ -9,7 +9,7 @@
 #define CallIfNotReady main_0209d3b4_usa_m2c
 #define SendCommand11 main_0209cd18_usa_m2c
 #define SetGlobalField2C main_0209cce0_usa_m2c
-#define InitPxiSubsystemOnce main_0209c4ac_usa_m2c
+#define RTC_Init main_0209c4ac_usa_m2c
 #define WaitRtcCommand_c518 main_0209c588_usa_m2c
 #define SVC_WaitByLoop target_02094bdc
 #define WaitWhileBusy_0209ccf0 target_0209ccf0
@@ -119,7 +119,7 @@ void SetGlobalField2C(s32 arg0) {
     M2C_FIELD(&target_021d66f8, s32 *, 0x2C) = arg0;
 }
 
-void InitPxiSubsystemOnce(void) {
+void RTC_Init(void) {
     if (M2C_FIELD(&target_021d66f8, u16 *, 0) != 0) {
         return;
     }

@@ -1,21 +1,17 @@
+/* Writes the lowest `count` decimal digits of a number, the ones first. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SplitNumberIntoDigits ov005_021de7d4_usa_typed
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-
 extern int _s32_div_f();
-
-void  SplitNumberIntoDigits(void *a1, unsigned int a2, unsigned int a3)
+void SplitNumberIntoDigits(void *digits, unsigned int count, unsigned int number)
 {
-  unsigned int i; 
-  unsigned int v7; 
-
-  for ( i = 0; i < a2; ++i )
-  {
-    v7 = _s32_div_f(a3, 10);
-    *((u32 *)a1 + i) = a3 - 10 * v7;
-    a3 = v7;
+  unsigned int i;
+  unsigned int rest;
+  for (i = 0; i < count; ++i) {
+    /* called as an external function: `/` compiles to another routine */
+    rest = _s32_div_f(number, 10);
+    *((unsigned int *)digits + i) = number - 10 * rest;
+    number = rest;
   }
 }
-

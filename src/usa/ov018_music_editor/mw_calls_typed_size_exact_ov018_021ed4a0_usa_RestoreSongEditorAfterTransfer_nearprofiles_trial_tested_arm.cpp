@@ -17,6 +17,7 @@
 #define MoveArrangementPlaybackToSlot target_021f6550
 #define SelectArrangementSlot target_021f6df4
 #define gNoCallback target_020bfc00
+#define gArrangementCallbacks target_0220a244
 #define IsPatternInUse target_021ed3c8
 #define ShowPromptSingleA target_02038514
 #define MemCopyAsm target_020956d8
@@ -48,7 +49,7 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
 extern Binding gNoCallback;          /* empty callback */
-extern Action target_0220a244[];         /* the arrangement scene's callback table */
+extern Action gArrangementCallbacks[];         /* the arrangement scene's callback table */
 extern u8 target_021a2b6b, *target_021a2c08, *target_021a2c20;
 extern MusicSong *gArrangementOwnSong, *gMusicSong;
 extern u8 gMessageBank[], gSaveWorkBuffer[], gShopGameSong[], gShopRecordSong[], gSaveManagerHigh[],
@@ -167,7 +168,7 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(ArrangementScene *scene)
     }
   } else if (showPrompt != 0) {
     SizePromptToText(scene, &scene->images[0], GetMessageString(gMessageBank, 0x160002), 0x220, 1U, 0xB, 0xC, 0x14);
-    ShowPromptSingleA(scene, static_cast<Binding>(target_0220a244[83]), gNoCallback);
+    ShowPromptSingleA(scene, static_cast<Binding>(gArrangementCallbacks[83]), gNoCallback);
     PlaySoundEffect(&scene->soundEffects, 35);
     scene->listA834.flags |= 0x80;
     ClearMotion(scene->widgetsCADC[0].motion);

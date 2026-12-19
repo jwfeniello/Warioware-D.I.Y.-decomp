@@ -1,43 +1,36 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferPromptMessage ov005_021e7924_usa_coord_pairs
-#define gMessageBank target_021a2760
-#define GetMessageString target_0200c3cc
-#define SelectTransferDialogSprites target_021fc8ec
-#define ShowTransferMenuPrompt target_021fcb2c
-#define RequestTransferChannelItem target_021ff748
+#define GiveProduct ov005_021e7924_usa_coord_pairs
+#define gCenterStepSendProductKind target_02205ec0
 #define ShowPromptPlain target_020386ec_a296093163
-#define StartTransferPromptAction target_021fc26c_a3935904891
+#define StartLinkStep target_021fc26c_a3935904891
+#define SendLinkCommand target_021ff748
+#define ShowCarriers target_021fc8ec
+#define ShowWindowText target_021fcb2c
+#define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_02205ec0;
-extern s32 gMessageBank;
-s8 * GetMessageString(M2C_UNK *, s32);
-void * SelectTransferDialogSprites(void *, u32);
-void ShowTransferMenuPrompt(void *, s8 *, void *, void *);
-void RequestTransferChannelItem(void *, s8);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepSendProductKind;
+extern void ShowPromptPlain(CenterScene *scene, void *control, SceneCallback onClose);
+extern void StartLinkStep(CenterScene *scene, SceneCallback step);
+#define kReturnToShelfAfterGiving gCenterSteps[485]  /* 021e7a1c */
+#define kSendProductKind gCenterStepSendProductKind  /* 021e6d28 */
 
-void ShowTransferPromptMessage(void *arg0) {
-    extern void ShowPromptPlain(void *, void *, Copy2);
-    extern void StartTransferPromptAction(void *, Copy2);
-    Copy2 local_0_2;
+/* "Send {11}?" answered yes: tells the partner and sends the product he
+ * asked for, "Transmitting... Please wait." */
+void GiveProduct(CenterScene *scene) {
+    SceneCallback onClose;
+    MenuSprite *carrier;
 
-    void *temp_r5;
-
-    M2C_FIELD(arg0, s8 *, 0x25DE) = 1;
-    RequestTransferChannelItem(arg0, 3);
-    temp_r5 = SelectTransferDialogSprites(arg0, 2U);
-    ShowTransferMenuPrompt(arg0, GetMessageString(&gMessageBank, 0x70048), temp_r5, arg0 + 0x28B4C);
-    local_0_2 = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xF28);
-    local_0_2.word[1] = local_0_2.word[1] - 0x70;
-    ShowPromptPlain(arg0, temp_r5, local_0_2);
-    M2C_FIELD(arg0, s8 *, 0x25B4) = 1;
-    StartTransferPromptAction(arg0, M2C_FIELD(&target_02205ec0, const Copy2 *, 0x0));
+    scene->shelfActive = 1;
+    SendLinkCommand(scene, CENTER_LINK_YES);
+    carrier = ShowCarriers(scene, CENTER_CARRIER_DS_OUT);
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x48)), carrier, &scene->baseWindow1);
+    onClose = kReturnToShelfAfterGiving;
+    onClose.words[1] = onClose.words[1] - SCENE_CALLBACK_ADJUST;
+    ShowPromptPlain(scene, carrier, onClose);
+    scene->answeringRequest = 1;
+    StartLinkStep(scene, kSendProductKind);
 }

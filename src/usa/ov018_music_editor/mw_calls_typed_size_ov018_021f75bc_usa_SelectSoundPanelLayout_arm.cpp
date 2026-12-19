@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetArrangementButtonsEnabled ov018_021f75bc_usa_SelectSoundPanelLayout
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gArrangementCallbacks target_0220a244
 #define gNoCallback target_020bfc00
 /* NAMES END */
 #include "generated/ov018_sound_panel.h"
@@ -20,15 +21,15 @@ extern "C" void SetArrangementButtonsEnabled(ArrangementScene *scene, int enable
   if (enabled) {
     SetSpriteAnimationIndex(scene->widgetsA90C[1].image, 152);
     {
-      MemberCallbackRecord p = {target_0220a244[46].functionAddress,
-                                target_0220a244[46].encodedThisAdjustment -
+      MemberCallbackRecord p = {gArrangementCallbacks[46].functionAddress,
+                                gArrangementCallbacks[46].encodedThisAdjustment -
                                     112};
       *(MemberCallbackRecord *)&scene->widgetsA90C[1].callback6C = p;
     }
     SetSpriteAnimationIndex(scene->widgetsA90C[0].image, 155);
     {
-      MemberCallbackRecord p = {target_0220a244[21].functionAddress,
-                                target_0220a244[21].encodedThisAdjustment -
+      MemberCallbackRecord p = {gArrangementCallbacks[21].functionAddress,
+                                gArrangementCallbacks[21].encodedThisAdjustment -
                                     112};
       *(MemberCallbackRecord *)&scene->widgetsA90C[0].callback6C = p;
     }

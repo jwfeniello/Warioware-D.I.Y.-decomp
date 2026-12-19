@@ -22,7 +22,7 @@
 #define HideScoreControlsWhileBusy target_021eb444
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define SetControlVisibility target_0200ea20
-#define AnimatePromptText target_0203956c
+#define ShowTimedBarText target_0203956c
 #define ClearMotion target_0200d814
 #define CopySoundTrackIcon target_021dee6c
 #define PlaySoundEffect target_02005ba4
@@ -49,7 +49,7 @@ void UpdateTrackSelectorSprite(NoteEditor *), ShowTrackSelectionControls(NoteEdi
     SetMusicCursorPosition(NoteEditor *), UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *),
     UpdateTrackIndicatorSprite(NoteEditor *), HideScoreControlsWhileBusy(NoteEditor *),
     NNS_SndPlayerStopSeqByPlayerNo(int, int), SetControlVisibility(void *, int),
-    AnimatePromptText(NoteEditor *, int, int), SetSpriteAnimationIndex(u8 *, short),
+    ShowTimedBarText(NoteEditor *, int, int), SetSpriteAnimationIndex(u8 *, short),
     ClearMotion(u8 *),
     PushShownMotionKeyframe(u8 *, unsigned short, short, short, short, int),
     CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *), PlaySoundEffect(MusicSound *, int);
@@ -80,7 +80,7 @@ extern "C" void SelectMusicEditorTrack(NoteEditor *editor, int track) {
     for (int i = 0; i < 5; ++i)
       SetControlVisibility(&editor->overview[44 + i], 0);
   }
-  AnimatePromptText(editor, GetMessageString(gMessageBank, TRACK_MESSAGE + track), 0);
+  ShowTimedBarText(editor, GetMessageString(gMessageBank, TRACK_MESSAGE + track), 0);
   ((F *)&editor->toolButtons[NOTE_TOOL_MICROPHONE].widget.motionFlags)->low = track != MUSIC_RHYTHM_TRACK;
   ((F *)&editor->toolButtons[NOTE_TOOL_MICROPHONE].widget.flags)->high = track == MUSIC_RHYTHM_TRACK;
   /* The image address is added after indexing; drumIcons[i].image

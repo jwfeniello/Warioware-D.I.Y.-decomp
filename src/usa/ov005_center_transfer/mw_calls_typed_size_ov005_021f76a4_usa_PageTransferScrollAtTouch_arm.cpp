@@ -1,70 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PageTransferScrollAtTouch ov005_021f76a4_usa_PageTransferScrollAtTouch
-#define SelectTransferScrollTarget target_021f37a0
+#define PressStoreScrollTrack ov005_021f76a4_usa_PageTransferScrollAtTouch
+#define ScrollStoreList target_021f37a0
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define PositionTransferScrollRows target_021f6f20
-#define ClampInt_021f384c target_021f384c
-#define PlaySoundEffect target_02005ba4
-#define StopSoundEffect target_02005bb0
-#define IsTransferRecordScrolling target_021f2d08
+#define gCenterStoreRows target_02203af8
 /* NAMES END */
-typedef unsigned char u8;
-struct Scroll {
-  int mode, visible, from, to, item, offset, frame, repeat;
-  u8 pad[0x34 - 32];
-  int count, total;
-  u8 rest[0xa0 - 0x3c];
-  int size, segments, origins[9], range, x, y, origin;
-  u8 idle;
-};
-struct State {
-  u8 pad[0xf64];
-  Scroll list;
-};
+#include "wwdiy/center.h"
+#define REPEAT_FRAMES 16
 extern "C" {
-extern State *target_021a2b90;
-extern signed char target_02203af0[];
-void PositionTransferScrollRows(u8 *);
-}
-extern "C" {
+extern CenterWork *gCenterWork;
 extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
-void ClampInt_021f384c(int *, int, int), PlaySoundEffect(void *, int),
-    StopSoundEffect(void *, int);
-}
-#include "generated/member_callback.h"
-typedef MemberCallbackRecord CB;
-extern "C" {
-extern CB target_02204fa0[];
-extern signed char target_02203af8[];
-int IsTransferRecordScrolling(u8 *), SelectTransferScrollTarget(u8 *, void *, int);
+extern SceneCallback gCenterSteps[];
+extern signed char gCenterStoreRows[]; /* rows of a shelf shown: {3, 3, 2} */
+int ScrollStoreList(CenterScene *, void *button, int row);
 }
 
-extern "C" void PageTransferScrollAtTouch(u8 *s, u8 *w) {
-  State *state = target_021a2b90;
-  Scroll *p = &state->list;
-  int y = GetTouchPosition(gTouchInput)[1];
-  int top = *(short *)(s + 0x13b82), bottom = *(short *)(s + 0x13cf2);
-  {
-    CB cb = target_02204fa0[159];
-    cb.encodedThisAdjustment -= 112;
-    *(CB *)(w + 0x74) = cb;
-  }
-  {
-    CB cb = target_02204fa0[41];
-    cb.encodedThisAdjustment -= 112;
-    *(CB *)(w + 0x7c) = cb;
-  }
-  {
-    CB cb = target_02204fa0[157];
-    cb.encodedThisAdjustment -= 112;
-    *(CB *)(w + 0x5c) = cb;
-  }
-  int step = target_02203af8[state->list.mode];
-  if (y < top)
-    SelectTransferScrollTarget(s, 0, p->visible - step);
-  else if (y > bottom)
-    SelectTransferScrollTarget(s, 0, p->visible + step);
-  p->repeat = 16;
+/* The track of the scroll bar was touched: scrolls a screenful up when the
+ * touch is above the thumb, down when it is below, and again while held. */
+extern "C" void PressStoreScrollTrack(CenterScene *scene, MenuSprite *track) {
+    CenterWork *work = gCenterWork;
+    CenterStore *store = &work->store;
+    int y = GetTouchPosition(gTouchInput)[1];
+    int top = scene->storeSprites[CENTER_STORE_THUMB_TOP].y,
+        bottom = scene->storeSprites[CENTER_STORE_THUMB_BOTTOM].y;
+    {
+        SceneCallback onRelease = gCenterSteps[CENTER_STEP_RELEASE_STORE_SCROLL_TRACK_2];
+        onRelease.adjust -= SCENE_CALLBACK_ADJUST;
+        track->release = onRelease;
+    }
+    {
+        SceneCallback onLeave = gCenterSteps[CENTER_STEP_RELEASE_STORE_SCROLL_TRACK];
+        onLeave.adjust -= SCENE_CALLBACK_ADJUST;
+        track->leave = onLeave;
+    }
+    {
+        SceneCallback step = gCenterSteps[CENTER_STEP_REPEAT_STORE_TRACK_PAGE];
+        step.adjust -= SCENE_CALLBACK_ADJUST;
+        track->step = step;
+    }
+    int page = gCenterStoreRows[work->store.tab];
+    if (y < top)
+        ScrollStoreList(scene, 0, store->row - page);
+    else if (y > bottom)
+        ScrollStoreList(scene, 0, store->row + page);
+    store->repeatTimer = REPEAT_FRAMES;
 }

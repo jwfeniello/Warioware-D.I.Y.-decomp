@@ -6,6 +6,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 
 #include "generated/ov018_sound_panel.h"
@@ -24,7 +25,7 @@ void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, in
 /* Entry `index` of the arrangement scene's callback table, adjusted to the
  * scene's base at 0x38. */
 static inline MemberCallbackRecord panelCallback(int index) {
-  MemberCallbackRecord p = target_0220a244[index];
+  MemberCallbackRecord p = gArrangementCallbacks[index];
   p.encodedThisAdjustment -= 112;
   return p;
 }

@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseArrangementInstrumentPicker ov018_021f2d5c_usa_RefreshSoundColumnPreview
+#define gSongSettingsLayout target_0220ad1c
 #define MoveDisplayObjectTo target_0200f084
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 extern "C" {
 /* Layout records of songSettings (same format as the table at 0220b5dc). */
-extern const ArrangementLayout target_0220ad1c[];
+extern const ArrangementLayout gSongSettingsLayout[];
 void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(MusicWidget *, int),
     MoveDisplayObjectTo(MusicWidget *, short, short, int, int);
 }
@@ -51,7 +52,7 @@ extern "C" void CloseArrangementInstrumentPicker(ArrangementScene *scene) {
   SetSpriteAnimationIndex(scene->widgetsCE94[10].image, ANIM_MARKER_OFF);
   scene->widgetsCE94[10].y = 110;
   SetControlVisibility(&scene->widgetsA90C[3], 0);
-  short y = target_0220ad1c[1].y, x = target_0220ad1c[1].x;
+  short y = gSongSettingsLayout[1].y, x = gSongSettingsLayout[1].x;
   MoveDisplayObjectTo(&scene->widgetsA90C[2], x, y + 32, 8, 4);
   MoveDisplayObjectTo(&scene->songSettings[1], x, y, 8, 4);
   same = 1;

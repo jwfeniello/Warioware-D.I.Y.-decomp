@@ -1,57 +1,57 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HasValidTransferSelection ov005_021fff88_usa_context
-#define IsTransferStateReady ov005_02200448_usa_context
-#define IsTransferDateValid ov005_02201504_usa_context
+#define HasLinkError ov005_021fff88_usa_context
+#define HasWifiRequestFailed ov005_02200448_usa_context
+#define IsDateReached ov005_02201504_usa_context
 #define GetTransferContext_020263b8 target_020263b8
 #define IsTransferStateAReady target_020264ac
 #define Transfer_GetByte31E7 target_02026714
 #define Transfer_GetByte31F7 target_020267f0
 #define CompareDates target_021de788
-#define GetTransferChannelStatus target_021ff998
+#define GetLinkErrorMessage target_021ff998
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
 
  GetTransferContext_020263b8();
-extern s32 IsTransferStateAReady();
-extern s32 Transfer_GetByte31E7();
-extern s32 Transfer_GetByte31F7();
-extern s32 CompareDates();
-extern s32 GetTransferChannelStatus();
-extern u8 *target_021a2b90;
+extern int IsTransferStateAReady();    /* the worker reports an error */
+extern int Transfer_GetByte31E7();     /* statusNdFailed */
+extern int Transfer_GetByte31F7();     /* statusStorageFailed */
+extern int CompareDates();             /* year, month, day, year, month, day: 1 if the first is earlier, 0, -1 */
+extern int GetLinkErrorMessage();
+extern unsigned char *gCenterWork;
 
-s32 HasValidTransferSelection(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x28E81) == 0) {
+/* Whether the link is watched and has an error: steps then stop working. */
+int HasLinkError(CenterScene *scene) {
+    if (scene->watchesLink == 0) {
         return 0;
     }
-    if (GetTransferChannelStatus(arg0) >= 0) {
+    if (GetLinkErrorMessage(scene) >= 0) {
         return 1;
     }
     return 0;
 }
 
-s32 IsTransferStateReady(void *arg0, s32 arg1, s32 arg2) {
-    void **temp_r0;
+/* Whether something failed on Nintendo WFC: the connection, a storage request
+ * (`storage`) or a download (`download`). */
+int HasWifiRequestFailed(CenterScene *scene, int storage, int download) {
+    void **worker;
 
-    temp_r0 = (void **) GetTransferContext_020263b8();
-    if (IsTransferStateAReady(temp_r0) != 0) {
+    worker = (void **) GetTransferContext_020263b8();
+    if (IsTransferStateAReady(worker) != 0) {
         return 1;
     }
-    if ((arg1 != 0) && (Transfer_GetByte31F7((s32) temp_r0) != 0)) {
+    if ((storage != 0) && (Transfer_GetByte31F7((int) worker) != 0)) {
         return 1;
     }
-    if ((arg2 != 0) && (Transfer_GetByte31E7(temp_r0) != 0)) {
+    if ((download != 0) && (Transfer_GetByte31E7(worker) != 0)) {
         return 1;
     }
     return 0;
 }
 
-s32 IsTransferDateValid(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (CompareDates(arg1, arg2, arg3, M2C_FIELD(target_021a2b90, s32 *, 0x754) + 0x7D0, M2C_FIELD(target_021a2b90, s32 *, 0x758), M2C_FIELD(target_021a2b90, s32 *, 0x75C)) >= 0) {
+/* Whether the day given has come, by the server's clock. */
+int IsDateReached(int scene, int year, int month, int day) {
+    if (CompareDates(year, month, day, CENTER_WIFI->date.year + CENTER_YEAR_BASE, CENTER_WIFI->date.month, CENTER_WIFI->date.day) >= 0) {
         return 1;
     }
     return 0;
 }
-

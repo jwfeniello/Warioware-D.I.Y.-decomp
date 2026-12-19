@@ -41,7 +41,7 @@ struct CallTable20 {
     virtual int method17();
     virtual int method18();
     virtual int method19();
-    virtual int method20();
+    virtual int releaseResources();
 };
 
 struct CallTable9 {
@@ -54,7 +54,7 @@ struct CallTable9 {
     virtual int method6();
     virtual int method7();
     virtual int method8();
-    virtual int method9();
+    virtual int releaseChildren();
 };
 
 /* Frees what the setup loaded: the scene base's resources, the two
@@ -73,8 +73,8 @@ extern "C" void ReleaseShipScreenResources(ShipScreen *ship) {
         i += 1;
     } while (i < SHIP_TILEMAPS);
     ReleaseTileBuffer(&ship->windowTilemap);
-    ((CallTable20 *)&ship->packageCase)->method20();
-    ((CallTable9 *)&ship->base.control)->method9();
+    ((CallTable20 *)&ship->packageCase)->releaseResources();
+    ((CallTable9 *)&ship->base.control)->releaseChildren();
     if (ship->sprites[0].files[0] != 0) {
         FreeHeapLocked(ship->sprites[0].files[0]);
         ship->sprites[0].files[0] = 0;

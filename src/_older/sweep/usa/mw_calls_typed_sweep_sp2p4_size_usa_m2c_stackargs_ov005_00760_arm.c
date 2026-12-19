@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MoveTransferPromptCursor ov005_022026f8_usa_m2c_stackargs_sweep_sp2p4_byte_s
+#define MoveSelectionMark ov005_022026f8_usa_m2c_stackargs_sweep_sp2p4_byte_s
 #define SetControlVisibility target_0200ea20
 #define PlaceDisplayObject target_0200ef44
 #define MoveDisplayObjectTo target_0200f084
@@ -17,7 +17,7 @@ void SetControlVisibility(void *, s32);
 void PlaceDisplayObject(void *, s16, s16);
 void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
 
-void MoveTransferPromptCursor(void *arg0, void *arg1, s32 arg2) {
+void MoveSelectionMark(void *arg0, void *arg1, s32 arg2) {
     u8 outgoing_0;
     s32 temp_r4;
 

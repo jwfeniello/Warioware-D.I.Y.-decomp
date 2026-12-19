@@ -1,56 +1,46 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferButtonDialog ov005_021e68d8_usa_m2c_bulk_sweep_sp2p4_value_0_s
-#define SetTransferSlotEnabled target_0220185c
-#define SetTransferPanelCallback target_021fbcd8
-#define SetTransferDialogText target_021fc71c
-#define SetTransferSelectionAnimation target_021fce78
-#define SetTransferSelectionControlVisibility target_02201cac
-#define StartTransferPromptAnimation target_02202800
-#define gMessageBank target_021a2760
-#define GetMessageString target_0200c3cc
-#define ConfigureSceneCallbacks_021e6860 target_021e6860
+#define ReturnToExchangeShelf ov005_021e68d8_usa_m2c_bulk_sweep_sp2p4_value_0_s
+#define SetFooterButton target_0220185c
 #define gNoCallback target_020bfc00_a902
+#define ResumeExchangeShelf target_021e6860
+#define StartCenterFadeIn target_02202800
+#define SetPage target_021fbcd8
+#define OpenShelf target_021fcbf4
+#define SelectKindTab target_021fce78
+#define ShowCaseTurnButton target_02201cac
+#define ShowHint target_021fc71c
+#define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK SetTransferPanelCallback();
-M2C_UNK SetTransferDialogText();
-M2C_UNK target_021fcbf4();
-M2C_UNK SetTransferSelectionAnimation();
-M2C_UNK SetTransferSlotEnabled();
-M2C_UNK SetTransferSelectionControlVisibility();
-M2C_UNK StartTransferPromptAnimation();
-extern M2C_UNK gMessageBank;
-s32 GetMessageString();
-void ConfigureSceneCallbacks_021e6860();
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback target_02205668_a902;
+extern SceneCallback gNoCallback;
+#define kShowBoxChoice target_02205668_a902  /* 021e5630 */
+void ResumeExchangeShelf();
 
-void ShowTransferButtonDialog(void *arg0) {
-    extern const Copy2 gNoCallback;
-    extern const Copy2 target_02205668_a902;
-    s32 var_r1;
+/* After an exchange: back to the box choice when the partner's command came
+ * there, else to the shelf with the kind and slot it showed before. */
+void ReturnToExchangeShelf(CenterScene *scene) {
+    int message;
 
-    StartTransferPromptAnimation(arg0, gNoCallback);
-    SetTransferSlotEnabled(arg0, 1, 1, 1);
-    SetTransferSlotEnabled(arg0, 3, 1, 1);
-    SetTransferSlotEnabled(arg0, 4, 1, 1);
-    if (M2C_FIELD(arg0, u8 *, 0x25A8) != 0) {
-        SetTransferPanelCallback(arg0, target_02205668_a902, 0);
+    StartCenterFadeIn(scene, gNoCallback);
+    SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 1);
+    SetFooterButton(scene, CENTER_BUTTON_SEND, 1, 1);
+    SetFooterButton(scene, CENTER_BUTTON_REQUEST, 1, 1);
+    if (scene->choosingBox != 0) {
+        SetPage(scene, kShowBoxChoice, 0);
         return;
     }
-    ConfigureSceneCallbacks_021e6860(arg0);
-    target_021fcbf4(arg0, 0, M2C_FIELD(arg0, u8 *, 0x25AA), M2C_FIELD(arg0, s32 *, 0x25D0), M2C_FIELD(arg0, s32 *, 0x25D4));
-    SetTransferSelectionAnimation(arg0, M2C_FIELD(arg0, s32 *, 0x25CC), 0, 0);
-    SetTransferSelectionControlVisibility(arg0, 0, 1);
-    if (M2C_FIELD(arg0, u8 *, 0x25AA) != 0) {
-        var_r1 = 0x7000D;
+    ResumeExchangeShelf(scene);
+    OpenShelf(scene, 0, scene->sending, scene->shelfKind, scene->shelfSlot);
+    SelectKindTab(scene, scene->previewKind, 0, 0);
+    ShowCaseTurnButton(scene, 0, 1);
+    if (scene->sending != 0) {
+        message = CENTER_MESSAGE(0x0D);
     } else {
-        var_r1 = 0x7000E;
+        message = CENTER_MESSAGE(0x0E);
     }
-    SetTransferDialogText(arg0, GetMessageString(&gMessageBank, var_r1), 0);
+    ShowHint(scene, GetMessageString(gMessageBank, message), 0);
 }
-

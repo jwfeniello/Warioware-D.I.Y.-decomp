@@ -4,6 +4,7 @@
 #define DynamicCast target_020b6384
 #define StartAnimationSimple target_0200d730
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define ClearMotion target_0200d814
 #define GetAbsoluteX target_0200eed4
 #define ClampInt_0203e654 target_0203e654
@@ -21,7 +22,7 @@ extern "C" {
 /* gKeyInput: word 0 probably the held buttons; valid while byte 0x78 is set. */
 extern u8 gKeyInput[];
 extern u8 gTypeInfoCDisplayObject[];              /* RTTI of the control classes (DynamicCast to CSprite) */
-extern u8 target_020c0588[];
+extern u8 gTypeInfoCSprite[];
 MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
 void ClearMotion(u8 *motion);
 /* Adds a keyframe at `time` showing animation `animation`. */
@@ -54,7 +55,7 @@ extern "C" void ShowNextShelfPage(Shelf *shelf, MenuSprite *arrow)
     }
     MenuSprite *sprite = arrow;
     if (sprite != 0) {
-        sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, target_020c0588, -1);
+        sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     const MenuLayout *layout = sprite->layout;
     ClearMotion(sprite->motion);

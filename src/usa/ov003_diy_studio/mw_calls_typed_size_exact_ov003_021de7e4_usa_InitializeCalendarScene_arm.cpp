@@ -97,7 +97,7 @@ extern u8 gMessageBank[];
 extern u8 target_021dffe8[], target_021dfff4[], target_021e0004[], target_021e0010[],
     target_021e0020[], target_021e0030[], target_021e0040[], target_021e0050[],
     target_021e0068[], target_021e007c[], target_021e0088[];
-/* The layout records of the buttons (data_ov003_021dfda8, 64 bytes each,
+/* The layout records of the buttons (gStudioButtonLayouts, 64 bytes each,
  * x at +2 and y at +4, read through the symbols 021dfdaa and 021dfdac) and
  * of the info sprites (data_ov003_021df570). */
 extern u8 target_021dfda8[], target_021dfdaa[], target_021dfdac[], target_021df570[];

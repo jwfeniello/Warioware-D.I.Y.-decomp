@@ -1,42 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DecrementTransferPageAndEnableSlots ov005_021e43f4_usa_condition
-#define SetTransferSlotEnabled target_0220185c
-#define DrawTransferMessageText target_021e452c
+#define ShowPreviousNoticePage ov005_021e43f4_usa_condition
+#define SetFooterButton target_0220185c
+#define DrawNoticePage target_021e452c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_calls.h"
+extern void DrawNoticePage(CenterScene *scene, int title, int text);
 
-typedef int bool;
-typedef unsigned char undefined;
-
-extern void DrawTransferMessageText();
-extern void SetTransferSlotEnabled();
-
-void DecrementTransferPageAndEnableSlots(undefined *arg0)
-
+/* The first page of the notice again: "Next", and the globe (first visit)
+ * or "Back". */
+void ShowPreviousNoticePage(CenterScene *scene)
 {
-  if (*(int *)(arg0 + 0x25e0) == 1) {
-    SetTransferSlotEnabled(arg0,0xd,1,0);
-    SetTransferSlotEnabled(arg0,0xe,0,1);
+  if (scene->noticePage == CENTER_NOTICE_LAST_PAGE) {
+    SetFooterButton(scene, CENTER_BUTTON_NEXT, 1, 0);
+    SetFooterButton(scene, CENTER_BUTTON_PREVIOUS, 0, 1);
   }
-  if (0 < *(int *)(arg0 + 0x25e0)) {
-    *(int *)(arg0 + 0x25e0) = *(int *)(arg0 + 0x25e0) + -1;
+  if (0 < scene->noticePage) {
+    scene->noticePage = scene->noticePage + -1;
   }
-  if (*(int *)(arg0 + 0x25e0) == 0) {
+  if (scene->noticePage == 0) {
     {
-        int choice;
-        switch (arg0[0x25df]) {
+        int button;
+        switch (scene->noticeOnEntry) {
         default:
-            choice = 0;
+            button = CENTER_BUTTON_LEAVE;
             break;
         case 0:
-            choice = 1;
+            button = CENTER_BUTTON_BACK;
             break;
         }
-        SetTransferSlotEnabled(arg0, choice, 1, 0);
+        SetFooterButton(scene, button, 1, 0);
     }
-    SetTransferSlotEnabled(arg0,0xe,0,1);
+    SetFooterButton(scene, CENTER_BUTTON_PREVIOUS, 0, 1);
   }
-  DrawTransferMessageText(arg0,0x700b2,0x700b0);
-  arg0[0x264c] = arg0[0x264c] & ~0x80u;
+  DrawNoticePage(scene, CENTER_MESSAGE(0xb2), CENTER_MESSAGE(0xb0));
+  scene->root.flags = scene->root.flags & ~0x80u;
   return;
 }

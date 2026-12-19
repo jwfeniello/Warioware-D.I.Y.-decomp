@@ -1,28 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gNoCallback target_020bfc00
 #define GetInnerFieldF9C target_0202655c
+#define ShowWifiError target_02200164
 #define HasSaveFieldF9C target_02026544
 #define IsTransferStateBReady target_020264d8
-#define ShowMenuStatusDetails target_02200164
-#define ShowTransferMenuPrompt target_021fcb2c
-#define SetTransferPromptCallback target_021fc004
-#define IsTransferReceiveModeActive target_021ea9f4
-#define FinishTransferAndSave target_021fc5f8
+#define ShowWindowText target_021fcb2c
+#define SetCenterStep target_021fc004
+#define IsInStore target_021ea9f4
+#define SaveWifiUserData target_021fc5f8
 #define Transfer_GetByte31A8 target_0202644c
 #define gMessageBank target_021a2760
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define CanRunStep target_021fc1d8
 #define GetTransferContext_020263b8 target_020263b8
-#define IsTransferWidgetInactive target_02202b90
-#define IsTransferWidgetActive target_02202b54
-#define UpdateTransferPromptChoice target_022004ac
-#define OpenMenuActionDialog target_02200344
+#define IsWindowClosed target_02202b90
+#define IsWindowOpen target_02202b54
+#define GetInnerFieldFAC target_02026568
+#define Transfer_GetHeadEventGroup target_02026574
+#define CloseWindowOnWifiError target_022004ac
+#define ShowRequestFailed target_02200344
 #define InitTransferConfig target_02020b98
-#define InitializeUoreSettings target_021e0bbc
+#define InitCenterTransferConfig target_021e0bbc
 #define TransferInitializeWorkerStorage target_020263f0
 #define Transfer_Call020219cc target_0202646c
 #define Transfer_Call02021a78 target_0202647c
-#define GetInnerFieldFAC target_02026568
-#define Transfer_GetHeadEventGroup target_02026574
 #define GetMessageString target_0200c3cc
 #define ShowPromptSingleA target_02038514
 #define ShowPromptChoice2 target_02038290
@@ -30,194 +30,200 @@
 #define PlaySoundEffect target_02005ba4
 #define Transfer_AnswerEvent target_02026584
 #define Transfer_GetWord31B0 target_02026504
-#define IsTransferStatus3Or5 target_02200328
+#define IsFatalWifiError target_02200328
 #define Transfer_GetByte31AA target_0202649c
 #define Transfer_Call0202178c target_02026418
 #define Transfer_GetByte31A9 target_0202648c
-#define ClearTransferContextFlags target_022003f0
+#define ClearWifiErrors target_022003f0
 /* NAMES END */
+#include "wwdiy/center_exchange.h"
+
+/* Entries of the callback table, by number. */
+#define gStep30ResumeWifiDialogue target_02205090
+#define gStep29ResumeWifiDialogue target_02205088
+#define gStep25ResumeWifiDialogue target_02205068
 typedef unsigned char u8;
 typedef int s32;
-
-struct Pair {
-  s32 x, y;
-};
-
 extern "C" {
-extern u8 target_02204fa0[];
-extern u8 *target_021a2b90;
-extern Pair target_02205090, target_02205088, target_02205068, gNoCallback;
+extern SceneCallback gCenterSteps[];
+extern CenterWork *gCenterWork;
+extern SceneCallback gStep30ResumeWifiDialogue, gStep29ResumeWifiDialogue, gStep25ResumeWifiDialogue, gNoCallback;
 extern u8 gMessageBank[];
-int MarkTransferPromptRequestAndCheckIdle(u8 *);
+int CanRunStep(CenterScene *);
 u8 *GetTransferContext_020263b8(void);
-int IsTransferWidgetInactive(u8 *);
-int IsTransferWidgetActive(u8 *);
-int HasSaveFieldF9C(u8 *);
-int UpdateTransferPromptChoice(u8 *, int, int);
-int IsTransferStateBReady(u8 *);
-void ShowMenuStatusDetails(u8 *, Pair);
-void OpenMenuActionDialog(u8 *, Pair);
+int IsWindowClosed(CenterScene *);
+int IsWindowOpen(CenterScene *);
+int HasSaveFieldF9C(u8 *worker);          /* an event is waiting */
+int GetInnerFieldF9C(u8 *worker);         /* its kind, enum TransferEvent */
+int GetInnerFieldFAC(u8 *worker);         /* its value, enum TransferNotice */
+int Transfer_GetHeadEventGroup(u8 *worker); /* enum TransferEventGroup */
+int CloseWindowOnWifiError(CenterScene *, int, int);
+int IsTransferStateBReady(u8 *worker);
+void ShowWifiError(CenterScene *, SceneCallback);
+void ShowRequestFailed(CenterScene *, SceneCallback);
 void InitTransferConfig(void *);
-void InitializeUoreSettings(void *);
-void TransferInitializeWorkerStorage(u8 *, void *, u8 *, u8 *, int, int);
-void Transfer_Call020219cc(u8 *);
-void Transfer_Call02021a78(u8 *, int);
-int GetInnerFieldF9C(u8 *);
-int GetInnerFieldFAC(u8 *);
-int Transfer_GetHeadEventGroup(u8 *);
+void InitCenterTransferConfig(void *);
+void TransferInitializeWorkerStorage(u8 *worker, void *config, TransferUserData *, TransferFriend *, int, int);
+void Transfer_Call020219cc(u8 *worker);   /* starts the dialogue to go online */
+void Transfer_Call02021a78(u8 *worker, int atOnce); /* ... to go offline */
 u8 *GetMessageString(void *, int);
-void ShowTransferMenuPrompt(u8 *, u8 *, u8 *, u8 *);
-void ShowPromptSingleA(u8 *, Pair, Pair);
-void ShowPromptChoice2(u8 *, int, Pair, Pair, Pair, Pair, Pair, Pair);
-int IsTransferReceiveModeActive(u8 *);
-void ShowPromptPlain(u8 *, u8 *, Pair);
-void SetTransferPromptCallback(u8 *, int, Pair);
+void ShowWindowText(CenterScene *, u8 *text, void *, BgLayer *);
+void ShowPromptSingleA(CenterScene *, SceneCallback, SceneCallback);
+void ShowPromptChoice2(CenterScene *, int, SceneCallback, SceneCallback, SceneCallback, SceneCallback, SceneCallback,
+                       SceneCallback);
+int IsInStore(CenterScene *);
+void ShowPromptPlain(CenterScene *, void *, SceneCallback);
+void SetCenterStep(CenterScene *, int, SceneCallback);
 void PlaySoundEffect(void *, int);
-int FinishTransferAndSave(u8 *, int);
-void Transfer_AnswerEvent(u8 *, int);
-int Transfer_GetWord31B0(u8 *);
-int IsTransferStatus3Or5(int);
-int Transfer_GetByte31AA(u8 *);
-int Transfer_GetByte31A8(u8 *);
+int SaveWifiUserData(CenterScene *, int);
+void Transfer_AnswerEvent(u8 *worker, int answer);
+int Transfer_GetWord31B0(u8 *worker);     /* statusErrorState */
+int IsFatalWifiError(int);
+int Transfer_GetByte31AA(u8 *worker);     /* statusIdle: offline */
+int Transfer_GetByte31A8(u8 *worker);     /* statusLevelBusy */
 // Wrapper tail-calls 0x0202178c; the comparer treats r2 as read, and retail
 // leaves 0 there (the null callback's second word), so pass it explicitly.
-void Transfer_Call0202178c(u8 *, int, int);
-int Transfer_GetByte31A9(u8 *);
-void ClearTransferContextFlags(u8 *);
+void Transfer_Call0202178c(u8 *worker, int, int); /* shuts the worker down */
+int Transfer_GetByte31A9(u8 *worker);     /* statusSessionReady: online */
+void ClearWifiErrors(CenterScene *);
 }
-
 typedef void (*Fn)(u8 *);
-
-#define W(o) (*(s32 *)(self + (o)))
-#define B(o) (*(u8 *)(self + (o)))
-#define G(o) (*(s32 *)(target_02204fa0 + (o)))
-#define D target_021a2b90
-#define DW(o) (*(s32 *)(D + (o)))
-#define POS(p, o) ((p).x = G(o), (p).y = G((o) + 4) - 0x70)
-#define SET(a, b) ((a).x = (b).x, (a).y = (b).y)
+#define CONTROL_CALLBACK(p, entry) \
+  ((p).function = gCenterSteps[entry].function, (p).adjust = gCenterSteps[entry].adjust - SCENE_CALLBACK_ADJUST)
+#define SET(a, b) ((a).function = (b).function, (a).adjust = (b).adjust)
 #define TEXT(id) GetMessageString(gMessageBank, (id))
 
-extern "C" void ov005_02200870_usa_Function(u8 *self) {
-  u8 *net;
-  int msg, st, r, go;
-  Pair cb, p, q;
-  if (MarkTransferPromptRequestAndCheckIdle(self) == 0)
+/* RunWifiDialogue, the step of connecting to Nintendo WFC and disconnecting
+ * from it (StartWifiDialogue). It first tells the worker what to do, then
+ * shows the events the worker raises (enum TransferEvent) one after another: a
+ * notice with OK, a question with yes and no, or a progress window
+ * ("Connecting to Nintendo Wi-Fi Connection..."). Each answer goes back to the
+ * worker and this step goes on. "The user data changed" is answered by writing
+ * it to the card. When no event is left and the worker has reached its goal,
+ * onOnline or onOffline runs. Errors are shown with ShowWifiError. */
+extern "C" void ov005_02200870_usa_Function(CenterScene *scene) {
+  u8 *worker;
+  int message, state, saved, done;
+  SceneCallback next, p, q;
+  if (CanRunStep(scene) == 0)
     return;
-  net = GetTransferContext_020263b8();
-  if (IsTransferWidgetInactive(self) == 0) {
-    if (IsTransferWidgetActive(self) != 0 && HasSaveFieldF9C(net) != 0 &&
-        UpdateTransferPromptChoice(self, 0, 0) != 0) {
-      POS(p, 0xf8);
-      W(0x158) = p.x;
-      W(0x15c) = p.y;
+  worker = GetTransferContext_020263b8();
+  if (IsWindowClosed(scene) == 0) {
+    /* a window is open: when an error comes up, show it once that closes */
+    if (IsWindowOpen(scene) != 0 && HasSaveFieldF9C(worker) != 0 &&
+        CloseWindowOnWifiError(scene, 0, 0) != 0) {
+      CONTROL_CALLBACK(p, 31); /* ShowWifiDialogueError */
+      scene->base.onClose.function = p.function;
+      scene->base.onClose.adjust = p.adjust;
     }
     return;
   }
-  if (DW(4) != 3 && HasSaveFieldF9C(net) == 0) {
-    if (IsTransferStateBReady(net) != 0) {
-      ShowMenuStatusDetails(self, target_02205090);
+  if (CENTER_WIFI->connectState != CENTER_CONNECT_RUNNING && HasSaveFieldF9C(worker) == 0) {
+    if (IsTransferStateBReady(worker) != 0) {
+      ShowWifiError(scene, gStep30ResumeWifiDialogue);
       return;
     }
-    if (D[0] != 0) {
-      OpenMenuActionDialog(self, target_02205088);
+    if (CENTER_WIFI->failed != 0) {
+      ShowRequestFailed(scene, gStep29ResumeWifiDialogue);
       return;
     }
   }
-  st = DW(4);
-  if (st == 0) {
-    u8 buf[0x70];
-    InitTransferConfig(buf);
-    InitializeUoreSettings(buf);
-    TransferInitializeWorkerStorage(net, buf, D + 0x1c, D + 0x8c, 0x32, 0);
-    Transfer_Call020219cc(net);
-    DW(4) = 3;
+  state = CENTER_WIFI->connectState;
+  if (state == CENTER_CONNECT_ONLINE) {
+    TransferConfig config;
+    InitTransferConfig(&config);
+    InitCenterTransferConfig(&config);
+    TransferInitializeWorkerStorage(worker, &config, &CENTER_WIFI->userData, CENTER_WIFI->friends, CENTER_FRIENDS, 0);
+    Transfer_Call020219cc(worker);
+    CENTER_WIFI->connectState = CENTER_CONNECT_RUNNING;
     return;
   }
-  if (st == 1 || st == 2) {
-    Transfer_Call02021a78(net, st == 2);
-    DW(4) = 3;
+  if (state == CENTER_CONNECT_OFFLINE || state == CENTER_CONNECT_OFFLINE_NOW) {
+    Transfer_Call02021a78(worker, state == CENTER_CONNECT_OFFLINE_NOW);
+    CENTER_WIFI->connectState = CENTER_CONNECT_RUNNING;
     return;
   }
-  msg = 0;
-  if (HasSaveFieldF9C(net) != 0) {
-    if (GetInnerFieldF9C(net) == 1)
-      msg = GetInnerFieldFAC(net) + 0x70051;
-    else if (GetInnerFieldF9C(net) == 3)
-      msg = 0x7006e;
-    switch (Transfer_GetHeadEventGroup(net)) {
-    case 0:
-      ShowTransferMenuPrompt(self, TEXT(msg), self + 0x28610, self + 0x28b4c);
-      POS(p, 0xe0);
-      ShowPromptSingleA(self, p, gNoCallback);
+  message = 0;
+  if (HasSaveFieldF9C(worker) != 0) {
+    if (GetInnerFieldF9C(worker) == TRANSFER_EVENT_NOTICE)
+      message = GetInnerFieldFAC(worker) + TRANSFER_NOTICE_MESSAGE;
+    else if (GetInnerFieldF9C(worker) == TRANSFER_EVENT_CODE_CHANGED)
+      message = CENTER_MESSAGE(0x6e);
+    switch (Transfer_GetHeadEventGroup(worker)) {
+    case TRANSFER_GROUP_OK:
+      ShowWindowText(scene, TEXT(message), &scene->control28610, &scene->baseWindow1);
+      CONTROL_CALLBACK(p, 28); /* AnswerWifiOk */
+      ShowPromptSingleA(scene, p, gNoCallback);
       break;
-    case 1:
-      ShowTransferMenuPrompt(self, TEXT(msg), self + 0x28610, self + 0x28b4c);
-      POS(p, 0x418);
-      POS(q, 0xd0);
-      ShowPromptChoice2(self, 0, p, q, gNoCallback, gNoCallback,
+    case TRANSFER_GROUP_YES_NO:
+      ShowWindowText(scene, TEXT(message), &scene->control28610, &scene->baseWindow1);
+      CONTROL_CALLBACK(p, 131); /* AnswerWifiYes */
+      CONTROL_CALLBACK(q, 26); /* AnswerWifiNo */
+      ShowPromptChoice2(scene, 0, p, q, gNoCallback, gNoCallback,
                       gNoCallback, gNoCallback);
       break;
-    case 2:
-      if (GetInnerFieldF9C(net) == 1) {
-        u8 *dst = IsTransferReceiveModeActive(self) != 0 ? self + 0x263c8 : self + 0x26258;
-        ShowTransferMenuPrompt(self, TEXT(msg), dst, self + 0x28b4c);
-        ShowPromptPlain(self,
-                        IsTransferReceiveModeActive(self) != 0 ? self + 0x263c8
-                                                   : self + 0x26258,
+    case TRANSFER_GROUP_PROGRESS:
+      if (GetInnerFieldF9C(worker) == TRANSFER_EVENT_NOTICE) {
+        MenuSprite *box = IsInStore(scene) != 0 ? &scene->movingBoxB : &scene->movingBox;
+        ShowWindowText(scene, TEXT(message), box, &scene->baseWindow1);
+        ShowPromptPlain(scene,
+                        IsInStore(scene) != 0 ? &scene->movingBoxB
+                                                   : &scene->movingBox,
                         gNoCallback);
-        POS(p, 0xb0);
-        SetTransferPromptCallback(self, 1, p);
-        W(0x2534) = 0;
-        PlaySoundEffect(self + 0x4bb80, 0x26);
-      } else if (GetInnerFieldF9C(net) == 2) {
-        if (FinishTransferAndSave(self, 0) == 2) {
-          Transfer_AnswerEvent(net, 3);
-          POS(p, 0x3e8);
-          SetTransferPromptCallback(self, 1, p);
+        CONTROL_CALLBACK(p, 22); /* StepWifiProgress */
+        SetCenterStep(scene, 1, p);
+        scene->timer = 0;
+        PlaySoundEffect(scene->soundA, 0x26);
+      } else if (GetInnerFieldF9C(worker) == TRANSFER_EVENT_SAVE) {
+        if (SaveWifiUserData(scene, 0) == 2) {
+          Transfer_AnswerEvent(worker, TRANSFER_ANSWER_DONE);
+          CONTROL_CALLBACK(p, 125); /* this step again */
+          SetCenterStep(scene, 1, p);
         }
       }
       break;
     }
     return;
   }
-  SET(cb, gNoCallback);
-  W(0x2534) = 0;
-  go = 0;
-  if (IsTransferStatus3Or5(Transfer_GetWord31B0(net)) != 0) {
-    ShowMenuStatusDetails(self, gNoCallback);
+  SET(next, gNoCallback);
+  scene->timer = 0;
+  done = 0;
+  if (IsFatalWifiError(Transfer_GetWord31B0(worker)) != 0) {
+    ShowWifiError(scene, gNoCallback);
     return;
   }
-  if (Transfer_GetByte31AA(net) != 0 && Transfer_GetByte31A8(net) == 0) {
-    r = FinishTransferAndSave(self, 0);
-    if (r == 0)
+  if (Transfer_GetByte31AA(worker) != 0 && Transfer_GetByte31A8(worker) == 0) {
+    saved = SaveWifiUserData(scene, 0);
+    if (saved == 0)
       return;
-    if (r == 2) {
-      if (IsTransferStateBReady(net) != 0) {
-        ShowMenuStatusDetails(self, target_02205068);
+    if (saved == 2) {
+      if (IsTransferStateBReady(worker) != 0) {
+        ShowWifiError(scene, gStep25ResumeWifiDialogue);
         return;
       }
-      Transfer_Call0202178c(net, 0, 0);
-      go = 1;
-      SET(cb, *(Pair *)(D + 0x14));
+      Transfer_Call0202178c(worker, 0, 0);
+      done = 1;
+      SET(next, CENTER_WIFI->onOffline);
     }
   }
-  if (Transfer_GetByte31A9(net) != 0 && Transfer_GetByte31A8(net) == 0) {
-    go = 1;
-    SET(cb, *(Pair *)(D + 0xc));
+  if (Transfer_GetByte31A9(worker) != 0 && Transfer_GetByte31A8(worker) == 0) {
+    done = 1;
+    SET(next, CENTER_WIFI->onOnline);
   }
-  if (go == 0)
+  if (done == 0)
     return;
-  if (IsTransferStateBReady(net) != 0)
-    ClearTransferContextFlags(self);
-  SetTransferPromptCallback(self, 0, gNoCallback);
-  B(0x264c) &= ~0x80;
-  if (cb.x != 0) {
-    u8 *t = self + (cb.y >> 1);
+  if (IsTransferStateBReady(worker) != 0)
+    ClearWifiErrors(scene);
+  SetCenterStep(scene, 0, gNoCallback);
+  scene->root.flags &= ~SCENE_CONTROL_LOCKED;
+  if (next.function != 0) {
+    /* calls the member pointer `next` on the scene */
+    u8 *receiver = (u8 *)scene + (next.adjust >> 1);
     Fn f;
-    if (cb.y & 1)
-      f = *(Fn *)(*(u8 **)t + cb.x);
+    if (next.adjust & 1)
+      f = *(Fn *)(*(u8 **)receiver + next.function);
     else
-      f = (Fn)cb.x;
-    f(t);
+      f = (Fn)next.function;
+    f(receiver);
   }
 }

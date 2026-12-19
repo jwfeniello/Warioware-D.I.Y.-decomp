@@ -1,18 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetTransferChoiceWidgets5To6 ov005_021e8744_usa_m2c_sweep_sp2p4_byte_s
-#define UpdateTransferChoiceWidgets target_02201a5c
+#define ResetWiiCards ov005_021e8744_usa_m2c_sweep_sp2p4_byte_s
+#define HighlightControl target_02201a5c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_calls.h"
 
- UpdateTransferChoiceWidgets();
+/* Shows the cards "Ship" and "Receive" unpressed. */
+void ResetWiiCards(CenterScene *scene) {
+    unsigned int card;
 
-void ResetTransferChoiceWidgets5To6(void *arg0) {
-    u32 var_r8;
-
-    var_r8 = 5;
+    card = CENTER_CARD_SHIP;
     do {
-        UpdateTransferChoiceWidgets(arg0, (var_r8 * 0x170) + (((void *)arg0) + 0x6E74), 0, 1);
-        var_r8 += 1;
-    } while (var_r8 <= 6U);
+        HighlightControl(scene, (card * 0x170) + (char *)scene->cards, 0, 1);
+        card += 1;
+    } while (card <= CENTER_CARD_RECEIVE);
 }
-

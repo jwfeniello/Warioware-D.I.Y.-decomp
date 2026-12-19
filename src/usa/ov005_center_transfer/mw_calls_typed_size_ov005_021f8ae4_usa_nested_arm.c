@@ -1,31 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetTransferMenuSelection ov005_021f8ae4_usa_nested
-#define SetTransferMenuAction target_021f8598
-#define UpdateTransferEntryScrollAnimation target_021f8c80
-#define HideTransferPromptAndRestart target_021fbd50_a2040643304
-#define SetTransferSlotEnabled target_0220185c
-#define UpdateTransferChoiceWidgets target_02201a5c
+#define CancelFriendName ov005_021f8ae4_usa_nested
+#define SetOkFollowsKeyboard target_021f8598
+#define UseKeyboardButtons target_021f8c80
+#define SlideToPage target_021fbd50_a2040643304
+#define SetFooterButton target_0220185c
+#define HighlightControl target_02201a5c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 
-typedef struct { u32 words[2]; } GameWords2;
-extern u8 target_022053e8[];
-extern void SetTransferMenuAction(void *, s32);
-extern void UpdateTransferEntryScrollAnimation(void *, s32);
-extern void HideTransferPromptAndRestart(void *, s32, GameWords2, s32);
-extern void SetTransferSlotEnabled(s32, s32, s32, s32);
-extern void UpdateTransferChoiceWidgets(void *, void *, s32, s32);
+/* Entries of the callback table, by number. */
+#define gStep137RunFriendListPage target_022053e8
+extern SceneCallback gStep137RunFriendListPage[];
+extern void SetOkFollowsKeyboard(CenterScene *, int);
+extern void UseKeyboardButtons(CenterScene *, int);
+extern void SlideToPage(CenterScene *, int, SceneCallback page, int first);
+extern void SetFooterButton(CenterScene *, int, int, int);
+extern void HighlightControl(CenterScene *, void *, int, int);
 
-void ResetTransferMenuSelection(void * arg0) {
-    struct Node_4adc { u8 prefix[368]; u8 value; };
-
-    UpdateTransferEntryScrollAnimation((void *)(((u32)arg0)), 0);
-    UpdateTransferChoiceWidgets((void *)(((u32)arg0)), (void *)((((u32)((u8 *)((struct Node_4adc *)((u8 *)arg0 + 19164)) + 368)))), 1, 0);
-    SetTransferMenuAction((void *)(((u32)arg0)), 0);
-    SetTransferSlotEnabled(((u32)arg0), 2, 0, 0);
-    GameWords2 value0 = *(GameWords2 *)(((u32)target_022053e8));
-    HideTransferPromptAndRestart((void *)(((u32)arg0)), 0, value0, 0);
+/* Back (or the keyboard's Cancel) on the friend's name: returns to the
+ * friend roster. */
+void CancelFriendName(CenterScene *scene) {
+    UseKeyboardButtons(scene, 0);
+    HighlightControl(scene, CENTER_FOOTER_BUTTON(scene, CENTER_BUTTON_BACK), 1, 0);
+    SetOkFollowsKeyboard(scene, 0);
+    SetFooterButton(scene, CENTER_BUTTON_OK, 0, 0);
+    SlideToPage(scene, 0, gStep137RunFriendListPage[0], 0);
 }
-

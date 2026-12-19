@@ -1,33 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupScenePrompt_021f3398 ov005_021f3398_usa_SetupScenePrompt
+#define PressStoreReceive ov005_021f3398_usa_SetupScenePrompt
 #define gNoCallback target_020bfc00
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
 #define ExpandTextMarkers target_0200c084
 #define SetMessageArg target_0200c250
 #define GetSelectedTransferRecordName target_021f5d9c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
+#define ShowWindowText target_021fcb2c
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[];
-void ExpandTextMarkers(u8 *, int);
-void SetMessageArg(u8 *, int, int);
-u8 *GetSelectedTransferRecordName(u8 *);
-void ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *);
+extern SceneCallback gNoCallback, gCenterSteps[];
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+void ExpandTextMarkers(void *, int);
+void SetMessageArg(void *, int, int);
+char *GetSelectedTransferRecordName(CenterScene *);
+void ShowWindowText(CenterScene *, int text, void *window, void *frame),
+    ShowPromptChoice2(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
+                      SceneCallback, SceneCallback, SceneCallback);
 }
-extern "C" void SetupScenePrompt_021f3398(u8 *editor) {
-  u8 *selectedResource = GetSelectedTransferRecordName(editor);
-  if (selectedResource != 0) {
-    SetMessageArg(editor + 0x28cc8, 11, (int)selectedResource);
-    ExpandTextMarkers(editor + 0x28cc8, GetMessageString(gMessageBank, 458880));
-    ShowTransferMenuPrompt(editor, *(int *)(editor + 0x28ccc), editor + 0x28610,
-                    editor + 0x28b4c);
-    MemberCallbackRecord pos0;
-    pos0 = target_02204fa0[401];
-    pos0.encodedThisAdjustment -= 112;
-    ShowPromptChoice2(editor, editor + 0x28610, pos0, gNoCallback,
-                    gNoCallback, gNoCallback, gNoCallback);
-  }
+
+/* "Receive" on the store's shelves: "Receive {11}?" (0x070080). */
+extern "C" void PressStoreReceive(CenterScene *scene) {
+    char *title = GetSelectedTransferRecordName(scene);
+    if (title != 0) {
+        SetMessageArg(&scene->textBuffer, 11, (int)title);
+        ExpandTextMarkers(&scene->textBuffer, GetMessageString(gMessageBank, CENTER_MESSAGE(0x80)));
+        ShowWindowText(scene, (int)scene->textBuffer.text, &scene->control28610,
+                               &scene->baseWindow1);
+        SceneCallback yes;
+        yes = gCenterSteps[CENTER_STEP_START_STORE_RECEIVE];
+        yes.adjust -= SCENE_CALLBACK_ADJUST;
+        ShowPromptChoice2(scene, &scene->control28610, yes, gNoCallback, gNoCallback, gNoCallback,
+                          gNoCallback);
+    }
 }

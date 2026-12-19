@@ -7,6 +7,7 @@
 #define StartScrollArrowXPositive ov017_021eb8a8_usa_m2c_stackargs_sweep_sp2p4_byte
 #define DynamicCast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
 #define PlaySoundOnce target_02005bbc
@@ -19,7 +20,7 @@ typedef unsigned char u8;
 #define NULL 0
 
 extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for DynamicCast */
-extern s32 target_020c0588;
+extern s32 gTypeInfoCSprite;
 void *DynamicCast(void *, s32 *, s32 *, s32);
 void PlaySoundEffect(GraphicsSound *, s32);
 void PlaySoundOnce(GraphicsSound *, s32);
@@ -41,7 +42,7 @@ void StartScrollArrowYNegative(GraphicsEditor *editor, GraphicsWidget *button) {
     PlaySoundEffect(&editor->soundEffects, 0x31);
     PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry != NULL) {
         SetEntryAnimation(entry, 0, 1);
@@ -56,7 +57,7 @@ void ResetButtonAndStopSound(GraphicsEditor *editor, GraphicsWidget *button) {
 
     entry = button;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry != NULL) {
         SetEntryAnimation(entry, 0, 0);
@@ -77,7 +78,7 @@ void StartScrollArrowYPositive(GraphicsEditor *editor, GraphicsWidget *button) {
     PlaySoundEffect(&editor->soundEffects, 0x31);
     PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry != NULL) {
         SetEntryAnimation(entry, 0, 1);
@@ -96,7 +97,7 @@ void StartScrollArrowXNegative(GraphicsEditor *editor, GraphicsWidget *button) {
     PlaySoundEffect(&editor->soundEffects, 0x31);
     PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry != NULL) {
         SetEntryAnimation(entry, 0, 1);
@@ -115,7 +116,7 @@ void StartScrollArrowXPositive(GraphicsEditor *editor, GraphicsWidget *button) {
     PlaySoundEffect(&editor->soundEffects, 0x31);
     PlaySoundOnce(&editor->arrowScrollSound, 0xA7);
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry != NULL) {
         SetEntryAnimation(entry, 0, 1);

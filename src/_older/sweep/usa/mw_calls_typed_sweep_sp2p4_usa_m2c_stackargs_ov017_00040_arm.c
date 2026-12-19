@@ -6,6 +6,7 @@
 #define ClearFieldAndResetCastSprite_021ea4f8 ov017_021ea4f8_usa_m2c_stackargs_sweep_sp2p4_natural
 #define DynamicCast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define SetEntryAnimation target_02011960
 /* NAMES END */
 typedef unsigned int u32;
@@ -15,7 +16,7 @@ typedef unsigned char u8;
 #define NULL 0
 
 extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for DynamicCast */
-extern s32 target_020c0588;
+extern s32 gTypeInfoCSprite;
 void *DynamicCast(void *, s32 *, s32 *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
@@ -31,7 +32,7 @@ void ClearFieldAndResetCastSprite_021ea254(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirY = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;
@@ -46,7 +47,7 @@ void ClearFieldAndResetCastSprite_021ea334(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirY = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;
@@ -61,7 +62,7 @@ void ClearFieldAndResetCastSprite_021ea418(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirX = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;
@@ -76,7 +77,7 @@ void ClearFieldAndResetCastSprite_021ea4f8(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirX = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;

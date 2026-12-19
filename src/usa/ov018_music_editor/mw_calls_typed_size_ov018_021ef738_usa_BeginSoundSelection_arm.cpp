@@ -4,6 +4,7 @@
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
 #define gMusicSong target_021a2c1c
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
@@ -26,8 +27,8 @@ extern "C" void BeginSoundSelection(ArrangementScene *scene, MusicWidget *button
   ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   StartDisplayFade(scene->listControl, 2, 16, 1, 1);
   {
-    MemberCallbackRecord p = {target_0220a244[68].functionAddress,
-                              target_0220a244[68].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gArrangementCallbacks[68].functionAddress,
+                              gArrangementCallbacks[68].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&((MusicListControl *)scene->listControl)->callback = p;
   }
   MusicSong *song = gMusicSong;

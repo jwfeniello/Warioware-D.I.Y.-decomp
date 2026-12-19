@@ -1,34 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferResultCallbacks ov005_021e8a9c_usa_SetTransferResultCallbacks
-#define ReadTransferSelectionAndReply target_021e5a34
+#define ReadWiiAnswer ov005_021e8a9c_usa_SetTransferResultCallbacks
+#define ReadPartnerCommand target_021e5a34
 #define gNoCallback target_020bfc00
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern u8 target_02205fa0[];
-u8 ReadTransferSelectionAndReply(u8 *, int);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void SetTransferResultCallbacks(u8 *s) {
-  int result = ReadTransferSelectionAndReply(*(u8 **)(s + 0x28e7c), 1);
-  switch (result) {
-  case 1: {
-    *(MemberCallbackRecord *)(s + 0x2588) =
-        *(MemberCallbackRecord *)(target_02205fa0 + 0x280);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kReceiveWiiKind gCenterSteps2[80]  /* 021e8b48 */
+#define kStopWaitingForWii gCenterSteps2[84]  /* 021e8d34 */
+
+/* Step: the Wii's player has decided. A product: its kind comes next. None:
+ * the window closes and the Wii menu stays. */
+extern "C" void ReadWiiAnswer(CenterScene *scene) {
+  int command = ReadPartnerCommand(scene->link, 1);
+  switch (command) {
+  case CENTER_LINK_SEND: {
+    scene->requestStep = kReceiveWiiKind;
     break;
   }
-  case 4: {
-    MemberCallbackRecord cb =
-        *(MemberCallbackRecord *)(target_02205fa0 + 0x2a0);
-    cb.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0x158) = cb;
-    *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
+  case CENTER_LINK_NO: {
+    SceneCallback onClose = kStopWaitingForWii;
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->base.onClose = onClose;
+    scene->requestStep = gNoCallback;
     break;
   }
-  case 0:
+  case CENTER_LINK_NONE:
     break;
   default:
-    s[0x28e8c] = 1;
+    scene->linkFailed = 1;
     break;
   }
 }

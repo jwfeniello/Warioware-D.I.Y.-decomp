@@ -1,23 +1,25 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PlayTransferSceneAnimation ov005_021fc584_usa_game_callback
-#define IsTransferReceiveModeActive target_021ea9f4
+#define StartShelfSave ov005_021fc584_usa_game_callback
 #define StartSaveJob target_0203a2dc
+#define IsInStore target_021ea9f4
 /* NAMES END */
+#include "wwdiy/center_exchange.h"
 class Owner;
 typedef void (Owner::*Callback)();
+extern "C" int IsInStore(CenterScene *);
+extern "C" void StartSaveJob(void *, int job);
 
-struct Scene {
-    unsigned char reserved[0x2588];
-    Callback pending;
-    unsigned char extra[0x25d8 - 0x2590];
-    int selector;
-};
-extern "C" int IsTransferReceiveModeActive(Scene *);
-extern "C" void StartSaveJob(void *, int);
-extern "C" void PlayTransferSceneAnimation(Scene *scene) {
-    int id=8;
-    switch (scene->selector) { case 0: break; case 1: id=15; break; case 2: id=22; break; }
-    unsigned char *base=(unsigned char *)scene;
-    StartSaveJob(IsTransferReceiveModeActive(scene) ? base+0x278e0 : base+0x27750,id);
-    scene->pending=0;
+/* Starts the saving window's animation and the job that writes the shelf of
+ * savingKind to the card (StartSaveJob 8, 15 and 22). */
+extern "C" void StartShelfSave(CenterScene *scene) {
+    int job = 8;
+    switch (scene->savingKind) {
+    case SAVE_KIND_GAME: break;
+    case SAVE_KIND_RECORD: job = 15; break;
+    case SAVE_KIND_COMIC: job = 22; break;
+    }
+    unsigned char *base = (unsigned char *)scene;
+    StartSaveJob(IsInStore(scene) ? base + 0x278e0 /* savingWindowB */
+                                                    : base + 0x27750 /* savingWindow */, job);
+    *(Callback *)&scene->requestStep = 0;
 }

@@ -1,27 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define BeginTransferPromptTransition ov005_021ee264_usa_BeginTransferPromptTransition
+#define ChangePageFromCrate ov005_021ee264_usa_BeginTransferPromptTransition
 #define gNoCallback target_020bfc00
-#define HideTransferPanel target_02202e40
-#define DisableAllTransferSlots target_0220193c
-#define SetTransferSlotEnabled target_0220185c
-#define SetTransferPanelCallback target_021fbcd8
-#define StartTransferPromptAnimation target_02202800
+#define HideNote target_02202e40
+#define HideFooterButtons target_0220193c
+#define SetFooterButton target_0220185c
+#define SetPage target_021fbcd8
+#define StartCenterFadeIn target_02202800
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
 extern Callback gNoCallback;
-void HideTransferPanel(u8 *), DisableAllTransferSlots(u8 *),
-    SetTransferSlotEnabled(u8 *, int, int, int), SetTransferPanelCallback(u8 *, Callback, int),
-    StartTransferPromptAnimation(u8 *, Callback);
+void HideNote(CenterScene *), HideFooterButtons(CenterScene *),
+    SetFooterButton(CenterScene *, int button, int enabled, int atOnce),
+    SetPage(CenterScene *, Callback page, int first),
+    StartCenterFadeIn(CenterScene *, Callback done);
 }
 
+/* Behind the dark screen: changes from the open crate to the page `next`,
+ * as returned to, with only OK among the buttons, and fades in. */
 extern "C" void
-BeginTransferPromptTransition(u8 *s, Callback next) {
-  HideTransferPanel(s);
-  DisableAllTransferSlots(s);
-  SetTransferSlotEnabled(s, 2, 1, 1);
-  SetTransferPanelCallback(s, next, 0);
-  StartTransferPromptAnimation(s, gNoCallback);
+ChangePageFromCrate(CenterScene *scene, Callback next) {
+    HideNote(scene);
+    HideFooterButtons(scene);
+    SetFooterButton(scene, CENTER_BUTTON_OK, 1, 1);
+    SetPage(scene, next, 0);
+    StartCenterFadeIn(scene, gNoCallback);
 }

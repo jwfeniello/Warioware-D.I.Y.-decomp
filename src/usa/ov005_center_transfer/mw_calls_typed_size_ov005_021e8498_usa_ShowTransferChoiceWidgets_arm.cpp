@@ -1,62 +1,56 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferChoiceWidgets_021e8498 ov005_021e8498_usa_ShowTransferChoiceWidgets
+#define ShowWiiMenu ov005_021e8498_usa_ShowTransferChoiceWidgets
 #define SetControlVisibility target_0200ea20
-#define SetTransferSlotEnabled target_0220185c
-#define DrawTransferModeTilemap target_021fb9c4
-#define SetTransferPromptEnabled target_02201bec
-#define SetTransferWidgetAnimations target_022025a8
-#define ReleaseTransferChannelItem target_021e6cbc
-#define ShowTransferModePanelLayout target_021fa784
-#define ConfigureTransferPrompt target_021fff34
-#define ResetTransferChoiceWidgets5To6 target_021e8744
-#define ShowTransferChoiceMessage target_021e8788
+#define ResetWiiCards target_021e8744
+#define HighlightWiiCard target_021e8788
+#define SetFooterButton target_0220185c
+#define DrawBoardHeading target_021fb9c4
+#define SetSignalShown target_02201bec
+#define SetSelectionMarkShape target_022025a8
+#define WithdrawSentCommand target_021e6cbc
+#define SetBoardScreen target_021fa784
+#define WatchLink target_021fff34
 /* NAMES END */
-#include "generated/prompt_positions.h"
-typedef MemberCallbackRecord CB;
-struct Widget {
-  u8 data[0x170];
-};
-extern "C" {
-extern CB target_02204fa0[];
-void DrawTransferModeTilemap(u8 *), SetTransferPromptEnabled(u8 *, int, int),
-    SetTransferSlotEnabled(u8 *, int, int, int), SetTransferWidgetAnimations(u8 *, int),
-    ReleaseTransferChannelItem(u8 *), ShowTransferModePanelLayout(u8 *, int),
-    SetControlVisibility(void *, int), ConfigureTransferPrompt(u8 *, int, int, CB),
-    ResetTransferChoiceWidgets5To6(u8 *), ShowTransferChoiceMessage(u8 *, void *);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void ShowTransferChoiceWidgets_021e8498(u8 *s, int show,
-                                                             int reset,
-                                                             int busy) {
-  if (busy)
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kAskEndWiiConnection gCenterSteps[460]  /* 021e8650 */
+#define kConfirmWiiMenu gCenterSteps[463]  /* 021e8714 */
+#define kReturnToConnectMenuFromWii gCenterSteps[472]  /* 021e87f8 */
+extern "C" void ResetWiiCards(CenterScene *), HighlightWiiCard(CenterScene *, MenuSprite *card);
+
+/* Page: connected with a Wii; the cards "Ship" and "Receive". Entering it
+ * chooses "Receive". */
+extern "C" void ShowWiiMenu(CenterScene *scene, int show, int enter, int moving) {
+  if (moving)
     return;
   if (show) {
-    *(int *)(s + 0x28d50) = 11;
-    DrawTransferModeTilemap(s);
-    SetTransferPromptEnabled(s, 1, 0);
-    *(CB *)(s + 0x28d5c) = target_02204fa0[460];
-    SetTransferSlotEnabled(s, 1, 1, 0);
-    *(CB *)(s + 0x28d64) = target_02204fa0[463];
-    SetTransferSlotEnabled(s, 2, 1, 0);
-    SetTransferWidgetAnimations(s, 0);
-    if (reset) {
-      *(int *)(s + 0x25e8) = 1;
-      ReleaseTransferChannelItem(*(u8 **)(s + 0x28e7c));
+    scene->heading = CENTER_HEADING_WII;
+    DrawBoardHeading(scene);
+    SetSignalShown(scene, 1, 0);
+    scene->footerCallbacks[CENTER_BUTTON_BACK] = kAskEndWiiConnection;
+    SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 0);
+    scene->footerCallbacks[CENTER_BUTTON_OK] = kConfirmWiiMenu;
+    SetFooterButton(scene, CENTER_BUTTON_OK, 1, 0);
+    SetSelectionMarkShape(scene, 0);
+    if (enter) {
+      scene->wiiChoice = CENTER_WII_RECEIVE;
+      WithdrawSentCommand(scene->link);
     }
-    ShowTransferModePanelLayout(s, 2);
-    SetControlVisibility(s + 0x6bec, 1);
-    ConfigureTransferPrompt(s, 1, 1, target_02204fa0[472]);
+    SetBoardScreen(scene, 2);
+    SetControlVisibility(&scene->boardList, 1);
+    WatchLink(scene, 1, 1, kReturnToConnectMenuFromWii);
   }
-  SetControlVisibility(&((Widget *)(s + 0x6e74))[5], show);
-  SetControlVisibility(&((Widget *)(s + 0x6e74))[6], show);
-  ResetTransferChoiceWidgets5To6(s);
+  SetControlVisibility(CENTER_CARD_SPRITE(scene, CENTER_CARD_SHIP), show);
+  SetControlVisibility(CENTER_CARD_SPRITE(scene, CENTER_CARD_RECEIVE), show);
+  ResetWiiCards(scene);
   if (show) {
-    int index = 5;
-    int type = *(int *)(s + 0x25e8);
-    if (type == 0)
-      index = 5;
-    else if (type == 1)
-      index = 6;
-    ShowTransferChoiceMessage(s, &((Widget *)(s + 0x6e74))[index]);
+    int card = CENTER_CARD_SHIP;
+    int choice = scene->wiiChoice;
+    if (choice == CENTER_WII_SHIP)
+      card = CENTER_CARD_SHIP;
+    else if (choice == CENTER_WII_RECEIVE)
+      card = CENTER_CARD_RECEIVE;
+    HighlightWiiCard(scene, CENTER_CARD_SPRITE(scene, card));
   }
 }

@@ -1,19 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartTransferPromptAnimation ov005_02202800_usa_StartTransferPromptAnimation
+#define StartCenterFadeIn ov005_02202800_usa_StartTransferPromptAnimation
 #define StartDisplayFade target_02012198
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-void StartDisplayFade(u8 *, int, int, int, int);
+void StartDisplayFade(SceneFade *, int mode, int frames, int, int);
 }
 
-extern "C" void
-StartTransferPromptAnimation(u8 *s,
-                                                MemberCallbackRecord cb) {
-  s[0x264c] &= ~128;
-  StartDisplayFade(s + 0x287a0, 1, 16, 1, 1);
-  MemberCallbackRecord action = cb;
-  action.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)(s + 0x28854) = action;
+/* Fades in the screens that were faded out, with the controls unlocked; `done`
+ * runs at the end. */
+extern "C" void StartCenterFadeIn(CenterScene *scene, SceneCallback done) {
+  scene->root.flags &= ~SCENE_CONTROL_LOCKED;
+  StartDisplayFade(&scene->fade, SCENE_FADE_IN, 16, 1, 1);
+  SceneCallback action = done;
+  action.adjust -= SCENE_CALLBACK_ADJUST;
+  scene->fade.done = action;
 }

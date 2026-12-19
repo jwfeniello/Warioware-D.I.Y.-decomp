@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateRankingOperation main_02025da4_usa_UpdateBackgroundOperation
+#define UpdateStorageOperation main_02025da4_usa_UpdateBackgroundOperation
 #define StartNetworkRequestIfReadyC target_020258d0
 #define StartNetworkTransfer target_02025bb8
 #define SetLocalTransferError target_020239dc
@@ -51,7 +51,7 @@ void FinishPendingOperation(TransferOperation *), EndTransferOperation(TransferO
  * with rankInitData and the user data. */
 /* updatesSeen is unsigned; the signed compare of the timeout needs the
  * cast. */
-extern "C" void UpdateRankingOperation(TransferWorker *worker) {
+extern "C" void UpdateStorageOperation(TransferWorker *worker) {
   TransferOperation *op = &worker->operationC;
   int failed = 0;
   target_0224a9f4();

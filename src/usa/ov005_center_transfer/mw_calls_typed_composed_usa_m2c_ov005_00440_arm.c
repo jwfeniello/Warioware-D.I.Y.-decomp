@@ -1,49 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ComputeTransferRecordChecksums ov005_021f2424_usa_m2c_composed
-#define GetTransferBuffer_0220298c target_0220298c
+#define PackChallengeGame ov005_021f2424_usa_m2c_composed
+#define GetSendBuffer target_0220298c
 #define SetCreationHeaderChecksum target_0202d8dc
 #define SetCreationBodyChecksum target_0202d914
-#define ResetTransferStreamState target_0220348c
+#define PackCreation target_0220348c
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_RequestOperationCEnabled target_020267d0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/center.h"
+void SetCreationHeaderChecksum();
+void SetCreationBodyChecksum();
+void PackCreation();
+extern SceneCallback gCenterSteps[];
+int GetTransferContext_020263b8();
+int Transfer_RequestOperationCEnabled();
+int GetSendBuffer();
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK SetCreationHeaderChecksum();
-M2C_UNK SetCreationBodyChecksum();
-M2C_UNK ResetTransferStreamState();
-extern M2C_UNK target_02204fa0;
-s32 GetTransferContext_020263b8();
-s32 Transfer_RequestOperationCEnabled();
-s32 GetTransferBuffer_0220298c();
-
-void ComputeTransferRecordChecksums(void *arg0) {
+/* First request step of a challenge entry: sets the game's checksums and
+ * starts packing it into transferBuffer on a thread. */
+void PackChallengeGame(CenterScene *scene) {
     struct {
-        s32 sp0;
+        int size;
     } frame;
 
-    s32 temp_r4;
-    s32 var_r0;
+    int game;
+    int unavailable;
 
     if (Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 1) == 0) {
-        var_r0 = 1;
+        unavailable = 1;
     } else {
-        var_r0 = 0;
+        unavailable = 0;
     }
-    if (var_r0 != 0) {
+    if (unavailable != 0) {
         return;
     }
-    temp_r4 = GetTransferBuffer_0220298c(arg0, 0, NULL);
+    game = GetSendBuffer(scene, SAVE_KIND_GAME, 0);
     SetCreationHeaderChecksum();
-    SetCreationBodyChecksum(temp_r4);
-    frame.sp0 = 0;
-    ResetTransferStreamState(arg0, GetTransferBuffer_0220298c(arg0, 0, &frame.sp0), frame.sp0);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x6e0);
+    SetCreationBodyChecksum(game);
+    frame.size = 0;
+    PackCreation(scene, GetSendBuffer(scene, SAVE_KIND_GAME, &frame.size), frame.size);
+    scene->requestStep = gCenterSteps[CENTER_STEP_UPLOAD_CHALLENGE_GAME];
 }
-

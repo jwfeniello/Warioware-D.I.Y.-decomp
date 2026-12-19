@@ -1,17 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsTransferStatus3Or5 ov005_02200328_usa_ghidra
+#define IsFatalWifiError ov005_02200328_usa_ghidra
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_exchange.h"
 
-typedef unsigned int uint;
-typedef int bool;
-
-int IsTransferStatus3Or5(int arg0)
-
+/* Whether an error of the Wi-Fi worker (enum TransferErrorState) can only be
+ * ended by turning the system off. */
+int IsFatalWifiError(int errorState)
 {
-  if (arg0 == 3) {
+  if (errorState == TRANSFER_ERROR_FATAL) {
     return 1;
   }
-  return (uint)(arg0 == 5);
+  return (unsigned int)(errorState == TRANSFER_ERROR_LOCAL_FATAL);
 }
-

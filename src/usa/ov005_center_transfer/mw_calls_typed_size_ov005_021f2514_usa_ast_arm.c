@@ -1,43 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueueTransferWorkerCommand ov005_021f2514_usa_ast
+#define RequestChallengeEntryWrite ov005_021f2514_usa_ast
 #define GetTransferContext_020263b8 target_020263b8
+#define gCenterFieldTheme target_02203b08
+#define gCenterFieldFileId target_02203b68
+#define gCenterContestTable target_02203b80
 #define Transfer_QueueWorkerCommand1 target_02026814
-#define GetCappedSceneCounter target_021f08d0
+#define GetChallengeThemeNumber target_021f08d0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center.h"
+int * GetTransferContext_020263b8(void);
+extern const char gCenterFieldTheme[]; /* "m_no" */
+extern const char gCenterFieldFileId[]; /* "m_file_id" */
+extern SceneCallback gCenterSteps[];
+extern const char gCenterContestTable[]; /* "contest_us" */
+extern CenterWork *gCenterWork;
+int Transfer_QueueWorkerCommand1(int, const char *, void *, int, int *recordId);
+unsigned int GetChallengeThemeNumber(CenterScene *);
+/* A sent game's m_no is its theme number plus this; a mark has the number
+ * alone (RequestChallengeMarkWrite). */
+#define CHALLENGE_ENTRY_BASE 100
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK * GetTransferContext_020263b8(void);
-extern M2C_UNK target_02203b08;
-extern M2C_UNK target_02203b68;
-extern M2C_UNK target_02204fa0;
-extern s32 target_02203b80;
-extern void *target_021a2b90;
-s32 Transfer_QueueWorkerCommand1(s32, M2C_UNK *, void *, s32, u8 *);
-u32 GetCappedSceneCounter(s32);
-
-void QueueTransferWorkerCommand(void *arg0)
+/* Request step: makes the record of the uploaded game in "contest_us". */
+void RequestChallengeEntryWrite(CenterScene *scene)
 {
-  s8 *new_var;
-  s32 *temp_r0;
-  void *temp_r5;
-  void *temp_r7;
-  temp_r0 = GetTransferContext_020263b8();
-  temp_r5 = target_021a2b90 + 0x1D58;
-  *((s32 *) (((u8 *) temp_r5) + 8)) = 0;
-  *((M2C_UNK **) (((u8 *) target_021a2b90) + 0x8C0)) = &target_02203b08;
-  *((s32 *) (((u8 *) target_021a2b90) + 0x8C4)) = 0;
-  temp_r7 = target_021a2b90;
-  new_var = (s8 *) (((u8 *) temp_r7) + 0x8C8);
-  *new_var = (s8) (GetCappedSceneCounter((s32) arg0) + 0x64);
-  *((M2C_UNK **) (((u8 *) target_021a2b90) + 0x8D0)) = &target_02203b68;
-  *((s32 *) (((u8 *) target_021a2b90) + 0x8D4)) = 2;
-  *((s32 *) (((u8 *) target_021a2b90) + 0x8D8)) = (s32) (*((s32 *) (((u8 *) temp_r5) + 0x10)));
-  Transfer_QueueWorkerCommand1((s32) temp_r0, &target_02203b80, target_021a2b90 + 0x8C0, 2, temp_r5 + 4);
-  *((Copy2 *) (((u8 *) arg0) + 0x2588)) = *((const Copy2 *) (((u8 *) (&target_02204fa0)) + 0x6d0));
+  signed char *themeField;
+  int *worker;
+  CenterCrateSlot *entry;
+  CenterWork *work;
+  worker = GetTransferContext_020263b8();
+  entry = &gCenterWork->store.contestEntry;
+  entry->filled = 0;
+  gCenterWork->fields[0].name = gCenterFieldTheme;
+  gCenterWork->fields[0].type = CENTER_FIELD_BYTE;
+  work = gCenterWork;
+  themeField = &work->fields[0].byte;
+  *themeField = (signed char) (GetChallengeThemeNumber(scene) + CHALLENGE_ENTRY_BASE);
+  gCenterWork->fields[1].name = gCenterFieldFileId;
+  gCenterWork->fields[1].type = CENTER_FIELD_INT;
+  gCenterWork->fields[1].number = entry->fileId;
+  Transfer_QueueWorkerCommand1((int) worker, gCenterContestTable, gCenterWork->fields, 2, &entry->recordId);
+  scene->requestStep = gCenterSteps[CENTER_STEP_REQUEST_CHALLENGE_MARK_WRITE];
 }
-

@@ -3,6 +3,7 @@
 #define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteResourceAt target_02007a24
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define GetDisplayChild target_0201168c
 #define DynamicCast target_020b6384
 #define SetControlVisibility target_0200ea20
@@ -17,7 +18,7 @@ void LoadPaletteResourceAt(PaletteBuffer *, int, u8 *);
 }
 extern "C" {
 // RTTI of the list entry type and of the particle widget type.
-extern u8 gTypeInfoCDisplayObject[], target_020c0588[];
+extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
 void SetControlVisibility(u8 *, int);
 u8 *GetDisplayChild(u8 *, unsigned),
     *DynamicCast(u8 *, const void *, const void *, int);
@@ -56,7 +57,7 @@ StartMicrogameSceneEffect(MicrogameDisplay *display, int effect, int tempo) {
         u8 *particle = GetDisplayChild(display->particles, i);
         if (particle)
           particle =
-              DynamicCast(particle, gTypeInfoCDisplayObject, target_020c0588, -1);
+              DynamicCast(particle, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
         *(int *)(particle + PARTICLE_STEP) = step;
         particle[PARTICLE_FLAGS] |= PARTICLE_MOVING;
       }
@@ -70,7 +71,7 @@ StartMicrogameSceneEffect(MicrogameDisplay *display, int effect, int tempo) {
         u8 *particle = GetDisplayChild(display->particles, i);
         if (particle)
           particle =
-              DynamicCast(particle, gTypeInfoCDisplayObject, target_020c0588, -1);
+              DynamicCast(particle, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
         particle[PARTICLE_FLAGS] &= ~PARTICLE_MOVING;
       }
     }

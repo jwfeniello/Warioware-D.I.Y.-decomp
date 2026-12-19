@@ -25,7 +25,7 @@
 #define ClearIrqFlag_021d45aa target_02090e34
 #define ClearIrqFlag_021d45ac target_02090e48
 #define ClearIrqFlag_021d45a6 target_02090e5c
-#define ClearIrqFlag_021d45a0 target_02090e70
+#define GX_DisableBankForLCDC target_02090e70
 #define DisableSubObjExtPaletteAlt target_02090eac
 #define DisableSubBgExtPaletteAlt target_02090ed4
 /* NAMES END */
@@ -72,7 +72,7 @@ s32 ClearIrqFlag_021d45a8();
 s32 ClearIrqFlag_021d45aa();
 s32 ClearIrqFlag_021d45ac();
 s32 ClearIrqFlag_021d45a6();
-s32 ClearIrqFlag_021d45a0();
+s32 GX_DisableBankForLCDC();
 s32 DisableSubObjExtPaletteAlt();
 s32 DisableSubBgExtPaletteAlt();
 s32 target_020926d4();
@@ -242,7 +242,7 @@ void ov030_02244710_usa_m2c(void) {
     M2C_FIELD(&target_02255814, s32 *, 0x24) = DisableSubObjExtPaletteAlt();
     M2C_FIELD(&target_02255814, s32 *, 0x28) = DisableSubBgExtPaletteAlt();
     M2C_FIELD(&target_02255814, s32 *, 0x2C) = ClearIrqFlag_021d45a6();
-    M2C_FIELD(&target_02255814, s32 *, 0x30) = ClearIrqFlag_021d45a0();
+    M2C_FIELD(&target_02255814, s32 *, 0x30) = GX_DisableBankForLCDC();
     target_0209090c(M2C_FIELD(&target_02255814, s32 *, 0x2C));
     target_022448b4();
 }

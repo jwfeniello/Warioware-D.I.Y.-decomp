@@ -1,3 +1,4 @@
+/* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginEditorPanelCloseTransition ov019_02204474_usa_recovered_operand
 #define SetMotionReverse target_0200ee2c
@@ -15,7 +16,6 @@
 #define SlideEditorListPanels target_021fbc8c
 #define SetEditorInputMode2 target_02204418
 /* NAMES END */
-/* WarioWare D.I.Y., ARM946E-S. */
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;

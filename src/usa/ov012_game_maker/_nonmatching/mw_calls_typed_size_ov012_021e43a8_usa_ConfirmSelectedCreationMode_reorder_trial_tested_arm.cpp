@@ -1,63 +1,61 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StoreMakerGameLength ov012_021e43a8_usa_ConfirmSelectedCreationMode_v6
 #define gMakerCallbacks target_021ecd00
-#define gNoCallback target_020bfc00
 #define gSaveWriteRecord target_021cb850
-#define gMessageBank target_021a2760
-#define gBgLayers target_021a0ad0
-#define GetMessageString target_0200c3cc
 #define HasExtendedRuleTime target_02030de4
-#define ShowPromptSingleA target_02038514
 #define SetControlVisibility target_0200ea20
 #define RestoreMakerPanels target_021e3f2c
 #define FillTilemapRange target_02008e20
+#define gBgLayers target_021a0ad0
 #define SizePromptToText target_020388fc
-#define gSaveManagerHigh target_021cad24
-#define gMakerArtItem target_021a2ca8
-#define gMakerObject target_021a2c98
-#define CountObjectArtBlocks target_02031188
-#define GetFreeObjectTileCount target_0203135c
-#define CountArtBlocks target_02031200
-#define PlaySoundEffect target_02005ba4
-#define ShowSelectionPromptMessage target_02038ab8
-#define ShowButtonStateAndPlaySound target_02037bd4
-#define StartMotionDelay target_0200f274
-#define DrawPromptTextLayer target_02038ca0
-#define MoveDisplayObjectTo target_0200f084
-#define SetMotionReverse target_0200ee2c
+#define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
+#define ShowPromptSingleA target_02038514
+#define gNoCallback target_020bfc00
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "generated/prompt_positions.h"
+#include "wwdiy/microgame_maker.h"
+
 extern "C" {
-extern MemberCallbackRecord gMakerCallbacks[], gNoCallback;
-extern u8 *gSaveWriteRecord, gSaveManagerHigh[], target_021b5d24[], gMessageBank[], gBgLayers[];
-extern int gMakerArtItem, gMakerObject;
-int CountObjectArtBlocks(u8 *, int), GetFreeObjectTileCount(u8 *), CountArtBlocks(u8 *, int, int),
-    GetMessageString(u8 *, int), HasExtendedRuleTime(u8 *);
-void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
-    ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
-    ShowButtonStateAndPlaySound(u8 *, int, int, int, int), StartMotionDelay(u8 *, int),
-    DrawPromptTextLayer(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    MoveDisplayObjectTo(u8 *, int, int, int, int), SetMotionReverse(u8 *, int),
-    RestoreMakerPanels(u8 *), FillTilemapRange(u8 *, int),
-    SizePromptToText(u8 *, u8 *, int, int, int, int, int, int);
+extern MemberCallbackRecord gMakerCallbacks[];
+extern u8 *gSaveWriteRecord; /* the game being edited */
+int HasExtendedRuleTime(u8 *game);
+void SetControlVisibility(void *control, int visible), RestoreMakerPanels(MicrogameMaker *),
+    FillTilemapRange(BgLayer *, int tile);
 }
 
-extern "C" void StoreMakerGameLength(u8 *scene) {
+/* "Any AI trigger times from 9-1 to 16-4 have been changed to "end"!" */
+#define MSG_TIMES_CUT 0xA0006
+#define PROMPT_TEXT_TILE 0x260
+/* The second table entry of CallShowCreationModePanelB, a copy of
+ * MAKER_CB_RESTORE_PANELS. */
+#define MAKER_CB_RESTORE_PANELS_B 118
+/* The length byte, reached from its rules' end (the offset is split as in
+ * the retail code). */
+#define LENGTH_BASE 0xDB89
+#define LENGTH_FIELD (MAKER_GAME_LENGTH - LENGTH_BASE)
+
+/* MAKER_CB_STORE_LENGTH: the length picker has closed with OK. Stores the
+ * length picked in the game and shows the panels again. When a long game
+ * becomes short and its AI uses times past the new end, the message that
+ * they were changed to "end" comes first. */
+extern "C" void StoreMakerGameLength(MicrogameMaker *scene) {
     u8 **owner = &gSaveWriteRecord;
-    u8 *save = (*owner);
-    scene[88] &= ~128;
-    u8 *details = save + 0xdb89;
-    if (*(int *)(scene + 0x1e824) != 0 || !details[0xa7c] || !HasExtendedRuleTime(save))
+    u8 *game = (*owner);
+    MAKER_CONTROL(scene)->flags &= ~MAKER_LOCKED;
+    u8 *base = game + LENGTH_BASE;
+    if (scene->lengthChoice != MAKER_LENGTH_SHORT || !base[LENGTH_FIELD] ||
+        !HasExtendedRuleTime(game))
         RestoreMakerPanels(scene);
     else {
-        SetControlVisibility(scene + 0x182ec, 0);
+        SetControlVisibility(&scene->lengthPicker, 0);
         FillTilemapRange(gBgLayers, 0);
-        SizePromptToText(scene, scene + 0x27e4, GetMessageString(gMessageBank, 0xa0006), 0x260, 0,
-                         11, 12, 20);
-        MemberCallbackRecord cb = gMakerCallbacks[118];
-        cb.encodedThisAdjustment -= 112;
-        ShowPromptSingleA(scene, cb, gNoCallback);
+        SizePromptToText((u8 *)scene, (u8 *)&scene->promptTiles,
+                         GetMessageString(gMessageBank, MSG_TIMES_CUT), PROMPT_TEXT_TILE, 0,
+                         MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, 20);
+        MemberCallbackRecord onClose = gMakerCallbacks[MAKER_CB_RESTORE_PANELS_B];
+        onClose.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+        ShowPromptSingleA((u8 *)scene, onClose, gNoCallback);
     }
-    (*owner)[0xe605] = *(int *)(scene + 0x1e824);
+    (*owner)[MAKER_GAME_LENGTH] = scene->lengthChoice;
 }

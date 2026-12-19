@@ -1,30 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferBuffer_02202904 ov005_02202904_usa_GetTransferBuffer
+#define GetReceiveBuffer ov005_02202904_usa_GetTransferBuffer
 #define gSaveManager target_021a2d24
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" u8 gSaveManager[];
+#include "wwdiy/center_exchange.h"
+extern "C" unsigned char gSaveManager[];
+#define RECEIVE_BUFFER 0x13000         /* SaveManager.workBuffers[1] */
 
-extern "C" u8 *GetTransferBuffer_02202904(void *, int mode,
-                                                    int *length) {
-  u8 *ptr = 0;
-  int size = 0;
-  u8 *storage = gSaveManager;
-  switch (mode) {
-  case 0:
-    ptr = storage + 0x13000;
-    size = 0x10000;
+/* The buffer a creation is received in, and its size for the kind. */
+extern "C" unsigned char *GetReceiveBuffer(CenterScene *scene, int kind, int *size) {
+  unsigned char *buffer = 0;
+  int bytes = 0;
+  unsigned char *manager = gSaveManager;
+  switch (kind) {
+  case SAVE_KIND_GAME:
+    buffer = manager + RECEIVE_BUFFER;
+    bytes = 0x10000;
     break;
-  case 1:
-    ptr = storage + 0x13000;
-    size = 0x2000;
+  case SAVE_KIND_RECORD:
+    buffer = manager + RECEIVE_BUFFER;
+    bytes = 0x2000;
     break;
-  case 2:
-    ptr = storage + 0x13000;
-    size = 0x3800;
+  case SAVE_KIND_COMIC:
+    buffer = manager + RECEIVE_BUFFER;
+    bytes = 0x3800;
     break;
   }
-  if (length)
-    *length = size;
-  return ptr;
+  if (size)
+    *size = bytes;
+  return buffer;
 }

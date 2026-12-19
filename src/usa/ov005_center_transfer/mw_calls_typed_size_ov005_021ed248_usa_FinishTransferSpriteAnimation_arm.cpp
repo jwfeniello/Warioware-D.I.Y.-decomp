@@ -1,51 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FinishTransferSpriteAnimation ov005_021ed248_usa_FinishTransferSpriteAnimation
-#define SetTransferPromptCallback target_021fc004
+#define FinishCrateDoorAnimation ov005_021ed248_usa_FinishTransferSpriteAnimation
+#define SetCenterStep target_021fc004
 #define gNoCallback target_020bfc00
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define CanRunStep target_021fc1d8
 #define GetArrayElement16 target_02088374
-#define UpdateTransferEntrySprites target_022026c4
+#define MarkControl target_022026c4
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center.h"
+/* NitroSystem's animation data: a sequence and its frames. */
 struct Frame {
-  unsigned short index, data, duration, reserved;
+    unsigned short index, data, duration, reserved;
 };
 struct Sequence {
-  unsigned short count, pad;
-  int reserved[2];
-  Frame *frames;
-};
-struct Sprite {
-  u8 data[368];
+    unsigned short count, pad;
+    int reserved[2];
+    Frame *frames;
 };
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], gNoCallback;
-extern int target_021a2b80, target_021a2bd0;
-int MarkTransferPromptRequestAndCheckIdle(u8 *);
+extern SceneCallback gCenterSteps[], gNoCallback;
+extern int gCenterCrateKind, gCenterCrateSlot;
+int CanRunStep(CenterScene *);
 Sequence *GetArrayElement16(void *, int);
-void SetTransferPromptCallback(u8 *, int, MemberCallbackRecord),
-    UpdateTransferEntrySprites(u8 *, Sprite *);
+void SetCenterStep(CenterScene *, int, SceneCallback),
+    MarkControl(CenterScene *, MenuSprite *);
 }
 
-extern "C" void FinishTransferSpriteAnimation(u8 *s) {
-  if (!MarkTransferPromptRequestAndCheckIdle(s))
-    return;
-  u8 *selected = ((Sprite *)(s + 0x6e74))[14].data;
-  Sequence *seq = GetArrayElement16(*(void **)(selected + 0xe4),
-                                  *(unsigned short *)(selected + 0x140));
-  unsigned total = 0;
-  unsigned i = 0;
-  unsigned n = seq->count;
-  for (; i < n; i++)
-    total += seq->frames[i].duration;
-  if (*(unsigned *)(s + 0x2534) < total)
-    return;
-  SetTransferPromptCallback(s, 0, gNoCallback);
-  s[0x264c] &= ~128;
-  UpdateTransferEntrySprites(s, ((Sprite *)(s + 0x6e74)) +
-                         ((target_021a2b80 + 14) + target_021a2bd0 * 3));
-  MemberCallbackRecord action = target_02204fa0[271];
-  action.encodedThisAdjustment -= 112;
-  SetTransferPromptCallback(s, 1, action);
+/* Waits until the doors are open (the length of their animation), then
+ * unlocks the screen and puts the red frame on the selected slot. */
+extern "C" void FinishCrateDoorAnimation(CenterScene *scene) {
+    if (!CanRunStep(scene))
+        return;
+    MenuSprite *door = &CENTER_ARRAY(scene, MenuSprite, cards)[CENTER_CARD_DOORS];
+    /* image + 0x1C the animation bank, image + 0x78 the animation's index */
+    Sequence *sequence = GetArrayElement16(*(void **)(door->image + 0x1c),
+                                           *(unsigned short *)(door->image + 0x78));
+    unsigned total = 0;
+    unsigned i = 0;
+    unsigned n = sequence->count;
+    for (; i < n; i++)
+        total += sequence->frames[i].duration;
+    if ((unsigned)scene->timer < total)
+        return;
+    SetCenterStep(scene, 0, gNoCallback);
+    scene->root.flags &= ~SCENE_CONTROL_LOCKED;
+    MarkControl(scene, CENTER_ARRAY(scene, MenuSprite, cards) +
+                                          ((gCenterCrateKind + CENTER_CARD_DOORS) + gCenterCrateSlot * 3));
+    SceneCallback step = gCenterSteps[CENTER_STEP_UPDATE_CRATE_PAGE_2];
+    step.adjust -= SCENE_CALLBACK_ADJUST;
+    SetCenterStep(scene, 1, step);
 }

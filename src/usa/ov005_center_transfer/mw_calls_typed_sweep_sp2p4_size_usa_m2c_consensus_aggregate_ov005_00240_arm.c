@@ -1,37 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RequestMatchingTransferRecord ov005_021eae08_usa_m2c_consensus_sweep_sp2p4_aggregate_s
+#define RequestContestText ov005_021eae08_usa_m2c_consensus_sweep_sp2p4_aggregate_s
 #define GetTransferContext_020263b8 target_020263b8
-#define MatchTransferRecordFormat target_021deaa8
+#define MatchesFilePattern target_021deaa8
 #define SetTransferRequest16C target_020267b0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK * GetTransferContext_020263b8(void);
-extern M2C_UNK target_02204fa0;
-extern s32 target_02203b74;
-extern void *target_021a2b90;
-s32 MatchTransferRecordFormat(void *, M2C_UNK *);
-void SetTransferRequest16C(void **, s32, void *, s32);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kReadContestTextStep gCenterSteps[373]  /* 021eaebc */
+int *GetTransferContext_020263b8(void);            /* the Wi-Fi worker */
+extern char target_02203b74[];                     /* "CT000.txt" */
+extern CenterWork *gCenterWork;
+int MatchesFilePattern(CenterNdFile *file, char *pattern);
+void SetTransferRequest16C(void *worker, CenterNdFile *file, char *text, int size); /* downloads a file */
 
-void RequestMatchingTransferRecord(void *arg0) {
-    s32 *temp_r4;
-    void *temp_r5;
+/* Step of the store's download: the newest file of the design challenge is
+ * known; loads its text (contestText), unless name or size are wrong. */
+void RequestContestText(CenterScene *scene) {
+    int *worker;
+    CenterNdFile *file;
 
-    temp_r4 = GetTransferContext_020263b8();
-    temp_r5 = target_021a2b90 + 0x1BC8;
-    if ((u32) M2C_FIELD(temp_r5, u32 *, 0xAC) > 0xD9U) {
-        M2C_FIELD(target_021a2b90, s32 *, 0x1BC4) = 0;
-    } else if (MatchTransferRecordFormat(temp_r5, &target_02203b74) == 0) {
-        M2C_FIELD(target_021a2b90, s32 *, 0x1BC4) = 0;
+    worker = GetTransferContext_020263b8();
+    file = &gCenterWork->store.contestFile;
+    if ((unsigned int) file->size > CENTER_THEME_TEXT - 4) {
+        gCenterWork->store.contestCount = 0;
+    } else if (MatchesFilePattern(file, target_02203b74) == 0) {
+        gCenterWork->store.contestCount = 0;
     }
-    if (M2C_FIELD(target_021a2b90, s32 *, 0x1BC4) != 0) {
-        SetTransferRequest16C((void **) temp_r4, (s32) temp_r5, target_021a2b90 + 0x1C78, 0xD9);
+    if (gCenterWork->store.contestCount != 0) {
+        SetTransferRequest16C(worker, file, gCenterWork->store.contestText, CENTER_THEME_TEXT - 4);
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xba8);
+    scene->requestStep = kReadContestTextStep;
 }
-

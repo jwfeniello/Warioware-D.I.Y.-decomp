@@ -1,35 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueueTransferProfileName ov005_021ff878_usa_cache_types
-#define QueueTransferChannelRequest target_021ff5e0
-#define QueueTransferChannelItem target_021ff694
+#define ExchangeNames ov005_021ff878_usa_cache_types
+#define SendToPartner target_021ff5e0
+#define ReceiveFromPartner target_021ff694
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
+/* gSaveManager.record.playerName */
+#define gPlayerName target_021a2d5f
+extern unsigned char gPlayerName[];
+extern unsigned char gCenterSteps[];
+extern void SendToPartner();
+extern void ReceiveFromPartner();
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned char undefined1;
-
-extern u8 target_021a2d5f[];
-extern u8 target_02204fa0[];
-extern void QueueTransferChannelRequest();
-extern void QueueTransferChannelItem();
-
-void QueueTransferProfileName(undefined *arg0)
-
+/* Sends the player's name to the partner and waits for the partner's. Its
+ * terminator is copied from a zero byte of the callback table. */
+void ExchangeNames(CenterScene *scene)
 {
-  uint uVar1;
-  int iVar2;
-  
-  iVar2 = *(int *)(arg0 + 0x39fac);
-  uVar1 = 0;
+  unsigned int i;
+  int name;
+
+  name = (int)scene->ownName;
+  i = 0;
   do {
-    *(undefined1 *)(iVar2 + uVar1) = *(undefined1 *)(uVar1 + ((u32)target_021a2d5f));
-    uVar1 = uVar1 + 1;
-  } while (uVar1 < 0x13);
-  *(undefined1 *)(*(int *)(arg0 + 0x39fac) + 0x12) = (*(unsigned char *)(target_02204fa0+0x2));
-  QueueTransferChannelRequest(arg0,0,*(undefined **)(arg0 + 0x39fac),0x20);
-  QueueTransferChannelItem(arg0,0,*(int *)(arg0 + 0x39fb0),0x20);
+    *(unsigned char *)(name + i) = *(unsigned char *)(i + ((unsigned int)gPlayerName));
+    i = i + 1;
+  } while (i < SAVE_NAME_BYTES);
+  *(unsigned char *)((int)scene->ownName + SAVE_NAME_BYTES - 1) = (*(unsigned char *)(gCenterSteps+0x2));
+  SendToPartner(scene,CENTER_PORT_DATA,(unsigned char *)scene->ownName,CENTER_NAME_BYTES);
+  ReceiveFromPartner(scene,CENTER_PORT_DATA,(int)scene->partnerName,CENTER_NAME_BYTES);
   return;
 }

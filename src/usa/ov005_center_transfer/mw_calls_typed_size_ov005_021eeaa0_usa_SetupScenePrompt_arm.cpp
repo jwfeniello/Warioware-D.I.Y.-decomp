@@ -1,38 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupScenePrompt_021eeaa0 ov005_021eeaa0_usa_SetupScenePrompt
+#define FinishCrateReceive ov005_021eeaa0_usa_SetupScenePrompt
 #define gNoCallback target_020bfc00
-#define ClearTransferPromptIfIdle target_021fc6c4
-#define ShowTransferMenuPrompt target_021fcb2c
-#define RouteTransferPrompt target_02200620
-#define StampReceivedCreation target_02202a14
-#define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define StopStepAndLock target_021fc6c4
+#define ShowWindowText target_021fcb2c
+#define ShowPendingWifiError target_02200620
+#define StampReceivedCreation target_02202a14
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern u8 target_021a2b80[];
-extern MemberCallbackRecord target_02204fa0[];
-extern MemberCallbackRecord target_022051b0[];
-extern MemberCallbackRecord target_02205fa0[];
-int ClearTransferPromptIfIdle(u8 *);
-void ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *);
-int RouteTransferPrompt(u8 *, MemberCallbackRecord, MemberCallbackRecord);
-void StampReceivedCreation(u8 *, int);
+extern int gCenterCrateKind;
+extern SceneCallback gNoCallback, gCenterSteps[], gCenterSteps2[];
+extern SceneCallback gCenterStepLeaveCrateOffline;
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+int StopStepAndLock(CenterScene *);
+void ShowWindowText(CenterScene *, int text, void *window, void *frame);
+int ShowPendingWifiError(CenterScene *, SceneCallback offline, SceneCallback retry);
+void StampReceivedCreation(CenterScene *, int kind);
+void ShowPromptChoice2(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
+                       SceneCallback, SceneCallback, SceneCallback);
 }
-extern "C" void SetupScenePrompt_021eeaa0(u8 *editor) {
-  if (ClearTransferPromptIfIdle(editor) != 0)
-    return;
-  if (RouteTransferPrompt(editor, target_022051b0[0], target_02205fa0[142]) != 0)
-    return;
-  StampReceivedCreation(editor, *(int *)(target_021a2b80));
-  ShowTransferMenuPrompt(editor, GetMessageString(gMessageBank, 458898),
-                  editor + 0x28610, editor + 0x28b4c);
-  MemberCallbackRecord pos0, pos1;
-  pos1 = target_02204fa0[286];
-  pos1.encodedThisAdjustment -= 112;
-  pos0 = target_02204fa0[287];
-  pos0.encodedThisAdjustment -= 112;
-  ShowPromptChoice2(editor, editor + 0x28610, pos0, pos1, gNoCallback,
-                  gNoCallback, gNoCallback);
+
+/* The product is received: stamps its header with the day and one more copy
+ * and asks "Try this out?" (0x070092). */
+extern "C" void FinishCrateReceive(CenterScene *scene) {
+    if (StopStepAndLock(scene) != 0)
+        return;
+    if (ShowPendingWifiError(scene, gCenterStepLeaveCrateOffline,
+                            gCenterSteps2[CENTER_STEP_RESUME_CRATE_PAGE_B - 512]) != 0)
+        return;
+    StampReceivedCreation(scene, gCenterCrateKind);
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x92)),
+                           &scene->control28610, &scene->baseWindow1);
+    SceneCallback yes, no;
+    no = gCenterSteps[CENTER_STEP_PRESS_SKIP_CRATE_TRY];
+    no.adjust -= SCENE_CALLBACK_ADJUST;
+    yes = gCenterSteps[CENTER_STEP_PRESS_TRY_CRATE_ITEM];
+    yes.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptChoice2(scene, &scene->control28610, yes, no, gNoCallback, gNoCallback, gNoCallback);
 }

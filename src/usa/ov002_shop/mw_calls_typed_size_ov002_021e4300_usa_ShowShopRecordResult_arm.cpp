@@ -7,6 +7,7 @@
 #define HasShelfExtraItem target_02040038
 #define gMessageBank target_021a2760
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define GetMessageString target_0200c3cc
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
@@ -23,7 +24,7 @@ extern int gShopKind;
 extern u8 gMessageBank[];
 /* RTTI descriptors for DynamicCast: the control base class and the sprite
  * class the pressed control is cast to. */
-extern u8 gTypeInfoCDisplayObject[], target_020c0588[];
+extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
 int IsShelfEntryInExtraSlot(Shelf *), HasShelfExtraItem(Shelf *),
     GetMessageString(u8 *, int);
 u8 *DynamicCast(u8 *, u8 *, u8 *, int);
@@ -49,7 +50,7 @@ extern "C" void FinishPlacingItem(ShopScene *scene, u8 *control) {
     return;
   u8 *sprite = control;
   if (control)
-    sprite = DynamicCast(control, gTypeInfoCDisplayObject, target_020c0588, -1);
+    sprite = DynamicCast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   SetEntryAnimation(sprite, 0, 1);
   if (HasShelfExtraItem(&scene->shelf)) {
     PlaySoundEffect(scene->base.sounds[0], PROMPT_SOUND_CHOSEN);

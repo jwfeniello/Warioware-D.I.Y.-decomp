@@ -1,45 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferSelectionControlVisibility ov005_02201cac_usa_arithmetic
+#define ShowCaseTurnButton ov005_02201cac_usa_arithmetic
 #define SetControlVisibility target_0200ea20
-#define IsTransferReceiveModeActive target_021ea9f4
+#define IsInStore target_021ea9f4
 #define JumpObjectMotionToEnd target_0200e360
 #define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_exchange.h"
+void JumpObjectMotionToEnd();
+void SetControlVisibility();
+void SetMotionReverse();
+void SetEntryAnimation();
+int IsInStore();
 
-M2C_UNK JumpObjectMotionToEnd();
-M2C_UNK SetControlVisibility();
-M2C_UNK SetMotionReverse();
-M2C_UNK SetEntryAnimation();
-s32 IsTransferReceiveModeActive();
+/* Slides the button that turns the case over (titleSprites[1], or [2] with the
+ * NinSoft Store's graphics) in or out, or puts it there at once. */
+void ShowCaseTurnButton(CenterScene *scene, int shown, int atOnce) {
+    int offset;
+    int unused;
+    int inCenter;
+    int i;
+    void *sprites = scene->titleSprites;
 
-void SetTransferSelectionControlVisibility(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_r5;
-    s32 temp_r6;
-    s32 var_r1;
-    s32 var_r7;
-
-    var_r7 = 1;
+    i = 1;
     do {
-        temp_r5 = var_r7 * 0x170;
-        SetMotionReverse((arg0 + 0x45B4) + temp_r5, arg1);
-        if (arg2 != 0) {
-            JumpObjectMotionToEnd((arg0 + 0x45B4) + temp_r5);
+        offset = i * (int) sizeof(MenuSprite);
+        SetMotionReverse(((void *) scene->titleSprites) + offset, shown);
+        if (atOnce != 0) {
+            JumpObjectMotionToEnd(((void *) scene->titleSprites) + offset);
         }
-        if (arg1 == 0) {
-            SetEntryAnimation((arg0 + 0x45B4) + temp_r5, 0, 0);
+        if (shown == 0) {
+            SetEntryAnimation(((void *) scene->titleSprites) + offset, 0, 0);
         }
-        var_r7 += 1;
-    } while (var_r7 < 3);
-    if (IsTransferReceiveModeActive(arg0) == 0) {
-        var_r1 = 1;
+        i += 1;
+    } while (i < 3);
+    if (IsInStore(scene) == 0) {
+        inCenter = 1;
     } else {
-        var_r1 = 0;
+        inCenter = 0;
     }
-    SetControlVisibility((s32) (arg0 + 0x4724), var_r1);
-    SetControlVisibility((s32) (arg0 + 0x4894), IsTransferReceiveModeActive(arg0));
+    SetControlVisibility((int) &scene->titleSprites[1], inCenter);
+    SetControlVisibility((int) &scene->titleSprites[2], IsInStore(scene));
 }
-

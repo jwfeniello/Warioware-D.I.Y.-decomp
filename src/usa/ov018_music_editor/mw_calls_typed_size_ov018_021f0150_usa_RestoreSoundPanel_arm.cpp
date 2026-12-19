@@ -17,6 +17,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ClearMotion target_0200d814
 #define SetSpriteAnimationIndex target_0200aa2c
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 
 #include "generated/ov018_sound_panel.h"
@@ -60,7 +61,7 @@ extern "C" void RestoreSoundPanel(ArrangementScene *scene) {
   SizePromptToText(scene, &scene->images[0],
                   GetMessageString(gMessageBank, 0x160002), 544, 1, 11, 12,
                   20);
-  MemberCallbackRecord p = target_0220a244[56];
+  MemberCallbackRecord p = gArrangementCallbacks[56];
   p.encodedThisAdjustment -= 112;
   ShowPromptSingleA(scene, p, gNoCallback);
   scene->listA834.flags |= 0x80;

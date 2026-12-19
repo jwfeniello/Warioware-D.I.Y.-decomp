@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DeleteAllMessageChildren main_020122f0_usa_ghidra_virtual
 #define GetDisplayChild target_0201168c
-#define CopyWidgetVector target_020113c4
+#define CopyPointerVector target_020113c4
 #define ClearPointerVector target_0201139c
 #define DestroyVectorStorage_02001dd4 target_02001dd4
 #define SwapPointerVectors target_0201147c
 /* NAMES END */
 #include "wwdiy/display.h"
 
-extern DisplayChildVector *CopyWidgetVector(DisplayChildVector *copy, DisplayChildVector *children);
+extern DisplayChildVector *CopyPointerVector(DisplayChildVector *copy, DisplayChildVector *children);
 extern DisplayObject *GetDisplayChild(DisplayMessage *message, unsigned int index);
 extern void **DestroyVectorStorage_02001dd4(DisplayChildVector *children);
 extern void ClearPointerVector(DisplayChildVector *children);
@@ -17,7 +17,7 @@ extern void SwapPointerVectors(DisplayChildVector *a, DisplayChildVector *b);
 /* CActiveMessage's REMOVE_ALL (vtable slot 18): deletes every character
  * (DELETE through its vtable), then empties the vector and gives its
  * storage back: clear (ClearPointerVector), copy into an empty temporary
- * (CopyWidgetVector), swap and free the temporary, the
+ * (CopyPointerVector), swap and free the temporary, the
  * vector(v).swap(v) idiom. */
 void DeleteAllMessageChildren(DisplayMessage *message)
 {
@@ -36,7 +36,7 @@ void DeleteAllMessageChildren(DisplayMessage *message)
         }
     }
     ClearPointerVector(&message->container.children);
-    CopyWidgetVector(&empty, &message->container.children);
+    CopyPointerVector(&empty, &message->container.children);
     SwapPointerVectors(&empty, &message->container.children);
     DestroyVectorStorage_02001dd4(&empty);
     return;

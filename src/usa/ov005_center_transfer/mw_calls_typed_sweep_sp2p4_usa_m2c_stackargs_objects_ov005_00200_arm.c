@@ -1,26 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferControlCallback_021e8f1c ov005_021e8f1c_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define SetTransferControlCallback_021e9320 ov005_021e9320_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define StartTransferTransitionWithSound target_021faf08
-#define InitializeTransferPrompt target_021ffb5c
+#define StopWiiExchange ov005_021e8f1c_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define StopWiiExchangeAtShelf ov005_021e9320_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define gCenterStepReturnToConnectMenuAfterWii target_022063e8
+#define gCenterStepReturnToConnectMenuFromShelf target_02205510
+#define EndDelivery target_021faf08
+#define CloseLinkThen target_021ffb5c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02205510;
-extern M2C_UNK target_022063e8;
-void StartTransferTransitionWithSound();
-void InitializeTransferPrompt();
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepReturnToConnectMenuAfterWii;
+extern SceneCallback gCenterStepReturnToConnectMenuFromShelf;
+#define kReturnToConnectMenuAfterWii gCenterStepReturnToConnectMenuAfterWii  /* 021e8f34 */
+#define kReturnToConnectMenuFromShelf gCenterStepReturnToConnectMenuFromShelf  /* 021e9338 */
 
-void SetTransferControlCallback_021e8f1c(s32 arg0) {
-    StartTransferTransitionWithSound((void *) arg0, M2C_FIELD(&target_022063e8, const Copy2 *, 0x0));
+/* Link guards while the Wii's product is received and while it is
+ * stocked. */
+
+void StopWiiExchange(CenterScene *scene) {
+    EndDelivery(scene, kReturnToConnectMenuAfterWii);
 }
 
-void SetTransferControlCallback_021e9320(s32 arg0) {
-    InitializeTransferPrompt((void *) arg0, M2C_FIELD(&target_02205510, const Copy2 *, 0x0));
+void StopWiiExchangeAtShelf(CenterScene *scene) {
+    CloseLinkThen(scene, kReturnToConnectMenuFromShelf);
 }
-

@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitFileSystemOnce main_02098a70_usa_context
+#define FS_Init main_02098a70_usa_context
 #define SendAsyncCommand main_0209900c_usa_context
 #define HandleLockCommand main_0209905c_usa_context
 #define LockAndSetup target_0209d464
@@ -20,7 +20,7 @@ extern s32 SetModeByCheck();
 extern s32 target_021d65f8;
 extern s32 target_021d65fc;
 
-void InitFileSystemOnce(s32 arg0) {
+void FS_Init(s32 arg0) {
     if (target_021d65f8 != 0) {
         return;
     }

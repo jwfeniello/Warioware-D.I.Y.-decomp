@@ -1,34 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferMessageBuffer ov005_02202524_usa_m2c_consensus_abi_sweep_sp2p4_natural
+#define GetLoadedTitle ov005_02202524_usa_m2c_consensus_abi_sweep_sp2p4_natural
 #define gSaveWorkBuffer target_021a5d24
+#define gSaveWorkBufferTitle target_021a5d40
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/center_exchange.h"
+/* The creation loaded, seen from its header, and its title. */
+#define gLoadedTitle gSaveWorkBufferTitle
+#define TITLE_END 0x34                 /* the last byte of CreationHeader.title */
+extern int gSaveWorkBuffer;
+extern int gLoadedTitle;
 
-extern s32 gSaveWorkBuffer;
-extern s32 target_021a5d40;
+/* The title of the creation in the save's work buffer, made sure to end; the
+ * same for all three kinds, 0 for any other. Used for {11} in the texts
+ * ("Send {11}?"). */
+int * GetLoadedTitle(CenterScene *scene, int kind) {
+    int *title;
 
-s32 * GetTransferMessageBuffer(void *arg0, s32 arg1) {
-    s32 *var_r0;
+    title = 0;
+    switch (kind) {
+    case SAVE_KIND_COMIC:
+        *((signed char *) &gSaveWorkBuffer + TITLE_END) = 0;
+        title = &gLoadedTitle;
 
-    var_r0 = NULL;
-    switch (arg1) {
-    case 2:
-        M2C_FIELD(&gSaveWorkBuffer, s8 *, 0x34) = 0;
-        var_r0 = &target_021a5d40;
-        
     default:
-        return var_r0;
-    case 0:
-        M2C_FIELD(&gSaveWorkBuffer, s8 *, 0x34) = 0;
-        return &target_021a5d40;
-    case 1:
-        M2C_FIELD(&gSaveWorkBuffer, s8 *, 0x34) = 0;
-        return &target_021a5d40;
+        return title;
+    case SAVE_KIND_GAME:
+        *((signed char *) &gSaveWorkBuffer + TITLE_END) = 0;
+        return &gLoadedTitle;
+    case SAVE_KIND_RECORD:
+        *((signed char *) &gSaveWorkBuffer + TITLE_END) = 0;
+        return &gLoadedTitle;
     }
 }
-

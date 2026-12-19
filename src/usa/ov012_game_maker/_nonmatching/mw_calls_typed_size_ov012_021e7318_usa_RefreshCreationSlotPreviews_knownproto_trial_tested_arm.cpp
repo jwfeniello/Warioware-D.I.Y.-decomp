@@ -12,53 +12,64 @@
 #define GetFirstObjectFrameTiles target_02031504
 #define FindObjectSlotIndex target_02030f50
 #define GetSpriteTileNumber target_0200aa84
-#define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned char u8;
-
-struct Image {
-    int fields[10];
-};
+#include "wwdiy/microgame_maker.h"
 
 extern "C" {
-extern u8 *gSaveWriteRecord, gSaveManagerHigh[];
-void ConstructImageBuffer(Image *), InitCanvasSurface(Image *, int, unsigned),
-    FillCanvas(Image *, int), SetEntryAnimation(u8 *, int, int),
-    DrawObjectArtIcon(u8 *, Image *, int, int), CopyCanvasToVram(Image *, int, int),
-    DestructImageBuffer(Image *);
-int IsMakerObjectLocked(u8 *, int), GetFirstObjectFrameTiles(u8 *, int),
-    FindObjectSlotIndex(u8 *, int), GetSpriteTileNumber(u8 *);
+extern u8 *gSaveWriteRecord; /* the game shown */
+void ConstructImageBuffer(CanvasSurface *),
+    InitCanvasSurface(CanvasSurface *, int widthTiles, unsigned heightTiles),
+    FillCanvas(CanvasSurface *, int color), SetEntryAnimation(MakerWidget *, int state, int),
+    DrawObjectArtIcon(u8 *game, CanvasSurface *, int object, int art),
+    CopyCanvasToVram(CanvasSurface *, int target, int offset), DestructImageBuffer(CanvasSurface *);
+int IsMakerObjectLocked(MicrogameMaker *, int object),
+    GetFirstObjectFrameTiles(u8 *game, int object),
+    /* the first art of the object that has frames, probably */
+    FindObjectSlotIndex(u8 *game, int object), GetSpriteTileNumber(unsigned char *image);
 }
 
-extern "C" void DrawMakerObjectIcons(u8 *scene) {
-    Image image;
-    ConstructImageBuffer(&image);
-    InitCanvasSurface(&image, 4, 4);
-    FillCanvas(&image, 0);
-    int i;
-    u8 *badge;
-    u8 *slot;
-    for (i = 0; i < 15; i++) {
-        if (IsMakerObjectLocked(scene, i)) {
-            slot = scene + 0x9a54 + (i + 1) * 368;
-            SetEntryAnimation(slot, 1, 0);
+#define ICON_TILES 4                                          /* 32 x 32 pixels */
+#define ICON_TARGET (GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ)
+#define OBJ_TILE_SHIFT 7                                      /* 128 bytes an OBJ tile */
+
+/* Draws the 15 objects' buttons, in the art list and in the import picker:
+ * an object with art shows its first frame as a 32 x 32 icon (drawn into
+ * the art button's own sprite tiles) and can be pressed. An object without
+ * art can't be chosen in the import picker. Its art button shows as empty
+ * when the object is under an edit lock and as locked, without input, when
+ * it is not: the retail code does the reverse of RefreshMakerArtButtons,
+ * which its callers run right afterwards. */
+extern "C" void DrawMakerObjectIcons(MicrogameMaker *scene) {
+    CanvasSurface icon;
+    ConstructImageBuffer(&icon);
+    InitCanvasSurface(&icon, ICON_TILES, ICON_TILES);
+    FillCanvas(&icon, 0);
+    int object;
+    MakerWidget *importButton;
+    MakerWidget *artButton;
+    for (object = 0; object < MAKER_OBJECTS; object++) {
+        if (IsMakerObjectLocked(scene, object)) {
+            artButton = &scene->artButtons[object + 1];
+            SetEntryAnimation(artButton, ART_EMPTY, 0);
         } else {
-            slot = scene + 0x9a54 + (i + 1) * 368;
-            SetEntryAnimation(slot, 2, 0);
-            slot[32] |= 128;
+            artButton = &scene->artButtons[object + 1];
+            SetEntryAnimation(artButton, ART_LOCKED, 0);
+            artButton->flags |= MAKER_LOCKED;
         }
-        badge = scene + 0x487c + i * 368;
-        SetEntryAnimation(badge, 1, 0);
-        badge[32] |= 128;
-        if (GetFirstObjectFrameTiles((*(&gSaveWriteRecord)), i)) {
-            SetEntryAnimation(slot, 0, 0);
-            slot[32] &= ~128;
-            SetEntryAnimation(badge, 0, 0);
-            badge[32] &= ~128;
-            u8 *data = (*(&gSaveWriteRecord));
-            DrawObjectArtIcon(data, &image, i, FindObjectSlotIndex(data, i));
-            CopyCanvasToVram(&image, 24, GetSpriteTileNumber(slot + 200) << 7);
+        importButton = &scene->importWidgets[object];
+        SetEntryAnimation(importButton, ART_EMPTY, 0);
+        importButton->flags |= MAKER_LOCKED;
+        if (GetFirstObjectFrameTiles((*(&gSaveWriteRecord)), object)) {
+            SetEntryAnimation(artButton, ART_MADE, 0);
+            artButton->flags &= ~MAKER_LOCKED;
+            SetEntryAnimation(importButton, ART_MADE, 0);
+            importButton->flags &= ~MAKER_LOCKED;
+            u8 *game = (*(&gSaveWriteRecord));
+            DrawObjectArtIcon(game, &icon, object, FindObjectSlotIndex(game, object));
+            CopyCanvasToVram(&icon, ICON_TARGET,
+                             GetSpriteTileNumber(artButton->image) << OBJ_TILE_SHIFT);
         }
     }
-    DestructImageBuffer(&image);
+    DestructImageBuffer(&icon);
 }

@@ -1,49 +1,47 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferDigitEditCursor ov005_02202e78_usa_m2c
-#define SetTransferRecordCount ov005_02202ec4_usa_m2c
-#define UpdateTransferNumberWidgets target_02202f1c
+#define SetNoteDate ov005_02202e78_usa_m2c
+#define SetNoteCount ov005_02202ec4_usa_m2c
+#define UpdateNote target_02202f1c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
 
- UpdateTransferNumberWidgets();
+ UpdateNote();
 
-void SetTransferDigitEditCursor(void *arg0, s8 arg1, s8 arg2) {
-    s32 var_r1;
+/* The note beside the case shows "Available until" month and day. If it is
+ * there already it slides out first and comes back with the new text. */
+void SetNoteDate(CenterScene *scene, signed char month, signed char day) {
+    int slidesIn;
 
-    M2C_FIELD(arg0, s8 *, 0x28E40) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x28E41) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x28E44) = -1;
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x3734) << 0x1C) >> 0x1F) == 0) {
-        var_r1 = 1;
+    scene->untilMonth = month;
+    scene->untilDay = day;
+    scene->shippedCount = -1;
+    if (((unsigned int) (scene->shelfInfoList.flags << 0x1C) >> 0x1F) == 0) {
+        slidesIn = 1;
     } else {
-        var_r1 = 0;
+        slidesIn = 0;
     }
-    UpdateTransferNumberWidgets(arg0, var_r1);
-    M2C_FIELD(arg0, s8 *, 0x28E42) = 1;
+    UpdateNote(scene, slidesIn);
+    scene->noteChanged = 1;
 }
 
-void SetTransferRecordCount(void *arg0, s32 arg1) {
-    s32 var_r1;
-    s32 var_r1_2;
+/* The same for "#Shipped", how often the product was received (0-999). */
+void SetNoteCount(CenterScene *scene, int count) {
+    int shown;
+    int slidesIn;
 
-    var_r1 = arg1;
-    if (var_r1 > 0x3E7) {
-        var_r1 = 0x3E7;
+    shown = count;
+    if (shown > 999) {
+        shown = 999;
     }
-    if (var_r1 < 0) {
-        var_r1 = 0;
+    if (shown < 0) {
+        shown = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x28E44) = var_r1;
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x3734) << 0x1C) >> 0x1F) == 0) {
-        var_r1_2 = 1;
+    scene->shippedCount = shown;
+    if (((unsigned int) (scene->shelfInfoList.flags << 0x1C) >> 0x1F) == 0) {
+        slidesIn = 1;
     } else {
-        var_r1_2 = 0;
+        slidesIn = 0;
     }
-    UpdateTransferNumberWidgets(arg0, var_r1_2);
-    M2C_FIELD(arg0, s8 *, 0x28E42) = 1;
+    UpdateNote(scene, slidesIn);
+    scene->noteChanged = 1;
 }
-

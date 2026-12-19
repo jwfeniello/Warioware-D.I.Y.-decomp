@@ -8,7 +8,7 @@
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
-/* The type descriptors DynamicCast converts between: data_020c0588 is
+/* The type descriptors DynamicCast converts between: gTypeInfoCSprite is
  * probably the sprite class (CSprite). */
 extern "C" {
 extern u8 gTypeInfoCDisplayObject[], target_020c0588[];

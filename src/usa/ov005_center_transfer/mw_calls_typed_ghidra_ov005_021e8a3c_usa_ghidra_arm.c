@@ -1,18 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsTransferModeNot1Or2 ov005_021e8a3c_usa_ghidra
+#define IsCommandOutIdle ov005_021e8a3c_usa_ghidra
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center.h"
 
-typedef unsigned int uint;
-typedef int bool;
-typedef unsigned char undefined;
-
-int IsTransferModeNot1Or2(undefined *arg0)
-
+/* Whether a new command can be sent: 0 while the last one is registered or
+ * on its way (link->commandOut). */
+int IsCommandOutIdle(CenterLink *link)
 {
-  if (*(int *)(arg0 + 0x9c) == 1) {
+  if (link->commandOut.send.base.state == MP_HANDLE_REGISTERED) {
     return 0;
   }
-  return (uint)(*(int *)(arg0 + 0x9c) != 2);
+  return (unsigned int)(link->commandOut.send.base.state != MP_HANDLE_ACTIVE);
 }
-

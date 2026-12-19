@@ -1,3 +1,4 @@
+/* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshEditorFrameButtons ov019_022042d4_usa_ast
 #define SetEntryAnimation target_02011960
@@ -8,7 +9,6 @@
 #define QueueCanvasToVram target_01ff87cc
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-/* WarioWare D.I.Y., ARM946E-S. */
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"

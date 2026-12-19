@@ -1,55 +1,57 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferPanelSlideOut ov005_021fb6bc_usa_m2c
-#define UpdateTransferPanelSlideIn ov005_021fb6ac_usa_m2c
-#define TailCallLocalFunc_021fb384 ov005_021fb384_usa_m2c
-#define IsTransferStateActive ov005_021fbc44_usa_m2c
-#define MarkTransferPromptRequestAndCheckIdle ov005_021fc1d8_usa_m2c
-#define UpdateTransferPanelSlide target_021fb390
+#define StepDeliveryRight ov005_021fb6bc_usa_m2c
+#define StepDeliveryLeft ov005_021fb6ac_usa_m2c
+#define SetUpDeliveryStep ov005_021fb384_usa_m2c
+#define IsBoardOnPaper ov005_021fbc44_usa_m2c
+#define CanRunStep ov005_021fc1d8_usa_m2c
+#define StepDelivery target_021fb390
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
 
- target_021fb0bc();
- UpdateTransferPanelSlide();
+ target_021fb0bc();                    /* SetUpDelivery */
+ StepDelivery();
 
-void UpdateTransferPanelSlideOut(void *arg0) {
-    UpdateTransferPanelSlide(arg0, 0);
+/* Step of a delivery whose carrier walks to the right. */
+void StepDeliveryRight(CenterScene *scene) {
+    StepDelivery(scene, 0);
 }
 
-void UpdateTransferPanelSlideIn(void *arg0) {
-    UpdateTransferPanelSlide(arg0, 1);
+/* Step of a delivery whose carrier walks to the left. */
+void StepDeliveryLeft(CenterScene *scene) {
+    StepDelivery(scene, 1);
 }
 
-void TailCallLocalFunc_021fb384(void) {
+/* Runs SetUpDelivery when the screen has faded out. */
+void SetUpDeliveryStep(void) {
     target_021fb0bc();
 }
 
-s32 IsTransferStateActive(void *arg0) {
-    s32 temp_r1;
-    s32 var_r0;
+/* Whether the page lies on a paper of its own over the board (layouts 2 and
+ * 4-7): the board then stays while the pages change. */
+int IsBoardOnPaper(CenterScene *scene) {
+    int layout;
+    int onPaper;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x28D18);
-    var_r0 = 1;
-    if (temp_r1 == 2) {
+    layout = scene->layout;
+    onPaper = 1;
+    if (layout == CENTER_LAYOUT_MENU) {
         return 1;
     }
-    if ((u32) (temp_r1 - 4) > 3U) {
-        var_r0 = 0;
+    if ((unsigned int) (layout - CENTER_LAYOUT_PAPER0) > 3U) {
+        onPaper = 0;
     }
-    return var_r0;
+    return onPaper;
 }
 
-s32 MarkTransferPromptRequestAndCheckIdle(void *arg0) {
-    s32 var_r0;
+/* Every step calls this first: notes that the step ran this frame, and
+ * returns 0 while a change of page is waiting, when steps do nothing. */
+int CanRunStep(CenterScene *scene) {
+    int mayRun;
 
-    var_r0 = 1;
-    M2C_FIELD(arg0, s8 *, 0x254D) = 1;
-    if (M2C_FIELD(arg0, s32 *, 0x2544) != 0) {
-        var_r0 = 0;
+    mayRun = 1;
+    scene->stepRan = 1;
+    if (scene->nextPage.function != 0) {
+        mayRun = 0;
     }
-    return var_r0;
+    return mayRun;
 }
-

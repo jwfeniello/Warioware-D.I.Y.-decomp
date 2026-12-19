@@ -1,44 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferPromptWidgetState ov005_021fc050_usa_native_null
+#define FinishStepWindow ov005_021fc050_usa_native_null
 #define StopSoundEffect target_02005bb0
 #define CancelPromptWindow target_020387d4
-#define SetTransferPromptCallback target_021fc004
-#define IsTransferWidgetActive target_02202b54
-#define IsTransferWidgetInactive target_02202b90
+#define SetCenterStep target_021fc004
+#define IsWindowOpen target_02202b54
+#define IsWindowClosed target_02202b90
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
+#include "wwdiy/center_exchange.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" s32 StopSoundEffect(...);
-extern "C" s32 CancelPromptWindow(...);
-extern "C" s32 SetTransferPromptCallback(...);
-extern "C" s32 IsTransferWidgetActive(...);
-extern "C" s32 IsTransferWidgetInactive(...);
+extern "C" int StopSoundEffect(...);
+extern "C" int CancelPromptWindow(...);
+extern "C" int SetCenterStep(...);
+extern "C" int IsWindowOpen(...);       /* the window is open */
+extern "C" int IsWindowClosed(...);     /* the window is closed */
 
-extern "C" void UpdateTransferPromptWidgetState(void *arg0) {
-    s32 var_r5;
+/* The end of a step with a waiting window: once requestStep is cleared, closes
+ * the window (it stays at least a second) and then clears the step. */
+extern "C" void FinishStepWindow(CenterScene *scene) {
+    int wait;
 
-    if (M2C_FIELD(arg0, s32 *, 0x2588) != 0) {
+    if (scene->requestStep.function != 0) {
         return;
     }
-    var_r5 = 0;
-    if (IsTransferWidgetActive(arg0) != 0) {
-        if ((s32) M2C_FIELD(arg0, s32 *, 0x2534) < 0x3C) {
-            var_r5 = 1;
+    wait = 0;
+    if (IsWindowOpen(scene) != 0) {
+        if (scene->timer < CENTER_WINDOW_FRAMES) {
+            wait = 1;
         } else {
-            CancelPromptWindow((s32) arg0);
-            StopSoundEffect(((u8 *)arg0) + 0x4BB80, 0xF);
+            CancelPromptWindow((int) scene);
+            StopSoundEffect(scene->soundA, 0xF);
         }
-    } else if (IsTransferWidgetInactive(arg0) == 0) {
-        var_r5 = 1;
+    } else if (IsWindowClosed(scene) == 0) {
+        wait = 1;
     }
-    if (var_r5 != 0) {
+    if (wait != 0) {
         return;
     }
-    SetTransferPromptCallback(arg0, 0, static_cast<Callback>(0));
+    SetCenterStep(scene, 0, static_cast<Callback>(0));
 }
-

@@ -1,32 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckTransferPromptIdleRequest ov005_021e97f4_usa_ast
-#define SetTransferPromptCallback target_021fc004_a2268080218
+#define WaitForWiiShelfFade ov005_021e97f4_usa_ast
+#define SetCenterStep target_021fc004_a2268080218
+#define CanRunStep target_021fc1d8
+#define IsScreenDark target_022028b8
 #define gNoCallback target_020bfc00
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
-#define IsTransferIdleFlagSet target_022028b8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02204fa0;
-s32 MarkTransferPromptRequestAndCheckIdle(void);
-s32 IsTransferIdleFlagSet(void *);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern void SetCenterStep(CenterScene *scene, int set, SceneCallback step);
+#define kReturnToWiiMenuStep gCenterSteps[168]  /* 021e987c */
 
-void CheckTransferPromptIdleRequest(void *arg0)
+/* Waits until the touch screen is dark, then every frame
+ * ReturnToWiiMenuStep. */
+void WaitForWiiShelfFade(CenterScene *scene)
 {
-  extern void SetTransferPromptCallback(void *, s32, Copy2);
-  Copy2 local_0_2;
-  if ((MarkTransferPromptRequestAndCheckIdle() != 0) && (IsTransferIdleFlagSet(arg0) != 0))
+  SceneCallback step;
+  if ((CanRunStep(scene) != 0) && (IsScreenDark(scene) != 0))
   {
-    SetTransferPromptCallback(arg0, 0, *((const Copy2 *) (((u8 *) (&gNoCallback)) + 0x0)));
-    *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_02204fa0)) + 0x540));
-    *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02204fa0)) + 0x544))) - 0x70;
-    SetTransferPromptCallback(arg0, 1, local_0_2);
-    *((u8 *) (((u8 *) arg0) + 0x264C)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x264C))) | 0x80);
+    SetCenterStep(scene, 0, gNoCallback);
+    step.words[0] = kReturnToWiiMenuStep.words[0];
+    step.words[1] = kReturnToWiiMenuStep.words[1] - SCENE_CALLBACK_ADJUST;
+    SetCenterStep(scene, 1, step);
+    scene->root.flags |= SCENE_CONTROL_LOCKED;
   }
 }
-

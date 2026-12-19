@@ -1,25 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CancelTransferPromptAndRefreshList ov005_021ea190_usa_native_null
+#define ReturnToWiiShipShelf ov005_021ea190_usa_native_null
 #define CancelPromptWindow target_020387d4
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define SetTransferPromptCallback target_021fc004
+#define SetTopScreen target_021fa5b0
+#define SetCenterStep target_021fc004
+#define OpenShelf target_021fcbf4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
+#include "wwdiy/center.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" s32 CancelPromptWindow(...);
-extern "C" s32 ConfigureTransferSceneLayers(...);
-extern "C" s32 SetTransferPromptCallback(...);
-extern "C" s32 target_021fcbf4(...);
+extern "C" int CancelPromptWindow(...);
+extern "C" int SetTopScreen(...);
+extern "C" int SetCenterStep(...);
+extern "C" int OpenShelf(...);
 
-extern "C" void CancelTransferPromptAndRefreshList(void *arg0) {
-    CancelPromptWindow(arg0);
-    SetTransferPromptCallback(arg0, 0, static_cast<Callback>(0));
-    ConfigureTransferSceneLayers(arg0, 1);
-    target_021fcbf4(arg0, 0U, 1, M2C_FIELD(arg0, s32 *, 0x25B8), -1);
+/* The carrier is home from the Wii: closes "Transmitting...", shows the
+ * room and the shelf of the kind just shipped. The null callback is a real
+ * member pointer here, which compiles differently from gNoCallback. */
+extern "C" void ReturnToWiiShipShelf(CenterScene *scene) {
+    CancelPromptWindow(scene);
+    SetCenterStep(scene, 0, static_cast<Callback>(0));
+    SetTopScreen(scene, 1);
+    OpenShelf(scene, 0U, 1, scene->productKind, -1);
 }
-

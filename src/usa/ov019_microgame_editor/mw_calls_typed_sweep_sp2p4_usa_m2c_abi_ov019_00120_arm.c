@@ -6,6 +6,7 @@
 #define DynamicCast target_020b6384
 #define SetEntryAnimation target_02011960
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,7 +17,7 @@ typedef unsigned char u8;
 void SetEntryAnimation();
 /* Type descriptors for DynamicCast(object, from type, to type, -1). */
 extern u8 gTypeInfoCDisplayObject[];
-extern u8 target_020c0588[];
+extern u8 gTypeInfoCSprite[];
 u32 PlaySoundEffect();
 void * DynamicCast();
 
@@ -30,7 +31,7 @@ void ActivateButtonWithSound(MicrogameEditor *editor, void *control) {
 
     animated = control;
     if (animated != NULL) {
-        animated = DynamicCast(animated, gTypeInfoCDisplayObject, target_020c0588, -1);
+        animated = DynamicCast(animated, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (animated != NULL) {
         SetEntryAnimation(animated, 0, 1);
@@ -51,7 +52,7 @@ u32 HandleEditorButtonRelease(MicrogameEditor *editor, EditorControl *control) {
     }
     animated = control;
     if (animated != NULL) {
-        animated = DynamicCast(animated, gTypeInfoCDisplayObject, target_020c0588, -1);
+        animated = DynamicCast(animated, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (animated != NULL) {
         SetEntryAnimation(animated, 0, 0);
@@ -72,7 +73,7 @@ u32 HandleEditorButtonPress(MicrogameEditor *editor, void *control) {
         return blocked;
     }
     if (animated != NULL) {
-        animated = DynamicCast(animated, gTypeInfoCDisplayObject, target_020c0588, -1);
+        animated = DynamicCast(animated, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (animated != NULL) {
         SetEntryAnimation(animated, 0, 1);

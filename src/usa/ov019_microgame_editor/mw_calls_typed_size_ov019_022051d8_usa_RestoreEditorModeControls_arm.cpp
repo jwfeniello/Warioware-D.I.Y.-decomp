@@ -25,7 +25,7 @@
 #define HideInactiveEditorPanel target_021e9ca4
 #define DrawObjectRuleList target_021f6a54
 #define RefreshEditorArtNames target_021f6e88
-#define DrawMenuLabels_021f6f14 target_021f6f14
+#define DrawArtPlaybackLabels target_021f6f14
 #define DrawWinConditionGroupList target_021f7188
 #define LoadEditorModePanelTilemapA target_021f7d38
 #define LoadEditorOptionTilemap_021f80f8 target_021f80f8
@@ -35,7 +35,7 @@
 #define UpdateRegionPopupButtons target_021fc8a0
 #define RefreshWinGroupToolbar target_021fccf0
 #define RefreshEditorObjectToolbar target_021fd5b0
-#define RefreshEditorOptionFocus target_021fe774
+#define RedrawEditorOptionButtons target_021fe774
 #define RefreshRowButtonLabels target_021ff8c8
 #define DrawEditorRegionPreviewBox target_022018bc
 #define ShowObjectInfoPanel target_02203568
@@ -75,7 +75,7 @@ int ClampUnsigned_021e389c(int, int, int);
 int HideInactiveEditorPanel(void *);
 int DrawObjectRuleList(void *);
 int RefreshEditorArtNames(void *);
-int DrawMenuLabels_021f6f14(void *);
+int DrawArtPlaybackLabels(void *);
 int DrawSpeedButtonLabels(void *);
 int DrawWinConditionGroupList(void *);
 int LoadEditorModePanelTilemapA(void *);
@@ -89,7 +89,7 @@ int RefreshObjectSlotEditButtons(void *);
 int UpdateRegionPopupButtons(void *);
 int RefreshWinGroupToolbar(void *);
 int RefreshEditorObjectToolbar(void *, int, int, int);
-int RefreshEditorOptionFocus(void *);
+int RedrawEditorOptionButtons(void *);
 int RefreshRowButtonLabels(void *);
 int DrawEditorRegionPreviewBox(void *);
 int ShowObjectInfoPanel(void *);
@@ -223,7 +223,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     case EDITOR_SOUND:
     case EDITOR_STAGE_EFFECT:
       SetControlVisibility(&editor->optionPanel, 1);
-      RefreshEditorOptionFocus(editor);
+      RedrawEditorOptionButtons(editor);
       return;
     /* Row choices. */
     case EDITOR_START_PLACE_KIND:
@@ -319,7 +319,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     case EDITOR_START_ART_PLAYBACK:
     case EDITOR_ART_ACTION_PLAYBACK:
       SetControlVisibility(&editor->artPlaybackPanel, 1);
-      DrawMenuLabels_021f6f14(editor);
+      DrawArtPlaybackLabels(editor);
       LoadEditorOptionTilemap_021f80f8(editor);
       return;
     /* Direction. */

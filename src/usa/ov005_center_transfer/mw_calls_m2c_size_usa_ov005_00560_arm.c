@@ -1,19 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetModeIndicatorControlsVisibility ov005_021fa520_usa_m2c
+#define ShowTopNoticeSprites ov005_021fa520_usa_m2c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/center_exchange.h"
 
  SetControlVisibility();
+#define NOTICE_SPRITES 0x32C4          /* CenterScene.noticeSprites */
 
-void SetModeIndicatorControlsVisibility(s32 arg0, s32 arg1) {
-    s32 var_r6;
+/* Shows or hides the three sprites of the clipboard on the top screen: its
+ * clip, the boxes of a friend code, and the title. */
+void ShowTopNoticeSprites(int scene, int shown) {
+    int i;
 
-    var_r6 = 0;
+    i = 0;
     do {
-        SetControlVisibility((void *) ((var_r6 * 0x170) + (arg0 + 0x32C4)), arg1);
-        var_r6 += 1;
-    } while (var_r6 < 3);
+        SetControlVisibility((void *) ((i * (int) sizeof(MenuSprite)) + (scene + NOTICE_SPRITES)), shown);
+        i += 1;
+    } while (i < 3);
 }
-

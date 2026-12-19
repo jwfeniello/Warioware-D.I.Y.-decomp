@@ -1,81 +1,82 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferSceneConnection ov005_021e0e18_usa_global_method_raw
-#define gLid target_021a2b3c
+#define UpdateCenterScene ov005_021e0e18_usa_global_method_raw
 #define gSound target_020ca010
-#define UpdateTransferLocalClock target_02201128
-#define UpdateTransferDisplayBrightness target_021fb7d8
+#define gLid target_021a2b3c
+#define UpdateServerClock target_02201128
+#define DimBehindWindow target_021fb7d8
 #define UpdateMessageWindow target_020437b0
-#define TickDelayedTransferSound target_02201d80
-#define UpdateTransferConnectionActions target_021ffc6c
-#define UpdateTransferRemainingCounter target_02201b84
+#define UpdateDelayedSound target_02201d80
+#define WatchLinkErrors target_021ffc6c
+#define UpdateSignalStrength target_02201b84
 #define IsChannelIdle target_0201dc28
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetByte31AA target_0202649c
-#define gBgLayers target_021a0ad0
 #define gMpMgr target_021a2b34
+#define gBgLayers target_021a0ad0
 /* NAMES END */
-typedef unsigned char u8;
-typedef int s32;
-
-struct Slot { u8 pad[0x10]; u8 flag; u8 pad2[3]; };
-struct Flags {
-    u8 pad[4];
-    u8 busy;
-    u8 low : 3;
-    u8 bad : 1;
-    u8 mid : 3;
-    u8 good : 1;
+#include "wwdiy/center.h"
+struct LidFlags {
+    unsigned char pad[4];
+    unsigned char busy;
+    unsigned char low : 3;
+    unsigned char bad : 1;                 /* a connection is up: do not sleep */
+    unsigned char mid : 3;
+    unsigned char good : 1;
 };
-struct Member {
+struct Control {
     virtual void f0();
     virtual void f1();
     virtual void f2();
-    virtual void f3(int);
+    virtual void update(int);
 };
+/* gSound; the struct name is part of the link name of its method. */
 struct Object_020ca010 {
-    void method_0200620c(s32, s32);
+    void method_0200620c(int volume, int frames);
 };
-
 extern "C" {
-void UpdateTransferLocalClock(u8 *);
-void UpdateTransferDisplayBrightness(u8 *);
-u8 UpdateMessageWindow(u8 *);
-void TickDelayedTransferSound(u8 *);
-void UpdateTransferConnectionActions(u8 *);
-void UpdateTransferRemainingCounter(u8 *);
-s32 IsChannelIdle(void *);
+void UpdateServerClock(CenterScene *);
+void DimBehindWindow(CenterScene *);
+unsigned char UpdateMessageWindow(unsigned char *);
+void UpdateDelayedSound(CenterScene *);
+void WatchLinkErrors(CenterScene *);
+void UpdateSignalStrength(CenterScene *);
+int IsChannelIdle(void *);
 void *GetTransferContext_020263b8();
-u8 Transfer_GetByte31AA(void *);
-extern u8 *target_021a2b90;
-extern Slot gBgLayers[];
-extern Flags gLid;
+unsigned char Transfer_GetByte31AA(void *);
+extern CenterWork *gCenterWork;
+extern LidFlags gLid;
 extern void *gMpMgr;
-extern u8 target_0219f010[];
+extern unsigned char target_0219f010[];    /* + 0xDC: the master volume */
 extern Object_020ca010 gSound;
 }
 
-extern "C" void UpdateTransferSceneConnection(u8 *arg0) {
-    UpdateTransferLocalClock(arg0);
-    if (*(int *)(target_021a2b90 + 0x1da4) > 0)
-        *(int *)(target_021a2b90 + 0x1da4) -= 1;
-    *(int *)(arg0 + 0x2534) += 1;
-    *(int *)(arg0 + 0x28d1c) = 0;
-    *(int *)(arg0 + 0x28d20) = 0;
-    if (arg0[0x2530] == 0) {
+/* CCenter's virtual slot 5, every frame: the clock, the timers, the
+ * message window, the loss of the partner, and the controls. The DS may
+ * only sleep while no connection is up; with the lid closed the sound is
+ * off. */
+extern "C" void UpdateCenterScene(CenterScene *scene) {
+    UpdateServerClock(scene);
+    if (gCenterWork->store.loadDelay > 0)
+        gCenterWork->store.loadDelay -= 1;
+    scene->timer += 1;
+    scene->topScreenSets = 0;
+    scene->boardScreenSets = 0;
+    if (scene->loaded == 0) {
         for (int i = 0; i < 8; i++) {
-            if (arg0[i + 0x28d24] == 0)
-                gBgLayers[i].flag = 0;
+            if (scene->uploadLayer[i] == 0)
+                gBgLayers[i].visible = 0;
         }
     }
-    UpdateTransferDisplayBrightness(arg0);
-    UpdateMessageWindow(arg0 + 0x23e8);
-    TickDelayedTransferSound(arg0);
-    UpdateTransferConnectionActions(arg0);
-    if (arg0[0x2551] != 0)
-        arg0[0x4a24] &= ~0x80;
-    arg0[0x254d] = arg0[0x254e] == 0;
-    ((Member *)(arg0 + 0x38))->f3(*(int *)(arg0 + (*(int **)arg0)[-3] + 0x1c));
-    UpdateTransferRemainingCounter(arg0);
+    DimBehindWindow(scene);
+    UpdateMessageWindow(scene->base.messageWindow);
+    UpdateDelayedSound(scene);
+    WatchLinkErrors(scene);
+    if (scene->saveIdle != 0)
+        scene->footerList.flags &= ~SCENE_CONTROL_LOCKED;
+    scene->stepRan = scene->stepSet == 0;
+    /* the frame time, in the virtual base at vtable[-3] */
+    ((Control *)&scene->base.control)->update(*(int *)((unsigned char *)scene + (*(int **)scene)[-3] + 0x1c));
+    UpdateSignalStrength(scene);
     if (gLid.busy == 0) {
         bool ok = true;
         if (IsChannelIdle(gMpMgr) == 0)
@@ -84,9 +85,9 @@ extern "C" void UpdateTransferSceneConnection(u8 *arg0) {
             ok = false;
         gLid.bad = !ok;
         gLid.good = ok;
-        gSound.method_0200620c(*(s32 *)(target_0219f010 + 0xdc), 0);
+        gSound.method_0200620c(*(int *)(target_0219f010 + 0xdc), 0);
     } else {
         gSound.method_0200620c(0, 0);
     }
-    arg0[0x2530] = 0;
+    scene->loaded = 0;
 }

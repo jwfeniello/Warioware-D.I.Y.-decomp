@@ -1,36 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetFlagAndRefresh_021e8480 ov005_021e8480_usa_context
-#define DispatchTransferMenuMessage ov005_021e8714_usa_context
-#define StartTransferTransitionWithFlag target_021e61b4
-#define ResetTransferPromptTransition target_021e8818
-#define OpenMenuMessage_021e8938 target_021e8938
+#define StopExchangeAfterStocking ov005_021e8480_usa_context
+#define ConfirmWiiMenu ov005_021e8714_usa_context
+#define StopExchange target_021e61b4
+#define OpenWiiShipShelf target_021e8818
+#define WaitForWiiProduct target_021e8938
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
+ StopExchange();
+ OpenWiiShipShelf();
+ WaitForWiiProduct();
 
- StartTransferTransitionWithFlag();
- ResetTransferPromptTransition();
- OpenMenuMessage_021e8938();
-
-void SetFlagAndRefresh_021e8480(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x25DE) = 1;
-    StartTransferTransitionWithFlag(arg0);
+/* Link guard while the result of stocking is sent. */
+void StopExchangeAfterStocking(CenterScene *scene) {
+    scene->shelfActive = 1;
+    StopExchange(scene);
 }
 
-void DispatchTransferMenuMessage(void *arg0) {
-    s32 temp_r1;
+/* "OK" in the Wii menu. */
+void ConfirmWiiMenu(CenterScene *scene) {
+    int choice;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x25E8);
-    switch (temp_r1) {
-    case 0:
-        ResetTransferPromptTransition(arg0);
+    choice = scene->wiiChoice;
+    switch (choice) {
+    case CENTER_WII_SHIP:
+        OpenWiiShipShelf(scene);
         return;
-    case 1:
-        OpenMenuMessage_021e8938(arg0);
+    case CENTER_WII_RECEIVE:
+        WaitForWiiProduct(scene);
         return;
     }
 }
-

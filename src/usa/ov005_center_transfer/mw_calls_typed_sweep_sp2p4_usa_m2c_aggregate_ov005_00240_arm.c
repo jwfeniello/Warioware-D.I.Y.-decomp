@@ -1,78 +1,81 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceIfTransferContextReady ov005_021eaaa0_usa_m2c_sweep_sp2p4_aggregate
-#define StartTransferRequestIfAvailable ov005_021eac0c_usa_m2c_sweep_sp2p4_aggregate
-#define RequestTransferCommandOrFlag ov005_021eac70_usa_m2c_sweep_sp2p4_aggregate
-#define RequestTransferRecordsAndSetCallback ov005_021eb1cc_usa_m2c_sweep_sp2p4_aggregate
+#define StopStorageService ov005_021eaaa0_usa_m2c_sweep_sp2p4_aggregate
+#define RequestClosedFlag ov005_021eac0c_usa_m2c_sweep_sp2p4_aggregate
+#define ReadClosedFlag ov005_021eac70_usa_m2c_sweep_sp2p4_aggregate
+#define RequestThemeCount ov005_021eb1cc_usa_m2c_sweep_sp2p4_aggregate
 #define GetTransferContext_020263b8 target_020263b8
 #define RequestWithFlag target_02026764
 #define Transfer_RequestOperationBEnabled target_020266e4
 #define Transfer_GetWord31E8 target_02026780
 #define Transfer_RequestOperationCEnabled target_020267d0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK RequestWithFlag();
-extern M2C_UNK target_02203ae0;
-extern M2C_UNK target_02203b10;
-extern M2C_UNK target_02203b18;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_022082b0;
-extern void *target_021a2b90;
-s32 GetTransferContext_020263b8();
-s32 Transfer_RequestOperationBEnabled();
-s32 Transfer_GetWord31E8();
-s32 Transfer_RequestOperationCEnabled();
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kStartStoreFiles gCenterSteps[379]  /* 021eaae8 */
+#define kReadClosedFlag gCenterSteps[377]  /* 021eac70 */
+#define kReadWeeklyEnd gCenterSteps[150]  /* 021eacf0 */
+#define kRequestThemeFiles gCenterSteps[11]  /* 021eb210 */
+int RequestWithFlag();                     /* asks how many files fit three search keys */
+extern int target_02203ae0;                /* "t" */
+extern int target_02203b10;                /* "w_end" */
+extern int target_02203b18;                /* "closed" */
+extern CenterWork *gCenterWork;
+int GetTransferContext_020263b8();         /* the Wi-Fi worker */
+int Transfer_RequestOperationBEnabled();
+int Transfer_GetWord31E8();                /* files that fit the last question */
+int Transfer_RequestOperationCEnabled();
 
-void AdvanceIfTransferContextReady(void *arg0) {
-    s32 var_r0;
+/* Steps of the NinSoft Store's download. */
+
+/* The challenge entries are known: turns the storage service off. */
+void StopStorageService(CenterScene *scene) {
+    int refused;
 
     if (Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 0) == 0) {
-        var_r0 = 1;
+        refused = 1;
     } else {
-        var_r0 = 0;
+        refused = 0;
     }
-    if (var_r0 != 0) {
+    if (refused != 0) {
         return;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xbd8);
+    scene->requestStep = kStartStoreFiles;
 }
 
-void StartTransferRequestIfAvailable(void *arg0) {
-    s32 var_r0;
+/* Turns the download service on and asks whether there is a file
+ * "closed". */
+void RequestClosedFlag(CenterScene *scene) {
+    int refused;
 
     if (Transfer_RequestOperationBEnabled(GetTransferContext_020263b8(), 1) == 0) {
-        var_r0 = 1;
+        refused = 1;
     } else {
-        var_r0 = 0;
+        refused = 0;
     }
-    if (var_r0 != 0) {
+    if (refused != 0) {
         return;
     }
-    RequestWithFlag(GetTransferContext_020263b8(), &target_02203b18, &target_022082b0, &target_022082b0);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xbc8);
+    RequestWithFlag(GetTransferContext_020263b8(), &target_02203b18, target_022082b0, target_022082b0);
+    scene->requestStep = kReadClosedFlag;
 }
 
-void RequestTransferCommandOrFlag(void *arg0) {
-    s32 temp_r5;
+/* With it the store is closed; else asks for "w_end". */
+void ReadClosedFlag(CenterScene *scene) {
+    int worker;
 
-    temp_r5 = GetTransferContext_020263b8();
+    worker = GetTransferContext_020263b8();
     if (Transfer_GetWord31E8() != 0) {
-        M2C_FIELD(target_021a2b90, s8 *, 0x1041) = 1;
-        M2C_FIELD(target_021a2b90, s8 *, 0x1042) = 1;
+        gCenterWork->store.closed = 1;
+        gCenterWork->store.weeklyEnded = 1;
     } else {
-        RequestWithFlag(temp_r5, &target_02203b10, &target_022082b0, &target_022082b0);
+        RequestWithFlag(worker, &target_02203b10, target_022082b0, target_022082b0);
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x4b0);
+    scene->requestStep = kReadWeeklyEnd;
 }
 
-void RequestTransferRecordsAndSetCallback(void *arg0) {
-    RequestWithFlag(GetTransferContext_020263b8(), &target_02203ae0, &target_022082b0, &target_022082b0);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x58);
+/* The lists are sorted: asks how many challenge texts there are, "t". */
+void RequestThemeCount(CenterScene *scene) {
+    RequestWithFlag(GetTransferContext_020263b8(), &target_02203ae0, target_022082b0, target_022082b0);
+    scene->requestStep = kRequestThemeFiles;
 }
-

@@ -1,91 +1,77 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferSelectionDialog_021e5ddc ov005_021e5ddc_usa_Function
-#define SetTransferSlotEnabled target_0220185c
+#define ShowExchangeShelf ov005_021e5ddc_usa_Function
+#define SetFooterButton target_0220185c
 #define SetControlVisibility target_0200ea20
+#define gCenterStepWatchPartnerAtShelf target_02206000
+#define StartCenterFadeIn target_02202800
 #define gNoCallback target_020bfc00
-#define StartTransferPromptAnimation target_02202800
-#define gMessageBank target_021a2760
-#define SetTransferPromptEnabled target_02201bec
+#define SetSignalShown target_02201bec
+#define ShowHint target_021fc71c
 #define GetMessageString target_0200c3cc
-#define SetTransferDialogText target_021fc71c
-#define SetTransferSelectionAnimation target_021fce78
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferModePanelLayout target_021fa784
-#define SetTransferSelectionPreview target_02201e48
-#define SetTransferSelectionControlVisibility target_02201cac
+#define gMessageBank target_021a2760
+#define SelectKindTab target_021fce78
+#define OpenShelf target_021fcbf4
+#define WatchLink target_021fff34
+#define StartLinkStep target_021fc26c
+#define SetBoardScreen target_021fa784
+#define ShowCase target_02201e48
+#define ShowCaseTurnButton target_02201cac
 /* NAMES END */
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepWatchPartnerAtShelf;
+#define kLeaveExchangeShelf gCenterSteps2[15]  /* 021e62a4 */
+#define kAskSendOrRequest gCenterSteps2[14]  /* 021e6388 */
+#define kStopExchange gCenterSteps2[13]  /* 021e61b4 */
+#define kWatchPartnerAtShelf gCenterStepWatchPartnerAtShelf  /* 021e606c */
 #pragma always_inline on
-typedef unsigned char u8;
-typedef int s32;
-typedef unsigned int u32;
 
-struct Pair { u32 w[2]; };
-
-extern "C" u8 gMessageBank[];
-extern "C" u8 target_02205fa0[];
-extern "C" Pair gNoCallback;
-extern "C" Pair target_02206000;
-
-extern "C" void SetTransferPromptEnabled(u8 *p, s32 a, s32 b);
-extern "C" void *GetMessageString(void *o, u32 id);
-extern "C" void SetTransferDialogText(u8 *p, void *r, s32 b);
-extern "C" void SetTransferSlotEnabled(u8 *p, s32 a, s32 b, s32 c);
-extern "C" void SetTransferSelectionAnimation(u8 *p, s32 a, s32 b, s32 c);
-extern "C" void target_021fcbf4(u8 *p, s32 a, s32 b, u32 c, s32 d);
-extern "C" void SetControlVisibility(void *p, s32 a);
-extern "C" void StartTransferPromptAnimation(u8 *p, Pair s);
-extern "C" void ConfigureTransferPrompt(u8 *p, s32 a, s32 b, Pair s);
-extern "C" void StartTransferPromptAction(u8 *p, Pair s);
-extern "C" void ShowTransferModePanelLayout(u8 *p, s32 a);
-extern "C" void SetTransferSelectionPreview(u8 *p, s32 a, s32 b, s32 c);
-extern "C" void SetTransferSelectionControlVisibility(u8 *p, s32 a, s32 b);
-
-#define U8(o) (*(u8 *)(p + (o)))
-#define U32(o) (*(u32 *)(p + (o)))
-#define GP(o) (*(Pair *)(target_02205fa0 + (o)))
-
-extern "C" void ShowTransferSelectionDialog_021e5ddc(u8 *p, s32 a, s32 b, s32 c)
+/* Page: the shelf of an exchange between two DS systems: the own products
+ * ("Select a product to send that your partner doesn't already have.", the
+ * button "Send") or the partner's catalog ("See anything interesting? Be
+ * sure to request stuff you want.", "Request"). */
+extern "C" void ShowExchangeShelf(CenterScene *scene, int show, int enter, int moving)
 {
-    if (c != 0)
+    if (moving != 0)
         return;
-    if (a != 0) {
-        SetTransferPromptEnabled(p, 1, 0);
-        SetTransferDialogText(p, GetMessageString(gMessageBank, U8(0x25aa) ? 0x7000d : 0x7000e), 0);
-        SetTransferSlotEnabled(p, 2, 0, b);
-        if (b != 0) {
-            SetTransferSlotEnabled(p, 1, 1, b);
-            SetTransferSlotEnabled(p, U8(0x25aa) ? 3 : 4, 1, b);
+    if (show != 0) {
+        SetSignalShown(scene, 1, 0);
+        ShowHint(scene, GetMessageString(gMessageBank, scene->sending ? CENTER_MESSAGE(0x0d) : CENTER_MESSAGE(0x0e)), 0);
+        SetFooterButton(scene, CENTER_BUTTON_OK, 0, enter);
+        if (enter != 0) {
+            SetFooterButton(scene, CENTER_BUTTON_BACK, 1, enter);
+            SetFooterButton(scene, scene->sending ? CENTER_BUTTON_SEND : CENTER_BUTTON_REQUEST, 1, enter);
         }
         {
-            *(Pair *)(p + 0x28d5c) = GP(0x78);
-            Pair t = GP(0x70);
-            s32 idx = U8(0x25aa) ? 3 : 4;
-            ((Pair *)(p + 0x28d54))[idx] = t;
+            scene->footerCallbacks[CENTER_BUTTON_BACK] = kLeaveExchangeShelf;
+            SceneCallback ask = kAskSendOrRequest;
+            int button = scene->sending ? CENTER_BUTTON_SEND : CENTER_BUTTON_REQUEST;
+            scene->footerCallbacks[button] = ask;
         }
-        U32(0x25c8) = 0;
-        SetTransferSelectionAnimation(p, U32(0x25c8), 0, 0);
-        if (U8(0x25a9) == 0)
-            target_021fcbf4(p, 0, U8(0x25aa), U32(0x25c8), -1);
-        U8(0x25a9) = 0;
-        U8(0x28d2c) = 1;
-        U32(0x28d30) = 0;
-        U8(0x264c) &= ~0x80;
-        if (b != 0) {
-            SetControlVisibility(p + 0x10474, 1);
-            StartTransferPromptAnimation(p, gNoCallback);
+        scene->kindTab = SAVE_KIND_GAME;
+        SelectKindTab(scene, scene->kindTab, 0, 0);
+        if (scene->keepShelf == 0)
+            OpenShelf(scene, 0, scene->sending, scene->kindTab, -1);
+        scene->keepShelf = 0;
+        scene->dimmed = 1;
+        scene->brightness = 0;
+        scene->root.flags &= ~SCENE_CONTROL_LOCKED;
+        if (enter != 0) {
+            SetControlVisibility(&scene->kindTabList, 1);
+            StartCenterFadeIn(scene, gNoCallback);
         }
-        ConfigureTransferPrompt(p, 1, 1, GP(0x68));
-        StartTransferPromptAction(p, target_02206000);
-    } else if (b == 0) {
-        ShowTransferModePanelLayout(p, 3);
-        SetControlVisibility(p + 0x191f4, 0);
-        SetTransferSelectionPreview(p, 0, 1, 0);
-        SetControlVisibility(p + 0x45b4, 0);
-        SetControlVisibility(p + 0x10474, 0);
-        SetTransferSelectionControlVisibility(p, 0, 1);
-        SetTransferSlotEnabled(p, 3, 0, 1);
-        SetTransferSlotEnabled(p, 4, 0, 1);
-        StartTransferPromptAnimation(p, gNoCallback);
+        WatchLink(scene, 1, 1, kStopExchange);
+        StartLinkStep(scene, kWatchPartnerAtShelf);
+    } else if (enter == 0) {
+        SetBoardScreen(scene, 3);
+        SetControlVisibility(&scene->shelf, 0);
+        ShowCase(scene, 0, 1, 0);
+        SetControlVisibility(&scene->titleSprites[0], 0);
+        SetControlVisibility(&scene->kindTabList, 0);
+        ShowCaseTurnButton(scene, 0, 1);
+        SetFooterButton(scene, CENTER_BUTTON_SEND, 0, 1);
+        SetFooterButton(scene, CENTER_BUTTON_REQUEST, 0, 1);
+        StartCenterFadeIn(scene, gNoCallback);
     }
 }

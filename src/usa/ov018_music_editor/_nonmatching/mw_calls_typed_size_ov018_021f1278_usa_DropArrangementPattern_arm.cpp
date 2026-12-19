@@ -4,6 +4,7 @@
 #define GetArrangementBarY target_021f44b0
 #define gArrangementLayoutX target_0220b5de
 #define gNoCallback target_020bfc00
+#define gArrangementCallbacks target_0220a244
 #define gArrangementLayout target_0220b5dc
 #define IsArrangementBarEditable target_021f7a8c
 #define gMusicSong target_021a2c1c
@@ -26,7 +27,7 @@ struct ArrangementWidget {
 };
 
 extern "C" {
-extern MemberCallbackRecord target_0220a244[];
+extern MemberCallbackRecord gArrangementCallbacks[];
 extern short gArrangementLayoutX[];
 extern const u8 gArrangementLayout[];
 extern MusicSong *gMusicSong;
@@ -115,7 +116,7 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
         }
         for (int i = 0; i < MUSIC_PATTERNS; ++i)
             CALLBACK(scene + i * 368, WIDGETS + 25 * 368 + 0xb4) = gNoCallback;
-        MemberCallbackRecord cb = target_0220a244[107];
+        MemberCallbackRecord cb = gArrangementCallbacks[107];
         cb.encodedThisAdjustment -= 112;
         CALLBACK(scene + (source + 25) * 368, WIDGETS + 0xb4) = cb;
         scene[0x58] |= 128;
@@ -135,7 +136,7 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
     MoveDisplayObjectTo(WIDGET(source), x, y, time, 4);
     for (int i = 0; i < MUSIC_PATTERNS; ++i)
         CALLBACK(scene + i * 368, WIDGETS + 25 * 368 + 0xb4) = gNoCallback;
-    MemberCallbackRecord cb = target_0220a244[106];
+    MemberCallbackRecord cb = gArrangementCallbacks[106];
     cb.encodedThisAdjustment -= 112;
     CALLBACK(scene + (source + 25) * 368, WIDGETS + 0xb4) = cb;
     scene[0x58] |= 128;

@@ -1,41 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IncrementTransferCountAndPrompt ov005_021e5570_usa_shared_context
-#define gNoCallback target_020bfc00
+#define CompleteCatalogSwap ov005_021e5570_usa_shared_context
+#define gCenterStepOpenBoxChoiceAfterSwap target_02206080
+#define SetCenterStep target_021fc004_a2268080218
+#define StartCenterFadeOut target_0220276c_a1051944562
 #define gSaveManagerHigh target_021cad24
-#define SetTransferPromptCallback target_021fc004_a2268080218
-#define ConfigureTransferTransition target_0220276c_a1051944562
+#define gNoCallback target_020bfc00
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset)                                  \
-  (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct {
-  u32 word[2];
-} Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK gSaveManagerHigh;
-extern M2C_UNK target_02206080;
-extern u32 target_021a59e4;
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepOpenBoxChoiceAfterSwap;
+extern void SetCenterStep(CenterScene *scene, int set, SceneCallback step);
+extern void StartCenterFadeOut(CenterScene *scene, SceneCallback done, int slow, int top, int touch);
+#define kOpenBoxChoiceAfterSwap gCenterStepOpenBoxChoiceAfterSwap  /* 021e55ec */
+extern int gSaveManagerHigh;
+extern unsigned int target_021a59e4;       /* SaveRecord.friendConnections of the current save */
 
-void IncrementTransferCountAndPrompt(void *arg0) {
-  u32 *context = &target_021a59e4;
-
-  extern void SetTransferPromptCallback(void *, s32, Copy2);
-  extern void ConfigureTransferTransition();
-  u32 temp_r0;
-
-  temp_r0 = (*context) + 1;
-  (*context) = temp_r0;
-  if (temp_r0 > 0x270FU) {
-    (*context) = 0x270F;
+/* The catalogs are exchanged: counts it in the save (up to 9999) and fades
+ * to the box choice. */
+void CompleteCatalogSwap(CenterScene *scene) {
+  unsigned int *counter = &target_021a59e4;
+  unsigned int next;
+  next = (*counter) + 1;
+  (*counter) = next;
+  if (next > 9999U) {
+    (*counter) = 9999;
   }
-  M2C_FIELD(&gSaveManagerHigh, s8 *, 0xB08) = 1;
-  ConfigureTransferTransition(
-      arg0, M2C_FIELD(&target_02206080, const Copy2 *, 0x0), 1U, 1, 1);
-  SetTransferPromptCallback(arg0, 0,
-                              M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+  ((signed char *)&gSaveManagerHigh)[0xB08] = 1;
+  StartCenterFadeOut(scene, kOpenBoxChoiceAfterSwap, 1U, 1, 1);
+  SetCenterStep(scene, 0, gNoCallback);
 }

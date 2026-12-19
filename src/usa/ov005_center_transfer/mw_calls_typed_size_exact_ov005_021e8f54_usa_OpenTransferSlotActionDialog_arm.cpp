@@ -1,41 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferSlotActionDialog ov005_021e8f54_usa_OpenTransferSlotActionDialog
+#define ShowWiiStockingShelf ov005_021e8f54_usa_OpenTransferSlotActionDialog
+#define RunShelfPage target_021f9d50
 #define gNoCallback target_020bfc00
-#define gMessageBank target_021a2760
+#define StopWatchingLink target_021fff00
+#define ShowHint target_021fc71c
 #define GetMessageString target_0200c3cc
-#define ResetTransferPromptFields target_021fff00
-#define ConfigureTransferSelectionBindings target_021f9d50
-#define SetTransferDialogText target_021fc71c
+#define gMessageBank target_021a2760
 #define SetControlVisibility target_0200ea20
-#define SetTransferSelectionControlVisibility target_02201cac
+#define ShowCaseTurnButton target_02201cac
 /* NAMES END */
-typedef unsigned char u8;
-struct Scene;
-typedef void (Scene::*CB)();
-extern "C" {
-extern int target_021a2b80;
-extern CB target_02205fa0[];
-extern CB gNoCallback;
+#include "wwdiy/center_calls.h"
 
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void ResetTransferPromptFields(u8 *),
-    ConfigureTransferSelectionBindings(u8 *, int, int, int, int, CB, CB, CB, CB, CB),
-    SetTransferDialogText(u8 *, int, int), SetControlVisibility(u8 *, int),
-    SetTransferSelectionControlVisibility(u8 *, int, int);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kReturnToWiiMenu gCenterSteps2[139]  /* 021e9364 */
+#define kReportWiiStockingStep gCenterSteps2[140]  /* 021e9054 */
+extern "C" {
+extern int gCenterCrateKind;
+/* OpenShelfPage (0x021f9d50), probably: a shelf page for choosing (0: for
+ * stocking) a product, with the page's show, enter and moving and the
+ * callbacks onShelfBack-4: 0 when it has closed, 1 after the product is
+ * stocked. */
+void RunShelfPage(CenterScene *, int choosing, int show, int enter, int moving, SceneCallback,
+                                        SceneCallback, SceneCallback, SceneCallback, SceneCallback);
 }
 
-extern "C" void OpenTransferSlotActionDialog(u8 *s, int mode,
-                                                                int b, int c) {
-  ResetTransferPromptFields(s);
-  target_021a2b80 = *(int *)(s + 0x25b8);
-  CB n = gNoCallback;
-  ConfigureTransferSelectionBindings(s, 0, mode, b, c, target_02205fa0[139], target_02205fa0[140],
-                  n, n, *(volatile CB *)&gNoCallback);
-  if (mode)
-    SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70034), 0);
+/* Page: the shelf for a product from the Wii. "Decide where to stock this
+ * item. Drag it from the hand to the shelf." */
+extern "C" void ShowWiiStockingShelf(CenterScene *scene, int show, int enter, int moving) {
+  StopWatchingLink(scene);
+  gCenterCrateKind = scene->productKind;
+  SceneCallback none = gNoCallback;
+  /* volatile: the last one is loaded again */
+  RunShelfPage(scene, 0, show, enter, moving, kReturnToWiiMenu, kReportWiiStockingStep, none, none,
+                                     *(volatile SceneCallback *)&gNoCallback);
+  if (show)
+    ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x34)), 0);
   else {
-    SetControlVisibility(s + 0x45b4, 0);
-    SetTransferSelectionControlVisibility(s, 0, 1);
+    SetControlVisibility(&scene->titleSprites[0], 0);
+    ShowCaseTurnButton(scene, 0, 1);
   }
 }

@@ -1,32 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IncrementTransferPageAndEnableSlots ov005_021e4348_usa_lines
-#define SetTransferSlotEnabled target_0220185c
-#define DrawTransferMessageText target_021e452c
+#define ShowNextNoticePage ov005_021e4348_usa_lines
+#define SetFooterButton target_0220185c
+#define DrawNoticePage target_021e452c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_calls.h"
+extern void DrawNoticePage(CenterScene *scene, int title, int text);
 
-typedef int bool;
-typedef unsigned char undefined;
-extern void DrawTransferMessageText();
-extern void SetTransferSlotEnabled();
-
-void IncrementTransferPageAndEnableSlots(undefined *arg0)
-
+/* The second page of the notice: "Back" instead of "Next", and "OK" when it
+ * opened by itself. */
+void ShowNextNoticePage(CenterScene *scene)
 {
-  if (*(int *)(arg0 + 0x25e0) == 0) {
-    SetTransferSlotEnabled((int)arg0,0xe,1,0);
+  if (scene->noticePage == 0) {
+    SetFooterButton(scene, CENTER_BUTTON_PREVIOUS, 1, 0);
   }
-  if (*(int *)(arg0 + 0x25e0) < 1) {
-    *(int *)(arg0 + 0x25e0) = *(int *)(arg0 + 0x25e0) + 1;
+  if (scene->noticePage < CENTER_NOTICE_LAST_PAGE) {
+    scene->noticePage = scene->noticePage + 1;
   }
-  if (*(int *)(arg0 + 0x25e0) == 1) {
-    SetTransferSlotEnabled((int)arg0,0xd,0,1);
-    if (arg0[0x25df] != '\0') {
-      SetTransferSlotEnabled((int)arg0,0xb,1,0);
+  if (scene->noticePage == CENTER_NOTICE_LAST_PAGE) {
+    SetFooterButton(scene, CENTER_BUTTON_NEXT, 0, 1);
+    if (scene->noticeOnEntry != '\0') {
+      SetFooterButton(scene, CENTER_BUTTON_STAMP_OK, 1, 0);
     }
-    DrawTransferMessageText(arg0,0x700b2,0x700b1);
+    DrawNoticePage(scene, CENTER_MESSAGE(0xb2), CENTER_MESSAGE(0xb1));
   }
-  arg0[0x264c] = arg0[0x264c] & ~0x80u;
+  scene->root.flags = scene->root.flags & ~0x80u;
   return;
 }
-

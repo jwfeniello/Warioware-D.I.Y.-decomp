@@ -1,53 +1,53 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckTransferSecondaryDoneAndFlag ov005_021fffd8_usa_m2c
-#define CheckTransferDoneAndFlag ov005_021fffb4_usa_m2c
-#define CheckTransferRetryLimit ov005_0220139c_usa_m2c
-#define CheckTransferStatusIdle ov005_02201498_usa_m2c
-#define IsTransferStatusIdleOrDone target_021ff828
-#define IsTransferSecondaryStatusIdleOrDone target_021ff850
+#define CheckReceiveStopped ov005_021fffd8_usa_m2c
+#define CheckSendStopped ov005_021fffb4_usa_m2c
+#define CheckProductKind ov005_0220139c_usa_m2c
+#define CheckPartnerFriendResult ov005_02201498_usa_m2c
+#define HasSendStopped target_021ff828
+#define HasReceiveStopped target_021ff850
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
+extern unsigned char *gCenterWork;
+int HasSendStopped();
+int HasReceiveStopped();
 
-extern u8 *target_021a2b90;
-s32 IsTransferStatusIdleOrDone();
-s32 IsTransferSecondaryStatusIdleOrDone();
-
-s32 CheckTransferSecondaryDoneAndFlag(void *arg0) {
-    if (IsTransferSecondaryStatusIdleOrDone() != 0) {
-        M2C_FIELD(arg0, s8 *, 0x28E8C) = 1;
+/* Whether receiving from the partner has stopped; the link then counts as
+ * failed. */
+int CheckReceiveStopped(CenterScene *scene) {
+    if (HasReceiveStopped() != 0) {
+        scene->linkFailed = 1;
         return 1;
     }
     return 0;
 }
 
-s32 CheckTransferDoneAndFlag(void *arg0) {
-    if (IsTransferStatusIdleOrDone() != 0) {
-        M2C_FIELD(arg0, s8 *, 0x28E8C) = 1;
+/* The same for sending. */
+int CheckSendStopped(CenterScene *scene) {
+    if (HasSendStopped() != 0) {
+        scene->linkFailed = 1;
         return 1;
     }
     return 0;
 }
 
-s32 CheckTransferRetryLimit(void *arg0) {
-    if ((u32) M2C_FIELD(arg0, u32 *, 0x25B8) >= 3U) {
-        M2C_FIELD(arg0, s8 *, 0x28E8C) = 1;
+/* Checks the kind of product (0-2) the partner sent. */
+int CheckProductKind(CenterScene *scene) {
+    if ((unsigned int) scene->productKind >= SAVE_KINDS) {
+        scene->linkFailed = 1;
         return 0;
     }
     return 1;
 }
 
-s32 CheckTransferStatusIdle(void *arg0) {
-    s32 temp_r1;
+/* Checks the partner's result of registering wirelessly: done, or already
+ * registered. */
+int CheckPartnerFriendResult(CenterScene *scene) {
+    int result;
 
-    temp_r1 = M2C_FIELD(target_021a2b90, s32 *, 0x750);
-    if ((temp_r1 != 0) && (temp_r1 != 4)) {
-        M2C_FIELD(arg0, s8 *, 0x28E8C) = 1;
+    result = CENTER_WIFI->partnerFriendResult;
+    if ((result != TRANSFER_FRIEND_DONE) && (result != TRANSFER_FRIEND_KNOWN)) {
+        scene->linkFailed = 1;
         return 0;
     }
     return 1;
 }
-

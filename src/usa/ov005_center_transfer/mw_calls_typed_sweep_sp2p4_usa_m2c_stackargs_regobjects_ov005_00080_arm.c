@@ -1,99 +1,73 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitTransferScreenLayout ov005_021e51f0_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define CloseTransferPromptAndTransition ov005_021e5c08_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define OpenTransferPromptTransitionNoFlag ov005_021e5d38_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define StartTransferTransitionWithFlag ov005_021e61b4_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define ResetTransferSelectionPreview_Mode0 ov005_021e62a4_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
-#define SetTransferPromptCallback target_021fc004_a1051944562
-#define ConfigureTransferTransition target_0220276c_a1051944562
+#define OpenWiiMenu ov005_021e51f0_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define EndConnection ov005_021e5c08_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define OpenExchangeShelf ov005_021e5d38_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define StopExchange ov005_021e61b4_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define LeaveExchangeShelf ov005_021e62a4_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open
+#define SetCenterStep target_021fc004_a1051944562
+#define StartCenterFadeOut target_0220276c_a1051944562
 #define gNoCallback target_020bfc00
-#define SetTransferSlotEnabled target_0220185c
-#define ShowTransferModePanelLayout target_021fa784
-#define CloseTransferDialog target_021ff514
-#define ResetTransferPromptFields target_021fff00
-#define SetTransferSelectionPreview target_02201e48
-#define HideTransferPromptAndRestart target_021fbd50_a1051944562
+#define gCenterStepShowWiiMenu_3 target_022060d0
+#define gCenterStepWaitForConnectionEnd target_02206048
+#define gCenterStepShowExchangeShelfPage target_022056a8
+#define gCenterStepStartReturnAfterLoss target_02205ff8
+#define gCenterStepStartReturnToBoxChoice target_02205fe8
+#define SlideToPage target_021fbd50_a1051944562
+#define SetFooterButton target_0220185c
+#define StopWatchingLink target_021fff00
+#define SetBoardScreen target_021fa784
+#define CloseLink target_021ff514
+#define ShowCase target_02201e48
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_022056a8;
-extern M2C_UNK target_02205fe8;
-extern M2C_UNK target_02205ff8;
-extern M2C_UNK target_02206048;
-extern M2C_UNK target_022060d0;
-void ShowTransferModePanelLayout(void *, u32);
-void CloseTransferDialog(void *, s32);
-void ResetTransferPromptFields(void *);
-void SetTransferSlotEnabled(void *, s32, s32, s32);
-void SetTransferSelectionPreview(void *, s32, s32, u32);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepShowWiiMenu_3;
+extern SceneCallback gCenterStepWaitForConnectionEnd;
+extern SceneCallback gCenterStepShowExchangeShelfPage;
+extern SceneCallback gCenterStepStartReturnAfterLoss;
+extern SceneCallback gCenterStepStartReturnToBoxChoice;
+extern void SetCenterStep(CenterScene *scene, int set, SceneCallback step);
+extern void StartCenterFadeOut(CenterScene *scene, SceneCallback done, int slow, int top, int touch);
+extern void SlideToPage(CenterScene *scene, MenuSprite *button, SceneCallback page, int enter);
+#define kShowWiiMenu gCenterStepShowWiiMenu_3  /* 021e8498 */
+#define kWaitForConnectionEnd gCenterStepWaitForConnectionEnd  /* 021e5c5c */
+#define kShowExchangeShelfPage gCenterStepShowExchangeShelfPage  /* 021e5d84 */
+#define kStartReturnAfterLoss gCenterStepStartReturnAfterLoss  /* 021e6340 */
+#define kStartReturnToBoxChoice gCenterStepStartReturnToBoxChoice  /* 021e6304 */
 
-void InitTransferScreenLayout(void *arg0) {
-    extern void HideTransferPromptAndRestart();
-    s32 outgoing_0;
-
-    ResetTransferPromptFields(arg0);
-    ShowTransferModePanelLayout(arg0, 2U);
-    SetTransferSlotEnabled(arg0, 0, 0, 0);
-    SetTransferSlotEnabled(arg0, 0xC, 0, 0);
-    outgoing_0 = 1;
-    HideTransferPromptAndRestart(arg0, 0, M2C_FIELD(&target_022060d0, const Copy2 *, 0x0), outgoing_0);
+/* "OK" of "Found a Wii!": slides to the Wii menu. */
+void OpenWiiMenu(CenterScene *scene) {
+    StopWatchingLink(scene);
+    SetBoardScreen(scene, 2);
+    SetFooterButton(scene, CENTER_BUTTON_LEAVE, 0, 0);
+    SetFooterButton(scene, CENTER_BUTTON_NOTICE, 0, 0);
+    SlideToPage(scene, 0, kShowWiiMenu, 1);
 }
 
-void CloseTransferPromptAndTransition(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-
-    CloseTransferDialog(arg0, 0);
-    outgoing_0 = 1;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02206048, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+/* "End connection with {0}?" answered yes. */
+void EndConnection(CenterScene *scene) {
+    CloseLink(scene, 0);
+    StartCenterFadeOut(scene, kWaitForConnectionEnd, 1U, 1, 1);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void OpenTransferPromptTransitionNoFlag(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_022056a8, const Copy2 *, 0x0), 0U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+/* "OK" in the box choice, "Send" or "View": fades to the shelf. */
+void OpenExchangeShelf(CenterScene *scene) {
+    StartCenterFadeOut(scene, kShowExchangeShelfPage, 0U, 0, 1);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void StartTransferTransitionWithFlag(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-
-    M2C_FIELD(arg0, s8 *, 0x25DE) = 1;
-    outgoing_0 = 1;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205ff8, const Copy2 *, 0x0), 1U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+/* Link guard of the exchange: fades out and returns to the first menu. */
+void StopExchange(CenterScene *scene) {
+    scene->shelfActive = 1;
+    StartCenterFadeOut(scene, kStartReturnAfterLoss, 1U, 1, 1);
+    SetCenterStep(scene, 0, gNoCallback);
 }
 
-void ResetTransferSelectionPreview_Mode0(void *arg0) {
-    extern void SetTransferPromptCallback();
-    extern void ConfigureTransferTransition();
-    M2C_UNK outgoing_4;
-    s32 outgoing_0;
-
-    SetTransferSelectionPreview(arg0, 0, 0, 0U);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_02205fe8, const Copy2 *, 0x0), 0U, outgoing_0, outgoing_4);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+/* "Back" on the exchange shelf: fades to the box choice. */
+void LeaveExchangeShelf(CenterScene *scene) {
+    ShowCase(scene, 0, 0, 0);
+    StartCenterFadeOut(scene, kStartReturnToBoxChoice, 0U, 0, 1);
+    SetCenterStep(scene, 0, gNoCallback);
 }
-

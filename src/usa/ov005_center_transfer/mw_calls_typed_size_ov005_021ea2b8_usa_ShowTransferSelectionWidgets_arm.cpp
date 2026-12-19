@@ -1,87 +1,72 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferSelectionWidgets ov005_021ea2b8_usa_ShowTransferSelectionWidgets
-#define SetTransferSlotEnabled target_0220185c
+#define ShowWfcMenu ov005_021ea2b8_usa_ShowTransferSelectionWidgets
+#define SetFooterButton target_0220185c
 #define SetControlVisibility target_0200ea20
-#define ShowTransferSelectionMarker target_02201c10
-#define DrawTransferModeTilemap target_021fb9c4
-#define SetTransferWidgetAnimations target_022025a8
-#define ShowTransferModePanelLayout target_021fa784
-#define IsTransferIdleFlagClear target_0220286c
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define ResetTransferSelectionWidgets7To10 target_021ea668
-#define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
-#define SetTransferPromptEnabled target_02201bec
-#define ReleaseTransferChannelItem target_021e6cbc
-#define ConfigureTransferPrompt target_021fff34
-#define ResetTransferChoiceWidgets5To6 target_021e8744
-#define ShowTransferChoiceMessage target_021e8788
+#define ShowWirelessMark target_02201c10
+#define ResetWfcCards target_021ea668
+#define HighlightWfcCard target_021ea6ac
+#define DrawBoardHeading target_021fb9c4
+#define IsScreenShown target_0220286c
+#define SetSelectionMarkShape target_022025a8
+#define SetBoardScreen target_021fa784
+#define SetTopScreen target_021fa5b0
 /* NAMES END */
-#include "generated/prompt_positions.h"
-typedef MemberCallbackRecord CB;
-struct Widget {
-  u8 data[0x170];
-};
-extern "C" {
-extern CB target_02204fa0[];
-void DrawTransferModeTilemap(u8 *), SetTransferPromptEnabled(u8 *, int, int),
-    SetTransferSlotEnabled(u8 *, int, int, int), SetTransferWidgetAnimations(u8 *, int),
-    ReleaseTransferChannelItem(u8 *), ShowTransferModePanelLayout(u8 *, int),
-    SetControlVisibility(void *, int), ConfigureTransferPrompt(u8 *, int, int, CB),
-    ResetTransferChoiceWidgets5To6(u8 *), ShowTransferChoiceMessage(u8 *, void *);
-}
-extern "C" {
-int IsTransferIdleFlagClear(u8 *);
-void ConfigureTransferSceneLayers(u8 *, int), ShowTransferSelectionMarker(u8 *, int, void *, int),
-    ResetTransferSelectionWidgets7To10(u8 *), ShowTransferSelectionDialog_021ea6ac(u8 *, void *);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void ShowTransferSelectionWidgets(u8 *s, int show,
-                                                                int reset,
-                                                                int busy) {
-  if (busy)
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kReturnToConnectMenuFromWfc gCenterSteps[391]  /* 021ea4cc */
+#define kConfirmWfcMenu gCenterSteps[390]  /* 021ea54c */
+extern "C" void ResetWfcCards(CenterScene *),
+    HighlightWfcCard(CenterScene *, MenuSprite *card);
+
+/* Page: the menu "Nintendo Wi-Fi Connection" with the cards Warehouse,
+ * NinSoft Store, WFC Settings and Friend Settings; the first three have the
+ * mark of an internet connection. */
+extern "C" void ShowWfcMenu(CenterScene *scene, int show, int enter, int moving) {
+  if (moving)
     return;
   if (show) {
-    *(int *)(s + 0x28d50) = 3;
-    DrawTransferModeTilemap(s);
-    *(CB *)(s + 0x28d5c) = target_02204fa0[391];
-    SetTransferSlotEnabled(s, 1, 1, 0);
-    *(CB *)(s + 0x28d64) = target_02204fa0[390];
-    SetTransferSlotEnabled(s, 2, 1, 0);
-    if (!IsTransferIdleFlagClear(s)) {
-      SetTransferSlotEnabled(s, 1, 1, 1);
-      SetTransferSlotEnabled(s, 2, 1, 1);
+    scene->heading = CENTER_HEADING_WFC;
+    DrawBoardHeading(scene);
+    scene->footerCallbacks[CENTER_BUTTON_BACK] = kReturnToConnectMenuFromWfc;
+    SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 0);
+    scene->footerCallbacks[CENTER_BUTTON_OK] = kConfirmWfcMenu;
+    SetFooterButton(scene, CENTER_BUTTON_OK, 1, 0);
+    if (!IsScreenShown(scene)) {
+      SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 1);
+      SetFooterButton(scene, CENTER_BUTTON_OK, 1, 1);
     }
-    SetTransferWidgetAnimations(s, 0);
-    if (reset)
-      *(int *)(s + 0x25ec) = 0;
-    ShowTransferModePanelLayout(s, 2);
-    ConfigureTransferSceneLayers(s, 1);
-    ShowTransferSelectionMarker(s, 0, &((Widget *)(s + 0x6e74))[7], 1);
-    ShowTransferSelectionMarker(s, 1, &((Widget *)(s + 0x6e74))[8], 1);
-    ShowTransferSelectionMarker(s, 2, &((Widget *)(s + 0x6e74))[9], 1);
-    s[0x25f4] = 0;
+    SetSelectionMarkShape(scene, 0);
+    if (enter)
+      scene->wfcChoice = CENTER_WFC_WAREHOUSE;
+    SetBoardScreen(scene, 2);
+    SetTopScreen(scene, 1);
+    ShowWirelessMark(scene, 0, CENTER_CARD_SPRITE(scene, CENTER_CARD_WAREHOUSE), 1);
+    ShowWirelessMark(scene, 1, CENTER_CARD_SPRITE(scene, CENTER_CARD_STORE), 1);
+    ShowWirelessMark(scene, 2, CENTER_CARD_SPRITE(scene, CENTER_CARD_WFC_SETTINGS), 1);
+    scene->inWarehouse = 0;
   }
-  SetControlVisibility(&((Widget *)(s + 0x6e74))[7], show);
-  SetControlVisibility(&((Widget *)(s + 0x6e74))[8], show);
-  SetControlVisibility(&((Widget *)(s + 0x6e74))[9], show);
-  SetControlVisibility(&((Widget *)(s + 0x6e74))[10], show);
-  ResetTransferSelectionWidgets7To10(s);
+  SetControlVisibility(CENTER_CARD_SPRITE(scene, CENTER_CARD_WAREHOUSE), show);
+  SetControlVisibility(CENTER_CARD_SPRITE(scene, CENTER_CARD_STORE), show);
+  SetControlVisibility(CENTER_CARD_SPRITE(scene, CENTER_CARD_WFC_SETTINGS), show);
+  SetControlVisibility(CENTER_CARD_SPRITE(scene, CENTER_CARD_FRIEND_SETTINGS), show);
+  ResetWfcCards(scene);
   if (show) {
-    int index = 7;
-    switch (*(int *)(s + 0x25ec)) {
-    case 0:
-      index = 7;
+    int card = CENTER_CARD_WAREHOUSE;
+    switch (scene->wfcChoice) {
+    case CENTER_WFC_WAREHOUSE:
+      card = CENTER_CARD_WAREHOUSE;
       break;
-    case 1:
-      index = 8;
+    case CENTER_WFC_STORE:
+      card = CENTER_CARD_STORE;
       break;
-    case 2:
-      index = 9;
+    case CENTER_WFC_SETTINGS:
+      card = CENTER_CARD_WFC_SETTINGS;
       break;
-    case 3:
-      index = 10;
+    case CENTER_WFC_FRIENDS:
+      card = CENTER_CARD_FRIEND_SETTINGS;
       break;
     }
-    ShowTransferSelectionDialog_021ea6ac(s, &((Widget *)(s + 0x6e74))[index]);
+    HighlightWfcCard(scene, CENTER_CARD_SPRITE(scene, card));
   }
 }

@@ -1,50 +1,53 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleTransferChannelResult ov005_021fdff0_usa_HandleTransferChannelResult
+#define JoinExchangeNames ov005_021fdff0_usa_HandleTransferChannelResult
 #define gNoCallback target_020bfc00
 #define StopSoundEffect target_02005bb0
 #define gMpMgr target_021a2b34
-#define HandleTransferPromptChoiceState target_021fe940
-#define IsTransferChannelIdle target_021ff5a0
+#define AreHandlesDone target_021fe940
+#define IsPartnerGone target_021ff5a0
 #define HasTransferChannelResult target_0201dc60
-#define ConfigureTransferPrompt target_021fff34
-#define SetTransferChannelByte target_0220137c
-#define RegisterTransferChannelItem target_021e9e20
-#define RequestTransferChannelItem target_021ff748
+#define WatchLink target_021fff34
+#define TerminatePartnerName target_0220137c
+#define ListenForCommand target_021e9e20
+#define SendLinkCommand target_021ff748
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern u8 *gMpMgr;
-extern MemberCallbackRecord target_02204fa0[], gNoCallback;
-int HandleTransferPromptChoiceState(u8 *, int, int, int), IsTransferChannelIdle(u8 *),
-    HasTransferChannelResult(u8 *);
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StopSoundEffect(u8 *, int), SetTransferChannelByte(u8 *), RegisterTransferChannelItem(u8 *),
-    RequestTransferChannelItem(u8 *, int);
+extern unsigned char *gMpMgr;
+extern SceneCallback gCenterSteps[], gNoCallback;
+int AreHandlesDone(CenterScene *, int commands, int send, int receive),
+    IsPartnerGone(CenterScene *),             /* the partner has gone */
+    HasTransferChannelResult(unsigned char *session); /* MpMgr.error is set */
+void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
+    StopSoundEffect(unsigned char *, int), TerminatePartnerName(CenterScene *),
+    ListenForCommand(CenterLink *), SendLinkCommand(CenterScene *, int command);
 }
 
-extern "C" void HandleTransferChannelResult(u8 *s) {
-  if (HandleTransferPromptChoiceState(s, 0, 1, 1)) {
-    if (*(int *)(s + 0x2534) < 60)
+/* The player who joined, waiting for the two names to cross. With `childAsks`
+ * the question about the partner follows; otherwise this side accepts at once
+ * and waits for the host's answer. */
+extern "C" void JoinExchangeNames(CenterScene *scene) {
+  if (AreHandlesDone(scene, 0, 1, 1)) {
+    if (scene->timer < CENTER_WINDOW_FRAMES)
       return;
-    SetTransferChannelByte(s);
-    if (s[0x28e60]) {
-      StopSoundEffect(s + 0x4bb80, 15);
-      MemberCallbackRecord action = target_02204fa0[442];
-      action.encodedThisAdjustment -= 112;
-      *(MemberCallbackRecord *)(s + 0x158) = action;
-      *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
+    TerminatePartnerName(scene);
+    if (scene->childAsks) {
+      StopSoundEffect(scene->soundA, 15);
+      SceneCallback onClose = gCenterSteps[442] /* JoinAskPartner */;
+      onClose.adjust -= SCENE_CALLBACK_ADJUST;
+      scene->base.onClose = onClose;
+      scene->requestStep = gNoCallback;
     } else {
-      ConfigureTransferPrompt(s, 1, 1, target_02204fa0[446]);
-      *(MemberCallbackRecord *)(s + 0x2588) = target_02204fa0[449];
-      RegisterTransferChannelItem(*(u8 **)(s + 0x28e7c));
-      RequestTransferChannelItem(s, 3);
+      WatchLink(scene, 1, 1, gCenterSteps[446] /* CancelPartnerSearch */);
+      scene->requestStep = gCenterSteps[449] /* JoinWaitForAnswer */;
+      ListenForCommand(scene->link);
+      SendLinkCommand(scene, CENTER_LINK_YES);
     }
-  } else if (IsTransferChannelIdle(s) || HasTransferChannelResult(gMpMgr)) {
-    StopSoundEffect(s + 0x4bb80, 15);
-    MemberCallbackRecord action = target_02204fa0[452];
-    action.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(s + 0x158) = action;
-    *(MemberCallbackRecord *)(s + 0x2588) = gNoCallback;
+  } else if (IsPartnerGone(scene) || HasTransferChannelResult(gMpMgr)) {
+    StopSoundEffect(scene->soundA, 15);
+    SceneCallback onClose = gCenterSteps[452] /* ShowPartnerSearchFailed */;
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->base.onClose = onClose;
+    scene->requestStep = gNoCallback;
   }
 }

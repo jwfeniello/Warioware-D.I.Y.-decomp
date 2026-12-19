@@ -10,6 +10,7 @@
 #define ShowPromptChoice2 target_02038290
 #define SetSlideInFromLeft target_0200f67c
 #define JumpObjectMotionToStart target_0200e47c
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 
 #include "generated/ov018_sound_panel.h"
@@ -47,9 +48,9 @@ extern "C" void ResetSoundPromptControls(ArrangementScene *scene) {
                     20);
   }
   MemberCallbackRecord p61, p60;
-  p60 = target_0220a244[60];
+  p60 = gArrangementCallbacks[60];
   p60.encodedThisAdjustment -= 112;
-  p61 = target_0220a244[61];
+  p61 = gArrangementCallbacks[61];
   p61.encodedThisAdjustment -= 112;
   ShowPromptChoice2(scene, 0, p61, p60, gNoCallback, gNoCallback,
                   gNoCallback);

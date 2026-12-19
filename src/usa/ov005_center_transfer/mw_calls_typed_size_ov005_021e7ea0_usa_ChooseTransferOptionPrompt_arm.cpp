@@ -1,60 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ChooseTransferOptionPrompt ov005_021e7ea0_usa_ChooseTransferOptionPrompt
+#define ConfirmStocking ov005_021e7ea0_usa_ChooseTransferOptionPrompt
 #define gNoCallback target_020bfc00
-#define ShowTransferMenuPrompt target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define IsShelfEntryInExtraSlot target_02040060
 #define HasShelfExtraItem target_02040038
-#define SetTransferDialogText target_021fc71c
-#define IncrementTransferCountAndShowPrompt target_021e8054
+#define AcceptStocking target_021e8054
+#define ShowWindowText target_021fcb2c
 #define ShowPromptChoice2 target_02038290
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
+#define ShowHint target_021fc71c
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kKeepStocking gCenterSteps[471]  /* 021e8100 */
+#define kAcceptStocking_1 gCenterSteps[444]  /* 021e8054 */
+#define kAcceptStocking_2 gCenterSteps[470]  /* 021e8054 */
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-int IsShelfEntryInExtraSlot(u8 *), HasShelfExtraItem(u8 *);
-void SetTransferDialogText(u8 *, int, int), IncrementTransferCountAndShowPrompt(u8 *);
+int IsShelfEntryInExtraSlot(Shelf *), HasShelfExtraItem(Shelf *);
+void AcceptStocking(CenterScene *);
 }
 
-extern "C" void ChooseTransferOptionPrompt(u8 *s) {
-  *(int *)(s + 0x25c4) = 1;
-  if (IsShelfEntryInExtraSlot(s + 0x191f4)) {
-    MemberCallbackRecord first, second;
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7008c), s + 0x28610,
-                    s + 0x28b60);
-    second = target_02204fa0[471];
-    second.encodedThisAdjustment -= 112;
-    first = target_02204fa0[444];
-    first.encodedThisAdjustment -= 112;
-    ShowPromptChoice2(s, 0, first, second, gNoCallback, gNoCallback,
-                    gNoCallback);
-    SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70018), 0);
-    *(int *)(s + 0x25c4) = 0;
-  } else if (HasShelfExtraItem(s + 0x191f4)) {
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70087), s + 0x28610,
-                    s + 0x28b60);
-    MemberCallbackRecord next = target_02204fa0[470];
-    next.encodedThisAdjustment -= 112;
-    ShowPromptChoice2(s, 0, next, gNoCallback, gNoCallback,
-                    gNoCallback, gNoCallback);
+/* "OK" while a received product is stocked. If the product is still in the
+ * hand (the extra slot of the shelf): "Return the product in the hand to
+ * sender?", and the worker says "You...don't need it?!". If another one is
+ * there because it was swapped out: "The product in the hand will be
+ * deleted. Is that OK? Seriously?" */
+extern "C" void ConfirmStocking(CenterScene *scene) {
+  scene->accepted = 1;
+  if (IsShelfEntryInExtraSlot(&scene->shelf)) {
+    SceneCallback onYes, onNo;
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x8c)), &scene->control28610,
+                           &scene->baseWindow2);
+    onNo = kKeepStocking;             /* "Pick a place to stock it." again */
+    onNo.adjust -= SCENE_CALLBACK_ADJUST;
+    onYes = kAcceptStocking_1;
+    onYes.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptChoice2(scene, 0, onYes, onNo, gNoCallback, gNoCallback, gNoCallback);
+    ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x18)), 0);
+    scene->accepted = 0;
+  } else if (HasShelfExtraItem(&scene->shelf)) {
+    ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x87)), &scene->control28610,
+                           &scene->baseWindow2);
+    SceneCallback onYes = kAcceptStocking_2;
+    onYes.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptChoice2(scene, 0, onYes, gNoCallback, gNoCallback, gNoCallback, gNoCallback);
   } else
-    IncrementTransferCountAndShowPrompt(s);
+    AcceptStocking(scene);
 }

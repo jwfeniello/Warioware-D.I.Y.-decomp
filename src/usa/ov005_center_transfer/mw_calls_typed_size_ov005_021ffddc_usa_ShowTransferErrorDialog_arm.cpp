@@ -1,62 +1,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferErrorDialog ov005_021ffddc_usa_ShowTransferErrorDialog
-#define ShowTransferMenuPrompt target_021fcb2c
-#define CloseTransferDialog target_021ff514
-#define StopSoundEffect target_02005bb0
-#define ShowTransferErrorIndicator target_021fb020
-#define GetTransferChannelStatus target_021ff998
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define ShowMenuTransferMessage target_021e7218
-#define OpenMenuTransferPrompt target_021e7ab0
-#define SetMessageArg target_0200c250
-#define ExpandTextMarkers target_0200c084
-#define ReadTransferSelectionAndReply target_021e5a34
-#define GetTransferMessageBuffer target_02202524
-#define IsTransferReceiveModeActive target_021ea9f4
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
-#define ShowPromptSingleA target_02038514
+#define ShowLinkError ov005_021ffddc_usa_ShowTransferErrorDialog
 #define gNoCallback target_020bfc00
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define ShowWindowText target_021fcb2c
+#define ShowPromptSingleA target_02038514
+#define CloseLink target_021ff514
+#define StopSoundEffect target_02005bb0
+#define StopDelivery target_021fb020
+#define GetLinkErrorMessage target_021ff998
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02205120;
-void ShowMenuTransferMessage(u8 *), OpenMenuTransferPrompt(u8 *),
-    SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    CloseTransferDialog(u8 *, int), StopSoundEffect(u8 *, int),
-    ShowTransferErrorIndicator(u8 *);
-int ReadTransferSelectionAndReply(u8 *, int), GetTransferMessageBuffer(u8 *, int),
-    IsTransferReceiveModeActive(u8 *), GetTransferChannelStatus(u8 *);
+extern SceneCallback gCenterSteps[], gNoCallback;
+extern unsigned char gMessageBank[];
+int GetMessageString(unsigned char *, int);
+void ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *),
+    ShowPromptSingleA(CenterScene *, SceneCallback onOk, SceneCallback),
+    CloseLink(CenterScene *, int), StopSoundEffect(unsigned char *, int),
+    StopDelivery(CenterScene *);
+int GetLinkErrorMessage(CenterScene *);
 }
 
-extern "C" void ShowTransferErrorDialog(u8 *s) {
-  int msg = GetTransferChannelStatus(s);
-  if (msg < 0)
-    msg = 0x7007b;
-  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, msg), s + 0x28610,
-                  s + 0x28b60);
-  MemberCallbackRecord cb = target_02204fa0[15];
-  cb.encodedThisAdjustment -= 112;
-  ShowPromptSingleA(s, cb, gNoCallback);
-  CloseTransferDialog(s, 1);
-  StopSoundEffect(s + 0x4bb80, 15);
-  ShowTransferErrorIndicator(s);
-  s[0x28e8d] = 1;
+/* Shows the error of the wireless link, closes it, and stops the delivery on
+ * the top screen. OK runs onLinkLost. */
+extern "C" void ShowLinkError(CenterScene *scene) {
+  int message = GetLinkErrorMessage(scene);
+  if (message < 0)
+    message = CENTER_MESSAGE(0x7b);
+  ShowWindowText(scene, GetMessageString(gMessageBank, message), &scene->control28610,
+                  &scene->baseWindow2);
+  SceneCallback onOk = gCenterSteps[15] /* FinishLinkError */;
+  onOk.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptSingleA(scene, onOk, gNoCallback);
+  CloseLink(scene, 1);
+  StopSoundEffect(scene->soundA, 15);
+  StopDelivery(scene);
+  scene->linkErrorShown = 1;
 }

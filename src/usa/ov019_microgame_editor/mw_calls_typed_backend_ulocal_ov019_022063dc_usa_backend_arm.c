@@ -1,9 +1,9 @@
+/* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsNewRuleLocked ov019_022063dc_usa_backend
 #define gEditLock target_021a2c24
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
-/* WarioWare D.I.Y., ARM946E-S. */
 typedef int s32;
 typedef unsigned int uint;
 #include "wwdiy/microgame_editor.h"

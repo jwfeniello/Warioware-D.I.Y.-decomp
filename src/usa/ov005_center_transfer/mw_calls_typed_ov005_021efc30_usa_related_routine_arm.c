@@ -1,18 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ParseTransferDatesInRange ov005_021efc30_usa_related_routine
-#define ParseTransferDate target_021de888
+#define GetWeeklyGamesDate ov005_021efc30_usa_related_routine
+#define ParseDateText target_021de888
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/center.h"
+extern CenterWork *gCenterWork;
+extern int ParseDateText(int *year, int *month, int *day, char *text);
 
-extern u8 *target_021a2b90;
-extern int ParseTransferDate(int, int, int, void *);
-
-void ParseTransferDatesInRange(int arg0, int arg1, int arg2) {
-    u8 *state = target_021a2b90;
-    int n = *(int *)(target_021a2b90 + 0x15c8);
-    if (n <= 0)
+/* The month and day of the list of Weekly Games, from its file name (left
+ * alone when there is no list). */
+void GetWeeklyGamesDate(CenterScene *scene, int *month, int *day) {
+    /* Not used, but the code loads gCenterWork twice. */
+    CenterWork *work = gCenterWork;
+    int count = gCenterWork->store.weeklyCount;
+    if (count <= 0)
         return;
-    ParseTransferDate(0, arg1, arg2, (void *)((s32)(target_021a2b90 + 0x15d0) + 10));
+    ParseDateText(0, month, day,
+                      (char *)((int)gCenterWork->store.weeklyFile.name + CENTER_FILE_DATE));
 }

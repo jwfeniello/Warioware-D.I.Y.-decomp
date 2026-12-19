@@ -1,87 +1,91 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferAndResetPosition ov005_021ea128_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define SetStateHandler_021eaae8 ov005_021eaae8_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define RequestTransferRecordsIfReady ov005_021ead5c_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define RequestTransferRecordsWithCallback ov005_021eaf6c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define FinishWiiShipping ov005_021ea128_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define StartStoreFiles ov005_021eaae8_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define RequestContestFile ov005_021ead5c_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define RequestListFiles ov005_021eaf6c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetWord31E8 target_02026780
 #define SetTransferRequest15D target_02026790
-#define RestoreTransferState target_021e6ec4
-#define CheckTransferRecordRequestTimeout target_021eaec8
-#define RequestTransferRecordsAndSetCallback target_021eb1cc
+#define ReadContestText target_021eaec8
+#define RequestThemeCount target_021eb1cc
+#define FinishDeliveryProgress target_021e6ec4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK * GetTransferContext_020263b8(void);
-extern M2C_UNK target_02204fa0;
-extern s32 target_02203afc;
-extern s32 target_02204fac;
-extern void *target_021a2b90;
-s32 Transfer_GetWord31E8(void);
-void SetTransferRequest15D(void **, void *, s32, s32);
-void RestoreTransferState(void *);
-void CheckTransferRecordRequestTimeout(void *);
-void RequestTransferRecordsAndSetCallback(void *);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kWaitForShippingEnd gCenterSteps[394]  /* 021ea154 */
+#define kRequestClosedFlag gCenterSteps[378]  /* 021eac0c */
+#define kRequestContestText gCenterSteps[374]  /* 021eae08 */
+#define kSortListFiles gCenterSteps[147]  /* 021eb00c */
+int *GetTransferContext_020263b8(void);            /* the Wi-Fi worker */
+int Transfer_GetWord31E8(void);                    /* files that fit the last question */
+/* Asks for `count` entries of the file list from `first` on. */
+void SetTransferRequest15D(void *worker, CenterNdFile *files, int first, int count);
+void ReadContestText(CenterScene *scene);
+void RequestThemeCount(CenterScene *scene);
+extern int target_02203afc;                        /* 8, CENTER_LIST_FILES */
+extern int target_02204fac;                        /* 1, the word at gCenterSteps + 0xC */
+extern CenterWork *gCenterWork;
 
-void UpdateTransferAndResetPosition(void *arg0) {
-    RestoreTransferState(arg0);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xc50);
+/* Shipping: the product is on the Wii's shelf; the carrier comes home. */
+void FinishWiiShipping(CenterScene *scene) {
+    FinishDeliveryProgress(scene);
+    scene->requestStep = kWaitForShippingEnd;
 }
 
-void SetStateHandler_021eaae8(void *arg0) {
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xbd0);
+/* The rest are steps of the NinSoft Store's download (BeginStoreDownload). */
+
+void StartStoreFiles(CenterScene *scene) {
+    scene->requestStep = kRequestClosedFlag;
 }
 
-void RequestTransferRecordsIfReady(void *arg0) {
-    s32 sp0;
-    s32 *temp_r4;
-    s32 *var_r0;
-    s32 temp_r0;
+/* "c": asks for the newest of the design challenge's files, if there is
+ * one (min(files, 1)). */
+void RequestContestFile(CenterScene *scene) {
+    int found;
+    int *worker;
+    int *count;
+    int files;
 
-    temp_r4 = GetTransferContext_020263b8();
-    temp_r0 = Transfer_GetWord31E8();
-    sp0 = temp_r0;
-    if (temp_r0 < (s32) M2C_FIELD(&target_02204fa0, s32 *, 0xC)) {
-        var_r0 = &sp0;
+    worker = GetTransferContext_020263b8();
+    files = Transfer_GetWord31E8();
+    found = files;
+    if (files < *(int *)((char *)gCenterSteps + 0xC)) {
+        count = &found;
     } else {
-        var_r0 = &target_02204fac;
+        count = &target_02204fac;
     }
-    M2C_FIELD(target_021a2b90, s32 *, 0x1BC4) = (s32) *var_r0;
-    if ((M2C_FIELD(target_021a2b90, s32 *, 0x1BC4) != 0) && (sp0 >= 1)) {
-        SetTransferRequest15D((void **) temp_r4, target_021a2b90 + 0x1BC8, sp0 - 1, 1);
-        M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xbb0);
+    gCenterWork->store.contestCount = *count;
+    if ((gCenterWork->store.contestCount != 0) && (found >= 1)) {
+        SetTransferRequest15D(worker, &gCenterWork->store.contestFile, found - 1, 1);
+        scene->requestStep = kRequestContestText;
         return;
     }
-    CheckTransferRecordRequestTimeout(arg0);
+    ReadContestText(scene);
 }
 
-void RequestTransferRecordsWithCallback(void *arg0) {
-    s32 sp0;
-    s32 *temp_r4;
-    s32 *var_r0;
-    s32 temp_r0;
-    s32 temp_r3;
+/* "head": asks for the newest list files. */
+void RequestListFiles(CenterScene *scene) {
+    int found;
+    int *worker;
+    int *count;
+    int files;
+    int wanted;
 
-    temp_r4 = GetTransferContext_020263b8();
-    temp_r0 = Transfer_GetWord31E8();
-    sp0 = temp_r0;
-    if (temp_r0 < 8) {
-        var_r0 = &sp0;
+    worker = GetTransferContext_020263b8();
+    files = Transfer_GetWord31E8();
+    found = files;
+    if (files < CENTER_LIST_FILES) {
+        count = &found;
     } else {
-        var_r0 = &target_02203afc;
+        count = &target_02203afc;
     }
-    M2C_FIELD(target_021a2b90, s32 *, 0x1044) = (s32) *var_r0;
-    temp_r3 = M2C_FIELD(target_021a2b90, s32 *, 0x1044);
-    if ((temp_r3 != 0) && (sp0 >= temp_r3)) {
-        SetTransferRequest15D((void **) temp_r4, target_021a2b90 + 0x1048, sp0 - temp_r3, temp_r3);
-        M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x498);
+    gCenterWork->store.listFileCount = *count;
+    wanted = gCenterWork->store.listFileCount;
+    if ((wanted != 0) && (found >= wanted)) {
+        SetTransferRequest15D(worker, gCenterWork->store.listFiles, found - wanted, wanted);
+        scene->requestStep = kSortListFiles;
         return;
     }
-    RequestTransferRecordsAndSetCallback(arg0);
+    RequestThemeCount(scene);
 }
-

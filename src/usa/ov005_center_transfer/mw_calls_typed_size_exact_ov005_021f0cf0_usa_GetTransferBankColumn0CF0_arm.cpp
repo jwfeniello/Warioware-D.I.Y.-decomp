@@ -1,30 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferBankColumn0CF0 ov005_021f0cf0_usa_GetTransferBankColumn0CF0
+#define GetThemeFileSize ov005_021f0cf0_usa_GetTransferBankColumn0CF0
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" u8 *target_021a2b90;
+#include "wwdiy/center.h"
+extern "C" CenterWork *gCenterWork;
+/* The width of the columns before this one, read as a member's address. */
 struct Layout {
-  u8 reserved[256];
-  u8 column[1];
-};
-struct Bank {
-  u8 data[0x30f0];
-};
-struct Store {
-  u8 pad[0x1a58];
-  int counts[4];
-  u8 rest[0xf8e8 - 0x1a68];
-  Bank banks[1];
+    u8 before[0x100];
+    u8 column[1];
 };
 
-extern "C" u8 *GetTransferBankColumn0CF0(void *, int bank,
-                                                            int i) {
-  Layout *z = 0;
-  Store *s = (Store *)target_021a2b90;
-  int w = (int)z->column;
-  int off = w * s->counts[bank];
-  w = i * 4;
-  int nv = w;
-  off += nv;
-  return s->banks[bank].data + off;
+/* The file size of game `index` of a theme. */
+extern "C" u8 *GetThemeFileSize(CenterScene *scene, int theme, int index) {
+    Layout *layout = 0;
+    CenterWork *work = gCenterWork;
+    int width = (int)layout->column;
+    int offset = width * work->store.themeItemCounts[theme];
+    width = index * 4;
+    int entry = width;
+    offset += entry;
+    return work->store.themeData[theme] + offset;
 }

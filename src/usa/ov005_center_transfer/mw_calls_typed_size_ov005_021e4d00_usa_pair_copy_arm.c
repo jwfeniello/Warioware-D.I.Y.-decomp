@@ -1,61 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectChannelPeerForTransfer ov005_021e4d00_usa_pair_copy
+#define ConnectToWii ov005_021e4d00_usa_pair_copy
 #define gMpMgr target_021a2b34
 #define IsChannelCounterAbove60 target_0201df68
 #define CopyChannelPeerRecord target_0201dffc
 #define ConnectToChosenParent target_0201e050
-#define GetTransferModeIndex target_021ff568
+#define GetLinkKey target_021ff568
 #define StartMpChildSearch target_0201de8c
-#define QueueTransferProfileName target_021ff878
+#define ExchangeNames target_021ff878
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-struct Data_RequestChannelClose_0201de8c_arg0 {
-    u8 padding_0[9156];
-    u8 field_23c4;
-};
-struct Data_SelectMatchingChannelPeer_arg0 {
-    u8 padding_0[9076];
-    u16 field_2374;
-};
-struct Data_func_ov005_021ff568_arg0 {
-    u8 padding_0[9700];
-    u32 field_25e4;
-};
-extern M2C_UNK target_02204fa0;
-extern struct Data_RequestChannelClose_0201de8c_arg0 *gMpMgr;
-s32 IsChannelCounterAbove60(void *, u32);
-s32 CopyChannelPeerRecord(void *, u32);
-s32 ConnectToChosenParent(struct Data_SelectMatchingChannelPeer_arg0 *);
-s32 GetTransferModeIndex(struct Data_func_ov005_021ff568_arg0 *);
-u8 StartMpChildSearch(struct Data_RequestChannelClose_0201de8c_arg0 *, s32);
-void QueueTransferProfileName(void *);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kWaitForWiiLink gCenterSteps[241]  /* 021e4db0 */
+extern unsigned char *gMpMgr;              /* wwdiy/multiplayer.h */
+int IsChannelCounterAbove60(void *manager, unsigned int parent);
+int CopyChannelPeerRecord(void *manager, unsigned int parent);
+int ConnectToChosenParent(void *manager);
+int GetLinkKey(CenterScene *scene);
+unsigned char StartMpChildSearch(void *manager, int kind);
+void ExchangeNames(CenterScene *scene);
 
-void SelectChannelPeerForTransfer(void *arg0) {
-    struct Data_RequestChannelClose_0201de8c_arg0 *temp_r5;
-    u32 var_r4;
+/* Step: searches as a child; the first of three parents that has been seen
+ * for 60 frames and can be joined is taken. */
+void ConnectToWii(CenterScene *scene) {
+    unsigned char *manager;
+    unsigned int parent;
 
-    temp_r5 = gMpMgr;
-    if (temp_r5->field_23c4 == 0) {
-        StartMpChildSearch(temp_r5, GetTransferModeIndex((struct Data_func_ov005_021ff568_arg0 *) arg0));
+    manager = gMpMgr;
+    if (manager[0x23c4] == 0) {                /* not searching yet */
+        StartMpChildSearch(manager, GetLinkKey(scene));
         return;
     }
-    var_r4 = 0;
-    while (var_r4 < 3U) {
-        if ((IsChannelCounterAbove60(temp_r5, var_r4) != 0) && (CopyChannelPeerRecord(temp_r5, var_r4) != 0) && (ConnectToChosenParent((struct Data_SelectMatchingChannelPeer_arg0 *) temp_r5) != 0)) {
-            QueueTransferProfileName(arg0);
-            {
-                typedef struct { u32 x; u32 y; } Pair;
-                *(Pair *)&(M2C_FIELD(arg0, s32 *, 0x2588)) = *(const Pair *)&(M2C_FIELD(&target_02204fa0, s32 *, 0x788));
-            }
+    parent = 0;
+    while (parent < 3U) {
+        if ((IsChannelCounterAbove60(manager, parent) != 0) && (CopyChannelPeerRecord(manager, parent) != 0) &&
+            (ConnectToChosenParent(manager) != 0)) {
+            ExchangeNames(scene);
+            scene->requestStep = kWaitForWiiLink;
             return;
         }
-        var_r4 += 1;
+        parent += 1;
     }
     return;
 }

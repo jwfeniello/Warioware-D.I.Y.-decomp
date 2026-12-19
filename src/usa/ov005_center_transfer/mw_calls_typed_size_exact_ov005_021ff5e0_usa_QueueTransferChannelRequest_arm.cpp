@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueueTransferChannelRequest ov005_021ff5e0_usa_QueueTransferChannelRequest
+#define SendToPartner ov005_021ff5e0_usa_QueueTransferChannelRequest
 #define AssertMpHandleBusy target_02018744
 #define gMpMgr target_021a2b34
 #define GetTransferChannelChecked target_0201d91c
@@ -8,32 +8,34 @@
 #define SetChannelRequestParams target_0201896c
 #define RegisterChannelItem target_020199fc
 /* NAMES END */
-typedef unsigned char u8;
-struct Sub { u8 pad[40]; int id; int a; int b; int value; };
-struct Item { u8 pad[12]; Sub sub; };
+#include "wwdiy/center_exchange.h"
+/* CenterLink.dataOut. */
+struct Handle { unsigned char base[40]; int port; int aid; int unknown30; int destMask; };
+struct Link { unsigned char head[12]; Handle dataOut; };
 extern "C" {
-extern u8 *gMpMgr;
-void *GetTransferChannelChecked(u8 *);
-int GetActiveChannelMask_0201e1ac(u8 *, int);
-void ResetMpHandle(Sub *), AssertMpHandleBusy(Sub *, int),
-    SetChannelRequestParams(Sub *, int, int), RegisterChannelItem(void *, Sub *);
+extern unsigned char *gMpMgr;
+void *GetTransferChannelChecked(unsigned char *);          /* the send/receive manager */
+int GetActiveChannelMask_0201e1ac(unsigned char *, int);   /* the AIDs connected */
+void ResetMpHandle(Handle *), AssertMpHandleBusy(Handle *, int),
+    SetChannelRequestParams(Handle *, int data, int size), RegisterChannelItem(void *, Handle *);
 }
 
-extern "C" void QueueTransferChannelRequest(u8 *s, int id,
-                                                               int x, int y) {
-  u8 *config = gMpMgr;
-  void *channel = GetTransferChannelChecked(config);
-  Sub *sub = &(*(Item **)(s + 0x28e7c))->sub;
-  ResetMpHandle(sub);
-  AssertMpHandleBusy(sub, 0);
-  sub->id = id;
-  AssertMpHandleBusy(sub, 0);
-  sub->a = 1;
-  AssertMpHandleBusy(sub, 0);
-  sub->b = 1;
-  int value = GetActiveChannelMask_0201e1ac(config, 0);
-  AssertMpHandleBusy(sub, 0);
-  sub->value = value;
-  SetChannelRequestParams(sub, x, y);
-  RegisterChannelItem(channel, sub);
+/* Sends a block of `size` bytes to the partner with the link's data handle;
+ * AreHandlesDone tells when it has arrived. */
+extern "C" void SendToPartner(CenterScene *scene, int port, int data, int size) {
+  unsigned char *session = gMpMgr;
+  void *manager = GetTransferChannelChecked(session);
+  Handle *handle = &((Link *)scene->link)->dataOut;
+  ResetMpHandle(handle);
+  AssertMpHandleBusy(handle, 0);
+  handle->port = port;
+  AssertMpHandleBusy(handle, 0);
+  handle->aid = 1;
+  AssertMpHandleBusy(handle, 0);
+  handle->unknown30 = 1;
+  int destMask = GetActiveChannelMask_0201e1ac(session, 0);
+  AssertMpHandleBusy(handle, 0);
+  handle->destMask = destMask;
+  SetChannelRequestParams(handle, data, size);
+  RegisterChannelItem(manager, handle);
 }

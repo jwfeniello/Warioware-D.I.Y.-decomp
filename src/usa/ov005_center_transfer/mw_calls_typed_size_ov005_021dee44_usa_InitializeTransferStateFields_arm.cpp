@@ -1,46 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitializeTransferStateFields ov005_021dee44_usa_InitializeTransferStateFields
+#define ResetCenterStore ov005_021dee44_usa_InitializeTransferStateFields
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center.h"
 
-extern "C" void InitializeTransferStateFields(u8 *s) {
-  *(int *)(s + 0x0) = 0;
-  *(int *)(s + 0x4) = 0;
-  *(int *)(s + 0x8) = 0;
-  *(int *)(s + 0xc) = 0;
-  *(int *)(s + 0x10) = 0;
-  *(int *)(s + 0x14) = 0;
-  *(int *)(s + 0x18) = 0;
-  *(int *)(s + 0x1c) = 0;
-  *(int *)(s + 0x20) = 0;
-  *(int *)(s + 0x24) = 0;
-  *(int *)(s + 0x28) = 0;
-  *(int *)(s + 0x2c) = 0;
-  *(int *)(s + 0x30) = 0;
-  *(int *)(s + 0x34) = 0;
-  *(int *)(s + 0x38) = 0;
-  *(int *)(s + 0xa0) = 0;
-  *(int *)(s + 0xa4) = 0;
-  *(int *)(s + 0xcc) = 0;
-  *(int *)(s + 0xd0) = 0;
-  *(int *)(s + 0xd4) = 0;
-  *(int *)(s + 0xd8) = 0;
-  s[0xdc] = 1;
-  s[0xdd] = 0;
-  s[0xde] = 0;
-  *(int *)(s + 0xe0) = 0;
-  *(int *)(s + 0x664) = 0;
-  s[0x668] = 0;
-  *(int *)(s + 0x71c) = 0;
-  s[0x720] = 0;
-  *(int *)(s + 0x7d4) = 0;
-  *(int *)(s + 0xc60) = 0;
-  s[0xe2c] = 0;
-  s[0xe2e] = 0;
-  s[0xe2f] = 0;
-  *(int *)(s + 0xe40) = 0;
-  for (int i = 0; i < 2; i++) {
-    *(int *)(s + 0xaf4 + i * 4) = 0;
-    s[0xafc + i] = 0;
+/* Starts the NinSoft Store empty (CenterWork.store): first shelf, first
+ * row, nothing downloaded. */
+extern "C" void ResetCenterStore(CenterStore *store) {
+  store->tab = CENTER_TAB_WEEKLY;
+  store->row = 0;
+  store->fromRow = 0;
+  store->toRow = 0;
+  store->unknown10 = 0;
+  store->scrollOffset = 0;
+  store->scrollFrame = 0;
+  store->repeatTimer = 0;
+  store->cell = 0;
+  store->item = 0;
+  store->sort = CENTER_SORT_REVERSED;
+  store->sortChoice = 0;
+  store->theme = 0;
+  store->rowCount = 0;
+  store->itemCount = 0;
+  store->thumbHeight = 0;
+  store->thumbSegments = 0;
+  store->thumbRange = 0;
+  store->dragX = 0;
+  store->dragY = 0;
+  store->dragStart = 0;
+  store->dragStill = 1;
+  store->closed = 0;
+  store->weeklyEnded = 0;
+  store->listFileCount = 0;
+  store->weeklyCount = 0;
+  store->weeklyLoaded = 0;
+  store->bigNameCount = 0;
+  store->bigNameLoaded = 0;
+  store->themeCount = 0;
+  store->contestCount = 0;
+  store->loading = 0;
+  store->unpacking = 0;
+  store->loadFailed = 0;
+  store->loadDelay = 0;
+  for (int i = 0; i < CENTER_THEMES; i++) {
+    store->themeItemCounts[i] = 0;
+    store->themeLoaded[i] = 0;
   }
 }

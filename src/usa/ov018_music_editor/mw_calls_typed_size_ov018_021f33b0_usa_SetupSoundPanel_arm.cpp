@@ -2,6 +2,7 @@
 #define SetupSoundPanel ov018_021f33b0_usa_SetupSoundPanel
 #define SetBgLayersVisibility_021f4430 target_021f4430
 #define StartDisplayFade target_02012198
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
@@ -15,8 +16,8 @@ void StartDisplayFade(u8 *, int, int, int, int),
  * other handlers that open the list control do. */
 extern "C" void SetupSoundPanel(ArrangementScene *scene) {
   StartDisplayFade(scene->listControl, 2, 16, 1, 1);
-  MemberCallbackRecord p = {target_0220a244[65].functionAddress,
-                            target_0220a244[65].encodedThisAdjustment - 112};
+  MemberCallbackRecord p = {gArrangementCallbacks[65].functionAddress,
+                            gArrangementCallbacks[65].encodedThisAdjustment - 112};
   *(MemberCallbackRecord *)&((MusicListControl *)scene->listControl)->callback = p;
   scene->listA834.flags &= ~0x80;
   SetBgLayersVisibility_021f4430(scene, 16);

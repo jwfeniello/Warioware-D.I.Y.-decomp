@@ -1,63 +1,56 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectTransferMode ov005_021ebba0_usa_SelectTransferMode
-#define IsTransferReceiveModeActive target_021ea9f4
-#define ShowTransferMenuPrompt target_021fcb2c
+#define OpenChosenCrates ov005_021ebba0_usa_SelectTransferMode
+#define IsInStore target_021ea9f4
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define ShowWindowText target_021fcb2c
 #define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
-#define UpdateTransferContextByte target_021ffffc
-#define CompleteTransferModeSelection target_021ec0f0
-#define StartAlternateTransferPromptAction target_021fc350
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
+#define CopyFriendFlags target_021ffffc
+#define FinishCrateCheck target_021ec0f0
+#define StartWifiStep target_021fc350
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern int target_021a2bd8, target_021a2b80, target_021a2bd0;
-extern u8 *target_021a2b90;
-extern MemberCallbackRecord target_02205a80;
-void UpdateTransferContextByte(u8 *), CompleteTransferModeSelection(u8 *),
-    StartAlternateTransferPromptAction(u8 *, MemberCallbackRecord);
-int IsTransferReceiveModeActive(u8 *);
+extern SceneCallback gCenterSteps[], gCenterStepRefreshCrateFriends;
+extern int gCenterCrateOwner, gCenterCrateKind, gCenterCrateSlot;
+extern CenterWork *gCenterWork;
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+int IsInStore(CenterScene *);
+void ShowWindowText(CenterScene *, int text, void *window, void *frame),
+    ShowPromptPlain(CenterScene *, void *window, SceneCallback),
+    PlaySoundEffect(void *, int),
+    CopyFriendFlags(CenterScene *), FinishCrateCheck(CenterScene *),
+    StartWifiStep(CenterScene *, SceneCallback);
 }
 
-extern "C" void SelectTransferMode(u8 *s) {
-  int mode = target_021a2bd8;
-  if (mode == 0 || mode == 1) {
-    s[0x25a0] = 0;
-    mode = target_021a2bd8;
-    target_021a2b80 = 0;
-    target_021a2bd0 = 0;
-    if ((mode == 0 && target_021a2b90[1]) ||
-        (mode == 1 && target_021a2b90[2])) {
-      UpdateTransferContextByte(s);
-      CompleteTransferModeSelection(s);
-    } else {
-      StartAlternateTransferPromptAction(s, target_02205a80);
-      u8 *window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;
-      ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70047), window,
-                      s + 0x28b4c);
-      MemberCallbackRecord cb = target_02204fa0[347];
-      cb.encodedThisAdjustment -= 112;
-      MemberCallbackRecord *const next = &cb;
-      window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;
-      ShowPromptPlain(s, window, *next);
-      PlaySoundEffect(s + 0x4bb80, 38);
+/* OK on the choice between "These are your Crates" and "These are your
+ * friends' Crates": goes on at once when the crates were looked up before,
+ * else asks the server behind the window "Checking contents of the Storage
+ * Crates... Please wait." (0x070047). */
+extern "C" void OpenChosenCrates(CenterScene *scene) {
+    int owner = gCenterCrateOwner;
+    if (owner == CENTER_CRATE_OWN || owner == CENTER_CRATE_FRIEND) {
+        scene->unknown25A0 = 0;
+        owner = gCenterCrateOwner;
+        gCenterCrateKind = 0;
+        gCenterCrateSlot = 0;
+        if ((owner == CENTER_CRATE_OWN && gCenterWork->ownCrateChecked) ||
+            (owner == CENTER_CRATE_FRIEND && gCenterWork->friendCratesChecked)) {
+            CopyFriendFlags(scene);
+            FinishCrateCheck(scene);
+        } else {
+            StartWifiStep(scene, gCenterStepRefreshCrateFriends);
+            MenuSprite *window = IsInStore(scene) ? &scene->movingBoxB : &scene->movingBox;
+            ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x47)), window,
+                                   &scene->baseWindow1);
+            SceneCallback onOpen = gCenterSteps[CENTER_STEP_FINISH_CRATE_CHECK];
+            onOpen.adjust -= SCENE_CALLBACK_ADJUST;
+            SceneCallback *const next = &onOpen;
+            window = IsInStore(scene) ? &scene->movingBoxB : &scene->movingBox;
+            ShowPromptPlain(scene, window, *next);
+            PlaySoundEffect(scene->soundA, 38);
+        }
     }
-  }
 }

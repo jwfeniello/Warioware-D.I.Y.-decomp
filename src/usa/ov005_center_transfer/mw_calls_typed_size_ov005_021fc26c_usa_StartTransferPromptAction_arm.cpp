@@ -1,19 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartTransferPromptAction ov005_021fc26c_usa_StartTransferPromptAction
-#define SetTransferPromptCallback target_021fc004
+#define StartLinkStep ov005_021fc26c_usa_StartTransferPromptAction
+#define SetCenterStep target_021fc004
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[];
-void SetTransferPromptCallback(u8 *, int, MemberCallbackRecord);
+extern SceneCallback gCenterSteps[];
+void SetCenterStep(CenterScene *, int, SceneCallback);
 }
 
-extern "C" void
-StartTransferPromptAction(u8 *s, MemberCallbackRecord cb) {
-  MemberCallbackRecord action = target_02204fa0[89];
-  action.encodedThisAdjustment -= 112;
-  SetTransferPromptCallback(s, 1, action);
-  *(MemberCallbackRecord *)(s + 0x2588) = cb;
-  *(int *)(s + 0x2534) = 0;
+/* Starts a step of the wireless exchange: `action` becomes requestStep and
+ * runs every frame, except while a product is being loaded or packed or the
+ * link has failed (WatchLinkErrors then shows the error), until it clears
+ * itself; then the window closes. */
+extern "C" void StartLinkStep(CenterScene *scene, SceneCallback action) {
+  SceneCallback step = gCenterSteps[89] /* RunLinkStep */;
+  step.adjust -= SCENE_CALLBACK_ADJUST;
+  SetCenterStep(scene, 1, step);
+  scene->requestStep = action;
+  scene->timer = 0;
 }

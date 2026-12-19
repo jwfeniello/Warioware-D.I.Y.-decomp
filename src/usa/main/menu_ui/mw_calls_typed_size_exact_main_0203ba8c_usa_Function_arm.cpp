@@ -2,6 +2,7 @@
 #define PressKeyboardBackspace main_0203ba8c_usa_Function
 #define DynamicCast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define gFont target_021a0a38
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundEffect target_02005ba4
@@ -21,7 +22,7 @@ extern "C" {
 /* RTTI of CSprite (020c0544) and of the control class the handlers get
  * (020c0588), for DynamicCast. */
 extern u8 gTypeInfoCDisplayObject[];
-extern u8 target_020c0588[];
+extern u8 gTypeInfoCSprite[];
 extern const char target_020c1bf0[];   /* " ", the string the cell is drawn from */
 extern u8 gFont[];
 u8 *DynamicCast(void *, void *, void *, int);
@@ -47,7 +48,7 @@ static inline bool IsFilled(Keyboard *keyboard, u8 *cell) {
  * draws it blank, calls onChange and updates OK. */
 extern "C" void PressKeyboardBackspace(Keyboard *keyboard, u8 *source) {
     if (source)
-        source = DynamicCast(source, gTypeInfoCDisplayObject, target_020c0588, -1);
+        source = DynamicCast(source, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     SetSpriteAnimationIndex(((MenuSprite *)source)->image, KEYBOARD_ANIM_BACKSPACE + 1);
     PlaySoundEffect(keyboard->sound, KEYBOARD_SOUND_BACKSPACE);
     if (keyboard->cursorIndex == 0 && keyboard->text[keyboard->cursorIndex][0] == 0)

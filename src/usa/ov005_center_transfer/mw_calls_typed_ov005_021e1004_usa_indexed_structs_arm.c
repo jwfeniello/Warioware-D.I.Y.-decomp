@@ -1,90 +1,66 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitTransferScreen ov005_021e1004_usa_indexed_structs
-#define SetTransferPanelCallback target_021fbcd8_a2485581291
-#define LoadTransferScreenAssets target_021ef884
-#define LoadTransferRecordData target_02202a90
+#define ResumeCenterScene ov005_021e1004_usa_indexed_structs
+#define SetPage target_021fbcd8_a2485581291
+#define LoadStoreGraphics target_021ef884
+#define LoadCatalog target_02202a90
 #define gNoCallback target_020bfc00
-#define InitScene_021e1134 target_021e1134
-#define OpenTransferSelectionPanel target_021ea204
-#define StartTransferPromptAnimation target_02202800
+#define LoadCenterScreen target_021e1134
+#define OpenWfcMenuAfterSettings target_021ea204
+#define StartCenterFadeIn target_02202800
+#define gCenterStepOpenTransferRecordDialog target_022057b8
+#define gCenterStepOpenTransferPairPrompt target_02206238
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+extern SceneCallback gNoCallback;
+extern int gCenterEntry;
+void LoadCenterScreen(CenterScene *);
+void OpenWfcMenuAfterSettings(CenterScene *);
+void LoadStoreGraphics(void *scene, int show, int load);
+void StartCenterFadeIn();
+void LoadCatalog(void *scene, int kind, int copy);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepOpenTransferRecordDialog;
+extern SceneCallback gCenterStepOpenTransferPairPrompt;
+extern void SetPage(CenterScene *scene, SceneCallback page, int enter);
+#define kOpenTransferRecordDialog gCenterStepOpenTransferRecordDialog  /* 021ef77c */
+#define kOpenTransferPairPrompt gCenterStepOpenTransferPairPrompt  /* 021f6ccc */
 
-struct Data_func_ov005_021e1004_arg0 {
-    u8 padding_0[9552];
-    u8 field_2550;
-};
-struct Data_func_ov005_021e1134_arg0 {
-    u8 padding_0[9564];
-    u32 field_255c;
-};
-struct Data_func_ov005_021ea204_arg0 {
-    u8 padding_0[9700];
-    u32 field_25e4;
-    u8 padding_25e8[4];
-    u32 field_25ec;
-};
-struct Data_func_ov005_021fbcd8_arg0 {
-    u8 padding_0[9540];
-    u32 field_2544;
-    u32 field_2548;
-    u8 field_254c;
-};
-struct Data_func_ov005_02202800_arg0 {
-    u8 padding_0[9804];
-    u8 field_264c;
-};
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_022057b8;
-extern M2C_UNK target_02206238;
-extern s32 target_020c0b78;
-void InitScene_021e1134(struct Data_func_ov005_021e1134_arg0 *);
-void OpenTransferSelectionPanel(struct Data_func_ov005_021ea204_arg0 *);
-void LoadTransferScreenAssets(void *, s32, s32);
-void StartTransferPromptAnimation();
-void LoadTransferRecordData(void *, s32, s32);
+/* CCenter's virtual slot 13: the player is back from trying a product or
+ * from the connection settings. Builds the screen again and opens the page
+ * that was left (gCenterEntry). */
+void ResumeCenterScene(CenterScene *scene) {
+    extern void SetPage();
+    int kind;
 
-typedef struct { s32 x,y; } Coord;
-
-void InitTransferScreen(struct Data_func_ov005_021e1004_arg0 *arg0) {
-    extern void SetTransferPanelCallback();
-    extern void SetTransferPanelCallback();
-    s32 var_r6;
-
-    arg0->field_2550 = 1;
-    InitScene_021e1134((struct Data_func_ov005_021e1134_arg0 *) arg0);
-    StartTransferPromptAnimation((struct Data_func_ov005_02202800_arg0 *) arg0, *(const Coord *)&gNoCallback);
-    switch (target_020c0b78) {
-    case 0:
-        M2C_FIELD(arg0, s32 *, 0x25E4) = 2;
-        var_r6 = 0;
-        M2C_FIELD(arg0, s32 *, 0x25EC) = 0;
-        M2C_FIELD(arg0, s8 *, 0x25F4) = 1;
+    scene->unknown2550 = 1;
+    LoadCenterScreen(scene);
+    StartCenterFadeIn(scene, gNoCallback);
+    switch (gCenterEntry) {
+    case CENTER_ENTRY_WAREHOUSE:
+        scene->connection = CENTER_CONNECTION_WFC;
+        kind = 0;
+        scene->wfcChoice = CENTER_WFC_WAREHOUSE;
+        scene->inWarehouse = 1;
         do {
-            LoadTransferRecordData(arg0, var_r6, 1);
-            var_r6 += 1;
-        } while (var_r6 < 3);
-        SetTransferPanelCallback((struct Data_func_ov005_021fbcd8_arg0 *) arg0, *(const Coord *)&target_022057b8, 1);
+            LoadCatalog(scene, kind, 1);
+            kind += 1;
+        } while (kind < 3);
+        SetPage(scene, kOpenTransferRecordDialog, 1);
         break;
-    case 1:
-        M2C_FIELD(arg0, s32 *, 0x25E4) = 2;
-        M2C_FIELD(arg0, s32 *, 0x25EC) = 1;
-        M2C_FIELD(arg0, s32 *, 0x25F0) = 0;
-        s32 call_value_26_2 = (s32)(1);
-        LoadTransferRecordData(arg0, 0, 1);
-        LoadTransferScreenAssets(arg0, 1, 1);
-        LoadTransferScreenAssets(arg0, 0, call_value_26_2);
-        SetTransferPanelCallback((struct Data_func_ov005_021fbcd8_arg0 *) arg0, *(const Coord *)&target_02206238, 1);
+    case CENTER_ENTRY_STORE:
+        scene->connection = CENTER_CONNECTION_WFC;
+        scene->wfcChoice = CENTER_WFC_STORE;
+        scene->storeChoice = 0;
+        int load = (int)(1);               /* kept in a register across the two calls */
+        LoadCatalog(scene, 0, 1);
+        LoadStoreGraphics(scene, 1, 1);
+        LoadStoreGraphics(scene, 0, load);
+        SetPage(scene, kOpenTransferPairPrompt, 1);
         break;
-    case 2:
-        OpenTransferSelectionPanel((struct Data_func_ov005_021ea204_arg0 *) arg0);
+    case CENTER_ENTRY_WFC_SETTINGS:
+        OpenWfcMenuAfterSettings(scene);
         break;
     }
-    target_020c0b78 = 3;
-    arg0->field_2550 = 0;
+    gCenterEntry = CENTER_ENTRY_START;
+    scene->unknown2550 = 0;
 }

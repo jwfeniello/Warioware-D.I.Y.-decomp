@@ -5,6 +5,7 @@
 #define PlaySoundEffect target_02005ba4
 #define IsSoundOptionFlag5Clear target_021f7a48
 #define GetTouchPosition target_020059b4
+#define gArrangementCallbacks target_0220a244
 #define SetArrangementMode target_021f66a4
 #define SetPromptTextImmediate target_02039814
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -19,7 +20,7 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220a244[];
+extern MemberCallbackRecord gArrangementCallbacks[];
 extern MusicSong *gMusicSong;
 extern u8 gTouchInput[];
 void PlaySoundEffect(MusicSound *, int), SetArrangementMode(ArrangementScene *, int),
@@ -44,7 +45,7 @@ unsigned short *GetTouchPosition(u8 *);
  * table. */
 #define SET_CALLBACK(w, field, index)                                          \
   {                                                                            \
-    MemberCallbackRecord cb = target_0220a244[index];                          \
+    MemberCallbackRecord cb = gArrangementCallbacks[index];                          \
     cb.encodedThisAdjustment -= 112;                                           \
     *(MemberCallbackRecord *)&(w)->field = cb;                                 \
   }

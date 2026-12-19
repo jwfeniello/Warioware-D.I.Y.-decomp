@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSoundPanelPrompt ov018_021eec20_usa_ShowSoundPanelPrompt
+#define gArrangementCallbacks target_0220a244
 #define SetupSoundPanel target_021f33b0
 #define gEditLock target_021a2c24
 #define gMessageBank target_021a2760
@@ -31,10 +32,10 @@ extern "C" void ShowSoundPanelPrompt(ArrangementScene *scene, MusicWidget *butto
     SetupSoundPanel(scene);
   } else {
     MemberCallbackRecord points[2] = {
-        {target_0220a244[78].functionAddress,
-         target_0220a244[78].encodedThisAdjustment - 112},
-        {target_0220a244[79].functionAddress,
-         target_0220a244[79].encodedThisAdjustment - 112}};
+        {gArrangementCallbacks[78].functionAddress,
+         gArrangementCallbacks[78].encodedThisAdjustment - 112},
+        {gArrangementCallbacks[79].functionAddress,
+         gArrangementCallbacks[79].encodedThisAdjustment - 112}};
     ShowSizedPromptChoice2(scene, &scene->images[0],
                     GetMessageString(gMessageBank, 0x160004), 544, points[1],
                     points[0], gNoCallback);

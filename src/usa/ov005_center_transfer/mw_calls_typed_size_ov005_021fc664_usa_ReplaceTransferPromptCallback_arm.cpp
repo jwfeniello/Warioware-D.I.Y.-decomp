@@ -1,23 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReplaceTransferPromptCallback ov005_021fc664_usa_ReplaceTransferPromptCallback
-#define SetTransferPromptCallback target_021fc004
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define ReplaceStep ov005_021fc664_usa_ReplaceTransferPromptCallback
+#define SetCenterStep target_021fc004
+#define CanRunStep target_021fc1d8
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-void SetTransferPromptCallback(u8 *, int, MemberCallbackRecord);
-int MarkTransferPromptRequestAndCheckIdle(u8 *);
+void SetCenterStep(CenterScene *, int, SceneCallback);
+int CanRunStep(CenterScene *);
 }
 
-extern "C" int
-ReplaceTransferPromptCallback(u8 *s,
-                                                 MemberCallbackRecord cb) {
-  int active = s[0x254e];
-  MemberCallbackRecord action = cb;
-  action.encodedThisAdjustment -= 112;
-  SetTransferPromptCallback(s, 1, action);
-  if (!active)
+/* Makes the calling function the scene's step, so that it runs again next
+ * frame. Returns whether it may go on now: yes when no step was set. */
+extern "C" int ReplaceStep(CenterScene *scene, SceneCallback self) {
+  int hadStep = scene->stepSet;
+  SceneCallback step = self;
+  step.adjust -= SCENE_CALLBACK_ADJUST;
+  SetCenterStep(scene, 1, step);
+  if (!hadStep)
     return 1;
-  return MarkTransferPromptRequestAndCheckIdle(s);
+  return CanRunStep(scene);
 }

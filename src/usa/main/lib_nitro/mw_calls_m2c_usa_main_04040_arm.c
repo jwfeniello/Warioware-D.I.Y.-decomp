@@ -4,7 +4,7 @@
 #define FlushAndClearCodeRange main_0209925c_usa_m2c
 #define FileReadAsync main_02098f04_usa_m2c
 #define FileRead main_02098f14_usa_m2c
-#define InitArenaHeap main_02099220_usa_m2c
+#define FS_LoadTable main_02099220_usa_m2c
 #define DC_InvalidateRange target_02093df0
 #define IC_InvalidateRange target_02093e64
 #define MI_CpuFill8 target_0209561c
@@ -66,7 +66,7 @@ void FileRead(M2C_UNK *arg0, s32 arg1, s32 arg2) {
     target_02098c04(arg0, arg1, arg2, 0);
 }
 
-void InitArenaHeap(s32 arg0, u32 arg1) {
+void FS_LoadTable(s32 arg0, u32 arg1) {
     target_02098710(&target_021d6614, arg0, arg1);
 }
 

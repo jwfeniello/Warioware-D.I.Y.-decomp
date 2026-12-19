@@ -7,7 +7,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define AnimatePromptText target_0203956c
+#define ShowTimedBarText target_0203956c
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define UpdateTrackSelectorSprite target_021eadfc
 #define SetEntryAnimation target_02011960
@@ -24,7 +24,7 @@ extern u8 gMessageBank[];
 extern s32 gMusicEditTrack;
 extern MusicCallback target_02207820[]; /* member-function table */
 s32 GetMessageString(void *p, int id);
-void AnimatePromptText(void *self, int v, int z);
+void ShowTimedBarText(void *self, int v, int z);
 void PlaySoundEffect(void *p, int v);
 void ShowButtonStateAndPlaySound(void *self, int a, int b, int c, int d);
 void ClearMotion(void *p);
@@ -39,7 +39,7 @@ void SetControlVisibility(void *p, int on);
  * translation. */
 struct Bits { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 3; };
 #define SETBIT0(widget, m) ((widget)->motionFlags = ((widget)->motionFlags & ~1) | (m))
-#define SAY(id) AnimatePromptText(editor, GetMessageString(gMessageBank, (id)), 0)
+#define SAY(id) ShowTimedBarText(editor, GetMessageString(gMessageBank, (id)), 0)
 
 #define SOUND_REFUSED 3
 #define SOUND_PANEL_OPEN 8

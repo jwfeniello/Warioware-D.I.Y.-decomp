@@ -12,7 +12,7 @@ routine	files	FS_ChangeDir	main	02098f90	1	1
 routine	files	FS_SeekFile	main	02098f24	1	1
 routine	files	FS_UnloadOverlay	main	02099820	1	1
 routine	files	FileReadAsync	main	02098f04	1	1
-routine	files	InitFileSystemOnce	main	02098a70	1	1
+routine	files	FS_Init	main	02098a70	1	1
 routine	files	WaitCardCommand	main	0209b210	1	1
 hardware	graphics	BG3CNT			4	1
 hardware	graphics	BG0CNT			3	1
@@ -113,7 +113,7 @@ routine	graphics	NNS_G2dResetOamManagerBuffer	main	02088ff4	1	1
 routine	graphics	NNSi_G2dFontGetTextRect	main	0208a224	1	1
 routine	graphics	ResetRecordPairTable	main	020891a4	1	1
 routine	graphics	SetAnimationAndReset	main	02089b04	1	1
-routine	graphics	SetCaptureControl	main	02091670	1	1
+routine	graphics	G3X_SetClearColor	main	02091670	1	1
 routine	graphics	SetDisplayBlendParams	main	02091418	1	1
 routine	graphics	SetNonNullCallbacks	main	02089290	1	1
 routine	graphics	StoreGlobalValue	main	02092154	1	1
@@ -127,7 +127,7 @@ routine	input	TP_Init	main	0209a95c	2	1
 routine	input	TP_WaitBusy	main	0209b048	2	1
 routine	input	GetSharedMicWord	main	0209b2dc	1	1
 routine	input	GetTouchStateField10	main	0209ad28	1	1
-routine	input	InitPxiSubsystemOnce	main	0209c4ac	1	1
+routine	input	RTC_Init	main	0209c4ac	1	1
 routine	input	MIC_Init	main	0209b074	1	1
 routine	input	MIC_StopAutoSampling	main	0209b2a4	1	1
 routine	input	PM_GetBackLight	main	0209bc84	1	1
@@ -312,7 +312,7 @@ routine	system	StringReserve	main	020b18dc	2	1
 routine	system	memcmp	main	020a8d1c	2	1
 routine	system	strncmp	main	020ab684	2	1
 routine	system	AllocLowestFreeLockId	main	02092c0c	1	1
-routine	system	ClearIrqFlag_021d45a0	main	02090e70	1	1
+routine	system	GX_DisableBankForLCDC	main	02090e70	1	1
 routine	system	ClearQuad_02093bcc	main	02093bcc	1	1
 routine	system	DC_StoreRange	main	02093e0c	1	1
 routine	system	DC_WaitWriteBufferEmpty	main	02093e4c	1	1

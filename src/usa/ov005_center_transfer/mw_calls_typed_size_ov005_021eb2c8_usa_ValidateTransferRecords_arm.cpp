@@ -1,55 +1,60 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ValidateTransferRecords ov005_021eb2c8_usa_ValidateTransferRecords
-#define ParseTransferRecordNumber target_021dea28
+#define RequestThemeText ov005_021eb2c8_usa_ValidateTransferRecords
+#define ParseNumberText target_021dea28
 #define GetTransferContext_020263b8 target_020263b8
-#define MatchTransferRecordFormat target_021deaa8
-#define ClearTransferRecordSlots target_021f0c44
+#define MatchesFilePattern target_021deaa8
+#define ClearThemeShelves target_021f0c44
 #define SetTransferRequest16C target_020267b0
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[];
-}
-struct Entry {
-  signed char tag;
-  u8 prefix[5], body[170];
-};
-extern "C" {
-extern u8 *target_021a2b90;
-int GetTransferContext_020263b8(), MatchTransferRecordFormat(Entry *, u8 *), ParseTransferRecordNumber(u8 *);
-}
-extern "C" {
-extern u8 target_02203b74[];
-void ClearTransferRecordSlots(u8 *), SetTransferRequest16C(int, Entry *, u8 *, int);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void ValidateTransferRecords(u8 *s) {
-  int state = GetTransferContext_020263b8();
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kReadThemeText gCenterSteps[366]  /* 021eb3ec */
+extern "C" {
+extern unsigned char *gCenterWork;
+int GetTransferContext_020263b8(), MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
+    ParseNumberText(unsigned char *text);
+extern unsigned char target_02203b74[];            /* "CT000.txt" */
+void ClearThemeShelves(CenterScene *);
+void SetTransferRequest16C(int worker, CenterNdFile *file, unsigned char *text, int size); /* downloads a file */
+}
+/* Fields of CenterStore as offsets of CenterWork. */
+#define THEME (*(int *)(gCenterWork + 0xf94))
+#define THEME_COUNT (*(int *)(gCenterWork + 0x1738))
+#define THEME_TEXT_FILES ((CenterNdFile *)(gCenterWork + 0x173c))
+#define THEME_FILES ((CenterNdFile *)(gCenterWork + 0x1a64))
+#define THEME_TEXTS (gCenterWork + 0x189c)
+
+/* Step of the store's download: each text file of a theme has to fit, in
+ * name, size and number, the theme's list of games; else the themes are
+ * dropped. Downloads the text of the next theme. */
+extern "C" void RequestThemeText(CenterScene *scene) {
+  int worker = GetTransferContext_020263b8();
   int bad = 0;
-  for (int i = 0; i < *(int *)(target_021a2b90 + 0x1738); i++) {
-    Entry *entry = (Entry *)(target_021a2b90 + 0x173c) + i;
-    Entry *saved = (Entry *)(target_021a2b90 + 0x1a64) + i;
-    if (*(unsigned *)((u8 *)entry + 172) > 217) {
+  for (int i = 0; i < THEME_COUNT; i++) {
+    CenterNdFile *textFile = THEME_TEXT_FILES + i;
+    CenterNdFile *listFile = THEME_FILES + i;
+    if ((unsigned)textFile->size > CENTER_THEME_TEXT - 4) {
       bad = 1;
       break;
     }
-    if (!MatchTransferRecordFormat(entry, target_02203b74)) {
+    if (!MatchesFilePattern(textFile, target_02203b74)) {
       bad = 1;
       break;
     }
-    int lhs = ParseTransferRecordNumber((u8 *)entry + 2);
-    int rhs = ParseTransferRecordNumber((u8 *)saved + 2);
-    if (rhs != lhs) {
+    int textNumber = ParseNumberText((unsigned char *)textFile + CENTER_FILE_NUMBER);
+    int listNumber = ParseNumberText((unsigned char *)listFile + CENTER_FILE_NUMBER);
+    if (listNumber != textNumber) {
       bad = 1;
       break;
     }
   }
   if (bad)
-    ClearTransferRecordSlots(s);
-  int index = *(int *)(target_021a2b90 + 0xf94);
-  if (index < *(int *)(target_021a2b90 + 0x1738)) {
-    SetTransferRequest16C(state, (Entry *)(target_021a2b90 + 0x173c) + index,
-                    target_021a2b90 + 0x189c + index * 221, 217);
+    ClearThemeShelves(scene);
+  int theme = THEME;
+  if (theme < THEME_COUNT) {
+    SetTransferRequest16C(worker, THEME_TEXT_FILES + theme, THEME_TEXTS + theme * CENTER_THEME_TEXT,
+                          CENTER_THEME_TEXT - 4);
   }
-  *(MemberCallbackRecord *)(s + 0x2588) = target_02204fa0[366];
+  scene->requestStep = kReadThemeText;
 }

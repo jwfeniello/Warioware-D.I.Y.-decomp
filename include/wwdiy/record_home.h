@@ -138,7 +138,7 @@ enum RecordHomeHandler {
     HOME_HANDLER_QUIT = 29,           /* 021e0304 SetupPrompt_021e0304 */
     HOME_HANDLER_SCENE_25 = 30,       /* 021e0548 UpdateSceneControls_021e0548 */
     HOME_HANDLER_PAGE_TAB = 31,       /* 021e00a0 SetPanelModeAndRefresh (not matched) */
-    HOME_HANDLER_DELETE_CONFIRMED = 32, /* 021e0dc0 func_ov013_021e0dc0 (not matched) */
+    HOME_HANDLER_DELETE_CONFIRMED = 32, /* 021e0dc0 ClearEditedSong (not matched) */
     HOME_HANDLER_ASK_SAVE = 33,       /* 021e116c ShowSceneStatePrompt_021e116c */
     HOME_HANDLER_OPEN_KEYBOARD = 34,  /* 021e1af8 OpenSceneTextEditor_021e1af8 */
     HOME_HANDLER_PLAY_35 = 35,        /* 021e0784, set by the pause handler */

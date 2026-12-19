@@ -1,34 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartTransferPromptAnim5840 ov005_021eef4c_usa_m2c_objects_sweep_sp2p4_args
-#define StartTransferRecordPromptAnimation ov005_021ef838_usa_m2c_objects_sweep_sp2p4_args
-#define SetTransferPanelCallback target_021fbcd8
-#define StartTransferPromptAnimation target_02202800
-#define LoadTransferRecordData target_02202a90
+#define ReturnToCrateFromShelf ov005_021eef4c_usa_m2c_objects_sweep_sp2p4_args
+#define ReturnToCrateFromPlacement ov005_021ef838_usa_m2c_objects_sweep_sp2p4_args
+#define SetPage target_021fbcd8
+#define StartCenterFadeIn target_02202800
+#define LoadCatalog target_02202a90
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+void SetPage();
+void StartCenterFadeIn();
+void LoadCatalog();
+extern SceneCallback gCenterStepShowCratePage;
+extern SceneCallback gCenterStepStartCrateDoorAnimation;
+extern SceneCallback gCenterStepShowCratePage_2;
+extern SceneCallback gCenterStepStartCrateDoorAnimation_2;
+extern int gCenterCrateKind;
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK SetTransferPanelCallback();
-M2C_UNK StartTransferPromptAnimation();
-M2C_UNK LoadTransferRecordData();
-extern M2C_UNK target_02205840;
-extern M2C_UNK target_02206278;
-extern M2C_UNK target_02206280;
-extern M2C_UNK target_02206340;
-extern s32 target_021a2b80;
-
-void StartTransferPromptAnim5840(void *arg0) {
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205840, const Copy2 *, 0x0), 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_02206340, const Copy2 *, 0x0));
+/* Behind the dark screen: from the shelf back to the open crate, whose
+ * doors open after the fade. */
+void ReturnToCrateFromShelf(CenterScene *scene) {
+    SetPage(scene, gCenterStepShowCratePage, 0);
+    StartCenterFadeIn(scene, gCenterStepStartCrateDoorAnimation_2);
 }
 
-void StartTransferRecordPromptAnimation(void *arg0) {
-    LoadTransferRecordData(arg0, target_021a2b80, 1);
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02206280, const Copy2 *, 0x0), 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&target_02206278, const Copy2 *, 0x0));
+/* The same after a received product was put on the shelf: loads the shelf's
+ * headers again first. */
+void ReturnToCrateFromPlacement(CenterScene *scene) {
+    LoadCatalog(scene, gCenterCrateKind, 1);
+    SetPage(scene, gCenterStepShowCratePage_2, 0);
+    StartCenterFadeIn(scene, gCenterStepStartCrateDoorAnimation);
 }
-

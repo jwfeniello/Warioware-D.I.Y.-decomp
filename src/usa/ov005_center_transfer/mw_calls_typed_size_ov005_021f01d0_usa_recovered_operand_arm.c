@@ -1,117 +1,79 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ValidateAndLoadTransferRecords ov005_021f01d0_usa_recovered_operand
+#define CheckStoreGames ov005_021f01d0_usa_recovered_operand
 #define IsCreationHeaderChecksumValid target_0202d95c_a2
 #define IsCreationHeaderValid target_0202da58_a1
-#define FindTransferRecordSlot target_02202ae0_a4
-#define InitFourSlotsInvalid target_021efe84_a2
-#define ProcessTransferStateTable target_021efea0_a2
-#define GetTransferRecordDateAndApply target_02201554_a2
-#define GetTransferRecordDateAndApplyAlt target_02201664_a2
+#define IsInCatalog target_02202ae0_a4
+#define ClearGameSortKey target_021efe84_a2
+#define MakeGameSortKey target_021efea0_a2
+#define IsPackedDateReached target_02201554_a2
+#define IsPackedDateNotPassed target_02201664_a2
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-
-typedef unsigned int uint;
-typedef signed char schar;
+#include "wwdiy/center.h"
 typedef int bool;
 #define true 1
 #define false 0
 
-struct Data_ValidateRecordChecksum_arg0 {
-    u16 field_0;
-    u8 padding_2[14];
-    u32 field_10;
-};
-struct Data_IsValidArchiveHeader_arg0 {
-    u16 field_0;
-    u16 field_2;
-};
-struct Data_func_ov005_02202ae0_arg0 {
-    u8 padding_0[237476];
-    u32 field_39fa4;
-};
-struct Data_func_ov005_02202ae0_arg2 {
-    u8 padding_0[24];
-    u32 field_18;
-    u8 padding_1c[137];
-    u8 field_a5;
-    u8 padding_a6[46];
-    u32 field_d4;
-    u8 padding_d8[8];
-    u16 field_e0;
-    u8 padding_e2[2];
-    u32 field_e4;
-};
-struct Data_func_ov005_021efea0_arg0 {
-    u8 padding_0[9512];
-    void * field_2528;
-    u32 field_252c;
-};
-struct Data_func_ov005_021f01d0_arg0 {
-    u8 padding_0[9512];
-    void * field_2528;
-    u32 field_252c;
-    u8 padding_2530[227956];
-    u32 field_39fa4;
-};
-extern s32 IsCreationHeaderChecksumValid(struct Data_ValidateRecordChecksum_arg0 *, void *);
-extern s32 IsCreationHeaderValid(struct Data_IsValidArchiveHeader_arg0 *);
-extern s32 FindTransferRecordSlot(struct Data_func_ov005_02202ae0_arg0 *, s32, struct Data_func_ov005_02202ae0_arg2 *, u32 *);
-extern void InitFourSlotsInvalid(s32, s32);
-extern void ProcessTransferStateTable(struct Data_func_ov005_021efea0_arg0 *, s32);
-extern int GetTransferRecordDateAndApply(s32, s32);
-extern int GetTransferRecordDateAndApplyAlt(s32, s32);
+extern int IsCreationHeaderChecksumValid(CreationHeader *, void *);
+extern int IsCreationHeaderValid(CreationHeader *);
+extern int IsInCatalog(CenterScene *, int kind, CreationHeader *, unsigned int *);
+extern void ClearGameSortKey(int, int);
+extern void MakeGameSortKey(CenterScene *, int);
+extern int IsPackedDateReached(int, int);
+extern int IsPackedDateNotPassed(int, int);
 
-void ValidateAndLoadTransferRecords(struct Data_func_ov005_021f01d0_arg0 *arg0,int arg1,int arg2,schar *arg3,
-                        schar *arg4,int arg5,schar *arg6,schar *arg7,schar *arg8)
-
+/* Checks games from..to-1 of a downloaded store list: a game is ready when
+ * its date has come (`dates`, null for none), its last day has not passed
+ * (`lastDays`) and its header is valid, else it is out of stock. Also marks
+ * the games the player has and makes the sort keys from the names
+ * (`sortKeys`, null for the themes). The date checks are the two helpers'
+ * probable meaning. */
+void CheckStoreGames(CenterScene *scene, int from, int to, signed char *states,
+                                    signed char *owned, int headers, signed char *sortKeys,
+                                    signed char *dates, signed char *lastDays)
 {
-  bool bVar1;
-  bool bVar2;
-  struct Data_func_ov005_021f01d0_arg0 *pDVar3;
-  struct Data_ValidateRecordChecksum_arg0 *arg0_00;
-  int iVar4;
-  
-  for (; arg1 < arg2; arg1 = arg1 + 1) {
-    arg4[arg1] = '\0';
-    bVar1 = false;
-if (arg7 != 0) bVar1 = (GetTransferRecordDateAndApply((int)arg0,(int)(arg7 + arg1 * 3)) == 0);
-    if (((!bVar1) && (arg8 != (schar *)0x0)) &&
-       (GetTransferRecordDateAndApplyAlt((int)arg0,(int)(arg8 + arg1 * 3)) == 0)) {
-      bVar1 = true;
+    bool bad;
+    bool valid;
+    CreationHeader *header;
+    int result;
+
+    for (; from < to; from = from + 1) {
+        owned[from] = 0;
+        bad = false;
+        if (dates != 0) bad = (IsPackedDateReached((int)scene, (int)(dates + from * 3)) == 0);
+        if (((!bad) && (lastDays != (signed char *)0x0)) &&
+            (IsPackedDateNotPassed((int)scene, (int)(lastDays + from * 3)) == 0)) {
+            bad = true;
+        }
+        if (!bad) {
+            valid = false;
+            header = (CreationHeader *)(headers + from * SAVE_HEADER_SIZE);
+            result = IsCreationHeaderValid(header);
+            if ((result != 0) &&
+                (result = IsCreationHeaderChecksumValid(header, scene->checksumWork), result != 0)) {
+                valid = true;
+            }
+            if (!valid) {
+                bad = true;
+            }
+        }
+        if (sortKeys != (signed char *)0x0) {
+            if (bad) {
+                ClearGameSortKey((int)scene, (int)(sortKeys + from * 0x10));
+            }
+            else {
+                MakeGameSortKey(scene, (int)(sortKeys + from * 0x10));
+            }
+        }
+        if (bad) {
+            states[from] = CENTER_GAME_OUT_OF_STOCK;
+        }
+        else {
+            states[from] = CENTER_GAME_READY;
+            result = IsInCatalog(scene, SAVE_KIND_GAME,
+                                            (CreationHeader *)(headers + from * SAVE_HEADER_SIZE),
+                                            (unsigned int *)0x0);
+            owned[from] = (signed char)result;
+        }
     }
-    if (!bVar1) {
-      bVar2 = false;
-      arg0_00 = (struct Data_ValidateRecordChecksum_arg0 *)(arg5 + arg1 * 0x100);
-      iVar4 = IsCreationHeaderValid((struct Data_IsValidArchiveHeader_arg0 *)arg0_00);
-      if ((iVar4 != 0) && (iVar4 = IsCreationHeaderChecksumValid(arg0_00,arg0[1].padding_2530 + 0xf5a8), iVar4 != 0)
-         ) {
-        bVar2 = true;
-      }
-      if (!bVar2) {
-        bVar1 = true;
-      }
-    }
-    if (arg6 != (schar *)0x0) {
-      if (bVar1) {
-        InitFourSlotsInvalid((int)arg0,(int)(arg6 + arg1 * 0x10));
-      }
-      else {
-        ProcessTransferStateTable((struct Data_func_ov005_021efea0_arg0 *)arg0,(int)(arg6 + arg1 * 0x10));
-      }
-    }
-    if (bVar1) {
-      arg3[arg1] = '\x02';
-    }
-    else {
-      arg3[arg1] = '\x01';
-      iVar4 = FindTransferRecordSlot((struct Data_func_ov005_02202ae0_arg0 *)arg0,0,
-                                  (struct Data_func_ov005_02202ae0_arg2 *)(arg5 + arg1 * 0x100),(uint *)0x0
-                                 );
-      arg4[arg1] = (schar)iVar4;
-    }
-  }
-  return;
+    return;
 }

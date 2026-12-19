@@ -1,37 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define BeginTransferPromptTransitionStep ov005_021ee2c4_usa_stack_layout
-#define ReplaceTransferPromptCallback target_021fc664_a2444853730
-#define BeginTransferPromptTransition target_021ee264_a3935904891
+#define ReturnToCrateChoice ov005_021ee2c4_usa_stack_layout
+#define ReplaceStep target_021fc664_a2444853730
+#define ChangePageFromCrate target_021ee264_a3935904891
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset)                                  \
-  (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+extern SceneCallback gCenterSteps[];
+extern SceneCallback gCenterStepReturnToCrateChoice_2;
+extern int gCenterCrateOwner;
 
-typedef struct {
-  u32 word[2];
-} Copy2;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_02205340;
-extern s32 target_021a2bd8;
+/* After an open crate was left, once the save manager is idle: back to the
+ * choice between own and friends' crates, or to the list of friends. It
+ * keeps itself as the step until then. */
+void ReturnToCrateChoice(CenterScene *scene) {
+    extern int ReplaceStep(CenterScene *, SceneCallback);
+    extern void ChangePageFromCrate(CenterScene *, SceneCallback);
+    SceneCallback page;
 
-void BeginTransferPromptTransitionStep(void *arg0) {
-  extern s32 ReplaceTransferPromptCallback(void *, Copy2);
-  extern void BeginTransferPromptTransition(void *, Copy2);
-  Copy2 local_0_2;
-
-  if ((ReplaceTransferPromptCallback(
-           arg0, M2C_FIELD(&target_02205340, const Copy2 *, 0x0)) != 0) &&
-      (M2C_FIELD(arg0, u8 *, 0x2551) != 0)) {
-    if (target_021a2bd8 == 0) {
-      (*(s32 *)&local_0_2.word[0]) = M2C_FIELD(&target_02204fa0, s32 *, 0x9A0);
-      (*(s32 *)&local_0_2.word[1]) = M2C_FIELD(&target_02204fa0, s32 *, 0x9A4);
-    } else {
-      (*(s32 *)&local_0_2.word[0]) = M2C_FIELD(&target_02204fa0, s32 *, 0x998);
-      (*(s32 *)&local_0_2.word[1]) = M2C_FIELD(&target_02204fa0, s32 *, 0x99C);
+    if ((ReplaceStep(scene, gCenterStepReturnToCrateChoice_2) != 0) &&
+        (scene->saveIdle != 0)) {
+        if (gCenterCrateOwner == CENTER_CRATE_OWN) {
+            page.function = gCenterSteps[CENTER_STEP_SHOW_CRATE_OWNER_PAGE_2].function;
+            page.adjust = gCenterSteps[CENTER_STEP_SHOW_CRATE_OWNER_PAGE_2].adjust;
+        } else {
+            page.function = gCenterSteps[CENTER_STEP_SHOW_CRATE_FRIEND_PAGE].function;
+            page.adjust = gCenterSteps[CENTER_STEP_SHOW_CRATE_FRIEND_PAGE].adjust;
+        }
+        ChangePageFromCrate(scene, page);
     }
-    BeginTransferPromptTransition(arg0, local_0_2);
-  }
 }

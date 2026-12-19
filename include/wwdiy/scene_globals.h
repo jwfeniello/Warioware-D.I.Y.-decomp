@@ -31,13 +31,13 @@ typedef struct SceneGlobals {
     unsigned char companyDoor;          /* 0x000 gCompanyDoor */
     unsigned char companyRoom;          /* 0x001 gCompanyRoom */
     unsigned char unknown02;            /* 0x002 data_021a2b5e, ov013 */
-    unsigned char unknown03;            /* 0x003 data_021a2b5f, ov005 */
+    unsigned char unknown03;            /* 0x003 gCenterFriendsChanged, ov005 */
     unsigned char unknown04;            /* 0x004 data_021a2b60, ov018 */
     unsigned char unknown05;            /* 0x005 data_021a2b61, ov004 */
     unsigned char companyDojoResult;    /* 0x006 gCompanyDojoResult */
     unsigned char unknown07;            /* 0x007 data_021a2b63, ov015, ov017: skips the copy of the part being edited */
     unsigned char unknown08;            /* 0x008 data_021a2b64, ov004 */
-    unsigned char unknown09;            /* 0x009 data_021a2b65, ov005 */
+    unsigned char unknown09;            /* 0x009 gCenterUserDataChanged, ov005 */
     unsigned char makerImporting;       /* 0x00A gMakerImporting */
     unsigned char unknown0B;            /* 0x00B gShopEntryHome, in entry mode 2 the shop opens its home view instead of a booth */
     unsigned char unknown0C;            /* 0x00C data_021a2b68, the shop: probably music timing; copied to Shelf.showSlotMark */
@@ -59,11 +59,11 @@ typedef struct SceneGlobals {
     short companyStep;                  /* 0x01E gCompanyStep */
     short companyStepTop;               /* 0x020 gCompanyStepTop */
     short companyJobTop;                /* 0x022 gCompanyJobTop */
-    int unknown24;                      /* 0x024 data_021a2b80, ov005 */
-    int unknown28;                      /* 0x028 data_021a2b84, ov005 */
+    int unknown24;                      /* 0x024 gCenterCrateKind, ov005 */
+    int unknown28;                      /* 0x028 gCenterFriendRow, ov005 */
     int mainMenuSelection;              /* 0x02C gMainMenuSelection */
     int graphicsPartY;                  /* 0x030 gGraphicsPartY */
-    int unknown34;                      /* 0x034 data_021a2b90, ov005 */
+    int unknown34;                      /* 0x034 gCenterWork, ov005 */
     int shopEntryBooth;                 /* 0x038 gShopEntryBooth */
     int unknown3C;                      /* 0x03C gShopEntryMessage, the message an editor opens the shop with: 0x50008 + it (docs/game_menus.md) */
     int unknown40;                      /* 0x040 data_021a2b9c, SceneHeapGlobals.heap */
@@ -71,17 +71,17 @@ typedef struct SceneGlobals {
     int graphicsSelectorObject;         /* 0x048 gGraphicsSelectorObject */
     int unused4C;                       /* 0x04C */
     int musicEditPatternIndex;          /* 0x050 gMusicEditPatternIndex */
-    int unknown54;                      /* 0x054 data_021a2bb0, ov005 */
+    int unknown54;                      /* 0x054 gCenterNetworkHeapMemory, ov005 */
     int graphicsColorPage;              /* 0x058 gGraphicsColorPage */
-    int unknown5C;                      /* 0x05C data_021a2bb8, ov005 */
+    int unknown5C;                      /* 0x05C gCenterCrateHeaders, ov005 */
     int unknown60;                      /* 0x060 data_021a2bbc, ov015, ov017 */
     int graphicsPartHeight;             /* 0x064 gGraphicsPartHeight */
     int graphicsPartX;                  /* 0x068 gGraphicsPartX */
-    int unknown6C;                      /* 0x06C data_021a2bc8, ov005 */
+    int unknown6C;                      /* 0x06C gCenterFriendPage, ov005 */
     int graphicsEditObject;             /* 0x070 gGraphicsEditObject */
-    int unknown74;                      /* 0x074 data_021a2bd0, ov005 */
+    int unknown74;                      /* 0x074 gCenterCrateSlot, ov005 */
     int makerInfoItem;                  /* 0x078 gMakerInfoItem */
-    int unknown7C;                      /* 0x07C data_021a2bd8, ov005 */
+    int unknown7C;                      /* 0x07C gCenterCrateOwner, ov005 */
     int shopBooth;                      /* 0x080 gShopBooth */
     int shopOption;                     /* 0x084 gShopOption */
     int unknown88;                      /* 0x088 data_021a2be4, ov018 */
@@ -165,7 +165,7 @@ typedef struct SceneGlobalDefaults {
     int unknown18;                 /* 0x18 data_020c0b6c, 0; ov015, ov017 */
     int playTempo;                 /* 0x1C gPlayTempo, 120 beats a minute */
     int playList;                  /* 0x20 gPlayList, 0: none */
-    int unknown24;                 /* 0x24 data_020c0b78, 3; ov005 */
+    int unknown24;                 /* 0x24 gCenterEntry, 3; ov005 */
 } SceneGlobalDefaults;
 SCENE_GLOBALS_FIELD(SceneGlobalDefaults, companyJob, 0x06);
 SCENE_GLOBALS_FIELD(SceneGlobalDefaults, shopView, 0x10);

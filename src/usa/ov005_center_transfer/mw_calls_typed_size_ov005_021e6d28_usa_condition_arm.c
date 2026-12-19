@@ -1,36 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SendTransferModeAndPrompt ov005_021e6d28_usa_condition
-#define ShowTransferSelectionPreview target_021fae40
-#define QueueTransferChannelRequest target_021ff5e0
+#define SendProductKind ov005_021e6d28_usa_condition
+#define SendToPartner target_021ff5e0
+#define StartDelivery target_021fae40
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK ShowTransferSelectionPreview();
-M2C_UNK QueueTransferChannelRequest();
-extern M2C_UNK target_02204fa0;
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kSendProduct gCenterSteps[505]  /* 021e6d9c */
 
-void SendTransferModeAndPrompt(void *arg0) {
-    M2C_UNK var_r1;
+/* Step, sender: tells the kind of the product; the carrier sets out on the
+ * top screen. */
+void SendProductKind(CenterScene *scene) {
+    int route;
 
-    M2C_FIELD(arg0, s32 *, 0x25B8) = (s32) M2C_FIELD(arg0, s32 *, 0x25CC);
-    QueueTransferChannelRequest(arg0, 0, arg0 + 0x25B8, 4);
+    scene->productKind = scene->previewKind;
+    SendToPartner(scene, 0, &scene->productKind, 4);
     {
-        switch (M2C_FIELD(arg0, u8 *, 0x25A1)) {
+        switch (scene->isHost) {
         default:
-            var_r1 = 0;
+            route = CENTER_ROUTE_DS_OUT;
             break;
         case 0:
-            var_r1 = 1;
+            route = CENTER_ROUTE_DS_OUT_B;
             break;
         }
     }
-    ShowTransferSelectionPreview(arg0, var_r1, 0, 0);
-    M2C_FIELD(arg0, s8 *, 0x261C) = 0;
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xfc8);
+    StartDelivery(scene, route, 0, 0);
+    scene->deliveryTimed = 0;
+    scene->requestStep = kSendProduct;
 }

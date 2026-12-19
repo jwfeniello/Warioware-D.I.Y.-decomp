@@ -1,26 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferScrollDirection ov005_021f5d6c_usa_recovered_types
+#define GetStoreScrollDirection ov005_021f5d6c_usa_recovered_types
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+extern CenterWork *gCenterWork;
 
-extern s32 *target_021a2b90;
+/* Which way the store's list is scrolling. */
+enum { SCROLL_NONE = 0, SCROLL_UP = 1, SCROLL_DOWN = 2 };
+int GetStoreScrollDirection(void) {
+    int toRow;
+    CenterStore *store;
+    int fromRow;
 
-s32 GetTransferScrollDirection(void) {
-    s32 temp_r1;
-    s32 *temp_r0;
-    s32 temp_r0_2;
-
-    temp_r0 = (void *)((u8 *)target_021a2b90 + 0xf64);
-    temp_r1 = M2C_FIELD(temp_r0, s32 *, 0xc);
-    temp_r0_2 = M2C_FIELD(temp_r0, s32 *, 0x8);
-    if (temp_r0_2 == temp_r1) {
-        return 0;
+    store = &gCenterWork->store;
+    toRow = store->toRow;
+    fromRow = store->fromRow;
+    if (fromRow == toRow) {
+        return SCROLL_NONE;
     }
-    if (temp_r0_2 < temp_r1) {
-        return 2;
+    if (fromRow < toRow) {
+        return SCROLL_DOWN;
     }
-    return 1;
+    return SCROLL_UP;
 }

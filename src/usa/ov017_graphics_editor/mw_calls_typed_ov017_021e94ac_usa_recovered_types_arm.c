@@ -11,9 +11,10 @@
 #define WrapValueToRange target_021e98b0
 #define DynamicCast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
-#define AnimatePromptText target_0203956c
+#define ShowTimedBarText target_0203956c
 #define gGraphicsEditColor target_021a2b78
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define CountUtf8Characters target_02001174
 #define _s32_div_f target_020b3f68
 #define SetEntryAnimation target_02011960
@@ -34,7 +35,7 @@ typedef signed char s8;
 
 extern s16 gGraphicsEditColor;   /* the drawing colour */
 extern s32 gTypeInfoCDisplayObject;   /* RTTI descriptors for DynamicCast */
-extern s32 target_020c0588;
+extern s32 gTypeInfoCSprite;
 extern s32 gMessageBank;
 extern u32 gGraphicsColorPage;   /* page of the drawing colour */
 extern u32 gGraphicsEditTarget;   /* enum GraphicsEditTarget */
@@ -48,7 +49,7 @@ void SetControlVisibility(GraphicsWidget *, s32);
 void SetEntryAnimation(GraphicsWidget *, s32, s32);
 void SelectRadioButton(GraphicsButtonGroup *, s16);
 void ResetRadioButtons(GraphicsButtonGroup *);
-void AnimatePromptText(GraphicsEditor *, s32, s32);
+void ShowTimedBarText(GraphicsEditor *, s32, s32);
 void WrapValueToRange(s32 *, s32, s32);
 void RenderColorButtonIcons(GraphicsEditor *);
 void LoadStampSheetAndRenderIcons(GraphicsEditor *);
@@ -177,14 +178,14 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         }
         GRAPHICS_SET_ACTIVE(&editor->buttons[5], patternPage);
         if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART) {
-            AnimatePromptText(editor, (s32) GetMessageString(&gMessageBank, editor->optionPage + 0xF005D), 0);
+            ShowTimedBarText(editor, (s32) GetMessageString(&gMessageBank, editor->optionPage + 0xF005D), 0);
         } else {
-            AnimatePromptText(editor, (s32) GetMessageString(&gMessageBank, editor->optionPage + 0xF0053), 0);
+            ShowTimedBarText(editor, (s32) GetMessageString(&gMessageBank, editor->optionPage + 0xF0053), 0);
         }
         break;
     }
     if (widget != NULL) {
-        widget = (void *) DynamicCast(widget, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        widget = (void *) DynamicCast(widget, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     if (widget == NULL) {
         return;

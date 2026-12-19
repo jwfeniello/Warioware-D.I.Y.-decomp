@@ -1,45 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsTransferChannelIdle ov005_021ff5a0_usa_m2c
-#define GetTransferModeIndex ov005_021ff568_usa_m2c
+#define IsPartnerGone ov005_021ff5a0_usa_m2c
+#define GetLinkKey ov005_021ff568_usa_m2c
 #define gMpMgr target_021a2b34
 #define GetTransferChannelMode target_0201dc78
 #define CountActiveChannels target_0201e204
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-
+#include "wwdiy/center_exchange.h"
 extern void *gMpMgr;
-s32 GetTransferChannelMode();
-u32 CountActiveChannels();
+int GetTransferChannelMode();          /* MpMgr.error */
+unsigned int CountActiveChannels();    /* systems in the session, this one too */
 
-s32 IsTransferChannelIdle(void) {
-    void *temp_r4;
+/* Whether the partner has left the session: the host ended it (error 4), or
+ * nobody else is connected. */
+int IsPartnerGone(void) {
+    void *session;
 
-    temp_r4 = gMpMgr;
-    if ((GetTransferChannelMode(temp_r4) == 4) || (CountActiveChannels(temp_r4) < 2U)) {
+    session = gMpMgr;
+    if ((GetTransferChannelMode(session) == 4) || (CountActiveChannels(session) < 2U)) {
         return 1;
     }
     return 0;
 }
 
-s32 GetTransferModeIndex(void *arg0) {
-    s32 temp_r1;
-    s32 var_r0;
+/* The key of the session for the beacon (enum CenterLinkKey): players find
+ * each other only on the same screen. */
+int GetLinkKey(CenterScene *scene) {
+    int connection;
+    int key;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x25E4);
-    var_r0 = 0;
-    switch (temp_r1) {
-    case 2:
-        var_r0 = 3;
-        
+    connection = scene->connection;
+    key = 0;
+    switch (connection) {
+    case CENTER_CONNECTION_WFC:
+        key = CENTER_LINK_KEY_FRIEND;
+
     default:
-        return var_r0;
-    case 0:
-        return 1;
-    case 1:
-        return 2;
+        return key;
+    case CENTER_CONNECTION_WII:
+        return CENTER_LINK_KEY_WII;
+    case CENTER_CONNECTION_DS:
+        return CENTER_LINK_KEY_DS;
     }
 }
-

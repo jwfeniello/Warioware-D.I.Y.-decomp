@@ -1,56 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferSelectionPanel ov005_021ea204_usa_OpenTransferSelectionPanel
+#define OpenWfcMenuAfterSettings ov005_021ea204_usa_OpenTransferSelectionPanel
+#define gCenterStepShowWfcMenu_5 target_02205490
+#define HighlightWfcCard target_021ea6ac
 #define StartDisplayFade target_02012198
-#define SetTransferPanelCallback target_021fbcd8
-#define ShowTransferSelectionDialog_021ea6ac target_021ea6ac
-#define ReadTransferSelectionAndReply target_021e5a34
-#define gMessageBank target_021a2760
-#define CheckTransferSecondaryDoneAndFlag target_021fffd8
-#define CheckTransferDoneAndFlag target_021fffb4
-#define GetMessageString target_0200c3cc
-#define RestoreTransferState target_021e6ec4
-#define ShowTransferSelectionPreview target_021fae40
-#define QueueTransferChannelItem target_021ff694
-#define SelectTransferDialogSprites target_021fc8ec
-#define CancelPromptWindow target_020387d4
-#define SetTransferDialogText target_021fc71c
 #define gNoCallback target_020bfc00
+#define SetPage target_021fbcd8
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern u8 target_02205fa0[];
-u8 ReadTransferSelectionAndReply(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205490;
-extern u8 gMessageBank[];
-int CheckTransferSecondaryDoneAndFlag(u8 *), CheckTransferDoneAndFlag(u8 *), GetMessageString(u8 *, int);
-void RestoreTransferState(u8 *), ShowTransferSelectionPreview(u8 *, int, int, int),
-    QueueTransferChannelItem(u8 *, int, u8 *, int), SelectTransferDialogSprites(u8 *, int),
-    CancelPromptWindow(u8 *), SetTransferDialogText(u8 *, int, int),
-    StartDisplayFade(u8 *, int, int, int, int),
-    SetTransferPanelCallback(u8 *, MemberCallbackRecord, int),
-    ShowTransferSelectionDialog_021ea6ac(u8 *, u8 *);
-}
+#include "wwdiy/center_calls.h"
 
-struct Panel {
-  u8 body[0xcf0];
-};
-struct Scene {
-  u8 pad[0x6e74];
-  Panel panels[3];
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepShowWfcMenu_5;
+#define kShowWfcMenu gCenterStepShowWfcMenu_5  /* 021ea2b8 */
+extern "C" void HighlightWfcCard(CenterScene *, MenuSprite *card);
+/* Three cards in one record: element 1 is cards[CENTER_CARD_WFC_SETTINGS]. */
+struct CardGroup {
+  unsigned char body[9 * 0x170];
 };
 
-extern "C" void OpenTransferSelectionPanel(u8 *s) {
-  (*(int *)(s + 0x25e4)) = 2;
-  (*(int *)(s + 0x25ec)) = 2;
-  (*(int *)(s + 0x28868)) = 48;
-  StartDisplayFade(s + 0x287a0, 1, 16, 1, 0);
-  (*(MemberCallbackRecord *)(s + 0x28854)) = gNoCallback;
-  (*(int *)(s + 0x28d14)) = 3;
-  (*(int *)(s + 0x28d18)) = 25;
-  SetTransferPanelCallback(s, target_02205490, 0);
-  (*(int *)(s + 0x25ec)) = 2;
-  Panel *p = ((Scene *)s)->panels;
-  ShowTransferSelectionDialog_021ea6ac(s, (u8 *)&p[1]);
+/* Back from the connection settings (scene mode 8): the Wi-Fi menu with the
+ * card "WFC Settings" chosen. */
+extern "C" void OpenWfcMenuAfterSettings(CenterScene *scene) {
+  scene->connection = CENTER_CONNECTION_WFC;
+  scene->wfcChoice = CENTER_WFC_SETTINGS;
+  scene->fade.engines = GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE;
+  StartDisplayFade(&scene->fade, SCENE_FADE_IN, CENTER_FADE_FRAMES, 1, 0);
+  scene->fade.done = gNoCallback;
+  scene->topLayout = 3;
+  scene->layout = 25;
+  SetPage(scene, kShowWfcMenu, 0);
+  scene->wfcChoice = CENTER_WFC_SETTINGS;
+  CardGroup *groups = (CardGroup *)scene->cards;
+  HighlightWfcCard(scene, (MenuSprite *)&groups[1]);
 }

@@ -1,61 +1,66 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleTransferMessageResult ov005_021e7140_usa_m2c_stackargs_objects_sweep_sp2p4_both
-#define ShowTransferMessageOrPrompt ov005_021e719c_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define ShowTransferMessageOrSetCallback ov005_021e731c_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define SetTransferControlCallback_021e7710 ov005_021e7710_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define ShowMenuTransferMessage target_021e7218
-#define StartTransferTransitionWithSound target_021faf08
+#define ContinueAfterSend ov005_021e7140_usa_m2c_stackargs_objects_sweep_sp2p4_both
+#define ContinueAfterSendRefused ov005_021e719c_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define ContinueAfterPartnerWasFirst ov005_021e731c_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define StartRequestQuestion ov005_021e7710_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define ShowPartnerWasFirst target_021e7218
+#define EndDelivery target_021faf08
+#define gCenterStepReopenExchangeShelf target_02205f30
+#define gCenterStepAskToGiveProduct target_02205ee8
+#define FadeBackToShelf target_021e7a48
 #define gNoCallback target_020bfc00
-#define ConfigureTransferCallbacksAndReset target_021e7a48
-#define StartPendingTransferPromptAction target_021fc0dc
+#define StartPlainStep target_021fc0dc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02205ee8;
-extern M2C_UNK target_02205f30;
-void ShowMenuTransferMessage();
-void ConfigureTransferCallbacksAndReset();
-void StartTransferTransitionWithSound();
-void StartPendingTransferPromptAction();
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepReopenExchangeShelf;
+extern SceneCallback gCenterStepAskToGiveProduct;
+#define kReopenExchangeShelf gCenterStepReopenExchangeShelf  /* 021e71cc */
+#define kAskToGiveProduct gCenterStepAskToGiveProduct  /* 021e7728 */
+void ShowPartnerWasFirst(CenterScene *scene);
+void FadeBackToShelf(CenterScene *scene);
 
-void HandleTransferMessageResult(void *arg0) {
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    if (M2C_FIELD(arg0, u8 *, 0x25B4) != 0) {
-        ConfigureTransferCallbacksAndReset(arg0);
+/* Where an exchange goes on when a prompt window has closed. All three look
+ * first whether the partner's own command came "one step ahead"
+ * (requestOpen still set); otherwise the delivery leaves the top screen and
+ * the shelf comes back. */
+
+/* After "The product reached its destination!" or "... was returned." A
+ * product given on request leads back to the shelf with a fade. */
+void ContinueAfterSend(CenterScene *scene) {
+    scene->requestStep = gNoCallback;
+    if (scene->answeringRequest != 0) {
+        FadeBackToShelf(scene);
         return;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x25AD) != 0) {
-        ShowMenuTransferMessage(arg0);
+    if (scene->requestOpen != 0) {
+        ShowPartnerWasFirst(scene);
         return;
     }
-    StartTransferTransitionWithSound(arg0, M2C_FIELD(&target_02205f30, const Copy2 *, 0x0));
+    EndDelivery(scene, kReopenExchangeShelf);
 }
 
-void ShowTransferMessageOrPrompt(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x25AD) != 0) {
-        ShowMenuTransferMessage(arg0);
+/* "Transmitting..." closed before anything was sent. */
+void ContinueAfterSendRefused(CenterScene *scene) {
+    if (scene->requestOpen != 0) {
+        ShowPartnerWasFirst(scene);
         return;
     }
-    StartTransferTransitionWithSound(arg0, M2C_FIELD(&target_02205f30, const Copy2 *, 0x0));
+    EndDelivery(scene, kReopenExchangeShelf);
 }
 
-void ShowTransferMessageOrSetCallback(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x25AE) = 0;
-    if (M2C_FIELD(arg0, u8 *, 0x25AD) != 0) {
-        ShowMenuTransferMessage(arg0);
+/* After "You received a shipment from {0} just one step ahead!" */
+void ContinueAfterPartnerWasFirst(CenterScene *scene) {
+    scene->partnerWasFirst = 0;
+    if (scene->requestOpen != 0) {
+        ShowPartnerWasFirst(scene);
         return;
     }
-    StartTransferTransitionWithSound(arg0, M2C_FIELD(&target_02205f30, const Copy2 *, 0x0));
+    EndDelivery(scene, kReopenExchangeShelf);
 }
 
-void SetTransferControlCallback_021e7710(s32 arg0) {
-    StartPendingTransferPromptAction((void *) arg0, M2C_FIELD(&target_02205ee8, const Copy2 *, 0x0));
+/* The shelf has faded out because the partner wants a product of it. */
+void StartRequestQuestion(CenterScene *scene) {
+    StartPlainStep(scene, kAskToGiveProduct);
 }
-

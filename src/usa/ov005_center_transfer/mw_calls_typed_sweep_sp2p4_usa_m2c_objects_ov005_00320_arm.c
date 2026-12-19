@@ -1,83 +1,88 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AdvanceTransferPromptIfReady ov005_021ee34c_usa_m2c_objects_sweep_sp2p4_args
-#define ReplaceTransferPromptIfFlagged ov005_021ee398_usa_m2c_objects_sweep_sp2p4_args
-#define EnableTransferSlotAndAnimatePrompt ov005_021ee3dc_usa_m2c_objects_sweep_sp2p4_args
-#define ShowTransferTransitionWithSoundA ov005_021eebc0_usa_m2c_objects_sweep_sp2p4_args
-#define StartTransferDigitPromptAnimation ov005_021eecdc_usa_m2c_objects_sweep_sp2p4_args
-#define SetTransferSlotEnabled target_0220185c
+#define ShowWfcMenuAfterCrate ov005_021ee34c_usa_m2c_objects_sweep_sp2p4_args
+#define ReturnToCrateOwnerPage ov005_021ee398_usa_m2c_objects_sweep_sp2p4_args
+#define OpenCrateShipShelf ov005_021ee3dc_usa_m2c_objects_sweep_sp2p4_args
+#define PressTryCrateItem ov005_021eebc0_usa_m2c_objects_sweep_sp2p4_args
+#define OpenCratePlacement ov005_021eecdc_usa_m2c_objects_sweep_sp2p4_args
+#define SetFooterButton target_0220185c
 #define gNoCallback target_020bfc00
-#define SetTransferPanelCallback target_021fbcd8
-#define StartTransferPromptAnimation target_02202800
-#define BeginTransferPromptTransition target_021ee264
-#define ReplaceTransferPromptCallback target_021fc664
+#define SetPage target_021fbcd8
+#define StartCenterFadeIn target_02202800
+#define ChangePageFromCrate target_021ee264
+#define ReplaceStep target_021fc664
 #define ResetMenuSoundState target_02005f8c
-#define StartTransferPromptWithSound target_021fb6cc
-#define SetTransferPromptCallback target_021fc004
-#define DisableAllTransferSlots target_0220193c
-#define ConfigureTransferTransition target_0220276c
-#define UpdateTransferNumberWidgets target_02202f1c
+#define CloseDelivery target_021fb6cc
+#define SetCenterStep target_021fc004
+#define HideFooterButtons target_0220193c
+#define StartCenterFadeOut target_0220276c
+#define UpdateNote target_02202f1c
 #define gSound target_020ca010
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+void ResetMenuSoundState();
+void CloseDelivery();
+void SetPage();
+void SetCenterStep();
+void SetFooterButton();
+void HideFooterButtons();
+void StartCenterFadeOut();
+void StartCenterFadeIn();
+void UpdateNote();
+extern SceneCallback gNoCallback;
+extern unsigned char gSound[];
+extern SceneCallback gCenterStepShowWfcMenu;
+extern SceneCallback gCenterStepShowCratePlacement;
+extern SceneCallback gCenterStepShowCrateShipShelf;
+extern SceneCallback gCenterStepShowCrateOwnerPage;
+extern SceneCallback gCenterStepReturnToCrateOwnerPage;
+extern SceneCallback gCenterStepShowWfcMenuAfterCrate;
+extern SceneCallback gCenterStepTryCrateItem;
+extern int ChangePageFromCrate();
+int ReplaceStep();
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK ResetMenuSoundState();
-M2C_UNK StartTransferPromptWithSound();
-M2C_UNK SetTransferPanelCallback();
-M2C_UNK SetTransferPromptCallback();
-M2C_UNK SetTransferSlotEnabled();
-M2C_UNK DisableAllTransferSlots();
-M2C_UNK ConfigureTransferTransition();
-M2C_UNK StartTransferPromptAnimation();
-M2C_UNK UpdateTransferNumberWidgets();
-extern M2C_UNK gNoCallback;
-extern M2C_UNK gSound;
-extern M2C_UNK target_02205160;
-extern M2C_UNK target_02205870;
-extern M2C_UNK target_02205910;
-extern M2C_UNK target_02205918;
-extern M2C_UNK target_02205920;
-extern M2C_UNK target_02205930;
-extern M2C_UNK target_022063e0;
-extern s32 BeginTransferPromptTransition();
-s32 ReplaceTransferPromptCallback();
-
-void AdvanceTransferPromptIfReady(void *arg0) {
-    if ((ReplaceTransferPromptCallback(arg0, M2C_FIELD(&target_02205930, const Copy2 *, 0x0)) != 0) && (M2C_FIELD(arg0, u8 *, 0x2551) != 0)) {
-        StartTransferPromptWithSound(arg0);
-        BeginTransferPromptTransition(arg0, M2C_FIELD(&target_02205160, const Copy2 *, 0x0));
+/* After the connection was lost in an open crate, once the save manager is
+ * idle: shows the Nintendo WFC menu. */
+void ShowWfcMenuAfterCrate(CenterScene *scene) {
+    if ((ReplaceStep(scene, gCenterStepShowWfcMenuAfterCrate) != 0) &&
+        (scene->saveIdle != 0)) {
+        CloseDelivery(scene);
+        ChangePageFromCrate(scene, gCenterStepShowWfcMenu);
     }
 }
 
-void ReplaceTransferPromptIfFlagged(void *arg0) {
-    if ((ReplaceTransferPromptCallback(arg0, M2C_FIELD(&target_02205920, const Copy2 *, 0x0)) != 0) && (M2C_FIELD(arg0, u8 *, 0x2551) != 0)) {
-        BeginTransferPromptTransition(arg0, M2C_FIELD(&target_02205918, const Copy2 *, 0x0));
+/* Back to the choice between own and friends' crates, once the save manager
+ * is idle. */
+void ReturnToCrateOwnerPage(CenterScene *scene) {
+    if ((ReplaceStep(scene, gCenterStepReturnToCrateOwnerPage) != 0) &&
+        (scene->saveIdle != 0)) {
+        ChangePageFromCrate(scene, gCenterStepShowCrateOwnerPage);
     }
 }
 
-void EnableTransferSlotAndAnimatePrompt(void *arg0) {
-    SetTransferSlotEnabled(arg0, 2, 1, 1);
-    SetTransferSlotEnabled(arg0, 5, 0, 1);
-    SetTransferSlotEnabled(arg0, 6, 0, 1);
-    SetTransferSlotEnabled(arg0, 7, 0, 1);
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205910, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+/* "Ship" in the player's own crate, behind the dark screen: opens the shelf
+ * to choose the product. */
+void OpenCrateShipShelf(CenterScene *scene) {
+    SetFooterButton(scene, CENTER_BUTTON_OK, 1, 1);
+    SetFooterButton(scene, CENTER_BUTTON_SHIP, 0, 1);
+    SetFooterButton(scene, CENTER_BUTTON_RECEIVE, 0, 1);
+    SetFooterButton(scene, CENTER_BUTTON_DELETE, 0, 1);
+    SetPage(scene, gCenterStepShowCrateShipShelf, 1);
+    StartCenterFadeIn(scene, gNoCallback);
 }
 
-void ShowTransferTransitionWithSoundA(void *arg0) {
-    ConfigureTransferTransition(arg0, M2C_FIELD(&target_022063e0, const Copy2 *, 0x0), 0, 1, 1);
-    SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    ResetMenuSoundState(&gSound, 0x10);
+/* "Try this out?" answered with yes: fades both screens and the music out,
+ * then plays the product (TryCrateItem). */
+void PressTryCrateItem(CenterScene *scene) {
+    StartCenterFadeOut(scene, gCenterStepTryCrateItem, 0, 1, 1);
+    SetCenterStep(scene, 0, gNoCallback);
+    ResetMenuSoundState(gSound, 0x10);
 }
 
-void StartTransferDigitPromptAnimation(void *arg0) {
-    UpdateTransferNumberWidgets(arg0, 0);
-    DisableAllTransferSlots(arg0);
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205870, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+/* Behind the dark screen: opens the shelf to put the product received from
+ * a crate on it. */
+void OpenCratePlacement(CenterScene *scene) {
+    UpdateNote(scene, 0);
+    HideFooterButtons(scene);
+    SetPage(scene, gCenterStepShowCratePlacement, 1);
+    StartCenterFadeIn(scene, gNoCallback);
 }
-

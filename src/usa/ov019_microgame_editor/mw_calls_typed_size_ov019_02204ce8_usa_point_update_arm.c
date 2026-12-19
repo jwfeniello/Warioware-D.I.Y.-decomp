@@ -1,9 +1,9 @@
+/* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishEditorListScroll ov019_02204ce8_usa_point_update
 #define SetEntryAnimation target_02011960
 #define gMicrogameEditorCallbacks target_0220b5e0
 /* NAMES END */
-/* WarioWare D.I.Y., ARM946E-S. */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;

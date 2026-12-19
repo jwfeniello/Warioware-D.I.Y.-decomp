@@ -1,36 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenMenuMessage_021e9060 ov005_021e9060_usa_OpenMenuMessage
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define ShowTransferSelectionPreview target_021fae40
-#define SelectTransferDialogSprites target_021fc8ec
+#define ReportWiiStocking ov005_021e9060_usa_OpenMenuMessage
+#define gCenterStepSendWiiStockingResult target_02205d10
+#define WatchLink target_021fff34
+#define StartLinkStep target_021fc26c
+#define ShowCarriers target_021fc8ec
+#define ShowWindowText target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define ShowPromptPlain target_020386ec
+#define StartDelivery target_021fae40
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205d10;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    ShowTransferSelectionPreview(u8 *, int, int, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void OpenMenuMessage_021e9060(u8 *s) {
-  ConfigureTransferPrompt(s, 1, 1, target_02204fa0[431]);
-  StartTransferPromptAction(s, target_02205d10);
-  u8 *window = SelectTransferDialogSprites(s, 6);
-  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 458894), window,
-                  s + 0x28b4c);
-  MemberCallbackRecord cb = target_02204fa0[429];
-  cb.encodedThisAdjustment -= 112;
-  ShowPromptPlain(s, window, cb);
-  ShowTransferSelectionPreview(s, 7, 1, *(int *)(s + 0x25c4) != 0);
-  s[0x261c] = 0;
-  if (s[0x25b5])
-    *(int *)(s + 0x2614) = 0x5b00;
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepSendWiiStockingResult;
+#define kStopWiiExchangeAtShelf gCenterSteps[431]  /* 021e9320 */
+#define kSendWiiStockingResult gCenterStepSendWiiStockingResult  /* 021e915c */
+#define kLeaveWiiStockingShelf gCenterSteps[429]  /* 021e9310 */
+
+/* The Wii's product has its place (or goes back): "Transmitting... Please
+ * wait." while the Wii is told; the carrier walks back. */
+extern "C" void ReportWiiStocking(CenterScene *scene) {
+  WatchLink(scene, 1, 1, kStopWiiExchangeAtShelf);
+  StartLinkStep(scene, kSendWiiStockingResult);
+  MenuSprite *carrier = ShowCarriers(scene, CENTER_CARRIER_WII_IN_BACK);
+  ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x8e)), carrier, &scene->baseWindow1);
+  SceneCallback onClose = kLeaveWiiStockingShelf;
+  onClose.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptPlain(scene, carrier, onClose);
+  StartDelivery(scene, CENTER_ROUTE_WII_IN, 1, scene->accepted != 0);
+  scene->deliveryTimed = 0;
+  if (scene->sendsCatalog)
+    scene->deliveryTotal = CENTER_CATALOG_SIZE;
 }

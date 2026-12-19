@@ -3,6 +3,7 @@
 #define SetAnimationIfChanged target_0200aa6c
 #define DynamicCast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 #define NULL 0
 
 extern s32 gTypeInfoCDisplayObject; /* DynamicCast type descriptors */
-extern s32 target_020c0588;
+extern s32 gTypeInfoCSprite;
 MusicWidget *DynamicCast(MusicWidget *, s32 *, s32 *, s32);
 void SetAnimationIfChanged(u8 *, s32);
 
@@ -41,7 +42,7 @@ void AnimateArrangementPanFigure(ArrangementScene *scene, MusicWidget *figure) {
 
     object = figure;
     if (figure != NULL) {
-        object = DynamicCast(object, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        object = DynamicCast(object, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     x = figure->x;
     /* panPicker[pickerPan].x as byte arithmetic (index times the widget

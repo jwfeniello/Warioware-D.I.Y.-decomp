@@ -1,19 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferColumn0B54 ov005_021f0b54_usa_GetTransferColumn0B54
+#define GetBigNameFileNumber ov005_021f0b54_usa_GetTransferColumn0B54
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" u8 *target_021a2b90;
+#include "wwdiy/center.h"
+extern "C" CenterWork *gCenterWork;
+/* The width of the columns before this one, read as a member's address. */
 struct Layout {
-  u8 pad[916];
-  u8 bytes[8];
+    u8 before[0x394];
+    u8 column[8];
 };
 
-extern "C" u8 *GetTransferColumn0B54(void *, int i) {
-  u8 *s = target_021a2b90;
-  u8 *p = 0;
-  p = ((Layout *)p)->bytes;
-  int count = *(int *)(s + 5760);
-  unsigned off = (unsigned)p * count + i * 1;
-  u8 *r = off + (s + 35968);
-  return r;
+/* The file number of Big Name game `index` (the 5 of "FB005"). */
+extern "C" u8 *GetBigNameFileNumber(CenterScene *scene, int index) {
+    CenterWork *work = gCenterWork;
+    u8 *width = 0;
+    width = ((Layout *)width)->column;
+    int count = work->store.bigNameCount;
+    unsigned offset = (unsigned)width * count + index * 1;
+    u8 *result = offset + work->store.bigNameData;
+    return result;
 }

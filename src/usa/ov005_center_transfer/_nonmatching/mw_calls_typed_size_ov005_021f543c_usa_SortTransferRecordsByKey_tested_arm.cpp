@@ -1,12 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SortTransferRecordsByKey ov005_021f543c_usa_SortTransferRecordsByKey
+#define SortStoreGamesByKey ov005_021f543c_usa_SortTransferRecordsByKey
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" u8 *target_021a2b90;
+#include "wwdiy/center.h"
+extern "C" CenterWork *gCenterWork;
 
-extern "C" void SortTransferRecordsByKey(void *, const unsigned keys[][4]) {
-    int count = *(int *)(target_021a2b90 + 0xf9c);
-    int next[100], head = 0;
+/* Sorts the shelf's games by their sort keys into CenterStore.order: an
+ * insertion sort on a linked list. */
+extern "C" void SortStoreGamesByKey(CenterScene *scene, const unsigned keys[][4]) {
+    int count = gCenterWork->store.itemCount;
+    int next[CENTER_WEEKLY_GAMES], head = 0;
     next[0] = -1;
     for (int i = 1; i < count; ++i) {
         int prev = -1, j = head;
@@ -40,8 +42,8 @@ extern "C" void SortTransferRecordsByKey(void *, const unsigned keys[][4]) {
             j = next[j];
         }
     }
-    for (int i = 0; i < *(int *)(target_021a2b90 + 0xf9c); ++i) {
-        target_021a2b90[i + 0xfa0] = head;
+    for (int i = 0; i < gCenterWork->store.itemCount; ++i) {
+        gCenterWork->store.order[i] = head;
         head = next[head];
     }
 }

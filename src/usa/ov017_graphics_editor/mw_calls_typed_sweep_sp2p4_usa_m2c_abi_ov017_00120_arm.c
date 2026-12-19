@@ -3,6 +3,7 @@
 #define SetEntryAnimation target_02011960
 #define DynamicCast target_020b6384
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,7 +14,7 @@ typedef unsigned char u8;
 
 void SetEntryAnimation();
 extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for DynamicCast */
-extern u8 target_020c0588[];
+extern u8 gTypeInfoCSprite[];
 void * DynamicCast();
 
 /* Widget callback: sets the widget's active bit and, cast to a sprite
@@ -25,7 +26,7 @@ void SetWidgetAnimationForEditorMode(GraphicsEditor *editor, GraphicsWidget *wid
     entry = widget;
     widget->active = 1;
     if (entry != NULL) {
-        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     }
     if (entry == NULL) {
         return;

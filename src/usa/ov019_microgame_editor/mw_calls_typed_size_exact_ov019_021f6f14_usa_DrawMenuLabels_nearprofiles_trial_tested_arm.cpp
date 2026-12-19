@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawMenuLabels_021f6f14 ov019_021f6f14_usa_DrawMenuLabels_v0
+#define DrawArtPlaybackLabels ov019_021f6f14_usa_DrawMenuLabels_v0
 #define gArtPlaybackButtonLayout target_0220ce70
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -22,12 +22,13 @@ extern "C" const EditorButtonLayout gArtPlaybackButtonLayout[]; /* layout of art
 /* Main-screen BG 3 (wwdiy/canvas.h flags), at tile byte 32. */
 #define LABELS_VRAM (GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 3)
 #define COLOR_DIM 10 /* probably grey */
+#define MSG_PLAYBACK_STYLES 0x1400a3 /* "Hold", "Play once", "Loop" (enum AnimationPlayback) */
 
-/* Draws the labels of the first three artPlaybackButtons buttons (messages
- * 0x1400a3-0x1400a5, color 10) into a cleared 28 x 20 tile canvas, centred
- * at each button's layout position moved by (-16, -37), and copies it to
- * main-screen BG 3. */
-extern "C" void DrawMenuLabels_021f6f14() {
+/* Draws the labels of the three animation styles of the art playback
+ * question ("Hold", "Play once", "Loop"; artPlaybackButtons[0]-[2]), dimmed,
+ * into a cleared 28 x 20 tile canvas, centred at each button's layout
+ * position moved by (-16, -37), and copies it to main-screen BG 3. */
+extern "C" void DrawArtPlaybackLabels() {
     LabelMessage message;
     LabelSurface surface;
     CharCanvas chars;
@@ -40,21 +41,21 @@ extern "C" void DrawMenuLabels_021f6f14() {
     NNS_G2dTextCanvasInit(&canvas, &chars, target_021a0a50, 0, 6);
     {
         int color = COLOR_DIM;
-        const char *text = GetMessageString(gMessageBank, 0x1400a3 + 0);
+        const char *text = GetMessageString(gMessageBank, MSG_PLAYBACK_STYLES + 0);
         DrawCenteredTaggedText(&canvas, gArtPlaybackButtonLayout[0].x - 16,
                                gArtPlaybackButtonLayout[0].y - 37, color, text, SkipTextControlCode,
                                0);
     }
     {
         int color = COLOR_DIM;
-        const char *text = GetMessageString(gMessageBank, 0x1400a3 + 1);
+        const char *text = GetMessageString(gMessageBank, MSG_PLAYBACK_STYLES + 1);
         DrawCenteredTaggedText(&canvas, gArtPlaybackButtonLayout[1].x - 16,
                                gArtPlaybackButtonLayout[1].y - 37, color, text, SkipTextControlCode,
                                0);
     }
     {
         int color = COLOR_DIM;
-        const char *text = GetMessageString(gMessageBank, 0x1400a3 + 2);
+        const char *text = GetMessageString(gMessageBank, MSG_PLAYBACK_STYLES + 2);
         DrawCenteredTaggedText(&canvas, gArtPlaybackButtonLayout[2].x - 16,
                                gArtPlaybackButtonLayout[2].y - 37, color, text, SkipTextControlCode,
                                0);

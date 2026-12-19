@@ -1,29 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshTransferRecordDisplay ov005_021f3868_usa_m2c_sweep_sp2p4_byte_s
-#define UpdateTransferChoiceWidgets target_02201a5c
-#define UpdateTransferRecordDigits_021f5654 target_021f5654
-#define UpdateTransferRecordDigits_021f57c4 target_021f57c4
-#define DrawSceneText_021f5970 target_021f5970
+#define ShowChosenTheme ov005_021f3868_usa_m2c_sweep_sp2p4_byte_s
+#define HighlightControl target_02201a5c
+#define DrawThemeFlagNumbers target_021f5654
+#define DrawThemeDates target_021f57c4
+#define DrawThemeTitle target_021f5970
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/center.h"
+void DrawThemeFlagNumbers();
+void DrawThemeDates();
+void DrawThemeTitle();
+void HighlightControl();
 
- UpdateTransferRecordDigits_021f5654();
- UpdateTransferRecordDigits_021f57c4();
- DrawSceneText_021f5970();
- UpdateTransferChoiceWidgets();
+/* Shows the chosen theme: the "#" flags with `flag` pressed, their numbers,
+ * the theme's dates and its text. */
+void ShowChosenTheme(CenterScene *scene, MenuSprite *flag) {
+    int theme;
 
-void RefreshTransferRecordDisplay(void *arg0, s32 arg1) {
-    s32 var_r4;
-
-    var_r4 = 0;
+    theme = 0;
     do {
-        UpdateTransferChoiceWidgets(arg0, (var_r4 * 0x170) + (((void *)arg0) + 0x11EAC), 0, 1);
-        var_r4 += 1;
-    } while (var_r4 < 2);
-    UpdateTransferChoiceWidgets(arg0, arg1, 1, 0);
-    UpdateTransferRecordDigits_021f5654(arg0);
-    UpdateTransferRecordDigits_021f57c4(arg0);
-    DrawSceneText_021f5970(arg0);
+        HighlightControl(scene, (theme * sizeof(MenuSprite)) +
+                                               (void *)(scene->storeSprites + CENTER_STORE_THEME_NEXT), 0, 1);
+        theme += 1;
+    } while (theme < CENTER_THEMES);
+    HighlightControl(scene, flag, 1, 0);
+    DrawThemeFlagNumbers(scene);
+    DrawThemeDates(scene);
+    DrawThemeTitle(scene);
 }
-

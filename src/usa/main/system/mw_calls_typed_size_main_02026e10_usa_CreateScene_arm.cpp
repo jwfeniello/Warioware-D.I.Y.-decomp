@@ -13,14 +13,15 @@
 #define InitPaletteBuffers target_02007de0
 #define FreeSavedCreationCopyB target_0202b1a4
 #define FS_LoadOverlay target_020997cc
-#define CreateTransferScene target_021e09f0
+#define CreateCenterNetwork target_021e09f0
 #define ConstructTask target_0200138c
 #define ConstructStreamBase target_02027398
-#define IsModeNot3 target_021e09b8
+#define IsReturningToCenter target_021e09b8
 #define ConstructBootScene target_020284c0
 #define ConstructEventScene target_0204d474
 #define ConstructShopScene target_021de824
 #define ConstructCompanyScene target_021dee3c
+#define ConstructCenterScene target_021df008
 #define ConstructSoundEditorScene_021e039c target_021e039c
 #define ConstructOrbulonStage target_021e80a8
 #define ConstructSongArrangementScene target_021ec4d4
@@ -42,9 +43,9 @@ extern void *target_0220644c[];
 void RetryCardOperation(void *), LoadSceneOverlays(struct SceneFactory *, unsigned),
     DestroyControlArray8(void *), ResetBackgroundLayers(void *), FreeDynamicBufferArray7(void *),
     InitPaletteBuffers(void *), FreeSavedCreationCopyB(void *),
-    FS_LoadOverlay(int, unsigned), CreateTransferScene(), ConstructTask(void *),
+    FS_LoadOverlay(int, unsigned), CreateCenterNetwork(), ConstructTask(void *),
     ConstructStreamBase(void *, void *);
-int IsModeNot3();
+int IsReturningToCenter();
 u8 *OperatorNew(unsigned);
 u8 *ConstructBootScene(u8 *);
 u8 *ConstructEventScene(u8 *);
@@ -52,7 +53,7 @@ u8 *target_021de4e0(u8 *);
 u8 *target_021de508(u8 *);
 u8 *ConstructShopScene(u8 *);
 u8 *ConstructCompanyScene(u8 *);
-u8 *target_021df008(u8 *);
+u8 *ConstructCenterScene(u8 *);
 u8 *ConstructSoundEditorScene_021e039c(u8 *);
 u8 *target_021e8080(u8 *);
 u8 *ConstructOrbulonStage(u8 *);
@@ -113,12 +114,12 @@ extern "C" u8 *CreateScene(struct SceneFactory *factory, unsigned mode) {
     break;
   case SCENE_MODE_CENTER:
     /* ov005 decides whether it needs the network overlay ov030. */
-    if (!IsModeNot3())
+    if (!IsReturningToCenter())
       FS_LoadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov030));
-    CreateTransferScene();
+    CreateCenterNetwork();
     object = OperatorNew(SCENE_SIZE_CENTER);
     if (object)
-      object = target_021df008(object);
+      object = ConstructCenterScene(object);
     break;
   case SCENE_MODE_CENTER_8:
     /* Built in place: a SceneObjectBase with ov005's vtables. */

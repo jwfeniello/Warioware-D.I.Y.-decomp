@@ -1,24 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferPromptCallbackAfterReset ov005_021e6340_usa_ast
-#define StartTransferPromptWithSound target_021fb6cc
-#define SetTransferPromptCallback target_021fc004_a2268080218
+#define StartReturnAfterLoss ov005_021e6340_usa_ast
+#define SetCenterStep target_021fc004_a2268080218
+#define CloseDelivery target_021fb6cc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02205fa0;
-void StartTransferPromptWithSound(void *);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern void SetCenterStep(CenterScene *scene, int set, SceneCallback step);
+#define kReturnAfterLossStep gCenterSteps2[7]  /* 021e6294 */
 
-void SetTransferPromptCallbackAfterReset(void *arg0)
+/* The screen is dark after a lost connection: takes the delivery off the
+ * top screen, then every frame ReturnAfterLossStep. */
+void StartReturnAfterLoss(CenterScene *scene)
 {
-  extern void SetTransferPromptCallback(void *, s32, Copy2);
-  Copy2 local_0_2;
-  StartTransferPromptWithSound(arg0);
-  *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_02205fa0)) + 0x38));
-  *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02205fa0)) + 0x3C))) - 0x70;
-  SetTransferPromptCallback(arg0, 1, local_0_2);
+  SceneCallback step;
+  CloseDelivery(scene);
+  step.words[0] = kReturnAfterLossStep.words[0];
+  step.words[1] = kReturnAfterLossStep.words[1] - SCENE_CALLBACK_ADJUST;
+  SetCenterStep(scene, 1, step);
 }
-

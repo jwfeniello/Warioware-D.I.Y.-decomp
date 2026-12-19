@@ -2,6 +2,7 @@
 #define SetArrangementMode ov018_021f66a4_usa_recovered_operand
 #define SetControlVisibility target_0200ea20_a2
 #define gArrangementHighlightedSlot target_021a2bf4
+#define gSongSettingsLayout target_0220ad1c
 #define GetArrangementBarY target_021f44b0_a2
 #define SetEntryAnimation target_02011960_a3
 #define gMusicSong target_021a2c1c
@@ -28,7 +29,7 @@ extern s32 HasBlankPatternSlot(ArrangementScene *);
 extern s32 gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
 extern s32 gArrangementSelectedSlot; /* selected slot */
 extern MusicSong *gMusicSong;
-extern u8 target_0220ad1c[]; /* layout records of songSettings */
+extern u8 gSongSettingsLayout[]; /* layout records of songSettings */
 extern s16 gArrangementLayoutX[]; /* x of the arrangement layout records */
 extern void SetControlVisibility(void *, s32);
 extern void MoveDisplayObjectTo(void *, s16, s32, u16, int);
@@ -43,9 +44,9 @@ extern void SetArrangementButtonsEnabled(ArrangementScene *, s32);
 #define FLAG_OFF 0x80
 /* x of the bar of slot `slot` (layout record 25 + slot). */
 #define SLOT_BAR_X(slot) (gArrangementLayoutX[((slot) + ARRANGE_SLOT_WIDGETS) * ARRANGE_LAYOUT_SHORTS])
-/* x and y of record 1 of target_0220ad1c (songSettings[1]). */
-#define OPTION_X (*(s16 *)(target_0220ad1c + 0x42))
-#define OPTION_Y (*(s16 *)(target_0220ad1c + 0x44))
+/* x and y of record 1 of gSongSettingsLayout (songSettings[1]). */
+#define OPTION_X (*(s16 *)(gSongSettingsLayout + 0x42))
+#define OPTION_Y (*(s16 *)(gSongSettingsLayout + 0x44))
 #define CURSOR (&scene->widgets[ARRANGE_SLOT_CURSOR])
 #define DROP_MARKER (&scene->widgets[ARRANGE_DROP_MARKER])
 
@@ -211,8 +212,8 @@ void SetArrangementMode(ArrangementScene *scene, u32 mode)
     scene->songSettings[5].flags = scene->songSettings[5].flags & ~FLAG_OFF;
     if (previous_mode == ARRANGE_BAR_SELECTED) {
       /* Volatile reads keep the retail load order. */
-      int optionX = *(volatile s16 *)(target_0220ad1c + 0x42);
-      int optionY = *(volatile s16 *)(target_0220ad1c + 0x44);
+      int optionX = *(volatile s16 *)(gSongSettingsLayout + 0x42);
+      int optionY = *(volatile s16 *)(gSongSettingsLayout + 0x44);
       MoveDisplayObjectTo(&scene->songSettings[1], optionX, optionY, 8, 4);
     }
     scene->songSettings[1].flags = scene->songSettings[1].flags & ~FLAG_OFF;

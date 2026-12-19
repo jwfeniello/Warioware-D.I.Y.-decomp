@@ -1,43 +1,30 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define TransferScrollButtonHandlerNext ov005_021f71b0_usa_point_update
-#define SelectTransferScrollTarget target_021f37a0
+#define PressStoreScrollDown ov005_021f71b0_usa_point_update
+#define ScrollStoreList target_021f37a0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/center.h"
+#define REPEAT_FRAMES 8
 
-typedef int bool;
-typedef unsigned int undefined4;
+extern unsigned int ScrollStoreList();
+extern unsigned char gCenterWork[];
+extern SceneCallback gCenterSteps[];
+/* Stores an entry of the step table, for a control's receiver. */
+#define SET_CALLBACK(field, entry) \
+    { \
+        struct Point { int x, y; } point; \
+        point.x = gCenterSteps[entry].function; \
+        point.y = gCenterSteps[entry].adjust + -SCENE_CALLBACK_ADJUST; \
+        *(struct Point *)&(field) = point; \
+    }
 
-extern u32 SelectTransferScrollTarget();
-extern u8 target_021a2b90[];
-extern u8 target_02204fa0[];
-
-void TransferScrollButtonHandlerNext(void *param_1, int param_2, u32 slot_2, undefined4 slot_3)
-
+/* The down arrow of the store's scroll bar: one row down, again and again
+ * while it is held. */
+void PressStoreScrollDown(CenterScene *scene, MenuSprite *arrow, unsigned int unused2, unsigned int unused3)
 {
-
-  int iVar1;
-  
-  SelectTransferScrollTarget(param_1,(void *)param_2,*(int *)((*(s32 *)target_021a2b90) + 0xf68) + 1,slot_3);
-  {
-      struct Point { int x,y; } point;
-      point.x = (*(u32 *)(target_02204fa0+0x520));
-      point.y = ((*(s32 *)(target_02204fa0+0x524)) + -0x70);
-      *(struct Point *)&(*(undefined4 *)(param_2 + 0x74)) = point;
-  }
-  {
-      struct Point { int x,y; } point;
-      point.x = (*(u32 *)(target_02204fa0+0x518));
-      point.y = ((*(s32 *)(target_02204fa0+0x51c)) + -0x70);
-      *(struct Point *)&(*(undefined4 *)(param_2 + 0x7c)) = point;
-  }
-  {
-      struct Point { int x,y; } point;
-      point.x = (*(u32 *)(target_02204fa0+0x28));
-      point.y = ((*(s32 *)(target_02204fa0+0x2c)) + -0x70);
-      *(struct Point *)&(*(undefined4 *)(param_2 + 0x5c)) = point;
-  }
-  *(undefined4 *)((*(s32 *)target_021a2b90) + 0xf80) = 8;
-  return;
+    ScrollStoreList(scene, arrow, ((CenterWork *)*(int *)gCenterWork)->store.row + 1, unused3);
+    SET_CALLBACK(arrow->release, CENTER_STEP_RELEASE_STORE_SCROLL_ARROW_B_2)
+    SET_CALLBACK(arrow->leave, CENTER_STEP_RELEASE_STORE_SCROLL_ARROW_B)
+    SET_CALLBACK(arrow->step, CENTER_STEP_REPEAT_STORE_SCROLL_DOWN)
+    ((CenterWork *)*(int *)gCenterWork)->store.repeatTimer = REPEAT_FRAMES;
+    return;
 }

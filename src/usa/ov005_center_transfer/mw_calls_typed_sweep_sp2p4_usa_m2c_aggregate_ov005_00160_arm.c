@@ -1,59 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueueTransferRecordRequest ov005_021e8218_usa_m2c_sweep_sp2p4_aggregate
+#define SendNewCatalog ov005_021e8218_usa_m2c_sweep_sp2p4_aggregate
 #define LoadShelfHeaders target_0202b44c
-#define ShowTransferSelectionPreview target_021fae40
-#define QueueTransferChannelRequest target_021ff5e0
 #define gSaveManager target_021a2d24
-#define CheckTransferDoneAndFlag target_021fffb4
-#define NormalizeTransferMode target_0220247c
-#define IsTransferWidgetActive target_02202b54
+#define GetKindIndex target_0220247c
+#define CheckSendStopped target_021fffb4
+#define IsWindowOpen target_02202b54
+#define SendToPartner target_021ff5e0
+#define StartDelivery target_021fae40
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK LoadShelfHeaders();
-M2C_UNK ShowTransferSelectionPreview();
-M2C_UNK QueueTransferChannelRequest();
-extern M2C_UNK gSaveManager;
-extern M2C_UNK target_021c5d28;
-extern M2C_UNK target_02204fa0;
-s32 CheckTransferDoneAndFlag();
-s32 NormalizeTransferMode();
-s32 IsTransferWidgetActive();
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kWaitForCatalogSent gCenterSteps[464]  /* 021e82e8 */
+extern int gSaveManager;
+extern unsigned char target_021c5d28[];    /* the headers LoadShelfHeaders collects */
+int LoadShelfHeaders();
+int GetKindIndex();
 
-void QueueTransferRecordRequest(void *arg0) {
-    M2C_UNK var_r1;
-    M2C_UNK var_r3;
+/* Step, receiver: the answer has gone; sends the headers of the kind that
+ * has changed. The carrier takes the box back when it was returned. */
+void SendNewCatalog(CenterScene *scene) {
+    int route;
+    int kept;
 
-    if (CheckTransferDoneAndFlag() != 0) {
+    if (CheckSendStopped(scene) != 0) {
         return;
     }
-    if (IsTransferWidgetActive(arg0) == 0) {
+    if (IsWindowOpen(scene) == 0) {
         return;
     }
-    if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28E7C), s32 *, 0x10) != 3) {
+    if (scene->link->dataOut.send.base.state != CENTER_LINK_DONE) {
         return;
     }
-    LoadShelfHeaders(&gSaveManager, NormalizeTransferMode(M2C_FIELD(arg0, s32 *, 0x25B8)));
-    QueueTransferChannelRequest(arg0, 0, &target_021c5d28, 0x5B00);
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xe80);
-    if (M2C_FIELD(arg0, u8 *, 0x25A1) != 0) {
-        var_r1 = 5;
+    LoadShelfHeaders(&gSaveManager, GetKindIndex(scene->productKind));
+    SendToPartner(scene, 0, target_021c5d28, CENTER_CATALOG_SIZE);
+    scene->requestStep = kWaitForCatalogSent;
+    if (scene->isHost != 0) {
+        route = CENTER_ROUTE_DS_IN_HOST;
     } else {
-        var_r1 = 6;
+        route = CENTER_ROUTE_DS_IN_GUEST;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x25C4) != 0) {
-        var_r3 = 1;
+    if (scene->accepted != 0) {
+        kept = 1;
     } else {
-        var_r3 = 0;
+        kept = 0;
     }
-    ShowTransferSelectionPreview(arg0, var_r1, 1, var_r3);
-    M2C_FIELD(arg0, s8 *, 0x261C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2614) = 0x5B00;
+    StartDelivery(scene, route, 1, kept);
+    scene->deliveryTimed = 0;
+    scene->deliveryTotal = CENTER_CATALOG_SIZE;
 }
-

@@ -763,7 +763,7 @@ typedef struct MicrogameEditor {
     /* 0x1B518 The art playback set-up (was panel1B518; states 4 and 59,
      * RestoreEditorModeControls; OpenEditorArtPlaybackChoice):
      * artPlaybackButtons[0]-[2] choose `option` (labelled 0x1400a3-a5,
-     * DrawMenuLabels_021f6f14), [3 + speed] artSpeed 0-4, [8] and [9] are
+     * DrawArtPlaybackLabels), [3 + speed] artSpeed 0-4, [8] and [9] are
      * their cursors. With option 0 the speed buttons get CONTROL_BUSY and
      * [9] is hidden (RefreshArtSpeedButtons). */
     EditorPanel artPlaybackPanel;

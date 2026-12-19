@@ -1,15 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferMenuCallbacks_021eb6f4 ov005_021eb6f4_usa_SetTransferMenuCallbacks
+#define LeaveStoreAfterError ov005_021eb6f4_usa_SetTransferMenuCallbacks
+#define StartWifiDialogue target_022007c8
 #define gNoCallback target_020bfc00
-#define QueueTransferPromptCallbacks target_022007c8
 /* NAMES END */
-#include "generated/member_callback.h"
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[], gNoCallback, target_02205a90,
-    target_022057a0;
-void QueueTransferPromptCallbacks(void *, MemberCallbackRecord, MemberCallbackRecord, int);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void SetTransferMenuCallbacks_021eb6f4(void *s) {
-  QueueTransferPromptCallbacks(s, gNoCallback, target_02204fa0[356], 1);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kUnlockWfcMenuB gCenterSteps[356]  /* 021eb73c */
+/* StartWfcConnection, see ConfirmWfcMenu (0x021ea54c). */
+extern "C" void StartWifiDialogue(CenterScene *, SceneCallback done, SceneCallback failed, int mode);
+
+/* The store's download failed and its message was read: disconnects. */
+extern "C" void LeaveStoreAfterError(CenterScene *scene) {
+  StartWifiDialogue(scene, gNoCallback, kUnlockWfcMenuB, 1);
 }

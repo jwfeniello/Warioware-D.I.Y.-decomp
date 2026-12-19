@@ -1,58 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowMenuTransferMessage ov005_021e7218_usa_ShowMenuTransferMessage
-#define ShowTransferMenuPrompt target_021fcb2c
+#define ShowPartnerWasFirst ov005_021e7218_usa_ShowMenuTransferMessage
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define ClearTransferContextFlags target_022003f0
-#define StopSoundEffect target_02005bb0
-#define IsTransferReceiveModeActive target_021ea9f4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define ShowWindowText target_021fcb2c
 #define ShowPromptSingleA target_02038514
 #define gNoCallback target_020bfc00
 /* NAMES END */
-#include "generated/prompt_positions.h"
-extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern u8 target_0219f010[];
-void SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    ClearTransferContextFlags(u8 *), StopSoundEffect(u8 *, int);
-int IsTransferReceiveModeActive(u8 *);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void ShowMenuTransferMessage(u8 *s) {
-  *(int *)(s + 0x2534) = 0;
-  if (s[0x25ae]) {
-    SetMessageArg(s + 0x28cc8, 0, *(int *)(s + 0x39fb0));
-    if (*(int *)(s + 0x25b0) == 1) {
-      ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, 0x7003a));
-      ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kContinueAfterPartnerWasFirst gCenterSteps[337]  /* 021e731c */
+
+/* The own command came too late. When the partner sends a product: "You
+ * received a shipment from {0} just one step ahead!". When he wants one,
+ * HandlePartnerCommand says so itself (tellRequestWasFirst). */
+extern "C" void ShowPartnerWasFirst(CenterScene *scene) {
+  scene->timer = 0;
+  if (scene->partnerWasFirst) {
+    SetMessageArg(&scene->textBuffer, 0, (const char *)scene->partnerName);
+    if (scene->partnerCommand == CENTER_LINK_SEND) {
+      ExpandTextMarkers(&scene->textBuffer, GetMessageString(gMessageBank, CENTER_MESSAGE(0x3a)));
+      ShowWindowText(scene, scene->textBuffer.text, &scene->control28610, &scene->baseWindow1);
     } else {
-      s[0x25af] = 1;
-      s[0x25ae] = 0;
-      s[0x25ad] = 0;
+      scene->tellRequestWasFirst = 1;
+      scene->partnerWasFirst = 0;
+      scene->requestOpen = 0;
       return;
     }
-    MemberCallbackRecord cb = target_02204fa0[337];
-    cb.encodedThisAdjustment -= 112;
-    ShowPromptSingleA(s, cb, gNoCallback);
+    SceneCallback onOk = kContinueAfterPartnerWasFirst;
+    onOk.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptSingleA(scene, onOk, gNoCallback);
   } else
-    s[0x25ad] = 0;
+    scene->requestOpen = 0;
 }

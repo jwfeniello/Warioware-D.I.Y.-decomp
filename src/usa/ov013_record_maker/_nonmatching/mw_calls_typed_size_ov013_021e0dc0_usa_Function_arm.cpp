@@ -1,5 +1,6 @@
 /* WarioWare D.I.Y. USA ov013 021e0dc0: reset grid state (hand written). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ClearEditedSong ov013_021e0dc0_usa_Function
 #define gSaveWriteRecord target_021cb850
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
@@ -41,7 +42,7 @@ extern u8 *gSaveWriteRecord;
 extern u8 gRecordHomeHandlers[];
 extern u8 target_0219f010[];
 
-void ov013_021e0dc0_usa_Function(void *self)
+void ClearEditedSong(void *self)
 {
     s32 i;
     u8 *g = gSaveWriteRecord;

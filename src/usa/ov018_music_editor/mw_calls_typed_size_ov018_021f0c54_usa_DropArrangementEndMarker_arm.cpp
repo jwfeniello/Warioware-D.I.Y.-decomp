@@ -2,6 +2,7 @@
 #define DropArrangementEndMarker ov018_021f0c54_usa_DropArrangementEndMarker
 #define gMusicSong target_021a2c1c
 #define StopSoundEffect target_02005bb0
+#define gArrangementCallbacks target_0220a244
 #define gArrangementLayoutX target_0220b5de
 #define ReturnMessageBar target_02039864
 #define PlaySoundEffect target_02005ba4
@@ -19,7 +20,7 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220a244[];
+extern MemberCallbackRecord gArrangementCallbacks[];
 extern const short gArrangementLayoutX[]; /* layout x, see ArrangementLayout */
 extern MusicSong *gMusicSong;
 void ReturnMessageBar(ArrangementScene *), StopSoundEffect(MusicSound *, int),
@@ -69,7 +70,7 @@ extern "C" void DropArrangementEndMarker(ArrangementScene *scene, MusicWidget *w
   short x = gArrangementLayoutX[(count + ARRANGE_SLOT_WIDGETS - 1) * ARRANGE_LAYOUT_SHORTS];
   int y = GetArrangementBarY(scene, count - 1) - 9; /* the bar's y */
   MoveDisplayObjectTo(&scene->widgets[ARRANGE_END_MARKER], x + 8, y, 8, 4);
-  MemberCallbackRecord cb = target_0220a244[51];
+  MemberCallbackRecord cb = gArrangementCallbacks[51];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&scene->widgets[ARRANGE_END_MARKER].callback = cb;
   SetSpriteAnimationIndex(scene->widgets[ARRANGE_END_MARKER].image, ANIM_END_MARKER);

@@ -8,6 +8,7 @@
 #define FreeTextStringBuffer target_0200c05c
 #define DestructDisplayContainerBase target_02011b80
 #define ReleaseTutorialBalloon target_02044530
+#define gTutorialBalloonVtable target_020c2164
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -20,12 +21,12 @@ void DestructSprite();
 void DestructDisplayContainer();
 void ReleaseTutorialBalloon();
 void DestroyArray();
-extern int target_020c2164;        /* CTutorialBalloon's vtable */
+extern int gTutorialBalloonVtable;        /* CTutorialBalloon's vtable */
 
 /* Destroys the tutorial balloon (CTutorialBalloon): releases what it
  * loaded, then its members in reverse order of construction. */
 TutorialBalloon *DestructTutorialBalloon(TutorialBalloon *balloon) {
-    balloon->list.vtable = &target_020c2164;
+    balloon->list.vtable = &gTutorialBalloonVtable;
     ReleaseTutorialBalloon();
     FreeTextStringBuffer(&balloon->text);
     DestroyArray(balloon->spritesF18, 3, sizeof(MenuSprite), DestructSprite);
@@ -49,7 +50,7 @@ TutorialBalloon *DestructTutorialBalloon(TutorialBalloon *balloon) {
 
 /* The same, and frees the balloon (the deleting destructor). */
 TutorialBalloon *DeleteTutorialBalloon(TutorialBalloon *balloon) {
-    balloon->list.vtable = &target_020c2164;
+    balloon->list.vtable = &gTutorialBalloonVtable;
     ReleaseTutorialBalloon();
     FreeTextStringBuffer(&balloon->text);
     DestroyArray(balloon->spritesF18, 3, sizeof(MenuSprite), DestructSprite);

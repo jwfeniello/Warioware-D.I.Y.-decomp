@@ -1,36 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferEntryCappedCounter ov005_021f0774_usa_m2c_consensus_sweep_sp2p4_natural
-#define GetCappedSceneCounter target_021f08d0
+#define HasEnteredChallenge ov005_021f0774_usa_m2c_consensus_sweep_sp2p4_natural
+#define GetChallengeThemeNumber target_021f08d0
 #define gSaveRecord2000 target_021a4d24
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+extern unsigned char gSaveRecord2000[];
+extern CenterWork *gCenterWork;
+unsigned int GetChallengeThemeNumber(CenterScene *);
+/* SaveRecord.unknown2d7f: the theme number of the last challenge entered. */
+#define SAVE_CHALLENGE_THEME (0x2D7F - SAVE_RECORD_2000)
 
-extern M2C_UNK gSaveRecord2000;
-extern void *target_021a2b90;
-u32 GetCappedSceneCounter(s32);
-
-s32 GetTransferEntryCappedCounter(void *arg0) {
-    u8 temp_r4;
-    void *temp_r5;
-
-    temp_r5 = target_021a2b90;
-    if (M2C_FIELD(temp_r5, s32 *, 0x1BC4) == 0) {
+/* Has the player entered the open design challenge? Yes when the mark in
+ * "contest_us" names its theme, when a game is sent already, or when the
+ * save remembers the theme. */
+int HasEnteredChallenge(CenterScene *scene) {
+    unsigned char savedTheme;
+    CenterWork *work = gCenterWork;
+    if (work->store.contestCount == 0) {
         return 0;
     }
-    if ((M2C_FIELD(temp_r5, u8 *, 0x1D74) != 0) && (M2C_FIELD(temp_r5, s32 *, 0x1D7C) == GetCappedSceneCounter((s32) arg0))) {
+    if ((work->store.markExists != 0) && (work->store.markTheme == GetChallengeThemeNumber(scene))) {
         return 1;
     }
-    if (M2C_FIELD(target_021a2b90, u8 *, 0x1D58) != 0) {
+    if (gCenterWork->store.contestEntry.exists != 0) {
         return 1;
     }
-    temp_r4 = M2C_FIELD(&gSaveRecord2000, u8 *, 0xD7F);
-    if (temp_r4 == GetCappedSceneCounter((s32) arg0)) {
+    savedTheme = gSaveRecord2000[SAVE_CHALLENGE_THEME];
+    if (savedTheme == GetChallengeThemeNumber(scene)) {
         return 1;
     }
     return 0;
 }
-

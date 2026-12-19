@@ -1,69 +1,76 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FocusTransferRecordEntry ov005_021ede64_usa_FocusTransferRecordEntry
-#define SetTransferSelectionPreview target_02201e48
+#define FocusCrateSlot ov005_021ede64_usa_FocusTransferRecordEntry
+#define ShowCase target_02201e48
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define ShowButtonStateAndPlaySound target_02037bd4
 #define SetEntryAnimation target_02011960
-#define UpdateTransferEntrySprites target_022026c4
-#define UpdateTransferSlotActions target_021ed7dc
-#define RequestTransferPreviewRefresh target_022022b0
-#define OpenTransferRecordEntryPreview target_022021d4
-#define SetTransferRecordCount target_02202ec4
-#define UpdateTransferNumberWidgets target_02202f1c
+#define MarkControl target_022026c4
+#define UpdateCrateButtons target_021ed7dc
+#define CancelCaseLoad target_022022b0
+#define PreviewCreation target_022021d4
+#define SetNoteCount target_02202ec4
+#define UpdateNote target_02202f1c
 #define DynamicCast target_020b6384
-#define GetTransferRecordInPair target_021ed528
-#define FindTransferRecordSlot target_02202ae0
+#define GetOpenCrateSlot target_021ed528
+#define IsInCatalog target_02202ae0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center.h"
 extern "C" {
-extern int target_021a2bd8, target_021a2b80, target_021a2bd0;
-extern u8 *target_021a2bb8, gTypeInfoCDisplayObject[], target_020c0588[];
-void ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int),
-    SetEntryAnimation(u8 *, int, int), UpdateTransferEntrySprites(u8 *, u8 *),
-    UpdateTransferSlotActions(u8 *), RequestTransferPreviewRefresh(u8 *),
-    SetTransferSelectionPreview(u8 *, int, int, int), OpenTransferRecordEntryPreview(u8 *, int, int, int),
-    SetTransferRecordCount(u8 *, int), UpdateTransferNumberWidgets(u8 *, int);
-u8 *DynamicCast(u8 *, u8 *, u8 *, int), *GetTransferRecordInPair(u8 *, int, int);
-int FindTransferRecordSlot(u8 *, int, u8 *, int *);
+extern int gCenterCrateOwner, gCenterCrateKind, gCenterCrateSlot;
+extern u8 *gCenterCrateHeaders, gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
+void ShowButtonStateAndPlaySound(CenterScene *, MenuSprite *, int, int, int),
+    SetEntryAnimation(MenuSprite *, int, int), MarkControl(CenterScene *, MenuSprite *),
+    UpdateCrateButtons(CenterScene *), CancelCaseLoad(CenterScene *),
+    ShowCase(CenterScene *, int open, int hideAtOnce, int type),
+    PreviewCreation(CenterScene *, int kind, int slot, int),
+    SetNoteCount(CenterScene *, int), UpdateNote(CenterScene *, int);
+MenuSprite *DynamicCast(MenuSprite *, u8 *, u8 *, int);
+CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
+int IsInCatalog(CenterScene *, int kind, u8 *header, int *slot);
 }
 
-extern "C" void FocusTransferRecordEntry(u8 *s, u8 *entry) {
-  if (*(u8 **)(s + 0x255c) != entry) {
-    if (!s[0x254f])
-      ShowButtonStateAndPlaySound(s, entry, target_021a2bd8 != 0, 0, 0);
-    else {
-      u8 *w = entry;
-      if (w)
-        w = DynamicCast(w, gTypeInfoCDisplayObject, target_020c0588, -1);
-      SetEntryAnimation(w, target_021a2bd8 != 0, 0);
+/* Puts the red frame on a door of the open crate, sets the buttons for its
+ * slot and shows the product on the top screen: from the player's shelf when
+ * it is there too, else from the header in the crate. In the player's own
+ * crate the "#Shipped" tag shows how often others received it. */
+extern "C" void FocusCrateSlot(CenterScene *scene, MenuSprite *door) {
+    if (*(MenuSprite **)&scene->focused != door) {
+        if (!scene->quietButtons)
+            ShowButtonStateAndPlaySound(scene, door, gCenterCrateOwner != CENTER_CRATE_OWN, 0, 0);
+        else {
+            MenuSprite *control = door;
+            if (control)
+                control = DynamicCast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+            SetEntryAnimation(control, gCenterCrateOwner != CENTER_CRATE_OWN, 0);
+        }
+        MarkControl(scene, door);
+        *(MenuSprite **)&scene->focused = door;
     }
-    UpdateTransferEntrySprites(s, entry);
-    *(u8 **)(s + 0x255c) = entry;
-  }
-  UpdateTransferSlotActions(s);
-  *(int *)(s + 0x25cc) = target_021a2b80;
-  s[0x25ab] = 1;
-  u8 *record = GetTransferRecordInPair(s, target_021a2b80, target_021a2bd0);
-  int group = *(int volatile *)&target_021a2b80;
-  int slot = target_021a2bd0;
-  u8 *base = target_021a2bb8;
-  int index = 0;
-  u8 *data = group * 512 + base + slot * 256;
-  RequestTransferPreviewRefresh(s);
-  if (*(int *)(record + 8) &&
-      FindTransferRecordSlot(s, target_021a2b80, data, &index)) {
-    SetTransferSelectionPreview(s, 0, 1, 0);
-    OpenTransferRecordEntryPreview(s, target_021a2b80, index, 2);
-  } else {
-    if (*(int *)(record + 8))
-      SetTransferSelectionPreview(s, 0, 1, 0);
-    SetTransferSelectionPreview(s, *(int *)(record + 8) != 0, 0, 1);
-  }
-  if (!target_021a2bd8) {
-    if (*(int *)(record + 8)) {
-      SetTransferRecordCount(s, *(int *)(record + 24));
-      return;
+    UpdateCrateButtons(scene);
+    scene->previewKind = gCenterCrateKind;
+    scene->ownShelf = 1;
+    CenterCrateSlot *record = GetOpenCrateSlot(scene, gCenterCrateKind, gCenterCrateSlot);
+    /* The volatile read and the order keep the loads where they were. */
+    int kind = *(int volatile *)&gCenterCrateKind;
+    int slot = gCenterCrateSlot;
+    u8 *headers = gCenterCrateHeaders;
+    int shelfSlot = 0;
+    u8 *header = kind * 512 + headers + slot * SAVE_HEADER_SIZE;
+    CancelCaseLoad(scene);
+    if (record->filled && IsInCatalog(scene, gCenterCrateKind, header, &shelfSlot)) {
+        ShowCase(scene, 0, 1, 0);
+        PreviewCreation(scene, gCenterCrateKind, shelfSlot, 2);
+    } else {
+        if (record->filled)
+            ShowCase(scene, 0, 1, 0);
+        ShowCase(scene, record->filled != 0, 0, 1);
     }
-    UpdateTransferNumberWidgets(s, 0);
-  }
+    if (gCenterCrateOwner == CENTER_CRATE_OWN) {
+        if (record->filled) {
+            SetNoteCount(scene, record->downloads);
+            return;
+        }
+        UpdateNote(scene, 0);
+    }
 }

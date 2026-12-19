@@ -1,55 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferWidgetPriorities ov005_021f3acc_usa_SetTransferWidgetPriorities
-#define UpdateTransferChoiceWidgets target_02201a5c
-#define SetSpriteAnimationIndex target_0200aa2c
-#define ShowTransferRecordMessage target_021f5544
-#define SetControlVisibility target_0200ea20
-#define SetTransferWidgetAnimations target_022025a8
-#define MoveTransferPromptCursor target_022026f8
-#define SetTransferRecordActionButtons target_021f5a68
+#define SetStoreSpritePriorities ov005_021f3acc_usa_SetTransferWidgetPriorities
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef MemberCallbackRecord CB;
-typedef unsigned char u8;
-struct Store {
-  u8 pad[0xf64];
-  u8 list[0xb10];
+#include "wwdiy/center.h"
+/* MenuSprite, its OAM attributes as bit fields. */
+struct Sprite {
+    u8 pad[0x164];
+    unsigned short tile : 10, priority : 2, palette : 4;
+    u8 end[10];
 };
-extern "C" {
-extern Store *target_021a2b90;
-extern CB target_02204fa0[];
-void UpdateTransferChoiceWidgets(u8 *, void *, int, int), SetSpriteAnimationIndex(void *, short),
-    ShowTransferRecordMessage(u8 *, int, CB), SetControlVisibility(void *, int),
-    SetTransferWidgetAnimations(u8 *, int), MoveTransferPromptCursor(u8 *, void *, int),
-    SetTransferRecordActionButtons(u8 *, int);
-}
-struct W {
-  u8 pad[0x164];
-  unsigned short lower : 10, priority : 2, upper : 4;
-  u8 end[10];
-};
+/* The scene with the arrays of the store seen as Sprite. */
 struct Screen {
-  u8 pad0[0x11bcc];
-  W rows[24];
-  u8 pad1[0x13f24 - 0x11bcc - 24 * 0x170];
-  W grid[2][2];
-  u8 pad2[0x27ec0 - 0x13f24 - 4 * 0x170];
-  W extra[3];
+    u8 pad0[0x11bcc];
+    Sprite storeSprites[24];
+    u8 pad1[0x13f24 - 0x11bcc - 24 * 0x170];
+    Sprite storeDigits[2][2];
+    u8 pad2[0x27ec0 - 0x13f24 - 4 * 0x170];
+    Sprite selectionMarks[3];
 };
 
-static inline void setWidgetPriority(W *w, unsigned short value) {
-  w->priority = value;
+static inline void setSpritePriority(Sprite *sprite, unsigned short value) {
+    sprite->priority = value;
 }
 
-extern "C" void SetTransferWidgetPriorities(Screen *s,
-                                                               unsigned short level) {
-  for (int i = 0; i < 2; ++i)
-    setWidgetPriority(&s->rows[i + 2], level);
-  for (int i = 0; i < 2; ++i)
-    for (int j = 0; j < 2; ++j)
-      setWidgetPriority(&s->grid[i][j], level);
-  setWidgetPriority(&s->rows[5], level);
-  setWidgetPriority(&s->extra[2], level);
-  for (int i = 10; i <= 23; ++i)
-    setWidgetPriority(&s->rows[i], level);
+/* The BG priority the store's controls are drawn at: the theme flags and
+ * their digits, "Details", the red frame and the sort and scroll controls.
+ * 1 puts them behind the window with the theme's details. */
+extern "C" void SetStoreSpritePriorities(Screen *scene, unsigned short priority) {
+    for (int i = 0; i < 2; ++i)
+        setSpritePriority(&scene->storeSprites[i + CENTER_STORE_THEME_NEXT], priority);
+    for (int i = 0; i < 2; ++i)
+        for (int j = 0; j < 2; ++j)
+            setSpritePriority(&scene->storeDigits[i][j], priority);
+    setSpritePriority(&scene->storeSprites[CENTER_STORE_DETAILS], priority);
+    setSpritePriority(&scene->selectionMarks[2], priority);
+    for (int i = CENTER_STORE_SCROLL_TRACK; i <= CENTER_STORE_THUMB_BOTTOM; ++i)
+        setSpritePriority(&scene->storeSprites[i], priority);
 }

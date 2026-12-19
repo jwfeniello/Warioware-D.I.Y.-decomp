@@ -1,96 +1,104 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetAndStartTransferPrompt ov005_021e8ed8_usa_m2c_objects_sweep_sp2p4_args
-#define ChangeTransferState_021e8f34 ov005_021e8f34_usa_m2c_objects_sweep_sp2p4_args
-#define OpenTransferMenuMessagePrompt ov005_021e9364_usa_m2c_objects_sweep_sp2p4_both
-#define StartTransferPromptAnim5cc0 ov005_021e93ec_usa_m2c_objects_sweep_sp2p4_args
-#define StartTransferPromptIfChannelIdle ov005_021e988c_usa_m2c_objects_sweep_sp2p4_args
-#define SetTransferPanelCallback target_021fbcd8
-#define StartTransferPromptAnimation target_02202800
+#define ShowWiiStockingShelfPage ov005_021e8ed8_usa_m2c_objects_sweep_sp2p4_args
+#define ReturnToConnectMenuAfterWii ov005_021e8f34_usa_m2c_objects_sweep_sp2p4_args
+#define ReturnToWiiMenu ov005_021e9364_usa_m2c_objects_sweep_sp2p4_both
+#define ShowConnectMenuPage ov005_021e93ec_usa_m2c_objects_sweep_sp2p4_args
+#define CloseWiiShipShelf ov005_021e988c_usa_m2c_objects_sweep_sp2p4_args
+#define SetPage target_021fbcd8
+#define StartCenterFadeIn target_02202800
 #define gNoCallback target_020bfc00
-#define StartTransferPromptWithSound target_021fb6cc
-#define ResetTransferPromptTransition target_021e8818
-#define OpenMenuMessage_021e8938 target_021e8938
-#define HideTransferPromptAndRestart target_021fbd50
-#define DisableAllTransferSlots target_0220193c
+#define gCenterStepShowWiiStockingShelf target_022063d8
+#define gCenterStepShowConnectMenu target_02205248
+#define gCenterStepShowWiiMenu_2 target_02205cd0
+#define gCenterStepShowConnectMenu_3 target_02205cc0
+#define gCenterStepShowWiiMenu target_02205c78
+#define gCenterStepShowConnectMenu_2 target_02205c70
+#define OpenWiiShipShelf target_021e8818
+#define WaitForWiiProduct target_021e8938
 #define gMpMgr target_021a2b34
 #define IsChannelIdle target_0201dc28
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define CloseDelivery target_021fb6cc
+#define HideFooterButtons target_0220193c
+#define SlideToPage target_021fbd50
+#define CanRunStep target_021fc1d8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK ResetTransferPromptTransition();
-M2C_UNK OpenMenuMessage_021e8938();
-M2C_UNK StartTransferPromptWithSound();
-M2C_UNK SetTransferPanelCallback();
-M2C_UNK HideTransferPromptAndRestart();
-M2C_UNK DisableAllTransferSlots();
-M2C_UNK StartTransferPromptAnimation();
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_02205248;
-extern M2C_UNK target_02205c70;
-extern M2C_UNK target_02205c78;
-extern M2C_UNK target_02205cc0;
-extern M2C_UNK target_02205cd0;
-extern M2C_UNK target_022063d8;
-extern s32 gMpMgr;
-s32 IsChannelIdle();
-s32 MarkTransferPromptRequestAndCheckIdle();
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepShowWiiStockingShelf;
+extern SceneCallback gCenterStepShowConnectMenu;
+extern SceneCallback gCenterStepShowWiiMenu_2;
+extern SceneCallback gCenterStepShowConnectMenu_3;
+extern SceneCallback gCenterStepShowWiiMenu;
+extern SceneCallback gCenterStepShowConnectMenu_2;
+#define kShowWiiStockingShelf gCenterStepShowWiiStockingShelf  /* 021e8f54 */
+#define kShowConnectMenu_1 gCenterStepShowConnectMenu  /* 021e4690 */
+#define kShowWiiMenu_2 gCenterStepShowWiiMenu_2  /* 021e8498 */
+#define kReadWiiAnswer gCenterSteps[421]  /* 021e8a9c */
+#define kShowConnectMenu_3 gCenterStepShowConnectMenu_3  /* 021e4690 */
+#define kShowWiiMenu_1 gCenterStepShowWiiMenu  /* 021e8498 */
+#define kShowConnectMenu_2 gCenterStepShowConnectMenu_2  /* 021e4690 */
+ OpenWiiShipShelf();
+ WaitForWiiProduct();
+extern int gMpMgr;
+int IsChannelIdle();
 
-void ResetAndStartTransferPrompt(void *arg0) {
-    StartTransferPromptWithSound();
-    DisableAllTransferSlots(arg0);
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_022063d8, const Copy2 *, 0x0), 1);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+/* Page changes of the exchange with a Wii, behind a dark screen. */
+
+void ShowWiiStockingShelfPage(CenterScene *scene) {
+    CloseDelivery(scene);
+    HideFooterButtons(scene);
+    SetPage(scene, kShowWiiStockingShelf, 1);
+    StartCenterFadeIn(scene, gNoCallback);
 }
 
-void ChangeTransferState_021e8f34(M2C_UNK arg0) {
-    HideTransferPromptAndRestart(arg0, 0, M2C_FIELD(&target_02205248, const Copy2 *, 0x0), 0);
+/* The delivery is off the top screen after a lost connection: slides to the
+ * first menu. */
+void ReturnToConnectMenuAfterWii(CenterScene *scene) {
+    SlideToPage(scene, 0, kShowConnectMenu_1, 0);
 }
 
-void OpenTransferMenuMessagePrompt(void *arg0) {
-    s32 temp_r0;
+/* The product from the Wii is stocked: the Wii menu again, and at once the
+ * same choice once more (the next product). */
+void ReturnToWiiMenu(CenterScene *scene) {
+    int choice;
 
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205cd0, const Copy2 *, 0x0), 0);
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x25E8);
-    switch (temp_r0) {
-    case 0:
-        ResetTransferPromptTransition(arg0);
+    SetPage(scene, kShowWiiMenu_2, 0);
+    choice = scene->wiiChoice;
+    switch (choice) {
+    case CENTER_WII_SHIP:
+        OpenWiiShipShelf(scene);
         break;
-    case 1:
-        OpenMenuMessage_021e8938(arg0);
+    case CENTER_WII_RECEIVE:
+        WaitForWiiProduct(scene);
         break;
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xd28);
-    StartTransferPromptWithSound(arg0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    scene->requestStep = kReadWiiAnswer;
+    CloseDelivery(scene);
+    StartCenterFadeIn(scene, gNoCallback);
 }
 
-void StartTransferPromptAnim5cc0(void *arg0) {
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205cc0, const Copy2 *, 0x0), 0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+void ShowConnectMenuPage(CenterScene *scene) {
+    SetPage(scene, kShowConnectMenu_3, 0);
+    StartCenterFadeIn(scene, gNoCallback);
 }
 
-void StartTransferPromptIfChannelIdle(void *arg0, s32 arg1) {
-    if (MarkTransferPromptRequestAndCheckIdle() == 0) {
+/* The shelf for shipping has faded out: the Wii menu, or after a lost
+ * connection, once the link is closed, the first menu. */
+void CloseWiiShipShelf(CenterScene *scene, int lost) {
+    if (CanRunStep(scene) == 0) {
         return;
     }
-    if ((arg1 != 0) && (IsChannelIdle(gMpMgr) == 0)) {
+    if ((lost != 0) && (IsChannelIdle(gMpMgr) == 0)) {
         return;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x2551) == 0) {
+    if (scene->saveIdle == 0) {
         return;
     }
-    M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) & ~0x80);
-    SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205c78, const Copy2 *, 0x0), 0);
-    if (arg1 != 0) {
-        SetTransferPanelCallback(arg0, M2C_FIELD(&target_02205c70, const Copy2 *, 0x0), 0);
+    scene->root.flags &= ~SCENE_CONTROL_LOCKED;
+    SetPage(scene, kShowWiiMenu_1, 0);
+    if (lost != 0) {
+        SetPage(scene, kShowConnectMenu_2, 0);
     }
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
+    StartCenterFadeIn(scene, gNoCallback);
 }
-

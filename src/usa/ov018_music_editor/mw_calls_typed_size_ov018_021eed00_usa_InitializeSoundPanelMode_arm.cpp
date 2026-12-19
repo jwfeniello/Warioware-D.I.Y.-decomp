@@ -10,6 +10,7 @@
 #define SelectArrangementSlot target_021f6df4
 #define SetArrangementMode target_021f66a4
 #define HideBgLayers_021f43fc target_021f43fc
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
@@ -34,8 +35,8 @@ extern "C" void HandleArrangementStopButton(ArrangementScene *scene, MusicWidget
   SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170009));
   SetEntryAnimation(&scene->widgetsA90C[1], 2, 0);
   {
-    MemberCallbackRecord p = {target_0220a244[36].functionAddress,
-                              target_0220a244[36].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gArrangementCallbacks[36].functionAddress,
+                              gArrangementCallbacks[36].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&scene->widgetsA90C[1].callback6C = p;
   }
   ResetArrangementPlaybackView(scene);

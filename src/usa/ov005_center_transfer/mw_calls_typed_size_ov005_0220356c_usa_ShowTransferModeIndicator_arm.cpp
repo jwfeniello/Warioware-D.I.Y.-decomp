@@ -1,32 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferModeIndicator ov005_0220356c_usa_ShowTransferModeIndicator
+#define ShowTopNotice ov005_0220356c_usa_ShowTransferModeIndicator
 #define SetControlVisibility target_0200ea20
-#define ShowTransferModePanelLayout target_021fa784
-#define SetModeIndicatorControlsVisibility target_021fa520
+#define SetBoardScreen target_021fa784
+#define ShowTopNoticeSprites target_021fa520
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
-typedef unsigned char u8;
-struct Sprite {
-  u8 bytes[368];
-};
-struct EnabledFlag {
-  unsigned char enabled : 1, other : 7;
-};
+#include "wwdiy/center_exchange.h"
 extern "C" {
-void ShowTransferModePanelLayout(u8 *, int), SetControlVisibility(u8 *, int),
-    SetModeIndicatorControlsVisibility(u8 *, int), SetSpriteAnimationIndex(u8 *, short);
+void SetBoardScreen(CenterScene *, int layout), SetControlVisibility(void *, int),
+    ShowTopNoticeSprites(CenterScene *, int), SetSpriteAnimationIndex(unsigned char *, short);
 }
+struct MotionFlags {
+  unsigned char forward : 1, other : 7;
+};
+struct Sprite {
+  unsigned char bytes[368];
+};
+#define NOTICE_TITLE (((Sprite *)(bytes + 0x32c4))[2].bytes) /* scene->noticeSprites[2] */
+#define ANIM_NOTICE_WIRELESS 207
+#define ANIM_NOTICE_CHALLENGE 208
 
-extern "C" void ShowTransferModeIndicator(u8 *s, int enabled,
-                                                             int mode) {
-  if (enabled) {
-    ShowTransferModePanelLayout(s, mode ? 23 : 24);
-    SetControlVisibility(s + 0x31ec, 1);
-    ((EnabledFlag *)(s + 0x3218))->enabled = 1;
-    SetModeIndicatorControlsVisibility(s, 0);
-    SetControlVisibility(((Sprite *)(s + 0x32c4))[2].bytes, 1);
-    SetSpriteAnimationIndex(((Sprite *)(s + 0x32c4))[2].bytes + 200, mode ? 207 : 208);
+/* Slides the clipboard with a notice's title on the top screen in or out, with
+ * the notice's page on the touch screen: the "Wireless Communication Notice"
+ * (`wireless`) or the "Challenge Entry Notice". */
+#define scene ((CenterScene *)bytes)
+extern "C" void ShowTopNotice(unsigned char *bytes, int shown, int wireless) {
+  if (shown) {
+    SetBoardScreen(scene, wireless ? CENTER_LAYOUT_NOTICE0 : CENTER_LAYOUT_NOTICE1);
+    SetControlVisibility(&scene->noticeList, 1);
+    ((MotionFlags *)&scene->noticeList.motion[8])->forward = 1;
+    ShowTopNoticeSprites(scene, 0);
+    SetControlVisibility(NOTICE_TITLE, 1);
+    SetSpriteAnimationIndex(NOTICE_TITLE + 200, wireless ? ANIM_NOTICE_WIRELESS : ANIM_NOTICE_CHALLENGE);
   } else {
-    ((EnabledFlag *)(s + 0x3218))->enabled = 0;
+    ((MotionFlags *)&scene->noticeList.motion[8])->forward = 0;
   }
 }

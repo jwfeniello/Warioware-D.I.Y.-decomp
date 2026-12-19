@@ -1,64 +1,53 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowSelectedEntryMessage ov005_021f22c0_usa_ShowSelectedEntryMessage
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define SelectTransferDialogSprites target_021fc8ec
-#define CanShowTransferEntry target_021f0880
-#define GetTransferMessageBuffer target_02202524
-#define StartAlternateTransferPromptAction target_021fc350
+#define StartChallengeEntry ov005_021f22c0_usa_ShowSelectedEntryMessage
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define ShowWindowText target_021fcb2c
+#define gNoCallback target_020bfc00
+#define CanEnterChallenge target_021f0880
+#define GetLoadedTitle target_02202524
+#define ShowCarriers target_021fc8ec
+#define StartWifiStep target_021fc350
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
-#define ShowTransferSelectionPreview target_021fae40
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define IsTransferReceiveModeActive target_021ea9f4
-#define CloseTransferDialog target_021ff514
-#define SetTransferPromptCallback target_021fc004
+#define ShowPromptPlain target_020386ec
 #define ShowPromptSingleA target_02038514
-#define gNoCallback target_020bfc00
+#define StartDelivery target_021fae40
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02205690;
-int CanShowTransferEntry(u8 *), GetTransferMessageBuffer(u8 *, int), IsTransferReceiveModeActive(u8 *);
-void StartAlternateTransferPromptAction(u8 *, MemberCallbackRecord),
-    SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    ShowTransferSelectionPreview(u8 *, int, int, int), CloseTransferDialog(u8 *, int),
-    SetTransferPromptCallback(u8 *, int, MemberCallbackRecord);
+extern SceneCallback gNoCallback, gCenterSteps[], gCenterStepPackChallengeGame;
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+int CanEnterChallenge(CenterScene *), GetLoadedTitle(CenterScene *, int kind);
+void *ShowCarriers(CenterScene *, int);
+void StartWifiStep(CenterScene *, SceneCallback request),
+    SetMessageArg(void *, int, int), ExpandTextMarkers(void *, int),
+    ShowWindowText(CenterScene *, int text, void *window, void *frame),
+    ShowPromptPlain(CenterScene *, void *window, SceneCallback onOpen),
+    ShowPromptSingleA(CenterScene *, SceneCallback, SceneCallback),
+    StartDelivery(CenterScene *, int route, int, int);
 }
 
-extern "C" void ShowSelectedEntryMessage(u8 *s) {
-  if (!CanShowTransferEntry(s)) {
-    ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70082), s + 0x28610,
-                    s + 0x28b60);
-    MemberCallbackRecord cb0 = target_02204fa0[223];
-    cb0.encodedThisAdjustment -= 112;
-    ShowPromptSingleA(s, cb0, gNoCallback);
-  } else {
-    StartAlternateTransferPromptAction(s, target_02205690);
-    SetMessageArg(s + 0x28cc8, 11, GetTransferMessageBuffer(s, *(int *)(s + 0x25cc)));
-    u8 *window = SelectTransferDialogSprites(s, 5);
-    ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, 0x7007f));
-    ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), window, s + 0x28b4c);
-    MemberCallbackRecord cb1 = target_02204fa0[202];
-    cb1.encodedThisAdjustment -= 112;
-    ShowPromptPlain(s, window, cb1);
-    ShowTransferSelectionPreview(s, 4, 0, 0);
-  }
+/* The entry was confirmed: "Shipping {11} to Nintendo... Please wait."
+ * (0x07007f) while it is packed and sent; or "The challenge entry period
+ * for this theme has finished!" (0x070082) when time ran out meanwhile. */
+extern "C" void StartChallengeEntry(CenterScene *scene) {
+    if (!CanEnterChallenge(scene)) {
+        ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x82)),
+                               &scene->control28610, &scene->baseWindow2);
+        SceneCallback onClose = gCenterSteps[CENTER_STEP_CLOSE_SHELF_AFTER_ENTRY_2];
+        onClose.adjust -= SCENE_CALLBACK_ADJUST;
+        ShowPromptSingleA(scene, onClose, gNoCallback);
+    } else {
+        StartWifiStep(scene, gCenterStepPackChallengeGame);
+        SetMessageArg(&scene->textBuffer, 11, GetLoadedTitle(scene, scene->previewKind));
+        void *window = ShowCarriers(scene, 5);
+        ExpandTextMarkers(&scene->textBuffer, GetMessageString(gMessageBank, CENTER_MESSAGE(0x7F)));
+        ShowWindowText(scene, (int)scene->textBuffer.text, window, &scene->baseWindow1);
+        SceneCallback onOpen = gCenterSteps[CENTER_STEP_FINISH_CHALLENGE_ENTRY];
+        onOpen.adjust -= SCENE_CALLBACK_ADJUST;
+        ShowPromptPlain(scene, window, onOpen);
+        StartDelivery(scene, 4, 0, 0);
+    }
 }

@@ -1,18 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetTransferModeWidgets11To12 ov005_021ebcf4_usa_m2c_sweep_sp2p4_byte_s
-#define UpdateTransferChoiceWidgets target_02201a5c
+#define ResetCrateOwnerCards ov005_021ebcf4_usa_m2c_sweep_sp2p4_byte_s
+#define HighlightControl target_02201a5c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center.h"
+void HighlightControl();
 
- UpdateTransferChoiceWidgets();
+/* Draws the cards "Your Crates" and "Friends' Crates" unpressed. */
+void ResetCrateOwnerCards(CenterScene *scene) {
+    unsigned int card;
 
-void ResetTransferModeWidgets11To12(void *arg0) {
-    u32 var_r8;
-
-    var_r8 = 0xB;
+    card = CENTER_CARD_YOUR_CRATES;
     do {
-        UpdateTransferChoiceWidgets(arg0, (var_r8 * 0x170) + (((void *)arg0) + 0x6E74), 0, 1);
-        var_r8 += 1;
-    } while (var_r8 <= 0xCU);
+        HighlightControl(scene, (card * sizeof(MenuSprite)) + (void *)scene->cards, 0, 1);
+        card += 1;
+    } while (card <= CENTER_CARD_FRIEND_CRATES);
 }
-

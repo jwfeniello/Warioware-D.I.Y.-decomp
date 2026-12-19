@@ -1,9 +1,9 @@
+/* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawRegionPreviewIcon ov019_02205fc4_usa_register_locals
 #define SetCanvasPixel target_01ff89bc
 #define ClampInt_021e93b8 target_021e93b8
 /* NAMES END */
-/* WarioWare D.I.Y., ARM946E-S. */
 typedef unsigned char u8;
 #include "wwdiy/canvas.h"
 

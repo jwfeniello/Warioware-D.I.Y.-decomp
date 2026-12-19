@@ -343,7 +343,7 @@ background as a BG. Its vtable fills the `Display` slots:
 | 0, 1 | `DestructMicrogameDisplay`, `DeleteMicrogameDisplay` | destructor, deleting destructor |
 | 2 | `InitMicrogameDisplay` | numbers the sprites, loads `Menu/Misc` `BNorm.NCLR` and `BNega.NCLR`, makes the 24 x 16-tile background canvas and its BG, allocates the 0x8000-byte object tile buffer |
 | 3 | `ResetMicrogameDisplay` | ends every effect (`StopMicrogameDisplayEffects`) |
-| 4 | `AnimateSceneChildSprites` (not matched) | ends the effects, then sends the particles from the top of the screen to the bottom (bottom to top with `flipY`) at random x |
+| 4 | `PrepareConfettiFall` (not matched) | ends the effects, then sends the particles from the top of the screen to the bottom (bottom to top with `flipY`) at random x |
 | 5, 6 | `PauseMicrogameDisplay`, `ResumeMicrogameDisplay` | pause and resume: hide or show the particles (5 also clears the shake) |
 | 7 | `SetMicrogameDisplayTempo` | the particle step = value * 0x1000 / 120: *probably* the tempo; no caller found |
 | 8 | `UpdateSceneFlashAndShake` | `tick`: runs the flash and the shake |

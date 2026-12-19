@@ -1,28 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsTransferPanelTransitionComplete ov005_021fafc0_usa_IsTransferPanelTransitionComplete
+#define IsDeliveryPastEnd ov005_021fafc0_usa_IsTransferPanelTransitionComplete
 /* NAMES END */
-typedef unsigned char u8;
-struct Flags {
-  unsigned char low : 3, visible : 1, high : 4;
-};
-struct Widget {
-  u8 padding[20];
-  short x;
-  u8 more[10];
-  Flags flags;
-};
-struct Entry {
-  u8 padding[12];
-  short x, y;
-};
-extern "C" Entry target_02203c80[];
+#include "wwdiy/center_exchange.h"
+extern "C" CenterDelivery gCenterDeliveries[];
 
-extern "C" int IsTransferPanelTransitionComplete(u8 *s) {
-  Entry *entry = target_02203c80 + *(int *)(s + 0x25fc);
-  if (!s[0x261d]) {
-    Widget *widget = (Widget *)(s + 0x307c);
-    if (widget->flags.visible && entry->x != widget->x)
+/* Whether the delivery has reached its end: the carrier has crossed the
+ * screen and, when leaving, the pile of boxes it walks from has scrolled to
+ * its place. */
+extern "C" int IsDeliveryPastEnd(CenterScene *scene) {
+  CenterDelivery *delivery = gCenterDeliveries + scene->deliveryRoute;
+  if (!scene->deliveryReturns) {
+    MenuSprite *boxes = &scene->topSprites[CENTER_TOP_BOXES];
+    if (MENU_CONTROL_BITS(boxes)->visible && delivery->boxesX != boxes->x)
       return 0;
   }
-  return *(int *)(s + 0x260c) > 0x100000;
+  return scene->carrierX > 0x100 * CENTER_DELIVERY_PIXEL;
 }

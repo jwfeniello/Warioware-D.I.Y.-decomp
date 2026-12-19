@@ -1,22 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferPromptPosAndSetFlag ov005_021f9ff8_usa_ast
-#define SetTransferPromptCallback target_021fc004_a2268080218
+#define StartLeaveShelf ov005_021f9ff8_usa_ast
+#define SetCenterStep target_021fc004_a2268080218
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_exchange.h"
+extern SceneCallback gCenterSteps[];
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02204fa0;
-
-void SetTransferPromptPosAndSetFlag(void *arg0)
+/* The screen has faded out after Back on the shelf page: leave it in the next
+ * step (LeaveShelf), with the controls locked. */
+void StartLeaveShelf(CenterScene *scene)
 {
-  extern void SetTransferPromptCallback(void *, s32, Copy2);
-  Copy2 local_0_2;
-  *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_02204fa0)) + 0x360));
-  *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02204fa0)) + 0x364))) - 0x70;
-  SetTransferPromptCallback(arg0, 1, local_0_2);
-  *((u8 *) (((u8 *) arg0) + 0x264C)) = (u8) ((*((u8 *) (((u8 *) arg0) + 0x264C))) | 0x80);
+  extern void SetCenterStep(CenterScene *, int, SceneCallback);
+  SceneCallback step;
+  step.function = gCenterSteps[108] /* LeaveShelf */.function;
+  step.adjust = gCenterSteps[108].adjust - SCENE_CALLBACK_ADJUST;
+  SetCenterStep(scene, 1, step);
+  scene->root.flags = (unsigned char) (scene->root.flags | SCENE_CONTROL_LOCKED);
 }
-

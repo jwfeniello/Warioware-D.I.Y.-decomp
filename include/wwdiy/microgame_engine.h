@@ -463,7 +463,7 @@ typedef struct MicrogameDisplay {
     unsigned char resultPlayer[8];      /* 0x10D0 wonSound / lostSound (slots 19, 20) */
     int flashTime;               /* 0x10D8 20.12 ticks of the flash left (effect 0) */
     int shakeTime;               /* 0x10DC 20.12 ticks of the shake left (effect 1) */
-    /* 0x10E0 a widget list of particles (effect 2; AnimateSceneChildSprites
+    /* 0x10E0 a widget list of particles (effect 2; PrepareConfettiFall
      * sends them from the top of the screen to the bottom), or null. */
     unsigned char *particles;
     unsigned char frozen;        /* 0x10E4 set by effect 3: negative palettes, no more effects */
@@ -542,7 +542,7 @@ MICROGAME_ENGINE_CHECK(OFFSET_OF(DisplayFields, flipX) == OFFSET_OF(MicrogameDis
 #define DISPLAY_48_TALL_TILE 4
 #define DISPLAY_48_WIDE_TILE 6
 #define DISPLAY_48_SMALL_TILE 8
-/* The OBJ budget: AnimateSceneChildSprites shows at most this many OAM
+/* The OBJ budget: PrepareConfettiFall shows at most this many OAM
  * entries less those the objects use. */
 #define DISPLAY_OAM_BUDGET 96
 

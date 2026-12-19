@@ -6,6 +6,7 @@
 #define DynamicCast target_020b6384
 #define _s32_div_f target_020b3f68
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define gMusicEditPatternIndex target_021a2bac
 #define gMusicEditSong target_021a2c50
 /* NAMES END */
@@ -17,7 +18,7 @@ typedef unsigned char u8;
 #define NULL 0
 
 extern s32 gTypeInfoCDisplayObject; /* DynamicCast type descriptors */
-extern s32 target_020c0588;
+extern s32 gTypeInfoCSprite;
 extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
 extern s32 gMusicEditSong; /* MusicSong *, used as an integer here */
@@ -59,7 +60,7 @@ void AnimateTrackSliderTowardValue(NoteEditor *editor, MusicWidget *slider) {
 
     object = slider;
     if (slider != NULL) {
-        object = DynamicCast(object, &gTypeInfoCDisplayObject, &target_020c0588, -1);
+        object = DynamicCast(object, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
     }
     x = slider->x;
     target_x = editor->panPicker[2 + EDIT_TRACK_PAN].x;

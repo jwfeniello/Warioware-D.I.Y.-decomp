@@ -1,126 +1,154 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __sinit_ov005_02204600 ov005_02204600_usa_InitializeTransferWidgetCallbacks
 #define gNoCallback target_020bfc00
+#define gCenterFriendTabNumberLayout target_02206814
+#define gCenterFriendRowLayout target_02206794
+#define gCenterFriendTabLayout target_022067d4
 /* NAMES END */
+#include "wwdiy/center_exchange.h"
 #pragma always_inline on
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+/* MenuLayout (wwdiy/menu_ui.h) with its press handler at 0x18. */
+struct CenterLayoutRecord {
+  unsigned char place[0x18];
+  SceneCallback press;
+  unsigned char rest[0x40 - 0x20];
+};
+/* The layout tables of the Center's sprites, by the CenterScene array they
+ * place. */
+#define gNoticeLayouts target_02206c38       /* noticeSprites */
+#define gShelfInfoLayouts target_02206928    /* shelfInfoSprites */
+#define gTitleLayouts target_02206cf8        /* titleSprites: [1] and [2] turn the case over */
+#define gFooterButtonLayouts target_02207070 /* footerButtons */
+#define gCardLayouts target_02207c30         /* cards (enum CenterCard) */
+#define gPartnerRowLayouts target_022069a8   /* friendChoices: a host, "Be the Host" */
+#define gChoiceLayouts target_02206a28       /* choiceSprites */
+#define gCrateEmptyLayouts gCenterFriendTabNumberLayout   /* probably crateEmptyMarks */
+#define gCrateItemLayoutsA gCenterFriendRowLayout   /* crates */
+#define gCrateItemLayoutsB gCenterFriendTabLayout   /* crates, probably */
+#define gKindTabLayouts target_02206db8      /* kindTabs */
+#define gStoreSpriteLayouts target_02207630  /* storeSprites (enum CenterStoreSprite) */
+#define gStoreRowLayouts target_02206854     /* storeRows */
+#define gSortRowLayouts target_02206894      /* sortRows */
 extern "C" {
-extern MemberCallbackRecord gNoCallback[];
-extern MemberCallbackRecord target_02204fa0[];
-extern MemberCallbackRecord target_02205fa0[];
-extern MemberCallbackRecord target_02206794[];
-extern MemberCallbackRecord target_022067d4[];
-extern MemberCallbackRecord target_02206814[];
-extern MemberCallbackRecord target_02206854[];
-extern MemberCallbackRecord target_02206894[];
-extern MemberCallbackRecord target_02206928[];
-extern MemberCallbackRecord target_022069a8[];
-extern MemberCallbackRecord target_02206a28[];
-extern MemberCallbackRecord target_02206c38[];
-extern MemberCallbackRecord target_02206cf8[];
-extern MemberCallbackRecord target_02206db8[];
-extern MemberCallbackRecord target_02207070[];
-extern MemberCallbackRecord target_02207630[];
-extern MemberCallbackRecord target_02207c30[];
+extern SceneCallback gNoCallback[];
+extern SceneCallback gCenterSteps[];
+extern SceneCallback gCenterSteps2[];
+extern CenterLayoutRecord gNoticeLayouts[];
+extern CenterLayoutRecord gShelfInfoLayouts[];
+extern CenterLayoutRecord gTitleLayouts[];
+extern CenterLayoutRecord gFooterButtonLayouts[];
+extern CenterLayoutRecord gCardLayouts[];
+extern CenterLayoutRecord gPartnerRowLayouts[];
+extern CenterLayoutRecord gChoiceLayouts[];
+extern CenterLayoutRecord gCrateEmptyLayouts[];
+extern CenterLayoutRecord gCrateItemLayoutsA[];
+extern CenterLayoutRecord gCrateItemLayoutsB[];
+extern CenterLayoutRecord gKindTabLayouts[];
+extern CenterLayoutRecord gStoreSpriteLayouts[];
+extern CenterLayoutRecord gStoreRowLayouts[];
+extern CenterLayoutRecord gSortRowLayouts[];
 }
-static inline void setAdjusted(MemberCallbackRecord *d, const MemberCallbackRecord *a) {
-  d->functionAddress = a->functionAddress;
-  d->encodedThisAdjustment = a->encodedThisAdjustment - 112;
+/* Stores a member of CCenter for a call on its control, the receiver. */
+static inline void setPress(SceneCallback *press, const SceneCallback *step) {
+  press->function = step->function;
+  press->adjust = step->adjust - SCENE_CALLBACK_ADJUST;
 }
 
+/* Static initializer of the overlay: the press handlers in the layout tables
+ * of the Center's sprites are converted member pointers, so they are filled in
+ * at run time. */
 extern "C" void __sinit_ov005_02204600() {
-  *(MemberCallbackRecord *)((u8 *)target_02206c38 + 24) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206c38 + 88) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206c38 + 152) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206928 + 24) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206928 + 88) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02206cf8 + 24) = gNoCallback[0];
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206cf8 + 88), &target_02204fa0[132]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206cf8 + 152), &target_02204fa0[119]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 24), &target_02204fa0[267]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 88), &target_02204fa0[453]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 152), &target_02204fa0[53]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 216), &target_02204fa0[64]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 280), &target_02204fa0[130]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 344), &target_02204fa0[27]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 408), &target_02204fa0[16]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 472), &target_02204fa0[54]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 536), &target_02204fa0[59]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 600), &target_02205fa0[121]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 664), &target_02204fa0[284]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 728), &target_02204fa0[275]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 792), &target_02204fa0[75]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 856), &target_02204fa0[51]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 920), &target_02204fa0[60]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 984), &target_02204fa0[17]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1048), &target_02204fa0[103]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1112), &target_02204fa0[292]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1176), &target_02204fa0[274]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1240), &target_02204fa0[70]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1304), &target_02205fa0[144]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1368), &target_02204fa0[329]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207070 + 1432), &target_02205fa0[65]);
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 24) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 88) = gNoCallback[0];
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 152), &target_02204fa0[200]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 216), &target_02204fa0[371]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 280), &target_02204fa0[20]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 344), &target_02204fa0[454]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 408), &target_02204fa0[268]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 472), &target_02204fa0[325]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 536), &target_02204fa0[4]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 600), &target_02204fa0[13]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 664), &target_02204fa0[104]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 728), &target_02204fa0[273]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 792), &target_02204fa0[67]);
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 856) = gNoCallback[0];
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 920), &target_02204fa0[98]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 984), &target_02204fa0[95]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 1048), &target_02204fa0[321]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 1112), &target_02205fa0[107]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 1176), &target_02204fa0[270]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207c30 + 1240), &target_02204fa0[96]);
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1304) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1368) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1432) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1496) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1560) = gNoCallback[0];
-  *(MemberCallbackRecord *)((u8 *)target_02207c30 + 1624) = gNoCallback[0];
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_022069a8 + 24), &target_02204fa0[272]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_022069a8 + 88), &target_02204fa0[97]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206a28 + 24), &target_02204fa0[264]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206a28 + 88), &target_02204fa0[93]);
-  *(MemberCallbackRecord *)((u8 *)target_02206814 + 24) = gNoCallback[0];
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206794 + 24), &target_02204fa0[120]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_022067d4 + 24), &target_02204fa0[316]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206db8 + 24), &target_02204fa0[261]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206db8 + 88), &target_02204fa0[94]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206db8 + 152), &target_02204fa0[77]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 24), &target_02204fa0[99]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 88), &target_02204fa0[72]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 152), &target_02204fa0[78]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 216), &target_02204fa0[92]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 280), &target_02204fa0[309]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 344), &target_02204fa0[183]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 408), &target_02205fa0[123]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 472), &target_02204fa0[107]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 536), &target_02204fa0[79]);
-  *(MemberCallbackRecord *)((u8 *)target_02207630 + 600) = gNoCallback[0];
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 664), &target_02204fa0[82]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 728), &target_02204fa0[61]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 792), &target_02204fa0[278]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 856), &target_02204fa0[114]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 920), &target_02204fa0[455]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 984), &target_02204fa0[7]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 1048), &target_02204fa0[14]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 1112), &target_02205fa0[145]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 1176), &target_02204fa0[184]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 1240), &target_02204fa0[68]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 1304), &target_02204fa0[71]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 1368), &target_02204fa0[295]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 1432), &target_02204fa0[65]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02207630 + 1496), &target_02204fa0[279]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206854 + 24), &target_02204fa0[299]);
-  setAdjusted((MemberCallbackRecord *)((u8 *)target_02206894 + 24), &target_02204fa0[298]);
+  gNoticeLayouts[0].press = gNoCallback[0];
+  gNoticeLayouts[1].press = gNoCallback[0];
+  gNoticeLayouts[2].press = gNoCallback[0];
+  gShelfInfoLayouts[0].press = gNoCallback[0];
+  gShelfInfoLayouts[1].press = gNoCallback[0];
+  gTitleLayouts[0].press = gNoCallback[0];
+  setPress(&gTitleLayouts[1].press, &gCenterSteps[132] /* TurnCase */);
+  setPress(&gTitleLayouts[2].press, &gCenterSteps[119] /* TurnCase */);
+  setPress(&gFooterButtonLayouts[0].press, &gCenterSteps[267] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[1].press, &gCenterSteps[453] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[2].press, &gCenterSteps[53] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[3].press, &gCenterSteps[64] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[4].press, &gCenterSteps[130] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[5].press, &gCenterSteps[27] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[6].press, &gCenterSteps[16] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[7].press, &gCenterSteps[54] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[8].press, &gCenterSteps[59] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[9].press, &CENTER_STEPS2(633) /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[10].press, &gCenterSteps[284] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[11].press, &gCenterSteps[275] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[12].press, &gCenterSteps[75] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[13].press, &gCenterSteps[51] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[14].press, &gCenterSteps[60] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[15].press, &gCenterSteps[17] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[16].press, &gCenterSteps[103] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[17].press, &gCenterSteps[292] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[18].press, &gCenterSteps[274] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[19].press, &gCenterSteps[70] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[20].press, &CENTER_STEPS2(656) /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[21].press, &gCenterSteps[329] /* PressFooterButton */);
+  setPress(&gFooterButtonLayouts[22].press, &CENTER_STEPS2(577) /* PressFooterButton */);
+  gCardLayouts[0].press = gNoCallback[0];
+  gCardLayouts[1].press = gNoCallback[0];
+  setPress(&gCardLayouts[2].press, &gCenterSteps[200] /* SelectWiiCard */);
+  setPress(&gCardLayouts[3].press, &gCenterSteps[371] /* SelectDsCard */);
+  setPress(&gCardLayouts[4].press, &gCenterSteps[20] /* SelectWfcCard */);
+  setPress(&gCardLayouts[5].press, &gCenterSteps[454] /* SelectShipCard */);
+  setPress(&gCardLayouts[6].press, &gCenterSteps[268] /* SelectReceiveCard */);
+  setPress(&gCardLayouts[7].press, &gCenterSteps[325] /* SelectWarehouseCard */);
+  setPress(&gCardLayouts[8].press, &gCenterSteps[4] /* SelectStoreCard */);
+  setPress(&gCardLayouts[9].press, &gCenterSteps[13] /* SelectWfcSettingsCard */);
+  setPress(&gCardLayouts[10].press, &gCenterSteps[104] /* SelectFriendSettingsCard */);
+  setPress(&gCardLayouts[11].press, &gCenterSteps[273] /* SelectOwnCratesCard */);
+  setPress(&gCardLayouts[12].press, &gCenterSteps[67] /* SelectFriendCratesCard */);
+  gCardLayouts[13].press = gNoCallback[0];
+  setPress(&gCardLayouts[14].press, &gCenterSteps[98] /* PressGameCrate */);
+  setPress(&gCardLayouts[15].press, &gCenterSteps[95] /* PressRecordCrate */);
+  setPress(&gCardLayouts[16].press, &gCenterSteps[321] /* PressComicCrate */);
+  setPress(&gCardLayouts[17].press, &CENTER_STEPS2(619) /* PressGameCrate */);
+  setPress(&gCardLayouts[18].press, &gCenterSteps[270] /* PressRecordCrate */);
+  setPress(&gCardLayouts[19].press, &gCenterSteps[96] /* PressComicCrate */);
+  gCardLayouts[20].press = gNoCallback[0];
+  gCardLayouts[21].press = gNoCallback[0];
+  gCardLayouts[22].press = gNoCallback[0];
+  gCardLayouts[23].press = gNoCallback[0];
+  gCardLayouts[24].press = gNoCallback[0];
+  gCardLayouts[25].press = gNoCallback[0];
+  setPress(&gPartnerRowLayouts[0].press, &gCenterSteps[272] /* SelectPartner */);
+  setPress(&gPartnerRowLayouts[1].press, &gCenterSteps[97] /* SelectHost */);
+  setPress(&gChoiceLayouts[0].press, &gCenterSteps[264] /* ChooseSendBox */);
+  setPress(&gChoiceLayouts[1].press, &gCenterSteps[93] /* ChooseCatalogBox */);
+  gCrateEmptyLayouts[0].press = gNoCallback[0];
+  setPress(&gCrateItemLayoutsA[0].press, &gCenterSteps[120] /* PressCrateFriend */);
+  setPress(&gCrateItemLayoutsB[0].press, &gCenterSteps[316] /* PressCrateFriendTab */);
+  setPress(&gKindTabLayouts[0].press, &gCenterSteps[261] /* SelectGamesTab */);
+  setPress(&gKindTabLayouts[1].press, &gCenterSteps[94] /* SelectRecordsTab */);
+  setPress(&gKindTabLayouts[2].press, &gCenterSteps[77] /* SelectComicsTab */);
+  setPress(&gStoreSpriteLayouts[0].press, &gCenterSteps[99] /* PressStoreGames */);
+  setPress(&gStoreSpriteLayouts[1].press, &gCenterSteps[72] /* PressStoreChallenge */);
+  setPress(&gStoreSpriteLayouts[2].press, &gCenterSteps[78] /* PressThemeFlag */);
+  setPress(&gStoreSpriteLayouts[3].press, &gCenterSteps[92] /* PressThemeFlag */);
+  setPress(&gStoreSpriteLayouts[4].press, &gCenterSteps[309] /* PressStoreSort */);
+  setPress(&gStoreSpriteLayouts[5].press, &gCenterSteps[183] /* PressThemeDetails */);
+  setPress(&gStoreSpriteLayouts[6].press, &CENTER_STEPS2(635) /* PressWeeklyTab */);
+  setPress(&gStoreSpriteLayouts[7].press, &gCenterSteps[107] /* PressBigNameTab */);
+  setPress(&gStoreSpriteLayouts[8].press, &gCenterSteps[79] /* PressThemeTab */);
+  gStoreSpriteLayouts[9].press = gNoCallback[0];
+  setPress(&gStoreSpriteLayouts[10].press, &gCenterSteps[82] /* PressStoreScrollTrack */);
+  setPress(&gStoreSpriteLayouts[11].press, &gCenterSteps[61] /* PressStoreScrollUp */);
+  setPress(&gStoreSpriteLayouts[12].press, &gCenterSteps[278] /* PressStoreScrollDown */);
+  setPress(&gStoreSpriteLayouts[13].press, &gCenterSteps[114] /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[14].press, &gCenterSteps[455] /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[15].press, &gCenterSteps[7] /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[16].press, &gCenterSteps[14] /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[17].press, &CENTER_STEPS2(657) /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[18].press, &gCenterSteps[184] /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[19].press, &gCenterSteps[68] /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[20].press, &gCenterSteps[71] /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[21].press, &gCenterSteps[295] /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[22].press, &gCenterSteps[65] /* StartStoreThumbDrag */);
+  setPress(&gStoreSpriteLayouts[23].press, &gCenterSteps[279] /* StartStoreThumbDrag */);
+  setPress(&gStoreRowLayouts[0].press, &gCenterSteps[299] /* PressStoreRow */);
+  setPress(&gSortRowLayouts[0].press, &gCenterSteps[298] /* PressStoreSortRow */);
 }

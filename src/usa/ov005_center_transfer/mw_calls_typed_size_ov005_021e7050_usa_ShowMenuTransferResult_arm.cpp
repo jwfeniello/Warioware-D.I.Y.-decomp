@@ -1,52 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowMenuTransferResult ov005_021e7050_usa_ShowMenuTransferResult
-#define ShowTransferMenuPrompt target_021fcb2c
+#define ShowSendResult ov005_021e7050_usa_ShowMenuTransferResult
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define WriteSaveAndWait target_0202c25c
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define ResetTransferPromptFields target_021fff00
-#define ShowPromptSingleB target_02038600
-#define SetTransferPromptEnabled target_02201bec
-#define SetTransferDialogText target_021fc71c
-#define StopSoundEffect target_02005bb0
+#define ShowWindowText target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ShowPromptSingleA target_02038514
 #define gNoCallback target_020bfc00
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kContinueAfterSend gCenterSteps[499]  /* 021e7140 */
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02206148, target_02205708;
-extern unsigned target_021a59e8, target_021a59f0;
-extern u8 gSaveManagerHigh[], gSaveManager[];
-void ResetTransferPromptFields(u8 *),
-    ShowPromptSingleB(u8 *, MemberCallbackRecord, MemberCallbackRecord),
-    SetTransferPromptEnabled(u8 *, int, int), SetTransferDialogText(u8 *, int, int),
-    StopSoundEffect(u8 *, int), WriteSaveAndWait(u8 *);
+extern unsigned target_021a59f0;           /* SaveRecord.productsSentToFriends of the current save */
+extern unsigned char gSaveManagerHigh[], gSaveManager[];
 }
 
-extern "C" void ShowMenuTransferResult(u8 *s) {
-  int msg;
-  if (*(int *)(s + 0x25c4)) {
-    msg = 0x70091;
+/* "The product reached its destination!", counted in the save (up to 9999),
+ * or "The product was returned." */
+extern "C" void ShowSendResult(CenterScene *scene) {
+  int message;
+  if (scene->accepted) {
+    message = CENTER_MESSAGE(0x91);
     {
       unsigned maximum = 9999;
       unsigned *const counter = &target_021a59f0;
@@ -58,10 +35,9 @@ extern "C" void ShowMenuTransferResult(u8 *s) {
     gSaveManagerHigh[0xb08] = 1;
     WriteSaveAndWait(gSaveManager);
   } else
-    msg = 0x70090;
-  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, msg), s + 0x28610,
-                  s + 0x28b4c);
-  MemberCallbackRecord cb = target_02204fa0[499];
-  cb.encodedThisAdjustment -= 112;
-  ShowPromptSingleA(s, cb, gNoCallback);
+    message = CENTER_MESSAGE(0x90);
+  ShowWindowText(scene, GetMessageString(gMessageBank, message), &scene->control28610, &scene->baseWindow1);
+  SceneCallback onOk = kContinueAfterSend;
+  onOk.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptSingleA(scene, onOk, gNoCallback);
 }

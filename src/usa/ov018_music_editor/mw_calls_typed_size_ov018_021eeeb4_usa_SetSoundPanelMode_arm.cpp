@@ -6,6 +6,7 @@
 #define SetPromptTextImmediate target_02039814
 #define SetArrangementMode target_021f66a4
 #define HideBgLayers_021f43fc target_021f43fc
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
@@ -25,8 +26,8 @@ void HideBgLayers_021f43fc(ArrangementScene *);
 extern "C" void HandleArrangementPauseButton(ArrangementScene *scene, MusicWidget *button) {
   ShowButtonStateAndPlaySound(scene, button, 1, 1, 0);
   SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170004));
-  MemberCallbackRecord p = {target_0220a244[75].functionAddress,
-                            target_0220a244[75].encodedThisAdjustment - 112};
+  MemberCallbackRecord p = {gArrangementCallbacks[75].functionAddress,
+                            gArrangementCallbacks[75].encodedThisAdjustment - 112};
   *(MemberCallbackRecord *)&button->callback6C = p;
   SetArrangementMode(scene, ARRANGE_NORMAL);
   scene->widgetsCE94[8].motionFlags |= 4;

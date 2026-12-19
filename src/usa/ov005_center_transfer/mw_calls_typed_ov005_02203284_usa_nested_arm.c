@@ -1,66 +1,36 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartTransferWorkerThread ov005_02203284_usa_nested
+#define StartPackThread ov005_02203284_usa_nested
 #define OS_CreateThread target_02093140
 #define WakeThreadLocked target_020934dc
-#define IsTransferPromptFinished target_02203400
-#define ProcessTransferCompressionBuffer target_022032f0
-#define ReleaseTransferBufferLock target_02203438
+#define IsPacking target_02203400
+#define PackThreadMain target_022032f0
+#define StopPackThread target_02203438
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_exchange.h"
+/* Offsets in CenterScene: the OSThread and the end of its stack of 0x800
+ * bytes. */
+#define PACK_THREAD 0x4B1BC
+#define PACK_STACK 0x4B27C
+#define PACK_THREAD_PRIORITY 0x1E
+int OS_CreateThread(void *thread, int *entry, int argument, void *stackTop, int stackSize, int priority);
+int WakeThreadLocked(void *thread);
+int IsPacking(CenterScene *);
+void PackThreadMain(void *);
+void StopPackThread(CenterScene *);
 
-struct Data_OS_CreateThread_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u8 padding_8[52];
-    u32 field_3c;
-    u8 padding_40[36];
-    u32 field_64;
-    u8 padding_68[4];
-    u32 field_6c;
-    u32 field_70;
-    u32 field_74;
-    u32 field_78;
-    u32 field_7c;
-    u32 field_80;
-    u32 field_84;
-    u32 field_88;
-    u32 field_8c;
-    u32 field_90;
-    u32 field_94;
-    u32 field_98;
-    u32 field_9c;
-    u32 field_a0;
-    u8 padding_a4[12];
-    u32 field_b0;
-};
-struct Data_WakeThreadLocked_arg0 {
-    u8 padding_0[100];
-    u32 field_64;
-};
-s32 OS_CreateThread(struct Data_OS_CreateThread_arg0 *, M2C_UNK *, s32, void *, s32, s32);
-s32 WakeThreadLocked(struct Data_WakeThreadLocked_arg0 *);
-s32 IsTransferPromptFinished(void *);
-void ProcessTransferCompressionBuffer(void *);
-void ReleaseTransferBufferLock(void *);
+/* Starts the thread that packs or unpacks a creation (packSource and the
+ * fields behind it), so that the screen goes on meanwhile. */
+void StartPackThread(void *scene) {
+    struct Stack { unsigned char bytes[CENTER_PACK_STACK_SIZE]; unsigned char top; };
+    struct SceneWithStack { unsigned char prefix[PACK_STACK]; struct Stack stack; };
+    int priority;
+    int stackSize;
 
-void StartTransferWorkerThread(void *arg0) {
-    struct Node_4b27c { u8 prefix[2048]; u8 value; };
-    struct Parent_4b27c { u8 prefix[307836]; struct Node_4b27c node; };
-
-    s32 outgoing_4;
-    s32 outgoing_0;
-
-    IsTransferPromptFinished(arg0);
-    ReleaseTransferBufferLock(arg0);
-    M2C_FIELD(arg0, s8 *, 0x4BA7C) = 1;
-    outgoing_0 = 0x800;
-    outgoing_4 = 0x1E;
-    OS_CreateThread(arg0 + 0x4B1BC, (s32 *) ProcessTransferCompressionBuffer, (s32) arg0, ((u8 *)((u8 *)&((struct Parent_4b27c *)arg0)->node + 2048)), outgoing_0, outgoing_4);
-    WakeThreadLocked(arg0 + 0x4B1BC);
+    IsPacking(scene);
+    StopPackThread(scene);
+    ((CenterScene *) scene)->packThreadStarted = 1;
+    stackSize = CENTER_PACK_STACK_SIZE;
+    priority = PACK_THREAD_PRIORITY;
+    OS_CreateThread(scene + PACK_THREAD, (int *) PackThreadMain, (int) scene, ((unsigned char *)((unsigned char *)&((struct SceneWithStack *)scene)->stack + CENTER_PACK_STACK_SIZE)), stackSize, priority);
+    WakeThreadLocked(scene + PACK_THREAD);
 }
-

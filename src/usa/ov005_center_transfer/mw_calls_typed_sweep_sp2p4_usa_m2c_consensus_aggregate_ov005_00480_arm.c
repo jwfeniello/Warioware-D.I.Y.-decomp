@@ -1,37 +1,32 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FinishTransferSessionCheck ov005_021f64cc_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define CheckStoreGame ov005_021f64cc_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
-#define ValidateTransferArchive target_022013c0
-#define UpdateTransferSessionCheckState target_021effe0
+#define IsReceivedCreationValid target_022013c0
+#define MarkStoreGameOutOfStock target_021effe0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center.h"
+#define GAME_SIZE 0x10000
+extern SceneCallback gNoCallback;
+extern CenterWork *gCenterWork;
+int IsReceivedCreationValid(CenterScene *, int kind);
+void MarkStoreGameOutOfStock(CenterScene *);
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern s8 *target_021a2b90;
-s32 ValidateTransferArchive(void *, s32);
-void UpdateTransferSessionCheckState(void *);
+/* Last request step of receiving from the store: checks the unpacked game;
+ * a bad one is "Out of Stock". */
+void CheckStoreGame(CenterScene *scene) {
+    int size;
+    int bad;
 
-void FinishTransferSessionCheck(void *arg0) {
-    s32 temp_r1;
-    s32 var_r5;
-
-    temp_r1 = M2C_FIELD(arg0, s32 *, 0x4B1B8);
-    var_r5 = 0;
-    if ((temp_r1 == 0) || (temp_r1 != 0x10000)) {
-        var_r5 = 1;
-    } else if (ValidateTransferArchive(arg0, 0) == 0) {
-        var_r5 = 1;
+    size = scene->transferSize;
+    bad = 0;
+    if ((size == 0) || (size != GAME_SIZE)) {
+        bad = 1;
+    } else if (IsReceivedCreationValid(scene, SAVE_KIND_GAME) == 0) {
+        bad = 1;
     }
-    if (var_r5 != 0) {
-        *target_021a2b90 = 1;
-        UpdateTransferSessionCheckState(arg0);
+    if (bad != 0) {
+        gCenterWork->failed = 1;
+        MarkStoreGameOutOfStock(scene);
     }
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
+    scene->requestStep = gNoCallback;
 }
-

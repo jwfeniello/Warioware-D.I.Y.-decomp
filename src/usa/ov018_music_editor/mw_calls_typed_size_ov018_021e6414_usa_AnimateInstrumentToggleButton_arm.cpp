@@ -6,6 +6,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ClearMotion target_0200d814
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define DynamicCast target_020b6384
 #define AnimatePromptTextFromTable target_02037cf8
 /* NAMES END */
@@ -27,7 +28,7 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
 extern Action target_02207820[];
-extern u8 gTypeInfoCDisplayObject[], target_020c0588[]; /* RTTI of the widget classes */
+extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* RTTI of the widget classes */
 MusicWidget *DynamicCast(void *, u8 *, u8 *, int);
 void PlaySoundEffect(MusicSound *, int), ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, int, int, int, int, int, int),
@@ -57,7 +58,7 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
   MusicWidget *button;
   button = control;
   if (button)
-    button = DynamicCast(control, gTypeInfoCDisplayObject, target_020c0588, -1);
+    button = DynamicCast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   if (!editor->undoAvailable) {
     PlaySoundEffect(&editor->soundEffects, 3);
     u16 firstFrameCount =

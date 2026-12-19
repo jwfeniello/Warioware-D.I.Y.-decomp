@@ -1,34 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ToggleTransferChoiceAndPlaySound ov005_021fdb5c_usa_register_args
-#define ResetTransferPromptState target_021ff934
+#define RestartPartnerSearch ov005_021fdb5c_usa_register_args
+#define ClearLinkError target_021ff934
 #define gMpMgr target_021a2b34
 #define StopSoundEffect target_02005bb0
 #define RequestChannelClose_0201dd94 target_0201dd94
 #define RequestChannelTransition target_0201def8
-#define ShowTransferChoiceWidgets_021fd478 target_021fd478
+#define StartPartnerSearch target_021fd478
 /* NAMES END */
+#include "wwdiy/center_exchange.h"
 typedef unsigned int u32;
-typedef unsigned char u8;
-
-extern u32 ResetTransferPromptState(u32);
-extern u8 gMpMgr[];
+extern u32 ClearLinkError(CenterScene *);
+extern unsigned char gMpMgr[];
 extern void StopSoundEffect();
-extern void RequestChannelClose_0201dd94(u32);
-extern void RequestChannelTransition(u32);
-extern void ShowTransferChoiceWidgets_021fd478(u32);
+extern void RequestChannelClose_0201dd94(u32 session);  /* stops being a host */
+extern void RequestChannelTransition(u32 session);      /* stops being a child */
+extern void StartPartnerSearch(CenterScene *);
 
-void ToggleTransferChoiceAndPlaySound(void * arg0) {
-    u8 value0;
-    u32 value1;
-    value0 = *(u8 *)((((u32)arg0) + 0x25a1));
-    value1 = *(u32 *)(((u32)gMpMgr));
-    if ((value0 != 0)) {
-        RequestChannelClose_0201dd94(value1);
+/* Cancelled, refused or failed: leaves the session and starts the partner
+ * search again. */
+void RestartPartnerSearch(CenterScene *scene) {
+    unsigned char host;
+    u32 session;
+    host = scene->isHost;
+    session = *(u32 *)(((u32)gMpMgr));
+    if ((host != 0)) {
+        RequestChannelClose_0201dd94(session);
     } else {
-        RequestChannelTransition(value1);
+        RequestChannelTransition(session);
     }
-    ResetTransferPromptState(((u32)arg0));
-    StopSoundEffect(((u8 *)(((u8 *)(arg0) + 0x3b80)) + 0x48000), 15);
-    ShowTransferChoiceWidgets_021fd478(((u32)arg0));
+    ClearLinkError(scene);
+    StopSoundEffect(scene->soundA, 15);
+    StartPartnerSearch(scene);
     return;
 }

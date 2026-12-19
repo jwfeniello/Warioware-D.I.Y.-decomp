@@ -1,119 +1,109 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateTransferPanelSlide ov005_021fb390_usa_Function
-#define gScreens target_020c94f4
+#define StepDelivery ov005_021fb390_usa_Function
 #define ClampS16_021fb690 target_021fb690
-#define IsTransferPanelTransitionComplete target_021fafc0
+#define IsDeliveryPastEnd target_021fafc0
 #define RuntimeU32Div target_020b4174
 #define SetControlVisibility target_0200ea20
 #define StopSoundEffect target_02005bb0
+#define gScreens target_020c94f4
 /* NAMES END */
+#include "wwdiy/center_exchange.h"
 typedef unsigned char u8;
-typedef short s16;
 typedef int s32;
+typedef short s16;
 
-extern "C" u8 target_02203c80[];
-extern "C" u8 gScreens[];
-
-extern "C" s32 IsTransferPanelTransitionComplete(void *p);
+extern "C" CenterDelivery gCenterDeliveries[];
+extern "C" s32 IsDeliveryPastEnd(void *p);
 extern "C" void ClampS16_021fb690(s16 *v, s32 lo, s32 hi);
 extern "C" s32 RuntimeU32Div(s32 a, s32 b);
 extern "C" void SetControlVisibility(void *p, s32 a);
 extern "C" void StopSoundEffect(void *p, s32 a);
 
-struct Flags { u8 b0:3, fast:1, rest:4; };
-struct Obj { u8 pad[0x14]; s16 v; u8 pad2[0x20 - 0x16]; Flags flags; };
-struct P {
-    u8 pad0[0x25fc];
-    s32 idx;          // 25fc
-    u8 pad1[8];
-    s32 pos;          // 2608
-    s32 speed;        // 260c
-    s32 accel;        // 2610
-    s32 d2614;        // 2614
-    s32 d2618;        // 2618
-    u8 b261c, b261d, b261e, b261f, b2620, b2621;
-    u8 pad2[0x2f0c - 0x2622];
-    Obj o4;           // 2f0c
-    u8 pad3[0x307c - 0x2f0c - sizeof(Obj)];
-    Obj o5;           // 307c
-    u8 pad4[0x4bb88 - 0x307c - sizeof(Obj)];
-    u8 snd[4];
-};
+/* Sub BG3's scroll, the street. */
+#define STREET_SCROLL_X (*(s32 *)((u8 *)gScreens + 0x1f4))
+#define STREET_SCROLL_Y (*(s32 *)((u8 *)gScreens + 0x1f8))
+#define PIXELS(n) ((n) * CENTER_DELIVERY_PIXEL)
 
-extern "C" void UpdateTransferPanelSlide(P *p, s32 a)
+/* A frame of the delivery on the top screen. The street scrolls half a pixel,
+ * and with it the pile of boxes (towards boxesX) when the product comes in or
+ * has arrived. The carrier heads for the point deliveryDone / deliveryTotal
+ * says (144 pixels for the whole way, then off the screen once
+ * deliveryArrived is set) with a smoothed, accelerating step; while nothing
+ * moves it still creeps on if deliveryTimed is set or it has only just
+ * started. carrierX always counts up; `leftward` mirrors it. */
+extern "C" void StepDelivery(CenterScene *scene, s32 leftward)
 {
-    u8 *ent = target_02203c80 + p->idx * 16;
-    s32 go = p->b2621 == 0;
-    s32 lim;
-    s16 v;
-    s32 cap, old, fast;
-    Obj *o4;
-
-    if (IsTransferPanelTransitionComplete(p) != 0)
-        go = 0;
-    if (go) {
-        s32 dir = a ? -1 : 1;
-        s32 prev = p->pos;
-        s32 nw = prev + dir * 0x800;
-        s32 pd;
-        p->pos = nw;
-        *(s32 *)(gScreens + 0x1f4) = nw / 4096;
-        *(s32 *)(gScreens + 0x1f8) = 0;
-        pd = prev / 4096;
-        if (p->b261f != 0 || p->b261d != 0) {
-            Obj *o5 = &p->o5;
-            v = o5->v;
-            s32 e = *(s16 *)(ent + 0xc);
-            v = v - (p->pos / 4096 - pd);
-            if (e < 0x80)
-                ClampS16_021fb690(&v, (s16)(e - 0x46), e);
+    u8 *delivery = (u8 *)gCenterDeliveries + scene->deliveryRoute * 16;
+    s32 scrolls = scene->deliveryFailed == 0;
+    s32 target;
+    s16 x;
+    s32 maxAcceleration, old, wasVisible;
+    MenuSprite *carrier;
+    if (IsDeliveryPastEnd(scene) != 0)
+        scrolls = 0;
+    if (scrolls) {
+        s32 direction = leftward ? -1 : 1;
+        s32 previous = scene->streetScroll;
+        s32 scroll = previous + direction * 0x800;
+        s32 previousPixel;
+        scene->streetScroll = scroll;
+        STREET_SCROLL_X = scroll / CENTER_DELIVERY_PIXEL;
+        STREET_SCROLL_Y = 0;
+        previousPixel = previous / CENTER_DELIVERY_PIXEL;
+        if (scene->deliveryArrived != 0 || scene->deliveryReturns != 0) {
+            MenuSprite *boxes = &scene->topSprites[CENTER_TOP_BOXES];
+            x = boxes->x;
+            s32 rest = ((CenterDelivery *)delivery)->boxesX;
+            x = x - (scene->streetScroll / CENTER_DELIVERY_PIXEL - previousPixel);
+            if (rest < 0x80)
+                ClampS16_021fb690(&x, (s16)(rest - 0x46), rest);
             else
-                ClampS16_021fb690(&v, e, (s16)(e + 0x46));
-            o5->v = v;
+                ClampS16_021fb690(&x, rest, (s16)(rest + 0x46));
+            boxes->x = x;
         }
     }
-    if (p->b2621 != 0)
+    if (scene->deliveryFailed != 0)
         return;
-    cap = 0x3000;
-    lim = p->speed;
-    if (p->b261f != 0) {
-        lim = 0x11c000;
-    } else if (p->d2614 != 0) {
-        s32 f = p->b261c;
-        lim = (RuntimeU32Div(p->d2618 * 0x90, p->d2614) - 0x10) << 12;
-        if (f == 0 && p->speed < 0xa000)
-            f = 1;
-        if (f != 0 && lim <= p->speed) {
-            lim = p->speed + 0x800;
-            if (lim > 0x80000)
-                lim = 0x80000;
+    maxAcceleration = PIXELS(3);
+    target = scene->carrierX;
+    if (scene->deliveryArrived != 0) {
+        target = PIXELS(0x11c);
+    } else if (scene->deliveryTotal != 0) {
+        s32 creeps = scene->deliveryTimed;
+        target = (RuntimeU32Div(scene->deliveryDone * 0x90, scene->deliveryTotal) - 0x10) << 12;
+        if (creeps == 0 && scene->carrierX < PIXELS(10))
+            creeps = 1;
+        if (creeps != 0 && target <= scene->carrierX) {
+            target = scene->carrierX + 0x800;
+            if (target > PIXELS(0x80))
+                target = PIXELS(0x80);
         }
-        lim = *((lim < p->speed) ? &p->speed : &lim);
-        lim = (p->speed + lim) / 2;
+        target = *((target < scene->carrierX) ? &scene->carrierX : &target);
+        target = (scene->carrierX + target) / 2;
     }
-    if (lim <= p->speed) {
-        cap = 0;
-        p->accel = 0;
+    if (target <= scene->carrierX) {
+        maxAcceleration = 0;
+        scene->carrierAcceleration = 0;
     }
-    p->accel = p->accel + 0x200;
-    if (p->accel < 0)
-        p->accel = 0;
-    if (p->accel > cap)
-        p->accel = cap;
-    old = p->speed;
-    p->speed = old + p->accel;
-    if (p->speed > lim)
-        p->speed = lim;
-    p->accel = p->speed - old;
-    if (p->accel < 0)
-        p->accel = 0;
-    o4 = &p->o4;
+    scene->carrierAcceleration = scene->carrierAcceleration + 0x200;
+    if (scene->carrierAcceleration < 0)
+        scene->carrierAcceleration = 0;
+    if (scene->carrierAcceleration > maxAcceleration)
+        scene->carrierAcceleration = maxAcceleration;
+    old = scene->carrierX;
+    scene->carrierX = old + scene->carrierAcceleration;
+    if (scene->carrierX > target)
+        scene->carrierX = target;
+    scene->carrierAcceleration = scene->carrierX - old;
+    if (scene->carrierAcceleration < 0)
+        scene->carrierAcceleration = 0;
+    carrier = &scene->topSprites[CENTER_TOP_CARRIER];
     {
-        s32 v = a ? 0x100000 - p->speed : p->speed;
-        o4->v = v / 4096;
+        s32 position = leftward ? PIXELS(0x100) - scene->carrierX : scene->carrierX;
+        carrier->x = position / CENTER_DELIVERY_PIXEL;
     }
-    fast = o4->flags.fast ? 1 : 0;
-    SetControlVisibility(o4, p->speed != 0x11c000);
-    if (fast != 0 && o4->flags.fast == 0)
-        StopSoundEffect(p->snd, 0xf);
+    wasVisible = MENU_CONTROL_BITS(carrier)->visible ? 1 : 0;
+    SetControlVisibility(carrier, scene->carrierX != PIXELS(0x11c));
+    if (wasVisible != 0 && MENU_CONTROL_BITS(carrier)->visible == 0)
+        StopSoundEffect(scene->soundB, 0xf);
 }

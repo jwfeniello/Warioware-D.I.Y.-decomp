@@ -1,59 +1,42 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferStatusPrompt ov005_021fe694_usa_OpenTransferStatusPrompt
-#define IsTransferReceiveModeActive target_021ea9f4
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define RequestTransferChannelItem target_021ff748
-#define PlaySoundEffect target_02005ba4
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define ShowMenuTransferMessage target_021e7218
-#define OpenMenuTransferPrompt target_021e7ab0
-#define SetMessageArg target_0200c250
-#define ExpandTextMarkers target_0200c084
-#define CloseTransferDialog target_021ff514
-#define StopSoundEffect target_02005bb0
-#define ShowTransferErrorIndicator target_021fb020
-#define ReadTransferSelectionAndReply target_021e5a34
-#define GetTransferMessageBuffer target_02202524
-#define GetTransferChannelStatus target_021ff998
-#define GetMessageString target_0200c3cc
+#define RefusePartner ov005_021fe694_usa_OpenTransferStatusPrompt
+#define IsInStore target_021ea9f4
 #define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define WatchLink target_021fff34
+#define StartLinkStep target_021fc26c
+#define ShowWindowText target_021fcb2c
+#define ShowPromptPlain target_020386ec
+#define SendLinkCommand target_021ff748
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_exchange.h"
+
+/* Entries of the callback table, by number. */
+#define gStep48WaitRefusalSent target_02205120
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern MemberCallbackRecord target_02205120;
-void ShowMenuTransferMessage(u8 *), OpenMenuTransferPrompt(u8 *),
-    SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    CloseTransferDialog(u8 *, int), StopSoundEffect(u8 *, int),
-    ShowTransferErrorIndicator(u8 *);
-int ReadTransferSelectionAndReply(u8 *, int), GetTransferMessageBuffer(u8 *, int),
-    IsTransferReceiveModeActive(u8 *), GetTransferChannelStatus(u8 *);
+extern SceneCallback gCenterSteps[], gStep48WaitRefusalSent;
+extern unsigned char gMessageBank[];
+int GetMessageString(unsigned char *, int);
+void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
+    StartLinkStep(CenterScene *, SceneCallback),
+    ShowWindowText(CenterScene *, int text, MenuSprite *, BgLayer *),
+    ShowPromptPlain(CenterScene *, MenuSprite *, SceneCallback onClose),
+    SendLinkCommand(CenterScene *, unsigned char command);
+int IsInStore(CenterScene *);
 }
 
-extern "C" void OpenTransferStatusPrompt(u8 *s) {
-  StartTransferPromptAction(s, target_02205120);
-  ConfigureTransferPrompt(s, 1, 1, target_02204fa0[3]);
-  RequestTransferChannelItem(s, 4);
-  u8 *window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;
-  ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70093), window,
-                  s + 0x28b4c);
-  MemberCallbackRecord cb = target_02204fa0[46];
-  cb.encodedThisAdjustment -= 112;
-  MemberCallbackRecord *const pending = &cb;
-  window = IsTransferReceiveModeActive(s) ? s + 0x263c8 : s + 0x26258;
-  ShowPromptPlain(s, window, *pending);
+/* No to the question about the partner: tells the partner, behind "Please
+ * wait!". */
+extern "C" void RefusePartner(CenterScene *scene) {
+  StartLinkStep(scene, gStep48WaitRefusalSent);
+  WatchLink(scene, 1, 1, gCenterSteps[3] /* CancelPartnerSearch */);
+  SendLinkCommand(scene, CENTER_LINK_NO);
+  MenuSprite *box = IsInStore(scene) ? &scene->movingBoxB : &scene->movingBox;
+  ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x93)), box,
+                  &scene->baseWindow1);
+  SceneCallback onClose = gCenterSteps[46] /* RestartPartnerSearch */;
+  onClose.adjust -= SCENE_CALLBACK_ADJUST;
+  SceneCallback *const closing = &onClose;
+  box = IsInStore(scene) ? &scene->movingBoxB : &scene->movingBox;
+  ShowPromptPlain(scene, box, *closing);
 }

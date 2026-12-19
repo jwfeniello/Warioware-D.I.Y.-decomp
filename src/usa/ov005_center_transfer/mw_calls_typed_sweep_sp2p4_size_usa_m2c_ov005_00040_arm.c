@@ -1,18 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetTransferModeWidgets2To4 ov005_021e4b0c_usa_m2c_sweep_sp2p4_byte_s
-#define UpdateTransferChoiceWidgets target_02201a5c
+#define ResetConnectCards ov005_021e4b0c_usa_m2c_sweep_sp2p4_byte_s
+#define HighlightControl target_02201a5c
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center_calls.h"
 
- UpdateTransferChoiceWidgets();
+/* Shows the three cards of the first menu unpressed. */
+void ResetConnectCards(CenterScene *scene) {
+    unsigned int card;
 
-void ResetTransferModeWidgets2To4(void *arg0) {
-    u32 var_r8;
-
-    var_r8 = 2;
+    card = CENTER_CARD_WII;
     do {
-        UpdateTransferChoiceWidgets(arg0, (var_r8 * 0x170) + (((void *)arg0) + 0x6E74), 0, 1);
-        var_r8 += 1;
-    } while (var_r8 <= 4U);
+        HighlightControl(scene, (card * 0x170) + (char *)scene->cards, 0, 1);
+        card += 1;
+    } while (card <= CENTER_CARD_WFC);
 }
-

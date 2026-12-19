@@ -1,25 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateControlCallbacks_021fe168 ov005_021fe168_usa_UpdateControlCallbacks
-#define StopSoundEffect target_02005bb0
-#define CheckTransferChoiceResult target_021fea1c
+#define JoinWaitForAnswer ov005_021fe168_usa_UpdateControlCallbacks
 #define gNoCallback target_020bfc00
+#define StopSoundEffect target_02005bb0
+#define HasPartnerAccepted target_021fea1c
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern u8 target_02204fa0[];
-void StopSoundEffect(u8 *, int);
-int CheckTransferChoiceResult(u8 *, int, int, int);
+extern SceneCallback gCenterSteps[], gNoCallback;
+void StopSoundEffect(unsigned char *, int);
+int HasPartnerAccepted(CenterScene *, int, int, int);
 }
-extern "C" void UpdateControlCallbacks_021fe168(u8 *editor) {
-  int result24 = CheckTransferChoiceResult(editor, 1, 1, 1);
-  if (result24 == 0)
+
+/* The player who joined has accepted: waits for the host's yes, then closes
+ * the window and starts the exchange. */
+extern "C" void JoinWaitForAnswer(CenterScene *scene) {
+  int accepted = HasPartnerAccepted(scene, 1, 1, 1);
+  if (accepted == 0)
     return;
-  StopSoundEffect(editor + 0x4bb80, 15);
+  StopSoundEffect(scene->soundA, 15);
   {
-    MemberCallbackRecord callback =
-        *(MemberCallbackRecord *)(target_02204fa0 + 0xe70);
-    callback.encodedThisAdjustment -= 112;
-    *(MemberCallbackRecord *)(editor + 0x158) = callback;
+    SceneCallback onClose = gCenterSteps[462] /* JoinStartExchange */;
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->base.onClose = onClose;
   }
-  *(MemberCallbackRecord *)(editor + 0x2588) = gNoCallback;
+  scene->requestStep = gNoCallback;
 }

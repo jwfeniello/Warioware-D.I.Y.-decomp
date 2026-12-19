@@ -1,124 +1,113 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferPromptDialog_021e5630 ov005_021e5630_usa_Function
-#define SetTransferSlotEnabled target_0220185c
+#define ShowBoxChoice ov005_021e5630_usa_Function
+#define SetFooterButton target_0220185c
+#define SetSendingBox target_021e5cbc
 #define SetControlVisibility target_0200ea20
-#define ShowTransferModePanelLayout target_021fa784
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define DrawSceneText_02201974 target_02201974
-#define UpdateTransferChoiceWidgets target_02201a5c
-#define SetTransferToggleState target_021e5cbc
-#define gMessageBank target_021a2760
-#define SetTransferPromptEnabled target_02201bec
-#define GetMessageString target_0200c3cc
-#define SetTransferDialogText target_021fc71c
-#define DrawSceneText_021fc840 target_021fc840
-#define SetTransferSelectionPreview target_02201e48
+#define gCenterStepWatchPartnerAtBoxChoice target_02206058
+#define DrawCatalogOwner target_021fc840
 #define QueueCanvasToVram target_01ff87cc
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define CloseTransferDialog target_021ff514
-#define SetThreeControlsVisibility target_021fb894
+#define ShowBoardLists target_021fb894
+#define SetBoardScreen target_021fa784
+#define SetTopScreen target_021fa5b0
+#define DrawBoardText target_02201974
+#define HighlightControl target_02201a5c
+#define SetSignalShown target_02201bec
+#define ShowHint target_021fc71c
+#define GetMessageString target_0200c3cc
+#define gMessageBank target_021a2760
+#define ShowCase target_02201e48
+#define WatchLink target_021fff34
+#define StartLinkStep target_021fc26c
+#define CloseLink target_021ff514
 /* NAMES END */
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepWatchPartnerAtBoxChoice;
+#define kAskEndConnection gCenterSteps2[26]  /* 021e5b30 */
+#define kOpenExchangeShelf gCenterSteps2[25]  /* 021e5d38 */
+#define kEndConnectionAfterLoss gCenterSteps[229]  /* 021e5b18 */
+#define kWatchPartnerAtBoxChoice gCenterStepWatchPartnerAtBoxChoice  /* 021e59a8 */
 #pragma always_inline on
-typedef unsigned char u8;
-typedef short s16;
-typedef int s32;
-typedef unsigned int u32;
+extern "C" {
+extern const char target_021a2d5f[];       /* in the save: the player's name */
+void DrawCatalogOwner(CenterScene *, const char *title);
+void QueueCanvasToVram(void *canvas, int target, int vram);
+void ShowBoardLists(CenterScene *, int shown);
+void SetSendingBox(CenterScene *, void *box, int sending);
+}
+typedef void (*ClearMethod)(void *canvas, int color);
+/* choiceSprites[0] and [1]; written out because the plain array index
+ * compiles to another addition. */
+struct SpriteBytes { unsigned char bytes[0x170]; };
+#define BOX_SEND ((unsigned char *)scene->choiceSprites)
+#define BOX_VIEW ((unsigned char *)&((SpriteBytes *)(scene->choiceSprites))[1])
 
-struct Pair { u32 a; u32 b; };
-
-extern "C" u8 gMessageBank[];
-extern "C" u8 target_021a2d5f[];
-struct P2 { u32 v[2]; };
-struct G5fa0 { u8 pad[0xc8]; P2 c8, d0; };
-extern "C" G5fa0 target_02205fa0;
-extern "C" u8 target_022082b0[];
-extern "C" u8 target_02204fa0[];
-extern "C" Pair target_02206058;
-
-extern "C" void SetTransferPromptEnabled(u8 *p, s32 a, s32 b);
-extern "C" void *GetMessageString(void *o, u32 id);
-extern "C" void SetTransferDialogText(u8 *p, void *r, s32 b);
-extern "C" void SetTransferSlotEnabled(u8 *p, s32 a, s32 b, s32 c);
-extern "C" void ShowTransferModePanelLayout(u8 *p, s32 a);
-extern "C" void DrawSceneText_021fc840(u8 *p, void *a);
-extern "C" void ConfigureTransferSceneLayers(u8 *p, s32 a);
-extern "C" void SetTransferSelectionPreview(u8 *p, s32 a, s32 b, s32 c);
-extern "C" void DrawSceneText_02201974(u8 *p, void *s, s32 x, s32 y, s32 e, s32 f);
-extern "C" void QueueCanvasToVram(void *p, s32 a, s32 b);
-extern "C" void ConfigureTransferPrompt(u8 *p, s32 a, s32 b, Pair s);
-extern "C" void StartTransferPromptAction(u8 *p, Pair s);
-extern "C" void CloseTransferDialog(u8 *p, s32 a);
-extern "C" void SetThreeControlsVisibility(u8 *p, s32 a);
-extern "C" void SetControlVisibility(void *p, s32 a);
-extern "C" void UpdateTransferChoiceWidgets(u8 *p, void *o, s32 a, s32 b);
-extern "C" void SetTransferToggleState(u8 *p, void *o, s32 a);
-
-#define U8(o) (*(u8 *)(p + (o)))
-#define U32(o) (*(u32 *)(p + (o)))
-#define S16(o) (*(s16 *)(p + (o)))
-
-struct Obj1 { u8 a[0x170]; };
-typedef void (*VFn2)(void *, s32);
-
-extern "C" void ShowTransferPromptDialog_021e5630(u8 *p, s32 a, s32 b, s32 c)
+/* Page: two players are connected. "Do you want to send products or view
+ * your partner's catalog?": a box with the player's name and a catalog with
+ * the partner's. The box is chosen the first time, afterwards what was
+ * chosen last. The step watches for the partner's commands meanwhile. */
+extern "C" void ShowBoxChoice(CenterScene *scene, int show, int enter, int moving)
 {
-    if (c != 0)
+    if (moving != 0)
         return;
-    if (a != 0) {
-        SetTransferPromptEnabled(p, 1, 0);
-        SetTransferDialogText(p, GetMessageString(gMessageBank, 0x70011), 0);
-        *(P2 *)(p + 0x28d5c) = target_02205fa0.d0;
-        SetTransferSlotEnabled(p, 1, 1, 0);
-        *(P2 *)(p + 0x28d64) = target_02205fa0.c8;
-        SetTransferSlotEnabled(p, 2, 1, 0);
-        SetTransferSlotEnabled(p, 1, 1, 1);
-        SetTransferSlotEnabled(p, 2, 1, 1);
-        U8(0x25a8) = 1;
-        U8(0x2551) = 1;
-        U8(0x264c) &= ~0x80;
-        ShowTransferModePanelLayout(p, 0xb);
-        DrawSceneText_021fc840(p, target_022082b0);
-        U8(0x28d2c) = 1;
-        U32(0x28d30) = 0;
-        if (b != 0) {
-            ConfigureTransferSceneLayers(p, 1);
-            SetTransferSelectionPreview(p, 0, 1, 0);
-            U8(0x25ad) = 0;
-            U8(0x25ae) = 0;
-            U8(0x25af) = 0;
+    if (show != 0) {
+        SetSignalShown(scene, 1, 0);
+        ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x11)), 0);
+        scene->footerCallbacks[CENTER_BUTTON_BACK] = kAskEndConnection;
+        SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 0);
+        scene->footerCallbacks[CENTER_BUTTON_OK] = kOpenExchangeShelf;
+        SetFooterButton(scene, CENTER_BUTTON_OK, 1, 0);
+        SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 1);
+        SetFooterButton(scene, CENTER_BUTTON_OK, 1, 1);
+        scene->choosingBox = 1;
+        scene->saveIdle = 1;
+        scene->root.flags &= ~SCENE_CONTROL_LOCKED;
+        SetBoardScreen(scene, 0xb);
+        DrawCatalogOwner(scene, target_022082b0);
+        scene->dimmed = 1;
+        scene->brightness = 0;
+        if (enter != 0) {
+            SetTopScreen(scene, 1);
+            ShowCase(scene, 0, 1, 0);
+            scene->requestOpen = 0;
+            scene->partnerWasFirst = 0;
+            scene->tellRequestWasFirst = 0;
         }
-        U8(0x25a9) = 0;
-        ((VFn2 *)(*(u8 **)(p + 0x28c14)))[1](p + 0x28c00, 0);
-        DrawSceneText_02201974(p, target_021a2d5f, S16(0x101a8) - 0x1e, S16(0x101aa) - 8, 8, 1);
-        DrawSceneText_02201974(p, *(void **)(p + 0x39fb0), S16(0x10318) - 0x1b, S16(0x1031a) - 8, 8, 1);
-        QueueCanvasToVram(p + 0x28bd8, 0x16, 0x20);
-        ConfigureTransferPrompt(p, 1, 1, *(Pair *)(target_02204fa0 + 0x728));
-        StartTransferPromptAction(p, target_02206058);
+        scene->keepShelf = 0;
+        /* the names on the box and on the catalog */
+        ((ClearMethod *)scene->text28BD8.charCanvas.methods)[1](&scene->text28BD8.charCanvas, 0);
+        DrawBoardText(scene, target_021a2d5f, scene->choiceSprites[0].x - 0x1e,
+                               scene->choiceSprites[0].y - 8, 8, 1);
+        DrawBoardText(scene, (const char *)scene->partnerName, scene->choiceSprites[1].x - 0x1b,
+                               scene->choiceSprites[1].y - 8, 8, 1);
+        QueueCanvasToVram(&scene->text28BD8, 0x16, 0x20);
+        WatchLink(scene, 1, 1, kEndConnectionAfterLoss);
+        StartLinkStep(scene, kWatchPartnerAtBoxChoice);
     } else {
-        U8(0x25a8) = 0;
-        if (b == 0) {
-            ShowTransferModePanelLayout(p, 3);
-            ConfigureTransferSceneLayers(p, 1);
-            CloseTransferDialog(p, 0);
+        scene->choosingBox = 0;
+        if (enter == 0) {
+            SetBoardScreen(scene, 3);
+            SetTopScreen(scene, 1);
+            CloseLink(scene, 0);
         }
     }
-    SetThreeControlsVisibility(p, (a == 0 && b == 0) ? 1 : 0);
-    if (a != 0)
-        SetControlVisibility(p + 0x6cc4, 1);
-    SetControlVisibility(p + 0x10194, a);
-    SetControlVisibility((u8 *)&((Obj1 *)(p + 0x10194))[1], a);
-    UpdateTransferChoiceWidgets(p, p + 0x10194, 0, 1);
-    UpdateTransferChoiceWidgets(p, (u8 *)&((Obj1 *)(p + 0x10194))[1], 0, 1);
-    if (a != 0) {
-        if (b != 0)
-            U8(0x25aa) = 1;
-        if (U8(0x25aa) != 0) {
-            U8(0x25aa) = 0;
-            SetTransferToggleState(p, p + 0x10194, 1);
+    ShowBoardLists(scene, (show == 0 && enter == 0) ? 1 : 0);
+    if (show != 0)
+        SetControlVisibility(&scene->paperList, 1);
+    SetControlVisibility(BOX_SEND, show);
+    SetControlVisibility(BOX_VIEW, show);
+    HighlightControl(scene, BOX_SEND, 0, 1);
+    HighlightControl(scene, BOX_VIEW, 0, 1);
+    if (show != 0) {
+        if (enter != 0)
+            scene->sending = 1;
+        if (scene->sending != 0) {
+            scene->sending = 0;                /* so that the choice below is a change */
+            SetSendingBox(scene, BOX_SEND, 1);
         } else {
-            U8(0x25aa) = 1;
-            SetTransferToggleState(p, (u8 *)&((Obj1 *)(p + 0x10194))[1], 0);
+            scene->sending = 1;
+            SetSendingBox(scene, BOX_VIEW, 0);
         }
     }
 }

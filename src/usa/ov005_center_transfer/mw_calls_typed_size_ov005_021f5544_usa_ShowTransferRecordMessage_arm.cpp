@@ -1,48 +1,33 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowTransferRecordMessage ov005_021f5544_usa_ShowTransferRecordMessage
-#define SetControlVisibility target_0200ea20
-#define SetPromptLayout target_02038880
-#define ShowPromptPair target_0203812c
+#define OpenStoreSortWindow ov005_021f5544_usa_ShowTransferRecordMessage
 #define gNoCallback target_020bfc00
-#define UpdateTransferChoiceWidgets target_02201a5c
-#define SetSpriteAnimationIndex target_0200aa2c
-#define SetTransferWidgetAnimations target_022025a8
-#define MoveTransferPromptCursor target_022026f8
-#define SetTransferRecordActionButtons target_021f5a68
-#define ShowPromptSingleB target_02038600
-#define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define SetControlVisibility target_0200ea20
+#define ShowPromptPair target_0203812c
+#define SetPromptLayout target_02038880
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef MemberCallbackRecord CB;
-typedef unsigned char u8;
-struct Store {
-  u8 pad[0xf64];
-  u8 list[0xb10];
-};
+#include "wwdiy/center.h"
 extern "C" {
-extern Store *target_021a2b90;
-extern CB target_02204fa0[];
-void UpdateTransferChoiceWidgets(u8 *, void *, int, int), SetSpriteAnimationIndex(void *, short),
-    target_021f5544(u8 *, int, CB), SetControlVisibility(void *, int),
-    SetTransferWidgetAnimations(u8 *, int), MoveTransferPromptCursor(u8 *, void *, int),
-    SetTransferRecordActionButtons(u8 *, int);
+extern SceneCallback gNoCallback, gCenterSteps[];
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+void SetControlVisibility(void *, int),
+    ShowPromptPair(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
+                   SceneCallback, SceneCallback),
+    SetPromptLayout(CenterScene *, int x, int y, int width, int height, int textX, int textY,
+                    int textWidth, int textHeight, void *frame, int message, int firstTile, int,
+                    int, int, int openSound, int closeSound);
 }
-extern "C" {
-void ShowPromptSingleB(u8 *, CB, CB),
-    SetPromptLayout(u8 *, int, int, int, int, int, int, int, int, void *, int,
-                    int, int, int, int, int, int);
-}
-#include "generated/prompt_positions.h"
-extern "C" void ShowPromptPair(u8 *, u8 *, CB, CB, CB, CB);
 
-extern "C" void ShowTransferRecordMessage(u8 *s, int message,
-                                                             CB next) {
-  SetPromptLayout(s, 4, 4, 24, 15, 5, 5, 22, 13, s + 0x28b4c,
-                  GetMessageString(gMessageBank, message), 256, 4, 0, 2, 11,
-                  12);
-  CB cb = target_02204fa0[443];
-  cb.encodedThisAdjustment -= 112;
-  ShowPromptPair(s, s + 0x18634, next, cb, gNoCallback, gNoCallback);
-  SetControlVisibility(s + 0x1870c, 0);
+/* Opens the sorting window with the title `message` and the buttons OK
+ * (`ok`) and cancel over the store's shelves. */
+extern "C" void OpenStoreSortWindow(CenterScene *scene, int message, SceneCallback ok) {
+    SetPromptLayout(scene, 4, 4, 24, 15, 5, 5, 22, 13, &scene->baseWindow1,
+                    GetMessageString(gMessageBank, message), 256, 4, 0, 2, MENU_PROMPT_OPEN_SOUND,
+                    MENU_PROMPT_CLOSE_SOUND);
+    SceneCallback cancel = gCenterSteps[CENTER_STEP_ENABLE_STORE_SHELF_BUTTONS_2];
+    cancel.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptPair(scene, &scene->sortList, ok, cancel, gNoCallback, gNoCallback);
+    SetControlVisibility(&scene->sortRowList, 0);
 }

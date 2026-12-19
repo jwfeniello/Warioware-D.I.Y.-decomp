@@ -1,20 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartPendingTransferPromptAction ov005_021fc0dc_usa_StartPendingTransferPromptAction
-#define SetTransferPromptCallback target_021fc004
+#define StartPlainStep ov005_021fc0dc_usa_StartPendingTransferPromptAction
+#define SetCenterStep target_021fc004
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[];
-void SetTransferPromptCallback(u8 *, int, MemberCallbackRecord);
+extern SceneCallback gCenterSteps[];
+void SetCenterStep(CenterScene *, int, SceneCallback);
 }
 
-extern "C" void
-StartPendingTransferPromptAction(u8 *s,
-                                                    MemberCallbackRecord cb) {
-  MemberCallbackRecord action = target_02204fa0[81];
-  action.encodedThisAdjustment -= 112;
-  SetTransferPromptCallback(s, 1, action);
-  *(MemberCallbackRecord *)(s + 0x2588) = cb;
-  *(int *)(s + 0x2534) = 0;
+/* Starts the plain kind of step: `action` becomes requestStep and runs every
+ * frame, except while a product is being loaded or the pack thread works,
+ * until it clears itself. StartLinkStep and StartWifiStep also stop for
+ * errors of the wireless link or of Nintendo WFC. */
+extern "C" void StartPlainStep(CenterScene *scene, SceneCallback action) {
+  SceneCallback step = gCenterSteps[81] /* RunPlainStep */;
+  step.adjust -= SCENE_CALLBACK_ADJUST;
+  SetCenterStep(scene, 1, step);
+  scene->requestStep = action;
+  scene->timer = 0;
 }

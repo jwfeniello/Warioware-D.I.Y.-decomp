@@ -1,19 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferPromptIfReady ov005_021ecc04_usa_OpenTransferPromptIfReady
+#define UpdateCrateFriendPage ov005_021ecc04_usa_OpenTransferPromptIfReady
 #define gNoCallback target_020bfc00
-#define TryOpenTransferPrompt target_022005a0
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
+#define ShowWifiErrorWhenClosed target_022005a0
+#define CanRunStep target_021fc1d8
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/center.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
-extern Callback gNoCallback, target_02205380;
-int TryOpenTransferPrompt(u8 *, Callback, Callback);
-int MarkTransferPromptRequestAndCheckIdle(u8 *);
+extern Callback gNoCallback;
+extern Callback gCenterStepLeaveCrateFriendsOffline;
+int ShowWifiErrorWhenClosed(CenterScene *, Callback offline, Callback retry);
+int CanRunStep(CenterScene *);
 }
 
-extern "C" void OpenTransferPromptIfReady(u8 *s) {
-  if (MarkTransferPromptRequestAndCheckIdle(s))
-    TryOpenTransferPrompt(s, target_02205380, gNoCallback);
+/* Step of the friends' page: only watches the connection; when it is lost
+ * the error window shows and the page is left. */
+extern "C" void UpdateCrateFriendPage(CenterScene *scene) {
+    if (CanRunStep(scene))
+        ShowWifiErrorWhenClosed(scene, gCenterStepLeaveCrateFriendsOffline, gNoCallback);
 }

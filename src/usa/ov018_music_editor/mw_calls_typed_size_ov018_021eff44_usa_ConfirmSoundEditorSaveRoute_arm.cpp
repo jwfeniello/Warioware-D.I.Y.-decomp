@@ -3,6 +3,7 @@
 #define gArrangementOwnSong target_021a2bf8
 #define gMusicSong target_021a2c1c
 #define gArrangementHighlightedSlot target_021a2bf4
+#define gArrangementCallbacks target_0220a244
 #define StartDisplayFade target_02012198
 #define SetBgLayersVisibility_021f4430 target_021f4430
 #define gSaveWorkBuffer target_021a5d24
@@ -29,7 +30,7 @@ struct SceneClass : SceneBase0, SceneBase38 {};
 typedef void (SceneClass::*Action)();
 typedef void (SceneBase38::*Binding)();
 extern "C" {
-extern Action target_0220a244[];
+extern Action gArrangementCallbacks[];
 extern u8 target_021a2b75; /* probably the track copy mode */
 extern u8 target_021a2b6b;
 extern MusicSong *gArrangementOwnSong; /* own song, saved by BeginSoundSelection */
@@ -60,7 +61,7 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
   if (target_021a2b75) {
     StartDisplayFade(scene->listControl, 2, 16, 1, 1);
     *(Binding *)&((MusicListControl *)scene->listControl)->callback =
-        static_cast<Binding>(target_0220a244[59]);
+        static_cast<Binding>(gArrangementCallbacks[59]);
     scene->listA834.flags &= ~128;
     SetBgLayersVisibility_021f4430(scene, 16);
     target_021a2be4 = gArrangementHighlightedSlot;
@@ -69,7 +70,7 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
   if (scene->otherSongShown) {
     StartDisplayFade(scene->listControl, 2, 16, 1, 1);
     *(Binding *)&((MusicListControl *)scene->listControl)->callback =
-        static_cast<Binding>(target_0220a244[13]);
+        static_cast<Binding>(gArrangementCallbacks[13]);
     scene->listA834.flags &= ~128;
     SetBgLayersVisibility_021f4430(scene, 16);
     gMusicImportPattern = gArrangementHighlightedSlot;
@@ -84,6 +85,6 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
   target_021a2b6b = 0;
   InitBlankRecord(gSaveWorkBuffer);
   StartMotionDelay(&scene->vtable38, 32);
-  *(Binding *)&scene->callbackEC = static_cast<Binding>(target_0220a244[27]);
+  *(Binding *)&scene->callbackEC = static_cast<Binding>(gArrangementCallbacks[27]);
   StartDisplayFade(scene->listControl, 2, 16, 1, 1);
 }

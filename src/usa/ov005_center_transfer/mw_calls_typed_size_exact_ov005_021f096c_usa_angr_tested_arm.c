@@ -1,25 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetTransferRecordColumnPtr ov005_021f096c_usa_angr
+#define GetWeeklySortKey ov005_021f096c_usa_angr
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
-typedef struct st_21f096c_0 {
-    char padding_0[5576];
-    unsigned int field_15c8;
-} st_21f096c_0;
+#include "wwdiy/center.h"
+extern CenterWork *gCenterWork;
 
-typedef struct Z { char pad[0x100]; int f; } Z;
-extern st_21f096c_0 *target_021a2b90;
+/* The width of the columns before this one, read as a member's address: the
+ * compiler then keeps it as a constant of its own. */
+typedef struct KeyColumn { char before[0x100]; int column; } KeyColumn;
 
-unsigned int GetTransferRecordColumnPtr(unsigned int a0, unsigned int a1)
+/* The sort key (4 words) of weekly game `index`; the column is aligned to
+ * 4 bytes. */
+unsigned int GetWeeklySortKey(CenterScene *scene, unsigned int index)
 {
-    st_21f096c_0 *g = target_021a2b90;
-    Z *z = 0;
-    u32 p;
-    p = (u32)&z->f;
-    a1 = p * g->field_15c8 + a1 * 16;
-    p = (u32)((u8 *)g + 0x1e58) + a1;
-    if (p & 3)
-        p += (4 - p) & 3;
-    return p;
+    CenterWork *work = gCenterWork;
+    KeyColumn *layout = 0;
+    unsigned int key;
+    key = (unsigned int)&layout->column;
+    index = key * work->store.weeklyCount + index * 16;
+    key = (unsigned int)work->store.weeklyData + index;
+    if (key & 3)
+        key += (4 - key) & 3;
+    return key;
 }

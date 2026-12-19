@@ -1,31 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SortAndRefreshTransferRecordColumn ov005_021f5310_usa_SetTransferRecordOrder_v0
+#define SortStoreGames ov005_021f5310_usa_SetTransferRecordOrder_v0
 #define SetSpriteAnimationIndex target_0200aa2c
-#define GetTransferRecordColumnPtr target_021f096c
-#define GetTransferColumn0AC8 target_021f0ac8
-#define SortTransferRecordsByKey target_021f543c
-#define RefreshTransferRecordList target_021f43c0
+#define GetWeeklySortKey target_021f096c
+#define GetBigNameSortKey target_021f0ac8
+#define SortStoreGamesByKey target_021f543c
+#define SelectStoreCell target_021f43c0
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef MemberCallbackRecord CB;typedef unsigned char u8;
-struct List{int state;u8 pad4[0x24];int selected;int order;u8 pad30[8];int count;u8 slots[100];};
-struct Store{u8 pad[0xf64];List list;};
-extern "C"{extern Store*target_021a2b90;void SetSpriteAnimationIndex(void*,short);}
-extern "C"{void*GetTransferRecordColumnPtr(u8*,int),*GetTransferColumn0AC8(u8*,int);void SortTransferRecordsByKey(u8*,void*),RefreshTransferRecordList(u8*,int);}
+#include "wwdiy/center.h"
+extern "C" {
+extern CenterWork *gCenterWork;
+void SetSpriteAnimationIndex(void *, short);
+void *GetWeeklySortKey(CenterScene *, int), *GetBigNameSortKey(CenterScene *, int);
+void SortStoreGamesByKey(CenterScene *, void *keys), SelectStoreCell(CenterScene *, int);
+}
 
-extern "C" void SortAndRefreshTransferRecordColumn(u8*s,int order){
-  Store*g=target_021a2b90;List*p=&g->list;
-  p->selected=p->order=order;
-  int selected=target_021a2b90->list.selected;
-  short anim=selected+84;
-  if(target_021a2b90->list.state==1&&selected==2)anim=87;
-  {void* argument0=s+0x12984;SetSpriteAnimationIndex(argument0,anim);}
-  if(*(volatile int*)&target_021a2b90->list.state==2)order=1;
-  switch(order){
-  case 0:for(u8 i=0;i<target_021a2b90->list.count;++i)target_021a2b90->list.slots[i]=target_021a2b90->list.count-1-i;break;
-  case 1:for(u8 i=0;i<100;++i)target_021a2b90->list.slots[i]=i;break;
-  case 2:SortTransferRecordsByKey(s,target_021a2b90->list.state==0?GetTransferRecordColumnPtr(s,0):GetTransferColumn0AC8(s,0));break;
-  }
-  RefreshTransferRecordList(s,-1);
-  s[0x25dc]=1;
+/* Sorts the open shelf and shows the order's name ("Newest", "Oldest", "By
+ * Title", or "Big Name" for names on that shelf). The themes stay in the
+ * order of their list. */
+extern "C" void SortStoreGames(CenterScene *scene, int sort) {
+    CenterWork *work = gCenterWork;
+    CenterStore *store = &work->store;
+    store->sort = store->sortChoice = sort;
+    int shown = gCenterWork->store.sort;
+    short animation = shown + 84;
+    if (gCenterWork->store.tab == CENTER_TAB_BIG_NAMES && shown == CENTER_SORT_NAME)
+        animation = 87;
+    {
+        void *image = scene->storeSprites[CENTER_STORE_SORT_NAME].image;
+        SetSpriteAnimationIndex(image, animation);
+    }
+    if (*(volatile int *)&gCenterWork->store.tab == CENTER_TAB_THEMES)
+        sort = CENTER_SORT_LISTED;
+    switch (sort) {
+    case CENTER_SORT_REVERSED:
+        for (u8 i = 0; i < gCenterWork->store.itemCount; ++i)
+            gCenterWork->store.order[i] = gCenterWork->store.itemCount - 1 - i;
+        break;
+    case CENTER_SORT_LISTED:
+        for (u8 i = 0; i < CENTER_WEEKLY_GAMES; ++i)
+            gCenterWork->store.order[i] = i;
+        break;
+    case CENTER_SORT_NAME:
+        SortStoreGamesByKey(scene, gCenterWork->store.tab == CENTER_TAB_WEEKLY
+                                            ? GetWeeklySortKey(scene, 0)
+                                            : GetBigNameSortKey(scene, 0));
+        break;
+    }
+    SelectStoreCell(scene, -1);
+    scene->storeListDirty = 1;
 }

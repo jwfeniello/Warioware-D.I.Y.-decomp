@@ -1,71 +1,76 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallConfigureTransferCallbacksAndReset ov005_021e7a1c_usa_m2c
-#define StartTransferPromptMode4 ov005_021e79d8_usa_m2c
-#define InitTransferSceneControls ov005_021e71cc_usa_m2c
-#define ResumeTransferSceneIfInactive ov005_021e76d0_usa_m2c
-#define UpdateTransferSelectionPreviewControlsMode2 ov005_021e65fc_usa_m2c
-#define CallConfigureSceneCallbacks_021e6860 ov005_021e7564_usa_m2c
-#define ConfigureSceneCallbacks_021e6860 target_021e6860
-#define UpdateTransferSelectionPreviewControls target_021e660c
-#define ConfigureSceneCallbacks_021e67f0 target_021e67f0
-#define ConfigureTransferCallbacksAndReset target_021e7a48
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define StartTransferPromptAction target_021fc26c
-#define ResetControlCallbackState target_021fce5c
-#define RequestTransferChannelItem target_021ff748
-#define IsTransferWidgetInactive target_02202b90
+#define ReturnToShelfAfterGiving ov005_021e7a1c_usa_m2c
+#define RefuseRequest ov005_021e79d8_usa_m2c
+#define ReopenExchangeShelf ov005_021e71cc_usa_m2c
+#define ShowRequestedProduct ov005_021e76d0_usa_m2c
+#define SelectComicsTab ov005_021e65fc_usa_m2c
+#define ResumeExchangeShelfStep ov005_021e7564_usa_m2c
+#define ResumeExchangeShelf target_021e6860
+#define gCenterStepWaitForRefusalSent target_02205eb8
+#define gCenterStepStartRequestQuestion target_02205ef0
+#define ChangeShelfTab target_021e660c
+#define FadeFromShelf target_021e67f0
+#define FadeBackToShelf target_021e7a48
+#define IsWindowClosed target_02202b90
+#define SendLinkCommand target_021ff748
+#define StartLinkStep target_021fc26c
+#define SetTopScreen target_021fa5b0
+#define RememberShelfSelection target_021fce5c
+#define OpenShelf target_021fcbf4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
- UpdateTransferSelectionPreviewControls();
- ConfigureSceneCallbacks_021e67f0();
- ConfigureSceneCallbacks_021e6860();
- ConfigureTransferCallbacksAndReset();
- ConfigureTransferSceneLayers();
- StartTransferPromptAction();
- target_021fcbf4();
- ResetControlCallbackState();
- RequestTransferChannelItem();
-extern M2C_UNK target_02205eb8;
-extern M2C_UNK target_02205ef0;
-s32 IsTransferWidgetInactive();
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepWaitForRefusalSent;
+extern SceneCallback gCenterStepStartRequestQuestion;
+#define kWaitForRefusalSent gCenterStepWaitForRefusalSent  /* 021e7a28 */
+#define kStartRequestQuestion gCenterStepStartRequestQuestion  /* 021e7710 */
+ ChangeShelfTab();
+ FadeFromShelf();
+ ResumeExchangeShelf();
+ FadeBackToShelf();
+int IsWindowClosed();
 
-void CallConfigureTransferCallbacksAndReset(void) {
-    ConfigureTransferCallbacksAndReset();
+/* Thin steps and button handlers of the exchange. */
+
+/* "Transmitting..." closed after a product given on request. */
+void ReturnToShelfAfterGiving(void) {
+    FadeBackToShelf();
 }
 
-void StartTransferPromptMode4(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x25DE) = 1;
-    RequestTransferChannelItem(arg0, 4);
-    M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) | 0x80);
-    StartTransferPromptAction(arg0, M2C_FIELD(&target_02205eb8, s32 *, 0), M2C_FIELD(&target_02205eb8, s32 *, 4));
+/* "Send {11}?" answered no: refuses the partner's request. */
+void RefuseRequest(CenterScene *scene) {
+    scene->shelfActive = 1;
+    SendLinkCommand(scene, CENTER_LINK_NO);
+    scene->root.flags |= SCENE_CONTROL_LOCKED;
+    StartLinkStep(scene, kWaitForRefusalSent);
 }
 
-void InitTransferSceneControls(void *arg0) {
-    ConfigureTransferSceneLayers(arg0, 1);
-    ResetControlCallbackState(arg0);
-    target_021fcbf4(arg0, 0, M2C_FIELD(arg0, u8 *, 0x25AA), M2C_FIELD(arg0, s32 *, 0x25D0), M2C_FIELD(arg0, s32 *, 0x25D4));
-    ConfigureSceneCallbacks_021e6860(arg0);
+/* The delivery has left the top screen: shows the room and the shelf as it
+ * was again. */
+void ReopenExchangeShelf(CenterScene *scene) {
+    SetTopScreen(scene, 1);
+    RememberShelfSelection(scene);
+    OpenShelf(scene, 0, scene->sending, scene->shelfKind, scene->shelfSlot);
+    ResumeExchangeShelf(scene);
 }
 
-void ResumeTransferSceneIfInactive(void *arg0) {
-    if (IsTransferWidgetInactive() == 0) {
+/* Step: the product wanted is loaded and no window is open any more; fades
+ * to the shelf that shows it. */
+void ShowRequestedProduct(CenterScene *scene) {
+    if (IsWindowClosed(scene) == 0) {
         return;
     }
-    M2C_FIELD(arg0, u8 *, 0x264C) = (u8) (M2C_FIELD(arg0, u8 *, 0x264C) & ~0x80);
-    ConfigureSceneCallbacks_021e67f0(arg0, M2C_FIELD(&target_02205ef0, s32 *, 0), M2C_FIELD(&target_02205ef0, s32 *, 4));
+    scene->root.flags &= ~SCENE_CONTROL_LOCKED;
+    FadeFromShelf(scene, kStartRequestQuestion);
 }
 
-void UpdateTransferSelectionPreviewControlsMode2(void *arg0, s32 arg1) {
-    UpdateTransferSelectionPreviewControls(arg0, arg1, 2);
+/* The tab "Comics". */
+void SelectComicsTab(CenterScene *scene, int tab) {
+    ChangeShelfTab(scene, tab, SAVE_KIND_COMIC);
 }
 
-void CallConfigureSceneCallbacks_021e6860(void) {
-    ConfigureSceneCallbacks_021e6860();
+/* "You couldn't receive {11}." closed. */
+void ResumeExchangeShelfStep(void) {
+    ResumeExchangeShelf();
 }
-

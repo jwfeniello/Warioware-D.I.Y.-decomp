@@ -1,31 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupTransferButtonSprite ov005_022017e8_usa_m2c_globals_sweep_sp2p4_natural
+#define LoadCenterSprite ov005_022017e8_usa_m2c_globals_sweep_sp2p4_natural
 #define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/center_exchange.h"
 typedef unsigned short u16;
 typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+/* Per sprite set: its file name (CenterOT ...), the tile where its graphics
+ * start and its VRAM target. */
+typedef struct SpriteSetPlace {
+    const char *name;
+    u16 firstTile;
+    s16 target;
+} SpriteSetPlace;
+#define gSpriteSetPlaces target_02203aac
+extern SpriteSetPlace gSpriteSetPlaces[];
+void AddDisplayChild(void *list, void *child);
+void SetSpriteAnimParams(void *, int cells, int animations, int firstTile);
 
-extern u8 target_02203aac[];
-void AddDisplayChild(void *, void *);
-void SetSpriteAnimParams(void *, s32, s32, s32);
+/* Gives a sprite the graphics of one of the six sprite sets (enum
+ * CenterSpriteSetIndex) and attaches it to `list`, if one is given. */
+void LoadCenterSprite(CenterScene *scene, int set, MenuSprite *sprite, void *list) {
+    CenterScene *shifted;              /* the scene moved by `set` sets, so that [0] is the set */
+    SpriteSetPlace *place;
 
-void SetupTransferButtonSprite(void *arg0, s32 arg1, void *arg2, void *arg3) {
-    void *temp_r0;
-    void *temp_r4;
-
-    temp_r0 = arg0 + (arg1 * 0x10);
-    temp_r4 = target_02203aac + (arg1 * 8);
-    SetSpriteAnimParams(arg2, M2C_FIELD(temp_r0, s32 *, 0x24D0), M2C_FIELD(temp_r0, s32 *, 0x24D4), (s32) M2C_FIELD(temp_r4, u16 *, 4));
-    M2C_FIELD(arg2, s16 *, 0x16C) = (s16) (M2C_FIELD(temp_r4, s16 *, 6) | 8);
-    if (arg3 == NULL) {
+    shifted = (void *) scene + (set * (int) sizeof(CenterSpriteSet));
+    place = &gSpriteSetPlaces[set];
+    SetSpriteAnimParams(sprite, shifted->spriteSets[0].cells, shifted->spriteSets[0].animations, (int) place->firstTile);
+    sprite->target = (s16) (place->target | 8);
+    if (list == 0) {
         return;
     }
-    AddDisplayChild(arg3, arg2);
+    AddDisplayChild(list, sprite);
 }
-

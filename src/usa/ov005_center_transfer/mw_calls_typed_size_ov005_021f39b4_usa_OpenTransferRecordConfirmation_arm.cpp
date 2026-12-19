@@ -1,50 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferRecordConfirmation ov005_021f39b4_usa_OpenTransferRecordConfirmation
-#define UpdateTransferChoiceWidgets target_02201a5c
+#define PressThemeDetails ov005_021f39b4_usa_OpenTransferRecordConfirmation
+#define HighlightControl target_02201a5c
 #define SetControlVisibility target_0200ea20
-#define SetTransferRecordActionButtons target_021f5a68
+#define SetStoreShelfButtons target_021f5a68
 #define ShowPromptSingleB target_02038600
 #define SetPromptLayout target_02038880
-#define SetSpriteAnimationIndex target_0200aa2c
-#define ShowTransferRecordMessage target_021f5544
-#define SetTransferWidgetAnimations target_022025a8
-#define MoveTransferPromptCursor target_022026f8
 /* NAMES END */
-#include "generated/member_callback.h"
-typedef MemberCallbackRecord CB;
-typedef unsigned char u8;
-struct Store {
-  u8 pad[0xf64];
-  u8 list[0xb10];
-};
+#include "wwdiy/center.h"
 extern "C" {
-extern Store *target_021a2b90;
-extern CB target_02204fa0[];
-void UpdateTransferChoiceWidgets(u8 *, void *, int, int), SetSpriteAnimationIndex(void *, short),
-    ShowTransferRecordMessage(u8 *, int, CB), SetControlVisibility(void *, int),
-    SetTransferWidgetAnimations(u8 *, int), MoveTransferPromptCursor(u8 *, void *, int),
-    SetTransferRecordActionButtons(u8 *, int);
-}
-extern "C" {
-void ShowPromptSingleB(u8 *, CB, CB),
-    SetPromptLayout(u8 *, int, int, int, int, int, int, int, int, void *, int,
-                    int, int, int, int, int, int);
+extern SceneCallback gCenterSteps[];
+void HighlightControl(CenterScene *, void *, int pressed, int), SetControlVisibility(void *, int),
+    SetStoreShelfButtons(CenterScene *, int);
+/* The size of the window and of its text in tiles, the frame, the message,
+ * the first tile, where the text starts, the sounds. */
+void ShowPromptSingleB(CenterScene *, SceneCallback onClose, SceneCallback onOpen),
+    SetPromptLayout(CenterScene *, int x, int y, int width, int height, int textX, int textY,
+                    int textWidth, int textHeight, void *frame, int message, int firstTile, int,
+                    int, int, int openSound, int closeSound);
 }
 
-extern "C" void OpenTransferRecordConfirmation(u8 *s,
-                                                                  void *w) {
-  CB yes, no;
-  UpdateTransferChoiceWidgets(s, w, 1, 1);
-  SetPromptLayout(s, 1, 7, 30, 16, 0, 0, 0, 0, s + 0x28b4c, 0, 256, 4, 0, 2, 11,
-                  12);
-  no = target_02204fa0[438];
-  no.encodedThisAdjustment -= 112;
-  yes = target_02204fa0[435];
-  yes.encodedThisAdjustment -= 112;
-  ShowPromptSingleB(s, yes, no);
-  CB cb = target_02204fa0[440];
-  cb.encodedThisAdjustment -= 112;
-  *(CB *)(s + 0x180) = cb;
-  SetControlVisibility(s + 0x1870c, 0);
-  SetTransferRecordActionButtons(s, 0);
+/* "Details" on the theme shelf: opens a window with the theme's text and
+ * dates (ShowThemeDetails draws it once it is open). */
+extern "C" void PressThemeDetails(CenterScene *scene, MenuSprite *button) {
+    SceneCallback onClose, onOpen;
+    HighlightControl(scene, button, 1, 1);
+    SetPromptLayout(scene, 1, 7, 30, 16, 0, 0, 0, 0, &scene->baseWindow1, 0, 256, 4, 0, 2,
+                    MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND);
+    onOpen = gCenterSteps[CENTER_STEP_SHOW_THEME_DETAILS];
+    onOpen.adjust -= SCENE_CALLBACK_ADJUST;
+    onClose = gCenterSteps[CENTER_STEP_ENABLE_STORE_SHELF_BUTTONS];
+    onClose.adjust -= SCENE_CALLBACK_ADJUST;
+    ShowPromptSingleB(scene, onClose, onOpen);
+    SceneCallback confirm = gCenterSteps[CENTER_STEP_HIDE_THEME_DETAILS];
+    confirm.adjust -= SCENE_CALLBACK_ADJUST;
+    scene->base.confirmFirst = confirm;
+    SetControlVisibility(&scene->sortRowList, 0);
+    SetStoreShelfButtons(scene, 0);
 }

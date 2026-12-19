@@ -1,27 +1,22 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define QueueTransferBufferSend ov005_021e8d68_usa_m2c_composed
-#define QueueTransferChannelItem target_021ff694
-#define GetTransferBuffer_02202904 target_02202904
+#define ReceiveWiiProduct ov005_021e8d68_usa_m2c_composed
+#define GetReceiveBuffer target_02202904
+#define ReceiveFromPartner target_021ff694
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK QueueTransferChannelItem();
-extern M2C_UNK target_02205fa0;
-s32 GetTransferBuffer_02202904();
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kCheckWiiProduct gCenterSteps2[127]  /* 021e8dcc */
+int GetReceiveBuffer();
 
-void QueueTransferBufferSend(void *arg0) {
+/* Step: receives the Wii's product into the transfer buffer. */
+void ReceiveWiiProduct(CenterScene *scene) {
     struct {
-        s32 sp0;
-    } frame;
+        int size;
+    } frame;                                   /* a struct: a plain int is placed differently */
 
-    frame.sp0 = 0;
-    QueueTransferChannelItem(arg0, 0, GetTransferBuffer_02202904(arg0, M2C_FIELD(arg0, s32 *, 0x25B8), &frame.sp0), frame.sp0);
-    M2C_FIELD(arg0, s32 *, 0x2614) = frame.sp0;
-    M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x3f8);
+    frame.size = 0;
+    ReceiveFromPartner(scene, 0, (void *)GetReceiveBuffer(scene, scene->productKind, &frame.size), frame.size);
+    scene->deliveryTotal = frame.size;
+    scene->requestStep = kCheckWiiProduct;
 }
-

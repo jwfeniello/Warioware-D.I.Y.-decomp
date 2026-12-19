@@ -1,35 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenTransferModePrompt ov005_021e49f4_usa_OpenTransferModePrompt
-#define SetTransferSlotEnabled target_0220185c
-#define OpenMenuResultDialog target_021e4ba4
-#define ShowTransferModePanelLayout target_021fa784
-#define HideTransferPromptAndRestart target_021fbd50
+#define ConfirmConnectMenu ov005_021e49f4_usa_OpenTransferModePrompt
+#define SearchForWii target_021e4ba4
+#define SetFooterButton target_0220185c
+#define SetBoardScreen target_021fa784
+#define SlideToPage target_021fbd50
 /* NAMES END */
-typedef unsigned char u8;
-class Scene;
-typedef void (Scene::*Callback)();
-extern "C" {
-extern Callback target_02205fa0[], target_02204fa0[];
-void OpenMenuResultDialog(u8 *), ShowTransferModePanelLayout(u8 *, int),
-    SetTransferSlotEnabled(u8 *, int, int, int),
-    HideTransferPromptAndRestart(u8 *, int, Callback, int);
-}
+#include "wwdiy/center_calls.h"
 
-extern "C" void OpenTransferModePrompt(u8 *s) {
-  Callback next = target_02205fa0[58];
-  switch (*(int *)(s + 0x25e4)) {
-  case 0:
-    OpenMenuResultDialog(s);
+/* The entries of gCenterSteps used here, with the routine's address. */
+#define kShowConnectMenu gCenterSteps2[58]  /* 021e4690 */
+#define kShowPartnerList gCenterSteps2[57]  /* 021e527c */
+#define kShowWfcMenu gCenterSteps[245]  /* 021ea2b8 */
+extern "C" void SearchForWii(CenterScene *);
+
+/* "OK" of the first menu: searches for a Wii, or slides to the partner list
+ * (DS) or the Wi-Fi menu. */
+extern "C" void ConfirmConnectMenu(CenterScene *scene) {
+  SceneCallback page = kShowConnectMenu;
+  switch (scene->connection) {
+  case CENTER_CONNECTION_WII:
+    SearchForWii(scene);
     return;
-  case 1:
-    next = target_02205fa0[57];
+  case CENTER_CONNECTION_DS:
+    page = kShowPartnerList;
     break;
-  case 2:
-    next = target_02204fa0[245];
+  case CENTER_CONNECTION_WFC:
+    page = kShowWfcMenu;
     break;
   }
-  ShowTransferModePanelLayout(s, 2);
-  SetTransferSlotEnabled(s, 0, 0, 0);
-  SetTransferSlotEnabled(s, 12, 0, 0);
-  HideTransferPromptAndRestart(s, 0, next, 1);
+  SetBoardScreen(scene, 2);
+  SetFooterButton(scene, CENTER_BUTTON_LEAVE, 0, 0);
+  SetFooterButton(scene, CENTER_BUTTON_NOTICE, 0, 0);
+  SlideToPage(scene, 0, page, 1);
 }

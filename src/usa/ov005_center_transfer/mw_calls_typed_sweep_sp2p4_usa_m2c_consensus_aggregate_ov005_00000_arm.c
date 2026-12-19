@@ -1,299 +1,209 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructTransferPanelState ov005_021def48_usa_m2c_consensus_sweep_sp2p4_aggregate
-#define DestructTransferScene ov005_021dfbe0_usa_m2c_consensus_sweep_sp2p4_this_all
-#define DeletingDestructTransferScene ov005_021e026c_usa_m2c_consensus_sweep_sp2p4_this_all
-#define DestructSprite target_02012898
-#define DestroyArray target_020b6020
+#define ConstructCenterLink ov005_021def48_usa_m2c_consensus_sweep_sp2p4_aggregate
+#define DestructCenterScene ov005_021dfbe0_usa_m2c_consensus_sweep_sp2p4_this_all
+#define DeletingDestructCenterScene ov005_021e026c_usa_m2c_consensus_sweep_sp2p4_this_all
 #define DestructDisplayContainerBase target_02011b80
 #define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
+#define DestructSprite target_02012898
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
+#define DestroyArray target_020b6020
 #define DestructSavingWindow target_0203a420
-#define DestructShelfMedia target_0203d6e4
+#define ConstructCenterSender target_021defa8
+#define ConstructCenterReceiver target_021defd8
 #define OperatorDelete_02002878 target_02002878
 #define DestructShelf target_0203d70c
 #define DestructCase target_0204094c
+#define gNoCallback target_020bfc00
+#define gCenterVtables target_02206464
+#define gCenterVtable target_02206e84
+#define gCenterControlVtable target_02206ee4
+#define gCenterTaskVtable target_02206f54
+#define DestructShelfMedia target_0203d6e4
 #define FreeTextStringBuffer target_0200c05c
 #define DestructSceneBase target_0203553c
-#define ConstructTransferChannelA target_021defa8
-#define ConstructTransferChannelB target_021defd8
-#define DestroyTransferChannelMembers target_021dfb78
-#define ShutdownTransferScene target_021e0900
-#define gNoCallback target_020bfc00
+#define DestructCenterLink target_021dfb78
+#define ShutDownCenterScene target_021e0900
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/center.h"
+/* The Center's destructors and the constructor of its link. */
 
-typedef struct { u32 word[2]; } Copy2;
-M2C_UNK ** DestructDisplayContainerBase(M2C_UNK **);
-M2C_UNK ** DestructShelf(M2C_UNK **);
-M2C_UNK ** DestructCase(M2C_UNK **);
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02206464;
-extern M2C_UNK target_02206e84;
-extern M2C_UNK target_02206ee4;
-extern M2C_UNK target_02206f54;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
-s32 DestructSprite(void *);
-s32 DestructSavingWindow(void *);
-s32 DestructShelfMedia(void *);
-void * DestructImageBuffer(void *);
-void * DestructTilemap(void *);
-void * FreeTextStringBuffer(void *);
-void * DestructSceneBase(void *, void *);
-void * ConstructTransferChannelA(void *);
-void * ConstructTransferChannelB(void *);
-void * DestroyTransferChannelMembers(void *);
-void OperatorDelete_02002878(void *);
-void DestroyArray(void *, s32, s32, void *);
-void ShutdownTransferScene(void *);
+void **DestructDisplayContainerBase(void *list);
+void **DestructShelf(void *shelf);
+void **DestructCase(void *packageCase);
+extern SceneCallback gNoCallback;
+/* CCenter's vtables: the table of them for the base class's destructor, and
+ * those of the scene, its control and its update task. */
+extern int gCenterVtables;
+extern int gCenterVtable;
+extern int gCenterControlVtable;
+extern int gCenterTaskVtable;
+int DestroySoundHandle(void *sound);
+int DestroyMemberAt20(void *motion);
+int DestructSprite(void *sprite);
+int DestructSavingWindow(void *window);
+int DestructShelfMedia(void *item);
+void *DestructImageBuffer(void *canvas);
+void *DestructTilemap(void *tilemap);
+void *FreeTextStringBuffer(void *buffer);
+void *DestructSceneBase(void *scene, void *vtables);
+void *ConstructCenterSender(void *sendHandle);
+void *ConstructCenterReceiver(void *receiveHandle);
+void *DestructCenterLink(void *link);
+void OperatorDelete_02002878(void *block);
+void DestroyArray(void *array, int count, int size, void *destructor);
+void ShutDownCenterScene(void *scene);
 
-void * ConstructTransferPanelState(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, Copy2 *, 0x4) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    ConstructTransferChannelA(arg0 + 0xC);
-    ConstructTransferChannelB(arg0 + 0x58);
-    ConstructTransferChannelA(arg0 + 0x98);
-    ConstructTransferChannelB(arg0 + 0xE4);
-    M2C_FIELD(arg0, s8 *, 0x124) = 0;
-    M2C_FIELD(arg0, s8 *, 0x125) = 0;
-    return arg0;
+#define COUNT(array, type) (sizeof(array) / sizeof(type))
+#define DESTROY_SPRITES(array) \
+    DestroyArray(array, COUNT(array, MenuSprite), sizeof(MenuSprite), DestructSprite)
+#define DESTROY_PRODUCTS(array) \
+    DestroyArray(array, COUNT(array, ShelfMedia), sizeof(ShelfMedia), DestructShelfMedia)
+#define DESTROY_TILEMAPS(array) \
+    DestroyArray(array, COUNT(array, BgLayer), sizeof(BgLayer), DestructTilemap)
+
+/* Constructor of CenterLink, the 0x128 bytes of CenterScene.link: not
+ * connected, a sending and a receiving handle for data and the same for the
+ * one-byte commands. */
+void *ConstructCenterLink(CenterLink *link) {
+    link->connected = 0;
+    link->badCommand = 0;
+    link->unknown4 = gNoCallback;
+    ConstructCenterSender(&link->dataOut);
+    ConstructCenterReceiver(&link->dataIn);
+    ConstructCenterSender(&link->commandOut);
+    ConstructCenterReceiver(&link->commandIn);
+    link->sentCommand = 0;
+    link->receivedCommand = 0;
+    return link;
 }
 
-void * DestructTransferScene(void *arg0) {
-    void **temp_r0;
-    void *temp_r5;
+/* The destructors' common part: shuts the Center down, then destroys every
+ * member in the opposite order of the constructor. A macro because the two
+ * compile to two copies. */
+#define DESTRUCT_CENTER_SCENE(scene) \
+    *(int **)&scene->base.vtable = &gCenterVtable;                             \
+    *(int **)&scene->task = &gCenterTaskVtable;                                    \
+    *(int **)&scene->base.control.vtable = &gCenterControlVtable;                     \
+    ShutDownCenterScene(scene);                                                \
+    DestroySoundHandle(scene->soundB);                                           \
+    DestroySoundHandle(scene->soundA);                                           \
+    link = scene->link;                                                          \
+    if (link != 0) {                                                             \
+        DestructCenterLink(link);                                     \
+        OperatorDelete_02002878(link);                                           \
+    }                                                                            \
+    FreeTextStringBuffer(&scene->textBuffer);                                    \
+    DestructImageBuffer(&scene->text28C78);                                      \
+    DestructImageBuffer(&scene->text28C28);                                      \
+    DestructImageBuffer(&scene->text28BD8);                                      \
+    DestructImageBuffer(&scene->text28B88);                                      \
+    DestructTilemap(&scene->buffer28B74);                                        \
+    DestructTilemap(&scene->baseWindow2);                                        \
+    DestructTilemap(&scene->baseWindow1);                                        \
+    DestructTilemap(&scene->titleScreen);                                        \
+    DestructTilemap(&scene->catalogMine1);                                       \
+    DestructTilemap(&scene->catalogOther);                                       \
+    DestructTilemap(&scene->catalogMine0);                                       \
+    DestructTilemap(&scene->frameOther);                                         \
+    DestructTilemap(&scene->frameMine);                                          \
+    DESTROY_TILEMAPS(scene->screens);                                            \
+    DESTROY_TILEMAPS(scene->roomScreens);                                        \
+    DestroySoundHandle(scene->fade.sound);                                       \
+    DestroyMemberAt20(scene->fade.motion);                                       \
+    DestroySoundHandle(scene->control286D8.sound);                               \
+    DestroyMemberAt20(scene->control286D8.motion);                               \
+    DestroySoundHandle(scene->control28610.sound);                               \
+    DestroyMemberAt20(scene->control28610.motion);                               \
+    DestroySoundHandle(scene->control28548.sound);                               \
+    DestroyMemberAt20(scene->control28548.motion);                               \
+    DestroySoundHandle(scene->control28480.sound);                               \
+    DestroyMemberAt20(scene->control28480.motion);                               \
+    DESTROY_SPRITES(scene->selectionMarks);                                      \
+    DESTROY_SPRITES(scene->wirelessMarks);                                       \
+    DestructSavingWindow(&scene->savingWindowB);                                 \
+    DestructSavingWindow(&scene->savingWindow);                                  \
+    DESTROY_SPRITES(scene->carriers);                                            \
+    DestructDisplayContainerBase(&scene->carrierList);                           \
+    DestructSprite(&scene->movingBoxB);                                          \
+    DestructSprite(&scene->movingBox);                                           \
+    DESTROY_SPRITES(scene->caseSprites);                                         \
+    DestructCase(&scene->packageCase);                                           \
+    keyboard = (void ***)scene->keyboard;                                        \
+    if (keyboard != 0) {                                                         \
+        ((void (*)())(*keyboard)[1])(keyboard);   /* slot 1: deletes it */       \
+    }                                                                            \
+    DestructShelf(&scene->shelf);                                                \
+    DestructSprite(&scene->sortArrow);                                           \
+    DESTROY_SPRITES(scene->sortLabels);                                          \
+    DESTROY_SPRITES(scene->sortRows);                                            \
+    DestructDisplayContainerBase(&scene->sortRowList);                           \
+    DestructDisplayContainerBase(&scene->sortList);                              \
+    DestructSprite(&scene->bioText);                                             \
+    DestructSprite(&scene->bioFace);                                             \
+    DestructDisplayContainerBase(&scene->bioList);                               \
+    DestructSprite(&scene->enteredStamp);                                        \
+    DESTROY_SPRITES(scene->storeCountDigits);                                    \
+    DestructDisplayContainerBase(&scene->storeCountList);                        \
+    DESTROY_SPRITES(scene->storeRowSprites);                                     \
+    DESTROY_SPRITES(scene->storeLoadingMarks);                                   \
+    DESTROY_PRODUCTS(scene->storeItems);                                         \
+    DESTROY_SPRITES(scene->storeRows);                                           \
+    DestructDisplayContainerBase(&scene->storeRowContents);                      \
+    DestructDisplayContainerBase(&scene->storeRowList);                          \
+    DESTROY_SPRITES(scene->storeDigits);                                         \
+    DestructDisplayContainerBase(&scene->storeDigitList);                        \
+    DESTROY_SPRITES(scene->storeSprites);                                        \
+    DestructDisplayContainerBase(&scene->storeList);                             \
+    DESTROY_SPRITES(scene->crateEmptyMarks);                                     \
+    DESTROY_PRODUCTS(scene->crateItems);                                         \
+    DESTROY_SPRITES(scene->kindTabs);                                            \
+    DestructDisplayContainerBase(&scene->kindTabList);                           \
+    DESTROY_SPRITES(scene->choiceSprites);                                       \
+    DestructDisplayContainerBase(&scene->choiceList);                            \
+    DESTROY_SPRITES(scene->friendPageNumbers);                                   \
+    DESTROY_SPRITES(scene->friendPageTabs);                                      \
+    DestructDisplayContainerBase(&scene->friendPageList);                        \
+    DESTROY_SPRITES(scene->friendCrateIcons);                                    \
+    DESTROY_SPRITES(scene->friendNumbers);                                       \
+    DESTROY_SPRITES(scene->friendMarks);                                         \
+    DESTROY_SPRITES(scene->friendRows);                                          \
+    DestructDisplayContainerBase(&scene->friendList);                            \
+    DESTROY_SPRITES(scene->friendChoices);                                       \
+    DestructDisplayContainerBase(&scene->friendChoiceList);                      \
+    DESTROY_SPRITES(scene->cards);                                               \
+    DestructDisplayContainerBase(&scene->crateList);                             \
+    DestructDisplayContainerBase(&scene->paperList);                             \
+    DestructDisplayContainerBase(&scene->boardList);                             \
+    DESTROY_SPRITES(scene->footerButtons);                                       \
+    DestructDisplayContainerBase(&scene->footerList);                            \
+    DESTROY_SPRITES(scene->titleSprites);                                        \
+    DestructDisplayContainerBase(&scene->titleList);                             \
+    DESTROY_SPRITES(scene->shippedDigits);                                       \
+    DESTROY_SPRITES(scene->untilDigits);                                         \
+    DESTROY_SPRITES(scene->shelfInfoSprites);                                    \
+    DestructDisplayContainerBase(&scene->shelfInfoList);                         \
+    DESTROY_SPRITES(scene->noticeSprites);                                       \
+    DestructDisplayContainerBase(&scene->noticeList);                            \
+    DESTROY_SPRITES(scene->topSprites);                                          \
+    DestructDisplayContainerBase(&scene->topList);                               \
+    DestructDisplayContainerBase(&scene->root);                                  \
+    DestructSceneBase(scene, &gCenterVtables);                                 
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_02206e84;
-    M2C_FIELD(arg0, M2C_UNK **, 0x4BB9C) = &target_02206f54;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_02206ee4;
-    ShutdownTransferScene(arg0);
-    DestroySoundHandle(arg0 + 0x4BB88);
-    DestroySoundHandle(arg0 + 0x4BB80);
-    temp_r5 = M2C_FIELD(arg0, void **, 0x28E7C);
-    if (temp_r5 != NULL) {
-        DestroyTransferChannelMembers(temp_r5);
-        OperatorDelete_02002878(temp_r5);
-    }
-    FreeTextStringBuffer(arg0 + 0x28CC8);
-    DestructImageBuffer(arg0 + 0x28C78);
-    DestructImageBuffer(arg0 + 0x28C28);
-    DestructImageBuffer(arg0 + 0x28BD8);
-    DestructImageBuffer(arg0 + 0x28B88);
-    DestructTilemap(arg0 + 0x28B74);
-    DestructTilemap(arg0 + 0x28B60);
-    DestructTilemap(arg0 + 0x28B4C);
-    DestructTilemap(arg0 + 0x28B38);
-    DestructTilemap(arg0 + 0x28B24);
-    DestructTilemap(arg0 + 0x28B10);
-    DestructTilemap(arg0 + 0x28AFC);
-    DestructTilemap(arg0 + 0x28AE8);
-    DestructTilemap(arg0 + 0x28AD4);
-    DestroyArray(arg0 + 0x288CC, 0x1A, 0x14, DestructTilemap);
-    DestroyArray(arg0 + 0x2887C, 4, 0x14, DestructTilemap);
-    DestroySoundHandle(arg0 + 0x28860);
-    DestroyMemberAt20(arg0 + 0x287C4);
-    DestroySoundHandle(arg0 + 0x28798);
-    DestroyMemberAt20(arg0 + 0x286FC);
-    DestroySoundHandle(arg0 + 0x286D0);
-    DestroyMemberAt20(arg0 + 0x28634);
-    DestroySoundHandle(arg0 + 0x28608);
-    DestroyMemberAt20(arg0 + 0x2856C);
-    DestroySoundHandle(arg0 + 0x28540);
-    DestroyMemberAt20(arg0 + 0x284A4);
-    DestroyArray(arg0 + 0x27EC0, 4, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x27A70, 3, 0x170, DestructSprite);
-    DestructSavingWindow(arg0 + 0x278E0);
-    DestructSavingWindow(arg0 + 0x27750);
-    DestroyArray(arg0 + 0x26610, 0xC, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x26538);
-    DestructSprite(arg0 + 0x263C8);
-    DestructSprite(arg0 + 0x26258);
-    DestroyArray(arg0 + 0x22E98, 0x24, 0x170, DestructSprite);
-    DestructCase(arg0 + 0x22BDC);
-    temp_r0 = M2C_FIELD(arg0, void ***, 0x22BD8);
-    if (temp_r0 != NULL) {
-        M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
-    }
-    DestructShelf(arg0 + 0x191F4);
-    DestructSprite(arg0 + 0x19084);
-    DestroyArray(arg0 + 0x18C34, 3, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x187E4, 3, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x1870C);
-    DestructDisplayContainerBase(arg0 + 0x18634);
-    DestructSprite(arg0 + 0x184C4);
-    DestructSprite(arg0 + 0x18354);
-    DestructDisplayContainerBase(arg0 + 0x1827C);
-    DestructSprite(arg0 + 0x1810C);
-    DestroyArray(arg0 + 0x1758C, 8, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x174B4);
-    DestroyArray(arg0 + 0x16934, 8, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x15DB4, 8, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x15214, 8, 0x174, DestructShelfMedia);
-    DestroyArray(arg0 + 0x14694, 8, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x145BC);
-    DestructDisplayContainerBase(arg0 + 0x144E4);
-    DestroyArray(arg0 + 0x13F24, 4, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x13E4C);
-    DestroyArray(arg0 + 0x11BCC, 0x18, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x11AF4);
-    DestroyArray(arg0 + 0x11254, 6, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x1099C, 6, 0x174, DestructShelfMedia);
-    DestroyArray(arg0 + 0x1054C, 3, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x10474);
-    DestroyArray(arg0 + 0x10194, 2, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x100BC);
-    DestroyArray(arg0 + 0xF25C, 0xA, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0xE3FC, 0xA, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0xE324);
-    DestroyArray(arg0 + 0xB804, 0x1E, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0xA9A4, 0xA, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0xA274, 5, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x9B44, 5, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x9A6C);
-    DestroyArray(arg0 + 0x94AC, 4, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x93D4);
-    DestroyArray(arg0 + 0x6E74, 0x1A, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x6D9C);
-    DestructDisplayContainerBase(arg0 + 0x6CC4);
-    DestructDisplayContainerBase(arg0 + 0x6BEC);
-    DestroyArray(arg0 + 0x4ADC, 0x17, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x4A04);
-    DestroyArray(arg0 + 0x45B4, 3, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x44DC);
-    DestroyArray(arg0 + 0x408C, 3, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x3ACC, 4, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x37EC, 2, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x3714);
-    DestroyArray(arg0 + 0x32C4, 3, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x31EC);
-    DestroyArray(arg0 + 0x27DC, 7, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x2704);
-    DestructDisplayContainerBase(arg0 + 0x262C);
-    DestructSceneBase(arg0, &target_02206464);
-    return arg0;
+void *DestructCenterScene(CenterScene *scene) {
+    void ***keyboard;
+    CenterLink *link;
+
+    DESTRUCT_CENTER_SCENE(scene)
+    return scene;
 }
 
-void * DeletingDestructTransferScene(void *arg0) {
-    void **temp_r0;
-    void *temp_r5;
+void *DeletingDestructCenterScene(CenterScene *scene) {
+    void ***keyboard;
+    CenterLink *link;
 
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_02206e84;
-    M2C_FIELD(arg0, M2C_UNK **, 0x4BB9C) = &target_02206f54;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_02206ee4;
-    ShutdownTransferScene(arg0);
-    DestroySoundHandle(arg0 + 0x4BB88);
-    DestroySoundHandle(arg0 + 0x4BB80);
-    temp_r5 = M2C_FIELD(arg0, void **, 0x28E7C);
-    if (temp_r5 != NULL) {
-        DestroyTransferChannelMembers(temp_r5);
-        OperatorDelete_02002878(temp_r5);
-    }
-    FreeTextStringBuffer(arg0 + 0x28CC8);
-    DestructImageBuffer(arg0 + 0x28C78);
-    DestructImageBuffer(arg0 + 0x28C28);
-    DestructImageBuffer(arg0 + 0x28BD8);
-    DestructImageBuffer(arg0 + 0x28B88);
-    DestructTilemap(arg0 + 0x28B74);
-    DestructTilemap(arg0 + 0x28B60);
-    DestructTilemap(arg0 + 0x28B4C);
-    DestructTilemap(arg0 + 0x28B38);
-    DestructTilemap(arg0 + 0x28B24);
-    DestructTilemap(arg0 + 0x28B10);
-    DestructTilemap(arg0 + 0x28AFC);
-    DestructTilemap(arg0 + 0x28AE8);
-    DestructTilemap(arg0 + 0x28AD4);
-    DestroyArray(arg0 + 0x288CC, 0x1A, 0x14, DestructTilemap);
-    DestroyArray(arg0 + 0x2887C, 4, 0x14, DestructTilemap);
-    DestroySoundHandle(arg0 + 0x28860);
-    DestroyMemberAt20(arg0 + 0x287C4);
-    DestroySoundHandle(arg0 + 0x28798);
-    DestroyMemberAt20(arg0 + 0x286FC);
-    DestroySoundHandle(arg0 + 0x286D0);
-    DestroyMemberAt20(arg0 + 0x28634);
-    DestroySoundHandle(arg0 + 0x28608);
-    DestroyMemberAt20(arg0 + 0x2856C);
-    DestroySoundHandle(arg0 + 0x28540);
-    DestroyMemberAt20(arg0 + 0x284A4);
-    DestroyArray(arg0 + 0x27EC0, 4, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x27A70, 3, 0x170, DestructSprite);
-    DestructSavingWindow(arg0 + 0x278E0);
-    DestructSavingWindow(arg0 + 0x27750);
-    DestroyArray(arg0 + 0x26610, 0xC, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x26538);
-    DestructSprite(arg0 + 0x263C8);
-    DestructSprite(arg0 + 0x26258);
-    DestroyArray(arg0 + 0x22E98, 0x24, 0x170, DestructSprite);
-    DestructCase(arg0 + 0x22BDC);
-    temp_r0 = M2C_FIELD(arg0, void ***, 0x22BD8);
-    if (temp_r0 != NULL) {
-        M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
-    }
-    DestructShelf(arg0 + 0x191F4);
-    DestructSprite(arg0 + 0x19084);
-    DestroyArray(arg0 + 0x18C34, 3, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x187E4, 3, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x1870C);
-    DestructDisplayContainerBase(arg0 + 0x18634);
-    DestructSprite(arg0 + 0x184C4);
-    DestructSprite(arg0 + 0x18354);
-    DestructDisplayContainerBase(arg0 + 0x1827C);
-    DestructSprite(arg0 + 0x1810C);
-    DestroyArray(arg0 + 0x1758C, 8, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x174B4);
-    DestroyArray(arg0 + 0x16934, 8, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x15DB4, 8, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x15214, 8, 0x174, DestructShelfMedia);
-    DestroyArray(arg0 + 0x14694, 8, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x145BC);
-    DestructDisplayContainerBase(arg0 + 0x144E4);
-    DestroyArray(arg0 + 0x13F24, 4, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x13E4C);
-    DestroyArray(arg0 + 0x11BCC, 0x18, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x11AF4);
-    DestroyArray(arg0 + 0x11254, 6, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x1099C, 6, 0x174, DestructShelfMedia);
-    DestroyArray(arg0 + 0x1054C, 3, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x10474);
-    DestroyArray(arg0 + 0x10194, 2, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x100BC);
-    DestroyArray(arg0 + 0xF25C, 0xA, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0xE3FC, 0xA, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0xE324);
-    DestroyArray(arg0 + 0xB804, 0x1E, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0xA9A4, 0xA, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0xA274, 5, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x9B44, 5, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x9A6C);
-    DestroyArray(arg0 + 0x94AC, 4, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x93D4);
-    DestroyArray(arg0 + 0x6E74, 0x1A, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x6D9C);
-    DestructDisplayContainerBase(arg0 + 0x6CC4);
-    DestructDisplayContainerBase(arg0 + 0x6BEC);
-    DestroyArray(arg0 + 0x4ADC, 0x17, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x4A04);
-    DestroyArray(arg0 + 0x45B4, 3, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x44DC);
-    DestroyArray(arg0 + 0x408C, 3, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x3ACC, 4, 0x170, DestructSprite);
-    DestroyArray(arg0 + 0x37EC, 2, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x3714);
-    DestroyArray(arg0 + 0x32C4, 3, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x31EC);
-    DestroyArray(arg0 + 0x27DC, 7, 0x170, DestructSprite);
-    DestructDisplayContainerBase(arg0 + 0x2704);
-    DestructDisplayContainerBase(arg0 + 0x262C);
-    DestructSceneBase(arg0, &target_02206464);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+    DESTRUCT_CENTER_SCENE(scene)
+    OperatorDelete_02002878(scene);
+    return scene;
 }
-

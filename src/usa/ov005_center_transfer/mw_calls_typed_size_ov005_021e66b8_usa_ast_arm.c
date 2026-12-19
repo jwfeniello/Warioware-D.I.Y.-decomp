@@ -1,24 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTransferPromptPosAndClearPreview ov005_021e66b8_usa_ast
-#define SetTransferSelectionPreview target_02201e48
-#define SetTransferPromptCallback target_021fc004_a2268080218
+#define StartShelfTabChange ov005_021e66b8_usa_ast
+#define SetCenterStep target_021fc004_a2268080218
+#define ShowCase target_02201e48
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK target_02205fa0;
-void SetTransferSelectionPreview(void *, s32, s32, u32);
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern void SetCenterStep(CenterScene *scene, int set, SceneCallback step);
+#define kLoadShelfTab gCenterSteps2[2]  /* 021e670c */
 
-void SetTransferPromptPosAndClearPreview(void *arg0)
+/* The touch screen is dark: LoadShelfTab every frame until it can load. */
+void StartShelfTabChange(CenterScene *scene)
 {
-  extern void SetTransferPromptCallback(void *, s32, Copy2);
-  Copy2 local_0_2;
-  *((s32 *) (&local_0_2.word[0])) = *((s32 *) (((u8 *) (&target_02205fa0)) + 0x10));
-  *((s32 *) (&local_0_2.word[1])) = (*((s32 *) (((u8 *) (&target_02205fa0)) + 0x14))) - 0x70;
-  SetTransferPromptCallback(arg0, 1, local_0_2);
-  SetTransferSelectionPreview(arg0, 0, 0, 0U);
+  SceneCallback step;
+  step.words[0] = kLoadShelfTab.words[0];
+  step.words[1] = kLoadShelfTab.words[1] - SCENE_CALLBACK_ADJUST;
+  SetCenterStep(scene, 1, step);
+  ShowCase(scene, 0, 0, 0);
 }
-

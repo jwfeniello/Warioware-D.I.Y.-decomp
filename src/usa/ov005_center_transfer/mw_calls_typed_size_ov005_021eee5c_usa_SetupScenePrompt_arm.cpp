@@ -1,34 +1,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupScenePrompt_021eee5c ov005_021eee5c_usa_SetupScenePrompt
+#define PressShipToCrate ov005_021eee5c_usa_SetupScenePrompt
 #define gNoCallback target_020bfc00
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
 #define ExpandTextMarkers target_0200c084
 #define SetMessageArg target_0200c250
-#define ShowTransferMenuPrompt target_021fcb2c
-#define GetTransferMessageBuffer target_02202524
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
+#define ShowWindowText target_021fcb2c
+#define GetLoadedTitle target_02202524
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[];
-void ExpandTextMarkers(u8 *, int);
-void SetMessageArg(u8 *, int, int);
-void ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *);
-u8 *GetTransferMessageBuffer(u8 *, int);
+extern SceneCallback gNoCallback, gCenterSteps[];
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+void ExpandTextMarkers(void *, int);
+void SetMessageArg(void *, int, int);
+void ShowWindowText(CenterScene *, int text, void *window, void *frame);
+char *GetLoadedTitle(CenterScene *, int kind);
+void ShowPromptChoice2(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
+                       SceneCallback, SceneCallback, SceneCallback);
 }
-extern "C" void SetupScenePrompt_021eee5c(u8 *editor) {
-  u8 *selectedResource = GetTransferMessageBuffer(editor, *(int *)(editor + 0x25cc));
-  if (selectedResource != 0) {
-    SetMessageArg(editor + 0x28cc8, 11, (int)selectedResource);
-    ExpandTextMarkers(editor + 0x28cc8, GetMessageString(gMessageBank, 458819));
-    ShowTransferMenuPrompt(editor, *(int *)(editor + 0x28ccc), editor + 0x28610,
-                    editor + 0x28b4c);
-    MemberCallbackRecord pos0;
-    pos0 = target_02204fa0[100];
-    pos0.encodedThisAdjustment -= 112;
-    ShowPromptChoice2(editor, editor + 0x28610, pos0, gNoCallback,
-                    gNoCallback, gNoCallback, gNoCallback);
-    *(int *)(editor + 0x2534) = 0;
-  }
+
+/* OK on the shelf: "Ship {11} to the Storage Crate?" (0x070043). */
+extern "C" void PressShipToCrate(CenterScene *scene) {
+    char *title = GetLoadedTitle(scene, scene->previewKind);
+    if (title != 0) {
+        SetMessageArg(&scene->textBuffer, 11, (int)title);
+        ExpandTextMarkers(&scene->textBuffer, GetMessageString(gMessageBank, CENTER_MESSAGE(0x43)));
+        ShowWindowText(scene, (int)scene->textBuffer.text, &scene->control28610,
+                               &scene->baseWindow1);
+        SceneCallback yes;
+        yes = gCenterSteps[CENTER_STEP_START_CRATE_SHIP];
+        yes.adjust -= SCENE_CALLBACK_ADJUST;
+        ShowPromptChoice2(scene, &scene->control28610, yes, gNoCallback, gNoCallback, gNoCallback,
+                          gNoCallback);
+        scene->timer = 0;
+    }
 }

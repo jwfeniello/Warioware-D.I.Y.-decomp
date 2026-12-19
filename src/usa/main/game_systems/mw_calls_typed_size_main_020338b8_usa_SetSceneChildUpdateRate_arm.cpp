@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMicrogameDisplayTempo main_020338b8_usa_SetSceneChildUpdateRate
 #define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCSprite target_020c0588
 #define GetDisplayChild target_0201168c
 #define DynamicCast target_020b6384
 /* NAMES END */
@@ -12,7 +13,7 @@
 #define PARTICLE_STEP 0x30
 extern "C" {
 // RTTI of the list entry type and of the particle widget type.
-extern u8 gTypeInfoCDisplayObject[], target_020c0588[];
+extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
 u8 *GetDisplayChild(u8 *, unsigned),
     *DynamicCast(u8 *, const void *, const void *, int);
 }
@@ -25,7 +26,7 @@ extern "C" void SetMicrogameDisplayTempo(MicrogameDisplay *display, int tempo) {
   for (; i < *(unsigned *)(display->particles + LIST_COUNT); i++) {
     u8 *particle = GetDisplayChild(display->particles, i);
     if (particle)
-      particle = DynamicCast(particle, gTypeInfoCDisplayObject, target_020c0588, -1);
+      particle = DynamicCast(particle, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
     *(int *)(particle + PARTICLE_STEP) = step;
   }
 }

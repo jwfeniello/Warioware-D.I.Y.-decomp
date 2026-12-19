@@ -74,7 +74,7 @@ enum StudioOption {
  * locked (meaning unknown). */
 #define STUDIO_TEXT_LOCKED_OFFSET 0xCD
 
-/* The buttons (layout records at data_ov003_021dfda8). */
+/* The buttons (layout records at gStudioButtonLayouts). */
 enum StudioButton {
     STUDIO_BUTTON_OPTION = 0,      /* 0-2: the three objects, one per StudioOption */
     STUDIO_BUTTON_HIGHLIGHT = 3,   /* 3-5: their animations; animation 1 when selected */

@@ -19,7 +19,7 @@ void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void ToggleFrameOverlayButton(GraphicsEditor *, GraphicsWidget *);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *);
 void CopyBackgroundUnderObject(GraphicsEditor *);
-void target_021f311c(GraphicsEditor *); /* DrawGraphicsCanvasBorder */
+void target_021f311c(GraphicsEditor *); /* ShowEditedImageOnSubScreen */
 void UpdateGraphicsMenuObjects(GraphicsEditor *, s32);
 
 /* Press handler of the background button (frameWidgets[10]): turning the

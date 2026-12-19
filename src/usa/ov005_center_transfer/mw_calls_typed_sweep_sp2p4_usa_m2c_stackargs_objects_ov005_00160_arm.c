@@ -1,97 +1,91 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartPendingTransferAction ov005_021e7a80_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define ShowTransferPromptDialog_021e7d68 ov005_021e7d68_usa_m2c_stackargs_objects_sweep_sp2p4_both
-#define SetTransferControlCallback_021e86fc ov005_021e86fc_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define ShowTransferChoiceMessage ov005_021e8788_usa_m2c_stackargs_objects_sweep_sp2p4_args
-#define SetTransferSlotEnabled target_0220185c
-#define gMessageBank target_021a2760
+#define StartReturnToShelf ov005_021e7a80_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define ShowStockingShelf ov005_021e7d68_usa_m2c_stackargs_objects_sweep_sp2p4_both
+#define EndWiiConnection ov005_021e86fc_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define HighlightWiiCard ov005_021e8788_usa_m2c_stackargs_objects_sweep_sp2p4_args
+#define SetFooterButton target_0220185c
+#define gCenterStepReturnToExchangeShelfStep target_02205d40
+#define gCenterStepDoNothing_2 target_02205e70
+#define gCenterStepReturnToConnectMenuFromWii target_02205f28
+#define gCenterStepResetWiiCards target_02205ea8
+#define ReplaceBoxChoiceByShelf target_021e6ce8
+#define CloseDelivery target_021fb6cc
+#define StartPlainStep target_021fc0dc
+#define ShowHint target_021fc71c
 #define GetMessageString target_0200c3cc
-#define StartTransferPromptWithSound target_021fb6cc
-#define StartPendingTransferPromptAction target_021fc0dc
-#define SetTransferDialogText target_021fc71c
+#define gMessageBank target_021a2760
+#define StartCenterFadeIn target_02202800
 #define gNoCallback target_020bfc00
-#define StartTransferPromptIfEnabled target_021e6ce8
-#define ResetControlCallbackState target_021fce5c
-#define SetTransferSelectionAnimation target_021fce78
-#define InitializeTransferPrompt target_021ffb5c
-#define ResetTransferPromptFields target_021fff00
-#define RefreshTransferPanelEntrySprites target_02201b00
-#define StartTransferPromptAnimation target_02202800
+#define StopWatchingLink target_021fff00
+#define RememberShelfSelection target_021fce5c
+#define OpenShelf target_021fcbf4
+#define SelectKindTab target_021fce78
+#define CloseLinkThen target_021ffb5c
+#define SelectControl target_02201b00
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/center_calls.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_02204fa0;
-extern M2C_UNK target_02205d40;
-extern M2C_UNK target_02205e70;
-extern M2C_UNK target_02205ea8;
-extern M2C_UNK target_02205f28;
-extern s32 gMessageBank;
-s8 * GetMessageString();
-void StartTransferPromptIfEnabled();
-void StartTransferPromptWithSound();
-void StartPendingTransferPromptAction();
-void SetTransferDialogText();
-void target_021fcbf4();
-void ResetControlCallbackState();
-void SetTransferSelectionAnimation();
-void InitializeTransferPrompt();
-void ResetTransferPromptFields();
-void SetTransferSlotEnabled();
-void RefreshTransferPanelEntrySprites();
-void StartTransferPromptAnimation();
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepReturnToExchangeShelfStep;
+extern SceneCallback gCenterStepDoNothing_2;
+extern SceneCallback gCenterStepReturnToConnectMenuFromWii;
+extern SceneCallback gCenterStepResetWiiCards;
+#define kReturnToExchangeShelfStep gCenterStepReturnToExchangeShelfStep  /* 021e7aa4 */
+#define kDoNothing_021e7e9c gCenterStepDoNothing_2  /* 021e7e9c */
+#define kConfirmStocking gCenterSteps[473]  /* 021e7ea0 */
+#define kReturnToConnectMenuFromWii gCenterStepReturnToConnectMenuFromWii  /* 021e87f8 */
+#define kResetWiiCards gCenterStepResetWiiCards  /* 021e8744 */
+void ReplaceBoxChoiceByShelf();
 
-void StartPendingTransferAction(void *arg0) {
-    StartTransferPromptWithSound(arg0);
-    StartPendingTransferPromptAction(arg0, M2C_FIELD(&target_02205d40, const Copy2 *, 0x0));
+/* Dark after a request was answered: takes the delivery off, then
+ * ReturnToExchangeShelf. */
+void StartReturnToShelf(CenterScene *scene) {
+    CloseDelivery(scene);
+    StartPlainStep(scene, kReturnToExchangeShelfStep);
 }
 
-void ShowTransferPromptDialog_021e7d68(void *arg0) {
-    s32 outgoing_0;
-
-    StartTransferPromptWithSound(arg0);
-    StartTransferPromptIfEnabled(arg0);
-    StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    StartPendingTransferPromptAction(arg0, M2C_FIELD(&target_02205e70, const Copy2 *, 0x0));
-    ResetTransferPromptFields(arg0);
-    ResetControlCallbackState(arg0);
-    outgoing_0 = -1;
-    target_021fcbf4(arg0, 1U, 1, M2C_FIELD(arg0, s32 *, 0x25B8), outgoing_0);
-    SetTransferSelectionAnimation(arg0, M2C_FIELD(arg0, s32 *, 0x25B8), 0, 1);
-    SetTransferSlotEnabled(arg0, 1, 0, 1);
-    SetTransferSlotEnabled(arg0, 3, 0, 1);
-    SetTransferSlotEnabled(arg0, 4, 0, 1);
-    M2C_FIELD(arg0, Copy2 *, 0x28d64) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xec8);
-    SetTransferSlotEnabled(arg0, 2, 1, 0);
-    SetTransferSlotEnabled(arg0, 2, 1, 1);
-    SetTransferDialogText(arg0, GetMessageString(&gMessageBank, 0x7001F), 0);
+/* A product has arrived from the partner: the own shelf of its kind, the
+ * product in the hand. "Pick a place to stock it.", only "OK" works. */
+void ShowStockingShelf(CenterScene *scene) {
+    CloseDelivery(scene);
+    ReplaceBoxChoiceByShelf(scene);
+    StartCenterFadeIn(scene, gNoCallback);
+    StartPlainStep(scene, kDoNothing_021e7e9c);
+    StopWatchingLink(scene);
+    RememberShelfSelection(scene);
+    OpenShelf(scene, 1U, 1, scene->productKind, -1);
+    SelectKindTab(scene, scene->productKind, 0, 1);
+    SetFooterButton(scene, CENTER_BUTTON_BACK, 0, 1);
+    SetFooterButton(scene, CENTER_BUTTON_SEND, 0, 1);
+    SetFooterButton(scene, CENTER_BUTTON_REQUEST, 0, 1);
+    scene->footerCallbacks[CENTER_BUTTON_OK] = kConfirmStocking;
+    SetFooterButton(scene, CENTER_BUTTON_OK, 1, 0);
+    SetFooterButton(scene, CENTER_BUTTON_OK, 1, 1);
+    ShowHint(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x1F)), 0);
 }
 
-void SetTransferControlCallback_021e86fc(s32 arg0) {
-    InitializeTransferPrompt((void *) arg0, M2C_FIELD(&target_02205f28, const Copy2 *, 0x0));
+/* "End connection with Wii?" answered yes. */
+void EndWiiConnection(CenterScene *scene) {
+    CloseLinkThen(scene, kReturnToConnectMenuFromWii);
 }
 
-void ShowTransferChoiceMessage(void *arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 var_r1;
+/* A card of the Wii menu is chosen (wiiChoice): the red frame, and
+ * "Receiving a shipment from Wii console." or "Sending a shipment to Wii
+ * console." */
+void HighlightWiiCard(CenterScene *scene, int card) {
+    int choice;
+    int message;
 
-    temp_r0 = M2C_FIELD(arg0, s32 *, 0x25E8);
-    var_r1 = 0;
-    switch (temp_r0) {
-    case 1:
-        var_r1 = 0x70035;
+    choice = scene->wiiChoice;
+    message = 0;
+    switch (choice) {
+    case CENTER_WII_RECEIVE:
+        message = CENTER_MESSAGE(0x35);
         break;
-    case 0:
-        var_r1 = 0x70037;
+    case CENTER_WII_SHIP:
+        message = CENTER_MESSAGE(0x37);
         break;
     }
-    SetTransferDialogText(arg0, GetMessageString(&gMessageBank, var_r1), 0);
-    RefreshTransferPanelEntrySprites(arg0, (void *) arg1, M2C_FIELD(&target_02205ea8, const Copy2 *, 0x0));
+    ShowHint(scene, GetMessageString(gMessageBank, message), 0);
+    SelectControl(scene, (MenuSprite *)card, kResetWiiCards);
 }
-

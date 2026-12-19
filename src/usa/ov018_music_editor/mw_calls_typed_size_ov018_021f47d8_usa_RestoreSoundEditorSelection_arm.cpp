@@ -11,6 +11,7 @@
 #define IsPatternInUse target_021ed3c8
 #define HasBlankPatternSlot target_021f7958
 #define gArrangementSelectedSlot target_021a2bfc
+#define gArrangementCallbacks target_0220a244
 /* NAMES END */
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
@@ -38,8 +39,8 @@ extern "C" void UndoArrangementEdit(ArrangementScene *scene, MusicWidget *button
   bool option = GetShownSongOption(scene) != 0;
   int tempo = GetShownSongTempo(scene);
   {
-    MemberCallbackRecord p = {target_0220a244[29].functionAddress,
-                              target_0220a244[29].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gArrangementCallbacks[29].functionAddress,
+                              gArrangementCallbacks[29].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&button->callbackA4 = p;
   }
   MemCopyAsm(scene->undoSong, gMusicSong, sizeof(MusicSong));

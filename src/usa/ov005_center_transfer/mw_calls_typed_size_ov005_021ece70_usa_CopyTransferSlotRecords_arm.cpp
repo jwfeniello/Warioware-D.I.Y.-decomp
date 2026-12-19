@@ -1,66 +1,43 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyTransferSlotRecords ov005_021ece70_usa_CopyTransferSlotRecords
-#define ConfigureTransferTransition target_0220276c
-#define SetTransferPromptCallback target_021fc004
-#define MemCopyAsm target_020956d8
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define ClearTransferPromptIfIdle target_021fc6c4
-#define RouteTransferPrompt target_02200620
+#define OpenFriendCrate ov005_021ece70_usa_CopyTransferSlotRecords
 #define gNoCallback target_020bfc00
+#define StartCenterFadeOut target_0220276c
+#define SetCenterStep target_021fc004
+#define MemCopyAsm target_020956d8
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern u8 *target_021a2b90;
-extern MemberCallbackRecord target_02205af0, target_02205ad8;
-int ClearTransferPromptIfIdle(u8 *),
-    RouteTransferPrompt(u8 *, MemberCallbackRecord, MemberCallbackRecord);
-void ConfigureTransferTransition(u8 *, MemberCallbackRecord, int, int, int),
-    SetTransferPromptCallback(u8 *, int, MemberCallbackRecord);
-}
-extern "C" {
-extern int target_021a2b84, target_021a2bc8;
-extern u8 *target_021a2bb8;
-extern MemberCallbackRecord target_022059b0;
-void MemCopyAsm(u8 *, u8 *, int);
+extern SceneCallback gNoCallback, gCenterStepOpenCratePage;
+extern CenterWork *gCenterWork;
+extern int gCenterFriendRow, gCenterFriendPage;
+extern u8 *gCenterCrateHeaders;
+void StartCenterFadeOut(CenterScene *, SceneCallback done, int fast, int top, int bottom),
+    SetCenterStep(CenterScene *, int, SceneCallback);
+void MemCopyAsm(void *, void *, int);
 }
 
-extern "C" void CopyTransferSlotRecords(u8 *s) {
-  for (int row = 0; row < 3; row++) {
-    for (int col = 0; col < 2; col++) {
-      int slot = target_021a2b84 + target_021a2bc8 * 5;
-      u8 *src = target_021a2b90 + 0x10f8 + slot * 168 + row * 56 + col * 28;
-      u8 *dst = target_021a2b90 + 0x770 + row * 56 + col * 28;
-      *dst = *src;
-      *(int *)(dst + 4) = *(int *)(src + 4);
-      *(int *)(dst + 8) = *(int *)(src + 8);
-      *(int *)(dst + 12) = *(int *)(src + 12);
-      *(int *)(dst + 16) = *(int *)(src + 16);
-      *(int *)(dst + 20) = *(int *)(src + 20);
-      *(int *)(dst + 24) = *(int *)(src + 24);
-      slot = target_021a2b84 + target_021a2bc8 * 5;
-      MemCopyAsm(target_021a2b90 + 0x31c8 + slot * 1536 + row * 512 +
-                          col * 256,
-                      target_021a2bb8 + row * 512 + col * 256, 256);
+/* OK on the friends' page: copies the chosen friend's crate (records and
+ * headers) to the open crate and opens it with a fade. */
+extern "C" void OpenFriendCrate(CenterScene *scene) {
+    for (int kind = 0; kind < CENTER_CRATE_KINDS; kind++) {
+        for (int slot = 0; slot < CENTER_CRATE_SLOTS; slot++) {
+            int who = gCenterFriendRow + gCenterFriendPage * CENTER_FRIEND_PAGE;
+            CenterCrateSlot *from = &gCenterWork->crates.slots[who][kind][slot];
+            CenterCrateSlot *to = &gCenterWork->friendSlots[kind][slot];
+            to->exists = from->exists;
+            to->recordId = from->recordId;
+            to->filled = from->filled;
+            to->createTime = from->createTime;
+            to->fileId = from->fileId;
+            to->fileSize = from->fileSize;
+            to->downloads = from->downloads;
+            who = gCenterFriendRow + gCenterFriendPage * CENTER_FRIEND_PAGE;
+            MemCopyAsm(gCenterWork->crates.headers[who][kind][slot],
+                       gCenterCrateHeaders + kind * (CENTER_CRATE_SLOTS * SAVE_HEADER_SIZE) +
+                           slot * SAVE_HEADER_SIZE,
+                       SAVE_HEADER_SIZE);
+        }
     }
-  }
-  ConfigureTransferTransition(s, target_022059b0, 1, 0, 1);
-  SetTransferPromptCallback(s, 0, gNoCallback);
+    StartCenterFadeOut(scene, gCenterStepOpenCratePage, 1, 0, 1);
+    SetCenterStep(scene, 0, gNoCallback);
 }

@@ -3,7 +3,7 @@
 #define CopyMicrogameObjectData ov017_021ff720_usa_context
 #define gEditLock target_021a2c24
 #define gGraphicsMenuObject target_021a2c64
-#define CopyMicrogameObjectAnimation target_0202faa0
+#define ImportObjectArt target_0202faa0
 #define ClearObjectAnimationEntry target_0203039c
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
@@ -12,7 +12,7 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-void CopyMicrogameObjectAnimation();
+void ImportObjectArt();
 void ClearObjectAnimationEntry();
 extern u8 target_021b5d24[];
 extern GraphicsAppState gSaveManagerHigh;
@@ -43,5 +43,5 @@ s32 IsObjectEditLocked(GraphicsObjectMenu *menu, s32 object) {
  * data that target_021c5d24 holds. */
 void CopyMicrogameObjectData(GraphicsObjectMenu *menu, s32 animation) {
     ClearObjectAnimationEntry((s32) target_021b5d24, gGraphicsMenuObject, animation);
-    CopyMicrogameObjectAnimation((s32) target_021b5d24, target_021c5d24, gGraphicsMenuObject, gGraphicsMenuObject, animation, animation);
+    ImportObjectArt((s32) target_021b5d24, target_021c5d24, gGraphicsMenuObject, gGraphicsMenuObject, animation, animation);
 }

@@ -1,60 +1,52 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawTransferRecordList ov005_021f0da8_usa_callback_parameter
+#define ShowStoreMenu ov005_021f0da8_usa_callback_parameter
 #define SetControlVisibility target_0200ea20
 #define MI_CpuFill8 target_0209561c
-#define gScreens target_020c94f4
 #define SetMessageArg target_0200c250
-#define FormatTransferNumber target_021debec
-#define SetTransferSlotEnabled target_0220185c
+#define FormatNumberText target_021debec
+#define SetFooterButton target_0220185c
+#define gScreens target_020c94f4
 #define ExpandTextMarkers target_0200c084
 #define GetMessageString target_0200c3cc
-#define GetTransferEntryCappedCounter target_021f0774
-#define DrawSceneText_02201974 target_02201974
+#define HasEnteredChallenge target_021f0774
+#define DrawBoardText target_02201974
 #define gMessageBank target_021a2760
 #define QueueCanvasToVram target_01ff87cc
 #define SetSpriteAnimationIndex target_0200aa2c
-#define LoadTransferScreenAssets target_021ef884
-#define IsTransferRecordSetEmpty target_021efa54
-#define HasTransferRecordName_021efb34 target_021efb34
-#define HasTransferRecordName_021efb78 target_021efb78
-#define HasMatchingTransferRecord target_021efbbc
-#define ParseTransferDatesInRange target_021efc30
+#define LoadStoreGraphics target_021ef884
+#define IsStoreClosed target_021efa54
+#define HasNewWeeklyGames target_021efb34
+#define HasNewBigNameGames target_021efb78
+#define HasNewThemeGames target_021efbbc
+#define GetWeeklyGamesDate target_021efc30
 #define ProcessLastTransferEntry target_021efc68
-#define GetCappedSceneCounter target_021f08d0
-#define UpdateTransferButton12Enabled target_021f1550
-#define ResetTransferRecordWidgetPair target_021f15b0
-#define SetTransferDialogTextForRecords target_021f15f4
-#define SetTransferBrowserControlsVisibility target_021f46a4
-#define ConfigureTransferSceneLayers target_021fa5b0
-#define ShowTransferModePanelLayout target_021fa784
-#define SetTransferPromptCallback target_021fc004
-#define DisableAllTransferSlots target_0220193c
-#define RefreshTransferPanelEntrySprites target_02201b00
-#define SetTransferPromptEnabled target_02201bec
-#define SetTransferWidgetAnimations target_022025a8
-#define LoadTransferRecordData target_02202a90
+#define GetChallengeThemeNumber target_021f08d0
+#define UpdateStoreMenuOk target_021f1550
+#define ResetStoreMenuChoice target_021f15b0
+#define ShowStoreMenuHelp target_021f15f4
+#define HideStoreSprites target_021f46a4
+#define SetTopScreen target_021fa5b0
+#define SetBoardScreen target_021fa784
+#define SetCenterStep target_021fc004
+#define HideFooterButtons target_0220193c
+#define SelectControl target_02201b00
+#define SetSignalShown target_02201bec
+#define SetSelectionMarkShape target_022025a8
+#define LoadCatalog target_02202a90
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-
-union Point { struct { s32 x, y; }; s32 w[2]; };
-struct Pos { s32 x, y; Pos(s32 x_, s32 y_) : x(x_), y(y_) {} };
+#include "wwdiy/center.h"
+#include "wwdiy/center_exchange.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-typedef void (*Method)(void *, int);
-
-#define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
-#define PT(base, o) (*(Point *)((u8 *)(base) + (o)))
+/* A SceneCallback built from two words. */
+struct Step { int function, adjust; Step(int f, int a) : function(f), adjust(a) {} };
 
 extern "C" {
-extern u8 gScreens[];
 extern u8 gMessageBank[];
-extern u8 target_02204fa0[];
-extern Callback target_02205238;
-extern u8 target_02205fa0[];
-extern u8 *target_021a2b90;
+extern SceneCallback gCenterSteps[];
+extern Callback gCenterStepResetStoreMenuChoice;
+extern SceneCallback gCenterSteps2[];
+extern CenterWork *gCenterWork;
 void QueueCanvasToVram(void *, int, int);
 void SetSpriteAnimationIndex(void *, int);
 void ExpandTextMarkers(void *, void *);
@@ -62,150 +54,158 @@ void SetMessageArg(void *, int, char *);
 void *GetMessageString(void *, int);
 void SetControlVisibility(void *, int);
 void MI_CpuFill8(void *, int, int);
-void FormatTransferNumber(char *, int, s32, int, int, int);
-void LoadTransferScreenAssets(void *, int, int);
-int IsTransferRecordSetEmpty(void *);
-int HasTransferRecordName_021efb34(void *);
-int HasTransferRecordName_021efb78(void *);
-int HasMatchingTransferRecord(void *);
-void ParseTransferDatesInRange(void *, s32 *, s32 *);
-s32 ProcessLastTransferEntry(void *);
-int GetTransferEntryCappedCounter(void *);
-s32 GetCappedSceneCounter(void *);
-void UpdateTransferButton12Enabled(void *, int);
-void ResetTransferRecordWidgetPair(void *);
-void SetTransferDialogTextForRecords(void *);
-void SetTransferBrowserControlsVisibility(void *);
-void ConfigureTransferSceneLayers(void *, int);
-void ShowTransferModePanelLayout(void *, int);
-void SetTransferPromptCallback(void *, int, Pos);
-void SetTransferSlotEnabled(void *, int, int, int);
-void DisableAllTransferSlots(void *);
-void DrawSceneText_02201974(void *, void *, int, int, int, int);
-void RefreshTransferPanelEntrySprites(void *, void *, Callback);
-void SetTransferPromptEnabled(void *, int, int);
-void SetTransferWidgetAnimations(void *, int);
-void LoadTransferRecordData(void *, int, int);
+void FormatNumberText(char *, int, int, int, int, int);
+void LoadStoreGraphics(CenterScene *, int, int);
+int IsStoreClosed(CenterScene *);
+int HasNewWeeklyGames(CenterScene *);
+int HasNewBigNameGames(CenterScene *);
+int HasNewThemeGames(CenterScene *);
+void GetWeeklyGamesDate(CenterScene *, int *, int *);
+int ProcessLastTransferEntry(CenterScene *);
+int HasEnteredChallenge(CenterScene *);
+int GetChallengeThemeNumber(CenterScene *);
+void UpdateStoreMenuOk(CenterScene *, int);
+void ResetStoreMenuChoice(CenterScene *);
+void ShowStoreMenuHelp(CenterScene *);
+void HideStoreSprites(CenterScene *);
+void SetTopScreen(CenterScene *, int);
+void SetBoardScreen(CenterScene *, int);
+void SetCenterStep(CenterScene *, int, Step);
+void SetFooterButton(CenterScene *, int, int, int);
+void HideFooterButtons(CenterScene *);
+void DrawBoardText(CenterScene *, const void *, int, int, int, int);
+void SelectControl(CenterScene *, void *, Callback);
+void SetSignalShown(CenterScene *, int, int);
+void SetSelectionMarkShape(CenterScene *, int);
+void LoadCatalog(CenterScene *, int, int);
 }
 
-struct Btn { u8 raw[0x170]; };
+struct Btn { u8 raw[sizeof(MenuSprite)]; };
 #pragma always_inline on
-static inline u8 *ButtonAt(u8 *self, int i) { return self + 0x11bcc + i * 0x170; }
+static inline u8 *ButtonAt(CenterScene *scene, int i) { return (u8 *)scene->storeSprites + i * sizeof(MenuSprite); }
 
-extern "C" void DrawTransferRecordList(u8 *self, int show, int reset, int skip) {
-    if (skip != 0)
+/* Page function: the NinSoft Store's menu, "Games" and "Design Challenge"
+ * on a news sheet. The upper news says what is new in the last week: Big
+ * Name Games (0x0700aa), the winners of a theme (0x0700ac), Weekly Games
+ * (0x0700ad), or "Currently closed." (0x0700ab); the lower one "Accepting
+ * game entries for Theme #{0}!" (0x0700a5) or not (0x0700a6), with a stamp
+ * when the player has entered. Entered for the first time it forgets all
+ * game states, and the store's graphics are loaded. */
+extern "C" void ShowStoreMenu(CenterScene *scene, int show, int first, int prepare) {
+    if (prepare != 0)
         return;
-    int both = 0;
-    if (show != 0 && reset != 0)
-        both = 1;
-    int none = 0;
-    if (show == 0 && reset == 0)
-        none = 1;
+    int entering = 0;
+    if (show != 0 && first != 0)
+        entering = 1;
+    int leaving = 0;
+    if (show == 0 && first == 0)
+        leaving = 1;
     if (show != 0) {
-        SetTransferPromptEnabled(self, 1, 1);
-        SetTransferPromptCallback(self, 1, Pos(PT(target_02205fa0, 0x2b0).x, PT(target_02205fa0, 0x2b0).y - 0x70));
-        DisableAllTransferSlots(self);
-        PT(self, 0x28dcc) = PT(target_02204fa0, 0x2d8);
-        SetTransferSlotEnabled(self, 0xf, 1, 0);
-        PT(self, 0x28de4) = PT(target_02204fa0, 0x810);
-        SetTransferSlotEnabled(self, 0x12, 1, 0);
-        SetTransferSlotEnabled(self, 0xf, 1, 1);
-        if (reset != 0) {
-            I32(self, 0x25f0) = 0;
-            LoadTransferRecordData(self, 0, 1);
-            u8 *g = target_021a2b90 + 0xf64;
-            MI_CpuFill8(g + 0x7c54, 0, 0x64);
-            MI_CpuFill8(g + 0xe948, 0, 0x1e);
-            MI_CpuFill8(g + 0x14b64, 0, 0x60);
-            MI_CpuFill8(g + 0x7cb8, 0, 0x64);
-            MI_CpuFill8(g + 0xe966, 0, 0x1e);
-            MI_CpuFill8(g + 0x14bc4, 0, 0x60);
+        SetSignalShown(scene, 1, 1);
+        SetCenterStep(scene, 1, Step(gCenterSteps2[CENTER_STEP_UPDATE_STORE_MENU_2 - 512].function,
+                                                 gCenterSteps2[CENTER_STEP_UPDATE_STORE_MENU_2 - 512].adjust - SCENE_CALLBACK_ADJUST));
+        HideFooterButtons(scene);
+        scene->footerCallbacks[CENTER_BUTTON_STORE_BACK] = gCenterSteps[CENTER_STEP_PRESS_STORE_MENU_BACK];
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 1, 0);
+        scene->footerCallbacks[CENTER_BUTTON_STORE_OK] = gCenterSteps[CENTER_STEP_PRESS_STORE_MENU_OK];
+        SetFooterButton(scene, CENTER_BUTTON_STORE_OK, 1, 0);
+        SetFooterButton(scene, CENTER_BUTTON_STORE_BACK, 1, 1);
+        if (first != 0) {
+            scene->storeChoice = 0;
+            LoadCatalog(scene, 0, 1);
+            CenterStore *store = &gCenterWork->store;
+            MI_CpuFill8(store->weeklyStates, 0, sizeof(store->weeklyStates));
+            MI_CpuFill8(store->bigNameStates, 0, sizeof(store->bigNameStates));
+            MI_CpuFill8(store->themeStates, 0, sizeof(store->themeStates));
+            MI_CpuFill8(store->weeklyOwned, 0, sizeof(store->weeklyOwned));
+            MI_CpuFill8(store->bigNameOwned, 0, sizeof(store->bigNameOwned));
+            MI_CpuFill8(store->themeOwned, 0, sizeof(store->themeOwned));
         }
-        UpdateTransferButton12Enabled(self, 1);
-        ConfigureTransferSceneLayers(self, 1);
-        ShowTransferModePanelLayout(self, 0xe);
-        I32(gScreens, 0xc8) = -0x20;
-        I32(gScreens, 0xc4) = 0;
+        UpdateStoreMenuOk(scene, 1);
+        SetTopScreen(scene, 1);
+        SetBoardScreen(scene, CENTER_LAYOUT_STORE_MENU);
+        gScreens[SCREEN_MAIN].bgScroll[2][1] = -0x20;
+        gScreens[SCREEN_MAIN].bgScroll[2][0] = 0;
     }
-    if (none != 0) {
-        I32(gScreens, 0xc8) = 0;
-        I32(gScreens, 0xd0) = 0;
+    if (leaving != 0) {
+        gScreens[SCREEN_MAIN].bgScroll[2][1] = 0;
+        gScreens[SCREEN_MAIN].bgScroll[3][1] = 0;
     }
-    if (both != 0 || none != 0)
-        LoadTransferScreenAssets(self, show, reset);
-    SetControlVisibility(self + 0x6bec, none);
-    SetControlVisibility(self + 0x6cc4, none);
-    SetControlVisibility(self + 0x6d9c, none);
-    SetTransferBrowserControlsVisibility(self);
+    if (entering != 0 || leaving != 0)
+        LoadStoreGraphics(scene, show, first);
+    SetControlVisibility(&scene->boardList, leaving);
+    SetControlVisibility(&scene->paperList, leaving);
+    SetControlVisibility(&scene->crateList, leaving);
+    HideStoreSprites(scene);
     if (show != 0) {
-        SetTransferWidgetAnimations(self, 8);
-        SetControlVisibility(self + 0x11af4, 1);
-        SetControlVisibility(ButtonAt(self, 0), 1);
-        SetControlVisibility(&((Btn *)ButtonAt(self, 0))[1], 1);
-        SetControlVisibility(self + 0x1810c, GetTransferEntryCappedCounter(self));
-        *(s16 *)(self + 0x18120) = 0xdd;
-        *(s16 *)(self + 0x18122) = 0x98;
-        SetSpriteAnimationIndex(self + 0x181d4, 0x61);
-        Method *vt = *(Method **)(self + 0x28c14);
-        u8 *strings = gMessageBank;
-        vt[1](self + 0x28c00, 0);
-        char text2[64];
+        SetSelectionMarkShape(scene, 8);
+        SetControlVisibility(&scene->storeList, 1);
+        SetControlVisibility(ButtonAt(scene, CENTER_STORE_GAMES), 1);
+        SetControlVisibility(&((Btn *)ButtonAt(scene, 0))[CENTER_STORE_CHALLENGE], 1);
+        SetControlVisibility(&scene->enteredStamp, HasEnteredChallenge(scene));
+        scene->enteredStamp.x = 0xdd;
+        scene->enteredStamp.y = 0x98;
+        SetSpriteAnimationIndex(scene->enteredStamp.image, 0x61);
+        const CenterCanvasMethods *canvas = CENTER_CANVAS_METHODS(&scene->text28BD8.charCanvas);
+        u8 *messages = gMessageBank;
+        canvas->clear(&scene->text28BD8.charCanvas, 0);
+        char dayText[64];
         char text[64];
-        int id = -1;
-        if (target_021a2b90[0x1041] != 0) {
-            id = 0x700ab;
-        } else if (IsTransferRecordSetEmpty(self) != 0) {
-            id = 0x700ab;
-        } else if (HasTransferRecordName_021efb78(self) != 0) {
-            id = 0x700aa;
-        } else if (HasMatchingTransferRecord(self) != 0) {
-            id = 0x700ac;
-            FormatTransferNumber(text, 0x40, ProcessLastTransferEntry(self), 2, 0, 0);
-            SetMessageArg(self + 0x28cc8, 0, text);
-        } else if (HasTransferRecordName_021efb34(self) != 0) {
-            s32 first = 0;
-            s32 second = 0;
-            id = 0x700ad;
-            ParseTransferDatesInRange(self, &first, &second);
-            FormatTransferNumber(text, 0x40, first, 2, 0, 0);
-            FormatTransferNumber(text2, 0x40, second, 2, 0, 0);
-            SetMessageArg(self + 0x28cc8, 0, text);
-            SetMessageArg(self + 0x28cc8, 1, text2);
+        int news = -1;
+        if (gCenterWork->store.closed != 0) {
+            news = CENTER_MESSAGE(0xAB);
+        } else if (IsStoreClosed(scene) != 0) {
+            news = CENTER_MESSAGE(0xAB);
+        } else if (HasNewBigNameGames(scene) != 0) {
+            news = CENTER_MESSAGE(0xAA);
+        } else if (HasNewThemeGames(scene) != 0) {
+            news = CENTER_MESSAGE(0xAC);
+            FormatNumberText(text, 0x40, ProcessLastTransferEntry(scene), 2, 0, 0);
+            SetMessageArg(&scene->textBuffer, 0, text);
+        } else if (HasNewWeeklyGames(scene) != 0) {
+            int month = 0;
+            int day = 0;
+            news = CENTER_MESSAGE(0xAD);
+            GetWeeklyGamesDate(scene, &month, &day);
+            FormatNumberText(text, 0x40, month, 2, 0, 0);
+            FormatNumberText(dayText, 0x40, day, 2, 0, 0);
+            SetMessageArg(&scene->textBuffer, 0, text);
+            SetMessageArg(&scene->textBuffer, 1, dayText);
         }
-        if (id >= 0) {
-            ExpandTextMarkers(self + 0x28cc8, GetMessageString(strings, id));
-            DrawSceneText_02201974(self, *(void **)(self + 0x28ccc), 0x80, 0x3c, 0x10, 1);
+        if (news >= 0) {
+            ExpandTextMarkers(&scene->textBuffer, GetMessageString(messages, news));
+            DrawBoardText(scene, scene->textBuffer.text, 0x80, 0x3c, 0x10, 1);
         }
-        int id2;
-        if (I32(target_021a2b90, 0x1bc4) <= 0) {
-            id2 = 0x700a6;
+        int challenge;
+        if (gCenterWork->store.contestCount <= 0) {
+            challenge = CENTER_MESSAGE(0xA6);
         } else {
-            id2 = 0x700a5;
-            FormatTransferNumber(text, 0x40, GetCappedSceneCounter(self), 2, 0, 1);
-            SetMessageArg(self + 0x28cc8, 0, text);
+            challenge = CENTER_MESSAGE(0xA5);
+            FormatNumberText(text, 0x40, GetChallengeThemeNumber(scene), 2, 0, 1);
+            SetMessageArg(&scene->textBuffer, 0, text);
         }
-        if (id2 >= 0) {
+        if (challenge >= 0) {
             int x = 0x80;
-            int w = 0x10;
-            if (GetTransferEntryCappedCounter(self) != 0) {
+            int align = 0x10;
+            if (HasEnteredChallenge(scene) != 0) {
                 x = 0xbd;
                 x += 2;
-                w = 0x20;
+                align = 0x20;
             }
-            ExpandTextMarkers(self + 0x28cc8, GetMessageString(strings, id2));
-            DrawSceneText_02201974(self, *(void **)(self + 0x28ccc), x, 0x72, w, 1);
+            ExpandTextMarkers(&scene->textBuffer, GetMessageString(messages, challenge));
+            DrawBoardText(scene, scene->textBuffer.text, x, 0x72, align, 1);
         }
-        QueueCanvasToVram(self + 0x28bd8, 0x16, 0x20);
+        QueueCanvasToVram(&scene->text28BD8, 0x16, 0x20);
     }
-    ResetTransferRecordWidgetPair(self);
+    ResetStoreMenuChoice(scene);
     if (show != 0) {
-        s32 state = I32(self, 0x25f0);
-        int sel = 0;
-        if (state == 0) {
-        } else if (state == 1) {
-            sel = 1;
+        int choice = scene->storeChoice;
+        int button = CENTER_STORE_GAMES;
+        if (choice == 0) {
+        } else if (choice == 1) {
+            button = CENTER_STORE_CHALLENGE;
         }
-        RefreshTransferPanelEntrySprites(self, ButtonAt(self, sel), target_02205238);
-        SetTransferDialogTextForRecords(self);
+        SelectControl(scene, ButtonAt(scene, button), gCenterStepResetStoreMenuChoice);
+        ShowStoreMenuHelp(scene);
     }
 }

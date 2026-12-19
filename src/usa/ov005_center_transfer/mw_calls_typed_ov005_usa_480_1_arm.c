@@ -1,35 +1,37 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckTransferPromptState ov005_021fc1f4_usa_typed
-#define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
-#define IsTransferPromptIdle target_022012ec
-#define CheckScenePromptState target_02203548
+#define IsStoreStepBlocked ov005_021fc1f4_usa_typed
+#define CanRunStep target_021fc1d8
+#define IsWifiBusy target_022012ec
+#define IsPackStepBlocked target_02203548
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/center_exchange.h"
+extern int CanRunStep();
+extern int IsWifiBusy();
+extern int IsPackStepBlocked();
+extern void target_021f2db0();         /* StepStoreDownload */
+/* gCenterWork, read through its plain address. */
+#define WORK (*(CenterWork **)0x21a2b90u)
 
-extern int MarkTransferPromptRequestAndCheckIdle();
-extern int IsTransferPromptIdle();
-extern int CheckScenePromptState();
-extern void target_021f2db0();
-
-int  CheckTransferPromptState(void *a1)
+/* Whether the store has to wait before the next request: the page is
+ * changing, something is being loaded or unpacked, or the worker is busy. A
+ * list of games being downloaded is moved on meanwhile. */
+int  IsStoreStepBlocked(CenterScene *scene)
 {
-  if ( MarkTransferPromptRequestAndCheckIdle(a1) == 0 )
+  if ( CanRunStep(scene) == 0 )
     return 1;
-  if ( *((u8 *)a1 + 9553) == 0 )
+  if ( scene->saveIdle == 0 )
     return 1;
-  if ( *(u8 *)((*(u32 *)0x21a2b90u) + 7568) != 0 )
+  if ( WORK->store.loading != 0 )
   {
-    target_021f2db0(a1, 1);
+    target_021f2db0(scene, 1);
     return 1;
   }
-  else if ( CheckScenePromptState(a1) != 0 )
+  else if ( IsPackStepBlocked(scene) != 0 )
   {
     return 1;
   }
   else
   {
-    return IsTransferPromptIdle((int)a1);
+    return IsWifiBusy((int)scene);
   }
 }
-

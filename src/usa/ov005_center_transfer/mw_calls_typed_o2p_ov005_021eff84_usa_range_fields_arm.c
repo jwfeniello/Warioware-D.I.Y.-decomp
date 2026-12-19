@@ -1,47 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DecodeClampedDate ov005_021eff84_usa_range_fields
+#define DecodeStoreDate ov005_021eff84_usa_range_fields
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/center.h"
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef int bool;
-typedef unsigned char undefined;
-
-void DecodeClampedDate(undefined *arg0, undefined *arg1, undefined *arg2, undefined *arg3, byte * slot_4)
-
+/* Decodes a 3-byte date of a store list (year from 2000, month, day). Bad
+ * values are clamped: year at most 2099, month 1-12, day 1-31. */
+void DecodeStoreDate(CenterScene *scene, int *year, int *month, int *day, unsigned char *date)
 {
-  uint uVar1;
-  uint uVar2;
-  uint uVar3;
-
-  
-  uVar1 = (uint)*slot_4;
-  uVar2 = (uint)slot_4[1];
-  uVar3 = (uint)slot_4[2];
-  if (99 < uVar1) {
-    uVar1 = 99;
-  }
-  if (0xc < uVar2) {
-    uVar2 = 0xc;
-  }
-  if (0x1f < uVar3) {
-    uVar3 = 0x1f;
-  }
-  if (uVar2 < 1U) {
-    uVar2 = 1;
-  }
-  if (uVar3 < 1U) {
-    uVar3 = 1;
-  }
-  if (arg1 != (undefined *)0x0) {
-    *(uint *)arg1 = uVar1 + 2000;
-  }
-  if (arg2 != (undefined *)0x0) {
-    *(uint *)arg2 = uVar2;
-  }
-  if (arg3 != (undefined *)0x0) {
-    *(uint *)arg3 = uVar3;
-  }
-  return;
+    unsigned int y = (unsigned int)date[0];
+    unsigned int m = (unsigned int)date[1];
+    unsigned int d = (unsigned int)date[2];
+    if (99 < y) {
+        y = 99;
+    }
+    if (12 < m) {
+        m = 12;
+    }
+    if (31 < d) {
+        d = 31;
+    }
+    if (m < 1U) {
+        m = 1;
+    }
+    if (d < 1U) {
+        d = 1;
+    }
+    if (year != 0) {
+        *year = y + CENTER_YEAR_BASE;
+    }
+    if (month != 0) {
+        *month = m;
+    }
+    if (day != 0) {
+        *day = d;
+    }
+    return;
 }

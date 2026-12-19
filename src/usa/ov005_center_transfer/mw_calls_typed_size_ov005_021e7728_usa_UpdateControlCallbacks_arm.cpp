@@ -1,69 +1,60 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateControlCallbacks_021e7728 ov005_021e7728_usa_UpdateControlCallbacks
+#define AskToGiveProduct ov005_021e7728_usa_UpdateControlCallbacks
 #define gNoCallback target_020bfc00
-#define SetTransferSlotEnabled target_0220185c
-#define ExpandTextMarkers target_0200c084
+#define SetFooterButton target_0220185c
+#define gCenterStepDoNothing_3 target_02205ed0
+#define ReplaceBoxChoiceByShelf target_021e6ce8
 #define SetMessageArg target_0200c250
-#define StartTransferPromptIfEnabled target_021e6ce8
-#define StartTransferPromptAction target_021fc26c
-#define SetTransferDialogText target_021fc71c
-#define ShowTransferMenuPrompt target_021fcb2c
-#define ResetControlCallbackState target_021fce5c
-#define SetTransferSelectionAnimation target_021fce78
-#define GetTransferMessageBuffer target_02202524
-#define StartTransferPromptAnimation target_02202800
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
+#define ExpandTextMarkers target_0200c084
+#define StartCenterFadeIn target_02202800
+#define GetLoadedTitle target_02202524
+#define ShowWindowText target_021fcb2c
 #define ShowPromptChoice2 target_02038290
+#define RememberShelfSelection target_021fce5c
+#define OpenShelf target_021fcbf4
+#define SelectKindTab target_021fce78
+#define ShowHint target_021fc71c
+#define StartLinkStep target_021fc26c
 /* NAMES END */
-#include "generated/prompt_positions.h"
-class Receiver;
-typedef void (Receiver::*Callback)();
-extern "C" {
-extern Callback target_02205ed0;
-extern MemberCallbackRecord target_02204fa0[];
-void ExpandTextMarkers(u8 *, int);
-void SetMessageArg(u8 *, int, int);
-void StartTransferPromptIfEnabled(u8 *);
-void StartTransferPromptAction(u8 *, Callback);
-void SetTransferDialogText(u8 *, u8 *, int);
-void ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *);
-void target_021fcbf4(u8 *, int, int, int, int);
-void ResetControlCallbackState(u8 *);
-void SetTransferSelectionAnimation(u8 *, int, int, int);
-void SetTransferSlotEnabled(u8 *, int, int, int);
-u8 *GetTransferMessageBuffer(u8 *, int);
-void StartTransferPromptAnimation(u8 *, int, int);
-}
-extern "C" void UpdateControlCallbacks_021e7728(u8 *editor) {
-  StartTransferPromptIfEnabled(editor);
-  *(MemberCallbackRecord *)(editor + 0x2588) = gNoCallback;
-  StartTransferPromptAnimation(editor, gNoCallback.functionAddress,
-                  gNoCallback.encodedThisAdjustment);
-  u8 *selectedResource = GetTransferMessageBuffer(editor, *(int *)(editor + 0x25b8));
-  SetMessageArg(editor + 0x28cc8, 11, (int)selectedResource);
-  int result96 = GetMessageString(gMessageBank, 458895);
-  ExpandTextMarkers(editor + 0x28cc8, result96);
-  ShowTransferMenuPrompt(editor, *(int *)(editor + 0x28ccc), editor + 0x28610,
-                  editor + 0x28b4c);
-  MemberCallbackRecord callback0, callback1;
-  callback1 = target_02204fa0[487];
-  callback1.encodedThisAdjustment -= 112;
-  callback0 = target_02204fa0[412];
-  callback0.encodedThisAdjustment -= 112;
-  ShowPromptChoice2(editor, 0, callback0, callback1, gNoCallback,
-                  gNoCallback, gNoCallback);
-  ResetControlCallbackState(editor);
-  target_021fcbf4(editor, 0, 1, *(int *)(editor + 0x25b8),
-                  *(int *)(editor + 0x25c0));
-  SetTransferSelectionAnimation(editor, *(int *)(editor + 0x25b8), 0, 1);
-  SetTransferSlotEnabled(editor, 1, 0, 1);
-  SetTransferSlotEnabled(editor, 3, 0, 1);
-  SetTransferSlotEnabled(editor, 4, 0, 1);
-  *(u8 *)(editor + 0x25de) = 0;
-  SetMessageArg(editor + 0x28cc8, 0, *(int *)(editor + 0x39fb0));
-  int result424 = GetMessageString(gMessageBank, 458752);
-  ExpandTextMarkers(editor + 0x28cc8, result424);
-  SetTransferDialogText(editor, (u8 *)(*(int *)(editor + 0x28ccc)), 1);
-  StartTransferPromptAction(editor, target_02205ed0);
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepDoNothing_3;
+#define kRefuseRequest gCenterSteps[487]  /* 021e79d8 */
+#define kGiveProduct gCenterSteps[412]  /* 021e7924 */
+#define kDoNothing_021e552c gCenterStepDoNothing_3  /* 021e552c */
+extern "C" void ReplaceBoxChoiceByShelf(CenterScene *);
+
+/* The partner's wish is known: shows the shelf with that product, its case
+ * on the top screen, and asks "Send {11}?"; the worker says "{0} wants this
+ * product!" No button works meanwhile. */
+extern "C" void AskToGiveProduct(CenterScene *scene) {
+  ReplaceBoxChoiceByShelf(scene);
+  scene->requestStep = gNoCallback;
+  StartCenterFadeIn(scene, gNoCallback);
+  const char *title = GetLoadedTitle(scene, scene->productKind);
+  SetMessageArg(&scene->textBuffer, 11, title);
+  const char *question = GetMessageString(gMessageBank, CENTER_MESSAGE(0x8f));
+  ExpandTextMarkers(&scene->textBuffer, question);
+  ShowWindowText(scene, scene->textBuffer.text, &scene->control28610, &scene->baseWindow1);
+  SceneCallback onYes, onNo;
+  onNo = kRefuseRequest;
+  onNo.adjust -= SCENE_CALLBACK_ADJUST;
+  onYes = kGiveProduct;
+  onYes.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptChoice2(scene, 0, onYes, onNo, gNoCallback, gNoCallback, gNoCallback);
+  RememberShelfSelection(scene);
+  OpenShelf(scene, 0, 1, scene->productKind, scene->productSlot);
+  SelectKindTab(scene, scene->productKind, 0, 1);
+  SetFooterButton(scene, CENTER_BUTTON_BACK, 0, 1);
+  SetFooterButton(scene, CENTER_BUTTON_SEND, 0, 1);
+  SetFooterButton(scene, CENTER_BUTTON_REQUEST, 0, 1);
+  scene->shelfActive = 0;
+  SetMessageArg(&scene->textBuffer, 0, (const char *)scene->partnerName);
+  const char *speech = GetMessageString(gMessageBank, CENTER_MESSAGE(0x00));
+  ExpandTextMarkers(&scene->textBuffer, speech);
+  ShowHint(scene, scene->textBuffer.text, 1);
+  StartLinkStep(scene, kDoNothing_021e552c);
 }

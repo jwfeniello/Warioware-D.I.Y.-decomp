@@ -1,91 +1,115 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateObjectSpriteAnimation main_020323c4_usa_UpdateObjectSpriteAnimation
+#define TickDisplaySprite main_020323c4_usa_UpdateObjectSpriteAnimation
 #define gDisplayFrameTimes target_020b7d60
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectArtRate target_020310a4
 #define UpdateObjectAnimationRecord target_02033140
 #define SetSpriteAnimationIndex target_0200aa2c
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/menu_ui.h"
+
 extern "C" {
-extern int gDisplayFrameTimes[];
-u8 GetObjectArtFrameCount(u8 *, int, int);
-int GetObjectArtRate(u8 *, int, int);
-void UpdateObjectAnimationRecord(u8 *), SetSpriteAnimationIndex(u8 *, short);
+extern int gDisplayFrameTimes[]; /* 20.12 ticks a frame lasts, by rate */
+u8 GetObjectArtFrameCount(u8 *game, int object, int art);
+int GetObjectArtRate(u8 *game, int object, int art);
+void UpdateObjectAnimationRecord(DisplaySprite *), SetSpriteAnimationIndex(u8 *image, short);
 }
 
-struct Bits {
-    u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1;
+/* Bits of DisplaySprite.flags and flags40, read as bit fields. */
+struct SpriteFlagBits {
+    u8 bit0 : 1, bit1 : 1, bit2 : 1, visible : 1;
 };
+struct MotionFlagBits {
+    u8 shown : 1;
+};
+#define SPRITE_FLAGS(sprite) ((SpriteFlagBits *)&(sprite)->flags)
+#define MOTION_FLAGS(sprite) ((MotionFlagBits *)&(sprite)->flags40)
 
-extern "C" void UpdateObjectSpriteAnimation(u8 *const s, int delta) {
-    if (!(*(u8 **)(s + 0xc8)) || !s[0xcc])
+/* The two extra widgets of the sprite (a sprite control each). */
+#define CORNER_WIDGET(sprite) ((MenuSprite *)(sprite)->cornerWidget)
+#define CENTRE_WIDGET(sprite) ((MenuSprite *)(sprite)->centreWidget)
+/* The corner widget bobs: down 2 pixels and back in BOB_TICKS ticks. */
+#define BOB_TICKS 64
+#define BOB_TICKS_PER_PIXEL 16
+
+/* The tick of a display sprite (virtual slot 4; one sprite per microgame
+ * object): advances the art's animation by `delta` (20.12 ticks).
+ * - The corner widget (the switch marker) follows the art's top-right
+ *   corner, bobbing up and down, and shows animation id + switchOn. It is
+ *   drawn in front (OAM priority 0) while that corner is inside the play
+ *   area, else behind (2). The centre widget follows the position.
+ * - While the animation plays (unknownEC) the frame follows from the time
+ *   played: a one-shot stops at the last frame, a loop wraps. The frame
+ *   time is that of `rate`, or of the art's own rate for -1.
+ * PositionObjectSpriteOverlays (0x02033068) places the widgets in the same
+ * way without the bobbing. */
+extern "C" void TickDisplaySprite(DisplaySprite *const sprite, int delta) {
+    if (!sprite->game || !sprite->shown)
         return;
-    (*(int *)(s + 0xf8)) += delta;
-    if (!((Bits *)(s + 0x20))->b3)
+    sprite->elapsed += delta;
+    if (!SPRITE_FLAGS(sprite)->visible)
         return;
-    if (!((Bits *)(s + 0x40))->b0)
+    if (!MOTION_FLAGS(sprite)->shown)
         return;
-    u8 *top = (*(u8 **)(s + 0x104));
-    if (top) {
-        int half = (((*(int *)(s + 0x114)) + 1) * 16) / 2;
-        int d = (*(int *)(top + 12) / 4096) & 63;
-        if (d >= 32) {
-            d -= 32;
-            d = -d;
+    MenuSprite *corner = CORNER_WIDGET(sprite);
+    if (corner) {
+        int half = ((sprite->size + 1) * 16) / 2;
+        int bob = (corner->timer / 4096) & (BOB_TICKS - 1);
+        if (bob >= BOB_TICKS / 2) {
+            bob -= BOB_TICKS / 2;
+            bob = -bob;
         }
-        int dy = d / 16;
-        int y = (*(short *)(s + 0x16)) - half;
-        int x = (*(short *)(s + 0x14)) + half;
-        *(short *)(top + 20) = x;
-        *(short *)(top + 22) = dy + y;
-        top = (*(u8 **)(s + 0x104));
-        SetSpriteAnimationIndex(top + 0xc8, (short)(top[0xbc] + s[0x101]));
-        int t;
-        if ((t = (*(short *)(s + 0x14)) + half) >= 32 && t <= 224 &&
-            (t = (*(short *)(s + 0x16)) - half) >= 32 && t <= 160)
-            *(u16 *)((*(u8 **)(s + 0x104)) + 0x164) &= ~0xc00;
+        int bobY = bob / BOB_TICKS_PER_PIXEL;
+        int y = sprite->y - half;
+        int x = sprite->x + half;
+        corner->x = x;
+        corner->y = bobY + y;
+        corner = CORNER_WIDGET(sprite);
+        SetSpriteAnimationIndex(corner->image, (short)(corner->id + sprite->switchOn));
+        int edge;
+        if ((edge = sprite->x + half) >= DISPLAY_SCREEN_OFFSET &&
+            edge <= DISPLAY_SCREEN_OFFSET + MICROGAME_PLAY_WIDTH &&
+            (edge = sprite->y - half) >= DISPLAY_SCREEN_OFFSET &&
+            edge <= DISPLAY_SCREEN_OFFSET + MICROGAME_PLAY_HEIGHT)
+            CORNER_WIDGET(sprite)->attributes &= ~SCENE_SPRITE_PRIORITY_MASK;
         else
-            *(u16 *)((*(u8 **)(s + 0x104)) + 0x164) =
-                (*(u16 *)((*(u8 **)(s + 0x104)) + 0x164) & ~0xc00) | 0x800;
+            CORNER_WIDGET(sprite)->attributes =
+                (CORNER_WIDGET(sprite)->attributes & ~SCENE_SPRITE_PRIORITY_MASK) |
+                2 << SCENE_SPRITE_PRIORITY_SHIFT;
     }
-    u8 *other = (*(u8 **)(s + 0x108));
-    if (other) {
-        short y = (*(short *)(s + 0x16)), x = (*(short *)(s + 0x14));
-        *(short *)(other + 20) = x;
-        *(short *)(other + 22) = y;
+    MenuSprite *centre = CENTRE_WIDGET(sprite);
+    if (centre) {
+        short y = sprite->y, x = sprite->x;
+        centre->x = x;
+        centre->y = y;
     }
-    if (!s[0xec])
+    if (!sprite->unknownEC)
         return;
-    switch ((*(int *)(s + 0xf0))) {
-    case 0:
+    switch (sprite->unknownF0) {
+    case PLAYBACK_HOLD:
         break;
-    case 1: {
-        u8 frames = GetObjectArtFrameCount((*(u8 **)(s + 0xc8)), (*(int *)(s + 0xe0)),
-                                           (*(int *)(s + 0xe4)));
-        int speed =
-            GetObjectArtRate((*(u8 **)(s + 0xc8)), (*(int *)(s + 0xe0)), (*(int *)(s + 0xe4)));
-        if ((*(int *)(s + 0xf4)) != -1)
-            speed = (*(int *)(s + 0xf4));
-        int interval = gDisplayFrameTimes[speed];
-        if ((*(int *)(s + 0xf8)) >= interval * frames)
-            (*(int *)(s + 0xe8)) = frames - 1;
+    case PLAYBACK_ONCE: {
+        u8 frames = GetObjectArtFrameCount(sprite->game, sprite->object, sprite->art);
+        int rate = GetObjectArtRate(sprite->game, sprite->object, sprite->art);
+        if (sprite->rate != ANIMATION_RATE_DEFAULT)
+            rate = sprite->rate;
+        int frameTime = gDisplayFrameTimes[rate];
+        if (sprite->elapsed >= frameTime * frames)
+            sprite->frame = frames - 1;
         else
-            (*(int *)(s + 0xe8)) = (*(int *)(s + 0xf8)) / interval;
+            sprite->frame = sprite->elapsed / frameTime;
         break;
     }
-    case 2: {
-        unsigned frames = GetObjectArtFrameCount((*(u8 **)(s + 0xc8)), (*(int *)(s + 0xe0)),
-                                                 (*(int *)(s + 0xe4)));
-        int speed =
-            GetObjectArtRate((*(u8 **)(s + 0xc8)), (*(int *)(s + 0xe0)), (*(int *)(s + 0xe4)));
-        if ((*(int *)(s + 0xf4)) != -1)
-            speed = (*(int *)(s + 0xf4));
-        unsigned interval = gDisplayFrameTimes[speed];
-        (*(int *)(s + 0xe8)) = (unsigned)(*(int *)(s + 0xf8)) / interval % frames;
+    case PLAYBACK_LOOP: {
+        unsigned frames = GetObjectArtFrameCount(sprite->game, sprite->object, sprite->art);
+        int rate = GetObjectArtRate(sprite->game, sprite->object, sprite->art);
+        if (sprite->rate != ANIMATION_RATE_DEFAULT)
+            rate = sprite->rate;
+        unsigned frameTime = gDisplayFrameTimes[rate];
+        sprite->frame = (unsigned)sprite->elapsed / frameTime % frames;
         break;
     }
     }
-    UpdateObjectAnimationRecord(s);
+    UpdateObjectAnimationRecord(sprite);
 }

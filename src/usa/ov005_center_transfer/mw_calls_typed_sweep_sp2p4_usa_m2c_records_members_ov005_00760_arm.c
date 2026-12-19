@@ -1,185 +1,102 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define TickDelayedTransferSound ov005_02201d80_usa_m2c_records_members_sweep_sp2p4_natural
-#define UpdateTransferRecordPreview ov005_022022e4_usa_m2c_records_members_sweep_sp2p4_natural
-#define gSaveManager target_021a2d24
+#define UpdateDelayedSound ov005_02201d80_usa_m2c_records_members_sweep_sp2p4_natural
+#define UpdateCasePreview ov005_022022e4_usa_m2c_records_members_sweep_sp2p4_natural
 #define gSaveWorkBuffer target_021a5d24
+#define gSaveManager target_021a2d24
 #define UpdateSaveLoad target_0202c054
 #define IsShelfEntryInSlot target_02040094
-#define IsTransferWidgetActive target_02202b54
+#define IsWindowOpen target_02202b54
 #define PlaySoundEffect target_02005ba4
 #define CopyRecordPreviewTiles target_02042790
-#define SetTransferSelectionControlVisibility target_02201cac
-#define LoadTransferSelectionPreview target_02202018
-#define OpenTransferRecordEntryPreview target_022021d4
+#define ShowCaseTurnButton target_02201cac
+#define DrawCase target_02202018
+#define PreviewCreation target_022021d4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/center_exchange.h"
+extern int gSaveManager;
+extern int gSaveWorkBuffer;
+int UpdateSaveLoad(int *, int *);              /* 1 once the creation is loaded */
+int IsShelfEntryInSlot(Shelf *, int slot);
+int IsWindowOpen(CenterScene *);     /* the window is open */
+void PlaySoundEffect(void *, int);
+void CopyRecordPreviewTiles(CreationCase *, int *); /* draws the game's title screen on the case */
+void ShowCaseTurnButton(CenterScene *, int shown, int atOnce);
+void DrawCase(CenterScene *);
+void PreviewCreation(CenterScene *, int kind, int slot, unsigned int source);
 
-struct Data_UpdatePreviewWorker_arg0 {
-    u8 padding_0[166680];
-    u32 field_28b18;
-    u8 padding_28b1c[72];
-    u32 field_28b64;
-};
-struct Data_IsSaveRecordMatch_arg0 {
-    u8 padding_0[39300];
-    u32 field_9984;
-    u8 padding_9988[20];
-    u16 field_999c;
-    u8 padding_999e[66];
-    u32 field_99e0;
-};
-struct Data_CopyRecordPreviewTiles_arg0 {
-    u8 padding_0[216];
-    u32 field_d8;
-};
-struct Data_func_ov005_02201d80_arg0 {
-    u8 padding_0[310160];
-    s32 field_4bb90;
-    u32 field_4bb94;
-    u8 field_4bb98;
-};
-struct Data_func_ov005_02202018_arg0 {
-    u8 padding_0[9556];
-    u32 field_2554;
-    u8 padding_2558[133432];
-    u32 field_22e90;
-    u32 field_22e94;
-    u8 padding_22e98[24472];
-    u32 field_28e30;
-    s32 field_28e34;
-    u8 field_28e38;
-    u8 padding_28e39[3];
-    u32 field_28e3c;
-};
-struct Data_func_ov005_022021d4_arg0 {
-    u8 padding_0[9553];
-    u8 field_2551;
-    u8 padding_2552[166];
-    u32 field_25f8;
-    u8 padding_25fc[157716];
-    u8 field_28e10;
-    u8 padding_28e11[1];
-    u8 field_28e12;
-    u8 padding_28e13[1];
-    u32 field_28e14;
-    u32 field_28e18;
-    u32 field_28e1c;
-    u32 field_28e20;
-    u32 field_28e24;
-    u32 field_28e28;
-};
-struct Data_func_ov005_022022e4_arg0 {
-    u8 padding_0[9553];
-    u8 field_2551;
-    u8 padding_2552[2];
-    u32 field_2554;
-    u8 padding_2558[84];
-    u8 field_25ac;
-    u8 padding_25ad[49];
-    u8 field_25de;
-    u8 padding_25df[25];
-    u32 field_25f8;
-    u8 padding_25fc[93208];
-    u8 field_19214;
-    u8 padding_19215[39279];
-    s32 field_22b84;
-    u8 padding_22b88[25224];
-    u8 field_28e10;
-    u8 field_28e11;
-    u8 padding_28e12[14];
-    u32 field_28e20;
-    u32 field_28e24;
-    u32 field_28e28;
-    s32 field_28e2c;
-};
-struct Data_func_ov005_02202b54_arg0 {
-    u8 padding_0[504];
-    u32 field_1f8;
-    u32 field_1fc;
-};
-extern s32 gSaveManager;
-extern s32 gSaveWorkBuffer;
-s32 UpdateSaveLoad(struct Data_UpdatePreviewWorker_arg0 *, M2C_UNK *);
-s32 IsShelfEntryInSlot(struct Data_IsSaveRecordMatch_arg0 *, s32);
-s32 IsTransferWidgetActive(struct Data_func_ov005_02202b54_arg0 *);
-void PlaySoundEffect(void *, s32);
-void CopyRecordPreviewTiles(struct Data_CopyRecordPreviewTiles_arg0 *, M2C_UNK *);
-void SetTransferSelectionControlVisibility(void *, s32, s32);
-void LoadTransferSelectionPreview(struct Data_func_ov005_02202018_arg0 *);
-void OpenTransferRecordEntryPreview(struct Data_func_ov005_022021d4_arg0 *, s32, s32, u32);
+/* Every frame: counts down to the sound of PlayCenterSoundLater. */
+void UpdateDelayedSound(CenterScene *scene) {
+    int delay;
+    int left;
 
-void TickDelayedTransferSound(struct Data_func_ov005_02201d80_arg0 *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-
-    if ((arg0->field_4bb98 != 0) && (IsTransferWidgetActive((struct Data_func_ov005_02202b54_arg0 *) arg0) == 0)) {
+    if ((scene->delayedSoundNeedsWindow != 0) && (IsWindowOpen(scene) == 0)) {
         return;
     }
-    temp_r0 = arg0->field_4bb90;
-    if (temp_r0 <= 0) {
+    delay = scene->soundDelay;
+    if (delay <= 0) {
         return;
     }
-    temp_r0_2 = temp_r0 - 1;
-    arg0->field_4bb90 = temp_r0_2;
-    if (temp_r0_2 != 0) {
+    left = delay - 1;
+    scene->soundDelay = left;
+    if (left != 0) {
         return;
     }
-    PlaySoundEffect(&arg0->padding_0[0x4BB88], (s32) arg0->field_4bb94);
+    PlaySoundEffect(scene->soundB, scene->delayedSound);
 }
 
-void UpdateTransferRecordPreview(struct Data_func_ov005_022022e4_arg0 *arg0) {
-    s32 temp_r0;
-    s32 temp_r1_4;
-    u32 temp_r1;
-    u32 temp_r1_2;
-    u32 temp_r1_3;
+/* Every frame: moves the loading of the product shown on the top screen on.
+ * When a load has ended, the one asked for meanwhile starts; the case is drawn
+ * a frame after ShowCase asked for it; and once the product is loaded and the
+ * case has settled (thumbnailDelay), a game's title screen is drawn on it and
+ * the button that turns the case over appears. */
+void UpdateCasePreview(CenterScene *scene) {
+    int wait;
+    int slot;
+    unsigned int delay;
+    unsigned int queued;
+    unsigned int source;
 
-    temp_r1 = arg0->field_25f8;
-    if (temp_r1 != 0) {
-        arg0->field_25f8 = temp_r1 - 1;
+    delay = scene->thumbnailDelay;
+    if (delay != 0) {
+        scene->thumbnailDelay = delay - 1;
     }
-    if ((arg0->field_28e10 == 0) && (arg0->field_2551 == 0)) {
-        if (UpdateSaveLoad((struct Data_UpdatePreviewWorker_arg0 *) &gSaveManager, &gSaveWorkBuffer) != 0) {
-            arg0->field_2551 = 1;
+    if ((scene->caseLoading == 0) && (scene->saveIdle == 0)) {
+        if (UpdateSaveLoad(&gSaveManager, &gSaveWorkBuffer) != 0) {
+            scene->saveIdle = 1;
         }
     }
-    if ((arg0->field_28e10 != 0) && (UpdateSaveLoad((struct Data_UpdatePreviewWorker_arg0 *) &gSaveManager, &gSaveWorkBuffer) != 0)) {
-        arg0->field_28e10 = 0;
-        arg0->field_2551 = 1;
-        temp_r1_2 = arg0->field_28e20;
-        if (temp_r1_2 != 3) {
-            OpenTransferRecordEntryPreview((struct Data_func_ov005_022021d4_arg0 *) arg0, (s32) temp_r1_2, (s32) arg0->field_28e24, arg0->field_28e28);
-            arg0->field_28e20 = 3;
+    if ((scene->caseLoading != 0) && (UpdateSaveLoad(&gSaveManager, &gSaveWorkBuffer) != 0)) {
+        scene->caseLoading = 0;
+        scene->saveIdle = 1;
+        queued = scene->queuedKind;
+        if (queued != SAVE_KINDS) {
+            PreviewCreation(scene, (int) queued, scene->queuedSlot, scene->queuedSource);
+            scene->queuedKind = SAVE_KINDS;
         }
     }
-    if (arg0->field_28e11 != 0) {
-        temp_r0 = arg0->field_28e2c;
-        if (temp_r0 < 1) {
-            arg0->field_28e2c = temp_r0 + 1;
+    if (scene->casePending != 0) {
+        wait = scene->caseWait;
+        if (wait < 1) {
+            scene->caseWait = wait + 1;
         } else {
-            arg0->field_28e11 = 0;
-            LoadTransferSelectionPreview((struct Data_func_ov005_02202018_arg0 *) arg0);
+            scene->casePending = 0;
+            DrawCase(scene);
         }
     }
-    if (arg0->field_2551 != 0) {
-        temp_r1_3 = arg0->field_2554;
-        if (temp_r1_3 != 0) {
-            if (arg0->field_25f8 != 0) {
+    if (scene->saveIdle != 0) {
+        source = scene->thumbnailSource;
+        if (source != 0) {
+            if (scene->thumbnailDelay != 0) {
                 return;
             }
-            CopyRecordPreviewTiles((struct Data_CopyRecordPreviewTiles_arg0 *) (&arg0->padding_0[0x3DC] + 0x22800), (s32 *) temp_r1_3);
-            if (((u32) (arg0->field_19214 << 0x1C) >> 0x1F) != 0) {
-                temp_r1_4 = arg0->field_22b84;
-                if ((temp_r1_4 >= 0) && (arg0->field_25de != 0) && ((arg0->field_25ac == 0) || (IsShelfEntryInSlot((struct Data_IsSaveRecordMatch_arg0 *) (&arg0->padding_0[0x1F4] + 0x19000), temp_r1_4) == 0))) {
-                    SetTransferSelectionControlVisibility(arg0, 1, 0);
+            CopyRecordPreviewTiles(&scene->packageCase, (int *) source);
+            if (((unsigned int) (scene->shelf.list.flags << 0x1C) >> 0x1F) != 0) {
+                slot = scene->shelf.selected;
+                if ((slot >= 0) && (scene->shelfActive != 0) && ((scene->stocking == 0) || (IsShelfEntryInSlot(&scene->shelf, slot) == 0))) {
+                    ShowCaseTurnButton(scene, 1, 0);
                 }
             }
-            arg0->field_2554 = 0;
+            scene->thumbnailSource = 0;
         }
     }
 }
-

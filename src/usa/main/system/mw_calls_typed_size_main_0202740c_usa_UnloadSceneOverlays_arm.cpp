@@ -1,23 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UnloadSceneOverlays main_0202740c_usa_UnloadSceneOverlays
 #define FS_UnloadOverlay target_02099820
-#define IsModeNot3 target_021e09b8
-#define IsModeNot2 target_021e09d4
-#define UnloadTransferOverlay target_021e0b80
+#define IsReturningToCenter target_021e09b8
+#define IsCenterOverlayNeeded target_021e09d4
+#define LeaveCenterNetworkIdle target_021e0b80
 /* NAMES END */
 #include "wwdiy/scene_manager.h"
 
 extern "C" {
 void FS_UnloadOverlay(int, unsigned);
-int IsModeNot3(), IsModeNot2();
-void UnloadTransferOverlay();
+int IsReturningToCenter(), IsCenterOverlayNeeded();
+void LeaveCenterNetworkIdle();
 }
 
 /* Slot 2 of the scene factory (a scene was suspended), also called by slot
  * 1 when a scene leaves: unloads the overlays LoadSceneOverlays loaded for
- * the mode. For the Center (mode 7) it asks ov005 first: IsModeNot3
- * (0x021e09b8) and IsModeNot2 (0x021e09d4) decide whether its network
- * part (UnloadTransferOverlay), ov005 itself and ov030 go. */
+ * the mode. For the Center (mode 7) it asks ov005 first: IsReturningToCenter
+ * (0x021e09b8) and IsCenterOverlayNeeded (0x021e09d4) decide whether its network
+ * part (LeaveCenterNetworkIdle), ov005 itself and ov030 go. */
 extern "C" void UnloadSceneOverlays(struct SceneFactory *factory, unsigned mode) {
   switch (mode) {
   case SCENE_MODE_TITLE:
@@ -41,10 +41,10 @@ extern "C" void UnloadSceneOverlays(struct SceneFactory *factory, unsigned mode)
     break;
   case SCENE_MODE_CENTER:
   {
-    int keepNetwork = IsModeNot3();
-    int centerLoaded = IsModeNot2();
+    int keepNetwork = IsReturningToCenter();
+    int centerLoaded = IsCenterOverlayNeeded();
     if (keepNetwork)
-      UnloadTransferOverlay();
+      LeaveCenterNetworkIdle();
     if (centerLoaded)
       FS_UnloadOverlay(MI_PROCESSOR_ARM9, FS_OVERLAY_ID(ov005));
     if (!keepNetwork)

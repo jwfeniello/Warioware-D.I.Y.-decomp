@@ -1,64 +1,90 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawPackageNumber main_02041808_usa_SetLetterAndNumberSprites
 #define SetEntryAnimation target_02011960
-#define GetCharacterSpriteWidth target_020406a0
+#define GetCaseTextColor target_020406a0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/menu_ui.h"
+#include "wwdiy/save.h"
+
 extern "C" {
-int GetCharacterSpriteWidth(int);
-void SetEntryAnimation(u8 *, int, int);
+/* Really the text colour for a case colour: 1 (dark) or 14 (light). */
+int GetCaseTextColor(int color);
+void SetEntryAnimation(MenuSprite *, int state, int offset);
 }
 
-extern "C" void DrawPackageNumber(u8 *control, int style, int letter, u8 *data) {
-    if (!(*(u8 **)(control + (0) * 4 + 0x234)))
+/* CreationCase.sprites234: the characters of the package number, such as
+ * G-WARI-0016-001. */
+enum PackageNumberSprite {
+    PACKAGE_KIND_LETTER = 0,
+    PACKAGE_DASH_1 = 1,
+    PACKAGE_CODE_FIRST = 2,        /* four letters */
+    PACKAGE_CODE_LAST = 5,
+    PACKAGE_DASH_2 = 6,
+    PACKAGE_NUMBER_FIRST = 7,      /* four digits */
+    PACKAGE_NUMBER_LAST = 10,
+    PACKAGE_DASH_3 = 11,
+    PACKAGE_COPIES_FIRST = 12,     /* three digits */
+    PACKAGE_COPIES_LAST = 14
+};
+#define PACKAGE_MAX_COPIES 999
+#define HEADER(bytes) ((CreationHeader *)(bytes))
+
+/* Shows a creation's package number on its case with the sprites the scene
+ * gave it (null ones are skipped): the kind's letter (g, r or m), the
+ * header's four-letter code, the shipping number plus 1 and how often it
+ * was passed on. State 1 of each sprite is the dark version, for the case
+ * colours that take dark text. */
+extern "C" void DrawPackageNumber(CreationCase *box, int color, int kindLetter,
+                                  unsigned char *header) {
+    if (!box->sprites234[PACKAGE_KIND_LETTER])
         return;
-    int bank = GetCharacterSpriteWidth(style) == 1;
-    SetEntryAnimation((*(u8 **)(control + (0) * 4 + 0x234)), bank, letter - 'a');
-    u8 *name = data + 0xcf;
-    if (name) {
-        for (int i = 2; i <= 5; i++) {
-            int pos = i - 2;
-            u8 *sprite = (*(u8 **)(control + (i) * 4 + 0x234));
+    int dark = GetCaseTextColor(color) == 1;
+    SetEntryAnimation(box->sprites234[PACKAGE_KIND_LETTER], dark, kindLetter - 'a');
+    unsigned char *code = HEADER(header)->code;
+    if (code) {
+        for (int i = PACKAGE_CODE_FIRST; i <= PACKAGE_CODE_LAST; i++) {
+            int letterIndex = i - PACKAGE_CODE_FIRST;
+            MenuSprite *sprite = box->sprites234[i];
             if (sprite) {
-                int c = name[pos];
-                if (c)
-                    SetEntryAnimation(sprite, bank, c - 'a');
+                int letter = code[letterIndex];
+                if (letter)
+                    SetEntryAnimation(sprite, dark, letter - 'a');
                 else
-                    SetEntryAnimation(sprite, bank, 0);
+                    SetEntryAnimation(sprite, dark, 0);
             }
         }
     }
     {
-        unsigned value = *(unsigned *)(data + 0xd4);
+        unsigned number = HEADER(header)->number;
         int divisor = 1;
-        for (int i = 7; i < 10; i++)
+        for (int i = PACKAGE_NUMBER_FIRST; i < PACKAGE_NUMBER_LAST; i++)
             divisor *= 10;
-        for (int i = 7; i <= 10; i++) {
-            u8 *sprite = (*(u8 **)(control + (i) * 4 + 0x234));
+        for (int i = PACKAGE_NUMBER_FIRST; i <= PACKAGE_NUMBER_LAST; i++) {
+            MenuSprite *sprite = box->sprites234[i];
             if (sprite)
-                SetEntryAnimation(sprite, bank, (value + 1) / divisor % 10);
+                SetEntryAnimation(sprite, dark, (number + 1) / divisor % 10);
             divisor /= 10;
         }
     }
     {
         int divisor = 1;
-        int value = *(unsigned short *)(data + 0xd8);
+        int copies = HEADER(header)->copies;
         int i;
-        if (value > 999)
-            value = 999;
-        for (i = 12; i < 14; i++)
+        if (copies > PACKAGE_MAX_COPIES)
+            copies = PACKAGE_MAX_COPIES;
+        for (i = PACKAGE_COPIES_FIRST; i < PACKAGE_COPIES_LAST; i++)
             divisor *= 10;
-        for (i = 12; i <= 14; i++) {
-            u8 *sprite = (*(u8 **)(control + (i) * 4 + 0x234));
+        for (i = PACKAGE_COPIES_FIRST; i <= PACKAGE_COPIES_LAST; i++) {
+            MenuSprite *sprite = box->sprites234[i];
             if (sprite)
-                SetEntryAnimation(sprite, bank, (value) / divisor % 10);
+                SetEntryAnimation(sprite, dark, copies / divisor % 10);
             divisor /= 10;
         }
     }
-    if ((*(u8 **)(control + (1) * 4 + 0x234)))
-        SetEntryAnimation((*(u8 **)(control + (1) * 4 + 0x234)), bank, 0);
-    if ((*(u8 **)(control + (6) * 4 + 0x234)))
-        SetEntryAnimation((*(u8 **)(control + (6) * 4 + 0x234)), bank, 0);
-    if ((*(u8 **)(control + (11) * 4 + 0x234)))
-        SetEntryAnimation((*(u8 **)(control + (11) * 4 + 0x234)), bank, 0);
+    if (box->sprites234[PACKAGE_DASH_1])
+        SetEntryAnimation(box->sprites234[PACKAGE_DASH_1], dark, 0);
+    if (box->sprites234[PACKAGE_DASH_2])
+        SetEntryAnimation(box->sprites234[PACKAGE_DASH_2], dark, 0);
+    if (box->sprites234[PACKAGE_DASH_3])
+        SetEntryAnimation(box->sprites234[PACKAGE_DASH_3], dark, 0);
 }

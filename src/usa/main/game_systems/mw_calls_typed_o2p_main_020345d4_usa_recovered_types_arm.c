@@ -14,7 +14,7 @@ extern u8 GetObjectSize();   /* the art size n */
 
 /* Counts the OAM entries the game's objects take: for every used object
  * four for 48 x 48 art, else one, plus extraOams. 0 without a game.
- * AnimateSceneChildSprites shows only as many particles as are left of
+ * PrepareConfettiFall shows only as many particles as are left of
  * DISPLAY_OAM_BUDGET. */
 int CountMicrogameObjectOams(MicrogameDisplay *display)
 

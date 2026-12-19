@@ -20,7 +20,8 @@ extern "C" void FreeMessageBank(u8 *, s32);
 extern "C" void DestroySceneWidgetResources(void);
 extern "C" void ReleaseKeyboardSprites(GraphicsTextEditor *);
 
-/* The vtable of the scene's control at 0x38; slot 9 is called here. */
+/* The vtable of the scene's control at 0x38; slot 9 releases
+ * the controls attached to it. */
 struct CallTable9 {
     virtual int method0();
     virtual int method1();
@@ -31,7 +32,7 @@ struct CallTable9 {
     virtual int method6();
     virtual int method7();
     virtual int method8();
-    virtual int method9(...);
+    virtual int releaseChildren(...);
 };
 
 /* Releases what the object screen loaded: the widget resources, tilemaps
@@ -46,7 +47,7 @@ extern "C" void ReleaseObjectMenuResources(GraphicsObjectMenu *menu) {
     ReleaseTileBuffer(&menu->tilemaps[1]);
     ReleaseTileBuffer(&menu->tilemaps[2]);
     ReleaseTileBuffer(&menu->tilemaps[5]);
-    ((CallTable9 *)&menu->vtable38)->method9();
+    ((CallTable9 *)&menu->vtable38)->releaseChildren();
     if (menu->heap24C8 != 0) {
         FreeHeapLocked(menu->heap24C8);
         menu->heap24C8 = 0;

@@ -1,60 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenSelectedTransferEntry ov005_021ed5c0_usa_OpenSelectedTransferEntry
+#define PressCrateShipOrReceive ov005_021ed5c0_usa_OpenSelectedTransferEntry
 #define gNoCallback target_020bfc00
-#define ShowTransferMenuPrompt target_021fcb2c
-#define GetTransferRecordInPair target_021ed528
-#define GetCurrentTransferEntryName target_021ee154
+#define gMessageBank target_021a2760
+#define GetMessageString target_0200c3cc
+#define GetOpenCrateSlot target_021ed528
+#define GetCrateItemTitle target_021ee154
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
-#define ConfigureTransferTransition target_0220276c
-#define SetTransferPromptCallback target_021fc004
-#define ConfigureTransferPrompt target_021fff34
-#define StartTransferPromptAction target_021fc26c
-#define ShowPromptPlain target_020386ec
-#define PlaySoundEffect target_02005ba4
-#define RequestTransferChannelItem target_021ff748
-#define QueueTransferChannelRequest target_021ff5e0
-#define SelectTransferDialogSprites target_021fc8ec
-#define GetMessageString target_0200c3cc
-#define gMessageBank target_021a2760
+#define ShowWindowText target_021fcb2c
 #define ShowPromptChoice2 target_02038290
+#define StartCenterFadeOut target_0220276c
+#define SetCenterStep target_021fc004
 /* NAMES END */
-#include "generated/prompt_positions.h"
+#include "wwdiy/center.h"
 extern "C" {
-extern MemberCallbackRecord target_02204fa0[], target_02205fa0[],
-    target_02205e38;
-void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    StartTransferPromptAction(u8 *, MemberCallbackRecord),
-    ShowTransferMenuPrompt(u8 *, int, u8 *, u8 *),
-    ShowPromptPlain(u8 *, u8 *, MemberCallbackRecord),
-    PlaySoundEffect(u8 *, int), RequestTransferChannelItem(u8 *, u8),
-    QueueTransferChannelRequest(u8 *, int, u8 *, int);
-u8 *SelectTransferDialogSprites(u8 *, int);
-}
-extern "C" {
-extern int target_021a2b80, target_021a2bd0;
-extern MemberCallbackRecord target_022057d0;
-u8 *GetTransferRecordInPair(u8 *, int, int);
-int GetCurrentTransferEntryName(u8 *);
-void SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    ConfigureTransferTransition(u8 *, MemberCallbackRecord, int, int, int),
-    SetTransferPromptCallback(u8 *, int, MemberCallbackRecord);
+extern SceneCallback gNoCallback, gCenterSteps[], gCenterStepOpenCrateShipShelf;
+extern int gCenterCrateKind, gCenterCrateSlot;
+extern u8 gMessageBank[];
+int GetMessageString(void *, int);
+CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
+int GetCrateItemTitle(CenterScene *);
+void SetMessageArg(void *, int, int), ExpandTextMarkers(void *, int),
+    ShowWindowText(CenterScene *, int text, void *window, void *frame),
+    ShowPromptChoice2(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
+                      SceneCallback, SceneCallback, SceneCallback),
+    StartCenterFadeOut(CenterScene *, SceneCallback done, int fast, int top, int bottom),
+    SetCenterStep(CenterScene *, int, SceneCallback);
 }
 
-extern "C" void OpenSelectedTransferEntry(u8 *s) {
-  if (*(int *)(GetTransferRecordInPair(s, target_021a2b80, target_021a2bd0) + 8)) {
-    int number = GetCurrentTransferEntryName(s);
-    if (number) {
-      SetMessageArg(s + 0x28cc8, 11, number);
-      ExpandTextMarkers(s + 0x28cc8, GetMessageString(gMessageBank, 0x70041));
-      ShowTransferMenuPrompt(s, *(int *)(s + 0x28ccc), s + 0x28610, s + 0x28b4c);
-      MemberCallbackRecord cb = target_02204fa0[317];
-      cb.encodedThisAdjustment -= 112;
-      ShowPromptChoice2(s, s + 0x28610, cb, gNoCallback, gNoCallback,
-                      gNoCallback, gNoCallback);
+/* The buttons "Ship" and "Receive" of an open crate. On a product it asks
+ * "Receive {11}?" (0x070041); on an empty slot (only in the player's own
+ * crate) it opens the shelf to choose a product to ship. */
+extern "C" void PressCrateShipOrReceive(CenterScene *scene) {
+    if (GetOpenCrateSlot(scene, gCenterCrateKind, gCenterCrateSlot)->filled) {
+        int title = GetCrateItemTitle(scene);
+        if (title) {
+            SetMessageArg(&scene->textBuffer, 11, title);
+            ExpandTextMarkers(&scene->textBuffer, GetMessageString(gMessageBank, CENTER_MESSAGE(0x41)));
+            ShowWindowText(scene, (int)scene->textBuffer.text, &scene->control28610,
+                                   &scene->baseWindow1);
+            SceneCallback yes = gCenterSteps[CENTER_STEP_START_CRATE_RECEIVE];
+            yes.adjust -= SCENE_CALLBACK_ADJUST;
+            ShowPromptChoice2(scene, &scene->control28610, yes, gNoCallback, gNoCallback,
+                              gNoCallback, gNoCallback);
+        }
+    } else {
+        StartCenterFadeOut(scene, gCenterStepOpenCrateShipShelf, 1, 0, 1);
+        SetCenterStep(scene, 0, gNoCallback);
     }
-  } else {
-    ConfigureTransferTransition(s, target_022057d0, 1, 0, 1);
-    SetTransferPromptCallback(s, 0, gNoCallback);
-  }
 }
