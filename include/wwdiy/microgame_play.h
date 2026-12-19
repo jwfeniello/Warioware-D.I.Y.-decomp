@@ -667,7 +667,7 @@ MICROGAME_PLAY_CHECK(sizeof(MicrogamePlay) == 0x422EC);
 
 #ifdef __cplusplus
 /* The virtual slots of the scene. Slots 0-44 come from the scene and widget
- * list base classes; 45-78 are the hooks a slot B subclass overrides. In
+ * list base classes; 43-78 are the hooks a stage (ov021-ov026) overrides. In
  * ov020's own vtable (data_ov020_021e7c5c) every hook is empty except
  * introDone (time >= 600 ticks), sessionIntroDone (time >= 240 ticks),
  * startIntro and onSessionStart (both StartPlaySession). The `time`
@@ -716,15 +716,16 @@ struct MicrogamePlayScene {
     virtual void slot40();
     virtual void slot41();
     virtual void slot42();
-    virtual void slot43();
+    virtual void setUp();                    /* 43 the end of the scene's set-up (021df314): loads the stage's
+                                              *    graphics and places its widgets */
     virtual void startIntro();               /* 44 StartPlayIntro, with PLAY_STEP_INTRO;
                                               *    ov020: CallSetupSceneObjectsA */
     virtual int introDone(int time);         /* 45 PLAY_STEP_INTRO */
-    virtual void slot46();
+    virtual void prepareSession();           /* 46 StartPlaySession: the stage as it stands before a session */
     virtual void onRoundStart();             /* 47 StartPlayRound */
-    virtual void slot48();
-    virtual void slot49();
-    virtual void slot50();
+    virtual void updateRoundStart(int time); /* 48 every frame of the round's start */
+    virtual void showScore();                /* 49 15 ticks into it: the new score (up to 999) */
+    virtual void onCommand();                /* 50 the command text comes and the microgame opens */
     virtual void updateCommand(int time);    /* 51 time from the microgame start */
     virtual void onPlay();                   /* 52 the command phase is over */
     virtual void updatePlay(int time);       /* 53 */

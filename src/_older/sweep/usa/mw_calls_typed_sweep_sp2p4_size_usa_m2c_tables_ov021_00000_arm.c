@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadSceneSpriteFrames_ov021 ov021_021e9708_usa_m2c_tables_sweep_sp2p4_array5_s
+#define MonaStage_UpdateCommand ov021_021e9708_usa_m2c_tables_sweep_sp2p4_array5_s
 #define LoadPaletteFromMemory target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
@@ -26,7 +26,7 @@ extern M2C_UNK target_021ed858;
 extern M2C_UNK target_021eedd8;
 s32 GetSpriteShapeSizeIndex();
 
-void LoadSceneSpriteFrames_ov021(s32 arg0, s32 arg1) {
+void MonaStage_UpdateCommand(s32 arg0, s32 arg1) {
     s32 temp_r0;
     s32 var_r4;
     s32 var_r5;

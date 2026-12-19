@@ -1,0 +1,90 @@
+/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ConstructAshleyStage ov023_021e8080_usa_m2c_consensus_sweep_sp2p4_byte
+#define ConstructSpriteB target_02011758
+#define ConstructArrayElements target_020b5f70
+#define DestructWidget_02012898 target_02012898
+#define DestructTilemap target_02008c44
+#define ConstructTilemap target_02008c18
+#define ConstructImageBuffer target_01ff81c4
+#define DestructImageBuffer target_01ff81fc
+#define InitSoundHandle target_02005b54
+#define ConstructTask target_0200138c
+/* NAMES END */
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+typedef s32 M2C_UNK;
+#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+
+extern M2C_UNK target_021f00e8;
+extern M2C_UNK target_021f0148;
+extern M2C_UNK target_021f0248;
+extern s32 target_021eee60;
+s32 DestructWidget_02012898(void *);
+void * DestructImageBuffer(void *);
+void * InitSoundHandle(void *);
+void * DestructTilemap(void *);
+void * ConstructSpriteB(void *);
+void * target_021de4e0(void *, M2C_UNK *);
+void ConstructImageBuffer(void *);
+void ConstructTask(void *);
+void ConstructTilemap(void *);
+void ConstructArrayElements(void *, s32, s32, void *, void *);
+
+void * ConstructAshleyStage(void *arg0) {
+    ConstructTask(((void *)arg0) + 0x4606C);
+    target_021de4e0(arg0, &target_021eee60);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021f00e8;
+    M2C_FIELD(arg0, M2C_UNK **, 0x4606C) = &target_021f0248;
+    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021f0148;
+    ConstructArrayElements(((void *)arg0) + 0x4232C, 0x24, 0x28, ConstructImageBuffer, DestructImageBuffer);
+    ConstructImageBuffer(((void *)arg0) + 0x428CC);
+    ConstructArrayElements(((void *)arg0) + 0x428F4, 0x35, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x42D18, 0x23, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x42FD4, 0x16, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x4318C, 0x12, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x432F4, 4, 0x14, ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(((void *)arg0) + 0x43344, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(((void *)arg0) + 0x43794, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x43D54);
+    ConstructArrayElements(((void *)arg0) + 0x43EC4, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(((void *)arg0) + 0x44314, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructArrayElements(((void *)arg0) + 0x448D4, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructSpriteB(((void *)arg0) + 0x44D24);
+    ConstructSpriteB(((void *)arg0) + 0x44E94);
+    ConstructSpriteB(((void *)arg0) + 0x45050);
+    ConstructSpriteB(((void *)arg0) + 0x451C0);
+    ConstructSpriteB(((void *)arg0) + 0x45330);
+    ConstructSpriteB(((void *)arg0) + 0x454A0);
+    ConstructSpriteB(((void *)arg0) + 0x45610);
+    ConstructSpriteB(((void *)arg0) + 0x45790);
+    ConstructSpriteB(((void *)arg0) + 0x45900);
+    ConstructSpriteB(((void *)arg0) + 0x45A70);
+    ConstructSpriteB(((void *)arg0) + 0x45BE0);
+    ConstructSpriteB(((void *)arg0) + 0x45D50);
+    ConstructSpriteB(((void *)arg0) + 0x45EC0);
+    InitSoundHandle(((void *)arg0) + 0x46060);
+    M2C_FIELD(arg0, s32 *, 0x422EC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x422F0) = 0;
+    M2C_FIELD(arg0, s32 *, 0x422F4) = 0;
+    M2C_FIELD(arg0, s32 *, 0x422F8) = 0;
+    M2C_FIELD(arg0, s32 *, 0x422FC) = 0;
+    M2C_FIELD(arg0, s32 *, 0x42300) = 0;
+    M2C_FIELD(arg0, s32 *, 0x42304) = 0;
+    M2C_FIELD(arg0, s32 *, 0x42308) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4230C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x42310) = 0;
+    M2C_FIELD(arg0, s32 *, 0x42314) = 0;
+    M2C_FIELD(arg0, s32 *, 0x42318) = 0;
+    M2C_FIELD(arg0, s32 *, 0x4231C) = 0;
+    M2C_FIELD(arg0, s32 *, 0x42320) = 0;
+    M2C_FIELD(arg0, s32 *, 0x42324) = 0;
+    M2C_FIELD(arg0, s32 *, 0x42328) = 0;
+    M2C_FIELD(arg0, s32 *, 0x45004) = -1;
+    M2C_FIELD(arg0, s32 *, 0x45008) = -1;
+    M2C_FIELD(arg0, s32 *, 0x4500C) = -1;
+    M2C_FIELD(arg0, s32 *, 0x45010) = -1;
+    return arg0;
+}
+

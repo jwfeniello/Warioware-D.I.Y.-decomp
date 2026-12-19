@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneTileGauge ov024_021ec474_usa_m2c_tables_sweep_sp2p4_array5
-#define UpdateSceneTileGaugeReversed ov024_021ec710_usa_m2c_tables_sweep_sp2p4_array5
+#define OrbulonStage_UpdateCommand ov024_021ec474_usa_m2c_tables_sweep_sp2p4_array5
+#define OrbulonStage_UpdateResult ov024_021ec710_usa_m2c_tables_sweep_sp2p4_array5
 #define LoadTileResourceAt target_02008fac
 #define gScreens target_020c94f4
 #define gMainBg1 target_021a0ae4
@@ -22,7 +22,7 @@ extern M2C_UNK gSubBg1;
 extern M2C_UNK target_021f0500;
 extern M2C_UNK target_021f0560;
 
-void UpdateSceneTileGauge(void *arg0, s32 arg1) {
+void OrbulonStage_UpdateCommand(void *arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r4;
@@ -74,7 +74,7 @@ void UpdateSceneTileGauge(void *arg0, s32 arg1) {
     M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) & ~4);
 }
 
-void UpdateSceneTileGaugeReversed(void *arg0, s32 arg1) {
+void OrbulonStage_UpdateResult(void *arg0, s32 arg1) {
     s32 temp_r0;
     s32 temp_r0_2;
     s32 temp_r4;

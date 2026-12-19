@@ -27,7 +27,7 @@ part of the game:
 | `ov018_music_editor` | Music editor |
 | `ov019_microgame_editor` | Microgame editor (objects, rules, assembly) |
 | `ov020_microgame_play` | The microgame play scene |
-| `ov021`-`ov026_microgame_presentation` | Microgame presentation: intros, stages, results |
+| `ov021_mona_stage` ... `ov026_tv_stage` | The stages: what the screens show around the microgames, one overlay per character |
 | `ov027_record_dj` | Record DJ turntable |
 | `ov028_comic_player` | Comic player |
 | `ov029_sales` | Game rating and daily sales |

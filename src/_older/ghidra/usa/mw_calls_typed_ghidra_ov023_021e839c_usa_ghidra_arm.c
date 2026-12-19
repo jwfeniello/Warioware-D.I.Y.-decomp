@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestructMicrogameScene_021e839c ov023_021e839c_usa_ghidra
+#define DestructAshleyStage ov023_021e839c_usa_ghidra
 #define DestructWidget_02012898 target_02012898
 #define DestroyArray target_020b6020
 #define FreeHeapLocked target_0200274c
@@ -28,7 +28,7 @@ extern void * DestructTilemap();
 extern void FreeHeapLocked();
 extern void DestroyArray();
 
-undefined * DestructMicrogameScene_021e839c(undefined *arg0)
+undefined * DestructAshleyStage(undefined *arg0)
 
 {
   *(undefined4 *)arg0 = ((u32)target_021f00e8);

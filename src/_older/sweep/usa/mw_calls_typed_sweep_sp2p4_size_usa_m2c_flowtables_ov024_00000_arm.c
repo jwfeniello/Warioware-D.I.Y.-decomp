@@ -1,8 +1,8 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneActorBackgroundScroll ov024_021ec170_usa_m2c_flowtables_sweep_sp2p4_loop24_s
-#define UpdateSceneActorMotionState ov024_021ecd7c_usa_m2c_flowtables_sweep_sp2p4_loop24_s
-#define UpdateSceneActorVariantMotion ov024_021ed8fc_usa_m2c_flowtables_sweep_sp2p4_loop24_s
+#define OrbulonStage_UpdateRoundStart ov024_021ec170_usa_m2c_flowtables_sweep_sp2p4_loop24_s
+#define OrbulonStage_UpdateWonOutro ov024_021ecd7c_usa_m2c_flowtables_sweep_sp2p4_loop24_s
+#define OrbulonStage_UpdateBoss ov024_021ed8fc_usa_m2c_flowtables_sweep_sp2p4_loop24_s
 #define SetAnimationIfChanged target_0200aa6c
 #define GetSceneActorPositionIndex target_021ef6ec
 #define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
@@ -53,7 +53,7 @@ s32 InterpolateQuadratic();
 s32 StartInterpolationReversed();
 void SelectPrimaryResource();
 
-void UpdateSceneActorBackgroundScroll(void *arg0, s32 arg1) {
+void OrbulonStage_UpdateRoundStart(void *arg0, s32 arg1) {
     s32 temp_r4;
     s32 temp_r4_2;
     s32 temp_r5;
@@ -89,7 +89,7 @@ void UpdateSceneActorBackgroundScroll(void *arg0, s32 arg1) {
     return;
 }
 
-void UpdateSceneActorMotionState(void *arg0, s32 arg1) {
+void OrbulonStage_UpdateWonOutro(void *arg0, s32 arg1) {
     s32 temp_r4;
     s32 temp_r5;
     s32 var_r3;
@@ -126,7 +126,7 @@ void UpdateSceneActorMotionState(void *arg0, s32 arg1) {
     return;
 }
 
-void UpdateSceneActorVariantMotion(void *arg0, s32 arg1) {
+void OrbulonStage_UpdateBoss(void *arg0, s32 arg1) {
     s32 temp_r4;
     s32 temp_r5;
     s32 var_r3;

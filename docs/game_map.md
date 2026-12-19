@@ -90,7 +90,7 @@ each file with `same_code.py`.
 | ITCM | `0x01FF8000` | Hot code copied to fast memory at boot: canvas copy and decode, and the microgame simulation step (`AdvanceMicrogameSimulation`, `0x01FFB108`). |
 | main | `0x02000000`–`0x020B8000` | Always loaded: engine, game systems shared by every screen, and the SDK, NitroSystem, network and C runtime libraries. |
 | overlays, slot A | `0x021DE4E0` | One screen at a time (ov000–ov020, ov027, ov028). |
-| overlays, slot B | `0x021E8080` | Loaded on top of ov020 for microgame play and its presentation (ov021–ov026). |
+| overlays, slot B | `0x021E8080` | Loaded on top of ov020 for microgame play: the stage (ov021–ov026). |
 | ov029 | `0x021F26E0` | Loaded after ov002 (game rating and sales). |
 | ov030 | `0x0220C300` | Network services (loaded after a slot B overlay). |
 
@@ -190,12 +190,12 @@ field's offset at compile time, so a wrong size fails to build.
 | ov018 | 190 KB | 377 | Music editor: the note editor, the song arrangement screen, the instrument picker and the song generator. See [music_editor.md](music_editor.md). | high |
 | ov019 | 201 KB | 338 | Microgame editor: objects, rules and their set-up panels, win conditions, the preview window, lessons. See [microgame_editor.md](microgame_editor.md). | medium |
 | ov020 | 40 KB | 124 | Microgame play scene: the step machine, rounds and sets, tempo speed-ups, lives, score, pause. See [microgame_engine.md](microgame_engine.md). | high |
-| ov021 | 160 KB | 61 | Microgame presentation: affine intros, stage indicators. Slot B. | low |
-| ov022 | 277 KB | 55 | Microgame presentation: scene frames and sprites. Slot B. | low |
-| ov023 | 389 KB | 57 | Microgame stage: actors, tokens, endings (`ConstructMicrogamePlayScene`). Slot B. | low |
-| ov024 | 230 KB | 67 | Microgame presentation: actors, tile gauges, results. Slot B. | low |
-| ov025 | 74 KB | 56 | Microgame presentation: scrolling and cued sprite tracks. Slot B. | low |
-| ov026 | 148 KB | 61 | Microgame presentation: timeline, stage player markers, score. Slot B. | low |
+| ov021 | 160 KB | 61 | Mona's stage (`CGPMn`): what both screens show around the microgames. A subclass of the play scene (ov020) that overrides its hooks (`MicrogamePlayScene`). Slot B. | high |
+| ov022 | 277 KB | 55 | Jimmy T.'s stage (`CGPJm`): what both screens show around the microgames. A subclass of the play scene (ov020) that overrides its hooks (`MicrogamePlayScene`). Slot B. | high |
+| ov023 | 389 KB | 57 | Ashley's stage (`CGPAs`): what both screens show around the microgames. A subclass of the play scene (ov020) that overrides its hooks (`MicrogamePlayScene`). Slot B. | high |
+| ov024 | 230 KB | 67 | Orbulon's stage (`CGPOb`): what both screens show around the microgames. A subclass of the play scene (ov020) that overrides its hooks (`MicrogamePlayScene`). Slot B. | high |
+| ov025 | 74 KB | 56 | 9-Volt's stage (`CGPNv`): what both screens show around the microgames. A subclass of the play scene (ov020) that overrides its hooks (`MicrogamePlayScene`). Slot B. | high |
+| ov026 | 148 KB | 61 | The TV stage (`CGPTv`): shuffle and ultra-hard stages, test play and single games: what both screens show around the microgames. A subclass of the play scene (ov020) that overrides its hooks (`MicrogamePlayScene`). Slot B. | high |
 | ov027 | 22 KB | 53 | Record DJ (`CRPlay`, mode 25): plays one record on a turntable with scratching, pitch, effects and sample pads. See [game_menus.md](game_menus.md#record-dj-ov027). | high |
 | ov028 | 7 KB | 33 | Comic player (`CMPlay`, mode 27): the title page and four panels. See [game_menus.md](game_menus.md#comic-player-ov028). | high |
 | ov029 | 2 KB | 8 | A shipped game's rating and its daily sales for the shop's sales charts (`RateShippedGame`, `RollDailyGameSales`). See [game_menus.md](game_menus.md#sales-charts-views-5-and-6-ov029). | medium |

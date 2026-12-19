@@ -1,0 +1,58 @@
+/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define NineVoltStage_UpdateBoss ov025_021ed8c4_usa_m2c
+#define NineVoltStage_OnTimeUp ov025_021eb13c_usa_m2c
+#define NineVoltStage_OnPause ov025_021ef520_usa_m2c
+#define LoadTileResourceAt target_02008fac
+#define PlaySoundIfEnabled target_02005b84
+#define PlaySoundEffectAlt target_02005bb0
+#define UpdateSpriteImageMatrix target_0200a90c
+#define SetControlVisibility target_0200ea20
+#define GetSceneVariantSoundFlag target_021e42cc
+/* NAMES END */
+typedef unsigned int u32;
+typedef int s32;
+typedef s32 M2C_UNK;
+
+ PlaySoundIfEnabled();
+ PlaySoundEffectAlt();
+ LoadTileResourceAt();
+ UpdateSpriteImageMatrix();
+ SetControlVisibility();
+extern M2C_UNK target_021a0af8;
+extern M2C_UNK target_021a0b48;
+s32 GetSceneVariantSoundFlag();
+
+void NineVoltStage_UpdateBoss(s32 arg0, s32 arg1) {
+    s32 temp_r5;
+
+    temp_r5 = arg1 >> 0xC;
+    if (temp_r5 >= 6) {
+        LoadTileResourceAt(&target_021a0af8, 0, arg0 + 0x4286C);
+        LoadTileResourceAt(&target_021a0b48, 0, arg0 + 0x42880);
+    } else {
+        LoadTileResourceAt(&target_021a0af8, 0, arg0 + 0x427CC);
+        LoadTileResourceAt(&target_021a0b48, 0, arg0 + 0x427E0);
+    }
+    if (temp_r5 < 0x15) {
+        return;
+    }
+    SetControlVisibility(arg0 + 0x438DC, 1);
+    UpdateSpriteImageMatrix(arg0 + 0x439A4);
+}
+
+void NineVoltStage_OnTimeUp(s32 arg0) {
+    s32 var_r1;
+
+    if (GetSceneVariantSoundFlag() != 0) {
+        var_r1 = 0x1F0;
+    } else {
+        var_r1 = 0x1F1;
+    }
+    PlaySoundIfEnabled(arg0 + 0x411C8, var_r1);
+}
+
+void NineVoltStage_OnPause(s32 arg0) {
+    PlaySoundEffectAlt(arg0 + 0x44FF0, 0);
+}
+

@@ -281,6 +281,6 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     play->fade.flag21 = 1;
     SelectNextRoundEntry(&play->rounds);
     SetSceneTimerFields(&play->runtime, gPlayTempo);
-    ((PlaySceneObject *)play)->slot46();
+    ((PlaySceneObject *)play)->prepareSession();
     StartPlayRound(play);
 }

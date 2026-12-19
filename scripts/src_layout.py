@@ -25,9 +25,9 @@ OVERLAYS = {0: "title", 1: "main_menu", 2: "shop", 3: "diy_studio", 4: "company"
             9: "message_board", 10: "diy_data", 11: "staff_roll", 12: "game_maker",
             13: "record_maker", 14: "comic_maker", 15: "job_editor", 16: "ship",
             17: "graphics_editor", 18: "music_editor", 19: "microgame_editor",
-            20: "microgame_play", 21: "microgame_presentation", 22: "microgame_presentation",
-            23: "microgame_presentation", 24: "microgame_presentation",
-            25: "microgame_presentation", 26: "microgame_presentation", 27: "record_dj",
+            20: "microgame_play", 21: "mona_stage", 22: "jimmy_t_stage",
+            23: "ashley_stage", 24: "orbulon_stage", 25: "nine_volt_stage",
+            26: "tv_stage", 27: "record_dj",
             28: "comic_player", 29: "sales", 30: "network"}
 
 # Main binary folders by address (docs/engine.md and game_map.md).

@@ -84,8 +84,8 @@ release, 13 resume.
 Modes 20-24 go with the shop's stages 0-4 (Mona, Jimmy T., Ashley,
 Orbulon, 9-Volt): the shop requests mode 20 + the stage's rule, and the
 slot B overlays ov021-ov025 carry the classes `CGPMn`, `CGPJm`, `CGPAs`,
-`CGPOb` and `CGPNv`, *probably* the presentations of those five characters.
-Mode 19 (ov026, `CGPTv`) is used for everything else (test play, a game
+`CGPOb` and `CGPNv`, the presentations of those five characters (their files are
+in `Menu/GPMn` ... `Menu/GPNv`). Mode 19 (ov026, `CGPTv`, the TV stage) is used for everything else (test play, a game
 from the shelf, the other stages).
 
 Each screen's message banks come from the table at `data_020c03d8` (file

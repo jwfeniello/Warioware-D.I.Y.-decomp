@@ -1,0 +1,75 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TvStage_PrepareSession ov026_021e9078_usa_Setup
+#define AddDisplayChild target_02010eb0
+#define GetSpriteShapeSizeIndex target_02007eb0
+#define gPalettes target_021a0a6c
+#define LoadSceneResourceDefault target_02007a58
+#define gScreens target_020c94f4
+#define QueueObjCharFile target_0200b0d8
+#define gOamSystem target_021a0b70
+#define LoadTwoResources target_0200136c
+#define UpdateSceneActorSprites_021ec074 target_021ec074
+/* NAMES END */
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+#define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
+#define MODE(t) F32(t, 0x43e54)
+#define KIND(t) F32(t, 0x43e58)
+
+struct Entry { u32 a; u16 *p; u32 c; };
+
+extern "C" void QueueObjCharFile(void *, s32, const void *, s32, s32);
+extern "C" void LoadTwoResources(void *);
+extern "C" s32 GetSpriteShapeSizeIndex(s32);
+extern "C" void LoadSceneResourceDefault(void *, void *, s32);
+extern "C" void UpdateSceneActorSprites_021ec074(void *);
+extern "C" void AddDisplayChild(void *, void *);
+struct Disp { u8 pad0[0x10]; s32 f10; u8 pad1[0x1c]; s32 f30; u8 pad2[0xf4]; };
+extern "C" Disp gScreens[2];
+extern "C" const void *target_021ed268[];
+extern "C" const void *target_021ed2b0[];
+extern "C" u8 gOamSystem[];
+extern "C" u8 target_021eda88[];
+extern "C" Entry gPalettes[];
+extern "C" u8 target_021eda94[];
+extern "C" u8 target_021edaa0[];
+extern "C" u8 target_021edaac[];
+
+extern "C" void TvStage_PrepareSession(u8 *self)
+{
+    s32 i;
+    Entry *e;
+
+    gScreens[0].f10 &= ~1;
+    gScreens[1].f10 &= ~1;
+    gScreens[0].f30 = 7;
+    gScreens[1].f30 = 7;
+    QueueObjCharFile(gOamSystem, 0x10, target_021ed268[MODE(self)], 0, 1);
+    QueueObjCharFile(gOamSystem, 0x20, target_021ed2b0[MODE(self)], 0, 1);
+    LoadTwoResources(target_021eda88);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021eda94, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021eda94, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x18)], target_021edaa0, 0);
+    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x28)], target_021edaac, 0);
+    e = &gPalettes[GetSpriteShapeSizeIndex(0x14)];
+    *e->p = 0;
+    e = &gPalettes[GetSpriteShapeSizeIndex(0x24)];
+    *e->p = 0;
+    UpdateSceneActorSprites_021ec074(self);
+    AddDisplayChild(self + 0x2704, self + 0x43164);
+    for (i = 0; i < 3; i++)
+        AddDisplayChild(self + 0x2704, self + 0x425e4 + i * 0x170);
+    for (i = 0; i < 4; i++)
+        AddDisplayChild(self + 0x2704, self + 0x42a34 + i * 0x170);
+    AddDisplayChild(self + 0x2704, self + 0x42ff4);
+    for (i = 0; i < 2; i++)
+        AddDisplayChild(self + 0x2704, self + 0x43724 + i * 0x170);
+    for (i = 0; i < 2; i++)
+        AddDisplayChild(self + 0x2704, self + 0x43444 + i * 0x170);
+    AddDisplayChild(self + 0x2704, self + 0x43a04);
+    if (KIND(self) != -1)
+        AddDisplayChild(self + 0x2704, self + 0x43b74);
+}

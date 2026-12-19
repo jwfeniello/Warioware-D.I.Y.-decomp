@@ -574,15 +574,17 @@ The scene object (`MicrogamePlay`, 0x422EC bytes in ov020's own objects)
 starts with the scene base (above): the control at `+0x38`, a virtual base
 found through `vtable[-3]`. ov020 builds it complete itself (vtables
 `021E7C5C`, `021E7CBC`, `021E7DBC`), but in play a slot B overlay
-(ov021-ov026) constructs a subclass: `ConstructMicrogamePlayScene` (ov023,
-`021E8080`) calls ov020's base constructor (`021DE4E0`) with its table of
+(ov021-ov026) constructs a subclass, one per stage (ov021 Mona, ov022 Jimmy T., ov023
+Ashley, ov024 Orbulon, ov025 9-Volt, ov026 the TV stage of every other
+set): `ConstructAshleyStage` (ov023, `021E8080`) calls ov020's base constructor (`021DE4E0`) with its table of
 vtables, adds its own members after `0x422EC` and puts the virtual base at
 its end (`0x4606C` there). `DestructMicrogameRuntimeSceneBase` is the
 matching base-object destructor.
 
-The presentation lives in the subclass: ov020 calls virtual slots 44-78 of
+The presentation lives in the subclass: ov020 calls virtual slots 43-78 of
 the scene at every phase of a session (`MicrogamePlayScene` in the header
-names them: `startIntro`, `updateCommand`, `onTimeUp`, `onWon`, `onSpeedUp`,
+names them, and each stage's functions carry the names, such as
+`MonaStage_OnWon`: `startIntro`, `updateCommand`, `onTimeUp`, `onWon`, `onSpeedUp`,
 `onBoss`, `onLevelUp`, `onGameOver`, `onPause`, ...). In ov020's own vtable
 they are empty except 45 (`IsPlayIntroDone`: time >= 600 ticks), 75
 (`IsSessionIntroDone`: 240 ticks) and 44 / 74 (`StartPlaySession`). Which
