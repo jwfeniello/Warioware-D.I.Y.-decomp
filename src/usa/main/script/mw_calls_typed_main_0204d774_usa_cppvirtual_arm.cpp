@@ -1,22 +1,25 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallVirtualSlot3OnMember_0204d774 main_0204d774_usa_cppvirtual
+#define UpdateEventScene main_0204d774_usa_cppvirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/event_script.h"
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot3 {
+/* The control's virtual methods up to slot 3, its update. */
+struct ControlMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
-    virtual int method_3(...);
+    virtual int update(...);
 };
 
-extern "C" void CallVirtualSlot3OnMember_0204d774(undefined *arg0)
+/* Task.frameTime (wwdiy/system.h) of the
+ * scene's virtual base: the offset of the base is in the vtable, at -0xC. */
+#define SCENE_FRAME_TIME(scene) \
+    (*(unsigned int *)((unsigned char *)(scene) + *(int *)(*(int *)(scene) + -0xc) + 0x1c))
 
+/* Virtual slot 5 of the tutorial stage: the frame update, passed on to the
+ * scene's control. */
+extern "C" void UpdateEventScene(EventScene *scene)
 {
-  ((DispatchSlot3 *)((arg0 + 0x38)))->method_3(*(undefined4 *)(arg0 + *(int *)(*(int *)arg0 + -0xc) + 0x1c));
-  return;
+    ((ControlMethods *)&scene->base.control)->update(SCENE_FRAME_TIME(scene));
+    return;
 }
-

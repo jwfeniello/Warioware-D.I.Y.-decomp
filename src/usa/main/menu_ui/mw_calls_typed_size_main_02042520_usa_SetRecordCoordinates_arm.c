@@ -5,7 +5,7 @@
 /* x and y of sprites234[0] per kind. */
 extern const short target_020b8092[], target_020b8080[];
 
-/* Places sprite `slot` of the case's sprites234 (SetRecordSlotPointer
+/* Places sprite `slot` of the case's sprites234 (SetCaseSprite234
  * calls it when it stores one): 4 pixels apart from the kind's start;
  * nothing for no sprite or a slot out of range. */
 void PlaceCaseSprite234(CreationCase *box, int slot, MenuSprite *sprite) {

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSceneManager main_020021d4_usa_embedded_dispatch
 #define ConstructTask target_0200138c

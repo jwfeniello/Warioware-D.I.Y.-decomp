@@ -5,6 +5,7 @@
 #define gGraphicsColorPage target_021a2bb4
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
+#define DrawPatternToolIcon target_021efc38
 #define SetEntryAnimation target_02011960
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaceColorMark target_021f35e0
@@ -20,7 +21,7 @@ extern short target_02200d3c[];   /* press sound per colour, every 32nd entry */
 extern unsigned gGraphicsColorPage;  /* optionPage when the colour was chosen */
 extern int gGraphicsEditTarget;       /* enum GraphicsEditTarget */
 void ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep_021f4ea4(GraphicsEditor *),
-    target_021efc38(GraphicsEditor *, int), SetEntryAnimation(GraphicsWidget *, int, int),
+    DrawPatternToolIcon(GraphicsEditor *, int), SetEntryAnimation(GraphicsWidget *, int, int),
     SetSpriteAnimationIndex(u8 *, int), PlaceColorMark(GraphicsEditor *),
     PlaySoundEffect(GraphicsSound *, int), MoveGraphicsToolHighlight(GraphicsEditor *, GraphicsButton *);
 }
@@ -38,7 +39,7 @@ extern "C" void SelectGraphicsColor(GraphicsEditor *editor) {
   editor->toolStep = 0;
   gGraphicsEditColor = editor->colorGroup.selected;
   gGraphicsColorPage = editor->optionPage;
-  target_021efc38(editor, 24);
+  DrawPatternToolIcon(editor, 24);
   int margin = (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART) ? 1 : 2;
   if ((unsigned)editor->optionPage <
       ((unsigned)editor->images2524[0].heightTiles >> 1) - margin) {

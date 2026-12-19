@@ -1,128 +1,108 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_OnSpeedUp ov023_021eadc0_usa_StartStageParadeTracks
-#define gPlayTempo target_020c0b70
 #define PushShownMotionKeyframe target_0200d75c
-#define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
 #define ClearMotion target_0200d814
 #define SetSpriteAnimationIndex target_0200aa2c
-#define gPlayMaxLives target_021a2c44
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 #define SetTrackTempoAndPitch target_021e42ec
-#define gScreens target_020c94f4
-#define SetAnimationIfChanged target_0200aa6c
-#define SetSpritePosition_021e920c target_021e920c
-#define PlaySoundEffectAlt target_02005bb0
-#define SetPlayMusicTempo target_021e41c4
-#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
-#define ApplySceneLayerStep_021ed69c target_021ed69c
+#define _s32_div_f target_020b3f68
+#define gPlayMaxLives target_021a2c44
 /* NAMES END */
-typedef unsigned char u8;
-struct Widget {
-  u8 padding[20];
-  short x, y;
-  u8 middle[176], image[52];
-  int speed;
-  u8 tail[112];
-};
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/ashley_stage.h"
+
 extern "C" {
-extern int gPlayMaxLives, gPlayTempo;
-extern u8 gScreens[], target_021ee920[], target_021ee5e8[];
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
-    SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
-    PlaySoundEffectAlt(u8 *, int), PlaySoundIfEnabled(u8 *, int),
-    SetPlayMusicTempo(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
-    ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
-    SetTrackTempoAndPitch(u8 *, u8 *);
-}
-extern "C" {
-extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
-}
-extern "C" {
-extern u8 target_021ee330[], target_021ee3b4[];
-void ClearMotion(void *),
-    PushShownMotionKeyframe(void *, unsigned short, short, short, short, int);
+    PlaySoundIfEnabled(void *, int), PlaySoundEffect(void *, int),
+    SetTrackTempoAndPitch(void *, void *), ClearMotion(void *),
+    // x and y are short here
+    PushShownMotionKeyframe(void *, unsigned short frame, short animation, short x, short y, int curve);
 int _s32_div_f(int, int);
 }
 
-extern "C" void AshleyStage_OnSpeedUp(u8 *s) {
-  PlaySoundIfEnabled(s + 0x411c8, 488);
+// "SPEED UP": three dogs run across the screen, then the caption flies in
+// from the right, stops in the middle and leaves at the left, with three
+// darker copies a tick behind each other.
+extern "C" void AshleyStage_OnSpeedUp(AshleyStage *stage) {
+  PlaySoundIfEnabled(stage->play.music, ASHLEY_MUSIC_SPEED_UP);
   for (int i = 0; i < gPlayMaxLives; i++)
-    if (i < *(int *)(s + 0x411f4))
-      SetSpriteAnimationIndex(((Widget *)(s + 0x43794))[i].image, 11);
-  *(short *)(s + 0x44ea8) = 177;
-  *(short *)(s + 0x44eaa) = 137;
-  SetSpriteAnimationIndex(s + 0x44f5c, 10);
-  SetControlVisibility(s + 0x44e94, 1);
-  (*(short *)(s + 0x44328)) = 0;
-  (*(short *)(s + 0x4432A)) = 0;
-  SetControlVisibility(s + 0x44314, 1);
-  ClearMotion(s + 0x44338);
-  PushShownMotionKeyframe((s + 0x44338), _s32_div_f(0, gPlayTempo), -1, 0x130,
-                  0x83, 1);
-  PushShownMotionKeyframe((s + 0x44338), _s32_div_f(0x78, gPlayTempo), 7,
-                  0x130, 0x83, 1);
-  PushShownMotionKeyframe((s + 0x44338), _s32_div_f(0x3840, gPlayTempo), 7,
-                  -0xB4, 0x83, 1);
-  s[0x44340] &= ~2;
-  (*(short *)(s + 0x44498)) = 0;
-  (*(short *)(s + 0x4449A)) = 0;
-  SetControlVisibility(s + 0x44484, 1);
-  ClearMotion(s + 0x444A8);
-  PushShownMotionKeyframe((s + 0x444A8), _s32_div_f(0, gPlayTempo), -1, 0x1B4,
-                  0x8B, 1);
-  PushShownMotionKeyframe((s + 0x444A8), _s32_div_f(0x1E0, gPlayTempo), 7,
-                  0x1B4, 0x8B, 1);
-  PushShownMotionKeyframe((s + 0x444A8), _s32_div_f(0x3840, gPlayTempo), 7,
-                  -0x30, 0x8B, 1);
-  s[0x444B0] &= ~2;
-  (*(short *)(s + 0x44608)) = 0;
-  (*(short *)(s + 0x4460A)) = 0;
-  SetControlVisibility(s + 0x445F4, 1);
-  ClearMotion(s + 0x44618);
-  PushShownMotionKeyframe((s + 0x44618), _s32_div_f(0, gPlayTempo), -1, 0x177,
-                  0x95, 1);
-  PushShownMotionKeyframe((s + 0x44618), _s32_div_f(0xF0, gPlayTempo), 7,
-                  0x177, 0x95, 1);
-  PushShownMotionKeyframe((s + 0x44618), _s32_div_f(0x3840, gPlayTempo), 7,
-                  -0x6D, 0x95, 1);
-  s[0x44620] &= ~2;
-  (*(short *)(s + 0x43D68)) = 0;
-  (*(short *)(s + 0x43D6A)) = 0;
-  SetControlVisibility(s + 0x43D54, 1);
-  ClearMotion(s + 0x43D78);
-  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0, gPlayTempo), 3, 0x180,
-                  0x61, 4);
-  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x1C20, gPlayTempo), 3,
-                  0x180, 0x61, 4);
-  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x32A0, gPlayTempo), 3,
-                  0x80, 0x61, 2);
-  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x5DC0, gPlayTempo), 3,
-                  0x80, 0x61, 2);
-  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x6BD0, gPlayTempo), 3,
-                  -0x80, 0x61, 2);
+    if (i < stage->play.lives) {
+      SceneSprite *book = &stage->books[i];
+      SetSpriteAnimationIndex(book->image, ASHLEY_SUB_BOOK);
+    }
+  stage->red.x = ASHLEY_RED_X;
+  stage->red.y = ASHLEY_RED_Y;
+  SetSpriteAnimationIndex(stage->red.image, ASHLEY_MAIN_RED_GREY);
+  SetControlVisibility(&stage->red, 1);
+  stage->extras[0].x = 0;
+  stage->extras[0].y = 0;
+  SetControlVisibility(&stage->extras[0], 1);
+  ClearMotion(stage->extras[0].motion);
+  PushShownMotionKeyframe(stage->extras[0].motion, STAGE_TEMPO_FRAMES(0), -1, 304, 131,
+                          MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[0].motion, STAGE_TEMPO_FRAMES(1), ASHLEY_MAIN_DOG,
+                          304, 131, MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[0].motion, STAGE_TEMPO_FRAMES(120), ASHLEY_MAIN_DOG,
+                          -180, 131, MOTION_CURVE_LINEAR);
+  SPRITE_MOTION_ONCE(&stage->extras[0]);
+  stage->extras[1].x = 0;
+  stage->extras[1].y = 0;
+  SetControlVisibility(&stage->extras[1], 1);
+  ClearMotion(stage->extras[1].motion);
+  PushShownMotionKeyframe(stage->extras[1].motion, STAGE_TEMPO_FRAMES(0), -1, 436, 139,
+                          MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[1].motion, STAGE_TEMPO_FRAMES(4), ASHLEY_MAIN_DOG,
+                          436, 139, MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[1].motion, STAGE_TEMPO_FRAMES(120), ASHLEY_MAIN_DOG,
+                          -48, 139, MOTION_CURVE_LINEAR);
+  SPRITE_MOTION_ONCE(&stage->extras[1]);
+  stage->extras[2].x = 0;
+  stage->extras[2].y = 0;
+  SetControlVisibility(&stage->extras[2], 1);
+  ClearMotion(stage->extras[2].motion);
+  PushShownMotionKeyframe(stage->extras[2].motion, STAGE_TEMPO_FRAMES(0), -1, 375, 149,
+                          MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[2].motion, STAGE_TEMPO_FRAMES(2), ASHLEY_MAIN_DOG,
+                          375, 149, MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[2].motion, STAGE_TEMPO_FRAMES(120), ASHLEY_MAIN_DOG,
+                          -109, 149, MOTION_CURVE_LINEAR);
+  SPRITE_MOTION_ONCE(&stage->extras[2]);
+  stage->caption.x = 0;
+  stage->caption.y = 0;
+  SetControlVisibility(&stage->caption, 1);
+  ClearMotion(stage->caption.motion);
+  PushShownMotionKeyframe(stage->caption.motion, STAGE_TEMPO_FRAMES(0), ASHLEY_MAIN_SPEED_UP,
+                          384, 97, MOTION_CURVE_EASE_OUT);
+  PushShownMotionKeyframe(stage->caption.motion, STAGE_TEMPO_FRAMES(60), ASHLEY_MAIN_SPEED_UP,
+                          384, 97, MOTION_CURVE_EASE_OUT);
+  PushShownMotionKeyframe(stage->caption.motion, STAGE_TEMPO_FRAMES(108), ASHLEY_MAIN_SPEED_UP,
+                          128, 97, MOTION_CURVE_EASE_IN);
+  PushShownMotionKeyframe(stage->caption.motion, STAGE_TEMPO_FRAMES(200), ASHLEY_MAIN_SPEED_UP,
+                          128, 97, MOTION_CURVE_EASE_IN);
+  PushShownMotionKeyframe(stage->caption.motion, STAGE_TEMPO_FRAMES(230), ASHLEY_MAIN_SPEED_UP,
+                          -128, 97, MOTION_CURVE_EASE_IN);
 
-  s[0x43D80] &= ~2;
+  SPRITE_MOTION_ONCE(&stage->caption);
   for (int i = 0; i < 3; i++) {
-    u8 *row = s + i * 368;
-    u8 *w = s + 0x43ec4 + i * 368;
-    *(short *)(row + 0x43ed8) = 0;
-    *(short *)(row + 0x43eda) = 0;
-    SetControlVisibility(w, 1);
-    ClearMotion(w + 0x24);
-    PushShownMotionKeyframe(w + 0x24, _s32_div_f(0, gPlayTempo),
-                    (short)(i + 4), 384, 97, 4);
-    PushShownMotionKeyframe(w + 0x24, _s32_div_f((i + 60) * 120, gPlayTempo),
-                    (short)(i + 4), 384, 97, 4);
-    PushShownMotionKeyframe(w + 0x24, _s32_div_f((i + 108) * 120, gPlayTempo),
-                    (short)(i + 4), 128, 97, 2);
-    PushShownMotionKeyframe(w + 0x24, _s32_div_f((i + 200) * 120, gPlayTempo),
-                    (short)(i + 4), 128, 97, 2);
-    PushShownMotionKeyframe(w + 0x24, _s32_div_f((i + 230) * 120, gPlayTempo),
-                    (short)(i + 4), -128, 97, 2);
-    w[0x2c] &= ~2;
+    stage->captionTrail[i].x = 0;
+    stage->captionTrail[i].y = 0;
+    SceneSprite *copy = &stage->captionTrail[i];
+    SetControlVisibility(copy, 1);
+    ClearMotion(copy->motion);
+    PushShownMotionKeyframe(copy->motion, STAGE_TEMPO_FRAMES(0),
+                            (short)(i + ASHLEY_MAIN_SPEED_UP_TRAIL), 384, 97, MOTION_CURVE_EASE_OUT);
+    PushShownMotionKeyframe(copy->motion, STAGE_TEMPO_FRAMES(i + 60),
+                            (short)(i + ASHLEY_MAIN_SPEED_UP_TRAIL), 384, 97, MOTION_CURVE_EASE_OUT);
+    PushShownMotionKeyframe(copy->motion, STAGE_TEMPO_FRAMES(i + 108),
+                            (short)(i + ASHLEY_MAIN_SPEED_UP_TRAIL), 128, 97, MOTION_CURVE_EASE_IN);
+    PushShownMotionKeyframe(copy->motion, STAGE_TEMPO_FRAMES(i + 200),
+                            (short)(i + ASHLEY_MAIN_SPEED_UP_TRAIL), 128, 97, MOTION_CURVE_EASE_IN);
+    PushShownMotionKeyframe(copy->motion, STAGE_TEMPO_FRAMES(i + 230),
+                            (short)(i + ASHLEY_MAIN_SPEED_UP_TRAIL), -128, 97, MOTION_CURVE_EASE_IN);
+    SPRITE_MOTION_ONCE(copy);
   }
-  PlaySoundEffect(s + 0x46060, 295);
-  SetTrackTempoAndPitch(s, s + 0x46060);
+  PlaySoundEffect(stage->sound, ASHLEY_SOUND_DOGS);
+  SetTrackTempoAndPitch(stage, stage->sound);
 }

@@ -51,7 +51,7 @@ and `SetUpSongGeneratorControls`.
 | `MusicWidgetList` | 0xD8 | +0x0C time (the picker sets `list380.time` to -0x1E000); +0x14/+0x16 x, y (moves the whole array: the score scroll is the x of the note sprite list); +0x20 flags; +0x58 owner (the generator sets its lists' owner to the panel); callbacks at +0x5C and +0xB4 as in widgets |
 | `ArrangementLayout` | 0x40 | Widget layout record (`AttachSpriteWidgetToVector` attaches each widget of an array to one record of a table): halfwords +0 (16), +2 x, +4 y, +8 animation. Tables: `0220B5DC` (arrangement `widgets`), `0220AD1C` (`songSettings`), `0220B29C` / `0220B39C` / `0220AE9C` / `0220B09C` (picker panel), `0220C634` etc. (generator). |
 | `MusicButton` / `MusicButtonGroup` | 0x174 / 0xE8 | Buttons start like a widget. The group has flags at +0x20 and motionFlags at +0x2C as in widgets and keeps the chosen index at +0xD6: the note editor's tool is `toolGroup.selected`. |
-| `MusicMenuControl` | 0xD8 | The picker's base (`ConstructMenuControlBase`): +0 vtable, +0x20 flags, +0x58 owner (receiver of the picker callbacks), +0xC0 sound effect player |
+| `MusicMenuControl` | 0xD8 | The picker's base (`ConstructDisplayContainer`): +0 vtable, +0x20 flags, +0x58 owner (receiver of the picker callbacks), +0xC0 sound effect player |
 | `MusicImage` | 0x14 | +4 data, +8 u16 size (`CopyGraphicsDataToVram`) |
 | `MusicListControl` | 0xC0 | The list controls built by `ConstructListControl` (note editor 0x21C0C, 0x21CD4, 0x22B34; arrangement 0x1BC84): +0x20 flags (bit 7 set and cleared with the panel flags), +0xB4 callback (set before `ShowControlWithParams`). The note editor keeps them as byte arrays, so code casts them. 0x21C0C is passed to the grid drag handler `021e8754` where the grid touch handlers take the touched control, so it is probably the score grid's touch control. |
 | `MusicParticle` | 0x18C | A widget followed by x (+0x170) and y (+0x174), 20.12 fixed point, and words up to +0x188 that the frame update (`021e14a4`, not matched) fills as a velocity. The note editor's six at 0x221EC fly out when microphone recording starts; `HideOffscreenParticles` hides those with y <= -32 px. |
@@ -65,7 +65,7 @@ and `SetUpSongGeneratorControls`.
 | --- | --- | --- |
 | `0x10` | `sceneManager` | `RequestSceneMode`, `SetSceneDirtyFlag` |
 | `0x58` | `flags58` bit 7 | Cleared when a widget animation ends |
-| `0x94`, `0xEC` | callbacks | Cleared by `OpenTrackSettingsPrompt`, `RestoreScoreScreenGraphics` |
+| `0x94`, `0xEC` | callbacks | Cleared by `OpenSongGenerator`, `RestoreScoreScreenGraphics` |
 | `0xC84` | `object0C84` | Base class; its animation is turned on and off |
 | `0x24C4` | `flag24C4` | Cleared by `ResetSoundPanelVisibility`, which then shows widgets314C[1] |
 | `0x24C8`-`0x24D4` | palette/texture handles and files | `LoadAndRegister*File`, `FreeHeapLocked`; the texture file is also the animation table |
@@ -87,7 +87,7 @@ and `SetUpSongGeneratorControls`.
 | `0x221EC` | `particles[2][3]` (`MusicParticle`) | Started by the frame update when microphone recording starts |
 | `0x2347C` / `0x23484` / `0x2348C` | sound effects / `sound23484` / track sounds [5] | `PlaySoundEffect`; the destructor frees track sounds [0]-[3] as an array |
 | `0x234B4` | `picker` | `MusicInstrumentPicker`; `picker.track` at 0x2B724 |
-| `0x2B740` | `playState` | 0 after `StopSongPlayback`, 1 after composing; `OpenTrackSettingsPrompt` tests for 1 or 2. The playback buttons set 0 (stop), 1 (play, resume) and 2 (probably pause). |
+| `0x2B740` | `playState` | 0 after `StopSongPlayback`, 1 after composing; `OpenSongGenerator` tests for 1 or 2. The playback buttons set 0 (stop), 1 (play, resume) and 2 (probably pause). |
 | `0x2B744` | `selectState` | 1 stretching, 2 selected, 3 moving, 4 cleared (`enum NoteSelectState`) |
 | `0x2B748` | `savedTool` (short) | `SelectSoundPanelEntry_021e50c4` selects this tool again; probably the tool used before |
 | `0x2B74C` | `firstVisibleStep` | 16 steps visible, 12 px each |
@@ -105,10 +105,10 @@ and `SetUpSongGeneratorControls`.
 | `0x2B778` | `flag2B778` | `ShowSoundEditorPromptWindow` opens its prompt only while it is 0. Read unsigned. |
 | `0x2B779` | `flag2B779` | widgets314C[1] is active only while it is 0 |
 | `0x2B77A` | reference song (header + 2 patterns) | `LoadSoundPatternPreview` copies them from a microgame record (song at +0xB95A); `CompareTrackPhrase` compares a half of a track with the edited pattern |
-| `0x2B9A9` | `backups[4]` | [0] and [1] saved and restored by `SaveUndoPattern*` / `CopyTrackRowToScene*`; [2] saved by `OpenTrackSettingsPrompt` and restored on cancel; [3] saved by `CopySceneTrackRowToSave` and restored by `RestoreSongNoteBackup` |
+| `0x2B9A9` | `backups[4]` | [0] and [1] saved and restored by `SaveUndoPattern*` / `CopyTrackRowToScene*`; [2] saved by `OpenSongGenerator` and restored on cancel; [3] saved by `CopySceneTrackRowToSave` and restored by `RestoreSongNoteBackup` |
 | `0x2BDF9` / `0x2BE09` | clipboard notes [16], drums [4][16] | `CopySelectedNotes` |
 | `0x2BE4C` | `timing` | `MusicTiming` |
-| `0x2BE68` | `settingsOpen` | Set by `OpenTrackSettingsPrompt`, cleared on cancel; `UpdateTrackIndicatorSprite` tests it. Read unsigned. |
+| `0x2BE68` | `settingsOpen` | Set by `OpenSongGenerator`, cleared on cancel; `UpdateTrackIndicatorSprite` tests it. Read unsigned. |
 | `0x2BEF8`-`0x2BF20` | selection | Touch x/y, left, top, right, probably bottom (12 px per step), move x/y, track (-1 none), first step, end step |
 | `0x2BF24` | `audioStream` | `InitAudioStreamFields` |
 | `0x2BF78` | `micInput` | Destructor; also passed to `StopSoundStreamIfActive` / `StartSoundStreamIfInactive` |
@@ -123,7 +123,7 @@ so `patterns[0]` lands at +0xB961, the microgame's one pattern.
 
 | Offset | Field | Evidence |
 | --- | --- | --- |
-| `0x24D8` | `image24D8` | `DestructImageBuffer`; passed to `DrawEditorPromptBackground` |
+| `0x24D8` | `image24D8` | `DestructImageBuffer`; passed to `DrawPromptTextLayer` |
 | `0x2500` | `images[6]` | [2] holds the background tiles of the beat strip (`DrawScoreBarBackgroundsAndNumbers`) |
 | `0x2578` | track sounds [5] | [4] (0x2598) plays `PlayArrangementDrumPreview` |
 | `0x25A0` | sound effects | |
@@ -235,10 +235,10 @@ ids count up from `messageBase`:
 
 | Function | Message | Widgets |
 | --- | --- | --- |
-| `ShowSoundSelectionPrompt_021f8ac0` | +0 | `randomPrompt` / `randomOptions`: [0] random, [1] chosen; [2] is the cursor and holds the choice in its value |
-| `ShowSongGeneratorOptionPrompt1` | +1 | `levelPrompt` / `levelOptions`: levels 0-2 at [0]-[2], cursor [3] |
-| `ShowSongGeneratorOptionPrompt2` | +2 | `stylePrompt` / `styleOptions`: styles 0-5 at [0]-[5], cursor [6] |
-| `ShowSongGeneratorOptionPrompt3` | +3 | `list2124` / `widgets21FC`: after a random choice [1] and [2] show the level picked; otherwise [0] |
+| `ShowSongGeneratorIntro` | +0 | `randomPrompt` / `randomOptions`: [0] random, [1] chosen; [2] is the cursor and holds the choice in its value |
+| `ShowSongGeneratorMoodQuestion` | +1 | `levelPrompt` / `levelOptions`: levels 0-2 at [0]-[2], cursor [3] |
+| `ShowSongGeneratorStyleQuestion` | +2 | `stylePrompt` / `styleOptions`: styles 0-5 at [0]-[5], cursor [6] |
+| `ShowSongGeneratorWorkPage` | +3 | `list2124` / `widgets21FC`: after a random choice [1] and [2] show the level picked; otherwise [0] |
 | `OpenSoundOptions` | +4 | `summaryList` / `summary`: [3]-[5] show the random / chosen choice, the level and the style |
 
 `UpdateSongGeneratorState` steps by `randomOptions[2].value`: 0 picks a
@@ -260,7 +260,7 @@ prompt chose random.
 | `0xD8`-`0xE4` | `paramD8`, `animationFile`, `paramE0`, `animBase` | `SetSongGeneratorParams`; passed to `AttachSpriteWidgetToVector`; `GetArrayElement16(animationFile, ...)` reads animations; `animBase` = last argument - 318 |
 | `0xE2` / `0xE8` / `0x100` | `promptE2` / `promptE8` / `messageBase` | `SetPromptMessageAndShow`; prompt layout and message ids |
 | `0xEC` | `tilemap` | `ConstructSceneControlBase`, `LoadScreenTilemap`, `ReleaseTileBuffer` |
-| `0x104` | `prompt` | Built like the lists (`ConstructMenuControlBaseB`); the lists are attached to it and it to the panel; owner at +0x58 (0x15C) is the panel; bit 3 of its flags (`hideOption`) tested by `HidePanelIfFlagSet` |
+| `0x104` | `prompt` | Built like the lists (`ConstructDisplayContainerB`); the lists are attached to it and it to the panel; owner at +0x58 (0x15C) is the panel; bit 3 of its flags (`hideOption`) tested by `HidePanelIfFlagSet` |
 | `0x1DC`-`0x34EC` | six lists, each followed by its widgets | `randomPrompt` + 5, `levelPrompt` + 6, `stylePrompt` + 9, `list2124` + `widgets21FC[3]` ([2] shows the level or style; its motion waits for [1]'s animation), `list264C` + `widgets2724[3]` ([0] gets table callbacks 28, 25, 31, 15 at +0x64, +0x6C, +0x7C, +0x84), `summaryList` + 6 |
 | `0x34EC`-`0x350B` | `onStep`, `callback34F4`, `callback34FC`, `callback3504` | Called on `parent` (see the header comment) |
 | `0x350C` | `level` | 0-2; `ComposeSongWithCurrentSettings` passes it as the level |
@@ -383,8 +383,8 @@ chord.
 General shapes kept for matching, each with a comment in its source:
 
 - Several functions call a helper without arguments and rely on r0 still
-  holding the scene (`HideElementAtD4C`, `IsArrangementHighlighting` in
-  `SelectArrangementSlot`, `ConstructMenuControlBase`). Writing the argument
+  holding the scene (`SlideHelpTextOut`, `IsArrangementHighlighting` in
+  `SelectArrangementSlot`, `ConstructDisplayContainer`). Writing the argument
   out can compile differently.
 - `_s32_div_f` and `RuntimeU32Div` return the remainder in r1. Files that
   need `%` declare them as returning a 64-bit pair and take the high word

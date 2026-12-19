@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSharedWordAndFlush main_02096fe8_usa_m2c
 #define TailCall_02097064 main_02097058_usa_m2c

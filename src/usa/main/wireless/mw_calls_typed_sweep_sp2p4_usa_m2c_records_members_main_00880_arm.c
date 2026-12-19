@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseConnectionSlot main_0201f2f0_usa_m2c_records_members_sweep_sp2p4_natural
 #define OS_GetMacAddress target_02094c8c

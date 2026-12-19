@@ -9,14 +9,14 @@
 #define GetGraphicsTileBase target_02008ac0
 #define InitCanvasSurface target_01ff82f0
 #define FlushAndDmaCopy target_02002b00
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define ReleaseKeyboardSprites target_0203b2e8
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadObjCharFile target_0200aff0
-#define SetKeyboardOffsetX target_0200f790
-#define SetBgScrollYAlt target_0200f7c8
-#define SetKeyboardOffsetY target_0200f7ac
+#define SetSlideOutRightAndPark target_0200f790
+#define SetSlideOutLeftAndPark target_0200f7c8
+#define SetSlideOutDownAndPark target_0200f7ac
 #define SetControlVisibility target_0200ea20
 #define DrawKeyboardKeys target_0203c1b8
 #define LayoutKeyboard target_0203b250
@@ -27,14 +27,14 @@ extern "C" {
 extern u8 target_020c1bc8[], target_020c1bd4[], target_020c1be0[],
     target_020c1be8[], gDmaQueue[];
 extern MemberCallbackRecord gKeyboardHandlers[];
-int LoadAndRegisterPaletteFile(u8 *, u8 *, int), LoadAndRegisterTextureFile(u8 *, u8 *, int),
+int LoadCellBankFile(u8 *, u8 *, int), LoadAnimationBankFile(u8 *, u8 *, int),
     GetSpriteTileNumber(u8 *);
 u8 *GetGraphicsTileBase(int);
-void ReleaseKeyboardSprites(u8 *), LoadTwoResources(u8 *),
+void ReleaseKeyboardSprites(u8 *), SetRomDirectory(u8 *),
     LoadObjCharFile(int, u8 *, int, int), SetSpriteAnimParams(u8 *, int, int, int),
     SetSpriteAnimationIndex(u8 *, short), AddDisplayChild(u8 *, u8 *),
-    SetKeyboardOffsetX(u8 *, int), SetBgScrollYAlt(u8 *, int),
-    SetKeyboardOffsetY(u8 *, int), SetControlVisibility(u8 *, int),
+    SetSlideOutRightAndPark(u8 *, int), SetSlideOutLeftAndPark(u8 *, int),
+    SetSlideOutDownAndPark(u8 *, int), SetControlVisibility(u8 *, int),
     InitCanvasSurface(u8 *, int, int),
     FlushAndDmaCopy(u8 *, u8 *, u8 *, int, int), DrawKeyboardKeys(u8 *),
     LayoutKeyboard(u8 *, int, int, int, int);
@@ -50,10 +50,10 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   *(int *)(s + 0xb4d4) = 0;
   s[0xb624] = 0;
   s[0xb625] = 0;
-  LoadTwoResources(target_020c1bc8);
+  SetRomDirectory(target_020c1bc8);
   LoadObjCharFile(16, target_020c1bd4, bank * 128, 0);
-  *(int *)(s + 0xd8) = LoadAndRegisterPaletteFile(s + 0xe0, target_020c1be0, 0);
-  *(int *)(s + 0xdc) = LoadAndRegisterTextureFile(s + 0xe4, target_020c1be8, 0);
+  *(int *)(s + 0xd8) = LoadCellBankFile(s + 0xe0, target_020c1be0, 0);
+  *(int *)(s + 0xdc) = LoadAnimationBankFile(s + 0xe4, target_020c1be8, 0);
   for (int i = 0; i < 65; i++) {
     u8 *row = s + 0x170 * i;
     SetSpriteAnimParams(((u8 *)((Key *)(s + 1760) + i)), *(int *)(s + 0xe0),
@@ -93,7 +93,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   SetSpriteAnimationIndex(s + 44280, *(short *)(s + 0xb628));
   *(short *)(s + 44100) = 234;
   *(short *)(s + 44102) = 181;
-  SetKeyboardOffsetX(s + 44080, 48);
+  SetSlideOutRightAndPark(s + 44080, 48);
   *(short *)(s + 44106) = 18;
   *(short *)(s + 44108) = 8;
   *(u8 **)(s + 44168) = s;
@@ -103,7 +103,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   SetSpriteAnimationIndex(s + 44648, *(short *)(s + 0xb62a));
   *(short *)(s + 44468) = 22;
   *(short *)(s + 44470) = 181;
-  SetBgScrollYAlt(s + 44448, 48);
+  SetSlideOutLeftAndPark(s + 44448, 48);
   *(short *)(s + 44474) = 18;
   *(short *)(s + 44476) = 8;
   *(u8 **)(s + 44536) = s;
@@ -113,7 +113,7 @@ extern "C" void LoadKeyboard(u8 *s, int bank,
   SetSpriteAnimationIndex(s + 45016, 20);
   *(short *)(s + 44836) = 128;
   *(short *)(s + 44838) = 181;
-  SetKeyboardOffsetY(s + 44816, 48);
+  SetSlideOutDownAndPark(s + 44816, 48);
   *(short *)(s + 44842) = 24;
   *(short *)(s + 44844) = 8;
   *(u8 **)(s + 44904) = s;

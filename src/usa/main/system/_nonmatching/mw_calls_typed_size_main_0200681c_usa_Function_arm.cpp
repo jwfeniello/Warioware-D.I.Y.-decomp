@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StreamEffectPitchUp main_0200681c_usa_Function
 #define _s32_div_f target_020b3f68
 #define HwDivide64ThenConvert target_0208f6d8
 /* NAMES END */
@@ -17,7 +18,7 @@ struct EchoState {
 extern "C" int _s32_div_f(int, int);
 extern "C" int HwDivide64ThenConvert(int, int);
 
-extern "C" void main_0200681c_usa_Function(s16 *left, s16 *right, u32 len,
+extern "C" void StreamEffectPitchUp(s16 *left, s16 *right, u32 len,
                                            int flag, EchoState *st) {
   if (flag != 0 || st == 0 || st->bufA == 0 || st->bufB == 0)
     return;

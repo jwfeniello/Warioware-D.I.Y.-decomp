@@ -3,13 +3,14 @@
 #define DynamicCast target_020b6384
 #define GetDisplayChild target_0201168c
 #define SelectRadioButton target_02011cc8
+#define gTypeInfoCDisplayObject target_020c0544
 /* NAMES END */
 #include "wwdiy/display.h"
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 
 /* RTTI of CDisplayObject and CDisplayButton (__dynamic_cast arguments). */
-#define gDisplayObjectTypeInfo target_020c0544
+#define gDisplayObjectTypeInfo gTypeInfoCDisplayObject
 #define gDisplayButtonTypeInfo target_020c0594
 extern "C" unsigned char gDisplayObjectTypeInfo[], gDisplayButtonTypeInfo[];
 extern "C" void *DynamicCast(void *object, void *fromType, void *toType, int flags);

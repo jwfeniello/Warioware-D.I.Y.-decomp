@@ -2,12 +2,13 @@
 #define SetUpDiyData ov010_021dea88_usa_Function
 #define DisplayDecimalDigits target_021df950
 #define SetControlVisibility target_0200ea20
+#define gSaveRecord2000 target_021a4d24
 #define AddDisplayChild target_02010eb0
 #define LoadScreenTilemap target_02009380
 #define AttachSpriteWidgetToVector target_020114b0
 #define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define gScreens target_020c94f4
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
@@ -15,7 +16,7 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define gMessageBank target_021a2760
 #define gDiyDataHandlers target_021e1920
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadObjCharFile target_0200aff0
 #define IsMedalNew target_021dffe4
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -28,13 +29,13 @@
 #define ApplyDisplaySettings target_02003e9c
 #define ResetBackgroundLayers target_02009b20
 #define FillTilemapRange target_02008e20
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define UpdateMedals target_02028c98
 #define IsMedalLocked target_021dffc8
 #define IsMedalRewarded target_021e0018
 #define ShowMedalDetails target_021dfa3c
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define StartDisplayFade target_02012198
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
@@ -78,7 +79,7 @@ extern u8 target_021e2190[];
 extern u8 target_021e1ed8[];
 extern u8 target_021e1d50[];
 extern u8 gSaveManager[];
-extern u8 target_021a4d24[];
+extern u8 gSaveRecord2000[];
 extern u8 gSaveManagerHigh[];
 extern s8 gMedalRewardIcons[];
 extern V2 gNoCallback;
@@ -89,16 +90,16 @@ void InitializeScenePromptControls(u8 *);
 void LoadMessageBank(void *, int);
 void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
-void LoadTwoResources(void *);
-int GetSpriteShapeSizeIndex(int);
-void LoadSceneResourceDefault(void *, void *, int);
+void SetRomDirectory(void *);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFile(void *, void *, int);
 void LoadCharacterGraphicsFile(int, void *, int, int);
 void LoadObjCharFile(int, void *, int, int);
 void ResetBackgroundLayers(void *);
 void FillTilemapRange(void *, int);
 void LoadScreenTilemap(void *, void *, int, int);
-int LoadAndRegisterPaletteFile(void *, void *, int);
-int LoadAndRegisterTextureFile(void *, void *, int);
+int LoadCellBankFile(void *, void *, int);
+int LoadAnimationBankFile(void *, void *, int);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int);
 void AddDisplayChild(void *, void *);
 void DisplayDecimalDigits(u8 *, u32, int, int);
@@ -109,7 +110,7 @@ int IsMedalNew(u8 *, int);
 void SetSpriteAnimationIndex(void *, int);
 int IsMedalRewarded(u8 *, int);
 void ShowMedalDetails(u8 *);
-void CommitSaveWithWorkerSync(void *);
+void WriteSaveAndWait(void *);
 void StartDisplayFade(void *, int, int, int, int);
 void *GetMessageString(void *, int);
 void SizePromptToText(u8 *, void *, void *, int, int, int, int, int);
@@ -120,7 +121,7 @@ void ShowPromptSingleA(u8 *, V2, V2);
 #define H(o) (*(u16 *)(self + (o)))
 #define B(o) (*(u8 *)(self + (o)))
 #define G(o) (*(s32 *)(gScreens + (o)))
-#define D(o) (*(u32 *)(target_021a4d24 + (o)))
+#define D(o) (*(u32 *)(gSaveRecord2000 + (o)))
 #define C(o) (*(u32 *)(gSaveManager + (o)))
 #define MINU(v, m) ((v) > (u32)(m) ? (u32)(m) : (v))
 #define BASE (self ? self + 0x38 : (u8 *)0)
@@ -145,11 +146,11 @@ extern "C" void SetUpDiyData(u8 *self) {
   G(0x10) = 0x17;
   G(0x138) = 0x13;
   ApplyDisplaySettings(gScreens);
-  LoadTwoResources(target_021e7bd0);
-  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x14) * 0xc, target_021e7bdc, 0);
-  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x24) * 0xc, target_021e7bec, 0);
-  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e7bfc, 0);
-  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e7bfc, 0);
+  SetRomDirectory(target_021e7bd0);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x14) * 0xc, target_021e7bdc, 0);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x24) * 0xc, target_021e7bec, 0);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x18) * 0xc, target_021e7bfc, 0);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x28) * 0xc, target_021e7bfc, 0);
   LoadCharacterGraphicsFile(0x14, target_021e7c08, 0, 1);
   LoadCharacterGraphicsFile(0x24, target_021e7c18, 0, 1);
   LoadCharacterGraphicsFile(0x25, target_021e7c28, 0, 1);
@@ -168,9 +169,9 @@ extern "C" void SetUpDiyData(u8 *self) {
   a[0x38] = 1;
   a[0x60] = 1;
   a[0x74] = 1;
-  W(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, target_021e7c8c, 0);
-  W(0x24cc) = LoadAndRegisterTextureFile(self + 0x24d4, target_021e7c98, 0);
-  LoadTwoResources(target_021e7ca4);
+  W(0x24c8) = LoadCellBankFile(self + 0x24d0, target_021e7c8c, 0);
+  W(0x24cc) = LoadAnimationBankFile(self + 0x24d4, target_021e7c98, 0);
+  SetRomDirectory(target_021e7ca4);
   LoadScreenTilemap(self + 0x24d8, target_021e7cb0, 0, 0);
 
   AttachSpriteWidgetToVector(self + 0x28a4, self + 0x297c, target_021e0328, 0x21, BASE,
@@ -240,12 +241,12 @@ extern "C" void SetUpDiyData(u8 *self) {
     }
   }
   if (IsMedalNew(self, 0)) {
-    if (target_021a4d24[0xc31] == 1)
-      target_021a4d24[0xc31] = 2;
-    if (target_021a4d24[0xc31] == 3)
-      target_021a4d24[0xc31] = 4;
-    if (target_021a4d24[0xc31] == 5)
-      target_021a4d24[0xc31] = 6;
+    if (gSaveRecord2000[0xc31] == 1)
+      gSaveRecord2000[0xc31] = 2;
+    if (gSaveRecord2000[0xc31] == 3)
+      gSaveRecord2000[0xc31] = 4;
+    if (gSaveRecord2000[0xc31] == 5)
+      gSaveRecord2000[0xc31] = 6;
     gSaveManagerHigh[0xb08] = 1;
   }
   SetControlVisibility(self + 0x63d4, 0);
@@ -265,7 +266,7 @@ extern "C" void SetUpDiyData(u8 *self) {
   }
   ShowMedalDetails(self);
   if (gSaveManagerHigh[0xb08])
-    CommitSaveWithWorkerSync(gSaveManager);
+    WriteSaveAndWait(gSaveManager);
   StartDisplayFade(self + 0x27234, 1, 0x10, 1, 1);
   W(0x272e8) = gNoCallback.x;
   W(0x272ec) = gNoCallback.y;

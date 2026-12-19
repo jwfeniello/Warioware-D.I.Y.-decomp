@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HasValidTransferSelection ov005_021fff88_usa_context
 #define IsTransferStateReady ov005_02200448_usa_context

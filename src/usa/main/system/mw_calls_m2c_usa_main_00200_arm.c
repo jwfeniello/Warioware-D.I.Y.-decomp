@@ -1,104 +1,123 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadSoundDataWhenIdle main_02005fb0_usa_m2c
+#define LoadSoundGroupIntoHeap main_02005fb0_usa_m2c
 #define WaitForDeviceWorkerThunk main_0200754c_usa_m2c
-#define WorkerReadRequestHandler main_02006c44_usa_m2c
-#define CallIfEnabled main_020075e0_usa_m2c
-#define WorkerLoadRequestHandler main_02006c18_usa_m2c
+#define RunBackupRead main_02006c44_usa_m2c
+#define ReadBackupChipId main_020075e0_usa_m2c
+#define RunBackupWrite main_02006c18_usa_m2c
 #define IsLidOrWorkerIdle main_02007558_usa_m2c
-#define WorkerWriteRequestHandler main_02006c70_usa_m2c
+#define RunBackupClear main_02006c70_usa_m2c
 #define SetMasterVolume main_0200620c_usa_m2c
 #define gBackupDevice target_0219f920
-#define GetSlotValue3 target_02006248
-#define CopyDefaultRect target_02003a88
+#define GetSoundHeap target_02006248
+#define GetCardNandId target_02003a88
 #define ReadBackupData target_02006d1c
 #define ClearBackupData target_02006f38
 #define WriteBackupData target_020071f8
 #define WaitForDeviceWorker target_02007580
 #define RetryCardOperation target_020076b4
-#define CallSendSoundCommand17 target_0208bf6c
+#define NNS_SndSetMasterVolume target_0208bf6c
 #define NNS_SndHeapClear target_0208dbbc
-#define IsIdle target_0208dea0
+#define NNS_SndArcLoadGroup target_0208dea0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/system.h"
 
- CopyDefaultRect();
- GetSlotValue3();
- ReadBackupData();
- ClearBackupData();
- WriteBackupData();
- WaitForDeviceWorker();
- RetryCardOperation();
- CallSendSoundCommand17();
- NNS_SndHeapClear();
-extern M2C_UNK gBackupDevice;
-extern M2C_UNK target_021a0920;
-s32 IsIdle();
+void GetCardNandId();
+int GetSoundHeap();
+void ReadBackupData();
+void ClearBackupData();
+void WriteBackupData();
+void WaitForDeviceWorker();
+void RetryCardOperation();
+void NNS_SndSetMasterVolume();
+void NNS_SndHeapClear();
+int NNS_SndArcLoadGroup();                          /* loads a group of the sound archive into a heap */
+extern BackupDevice gBackupDevice;
 
-s32 LoadSoundDataWhenIdle(s32 arg0, s32 arg1, M2C_UNK arg2) {
-    if (GetSlotValue3() == 0) {
+/* gBackupDevice + 0x1000, where the fields after the worker's stack are; the
+ * worker functions load this address itself. */
+#define gBackupDeviceHigh target_021a0920
+#define BACKUP_HIGH 0x1000
+extern unsigned char gBackupDeviceHigh[];
+#define gBackupBusy gBackupDeviceHigh[OFFSET_OF_BUSY - BACKUP_HIGH]
+#define OFFSET_OF_BUSY 0x10D1          /* BackupDevice.busy */
+
+/* A request of the backup worker thread. */
+typedef struct BackupRequest {
+    void *buffer;
+    unsigned int offset;               /* 0x4 in the save area */
+    unsigned int size;                 /* 0x8 bytes */
+} BackupRequest;
+
+/* Empties sound heap `heap` (0 the main heap, 1 and 2 the 100 KB ones) and
+ * loads sound group `group` of the archive into it. Returns whether that
+ * worked. */
+int LoadSoundGroupIntoHeap(SoundSystem *sound, int heap, int group) {
+    /* The call passes its arguments on in the registers they came in. */
+    if (GetSoundHeap() == 0) {
         return 0;
     }
     RetryCardOperation(&gBackupDevice);
-    GetSlotValue3(arg0, arg1);
-    NNS_SndHeapClear();
-    if (IsIdle(arg2, GetSlotValue3(arg0, arg1)) != 0) {
+    GetSoundHeap(sound, heap);
+    NNS_SndHeapClear();                /* the heap just returned */
+    if (NNS_SndArcLoadGroup(group, GetSoundHeap(sound, heap)) != 0) {
         return 1;
     }
     return 0;
 }
 
+/* Waits until the backup worker thread is done (with the device passed). */
 void WaitForDeviceWorkerThunk(void) {
     WaitForDeviceWorker();
 }
 
-void WorkerReadRequestHandler(void *arg0) {
-    ReadBackupData(&gBackupDevice, M2C_FIELD(arg0, u32 *, 4), M2C_FIELD(arg0, M2C_UNK **, 0), M2C_FIELD(arg0, u32 *, 8));
-    M2C_FIELD(&target_021a0920, s8 *, 0xD1) = 0;
+/* The worker thread's body for a read from the save chip. */
+void RunBackupRead(BackupRequest *request) {
+    ReadBackupData(&gBackupDevice, request->offset, request->buffer, request->size);
+    gBackupBusy = 0;
 }
 
-void CallIfEnabled(void *arg0, M2C_UNK arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0x10D0) == 0) {
+/* Copies the 16-byte ID of the card's save chip; nothing without a working
+ * chip. It goes into the header of every creation (deviceId). */
+void ReadBackupChipId(BackupDevice *device, unsigned int *id) {
+    if (device->ready == 0) {
         return;
     }
-    CopyDefaultRect(arg1);
+    GetCardNandId(id);
 }
 
-void WorkerLoadRequestHandler(void *arg0) {
-    WriteBackupData(&gBackupDevice, M2C_FIELD(arg0, u32 *, 4), M2C_FIELD(arg0, M2C_UNK **, 0), M2C_FIELD(arg0, u32 *, 8));
-    M2C_FIELD(&target_021a0920, s8 *, 0xD1) = 0;
+/* The worker thread's body for a write. */
+void RunBackupWrite(BackupRequest *request) {
+    WriteBackupData(&gBackupDevice, request->offset, request->buffer, request->size);
+    gBackupBusy = 0;
 }
 
-s32 IsLidOrWorkerIdle(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x10D0) == 0) {
+/* Whether no request is running on the worker thread. */
+int IsLidOrWorkerIdle(BackupDevice *device) {
+    if (device->ready == 0) {
         return 1;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x10D1) == 0) {
+    if (device->busy == 0) {
         return 1;
     }
     return 0;
 }
 
-void WorkerWriteRequestHandler(void *arg0) {
-    ClearBackupData(&gBackupDevice, M2C_FIELD(arg0, u32 *, 4), M2C_FIELD(arg0, u32 *, 8));
-    M2C_FIELD(&target_021a0920, s8 *, 0xD1) = 0;
+/* The worker thread's body for filling a part of the chip with zeros. */
+void RunBackupClear(BackupRequest *request) {
+    ClearBackupData(&gBackupDevice, request->offset, request->size);
+    gBackupBusy = 0;
 }
 
-void SetMasterVolume(void *arg0, s32 arg1, s32 arg2) {
-    if (arg1 < 0) {
+/* Sets the master volume, 0-127, and remembers it unless `remember` is 0. */
+void SetMasterVolume(SoundSystem *sound, int volume, int remember) {
+    if (volume < 0) {
         return;
     }
-    if (arg1 > 0x7F) {
+    if (volume > SOUND_MAX_VOLUME) {
         return;
     }
-    if (arg2 != 0) {
-        M2C_FIELD(arg0, s32 *, 0xD50DC) = arg1;
+    if (remember != 0) {
+        sound->restoredMasterVolume = volume;
     }
-    CallSendSoundCommand17(arg1);
+    NNS_SndSetMasterVolume(volume);
 }
-

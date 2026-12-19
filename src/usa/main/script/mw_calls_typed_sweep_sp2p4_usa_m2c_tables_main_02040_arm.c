@@ -1,42 +1,45 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ScriptCmdCloseSceneMeter main_0204bbd4_usa_m2c_tables_sweep_sp2p4_array5
-#define ResolveScriptVariableOperandS32 target_0204ce94
+#define ScriptCmdPreviewRandom main_0204bbd4_usa_m2c_tables_sweep_sp2p4_array5
+#define gPreviewRandomSequences target_020b83b8
+#define ReadScriptS32 target_0204ce94
 #define DynamicCast target_020b6384
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/event_script.h"
 
-M2C_UNK target_021e023c();
-extern M2C_UNK target_020b83b8;
-extern M2C_UNK target_020b83bc;
-extern M2C_UNK target_020c0544;
-extern M2C_UNK target_020c27b0;
-extern u32 target_021cc99c;
-s32 ResolveScriptVariableOperandS32();
-void ** DynamicCast();
+int target_021e023c();             /* ov019 SetEditorPreviewRandomSequence */
+/* Two sequences, {values, count} each (data_020b83a4 and data_020b83a0, one
+ * value each); the count is addressed as a symbol of its own. */
+extern int gPreviewRandomSequences;
+extern int target_020b83bc;
+#define RANDOM_SEQUENCES 2
+#define RANDOM_SEQUENCE_VALUES(i) (*(unsigned int *)((unsigned char *)&gPreviewRandomSequences + (i) * 8))
+#define RANDOM_SEQUENCE_COUNT(i) (*(unsigned int *)((unsigned char *)&target_020b83bc + (i) * 8))
+extern int gTypeInfoCDisplayObject;
+extern int gTypeInfoCGTCEditor;
+extern unsigned int gScriptOperands;
+int ReadScriptS32();
+void **DynamicCast();
 
-s32 ScriptCmdCloseSceneMeter(void **arg0) {
-    s32 sp0;
-    void **var_r0;
+/* Script command 0x42 (SCRIPT_OP_PREVIEW_RANDOM): gives the preview of the
+ * microgame editor a fixed sequence of random values (operand 0, 0-1), so
+ * that the lesson's game plays as the text says; another number goes back
+ * to real ones. Returns 1. */
+int ScriptCmdPreviewRandom(EventProc *proc) {
+    int sequence;
+    void **editor;
 
-    sp0 = 0;
-    ResolveScriptVariableOperandS32(arg0, &sp0, &target_021cc99c);
-    var_r0 = M2C_FIELD(arg0, void ***, 8);
-    if (var_r0 != NULL) {
-        var_r0 = DynamicCast(var_r0, &target_020c0544, &target_020c27b0, -1);
+    sequence = 0;
+    ReadScriptS32(proc, &sequence, &gScriptOperands);
+    editor = proc->list.parent;
+    if (editor != 0) {
+        editor = DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTCEditor, DYNAMIC_CAST_NO_HINT);
     }
-    if (var_r0 != NULL) {
-        if ((sp0 >= 0) && (sp0 < 2)) {
-            target_021e023c(var_r0, *(u32 *)((u8 *)&target_020b83b8 + ((sp0 * 8))), *(u32 *)((u8 *)&target_020b83bc + ((sp0 * 8))));
+    if (editor != 0) {
+        if ((sequence >= 0) && (sequence < RANDOM_SEQUENCES)) {
+            target_021e023c(editor, RANDOM_SEQUENCE_VALUES(sequence), RANDOM_SEQUENCE_COUNT(sequence));
         } else {
-            target_021e023c(var_r0, 0, 0);
+            target_021e023c(editor, 0, 0);
         }
     }
     return 1;
 }
-

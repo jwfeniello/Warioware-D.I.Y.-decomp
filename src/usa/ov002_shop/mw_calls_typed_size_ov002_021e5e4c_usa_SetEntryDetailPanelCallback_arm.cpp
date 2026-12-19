@@ -16,7 +16,7 @@ void ShowStageScorePanel(ShopScene *, int), SetControlVisibility(ShopStagePlate 
 }
 
 /* Starts or retargets the stage plate's SlideCaseOut
- * (callers: 0x021e96a8 and InitEntryDetailPanel, step 32, in the stage
+ * (callers: 0x021e96a8 and CloseStageMenu, step 32, in the stage
  * view).
  * While SHOP_FLAG_20 is set (the animation runs already) it only hides the
  * score digits (or stops their delay step when they are not shown) and

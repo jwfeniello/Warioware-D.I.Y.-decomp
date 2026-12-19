@@ -3,7 +3,7 @@
 #define ReadSignedRuleBits target_0202d6f8
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ShowSetupStagePreview target_02203a44
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
@@ -12,7 +12,7 @@
 #define RestartMicrogameRuntime target_01ff9d5c
 #define StartEditorObjectMotionPreview target_021f908c
 #define UpdateRegionPopupButtons target_021fc8a0
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define LoadEditorRegionTilemap_021f81ac target_021f81ac
 #define DrawEditorRegionPreviewBox target_022018bc
 /* NAMES END */
@@ -25,11 +25,11 @@ int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c
     /* Probably IsRuleItemLocked (renames file): 1 when the item may not be edited. */
     target_02206510(MicrogameEditor *, int object, int rule, int item);
 void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *);
 void RestartMicrogameRuntime(MicrogameRuntime *), StartEditorObjectMotionPreview(MicrogameEditor *),
     ShowSetupStagePreview(MicrogameEditor *), UpdateRegionPopupButtons(MicrogameEditor *),
-    GetSpriteTileOffsetForEngine(u8 *tileGraphic), LoadEditorRegionTilemap_021f81ac(MicrogameEditor *, int),
+    QueueTileLayerUpload(u8 *tileGraphic), LoadEditorRegionTilemap_021f81ac(MicrogameEditor *, int),
     DrawEditorRegionPreviewBox(MicrogameEditor *);
 }
 
@@ -57,7 +57,7 @@ extern "C" void LoadEditorRegionBounds(MicrogameEditor *editor, int refresh) {
     editor->areaMoving = 0;
   } else {
     switch (editor->state.current) {
-    case 9:
+    case EDITOR_START_AREA:
       editor->motionPreview = 1;
       editor->areaMoving = 0;
       editor->areaLeft =
@@ -69,7 +69,7 @@ extern "C" void LoadEditorRegionBounds(MicrogameEditor *editor, int refresh) {
       editor->areaBottom =
           ReadSignedRuleBits(ACTION(editor), 47, 10);
       break;
-    case 22:
+    case EDITOR_CONTACT_AREA:
       editor->motionPreview = 1;
       editor->areaMoving = 0;
       editor->areaLeft =
@@ -81,7 +81,7 @@ extern "C" void LoadEditorRegionBounds(MicrogameEditor *editor, int refresh) {
       editor->areaBottom =
           ReadSignedRuleBits(CONDITION(editor), 40, 10);
       break;
-    case 45:
+    case EDITOR_JUMP_AREA:
       editor->motionPreview = 1;
       editor->areaMoving = 0;
       editor->areaLeft =
@@ -93,7 +93,7 @@ extern "C" void LoadEditorRegionBounds(MicrogameEditor *editor, int refresh) {
       editor->areaBottom =
           ReadSignedRuleBits(ACTION(editor), 52, 10);
       break;
-    case 51:
+    case EDITOR_ROAM_AREA:
       editor->motionPreview = 1;
       editor->areaMoving = 0;
       editor->areaLeft =
@@ -115,36 +115,36 @@ extern "C" void LoadEditorRegionBounds(MicrogameEditor *editor, int refresh) {
   ShowSlidingEditorControl_022032e4(editor, &editor->areaPanel, refresh, 1);
   editor->areaControl.halfWidth = 128;
   editor->areaControl.halfHeight = 96;
-  if (editor->state.current == 51) {
+  if (editor->state.current == EDITOR_ROAM_AREA) {
     editor->runtime.objects[editor->object].motion = 3;
     editor->runtime.objects[editor->object].movementArgs[0] = ClampUnsigned_021e389c(
         ReadRuleBits(ACTION(editor), 8, 4), 0, 3);
     editor->runtime.objects[editor->object].movementArgs[1] = 0;
     editor->runtime.objects[editor->object].speed = 2;
   }
-  if (editor->state.current == 9 || editor->state.current == 45 ||
-      editor->state.current == 51) {
+  if (editor->state.current == EDITOR_START_AREA || editor->state.current == EDITOR_JUMP_AREA ||
+      editor->state.current == EDITOR_ROAM_AREA) {
     StartEditorObjectMotionPreview(editor);
     ShowSetupStagePreview(editor);
   } else
     ShowSetupStagePreview(editor);
   switch (editor->state.current) {
-  case 9:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140096));
+  case EDITOR_START_AREA:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140096));
     break;
-  case 22:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007D));
+  case EDITOR_CONTACT_AREA:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007D));
     break;
-  case 45:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140065));
+  case EDITOR_JUMP_AREA:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140065));
     break;
-  case 51:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140072));
+  case EDITOR_ROAM_AREA:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140072));
     break;
   }
   ResetEditorPanelControlVisibility(editor);
   UpdateRegionPopupButtons(editor);
-  GetSpriteTileOffsetForEngine(editor->tileGraphics[0]);
+  QueueTileLayerUpload(editor->tileGraphics[0]);
   LoadEditorRegionTilemap_021f81ac(editor, 1);
   DrawEditorRegionPreviewBox(editor);
   int locked = target_02206510(editor, editor->object,

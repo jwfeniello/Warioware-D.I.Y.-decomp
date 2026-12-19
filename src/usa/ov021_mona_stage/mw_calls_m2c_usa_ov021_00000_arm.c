@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_OnPause ov021_021ebb10_usa_m2c
 #define MonaStage_StartIntro ov021_021e90cc_usa_m2c
@@ -6,44 +5,49 @@
 #define MonaStage_IsIntroDone ov021_021e90d8_usa_m2c
 #define MonaStage_OnScoreScreen ov021_021eb814_usa_m2c
 #define PlaySoundIfEnabled target_02005b84
-#define PlaySoundEffectAlt target_02005bb0
-#define InitializeAffineSceneIntro target_021ebbb4
-#define UpdatePhaseMeterDisplay target_021ec054
-#define GetSceneVariantSoundFlag target_021e42cc
+#define IsPlayedGameWon target_021e42cc
+#define StopSoundEffect target_02005bb0
+#define MonaStage_StartFilm target_021ebbb4
+#define MonaStage_UpdateFilm target_021ec054
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/mona_stage.h"
 
- PlaySoundIfEnabled();
- PlaySoundEffectAlt();
- InitializeAffineSceneIntro();
- UpdatePhaseMeterDisplay();
-s32 GetSceneVariantSoundFlag();
+void PlaySoundIfEnabled();
+void StopSoundEffect();
+void MonaStage_StartFilm();
+void MonaStage_UpdateFilm();
+int IsPlayedGameWon();
 
-void MonaStage_OnPause(s32 arg0) {
-    PlaySoundEffectAlt(arg0 + 0x42890, 0);
+/* Hook onPause: stops the stage's sound effect at once. */
+void MonaStage_OnPause(MonaStage *stage) {
+    StopSoundEffect(stage->sound, 0);
 }
 
+/* Hook startIntro: the film. The arguments stay in their registers. */
 void MonaStage_StartIntro(void) {
-    InitializeAffineSceneIntro();
+    MonaStage_StartFilm();
 }
 
-void MonaStage_OnTimeUp(s32 arg0) {
-    s32 var_r1;
+/* Hook onTimeUp: the music for the result, which is known by now
+ * (IsPlayedGameWon reports whether the game is won). */
+void MonaStage_OnTimeUp(MonaStage *stage) {
+    int music;
 
-    if (GetSceneVariantSoundFlag() != 0) {
-        var_r1 = 0x1BF;
+    if (IsPlayedGameWon() != 0) {
+        music = MONA_MUSIC_WON;
     } else {
-        var_r1 = 0x1C0;
+        music = MONA_MUSIC_LOST;
     }
-    PlaySoundIfEnabled(arg0 + 0x411C8, var_r1);
+    PlaySoundIfEnabled(stage->play.music, music);
 }
 
+/* Hook introDone: one tick of the film, whose result is returned. The
+ * arguments and the result stay in their registers. */
 void MonaStage_IsIntroDone(void) {
-    UpdatePhaseMeterDisplay();
+    MonaStage_UpdateFilm();
 }
 
-void MonaStage_OnScoreScreen(s32 arg0) {
-    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1C2);
+/* Hook onScoreScreen. */
+void MonaStage_OnScoreScreen(MonaStage *stage) {
+    PlaySoundIfEnabled(stage->play.music, MONA_MUSIC_SCORE_SCREEN);
 }
-

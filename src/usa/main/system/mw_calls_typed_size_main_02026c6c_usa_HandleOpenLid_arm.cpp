@@ -2,13 +2,13 @@
 #define HandleOpenLid main_02026c6c_usa_HandleOpenLid
 #define PM_SetBackLight target_0209bb10
 #define PowerOnLcdsAfterLid target_02026d78
-#define ForwardLidCall_02006238 target_02006238
+#define StopAllSequences target_02006238
 #define GX_DispOn target_0208fd80
 /* NAMES END */
 #include "wwdiy/scene_manager.h"
 extern "C" {
 int PowerOnLcdsAfterLid(LidState *);
-void ForwardLidCall_02006238(SoundSystem *, int);
+void StopAllSequences(SoundSystem *, int);
 void GX_DispOn(), PM_SetBackLight(int, int);
 }
 
@@ -35,6 +35,6 @@ extern "C" void HandleOpenLid(LidState *lid) {
     lid->opened = !lid->awake;
     lid->awake = 1;
     if (lid->muteSound)
-      ForwardLidCall_02006238(&gSound, 0);
+      StopAllSequences(&gSound, 0);
   }
 }

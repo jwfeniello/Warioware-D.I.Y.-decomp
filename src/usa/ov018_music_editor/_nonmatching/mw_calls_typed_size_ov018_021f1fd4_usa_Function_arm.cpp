@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenTrackSettingPicker ov018_021f1fd4_usa_Function
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -11,13 +12,13 @@
 #define SetSongTrackVolume target_021f4ca0
 #define SetSongTrackPan target_021f4ce0
 #define SetControlVisibility target_0200ea20
-#define SetControlPositionAndRefresh target_0200ef44
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define PlaceDisplayObject target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
 #define ShowMessageBarText target_02039324
 #define ResetInstrumentPickerSprites target_021deb10
 #define UploadDrumPreviewTiles target_021def24
 #define MemCopyAsm target_020956d8
-#define ShowElementAtD4C target_02039834
+#define SlideHelpTextIn target_02039834
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -49,9 +50,9 @@ extern "C" void SetSongTrackPan(void *, s32, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
 extern "C" void SetAnimationIfChanged(void *, s32);
 extern "C" void SetControlVisibility(void *, s32);
-extern "C" void SetControlPositionAndRefresh(void *, s32, s32);
-extern "C" void MoveWidgetToAbsolutePositionAlt(void *, s32, s32, s32, s32);
-extern "C" void ShowElementAtD4C(void *);
+extern "C" void PlaceDisplayObject(void *, s32, s32);
+extern "C" void MoveDisplayObjectTo(void *, s32, s32, s32, s32);
+extern "C" void SlideHelpTextIn(void *);
 
 extern "C" u8 gMessageBank[];
 extern "C" u8 target_0220a244[];
@@ -111,7 +112,7 @@ extern "C" u8 target_0220ad1c[];
  * (0x20a00, 0x20a18 or 0x20a30), backs up the song to 0x20a64, and passes
  * the value on (SetSongTrackInstrument, SetSongTrackVolume or
  * SetSongTrackPan). Finally moves the widgets at 0xabec and 0xb114. */
-extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
+extern "C" void OpenTrackSettingPicker(u8 *scene)
 {
     /* pattern holding step 0x1c5f0 + 1 (0x1c5f0 counts steps across the song) */
     s32 pattern = (F32(scene, 0x1c5f0) + 1) / MUSIC_STEPS;
@@ -144,7 +145,7 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
         SetSongTrackInstrument(scene, (u8)TRACK, v);
         TAIL();
         if (F8(scene, 0x22459) == 0)
-            ShowElementAtD4C(scene);
+            SlideHelpTextIn(scene);
         break;
     case 1:
         message = GetMessageString(gMessageBank, 0x16000b);
@@ -157,7 +158,7 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
         F32(scene, 0x209f8) = SETTING(pattern, TRACK, MUSIC_PATTERN_VOLUME_OFFSET);
         AnimatePromptText(scene, GetMessageString(gMessageBank, F32(scene, 0x209f8) + 0x13004e), 0);
         v = F32(scene, 0x209f8);
-        SetControlPositionAndRefresh(scene + 0x1abdc, FS16(target_0220ae9e, v << 6), FS16(target_0220aea0, v << 6));
+        PlaceDisplayObject(scene + 0x1abdc, FS16(target_0220ae9e, v << 6), FS16(target_0220aea0, v << 6));
         SetSpriteAnimationIndex(scene + 0x1ae14, (s16)(F32(scene, 0x209f8) + 0x6a));
         v = F32(scene, 0x209f8);
         if (v != 0) {
@@ -181,7 +182,7 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
         F32(scene, 0x209fc) = SETTING(pattern, TRACK, MUSIC_PATTERN_PAN_OFFSET);
         AnimatePromptText(scene, GetMessageString(gMessageBank, F32(scene, 0x209fc) + 0x130001), 0);
         v = F32(scene, 0x209fc);
-        SetControlPositionAndRefresh(scene + 0x1b834, FS16(target_0220b09e, v << 6), FS16(target_0220b0a0, v << 6));
+        PlaceDisplayObject(scene + 0x1b834, FS16(target_0220b09e, v << 6), FS16(target_0220b0a0, v << 6));
         FS16(scene, 0x1bb28) = FS16(scene + F32(scene, 0x209fc) * 0x170, 0x1b118);
         v = FS16(scene, 0x1bc54);
         if (F32(scene, 0x1c5cc) == 1) {
@@ -218,7 +219,7 @@ extern "C" void ov018_021f1fd4_usa_Function(u8 *scene)
     }
     y = FS16(target_0220ad1c, 0x44);
     x = FS16(target_0220ad1c, 0x42);
-    MoveWidgetToAbsolutePositionAlt(scene + 0xabec, x, y, 8, 4);
-    MoveWidgetToAbsolutePositionAlt(scene + 0xb114, x, (s16)(y + 0x20), 8, 4);
+    MoveDisplayObjectTo(scene + 0xabec, x, y, 8, 4);
+    MoveDisplayObjectTo(scene + 0xb114, x, (s16)(y + 0x20), 8, 4);
     F8(scene, 0x1c5d1) = 0;
 }

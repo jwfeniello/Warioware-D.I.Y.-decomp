@@ -1,17 +1,16 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallReleaseSceneResources_021dfc30 ov008_021ded34_usa_m2c
 #define EnterMakerMatic ov008_021dec58_usa_m2c
-#define ClearBuffer100 target_0202d760
-#define CallInitializeScenePromptControls target_0203566c
+#define ClearCreationHeader target_0202d760
+#define StartSceneBase target_0203566c
 #define SetUpMakerMaticScreen target_021df038
 #define ReleaseSceneResources_021dfc30 target_021dfc30
 #define gSaveWorkBuffer target_021a5d24
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 
-void ClearBuffer100(void *buffer);
-void CallInitializeScenePromptControls(void);
+void ClearCreationHeader(void *buffer);
+void StartSceneBase(void);
 void SetUpMakerMaticScreen(MakerMatic *scene);
 void ReleaseSceneResources_021dfc30(MakerMatic *scene);
 
@@ -32,7 +31,7 @@ void EnterMakerMatic(MakerMatic *scene) {
     gMakerMaticKind = MAKERMATIC_KIND_GAME;
     gMakerMaticSlot = 0;
     gMakerMaticLabel = 0;
-    CallInitializeScenePromptControls();
-    ClearBuffer100(gSaveWorkBuffer);
+    StartSceneBase();
+    ClearCreationHeader(gSaveWorkBuffer);
     SetUpMakerMaticScreen(scene);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressKeyboardPageTab main_0203ba58_usa_m2c_consensus_sweep_sp2p4_byte
 #define UpdateKeyboardOkButton main_0203c970_usa_m2c_consensus_sweep_sp2p4_byte
@@ -8,45 +7,46 @@
 #define PlaySoundEffect target_02005ba4
 #define SetKeyboardPage target_0203b2b8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
-s32 IsKeyboardTextFull(void *);
-s32 IsKeyboardTextBlank(void *);
-void PlaySoundEffect(void *, s32);
-void SetMotionReverse(void *, s32);
-void SetKeyboardPage(void *, s32);
+int IsKeyboardTextFull(Keyboard *);
+int IsKeyboardTextBlank(Keyboard *);
+void PlaySoundEffect(void *sound, int);
+void SetMotionReverse(MenuSprite *, int);
+void SetKeyboardPage(Keyboard *, int);
 
-void PressKeyboardPageTab(void *arg0, void *arg1) {
-    u8 temp_r1;
+/* KEYBOARD_HANDLER_PAGE: shows the page of the tab pressed. */
+void PressKeyboardPageTab(Keyboard *keyboard, MenuSprite *tab) {
+    unsigned char page;
 
-    temp_r1 = M2C_FIELD(arg1, u8 *, 0xBC);
-    if (M2C_FIELD(arg0, s32 *, 0xB4D4) == temp_r1) {
+    page = tab->id;
+    if (keyboard->page == page) {
         return;
     }
-    SetKeyboardPage(arg0, (s32) temp_r1);
-    PlaySoundEffect(((void *)arg0) + 0x6D8, 0x15);
+    SetKeyboardPage(keyboard, (int)page);
+    PlaySoundEffect(keyboard->sound, KEYBOARD_SOUND_PAGE);
 }
 
-void UpdateKeyboardOkButton(void *arg0) {
-    s32 temp_r2;
-    s32 var_r1;
+/* Enables or greys out OK: in the number layout every cell must be filled;
+ * otherwise a blank text is accepted only if the scene allows it, there was
+ * a text to go back to, or the random button can make one. */
+void UpdateKeyboardOkButton(Keyboard *keyboard) {
+    int layout;
+    int enabled;
 
-    temp_r2 = M2C_FIELD(arg0, s32 *, 0xB4D0);
-    switch (temp_r2) {
-    case 0:
-        if ((M2C_FIELD(arg0, u8 *, 0xB626) != 0) || (IsKeyboardTextBlank(arg0) == 0) || (M2C_FIELD(arg0, u8 *, 0xB54C) != 0) || (((u32) (M2C_FIELD(arg0, u8 *, 0xAF30) << 0x1C) >> 0x1F) != 0)) {
-            var_r1 = 1;
+    layout = keyboard->layout;
+    switch (layout) {
+    case KEYBOARD_LAYOUT_FULL:
+        if ((keyboard->allowBlank != 0) || (IsKeyboardTextBlank(keyboard) == 0) || (keyboard->original[0][0] != 0)
+            || MENU_CONTROL_BITS(&keyboard->randomButton)->visible != 0) {
+            enabled = 1;
         } else {
-            var_r1 = 0;
+            enabled = 0;
         }
-        SetMotionReverse(((void *)arg0) + 0xAC30, var_r1);
+        SetMotionReverse(&keyboard->okButton, enabled);
         return;
-    case 1:
-        SetMotionReverse(((void *)arg0) + 0xAC30, IsKeyboardTextFull(arg0));
+    case KEYBOARD_LAYOUT_NUMBERS:
+        SetMotionReverse(&keyboard->okButton, IsKeyboardTextFull(keyboard));
         return;
     }
 }
-

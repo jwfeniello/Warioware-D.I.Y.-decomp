@@ -1,12 +1,11 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateWidgetTouchButtonState main_0200e56c_usa_embedded_dispatch
 #define gTouchInput target_020c97d8
 #define UpdateButton target_0200ea68
-#define IsPointPairDifferent target_0200e7ac
+#define DidTouchMove target_0200e7ac
 #define GetTouchHistoryEntry target_02005950
 #define GetTouchPosition target_020059b4
-#define GetInputStateByte810 target_020059d8
+#define IsTouchDown target_020059d8
 #define GetInputStateByte811 target_020059e0
 #define IsButtonJustPressed target_020059e8
 #define IsButtonJustReleased target_02005a2c
@@ -18,11 +17,11 @@
 /* Touch input helpers: whether the pen went down / up in the newest
  * sample (bytes 0x810 and 0x811 of gTouchInput) or in history entry i,
  * and whether entry i differs from the one before it (the pen moved). */
-extern "C" int GetInputStateByte810(...);
+extern "C" int IsTouchDown(...);
 extern "C" int GetInputStateByte811(...);
 extern "C" int IsButtonJustPressed(...);
 extern "C" int IsButtonJustReleased(...);
-extern "C" int IsPointPairDifferent(...);
+extern "C" int DidTouchMove(...);
 extern "C" int UpdateButton(...);
 extern "C" TouchSample * GetTouchHistoryEntry(...);
 extern "C" TouchSample * GetTouchPosition(...);
@@ -69,7 +68,7 @@ extern "C" int UpdateWidgetTouchButtonState(DisplayObject *object, int handled, 
         if (count > TOUCH_MAX_SAMPLES)
             count = TOUCH_MAX_SAMPLES;
         for (unsigned int i = 0; i < count - 1; ++i)
-            result = (result | IsPointPairDifferent(&gTouchInput, i)) != 0;
+            result = (result | DidTouchMove(&gTouchInput, i)) != 0;
         int inside = 0;
         int touched = 0;
         int down = TOUCH_DOWN(GetTouchPosition(&gTouchInput)) != 0;
@@ -78,7 +77,7 @@ extern "C" int UpdateWidgetTouchButtonState(DisplayObject *object, int handled, 
         if (touched && blocked == 0)
             inside = 1;
         down = TOUCH_DOWN(GetTouchPosition(&gTouchInput)) != 0;
-        int pressed = GetInputStateByte810(&gTouchInput);
+        int pressed = IsTouchDown(&gTouchInput);
         result = (handled | UpdateButton(object, down, inside, pressed, GetInputStateByte811(&gTouchInput), result, handled)) != 0;
     } else {
         unsigned int count = gTouchInput.unknown4 + 1;
@@ -99,7 +98,7 @@ extern "C" int UpdateWidgetTouchButtonState(DisplayObject *object, int handled, 
             down = TOUCH_DOWN(GetTouchHistoryEntry(&gTouchInput, i)) != 0;
             int pressed = IsButtonJustPressed(&gTouchInput, i);
             int released = IsButtonJustReleased(&gTouchInput, i);
-            result = (result | UpdateButton(object, down, inside, pressed, released, IsPointPairDifferent(&gTouchInput, (unsigned int)i), handled)) != 0;
+            result = (result | UpdateButton(object, down, inside, pressed, released, DidTouchMove(&gTouchInput, (unsigned int)i), handled)) != 0;
         }
     }
     return result;

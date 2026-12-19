@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyObjectFrameTilesToCanvas main_0202cf38_usa_m2c_sweep_sp2p4_frame_38_s
-#define CopyObjectFrameTileRegion main_0202cfec_usa_m2c_sweep_sp2p4_frame_30_s
+#define DrawCanvasIntoObjectFrame main_0202cf38_usa_m2c_sweep_sp2p4_frame_38_s
+#define EraseObjectFrameRect main_0202cfec_usa_m2c_sweep_sp2p4_frame_30_s
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitCanvasSurface target_01ff82f0
@@ -12,61 +11,57 @@
 #define FillCanvasRect target_01ff842c
 #define CopySurfacePixelRegion target_01ff84c8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/canvas.h"
 
-M2C_UNK ConstructImageBuffer();
-M2C_UNK DestructImageBuffer();
-M2C_UNK InitCanvasSurface();
-M2C_UNK FillCanvasRect();
-M2C_UNK CopySurfacePixelRegion();
-M2C_UNK ReadPackedTileRegion();
-M2C_UNK WritePackedTileRegion();
-s32 GetObjectSize();
-s32 GetObjectFrameTiles_02031498();
+void ConstructImageBuffer();
+void DestructImageBuffer();
+void InitCanvasSurface();
+void FillCanvasRect();
+void CopySurfacePixelRegion();
+void ReadPackedTileRegion();               /* surface -> packed tiles */
+void WritePackedTileRegion();              /* packed tiles -> surface */
+int GetObjectSize();
+int GetObjectFrameTiles_02031498();        /* the frame's pixels in the game, 0 when there are none */
 
-void CopyObjectFrameTilesToCanvas(s32 arg0, void *arg1, s32 arg2, M2C_UNK arg3, s32 arg4, s32 arg5, s32 arg6) {
-    struct {
-        M2C_UNK sp10;
-        u8 pad_14[36];
-    } frame;
+/* Both functions change a frame of an object's art in the game data: they
+ * unpack its tiles into a canvas of the frame's size ((size + 1) * 2 tiles
+ * square), draw there and pack it again. They do nothing when the frame does
+ * not exist. */
 
-    s32 temp_r0;
-    s32 temp_r6;
+/* Copies the whole canvas `source` into the frame with its top left corner
+ * at (x, y). */
+void DrawCanvasIntoObjectFrame(int game, CanvasSurface *source, int object, int art, int frame, int x, int y) {
+    CanvasSurface canvas;
+    int packed;
+    int tiles;
 
-    temp_r6 = (GetObjectSize(arg0, arg2) + 1) * 2;
-    temp_r0 = GetObjectFrameTiles_02031498(arg0, arg2, arg3, arg4);
-    if (temp_r0 != 0) {
-        ConstructImageBuffer(&frame.sp10);
-        InitCanvasSurface(&frame.sp10, temp_r6, temp_r6);
-        WritePackedTileRegion(&frame.sp10, temp_r0);
-        CopySurfacePixelRegion(&frame.sp10, arg5, arg6, M2C_FIELD(arg1, s32 *, 0xC) * 8, M2C_FIELD(arg1, s32 *, 0x10) * 8, arg1, 0, 0);
-        ReadPackedTileRegion(&frame.sp10, temp_r0);
-        DestructImageBuffer(&frame.sp10);
+    tiles = (GetObjectSize(game, object) + 1) * 2;
+    packed = GetObjectFrameTiles_02031498(game, object, art, frame);
+    if (packed != 0) {
+        ConstructImageBuffer(&canvas);
+        InitCanvasSurface(&canvas, tiles, tiles);
+        WritePackedTileRegion(&canvas, packed);
+        CopySurfacePixelRegion(&canvas, x, y, source->widthTiles * CANVAS_TILE, source->heightTiles * CANVAS_TILE,
+                               source, 0, 0);
+        ReadPackedTileRegion(&canvas, packed);
+        DestructImageBuffer(&canvas);
     }
 }
 
-void CopyObjectFrameTileRegion(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    struct {
-        M2C_UNK sp8;
-        u8 pad_c[36];
-    } frame;
+/* Clears a width x height rectangle of the frame at (x, y). */
+void EraseObjectFrameRect(int game, int object, int art, int frame, int x, int y, int width, int height) {
+    CanvasSurface canvas;
+    int packed;
+    int tiles;
 
-    s32 temp_r0;
-    s32 temp_r5;
-
-    temp_r5 = (GetObjectSize() + 1) * 2;
-    temp_r0 = GetObjectFrameTiles_02031498(arg0, arg1, arg2, arg3);
-    if (temp_r0 != 0) {
-        ConstructImageBuffer(&frame.sp8);
-        InitCanvasSurface(&frame.sp8, temp_r5, temp_r5);
-        WritePackedTileRegion(&frame.sp8, temp_r0);
-        FillCanvasRect(&frame.sp8, arg4, arg5, arg6, arg7, 0);
-        ReadPackedTileRegion(&frame.sp8, temp_r0);
-        DestructImageBuffer(&frame.sp8);
+    tiles = (GetObjectSize() + 1) * 2;     /* (game, object), still in their registers */
+    packed = GetObjectFrameTiles_02031498(game, object, art, frame);
+    if (packed != 0) {
+        ConstructImageBuffer(&canvas);
+        InitCanvasSurface(&canvas, tiles, tiles);
+        WritePackedTileRegion(&canvas, packed);
+        FillCanvasRect(&canvas, x, y, width, height, 0);
+        ReadPackedTileRegion(&canvas, packed);
+        DestructImageBuffer(&canvas);
     }
 }
-

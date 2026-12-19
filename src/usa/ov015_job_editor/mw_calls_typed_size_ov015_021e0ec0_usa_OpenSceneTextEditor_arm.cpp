@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenJobTitleEditor ov015_021e0ec0_usa_OpenSceneTextEditor
 #define SetControlVisibility target_0200ea20
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
@@ -11,9 +11,9 @@
 #define LoadKeyboard target_0203ac8c
 #define ShowKeyboardRandomButton target_0203cd4c
 #define SetKeyboardText target_0203b350
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define gBgLayers target_021a0ad0
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -29,8 +29,8 @@ int GetMessageString(u8 *bank, int message);
 void PickRandomMessageFromBank29(), ResetKeyboardResult(JobTitleEditor *),
     LoadKeyboard(JobTitleEditor *, int, int, int, int), ShowKeyboardRandomButton(JobTitleEditor *, int),
     SetKeyboardText(JobTitleEditor *, u8 *), SetControlVisibility(void *, int),
-    CloseControlIfOpen(SceneSprite *), SetMotionReverse(SceneSprite *, int), LoadTwoResources(u8 *),
-    LoadScreenTilemap(BgLayer *, u8 *, int, int), DrawEditorPromptBackground(JobEditor *, CanvasSurface *, int);
+    JumpObjectMotionForward(SceneSprite *), SetMotionReverse(SceneSprite *, int), SetRomDirectory(u8 *),
+    LoadScreenTilemap(BgLayer *, u8 *, int, int), DrawPromptTextLayer(JobEditor *, CanvasSurface *, int);
 }
 
 /* JOB_CB_EDIT_TITLE, run from the paint button on the title tab: unlocks
@@ -55,17 +55,17 @@ extern "C" void OpenJobTitleEditor(JobEditor *editor) {
   MemberCallbackRecord onCancel = gJobEditorCallbacks[JOB_CB_CANCEL_TITLE];
   onCancel.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&editor->titleEditor.onCancel = onCancel;
-  CloseControlIfOpen(&editor->titleEditor.buttons[0]);
-  CloseControlIfOpen(&editor->titleEditor.buttons[1]);
-  CloseControlIfOpen(&editor->titleEditor.buttons[2]);
+  JumpObjectMotionForward(&editor->titleEditor.buttons[0]);
+  JumpObjectMotionForward(&editor->titleEditor.buttons[1]);
+  JumpObjectMotionForward(&editor->titleEditor.buttons[2]);
   SetMotionReverse(&editor->titleEditor.buttons[0], 1);
   SetMotionReverse(&editor->titleEditor.buttons[1], 1);
   SetMotionReverse(&editor->titleEditor.buttons[2], 1);
-  LoadTwoResources(target_021e3ac4);
+  SetRomDirectory(target_021e3ac4);
   LoadScreenTilemap(gBgLayers, target_021e3b90, 0, 0);
   SetControlVisibility(&editor->tabGroup, 0);
   SetControlVisibility(&editor->menuList, 0);
   SetControlVisibility(&editor->titleTabList, 0);
   SetControlVisibility(&editor->partButtonList, 0);
-  DrawEditorPromptBackground(editor, &editor->messageBackground, GetMessageString(gMessageBank, JOB_MSG_NAME_GAME));
+  DrawPromptTextLayer(editor, &editor->messageBackground, GetMessageString(gMessageBank, JOB_MSG_NAME_GAME));
 }

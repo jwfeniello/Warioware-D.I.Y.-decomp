@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChangeTransferState_021e525c ov005_021e525c_usa_m2c_objects_sweep_sp2p4_args
 #define ChangeTransferStateWithArg_021e53e0 ov005_021e53e0_usa_m2c_objects_sweep_sp2p4_args
@@ -10,7 +9,7 @@
 #define gNoCallback target_020bfc00
 #define HideTransferPromptAndRestart target_021fbd50
 #define StartTransferPromptAnimation target_02202800
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define CloseTransferDialog target_021ff514
 #define gSaveManager target_021a2d24
 #define gMpMgr target_021a2b34
@@ -24,7 +23,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-M2C_UNK CommitSaveWithWorkerSync();
+M2C_UNK WriteSaveAndWait();
 M2C_UNK SetTransferPanelCallback();
 M2C_UNK HideTransferPromptAndRestart();
 M2C_UNK CloseTransferDialog();
@@ -50,7 +49,7 @@ void ChangeTransferStateWithArg_021e53e0(void *arg0, M2C_UNK arg1) {
 }
 
 void CommitSaveAndStartTransferPrompt(void *arg0) {
-    CommitSaveWithWorkerSync(&gSaveManager);
+    WriteSaveAndWait(&gSaveManager);
     SetTransferPanelCallback(arg0, M2C_FIELD(&target_02206078, const Copy2 *, 0x0), 1);
     StartTransferPromptAnimation(arg0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
 }

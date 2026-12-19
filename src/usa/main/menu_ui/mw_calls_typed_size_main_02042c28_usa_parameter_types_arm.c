@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawOutlinedText main_02042c28_usa_parameter_types
 #define DrawOrientedText target_020175e4

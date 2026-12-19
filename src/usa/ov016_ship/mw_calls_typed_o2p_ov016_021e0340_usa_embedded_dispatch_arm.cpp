@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseShipScreenResources ov016_021e0340_usa_embedded_dispatch
 #define FreeHeapLocked target_0200274c

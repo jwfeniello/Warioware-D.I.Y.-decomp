@@ -1,6 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TableFree target_0204fc98
 #define TableNew2 target_0204fc1c
+#define TableCount target_0204fce4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,7 +11,7 @@ typedef signed char s8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- target_0204fc98();
+ TableFree();
  target_02073094();
  target_02073ec0();
  target_02074e18();
@@ -18,7 +19,7 @@ typedef s32 M2C_UNK;
  target_020762b0();
 extern s8 *target_021cd8b0;
 s32 TableNew2();
-s32 target_0204fce4();
+s32 TableCount();
 s32 target_020501d8();
 s32 target_02073634();
 void target_02073624();
@@ -35,10 +36,10 @@ void main_020736bc_usa_m2c(void) {
     if (M2C_FIELD(&target_021cd8b0, s32 *, 4) == 0) {
         return;
     }
-    if (target_0204fce4() != 0) {
+    if (TableCount() != 0) {
         return;
     }
-    target_0204fc98(M2C_FIELD(&target_021cd8b0, s32 *, 4));
+    TableFree(M2C_FIELD(&target_021cd8b0, s32 *, 4));
     M2C_FIELD(&target_021cd8b0, s32 *, 4) = 0;
 }
 

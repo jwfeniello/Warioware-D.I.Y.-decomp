@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AttachSwingSpritesToList ov004_021dedb0_usa_cppvirtual
 #define AddDisplayChild target_02010eb0_a2

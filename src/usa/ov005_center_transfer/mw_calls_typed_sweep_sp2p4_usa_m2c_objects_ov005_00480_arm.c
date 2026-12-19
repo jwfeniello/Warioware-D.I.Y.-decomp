@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishTransferPromptWithSound ov005_021f5ec0_usa_m2c_objects_sweep_sp2p4_args
 #define StartTransferPromptAnim5db8 ov005_021f5fd4_usa_m2c_objects_sweep_sp2p4_args
@@ -8,7 +7,7 @@
 #define SetTransferPanelCallback target_021fbcd8
 #define StartTransferPromptAnimation target_02202800
 #define SetTransferPromptCallback target_021fc004
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define ResetMenuSoundState target_02005f8c
 #define CancelPromptWindow target_020387d4
 #define DisableAllTransferSlots target_0220193c
@@ -23,7 +22,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-M2C_UNK PlaySoundEffectAlt();
+M2C_UNK StopSoundEffect();
 M2C_UNK ResetMenuSoundState();
 M2C_UNK CancelPromptWindow();
 M2C_UNK SetTransferPanelCallback();
@@ -48,7 +47,7 @@ void FinishTransferPromptWithSound(void *arg0) {
     }
     CancelPromptWindow(arg0);
     SetTransferPromptCallback(arg0, 0, M2C_FIELD(&gNoCallback, const Copy2 *, 0x0));
-    PlaySoundEffectAlt(arg0 + 0x4BB80, 0xF);
+    StopSoundEffect(arg0 + 0x4BB80, 0xF);
 }
 
 void StartTransferPromptAnim5db8(M2C_UNK arg0) {

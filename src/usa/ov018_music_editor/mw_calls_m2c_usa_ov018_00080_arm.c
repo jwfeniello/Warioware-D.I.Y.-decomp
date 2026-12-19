@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenPromptWithModeFlag_021e77bc ov018_021e77bc_usa_m2c
 #define MarkSoundEditorSceneDirty ov018_021e9708_usa_m2c

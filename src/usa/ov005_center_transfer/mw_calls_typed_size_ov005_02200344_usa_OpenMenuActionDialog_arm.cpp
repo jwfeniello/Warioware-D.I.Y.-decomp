@@ -2,7 +2,7 @@
 #define OpenMenuActionDialog ov005_02200344_usa_OpenMenuActionDialog
 #define ShowTransferMenuPrompt target_021fcb2c
 #define ClearTransferContextFlags target_022003f0
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define ShowPromptPlain target_020386ec
@@ -33,7 +33,7 @@ u8 *SelectTransferDialogSprites(u8 *, int);
 extern "C" {
 extern u8 target_0219f010[];
 void SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    ClearTransferContextFlags(u8 *), PlaySoundEffectAlt(u8 *, int);
+    ClearTransferContextFlags(u8 *), StopSoundEffect(u8 *, int);
 int IsTransferReceiveModeActive(u8 *);
 }
 
@@ -45,5 +45,5 @@ OpenMenuActionDialog(u8 *s, MemberCallbackRecord action) {
   cb.encodedThisAdjustment -= 112;
   ShowPromptSingleA(s, cb, gNoCallback);
   ClearTransferContextFlags(s);
-  PlaySoundEffectAlt(s + 0x4bb80, 15);
+  StopSoundEffect(s + 0x4bb80, 15);
 }

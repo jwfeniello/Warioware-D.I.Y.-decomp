@@ -3,7 +3,7 @@
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
@@ -15,7 +15,7 @@ extern MemberCallbackRecord gNoCallback;
 extern MemberCallbackRecord gJobEditorCallbacks[];
 extern u8 gMessageBank[];
 int GetMessageString(u8 *bank, int message);
-void ActivateButtonAndPlaySound(JobEditor *, SceneSprite *button, int, int, int);
+void ShowButtonStateAndPlaySound(JobEditor *, SceneSprite *button, int, int, int);
 /* Opens the prompt window with `message` in the frame tilemap `frame`
  * (JOB_PROMPT_ARGS: the same layout for every prompt here). */
 void SizePromptToText(JobEditor *, u8 *frame, int message, int, int, int, int, int);
@@ -29,7 +29,7 @@ void ShowPromptChoice2(JobEditor *, u8 *, MemberCallbackRecord first,
 /* The save button (JOB_BUTTON_SAVE): asks "Save?"; yes saves the job
  * (JOB_CB_SAVE). */
 extern "C" void AskSaveJob(JobEditor *editor, SceneSprite *button) {
-  ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
   SizePromptToText(editor, editor->promptFrame,
                   GetMessageString(gMessageBank, JOB_MSG_SAVE), JOB_PROMPT_ARGS);
   MemberCallbackRecord onYes;

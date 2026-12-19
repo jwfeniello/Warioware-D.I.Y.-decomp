@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartPlayOpening ov020_021e3108_usa_ConfigureSceneDisplay
 #define SetupBgWithResource target_02008fc8
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define SetSceneLayerParams target_02008ddc
+#define GetPaletteIndexForTarget target_02007eb0
+#define SetTilemapFormatAndSize target_02008ddc
 #define FillTilemapRange target_02008e20
 #define StartPlayIntro target_021e32a8
 #define QueueCanvasToVram target_01ff87cc
@@ -10,8 +10,8 @@
 
 #include "wwdiy/microgame_play.h"
 extern "C" {
-int GetSpriteShapeSizeIndex(int flags);
-int SetSceneLayerParams(BgLayer *, int, int);
+int GetPaletteIndexForTarget(int flags);
+int SetTilemapFormatAndSize(BgLayer *, int, int);
 void QueueCanvasToVram(CanvasSurface *, int, int), FillTilemapRange(BgLayer *, int),
     SetupBgWithResource(BgLayer *, int, void *, int, int), StartPlayIntro(MicrogamePlay *);
 }
@@ -37,15 +37,15 @@ extern "C" void StartPlayOpening(MicrogamePlay *play) {
     gScreens[SCREEN_MAIN].layers = SET_INTRO_LAYERS;
     gScreens[SCREEN_SUB].layers = SET_INTRO_LAYERS;
     {
-      PaletteBuffer *palette = &gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)];
+      PaletteBuffer *palette = &gPalettes[GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)];
       palette->colors[PALETTE_BACKDROP] = 0;
     }
     {
-      PaletteBuffer *palette = &gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG)];
+      PaletteBuffer *palette = &gPalettes[GetPaletteIndexForTarget(GRAPHICS_SUB_ENGINE | GRAPHICS_BG)];
       palette->colors[PALETTE_BACKDROP] = 0;
     }
-    SetSceneLayerParams(gBgLayers, 2, 0);
-    SetSceneLayerParams(&gSubBg0, 2, 0);
+    SetTilemapFormatAndSize(gBgLayers, 2, 0);
+    SetTilemapFormatAndSize(&gSubBg0, 2, 0);
     QueueCanvasToVram(&play->surfaces[2], GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG, 0);
     FillTilemapRange(gBgLayers, 0);
     FillTilemapRange(&gSubBg0, 0);

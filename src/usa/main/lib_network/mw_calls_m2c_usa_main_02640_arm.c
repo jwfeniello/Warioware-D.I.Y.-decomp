@@ -1,15 +1,15 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FreeEntryListWithCallbacks target_0204f7b8
+#define ArrayFree target_0204f7b8
 #define gsifree target_0205122c
+#define TableMapSafe target_0204fea4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- FreeEntryListWithCallbacks();
- target_0204fea4();
+ ArrayFree();
+ TableMapSafe();
  gsifree();
  target_0206c1f4();
  target_0206c250();
@@ -36,7 +36,7 @@ void main_0206c938_usa_m2c(void *arg0) {
         return;
     }
     target_021cd1d4 = 1;
-    target_0204fea4(M2C_FIELD(arg0, s32 *, 0xC), target_0206c928, 0);
+    TableMapSafe(M2C_FIELD(arg0, s32 *, 0xC), target_0206c928, 0);
     target_021cd1d4 = 0;
 }
 
@@ -79,16 +79,16 @@ void main_0206c584_usa_m2c(void *arg0) {
         gsifree();
     }
     if (M2C_FIELD(arg0, s32 *, 0x5C) != 0) {
-        FreeEntryListWithCallbacks();
+        ArrayFree();
     }
     if (M2C_FIELD(arg0, s32 *, 0x60) != 0) {
-        FreeEntryListWithCallbacks();
+        ArrayFree();
     }
     if (M2C_FIELD(arg0, s32 *, 0x98) != 0) {
-        FreeEntryListWithCallbacks();
+        ArrayFree();
     }
     if (M2C_FIELD(arg0, s32 *, 0x9C) != 0) {
-        FreeEntryListWithCallbacks();
+        ArrayFree();
     }
     gsifree(arg0);
 }

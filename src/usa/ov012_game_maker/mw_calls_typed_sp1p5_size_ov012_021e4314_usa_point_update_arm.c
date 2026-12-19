@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmMakerGameLength ov012_021e4314_usa_point_update
 #define SetMotionReverse target_0200ee2c
 #define StartMotionDelay target_0200f274
 #define SetEntryAnimation target_02011960
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -14,14 +13,14 @@ extern SceneCallback gMakerCallbacks[];
 void SetMotionReverse(void *control, s32 active);
 void StartMotionDelay(void *control, s32 animation);
 void SetEntryAnimation(void *control, s32 animation, s32 frame);
-void ActivateButtonAndPlaySound(void *scene, void *button, s32, s32, s32);
+void ShowButtonStateAndPlaySound(void *scene, void *button, s32, s32, s32);
 
 /* The length picker's OK button (lengthWidgets[LENGTH_BUTTON_OK]): the
  * info tab's length item shows the length chosen, the cancel button's
  * animation stops, and the scene's control closes with input locked;
  * MAKER_CB_STORE_LENGTH then writes the length into the game. */
 void ConfirmMakerGameLength(MicrogameMaker *scene, MakerWidget *button) {
-    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     SetEntryAnimation(&scene->infoWidgets[INFO_LENGTH], 0, scene->lengthChoice);
     SetMotionReverse(&scene->lengthWidgets[LENGTH_BUTTON_CANCEL], 0);
     MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;

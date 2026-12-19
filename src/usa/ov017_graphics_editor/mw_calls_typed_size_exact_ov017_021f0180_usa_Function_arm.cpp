@@ -8,13 +8,13 @@
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define CopyClampedBufferRange target_01ff8488
-#define LoadAndRegisterPaletteFile target_0200b288
+#define LoadCellBankFile target_0200b288
 #define gGraphicsEditTarget target_021a2c94
 #define GetSpriteTileNumber target_0200aa84
-#define DoNothing_02009ec8 target_02009ec8
+#define DestructSpriteImage target_02009ec8
 #define CopyCanvasSurface target_01ff8230
 #define ReleaseImageBuffer target_01ff8364
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define InitSpriteImage target_02009e34
 #define GetSpriteImageOamX target_0200ab8c
 #define FreeHeapLocked target_0200274c
@@ -34,7 +34,7 @@ typedef unsigned char u8;
 struct StampSprite {
     s16 frame;          /* 0x00 stamp index (page * 11 + item) */
     u8 pad2[0x16];
-    u32 resource;       /* 0x18 the sheet loaded by LoadAndRegisterPaletteFile */
+    u32 resource;       /* 0x18 the sheet loaded by LoadCellBankFile */
     u8 pad1c[0x88];
 };
 
@@ -48,13 +48,13 @@ struct StampSprite {
 #define OWN_STAMP_BYTES 0x800
 #define ICON_SIZE 16
 
-extern "C" void LoadTwoResources(void *);
-extern "C" void *LoadAndRegisterPaletteFile(u32 *, u32, s32);
+extern "C" void SetRomDirectory(void *);
+extern "C" void *LoadCellBankFile(u32 *, u32, s32);
 extern "C" void InitSpriteImage(void *);
 extern "C" s32 GetSpriteImageOamX(void *);
 extern "C" s32 GetSpriteTileNumber(void *);
 extern "C" void FreeHeapLocked(void *);
-extern "C" void DoNothing_02009ec8(void *);
+extern "C" void DestructSpriteImage(void *);
 extern "C" void ConstructImageBuffer(GraphicsSurface *);
 extern "C" void DestructImageBuffer(GraphicsSurface *);
 extern "C" void InitCanvasSurface(GraphicsSurface *, s32, s32);
@@ -95,10 +95,10 @@ extern "C" void BuildRotatedStampImage(GraphicsEditor *editor, s32 vramTarget) {
     void *file;
     s32 n; s32 tile; u32 tiles; u16 size;
 
-    LoadTwoResources(target_022052c4);
+    SetRomDirectory(target_022052c4);
     sheet = 0;
     s32 category = editor->stampCategoryGroup.selected;
-    file = LoadAndRegisterPaletteFile(&sheet, target_02202c94[IS_RECORD_SLOT() ? 1 : 0][category], 0);
+    file = LoadCellBankFile(&sheet, target_02202c94[IS_RECORD_SLOT() ? 1 : 0][category], 0);
     InitSpriteImage(&sprite);
     sprite.resource = sheet;
     sprite.frame = editor->stampItemPage * STAMPS_PER_PAGE + editor->stampItem;
@@ -107,10 +107,10 @@ extern "C" void BuildRotatedStampImage(GraphicsEditor *editor, s32 vramTarget) {
     tile = GetSpriteTileNumber(&sprite);
     if (file != 0) FreeHeapLocked(file);
     if (n == 0) {
-        DoNothing_02009ec8(&sprite);
+        DestructSpriteImage(&sprite);
         return;
     }
-    DoNothing_02009ec8(&sprite);
+    DestructSpriteImage(&sprite);
     ConstructImageBuffer(&image);
     ConstructImageBuffer(&pieces);
     tiles = (u32)size >> 3;

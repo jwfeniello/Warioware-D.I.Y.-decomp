@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleEditorPanelButton_021e3728 ov019_021e3728_usa_lines
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ResetEditorIdleTimer target_02039d3c
 #define BeginEditorPanelCloseTransition target_02204474
 #define BeginEditorPanelReturnTransition target_02204da0
@@ -10,7 +9,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
-extern void ActivateButtonAndPlaySound();
+extern void ShowButtonStateAndPlaySound();
 extern void ResetEditorIdleTimer();
 extern void BeginEditorPanelCloseTransition();
 extern void BeginEditorPanelReturnTransition();
@@ -24,27 +23,27 @@ void HandleEditorPanelButton_021e3728(MicrogameEditor *editor, void *button)
 
 {
   switch(editor->state.current) {
-  case EDITOR_TOP: case EDITOR_OBJECT_RULE: case 2: case 3: case 4: case 5:
-  case 6: case 7: case 8: case 9: case 10: case 11:
+  case EDITOR_TOP: case EDITOR_OBJECT_RULE: case EDITOR_LAYER_ORDER: case EDITOR_START_ART: case EDITOR_START_ART_PLAYBACK: case EDITOR_START_PLACE_KIND:
+  case EDITOR_START_POINT_OR_AREA: case EDITOR_START_OVERLAP: case EDITOR_START_POINT: case EDITOR_START_AREA: case EDITOR_START_ATTACH_OBJECT: case EDITOR_START_ATTACH_POINT:
     break;
-  case 12:
+  case EDITOR_START_CONFIRM:
     return;
   case EDITOR_RULE_ITEM:
     return;
-  case EDITOR_PICK_CONDITION: case 15: case 16: case 17: case 18: case 19:
-  case 20: case 21: case 22: case 23: case 24: case 25:
-  case 26: case 27:
+  case EDITOR_PICK_CONDITION: case EDITOR_TAP_TARGET: case EDITOR_TIME_KIND: case EDITOR_TIME: case EDITOR_CONTACT_KIND: case EDITOR_TOUCH_SHAPE:
+  case EDITOR_OVERLAP_SHAPE: case EDITOR_CONTACT_OBJECT: case EDITOR_CONTACT_AREA: case EDITOR_SWITCH_OBJECT: case EDITOR_SWITCH_TEST: case EDITOR_ART_TEST:
+  case EDITOR_ART_TEST_ART: case EDITOR_OUTCOME_TEST:
     break;
   case EDITOR_EDIT_CONDITION:
     return;
-  case 29:
+  case EDITOR_ASK_ACTION:
     return;
-  case EDITOR_PICK_ACTION: case 31: case 32: case 33: case 34: case 35:
-  case 36: case 37: case 38: case 39: case 40: case 41:
-  case 42: case 43: case 44: case 45: case 46: case 47:
-  case 48: case 49: case 50: case 51: case 52: case 53:
-  case 54: case 55: case 56: case 57: case 58: case 59:
-  case 60: case 61: case 62:
+  case EDITOR_PICK_ACTION: case EDITOR_TRAVEL_TYPE: case EDITOR_GO_START_KIND: case EDITOR_GO_START_POINT_OR_OBJECT: case EDITOR_GO_START_POINT: case EDITOR_GO_START_OBJECT:
+  case EDITOR_GO_START_OBJECT_POINT: case EDITOR_GO_DIRECTION_KIND: case EDITOR_GO_TARGET_POINT: case EDITOR_GO_DIRECTION: case EDITOR_GO_SPEED: case EDITOR_JUMP_KIND:
+  case EDITOR_JUMP_POINT_OR_AREA: case EDITOR_JUMP_OVERLAP: case EDITOR_JUMP_POINT: case EDITOR_JUMP_AREA: case EDITOR_JUMP_OBJECT: case EDITOR_JUMP_OBJECT_POINT:
+  case EDITOR_SWAP_OBJECT: case EDITOR_ROAM_STYLE: case EDITOR_ROAM_OVERLAP: case EDITOR_ROAM_AREA: case EDITOR_ROAM_SPEED: case EDITOR_TARGET_OBJECT:
+  case EDITOR_TARGET_OBJECT_POINT: case EDITOR_TARGET_SPEED: case EDITOR_SWITCH_ACTION: case EDITOR_ART_ACTION: case EDITOR_ART_ACTION_ART: case EDITOR_ART_ACTION_PLAYBACK:
+  case EDITOR_SOUND_CATEGORY: case EDITOR_SOUND: case EDITOR_STAGE_EFFECT:
     break;
   case EDITOR_EDIT_ACTION:
     return;
@@ -52,12 +51,12 @@ void HandleEditorPanelButton_021e3728(MicrogameEditor *editor, void *button)
     break;
   case EDITOR_WIN_CONDITION:
     return;
-  case EDITOR_PICK_WIN_CONDITION: case 67:
+  case EDITOR_PICK_WIN_CONDITION: case EDITOR_WIN_SWITCH_TEST:
     break;
   default:
     return;
   }
-  ActivateButtonAndPlaySound((int)editor,button,0,1,0);
+  ShowButtonStateAndPlaySound((int)editor,button,0,1,0);
   /* pad2B854 is read unsigned; the signed field alone compiles differently. */
   if ((u8)editor->pad2B854 == 0) {
     BeginEditorPanelCloseTransition(editor);

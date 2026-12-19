@@ -2,71 +2,71 @@
 #define OrbulonStage_OnWonLife ov024_021ecb6c_usa_PositionSceneSelectionActors
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define gScreens target_020c94f4
-#define gPlayTempo target_020c0b70
 #define _s32_div_f target_020b3f68
-#define GetSceneActorPositionIndex target_021ef6ec
-#define SetScenePanelVisibility target_021ef674
-#define SetSceneActorPairPosition target_021ef748
+#define GetOrbulonRocketAnimation target_021ef6ec
+#define ShowOrbulonOverlay target_021ef674
+#define SetOrbulonLoosePartY target_021ef748
+#define gPlayTempo target_020c0b70
 /* NAMES END */
-typedef unsigned char u8;
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/orbulon_stage.h"
+
 extern "C" {
-extern u8 gScreens[];
-extern short target_021ef900[], target_021ef908[];
-extern int gPlayTempo;
-int _s32_div_f(int, int), GetSceneActorPositionIndex(void *, int, int);
+int _s32_div_f(int, int), GetOrbulonRocketAnimation(OrbulonStage *, int lives, int pose);
 void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
-    SetScenePanelVisibility(void *, int), SetSceneActorPairPosition(void *, int);
+    ShowOrbulonOverlay(OrbulonStage *, int), SetOrbulonLoosePartY(OrbulonStage *, int);
 }
 
-extern "C" void OrbulonStage_OnWonLife(u8 *scene) {
-  int position;
-  int selection;
+// The boss game is won and a life comes back: puts the new stage and its
+// flame below the screens and the caption "1-Up" to the right
+// (OrbulonStage_UpdateWonLifeOutro moves them); the sky is about to scroll
+// 682 pixels.
+extern "C" void OrbulonStage_OnWonLife(OrbulonStage *stage) {
+  int scroll;
+  int part;
   int i;
 
-  SetSpriteAnimationIndex(scene + 0x43280,
-                  GetSceneActorPositionIndex(scene, (*(int *)(scene + 0x411F4)), 0));
-  (*(int *)(scene + 0x432B4)) = _s32_div_f(gPlayTempo << 0xC, 0x78);
-  SetControlVisibility(scene + 0x431B8, 1);
-  position = (*(int *)(scene + 0x44748));
-  (*(int *)(scene + 0x4474C)) = position;
-  (*(int *)(scene + 0x44750)) = (int)(position + 0x2AA000);
-  SetScenePanelVisibility(scene, 1);
+  SetSpriteAnimationIndex(stage->rocket.image,
+                          GetOrbulonRocketAnimation(stage, stage->play.lives,
+                                                     ORBULON_POSE_STANDS));
+  SPRITE_SPEED(&stage->rocket) = _s32_div_f(gPlayTempo << 12, PLAY_TEMPO_BASE);
+  SetControlVisibility(&stage->rocket, 1);
+  scroll = stage->skyScroll;
+  stage->skyScrollFrom = scroll;
+  stage->skyScrollTo = scroll + ORBULON_PIXELS(682);
+  ShowOrbulonOverlay(stage, 1);
   i = 0;
   do {
-    SetControlVisibility((void *)((i * 0x170) + (scene + 0x438E8)), 1);
+    SetControlVisibility(&stage->boosters[i], 1);
     i += 1;
   } while (i < 4);
-  SetSpriteAnimationIndex(scene + 0x44530, 0xD);
-  (*(short *)(scene + 0x4447C)) = 0x180;
-  (*(short *)(scene + 0x4447E)) = 0x60;
-  SetControlVisibility(scene + 0x44468, 0);
-  SetSpriteAnimationIndex(scene + 0x440E0, 0);
-  (*(short *)(scene + 0x4402C)) = 0x80;
-  (*(short *)(scene + 0x4402E)) = 0x6E;
-  SetControlVisibility(scene + 0x44018, 0);
-  selection = (*(int *)(scene + 0x411F4)) - 1;
-  if (selection < 0) {
-    selection = 0;
+  SetSpriteAnimationIndex(stage->caption.image, ORBULON_MAIN_CAPTION_ONE_UP);
+  stage->caption.x = 384;
+  stage->caption.y = 96;
+  SetControlVisibility(&stage->caption, 0);
+  SetSpriteAnimationIndex(stage->burst.image, ORBULON_SUB_NONE);
+  stage->burst.x = 128;
+  stage->burst.y = 110;
+  SetControlVisibility(&stage->burst, 0);
+  part = stage->play.lives - 1;
+  if (part < 0) {
+    part = 0;
   }
-  if (selection > 3) {
-    selection = 3;
+  if (part > STAGE_MAX_LIVES - 1) {
+    part = STAGE_MAX_LIVES - 1;
   }
-  SetSpriteAnimationIndex(scene + 0x433F0, target_021ef908[selection]);
-  SetSpriteAnimationIndex(scene + 0x43560, target_021ef900[selection]);
-  SetControlVisibility(scene + 0x43328, 0);
-  SetControlVisibility(scene + 0x43498, 0);
-  (*(int *)(scene + 0x44754)) = 0x1C8000;
-  SetSceneActorPairPosition(scene, (*(int *)(scene + 0x44754)) >> 12);
+  SetSpriteAnimationIndex(stage->loosePart[0].image, gOrbulonLoosePartSub[part]);
+  SetSpriteAnimationIndex(stage->loosePart[1].image, gOrbulonLoosePartMain[part]);
+  SetControlVisibility(&stage->loosePart[0], 0);
+  SetControlVisibility(&stage->loosePart[1], 0);
+  stage->loosePartY = ORBULON_PIXELS(456);
+  SetOrbulonLoosePartY(stage, stage->loosePartY >> 12);
   {
-    short y = (short)(((int)(*(int *)(scene + 0x44754)) >> 0xC) - 0xC0);
-    *(short *)(scene + 0x4419C) = 0x80;
-    *(short *)(scene + 0x4419E) = y;
+    short y = (short)((stage->loosePartY >> 12) - 192);
+    stage->flames[0].x = 128;
+    stage->flames[0].y = y;
   }
-  SetSpriteAnimationIndex(scene + 0x44250, 0xB);
-  SetControlVisibility(scene + 0x44188, 1);
-  (*(int *)(gScreens + 0x68)) = 1;
-  (*(int *)(gScreens + 0x6C)) = 1;
-  (*(int *)(gScreens + 0x190)) = 1;
-  (*(int *)(gScreens + 0x194)) = 1;
+  SetSpriteAnimationIndex(stage->flames[0].image, ORBULON_FLAME_LONG);
+  SetControlVisibility(&stage->flames[0], 1);
+  STAGE_SET_BG_PRIORITIES();
 }

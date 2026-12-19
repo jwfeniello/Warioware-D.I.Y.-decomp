@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowGraphicsMainModeControls ov017_021ef5c4_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 #define SetControlVisibility target_0200ea20
@@ -11,7 +10,6 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
 extern s16 gGraphicsEditColor; /* colour, probably */

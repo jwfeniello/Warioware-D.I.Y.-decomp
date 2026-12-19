@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearQuad_02093bcc target_02093bcc
 #define MI_CpuFill8 target_0209561c

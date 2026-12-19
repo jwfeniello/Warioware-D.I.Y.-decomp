@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetGraphicsEditTargetData ov017_021f5ec8_usa_typed_bounded
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsEditFrame target_021a2c88
-#define GetOffset100 target_02031490
+#define GetGameBackground target_02031490
 #define GetObjectFrameTiles_02031498 target_02031498
 #define GetComicPanel target_02032274
 #define gGraphicsEditObject target_021a2bcc
@@ -13,7 +12,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-extern int GetOffset100();
+extern int GetGameBackground();
 extern int GetObjectFrameTiles_02031498();
 extern int GetComicPanel();
 extern u32 gGraphicsEditObject; /* object being edited */
@@ -33,7 +32,7 @@ int  GetGraphicsEditTargetData(unsigned int editor, unsigned int target, int fra
   {
     case GRAPHICS_EDIT_BACKGROUND:
     case GRAPHICS_EDIT_BACKGROUND_PART:
-      result = GetOffset100((void *)gSaveManagerHigh.game);
+      result = GetGameBackground((void *)gSaveManagerHigh.game);
       break;
     case GRAPHICS_EDIT_OBJECT:
     case GRAPHICS_EDIT_OBJECT_PART:

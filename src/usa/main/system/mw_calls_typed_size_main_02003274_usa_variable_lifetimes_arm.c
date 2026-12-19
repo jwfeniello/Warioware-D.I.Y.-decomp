@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define WaitCardReady main_02003274_usa_variable_lifetimes
 #define CardReadStatusByte target_02003068

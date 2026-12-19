@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructCompanyLabels ov004_021de560_usa_typed
 #define DestroyArray target_020b6020

@@ -1,40 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateLowerBackgroundLayer ov024_021ef2e0_usa_UpdateLowerBackgroundLayer
+#define SetOrbulonSubBg2 ov024_021ef2e0_usa_UpdateLowerBackgroundLayer
 #define gScreens target_020c94f4
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 /* NAMES END */
+#include "wwdiy/orbulon_stage.h"
 
-typedef unsigned char u8;
-struct Display {
-  u8 p[16];
-  unsigned primary;
-  u8 p2[0x124];
-  unsigned secondary;
-};
-extern "C" {
-extern Display gScreens;
-const int extern target_021ef9a8[];
-int extern target_021f111c[];
-extern u8 target_021a0b48[];
-void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
-}
-
-extern "C" void UpdateLowerBackgroundLayer(u8 *scene,
-                                                              int frame) {
-  if (!frame)
-    frame += *(int *)(scene + 0x4475c);
-  if (frame >= 12 && frame <= 16)
-    frame += 5 * *(int *)(scene + 0x4475c);
-  if (*(int *)(scene + 0x44764) != -1 && *(int *)(scene + 0x44764) == frame)
+// Shows a picture (enum OrbulonSubScreen) on sub BG2, the sky or speed lines
+// in the colours of this level; a negative number hides the layer. Does
+// nothing when the picture is already there.
+extern "C" void SetOrbulonSubBg2(OrbulonStage *stage, int picture) {
+  if (!picture)
+    picture += stage->sky;
+  if (picture >= ORBULON_SUB_SPEED && picture <= ORBULON_SUB_SPEED + 4)
+    picture += ORBULON_SPEED_STEPS * stage->sky;
+  if (stage->shownSubBg2 != ORBULON_NO_PICTURE && stage->shownSubBg2 == picture)
     return;
-  if (frame < 0) {
-    gScreens.secondary &= ~4;
-    *(int *)(scene + 0x44764) = -1;
+  if (picture < 0) {
+    gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG2;
+    stage->shownSubBg2 = ORBULON_NO_PICTURE;
     return;
   }
-  gScreens.secondary |= 4;
-  LoadSceneBackgroundCharData(38, target_021f111c[target_021ef9a8[frame]], 0, 1);
-  LoadTileResourceAt(target_021a0b48, 0, scene + 0x42750 + frame * 20);
-  *(int *)(scene + 0x44764) = frame;
+  gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG2;
+  LoadSceneBackgroundCharData(TARGET_SUB_BG2, gOrbulonCharacters[gOrbulonSubCharacters[picture]],
+                              0, 1);
+  LoadTileResourceAt(&gSubBg2, 0, &stage->subScreens[picture]);
+  stage->shownSubBg2 = picture;
 }

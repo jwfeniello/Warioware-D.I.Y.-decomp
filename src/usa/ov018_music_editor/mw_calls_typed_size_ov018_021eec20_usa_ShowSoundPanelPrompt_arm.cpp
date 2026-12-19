@@ -5,7 +5,7 @@
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowSizedPromptChoice2 target_02038a28
 /* NAMES END */
 
@@ -16,7 +16,7 @@ extern int gEditLock; /* edit lock, MUSIC_EDIT_* */
 extern u8 gMessageBank[];
 extern MemberCallbackRecord gNoCallback; /* empty callback */
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int), SetupSoundPanel(ArrangementScene *),
+void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int), SetupSoundPanel(ArrangementScene *),
     ShowSizedPromptChoice2(ArrangementScene *, MusicImage *, int, int, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord);
 }
@@ -26,7 +26,7 @@ void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int
  * images[0] with table handlers 79 and 78 and sets bit 7 of listA834's
  * flags. */
 extern "C" void ShowSoundPanelPrompt(ArrangementScene *scene, MusicWidget *button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   if (gEditLock == MUSIC_EDIT_LOCKED) {
     SetupSoundPanel(scene);
   } else {

@@ -2,19 +2,20 @@
 #define UpdateTutorialBalloon main_02044578_usa_Function
 #define DrawBalloonAtWidth target_02045a5c
 #define PlaySoundEffect target_02005ba4
-#define CanAdvanceEntryIndex target_02044aac
+#define IsBalloonMoving target_02044aac
 #define ParseMessage target_0200ba7c
 #define RunBalloonTag target_02044e04
 #define UploadSpriteFrame target_02045a08
 #define TickDisplayContainer target_0200fef8
-#define GetInputStateByte810 target_020059d8
+#define IsTouchDown target_020059d8
 #define SetControlVisibility target_0200ea20
-#define GetTextPanelOffset target_02045cd4
+#define GetBalloonLeft target_02045cd4
+#define ScrollBalloonTextRows target_020431e0
 #define ReadMessageGlyph target_02042ebc
 #define ClampTextCursorRow target_02044d8c
 #define DrawOrientedTaggedText target_0200bf04
 #define MeasureTextLine target_0200b678
-#define SelectMessageEntry target_02044bc4
+#define ShowBalloonMessage target_02044bc4
 #define gTouchInput target_020c97d8
 #define gKeyInput target_020c975c
 #define gFont target_021a0a38
@@ -31,20 +32,20 @@ typedef int s32;
 
 extern "C" void TickDisplayContainer(TutorialBalloon *);
 extern "C" void DrawBalloonAtWidth(TutorialBalloon *, int, int);
-extern "C" int GetInputStateByte810(void *);
+extern "C" int IsTouchDown(void *);
 extern "C" void PlaySoundEffect(void *, int);
 extern "C" void SetControlVisibility(void *, int);
-extern "C" int CanAdvanceEntryIndex(TutorialBalloon *);
-extern "C" int GetTextPanelOffset(TutorialBalloon *);
+extern "C" int IsBalloonMoving(TutorialBalloon *);
+extern "C" int GetBalloonLeft(TutorialBalloon *);
 /* Scrolls the text canvas, probably (one step a frame). */
-extern "C" void target_020431e0(SceneCharCanvas *, int, int);
+extern "C" void ScrollBalloonTextRows(SceneCharCanvas *, int, int);
 extern "C" void ParseMessage(void);
 extern "C" int ReadMessageGlyph(s8 *, s8 *, u8 *, MenuMessageCommand *, void (*)(void));
 extern "C" void RunBalloonTag(TutorialBalloon *, MenuMessageCommand *);
 extern "C" void ClampTextCursorRow(TutorialBalloon *);
 extern "C" void DrawOrientedTaggedText(SceneTextCanvas *, int, int, int, s8 *, void (*)(void), int);
 extern "C" int MeasureTextLine(void *, int, s8 *, int);
-extern "C" void SelectMessageEntry(TutorialBalloon *, int);
+extern "C" void ShowBalloonMessage(TutorialBalloon *, int);
 extern "C" void UploadSpriteFrame(TutorialBalloon *, int, int);
 extern "C" u8 gTouchInput[];
 extern "C" u8 gKeyInput[];
@@ -83,7 +84,7 @@ extern "C" void UpdateTutorialBalloon(TutorialBalloon *balloon) {
       return;
     }
   }
-  if (GetInputStateByte810(gTouchInput) != 0 || (I32(gKeyInput, 4) & 1)) {
+  if (IsTouchDown(gTouchInput) != 0 || (I32(gKeyInput, 4) & 1)) {
     if (!BITS->paused) {
       BITS->skip = 1;
     } else {
@@ -108,13 +109,13 @@ extern "C" void UpdateTutorialBalloon(TutorialBalloon *balloon) {
       return;
     }
   }
-  if (CanAdvanceEntryIndex(balloon) != 0)
+  if (IsBalloonMoving(balloon) != 0)
     return;
   if (BITS->scrolling && balloon->scrollFrames < BALLOON_SCROLL_FRAMES) {
     BITS->skip = 0;
     balloon->scrollFrames++;
-    int offset = GetTextPanelOffset(balloon);
-    target_020431e0(&balloon->charCanvas, offset, balloon->fullWidth * 8 - 0x10);
+    int offset = GetBalloonLeft(balloon);
+    ScrollBalloonTextRows(&balloon->charCanvas, offset, balloon->fullWidth * 8 - 0x10);
     return;
   }
   if (BITS->done)
@@ -167,14 +168,14 @@ outer : {
 tail:
   /* Skipping: go on at once while nothing else waits. */
   if (balloon->nextEntry < 0 && !BITS->scrolling && !BITS->paused && balloon->delay < 0 &&
-      balloon->wait < 0 && CanAdvanceEntryIndex(balloon) == 0) {
+      balloon->wait < 0 && IsBalloonMoving(balloon) == 0) {
   check:
     if (BITS->skip && !BITS->done)
       goto outer;
   }
 }
   if (balloon->nextEntry >= 0) {
-    SelectMessageEntry(balloon, balloon->nextEntry);
+    ShowBalloonMessage(balloon, balloon->nextEntry);
     return;
   }
   if (balloon->wait >= 0) {

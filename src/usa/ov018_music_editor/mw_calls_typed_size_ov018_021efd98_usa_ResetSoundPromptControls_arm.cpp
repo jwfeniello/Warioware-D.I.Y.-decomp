@@ -8,8 +8,8 @@
 #define SetMotionReverse target_0200ee2c
 #define gScreens target_020c94f4
 #define ShowPromptChoice2 target_02038290
-#define SetControlOffsetYAndRefresh target_0200f67c
-#define EnableButtonAndRefresh target_0200e47c
+#define SetSlideInFromLeft target_0200f67c
+#define JumpObjectMotionToStart target_0200e47c
 /* NAMES END */
 
 #include "generated/ov018_sound_panel.h"
@@ -25,7 +25,7 @@ void SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord),
     SetControlVisibility(void *, int), SetMotionReverse(void *, int),
-    SetControlOffsetYAndRefresh(MusicWidget *, int), EnableButtonAndRefresh(MusicWidget *);
+    SetSlideInFromLeft(MusicWidget *, int), JumpObjectMotionToStart(MusicWidget *);
 }
 
 /* Clears bit 7 of flags58 and opens a two-action prompt in the window
@@ -57,8 +57,8 @@ extern "C" void ResetSoundPromptControls(ArrangementScene *scene) {
   *(int *)(gScreens + 16) = 22;
   SetMotionReverse(scene->object0C84, 0);
   SetControlVisibility(&scene->widgetsC724[0], 0);
-  SetControlOffsetYAndRefresh(&scene->widgetsC724[1], 64);
-  EnableButtonAndRefresh(&scene->widgetsC724[1]);
+  SetSlideInFromLeft(&scene->widgetsC724[1], 64);
+  JumpObjectMotionToStart(&scene->widgetsC724[1]);
   SetMotionReverse(&scene->widgetsC724[1], 0);
   SetControlVisibility(&scene->listC124, 0);
 }

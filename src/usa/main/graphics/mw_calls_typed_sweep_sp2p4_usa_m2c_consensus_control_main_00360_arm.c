@@ -1,56 +1,59 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MeasureMessageGlyph main_0200b7d4_usa_m2c_consensus_control_sweep_sp2p4_default_last_19
+#define HandleHelpTextColorTag main_0200b7d4_usa_m2c_consensus_control_sweep_sp2p4_default_last_19
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/widget.h"
 
-void MeasureMessageGlyph(s8 arg0, void *arg1) {
-    u8 temp_r0;
-    u8 temp_r0_2;
-    void *temp_r2;
+/* info->text is already past TEXT_TAG, so the TEXT_TAG_* offsets count from
+ * the byte before it. */
+#define TAG_BYTE(tag, offset) ((tag)[(offset) - 1])
 
-    if (arg0 != 0x1A) {
+/* The tag callback of the scrolling help text (DrawNextHelpTextCharacter): a
+ * colour tag sets the colour of the text after it, codes 0-7 to colours 1-8;
+ * other tags do nothing. `character` is the character read; info->text is
+ * moved past the tag. */
+void HandleHelpTextColorTag(signed char character, TextTagInfo *info) {
+    unsigned char group;
+    unsigned char code;
+    const unsigned char *tag;
+
+    if (character != TEXT_TAG) {
         return;
     }
-    temp_r2 = M2C_FIELD(arg1, void **, 0x10);
-    M2C_FIELD(arg1, void **, 0x10) = (void *) ((temp_r2 + M2C_FIELD(temp_r2, u8 *, 0)) - 1);
-    temp_r0 = M2C_FIELD(temp_r2, u8 *, 1);
-    switch (temp_r0) {
-    case 0xFE:
+    tag = info->text;
+    info->text = (tag + TAG_BYTE(tag, TEXT_TAG_LENGTH)) - 1;
+    group = TAG_BYTE(tag, TEXT_TAG_GROUP);
+    switch (group) {
+    case TEXT_GROUP_MARKER:
         return;
-    case 0xFF:
-        if (M2C_FIELD(temp_r2, u8 *, 2) != 0) {
+    case TEXT_GROUP_COLOR:
+        if (TAG_BYTE(tag, TEXT_TAG_ARG0) != 0) {
             return;
         }
-        temp_r0_2 = M2C_FIELD(temp_r2, u8 *, 4);
-        switch (temp_r0_2) {
+        code = TAG_BYTE(tag, TEXT_TAG_ARG2);
+        switch (code) {
         case 0:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 1;
+            info->color = 1;
             return;
         case 1:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 2;
+            info->color = 2;
             return;
         case 2:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 3;
+            info->color = 3;
             return;
         case 3:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 4;
+            info->color = 4;
             return;
         case 4:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 5;
+            info->color = 5;
             return;
         case 5:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 6;
+            info->color = 6;
             return;
         case 6:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 7;
+            info->color = 7;
             return;
         case 7:
-            M2C_FIELD(arg1, s32 *, 0x1C) = 8;
+            info->color = 8;
             return;
         default:
             return;
@@ -58,4 +61,3 @@ void MeasureMessageGlyph(s8 arg0, void *arg1) {
         break;
     }
 }
-

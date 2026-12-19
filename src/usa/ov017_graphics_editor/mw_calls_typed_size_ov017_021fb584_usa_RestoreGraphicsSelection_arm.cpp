@@ -2,9 +2,9 @@
 #define PressCopyCancel ov017_021fb584_usa_RestoreGraphicsSelection
 #define gNoCallback target_020bfc00
 #define PlayMotionWithCallback target_0200ee5c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gGraphicsMenuAnimation target_021a2ba0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
 #define SetMotionReverse target_0200ee2c
 #define UpdateObjectMenuButtons target_021fe5a8
@@ -17,9 +17,9 @@ extern "C" {
 extern int gGraphicsMenuAnimation; /* animation chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
+    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     StartMotionDelay(void *, int), SetMotionReverse(GraphicsWidget *, int),
     UpdateObjectMenuButtons(GraphicsObjectMenu *);
 }
@@ -35,12 +35,12 @@ void ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int
  * control animation with OpenObjectFrameEditor at its end. */
 extern "C" void PressCopyCancel(GraphicsObjectMenu *menu,
                                                             GraphicsWidget *button) {
-  ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
   PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
-  MoveWidgetToAbsolutePositionAlt(&menu->animationList, 0, 0, 8, 4);
+  MoveDisplayObjectTo(&menu->animationList, 0, 0, 8, 4);
   PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
   PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
-  MoveWidgetToAbsolutePositionAlt(&menu->digitList, 0, 0, 8, 4);
+  MoveDisplayObjectTo(&menu->digitList, 0, 0, 8, 4);
   menu->animation = gGraphicsMenuAnimation = menu->copySourceAnimation;
   menu->copySourceAnimation = -1;
   UpdateObjectMenuButtons(menu);

@@ -6,17 +6,17 @@
 #define gSaveWorkBuffer target_021a5d24
 #define SetControlVisibility target_0200ea20
 #define StartStatRowsDelay target_021e6574
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define SetMenuEntryAnimationState target_021eb1ec
 #define SetMenuPanelControlsVisibility target_021e751c
 #define SetWidgetListVisibility target_020116a4
 #define SetCaseKind target_020422a8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowSelectedMenuMessage target_021e2c58
 #define SetMenuSecondaryActionButtons target_021e9fe4
 #define SetMenuActionButtons target_021e9c2c
-#define RefreshRecordMenuActions target_021e2e2c
-#define SeekControlAnimationToEnd target_0200e360
+#define OnShelfItemDropped target_021e2e2c
+#define JumpObjectMotionToEnd target_0200e360
 #define FinishListAnimations target_021ea6d4
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -29,15 +29,15 @@ extern MemberCallbackRecord gNoCallback;
  * the chosen creation is loaded. */
 extern u8 gSaveWorkBuffer[];
 extern int gShopKind, gShopOption, gShopEntryMode;
-int IsValidArchiveHeader(u8 *);
+int IsCreationHeaderValid(u8 *);
 void SetMenuEntryAnimationState(ShopScene *, int, int), SetMenuPanelControlsVisibility(ShopScene *),
     SetControlVisibility(void *, int), SetWidgetListVisibility(SceneList *, int),
-    SetCaseKind(ShopCase *, int), ActivateButtonAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
+    SetCaseKind(ShopCase *, int), ShowButtonStateAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
     ShowSelectedMenuMessage(ShopScene *, int),
     SetMenuSecondaryActionButtons(ShopScene *, int, int, MemberCallbackRecord),
     SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
-    RefreshRecordMenuActions(ShopScene *, Shelf *), SetMotionReverse(MenuSprite *, int),
-    SeekControlAnimationToEnd(MenuSprite *), StartStatRowsDelay(ShopScene *),
+    OnShelfItemDropped(ShopScene *, Shelf *), SetMotionReverse(MenuSprite *, int),
+    JumpObjectMotionToEnd(MenuSprite *), StartStatRowsDelay(ShopScene *),
     SetSelectedEntryPanelCallback(ShopScene *, int), FinishListAnimations(ShopScene *, SceneList *);
 }
 
@@ -61,7 +61,7 @@ extern "C" void SetUpShelfView(ShopScene *scene, int reset, int setup) {
     SetControlVisibility(&scene->shelf, 1);
     scene->shelf.list.flags &= ~SCENE_CONTROL_LOCKED;
     SetCaseKind(&scene->itemPanel, gShopKind);
-    ActivateButtonAndPlaySound(scene, &scene->panelSprites[0], gShopOption, gShopKind, 0);
+    ShowButtonStateAndPlaySound(scene, &scene->panelSprites[0], gShopOption, gShopKind, 0);
     ShowSelectedMenuMessage(scene, 0);
   }
   if (setup) {
@@ -69,12 +69,12 @@ extern "C" void SetUpShelfView(ShopScene *scene, int reset, int setup) {
       SetMenuSecondaryActionButtons(scene, 1, 4, gNoCallback);
     else {
       SetMenuActionButtons(scene, 1, 4, gNoCallback);
-      RefreshRecordMenuActions(scene, &scene->shelf);
+      OnShelfItemDropped(scene, &scene->shelf);
     }
     SetMotionReverse(&scene->panelSprites[1], 0);
-    SeekControlAnimationToEnd(&scene->panelSprites[1]);
+    JumpObjectMotionToEnd(&scene->panelSprites[1]);
   }
-  if ((int)gSaveWorkBuffer && IsValidArchiveHeader(gSaveWorkBuffer)) {
+  if ((int)gSaveWorkBuffer && IsCreationHeaderValid(gSaveWorkBuffer)) {
     if (!SHOP_FLAG_BITS(scene)->statsShown)
       StartStatRowsDelay(scene);
     else

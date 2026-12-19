@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadBuiltinCreationFile main_0202b578_usa_field_widths
 #define RetryCardOperation target_020076b4

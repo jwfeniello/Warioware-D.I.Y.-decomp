@@ -1,43 +1,40 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetTextFieldValue ov002_021ed090_usa_point_update
-#define DrawEditorTextFieldTiles target_020399c8
-#define CloseMessageWindow target_02043ad0
+#define SetShopkeeper ov002_021ed090_usa_point_update
 #define SetMotionReverse target_0200ee2c
+#define LoadShopkeeperPicture target_020399c8
+#define CloseMessageWindow target_02043ad0
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/shop.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-
-extern M2C_UNK target_021ef7c0;   /* gShopSteps (wwdiy/shop.h) */
+extern SceneCallback gShopSteps[];
 extern s32 SetMotionReverse();
-extern s32 DrawEditorTextFieldTiles();
+extern s32 LoadShopkeeperPicture();
 extern s32 CloseMessageWindow();
 
-/* Sets sprites17900[0] (ShopScene, 0x17900), the scene's text field:
- * with `immediate` it only draws `value` into it
- * (DrawEditorTextFieldTiles); otherwise it stores `value` as the sprite's
- * id (0x179BC), animates it, calls CloseMessageWindow on the message
- * window (0x23E8) and sets the sprite's callback at +0xAC (0x179AC) to
- * ResetEditorTextField (gShopSteps[134], word 0x430). Volatile byte
- * offsets as the matched code was written. */
-void SetTextFieldValue(void *scene, s8 value, u8 immediate) {
+/* Entry 134 of gShopSteps, FinishShopkeeperChange: loads the new picture and
+ * opens the message window again. */
+#define SHOP_STEP_SHOPKEEPER_CHANGED 134
 
+/* Changes the person at the shop's counter, sprites17900[0], to picture
+ * `person` of Conductor.NCGR (0 Abby, 4 Wario). The shop's first tutorial
+ * calls it through the script command ScriptCmdShopSpeaker. With `immediate`
+ * the picture is only loaded; otherwise the sprite's animation starts, the
+ * message window closes, and FinishShopkeeperChange, run from the sprite's
+ * callback at 0xAC, loads the picture kept in the sprite's id. */
+void SetShopkeeper(ShopScene *scene, s8 person, u8 immediate) {
     if (immediate != 0) {
-        DrawEditorTextFieldTiles(scene + 0x17900, (s32) value);
+        LoadShopkeeperPicture(&scene->sprites17900[0], person);
         return;
     }
-    VOL_FIELD(scene, s8 *, 0x179BC) = value;
-    SetMotionReverse(scene + 0x17900, 1);
-    CloseMessageWindow((s32) (scene + 0x23E8), 0);
+    scene->sprites17900[0].id = person;
+    SetMotionReverse(&scene->sprites17900[0], 1);
+    CloseMessageWindow(scene->base.messageWindow, 0);
     {
-        struct Point { s32 x, y; } point;
-        point.x = VOL_FIELD(&target_021ef7c0, s32 *, 0x430);
-        point.y = VOL_FIELD(&target_021ef7c0, s32 *, 0x434) - 0x70;
-        *(struct Point *)&(VOL_FIELD(scene, s32 *, 0x179AC)) = point;
+        SceneCallback step = gShopSteps[SHOP_STEP_SHOPKEEPER_CHANGED];
+        step.adjust -= SCENE_CALLBACK_ADJUST;
+        ((ShopControl *)&scene->sprites17900[0])->callbackAC = step;
     }
 }

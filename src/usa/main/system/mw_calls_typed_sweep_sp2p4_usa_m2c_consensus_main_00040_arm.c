@@ -1,36 +1,40 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructDualVtableObject main_02001c94_usa_m2c_consensus_sweep_sp2p4_byte
-#define DeleteVectorObject main_02001cc8_usa_m2c_consensus_sweep_sp2p4_byte
+#define DestructComposite main_02001c94_usa_m2c_consensus_sweep_sp2p4_byte
+#define DeleteComposite main_02001cc8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyVectorStorage_02001dd4 target_02001dd4
+#define DeleteAllChildren target_02001a88
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* The base class IComposite (RTTI name): an object with an update list of
+ * children it owns, and a Task as a virtual base (wwdiy/system.h). */
+typedef struct Composite {
+    void *vtable;
+    void *children[3];                 /* 0x04 a PointerVector */
+    void *taskVtable;                  /* 0x10 the vtable of the virtual base */
+} Composite;
 
-extern M2C_UNK target_020bfcf4;
-extern M2C_UNK target_020bfd48;
-void ** DestroyVectorStorage_02001dd4(void **);
-void target_02001a88(void *);
+extern int target_020bfcf4;            /* IComposite's vtable */
+extern int target_020bfd48;            /* ... for its Task */
+void **DestroyVectorStorage_02001dd4(void **);
+void DeleteAllChildren(void *);          /* deletes the children and empties the list */
 void OperatorDelete_02002878(void *);
 
-void * ConstructDualVtableObject(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020bfcf4;
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &target_020bfd48;
-    target_02001a88(arg0);
-    DestroyVectorStorage_02001dd4(((void *)arg0) + 4);
-    return arg0;
+/* The destructor: deletes the children and frees the
+ * list. */
+void *DestructComposite(Composite *object) {
+    object->vtable = &target_020bfcf4;
+    object->taskVtable = &target_020bfd48;
+    DeleteAllChildren(object);
+    DestroyVectorStorage_02001dd4(object->children);
+    return object;
 }
 
-void * DeleteVectorObject(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020bfcf4;
-    M2C_FIELD(arg0, M2C_UNK **, 0x10) = &target_020bfd48;
-    target_02001a88(arg0);
-    DestroyVectorStorage_02001dd4(((void *)arg0) + 4);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+/* The deleting destructor. */
+void *DeleteComposite(Composite *object) {
+    object->vtable = &target_020bfcf4;
+    object->taskVtable = &target_020bfd48;
+    DeleteAllChildren(object);
+    DestroyVectorStorage_02001dd4(object->children);
+    OperatorDelete_02002878(object);
+    return object;
 }
-

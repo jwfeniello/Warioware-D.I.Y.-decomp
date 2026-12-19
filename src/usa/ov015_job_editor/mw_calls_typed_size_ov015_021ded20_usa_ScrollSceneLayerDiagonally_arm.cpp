@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateJobEditor ov015_021ded20_usa_ScrollSceneLayerDiagonally
 #define IncrementCounter target_02039d4c
-#define UpdateSceneLayerScroll target_02038cf0
-#define UpdateScrollWithSpeedButton target_02038d04
+#define UpdateHelpTextAhead target_02038cf0
+#define ScrollHelpTextWithShoulderKeys target_02038d04
 /* NAMES END */
 #include "wwdiy/job_editor.h"
 typedef unsigned char u8;
 extern "C" {
-void UpdateSceneLayerScroll(JobEditor *), UpdateScrollWithSpeedButton(JobEditor *),
+void UpdateHelpTextAhead(JobEditor *), ScrollHelpTextWithShoulderKeys(JobEditor *),
     IncrementCounter(JobEditor *, int);
 }
 /* The scene's control (SceneBase.control) seen through its vtable: slot 3
@@ -31,7 +31,7 @@ struct Control {
  * the saving sprite's unknown170 is 0, probably counts a frame
  * (IncrementCounter). */
 extern "C" void UpdateJobEditor(JobEditor *editor) {
-  UpdateSceneLayerScroll(editor);
+  UpdateHelpTextAhead(editor);
   int *phase = &editor->pointerPhase;
   int sum = (*phase += POINTER_STEP);
   /* The store through a volatile pointer keeps the retail reload. */
@@ -45,7 +45,7 @@ extern "C" void UpdateJobEditor(JobEditor *editor) {
    * (+28), as the retail code does; probably the frame time. */
   u8 *self = (u8 *)editor;
   ((Control *)control)->update(*(int *)(self + *(int *)(*(u8 **)self - 12) + 28));
-  UpdateScrollWithSpeedButton(editor);
+  ScrollHelpTextWithShoulderKeys(editor);
   if (!editor->savingSprite.state)
     IncrementCounter(editor, 0);
 }

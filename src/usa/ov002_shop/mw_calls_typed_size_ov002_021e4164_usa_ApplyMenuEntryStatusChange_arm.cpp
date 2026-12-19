@@ -2,9 +2,9 @@
 #define PlayShelfItem ov002_021e4164_usa_ApplyMenuEntryStatusChange
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define GetItemStatus target_0202a48c
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartClosingFade target_021e63c8
 #define SetItemStatus target_0202a478
 #define WriteShelfRecord target_020401b0
@@ -17,8 +17,8 @@ extern "C" {
 extern u8 gSaveManager[], gSaveManagerHigh[];
 extern int gShopKind, gShopOption;
 extern MemberCallbackRecord gShopSteps[];
-int IsValidArchiveHeader(u8 *), GetItemStatus(u8 *, int, int);
-void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int),
+int IsCreationHeaderValid(u8 *), GetItemStatus(u8 *, int, int);
+void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
     StartClosingFade(ShopScene *, MemberCallbackRecord, int),
     SetItemStatus(u8 *, int, int, int), WriteShelfRecord(Shelf *);
 }
@@ -31,8 +31,8 @@ void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int),
  * which is then marked dirty. The shelf saves last. */
 extern "C" void PlayShelfItem(ShopScene *scene, int button) {
   u8 *data = gSaveManager + 0x3000; /* SaveManager.workBuffers[0] */
-  if (data && IsValidArchiveHeader(data)) {
-    ActivateButtonAndPlaySound(scene, button, gShopKind, 1, 0);
+  if (data && IsCreationHeaderValid(data)) {
+    ShowButtonStateAndPlaySound(scene, button, gShopKind, 1, 0);
     {
       MemberCallbackRecord p = gShopSteps[SHOP_STEP_PLAY_ITEM];
       p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;

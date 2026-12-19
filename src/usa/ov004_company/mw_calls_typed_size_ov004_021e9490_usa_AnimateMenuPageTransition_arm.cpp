@@ -3,7 +3,7 @@
 #define LoadTileResourceAt target_02008fac
 #define SetControlVisibility target_0200ea20
 #define gSound target_020ca010
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 #define PlayMusicOnce target_02005f30
@@ -34,7 +34,7 @@ extern short gCompanyEntry;
 extern u8 gSound[];   /* probably the menu music player */
 void LoadTileResourceAt(BgLayer *, int, CompanyTilemap *), SetControlVisibility(CompanySprite *, int),
     StartDisplayFade(SceneFade *, int, int, int, int), ResetMenuSoundState(u8 *, int),
-    PlayMusicOnce(u8 *, int), MoveWidgetToAbsolutePositionAlt(MenuWidget *, short, short, int, int),
+    PlayMusicOnce(u8 *, int), MoveDisplayObjectTo(MenuWidget *, short, short, int, int),
     ShowTechniqueDetails(CompanyScene *, int, int);
 }
 
@@ -66,8 +66,8 @@ extern "C" void UpdateDojoBoard(CompanyScene *s) {
       int time = SCENE_TIME(s) - start;
       if (time == START_PANELS_TIME) {
         s->pageFrame = 1;
-        MoveWidgetToAbsolutePositionAlt(&s->widgets[3], 0, 0, PANEL_FRAMES, 4);
-        MoveWidgetToAbsolutePositionAlt(&s->widgets[4], 0, 0, PANEL_FRAMES, 4);
+        MoveDisplayObjectTo(&s->widgets[3], 0, 0, PANEL_FRAMES, 4);
+        MoveDisplayObjectTo(&s->widgets[4], 0, 0, PANEL_FRAMES, 4);
         PlayMusicOnce(gSound, COMPANY_SEQ_PROBLEM_START);
       } else if (time == START_GAME_TIME) {
         StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);

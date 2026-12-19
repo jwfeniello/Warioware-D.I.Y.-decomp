@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenBrandEntry ov006_021dfa3c_usa_copies
 #define SetControlVisibility target_0200ea20
@@ -7,10 +6,10 @@
 #define GetMessageString target_0200c3cc
 #define LoadScreenTilemap target_02009380
 #define gNoCallback target_020bfc00
-#define SeekControlAnimationToEnd target_0200e360
-#define LoadTwoResources target_0200136c
+#define JumpObjectMotionToEnd target_0200e360
+#define SetRomDirectory target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define StartDisplayFade target_02012198
 #define DrawPromptText target_02038bbc
 #define ClearTopScreenTilemap target_02038c68
@@ -33,11 +32,11 @@ extern u8 target_021e2064[];
 extern u8 target_021e212c[];
 extern u8 target_021e2148[];
 char *GetMessageString(u8 *, int);
-unsigned SeekControlAnimationToEnd(void *);
-void LoadTwoResources(u8 *);
+unsigned JumpObjectMotionToEnd(void *);
+void SetRomDirectory(u8 *);
 void LoadScreenTilemap(BgLayer *, u8 *, int, int);
 void SetSpriteAnimationIndex(void *, short);
-void CloseControlIfOpen(void *);
+void JumpObjectMotionForward(void *);
 void SetControlVisibility(void *, int);
 void StartDisplayFade(void *, int, int, int, unsigned char);
 void DrawPromptText(FactoryScene *, CanvasSurface *, char *);
@@ -65,7 +64,7 @@ FACTORY_CHECK(WIDGET0_ACTIVE == OFFSET_OF_WIDGETS + 0x2C);
  * with the brand list and its labels drawn from `brand`, and the keyboard
  * on `brand`, whose random button picks from message bank 55. */
 void OpenBrandEntry(FactoryScene *scene) {
-    LoadTwoResources(target_021e2064);
+    SetRomDirectory(target_021e2064);
     gScreens[SCREEN_SUB].layers = (gScreens[SCREEN_SUB].layers & ~FACTORY_LAYER_BG1) | (SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2);
     gScreens[SCREEN_MAIN].layers = gScreens[SCREEN_MAIN].layers | SCREEN_LAYER_BG2;
     LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
@@ -77,13 +76,13 @@ void OpenBrandEntry(FactoryScene *scene) {
     SetSpriteAnimationIndex(scene->titleSprites[2].image, FACTORY_TITLE_BRAND);
     DrawPromptText(scene, &scene->windowImage, GetMessageString(gMessageBank, FACTORY_MSG_BRAND_TITLE));
     SetControlVisibility(&scene->base.widgets[0], 1);
-    CloseControlIfOpen(&scene->base.widgets[0]);
+    JumpObjectMotionForward(&scene->base.widgets[0]);
     {
         Widget0ActiveView *view = (Widget0ActiveView *)scene;
         view->active = (u8) ((view->active & ~1) | 1);
     }
     ClearTopScreenTilemap(scene);
-    SeekControlAnimationToEnd(&scene->base.widgets[0]);
+    JumpObjectMotionToEnd(&scene->base.widgets[0]);
     SetMessageWindowText(scene->base.messageWindow, (int) GetMessageString(gMessageBank, FACTORY_MSG_BRAND_HELP));
     ShowFactoryKeyboard(scene);
     SetKeyboardText(&scene->keyboard, scene->brand);

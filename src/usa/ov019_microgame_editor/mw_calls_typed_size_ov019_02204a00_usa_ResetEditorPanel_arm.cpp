@@ -1,14 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetEditorPanel ov019_02204a00_usa_ResetEditorPanel
 #define SetControlVisibility target_0200ea20
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gNoCallback target_020bfc00
 #define PushShownMotionKeyframe target_0200d75c
-#define SetEditorListControlsVisibility target_02034430
+#define SetMicrogameObjectsVisible target_02034430
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
 #define LoadEditorPanelTiles_Surface25C8 target_021f69e8
 #define LoadEditorPanelTilemap_021f7c94 target_021f7c94
 #define LoadEditorListTilemap_021f7bf8 target_021f7bf8
-#define SnapWidgetToAbsolutePosition target_0200ef04
+#define MovePositionIntoMotion target_0200ef04
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -23,15 +24,15 @@ struct ScreenSettingsView {
 };
 extern "C" {
 extern ScreenSettingsView target_020c94f4;
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void SetControlVisibility(EditorPanel *, int visible),
-    SetEditorListControlsVisibility(EditorDisplay *, int visible);
+    SetMicrogameObjectsVisible(EditorDisplay *, int visible);
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int row, int rows);
 void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *, int, int, int row, int rows);
 void LoadEditorPanelTilemap_021f7c94(MicrogameEditor *);
 void LoadEditorListTilemap_021f7bf8(MicrogameEditor *);
-void SnapWidgetToAbsolutePosition(EditorPanel *);
+void MovePositionIntoMotion(EditorPanel *);
 /* Adds a key frame to a motion record: at frame `time` the control is at
  * (x, y). The last argument is probably the easing. */
 void PushShownMotionKeyframe(unsigned char *motion, int time, int, int x, int y, int);
@@ -52,7 +53,7 @@ extern "C" void ResetEditorPanel(MicrogameEditor *editor) {
   *(MemberCallbackRecord *)&editor->panelF370.onUpdate = gNoCallback;
   *(MemberCallbackRecord *)&editor->panelF7E8.onUpdate = gNoCallback;
   *(MemberCallbackRecord *)&editor->examplePanel.onUpdate = gNoCallback;
-  SetEditorListControlsVisibility(&editor->ruleDisplay, 0);
+  SetMicrogameObjectsVisible(&editor->ruleDisplay, 0);
   SetControlVisibility(&editor->panelF370, 0);
   SetControlVisibility(&editor->panelF7E8, 0);
   SetControlVisibility(&editor->panelFE28, 0);
@@ -62,20 +63,20 @@ extern "C" void ResetEditorPanel(MicrogameEditor *editor) {
   LoadEditorPanelTiles_Surface25C8(editor, 39, 1, editor->listScroll, 18);
   LoadEditorPanelTilemap_021f7c94(editor);
   LoadEditorListTilemap_021f7bf8(editor);
-  SnapWidgetToAbsolutePosition(&editor->previewPanel);
+  MovePositionIntoMotion(&editor->previewPanel);
   PushShownMotionKeyframe(editor->previewPanel.animation, 0, -1, -12, 147, 4);
   PushShownMotionKeyframe(editor->previewPanel.animation, 8, -1, -12, 0, 0);
   PushShownMotionKeyframe(editor->previewPanel.animation, 20, -1, -12, 0, 0);
   {
     MemberCallbackRecord p = {
-        target_0220b5e0[PANEL_RAISED_CALLBACK].functionAddress,
-        target_0220b5e0[PANEL_RAISED_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
+        gMicrogameEditorCallbacks[PANEL_RAISED_CALLBACK].functionAddress,
+        gMicrogameEditorCallbacks[PANEL_RAISED_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
     *(MemberCallbackRecord *)&editor->previewPanel.onFinish = p;
   }
   {
     MemberCallbackRecord p = {
-        target_0220b5e0[RULE_TEXT_STEP_CALLBACK].functionAddress,
-        target_0220b5e0[RULE_TEXT_STEP_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
+        gMicrogameEditorCallbacks[RULE_TEXT_STEP_CALLBACK].functionAddress,
+        gMicrogameEditorCallbacks[RULE_TEXT_STEP_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
     *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = p;
   }
   editor->pad2B854 = !(u8)editor->pad2B854;

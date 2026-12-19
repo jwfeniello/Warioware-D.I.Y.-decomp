@@ -1,15 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PressEditorSetupBack ov019_021e74ec_usa_Function
 #define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define PositionEditorPanel_0220421c target_0220421c
 #define WriteRuleBits target_0202d610
 #define GetEditorModePanel target_022059e8
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define SlideEditorControl_02203174 target_02203174
 #define ClearEditorControlsDirtyFlag target_022036c0
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
 #define gSaveWriteRecord target_021cb850
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define CloseEditorPopupWithSound target_02201864
 #define RefreshEditorObjectToolbar target_021fd5b0
 #define StartMotionDelay target_0200f274
@@ -21,7 +23,7 @@
 #define CountRuleConditions target_0202dde8
 #define CountRuleActions target_0202de40
 #define GetEditorToolbarOffset target_02203634
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define PlayMotionWithCallback target_0200ee5c
 #define PositionSelectedObjectSlotMarker target_021efec4
 #define InvalidateEditorListItems target_021fc764
@@ -38,9 +40,9 @@ struct MemberFn {
 
 extern "C" {
 extern MemberFn gNoCallback;
-extern u8 target_0220b5e0[];
+extern u8 gMicrogameEditorCallbacks[];
 extern u8 *gSaveWriteRecord;
-void ActivateButtonAndPlaySound(u8 *o, u32 a1, int a2, int a3, int a4);
+void ShowButtonStateAndPlaySound(u8 *o, u32 a1, int a2, int a3, int a4);
 void CloseEditorPopupWithSound(u8 *o);
 void RefreshEditorObjectToolbar(u8 *o, int a, int b, int c);
 void SetMotionReverse(u8 *p, int v);
@@ -60,7 +62,7 @@ void PositionEditorPanel_0220421c(u8 *o, MemberFn fn);
 u32 ReadRuleBits(u8 *p, int a, int b);
 int ClampUnsigned_021e389c(u32 v, int a, int b);
 int GetEditorToolbarOffset(u8 *o);
-void MoveWidgetToAbsolutePositionAlt(u8 *p, int a, int b, int c, int d);
+void MoveDisplayObjectTo(u8 *p, int a, int b, int c, int d);
 void PlayMotionWithCallback(u8 *p, int a, MemberFn fn);
 void PositionSelectedObjectSlotMarker(u8 *o);
 void InvalidateEditorListItems(u8 *o);
@@ -73,9 +75,9 @@ void ResetEditorIdleTimer(u8 *o);
 #define CLEAR_BIT0(off) (B(off) &= ~1)
 #define SLOT_ENTRY(base) (gSaveWriteRecord + 0xbb89 + W(0x2b768) * 0x2d0 + W(0x2b76c) * 0x78)
 
-extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
+extern "C" void PressEditorSetupBack(u8 *o, u32 a1)
 {
-    ActivateButtonAndPlaySound(o, a1, 0, 1, 0);
+    ShowButtonStateAndPlaySound(o, a1, 0, 1, 0);
 
     s32 st = STATE;
     switch (st) {
@@ -97,8 +99,8 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
         SetMotionReverse(o + 0x3d78, 1);
         B(0x58) |= 0x80;
         StartMotionDelay(o + 0x38, 8);
-        s32 x = *(s32 *)(target_0220b5e0 + 0x758);
-        s32 y = *(s32 *)(target_0220b5e0 + 0x75c) - 0x70;
+        s32 x = *(s32 *)(gMicrogameEditorCallbacks + 0x758);
+        s32 y = *(s32 *)(gMicrogameEditorCallbacks + 0x75c) - 0x70;
         W(0xec) = x;
         W(0xf0) = y;
         break;
@@ -239,7 +241,7 @@ extern "C" void ov019_021e74ec_usa_Function(u8 *o, u32 a1)
 
     switch (STATE) {
     case 0xa: case 0x15: case 0x17: case 0x23: case 0x2e: case 0x30: case 0x35: case 0x42:
-        MoveWidgetToAbsolutePositionAlt(o + 0xd8d0, 0x100, GetEditorToolbarOffset(o), 8, 4);
+        MoveDisplayObjectTo(o + 0xd8d0, 0x100, GetEditorToolbarOffset(o), 8, 4);
         PlayMotionWithCallback(o + 0xd8d0, 0, gNoCallback);
         break;
     case 0xd:

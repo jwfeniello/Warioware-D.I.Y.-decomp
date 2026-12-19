@@ -1,54 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_OnScoreScreen ov026_021eb064_usa_ApplySceneResources
 #define PlaySoundIfEnabled target_02005b84
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
+#define SetRomDirectory target_0200136c
+#define ShowTvGameOverSet target_021ebe70
 #define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
-#define IsSceneEnabled target_02039dbc
-#define LoadTwoResources target_0200136c
-#define LoadSceneTileResources_021ebe70 target_021ebe70
-#define LoadPaletteFromBuffer target_02007b0c
-#define SetSpriteAnimParams target_020118bc
-#define SetSpriteAnimationIndex target_0200aa2c
-#define SetControlVisibility target_0200ea20
-#define AddDisplayChild target_02010eb0
-#define PlaySoundEffectAlt target_02005bb0
 /* NAMES END */
-typedef unsigned char u8;
-struct Resource {
-  int data[3];
-};
+#include "wwdiy/tv_stage.h"
+
 extern "C" {
-extern Resource gPalettes[];
-extern u8 target_021edac8[], target_021eda88[], target_021ed7f0[],
-    target_021ed8d4[];
-int IsSceneEnabled(u8 *), GetSpriteShapeSizeIndex(int);
-void LoadSceneResourceDefault(Resource *, u8 *, int),
-    LoadPaletteFromBuffer(Resource *, u8 *, int), LoadTwoResources(u8 *),
-    LoadSceneTileResources_021ebe70(u8 *), PlaySoundIfEnabled(u8 *, int),
-    SetSpriteAnimParams(u8 *, int, int, int), SetSpriteAnimationIndex(u8 *, int),
-    SetControlVisibility(u8 *, int), AddDisplayChild(u8 *, u8 *),
-    PlaySoundEffectAlt(u8 *, int);
+int IsSaveFlag2ClearOrEditLocked(TvStage *), GetPaletteIndexForTarget(int target);
+void LoadPaletteFile(PaletteBuffer *palette, char *file, int),
+    SetRomDirectory(char *folder), ShowTvGameOverSet(TvStage *stage),
+    PlaySoundIfEnabled(unsigned char *player, int sound);
 }
-extern "C" void TvStage_OnScoreScreen(u8 *state) {
-  if (IsSceneEnabled(state)) {
-    switch (*(int *)(state + 0x43e58)) {
-    case 2:
-      PlaySoundIfEnabled(state + 0x411c8, 0x1cd);
-      break;
-    case 0:
-      PlaySoundIfEnabled(state + 0x411c8, 0x1d5);
-      break;
-    case 1:
-      PlaySoundIfEnabled(state + 0x411c8, 0x1dd);
-      break;
-    default:
-      PlaySoundIfEnabled(state + 0x411c8, 0x1cd);
-      break;
+
+/* onScoreScreen (slot 72): behind the score panel stands the television
+ * switched off, in the greyed "Gameover" pictures, with the result music. */
+extern "C" void TvStage_OnScoreScreen(TvStage *stage) {
+  if (IsSaveFlag2ClearOrEditLocked(stage)) {
+    switch (stage->series) {
+    case TV_SERIES_DIY: PlaySoundIfEnabled(stage->play.music, TV_MUSIC1_RESULT); break;
+    case TV_SERIES_DIAMOND: PlaySoundIfEnabled(stage->play.music, TV_MUSIC2_RESULT); break;
+    case TV_SERIES_MIX: PlaySoundIfEnabled(stage->play.music, TV_MUSIC3_RESULT); break;
+    default: PlaySoundIfEnabled(stage->play.music, TV_MUSIC1_RESULT); break;
     }
   }
-  LoadTwoResources(target_021eda88);
-  LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(20)], target_021edac8, 0);
-  LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(36)], target_021edac8, 0);
-  LoadSceneTileResources_021ebe70(state);
+  SetRomDirectory(gTvFolder);
+  LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(STAGE_MAIN_BG)], gTvGameOverPaletteFile, 0);
+  LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(STAGE_SUB_BG)], gTvGameOverPaletteFile, 0);
+  ShowTvGameOverSet(stage);
 }

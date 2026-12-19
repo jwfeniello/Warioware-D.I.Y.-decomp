@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StreamEffectEcho main_0200626c_usa_Function
 #define RuntimeU32Div target_020b4174
 #define _s32_div_f target_020b3f68
 /* NAMES END */
@@ -19,7 +20,7 @@ s32 _s32_div_f(s32 num, s32 den);
 #define F8(p, off) (*(u8 *)((u8 *)(p) + (off)))
 #define FP(p, off) (*(s16 **)((u8 *)(p) + (off)))
 
-extern "C" void main_0200626c_usa_Function(s16 *left, s16 *right, u32 count, int skip, u8 *state)
+extern "C" void StreamEffectEcho(s16 *left, s16 *right, u32 count, int skip, u8 *state)
 {
     u32 cur;
     u32 off;

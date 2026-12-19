@@ -1,33 +1,32 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_OnLost ov022_021e9e08_usa_m2c_sweep_sp2p4_natural_s
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define gPlayMaxLives target_021a2c44
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/jimmy_t_stage.h"
 
- SetSpriteAnimationIndex();
- SetControlVisibility();
-extern s32 gPlayMaxLives;
+void SetSpriteAnimationIndex();
+void SetControlVisibility();
 
-void JimmyTStage_OnLost(void *arg0) {
-    s32 var_r1;
-    s32 var_r4;
+/* Hook onLost: shows the notes and lets the one of the lost life flip over
+ * and vanish. `lives` has already been lowered, so it is the index of the
+ * last note. */
+void JimmyTStage_OnLost(JimmyTStage *stage) {
+    int visible;
+    int i;
+    StageSprite *note;
 
-    var_r4 = 0;
+    i = 0;
     do {
-        if (var_r4 < (s32) gPlayMaxLives) {
-            var_r1 = 1;
+        if (i < gPlayMaxLives) {
+            visible = 1;
         } else {
-            var_r1 = 0;
+            visible = 0;
         }
-        SetControlVisibility((void *) ((var_r4 * 0x170) + (arg0 + 0x43184)), var_r1);
-        var_r4 += 1;
-    } while (var_r4 < 4);
-    SetSpriteAnimationIndex((M2C_FIELD(arg0, s32 *, 0x411F4) * 0x170) + (s32) (arg0 + 0x43184) + 0xC8, 0xD);
+        SetControlVisibility(&stage->lifeNotes[i], visible);
+        i += 1;
+    } while (i < JIMMY_NOTES);
+    note = &stage->lifeNotes[stage->play.lives];
+    SetSpriteAnimationIndex(&note->image, JIMMY_SEQUENCE_NOTE_LOST);
 }
-

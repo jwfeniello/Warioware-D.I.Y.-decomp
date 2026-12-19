@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallMember38Virtual08_021dfd2c ov012_021dfd2c_usa_cppvirtual
 /* NAMES END */

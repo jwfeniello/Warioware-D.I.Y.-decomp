@@ -1,25 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadSceneValuesToScriptVariables main_020496b4_usa_ReadSceneValuesToScriptVariables
+#define ScriptCmdReadRect main_020496b4_usa_ReadSceneValuesToScriptVariables
+#define gTypeInfoCGTGEditor target_020c27f8
+#define gTypeInfoCGTCEditor target_020c27b0
 #define DynamicCast target_020b6384
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define gTypeInfoCDisplayObject target_020c0544
+#define ReadScriptU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
 #define gTutorialScript target_021cc990
+#define gScriptCommand target_021cc998
 /* NAMES END */
 #include "generated/script_command.h"
 extern "C" {
-extern u8 target_020c27f8[], target_020c27b0[];
+extern u8 gTypeInfoCGTGEditor[], gTypeInfoCGTCEditor[];
 }
 
-extern "C" int ReadSceneValuesToScriptVariables(u8 *script) {
-  u8 *command = (u8 *)&target_021cc998;
+extern "C" int ScriptCmdReadRect(u8 *script) {
+  u8 *command = (u8 *)&gScriptCommand;
   {
     u8 *object = *(u8 **)(script + 8);
     if (object)
-      object = DynamicCast(object, target_020c0544, target_020c27f8, -1);
+      object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCGTGEditor, -1);
     if (object) {
       for (int i = 0; i < 4; i++) {
         u8 slot = 0;
-        ResolveScriptVariableOperandU8(script, &slot, command + 4 + i * 8);
+        ReadScriptU8(script, &slot, command + 4 + i * 8);
         if (slot < 8) {
           ScriptValue *out = GetScriptVariableSlot(gTutorialScript, slot);
           if (out) {
@@ -46,11 +50,11 @@ extern "C" int ReadSceneValuesToScriptVariables(u8 *script) {
   {
     u8 *object = *(u8 **)(script + 8);
     if (object)
-      object = DynamicCast(object, target_020c0544, target_020c27b0, -1);
+      object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCGTCEditor, -1);
     if (object) {
       for (int i = 0; i < 4; i++) {
         u8 slot = 0;
-        ResolveScriptVariableOperandU8(script, &slot, command + 4 + i * 8);
+        ReadScriptU8(script, &slot, command + 4 + i * 8);
         if (slot < 8) {
           ScriptValue *out = GetScriptVariableSlot(gTutorialScript, slot);
           if (out) {

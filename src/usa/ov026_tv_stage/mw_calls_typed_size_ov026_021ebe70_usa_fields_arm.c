@@ -1,56 +1,46 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadSceneTileResources_021ebe70 ov026_021ebe70_usa_fields
+#define ShowTvGameOverSet ov026_021ebe70_usa_fields
 #define SetControlVisibility target_0200ea20
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
-#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned char u8;
+#include "wwdiy/tv_stage.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-extern u8 gScreens[];
-extern u8 target_021a0af8[];
-extern u8 target_021a0b48[];
-extern u8 target_021ed1c0[];
-extern u8 target_021ed1d8[];
 extern void LoadSceneBackgroundCharData();
 extern void LoadTileResourceAt();
 extern void SetControlVisibility();
 
-void LoadSceneTileResources_021ebe70(undefined *arg0)
-
+/* Hides the sprites of the set (the score's digits twice, as the original
+ * does; the dials and the message stay as they are) and shows the "Gameover"
+ * pictures, which contain the whole set switched off. */
+void ShowTvGameOverSet(TvStage *stage)
 {
-  int iVar1;
-  
-  (*(u32 *)(gScreens+0x194)) = 1;
-  SetControlVisibility(arg0 + 0x42ff4,0);
-  iVar1 = 0;
-  do {
-    SetControlVisibility(((arg0 + 0x43444) + iVar1 * 0x170),0);
-    SetControlVisibility(((arg0 + 0x43724) + iVar1 * 0x170),0);
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 2);
-  SetControlVisibility(arg0 + 0x43164,0);
-  iVar1 = 0;
-  do {
-    SetControlVisibility(((arg0 + 0x425e4) + iVar1 * 0x170),0);
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 3);
-  if (*(int *)(arg0 + 0x43e58) != -1) {
-    SetControlVisibility(arg0 + 0x43b74,0);
-  }
-  iVar1 = 0;
-  do {
-    SetControlVisibility(((arg0 + 0x425e4) + iVar1 * 0x170),0);
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 3);
-  LoadSceneBackgroundCharData(0x16,*(undefined **)(*(int *)(arg0 + 0x43e54) * 4 + ((u32)target_021ed1d8)),0,1);
-  LoadTileResourceAt((undefined *)((u32)target_021a0af8),0,arg0 + 0x425b4);
-  LoadSceneBackgroundCharData(0x26,*(undefined **)(*(int *)(arg0 + 0x43e54) * 4 + ((u32)target_021ed1c0)),0,1);
-  LoadTileResourceAt((undefined *)((u32)target_021a0b48),0,arg0 + 0x425c8);
-  return;
-}
+    int i;
 
+    STAGE_BG_PRIORITY(SCREEN_SUB, 2) = 1;
+    SetControlVisibility(&stage->emblem, 0);
+    i = 0;
+    do {
+        SetControlVisibility(&stage->mustache[i], 0);
+        SetControlVisibility(&stage->speakers[i], 0);
+        i = i + 1;
+    } while (i < 2);
+    SetControlVisibility(&stage->scoreBox, 0);
+    i = 0;
+    do {
+        SetControlVisibility(&stage->scoreDigits[i], 0);
+        i = i + 1;
+    } while (i < TV_SCORE_DIGITS);
+    if (stage->series != TV_SERIES_NONE) {
+        SetControlVisibility(&stage->plate, 0);
+    }
+    i = 0;
+    do {
+        SetControlVisibility(&stage->scoreDigits[i], 0);
+        i = i + 1;
+    } while (i < TV_SCORE_DIGITS);
+    LoadSceneBackgroundCharData(STAGE_MAIN_BG2, gTvGameOverMainChars[stage->style], 0, 1);
+    LoadTileResourceAt(&gMainBg2, 0, &stage->gameOverMain);
+    LoadSceneBackgroundCharData(STAGE_SUB_BG2, gTvGameOverSubChars[stage->style], 0, 1);
+    LoadTileResourceAt(&gSubBg2, 0, &stage->gameOverSub);
+}

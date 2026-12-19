@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitTransferAndSave ov005_02200088_usa_m2c
 #define ParseAndCheckTransferDateAt0A ov005_022015a0_usa_m2c
@@ -15,14 +14,14 @@
 #define IsValidTransferDate target_022015f0
 #define GetTransferContext_020263b8 target_020263b8
 #define ClearTransferFlag31F8 target_02026438
-#define Transfer_Call02021dd0 target_02026594
-#define Transfer_Call02021df4 target_020265b0
-#define Transfer_Call02021e3c target_02026604
+#define Transfer_CopyToWorkerBuffer target_02026594
+#define Transfer_CopyHeader target_020265b0
+#define Transfer_CopyFriendRecords target_02026604
 #define DoNothing_0202d8d8 target_0202d8d8
 #define gSaveManagerHigh target_021cad24
 #define IsCreationHeaderChecksumValid target_0202d95c
 #define IsCreationBodyChecksumValid target_0202d9d4
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define GetTransferBuffer_02202904 target_02202904
 /* NAMES END */
 typedef unsigned int u32;
@@ -34,9 +33,9 @@ typedef s32 M2C_UNK;
 
  GetTransferContext_020263b8();
  ClearTransferFlag31F8();
- Transfer_Call02021dd0();
- Transfer_Call02021df4();
- Transfer_Call02021e3c();
+ Transfer_CopyToWorkerBuffer();
+ Transfer_CopyHeader();
+ Transfer_CopyFriendRecords();
  DoNothing_0202d8d8();
  MemCopyAsm();
  ParseTransferDate();
@@ -52,16 +51,16 @@ extern M2C_UNK target_02204fa0;
 extern u8 *target_021a2b90;
 s32 IsCreationHeaderChecksumValid();
 s32 IsCreationBodyChecksumValid();
-s32 IsValidArchiveHeader();
+s32 IsCreationHeaderValid();
 s32 GetTransferBuffer_02202904();
 
 void CommitTransferAndSave(void) {
     s32 temp_r0;
 
     temp_r0 = GetTransferContext_020263b8();
-    Transfer_Call02021dd0(temp_r0, target_021a2b90 + 0x1C);
-    Transfer_Call02021df4(temp_r0, target_021a2b90 + 0x68);
-    Transfer_Call02021e3c(temp_r0, target_021a2b90 + 0x8C, 0x32);
+    Transfer_CopyToWorkerBuffer(temp_r0, target_021a2b90 + 0x1C);
+    Transfer_CopyHeader(temp_r0, target_021a2b90 + 0x68);
+    Transfer_CopyFriendRecords(temp_r0, target_021a2b90 + 0x8C, 0x32);
     ClearTransferFlag31F8(temp_r0);
     MemCopyAsm(target_021a2b90 + 0x1C, &target_021a2d80, 0x40);
     MemCopyAsm(target_021a2b90 + 0x68, &target_021a2dc0, 0xC);
@@ -143,7 +142,7 @@ s32 ValidateTransferArchive(s32 arg0, s32 arg1) {
     }
     DoNothing_0202d8d8(var_r4);
     if (var_r4 != 0) {
-        if ((IsValidArchiveHeader(var_r4) != 0) && (IsCreationHeaderChecksumValid(var_r4, arg0 + 0x4BA80) != 0) && (IsCreationBodyChecksumValid(var_r4, arg0 + 0x39FB4) != 0)) {
+        if ((IsCreationHeaderValid(var_r4) != 0) && (IsCreationHeaderChecksumValid(var_r4, arg0 + 0x4BA80) != 0) && (IsCreationBodyChecksumValid(var_r4, arg0 + 0x39FB4) != 0)) {
             var_r5 = 1;
         } else {
             var_r5 = 0;

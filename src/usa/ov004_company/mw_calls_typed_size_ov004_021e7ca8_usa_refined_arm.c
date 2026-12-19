@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressListBar ov004_021e7ca8_usa_refined
 #define GetCompanyListTop target_021ea4b8
 #define PlaySoundEffect target_02005ba4
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gTouchInput target_020c97d8
 #define GetTouchY target_021e7c00
 /* NAMES END */
@@ -29,7 +28,7 @@ extern u8 gCompanyRoom;
 s16 GetCompanyListTop(CompanyScene *, u8);
 u16 GetTouchY(s32 *touch);
 void PlaySoundEffect(void *, s32);
-void MoveWidgetToAbsolutePositionAlt(MenuWidget *, s16, s32, u16, u8);
+void MoveDisplayObjectTo(MenuWidget *, s16, s32, u16, u8);
 
 /* The list's bar tapped (listSprites[0]): below the handle it scrolls a
  * page down, above it a page up (scrollPending), starting with one row
@@ -44,7 +43,7 @@ void PressListBar(CompanyScene *scene) {
         scene->scrollPending = -PAGE_ROWS;
         if (scene->listLastTop != GetCompanyListTop(scene, room)) {
             scene->scrollState = SCROLL_DOWN;
-            MoveWidgetToAbsolutePositionAlt(&scene->widgets[0], 0, ROW_DOWN_Y, SCROLL_FRAMES, 1U);
+            MoveDisplayObjectTo(&scene->widgets[0], 0, ROW_DOWN_Y, SCROLL_FRAMES, 1U);
         }
         PlaySoundEffect(scene->base.sounds[0], COMPANY_SOUND_PAGE);
         return;
@@ -52,7 +51,7 @@ void PressListBar(CompanyScene *scene) {
     scene->scrollPending = PAGE_ROWS;
     if (GetCompanyListTop(scene, room) != 0) {
         scene->scrollState = SCROLL_UP;
-        MoveWidgetToAbsolutePositionAlt(&scene->widgets[0], 0, ROW_UP_Y, SCROLL_FRAMES, 1U);
+        MoveDisplayObjectTo(&scene->widgets[0], 0, ROW_UP_Y, SCROLL_FRAMES, 1U);
     }
     PlaySoundEffect(scene->base.sounds[0], COMPANY_SOUND_PAGE);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshGraphicsCanvasControls ov017_021ef030_usa_paired_context_v0
 #define SetControlVisibility target_0200ea20
@@ -7,7 +6,7 @@
 #define _s32_div_f target_020b3f68
 #define gGraphicsColorPage target_021a2bb4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define SetEntryAnimation target_02011960
 #define PlaceColorMark target_021f35e0
 #define UpdateGraphicsMenuObjects target_021f3ae8
@@ -26,7 +25,7 @@ extern u32 gGraphicsColorPage; /* colour page */
 s32 IsGraphicsEditTargetPart(GraphicsEditor *);
 s32 _s32_div_f(s32, s32);
 void SetSpriteAnimationIndex(void *, s16);
-void CloseControlIfOpen(void *);
+void JumpObjectMotionForward(void *);
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 void PlaceColorMark(GraphicsEditor *);
@@ -80,7 +79,7 @@ void RefreshGraphicsCanvasControls(GraphicsEditor *editor) {
     SetControlVisibility(&editor->buttons[BUTTON_PANEL], editor->editorPanelOpen == 0);
     if (editor->flag1CDCF != 0) {
         if (editor->touchSeen == 0) {
-            CloseControlIfOpen(&editor->buttons[BUTTON_PANEL]);
+            JumpObjectMotionForward(&editor->buttons[BUTTON_PANEL]);
         }
         SetEntryAnimation(&editor->buttons[BUTTON_PANEL], 1, 0);
     }

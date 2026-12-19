@@ -1,23 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_UpdateCommand ov022_021e9c18_usa_UpdateFrameResources
-#define SetPrimarySceneFrame target_021eb180
-#define SetSecondarySceneFrame target_021eb1f8
+#define JimmyTStage_ShowBottomFrame target_021eb180
+#define JimmyTStage_ShowTopFrame target_021eb1f8
 /* NAMES END */
-#include "generated/ov022_animation_step.h"
+#include "wwdiy/jimmy_t_stage.h"
 
 extern "C" {
-extern AnimationStep target_021eb724[];
+extern JimmyTStep gJimmyTCommandSteps[];
 }
-extern "C" void JimmyTStage_UpdateCommand(u8 *scene, int time) {
-  int frame = time >> 12;
-  int layer, image;
+
+/* Hook updateCommand: zooms in between Jimmy's legs, one frame a tick,
+ * until the microgame fills the bottom screen. */
+extern "C" void JimmyTStage_UpdateCommand(JimmyTStage *stage, int time) {
+  int tick = STAGE_TICKS(time);
+  int bottom, top;
   for (int i = 0; i < 10; ++i) {
-    if (frame <= target_021eb724[i].end) {
-      layer = target_021eb724[i].layer;
-      image = target_021eb724[i].frame;
+    if (tick <= gJimmyTCommandSteps[i].end) {
+      bottom = gJimmyTCommandSteps[i].bottom;
+      top = gJimmyTCommandSteps[i].top;
       break;
     }
   }
-  SetPrimarySceneFrame(scene, layer);
-  SetSecondarySceneFrame(scene, image, 1, 0);
+  JimmyTStage_ShowBottomFrame(stage, bottom);
+  JimmyTStage_ShowTopFrame(stage, top, 1, 0);
 }

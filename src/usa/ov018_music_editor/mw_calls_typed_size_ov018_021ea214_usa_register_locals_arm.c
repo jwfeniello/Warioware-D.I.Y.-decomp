@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfigureScoreWindow ov018_021ea214_usa_register_locals
 #define ClampInt_021de4e0 target_021de4e0

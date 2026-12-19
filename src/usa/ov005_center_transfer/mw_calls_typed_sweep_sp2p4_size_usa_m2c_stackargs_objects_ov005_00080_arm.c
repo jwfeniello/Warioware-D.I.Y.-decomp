@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferPromptControls ov005_021e527c_usa_m2c_stackargs_objects_sweep_sp2p4_both_s
 #define ShowTransferModePanelLayout target_021fa784

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyGameObjectOrder main_02030260_usa_typed
 #define GetObjectArtName main_02031018_usa_typed

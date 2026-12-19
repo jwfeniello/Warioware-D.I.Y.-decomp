@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMakerSlotTitle ov008_021e2bc4_usa_ast
 #define DrawOrientedText target_020175e4_a6

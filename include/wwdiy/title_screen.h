@@ -87,7 +87,7 @@ typedef struct TitleTilemap {
     unsigned char bytes[0x14];
 } TitleTilemap;
 
-/* A caption (ConstructTitleCaption, 0xDC bytes: ConstructMenuControlBase,
+/* A caption (ConstructTitleCaption, 0xDC bytes: ConstructDisplayContainer,
  * vtable data_020c07b4; DestructActiveMessage): a control
  * holding text glyphs (BuildTextGlyphs). */
 typedef struct TitleCaption {

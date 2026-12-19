@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenGraphicsEditorModeSubPanel ov017_021ecbbc_usa_m2c_records_sweep_sp2p4_natural
 #define SelectGraphicsTextColor ov017_021ed4e0_usa_m2c_records_sweep_sp2p4_natural
@@ -7,8 +6,9 @@
 #define SetPromptTextImmediate target_02039814
 #define BuildTextToolImage target_021f0d50
 #define PlaySoundEffect target_02005ba4
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define RefreshGraphicsEditorState target_021eca68
+#define DrawPatternToolIcon target_021efc38
 #define BuildRotatedStampImage target_021f0180
 #define UpdateOptionToolIcon target_021f4250
 #define UpdateTextToolIcon target_021f429c
@@ -30,10 +30,10 @@ typedef signed char s8;
 extern u8 gMessageBank[];
 s8 *GetMessageString(u8 *, s32);
 void PlaySoundEffect(GraphicsSound *, s32);
-void MoveWidgetToAbsolutePositionAlt(GraphicsWidget *, s16, s32, u16, u8);
+void MoveDisplayObjectTo(GraphicsWidget *, s16, s32, u16, u8);
 void SetPromptTextImmediate(GraphicsEditor *, s32);
 void RefreshGraphicsEditorState(GraphicsEditor *);
-void target_021efc38(GraphicsEditor *, s32); /* tool image builder for tools other than 6 and 7 */
+void DrawPatternToolIcon(GraphicsEditor *, s32); /* tool image builder for tools other than 6 and 7 */
 void BuildRotatedStampImage(GraphicsEditor *, s32);
 void BuildTextToolImage(GraphicsEditor *, s32); /* text tool image builder (reads textOptionGroup, textCharSet) */
 void UpdateOptionToolIcon(GraphicsEditor *);
@@ -73,7 +73,7 @@ void OpenGraphicsEditorModeSubPanel(GraphicsEditor *editor) {
         editor->optionToggle = editor->subPanelToggle != 0;
         editor->optionValue = editor->subPanelValue;
         UpdateOptionToolIcon(editor);
-        target_021efc38(editor, BOTH_ENGINES_OBJ);
+        DrawPatternToolIcon(editor, BOTH_ENGINES_OBJ);
         break;
     }
     RefreshGraphicsEditorState(editor);
@@ -90,5 +90,5 @@ void SelectGraphicsTextColor(GraphicsEditor *editor, GraphicsWidget *button) {
     PlaySoundEffect(&editor->soundEffects, (s32) button->info->pressSound);
     editor->textColor = button->id + 1;
     BuildTextToolImage(editor, BOTH_ENGINES_OBJ);
-    MoveWidgetToAbsolutePositionAlt(&editor->textColorWidgets[14], button->x, (s32) button->y, 8U, 4);
+    MoveDisplayObjectTo(&editor->textColorWidgets[14], button->x, (s32) button->y, 8U, 4);
 }

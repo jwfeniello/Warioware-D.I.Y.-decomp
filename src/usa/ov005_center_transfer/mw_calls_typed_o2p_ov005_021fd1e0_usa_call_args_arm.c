@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleTransferModeWithTransition ov005_021fd1e0_usa_call_args
 #define NormalizeTransferMode target_0220247c
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ToggleTransferPanelLayout target_021fd248
 /* NAMES END */
 typedef unsigned int u32;
@@ -149,7 +148,7 @@ struct Data_func_ov005_021fd248_arg0 {
 };
 
 s32 NormalizeTransferMode(s32);
-void ActivateButtonAndPlaySound(void *, u32 *, u8, s32, s32);
+void ShowButtonStateAndPlaySound(void *, u32 *, u8, s32, s32);
 void ToggleTransferPanelLayout(struct Data_func_ov005_021fd248_arg0 *, int);
 
 void ToggleTransferModeWithTransition(struct Data_func_ov005_021fd1e0_arg0 *arg0, u32 *arg1) {
@@ -163,7 +162,7 @@ void ToggleTransferModeWithTransition(struct Data_func_ov005_021fd1e0_arg0 *arg0
         var_r3 = 1;
     }
     outgoing_0 = 0;
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, var_r3, outgoing_0);
+    ShowButtonStateAndPlaySound(arg0, arg1, 0U, var_r3, outgoing_0);
     if (arg0->field_25f7 == 0) {
         var_r1 = 1;
     } else {

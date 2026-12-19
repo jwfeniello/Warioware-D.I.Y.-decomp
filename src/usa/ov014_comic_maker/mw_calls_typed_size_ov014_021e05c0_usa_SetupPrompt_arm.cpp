@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gNoCallback target_020bfc00
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -19,7 +19,7 @@ extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
  * asks "Delete this panel?" in the delete prompt's frame; yes deletes the
  * chosen panel (COMIC_CB_DELETE). */
 extern "C" void ov014_021e05c0_usa_SetupPrompt(ComicHome *home, MenuSprite *button) {
-  ActivateButtonAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
+  ShowButtonStateAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
   SizePromptToText(SCENE(home), home->windowFrameAlt,
                   GetMessageString(gMessageBank, COMIC_MSG_DELETE_PANEL), COMIC_PROMPT_ARGS);
   MemberCallbackRecord onYes;

@@ -6,49 +6,43 @@
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/nine_volt_stage.h"
+
 extern "C" {
-int LinearInterpolate(int, int, int, int, int);
-struct Display {
-  u8 pad[0xbc];
-  int primary;
-  u8 pad2[0x124];
-  int secondary;
-};
-extern Display gScreens;
-extern u8 gMainBg1[], gSubBg1[];
-void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int);
+int LinearInterpolate(int time, int start, int end, int from, int to);
+void CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
+                          int sourceX, int sourceY);
 }
-extern "C" void NineVoltStage_UpdateScoreScreen(u8 *scene, int time) {
-  int frame = time >> 12;
-  if (!scene[0x44fe2]) {
-    if (frame >= 61 && frame <= 240)
-      (*(int *)(scene + 0x44fdc)) =
-          LinearInterpolate(frame, 61, 240, 0, 384 << 12);
-    else if (frame < 60)
-      (*(int *)(scene + 0x44fdc)) = 0;
-    if ((*(int *)(scene + 0x44fdc)) >= (384 << 12)) {
-      (*(int *)(scene + 0x44fdc)) = 384 << 12;
-      scene[0x44fe2] = 1;
+
+/* updateScoreScreen (slot 73): from tick 61 to 240 the street scrolls, once,
+ * to the title board; block, score and best score move along with it. */
+extern "C" void NineVoltStage_UpdateScoreScreen(NineVoltStage *stage, int time) {
+  int tick = time >> 12;
+  if (!stage->scoreScrollDone) {
+    if (tick >= 61 && tick <= 240)
+      stage->scroll = LinearInterpolate(tick, 61, 240, 0, NINE_VOLT_SCROLL_LENGTH << 12);
+    else if (tick < 60)
+      stage->scroll = 0;
+    if (stage->scroll >= (NINE_VOLT_SCROLL_LENGTH << 12)) {
+      stage->scroll = NINE_VOLT_SCROLL_LENGTH << 12;
+      stage->scoreScrollDone = 1;
     }
   }
-  if (((*(int *)(scene + 0x44fdc)) >> 12) > 256) {
-    gScreens.primary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
-    gScreens.secondary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
-    CopyTilemapRectangle(gMainBg1, 0, 0, 48, 24, scene + 0x42894, 32, 0);
-    CopyTilemapRectangle(gSubBg1, 0, 0, 48, 24, scene + 0x428a8, 32, 0);
+  if ((stage->scroll >> 12) > NINE_VOLT_SCROLL_WRAP) {
+    gScreens[SCREEN_MAIN].bgScroll[1][0] = (stage->scroll >> 12) - NINE_VOLT_SCROLL_WRAP;
+    gScreens[SCREEN_SUB].bgScroll[1][0] = (stage->scroll >> 12) - NINE_VOLT_SCROLL_WRAP;
+    CopyTilemapRectangle(&gMainBg1, 0, 0, 48, 24, &stage->scoreStreetMain, 32, 0);
+    CopyTilemapRectangle(&gSubBg1, 0, 0, 48, 24, &stage->scoreStreetSub, 32, 0);
   } else {
-    gScreens.primary = ((*(int *)(scene + 0x44fdc)) >> 12);
-    gScreens.secondary = ((*(int *)(scene + 0x44fdc)) >> 12);
+    gScreens[SCREEN_MAIN].bgScroll[1][0] = stage->scroll >> 12;
+    gScreens[SCREEN_SUB].bgScroll[1][0] = stage->scroll >> 12;
   }
-  *(short *)(scene + 0x43050) = 124 - ((*(int *)(scene + 0x44fdc)) >> 12);
-  int x = 128 - ((*(int *)(scene + 0x44fdc)) >> 12);
-  for (int i = 0; i < 3; i++) {
-    u8 *sprite = scene + i * 0x170;
-    *(short *)(sprite + 0x42920) = x - 16 + i * 16;
-    *(short *)(sprite + 0x42922) = 99;
+  stage->block.x = 124 - (stage->scroll >> 12);
+  int x = 128 - (stage->scroll >> 12);
+  for (int i = 0; i < NINE_VOLT_DIGITS; i++) {
+    stage->scoreDigits[i].x = x - 16 + i * 16;
+    stage->scoreDigits[i].y = 99;
   }
-  for (int i = 0; i < 3; i++)
-    *(short *)(scene + 0x43eb0 + i * 0x170) =
-        512 + (14 + i * 8) - ((*(int *)(scene + 0x44fdc)) >> 12);
+  for (int i = 0; i < NINE_VOLT_DIGITS; i++)
+    stage->topScoreDigits[i].x = 512 + (14 + i * 8) - (stage->scroll >> 12);
 }

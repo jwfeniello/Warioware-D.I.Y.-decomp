@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshTransferRecordButtons ov005_021f52d8_usa_semantic_lines
 #define SortAndRefreshTransferRecordColumn target_021f5310_a2

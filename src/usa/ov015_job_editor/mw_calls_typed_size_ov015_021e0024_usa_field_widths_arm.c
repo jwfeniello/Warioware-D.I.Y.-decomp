@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectJobPart ov015_021e0024_usa_field_widths
 #define GetJobPartShape target_021e19c0
 #define PlaySoundEffect target_02005ba4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlayMotionWithCallback target_0200ee5c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define DrawJobPartPreview target_021e1088
 #define UpdateJobDeleteButton target_021e1954
 /* NAMES END */
@@ -24,7 +23,7 @@ u32 GetJobPartShape();
 void PlaySoundEffect();
 void SetSpriteAnimationIndex();
 void PlayMotionWithCallback();
-void MoveWidgetToAbsolutePositionAlt();
+void MoveDisplayObjectTo();
 void DrawJobPartPreview();
 void UpdateJobDeleteButton();
 
@@ -43,7 +42,7 @@ void SelectJobPart(JobEditor *editor, SceneSprite *button) {
         gJobSelectedPart = part;
         SetSpriteAnimationIndex(editor->partWidgets[JOB_CURSOR].image, (s16) (GetJobPartShape(editor, part) + JOB_CURSOR_ANIMATION));
         frames = 4;
-        MoveWidgetToAbsolutePositionAlt(&editor->partWidgets[JOB_CURSOR], button->x, (s32) button->y, 8U, frames);
+        MoveDisplayObjectTo(&editor->partWidgets[JOB_CURSOR], button->x, (s32) button->y, 8U, frames);
         DrawJobPartPreview(editor);
         drawLabel = gJobEditorCallbacks[JOB_CB_DRAW_PART_LABEL];
         drawLabel.word[1] -= SCENE_CALLBACK_ADJUST;

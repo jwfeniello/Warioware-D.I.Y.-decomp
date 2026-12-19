@@ -1,34 +1,30 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CheckScriptSceneReady main_02046d6c_usa_context
+#define ResumeTutorialScript main_02046d6c_usa_context
 #define gTutorialScript target_021cc990
 #define AdvanceScriptCommand target_02034ec0
 #define EndTutorialScript target_02046dc0
 #define IsTutorialScriptDone target_02034e88
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/event_script.h"
 
- AdvanceScriptCommand();
- EndTutorialScript();
-extern M2C_UNK gTutorialScript;
-extern s32 IsTutorialScriptDone();
+void AdvanceScriptCommand();
+void EndTutorialScript();
+extern EventScriptState gTutorialScript;
+extern int IsTutorialScriptDone();
 
-s32 CheckScriptSceneReady(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0xD5) = 0;
-    if (M2C_FIELD(&gTutorialScript, s32 *, 8) == 0x36) {
+/* Called by a screen once it is loaded: if a tutorial script runs (the one
+ * that opened the screen stopped at SCRIPT_OP_PAUSE) it goes on with the
+ * next command. Returns 1 while there is a script, else ends the processor
+ * and returns 0. */
+int ResumeTutorialScript(EventProc *proc) {
+    proc->waiting = 0;
+    if (gTutorialScript.current.operation == SCRIPT_OP_PAUSE) {
         AdvanceScriptCommand(&gTutorialScript);
     }
     if (IsTutorialScriptDone(&gTutorialScript) == 0) {
-        M2C_FIELD(arg0, s16 *, 0xDA) = 0;
+        proc->delayFrames = 0;
         return 1;
     }
-    EndTutorialScript(arg0);
+    EndTutorialScript(proc);
     return 0;
 }
-

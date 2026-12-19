@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClampInt_021de4e0 ov018_021de4e0_usa_m2c
 #define SlideInList529C ov018_021e2604_usa_m2c
@@ -6,10 +5,11 @@
 #define CallReleaseSoundEditorResources_021e47a4 ov018_021e24d8_usa_m2c
 #define ResetSpriteAt314C ov018_021e2754_usa_m2c
 #define SlideOutList529C ov018_021e25dc_usa_m2c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
+#define InitNoteEditorScene target_021e2770
 #define ReleaseSoundEditorResources_021e47a4 target_021e47a4
 #define SetEntryAnimation target_02011960
-#define CallInitializeScenePromptControls target_0203566c
+#define StartSceneBase target_0203566c
 #define gMusicEditTrack target_021a2c48
 /* NAMES END */
 typedef unsigned int u32;
@@ -17,10 +17,10 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
- MoveWidgetToAbsolutePositionAlt();
+ MoveDisplayObjectTo();
  SetEntryAnimation();
- CallInitializeScenePromptControls();
- target_021e2770();
+ StartSceneBase();
+ InitNoteEditorScene();
  ReleaseSoundEditorResources_021e47a4();
 extern s32 target_021a2be4; /* pattern to copy a track from, or -1 */
 extern s32 gMusicEditTrack;
@@ -38,17 +38,17 @@ void ClampInt_021de4e0(s32 *value, s32 min, s32 max) {
 
 /* Slides the widget list at 0x529C back to (0, 0). */
 void SlideInList529C(NoteEditor *editor) {
-    MoveWidgetToAbsolutePositionAlt(&editor->list529C, 0, 0, 8, 4);
+    MoveDisplayObjectTo(&editor->list529C, 0, 0, 8, 4);
 }
 
 /* Initializes the prompt controls, resets some editor globals (track 0,
- * target_021a2be4 = -1, target_020c0b57 = 1) and calls target_021e2770. */
+ * target_021a2be4 = -1, target_020c0b57 = 1) and calls InitNoteEditorScene. */
 void ResetMusicSceneGlobalsAndInit(NoteEditor *editor) {
-    CallInitializeScenePromptControls();
+    StartSceneBase();
     gMusicEditTrack = 0;
     target_021a2be4 = -1;
     target_020c0b57 = 1;
-    target_021e2770(editor);
+    InitNoteEditorScene(editor);
 }
 
 /* Wrapper for ReleaseSoundEditorResources_021e47a4. */
@@ -64,5 +64,5 @@ void ResetSpriteAt314C(NoteEditor *editor) {
 /* Slides the widget list at 0x529C up to (0, -32), off the top of the
  * screen. */
 void SlideOutList529C(NoteEditor *editor) {
-    MoveWidgetToAbsolutePositionAlt(&editor->list529C, 0, -32, 8, 4);
+    MoveDisplayObjectTo(&editor->list529C, 0, -32, 8, 4);
 }

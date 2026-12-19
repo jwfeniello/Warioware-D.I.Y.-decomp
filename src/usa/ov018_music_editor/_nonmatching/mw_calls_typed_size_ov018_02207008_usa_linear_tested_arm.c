@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define __sinit_ov018_02207008 ov018_02207008_usa_linear
 #define gArrangementLayout target_0220b5dc

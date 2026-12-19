@@ -1,16 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpCase main_02040a8c_usa_m2cvirtual
 #define PlaceCase target_020423c8
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
 
-/* CCase's virtual methods up to slot 19, Load (LoadKeyboardScreenResources). */
+/* CCase's virtual methods up to slot 19, Load (LoadCase). */
 struct CaseMethods {
     virtual void reserved_0();
     virtual void reserved_1();
@@ -31,14 +25,14 @@ struct CaseMethods {
     virtual void reserved_16();
     virtual void reserved_17();
     virtual void reserved_18();
-    virtual M2C_UNK load(...);
+    virtual int load(...);
 };
 /* Places the case by its kind (from tables). */
 extern "C" void PlaceCase(CreationCase *box);
 
 /* Sets a case up: the kind (if 0-2), then loads it (virtual slot 19),
  * then sets its BG layer and clip window and places it. */
-extern "C" void SetUpCase(CreationCase *box, s32 layer, s32 clipWindow, s32 kind) {
+extern "C" void SetUpCase(CreationCase *box, int layer, int clipWindow, int kind) {
     if ((kind >= 0) && (kind < 3)) {
         box->kind = kind;
     }

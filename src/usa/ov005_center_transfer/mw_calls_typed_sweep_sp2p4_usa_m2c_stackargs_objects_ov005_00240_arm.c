@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceTransferWhenIdle ov005_021ea154_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define ShowTransferSelectionDialog_021ea6ac ov005_021ea6ac_usa_m2c_stackargs_objects_sweep_sp2p4_args

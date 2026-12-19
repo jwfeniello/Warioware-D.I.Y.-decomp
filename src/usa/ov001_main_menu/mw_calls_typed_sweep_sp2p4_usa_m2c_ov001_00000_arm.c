@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMainMenuScene ov001_021de4e0_usa_m2c_sweep_sp2p4_byte
 #define ConstructArrayElements target_020b5f70
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructTilemap target_02008c18
 #define InitSoundHandle target_02005b54
 #define ConstructTask target_0200138c
@@ -23,7 +22,7 @@
 int ConstructTask();
 int InitSoundHandle();
 int ConstructTilemap();
-int ConstructMenuControlBaseB();
+int ConstructDisplayContainerB();
 int ConstructDisplayFade();
 int ConstructSceneBase();
 int ConstructEventProc();
@@ -32,7 +31,7 @@ int ConstructImageBuffer();
 int DestructImageBuffer();
 int DestructTilemap();
 int ConstructSpriteB();
-int DestructWidget_02012898();
+int DestructSprite();
 /* The vtables: see SceneDestructor_021de6d8. */
 extern int target_021e0690;
 extern int target_021e0aa8;
@@ -54,20 +53,20 @@ void *ConstructMainMenuScene(MainMenu *menu) {
     ConstructTilemap(&menu->windowTilemap);
     InitSoundHandle(menu->sounds[0]);
     InitSoundHandle(menu->sounds[1]);
-    ConstructMenuControlBaseB(&menu->buttonList);
-    ConstructArrayElements(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&menu->list36E4);
-    ConstructArrayElements(menu->sprites37BC, 2, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&menu->list3A9C);
-    ConstructArrayElements(menu->sprites3B74, 2, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&menu->signList);
-    ConstructArrayElements(menu->sign, 1, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
+    ConstructDisplayContainerB(&menu->buttonList);
+    ConstructArrayElements(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&menu->list36E4);
+    ConstructArrayElements(menu->sprites37BC, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&menu->list3A9C);
+    ConstructArrayElements(menu->sprites3B74, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&menu->signList);
+    ConstructArrayElements(menu->sign, 1, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayFade(&menu->fade);
     ConstructEventProc(&menu->scriptPanel);
     menu->sprites.files[0] = 0;
     menu->sprites.files[1] = 0;
-    menu->sprites.palette = 0;
-    menu->sprites.characters = 0;
+    menu->sprites.cells = 0;
+    menu->sprites.animations = 0;
     menu->pictureLoaded = 0;
     menu->pictureFrames = 0;
     menu->zoomBg2 = 0x13E0;

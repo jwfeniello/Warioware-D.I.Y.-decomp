@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CancelTextEntry ov006_021e02d8_usa_point_update
 #define StartDisplayFade target_02012198

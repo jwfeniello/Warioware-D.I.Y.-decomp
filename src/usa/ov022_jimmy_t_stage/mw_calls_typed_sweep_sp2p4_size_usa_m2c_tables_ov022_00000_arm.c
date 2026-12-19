@@ -1,74 +1,68 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_SetUp ov022_021e8608_usa_m2c_tables_sweep_sp2p4_array7_s
 #define LoadScreenTilemap target_02009380
-#define RegisterPaletteFromData target_0200b2f4
-#define RegisterTextureFromData target_0200b3cc
+#define LoadCellBankFromMemory target_0200b2f4
+#define LoadAnimationBankFromMemory target_0200b3cc
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define QueueCanvasToVram target_01ff87cc
-#define LoadTwoResources target_0200136c
-#define CheckFileExistsWhenIdle target_0200604c
+#define SetRomDirectory target_0200136c
+#define LoadScreenSoundGroup target_0200604c
 #define FillTilemapRange target_02008e20
 #define gSound target_020ca010
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/jimmy_t_stage.h"
 
-M2C_UNK InitCanvasSurface();
-M2C_UNK FillCanvas();
-M2C_UNK LoadCanvasCharFileWithFormat();
-M2C_UNK QueueCanvasToVram();
-M2C_UNK LoadTwoResources();
-M2C_UNK CheckFileExistsWhenIdle();
-M2C_UNK FillTilemapRange();
-M2C_UNK LoadScreenTilemap();
-extern M2C_UNK gSound;
-extern M2C_UNK target_021a0b5c;
-extern M2C_UNK target_021ecf68;
-extern M2C_UNK target_021ecf94;
-extern M2C_UNK target_021ed340;
-extern M2C_UNK target_021ed7d4;
-extern M2C_UNK target_0221bf24;
-extern M2C_UNK target_0221c3a0;
-extern M2C_UNK target_0221c63c;
-extern M2C_UNK target_0221c8e0;
-s32 RegisterPaletteFromData();
-s32 RegisterTextureFromData();
+void InitCanvasSurface();
+void FillCanvas();
+void LoadCanvasCharFileWithFormat();
+void QueueCanvasToVram();
+void SetRomDirectory();
+void LoadScreenSoundGroup();
+void FillTilemapRange();
+void LoadScreenTilemap();
+int LoadCellBankFromMemory();
+int LoadAnimationBankFromMemory();
+extern char gJimmyTDirectory[];
+extern char *gJimmyTIntroImageFiles[], *gJimmyTIntroTilemapFiles[], *gJimmyTFrameTilemapFiles[];
+extern u8 gJimmyTBottomSpriteCells[], gJimmyTBottomSpriteAnimations[];
+extern u8 gJimmyTTopSpriteCells[], gJimmyTTopSpriteAnimations[];
 
-void JimmyTStage_SetUp(void *arg0) {
-    s32 var_r9;
-    s32 var_r9_2;
-    s32 var_r9_3;
+/* Hook setUp: loads the pictures of the intro and the tilemaps of all 95
+ * stage frames from the ROM (E/Menu/GPJm), clears BG3 of the top screen,
+ * and loads the two sprite banks, which are in the overlay. Sound group
+ * 0x34 is probably the stage's sounds. */
+void JimmyTStage_SetUp(JimmyTStage *stage) {
+    int i;
+    int j;
+    int k;
 
-    LoadTwoResources(&target_021ed7d4);
-    var_r9 = 0;
+    SetRomDirectory(gJimmyTDirectory);
+    i = 0;
     do {
-        LoadCanvasCharFileWithFormat((var_r9 * 0x28) + (arg0 + 0x4230C), *(u32 *)((u8 *)&target_021ecf94 + ((var_r9 * 4))), 0, 0);
-        var_r9 += 1;
-    } while (var_r9 < 0xB);
-    InitCanvasSurface(arg0 + 0x424C4, 1, 1);
-    FillCanvas(arg0 + 0x424C4, 0);
-    var_r9_2 = 0;
+        LoadCanvasCharFileWithFormat(&stage->introImages[i], gJimmyTIntroImageFiles[i], 0, 0);
+        i += 1;
+    } while (i < JIMMY_INTRO_PICTURES);
+    InitCanvasSurface(&stage->blankImage, 1, 1);
+    FillCanvas(&stage->blankImage, 0);
+    j = 0;
     do {
-        LoadScreenTilemap((var_r9_2 * 0x14) + (arg0 + 0x424EC), *(u32 *)((u8 *)&target_021ecf68 + ((var_r9_2 * 4))), 0, 0);
-        var_r9_2 += 1;
-    } while (var_r9_2 < 0xB);
-    var_r9_3 = 0;
+        LoadScreenTilemap(&stage->introTilemaps[j], gJimmyTIntroTilemapFiles[j], 0, 0);
+        j += 1;
+    } while (j < JIMMY_INTRO_PICTURES);
+    k = 0;
     do {
-        LoadScreenTilemap((var_r9_3 * 0x14) + (arg0 + 0x425C8), *(u32 *)((u8 *)&target_021ed340 + ((var_r9_3 * 4))), 0, 0);
-        var_r9_3 += 1;
-    } while (var_r9_3 < 0x5F);
-    QueueCanvasToVram(arg0 + 0x424C4, 0x27, 0);
-    FillTilemapRange(&target_021a0b5c, 0);
-    M2C_FIELD(arg0, s32 *, 0x422EC) = RegisterPaletteFromData(arg0 + 0x422F4, &target_0221bf24, 0);
-    M2C_FIELD(arg0, s32 *, 0x422F0) = RegisterTextureFromData(arg0 + 0x422F8, &target_0221c3a0, 0);
-    M2C_FIELD(arg0, s32 *, 0x422FC) = RegisterPaletteFromData(arg0 + 0x42304, &target_0221c63c, 0);
-    M2C_FIELD(arg0, s32 *, 0x42300) = RegisterTextureFromData(arg0 + 0x42308, &target_0221c8e0, 0);
-    CheckFileExistsWhenIdle(&gSound, 0x34);
+        LoadScreenTilemap(&stage->frameTilemaps[k], gJimmyTFrameTilemapFiles[k], 0, 0);
+        k += 1;
+    } while (k < JIMMY_FRAMES);
+    QueueCanvasToVram(&stage->blankImage, STAGE_TOP_BG | 3, 0);
+    FillTilemapRange(&gSubBg3, 0);
+    /* These two load a cell bank and an animation bank, not a palette and
+     * a texture (GPJm's NCER and NANR files). */
+    stage->bottomSprites.cellsFile = (void *)LoadCellBankFromMemory(&stage->bottomSprites.cells, gJimmyTBottomSpriteCells, 0);
+    stage->bottomSprites.animationsFile = (void *)LoadAnimationBankFromMemory(&stage->bottomSprites.animations, gJimmyTBottomSpriteAnimations, 0);
+    stage->topSprites.cellsFile = (void *)LoadCellBankFromMemory(&stage->topSprites.cells, gJimmyTTopSpriteCells, 0);
+    stage->topSprites.animationsFile = (void *)LoadAnimationBankFromMemory(&stage->topSprites.animations, gJimmyTTopSpriteAnimations, 0);
+    LoadScreenSoundGroup(&gSound, 0x34);
 }
-

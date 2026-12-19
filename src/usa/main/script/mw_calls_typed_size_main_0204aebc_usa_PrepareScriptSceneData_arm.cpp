@@ -1,27 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PrepareScriptSceneData main_0204aebc_usa_PrepareScriptSceneData
+#define ScriptCmdPrepareWork main_0204aebc_usa_PrepareScriptSceneData
 #define gSaveManager target_021a2d24
-#define SetObjectOrder target_020315fc
-#define ResetAllMicrogameSlots target_0203075c
+#define SetGameObjectOrder target_020315fc
+#define ClearAllWinConditions target_0203075c
 #define ClearObjectRule target_02030520
 #define DeleteObjectArt target_02030328
-#define LoadSaveRecordToBuffer target_0202be60
-#define FreeSaveDataBuffer target_0202b2c0
+#define LoadWholeCreation target_0202be60
+#define FreeSavedCreationCopy target_0202b2c0
 #define InitGameSongPatterns target_020304f0
-#define ClearScriptSceneData target_0202e7e4
+#define ClearGameRules target_0202e7e4
 #define ClearObjectAnimationEntry target_0203039c
 #define AppendAnimationFrame target_0202eed8
 #define ClearGameBackground target_020302c0
 #define ClearAllObjectRules target_0203064c
 #define gSaveWriteRecord target_021cb850
-#define AllocAndLoadSceneBuffer target_0202b26c
-#define IsValidArchiveHeader target_0202da58
+#define KeepSavedCreationCopy target_0202b26c
+#define IsCreationHeaderValid target_0202da58
 #define StartGameBackground target_0202ea58
 #define RemoveRuleActionChecked target_020306b0
 #define RemoveObjectAnimationFrame target_02030404
 #define ResetAllMicrogameObjects target_02030688
 #define ClearAllGameObjects target_020302ec
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define ReadScriptU8 target_0204c6d4
+#define gScriptCommand target_021cc998
 #define gTutorialScript target_021cc990
 /* NAMES END */
 #include "generated/script_command.h"
@@ -30,41 +31,41 @@ extern u8 target_021b5d24[], gSaveManager[], target_021c3d24[],
     target_021a2d5f[], target_021b5d6c[];
 extern int target_021cb860[];
 extern u8 *gSaveWriteRecord;
-void LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int), FreeSaveDataBuffer(u8 *),
-    AllocAndLoadSceneBuffer(u8 *, u8 *, int);
-int IsValidArchiveHeader(u8 *);
+void LoadWholeCreation(u8 *, u8 *, int, int, int), FreeSavedCreationCopy(u8 *),
+    KeepSavedCreationCopy(u8 *, u8 *, int);
+int IsCreationHeaderValid(u8 *);
 void ClearGameBackground(u8 *);
 void StartGameBackground(u8 *);
 void ClearObjectAnimationEntry(u8 *, int, int);
 void AppendAnimationFrame(u8 *, int, int);
 void InitGameSongPatterns(u8 *);
 void ClearObjectRule(u8 *, int, int);
-void ResetAllMicrogameSlots(u8 *);
+void ClearAllWinConditions(u8 *);
 void RemoveRuleActionChecked(u8 *, int, int, int);
 void RemoveObjectAnimationFrame(u8 *, int, int, int);
 void ResetAllMicrogameObjects(u8 *);
 void ClearAllObjectRules(u8 *, int);
 void ClearAllGameObjects(u8 *);
-void ClearScriptSceneData(u8 *);
+void ClearGameRules(u8 *);
 void DeleteObjectArt(u8 *, int);
-void SetObjectOrder(u8 *, int, int);
+void SetGameObjectOrder(u8 *, int, int);
 }
 
-extern "C" int PrepareScriptSceneData(u8 *script) {
-  u8 *command = (u8 *)&target_021cc998;
+extern "C" int ScriptCmdPrepareWork(u8 *script) {
+  u8 *command = (u8 *)&gScriptCommand;
   u8 slot = 0, value = 0;
-  ResolveScriptVariableOperandU8(script, &slot, command + 4);
-  ResolveScriptVariableOperandU8(script, &value, command + 12);
+  ReadScriptU8(script, &slot, command + 4);
+  ReadScriptU8(script, &value, command + 12);
   if (!script[0xd5]) {
     script[0xd5] = 1;
     u8 *const buffer = target_021b5d24;
     target_021cb860[slot] = value;
-    LoadSaveRecordToBuffer(gSaveManager, buffer, slot, 3, value);
-    if (!IsValidArchiveHeader(buffer)) {
-      LoadSaveRecordToBuffer(gSaveManager, buffer, slot, 4, value);
+    LoadWholeCreation(gSaveManager, buffer, slot, 3, value);
+    if (!IsCreationHeaderValid(buffer)) {
+      LoadWholeCreation(gSaveManager, buffer, slot, 4, value);
     }
-    FreeSaveDataBuffer(gSaveManager);
-    AllocAndLoadSceneBuffer(gSaveManager, buffer, slot);
+    FreeSavedCreationCopy(gSaveManager);
+    KeepSavedCreationCopy(gSaveManager, buffer, slot);
     switch (*(int *)(gTutorialScript + 0xd0)) {
     case 0:
       break;
@@ -84,12 +85,12 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
     }
     case 4: {
       ClearObjectRule(buffer, 0, 1);
-      ResetAllMicrogameSlots(buffer);
+      ClearAllWinConditions(buffer);
       break;
     }
     case 5: {
       RemoveRuleActionChecked(buffer, 0, 1, 2);
-      ResetAllMicrogameSlots(buffer);
+      ClearAllWinConditions(buffer);
       break;
     }
     case 7: {
@@ -109,19 +110,19 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
     }
     case 10: {
       ResetAllMicrogameObjects(buffer);
-      ResetAllMicrogameSlots(buffer);
+      ClearAllWinConditions(buffer);
       break;
     }
     case 11: {
       ClearObjectRule(buffer, 0, 2);
       ClearAllObjectRules(buffer, 1);
-      ResetAllMicrogameSlots(buffer);
+      ClearAllWinConditions(buffer);
       break;
     }
     case 12: {
       ClearObjectRule(buffer, 0, 2);
       ClearObjectRule(buffer, 1, 1);
-      ResetAllMicrogameSlots(buffer);
+      ClearAllWinConditions(buffer);
       break;
     }
     case 13: {
@@ -134,27 +135,27 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
       target_021c3d24[0x605] = 0;
       ClearAllGameObjects(buffer);
       InitGameSongPatterns(buffer);
-      ClearScriptSceneData(buffer);
+      ClearGameRules(buffer);
       break;
     }
     case 16: {
       DeleteObjectArt(buffer, 0);
       DeleteObjectArt(buffer, 1);
       DeleteObjectArt(buffer, 2);
-      ClearScriptSceneData(buffer);
+      ClearGameRules(buffer);
       target_021c3d24[0x605] = 1;
       break;
     }
     case 17: {
       InitGameSongPatterns(buffer);
       DeleteObjectArt(buffer, 2);
-      ClearScriptSceneData(buffer);
+      ClearGameRules(buffer);
       target_021c3d24[0x605] = 1;
       break;
     }
     case 18: {
       DeleteObjectArt(buffer, 2);
-      ClearScriptSceneData(buffer);
+      ClearGameRules(buffer);
       target_021c3d24[0x605] = 1;
       break;
     }
@@ -162,37 +163,37 @@ extern "C" int PrepareScriptSceneData(u8 *script) {
       DeleteObjectArt(buffer, 2);
       ClearObjectRule(buffer, 0, 1);
       ClearAllObjectRules(buffer, 2);
-      ResetAllMicrogameSlots(buffer);
-      SetObjectOrder(buffer, 0, 1);
-      SetObjectOrder(buffer, 1, 0);
+      ClearAllWinConditions(buffer);
+      SetGameObjectOrder(buffer, 0, 1);
+      SetGameObjectOrder(buffer, 1, 0);
       break;
     }
     case 20: {
-      ResetAllMicrogameSlots(buffer);
-      SetObjectOrder(buffer, 0, 2);
-      SetObjectOrder(buffer, 1, 1);
-      SetObjectOrder(buffer, 2, 0);
+      ClearAllWinConditions(buffer);
+      SetGameObjectOrder(buffer, 0, 2);
+      SetGameObjectOrder(buffer, 1, 1);
+      SetGameObjectOrder(buffer, 2, 0);
       break;
     }
     case 21: {
-      SetObjectOrder(buffer, 0, 2);
-      SetObjectOrder(buffer, 1, 1);
-      SetObjectOrder(buffer, 2, 0);
+      SetGameObjectOrder(buffer, 0, 2);
+      SetGameObjectOrder(buffer, 1, 1);
+      SetGameObjectOrder(buffer, 2, 0);
       break;
     }
     case 22: {
-      FreeSaveDataBuffer(gSaveManager);
-      LoadSaveRecordToBuffer(gSaveManager, buffer, slot, 4, value);
+      FreeSavedCreationCopy(gSaveManager);
+      LoadWholeCreation(gSaveManager, buffer, slot, 4, value);
       break;
     }
     case 23: {
-      FreeSaveDataBuffer(gSaveManager);
-      LoadSaveRecordToBuffer(gSaveManager, buffer, slot, 4, value);
+      FreeSavedCreationCopy(gSaveManager);
+      LoadWholeCreation(gSaveManager, buffer, slot, 4, value);
       break;
     }
     case 67: {
-      FreeSaveDataBuffer(gSaveManager);
-      LoadSaveRecordToBuffer(gSaveManager, buffer, 0, 7, 0);
+      FreeSavedCreationCopy(gSaveManager);
+      LoadWholeCreation(gSaveManager, buffer, 0, 7, 0);
       target_021b5d24[0x5a] = 0;
       u8 *src = gSaveManager + 0x3b;
       u8 *dst = target_021b5d6c;

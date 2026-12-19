@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenJobEditor ov004_021e9bfc_usa_linear
 #define gEditLock target_021a2c24
@@ -14,7 +13,7 @@ typedef int s32;
 
 extern s32 CloseSceneFileAndWaitDevice(s32, s32);
 extern u32 gEditLock;
-/* data_021a2cd4: byte 0x1C is set before the job editor opens; meaning
+/* gGameApp: byte 0x1C is set before the job editor opens; meaning
  * unknown (comic_home.h reads a counter at +0x18 of it). */
 extern u8 target_021a2cd4[];
 #define UNKNOWN_2CD4_1C 0x1c

@@ -7,7 +7,7 @@
 #define LoadTileResourceAt target_02008fac
 #define ClearMotion target_0200d814
 #define SetWidgetListVisibility target_020116a4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ChangeView target_021e647c
 #define gScreens target_020c94f4
 /* NAMES END */
@@ -33,7 +33,7 @@ void SetControlVisibility(void *, int),
     SetMenuEntryAnimationState(ShopScene *, int, int), QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
     LoadTileResourceAt(u8 *, int, BgLayer *), ClearMotion(u8 *),
     PushShownMotionKeyframe(u8 *, int, int, short, short, int),
-    SetWidgetListVisibility(void *, int), ActivateButtonAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
+    SetWidgetListVisibility(void *, int), ShowButtonStateAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
     ChangeView(ShopScene *, int, int);
 }
 
@@ -96,7 +96,7 @@ extern "C" void SlideToAdjacentBooth(ShopScene *s, MenuSprite *button) {
   SetWidgetListVisibility(&s->categoryList, 0);
   SetControlVisibility(&s->categorySprites[15], 1);
   SetControlVisibility(button, 1);
-  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(s, button, 0, 1, 0);
   s->base.control.flags |= SCENE_CONTROL_LOCKED;
   ChangeView(s, gShopView, 0);
 }

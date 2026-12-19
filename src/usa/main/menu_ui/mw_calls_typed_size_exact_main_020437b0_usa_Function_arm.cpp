@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMessageWindow main_020437b0_usa_Function
+#define DrawMessageWindowFrame target_02043b68
 #define HandleTextColorModeTag target_0200b8a0
 #define gTouchInput target_020c97d8
 #define gKeyInput target_020c975c
-#define GetInputStateByte810 target_020059d8
+#define IsTouchDown target_020059d8
 #define PlaySoundEffect target_02005ba4
 #define ClampByteMax target_02043a90
 #define ReadMessageGlyph target_02042ebc
@@ -22,10 +23,10 @@ typedef unsigned int u32;
 extern "C" {
 extern u8 gTouchInput[];
 extern u8 gKeyInput[];
-int GetInputStateByte810(void *);
+int IsTouchDown(void *);
 void PlaySoundEffect(void *, int);
 /* Redraws the window's frame `width` columns wide (-1: closed). */
-void target_02043b68(MessageWindow *, int width);
+void DrawMessageWindowFrame(MessageWindow *, int width);
 void ClampByteMax(u8 *, int);
 int ReadMessageGlyph(const char *, s8 *, u8 *color, MenuMessageCommand *, void *);
 void HandleTextColorModeTag();
@@ -47,7 +48,7 @@ void UpdateMessageWindow(MessageWindow *window) {
     columns = MESSAGE_WINDOW_WIDE_COLUMNS;
   if (MESSAGE_WINDOW_BITS(window)->stopped)
     return;
-  if (GetInputStateByte810(gTouchInput) != 0 || (*(u32 *)(gKeyInput + 4) & 1)) {
+  if (IsTouchDown(gTouchInput) != 0 || (*(u32 *)(gKeyInput + 4) & 1)) {
     if (!MESSAGE_WINDOW_BITS(window)->paused) {
       MESSAGE_WINDOW_BITS(window)->skip = 1;
     } else {
@@ -69,7 +70,7 @@ void UpdateMessageWindow(MessageWindow *window) {
       return;
     if (window->width >= columns)
       return;
-    target_02043b68(window, window->width);
+    DrawMessageWindowFrame(window, window->width);
     return;
   }
   if ((u32)(flags << 30) >> 31) {
@@ -77,7 +78,7 @@ void UpdateMessageWindow(MessageWindow *window) {
     if (width < columns - 2) {
       window->width = width + MESSAGE_WINDOW_OPEN_STEP;
       ClampByteMax(&window->width, (u8)(columns - 2));
-      target_02043b68(window, window->width);
+      DrawMessageWindowFrame(window, window->width);
       return;
     }
     if ((u32)(flags << 29) >> 31)
@@ -130,7 +131,7 @@ void UpdateMessageWindow(MessageWindow *window) {
     if (width == 0)
       return;
     int n = width - MESSAGE_WINDOW_OPEN_STEP;
-    target_02043b68(window, n <= 0 ? -1 : n);
+    DrawMessageWindowFrame(window, n <= 0 ? -1 : n);
     if (n < 0)
       n = 0;
     if (n > columns - 2)

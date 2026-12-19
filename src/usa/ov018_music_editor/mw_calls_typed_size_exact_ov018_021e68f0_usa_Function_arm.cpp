@@ -8,7 +8,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define AnimatePromptText target_0203956c
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define UpdateTrackSelectorSprite target_021eadfc
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
@@ -26,7 +26,7 @@ extern MusicCallback target_02207820[]; /* member-function table */
 s32 GetMessageString(void *p, int id);
 void AnimatePromptText(void *self, int v, int z);
 void PlaySoundEffect(void *p, int v);
-void ActivateButtonAndPlaySound(void *self, int a, int b, int c, int d);
+void ShowButtonStateAndPlaySound(void *self, int a, int b, int c, int d);
 void ClearMotion(void *p);
 void PushShownMotionKeyframe(void *p, int a, int b, int c, int d, int e);
 void UpdateTrackSelectorSprite(void *self);
@@ -79,7 +79,7 @@ extern "C" void ToggleSoundSubPanel(NoteEditor *editor, int button)
         return;
     }
     if (button != 0)
-        ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+        ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
     if (newBit) {
         if (button != 0) {
             SAY(0x130000);

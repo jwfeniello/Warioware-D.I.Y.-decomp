@@ -1,28 +1,27 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadMenuScreenResource main_02040c04_usa_m2c_sweep_sp2p4_byte
-#define LoadTwoResources target_0200136c
+#define LoadCasePalette main_02040c04_usa_m2c_sweep_sp2p4_byte
+#define SetRomDirectory target_0200136c
 #define AllocDynamicBuffer target_02007994
 #define FreeDynamicBuffer target_020079c0
-#define LoadSceneResourceDefault target_02007a58
+#define LoadPaletteFile target_02007a58
+#define gCaseFiles target_020b803c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- LoadTwoResources();
- AllocDynamicBuffer();
- FreeDynamicBuffer();
- LoadSceneResourceDefault();
-extern M2C_UNK target_020b803c;
-extern M2C_UNK target_020c20f0;
+void SetRomDirectory();
+void AllocDynamicBuffer();
+void FreeDynamicBuffer();
+void LoadPaletteFile();
+extern int gCaseFiles[];      /* the case's files; [1] the palette */
+extern int target_020c20f0;        /* their folder */
+#define CASE_FILE_PALETTE 1
+/* 8 packages' colours of 16, 8 accents of 4, and 16 more. */
+#define CASE_PALETTE_COLORS 0xB0
 
-void LoadMenuScreenResource(void *arg0) {
-    LoadTwoResources(&target_020c20f0);
-    FreeDynamicBuffer(((void *)arg0) + 0xDC);
-    AllocDynamicBuffer(((void *)arg0) + 0xDC, 0xB0);
-    LoadSceneResourceDefault(((void *)arg0) + 0xDC, M2C_FIELD(&target_020b803c, s32 *, 4), 0);
+/* Loads the colours of the packages. */
+void LoadCasePalette(CreationCase *box) {
+    SetRomDirectory(&target_020c20f0);
+    FreeDynamicBuffer(&box->palette);
+    AllocDynamicBuffer(&box->palette, CASE_PALETTE_COLORS);
+    LoadPaletteFile(&box->palette, gCaseFiles[CASE_FILE_PALETTE], 0);
 }
-

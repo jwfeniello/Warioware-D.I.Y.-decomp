@@ -1,86 +1,73 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AlignStageScoreDigits ov026_021eb9d0_usa_AlignStageScoreDigits
+#define PlaceTvScoreDigits ov026_021eb9d0_usa_AlignStageScoreDigits
 #define SetControlVisibility target_0200ea20
 #define SetSpritePosition_021eb9c4 target_021eb9c4
-#define gScreens target_020c94f4
-#define SetSpriteAnimationIndex target_0200aa2c
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" {
-extern u8 gScreens[], target_021a0af8[], target_021a0b48[];
-extern void *target_021ed2e0[], *target_021ed2c8[];
-extern const short target_021ec928[];
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, int),
-    target_021eb9d0(void *), LoadSceneBackgroundCharData(int, void *, int, int),
-    LoadTileResourceAt(void *, int, void *);
-}
-
-extern "C" const short target_021eca24[];
+#include "wwdiy/tv_stage.h"
 
 extern "C" {
-extern const short target_021eca30[];
-void SetSpritePosition_021eb9c4(void *, short, short);
+void SetControlVisibility(StageSprite *sprite, int visible);
+void SetSpritePosition_021eb9c4(StageSprite *sprite, short x, short y);
 }
 
-extern "C" void AlignStageScoreDigits(u8 *s) {
-  if (s[0x43e65]) {
-    SetControlVisibility(s + 0x425e4, 1);
-    SetControlVisibility(s + 0x42754, 0);
-    SetControlVisibility(s + 0x428c4, 0);
-    short y = (short)target_021ec928[(*(int *)(s + 0x43E54))];
-    *(short *)(s + 0x425f8) = 128;
-    *(short *)(s + 0x425fa) = y;
+/* Shows and places the score's digits: centred and without leading zeros,
+ * except on the mirror stage, whose slot machine always shows three. A sample
+ * has the one sprite that says "Sample". */
+extern "C" void PlaceTvScoreDigits(TvStage *stage) {
+  if (stage->isSample) {
+    SetControlVisibility(&stage->scoreDigits[0], 1);
+    SetControlVisibility(&stage->scoreDigits[1], 0);
+    SetControlVisibility(&stage->scoreDigits[2], 0);
+    short y = gTvScoreY[stage->style];
+    stage->scoreDigits[0].x = 128;
+    stage->scoreDigits[0].y = y;
     return;
   }
-  if (*(int *)(s + 0x43e54) != 4) {
-    short shown = *(short *)(s + 0x42724);
-    short zero = target_021eca24[*(int *)(s + 0x43e54)];
+  if (stage->style != TV_STYLE_MIRROR) {
+    short shown = stage->scoreDigits[0].image->sequence;
+    short zero = gTvDigitZero[stage->style];
     if (zero == shown) {
-      SetControlVisibility(s + 0x425e4, 0);
-      short shown = *(short *)(s + 0x42894);
-      short zero = target_021eca24[*(int *)(s + 0x43e54)];
+      SetControlVisibility(&stage->scoreDigits[0], 0);
+      short shown = stage->scoreDigits[1].image->sequence;
+      short zero = gTvDigitZero[stage->style];
       if (zero == shown) {
-        SetControlVisibility(s + 0x42754, 0);
-        SetControlVisibility(s + 0x428c4, 1);
+        SetControlVisibility(&stage->scoreDigits[1], 0);
+        SetControlVisibility(&stage->scoreDigits[2], 1);
         {
-          short y = target_021ec928[*(int *)(s + 0x43e54)], x = 128;
-          *(short *)(s + 272600) = x;
-          *(short *)(s + 272602) = y;
+          short y = gTvScoreY[stage->style], x = 128;
+          stage->scoreDigits[2].x = x;
+          stage->scoreDigits[2].y = y;
         }
         return;
       }
-      SetControlVisibility(s + 0x42754, 1);
+      SetControlVisibility(&stage->scoreDigits[1], 1);
       {
-        short y = target_021ec928[*(int *)(s + 0x43e54)],
-              x = 128 - target_021eca30[*(int *)(s + 0x43e54)] / 2;
-        *(short *)(s + 272232) = x;
-        *(short *)(s + 272234) = y;
+        short y = gTvScoreY[stage->style], x = 128 - gTvDigitSpacing[stage->style] / 2;
+        stage->scoreDigits[1].x = x;
+        stage->scoreDigits[1].y = y;
       }
-      SetControlVisibility(s + 0x428c4, 1);
+      SetControlVisibility(&stage->scoreDigits[2], 1);
       {
-        short y = target_021ec928[*(int *)(s + 0x43e54)],
-              x = 128 + target_021eca30[*(int *)(s + 0x43e54)] / 2;
-        *(short *)(s + 272600) = x;
-        *(short *)(s + 272602) = y;
+        short y = gTvScoreY[stage->style], x = 128 + gTvDigitSpacing[stage->style] / 2;
+        stage->scoreDigits[2].x = x;
+        stage->scoreDigits[2].y = y;
       }
       return;
     }
-    for (int i = 0; i < 3; ++i) {
-      u8 *w = s + 0x425e4 + i * 368;
-      int style = *(int *)(s + 0x43e54);
-      short space = target_021eca30[style], y = target_021ec928[style];
-      SetSpritePosition_021eb9c4(w, (short)(space * (i - 1) + 128), y);
-      SetControlVisibility(w, 1);
+    for (int i = 0; i < TV_SCORE_DIGITS; ++i) {
+      StageSprite *digit = &stage->scoreDigits[i];
+      int style = stage->style;
+      short spacing = gTvDigitSpacing[style], y = gTvScoreY[style];
+      SetSpritePosition_021eb9c4(digit, (short)(spacing * (i - 1) + 128), y);
+      SetControlVisibility(digit, 1);
     }
     return;
   }
-  for (int i = 0; i < 3; ++i) {
-    u8 *w = s + 0x425e4 + i * 368;
-    int style = *(int *)(s + 0x43e54);
-    short space = target_021eca30[style], y = target_021ec928[style];
-    SetSpritePosition_021eb9c4(w, (short)(space * (i - 1) + 128), y);
-    SetControlVisibility(w, 1);
+  for (int i = 0; i < TV_SCORE_DIGITS; ++i) {
+    StageSprite *digit = &stage->scoreDigits[i];
+    int style = stage->style;
+    short spacing = gTvDigitSpacing[style], y = gTvScoreY[style];
+    SetSpritePosition_021eb9c4(digit, (short)(spacing * (i - 1) + 128), y);
+    SetControlVisibility(digit, 1);
   }
 }

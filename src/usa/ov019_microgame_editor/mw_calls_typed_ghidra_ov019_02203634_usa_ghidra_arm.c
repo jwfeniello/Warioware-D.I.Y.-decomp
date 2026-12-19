@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetEditorToolbarOffset ov019_02203634_usa_ghidra
 /* NAMES END */
@@ -30,7 +29,7 @@ short GetEditorToolbarOffset(MicrogameEditor *editor) {
   if (state == EDITOR_RULE_ITEM) {
     return 0;
   }
-  if (state == 2) {
+  if (state == EDITOR_LAYER_ORDER) {
     offset = 0;
   } else {
     offset = SETUP_PANEL_OFFSET;

@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TogglePatternTilingButton ov017_021e935c_usa_recovered_types
 #define DrawSelectionFrame target_021f2d0c
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 /* NAMES END */
@@ -11,7 +10,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 void DrawSelectionFrame(GraphicsEditor *);
-void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, s32, s32, s32);
+void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, s32, s32, s32);
 void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *);
 void target_021f311c(GraphicsEditor *); /* DrawGraphicsCanvasBorder: repeats a 16x16 piece while patternTiled */
@@ -47,6 +46,6 @@ void TogglePatternTilingButton(GraphicsEditor *editor, GraphicsWidget *button) {
     } else {
         off = 0;
     }
-    ActivateButtonAndPlaySound(editor, button, off, 1, offLast);
+    ShowButtonStateAndPlaySound(editor, button, off, 1, offLast);
     AnimatePromptTextFromTable(editor, button, (s32) editor->patternTiled, 0);
 }

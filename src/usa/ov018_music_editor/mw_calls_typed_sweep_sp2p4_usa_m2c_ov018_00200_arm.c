@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SwitchSelectedSoundTrack ov018_021efac8_usa_m2c_sweep_sp2p4_byte
 #define RefreshSoundPatternArrangement_021efb48 ov018_021efb48_usa_m2c_sweep_sp2p4_byte
@@ -9,7 +8,7 @@
 #define PlaySoundEffect target_02005ba4
 #define SetEntryAnimation target_02011960
 #define InitTempoTiming target_020346e8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetPromptLayout target_02038880
 #define RestoreSoundControlGrid target_021f1d08
 #define RefreshArrangementBarImages target_021f3560
@@ -26,7 +25,6 @@
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
 PlaySoundEffect();
@@ -34,7 +32,7 @@ SetControlVisibility();
 SetEntryAnimation();
 InitBlankMusicPattern();
 InitTempoTiming();
-ActivateButtonAndPlaySound();
+ShowButtonStateAndPlaySound();
 SetPromptLayout();
 RestoreSoundControlGrid();
 RefreshArrangementBarImages();
@@ -45,7 +43,7 @@ DoNothing_021f5ba0();
 SetArrangementMode();
 SelectArrangementSlot();
 BuildSoundPatternBeatMasks();
-extern M2C_UNK gMessageBank;
+extern u8 gMessageBank[];
 extern s32 gArrangementSelectedSlot; /* selected arrangement slot */
 extern MusicSong *gMusicSong;
 s32 GetMessageString();
@@ -84,12 +82,13 @@ void RefreshSoundPatternArrangement_021efb48(ArrangementScene *scene) {
     PlaySoundEffect(&scene->soundEffects, 0x24);
 }
 
-/* Button handler: lays out a selection prompt with message 0x160009 and
+/* Button handler: lays out a selection prompt with message 0x160009
+ * ("Track Settings") and
  * restores the sound control grid. */
 /* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov018_usa_120_1_arm.c. */
-void OpenSoundControlSelectionPrompt_021f1c64(ArrangementScene *scene, M2C_UNK button) {
-    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+void OpenSoundControlSelectionPrompt_021f1c64(ArrangementScene *scene, s32 button) {
+    ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     SetPromptLayout(scene, 1, 0, 0x1E, 0x15, 9, 2, 0xC, 2, &scene->images[0],
-                             GetMessageString(&gMessageBank, 0x160009), 0x220, 0, 1, 2, 0xB, 0xC);
+                             GetMessageString(gMessageBank, 0x160009), 0x220, 0, 1, 2, 0xB, 0xC);
     RestoreSoundControlGrid(scene);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define WaitForPendingInterrupts main_0209b5c8_usa_ast
 #define OS_GetIrqDisableFlag target_02094bc4

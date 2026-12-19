@@ -13,7 +13,7 @@
 #define LoadScreenTilemap target_02009380
 #define AdvanceSequenceCounter target_02001c50
 #define PlaySoundEffect target_02005ba4
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
 #define UpdateFallingSceneParticles target_021e24f4
@@ -23,7 +23,7 @@
 #define UpdateStaffTarget target_021e0b74
 #define StartInterpolationReversed target_0200c558
 #define LinearInterpolate target_0200c4b8
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFileToBuffer target_02007a6c
 #define ResetMenuSoundState target_02005f8c
 #define StartDisplayFade target_02012198
@@ -51,7 +51,7 @@ void AdvanceSequenceCounter(StaffSequence *, int);
 TouchPosition *GetTouchPosition(u8 *);
 void SpawnStaffPenTrail(StaffRoll *, int, int);
 void PlaySoundEffect(u8 *, int);
-void PlaySoundEffectAlt(u8 *, int);
+void StopSoundEffect(u8 *, int);
 void SndPlayerSetTrackPan(u8 *, int, int);
 void NNS_SndPlayerSetTrackPitch(u8 *, int, int);
 void UpdateFallingSceneParticles(StaffRoll *);
@@ -72,7 +72,7 @@ void UpdateStaffTarget(StaffRoll *, int);
 void LoadScreenTilemap(BgLayer *, u8 *, int, int);
 int StartInterpolationReversed(int, int, int, int, int);
 int LinearInterpolate(int, int, int, int, int);
-int GetSpriteShapeSizeIndex(int);
+int GetPaletteIndexForTarget(int);
 void LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int);
 void ResetMenuSoundState(u8 *, int);
 void StartDisplayFade(void *, int, int, int, int);
@@ -176,7 +176,7 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
         scene->touchY = y;
     } else {
         if (scene->touchX != -1)
-            PlaySoundEffectAlt(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_STOP);
+            StopSoundEffect(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_STOP);
         scene->touchX = -1;
         scene->touchY = -1;
     }
@@ -341,7 +341,7 @@ extern "C" void UpdateStaffRoll(StaffRoll *scene)
             palette = 11;
         else if (y >= STAFF_FX(32))
             palette = 12;
-        int buffer = GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
+        int buffer = GetPaletteIndexForTarget(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
         LoadPaletteFileToBuffer(&gPalettes[buffer], target_021e637c,
                                  ENDING_PALETTE_SLOT * ENDING_PALETTE_BYTES, palette << 5, ENDING_PALETTE_BYTES);
         if (scene->endingStep == STAFF_ENDING_WAIT && TIME > STAFF_BOARD_TIME) {

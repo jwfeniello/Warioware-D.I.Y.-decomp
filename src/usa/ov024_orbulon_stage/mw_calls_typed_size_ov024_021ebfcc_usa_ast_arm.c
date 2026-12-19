@@ -1,99 +1,64 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_OnRoundStart ov024_021ebfcc_usa_ast
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClearMotion target_0200d814
 #define SetPlayMusicTempo target_021e41c4
 #define SetTrackTempoAndPitch target_021e42ec
-#define gPlayTempo target_020c0b70
-#define GetSceneActorPositionIndex target_021ef6ec
+#define GetOrbulonRocketAnimation target_021ef6ec
 #define _s32_div_f target_020b3f68
+#define gPlayTempo target_020c0b70
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/orbulon_stage.h"
 
-M2C_UNK PlaySoundIfEnabled();
-M2C_UNK PlaySoundEffect();
-M2C_UNK PlaySoundEffectAlt();
-M2C_UNK SetSpriteAnimationIndex();
-M2C_UNK ClearMotion();
-M2C_UNK SetControlVisibility();
-M2C_UNK SetPlayMusicTempo();
-M2C_UNK SetTrackTempoAndPitch();
-extern M2C_UNK gScreens;
-extern s32 gPlayTempo;
-s16 GetSceneActorPositionIndex();
-s32 _s32_div_f();
+int PlaySoundIfEnabled();
+int PlaySoundEffect();
+int StopSoundEffect();
+int SetSpriteAnimationIndex();
+int ClearMotion();
+int SetControlVisibility();
+int SetPlayMusicTempo();
+int SetTrackTempoAndPitch();
+short GetOrbulonRocketAnimation();
+int _s32_div_f();
 
-void OrbulonStage_OnRoundStart(void *arg0)
+/* A round starts: the rocket settles at the tempo's speed, everything that
+ * flew around it is hidden, the music starts, and the sky is about to
+ * scroll 170 pixels. */
+void OrbulonStage_OnRoundStart(OrbulonStage *stage)
 {
-  struct ObjectArray_arg0_44188_170_2
-  {
-    u8 before[278920];
-    u8 items[2][368];
-  };
-  struct ObjectArray_arg0_438e8_170_4
-  {
-    u8 before[276712];
-    u8 items[4][368];
-  };
-  s32 temp_r0;
-  s32 temp_r3;
-  s32 var_r7;
-  s32 var_r7_2;
-  s32 var_r8;
-  void *temp_r1;
-  void *temp_r9;
-  SetSpriteAnimationIndex(arg0 + 0x43280, GetSceneActorPositionIndex(arg0, *((s32 *) (((u8 *) arg0) + 0x411F4)), 5));
-  *((s32 *) (((u8 *) arg0) + 0x432B4)) = _s32_div_f(gPlayTempo << 0xC, 0x78);
-  var_r7 = 0;
-  do
-  {
-    SetControlVisibility((void *) ((s32) ((struct ObjectArray_arg0_438e8_170_4 *) arg0)->items[var_r7]), 0);
-    var_r7 += 1;
-  }
-  while (var_r7 < 4);
-  SetControlVisibility(arg0 + 0x44468, 0);
-  var_r7_2 = 0;
-  do
-  {
-    SetControlVisibility((void *) ((s32) ((struct ObjectArray_arg0_44188_170_2 *) arg0)->items[var_r7_2]), 0);
-    var_r7_2 += 1;
-  }
-  while (var_r7_2 < 2);
-  var_r8 = 0;
-  do
-  {
-    temp_r0 = var_r8 * 0x170;
-    temp_r1 = arg0 + temp_r0;
-    temp_r9 = (arg0 + 0x43328) + temp_r0;
-    *((s16 *) (((u8 *) temp_r1) + 0x4333C)) = 0;
-    *((s16 *) (((u8 *) temp_r1) + 0x4333E)) = 0;
-    ClearMotion(temp_r9 + 0x24);
-    SetControlVisibility((arg0 + 0x43328) + temp_r0, 0);
-    var_r8 += 1;
-  }
-  while (var_r8 < 2);
-  SetControlVisibility(arg0 + 0x445D8, 0);
-  PlaySoundEffectAlt(arg0 + 0x411C8, 1);
-  PlaySoundIfEnabled(arg0 + 0x411C8, 0x1FB);
-  SetPlayMusicTempo(arg0);
-  *((s32 *) (((u8 *) (&gScreens)) + 0x68)) = 1;
-  *((s32 *) (((u8 *) (&gScreens)) + 0x6C)) = 1;
-  *((s32 *) (((u8 *) (&gScreens)) + 0x190)) = 1;
-  *((s32 *) (((u8 *) (&gScreens)) + 0x194)) = 1;
-  temp_r3 = *((s32 *) (((u8 *) arg0) + 0x44748));
-  *((s32 *) (((u8 *) arg0) + 0x4474C)) = temp_r3;
-  *((s32 *) (((u8 *) arg0) + 0x44750)) = (s32) (temp_r3 + 0xAA000);
-  PlaySoundEffect(arg0 + 0x462FC, 0x246);
-  SetTrackTempoAndPitch(arg0, arg0 + 0x462FC);
+    int scroll;
+    int i;
+    int j;
+    SceneSprite *part;
+    SetSpriteAnimationIndex(stage->rocket.image,
+                            GetOrbulonRocketAnimation(stage, stage->play.lives,
+                                                       ORBULON_POSE_SETTLES));
+    SPRITE_SPEED(&stage->rocket) = _s32_div_f(gPlayTempo << 12, PLAY_TEMPO_BASE);
+    for (i = 0; i < 4; i++)
+        SetControlVisibility(&stage->boosters[i], 0);
+    SetControlVisibility(&stage->caption, 0);
+    for (i = 0; i < 2; i++)
+        SetControlVisibility(&stage->flames[i], 0);
+    for (j = 0; j < 2; j++) {
+        stage->loosePart[j].x = 0;
+        stage->loosePart[j].y = 0;
+        part = &stage->loosePart[j];
+        ClearMotion(part->motion);
+        SetControlVisibility(&stage->loosePart[j], 0);
+    }
+    SetControlVisibility(&stage->ticker, 0);
+    StopSoundEffect(stage->play.music, 1);
+    PlaySoundIfEnabled(stage->play.music, ORBULON_MUSIC_ROUND);
+    SetPlayMusicTempo(stage);
+    STAGE_SET_BG_PRIORITIES();
+    scroll = stage->skyScroll;
+    stage->skyScrollFrom = scroll;
+    stage->skyScrollTo = scroll + ORBULON_PIXELS(170);
+    PlaySoundEffect(stage->sound, ORBULON_SOUND_ROUND);
+    SetTrackTempoAndPitch(stage, stage->sound);
 }
-

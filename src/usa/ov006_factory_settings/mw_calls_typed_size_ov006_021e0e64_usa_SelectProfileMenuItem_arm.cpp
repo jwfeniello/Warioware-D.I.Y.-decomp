@@ -4,18 +4,18 @@
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetMessageWindowText target_02043ae4
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 void SetEntryAnimation(FactorySprite *, int, int), SetMessageWindowText(void *, int),
-    SetControlVisibility(void *, int), MoveSpriteToObjectPos(FactorySprite *, FactorySprite *, int, int);
+    SetControlVisibility(void *, int), MoveDisplayObjectToObject(FactorySprite *, FactorySprite *, int, int);
 }
 /* The lock bit of a sprite's flags as a bit-field: the retail code stores
  * it with a bit-field insert, which FactorySprite.flags |= ... does not
@@ -41,9 +41,9 @@ extern "C" void SelectFactoryMenuItem(FactoryScene *scene, int index) {
     SetMessageWindowText(scene->base.messageWindow,
                     GetMessageString(gMessageBank, FACTORY_MSG_ITEM_HELP + index));
     SetControlVisibility(&scene->menuItems[FACTORY_MENU_CURSOR], 1);
-    MoveSpriteToObjectPos(&scene->menuItems[FACTORY_MENU_CURSOR], &scene->menuItems[scene->menuItem], 8,
+    MoveDisplayObjectToObject(&scene->menuItems[FACTORY_MENU_CURSOR], &scene->menuItems[scene->menuItem], 8,
                     4);
-    ActivateButtonAndPlaySound(scene, &scene->menuItems[FACTORY_MENU_CURSOR], 0, scene->menuItem, 0);
+    ShowButtonStateAndPlaySound(scene, &scene->menuItems[FACTORY_MENU_CURSOR], 0, scene->menuItem, 0);
     ((LockView *)scene->menuItems)[scene->menuItem].locked = 1;
     SetEntryAnimation(&scene->menuItems[scene->menuItem], 0, 1);
   } else

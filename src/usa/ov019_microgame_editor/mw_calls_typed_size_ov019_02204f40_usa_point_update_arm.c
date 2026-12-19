@@ -1,7 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SlidePreviewPanelDown ov019_02204f40_usa_point_update
 #define PushShownMotionKeyframe target_0200d75c
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define ClearMotion target_0200d814
 /* NAMES END */
 /* WarioWare D.I.Y., ARM946E-S. */
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
 /* The editor's member callbacks (8 bytes each). */
-extern EditorCallback target_0220b5e0[];
+extern EditorCallback gMicrogameEditorCallbacks[];
 /* Adds a key frame to a motion record: at frame `time` the control is at
  * (x, y). The last argument is probably the easing. */
 void PushShownMotionKeyframe(unsigned char *motion, u8 time, s32, s32 x, s32 y, s32);
@@ -34,8 +34,8 @@ void SlidePreviewPanelDown(MicrogameEditor *editor) {
     PushShownMotionKeyframe(editor->previewPanel.animation, 0x14U, -1, -0xC, 147, 2);
     {
         EditorCallback callback;
-        callback.words[0] = target_0220b5e0[PANEL_DOWN_CALLBACK].words[0];
-        callback.words[1] = target_0220b5e0[PANEL_DOWN_CALLBACK].words[1] - THIS_ADJUSTMENT;
+        callback.words[0] = gMicrogameEditorCallbacks[PANEL_DOWN_CALLBACK].words[0];
+        callback.words[1] = gMicrogameEditorCallbacks[PANEL_DOWN_CALLBACK].words[1] - THIS_ADJUSTMENT;
         editor->previewPanel.onFinish = callback;
     }
     if ((u8)editor->pad2B854 == 0) {

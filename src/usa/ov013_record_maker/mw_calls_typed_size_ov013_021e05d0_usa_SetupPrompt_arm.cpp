@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OnRecordShipButton ov013_021e05d0_usa_SetupPrompt
 #define gNoCallback target_020bfc00
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -16,7 +16,7 @@ extern MemberCallbackRecord gRecordHomeHandlers[];
 /* The Ship button: asks "Ship it?"; yes goes on to
  * HOME_HANDLER_SHIP_CONFIRMED. */
 extern "C" void OnRecordShipButton(RecordHome *home, RecordHomeSprite *button) {
-  ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
   SizePromptToText((u8 *)home, home->windowFrame,
                   GetMessageString(gMessageBank, RECORD_HOME_MSG_SHIP), HOME_PROMPT_FIRST_TILE, 1,
                   HOME_PROMPT_OPEN_SOUND, HOME_PROMPT_CLOSE_SOUND, HOME_PROMPT_PADDING);

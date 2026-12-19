@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetTransferMenuSelection ov005_021f8ae4_usa_nested
 #define SetTransferMenuAction target_021f8598

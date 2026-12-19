@@ -1,211 +1,128 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_PrepareSession ov023_021e9844_usa_InitializeStageActorWidgets
-#define SetSpriteAnimParams target_020118bc
 #define AddDisplayChild target_02010eb0
-#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define SetSpriteAnimationIndex target_0200aa2c
 #define LoadPaletteFromBuffer target_02007b0c
-#define gOamSystem target_021a0b70
+#define SetSpriteAnimationIndex target_0200aa2c
+#define gScreens target_020c94f4
 #define QueueObjCharData target_0200b1c0
+#define gOamSystem target_021a0b70
+#define RemoveAshleyIntroSprites target_021ed56c
+#define StopSoundEffect target_02005bb0
 #define SetSpritePosition_021e920c target_021e920c
-#define PlaySoundEffectAlt target_02005bb0
-#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
-#define ApplySceneLayerStep_021ed69c target_021ed69c
-#define InitStageActorWidget target_021ed56c
-#define gPlayMaxLives target_021a2c44
-#define gPlayTempo target_020c0b70
-#define SetAnimationIfChanged target_0200aa6c
-#define PlaySoundIfEnabled target_02005b84
-#define SetPlayMusicTempo target_021e41c4
-#define PlaySoundEffect target_02005ba4
-#define SetTrackTempoAndPitch target_021e42ec
-#define ClearMotion target_0200d814
-#define PushShownMotionKeyframe target_0200d75c
-#define _s32_div_f target_020b3f68
-#define LoadTwoResources target_0200136c
-#define SetSceneLayerParams target_02008ddc
-#define ApplyStageBackgroundCue target_021edba4
-#define ApplySceneTileLayerStep target_021ed9a8
-#define LoadSceneResourceDefault target_02007a58
-#define QueueObjCharFile target_0200b0d8
-#define ApplySceneLayerStep_021edde4 target_021edde4
+#define ShowAshleySceneryStep target_021ed7c4
+#define ShowAshleyFigureStep target_021ed69c
 /* NAMES END */
-typedef unsigned char u8;
-struct Widget {
-  u8 padding[20];
-  short x, y;
-  u8 middle[176], image[52];
-  int speed;
-  u8 tail[112];
-};
-extern "C" {
-extern int gPlayMaxLives, gPlayTempo;
-extern u8 gScreens[], target_021ee920[], target_021ee5e8[];
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
-    SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
-    PlaySoundEffectAlt(u8 *, int), PlaySoundIfEnabled(u8 *, int),
-    SetPlayMusicTempo(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
-    ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
-    SetTrackTempoAndPitch(u8 *, u8 *);
-}
-extern "C" {
-extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
-}
-extern "C" {
-extern u8 target_021ee330[], target_021ee3b4[];
-void ClearMotion(void *),
-    PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
-int _s32_div_f(int, int);
-}
-extern "C" {
-extern u8 target_021f03f4[], target_021a0af8[], target_021eeb1c[],
-    target_021ee264[], gPalettes[], target_021f0420[], gOamSystem[],
-    target_021f0430[];
-void LoadTwoResources(void *), SetSceneLayerParams(void *, int, int),
-    ApplyStageBackgroundCue(void *, int, void *, int),
-    ApplySceneTileLayerStep(void *, int, void *, int),
-    LoadSceneResourceDefault(void *, void *, int),
-    QueueObjCharFile(void *, int, void *, int, int),
-    SetSpriteAnimParams(void *, int, int, int), AddDisplayChild(void *, void *);
-int GetSpriteShapeSizeIndex(int);
-}
-extern "C" {
-extern u8 target_021ee0b0[], target_021ee854[], target_021f0d50[],
-    target_02215d3c[], target_021ee4c8[], target_021ee708[];
-void ApplySceneLayerStep_021edde4(void *, int, void *, int),
-    LoadPaletteFromBuffer(void *, void *, int),
-    QueueObjCharData(void *, int, void *, int, int);
-}
-extern "C" {
-extern u8 target_0221957c[], target_021f0440[];
-extern short target_021eee26[], target_021eee20[];
-void InitStageActorWidget(void *);
-}
+#include "wwdiy/ashley_stage.h"
 
-extern "C" void AshleyStage_PrepareSession(u8 *s) {
-  InitStageActorWidget(s);
-  (*(int *)(s + 0x45004)) = -1;
-  (*(int *)(s + 0x45008)) = -1;
-  PlaySoundEffectAlt(s + 0x46060, 1);
-  (*(int *)(gScreens + 0x10)) =
-      (int)((*(int *)(gScreens + 0x10)) | 2);
-  (*(int *)(gScreens + 0x138)) =
-      (int)((*(int *)(gScreens + 0x138)) | 2);
-  (*(int *)(gScreens + 0xC4)) = 0;
-  (*(int *)(gScreens + 0x118)) = 2;
-  (*(int *)(gScreens + 0x11C)) = 0x16;
-  (*(int *)(gScreens + 0x12C)) = 0;
-  (*(int *)(gScreens + 0x240)) = 2;
-  (*(int *)(gScreens + 0x244)) = 0x16;
-  (*(int *)(gScreens + 0x254)) = 0;
-  QueueObjCharData(gOamSystem, 0x10, target_02215d3c, 0, 1U);
-  QueueObjCharData(gOamSystem, 0x20, target_0221957c, 0, 1U);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
-                  target_021f0440, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
-                  target_021f0440, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
-                  target_021f0d50, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes),
-                  target_021f0d50, 0);
-  **(short **)(gPalettes + 12 * GetSpriteShapeSizeIndex(0x14) + 4) = 0;
 
-  **(short **)(gPalettes + 12 * GetSpriteShapeSizeIndex(0x24) + 4) = 0;
-  for (int i = 0; i < 3; i++) {
-    u8 *w = s + 0x43344 + i * 368;
-    SetSpriteAnimParams(w, *(int *)(s + 0x42314), *(int *)(s + 0x42318), 0);
-    *(short *)(s + i * 368 + 0x434b0) = 40;
-    SetSpriteAnimationIndex(w + 200, 1);
-    SetSpritePosition_021e920c((Widget *)w, target_021eee26[i], target_021eee20[i]);
+
+// The stage as it stands before a session (StartPlaySession): loads the
+// palettes and sprite graphics of the session and places every sprite,
+// most of them hidden.
+extern "C" void AshleyStage_PrepareSession(AshleyStage *stage) {
+  RemoveAshleyIntroSprites(stage);
+  stage->shownMainBg2 = ASHLEY_NO_PICTURE;
+  stage->shownSubBg2 = ASHLEY_NO_PICTURE;
+  StopSoundEffect(stage->sound, 1);
+  // Through volatile: the original does one after the other.
+  gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG1;
+  gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG1;
+  gScreens[SCREEN_MAIN].bgScroll[2][SCROLL_X] = 0;
+  STAGE_SET_BRIGHTNESS(0);
+  QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyMainSpriteTiles, 0, 1U);
+  QueueObjCharData(&gOamSystem, GRAPHICS_SUB_ENGINE, gAshleySubSpriteTiles, 0, 1U);
+  LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_BG), gAshleyBgPalette, 0);
+  LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_SUB_BG), gAshleyBgPalette, 0);
+  LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_OBJ), gAshleySpritePalette, 0);
+  LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_SUB_OBJ), gAshleySpritePalette, 0);
+  PaletteBuffer *mainPalette = STAGE_PALETTE(TARGET_MAIN_BG);
+  *mainPalette->colors = 0;
+  PaletteBuffer *subPalette = STAGE_PALETTE(TARGET_SUB_BG);
+  *subPalette->colors = 0;
+  for (int i = 0; i < STAGE_SCORE_DIGITS; i++) {
+    SceneSprite *digit = &stage->scoreDigits[i];
+    STAGE_USE_SPRITES(digit, stage->subSprites);
+    stage->scoreDigits[i].target = SPRITE_TOP_SCREEN;
+    SetSpriteAnimationIndex(digit->image, ASHLEY_SUB_DIGIT_0);
+    SetSpritePosition_021e920c(digit, gAshleyDigitX[i], gAshleyDigitY[i]);
   }
-  for (int i = 0; i < 4; i++) {
-    u8 *w = s + 0x43794 + i * 368;
-    SetSpriteAnimParams(w, *(int *)(s + 0x42314), *(int *)(s + 0x42318), 0);
-    *(short *)(s + i * 368 + 0x43900) = 40;
-    SetSpriteAnimationIndex(w + 200, 11);
+  for (int i = 0; i < STAGE_MAX_LIVES; i++) {
+    SceneSprite *book = &stage->books[i];
+    STAGE_USE_SPRITES(book, stage->subSprites);
+    stage->books[i].target = SPRITE_TOP_SCREEN;
+    SetSpriteAnimationIndex(book->image, ASHLEY_SUB_BOOK);
   }
-  SetSpriteAnimParams(s + 0x44D24, (*(int *)(s + 0x42304)), (*(int *)(s + 0x42308)),
-                  0);
-  (*(short *)(s + 0x44E90)) = 0x18;
-  SetSpriteAnimParams(s + 0x44E94, (*(int *)(s + 0x42304)), (*(int *)(s + 0x42308)),
-                  0);
-  (*(short *)(s + 0x45000)) = 0x18;
-  (*(short *)(s + 0x44EA8)) = 0xB1;
-  (*(short *)(s + 0x44EAA)) = 0x89;
-  SetSpriteAnimationIndex(s + 0x44F5C, 0xA);
+  STAGE_USE_SPRITES(&stage->ashleyHead, stage->mainSprites);
+  stage->ashleyHead.target = SPRITE_BOTTOM_SCREEN;
+  STAGE_USE_SPRITES(&stage->red, stage->mainSprites);
+  stage->red.target = SPRITE_BOTTOM_SCREEN;
+  stage->red.x = ASHLEY_RED_X;
+  stage->red.y = ASHLEY_RED_Y;
+  SetSpriteAnimationIndex(stage->red.image, ASHLEY_MAIN_RED_GREY);
   for (int i = 0; i < 4; i++) {
-    u8 *w = s + 0x44314 + i * 368;
+    SceneSprite *extra = &stage->extras[i];
     if (i == 3) {
-      SetSpriteAnimParams(w, *(int *)(s + 0x42314), *(int *)(s + 0x42318), 0);
+      STAGE_USE_SPRITES(extra, stage->subSprites);
     } else {
-      SetSpriteAnimParams(w, *(int *)(s + 0x42304), *(int *)(s + 0x42308), 0);
+      STAGE_USE_SPRITES(extra, stage->mainSprites);
     }
-    *(short *)(s + i * 368 + 0x44480) = 24;
-    SetControlVisibility(w, 0);
+    stage->extras[i].target = SPRITE_BOTTOM_SCREEN;
+    SetControlVisibility(extra, 0);
   }
-  SetSpriteAnimParams(s + 0x43D54, (*(int *)(s + 0x42304)), (*(int *)(s + 0x42308)),
-                  0);
-  (*(short *)(s + 0x43EC0)) = 0x18;
-  SetControlVisibility(s + 0x43D54, 0);
+  STAGE_USE_SPRITES(&stage->caption, stage->mainSprites);
+  stage->caption.target = SPRITE_BOTTOM_SCREEN;
+  SetControlVisibility(&stage->caption, 0);
   for (int i = 0; i < 3; i++) {
-    u8 *w = s + 0x43ec4 + i * 368;
-    SetSpriteAnimParams(w, *(int *)(s + 0x42304), *(int *)(s + 0x42308), 0);
-    *(short *)(s + i * 368 + 0x44030) = 24;
-    SetControlVisibility(w, 0);
+    SceneSprite *copy = &stage->captionTrail[i];
+    STAGE_USE_SPRITES(copy, stage->mainSprites);
+    stage->captionTrail[i].target = SPRITE_BOTTOM_SCREEN;
+    SetControlVisibility(copy, 0);
   }
-  for (int i = 0; i < 3; i++) {
-    u8 *w = s + 0x448d4 + i * 368;
-    SetSpriteAnimParams(w, *(int *)(s + 0x42314), *(int *)(s + 0x42318), 0);
-    *(short *)(s + i * 368 + 0x44a40) = 40;
-    SetSpriteAnimationIndex(w + 200, 16);
-    SetControlVisibility(w, 0);
+  for (int i = 0; i < ASHLEY_STARS; i++) {
+    SceneSprite *star = &stage->stars[i];
+    STAGE_USE_SPRITES(star, stage->subSprites);
+    stage->stars[i].target = SPRITE_TOP_SCREEN;
+    SetSpriteAnimationIndex(star->image, ASHLEY_SUB_STAR);
+    SetControlVisibility(star, 0);
   }
-  for (int i = 0; i < 3; i++)
-    AddDisplayChild(s + 0x2704, s + 0x448d4 + i * 368);
-  for (int i = 0; i < 3; i++)
-    AddDisplayChild(s + 0x2704, s + 0x43344 + i * 368);
+  for (int i = 0; i < ASHLEY_STARS; i++)
+    AddDisplayChild(&stage->play.stepList, &stage->stars[i]);
+  for (int i = 0; i < STAGE_SCORE_DIGITS; i++)
+    AddDisplayChild(&stage->play.stepList, &stage->scoreDigits[i]);
+  for (int i = 0; i < STAGE_MAX_LIVES; i++)
+    AddDisplayChild(&stage->play.stepList, &stage->books[i]);
+  AddDisplayChild(&stage->play.stepList, &stage->ashleyHead);
+  AddDisplayChild(&stage->play.stepList, &stage->red);
   for (int i = 0; i < 4; i++)
-    AddDisplayChild(s + 0x2704, s + 0x43794 + i * 368);
-  AddDisplayChild(s + 0x2704, s + 0x44d24);
-  AddDisplayChild(s + 0x2704, s + 0x44e94);
-  for (int i = 0; i < 4; i++)
-    AddDisplayChild(s + 0x2704, s + 0x44314 + i * 368);
+    AddDisplayChild(&stage->play.stepList, &stage->extras[i]);
   for (int i = 2; i >= 0; i--)
-    AddDisplayChild(s + 0x2704, s + 0x43ec4 + i * 368);
-  AddDisplayChild(s + 0x2704, s + 0x43d54);
-  SetSpriteAnimParams(s + 0x45790, (*(int *)(s + 0x42304)), (*(int *)(s + 0x42308)),
-                  0);
-  (*(short *)(s + 0x458FC)) = 0x18;
-  SetControlVisibility(s + 0x45790, 0);
-  AddDisplayChild(s + 0x2704, s + 0x45790);
-  SetSpriteAnimParams(s + 0x45900, (*(int *)(s + 0x42324)), (*(int *)(s + 0x42328)),
-                  0);
-  (*(short *)(s + 0x45A6C)) = 0x18;
-  SetControlVisibility(s + 0x45900, 0);
-  SetSpriteAnimParams(s + 0x45BE0, (*(int *)(s + 0x42324)), (*(int *)(s + 0x42328)),
-                  0);
-  (*(short *)(s + 0x45D4C)) = 0x18;
-  SetControlVisibility(s + 0x45BE0, 0);
-  SetSpriteAnimParams(s + 0x45D50, (*(int *)(s + 0x42324)), (*(int *)(s + 0x42328)),
-                  0);
-  (*(short *)(s + 0x45EBC)) = 0x18;
-  SetControlVisibility(s + 0x45D50, 0);
-  SetSpriteAnimParams(s + 0x45A70, (*(int *)(s + 0x42324)), (*(int *)(s + 0x42328)),
-                  0);
-  (*(short *)(s + 0x45BDC)) = 0x18;
-  SetControlVisibility(s + 0x45A70, 0);
-  SetSpriteAnimParams(s + 0x45EC0, (*(int *)(s + 0x42324)), (*(int *)(s + 0x42328)),
-                  0);
-  (*(short *)(s + 0x4602C)) = 0x18;
-  SetControlVisibility(s + 0x45EC0, 0);
-  AddDisplayChild(s + 0x2704, s + 0x45900);
-  AddDisplayChild(s + 0x2704, s + 0x45be0);
-  AddDisplayChild(s + 0x2704, s + 0x45d50);
-  AddDisplayChild(s + 0x2704, s + 0x45a70);
-  AddDisplayChild(s + 0x2704, s + 0x45ec0);
-  ApplySceneLayerStep_021ed7c4(s, 0, target_021ee4c8, 0xC);
-  ApplySceneLayerStep_021ed69c(s, 0, target_021ee708, 0xD);
+    AddDisplayChild(&stage->play.stepList, &stage->captionTrail[i]);
+  AddDisplayChild(&stage->play.stepList, &stage->caption);
+  STAGE_USE_SPRITES(&stage->name, stage->mainSprites);
+  stage->name.target = SPRITE_BOTTOM_SCREEN;
+  SetControlVisibility(&stage->name, 0);
+  AddDisplayChild(&stage->play.stepList, &stage->name);
+  STAGE_USE_SPRITES(&stage->boutiqueArms, stage->boutiqueSprites);
+  stage->boutiqueArms.target = SPRITE_BOTTOM_SCREEN;
+  SetControlVisibility(&stage->boutiqueArms, 0);
+  STAGE_USE_SPRITES(&stage->mask, stage->boutiqueSprites);
+  stage->mask.target = SPRITE_BOTTOM_SCREEN;
+  SetControlVisibility(&stage->mask, 0);
+  STAGE_USE_SPRITES(&stage->oldMask, stage->boutiqueSprites);
+  stage->oldMask.target = SPRITE_BOTTOM_SCREEN;
+  SetControlVisibility(&stage->oldMask, 0);
+  STAGE_USE_SPRITES(&stage->boutiqueHands, stage->boutiqueSprites);
+  stage->boutiqueHands.target = SPRITE_BOTTOM_SCREEN;
+  SetControlVisibility(&stage->boutiqueHands, 0);
+  STAGE_USE_SPRITES(&stage->boutiqueRed, stage->boutiqueSprites);
+  stage->boutiqueRed.target = SPRITE_BOTTOM_SCREEN;
+  SetControlVisibility(&stage->boutiqueRed, 0);
+  AddDisplayChild(&stage->play.stepList, &stage->boutiqueArms);
+  AddDisplayChild(&stage->play.stepList, &stage->mask);
+  AddDisplayChild(&stage->play.stepList, &stage->oldMask);
+  AddDisplayChild(&stage->play.stepList, &stage->boutiqueHands);
+  AddDisplayChild(&stage->play.stepList, &stage->boutiqueRed);
+  ShowAshleySceneryStep(stage, 0, gAshleyIdleScenery, ASHLEY_IDLE_SCENERY_STEPS);
+  ShowAshleyFigureStep(stage, 0, gAshleyIdleFigure, ASHLEY_IDLE_FIGURE_STEPS);
 }

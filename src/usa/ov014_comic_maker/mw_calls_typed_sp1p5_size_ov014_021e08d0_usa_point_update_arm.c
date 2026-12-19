@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMotionDelay target_0200f274
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/comic_home.h"
 typedef int s32;
@@ -11,14 +10,14 @@ typedef unsigned char u8;
 typedef struct Callback { s32 function, adjust; } Callback;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 extern s32 StartMotionDelay();
-extern s32 ActivateButtonAndPlaySound();
+extern s32 ShowButtonStateAndPlaySound();
 
 /* The copy buttons' Cancel (COMIC_CB_PRESS_CANCEL_COPY, proposed
  * PressCancelCopy): locks the scene's control and ends copying when its
  * animation ends (COMIC_CB_END_COPY); the prompt background's widget is
  * switched off. */
 void ov014_021e08d0_usa_point_update(ComicHome *home, MenuSprite *button) {
-    ActivateButtonAndPlaySound(home, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(home, button, 0, 1, 0);
     StartMotionDelay(&home->base.control, COMIC_CONTROL_FRAMES);
     {
         Callback onDone;

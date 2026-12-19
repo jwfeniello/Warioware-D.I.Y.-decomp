@@ -1,7 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TableMapSafe2 target_0204feec
+/* NAMES END */
 typedef unsigned int u32;
 
-extern int target_0204feec();
+extern int TableMapSafe2();
 
 int  main_0206723c_usa_typed(void **a1, void *a2, int a3, int *a4)
 {
@@ -12,6 +14,6 @@ int  main_0206723c_usa_typed(void **a1, void *a2, int a3, int *a4)
   v6[1] = a2;
   v6[2] = a3;
   v6[0] = a1;
-  return target_0204feec(v4[370], 0x02067220u, (int)v6, (int)v4) == 0;
+  return TableMapSafe2(v4[370], 0x02067220u, (int)v6, (int)v4) == 0;
 }
 

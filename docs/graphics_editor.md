@@ -3,7 +3,7 @@
 ov017 holds the two scene objects of the graphics editor:
 
 - **Paint screen** (`GraphicsEditor`, at least 0x23E60 bytes): built by
-  `ConstructSceneWidgetArrays` (021de4e0), destroyed by
+  `ConstructGraphicsEditorPaintScene` (021de4e0), destroyed by
   `DestructGraphicsEditorScene_021df070`; functions 021de4e0-021f662c. It
   edits one picture: a background, an object animation frame, a record
   slot or a part of one of them (`enum GraphicsEditTarget`), with the tools
@@ -63,7 +63,7 @@ animation starts and cleared by its end callback; it probably blocks input.
 | `GraphicsSurface` | 0x28 | `CanvasSurface`: pixels, size, tile counts, format, clip rectangle |
 | `GraphicsCanvas` | 0x80 | Starts with a `GraphicsSurface`; `SetupGraphicsCanvasView` runs `InitCanvasSurface` on it and sets the clip rectangle |
 | `GraphicsCanvasControl` | 0x4B8 | The touch control over the canvas (`GraphicsEditor.canvasControl`; destructor inlined): +0x10/+0x12 `touchLeft`/`touchTop`, +0x14/+0x16 centre, +0x1A/+0x1C half size, +0x1E `touchIndex` (touch history 020c97d8), +0x20 bit 7 (no undo snapshot while set), +0x54/+0x56 probably the touch position, +0x58 receiver, +0x6C six callbacks from the table at 02202600, +0xC0 sound, +0xC8 a scene object |
-| `GraphicsTileLayer` | 0xC | Shows a canvas on screen (`InitWidgetArray`, `InitPreviewDescriptor`, `GetSpriteTileOffsetForEngine`, `DrawTileGraphicToLayers`) |
+| `GraphicsTileLayer` | 0xC | Shows a canvas on screen (`InitWidgetArray`, `InitPreviewDescriptor`, `QueueTileLayerUpload`, `DrawTileGraphicToLayers`) |
 | `GraphicsImageC` | 0x14 | Tilemap resource holder (`DestructImageBufferC`, `CopyTilemap`, `DrawTiledWindow`) |
 | `GraphicsFont` | 8 | NNS font (`NNS_G2dFontInitAuto`) |
 | `GraphicsSound` | 8 | Sound handle. `PlaySoundEffect` plays an effect; `PlaySoundOnce` (02005bbc, really "play once") starts a sound unless one plays; `StopSoundHandle_02005be0` stops it |
@@ -78,7 +78,7 @@ where a bitfield store compiles in another order.
 
 | Address | Meaning | Evidence |
 | --- | --- | --- |
-| `021a2c94` | edit target, `enum GraphicsEditTarget` | `GetGraphicsEditTargetData`: 0/3 background (`GetOffset100`), 1/4 an object animation frame, 2/5 `GetRecordSlotData(game, 021a2c88)`. `ResetGraphicsCanvasForAssetType`: 0 and 2 give a 192x128 canvas, 1 a 64x64 surface with a 16-64 px object, 3-5 a part of `021a2c84` x `021a2bc0` tiles. 5 is named by analogy |
+| `021a2c94` | edit target, `enum GraphicsEditTarget` | `GetGraphicsEditTargetData`: 0/3 background (`GetGameBackground`), 1/4 an object animation frame, 2/5 `GetRecordSlotData(game, 021a2c88)`. `ResetGraphicsCanvasForAssetType`: 0 and 2 give a 192x128 canvas, 1 a 64x64 surface with a 16-64 px object, 3-5 a part of `021a2c84` x `021a2bc0` tiles. 5 is named by analogy |
 | `021a2bcc` / `021a2c8c` / `021a2c88` | object, animation and frame the paint screen edits | `GetObjectArtName`, `GetObjectArtFrameCount`; the frame indexes `canvas[frame]` (`UpdateFrameIndicator`); for target 2/5 `021a2c88` is the record slot |
 | `021a2c64` / `021a2ba0` | object and animation chosen on the object screen | `EnterGraphicsSceneMode` copies them to `021a2bcc` / `021a2c8c` and sets frame 0 and target 1; in the copy functions they are the destination |
 | `021a2ba4` | object shown in the animation selector | `PopulateObjectAnimationSelector` stores it; on the object screen it is `021a2c64`, in the copy flow the object copied from |
@@ -99,7 +99,7 @@ Microgame data used here: 15 object records of 0x88 bytes at game +
 +2 (`GetObjectName`), the animation names (18 characters) at +0x1B
 with a stride of 0x1C (`GetObjectArtName`). A frame of an object of size
 n takes (n + 1)^2 cells of 16x16 (`GetObjectFrameTileCount`,
-`SquarePlusOne16`); `GetFreeObjectTileCount` is what is left of the
+`GetArtBlocksPerFrame`); `GetFreeObjectTileCount` is what is left of the
 microgame's object tiles. `GetObjectArtFrameCount` is an animation's
 frame count and `GetObjectArtRate` its speed.
 
@@ -191,8 +191,8 @@ Each tool page has a sub-panel toggle and value: `optionToggle`/`optionValue`
 value * 4 + 0x47, plus 1 when the toggle is set. `subPanelToggle` (0x1CDB4)
 is the value pending in an open prompt: the prompts store the tool toggle,
 `textColor`, `fontSet` or the animation speed in it before they open, and
-`CommitGraphicsFrameAndShowPrompt` writes it as the animation speed
-(`SetObjectAnimationByte`).
+`CancelAnimationSpeed` writes it as the animation speed
+(`SetObjectArtRate`).
 
 Pages: `optionPage` (0x1DDF4, colour pages of 14), `stampPage` (0x1DE10,
 11 stamps a page) and `textPage` (0x1DE28). `stampItem`/`stampItemPage`
@@ -301,7 +301,7 @@ part region into `loadedFrames[4]` (0x1D940). Two things use them:
   `animationPlaying` and `animationPlayingCopy` to `use`, so the loaded
   animation plays on the top screen.
 
-Both are driven by the scene script command `SetSceneOption` (main
+Both are driven by the scene script command `ScriptCmdShowGuide` (main
 0204b69c), which sets `guideShown`, `subEditGuideShown` or calls
 `SetUseLoadedGraphicsRecord` with a script value. The scripts are
 *probably the lessons*, which show an example picture and animation.
@@ -428,11 +428,11 @@ The scenes copy pointers to member functions from their tables, lowering
 the this adjustment by 0x70. Paint screen (02202600), entries seen: 5
 `ApplyCanvasToolStep_BurstParticle`, 7 `MoveCanvasSweepWidgets`, 14
 `ClearCanvasSweepRow`, 15 `ApplyCanvasToolStep_FreeBuffer`, 22
-`ShowGraphicsEditorModePrompt`, 30 `ShowPromptText23`, 34
+`ConfirmOrientation`, 30 `ShowPromptText23`, 34
 `ShowGraphicsEditorMainControls`, 35 `ShowFramePickerPrompt`, 36
 `RenderGraphicsSelectionFrames`, 37 `ReturnToFramePickerAnimations`, 38
 `PasteSelectedGraphicsFrame`, 39 `CloseFramePicker`, 41
-`StopGraphicsToolSound`, 42 `CommitGraphicsFrameAndShowPrompt`, 43
+`StopGraphicsToolSound`, 42 `CancelAnimationSpeed`, 43
 `ShowGraphicsToolPrompt`, 44 `CallRefreshGraphicsEditorState`, 45
 `InitEditorControlAnimAndPosition`, 46 021ede5c, 47 `SetEnabledFalse`, 48
 `ShowPromptText25`, 49 `ShowPromptText26`, 50 `AnimateGraphicsFrameCreation`,
@@ -564,15 +564,15 @@ had lost their `/* NAMES END */` line, which hid their definitions from the
 port; it is back. With these, every ov017 function compiles natively
 except 61 that the port runs in the interpreter on purpose ("call drops
 arguments": a call passes fewer arguments than the callee's definition
-has, mostly `RestartControlAnimation` and `SetControlPositionAndRefresh`)
+has, mostly `RestartControlAnimation` and `PlaceDisplayObject`)
 and 4 with pointers to members.
 
 ## Open questions
 
 - `021a2c24` = 4 (edit lock): what it locks.
-- `flag1CDC4` (picks the sounds of `CancelGraphicsSubTool` and the fades of
+- `isMarioPaint` (picks the sounds of `CancelGraphicsSubTool` and the fades of
   021e6d18 / 021e80e4) and `flag1CDCF` (animates `buttons[1]`, saves an undo
-  snapshot on touch, passed to `ActivateButtonAndPlaySound`): meaning not
+  snapshot on touch, passed to `ShowButtonStateAndPlaySound`): meaning not
   known; both may belong to the lessons.
 - `GraphicsEditor.controlC84` / `GraphicsObjectMenu.controlC84`: a control
   of unknown size and role.
@@ -580,5 +580,5 @@ and 4 with pointers to members.
   shown; the name assumes the same layout as the object screen's player.
 - `SetAnimationCallback`'s second argument (0 almost everywhere,
   `UpdateAnimationCostDisplay` passes its own argument).
-- The scene scripts that call `SetSceneOption` are assumed to be the
+- The scene scripts that call `ScriptCmdShowGuide` are assumed to be the
   lessons.

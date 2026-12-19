@@ -2,7 +2,7 @@
 #define ReturnMessageBar main_02039864_usa_linear_guards
 #define PushShownMotionKeyframe target_0200d75c
 #define ClearMotion target_0200d814
-#define SaveWidgetPositionAndReset target_0200ee98
+#define MoveMotionIntoPosition target_0200ee98
 #define gSceneSteps target_020c1478
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -11,7 +11,7 @@ typedef short s16;
 
 extern void PushShownMotionKeyframe(void *, int, int, int, int, int);
 extern void ClearMotion(void *);
-extern void SaveWidgetPositionAndReset(void *);
+extern void MoveMotionIntoPosition(void *);
 
 /* Moves the message bar's widget from its y back to MENU_BAR_REST_Y over
  * (32 - y) / 2 frames, and runs UpdateMessageBar when it arrives
@@ -20,7 +20,7 @@ void ReturnMessageBar(SceneBase *scene) {
     s16 y;
     u16 frames;
     SceneCallback done;
-    SaveWidgetPositionAndReset(&scene->widgets[MENU_BAR_WIDGET]);
+    MoveMotionIntoPosition(&scene->widgets[MENU_BAR_WIDGET]);
     y = MENU_BAR_WIDGET_OF(scene)->y;
     frames = (MENU_BAR_REST_Y - y) / 2;
     if (frames < 1) {

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetRankedRecordValue2E315 ov002_021eb57c_usa_m2c
 #define GetRankedRecordValue2DD75 ov002_021eb5b0_usa_m2c

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OnLoginDone main_0202453c_usa_backend
 #define TransferAssertFailed target_02020b8c

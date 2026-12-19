@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleEditorSubpanelCloseButton ov019_021e7da8_usa_m2c_records_members_objects_sweep_sp2p4_args_s
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define gNoCallback target_020bfc00
 #define StopSoundHandle_02005be0 target_02005be0
 #define ResetEditorIdleTimer target_02039d3c
@@ -16,7 +15,7 @@ typedef int s32;
 
 extern EditorCallback gNoCallback;   /* the empty callback */
 void StopSoundHandle_02005be0();
-void ActivateButtonAndPlaySound();
+void ShowButtonStateAndPlaySound();
 void ResetEditorIdleTimer();
 void InvalidateEditorListItems();
 void AnimateEditorSlotControlMove();
@@ -30,20 +29,20 @@ void PositionEditorPanel_0220421c();
  * and 18 of the group at 0x2AC8, then moves on to the next condition, action
  * or win condition and restarts the idle timer. */
 void HandleEditorSubpanelCloseButton(MicrogameEditor *editor, EditorControl *button) {
-    s32 stackArg;   /* fifth argument of ActivateButtonAndPlaySound */
+    s32 stackArg;   /* fifth argument of ShowButtonStateAndPlaySound */
 
     switch ((u32) editor->state.current) {
     case EDITOR_EDIT_CONDITION:
         stackArg = 0;
-        ActivateButtonAndPlaySound(editor, button, 0U, 1, stackArg);
+        ShowButtonStateAndPlaySound(editor, button, 0U, 1, stackArg);
         break;
     case EDITOR_EDIT_ACTION:
         stackArg = 0;
-        ActivateButtonAndPlaySound(editor, button, 0U, 4, stackArg);
+        ShowButtonStateAndPlaySound(editor, button, 0U, 4, stackArg);
         break;
     case EDITOR_EDIT_WIN_CONDITION:
         stackArg = 0;
-        ActivateButtonAndPlaySound(editor, button, 0U, 7, stackArg);
+        ShowButtonStateAndPlaySound(editor, button, 0U, 7, stackArg);
         break;
     }
     editor->control.flags |= CONTROL_BUSY;

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShuffleIndexes ov020_021e5384_usa_typed_bounded_dwarf
 #define NextMicrogameRandomValue target_01ff8024

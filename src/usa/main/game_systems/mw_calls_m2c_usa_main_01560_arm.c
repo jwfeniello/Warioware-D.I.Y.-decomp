@@ -1,21 +1,22 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetMicrogameDisplay main_02033590_usa_m2c
-#define ProcessField116C main_020343f4_usa_m2c
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueMicrogameBackground main_020343f4_usa_m2c
+#define QueueTileLayerUpload target_020168f8
 #define StopMicrogameDisplayEffects target_0203378c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/microgame_engine.h"
 
- GetSpriteTileOffsetForEngine();
- StopMicrogameDisplayEffects();
+void QueueTileLayerUpload();       /* queues a tile layer's pixels for VRAM */
+void StopMicrogameDisplayEffects();
 
+/* Display slot 3: puts a display back in its start state, which means ending
+ * the flash, the shake, the confetti and the freeze. The display passes
+ * through in its register. */
 void ResetMicrogameDisplay(void) {
     StopMicrogameDisplayEffects();
 }
 
-void ProcessField116C(s32 arg0) {
-    GetSpriteTileOffsetForEngine(arg0 + 0x116C);
+/* Sends the display's background to VRAM with the next VBlank. */
+void QueueMicrogameBackground(MicrogameDisplay *display) {
+    QueueTileLayerUpload(display->backgroundLayer);
 }
-

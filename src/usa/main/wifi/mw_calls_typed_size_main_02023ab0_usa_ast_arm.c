@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckForTransferError main_02023ab0_usa_ast
 #define UpdateErrorReported target_02023a14

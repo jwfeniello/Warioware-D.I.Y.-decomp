@@ -1,34 +1,37 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopySoundRecord main_02031e70_usa_m2c
-#define CallClearAndInitTrackData main_02031fa4_usa_m2c
-#define ClearBuffer3800_020320d0 main_020320d0_usa_m2c
-#define ClearBuffer3800_02032160 main_02032160_usa_m2c
+#define CopySongPattern main_02031e70_usa_m2c
+#define ClearRecord main_02031fa4_usa_m2c
+#define ClearComic main_020320d0_usa_m2c
+#define ClearComicB main_02032160_usa_m2c
+#define InitBlankRecord target_02031ebc
 #define MemFill32 target_02095568
 #define CopyMusicPattern target_02031da4
-#define InitBlankRecord target_02031ebc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/music.h"
 
- CopyMusicPattern();
- InitBlankRecord();
- MemFill32();
+void CopyMusicPattern();                   /* (to, from) */
+void InitBlankRecord();
+void MemFill32();
 
-void CopySoundRecord(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    CopyMusicPattern((u8 *) ((arg3 * 0x114) + (arg0 + 7)), (u8 *) ((arg2 * 0x114) + (arg1 + 7)));
+#define COMIC_SIZE 0x3800                  /* GetCreationSize(SAVE_KIND_COMIC) */
+#define SONG_PATTERN(song, i) (&((MusicSong *)(song))->patterns[i])
+
+/* Copies pattern `from` of `source` to pattern `to` of `dest`. */
+void CopySongPattern(MusicSong *dest, MusicSong *source, int from, int to) {
+    CopyMusicPattern(&dest->patterns[to], &source->patterns[from]);
 }
 
-void CallClearAndInitTrackData(void) {
+/* Makes the record in the buffer a blank one (InitBlankRecord); the buffer
+ * passes through in its register. */
+void ClearRecord(void) {
     InitBlankRecord();
 }
 
-void ClearBuffer3800_020320d0(void *arg0) {
-    MemFill32(0, arg0, 0x3800);
+/* Clear a comic, header included. Two copies of the same function. */
+void ClearComic(void *comic) {
+    MemFill32(0, comic, COMIC_SIZE);
 }
 
-void ClearBuffer3800_02032160(void *arg0) {
-    MemFill32(0, arg0, 0x3800);
+void ClearComicB(void *comic) {
+    MemFill32(0, comic, COMIC_SIZE);
 }
-

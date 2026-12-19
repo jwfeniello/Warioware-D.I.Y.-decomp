@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/comic_home.h"
 typedef int s32;
@@ -13,7 +12,7 @@ typedef unsigned char u8;
 typedef struct Callback { s32 function, adjust; } Callback;
 extern int gSound;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-extern int ResetMenuSoundState(), StartDisplayFade(), ActivateButtonAndPlaySound();
+extern int ResetMenuSoundState(), StartDisplayFade(), ShowButtonStateAndPlaySound();
 
 /* "Ship it?" answered yes (COMIC_CB_START_SHIP, proposed StartShipComic):
  * fades out with the menu music, then goes to the ship screen

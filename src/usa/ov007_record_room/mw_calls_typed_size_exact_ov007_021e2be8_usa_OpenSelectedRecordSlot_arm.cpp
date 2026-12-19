@@ -2,7 +2,7 @@
 #define LoadPlaylistRecord ov007_021e2be8_usa_OpenSelectedRecordSlot
 #define gSaveManager target_021a2d24
 #define gSaveWorkBuffer target_021a5d24
-#define OpenRecordEntry target_0202bff0
+#define StartCreationLoad target_0202bff0
 #define CloseSceneFileAndWaitDevice target_0202c1a4
 /* NAMES END */
 typedef unsigned char u8;
@@ -11,7 +11,7 @@ extern "C" {
 /* data_021a5d24 is gSaveManager + 0x3000, SaveManager.workBuffers[0]
  * (wwdiy/save.h). */
 extern u8 gSaveManager[], gSaveWorkBuffer[];
-int OpenRecordEntry(void *, void *, int, int, int);
+int StartCreationLoad(void *, void *, int, int, int);
 void CloseSceneFileAndWaitDevice(void *, void *);
 }
 
@@ -28,7 +28,7 @@ extern "C" int LoadPlaylistRecord(RecordPlayer *player, int index) {
   int builtin = *(int *)((u8 *)player + off + RECORD_PLAYER_BANKS_OFFSET) == RECORD_SOURCE_BUILTIN;
   u8 *dst = gSaveWorkBuffer;
   player->recordLoaded = 1;
-  if (!OpenRecordEntry(gSaveManager, dst, 1, builtin,
+  if (!StartCreationLoad(gSaveManager, dst, 1, builtin,
                        *(int *)((u8 *)player + RECORD_PLAYER_BANKS_OFFSET + 4 + off) *
                            RECORD_BANK_SLOTS + slot))
     return 0;

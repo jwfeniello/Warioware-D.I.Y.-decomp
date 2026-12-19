@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsTransferChannelIdle ov005_021ff5a0_usa_m2c
 #define GetTransferModeIndex ov005_021ff568_usa_m2c

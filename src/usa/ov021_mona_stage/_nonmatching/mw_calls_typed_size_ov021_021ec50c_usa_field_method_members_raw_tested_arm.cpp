@@ -1,303 +1,239 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define gScreens target_020c94f4
+#define MonaStage_SetUpSession ov021_021ec50c_usa_field_method_members_raw
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define AddDisplayChild target_02010eb0
-#define FreeHeapLocked target_0200274c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define gPalettes target_021a0a6c
-#define RegisterPaletteFromData target_0200b2f4
-#define RegisterTextureFromData target_0200b3cc
+#define GetPaletteIndexForTarget target_02007eb0
 #define SetControlVisibility target_0200ea20
+#define LoadCellBankFromMemory target_0200b2f4
+#define LoadAnimationBankFromMemory target_0200b3cc
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadPaletteFromMemory target_02007bac
-#define gOamSystem target_021a0b70
 #define UpdateSpriteImageMatrix target_0200a90c
 #define QueueObjCharData target_0200b1c0
-#define PlaySoundEffectAlt target_02005bb0
+#define FreeHeapLocked target_0200274c
+#define StopSoundEffect target_02005bb0
 #define LoadSceneBackgroundCharData target_02008a28
+#define gPalettes target_021a0a6c
+#define gOamSystem target_021a0b70
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/mona_stage.h"
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef unsigned short undefined2;
-typedef unsigned int undefined4;
-extern "C" s32 GetSpriteShapeSizeIndex(...);
-extern "C" u32 * RegisterPaletteFromData(...);
-extern "C" u32 * RegisterTextureFromData(...);
-extern "C" u32 LoadPaletteFromBuffer(...);
-extern "C" u32 LoadPaletteFromMemory(...);
-extern "C" u8 gScreens[];
-extern "C" u8 gPalettes[];
-extern "C" u8 gOamSystem[];
-extern "C" u8 target_021eee54[];
-extern "C" u8 target_021eef14[];
-extern "C" u8 target_021ff258[];
-extern "C" u8 target_02200440[];
-extern "C" u8 target_02202ce4[];
-extern "C" u8 target_0220d828[];
-extern "C" u8 target_0220db08[];
-extern "C" u8 target_0220ddc0[];
-extern "C" u8 target_0220e0b8[];
-extern "C" u8 target_0220e490[];
-extern "C" u8 target_0220ea80[];
-extern "C" void FreeHeapLocked(...);
-extern "C" void PlaySoundEffectAlt(...);
-extern "C" void LoadSceneBackgroundCharData(...);
-extern "C" void UpdateSpriteImageMatrix(...);
-extern "C" void SetSpriteAnimationIndex(...);
-extern "C" void QueueObjCharData(...);
-extern "C" void SetControlVisibility(...);
-extern "C" void AddDisplayChild(...);
-extern "C" void SetSpriteAnimParams(...);
-
-struct Object_0200ea20 {
-    void method_0200ea20(s32);
-};
-struct MemberLayout {
-    u8 reserved_0[271100];
-    s32 field_422fc;
-    s32 field_42300;
-    s32 field_42304;
-    s32 field_42308;
-    s32 field_4230c;
-    s32 field_42310;
-    s32 field_42314;
-    s32 field_42318;
-    s32 field_4231c;
-    s32 field_42320;
-    s32 field_42324;
-    s32 field_42328;
-    u8 reserved_4232c[10220];
-    Object_0200ea20 member_44b18;
-    u8 reserved_44b19[19];
-    u16 field_44b2c;
-    u16 field_44b2e;
-    u8 reserved_44b30[332];
-    u16 field_44c7c;
-    u8 reserved_44c7e[6];
-    u16 field_44c84;
-    u8 reserved_44c86[22];
-    u16 field_44c9c;
-    u16 field_44c9e;
-    u8 reserved_44ca0[332];
-    u16 field_44dec;
-    u8 reserved_44dee[6];
-    u16 field_44df4;
-    u8 reserved_44df6[22];
-    u16 field_44e0c;
-    u16 field_44e0e;
-    u8 reserved_44e10[340];
-    u16 field_44f64;
-    u8 reserved_44f66[2];
-    Object_0200ea20 member_44f68;
-    u8 reserved_44f69[355];
-    u16 field_450cc;
-    u8 reserved_450ce[6];
-    u16 field_450d4;
-    u8 reserved_450d6[3926];
-    Object_0200ea20 member_4602c;
-    u8 reserved_4602d[363];
-    u16 field_46198;
-};
-extern "C" void ov021_021ec50c_usa_field_method_members_raw(void *arg0)
-
-{
-    MemberLayout *owner=(MemberLayout *)arg0;
-  int iVar1;
-  uint *puVar2;
-  int iVar3;
-  void *pvVar4;
-  
-  (*(u32 *)(gScreens+0x68)) = 0;
-  (*(u32 *)(gScreens+0x190)) = 0;
-  (*(u32 *)(gScreens+0x30)) = 7;
-  (*(u32 *)(gScreens+0x158)) = 7;
-  (*(u32 *)(gScreens+0x11c)) = 2;
-  (*(u32 *)(gScreens+0x120)) = 4;
-  (*(u32 *)(gScreens+0x124)) = 6;
-  (*(u32 *)(gScreens+0x128)) = 10;
-  (*(u32 *)(gScreens+0x118)) = 1;
-  (*(u32 *)(gScreens+0x244)) = 2;
-  (*(u32 *)(gScreens+0x248)) = 4;
-  (*(u32 *)(gScreens+0x24c)) = 6;
-  (*(u32 *)(gScreens+0x250)) = 10;
-  (*(u32 *)(gScreens+0x240)) = 1;
-  iVar1 = GetSpriteShapeSizeIndex(0x18);
-  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eee54),0);
-  iVar1 = GetSpriteShapeSizeIndex(0x28);
-  LoadPaletteFromBuffer((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eee54),0);
-  iVar1 = GetSpriteShapeSizeIndex(0x14);
-  LoadPaletteFromMemory((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eef14),0x40,0,0x20);
-  iVar1 = GetSpriteShapeSizeIndex(0x24);
-  LoadPaletteFromMemory((void *)(iVar1 * 0xc + ((u32)gPalettes)),(void *)((u32)target_021eef14),0x40,0,0x20);
-  QueueObjCharData((void *)((u32)gOamSystem),0x10,(uint *)((u32)target_02200440),0,'\x01');
-  QueueObjCharData((void *)((u32)gOamSystem),0x20,(uint *)((u32)target_02202ce4),0,'\x01');
-  LoadSceneBackgroundCharData(0x35,(uint *)((u32)target_021ff258),0,1);
-  if (owner->field_422fc != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)((int)((u8 *)arg0) + 0x422fc) = 0;
-  }
-  if (owner->field_42300 != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)((int)((u8 *)arg0) + 0x42300) = 0;
-  }
-  puVar2 = RegisterPaletteFromData((void *)((int)((u8 *)arg0) + 0x42304),(uint *)((u32)target_0220d828),0);
-  *(uint **)((int)((u8 *)arg0) + 0x422fc) = puVar2;
-  puVar2 = RegisterTextureFromData((void *)((int)((u8 *)arg0) + 0x42308),(uint *)((u32)target_0220db08),0);
-  *(uint **)((int)((u8 *)arg0) + 0x42300) = puVar2;
-  if (owner->field_4230c != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)((int)((u8 *)arg0) + 0x4230c) = 0;
-  }
-  if (owner->field_42310 != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)((int)((u8 *)arg0) + 0x42310) = 0;
-  }
-  puVar2 = RegisterPaletteFromData((void *)((int)((u8 *)arg0) + 0x42314),(uint *)((u32)target_0220ddc0),0);
-  *(uint **)((int)((u8 *)arg0) + 0x4230c) = puVar2;
-  puVar2 = RegisterTextureFromData((void *)((int)((u8 *)arg0) + 0x42318),(uint *)((u32)target_0220e0b8),0);
-  *(uint **)((int)((u8 *)arg0) + 0x42310) = puVar2;
-  (*(u32 *)(gScreens+0x70)) = 3;
-  (*(u32 *)(gScreens+0x48)) = 2;
-  (*(u32 *)(gScreens+0x170)) = 2;
-  iVar1 = 0;
-  do {
-    iVar3 = iVar1 * 0x170;
-    pvVar4 = (void *)((int)((u8 *)arg0) + iVar3 + 0x43138);
-    SetSpriteAnimParams(pvVar4,owner->field_42314,owner->field_42318,0);
-    *(undefined2 *)((int)((u8 *)arg0) + iVar3 + 0x432a4) = 0x28;
-    SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),1);
-    *(short *)((int)((u8 *)arg0) + iVar3 + 0x4314c) = (short)iVar1 * 0x17 + 0x6a;
-    iVar1 = iVar1 + 1;
-    *(undefined2 *)((int)((u8 *)arg0) + iVar3 + 0x4314e) = 0x30;
-  } while (iVar1 < 3);
-  iVar1 = 0;
-  do {
-    pvVar4 = (void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43588);
-    SetSpriteAnimParams(pvVar4,owner->field_42314,owner->field_42318,0);
-    *(undefined2 *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x436f4) = 0x28;
-    SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),0xb);
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 4);
-  iVar1 = 0;
-  do {
-    pvVar4 = (void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43b48);
-    SetSpriteAnimParams(pvVar4,owner->field_42304,owner->field_42308,0);
-    *(undefined2 *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43cb4) = 0x18;
-    SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),0xb);
-    *(byte *)((int)((u8 *)pvVar4) + 0xdf) = *(byte *)((int)((u8 *)pvVar4) + 0xdf) & 0xfe | 1;
-    UpdateSpriteImageMatrix((void *)((int)((u8 *)pvVar4) + 200));
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 4);
-  iVar1 = 0;
-  do {
-    pvVar4 = (void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44108);
-    SetSpriteAnimParams(pvVar4,owner->field_42304,owner->field_42308,0);
-    *(undefined2 *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44274) = 0x18;
-    SetSpriteAnimationIndex((void *)((int)((u8 *)pvVar4) + 200),5);
-    SetControlVisibility(pvVar4,0);
-    *(byte *)((int)((u8 *)pvVar4) + 0xdf) = *(byte *)((int)((u8 *)pvVar4) + 0xdf) & 0xfe | 1;
-    UpdateSpriteImageMatrix((void *)((int)((u8 *)pvVar4) + 200));
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 7);
-  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44b18),owner->field_42304,
-                owner->field_42308,0);
-  owner->field_44c84 = 0x18;
-  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x44be0),6);
-  owner->field_44b2c = 0x80;
-  owner->field_44b2e = 0x46;
-  owner->member_44b18.method_0200ea20((s32)(0));
-  owner->field_44c7c = owner->field_44c7c & 0xf3ff | 0x400;
-  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44c88),owner->field_42304,
-                owner->field_42308,0);
-  owner->field_44df4 = 0x18;
-  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x44d50),9);
-  owner->field_44c9c = 0x80;
-  owner->field_44c9e = 0x4d;
-  owner->field_44dec = owner->field_44dec & 0xf3ff | 0x400;
-  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44df8),owner->field_42314,
-                owner->field_42318,0);
-  owner->field_44f64 = 0x28;
-  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x44ec0),0x10);
-  iVar1 = 0;
-  owner->field_44e0c = 0x80;
-  owner->field_44e0e = 0x55;
-  do {
-    SetControlVisibility((void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44c88),0);
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 2);
-  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x4602c),owner->field_42304,
-                owner->field_42308,0);
-  owner->field_46198 = 0x18;
-  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x460f4),1);
-  owner->member_4602c.method_0200ea20((s32)(0));
-  iVar1 = 0;
-  do {
-    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43138));
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 3);
-  iVar1 = 0;
-  do {
-    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43588));
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 4);
-  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44b18));
-  iVar1 = 0;
-  do {
-    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x43b48));
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 4);
-  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x4602c));
-  iVar1 = 0;
-  do {
-    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44108));
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 7);
-  iVar1 = 0;
-  do {
-    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x6bac),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x44c88));
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 2);
-  SetSpriteAnimParams((void *)((int)((u8 *)arg0) + 0x44f68),owner->field_42304,
-                owner->field_42308,0);
-  owner->field_450d4 = 0x18;
-  SetSpriteAnimationIndex((void *)((int)((u8 *)arg0) + 0x45030),10);
-  owner->member_44f68.method_0200ea20((s32)(0));
-  owner->field_450cc = owner->field_450cc & 0xf3ff | 0x400;
-  AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + 0x44f68));
-  if (owner->field_4231c != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)((int)((u8 *)arg0) + 0x4231c) = 0;
-  }
-  if (owner->field_42320 != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)((int)((u8 *)arg0) + 0x42320) = 0;
-  }
-  puVar2 = RegisterPaletteFromData((void *)((int)((u8 *)arg0) + 0x42324),(uint *)((u32)target_0220ea80),0);
-  *(uint **)((int)((u8 *)arg0) + 0x4231c) = puVar2;
-  puVar2 = RegisterTextureFromData((void *)((int)((u8 *)arg0) + 0x42328),(uint *)((u32)target_0220e490),0);
-  *(uint **)((int)((u8 *)arg0) + 0x42320) = puVar2;
-  iVar1 = 0;
-  do {
-    iVar3 = iVar1 * 0x170;
-    SetSpriteAnimParams((void *)((int)((u8 *)arg0) + iVar3 + 0x450d8),owner->field_42324,
-                  owner->field_42328,0);
-    *(undefined2 *)((int)((u8 *)arg0) + iVar3 + 0x45244) = 0x18;
-    SetControlVisibility((void *)((int)((u8 *)arg0) + iVar3 + 0x450d8),0);
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 10);
-  iVar1 = 0;
-  do {
-    AddDisplayChild((void *)((int)((u8 *)arg0) + 0x2704),(void *)((int)((u8 *)arg0) + iVar1 * 0x170 + 0x450d8));
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 10);
-  PlaySoundEffectAlt((void *)((int)((u8 *)arg0) + 0x42890),0);
-  return;
+extern "C" {
+int GetPaletteIndexForTarget(...);
+void *LoadCellBankFromMemory(...);
+void *LoadAnimationBankFromMemory(...);
+unsigned int LoadPaletteFromBuffer(...);
+unsigned int LoadPaletteFromMemory(...);
+void FreeHeapLocked(...);
+void StopSoundEffect(...);
+void LoadSceneBackgroundCharData(...);
+void UpdateSpriteImageMatrix(...);
+void SetSpriteAnimationIndex(...);
+void QueueObjCharData(...);
+void SetControlVisibility(...);
+void AddDisplayChild(...);
+void SetSpriteAnimParams(...);
+extern u8 gMonaSpritePalette[], gMonaLightPalette[], gMonaLightChars[];
+extern u8 gMonaBottomSpriteChars[], gMonaTopSpriteChars[];
+extern u8 gMonaBottomCells[], gMonaBottomAnimations[], gMonaTopCells[], gMonaTopAnimations[];
+extern u8 gMonaShopCells[], gMonaShopAnimations[];
 }
 
+/* SetControlVisibility, called as a member function of the sprite in four
+ * places; the build links it by this name. */
+struct Object_0200ea20 {
+    void method_0200ea20(int visible);
+};
+#define HIDE(sprite) ((Object_0200ea20 *)&(sprite))->method_0200ea20(0)
+
+/* Frees a bank file. The call has no argument: the file is still in r0
+ * from the test. */
+#define FREE_BANK_FILE(file) \
+    if ((file) != 0) { \
+        FreeHeapLocked(); \
+        (file) = 0; \
+    }
+/* The compiler only produces the draft's code when the addresses are
+ * integer sums: &gPalettes[index], &stage->member and, for the sprite
+ * arrays, &stage->member[i] and its fields, by byte offset. */
+#define PALETTE_AT(index) ((void *)((index) * sizeof(PaletteBuffer) + (unsigned int)gPalettes))
+#define OAM_SYSTEM ((void *)(unsigned int)&gOamSystem)
+#define MEMBER(member) ((void *)((int)stage + (int)&((MonaStage *)0)->member))
+#define SPRITE_AT(member, offset) ((StageSprite *)((int)stage + (offset) + (int)&((MonaStage *)0)->member))
+#define SPRITE(member, i) SPRITE_AT(member, (i) * (int)sizeof(StageSprite))
+#define FIELD_AT(member, offset, field) \
+    (*(short *)((int)stage + (offset) + (int)&((StageSprite *)&((MonaStage *)0)->member)->field))
+#define SPRITE_FIELD(member, i, field) FIELD_AT(member, (i) * (int)sizeof(StageSprite), field)
+/* image.affine = 1, as byte arithmetic. */
+#define IMAGE_FLAGS(sprite) ((u8 *)(sprite))[0xC8 + 0x17]
+#define SET_AFFINE(sprite) IMAGE_FLAGS(sprite) = IMAGE_FLAGS(sprite) & 0xFE | 1
+#define SET_PRIORITY_1(sprite) \
+    (sprite).image.attributes = (sprite).image.attributes & (0xFFFF & ~STAGE_SPRITE_PRIORITY_MASK) | STAGE_SPRITE_PRIORITY(1)
+
+/* Sets a session up (called by prepareSession): turns the blended light
+ * layer on, loads the palettes, the characters and the three sprite banks
+ * from the overlay, and places every sprite: the score digits and torches
+ * on the top screen, the sticks of the torches, the bats, the dark end of
+ * the corridor, the banner, the logo and the shop's sprites on the bottom
+ * one. The explorers and the temple's face go on the game over panel. */
+extern "C" void MonaStage_SetUpSession(MonaStage *stage)
+{
+  int i;
+  int offset;
+  StageSprite *sprite;
+
+  gStageDisplay.main.priority[1] = 0;
+  gStageDisplay.sub.priority[1] = 0;
+  gStageDisplay.main.bg01[1].charBase = 7;
+  gStageDisplay.sub.bg01[1].charBase = 7;
+  gStageDisplay.main.blend[STAGE_BLEND_TOP_LAYERS] = STAGE_LAYER_BG1;
+  gStageDisplay.main.blend[STAGE_BLEND_BOTTOM_LAYERS] = STAGE_LAYER_BG2;
+  gStageDisplay.main.blend[STAGE_BLEND_TOP_WEIGHT] = MONA_DARKNESS_MIN;
+  gStageDisplay.main.blend[STAGE_BLEND_BOTTOM_WEIGHT] = 16 - MONA_DARKNESS_MIN;
+  gStageDisplay.main.blendMode = DISPLAY_BLEND_ALPHA;
+  gStageDisplay.sub.blend[STAGE_BLEND_TOP_LAYERS] = STAGE_LAYER_BG1;
+  gStageDisplay.sub.blend[STAGE_BLEND_BOTTOM_LAYERS] = STAGE_LAYER_BG2;
+  gStageDisplay.sub.blend[STAGE_BLEND_TOP_WEIGHT] = MONA_DARKNESS_MIN;
+  gStageDisplay.sub.blend[STAGE_BLEND_BOTTOM_WEIGHT] = 16 - MONA_DARKNESS_MIN;
+  gStageDisplay.sub.blendMode = DISPLAY_BLEND_ALPHA;
+  i = GetPaletteIndexForTarget(STAGE_BOTTOM_OBJ);
+  LoadPaletteFromBuffer(PALETTE_AT(i), (int)gMonaSpritePalette, 0);
+  i = GetPaletteIndexForTarget(STAGE_TOP_OBJ);
+  LoadPaletteFromBuffer(PALETTE_AT(i), (int)gMonaSpritePalette, 0);
+  i = GetPaletteIndexForTarget(STAGE_BOTTOM_BG);
+  LoadPaletteFromMemory(PALETTE_AT(i), (int)gMonaLightPalette, MONA_LIGHT_PALETTE_OFFSET, 0, MONA_LIGHT_PALETTE_BYTES);
+  i = GetPaletteIndexForTarget(STAGE_TOP_BG);
+  LoadPaletteFromMemory(PALETTE_AT(i), (int)gMonaLightPalette, MONA_LIGHT_PALETTE_OFFSET, 0, MONA_LIGHT_PALETTE_BYTES);
+  QueueObjCharData(OAM_SYSTEM, GRAPHICS_MAIN_ENGINE, gMonaBottomSpriteChars, 0, 1);
+  QueueObjCharData(OAM_SYSTEM, GRAPHICS_SUB_ENGINE, gMonaTopSpriteChars, 0, 1);
+  LoadSceneBackgroundCharData(STAGE_BOTH_BG | 1, (int)gMonaLightChars, 0, 1);
+  FREE_BANK_FILE(stage->bottomBank.cellsFile)
+  FREE_BANK_FILE(stage->bottomBank.animationsFile)
+  stage->bottomBank.cellsFile = LoadCellBankFromMemory(&stage->bottomBank.cells, gMonaBottomCells, 0);
+  stage->bottomBank.animationsFile = LoadAnimationBankFromMemory(&stage->bottomBank.animations, gMonaBottomAnimations, 0);
+  FREE_BANK_FILE(stage->topBank.cellsFile)
+  FREE_BANK_FILE(stage->topBank.animationsFile)
+  stage->topBank.cellsFile = LoadCellBankFromMemory(&stage->topBank.cells, gMonaTopCells, 0);
+  stage->topBank.animationsFile = LoadAnimationBankFromMemory(&stage->topBank.animations, gMonaTopAnimations, 0);
+  gStageDisplay.main.priority[3] = 3;
+  gStageDisplay.main.bg2.charBase = 2;
+  gStageDisplay.sub.bg2.charBase = 2;
+  i = 0;
+  do {
+    offset = i * sizeof(StageSprite);
+    sprite = SPRITE_AT(scoreDigits, offset);
+    SetSpriteAnimParams(sprite, stage->topBank.cells, stage->topBank.animations, 0);
+    FIELD_AT(scoreDigits, offset, target) = STAGE_TOP_OBJ;
+    SetSpriteAnimationIndex(&sprite->image, MONA_SEQUENCE_DIGIT_0);
+    FIELD_AT(scoreDigits, offset, x) = (short)i * 23 + 106;
+    i = i + 1;
+    FIELD_AT(scoreDigits, offset, y) = 48;
+  } while (i < MONA_SCORE_DIGITS);
+  i = 0;
+  do {
+    sprite = SPRITE(torches, i);
+    SetSpriteAnimParams(sprite, stage->topBank.cells, stage->topBank.animations, 0);
+    SPRITE_FIELD(torches, i, target) = STAGE_TOP_OBJ;
+    SetSpriteAnimationIndex(&sprite->image, MONA_SEQUENCE_TORCH);
+    i = i + 1;
+  } while (i < MONA_TORCHES);
+  i = 0;
+  do {
+    sprite = SPRITE(fallingTorches, i);
+    SetSpriteAnimParams(sprite, stage->bottomBank.cells, stage->bottomBank.animations, 0);
+    SPRITE_FIELD(fallingTorches, i, target) = STAGE_BOTTOM_OBJ;
+    SetSpriteAnimationIndex(&sprite->image, MONA_SEQUENCE_FALLING_TORCH);
+    SET_AFFINE(sprite);
+    UpdateSpriteImageMatrix(&sprite->image);
+    i = i + 1;
+  } while (i < MONA_TORCHES);
+  i = 0;
+  do {
+    sprite = SPRITE(bats, i);
+    SetSpriteAnimParams(sprite, stage->bottomBank.cells, stage->bottomBank.animations, 0);
+    SPRITE_FIELD(bats, i, target) = STAGE_BOTTOM_OBJ;
+    SetSpriteAnimationIndex(&sprite->image, MONA_SEQUENCE_BAT);
+    SetControlVisibility(sprite, 0);
+    SET_AFFINE(sprite);
+    UpdateSpriteImageMatrix(&sprite->image);
+    i = i + 1;
+  } while (i < MONA_BATS);
+  SetSpriteAnimParams(MEMBER(corridorEnd), stage->bottomBank.cells, stage->bottomBank.animations, 0);
+  stage->corridorEnd.target = STAGE_BOTTOM_OBJ;
+  SetSpriteAnimationIndex(&stage->corridorEnd.image, MONA_SEQUENCE_DARK_GROWS);
+  stage->corridorEnd.x = 128;
+  stage->corridorEnd.y = 70;
+  HIDE(stage->corridorEnd);
+  SET_PRIORITY_1(stage->corridorEnd);
+  SetSpriteAnimParams(MEMBER(explorers), stage->bottomBank.cells, stage->bottomBank.animations, 0);
+  stage->explorers.target = STAGE_BOTTOM_OBJ;
+  SetSpriteAnimationIndex(&stage->explorers.image, MONA_SEQUENCE_WALK_OUT);
+  stage->explorers.x = 128;
+  stage->explorers.y = 77;
+  SET_PRIORITY_1(stage->explorers);
+  SetSpriteAnimParams(MEMBER(templeFace), stage->topBank.cells, stage->topBank.animations, 0);
+  stage->templeFace.target = STAGE_TOP_OBJ;
+  SetSpriteAnimationIndex(&stage->templeFace.image, MONA_SEQUENCE_TEMPLE_FACE);
+  i = 0;
+  stage->templeFace.x = 128;
+  stage->templeFace.y = 85;
+  do {
+    SetControlVisibility(SPRITE(explorers, i), 0); /* and templeFace */
+    i = i + 1;
+  } while (i < 2);
+  SetSpriteAnimParams(MEMBER(banner), stage->bottomBank.cells, stage->bottomBank.animations, 0);
+  stage->banner.target = STAGE_BOTTOM_OBJ;
+  SetSpriteAnimationIndex(&stage->banner.image, MONA_SEQUENCE_1UP);
+  HIDE(stage->banner);
+  i = 0;
+  do {
+    AddDisplayChild(MEMBER(play.stepList), SPRITE(scoreDigits, i));
+    i = i + 1;
+  } while (i < MONA_SCORE_DIGITS);
+  i = 0;
+  do {
+    AddDisplayChild(MEMBER(play.stepList), SPRITE(torches, i));
+    i = i + 1;
+  } while (i < MONA_TORCHES);
+  AddDisplayChild(MEMBER(play.stepList), MEMBER(corridorEnd));
+  i = 0;
+  do {
+    AddDisplayChild(MEMBER(play.stepList), SPRITE(fallingTorches, i));
+    i = i + 1;
+  } while (i < MONA_TORCHES);
+  AddDisplayChild(MEMBER(play.stepList), MEMBER(banner));
+  i = 0;
+  do {
+    AddDisplayChild(MEMBER(play.stepList), SPRITE(bats, i));
+    i = i + 1;
+  } while (i < MONA_BATS);
+  i = 0;
+  do {
+    AddDisplayChild(MEMBER(play.gameOverPanel), SPRITE(explorers, i)); /* and templeFace */
+    i = i + 1;
+  } while (i < 2);
+  SetSpriteAnimParams(MEMBER(logo), stage->bottomBank.cells, stage->bottomBank.animations, 0);
+  stage->logo.target = STAGE_BOTTOM_OBJ;
+  SetSpriteAnimationIndex(&stage->logo.image, MONA_SEQUENCE_LOGO);
+  HIDE(stage->logo);
+  SET_PRIORITY_1(stage->logo);
+  AddDisplayChild(MEMBER(play.stepList), MEMBER(logo));
+  FREE_BANK_FILE(stage->shopBank.cellsFile)
+  FREE_BANK_FILE(stage->shopBank.animationsFile)
+  stage->shopBank.cellsFile = LoadCellBankFromMemory(&stage->shopBank.cells, gMonaShopCells, 0);
+  stage->shopBank.animationsFile = LoadAnimationBankFromMemory(&stage->shopBank.animations, gMonaShopAnimations, 0);
+  i = 0;
+  do {
+    SetSpriteAnimParams(SPRITE(shopSprites, i), stage->shopBank.cells, stage->shopBank.animations, 0);
+    SPRITE_FIELD(shopSprites, i, target) = STAGE_BOTTOM_OBJ;
+    SetControlVisibility(SPRITE(shopSprites, i), 0);
+    i = i + 1;
+  } while (i < MONA_SHOP_SPRITES);
+  i = 0;
+  do {
+    AddDisplayChild(MEMBER(play.stepList), SPRITE(shopSprites, i));
+    i = i + 1;
+  } while (i < MONA_SHOP_SPRITES);
+  StopSoundEffect(stage->sound, 0);
+}

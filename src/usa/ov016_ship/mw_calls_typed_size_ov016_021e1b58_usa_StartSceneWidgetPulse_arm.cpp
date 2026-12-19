@@ -2,7 +2,7 @@
 #define CloseShipFinaleBox ov016_021e1b58_usa_StartSceneWidgetPulse
 #define gNoCallback target_020bfc00
 #define PushMotionKeyframe target_0200d78c
-#define SaveWidgetPositionAndReset target_0200ee98
+#define MoveMotionIntoPosition target_0200ee98
 #define SetControlVisibility target_0200ea20
 #define SetWidgetListVisibility target_020116a4
 #define ClearMotion target_0200d814
@@ -19,7 +19,7 @@ typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
 extern u8 target_0219f010[];
-void SetWidgetListVisibility(ShipList *, int), SaveWidgetPositionAndReset(ShipSprite *),
+void SetWidgetListVisibility(ShipList *, int), MoveMotionIntoPosition(ShipSprite *),
     SetControlVisibility(ShipSprite *, int), ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, unsigned short, int, int, int, int, int),
     StartMotionDelay(ShipWidget *, int), LoadTileResourceAt(BgLayer *, int, BgLayer *),
@@ -50,8 +50,8 @@ extern "C" void CloseShipFinaleBox(ShipScreen *ship, ShipList *control) {
     control->done.words[1] = adj;
   }
   SetWidgetListVisibility(&ship->finaleList, 0);
-  SaveWidgetPositionAndReset(&ship->finale[3]);
-  SaveWidgetPositionAndReset(&ship->finale[4]);
+  MoveMotionIntoPosition(&ship->finale[3]);
+  MoveMotionIntoPosition(&ship->finale[4]);
   SetControlVisibility(&ship->finale[7], 1);
   SetControlVisibility(&ship->finale[8], 1);
   ship->animationStep = 0;

@@ -3,15 +3,15 @@
 #define AddDisplayChild target_02010eb0
 #define gBgLayers target_021a0ad0
 #define SetControlVisibility target_0200ea20
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define UpdateSpriteImageMatrix target_0200a90c
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define LoadTitlePalette target_021e1d7c
 #define LoadObjCharFile target_0200aff0
-#define SetSceneLayerParams target_02008ddc
+#define SetTilemapFormatAndSize target_02008ddc
 #define LoadTileResourceAt target_02008fac
 #define AttachSpriteWidgetToVector target_020114b0
 #define gTitleCallbacks target_021e2a20
@@ -27,10 +27,10 @@
 #define ApplyDisplaySettings target_02003e9c
 #define QueueCanvasToVram target_01ff87cc
 #define ResetBackgroundLayers target_02009b20
-#define ReloadBackgroundPalettes target_02009b8c
+#define ClearAllBgLayers target_02009b8c
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define gMessageBank target_021a2760
 #define gSound target_020ca010
 #define gPalettes target_021a0a6c
@@ -42,24 +42,24 @@ struct Pt { u32 v[2]; };
 extern "C" {
 void FreeTitleSceneResources(void *);
 void InitializeScenePromptControls(void *);
-void LoadTwoResources(void *);
+void SetRomDirectory(void *);
 u32 LoadFile(void *, int);
 void NNS_G2dFontInitAuto(void *, u32);
 void LoadMessageBank(void *, int);
 void LoadCanvasCharFileWithFormat(void *, u32, int, int);
 void LoadScreenTilemap(void *, u32, int, int);
-u32 LoadAndRegisterPaletteFile(void *, void *, int);
-u32 LoadAndRegisterTextureFile(void *, void *, int);
+u32 LoadCellBankFile(void *, void *, int);
+u32 LoadAnimationBankFile(void *, void *, int);
 void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
-int GetSpriteShapeSizeIndex(int);
-void LoadSceneResourceDefault(void *, void *, int);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFile(void *, void *, int);
 void LoadTitlePalette(void *, int, int);
 void QueueCanvasToVram(void *, int, int);
 void LoadObjCharFile(int, void *, int, int);
 void ResetBackgroundLayers(void *);
-void ReloadBackgroundPalettes(void *);
-void SetSceneLayerParams(void *, int, int);
+void ClearAllBgLayers(void *);
+void SetTilemapFormatAndSize(void *, int, int);
 void LoadTileResourceAt(void *, int, void *);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, int);
 void SetSpriteAnimParams(void *, u32, u32, int);
@@ -67,9 +67,9 @@ void SetSpriteAnimationIndex(void *, s16);
 void UpdateSpriteImageMatrix(void *);
 void AddDisplayChild(void *, void *);
 void SetControlVisibility(void *, int);
-void CheckFileExistsWhenIdle(void *, int);
+void LoadScreenSoundGroup(void *, int);
 /* The files: data_ov000_021e3408 "Common" and 021e3424 "Menu/Title" (the
- * folders LoadTwoResources opens), 021e3410 OrderFont16.NFTR, 021e3430
+ * folders SetRomDirectory opens), 021e3410 OrderFont16.NFTR, 021e3430
  * and 021e3438 Op.NCER/.NANR, 021e3440 and 021e344c Title.NCER/.NANR,
  * 021e3458 OpO.NCLR, 021e3464 OpO.NCGR.P; 021e2fec the images' character
  * files, 021e3158 the tilemaps. */
@@ -109,17 +109,17 @@ extern "C" void SetUpTitleScene(TitleScreen *title)
 {
     FreeTitleSceneResources(title);
     InitializeScenePromptControls(title);
-    LoadTwoResources(target_021e3408);
+    SetRomDirectory(target_021e3408);
     title->fontFile = (void *)LoadFile(target_021e3410, 0);
     NNS_G2dFontInitAuto(title->font, (u32)title->fontFile);
     LoadMessageBank(gMessageBank, TITLE_MESSAGE_BANK);
-    LoadTwoResources(target_021e3424);
+    SetRomDirectory(target_021e3424);
     for (int i = 0; i < TITLE_IMAGES; i++) LoadCanvasCharFileWithFormat(&title->images[i], target_021e2fec[i], 0, 1);
     for (int i = 0; i < TITLE_TILEMAPS; i++) LoadScreenTilemap(&title->tilemaps[i], target_021e3158[i], 0, 0);
-    title->sprites[0].files[0] = (void *)LoadAndRegisterPaletteFile(&title->sprites[0].palette, target_021e3430, 0);
-    title->sprites[0].files[1] = (void *)LoadAndRegisterTextureFile(&title->sprites[0].characters, target_021e3438, 0);
-    title->sprites[1].files[0] = (void *)LoadAndRegisterPaletteFile(&title->sprites[1].palette, target_021e3440, 0);
-    title->sprites[1].files[1] = (void *)LoadAndRegisterTextureFile(&title->sprites[1].characters, target_021e344c, 0);
+    title->sprites[0].files[0] = (void *)LoadCellBankFile(&title->sprites[0].cells, target_021e3430, 0);
+    title->sprites[0].files[1] = (void *)LoadAnimationBankFile(&title->sprites[0].animations, target_021e3438, 0);
+    title->sprites[1].files[0] = (void *)LoadCellBankFile(&title->sprites[1].cells, target_021e3440, 0);
+    title->sprites[1].files[1] = (void *)LoadAnimationBankFile(&title->sprites[1].animations, target_021e344c, 0);
     ResetScreenSettings(gScreens);
     G(1, 0x08) = 0; G(1, 0x10) = 0x11; G(1, 0x6c) = 0; G(1, 0x68) = 2; G(1, 0x70) = 2; G(1, 0x64) = 3;
     G(1, 0x14) = 2; G(1, 0x24) = 0; G(1, 0x34) = 0; G(1, 0x50) = 1; G(1, 0x20) = 1; G(1, 0x30) = 5;
@@ -127,19 +127,19 @@ extern "C" void SetUpTitleScene(TitleScreen *title)
     G(0, 0x6c) = 2; G(0, 0x64) = 3; G(0, 0x14) = 2; G(0, 0x24) = 0; G(0, 0x34) = 0; G(0, 0x4c) = 0;
     G(0, 0x20) = 1; G(0, 0x30) = 6; G(0, 0x48) = 3; G(0, 0x60) = 5;
     ApplyDisplaySettings(gScreens);
-    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ), target_021e3458, 0);
-    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ), target_021e3458, 0);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ), target_021e3458, 0);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ), target_021e3458, 0);
     LoadTitlePalette(title, GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, 0);
     LoadTitlePalette(title, GRAPHICS_SUB_ENGINE | GRAPHICS_BG, 0);
     QueueCanvasToVram(title->images, 0x34, 0);
     LoadObjCharFile(GRAPHICS_MAIN_ENGINE, target_021e3464, 0, 1);
     LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_021e3464, 0, 1);
     ResetBackgroundLayers(gBgLayers);
-    ReloadBackgroundPalettes(gBgLayers);
+    ClearAllBgLayers(gBgLayers);
     gBgLayers[4].visible = 1;
     gBgLayers[0].visible = 1;
-    SetSceneLayerParams(&gSubBg0, 2, 0);
-    SetSceneLayerParams(gBgLayers, 2, 0);
+    SetTilemapFormatAndSize(&gSubBg0, 2, 0);
+    SetTilemapFormatAndSize(gBgLayers, 2, 0);
     LoadTileResourceAt(&gSubBg0, 0, &title->tilemaps[0]);
     LoadTileResourceAt(gBgLayers, 0, &title->tilemaps[1]);
     gBgLayers[5].visible = 1;
@@ -150,10 +150,10 @@ extern "C" void SetUpTitleScene(TitleScreen *title)
     pt.v[0] = *(u32 *)(gTitleCallbacks + TITLE_CALLBACK_SKIP * 8);
     pt.v[1] = *(u32 *)(gTitleCallbacks + TITLE_CALLBACK_SKIP * 8 + 4) - SCENE_CALLBACK_ADJUST;
     *(Pt *)&title->widget.onPress = pt;
-    AttachSpriteWidgetToVector(&title->actorList, title->actors, target_021e2110, TITLE_ACTORS, RECEIVER(title), title->sprites[0].palette, title->sprites[0].characters, 0);
+    AttachSpriteWidgetToVector(&title->actorList, title->actors, target_021e2110, TITLE_ACTORS, RECEIVER(title), title->sprites[0].cells, title->sprites[0].animations, 0);
     for (int i = 0; i < TITLE_PARTICLES; i++) {
         SceneSprite *sb = &title->particles[i];
-        SetSpriteAnimParams(&title->particles[i], title->sprites[0].palette, title->sprites[0].characters, 0);
+        SetSpriteAnimParams(&title->particles[i], title->sprites[0].cells, title->sprites[0].animations, 0);
         SetSpriteAnimationIndex(sb->image, (s16)(i % 9 + 3));
         title->particles[i].target = 0x18;  /* main engine OBJ */
         title->particles[i].x = -0x20;
@@ -162,7 +162,7 @@ extern "C" void SetUpTitleScene(TitleScreen *title)
         UpdateSpriteImageMatrix(sb->image);
         AddDisplayChild(&title->particleList, sb);
     }
-    AttachSpriteWidgetToVector(&title->logoList, title->logo, target_021e1ea8, 1, RECEIVER(title), title->sprites[1].palette, title->sprites[1].characters, 0);
+    AttachSpriteWidgetToVector(&title->logoList, title->logo, target_021e1ea8, 1, RECEIVER(title), title->sprites[1].cells, title->sprites[1].animations, 0);
     AddDisplayChild(&title->base.control, &title->actorList);
     AddDisplayChild(&title->base.control, &title->particleList);
     AddDisplayChild(&title->base.control, &title->logoList);
@@ -189,5 +189,5 @@ extern "C" void SetUpTitleScene(TitleScreen *title)
     title->fade.flag21 = 1;
     title->sequence.next = 0;
     title->caption = 0;
-    CheckFileExistsWhenIdle(gSound, 0x3d);
+    LoadScreenSoundGroup(gSound, 0x3d);
 }

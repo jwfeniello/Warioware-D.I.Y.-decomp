@@ -3,14 +3,14 @@
 #define PlaySoundEffect target_02005ba4
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
 #include "wwdiy/message_board.h"
 extern "C" {
 void PlaySoundEffect(unsigned char *, int);
 extern unsigned char gTouchInput[];
 unsigned short *GetTouchPosition(unsigned char *);
-void PlaySoundEffectAlt(unsigned char *, int);
+void StopSoundEffect(unsigned char *, int);
 }
 
 /* Step of the held scroll bar thumb (BOARD_HANDLER_DRAG): follows the
@@ -35,7 +35,7 @@ extern "C" void UpdateScrollBarDrag(MessageBoard *board) {
   board->scrollTarget = scroll;
   if (!board->dragResting) {
     if (last == board->scrollTarget) {
-      PlaySoundEffectAlt(board->base.sounds[0], BOARD_SOUND_STOP_REST);
+      StopSoundEffect(board->base.sounds[0], BOARD_SOUND_STOP_REST);
       board->dragResting = 1;
     }
   } else if (last != board->scrollTarget) {

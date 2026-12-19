@@ -8,7 +8,7 @@
  * (later docs/game_menus.md).
  *
  * The scene object derives from SceneBase (wwdiy/scene.h). Its members
- * come from the constructor (func_ov007_021de4e0, not matched yet) and the
+ * come from the constructor (ConstructRecordPlayer, not matched yet) and the
  * destructors (DestructRecordPlayer/_021debfc). Only fields that
  * matched code uses are named; the gaps are padding named after their
  * start offset. RECORD_PLAYER_FIELD checks each named field's offset when a
@@ -38,7 +38,7 @@ typedef struct RecordFile {
     /* 0x1C the title, drawn on the card (DrawRecordCardLabels clears byte
      * 0x34 first, so at most 24 bytes). */
     char title[0x35 - 0x1C];
-    /* 0x35 a text drawn through FormatRecordLabelText on card[3], only when
+    /* 0x35 a text drawn through FormatCaseBrand on card[3], only when
      * unknownA5 is 0; probably the brand name. 0x47 is cleared first. */
     char text35[0x48 - 0x35];
     /* 0x48 a text drawn on card[1]; probably the creator's name. 0x5A is
@@ -72,7 +72,7 @@ RECORD_PLAYER_FIELD(RecordFile, song.patterns, 0x107);
 /* ---- Banks and the playlist ---------------------------------------------
  * The records are in ten banks of 18. InitRecordPlayerBanks gives banks 0-4
  * source 0 and pages 0-4, banks 5-9 source 1 and pages 0-4. A record is
- * loaded with OpenRecordEntry(gSaveManager, buffer, SAVE_KIND_RECORD,
+ * loaded with StartCreationLoad(gSaveManager, buffer, SAVE_KIND_RECORD,
  * source == 1, page * 18 + slot). */
 #define RECORD_BANKS 10
 #define RECORD_BANK_SLOTS 18           /* SAVE_ITEM_ROW */
@@ -96,7 +96,7 @@ typedef struct RecordBank {
 RECORD_PLAYER_CHECK(sizeof(RecordBank) == 12);
 
 /* What the bank code knows of each record slot (filled by the scene's
- * setup, func_ov007_021defec). */
+ * setup, SetUpRecordPlayer). */
 typedef struct RecordSlotInfo {
     char title[0x2C];              /* +0x00 drawn on the dragged list row (HandleRecordLabelTouch) */
     unsigned char present;         /* +0x2C nonzero when the slot holds a record */
@@ -177,7 +177,7 @@ enum RecordRepeatMode {
 #define RECORD_SOUND_KNOB_GRAB 56
 #define RECORD_SOUND_KNOB_RELEASE 57
 #define RECORD_SOUND_KNOB_TICK 58      /* a knob passes a mark */
-#define RECORD_SOUND_BANK_GRAB 238     /* on soundB; the drop stops it (PlaySoundEffectAlt) */
+#define RECORD_SOUND_BANK_GRAB 238     /* on soundB; the drop stops it (StopSoundEffect) */
 #define RECORD_SOUND_BANK_MOVE 239     /* a dragged disc takes another place */
 #define RECORD_SOUND_BANK_DROP 240
 
@@ -470,7 +470,7 @@ typedef struct RecordPlayer {
     CanvasSurface rowTitles[3][RECORD_PLAYLIST_MAX];
     CanvasSurface cardTitles[RECORD_PLAYLIST_MAX]; /* 0x17418 */
     /* 0x19038 set when the thumb stops moving and the move sound was
-     * stopped (PlaySoundEffectAlt 1), cleared when it moves again. */
+     * stopped (StopSoundEffect 1), cleared when it moves again. */
     unsigned char thumbStill;
     unsigned char pad19039[3];
     int dragLastX;                 /* 0x1903C the dragged row's last position */

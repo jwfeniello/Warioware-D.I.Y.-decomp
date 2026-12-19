@@ -9,11 +9,11 @@
 #define SetMenuCategoryControlVisibility target_021ea710
 #define ResetMenuOptionState target_021e6690
 #define SetMenuMessageTextIfReady target_021eb284
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define InitializeMenuSlotDisplay target_021e5b10
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define StartSlotWidgetSlide target_021e59cc
-#define PushControlAnimationKeyframe target_0200d840
+#define SetMotionHop target_0200d840
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -27,9 +27,9 @@ void SetMenuPanelControlsVisibility(ShopScene *), SetMenuActionButtons(ShopScene
     LayOutBoothOptions(ShopScene *, int), SetMenuCategoryControlVisibility(ShopScene *),
     SetEntryAnimation(MenuSprite *, int, int), ResetMenuOptionState(ShopScene *, MenuSprite *),
     SetMenuMessageTextIfReady(ShopScene *, int), SetControlVisibility(MenuSprite *, int),
-    MoveControlToControl(MenuSprite *, MenuSprite *), InitializeMenuSlotDisplay(ShopScene *),
-    MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int), StartSlotWidgetSlide(ShopScene *, int),
-    PushControlAnimationKeyframe(u8 *, int);
+    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *), InitializeMenuSlotDisplay(ShopScene *),
+    MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int), StartSlotWidgetSlide(ShopScene *, int),
+    SetMotionHop(u8 *, int);
 }
 
 /* Selects option `choice` (0-2) of the booth view of booths 0-2
@@ -61,10 +61,10 @@ extern "C" void SelectBoothOption(ShopScene *scene, int choice, int immediate) {
     }
     SetControlVisibility(&scene->categorySprites[SHOP_CATEGORY_MARKER], 1);
     if (immediate) {
-      MoveControlToControl(&scene->categorySprites[SHOP_CATEGORY_MARKER], &scene->categorySprites[gShopOption]);
+      PlaceDisplayObjectAt(&scene->categorySprites[SHOP_CATEGORY_MARKER], &scene->categorySprites[gShopOption]);
       InitializeMenuSlotDisplay(scene);
     } else {
-      MoveSpriteToObjectPos(&scene->categorySprites[SHOP_CATEGORY_MARKER], &scene->categorySprites[gShopOption], 8, 4);
+      MoveDisplayObjectToObject(&scene->categorySprites[SHOP_CATEGORY_MARKER], &scene->categorySprites[gShopOption], 8, 4);
       StartSlotWidgetSlide(scene, 1);
     }
     if (gShopOption == 2)
@@ -75,7 +75,7 @@ extern "C" void SelectBoothOption(ShopScene *scene, int choice, int immediate) {
     /* Through a pointer to the array, as in SelectFourOptionMenuEntry: the
      * member form compiles differently. */
     MenuSprite *sprites = scene->categorySprites;
-    PushControlAnimationKeyframe(sprites[SHOP_CATEGORY_OPTIONS + gShopOption].motion, 4);
+    SetMotionHop(sprites[SHOP_CATEGORY_OPTIONS + gShopOption].motion, 4);
   } else
     SetControlVisibility(&scene->categorySprites[SHOP_CATEGORY_MARKER], 0);
 }

@@ -1,4 +1,4 @@
-func_ov007_021de4e0 kind:function(arm,size=0x480) addr:0x021de4e0
+ConstructRecordPlayer kind:function(arm,size=0x480) addr:0x021de4e0
 DestructRecordPlayer kind:function(arm,size=0x29c) addr:0x021de960
 DeleteRecordPlayer kind:function(arm,size=0x2a4) addr:0x021debfc
 InitRecordPlayerBanks kind:function(arm,size=0x80) addr:0x021deea0
@@ -6,7 +6,7 @@ UpdateRecordPlaybackScene kind:function(arm,size=0xa0) addr:0x021def20
 CallMember38Virtual08_021defc0 kind:function(arm,size=0x14) addr:0x021defc0
 CallShutdownSceneResources_021e009c kind:function(arm,size=0xc) addr:0x021defd4
 TailCallLocalFunc_021defe0 kind:function(arm,size=0xc) addr:0x021defe0
-func_ov007_021defec kind:function(arm,size=0x10b0) addr:0x021defec
+SetUpRecordPlayer kind:function(arm,size=0x10b0) addr:0x021defec
 ShutdownSceneResources_021e009c kind:function(arm,size=0x6c) addr:0x021e009c
 PressRecordStopButton kind:function(arm,size=0x50) addr:0x021e0108
 PressRecordPlayButton kind:function(arm,size=0xc0) addr:0x021e0158

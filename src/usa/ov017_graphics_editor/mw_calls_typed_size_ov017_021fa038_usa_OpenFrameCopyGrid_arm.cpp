@@ -18,12 +18,12 @@
 #define SetFrameEditorPanelCallback target_021ff044
 #define UpdateAnimationCostDisplay target_021ff0c4
 #define SetObjectCapacitySprite_021ff348 target_021ff348
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetHelpText target_020176c4
 #define ShowFrameCopyPrompt target_021fda78
 #define ConfigureObjectFrameGrid target_021fecd4
 #define UpdateFrameCopyOkButton target_021feef0
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -45,11 +45,11 @@ void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     SetFrameEditorPanelCallback(GraphicsObjectMenu *, int, int, int),
     UpdateAnimationCostDisplay(GraphicsObjectMenu *, int, int, int, int),
     SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
-    MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
+    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     SetHelpText(void *, u8 *);
 void ShowFrameCopyPrompt(GraphicsObjectMenu *), ConfigureObjectFrameGrid(GraphicsObjectMenu *),
     UpdateFrameCopyOkButton(GraphicsObjectMenu *),
-    SetControlPositionAndRefresh(GraphicsWidgetList *, int, int);
+    PlaceDisplayObject(GraphicsWidgetList *, int, int);
 }
 
 /* Entries of the callback table. */
@@ -91,8 +91,8 @@ extern "C" void OpenFrameCopyGrid(GraphicsObjectMenu *menu) {
     SetFrameEditorPanelCallback(menu, 20, 1, frames >= 1 ? 1 : 0);
     UpdateAnimationCostDisplay(menu, 20, 1, frames >= 1 ? 1 : 0, 1);
   }
-  MoveWidgetToAbsolutePositionAlt(&menu->digitList, 8, 0, 8, 4);
-  SetControlPositionAndRefresh(&menu->animationList, 30, 23);
+  MoveDisplayObjectTo(&menu->digitList, 8, 0, 8, 4);
+  PlaceDisplayObject(&menu->animationList, 30, 23);
   {
     MemberCallbackRecord cb = target_02205524[CALLBACK_CONFIRM_SOURCE];
     cb.encodedThisAdjustment -= 112;

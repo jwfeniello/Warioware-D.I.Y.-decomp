@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetDisplayObject main_0200dd0c_usa_ghidra_callback
 #define InitAnimationTrack target_0200cd1c

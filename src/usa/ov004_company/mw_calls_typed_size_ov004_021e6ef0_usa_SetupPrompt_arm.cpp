@@ -3,7 +3,7 @@
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
@@ -14,7 +14,7 @@ extern SceneCallback gNoCallback;
 extern SceneCallback gCompanyCallbacks[];
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise);
 /* Opens a choice window with the callbacks of its buttons (the second
@@ -27,7 +27,7 @@ void ShowPromptChoice2(CompanyScene *, int kind, SceneCallback first, SceneCallb
  * data?"; the first button erases it (COMPANY_CALLBACK_ERASE_JOB:
  * ClearSelectedMenuSlot). */
 extern "C" void AskEraseJob(CompanyScene *s, CompanySprite *button) {
-  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(s, button, 0, 1, 0);
   SizePromptToText(s, &s->windowTilemap2,
                    GetMessageString(gMessageBank, COMPANY_MESSAGE(COMPANY_MSG_ERASE_JOB)),
                    COMPANY_PROMPT_ARGS);

@@ -2,28 +2,28 @@
 #define PressMakerSlotEditOrNew ov008_021e10b8_usa_Function
 #define gSaveManager target_021a2d24
 #define gBackupDevice target_0219f920
-#define ActivateButtonAndPlaySound target_02037bd4
-#define FreeSaveDataBuffer target_0202b2c0
-#define CallIfEnabled target_020075e0
+#define ShowButtonStateAndPlaySound target_02037bd4
+#define FreeSavedCreationCopy target_0202b2c0
+#define ReadBackupChipId target_020075e0
 #define SetMotionReverse target_0200ee2c
-#define CopyFromSaveSubBuffer target_0202b244
+#define CopyCreationToWorkBuffer target_0202b244
 #define StartDisplayFade target_02012198
 #define MemCopyAsm target_020956d8
-#define AllocAndLoadSceneBuffer target_0202b26c
+#define KeepSavedCreationCopy target_0202b26c
 #define gSaveWriteRecord target_021cb850
 #define gSaveBrand target_021a2d4c
 #define gEditLock target_021a2c24
 #define gMessageBank target_021a2760
-#define IsValidArchiveHeader target_0202da58
-#define ClearAndInitRecord_0202e7c0 target_0202e7c0
+#define IsCreationHeaderValid target_0202da58
+#define ClearGame target_0202e7c0
 #define InitMicrogameArchive target_0202e96c
 #define InitBlankRecord target_02031ebc
 #define InitRecordArchive target_02031f18
-#define ClearBuffer3800_020320d0 target_020320d0
+#define ClearComic target_020320d0
 #define InitComicArchive target_020320e8
 #define StartMotionDelay target_0200f274
 #define SetControlVisibility target_0200ea20
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define GetMessageString target_0200c3cc
 #define SetHelpText target_020176c4
 /* NAMES END */
@@ -54,24 +54,24 @@ extern u8 gBackupDevice[];
 extern u8 target_021b5e14[];        /* workBuffers[1] + 0xF0: CreationHeader.deviceId */
 extern u8 gMessageBank[];
 extern u8 target_021c3d24[];        /* gMakerMaticGameE000 */
-void CopyFromSaveSubBuffer(u8 *, u8 *, s32);
-s32 IsValidArchiveHeader(u8 *);
-void ActivateButtonAndPlaySound(MakerMatic *, MakerMaticSprite *, s32, s32, s32);
+void CopyCreationToWorkBuffer(u8 *, u8 *, s32);
+s32 IsCreationHeaderValid(u8 *);
+void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, s32, s32, s32);
 void StartDisplayFade(SceneFade *, s32, s32, s32, s32);
 void MemCopyAsm(u8 *, u8 *, s32);
-void FreeSaveDataBuffer(u8 *);
-void AllocAndLoadSceneBuffer(u8 *, u8 *, s32);
-void ClearAndInitRecord_0202e7c0(u8 *);
+void FreeSavedCreationCopy(u8 *);
+void KeepSavedCreationCopy(u8 *, u8 *, s32);
+void ClearGame(u8 *);
 void InitMicrogameArchive(u8 *, u8 *, u16, s32);
 void InitBlankRecord(u8 *);
 void InitRecordArchive(u8 *, u8 *, u16, s32);
-void ClearBuffer3800_020320d0(u8 *);
+void ClearComic(u8 *);
 void InitComicArchive(u8 *, u8 *, u16, s32);
-void CallIfEnabled(u8 *, u8 *);
+void ReadBackupChipId(u8 *, u8 *);
 void StartMotionDelay(SceneList *, s32);
 void SetMotionReverse(MakerMaticSprite *, s32);
 void SetControlVisibility(MakerMaticSprite *, s32);
-void CloseControlIfOpen(MakerMaticSprite *);
+void JumpObjectMotionForward(MakerMaticSprite *);
 u8 *GetMessageString(u8 *, s32);
 void SetHelpText(u8 *, u8 *);
 }
@@ -94,7 +94,7 @@ void SetHelpText(u8 *, u8 *);
 /* A new creation of each kind, made by this save. */
 static inline void NewGame(u8 *buffer, u8 *save)
 {
-    ClearAndInitRecord_0202e7c0(buffer);
+    ClearGame(buffer);
     InitMicrogameArchive(buffer, save + SAVE_OWNER_MAC, *(u16 *)(save + SAVE_CREATED_DAY), *(s32 *)(save + SAVE_SAVE_ID));
 }
 static inline void NewRecord(u8 *buffer, u8 *save)
@@ -104,13 +104,13 @@ static inline void NewRecord(u8 *buffer, u8 *save)
 }
 static inline void NewComic(u8 *buffer, u8 *save)
 {
-    ClearBuffer3800_020320d0(buffer);
+    ClearComic(buffer);
     InitComicArchive(buffer, save + SAVE_OWNER_MAC, *(u16 *)(save + SAVE_CREATED_DAY), *(s32 *)(save + SAVE_SAVE_ID));
 }
 
 /* Press handler of the edit and new buttons, and of OK on the length
  * screen. On the slot screen: the chosen slot's creation is copied to the
- * save manager (CopyFromSaveSubBuffer) and to workBuffers[1]. A filled slot
+ * save manager (CopyCreationToWorkBuffer) and to workBuffers[1]. A filled slot
  * fades out into the kind's maker, with the save's names copied into the
  * creation. An empty slot gets a new creation of the kind and, after 8
  * frames, the name entry (MAKERMATIC_CB_OPEN_NAME_ENTRY), with the label
@@ -121,9 +121,9 @@ extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *but
 {
     if (!MENU_CONTROL_BITS(&scene->lengthList)->visible) {
         target_021cb854[gMakerMaticKind] = gMakerMaticSlot;
-        CopyFromSaveSubBuffer(gSaveManager, scene->slotData[gMakerMaticSlot], gMakerMaticKind);
-        if (IsValidArchiveHeader(scene->slotData[gMakerMaticSlot]) != 0) {
-            ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+        CopyCreationToWorkBuffer(gSaveManager, scene->slotData[gMakerMaticSlot], gMakerMaticKind);
+        if (IsCreationHeaderValid(scene->slotData[gMakerMaticSlot]) != 0) {
+            ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
             StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 0x10, 1, 1);
             u8 *work = (u8 *)&target_021b5d24;
             work[HEADER_A5] = 0;
@@ -142,30 +142,30 @@ extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *but
             creation = *writeRecord;
             creation[HEADER_TEXT48 + HEADER_TEXT_LENGTH - 1] = 0;
             MemCopyAsm(target_021a2d5f, creation + HEADER_TEXT48, HEADER_TEXT_LENGTH);
-            FreeSaveDataBuffer(gSaveManager);
-            AllocAndLoadSceneBuffer(gSaveManager, work, gMakerMaticKind);
+            FreeSavedCreationCopy(gSaveManager);
+            KeepSavedCreationCopy(gSaveManager, work, gMakerMaticKind);
             gEditLock = 0;
             return;
         }
-        ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
-        FreeSaveDataBuffer(gSaveManager);
+        ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
+        FreeSavedCreationCopy(gSaveManager);
         u8 *save = gSaveManager;
         u8 *work;
         switch (gMakerMaticKind) {
         case MAKERMATIC_KIND_GAME:
             work = (u8 *)&target_021b5d24;
             NewGame(work, save);
-            CallIfEnabled(gBackupDevice, target_021b5e14);
+            ReadBackupChipId(gBackupDevice, target_021b5e14);
             break;
         case MAKERMATIC_KIND_RECORD:
             work = (u8 *)&target_021b5d24;
             NewRecord(work, save);
-            CallIfEnabled(gBackupDevice, target_021b5e14);
+            ReadBackupChipId(gBackupDevice, target_021b5e14);
             break;
         case MAKERMATIC_KIND_COMIC:
             work = (u8 *)&target_021b5d24;
             NewComic(work, save);
-            CallIfEnabled(gBackupDevice, target_021b5e14);
+            ReadBackupChipId(gBackupDevice, target_021b5e14);
             break;
         }
         scene->base.control.flags |= SCENE_CONTROL_LOCKED;
@@ -175,18 +175,18 @@ extern "C" void PressMakerSlotEditOrNew(MakerMatic *scene, MakerMaticSprite *but
         gMakerMaticLabel = MAKERMATIC_LABEL_NEW;
         SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 0);
         SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
-        CloseControlIfOpen(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
+        JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
         SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
         SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0);
         scene->slotButtons[MAKERMATIC_SLOT_IMPORT].active = 0;
         u8 *help = GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_HELP_NAME);
         SetHelpText(scene->base.helpText, help);
-        FreeSaveDataBuffer(gSaveManager);
-        AllocAndLoadSceneBuffer(gSaveManager, (u8 *)&target_021b5d24, gMakerMaticKind);
+        FreeSavedCreationCopy(gSaveManager);
+        KeepSavedCreationCopy(gSaveManager, (u8 *)&target_021b5d24, gMakerMaticKind);
     } else {
         scene->base.control.flags |= SCENE_CONTROL_LOCKED;
         target_021c3d24[MAKERMATIC_GAME_LENGTH_BYTE] = (u8)scene->length;
-        ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+        ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
         StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 0x10, 1, 1);
         MAKERMATIC_SET_CALLBACK(scene->fade.done, MAKERMATIC_CB_OPEN_GAME_MAKER_B);
     }

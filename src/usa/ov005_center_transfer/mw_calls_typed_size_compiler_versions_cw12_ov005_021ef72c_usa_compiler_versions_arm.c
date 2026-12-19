@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferRecordValue ov005_021ef72c_usa_compiler_versions
 #define GetTransferRecordInPair target_021ed528

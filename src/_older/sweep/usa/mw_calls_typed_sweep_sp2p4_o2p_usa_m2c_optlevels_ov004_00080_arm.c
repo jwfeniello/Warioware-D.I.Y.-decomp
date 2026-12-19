@@ -2,7 +2,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseListScrollHandle ov004_021e7c28_usa_m2c_sweep_sp2p4_natural_o2p
 #define SnapListScroll target_021e6478
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 /* NAMES END */
@@ -13,7 +13,7 @@ typedef signed char s8;
 #include "wwdiy/company.h"
 
 /* Declared without parameters, as the matched code was built. */
-s32 ActivateButtonAndPlaySound();
+s32 ShowButtonStateAndPlaySound();
 s32 SnapListScroll();
 u32 PlaySoundEffect();
 u32 StopSoundHandle_02005be0();
@@ -39,7 +39,7 @@ u32 ReleaseListScrollHandle(CompanyScene *scene, MenuSprite *handle) {
     scene->dragging = 0;
     i = LIST_BAR_FIRST;
     do {
-        ActivateButtonAndPlaySound(scene, &scene->listSprites[i], scene->barAnimation, 0, 0);
+        ShowButtonStateAndPlaySound(scene, &scene->listSprites[i], scene->barAnimation, 0, 0);
         i += 1;
     } while (i <= LIST_BAR_LAST);
     SnapListScroll(scene);

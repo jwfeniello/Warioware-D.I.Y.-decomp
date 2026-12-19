@@ -76,6 +76,7 @@ follows from the brand (bank 0x20: `iorz`, `rofl`, `ttyl`, ...), except
 | `0xB95A` | 7 + 2 x 0x114 | music, laid out as a record's song ([format](diy_music_format.md)) |
 | `0xBB89` | 15 x 720 | AI: per object, six groups of 120 bytes |
 | `0xE5B9` | 6 x 6 | win conditions |
+| `0xE5DD` | 25 | the command shown as the game starts ("Dodge!") |
 | `0xE5F6` | 15 | object numbers, front first |
 | `0xE605` | 1 | length: 0 short (8 beats), 1 long (16 beats) |
 | `0xE606` | 15 | each object's place in that order |

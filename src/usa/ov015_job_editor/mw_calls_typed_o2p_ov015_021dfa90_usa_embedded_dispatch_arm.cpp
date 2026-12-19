@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseJobEditorResources ov015_021dfa90_usa_embedded_dispatch
 #define ReleaseTileBuffer target_02008dec

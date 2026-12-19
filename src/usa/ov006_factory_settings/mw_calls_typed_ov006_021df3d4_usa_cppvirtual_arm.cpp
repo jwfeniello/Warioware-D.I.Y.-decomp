@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseFactoryResources ov006_021df3d4_usa_cppvirtual
 #define FreeHeapLocked target_0200274c

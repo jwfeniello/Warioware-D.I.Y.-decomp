@@ -4,7 +4,7 @@
 #define gSaveManagerHigh target_021cad24
 #define GetLessonProgress target_0202a4b4
 #define StartDisplayFade target_02012198
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define ShowCompanyRoomMessage target_021e4cbc
 /* NAMES END */
 typedef unsigned char u8;
@@ -27,7 +27,7 @@ typedef void (Parent::*Callback)();
 extern "C" {
 extern Action gCompanyCallbacks[];
 extern u8 gCompanyRoom, gSaveManager[], gSaveManagerHigh[];
-void StartDisplayFade(SceneFade *, int, int, int, int), CommitSaveWithWorkerSync(u8 *),
+void StartDisplayFade(SceneFade *, int, int, int, int), WriteSaveAndWait(u8 *),
     ShowCompanyRoomMessage(CompanyScene *, int);
 int GetLessonProgress(u8 *, int, int);
 }
@@ -55,7 +55,7 @@ extern "C" void OnNoticeClosed(CompanyScene *s, MenuMask *window) {
   }
   gSaveManagerHigh[HIGH_DIRTY] = 1;
   if (gSaveManagerHigh[HIGH_DIRTY])
-    CommitSaveWithWorkerSync(gSaveManager);
+    WriteSaveAndWait(gSaveManager);
   ShowCompanyRoomMessage(s, gCompanyRoom);
   s->recordProgress = GetLessonProgress(gSaveManager, COMPANY_LESSON_RECORDS, 0);
   s->comicProgress = GetLessonProgress(gSaveManager, COMPANY_LESSON_COMICS, 0);

@@ -1,31 +1,28 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearKeyboardText main_0203ca04_usa_m2c_sweep_sp2p4_natural_s
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
-void ClearKeyboardText(void *arg0) {
-    s32 var_ip;
-    s32 var_lr;
-    void *temp_r1;
+/* Empties the keyboard's text and the text it was opened with, and puts the
+ * cursor on the first cell. (The goto and the address of each byte are
+ * written as they are because a plain loop compiles differently.) */
+void ClearKeyboardText(Keyboard *keyboard) {
+    int cell;
+    int byte;
+    Keyboard *at;
 
-    var_ip = 0;
-    M2C_FIELD(arg0, s32 *, 0xB4DC) = 0;
+    cell = 0;
+    keyboard->cursorIndex = 0;
     do {
-        var_lr = 0;
-loop_2:
-        temp_r1 = arg0 + (var_ip * 3) + var_lr;
-        M2C_FIELD(temp_r1, s8 *, 0xB4E0) = 0;
-        var_lr += 1;
-        M2C_FIELD(temp_r1, s8 *, 0xB54C) = 0;
-        if (var_lr < 3) {
-            goto loop_2;
+        byte = 0;
+next_byte:
+        at = (Keyboard *)((unsigned char *)keyboard + (cell * KEYBOARD_CELL_BYTES) + byte);
+        at->text[0][0] = 0;
+        byte += 1;
+        at->original[0][0] = 0;
+        if (byte < KEYBOARD_CELL_BYTES) {
+            goto next_byte;
         }
-        var_ip += 1;
-    } while (var_ip < 0x24);
+        cell += 1;
+    } while (cell < KEYBOARD_CELLS);
 }
-

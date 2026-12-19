@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferRequestState ov005_021f6368_usa_m2c_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define FindLatestTransferRecordByDate target_021f60fc
 #define GetTransferContext_020263b8 target_020263b8
-#define Transfer_Call02022294 target_020266e4
+#define Transfer_RequestOperationBEnabled target_020266e4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -20,7 +19,7 @@ extern M2C_UNK target_02204fa0;
 extern s32 FindLatestTransferRecordByDate();
 extern s8 *target_021a2b90;
 s32 GetTransferContext_020263b8();
-s32 Transfer_Call02022294();
+s32 Transfer_RequestOperationBEnabled();
 
 void UpdateTransferRequestState(void *arg0) {
     s32 var_r0;
@@ -29,7 +28,7 @@ void UpdateTransferRequestState(void *arg0) {
     if (M2C_FIELD(target_021a2b90, u8 *, 0x1D90) != 0) {
         return;
     }
-    if (Transfer_Call02022294(GetTransferContext_020263b8(), 1) == 0) {
+    if (Transfer_RequestOperationBEnabled(GetTransferContext_020263b8(), 1) == 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;

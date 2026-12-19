@@ -1,61 +1,60 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SaveWidgetPositionAndReset main_0200ee98_usa_m2c_sweep_sp2p4_byte
-#define SnapWidgetToAbsolutePosition main_0200ef04_usa_m2c_sweep_sp2p4_byte
-#define MoveWidgetToAbsolutePositionAlt main_0200f084_usa_m2c_sweep_sp2p4_byte
+#define MoveMotionIntoPosition main_0200ee98_usa_m2c_sweep_sp2p4_byte
+#define MovePositionIntoMotion main_0200ef04_usa_m2c_sweep_sp2p4_byte
+#define MoveDisplayObjectTo main_0200f084_usa_m2c_sweep_sp2p4_byte
 #define PushShownMotionKeyframe target_0200d75c
 #define ClearMotion target_0200d814
 #define SetMotionOffset target_0200e560
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
 
- PushShownMotionKeyframe();
- ClearMotion();
- SetMotionOffset();
-s16 GetAbsoluteX();
-s16 GetAbsoluteY();
+void PushShownMotionKeyframe();            /* (motion, time, animation, x, y, curve) */
+void ClearMotion();
+void SetMotionOffset();
+short GetAbsoluteX();                      /* x + motionX */
+short GetAbsoluteY();
 
-/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_180_1_arm.c. */
-void SaveWidgetPositionAndReset(void *arg0) {
-    s16 temp_r4;
+/* Older version, not used by the build (the current one is in
+ * mw_calls_typed_main_usa_180_1_arm.c): makes the place the motion has brought
+ * the object to its position and ends the motion. */
+void MoveMotionIntoPosition(DisplayObject *object) {
+    short y;
 
-    temp_r4 = GetAbsoluteY();
-    M2C_FIELD(arg0, s16 *, 0x14) = GetAbsoluteX(arg0);
-    M2C_FIELD(arg0, s16 *, 0x16) = temp_r4;
-    SetMotionOffset(arg0, 0, 0);
-    ClearMotion(((void *)arg0) + 0x24);
+    y = GetAbsoluteY();
+    object->x = GetAbsoluteX(object);
+    object->y = y;
+    SetMotionOffset(object, 0, 0);
+    ClearMotion(object->motion);
 }
 
-/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_180_1_arm.c. */
-void SnapWidgetToAbsolutePosition(void *arg0) {
-    s16 temp_r4;
+/* Older version, not used by the build (current one: see above): the reverse,
+ * the position becomes the motion's offset and x and y are 0. */
+void MovePositionIntoMotion(DisplayObject *object) {
+    short x;
 
-    temp_r4 = GetAbsoluteX();
-    SetMotionOffset(arg0, temp_r4, GetAbsoluteY(arg0));
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
-    M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    ClearMotion(((void *)arg0) + 0x24);
+    x = GetAbsoluteX();
+    SetMotionOffset(object, x, GetAbsoluteY(object));
+    object->x = 0;
+    object->y = 0;
+    ClearMotion(object->motion);
 }
 
-void MoveWidgetToAbsolutePositionAlt(void *arg0, s16 arg1, s32 arg2, u16 arg3, u8 arg4) {
-    s16 temp_r8;
-    s16 temp_r9;
+/* Moves an object from where it is to (x, y) in `frames` frames, with the
+ * given curve (enum MotionCurve of wwdiy/widget.h). The motion is the whole
+ * position then: object->x and y are 0. */
+void MoveDisplayObjectTo(DisplayObject *object, short x, int y, unsigned short frames, unsigned char curve) {
+    short fromY;
+    short fromX;
 
-    temp_r9 = GetAbsoluteX();
-    temp_r8 = GetAbsoluteY(arg0);
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
-    M2C_FIELD(arg0, s16 *, 0x16) = 0;
-    SetMotionOffset(arg0, temp_r9, temp_r8);
-    ClearMotion(((void *)arg0) + 0x24);
-    PushShownMotionKeyframe(((void *)arg0) + 0x24, 0U, -1, temp_r9, (s32) temp_r8, (s32) arg4);
-    PushShownMotionKeyframe(((void *)arg0) + 0x24, arg3, -1, arg1, arg2, 0);
-    PushShownMotionKeyframe(((void *)arg0) + 0x24, (u16) (arg3 + 1), -1, arg1, arg2, 0);
+    fromX = GetAbsoluteX();                /* (object), still in its register */
+    fromY = GetAbsoluteY(object);
+    object->x = 0;
+    object->y = 0;
+    SetMotionOffset(object, fromX, fromY);
+    ClearMotion(object->motion);
+    PushShownMotionKeyframe(object->motion, 0, -1, fromX, (int)fromY, (int)curve);
+    PushShownMotionKeyframe(object->motion, frames, -1, x, y, 0);
+    PushShownMotionKeyframe(object->motion, (unsigned short)(frames + 1), -1, x, y, 0);
 }
-

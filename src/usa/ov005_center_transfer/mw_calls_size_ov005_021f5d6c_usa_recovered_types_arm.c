@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetTransferScrollDirection ov005_021f5d6c_usa_recovered_types
 /* NAMES END */

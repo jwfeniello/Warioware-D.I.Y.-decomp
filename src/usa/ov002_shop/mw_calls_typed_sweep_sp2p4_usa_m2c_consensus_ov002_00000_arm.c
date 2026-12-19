@@ -1,52 +1,48 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructShopScene ov002_021dee74_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeletingDestructShopScene ov002_021df304_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
 #define DestroyMemberAt20 target_0200cd04
 #define DestructPaletteResource target_0200794c
-#define DestructMenuWidget target_0203aa6c
+#define DestructKeyboard target_0203aa6c
 #define DestructShelf target_0203d70c
 #define DestructCase target_0204094c
-#define DestroySceneObject target_02045da8
-#define DestructTextPanel target_02046c20
-#define DestructWidget_0203a420 target_0203a420
+#define DestructMask target_02045da8
+#define DestructEventProc target_02046c20
+#define DestructSavingWindow target_0203a420
 #define DestructSceneBase target_0203553c
 #define DestructStagePlate target_021dee4c
 #define ReleaseSceneResources_021e1964 target_021e1964
 #define DestroyArray target_020b6020
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/shop.h"
 /* Destroys every element of a member array. */
 #define DESTROY_ARRAY(array, destroy) DestroyArray(array, SHOP_COUNT(array), sizeof((array)[0]), destroy)
 
 void *DestructPaletteResource(void *);
 void *DestructDisplayContainer(void *);
-void *DestructMenuWidget(void *);
+void *DestructKeyboard(void *);
 void *DestructShelf(void *);
 void *DestructCase(void *);
-void *DestroySceneObject(void *);
-void *DestructTextPanel(void *);
+void *DestructMask(void *);
+void *DestructEventProc(void *);
 /* The vtables of the scene (021f0420), its control (021f0480) and its
  * virtual base (021f04f0), and the construction table passed to the base
  * destructor (021efd8c). */
-extern M2C_UNK target_021efd8c;
-extern M2C_UNK target_021f0420;
-extern M2C_UNK target_021f0480;
-extern M2C_UNK target_021f04f0;
+extern s32 target_021efd8c;
+extern s32 target_021f0420;
+extern s32 target_021f0480;
+extern s32 target_021f04f0;
 s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
-s32 DestructWidget_02012898(void *);
-s32 DestructWidget_0203a420(void *);
+s32 DestructSprite(void *);
+s32 DestructSavingWindow(void *);
 void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
@@ -65,58 +61,58 @@ void *DestructShopScene(ShopScene *scene) {
     ReleaseSceneResources_021e1964(scene);
     DestroySoundHandle(&scene->sound2EA5C);
     DESTROY_ARRAY(scene->musicSounds, DestroySoundHandle);
-    DestructMenuWidget(&scene->keyboard);
-    DestructTextPanel(&scene->script);
-    DestructWidget_02012898(&scene->sprite22168);
+    DestructKeyboard(&scene->keyboard);
+    DestructEventProc(&scene->script);
+    DestructSprite(&scene->sprite22168);
     DestroySoundHandle(&scene->fade.sound);
     DestroyMemberAt20(&scene->fade.motion);
-    DestroySceneObject(&scene->textWidget);
-    DestructWidget_0203a420(&scene->promptSprite);
+    DestructMask(&scene->textWidget);
+    DestructSavingWindow(&scene->promptSprite);
     DestructShelf(&scene->shelf);
     DestroySoundHandle(&scene->slotWidget.sound);
     DestroyMemberAt20(&scene->slotWidget.motion);
     DestroySoundHandle(&scene->pageWidget.sound);
     DestroyMemberAt20(&scene->pageWidget.motion);
-    DESTROY_ARRAY(scene->slideSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->slideSprites, DestructSprite);
     DestructDisplayContainer(&scene->slideList);
-    DESTROY_ARRAY(scene->sprites17900, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->sprites17900, DestructSprite);
     DestructDisplayContainer(&scene->list17828);
-    DESTROY_ARRAY(scene->plateSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->plateSprites, DestructSprite);
     DestructStagePlate(&scene->stagePlate);
-    DESTROY_ARRAY(scene->scoreDigits, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->scoreDigits, DestructSprite);
     DestructDisplayContainer(&scene->scoreList);
-    DESTROY_ARRAY(scene->itemSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->itemSprites, DestructSprite);
     DestructCase(&scene->itemPanel);
-    DESTROY_ARRAY(scene->statSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->statSprites, DestructSprite);
     DestructDisplayContainer(&scene->statList);
-    DESTROY_ARRAY(scene->secondaryActionButtons, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->secondaryActionButtons, DestructSprite);
     DestructDisplayContainer(&scene->secondaryActionList);
-    DESTROY_ARRAY(scene->actionButtons, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->actionButtons, DestructSprite);
     DestructDisplayContainer(&scene->actionList);
-    DESTROY_ARRAY(scene->pairSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->pairSprites, DestructSprite);
     DestructDisplayContainer(&scene->pairList);
-    DESTROY_ARRAY(scene->panelSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->panelSprites, DestructSprite);
     DestructDisplayContainer(&scene->panelList);
-    DESTROY_ARRAY(scene->dialogSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->dialogSprites, DestructSprite);
     DestructDisplayContainer(&scene->dialogList);
-    DESTROY_ARRAY(scene->stageMarks, DestructWidget_02012898);
-    DESTROY_ARRAY(scene->stageTiles, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->stageMarks, DestructSprite);
+    DESTROY_ARRAY(scene->stageTiles, DestructSprite);
     DestructDisplayContainer(&scene->stageList);
-    DESTROY_ARRAY(scene->entrySprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->entrySprites, DestructSprite);
     DestructDisplayContainer(&scene->entryList);
-    DESTROY_ARRAY(scene->tabSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->tabSprites, DestructSprite);
     DestructDisplayContainer(&scene->tabList);
-    DESTROY_ARRAY(scene->sprites6A2C, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->sprites6A2C, DestructSprite);
     DestructDisplayContainer(&scene->list6954);
-    DESTROY_ARRAY(scene->optionSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->optionSprites, DestructSprite);
     DestructDisplayContainer(&scene->optionList);
-    DESTROY_ARRAY(scene->categorySprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->categorySprites, DestructSprite);
     DestructDisplayContainer(&scene->categoryList);
-    DESTROY_ARRAY(scene->homeSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->homeSprites, DestructSprite);
     DestructDisplayContainer(&scene->homeList);
     DestroySoundHandle(&scene->widget3DC4.sound);
     DestroyMemberAt20(&scene->widget3DC4.motion);
-    DESTROY_ARRAY(scene->sprites2834, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->sprites2834, DestructSprite);
     DestructDisplayContainer(&scene->list275C);
     DestructPaletteResource(&scene->logoPalette);
     DestructTilemap(&scene->windowTilemap2);
@@ -141,58 +137,58 @@ void *DeletingDestructShopScene(ShopScene *scene) {
     ReleaseSceneResources_021e1964(scene);
     DestroySoundHandle(&scene->sound2EA5C);
     DESTROY_ARRAY(scene->musicSounds, DestroySoundHandle);
-    DestructMenuWidget(&scene->keyboard);
-    DestructTextPanel(&scene->script);
-    DestructWidget_02012898(&scene->sprite22168);
+    DestructKeyboard(&scene->keyboard);
+    DestructEventProc(&scene->script);
+    DestructSprite(&scene->sprite22168);
     DestroySoundHandle(&scene->fade.sound);
     DestroyMemberAt20(&scene->fade.motion);
-    DestroySceneObject(&scene->textWidget);
-    DestructWidget_0203a420(&scene->promptSprite);
+    DestructMask(&scene->textWidget);
+    DestructSavingWindow(&scene->promptSprite);
     DestructShelf(&scene->shelf);
     DestroySoundHandle(&scene->slotWidget.sound);
     DestroyMemberAt20(&scene->slotWidget.motion);
     DestroySoundHandle(&scene->pageWidget.sound);
     DestroyMemberAt20(&scene->pageWidget.motion);
-    DESTROY_ARRAY(scene->slideSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->slideSprites, DestructSprite);
     DestructDisplayContainer(&scene->slideList);
-    DESTROY_ARRAY(scene->sprites17900, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->sprites17900, DestructSprite);
     DestructDisplayContainer(&scene->list17828);
-    DESTROY_ARRAY(scene->plateSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->plateSprites, DestructSprite);
     DestructStagePlate(&scene->stagePlate);
-    DESTROY_ARRAY(scene->scoreDigits, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->scoreDigits, DestructSprite);
     DestructDisplayContainer(&scene->scoreList);
-    DESTROY_ARRAY(scene->itemSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->itemSprites, DestructSprite);
     DestructCase(&scene->itemPanel);
-    DESTROY_ARRAY(scene->statSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->statSprites, DestructSprite);
     DestructDisplayContainer(&scene->statList);
-    DESTROY_ARRAY(scene->secondaryActionButtons, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->secondaryActionButtons, DestructSprite);
     DestructDisplayContainer(&scene->secondaryActionList);
-    DESTROY_ARRAY(scene->actionButtons, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->actionButtons, DestructSprite);
     DestructDisplayContainer(&scene->actionList);
-    DESTROY_ARRAY(scene->pairSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->pairSprites, DestructSprite);
     DestructDisplayContainer(&scene->pairList);
-    DESTROY_ARRAY(scene->panelSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->panelSprites, DestructSprite);
     DestructDisplayContainer(&scene->panelList);
-    DESTROY_ARRAY(scene->dialogSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->dialogSprites, DestructSprite);
     DestructDisplayContainer(&scene->dialogList);
-    DESTROY_ARRAY(scene->stageMarks, DestructWidget_02012898);
-    DESTROY_ARRAY(scene->stageTiles, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->stageMarks, DestructSprite);
+    DESTROY_ARRAY(scene->stageTiles, DestructSprite);
     DestructDisplayContainer(&scene->stageList);
-    DESTROY_ARRAY(scene->entrySprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->entrySprites, DestructSprite);
     DestructDisplayContainer(&scene->entryList);
-    DESTROY_ARRAY(scene->tabSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->tabSprites, DestructSprite);
     DestructDisplayContainer(&scene->tabList);
-    DESTROY_ARRAY(scene->sprites6A2C, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->sprites6A2C, DestructSprite);
     DestructDisplayContainer(&scene->list6954);
-    DESTROY_ARRAY(scene->optionSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->optionSprites, DestructSprite);
     DestructDisplayContainer(&scene->optionList);
-    DESTROY_ARRAY(scene->categorySprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->categorySprites, DestructSprite);
     DestructDisplayContainer(&scene->categoryList);
-    DESTROY_ARRAY(scene->homeSprites, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->homeSprites, DestructSprite);
     DestructDisplayContainer(&scene->homeList);
     DestroySoundHandle(&scene->widget3DC4.sound);
     DestroyMemberAt20(&scene->widget3DC4.motion);
-    DESTROY_ARRAY(scene->sprites2834, DestructWidget_02012898);
+    DESTROY_ARRAY(scene->sprites2834, DestructSprite);
     DestructDisplayContainer(&scene->list275C);
     DestructPaletteResource(&scene->logoPalette);
     DestructTilemap(&scene->windowTilemap2);

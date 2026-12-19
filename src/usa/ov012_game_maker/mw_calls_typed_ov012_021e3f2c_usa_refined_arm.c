@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreMakerPanels ov012_021e3f2c_usa_refined
 #define SetControlVisibility target_0200ea20

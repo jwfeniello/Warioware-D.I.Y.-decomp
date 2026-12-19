@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferButtonDialog ov005_021e68d8_usa_m2c_bulk_sweep_sp2p4_value_0_s
 #define SetTransferSlotEnabled target_0220185c

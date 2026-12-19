@@ -3,6 +3,7 @@
 #define gGraphicsEditObject target_021a2bcc
 #define gGraphicsEditFrame target_021a2c88
 #define WritePackedTileRegion target_01ff8bc4
+#define gPaintScreenCallbacks target_02202600
 #define gSaveWriteRecord target_021cb850
 #define gGraphicsEditAnimation target_021a2c8c
 #define GetObjectArtFrameCount target_02031458
@@ -11,11 +12,11 @@
 #define AllocWithFlags target_02002730
 #define GetObjectFrameTiles_02031498 target_02031498
 #define ConstructImageBuffer target_01ff81c4
-#define InitFramePreviewCanvas target_02035d60
+#define InitObjectFrameCanvas target_02035d60
 #define DestructImageBuffer target_01ff81fc
 #define ReadPackedTileRegion target_01ff8ab0
 #define FreeHeapLocked target_0200274c
-#define FlushCopyGraphicsTiles target_020086d8
+#define CopyToVram target_020086d8
 #define StartMotionDelay target_0200f274
 /* NAMES END */
 
@@ -30,10 +31,10 @@ extern int gGraphicsEditObject, gGraphicsEditAnimation, gGraphicsEditFrame; /* o
 int GetObjectArtFrameCount(u8 *, int, int), GetObjectSize(u8 *, int),
     GetSpriteTileNumber(unsigned char *);
 u8 *AllocWithFlags(int, int), *GetObjectFrameTiles_02031498(u8 *, int, int, int);
-void ConstructImageBuffer(GraphicsSurface *), InitFramePreviewCanvas(GraphicsSurface *, int),
+void ConstructImageBuffer(GraphicsSurface *), InitObjectFrameCanvas(GraphicsSurface *, int),
     DestructImageBuffer(GraphicsSurface *), ReadPackedTileRegion(GraphicsCanvas *, u8 *),
     WritePackedTileRegion(GraphicsSurface *, u8 *), FreeHeapLocked(u8 *),
-    FlushCopyGraphicsTiles(int, u8 *, int, unsigned);
+    CopyToVram(int, u8 *, int, unsigned);
 void StartMotionDelay(void *, int);
 /* The callback table at 02202600 as word pairs. A local union: copying a
  * GraphicsCallback makes the C++ compiler emit an assignment operator. */
@@ -43,7 +44,7 @@ union Point {
   };
   int xy[2];
 };
-extern Point target_02202600[];
+extern Point gPaintScreenCallbacks[];
 }
 
 /* End callback of the slide to the frame stage of the frame picker (entry
@@ -55,14 +56,14 @@ extern Point target_02202600[];
 extern "C" void RenderGraphicsSelectionFrames(GraphicsEditor *editor) {
   u8 *ctx = (u8 *)&gSaveWriteRecord;
   StartMotionDelay(&editor->vtable38, 7);
-  Point p = {target_02202600[35].x, target_02202600[35].y - 112};
+  Point p = {gPaintScreenCallbacks[35].x, gPaintScreenCallbacks[35].y - 112};
   *(Point *)&editor->animationEndCallback = p;
   int count =
       GetObjectArtFrameCount(*(u8 **)ctx, gGraphicsEditObject, editor->pickerAnimation);
   int size = GetObjectSize(*(u8 **)ctx, gGraphicsEditObject);
   GraphicsSurface preview;
   ConstructImageBuffer(&preview);
-  InitFramePreviewCanvas(&preview, size);
+  InitObjectFrameCanvas(&preview, size);
   for (int i = 0; i < count; ++i) {
     /* framePreviewSprites[i].image from the array's byte address (0x18A18):
      * the member form folds the offsets and compiles differently. */
@@ -79,7 +80,7 @@ extern "C" void RenderGraphicsSelectionFrames(GraphicsEditor *editor) {
     } else
       WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(*(u8 **)ctx, gGraphicsEditObject,
                                                 editor->pickerAnimation, i));
-    FlushCopyGraphicsTiles(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, preview.pixels, tile * 128, preview.size);
+    CopyToVram(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, preview.pixels, tile * 128, preview.size);
   }
   DestructImageBuffer(&preview);
 }

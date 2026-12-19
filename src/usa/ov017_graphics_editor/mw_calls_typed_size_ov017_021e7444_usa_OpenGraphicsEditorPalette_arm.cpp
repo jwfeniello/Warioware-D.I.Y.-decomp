@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectGraphicsStampCategory ov017_021e7444_usa_OpenGraphicsEditorPalette
 #define gGraphicsEditTarget target_021a2c94
-#define SetGraphicsEditorPalette target_02039534
+#define SetDefaultMessageBarText target_02039534
 #define gMessageBank target_021a2760
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define GetMessageString target_0200c3cc
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
@@ -27,18 +27,18 @@ void ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep_021f4ea4(G
     PlaySoundEffect(GraphicsSound *, int);
 }
 extern "C" {
-extern u8 gMessageBank[], target_022052c4[]; /* target_022052c4: passed to LoadTwoResources */
+extern u8 gMessageBank[], target_022052c4[]; /* target_022052c4: passed to SetRomDirectory */
 extern u8 *target_02202c6c[][5];  /* stamp sheet file per category; row 1 for record slots */
 u8 *GetMessageString(u8 *, int);
-void SetGraphicsEditorPalette(GraphicsEditor *, u8 *), SelectRadioButton(GraphicsButtonGroup *, int),
-    LoadStampSheetAndRenderIcons(GraphicsEditor *), LoadTwoResources(u8 *), ReleaseImageBuffer(GraphicsSurface *),
+void SetDefaultMessageBarText(GraphicsEditor *, u8 *), SelectRadioButton(GraphicsButtonGroup *, int),
+    LoadStampSheetAndRenderIcons(GraphicsEditor *), SetRomDirectory(u8 *), ReleaseImageBuffer(GraphicsSurface *),
     LoadCanvasCharFile(GraphicsSurface *, u8 *, int, int), ResetEditorIdleTimer(GraphicsEditor *);
 void PlaceStampMark(GraphicsEditor *);
 }
 
 /* Press handler of the stamp category buttons: finishes the running step,
  * passes the category's message (0xF0089 + category on a record slot,
- * 0xF0074 + category otherwise) to SetGraphicsEditorPalette, resets the
+ * 0xF0074 + category otherwise) to SetDefaultMessageBarText, resets the
  * chosen stamp and the stamp page to 0, and moves the tool cursor. Main
  * button 5 is active (animation 2) only for the last category outside a
  * piece edit. Then loads the category's stamp sheet into stampSheet and
@@ -48,11 +48,11 @@ extern "C" void SelectGraphicsStampCategory(GraphicsEditor *editor) {
   FinishGraphicsToolStep_021f4ea4(editor);
   editor->toolStep = 0;
   if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART)
-    SetGraphicsEditorPalette(
+    SetDefaultMessageBarText(
         editor,
         GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0089));
   else
-    SetGraphicsEditorPalette(
+    SetDefaultMessageBarText(
         editor,
         GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0074));
   editor->stampItem = 0;
@@ -70,7 +70,7 @@ extern "C" void SelectGraphicsStampCategory(GraphicsEditor *editor) {
     SetEntryAnimation(&editor->buttons[5], 0, 2);
   GRAPHICS_SET_ACTIVE(&editor->buttons[5], lastCategory);
   LoadStampSheetAndRenderIcons(editor);
-  LoadTwoResources(target_022052c4);
+  SetRomDirectory(target_022052c4);
   ReleaseImageBuffer(&editor->stampSheet);
   int category = editor->stampCategoryGroup.selected;
   int recordSlot = gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL || gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL_PART;

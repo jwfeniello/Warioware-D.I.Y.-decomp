@@ -7,7 +7,7 @@
 #define gArrangementHighlightedSlot target_021a2bf4
 #define gArrangementSelectedSlot target_021a2bfc
 #define IsArrangementHighlighting target_021f7928
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 /* NAMES END */
 
 typedef unsigned char u8;
@@ -19,7 +19,7 @@ extern int gArrangementSelectedSlot;     /* selected slot */
 int IsArrangementHighlighting(ArrangementScene *);
 short GetArrangementBarY(ArrangementScene *, int);
 void ClearMotion(u8 *), SetMotionOffset(MusicWidget *, short, short),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, int, int);
+    MoveDisplayObjectTo(MusicWidget *, short, short, int, int);
 }
 
 /* Moves the slot cursor (widgets[ARRANGE_SLOT_CURSOR]) to the bar of the
@@ -48,5 +48,5 @@ extern "C" void PositionSoundPatternCursor(ArrangementScene *scene, int immediat
     scene->widgets[ARRANGE_DROP_MARKER].y = y;
     SetMotionOffset(&scene->widgets[ARRANGE_DROP_MARKER], 0, 0);
   } else
-    MoveWidgetToAbsolutePositionAlt(&scene->widgets[ARRANGE_SLOT_CURSOR], x, y, 8, 4);
+    MoveDisplayObjectTo(&scene->widgets[ARRANGE_SLOT_CURSOR], x, y, 8, 4);
 }

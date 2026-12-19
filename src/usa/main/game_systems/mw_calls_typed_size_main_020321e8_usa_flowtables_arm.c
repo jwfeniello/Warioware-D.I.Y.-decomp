@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AreComicsEqual main_020321e8_usa_flowtables
 /* NAMES END */
 typedef unsigned char u8;
 #define NULL 0
 
-/* The size of a creation of this kind (GetSaveRecordSize). */
+/* The size of a creation of this kind (GetCreationSize). */
 #define COMIC_SIZE 0x3800
 
 /* Returns 1 when two comics (SAVE_KIND_COMIC) are equal over all COMIC_SIZE

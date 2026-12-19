@@ -22,9 +22,9 @@
 #define IsMakerObjectLocked target_021e9e64
 #define IsMakerSongLocked target_021e9ebc
 #define IsMakerRulesLocked target_021e9f10
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 #define gSaveManagerHigh target_021cad24
@@ -57,9 +57,9 @@ int IsMakerBackgroundLocked(void *);
 int IsMakerObjectLocked(void *, int);
 int IsMakerSongLocked(void *);
 int IsMakerRulesLocked(void *);
-void ActivateButtonAndPlaySound(void *, int, int, int, int);
+void ShowButtonStateAndPlaySound(void *, int, int, int, int);
 void StartMotionDelay(void *, int);
-void DrawEditorPromptBackground(void *, void *, int);
+void DrawPromptTextLayer(void *, void *, int);
 void StartDisplayFade(void *, int, int, int, int);
 void ResetMenuSoundState(void *, int);
 void PlayMotionWithCallback(void *, int, u32, u32);
@@ -78,7 +78,7 @@ extern Pair gNoCallback;
 #define W(o) (*(s32 *)(self + (o)))
 #define E(o) (*(s32 *)(gMakerCallbacks + (o)))
 #define STATE (*(s16 *)(self + 0x296a))
-#define SHOW(r) ActivateButtonAndPlaySound(self, arg, 0, (r) != 0 ? 3 : 1, 0)
+#define SHOW(r) ShowButtonStateAndPlaySound(self, arg, 0, (r) != 0 ? 3 : 1, 0)
 #define OPEN(r, o)                                                             \
   do {                                                                         \
     SHOW(r);                                                                   \
@@ -122,7 +122,7 @@ extern "C" void PressMakerEditButton(u8 *self, int arg) {
       return;
     } else if (gMakerInfoItem == 1) {
       OPEN(IsMakerLengthLocked(self), 0x2a0);
-      DrawEditorPromptBackground(self, self + 0x2578, GetMessageString(gMessageBank, 0xa001d));
+      DrawPromptTextLayer(self, self + 0x2578, GetMessageString(gMessageBank, 0xa001d));
       return;
     }
     break;

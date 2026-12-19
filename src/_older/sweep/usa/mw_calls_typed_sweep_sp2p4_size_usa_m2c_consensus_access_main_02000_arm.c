@@ -1,9 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ScriptResetVariableSlot main_02049868_usa_m2c_consensus_access_sweep_sp2p4_calls_s
+#define ScriptCmdReadTrack main_02049868_usa_m2c_consensus_access_sweep_sp2p4_calls_s
 #define gMusicEditTrack target_021a2c48
 #define gTutorialScript target_021cc990
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define gScriptOperands target_021cc99c
+#define ReadScriptU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,16 +15,16 @@ typedef unsigned char u8;
 
 extern s32 gMusicEditTrack;
 extern s32 gTutorialScript;
-extern u32 target_021cc99c;
-u8 ResolveScriptVariableOperandU8();
+extern u32 gScriptOperands;
+u8 ReadScriptU8();
 void * GetScriptVariableSlot();
 
-s32 ScriptResetVariableSlot(void *arg0) {
+s32 ScriptCmdReadTrack(void *arg0) {
     u8 sp0;
     void *temp_r0;
 
     sp0 = 0;
-    ResolveScriptVariableOperandU8((void **) arg0, &sp0, &target_021cc99c);
+    ReadScriptU8((void **) arg0, &sp0, &gScriptOperands);
     if ((u32) sp0 < 8U) {
         temp_r0 = GetScriptVariableSlot(&gTutorialScript, (u32) sp0);
         if (temp_r0 != NULL) {

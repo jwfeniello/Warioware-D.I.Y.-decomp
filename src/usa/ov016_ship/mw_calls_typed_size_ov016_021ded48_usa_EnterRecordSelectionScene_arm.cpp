@@ -7,7 +7,7 @@
 #define gRandom target_01ffe200
 #define gSaveManager target_021a2d24
 #define gSaveWriteRecord target_021cb850
-#define CallInitializeScenePromptControls target_0203566c
+#define StartSceneBase target_0203566c
 #define StampShippedGame target_020307fc
 #define StampShippedRecord target_02031fb0
 #define StampShippedComic target_02032178
@@ -27,7 +27,7 @@ extern u8 gRandom[], gSaveManager[], gSaveManagerHigh[], gShipShowIntro[];
 /* data_021cb850 = gSaveManagerHigh + 0xB2C: SaveManager.writeRecord. */
 extern u8 *gSaveWriteRecord;
 extern int gEditLock, gShipKind;
-void CallInitializeScenePromptControls(ShipScreen *), RateShippedGame(u8 *),
+void StartSceneBase(ShipScreen *), RateShippedGame(u8 *),
     StampShippedGame(u8 *, int, int, int), StampShippedRecord(u8 *, int, int, int),
     StampShippedComic(u8 *, int, int, int), LoadShipSettings(ShipScreen *),
     SetUpShipScreen(ShipScreen *), EnterShipScreenState(ShipScreen *, int),
@@ -47,7 +47,7 @@ int NextMicrogameRandomValue(u8 *), GetLatestDate();
  * is set), loads the settings from it, then sets the screen up and fades
  * in; jobs go straight to the shop instead. */
 extern "C" void StartShipScreen(ShipScreen *ship) {
-  CallInitializeScenePromptControls(ship);
+  StartSceneBase(ship);
   u8 *data = gSaveManager;
   int time = NextMicrogameRandomValue(gRandom);
   bool alt = gEditLock == SHIP_EDIT_LESSON || gEditLock == SHIP_EDIT_JOB;

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTransferPromptForMode ov005_021f14ec_usa_m2c_stackargs_regobjects_sweep_sp2p4_registers_open_s
 #define gNoCallback target_020bfc00

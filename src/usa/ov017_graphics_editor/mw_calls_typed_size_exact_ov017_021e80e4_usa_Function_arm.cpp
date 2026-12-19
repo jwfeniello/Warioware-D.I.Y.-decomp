@@ -11,7 +11,7 @@
 #define PlayMusicOnce target_02005f30
 #define gGraphicsLastTool target_020c0b5c
 #define gPalettes target_021a0a6c
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define GetFrameTileDataPtr target_021f5f54
@@ -25,15 +25,15 @@
 #define ShowMessageBarText target_02039324
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
-#define SaveWidgetPositionAndReset target_0200ee98
-#define StartSlideInFromLeft target_0200f3b4
+#define MoveMotionIntoPosition target_0200ee98
+#define MoveLeftThen target_0200f3b4
 #define LoadBackgroundBehindObject target_021f2a18
 #define ResetGraphicsFrameAnim target_021f34a4
 #define SetCanvasFrameSprites target_021f43ec
 #define IsGraphicsEditTargetPart target_021e3080
 #define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
 #define FillTilemapRange target_02008e20
-#define IsSceneEnabled target_02039dbc
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
@@ -49,7 +49,7 @@ typedef unsigned long long u64;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-void ActivateButtonAndPlaySound(GraphicsEditor *editor, int a, int b, int c, int d);
+void ShowButtonStateAndPlaySound(GraphicsEditor *editor, int a, int b, int c, int d);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
 void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
 int GetFrameTileDataPtr(GraphicsEditor *editor, s32 v);
@@ -65,19 +65,19 @@ void ApplyGraphicsEditorToolMode(GraphicsEditor *editor);
 void ShowMessageBarText(GraphicsEditor *editor, int b);
 int GetMessageString(void *a, int b);
 void SetPromptTextImmediate(GraphicsEditor *editor, int v);
-void SaveWidgetPositionAndReset(void *a);
+void MoveMotionIntoPosition(void *a);
 /* The scene as a class whose second base is its control at 0x38. */
 struct Pad38 { u8 pad[0x38]; };
 struct Base38 { u8 x; };
 struct Obj38 : Pad38, Base38 {};
-void StartSlideInFromLeft(void *a, int b, int c, Base38 *d, u64 e);
+void MoveLeftThen(void *a, int b, int c, Base38 *d, u64 e);
 void LoadBackgroundBehindObject(GraphicsEditor *editor);
 void ResetGraphicsFrameAnim(GraphicsEditor *editor);
 void SetCanvasFrameSprites(GraphicsEditor *editor);
 int IsGraphicsEditTargetPart(GraphicsEditor *editor);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);
 void FillTilemapRange(void *a, int b);
-int IsSceneEnabled(void);
+int IsSaveFlag2ClearOrEditLocked(void);
 void ResetMenuSoundState(void *a, int b);
 void PlayMusicOnce(void *a, int b);
 void SetControlVisibility(void *a, int b);
@@ -118,7 +118,7 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
 {
     int i;
 
-    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
     ApplyGraphicsSelection(editor);
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;
@@ -158,8 +158,8 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
     ApplyGraphicsEditorToolMode(editor);
     ShowMessageBarText(editor, 0);
     SetPromptTextImmediate(editor, GetMessageString(gMessageBank, editor->subEditLarge + 0xf006b));
-    SaveWidgetPositionAndReset(&editor->toolCursors[4]);
-    StartSlideInFromLeft(&editor->toolCursors[4], 0x20, 8, static_cast<Base38 *>((Obj38 *)editor), *(u64 *)gNoCallback);
+    MoveMotionIntoPosition(&editor->toolCursors[4]);
+    MoveLeftThen(&editor->toolCursors[4], 0x20, 8, static_cast<Base38 *>((Obj38 *)editor), *(u64 *)gNoCallback);
     editor->toolCursors[4].active = 0;
     LoadBackgroundBehindObject(editor);
     ResetGraphicsFrameAnim(editor);
@@ -172,13 +172,13 @@ extern "C" void ExitGraphicsZoomedEditMode(GraphicsEditor *editor, int button)
         FillTilemapRange(gMainBg1, 0);
     *(s32 *)(gScreens + SUB_SCREEN_WORD_70) = gGraphicsEditTarget == GRAPHICS_EDIT_OBJECT ? 3 : 1;
 
-    if (editor->subEditLarge == 0 && IsSceneEnabled()) {
+    if (editor->subEditLarge == 0 && IsSaveFlag2ClearOrEditLocked()) {
         if (editor->toolGroup.selected == 5) {
             ResetMenuSoundState(gSound, 0x10);
-            PlayMusicOnce(gSound, editor->flag1CDC4 ? 0x14b : 0x165);
+            PlayMusicOnce(gSound, editor->isMarioPaint ? 0x14b : 0x165);
         } else {
             ResetMenuSoundState(gSound, 0x10);
-            PlayMusicOnce(gSound, editor->flag1CDC4 ? 0x10f : 0x164);
+            PlayMusicOnce(gSound, editor->isMarioPaint ? 0x10f : 0x164);
         }
     }
 

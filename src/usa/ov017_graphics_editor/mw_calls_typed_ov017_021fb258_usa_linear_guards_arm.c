@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenFrameCopyOrResize ov017_021fb258_usa_linear_guards
 #define GetObjectSize target_02030fec

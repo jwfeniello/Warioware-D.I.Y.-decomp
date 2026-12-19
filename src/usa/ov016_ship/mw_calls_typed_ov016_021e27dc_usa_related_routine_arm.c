@@ -1,14 +1,14 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishShipFadeIn ov016_021e27dc_usa_related_routine
 #define gNoCallback target_020bfc00
+#define gTypeInfoCDisplayObject target_020c0544
 #define DynamicCast target_020b6384
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 #define NULL 0
 
 extern SceneCallback gNoCallback;
-extern int target_020c0544;
+extern int gTypeInfoCDisplayObject;
 extern int target_020c0570;
 SceneFade *DynamicCast(SceneFade *, int *, int *, int);
 
@@ -18,7 +18,7 @@ SceneFade *DynamicCast(SceneFade *, int *, int *, int);
 void FinishShipFadeIn(ShipScreen *ship, SceneFade *fade) {
     SceneFade *item = fade;
     if (item != NULL) {
-        item = DynamicCast(item, &target_020c0544, &target_020c0570, -1);
+        item = DynamicCast(item, &gTypeInfoCDisplayObject, &target_020c0570, -1);
     }
     if (item == NULL) {
         return;

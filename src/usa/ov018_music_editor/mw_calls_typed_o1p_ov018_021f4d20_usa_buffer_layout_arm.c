@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSongTrackInstrument ov018_021f4d20_usa_buffer_layout
 #define gMusicSong target_021a2c1c

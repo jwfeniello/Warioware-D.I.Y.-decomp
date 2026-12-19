@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructSceneBase main_0203553c_usa_ast
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
-#define ConstructVirtualBaseWithVtt target_02002090
+#define DestructCompositeBase target_02002090
 #define DestructDisplayContainerBase target_02011b80
 #define DestructDisplayContainer target_02012908
 #define DestructTutorialBalloon target_02043f0c
@@ -26,13 +25,13 @@ typedef struct SceneVtt {
 } SceneVtt;
 
 extern unsigned char target_020c19f8[]; /* the scene control's vtable */
-void ConstructVirtualBaseWithVtt(void *, void *);
+void DestructCompositeBase(void *, void *);
 void DestructDisplayContainerBase(SceneList *);
 void DestructDisplayContainer(SceneList *);
 void DestructTutorialBalloon(void *);
 void DestroySoundHandle(void *);
 void DestroyMemberAt20(void *);
-void DestructWidget_02012898(SceneSprite *);
+void DestructSprite(SceneSprite *);
 void DestructImageBuffer(CanvasSurface *);
 void DestructTilemap(void *);
 void DestructTextLabel(void *);
@@ -65,17 +64,17 @@ unsigned char *DestructSceneBase(unsigned char *scene, unsigned char *vtt)
   DestroyMemberAt20(base->widgets[1].motion);
   DestroySoundHandle(base->widgets[0].sound);
   DestroyMemberAt20(base->widgets[0].motion);
-  DestructWidget_02012898(&base->promptButtons[6]);
-  DestructWidget_02012898(&base->promptButtons[5]);
-  DestructWidget_02012898(&base->promptButtons[4]);
-  DestructWidget_02012898(&base->promptButtons[3]);
-  DestructWidget_02012898(&base->promptButtons[2]);
-  DestructWidget_02012898(&base->promptButtons[1]);
-  DestructWidget_02012898(&base->promptButtons[0]);
+  DestructSprite(&base->promptButtons[6]);
+  DestructSprite(&base->promptButtons[5]);
+  DestructSprite(&base->promptButtons[4]);
+  DestructSprite(&base->promptButtons[3]);
+  DestructSprite(&base->promptButtons[2]);
+  DestructSprite(&base->promptButtons[1]);
+  DestructSprite(&base->promptButtons[0]);
   DestructDisplayContainer(&base->promptList);
   DestroySoundHandle(base->sounds[1]);
   DestroySoundHandle(base->sounds[0]);
   DestructDisplayContainerBase(&base->control);
-  ConstructVirtualBaseWithVtt(scene, vtt + 8);
+  DestructCompositeBase(scene, vtt + 8);
   return scene;
 }

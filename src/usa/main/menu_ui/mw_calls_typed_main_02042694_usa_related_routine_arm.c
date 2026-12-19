@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SlideCaseIn main_02042694_usa_related_routine
 #define PushShownMotionKeyframe target_0200d75c

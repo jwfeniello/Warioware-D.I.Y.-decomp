@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshPatternOverview ov018_021eac94_usa_RefreshPatternOverview_v0
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -41,7 +42,7 @@ extern const short target_021fb100[]; /* first animation per melodic track */
  * pattern, sets one sprite per melodic track to a 4-bit mask of which steps
  * of the beat hold a note (bit 3 = first step), and one sprite for the
  * rhythm track where a bit is set if any drum row has a hit at that step. */
-extern "C" void ov018_021eac94_usa_RefreshPatternOverview_v0(u8 *editor) {
+extern "C" void RefreshPatternOverview(u8 *editor) {
   signed char *notes;
   for (int beat = 0; beat < 8; ++beat) {
     for (int track = 0; track < MUSIC_MELODIC_TRACKS; ++track) {

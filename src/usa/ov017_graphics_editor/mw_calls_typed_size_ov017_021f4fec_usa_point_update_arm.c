@@ -1,9 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartGraphicsEditorExit ov017_021f4fec_usa_point_update
 #define StopSoundHandle_02005be0 target_02005be0_a2
 #define gSound target_020ca010
 #define gGraphicsEditTarget target_021a2c94
+#define gPaintScreenCallbacks target_02202600
 #define ResetMenuSoundState target_02005f8c_a2
 #define StartDisplayFade target_02012198_a5
 #define WriteCanvasToEditTarget target_021f51f4_a1
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 
 extern u8 gSound[];
 extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
-extern GraphicsCallback target_02202600[]; /* the callback table */
+extern GraphicsCallback gPaintScreenCallbacks[]; /* the callback table */
 extern void StopSoundHandle_02005be0(GraphicsSound *, s32);
 extern void ResetMenuSoundState(void *, s32);
 extern void StartDisplayFade(void *, s32, s32, s32, u8);
@@ -37,7 +37,7 @@ void StartGraphicsEditorExit(GraphicsEditor *editor)
   editor->controlFlags = editor->controlFlags | GRAPHICS_SCENE_BUSY;
   StartDisplayFade(editor->gridControl, 2, 0x10, 1, 1);
   {
-      GraphicsCallback callback = target_02202600[CALLBACK_EXIT_SCENE];
+      GraphicsCallback callback = gPaintScreenCallbacks[CALLBACK_EXIT_SCENE];
       callback.thisAdjust -= 0x70;
       editor->gridControlCallback = callback;
   }

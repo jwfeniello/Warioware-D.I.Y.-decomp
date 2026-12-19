@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SwapPointerVectors main_0201147c_usa_m2c_sweep_sp2p4_byte
 #define SetSpriteAnimParams main_020118bc_usa_m2c_sweep_sp2p4_byte
@@ -12,49 +11,53 @@
 #define SetAnimationIfChanged target_0200aa6c
 #define ApplyDisplayLayout target_0200e4c8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
 
- SwapWords_02001c0c();
- SwapWords_02001c20();
- ApplyIndexedResourceFrame();
- SetSpriteAnimationIndex();
- SetAnimationIfChanged();
- ApplyDisplayLayout();
+void SwapWords_02001c0c();
+void SwapWords_02001c20();
+void ApplyIndexedResourceFrame();
+void SetSpriteAnimationIndex();            /* (image, sequence) */
+void SetAnimationIfChanged();              /* the same, unless it already plays */
+void ApplyDisplayLayout();
 
-/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_240_1_arm.c. */
-void SwapPointerVectors(M2C_UNK *arg0, u32 *arg1) {
-    SwapWords_02001c0c(((void *)arg0) + 8, ((void *)arg1) + 8);
-    SwapWords_02001c20(arg0, arg1);
-    SwapWords_02001c0c(((void *)arg0) + 4, ((void *)arg1) + 4);
+/* Older version, not used by the build (the current one is in
+ * mw_calls_typed_main_usa_240_1_arm.c): swaps two child lists. */
+void SwapPointerVectors(DisplayChildVector *a, DisplayChildVector *b) {
+    SwapWords_02001c0c(&a->capacity, &b->capacity);
+    SwapWords_02001c20(&a->data, &b->data);
+    SwapWords_02001c0c(&a->size, &b->size);
 }
 
-void SetSpriteAnimParams(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0xE0) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xE4) = arg2;
-    if (arg2 != 0) {
-        ApplyIndexedResourceFrame(((void *)arg0) + 0xC8);
-        SetSpriteAnimationIndex(((void *)arg0) + 0xC8, 0);
+/* Gives a sprite its cell bank, its animation bank (0 for none) and the number
+ * of its first character in OBJ VRAM. */
+void SetSpriteAnimParams(DisplaySpriteControl *sprite, const void *cells, const void *animations, int character) {
+    sprite->cells = cells;
+    sprite->animations = animations;
+    if (animations != 0) {
+        ApplyIndexedResourceFrame(sprite->image);
+        SetSpriteAnimationIndex(sprite->image, 0);
     }
-    M2C_FIELD(arg0, u16 *, 0x164) = (u16) ((M2C_FIELD(arg0, u16 *, 0x164) & ~0x3FF) | (arg3 & (-0x400U >> 0x16)));
+    /* DISPLAY_OAM_CHAR_MASK as the bit-field code computes it. */
+    sprite->attributes = (sprite->attributes & ~0x3FF) | (character & (-0x400U >> 22));
 }
 
-void ApplySpriteLayoutRecord(void *arg0, void *arg1) {
-    ApplyDisplayLayout();
-    M2C_FIELD(arg0, s16 *, 0x16C) = (s16) (M2C_FIELD(arg1, u8 *, 0) | 8);
-    SetSpriteAnimationIndex(((void *)arg0) + 0xC8, (s16) (M2C_FIELD(arg1, s16 *, 8) + M2C_FIELD(arg0, s16 *, 0x16E)));
+/* CSprite's APPLY_LAYOUT: besides what every display object takes from its
+ * layout record, the screen it is on and its first animation. */
+void ApplySpriteLayoutRecord(DisplaySpriteControl *sprite, DisplayLayout *record) {
+    ApplyDisplayLayout();                  /* all three arguments, still in their registers */
+    sprite->target = *(unsigned char *)&record->target | 8;  /* GRAPHICS_OBJ */
+    SetSpriteAnimationIndex(sprite->image, (short)(record->animations[0] + sprite->animationBase));
 }
 
-void SetEntryAnimation(void *arg0, s32 arg1, s32 arg2) {
-    SetSpriteAnimationIndex(((void *)arg0) + 0xC8, (s16) (arg2 + (M2C_FIELD(arg0, s16 *, 0x16E) + M2C_FIELD((M2C_FIELD(arg0, s32 *, 4) + (arg1 * 2)), s16 *, 8))));
+/* Shows the animation the sprite's layout record has for `state`, plus
+ * `offset`. */
+void SetEntryAnimation(DisplaySpriteControl *sprite, int state, int offset) {
+    SetSpriteAnimationIndex(sprite->image,
+                            (short)(offset + (sprite->animationBase + sprite->object.layout->animations[state])));
 }
 
-void SetEntryAnimationIfChanged(void *arg0, s32 arg1, s32 arg2) {
-    SetAnimationIfChanged(((void *)arg0) + 0xC8, (s16) (arg2 + (M2C_FIELD(arg0, s16 *, 0x16E) + M2C_FIELD((M2C_FIELD(arg0, s32 *, 4) + (arg1 * 2)), s16 *, 8))));
+/* The same, but an animation that already plays goes on. */
+void SetEntryAnimationIfChanged(DisplaySpriteControl *sprite, int state, int offset) {
+    SetAnimationIfChanged(sprite->image,
+                          (short)(offset + (sprite->animationBase + sprite->object.layout->animations[state])));
 }
-

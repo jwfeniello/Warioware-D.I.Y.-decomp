@@ -1,58 +1,56 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NineVoltStage_UpdateBoss ov025_021ed8c4_usa_m2c
 #define NineVoltStage_OnTimeUp ov025_021eb13c_usa_m2c
 #define NineVoltStage_OnPause ov025_021ef520_usa_m2c
 #define LoadTileResourceAt target_02008fac
 #define PlaySoundIfEnabled target_02005b84
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define UpdateSpriteImageMatrix target_0200a90c
 #define SetControlVisibility target_0200ea20
-#define GetSceneVariantSoundFlag target_021e42cc
+#define IsPlayedGameWon target_021e42cc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/nine_volt_stage.h"
 
- PlaySoundIfEnabled();
- PlaySoundEffectAlt();
- LoadTileResourceAt();
- UpdateSpriteImageMatrix();
- SetControlVisibility();
-extern M2C_UNK target_021a0af8;
-extern M2C_UNK target_021a0b48;
-s32 GetSceneVariantSoundFlag();
+extern int PlaySoundIfEnabled();
+extern int StopSoundEffect();
+extern int LoadTileResourceAt();
+extern int UpdateSpriteImageMatrix();
+extern int SetControlVisibility();
+int IsPlayedGameWon();
 
-void NineVoltStage_UpdateBoss(s32 arg0, s32 arg1) {
-    s32 temp_r5;
+/* updateBoss (slot 67): the sky turns red at tick 6; "BOSS STAGE" is shown
+ * from tick 21. */
+void NineVoltStage_UpdateBoss(NineVoltStage *stage, int time) {
+    int tick;
 
-    temp_r5 = arg1 >> 0xC;
-    if (temp_r5 >= 6) {
-        LoadTileResourceAt(&target_021a0af8, 0, arg0 + 0x4286C);
-        LoadTileResourceAt(&target_021a0b48, 0, arg0 + 0x42880);
+    tick = time >> 12;
+    if (tick >= 6) {
+        LoadTileResourceAt(&gMainBg2, 0, &stage->bossSkyMain);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->bossSkySub);
     } else {
-        LoadTileResourceAt(&target_021a0af8, 0, arg0 + 0x427CC);
-        LoadTileResourceAt(&target_021a0b48, 0, arg0 + 0x427E0);
+        LoadTileResourceAt(&gMainBg2, 0, &stage->skyMain);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->skySub);
     }
-    if (temp_r5 < 0x15) {
+    if (tick < 21) {
         return;
     }
-    SetControlVisibility(arg0 + 0x438DC, 1);
-    UpdateSpriteImageMatrix(arg0 + 0x439A4);
+    SetControlVisibility(&stage->message, 1);
+    UpdateSpriteImageMatrix(stage->message.image);
 }
 
-void NineVoltStage_OnTimeUp(s32 arg0) {
-    s32 var_r1;
+/* onTimeUp (slot 54): the jingle of the result, won or lost. */
+void NineVoltStage_OnTimeUp(NineVoltStage *stage) {
+    int sound;
 
-    if (GetSceneVariantSoundFlag() != 0) {
-        var_r1 = 0x1F0;
+    if (IsPlayedGameWon() != 0) {
+        sound = NINE_VOLT_MUSIC_OK;
     } else {
-        var_r1 = 0x1F1;
+        sound = NINE_VOLT_MUSIC_NG;
     }
-    PlaySoundIfEnabled(arg0 + 0x411C8, var_r1);
+    PlaySoundIfEnabled(stage->play.music, sound);
 }
 
-void NineVoltStage_OnPause(s32 arg0) {
-    PlaySoundEffectAlt(arg0 + 0x44FF0, 0);
+/* onPause (slot 76): stops the sound effect that is playing. */
+void NineVoltStage_OnPause(NineVoltStage *stage) {
+    StopSoundEffect(stage->sound, 0);
 }
-

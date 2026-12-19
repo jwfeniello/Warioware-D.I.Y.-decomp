@@ -7,8 +7,9 @@
 #define ShowPromptChoice2 target_02038290
 #define ClosePromptAndRestoreState target_021eca38
 #define SetControlVisibility target_0200ea20
+#define gPaintScreenCallbacks target_02202600
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 
 #include "generated/ov017_graphics_tool.h"
@@ -36,14 +37,14 @@ extern "C" void ConfigureSelectionPrompt_021eae30(GraphicsEditor *editor,
                                                             GraphicsWidget *control) {
   if (FinishGraphicsToolStep_021f4ea4((u8 *)editor))
     return;
-  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
   SizePromptToText(editor, &editor->tilemaps[9],
                   GetMessageString(gMessageBank, 0xe0002), 512, 1, 11, 12,
                   20);
   MemberCallbackRecord initGrid, refresh;
-  refresh = target_02202600[44];
+  refresh = gPaintScreenCallbacks[44];
   refresh.encodedThisAdjustment -= 112;
-  initGrid = target_02202600[45];
+  initGrid = gPaintScreenCallbacks[45];
   initGrid.encodedThisAdjustment -= 112;
   ShowPromptChoice2(editor, 0, initGrid, refresh, gNoCallback, gNoCallback,
                   gNoCallback);

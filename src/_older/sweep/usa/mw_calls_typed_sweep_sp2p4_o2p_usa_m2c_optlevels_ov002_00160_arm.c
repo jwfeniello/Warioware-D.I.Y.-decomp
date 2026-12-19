@@ -4,6 +4,7 @@
 #define CompareScoreRecords ov002_021ebe98_usa_m2c_sweep_sp2p4_natural_o2p
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
+#define gShopEntryHome target_021a2b67
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -18,7 +19,7 @@ M2C_UNK SetControlVisibility();
 M2C_UNK SetEntryAnimation();
 extern s32 gShopBooth;
 extern s32 gShopEntryMode;
-extern u8 target_021a2b67;
+extern u8 gShopEntryHome;
 
 /* Shows the arrows of the booth view that lead to another booth: up from
  * the bottom row, down from the top row, left from the right column and
@@ -50,13 +51,13 @@ void SetMenuCategoryControlVisibility(ShopScene *scene) {
         showDown = 0;
     }
     SetControlVisibility(&scene->categorySprites[SHOP_ARROW_DOWN], showDown);
-    if (((gShopEntryMode == 0) || (target_021a2b67 != 0)) && (gShopBooth & 1)) {
+    if (((gShopEntryMode == 0) || (gShopEntryHome != 0)) && (gShopBooth & 1)) {
         showLeft = 1;
     } else {
         showLeft = 0;
     }
     SetControlVisibility(&scene->categorySprites[SHOP_ARROW_LEFT], showLeft);
-    if (((gShopEntryMode == 0) || (target_021a2b67 != 0)) && !(gShopBooth & 1)) {
+    if (((gShopEntryMode == 0) || (gShopEntryHome != 0)) && !(gShopBooth & 1)) {
         showRight = 1;
     } else {
         showRight = 0;

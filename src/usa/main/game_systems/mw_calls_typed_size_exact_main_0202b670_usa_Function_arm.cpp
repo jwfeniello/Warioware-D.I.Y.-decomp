@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadCreation main_0202b670_usa_Function
 #define ReadBuiltinCreationFile target_0202b578
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define GetBuiltinMnPath target_0202d188
 #define GetBuiltinGameBPath target_0202d284
 #define MemCopy32 target_020955c4
-#define StartCardReadThread target_02006ec8
+#define StartBackupRead target_02006ec8
 #define ReadBackupData target_02006d1c
 #define ClearGameSlotTables target_02028b90
 #define GetBuiltinTPath target_0202d1dc
@@ -13,8 +13,8 @@
 #define GetBuiltinGameDPath target_0202d2b0
 #define GetSaveBlockOffset target_020285b4
 #define IsCreationHeaderChecksumValid target_0202d95c
-#define IsValidArchiveHeader target_0202da58
-#define ClearBuffer100 target_0202d760
+#define IsCreationHeaderValid target_0202da58
+#define ClearCreationHeader target_0202d760
 /* NAMES END */
 // Loads a creation into `buffer`. Where it comes from depends on `source`:
 // a built-in file of the ROM, a header kept by the save manager, the work
@@ -27,11 +27,11 @@ typedef unsigned int u32;
 typedef int s32;
 
 #define gBackupDevice target_0219f920  // cartridge backup (save) device
-#define gLoadResources target_020c0e00 // passed to LoadTwoResources first
+#define gLoadResources target_020c0e00 // passed to SetRomDirectory first
 extern "C" {
 extern u8 gLoadResources[];
 extern u8 gBackupDevice[];
-void LoadTwoResources(void *resources);
+void SetRomDirectory(void *resources);
 // File paths of built-in creations: (kind, index) -> "G/Mn/MNnn.GP" and so on.
 const char *GetBuiltinMnPath(u32 kind, u32 index);  // Mn files (G/Mn/MNnn.GP ...)
 const char *GetBuiltinTPath(u32 kind, u32 index);  // T files (G/T/Tnn.GP ...)
@@ -42,12 +42,12 @@ void ReadBuiltinCreationFile(SaveManager *manager, u8 *buffer, u32 kind, const c
                            u32 withHeader, u32 size, u32 async);
 void MemCopy32(const void *source, void *dest, u32 size);
 u32 GetSaveBlockOffset(u32 kind, u32 id);
-void StartCardReadThread(void *device, u32 offset, void *dest, u32 size);
+void StartBackupRead(void *device, u32 offset, void *dest, u32 size);
 void ReadBackupData(void *device, u32 offset, void *dest, u32 size);
 s32 IsCreationHeaderChecksumValid(void *buffer, u32 a);
-s32 IsValidArchiveHeader(void *buffer);
+s32 IsCreationHeaderValid(void *buffer);
 void ClearGameSlotTables(SaveRecord *save, u32 kind, u32 slot, void *unused);
-void ClearBuffer100(void *buffer);
+void ClearCreationHeader(void *buffer);
 }
 
 // Values of `source`.
@@ -103,9 +103,9 @@ static inline void SetBusy(SaveManager *manager) { manager->loadState = SAVE_LOA
     if (direct) { \
         SetBusy(manager); \
         if (withHeader) { \
-            StartCardReadThread(gBackupDevice, offset, buffer, size); \
+            StartBackupRead(gBackupDevice, offset, buffer, size); \
         } else { \
-            StartCardReadThread(gBackupDevice, offset + SAVE_HEADER_SIZE, buffer + SAVE_HEADER_SIZE, \
+            StartBackupRead(gBackupDevice, offset + SAVE_HEADER_SIZE, buffer + SAVE_HEADER_SIZE, \
                                 size - SAVE_HEADER_SIZE); \
         } \
     } else { \
@@ -116,7 +116,7 @@ static inline void SetBusy(SaveManager *manager) { manager->loadState = SAVE_LOA
                                     size - SAVE_HEADER_SIZE); \
         } \
     } \
-    if (IsCreationHeaderChecksumValid(buffer, 0) != 0 && IsValidArchiveHeader(buffer) != 0) { \
+    if (IsCreationHeaderChecksumValid(buffer, 0) != 0 && IsCreationHeaderValid(buffer) != 0) { \
         return; \
     }
 
@@ -129,7 +129,7 @@ extern "C" void LoadCreation(SaveManager *manager, u8 *buffer, u32 kind, u32 sou
     const char *path;
     s32 id;
 
-    LoadTwoResources(gLoadResources);
+    SetRomDirectory(gLoadResources);
     manager->loadKind = kind;
     manager->loadSource = source;
     manager->loadIndex = index;
@@ -212,7 +212,7 @@ extern "C" void LoadCreation(SaveManager *manager, u8 *buffer, u32 kind, u32 sou
             save->smallSlots[kind][index] = 0;
             break;
         }
-        ClearBuffer100(buffer);
+        ClearCreationHeader(buffer);
         return;
     case LOAD_EXTRA_SLOT:
         id = (entry & 0xff) - 1;

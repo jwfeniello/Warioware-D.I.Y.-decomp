@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayMicrogameSound main_02033f14_usa_narrow_args
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8

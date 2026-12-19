@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitTrackVolumeSelection ov018_021e7334_usa_ghidra_infer
 #define gMusicEditTrack target_021a2c48

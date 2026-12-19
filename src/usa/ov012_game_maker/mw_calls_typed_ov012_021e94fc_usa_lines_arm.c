@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMakerImportAnimationsButton ov012_021e94fc_usa_lines
 #define SetMotionReverse target_0200ee2c

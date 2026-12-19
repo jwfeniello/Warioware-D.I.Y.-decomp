@@ -1,10 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CallMember38Virtual08_0204d7a0 main_0204d7a0_usa_cppvirtual
+#define DrawEventScene main_0204d7a0_usa_cppvirtual
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/event_script.h"
 
-struct DispatchSlot8 {
+/* The control's virtual methods up to slot 8, which draws it. */
+struct ControlMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -13,13 +13,13 @@ struct DispatchSlot8 {
     virtual void method_5();
     virtual void method_6();
     virtual void method_7();
-    virtual int method_8(...);
+    virtual int draw(...);
 };
 
-extern "C" void CallMember38Virtual08_0204d7a0(void *arg0)
-
+/* Virtual slot 9 of the tutorial stage, probably the drawing: passed on to
+ * the scene's control. */
+extern "C" void DrawEventScene(EventScene *scene)
 {
-  ((DispatchSlot8 *)(((int)arg0 + 0x38)))->method_8();
-  return;
+    ((ControlMethods *)&scene->base.control)->draw();
+    return;
 }
-

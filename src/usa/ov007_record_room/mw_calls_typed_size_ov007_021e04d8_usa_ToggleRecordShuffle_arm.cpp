@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleRecordShuffle ov007_021e04d8_usa_ToggleRecordShuffle
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define PlaySoundEffect target_02005ba4
 #define BuildRecordPlayOrder target_021e3be4
 #define ScrollSelectedRecordIntoView target_021e3f40
 /* NAMES END */
 #include "wwdiy/record_player.h"
 extern "C" {
-void ActivateButtonAndPlaySound(void *, void *, int, int, int),
+void ShowButtonStateAndPlaySound(void *, void *, int, int, int),
     BuildRecordPlayOrder(RecordPlayer *, unsigned char),
     ScrollSelectedRecordIntoView(RecordPlayer *), PlaySoundEffect(void *, int);
 }
@@ -17,10 +17,10 @@ void ActivateButtonAndPlaySound(void *, void *, int, int, int),
 extern "C" void ToggleRecordShuffle(RecordPlayer *player, RecordSprite *button) {
   RecordEntry keep = player->playlist[player->order[player->current]];
   if (player->shuffle) {
-    ActivateButtonAndPlaySound(player, button, 0, 2, 0);
+    ShowButtonStateAndPlaySound(player, button, 0, 2, 0);
     player->shuffle = 0;
   } else {
-    ActivateButtonAndPlaySound(player, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(player, button, 0, 1, 0);
     player->shuffle = 1;
   }
   BuildRecordPlayOrder(player, player->shuffle);

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressResizeBack ov017_021fab40_usa_ActivateGraphicsEditorControls
 #define gNoCallback target_020bfc00
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define PlayMotionWithCallback target_0200ee5c
 #define StartMotionDelay target_0200f274
 #define StopSoundHandle_02005be0 target_02005be0
@@ -13,9 +13,9 @@ typedef unsigned char u8;
 extern "C" {
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
+    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     StartMotionDelay(void *, int), SetAnimationActive(GraphicsWidget *, int),
     StopSoundHandle_02005be0(GraphicsSound *, int);
 }
@@ -28,7 +28,7 @@ void ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int
  * cursor's per-frame callback and its drag sound. */
 extern "C" void PressResizeBack(GraphicsObjectMenu *menu,
                                                                   GraphicsWidget *button) {
-  ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
   PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;
   StartMotionDelay(&menu->vtable38, 8);

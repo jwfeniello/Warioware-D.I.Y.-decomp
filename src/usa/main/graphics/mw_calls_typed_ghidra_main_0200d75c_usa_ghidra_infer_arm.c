@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PushShownMotionKeyframe main_0200d75c_usa_ghidra_infer
 #define PushAnimationKeyframe target_0200d7bc

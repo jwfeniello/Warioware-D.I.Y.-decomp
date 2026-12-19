@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructDisplayObjectB main_0200dcd0_usa_cppvirtual
 #define InitSoundHandle target_02005b54

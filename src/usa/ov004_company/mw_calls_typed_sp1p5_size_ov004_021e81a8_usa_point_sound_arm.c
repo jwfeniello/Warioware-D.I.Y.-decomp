@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressExampleBack ov004_021e81a8_usa_point_sound
 #define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/company.h"
 typedef int s32;
@@ -14,14 +13,14 @@ extern unsigned char gSound[];   /* probably the menu music player */
 extern s32 gCompanyCallbacks[];
 void ResetMenuSoundState(unsigned char *player, s32 frames);
 void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
-void ActivateButtonAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
+void ShowButtonStateAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
 
 /* Room 7's back button (sprites22A10[1]): fades out and leaves the scene
  * (COMPANY_CALLBACK_EXAMPLE_LEAVE: ExitMenuSceneAndUpdateState, which
  * makes the result room the next room shown). */
 void PressExampleBack(CompanyScene *scene, CompanySprite *button) {
     struct Point { s32 x, y; } point;
-    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     StartDisplayFade(&scene->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
     point.x = gCompanyCallbacks[COMPANY_CALLBACK_EXAMPLE_LEAVE * 2];
     point.y = gCompanyCallbacks[COMPANY_CALLBACK_EXAMPLE_LEAVE * 2 + 1] - SCENE_CALLBACK_ADJUST;

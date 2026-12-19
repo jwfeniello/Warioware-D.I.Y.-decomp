@@ -7,25 +7,25 @@
 #define gSaveManager target_021a2d24
 #define gSaveWorkBuffer target_021a5d24
 #define gNoCallback target_020bfc00
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define PushShownMotionKeyframe target_0200d75c
 #define SetShelfMediaLook target_0203d36c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadCharacterDataFile target_0200897c
-#define GetSaveRecordTableEntry target_0202a41c
+#define GetShelfSlotEntry target_0202a41c
 #define IsSameCreation target_0202daa4
 #define ClearMotion target_0200d814
-#define LoadValidatedArchiveRecord target_0202bd54
-#define LoadTwoResources target_0200136c
+#define LoadCreationHeaderFrom target_0202bd54
+#define SetRomDirectory target_0200136c
 #define AllocWithFlags target_02002730
 #define MemCopy32 target_020955c4
 #define InitSpriteImage target_02009e34
 #define ApplyIndexedResourceFrame target_0200a9fc
 #define GetSpriteTileNumber target_0200aa84
-#define DoNothing_02009ec8 target_02009ec8
-#define MoveControlToControl target_0200ef78
-#define SetControlPositionAndRefresh target_0200ef44
-#define Alloc target_02002840
+#define DestructSpriteImage target_02009ec8
+#define PlaceDisplayObjectAt target_0200ef78
+#define PlaceDisplayObject target_0200ef44
+#define OperatorNew target_02002840
 #define GetShelfSlotY target_02040340
 #define GetShelfSlotX target_020402fc
 #define SetMotionOffset target_0200e560
@@ -34,14 +34,14 @@
 #define ClearGameSlotTables target_02028b90
 #define FillTilemapRange target_02008e20
 #define SetTilemapCell target_020094f0
-#define CopyTilemapRowAtPosition target_0203fd00
-#define UpdateKeyboardPageArrows target_0203fe00
+#define ScrollShelfBackground target_0203fd00
+#define UpdateShelfPageArrows target_0203fe00
 #define UpdateShelfPageTabs target_0203fe68
 #define SetEntryAnimation target_02011960
 #define MoveShelfSlotCursor target_0203ff2c
-#define ClearAndInitRecord_0202e7c0 target_0202e7c0
+#define ClearGame target_0202e7c0
 #define InitBlankRecord target_02031ebc
-#define ClearBuffer3800_020320d0 target_020320d0
+#define ClearComic target_020320d0
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 typedef unsigned int u32;
@@ -53,7 +53,7 @@ typedef unsigned long long u64;
 
 #define F(base, type, off) (*(type *)((u8 *)(base) + (off)))
 
-extern "C" void LoadTwoResources(void *);
+extern "C" void SetRomDirectory(void *);
 extern "C" s32 AllocWithFlags(s32, s32);
 extern "C" void MemCopy32(void *, s32, s32);
 extern "C" void InitSpriteImage(void *);
@@ -61,19 +61,19 @@ extern "C" void ApplyIndexedResourceFrame(void *);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
 extern "C" s32 GetSpriteTileNumber(void *, s32, s32);
 extern "C" void LoadCharacterDataFile(s32, void *, s32, s32, s32, s32);
-extern "C" void DoNothing_02009ec8(void *);
-extern "C" s16 GetSaveRecordTableEntry(s32, u32, s32);
+extern "C" void DestructSpriteImage(void *);
+extern "C" s16 GetShelfSlotEntry(s32, u32, s32);
 extern "C" s32 GetItemStatus(s32, u32, s32);
-extern "C" s32 IsValidArchiveHeader(void *);
+extern "C" s32 IsCreationHeaderValid(void *);
 extern "C" s32 IsSameCreation(void *, void *);
 extern "C" u64 _s32_div_f(s32, s32);
-extern "C" void MoveControlToControl(void *, void *);
+extern "C" void PlaceDisplayObjectAt(void *, void *);
 extern "C" void SetControlVisibility(void *, s32);
 extern "C" void ClearMotion(void *);
 extern "C" void PushShownMotionKeyframe(void *, s32, s32, s32, s32, s32);
-extern "C" void SetControlPositionAndRefresh(void *, s32, s32);
-extern "C" u8 *Alloc(s32);
-extern "C" s32 LoadValidatedArchiveRecord(void *, void *, u32, s32, s32, s32);
+extern "C" void PlaceDisplayObject(void *, s32, s32);
+extern "C" u8 *OperatorNew(s32);
+extern "C" s32 LoadCreationHeaderFrom(void *, void *, u32, s32, s32, s32);
 extern "C" s16 GetShelfSlotY(void *, s32, s32);
 extern "C" s16 GetShelfSlotX(void *, s32, s32);
 extern "C" void SetMotionOffset(void *, s32, s32);
@@ -83,14 +83,14 @@ extern "C" void OperatorDelete_02002878(void *);
 extern "C" void ClearGameSlotTables(s32, u32, s32, s32);
 extern "C" void FillTilemapRange(void *, s32);
 extern "C" void SetTilemapCell(s32, u32, u32, s32);
-extern "C" void CopyTilemapRowAtPosition(void *);
-extern "C" void UpdateKeyboardPageArrows(void *);
+extern "C" void ScrollShelfBackground(void *);
+extern "C" void UpdateShelfPageArrows(void *);
 extern "C" void UpdateShelfPageTabs(void *);
 extern "C" void SetEntryAnimation(void *, s32, s32);
 extern "C" void MoveShelfSlotCursor(void *, s32);
-extern "C" void ClearAndInitRecord_0202e7c0(void *);
+extern "C" void ClearGame(void *);
 extern "C" void InitBlankRecord(void *);
-extern "C" void ClearBuffer3800_020320d0(void *);
+extern "C" void ClearComic(void *);
 
 extern "C" u8 target_020c1fbc[];
 extern "C" u8 target_020c1fc8[];
@@ -110,7 +110,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
     u8 buf[0xA4];
     s32 i;
 
-    LoadTwoResources(target_020c1fbc);
+    SetRomDirectory(target_020c1fbc);
     if (F(self, s32, 0x99E0) == 0) {
         F(self, s32, 0x99E0) = AllocWithFlags(0x3000, 0);
     }
@@ -140,7 +140,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
             LoadCharacterDataFile(0x18, target_020c1fdc, y << 7, 0, 0x280, 0);
             break;
         }
-        DoNothing_02009ec8(buf);
+        DestructSpriteImage(buf);
     }
     if ((u32)F(self, s32, 0x9988) <= 2) {
         F(self, s32, 0x9998) = 5;
@@ -164,14 +164,14 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
         for (i = 0; i < F(self, s32, 0x9998) * 0x12; i++) {
             switch (F(self, s32, 0x9988)) {
             case 0:
-                if (GetSaveRecordTableEntry(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0) F(self, s32, 0x9990) = i;
+                if (GetShelfSlotEntry(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0) F(self, s32, 0x9990) = i;
                 break;
             case 1:
                 if (GetItemStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 0 &&
                     GetItemStatus(F(self, s32, 0x99E0), F(self, u32, 0x9984), i) != 3) F(self, s32, 0x9990) = i;
                 break;
             case 2:
-                if (IsValidArchiveHeader(target_021c5d28 + (i << 8)) != 0) F(self, s32, 0x9990) = i;
+                if (IsCreationHeaderValid(target_021c5d28 + (i << 8)) != 0) F(self, s32, 0x9990) = i;
                 break;
             }
             if (F(self, s32, 0x9990) != -1) break;
@@ -188,8 +188,8 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
     }
     F(self, s32, 0x8938) = F(gShelfHandlers, s32, 0x70);
     F(self, s32, 0x893C) = F(gShelfHandlers, s32, 0x74);
-    MoveControlToControl(self + 0x90E4, self + 0x89B4 + F(self, s32, 0x998C) * 0x170);
-    F(self, s16, 0x999C) = GetSaveRecordTableEntry(F(self, s32, 0x99E0), F(self, u32, 0x9984), 0x5A);
+    PlaceDisplayObjectAt(self + 0x90E4, self + 0x89B4 + F(self, s32, 0x998C) * 0x170);
+    F(self, s16, 0x999C) = GetShelfSlotEntry(F(self, s32, 0x99E0), F(self, u32, 0x9984), 0x5A);
     SetControlVisibility(self + 0x9534, F(self, u8, 0x999E));
     F(self, s16, 0x9548) = -0x20;
     F(self, s16, 0x954A) = 0x22;
@@ -200,13 +200,13 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
     F(self, s32, 0x95E8) = F(gShelfHandlers, s32, 0x18);
     F(self, s32, 0x95EC) = F(gShelfHandlers, s32, 0x1C);
     F(self, u8, 0x9560) &= ~2;
-    SetControlPositionAndRefresh(self + 0x8804, (s16)(-F(self, s32, 0x998C) * 0xD8), -2);
+    PlaceDisplayObject(self + 0x8804, (s16)(-F(self, s32, 0x998C) * 0xD8), -2);
 
     u8 *tmp = 0;
     if (F(self, s32, 0x9988) == 2 && F(self, u8, 0x99A0) != 0) {
-        tmp = Alloc(0x5B00);
+        tmp = OperatorNew(0x5B00);
         for (i = 0; i < 0x5B; i++) {
-            LoadValidatedArchiveRecord(gSaveManager, tmp + (i << 8), F(self, u32, 0x9984), 0, i, F(self, s32, 0x99E0));
+            LoadCreationHeaderFrom(gSaveManager, tmp + (i << 8), F(self, u32, 0x9984), 0, i, F(self, s32, 0x99E0));
         }
     }
     SetControlVisibility(self + 0x8524, 0);
@@ -229,7 +229,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
         if (n >= F(self, s32, 0x9998) * 0x12) continue;
         if (F(self, s32, 0x9988) != 2) {
             u8 *e = gSaveWorkBuffer;
-            if (LoadValidatedArchiveRecord(gSaveManager, e, F(self, u32, 0x9984), F(self, s32, 0x9988), n, F(self, s32, 0x99E0)) == 0) continue;
+            if (LoadCreationHeaderFrom(gSaveManager, e, F(self, u32, 0x9984), F(self, s32, 0x9988), n, F(self, s32, 0x99E0)) == 0) continue;
             if (F(self, s32, 0x9990) == n) SetControlVisibility(self + 0x8524, 1);
             SetControlVisibility(o, 1);
             F(o, u8, 0x172) &= ~1;
@@ -256,7 +256,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
             }
         } else {
             u8 *e = target_021c5d28 + (n << 8);
-            if (IsValidArchiveHeader(e) == 0) continue;
+            if (IsCreationHeaderValid(e) == 0) continue;
             if (F(self, s32, 0x9990) == n) SetControlVisibility(self + 0x8524, 1);
             SetControlVisibility(o, 1);
             F(o, u8, 0x172) &= ~1;
@@ -266,7 +266,7 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
             F(rec, u32, 0x148) = F(gNoCallback, u32, 4);
             if (F(self, u8, 0x99A0) != 0) {
                 for (s32 k = 0; k < 0x5B; k++) {
-                    if (IsValidArchiveHeader(tmp + (k << 8)) != 0 && IsSameCreation(e, tmp + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
+                    if (IsCreationHeaderValid(tmp + (k << 8)) != 0 && IsSameCreation(e, tmp + (k << 8)) != 0) F(o, u8, 0x172) |= 1;
                     if (F(self, u8, 0x99A1) != 0 && F(e, u8, 0xA5) == 3) F(o, u8, 0x172) |= 1;
                 }
             }
@@ -303,17 +303,17 @@ extern "C" void SetUpShelf(u8 *self, s32 mode, s32 sel, s32 page, s32 bg, u8 fla
             }
         }
     }
-    CopyTilemapRowAtPosition(self);
-    UpdateKeyboardPageArrows(self);
+    ScrollShelfBackground(self);
+    UpdateShelfPageArrows(self);
     UpdateShelfPageTabs(self);
     SetEntryAnimation(self + 0x90E4, 0, F(self, s32, 0x99A4));
     SetControlVisibility(self + 0x8524, 0);
     MoveShelfSlotCursor(self, F(self, s32, 0x9990));
     if (((F(self, u8, 0x8544) >> 3) & 1) == 0) {
         switch (F(self, u32, 0x9984)) {
-        case 0: ClearAndInitRecord_0202e7c0(gSaveWorkBuffer); break;
+        case 0: ClearGame(gSaveWorkBuffer); break;
         case 1: InitBlankRecord(gSaveWorkBuffer); break;
-        case 2: ClearBuffer3800_020320d0(gSaveWorkBuffer); break;
+        case 2: ClearComic(gSaveWorkBuffer); break;
         }
     }
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MoveSongPattern ov018_021f7238_usa_structured_loops
 #define gMusicSong target_021a2c1c

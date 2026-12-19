@@ -2,7 +2,7 @@
 #define DragPlaybackPitchSlider ov027_021dfd40_usa_DragPlaybackPitchSlider
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define ApplyPitchScale target_0203465c
+#define GetTempoForPitch target_0203465c
 #define ShowRecordDjPitch target_021e1310
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -13,7 +13,7 @@ extern u8 gTouchInput[];
 u16 *GetTouchPosition(u8 *);
 /* The BPM raised by `pitch` semitones: bpm + bpm * pitch / 12 up,
  * bpm + bpm * pitch / 24 down. */
-int ApplyPitchScale(int bpm, int pitch);
+int GetTempoForPitch(int bpm, int pitch);
 void ShowRecordDjPitch(RecordDj *), PlaySoundEffect(void *, int);
 }
 
@@ -61,7 +61,7 @@ extern "C" void DragPlaybackPitchSlider(RecordDj *dj, RecordDjSprite *knob) {
     dj->pitch = RECORD_DJ_PITCH_MAX;
   int tempo = RECORD_DJ_UBYTE(RECORD_DJ_RECORD->song.tempo);
   /* Never true: the tempo is read unsigned. */
-  dj->timing.bpm = ApplyPitchScale(tempo == -1 ? RECORD_DEFAULT_BPM : MUSIC_TEMPO_BPM(tempo),
+  dj->timing.bpm = GetTempoForPitch(tempo == -1 ? RECORD_DEFAULT_BPM : MUSIC_TEMPO_BPM(tempo),
                                    dj->pitch);
   ShowRecordDjPitch(dj);
   if (previous != dj->pitch)

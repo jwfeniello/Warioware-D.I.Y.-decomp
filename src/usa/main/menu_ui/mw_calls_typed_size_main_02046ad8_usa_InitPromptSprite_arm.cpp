@@ -3,8 +3,9 @@
 #define gNoCallback target_020bfc00
 #define ConstructImageBuffer target_01ff81c4
 #define InitSoundHandle target_02005b54
-#define ConstructMenuControlBase target_0200fe84
-#define ConstructPromptSprite target_02039e10
+#define gEventProcVtable target_020c2860
+#define ConstructDisplayContainer target_0200fe84
+#define ConstructSavingWindow target_02039e10
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -15,25 +16,25 @@ struct TextFlags {
 extern "C" void ConstructImageBuffer(CanvasSurface *), InitSoundHandle(u8 *);
 extern "C" {
 /* CEventProc's vtable. */
-extern u8 target_020c2860[];
+extern u8 gEventProcVtable[];
 extern SceneCallback gNoCallback;
-void ConstructMenuControlBase(EventProc *), ConstructPromptSprite(MenuPromptSprite *);
+void ConstructDisplayContainer(EventProc *), ConstructSavingWindow(MenuPromptSprite *);
 }
 
 /* Constructs the event processor (CEventProc): a 128 x 96 list at
  * (128, 96), waiting (no command runs until a script starts), no objects,
  * empty slots, no callbacks. */
 extern "C" EventProc *ConstructEventProc(EventProc *proc) {
-  ConstructMenuControlBase(proc);
-  proc->list.vtable = target_020c2860;
+  ConstructDisplayContainer(proc);
+  proc->list.vtable = gEventProcVtable;
   ConstructImageBuffer(&proc->image);
-  ConstructPromptSprite(&proc->sprite);
+  ConstructSavingWindow(&proc->sprite);
   InitSoundHandle(proc->sound);
   proc->waiting = 1;
   proc->delayFrames = 0;
-  proc->unknown110 = 0;
+  proc->promptTiles = 0;
   proc->unknownD8 = 0;
-  proc->unknown114 = 0;
+  proc->promptList = 0;
   proc->animation = 0;
   proc->balloon = 0;
   proc->control120 = 0;

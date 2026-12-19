@@ -7,7 +7,7 @@
 #define SetControlVisibility target_0200ea20
 #define SetMotionReverse target_0200ee2c
 #define SetExitButtonEnabled target_021e9b38
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetMenuEntryAnimationState target_021eb1ec
 #define ChangeView target_021e647c
 #define StartMotionDelay target_0200f274
@@ -23,7 +23,7 @@ void LoadViewBackgrounds(ShopScene *, int, int, int), StartMenuZoom(ShopScene *,
     SetWidgetListVisibility(SceneList *, int), SetControlVisibility(SceneList *, int),
     SetMotionReverse(MenuSprite *, int),
     SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord),
-    ActivateButtonAndPlaySound(ShopScene *, int, int, int, int),
+    ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
     SetMenuEntryAnimationState(ShopScene *, int, int), ChangeView(ShopScene *, int, int),
     StartMotionDelay(SceneList *, int);
 }
@@ -43,7 +43,7 @@ extern "C" void ReturnToHomeView(ShopScene *scene, int button) {
   SetControlVisibility(&scene->optionList, 0);
   SetMotionReverse(&scene->actionButtons[1], 0);
   SetExitButtonEnabled(scene, 1, gNoCallback);
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   SetMenuEntryAnimationState(scene, 0, 0);
   ChangeView(scene, SHOP_VIEW_HOME_OPEN, 0);
   StartMotionDelay(&scene->base.control, 8);

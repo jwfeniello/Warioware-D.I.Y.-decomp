@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreJobPartIfEmpty ov015_021e17d4_usa_local_context
 #define IsObjectFrameAreaEmpty target_0202d090

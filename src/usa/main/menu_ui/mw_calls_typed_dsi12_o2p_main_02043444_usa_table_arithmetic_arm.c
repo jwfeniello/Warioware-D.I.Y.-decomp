@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyTileRowsAndClearPadding main_02043444_usa_table_arithmetic
 #define MemCopy32 target_020955c4

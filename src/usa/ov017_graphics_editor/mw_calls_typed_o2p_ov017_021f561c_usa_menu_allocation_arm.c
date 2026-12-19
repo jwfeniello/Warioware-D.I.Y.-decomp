@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadRecordFramePart ov017_021f561c_usa_menu_allocation
 #define CopyCanvasLayerBuffer target_02012c1c_a2
 #define LoadFile target_02001304_a2
-#define LoadTwoResources target_0200136c_a1
+#define SetRomDirectory target_0200136c_a1
 #define FreeHeapLocked target_0200274c_a1
-#define ClearAndInitRecord_0202e7c0 target_0202e7c0_a1
+#define ClearGame target_0202e7c0_a1
 #define GetObjectFrameTiles_02031498 target_02031498_a4
 #define gGraphicsPartY target_021a2b8c
 #define gGraphicsPartHeight target_021a2bc0
@@ -31,9 +30,9 @@ typedef unsigned char u8;
 
 extern void CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source);
 extern s32 LoadFile(s32, s32);
-extern s32 LoadTwoResources(s32);
+extern s32 SetRomDirectory(s32);
 extern s32 FreeHeapLocked(s32);
-extern s32 ClearAndInitRecord_0202e7c0(s32);
+extern s32 ClearGame(s32);
 extern s32 GetObjectFrameTiles_02031498(s32, u32, u32, s32);
 extern s32 gGraphicsPartY, gGraphicsPartHeight, gGraphicsPartX, gGraphicsPartWidth; /* part y, height, x, width (tiles) */
 extern s32 gGraphicsEditFrame; /* frame being edited */
@@ -61,7 +60,7 @@ void LoadRecordFramePart(GraphicsEditor *editor, int source, int object, int ani
   int i;
   GraphicsSurface image;
 
-  LoadTwoResources(((u32)target_02205520));
+  SetRomDirectory(((u32)target_02205520));
   DoNothing_0200283c(target_020c88a0);
   if (editor->loadedRecord != 0) {
     FreeHeapLocked((int)editor->loadedRecord);
@@ -69,7 +68,7 @@ void LoadRecordFramePart(GraphicsEditor *editor, int source, int object, int ani
   }
   record = AllocWithFlags(RECORD_BYTES, 1);
   editor->loadedRecord = record;
-  ClearAndInitRecord_0202e7c0((int)record);
+  ClearGame((int)record);
   LoadFile(source, (int)editor->loadedRecord);
   ValidateLoadedCreation(editor->loadedRecord, 0, 0);
   i = 0;

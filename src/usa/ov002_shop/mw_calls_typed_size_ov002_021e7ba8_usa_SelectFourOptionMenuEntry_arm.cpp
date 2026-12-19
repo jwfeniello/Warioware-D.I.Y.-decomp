@@ -6,9 +6,9 @@
 #define SetMenuPanelControlsVisibility target_021e751c
 #define ResetMenuOptionState target_021e6690
 #define SetMenuMessageTextIfReady target_021eb284
-#define MoveControlToControl target_0200ef78
-#define MoveSpriteToObjectPos target_0200f144
-#define PushControlAnimationKeyframe target_0200d840
+#define PlaceDisplayObjectAt target_0200ef78
+#define MoveDisplayObjectToObject target_0200f144
+#define SetMotionHop target_0200d840
 #define SetExitButtonEnabled target_021e9b38
 #define SetMotionReverse target_0200ee2c
 /* NAMES END */
@@ -21,8 +21,8 @@ extern MemberCallbackRecord gNoCallback;
 extern int gShopBooth, gShopEntryMode;
 void SetMenuPanelControlsVisibility(ShopScene *), SetEntryAnimation(MenuSprite *, int, int),
     ResetMenuOptionState(ShopScene *, MenuSprite *), SetMenuMessageTextIfReady(ShopScene *, int),
-    SetControlVisibility(void *, int), MoveControlToControl(MenuSprite *, MenuSprite *),
-    MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int), PushControlAnimationKeyframe(u8 *, int);
+    SetControlVisibility(void *, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
+    MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int), SetMotionHop(u8 *, int);
 }
 extern "C" void SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord),
     SetMotionReverse(MenuSprite *, int);
@@ -51,15 +51,15 @@ extern "C" void SelectHomeOption(ShopScene *scene, int choice, int immediate) {
     }
     SetControlVisibility(&scene->homeSprites[SHOP_HOME_MARKER], 1);
     if (immediate) {
-      MoveControlToControl(&scene->homeSprites[SHOP_HOME_MARKER], &scene->homeSprites[gShopBooth]);
+      PlaceDisplayObjectAt(&scene->homeSprites[SHOP_HOME_MARKER], &scene->homeSprites[gShopBooth]);
     } else {
-      MoveSpriteToObjectPos(&scene->homeSprites[SHOP_HOME_MARKER], &scene->homeSprites[gShopBooth], 8, 4);
+      MoveDisplayObjectToObject(&scene->homeSprites[SHOP_HOME_MARKER], &scene->homeSprites[gShopBooth], 8, 4);
     }
     SetEntryAnimation(&scene->homeSprites[SHOP_HOME_OPTIONS + gShopBooth], 0, 1);
     /* Through a pointer to the array: scene->homeSprites[...].motion
      * compiles differently (adds 0x24 to the base before the multiply). */
     MenuSprite *sprites = scene->homeSprites;
-    PushControlAnimationKeyframe(sprites[SHOP_HOME_OPTIONS + gShopBooth].motion, 4);
+    SetMotionHop(sprites[SHOP_HOME_OPTIONS + gShopBooth].motion, 4);
   } else {
     SetControlVisibility(&scene->homeSprites[SHOP_HOME_MARKER], 0);
     SetMotionReverse(&scene->actionButtons[1], 0);

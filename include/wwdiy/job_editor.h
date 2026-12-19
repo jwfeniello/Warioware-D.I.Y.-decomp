@@ -42,7 +42,7 @@
 #define JOB_COUNT 16               /* gJobParts entries; G/B/B00.GP-B15.GP */
 #define JOB_PARTS 5                /* parts per job; unused ones are null */
 #define JOB_NO_PART (-1)           /* gJobSelectedPart before a part is chosen */
-/* The job is loaded with LoadSaveRecordToBuffer(gSaveManager, buffer,
+/* The job is loaded with LoadWholeCreation(gSaveManager, buffer,
  * SAVE_KIND_GAME, JOB_SAVE_GROUP, job). */
 #define JOB_SAVE_GROUP 7
 /* The game's title in the creation header (CreationHeader.title in
@@ -53,7 +53,6 @@
 #define JOB_TITLE_BUFFER 25
 /* CreationHeader.state: ShipJob sets it to 2 (probably "shipped"). */
 #define JOB_HEADER_STATE 0xA5
-#define JOB_STATE_SHIPPED 2
 
 /* One layer of JobPart.layers: another object frame drawn at (x, y) over
  * the part (DrawJobPartWithLayers); object -1 none. */
@@ -222,7 +221,7 @@ typedef struct JobControlFlags {
     unsigned char high : 4;
 } JobControlFlags;
 
-/* The 0xE8-byte tab group (ConstructRadioButtonContainer, DestructWidgetBase_02012a18):
+/* The 0xE8-byte tab group (ConstructRadioButtonContainer, DestructRadioButtonContainer):
  * SelectRadioButton sets `selected`, its handler is JOB_CB_SWITCH_TAB. */
 typedef struct JobTabGroup {
     unsigned char pad0[0xD6];
@@ -232,7 +231,7 @@ typedef struct JobTabGroup {
 JOB_EDITOR_FIELD(JobTabGroup, selected, 0xD6);
 JOB_EDITOR_CHECK(sizeof(JobTabGroup) == 0xE8);
 
-/* The 0x174-byte tab button (ConstructDisplayButton, DestructWidget_020129c0). */
+/* The 0x174-byte tab button (ConstructDisplayButton, DestructDisplayButton). */
 typedef struct JobTabButton {
     SceneSprite sprite;
     unsigned char pad170[4];
@@ -240,15 +239,15 @@ typedef struct JobTabButton {
 JOB_EDITOR_CHECK(sizeof(JobTabButton) == 0x174);
 
 /* The saving animation shown with the prompt is a MenuPromptSprite
- * (wwdiy/menu_ui.h; ConfigurePromptWindow and GetScenePromptConfig take it).
+ * (wwdiy/menu_ui.h; ConfigurePromptWindow and StartSaveJob take it).
  * UpdateJobEditor calls IncrementCounter only while its state is 0. */
 
 /* The screen fade (SceneFade, wwdiy/menu_ui.h): StartDisplayFade mode
  * 1 fades in, mode 2 out; the screen's buttons set `done` before fading
  * out. */
 
-/* The 0x30C-byte script panel (ConstructEventProc, DestructTextPanel,
- * SetUpEventProcSprite, CheckScriptSceneReady); probably the shared
+/* The 0x30C-byte script panel (ConstructEventProc, DestructEventProc,
+ * SetUpEventProcSprite, ResumeTutorialScript); probably the shared
  * help and menu panel of the screens. It is given the prompt's frame and
  * list, the fade and the scene base's panel. */
 typedef struct JobScriptPanel {
@@ -274,7 +273,7 @@ JOB_EDITOR_FIELD(JobScriptPanel, onLeave, 0x2E0);
 JOB_EDITOR_CHECK(sizeof(JobScriptPanel) == 0x30C);
 
 /* The 0xB64C-byte text input editor (ConstructKeyboard,
- * DestructMenuWidget), the class of GraphicsTextEditor in
+ * DestructKeyboard), the class of GraphicsTextEditor in
  * wwdiy/graphics_editor.h, which names only two of the three buttons. */
 typedef struct JobTitleEditor {
     unsigned char pad0[0x58];
@@ -328,7 +327,7 @@ typedef struct JobEditor {
     unsigned char originalGame[0x10000];
     SceneSpriteSet sprites;        /* 0x124C8 the sprites of every widget */
     /* 0x124D8 the image "Name the game." is drawn on
-     * (DrawEditorPromptBackground; LoadCanvasCharFileWithFormat). */
+     * (DrawPromptTextLayer; LoadCanvasCharFileWithFormat). */
     CanvasSurface messageBackground;
     /* 0x12500 the chosen part, drawn on sub BG0 (DrawJobPartPreview). */
     CanvasSurface partCanvas;

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TransferRetryQueueState ov005_021e7bc4_usa_m2c_consensus_size_composed
 #define CheckTransferSecondaryDoneAndFlag target_021fffd8

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetButtonAndUpdatePatternToggle ov018_021f4a18_usa_ast
 #define SetControlVisibility target_0200ea20

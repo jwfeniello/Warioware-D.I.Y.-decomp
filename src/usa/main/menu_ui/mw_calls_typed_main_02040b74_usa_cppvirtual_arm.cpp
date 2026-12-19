@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseCase main_02040b74_usa_cppvirtual
 #define ReleaseImageBuffer target_01ff8364
@@ -36,7 +35,7 @@ extern "C" void ReleaseCase(CreationCase *box)
   ReleaseImageBuffer(&box->titleImage);
   ReleaseImageBuffer(&box->image110);
   ReleaseImageBuffer(&box->image138);
-  ReleaseImageBuffer(&box->image160);
+  ReleaseImageBuffer(&box->chartBackground);
   ReleaseTileBuffer(&box->tilemap);
   ReleaseTileBuffer(&box->tilemap19C);
   ((ListMethods *)(box))->releaseChildren();

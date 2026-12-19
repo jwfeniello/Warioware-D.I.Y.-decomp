@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallWithZeroFlag3 main_0209ef90_usa_m2c
 #define CallWithZeroFlag main_0209ee5c_usa_m2c

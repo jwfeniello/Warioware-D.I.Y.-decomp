@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSlidingEditorControl_022033b4 ov019_022033b4_usa_ShowSlidingEditorControl
-#define SetControlPositionAndRefresh target_0200ef44
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define gMicrogameEditorCallbacks target_0220b5e0
+#define PlaceDisplayObject target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
 #define InvokeWidgetCallback target_0200e814
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -9,9 +10,9 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
-void SetControlPositionAndRefresh(EditorPanel *, short x, short y),
-    MoveWidgetToAbsolutePositionAlt(EditorPanel *, short x, short y, int, int),
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
+void PlaceDisplayObject(EditorPanel *, short x, short y),
+    MoveDisplayObjectTo(EditorPanel *, short x, short y, int, int),
     InvokeWidgetCallback(EditorPanel *), SetControlVisibility(EditorPanel *, int);
 }
 /* Each callback taken from the table is made a member of the scene
@@ -25,18 +26,18 @@ extern "C" void ShowSlidingEditorControl_022033b4(MicrogameEditor *editor, Edito
                                                   int reverse, int horizontal) {
   short y = -editor->listScrollTarget * 8;
   if (horizontal)
-    SetControlPositionAndRefresh(panel, (short)(reverse ? -256 : 256), y);
+    PlaceDisplayObject(panel, (short)(reverse ? -256 : 256), y);
   else
-    SetControlPositionAndRefresh(panel, -12, (short)(reverse ? y + 192 : y - 192));
-  MoveWidgetToAbsolutePositionAlt(panel, -12, y, 8, 4);
+    PlaceDisplayObject(panel, -12, (short)(reverse ? y + 192 : y - 192));
+  MoveDisplayObjectTo(panel, -12, y, 8, 4);
   {
-    MemberCallbackRecord p = {target_0220b5e0[104].functionAddress,
-                              target_0220b5e0[104].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gMicrogameEditorCallbacks[104].functionAddress,
+                              gMicrogameEditorCallbacks[104].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&panel->onUpdate = p;
   }
   {
-    MemberCallbackRecord p = {target_0220b5e0[101].functionAddress,
-                              target_0220b5e0[101].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gMicrogameEditorCallbacks[101].functionAddress,
+                              gMicrogameEditorCallbacks[101].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&panel->onFinish = p;
   }
   SetControlVisibility(panel, 1);

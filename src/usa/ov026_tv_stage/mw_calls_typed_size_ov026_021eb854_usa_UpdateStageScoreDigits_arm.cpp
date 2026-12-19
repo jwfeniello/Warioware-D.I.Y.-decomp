@@ -1,40 +1,34 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateStageScoreDigits ov026_021eb854_usa_UpdateStageScoreDigits
+#define ShowTvStageScore ov026_021eb854_usa_UpdateStageScoreDigits
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define AlignStageScoreDigits target_021eb9d0
-#define gScreens target_020c94f4
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
+#define PlaceTvScoreDigits target_021eb9d0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/tv_stage.h"
+
 extern "C" {
-extern u8 gScreens[], target_021a0af8[], target_021a0b48[];
-extern void *target_021ed2e0[], *target_021ed2c8[];
-extern const short target_021ec928[];
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, int),
-    AlignStageScoreDigits(void *), LoadSceneBackgroundCharData(int, void *, int, int),
-    LoadTileResourceAt(void *, int, void *);
+void SetControlVisibility(StageSprite *sprite, int visible),
+    SetSpriteAnimationIndex(SpriteImage *image, int animation), PlaceTvScoreDigits(TvStage *stage);
 }
 
-extern "C" const short target_021eca24[];
-
-extern "C" void UpdateStageScoreDigits(u8 *s, int score) {
-  if (s[0x43e65]) {
-    SetControlVisibility(s + 0x425e4, 1);
-    SetControlVisibility(s + 0x42754, 0);
-    SetControlVisibility(s + 0x428c4, 0);
-    short y = (short)target_021ec928[(*(int *)(s + 0x43E54))];
-    *(short *)(s + 0x425f8) = 128;
-    *(short *)(s + 0x425fa) = y;
-    SetSpriteAnimationIndex(s + 0x426ac, 30);
+/* Shows a score (0-999) in the box on the top screen, or "Sample" when the
+ * game is a sample. Called by showScore (slot 49). */
+extern "C" void ShowTvStageScore(TvStage *stage, int score) {
+  if (stage->isSample) {
+    SetControlVisibility(&stage->scoreDigits[0], 1);
+    SetControlVisibility(&stage->scoreDigits[1], 0);
+    SetControlVisibility(&stage->scoreDigits[2], 0);
+    short y = gTvScoreY[stage->style];
+    stage->scoreDigits[0].x = 128;
+    stage->scoreDigits[0].y = y;
+    SetSpriteAnimationIndex(stage->scoreDigits[0].image, TV_SCORE_SAMPLE);
     return;
   }
-  SetSpriteAnimationIndex(s + 272044, (short)(((score / 100) % 10) +
-                                      target_021eca24[*(int *)(s + 0x43e54)]));
-  SetSpriteAnimationIndex(s + 272412, (short)(((score / 10) % 10) +
-                                      target_021eca24[*(int *)(s + 0x43e54)]));
-  SetSpriteAnimationIndex(s + 272780, (short)((score % 10) +
-                                      target_021eca24[*(int *)(s + 0x43e54)]));
-  AlignStageScoreDigits(s);
+  SetSpriteAnimationIndex(stage->scoreDigits[0].image,
+                          (short)(score / 100 % 10 + gTvDigitZero[stage->style]));
+  SetSpriteAnimationIndex(stage->scoreDigits[1].image,
+                          (short)(score / 10 % 10 + gTvDigitZero[stage->style]));
+  SetSpriteAnimationIndex(stage->scoreDigits[2].image,
+                          (short)(score % 10 + gTvDigitZero[stage->style]));
+  PlaceTvScoreDigits(stage);
 }

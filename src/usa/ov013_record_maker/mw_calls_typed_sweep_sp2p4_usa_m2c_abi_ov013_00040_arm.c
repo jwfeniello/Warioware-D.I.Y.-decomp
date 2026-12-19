@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowRecordPlaybackTime ov013_021e1e60_usa_m2c_abi_sweep_sp2p4_natural
 #define PickSavingMessage ov013_021e20ac_usa_m2c_abi_sweep_sp2p4_natural
@@ -6,6 +5,7 @@
 #define _s32_div_f target_020b3f68
 #define ComputeTimedDuration target_021e1f3c
 #define gRandom target_01ffe200
+#define gGameApp target_021a2cd4
 #define gSaveManagerHigh target_021cad24
 #define NextMicrogameRandomValue target_01ff8024
 /* NAMES END */
@@ -20,7 +20,7 @@ typedef unsigned long long u64;
 int SetSpriteAnimationIndex();
 extern int gRandom;
 /* A play time counter (frames) at +0x18; layout unknown. */
-extern int target_021a2cd4;
+extern int gGameApp;
 extern SaveManagerHigh gSaveManagerHigh;
 /* _s32_div_f and RuntimeU32Div (0x020b4174) declared to return both
  * registers: quotient and remainder. */
@@ -59,7 +59,7 @@ void ShowRecordPlaybackTime(RecordHome *home) {
  * the play time counter passed half an hour, one of the three break
  * reminders at random. */
 int PickSavingMessage(void) {
-    if (*(u32 *)((unsigned char *)&target_021a2cd4 + 0x18) <= RECORD_HOME_BREAK_TIME) {
+    if (*(u32 *)((unsigned char *)&gGameApp + 0x18) <= RECORD_HOME_BREAK_TIME) {
         return RECORD_HOME_MSG_SAVING;
     }
     return SECOND_REG(target_020b4174_pair(NextMicrogameRandomValue(&gRandom), RECORD_HOME_BREAK_MESSAGES))

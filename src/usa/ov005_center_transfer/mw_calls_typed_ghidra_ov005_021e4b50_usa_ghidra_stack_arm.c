@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferPanelMode ov005_021e4b50_usa_ghidra_stack
 #define GetMessageString target_0200c3cc

@@ -5,10 +5,12 @@
 #define DynamicCast target_020b6384
 #define ClearMotion target_0200d814
 #define PlaySoundEffect target_02005ba4
+#define gPaintScreenCallbacks target_02202600
 #define ApplyGraphicsSelection target_021f1dd4
 #define GetArrayElement16 target_02088374
-#define SumAnimFrameDurations target_0204f2b4
+#define GetAnimationFrameCount target_0204f2b4
 #define AnimatePromptTextFromTable target_02037cf8
+#define gTypeInfoCDisplayObject target_020c0544
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -20,27 +22,27 @@ int FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
 u8 *DynamicCast(u8 *p, void *src, void *dst, int flags);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
 void *GetArrayElement16(void *res, int id);
-int SumAnimFrameDurations(void *s);
+int GetAnimationFrameCount(void *s);
 void ClearMotion(u8 *w);
 void PushMotionKeyframe(u8 *w, u16 x, int id, int a3, int s0, int s1, int s2);
 void AnimatePromptTextFromTable(GraphicsEditor *editor, u8 *obj, int a, int b);
 void PlaySoundEffect(GraphicsSound *p, int v);
 
-extern u8 target_020c0544[]; /* RTTI descriptors for DynamicCast */
+extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for DynamicCast */
 extern u8 target_020c0588[];
-extern u8 target_02202600[]; /* member function pointer table */
+extern u8 gPaintScreenCallbacks[]; /* member function pointer table */
 }
 
 /* Length of sprite animation `id` of the scene's animation resource
  * (spriteParams[1]): the sum of its frame durations. */
-#define ANIMATION_LENGTH(editor, id) SumAnimFrameDurations(GetArrayElement16(*(void **)&(editor)->spriteParams[1], (id)))
+#define ANIMATION_LENGTH(editor, id) GetAnimationFrameCount(GetArrayElement16(*(void **)&(editor)->spriteParams[1], (id)))
 union Vec { struct { s32 x, y; } p; };
 /* Sets the button's callbackA4 to the table entry at
  * `off` with its this adjustment lowered by 0x70. */
 #define POS(off) \
     { Vec v; \
-      v.p.x = ((Vec *)(target_02202600 + (off)))->p.x; \
-      v.p.y = ((Vec *)(target_02202600 + (off)))->p.y - 0x70; \
+      v.p.x = ((Vec *)(gPaintScreenCallbacks + (off)))->p.x; \
+      v.p.y = ((Vec *)(gPaintScreenCallbacks + (off)))->p.y - 0x70; \
       *(Vec *)&button->callbackA4 = v; }
 
 /* Plays animation idA then idB on the button, sets its callback and plays
@@ -71,7 +73,7 @@ extern "C" void HandleGraphicsToolOptionButton(GraphicsEditor *editor, u8 *obj)
 
     if (FinishGraphicsToolStep_021f4ea4(editor) != 0)
         return;
-    button = (GraphicsWidget *)obj; if (obj != 0) button = (GraphicsWidget *)DynamicCast(obj, target_020c0544, target_020c0588, -1);
+    button = (GraphicsWidget *)obj; if (obj != 0) button = (GraphicsWidget *)DynamicCast(obj, gTypeInfoCDisplayObject, target_020c0588, -1);
     ApplyGraphicsSelection(editor);
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;

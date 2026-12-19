@@ -7,10 +7,10 @@
 #define gPlayHighScores target_021a2c6c
 #define ResetPlaySettings target_021ec758
 #define CloseSceneFileAndWaitDevice target_0202c1a4
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define gPlayHighScoreCount target_021a2c70
-#define GetMenuDetailEntryPrimary target_0202a630
-#define GetMenuDetailEntrySecondary target_0202a66c
+#define GetSlotBestScores target_0202a630
+#define GetBuiltinBestScores target_0202a66c
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
@@ -18,13 +18,13 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gSaveManager[], gSaveManagerHigh[];
 extern int gShopKind, gEditLock;
-void CloseSceneFileAndWaitDevice(u8 *, u8 *), CommitSaveWithWorkerSync(u8 *),
+void CloseSceneFileAndWaitDevice(u8 *, u8 *), WriteSaveAndWait(u8 *),
     RequestSceneMode(void *, int);
 }
 extern "C" {
 extern int gPlayHighScores, gPlayHighScoreCount;
 void ResetPlaySettings(ShopScene *);
-int GetMenuDetailEntryPrimary(u8 *, int, int), GetMenuDetailEntrySecondary(u8 *, int, int);
+int GetSlotBestScores(u8 *, int, int), GetBuiltinBestScores(u8 *, int, int);
 }
 
 /* Done callback of the closing transition after a play button (steps 36
@@ -40,7 +40,7 @@ extern "C" void StartItemPlayer(ShopScene *scene) {
   CloseSceneFileAndWaitDevice(gSaveManager, data);
   *(u8 **)(gSaveManagerHigh + 0xb2c) = data;
   if (gSaveManagerHigh[0xb08]) /* SaveManager.dirty */
-    CommitSaveWithWorkerSync(gSaveManager);
+    WriteSaveAndWait(gSaveManager);
   switch (gShopKind) {
   case 0:
   default:
@@ -51,11 +51,11 @@ extern "C" void StartItemPlayer(ShopScene *scene) {
       int entry = scene->shownEntry;
       switch (*(int *)(gSaveManagerHigh + 0xb10)) {
       case 0:
-        scores = GetMenuDetailEntryPrimary(gSaveManager, 0, entry);
+        scores = GetSlotBestScores(gSaveManager, 0, entry);
         break;
       case 1:
       default:
-        scores = GetMenuDetailEntrySecondary(gSaveManager, 0, entry);
+        scores = GetBuiltinBestScores(gSaveManager, 0, entry);
         break;
       }
       gPlayHighScores = scores;

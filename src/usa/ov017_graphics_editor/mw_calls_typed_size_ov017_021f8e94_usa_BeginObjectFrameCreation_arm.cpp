@@ -11,7 +11,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -28,7 +28,7 @@ void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     CreateObjectAnimation(u8 *, int, int),
-    ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int);
+    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int);
 }
 
 /* Entries of the callback table. */
@@ -64,7 +64,7 @@ extern "C" void BeginObjectFrameCreation(GraphicsObjectMenu *menu,
   int animation = menu->animation;
   gGraphicsMenuAnimation = animation;
   CreateObjectAnimation(*game, gGraphicsMenuObject, animation);
-  ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
   menu->controlTimer = 0;
   MemberCallbackRecord cb = target_02205524[CALLBACK_ANIMATE_FRAME_CREATION];
   cb.encodedThisAdjustment -= 112;

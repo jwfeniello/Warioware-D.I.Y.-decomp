@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MarkChannelPeerActive main_0201de24_usa_context
 #define ResetChannelFlags main_0201ea30_usa_context

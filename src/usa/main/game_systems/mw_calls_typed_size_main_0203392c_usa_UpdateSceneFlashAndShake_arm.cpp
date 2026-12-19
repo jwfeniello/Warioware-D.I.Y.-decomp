@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSceneFlashAndShake main_0203392c_usa_UpdateSceneFlashAndShake
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
 #define LightenPaletteColors target_02007c60
 #define LoadPaletteData target_02007a08
 #define LoadMicrogameDisplayPalettes target_02034480
@@ -9,8 +9,8 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/microgame_play.h"
 extern "C" {
-// GetSpriteShapeSizeIndex turns VRAM target flags into a gPalettes index.
-int GetSpriteShapeSizeIndex(int);
+// GetPaletteIndexForTarget turns VRAM target flags into a gPalettes index.
+int GetPaletteIndexForTarget(int);
 void LoadPaletteResourceAt(PaletteBuffer *, int, u8 *),
     // (palette, first colour, count, source palette resource, amount)
     LightenPaletteColors(PaletteBuffer *, int, int, u8 *, int),
@@ -40,8 +40,8 @@ extern "C" void UpdateSceneFlashAndShake(MicrogameDisplay *display,
       int amount = (display->flashTime / 4096) * 4 - 32;
       if (amount < 0)
         amount = -amount;
-      PaletteBuffer *bg = gPalettes + GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
-      int obj = GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ);
+      PaletteBuffer *bg = gPalettes + GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
+      int obj = GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ);
       LightenPaletteColors(bg, display->bgPalette * PALETTE_ROW_COLORS, PALETTE_ROW_COLORS,
                            display->normalPalette, amount);
       LoadPaletteData(gPalettes + obj, display->objPalette * PALETTE_ROW_BYTES,

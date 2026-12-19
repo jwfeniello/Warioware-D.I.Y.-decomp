@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawGameStartPictures ov012_021e7014_usa_m2c_abi_sweep_sp2p4_natural
 #define ShowArtCapacityDigits ov012_021e87d4_usa_m2c_abi_sweep_sp2p4_byte
@@ -15,31 +14,29 @@
 #define gRandom target_01ffe200
 #define gSaveManagerHigh target_021cad24
 #define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
-#define Alloc target_02002840
+#define OperatorNew target_02002840
 #define NextMicrogameRandomValue target_01ff8024
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-typedef unsigned char u8;
 typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/save.h"
 
-M2C_UNK InitCanvasSurface();
-M2C_UNK DestructMicrogameRuntime();
-M2C_UNK ResetMicrogameRuntime();
-M2C_UNK DecodeMicrogameRulesAndInitializeObjects();
-M2C_UNK OperatorDelete_02002878();
-M2C_UNK SetSpriteAnimationIndex();
-M2C_UNK SetControlVisibility();
-M2C_UNK DrawMicrogameThumbnail();
-extern M2C_UNK gRandom;
-extern M2C_UNK gSaveManagerHigh;
+s32 InitCanvasSurface();
+s32 DestructMicrogameRuntime();
+s32 ResetMicrogameRuntime();
+s32 DecodeMicrogameRulesAndInitializeObjects();
+s32 OperatorDelete_02002878();
+s32 SetSpriteAnimationIndex();
+s32 SetControlVisibility();
+s32 DrawMicrogameThumbnail();
+extern s32 gRandom;
+extern SaveManagerHigh gSaveManagerHigh;
 s32 * ConstructMicrogameRuntime_01ff9bc0();
-s32 * Alloc();
+s32 * OperatorNew();
 s32 NextMicrogameRandomValue();
 
 #define RUNTIME_SIZE 0x321E4       /* sizeof(MicrogameRuntime), wwdiy/microgame.h */
@@ -53,12 +50,12 @@ s32 NextMicrogameRandomValue();
 void DrawGameStartPictures(MicrogameMaker *scene) {
     s32 *runtime;
 
-    runtime = Alloc(RUNTIME_SIZE);
+    runtime = OperatorNew(RUNTIME_SIZE);
     if (runtime != NULL) {
         runtime = ConstructMicrogameRuntime_01ff9bc0();
     }
     ResetMicrogameRuntime(runtime, NextMicrogameRandomValue(&gRandom));
-    *runtime = M2C_FIELD(&gSaveManagerHigh, s32 *, MAKER_GAME_OFFSET); /* runtime->game */
+    *runtime = gSaveManagerHigh.writeRecord; /* runtime->game */
     DecodeMicrogameRulesAndInitializeObjects(runtime);
     InitCanvasSurface(&scene->backgroundPicture, 0x18, 0x10);
     InitCanvasSurface(&scene->scenePicture, 0x18, 0x10);

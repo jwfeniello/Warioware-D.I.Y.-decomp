@@ -2,16 +2,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DropShelfItem main_0203df0c_usa_Function
 #define gShelfHandlers target_020c1bf4
-#define SetPositionRelativeToAbsolute target_0200fd44
+#define SetDisplayObjectParent target_0200fd44
 #define gNoCallback target_020bfc00
 #define GetShelfSlotX target_020402fc
 #define GetShelfSlotY target_02040340
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SwapGroupSlots target_02028a3c
 #define SetControlVisibility target_0200ea20
 #define FindShelfSlotAt target_0204037c
 #define MoveShelfSlotCursor target_0203ff2c
-#define GetSaveRecordTableEntry target_0202a41c
+#define GetShelfSlotEntry target_0202a41c
 #define StopSoundHandle_02005be0 target_02005be0
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -30,18 +30,18 @@ extern SceneCallback gNoCallback;
 /* The slot under a control's position, or SHELF_NO_SLOT. */
 s32 FindShelfSlotAt(Shelf *shelf, MenuSprite *item);
 /* Attaches the control's position to `parent` (0: the screen). */
-void SetPositionRelativeToAbsolute(MenuSprite *control, void *parent);
+void SetDisplayObjectParent(MenuSprite *control, void *parent);
 /* The position of slot `column` of `page`: x and y (see menu_ui.h). */
 s32 GetShelfSlotX(Shelf *shelf, s32 column, s32 page);
 s32 GetShelfSlotY(Shelf *shelf, s32 column, s32 page);
 /* Slides the control to (x, y) in `frames` frames (the last argument
  * probably the motion's curve). */
-void MoveWidgetToAbsolutePositionAlt(MenuSprite *control, s32 x, s32 y, s32 frames, s32 curve);
+void MoveDisplayObjectTo(MenuSprite *control, s32 x, s32 y, s32 frames, s32 curve);
 /* Swaps two slots of kind `kind` in a save record. */
 void SwapGroupSlots(struct SaveRecord *record, u32 kind, s32 from, s32 to);
 void MoveShelfSlotCursor(Shelf *shelf, s32 slot);
 void SetControlVisibility(void *control, s32 visible);
-s32 GetSaveRecordTableEntry(struct SaveRecord *record, u32 kind, s32 slot);
+s32 GetShelfSlotEntry(struct SaveRecord *record, u32 kind, s32 slot);
 void StopSoundHandle_02005be0(u8 *sound, s32 frames);
 void PlaySoundEffect(u8 *sound, s32 id);
 }
@@ -94,15 +94,15 @@ extern "C" void DropShelfItem(Shelf *shelf, MenuSprite *item)
             shelf->media[i].sprite.order = 2;
 
             if (from == shelf->pageCount * SHELF_PAGE_SLOTS) {
-                SetPositionRelativeToAbsolute(&shelf->media[i].sprite, 0);
+                SetDisplayObjectParent(&shelf->media[i].sprite, 0);
             } else {
-                SetPositionRelativeToAbsolute(&shelf->media[i].sprite, &shelf->strip);
+                SetDisplayObjectParent(&shelf->media[i].sprite, &shelf->strip);
             }
             s32 page = from / SHELF_PAGE_SLOTS;
             s32 column = from % SHELF_PAGE_SLOTS;
             s32 x = GetShelfSlotX(shelf, column, page);
             s32 y = GetShelfSlotY(shelf, column, page);
-            MoveWidgetToAbsolutePositionAlt(&shelf->media[i].sprite, x, y, 0x10, 0xc);
+            MoveDisplayObjectTo(&shelf->media[i].sprite, x, y, 0x10, 0xc);
             shelf->media[i].sprite.step = gNoCallback;
             shelf->media[i].sprite.done = SlotAnim((Scene *)shelf, from);
             if (shelf->selected != target) {
@@ -112,23 +112,23 @@ extern "C" void DropShelfItem(Shelf *shelf, MenuSprite *item)
             break;
         }
         if (target == shelf->pageCount * SHELF_PAGE_SLOTS) {
-            SetPositionRelativeToAbsolute(item, 0);
+            SetDisplayObjectParent(item, 0);
         } else {
-            SetPositionRelativeToAbsolute(item, &shelf->strip);
+            SetDisplayObjectParent(item, &shelf->strip);
         }
     }
     s32 slot = shelf->selected;
     s32 x = GetShelfSlotX(shelf, slot % SHELF_PAGE_SLOTS, slot / SHELF_PAGE_SLOTS);
     slot = shelf->selected;
     s32 y = GetShelfSlotY(shelf, slot % SHELF_PAGE_SLOTS, slot / SHELF_PAGE_SLOTS);
-    MoveWidgetToAbsolutePositionAlt(item, x, y, 0x10, 0xc);
+    MoveDisplayObjectTo(item, x, y, 0x10, 0xc);
     item->done = CursorAnim((Scene *)shelf);
     item->step = gNoCallback;
     MoveShelfSlotCursor(shelf, shelf->selected);
     SetControlVisibility(&shelf->originMark, 0);
     shelf->hoverTimer = 0;
     s32 visible = 0;
-    if (shelf->extraSlotEnabled != 0 && GetSaveRecordTableEntry(shelf->record, shelf->kind, SHELF_EXTRA_SLOT_ENTRY) != 0) {
+    if (shelf->extraSlotEnabled != 0 && GetShelfSlotEntry(shelf->record, shelf->kind, SHELF_EXTRA_SLOT_ENTRY) != 0) {
         visible = 1;
     }
     SetControlVisibility(&shelf->extraSlotButton, visible);

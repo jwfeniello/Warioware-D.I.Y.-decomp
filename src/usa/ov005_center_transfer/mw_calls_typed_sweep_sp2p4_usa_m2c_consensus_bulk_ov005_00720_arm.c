@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTransferStateDialog ov005_02201084_usa_m2c_consensus_bulk_sweep_sp2p4_value_0
 #define GetTransferContext_020263b8 target_020263b8

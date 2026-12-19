@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructCaseBase main_02040a24_usa_cppvirtual
 #define DestructImageBuffer target_01ff81fc
@@ -51,7 +50,7 @@ extern "C" CreationCase *DestructCaseBase(CreationCase *box)
   ((CaseMethods *)(box))->release();
   DestructTilemap(&box->tilemap19C);
   DestructTilemap(&box->tilemap);
-  DestructImageBuffer(&box->image160);
+  DestructImageBuffer(&box->chartBackground);
   DestructImageBuffer(&box->image138);
   DestructImageBuffer(&box->image110);
   DestructImageBuffer(&box->titleImage);

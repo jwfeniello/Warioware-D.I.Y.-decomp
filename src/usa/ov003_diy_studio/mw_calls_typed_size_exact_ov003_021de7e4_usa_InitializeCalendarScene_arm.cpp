@@ -7,7 +7,7 @@
 #define AddDisplayChild target_02010eb0
 #define LoadScreenTilemap target_02009380
 #define SetEntryAnimation target_02011960
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadObjCharFile target_0200aff0
 #define FreeHeapLocked target_0200274c
@@ -21,26 +21,27 @@
 #define LoadMessageBank target_0200c2e0
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define ResetBackgroundLayers target_02009b20
-#define ReloadBackgroundPalettes target_02009b8c
+#define ClearAllBgLayers target_02009b8c
 #define FillTilemapRange target_02008e20
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
-#define InitSceneFadeAnimation target_02039948
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
+#define StartWidgetHop target_02039948
 #define HideControlAndRefresh target_02045e50
 #define StartDisplayFade target_02012198
-#define CallLoadCanvasTextScreen target_02043688
+#define LoadMessageWindowThunk target_02043688
 #define OpenMessageWindow target_02043aa0
 #define OpenLessonFirstMessage target_021defdc
 #define ShowStudioOptionMessage target_021df3c0
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define GetLatestDate target_0202d3c4
 #define GetDateTimeFields target_0200131c
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define PlayMusicOnce target_02005f30
 #define gMessageBank target_021a2760
+#define gSaveRecord2000 target_021a4d24
 #define gPalettes target_021a0a6c
 /* NAMES END */
 #include "wwdiy/diy_studio.h"
@@ -54,41 +55,41 @@ void InitializeScenePromptControls(DiyStudio *studio);
 void LoadMessageBank(u8 *bank, int index);
 void ResetScreenSettings(ScreenSettings *screens);
 void ApplyDisplaySettings(ScreenSettings *screens);
-void LoadTwoResources(u8 *resources);
-int GetSpriteShapeSizeIndex(int target);
-void LoadSceneResourceDefault(PaletteBuffer *palette, u8 *file, int v);
+void SetRomDirectory(u8 *resources);
+int GetPaletteIndexForTarget(int target);
+void LoadPaletteFile(PaletteBuffer *palette, u8 *file, int v);
 void LoadCharacterGraphicsFile(int target, u8 *file, int b, int c);
 void LoadObjCharFile(int target, u8 *file, int b, int c);
 void ResetBackgroundLayers(BgLayer *layers);
-void ReloadBackgroundPalettes(BgLayer *layers);
+void ClearAllBgLayers(BgLayer *layers);
 void LoadScreenTilemap(BgLayer *layer, u8 *file, int a, int b);
 void FillTilemapRange(BgLayer *layer, int v);
 void FreeHeapLocked(void *block);
-void *LoadAndRegisterPaletteFile(int *palette, u8 *file, int v);
-void *LoadAndRegisterTextureFile(int *characters, u8 *file, int v);
+void *LoadCellBankFile(int *palette, u8 *file, int v);
+void *LoadAnimationBankFile(int *characters, u8 *file, int v);
 void AttachSpriteWidgetToVector(SceneList *list, SceneSprite *sprites, u8 *layout, int count,
                                 u8 *receiver, u32 palette, u32 characters, int z);
-void InitSceneFadeAnimation(SceneSprite *sprite);
+void StartWidgetHop(SceneSprite *sprite);
 void SetControlVisibility(void *control, int visible);
 void AddDisplayChild(SceneList *parent, void *child);
 void HideControlAndRefresh(MenuMask *window);
 void StartDisplayFade(SceneFade *fade, int mode, int frames, int c, int d);
-void CallLoadCanvasTextScreen(u8 *window);
+void LoadMessageWindowThunk(u8 *window);
 void OpenMessageWindow(u8 *window, int v);
 void SetEntryAnimation(SceneSprite *sprite, int a, int b);
 void OpenLessonFirstMessage(DiyStudio *studio);
 void ShowStudioOptionMessage(DiyStudio *studio);
-void CommitSaveWithWorkerSync(SaveManager *save);
+void WriteSaveAndWait(SaveManager *save);
 int GetLatestDate(void);
 void GetDateTimeFields(int day, u32 *year, u32 *month, u32 *mday, u32 *wday);
 void SetSpriteAnimationIndex(u8 *image, s16 animation);
-void CheckFileExistsWhenIdle(u8 *sound, int v);
+void LoadScreenSoundGroup(u8 *sound, int v);
 void PlayMusicOnce(u8 *sound, int v);
 
 extern SaveManager gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
 extern u8 gMessageBank[];
-/* The files: data_ov003_021dffe8 (LoadTwoResources), 021dfff4 and 021e0004
+/* The files: data_ov003_021dffe8 (SetRomDirectory), 021dfff4 and 021e0004
  * (BG and OBJ palettes), 021e0010 and 021e0020 (BG characters), 021e0030
  * (OBJ characters), 021e0040 and 021e0050 (main BG0 tilemap with and
  * without the MakerMatic), 021e0068 (sub BG0 tilemap), 021e007c and
@@ -103,10 +104,10 @@ extern u8 target_021dfda8[], target_021dfdaa[], target_021dfdac[], target_021df5
 extern const u32 gNoCallback[];
 extern int gStudioSelection;
 /* gSaveManager + 0x2000, a symbol of its own. */
-extern u8 target_021a4d24[];
+extern u8 gSaveRecord2000[];
 extern u8 gSound[];
 }
-#define SAVE_FLAGS (*(u32 *)(target_021a4d24 + (OFFSET_OF(SaveRecord, flags) - 0x2000)))
+#define SAVE_FLAGS (*(u32 *)(gSaveRecord2000 + (OFFSET_OF(SaveRecord, flags) - 0x2000)))
 #define LAYOUT_BYTES 64
 
 /* The scene's control at 0x38 is its second base class: a static_cast to
@@ -116,7 +117,7 @@ struct StudioControlBase { u8 x; };
 struct StudioClass : StudioBytes, StudioControlBase {};
 #define RECEIVER(studio) ((u8 *)static_cast<StudioControlBase *>((StudioClass *)(studio)))
 #define LOAD_PALETTE(target, file) \
-    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(target), file, 0)
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(target), file, 0)
 #define SHOW_DIGIT(sprite, digit) \
     SetSpriteAnimationIndex(studio->infoSprites[sprite].image, (s16)((digit) + STUDIO_DIGIT_ANIMATION))
 
@@ -146,7 +147,7 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     gScreens[SCREEN_SUB].unknown64 = 2;
     gScreens[SCREEN_SUB].unknown6C = 0;
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_021dffe8);
+    SetRomDirectory(target_021dffe8);
 
     LOAD_PALETTE(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, target_021dfff4);
     LOAD_PALETTE(GRAPHICS_SUB_ENGINE | GRAPHICS_BG, target_021dfff4);
@@ -158,7 +159,7 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_021e0030, 0, 1);
 
     ResetBackgroundLayers(gBgLayers);
-    ReloadBackgroundPalettes(gBgLayers);
+    ClearAllBgLayers(gBgLayers);
     if (studio->makingUnlocked)
         LoadScreenTilemap(gBgLayers, target_021e0040, 0, 0);
     else
@@ -177,17 +178,17 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
         FreeHeapLocked(studio->sprites.files[1]);
         studio->sprites.files[1] = 0;
     }
-    studio->sprites.files[0] = LoadAndRegisterPaletteFile(&studio->sprites.palette, target_021e007c, 0);
-    studio->sprites.files[1] = LoadAndRegisterTextureFile(&studio->sprites.characters, target_021e0088, 0);
+    studio->sprites.files[0] = LoadCellBankFile(&studio->sprites.cells, target_021e007c, 0);
+    studio->sprites.files[1] = LoadAnimationBankFile(&studio->sprites.animations, target_021e0088, 0);
 
     AttachSpriteWidgetToVector(&studio->buttonList, studio->buttons, target_021dfda8, STUDIO_BUTTONS,
-                               RECEIVER(studio), studio->sprites.palette, studio->sprites.characters, 0);
+                               RECEIVER(studio), studio->sprites.cells, studio->sprites.animations, 0);
     AttachSpriteWidgetToVector(&studio->infoList, studio->infoSprites, target_021df570,
-                               STUDIO_INFO_SPRITES, RECEIVER(studio), studio->sprites.palette,
-                               studio->sprites.characters, 0);
+                               STUDIO_INFO_SPRITES, RECEIVER(studio), studio->sprites.cells,
+                               studio->sprites.animations, 0);
 
     studio->infoList.receiver = RECEIVER(studio);
-    InitSceneFadeAnimation(&studio->infoSprites[STUDIO_INFO_FADE]);
+    StartWidgetHop(&studio->infoSprites[STUDIO_INFO_FADE]);
     SetControlVisibility(&studio->infoSprites[STUDIO_INFO_TEXT_MORE], 0);
     AddDisplayChild(&studio->base.control, &studio->buttonList);
     AddDisplayChild(&studio->base.control, &studio->infoList);
@@ -203,7 +204,7 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     studio->fade.done.adjust = gNoCallback[1];
     if (studio->makingUnlocked == 0)
         studio->base.messageWindow[STUDIO_TEXT_LOCKED_OFFSET] = 1;
-    CallLoadCanvasTextScreen(studio->base.messageWindow);
+    LoadMessageWindowThunk(studio->base.messageWindow);
     OpenMessageWindow(studio->base.messageWindow, 0x18);
 
     if (studio->makingUnlocked == 0) {
@@ -237,7 +238,7 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     }
 
     if (gSaveManagerHigh.dirty)
-        CommitSaveWithWorkerSync(&gSaveManager);
+        WriteSaveAndWait(&gSaveManager);
 
     /* The calendar: year (from 2000), month and day without a leading zero,
      * and the day of the week. */
@@ -257,6 +258,6 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     SetSpriteAnimationIndex(studio->infoSprites[STUDIO_INFO_WEEKDAY].image,
                             (s16)(wday + STUDIO_WEEKDAY_ANIMATION));
 
-    CheckFileExistsWhenIdle(gSound, 0x15);
+    LoadScreenSoundGroup(gSound, 0x15);
     PlayMusicOnce(gSound, 0x150);
 }

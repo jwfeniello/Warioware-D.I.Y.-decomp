@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEntryIfAvailable ov002_021e2348_usa_m2c_consensus_sweep_sp2p4_byte_s
 #define PlayEntrySoundEffect_021e66b0 target_021e66b0

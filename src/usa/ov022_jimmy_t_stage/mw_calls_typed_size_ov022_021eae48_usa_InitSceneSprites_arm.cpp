@@ -1,52 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_StartSessionIntro ov022_021eae48_usa_InitSceneSprites
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 #define PlaySoundIfEnabled target_02005b84
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define AddDisplayChild target_02010eb0
-#define PlaySoundEffectAlt target_02005bb0
-#define IsSceneEnabled target_02039dbc
-#define LoadSceneResourceDefault target_02007a58
-#define LoadTwoResources target_0200136c
-#define LoadSceneTileResources_021ebe70 target_021ebe70
+#define StopSoundEffect target_02005bb0
+#define GetPaletteIndexForTarget target_02007eb0
 /* NAMES END */
-struct Sprite {
-  unsigned char data[0x170];
-};
-typedef unsigned char u8;
-struct Resource {
-  int data[3];
-};
+#include "wwdiy/jimmy_t_stage.h"
+
 extern "C" {
-extern Resource gPalettes[];
-extern u8 target_021edac8[], target_021eda88[], target_021ed7f0[],
-    target_021ed8d4[];
-int IsSceneEnabled(u8 *), GetSpriteShapeSizeIndex(int);
-void LoadSceneResourceDefault(Resource *, u8 *, int),
-    LoadPaletteFromBuffer(Resource *, u8 *, int), LoadTwoResources(u8 *),
-    LoadSceneTileResources_021ebe70(u8 *), PlaySoundIfEnabled(u8 *, int),
-    SetSpriteAnimParams(u8 *, int, int, int), SetSpriteAnimationIndex(u8 *, int),
-    SetControlVisibility(u8 *, int), AddDisplayChild(u8 *, u8 *),
-    PlaySoundEffectAlt(u8 *, int);
+extern u8 gJimmyTPalette[], gJimmyTSpritePalette[];
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int), PlaySoundIfEnabled(u8 *, int),
+    SetSpriteAnimParams(StageSprite *, int, int, int), SetSpriteAnimationIndex(SpriteImage *, int),
+    SetControlVisibility(StageSprite *, int), AddDisplayChild(PlayList *, StageSprite *),
+    StopSoundEffect(u8 *, int);
 }
-extern "C" void JimmyTStage_StartSessionIntro(u8 *state) {
-  LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(20)], target_021ed7f0, 0);
-  LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(36)], target_021ed7f0, 0);
-  LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(24)], target_021ed8d4, 0);
-  LoadPaletteFromBuffer(&gPalettes[GetSpriteShapeSizeIndex(40)], target_021ed8d4, 0);
-  for (int i = 0; i < 4; i++) {
-    SetSpriteAnimParams(((u8 *)&((Sprite *)(state + 0x43184))[i]),
-                    *(int *)(state + 0x42304), *(int *)(state + 0x42308), 0);
-    *(short *)(((u8 *)&((Sprite *)state)[i]) + 0x432f0) = 40;
-    SetSpriteAnimationIndex(((u8 *)&((Sprite *)(state + 0x43184))[i]) + 0xc8, 0);
-    SetControlVisibility(((u8 *)&((Sprite *)(state + 0x43184))[i]), 0);
+
+/* Hook onSessionStart: loads the palettes and puts the four life notes,
+ * hidden, on the top screen; sessionIntroDone then shows them one by one.
+ * Fades the music out over 16 frames and starts the session intro's. */
+extern "C" void JimmyTStage_StartSessionIntro(JimmyTStage *stage) {
+  LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_BG), gJimmyTPalette, 0);
+  LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_BG), gJimmyTPalette, 0);
+  LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_OBJ), gJimmyTSpritePalette, 0);
+  LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_OBJ), gJimmyTSpritePalette, 0);
+  for (int i = 0; i < JIMMY_NOTES; i++) {
+    SetSpriteAnimParams(&JIMMY_LIFE_NOTES(stage)[i], stage->topSprites.cells, stage->topSprites.animations, 0);
+    stage->lifeNotes[i].target = STAGE_TOP_OBJ;
+    SetSpriteAnimationIndex(&JIMMY_LIFE_NOTES(stage)[i].image, JIMMY_SEQUENCE_NONE);
+    SetControlVisibility(&JIMMY_LIFE_NOTES(stage)[i], 0);
   }
-  for (int i = 0; i < 4; i++)
-    AddDisplayChild(state + 0x262c, state + 0x43184 + i * 0x170);
-  PlaySoundEffectAlt(state + 0x411c8, 16);
-  PlaySoundIfEnabled(state + 0x411c8, 0x180);
+  for (int i = 0; i < JIMMY_NOTES; i++)
+    AddDisplayChild(&stage->play.list262C, &stage->lifeNotes[i]);
+  StopSoundEffect(stage->play.music, 16);
+  PlaySoundIfEnabled(stage->play.music, JIMMY_MUSIC_SESSION_INTRO);
 }

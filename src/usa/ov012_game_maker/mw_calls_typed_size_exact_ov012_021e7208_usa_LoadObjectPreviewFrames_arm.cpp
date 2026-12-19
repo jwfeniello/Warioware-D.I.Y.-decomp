@@ -6,7 +6,7 @@
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectFrameTiles_02031498 target_02031498
 #define GetSpriteTileNumber target_0200aa84
-#define InitFramePreviewCanvas target_02035d60
+#define InitObjectFrameCanvas target_02035d60
 #define WritePackedTileRegion target_01ff8bc4
 #define UploadSpriteTilesToVram target_020087c8
 /* NAMES END */
@@ -19,7 +19,7 @@ extern int gMakerObject;
 int IsObjectSlotUsed(u8 *game, int object), GetObjectArtFrameCount(u8 *game, int object, int animation);
 u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int animation, int frame);
 int GetSpriteTileNumber(u8 *image);
-void InitFramePreviewCanvas(CanvasSurface *canvas, int size), WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles),
+void InitObjectFrameCanvas(CanvasSurface *canvas, int size), WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles),
     UploadSpriteTilesToVram(int target, u8 *pixels, int offset, int size, int);
 }
 
@@ -44,7 +44,7 @@ extern "C" void LoadObjectPreviewFrames(MicrogameMaker *scene) {
     return;
   int size = (u8)(GetObjectSize(*game, gMakerObject));
   for (int i = 0; i < MAKER_ANIMATIONS; i++)
-    InitFramePreviewCanvas(&scene->animationFrames[i], size);
+    InitObjectFrameCanvas(&scene->animationFrames[i], size);
   animation = 0;
   for (picture = 0; animation < MAKER_ANIMATIONS; animation++) {
     if (GetObjectArtFrameCount(*game, gMakerObject, animation)) {

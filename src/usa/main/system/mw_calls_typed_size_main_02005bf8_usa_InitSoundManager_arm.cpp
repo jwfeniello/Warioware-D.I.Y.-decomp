@@ -11,7 +11,7 @@ void AlignSoundBuffer(void *), ClearWord(void *);
 
 /* The sound system's constructor (run by the static initialiser
  * __sinit_020b7014 on gSound): clears the handles, heaps, blocks and the
- * stream effect, sets the volume (and unknownD50DC) to 127 and the fade
+ * stream effect, sets the volume (and restoredMasterVolume) to 127 and the fade
  * floor to 0. */
 extern "C" SoundSystem *InitSoundManager(SoundSystem *sound) {
   AlignSoundBuffer(sound->unknownD4008);
@@ -28,7 +28,7 @@ extern "C" SoundSystem *InitSoundManager(SoundSystem *sound) {
   sound->musicStarted = 0;
   sound->volume = SOUND_MAX_VOLUME;
   sound->minVolume = 0;
-  sound->unknownD50DC = SOUND_MAX_VOLUME;
+  sound->restoredMasterVolume = SOUND_MAX_VOLUME;
   sound->effect.counter = 0;
   sound->effect.level = 0;
   sound->effect.samples = 0;

@@ -50,7 +50,7 @@
 
 /* ---- The comic -------------------------------------------------------------
  * A kind 2 creation (SAVE_KIND_COMIC of wwdiy/save.h), 0x3800 bytes
- * (ClearBuffer3800_020320d0, AreComicsEqual). GetComicPanel (0x02032274,
+ * (ClearComic, AreComicsEqual). GetComicPanel (0x02032274,
  * proposed GetComicPanel) returns panels[panel]; IsComicPanelDrawn tests
  * it for a set pixel. */
 #define COMIC_HOME_PANELS 4
@@ -164,7 +164,7 @@ COMIC_HOME_CHECK(sizeof(ComicData) == COMIC_BYTES);
 #define COMIC_MSG_HELP_PANELS 0x1B0001    /* "Use four panels to create a comic. ..." */
 #define COMIC_MSG_HELP_TITLE 0x1B0002     /* "Change the comic title here. ..." */
 /* The saving window's text, bank 0 (MesgCommonW.bmg): "Saving comic!", or
- * after COMIC_BREAK_FRAMES of the counter at data_021a2cd4 + 0x18 a random
+ * after COMIC_BREAK_FRAMES of the counter at gGameApp + 0x18 a random
  * one of 5-7 ("How about taking a break?" and the like). */
 #define COMIC_MSG_SAVING 2
 #define COMIC_MSG_BREAK_FIRST 5
@@ -337,7 +337,7 @@ enum ComicMenuButton {
 /* ---- Controls ---------------------------------------------------------- */
 
 /* A page tab: a 0x174-byte button (ConstructDisplayButton,
- * DestructWidget_020129c0). */
+ * DestructDisplayButton). */
 typedef struct ComicTab {
     MenuSprite sprite;
     unsigned char pad170[4];
@@ -352,7 +352,7 @@ typedef struct ComicSpriteAttributes {
 } ComicSpriteAttributes;
 
 /* The 0xE8-byte group in front of the tabs (ConstructRadioButtonContainer,
- * DestructWidgetBase_02012a18): `selected` is the tab pressed. */
+ * DestructRadioButtonContainer): `selected` is the tab pressed. */
 typedef struct ComicTabGroup {
     unsigned char head[0x20];
     unsigned char flags;           /* 0x20 SCENE_CONTROL_LOCKED */
@@ -370,8 +370,8 @@ COMIC_HOME_CHECK(sizeof(ComicTabGroup) == 0xE8);
 
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
-/* The lesson script (ConstructEventProc, DestructTextPanel): set up only
- * when CheckScriptSceneReady says a script runs; it gets pointers to the
+/* The lesson script (ConstructEventProc, DestructEventProc): set up only
+ * when ResumeTutorialScript says a script runs; it gets pointers to the
  * scene's prompt parts (RecordHomeScript in wwdiy/record_home.h). */
 typedef struct ComicScript {
     unsigned char pad0[0x58];
@@ -410,7 +410,7 @@ COMIC_HOME_CHECK(sizeof(ComicPreviewView) == 0xC);
 typedef struct ComicHome {
     SceneBase base;
     SceneSpriteSet sprites;        /* 0x24C8 MTH.NCER / MTH.NANR */
-    CanvasSurface windowImage;     /* 0x24D8 MBaseBWindow0.NCGR (DrawEditorPromptBackground) */
+    CanvasSurface windowImage;     /* 0x24D8 MBaseBWindow0.NCGR (DrawPromptTextLayer) */
     /* 0x2500 the chosen panel, drawn large on sub BG0 (DrawComicPanelPreview);
      * 24 x 16 tiles. */
     CanvasSurface preview;
@@ -440,7 +440,7 @@ typedef struct ComicHome {
     SceneList importList;                  /* 0x4EAC the import picker */
     MenuSprite importSprites[COMIC_IMPORT_SPRITES]; /* 0x4F84 as panelSprites, COMIC_IMPORT_* */
     /* 0x5F54 a bar at the top (title, slot, lock); the scene's virtual
-     * slots 14 and 15 move it to y -32 and back (MoveWidgetToAbsolutePositionAlt). */
+     * slots 14 and 15 move it to y -32 and back (MoveDisplayObjectTo). */
     SceneList headerList;
     MenuSprite headerSprites[COMIC_HEADER_SPRITES]; /* 0x602C COMIC_HEADER_* */
     SceneList guideList;                   /* 0x65EC */

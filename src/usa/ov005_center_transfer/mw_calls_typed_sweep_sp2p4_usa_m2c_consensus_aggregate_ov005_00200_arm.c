@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define WaitTransferPanelTransitionStateB ov005_021e8e5c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ShowTransferStatusMessage ov005_021e915c_usa_m2c_consensus_sweep_sp2p4_aggregate

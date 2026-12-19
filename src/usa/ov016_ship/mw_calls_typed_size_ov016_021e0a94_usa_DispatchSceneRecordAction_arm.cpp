@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressShipBack ov016_021e0a94_usa_DispatchSceneRecordAction
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetMotionReverse target_0200ee2c
 #define StartMotionDelay target_0200f274
 #define SlideCaseOut target_02042710
@@ -10,7 +10,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[];
-void ActivateButtonAndPlaySound(ShipScreen *, ShipSprite *, int, int, int), SetMotionReverse(void *, int),
+void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int, int, int), SetMotionReverse(void *, int),
     StartMotionDelay(SceneList *, int), SlideCaseOut(ShipCase *),
     StartDisplayFade(SceneFade *, int, int, int, int);
 }
@@ -27,14 +27,14 @@ extern "C" void PressShipBack(ShipScreen *ship,
   ship->base.control.flags |= SCENE_CONTROL_LOCKED;
   switch (ship->page) {
   case SHIP_PAGE_LOGO:
-    ActivateButtonAndPlaySound(ship, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(ship, button, 0, 1, 0);
     ship->nextPage = SHIP_PAGE_PACKAGE;
     SetMotionReverse(&ship->base.widgets[0], 0);
     StartMotionDelay(&ship->base.control, 8);
     SHIP_SET_CALLBACK(ship->base.control.done, SHIP_CB_BACK_TO_PACKAGE);
     break;
   case SHIP_PAGE_LOCK:
-    ActivateButtonAndPlaySound(ship, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(ship, button, 0, 1, 0);
     ship->nextPage = SHIP_PAGE_LOGO;
     SetMotionReverse(&ship->base.widgets[0], 0);
     StartMotionDelay(&ship->base.control, 8);

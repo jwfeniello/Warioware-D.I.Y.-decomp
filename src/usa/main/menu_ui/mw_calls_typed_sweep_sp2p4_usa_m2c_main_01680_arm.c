@@ -1,63 +1,70 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateScrollWithSpeedButton main_02038d04_usa_m2c_sweep_sp2p4_byte
-#define DrawEditorTextFieldTiles main_020399c8_usa_m2c_sweep_sp2p4_byte
+#define ScrollHelpTextWithShoulderKeys main_02038d04_usa_m2c_sweep_sp2p4_byte
+#define LoadShopkeeperPicture main_020399c8_usa_m2c_sweep_sp2p4_byte
 #define gKeyInput target_020c975c
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadPaletteFileToTarget target_02007f28
 #define LoadCharacterDataFile target_0200897c
 #define GetSpriteTileNumber target_0200aa84
 #define ScrollHelpText target_02017100
-#define gPalettes target_021a0a6c
 #define GetSpriteImagePalette target_0200ab08
+#define gPalettes target_021a0a6c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- LoadTwoResources();
- LoadPaletteFileToTarget();
- LoadCharacterDataFile();
- GetSpriteTileNumber();
- ScrollHelpText();
-extern M2C_UNK target_020c1a88;
-extern M2C_UNK target_020c1af8;
-extern M2C_UNK target_020c1b0c;
-extern M2C_UNK gKeyInput;
-extern M2C_UNK gPalettes;
-s32 GetSpriteImagePalette();
+void SetRomDirectory();
+void LoadPaletteFileToTarget();
+void LoadCharacterDataFile();
+int GetSpriteTileNumber();
+void ScrollHelpText();
+extern int target_020c1a88;        /* Menu/Misc */
+extern int target_020c1af8;        /* Conductor.NCGR.P */
+extern int target_020c1b0c;        /* Conductor.NCLR */
+extern unsigned char gKeyInput[];
+int GetSpriteImagePalette();
 
-void UpdateScrollWithSpeedButton(void *arg0) {
-    s32 var_r0;
-    s32 var_r1;
+/* Word 0x1C of the scene's virtual base (Task.frameTime, wwdiy/system.h);
+ * the offset of the base is in the vtable, at -0xC. */
+#define SCENE_FRAME_TIME(scene) \
+    (*(int *)((unsigned char *)(scene) + ((int *)(scene)->vtable)[-3] + 0x1C))
+#define KEY_INPUT_ENABLED 0x78     /* gKeyInput: the buttons are on */
+#define PAD_L_R 0x300              /* the shoulder buttons */
 
-    ScrollHelpText(((void *)arg0) + 0x22E4, M2C_FIELD((arg0 + M2C_FIELD(M2C_FIELD(arg0, void **, 0), s32 *, -0xC)), s32 *, 0x1C));
-    if (M2C_FIELD(&gKeyInput, u8 *, 0x78) != 0) {
-        var_r0 = M2C_FIELD(&gKeyInput, s32 *, 0);
+/* Scrolls the help text at the bottom of the sub screen; holding L or R
+ * makes it run eight times as fast. */
+void ScrollHelpTextWithShoulderKeys(SceneBase *scene) {
+    int keys;
+    int speed;
+
+    ScrollHelpText(scene->helpText, SCENE_FRAME_TIME(scene));
+    if (gKeyInput[KEY_INPUT_ENABLED] != 0) {
+        keys = *(int *)gKeyInput;
     } else {
-        var_r0 = 0;
+        keys = 0;
     }
-    if (var_r0 & 0x300) {
-        var_r1 = 8;
+    if (keys & PAD_L_R) {
+        speed = 8;
     } else {
-        var_r1 = 1;
+        speed = 1;
     }
-    M2C_FIELD(arg0, s32 *, 0x2320) = var_r1;
+    SCENE_HELP_TEXT(scene)->speed = speed;
 }
 
-void DrawEditorTextFieldTiles(void *arg0, s32 arg1) {
-    s32 temp_r5;
-    s32 temp_r5_2;
-    s32 temp_r6;
+#define PICTURE_BYTES 0x2000       /* characters of one picture in the file */
+#define PICTURE_COLORS 0x20        /* bytes of its 16-colour palette */
 
-    LoadTwoResources(&target_020c1a88);
-    temp_r6 = M2C_FIELD(arg0, s16 *, 0x16C) | 8;
-    temp_r5 = GetSpriteTileNumber(((void *)arg0) + 0xC8);
-    temp_r5_2 = GetSpriteImagePalette(((void *)arg0) + 0xC8);
-    LoadCharacterDataFile(temp_r6, &target_020c1af8, temp_r5 << 7, arg1 << 0xD, 0x2000, 1);
-    LoadPaletteFileToTarget(&gPalettes, temp_r6, &target_020c1b0c, temp_r5_2 << 5, arg1 << 5, 0x20);
+/* Loads picture `index` of Conductor.NCGR.P into a sprite's tiles and
+ * palette: the person at the shop's counter (0 Abby, 4 Wario, as the first
+ * demo's script TutSDemoBeit uses them; SetShopkeeper). */
+void LoadShopkeeperPicture(MenuSprite *sprite, int index) {
+    int tile;
+    int palette;
+    int target;
+
+    SetRomDirectory(&target_020c1a88);
+    target = sprite->target | GRAPHICS_OBJ;
+    tile = GetSpriteTileNumber(sprite->image);
+    palette = GetSpriteImagePalette(sprite->image);
+    LoadCharacterDataFile(target, &target_020c1af8, tile << 7, index << 13, PICTURE_BYTES, 1);
+    LoadPaletteFileToTarget(gPalettes, target, &target_020c1b0c, palette << 5, index << 5, PICTURE_COLORS);
 }
-

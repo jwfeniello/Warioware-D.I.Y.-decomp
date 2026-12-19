@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMicrogameMaker ov012_021df8bc_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define StepLengthPickerBlink ov012_021e3114_usa_m2c_consensus_sweep_sp2p4_aggregate
@@ -6,11 +5,10 @@
 #define StartLengthPreview target_021e2da4
 #define CopyTilemap target_02008fe0
 #define StartDisplayFade target_02012198
+#define SetUpMicrogameMaker target_021e00d8
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_maker.h"
 
 extern SceneCallback gNoCallback;
@@ -22,12 +20,12 @@ extern s32 gMakerItemIcon;
 extern u8 gMakerImporting;
 void CopyTilemap(void *, s32, s32, void *);
 void StartDisplayFade(void *, s32, s32, s32, u8);
-void target_021e00d8(void *);
+void SetUpMicrogameMaker(void *);
 void StartLengthPreview(void *);
 
 /* The scene mode the manager reports (manager + 0x74) when the hub is
  * entered from scene 0x1C; probably the help screen
- * (ExitSceneWithAnimationMode0 requests 0x1C). */
+ * (OpenShipScreenForGame requests 0x1C). */
 #define MAKER_FROM_SCENE_1C 0x1C
 
 /* Starts the hub. Unless it comes back from scene 0x1C, the session
@@ -42,25 +40,22 @@ void StartMicrogameMaker(MicrogameMaker *scene) {
         gMakerAssemblyItem = 0;
         gMakerInfoItem = 0;
     }
-    target_021e00d8(scene);
+    SetUpMicrogameMaker(scene);
     StartDisplayFade(&scene->fade, 1, 0x10, 1, 1U);
     scene->fade.done = gNoCallback;
 }
 
-/* Length picker step: alternates the two blinkTilemaps on sub BG0 every
- * 0x4000 ticks; after 30 frames it stops and starts the panel animation
+/* Length picker step: alternates the two blinkTilemaps on sub BG0 every 4
+ * frames; after 30 frames it stops and starts the panel animation
  * (StartLengthPreview). */
 void StepLengthPickerBlink(MicrogameMaker *scene) {
     s32 timer;
     s32 time;
 
-    /* The divisions are written out as the shifts the compiler makes for
-     * them (timer / 0x4000 and time / 0x1000, rounded toward zero); the
-     * plain division compiles differently here. */
     timer = scene->lengthPicker.timer;
-    CopyTilemap(&gSubBg0, 4, 4, (void *) ((((((s32) (timer + ((u32) (timer >> 0xB) >> 0x14)) >> 0xE) & 1) * 0x14) + (s32) scene->blinkTilemaps)));
+    CopyTilemap(&gSubBg0, 4, 4, &scene->blinkTilemaps[((timer / 0x1000) >> 2) & 1]);
     time = scene->lengthPicker.timer;
-    if ((s32) ((s32) (time + ((u32) (time >> 0xB) >> 0x14)) >> 0xC) < 30) {
+    if (time / 0x1000 < 30) {
         return;
     }
     scene->lengthPicker.step = gNoCallback;

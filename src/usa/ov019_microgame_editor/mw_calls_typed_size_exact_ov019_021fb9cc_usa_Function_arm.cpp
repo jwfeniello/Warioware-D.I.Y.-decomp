@@ -9,7 +9,7 @@
 #define PlaySoundOnce target_02005bbc
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -41,7 +41,7 @@ void ClampS16_021eb858(s16 *value, s32 low, s32 high);
 void PlaySoundOnce(u8 *sound, s32 id);
 void PlaySoundEffect(u8 *player, s32 id);
 void StopSoundHandle_02005be0(u8 *sound, s32);
-void MoveControlToControl(void *control, void *target);
+void PlaceDisplayObjectAt(void *control, void *target);
 void SetMicrogameObjectPosAndUpdateOthers(MicrogameRuntime *, s32 object, s32 x, s32 y);
 void SubmitMicrogameObjectPosition(MicrogameRuntime *, s32 object, s32 art, s32);
 
@@ -92,12 +92,12 @@ extern "C" void SetEditorObjectPositionClamped(MicrogameEditor *editor, s32 x, s
     }
     editor->positionSprite.x = spriteX;
     editor->positionSprite.y = spriteY;
-    MoveControlToControl(&editor->positionControls[2], &editor->positionSprite);
+    PlaceDisplayObjectAt(&editor->positionControls[2], &editor->positionSprite);
     switch (editor->state.current) {
-    case 11:
-    case 36:
-    case 47:
-    case 54: {
+    case EDITOR_START_ATTACH_POINT:
+    case EDITOR_GO_START_OBJECT_POINT:
+    case EDITOR_JUMP_OBJECT_POINT:
+    case EDITOR_TARGET_OBJECT_POINT: {
         MicrogameObject *reference = &editor->runtime.objects[editor->referenceSprite.object];
         editor->runtime.objects[editor->object].x = ((editor->areaLeft - AREA_CENTRE_X) << 12) + reference->x;
         editor->runtime.objects[editor->object].y = ((editor->areaTop - AREA_CENTRE_Y) << 12) + reference->y;

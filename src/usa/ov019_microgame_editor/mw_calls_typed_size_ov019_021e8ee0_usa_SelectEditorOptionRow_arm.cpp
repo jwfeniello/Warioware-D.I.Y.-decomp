@@ -2,7 +2,8 @@
 #define SelectEditorOptionRow ov019_021e8ee0_usa_SelectEditorOptionRow
 #define IsWinConditionsLocked target_02206698
 #define IsRuleItemLocked target_02206510
-#define MoveSpriteToObjectPos target_0200f144
+#define gMicrogameEditorCallbacks target_0220b5e0
+#define MoveDisplayObjectToObject target_0200f144
 #define ShowEditorActionChoiceHelp target_021ffb18
 #define StopEditorExample target_022061a0
 #define StartEditorSwitchPreview target_021f944c
@@ -17,12 +18,12 @@ struct Flags {
   unsigned char low : 3, shown : 1, high : 4;
 };
 extern "C" {
-extern EditorCallback target_0220b5e0[];  /* the editor's member callbacks */
+extern EditorCallback gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 /* IsWinConditionsLocked takes only the editor; the button is passed as in
  * the retail call. */
 int IsWinConditionsLocked(MicrogameEditor *, EditorControl *),
     IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
-void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
+void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
     ShowEditorActionChoiceHelp(MicrogameEditor *, int), StopEditorExample(MicrogameEditor *),
     StartEditorSwitchPreview(MicrogameEditor *), SetControlVisibility(EditorPanel *, int),
     PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
@@ -41,7 +42,7 @@ void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
  * panelF7E8's time, hides it and sets its onUpdate to callback 97 (this
  * adjustment reduced by 0x70). Plays sound 14 and resets the idle timer. */
 extern "C" void SelectEditorOptionRow(MicrogameEditor *editor, EditorControl *button) {
-  if (editor->state.current == 67) {
+  if (editor->state.current == EDITOR_WIN_SWITCH_TEST) {
     if (IsWinConditionsLocked(editor, button))
       return;
   } else if (IsRuleItemLocked(editor, editor->object, editor->rule,
@@ -50,23 +51,23 @@ extern "C" void SelectEditorOptionRow(MicrogameEditor *editor, EditorControl *bu
   if (editor->pickedValue == button->id)
     return;
   editor->pickedValue = button->id;
-  MoveSpriteToObjectPos(&editor->ROW_CURSOR, button, 8, 4);
+  MoveDisplayObjectToObject(&editor->ROW_CURSOR, button, 8, 4);
   int shown = 0;
   for (int i = 0; i < ROW_BUTTONS; i++)
     if (((Flags *)&editor->rowButtons[i].flags)->shown)
       shown = i + 1;
   ShowEditorActionChoiceHelp(editor, shown);
   switch (editor->state.current) {
-  case 37:
+  case EDITOR_GO_DIRECTION_KIND:
     StopEditorExample(editor);
     break;
-  case 24:
-  case 56:
-  case 67: {
+  case EDITOR_SWITCH_TEST:
+  case EDITOR_SWITCH_ACTION:
+  case EDITOR_WIN_SWITCH_TEST: {
     StartEditorSwitchPreview(editor);
     editor->panelF7E8.time = 0;
     SetControlVisibility(&editor->panelF7E8, 0);
-    EditorCallback callback = target_0220b5e0[97];
+    EditorCallback callback = gMicrogameEditorCallbacks[97];
     callback.words[1] -= 112;
     editor->panelF7E8.onUpdate = callback;
     break;

@@ -2,7 +2,7 @@
 #define OnRecordSaveButton ov013_021e0430_usa_ShowSceneConfirmation
 #define gNoCallback target_020bfc00
 #define PauseRecordPlayback target_021e0828
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
@@ -28,7 +28,7 @@ struct RecordHomeSpriteCalls {
  * calls the play button's slot 4 with 0x8000), then asks "Save?"; yes
  * goes on to HOME_HANDLER_SAVE_CONFIRMED. */
 extern "C" void OnRecordSaveButton(RecordHome *home, RecordHomeSprite *button) {
-  ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
   if (home->playing) {
     PauseRecordPlayback(home, &home->bars[HOME_BAR_PLAY]);
     if (home->page)

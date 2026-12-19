@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawBarChart main_020427e8_usa_DrawBarChart
-#define GetRecordBarChartValue target_02042d84
+#define GetCaseChartValue target_02042d84
 #define _s32_div_f target_020b3f68
 #define QueueCanvasToVram target_01ff87cc
 /* NAMES END */
@@ -9,7 +9,7 @@ typedef unsigned char u8;
 extern "C" {
 /* Bar `bar`'s value, the sales of that week: by `source` from the save record (two lookups) or
  * CreationHeader.weeklySales. */
-unsigned GetRecordBarChartValue(CreationCase *, int header, int record, int source, int extra, int bar);
+unsigned GetCaseChartValue(CreationCase *, int header, int record, int source, int extra, int bar);
 unsigned _s32_div_f(unsigned, unsigned);
 void QueueCanvasToVram(CanvasSurface *, int, int);
 }
@@ -26,7 +26,7 @@ extern "C" void DrawBarChart(CreationCase *box, int header, int record, int sour
   if (marker)
     selected = marker->id;
   for (int i = 0; i < CASE_CHART_BARS && (selected == -1 || i <= selected); i++, left += CASE_CHART_BAR_PITCH) {
-    unsigned value = GetRecordBarChartValue(box, header, record, source, extra, i);
+    unsigned value = GetCaseChartValue(box, header, record, source, extra, i);
     if (!value)
       continue;
     if (value > CASE_CHART_MAX)

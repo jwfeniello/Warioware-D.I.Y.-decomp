@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StoreObjectRule main_0202eca8_usa_typed_values
 #define IsObjectSlotUsed target_02030964

@@ -3,137 +3,59 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundIfEnabled target_02005b84
-#define gScreens target_020c94f4
-#define IsSceneEnabled target_02039dbc
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlaySoundEffect target_02005ba4
-#define ShowSceneActorsAndBackgrounds target_021ebcac
+#define ShowTvSet target_021ebcac
+#define gScreens target_020c94f4
 #define gPlayMaxLives target_021a2c44
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
+#include "wwdiy/tv_stage.h"
 
-struct Elem {
-    u8 head[0xc8];
-    u8 label[0x170 - 0xc8];
-};
+extern "C" {
+void SetSpriteAnimationIndex(SpriteImage *image, short animation);
+void SetControlVisibility(StageSprite *sprite, int visible);
+int IsSaveFlag2ClearOrEditLocked(void);
+void PlaySoundIfEnabled(unsigned char *player, int sound);
+void PlaySoundEffect(unsigned char *handle, int sound);
+void ShowTvSet(TvStage *stage);
+}
 
-class Start {
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void v43();
-    virtual void v44();
-    virtual void v45();
-    virtual void Refresh();
-    u8 pad[0x43e54 - 4];
-    s32 mode;
-    s32 kind;
-    u8 pad2[8];
-    u8 busy;
-    u8 pad3;
-    u8 tagged;
-};
-
-struct Flags {
-    u8 pad[0x10];
-    s32 a;
-    u8 pad2[0x138 - 0x14];
-    s32 b;
-};
-
-extern "C" s32 IsSceneEnabled(void);
-extern "C" void PlaySoundIfEnabled(void *, s32);
-extern "C" void PlaySoundEffect(void *, s32);
-extern "C" void SetSpriteAnimationIndex(void *, s16);
-extern "C" void SetControlVisibility(void *, s32);
-extern "C" void ShowSceneActorsAndBackgrounds(void *);
-extern "C" s16 target_021ec9e8[];
-extern "C" s16 target_021ec9dc[];
-extern "C" s16 target_021eca0c[];
-extern "C" s16 target_021ec958[];
-extern "C" s16 target_021ec9a0[];
-extern "C" s32 gPlayMaxLives;
-extern "C" Flags gScreens;
-
-#define AT(o) ((u8 *)self + (o))
-
-extern "C" void TvStage_StartIntro(Start *self)
-{
-    if (self->busy != 0)
-        return;
-    if (IsSceneEnabled() != 0) {
-        switch (self->kind) {
-        case 2: PlaySoundIfEnabled(AT(0x411c8), 0x1c8); break;
-        case 0: PlaySoundIfEnabled(AT(0x411c8), 0x1d0); break;
-        case 1: PlaySoundIfEnabled(AT(0x411c8), 0x1d8); break;
-        default: PlaySoundIfEnabled(AT(0x411c8), 0x1c8); break;
-        }
-        PlaySoundEffect(AT(0x425dc), 0x115);
+/* startIntro (slot 44): the bridge music and the sound of a television
+ * switched on; the set as TvStage_PrepareSession builds it, with a dial per
+ * life, without the score and the plate. TvStage_IsIntroDone goes on. */
+extern "C" void TvStage_StartIntro(TvStage *stage) {
+  if (stage->noIntro != 0)
+    return;
+  if (IsSaveFlag2ClearOrEditLocked() != 0) {
+    switch (stage->series) {
+    case TV_SERIES_DIY: PlaySoundIfEnabled(stage->play.music, TV_MUSIC1_BRIDGE); break;
+    case TV_SERIES_DIAMOND: PlaySoundIfEnabled(stage->play.music, TV_MUSIC2_BRIDGE); break;
+    case TV_SERIES_MIX: PlaySoundIfEnabled(stage->play.music, TV_MUSIC3_BRIDGE); break;
+    default: PlaySoundIfEnabled(stage->play.music, TV_MUSIC1_BRIDGE); break;
     }
-    self->Refresh();
-    SetSpriteAnimationIndex(AT(0x430bc), target_021ec9e8[self->mode]);
-    for (s32 i = 0; i < gPlayMaxLives; i++) {
-        if (self->tagged != 0)
-            SetControlVisibility(&((Elem *)AT(0x42a34))[i], 1);
-        SetSpriteAnimationIndex(((Elem *)AT(0x42a34))[i].label, target_021ec9dc[self->mode]);
-    }
-    for (s32 j = 0; j < 3; j++)
-        SetControlVisibility(&((Elem *)AT(0x425e4))[j], 0);
-    if (self->kind != -1)
-        SetControlVisibility(AT(0x43b74), 0);
-    for (s32 k = 0; k < 2; k++) {
-        Elem *p = &((Elem *)AT(0x43724))[k];
-        SetSpriteAnimationIndex(p->label, target_021eca0c[self->mode]);
-        SetControlVisibility(p, 1);
-    }
-    SetSpriteAnimationIndex(AT(0x4350c), target_021ec958[self->mode]);
-    SetControlVisibility(AT(0x43444), 1);
-    SetSpriteAnimationIndex(AT(0x4367c), target_021ec9a0[self->mode]);
-    SetControlVisibility(AT(0x435b4), 1);
-    ShowSceneActorsAndBackgrounds(self);
-    gScreens.a |= 4;
-    gScreens.b |= 4;
+    PlaySoundEffect(stage->sound, TV_SOUND_POWER_ON);
+  }
+  ((MicrogamePlayScene *)stage)->prepareSession();
+  SetSpriteAnimationIndex(stage->emblem.image, gTvEmblemStill[stage->style]);
+  for (int i = 0; i < gPlayMaxLives; i++) {
+    if (stage->showsDials != 0)
+      SetControlVisibility(&stage->dials[i], 1);
+    SetSpriteAnimationIndex(STAGE_SPRITES(stage->dials)[i].image, gTvDialFirst[stage->style]);
+  }
+  for (int i = 0; i < TV_SCORE_DIGITS; i++)
+    SetControlVisibility(&stage->scoreDigits[i], 0);
+  if (stage->series != TV_SERIES_NONE)
+    SetControlVisibility(&stage->plate, 0);
+  for (int side = 0; side < 2; side++) {
+    StageSprite *speaker = &stage->speakers[side];
+    SetSpriteAnimationIndex(speaker->image, gTvSpeakerFirst[stage->style]);
+    SetControlVisibility(speaker, 1);
+  }
+  SetSpriteAnimationIndex(stage->mustache[0].image, gTvMustacheLeftStill[stage->style]);
+  SetControlVisibility(&stage->mustache[0], 1);
+  SetSpriteAnimationIndex(stage->mustache[1].image, gTvMustacheRightStill[stage->style]);
+  SetControlVisibility(&stage->mustache[1], 1);
+  ShowTvSet(stage);
+  gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG2;
+  gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG2;
 }

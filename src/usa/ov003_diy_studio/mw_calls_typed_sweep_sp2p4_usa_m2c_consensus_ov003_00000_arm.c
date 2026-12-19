@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructStudioScene ov003_021de5d8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteStudioScene ov003_021de694_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructDisplayContainer target_02012908
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroyArray target_020b6020
-#define DestroySceneObject target_02045da8
+#define DestructMask target_02045da8
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructSceneBase target_0203553c
@@ -15,7 +14,7 @@
 #include "wwdiy/diy_studio.h"
 
 void DestructDisplayContainer(SceneList *list);
-void DestroySceneObject(MenuMask *window);
+void DestructMask(MenuMask *window);
 /* The vtables: data_ov003_021dfbbc (the scene), 021dfc1c (its control at
  * 0x38), 021dfc8c (the resource handle at 0x4C68); 021dfa6c is the table
  * the scene base takes. */
@@ -25,7 +24,7 @@ extern int target_021dfc1c;
 extern int target_021dfc8c;
 void DestroySoundHandle(void *sound);
 void DestroyMemberAt20(void *motion);
-void DestructWidget_02012898(void *sprite);
+void DestructSprite(void *sprite);
 void *DestructSceneBase(void *scene, void *vtables);
 void OperatorDelete_02002878(void *block);
 void DestroyArray(void *array, int count, int size, void *destructor);
@@ -38,12 +37,12 @@ void *DestructStudioScene(DiyStudio *studio) {
     *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
     *(int **)&studio->base.control.vtable = &target_021dfc1c;
     ShutdownStudioScene(studio);
-    DestroySceneObject(&studio->speech);
+    DestructMask(&studio->speech);
     DestroySoundHandle(studio->fade.sound);
     DestroyMemberAt20(studio->fade.motion);
-    DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&studio->infoList);
-    DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&studio->buttonList);
     DestructSceneBase(studio, &target_021dfa6c);
     return studio;
@@ -55,12 +54,12 @@ void *DeleteStudioScene(DiyStudio *studio) {
     *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
     *(int **)&studio->base.control.vtable = &target_021dfc1c;
     ShutdownStudioScene(studio);
-    DestroySceneObject(&studio->speech);
+    DestructMask(&studio->speech);
     DestroySoundHandle(studio->fade.sound);
     DestroyMemberAt20(studio->fade.motion);
-    DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&studio->infoList);
-    DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&studio->buttonList);
     DestructSceneBase(studio, &target_021dfa6c);
     OperatorDelete_02002878(studio);

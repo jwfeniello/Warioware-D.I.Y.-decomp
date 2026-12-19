@@ -1,20 +1,19 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RestartSpriteAnimation main_02042e00_usa_context
+#define RestartCaseSpriteAnimation main_02042e00_usa_context
 #define PushMotionKeyframe target_0200d78c
 #define ClearMotion target_0200d814
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/menu_ui.h"
 
- PushMotionKeyframe();
- ClearMotion();
+void PushMotionKeyframe();
+void ClearMotion();
 
-void RestartSpriteAnimation(s32 arg0, u8 arg1, s32 arg2) {
-    if (arg1 != 0) {
-        ClearMotion(arg1 + 0x24);
-        PushMotionKeyframe(arg1 + 0x24, 0U, -1U, 0, 0, 0, (s32) (u8) arg2);
+/* Restarts the animation of one of the case's sprites with a motion of a
+ * single keyframe, whose last value is `animation`: probably the NANR
+ * animation to play. Nothing without a sprite. */
+void RestartCaseSpriteAnimation(CreationCase *box, MenuSprite *sprite, int animation) {
+    if (sprite != 0) {
+        ClearMotion(sprite->motion);
+        PushMotionKeyframe(sprite->motion, 0U, -1U, 0, 0, 0, (int)(unsigned char)animation);
     }
 }
-

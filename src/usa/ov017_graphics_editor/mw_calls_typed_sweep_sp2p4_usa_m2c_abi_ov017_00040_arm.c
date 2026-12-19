@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearFieldAndResetCastSprite_021ea254 ov017_021ea254_usa_m2c_abi_sweep_sp2p4_natural
 #define ClearFieldAndResetCastSprite_021ea334 ov017_021ea334_usa_m2c_abi_sweep_sp2p4_natural
@@ -6,17 +5,17 @@
 #define ClearFieldAndResetCastSprite_021ea4f8 ov017_021ea4f8_usa_m2c_abi_sweep_sp2p4_natural
 #define DynamicCast target_020b6384
 #define SetEntryAnimation target_02011960
+#define gTypeInfoCDisplayObject target_020c0544
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-M2C_UNK SetEntryAnimation();
-extern M2C_UNK target_020c0544; /* RTTI descriptors for DynamicCast */
-extern M2C_UNK target_020c0588;
+void SetEntryAnimation();
+extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for DynamicCast */
+extern u8 target_020c0588[];
 void * DynamicCast();
 
 /* Probably the release callbacks of the four canvas scroll buttons: each
@@ -31,7 +30,7 @@ void ClearFieldAndResetCastSprite_021ea254(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirY = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
     }
     if (entry == NULL) {
         return;
@@ -46,7 +45,7 @@ void ClearFieldAndResetCastSprite_021ea334(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirY = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
     }
     if (entry == NULL) {
         return;
@@ -61,7 +60,7 @@ void ClearFieldAndResetCastSprite_021ea418(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirX = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
     }
     if (entry == NULL) {
         return;
@@ -76,7 +75,7 @@ void ClearFieldAndResetCastSprite_021ea4f8(GraphicsEditor *editor, void *button)
     entry = button;
     editor->scrollDirX = 0;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
     }
     if (entry == NULL) {
         return;

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginEditorPanelCloseTransition ov019_02204474_usa_recovered_operand
 #define SetMotionReverse target_0200ee2c
@@ -12,7 +11,8 @@
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
 #define PlayMotionWithCallback target_0200ee5c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
+#define SlideEditorListPanels target_021fbc8c
 #define SetEditorInputMode2 target_02204418
 /* NAMES END */
 /* WarioWare D.I.Y., ARM946E-S. */
@@ -29,9 +29,9 @@ void StopSoundHandle_02005be0(unsigned char *handle, s32);
 void SetControlVisibility(void *control, s32 visible);
 void SetMotionReverse(void *control, s32 active);
 void PlayMotionWithCallback(EditorPanel *, s32 slot, EditorCallback callback);
-void MoveWidgetToAbsolutePositionAlt(EditorPanel *, s16 x, s32 y, u16, u8);
+void MoveDisplayObjectTo(EditorPanel *, s16 x, s32 y, u16, u8);
 void ReturnMessageBar(MicrogameEditor *);
-void target_021fbc8c(MicrogameEditor *, s32, s32 closingSetup);
+void SlideEditorListPanels(MicrogameEditor *, s32, s32 closingSetup);
 void SetEditorInputMode2(MicrogameEditor *);
 void AnimateEditorPanel(MicrogameEditor *);
 void RedrawSetupTextAndLowerPreview(MicrogameEditor *);
@@ -54,28 +54,28 @@ void BeginEditorPanelCloseTransition(MicrogameEditor *editor) {
 
     state = editor->state.current;
     closingSetup = 1;
-    if (state == 0) {
+    if (state == EDITOR_TOP) {
         closingSetup = 0;
     }
-    if (state == 1) {
+    if (state == EDITOR_OBJECT_RULE) {
         closingSetup = 0;
     }
-    if (state == 2) {
+    if (state == EDITOR_LAYER_ORDER) {
         closingSetup = 0;
     }
     editor->control.flags |= CONTROL_BUSY;
     SetEditorInputMode2(editor);
     switch (editor->state.current) {
-    case 10:
-    case 21:
-    case 23:
-    case 35:
-    case 46:
-    case 48:
-    case 53:
-    case 66:
+    case EDITOR_START_ATTACH_OBJECT:
+    case EDITOR_CONTACT_OBJECT:
+    case EDITOR_SWITCH_OBJECT:
+    case EDITOR_GO_START_OBJECT:
+    case EDITOR_JUMP_OBJECT:
+    case EDITOR_SWAP_OBJECT:
+    case EDITOR_TARGET_OBJECT:
+    case EDITOR_PICK_WIN_CONDITION:
         y = GetEditorToolbarOffset(editor);
-        MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, (s32) y, 8U, 4);
+        MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, (s32) y, 8U, 4);
         PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
         break;
     }
@@ -85,7 +85,7 @@ void BeginEditorPanelCloseTransition(MicrogameEditor *editor) {
         AnimateEditorPanel(editor);
     }
     AnimateEditorControl(editor);
-    target_021fbc8c(editor, 1, closingSetup);
+    SlideEditorListPanels(editor, 1, closingSetup);
     ReturnMessageBar(editor);
     SetMotionReverse(&editor->sceneControlC84, 0);
     SetMotionReverse(&editor->controls2AC8[0], 0);

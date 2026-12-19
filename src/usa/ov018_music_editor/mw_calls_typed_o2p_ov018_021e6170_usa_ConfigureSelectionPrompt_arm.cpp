@@ -5,7 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define LoadUpperScoreBackground target_021ea640
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define SetControlVisibility target_0200ea20
@@ -22,7 +22,7 @@ void SizePromptToText(NoteEditor *, MusicImage *, int, int, int, int, int, int),
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
 extern MemberCallbackRecord target_02207820[];
-void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int), LoadUpperScoreBackground(NoteEditor *),
+void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int), LoadUpperScoreBackground(NoteEditor *),
     SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int), SetControlVisibility(MusicWidget *, int);
 }
 /* Table entry `index` as a handler of the base class at 0x38. */
@@ -39,7 +39,7 @@ static inline MemberCallbackRecord panelCallback(int index) {
 extern "C" void ConfigureSelectionPrompt_021e6170(NoteEditor *editor,
                                                   MusicWidget *button) {
   *(MemberCallbackRecord *)&editor->callback94 = gNoCallback;
-  ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
   SizePromptToText(editor, &editor->images[1],
                   GetMessageString(gMessageBank, 0x120000), 768, 1, 11, 12,
                   20);

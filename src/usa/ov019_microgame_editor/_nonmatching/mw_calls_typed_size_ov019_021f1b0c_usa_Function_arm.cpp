@@ -1,14 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawEditedRuleText ov019_021f1b0c_usa_Function
 #define SetControlVisibility target_0200ea20
 #define CountRuleConditions target_0202dde8
 #define CountRuleActions target_0202de40
 #define CopyClampedBufferRange target_01ff8488
-#define DrawCommandDescription target_021f4abc
+#define DrawConditionDescription target_021f3fd4
+#define DrawActionDescription target_021f4abc
 #define HasTextMarker target_0200b618
 #define IsNewRuleLocked target_022063dc
 #define gEditLock target_021a2c24
 #define WriteRuleBits target_0202d610
-#define CallWriteRuleBits target_0202d684
+#define WriteRuleBitsB target_0202d684
 #define CopyRuleEntries target_0202f5a8
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
@@ -19,6 +21,7 @@
 #define GetRuleDescriptionMessage target_021f3ae0
 #define GetMessageString target_0200c3cc
 #define gSaveManagerHigh target_021cad24
+#define gRuleItemButtonLayout target_0220d670
 #define gMessageBank target_021a2760
 /* NAMES END */
 typedef unsigned char u8;
@@ -26,7 +29,7 @@ typedef short s16;
 
 extern "C" void SetControlVisibility(void *, int);
 extern "C" void WriteRuleBits(void *, int, int, int);
-extern "C" void CallWriteRuleBits(void *, int, int, int);
+extern "C" void WriteRuleBitsB(void *, int, int, int);
 extern "C" void CopyRuleEntries(void *, void *);
 extern "C" int CountRuleConditions(void *);
 extern "C" int CountRuleActions(void *);
@@ -37,15 +40,15 @@ extern "C" void InitTextStringBuffer(void *);
 extern "C" void FreeTextStringBuffer(void *);
 extern "C" void NNS_G2dCharCanvasInitForBG(void *, int, int, int, int);
 extern "C" void NNS_G2dTextCanvasInit(void *, void *, void *, int, int);
-extern "C" int target_021f3fd4(void *, int, void *, void *, void *, int, int, int, int, int);
-extern "C" int DrawCommandDescription(void *, int, void *, int, void *, void *, int, int, int, int);
+extern "C" int DrawConditionDescription(void *, int, void *, void *, void *, int, int, int, int, int);
+extern "C" int DrawActionDescription(void *, int, void *, int, void *, void *, int, int, int, int);
 extern "C" int GetRuleDescriptionMessage(void *, void *, int);
 extern "C" int HasTextMarker(int, int);
 extern "C" int IsNewRuleLocked(void *);
 extern "C" int GetMessageString(void *, int);
 extern "C" u8 gSaveManagerHigh[];
 extern "C" u8 target_021a0a50[];
-extern "C" u8 target_0220d670[];
+extern "C" u8 gRuleItemButtonLayout[];
 extern "C" int gEditLock;
 extern "C" u8 gMessageBank[];
 
@@ -59,14 +62,14 @@ extern "C" u8 gMessageBank[];
 #define E(k) (buf + 0x30 + (k) * 12)
 #define D(k) (buf + (k) * 8)
 #define F WriteRuleBits
-#define G CallWriteRuleBits
+#define G WriteRuleBitsB
 #define CLEARHI(p, s)                                                          \
   do {                                                                         \
     (p)[0x20] &= ~0x80;                                                        \
     *(s16 *)((p) + 0x16) = (s);                                                \
   } while (0)
 
-extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
+extern "C" void DrawEditedRuleText(u8 *self, int a1, int a2, int a3) {
   struct {
     int align; /* keeps the frame 8-byte aligned so buf ends at the saved registers */
     u8 o4c[0x10];
@@ -287,12 +290,12 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
   }
 
   sl = self + 0x15510;
-  y = *(s16 *)(target_0220d670 + 4);
+  y = *(s16 *)(gRuleItemButtonLayout + 4);
   for (i = 0; i < 6; i++) {
     u8 *p = buf + i * 8;
     int pos = (W(0x2b860) + 1) * 8 + 3;
     int v;
-    if (target_021f3fd4(self, 0, p, 0, 0, 0, 0, 0, 0, 0) < 2)
+    if (DrawConditionDescription(self, 0, p, 0, 0, 0, 0, 0, 0, 0) < 2)
       break;
     ADD(0xa000);
     if (i != cnt1 - 1) {
@@ -314,7 +317,7 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
       CLEARHI(sl, y);
       sl += 0x170;
     }
-    target_021f3fd4(self, 1, p, o4c, self + 0x2578, 8, pos, 0, 0, 0);
+    DrawConditionDescription(self, 1, p, o4c, self + 0x2578, 8, pos, 0, 0, 0);
     y = (s16)(y + 0x18);
   }
   if (W(0x2b76c))
@@ -348,7 +351,7 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
       int off = i * 12;
       int pos = (W(0x2b860) + 1) * 8 + 3;
       int v, w;
-      if (DrawCommandDescription(self, 0, buf + 0x30 + off, W(0x2b76c), o4c,
+      if (DrawActionDescription(self, 0, buf + 0x30 + off, W(0x2b76c), o4c,
                           self + 0x2578, 8, pos, 0, 0) < 2)
         break;
       v = a3 ? 0x1f : 0x17;
@@ -367,7 +370,7 @@ extern "C" void ov019_021f1b0c_usa_Function(u8 *self, int a1, int a2, int a3) {
       }
       y = (s16)(y + 0x10);
       int c = GetMessageString(gMessageBank, 0x1400f3);
-      DrawCommandDescription(self, 1, buf + 0x30 + off, W(0x2b76c), o4c,
+      DrawActionDescription(self, 1, buf + 0x30 + off, W(0x2b76c), o4c,
                       self + 0x2578, 8, pos, 0, c);
     }
     if (a3 && CountRuleActions(buf) <= 5 && IsNewRuleLocked(self) == 0 &&

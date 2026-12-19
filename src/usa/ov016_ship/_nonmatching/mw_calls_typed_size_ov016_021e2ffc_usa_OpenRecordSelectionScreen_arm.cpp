@@ -7,11 +7,11 @@
 #define gEditLock target_021a2c24
 #define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define SetSceneControlsVisibility_021e2e78 target_021e2e78
 #define DrawPromptText target_02038bbc
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define ClearTopScreenTilemap target_02038c68
 #define SetWidgetListVisibility target_020116a4
 #define SetMotionReverse target_0200ee2c
@@ -30,16 +30,16 @@ extern int gShipKind, target_021e41ec[], gEditLock;
 extern short target_021e41a0[];
 extern u8 target_021e6108[], gBgLayers[], gMessageBank[];
 extern MemberCallbackRecord gShipCallbacks[];
-void LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, int, int, int),
+void SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, int, int, int),
     SetSceneControlsVisibility_021e2e78(u8 *), DrawPromptText(u8 *, u8 *, u8 *),
-    SetControlVisibility(u8 *, int), CloseControlIfOpen(u8 *), ClearTopScreenTilemap(u8 *),
+    SetControlVisibility(u8 *, int), JumpObjectMotionForward(u8 *), ClearTopScreenTilemap(u8 *),
     SetWidgetListVisibility(u8 *, int), SetMotionReverse(u8 *, int),
     SelectShipColor(u8 *, int), SelectShipShape(u8 *, int);
 u8 *GetMessageString(u8 *, int);
 }
 
 extern "C" void OpenRecordSelectionScreen(u8 *s) {
-  LoadTwoResources(target_021e6108);
+  SetRomDirectory(target_021e6108);
   gScreens[78] = (gScreens[78] & ~1) | 8;
   gScreens[4] = (((volatile int *)gScreens)[4]) | 4;
   int mode = *(volatile int *)&gShipKind;
@@ -49,7 +49,7 @@ extern "C" void OpenRecordSelectionScreen(u8 *s) {
       s, s + 0x24e8,
       GetMessageString(gMessageBank, 0x90000 + (gShipKind + 9)));
   SetControlVisibility(s + 0xc84, 1);
-  CloseControlIfOpen(s + 0xc84);
+  JumpObjectMotionForward(s + 0xc84);
   ((Flags *)(s + 0xcb0))->enabled = 1;
   ClearTopScreenTilemap(s);
   SetControlVisibility(s + 0x5b40, 1);

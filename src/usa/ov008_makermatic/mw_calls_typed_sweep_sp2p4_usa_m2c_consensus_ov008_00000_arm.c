@@ -1,16 +1,15 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMakerMaticScene ov008_021de7b8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructMakerMaticSceneDeleting ov008_021dea04_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
-#define DestructMenuWidget target_0203aa6c
+#define DestructKeyboard target_0203aa6c
 #define DestroyMemberAt20 target_0200cd04
-#define DestructWidget_0203a420 target_0203a420
+#define DestructSavingWindow target_0203a420
 #define DestructSceneBase target_0203553c
 #define ReleaseSceneResources_021dfc30 target_021dfc30
 #define OperatorDelete_02002878 target_02002878
@@ -18,11 +17,11 @@
 #include "wwdiy/makermatic.h"
 
 void *DestructDisplayContainer(void *list);
-void *DestructMenuWidget(void *keyboard);
+void *DestructKeyboard(void *keyboard);
 int DestroySoundHandle(void *sound);
 int DestroyMemberAt20(void *control);
-int DestructWidget_02012898(void *sprite);
-int DestructWidget_0203a420(void *sprite);
+int DestructSprite(void *sprite);
+int DestructSavingWindow(void *sprite);
 void *DestructImageBuffer(void *image);
 void *DestructTilemap(void *tilemap);
 void *DestructSceneBase(void *scene, void *vtables);
@@ -50,26 +49,26 @@ void *DestructMakerMaticScene(MakerMatic *scene) {
     MAKERMATIC_VIRTUAL_VTABLE(scene) = target_021e5a48;
     scene->base.control.vtable = target_021e59d8;
     ReleaseSceneResources_021dfc30(scene);
-    DestructMenuWidget(&scene->keyboard);
+    DestructKeyboard(&scene->keyboard);
     DestroySoundHandle(scene->fade.sound);
     DestroyMemberAt20(scene->fade.motion);
-    DestructWidget_0203a420(&scene->promptSprite);
+    DestructSavingWindow(&scene->promptSprite);
     DestructDisplayContainer(&scene->comicList);
-    DestroyArray(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->patternList);
-    DestroyArray(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->longList);
-    DestroyArray(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->shortList);
-    DestroyArray(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->lengthList);
-    DestroyArray(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->slotList);
-    DestroyArray(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->slotButtonList);
-    DestroyArray(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->list23714);
-    DestroyArray(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->categoryList);
     DestroySoundHandle(scene->sounds[2]);
     DestroySoundHandle(scene->sounds[1]);
@@ -92,26 +91,26 @@ void *DestructMakerMaticSceneDeleting(MakerMatic *scene) {
     MAKERMATIC_VIRTUAL_VTABLE(scene) = target_021e5a48;
     scene->base.control.vtable = target_021e59d8;
     ReleaseSceneResources_021dfc30(scene);
-    DestructMenuWidget(&scene->keyboard);
+    DestructKeyboard(&scene->keyboard);
     DestroySoundHandle(scene->fade.sound);
     DestroyMemberAt20(scene->fade.motion);
-    DestructWidget_0203a420(&scene->promptSprite);
+    DestructSavingWindow(&scene->promptSprite);
     DestructDisplayContainer(&scene->comicList);
-    DestroyArray(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->patternList);
-    DestroyArray(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->longList);
-    DestroyArray(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->shortList);
-    DestroyArray(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->lengthList);
-    DestroyArray(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->slotList);
-    DestroyArray(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->slotButtonList);
-    DestroyArray(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->list23714);
-    DestroyArray(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructWidget_02012898);
+    DestroyArray(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), DestructSprite);
     DestructDisplayContainer(&scene->categoryList);
     DestroySoundHandle(scene->sounds[2]);
     DestroySoundHandle(scene->sounds[1]);

@@ -1,43 +1,42 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ScriptCmdCastObject main_02049064_usa_m2c_abi_sweep_sp2p4_byte_s
+#define ScriptCmdWaitPrompt main_02049064_usa_m2c_abi_sweep_sp2p4_byte_s
 #define DynamicCast target_020b6384
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/event_script.h"
 
-extern M2C_UNK target_020c0544;
-extern M2C_UNK target_020c27c8;
-void * DynamicCast();
+extern int gTypeInfoCDisplayObject;
+extern int gTypeInfoCGTSEditor;
+void *DynamicCast();
 
-s32 ScriptCmdCastObject(void *arg0) {
-    void *temp_r0;
-    void *temp_r0_2;
-    void *var_r0;
+/* ov018 NoteEditor.baseControl: a control at 0x234B4 (wwdiy/music_editor.h). */
+#define NOTE_EDITOR_CONTROL(editor) ((MenuSprite *)((unsigned char *)(editor) + 0x234B4))
 
-    M2C_FIELD(arg0, s8 *, 0xD5) = 1;
-    temp_r0 = M2C_FIELD(arg0, void **, 0x114);
-    if ((temp_r0 != NULL) && (((u32) (M2C_FIELD(temp_r0, u8 *, 0x20) << 0x1C) >> 0x1F) != 0)) {
-        M2C_FIELD(arg0, u8 *, 0x21) = (u8) (M2C_FIELD(arg0, u8 *, 0x21) & ~1);
+/* Script command 0x19 (SCRIPT_OP_WAIT_PROMPT), also run by the prompt and
+ * choice commands: waits while the scene's prompt window (proc->promptList)
+ * is open, or in the music editor the control at 0x234B4 is visible, and
+ * lets touches through to it meanwhile. Returns 0. */
+int ScriptCmdWaitPrompt(EventProc *proc) {
+    MenuList *promptList;
+    MenuSprite *control;
+    void *editor;
+
+    proc->waiting = 1;
+    promptList = (MenuList *)proc->promptList;
+    if ((promptList != 0) && MENU_CONTROL_BITS(promptList)->visible != 0) {
+        proc->list.flags21 = (unsigned char)(proc->list.flags21 & ~1);
         return 0;
     }
-    var_r0 = M2C_FIELD(arg0, void **, 8);
-    if (var_r0 != NULL) {
-        var_r0 = DynamicCast(var_r0, &target_020c0544, &target_020c27c8, -1);
+    editor = proc->list.parent;
+    if (editor != 0) {
+        editor = DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
     }
-    if (var_r0 != NULL) {
-        temp_r0_2 = ((void *)var_r0) + 0x234B4;
-        if ((temp_r0_2 != NULL) && (((u32) (M2C_FIELD(temp_r0_2, u8 *, 0x20) << 0x1C) >> 0x1F) != 0)) {
-            M2C_FIELD(arg0, u8 *, 0x21) = (u8) (M2C_FIELD(arg0, u8 *, 0x21) & ~1);
+    if (editor != 0) {
+        control = NOTE_EDITOR_CONTROL(editor);
+        if ((control != 0) && MENU_CONTROL_BITS(control)->visible != 0) {
+            proc->list.flags21 = (unsigned char)(proc->list.flags21 & ~1);
             return 0;
         }
     }
-    M2C_FIELD(arg0, s8 *, 0xD5) = 0;
+    proc->waiting = 0;
     return 0;
 }
-

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsObjectAnimationNameTaken main_020318e8_usa_flowtables
 #define HasObjectAnimationFrames target_0203099c

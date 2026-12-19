@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMakerSlotContents ov008_021e3244_usa_field_method_indexed_raw
 #define SetEntryAnimation target_02011960
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define SetControlVisibility target_0200ea20
 #define GetSpriteTileNumber target_0200aa84
 #define IsRecordSongPatternUsed target_02032090
@@ -16,7 +15,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" s32 GetSpriteTileNumber(void *);
-extern "C" s32 IsValidArchiveHeader(void *);
+extern "C" s32 IsCreationHeaderValid(void *);
 extern "C" s32 IsRecordSongPatternUsed(void *, int);
 extern "C" u8 *GetComicPanel(void *, int);
 extern "C" s32 DrawPatternThumbnail(void *, void *, void *, int);
@@ -77,8 +76,8 @@ extern "C" void DrawMakerSlotContents(u8 *scene)
 {
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_RECORD: {
-        SetControlVisibility(scene + 0x2eb84, IsValidArchiveHeader(SLOT(scene)));
-        if (IsValidArchiveHeader(SLOT(scene)) == 0)
+        SetControlVisibility(scene + 0x2eb84, IsCreationHeaderValid(SLOT(scene)));
+        if (IsCreationHeaderValid(SLOT(scene)) == 0)
             return;
         int count = (scene + (gMakerMaticSlot << 16))[SLOT_PATTERN_COUNT];
         int i = 0;
@@ -103,7 +102,7 @@ extern "C" void DrawMakerSlotContents(u8 *scene)
         break;
     }
     case MAKERMATIC_KIND_COMIC: {
-        SetControlVisibility(scene + 0x2f7dc, IsValidArchiveHeader(SLOT(scene)));
+        SetControlVisibility(scene + 0x2f7dc, IsCreationHeaderValid(SLOT(scene)));
         int i = 0;
         do {
             u8 *pixels = *(u8 **)(scene + i * sizeof(CanvasSurface) + COMIC_PANEL_PIXELS);

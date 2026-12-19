@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestructSceneControlBase main_020352c4_usa_m2c_context_sweep_sp2p4_byte
-#define DestructWidget_02012898 target_02012898
+#define DestructMenuBase main_020352c4_usa_m2c_context_sweep_sp2p4_byte
+#define DestructSprite target_02012898
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
-#define ConstructVirtualBaseWithVtt target_02002090
+#define DestructCompositeBase target_02002090
 #define DestructTilemap target_02008c44
 #define DestructDisplayContainerBase target_02011b80
 #define DestructDisplayContainer target_02012908
@@ -13,56 +12,64 @@
 #define DestructTextLabel target_0204364c
 #define DestructTutorialBalloon target_02043f0c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/scene.h"
 
-extern M2C_UNK target_020c1998;
-extern M2C_UNK target_020c19f8;
-extern M2C_UNK target_020c1a68;
-extern s32 DestructImageBuffer();
-extern s32 ConstructVirtualBaseWithVtt();
-extern s32 DestroySoundHandle();
-extern s32 DestructTilemap();
-extern s32 DestroyMemberAt20();
-extern s32 DestructDisplayContainerBase();
-extern s32 DestructWidget_02012898();
-extern s32 DestructDisplayContainer();
-extern s32 DestroySceneWidgetResources();
-extern s32 DestructTextLabel();
-extern s32 DestructTutorialBalloon();
-extern s32 target_020c1628;
+extern int target_020c1998;                /* IMenuBase's vtables: the scene, */
+extern int target_020c19f8;                /* its control */
+extern int target_020c1a68;                /* and its Task (virtual base) */
+extern int target_020c1628;                /* the vtables of its base class */
+extern int DestructImageBuffer();
+extern int DestructCompositeBase();  /* a base class's destructor */
+extern int DestroySoundHandle();
+extern int DestructTilemap();
+extern int DestroyMemberAt20();            /* a motion's destructor */
+extern int DestructDisplayContainerBase();
+extern int DestructSprite();      /* CSprite's destructor */
+extern int DestructDisplayContainer();
+extern int DestroySceneWidgetResources();
+extern int DestructTextLabel();
+extern int DestructTutorialBalloon();
 
-void * DestructSceneControlBase(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c1998;
-    M2C_FIELD(arg0, M2C_UNK **, 0x24C8) = &target_020c1a68;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_020c19f8;
-    DestroySceneWidgetResources(arg0);
-    DestructTextLabel(((void *)arg0) + 0x23E8);
-    DestructTilemap(((void *)arg0) + 0x238C);
-    DestructImageBuffer(((void *)arg0) + 0x2364);
-    DestructImageBuffer(((void *)arg0) + 0x233C);
-    DestructTutorialBalloon(((void *)arg0) + 0xEDC);
-    DestroySoundHandle((s32) (((void *)arg0) + 0xED4));
-    DestroyMemberAt20((s32) (((void *)arg0) + 0xE38));
-    DestroySoundHandle((s32) (((void *)arg0) + 0xE0C));
-    DestroyMemberAt20((s32) (((void *)arg0) + 0xD70));
-    DestroySoundHandle((s32) (((void *)arg0) + 0xD44));
-    DestroyMemberAt20((s32) (((void *)arg0) + 0xCA8));
-    DestructWidget_02012898((s32) (((void *)arg0) + 0xB14));
-    DestructWidget_02012898((s32) (((void *)arg0) + 0x9A4));
-    DestructWidget_02012898((s32) (((void *)arg0) + 0x834));
-    DestructWidget_02012898((s32) (((void *)arg0) + 0x6C4));
-    DestructWidget_02012898((s32) (((void *)arg0) + 0x554));
-    DestructWidget_02012898((s32) (((void *)arg0) + 0x3E4));
-    DestructWidget_02012898((s32) (((void *)arg0) + 0x274));
-    DestructDisplayContainer(((void *)arg0) + 0x19C);
-    DestroySoundHandle((s32) (((void *)arg0) + 0x128));
-    DestroySoundHandle((s32) (((void *)arg0) + 0x120));
-    DestructDisplayContainerBase(((void *)arg0) + 0x38);
-    ConstructVirtualBaseWithVtt((s32 **) arg0, &target_020c1628);
-    return arg0;
+/* The members of widgets[i] that need destroying: its motion and its sound
+ * handle (DisplayObject in wwdiy/display.h). The offsets are summed first, as
+ * in the retail code. */
+#define WIDGET_MEMBER(scene, i, offset) \
+    ((int)((unsigned char *)(scene) + ((unsigned long)&((SceneBase *)0)->widgets[i] + (offset))))
+#define MOTION_OF(scene, i) WIDGET_MEMBER(scene, i, 0x24)
+#define SOUND_OF(scene, i) WIDGET_MEMBER(scene, i, 0xC0)
+
+/* The destructor of the scene base class IMenuBase (SceneBase) itself: frees
+ * its files and destroys its members in the reverse order of
+ * ConstructSceneBase. DestructSceneBase (0x0203553c) is the one that the
+ * screens, the derived classes, call. */
+void *DestructMenuBase(SceneBase *scene) {
+    scene->vtable = &target_020c1998;
+    /* The Task follows the scene base. */
+    *(int **)((unsigned char *)scene + sizeof(SceneBase)) = &target_020c1a68;
+    scene->control.vtable = &target_020c19f8;
+    DestroySceneWidgetResources(scene);
+    DestructTextLabel(scene->messageWindow);
+    DestructTilemap(scene->barTilemap);
+    DestructImageBuffer(&scene->barImages[1]);
+    DestructImageBuffer(&scene->barImages[0]);
+    DestructTutorialBalloon(scene->panel);
+    DestroySoundHandle(SOUND_OF(scene, 2));
+    DestroyMemberAt20(MOTION_OF(scene, 2));
+    DestroySoundHandle(SOUND_OF(scene, 1));
+    DestroyMemberAt20(MOTION_OF(scene, 1));
+    DestroySoundHandle(SOUND_OF(scene, 0));
+    DestroyMemberAt20(MOTION_OF(scene, 0));
+    DestructSprite((int)&scene->promptButtons[6]);
+    DestructSprite((int)&scene->promptButtons[5]);
+    DestructSprite((int)&scene->promptButtons[4]);
+    DestructSprite((int)&scene->promptButtons[3]);
+    DestructSprite((int)&scene->promptButtons[2]);
+    DestructSprite((int)&scene->promptButtons[1]);
+    DestructSprite((int)&scene->promptButtons[0]);
+    DestructDisplayContainer(&scene->promptList);
+    DestroySoundHandle((int)scene->sounds[1]);
+    DestroySoundHandle((int)scene->sounds[0]);
+    DestructDisplayContainerBase(&scene->control);
+    DestructCompositeBase((int **)scene, &target_020c1628);
+    return scene;
 }
-

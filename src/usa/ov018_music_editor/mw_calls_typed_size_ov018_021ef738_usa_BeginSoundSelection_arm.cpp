@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginSoundSelection ov018_021ef738_usa_BeginSoundSelection
 #define gArrangementOwnSong target_021a2bf8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
 #define gMusicSong target_021a2c1c
 /* NAMES END */
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
     StartDisplayFade(u8 *, int, int, int, int);
 extern MusicSong *gMusicSong, *gArrangementOwnSong;
 extern u8 target_021a2b6b, target_021a2b60, target_021a2b6a;
@@ -23,7 +23,7 @@ extern int target_021a2c20, target_021a2c08;
  * globals are the ones the scene shows in ARRANGE_HIGHLIGHTING mode for
  * another record's song. */
 extern "C" void BeginSoundSelection(ArrangementScene *scene, MusicWidget *button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   StartDisplayFade(scene->listControl, 2, 16, 1, 1);
   {
     MemberCallbackRecord p = {target_0220a244[68].functionAddress,

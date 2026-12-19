@@ -1,40 +1,38 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_UpdateWonLifeOutro ov022_021ea4a4_usa_UpdateFrameResources
 #define SetAnimationIfChanged target_0200aa6c
-#define SetSecondarySceneFrame target_021eb1f8
-#define SetControlVisibility target_0200ea20
-#define SetPrimarySceneFrame target_021eb180
+#define JimmyTStage_ShowTopFrame target_021eb1f8
+#define JimmyTStage_ShowBottomFrame target_021eb180
 /* NAMES END */
-struct SceneSprite {
-  unsigned char prefix[0xc8];
-  unsigned char animation[0xa8];
-};
-#include "generated/ov022_animation_step.h"
+#include "wwdiy/jimmy_t_stage.h"
+
 extern "C" {
-extern AnimationStep target_021eb670[];
-void SetAnimationIfChanged(u8 *, int), SetControlVisibility(u8 *, int);
+extern JimmyTStep gJimmyTWonLifeSteps[];
+void SetAnimationIfChanged(SpriteImage *, int);
 }
-extern "C" void JimmyTStage_UpdateWonLifeOutro(u8 *scene, int time) {
-  int frame = time >> 12;
-  int layer, image;
+
+/* Hook updateWonLifeOutro: Jimmy is bald for a moment while the afro comes
+ * down (OnWonLife moves it); the note of the life won back appears, and
+ * from tick 46 on it is a plain note with the others. */
+extern "C" void JimmyTStage_UpdateWonLifeOutro(JimmyTStage *stage, int time) {
+  int tick = STAGE_TICKS(time);
+  int bottom, top;
   for (int i = 0; i < 6; ++i) {
-    if (frame <= target_021eb670[i].end) {
-      layer = target_021eb670[i].layer;
-      image = target_021eb670[i].frame;
+    if (tick <= gJimmyTWonLifeSteps[i].end) {
+      bottom = gJimmyTWonLifeSteps[i].bottom;
+      top = gJimmyTWonLifeSteps[i].top;
       break;
     }
   }
-  SetPrimarySceneFrame(scene, layer);
-  if (frame > 45) {
-    SetAnimationIfChanged(
-        ((SceneSprite *)(scene + 0x43184))[*(int *)(scene + 0x411f4)].animation,
-        12);
-    SetSecondarySceneFrame(scene, image, 0, 1);
-  } else if (frame > 15) {
-    SetAnimationIfChanged(
-        ((SceneSprite *)(scene + 0x43184))[*(int *)(scene + 0x411f4)].animation,
-        14);
-    SetSecondarySceneFrame(scene, image, 0, 0);
+  JimmyTStage_ShowBottomFrame(stage, bottom);
+  if (tick > 45) {
+    StageSprite *note = &stage->lifeNotes[stage->play.lives];
+    SetAnimationIfChanged(&note->image, JIMMY_SEQUENCE_NOTE);
+    JimmyTStage_ShowTopFrame(stage, top, 0, 1);
+  } else if (tick > 15) {
+    StageSprite *note = &stage->lifeNotes[stage->play.lives];
+    SetAnimationIfChanged(&note->image, JIMMY_SEQUENCE_NOTE_APPEARS);
+    JimmyTStage_ShowTopFrame(stage, top, 0, 0);
   } else
-    SetSecondarySceneFrame(scene, image, 0, 0);
+    JimmyTStage_ShowTopFrame(stage, top, 0, 0);
 }

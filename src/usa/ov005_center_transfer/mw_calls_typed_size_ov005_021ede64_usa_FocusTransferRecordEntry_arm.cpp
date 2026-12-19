@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FocusTransferRecordEntry ov005_021ede64_usa_FocusTransferRecordEntry
 #define SetTransferSelectionPreview target_02201e48
-#define ActivateButtonAndPlaySound target_02037bd4
+#define gTypeInfoCDisplayObject target_020c0544
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetEntryAnimation target_02011960
 #define UpdateTransferEntrySprites target_022026c4
 #define UpdateTransferSlotActions target_021ed7dc
@@ -16,8 +17,8 @@
 typedef unsigned char u8;
 extern "C" {
 extern int target_021a2bd8, target_021a2b80, target_021a2bd0;
-extern u8 *target_021a2bb8, target_020c0544[], target_020c0588[];
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
+extern u8 *target_021a2bb8, gTypeInfoCDisplayObject[], target_020c0588[];
+void ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int),
     SetEntryAnimation(u8 *, int, int), UpdateTransferEntrySprites(u8 *, u8 *),
     UpdateTransferSlotActions(u8 *), RequestTransferPreviewRefresh(u8 *),
     SetTransferSelectionPreview(u8 *, int, int, int), OpenTransferRecordEntryPreview(u8 *, int, int, int),
@@ -29,11 +30,11 @@ int FindTransferRecordSlot(u8 *, int, u8 *, int *);
 extern "C" void FocusTransferRecordEntry(u8 *s, u8 *entry) {
   if (*(u8 **)(s + 0x255c) != entry) {
     if (!s[0x254f])
-      ActivateButtonAndPlaySound(s, entry, target_021a2bd8 != 0, 0, 0);
+      ShowButtonStateAndPlaySound(s, entry, target_021a2bd8 != 0, 0, 0);
     else {
       u8 *w = entry;
       if (w)
-        w = DynamicCast(w, target_020c0544, target_020c0588, -1);
+        w = DynamicCast(w, gTypeInfoCDisplayObject, target_020c0588, -1);
       SetEntryAnimation(w, target_021a2bd8 != 0, 0);
     }
     UpdateTransferEntrySprites(s, entry);

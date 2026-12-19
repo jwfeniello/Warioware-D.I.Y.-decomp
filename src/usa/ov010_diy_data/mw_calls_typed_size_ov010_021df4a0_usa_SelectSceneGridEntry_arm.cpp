@@ -4,7 +4,7 @@
 #define PushShownMotionKeyframe target_0200d75c
 #define gSaveManagerHigh target_021cad24
 #define PlaySoundEffect target_02005ba4
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define ClearMotion target_0200d814
 #define IsMedalNew target_021dffe4
 /* NAMES END */
@@ -14,7 +14,7 @@ extern "C" {
 extern SceneCallback gDiyDataHandlers[];
 extern u8 gMedalStates[];
 extern SaveManagerHigh gSaveManagerHigh;
-void PlaySoundEffect(u8 *, int), MoveWidgetToAbsolutePositionAlt(MenuSprite *, short, short, int, int),
+void PlaySoundEffect(u8 *, int), MoveDisplayObjectTo(MenuSprite *, short, short, int, int),
     SetControlVisibility(MenuSprite *, int), ClearMotion(u8 *),
     PushShownMotionKeyframe(u8 *, unsigned short, short, short, short, int);
 int IsMedalNew(DiyData *, int);
@@ -31,7 +31,7 @@ extern "C" void SelectMedal(DiyData *data, MenuSprite *medal) {
     return;
   data->selectedMedal = index;
   PlaySoundEffect(data->base.sounds[0], DIY_DATA_SOUND_SELECT);
-  MoveWidgetToAbsolutePositionAlt(&data->cursor, medal->x, medal->y, 8, 4);
+  MoveDisplayObjectTo(&data->cursor, medal->x, medal->y, 8, 4);
   SetControlVisibility(&data->detailTitle, 0);
   SetControlVisibility(&data->detailLines[0], 0);
   SetControlVisibility(&data->detailLines[1], 0);

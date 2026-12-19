@@ -1,24 +1,27 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureScriptSceneAction main_0204c030_usa_ConfigureScriptSceneAction
+#define PrepareSceneForScript main_0204c030_usa_ConfigureScriptSceneAction
 #define gGraphicsEditColor target_021a2b78
 #define gGraphicsColorPage target_021a2bb4
 #define gGraphicsLastTool target_020c0b5c
 #define gGraphicsEditFrame target_021a2c88
-#define ResetScriptSceneActionGlobals target_0204c464
+#define ResetPlayGlobals target_0204c464
 #define gMusicEditPatternIndex target_021a2bac
 #define gGraphicsEditObject target_021a2bcc
 #define gEditLock target_021a2c24
 #define gPlayMode target_021a2c38
 #define gMusicEditSong target_021a2c50
 #define gGraphicsEditAnimation target_021a2c8c
+#define gTypeInfoIMenuBase target_020c165c
 #define gSaveManager target_021a2d24
 #define gSaveWriteRecord target_021cb850
 #define GetBuiltinGameBPath target_0202d284
-#define CopyObjectFrameTileRegion target_0202cfec
+#define EraseObjectFrameRect target_0202cfec
 #define MarkGamePartPainted target_0202ed64
-#define LoadSaveRecordToBuffer target_0202be60
+#define LoadWholeCreation target_0202be60
+#define gShopEntryHome target_021a2b67
 #define gGraphicsPartY target_021a2b8c
 #define gShopEntryBooth target_021a2b94
+#define gShopEntryMessage target_021a2b98
 #define gGraphicsMenuAnimation target_021a2ba0
 #define gGraphicsPartHeight target_021a2bc0
 #define gGraphicsPartX target_021a2bc4
@@ -32,24 +35,25 @@
 #define gShipShowIntro target_020c0b54
 #define gShopFreshEntry target_020c0b55
 #define DynamicCast target_020b6384
+#define gTypeInfoCDisplayObject target_020c0544
 /* NAMES END */
 #include "generated/script_command.h"
 extern "C" {
-extern u8 target_020c165c[], target_021b5d24[], target_021b5e24[],
+extern u8 gTypeInfoIMenuBase[], target_021b5d24[], target_021b5e24[],
     gSaveManager[];
 extern void *gSaveWriteRecord;
 int GetBuiltinGameBPath(int, int);
-void CopyObjectFrameTileRegion(void *, int, int, int, int, int, int, int),
-    MarkGamePartPainted(void *, int), ResetScriptSceneActionGlobals(),
-    LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int);
+void EraseObjectFrameRect(void *, int, int, int, int, int, int, int),
+    MarkGamePartPainted(void *, int), ResetPlayGlobals(),
+    LoadWholeCreation(u8 *, u8 *, int, int, int);
 extern u8 target_021a2b63;
-extern u8 target_021a2b67;
+extern u8 gShopEntryHome;
 extern u8 target_021a2b68;
 extern u8 target_021a2b75;
 extern short gGraphicsEditColor;
 extern int gGraphicsPartY;
 extern int gShopEntryBooth;
-extern int target_021a2b98;
+extern int gShopEntryMessage;
 extern int gGraphicsMenuAnimation;
 extern int gMusicEditPatternIndex;
 extern int gGraphicsColorPage;
@@ -80,11 +84,11 @@ extern int target_020c0b6c;
 }
 
 extern "C" void
-ConfigureScriptSceneAction(u8 *script, int action, int option,
+PrepareSceneForScript(u8 *script, int action, int option,
                                              int value, u8 extra) {
   u8 *scene = *(u8 **)(script + 8);
   if (scene)
-    scene = DynamicCast(scene, target_020c0544, target_020c165c, -1);
+    scene = DynamicCast(scene, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
   if (scene) {
     gEditLock = 3;
     switch (action) {
@@ -116,7 +120,7 @@ ConfigureScriptSceneAction(u8 *script, int action, int option,
         target_020c0b6c = GetBuiltinGameBPath(0, 0);
         {
           void *volatile *manager = &gSaveWriteRecord;
-          CopyObjectFrameTileRegion(*manager, 0, 0, 0, 0, 0, 64, 64);
+          EraseObjectFrameRect(*manager, 0, 0, 0, 0, 0, 64, 64);
           MarkGamePartPainted(*manager, 0);
         }
         break;
@@ -169,9 +173,9 @@ ConfigureScriptSceneAction(u8 *script, int action, int option,
     case 4:
       gShopEntryMode = 0;
       gShopEntryBooth = 0;
-      target_021a2b98 = 0;
+      gShopEntryMessage = 0;
       gShopFreshEntry = 1;
-      target_021a2b67 = 0;
+      gShopEntryHome = 0;
       target_020c0b56 = 1;
       target_021a2b68 = 0;
       break;
@@ -183,12 +187,12 @@ ConfigureScriptSceneAction(u8 *script, int action, int option,
     case 19:
       switch (option) {
       case 0:
-        LoadSaveRecordToBuffer(gSaveManager, target_021b5d24, 0, 4, value);
-        ResetScriptSceneActionGlobals();
+        LoadWholeCreation(gSaveManager, target_021b5d24, 0, 4, value);
+        ResetPlayGlobals();
         gPlayMode = 6;
         break;
       case 1:
-        ResetScriptSceneActionGlobals();
+        ResetPlayGlobals();
         gPlayMode = 11;
         break;
       }

@@ -3,7 +3,7 @@
 #define ShowTransferMenuPrompt target_021fcb2c
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define ShowPromptPlain target_020386ec
@@ -15,7 +15,7 @@
 #define ShowPromptSingleB target_02038600
 #define SetTransferPromptEnabled target_02201bec
 #define SetTransferDialogText target_021fc71c
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ShowPromptSingleA target_02038514
@@ -40,7 +40,7 @@ extern u8 gSaveManagerHigh[], gSaveManager[];
 void ResetTransferPromptFields(u8 *),
     ShowPromptSingleB(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     SetTransferPromptEnabled(u8 *, int, int), SetTransferDialogText(u8 *, int, int),
-    PlaySoundEffectAlt(u8 *, int), CommitSaveWithWorkerSync(u8 *);
+    StopSoundEffect(u8 *, int), WriteSaveAndWait(u8 *);
 }
 
 extern "C" void ShowMenuTransferResult(u8 *s) {
@@ -56,7 +56,7 @@ extern "C" void ShowMenuTransferResult(u8 *s) {
         *counter = maximum;
     }
     gSaveManagerHigh[0xb08] = 1;
-    CommitSaveWithWorkerSync(gSaveManager);
+    WriteSaveAndWait(gSaveManager);
   } else
     msg = 0x70090;
   ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, msg), s + 0x28610,

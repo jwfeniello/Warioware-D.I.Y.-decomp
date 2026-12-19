@@ -1,14 +1,13 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishJobSave ov015_021e0dac_usa_context
 #define FinishJobSaveAndLeave ov015_021e0a34_usa_context
-#define CopyFromSaveDataBuffer target_0202b2ec
+#define UpdateSavedCreationCopy target_0202b2ec
 #define gSaveManager target_021a2d24
 #define CancelPromptWindow target_020387d4
 /* NAMES END */
 #include "wwdiy/job_editor.h"
 
-void CopyFromSaveDataBuffer(void *manager, void *buffer, int index);
+void UpdateSavedCreationCopy(void *manager, void *buffer, int index);
 void CancelPromptWindow(void *scene);
 void target_021e0a70(void *editor);
 /* Byte 0xD3 is set while the job is being saved (SaveJob) and cleared
@@ -19,11 +18,11 @@ extern unsigned char gSaveManager[];
 extern unsigned char target_021b5d24[];
 
 /* JOB_CB_SAVE_DONE, run when the saving animation of SaveJob ends: hides
- * the prompt and copies the work buffer back (CopyFromSaveDataBuffer). */
+ * the prompt and copies the work buffer back (UpdateSavedCreationCopy). */
 void FinishJobSave(JobEditor *editor) {
     CancelPromptWindow(editor);
     target_0219f010[0xD3] = 0;
-    CopyFromSaveDataBuffer(gSaveManager, target_021b5d24, 0);
+    UpdateSavedCreationCopy(gSaveManager, target_021b5d24, 0);
 }
 
 /* JOB_CB_SAVE_DONE_LEAVE, the same after SaveJobAndLeave, which then also
@@ -32,5 +31,5 @@ void FinishJobSaveAndLeave(JobEditor *editor) {
     CancelPromptWindow(editor);
     target_021e0a70(editor);
     target_0219f010[0xD3] = 0;
-    CopyFromSaveDataBuffer(gSaveManager, target_021b5d24, 0);
+    UpdateSavedCreationCopy(gSaveManager, target_021b5d24, 0);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallCheckTransferRecordRequestTimeout ov005_021eaebc_usa_m2c
 #define IsTransferReceiveModeActive ov005_021ea9f4_usa_m2c

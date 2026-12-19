@@ -7,14 +7,14 @@
 #define gMessageBank target_021a2760
 #define gMusicEditSong target_021a2c50
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetMusicSettingSpriteFrame10C target_021eaeac
 #define SetWidgetTextFromTable target_02037c78
 #define SetPromptLayout target_02038880
 #define ShowPromptPair target_0203812c
 #define LoadUpperScoreBackground target_021ea640
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define InvokeWidgetCallback target_0200e814
 /* NAMES END */
 
@@ -29,14 +29,14 @@ extern int gMusicEditPatternIndex, gMusicEditTrack;
  * table. */
 extern short target_0220859a[], target_0220859c[];
 int IsEditedPatternLocked(NoteEditor *), GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int), SetMusicSettingSpriteFrame10C(NoteEditor *, int),
+void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int), SetMusicSettingSpriteFrame10C(NoteEditor *, int),
     SetWidgetTextFromTable(NoteEditor *, MusicWidget *, int),
     SetPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
                     int, int, int, int, int, int),
     ShowPromptPair(NoteEditor *, MusicWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord),
     LoadUpperScoreBackground(NoteEditor *), SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int),
-    SetControlPositionAndRefresh(MusicWidget *, short, short);
+    PlaceDisplayObject(MusicWidget *, short, short);
 void InvokeWidgetCallback(MusicWidget *);
 }
 
@@ -57,7 +57,7 @@ extern "C" void OpenPanPickerPrompt(NoteEditor *editor,
   if (IsEditedPatternLocked(editor))
     return;
   *(MemberCallbackRecord *)&editor->callback94 = gNoCallback;
-  ActivateButtonAndPlaySound(editor, button, 0, 0, 0);
+  ShowButtonStateAndPlaySound(editor, button, 0, 0, 0);
   SetMusicSettingSpriteFrame10C(editor, 1);
   int option = EDIT_TRACK_PAN + 2;
   SetWidgetTextFromTable(editor, &editor->panPicker[option], 0);
@@ -75,7 +75,7 @@ extern "C" void OpenPanPickerPrompt(NoteEditor *editor,
   LoadUpperScoreBackground(editor);
   SetSoundEditorPanelFlags_021e6f48(editor, 1);
   editor->list43FC.flags &= ~128;
-  SetControlPositionAndRefresh(&editor->panPicker[7], target_0220859a[option * LAYOUT_SHORTS],
+  PlaceDisplayObject(&editor->panPicker[7], target_0220859a[option * LAYOUT_SHORTS],
                   target_0220859c[option * LAYOUT_SHORTS]);
   editor->panPicker[1].x = editor->panPicker[option].x;
   InvokeWidgetCallback(&editor->panPicker[1]);

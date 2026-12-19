@@ -1,55 +1,50 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResolveScriptVariableOperandS16 main_0204c84c_usa_typed_values
+#define ReadScriptS16 main_0204c84c_usa_typed_values
 #define gTutorialScript target_021cc990
 #define GetScriptVariableSlot target_02048db8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define NULL 0
+#include "wwdiy/event_script.h"
 
-extern s32 gTutorialScript;
-s16 target_0204c84c(void **, s16 *, u32 *);
-void * GetScriptVariableSlot(M2C_UNK *, u32);
+extern EventScriptState gTutorialScript;
+short target_0204c84c(EventProc *, short *, const EventScriptOperand *); /* this function */
+EventScriptOperand *GetScriptVariableSlot(EventScriptState *, unsigned int);
 
-struct TaggedValue { u32 kind; union { s32 word; s16 half; s8 signedByte; u8 unsignedByte; } data; };
+/* Reads a script command's operand as a signed halfword:
+ * stores it in *value and returns it. A variable operand is looked up and
+ * read in turn; a missing or unused operand (EVENT_OPERAND_NONE) leaves
+ * *value, where the caller has put the default. */
+short ReadScriptS16(EventProc *proc, short *value, const EventScriptOperand *operand) {
+    signed char variable;
+    unsigned int kind;
 
-s16 ResolveScriptVariableOperandS16(void **context, s16 *destination, const struct TaggedValue *value) {
-    s8 index;
-    u32 kind;
-
-    if (value == NULL) {
-        return *destination;
+    if (operand == 0) {
+        return *value;
     }
-    kind = value->kind;
+    kind = operand->kind;
     switch (kind) {
     default:
         break;
-    case 0:
-        *destination = (s16) value->data.word;
+    case EVENT_OPERAND_INT:
+        *value = (short)operand->data.word;
         break;
-    case 1:
-        *destination = (s16) value->data.word;
+    case EVENT_OPERAND_INT_1:
+        *value = (short)operand->data.word;
         break;
-    case 2:
-        *destination = (s16) value->data.half;
+    case EVENT_OPERAND_SHORT:
+        *value = (short)operand->data.half;
         break;
-    case 3:
-        *destination = (s16) value->data.signedByte;
+    case EVENT_OPERAND_CHAR:
+        *value = (short)operand->data.signedByte;
         break;
-    case 4:
-        *destination = (s16) value->data.unsignedByte;
+    case EVENT_OPERAND_BYTE:
+        *value = (short)operand->data.unsignedByte;
         break;
-    case 6:
-        index = (s8) value->data.signedByte;
-        if (((s32) index >= 0) && ((s32) index < 8)) {
-            target_0204c84c(context, destination, GetScriptVariableSlot(&gTutorialScript, (u8) index));
+    case EVENT_OPERAND_VARIABLE:
+        variable = operand->data.signedByte;
+        if ((variable >= 0) && (variable < EVENT_SCRIPT_VARIABLES)) {
+            target_0204c84c(proc, value, GetScriptVariableSlot(&gTutorialScript, (unsigned char)variable));
         }
         break;
     }
-    return *destination;
+    return *value;
 }

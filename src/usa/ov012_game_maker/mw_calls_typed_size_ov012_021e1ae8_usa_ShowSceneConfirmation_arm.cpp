@@ -3,7 +3,7 @@
 #define gNoCallback target_020bfc00
 #define PauseSongPreview target_021e2c54
 #define SizePromptToText target_020388fc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ShowPromptChoice2 target_02038290
@@ -25,7 +25,7 @@ void PauseSongPreview(u8 *, u8 *);
  * it plays (as the play button would) and asks "Save?"; its first button
  * runs callback CALLBACK_START_TEST_PLAY (despite the name, the save). */
 extern "C" void PressMakerSaveButton(MicrogameMaker *scene, MakerWidget *button) {
-  ActivateButtonAndPlaySound((u8 *)scene, (u8 *)button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)button, 0, 1, 0);
   if (scene->songState == SONG_PLAYING)
     PauseSongPreview((u8 *)scene, (u8 *)&scene->musicButtons[MUSIC_BUTTON_PLAY]);
   int msg = GetMessageString(gMessageBank, MAKER_MSG_SAVE);

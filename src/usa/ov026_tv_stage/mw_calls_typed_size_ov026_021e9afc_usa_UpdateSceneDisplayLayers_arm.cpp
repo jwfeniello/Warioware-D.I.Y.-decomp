@@ -3,45 +3,35 @@
 #define gScreens target_020c94f4
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
-#define SetSceneSpriteFromTransferValue target_021ec804
+#define UpdateTvSignalIcon target_021ec804
 /* NAMES END */
+#include "wwdiy/tv_stage.h"
 
-typedef unsigned char u8;
 extern "C" {
-struct Display {
-  u8 pad[16];
-  unsigned primary;
-  u8 p2[0x54];
-  int priority;
-  u8 p3[0xcc];
-  unsigned secondary;
-};
-extern Display gScreens;
-void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
-void SetSceneSpriteFromTransferValue(u8 *);
-extern int target_021ed4f4[][7], target_021ed59c[][9];
-extern u8 target_021a0af8[], target_021a0b48[];
+void LoadSceneBackgroundCharData(int target, const void *chars, int, int),
+    LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
+void UpdateTvSignalIcon(TvStage *stage);
 }
-extern "C" void TvStage_UpdateResult(u8 *scene,
-                                                            int time) {
-  SetSceneSpriteFromTransferValue(scene);
-  int frame = 10 - (time >> 12);
+
+/* updateResult (slot 57): the zoom of TvStage_UpdateCommand backwards, out
+ * of the television, over the 10 ticks of the result. */
+extern "C" void TvStage_UpdateResult(TvStage *stage, int time) {
+  UpdateTvSignalIcon(stage);
+  int frame = TV_OPEN_TICKS - (time >> 12);
   if (frame < 0)
     frame = 0;
-  if (frame > 6)
-    gScreens.primary &= ~4;
+  if (frame > TV_OPEN_MAIN_FRAMES - 1)
+    gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG2;
   else {
-    gScreens.primary |= 4;
-    LoadSceneBackgroundCharData(22, target_021ed4f4[*(int *)(scene + 0x43e54)][frame], 0,
-                    1);
-    LoadTileResourceAt(target_021a0af8, 0, scene + 271156 + frame * 20);
+    gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG2;
+    LoadSceneBackgroundCharData(STAGE_MAIN_BG2, gTvOpenMainChars[stage->style][frame], 0, 1);
+    LoadTileResourceAt(&gMainBg2, 0, &stage->openMain[frame]);
   }
-  if (frame > 8)
-    gScreens.secondary &= ~4;
+  if (frame > TV_OPEN_SUB_FRAMES - 1)
+    gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG2;
   else {
-    gScreens.secondary |= 4;
-    LoadSceneBackgroundCharData(38, target_021ed59c[*(int *)(scene + 0x43e54)][frame], 0,
-                    1);
-    LoadTileResourceAt(target_021a0b48, 0, scene + 271296 + frame * 20);
+    gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG2;
+    LoadSceneBackgroundCharData(STAGE_SUB_BG2, gTvOpenSubChars[stage->style][frame], 0, 1);
+    LoadTileResourceAt(&gSubBg2, 0, &stage->openSub[frame]);
   }
 }

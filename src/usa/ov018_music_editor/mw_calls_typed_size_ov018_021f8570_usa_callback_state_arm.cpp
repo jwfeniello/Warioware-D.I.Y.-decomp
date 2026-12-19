@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetPromptMessageAndShow ov018_021f8570_usa_callback_state
-#define ShowSoundSelectionPrompt_021f8ac0 target_021f8ac0
+#define ShowSongGeneratorIntro target_021f8ac0
+#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoIMenuBase target_020c165c
 #define DynamicCast target_020b6384
 /* NAMES END */
 typedef unsigned char u8;
@@ -9,14 +11,14 @@ typedef unsigned char u8;
  * function pointer of this shape. */
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
-extern "C" u8 target_020c0544[], target_020c165c[];
+extern "C" u8 gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[];
 extern "C" u8 *DynamicCast(void *, void *, void *, int);
-extern "C" void ShowSoundSelectionPrompt_021f8ac0(SongGeneratorPanel *);
+extern "C" void ShowSongGeneratorIntro(SongGeneratorPanel *);
 
 /* Sets the prompt parameters of the song generator panel (promptE8,
  * promptE2 and the first message id), calls onStep on the parent and,
  * if the parent is of class 020c165c, stores the panel at its +0x154 and
- * shows the first prompt (ShowSoundSelectionPrompt_021f8ac0). */
+ * shows the first prompt (ShowSongGeneratorIntro). */
 extern "C" void SetPromptMessageAndShow(SongGeneratorPanel *panel, int promptE8, short promptE2,
                                         int messageBase) {
   panel->promptE8 = promptE8;
@@ -29,9 +31,9 @@ extern "C" void SetPromptMessageAndShow(SongGeneratorPanel *panel, int promptE8,
   }
   u8 *p = (u8 *)panel->parent;
   if (p)
-    p = DynamicCast(p, target_020c0544, target_020c165c, -1);
+    p = DynamicCast(p, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
   if (p) {
     *(void **)(p + 0x154) = panel;
-    ShowSoundSelectionPrompt_021f8ac0(panel);
+    ShowSongGeneratorIntro(panel);
   }
 }

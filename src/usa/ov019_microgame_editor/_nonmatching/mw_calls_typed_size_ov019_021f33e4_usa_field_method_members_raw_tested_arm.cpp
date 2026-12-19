@@ -1,6 +1,5 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyClampedBufferRange target_01ff8488
+#define DrawWinGroupText ov019_021f33e4_usa_field_method_members_raw
 #define CountWinConditions target_0202de9c
 #define WriteRuleBits target_0202d610
 #define DrawWinConditionGroupText target_021f668c
@@ -10,6 +9,7 @@
 #define gSaveManagerHigh target_021cad24
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
+#define CopyClampedBufferRange target_01ff8488
 #define InitTextStringBuffer target_0200c034
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 /* NAMES END */
@@ -18,10 +18,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef unsigned char uchar;
-typedef unsigned char undefined1;
+#include "wwdiy/microgame_editor.h"
 extern "C" s32 FreeTextStringBuffer(...);
 extern "C" s32 CountWinConditions(...);
 extern "C" s32 DrawWinConditionGroupText(...);
@@ -39,214 +36,203 @@ extern "C" void NNS_G2dCharCanvasInitForBG(...);
 struct Object_0200ea20 {
     void method_0200ea20(s32);
 };
-struct MemberLayout {
-    u8 reserved_0[9476];
-    s32 field_2504;
-    u8 reserved_2508[116];
-    s32 field_257c;
-    u8 reserved_2580[62122];
-    s16 field_1182a;
-    u8 reserved_1182c[156];
-    Object_0200ea20 member_118c8;
-    u8 reserved_118c9[425];
-    s16 field_11a72;
-    u8 reserved_11a74[156];
-    Object_0200ea20 member_11b10;
-    u8 reserved_11b11[105503];
-    u32 field_2b730;
-    u8 reserved_2b734[56];
-    s32 field_2b76c;
-    u8 reserved_2b770[120];
-    s32 field_2b7e8;
-    u8 reserved_2b7ec[108];
-    u32 field_2b858;
-    u32 field_2b85c;
-    u32 field_2b860;
-    s32 field_2b864;
-    s32 field_2b868;
-};
-extern "C" void ov019_021f33e4_usa_field_method_members_raw(void *arg0,int arg1,int arg2,int arg3)
+#define OFFSET(member) ((int)&((MicrogameEditor *)0)->member)
+#define AT(member) ((int)((u8 *)scene) + OFFSET(member))
+/* CanvasSurface.data of one of the editor's images. */
+#define SURFACE_DATA(image) (*(s32 *)&editor->image[4])
+#define CONTROL(member) ((int)&((EditorControl *)0)->member)
+#define CONTROL_SIZE 0x170      /* sizeof(EditorControl) */
+/* The game being edited. */
+#define EDITED_GAME (*(s32 *)(gSaveManagerHigh + 0xb2c))
+#define NO_OBJECT 0xf
+#define WIN_CONDITIONS 6        /* in a group */
+
+/* The text is drawn on a canvas of 28 tiles (0x380 bytes) a row, images[3].
+ * The frame around it is copied from rows of the 32 tiles wide sheet
+ * GTCEBParts.NCGR, images[0]: 0 the edges, 39 the first line, 40 a plain
+ * line, 23-24 the end of the list, 25-26 and 33-34 the line between two
+ * conditions (on the top screen and in the list), 49-50 an empty slot, 44
+ * the bottom. */
+#define FRAME_ROW(row) ((row) * 0x400)
+#define COPY_ROW(row, source) CopyClampedBufferRange((void *)AT(images[3]), (row) * 0x380, SURFACE_DATA(images[0]), source, 0x380)
+
+/* Draws the win conditions of a group as text, three rows a condition
+ * ("While the ball switch is ON and ..."), for the top screen or, with
+ * `forList`, for the list of the bottom screen, where it also places the
+ * ruleItemButtons on the conditions and enables them, with one more button
+ * for the first empty slot unless the win conditions are locked. The group
+ * comes from the game in the two list views; while a condition is being made
+ * (EDITOR_PICK_WIN_CONDITION, EDITOR_WIN_SWITCH_TEST) it is the edited copy
+ * with the parts not chosen yet left open. Sets the list scroll to the top
+ * and listRows to the rows drawn, at least `rowOffset` + `visibleRows`; both
+ * description balloons are hidden first. */
+extern "C" void DrawWinGroupText(void *scene, int rowOffset, int visibleRows, int forList)
 
 {
-    MemberLayout *owner=(MemberLayout *)arg0;
-  int iVar1;
-  uint uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  uchar *puVar6;
-  uchar *puVar7;
-  uint arg2_00;
-  int *piVar8;
-  int iVar9;
-  int iStack_b8;
-  int iStack_b0;
-  uchar auStack_a4 [8];
-  uint auStack_9c [4];
-  undefined1 auStack_8c [24];
-  undefined1 auStack_74 [76];
-  int iStack_28;
+  MicrogameEditor *editor = (MicrogameEditor *)scene;
+  int value;
+  u32 minRows;
+  int height;
+  int count;
+  int textRow;
+  u8 *from;
+  u8 *to;
+  u32 rows;
+  int *rowsUsed;
+  int slot;
+  int divider;
+  int buttonY;
+  u8 group [8];
+  u32 textCanvas [4];
+  u8 charCanvas [24];
+  u8 text [76];
+  int forListCopy;
   
-  iVar4 = 6;
-  puVar6 = (uchar *)((int)((u8 *)arg0) + 0x2b848);
-  puVar7 = auStack_a4;
-  iStack_28 = arg3;
+  count = 6;
+  from = (u8 *)AT(editingWinGroup);
+  to = group;
+  forListCopy = forList;
   do {
-    iVar4 = iVar4 + -1;
-    *puVar7 = *puVar6;
-    puVar6 = puVar6 + 1;
-    puVar7 = puVar7 + 1;
-  } while (iVar4 != 0);
-  owner->member_118c8.method_0200ea20((s32)(0));
-  owner->member_11b10.method_0200ea20((s32)(0));
-  switch(owner->field_2b730) {
-  case 0x40:
-    goto code_r0x021f3468;
-  case 0x41:
-code_r0x021f3468:
-    iVar4 = 6;
-    puVar6 = auStack_a4;
-    puVar7 = (uchar *)(owner->field_2b76c * 6 + (*(s32 *)(gSaveManagerHigh+0xb2c)) + 0xe5b9);
+    count = count + -1;
+    *to = *from;
+    from = from + 1;
+    to = to + 1;
+  } while (count != 0);
+  ((Object_0200ea20 *)&editor->control118C8)->method_0200ea20((s32)(0));
+  ((Object_0200ea20 *)&editor->control11B10)->method_0200ea20((s32)(0));
+  switch(editor->state.current) {
+  case EDITOR_WIN_GROUP:
+  case EDITOR_WIN_CONDITION:
+    count = 6;
+    from = group;
+    to = (u8 *)(editor->rule * 6 + EDITED_GAME + GAME_WIN_CONDITIONS);
     do {
-      iVar4 = iVar4 + -1;
-      *puVar6 = *puVar7;
-      puVar6 = puVar6 + 1;
-      puVar7 = puVar7 + 1;
-    } while (iVar4 != 0);
+      count = count + -1;
+      *from = *to;
+      from = from + 1;
+      to = to + 1;
+    } while (count != 0);
     break;
-  case 0x42:
-    WriteRuleBits((int)(auStack_a4 + owner->field_2b7e8),0,4,3);
-    WriteRuleBits((int)(auStack_a4 + owner->field_2b7e8),4,4,0xf);
+  case EDITOR_PICK_WIN_CONDITION:
+    /* "When ... switch ...": neither the object nor the test is chosen */
+    WriteRuleBits((int)(group + editor->conditionIndex), 0, 4, WIN_UNSET);
+    WriteRuleBits((int)(group + editor->conditionIndex), 4, 4, NO_OBJECT);
     break;
-  case 0x43:
-    WriteRuleBits((int)(auStack_a4 + owner->field_2b7e8),0,4,3);
+  case EDITOR_WIN_SWITCH_TEST:
+    WriteRuleBits((int)(group + editor->conditionIndex), 0, 4, WIN_UNSET);
   }
-  if (arg3 != 0) {
-    iVar4 = 0;
+  if (forList != 0) {
+    count = 0;
     do {
-      iVar1 = iVar4 * 0x170;
-      iVar4 = iVar4 + 1;
-      *(byte *)((int)((u8 *)arg0) + iVar1 + 0x15530) = *(byte *)((int)((u8 *)arg0) + iVar1 + 0x15530) | 0x80;
-    } while (iVar4 < 6);
-    iVar4 = 0;
+      value = count * CONTROL_SIZE;
+      count = count + 1;
+      *(u8 *)((int)((u8 *)scene) + value + OFFSET(ruleItemButtons[0].flags)) = *(u8 *)((int)((u8 *)scene) + value + OFFSET(ruleItemButtons[0].flags)) | CONTROL_BUSY;
+    } while (count < 6);
+    count = 0;
     do {
-      iVar1 = (iVar4 + 6) * 0x170;
-      iVar4 = iVar4 + 1;
-      *(byte *)((int)((u8 *)arg0) + iVar1 + 0x15530) = *(byte *)((int)((u8 *)arg0) + iVar1 + 0x15530) | 0x80;
-    } while (iVar4 < 6);
+      value = (count + 6) * CONTROL_SIZE;
+      count = count + 1;
+      *(u8 *)((int)((u8 *)scene) + value + OFFSET(ruleItemButtons[0].flags)) = *(u8 *)((int)((u8 *)scene) + value + OFFSET(ruleItemButtons[0].flags)) | CONTROL_BUSY;
+    } while (count < 6);
   }
-  owner->field_2b858 = 0;
-  owner->field_2b85c = 0;
-  owner->field_2b860 = 0;
-  owner->field_2b864 = arg1;
-  owner->field_2b868 = arg2;
-  owner->field_1182a = (short)owner->field_2b858 * -8;
-  owner->field_11a72 = (short)owner->field_2b858 * -8;
-  iVar4 = CountWinConditions((int)auStack_a4);
-  arg2_00 = iVar4 * 3 + 4;
-  if ((arg3 != 0) && (iVar1 = CountWinConditions((int)auStack_a4), iVar1 < 6)) {
-    arg2_00 = iVar4 * 3 + 8;
+  editor->listScroll = 0;
+  editor->listScrollTarget = 0;
+  editor->listRows = 0;
+  editor->listRowOffset = rowOffset;
+  editor->listVisibleRows = visibleRows;
+  editor->panel117F0.originY = (short)editor->listScroll * -8;
+  editor->panel11A38.originY = (short)editor->listScroll * -8;
+  count = CountWinConditions((int)group);
+  rows = count * 3 + 4;
+  if ((forList != 0) && (value = CountWinConditions((int)group), value < 6)) {
+    rows = count * 3 + 8;
   }
-  uVar2 = owner->field_2b864 + owner->field_2b868;
-  if ((int)arg2_00 < (int)uVar2) {
-    arg2_00 = uVar2;
+  minRows = editor->listRowOffset + editor->listVisibleRows;
+  if ((int)rows < (int)minRows) {
+    rows = minRows;
   }
-  InitCanvasSurface((void *)((int)((u8 *)arg0) + 0x2578),0x1c,arg2_00);
-  FillCanvas((void *)((int)((u8 *)arg0) + 0x2578),0);
-  InitTextStringBuffer(auStack_74);
-  NNS_G2dCharCanvasInitForBG((int)auStack_8c,owner->field_257c,0x1c,arg2_00,4);
-  NNS_G2dTextCanvasInit(auStack_9c,(int)auStack_8c,((u32)target_021a0a50),0,6);
-  iVar1 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-  *(int *)((int)((u8 *)arg0) + 0x2b860) = iVar1 + 1;
-  CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar1 * 0x380,owner->field_2504,0,0x380);
-  iVar1 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-  *(int *)((int)((u8 *)arg0) + 0x2b860) = iVar1 + 1;
-  CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar1 * 0x380,owner->field_2504,0x9c00,0x380
-               );
-  iStack_b0 = 0x40;
-  iVar1 = (int)((u8 *)arg0) + 0x15510;
-  piVar8 = (int *)((int)((u8 *)arg0) + 0x2b860);
-  iVar9 = 0;
+  InitCanvasSurface((void *)AT(images[3]), 0x1c, rows);
+  FillCanvas((void *)AT(images[3]), 0);
+  InitTextStringBuffer(text);
+  NNS_G2dCharCanvasInitForBG((int)charCanvas, SURFACE_DATA(images[3]), 0x1c, rows, 4);
+  NNS_G2dTextCanvasInit(textCanvas, (int)charCanvas, ((u32)target_021a0a50), 0, 6);
+  value = *(int *)AT(listRows);
+  *(int *)AT(listRows) = value + 1;
+  COPY_ROW(value, FRAME_ROW(0));
+  value = *(int *)AT(listRows);
+  *(int *)AT(listRows) = value + 1;
+  COPY_ROW(value, FRAME_ROW(39));
+  buttonY = 0x40;
+  value = AT(ruleItemButtons);
+  rowsUsed = (int *)AT(listRows);
+  slot = 0;
   do {
-    iVar5 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-    iVar3 = DrawWinConditionGroupText(arg0,0,auStack_a4 + iVar9,(int *)0x0,0,0,'\0',(int *)0x0,(int *)0x0)
-    ;
-    if (1 < iVar3) {
-      iVar3 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-      *piVar8 = *piVar8 + 1;
-      CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar3 * 0x380,owner->field_2504,0xa000,
-                    0x380);
-      if (iVar9 == iVar4 + -1) {
-        iVar3 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-        *piVar8 = *piVar8 + 1;
-        CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar3 * 0x380,owner->field_2504,0x5c00
-                      ,0x380);
-        iVar3 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-        *piVar8 = *piVar8 + 1;
-        CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar3 * 0x380,owner->field_2504,0x6000
-                      ,0x380);
+    textRow = *(int *)AT(listRows);
+    height = DrawWinConditionGroupText(scene, 0, group + slot, 0, 0, 0, 0, 0, 0);
+    if (1 < height) {
+      height = *(int *)AT(listRows);
+      *rowsUsed = *rowsUsed + 1;
+      COPY_ROW(height, FRAME_ROW(40));
+      if (slot == count + -1) {
+        height = *(int *)AT(listRows);
+        *rowsUsed = *rowsUsed + 1;
+        COPY_ROW(height, FRAME_ROW(23));
+        height = *(int *)AT(listRows);
+        *rowsUsed = *rowsUsed + 1;
+        COPY_ROW(height, FRAME_ROW(24));
       }
       else {
-        if (arg3 == 0) {
-          iStack_b8 = 0x19;
+        if (forList == 0) {
+          divider = 0x19;
         }
         else {
-          iStack_b8 = 0x21;
+          divider = 0x21;
         }
-        iVar3 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-        *piVar8 = *piVar8 + 1;
-        CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar3 * 0x380,owner->field_2504,
-                      iStack_b8 << 10,0x380);
-        iVar3 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-        *piVar8 = *piVar8 + 1;
-        CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar3 * 0x380,owner->field_2504,
-                      (iStack_b8 + 1) * 0x400,0x380);
+        height = *(int *)AT(listRows);
+        *rowsUsed = *rowsUsed + 1;
+        COPY_ROW(height, divider << 10);
+        height = *(int *)AT(listRows);
+        *rowsUsed = *rowsUsed + 1;
+        COPY_ROW(height, FRAME_ROW(divider + 1));
       }
-      if (arg3 != 0) {
-        *(byte *)(iVar1 + 0x20) = *(byte *)(iVar1 + 0x20) & 0x7f;
-        *(short *)(iVar1 + 0x16) = (short)iStack_b0;
-        iVar1 = iVar1 + 0x170;
+      if (forList != 0) {
+        *(u8 *)(value + CONTROL(flags)) = *(u8 *)(value + CONTROL(flags)) & 0x7f /* ~CONTROL_BUSY */;
+        *(short *)(value + CONTROL(y)) = (short)buttonY;
+        value = value + CONTROL_SIZE;
       }
-      iStack_b0 = (iStack_b0 + 0x18) * 0x10000 >> 0x10;
-      DrawWinConditionGroupText(arg0,1,auStack_a4 + iVar9,(int *)auStack_9c,8,(iVar5 + 1) * 8 + 3,'\0',
-                          (int *)0x0,(int *)0x0);
+      buttonY = (buttonY + 0x18) * 0x10000 >> 0x10;
+      DrawWinConditionGroupText(scene, 1, group + slot, (int *)textCanvas, 8, (textRow + 1) * 8 + 3, 0,
+                          0, 0);
     }
-    iVar9 = iVar9 + 1;
-  } while (iVar9 < 6);
-  if (((arg3 != 0) && (iVar4 = CountWinConditions((int)auStack_a4), iVar4 < 6)) &&
-     (iVar4 = IsWinConditionsLocked(arg0), iVar4 == 0)) {
-    iVar4 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-    *(int *)((int)((u8 *)arg0) + 0x2b860) = iVar4 + 1;
-    CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar4 * 0x380,owner->field_2504,0xa000,
-                  0x380);
-    iVar4 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-    *(int *)((int)((u8 *)arg0) + 0x2b860) = iVar4 + 1;
-    CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar4 * 0x380,owner->field_2504,0xc400,
-                  0x380);
-    iVar4 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-    *(int *)((int)((u8 *)arg0) + 0x2b860) = iVar4 + 1;
-    CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar4 * 0x380,owner->field_2504,0xc800,
-                  0x380);
-    iVar4 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-    *(int *)((int)((u8 *)arg0) + 0x2b860) = iVar4 + 1;
-    CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar4 * 0x380,owner->field_2504,0xa000,
-                  0x380);
-    *(byte *)(iVar1 + 0x20) = *(byte *)(iVar1 + 0x20) & 0x7f;
-    *(short *)(iVar1 + 0x16) = (short)iStack_b0;
+    slot = slot + 1;
+  } while (slot < WIN_CONDITIONS);
+  if (((forList != 0) && (count = CountWinConditions((int)group), count < 6)) &&
+     (count = IsWinConditionsLocked(scene), count == 0)) {
+    count = *(int *)AT(listRows);
+    *(int *)AT(listRows) = count + 1;
+    COPY_ROW(count, FRAME_ROW(40));
+    count = *(int *)AT(listRows);
+    *(int *)AT(listRows) = count + 1;
+    COPY_ROW(count, FRAME_ROW(49));
+    count = *(int *)AT(listRows);
+    *(int *)AT(listRows) = count + 1;
+    COPY_ROW(count, FRAME_ROW(50));
+    count = *(int *)AT(listRows);
+    *(int *)AT(listRows) = count + 1;
+    COPY_ROW(count, FRAME_ROW(40));
+    *(u8 *)(value + CONTROL(flags)) = *(u8 *)(value + CONTROL(flags)) & 0x7f /* ~CONTROL_BUSY */;
+    *(short *)(value + CONTROL(y)) = (short)buttonY;
   }
-  while (iVar4 = *(int *)((int)((u8 *)arg0) + 0x2b860),
-        iVar4 < owner->field_2b864 + owner->field_2b868 + -2) {
-    CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar4 * 0x380,owner->field_2504,0xa000,
-                  0x380);
-    *(int *)((int)((u8 *)arg0) + 0x2b860) = *(int *)((int)((u8 *)arg0) + 0x2b860) + 1;
+  while (count = *(int *)AT(listRows),
+        count < editor->listRowOffset + editor->listVisibleRows + -2) {
+    COPY_ROW(count, FRAME_ROW(40));
+    *(int *)AT(listRows) = *(int *)AT(listRows) + 1;
   }
-  *(int *)((int)((u8 *)arg0) + 0x2b860) = *(int *)((int)((u8 *)arg0) + 0x2b860) + 1;
-  CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar4 * 0x380,owner->field_2504,0xb000,0x380
-               );
-  iVar4 = *(int *)((int)((u8 *)arg0) + 0x2b860);
-  *(int *)((int)((u8 *)arg0) + 0x2b860) = iVar4 + 1;
-  CopyClampedBufferRange((void *)((int)((u8 *)arg0) + 0x2578),iVar4 * 0x380,owner->field_2504,0,0x380);
-  FreeTextStringBuffer((int)auStack_74);
-  return;
+  *(int *)AT(listRows) = *(int *)AT(listRows) + 1;
+  COPY_ROW(count, FRAME_ROW(44));
+  count = *(int *)AT(listRows);
+  *(int *)AT(listRows) = count + 1;
+  COPY_ROW(count, FRAME_ROW(0));
+  FreeTextStringBuffer((int)text);
 }
 

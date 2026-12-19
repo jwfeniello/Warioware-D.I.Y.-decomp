@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseGlobalTransferObject main_0201d798_usa_m2c_consensus_sweep_sp2p4_this_all
 #define gMpMgr target_021a2b34

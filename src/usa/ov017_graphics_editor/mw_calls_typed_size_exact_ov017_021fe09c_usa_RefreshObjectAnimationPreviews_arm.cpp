@@ -4,7 +4,7 @@
 #define gSaveWriteRecord target_021cb850
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectSize target_02030fec
-#define InitFramePreviewCanvas target_02035d60
+#define InitObjectFrameCanvas target_02035d60
 #define DrawObjectFrameTilePreview target_021fe128
 /* NAMES END */
 typedef unsigned char u8;
@@ -15,7 +15,7 @@ extern void *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021
 extern int gGraphicsSelectorObject;   /* object shown in the animation selector */
 /* The frame count of animation (object, animation) and the size of an object. */
 int GetObjectArtFrameCount(void *, int, int), GetObjectSize(void *, int);
-void InitFramePreviewCanvas(GraphicsSurface *, int),
+void InitObjectFrameCanvas(GraphicsSurface *, int),
     DrawObjectFrameTilePreview(GraphicsWidget *, GraphicsSurface *, int, int, int);
 }
 
@@ -28,7 +28,7 @@ extern "C" void RefreshObjectAnimationPreviews(GraphicsObjectMenu *menu) {
   for (i = 0; i < 4; ++i) {
     if (GetObjectArtFrameCount(*g, gGraphicsSelectorObject, i)) {
       int size = GetObjectSize(*g, gGraphicsSelectorObject);
-      InitFramePreviewCanvas(&menu->animationPreviews[i], size);
+      InitObjectFrameCanvas(&menu->animationPreviews[i], size);
       DrawObjectFrameTilePreview(&menu->animationPreviewSprites[i], &menu->animationPreviews[i],
                                  gGraphicsSelectorObject, i, 0);
     }

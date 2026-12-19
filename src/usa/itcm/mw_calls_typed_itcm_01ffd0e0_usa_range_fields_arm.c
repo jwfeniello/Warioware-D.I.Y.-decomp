@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyMicrogameObjectVelocity itcm_01ffd0e0_usa_range_fields
 #define UpdateAttachedObjectPositions target_01ffd420

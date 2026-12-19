@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawCircleTextRowWindows main_0204647c_usa_typed
 #define GetAbsoluteX target_0200eed4

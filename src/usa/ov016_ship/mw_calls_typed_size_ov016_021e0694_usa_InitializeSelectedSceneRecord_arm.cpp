@@ -2,12 +2,12 @@
 #define ShipCreation ov016_021e0694_usa_InitializeSelectedSceneRecord
 #define gSaveManager target_021a2d24
 #define gEditLock target_021a2c24
-#define IncrementSaveCountersAndUpdate target_0202b3e8
+#define CountShippedJobGame target_0202b3e8
 #define SetControlVisibility target_0200ea20
-#define IncrementLifetimeCounterAndResetWork target_0202b318
-#define IncrementCounter06c8AndResetWork target_0202b380
-#define ComputeRecordChecksum target_0202d8dc
-#define ComputeSaveRecordChecksum target_0202d914
+#define CountShippedCreation target_0202b318
+#define CountShippedJobOrLesson target_0202b380
+#define SetCreationHeaderChecksum target_0202d8dc
+#define SetCreationBodyChecksum target_0202d914
 #define StartOwnSavingWindow target_021e07a8
 #define AdvanceLessonAndStartSavingWindow target_021e0810
 #define FinishJobAndStartSavingWindow target_021e0984
@@ -18,9 +18,9 @@ extern "C" {
 extern SceneCallback gShipCallbacks[];
 extern int gEditLock, gShipKind;
 extern u8 gSaveManager[];
-void SetControlVisibility(ShipList *, int), IncrementLifetimeCounterAndResetWork(u8 *, int),
-    IncrementCounter06c8AndResetWork(u8 *, int), IncrementSaveCountersAndUpdate(u8 *), ComputeRecordChecksum(ShipHeader *),
-    ComputeSaveRecordChecksum(ShipHeader *), StartOwnSavingWindow(ShipScreen *), AdvanceLessonAndStartSavingWindow(ShipScreen *),
+void SetControlVisibility(ShipList *, int), CountShippedCreation(u8 *, int),
+    CountShippedJobOrLesson(u8 *, int), CountShippedJobGame(u8 *), SetCreationHeaderChecksum(ShipHeader *),
+    SetCreationBodyChecksum(ShipHeader *), StartOwnSavingWindow(ShipScreen *), AdvanceLessonAndStartSavingWindow(ShipScreen *),
     FinishJobAndStartSavingWindow(ShipScreen *);
 }
 
@@ -28,7 +28,7 @@ void SetControlVisibility(ShipList *, int), IncrementLifetimeCounterAndResetWork
  * the screen, sets the saving window's `done` (SHIP_CB_SAVED), shows
  * savedList, counts the shipping in the save (own creations:
  * creationsShipped[kind], which also clears the kind's work data;
- * lessons: jobsShipped[kind]; jobs: IncrementSaveCountersAndUpdate),
+ * lessons: jobsShipped[kind]; jobs: CountShippedJobGame),
  * updates the creation's checksums and starts the saving window. */
 extern "C" void ShipCreation(ShipScreen *ship) {
   ship->base.control.flags |= SCENE_CONTROL_LOCKED;
@@ -36,17 +36,17 @@ extern "C" void ShipCreation(ShipScreen *ship) {
   SetControlVisibility(&ship->savedList, 1);
   switch (gEditLock) {
   case SHIP_EDIT_OWN:
-    IncrementLifetimeCounterAndResetWork(gSaveManager, gShipKind);
+    CountShippedCreation(gSaveManager, gShipKind);
     break;
   case SHIP_EDIT_LESSON:
-    IncrementCounter06c8AndResetWork(gSaveManager, gShipKind);
+    CountShippedJobOrLesson(gSaveManager, gShipKind);
     break;
   case SHIP_EDIT_JOB:
-    IncrementSaveCountersAndUpdate(gSaveManager);
+    CountShippedJobGame(gSaveManager);
     break;
   }
-  ComputeRecordChecksum(ship->creation);
-  ComputeSaveRecordChecksum(ship->creation);
+  SetCreationHeaderChecksum(ship->creation);
+  SetCreationBodyChecksum(ship->creation);
   switch (gEditLock) {
   case SHIP_EDIT_OWN:
     StartOwnSavingWindow(ship);

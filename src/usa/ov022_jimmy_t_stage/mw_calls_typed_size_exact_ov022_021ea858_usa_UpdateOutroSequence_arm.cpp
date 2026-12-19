@@ -1,165 +1,157 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_UpdateLevelUp ov022_021ea858_usa_UpdateOutroSequence
 #define SetControlVisibility target_0200ea20
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 #define PushShownMotionKeyframe target_0200d75c
 #define PlaySoundIfEnabled target_02005b84
-#define gScreens target_020c94f4
-#define gTouchInput target_020c97d8
 #define _s32_div_f target_020b3f68
-#define GetInputStateByte810 target_020059d8
+#define IsTouchDown target_020059d8
 #define PlaySoundEffect target_02005ba4
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define ClearMotion target_0200d814
-#define SetPrimarySceneFrame target_021eb180
-#define SetSecondarySceneFrame target_021eb1f8
+#define GetPaletteIndexForTarget target_02007eb0
+#define gTouchInput target_020c97d8
+#define JimmyTStage_ShowBottomFrame target_021eb180
+#define JimmyTStage_ShowTopFrame target_021eb1f8
 /* NAMES END */
-typedef unsigned char u8;
-typedef signed short s16;
-typedef signed int s32;
-typedef long long s64;
-
-struct StepEntry { s32 limit; s32 a; s32 b; };
+#include "wwdiy/jimmy_t_stage.h"
 
 extern "C" {
-extern u8 gScreens[];
-extern u8 gTouchInput[];
-extern u8 gPalettes[];
-extern u8 target_021ed7f0[];
-extern u8 target_02227ed8[];
-extern StepEntry target_021eb640[];
-extern StepEntry target_021eb5f0[];
-s64 _s32_div_f(s32, s32);
-s32 GetInputStateByte810(void *);
-void PlaySoundEffect(void *, s32);
-void PlaySoundEffectAlt(void *, s32);
-void PlaySoundIfEnabled(void *, s32);
-s32 GetSpriteShapeSizeIndex(s32);
-void LoadPaletteFromBuffer(void *, void *, s32);
-void SetControlVisibility(void *, s32);
-void ClearMotion(void *);
-void PushShownMotionKeyframe(void *, s32, s32, s32, s32, s32);
-void SetPrimarySceneFrame(u8 *, s32);
-void SetSecondarySceneFrame(u8 *, s32, s32, s32);
+extern u8 gJimmyTPalette[], gJimmyTAdPalette[];
+extern JimmyTStep gJimmyTLevelUpSteps[];
+/* By JimmyTStage.phone; `end` is not used here. */
+extern struct { int bottom, top, end; } gJimmyTAdSteps[];
+long long _s32_div_f(int, int);
+int IsTouchDown(void *);
+void PlaySoundEffect(u8 *, int);
+void StopSoundEffect(u8 *, int);
+void PlaySoundIfEnabled(u8 *, int);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFromBuffer(PaletteBuffer *, void *, int);
+void SetControlVisibility(StageSprite *, int);
+void ClearMotion(WidgetMotion *);
+void PushShownMotionKeyframe(WidgetMotion *, int, int, int, int, int);
 }
 
-#define G(o) (*(s32 *)(gScreens + (o)))
-#define W(o) (*(s32 *)(base + (o)))
-#define H(o) (*(s16 *)(base + (o)))
-#define B(o) (*(u8 *)(base + (o)))
-#define P(o) ((void *)(base + (o)))
-#define REM(n, d) ((s32)(_s32_div_f((n), (d)) >> 32))
+/* The division routine leaves the remainder in the high word; plain %
+ * links to another symbol than the rest of the build expects. */
+#define REMAINDER(n, d) ((int)(_s32_div_f((n), (d)) >> 32))
 
-extern "C" void JimmyTStage_UpdateLevelUp(u8 *base, s32 time)
+/* Hook updateLevelUp: the level-up screen. Jimmy dances while the logo
+ * slides in; after a fade to black an advertisement for mobile phones runs
+ * for 240 ticks ("Got Digits!" on the top screen), where every touch shows
+ * the other phone on the bottom screen with a beep; then he dances again
+ * and the logo slides out. */
+extern "C" void JimmyTStage_UpdateLevelUp(JimmyTStage *stage, int time)
 {
-    s32 t = time >> 12;
-    s32 off = 0;
-    s32 a;
-    s32 b;
-    s32 i;
-    s32 r;
+    int tick = STAGE_TICKS(time);
+    int brightness = 0;
+    int bottom;
+    int top;
+    int i;
+    int cycle;
 
-    switch (W(0x44448)) {
-    case 0:
+    /* The pictures of this step, and its fade to black. */
+    switch (stage->levelUpStep) {
+    case JIMMY_LEVEL_UP_LOGO:
         i = 0;
-        r = REM(t, 0x1e);
+        cycle = REMAINDER(tick, JIMMY_CYCLE_TICKS);
         for (; i < 4; i++) {
-            if (r <= target_021eb640[i].limit) {
-                a = target_021eb640[i].a;
-                b = target_021eb640[i].b;
+            if (cycle <= gJimmyTLevelUpSteps[i].end) {
+                bottom = gJimmyTLevelUpSteps[i].bottom;
+                top = gJimmyTLevelUpSteps[i].top;
                 break;
             }
         }
-        if (t >= 0x6e)
-            off = -((t - 0x6e) * 8);
+        if (tick >= 110)
+            brightness = -((tick - 110) * 8);
         break;
-    case 1: {
-        s32 u = t - 0x76;
-        if (GetInputStateByte810(gTouchInput) != 0) {
-            PlaySoundEffect(P(0x43fe8), 0x130);
-            switch (W(0x4444c)) {
+    case JIMMY_LEVEL_UP_AD: {
+        int elapsed = tick - JIMMY_LEVEL_UP_AD_START;
+        if (IsTouchDown(&gTouchInput) != 0) {
+            PlaySoundEffect(stage->sound, JIMMY_SOUND_PHONE);
+            switch (stage->phone) {
             case 0:
             case 1:
-                W(0x4444c) = W(0x4444c) + 1;
+                stage->phone = stage->phone + 1;
                 break;
             default:
-                W(0x4444c) = 1;
+                stage->phone = 1;
                 break;
             }
         }
-        a = target_021eb5f0[W(0x4444c)].limit;
-        b = target_021eb5f0[W(0x4444c)].a;
-        if (u >= 0xe6)
-            off = -((u - 0xe6) * 8);
+        bottom = gJimmyTAdSteps[stage->phone].bottom;
+        top = gJimmyTAdSteps[stage->phone].top;
+        if (elapsed >= 230)
+            brightness = -((elapsed - 230) * 8);
         break;
     }
-    case 2:
+    case JIMMY_LEVEL_UP_RETURN:
         i = 0;
-        r = REM(t - 0x166, 0x1e);
+        cycle = REMAINDER(tick - JIMMY_LEVEL_UP_AD_END, JIMMY_CYCLE_TICKS);
         for (; i < 4; i++) {
-            if (r <= target_021eb640[i].limit) {
-                a = target_021eb640[i].a;
-                b = target_021eb640[i].b;
+            if (cycle <= gJimmyTLevelUpSteps[i].end) {
+                bottom = gJimmyTLevelUpSteps[i].bottom;
+                top = gJimmyTLevelUpSteps[i].top;
                 break;
             }
         }
         break;
     }
 
-    switch (W(0x44448)) {
-    case 0:
-        if (t >= 0x76) {
-            W(0x44448) = 1;
-            PlaySoundIfEnabled(P(0x411c8), 0x1b7);
-            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x14), target_02227ed8, 0);
-            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x24), target_02227ed8, 0);
-            for (i = 0; i < 4; i++)
-                SetControlVisibility(base + 0x43184 + i * 0x170, 0);
-            for (i = 0; i < 3; i++)
-                SetControlVisibility(base + 0x42d34 + i * 0x170, 0);
-            SetControlVisibility(P(0x442d8), 0);
-            a = target_021eb5f0[W(0x4444c)].limit;
-            b = target_021eb5f0[W(0x4444c)].a;
+    /* On to the next step. */
+    switch (stage->levelUpStep) {
+    case JIMMY_LEVEL_UP_LOGO:
+        if (tick >= JIMMY_LEVEL_UP_AD_START) {
+            stage->levelUpStep = JIMMY_LEVEL_UP_AD;
+            PlaySoundIfEnabled(stage->play.music, JIMMY_MUSIC_AD);
+            LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_BG), gJimmyTAdPalette, 0);
+            LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_BG), gJimmyTAdPalette, 0);
+            for (i = 0; i < JIMMY_NOTES; i++)
+                SetControlVisibility(&stage->lifeNotes[i], 0);
+            for (i = 0; i < JIMMY_SCORE_DIGITS; i++)
+                SetControlVisibility(&stage->scoreDigits[i], 0);
+            SetControlVisibility(&stage->logo, 0);
+            bottom = gJimmyTAdSteps[stage->phone].bottom;
+            top = gJimmyTAdSteps[stage->phone].top;
         }
         break;
-    case 1:
-        if (t >= 0x166) {
-            W(0x44448) = 2;
-            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x14), target_021ed7f0, 0);
-            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x24), target_021ed7f0, 0);
-            for (i = 0; i < 4; i++)
-                SetControlVisibility(base + 0x43184 + i * 0x170, i < W(0x411f4));
-            for (i = 0; i < 3; i++)
-                SetControlVisibility(base + 0x42d34 + i * 0x170, 1);
-            H(0x442ec) = 0;
-            H(0x442ee) = 0;
-            ClearMotion(P(0x442fc));
-            PushShownMotionKeyframe(P(0x442fc), 0, 0xc, 0xb4, 0x7f, 0);
-            PushShownMotionKeyframe(P(0x442fc), 0x5b, 0xc, 0xb4, 0x7f, 1);
-            PushShownMotionKeyframe(P(0x442fc), 0x69, 0xc, 0x140, 0x7f, 1);
-            B(0x44304) &= ~2;
-            SetControlVisibility(P(0x442d8), 1);
-            PlaySoundEffectAlt(P(0x43fe8), 0);
-            PlaySoundIfEnabled(P(0x411c8), 0x1b8);
+    case JIMMY_LEVEL_UP_AD:
+        if (tick >= JIMMY_LEVEL_UP_AD_END) {
+            stage->levelUpStep = JIMMY_LEVEL_UP_RETURN;
+            LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_BG), gJimmyTPalette, 0);
+            LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_BG), gJimmyTPalette, 0);
+            for (i = 0; i < JIMMY_NOTES; i++)
+                SetControlVisibility(&stage->lifeNotes[i], i < stage->play.lives);
+            for (i = 0; i < JIMMY_SCORE_DIGITS; i++)
+                SetControlVisibility(&stage->scoreDigits[i], 1);
+            stage->logo.x = 0;
+            stage->logo.y = 0;
+            ClearMotion(&stage->logo.motion);
+            PushShownMotionKeyframe(&stage->logo.motion, 0, JIMMY_SEQUENCE_LOGO, 180, 127, MOTION_CURVE_HOLD);
+            PushShownMotionKeyframe(&stage->logo.motion, 91, JIMMY_SEQUENCE_LOGO, 180, 127, MOTION_CURVE_LINEAR);
+            PushShownMotionKeyframe(&stage->logo.motion, 105, JIMMY_SEQUENCE_LOGO, 320, 127, MOTION_CURVE_LINEAR);
+            stage->logo.motion.control.loop = 0;
+            SetControlVisibility(&stage->logo, 1);
+            StopSoundEffect(stage->sound, 0);
+            PlaySoundIfEnabled(stage->play.music, JIMMY_MUSIC_AD_END);
         }
         break;
-    case 2:
+    case JIMMY_LEVEL_UP_RETURN:
         break;
     }
 
-    SetPrimarySceneFrame(base, a);
-    SetSecondarySceneFrame(base, b, 1, 0);
+    JimmyTStage_ShowBottomFrame(stage, bottom);
+    JimmyTStage_ShowTopFrame(stage, top, 1, 0);
 
-    if (off > 0)
-        off = 0;
-    if (off < -16)
-        off = -16;
-    G(0x118) = 2;
-    G(0x11c) = 0x16;
-    G(0x12c) = off;
-    G(0x240) = 2;
-    G(0x244) = 0x16;
-    G(0x254) = off;
+    if (brightness > 0)
+        brightness = 0;
+    if (brightness < STAGE_BLACK)
+        brightness = STAGE_BLACK;
+    gStageDisplay.main.blendMode = DISPLAY_BLEND_BRIGHTNESS;
+    gStageDisplay.main.blend[STAGE_BLEND_TOP_LAYERS] = STAGE_LAYER_BG1 | STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
+    gStageDisplay.main.blend[STAGE_BLEND_BRIGHTNESS] = brightness;
+    gStageDisplay.sub.blendMode = DISPLAY_BLEND_BRIGHTNESS;
+    gStageDisplay.sub.blend[STAGE_BLEND_TOP_LAYERS] = STAGE_LAYER_BG1 | STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
+    gStageDisplay.sub.blend[STAGE_BLEND_BRIGHTNESS] = brightness;
 }

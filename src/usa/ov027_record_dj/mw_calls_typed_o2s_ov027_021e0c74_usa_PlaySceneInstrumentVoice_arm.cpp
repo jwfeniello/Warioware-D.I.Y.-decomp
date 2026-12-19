@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayRecordDjNote ov027_021e0c74_usa_PlaySceneInstrumentVoice
 #define SetEntryAnimation target_02011960
-#define ShiftLeft6 target_020346b8
-#define GetTempoScaledValue target_02034698
+#define GetTrackPitch target_020346b8
+#define GetTempoRatioForPitch target_02034698
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
@@ -17,10 +17,10 @@ void SetEntryAnimation(void *, int, int),
     NNS_SndArcPlayerStartSeqArcEx(void *, int, int, int, int, int), NNS_SndPlayerSetVolume(void *, int),
     SndPlayerSetTrackPan(void *, int, int), NNS_SndPlayerSetTempoRatio(void *, int),
     NNS_SndPlayerSetTrackPitch(void *, int, int);
-/* ShiftLeft6(bpm, pitch) returns pitch << 6, the track pitch of `pitch`
- * semitones; GetTempoScaledValue(bpm, pitch) the tempo ratio (256 for
- * 120 BPM) of the BPM raised by `pitch` (ApplyPitchScale). */
-int ShiftLeft6(int, int), GetTempoScaledValue(int, int);
+/* GetTrackPitch(bpm, pitch) returns pitch << 6, the track pitch of `pitch`
+ * semitones; GetTempoRatioForPitch(bpm, pitch) the tempo ratio (256 for
+ * 120 BPM) of the BPM raised by `pitch` (GetTempoForPitch). */
+int GetTrackPitch(int, int), GetTempoRatioForPitch(int, int);
 }
 
 /* Plays a note of melodic track `track` of pattern `pattern` of the record
@@ -63,8 +63,8 @@ extern "C" void PlayRecordDjNote(RecordDj *dj, int pattern,
     tempo = RECORD_DJ_UBYTE((*record)->song.tempo);
     /* Never true: the tempo is read unsigned. */
     tempo = tempo == -1 ? RECORD_DEFAULT_BPM : MUSIC_TEMPO_BPM(tempo);
-    pitchShift = ShiftLeft6(tempo, dj->pitch);
-    tempoRatio = GetTempoScaledValue(tempo, dj->pitch);
+    pitchShift = GetTrackPitch(tempo, dj->pitch);
+    tempoRatio = GetTempoRatioForPitch(tempo, dj->pitch);
     /* &dj->voices[track], computed again from the scene's address; the
      * member expression reuses the one above and compiles differently. */
     output = (u8 *)dj + RECORD_DJ_VOICES_OFFSET + track * 8;

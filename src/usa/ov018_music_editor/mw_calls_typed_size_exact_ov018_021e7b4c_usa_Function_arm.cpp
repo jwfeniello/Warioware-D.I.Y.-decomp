@@ -27,6 +27,7 @@
 #define PositionScrollWidget_021e9894 target_021e9894
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshPatternOverview target_021eac94
 #define gTouchInput target_020c97d8
 /* NAMES END */
 typedef unsigned char u8;
@@ -60,7 +61,7 @@ extern "C" void StartPanelScrollTracks(NoteEditor *);
 extern "C" void PositionScrollWidget_021e9894(NoteEditor *);
 extern "C" void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *);
 extern "C" void RefreshScoreNoteSprites(NoteEditor *);
-extern "C" void target_021eac94(NoteEditor *);
+extern "C" void RefreshPatternOverview(NoteEditor *);
 extern "C" u8 gTouchInput[]; /* touch state passed to GetTouchHistoryEntry */
 extern "C" int gMusicEditTrack;
 /* gMusicEditSong seen as an array of pattern-sized records that start at the
@@ -256,5 +257,5 @@ extern "C" void HandleScoreGridNoteTouch_021e7b4c(NoteEditor *editor, MusicWidge
     }
   }
   RefreshScoreNoteSprites(editor);
-  target_021eac94(editor);
+  RefreshPatternOverview(editor);
 }

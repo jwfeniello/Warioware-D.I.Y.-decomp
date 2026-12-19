@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetField00 target_0204f800
+#define ArrayLength target_0204f800
 #define MemCopyBytes target_020a8c44
-#define GetArrayElement target_0204f808
+#define ArrayNth target_0204f808
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,8 +10,8 @@ typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  MemCopyBytes();
-extern s32 GetField00();
-extern s32 GetArrayElement();
+extern s32 ArrayLength();
+extern s32 ArrayNth();
 extern s32 target_02056c44();
 
 s32 main_02056cd8_usa_context(void *arg0, s32 arg1) {
@@ -24,9 +23,9 @@ s32 main_02056cd8_usa_context(void *arg0, s32 arg1) {
 
     var_r4 = M2C_FIELD(arg0, s32 *, 8) + 1;
     var_r5 = 0;
-    if (var_r4 < GetField00(M2C_FIELD(arg0, s32 **, 0))) {
+    if (var_r4 < ArrayLength(M2C_FIELD(arg0, s32 **, 0))) {
 loop_1:
-        temp_r0 = (void *) GetArrayElement(M2C_FIELD(arg0, s32 **, 0), var_r4);
+        temp_r0 = (void *) ArrayNth(M2C_FIELD(arg0, s32 **, 0), var_r4);
         temp_r2 = M2C_FIELD(arg0, s32 *, 8);
         temp_r0_2 = M2C_FIELD(temp_r0, s32 *, 0x14);
         if (temp_r0_2 == temp_r2) {
@@ -38,7 +37,7 @@ loop_1:
         if (temp_r0_2 >= temp_r2) {
 block_6:
             var_r4 += 1;
-            if (var_r4 < GetField00(M2C_FIELD(arg0, s32 **, 0))) {
+            if (var_r4 < ArrayLength(M2C_FIELD(arg0, s32 **, 0))) {
                 goto loop_1;
             }
         }

@@ -5,7 +5,7 @@
 #define gSound target_020ca010
 #define PlayMusicOnce target_02005f30
 #define gNoCallback target_020bfc00
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define StartDisplayFade target_02012198
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -18,7 +18,7 @@ extern u8 target_021f0fb4[];   /* "CompanyBDojoBResult0.NCGR.P" */
 extern u8 target_021f1094[];   /* "CompanyBDojoBResult1.NCGR.P" */
 extern u8 gSound[];   /* probably the menu music player */
 extern SceneCallback gNoCallback;
-void LoadTwoResources(u8 *), LoadCharacterGraphicsFile(int, u8 *, int, int),
+void SetRomDirectory(u8 *), LoadCharacterGraphicsFile(int, u8 *, int, int),
     LoadTileResourceAt(BgLayer *, int, CompanyTilemap *),
     StartDisplayFade(SceneFade *, int, int, int, int), PlayMusicOnce(u8 *, int);
 }
@@ -34,7 +34,7 @@ void LoadTwoResources(u8 *), LoadCharacterGraphicsFile(int, u8 *, int, int),
  * on sub BG1 and main BG2 with their tilemaps (resultTilemaps[3]/[10] or
  * [4]/[11]), the matching sound, and a fade in. */
 extern "C" void ShowDojoVerdict(CompanyScene *s) {
-  LoadTwoResources(target_021f0db8);
+  SetRomDirectory(target_021f0db8);
   BgLayer *layers = gBgLayers;
   if (gCompanyDojoResult == COMPANY_DOJO_PASSED) {
     LoadCharacterGraphicsFile(TARGET_SUB_BG1, target_021f0fb4, 0, 1);

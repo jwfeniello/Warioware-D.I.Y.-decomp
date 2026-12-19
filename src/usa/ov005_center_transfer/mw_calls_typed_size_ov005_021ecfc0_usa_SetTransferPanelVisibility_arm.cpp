@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferPanelVisibility ov005_021ecfc0_usa_SetTransferPanelVisibility
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define SetTransferWidgetAnimations target_022025a8
 #define SetControlVisibility target_0200ea20
 #define SetTransferPromptEnabled target_02201bec
@@ -40,7 +40,7 @@ void SetTransferPromptEnabled(u8 *, int, int), SetTransferSlotEnabled(u8 *, int,
     SetTransferWidgetAnimations(u8 *, int), ShowTransferModePanelLayout(u8 *, int),
     HideTransferPanel(u8 *), SetTransferSelectionPreview(u8 *, int, int, int),
     MemCopyAsm(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    FocusTransferRecordEntry(u8 *, u8 *), SeekControlAnimationToEnd(u8 *),
+    FocusTransferRecordEntry(u8 *, u8 *), JumpObjectMotionToEnd(u8 *),
     target_021eda80(u8 *, int, int), SetSpriteAnimationIndex(u8 *, int),
     HideTransferPanelControls4(u8 *);
 }
@@ -74,9 +74,9 @@ extern "C" void SetTransferPanelVisibility(u8 *s, int show,
   if (show)
     FocusTransferRecordEntry(
         s, s + 0x6e74 + (target_021a2b80 + 14 + target_021a2bd0 * 3) * 0x170);
-  SeekControlAnimationToEnd((u8 *)(((Button *)(s + 0x4adc)) + 5));
-  SeekControlAnimationToEnd((u8 *)(((Button *)(s + 0x4adc)) + 6));
-  SeekControlAnimationToEnd((u8 *)(((Button *)(s + 0x4adc)) + 7));
+  JumpObjectMotionToEnd((u8 *)(((Button *)(s + 0x4adc)) + 5));
+  JumpObjectMotionToEnd((u8 *)(((Button *)(s + 0x4adc)) + 6));
+  JumpObjectMotionToEnd((u8 *)(((Button *)(s + 0x4adc)) + 7));
   target_021eda80(s, show, 1);
   u8 *button = (u8 *)(((Button *)(s + 0x6e74)) + 13);
   SetControlVisibility(button, show);

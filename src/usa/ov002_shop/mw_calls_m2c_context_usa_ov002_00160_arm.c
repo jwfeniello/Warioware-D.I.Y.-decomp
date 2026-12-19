@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetGameTotalSales ov002_021ebe58_usa_context
 #define GetGameSalesLastWeek ov002_021ebe18_usa_context
@@ -32,7 +31,7 @@ extern s32 GetBuiltinSalesLastWeek();
 
 /* Reads one of a pair of per-slot u16 stat tables of the save
  * (SaveRecord.stat*: the primary table for `table` 0, the secondary one for
- * 1, as named); 0 for other tables. SortMenuEntriesByScore passes these to
+ * 1, as named); 0 for other tables. RankShopSales passes these to
  * CollectScoredMenuEntries. */
 s32 GetGameTotalSales(s32 *save, s32 table, s32 slot, s32 extra) {
     switch (table) {

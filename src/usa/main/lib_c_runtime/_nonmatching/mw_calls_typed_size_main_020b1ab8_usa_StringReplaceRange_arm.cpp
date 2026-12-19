@@ -5,11 +5,11 @@
 #define DestroyMemberAt4_020b1f40 target_020b1f40
 #define DestroyMemberAt4_020b1f08 target_020b1f08
 #define Strlen_020ab40c target_020ab40c
-#define AllocArray target_0200285c
+#define OperatorNewArray target_0200285c
 #define Construct target_020b1764
 #define strcpy target_020ab428
 #define ThrowException target_020b67e8
-#define Alloc target_02002840
+#define OperatorNew target_02002840
 #define OperatorDelete_02002878 target_02002878
 #define StringReplaceAll target_020b1e64
 #define StringDestruct target_020b18b4
@@ -29,11 +29,11 @@ extern u8 target_020c85ac[];
 void DestroyMemberAt4_020b1f40(void);
 void DestroyMemberAt4_020b1f08(void);
 u32 Strlen_020ab40c(const char *);
-void *AllocArray(u32);
+void *OperatorNewArray(u32);
 void Construct(void *, void *, u32);
 void strcpy(char *, const char *);
 void ThrowException(void *, void *, void *);
-void *Alloc(u32);
+void *OperatorNew(u32);
 void MemCopyBytes(void *, const void *, u32);
 void MemMove(void *, const void *, u32);
 void OperatorDelete_02002878(void *);
@@ -51,7 +51,7 @@ struct StdException {
         StdException err;                                       \
         err.vtbl = target_020c8640;                             \
         u32 len_ = Strlen_020ab40c(msg);                        \
-        void *buf_ = AllocArray(len_ + 1);                 \
+        void *buf_ = OperatorNewArray(len_ + 1);                 \
         Construct(err.text, buf_, 0);                     \
         strcpy(err.text[0], msg);                      \
         err.vtbl = vt;                                          \
@@ -87,7 +87,7 @@ extern "C" u32 *StringReplaceRange(u32 *self, u32 pos, u32 n1, const char *first
         u32 need = newSize + 1;
         while (newCap < need)
             newCap = (newCap * 2 + 0xf) & ~0xfu;
-        char *buf = (char *)Alloc(newCap);
+        char *buf = (char *)OperatorNew(newCap);
         if (pos != 0)
             MemCopyBytes(buf, data, pos);
         MemMove(buf + pos, first, last - first);

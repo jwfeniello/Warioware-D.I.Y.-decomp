@@ -7,7 +7,7 @@
 #define gSaveManagerHigh target_021cad24
 #define AdvanceSequenceCounter target_02001c50
 #define UpdateSpriteImageMatrix target_0200a90c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define InterpolateQuadratic target_0200c4e8
 #define StartInterpolationReversed target_0200c558
 #define gScreens target_020c94f4
@@ -26,7 +26,7 @@ void AdvanceSequenceCounter(void *, int);
 void DrawThreadTitle(MessageBoard *, int);
 void SetControlVisibility(void *, int);
 void UpdateSpriteImageMatrix(void *);
-void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+void MoveDisplayObjectTo(void *, int, int, int, int);
 int InterpolateQuadratic(int, int, int, int, int);
 int StartInterpolationReversed(int, int, int, int, int);
 void DrawThreadPosts(MessageBoard *, int);
@@ -77,7 +77,7 @@ extern "C" void RunMessageBoardSequence(MessageBoard *board) {
           break;
         }
       }
-      MoveWidgetToAbsolutePositionAlt(&board->cursor, 120,
+      MoveDisplayObjectTo(&board->cursor, 120,
                                       (s16)(board->selectedRow * BOARD_ROW_HEIGHT + 24), 0, 4);
     }
     break;

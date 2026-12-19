@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateErrorReported main_02023a14_usa_m2c
 #define MarkLevelCommit main_020234d8_usa_m2c

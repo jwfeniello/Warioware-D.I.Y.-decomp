@@ -1,19 +1,18 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMusicArrangeScene ov013_021de808_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructMusicArrangeSceneDeleting ov013_021dea8c_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestroySoundHandle target_02005b70
 #define DestructTilemap target_02008c44
-#define DestructMenuWidget target_0203aa6c
-#define DestroySceneObject target_02045da8
-#define DestructTextPanel target_02046c20
+#define DestructKeyboard target_0203aa6c
+#define DestructMask target_02045da8
+#define DestructEventProc target_02046c20
 #define DestroyMemberAt20 target_0200cd04
-#define DestructWidget_020129c0 target_020129c0
-#define DestructWidgetBase_02012a18 target_02012a18
-#define DestructWidget_0203a420 target_0203a420
+#define DestructDisplayButton target_020129c0
+#define DestructRadioButtonContainer target_02012a18
+#define DestructSavingWindow target_0203a420
 #define DestructImageBuffer target_01ff81fc
 #define DestructSceneBase target_0203553c
 #define OperatorDelete_02002878 target_02002878
@@ -28,15 +27,15 @@ extern int target_021e3948;
 extern int target_021e38d8;
 extern int target_021e358c;
 void *DestructDisplayContainer(void *);
-void *DestructMenuWidget(void *);
-void *DestroySceneObject(void *);
-void *DestructTextPanel(void *);
+void *DestructKeyboard(void *);
+void *DestructMask(void *);
+void *DestructEventProc(void *);
 int DestroySoundHandle(void *);
 int DestroyMemberAt20(void *);
-int DestructWidget_02012898(void *);
-int DestructWidget_020129c0(void *);
-int DestructWidgetBase_02012a18(void *);
-int DestructWidget_0203a420(void *);
+int DestructSprite(void *);
+int DestructDisplayButton(void *);
+int DestructRadioButtonContainer(void *);
+int DestructSavingWindow(void *);
 void *DestructImageBuffer(void *);
 void *DestructTilemap(void *);
 void *DestructSceneBase(void *, void *);
@@ -50,33 +49,33 @@ void ReleaseSceneResources_021dffd4(void *);
     (home)->virtualBase = &target_021e3948;                                             \
     (home)->base.control.vtable = &target_021e38d8;                                     \
     ReleaseSceneResources_021dffd4(home);                                               \
-    DestructMenuWidget(&(home)->keyboard);                                              \
-    DestructTextPanel(&(home)->script);                                                 \
-    DestroySceneObject(&(home)->scriptText);                                            \
-    DestructWidget_02012898(&(home)->scriptSprite);                                     \
+    DestructKeyboard(&(home)->keyboard);                                              \
+    DestructEventProc(&(home)->script);                                                 \
+    DestructMask(&(home)->scriptText);                                            \
+    DestructSprite(&(home)->scriptSprite);                                     \
     DestroySoundHandle((home)->fade.sound);                                             \
     DestroyMemberAt20((home)->fade.motion);                                             \
-    DestructWidget_0203a420(&(home)->savingWindow);                                     \
-    DestroyArray((home)->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestructSavingWindow(&(home)->savingWindow);                                     \
+    DestroyArray((home)->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->patternList);                                  \
-    DestroyArray((home)->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestroyArray((home)->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->timeList);                                     \
-    DestroyArray((home)->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestroyArray((home)->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->topList);                                      \
-    DestroyArray(&(home)->nameButton, 1, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestroyArray(&(home)->nameButton, 1, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->nameList);                                     \
-    DestroyArray((home)->editButtons, 2, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestroyArray((home)->editButtons, 2, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->editList);                                     \
-    DestroyArray(&(home)->makeButton, 1, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestroyArray(&(home)->makeButton, 1, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->makeList);                                     \
-    DestroyArray((home)->titleSprites, 2, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestroyArray((home)->titleSprites, 2, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->titleList);                                    \
-    DestroyArray((home)->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestroyArray((home)->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->barList);                                      \
-    DestroyArray((home)->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite), DestructWidget_02012898); \
+    DestroyArray((home)->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite), DestructSprite); \
     DestructDisplayContainer(&(home)->menuList);                                     \
-    DestroyArray((home)->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab), DestructWidget_020129c0); \
-    DestructWidgetBase_02012a18(&(home)->pageTabGroup);                                 \
+    DestroyArray((home)->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab), DestructDisplayButton); \
+    DestructRadioButtonContainer(&(home)->pageTabGroup);                                 \
     DestroySoundHandle(&(home)->sound2580);                                             \
     DestroySoundHandle(&(home)->effectSound);                                           \
     DestroySoundHandle(&(home)->rhythmSound);                                           \

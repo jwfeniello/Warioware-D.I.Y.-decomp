@@ -13,7 +13,7 @@
 #define MI_CpuFill8 target_0209561c
 #define CreateObjectAnimation target_0202ed94
 #define GetSavedArtRate target_0202e5f0
-#define SetAnimationSlotByte target_0202e5d4
+#define SetSavedArtRate target_0202e5d4
 #define AppendAnimationFrame target_0202eed8
 /* NAMES END */
 typedef unsigned char u8;
@@ -32,7 +32,7 @@ extern "C" void MI_CpuFill8(void *, int, u32);
 extern "C" int GetObjectArtFrameCount(u8 *, int, int);
 extern "C" int CreateObjectAnimation(u8 *, int, int);
 extern "C" int GetSavedArtRate(u8 *, int, ...);
-extern "C" void SetAnimationSlotByte(u8 *, int, int);
+extern "C" void SetSavedArtRate(u8 *, int, int);
 extern "C" void MemCopy32(const void *, void *, u32);
 extern "C" int AppendAnimationFrame(u8 *, int, int);
 
@@ -85,7 +85,7 @@ extern "C" int ImportObjectAnimations(u8 *dst, u8 *src, int srcIdx,
       continue;
     if (CreateObjectAnimation(dst, dstIdx, i) == 0)
       continue;
-    SetAnimationSlotByte(dRec, i, GetSavedArtRate(sRec, i, dst + 0xb104));
+    SetSavedArtRate(dRec, i, GetSavedArtRate(sRec, i, dst + 0xb104));
     MemCopyAsm(sRec + 0x1b + i * 0x1c, dRec + 0x1b + i * 0x1c, 0x13);
     u8 *sCh = src + srcIdx * 0x88 + i * 0x1c;
     u8 *dCh = dst + dstIdx * 0x88 + i * 0x1c;

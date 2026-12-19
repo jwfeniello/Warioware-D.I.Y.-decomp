@@ -4,10 +4,10 @@
 #define GetThemeStageIndex target_021ec6dc
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetPromptLayout target_02038880
 #define ShowPromptPair target_0203812c
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
@@ -27,12 +27,12 @@ extern ControlCallback gNoCallback;
 extern int gShopSlot;
 extern u8 gMessageBank[], gSaveStageThemes[];
 int GetThemeStageIndex(ShopScene *, int), GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int),
+void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
     SetPromptLayout(ShopScene *, int, int, int, int, int, int, int, int, BgLayer *, int,
                              int, int, int, int, int, int),
     ShowPromptPair(ShopScene *, SceneList *, ControlCallback, ControlCallback,
                                    ControlCallback, ControlCallback),
-    MoveControlToControl(MenuSprite *, MenuSprite *);
+    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *);
 }
 
 /* Press callback of the stage plate's "Change Design" button (steps 80 and
@@ -47,7 +47,7 @@ extern "C" void OpenStageThemeDialog(ShopScene *scene, int button) {
       ((ShopFlag2Bits *)&scene->flags2)->lastStages) {
     int isThemeStage = GetThemeStageIndex(scene, gShopSlot) != -1;
     if (isThemeStage) {
-      ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+      ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
       SetPromptLayout(scene, 6, 4, 20, 13, 9, 7, 14, 6, &scene->windowTilemap,
                                GetMessageString(gMessageBank, SHOP_MSG_CHANGE_DESIGN), 0x300, 0,
                                1, 2, MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND);
@@ -56,7 +56,7 @@ extern "C" void OpenStageThemeDialog(ShopScene *scene, int button) {
                                      gNoCallback, gNoCallback, gNoCallback);
       u8 theme = gSaveStageThemes[GetThemeStageIndex(scene, gShopSlot)];
       scene->dialogSprites[5].id = theme;
-      MoveControlToControl(&scene->dialogSprites[5], &scene->dialogSprites[theme]);
+      PlaceDisplayObjectAt(&scene->dialogSprites[5], &scene->dialogSprites[theme]);
     }
   }
 }

@@ -1,33 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_IsSessionIntroDone ov024_021eeca4_usa_AdvanceSceneLayers
-#define SelectPrimaryResource target_021ef100
-#define SetPrimarySceneVariant target_021ef200
-#define SelectLowerBackgroundLayer target_021ef180
-#define UpdateLowerBackgroundLayer target_021ef2e0
-#define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
+#define SetOrbulonMainBg1 target_021ef100
+#define SetOrbulonMainBg2 target_021ef200
+#define SetOrbulonSubBg1 target_021ef180
+#define SetOrbulonSubBg2 target_021ef2e0
+#define ScrollOrbulonSky target_021ef5f8
 /* NAMES END */
+#include "wwdiy/orbulon_stage.h"
 
-typedef unsigned char u8;
-struct LayerStep {
-  int end, layer1, layer2, layer3, layer4;
-};
-extern "C" {
-extern LayerStep target_021efe58[];
-void SelectPrimaryResource(u8 *, int), SetPrimarySceneVariant(u8 *, int),
-    SelectLowerBackgroundLayer(u8 *, int), UpdateLowerBackgroundLayer(u8 *, int),
-    UpdateSceneScrollOffset_021ef5f8(u8 *, int);
-}
-extern "C" int OrbulonStage_IsSessionIntroDone(u8 *scene, int time) {
-  int frame = time >> 12;
-  for (int i = 0; i < 15; i++) {
-    if (frame <= target_021efe58[i].end) {
-      SelectPrimaryResource(scene, target_021efe58[i].layer1);
-      SetPrimarySceneVariant(scene, target_021efe58[i].layer2);
-      SelectLowerBackgroundLayer(scene, target_021efe58[i].layer3);
-      UpdateLowerBackgroundLayer(scene, target_021efe58[i].layer4);
-      UpdateSceneScrollOffset_021ef5f8(scene, 1);
+// Every frame of the opening before a session: the column of smoke rises
+// behind the rocket and sinks again. True after 240 ticks.
+extern "C" int OrbulonStage_IsSessionIntroDone(OrbulonStage *stage, int time) {
+  int ticks = STAGE_TICKS(time);
+  for (int i = 0; i < ORBULON_SESSION_STEPS; i++) {
+    if (ticks <= gOrbulonSessionScenery[i].end) {
+      SetOrbulonMainBg1(stage, gOrbulonSessionScenery[i].mainBg1);
+      SetOrbulonMainBg2(stage, gOrbulonSessionScenery[i].mainBg2);
+      SetOrbulonSubBg1(stage, gOrbulonSessionScenery[i].subBg1);
+      SetOrbulonSubBg2(stage, gOrbulonSessionScenery[i].subBg2);
+      ScrollOrbulonSky(stage, 1);
       break;
     }
   }
-  return frame >= 240;
+  return ticks >= 240;
 }

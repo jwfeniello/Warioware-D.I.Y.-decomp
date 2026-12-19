@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gsifree target_0205122c
-#define CreateDynamicArray target_0204f760
-#define FreeEntryListWithCallbacks target_0204f7b8
+#define ArrayNew target_0204f760
+#define ArrayFree target_0204f7b8
 #define gsimalloc target_020511fc
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,11 +10,11 @@ typedef short s16;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- FreeEntryListWithCallbacks();
+ ArrayFree();
  gsifree();
  target_02056620();
 s16 gsimalloc();
-s32 CreateDynamicArray();
+s32 ArrayNew();
 void target_020551f0();
 void target_020551f4();
 
@@ -28,16 +27,16 @@ s16 main_0205508c_usa_m2c_register(void) {
     if (var_r4 == 0) {
         return 0;
     }
-    temp_r0 = CreateDynamicArray(0x18, 0x20, target_020551f0);
+    temp_r0 = ArrayNew(0x18, 0x20, target_020551f0);
     M2C_FIELD(var_r4, s32 *, 0) = temp_r0;
     if (temp_r0 == 0) {
         gsifree(var_r4);
         return 0;
     }
-    temp_r0_2 = CreateDynamicArray(0x18, 0x10, target_020551f4);
+    temp_r0_2 = ArrayNew(0x18, 0x10, target_020551f4);
     M2C_FIELD(var_r4, s32 *, 4) = temp_r0_2;
     if (temp_r0_2 == 0) {
-        FreeEntryListWithCallbacks(M2C_FIELD(var_r4, s32 *, 0));
+        ArrayFree(M2C_FIELD(var_r4, s32 *, 0));
         gsifree(var_r4);
         return 0;
     }

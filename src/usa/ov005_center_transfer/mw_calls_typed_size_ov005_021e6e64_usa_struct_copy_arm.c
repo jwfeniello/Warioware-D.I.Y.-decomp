@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckTransferDoneAndRestore ov005_021e6e64_usa_struct_copy
 #define CheckTransferDoneAndFlag target_021fffb4_a1

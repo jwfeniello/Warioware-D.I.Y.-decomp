@@ -106,7 +106,7 @@ SCENE_CHECK(sizeof(ScreenSettings) == 0x128);
 #define SCREEN_WINDOW_BOTTOM 3
 
 /* gPalettes: four palette buffers, [screen * 2 + (OBJ ? 1 : 0)]
- * (GetSpriteShapeSizeIndex turns VRAM target flags into the index:
+ * (GetPaletteIndexForTarget turns VRAM target flags into the index:
  * main BG 0, sub BG 2). Colour 0 of a BG palette is the backdrop. */
 typedef struct PaletteBuffer {
     int unknown0;
@@ -202,11 +202,11 @@ enum SceneStep {
      * (MENU_SCENE_STEP_CLOSE_SINGLE_ALT in wwdiy/menu_ui.h). */
     SCENE_STEP_CLOSE_SINGLE_ALT = 7,
     SCENE_STEP_PRESS_SECOND = 9,         /* 020360ac: button 2 */
-    SCENE_STEP_BG_SCROLL_1E4 = 12,       /* 0200fbd8 SetBgScrollFromWidget1E4 */
+    SCENE_STEP_BG_SCROLL_1E4 = 12,       /* 0200fbd8 ScrollSubBg1WithObject */
     SCENE_STEP_DRAW_BAR_TEXT = 13,       /* 0203724c DrawMessageBarText */
     SCENE_STEP_PRESS_FIRST = 20,         /* 02036050: button 1 */
-    SCENE_STEP_BG_SCROLL_C4 = 21,        /* 0200fba4 SetBgScrollFromWidgetC4 */
-    SCENE_STEP_BG_SCROLL_1EC = 24,       /* 0200fc0c SetBgScrollFromWidget1EC */
+    SCENE_STEP_BG_SCROLL_C4 = 21,        /* 0200fba4 ScrollMainBg2WithObject */
+    SCENE_STEP_BG_SCROLL_1EC = 24,       /* 0200fc0c ScrollSubBg2WithObject */
     SCENE_STEP_OPEN_CHOICE_2 = 25,       /* 02036574: buttons 2 and 3 */
     SCENE_STEP_OPEN_SINGLE_B = 26,       /* 02036f60: button 6 */
     SCENE_STEP_OPEN_PLAIN = 29,          /* 02037090: no buttons */
@@ -214,7 +214,7 @@ enum SceneStep {
     SCENE_STEP_OPEN_CHOICE_3 = 32,       /* 020366d8: buttons 2, 3 and 4 */
     SCENE_STEP_OPEN_PAIR = 34,           /* 02036278: buttons 0 and 1 */
     SCENE_STEP_CLOSE_CHOICE_SECOND = 35, /* 02036af0: then onSecond */
-    SCENE_STEP_REFRESH_TILES = 36,       /* 020373f0 RefreshTilesIfLoaded */
+    SCENE_STEP_REFRESH_TILES = 36,       /* 020373f0 ClearPendingBarText */
     SCENE_STEP_CLOSE_CHOICE_THIRD = 37,  /* 02036c98: then onThird */
     SCENE_STEP_CLOSE_CHOICE_FIRST = 38,  /* 02036948: then onFirst */
     SCENE_STEP_CLOSE_SINGLE = 39,        /* 02036e94: then onClose */
@@ -270,7 +270,7 @@ SCENE_FIELD(SceneWidget, callbackA4, 0xA4);
 SCENE_FIELD(SceneWidget, done, 0xB4);
 SCENE_CHECK(sizeof(SceneWidget) == 0xC8);
 
-/* The 0xD8-byte widget list (ConstructMenuControlBaseB,
+/* The 0xD8-byte widget list (ConstructDisplayContainerB,
  * DestructDisplayContainer): it draws and updates the controls attached
  * to it (AddDisplayChild). Its virtual slot 9 releases them. */
 typedef struct SceneList {
@@ -298,7 +298,7 @@ SCENE_FIELD(SceneList, sound, 0xC0);
 SCENE_CHECK(sizeof(SceneList) == 0xD8);
 
 /* The 0x170-byte sprite widget (ConstructSpriteB,
- * DestructWidget_02012898), PlayWidget in wwdiy/microgame_play.h. */
+ * DestructSprite), PlayWidget in wwdiy/microgame_play.h. */
 typedef struct SceneSprite {
     void *vtable;
     unsigned char pad4[0x14 - 0x4];
@@ -355,14 +355,14 @@ typedef struct SceneTextCanvas {
 } SceneTextCanvas;
 SCENE_CHECK(sizeof(SceneTextCanvas) == 0x10);
 
-/* Two files loaded together: LoadAndRegisterPaletteFile stores its result
- * in `palette` and returns the file's heap block, LoadAndRegisterTextureFile
+/* Two files loaded together: LoadCellBankFile stores its result
+ * in `palette` and returns the file's heap block, LoadAnimationBankFile
  * likewise for `characters`; widgets take the pair in SetSpriteAnimParams
  * (PlaySpriteSet in wwdiy/microgame_play.h). */
 typedef struct SceneSpriteSet {
     void *files[2];                /* +0x0 heap blocks, freed by DestroySceneWidgetResources */
-    int palette;                   /* +0x8 */
-    int characters;                /* +0xC */
+    int cells;                   /* +0x8 */
+    int animations;                /* +0xC */
 } SceneSpriteSet;
 SCENE_CHECK(sizeof(SceneSpriteSet) == 0x10);
 
@@ -480,7 +480,7 @@ typedef struct SceneBase {
     void *manager;
     unsigned char pad14[0x38 - 0x14];
     /* 0x0038 the scene's control: a second base class (a widget list, vtable
-     * data_020c19f8, ConstructMenuControlBase). `receiver` points here, and
+     * data_020c19f8, ConstructDisplayContainer). `receiver` points here, and
      * the scene's widgets are attached to it. */
     SceneList control;
     SceneSpriteSet sprites;        /* 0x0110 the prompt buttons' sprites */

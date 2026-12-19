@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScrollMainMenuPicture ov001_021dfa00_usa_record_copies
 #define gNoCallback target_020bfc00

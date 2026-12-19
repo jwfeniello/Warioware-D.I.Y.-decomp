@@ -48,6 +48,7 @@ GAME_OBJECT_RECORD_SIZE = 0x88
 GAME_SONG = 0xB95A
 GAME_RULES = 0xBB89
 GAME_WIN_CONDITIONS = 0xE5B9
+GAME_COMMAND = 0xE5DD
 GAME_OBJECT_ORDER = 0xE5F6
 GAME_LENGTH_SETTING = 0xE605
 GAME_LOCKED = 0xE615
@@ -389,6 +390,7 @@ def dump_game(d, folder, palette, lines):
     def obj(i):
         return f'"{names[i]}"' if 0 <= i < 15 else f'object {i}'
 
+    lines.append(f'Command:     {text(d[GAME_COMMAND:GAME_COMMAND + 25])}')
     length = d[GAME_LENGTH_SETTING]
     lines.append(f'Length:      {["short (32 steps)", "long (64 steps)", "untimed"][length] if length < 3 else length}')
     lines.append(f'Rules lock:  {"locked" if d[GAME_LOCKED] else "no"}')

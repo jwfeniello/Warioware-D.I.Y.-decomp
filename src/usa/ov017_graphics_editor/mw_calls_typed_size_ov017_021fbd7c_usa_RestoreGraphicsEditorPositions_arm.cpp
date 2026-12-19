@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpObjectNameEditor ov017_021fbd7c_usa_RestoreGraphicsEditorPositions
-#define EnableButtonAndRefresh target_0200e47c
+#define JumpObjectMotionToStart target_0200e47c
 #define SetScrollValueBottom_021fb984 target_021fb984
 #define RestoreFrameEditorPanel_021fd548 target_021fd548
 #define SetObjectNameLabelsActive target_021fefa4
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
-void SetScrollValueBottom_021fb984(GraphicsTextEditor *, int), EnableButtonAndRefresh(GraphicsWidget *),
+void SetScrollValueBottom_021fb984(GraphicsTextEditor *, int), JumpObjectMotionToStart(GraphicsWidget *),
     RestoreFrameEditorPanel_021fd548(GraphicsObjectMenu *),
     SetObjectNameLabelsActive(GraphicsObjectMenu *, int);
 }
@@ -27,8 +27,8 @@ void SetScrollValueBottom_021fb984(GraphicsTextEditor *, int), EnableButtonAndRe
 extern "C" void SetUpObjectNameEditor(GraphicsObjectMenu *menu) {
   menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
   SetScrollValueBottom_021fb984(&menu->nameEditor, 2);
-  EnableButtonAndRefresh(&menu->nameEditor.buttons[0]);
-  EnableButtonAndRefresh(&menu->nameEditor.buttons[1]);
+  JumpObjectMotionToStart(&menu->nameEditor.buttons[0]);
+  JumpObjectMotionToStart(&menu->nameEditor.buttons[1]);
   {
     MemberCallbackRecord p = {target_02205524[CALLBACK_COMMIT_NAME].functionAddress,
                               target_02205524[CALLBACK_COMMIT_NAME].encodedThisAdjustment - 112};

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadObjCharFile main_0200aff0_usa_lines
 #define FreeHeapLocked target_0200274c

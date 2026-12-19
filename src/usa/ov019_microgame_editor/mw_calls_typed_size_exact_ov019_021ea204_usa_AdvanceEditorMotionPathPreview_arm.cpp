@@ -53,7 +53,7 @@ void SubmitMicrogameObjectPosition(MicrogameRuntime *p, s32 object, s32 art, int
 extern "C" void AdvanceEditorMotionPathPreview(MicrogameEditor *editor)
 {
     switch (editor->state.current) {
-    case 39: {
+    case EDITOR_GO_DIRECTION: {
         int i = (u16)(editor->angle * 0x2000 + 0xc000) >> 4;
         editor->previewX += (COS(i) * 0x1800) / 4096;
         editor->previewY += (SIN(i) * 0x1800) / 4096;
@@ -61,7 +61,7 @@ extern "C" void AdvanceEditorMotionPathPreview(MicrogameEditor *editor)
         PLACE();
         break;
     }
-    case 40: {
+    case EDITOR_GO_SPEED: {
         u8 *action = (u8 *)&editor->editingRule.actions[editor->actionIndex];
         s32 speed = gPreviewMoveSteps[editor->chosenSpeed];
         if (ClampUnsigned_021e389c(ReadRuleBits(action, DIRECTION_MODE_BIT, 2), 0, 2) == DIRECTION_NONE) {
@@ -74,12 +74,12 @@ extern "C" void AdvanceEditorMotionPathPreview(MicrogameEditor *editor)
         PLACE();
         break;
     }
-    case 52:
+    case EDITOR_ROAM_SPEED:
         target_01ffc2e4(&editor->runtime, editor->object);
         ApplyMicrogameObjectVelocity(&editor->runtime, editor->object);
         SubmitMicrogameObjectPosition(&editor->runtime, editor->object, editor->previewArt, 0);
         break;
-    case 55: {
+    case EDITOR_TARGET_SPEED: {
         s32 speed = gPreviewMoveSteps[editor->chosenSpeed];
         editor->previewX += (speed * COS(editor->angle >> 4)) / 4096;
         editor->previewY += (speed * SIN(editor->angle >> 4)) / 4096;

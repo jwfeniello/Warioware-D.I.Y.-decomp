@@ -31,7 +31,7 @@ extern "C" void DC_FlushRange(void *, u32);
 
 // The struct and method names below are part of the link names of the
 // calls (C++ mangling), so they stay as generated.
-// data_020c1acc: the resources LoadTwoResources (0x0200136c) loads.
+// data_020c1acc: the resources SetRomDirectory (0x0200136c) loads.
 struct Object_020c1acc {
     void method_0200136c();
 };

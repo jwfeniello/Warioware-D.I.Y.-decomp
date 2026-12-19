@@ -3,6 +3,7 @@
 #define InitCanvasFilledRectangle target_02013ba0
 #define gMessageBank target_021a2760
 #define gGraphicsEditFrame target_021a2c88
+#define gPaintScreenCallbacks target_02202600
 #define GetCanvasClearColor target_021f5de8
 #define GetMessageString target_0200c3cc
 #define SaveCanvasUndoSnapshot target_021f1a80
@@ -19,7 +20,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
 extern int gGraphicsEditFrame; /* frame being edited */
-extern MemberCallbackRecord target_02202600[]; /* the callback table */
+extern MemberCallbackRecord gPaintScreenCallbacks[]; /* the callback table */
 int GetCanvasClearColor(GraphicsEditor *);
 u8 *GetMessageString(u8 *, int);
 void SaveCanvasUndoSnapshot(GraphicsEditor *),
@@ -44,7 +45,7 @@ extern "C" void ClearGraphicsSelection(GraphicsEditor *editor) {
     InitCanvasFilledRectangle(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
                            editor->rectX0, editor->rectY0, editor->rectX1, editor->rectY1,
                            GetCanvasClearColor(editor));
-    MemberCallbackRecord cb = target_02202600[CALLBACK_LINE_FILL_STEP];
+    MemberCallbackRecord cb = gPaintScreenCallbacks[CALLBACK_LINE_FILL_STEP];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&editor->updateCallback = cb;
     editor->selectionOptionButtons[0].widget.active = 1;

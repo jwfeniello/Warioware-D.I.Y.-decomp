@@ -6,7 +6,7 @@
 #define gTouchInput target_020c97d8
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define InitTempoTiming target_020346e8
 #define StopRecordPlayback target_021e3714
 #define StopRecordVoices target_021e2bb4
@@ -15,7 +15,7 @@
 #define LoadPlaylistRecord target_021e2be8
 #define DrawRecordCardLabels target_021e30b0
 #define SetRecordBeatSpeed target_021e40bc
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -28,7 +28,7 @@ extern "C" void PlaySoundEffect(void *, int);
 extern "C" void SetEntryAnimation(void *, int, int);
 extern "C" int GetAbsoluteX(RecordSprite *);
 extern "C" int GetAbsoluteY(RecordSprite *);
-extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+extern "C" void MoveDisplayObjectTo(void *, int, int, int, int);
 extern "C" void InitTempoTiming(MusicTiming *, int);
 extern "C" void StopRecordPlayback(RecordPlayer *);
 extern "C" void StopRecordVoices(RecordPlayer *);
@@ -37,7 +37,7 @@ extern "C" void BuildRecordPlayOrder(RecordPlayer *, int);
 extern "C" int LoadPlaylistRecord(RecordPlayer *, int);
 extern "C" void DrawRecordCardLabels(RecordPlayer *);
 extern "C" void SetRecordBeatSpeed(RecordPlayer *);
-extern "C" void SetControlPositionAndRefresh(void *, int, s16);
+extern "C" void PlaceDisplayObject(void *, int, s16);
 extern "C" u16 *GetTouchPosition(void *);
 extern "C" SceneCallback gRecordPlayerCallbacks[];
 extern "C" u8 gTouchInput[];
@@ -65,7 +65,7 @@ extern "C" void SelectRecordBank(RecordPlayer *player, RecordSprite *tab) {
     SetEntryAnimation(&player->banks[RECORD_BANK_CURSOR], 0, 1);
   int x = GetAbsoluteX(tab);
   int y = GetAbsoluteY(tab);
-  MoveWidgetToAbsolutePositionAlt(&player->banks[RECORD_BANK_CURSOR], x, y, 8, 4);
+  MoveDisplayObjectTo(&player->banks[RECORD_BANK_CURSOR], x, y, 8, 4);
   InitTempoTiming(&player->timing, 0);
   StopRecordPlayback(player);
   StopRecordVoices(player);
@@ -104,7 +104,7 @@ extern "C" void SelectRecordBank(RecordPlayer *player, RecordSprite *tab) {
   }
   int scroll = player->scroll;
   int row = player->order[player->current];
-  SetControlPositionAndRefresh(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
+  PlaceDisplayObject(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
                   (s16)((row - scroll / RECORD_ROW_HEIGHT) * RECORD_ROW_HEIGHT + RECORD_LIST_TOP -
                         scroll % RECORD_ROW_HEIGHT));
   if (idx != RECORD_BANK_ALL) {

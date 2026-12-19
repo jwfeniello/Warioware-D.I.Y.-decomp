@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitCanvasSurface itcm_01ff82f0_usa_ast
 #define AllocWithFlags target_02002730

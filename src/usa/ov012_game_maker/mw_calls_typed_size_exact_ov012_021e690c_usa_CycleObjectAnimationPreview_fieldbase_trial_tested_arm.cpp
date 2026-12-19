@@ -2,6 +2,7 @@
 #define CycleObjectAnimationPreview ov012_021e690c_usa_CycleObjectAnimationPreview_v0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gSaveManagerHigh target_021cad24
+#define gTypeInfoCDisplayObject target_020c0544
 #define DynamicCast target_020b6384
 #define GetObjectFrameTiles_02031498 target_02031498
 #define GetObjectArtFrameCount target_02031458
@@ -15,7 +16,7 @@ extern "C" {
 extern u8 gSaveManagerHigh[];
 /* RTTI descriptors: the control's class and the sprite class it is cast
  * to. */
-extern u8 target_020c0544[], target_020c0588[];
+extern u8 gTypeInfoCDisplayObject[], target_020c0588[];
 extern int gMakerObject;
 u8 *DynamicCast(u8 *object, u8 *fromType, u8 *toType, int);
 u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int animation, int frame);
@@ -37,7 +38,7 @@ void WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles),
 extern "C" void CycleObjectAnimationPreview(MicrogameMaker *scene, MakerWidget *preview) {
   MakerWidget *control = preview;
   if (control)
-    control = (MakerWidget *)DynamicCast((u8 *)control, target_020c0544, target_020c0588, -1);
+    control = (MakerWidget *)DynamicCast((u8 *)control, gTypeInfoCDisplayObject, target_020c0588, -1);
   if (!control)
     return;
   u8 **game = (u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET);

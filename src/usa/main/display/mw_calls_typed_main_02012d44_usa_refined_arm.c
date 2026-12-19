@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetCanvasPixelAddress main_02012d44_usa_refined
 #define Get8bppTiledPixelAddress target_02012d9c

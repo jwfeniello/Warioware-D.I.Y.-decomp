@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyDisplayLayout main_0200e4c8_usa_stack_layout
 #define SetMotionOffset target_0200e560

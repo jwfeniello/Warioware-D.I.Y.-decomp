@@ -14,6 +14,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define DrawSelectionFrame target_021f2d0c
 #define gGraphicsEditTarget target_021a2c94
+#define gPaintScreenCallbacks target_02202600
 #define DrawScaledTileMask target_01ff8f88
 #define MapTileLayerToBg target_020169b0
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
@@ -70,7 +71,7 @@ extern s32 gGraphicsPartHeight; /* part edits: height in tiles */
 extern s32 gGraphicsPartX; /* part edits: source x in tiles */
 extern s32 gGraphicsPartWidth; /* part edits: width in tiles */
 extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
-extern u8 target_02202600[]; /* member function pointer table */
+extern u8 gPaintScreenCallbacks[]; /* member function pointer table */
 void DestructImageBuffer(void *p);
 void ConstructImageBuffer(void *p);
 void InitCanvasSurface(void *p, s32 w, s32 h);
@@ -87,7 +88,7 @@ void SetZoomLevelIcon(GraphicsEditor *editor);
 
 /* Entry `offset` of the member function pointer table, with the this
  * adjustment lowered by 0x70. */
-#define TABLE_WORD(offset) (*(s32 *)(target_02202600 + (offset)))
+#define TABLE_WORD(offset) (*(s32 *)(gPaintScreenCallbacks + (offset)))
 /* Copied as a two-word array: copying a GraphicsCallback makes the C++
  * compiler emit an assignment operator. */
 struct CallbackWords { s32 word[2]; };

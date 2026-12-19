@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferMode1 ov005_021e8638_usa_angr
 #define ShowTransferChoiceMessage target_021e8788

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetEntryAnimation target_02011960
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define DrawComicPanelPreview target_021e1e3c
 #define RefreshComicPanelButtons target_021e1b2c
 #define UpdateComicGuidePose target_021e1ad0
@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gComicImporting;
 extern int gComicSelectedPanel;
-void SetEntryAnimation(MenuSprite *, int, int), MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int),
+void SetEntryAnimation(MenuSprite *, int, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
     DrawComicPanelPreview(ComicHome *), RefreshComicPanelButtons(ComicHome *), UpdateComicGuidePose(ComicHome *);
 }
 
@@ -25,7 +25,7 @@ extern "C" void ov014_021e1c78_usa_SelectRecordTabItem(ComicHome *home, int pane
     for (int i = 0; i < COMIC_HOME_PANELS; i++)
       SetEntryAnimation(&home->panelSprites[COMIC_MARK + i], 0, 0);
     gComicSelectedPanel = panel;
-    MoveSpriteToObjectPos(&home->panelSprites[COMIC_CURSOR], &home->panelSprites[panel], 8, 4);
+    MoveDisplayObjectToObject(&home->panelSprites[COMIC_CURSOR], &home->panelSprites[panel], 8, 4);
     SetEntryAnimation(&home->panelSprites[COMIC_MARK + panel], 1, 0);
     if (home->copySource == -1) {
       DrawComicPanelPreview(home);
@@ -36,7 +36,7 @@ extern "C" void ov014_021e1c78_usa_SelectRecordTabItem(ComicHome *home, int pane
     for (int i = 0; i < COMIC_HOME_PANELS; i++)
       SetEntryAnimation(&home->importSprites[COMIC_MARK + i], 0, 0);
     home->importSprites[COMIC_CURSOR].id = panel;
-    MoveSpriteToObjectPos(&home->importSprites[COMIC_CURSOR], &home->importSprites[panel], 8, 4);
+    MoveDisplayObjectToObject(&home->importSprites[COMIC_CURSOR], &home->importSprites[panel], 8, 4);
     SetEntryAnimation(&home->importSprites[COMIC_MARK + panel], 1, 0);
     DrawComicPanelPreview(home);
   }

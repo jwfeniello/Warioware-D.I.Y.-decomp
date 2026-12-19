@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QueuePeerStateRecords main_0201bb20_usa_unsigned_bounds
 #define EnqueueChannelRecord target_0201b9c4

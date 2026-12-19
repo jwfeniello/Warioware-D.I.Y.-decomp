@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetScrollOffsetsFromControl ov004_021e9858_usa_context
 #define SetBgScrollFromControlPos ov004_021e97e8_usa_context
@@ -9,11 +8,11 @@
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 #define RequestSceneMode target_02002298
-#define SaveWidgetPositionAndReset target_0200ee98
+#define MoveMotionIntoPosition target_0200ee98
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
 #define gEditLock target_021a2c24
-#define LoadSaveRecordToBuffer target_0202be60
+#define LoadWholeCreation target_0202be60
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -23,8 +22,8 @@ typedef unsigned char u8;
 
 /* Declared without parameters, as the matched code was built. */
 void RequestSceneMode();
-void SaveWidgetPositionAndReset();
-void LoadSaveRecordToBuffer();
+void MoveMotionIntoPosition();
+void LoadWholeCreation();
 extern int gSaveManager;
 extern int gSaveManagerHigh;             /* gSaveManager + 0x28000 */
 extern s16 gCompanyEntry;
@@ -65,7 +64,7 @@ void SetBgScrollFromControlPos(CompanyScene *scene, s32 control) {
 void OpenTechniqueGame(CompanyScene *scene) {
     gCompanyRoom = COMPANY_ROOM_RESULT;
     *(s32 **)((u8 *)&gSaveManagerHigh + SAVE_WRITE_RECORD_HIGH) = &target_021b5d24;
-    LoadSaveRecordToBuffer((s32) &gSaveManager, &target_021b5d24, 0, 8U, (s32) gCompanyEntry);
+    LoadWholeCreation((s32) &gSaveManager, &target_021b5d24, 0, 8U, (s32) gCompanyEntry);
     gEditLock = EDIT_LOCK_LESSON;
     RequestSceneMode(scene->base.manager, SCENE_MODE_TECHNIQUE);
 }
@@ -76,7 +75,7 @@ void SetBgScrollFromControlPosAlt(CompanyScene *scene, s32 control) {
     gScreens[SCREEN_MAIN].bgScroll[2][1] = (s32) (0 - GetAbsoluteY((void *) control));
 }
 
-/* A callback that resets `control`'s position (SaveWidgetPositionAndReset). */
+/* A callback that resets `control`'s position (MoveMotionIntoPosition). */
 void ForwardSecondArg(s32 scene, s32 control) {
-    SaveWidgetPositionAndReset((void *) control);
+    MoveMotionIntoPosition((void *) control);
 }

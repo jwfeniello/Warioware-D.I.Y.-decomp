@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseSoundEditorResources_021e47a4 ov018_021e47a4_usa_embedded_dispatch
 #define FreeHeapLocked target_0200274c
@@ -7,7 +6,7 @@
 #define gMessageBank target_021a2760
 #define gKeyInput target_020c975c
 #define FreeMessageBank target_0200c390
-#define SetDefaultParams target_02004f4c
+#define SetDefaultKeyRepeat target_02004f4c
 #define OpenFileOrPanic target_02018384
 #define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
@@ -20,7 +19,7 @@ extern u8 gLid[];
 extern s32 gMessageBank;
 extern u8 gKeyInput[];
 extern "C" void FreeHeapLocked(int);
-extern "C" void SetDefaultParams(u8 *);
+extern "C" void SetDefaultKeyRepeat(u8 *);
 extern "C" void ReleaseTileBuffer(MusicImage *);
 extern "C" void FreeMessageBank(s32 *, s32);
 extern "C" void OpenFileOrPanic(u8 *);
@@ -55,7 +54,7 @@ extern "C" void ReleaseSoundEditorResources_021e47a4(NoteEditor *editor) {
         FreeHeapLocked(editor->handles24D8[1]);
         editor->handles24D8[1] = 0;
     }
-    SetDefaultParams(gKeyInput);
+    SetDefaultKeyRepeat(gKeyInput);
     OpenFileOrPanic(editor->micInput);
     FreeMessageBank(&gMessageBank, 0x12);
     FreeMessageBank(&gMessageBank, 0x13);

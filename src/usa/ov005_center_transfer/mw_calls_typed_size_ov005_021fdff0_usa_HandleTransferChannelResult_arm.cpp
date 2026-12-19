@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleTransferChannelResult ov005_021fdff0_usa_HandleTransferChannelResult
 #define gNoCallback target_020bfc00
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define gMpMgr target_021a2b34
 #define HandleTransferPromptChoiceState target_021fe940
 #define IsTransferChannelIdle target_021ff5a0
@@ -19,7 +19,7 @@ extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 int HandleTransferPromptChoiceState(u8 *, int, int, int), IsTransferChannelIdle(u8 *),
     HasTransferChannelResult(u8 *);
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    PlaySoundEffectAlt(u8 *, int), SetTransferChannelByte(u8 *), RegisterTransferChannelItem(u8 *),
+    StopSoundEffect(u8 *, int), SetTransferChannelByte(u8 *), RegisterTransferChannelItem(u8 *),
     RequestTransferChannelItem(u8 *, int);
 }
 
@@ -29,7 +29,7 @@ extern "C" void HandleTransferChannelResult(u8 *s) {
       return;
     SetTransferChannelByte(s);
     if (s[0x28e60]) {
-      PlaySoundEffectAlt(s + 0x4bb80, 15);
+      StopSoundEffect(s + 0x4bb80, 15);
       MemberCallbackRecord action = target_02204fa0[442];
       action.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)(s + 0x158) = action;
@@ -41,7 +41,7 @@ extern "C" void HandleTransferChannelResult(u8 *s) {
       RequestTransferChannelItem(s, 3);
     }
   } else if (IsTransferChannelIdle(s) || HasTransferChannelResult(gMpMgr)) {
-    PlaySoundEffectAlt(s + 0x4bb80, 15);
+    StopSoundEffect(s + 0x4bb80, 15);
     MemberCallbackRecord action = target_02204fa0[452];
     action.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)(s + 0x158) = action;

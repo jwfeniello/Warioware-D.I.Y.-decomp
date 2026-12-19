@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateEditorAreaSelection ov019_021eb874_usa_Function
 #define gKeyInput target_020c975c
 #define ResetEditorStageControls target_022011e0
 #define StopSoundHandle_02005be0 target_02005be0
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define SnapEditorRegionToGrid target_021fd3ac
 #define PlaySoundOnce target_02005bbc
 #define PlaySoundEffect target_02005ba4
@@ -23,7 +24,7 @@ extern u8 gKeyInput[];
 extern u8 gMessageBank[];
 void ResetEditorStageControls(u8 *o, int v);
 u32 GetMessageString(u8 *p, u32 id);
-void DrawEditorPromptBackground(u8 *o, u8 *p, u32 v);
+void DrawPromptTextLayer(u8 *o, u8 *p, u32 v);
 void SnapEditorRegionToGrid(u8 *o);
 void PlaySoundOnce(u8 *p, int v);
 void PlaySoundEffect(u8 *p, int v);
@@ -57,7 +58,7 @@ void UpdateRegionPopupButtons(u8 *o);
     }
 #define OBJ_AT(off) (*(s32 *)(o + W(0x2b768) * 0x2a14 + (off)))
 
-extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
+extern "C" void UpdateEditorAreaSelection(u8 *o, u8 *ev)
 {
     if (B(0x2b854) != 0)
         return;
@@ -78,7 +79,7 @@ extern "C" void ov019_021eb874_usa_Function(u8 *o, u8 *ev)
     if (B(0x2b82c) == 0) {
         if (W(0x2b828) >= 0x1e0) {
             W(0x2b828) = -1;
-            DrawEditorPromptBackground(o, o + 0x2528, GetMessageString(gMessageBank, 0x140097));
+            DrawPromptTextLayer(o, o + 0x2528, GetMessageString(gMessageBank, 0x140097));
         }
     } else {
         if (W(0x2b828) == -1)

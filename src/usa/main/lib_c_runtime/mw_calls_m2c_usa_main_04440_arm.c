@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define Strlen_020ab40c main_020ab40c_usa_m2c
 #define GetFileStreamPosition main_020a8694_usa_m2c

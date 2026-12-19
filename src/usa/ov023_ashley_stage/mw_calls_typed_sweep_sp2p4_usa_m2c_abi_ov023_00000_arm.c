@@ -1,23 +1,24 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetStageActorSpriteAnimation ov023_021ed604_usa_m2c_abi_sweep_sp2p4_byte
+#define SetAshleyScoreDigits ov023_021ed604_usa_m2c_abi_sweep_sp2p4_byte
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/ashley_stage.h"
 
-M2C_UNK SetSpriteAnimationIndex();
-extern u64 target_020b3f68_pair();
-s32 _s32_div_f();
+int SetSpriteAnimationIndex();
+int _s32_div_f();
+/* The same division, declared to return both its results: the remainder is
+ * in the high word. */
+extern unsigned long long target_020b3f68_pair();
+#define LAST_DIGIT(value) ((unsigned int)(target_020b3f68_pair(value, 10) >> 32))
 
-void SetStageActorSpriteAnimation(void *arg0, s32 arg1) {
-    SetSpriteAnimationIndex(((void *)arg0) + 0x4340C, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 1));
-    SetSpriteAnimationIndex(((void *)arg0) + 0x4357C, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 1));
-    SetSpriteAnimationIndex(((void *)arg0) + 0x436EC, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 1));
+/* The score on the top screen, three digits. */
+void SetAshleyScoreDigits(AshleyStage *stage, int score) {
+    SetSpriteAnimationIndex(stage->scoreDigits[0].image,
+                            (short)(LAST_DIGIT(_s32_div_f(score, 100)) + ASHLEY_SUB_DIGIT_0));
+    SetSpriteAnimationIndex(stage->scoreDigits[1].image,
+                            (short)(LAST_DIGIT(_s32_div_f(score, 10)) + ASHLEY_SUB_DIGIT_0));
+    SetSpriteAnimationIndex(stage->scoreDigits[2].image,
+                            (short)(LAST_DIGIT(score) + ASHLEY_SUB_DIGIT_0));
 }
-

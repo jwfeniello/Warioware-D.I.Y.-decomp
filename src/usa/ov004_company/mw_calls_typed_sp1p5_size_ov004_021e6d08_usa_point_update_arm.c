@@ -1,12 +1,11 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartSelectedJob ov004_021e6d08_usa_point_update
 #define gSaveManagerHigh target_021cad24
 #define OpenJobSavingWindow target_021e6848
 #define gSaveManager target_021a2d24
 #define StartDisplayFade target_02012198
-#define OpenRecordEntry target_0202bff0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define StartCreationLoad target_0202bff0
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define GetCompanyListSelection target_021ea560
 /* NAMES END */
 #include "wwdiy/company.h"
@@ -27,8 +26,8 @@ extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
 extern s32 gCompanyCallbacks[];
 void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
-void OpenRecordEntry(SaveManager *save, u8 *buffer, s32 kind, s32 group, s32 index);
-void ActivateButtonAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
+void StartCreationLoad(SaveManager *save, u8 *buffer, s32 kind, s32 group, s32 index);
+void ShowButtonStateAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
 void OpenJobSavingWindow(CompanyScene *scene);
 s32 GetCompanyListSelection(CompanyScene *scene, s32 room);
 
@@ -41,10 +40,10 @@ void StartSelectedJob(CompanyScene *scene, CompanySprite *button) {
     u8 room = gCompanyRoom;
     s32 job;
 
-    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     job = GetCompanyListSelection(scene, room);
     VOLATILE(HIGH_SELECTION(gSaveManagerHigh)) = job;
-    OpenRecordEntry(&gSaveManager, target_021b5d24, 0, COMPANY_SAVE_GROUP_JOBS, job);
+    StartCreationLoad(&gSaveManager, target_021b5d24, 0, COMPANY_SAVE_GROUP_JOBS, job);
     if (VOLATILE(gSaveManagerHigh.dirty) != 0) {
         OpenJobSavingWindow(scene);
         return;

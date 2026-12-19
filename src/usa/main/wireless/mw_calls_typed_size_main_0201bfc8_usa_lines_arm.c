@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RemoveQueuedRecord main_0201bfc8_usa_lines
 #define SetRecordAndSize target_0201b79c_a2

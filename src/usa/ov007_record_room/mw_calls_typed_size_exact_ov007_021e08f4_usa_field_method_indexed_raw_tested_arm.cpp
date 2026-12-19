@@ -13,7 +13,7 @@ typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
 
-/* A widget with MoveWidgetToAbsolutePositionAlt (0x0200f084) as a member
+/* A widget with MoveDisplayObjectTo (0x0200f084) as a member
  * function, called that way as the retail code does; the build links the
  * method's name to 0x0200f084. */
 struct Object_0200f084 {

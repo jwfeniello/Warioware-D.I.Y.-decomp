@@ -8,7 +8,7 @@
 #define gBgLayers target_021a0ad0
 #define gSound target_020ca010
 #define _s32_div_f target_020b3f68
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define InitTempoTiming target_020346e8
 #define CopyTilemapRectangle target_0200906c
@@ -42,7 +42,7 @@ extern int target_021a2c40;
 extern int target_020c0b60; /* tempo index, or -1 for 120 BPM */
 extern u8 gBgLayers[], gSound[], gLid[];
 int _s32_div_f(int, int);
-void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
     AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
     InitTempoTiming(MusicTiming *, int),
     CopyTilemapRectangle(u8 *, int, int, int, int, MusicImage *, int, int),
@@ -69,7 +69,7 @@ extern "C" void HandleNoteEditorPlayButton(NoteEditor *editor, MusicWidget *butt
   s32 frame;
   s8 demoPlaying;
 
-  ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+  ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
   AnimatePromptTextFromTable(editor, button, 0, 0);
   *(Binding *)&button->callback6C = static_cast<Binding>(target_02207820[106]);
   editor->playState = 1;

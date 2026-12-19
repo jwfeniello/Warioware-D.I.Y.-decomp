@@ -2,171 +2,180 @@
 #define NineVoltStage_IsIntroDone ov025_021e9838_usa_UpdateIntroSequence
 #define PushShownMotionKeyframe target_0200d75c
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define LoadTileResourceAt target_02008fac
-#define CopyTilemapRectangle target_0200906c
+#define gScreens target_020c94f4
 #define ClearMotion target_0200d814
-#define gMainBg1 target_021a0ae4
-#define gSubBg1 target_021a0b34
+#define CopyTilemapRectangle target_0200906c
+#define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define gPlayTempo target_020c0b70
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneBackgroundCharData target_02008a28
 #define PushAnimationKeyframe target_0200d7bc
-#define _s32_div_f target_020b3f68
+#define LoadSceneBackgroundCharData target_02008a28
 #define UpdateSpriteImageMatrix target_0200a90c
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 #define StartInterpolationReversed target_0200c558
+#define gPalettes target_021a0a6c
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
+#define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "wwdiy/nine_volt_stage.h"
 
 extern "C" {
-extern u8 *gPlayTempo;
-extern u8 gScreens[];
-extern u8 gPalettes[];
-extern u8 target_021a0af8[];
-extern u8 target_021a0b48[];
-extern u8 gMainBg1[];
-extern u8 gSubBg1[];
-extern u8 target_021f098c[];
-extern u8 target_021f0e10[];
-int GetSpriteShapeSizeIndex(int id);
-void LoadPaletteFromBuffer(u8 *slot, u8 *data, int flag);
-void LoadTileResourceAt(u8 *a, int b, u8 *c);
-void LoadSceneBackgroundCharData(int id, u8 *data, int a, int b);
-void CopyTilemapRectangle(u8 *a, int b, int c, int d, int e, u8 *f, int g, int h);
-void ClearMotion(u8 *p);
-void PushShownMotionKeyframe(u8 *p, int a, int b, int c, int d, int e);
-void PushAnimationKeyframe(u8 *p, int a, int b, int c, int d, int e, int f, int g);
-int _s32_div_f(int id, u8 *table);
-void SetControlVisibility(u8 *sprite, int visible);
-void SetSpriteAnimationIndex(u8 *anim, int id);
-void UpdateSpriteImageMatrix(u8 *anim);
-void PlaySoundIfEnabled(u8 *p, int v);
-void PlaySoundEffect(u8 *p, int v);
-int StartInterpolationReversed(int t, int t0, int t1, int v0, int v1);
+void SetControlVisibility(StageSprite *sprite, int visible);
+int _s32_div_f(int, int);
+void ClearMotion(WidgetMotion *motion);
+void PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, int animation, int x, int y,
+                             int curve);
+void PushAnimationKeyframe(WidgetMotion *motion, unsigned short time, int animation, int x, int y,
+                           int curve, int flags, int sound);
+int GetPaletteIndexForTarget(int target);
+void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
+void LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
+void LoadSceneBackgroundCharData(int target, const void *chars, int, int);
+void CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
+                          int sourceX, int sourceY);
+void SetSpriteAnimationIndex(SpriteImage *image, int animation);
+void UpdateSpriteImageMatrix(SpriteImage *image);
+void PlaySoundIfEnabled(unsigned char *player, int sound);
+void PlaySoundEffect(unsigned char *handle, int sound);
+int StartInterpolationReversed(int time, int start, int end, int from, int to);
 }
 
-#define I32(p, off) (*(int *)((p) + (off)))
-#define S16(p, off) (*(short *)((p) + (off)))
-#define SLOT(id) (gPalettes + GetSpriteShapeSizeIndex(id) * 12)
-#define TEXT(id) ((u16)_s32_div_f((id), gPlayTempo))
-
-extern "C" int NineVoltStage_IsIntroDone(u8 *self, int time)
+/* Not byte-matched yet. */
+/* introDone (slot 45): the intro, like an old console being switched on.
+ * A black screen, white from tick 10 and a garbled title for a moment after
+ * tick 60; then the title board "SUPER 9-VOLT" over the street. The
+ * skateboard rolls in, 9-Volt runs after it (ticks 166 to 205), leaps on and
+ * rides on the spot. From tick 181 "GAME START!!" is shown, with the bridge
+ * music; from 331 to 420 the street scrolls away from the title. */
+extern "C" int NineVoltStage_IsIntroDone(NineVoltStage *stage, int time)
 {
-    int frame = time >> 12;
+    int tick = time >> 12;
     int i;
 
-    if (I32(self, 0x44fe4) == 0 && frame > 0x3d) {
-        u8 *line;
-        I32(self, 0x44fe4) = 1;
-        LoadPaletteFromBuffer(SLOT(0x14), target_021f098c, 0);
-        LoadPaletteFromBuffer(SLOT(0x24), target_021f098c, 0);
-        LoadTileResourceAt(target_021a0af8, 0, self + 0x427cc);
-        LoadTileResourceAt(target_021a0b48, 0, self + 0x427e0);
-        LoadSceneBackgroundCharData(0x36, target_021f0e10, 0, 1);
+    if (stage->introStep == 0 && tick > 61) {
+        WidgetMotion *motion;
+        stage->introStep = 1;
+        LoadPaletteFromBuffer(&gPalettes[GetPaletteIndexForTarget(STAGE_MAIN_BG)], gNineVoltStreetPalette, 0);
+        LoadPaletteFromBuffer(&gPalettes[GetPaletteIndexForTarget(STAGE_SUB_BG)], gNineVoltStreetPalette, 0);
+        LoadTileResourceAt(&gMainBg2, 0, &stage->skyMain);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->skySub);
+        LoadSceneBackgroundCharData(STAGE_BOTH_BG2, gNineVoltStreetChars, 0, 1);
 
-        line = self + 0x42ef0;
-        S16(self, 0x42ee0) = 0;
-        S16(self, 0x42ee2) = 0;
-        ClearMotion(line);
-        PushShownMotionKeyframe(line, TEXT(0x3840), -1, -32, -32, 0);
-        PushShownMotionKeyframe(line, TEXT(0x4dd0), 1, -22, 0x7f, 1);
-        PushShownMotionKeyframe(line, TEXT(0x6018), 1, 0x70, 0x7f, 1);
-        PushAnimationKeyframe(line, TEXT(0x6090), 2, 0x6e, 0x7d, 4, 1, 0x117);
-        PushShownMotionKeyframe(line, TEXT(0x6720), 2, 0x73, 0x45, 4);
-        PushShownMotionKeyframe(line, TEXT(0x6978), 2, 0x73, 0x45, 2);
-        PushShownMotionKeyframe(line, TEXT(0x6e28), 2, 0x78, 0x7d, 2);
-        PushShownMotionKeyframe(line, TEXT(0x6ea0), 4, 0x78, 0x7d, 2);
-        PushShownMotionKeyframe(line, TEXT(0x7788), 4, 0x78, 0x7d, 2);
-        PushShownMotionKeyframe(line, TEXT(0x7800), 5, 0x78, 0x7d, 2);
-        self[0x42ef8] &= ~2;
-        SetControlVisibility(self + 0x42ecc, 1);
+        motion = &stage->nineVolt.motion;
+        stage->nineVolt.x = 0;
+        stage->nineVolt.y = 0;
+        ClearMotion(motion);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(120), NINE_VOLT_ANIM_KEEP, -32, -32,
+                                MOTION_CURVE_HOLD);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(166), NINE_VOLT_ANIM_RUN, -22, 127,
+                                MOTION_CURVE_LINEAR);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(205), NINE_VOLT_ANIM_RUN, 112, 127,
+                                MOTION_CURVE_LINEAR);
+        PushAnimationKeyframe(motion, NINE_VOLT_TICKS_CALL(206), NINE_VOLT_ANIM_LEAP, 110, 125,
+                              MOTION_CURVE_EASE_OUT, MOTION_KEY_SHOWN, NINE_VOLT_SOUND_JUMP);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(220), NINE_VOLT_ANIM_LEAP, 115, 69,
+                                MOTION_CURVE_EASE_OUT);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(225), NINE_VOLT_ANIM_LEAP, 115, 69,
+                                MOTION_CURVE_EASE_IN);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(235), NINE_VOLT_ANIM_LEAP, 120, 125,
+                                MOTION_CURVE_EASE_IN);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(236), NINE_VOLT_ANIM_RIDE, 120, 125,
+                                MOTION_CURVE_EASE_IN);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(255), NINE_VOLT_ANIM_RIDE, 120, 125,
+                                MOTION_CURVE_EASE_IN);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(256), NINE_VOLT_ANIM_PUSH, 120, 125,
+                                MOTION_CURVE_EASE_IN);
+        stage->nineVolt.motion.control.loop = 0;
+        SetControlVisibility(&stage->nineVolt, 1);
 
-        line = self + 0x434b0;
-        S16(self, 0x434a0) = 0;
-        S16(self, 0x434a2) = 0;
-        ClearMotion(line);
-        PushShownMotionKeyframe(line, TEXT(0x3840), 0, -22, 0x7d, 4);
-        PushShownMotionKeyframe(line, TEXT(0x4650), 0, 0x78, 0x7d, 0);
-        PushShownMotionKeyframe(line, TEXT(0x6ea0), -1, -32, -32, 0);
-        self[0x434b8] &= ~2;
-        SetControlVisibility(self + 0x4348c, 1);
+        motion = &stage->board.motion;
+        stage->board.x = 0;
+        stage->board.y = 0;
+        ClearMotion(motion);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(120), NINE_VOLT_ANIM_BOARD, -22, 125,
+                                MOTION_CURVE_EASE_OUT);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(150), NINE_VOLT_ANIM_BOARD, 120, 125,
+                                MOTION_CURVE_HOLD);
+        PushShownMotionKeyframe(motion, NINE_VOLT_TICKS_CALL(236), NINE_VOLT_ANIM_KEEP, -32, -32,
+                                MOTION_CURVE_HOLD);
+        stage->board.motion.control.loop = 0;
+        SetControlVisibility(&stage->board, 1);
 
-        ClearMotion(self + 0x43900);
-        SetSpriteAnimationIndex(self + 0x439a4, 0x11);
-        UpdateSpriteImageMatrix(self + 0x439a4);
-        S16(self, 0x438f0) = 0x80;
-        S16(self, 0x438f2) = 0x3c;
-        SetControlVisibility(self + 0x438dc, 0);
+        ClearMotion(&stage->message.motion);
+        SetSpriteAnimationIndex(stage->message.image, NINE_VOLT_ANIM_GAME_START);
+        UpdateSpriteImageMatrix(stage->message.image);
+        stage->message.x = 128;
+        stage->message.y = 60;
+        SetControlVisibility(&stage->message, 0);
 
-        ClearMotion(self + 0x43d50);
-        SetSpriteAnimationIndex(self + 0x43df4, 0x15);
-        S16(self, 0x43d40) = 0x200;
-        S16(self, 0x43d42) = 0x63;
-        SetControlVisibility(self + 0x43d2c, 1);
+        ClearMotion(&stage->goSign.motion);
+        SetSpriteAnimationIndex(stage->goSign.image, NINE_VOLT_SUB_GO);
+        stage->goSign.x = 512;
+        stage->goSign.y = 99;
+        SetControlVisibility(&stage->goSign, 1);
 
-        for (i = 0; i < 3; i++)
-            SetControlVisibility(self + 0x43e9c + i * 0x170, 1);
-        SetControlVisibility(self + 0x42d5c, 1);
-        SetControlVisibility(self + 0x43a4c, 1);
-        SetControlVisibility(self + 0x43bbc, 1);
-        self[0x44fe3] = 0;
-        self[0x44ff8] = 0;
+        for (i = 0; i < NINE_VOLT_DIGITS; i++)
+            SetControlVisibility(&stage->topScoreDigits[i], 1);
+        SetControlVisibility(&stage->livesLabel, 1);
+        SetControlVisibility(&stage->nameLabel, 1);
+        SetControlVisibility(&stage->livesIcon, 1);
+        stage->bridgeMusicStarted = 0;
+        stage->skateSoundPlayed = 0;
     }
 
-    switch (I32(self, 0x44fe4)) {
+    switch (stage->introStep) {
     case 0:
-        if (frame > 0x3c) {
-            I32(gScreens, 0x10) |= 2;
-            I32(gScreens, 0x138) |= 2;
-            CopyTilemapRectangle(gMainBg1, 0, 0, 0x40, 0x18, self + 0x42380, 0, 0);
-            CopyTilemapRectangle(gSubBg1, 0, 0, 0x40, 0x18, self + 0x423e4, 0, 0);
-            LoadTileResourceAt(target_021a0af8, 0, self + 0x42394);
-            LoadTileResourceAt(target_021a0b48, 0, self + 0x423f8);
-        } else if (frame > 9) {
-            LoadTileResourceAt(target_021a0af8, 0, self + 0x42358);
-            LoadTileResourceAt(target_021a0b48, 0, self + 0x423bc);
+        if (tick > 60) {
+            /* Through pointers, as the original loads both addresses. */
+            *(int *)&gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG1;
+            *(int *)&gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG1;
+            CopyTilemapRectangle(&gMainBg1, 0, 0, 64, 24, &stage->introMain[NINE_VOLT_INTRO_TITLE], 0, 0);
+            CopyTilemapRectangle(&gSubBg1, 0, 0, 64, 24, &stage->introSub[NINE_VOLT_INTRO_TITLE], 0, 0);
+            LoadTileResourceAt(&gMainBg2, 0, &stage->introMain[NINE_VOLT_INTRO_GARBLED_SKY]);
+            LoadTileResourceAt(&gSubBg2, 0, &stage->introSub[NINE_VOLT_INTRO_GARBLED_SKY]);
+        } else if (tick > 9) {
+            LoadTileResourceAt(&gMainBg2, 0, &stage->introMain[NINE_VOLT_INTRO_WHITE]);
+            LoadTileResourceAt(&gSubBg2, 0, &stage->introSub[NINE_VOLT_INTRO_WHITE]);
         }
         break;
     case 1: {
-        int pos;
-        if (frame > 0xb4) {
-            SetControlVisibility(self + 0x438dc, 1);
-            if (self[0x44fe3] == 0) {
-                PlaySoundIfEnabled(self + 0x411c8, 0x1ee);
-                self[0x44fe3] = 1;
+        int scroll;
+        if (tick > 180) {
+            SetControlVisibility(&stage->message, 1);
+            if (stage->bridgeMusicStarted == 0) {
+                PlaySoundIfEnabled(stage->play.music, NINE_VOLT_MUSIC_BRIDGE);
+                stage->bridgeMusicStarted = 1;
             }
         }
-        if (frame >= 0x14b && frame <= 0x1a4) {
-            I32(self, 0x44fdc) = StartInterpolationReversed(frame, 0x14b, 0x1a4, 0, 0x180000);
-            if (self[0x44ff8] == 0) {
-                PlaySoundEffect(self + 0x44ff0, 0x118);
-                self[0x44ff8] = 1;
+        if (tick >= 331 && tick <= NINE_VOLT_INTRO_TICKS) {
+            stage->scroll = StartInterpolationReversed(tick, 331, NINE_VOLT_INTRO_TICKS, 0,
+                                                       NINE_VOLT_SCROLL_LENGTH << 12);
+            if (stage->skateSoundPlayed == 0) {
+                PlaySoundEffect(stage->sound, NINE_VOLT_SOUND_SKATEBOARD);
+                stage->skateSoundPlayed = 1;
             }
         }
-        pos = I32(self, 0x44fdc) >> 12;
-        if (pos <= 0x100) {
-            I32(gScreens, 0xbc) = pos;
-            I32(gScreens, 0x1e4) = pos;
+        scroll = stage->scroll >> 12;
+        if (scroll <= NINE_VOLT_SCROLL_WRAP) {
+            gScreens[SCREEN_MAIN].bgScroll[1][0] = scroll;
+            gScreens[SCREEN_SUB].bgScroll[1][0] = scroll;
         } else {
-            I32(gScreens, 0xbc) = pos - 0x100;
-            I32(gScreens, 0x1e4) = pos - 0x100;
-            CopyTilemapRectangle(gMainBg1, 0, 0, 0x30, 0x18, self + 0x42380, 0x20, 0);
-            CopyTilemapRectangle(gSubBg1, 0, 0, 0x30, 0x18, self + 0x423e4, 0x20, 0);
+            gScreens[SCREEN_MAIN].bgScroll[1][0] = scroll - NINE_VOLT_SCROLL_WRAP;
+            gScreens[SCREEN_SUB].bgScroll[1][0] = scroll - NINE_VOLT_SCROLL_WRAP;
+            CopyTilemapRectangle(&gMainBg1, 0, 0, 48, 24, &stage->introMain[NINE_VOLT_INTRO_TITLE], 32, 0);
+            CopyTilemapRectangle(&gSubBg1, 0, 0, 48, 24, &stage->introSub[NINE_VOLT_INTRO_TITLE], 32, 0);
         }
-        pos = I32(self, 0x44fdc) >> 12;
-        S16(self, 0x438f0) = 0x80 - pos;
-        S16(self, 0x43d40) = 0x200 - pos;
-        for (i = 0; i < 3; i++)
-            S16(self + i * 0x170, 0x43eb0) = i * 8 + 0x8e - pos;
+        scroll = stage->scroll >> 12;
+        stage->message.x = 128 - scroll;
+        stage->goSign.x = 512 - scroll;
+        for (i = 0; i < NINE_VOLT_DIGITS; i++)
+            stage->topScoreDigits[i].x = i * 8 + 142 - scroll;
         break;
     }
     }
 
-    return frame >= 0x1a4;
+    return tick >= NINE_VOLT_INTRO_TICKS;
 }

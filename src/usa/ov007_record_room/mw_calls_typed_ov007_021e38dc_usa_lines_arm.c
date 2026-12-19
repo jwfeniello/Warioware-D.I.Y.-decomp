@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayPreviousRecord ov007_021e38dc_usa_lines
 #define LoadPlaylistRecord target_021e2be8
@@ -8,7 +7,6 @@
 #define ScrollSelectedRecordIntoView target_021e3f40
 #define SetRecordBeatSpeed target_021e40bc
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 
 typedef unsigned int uint;
@@ -32,7 +30,7 @@ void PlayPreviousRecord(RecordPlayer *player,int arg1,int arg2,int arg3)
   int loaded;
 
   if (player->repeatMode != RECORD_REPEAT_ONE) {
-    player->current = player->current + -1;
+    player->current += -1;
   }
   if (player->current < 0) {
     player->current = 0;

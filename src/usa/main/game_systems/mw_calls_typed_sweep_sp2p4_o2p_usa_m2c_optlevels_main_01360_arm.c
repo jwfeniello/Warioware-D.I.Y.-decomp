@@ -1,109 +1,116 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WriteSaveRecordToCard main_0202c600_usa_m2c_sweep_sp2p4_natural_o2p
-#define WriteSaveRecord main_0202c6c4_usa_m2c_sweep_sp2p4_natural_o2p
-#define WriteSaveRecordWithChecksum main_0202c7a0_usa_m2c_sweep_sp2p4_natural_o2p
-#define WriteSaveRecordWithGroupSlots main_0202c854_usa_m2c_sweep_sp2p4_natural_o2p
-#define GetSaveRecordSize target_0202d410
-#define StartCardLoadThread target_020074dc
+#define WriteCreationToShelf main_0202c600_usa_m2c_sweep_sp2p4_natural_o2p
+#define WriteCreationToSmallSlot main_0202c6c4_usa_m2c_sweep_sp2p4_natural_o2p
+#define WriteCreationToReservedSlots main_0202c7a0_usa_m2c_sweep_sp2p4_natural_o2p
+#define WriteCreationToJobSlot main_0202c854_usa_m2c_sweep_sp2p4_natural_o2p
+#define GetCreationSize target_0202d410
+#define StartBackupWrite target_020074dc
+#define FillEmptyGroupSlots target_020289f0
 #define DC_FlushRange target_02093e28
 #define gBackupDevice target_0219f920
 #define GetSaveBlockOffset target_020285b4
-#define ComputeRecordChecksum target_0202d8dc
-#define ComputeSaveRecordChecksum target_0202d914
-#define FillEmptyGroupSlots target_020289f0
-#define SetMenuSlotHalfword target_0202a434
+#define SetCreationHeaderChecksum target_0202d8dc
+#define SetCreationBodyChecksum target_0202d914
+#define SetJobSlotEntry target_0202a434
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/save.h"
 
-M2C_UNK StartCardLoadThread();
-M2C_UNK FillEmptyGroupSlots();
-M2C_UNK SetMenuSlotHalfword();
-M2C_UNK DC_FlushRange();
-extern M2C_UNK gBackupDevice;
-s32 GetSaveBlockOffset();
-s32 GetSaveRecordSize();
-void ComputeRecordChecksum();
-void ComputeSaveRecordChecksum();
+void StartBackupWrite();
+void FillEmptyGroupSlots();
+void SetJobSlotEntry();
+void DC_FlushRange();
+extern int gBackupDevice;
+int GetSaveBlockOffset();
+int GetCreationSize();
+void SetCreationHeaderChecksum();
+void SetCreationBodyChecksum();
 
-/* Older version, not used by the build: the current source of this function is src/sweep/usa/mw_calls_typed_sweep_sp2p4_o2p_usa_m2c_stackargs_optlevels_main_01360_arm.c. */
-void WriteSaveRecordToCard(void *arg0, u8 arg1, s32 arg2) {
-    s32 temp_r7;
-    void *temp_r8;
+/* The four functions here and WriteCreationToPairSlot (0x0202c52c) store
+ * the creation SaveManager.writeRecord points at in the free block
+ * FindFreeCreationBlock has picked (SaveManager.freeId): they stamp the
+ * version and the two checksums, start writing on the worker thread, and put
+ * the block's number into a slot of the save record. They differ in the slot,
+ * and do nothing while no block is free. */
 
-    if (M2C_FIELD(arg0, s32 *, 0x28B24) == -1) {
+/* Older version, not used by the build (the current one is in
+ * mw_calls_typed_sweep_sp2p4_o2p_usa_m2c_stackargs_optlevels_main_01360_arm.c):
+ * into a place of the shelf, groupSlots[kind][slot]. */
+void WriteCreationToShelf(SaveManager *manager, u8 kind, int slot) {
+    int offset;
+    CreationHeader *creation;
+
+    if (manager->freeId == -1) {
         return;
     }
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x28B2C), s16 *, 0) = 0x11;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x28B2C), s16 *, 2) = 0x11;
-    ComputeRecordChecksum(M2C_FIELD(arg0, void **, 0x28B2C));
-    ComputeSaveRecordChecksum(M2C_FIELD(arg0, void **, 0x28B2C));
-    temp_r8 = M2C_FIELD(arg0, void **, 0x28B2C);
-    DC_FlushRange((s32) temp_r8, GetSaveRecordSize(arg1));
-    temp_r7 = GetSaveBlockOffset(arg1, (u8) M2C_FIELD(arg0, s32 *, 0x28B24));
-    StartCardLoadThread(&gBackupDevice, temp_r7, (s32) temp_r8, GetSaveRecordSize(arg1));
-    M2C_FIELD(((arg1 * 0xB6) + (s32) arg0 + (arg2 * 2)), s16 *, 0x6E0) = (s16) (M2C_FIELD(arg0, s32 *, 0x28B24) + 1);
+    manager->writeRecord->version = CREATION_VERSION;
+    manager->writeRecord->version2 = CREATION_VERSION;
+    SetCreationHeaderChecksum(manager->writeRecord);
+    SetCreationBodyChecksum(manager->writeRecord);
+    creation = manager->writeRecord;
+    DC_FlushRange(creation, GetCreationSize(kind));
+    offset = GetSaveBlockOffset(kind, (u8)manager->freeId);
+    StartBackupWrite(&gBackupDevice, offset, creation, GetCreationSize(kind));
+    manager->record.groupSlots[kind][slot] = manager->freeId + 1;
 }
 
-void WriteSaveRecord(void *arg0, u8 arg1) {
-    s32 temp_r6;
-    void *temp_r7;
+/* Into smallSlots[kind], at the place unknown28b3c[kind] holds. Every slot of
+ * the kind that waits for a block (SLOT_PLACEHOLDER) gets it as well
+ * (FillEmptyGroupSlots). */
+void WriteCreationToSmallSlot(SaveManager *manager, u8 kind) {
+    int offset;
+    CreationHeader *creation;
 
-    if (M2C_FIELD(arg0, s32 *, 0x28B24) == -1) {
+    if (manager->freeId == -1) {
         return;
     }
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x28B2C), s16 *, 0) = 0x11;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x28B2C), s16 *, 2) = 0x11;
-    ComputeRecordChecksum(M2C_FIELD(arg0, void **, 0x28B2C));
-    ComputeSaveRecordChecksum(M2C_FIELD(arg0, void **, 0x28B2C));
-    temp_r7 = M2C_FIELD(arg0, void **, 0x28B2C);
-    DC_FlushRange((s32) temp_r7, GetSaveRecordSize(arg1));
-    temp_r6 = GetSaveBlockOffset(arg1, (u8) M2C_FIELD(arg0, s32 *, 0x28B24));
-    StartCardLoadThread(&gBackupDevice, temp_r6, (s32) temp_r7, GetSaveRecordSize(arg1));
-    M2C_FIELD(((arg1 * 6) + (s32) arg0 + (M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x28B3C) * 2)), s16 *, 0x93E) = (s16) (M2C_FIELD(arg0, s32 *, 0x28B24) + 1);
-    FillEmptyGroupSlots(arg0, arg1, M2C_FIELD(arg0, s32 *, 0x28B24));
+    manager->writeRecord->version = CREATION_VERSION;
+    manager->writeRecord->version2 = CREATION_VERSION;
+    SetCreationHeaderChecksum(manager->writeRecord);
+    SetCreationBodyChecksum(manager->writeRecord);
+    creation = manager->writeRecord;
+    DC_FlushRange(creation, GetCreationSize(kind));
+    offset = GetSaveBlockOffset(kind, (u8)manager->freeId);
+    StartBackupWrite(&gBackupDevice, offset, creation, GetCreationSize(kind));
+    manager->record.smallSlots[kind][manager->unknown28b3c[kind]] = manager->freeId + 1;
+    FillEmptyGroupSlots(manager, kind, manager->freeId);
 }
 
-void WriteSaveRecordWithChecksum(void *arg0, u8 arg1) {
-    s32 temp_r6;
-    void *temp_r7;
+/* Only into the slots that wait for a block (SLOT_PLACEHOLDER). */
+void WriteCreationToReservedSlots(SaveManager *manager, u8 kind) {
+    int offset;
+    CreationHeader *creation;
 
-    if (M2C_FIELD(arg0, s32 *, 0x28B24) == -1) {
+    if (manager->freeId == -1) {
         return;
     }
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x28B2C), s16 *, 0) = 0x11;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x28B2C), s16 *, 2) = 0x11;
-    ComputeRecordChecksum(M2C_FIELD(arg0, void **, 0x28B2C));
-    ComputeSaveRecordChecksum(M2C_FIELD(arg0, void **, 0x28B2C));
-    temp_r7 = M2C_FIELD(arg0, void **, 0x28B2C);
-    DC_FlushRange((s32) temp_r7, GetSaveRecordSize(arg1));
-    temp_r6 = GetSaveBlockOffset(arg1, (u8) M2C_FIELD(arg0, s32 *, 0x28B24));
-    StartCardLoadThread(&gBackupDevice, temp_r6, (s32) temp_r7, GetSaveRecordSize(arg1));
-    FillEmptyGroupSlots(arg0, arg1, M2C_FIELD(arg0, s32 *, 0x28B24));
+    manager->writeRecord->version = CREATION_VERSION;
+    manager->writeRecord->version2 = CREATION_VERSION;
+    SetCreationHeaderChecksum(manager->writeRecord);
+    SetCreationBodyChecksum(manager->writeRecord);
+    creation = manager->writeRecord;
+    DC_FlushRange(creation, GetCreationSize(kind));
+    offset = GetSaveBlockOffset(kind, (u8)manager->freeId);
+    StartBackupWrite(&gBackupDevice, offset, creation, GetCreationSize(kind));
+    FillEmptyGroupSlots(manager, kind, manager->freeId);
 }
 
-void WriteSaveRecordWithGroupSlots(void *arg0, u8 arg1) {
-    s32 temp_r6;
-    void *temp_r7;
+/* Into extraSlots[selection[kind]], which holds the job games (games only),
+ * and into the slots that wait for a block. */
+void WriteCreationToJobSlot(SaveManager *manager, u8 kind) {
+    int offset;
+    CreationHeader *creation;
 
-    if (M2C_FIELD(arg0, s32 *, 0x28B24) == -1) {
+    if (manager->freeId == -1) {
         return;
     }
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x28B2C), s16 *, 0) = 0x11;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x28B2C), s16 *, 2) = 0x11;
-    ComputeRecordChecksum(M2C_FIELD(arg0, void **, 0x28B2C));
-    ComputeSaveRecordChecksum(M2C_FIELD(arg0, void **, 0x28B2C));
-    temp_r7 = M2C_FIELD(arg0, void **, 0x28B2C);
-    DC_FlushRange((s32) temp_r7, GetSaveRecordSize(arg1));
-    temp_r6 = GetSaveBlockOffset(arg1, (u8) M2C_FIELD(arg0, s32 *, 0x28B24));
-    StartCardLoadThread(&gBackupDevice, temp_r6, (s32) temp_r7, GetSaveRecordSize(arg1));
-    SetMenuSlotHalfword(arg0, arg1, M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x28B48), (u16) (M2C_FIELD(arg0, s32 *, 0x28B24) + 1));
-    FillEmptyGroupSlots(arg0, arg1, M2C_FIELD(arg0, s32 *, 0x28B24));
+    manager->writeRecord->version = CREATION_VERSION;
+    manager->writeRecord->version2 = CREATION_VERSION;
+    SetCreationHeaderChecksum(manager->writeRecord);
+    SetCreationBodyChecksum(manager->writeRecord);
+    creation = manager->writeRecord;
+    DC_FlushRange(creation, GetCreationSize(kind));
+    offset = GetSaveBlockOffset(kind, (u8)manager->freeId);
+    StartBackupWrite(&gBackupDevice, offset, creation, GetCreationSize(kind));
+    SetJobSlotEntry(manager, kind, manager->selection[kind], (u16)(manager->freeId + 1));
+    FillEmptyGroupSlots(manager, kind, manager->freeId);
 }
-

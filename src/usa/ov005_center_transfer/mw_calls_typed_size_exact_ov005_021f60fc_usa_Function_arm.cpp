@@ -16,7 +16,7 @@
 #define MI_CpuFill8 target_0209561c
 #define strcpy target_020ab428
 #define GetTransferContext_020263b8 target_020263b8
-#define Transfer_Call02026748 target_02026738
+#define Transfer_SetPendingRequest target_02026738
 #define SetTransferRequest16C target_020267b0
 /* NAMES END */
 typedef unsigned char u8;
@@ -48,7 +48,7 @@ extern "C" void strcpy(char *d, const char *s);
 extern "C" void sprintf(char *d, const char *f, u32 v);
 extern "C" void strcat(char *d, const char *s);
 extern "C" void *GetTransferContext_020263b8(void);
-extern "C" void Transfer_Call02026748(void *o, void *a, void *b, void *c);
+extern "C" void Transfer_SetPendingRequest(void *o, void *a, void *b, void *c);
 extern "C" void SetTransferRequest16C(void *o, void *buf, void *d, u32 n);
 
 struct Rec { u8 pad[0x15]; u8 data[0xb0 - 0x15]; };
@@ -121,7 +121,7 @@ extern "C" s32 FindLatestTransferRecordByDate(u8 *p)
     }
     *(u32 *)(buf + 0xac) = v;
     o = GetTransferContext_020263b8();
-    Transfer_Call02026748(o, buf + 0x88, buf + 0x93, buf + 0x9e);
+    Transfer_SetPendingRequest(o, buf + 0x88, buf + 0x93, buf + 0x9e);
     SetTransferRequest16C(o, buf, p + 0x39fb4, 0x111f4);
     return 1;
 fail:

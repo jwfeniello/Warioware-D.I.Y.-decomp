@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartTransferWorkerThread ov005_02203284_usa_nested
 #define OS_CreateThread target_02093140

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseArrangementVolumePicker ov018_021f2f34_usa_RefreshSoundSettingPreview
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define gMusicSong target_021a2c1c
@@ -15,7 +15,7 @@ extern "C" {
 /* Layout records of songSettings (same format as the table at 0220b5dc). */
 extern const ArrangementLayout target_0220ad1c[];
 void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(MusicWidget *, int),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, int, int);
+    MoveDisplayObjectTo(MusicWidget *, short, short, int, int);
 }
 
 extern "C" {
@@ -43,8 +43,8 @@ extern "C" void CloseArrangementVolumePicker(ArrangementScene *scene) {
   scene->widgetsCE94[10].y = 110;
   SetControlVisibility(&scene->widgetsA90C[3], 0);
   short y = target_0220ad1c[1].y, x = target_0220ad1c[1].x;
-  MoveWidgetToAbsolutePositionAlt(&scene->widgetsA90C[2], x, y + 32, 8, 4);
-  MoveWidgetToAbsolutePositionAlt(&scene->songSettings[1], x, y, 8, 4);
+  MoveDisplayObjectTo(&scene->widgetsA90C[2], x, y + 32, 8, 4);
+  MoveDisplayObjectTo(&scene->songSettings[1], x, y, 8, 4);
   same = 1;
   song = gMusicSong;
   count = (u8)song->pattern_slots; /* (u8): retail reads it unsigned */

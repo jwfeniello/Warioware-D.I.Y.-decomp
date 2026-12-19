@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsTouchOnDisplayObject main_0200e208_usa_m2cvirtual
 #define GetTouchOffsetX target_0200e268

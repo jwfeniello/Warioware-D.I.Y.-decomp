@@ -1,13 +1,12 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMainMenuScene ov001_021de6d8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteMainMenuScene ov001_021de844_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroySoundHandle target_02005b70
 #define DestructTilemap target_02008c44
-#define DestructTextPanel target_02046c20
+#define DestructEventProc target_02046c20
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
 #define DestructSceneBase target_0203553c
@@ -18,19 +17,18 @@
 
 /* The declarations are those of the matched code: with typed prototypes
  * the last call's arguments are loaded in a different order. */
-typedef int M2C_UNK;
-M2C_UNK ** DestructDisplayContainer(M2C_UNK **);
-M2C_UNK ** DestructTextPanel(M2C_UNK **);
+int ** DestructDisplayContainer(int **);
+int ** DestructEventProc(int **);
 /* The vtables: data_ov001_021e0aa8 (the scene), 021e0b08 (its control at
  * 0x38), 021e0b78 (the virtual base at 0x44A4); 021e0690 is the table the
  * scene base takes. */
-extern M2C_UNK target_021e0690;
-extern M2C_UNK target_021e0aa8;
-extern M2C_UNK target_021e0b08;
-extern M2C_UNK target_021e0b78;
+extern int target_021e0690;
+extern int target_021e0aa8;
+extern int target_021e0b08;
+extern int target_021e0b78;
 int DestroySoundHandle(void *);
 int DestroyMemberAt20(void *);
-int DestructWidget_02012898(void *);
+int DestructSprite(void *);
 void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
@@ -45,17 +43,17 @@ void *DestructMainMenuScene(MainMenu *menu) {
     *(int **)&menu->virtualBaseVtable = &target_021e0b78;
     *(int **)&menu->base.control.vtable = &target_021e0b08;
     FreeMainMenuResources(menu);
-    DestructTextPanel((M2C_UNK **)&menu->scriptPanel);
+    DestructEventProc((int **)&menu->scriptPanel);
     DestroySoundHandle(menu->fade.sound);
     DestroyMemberAt20(menu->fade.motion);
-    DestroyArray(menu->sign, 1, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&menu->signList);
-    DestroyArray(menu->sprites3B74, 2, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&menu->list3A9C);
-    DestroyArray(menu->sprites37BC, 2, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&menu->list36E4);
-    DestroyArray(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&menu->buttonList);
+    DestroyArray(menu->sign, 1, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((int **)&menu->signList);
+    DestroyArray(menu->sprites3B74, 2, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((int **)&menu->list3A9C);
+    DestroyArray(menu->sprites37BC, 2, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((int **)&menu->list36E4);
+    DestroyArray(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((int **)&menu->buttonList);
     DestroySoundHandle(menu->sounds[1]);
     DestroySoundHandle(menu->sounds[0]);
     DestructTilemap(&menu->windowTilemap);
@@ -72,17 +70,17 @@ void *DeleteMainMenuScene(MainMenu *menu) {
     *(int **)&menu->virtualBaseVtable = &target_021e0b78;
     *(int **)&menu->base.control.vtable = &target_021e0b08;
     FreeMainMenuResources(menu);
-    DestructTextPanel((M2C_UNK **)&menu->scriptPanel);
+    DestructEventProc((int **)&menu->scriptPanel);
     DestroySoundHandle(menu->fade.sound);
     DestroyMemberAt20(menu->fade.motion);
-    DestroyArray(menu->sign, 1, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&menu->signList);
-    DestroyArray(menu->sprites3B74, 2, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&menu->list3A9C);
-    DestroyArray(menu->sprites37BC, 2, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&menu->list36E4);
-    DestroyArray(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&menu->buttonList);
+    DestroyArray(menu->sign, 1, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((int **)&menu->signList);
+    DestroyArray(menu->sprites3B74, 2, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((int **)&menu->list3A9C);
+    DestroyArray(menu->sprites37BC, 2, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((int **)&menu->list36E4);
+    DestroyArray(menu->buttons, MAIN_MENU_BUTTONS, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((int **)&menu->buttonList);
     DestroySoundHandle(menu->sounds[1]);
     DestroySoundHandle(menu->sounds[0]);
     DestructTilemap(&menu->windowTilemap);

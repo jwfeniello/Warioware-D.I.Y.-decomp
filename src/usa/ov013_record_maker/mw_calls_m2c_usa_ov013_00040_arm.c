@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenScene25 ov013_021e1ae4_usa_m2c
 #define RestoreSaveDataBufferSlot1 ov013_021e1a04_usa_m2c
@@ -6,13 +5,13 @@
 #define GetSpeedScaledValue ov013_021e2088_usa_m2c
 #define ExitSceneAndCommitSave_021e19b8 ov013_021e19b8_usa_m2c
 #define gSaveManager target_021a2d24
-#define CopyFromSaveDataBuffer target_0202b2ec
+#define UpdateSavedCreationCopy target_0202b2ec
 #define InitBlankRecord target_02031ebc
 #define gSaveManagerHigh target_021cad24
 #define ReplaceSceneMode target_02002288
 #define RequestSceneMode target_02002298
 #define ReturnToPreviousScene target_020022b0
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define CancelPromptWindow target_020387d4
 #define gSaveWorkBuffer target_021a5d24
 #define gShipKind target_021a2c90
@@ -25,8 +24,8 @@
 int ReplaceSceneMode();
 int RequestSceneMode();
 int ReturnToPreviousScene();
-int CopyFromSaveDataBuffer();
-int CommitSaveWithWorkerSync();
+int UpdateSavedCreationCopy();
+int WriteSaveAndWait();
 int InitBlankRecord();
 int CancelPromptWindow();
 extern unsigned char target_0219f010[];
@@ -48,11 +47,11 @@ void OpenScene25(RecordHome *home) {
 }
 
 /* Runs when the saving window of "Save?" closes (HOME_HANDLER_SAVED):
- * hides the window, calls CopyFromSaveDataBuffer with save buffer
+ * hides the window, calls UpdateSavedCreationCopy with save buffer
  * data_021b5d24 and clears the busy flag; the screen stays. */
 void RestoreSaveDataBufferSlot1(void) {
     CancelPromptWindow();
-    CopyFromSaveDataBuffer(&gSaveManager, &target_021b5d24, 1);
+    UpdateSavedCreationCopy(&gSaveManager, &target_021b5d24, 1);
     target_0219f010[HOME_SYSTEM_BUSY] = 0;
 }
 
@@ -83,5 +82,5 @@ void ExitSceneAndCommitSave_021e19b8(RecordHome *home) {
     if (gSaveManagerHigh.dirty == 0) {
         return;
     }
-    CommitSaveWithWorkerSync(&gSaveManager);
+    WriteSaveAndWait(&gSaveManager);
 }

@@ -1,17 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SuspendEditorPanelControls ov019_021e4714_usa_SuspendEditorPanelControls
+#define PressEditorItemButton ov019_021e4714_usa_SuspendEditorPanelControls
 #define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
 #define StopSoundHandle_02005be0 target_02005be0
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define ActivateButtonAndPlaySound target_02037bd4
+#define MoveDisplayObjectTo target_0200f084
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ReturnMessageBar target_02039864
 #define FillTilemapRange target_02008e20
 #define PlayMotionWithCallback target_0200ee5c
 #define SetupSuspendPanelSlide target_02202e2c
 #define GetEditorToolbarOffset target_02203634
 #define gSaveManagerHigh target_021cad24
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define SetEntryAnimation target_02011960
 #define IsObjectRuleSlotUsed target_02030a34
 #define ResetEditorIdleTimer target_02039d3c
@@ -32,16 +33,16 @@ typedef int s32;
 #define EDITED_GAME (*(void **)((u8 *)&gSaveManagerHigh + 0xB2C))
 extern "C" {
 /* The empty callback and the editor's member callbacks. */
-extern MemberCallbackRecord gNoCallback, target_0220b5e0[];
+extern MemberCallbackRecord gNoCallback, gMicrogameEditorCallbacks[];
 int StopSoundHandle_02005be0(void *, int);
 int FillTilemapRange(void *, int);
 int SetControlVisibility(void *, int);
 int SetMotionReverse(void *, int);
 int PlayMotionWithCallback(void *, int, MemberCallbackRecord);
-int MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+int MoveDisplayObjectTo(void *, int, int, int, int);
 int SetEntryAnimation(void *, int, int);
 int IsObjectRuleSlotUsed(void *, int, int);
-int ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int);
+int ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int);
 int ReturnMessageBar(MicrogameEditor *);
 int ResetEditorIdleTimer(MicrogameEditor *);
 extern int gBgLayers;   /* main-screen tile layers */
@@ -59,7 +60,7 @@ int SetEditorBlendMode1(MicrogameEditor *);
 /* Callback `i` of the table as a member of the scene control at 0x38:
  * the this adjustment is stored doubled, so 2 x 0x38 = 112. */
 static inline MemberCallbackRecord adjustedCallback(int i) {
-  MemberCallbackRecord c = target_0220b5e0[i];
+  MemberCallbackRecord c = gMicrogameEditorCallbacks[i];
   c.encodedThisAdjustment -= 112;
   return c;
 }
@@ -80,7 +81,7 @@ static inline MemberCallbackRecord adjustedCallback(int i) {
  * and objectInfoPanel away, deactivates sceneControlC84 and toolbar
  * controls 19-22, and marks the list items for redrawing. Always resets
  * the idle timer. */
-extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
+extern "C" void PressEditorItemButton(MicrogameEditor *editor,
                                            void *panel) {
 
   s32 occupied;
@@ -95,10 +96,10 @@ extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
   }
   switch (editor->state.current) {
   case EDITOR_TOP:
-    ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, panel, 0, 1, 0);
     editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
     StopSoundHandle_02005be0(editor->sound29E0, 0);
-    MoveWidgetToAbsolutePositionAlt(&editor->firstTabPanel, 0, 0, 8, 4);
+    MoveDisplayObjectTo(&editor->firstTabPanel, 0, 0, 8, 4);
     *(MemberCallbackRecord *)&editor->firstTabPanel.onFinish = adjustedCallback(130);
     PositionEditorPanel_02204278(editor, gNoCallback);
     SetMotionReverse(&editor->controls2AC8[0], 0);
@@ -133,12 +134,12 @@ extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
     break;
   case EDITOR_WIN_GROUP:
   case EDITOR_OBJECT_RULE:
-    ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, panel, 0, 1, 0);
     editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
     StopSoundHandle_02005be0(editor->sound29E0, 0);
     SetEditorInputMode1(editor);
     SetupSuspendPanelSlide(editor, &editor->rulePanel);
-    MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
+    MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
     PositionEditorPanel_0220421c(editor, gNoCallback);
     ReturnMessageBar(editor);
@@ -154,13 +155,13 @@ extern "C" void SuspendEditorPanelControls(MicrogameEditor *editor,
     break;
   case EDITOR_WIN_CONDITION:
   case EDITOR_RULE_ITEM:
-    ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, panel, 0, 1, 0);
     editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
     StopSoundHandle_02005be0(editor->sound29E0, 0);
     editor->savedListScroll = (s32)editor->listScroll;
     SetEditorBlendMode1(editor);
     SlideEditorControl_02202ecc(editor, &editor->ruleItemPanel);
-    MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
+    MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
     SetMotionReverse(&editor->sceneControlC84, 0);
     ReturnMessageBar(editor);

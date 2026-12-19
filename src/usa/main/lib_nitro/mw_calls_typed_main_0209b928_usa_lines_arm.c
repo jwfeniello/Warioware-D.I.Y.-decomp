@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SendPxiCommandLocked main_0209b928_usa_lines
 #define SetIrqDisableBit target_02094b80

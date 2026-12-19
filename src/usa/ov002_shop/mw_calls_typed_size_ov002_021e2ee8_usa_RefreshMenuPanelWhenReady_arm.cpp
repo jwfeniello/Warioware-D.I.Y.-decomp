@@ -5,7 +5,7 @@
 #define gNoCallback target_020bfc00
 #define StartPreviewMusic target_021ec7e4
 #define CopyRecordPreviewTiles target_02042790
-#define IsSaveRecordMatch target_02040094
+#define IsShelfEntryInSlot target_02040094
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -19,7 +19,7 @@ extern u8 target_021a2b68;
 extern int gShopEntryMode;
 void StartPreviewMusic(ShopScene *), CopyRecordPreviewTiles(ShopCase *, u8 *),
     SetMotionReverse(MenuSprite *, int);
-int IsSaveRecordMatch(Shelf *, int);
+int IsShelfEntryInSlot(Shelf *, int);
 }
 
 /* Step (gShopSteps[SHOP_STEP_PANEL_WHEN_READY]) that waits until panelDelay has counted down to
@@ -45,7 +45,7 @@ extern "C" void RefreshMenuPanelWhenReady(ShopScene *scene,
     if (gShopEntryMode == 1)
       SetMotionReverse(
           &scene->panelSprites[1],
-          !IsSaveRecordMatch(&scene->shelf, scene->shelf.selected));
+          !IsShelfEntryInSlot(&scene->shelf, scene->shelf.selected));
     else
       SetMotionReverse(&scene->panelSprites[1], 1);
   }

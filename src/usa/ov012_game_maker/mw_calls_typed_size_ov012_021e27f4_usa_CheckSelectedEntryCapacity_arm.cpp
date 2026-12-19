@@ -9,10 +9,10 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
-#define DrawEditorPromptBackground target_02038ca0
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define DrawPromptTextLayer target_02038ca0
+#define MoveDisplayObjectTo target_0200f084
 #define gSaveManagerHigh target_021cad24
 #define CountArtBlocks target_02031200
 #define HasExtendedRuleTime target_02030de4
@@ -34,9 +34,9 @@ int CountArtBlocks(u8 *, int, int), GetMessageString(u8 *, int),
     HasExtendedRuleTime(u8 *);
 void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
     ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
-    ActivateButtonAndPlaySound(u8 *, int, int, int, int), StartMotionDelay(u8 *, int),
-    DrawEditorPromptBackground(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int), SetMotionReverse(u8 *, int),
+    ShowButtonStateAndPlaySound(u8 *, int, int, int, int), StartMotionDelay(u8 *, int),
+    DrawPromptTextLayer(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
+    MoveDisplayObjectTo(u8 *, int, int, int, int), SetMotionReverse(u8 *, int),
     RestoreMakerPanels(u8 *), FillTilemapRange(u8 *, int),
     SizePromptToText(u8 *, u8 *, int, int, int, int, int, int);
 }
@@ -73,16 +73,16 @@ extern "C" void PressObjectCopyButton(MicrogameMaker *scene,
     ShowPromptSingleA((u8 *)scene, gNoCallback, cb);
     return;
   }
-  ActivateButtonAndPlaySound((u8 *)scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)scene, button, 0, 1, 0);
   StartMotionDelay((u8 *)&scene->base.control, MAKER_ANIMATION_CLOSE);
   MemberCallbackRecord cb = gMakerCallbacks[CALLBACK_COPY_READY];
   cb.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->base.control.done = cb;
   scene->base.control.flags |= MAKER_LOCKED;
-  DrawEditorPromptBackground((u8 *)scene, (u8 *)&scene->promptImage,
+  DrawPromptTextLayer((u8 *)scene, (u8 *)&scene->promptImage,
                   GetMessageString(gMessageBank, MAKER_MSG_PICK_COPY_TARGET));
   SetControlVisibility((u8 *)&scene->artButtons[ART_BUTTON_BACKGROUND], 0);
   SetControlVisibility((u8 *)&scene->artButtons[33], 0);
-  MoveWidgetToAbsolutePositionAlt((u8 *)&scene->artList, ART_LIST_COPY_X, 0, 8, 4);
+  MoveDisplayObjectTo((u8 *)&scene->artList, ART_LIST_COPY_X, 0, 8, 4);
   scene->copyCost = CountObjectArtBlocks(*owner, gMakerArtItem - 1);
 }

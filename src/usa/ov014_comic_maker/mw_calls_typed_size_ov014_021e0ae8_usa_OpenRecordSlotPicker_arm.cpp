@@ -3,12 +3,12 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define HideComicHomeControls target_021e180c
-#define MoveControlToControl target_0200ef78
-#define DrawEditorPromptBackground target_02038ca0
+#define PlaceDisplayObjectAt target_0200ef78
+#define DrawPromptTextLayer target_02038ca0
 #define DrawComicPanelThumbnails target_021e1f4c
 #define ChooseComicPanel target_021e1c78
 #define SetEntryAnimation target_02011960
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define SetHelpText target_020176c4
 #define gBgLayers target_021a0ad0
@@ -21,9 +21,9 @@ extern "C" {
 extern u8 gMessageBank[], target_021e395c[], target_021e3a08[];
 u8 *GetMessageString(u8 *, int);
 void HideComicHomeControls(ComicHome *, int), SetControlVisibility(void *, int),
-    MoveControlToControl(MenuSprite *, MenuSprite *), DrawEditorPromptBackground(ComicHome *, CanvasSurface *, u8 *),
+    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *), DrawPromptTextLayer(ComicHome *, CanvasSurface *, u8 *),
     DrawComicPanelThumbnails(ComicHome *), ChooseComicPanel(ComicHome *, int),
-    SetEntryAnimation(MenuSprite *, int, int), LoadTwoResources(u8 *),
+    SetEntryAnimation(MenuSprite *, int, int), SetRomDirectory(u8 *),
     LoadScreenTilemap(void *, u8 *, int, int), SetHelpText(void *, u8 *);
 }
 
@@ -48,12 +48,12 @@ extern "C" void ov014_021e0ae8_usa_OpenRecordSlotPicker(ComicHome *home, int mod
     if (!MENU_CONTROL_BITS(thumbnail)->locked) {
       SetControlVisibility(&home->importSprites[COMIC_CURSOR], 1);
       home->importSprites[COMIC_CURSOR].id = i;
-      MoveControlToControl(&home->importSprites[COMIC_CURSOR], thumbnail);
+      PlaceDisplayObjectAt(&home->importSprites[COMIC_CURSOR], thumbnail);
       home->shownPanel = i;
       break;
     }
   }
-  DrawEditorPromptBackground(home, &home->windowImage, GetMessageString(gMessageBank, COMIC_MSG_WHICH_PANEL));
+  DrawPromptTextLayer(home, &home->windowImage, GetMessageString(gMessageBank, COMIC_MSG_WHICH_PANEL));
   if (MENU_CONTROL_BITS(&home->importSprites[COMIC_CURSOR])->visible) {
     SetControlVisibility(&home->importSprites[COMIC_IMPORT_OK], 1);
     DrawComicPanelThumbnails(home);
@@ -63,7 +63,7 @@ extern "C" void ov014_021e0ae8_usa_OpenRecordSlotPicker(ComicHome *home, int mod
       SetEntryAnimation(&home->importSprites[COMIC_MARK + i], 0, 0);
     SetControlVisibility(&home->importSprites[COMIC_IMPORT_OK], 0);
   }
-  LoadTwoResources(target_021e395c);
+  SetRomDirectory(target_021e395c);
   LoadScreenTilemap(gBgLayers, target_021e3a08, 0, 0);
   SetHelpText(home->base.helpText, GetMessageString(gMessageBank, COMIC_MSG_HELP_IMPORT));
 }

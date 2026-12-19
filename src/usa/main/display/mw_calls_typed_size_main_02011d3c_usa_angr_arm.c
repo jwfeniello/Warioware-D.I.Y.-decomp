@@ -1,15 +1,15 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetRadioButtons main_02011d3c_usa_angr
 #define ResetNodeAndUpdate target_02089b3c
 #define DynamicCast target_020b6384
 #define GetDisplayChild target_0201168c
 #define SetEntryAnimation target_02011960
+#define gTypeInfoCDisplayObject target_020c0544
 /* NAMES END */
 #include "wwdiy/display.h"
 
 /* RTTI of CDisplayObject and CDisplayButton (__dynamic_cast arguments). */
-#define gDisplayObjectTypeInfo target_020c0544
+#define gDisplayObjectTypeInfo gTypeInfoCDisplayObject
 #define gDisplayButtonTypeInfo target_020c0594
 
 extern int ResetNodeAndUpdate(void *frameTimer);

@@ -3,16 +3,16 @@
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
-#define PlaySoundEffectAlt target_02005bb0
-#define SetControlPositionAndRefresh target_0200ef44
+#define StopSoundEffect target_02005bb0
+#define PlaceDisplayObject target_0200ef44
 /* NAMES END */
 #include "wwdiy/record_player.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
-void PlaySoundEffect(void *, int), PlaySoundEffectAlt(void *, int),
-    SetControlPositionAndRefresh(void *, short, short);
+void PlaySoundEffect(void *, int), StopSoundEffect(void *, int),
+    PlaceDisplayObject(void *, short, short);
 }
 
 /* Called every frame while the scroll thumb is held: moves the thumb with
@@ -35,12 +35,12 @@ extern "C" void DragRecordScrollThumb(RecordPlayer *player) {
   player->scrollTarget = pos;
   int offset = player->scroll;
   int index = player->order[player->current];
-  SetControlPositionAndRefresh(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
+  PlaceDisplayObject(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
                   (index - offset / RECORD_ROW_HEIGHT) * RECORD_ROW_HEIGHT +
                       RECORD_LIST_TOP - offset % RECORD_ROW_HEIGHT);
   if (!player->thumbStill) {
     if (old == player->scrollTarget) {
-      PlaySoundEffectAlt(player->sound, 1);
+      StopSoundEffect(player->sound, 1);
       player->thumbStill = 1;
     }
   } else if (old != player->scrollTarget) {

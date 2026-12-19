@@ -5,9 +5,9 @@
 #define ReadSignedRuleBits target_0202d6f8
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define ShowSlidingEditorControl_022032e4 target_022032e4
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ResetEditorPanelControlVisibility target_021fc9c0
 #define StartEditorObjectMotionPreview target_021f908c
 #define ShowSetupStagePreview target_02203a44
@@ -21,9 +21,9 @@ extern "C" {
 extern u8 gMessageBank[];
 int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
     ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int);
-void MoveControlToControl(EditorControl *, EditorControl *),
+void PlaceDisplayObjectAt(EditorControl *, EditorControl *),
     ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *);
 void StartEditorObjectMotionPreview(MicrogameEditor *), ShowSetupStagePreview(MicrogameEditor *);
 void ShowRulePreviewPage(MicrogameEditor *), DrawSpeedButtonLabels(MicrogameEditor *),
@@ -50,24 +50,24 @@ extern "C" void OpenEditorSpeedChoice(MicrogameEditor *editor, int refresh) {
     editor->chosenSpeed = 2;
   else {
     switch (editor->state.current) {
-    case 40:
+    case EDITOR_GO_SPEED:
       editor->chosenSpeed = ClampUnsigned_021e389c(
           ReadRuleBits(ACTION(editor), 62, 3), 0,
           4);
       break;
-    case 52:
+    case EDITOR_ROAM_SPEED:
       editor->chosenSpeed = ClampUnsigned_021e389c(
           ReadRuleBits(ACTION(editor), 55, 3), 0,
           4);
       break;
-    case 55:
+    case EDITOR_TARGET_SPEED:
       editor->chosenSpeed = ClampUnsigned_021e389c(
           ReadRuleBits(ACTION(editor), 32, 10), 0,
           4);
       break;
     }
   }
-  if (editor->state.current == 52) {
+  if (editor->state.current == EDITOR_ROAM_SPEED) {
     editor->motionPreview = 1;
     editor->areaMoving = 0;
     editor->areaLeft =
@@ -80,8 +80,8 @@ extern "C" void OpenEditorSpeedChoice(MicrogameEditor *editor, int refresh) {
         ReadSignedRuleBits(ACTION(editor), 45, 10);
   }
   ShowSlidingEditorControl_022032e4(editor, &editor->speedPanel, refresh, 1);
-  MoveControlToControl(&editor->SPEED_CURSOR, &editor->speedButtons[editor->chosenSpeed]);
-  if (editor->state.current == 52) {
+  PlaceDisplayObjectAt(&editor->SPEED_CURSOR, &editor->speedButtons[editor->chosenSpeed]);
+  if (editor->state.current == EDITOR_ROAM_SPEED) {
     editor->runtime.objects[editor->object].motion = 3;
     editor->runtime.objects[editor->object].movementArgs[0] = ClampUnsigned_021e389c(
         ReadRuleBits(ACTION(editor), 8, 4), 0, 3);
@@ -90,16 +90,16 @@ extern "C" void OpenEditorSpeedChoice(MicrogameEditor *editor, int refresh) {
         editor->chosenSpeed;
   }
   switch (editor->state.current) {
-  case 40:
-  case 55:
+  case EDITOR_GO_SPEED:
+  case EDITOR_TARGET_SPEED:
     ShowRulePreviewPage(editor);
     break;
-  case 52:
+  case EDITOR_ROAM_SPEED:
     StartEditorObjectMotionPreview(editor);
     ShowSetupStagePreview(editor);
     break;
   }
-  DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, SPEED_TITLE));
+  DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, SPEED_TITLE));
   ResetEditorPanelControlVisibility(editor);
   DrawSpeedButtonLabels(editor);
   LoadEditorRegionModeTilemap(editor);

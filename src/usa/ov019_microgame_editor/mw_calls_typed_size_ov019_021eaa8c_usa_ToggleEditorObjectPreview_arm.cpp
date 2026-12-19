@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleEditorObjectPreview ov019_021eaa8c_usa_ToggleEditorObjectPreview
-#define UpdateEditorObjectAnimationRecord target_02032fd8
+#define SetDisplaySpriteStartArt target_02032fd8
 #define ReadRuleBits target_0202d690
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gSaveManagerHigh target_021cad24
 #define ClampUnsigned_021e389c target_021e389c
 #define FillTileRect_02008ec0 target_02008ec0
@@ -33,11 +34,11 @@ struct PanelObject {
   virtual void slot3(int);
 };
 extern "C" {
-extern Action target_0220b5e0[];  /* the editor's member callbacks */
+extern Action gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 gSaveManagerHigh[];
 extern u8 target_021a0b20[];      /* a tile layer, probably on the sub screen */
 int ClampUnsigned_021e389c(int, int, int), ReadRuleBits(u8 *, int, int);
-void UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
+void SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
     FillTileRect_02008ec0(u8 *, int, int, int, int, int),
     SetEntryAnimation(EditorControl *, int, int), SetControlVisibility(EditorPanel *, int);
 }
@@ -65,20 +66,20 @@ extern "C" void ToggleEditorObjectPreview(MicrogameEditor *editor) {
   if (editor->panelF7E8.time >= 0x1E000) {
     state = editor->state.current;
     switch (state) {
-    case 24:
+    case EDITOR_SWITCH_TEST:
       game = EDITED_GAME;
-      UpdateEditorObjectAnimationRecord(
+      SetDisplaySpriteStartArt(
           &editor->spriteFD10, game,
           ClampUnsigned_021e389c(
               ReadRuleBits(editor->editingRule.conditions[editor->conditionIndex].bits,
                            CONDITION_OBJECT_BIT, 4),
               0U, 0xEU));
       break;
-    case 56:
-      UpdateEditorObjectAnimationRecord(&editor->spriteFD10, EDITED_GAME, editor->object);
+    case EDITOR_SWITCH_ACTION:
+      SetDisplaySpriteStartArt(&editor->spriteFD10, EDITED_GAME, editor->object);
       break;
-    case 67:
-      UpdateEditorObjectAnimationRecord(
+    case EDITOR_WIN_SWITCH_TEST:
+      SetDisplaySpriteStartArt(
           &editor->spriteFD10, EDITED_GAME,
           ReadRuleBits(&editor->editingWinGroup.conditions[editor->conditionIndex].bits,
                        WIN_CONDITION_OBJECT_BIT, 4));
@@ -99,7 +100,7 @@ extern "C" void ToggleEditorObjectPreview(MicrogameEditor *editor) {
     SetEntryAnimation(&editor->controlsF8C0[2], 0, animation);
     SetControlVisibility(&editor->panelF7E8, 1);
     editor->panelF7E8.time = 0;
-    *(Callback *)&editor->panelF7E8.onUpdate = static_cast<Callback>(target_0220b5e0[84]);
+    *(Callback *)&editor->panelF7E8.onUpdate = static_cast<Callback>(gMicrogameEditorCallbacks[84]);
     ((PanelObject *)&editor->panelF7E8)->slot3(0);
   }
 }

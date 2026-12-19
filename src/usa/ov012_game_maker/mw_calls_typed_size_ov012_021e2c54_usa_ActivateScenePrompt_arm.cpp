@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PauseSongPreview ov012_021e2c54_usa_ActivateScenePrompt
 #define SetBgLayersVisibility_021e9d74 target_021e9d74
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -9,7 +9,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gMakerCallbacks[];
 extern u8 target_0219f010[];  /* byte 0xD3: the song preview plays */
-void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetBgLayersVisibility_021e9d74(u8 *, int);
+void ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int), SetBgLayersVisibility_021e9d74(u8 *, int);
 }
 /* The play button's handler while paused (callback table entry 69). */
 #define CALLBACK_PAUSED 69
@@ -19,7 +19,7 @@ void ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetBgLayersVisibilit
  * playhead stops (imageF4 cleared) and SetBgLayersVisibility_021e9d74(scene,
  * 0) runs. */
 extern "C" void PauseSongPreview(MicrogameMaker *scene, MakerWidget *widget) {
-  ActivateButtonAndPlaySound((u8 *)scene, (u8 *)widget, 1, 1, 2);
+  ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)widget, 1, 1, 2);
   MemberCallbackRecord action = gMakerCallbacks[CALLBACK_PAUSED];
   action.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&widget->onPress = action;

@@ -1,38 +1,30 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneTimelineControl ov026_021ec6f0_usa_parameter_types
-#define gPlayTempo target_020c0b70
+#define SlideTvMessageIn ov026_021ec6f0_usa_parameter_types
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define SetControlPositionAndRefresh target_0200ef44
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define PlaceDisplayObject target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
+#define gPlayTempo target_020c0b70
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
+#include "wwdiy/tv_stage.h"
 
-typedef unsigned short ushort;
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern u8 gPlayTempo[];
 extern void SetSpriteAnimationIndex();
 extern void SetControlVisibility();
-extern void SetControlPositionAndRefresh();
-extern void MoveWidgetToAbsolutePositionAlt();
+extern void PlaceDisplayObject();
+extern void MoveDisplayObjectTo();
 
-void UpdateSceneTimelineControl(undefined *arg0,s16 arg1)
-
+/* Slides a message ("SPEED UP", "BOSS STAGE", "1UP" or "GAME OVER",
+ * gTvMessage*[style]) in from the right to the middle of the bottom screen,
+ * in 24 ticks, slowing down. */
+void SlideTvMessageIn(TvStage *stage, short animation)
 {
-  int iVar1;
-  
-  SetSpriteAnimationIndex(arg0 + 0x43acc,(short)arg1);
-  SetControlPositionAndRefresh(arg0 + 0x43a04,0x180,0x60);
-  SetControlVisibility(arg0 + 0x43a04,1);
-  iVar1 = ((s32)(0xb40) / (s32)((*(s32 *)gPlayTempo)));
-  MoveWidgetToAbsolutePositionAlt(arg0 + 0x43a04,0x80,0x60,(ushort)iVar1,'\x04');
-  *(undefined4 *)(arg0 + 0x43e60) = 1;
-  return;
-}
+    int frames;
 
+    SetSpriteAnimationIndex(stage->message.image, (short)animation);
+    PlaceDisplayObject(&stage->message, TV_MESSAGE_RIGHT, TV_MESSAGE_Y);
+    SetControlVisibility(&stage->message, 1);
+    frames = TV_MESSAGE_SLIDE_FRAMES(gPlayTempo);
+    MoveDisplayObjectTo(&stage->message, TV_MESSAGE_CENTER, TV_MESSAGE_Y,
+                                    (unsigned short)frames, MOTION_CURVE_EASE_OUT);
+    stage->messageState = TV_MESSAGE_SHOWN;
+}

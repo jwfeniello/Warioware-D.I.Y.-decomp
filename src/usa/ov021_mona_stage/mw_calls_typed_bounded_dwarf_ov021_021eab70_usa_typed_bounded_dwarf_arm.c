@@ -1,53 +1,40 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_OnLevelUp ov021_021eab70_usa_typed_bounded_dwarf
-#define gScreens target_020c94f4
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
-#define gPalettes target_021a0a6c
 #define LoadPaletteFromMemory target_02007bac
 #define PlaySoundIfEnabled target_02005b84
 #define SetControlVisibility target_0200ea20
+#define GetPaletteIndexForTarget target_02007eb0
 /* NAMES END */
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef unsigned char u8;
+#include "wwdiy/mona_stage.h"
 
-extern int GetSpriteShapeSizeIndex();
+extern int GetPaletteIndexForTarget();
 extern int LoadSceneBackgroundCharData();
 extern int LoadTileResourceAt();
-extern u8 gScreens[];
-extern u8 gPalettes[];
-extern u8 target_021a0af8[];
-extern u8 target_021a0b48[];
-extern u8 target_021ed694[];
+extern MonaStageTables gMonaTables;
 extern unsigned int LoadPaletteFromMemory();
 extern void PlaySoundIfEnabled();
 extern void SetControlVisibility();
 
-void  MonaStage_OnLevelUp(void *a1)
+/* Hook onLevelUp: starts the level-up screen in the plain corridor, with
+ * the logo outside the bottom screen on the right. */
+void MonaStage_OnLevelUp(MonaStage *stage)
 {
-  int v2; 
-  int v3; 
-
-  (*(u32 *)(gScreens + 0x64)) = 0;
-  (*(u32 *)(gScreens + 0x68)) = 1;
-  (*(u32 *)(gScreens + 0x6c)) = 2;
-  (*(u32 *)(gScreens + 0x120)) = 20;
-  (*(u32 *)(gScreens + 0x248)) = 20;
-  v2 = GetSpriteShapeSizeIndex(20);
-  LoadPaletteFromMemory((char *)((void *)gPalettes) + 12 * v2, (*(u32 *)(target_021ed694 + 0x1c)), 0, 0, 0x40u);
-  v3 = GetSpriteShapeSizeIndex(36);
-  LoadPaletteFromMemory((char *)((void *)gPalettes) + 12 * v3, (*(u32 *)(target_021ed694 + 0x5c)), 0, 0, 0x40u);
-  LoadSceneBackgroundCharData(22, (unsigned int *)(*(u32 *)(target_021ed694 + 0xdc)), 0, 1);
-  LoadTileResourceAt((int)((void *)target_021a0af8), 0, (int)a1 + 271668);
-  LoadSceneBackgroundCharData(38, (unsigned int *)(*(u32 *)(target_021ed694 + 0x2c)), 0, 1);
-  LoadTileResourceAt((int)((void *)target_021a0b48), 0, (int)a1 + 271748);
-  *((u16 *)a1 + 141246) = 304;
-  *((u16 *)a1 + 141247) = 130;
-  SetControlVisibility((char *)a1 + 282472, 1);
-  *((u32 *)a1 + 71787) = 0;
-  PlaySoundIfEnabled((int)a1 + 266696, 451);
+  gStageDisplay.main.priority[0] = 0;
+  gStageDisplay.main.priority[1] = 1;
+  gStageDisplay.main.priority[2] = 2;
+  gStageDisplay.main.blend[STAGE_BLEND_BOTTOM_LAYERS] = STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
+  gStageDisplay.sub.blend[STAGE_BLEND_BOTTOM_LAYERS] = STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
+  LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaTables.wonBottomPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+  LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaTables.wonTopPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+  LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaTables.wonBottomChars[0], 0, 1);
+  LoadTileResourceAt(&gMainBg2, 0, &stage->wonBottom[0]);
+  LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaTables.wonTopChars[0], 0, 1);
+  LoadTileResourceAt(&gSubBg2, 0, &stage->wonTop[0]);
+  stage->logo.x = 304;
+  stage->logo.y = 130;
+  SetControlVisibility(&stage->logo, 1);
+  stage->levelUpStep = MONA_LEVEL_UP_LOGO;
+  PlaySoundIfEnabled(stage->play.music, MONA_MUSIC_LEVEL_UP);
 }
-

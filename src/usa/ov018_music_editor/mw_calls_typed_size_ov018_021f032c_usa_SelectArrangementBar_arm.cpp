@@ -16,7 +16,7 @@
 #define IsArrangementPlaying target_021f7940
 #define GetTouchPosition target_020059b4
 #define gArrangementLayoutX target_0220b5de
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetPromptTextImmediate target_02039814
 #define InitTempoTiming target_020346e8
 #define DoNothing_021f5ba0 target_021f5ba0
@@ -42,7 +42,7 @@ extern int gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHT
 extern int gArrangementSelectedSlot; /* selected slot */
 void PlaySoundEffect(MusicSound *, int), SetArrangementMode(ArrangementScene *, int),
     SelectArrangementSlot(ArrangementScene *, int, int),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, unsigned short, int),
+    MoveDisplayObjectTo(MusicWidget *, short, short, unsigned short, int),
     SetPromptTextImmediate(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int),
     SetEntryAnimation(MusicWidget *, int, int), SetControlVisibility(void *, int),
     InitTempoTiming(MusicTiming *, int), MoveArrangementPlaybackToSlot(ArrangementScene *, int),
@@ -104,7 +104,7 @@ extern "C" void SelectArrangementBar(ArrangementScene *scene, MusicWidget *bar) 
       SetEntryAnimation(&scene->widgets[slot], 0, 1);
       short x = gArrangementLayoutX[(gArrangementHighlightedSlot + ARRANGE_SLOT_WIDGETS) * ARRANGE_LAYOUT_SHORTS];
       short y = GetArrangementBarY(scene, gArrangementHighlightedSlot); /* the bar's y */
-      MoveWidgetToAbsolutePositionAlt(&scene->widgets[ARRANGE_SLOT_CURSOR], x, y, 8, 4);
+      MoveDisplayObjectTo(&scene->widgets[ARRANGE_SLOT_CURSOR], x, y, 8, 4);
       MoveArrangementPlaybackToSlot(scene, gArrangementHighlightedSlot);
       PlaySoundEffect(&scene->soundEffects, SOUND_SELECT);
     }

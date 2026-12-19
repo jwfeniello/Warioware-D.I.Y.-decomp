@@ -4,7 +4,7 @@
 #define CopyTilemapRectangle target_0200906c
 #define FillTileGrid_02009718 target_02009718
 #define LoadPaletteData target_02007a08
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
 #define gBgLayers target_021a0ad0
 #define gPalettes target_021a0a6c
 /* NAMES END */
@@ -18,7 +18,7 @@ extern const int gShopBoothFirstLogo[];
 void CopyTilemapRectangle(BgLayer *, int, int, int, int, BgLayer *, int, int),
     FillTileGrid_02009718(BgLayer *, int),
     LoadPaletteData(PaletteBuffer *, int, unsigned short *, int, int);
-int GetSpriteShapeSizeIndex(int);
+int GetPaletteIndexForTarget(int);
 }
 
 /* Shows the logo of a booth's option on sub BG1 (AnimateMenuSlotTransition
@@ -32,6 +32,6 @@ extern "C" void ShowBoothOptionLogo(ShopScene *scene, int booth, int option) {
   BgLayer *layer = &gBgLayers[5];
   CopyTilemapRectangle(layer, 8, 5, 16, 14, &scene->logoTilemap, 0, logo * 14);
   FillTileGrid_02009718(layer, 5);
-  LoadPaletteData(&gPalettes[GetSpriteShapeSizeIndex(36)], 160, scene->logoPalette.colors,
+  LoadPaletteData(&gPalettes[GetPaletteIndexForTarget(36)], 160, scene->logoPalette.colors,
                   logo << 5, 32);
 }

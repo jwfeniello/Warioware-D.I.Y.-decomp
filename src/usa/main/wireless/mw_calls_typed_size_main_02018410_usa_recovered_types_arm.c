@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMicPitchLevel main_02018410_usa_recovered_types
 #define DetectPitch target_02017ba8

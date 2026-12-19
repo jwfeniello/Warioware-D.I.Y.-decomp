@@ -5,12 +5,12 @@
 #define gArrangementSelectedSlot target_021a2bfc
 #define gArrangementLayoutX target_0220b5de
 #define gTouchInput target_020c97d8
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetControlVisibility target_0200ea20
 #define GetTouchPosition target_020059b4
 #define gArrangementLayout target_0220b5dc
 #define SetEntryAnimation target_02011960
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 /* NAMES END */
@@ -22,9 +22,9 @@ extern const ArrangementLayout gArrangementLayout[];
 extern MusicSong *gMusicSong;
 extern u8 gTouchInput[];
 extern int gArrangementSelectedSlot; /* selected slot */
-void MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, unsigned short, int),
+void MoveDisplayObjectTo(MusicWidget *, short, short, unsigned short, int),
     SetEntryAnimation(MusicWidget *, int, int), SetControlVisibility(MusicWidget *, int),
-    SetControlPositionAndRefresh(MusicWidget *, short, short);
+    PlaceDisplayObject(MusicWidget *, short, short);
 short GetArrangementBarY(ArrangementScene *, int), GetAbsoluteX(MusicWidget *),
     GetAbsoluteY(MusicWidget *);
 unsigned short *GetTouchPosition(u8 *);
@@ -56,7 +56,7 @@ unsigned short *GetTouchPosition(u8 *);
 extern "C" void DragArrangementPattern_021f0e64(ArrangementScene *scene) {
   int out;
   int x = GetTouchPosition(gTouchInput)[0] - scene->grabX, y = GetTouchPosition(gTouchInput)[1] - scene->grabY;
-  MoveWidgetToAbsolutePositionAlt(BAR(gArrangementSelectedSlot), x, y, 0, 4);
+  MoveDisplayObjectTo(BAR(gArrangementSelectedSlot), x, y, 0, 4);
   int found = 0, move = 1;
   int cx = GetAbsoluteX(DROP_MARKER);
   int cy = GetAbsoluteY(DROP_MARKER);
@@ -125,9 +125,9 @@ extern "C" void DragArrangementPattern_021f0e64(ArrangementScene *scene) {
         u8 slide : 1; /* bit 3 */
       };
       if (((MarkerFlags *)&DROP_MARKER->flags)->slide)
-        MoveWidgetToAbsolutePositionAlt(DROP_MARKER, cx, cy, 8, 4);
+        MoveDisplayObjectTo(DROP_MARKER, cx, cy, 8, 4);
       else
-        SetControlPositionAndRefresh(DROP_MARKER, cx, cy);
+        PlaceDisplayObject(DROP_MARKER, cx, cy);
     }
     SetControlVisibility(DROP_MARKER, 1);
   } else

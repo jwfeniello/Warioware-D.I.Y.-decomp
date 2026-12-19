@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StopSongPreview ov012_021e2acc_usa_ResetCreationPreviewControls
 #define SetBgLayersVisibility_021e9d74 target_021e9d74
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetEntryAnimation target_02011960
 #define InitTempoTiming target_020346e8
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -46,7 +46,7 @@ void ImportObjectAnimations(u8 *, u8 *, int, int, u8 *),
 }
 extern "C" {
 void CopyGameBackground(u8 *, u8 *, int, int),
-    ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int), SetEntryAnimation(u8 *, int, int),
+    ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int), SetEntryAnimation(u8 *, int, int),
     InitTempoTiming(u8 *, int), SetSpriteAnimationIndex(u8 *, int),
     PositionSongPreviewCursor(u8 *), SetBgLayersVisibility_021e9d74(u8 *, int),
     SetControlVisibility(u8 *, int);
@@ -64,7 +64,7 @@ extern u8 target_0219f010[];
  * hidden. */
 extern "C" void StopSongPreview(MicrogameMaker *scene, MakerWidget *button) {
   if (button)
-    ActivateButtonAndPlaySound((u8 *)scene, (u8 *)button, 0, 1, 0);
+    ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)button, 0, 1, 0);
   SetEntryAnimation((u8 *)&scene->musicButtons[MUSIC_BUTTON_PLAY], 0, 0);
   *(Callback *)&scene->musicButtons[MUSIC_BUTTON_PLAY].onPress = static_cast<Callback>(gMakerCallbacks[CALLBACK_PLAY]);
   scene->songState = SONG_STOPPED;

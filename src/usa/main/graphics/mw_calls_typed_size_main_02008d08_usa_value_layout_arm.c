@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AllocateTileBuffer main_02008d08_usa_value_layout
 #define ReleaseTileBuffer target_02008dec

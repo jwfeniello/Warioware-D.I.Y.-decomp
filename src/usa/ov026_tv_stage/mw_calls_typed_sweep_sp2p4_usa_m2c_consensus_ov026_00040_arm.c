@@ -1,23 +1,18 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartSceneSpriteMotion ov026_021ec780_usa_m2c_consensus_sweep_sp2p4_byte
-#define gPlayTempo target_020c0b70
+#define SlideTvMessageOut ov026_021ec780_usa_m2c_consensus_sweep_sp2p4_byte
 #define _s32_div_f target_020b3f68
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
+#define gPlayTempo target_020c0b70
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/tv_stage.h"
 
-extern s32 gPlayTempo;
-s32 _s32_div_f(s32, s32);
-void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
+int _s32_div_f(int, int);
+void MoveDisplayObjectTo(StageSprite *, short x, int y, unsigned short frames,
+                                     unsigned char curve);
 
-void StartSceneSpriteMotion(void *arg0) {
-    MoveWidgetToAbsolutePositionAlt(((void *)arg0) + 0x43A04, -0x80, 0x60, (u16) _s32_div_f(0xB40, gPlayTempo), 4U);
-    M2C_FIELD(arg0, s32 *, 0x43E60) = 2;
+/* Slides the message out to the left, in 24 ticks, slowing down. */
+void SlideTvMessageOut(TvStage *stage) {
+    MoveDisplayObjectTo(&stage->message, TV_MESSAGE_LEFT, TV_MESSAGE_Y,
+                                    (unsigned short)_s32_div_f(0xB40, gPlayTempo), MOTION_CURVE_EASE_OUT);
+    stage->messageState = TV_MESSAGE_GONE;
 }
-

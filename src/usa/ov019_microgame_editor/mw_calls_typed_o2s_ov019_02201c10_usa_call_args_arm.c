@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorDirectionChoice ov019_02201c10_usa_call_args
 #define gSaveManagerHigh target_021cad24
@@ -6,9 +5,9 @@
 #define GetMessageString target_0200c3cc
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
-#define MoveControlToControl target_0200ef78
-#define UpdateEditorObjectAnimationRecord target_02032fd8
-#define DrawEditorPromptBackground target_02038ca0
+#define PlaceDisplayObjectAt target_0200ef78
+#define SetDisplaySpriteStartArt target_02032fd8
+#define DrawPromptTextLayer target_02038ca0
 #define RestoreEditorBackgroundLayers target_021f840c
 #define ResetEditorPanelControlVisibility target_021fc9c0
 #define ShowSlidingEditorControl_022032e4 target_022032e4
@@ -28,9 +27,9 @@ extern s32 gMessageBank;
 u8 *GetMessageString(s32 *bank, s32 id);
 u32 ReadRuleBits(const void *bits, s32 start, s32 width);
 u32 ClampUnsigned_021e389c(u32, u32, u32);
-void MoveControlToControl(EditorControl *, EditorControl *);
-void UpdateEditorObjectAnimationRecord(EditorSprite *, s32 game, s32 object);
-void DrawEditorPromptBackground(MicrogameEditor *, u8 *image, s32 text);
+void PlaceDisplayObjectAt(EditorControl *, EditorControl *);
+void SetDisplaySpriteStartArt(EditorSprite *, s32 game, s32 object);
+void DrawPromptTextLayer(MicrogameEditor *, u8 *image, s32 text);
 void RestoreEditorBackgroundLayers(void *);
 void ResetEditorPanelControlVisibility(MicrogameEditor *);
 void ShowSlidingEditorControl_022032e4(void *, EditorPanel *, s32 reverse, int horizontal);
@@ -59,10 +58,10 @@ read_from_action:
         editor->angle = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], ACTION_DIRECTION), 0U, 7U);
     }
     ShowSlidingEditorControl_022032e4(editor, &editor->directionPanel, refresh, 1);
-    UpdateEditorObjectAnimationRecord(&editor->sprite1F860, EDITED_GAME, (s32) editor->object);
-    MoveControlToControl(&editor->DIRECTION_CURSOR, &editor->directionButtons[editor->angle]);
+    SetDisplaySpriteStartArt(&editor->sprite1F860, EDITED_GAME, (s32) editor->object);
+    PlaceDisplayObjectAt(&editor->DIRECTION_CURSOR, &editor->directionButtons[editor->angle]);
     ShowRulePreviewPage(editor);
-    DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, DIRECTION_TITLE));
+    DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, DIRECTION_TITLE));
     ResetEditorPanelControlVisibility(editor);
     RestoreEditorBackgroundLayers(editor);
 }

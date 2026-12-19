@@ -1,39 +1,41 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_IsIntroDone ov026_021e8ecc_usa_FinishSceneTimeline
 #define SetAnimationIfChanged target_0200aa6c
-#define gPlayMaxLives target_021a2c44
-#define SetSceneBackground target_021ec000
-#define SelectTimedEntry target_021ebc74
+#define SetTvPicture target_021ec000
+#define GetTvTimelinePicture target_021ebc74
 #define SetControlVisibility target_0200ea20
+#define gPlayMaxLives target_021a2c44
 /* NAMES END */
-#include "generated/ov026_scene_animation.h"
+#include "wwdiy/tv_stage.h"
+
 extern "C" {
-extern short target_021ec97c[], target_021ec94c[], target_021eca18[],
-    target_021ec9dc[], target_021eca0c[];
-extern int gPlayMaxLives;
-extern FrameStep target_021ecbac[];
+void SetTvPicture(TvStage *stage, int picture);
+int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int count, int loopFrom);
+void SetAnimationIfChanged(SpriteImage *image, short animation);
+void SetControlVisibility(StageSprite *sprite, int visible);
 }
-extern "C" int TvStage_IsIntroDone(u8 *scene, int time) {
-  if (scene[0x43e64])
+
+/* introDone (slot 45): a tick of the intro. The television is switched on
+ * (gTvPowerOnTimeline); halfway the set comes to life: emblem, moustache,
+ * speakers and dials start to idle and the plate with the series appears.
+ * Done after 240 ticks, or at once in the modes without an intro. */
+extern "C" int TvStage_IsIntroDone(TvStage *stage, int time) {
+  if (stage->noIntro)
     return 1;
-  int frame = time >> 12;
-  SetSceneBackground(scene,
-                  SelectTimedEntry(scene, frame, target_021ecbac, 15, 12));
-  if (frame > 120) {
-    SetAnimationIfChanged(scene + 0x430bc,
-                    target_021ec97c[*(int *)(scene + 0x43e54)]);
+  int tick = time >> 12;
+  SetTvPicture(stage, GetTvTimelinePicture(stage, tick, gTvPowerOnTimeline, 15, 12));
+  if (tick > 120) {
+    SetAnimationIfChanged(stage->emblem.image, gTvEmblemIdle[stage->style]);
     for (int i = 0; i < gPlayMaxLives; i++)
-      SetAnimationIfChanged(((SceneSprite *)(scene + 0x42a34))[i].animation,
-                      (short)(target_021ec9dc[*(int *)(scene + 0x43e54)] + 1));
-    if (*(int *)(scene + 0x43e58) != -1)
-      SetControlVisibility(scene + 0x43b74, 1);
+      SetAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
+                            (short)(gTvDialFirst[stage->style] + TV_DIAL_IDLE));
+    if (stage->series != TV_SERIES_NONE)
+      SetControlVisibility(&stage->plate, 1);
     for (int i = 0; i < 2; ++i)
-      SetAnimationIfChanged(((SceneSprite *)(scene + 0x43724))[i].animation,
-                      (short)(target_021eca0c[*(int *)(scene + 0x43e54)] + 1));
-    SetAnimationIfChanged(scene + 0x4350c,
-                    target_021ec94c[*(int *)(scene + 0x43e54)]);
-    SetAnimationIfChanged(scene + 0x4367c,
-                    target_021eca18[*(int *)(scene + 0x43e54)]);
+      SetAnimationIfChanged(STAGE_SPRITES(stage->speakers)[i].image,
+                            (short)(gTvSpeakerFirst[stage->style] + TV_SPEAKER_IDLE));
+    SetAnimationIfChanged(stage->mustache[0].image, gTvMustacheLeftIdle[stage->style]);
+    SetAnimationIfChanged(stage->mustache[1].image, gTvMustacheRightIdle[stage->style]);
   }
-  return frame >= 240;
+  return tick >= TV_INTRO_TICKS;
 }

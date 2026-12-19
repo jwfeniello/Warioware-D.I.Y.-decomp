@@ -1,20 +1,19 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetWidgetAnimationForEditorMode ov017_021eef00_usa_m2c_abi_sweep_sp2p4_natural
 #define SetEntryAnimation target_02011960
 #define DynamicCast target_020b6384
+#define gTypeInfoCDisplayObject target_020c0544
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-M2C_UNK SetEntryAnimation();
-extern M2C_UNK target_020c0544; /* RTTI descriptors for DynamicCast */
-extern M2C_UNK target_020c0588;
+void SetEntryAnimation();
+extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for DynamicCast */
+extern u8 target_020c0588[];
 void * DynamicCast();
 
 /* Widget callback: sets the widget's active bit and, cast to a sprite
@@ -26,7 +25,7 @@ void SetWidgetAnimationForEditorMode(GraphicsEditor *editor, GraphicsWidget *wid
     entry = widget;
     widget->active = 1;
     if (entry != NULL) {
-        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
+        entry = DynamicCast(entry, gTypeInfoCDisplayObject, target_020c0588, -1);
     }
     if (entry == NULL) {
         return;

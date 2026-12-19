@@ -1,15 +1,14 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetScriptSceneResourcesOnInit main_02034c40_usa_m2c
+#define InitTutorialScript main_02034c40_usa_m2c
 #define AdvanceTempoTiming main_020348c4_usa_m2c
 #define ClampInt_02034dec main_02034dec_usa_m2c
 #define StopTutorialScript main_02034e08_usa_m2c
-#define ResetScriptSceneResourcesOnShutdown main_02034c4c_usa_m2c
-#define InitFramePreviewCanvas main_02035d60_usa_m2c
-#define CallInitializeScenePromptControls main_0203566c_usa_m2c
+#define ShutdownTutorialScript main_02034c4c_usa_m2c
+#define InitObjectFrameCanvas main_02035d60_usa_m2c
+#define StartSceneBase main_0203566c_usa_m2c
 #define IsTutorialScriptDone main_02034e88_usa_m2c
 #define InitCanvasSurface target_01ff82f0
-#define SetRect_02035e20 target_02035e20
+#define SetCanvasClipRect target_02035e20
 #define FreeMessageBank target_0200c390
 #define gMessageBank target_021a2760
 #define FillCanvas target_01ff8398
@@ -17,121 +16,134 @@
 #define InitializeScenePromptControls target_02035678
 #define gKeyInput target_020c975c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/key_input.h"
 
- InitCanvasSurface();
- FillCanvas();
- FreeHeapLocked();
- FreeMessageBank();
- target_02034e08();
- InitializeScenePromptControls();
- SetRect_02035e20();
-extern M2C_UNK gKeyInput;
-extern M2C_UNK gMessageBank;
+void InitCanvasSurface();
+void FillCanvas();
+void FreeHeapLocked();
+void FreeMessageBank();
+void target_02034e08();                    /* StopTutorialScript, below */
+void InitializeScenePromptControls();
+void SetCanvasClipRect();
+extern KeyInput gKeyInput;
+extern int gMessageBank;
 
-void ResetScriptSceneResourcesOnInit(void) {
+/* Ends the tutorial script at the start of the game systems; the script
+ * object passes through in its register. */
+void InitTutorialScript(void) {
     target_02034e08();
 }
 
-void AdvanceTempoTiming(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x18) = 0;
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x10) >= 0x7800) {
-        M2C_FIELD(arg0, s8 *, 0x18) = 1;
-        M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) + 1);
-        M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) - 0x7800);
-        if (!(M2C_FIELD(arg0, s32 *, 0xC) & 1)) {
-            M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 4);
+/* Moves the song's clock on by `elapsed` ticks (20.12; negative runs it
+ * backwards). A step is MICROGAME_STEP_TIME long; stepReached is set for the
+ * call that starts a new one. A changed swing setting takes effect only at an
+ * even step, so that a long and a short step always stay together. */
+void AdvanceTempoTiming(MicrogameTiming *timing, int elapsed) {
+    timing->stepReached = 0;
+    if (timing->stepTime >= MICROGAME_STEP_TIME) {
+        timing->stepReached = 1;
+        timing->step = timing->step + 1;
+        timing->stepTime = timing->stepTime - MICROGAME_STEP_TIME;
+        if (!(timing->step & 1)) {
+            timing->swingActive = timing->swing;
         }
     }
-    if ((arg1 < 0) && ((s32) M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        M2C_FIELD(arg0, s8 *, 0x18) = 1;
-        M2C_FIELD(arg0, s32 *, 0xC) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - 1);
-        M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + 0x7800);
-        if (M2C_FIELD(arg0, s32 *, 0xC) & 1) {
-            M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 4);
+    if ((elapsed < 0) && (timing->stepTime < 0)) {
+        timing->stepReached = 1;
+        timing->step = timing->step - 1;
+        timing->stepTime = timing->stepTime + MICROGAME_STEP_TIME;
+        if (timing->step & 1) {
+            timing->swingActive = timing->swing;
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) (M2C_FIELD(arg0, s32 *, 0x14) + arg1);
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) + arg1);
+    timing->position = timing->position + elapsed;
+    timing->stepTime = timing->stepTime + elapsed;
 }
 
-void ClampInt_02034dec(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+void ClampInt_02034dec(int *value, int min, int max) {
+    if (*value < min) {
+        *value = min;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if (*value > max) {
+        *value = max;
     }
 }
 
-void StopTutorialScript(void *arg0) {
-    FreeMessageBank(&gMessageBank, 0x19);
-    if (M2C_FIELD(arg0, s32 *, 0xDC) != -1) {
-        FreeMessageBank(&gMessageBank);
+#define TUTORIAL_COMMON_BANK 0x19          /* the message bank every tutorial uses (LoadScriptMessageBank) */
+
+/* Ends the running tutorial script: frees its message banks and its file,
+ * forgets the position and the calls, and lets the player use the buttons
+ * again. */
+void StopTutorialScript(TutorialScript *script) {
+    FreeMessageBank(&gMessageBank, TUTORIAL_COMMON_BANK);
+    if (script->messageBank != -1) {
+        FreeMessageBank(&gMessageBank);    /* messageBank, still in its register */
     }
-    M2C_FIELD(arg0, s32 *, 0xDC) = -1;
-    if (M2C_FIELD(arg0, s32 *, 4) != 0) {
+    script->messageBank = -1;
+    if (script->commands != 0) {
         FreeHeapLocked();
-        M2C_FIELD(arg0, s32 *, 4) = 0;
+        script->commands = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0xCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD0) = -1;
-    M2C_FIELD(arg0, s32 *, 0xD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(&gKeyInput, s8 *, 0x78) = 1;
+    script->depth = 0;
+    script->file = -1;
+    script->index = 0;
+    script->count = 0;
+    script->current.opcode = 0;
+    gKeyInput.enabled = 1;
 }
 
-void ResetScriptSceneResourcesOnShutdown(void) {
+/* The same when the game systems shut down. */
+void ShutdownTutorialScript(void) {
     target_02034e08();
 }
 
-void InitFramePreviewCanvas(void *arg0, u32 arg1) {
-    switch (arg1) {
+/* Sets up a 64 x 64 canvas for one frame of an object whose art is
+ * MICROGAME_ART_SIZE(size) pixels square: everything outside a square of that
+ * size in the middle is clipped. Starts empty. */
+void InitObjectFrameCanvas(CanvasSurface *canvas, unsigned int size) {
+    switch (size) {
     default:
         break;
     case 0:
-        InitCanvasSurface(arg0, 8, 8);
-        SetRect_02035e20(arg0, 0x18, 0x28, 0x18, 0x28);
+        InitCanvasSurface(canvas, 8, 8);
+        SetCanvasClipRect(canvas, 24, 40, 24, 40);
         break;
     case 1:
-        InitCanvasSurface(arg0, 8, 8);
-        SetRect_02035e20(arg0, 0x10, 0x30, 0x10, 0x30);
+        InitCanvasSurface(canvas, 8, 8);
+        SetCanvasClipRect(canvas, 16, 48, 16, 48);
         break;
     case 2:
-        InitCanvasSurface(arg0, 8, 8);
-        SetRect_02035e20(arg0, 8, 0x38, 8, 0x38);
+        InitCanvasSurface(canvas, 8, 8);
+        SetCanvasClipRect(canvas, 8, 56, 8, 56);
         break;
     case 3:
-        InitCanvasSurface(arg0, 8, 8);
+        InitCanvasSurface(canvas, 8, 8);
         break;
     }
-    FillCanvas(arg0, 0);
+    FillCanvas(canvas, 0);
 }
 
-void CallInitializeScenePromptControls(void) {
+/* IMenuBase's start function (vtable slot 2): sets up the prompt window,
+ * the message bar and the other controls every screen has. */
+void StartSceneBase(void) {
     InitializeScenePromptControls();
 }
 
-s32 IsTutorialScriptDone(void *arg0) {
-    s32 temp_r1;
-    s32 var_r2;
-    s32 var_r3;
+/* Whether the script has run to its end (or none runs). */
+int IsTutorialScriptDone(TutorialScript *script) {
+    int opcode;
+    int done;
+    int atEnd;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 8);
-    var_r2 = 1;
-    var_r3 = 1;
-    if ((temp_r1 != 0) && (temp_r1 != 0x4A)) {
-        var_r3 = 0;
+    opcode = script->current.opcode;
+    done = 1;
+    atEnd = 1;
+    if ((opcode != 0) && (opcode != TUTORIAL_OP_END)) {
+        atEnd = 0;
     }
-    if ((var_r3 == 0) && ((s32) M2C_FIELD(arg0, s32 *, 0xD4) < (s32) M2C_FIELD(arg0, s32 *, 0xD8))) {
-        var_r2 = 0;
+    if ((atEnd == 0) && (script->index < script->count)) {
+        done = 0;
     }
-    return var_r2;
+    return done;
 }
-

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMpReceivers main_0201cce4_usa_arithmetic
 #define QueueChannelEventRecord target_0201bd80

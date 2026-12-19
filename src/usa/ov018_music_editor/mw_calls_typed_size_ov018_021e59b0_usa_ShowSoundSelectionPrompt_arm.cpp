@@ -7,7 +7,7 @@
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetWidgetTextFromTable target_02037c78
 #define SetPromptLayout target_02038880
 #define ShowPromptPair target_0203812c
@@ -24,7 +24,7 @@ extern u8 gMessageBank[];
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 int IsEditedPatternLocked(NoteEditor *), GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
     SetWidgetTextFromTable(NoteEditor *, MusicWidget *, int),
     SetPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
                     int, int, int, int, int, int),
@@ -48,7 +48,7 @@ extern "C" void OpenInstrumentPickerPrompt(NoteEditor *editor,
   if (IsEditedPatternLocked(editor))
     return;
   *(MemberCallbackRecord *)&editor->callback94 = gNoCallback;
-  ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
   editor->pickerValue = (u8)EDIT_PATTERN.instrument[gMusicEditTrack];
   if (editor->pickerValue > MUSIC_INSTRUMENTS - 1)
     editor->pickerValue = MUSIC_INSTRUMENTS - 1;

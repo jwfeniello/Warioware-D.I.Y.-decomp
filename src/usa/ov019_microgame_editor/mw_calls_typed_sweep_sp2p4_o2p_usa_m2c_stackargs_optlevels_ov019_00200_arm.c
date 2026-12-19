@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InvalidateEditorListItems ov019_021fc764_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 #define ClearEditorActionHighlights ov019_021fd344_usa_m2c_stackargs_sweep_sp2p4_natural_o2p

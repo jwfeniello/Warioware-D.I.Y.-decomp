@@ -1,6 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gsiMemoryCallbacksSet main_020511e0_usa_m2c
+#define gLastSocketError target_021cca7c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -12,7 +12,7 @@ typedef s32 M2C_UNK;
  target_02050544();
  target_02050664();
  target_02051b48();
-extern M2C_UNK target_021cca7c;
+extern M2C_UNK gLastSocketError;
 extern M2C_UNK target_021ccb78;
 extern M2C_UNK target_021ccb7c;
 extern M2C_UNK target_021ccb84;
@@ -28,10 +28,10 @@ void main_02051614_usa_m2c(void) {
 }
 
 void gsiMemoryCallbacksSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(&target_021cca7c, s32 *, 8) = arg0;
-    M2C_FIELD(&target_021cca7c, s32 *, 0xC) = arg1;
-    M2C_FIELD(&target_021cca7c, s32 *, 0x10) = arg2;
-    M2C_FIELD(&target_021cca7c, s32 *, 0x14) = arg3;
+    M2C_FIELD(&gLastSocketError, s32 *, 8) = arg0;
+    M2C_FIELD(&gLastSocketError, s32 *, 0xC) = arg1;
+    M2C_FIELD(&gLastSocketError, s32 *, 0x10) = arg2;
+    M2C_FIELD(&gLastSocketError, s32 *, 0x14) = arg3;
 }
 
 void main_02051b3c_usa_m2c(void) {

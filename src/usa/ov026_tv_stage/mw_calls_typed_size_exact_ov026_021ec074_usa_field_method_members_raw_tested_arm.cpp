@@ -1,178 +1,141 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneActorSprites_021ec074 ov026_021ec074_usa_field_method_members_raw
+#define SetUpTvSprites ov026_021ec074_usa_field_method_members_raw
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define UpdateSpriteImageMatrix target_0200a90c
+#define SetSpritePosition_021eb9c4 target_021eb9c4
 #define gPlaySet target_021a2c78
 #define gPlayMode target_021a2c38
-#define SetSpritePosition_021eb9c4 target_021eb9c4
 /* NAMES END */
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-
-struct Anim {
-    u8 pad[0x16];
-    u8 priority;
-    u8 visible : 1;
-    u8 hflip : 1;
-    u8 rest : 6;
-};
-struct Sprite {
-    u8 head[0x14];
-    s16 x, y;
-    u8 pad18[0xc8 - 0x18];
-    Anim anim;
-    u8 pad[0x164 - 0xc8 - sizeof(Anim)];
-    u16 lo : 10;
-    u16 mode : 2;
-    u16 hi : 4;
-    u8 pad166[6];
-    s16 depth;
-    u8 pad16e[2];
-};
-struct Scene {
-    u8 pad[0x422f4];
-    s32 smallA, smallB;
-    u8 pad2[8];
-    s32 largeA, largeB;
-    u8 pad3[0x425e4 - 0x4230c];
-    Sprite arrows[3];
-    Sprite buttons[4];
-    Sprite title;
-    Sprite banner;
-    Sprite unused;
-    Sprite pagers[2];
-    Sprite pages[2];
-    Sprite back;
-    Sprite badge;
-    Sprite extra;
-    s32 kind;
-    s32 badgeKind;
-};
+#include "wwdiy/tv_stage.h"
 
 extern "C" {
-extern s16 target_021ec928[];
-extern s16 target_021ec9a0[];
-extern s16 target_021ec9dc[];
-extern s16 target_021ec9e8[];
-extern s16 target_021ec9f4[];
-extern s16 target_021eca0c[];
-extern s16 target_021eca24[];
-extern s16 target_021eca30[];
-extern s16 target_021eca48[];
-extern s32 gPlayMode;
-extern s32 gPlaySet;
-void SetSpritePosition_021eb9c4(Sprite *, s16, s16);
-void UpdateSpriteImageMatrix(Anim *);
-void SetSpriteAnimationIndex(Anim *, s16);
-void SetControlVisibility(Sprite *, int);
-void SetSpriteAnimParams(Sprite *, s32, s32, int);
+void SetSpritePosition_021eb9c4(StageSprite *sprite, short x, short y);
+void UpdateSpriteImageMatrix(SpriteImage *image);
+void SetSpriteAnimationIndex(SpriteImage *image, short animation);
+void SetControlVisibility(StageSprite *sprite, int visible);
+void SetSpriteAnimParams(StageSprite *sprite, int cells, int animations, int firstTile);
 }
 
-extern "C" void UpdateSceneActorSprites_021ec074(Scene *self) {
+/* OBJ drawing priorities (SpriteImage.priority). */
+#define TV_SPEAKER_PRIORITY 0xf
+/* OAM priority (attribute 2 bits 10-11) as a bit field. */
+typedef struct OamAttribute2 {
+    unsigned short tile : 10;
+    unsigned short priority : 2;
+    unsigned short palette : 4;
+} OamAttribute2;
+#define OAM_PRIORITY(sprite) (((OamAttribute2 *)&(sprite).image[0].attributes)->priority)
 
-    for (int i = 0; i < 3; i++) {
-        SetSpriteAnimParams(&self->arrows[i], self->largeA, self->largeB, 0);
-        self->arrows[i].depth = 0x28;
-        Sprite *s = &self->arrows[i];
-        SetSpriteAnimationIndex(&s->anim, target_021eca24[self->kind]);
-        int step = target_021eca30[self->kind];
-        SetSpritePosition_021eb9c4(s, (s16)(step * (i - 1) + 0x80), target_021ec928[self->kind]);
+/* Gives every sprite of the set its cells, its screen, its first animation
+ * (still) and its place. The dials stand 61 pixels apart on the strip of the
+ * top screen, the score in its box above them; on the bottom screen the
+ * speakers are at the sides, the moustache at the foot and the plate above the
+ * picture. Message, score box and plate start hidden. */
+extern "C" void SetUpTvSprites(TvStage *stage) {
+    for (int i = 0; i < TV_SCORE_DIGITS; i++) {
+        SetSpriteAnimParams(&stage->scoreDigits[i], stage->subSprites.cells, stage->subSprites.animations, 0);
+        stage->scoreDigits[i].target = STAGE_SUB_OBJ;
+        StageSprite *digit = &stage->scoreDigits[i];
+        SetSpriteAnimationIndex(digit->image, gTvDigitZero[stage->style]);
+        int spacing = gTvDigitSpacing[stage->style];
+        SetSpritePosition_021eb9c4(digit, (short)(spacing * (i - 1) + 128), gTvScoreY[stage->style]);
     }
-    for (int i = 0; i < 4; i++) {
-        Sprite *s = &self->buttons[i];
-        SetSpriteAnimParams(s, self->largeA, self->largeB, 0);
-        self->buttons[i].depth = 0x28;
-        self->buttons[i].x = i * 0x3d + 0x24;
-        self->buttons[i].y = 0xab;
-        SetSpriteAnimationIndex(&s->anim, target_021ec9dc[self->kind]);
+    for (int i = 0; i < TV_DIALS; i++) {
+        StageSprite *dial = &stage->dials[i];
+        SetSpriteAnimParams(dial, stage->subSprites.cells, stage->subSprites.animations, 0);
+        stage->dials[i].target = STAGE_SUB_OBJ;
+        stage->dials[i].x = i * 61 + 36;
+        stage->dials[i].y = 171;
+        SetSpriteAnimationIndex(dial->image, gTvDialFirst[stage->style]);
     }
-    SetSpriteAnimParams(&self->title, self->largeA, self->largeB, 0);
-    self->title.depth = 0x28;
-    SetSpriteAnimationIndex(&self->title.anim, target_021ec9e8[self->kind]);
-    self->title.x = 0x80;
-    self->title.y = 0x9e;
-    self->title.anim.visible = 1;
-    self->title.anim.hflip = 0;
-    UpdateSpriteImageMatrix(&self->title.anim);
+    SetSpriteAnimParams(&stage->emblem, stage->subSprites.cells, stage->subSprites.animations, 0);
+    stage->emblem.target = STAGE_SUB_OBJ;
+    SetSpriteAnimationIndex(stage->emblem.image, gTvEmblemStill[stage->style]);
+    stage->emblem.x = 128;
+    stage->emblem.y = 158;
+    stage->emblem.image[0].affine = 1;
+    stage->emblem.image[0].doubleSize = 0;
+    UpdateSpriteImageMatrix(stage->emblem.image);
     for (int i = 0; i < 2; i++) {
-        SetSpriteAnimParams(&self->pages[i], self->smallA, self->smallB, 0);
-        self->pages[i].depth = 0x18;
-        Sprite *s = &self->pages[i];
-        s->anim.visible = 1;
-        s->anim.hflip = 0;
-        UpdateSpriteImageMatrix(&s->anim);
-        s->anim.priority = 0xf;
+        SetSpriteAnimParams(&stage->speakers[i], stage->mainSprites.cells, stage->mainSprites.animations, 0);
+        stage->speakers[i].target = STAGE_MAIN_OBJ;
+        StageSprite *speaker = &stage->speakers[i];
+        speaker->image[0].affine = 1;
+        speaker->image[0].doubleSize = 0;
+        UpdateSpriteImageMatrix(speaker->image);
+        speaker->image[0].priority = TV_SPEAKER_PRIORITY;
     }
-    SetSpriteAnimationIndex(&self->pages[0].anim, target_021eca0c[self->kind]);
-    self->pages[0].x = 8;
-    self->pages[0].y = 0x5c;
-    SetSpriteAnimationIndex(&self->pages[1].anim, target_021eca0c[self->kind]);
-    self->pages[1].x = 0xf8;
-    self->pages[1].y = 0x5c;
+    SetSpriteAnimationIndex(stage->speakers[0].image, gTvSpeakerFirst[stage->style]);
+    stage->speakers[0].x = 8;
+    stage->speakers[0].y = 92;
+    SetSpriteAnimationIndex(stage->speakers[1].image, gTvSpeakerFirst[stage->style]);
+    stage->speakers[1].x = 248;
+    stage->speakers[1].y = 92;
     for (int i = 0; i < 2; i++) {
-        SetSpriteAnimParams(&self->pagers[i], self->smallA, self->smallB, 0);
-        self->pagers[i].depth = 0x18;
-        Sprite *s = &self->pagers[i];
-        s->anim.visible = 1;
-        s->anim.hflip = 0;
-        UpdateSpriteImageMatrix(&s->anim);
+        SetSpriteAnimParams(&stage->mustache[i], stage->mainSprites.cells, stage->mainSprites.animations, 0);
+        stage->mustache[i].target = STAGE_MAIN_OBJ;
+        StageSprite *half = &stage->mustache[i];
+        half->image[0].affine = 1;
+        half->image[0].doubleSize = 0;
+        UpdateSpriteImageMatrix(half->image);
     }
-    SetSpriteAnimationIndex(&self->pagers[0].anim, target_021ec9a0[self->kind]);
-    self->pagers[0].x = 0x78;
-    self->pagers[0].y = 0xa3;
-    SetSpriteAnimationIndex(&self->pagers[1].anim, target_021ec9a0[self->kind]);
-    self->pagers[1].x = 0x88;
-    self->pagers[1].y = 0xa3;
-    SetSpriteAnimParams(&self->back, self->smallA, self->smallB, 0);
-    self->back.depth = 0x18;
-    SetSpriteAnimationIndex(&self->back.anim, target_021ec9f4[self->kind]);
-    self->back.mode = 1;
-    SetControlVisibility(&self->back, 0);
-    SetSpriteAnimParams(&self->banner, self->largeA, self->largeB, 0);
-    self->banner.depth = 0x28;
-    SetSpriteAnimationIndex(&self->banner.anim, target_021eca48[self->kind]);
-    self->banner.mode = 0;
-    self->banner.x = 0x80;
-    self->banner.y = 0x50;
-    SetControlVisibility(&self->banner, 0);
-    if (self->badgeKind != -1) {
-        SetSpriteAnimParams(&self->badge, self->smallA, self->smallB, 0);
-        self->badge.depth = 0x18;
-        switch (self->badgeKind) {
-        case 0:
-        case 1:
-            SetSpriteAnimationIndex(&self->badge.anim, (s16)self->badgeKind);
+    /* Both halves start with the right one's still picture; the caller sets
+     * the left one's. */
+    SetSpriteAnimationIndex(stage->mustache[0].image, gTvMustacheRightStill[stage->style]);
+    stage->mustache[0].x = 120;
+    stage->mustache[0].y = 163;
+    SetSpriteAnimationIndex(stage->mustache[1].image, gTvMustacheRightStill[stage->style]);
+    stage->mustache[1].x = 136;
+    stage->mustache[1].y = 163;
+    SetSpriteAnimParams(&stage->message, stage->mainSprites.cells, stage->mainSprites.animations, 0);
+    stage->message.target = STAGE_MAIN_OBJ;
+    SetSpriteAnimationIndex(stage->message.image, gTvMessageSpeedUp[stage->style]);
+    OAM_PRIORITY(stage->message) = 1;
+    SetControlVisibility(&stage->message, 0);
+    SetSpriteAnimParams(&stage->scoreBox, stage->subSprites.cells, stage->subSprites.animations, 0);
+    stage->scoreBox.target = STAGE_SUB_OBJ;
+    SetSpriteAnimationIndex(stage->scoreBox.image, gTvScoreBoxAnimation[stage->style]);
+    OAM_PRIORITY(stage->scoreBox) = 0;
+    stage->scoreBox.x = 128;
+    stage->scoreBox.y = 80;
+    SetControlVisibility(&stage->scoreBox, 0);
+    if (stage->series != TV_SERIES_NONE) {
+        SetSpriteAnimParams(&stage->plate, stage->mainSprites.cells, stage->mainSprites.animations, 0);
+        stage->plate.target = STAGE_MAIN_OBJ;
+        switch (stage->series) {
+        case TV_SERIES_DIAMOND:
+        case TV_SERIES_MIX:
+            SetSpriteAnimationIndex(stage->plate.image, (short)stage->series);
             break;
-        case 2:
+        case TV_SERIES_DIY:
             switch (gPlaySet) {
             case 9:
             case 10:
             case 11:
             case 12:
             case 13:
-                SetSpriteAnimationIndex(&self->badge.anim, (s16)(gPlaySet - 7));
+                SetSpriteAnimationIndex(stage->plate.image,
+                                        (short)(gPlaySet - (TV_SET_DIY_FIRST - TV_PLATE_DIY_FIRST)));
                 break;
             default:
-                SetSpriteAnimationIndex(&self->badge.anim, 7);
+                SetSpriteAnimationIndex(stage->plate.image, TV_PLATE_DIY_ALL);
                 break;
             }
             break;
         }
-        self->badge.x = 0x80;
-        self->badge.y = 0x10;
-        SetControlVisibility(&self->badge, 0);
+        stage->plate.x = 128;
+        stage->plate.y = 16;
+        SetControlVisibility(&stage->plate, 0);
     }
-    if (gPlayMode == 7) {
-        SetSpriteAnimParams(&self->extra, self->largeA, self->largeB, 0);
-        self->extra.depth = 0x28;
-        SetSpriteAnimationIndex(&self->extra.anim, 0x1d);
-        self->extra.mode = 0;
-        self->extra.x = 0xf4;
-        self->extra.y = 0xc;
-        SetControlVisibility(&self->extra, 1);
+    if (gPlayMode == PLAY_MODE_7) {
+        SetSpriteAnimParams(&stage->signal, stage->subSprites.cells, stage->subSprites.animations, 0);
+        stage->signal.target = STAGE_SUB_OBJ;
+        SetSpriteAnimationIndex(stage->signal.image, TV_SIGNAL_NONE);
+        OAM_PRIORITY(stage->signal) = 0;
+        stage->signal.x = 244;
+        stage->signal.y = 12;
+        SetControlVisibility(&stage->signal, 1);
     }
 }

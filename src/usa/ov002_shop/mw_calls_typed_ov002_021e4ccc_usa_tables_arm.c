@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartStagePlay ov002_021e4ccc_usa_tables
 #define gPlayMode target_021a2c38
@@ -18,26 +17,24 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/shop.h"
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK RequestSceneMode();
-M2C_UNK CloseSceneFileAndWaitDevice();
-M2C_UNK ResetPlaySettings();
-extern M2C_UNK gSaveManager;
+s32 RequestSceneMode();
+s32 CloseSceneFileAndWaitDevice();
+s32 ResetPlaySettings();
+extern s32 gSaveManager;
 /* data_021a57bc: SaveRecord.stageScores (three u16 per stage). */
-extern M2C_UNK target_021a57bc;
-extern M2C_UNK gSaveStageThemes;
+extern unsigned short target_021a57bc[SHOP_STAGES][3];
+extern u8 gSaveStageThemes[SHOP_THEME_STAGES];
 /* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. */
-extern M2C_UNK gSaveWorkBuffer;
+extern s32 gSaveWorkBuffer;
 /* data_021cc990: the tutorial script control (IsTutorialScriptDone);
  * + 0xD0 is probably the running script's id. */
-extern M2C_UNK gTutorialScript;
+extern s32 gTutorialScript;
 extern s32 gShopKind;
 extern s32 gEditLock;
 extern s32 gPlayMode;
-extern s32 gPlayHighScores;
+extern unsigned short *gPlayHighScores;
 extern s32 gPlayHighScoreCount;
 extern u32 gPlaySet;
 extern u32 gPlayRoundRule;
@@ -54,7 +51,7 @@ s32 GetThemeStageIndex();
  * tutorial script 0x42 runs), the stage's three scores, gPlaySet = stage
  * and gPlayRoundRule. gEditLock is set to 1. */
 void StartStagePlay(ShopScene *scene) {
-    M2C_UNK mode;
+    s32 mode;
     s32 isThemeStage;
     u32 rule;
     u8 theme;
@@ -65,13 +62,9 @@ void StartStagePlay(ShopScene *scene) {
     if ((gShopKind == 0) || (gShopKind != 1)) {
         rule = gShopSlot;
         mode = SHOP_MODE_PLAY_STAGE;
-        if (GetThemeStageIndex(scene, rule) != -1) {
-            isThemeStage = 1;
-        } else {
-            isThemeStage = 0;
-        }
+        isThemeStage = GetThemeStageIndex(scene, rule) != -1;
         if (isThemeStage != 0) {
-            theme = ((u8 *)&gSaveStageThemes)[GetThemeStageIndex(scene, gShopSlot)];
+            theme = gSaveStageThemes[GetThemeStageIndex(scene, gShopSlot)];
             switch (theme) {
             default:
                 break;
@@ -93,7 +86,7 @@ void StartStagePlay(ShopScene *scene) {
         default:
             break;
         case 0:
-            mode = SHOP_MODE_PLAY_STAGE_RULE + 0;
+            mode = SHOP_MODE_PLAY_STAGE_RULE;
             break;
         case 1:
             mode = SHOP_MODE_PLAY_STAGE_RULE + 1;
@@ -110,13 +103,13 @@ void StartStagePlay(ShopScene *scene) {
         }
         RequestSceneMode(scene->base.manager, mode);
         ResetPlaySettings(scene);
-        gPlayMode = 2;
-        gPlayHighScores = (gShopSlot * 6) + (s32) &target_021a57bc;
+        gPlayMode = 2;       /* PLAY_MODE_SETS (wwdiy/microgame_play.h) */
+        gPlayHighScores = target_021a57bc[gShopSlot];
         gPlayHighScoreCount = 3;
         gPlaySet = gShopSlot;
         gPlayRoundRule = rule;
-        if (M2C_FIELD(&gTutorialScript, s32 *, 0xD0) == 0x42) {
-            gPlayMode = 0xA;
+        if (*(s32 *)((u8 *)&gTutorialScript + 0xD0) == 0x42) {
+            gPlayMode = 10;  /* PLAY_MODE_SETS_TO_BOSS */
         }
     } else {
         RequestSceneMode(scene->base.manager, SHOP_MODE_RECORD_PLAYER);

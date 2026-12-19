@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMessageBoard ov009_021de9bc_usa_m2c
 #define LeaveMessageBoard ov009_021e0044_usa_m2c
@@ -10,8 +9,8 @@
 #define ReturnToPreviousScene target_020022b0
 #define StopSoundAndFreeBuffer target_020061c8
 #define CollectUnlockedItems target_020297b0
-#define CommitSaveWithWorkerSync target_0202c25c
-#define CallInitializeScenePromptControls target_0203566c
+#define WriteSaveAndWait target_0202c25c
+#define StartSceneBase target_0203566c
 #define gSound target_020ca010
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
@@ -21,8 +20,8 @@
 void ReturnToPreviousScene(void *manager);
 void StopSoundAndFreeBuffer(void *player);
 void CollectUnlockedItems(void *save);
-void CommitSaveWithWorkerSync(void *save);
-void CallInitializeScenePromptControls(MessageBoard *board);
+void WriteSaveAndWait(void *save);
+void StartSceneBase(MessageBoard *board);
 void SetUpMessageBoard(MessageBoard *board);
 void ReleaseMessageBoardResources(MessageBoard *board);
 /* data_020ca010, probably the menu music player (record_home.h). */
@@ -39,7 +38,7 @@ void StartMessageBoard(MessageBoard *board) {
     CollectUnlockedItems(&gSaveManager);
     *(int *)(target_0219f010 + BOARD_SYSTEM_D8) = BOARD_SYSTEM_D8_VALUE;
     *(signed char *)(target_0219f010 + BOARD_SYSTEM_BUSY) = 1;
-    CallInitializeScenePromptControls(board);
+    StartSceneBase(board);
     SetUpMessageBoard(board);
 }
 
@@ -52,7 +51,7 @@ void LeaveMessageBoard(MessageBoard *board) {
     *(signed char *)(target_0219f010 + BOARD_SYSTEM_BUSY) = 0;
     StopSoundAndFreeBuffer(&gSound);
     if (gSaveManagerHigh.dirty != 0) {
-        CommitSaveWithWorkerSync(&gSaveManager);
+        WriteSaveAndWait(&gSaveManager);
     }
     ReturnToPreviousScene(board->base.manager);
 }

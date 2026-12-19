@@ -1,51 +1,54 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsStorageFlag2Clear main_02039df4_usa_m2c
-#define DestructWidget_0203a420 main_0203a420_usa_m2c
-#define GetScenePromptConfig main_0203a2dc_usa_m2c
-#define IsSceneEnabled main_02039dbc_usa_m2c
+#define IsSaveFlag2Clear main_02039df4_usa_m2c
+#define DestructSavingWindow main_0203a420_usa_m2c
+#define StartSaveJob main_0203a2dc_usa_m2c
+#define IsSaveFlag2ClearOrEditLocked main_02039dbc_usa_m2c
 #define gLid target_021a2b3c
-#define DestroySoundHandle target_02005b70
-#define DoNothing_02009ec8 target_02009ec8
-#define DestroyMemberAt20 target_0200cd04
 #define gEditLock target_021a2c24
+#define DestroySoundHandle target_02005b70
+#define DestructSpriteImage target_02009ec8
+#define DestroyMemberAt20 target_0200cd04
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- DestroySoundHandle();
- DoNothing_02009ec8();
- DestroyMemberAt20();
-extern M2C_UNK gLid;
-extern M2C_UNK target_021a4d24;
-extern s32 gEditLock;
+void DestroySoundHandle();
+void DestructSpriteImage();
+void DestroyMemberAt20();
+extern unsigned char gLid[];
+#define LID_FLAGS 5                /* byte 5 of gLid; bit 2 has an unknown meaning */
+/* gSaveManager.record + 0x2000; word 0xB2C there is SaveRecord.flags. */
+#define gSaveRecord2000 target_021a4d24
+extern unsigned char gSaveRecord2000[];
+#define SAVE_FLAGS (*(int *)(gSaveRecord2000 + 0xB2C))
+extern int gEditLock;
 
-s32 IsStorageFlag2Clear(void) {
-    if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 2)) {
+/* Whether bit 1 of the save's flags is still clear. */
+int IsSaveFlag2Clear(void) {
+    if (!(SAVE_FLAGS & 2)) {
         return 1;
     }
     return 0;
 }
 
-s32 DestructWidget_0203a420(s32 arg0) {
-    DoNothing_02009ec8(arg0 + 0xC8);
-    DestroySoundHandle(arg0 + 0xC0);
-    DestroyMemberAt20(arg0 + 0x24);
-    return arg0;
+/* Destroys a saving window sprite. */
+int DestructSavingWindow(MenuPromptSprite *prompt) {
+    DestructSpriteImage(prompt->sprite.image);
+    DestroySoundHandle(prompt->sprite.sound);
+    DestroyMemberAt20(prompt->sprite.motion);
+    return (int)prompt;
 }
 
-void GetScenePromptConfig(void *arg0, u32 arg1) {
-    u32 temp_r1;
+/* Starts a saving window on save job `job` (enum SaveJob in
+ * UpdateSavingWindow's source): 1 the save record only, 2-8 a game
+ * and the record, 9-15 a record, 16-22 a comic. */
+void StartSaveJob(MenuPromptSprite *prompt, unsigned int job) {
+    unsigned int startedJob;
 
-    M2C_FIELD(arg0, u32 *, 0x170) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x178) = 0;
-    M2C_FIELD(arg0, s8 *, 0x188) = 0;
-    temp_r1 = M2C_FIELD(arg0, u32 *, 0x170);
-    switch (temp_r1) {
+    prompt->state = job;
+    prompt->sequence[1] = 0;
+    prompt->finished = 0;
+    startedJob = prompt->state;
+    switch (startedJob) {
     default:
         break;
     case 2:
@@ -55,7 +58,7 @@ void GetScenePromptConfig(void *arg0, u32 arg1) {
     case 6:
     case 7:
     case 8:
-        M2C_FIELD(arg0, s32 *, 0x18C) = 0;
+        prompt->unknown18C = 0;    /* SAVE_KIND_GAME */
         break;
     case 9:
     case 10:
@@ -64,7 +67,7 @@ void GetScenePromptConfig(void *arg0, u32 arg1) {
     case 13:
     case 14:
     case 15:
-        M2C_FIELD(arg0, s32 *, 0x18C) = 1;
+        prompt->unknown18C = 1;    /* SAVE_KIND_RECORD */
         break;
     case 16:
     case 17:
@@ -73,17 +76,18 @@ void GetScenePromptConfig(void *arg0, u32 arg1) {
     case 20:
     case 21:
     case 22:
-        M2C_FIELD(arg0, s32 *, 0x18C) = 2;
+        prompt->unknown18C = 2;    /* SAVE_KIND_COMIC */
         break;
     }
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(&gLid, u8 *, 5) = (u8) (M2C_FIELD(&gLid, u8 *, 5) & ~4);
+    prompt->sprite.timer = 0;
+    gLid[LID_FLAGS] = (unsigned char)(gLid[LID_FLAGS] & ~4);
 }
 
-s32 IsSceneEnabled(void) {
-    if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 2) || (gEditLock != 0)) {
+/* Whether bit 1 of the save's flags is clear or the editor is locked to a
+ * lesson or a job (gEditLock). */
+int IsSaveFlag2ClearOrEditLocked(void) {
+    if (!(SAVE_FLAGS & 2) || (gEditLock != 0)) {
         return 1;
     }
     return 0;
 }
-

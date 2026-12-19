@@ -13,9 +13,9 @@
 #define SetUpShelfView target_021e97e8
 #define SetBgLayersVisibility_021ecc44 target_021ecc44
 #define StartMotionDelay target_0200f274
-#define ResetMenuPanelLayout target_0204263c
-#define IsSaveRecordMatch target_02040094
-#define IsValidArchiveHeader target_0202da58
+#define HideCase target_0204263c
+#define IsShelfEntryInSlot target_02040094
+#define IsCreationHeaderValid target_0202da58
 /* NAMES END */
 typedef unsigned char u8;
 struct Pair {
@@ -27,8 +27,8 @@ extern u8 gSaveManager[];
 extern Pair gShopSteps[];
 void SetUpShelfView(u8 *, int, int), SetEntryAnimation(u8 *, int, int),
     SetBgLayersVisibility_021ecc44(u8 *, int), StartMotionDelay(u8 *, int),
-    ResetMenuPanelLayout(u8 *), SetControlVisibility(u8 *, int);
-int IsSaveRecordMatch(u8 *, int), IsValidArchiveHeader(u8 *);
+    HideCase(u8 *), SetControlVisibility(u8 *, int);
+int IsShelfEntryInSlot(u8 *, int), IsCreationHeaderValid(u8 *);
 }
 extern "C" {
 extern Pair gNoCallback;

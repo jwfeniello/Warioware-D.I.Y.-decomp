@@ -4,7 +4,7 @@
 #define gGraphicsMenuObject target_021a2c64
 #define StartAnimationSourceSelector target_021f944c
 #define GetObjectArtFrameCount target_02031458
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define gSaveWriteRecord target_021cb850
 #define gMessageBank target_021a2760
 #define CountObjectAnimations target_02031408
@@ -34,7 +34,7 @@ int GetMessageString(u8 *, int);
 void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     StartAnimationSourceSelector(GraphicsObjectMenu *),
-    ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
+    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, int, int, int, int, int, int),
     ShowPromptChoice2(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
@@ -74,7 +74,7 @@ extern "C" void PressCopyFromObjectButton(GraphicsObjectMenu *menu,
     ShowPromptSingleA(menu, gNoCallback, cb);
   } else if (CountObjectAnimations(*game, gGraphicsMenuObject) == 1 &&
              GetObjectArtFrameCount(*game, gGraphicsMenuObject, menu->animation)) {
-    ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     int msg = GetMessageString(gMessageBank, PROMPT_CONFIRM_COPY);
     SizePromptToText(menu, &menu->tilemaps[1], msg, 512, 1, 11, 12, 20);
     MemberCallbackRecord cb = target_02205524[CALLBACK_START_SOURCE_SELECTOR];
@@ -82,7 +82,7 @@ extern "C" void PressCopyFromObjectButton(GraphicsObjectMenu *menu,
     ShowPromptChoice2(menu, 0, cb, gNoCallback, gNoCallback, gNoCallback,
                     gNoCallback);
   } else {
-    ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     StartAnimationSourceSelector(menu);
   }
 }

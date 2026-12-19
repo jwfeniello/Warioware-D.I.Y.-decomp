@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LeaveMainMenu ov001_021df9e4_usa_m2c
 #define CallFreeMainMenuResources ov001_021dea6c_usa_m2c
@@ -6,7 +5,7 @@
 #define SaveMainMenuDate ov001_021e010c_usa_m2c
 #define FreeMainMenuResources target_021df56c
 #define ReturnToPreviousScene target_020022b0
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define TerminateAndHalt target_0209bbe4
 #define gSaveManager target_021a2d24
 /* NAMES END */
@@ -14,7 +13,7 @@
 #include "wwdiy/save.h"
 
  ReturnToPreviousScene();
- CommitSaveWithWorkerSync();
+ WriteSaveAndWait();
  TerminateAndHalt();
  FreeMainMenuResources();
 extern SaveManager gSaveManager;
@@ -39,5 +38,5 @@ void PowerOffForDateChange(void) {
 /* Writes the save (MAIN_MENU_CALLBACK_SAVE, when the player confirms the
  * date and time again). */
 void SaveMainMenuDate(void) {
-    CommitSaveWithWorkerSync(&gSaveManager);
+    WriteSaveAndWait(&gSaveManager);
 }

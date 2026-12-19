@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructNineVoltStage ov025_021e8080_usa_m2c_sweep_sp2p4_byte
 #define NineVoltStage_UpdateWonOutro ov025_021ece7c_usa_m2c_sweep_sp2p4_byte
@@ -9,167 +8,155 @@
 #define ConstructArrayElements target_020b5f70
 #define DestructTilemap target_02008c44
 #define gMainBg1 target_021a0ae4
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define SetAnimationIfChanged target_0200aa6c
 #define SetControlVisibility target_0200ea20
-#define UpdateScrollOffsetFromWidgetY target_021efc74
+#define PushNineVoltBlock target_021efc74
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
 #define InitSoundHandle target_02005b54
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nine_volt_stage.h"
 
- ConstructImageBuffer();
- ConstructTask();
- InitSoundHandle();
- ConstructTilemap();
- DestructTilemap();
- LoadTileResourceAt();
- SetAnimationIfChanged();
- SetControlVisibility();
- ConstructSpriteB();
- DestructWidget_02012898();
- ConstructArrayElements();
- target_021de4e0();
- UpdateScrollOffsetFromWidgetY();
-extern M2C_UNK gMainBg1;
-extern M2C_UNK target_021a0af8;
-extern M2C_UNK target_021a0b48;
-extern M2C_UNK target_021efe54;
-extern M2C_UNK target_021f0504;
-extern M2C_UNK target_021f0564;
-extern M2C_UNK target_021f0664;
+/* Declared without arguments, with a result, as the generated source did: the
+ * code depends on it. target_021de4e0 is the play scene's constructor (ov020). */
+extern int ConstructImageBuffer(), ConstructTask(), InitSoundHandle(), ConstructTilemap(),
+    DestructTilemap(), LoadTileResourceAt(), SetAnimationIfChanged(), SetControlVisibility(),
+    ConstructSpriteB(), DestructSprite(), ConstructArrayElements(), target_021de4e0(),
+    PushNineVoltBlock();
 
-void * ConstructNineVoltStage(void *arg0) {
-    ConstructTask(((void *)arg0) + 0x44FFC);
-    target_021de4e0(arg0, &target_021efe54);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021f0504;
-    M2C_FIELD(arg0, M2C_UNK **, 0x44FFC) = &target_021f0664;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021f0564;
-    ConstructImageBuffer(((void *)arg0) + 0x4231C);
-    ConstructArrayElements(((void *)arg0) + 0x42344, 5, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x423A8, 5, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x4240C, 0xA, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x424D4, 0xA, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x4259C, 0xA, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x42664, 0xA, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x4272C, 6, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructTilemap(((void *)arg0) + 0x427A4);
-    ConstructTilemap(((void *)arg0) + 0x427B8);
-    ConstructTilemap(((void *)arg0) + 0x427CC);
-    ConstructTilemap(((void *)arg0) + 0x427E0);
-    ConstructTilemap(((void *)arg0) + 0x427F4);
-    ConstructTilemap(((void *)arg0) + 0x42808);
-    ConstructTilemap(((void *)arg0) + 0x4281C);
-    ConstructTilemap(((void *)arg0) + 0x42830);
-    ConstructTilemap(((void *)arg0) + 0x42844);
-    ConstructTilemap(((void *)arg0) + 0x42858);
-    ConstructTilemap(((void *)arg0) + 0x4286C);
-    ConstructTilemap(((void *)arg0) + 0x42880);
-    ConstructTilemap(((void *)arg0) + 0x42894);
-    ConstructTilemap(((void *)arg0) + 0x428A8);
-    ConstructTilemap(((void *)arg0) + 0x428BC);
-    ConstructTilemap(((void *)arg0) + 0x428D0);
-    ConstructTilemap(((void *)arg0) + 0x428E4);
-    ConstructTilemap(((void *)arg0) + 0x428F8);
-    ConstructArrayElements(((void *)arg0) + 0x4290C, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(((void *)arg0) + 0x42D5C);
-    ConstructSpriteB(((void *)arg0) + 0x42ECC);
-    ConstructSpriteB(((void *)arg0) + 0x4303C);
-    ConstructSpriteB(((void *)arg0) + 0x431AC);
-    ConstructSpriteB(((void *)arg0) + 0x4331C);
-    ConstructSpriteB(((void *)arg0) + 0x4348C);
-    ConstructSpriteB(((void *)arg0) + 0x435FC);
-    ConstructSpriteB(((void *)arg0) + 0x4376C);
-    ConstructSpriteB(((void *)arg0) + 0x438DC);
-    ConstructSpriteB(((void *)arg0) + 0x43A4C);
-    ConstructSpriteB(((void *)arg0) + 0x43BBC);
-    ConstructSpriteB(((void *)arg0) + 0x43D2C);
-    ConstructArrayElements(((void *)arg0) + 0x43E9C, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x442EC, 9, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    InitSoundHandle(((void *)arg0) + 0x44FF0);
-    M2C_FIELD(arg0, s32 *, 0x422EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422F0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422F4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422F8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422FC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42300) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42304) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42308) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4230C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42310) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42314) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42318) = 0;
-    M2C_FIELD(arg0, s8 *, 0x44FE1) = 1;
-    return arg0;
+/* The constructor of 9-Volt's stage (CreateScene, SCENE_MODE_PLAY_NINE_VOLT):
+ * the virtual base and the play scene first, then ov025's members.
+ * NineVoltStage_SetUp loads their contents. */
+NineVoltStage *ConstructNineVoltStage(NineVoltStage *stage) {
+    ConstructTask(stage + 1);
+    target_021de4e0(stage, gNineVoltConstructionTables);
+    stage->play.vtable = gNineVoltStageVtable;
+    *(void ***)(stage + 1) = gNineVoltStageVirtualBaseVtable;
+    *(void ***)stage->play.control = gNineVoltStageControlVtable;
+    ConstructImageBuffer(&stage->blankTile);
+    ConstructArrayElements(stage->introMain, 5, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->introSub, 5, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->openMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->openSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->bossOpenMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->bossOpenSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->pit, NINE_VOLT_PIT_FRAMES, sizeof(BgLayer), ConstructTilemap, DestructTilemap);
+    ConstructTilemap(&stage->streetMain);
+    ConstructTilemap(&stage->streetSub);
+    ConstructTilemap(&stage->skyMain);
+    ConstructTilemap(&stage->skySub);
+    ConstructTilemap(&stage->firstStreetMain);
+    ConstructTilemap(&stage->firstStreetSub);
+    ConstructTilemap(&stage->wonSkyMain);
+    ConstructTilemap(&stage->wonSkySub);
+    ConstructTilemap(&stage->lostSkyMain);
+    ConstructTilemap(&stage->lostSkySub);
+    ConstructTilemap(&stage->bossSkyMain);
+    ConstructTilemap(&stage->bossSkySub);
+    ConstructTilemap(&stage->scoreStreetMain);
+    ConstructTilemap(&stage->scoreStreetSub);
+    ConstructTilemap(&stage->castleSkyMain);
+    ConstructTilemap(&stage->castleSkySub);
+    ConstructTilemap(&stage->castleMain);
+    ConstructTilemap(&stage->castleSub);
+    ConstructArrayElements(stage->scoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    ConstructSpriteB(&stage->livesLabel);
+    ConstructSpriteB(&stage->nineVolt);
+    ConstructSpriteB(&stage->block);
+    ConstructSpriteB(&stage->coinMain);
+    ConstructSpriteB(&stage->coinSub);
+    ConstructSpriteB(&stage->board);
+    ConstructSpriteB(&stage->eyes);
+    ConstructSpriteB(&stage->powerUp);
+    ConstructSpriteB(&stage->message);
+    ConstructSpriteB(&stage->nameLabel);
+    ConstructSpriteB(&stage->livesIcon);
+    ConstructSpriteB(&stage->goSign);
+    ConstructArrayElements(stage->topScoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    ConstructArrayElements(stage->castleSprites, NINE_VOLT_CASTLE_SPRITES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    InitSoundHandle(stage->sound);
+    stage->mainSprites.files[0] = 0;
+    stage->mainSprites.files[1] = 0;
+    stage->mainSprites.cells = 0;
+    stage->mainSprites.animations = 0;
+    stage->subSprites.files[0] = 0;
+    stage->subSprites.files[1] = 0;
+    stage->subSprites.cells = 0;
+    stage->subSprites.animations = 0;
+    stage->castle.files[0] = 0;
+    stage->castle.files[1] = 0;
+    stage->castle.cells = 0;
+    stage->castle.animations = 0;
+    stage->firstRound = 1;
+    return stage;
 }
 
-void NineVoltStage_UpdateWonOutro(void *arg0, s32 arg1) {
-    s32 temp_r4;
+/* updateWonOutro (slot 61): the block follows 9-Volt's head up as he hits
+ * it; the sky is yellow from tick 6 to 90; the coins appear at tick 14; after
+ * the third one (tick 81) the block is used up. */
+void NineVoltStage_UpdateWonOutro(NineVoltStage *stage, int time) {
+    int tick;
 
-    temp_r4 = arg1 >> 0xC;
-    UpdateScrollOffsetFromWidgetY();
-    if (temp_r4 >= 0xE) {
-        SetControlVisibility(((void *)arg0) + 0x431AC, 1);
-        SetControlVisibility(((void *)arg0) + 0x4331C, 1);
+    tick = time >> 12;
+    PushNineVoltBlock();
+    if (tick >= 14) {
+        SetControlVisibility(&stage->coinMain, 1);
+        SetControlVisibility(&stage->coinSub, 1);
     }
-    if ((temp_r4 >= 6) && (temp_r4 <= 0x5A)) {
-        LoadTileResourceAt(&target_021a0af8, 0, ((void *)arg0) + 0x4281C);
-        LoadTileResourceAt(&target_021a0b48, 0, ((void *)arg0) + 0x42830);
-        M2C_FIELD(arg0, u8 *, 0x44FE0) = 0U;
-    } else if (M2C_FIELD(arg0, u8 *, 0x44FE0) != 0) {
-        LoadTileResourceAt(&target_021a0af8, 0, ((void *)arg0) + 0x4286C);
-        LoadTileResourceAt(&target_021a0b48, 0, ((void *)arg0) + 0x42880);
+    if ((tick >= 6) && (tick <= 90)) {
+        LoadTileResourceAt(&gMainBg2, 0, &stage->wonSkyMain);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->wonSkySub);
+        stage->bossSky = 0U;
+    } else if (stage->bossSky != 0) {
+        LoadTileResourceAt(&gMainBg2, 0, &stage->bossSkyMain);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->bossSkySub);
     } else {
-        LoadTileResourceAt(&target_021a0af8, 0, ((void *)arg0) + 0x427CC);
-        LoadTileResourceAt(&target_021a0b48, 0, ((void *)arg0) + 0x427E0);
+        LoadTileResourceAt(&gMainBg2, 0, &stage->skyMain);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->skySub);
     }
-    if (temp_r4 < 0x51) {
+    if (tick < 81) {
         return;
     }
-    SetAnimationIfChanged(((void *)arg0) + 0x43104, 0xE);
+    SetAnimationIfChanged(stage->block.image, NINE_VOLT_ANIM_BLOCK_USED);
 }
 
-void NineVoltStage_UpdateLostOutro(void *arg0, s32 arg1) {
-    s32 temp_r4;
+/* updateLostOutro (slot 62): the sky is purple from tick 6 to 90; a pit opens
+ * in the street in three steps (ticks 17 to 19) and closes again (82 to 84);
+ * at tick 76 the number of lives blinks one down. */
+void NineVoltStage_UpdateLostOutro(NineVoltStage *stage, int time) {
+    int tick;
 
-    temp_r4 = arg1 >> 0xC;
-    UpdateScrollOffsetFromWidgetY();
-    if ((temp_r4 >= 6) && (temp_r4 <= 0x5A)) {
-        LoadTileResourceAt(&target_021a0af8, 0, ((void *)arg0) + 0x42844);
-        LoadTileResourceAt(&target_021a0b48, 0, ((void *)arg0) + 0x42858);
-        M2C_FIELD(arg0, u8 *, 0x44FE0) = 0U;
-    } else if (M2C_FIELD(arg0, u8 *, 0x44FE0) != 0) {
-        LoadTileResourceAt(&target_021a0af8, 0, ((void *)arg0) + 0x4286C);
-        LoadTileResourceAt(&target_021a0b48, 0, ((void *)arg0) + 0x42880);
+    tick = time >> 12;
+    PushNineVoltBlock();
+    if ((tick >= 6) && (tick <= 90)) {
+        LoadTileResourceAt(&gMainBg2, 0, &stage->lostSkyMain);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->lostSkySub);
+        stage->bossSky = 0U;
+    } else if (stage->bossSky != 0) {
+        LoadTileResourceAt(&gMainBg2, 0, &stage->bossSkyMain);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->bossSkySub);
     } else {
-        LoadTileResourceAt(&target_021a0af8, 0, ((void *)arg0) + 0x427CC);
-        LoadTileResourceAt(&target_021a0b48, 0, ((void *)arg0) + 0x427E0);
+        LoadTileResourceAt(&gMainBg2, 0, &stage->skyMain);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->skySub);
     }
-    if (temp_r4 <= 0x10) {
-        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x4272C);
-    } else if (temp_r4 <= 0x11) {
-        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x42740);
-    } else if (temp_r4 <= 0x12) {
-        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x42754);
-    } else if (temp_r4 <= 0x51) {
-        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x42768);
-    } else if (temp_r4 <= 0x52) {
-        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x4277C);
-    } else if (temp_r4 <= 0x53) {
-        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x42790);
+    if (tick <= 16) {
+        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[0]);
+    } else if (tick <= 17) {
+        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[1]);
+    } else if (tick <= 18) {
+        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[2]);
+    } else if (tick <= 81) {
+        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[3]);
+    } else if (tick <= 82) {
+        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[4]);
+    } else if (tick <= 83) {
+        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[5]);
     } else {
-        LoadTileResourceAt(&gMainBg1, 0, ((void *)arg0) + 0x4272C);
+        LoadTileResourceAt(&gMainBg1, 0, &stage->pit[0]);
     }
-    if (temp_r4 < 0x4C) {
+    if (tick < 76) {
         return;
     }
-    SetAnimationIfChanged(((void *)arg0) + 0x42E24, (s16) (M2C_FIELD(arg0, s32 *, 0x411F4) + 0x1D));
+    SetAnimationIfChanged(stage->livesLabel.image, (short)(stage->play.lives + NINE_VOLT_SUB_LIFE_LOST));
 }
-

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateChannelRetryTimer main_02018864_usa_m2cvirtual
 #define RewindMpSendHandle target_02018934

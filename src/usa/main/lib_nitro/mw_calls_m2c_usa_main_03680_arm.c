@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DisableMainExtPaletteAlt main_02090dfc_usa_m2c
 #define DisableSubBgExtPalette main_02090ca8_usa_m2c

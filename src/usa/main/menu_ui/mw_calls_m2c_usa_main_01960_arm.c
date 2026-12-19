@@ -1,55 +1,54 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClampInt_02046814 main_02046814_usa_m2c
 #define StartMaskTransition main_020463c0_usa_m2c
 #define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- SetControlVisibility();
-s32 _s32_div_f();
+void SetControlVisibility();
+int _s32_div_f();
 
-void ClampInt_02046814(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+/* Limits *value to minimum..maximum. */
+void ClampInt_02046814(int *value, int minimum, int maximum) {
+    if (*value < minimum) {
+        *value = minimum;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if (*value > maximum) {
+        *value = maximum;
     }
 }
 
-void StartMaskTransition(void *arg0, s8 arg1, s16 arg2, s16 arg3) {
-    s32 temp_r0;
-    s32 var_r5;
+#define MASK_SCALE_AUTO (-1)
+#define MASK_MAX_SCALE 8
 
-    M2C_FIELD(arg0, s8 *, 0xC9) = arg1;
-    M2C_FIELD(arg0, s16 *, 0xCE) = arg2;
-    if (arg3 == -1) {
-        var_r5 = _s32_div_f(0x80, M2C_FIELD(arg0, u16 *, 0x1A)) + 1;
-        temp_r0 = _s32_div_f(0x60, M2C_FIELD(arg0, u16 *, 0x1C)) + 1;
-        if (var_r5 < temp_r0) {
-            var_r5 = temp_r0;
+/* Starts opening or closing the mask over `duration` frames: it shrinks
+ * from, or grows to, `scale` times its size. MASK_SCALE_AUTO picks the
+ * scale that covers the whole screen, at most 8. */
+void StartMaskTransition(MenuMask *mask, signed char mode, short duration, short scale) {
+    int scaleY;
+    int covering;
+
+    mask->mode = mode;
+    mask->duration = duration;
+    if (scale == MASK_SCALE_AUTO) {
+        covering = _s32_div_f(MASK_SCREEN_WIDTH / 2, mask->halfWidth) + 1;
+        scaleY = _s32_div_f(MASK_ROWS / 2, mask->halfHeight) + 1;
+        if (covering < scaleY) {
+            covering = scaleY;
         }
-        M2C_FIELD(arg0, s16 *, 0xD0) = (s16) var_r5;
-        if ((s32) M2C_FIELD(arg0, s16 *, 0xD0) < 1) {
-            M2C_FIELD(arg0, s16 *, 0xD0) = 1;
+        mask->scale = (short)covering;
+        if (mask->scale < 1) {
+            mask->scale = 1;
         }
-        if ((s32) M2C_FIELD(arg0, s16 *, 0xD0) > 8) {
-            M2C_FIELD(arg0, s16 *, 0xD0) = 8;
+        if (mask->scale > MASK_MAX_SCALE) {
+            mask->scale = MASK_MAX_SCALE;
         }
     } else {
-        M2C_FIELD(arg0, s16 *, 0xD0) = arg3;
+        mask->scale = scale;
     }
-    SetControlVisibility(arg0, 1U);
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 *, 0x21) = (u8) ((M2C_FIELD(arg0, u8 *, 0x21) & ~1) | 1);
-    M2C_FIELD(arg0, s8 *, 0xCB) = 0;
+    SetControlVisibility(mask, 1U);
+    mask->timer = 0;
+    mask->flags21 = (unsigned char)((mask->flags21 & ~1) | 1);
+    mask->buffer = 0;
 }
-

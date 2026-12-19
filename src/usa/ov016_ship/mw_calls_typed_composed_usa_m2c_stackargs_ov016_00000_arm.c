@@ -1,45 +1,39 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructShipScreen ov016_021de4e0_usa_m2c_stackargs_composed
-#define ConstructArrayElements target_020b5f70
-#define DestructWidget_02012898 target_02012898
-#define ConstructSpriteB target_02011758
-#define ConstructMenuControlBaseB target_0200feb4
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTilemap target_02008c18
+#define ConstructArrayElements target_020b5f70
 #define ConstructDisplayObjectB target_0200dcd0
+#define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
+#define ConstructDisplayContainerB target_0200feb4
+#define ConstructSpriteB target_02011758
 #define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
-#define ConstructPromptSprite target_02039e10
+#define ConstructSavingWindow target_02039e10
 #define ConstructKeyboard target_0203a888
 #define ConstructCaseBase target_02040814
 #define ConstructEventProc target_02046ad8
 #define ConstructTask target_0200138c
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-M2C_UNK ** ConstructDisplayObjectB();
+s32 ** ConstructDisplayObjectB();
 /* The vtables: the scene's (data_ov016_021e5a5c), its virtual base's
  * (021e5b2c) and its control's at +0x38 (021e5abc); 021e55fc is passed to
  * the scene base's constructor and destructor. */
-extern M2C_UNK target_021e55fc;
-extern M2C_UNK target_021e5a5c;
-extern M2C_UNK target_021e5abc;
-extern M2C_UNK target_021e5b2c;
-s32 DestructWidget_02012898();
+extern s32 target_021e55fc;
+extern s32 target_021e5a5c;
+extern s32 target_021e5abc;
+extern s32 target_021e5b2c;
+s32 DestructSprite();
 void * DestructTilemap();
-void * ConstructMenuControlBaseB();
+void * ConstructDisplayContainerB();
 void * ConstructSpriteB();
 void * ConstructDisplayFade();
 void * ConstructSceneBase();
-void * ConstructPromptSprite();
+void * ConstructSavingWindow();
 void * ConstructKeyboard();
 void * ConstructCaseBase();
 void * ConstructEventProc();
@@ -48,9 +42,19 @@ void ConstructTask();
 void ConstructTilemap();
 void ConstructArrayElements();
 
-/* The scene is addressed as bytes (ship + SHIP_OFFSET(field)), as in the
+/* The scene is addressed as bytes (PART(field)), as in the
  * matched source: member access schedules some of the calls' arguments
  * differently. */
+#define SHIP ((ShipScreen *)ship)
+#define PART(member) (ship + SHIP_OFFSET(member))
+/* A widget list and the sprites attached to it. */
+#define CONSTRUCT_SPRITES(sprites, count) \
+    destruct = DestructSprite; \
+    ConstructArrayElements(PART(sprites), count, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct)
+#define CONSTRUCT_LIST(list, sprites, count) \
+    ConstructDisplayContainerB(PART(list)); \
+    CONSTRUCT_SPRITES(sprites, count)
+
 /* The ship screen's constructor (ShipScreen in wwdiy/ship_screen.h): the
  * virtual base, the scene base, the vtables, then every member in order;
  * the sprite files, the creation, the page and the choices start at 0, the
@@ -60,59 +64,48 @@ void * ConstructShipScreen(void *ship) {
 
     ConstructTask(ship + SHIP_VIRTUAL_BASE);
     ConstructSceneBase(ship, &target_021e55fc);
-    M2C_FIELD(ship, M2C_UNK **, 0) = &target_021e5a5c;
-    M2C_FIELD(ship, M2C_UNK **, SHIP_VIRTUAL_BASE) = &target_021e5b2c;
-    M2C_FIELD(ship, M2C_UNK **, 0x38) = &target_021e5abc;
-    ConstructImageBuffer(ship + SHIP_OFFSET(windowImage));
-    ConstructImageBuffer(ship + SHIP_OFFSET(helpImage));
+    SHIP->base.vtable = &target_021e5a5c;
+    *(s32 **)(ship + SHIP_VIRTUAL_BASE) = &target_021e5b2c;
+    SHIP->base.control.vtable = &target_021e5abc;
+    ConstructImageBuffer(PART(windowImage));
+    ConstructImageBuffer(PART(helpImage));
     destruct = DestructTilemap;
-    ConstructArrayElements(ship + SHIP_OFFSET(tilemaps), SHIP_TILEMAPS, sizeof(BgLayer), ConstructTilemap, destruct);
-    ConstructTilemap(ship + SHIP_OFFSET(windowTilemap));
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(colorList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(colors), SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(shapeList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(shapes), SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(logoList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(logos), SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(lockList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(locks), SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(navList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(navButtons), SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(previewList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(preview), SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(finaleList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(finale), SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(conveyorList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(conveyor), SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(list8A58));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(sprite8B30), 1, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(truckList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(truck), SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructDisplayObjectB(ship + SHIP_OFFSET(timer));
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(savedList));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(saved), SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructCaseBase(ship + SHIP_OFFSET(packageCase));
-    destruct = DestructWidget_02012898;
-    ConstructArrayElements(ship + SHIP_OFFSET(caseSprites), SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructPromptSprite(ship + SHIP_OFFSET(savingWindow));
-    ConstructDisplayFade(ship + SHIP_OFFSET(fade));
-    ConstructEventProc(ship + SHIP_OFFSET(scriptPanel));
-    ConstructKeyboard(ship + SHIP_OFFSET(keyboard));
-    M2C_FIELD(ship, s8 *, SHIP_OFFSET(saveDone)) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(lock)) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(logoStyle)) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(logoColor)) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(shape)) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(color)) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(nextPage)) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(page)) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(creation)) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(sprites[1].files[1])) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(sprites[1].files[0])) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(sprites[0].files[1])) = M2C_FIELD(ship, s32 *, SHIP_OFFSET(sprites[0].files[0])) = 0;
-    M2C_FIELD(ship, s32 *, SHIP_OFFSET(zoomTarget)) = 0x1000;
-    M2C_FIELD(ship, s32 *, SHIP_OFFSET(zoom)) = 0x1000;
-    M2C_FIELD(ship, s32 *, SHIP_OFFSET(zoomStep)) = 0x200;
+    ConstructArrayElements(PART(tilemaps), SHIP_TILEMAPS, sizeof(BgLayer), ConstructTilemap, destruct);
+    ConstructTilemap(PART(windowTilemap));
+    CONSTRUCT_LIST(colorList, colors, SHIP_COLOR_SPRITES);
+    CONSTRUCT_LIST(shapeList, shapes, SHIP_SHAPE_SPRITES);
+    CONSTRUCT_LIST(logoList, logos, SHIP_LOGO_SPRITES);
+    CONSTRUCT_LIST(lockList, locks, SHIP_LOCK_SPRITES);
+    CONSTRUCT_LIST(navList, navButtons, SHIP_NAV_BUTTONS);
+    CONSTRUCT_LIST(previewList, preview, SHIP_PREVIEW_SPRITES);
+    CONSTRUCT_LIST(finaleList, finale, SHIP_FINALE_SPRITES);
+    CONSTRUCT_LIST(conveyorList, conveyor, SHIP_CONVEYOR_SPRITES);
+    CONSTRUCT_LIST(list8A58, sprite8B30, 1);
+    CONSTRUCT_LIST(truckList, truck, SHIP_TRUCK_SPRITES);
+    ConstructDisplayObjectB(PART(timer));
+    CONSTRUCT_LIST(savedList, saved, SHIP_SAVED_SPRITES);
+    ConstructCaseBase(PART(packageCase));
+    CONSTRUCT_SPRITES(caseSprites, SHIP_CASE_SPRITES);
+    ConstructSavingWindow(PART(savingWindow));
+    ConstructDisplayFade(PART(fade));
+    ConstructEventProc(PART(scriptPanel));
+    ConstructKeyboard(PART(keyboard));
+    SHIP->saveDone =
+        SHIP->lock =
+        SHIP->logoStyle =
+        SHIP->logoColor =
+        SHIP->shape =
+        SHIP->color =
+        SHIP->nextPage =
+        SHIP->page =
+        SHIP->creation =
+        SHIP->sprites[1].files[1] =
+        SHIP->sprites[1].files[0] =
+        SHIP->sprites[0].files[1] =
+        SHIP->sprites[0].files[0] = 0;
+    SHIP->zoomTarget = 0x1000;
+    SHIP->zoom = 0x1000;
+    SHIP->zoomStep = 0x200;
     return ship;
 }
 

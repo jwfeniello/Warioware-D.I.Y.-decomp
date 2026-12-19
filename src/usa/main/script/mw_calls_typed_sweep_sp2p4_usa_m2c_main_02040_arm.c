@@ -1,64 +1,61 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructScriptScene main_0204d474_usa_m2c_sweep_sp2p4_byte
+#define ConstructEventScene main_0204d474_usa_m2c_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
 #define ConstructTask target_0200138c
 #define ConstructTilemap target_02008c18
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
-#define ConstructPromptSprite target_02039e10
+#define ConstructSavingWindow target_02039e10
 #define ConstructMask target_02045d24
 #define ConstructEventProc target_02046ad8
-#define ConstructObjectArray3 target_0204f474
-#define DestructWidget_02012898 target_02012898
-#define DoNothing_0204d470 target_0204d470
+#define ConstructEventObject target_0204f474
+#define DestructSprite target_02012898
+#define DestructEventObject target_0204d470
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/event_script.h"
 
- ConstructTask();
- ConstructTilemap();
- ConstructMenuControlBaseB();
- ConstructSpriteB();
- ConstructDisplayFade();
- ConstructSceneBase();
- ConstructPromptSprite();
- ConstructMask();
- ConstructEventProc();
- ConstructArrayElements();
-M2C_UNK ConstructObjectArray3();
-extern M2C_UNK target_020c295c;
-extern M2C_UNK target_020c2afc;
-extern M2C_UNK target_020c2b5c;
-extern M2C_UNK target_020c2bcc;
-void DestructWidget_02012898();
-void DoNothing_0204d470();
+/* Declared without prototypes: with them the compiler orders the address
+ * loads differently. */
+void ConstructTask();
+void ConstructTilemap();
+void ConstructDisplayContainerB();
+int ConstructSpriteB();
+void ConstructDisplayFade();
+void ConstructSceneBase();
+void ConstructSavingWindow();
+void ConstructMask();
+void ConstructEventProc();
+void ConstructArrayElements();
+int ConstructEventObject();       /* CEventObj's constructor */
+extern int target_020c295c;        /* the vtables of CEvent's base classes */
+extern int target_020c2afc;        /* CEvent's vtables: the scene, */
+extern int target_020c2b5c;        /* its control (base class at 0x38) */
+extern int target_020c2bcc;        /* and its virtual base Task */
+void DestructSprite();
+void DestructEventObject();
 
-void * ConstructScriptScene(void *arg0) {
-    ConstructTask(((void *)arg0) + 0xCA54);
-    ConstructSceneBase(arg0, &target_020c295c);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c2afc;
-    M2C_FIELD(arg0, M2C_UNK **, 0xCA54) = &target_020c2bcc;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_020c2b5c;
-    ConstructTilemap(((void *)arg0) + 0x24D8);
-    ConstructMenuControlBaseB(((void *)arg0) + 0x24EC);
-    ConstructArrayElements(((void *)arg0) + 0x25C4, 0x64, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructPromptSprite(((void *)arg0) + 0xB584);
-    ConstructSpriteB(((void *)arg0) + 0xB714);
-    ConstructMask(((void *)arg0) + 0xB884);
-    ConstructDisplayFade(((void *)arg0) + 0xBC74);
-    ConstructEventProc(((void *)arg0) + 0xBD50);
-    ConstructArrayElements(((void *)arg0) + 0xC060, 0x5B, 0x1C, ConstructObjectArray3, DoNothing_0204d470);
-    M2C_FIELD(arg0, s32 *, 0x24C8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24CC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC05C) = -1;
-    return arg0;
+/* Builds the tutorial stage (C++ class CEvent, SCENE_MODE_TUTORIAL). */
+EventScene *ConstructEventScene(EventScene *scene) {
+    ConstructTask(scene->task);
+    ConstructSceneBase(scene, &target_020c295c);
+    scene->base.vtable = &target_020c2afc;
+    *(void **)scene->task = &target_020c2bcc;
+    scene->base.control.vtable = &target_020c2b5c;
+    ConstructTilemap(&scene->promptFrame);
+    ConstructDisplayContainerB(&scene->spriteList);
+    ConstructArrayElements(scene->sprites, EVENT_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructSavingWindow(&scene->savingSprite);
+    ConstructSpriteB(&scene->hand);
+    ConstructMask(&scene->mask);
+    ConstructDisplayFade(&scene->fade);
+    ConstructEventProc(&scene->script);
+    ConstructArrayElements(scene->objects, EVENT_OBJECTS, sizeof(EventObject), ConstructEventObject, DestructEventObject);
+    scene->spriteSet.files[0] = 0;
+    scene->spriteSet.files[1] = 0;
+    scene->spriteSet.cells = 0;
+    scene->spriteSet.animations = 0;
+    scene->nextLesson = -1;
+    return scene;
 }
-

@@ -2,6 +2,7 @@
 #define UpdateArrangementPlayhead ov018_021f635c_usa_UpdateArrangementPlayhead
 #define IsArrangementHighlighting target_021f7928
 #define UpdateArrangementPreviewPlayback target_021f3d84
+#define UpdatePagedArrangementScore target_021f5298
 #define GetArrangementBarY target_021f44b0
 #define IsArrangementPlaying target_021f7940
 #define UpdateScrollingArrangementScore target_021f4e44
@@ -16,7 +17,7 @@ short GetArrangementBarY(ArrangementScene *, int);
 int IsArrangementHighlighting(ArrangementScene *), IsArrangementPlaying(ArrangementScene *);
 extern u8 target_021a2b6b; /* set while another record's song is shown (BeginSoundSelection) */
 extern u8 target_021a2b75; /* probably the track copy mode */
-void UpdateArrangementPreviewPlayback(ArrangementScene *), target_021f5298(ArrangementScene *),
+void UpdateArrangementPreviewPlayback(ArrangementScene *), UpdatePagedArrangementScore(ArrangementScene *),
     UpdateScrollingArrangementScore(ArrangementScene *), ScrollArrangementBeatStrip(ArrangementScene *),
     UpdateSoundPatternMarker(ArrangementScene *), UpdatePlaybackTimeDigits(ArrangementScene *);
 }
@@ -29,7 +30,7 @@ struct WidgetFlags {
  * playing (in ARRANGE_HIGHLIGHTING only when another song or the track
  * copy is shown, the view has caught up and bit 3 of the track marker
  * widgetsCE94[10]'s flags is set). If shownTime equals timing.position the
- * strip is redrawn (target_021f5298 in ARRANGE_HIGHLIGHTING), otherwise
+ * strip is redrawn (UpdatePagedArrangementScore in ARRANGE_HIGHLIGHTING), otherwise
  * shownTime moves a quarter of the way toward it (at least 0x8000 per
  * frame) and the beat marks scroll. Then places the playhead: 240 px per
  * row of 12 patterns from x 9, one row lower (48 px, 56 in
@@ -50,7 +51,7 @@ extern "C" void UpdateArrangementPlayhead(ArrangementScene *scene) {
   if (caughtUp) {
     scene->shownTime = scene->timing.position;
     if (IsArrangementHighlighting(scene))
-      target_021f5298(scene);
+      UpdatePagedArrangementScore(scene);
     else
       UpdateScrollingArrangementScore(scene);
   } else {

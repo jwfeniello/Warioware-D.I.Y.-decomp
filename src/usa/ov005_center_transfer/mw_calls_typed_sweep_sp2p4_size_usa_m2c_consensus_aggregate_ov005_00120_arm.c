@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QueueTransferSaveRecord ov005_021e6d9c_usa_m2c_consensus_sweep_sp2p4_aggregate_s
 #define QueueTransferRequestWhenReady ov005_021e7354_usa_m2c_consensus_sweep_sp2p4_aggregate_s
@@ -10,8 +9,8 @@
 #define QueueTransferChannelItem target_021ff694
 #define CheckTransferSecondaryDoneAndFlag target_021fffd8
 #define IsTransferSlotIndexValid target_02201464
-#define ComputeRecordChecksum target_0202d8dc
-#define ComputeSaveRecordChecksum target_0202d914
+#define SetCreationHeaderChecksum target_0202d8dc
+#define SetCreationBodyChecksum target_0202d914
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -26,8 +25,8 @@ s32 CheckTransferDoneAndFlag(void);
 s32 CheckTransferSecondaryDoneAndFlag(void);
 s32 IsTransferSlotIndexValid(void *);
 void * GetTransferBuffer_0220298c(void *, void **, s32 *);
-void ComputeRecordChecksum(void *);
-void ComputeSaveRecordChecksum(void *);
+void SetCreationHeaderChecksum(void *);
+void SetCreationBodyChecksum(void *);
 void QueueTransferChannelRequest(void *, s32, void *, s32);
 void QueueTransferChannelItem(void *, s32, void *, s32);
 
@@ -40,8 +39,8 @@ void QueueTransferSaveRecord(void *arg0) {
         sp0 = 0;
         temp_r6 = GetTransferBuffer_0220298c(arg0, M2C_FIELD(arg0, void ***, 0x25B8), &sp0);
         temp_r0 = GetTransferBuffer_0220298c(arg0, M2C_FIELD(arg0, void ***, 0x25B8), NULL);
-        ComputeRecordChecksum(temp_r0);
-        ComputeSaveRecordChecksum(temp_r0);
+        SetCreationHeaderChecksum(temp_r0);
+        SetCreationBodyChecksum(temp_r0);
         QueueTransferChannelRequest(arg0, 0, temp_r6, sp0);
         M2C_FIELD(arg0, s32 *, 0x2614) = sp0;
         QueueTransferChannelItem(arg0, 0, arg0 + 0x25C4, 4);

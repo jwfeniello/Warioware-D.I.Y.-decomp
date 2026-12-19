@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishTransferAndSave ov005_021fc5f8_usa_m2c
 #define GetTransferContext_020263b8 target_020263b8
 #define gSaveManagerHigh target_021cad24
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define UpdateTransferContextByte target_021ffffc
 #define CommitTransferAndSave target_02200088
 #define gSaveManager target_021a2d24
@@ -16,7 +15,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  GetTransferContext_020263b8();
- CommitSaveWithWorkerSync();
+ WriteSaveAndWait();
  UpdateTransferContextByte();
  CommitTransferAndSave();
 extern M2C_UNK gSaveManager;
@@ -32,7 +31,7 @@ s32 FinishTransferAndSave(M2C_UNK arg0, s32 arg1) {
         M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) = 1U;
     }
     if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) != 0) {
-        CommitSaveWithWorkerSync(&gSaveManager);
+        WriteSaveAndWait(&gSaveManager);
     }
     return 2;
 }

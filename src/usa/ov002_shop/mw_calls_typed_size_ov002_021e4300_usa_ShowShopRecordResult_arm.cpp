@@ -3,9 +3,10 @@
 #define gNoCallback target_020bfc00
 #define SaveShelfAndLeave target_021e4448
 #define DynamicCast target_020b6384
-#define IsSaveRecordMatchDefault target_02040060
-#define CheckShopRecordAvailable target_02040038
+#define IsShelfEntryInExtraSlot target_02040060
+#define HasShelfExtraItem target_02040038
 #define gMessageBank target_021a2760
+#define gTypeInfoCDisplayObject target_020c0544
 #define GetMessageString target_0200c3cc
 #define SetEntryAnimation target_02011960
 #define PlaySoundEffect target_02005ba4
@@ -22,8 +23,8 @@ extern int gShopKind;
 extern u8 gMessageBank[];
 /* RTTI descriptors for DynamicCast: the control base class and the sprite
  * class the pressed control is cast to. */
-extern u8 target_020c0544[], target_020c0588[];
-int IsSaveRecordMatchDefault(Shelf *), CheckShopRecordAvailable(Shelf *),
+extern u8 gTypeInfoCDisplayObject[], target_020c0588[];
+int IsShelfEntryInExtraSlot(Shelf *), HasShelfExtraItem(Shelf *),
     GetMessageString(u8 *, int);
 u8 *DynamicCast(u8 *, u8 *, u8 *, int);
 void SetEntryAnimation(u8 *, int, int), PlaySoundEffect(u8 *, int),
@@ -36,21 +37,21 @@ void SetEntryAnimation(u8 *, int, int), PlaySoundEffect(u8 *, int),
 
 /* Press callback of the shelf's done button (step 102), probably when an
  * editor opened the shop to place a new item: does nothing while
- * IsSaveRecordMatchDefault holds for the shelf; else shows the button
+ * IsShelfEntryInExtraSlot holds for the shelf; else shows the button
  * pressed (animation 1) and, while an item still rests on the hand
- * (CheckShopRecordAvailable), plays PROMPT_SOUND_CHOSEN and asks "You will
+ * (HasShelfExtraItem), plays PROMPT_SOUND_CHOSEN and asks "You will
  * lose the game resting on the hand. Is this OK?" (+ gShopKind) with
  * SaveShelfAndLeave on its first button
  * (SHOP_STEP_LOSE_HELD_ITEM); otherwise calls SaveShelfAndLeave
  * at once. */
 extern "C" void FinishPlacingItem(ShopScene *scene, u8 *control) {
-  if (IsSaveRecordMatchDefault(&scene->shelf))
+  if (IsShelfEntryInExtraSlot(&scene->shelf))
     return;
   u8 *sprite = control;
   if (control)
-    sprite = DynamicCast(control, target_020c0544, target_020c0588, -1);
+    sprite = DynamicCast(control, gTypeInfoCDisplayObject, target_020c0588, -1);
   SetEntryAnimation(sprite, 0, 1);
-  if (CheckShopRecordAvailable(&scene->shelf)) {
+  if (HasShelfExtraItem(&scene->shelf)) {
     PlaySoundEffect(scene->base.sounds[0], PROMPT_SOUND_CHOSEN);
     int message = GetMessageString(gMessageBank, gShopKind + SHOP_MSG_LOSE_HELD_ITEM);
     SizePromptToText(scene, &scene->windowTilemap2, message, 0x300, 1, MENU_PROMPT_OPEN_SOUND,

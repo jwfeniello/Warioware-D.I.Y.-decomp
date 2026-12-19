@@ -1,55 +1,44 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateStageLayerBlendAndVisibility ov021_021ed0b4_usa_m2c_records_members_sweep_sp2p4_natural
+#define MonaStage_WalkToTemple ov021_021ed0b4_usa_m2c_records_members_sweep_sp2p4_natural
 #define SetControlVisibility target_0200ea20
-#define SetStageLayerBlendLevel target_021ed250
+#define MonaStage_SetBrightness target_021ed250
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
+#include "wwdiy/mona_stage.h"
 
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_func_ov021_021ed0b4_arg0 {
-    u8 padding_0[287144];
-    u32 field_461a8;
-};
-struct Data_func_ov021_021ed0b4_arg1 {
-    u8 padding_0[22];
-    s16 field_16;
-};
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void SetStageLayerBlendLevel(void *, s32);
+void SetControlVisibility(StageSprite *, int);
+void MonaStage_SetBrightness(MonaStage *, int);
 
-void UpdateStageLayerBlendAndVisibility(struct Data_func_ov021_021ed0b4_arg0 *arg0, struct Data_func_ov021_021ed0b4_arg1 *arg1, s32 arg2) {
-    s16 var_r4;
-    s32 temp_r1;
-    u32 temp_r0;
-    u32 temp_r0_2;
+#define GATE_Y 77                  /* the gate of the temple */
+#define FADE_START 101             /* ticks after the walk started */
 
-    var_r4 = arg1->field_16 - 2;
-    if ((s32) var_r4 <= 0x4D) {
-        var_r4 = 0x4D;
-        if (arg0->field_461a8 == 0) {
-            arg0->field_461a8 = (u32) arg2;
+/* One tick of the walk to the temple: moves the explorers (the film's
+ * sprite or the session intro's) 2 pixels up until they are at the gate,
+ * hides them 8 ticks after that, and fades to black from tick 101 on. */
+void MonaStage_WalkToTemple(MonaStage *stage, StageSprite *explorers, int tick) {
+    short y;
+    int filmTick;
+    unsigned int gateTick;
+    unsigned int left;
+
+    y = explorers->y - 2;
+    if (y <= GATE_Y) {
+        y = GATE_Y;
+        if (stage->gateTick == 0) {
+            stage->gateTick = tick;
         }
     }
-    temp_r0 = arg0->field_461a8;
-    if (temp_r0 == 0) {
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg1, 1);
-    } else if ((s32) (arg2 - temp_r0) >= 8) {
-        SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg1, 0);
+    gateTick = stage->gateTick;
+    if (gateTick == 0) {
+        SetControlVisibility(explorers, 1);
+    } else if ((int)(tick - gateTick) >= 8) {
+        SetControlVisibility(explorers, 0);
     }
-    temp_r1 = arg2 + 0x294;
-    arg1->field_16 = var_r4;
-    if (temp_r1 < 0x2F9) {
+    filmTick = tick + MONA_FILM_WALK_START;
+    explorers->y = y;
+    if (filmTick < MONA_FILM_WALK_START + FADE_START) {
         return;
     }
-    temp_r0_2 = 0x319 - temp_r1;
-    SetStageLayerBlendLevel(arg0, ((s32) (temp_r0_2 + (temp_r0_2 >> 0x1F)) >> 1) - 0x10);
+    left = MONA_FILM_WALK_START + FADE_START + 32 - filmTick;
+    /* (int)left / 2, written out as the compiler does it. */
+    MonaStage_SetBrightness(stage, ((int)(left + (left >> 31)) >> 1) + STAGE_BLACK);
 }
-

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gNoCallback target_020bfc00
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -18,7 +18,7 @@ extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 /* The Ship button (COMIC_CB_ASK_SHIP, proposed AskShipComic): asks "Ship
  * it?"; yes fades out and ships the comic (COMIC_CB_START_SHIP). */
 extern "C" void ov014_021dff48_usa_SetupPrompt(ComicHome *home, MenuSprite *button) {
-  ActivateButtonAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
+  ShowButtonStateAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
   SizePromptToText(SCENE(home), home->windowFrame,
                   GetMessageString(gMessageBank, COMIC_MSG_SHIP), COMIC_PROMPT_ARGS);
   MemberCallbackRecord onYes;

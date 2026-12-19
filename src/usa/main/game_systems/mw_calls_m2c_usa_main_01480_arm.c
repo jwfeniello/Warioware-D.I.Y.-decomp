@@ -1,83 +1,83 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetObjectAnimationByte main_02031070_usa_m2c
+#define SetObjectArtRate main_02031070_usa_m2c
 #define GetFreeObjectTileCount main_0203135c_usa_m2c
-#define GetMicrogameObjectSlotOrder main_02031618_usa_m2c
-#define SetObjectOrder main_020315fc_usa_m2c
-#define GetMicrogameCellPtr main_02031590_usa_m2c
+#define GetObjectInOrder main_02031618_usa_m2c
+#define SetGameObjectOrder main_020315fc_usa_m2c
+#define GetObjectRule main_02031590_usa_m2c
 #define IsObjectSlotUsed target_02030964
-#define SetAnimationSlotByte target_0202e5d4
+#define SetSavedArtRate target_0202e5d4
 #define FindEndOfObjectTiles target_020312bc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_engine.h"
 
- SetAnimationSlotByte();
-extern s32 FindEndOfObjectTiles();
-s32 IsObjectSlotUsed();
+void SetSavedArtRate();
+int FindEndOfObjectTiles();
+int IsObjectSlotUsed();
 
-void SetObjectAnimationByte(s32 arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    if (arg1 < 0) {
+#define GAME_OBJECT(game, object) (&((SavedObject *)((game) + GAME_OBJECT_RECORDS))[object])
+
+/* Sets the speed (SavedArt.rate) of an object's art. */
+void SetObjectArtRate(u8 *game, int object, int art, int rate) {
+    if (object < 0) {
         return;
     }
-    if (arg1 >= 0xF) {
+    if (object >= MICROGAME_OBJECTS) {
         return;
     }
-    SetAnimationSlotByte((arg1 * 0x88) + (arg0 + 0xB104), arg2, arg3);
+    SetSavedArtRate(GAME_OBJECT(game, object), art, rate);
 }
 
+/* The art blocks of a game still free for new frames. */
 u16 GetFreeObjectTileCount(void) {
-    u32 temp_r0;
+    unsigned int used;
 
-    temp_r0 = (u32) FindEndOfObjectTiles();
-    if (temp_r0 >= 0x100U) {
-        return 0U;
-    }
-    return (u16) (0x100 - temp_r0);
-}
-
-s8 GetMicrogameObjectSlotOrder(s32 arg0, s32 arg1) {
-    s32 var_r1;
-    s8 var_r4;
-
-    if ((arg1 < 0) || (arg1 >= 0xF)) {
-        return -1;
-    }
-    var_r4 = M2C_FIELD((arg0 + arg1), s8 *, 0xE5F6);
-    var_r1 = 0;
-    if (((s32) var_r4 >= 0) && ((s32) var_r4 < 0xF)) {
-        var_r1 = 1;
-    }
-    if (var_r1 == 0) {
-        return -1;
-    }
-    if (IsObjectSlotUsed(arg0, (s32) var_r4) == 0) {
-        var_r4 = -1;
-    }
-    return var_r4;
-}
-
-void SetObjectOrder(s32 arg0, s32 arg1, s8 arg2) {
-    if (arg1 < 0) {
-        return;
-    }
-    if (arg1 < 0xF) {
-        M2C_FIELD((arg0 + arg1), s8 *, 0xE5F6) = arg2;
-    }
-}
-
-s32 GetMicrogameCellPtr(s32 arg0, s32 arg1, s32 arg2) {
-    if (IsObjectSlotUsed() == 0) {
+    used = FindEndOfObjectTiles();         /* (game), still in its register */
+    if (used >= GAME_ART_BLOCK_COUNT) {
         return 0;
     }
-    if ((arg2 >= 0) && (arg2 < 6)) {
-        return (arg2 * 0x78) + ((arg1 * 0x2D0) + (arg0 + 0xBB89));
+    return GAME_ART_BLOCK_COUNT - used;
+}
+
+/* The object at place `place` of the object order (front first), or -1 when
+ * the place is empty or its object does not exist. */
+signed char GetObjectInOrder(u8 *game, int place) {
+    int valid;
+    signed char object;
+
+    if ((place < 0) || (place >= MICROGAME_OBJECTS)) {
+        return -1;
+    }
+    object = ((signed char *)(game + place))[GAME_OBJECT_ORDER];
+    valid = 0;
+    if (((int)object >= 0) && ((int)object < MICROGAME_OBJECTS)) {
+        valid = 1;
+    }
+    if (valid == 0) {
+        return -1;
+    }
+    if (IsObjectSlotUsed(game, (int)object) == 0) {
+        object = -1;
+    }
+    return object;
+}
+
+/* Puts an object at place `place` of the object order. */
+void SetGameObjectOrder(u8 *game, int place, signed char object) {
+    if (place < 0) {
+        return;
+    }
+    if (place < MICROGAME_OBJECTS) {
+        (game + place)[GAME_OBJECT_ORDER] = object;
+    }
+}
+
+/* The saved rule `rule` of an object; null when the object does not exist. */
+SavedRule *GetObjectRule(u8 *game, int object, int rule) {
+    if (IsObjectSlotUsed() == 0) {         /* (game, object), still in their registers */
+        return 0;
+    }
+    if ((rule >= 0) && (rule < MICROGAME_RULES)) {
+        return &((SavedRules *)(game + GAME_RULES))->objects[object].rules[rule];
     }
     return 0;
 }
-

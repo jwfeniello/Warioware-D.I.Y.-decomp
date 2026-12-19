@@ -1,17 +1,16 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenGameLengthScreen ov008_021e2210_usa_field_method_members
 #define LoadScreenTilemap target_02009380
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define DestructTilemap target_02008c44
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ConstructTilemap target_02008c18
 #define CopyTilemap target_02008fe0
-#define EnableButtonAndRefresh target_0200e47c
+#define JumpObjectMotionToStart target_0200e47c
 #define SetMotionReverse target_0200ee2c
-#define MoveControlToControl target_0200ef78
-#define DrawEditorPromptBackground target_02038ca0
+#define PlaceDisplayObjectAt target_0200ef78
+#define DrawPromptTextLayer target_02038ca0
 #define StartGameLengthDemo target_021e2464
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -25,14 +24,14 @@ extern "C" s32 target_021e6434;   /* "StudioBack0.NSCR" */
 extern "C" s32 target_021e6514;   /* "StudioG1.NSCR" */
 extern "C" char * GetMessageString(s32 *, s32);
 extern "C" void * DestructTilemap(void *);
-extern "C" void LoadTwoResources(s32 *);
+extern "C" void SetRomDirectory(s32 *);
 extern "C" void ConstructTilemap(void *);
 extern "C" void CopyTilemap(void *, s32, s32, void *);
 extern "C" void LoadScreenTilemap(void *, s32 *, s32, s32);
-extern "C" void EnableButtonAndRefresh(void *);
+extern "C" void JumpObjectMotionToStart(void *);
 extern "C" void SetMotionReverse(void *, s32);
-extern "C" void MoveControlToControl(void *, void *);
-extern "C" void DrawEditorPromptBackground(void *, void *, s32);
+extern "C" void PlaceDisplayObjectAt(void *, void *);
+extern "C" void DrawPromptTextLayer(void *, void *, s32);
 extern "C" void StartGameLengthDemo(void *);
 
 /* SetControlVisibility (0x0200ea20), called as a member function of the
@@ -56,7 +55,7 @@ extern "C" void OpenGameLengthScreen(MakerMatic *scene) {
 
     scene->length = MAKERMATIC_LENGTH_SHORT;
     SHOW(&scene->keyboard, 0);
-    LoadTwoResources(&target_021e63a4);
+    SetRomDirectory(&target_021e63a4);
     LoadScreenTilemap(gBgLayers, &target_021e6514, 0, 0);
     ConstructTilemap(&tilemap);
     LoadScreenTilemap(&tilemap, &target_021e6434, 0, 0);
@@ -74,15 +73,15 @@ extern "C" void OpenGameLengthScreen(MakerMatic *scene) {
     }
     SHOW(&scene->longList, isLong);
     SHOW(&scene->lengthList, 1);
-    EnableButtonAndRefresh(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
+    JumpObjectMotionToStart(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
     SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 1);
     SHOW(&scene->slotButtons[MAKERMATIC_SLOT_NEW], 0);
     SHOW(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 0);
     StartGameLengthDemo(scene);
     /* The option is addressed from the array as bytes, as the retail code
      * computes it. */
-    MoveControlToControl(&scene->lengthSprites[MAKERMATIC_LENGTH_CURSOR],
+    PlaceDisplayObjectAt(&scene->lengthSprites[MAKERMATIC_LENGTH_CURSOR],
                          (void *)((scene->length * MAKERMATIC_SPRITE_SIZE) + (s32)scene->lengthSprites));
-    DrawEditorPromptBackground(scene, &scene->messageImage, (s32)GetMessageString(&gMessageBank, MAKERMATIC_MSG_LENGTH));
+    DrawPromptTextLayer(scene, &scene->messageImage, (s32)GetMessageString(&gMessageBank, MAKERMATIC_MSG_LENGTH));
     DestructTilemap(&tilemap);
 }

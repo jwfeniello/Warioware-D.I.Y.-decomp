@@ -5,7 +5,7 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
 #define gBgLayers target_021a0ad0
-#define SetSceneLayerParams target_02008ddc
+#define SetTilemapFormatAndSize target_02008ddc
 #define LoadTileResourceAt target_02008fac
 #define AddDisplayChild target_02010eb0
 #define gScreens target_020c94f4
@@ -14,10 +14,11 @@
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define gNoCallback target_020bfc00
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadObjCharFile target_0200aff0
 #define gMessageBank target_021a2760
 #define gPalettes target_021a0a6c
+#define gSubBg3 target_021a0b5c
 #define gStaffPauseButtonLayout target_021e5c84
 #define gStaffTargetLayout target_021e4320
 #define gStaffDigitLayout target_021e3b38
@@ -31,18 +32,18 @@
 #define LoadMessageBank target_0200c2e0
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define ResetBackgroundLayers target_02009b20
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetupStaffSection target_021e06b8
 #define AdvanceSequenceCounter target_02001c50
 #define InitFallingSceneParticles target_021e23ec
 #define UpdateFallingSceneParticles target_021e24f4
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define PlayMusicOnce target_02005f30
 #define StartDisplayFade target_02012198
 /* NAMES END */
@@ -71,7 +72,7 @@ extern u8 target_021a0b0c[];
 extern u8 target_021a0b20[];
 extern u8 gSubBg1[];
 extern u8 target_021a0b48[];
-extern u8 target_021a0b5c[];
+extern u8 gSubBg3[];
 extern u32 gNoCallback[];
 extern const char *target_021e5b7c[];
 extern const char *target_021e5b88[];
@@ -99,23 +100,23 @@ extern u8 gStaffPauseLayout[];
 
 void FreeStaffRollResources(u8 *);
 void InitializeScenePromptControls(u8 *);
-void LoadTwoResources(const char *);
+void SetRomDirectory(const char *);
 u32 LoadFile(const char *, int);
 void NNS_G2dFontInitAuto(void *, u32);
 void LoadMessageBank(void *, int);
 void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
-int GetSpriteShapeSizeIndex(int);
-void LoadSceneResourceDefault(void *, const char *, int);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFile(void *, const char *, int);
 void LoadCharacterGraphicsFile(int, const char *, int, int);
 void LoadObjCharFile(int, const char *, int, int);
 void ResetBackgroundLayers(void *);
-void SetSceneLayerParams(void *, int, int);
+void SetTilemapFormatAndSize(void *, int, int);
 void FillTilemapRange(void *, int);
 void LoadTileResourceAt(void *, int, void *);
 void LoadScreenTilemap(void *, const char *, int, int);
-u32 LoadAndRegisterPaletteFile(void *, const char *, int);
-u32 LoadAndRegisterTextureFile(void *, const char *, int);
+u32 LoadCellBankFile(void *, const char *, int);
+u32 LoadAnimationBankFile(void *, const char *, int);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, int);
 void SetSpriteAnimParams(void *, u32, u32, int);
 void SetSpriteAnimationIndex(void *, int);
@@ -125,12 +126,12 @@ void SetupStaffSection(u8 *);
 void AdvanceSequenceCounter(void *, u32);
 void InitFallingSceneParticles(u8 *);
 void UpdateFallingSceneParticles(u8 *);
-void CheckFileExistsWhenIdle(void *, int);
+void LoadScreenSoundGroup(void *, int);
 void PlayMusicOnce(void *, int);
 void StartDisplayFade(void *, int, int, int, int);
 
 #define LOAD_PAL(slot, name) \
-    LoadSceneResourceDefault(gPalettes + 12 * GetSpriteShapeSizeIndex(slot), name, 0)
+    LoadPaletteFile(gPalettes + 12 * GetPaletteIndexForTarget(slot), name, 0)
 
 #define MAKE_LIST(a0, a1, tbl, n) \
     AttachSpriteWidgetToVector(self + (a0), self + (a1), tbl, n, OWNER, U32(0x24d0), U32(0x24d4), 0)
@@ -147,7 +148,7 @@ void SetupStaffRoll(u8 *self)
 
     FreeStaffRollResources(self);
     InitializeScenePromptControls(self);
-    LoadTwoResources(target_021e638c);
+    SetRomDirectory(target_021e638c);
     h = LoadFile(target_021e6394, 0);
     U32(0x24d8) = h;
     NNS_G2dFontInitAuto(self + 0x24dc, h);
@@ -174,7 +175,7 @@ void SetupStaffRoll(u8 *self)
     G32(0x10) = 0x11;
     G32(0x138) = 0x1b;
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_021e63a8);
+    SetRomDirectory(target_021e63a8);
 
     LOAD_PAL(0x14, target_021e637c);
     LOAD_PAL(0x24, target_021e637c);
@@ -203,20 +204,20 @@ void SetupStaffRoll(u8 *self)
     FillTilemapRange(target_021a0b20, 0);
     FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
-    SetSceneLayerParams(gBgLayers, 2, 0);
-    SetSceneLayerParams(target_021a0b20, 2, 0);
-    SetSceneLayerParams(target_021a0af8, 2, 0);
-    SetSceneLayerParams(target_021a0b48, 2, 0);
+    SetTilemapFormatAndSize(gBgLayers, 2, 0);
+    SetTilemapFormatAndSize(target_021a0b20, 2, 0);
+    SetTilemapFormatAndSize(target_021a0af8, 2, 0);
+    SetTilemapFormatAndSize(target_021a0b48, 2, 0);
     LoadTileResourceAt(gBgLayers, 0, self + 0x24e4);
     LoadTileResourceAt(target_021a0b20, 0, self + 0x24e4);
     LoadTileResourceAt(target_021a0af8, 0, self + 0x24f8);
     LoadTileResourceAt(target_021a0b48, 0, self + 0x24f8);
     LoadScreenTilemap(gMainBg1, target_021e642c, 0, 0);
     LoadScreenTilemap(gSubBg1, target_021e643c, 0, 0);
-    LoadScreenTilemap(target_021a0b5c, target_021e644c, 0, 0);
+    LoadScreenTilemap(gSubBg3, target_021e644c, 0, 0);
 
-    U32(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, target_021e645c, 0);
-    U32(0x24cc) = LoadAndRegisterTextureFile(self + 0x24d4, target_021e646c, 0);
+    U32(0x24c8) = LoadCellBankFile(self + 0x24d0, target_021e645c, 0);
+    U32(0x24cc) = LoadAnimationBankFile(self + 0x24d4, target_021e646c, 0);
 
     MAKE_LIST(0x255c, 0x2634, gStaffPauseButtonLayout, 1);
     MAKE_LIST(0x27a4, 0x287c, gStaffTargetLayout, 0x12);
@@ -298,7 +299,7 @@ void SetupStaffRoll(u8 *self)
 
     U32(0x15084) = 0x30000;
     G32(0x1f8) = 0x30;
-    CheckFileExistsWhenIdle(gSound, 0x3f);
+    LoadScreenSoundGroup(gSound, 0x3f);
     PlayMusicOnce(gSound, 0x242);
     StartDisplayFade(self + 0x146b4, 1, 0x10, 1, 1);
     U32(0x14768) = gNoCallback[0];

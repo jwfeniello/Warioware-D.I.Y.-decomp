@@ -11,7 +11,7 @@
 #define HasObjectAnimationPlayedOnce target_02033198
 #define gSaveWriteRecord target_021cb850
 #define FillCanvasRect target_01ff842c
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define ClampInt_021e93b8 target_021e93b8
 /* NAMES END */
 #pragma always_inline on
@@ -35,7 +35,7 @@ extern "C" s32 gSaveWriteRecord;  /* the game being edited (CurrentGame) */
 extern "C" void FillCanvas(void *, s32);
 extern "C" void FillCanvasRect(void *, s32, s32, s32, s32, s32);
 extern "C" void QueueCanvasToVram(void *, s32, s32);
-extern "C" void MoveSpriteToObjectPos(void *, void *, s32, s32);
+extern "C" void MoveDisplayObjectToObject(void *, void *, s32, s32);
 extern "C" void ClampInt_021e93b8(s32 *, s32, s32);
 
 /* A control, to call SetControlVisibility (0x0200ea20) as a member
@@ -110,7 +110,7 @@ extern "C" void UpdateObjectAnimationPreviewCycle(MicrogameEditor *editor)
                 editor->artPreview.elapsed = 0;
                 editor->artPreview.started = 0;
             } while (HasObjectAnimationFrames(*g, object, editor->artPreview.art) == 0);
-            MoveSpriteToObjectPos(&editor->ART_MARKER,
+            MoveDisplayObjectToObject(&editor->ART_MARKER,
                                   &editor->objectInfoControls[editor->artPreview.art + FIRST_ART_ENTRY], 10, 4);
             ((Flags *)&editor->FADE_BAR.inputFlags)->bit0 = 1;
         }

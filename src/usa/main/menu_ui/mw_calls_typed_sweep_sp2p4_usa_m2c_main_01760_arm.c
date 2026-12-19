@@ -1,32 +1,33 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressKeyboardCell main_0203bc50_usa_m2c_sweep_sp2p4_byte
 #define MoveKeyboardCursor main_0203c8e4_usa_m2c_sweep_sp2p4_byte
 #define PlaySoundEffect target_02005ba4
-#define MoveControlToControl target_0200ef78
-#define MoveSpriteToObjectPos target_0200f144
+#define PlaceDisplayObjectAt target_0200ef78
+#define MoveDisplayObjectToObject target_0200f144
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- PlaySoundEffect();
- MoveControlToControl();
- MoveSpriteToObjectPos();
- target_0203c8e4();
+void PlaySoundEffect();
+void PlaceDisplayObjectAt();
+void MoveDisplayObjectToObject();
+void target_0203c8e4();            /* MoveKeyboardCursor */
 
-void PressKeyboardCell(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0xB4DC) = (s32) M2C_FIELD(arg1, u8 *, 0xBC);
-    target_0203c8e4(arg0, 0);
-    PlaySoundEffect(((void *)arg0) + 0x6D8, 0x16);
+/* KEYBOARD_HANDLER_CELL: moves the cursor to the text cell pressed. */
+void PressKeyboardCell(Keyboard *keyboard, MenuSprite *cell) {
+    keyboard->cursorIndex = cell->id;
+    target_0203c8e4(keyboard, 0);
+    PlaySoundEffect(keyboard->sound, KEYBOARD_SOUND_CELL);
 }
 
-void MoveKeyboardCursor(void *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        MoveControlToControl(((void *)arg0) + 0xB080, (M2C_FIELD(arg0, s32 *, 0xB4DC) * 0x170) + (s32) (((void *)arg0) + 0x7870));
+/* The cell the cursor is on, as an address: the index comes first, as in
+ * the retail code. */
+#define CURSOR_CELL(keyboard) ((keyboard)->cursorIndex * (int)sizeof(MenuSprite) + (int)(keyboard)->cells)
+
+/* Puts the cursor on its text cell, at once or sliding there in 8 frames. */
+void MoveKeyboardCursor(Keyboard *keyboard, int atOnce) {
+    if (atOnce != 0) {
+        PlaceDisplayObjectAt(&keyboard->cursor, CURSOR_CELL(keyboard));
         return;
     }
-    MoveSpriteToObjectPos(((void *)arg0) + 0xB080, (M2C_FIELD(arg0, s32 *, 0xB4DC) * 0x170) + (s32) (((void *)arg0) + 0x7870), 8, 4);
+    MoveDisplayObjectToObject(&keyboard->cursor, CURSOR_CELL(keyboard), 8, 4);
 }
-

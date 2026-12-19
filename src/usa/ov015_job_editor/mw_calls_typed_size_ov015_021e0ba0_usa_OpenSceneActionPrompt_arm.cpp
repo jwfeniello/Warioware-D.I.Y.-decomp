@@ -5,10 +5,11 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
+#define gSaveRecord2000 target_021a4d24
 #define PickJobSavingMessage target_021e13b8
 #define ShowPromptPlain target_020386ec
 #define SetSpriteAnimationIndex target_0200aa2c
-#define GetScenePromptConfig target_0203a2dc
+#define StartSaveJob target_0203a2dc
 #define PlaySoundEffect target_02005ba4
 #define gSaveManager target_021a2d24
 /* NAMES END */
@@ -25,11 +26,11 @@ void SizePromptToText(JobEditor *, u8 *frame, int message, int, int, int, int, i
 extern u8 target_0219f010[];
 /* gSaveManager + 0x2000: byte 0xD72 is SaveRecord byte 0x2D72, which gets
  * the job's index (probably the last job saved). */
-extern u8 target_021a4d24[];
+extern u8 gSaveRecord2000[];
 extern SaveManagerHigh gSaveManagerHigh;
 int PickJobSavingMessage(JobEditor *);
 void ShowPromptPlain(JobEditor *, MenuPromptSprite *, MemberCallbackRecord),
-    SetSpriteAnimationIndex(u8 *, int), GetScenePromptConfig(MenuPromptSprite *, int),
+    SetSpriteAnimationIndex(u8 *, int), StartSaveJob(MenuPromptSprite *, int),
     PlaySoundEffect(u8 *, int);
 }
 
@@ -44,9 +45,9 @@ extern "C" void SaveJob(JobEditor *editor) {
   SizePromptToText(editor, editor->promptFrame, message, JOB_PROMPT_ARGS);
   ShowPromptPlain(editor, &editor->savingSprite, gNoCallback);
   /* gSaveManagerHigh + 0xb48: SaveManager.selection[0], the job. */
-  target_021a4d24[0xd72] = *(int *)((u8 *)&gSaveManagerHigh + 0xb48);
+  gSaveRecord2000[0xd72] = *(int *)((u8 *)&gSaveManagerHigh + 0xb48);
   SetSpriteAnimationIndex(editor->savingSprite.sprite.image, SAVING_ANIMATION);
-  GetScenePromptConfig(&editor->savingSprite, 4);
+  StartSaveJob(&editor->savingSprite, 4);
   MemberCallbackRecord done = gJobEditorCallbacks[JOB_CB_SAVE_DONE];
   done.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&editor->savingSprite.sprite.done = done;

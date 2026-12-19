@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComputeTempoScaledTime ov018_021f7588_usa_m2c_callsite_sweep_sp2p4_natural
 #define _s32_div_f target_020b3f68_a3

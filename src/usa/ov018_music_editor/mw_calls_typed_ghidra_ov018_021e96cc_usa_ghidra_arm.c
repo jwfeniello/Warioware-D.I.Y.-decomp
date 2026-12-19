@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HideControlAndSetEntryAnimation_021e96cc ov018_021e96cc_usa_ghidra
 #define SetSpriteAnimationIndex target_0200aa2c

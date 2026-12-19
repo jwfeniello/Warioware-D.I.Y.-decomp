@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMakerMaticScene ov008_021de4e0_usa_m2c_sweep_sp2p4_byte
 #define ShowMakerSlotScreen ov008_021e0e6c_usa_m2c_sweep_sp2p4_byte
@@ -6,43 +5,43 @@
 #define SelectMakerSlot ov008_021e1748_usa_m2c_sweep_sp2p4_natural
 #define ReturnFromMakerNameEntry ov008_021e209c_usa_m2c_sweep_sp2p4_natural
 #define ConstructArrayElements target_020b5f70
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
-#define DestructWidget_02012898 target_02012898
-#define SeekControlAnimationToEnd target_0200e360
+#define DestructSprite target_02012898
+#define JumpObjectMotionToEnd target_0200e360
 #define gSound target_020ca010
 #define ConstructTilemap target_02008c18
 #define SetControlVisibility target_0200ea20
 #define ConstructImageBuffer target_01ff81c4
 #define InitSoundHandle target_02005b54
 #define PlayMusicOnce target_02005f30
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define LoadScreenTilemap target_02009380
 #define GetMessageString target_0200c3cc
-#define IsStorageFlag2Clear target_02039df4
+#define IsSaveFlag2Clear target_02039df4
 #define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
 #define DestructImageBuffer target_01ff81fc
 #define ResetAnimationIfActive target_0200e460
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ShowMakerGameThumbnail target_021e2d8c
 #define UpdateMakerSlotButtons target_021e2f18
 #define FocusMakerSlot target_021e3118
 #define DrawMakerSlotContents target_021e3244
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ConstructTask target_0200138c
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 #define ConstructDisplayFade target_02011f90
 #define InitTileLayer target_0201683c
 #define SetTileLayer target_02016854
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define SetHelpText target_020176c4
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define ConstructSceneBase target_02035084
-#define ActivateButtonAndPlaySound target_02037bd4
-#define ConstructPromptSprite target_02039e10
+#define ShowButtonStateAndPlaySound target_02037bd4
+#define ConstructSavingWindow target_02039e10
 #define ConstructKeyboard target_0203a888
 #define SetUpMakerSlotScreen target_021e08e0
 #define DrawMakerGameThumbnails target_021e2c6c
@@ -56,30 +55,30 @@
  * calls of ConstructMakerMaticScene compile with other instruction scheduling. */
 int ConstructImageBuffer();
 int DestructImageBuffer();
-void LoadTwoResources(const char *folder);
+void SetRomDirectory(const char *folder);
 int ConstructTask();
 int InitSoundHandle();
 void PlayMusicOnce(void *player, int sequence);
-void CheckFileExistsWhenIdle(void *player, int file);
+void LoadScreenSoundGroup(void *player, int file);
 int ConstructTilemap();
 void LoadScreenTilemap(void *layer, const char *name, int x, int y);
-void SeekControlAnimationToEnd(void *control);
+void JumpObjectMotionToEnd(void *control);
 void ResetAnimationIfActive(void *control);
-void CloseControlIfOpen(void *control);
+void JumpObjectMotionForward(void *control);
 void SetControlVisibility(void *control, int visible);
 void SetMotionReverse(void *control, int active);
-int ConstructMenuControlBaseB();
+int ConstructDisplayContainerB();
 void SetEntryAnimation(void *sprite, int a, int animation);
 int ConstructDisplayFade();
 int InitTileLayer();
 void SetTileLayer(void *preview, void *canvas, int mode, int b);
-void GetSpriteTileOffsetForEngine(void *preview);
+void QueueTileLayerUpload(void *preview);
 void SetHelpText(void *text, const char *message);
-void CommitSaveWithWorkerSync(void *manager);
+void WriteSaveAndWait(void *manager);
 int ConstructSceneBase();
-void ActivateButtonAndPlaySound(void *scene, void *button, int a, int b, int c);
-void DrawEditorPromptBackground(void *scene, CanvasSurface *image, const char *text);
-int ConstructPromptSprite();
+void ShowButtonStateAndPlaySound(void *scene, void *button, int a, int b, int c);
+void DrawPromptTextLayer(void *scene, CanvasSurface *image, const char *text);
+int ConstructSavingWindow();
 int ConstructKeyboard();
 int ConstructArrayElements();
 void SetUpMakerSlotScreen(MakerMatic *scene);
@@ -89,9 +88,9 @@ void UpdateMakerSlotButtons(MakerMatic *scene);
 void FocusMakerSlot(MakerMatic *scene);
 void DrawMakerSlotContents(MakerMatic *scene);
 int ConstructSpriteB();
-int DestructWidget_02012898();
+int DestructSprite();
 const char *GetMessageString(void *bank, int message);
-int IsStorageFlag2Clear(void);
+int IsSaveFlag2Clear(void);
 
 extern unsigned char gSound[];   /* probably the menu music player */
 extern BgLayer gBgLayers[8];
@@ -130,31 +129,31 @@ void *ConstructMakerMaticScene(MakerMatic *scene) {
     InitSoundHandle(scene->sounds[0]);
     InitSoundHandle(scene->sounds[1]);
     InitSoundHandle(scene->sounds[2]);
-    ConstructMenuControlBaseB(&scene->categoryList);
-    ConstructArrayElements(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->list23714);
-    ConstructArrayElements(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->slotButtonList);
-    ConstructArrayElements(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->slotList);
-    ConstructArrayElements(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->lengthList);
-    ConstructArrayElements(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->shortList);
-    ConstructArrayElements(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->longList);
-    ConstructArrayElements(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->patternList);
-    ConstructArrayElements(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->comicList);
-    ConstructPromptSprite(&scene->promptSprite);
+    ConstructDisplayContainerB(&scene->categoryList);
+    ConstructArrayElements(scene->categories, MAKERMATIC_CATEGORY_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->list23714);
+    ConstructArrayElements(scene->slotButtons, MAKERMATIC_SLOT_BUTTONS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->slotButtonList);
+    ConstructArrayElements(scene->slots, MAKERMATIC_SLOT_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->slotList);
+    ConstructArrayElements(scene->lengthSprites, MAKERMATIC_LENGTH_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->lengthList);
+    ConstructArrayElements(scene->shortMarks, MAKERMATIC_SHORT_MARKS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->shortList);
+    ConstructArrayElements(scene->longMarks, MAKERMATIC_LONG_MARKS, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->longList);
+    ConstructArrayElements(scene->patternSprites, MAKERMATIC_PATTERN_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->patternList);
+    ConstructArrayElements(scene->comicSprites, MAKERMATIC_COMIC_SPRITES, sizeof(MakerMaticSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->comicList);
+    ConstructSavingWindow(&scene->promptSprite);
     ConstructDisplayFade(&scene->fade);
     InitTileLayer(&scene->preview);
     ConstructKeyboard(&scene->keyboard);
     scene->spriteFiles.files[0] = 0;
     scene->spriteFiles.files[1] = 0;
-    scene->spriteFiles.palette = 0;
-    scene->spriteFiles.characters = 0;
+    scene->spriteFiles.cells = 0;
+    scene->spriteFiles.animations = 0;
     scene->copySource = -1;
     return scene;
 }
@@ -166,31 +165,31 @@ void ShowMakerSlotScreen(MakerMatic *scene) {
     SetUpMakerSlotScreen(scene);
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_GAME:
-        CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_GAME);
-        if (IsStorageFlag2Clear() != 0) {
+        LoadScreenSoundGroup(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_GAME);
+        if (IsSaveFlag2Clear() != 0) {
             PlayMusicOnce(gSound, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_GAME);
         }
         break;
     case MAKERMATIC_KIND_RECORD:
-        CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_RECORD);
-        if (IsStorageFlag2Clear() != 0) {
+        LoadScreenSoundGroup(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_RECORD);
+        if (IsSaveFlag2Clear() != 0) {
             PlayMusicOnce(gSound, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_RECORD);
         }
         break;
     case MAKERMATIC_KIND_COMIC:
-        CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_COMIC);
-        if (IsStorageFlag2Clear() != 0) {
+        LoadScreenSoundGroup(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_COMIC);
+        if (IsSaveFlag2Clear() != 0) {
             PlayMusicOnce(gSound, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_COMIC);
         }
         break;
     }
-    SeekControlAnimationToEnd(&scene->base.widgets[0]);
-    SeekControlAnimationToEnd(&scene->slotButtons[MAKERMATIC_SLOT_BACK]);
-    SeekControlAnimationToEnd(&scene->slotButtons[MAKERMATIC_SLOT_NEW]);
-    SeekControlAnimationToEnd(&scene->slotButtons[MAKERMATIC_SLOT_EDIT]);
-    SeekControlAnimationToEnd(&scene->slotButtons[MAKERMATIC_SLOT_DELETE]);
-    SeekControlAnimationToEnd(&scene->slotButtons[MAKERMATIC_SLOT_COPY]);
-    SeekControlAnimationToEnd(&scene->slotButtons[MAKERMATIC_SLOT_IMPORT]);
+    JumpObjectMotionToEnd(&scene->base.widgets[0]);
+    JumpObjectMotionToEnd(&scene->slotButtons[MAKERMATIC_SLOT_BACK]);
+    JumpObjectMotionToEnd(&scene->slotButtons[MAKERMATIC_SLOT_NEW]);
+    JumpObjectMotionToEnd(&scene->slotButtons[MAKERMATIC_SLOT_EDIT]);
+    JumpObjectMotionToEnd(&scene->slotButtons[MAKERMATIC_SLOT_DELETE]);
+    JumpObjectMotionToEnd(&scene->slotButtons[MAKERMATIC_SLOT_COPY]);
+    JumpObjectMotionToEnd(&scene->slotButtons[MAKERMATIC_SLOT_IMPORT]);
 }
 
 /* Ends copy mode (MAKERMATIC_CB_COPY_END, after a copy or its cancel):
@@ -199,7 +198,7 @@ void ShowMakerSlotScreen(MakerMatic *scene) {
 void EndMakerSlotCopy(MakerMatic *scene) {
     scene->base.control.flags &= ~SCENE_CONTROL_LOCKED;
     if (gSaveManagerHigh.dirty != 0) {
-        CommitSaveWithWorkerSync(&gSaveManager);
+        WriteSaveAndWait(&gSaveManager);
     }
     /* The slot is addressed from the array as bytes: scene->slots[copySource]
      * compiles differently. */
@@ -210,7 +209,7 @@ void EndMakerSlotCopy(MakerMatic *scene) {
     UpdateMakerSlotButtons(scene);
     FocusMakerSlot(scene);
     DrawMakerSlotContents(scene);
-    DrawEditorPromptBackground(scene, &scene->messageImage, GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_MSG_WHICH));
+    DrawPromptTextLayer(scene, &scene->messageImage, GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_MSG_WHICH));
 }
 
 /* Press handler of the two slots: chooses the pressed slot, unless copy mode
@@ -223,14 +222,14 @@ void SelectMakerSlot(MakerMatic *scene, MakerMaticSprite *slot) {
     if (gMakerMaticSlot == slot->id) {
         return;
     }
-    ActivateButtonAndPlaySound(scene, slot, 0, 0, 0);
+    ShowButtonStateAndPlaySound(scene, slot, 0, 0, 0);
     gMakerMaticSlot = (int)slot->id;
     ShowMakerGameThumbnail(scene);
     UpdateMakerSlotButtons(scene);
     FocusMakerSlot(scene);
     DrawMakerSlotContents(scene);
     SetTileLayer(&scene->preview, (void *)((gMakerMaticSlot * sizeof(CanvasSurface)) + (int)scene->thumbnails), MAKERMATIC_PREVIEW_MODE, 1);
-    GetSpriteTileOffsetForEngine(&scene->preview);
+    QueueTileLayerUpload(&scene->preview);
 }
 
 /* Runs when the name entry closes without a name
@@ -238,7 +237,7 @@ void SelectMakerSlot(MakerMatic *scene, MakerMaticSprite *slot) {
  * screen again with the kind's background and texts. */
 void ReturnFromMakerNameEntry(MakerMatic *scene) {
     SetControlVisibility(&scene->keyboard, 0);
-    LoadTwoResources(target_021e63a4);
+    SetRomDirectory(target_021e63a4);
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_GAME:
         LoadScreenTilemap(gBgLayers, target_021e64e4, 0, 0);
@@ -255,9 +254,9 @@ void ReturnFromMakerNameEntry(MakerMatic *scene) {
     ResetAnimationIfActive(&scene->slotButtons[MAKERMATIC_SLOT_BACK]);
     SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_NEW], 1);
     SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 1);
-    CloseControlIfOpen(&scene->slotButtons[MAKERMATIC_SLOT_NEW]);
+    JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_NEW]);
     scene->slotButtons[MAKERMATIC_SLOT_NEW].active = 1;
     ResetAnimationIfActive(&scene->slotButtons[MAKERMATIC_SLOT_NEW]);
-    DrawEditorPromptBackground(scene, &scene->messageImage, GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_MSG_WHICH));
+    DrawPromptTextLayer(scene, &scene->messageImage, GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_MSG_WHICH));
     SetHelpText(scene->base.helpText, GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_HELP_SLOTS));
 }

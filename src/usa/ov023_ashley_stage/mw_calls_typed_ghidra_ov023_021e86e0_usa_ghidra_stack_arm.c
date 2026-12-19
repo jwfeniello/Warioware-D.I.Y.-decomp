@@ -1,102 +1,82 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DeletingDestructAshleyStage ov023_021e86e0_usa_ghidra_stack
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroyArray target_020b6020
-#define FreeHeapLocked target_0200274c
 #define DestructTilemap target_02008c44
 #define DestructImageBuffer target_01ff81fc
 #define DestroySoundHandle target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define OperatorDelete_02002878 target_02002878
+#define FreeHeapLocked target_0200274c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/ashley_stage.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern s32 DestroySoundHandle();
-extern s32 DestructWidget_02012898();
-extern s32 DestructMicrogameRuntimeSceneBase();
-extern u8 target_021eee60[];
-extern u8 target_021f00e8[];
-extern u8 target_021f0148[];
-extern u8 target_021f0248[];
-extern void * DestructImageBuffer();
-extern void * DestructTilemap();
-extern void FreeHeapLocked();
-extern void OperatorDelete_02002878();
-extern void DestroyArray();
+/* The vtables: the stage's, its control's and its virtual base's. */
+extern unsigned char target_021f00e8[], target_021f0148[], target_021f0248[];
+extern unsigned char target_021eee60[];  /* the table for the base class part (VTT) */
 
-undefined * DeletingDestructAshleyStage(undefined *arg0)
+int DestructSprite();
+int DestroySoundHandle();
+int DestructMicrogameRuntimeSceneBase();
+void *DestructImageBuffer();
+void *DestructTilemap();
+void DestroyArray();
+void OperatorDelete_02002878();
+/* Called with the pointer already in r0, from the test before. */
+void FreeHeapLocked();
 
+#define FREE_FILE(file) \
+    if ((file) != 0) { \
+        FreeHeapLocked(); \
+        (file) = 0; \
+    }
+
+/* Ashley's stage: the deleting destructor, DestructAshleyStage followed by
+ * operator delete. */
+AshleyStage *DeletingDestructAshleyStage(AshleyStage *stage)
 {
-  *(undefined4 *)arg0 = ((u32)target_021f00e8);
-  *(undefined4 *)(arg0 + 0x4606c) = ((u32)target_021f0248);
-  *(undefined4 *)(arg0 + 0x38) = ((u32)target_021f0148);
-  if (*(int *)(arg0 + 0x422ec) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x422ec) = 0;
-  }
-  if (*(int *)(arg0 + 0x422f0) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x422f0) = 0;
-  }
-  if (*(int *)(arg0 + 0x422fc) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x422fc) = 0;
-  }
-  if (*(int *)(arg0 + 0x42300) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x42300) = 0;
-  }
-  if (*(int *)(arg0 + 0x4230c) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x4230c) = 0;
-  }
-  if (*(int *)(arg0 + 0x42310) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x42310) = 0;
-  }
-  if (*(int *)(arg0 + 0x4231c) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x4231c) = 0;
-  }
-  if (*(int *)(arg0 + 0x42320) != 0) {
-    FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x42320) = 0;
-  }
-  DestroySoundHandle(arg0 + 0x46060);
-  DestructWidget_02012898(arg0 + 0x45ec0);
-  DestructWidget_02012898(arg0 + 0x45d50);
-  DestructWidget_02012898(arg0 + 0x45be0);
-  DestructWidget_02012898(arg0 + 0x45a70);
-  DestructWidget_02012898(arg0 + 0x45900);
-  DestructWidget_02012898(arg0 + 0x45790);
-  DestructWidget_02012898(arg0 + 0x45610);
-  DestructWidget_02012898(arg0 + 0x454a0);
-  DestructWidget_02012898(arg0 + 0x45330);
-  DestructWidget_02012898(arg0 + 0x451c0);
-  DestructWidget_02012898(arg0 + 0x45050);
-  DestructWidget_02012898(arg0 + 0x44e94);
-  DestructWidget_02012898(arg0 + 0x44d24);
-  DestroyArray(arg0 + 0x448d4,3,0x170,DestructWidget_02012898);
-  DestroyArray(arg0 + 0x44314,4,0x170,DestructWidget_02012898);
-  DestroyArray(arg0 + 0x43ec4,3,0x170,DestructWidget_02012898);
-  DestructWidget_02012898(arg0 + 0x43d54);
-  DestroyArray(arg0 + 0x43794,4,0x170,DestructWidget_02012898);
-  DestroyArray(arg0 + 0x43344,3,0x170,DestructWidget_02012898);
-  DestroyArray(arg0 + 0x432f4,4,0x14,DestructTilemap);
-  DestroyArray(arg0 + 0x4318c,0x12,0x14,DestructTilemap);
-  DestroyArray(arg0 + 0x42fd4,0x16,0x14,DestructTilemap);
-  DestroyArray(arg0 + 0x42d18,0x23,0x14,DestructTilemap);
-  DestroyArray(arg0 + 0x428f4,0x35,0x14,DestructTilemap);
-  DestructImageBuffer(arg0 + 0x428cc);
-  DestroyArray(arg0 + 0x4232c,0x24,0x28,DestructImageBuffer);
-  DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021eee60));
-  OperatorDelete_02002878(arg0);
-  return arg0;
+    stage->play.vtable = (void **)target_021f00e8;
+    stage->virtualBase = target_021f0248;
+    *(void **)stage->play.control = target_021f0148;
+    FREE_FILE(stage->demoSprites.files[0]);
+    FREE_FILE(stage->demoSprites.files[1]);
+    FREE_FILE(stage->mainSprites.files[0]);
+    FREE_FILE(stage->mainSprites.files[1]);
+    FREE_FILE(stage->subSprites.files[0]);
+    FREE_FILE(stage->subSprites.files[1]);
+    FREE_FILE(stage->boutiqueSprites.files[0]);
+    FREE_FILE(stage->boutiqueSprites.files[1]);
+    DestroySoundHandle(stage->sound);
+    DestructSprite(&stage->boutiqueRed);
+    DestructSprite(&stage->oldMask);
+    DestructSprite(&stage->mask);
+    DestructSprite(&stage->boutiqueHands);
+    DestructSprite(&stage->boutiqueArms);
+    DestructSprite(&stage->name);
+    DestructSprite(&stage->demoRed);
+    DestructSprite(&stage->demoAshleyEyes);
+    DestructSprite(&stage->demoAshleyHead);
+    DestructSprite(&stage->demoAshley);
+    DestructSprite(&stage->countdownDigit);
+    DestructSprite(&stage->red);
+    DestructSprite(&stage->ashleyHead);
+    DestroyArray(stage->stars, ASHLEY_STARS, sizeof(SceneSprite), DestructSprite);
+    DestroyArray(stage->extras, 4, sizeof(SceneSprite), DestructSprite);
+    DestroyArray(stage->captionTrail, 3, sizeof(SceneSprite), DestructSprite);
+    DestructSprite(&stage->caption);
+    DestroyArray(stage->books, STAGE_MAX_LIVES, sizeof(SceneSprite), DestructSprite);
+    DestroyArray(stage->scoreDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
+                 DestructSprite);
+    DestroyArray(stage->boutiqueScreens, ASHLEY_BOUTIQUE_SCREENS, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->subDemoScreens, ASHLEY_SUB_DEMO_SCREENS, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->mainDemoScreens, ASHLEY_MAIN_DEMO_SCREENS, sizeof(BgLayer),
+                 DestructTilemap);
+    DestroyArray(stage->subScreens, ASHLEY_SUB_SCREENS, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->mainScreens, ASHLEY_MAIN_SCREENS, sizeof(BgLayer), DestructTilemap);
+    DestructImageBuffer(&stage->blankTile);
+    DestroyArray(stage->demoImages, ASHLEY_DEMO_IMAGES, sizeof(CanvasSurface),
+                 DestructImageBuffer);
+    DestructMicrogameRuntimeSceneBase(stage, target_021eee60);
+    OperatorDelete_02002878(stage);
+    return stage;
 }
-

@@ -1,50 +1,48 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_OnPause ov024_021eed50_usa_m2c
 #define OrbulonStage_ShowScore ov024_021ec2bc_usa_m2c
 #define OrbulonStage_OnScoreScreen ov024_021ee564_usa_m2c
 #define OrbulonStage_OnTimeUp ov024_021ec6d0_usa_m2c
 #define PlaySoundIfEnabled target_02005b84
-#define PlaySoundEffectAlt target_02005bb0
-#define UpdateResultsSpriteAnimation target_021eef68
-#define GetSceneVariantSoundFlag target_021e42cc
+#define StopSoundEffect target_02005bb0
+#define SetOrbulonHeight target_021eef68
+#define IsPlayedGameWon target_021e42cc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/orbulon_stage.h"
 
- PlaySoundIfEnabled();
- PlaySoundEffectAlt();
- UpdateResultsSpriteAnimation();
-s32 GetSceneVariantSoundFlag();
+PlaySoundIfEnabled();
+StopSoundEffect();
+SetOrbulonHeight();
+int IsPlayedGameWon();  /* nonzero: the microgame was won */
 
-void OrbulonStage_OnPause(s32 arg0) {
-    PlaySoundEffectAlt(arg0 + 0x462FC, 0);
+/* The pause stops the stage's own effect. */
+void OrbulonStage_OnPause(OrbulonStage *stage) {
+    StopSoundEffect(stage->sound, 0);
 }
 
-void OrbulonStage_ShowScore(void *arg0) {
-    s32 var_r1;
+/* Shows the new height: the number of games played, in metres. */
+void OrbulonStage_ShowScore(OrbulonStage *stage) {
+    int score;
 
-    var_r1 = M2C_FIELD(arg0, s32 *, 0x411F8);
-    if (var_r1 > 0x3E7) {
-        var_r1 = 0x3E7;
-    }
-    UpdateResultsSpriteAnimation(arg0, var_r1);
+    score = stage->play.gamesPlayed;
+    if (score > PLAY_SHOWN_SCORE_MAX)
+        score = PLAY_SHOWN_SCORE_MAX;
+    SetOrbulonHeight(stage, score);
 }
 
-void OrbulonStage_OnScoreScreen(s32 arg0) {
-    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1FF);
+/* The score screen: only its music. */
+void OrbulonStage_OnScoreScreen(OrbulonStage *stage) {
+    PlaySoundIfEnabled(stage->play.music, ORBULON_MUSIC_SCORE);
 }
 
-void OrbulonStage_OnTimeUp(s32 arg0) {
-    s32 var_r1;
+/* The time is up: the music for a won or a lost game. */
+void OrbulonStage_OnTimeUp(OrbulonStage *stage) {
+    int music;
 
-    if (GetSceneVariantSoundFlag() != 0) {
-        var_r1 = 0x1FC;
-    } else {
-        var_r1 = 0x1FD;
-    }
-    PlaySoundIfEnabled(arg0 + 0x411C8, var_r1);
+    if (IsPlayedGameWon() != 0)
+        music = ORBULON_MUSIC_WON;
+    else
+        music = ORBULON_MUSIC_LOST;
+    PlaySoundIfEnabled(stage->play.music, music);
 }
-

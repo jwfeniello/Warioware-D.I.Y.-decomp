@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetAnimationTotalDuration main_0200ac00_usa_typed
 #define FillTileGrid_02009718 main_02009718_usa_typed

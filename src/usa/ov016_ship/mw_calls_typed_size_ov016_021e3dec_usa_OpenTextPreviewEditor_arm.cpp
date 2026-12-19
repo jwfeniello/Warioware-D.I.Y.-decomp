@@ -6,11 +6,11 @@
 #define gShipFiles target_021e419c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define SetSceneControlsVisibility_021e2e78 target_021e2e78
 #define DrawPromptText target_02038bbc
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define ClearTopScreenTilemap target_02038c68
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardText target_0203b350
@@ -36,9 +36,9 @@ extern u8 target_021e6108[], gShipFiles[];
 extern unsigned char gMessageBank[];
 extern SceneCallback gShipCallbacks[];
 int GetMessageString(unsigned char *, int);
-void LoadTwoResources(u8 *), LoadScreenTilemap(BgLayer *, u8 *, int, int),
+void SetRomDirectory(u8 *), LoadScreenTilemap(BgLayer *, u8 *, int, int),
     SetSceneControlsVisibility_021e2e78(ShipScreen *), DrawPromptText(ShipScreen *, CanvasSurface *, int),
-    CloseControlIfOpen(SceneWidget *), ClearTopScreenTilemap(ShipScreen *), SetControlVisibility(void *, int),
+    JumpObjectMotionForward(SceneWidget *), ClearTopScreenTilemap(ShipScreen *), SetControlVisibility(void *, int),
     ResetKeyboardResult(Keyboard *), SetKeyboardText(Keyboard *, char *),
     DrawCaseText(ShipCase *, char *, int), DrawCaseHeader(ShipCase *, ShipHeader *),
     SetEntryPointFromTableB(ShipCase *), SlideCaseIn(ShipCase *);
@@ -53,7 +53,7 @@ void LoadTwoResources(u8 *), LoadScreenTilemap(BgLayer *, u8 *, int, int),
  * the creation's data, shown with SlideCaseIn. */
 extern "C" void OpenShipDescriptionPage(ShipScreen *ship) {
   u8 *volatile *asset = (u8 *volatile *)(gShipFiles + SHIP_FILE_HELP);
-  LoadTwoResources(target_021e6108);
+  SetRomDirectory(target_021e6108);
   ((volatile ScreenSettings *)gScreens)[SCREEN_SUB].layers =
       (((volatile ScreenSettings *)gScreens)[SCREEN_SUB].layers & ~SCREEN_LAYER_BG3) | SCREEN_LAYER_BG0;
   ((volatile ScreenSettings *)gScreens)[SCREEN_MAIN].layers =
@@ -61,7 +61,7 @@ extern "C" void OpenShipDescriptionPage(ShipScreen *ship) {
   LoadScreenTilemap(gBgLayers, *asset, 0, 0);
   SetSceneControlsVisibility_021e2e78(ship);
   DrawPromptText(ship, &ship->windowImage, GetMessageString(gMessageBank, SHIP_MSG_DESCRIPTION));
-  CloseControlIfOpen(&ship->base.widgets[0]);
+  JumpObjectMotionForward(&ship->base.widgets[0]);
   ((Flags *)((u8 *)ship + WIDGET0_MOTION_FLAGS))->active = 1;
   ClearTopScreenTilemap(ship);
   SHIP_SET_CALLBACK(ship->keyboard.onConfirm, SHIP_CB_KEYBOARD_OK);

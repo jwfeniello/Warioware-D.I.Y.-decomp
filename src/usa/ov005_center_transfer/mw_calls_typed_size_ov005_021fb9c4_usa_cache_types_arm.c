@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawTransferModeTilemap ov005_021fb9c4_usa_cache_types
 #define CopyTilemapRectangle target_0200906c

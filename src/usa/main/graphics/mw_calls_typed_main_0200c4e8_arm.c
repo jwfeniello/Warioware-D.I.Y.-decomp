@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* 0x020b3d50: the runtime's signed 64-bit division (_ll_div); declared
  * without a prototype and called with the halves of its arguments, as the
  * retail code passes them. */

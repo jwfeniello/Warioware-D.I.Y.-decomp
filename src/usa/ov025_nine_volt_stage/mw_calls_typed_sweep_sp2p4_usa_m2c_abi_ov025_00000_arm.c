@@ -1,24 +1,25 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetScrollingSceneSpriteAnimation ov025_021ef538_usa_m2c_abi_sweep_sp2p4_natural
+#define ShowNineVoltScore ov025_021ef538_usa_m2c_abi_sweep_sp2p4_natural
 #define SetSpriteAnimationIndex target_0200aa2c
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
+#include "wwdiy/nine_volt_stage.h"
+
 typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+/* The division routine returns the quotient and, in the second register, the
+ * remainder. */
+#define REMAINDER(value) ((unsigned int)((u64)(value) >> 32))
 
-M2C_UNK SetSpriteAnimationIndex();
+int SetSpriteAnimationIndex();
 extern u64 target_020b3f68_pair();
-u16 _s32_div_f();
+unsigned short _s32_div_f();
 
-void SetScrollingSceneSpriteAnimation(s32 arg0, u16 arg1) {
-    SetSpriteAnimationIndex(arg0 + 0x429D4, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0x64), 0xA)) + 1));
-    SetSpriteAnimationIndex(arg0 + 0x42B44, (s16) (SECOND_REG(target_020b3f68_pair(_s32_div_f(arg1, 0xA), 0xA)) + 1));
-    SetSpriteAnimationIndex(arg0 + 0x42CB4, (s16) (SECOND_REG(target_020b3f68_pair(arg1, 0xA)) + 1));
+/* Shows a score (0-999) with the three red digits, leading zeros included. */
+void ShowNineVoltScore(NineVoltStage *stage, unsigned short score) {
+    SetSpriteAnimationIndex(stage->scoreDigits[0].image,
+                            (short)(REMAINDER(target_020b3f68_pair(_s32_div_f(score, 100), 10)) + NINE_VOLT_SUB_DIGIT));
+    SetSpriteAnimationIndex(stage->scoreDigits[1].image,
+                            (short)(REMAINDER(target_020b3f68_pair(_s32_div_f(score, 10), 10)) + NINE_VOLT_SUB_DIGIT));
+    SetSpriteAnimationIndex(stage->scoreDigits[2].image,
+                            (short)(REMAINDER(target_020b3f68_pair(score, 10)) + NINE_VOLT_SUB_DIGIT));
 }
-

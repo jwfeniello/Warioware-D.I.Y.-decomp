@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawRegionPreviewIcon ov019_02205fc4_usa_register_locals
 #define SetCanvasPixel target_01ff89bc

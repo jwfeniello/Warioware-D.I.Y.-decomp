@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComputeRulesScore ov029_021f2b58_usa_ComputeCombinedRecordRating
 #define HwDivide64ThenConvert target_0208f6d8
-#define SumRecordFieldAAcrossObjects target_02031ca4
-#define SumRecordFieldBAcrossObjects target_02031d24
+#define CountGameConditions target_02031ca4
+#define CountGameActions target_02031d24
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 extern "C" {
-int SumRecordFieldAAcrossObjects(ShopRatedGame *), SumRecordFieldBAcrossObjects(ShopRatedGame *),
+int CountGameConditions(ShopRatedGame *), CountGameActions(ShopRatedGame *),
     HwDivide64ThenConvert(int, int);
 }
 
@@ -20,8 +20,8 @@ extern "C" int ComputeRulesScore(ShopRatedGame *game) {
   int plays = count < SHOP_RATING_PREVIEW_PLAYS ? count : SHOP_RATING_PREVIEW_PLAYS;
   if (plays > SHOP_RATING_PREVIEW_PLAYS)
     plays = SHOP_RATING_PREVIEW_PLAYS;
-  int first = SumRecordFieldAAcrossObjects(game);
-  int sum = first + SumRecordFieldBAcrossObjects(game);
+  int first = CountGameConditions(game);
+  int sum = first + CountGameActions(game);
   if (sum > SHOP_RATING_RULE_COUNT_MAX)
     sum = SHOP_RATING_RULE_COUNT_MAX;
   int amount = HwDivide64ThenConvert(plays + sum, SHOP_RATING_PREVIEW_PLAYS + SHOP_RATING_RULE_COUNT_MAX);

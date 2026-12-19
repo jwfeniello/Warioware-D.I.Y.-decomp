@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseTransferModeAndSave ov005_021e44b0_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define ShowTransferIntroMessage ov005_021e506c_usa_m2c_stackargs_objects_sweep_sp2p4_args
@@ -8,7 +7,7 @@
 #define gMessageBank target_021a2760
 #define gSaveManager target_021a2d24
 #define GetMessageString target_0200c3cc
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define ShowTransferModePanel target_021e4690
 #define SetTransferPromptCallback target_021fc004
 #define SetTransferDialogText target_021fc71c
@@ -29,7 +28,7 @@ extern s32 gMessageBank;
 extern s32 gSaveManager;
 s8 * GetMessageString();
 void SetControlVisibility();
-void CommitSaveWithWorkerSync();
+void WriteSaveAndWait();
 void ShowTransferModePanel();
 void SetTransferPromptCallback();
 void SetTransferDialogText();
@@ -45,7 +44,7 @@ void CloseTransferModeAndSave(void *arg0) {
     if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) == 0) {
         return;
     }
-    CommitSaveWithWorkerSync(&gSaveManager);
+    WriteSaveAndWait(&gSaveManager);
 }
 
 void ShowTransferIntroMessage(void *arg0) {

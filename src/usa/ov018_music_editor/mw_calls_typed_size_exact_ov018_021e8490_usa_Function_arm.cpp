@@ -8,11 +8,13 @@
 #define gMusicEditPatternIndex target_021a2bac
 #define GetTouchHistoryEntry target_02005950
 #define PlaySoundEffect target_02005ba4
+#define DragScoreNoteOrSelection target_021e8754
 #define IsEditedPatternLocked target_021ec084
 #define GetTouchYRelative_021e6d90 target_021e6d90
 #define PlaySoundOnce target_02005bbc
 #define RemoveDuplicateDrumNotes target_021eb550
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshPatternOverview target_021eac94
 #define gTouchInput target_020c97d8
 /* NAMES END */
 typedef unsigned int u32;
@@ -33,8 +35,8 @@ extern "C" void ClampInt_021de4e0(s32 *, s32, s32);
 extern "C" void SaveUndoPattern(NoteEditor *);
 extern "C" void RemoveDuplicateDrumNotes(NoteEditor *, s32);
 extern "C" void RefreshScoreNoteSprites(NoteEditor *);
-extern "C" void target_021eac94(NoteEditor *);
-extern "C" void target_021e8754(NoteEditor *, MusicWidget *);
+extern "C" void RefreshPatternOverview(NoteEditor *);
+extern "C" void DragScoreNoteOrSelection(NoteEditor *, MusicWidget *);
 extern "C" u8 gTouchInput[]; /* touch state passed to GetTouchHistoryEntry */
 extern "C" s32 gMusicEditTrack;
 /* gMusicEditSong seen as an array of pattern-sized records that start at the
@@ -63,7 +65,7 @@ inline s8 *EditDrumRow(SongPatternView *song, s32 row) { return song[gMusicEditP
  * there if it is the touched slot (6 pixels per slot), or every hit of the
  * touched drum (11 pixels per drum), then packs the drum rows. The pattern
  * is backed up (SaveUndoPattern) before the first change of the
- * stroke (eraseBackedUp). Then passes the touch on to target_021e8754. */
+ * stroke (eraseBackedUp). Then passes the touch on to DragScoreNoteOrSelection. */
 extern "C" void EraseScoreNoteAtTouch(NoteEditor *editor, MusicWidget *grid)
 {
     /* The four values share one stack array, as in the retail code. */
@@ -123,7 +125,7 @@ extern "C" void EraseScoreNoteAtTouch(NoteEditor *editor, MusicWidget *grid)
             }
         }
         RefreshScoreNoteSprites(editor);
-        target_021eac94(editor);
+        RefreshPatternOverview(editor);
     }
-    target_021e8754(editor, grid);
+    DragScoreNoteOrSelection(editor, grid);
 }

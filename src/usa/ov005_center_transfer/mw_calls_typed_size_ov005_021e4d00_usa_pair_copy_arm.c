@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectChannelPeerForTransfer ov005_021e4d00_usa_pair_copy
 #define gMpMgr target_021a2b34

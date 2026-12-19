@@ -3,8 +3,8 @@
 #define CopyRecordPreviewTiles main_02042790_usa_m2c_sweep_sp2p4_byte
 #define CopyClampedBufferRange target_01ff8488
 #define QueueCanvasToVram target_01ff87cc
-#define IsValidArchiveHeader target_0202da58
-#define GetSubBufferPtr target_0203152c
+#define IsCreationHeaderValid target_0202da58
+#define GetGamePreview target_0203152c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -13,17 +13,17 @@ typedef unsigned char u8;
 
  CopyClampedBufferRange();
  QueueCanvasToVram();
-s32 IsValidArchiveHeader();
-s32 GetSubBufferPtr();
+s32 IsCreationHeaderValid();
+s32 GetGamePreview();
 
 void CopyRecordPreviewTiles(void *arg0, s32 arg1) {
     if (arg1 == 0) {
         return;
     }
-    if (IsValidArchiveHeader(arg1) == 0) {
+    if (IsCreationHeaderValid(arg1) == 0) {
         return;
     }
-    CopyClampedBufferRange(((void *)arg0) + 0x110, 0, GetSubBufferPtr(arg1), 0, 0xC00);
+    CopyClampedBufferRange(((void *)arg0) + 0x110, 0, GetGamePreview(arg1), 0, 0xC00);
     QueueCanvasToVram(((void *)arg0) + 0x110, M2C_FIELD(arg0, s32 *, 0xD8), 0x5400);
 }
 

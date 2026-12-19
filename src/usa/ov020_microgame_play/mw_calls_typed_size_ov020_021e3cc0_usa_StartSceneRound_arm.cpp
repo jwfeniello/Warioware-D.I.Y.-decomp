@@ -38,7 +38,7 @@ unsigned NextMicrogameRandomValue(RandomState *);
 #define ROUND_BUTTON_X_RANGE 31
 #define ROUND_BUTTON_Y 120
 #define ROUND_BUTTON_SHOWN 0x40
-/* Room for the shuffled indexes of buttons7844 (roundButtonCount). */
+/* Room for the shuffled indexes of cartridges (roundButtonCount). */
 #define ROUND_BUTTON_ORDER 24
 
 /* Starts a round: time 0, the countdown hidden at scale 0, step
@@ -48,7 +48,7 @@ unsigned NextMicrogameRandomValue(RandomState *);
  * gamesInLevel); with PLAY_SET_MUSIC_CUES starts the game's music cue.
  * Calls onRoundStart and sets the music tempo. For the sets where
  * ShowsRoundButtons holds, shows up to 8 round buttons: copies of
- * buttons7844 in shuffled order, filled from roundButtons[7] down, each at
+ * cartridges in shuffled order, filled from roundButtons[7] down, each at
  * a random x. */
 extern "C" void StartPlayRound(MicrogamePlayScene *scene) {
   MicrogamePlay *play = PLAY(scene);
@@ -106,7 +106,7 @@ extern "C" void StartPlayRound(MicrogamePlayScene *scene) {
     int x = (NextMicrogameRandomValue(&gRandom) & ROUND_BUTTON_X_RANGE) + ROUND_BUTTON_X;
     play->roundButtons[ROUND_BUTTONS - 1 - i].widget.x = x;
     play->roundButtons[ROUND_BUTTONS - 1 - i].widget.y = ROUND_BUTTON_Y;
-    CopyShelfMediaLook(&play->roundButtons[ROUND_BUTTONS - 1 - i], &play->buttons7844[order[i]]);
+    CopyShelfMediaLook(&play->roundButtons[ROUND_BUTTONS - 1 - i], &play->cartridges[order[i]]);
     ((PlayButtonClass *)&play->roundButtons[ROUND_BUTTONS - 1 - i])->slot3(0);
   }
 }

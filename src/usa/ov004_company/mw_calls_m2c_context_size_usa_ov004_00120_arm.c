@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScrollCompanyListUp ov004_021ea1f0_usa_context
 #define SetCompanyListSelection ov004_021ea444_usa_context

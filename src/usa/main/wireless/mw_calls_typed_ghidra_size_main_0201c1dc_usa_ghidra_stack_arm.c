@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleMpRecord main_0201c1dc_usa_ghidra_stack
 #define SetMpPeer target_0201ae58

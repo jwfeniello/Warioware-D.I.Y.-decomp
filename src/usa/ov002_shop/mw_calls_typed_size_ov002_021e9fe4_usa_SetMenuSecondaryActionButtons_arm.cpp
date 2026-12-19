@@ -3,12 +3,12 @@
 #define SetControlVisibility target_0200ea20
 #define InitMenuButtonFromLayout target_021e9a6c
 #define SetEntryAnimation target_02011960
-#define EnableButtonAndRefresh target_0200e47c
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionToStart target_0200e47c
+#define JumpObjectMotionForward target_0200e4a4
 #define IsCurrentEntryFlagSet target_021ec6a8
 #define gSaveWorkBuffer target_021a5d24
 #define SetWidgetListEnabled target_021e9ab0
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define gSaveManager target_021a2d24
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -24,9 +24,9 @@ extern u8 target_021f064c[], target_021f068c[], target_021f0070[], target_021f00
 extern u8 gSaveWorkBuffer[];
 void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *), SetControlVisibility(MenuSprite *, int),
     SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord);
-int IsCurrentEntryFlagSet(ShopScene *), IsValidArchiveHeader(u8 *);
-void SetEntryAnimation(MenuSprite *, int, int), EnableButtonAndRefresh(MenuSprite *),
-    CloseControlIfOpen(MenuSprite *);
+int IsCurrentEntryFlagSet(ShopScene *), IsCreationHeaderValid(u8 *);
+void SetEntryAnimation(MenuSprite *, int, int), JumpObjectMotionToStart(MenuSprite *),
+    JumpObjectMotionForward(MenuSprite *);
 }
 
 /* Sets the press callback of `sprite` to gShopSteps[step] with the stored
@@ -42,14 +42,14 @@ void SetEntryAnimation(MenuSprite *, int, int), EnableButtonAndRefresh(MenuSprit
  * for button set `set` when `active`, then enables or disables the list
  * with `callback`. The sets and the steps their buttons run (gShopSteps
  * index: name):
- *   4 the shelf: [0] 38 SaveSelectedEntryAndRefresh, [1] 40
+ *   4 the shelf: [0] 38 CloseShopShelf, [1] 40
  *     ShowShopRecordMessage (shown in entry mode 0 with gShopOption 0),
  *     [2] 14 ConfirmSelectedMenuEntry (shown when IsCurrentEntryFlagSet),
  *     [3] 4 ApplyMenuEntryStatusChange, its animation gShopKind.
- *   5 the ranking: [0] 12 func_ov002_021e381c, [1] 89
+ *   5 the ranking: [0] 12 CloseSalesRanking, [1] 89
  *     ShowShopRecordMessage, [3] 34 UpdateSelectedEntryStatus; [1] and
  *     [2] hidden.
- *   7 the stages: [0] 32 InitEntryDetailPanel, [1] 33
+ *   7 the stages: [0] 32 CloseStageMenu, [1] 33
  *     ShowShopSlotConfirmation, [2] 80 ShowSelectedRecordDialog, [3] 31
  *     StartMenuCursorTransition, all shown.
  * Buttons [1]-[3] are then enabled when work buffer 0 holds a valid
@@ -91,13 +91,13 @@ extern "C" void SetMenuSecondaryActionButtons(ShopScene *scene, int active, int 
   }
   SetWidgetListEnabled(scene, &scene->secondaryActionList, active, callback);
   u8 *creation = gSaveWorkBuffer;
-  if ((int)creation && IsValidArchiveHeader(creation)) {
-    EnableButtonAndRefresh(&scene->secondaryActionButtons[1]);
-    EnableButtonAndRefresh(&scene->secondaryActionButtons[2]);
-    EnableButtonAndRefresh(&scene->secondaryActionButtons[3]);
+  if ((int)creation && IsCreationHeaderValid(creation)) {
+    JumpObjectMotionToStart(&scene->secondaryActionButtons[1]);
+    JumpObjectMotionToStart(&scene->secondaryActionButtons[2]);
+    JumpObjectMotionToStart(&scene->secondaryActionButtons[3]);
   } else {
-    CloseControlIfOpen(&scene->secondaryActionButtons[1]);
-    CloseControlIfOpen(&scene->secondaryActionButtons[2]);
-    CloseControlIfOpen(&scene->secondaryActionButtons[3]);
+    JumpObjectMotionForward(&scene->secondaryActionButtons[1]);
+    JumpObjectMotionForward(&scene->secondaryActionButtons[2]);
+    JumpObjectMotionForward(&scene->secondaryActionButtons[3]);
   }
 }

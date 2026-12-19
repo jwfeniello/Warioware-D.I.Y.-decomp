@@ -1,22 +1,21 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressMakerSlotCopy ov008_021e1614_usa_point_update
 #define SetMotionReverse target_0200ee2c
 #define StartMotionDelay target_0200f274
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 
 extern void SetMotionReverse(MakerMaticSprite *control, int active);
 extern void StartMotionDelay(SceneList *control, int frames);
-extern void ActivateButtonAndPlaySound(MakerMatic *scene, MakerMaticSprite *button, char a, int b, int c);
+extern void ShowButtonStateAndPlaySound(MakerMatic *scene, MakerMaticSprite *button, char a, int b, int c);
 
 /* Press handler of the copy button: greys out the back, edit and delete
  * buttons, shows the copy mode's two buttons, and locks the screen for 8
  * frames; then MAKERMATIC_CB_START_COPY starts copy mode. */
 void PressMakerSlotCopy(MakerMatic *scene, MakerMaticSprite *button)
 {
-  ActivateButtonAndPlaySound(scene, button, '\0', 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, '\0', 1, 0);
   SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 0);
   SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 0);
   SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_DELETE], 0);

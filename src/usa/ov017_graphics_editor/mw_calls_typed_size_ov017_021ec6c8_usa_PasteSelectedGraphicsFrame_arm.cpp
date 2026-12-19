@@ -4,10 +4,11 @@
 #define gGraphicsEditAnimation target_021a2c8c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsEditObject target_021a2bcc
+#define gPaintScreenCallbacks target_02202600
 #define GetObjectFrameTiles_02031498 target_02031498
 #define GetCanvasClearColor target_021f5de8
 #define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
 #define CommitCanvasRectFill target_021f1d0c
 #define SaveCanvasUndoSnapshot target_021f1a80
@@ -23,10 +24,10 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditAnimation, gGraphicsEditFrame, gGraphicsEditObject; /* animation, frame, object being edited */
-extern MemberCallbackRecord target_02202600[];
+extern MemberCallbackRecord gPaintScreenCallbacks[];
 u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
-void PlaySoundEffect(GraphicsSound *, int), ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
+void PlaySoundEffect(GraphicsSound *, int), ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
     StartDisplayFade(void *, int, int, int, int), CommitCanvasRectFill(GraphicsEditor *),
     SaveCanvasUndoSnapshot(GraphicsEditor *), WritePackedTileRegion(GraphicsCanvas *, u8 *),
     CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *), FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int),
@@ -48,9 +49,9 @@ extern "C" void PasteSelectedGraphicsFrame(GraphicsEditor *editor,
     PlaySoundEffect(&editor->soundEffects, 3);
     return;
   }
-  ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
   StartDisplayFade(editor->gridControl, 2, 16, 16, 1);
-  MemberCallbackRecord cb = target_02202600[73];
+  MemberCallbackRecord cb = gPaintScreenCallbacks[73];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&editor->gridControlCallback = cb;
   CommitCanvasRectFill(editor);

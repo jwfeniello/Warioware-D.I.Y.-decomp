@@ -4,7 +4,7 @@
 #define UpdateSaveLoad target_0202c054
 #define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
@@ -16,7 +16,7 @@ typedef void (ShopSceneControl::*ControlCallback)();
 extern "C" {
 extern ControlCallback gNoCallback;
 extern u8 gSaveManager[];
-int IsValidArchiveHeader(u8 *);
+int IsCreationHeaderValid(u8 *);
 u8 UpdateSaveLoad(u8 *, u8 *);
 void SetMotionReverse(MenuSprite *, int);
 }
@@ -33,7 +33,7 @@ extern "C" void WaitForItemLoad(ShopScene *scene, ShopControl *control) {
     return;
   ((ShopFlagBits *)&scene->flags)->bit4 = 1;
   *(ControlCallback *)&control->step = gNoCallback;
-  if (!data || !IsValidArchiveHeader(data)) {
+  if (!data || !IsCreationHeaderValid(data)) {
     SetMotionReverse(&scene->secondaryActionButtons[3], 0);
     scene->secondaryActionButtons[3].flags |= SCENE_CONTROL_LOCKED;
   } else {

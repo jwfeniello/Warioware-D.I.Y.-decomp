@@ -1,20 +1,20 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawDateTimeSprites main_020419f4_usa_m2c_consensus_access_sweep_sp2p4_calls_s
+#define DrawCaseDate main_020419f4_usa_m2c_consensus_access_sweep_sp2p4_calls_s
 #define SetCaseKind main_020422a8_usa_m2c_consensus_access_sweep_sp2p4_calls_s
-#define SetTextPositionOffset main_020424a0_usa_m2c_consensus_access_sweep_sp2p4_calls_s
+#define PlaceCaseLengthDigit main_020424a0_usa_m2c_consensus_access_sweep_sp2p4_calls_s
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define _s32_div_f target_020b3f68
 #define RuntimeU32Div target_020b4174
 #define GetDateTimeFields target_0200131c
 #define LoadCaseTilemap target_02040c48
-#define SetKeyboardButtonsVisible target_02042388
+#define ShowCaseLengthDigits target_02042388
 #define PlaceCase target_020423c8
-#define PlaceCaseSprite220 target_02042420
-#define PlaceCaseTitleLabel target_0204246c
-#define GetTextControlPos22C target_020424b8
-#define GetTextControlPos230 target_020424ec
+#define PlaceCaseTitle target_02042420
+#define PlaceCaseAuthorLabel target_0204246c
+#define PlaceCaseBrandLabel target_020424b8
+#define PlaceCaseOriginLabel target_020424ec
 #define PlaceCaseSprite234 target_02042520
 #define PlaceCaseDateSprite target_02042568
 /* NAMES END */
@@ -34,16 +34,16 @@ void GetDateTimeFields();
 void SetControlVisibility();
 void SetEntryAnimation();
 void LoadCaseTilemap();
-void SetKeyboardButtonsVisible();
+void ShowCaseLengthDigits();
 void PlaceCase();
-void PlaceCaseSprite220();
-void PlaceCaseTitleLabel();
-void GetTextControlPos22C();
-void GetTextControlPos230();
+void PlaceCaseTitle();
+void PlaceCaseAuthorLabel();
+void PlaceCaseBrandLabel();
+void PlaceCaseOriginLabel();
 void PlaceCaseSprite234();
 void PlaceCaseDateSprite();
 
-void DrawDateTimeSprites(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4) {
+void DrawCaseDate(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4) {
     s32 sp10;
     s32 spC;
     s32 sp8;
@@ -123,19 +123,19 @@ void SetCaseKind(void *arg0, s32 arg1) {
     PlaceCase(arg0);
     temp_r1 = M2C_FIELD(arg0, void **, 0x220);
     if (temp_r1 != NULL) {
-        PlaceCaseSprite220(arg0, temp_r1);
+        PlaceCaseTitle(arg0, temp_r1);
     }
     temp_r1_2 = M2C_FIELD(arg0, void **, 0x224);
     if (temp_r1_2 != NULL) {
-        PlaceCaseTitleLabel(arg0, temp_r1_2);
+        PlaceCaseAuthorLabel(arg0, temp_r1_2);
     }
     temp_r1_3 = M2C_FIELD(arg0, void **, 0x22C);
     if (temp_r1_3 != NULL) {
-        GetTextControlPos22C(arg0, temp_r1_3);
+        PlaceCaseBrandLabel(arg0, temp_r1_3);
     }
     temp_r1_4 = M2C_FIELD(arg0, void **, 0x230);
     if (temp_r1_4 != NULL) {
-        GetTextControlPos230(arg0, temp_r1_4);
+        PlaceCaseOriginLabel(arg0, temp_r1_4);
     }
     var_r4 = 0;
     do {
@@ -153,10 +153,10 @@ void SetCaseKind(void *arg0, s32 arg1) {
         }
         var_r4_2 += 1;
     } while (var_r4_2 < 6);
-    SetKeyboardButtonsVisible(arg0, M2C_FIELD(arg0, s32 *, 0x1C8));
+    ShowCaseLengthDigits(arg0, M2C_FIELD(arg0, s32 *, 0x1C8));
 }
 
-void SetTextPositionOffset(void *arg0, s32 *arg1, s32 arg2) {
+void PlaceCaseLengthDigit(void *arg0, s32 *arg1, s32 arg2) {
     if (arg1 != NULL) {
         M2C_FIELD(arg1, s16 *, 0x14) = (s16) (arg2 + 0x51);
         M2C_FIELD(arg1, s16 *, 0x16) = 0x27;

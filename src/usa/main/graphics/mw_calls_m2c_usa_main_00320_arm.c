@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetSubAffineCapacity main_0200b474_usa_m2c
 #define GetMainAffineCapacity main_0200b460_usa_m2c
@@ -10,16 +9,16 @@
 #define GetRangeCountAtA target_02089160
 #define gSubOamManager target_021a0b8c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/widget.h"
 
- target_02088c5c();
- GetRangeCountAt4();
- GetRangeCountAtA();
-extern M2C_UNK gOamSystem;
-extern M2C_UNK gSubOamManager;
+int target_02088c5c();                     /* NitroSystem: enters OAM entries in a manager */
+int GetRangeCountAt4();                    /* the OAM entries a manager has left */
+int GetRangeCountAtA();                    /* the affine parameters it has left */
+extern OamManager gSubOamManager;          /* gOamSystem.managers[SCREEN_SUB] */
 
+/* Functions the extended OAM managers call back (OamCallbacks, set by
+ * InitOamSystem): they pass on to the OAM manager of their screen. The result
+ * of the call is the result of the function. */
 void GetSubAffineCapacity(void) {
     GetRangeCountAtA(&gSubOamManager);
 }
@@ -28,8 +27,8 @@ void GetMainAffineCapacity(void) {
     GetRangeCountAtA(&gOamSystem);
 }
 
-void AddMainOamEntry(M2C_UNK arg0) {
-    target_02088c5c(&gOamSystem, arg0, 1);
+void AddMainOamEntry(int entry) {
+    target_02088c5c(&gOamSystem, entry, 1);
 }
 
 void GetMainOamCapacity(void) {
@@ -39,4 +38,3 @@ void GetMainOamCapacity(void) {
 void GetSubOamCapacity(void) {
     GetRangeCountAt4(&gSubOamManager);
 }
-

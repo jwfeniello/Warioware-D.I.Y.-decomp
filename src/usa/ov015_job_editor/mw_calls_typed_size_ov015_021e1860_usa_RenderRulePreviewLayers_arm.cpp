@@ -7,7 +7,7 @@
 #define FillCanvas target_01ff8398
 #define DrawScaledObjectFrame target_0202ce24
 #define GetJobPart target_021e1a2c
-#define CopyObjectFrameTilesToCanvas target_0202cf38
+#define DrawCanvasIntoObjectFrame target_0202cf38
 #define CopyBackgroundArea target_021e16e8
 #define CopyCanvasToVram target_01ff8724
 #define GetSpriteTileNumber target_0200aa84
@@ -25,7 +25,7 @@ int GetSpriteTileNumber(u8 *);
 }
 extern "C" {
 JobPart *GetJobPart(JobEditor *, int);
-void CopyObjectFrameTilesToCanvas(u8 *game, CanvasSurface *, int object, int animation, int frame, int x, int y);
+void DrawCanvasIntoObjectFrame(u8 *game, CanvasSurface *, int object, int animation, int frame, int x, int y);
 }
 
 /* Draws part `index` at full size into a canvas of its size and then each
@@ -49,7 +49,7 @@ extern "C" void DrawJobPartWithLayers(JobEditor *editor, int index) {
        * plain index compiles to other address arithmetic. */
       JobPartLayer *layer = ((JobPart *)((u8 *)part + i * sizeof(JobPartLayer)))->layers;
       if (layer->object >= 0)
-        CopyObjectFrameTilesToCanvas(*game, &canvas, layer->object, layer->animation,
+        DrawCanvasIntoObjectFrame(*game, &canvas, layer->object, layer->animation,
                         layer->frame, layer->x, layer->y);
     }
     DestructImageBuffer(&canvas);

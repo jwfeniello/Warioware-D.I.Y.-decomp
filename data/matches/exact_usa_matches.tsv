@@ -333,3 +333,7 @@ usa	ov009	func_ov009_021df65c	0x21df65c	arm	320	ov009_021df65c_usa_SelectTouched
 usa	main	func_020065ac	0x20065ac	arm	220	main_020065ac_usa_Function
 usa	main	func_020312bc	0x20312bc	arm	160	main_020312bc_usa_FindEndOfObjectTiles
 usa	ov022	func_ov022_021e87b8	0x21e87b8	arm	812	ov022_021e87b8_usa_InitializeBackgroundAndSpriteGroup
+usa	ov024	func_ov024_021e9340	0x21e9340	arm	1964	ov024_021e9340_usa_optimizer_match
+usa	ov024	func_ov024_021e9aec	0x21e9aec	arm	6528	ov024_021e9aec_usa_Function
+usa	ov025	func_ov025_021ea0d8	0x21ea0d8	arm	1924	ov025_021ea0d8_usa_field_method_members_raw
+usa	ov025	func_ov025_021ec908	0x21ec908	arm	1396	ov025_021ec908_usa_StartSceneSpriteTracks

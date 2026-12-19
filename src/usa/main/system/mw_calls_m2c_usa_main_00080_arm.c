@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AllocFromHeapAndClear main_020027f8_usa_m2c
-#define Alloc main_02002840_usa_m2c
-#define OperatorDelete_02002884 main_02002884_usa_m2c
-#define AllocArray main_0200285c_usa_m2c
+#define OperatorNew main_02002840_usa_m2c
+#define OperatorDeleteArray main_02002884_usa_m2c
+#define OperatorNewArray main_0200285c_usa_m2c
 #define AllocWithFlags main_02002730_usa_m2c
 #define OperatorDelete_02002878 main_02002878_usa_m2c
 #define CallWithInterruptsDisabled_020026b8 target_020026b8
@@ -11,69 +10,77 @@
 #define MI_CpuFill8 target_0209561c
 #define NNS_FndAllocFromExpHeapEx target_02087ec8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+int CallWithInterruptsDisabled_020026b8();
+void FreeHeapLocked();
+void MI_CpuFill8();
+int NNS_FndAllocFromExpHeapEx();
 
- CallWithInterruptsDisabled_020026b8();
- FreeHeapLocked();
- MI_CpuFill8();
-s32 NNS_FndAllocFromExpHeapEx();
+/* Blocks of more than this many bytes are taken from the top of the heap, so
+ * that large and small ones do not mix. */
+#define LARGE_BLOCK 0x200
+#define HEAP_ALIGN 0x20                /* negative: from the top of the heap */
 
-s32 AllocFromHeapAndClear(s32 *arg0, u32 arg1, s32 arg2, s32 arg3) {
-    M2C_UNK var_r2;
-    s32 temp_r0;
+/* Allocates from the main heap (`heap` holds its handle), from its top when
+ * `fromTop`, and zeroes the block when `clear`. Returns 0 when it is full. */
+int AllocFromHeapAndClear(int *heap, unsigned int size, int fromTop, int clear) {
+    int align;
+    int block;
 
-    if (arg2 != 0) {
-        var_r2 = -0x20;
+    if (fromTop != 0) {
+        align = -HEAP_ALIGN;
     } else {
-        var_r2 = 0x20;
+        align = HEAP_ALIGN;
     }
-    temp_r0 = NNS_FndAllocFromExpHeapEx(*arg0, arg1, var_r2);
-    if ((temp_r0 != 0) && (arg3 != 0)) {
-        MI_CpuFill8(temp_r0, 0, arg1);
+    block = NNS_FndAllocFromExpHeapEx(*heap, size, align);
+    if ((block != 0) && (clear != 0)) {
+        MI_CpuFill8(block, 0, size);
     }
-    return temp_r0;
+    return block;
 }
 
-void Alloc(u32 arg0) {
-    s32 var_r1;
+/* operator new. The call leaves the block in the result register; declared
+ * without a result as in the draft that matched. */
+void OperatorNew(unsigned int size) {
+    int fromTop;
 
-    if (arg0 > 0x200U) {
-        var_r1 = 1;
+    if (size > LARGE_BLOCK) {
+        fromTop = 1;
     } else {
-        var_r1 = 0;
+        fromTop = 0;
     }
-    CallWithInterruptsDisabled_020026b8(arg0, var_r1, 0);
+    CallWithInterruptsDisabled_020026b8(size, fromTop, 0);
 }
 
-void OperatorDelete_02002884(void) {
+/* operator delete[]; the block passes through in its register. */
+void OperatorDeleteArray(void) {
     FreeHeapLocked();
 }
 
-void AllocArray(u32 arg0) {
-    s32 var_r1;
+/* operator new[]. */
+void OperatorNewArray(unsigned int size) {
+    int fromTop;
 
-    if (arg0 > 0x200U) {
-        var_r1 = 1;
+    if (size > LARGE_BLOCK) {
+        fromTop = 1;
     } else {
-        var_r1 = 0;
+        fromTop = 0;
     }
-    CallWithInterruptsDisabled_020026b8(arg0, var_r1, 0);
+    CallWithInterruptsDisabled_020026b8(size, fromTop, 0);
 }
 
-void AllocWithFlags(u32 arg0, s32 arg1) {
-    s32 var_r1;
+/* Allocates from the main heap and zeroes the block when `clear` is set. */
+void AllocWithFlags(unsigned int size, int clear) {
+    int fromTop;
 
-    if (arg0 > 0x200U) {
-        var_r1 = 1;
+    if (size > LARGE_BLOCK) {
+        fromTop = 1;
     } else {
-        var_r1 = 0;
+        fromTop = 0;
     }
-    CallWithInterruptsDisabled_020026b8(arg0, var_r1, arg1);
+    CallWithInterruptsDisabled_020026b8(size, fromTop, clear);
 }
 
+/* operator delete. */
 void OperatorDelete_02002878(void) {
     FreeHeapLocked();
 }
-

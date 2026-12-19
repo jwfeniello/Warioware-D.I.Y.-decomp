@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckFlag10Condition ov005_022028e4_usa_typed
 #define CheckFlag20Condition ov005_02202898_usa_typed

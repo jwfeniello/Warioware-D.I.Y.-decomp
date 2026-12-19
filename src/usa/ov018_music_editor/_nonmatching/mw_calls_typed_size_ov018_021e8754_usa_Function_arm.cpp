@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DragScoreNoteOrSelection ov018_021e8754_usa_Function
 #define _s32_div_f target_020b3f68
 #define gMusicEditTrack target_021a2c48
 #define ClampInt_021de4e0 target_021de4e0
@@ -10,6 +11,7 @@
 #define gMusicEditPatternIndex target_021a2bac
 #define RefreshScoreNoteSprites target_021ea7ec
 #define RefreshDrumColumnNotes target_021ea6a8
+#define RefreshPatternOverview target_021eac94
 #define PlaySoundOnce target_02005bbc
 #define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
@@ -46,7 +48,7 @@ void ShowDrawnNoteLabel(Self *, int);
 int FindAvailableSoundNoteRow(Self *, int);
 void SwapBytes(u8 *, u8 *);
 void RefreshDrumColumnNotes(Self *, int);
-void target_021eac94(Self *);
+void RefreshPatternOverview(Self *);
 void DrawScoreGridTiles(Self *);
 void ResetEditorIdleTimer(Self *);
 void UpdateNoteSelectionHighlight_021eaf3c(Self *);
@@ -118,7 +120,7 @@ struct Self {
  * With entry 2 chosen it either stretches the selected range to the touch
  * (editMode 1) or moves the selection by whole steps and note slots, within
  * the score, and drops it into the pattern (editMode 3). */
-extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *control) {
+extern "C" void DragScoreNoteOrSelection(Self *s, u8 *control) {
     int clamped[3]; /* values passed to ClampInt by address */
     if (s->fl.b6)
         return;
@@ -207,7 +209,7 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *control) {
             RefreshDrumColumnNotes(s, old);
             RefreshDrumColumnNotes(s, CUR);
         }
-        target_021eac94(s);
+        RefreshPatternOverview(s);
         DrawScoreGridTiles(s);
         ResetEditorIdleTimer(s);
         break;
@@ -266,7 +268,7 @@ extern "C" void ov018_021e8754_usa_Function(Self *s, u8 *control) {
                 ShowTrackSelectionControls(s);
             PasteSelectedNotes(s);
             RefreshScoreNoteSprites(s);
-            target_021eac94(s);
+            RefreshPatternOverview(s);
             DrawScoreGridTiles(s);
             ResetEditorIdleTimer(s);
             PlaySoundOnce(s->snd, 0x32);

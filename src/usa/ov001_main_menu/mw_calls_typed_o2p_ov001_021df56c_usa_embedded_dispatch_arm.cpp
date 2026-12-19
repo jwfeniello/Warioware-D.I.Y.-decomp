@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FreeMainMenuResources ov001_021df56c_usa_embedded_dispatch
 #define ReleaseTileBuffer target_02008dec

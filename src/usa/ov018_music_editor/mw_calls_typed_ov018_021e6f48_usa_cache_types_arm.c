@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSoundEditorPanelFlags_021e6f48 ov018_021e6f48_usa_cache_types
 /* NAMES END */

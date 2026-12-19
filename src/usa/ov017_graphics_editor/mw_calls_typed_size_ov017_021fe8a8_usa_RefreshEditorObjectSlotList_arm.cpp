@@ -6,7 +6,7 @@
 #define gGraphicsSelectorObject target_021a2ba4
 #define gGraphicsMenuObject target_021a2c64
 #define IsObjectSlotUsed target_02030964
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
@@ -17,7 +17,7 @@ extern int gGraphicsSelectorObject; /* object to copy from */
 extern int gGraphicsMenuObject; /* object chosen on the object screen */
 int IsObjectSlotUsed(u8 *, int);
 void SetEntryAnimation(GraphicsWidget *, int, int), SetControlVisibility(GraphicsWidget *, int),
-    MoveControlToControl(GraphicsWidget *, GraphicsWidget *);
+    PlaceDisplayObjectAt(GraphicsWidget *, GraphicsWidget *);
 }
 
 #define MICROGAME_OBJECTS 15
@@ -33,7 +33,7 @@ extern "C" void RefreshSourceObjectButtons(GraphicsObjectMenu *menu) {
     GraphicsWidget *widget = &menu->objectWidgets[i];
     if (IsObjectSlotUsed(gSaveManagerHigh.game, i)) {
       if (gGraphicsSelectorObject == i) {
-        MoveControlToControl(&menu->objectWidgets[OBJECT_CURSOR], widget);
+        PlaceDisplayObjectAt(&menu->objectWidgets[OBJECT_CURSOR], widget);
         SetControlVisibility(&menu->objectWidgets[OBJECT_CURSOR], 1);
       }
       SetEntryAnimation(widget, 0, 0);

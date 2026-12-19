@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ValidateLoadedCreation main_0202d79c_usa_register_locals
 #define MemFill32 target_02095568
 #define FreeHeapLocked target_0200274c
-#define ComputeRecordChecksum target_0202d8dc
-#define ComputeSaveRecordChecksum target_0202d914
+#define SetCreationHeaderChecksum target_0202d8dc
+#define SetCreationBodyChecksum target_0202d914
 #define RebuildObjectOrder target_0202e804
 #define InitGameSongPatterns target_020304f0
 #define InitBlankRecord target_02031ebc
@@ -12,7 +11,7 @@
 #define AllocWithFlags target_02002730
 #define IsCreationHeaderChecksumValid target_0202d95c
 #define IsCreationBodyChecksumValid target_0202d9d4
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 /* NAMES END */
 #include "wwdiy/save.h"
 
@@ -22,8 +21,8 @@ typedef int s32;
 
 /* Old-style declarations, as generated; the arguments are not checked. */
 FreeHeapLocked();
-ComputeRecordChecksum();
-ComputeSaveRecordChecksum();
+SetCreationHeaderChecksum();
+SetCreationBodyChecksum();
 RebuildObjectOrder();
 InitGameSongPatterns();
 InitBlankRecord();
@@ -33,7 +32,7 @@ target_02095860();  /* probably MI_UncompressLZ8(source, destination) */
 s32 AllocWithFlags();
 s32 IsCreationHeaderChecksumValid();    /* header checksum (CreationHeader.headerChecksum) */
 s32 IsCreationBodyChecksumValid(); /* body checksum (CreationHeader.bodyChecksum) */
-s32 IsValidArchiveHeader();
+s32 IsCreationHeaderValid();
 
 /* Checks a creation of SaveKind `kind` just read into `creation`. A bad
  * header checksum or header clears the 0x100-byte header. A packed body
@@ -46,7 +45,7 @@ void ValidateLoadedCreation(void *creation, s32 kind, s32 scratch) {
   s32 packedSize;
 
   if ((IsCreationHeaderChecksumValid(creation, scratch) == 0) ||
-      (IsValidArchiveHeader(creation) == 0)) {
+      (IsCreationHeaderValid(creation) == 0)) {
     MemFill32(0, creation, SAVE_HEADER_SIZE);
     return;
   }
@@ -85,8 +84,8 @@ void ValidateLoadedCreation(void *creation, s32 kind, s32 scratch) {
       goto finished;
     case SAVE_KIND_GAME:
       RebuildObjectOrder(creation);
-      ComputeRecordChecksum(creation);
-      ComputeSaveRecordChecksum(creation);
+      SetCreationHeaderChecksum(creation);
+      SetCreationBodyChecksum(creation);
       return;
     default:
       break;

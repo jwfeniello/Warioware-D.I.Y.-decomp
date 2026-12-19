@@ -3,7 +3,7 @@
 #define gSaveManagerHigh target_021cad24
 #define gSound target_020ca010
 #define gSaveManager target_021a2d24
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define RequestSceneMode target_02002298
 #define ResetMenuSoundState target_02005f8c
 /* NAMES END */
@@ -20,7 +20,7 @@ struct SaveRecord2000 {
   u8 progress8;                  /* SaveRecord.progressFlags[8] */
 };
 extern SaveRecord2000 gSaveRecord2000;
-void CommitSaveWithWorkerSync(SaveManager *);
+void WriteSaveAndWait(SaveManager *);
 void RequestSceneMode(void *manager, int mode), ResetMenuSoundState(u8 *, int);
 }
 #define SCENE_MODE_32 32
@@ -30,7 +30,7 @@ void RequestSceneMode(void *manager, int mode), ResetMenuSoundState(u8 *, int);
 static inline void markChanged(signed char flag) {
   gSaveManagerHigh.dirty = flag;
   if (gSaveManagerHigh.dirty)
-    CommitSaveWithWorkerSync(&gSaveManager);
+    WriteSaveAndWait(&gSaveManager);
 }
 
 /* FACTORY_STEP_LEAVE_MODE_32, after the fade of menu item 5: moves save

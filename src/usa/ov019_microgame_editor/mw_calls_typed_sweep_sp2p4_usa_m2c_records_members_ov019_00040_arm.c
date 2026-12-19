@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorListItemOnTouch ov019_021e8af0_usa_m2c_records_members_sweep_sp2p4_natural
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
 #define PlaySoundEffect target_02005ba4
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define ReturnMessageBar target_02039864
 #define ResetEditorIdleTimer target_02039d3c
 #define RefreshEditorRecordButtons target_021fae68
@@ -25,7 +24,7 @@ typedef struct TouchPoint {
 extern u8 gTouchInput;   /* touch input state */
 TouchPoint *GetTouchPosition(void *);
 void PlaySoundEffect(void *, s32);
-void MoveSpriteToObjectPos(void *, void *, u16, s32);
+void MoveDisplayObjectToObject(void *, void *, u16, s32);
 void ReturnMessageBar(MicrogameEditor *);
 void ResetEditorIdleTimer(MicrogameEditor *);
 void RefreshEditorRecordButtons(MicrogameEditor *);
@@ -50,7 +49,7 @@ void SelectEditorListItemOnTouch(MicrogameEditor *editor, EditorControl *button)
     }
     editor->item = button->id;
     ReturnMessageBar(editor);
-    MoveSpriteToObjectPos(&editor->ruleItemButtons[12], button, 8, 4);
+    MoveDisplayObjectToObject(&editor->ruleItemButtons[12], button, 8, 4);
     state = editor->state.current;
     switch (state) {
     case EDITOR_RULE_ITEM:

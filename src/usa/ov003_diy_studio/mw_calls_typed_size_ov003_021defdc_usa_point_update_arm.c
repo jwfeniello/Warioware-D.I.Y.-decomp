@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenLessonFirstMessage ov003_021defdc_usa_point_update
 #define StartMaskTransition target_020463c0

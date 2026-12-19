@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadBackupData main_02006d1c_usa_global_method_raw
 #define RetryDeviceTransfer target_02007600

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PositionObjectSelectionCursor ov019_021e9ab0_usa_indexed_loops
 #define SetEntryAnimation target_02011960

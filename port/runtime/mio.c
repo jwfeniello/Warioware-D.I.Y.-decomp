@@ -6,7 +6,7 @@
 //
 // Import (drop a .mio on the window) does what the game does when it saves
 // a new creation: it writes the block at an unused id
-// (WriteCreationToFreeBlock, FindUnusedGroupId), puts the id in the first
+// (WriteCreationToPairSlot, FindUnusedGroupId), puts the id in the first
 // empty shelf slot of its kind and writes the save record to the other of
 // its two copies, newer, with its checksum (SwitchSaveCopy,
 // FlushAndWriteSaveChecksum). The shelf reads the headers again when it is
@@ -66,7 +66,7 @@ static u32 byte_sum(const u8 *p, u32 n) {
 static u32 rd32(const u8 *p) { u32 v; memcpy(&v, p, 4); return v; }
 static void wr32(u8 *p, u32 v) { memcpy(p, &v, 4); }
 
-// ComputeRecordChecksum and ComputeSaveRecordChecksum: the header sum with
+// SetCreationHeaderChecksum and SetCreationBodyChecksum: the header sum with
 // packedSize and both checksums zeroed, then the body sum.
 static void fix_checksums(u8 *block, u32 size) {
     u32 packed = rd32(block + HEADER_PACKED_SIZE), body = rd32(block + BODY_CHECKSUM);
@@ -206,7 +206,7 @@ int mio_export(char *msg, size_t msgn) {
     strncat(dir, "mio_export", sizeof dir - strlen(dir) - 1);
     CreateDirectoryA(dir, 0);
     // The shelves as the game has them now; a slot gets its id only once
-    // the creation's block is written (WriteCreationToFreeBlock).
+    // the creation's block is written (WriteCreationToPairSlot).
     const u8 *record = DSPTR(SAVE_MANAGER);
     int counts[3] = {0, 0, 0}, failed = 0;
     for (int kind = 0; kind < 3; ++kind) {

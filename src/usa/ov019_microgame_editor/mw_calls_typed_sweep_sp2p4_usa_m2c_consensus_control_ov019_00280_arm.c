@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetEditorModePanel ov019_022059e8_usa_m2c_consensus_control_sweep_sp2p4_default_last_5
 #define ReadRuleBits target_0202d690
@@ -20,128 +19,128 @@ void * GetEditorModePanel(MicrogameEditor *editor) {
 
     switch ((u32) editor->state.current) {
     case EDITOR_TOP:
-    case 3:
+    case EDITOR_START_ART:
         return &editor->artPanel;
-    case 4:
+    case EDITOR_START_ART_PLAYBACK:
         return &editor->artPlaybackPanel;
-    case 5:
+    case EDITOR_START_PLACE_KIND:
         return &editor->rowPanel;
-    case 6:
+    case EDITOR_START_POINT_OR_AREA:
         return &editor->rowPanel;
-    case 7:
+    case EDITOR_START_OVERLAP:
         return &editor->rowPanel;
-    case 8:
+    case EDITOR_START_POINT:
         return &editor->positionPanel;
-    case 9:
+    case EDITOR_START_AREA:
         return &editor->areaPanel;
-    case 10:
+    case EDITOR_START_ATTACH_OBJECT:
         return &editor->objectPanel;
-    case 11:
+    case EDITOR_START_ATTACH_POINT:
         return &editor->positionPanel;
-    case 12:
+    case EDITOR_START_CONFIRM:
         return &editor->confirmPanel;
     case EDITOR_RULE_ITEM:
         return &editor->ruleItemPanel;
     case EDITOR_PICK_CONDITION:
         return &editor->optionPanel;
-    case 15:
+    case EDITOR_TAP_TARGET:
         return &editor->rowPanel;
-    case 16:
+    case EDITOR_TIME_KIND:
         return &editor->rowPanel;
-    case 17:
+    case EDITOR_TIME:
         if (ClampUnsigned_021e389c(ReadRuleBits((s32) &editor->editingRule.conditions[editor->conditionIndex], 4, 8), 0U, 1U) == 0) {
             panel = &editor->timePanel;
         } else {
             panel = &editor->timeRangePanel;
         }
         return panel;
-    case 18:
+    case EDITOR_CONTACT_KIND:
         return &editor->rowPanel;
-    case 19:
+    case EDITOR_TOUCH_SHAPE:
         return &editor->rowPanel;
-    case 20:
+    case EDITOR_OVERLAP_SHAPE:
         return &editor->rowPanel;
-    case 21:
+    case EDITOR_CONTACT_OBJECT:
         return &editor->objectPanel;
-    case 22:
+    case EDITOR_CONTACT_AREA:
         return &editor->areaPanel;
-    case 23:
+    case EDITOR_SWITCH_OBJECT:
         return &editor->objectPanel;
-    case 24:
+    case EDITOR_SWITCH_TEST:
         return &editor->rowPanel;
-    case 25:
+    case EDITOR_ART_TEST:
         return &editor->rowPanel;
-    case 26:
+    case EDITOR_ART_TEST_ART:
         return &editor->artPanel;
-    case 27:
+    case EDITOR_OUTCOME_TEST:
         return &editor->optionPanel;
     case EDITOR_EDIT_CONDITION:
         return &editor->confirmPanel;
     case EDITOR_PICK_ACTION:
         return &editor->optionPanel;
-    case 31:
+    case EDITOR_TRAVEL_TYPE:
         return &editor->optionPanel;
-    case 32:
+    case EDITOR_GO_START_KIND:
         return &editor->rowPanel;
-    case 33:
+    case EDITOR_GO_START_POINT_OR_OBJECT:
         return &editor->rowPanel;
-    case 34:
+    case EDITOR_GO_START_POINT:
         return &editor->positionPanel;
-    case 35:
+    case EDITOR_GO_START_OBJECT:
         return &editor->objectPanel;
-    case 36:
+    case EDITOR_GO_START_OBJECT_POINT:
         return &editor->positionPanel;
-    case 37:
+    case EDITOR_GO_DIRECTION_KIND:
         return &editor->rowPanel;
-    case 38:
+    case EDITOR_GO_TARGET_POINT:
         return &editor->positionPanel;
-    case 39:
+    case EDITOR_GO_DIRECTION:
         return &editor->directionPanel;
-    case 40:
+    case EDITOR_GO_SPEED:
         return &editor->speedPanel;
-    case 41:
+    case EDITOR_JUMP_KIND:
         return &editor->rowPanel;
-    case 42:
+    case EDITOR_JUMP_POINT_OR_AREA:
         return &editor->rowPanel;
-    case 43:
+    case EDITOR_JUMP_OVERLAP:
         return &editor->rowPanel;
-    case 44:
+    case EDITOR_JUMP_POINT:
         return &editor->positionPanel;
-    case 45:
+    case EDITOR_JUMP_AREA:
         return &editor->areaPanel;
-    case 46:
+    case EDITOR_JUMP_OBJECT:
         return &editor->objectPanel;
-    case 47:
+    case EDITOR_JUMP_OBJECT_POINT:
         return &editor->positionPanel;
-    case 48:
+    case EDITOR_SWAP_OBJECT:
         return &editor->objectPanel;
-    case 49:
+    case EDITOR_ROAM_STYLE:
         return &editor->optionPanel;
-    case 50:
+    case EDITOR_ROAM_OVERLAP:
         return &editor->rowPanel;
-    case 51:
+    case EDITOR_ROAM_AREA:
         return &editor->areaPanel;
-    case 52:
+    case EDITOR_ROAM_SPEED:
         return &editor->speedPanel;
-    case 53:
+    case EDITOR_TARGET_OBJECT:
         return &editor->objectPanel;
-    case 54:
+    case EDITOR_TARGET_OBJECT_POINT:
         return &editor->positionPanel;
-    case 55:
+    case EDITOR_TARGET_SPEED:
         return &editor->speedPanel;
-    case 56:
+    case EDITOR_SWITCH_ACTION:
         return &editor->rowPanel;
-    case 57:
+    case EDITOR_ART_ACTION:
         return &editor->rowPanel;
-    case 58:
+    case EDITOR_ART_ACTION_ART:
         return &editor->artPanel;
-    case 59:
+    case EDITOR_ART_ACTION_PLAYBACK:
         return &editor->artPlaybackPanel;
-    case 60:
+    case EDITOR_SOUND_CATEGORY:
         return &editor->optionPanel;
-    case 61:
+    case EDITOR_SOUND:
         return &editor->optionPanel;
-    case 62:
+    case EDITOR_STAGE_EFFECT:
         return &editor->optionPanel;
     case EDITOR_EDIT_ACTION:
         return &editor->confirmPanel;
@@ -149,14 +148,14 @@ void * GetEditorModePanel(MicrogameEditor *editor) {
         return &editor->ruleItemPanel;
     case EDITOR_PICK_WIN_CONDITION:
         return &editor->objectPanel;
-    case 67:
+    case EDITOR_WIN_SWITCH_TEST:
         return &editor->rowPanel;
     case EDITOR_EDIT_WIN_CONDITION:
         return &editor->confirmPanel;
     default:
     case EDITOR_OBJECT_RULE:
-    case 2:
-    case 29:
+    case EDITOR_LAYER_ORDER:
+    case EDITOR_ASK_ACTION:
     case EDITOR_WIN_GROUP:
         return NULL;
     }

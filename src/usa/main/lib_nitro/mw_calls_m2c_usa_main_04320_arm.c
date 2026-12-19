@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartWirelessAndCheck main_020a4d0c_usa_m2c
 #define SetGlobalField26 main_020a4fac_usa_m2c

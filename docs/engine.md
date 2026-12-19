@@ -63,7 +63,7 @@ object (the global at 0x021a2cd4), `InitGameStartup`, and enters
 (`RTC_GetTime`, seconds of the day), sets up the backup device
 (`InitBackupDevice`) and the lid callbacks (`InitLidCallbacks`), and calls
 `InitGameSystems(app, 0)`. `InitGameSystems` (0x02027f3c) initialises, in
-order: `InitializeSceneRuntime`, the display settings
+order: `InitSceneGlobals`, the display settings
 (`ResetScreenSettings`), the key input, the touch history, the sound
 system (`InitSoundStreamHeapAndThread`), the system resource files, the
 palette buffers, the BG layers (`ResetBackgroundLayers`), the OAM system
@@ -124,7 +124,7 @@ is hidden.
 6. After the VBlank, the services in this order: `RunPendingDmaFill` and
    `ApplyDisplaySettings` (gScreens), `ProcessDmaQueue`,
    `CopyPalettesToVram`, `UploadBgLayers`, `ApplyOamAndFlushImageUploads`,
-   `FlushSpriteImageUploads`, `ResetOamManagers`, `RunSceneLoopStep` (the
+   `FlushSpriteImageUploads`, `ResetOamManagers`, `UpdateKeyInput` (the
    key input), `CallUpdateChannelState` when the wireless session object
    exists, `UpdateLidState`, `UpdateTouchSamples` and
    `UpdateSoundVolumeFade`.
@@ -303,7 +303,7 @@ The modes, the overlays they load and their screens are in
 
 - **Mode 0** is the root mode: the game starts in it and returns to it on
   a soft reset. Its scene is a 0x5C-byte object in the main binary
-  (`ConstructSceneObject`, 0x020284c0) with vtables 0x020c0d74 and
+  (`ConstructBootScene`, 0x020284c0) with vtables 0x020c0d74 and
   0x020c0dd0 next to the RTTI string "5CBoot": *probably* CBoot. No
   overlay.
 - **Mode 8** is a 0x5C-byte object built in place with ov005's vtables
@@ -371,9 +371,9 @@ units; fill:1), a size, and an `owned` heap block freed after the copy.
 data cache over source and destination first.
 
 The helpers at 0x02002ac0-0x02002b4c take the queue but run the DMA at
-once. Their names do not fit: `FlushAndStartDmaCopy` (0x02002ac0) is a
+once. Their names do not fit: `FlushAndDmaFill32` (0x02002ac0) is a
 32-bit fill, `FlushAndDmaCopy` (0x02002b00) the copy and
-`FlushAndStartDmaFill` (0x02002b4c) the 16-bit fill. A non-zero last
+`FlushAndDmaFill16` (0x02002b4c) the 16-bit fill. A non-zero last
 argument flushes the cache first.
 
 ### Touch input
@@ -410,7 +410,7 @@ engine bit alone means BG and OBJ.
   + offset; its 5th argument goes only with the first copy (*probably* a
   completion pointer).
 - `LoadCharacterGraphicsFile` loads an NCGR file (optionally LZ) and
-  copies its pixels with `FlushCopyGraphicsTiles`. Only the 1D mappings
+  copies its pixels with `CopyToVram`. Only the 1D mappings
   are uploaded.
 
 ### Tilemaps
@@ -776,7 +776,7 @@ characters (tags do not count).
 
 `gMessageBank` (0x021a2760, `MessageBank`, 0x3D0) holds four 61-entry
 tables: INF1 info, entry offsets, DAT1 strings and the loaded files.
-`LoadMessageBank(bank)` calls `LoadTwoResources("Data")` (*probably* sets
+`LoadMessageBank(bank)` calls `SetRomDirectory("Data")` (*probably* sets
 the directory), frees the old file and loads bank file
 `gMessageBankFileNames[bank]` (BMG). The 61 files are MesgCommonW,
 MesgMainMenuW/B, MesgStudioW/B, MesgShopW/B, MesgCenterW, MesgCompanyW,
@@ -871,7 +871,7 @@ the clip rectangle and allocates `buffers`:
 are the same type) is {surface, VRAM target, first tile}. `InitTileLayer`
 empties it (target main BG0), `SetTileLayer` sets it, `UploadTileLayer`
 copies the surface to VRAM (both engines when both bits are set),
-`GetSpriteTileOffsetForEngine` does the same through the DMA queue, and
+`QueueTileLayerUpload` does the same through the DMA queue, and
 `MapTileLayerToBg` writes a BG tilemap of consecutive tiles.
 `GetTileLayerVramOffset` gives the byte offset of the first tile (OBJ: the
 engine's 1D boundary, 32-256 bytes; BG: 32 or 64 by format; 0 for 2D OBJ
@@ -885,7 +885,7 @@ of the shop, the Super MakerMatic and the makers. The text is drawn into a
 (`FillHelpTextAhead`: until `penX` is past scroll + 288).
 `DrawNextHelpTextCharacter` clears a 32-pixel column at the pen and draws
 the next UTF-8 character; a tag 0x1A + a byte changes the colour
-(`MeasureMessageGlyph`). After the end come 12 blank columns, then
+(`HandleHelpTextColorTag`). After the end come 12 blank columns, then
 `finished`, and the text starts over. `ScrollHelpText` writes scroll /
 4096 to the BG's scroll in `gScreens`. While `changed` (0x50) is clear and
 `finished` is set, drawing stops and the next text (`nextText`) is taken:
@@ -1590,7 +1590,7 @@ From the notes; not applied to those files yet.
   (to verify).
 - Who plays the reverse-built motions forward; `loopStart`'s units (added
   to 20.12 time but compared with frame numbers); curve 9.
-- What `LoadTwoResources("Data")` does.
+- What `SetRomDirectory("Data")` does.
 - `CanvasBitmap` 0x74; the spin (0x0201567c) and burst (0x020164bc)
   effects are not matched, their looks are guesses.
 - What PM command 0x11 sets (CMic 0x0C), the sampling rate, and what uses

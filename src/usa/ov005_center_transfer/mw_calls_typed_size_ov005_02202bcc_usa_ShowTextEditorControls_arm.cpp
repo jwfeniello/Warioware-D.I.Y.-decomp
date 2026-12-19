@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTextEditorControls ov005_02202bcc_usa_ShowTextEditorControls
 #define SetControlVisibility target_0200ea20
-#define EnableButtonAndRefresh target_0200e47c
+#define JumpObjectMotionToStart target_0200e47c
 #define SetTransferSlotEnabled target_0220185c
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardPage target_0203b2b8
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define SetScrollValueBottom_021e3bd0 target_021e3bd0
 #define SetScrollValueTop target_021e3bb0
@@ -14,7 +14,7 @@
 #include "generated/prompt_positions.h"
 extern "C" {
 void ResetKeyboardResult(u8 *), SetKeyboardPage(u8 *, int),
-    SetControlVisibility(u8 *, int), EnableButtonAndRefresh(u8 *), CloseControlIfOpen(u8 *),
+    SetControlVisibility(u8 *, int), JumpObjectMotionToStart(u8 *), JumpObjectMotionForward(u8 *),
     SetTransferSlotEnabled(u8 *, int, int, int), SetMotionReverse(u8 *, int),
     SetScrollValueBottom_021e3bd0(u8 *, int), SetScrollValueTop(u8 *, int),
     SetKeyboardText(u8 *, u8 *);
@@ -29,14 +29,14 @@ extern "C" void ShowTextEditorControls(
   *(MemberCallbackRecord *)((*(u8 **)(s + 0x22bd8)) + 0xb630) = first;
   *(MemberCallbackRecord *)((*(u8 **)(s + 0x22bd8)) + 0xb638) = second;
   if (show) {
-    EnableButtonAndRefresh((*(u8 **)(s + 0x22bd8)) + 0xac30);
+    JumpObjectMotionToStart((*(u8 **)(s + 0x22bd8)) + 0xac30);
     SetTransferSlotEnabled(s, 2, 1, 1);
   }
   if (hide) {
-    CloseControlIfOpen((*(u8 **)(s + 0x22bd8)) + 0xac30);
+    JumpObjectMotionForward((*(u8 **)(s + 0x22bd8)) + 0xac30);
     SetTransferSlotEnabled(s, 2, 0, 1);
   }
-  EnableButtonAndRefresh((*(u8 **)(s + 0x22bd8)) + 0xada0);
+  JumpObjectMotionToStart((*(u8 **)(s + 0x22bd8)) + 0xada0);
   SetMotionReverse((*(u8 **)(s + 0x22bd8)) + 0xada0, 1);
   SetScrollValueBottom_021e3bd0((*(u8 **)(s + 0x22bd8)), 170);
   SetScrollValueTop((*(u8 **)(s + 0x22bd8)), 170);

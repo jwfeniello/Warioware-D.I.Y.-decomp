@@ -1,83 +1,100 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadValidatedArchiveRecordB main_0202bddc_usa_m2c
-#define IncrementSaveCountersAndUpdate main_0202b3e8_usa_m2c
-#define CallFreeSaveDataBuffer main_0202b1a4_usa_m2c
-#define LoadSaveRecordToBuffer main_0202be60_usa_m2c
+#define LoadCreationHeader main_0202bddc_usa_m2c
+#define CountShippedJobGame main_0202b3e8_usa_m2c
+#define FreeSavedCreationCopyB main_0202b1a4_usa_m2c
+#define LoadWholeCreation main_0202be60_usa_m2c
 #define GetItemObtainedDay main_0202a6a0_usa_m2c
-#define LoadValidatedArchiveRecord main_0202bd54_usa_m2c
+#define LoadCreationHeaderFrom main_0202bd54_usa_m2c
 #define LoadCreation target_0202b670
-#define IsValidArchiveHeader target_0202da58
-#define GetSaveGroupEntryValue target_0202a350
-#define ClearBuffer100 target_0202d760
+#define IsCreationHeaderValid target_0202da58
+#define GetCreationSlotEntry target_0202a350
+#define ClearCreationHeader target_0202d760
+#define ValidateLoadedCreation target_0202d79c
 #define DoNothing_0202d8d8 target_0202d8d8
 #define gSaveManager target_021a2d24
-#define FreeSaveDataBuffer target_0202b2c0
-#define ClearRecordBuffer target_0202d778
-#define ValidateLoadedCreation target_0202d79c
-#define ResetSceneRecordSlots target_020308a0
+#define FreeSavedCreationCopy target_0202b2c0
+#define ClearCreation target_0202d778
+#define ResetWorkGame target_020308a0
 #define gSaveManagerHigh target_021cad24
-#define GetSaveRecordSize target_0202d410
+#define GetCreationSize target_0202d410
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/save.h"
 
- FreeSaveDataBuffer();
- LoadCreation();
- ClearBuffer100();
- ClearRecordBuffer();
- ValidateLoadedCreation();
- DoNothing_0202d8d8();
- IsValidArchiveHeader();
- ResetSceneRecordSlots();
-extern M2C_UNK gSaveManager;
-extern M2C_UNK target_021a4d24;
-extern M2C_UNK gSaveManagerHigh;
-s32 GetSaveGroupEntryValue();
-s32 GetSaveRecordSize();
+void FreeSavedCreationCopy();
+void LoadCreation();
+void ClearCreationHeader();
+void ClearCreation();
+void ValidateLoadedCreation();
+void DoNothing_0202d8d8();
+int IsCreationHeaderValid();
+void ResetWorkGame();
+extern SaveManager gSaveManager;
+/* The save record from SAVE_RECORD_2000 on. */
+typedef struct SaveRecordEnd {
+    u8 pad0[0x2CBC - SAVE_RECORD_2000];
+    int jobGamesShipped;                   /* SaveRecord.jobGamesShipped */
+} SaveRecordEnd;
+extern SaveRecordEnd gSaveRecord2000;
+extern SaveManagerHigh gSaveManagerHigh;
+int GetCreationSlotEntry();
+int GetCreationSize();
 
-void LoadValidatedArchiveRecordB(s32 arg0, s32 *arg1, s32 arg2, u32 arg3, s32 arg4) {
-    ClearBuffer100(arg1);
-    LoadCreation(arg0, arg1, arg2, arg3, arg4, GetSaveGroupEntryValue(arg0, arg2, arg3, arg4), 1, 0x100, 0, arg0);
-    DoNothing_0202d8d8(arg1);
-    IsValidArchiveHeader(arg1);
+#define WITH_HEADER 1                      /* LoadCreation arguments */
+#define AT_ONCE 0                          /* not on the card thread */
+
+/* Loads the header of a creation: creation `index` of `source` (enum
+ * LoadSource in the source of LoadCreation). Its checks clear the header when
+ * it is not valid. */
+void LoadCreationHeader(SaveManager *manager, CreationHeader *header, int kind, int source, int index) {
+    ClearCreationHeader(header);
+    LoadCreation(manager, header, kind, source, index, GetCreationSlotEntry(manager, kind, source, index),
+                 WITH_HEADER, SAVE_HEADER_SIZE, AT_ONCE, manager);
+    DoNothing_0202d8d8(header);
+    IsCreationHeaderValid(header);
 }
 
-void IncrementSaveCountersAndUpdate(void) {
-    M2C_FIELD(&gSaveManager, s32 *, 0x6C8) = (s32) (M2C_FIELD(&gSaveManager, s32 *, 0x6C8) + 1);
-    M2C_FIELD(&target_021a4d24, s32 *, 0xCBC) = (s32) (M2C_FIELD(&target_021a4d24, s32 *, 0xCBC) + 1);
-    ResetSceneRecordSlots(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C));
+/* Counts a job's game that has been shipped, for the package numbers
+ * (jobsShipped) and the medals (jobGamesShipped), and gets the game being
+ * edited ready for the next one. */
+void CountShippedJobGame(void) {
+    gSaveManager.record.jobsShipped.words[SAVE_KIND_GAME] = gSaveManager.record.jobsShipped.words[SAVE_KIND_GAME] + 1;
+    gSaveRecord2000.jobGamesShipped = gSaveRecord2000.jobGamesShipped + 1;
+    ResetWorkGame(gSaveManagerHigh.writeRecord);
 }
 
-void CallFreeSaveDataBuffer(void) {
-    FreeSaveDataBuffer();
+/* Frees the copy of the creation as last saved (SaveManager.savedCopy); the
+ * manager passes through in its register. */
+void FreeSavedCreationCopyB(void) {
+    FreeSavedCreationCopy();
 }
 
-void LoadSaveRecordToBuffer(s32 arg0, s32 *arg1, s32 arg2, u32 arg3, s32 arg4) {
-    s32 temp_r7;
+/* Loads a whole creation at once and checks it (ValidateLoadedCreation, which
+ * also unpacks it). */
+void LoadWholeCreation(SaveManager *manager, CreationHeader *creation, int kind, int source, int index) {
+    int entry;
 
-    ClearRecordBuffer(arg1, arg2);
-    temp_r7 = GetSaveGroupEntryValue(arg0, arg2, arg3, arg4);
-    LoadCreation(arg0, arg1, arg2, arg3, arg4, temp_r7, 1, GetSaveRecordSize(arg2), 0, arg0);
-    ValidateLoadedCreation(arg1, arg2, 0);
-    IsValidArchiveHeader(arg1);
+    ClearCreation(creation, kind);
+    entry = GetCreationSlotEntry(manager, kind, source, index);
+    LoadCreation(manager, creation, kind, source, index, entry, WITH_HEADER, GetCreationSize(kind), AT_ONCE, manager);
+    ValidateLoadedCreation(creation, kind, 0);
+    IsCreationHeaderValid(creation);
 }
 
-u16 GetItemObtainedDay(s32 arg0, s32 arg1, s32 arg2) {
-    if ((arg2 < 0) || (arg2 >= 0x5A)) {
-        return 0U;
+/* The day a built-in item was obtained. */
+u16 GetItemObtainedDay(SaveRecord *save, int kind, int item) {
+    if ((item < 0) || (item >= SAVE_ITEMS)) {
+        return 0;
     }
-    return M2C_FIELD(((arg1 * 0xB4) + arg0 + (arg2 * 2)), u16 *, 0x2866);
+    return save->obtainedDay[kind][item];
 }
 
-void LoadValidatedArchiveRecord(s32 arg0, s32 *arg1, s32 arg2, u32 arg3, s32 arg4, s32 arg5) {
-    ClearBuffer100(arg1);
-    LoadCreation(arg0, arg1, arg2, arg3, arg4, GetSaveGroupEntryValue(arg5, arg2, arg3, arg4), 1, 0x100, 0, arg5);
-    DoNothing_0202d8d8(arg1);
-    IsValidArchiveHeader(arg1);
+/* LoadCreationHeader with the slots of another save record, such as
+ * a friend's. */
+void LoadCreationHeaderFrom(SaveManager *manager, CreationHeader *header, int kind, int source, int index,
+                                SaveRecord *save) {
+    ClearCreationHeader(header);
+    LoadCreation(manager, header, kind, source, index, GetCreationSlotEntry(save, kind, source, index),
+                 WITH_HEADER, SAVE_HEADER_SIZE, AT_ONCE, save);
+    DoNothing_0202d8d8(header);
+    IsCreationHeaderValid(header);
 }
-

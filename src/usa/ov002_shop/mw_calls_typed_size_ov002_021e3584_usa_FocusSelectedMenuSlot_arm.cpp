@@ -8,7 +8,7 @@
 #define LoadRackTilemap target_021e74ac
 #define SetEntryAnimation target_02011960
 #define SetUpShopShelf target_021e72a0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define gScreens target_020c94f4
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -26,7 +26,7 @@ void LoadRackTilemap(ShopScene *, int), SetEntryAnimation(MenuSprite *, int, int
     SetUpShopShelf(ShopScene *, int, int, int), ChangeView(ShopScene *, int, int),
     StartMenuZoom(ShopScene *, int, int, int),
     StartClosingFade(ShopScene *, MemberCallbackRecord, int),
-    ActivateButtonAndPlaySound(ShopScene *, int, int, int, int);
+    ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int);
 }
 
 /* Press callback of a booth's chosen option (step 20); the main screen
@@ -69,5 +69,5 @@ extern "C" void OpenBoothOption(ShopScene *scene, int button) {
     p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     StartClosingFade(scene, p, 8);
   }
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
 }

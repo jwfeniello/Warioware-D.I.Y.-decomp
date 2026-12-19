@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadTitlePanelSubBg0 ov000_021e10c4_usa_linear_blocks
 #define LoadTileResourceAt target_02008fac

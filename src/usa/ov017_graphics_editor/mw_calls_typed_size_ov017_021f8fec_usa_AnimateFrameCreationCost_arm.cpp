@@ -6,12 +6,12 @@
 #define PlayMotionWithCallback target_0200ee5c
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuAnimation target_021a2ba0
-#define SquarePlusOne16 target_02031868
+#define GetArtBlocksPerFrame target_02031868
 #define PlaySoundEffect target_02005ba4
 #define SetFrameCopySprite_021ff414 target_021ff414
 #define StartMotionDelay target_0200f274
 #define SetObjectCapacitySprite_021ff348 target_021ff348
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -23,12 +23,12 @@ extern int gGraphicsMenuAnimation; /* animation chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 unsigned short GetFreeObjectTileCount(u8 *);
-int SquarePlusOne16(int); /* 16x16 cells of one frame for a size index */
+int GetArtBlocksPerFrame(int); /* 16x16 cells of one frame for a size index */
 void PlaySoundEffect(GraphicsSound *, int), SetFrameCopySprite_021ff414(GraphicsObjectMenu *, int),
     StartMotionDelay(void *, int), SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
     SetMotionReverse(GraphicsWidget *, int),
     PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
-    MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int);
+    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int);
 }
 
 /* Entries of the callback table. */
@@ -48,7 +48,7 @@ void PlaySoundEffect(GraphicsSound *, int), SetFrameCopySprite_021ff414(Graphics
 extern "C" void AnimateFrameCreationCost(GraphicsObjectMenu *menu) {
   int timer = menu->controlTimer;
   int used = timer >> 12;
-  int cost = SquarePlusOne16(menu->objectSize);
+  int cost = GetArtBlocksPerFrame(menu->objectSize);
   if (cost >= used && (used & 1))
     PlaySoundEffect(&menu->soundEffects, SOUND_COUNT);
   u8 **game = &gSaveManagerHigh.game;
@@ -74,6 +74,6 @@ extern "C" void AnimateFrameCreationCost(GraphicsObjectMenu *menu) {
       cb.encodedThisAdjustment -= 112;
       PlayMotionWithCallback(&menu->costList, 0, cb);
     }
-    MoveWidgetToAbsolutePositionAlt(&menu->digitList, 72, 0, 8, 4);
+    MoveDisplayObjectTo(&menu->digitList, 72, 0, 8, 4);
   }
 }

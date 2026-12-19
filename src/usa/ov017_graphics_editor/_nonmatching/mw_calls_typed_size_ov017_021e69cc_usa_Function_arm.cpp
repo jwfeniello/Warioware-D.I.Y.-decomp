@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateCanvasEdgeScroll ov017_021e69cc_usa_Function
 #define GetTouchYRelative_021e5dbc target_021e5dbc
 #define _s32_div_f target_020b3f68
 #define ClampInt_021e4664 target_021e4664
@@ -35,7 +36,7 @@ extern u8 gKeyInput[];
 #define STATE O32(0x1cd94)
 #define XARG(p, k) ((s16)(*GetTouchHistoryEntry(gTouchInput, (k)) - *(s16 *)((p) + 0x10)))
 
-extern "C" void ov017_021e69cc_usa_Function(u8 *o, u8 *p)
+extern "C" void UpdateCanvasEdgeScroll(u8 *o, u8 *p)
 {
     int k;
     s32 x, y, sc, w, h;

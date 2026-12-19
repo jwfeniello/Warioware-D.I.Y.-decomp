@@ -2,7 +2,7 @@
 #define ShowDateChangeWarning ov001_021dfec4_usa_UpdateSceneControls
 #define gSaveManager target_021a2d24
 #define gSaveFlags target_021a5850
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define gNoCallback target_020bfc00
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -16,7 +16,7 @@ extern "C" {
 extern u8 gSaveManager[];
 /* gSaveManager + 0x2B2C, SaveRecord.flags, a symbol of its own. */
 extern u8 gSaveFlags[];
-void CommitSaveWithWorkerSync(u8 *);
+void WriteSaveAndWait(u8 *);
 }
 /* After the player confirmed the date and time on the first start
  * (MAIN_MENU_CALLBACK_DATE_WARNING): shows the warning about changing the
@@ -28,5 +28,5 @@ extern "C" void ShowDateChangeWarning(MainMenu *menu) {
                    MAIN_MENU_PROMPT_ARGS);
   ShowPromptSingleA((u8 *)menu, gNoCallback, gNoCallback);
   *(int *)(gSaveFlags) = (*(int *)(gSaveFlags) | SAVE_FLAG_STARTED);
-  CommitSaveWithWorkerSync(gSaveManager);
+  WriteSaveAndWait(gSaveManager);
 }

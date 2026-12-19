@@ -4,7 +4,7 @@
 #define GetFreeObjectTileCount target_0203135c
 #define CountObjectArtBlocks target_02031188
 #define IsObjectRuleSlotUsed target_02030a34
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
@@ -31,12 +31,12 @@ int GetFreeObjectTileCount(u8 *), CountObjectArtBlocks(u8 *, int),
  * starts the copy panel's first widget (step CALLBACK_COPY_STEP from
  * timer 0). The capacity counts it reads are not used. */
 extern "C" void ConfirmObjectCopyTarget(MicrogameMaker *scene, MakerWidget *widget) {
-  ActivateButtonAndPlaySound((u8 *)scene, (u8 *)widget, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)widget, 0, 1, 0);
   u8 **const model = &MAKER_GAME_SYMBOL;
   GetFreeObjectTileCount(*model);
   CountObjectArtBlocks(*model, scene->copySourceItem - 1);
   if (IsObjectRuleSlotUsed(*model, scene->copySourceItem - 1, 0)) {
-    ActivateButtonAndPlaySound((u8 *)scene, (u8 *)widget, 0, 1, 0);
+    ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)widget, 0, 1, 0);
     int msg = GetMessageString(gMessageBank, MAKER_MSG_COPY_HAS_RULES);
     SizePromptToText((u8 *)scene, (u8 *)&scene->promptTiles, msg, PROMPT_TEXT_TILE, 1, MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, 20);
     MemberCallbackRecord confirm, cancel;

@@ -39,7 +39,7 @@ extern "C" void DisplayTwoLineSceneMessage(StaffRoll *scene, int id) {
     pos += GetUtf8SequenceLength(text);
     text += GetUtf8SequenceLength(text);
   }
-  BuildTextGlyphs(&scene->captions[0], scene->sprites.palette, 0, 50, 6, 0, 32, 16, 16,
+  BuildTextGlyphs(&scene->captions[0], scene->sprites.cells, 0, 50, 6, 0, 32, 16, 16,
                   first, 0, scene->font, 12, 2, 2);
   SetControlVisibility(&scene->captions[0], 1);
   scene->captionShown[0] = 1;
@@ -51,7 +51,7 @@ extern "C" void DisplayTwoLineSceneMessage(StaffRoll *scene, int id) {
   } else {
     scene->captions[0].x = STAFF_CAPTION_X;
     scene->captions[0].y = STAFF_CAPTION_FIRST_Y;
-    BuildTextGlyphs(&scene->captions[1], scene->sprites.palette, 0, 70, 6, 0, 32, 16, 16,
+    BuildTextGlyphs(&scene->captions[1], scene->sprites.cells, 0, 70, 6, 0, 32, 16, 16,
                     second, 0, scene->font, 12, 2, 2);
     scene->captions[1].x = STAFF_CAPTION_X;
     scene->captions[1].y = STAFF_CAPTION_SECOND_Y;

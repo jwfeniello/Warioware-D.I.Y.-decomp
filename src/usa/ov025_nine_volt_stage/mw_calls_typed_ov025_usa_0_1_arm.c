@@ -1,22 +1,27 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NineVoltStage_OnResult ov025_021eb168_usa_typed
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 /* NAMES END */
-typedef unsigned int u32;
-
-extern int GetSpriteShapeSizeIndex();
+extern int GetPaletteIndexForTarget();
 extern unsigned int LoadPaletteFromBuffer();
 
-void  NineVoltStage_OnResult()
+/* Addresses as numbers, as the generated source had them: with symbols the
+ * relocations would differ. */
+#define PALETTES ((char *)(void *)0x21A0A6Cu)           /* gPalettes, 12 bytes each */
+#define OPEN_MAIN_PALETTE ((void *)0x21F0B30u)          /* gNineVoltOpenMainPalette */
+#define OPEN_SUB_PALETTE ((void *)0x21F0BACu)           /* gNineVoltOpenSubPalette */
+
+/* onResult (slot 56): the palettes of the zoom pictures, for the way back out
+ * of the block (NineVoltStage_UpdateResult). 20 and 36 are the main and the
+ * sub engine's BGs. */
+void NineVoltStage_OnResult()
 {
-  int v0; 
-  int v1; 
+    int palette;
+    int subPalette;
 
-  v0 = GetSpriteShapeSizeIndex(20);
-  LoadPaletteFromBuffer((char *)((void *)0x21A0A6Cu) + 12 * v0, ((void *)0x21F0B30u), 0);
-  v1 = GetSpriteShapeSizeIndex(36);
-  LoadPaletteFromBuffer((char *)((void *)0x21A0A6Cu) + 12 * v1, ((void *)0x21F0BACu), 0);
+    palette = GetPaletteIndexForTarget(20);
+    LoadPaletteFromBuffer(PALETTES + 12 * palette, OPEN_MAIN_PALETTE, 0);
+    subPalette = GetPaletteIndexForTarget(36);
+    LoadPaletteFromBuffer(PALETTES + 12 * subPalette, OPEN_SUB_PALETTE, 0);
 }
-

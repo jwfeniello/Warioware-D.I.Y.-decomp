@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadExceptionActionEntry main_020b66c8_usa_recovered_locals
 #define DecodeUnsignedNumber target_020b4a08

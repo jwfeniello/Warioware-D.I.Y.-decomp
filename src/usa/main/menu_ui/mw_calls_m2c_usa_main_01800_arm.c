@@ -1,17 +1,16 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define IsSaveRecordMatch main_02040094_usa_m2c
-#define CopyFromMember9534 main_02040598_usa_m2c
+#define IsShelfEntryInSlot main_02040094_usa_m2c
+#define FollowShelfSprite9534 main_02040598_usa_m2c
 #define LoadShelf main_0203d88c_usa_m2c
-#define CallSceneManagerFunc0202c1a4 main_020402b8_usa_m2c
+#define AbortShelfLoad main_020402b8_usa_m2c
 #define GetShelfSlotY main_02040340_usa_m2c
-#define GetGlobalByteB08 main_020400c8_usa_m2c
-#define IsSaveRecordMatchDefault main_02040060_usa_m2c
-#define CheckShopRecordAvailable main_02040038_usa_m2c
+#define IsSaveDirty main_020400c8_usa_m2c
+#define IsShelfEntryInExtraSlot main_02040060_usa_m2c
+#define HasShelfExtraItem main_02040038_usa_m2c
 #define ClampInt_0203e654 main_0203e654_usa_m2c
-#define IsEntryFlagSet main_020400d8_usa_m2c
-#define GetSaveRecordTableEntry target_0202a41c
-#define MoveControlToControl target_0200ef78
+#define GetShelfItemBit0 main_020400d8_usa_m2c
+#define GetShelfSlotEntry target_0202a41c
+#define PlaceDisplayObjectAt target_0200ef78
 #define CloseSceneFileAndWaitDevice target_0202c1a4
 #define LayoutShelf target_0203d8a4
 #define gSaveWorkBuffer target_021a5d24
@@ -19,83 +18,96 @@
 #define gSaveManager target_021a2d24
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
+#include "wwdiy/save.h"
 
- MoveControlToControl();
- CloseSceneFileAndWaitDevice();
- LayoutShelf();
-extern M2C_UNK gSaveWorkBuffer;
-extern M2C_UNK gSaveManagerHigh;
-extern s32 gSaveManager;
-s16 GetSaveRecordTableEntry();
-s32 _s32_div_f();
+void PlaceDisplayObjectAt();
+void CloseSceneFileAndWaitDevice();
+void LayoutShelf();
+extern unsigned char gSaveWorkBuffer; /* SaveManager.workBuffers[0] */
+extern SaveManagerHigh gSaveManagerHigh;
+extern SaveManager gSaveManager;
+short GetShelfSlotEntry();
+int _s32_div_f();
 
-s32 IsSaveRecordMatch(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u16 *, 0x999C) == GetSaveRecordTableEntry(M2C_FIELD(arg0, s32 *, 0x99E0), M2C_FIELD(arg0, u32 *, 0x9984), arg1)) {
+/* Shelf.unknown999C, compared as an unsigned number with table entries. */
+#define SHELF_ENTRY_999C(shelf) (*(unsigned short *)&(shelf)->unknown999C)
+#define SHELF_ROW_PITCH 34
+#define SHELF_FIRST_ROW_Y 81
+
+/* Whether slot `slot` of the shelf holds the creation the shelf remembers
+ * (unknown999C, probably the one taken when the shelf was set up). */
+int IsShelfEntryInSlot(Shelf *shelf, int slot) {
+    if (SHELF_ENTRY_999C(shelf) == GetShelfSlotEntry(shelf->record, shelf->kind, slot)) {
         return 1;
     }
     return 0;
 }
 
-void CopyFromMember9534(s32 arg0, void *arg1) {
-    MoveControlToControl(arg1, arg0 + 0x9534);
+/* The step of the item in the extra slot (SHELF_HANDLER_EXTRA_SLOT_STEP): it
+ * follows sprite9534. */
+void FollowShelfSprite9534(int shelf, void *item) {
+    PlaceDisplayObjectAt(item, shelf + 0x9534);
 }
 
-void LoadShelf(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
-    M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xDC) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xE0) = arg3;
+/* Loads a shelf: keeps the sprite set it is drawn with and lays it out. */
+void LoadShelf(Shelf *shelf, int palette, int characters, short firstTile) {
+    shelf->cells = palette;
+    shelf->animations = characters;
+    shelf->firstTile = firstTile;
     LayoutShelf();
 }
 
-void CallSceneManagerFunc0202c1a4(void) {
+/* Gives up loading the selected creation and waits until the card is idle. */
+void AbortShelfLoad(void) {
     CloseSceneFileAndWaitDevice(&gSaveManager, &gSaveWorkBuffer);
 }
 
-s16 GetShelfSlotY(void *arg0, u8 arg1, s32 arg2) {
-    if (arg2 >= (s32) M2C_FIELD(arg0, s32 *, 0x9998)) {
-        return 0x22;
+/* The y of slot `slot` of a page on the strip; the extra slot's when `page`
+ * is past the last one. */
+short GetShelfSlotY(Shelf *shelf, unsigned char slot, int page) {
+    if (page >= shelf->pageCount) {
+        return SHELF_EXTRA_SLOT_Y;
     }
-    return (s16) ((_s32_div_f(arg1, 6) * 0x22) + 0x51);
+    return (short)((_s32_div_f(slot, SHELF_COLUMNS) * SHELF_ROW_PITCH) + SHELF_FIRST_ROW_Y);
 }
 
-u8 GetGlobalByteB08(void) {
-    return M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08);
+/* SaveManager.dirty: the save record has changes that are not written yet. */
+unsigned char IsSaveDirty(void) {
+    return gSaveManagerHigh.dirty;
 }
 
-s32 IsSaveRecordMatchDefault(void *arg0) {
-    if (M2C_FIELD(arg0, u16 *, 0x999C) == GetSaveRecordTableEntry(M2C_FIELD(arg0, s32 *, 0x99E0), M2C_FIELD(arg0, u32 *, 0x9984), 0x5A)) {
+/* Whether the extra slot holds the creation the shelf remembers. */
+int IsShelfEntryInExtraSlot(Shelf *shelf) {
+    if (SHELF_ENTRY_999C(shelf) == GetShelfSlotEntry(shelf->record, shelf->kind, SHELF_EXTRA_SLOT_ENTRY)) {
         return 1;
     }
     return 0;
 }
 
-s32 CheckShopRecordAvailable(void *arg0) {
-    if (GetSaveRecordTableEntry(M2C_FIELD(arg0, s32 *, 0x99E0), M2C_FIELD(arg0, u32 *, 0x9984), 0x5A) != 0) {
+/* Whether there is a creation in the extra slot. */
+int HasShelfExtraItem(Shelf *shelf) {
+    if (GetShelfSlotEntry(shelf->record, shelf->kind, SHELF_EXTRA_SLOT_ENTRY) != 0) {
         return 1;
     }
     return 0;
 }
 
-void ClampInt_0203e654(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+/* Limits *value to minimum..maximum. */
+void ClampInt_0203e654(int *value, int minimum, int maximum) {
+    if (*value < minimum) {
+        *value = minimum;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if (*value > maximum) {
+        *value = maximum;
     }
 }
 
-s32 IsEntryFlagSet(s32 arg0, s32 arg1) {
-    if (((u32) (M2C_FIELD(((arg1 * 0x174) + arg0), u8 *, 0x25A) << 0x1F) >> 0x1F) != 0) {
+/* Bit 0 of byte 0x172 of shelf item `i` (ShelfMedia.bit0). The item is
+ * addressed as the shelf plus i * 0x174, as in the retail code. */
+int GetShelfItemBit0(int shelf, int i) {
+    if (((Shelf *)((i * sizeof(ShelfMedia)) + shelf))->media[0].bit0 != 0) {
         return 1;
     }
     return 0;
 }
-

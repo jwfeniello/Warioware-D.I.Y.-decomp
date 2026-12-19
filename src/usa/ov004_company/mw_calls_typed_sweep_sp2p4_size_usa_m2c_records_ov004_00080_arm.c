@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowPreviousHintPage ov004_021e846c_usa_m2c_records_sweep_sp2p4_byte_s
 #define SetControlVisibility target_0200ea20
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define FadeToNextExplanationPicture target_021e6990
 #define PreviousExplanationPage target_021ea278
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define DrawHintPage target_021e5d04
 /* NAMES END */
 typedef unsigned int u32;
@@ -17,8 +16,8 @@ typedef unsigned char u8;
 
 extern s16 gCompanyEntry;
 void SetControlVisibility(void *, s32);
-void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
-void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
+void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void DrawHintPage(CompanyScene *, s16, u32);
 void FadeToNextExplanationPicture(void *);
 void PreviousExplanationPage(CompanyScene *);
@@ -43,14 +42,14 @@ void ShowPreviousHintPage(CompanyScene *scene, MenuSprite *pressed) {
     technique = gCompanyEntry;
     if (page != 0) {
         last = 0;
-        ActivateButtonAndPlaySound(scene, pressed, 0U, 1, last);
+        ShowButtonStateAndPlaySound(scene, pressed, 0U, 1, last);
         last = 0;
-        ActivateButtonAndPlaySound(scene, &scene->hintSprites[0], 0U, 1, last);
+        ShowButtonStateAndPlaySound(scene, &scene->hintSprites[0], 0U, 1, last);
         SetControlVisibility(&scene->hintSprites[1], 0);
         SetControlVisibility(&scene->hintSprites[2], 0);
         SetControlVisibility(&scene->hintSprites[3], 0);
         last = 4;
-        MoveWidgetToAbsolutePositionAlt(&scene->widgets[2], (s16) (0 - ((page - 1) << 8)), 0, HINT_SCROLL_FRAMES, (u8) last);
+        MoveDisplayObjectTo(&scene->widgets[2], (s16) (0 - ((page - 1) << 8)), 0, HINT_SCROLL_FRAMES, (u8) last);
         PreviousExplanationPage(scene);
         DrawHintPage(scene, technique, (u32) scene->hintPage);
         FadeToNextExplanationPicture(scene);

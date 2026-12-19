@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartShopScene ov002_021df79c_usa_shop_state
 #define gSaveManager target_021a2d24
@@ -12,13 +11,14 @@
 #define LoadRackTilemap target_021e74ac
 #define SetUpShelfView target_021e97e8
 #define HasPendingNotice target_021e7700
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define SelectHomeOption target_021e7ba8
 #define SetMenuEntryAnimationState target_021eb1ec
 #define SetMenuMessageTextIfReady target_021eb284
-#define SortMenuEntriesByScore target_021eb5e4
+#define RankShopSales target_021eb5e4
 #define gNoCallback target_020bfc00
 #define gKeyInput target_020c975c
+#define gShopEntryMessage target_021a2b98
 #define gEditLock target_021a2c24
 #define gSaveFlags target_021a5850
 #define UpdateMedals target_02028c98
@@ -28,31 +28,28 @@
 #define UpdateDailyRecords target_021ebeec
 #define GetRankingEntry target_021eb42c
 #define StartDisplayFade target_02012198
-#define ResetTileRowAndPointer target_0202b428
-#define CommitSaveWithWorkerSync target_0202c25c
-#define CallInitializeScenePromptControls target_0203566c
+#define ReserveExtraShelfSlot target_0202b428
+#define WriteSaveAndWait target_0202c25c
+#define StartSceneBase target_0203566c
 #define SetUpShopScene target_021e0124
 #define ShowHomeControls target_021e7668
 #define SelectBoothOption target_021e7d4c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
 extern SceneCallback gNoCallback;
-extern M2C_UNK gKeyInput;
-extern M2C_UNK target_021a4d24;
+extern s32 gKeyInput;
+extern u8 target_021a4d24[];   /* gSaveRecord2000 (wwdiy/save.h) */
+#define SAVE_FLAGS (*(s32 *)(target_021a4d24 + 0xB2C))   /* SaveRecord.flags */
 extern SaveManagerHigh gSaveManagerHigh;
 extern s32 gShopEntryBooth;
-extern s32 target_021a2b98;  /* entry mode 2: message 0x50008 + it is shown */
+extern s32 gShopEntryMessage;  /* entry mode 2: message 0x50008 + it is shown */
 extern s32 gShopBooth;
 extern s32 gShopOption;
 extern s32 gShopKind;
@@ -64,24 +61,24 @@ extern s32 gShopSlot;
 /* SaveRecord.flags of gSaveManager (gSaveManager + 0x2B2C), loaded as a
  * symbol of its own. */
 extern s32 gSaveFlags;
-extern M2C_UNK gSaveManager;
-extern M2C_UNK gTutorialScript;  /* the tutorial script state (StartTutorialFile) */
+extern s32 gSaveManager;
+extern s32 gTutorialScript;  /* the tutorial script state (StartTutorialFile) */
 extern u32 gShopView;
 extern u8 gShopFreshEntry;
 extern u8 target_021a2b67;
 s32 UpdateMedals(void *);
-s32 GiveMedalRewards(M2C_UNK *);
+s32 GiveMedalRewards(s32 *);
 s32 IsTutorialScriptDone(void *);
 s32 HasPendingNotice(ShopScene *);
 s32 IsMenuRecordValid(void *, ShopRankEntry *);
 s32 UpdateDailyRecords(void *);
 ShopRankEntry *GetRankingEntry(void *, s32, s32, s32);
-u32 SeekControlAnimationToEnd(void *);
+u32 JumpObjectMotionToEnd(void *);
 void StartDisplayFade(void *, s32, s32, s32, u8);
-void ResetTileRowAndPointer(void *, s32);
-void CommitSaveWithWorkerSync(void *);
+void ReserveExtraShelfSlot(void *, s32);
+void WriteSaveAndWait(void *);
 void StartTutorialFile(void *, s32);
-void CallInitializeScenePromptControls(void *);
+void StartSceneBase(void *);
 void SetUpShopScene(ShopScene *);
 void SetViewDisplay(void *, u32, s32, s32);
 void LoadViewBackgrounds(void *, u32, s32, s32);
@@ -94,7 +91,7 @@ void SetUpShelfView(ShopScene *, s32, s32);
 void FinishListAnimations(void *, void *);
 void SetMenuEntryAnimationState(ShopScene *, s32, s32);
 void SetMenuMessageTextIfReady(ShopScene *, s32);
-void SortMenuEntriesByScore(void *, void *, s32);
+void RankShopSales(void *, void *, s32);
 
 /* Tutorials of the shop (StartTutorialFile), started on a fresh entry
  * while their bit of SaveRecord.flags (0x021a4d24 + 0xB2C = gSaveManager +
@@ -108,7 +105,7 @@ void SortMenuEntriesByScore(void *, void *, s32);
  *
  *   1  the shelf of booth gShopEntryBooth (view 4, rack 2);
  *   2  on a fresh entry the booth gShopEntryBooth (view 2) or, with
- *      data_021a2b67 set, the open home (view 1); otherwise the shelf;
+ *      gShopEntryHome set, the open home (view 1); otherwise the shelf;
  *   0  on a fresh entry the daily records are updated, the unlocks
  *      applied and saved, and the home shown (view 0 when
  *      HasPendingNotice, else the open home); otherwise the shelf.
@@ -127,16 +124,16 @@ void StartShopScene(ShopScene *scene) {
         gShopSlot = 0;
         gShopEntryTab = 0;
         if (gShopEntryMode == 0) {
-            if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 0x2000)) {
+            if (!(SAVE_FLAGS & 0x2000)) {
                 StartTutorialFile(&gTutorialScript, SHOP_TUTORIAL_FIRST);
-            } else if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 0x4000)) {
+            } else if (!(SAVE_FLAGS & 0x4000)) {
                 StartTutorialFile(&gTutorialScript, SHOP_TUTORIAL_FIRST + 1);
-            } else if (!(M2C_FIELD(&target_021a4d24, s32 *, 0xB2C) & 0x8000)) {
+            } else if (!(SAVE_FLAGS & 0x8000)) {
                 StartTutorialFile(&gTutorialScript, SHOP_TUTORIAL_FIRST + 2);
             }
         }
     }
-    CallInitializeScenePromptControls(scene);
+    StartSceneBase(scene);
     SetUpShopScene(scene);
     fadeArg = 1;
     StartDisplayFade(&scene->fade, 1, 0x10, 1, fadeArg);
@@ -144,12 +141,11 @@ void StartShopScene(ShopScene *scene) {
     ranked = 0;
     switch (gShopEntryMode) {
     case 1:
-        ResetTileRowAndPointer(&gSaveManager, gShopEntryBooth);
-        /* One block, as the matched code was compiled. */
-        { gShopKind = gShopEntryBooth;
-gShopOption = 0;
-gShopBooth = gShopEntryBooth;
-gShopView = SHOP_VIEW_SHELF; }
+        ReserveExtraShelfSlot(&gSaveManager, gShopEntryBooth);
+        gShopKind = gShopEntryBooth;
+        gShopOption = 0;
+        gShopBooth = gShopEntryBooth;
+        gShopView = SHOP_VIEW_SHELF;
         LoadRackTilemap(scene, 2);
         SetViewDisplay(scene, gShopView, 1, 1);
         LoadViewBackgrounds(scene, gShopView, 1, 1);
@@ -158,7 +154,7 @@ gShopView = SHOP_VIEW_SHELF; }
         FinishListAnimations(scene, &scene->secondaryActionList);
         SetMenuMessageTextIfReady(scene, gShopKind + 0x50031);
         if (gEditLock == 3) {
-            M2C_FIELD(&gKeyInput, s8 *, 0x78) = 0;
+            ((s8 *)&gKeyInput)[0x78] = 0;
         }
         break;
     case 2:
@@ -174,7 +170,7 @@ gShopView = SHOP_VIEW_SHELF; }
                 SetMenuEntryAnimationState(scene, 1, 0);
                 SelectBoothOption(scene, gShopOption, 1);
                 FinishListAnimations(scene, &scene->actionList);
-                SeekControlAnimationToEnd(&scene->slideSprites[0]);
+                JumpObjectMotionToEnd(&scene->slideSprites[0]);
             } else {
                 gShopView = SHOP_VIEW_HOME_OPEN;
                 SetViewDisplay(scene, 1U, 1, 1);
@@ -191,9 +187,9 @@ gShopView = SHOP_VIEW_SHELF; }
             SetUpShopShelf(scene, 0, 0U, 0);
             SetUpShelfView(scene, 1, 1);
             FinishListAnimations(scene, &scene->secondaryActionList);
-            SeekControlAnimationToEnd(&scene->slideSprites[0]);
+            JumpObjectMotionToEnd(&scene->slideSprites[0]);
         }
-        SetMenuMessageTextIfReady(scene, target_021a2b98 + 0x50008);
+        SetMenuMessageTextIfReady(scene, gShopEntryMessage + 0x50008);
         break;
     default:
     case 0:
@@ -207,19 +203,19 @@ gShopView = SHOP_VIEW_SHELF; }
                     /* SaveRecord.flags |= 0x80, then mark the save dirty;
                      * these statements are in the matched order. */
                     u32 *flags = (u32 *)&gSaveFlags;
-u8 *slot = &gSaveManagerHigh.dirty;
-u8 pending = 1;
-*flags |= 0x80;
+                    u8 *slot = &gSaveManagerHigh.dirty;
+                    u8 pending = 1;
+                    *flags |= 0x80;
                     *slot = pending;
                 }
                 if (gSaveManagerHigh.dirty != 0) {
-                    CommitSaveWithWorkerSync(&gSaveManager);
+                    WriteSaveAndWait(&gSaveManager);
                 }
                 /* The shifts read bit 0 and write bit 1 of the flags; masks
                  * compile differently. */
                 if (((u32) (scene->flags << 0x1F) >> 0x1F) != 0) {
                     ranked = 1;
-                    SortMenuEntriesByScore(scene, NULL, 0);
+                    RankShopSales(scene, NULL, 0);
                     scene->flags = (scene->flags & ~SHOP_FLAG_RANK_VALID) | ((u32) (IsMenuRecordValid(scene, GetRankingEntry(scene, 0, 0, 0)) << 0x1F) >> 0x1E);
                 }
             } else {
@@ -248,6 +244,6 @@ u8 pending = 1;
     }
     scene->view = gShopView;
     if (ranked == 0) {
-        SortMenuEntriesByScore(scene, NULL, 0);
+        RankShopSales(scene, NULL, 0);
     }
 }

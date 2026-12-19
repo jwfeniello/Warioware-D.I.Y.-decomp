@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMoveModeIconSprite ov019_021f75ac_usa_layout
 #define QueueCanvasToVramDmaCopy target_01ff87fc

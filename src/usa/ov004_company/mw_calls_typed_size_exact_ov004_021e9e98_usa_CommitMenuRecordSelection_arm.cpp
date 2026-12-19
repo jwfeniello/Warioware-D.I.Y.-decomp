@@ -4,7 +4,7 @@
 #define gEditLock target_021a2c24
 #define gSaveManagerHigh target_021cad24
 #define RequestSceneMode target_02002298
-#define LoadSaveRecordToBuffer target_0202be60
+#define LoadWholeCreation target_0202be60
 /* NAMES END */
 #include "wwdiy/company.h"
 #include "wwdiy/save.h"
@@ -12,7 +12,7 @@ extern "C" {
 extern u8 gSaveManager[];
 extern int gEditLock;
 extern SaveManagerHigh gSaveManagerHigh;
-void RequestSceneMode(void *, int), LoadSaveRecordToBuffer(u8 *, u8 *, int, int, int);
+void RequestSceneMode(void *, int), LoadWholeCreation(u8 *, u8 *, int, int, int);
 }
 
 /* Room 7's button (COMPANY_CALLBACK_EDIT_EXAMPLE): requests the microgame
@@ -22,7 +22,7 @@ void RequestSceneMode(void *, int), LoadSaveRecordToBuffer(u8 *, u8 *, int, int,
 extern "C" void EditTechniqueExample(CompanyScene *s) {
   RequestSceneMode(s->base.manager, COMPANY_SCENE_MICROGAME_EDITOR);
   u8 *record = gSaveManager + SAVE_RECORD_SIZE;   /* SaveManager.workBuffers[0] */
-  LoadSaveRecordToBuffer(gSaveManager, record, 0, COMPANY_SAVE_GROUP_TECHNIQUE_EDIT,
+  LoadWholeCreation(gSaveManager, record, 0, COMPANY_SAVE_GROUP_TECHNIQUE_EDIT,
                          gSaveManagerHigh.unknown28b54);
   gSaveManagerHigh.writeRecord = (CreationHeader *)record;
   gEditLock = COMPANY_EDIT_TECHNIQUE_EXAMPLE;

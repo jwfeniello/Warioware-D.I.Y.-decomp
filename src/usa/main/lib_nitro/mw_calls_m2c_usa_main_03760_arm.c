@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TryLockCartridge main_02092bb8_usa_m2c
 #define RegisterHandlerNoFlag_02092af4 main_02092af4_usa_m2c

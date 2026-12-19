@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitFileSystemOnce main_02098a70_usa_context
 #define SendAsyncCommand main_0209900c_usa_context

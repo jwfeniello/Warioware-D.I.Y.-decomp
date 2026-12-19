@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsTransferTimeExpired ov005_021f0800_usa_m2c_callsite_sweep_sp2p4_natural_s
 #define GetActiveTransferEntry target_021f0910_a2

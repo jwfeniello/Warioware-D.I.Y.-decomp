@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreSongNoteBackup ov018_021e9918_usa_ast
 #define MemCopyAsm target_020956d8

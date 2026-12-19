@@ -5,7 +5,7 @@
 #define PlayMotionWithCallback target_0200ee5c
 #define gGraphicsMenuObject target_021a2c64
 #define IsObjectAnimationEditLocked target_021ff7f0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -18,7 +18,7 @@ extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation 
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 /* Returns 1 when the animation may not be edited (edit lock 021a2c24). */
 int IsObjectAnimationEditLocked(GraphicsObjectMenu *, int, int);
-void ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
     StartDisplayFade(void *, int, int, int, int);
 }
@@ -33,7 +33,7 @@ void ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int
 extern "C" void PressEditAnimationButton(GraphicsObjectMenu *menu,
                                                                 GraphicsWidget *button) {
   gGraphicsMenuAnimation = menu->animation;
-  ActivateButtonAndPlaySound(menu, button,
+  ShowButtonStateAndPlaySound(menu, button,
                   IsObjectAnimationEditLocked(menu, gGraphicsMenuObject, gGraphicsMenuAnimation), 1,
                   0);
   PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);

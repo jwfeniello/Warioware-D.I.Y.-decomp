@@ -1,67 +1,44 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_OnRoundStart ov023_021e9fd0_usa_ArrangeStageTokens
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
-#define gPlayMaxLives target_021a2c44
 #define gPlayTempo target_020c0b70
+#define gPlayMaxLives target_021a2c44
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetSpritePosition_021e920c target_021e920c
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define PlaySoundIfEnabled target_02005b84
 #define SetPlayMusicTempo target_021e41c4
-#define SetAnimationIfChanged target_0200aa6c
-#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
-#define ApplySceneLayerStep_021ed69c target_021ed69c
-#define PlaySoundEffect target_02005ba4
-#define SetTrackTempoAndPitch target_021e42ec
 /* NAMES END */
-typedef unsigned char u8;
-struct Widget {
-  u8 padding[20];
-  short x, y;
-  u8 middle[176], image[52];
-  int speed;
-  u8 tail[112];
-};
-extern "C" {
-extern int gPlayMaxLives, gPlayTempo;
-extern u8 gScreens[], target_021ee920[], target_021ee5e8[];
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
-    SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
-    PlaySoundEffectAlt(u8 *, int), PlaySoundIfEnabled(u8 *, int),
-    SetPlayMusicTempo(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
-    ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
-    SetTrackTempoAndPitch(u8 *, u8 *);
-}
+#include "wwdiy/ashley_stage.h"
 
-extern "C" void AshleyStage_OnRoundStart(u8 *s) {
-  for (int i = 0; i < 3; i++)
-    SetControlVisibility(&((Widget *)(s + 0x43344))[i], 1);
-  for (int i = 0; i < 4; i++) {
-    Widget *w = &((Widget *)(s + 0x43794))[i];
-    w->speed = (gPlayTempo << 12) / 120;
-    SetControlVisibility(w, 0);
+// A round starts: shows the score and the books, one for each life left
+// (the places of lost ones keep their last, empty picture), puts Red beside
+// Ashley and starts the music. The sprites follow the tempo.
+extern "C" void AshleyStage_OnRoundStart(AshleyStage *stage) {
+  for (int i = 0; i < STAGE_SCORE_DIGITS; i++)
+    SetControlVisibility(&stage->scoreDigits[i], 1);
+  for (int i = 0; i < STAGE_MAX_LIVES; i++) {
+    SceneSprite *book = &stage->books[i];
+    SPRITE_SPEED(book) = STAGE_TEMPO_SPEED(gPlayTempo);
+    SetControlVisibility(book, 0);
   }
   for (int i = 0; i < gPlayMaxLives; i++) {
-    Widget *w = &((Widget *)(s + 0x43794))[i];
-    SetControlVisibility(w, 1);
-    if (i < *(int *)(s + 0x411f4))
-      SetSpriteAnimationIndex(w->image, 11);
-    SetSpritePosition_021e920c(w, i * 48 + (128 - ((gPlayMaxLives - 1) * 48) / 2), 94);
+    SceneSprite *book = &stage->books[i];
+    SetControlVisibility(book, 1);
+    if (i < stage->play.lives)
+      SetSpriteAnimationIndex(book->image, ASHLEY_SUB_BOOK);
+    SetSpritePosition_021e920c(book, ASHLEY_BOOK_X(i, gPlayMaxLives), ASHLEY_BOOK_Y);
   }
-  *(int *)(s + 0x44f90) = (gPlayTempo << 12) / 120;
-  SetControlVisibility(s + 0x44e94, 1);
-  *(short *)(s + 0x44ea8) = 177;
-  *(short *)(s + 0x44eaa) = 137;
-  SetSpriteAnimationIndex(s + 0x44f5c, 10);
-  SetControlVisibility(s + 0x44d24, 0);
-  for (int i = 0; i < 3; i++)
-    SetControlVisibility(&((Widget *)(s + 0x448d4))[i], 0);
-  PlaySoundEffectAlt(s + 0x411c8, 1);
-  PlaySoundIfEnabled(s + 0x411c8, 482);
-  SetPlayMusicTempo(s);
-  *(int *)(gScreens + 104) = 1;
-  *(int *)(gScreens + 108) = 1;
-  *(int *)(gScreens + 400) = 1;
-  *(int *)(gScreens + 404) = 1;
+  SPRITE_SPEED(&stage->red) = STAGE_TEMPO_SPEED(gPlayTempo);
+  SetControlVisibility(&stage->red, 1);
+  stage->red.x = ASHLEY_RED_X;
+  stage->red.y = ASHLEY_RED_Y;
+  SetSpriteAnimationIndex(stage->red.image, ASHLEY_MAIN_RED_GREY);
+  SetControlVisibility(&stage->ashleyHead, 0);
+  for (int i = 0; i < ASHLEY_STARS; i++)
+    SetControlVisibility(&stage->stars[i], 0);
+  StopSoundEffect(stage->play.music, 1);
+  PlaySoundIfEnabled(stage->play.music, ASHLEY_MUSIC_ROUND);
+  SetPlayMusicTempo(stage);
+  STAGE_SET_BG_PRIORITIES();
 }

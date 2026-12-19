@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawScoreBarBackgroundsAndNumbers ov018_021f5ba4_usa_global_method_raw
 #define gScreens target_020c94f4
+#define gSubBg3 target_021a0b5c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define CopyTilemapRectangle target_0200906c
 /* NAMES END */
@@ -20,7 +21,7 @@ struct Object_021a0b5c {
   void method_0200906c(int x, int y, int width, int height, void *source, int sourceX,
                        int sourceY);
 };
-extern "C" Object_021a0b5c target_021a0b5c;
+extern "C" Object_021a0b5c gSubBg3;
 
 #define ANIM_BAR_LABEL_EVEN 0xE1
 #define ANIM_BAR_LABEL_ODD 0xE2
@@ -44,7 +45,7 @@ struct BarLabel {
  * `next` and `afterNext` are pattern indexes, `zero` is 0 from both
  * writers of barDrawArgs. The parity of each picks one of two background
  * tile variants (source x 24 for odd, 0 for even, 8 more for the narrow
- * piece), copied from images[2] into the tilemap target_021a0b5c unless
+ * piece), copied from images[2] into the tilemap gSubBg3 unless
  * the byte gScreens[0x258] is set. `x` is the strip's scroll
  * offset in pixels; it picks which patterns are on screen. Then places
  * the two visible pattern labels (beatMarks[55], [56]: animation 0xE1 /
@@ -54,7 +55,7 @@ extern "C" void DrawScoreBarBackgroundsAndNumbers(ArrangementScene *scene, int c
                                                   int previous, int zero, int next,
                                                   int afterNext, int x) {
   BarLabel labels[2];
-  Object_021a0b5c *tilemap = &target_021a0b5c;
+  Object_021a0b5c *tilemap = &gSubBg3;
   if (gScreens[0x258] == 0) {
     if (current % 2 != 0)
       tilemap->method_0200906c(0, 6, 0x18, 0xf, scene->images[2].head, 0x18, 6);

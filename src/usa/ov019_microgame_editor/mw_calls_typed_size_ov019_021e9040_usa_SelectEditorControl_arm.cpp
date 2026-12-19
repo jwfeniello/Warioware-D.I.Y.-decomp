@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorDirection ov019_021e9040_usa_SelectEditorControl
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define IsRuleItemLocked target_02206510
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define PlaySoundEffect target_02005ba4
 #define ResetEditorIdleTimer target_02039d3c
 #define SetControlVisibility target_0200ea20
@@ -10,9 +11,9 @@ typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
-void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int), PlaySoundEffect(void *, int),
+void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int), PlaySoundEffect(void *, int),
     ResetEditorIdleTimer(MicrogameEditor *), SetControlVisibility(EditorPanel *, int);
 }
 
@@ -30,11 +31,11 @@ extern "C" void SelectEditorDirection(MicrogameEditor *editor,
   if (IsRuleItemLocked(editor, editor->object, editor->rule, editor->item))
     return;
   editor->angle = button->id;
-  MoveSpriteToObjectPos(&editor->DIRECTION_CURSOR, button, 8, 4);
+  MoveDisplayObjectToObject(&editor->DIRECTION_CURSOR, button, 8, 4);
   editor->panelF370.time = 0;
   SetControlVisibility(&editor->panelF370, 0);
-  MemberCallbackRecord p = {target_0220b5e0[96].functionAddress,
-                            target_0220b5e0[96].encodedThisAdjustment - 112};
+  MemberCallbackRecord p = {gMicrogameEditorCallbacks[96].functionAddress,
+                            gMicrogameEditorCallbacks[96].encodedThisAdjustment - 112};
   *(MemberCallbackRecord *)&editor->panelF370.onUpdate = p;
   PlaySoundEffect(editor->soundEffects, 14);
   ResetEditorIdleTimer(editor);

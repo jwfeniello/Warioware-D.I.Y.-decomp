@@ -2,9 +2,9 @@
 #define RefreshShelfButtons ov002_021ea33c_usa_RefreshEntryActionVisibility
 #define SetMotionReverse target_0200ee2c
 #define CanUseSelectedMenuEntry target_021ec65c
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define IsCurrentEntryFlagSet target_021ec6a8
-#define IsSaveRecordMatchDefault target_02040060
+#define IsShelfEntryInExtraSlot target_02040060
 #define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8;
@@ -14,8 +14,8 @@ typedef unsigned char u8;
 extern "C" {
 extern SaveManager gSaveManager;
 extern int gShopOption, gShopEntryMode;
-int IsValidArchiveHeader(u8 *), CanUseSelectedMenuEntry(ShopScene *), IsCurrentEntryFlagSet(ShopScene *),
-    IsSaveRecordMatchDefault(Shelf *);
+int IsCreationHeaderValid(u8 *), CanUseSelectedMenuEntry(ShopScene *), IsCurrentEntryFlagSet(ShopScene *),
+    IsShelfEntryInExtraSlot(Shelf *);
 void SetMotionReverse(MenuSprite *, int);
 }
 
@@ -25,23 +25,23 @@ void SetMotionReverse(MenuSprite *, int);
  * and IsCurrentEntryFlagSet, [3] when it is valid; actionButtons[1] in
  * entry mode 2 when it is valid and CanUseSelectedMenuEntry, in entry
  * mode 1 when the shelf differs from its default
- * (IsSaveRecordMatchDefault). */
+ * (IsShelfEntryInExtraSlot). */
 extern "C" void RefreshShelfButtons(ShopScene *scene) {
   u8 *data = gSaveManager.workBuffers[0];
   int available = data != 0;
   if (available)
-    available = IsValidArchiveHeader(data);
+    available = IsCreationHeaderValid(data);
   if (available)
     available = CanUseSelectedMenuEntry(scene);
   if (available)
     available = IsCurrentEntryFlagSet(scene);
   int loaded = 0;
-  if (data && IsValidArchiveHeader(data))
+  if (data && IsCreationHeaderValid(data))
     loaded = 1;
   int usable = 0;
-  if (data && IsValidArchiveHeader(data) && CanUseSelectedMenuEntry(scene))
+  if (data && IsCreationHeaderValid(data) && CanUseSelectedMenuEntry(scene))
     usable = 1;
-  int changed = !IsSaveRecordMatchDefault(&scene->shelf);
+  int changed = !IsShelfEntryInExtraSlot(&scene->shelf);
   if (gShopOption == 0) {
     SetMotionReverse(&scene->secondaryActionButtons[1], 1);
     MENU_CONTROL_BITS(&scene->secondaryActionButtons[1])->locked = !(1);

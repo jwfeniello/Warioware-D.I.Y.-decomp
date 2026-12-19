@@ -6,13 +6,13 @@
 #define _s32_div_f target_020b3f68
 #define IsMicrogameTimeUp target_01ffd2b8
 #define CountActiveMicrogameObjects target_020313b4
-#define GetMicrogameObjectSlotOrder target_02031618
+#define GetObjectInOrder target_02031618
 #define TestObjectPixelAtPoint target_01ff9700
 #define AdvanceMicrogameSimulation target_01ffb108
 extern "C" {
 int _s32_div_f(int, int), IsMicrogameTimeUp(MicrogameRuntime *),
     CountActiveMicrogameObjects(u8 *game),
-    GetMicrogameObjectSlotOrder(u8 *game, int i),
+    GetObjectInOrder(u8 *game, int i),
     TestObjectPixelAtPoint(MicrogameObject *, u8 *game, int x, int y);
 void AdvanceMicrogameSimulation(MicrogameRuntime *, int elapsed);
 }
@@ -39,7 +39,7 @@ extern "C" void UpdateMicrogameInputAndSimulation(MicrogameRuntime *s) {
   if (s->display->touched()) {
     // Tap the topmost object whose pixels are under the stylus.
     for (int i = 0; i < CountActiveMicrogameObjects(s->game); ++i) {
-      int object = GetMicrogameObjectSlotOrder(s->game, i);
+      int object = GetObjectInOrder(s->game, i);
       MicrogameObject *state = &s->objects[object];
       if (!state->active)
         continue;

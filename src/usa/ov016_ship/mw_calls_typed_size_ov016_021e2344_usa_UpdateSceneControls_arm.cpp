@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PrepareShippedMessage ov016_021e2344_usa_UpdateSceneControls
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
 #define SetControlVisibility target_0200ea20
 #define gPalettes target_021a0a6c
-#define ReloadBackgroundPalettes target_02009b8c
+#define ClearAllBgLayers target_02009b8c
 #define StartDisplayFade target_02012198
 #define SetSceneControlsVisibility_021e2e78 target_021e2e78
 #define gScreens target_020c94f4
@@ -12,8 +12,8 @@
 #include "wwdiy/ship_screen.h"
 extern "C" {
 extern SceneCallback gShipCallbacks[];
-int GetSpriteShapeSizeIndex(int);
-void ReloadBackgroundPalettes(BgLayer *);
+int GetPaletteIndexForTarget(int);
+void ClearAllBgLayers(BgLayer *);
 void SetControlVisibility(ShipList *, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 void SetSceneControlsVisibility_021e2e78(ShipScreen *);
@@ -29,11 +29,11 @@ void SetSceneControlsVisibility_021e2e78(ShipScreen *);
  * screen and OBJ and BG1 (the prompt) on the main one, hides the conveyor
  * and the truck, and fades in to the shipped message (SHIP_CB_SHOW_MESSAGE). */
 extern "C" void PrepareShippedMessage(ShipScreen *ship) {
-  int subBg = GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
+  int subBg = GetPaletteIndexForTarget(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
   PALETTE_COLORS(subBg)[PALETTE_BACKDROP] = 0;
-  int mainBg = GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
+  int mainBg = GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
   PALETTE_COLORS(mainBg)[PALETTE_BACKDROP] = 0;
-  ReloadBackgroundPalettes(gBgLayers);
+  ClearAllBgLayers(gBgLayers);
   gScreens[SCREEN_SUB].layers = SCREEN_LAYER_OBJ;
   gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_OBJ | 2;
   SetSceneControlsVisibility_021e2e78(ship);

@@ -1,6 +1,5 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define StartWidgetSwapMotion ov020_021e4624_usa_cache_types
+#define DropSetCartridge ov020_021e4624_usa_cache_types
 #define PushShownMotionKeyframe target_0200d75c_a6
 #define SetShelfMediaLook target_0203d36c_a3
 #define PushAnimationKeyframe target_0200d7bc_a8
@@ -36,7 +35,7 @@ extern void SetShelfMediaLook(PlayWidget *, unsigned, int);
  * waits at y -272 and comes down to y 160 by endTime. Both get
  * SetShelfMediaLook(widget, value, 0) and are shown first. Called by the
  * scene's init (021df314); `scene` is not used. */
-void StartWidgetSwapMotion(MicrogamePlay *scene, PlayWidget *leaving, PlayWidget *entering,
+void DropSetCartridge(MicrogamePlay *scene, PlayWidget *leaving, PlayWidget *entering,
                              unsigned short value, unsigned short holdTime, unsigned short endTime)
 {
   short random;

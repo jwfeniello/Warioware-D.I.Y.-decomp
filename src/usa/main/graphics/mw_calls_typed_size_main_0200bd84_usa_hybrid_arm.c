@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleTextColorWidthTag main_0200bd84_usa_hybrid
 #define NNSi_G2dFontGetTextWidth target_0208a1cc

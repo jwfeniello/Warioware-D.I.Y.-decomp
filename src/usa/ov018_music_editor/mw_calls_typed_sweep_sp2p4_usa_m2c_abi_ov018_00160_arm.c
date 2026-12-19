@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructSongArrangementScene ov018_021ec4d4_usa_m2c_abi_sweep_sp2p4_natural
 #define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
-#define ConstructMenuControlBaseB target_0200feb4
-#define DestructWidget_02012898 target_02012898
+#define ConstructDisplayContainerB target_0200feb4
+#define DestructSprite target_02012898
 #define ConstructTilemap target_02008c18
 #define InitSoundHandle target_02005b54
 #define gMusicSong target_021a2c1c
@@ -21,30 +20,29 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 #define NULL 0
 
-M2C_UNK ConstructImageBuffer();
-M2C_UNK ConstructTask();
-M2C_UNK InitSoundHandle();
-M2C_UNK DestroySoundHandle();
-M2C_UNK ConstructTilemap();
-M2C_UNK ConstructMenuControlBaseB();
-M2C_UNK ConstructSpriteB();
-M2C_UNK ConstructDisplayFade();
-M2C_UNK DestructWidget_02012898();
-M2C_UNK ConstructTempoTiming();
-M2C_UNK ConstructSceneBase();
-M2C_UNK ConstructMask();
-M2C_UNK ConstructEventProc();
-M2C_UNK ConstructArrayElements();
-M2C_UNK ConstructSoundMenuControl_021de6f0();
-extern M2C_UNK *target_021a2c20;
-extern M2C_UNK target_0220a600;
-extern M2C_UNK target_0220aa30;
-extern M2C_UNK target_0220aa90;
-extern M2C_UNK target_0220ab00;
+s32 ConstructImageBuffer();
+s32 ConstructTask();
+s32 InitSoundHandle();
+s32 DestroySoundHandle();
+s32 ConstructTilemap();
+s32 ConstructDisplayContainerB();
+s32 ConstructSpriteB();
+s32 ConstructDisplayFade();
+s32 DestructSprite();
+s32 ConstructTempoTiming();
+s32 ConstructSceneBase();
+s32 ConstructMask();
+s32 ConstructEventProc();
+s32 ConstructArrayElements();
+s32 ConstructSoundMenuControl_021de6f0();
+extern void *target_021a2c20;
+extern u8 target_0220a600[];
+extern u8 target_0220aa30[];
+extern u8 target_0220aa90[];
+extern u8 target_0220ab00[];
 extern MusicSong *gMusicSong;
 
 /* Constructor of the song arrangement scene: builds its base controls,
@@ -54,10 +52,10 @@ extern MusicSong *gMusicSong;
  * of a blank pattern). */
 ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     ConstructTask(&scene->vtable2245C);
-    ConstructSceneBase(scene, &target_0220a600);
-    scene->vtable = &target_0220aa30; /* probably vtables */
-    scene->vtable2245C = &target_0220ab00;
-    scene->vtable38 = &target_0220aa90;
+    ConstructSceneBase(scene, target_0220a600);
+    scene->vtable = target_0220aa30; /* probably vtables */
+    scene->vtable2245C = target_0220ab00;
+    scene->vtable38 = target_0220aa90;
     ConstructImageBuffer(scene->image24D8);
     ConstructTilemap(&scene->images[0]);
     ConstructTilemap(&scene->images[1]);
@@ -69,34 +67,34 @@ ArrangementScene *ConstructSongArrangementScene(ArrangementScene *scene) {
     InitSoundHandle(&scene->trackSounds[MUSIC_RHYTHM_TRACK]);
     InitSoundHandle(&scene->soundEffects);
     ConstructSoundMenuControl_021de6f0(&scene->picker);
-    ConstructMenuControlBaseB(&scene->listA834);
-    ConstructArrayElements(scene->widgetsA90C, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->songSettingsList);
-    ConstructArrayElements(scene->songSettings, 6, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->usedSlotMenu);
-    ConstructArrayElements(scene->usedSlotButtons, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->blankSlotMenu);
-    ConstructArrayElements(scene->blankSlotButtons, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->listC124);
-    ConstructArrayElements(scene->widgetsC1FC, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->listC64C);
-    ConstructArrayElements(scene->widgetsC724, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->listCA04);
-    ConstructArrayElements(scene->widgetsCADC, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->listCDBC);
-    ConstructArrayElements(scene->widgetsCE94, 0x10, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->widgetList);
-    ConstructArrayElements(scene->widgets, ARRANGE_WIDGETS, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->beatMarkList);
-    ConstructArrayElements(scene->beatMarks, 0x3B, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->timeDigitList);
-    ConstructArrayElements(scene->timeDigits, 6, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->trackPickerList);
-    ConstructArrayElements(scene->trackPicker, 0xD, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->volumePickerList);
-    ConstructArrayElements(scene->volumePicker, 8, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->panPickerList);
-    ConstructArrayElements(scene->panPicker, 8, 0x170, ConstructSpriteB, DestructWidget_02012898);
+    ConstructDisplayContainerB(&scene->listA834);
+    ConstructArrayElements(scene->widgetsA90C, 4, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->songSettingsList);
+    ConstructArrayElements(scene->songSettings, 6, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->usedSlotMenu);
+    ConstructArrayElements(scene->usedSlotButtons, 3, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->blankSlotMenu);
+    ConstructArrayElements(scene->blankSlotButtons, 2, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->listC124);
+    ConstructArrayElements(scene->widgetsC1FC, 3, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->listC64C);
+    ConstructArrayElements(scene->widgetsC724, 2, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->listCA04);
+    ConstructArrayElements(scene->widgetsCADC, 2, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->listCDBC);
+    ConstructArrayElements(scene->widgetsCE94, 0x10, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->widgetList);
+    ConstructArrayElements(scene->widgets, ARRANGE_WIDGETS, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->beatMarkList);
+    ConstructArrayElements(scene->beatMarks, 0x3B, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->timeDigitList);
+    ConstructArrayElements(scene->timeDigits, 6, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->trackPickerList);
+    ConstructArrayElements(scene->trackPicker, 0xD, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->volumePickerList);
+    ConstructArrayElements(scene->volumePicker, 8, 0x170, ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->panPickerList);
+    ConstructArrayElements(scene->panPicker, 8, 0x170, ConstructSpriteB, DestructSprite);
     ConstructDisplayFade(scene->listControl);
     ConstructSpriteB(&scene->widget1BD60);
     ConstructMask(scene->sceneObject);

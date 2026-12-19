@@ -14,6 +14,8 @@
 #define DrawScoreGridTiles target_021ea40c
 #define PasteSelectedNotes target_021e9dac
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshReferenceNoteSprites target_021eaa44
+#define RefreshPatternOverview target_021eac94
 #define SetMusicCursorPosition target_021eaf00
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
 #define UpdateTrackIndicatorSprite target_021eb0cc
@@ -43,7 +45,7 @@ extern u8 target_020c0b57;          /* editor mode flag (ToggleSoundEditorMode) 
 extern const u8 gKeyboardKeyShapes[];  /* enum KeyShape per note slot */
 void UpdateTrackSelectorSprite(NoteEditor *), ShowTrackSelectionControls(NoteEditor *),
     LoadScoreBackgroundForTrack(NoteEditor *), DrawScoreGridTiles(NoteEditor *), PasteSelectedNotes(NoteEditor *),
-    RefreshScoreNoteSprites(NoteEditor *), target_021eaa44(NoteEditor *), target_021eac94(NoteEditor *),
+    RefreshScoreNoteSprites(NoteEditor *), RefreshReferenceNoteSprites(NoteEditor *), RefreshPatternOverview(NoteEditor *),
     SetMusicCursorPosition(NoteEditor *), UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *),
     UpdateTrackIndicatorSprite(NoteEditor *), HideScoreControlsWhileBusy(NoteEditor *),
     NNS_SndPlayerStopSeqByPlayerNo(int, int), SetControlVisibility(void *, int),
@@ -112,8 +114,8 @@ extern "C" void SelectMusicEditorTrack(NoteEditor *editor, int track) {
   if (has_selection)
     PasteSelectedNotes(editor);
   RefreshScoreNoteSprites(editor);
-  target_021eaa44(editor);
-  target_021eac94(editor);
+  RefreshReferenceNoteSprites(editor);
+  RefreshPatternOverview(editor);
   SetMusicSettingSpriteFrame107(editor, 0);
   SetMusicSettingSpriteFrame10C(editor, 0);
   SetMusicCursorPosition(editor);

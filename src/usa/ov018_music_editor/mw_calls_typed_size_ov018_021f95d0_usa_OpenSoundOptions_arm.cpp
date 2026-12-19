@@ -3,6 +3,8 @@
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
+#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoIMenuBase target_020c165c
 #define gMessageBank target_021a2760
 #define DynamicCast target_020b6384
 #define GetMessageString target_0200c3cc
@@ -15,7 +17,7 @@
 #include "wwdiy/music_editor.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback, target_0220c3dc[], target_0220c434;
-extern u8 target_020c0544[], target_020c165c[], gMessageBank[];
+extern u8 gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[], gMessageBank[];
 u8 *DynamicCast(void *, u8 *, u8 *, int);
 int GetMessageString(u8 *, int);
 void HideSoundOptionControls(SongGeneratorPanel *),
@@ -36,7 +38,7 @@ void HideSoundOptionControls(SongGeneratorPanel *),
 extern "C" void OpenSoundOptions(SongGeneratorPanel *panel) {
   u8 *editor = (u8 *)panel->parent;
   if (editor)
-    editor = DynamicCast(editor, target_020c0544, target_020c165c, -1);
+    editor = DynamicCast(editor, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
   HideSoundOptionControls(panel);
   if (editor) {
     SetPromptLayout(

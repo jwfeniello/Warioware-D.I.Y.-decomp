@@ -6,7 +6,7 @@
 #define IsValidSlotIndex target_021de4e0
 #define GetThemeStageIndex target_021ec6dc
 #define gMessageBank target_021a2760
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define SetEntryAnimation target_02011960
 #define SetHelpTextAndRestart target_020176ac
 #define ShowStageDetail target_021e96a8
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 extern "C" {
 extern int gShopSlot;
 extern u8 gMessageBank[];
-void SetControlVisibility(MenuSprite *, int), MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int),
+void SetControlVisibility(MenuSprite *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
     SetEntryAnimation(MenuSprite *, int, int), SetMotionReverse(MenuSprite *, int),
     SetHelpTextAndRestart(u8 *, int), ShowStageDetail(ShopScene *);
 int HasNonEmptyShopSlotEntry(ShopScene *, int), IsValidSlotIndex(int),
@@ -40,7 +40,7 @@ extern "C" void SelectStage(ShopScene *scene, int stage) {
   gShopSlot = stage;
   if (stage >= 0 && stage < SHOP_STAGES) {
     SetControlVisibility(&scene->stageTiles[SHOP_STAGE_CURSOR], 1);
-    MoveSpriteToObjectPos(&scene->stageTiles[SHOP_STAGE_CURSOR], &scene->stageTiles[gShopSlot], 8, 4);
+    MoveDisplayObjectToObject(&scene->stageTiles[SHOP_STAGE_CURSOR], &scene->stageTiles[gShopSlot], 8, 4);
     int id = gShopSlot;
     int character = (id >= 0 && id <= 4) || (id >= SHOP_STAGE_ROWS_FIRST && id <= SHOP_STAGE_ROWS_LAST);
     SetEntryAnimation(&scene->stageTiles[SHOP_STAGE_CURSOR], 0, !character);

@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressRenameAnimationButton ov017_021f9944_usa_point_update
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define StartMotionDelay target_0200f274
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define gGraphicsMenuAnimation target_021a2ba0
 /* NAMES END */
 typedef int s32;
@@ -13,9 +12,9 @@ typedef unsigned char u8;
 /* The object screen's callback table: pairs of words, a pointer to member
  * function each. */
 extern GraphicsCallback target_02205524[];
-extern s32 MoveWidgetToAbsolutePositionAlt();
+extern s32 MoveDisplayObjectTo();
 extern s32 StartMotionDelay();
-extern s32 ActivateButtonAndPlaySound();
+extern s32 ShowButtonStateAndPlaySound();
 extern s32 gGraphicsMenuAnimation; /* animation chosen on the object screen */
 
 #define CALLBACK_OPEN_ANIMATION_NAME 71 /* RestoreGraphicsSelectionPanel */
@@ -28,7 +27,7 @@ extern s32 gGraphicsMenuAnimation; /* animation chosen on the object screen */
  * animation name, at its end. */
 void PressRenameAnimationButton(GraphicsObjectMenu *menu, GraphicsWidget *button) {
     gGraphicsMenuAnimation = menu->animation;
-    ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     menu->menuButtons[0].active = 0;
     menu->menuButtons[1].active = 0;
     menu->menuButtons[3].active = 0;
@@ -36,7 +35,7 @@ void PressRenameAnimationButton(GraphicsObjectMenu *menu, GraphicsWidget *button
     menu->menuButtons[MENU_BUTTON_OK].active = 1;
     menu->menuButtons[MENU_BUTTON_CANCEL].active = 1;
     menu->menuButtons[MENU_BUTTON_BACK].active = 0;
-    MoveWidgetToAbsolutePositionAlt(&menu->digitList, 72, 0, 8, 4);
+    MoveDisplayObjectTo(&menu->digitList, 72, 0, 8, 4);
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
     StartMotionDelay(&menu->vtable38, 8);
     {

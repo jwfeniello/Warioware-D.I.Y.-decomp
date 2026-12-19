@@ -14,7 +14,7 @@
 #define IsObjectRuleSlotUsed target_02030a34
 #define HasAnyMicrogameObject target_02030a98
 #define CountObjectArtBlocks target_02031188
-#define ClearTextFieldTerminator target_020315e4
+#define GetGameCommand target_020315e4
 #define IsMakerEditLock2Or4 target_021e9de8
 #define IsMakerRulesLocked target_021e9f10
 #define IsMakerTitleLocked target_021e9fb8
@@ -39,7 +39,7 @@ s32 HasAnyMicrogameObject(void *);
 s32 CountUsedObjectSlots(void *);
 u16 CountObjectArtBlocks(void *, s32);
 u16 GetFreeObjectTileCount(void *);
-u8 *ClearTextFieldTerminator(void *);
+u8 *GetGameCommand(void *);
 s32 IsMakerEditLock2Or4(MicrogameMaker *);
 s32 IsMakerBackgroundLocked(MicrogameMaker *);
 s32 IsMakerObjectLocked(MicrogameMaker *, s32);
@@ -161,7 +161,7 @@ extern "C" void RefreshMakerPartButtons(MicrogameMaker *self)
                 SHOW(newPartPanel, 0);
             }
         } else {
-            if (*ClearTextFieldTerminator(SAVE) == 0 && IsMakerCommandLocked(self) == 0)
+            if (*GetGameCommand(SAVE) == 0 && IsMakerCommandLocked(self) == 0)
                 v = 1;
             else
                 v = 0;

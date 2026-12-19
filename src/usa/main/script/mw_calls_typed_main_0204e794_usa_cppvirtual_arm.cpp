@@ -1,15 +1,14 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShutdownSceneResources_0204e794 main_0204e794_usa_cppvirtual
+#define UnloadEventScene main_0204e794_usa_cppvirtual
 #define FreeHeapLocked target_0200274c
 #define ReleaseTileBuffer target_02008dec
 #define DestroySceneWidgetResources target_02035ad4
 /* NAMES END */
-typedef unsigned int u32;
+#include "wwdiy/event_script.h"
 
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-struct DispatchSlot9 {
+/* The control's virtual methods up to slot 9, which releases the attached
+ * controls. */
+struct ControlMethods {
     virtual void method_0();
     virtual void method_1();
     virtual void method_2();
@@ -19,27 +18,28 @@ struct DispatchSlot9 {
     virtual void method_6();
     virtual void method_7();
     virtual void method_8();
-    virtual int method_9(...);
+    virtual int releaseChildren(...);
 };
 extern "C" void FreeHeapLocked(...);
 extern "C" void ReleaseTileBuffer(...);
 extern "C" void DestroySceneWidgetResources(...);
 
-extern "C" void ShutdownSceneResources_0204e794(undefined *arg0)
-
+/* Frees what the tutorial stage loaded: the scene base's resources, the
+ * prompt frame, the attached controls and the two sprite files. (The calls
+ * without arguments pass on the register their value is already in.) */
+extern "C" void UnloadEventScene(EventScene *scene)
 {
-  DestroySceneWidgetResources();
-  ReleaseTileBuffer(arg0 + 0x24d8);
-  ((DispatchSlot9 *)((arg0 + 0x38)))->method_9();
-  if (*(int *)(arg0 + 0x24c8) != 0) {
+    DestroySceneWidgetResources();
+    ReleaseTileBuffer(&scene->promptFrame);
+    ((ControlMethods *)&scene->base.control)->releaseChildren();
+    if (scene->spriteSet.files[0] != 0) {
+        FreeHeapLocked();
+        scene->spriteSet.files[0] = 0;
+    }
+    if (scene->spriteSet.files[1] == 0) {
+        return;
+    }
     FreeHeapLocked();
-    *(undefined4 *)(arg0 + 0x24c8) = 0;
-  }
-  if (*(int *)(arg0 + 0x24cc) == 0) {
+    scene->spriteSet.files[1] = 0;
     return;
-  }
-  FreeHeapLocked();
-  *(undefined4 *)(arg0 + 0x24cc) = 0;
-  return;
 }
-

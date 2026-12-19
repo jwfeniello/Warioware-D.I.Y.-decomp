@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferSelectionPreviewControlsMode0 ov005_021e65dc_usa_m2c
 #define UpdateTransferSelectionPreviewControlsMode1 ov005_021e65ec_usa_m2c

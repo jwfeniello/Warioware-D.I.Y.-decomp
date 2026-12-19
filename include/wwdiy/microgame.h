@@ -168,7 +168,7 @@ typedef struct SoundQueue {
 // 0 and 1 the destructors (DestructMicrogameDisplay, DeleteMicrogameDisplay),
 // 2 InitMicrogameDisplay (loads its palettes and buffers), 3
 // ResetMicrogameDisplay (resets the effects), 4 AnimateSceneChildSprites,
-// 5 ResetMicrogameObjectTimers, 6 ShowControlIfPresent, 7
+// 5 PauseMicrogameDisplay, 6 ResumeMicrogameDisplay, 7
 // SetMicrogameDisplayTempo, 8 UpdateSceneFlashAndShake, 9
 // DrawMicrogameDisplayBackground (draws the background), 10 DrawMicrogameDisplayObject,
 // 11 SetMicrogameDisplayLayer, 12-14 IsTouchInPlayArea, GetMicrogameTouchX,
@@ -269,7 +269,10 @@ WWDIY_CHECK(CheckRuntimeWinConditions, OFFSET_OF(MicrogameRuntime, winConditions
 #define GAME_ACTION_SIZE 12
 #define GAME_WIN_CONDITIONS 0xe5b9  // 6 groups of 6 bytes
 #define GAME_LENGTH_SETTING 0xe605     // 0 short, 1 long
-// The object order: 15 object numbers, front first. GetMicrogameObjectSlotOrder
+// The command shown before the game starts, such as "Dodge!".
+#define GAME_COMMAND 0xe5dd
+#define GAME_COMMAND_BYTES 25
+// The object order: 15 object numbers, front first. GetObjectInOrder
 // reads it for the draw layers; CopyMicrogameObjectRules and
 // StoreObjectRule shift it down and put a new object first,
 // ClearObjectRule takes one out. RebuildObjectOrder keeps the inverse,

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SaveAndQuitMaker ov012_021e63e0_usa_OpenSceneModePrompt
-#define GetScenePromptConfig target_0203a2dc
+#define StartSaveJob target_0203a2dc
 #define gEditLock target_021a2c24
 #define PickMakerSavingMessage target_021e9da8
 #define ShowPromptPlain target_020386ec
@@ -21,7 +21,7 @@ extern u8 target_0219f010[];
  * minutes of play one of the break reminders 5-7. */
 int PickMakerSavingMessage(MicrogameMaker *scene);
 void ShowPromptPlain(u8 *scene, u8 *sprite, MemberCallbackRecord callback),
-    SetSpriteAnimationIndex(u8 *image, int animation), GetScenePromptConfig(u8 *sprite, int style),
+    SetSpriteAnimationIndex(u8 *image, int animation), StartSaveJob(u8 *sprite, int style),
     PlaySoundEffect(u8 *sound, int effect);
 }
 /* Prompt text: first BG1 character (SizePromptToText). */
@@ -30,7 +30,7 @@ void ShowPromptPlain(u8 *scene, u8 *sprite, MemberCallbackRecord callback),
 /* Opens the saving window, the first button of "Save?" when quitting: the saving message, the
  * saving sprite with a style by edit lock, the save sound, and the
  * system busy flag; when the sprite's animation ends, MAKER_CB_SAVED_QUIT
- * runs: the hub then saves and leaves (ReloadSaveAndReturnToMenu). */
+ * runs: the hub then saves and leaves (FinishMakerSaveAndQuit). */
 extern "C" void SaveAndQuitMaker(MicrogameMaker *scene) {
   int text = GetMessageString(gMessageBank, PickMakerSavingMessage(scene));
   SizePromptToText((u8 *)scene, (u8 *)&scene->promptTiles, text, PROMPT_TEXT_TILE, 1,
@@ -46,13 +46,13 @@ extern "C" void SaveAndQuitMaker(MicrogameMaker *scene) {
   switch (gEditLock) {
   case MAKER_EDIT_FREE:
   case MAKER_EDIT_LESSON:
-    GetScenePromptConfig(scene->promptSprite, 2);
+    StartSaveJob(scene->promptSprite, 2);
     break;
   case MAKER_EDIT_2:
-    GetScenePromptConfig(scene->promptSprite, 4);
+    StartSaveJob(scene->promptSprite, 4);
     break;
   case MAKER_EDIT_3:
-    GetScenePromptConfig(scene->promptSprite, 3);
+    StartSaveJob(scene->promptSprite, 3);
     break;
   }
   PlaySoundEffect(scene->sound, MAKER_SOUND_SAVE);

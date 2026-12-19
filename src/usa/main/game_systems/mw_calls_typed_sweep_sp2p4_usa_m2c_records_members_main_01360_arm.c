@@ -1,52 +1,44 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define VerifySaveRecordChecksum main_0202d2dc_usa_m2c_records_members_sweep_sp2p4_natural
 #define gSaveMagic target_020b7c80
 #define strncmp target_020ab684
 #define ByteChecksum target_0202d3e8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
+#include "wwdiy/save.h"
 
-struct Data_VerifySaveRecordChecksum_arg0 {
-    u8 padding_0[166684];
-    u32 field_28b1c;
-};
-struct Data_VerifySaveRecordChecksum_arg1 {
-    u32 field_0;
-    u8 padding_4[12];
-    u32 field_10;
-};
-extern s32 gSaveMagic;
-s32 strncmp(s8 *, M2C_UNK *, s32);
-u32 ByteChecksum(u8 *, u32);
+extern int gSaveMagic;                     /* "DSMIO_S" */
+int strncmp(signed char *, int *, int);
+unsigned int ByteChecksum(u8 *, unsigned int);
 
-s32 VerifySaveRecordChecksum(struct Data_VerifySaveRecordChecksum_arg0 *arg0, struct Data_VerifySaveRecordChecksum_arg1 *arg1) {
-    u32 temp_r1;
-    u32 temp_r2;
-    u32 temp_r5;
+/* Where LoadLatestSave reads the checksum of a save record: the word at 0x10,
+ * which is 0 while the checksum is computed. */
+#define RECORD_CHECKSUM(record) ((record)->unknown0010)
 
-    if (strncmp((s8 *) &arg1->padding_4[4], &gSaveMagic, 8) != 0) {
+/* Whether a save record read from the card is usable: the magic, the
+ * checksum and a version of at least SAVE_VERSION. Also keeps the highest
+ * version seen in SaveManager.newestVersion. */
+int VerifySaveRecordChecksum(SaveManager *manager, SaveRecord *record) {
+    unsigned int version;
+    unsigned int seenVersion;
+    unsigned int checksum;
+
+    if (strncmp((signed char *)record->magic, &gSaveMagic, 8) != 0) {
         return 0;
     }
-    temp_r5 = arg1->field_10;
-    arg1->field_10 = 0;
-    if (temp_r5 != ByteChecksum((u8 *) arg1, 0x3000U)) {
+    checksum = RECORD_CHECKSUM(record);
+    RECORD_CHECKSUM(record) = 0;
+    if (checksum != ByteChecksum((u8 *)record, SAVE_RECORD_SIZE)) {
         return 0;
     }
-    arg1->field_10 = temp_r5;
-    temp_r2 = arg1->field_0;
-    if (temp_r2 > (u32) arg0->field_28b1c) {
-        arg0->field_28b1c = temp_r2;
+    RECORD_CHECKSUM(record) = checksum;
+    seenVersion = record->version;
+    if (seenVersion > (unsigned int)manager->newestVersion) {
+        manager->newestVersion = seenVersion;
     }
-    temp_r1 = arg1->field_0;
-    if (temp_r1 < 0xEU) {
+    version = record->version;
+    if (version < SAVE_VERSION) {
         return 0;
     }
-    arg0->field_28b1c = temp_r1;
+    manager->newestVersion = version;
     return 1;
 }
-

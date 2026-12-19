@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ScriptCmdPlayAnimation main_020474e0_usa_ConfigureScriptAnimation
+#define ScriptCmdFade main_020474e0_usa_ConfigureScriptAnimation
 #define StartDisplayFade target_02012198
 #define ReadScriptBoolean target_0204c52c
-#define ResolveScriptVariableOperandS32 target_0204ce94
+#define ReadScriptS32 target_0204ce94
+#define gScriptCommand target_021cc998
 /* NAMES END */
 #include "generated/script_command.h"
 #include "wwdiy/menu_ui.h"
@@ -21,20 +22,20 @@ void StartDisplayFade(MenuSprite *, int, int, int, int);
  * `first` to `last`, forwards or backwards, repeating or not (operands
  * 0-3; defaults forwards, 0 to 1, repeating). Returns 0 without doing
  * anything while the sprite still plays. */
-extern "C" int ScriptCmdPlayAnimation(EventProc *proc) {
+extern "C" int ScriptCmdFade(EventProc *proc) {
   proc->waiting = 1;
   MenuSprite *sprite = proc->animation;
   if (sprite && SPRITE_PLAYING(sprite))
     return 0;
   if (sprite) {
-    u8 *command = (u8 *)&target_021cc998;
+    u8 *command = (u8 *)&gScriptCommand;
     u8 forward = 1;
     u8 repeat = 1;
     int first = 0;
     int last = 1;
     ReadScriptBoolean((u8 *)proc, &forward, OPERAND(command, 0));
-    ResolveScriptVariableOperandS32((u8 *)proc, &first, OPERAND(command, 1));
-    ResolveScriptVariableOperandS32((u8 *)proc, &last, OPERAND(command, 2));
+    ReadScriptS32((u8 *)proc, &first, OPERAND(command, 1));
+    ReadScriptS32((u8 *)proc, &last, OPERAND(command, 2));
     ReadScriptBoolean((u8 *)proc, &repeat, OPERAND(command, 3));
     StartDisplayFade(proc->animation, forward ? 1 : 2, first, last,
                     repeat);

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CompleteMpStep main_0201eef0_usa_m2c
 #define FitsChannelPacketSize main_0201f358_usa_m2c

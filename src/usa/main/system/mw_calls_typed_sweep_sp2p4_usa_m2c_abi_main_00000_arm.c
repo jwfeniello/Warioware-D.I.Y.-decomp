@@ -1,37 +1,32 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetUtf8SequenceLength main_020011ec_usa_m2c_abi_sweep_sp2p4_natural
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define NULL 0
+/* The length in bytes of the UTF-8 character at `text`, from its first byte;
+ * 0 at the end of the text. */
+int GetUtf8SequenceLength(unsigned char *text) {
+    unsigned char lead;
 
-s32 GetUtf8SequenceLength(u8 *arg0) {
-    u8 temp_r0;
-
-    if (arg0 == NULL) {
+    if (text == 0) {
         return 0;
     }
-    temp_r0 = *arg0;
-    if (temp_r0 == 0) {
+    lead = *text;
+    if (lead == 0) {
         return 0;
     }
-    if ((u32) temp_r0 <= 0x7FU) {
+    if ((unsigned)lead <= 0x7F) {
         return 1;
     }
-    if ((u32) temp_r0 <= 0xDFU) {
+    if ((unsigned)lead <= 0xDF) {
         return 2;
     }
-    if ((u32) temp_r0 <= 0xEFU) {
+    if ((unsigned)lead <= 0xEF) {
         return 3;
     }
-    if ((u32) temp_r0 <= 0xF7U) {
+    if ((unsigned)lead <= 0xF7) {
         return 4;
     }
-    if ((u32) temp_r0 <= 0xFBU) {
+    if ((unsigned)lead <= 0xFB) {
         return 5;
     }
     return 6;
 }
-

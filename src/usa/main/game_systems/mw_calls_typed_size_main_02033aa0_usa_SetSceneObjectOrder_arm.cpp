@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMicrogameDisplayGame main_02033aa0_usa_SetSceneObjectOrder
-#define GetMicrogameObjectSlotOrder target_02031618
+#define GetObjectInOrder target_02031618
 #define CountActiveMicrogameObjects target_020313b4
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
 extern "C" {
-int GetMicrogameObjectSlotOrder(u8 *, int), CountActiveMicrogameObjects(u8 *);
+int GetObjectInOrder(u8 *, int), CountActiveMicrogameObjects(u8 *);
 }
 
 // Sets the game the display shows and its VRAM target (DISPLAY_TARGET_MAIN
@@ -19,7 +19,7 @@ extern "C" void SetMicrogameDisplayGame(MicrogameDisplay *display, u8 *game,
     DISPLAY_SHIFTED_SPRITE(DISPLAY_SHIFTED_BASE(display, i))->drawOrder = 0;
   DisplaySprite *sprites = display->sprites;
   for (int i = 0; i < CountActiveMicrogameObjects(game); i++) {
-    int object = GetMicrogameObjectSlotOrder(game, i);
+    int object = GetObjectInOrder(game, i);
     sprites[object].drawOrder = i + 1;
   }
 }

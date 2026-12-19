@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleMenuPanelMode ov002_021e2ff4_usa_ToggleMenuPanelMode
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowStatPanel target_021eae70
 #define StartMotionDelay target_0200f274
-#define ResetMenuPanelLayout target_0204263c
+#define HideCase target_0204263c
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -12,19 +12,19 @@ typedef unsigned char u8;
 extern "C" {
 extern int gShopKind;
 extern MemberCallbackRecord gShopSteps[];
-void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int);
+void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int);
 void ShowStatPanel(ShopScene *, int), StartMotionDelay(SceneList *, int),
-    ResetMenuPanelLayout(ShopCase *);
+    HideCase(ShopCase *);
 }
 
 /* Press callback of the panel's page button: presses it (animation 3 when
  * on the second page, else 1) and flips SHOP_FLAG2_PANEL_PAGE; in the game
  * booth refreshes the stat panel, sets SHOP_FLAG_20 and clears
  * SHOP_FLAG_BADGE_SHOWN. Marks the panel toggled, restarts the panel list
- * with RefreshMenuPanelAndSetPos (gShopSteps[SHOP_STEP_PANEL_AND_SET_POS]) as its done callback,
+ * with StartItemPanelWait (gShopSteps[SHOP_STEP_PANEL_AND_SET_POS]) as its done callback,
  * and resets the item panel. */
 extern "C" void ToggleMenuPanelMode(ShopScene *scene, int button) {
-  ActivateButtonAndPlaySound(scene, button, 0, ((ShopFlag2Bits *)&scene->flags2)->panelPage ? 3 : 1,
+  ShowButtonStateAndPlaySound(scene, button, 0, ((ShopFlag2Bits *)&scene->flags2)->panelPage ? 3 : 1,
                   0);
   ((ShopFlag2Bits *)&scene->flags2)->panelPage = !((ShopFlag2Bits *)&scene->flags2)->panelPage;
   if (gShopKind == 0) {
@@ -37,5 +37,5 @@ extern "C" void ToggleMenuPanelMode(ShopScene *scene, int button) {
   MemberCallbackRecord p = gShopSteps[SHOP_STEP_PANEL_AND_SET_POS];
   p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->panelList.done = p;
-  ResetMenuPanelLayout(&scene->itemPanel);
+  HideCase(&scene->itemPanel);
 }

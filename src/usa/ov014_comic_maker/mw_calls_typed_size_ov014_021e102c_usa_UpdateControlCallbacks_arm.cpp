@@ -3,8 +3,8 @@
 #define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
 #define PlayMusicOnce target_02005f30
-#define CheckFileExistsWhenIdle target_0200604c
-#define IsSceneEnabled target_02039dbc
+#define LoadScreenSoundGroup target_0200604c
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define SizePromptToText target_020388fc
@@ -22,8 +22,8 @@ extern "C" {
 extern u8 gSound[];
 void PlaySoundEffect(unsigned char *, int);
 void PlayMusicOnce(u8 *, int);
-int CheckFileExistsWhenIdle(u8 *, int);
-int IsSceneEnabled();
+int LoadScreenSoundGroup(u8 *, int);
+int IsSaveFlag2ClearOrEditLocked();
 }
 
 /* The menu music (on data_020ca010): its sound archive group and
@@ -41,8 +41,8 @@ extern "C" void ov014_021e102c_usa_UpdateControlCallbacks(ComicHome *home,
   int message = GetMessageString(gMessageBank, COMIC_MSG_PANEL_IMPORTED);
   SizePromptToText(SCENE(home), home->windowFrame, message, COMIC_PROMPT_ARGS);
   ShowPromptSingleA(SCENE(home), gNoCallback, gNoCallback);
-  int loaded = CheckFileExistsWhenIdle(gSound, MENU_MUSIC_GROUP);
-  int enabled = IsSceneEnabled();
+  int loaded = LoadScreenSoundGroup(gSound, MENU_MUSIC_GROUP);
+  int enabled = IsSaveFlag2ClearOrEditLocked();
   if (enabled != 0) {
     PlayMusicOnce(gSound, MENU_MUSIC_SEQUENCE);
   }

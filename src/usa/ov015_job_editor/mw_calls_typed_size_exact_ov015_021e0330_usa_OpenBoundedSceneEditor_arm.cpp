@@ -2,7 +2,7 @@
 #define OpenJobPartPainter ov015_021e0330_usa_OpenBoundedSceneEditor
 #define gGraphicsEditTarget target_021a2c94
 #define GetBuiltinGameBPath target_0202d284
-#define CopyObjectFrameTileRegion target_0202cfec
+#define EraseObjectFrameRect target_0202cfec
 #define gGraphicsPartX target_021a2bc4
 #define gGraphicsPartY target_021a2b8c
 #define gGraphicsPartWidth target_021a2c84
@@ -33,7 +33,7 @@ extern unsigned char target_021a2b63;
 extern unsigned char *gSaveWriteRecord;
 JobPart *GetSelectedJobPart(JobEditor *);
 void RequestSceneMode(void *, int),
-    CopyObjectFrameTileRegion(unsigned char *, int, int, int, int, int, int, int),
+    EraseObjectFrameRect(unsigned char *, int, int, int, int, int, int, int),
     MarkGamePartPainted(unsigned char *, int);
 int GetBuiltinGameBPath(int, int), IsGamePartPainted(unsigned char *, int);
 }
@@ -42,7 +42,7 @@ int GetBuiltinGameBPath(int, int), IsGamePartPainted(unsigned char *, int);
  * button: opens the graphics editor (scene mode 11) on the chosen part,
  * an area of an object frame or of the background, in tiles. The first
  * time a part is painted its area is first cleared or copied
- * (CopyObjectFrameTileRegion) and the part is marked painted. */
+ * (EraseObjectFrameRect) and the part is marked painted. */
 extern "C" void OpenJobPartPainter(JobEditor *editor) {
   RequestSceneMode(editor->base.manager, JOB_MODE_GRAPHICS_EDITOR);
   JobPart *part = GetSelectedJobPart(editor);
@@ -63,7 +63,7 @@ extern "C" void OpenJobPartPainter(JobEditor *editor) {
   unsigned char **game = &gSaveWriteRecord;
   bool unpainted = IsGamePartPainted(*game, gJobSelectedPart) == 0;
   if (unpainted) {
-    CopyObjectFrameTileRegion(*game, part->object, part->animation, part->frame, part->x,
+    EraseObjectFrameRect(*game, part->object, part->animation, part->frame, part->x,
                     part->y, part->width, part->height);
     MarkGamePartPainted(*game, gJobSelectedPart);
   }

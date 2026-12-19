@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_OnLevelUp ov022_021ea73c_usa_m2c_sweep_sp2p4_natural_o2p
 #define PushShownMotionKeyframe target_0200d75c
@@ -6,36 +5,32 @@
 #define PlaySoundIfEnabled target_02005b84
 #define ClearMotion target_0200d814
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/jimmy_t_stage.h"
 
-M2C_UNK PlaySoundIfEnabled();
-M2C_UNK PushShownMotionKeyframe();
-M2C_UNK ClearMotion();
-M2C_UNK SetControlVisibility();
+void PlaySoundIfEnabled();
+void PushShownMotionKeyframe();
+void ClearMotion();
+void SetControlVisibility();
 
-void JimmyTStage_OnLevelUp(void *arg0) {
-    s32 var_r8;
+/* Hook onLevelUp: starts the level-up screen with the stage's logo sliding
+ * in from the right of the bottom screen, at ticks 11 to 30. */
+void JimmyTStage_OnLevelUp(JimmyTStage *stage) {
+    int i;
 
-    var_r8 = 0;
-    M2C_FIELD(arg0, s32 *, 0x44448) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4444C) = 0;
+    i = 0;
+    stage->levelUpStep = JIMMY_LEVEL_UP_LOGO;
+    stage->phone = 0;
     do {
-        SetControlVisibility((void *) ((var_r8 * 0x170) + (s32) (arg0 + 0x43744)), 0);
-        var_r8 += 1;
-    } while (var_r8 < 4);
-    M2C_FIELD(arg0, s16 *, 0x442EC) = 0;
-    M2C_FIELD(arg0, s16 *, 0x442EE) = 0;
-    ClearMotion(arg0 + 0x442FC);
-    PushShownMotionKeyframe(arg0 + 0x442FC, 0U, 0xC, 0x140, 0x7F, 0);
-    PushShownMotionKeyframe(arg0 + 0x442FC, 0xBU, 0xC, 0x140, 0x7F, 1);
-    PushShownMotionKeyframe(arg0 + 0x442FC, 0x1EU, 0xC, 0xB4, 0x7F, 1);
-    M2C_FIELD(arg0, u8 *, 0x44304) = (u8) (M2C_FIELD(arg0, u8 *, 0x44304) & ~2);
-    SetControlVisibility(arg0 + 0x442D8, 1);
-    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1B6);
+        SetControlVisibility(&stage->sparkles[i], 0);
+        i += 1;
+    } while (i < JIMMY_SPARKLES);
+    stage->logo.x = 0;
+    stage->logo.y = 0;
+    ClearMotion(&stage->logo.motion);
+    PushShownMotionKeyframe(&stage->logo.motion, 0U, JIMMY_SEQUENCE_LOGO, 320, 127, MOTION_CURVE_HOLD);
+    PushShownMotionKeyframe(&stage->logo.motion, 11U, JIMMY_SEQUENCE_LOGO, 320, 127, MOTION_CURVE_LINEAR);
+    PushShownMotionKeyframe(&stage->logo.motion, 30U, JIMMY_SEQUENCE_LOGO, 180, 127, MOTION_CURVE_LINEAR);
+    stage->logo.motion.control.loop = 0;
+    SetControlVisibility(&stage->logo, 1);
+    PlaySoundIfEnabled(stage->play.music, JIMMY_MUSIC_LEVEL_UP);
 }
-

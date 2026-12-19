@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StringDestruct main_020b18b4_usa_m2c_records_sweep_sp2p4_volatile
 #define OperatorDelete_02002878 target_02002878

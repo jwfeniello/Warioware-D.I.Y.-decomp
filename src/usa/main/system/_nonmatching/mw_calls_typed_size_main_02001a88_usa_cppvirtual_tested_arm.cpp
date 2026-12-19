@@ -1,5 +1,5 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DeleteAllChildren main_02001a88_usa_cppvirtual
 #define MemClear target_020b68d0
 #define SwapWords_02001c0c target_02001c0c
 #define SwapWords_02001c20 target_02001c20
@@ -12,79 +12,85 @@
 #define PostIncrementReverseIterator target_02001820
 #define DestroyVectorStorage_02001dd4 target_02001dd4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-
+#include "wwdiy/system.h"
 typedef unsigned int uint;
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
-struct DispatchSlot1 {
-    virtual void method_0();
-    virtual int method_1(...);
+
+/* A child of the update list. */
+struct Child {
+    virtual void destruct();
+    virtual int destructAndDelete(...);
 };
-extern "C" s32 * SwapWords_02001c0c(...);
-extern "C" s32 * SwapWords_02001c20(...);
-extern "C" s32 IteratorNotEqual_020017cc(...);
-extern "C" s32 GetVectorReverseBegin(...);
-extern "C" s32 MakeReverseIterator(...);
-extern "C" s32 AllocPointerVectorStorage(...);
-extern "C" s32 MemMove(...);
-extern "C" s32 MemClear(...);
-extern "C" u32 DereferenceReverseIterator(...);
-extern "C" u32 PostIncrementReverseIterator(...);
-extern "C" void * DestroyVectorStorage_02001dd4(...);
-
-extern "C" void main_02001a88_usa_cppvirtual(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  uint uVar1;
-  uint arg1;
-  int *piVar2;
-  int iVar3;
-  undefined1 *puVar4;
-  undefined1 uStack_48;
-  undefined1 uStack_47;
-  undefined1 auStack_46 [2];
-  undefined1 auStack_44 [8];
-  undefined1 auStack_3c [8];
-  undefined1 auStack_34 [8];
-  int iStack_2c;
-  int aiStack_28 [3];
-  
-  aiStack_28[2] = param_4;
-  GetVectorReverseBegin((int)auStack_34,param_1 + 4);
-  while( true ) {
-    MakeReverseIterator((int)auStack_44,(undefined4 *)(param_1 + 4));
-    iVar3 = IteratorNotEqual_020017cc(auStack_34,auStack_44);
-    if (iVar3 == 0) break;
-    piVar2 = (int *)DereferenceReverseIterator((uint)auStack_34);
-    if ((int *)*piVar2 != (int *)0x0) {
-      ((DispatchSlot1 *)(*piVar2))->method_1();
-    }
-    PostIncrementReverseIterator((uint)auStack_3c,(uint)auStack_34);
-  }
-  iVar3 = *(int *)(param_1 + 8);
-  MemClear(auStack_46,1);
-  *(int *)(param_1 + 8) = *(int *)(param_1 + 8) - iVar3;
-  iStack_2c = 0;
-  aiStack_28[0] = 0;
-  aiStack_28[1] = 0;
-  puVar4 = *(undefined1 **)(param_1 + 4);
-  iVar3 = *(int *)(param_1 + 8) * 4;
-  uVar1 = iVar3 >> 1;
-  arg1 = (int)(iVar3 + (uVar1 >> 0x1e)) >> 2;
-  if (arg1 != 0) {
-    MemClear(&uStack_47,1);
-    AllocPointerVectorStorage(&iStack_2c,arg1);
-    MemClear(&uStack_48,1);
-    MemMove((undefined1 *)(iStack_2c + aiStack_28[0] * 4),puVar4,
-                  ((int)(iVar3 + (uVar1 >> 0x1e)) >> 2) << 2);
-    aiStack_28[0] = aiStack_28[0] + ((int)(iVar3 + (uVar1 >> 0x1e)) >> 2);
-  }
-  SwapWords_02001c0c(aiStack_28 + 1,(int *)(param_1 + 0xc));
-  SwapWords_02001c20(&iStack_2c,(int *)(param_1 + 4));
-  SwapWords_02001c0c(aiStack_28,(int *)(param_1 + 8));
-  DestroyVectorStorage_02001dd4(&iStack_2c);
-  return;
+extern "C" {
+int *SwapWords_02001c0c(...);
+int *SwapWords_02001c20(...);
+int IteratorNotEqual_020017cc(...);
+int GetVectorReverseBegin(...);
+int MakeReverseIterator(...);              /* the reverse end */
+int AllocPointerVectorStorage(...);
+int MemMove(...);
+int MemClear(...);
+uint DereferenceReverseIterator(...);
+uint PostIncrementReverseIterator(...);
+void *DestroyVectorStorage_02001dd4(...);
 }
 
+/* An object with an update list (IComposite): the list is at 0x04. */
+#define CHILDREN(object) (*(PointerVector *)((object) + 4))
+
+/* Draft, not matching yet. Deletes every child of the update list, the last
+ * one first, and empties the list; then swaps the list with a copy of itself,
+ * which gives the unused capacity back (std::vector's shrink to fit). The
+ * one-byte MemClear calls are left by inlined library helper objects. */
+extern "C" void DeleteAllChildren(int object, int, int, int unused)
+{
+    uint bytesSigned;
+    uint count;
+    int *child;
+    int bytes;
+    char *data;
+    char tag1;
+    char tag2;
+    char tag3[2];
+    char end[8];
+    char previous[8];
+    char cursor[8];
+    int copyData;
+    int copySize[3];                   /* size and capacity; [2] only keeps the stack layout */
+
+    copySize[2] = unused;
+    GetVectorReverseBegin((int)cursor, object + 4);
+    while (true) {
+        MakeReverseIterator((int)end, (int *)(object + 4));
+        bytes = IteratorNotEqual_020017cc(cursor, end);
+        if (bytes == 0)
+            break;
+        child = (int *)DereferenceReverseIterator((uint)cursor);
+        if ((int *)*child != (int *)0x0) {
+            ((Child *)(*child))->destructAndDelete();
+        }
+        PostIncrementReverseIterator((uint)previous, (uint)cursor);
+    }
+    bytes = *(int *)(object + 8);
+    MemClear(tag3, 1);
+    *(int *)(object + 8) = *(int *)(object + 8) - bytes;
+    copyData = 0;
+    copySize[0] = 0;
+    copySize[1] = 0;
+    data = *(char **)(object + 4);
+    bytes = *(int *)(object + 8) * 4;
+    bytesSigned = bytes >> 1;
+    count = (int)(bytes + (bytesSigned >> 0x1e)) >> 2;
+    if (count != 0) {
+        MemClear(&tag2, 1);
+        AllocPointerVectorStorage(&copyData, count);
+        MemClear(&tag1, 1);
+        MemMove((char *)(copyData + copySize[0] * 4), data,
+                ((int)(bytes + (bytesSigned >> 0x1e)) >> 2) << 2);
+        copySize[0] = copySize[0] + ((int)(bytes + (bytesSigned >> 0x1e)) >> 2);
+    }
+    SwapWords_02001c0c(copySize + 1, (int *)(object + 0xc));
+    SwapWords_02001c20(&copyData, (int *)(object + 4));
+    SwapWords_02001c0c(copySize, (int *)(object + 8));
+    DestroyVectorStorage_02001dd4(&copyData);
+    return;
+}

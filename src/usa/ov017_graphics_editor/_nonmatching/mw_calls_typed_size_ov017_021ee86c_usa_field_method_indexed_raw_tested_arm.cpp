@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StepAnimationPlayer ov017_021ee86c_usa_field_method_indexed_raw
 #define SetControlVisibility target_0200ea20
 #define gGraphicsEditObject target_021a2bcc
 #define gGraphicsEditAnimation target_021a2c8c
@@ -49,7 +50,7 @@ struct Scene {
     u8 da9;
 };
 
-extern "C" void ov017_021ee86c_usa_field_method_indexed_raw(Scene *self)
+extern "C" void StepAnimationPlayer(Scene *self)
 {
     u32 cur = self->counter;
     s32 *g = gSaveWriteRecord;

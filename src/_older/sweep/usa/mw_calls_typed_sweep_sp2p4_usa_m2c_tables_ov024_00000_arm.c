@@ -7,6 +7,8 @@
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define LoadSceneBackgroundCharData target_02008a28
+#define gOrbulonMainOpenCharacters target_021f0500
+#define gOrbulonSubOpenCharacters target_021f0560
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -19,8 +21,8 @@ M2C_UNK LoadTileResourceAt();
 extern M2C_UNK gScreens;
 extern M2C_UNK gMainBg1;
 extern M2C_UNK gSubBg1;
-extern M2C_UNK target_021f0500;
-extern M2C_UNK target_021f0560;
+extern M2C_UNK gOrbulonMainOpenCharacters;
+extern M2C_UNK gOrbulonSubOpenCharacters;
 
 void OrbulonStage_UpdateCommand(void *arg0, s32 arg1) {
     s32 temp_r0;
@@ -29,7 +31,7 @@ void OrbulonStage_UpdateCommand(void *arg0, s32 arg1) {
 
     temp_r4 = arg1 >> 0xC;
     if (temp_r4 < 8) {
-        LoadSceneBackgroundCharData(0x15, *(u32 *)((u8 *)&target_021f0500 + ((temp_r4 * 4))), 0, 1);
+        LoadSceneBackgroundCharData(0x15, *(u32 *)((u8 *)&gOrbulonMainOpenCharacters + ((temp_r4 * 4))), 0, 1);
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x4475C);
         if ((temp_r0 == 0) || (temp_r4 >= 2)) {
             LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42A5C)));
@@ -50,7 +52,7 @@ void OrbulonStage_UpdateCommand(void *arg0, s32 arg1) {
         M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~2);
     }
     if (temp_r4 < 9) {
-        LoadSceneBackgroundCharData(0x25, *(u32 *)((u8 *)&target_021f0560 + ((temp_r4 * 4))), 0, 1);
+        LoadSceneBackgroundCharData(0x25, *(u32 *)((u8 *)&gOrbulonSubOpenCharacters + ((temp_r4 * 4))), 0, 1);
         temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x4475C);
         if ((temp_r0_2 == 0) || (temp_r4 >= 8)) {
             LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42AFC)));
@@ -81,7 +83,7 @@ void OrbulonStage_UpdateResult(void *arg0, s32 arg1) {
 
     temp_r4 = 0xA - (arg1 >> 0xC);
     if (temp_r4 < 8) {
-        LoadSceneBackgroundCharData(0x15, *(u32 *)((u8 *)&target_021f0500 + ((temp_r4 * 4))), 0, 1);
+        LoadSceneBackgroundCharData(0x15, *(u32 *)((u8 *)&gOrbulonMainOpenCharacters + ((temp_r4 * 4))), 0, 1);
         temp_r0 = M2C_FIELD(arg0, s32 *, 0x4475C);
         if ((temp_r0 == 0) || (temp_r4 >= 2)) {
             LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42A5C)));
@@ -103,7 +105,7 @@ void OrbulonStage_UpdateResult(void *arg0, s32 arg1) {
         M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~2);
     }
     if (temp_r4 < 9) {
-        LoadSceneBackgroundCharData(0x25, *(u32 *)((u8 *)&target_021f0560 + ((temp_r4 * 4))), 0, 1);
+        LoadSceneBackgroundCharData(0x25, *(u32 *)((u8 *)&gOrbulonSubOpenCharacters + ((temp_r4 * 4))), 0, 1);
         temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x4475C);
         if ((temp_r0_2 == 0) || (temp_r4 >= 8)) {
             LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42AFC)));

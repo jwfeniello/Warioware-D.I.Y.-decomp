@@ -6,10 +6,11 @@
 #define gSaveManagerHigh target_021cad24
 #define MapTileLayerToBg target_020169b0
 #define DrawTiledWindow target_0200910c
+#define gSubBg3 target_021a0b5c
 #define HasBackgroundPixels target_02030914
 #define IsGameSongPatternUsed target_020309f4
 #define LoadTileResourceAt target_02008fac
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ConstructTilemap target_02008c18
 #define CopyTilemap target_02008fe0
 #define DestructTilemap target_02008c44
@@ -20,7 +21,7 @@ typedef unsigned char u8;
 extern "C" {
 /* Main BG3 and sub BG3 (gBgLayers[3] and [7]), linked as symbols of
  * their own. */
-extern BgLayer target_021a0b0c, target_021a0b5c;
+extern BgLayer target_021a0b0c, gSubBg3;
 extern u8 target_021ef1d0[];  /* "Menu/GTH", the hub's directory */
 extern u8 target_021ef35c[];  /* "GTHS1.NSCR": the song's frame */
 extern u8 target_021ef21c[];  /* "GTHCanvas1.NSCR": the length's frame */
@@ -29,7 +30,7 @@ extern u8 gSaveManagerHigh[];
 extern int gMakerArtItem, gMakerAssemblyItem, gMakerInfoItem;
 int HasBackgroundPixels(u8 *game), IsGameSongPatternUsed(u8 *game, int pattern);
 void FillTilemapRange(BgLayer *layer, int), LoadTileResourceAt(BgLayer *layer, int, MakerTilemap *tiles),
-    LoadTwoResources(u8 *directory),
+    SetRomDirectory(u8 *directory),
     MapTileLayerToBg(MakerTileLayer *picture, int x, int y, int which, int, int, int),
     DrawTiledWindow(BgLayer *layer, int x, int y, int width, int height, MakerTilemap *tiles),
     LoadScreenTilemap(void *tiles, u8 *name, int, int), ConstructTilemap(MakerTilemap *tiles),
@@ -55,9 +56,9 @@ extern "C" void DrawCreationModeBackgrounds(MicrogameMaker *scene) {
   FillTilemapRange(&gMainBg1, 0);
   FillTilemapRange(subBg0, 0);
   FillTilemapRange(&gSubBg2, 0);
-  FillTilemapRange(&target_021a0b5c, 0);
+  FillTilemapRange(&gSubBg3, 0);
   LoadTileResourceAt(gBgLayers, 0, &scene->tabTilemaps[scene->tabGroup.selected]);
-  LoadTwoResources(target_021ef1d0);
+  SetRomDirectory(target_021ef1d0);
   switch (scene->tabGroup.selected) {
   case MAKER_TAB_ART:
     if (!gMakerArtItem &&

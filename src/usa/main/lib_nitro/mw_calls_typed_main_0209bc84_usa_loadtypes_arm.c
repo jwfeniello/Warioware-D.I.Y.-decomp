@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PM_GetBackLight main_0209bc84_usa_loadtypes
 #define RunWithHandlerAndGetResult target_0209b9ac

@@ -2,11 +2,11 @@
 #define StringReserve main_020b18dc_usa_StringReserve
 #define DestroyMemberAt4_020b1f08 target_020b1f08
 #define Strlen_020ab40c target_020ab40c
-#define AllocArray target_0200285c
+#define OperatorNewArray target_0200285c
 #define Construct target_020b1764
 #define strcpy target_020ab428
 #define ThrowException target_020b67e8
-#define Alloc target_02002840
+#define OperatorNew target_02002840
 #define MemMove target_020a8c64
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
@@ -20,11 +20,11 @@ extern u8 target_020c862c[];
 extern u8 target_020c8670[];
 void DestroyMemberAt4_020b1f08(void);
 u32 Strlen_020ab40c(const char *);
-void *AllocArray(u32);
+void *OperatorNewArray(u32);
 void Construct(void *, void *, u32);
 void strcpy(char *, const char *);
 void ThrowException(void *, void *, void *);
-void *Alloc(u32);
+void *OperatorNew(u32);
 void MemMove(void *, const void *, u32);
 void OperatorDelete_02002878(void *);
 }
@@ -42,7 +42,7 @@ extern "C" void StringReserve(u32 *self, u32 n) {
         LengthError err;
         err.vtbl = target_020c8640;
         u32 len = Strlen_020ab40c(target_020c864c);
-        void *buf = AllocArray(len + 1);
+        void *buf = OperatorNewArray(len + 1);
         Construct(err.text, buf, 0);
         strcpy(err.text[0], target_020c864c);
         err.vtbl = target_020c862c;
@@ -73,7 +73,7 @@ extern "C" void StringReserve(u32 *self, u32 n) {
         src = (char *)self[2];
         newLong = 0;
     } else {
-        dst = (char *)Alloc(n);
+        dst = (char *)OperatorNew(n);
         src = isLong ? (char *)self[2] : (char *)self + 1;
         newLong = 1;
     }

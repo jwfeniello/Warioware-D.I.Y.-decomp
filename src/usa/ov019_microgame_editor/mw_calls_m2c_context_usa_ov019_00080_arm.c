@@ -1,12 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetScrollOffsetsFromNode_021e9f38 ov019_021e9f38_usa_context
 #define SetScrollOffsetsFromNode ov019_021e9d0c_usa_context
-#define UpdateIfPastThreshold ov019_021eacf4_usa_context
+#define RestartEditorExampleLater ov019_021eacf4_usa_context
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
 
@@ -31,7 +29,7 @@ void SetScrollOffsetsFromNode(MicrogameEditor *editor, EditorControl *anchor) {
 
 /* A control callback (data_0220bb98): calls target_021f9724 once the time of
  * the panel `source` reaches 0x14000 (20 ticks). */
-void UpdateIfPastThreshold(MicrogameEditor *editor, EditorPanel *source) {
+void RestartEditorExampleLater(MicrogameEditor *editor, EditorPanel *source) {
     if (source->time < 0x14000) {
         return;
     }

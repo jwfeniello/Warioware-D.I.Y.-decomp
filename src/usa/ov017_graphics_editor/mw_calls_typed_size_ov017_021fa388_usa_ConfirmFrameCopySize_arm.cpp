@@ -14,11 +14,11 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
 #define SetMotionReverse target_0200ee2c
 #define PlayMotionWithCallback target_0200ee5c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -37,10 +37,10 @@ int CountObjectAnimations(u8 *, int), CountArtBlocks(u8 *, int, int),
 void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
-    ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
+    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     StartMotionDelay(void *, int), SetMotionReverse(GraphicsWidget *, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
+    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     SetMotionOffset(GraphicsWidget *, int, int);
 }
 
@@ -78,8 +78,8 @@ extern "C" void PressFrameCopyGridOk(GraphicsObjectMenu *menu, GraphicsWidget *b
     return;
   }
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;
-  ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
-  MoveWidgetToAbsolutePositionAlt(&menu->digitList, 72, 0, 8, 4);
+  ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
+  MoveDisplayObjectTo(&menu->digitList, 72, 0, 8, 4);
   PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
   StartMotionDelay(&menu->vtable38, 8);
   int size = GetObjectSize(*game, gGraphicsMenuObject);

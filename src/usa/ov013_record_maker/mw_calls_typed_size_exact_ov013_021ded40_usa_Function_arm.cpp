@@ -5,15 +5,15 @@
 #define SeekTempoTiming target_02034728
 #define StartAnimationSimple target_0200d730
 #define IncrementCounter target_02039d4c
-#define UpdateSceneLayerScroll target_02038cf0
+#define UpdateHelpTextAhead target_02038cf0
 #define PositionArrangementTimelineMarkers target_021e1d4c
 #define ShowRecordPlaybackTime target_021e1e60
 #define PlayRecordMelodyNote target_021e177c
 #define PlayRecordDrumNote target_021e1890
 #define ClearMotion target_0200d814
 #define InitTempoTiming target_020346e8
-#define UpdateScrollWithSpeedButton target_02038d04
-#define ScrollBackgroundStep target_02038d8c
+#define ScrollHelpTextWithShoulderKeys target_02038d04
+#define SlideBarTextLayer target_02038d8c
 /* NAMES END */
 // NAME: mw_calls_typed_size_ov013_021ded40_usa_Function_arm
 #include "wwdiy/record_home.h"
@@ -45,7 +45,7 @@ struct RecordHomeControl {
 #define PLAYHEAD_BOUNCE_ANIMATION 0x4d
 
 extern "C" {
-void UpdateSceneLayerScroll(...);
+void UpdateHelpTextAhead(...);
 void SeekTempoTiming(...);
 void PositionArrangementTimelineMarkers(...);
 void ShowRecordPlaybackTime(...);
@@ -56,8 +56,8 @@ void ClearMotion(...);
 void StartAnimationSimple(...);
 void InitTempoTiming(...);
 void SetSpriteAnimationIndex(...);
-void UpdateScrollWithSpeedButton(...);
-void ScrollBackgroundStep(...);
+void ScrollHelpTextWithShoulderKeys(...);
+void SlideBarTextLayer(...);
 void IncrementCounter(...);
 
 extern RecordFile *gSaveWriteRecord;
@@ -70,7 +70,7 @@ extern RecordFile *gSaveWriteRecord;
  * background, and counts frames (IncrementCounter) while savingWindow.state is 0. */
 void UpdateMusicArrangementPlayback(RecordHome *home)
 {
-    UpdateSceneLayerScroll(home);
+    UpdateHelpTextAhead(home);
     if (home->playing != 0) {
         SeekTempoTiming(&home->timing, FRAME_TIME(home));
         PositionArrangementTimelineMarkers(home);
@@ -156,8 +156,8 @@ void UpdateMusicArrangementPlayback(RecordHome *home)
         RecordHomeControl *control = (RecordHomeControl *)&home->base.control;
         control->update(FRAME_TIME(home));
     }
-    UpdateScrollWithSpeedButton(home);
-    ScrollBackgroundStep(home);
+    ScrollHelpTextWithShoulderKeys(home);
+    SlideBarTextLayer(home);
     if (home->savingWindow.state == 0)
         IncrementCounter(home, 1);
 }

@@ -1,18 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define RefreshEditorPlaybackControls ov019_021e42c0_usa_RefreshEditorPlaybackControls
+#define ToggleTrialPlay ov019_021e42c0_usa_RefreshEditorPlaybackControls
 #define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define PauseMicrogame target_01ff9e08
 #define ResumeMicrogame target_01ff9e28
 #define CountActiveMicrogameObjects target_020313b4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowPromptTextFromRecord target_02037d3c
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
 #define gSaveManagerHigh target_021cad24
 #define ResetEditorIdleTimer target_02039d3c
 #define gSaveWriteRecord target_021cb850
 #define SetPlaybackSpeedFields target_021e45fc
-#define SelectFirstEditorTab target_021e8274
+#define SelectEditorStageTab target_021e8274
 #define SetEditorInputMode1 target_022043bc
 /* NAMES END */
 typedef unsigned char u8;
@@ -32,7 +32,7 @@ int ResumeMicrogame(MicrogameRuntime *);
 int SetControlVisibility(void *, int);
 int SetMotionReverse(void *, int);
 int CountActiveMicrogameObjects(int);
-int ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int);
+int ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int);
 int ShowPromptTextFromRecord(MicrogameEditor *, void *, int);
 int ResetEditorIdleTimer(MicrogameEditor *);
 int NNS_SndPlayerStopSeqByPlayerNo(int, int);
@@ -40,7 +40,7 @@ extern int target_020c94f4;   /* background layer settings */
 extern int gSaveManagerHigh;
 extern int gSaveWriteRecord;   /* CurrentGame */
 int SetPlaybackSpeedFields(MicrogameRuntime *, int);
-int SelectFirstEditorTab(MicrogameEditor *, int);
+int SelectEditorStageTab(MicrogameEditor *, int);
 int SetEditorInputMode1(MicrogameEditor *);
 }
 
@@ -62,7 +62,7 @@ int SetEditorInputMode1(MicrogameEditor *);
  * resets the input mode and two scroll words of the background settings,
  * and shows each controls7ED8[i] while paused or when controls9468[i] is
  * visible. */
-extern "C" void RefreshEditorPlaybackControls(MicrogameEditor *editor,
+extern "C" void ToggleTrialPlay(MicrogameEditor *editor,
                                               void *control) {
   s32 flags;
   s32 enableFirst;
@@ -75,9 +75,9 @@ extern "C" void RefreshEditorPlaybackControls(MicrogameEditor *editor,
   u8 *gameWords;
 
   if (editor->runtime.paused != 0) {
-    SelectFirstEditorTab(editor, 0);
+    SelectEditorStageTab(editor, 0);
     flags = 0;
-    ActivateButtonAndPlaySound(editor, control, 0U, 1, flags);
+    ShowButtonStateAndPlaySound(editor, control, 0U, 1, flags);
     if (editor->runtime.time == 0) {
       state = 0;
     } else {
@@ -108,7 +108,7 @@ extern "C" void RefreshEditorPlaybackControls(MicrogameEditor *editor,
   } else {
     if (control != 0) {
       flags = 0;
-      ActivateButtonAndPlaySound(editor, control, 1U, 1, flags);
+      ShowButtonStateAndPlaySound(editor, control, 1U, 1, flags);
       ShowPromptTextFromRecord(editor, control, 1);
     }
     PauseMicrogame(&editor->runtime);

@@ -5,9 +5,9 @@
 #define gGraphicsPartX target_021a2bc4
 #define gGraphicsPartY target_021a2b8c
 #define gGraphicsPartWidth target_021a2c84
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define FreeHeapLocked target_0200274c
-#define ClearAndInitRecord_0202e7c0 target_0202e7c0
+#define ClearGame target_0202e7c0
 #define LoadFile target_02001304
 #define ValidateLoadedCreation target_0202d79c
 #define ReleaseImageBuffer target_01ff8364
@@ -30,7 +30,7 @@ extern "C" {
 extern int gGraphicsEditFrame; /* frame being edited */
 extern int gGraphicsPartHeight, gGraphicsPartX, gGraphicsPartY, gGraphicsPartWidth; /* part height, x, y, width (tiles) */
 extern u8 target_02205520[];
-void LoadTwoResources(u8 *), FreeHeapLocked(u8 *), ClearAndInitRecord_0202e7c0(u8 *),
+void SetRomDirectory(u8 *), FreeHeapLocked(u8 *), ClearGame(u8 *),
     LoadFile(u8 *, u8 *), ValidateLoadedCreation(u8 *, int, int),
     ReleaseImageBuffer(GraphicsCanvas *), ConstructImageBuffer(GraphicsSurface *),
     InitCanvasSurface(GraphicsSurface *, int, int), WritePackedTileRegion(GraphicsSurface *, u8 *),
@@ -45,13 +45,13 @@ u8 *AllocWithFlags(int, int);
  * sized like the current frame's canvas. */
 extern "C" void LoadRecordBackgroundPart(GraphicsEditor *editor,
                                                                u8 *source) {
-  LoadTwoResources(target_02205520);
+  SetRomDirectory(target_02205520);
   if (editor->loadedRecord) {
     FreeHeapLocked(editor->loadedRecord);
     editor->loadedRecord = 0;
   }
   editor->loadedRecord = AllocWithFlags(RECORD_BYTES, 1);
-  ClearAndInitRecord_0202e7c0(editor->loadedRecord);
+  ClearGame(editor->loadedRecord);
   LoadFile(source, editor->loadedRecord);
   ValidateLoadedCreation(editor->loadedRecord, 0, 0);
   for (int i = 0; i < GRAPHICS_CANVAS_FRAMES; ++i)

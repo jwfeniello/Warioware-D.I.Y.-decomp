@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyTransferEntryData ov005_021fa554_usa_context
 #define CopyTilemapCells target_02008f1c

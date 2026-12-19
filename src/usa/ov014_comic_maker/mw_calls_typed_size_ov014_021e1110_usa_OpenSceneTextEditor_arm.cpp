@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define HideComicHomeControls target_021e180c
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define ResetKeyboardResult target_0203b330
 #define LoadKeyboard target_0203ac8c
@@ -23,11 +23,11 @@ extern "C" {
  * "MTHName.NSCR", the keyboard's background. */
 extern u8 gComicWork[], gComicWorkTitle[], target_021e395c[], target_021e3a14[];
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-void HideComicHomeControls(ComicHome *), LoadTwoResources(u8 *),
+void HideComicHomeControls(ComicHome *), SetRomDirectory(u8 *),
     LoadScreenTilemap(BgLayer *, u8 *, int, int), ResetKeyboardResult(Keyboard *),
     LoadKeyboard(Keyboard *, int, int, int, int), ShowKeyboardRandomButton(Keyboard *, int),
     PickRandomComicTitle(unsigned char *), SetKeyboardText(Keyboard *, u8 *),
-    SetControlVisibility(Keyboard *, int), CloseControlIfOpen(MenuSprite *),
+    SetControlVisibility(Keyboard *, int), JumpObjectMotionForward(MenuSprite *),
     SetMotionReverse(MenuSprite *, int), GetKeyboardResult(Keyboard *, u8 *, int),
     DrawComicTitle(ComicHome *), StartMotionDelay(Keyboard *, int);
 }
@@ -41,7 +41,7 @@ void HideComicHomeControls(ComicHome *), LoadTwoResources(u8 *),
 extern "C" void ov014_021e1110_usa_OpenSceneTextEditor(ComicHome *home) {
   HideComicHomeControls(home);
   home->base.control.flags &= ~SCENE_CONTROL_LOCKED;
-  LoadTwoResources(target_021e395c);
+  SetRomDirectory(target_021e395c);
   LoadScreenTilemap(gBgLayers, target_021e3a14, 0, 0);
   ResetKeyboardResult(&home->keyboard);
   LoadKeyboard(&home->keyboard, COMIC_KEYBOARD_ARGS);
@@ -56,9 +56,9 @@ extern "C" void ov014_021e1110_usa_OpenSceneTextEditor(ComicHome *home) {
   MemberCallbackRecord onCancel = gComicHomeCallbacks[COMIC_CB_CANCEL_TITLE];
   onCancel.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&home->keyboard.onCancel = onCancel;
-  CloseControlIfOpen(&home->keyboard.okButton);
-  CloseControlIfOpen(&home->keyboard.cancelButton);
-  CloseControlIfOpen(&home->keyboard.randomButton);
+  JumpObjectMotionForward(&home->keyboard.okButton);
+  JumpObjectMotionForward(&home->keyboard.cancelButton);
+  JumpObjectMotionForward(&home->keyboard.randomButton);
   SetMotionReverse(&home->keyboard.okButton, 1);
   SetMotionReverse(&home->keyboard.cancelButton, 1);
   SetMotionReverse(&home->keyboard.randomButton, 1);

@@ -3,7 +3,7 @@
 #define PushShownMotionKeyframe target_0200d75c
 #define GetAbsoluteX target_0200eed4
 #define gScreens target_020c94f4
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define ShowJobDetails target_021e4a68
 #define ShowLessonDetails target_021e54b8
 #define ClearMotion target_0200d814
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 #include "wwdiy/company.h"
 extern "C" {
 extern u8 gCompanyRoom, gCompanyLesson;
-void SetControlPositionAndRefresh(MenuWidget *, short, short), ShowJobDetails(CompanyScene *, int),
+void PlaceDisplayObject(MenuWidget *, short, short), ShowJobDetails(CompanyScene *, int),
     ShowLessonDetails(CompanyScene *, int), ClearMotion(u8 *),
     PushShownMotionKeyframe(u8 *, int, int, int, int, int);
 short GetAbsoluteX(MenuWidget *), GetAbsoluteY(MenuWidget *);
@@ -52,7 +52,7 @@ extern "C" void UpdateDetailsPanel(CompanyScene *s, MenuWidget *panel) {
   case 0:
     break;
   case 1:
-    SetControlPositionAndRefresh(&s->widgets[DETAILS], PANEL_START_X, PANEL_Y);
+    PlaceDisplayObject(&s->widgets[DETAILS], PANEL_START_X, PANEL_Y);
     switch (room) {
     case COMPANY_ROOM_JOBS:
       ShowJobDetails(s, GetCompanyListSelection(s, room));

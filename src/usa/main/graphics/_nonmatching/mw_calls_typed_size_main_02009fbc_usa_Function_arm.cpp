@@ -1,4 +1,5 @@
 ﻿/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawSpriteImageOnScreen main_02009fbc_usa_Function
 #define FX_SinCosTable_ target_020ba9c0
 #define MTX_ScaleApply22 target_0208f680
 #define _s32_div_f target_020b3f68
@@ -57,7 +58,7 @@ inline u32 adjust0(u8 *self, u32 *e) {
   return w;
 }
 
-extern "C" void main_02009fbc_usa_Function(u8 *self, int flags, int yoff) {
+extern "C" void DrawSpriteImageOnScreen(u8 *self, int flags, int yoff) {
   u32 buf[0x100];
   s32 m[4];
   s32 pos[2];

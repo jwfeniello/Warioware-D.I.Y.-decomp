@@ -1,75 +1,75 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitScene_021e02c0 ov017_021e02c0_usa_InitScene
+#define InitGraphicsEditorScene ov017_021e02c0_usa_InitScene
 #define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define gGraphicsEditTarget target_021a2c94
 #define SetSpriteAnimationIndex target_0200aa2c
-#define gScreens target_020c94f4
-#define PushMotionKeyframe target_0200d78c
-#define StartSlideInVertical target_0200f5a4
+#define SetSlideInFromTop target_0200f5a4
 #define LoadScreenTilemap target_02009380
 #define gMessageBank target_021a2760
 #define gGraphicsEditFrame target_021a2c88
 #define AttachSpriteWidgetToVector target_020114b0
 #define SelectRadioButton target_02011cc8
 #define SetRadioChangeHandler target_02011dbc
-#define gSaveManagerHigh target_021cad24
-#define LoadBgPaletteSlot target_020085c0
+#define ClearVramTile target_020085c0
 #define GetMessageString target_0200c3cc
-#define gBgLayers target_021a0ad0
 #define gNoCallback target_020bfc00
 #define AddRadioButtonArray target_02011ddc
 #define gSaveWriteRecord target_021cb850
-#define SetControlOffsetYAndRefresh target_0200f67c
+#define SetSlideInFromLeft target_0200f67c
 #define FillTilemapRange target_02008e20
 #define LoadMessageBank target_0200c2e0
-#define SetScrollY target_0200f4f8
+#define SetSlideOutUp target_0200f4f8
 #define SetEntryAnimation target_02011960
 #define UploadTileLayer target_02016860
 #define DrawSpriteText_0203753c target_0203753c
 #define SetPromptTextImmediate target_02039814
+#define gBgLayers target_021a0ad0
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define LoadObjCharFile target_0200aff0
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
-#define SeekControlAnimationToEnd target_0200e360
-#define StartSlideInFromLeft target_0200f3b4
-#define SetControlOffsetX target_0200f520
-#define SetBgScrollY target_0200f580
-#define SetWidgetPositionY target_0200f610
-#define StartSlideInDiagonal target_0200f640
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
+#define JumpObjectMotionToEnd target_0200e360
+#define MoveLeftThen target_0200f3b4
+#define SetSlideOutRight target_0200f520
+#define SetSlideOutLeft target_0200f580
+#define SetSlideInFromBottom target_0200f610
+#define SetSlideInFromBottomLeft target_0200f640
 #define gGraphicsEditObject target_021a2bcc
+#define gScreens target_020c94f4
 #define gSound target_020ca010
 #define gPalettes target_021a0a6c
 #define gGraphicsLastTool target_020c0b5c
 #define gGraphicsEditColor target_021a2b78
-#define LoadTwoResources target_0200136c
-#define LoadBackgroundDefault target_02007f08
-#define DoNothing_02009ec8 target_02009ec8
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFileForTarget target_02007f08
+#define DestructSpriteImage target_02009ec8
 #define UpdateSpriteImageMatrix target_0200a90c
 #define GetSpriteTileNumber target_0200aa84
 #define PushShownMotionKeyframe target_0200d75c
 #define ClearMotion target_0200d814
 #define SetMotionReverse target_0200ee2c
-#define SetControlOffsetY target_0200f53c
+#define SetSlideOutDown target_0200f53c
 #define AddRadioButton target_02011c68
 #define DrawSpriteText_020375f0 target_020375f0
-#define HideElementAtD4C target_0203984c
-#define InitSceneSubobjectD4C target_02039934
+#define SlideHelpTextOut target_0203984c
+#define FinishHelpTextSlide target_02039934
 #define gEditLock target_021a2c24
 #define ResetGraphicsCanvasForAssetType target_021e4ff0
 #define GetGraphicsEditTargetData target_021f5ec8
 #define gGraphicsColorPage target_021a2bb4
 #define gMainBg1 target_021a0ae4
+#define gSubBg3 target_021a0b5c
+#define gSaveManagerHigh target_021cad24
 #define gTutorialScript target_021cc990
+#define gPaintScreenCallbacks target_02202600
 #define InitCanvasSurface target_01ff82f0
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define DestroySoundHandle target_02005b70
 #define PlayMusicOnce target_02005f30
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define LoadCharacterGraphicsFile target_020088e0
 #define ResetBackgroundLayers target_02009b20
 #define ResetAllBackgroundLayers target_02009bc8
@@ -77,6 +77,7 @@
 #define ApplyIndexedResourceFrame target_0200a9fc
 #define DestroyMemberAt20 target_0200cd04
 #define JumpMotionToEnd target_0200d49c
+#define PushMotionKeyframe target_0200d78c
 #define MoveDisplayObjectBy target_0200efac
 #define SetDiagonalSlideOutMotion target_0200f558
 #define ConstructSpriteB target_02011758
@@ -84,21 +85,22 @@
 #define CopyCanvasLayerBuffer target_02012c1c
 #define GetObjectName target_02030f94
 #define GetObjectSize target_02030fec
-#define CallInitializeScenePromptControls target_0203566c
+#define StartSceneBase target_0203566c
 #define LoadSceneExtendedPalettes target_02035b5c
 #define InitializePromptTextLayers target_02038e58
 #define ResetPromptText target_02039548
-#define InitSceneScriptControls target_02039d9c
-#define IsSceneEnabled target_02039dbc
+#define SetUpSceneBalloon target_02039d9c
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define HideControlAndRefresh target_02045e50
 #define SetUpEventProcSprite target_02046ca8
-#define CheckScriptSceneReady target_02046d6c
+#define ResumeTutorialScript target_02046d6c
 #define strcmp target_020ab570
 #define gGraphicsEditAnimation target_021a2c8c
 #define IsGraphicsEditTargetPart target_021e3080
 #define SetSpritePosition_021e30a0 target_021e30a0
 #define LoadGraphicsEditorResourceSet target_021e48c8
 #define RefreshGraphicsCanvasControls target_021ef030
+#define DrawPatternToolIcon target_021efc38
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define RenderColorButtonIcons target_021f20c4
 #define DrawEditedAnimationName target_021f29d0
@@ -119,82 +121,77 @@
 #define LoadRecordFramePart target_021f561c
 #define IsGraphicsEditLocked target_021f5f7c
 /* NAMES END */
-/* ov017 021e02c0: scene init. Started from the machine-generated
-   callback-parameter candidate and corrected against retail disassembly
-   (disasm.txt in this folder). Calls marked "counted as read" pass a value
-   retail only leaves in that register, because the harness input scan
-   treats it as an argument. */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+typedef s32 Unknown;  /* a global or file name whose type is not used here */
+#define FIELD_AT(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-extern "C" M2C_UNK gNoCallback;
-extern "C" M2C_UNK gScreens;
-extern "C" M2C_UNK gSound;
-extern "C" M2C_UNK gPalettes;
-extern "C" M2C_UNK gMainBg1;
-extern "C" M2C_UNK target_021a0b0c;
-extern "C" M2C_UNK target_021a0b20;
-extern "C" M2C_UNK target_021a0b5c;
-extern "C" M2C_UNK gSaveManagerHigh;
-extern "C" M2C_UNK gTutorialScript;
-extern "C" M2C_UNK target_021ff968;
-extern "C" M2C_UNK target_021ffa28;
-extern "C" M2C_UNK target_021ffb28;
-extern "C" M2C_UNK target_021ffc28;
-extern "C" M2C_UNK target_021ffd28;
-extern "C" M2C_UNK target_022007f0;
-extern "C" M2C_UNK target_022007f8;
-extern "C" M2C_UNK target_02200a68;
-extern "C" M2C_UNK target_02200d28;
-extern "C" M2C_UNK target_02202600;
-extern "C" M2C_UNK target_022052c4;
-extern "C" M2C_UNK target_022052d0;
-extern "C" M2C_UNK target_022052e0;
-extern "C" M2C_UNK target_022052ec;
-extern "C" M2C_UNK target_02205318;
-extern "C" M2C_UNK target_02205328;
-extern "C" M2C_UNK target_02205338;
-extern "C" M2C_UNK target_02205344;
-extern "C" M2C_UNK target_02205350;
-extern "C" M2C_UNK target_0220535c;
-extern "C" M2C_UNK target_02205390;
-extern "C" M2C_UNK target_022053a8;
-extern "C" M2C_UNK target_02205438;
-extern "C" M2C_UNK target_02205444;
-extern "C" M2C_UNK target_02205458;
+extern "C" Unknown gNoCallback;
+extern "C" Unknown gScreens;
+extern "C" Unknown gSound;
+extern "C" Unknown gPalettes;
+extern "C" Unknown gMainBg1;
+extern "C" Unknown target_021a0b0c;
+extern "C" Unknown target_021a0b20;
+extern "C" Unknown gSubBg3;
+extern "C" Unknown gSaveManagerHigh;
+extern "C" Unknown gTutorialScript;
+extern "C" Unknown target_021ff968;
+extern "C" Unknown target_021ffa28;
+extern "C" Unknown target_021ffb28;
+extern "C" Unknown target_021ffc28;
+extern "C" Unknown target_021ffd28;
+extern "C" Unknown target_022007f0;
+extern "C" Unknown target_022007f8;
+extern "C" Unknown target_02200a68;
+extern "C" Unknown target_02200d28;
+extern "C" Unknown gPaintScreenCallbacks;
+extern "C" Unknown target_022052c4;  /* Menu/GTG */
+extern "C" Unknown target_022052d0;  /* GTGEB.NCGR.P */
+extern "C" Unknown target_022052e0;  /* GTGEB.NCLR */
+extern "C" Unknown target_022052ec;  /* GTGEO.NCLR */
+extern "C" Unknown target_02205318;  /* GTGEB.NCER.P */
+extern "C" Unknown target_02205328;  /* GTGEB.NANR.P */
+extern "C" Unknown target_02205338;  /* GTGET.NCER */
+extern "C" Unknown target_02205344;  /* GTGET.NANR */
+extern "C" Unknown target_02205350;  /* GTGE1.NCER */
+extern "C" Unknown target_0220535c;  /* GTGE1.NANR */
+extern "C" Unknown target_02205390;  /* GTGEBPaletteIconG.NCGR */
+extern "C" Unknown target_022053a8;  /* GTGEBPaletteIconM.NCGR */
+extern "C" Unknown target_02205438;  /* Menu/Misc */
+extern "C" Unknown target_02205444;  /* MBaseBWindow0.NCGR */
+extern "C" Unknown target_02205458;  /* MBaseOCanvasBg.NCGR.P */
 extern "C" s16 gGraphicsLastTool;
 extern "C" s16 gGraphicsEditColor;
 extern "C" s32 InitCanvasSurface(...);
 extern "C" s32 LoadCanvasCharFileWithFormat(...);
-extern "C" s32 LoadTwoResources(...);
+extern "C" s32 SetRomDirectory(...);
 extern "C" s32 ResetScreenSettings(...);
 extern "C" s32 ApplyDisplaySettings(...);
 extern "C" s32 DestroySoundHandle(...);
 extern "C" s32 PlayMusicOnce(...);
-extern "C" s32 CheckFileExistsWhenIdle(...);
-extern "C" s32 LoadBackgroundDefault(...);
-extern "C" s32 LoadBgPaletteSlot(...);
+extern "C" s32 LoadScreenSoundGroup(...);
+extern "C" s32 LoadPaletteFileForTarget(...);
+extern "C" s32 ClearVramTile(...);
 extern "C" s32 LoadCharacterGraphicsFile(...);
 extern "C" s32 FillTilemapRange(...);
 extern "C" s32 LoadScreenTilemap(...);
 extern "C" s32 ResetBackgroundLayers(...);
 extern "C" s32 ResetAllBackgroundLayers(...);
 extern "C" s32 InitSpriteImage(...);
-extern "C" s32 DoNothing_02009ec8(...);
+extern "C" s32 DestructSpriteImage(...);
 extern "C" s32 UpdateSpriteImageMatrix(...);
 extern "C" s32 ApplyIndexedResourceFrame(...);
 extern "C" s32 SetSpriteAnimationIndex(...);
 extern "C" s32 GetSpriteTileNumber(...);
 extern "C" s32 LoadObjCharFile(...);
-extern "C" s32 LoadAndRegisterPaletteFile(...);
-extern "C" s32 LoadAndRegisterTextureFile(...);
+extern "C" s32 LoadCellBankFile(...);
+extern "C" s32 LoadAnimationBankFile(...);
 extern "C" s32 LoadMessageBank(...);
 extern "C" s32 GetMessageString(...);
 extern "C" s32 DestroyMemberAt20(...);
@@ -202,20 +199,20 @@ extern "C" s32 JumpMotionToEnd(...);
 extern "C" s32 PushShownMotionKeyframe(...);
 extern "C" s32 PushMotionKeyframe(...);
 extern "C" s32 ClearMotion(...);
-extern "C" s32 SeekControlAnimationToEnd(...);
+extern "C" s32 JumpObjectMotionToEnd(...);
 extern "C" s32 SetControlVisibility(...);
 extern "C" s32 SetMotionReverse(...);
 extern "C" s32 MoveDisplayObjectBy(...);
-extern "C" s32 StartSlideInFromLeft(...);
-extern "C" s32 SetScrollY(...);
-extern "C" s32 SetControlOffsetX(...);
-extern "C" s32 SetControlOffsetY(...);
+extern "C" s32 MoveLeftThen(...);
+extern "C" s32 SetSlideOutUp(...);
+extern "C" s32 SetSlideOutRight(...);
+extern "C" s32 SetSlideOutDown(...);
 extern "C" s32 SetDiagonalSlideOutMotion(...);
-extern "C" s32 SetBgScrollY(...);
-extern "C" s32 StartSlideInVertical(...);
-extern "C" s32 SetWidgetPositionY(...);
-extern "C" s32 StartSlideInDiagonal(...);
-extern "C" s32 SetControlOffsetYAndRefresh(...);
+extern "C" s32 SetSlideOutLeft(...);
+extern "C" s32 SetSlideInFromTop(...);
+extern "C" s32 SetSlideInFromBottom(...);
+extern "C" s32 SetSlideInFromBottomLeft(...);
+extern "C" s32 SetSlideInFromLeft(...);
 extern "C" s32 AddDisplayChild(...);
 extern "C" s32 AttachSpriteWidgetToVector(...);
 extern "C" s32 ConstructSpriteB(...);
@@ -230,20 +227,20 @@ extern "C" s32 CopyCanvasLayerBuffer(...);
 extern "C" s32 UploadTileLayer(...);
 extern "C" s32 GetObjectName(...);
 extern "C" s32 GetObjectSize(...);
-extern "C" s32 CallInitializeScenePromptControls(...);
+extern "C" s32 StartSceneBase(...);
 extern "C" s32 LoadSceneExtendedPalettes(...);
 extern "C" s32 DrawSpriteText_0203753c(...);
 extern "C" s32 DrawSpriteText_020375f0(...);
 extern "C" s32 InitializePromptTextLayers(...);
 extern "C" s32 ResetPromptText(...);
 extern "C" s32 SetPromptTextImmediate(...);
-extern "C" s32 HideElementAtD4C(...);
-extern "C" s32 InitSceneSubobjectD4C(...);
-extern "C" s32 InitSceneScriptControls(...);
-extern "C" s32 IsSceneEnabled(...);
+extern "C" s32 SlideHelpTextOut(...);
+extern "C" s32 FinishHelpTextSlide(...);
+extern "C" s32 SetUpSceneBalloon(...);
+extern "C" s32 IsSaveFlag2ClearOrEditLocked(...);
 extern "C" s32 HideControlAndRefresh(...);
 extern "C" s32 SetUpEventProcSprite(...);
-extern "C" s32 CheckScriptSceneReady(...);
+extern "C" s32 ResumeTutorialScript(...);
 extern "C" s32 strcmp(...);
 extern "C" s32 target_020c0b6c;
 extern "C" s32 gBgLayers;
@@ -257,7 +254,7 @@ extern "C" s32 SetSpritePosition_021e30a0(...);
 extern "C" s32 LoadGraphicsEditorResourceSet(...);
 extern "C" s32 ResetGraphicsCanvasForAssetType(...);
 extern "C" s32 RefreshGraphicsCanvasControls(...);
-extern "C" s32 target_021efc38(...);
+extern "C" s32 DrawPatternToolIcon(...);
 extern "C" s32 ClampCanvasScrollAndUpdateArrows(...);
 extern "C" s32 RenderColorButtonIcons(...);
 extern "C" s32 DrawEditedAnimationName(...);
@@ -293,1324 +290,1090 @@ extern "C" s32 target_02203944;
 extern "C" s32 target_02203d04;
 extern "C" s32 target_02204184;
 extern "C" s32 target_02204984;
-extern "C" s32 target_022052f8;
-extern "C" s32 target_02205308;
-extern "C" s32 target_02205368;
-extern "C" s32 target_0220537c;
-extern "C" s32 target_022053c0;
-extern "C" s32 target_022053cc;
-extern "C" s32 target_022053d8;
-extern "C" s32 target_022053ec;
-extern "C" s32 target_02205400;
-extern "C" s32 target_02205414;
-extern "C" s32 target_02205428;
-extern "C" s32 target_02205470;
-extern "C" s32 target_02205484;
-extern "C" s32 target_02205498;
-extern "C" s32 target_022054ac;
-extern "C" s32 target_022054c0;
+extern "C" s32 target_022052f8;  /* GTGEOB.NCGR.P */
+extern "C" s32 target_02205308;  /* GTGEOT.NCGR.P */
+extern "C" s32 target_02205368;  /* GTGEOStampSetM.NCGR */
+extern "C" s32 target_0220537c;  /* GTGEOStampSetG.NCGR */
+extern "C" s32 target_022053c0;  /* GTGE0.NSCR */
+extern "C" s32 target_022053cc;  /* GTGE1.NSCR */
+extern "C" s32 target_022053d8;  /* GTGECanvas0.NSCR */
+extern "C" s32 target_022053ec;  /* GTGECanvas1.NSCR */
+extern "C" s32 target_02205400;  /* GTGECanvas2.NSCR */
+extern "C" s32 target_02205414;  /* GTGECanvas3.NSCR */
+extern "C" s32 target_02205428;  /* GTGEFont.NSCR */
+extern "C" s32 target_02205470;  /* MBaseWindow0.NSCR */
+extern "C" s32 target_02205484;  /* MBaseWindow1.NSCR */
+extern "C" s32 target_02205498;  /* MBaseWindow2.NSCR */
+extern "C" s32 target_022054ac;  /* MBasePoint0.NSCR */
+extern "C" s32 target_022054c0;  /* MBasePoint1.NSCR */
 extern "C" u32 gGraphicsColorPage;
 extern "C" u32 gGraphicsEditObject;
 extern "C" u32 gGraphicsEditTarget;
 extern "C" void *gSaveWriteRecord;
 
-extern "C" void InitScene_021e02c0(void *arg0) {
-    s32 outgoing_c;
-    s32 outgoing_8;
-    s32 outgoing_4;
-    void *outgoing_0;
+#include "wwdiy/graphics_editor.h"
+
+/* The scene's own control at 0x38, which receives the callbacks. The null
+ * test comes from the derived-to-base conversion. */
+#define SET_SCENE_CONTROL(var) \
+    var = scene; \
+    if (scene != NULL) { \
+        var = &editor->vtable38; \
+    }
+
+/* Word `word` of entry `index` of the paint screen's callback table. Taking
+ * 0x70 off the adjustment makes it a callback of the scene's control. */
+#define CALLBACK_WORD(index, word) (((s32 *) &gPaintScreenCallbacks)[(index) * 2 + (word)])
+
+/* The callback at 0x9C of a widget, probably run on a repeat while it is
+ * held (MenuSprite.callback9C in wwdiy/menu_ui.h). */
+#define REPEAT_HANDLER(widget) *(s32 *)&(widget).pad74[0x9C - 0x74]
+#define REPEAT_ADJUST(widget) *(s32 *)&(widget).pad74[0xA0 - 0x74]
+
+/* The game being edited. */
+#define EDITED_GAME FIELD_AT(&gSaveManagerHigh, s32 *, 0xB2C)
+
+/* OAM priority: bits 10-11 of GraphicsWidget.imageTile. */
+#define SET_PRIORITY(attr, priority) attr = (u16) ((attr & ~0xC00) | (priority) << 10)
+
+/* A keyframe of the hint text (fontWidgets[FONT_HINT_TEXT]); the arguments
+ * on the stack go through variables. Curves: 0 hold, 1 linear, 2 ease in, 4
+ * ease out; flags: 1 shown, 8 counts as an event (MOTION_* of
+ * wwdiy/widget.h, whose globals this file declares in another way). */
+#define HINT_KEY(time, animation, x, y, curve, keyFlags) \
+    stack0 = (void *)(y); \
+    stack4 = curve; \
+    stack8 = keyFlags; \
+    PushMotionKeyframe(((u8 *)hintText) + 0x24, time, animation, x, (s32) stack0, stack4, stack8)
+
+/* The display globals stay words here: with the types of wwdiy/scene.h the
+ * stores compile in another order. SCREEN_WORD offsets are those of
+ * ScreenSettings (0x10 layers, 0x48 and 0x60 the BG2 and BG3 character
+ * bases, 0x114 the window enable bits, 0x118 the blend registers);
+ * BG_VISIBLE is BgLayer.visible of gBgLayers[index]. */
+#define SCREEN_MAIN 0
+#define SCREEN_SUB 1
+#define SCREEN_WORD(screen, offset) (*(s32 *) ((u8 *) &gScreens + (screen) * 0x128 + (offset)))
+#define BG_VISIBLE(index) (*(s8 *) ((u8 *) &gBgLayers + (index) * 0x14 + 0x10))
+/* TutorialScript.file: the tutorial being run, -1 for none. */
+#define TUTORIAL_FILE (*(s32 *) ((u8 *) &gTutorialScript + 0xD0))
+#define EDITOR_OFFSET(member) ((int) &((GraphicsEditor *) 0)->member)
+
+/* The cell and animation banks: spriteParams are those of GTGEB (bottom
+ * screen), these of GTGET (top screen) and GTGE1 (the pictures of an
+ * object's frames). */
+#define TOP_CELLS (*(s32 *) editor->pad24E0)
+#define TOP_ANIMATIONS (*(s32 *) &editor->pad24E0[4])
+#define PICTURE_CELLS (*(s32 *) editor->pad24F0)
+#define PICTURE_ANIMATIONS (*(s32 *) &editor->pad24F0[4])
+
+/* Members of the scene base that GraphicsEditor does not name yet. */
+#define SCENE_WIDGET(offset) ((u8 *) editor + (offset))
+#define editor ((GraphicsEditor *) scene)
+
+/* Sets up the paint screen when the scene opens. In order: the message banks
+ * 0xE and 0xF (and 0x34, 0x35 for a part of a picture), the size of the
+ * edited object, the screen layers, the GTGE* graphics, cells and tilemaps
+ * of Menu/GTG and the window graphics of Menu/Misc; then every button group
+ * and widget list gets its widgets from its layout table, its slide and its
+ * callbacks, and the lists are hung under the scene's control in drawing
+ * order. Comics have their own stamp and palette sheets and a fifth stamp
+ * category. The picture to edit is loaded into the canvases (all four
+ * frames of an object) and the palette orientation is reset. The name shown
+ * is the game's and the object's, the opening notice 0xF009E-0xF00A1 by
+ * what is edited ("This is where you create graphics for the background in
+ * your game."). The tool is the one used last if it is 0-4 (pens, spray,
+ * paintbrush), else the medium pen (1). A game named "Mario Paint" (message
+ * 0xE0022) gets its own music.
+ *
+ * Draft corrected against the retail code. The scene pointer is cast at
+ * each use (a typed parameter compiles differently). Calls marked "counted
+ * as read" pass a value retail only leaves in that register, because the
+ * harness input scan treats it as an argument. */
+extern "C" void InitGraphicsEditorScene(void *scene) {
+    void *control;
+    s32 stackC;
+    s32 stack8;
+    s32 stack4;
+    void *stack0;
     /* Retail keeps these stack objects in one block (sp+0x124 .. sp+0x338);
        one array keeps their relative layout identical. */
     s32 frame[(0x338 - 0x124) / 4];
 #define FRAME(off) (&frame[((off) - 0x124) / 4])
-#define sp124 FRAME(0x124)
-#define sp1C8 FRAME(0x1C8)
-#define sp1EC FRAME(0x1EC)
-#define sp288 FRAME(0x288)
-#define sp290 FRAME(0x290)
-    s32 sp120;
-    s32 sp11C;
-    s32 sp118;
-    s32 sp114;
-    s32 sp110;
-    s32 sp10C;
-    s32 sp108;
-    s32 sp104;
-    s32 sp100;
-    s32 spFC;
-    s32 spF8;
-    s32 spF4;
-    s32 spF0;
-    s32 spEC;
-    s32 spE8;
-    s32 spE4;
-    s32 spE0;
-    s32 spDC;
-    s32 spD8;
-    s32 spD4;
-    s32 spD0;
-    s32 spCC;
-    s32 spC8;
-    s32 spC4;
-    s32 spC0;
-    s32 spBC;
-    s32 spB8;
-    s32 spB4;
-    s32 spB0;
-    s32 spAC;
-    s32 spA8;
-    s32 spA4;
-    s32 spA0;
-    s32 sp9C;
-    s32 sp98;
-    s32 sp94;
-    s32 sp90;
-    s32 sp8C;
-    s32 sp88;
-    s32 sp84;
-    s32 sp80;
-    s32 sp7C;
-    s32 sp78;
-    s32 sp74;
-    void *sp70;
-    void *sp6C;
-    s32 sp68;
-    s32 sp64;
-    s32 sp60;
-    void *sp5C;
-    void *sp58;
-    void *sp54;
-    u32 sp50;
-    void *sp4C;
-    void *sp48;
-    void *sp44;
-    void *sp40;
-    void *sp3C;
-    void *sp38;
-    void *sp34;
-    void *sp30;
-    void *sp2C;
-    void *sp28;
-    void *sp24;
-    void *sp20;
-    void *sp1C;
-    void *sp18;
-    void *sp14;
-    void *sp10;
-    M2C_UNK *var_r1_3;
-    s16 temp_r0_15;
-    s16 var_r8_4;
-    s16 var_r8_5;
-    s32 *var_r1_2;
-    s32 temp_r0;
-    s32 temp_r0_10;
-    s32 temp_r0_12;
-    s32 temp_r0_2;
-    s32 temp_r0_5;
-    s32 temp_r10_3;
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r2;
-    s32 temp_r2_2;
-    s32 temp_r2_3;
-    s32 temp_r3_2;
-    s32 temp_r4;
-    s32 temp_r4_3;
-    s32 temp_r4_4;
-    s32 temp_r4_5;
-    s32 temp_r6;
-    s32 temp_r6_2;
-    s32 temp_r6_3;
-    s32 temp_r6_4;
-    s32 temp_r6_5;
-    s32 temp_r6_6;
-    s32 temp_r7_3;
-    s32 temp_r7_4;
-    s32 temp_r8_2;
-    s32 var_r1;
-    s32 var_r1_18;
-    s32 var_r1_19;
-    s32 var_r1_21;
-    s32 var_r1_22;
-    s32 var_r1_7;
-    s32 var_r2;
-    s32 var_r2_4;
-    s32 var_r2_7;
-    s32 var_r4;
-    s32 var_r4_2;
-    s32 var_r4_3;
-    s32 var_r5;
-    s32 var_r6;
-    s32 var_r7;
-    s32 var_r7_2;
-    s32 var_r7_3;
-    s32 var_r8;
-    s32 var_r8_2;
-    s32 var_r8_3;
-    s8 var_r6_2;
-    u32 temp_r0_13;
-    u32 temp_r1_4;
-    u32 temp_r1_5;
-    u8 *temp_r1_6;
-    u8 var_r1_20;
-    void **temp_r0_3;
-    void **temp_r0_4;
-    void *temp_r0_11;
-    void *temp_r0_14;
-    void *temp_r0_6;
-    void *temp_r0_7;
-    void *temp_r0_8;
-    void *temp_r0_9;
-    void *temp_r10;
-    void *temp_r10_2;
-    void *temp_r11;
-    void *temp_r11_2;
-    void *temp_r1_3;
-    void *temp_r3;
-    void *temp_r4_2;
-    void *temp_r5;
-    void *temp_r5_2;
-    void *temp_r7;
-    void *temp_r7_2;
-    void *temp_r7_5;
-    void *temp_r7_6;
-    void *temp_r7_7;
-    void *temp_r8;
-    void *var_r0;
-    void *var_r0_10;
-    void *var_r0_11;
-    void *var_r0_12;
-    void *var_r0_13;
-    void *var_r0_14;
-    void *var_r0_15;
-    void *var_r0_16;
-    void *var_r0_2;
-    void *var_r0_3;
-    void *var_r0_4;
-    void *var_r0_5;
-    void *var_r0_6;
-    void *var_r0_7;
-    void *var_r0_8;
-    void *var_r0_9;
-    void *var_r1_10;
-    void *var_r1_11;
-    void *var_r1_12;
-    void *var_r1_13;
-    void *var_r1_14;
-    void *var_r1_15;
-    void *var_r1_16;
-    void *var_r1_17;
-    void *var_r1_4;
-    void *var_r1_5;
-    void *var_r1_6;
-    void *var_r1_8;
-    void *var_r1_9;
-    void *var_r2_2;
-    void *var_r2_3;
-    void *var_r2_5;
-    void *var_r2_6;
-    void *var_r3;
-    void *var_r3_2;
-    void *var_r3_3;
-    void *var_r5_2;
+#define pictureCells FRAME(0x124)
+#define cursorSprite FRAME(0x1C8)
+#define cursorMotion FRAME(0x1EC)
+#define cursorSound FRAME(0x288)
+#define cursorImage FRAME(0x290)
+    s32 toolAdjust;
+    s32 toolHandler;
+    s32 shapeAdjust;
+    s32 shapeHandler;
+    s32 stampAdjust;
+    s32 stampHandler;
+    s32 textAdjust;
+    s32 textHandler;
+    s32 selectionAdjust;
+    s32 selectionHandler;
+    s32 eraserAdjust;
+    s32 eraserHandler;
+    s32 colorAdjust;
+    s32 colorHandler;
+    s32 itemAdjust;
+    s32 itemHandler;
+    s32 slideAdjust;
+    s32 slideHandler;
+    s32 numberEngineOffset;
+    s32 numberYOffset;
+    void *objectSizeBase;
+    void *playerListBase;
+    s32 pictureEngineOffset;
+    s32 edgeEngineOffset;
+    s32 markEngineOffset;
+    void *framePanelBase;
+    void *animationPanelBase;
+    void *playerNumbers;
+    u32 iconY;
+    void *playerIcons;
+    void *playerEdges;
+    void *playerPictures;
+    void *playerBacks;
+    void *frameMarks;
+    void *frameEdges;
+    void *framePictures;
+    void *frameBacks;
+    void *pickerMarks;
+    void *slotPictures;
+    void *slotBacks;
+    void *slotBackCopy;
+    void *slotPictureCopy;
+    void *frameBackCopy;
+    void *framePictureCopy;
+    void *playerIconCopy;
+    Unknown *paletteFile;
+    s16 chosenTool;
+    s16 engine;
+    s16 frameIndex;
+    s32 *stampFile;
+    s32 isPart;
+    s32 animationBank;
+    s32 adjustTextEnd;
+    s32 stampTile;
+    s32 adjustStepForward;
+    s32 playerListOffset;
+    s32 adjust27;
+    s32 adjustSlot;
+    s32 adjust19;
+    s32 adjust20;
+    s32 adjust26;
+    s32 adjustText;
+    s32 adjustStepBack;
+    s32 adjustName;
+    s32 adjustCursor;
+    s32 adjustHighlight;
+    s32 colorOffset;
+    s32 pageItemOffset;
+    s32 nameWidgetOffset;
+    s32 sweepOffset;
+    s32 playerOffset;
+    s32 playerOffset2;
+    s32 label;
+    s32 slotOffset;
+    s32 listOffset;
+    s32 bgWord198;
+    s32 isComic4;
+    s32 isComicPanel;
+    s32 musicGroup;
+    s32 music;
+    s32 isComic2;
+    s32 isComic;
+    s32 isComic3;
+    s32 canvasFrame;
+    s32 tool;
+    s32 showName;
+    s32 ownRows;
+    s32 sweep;
+    s32 nameLabel;
+    s32 frameWidget;
+    s32 number;
+    s32 layerFrame;
+    s32 color;
+    s32 pageItem;
+    s32 nameWidget;
+    s8 slot;
+    u32 colorRows;
+    u32 width;
+    u32 height;
+    u8 *secretTitle;
+    u8 isSecretTitle;
+    void **colorButton;
+    void **pageItemButton;
+    void *playerIcon;
+    void *canvasFrameBase;
+    void *slotBack;
+    void *slotPicture;
+    void *frameBack;
+    void *framePicture;
+    void *frameSlots;
+    void *playerBack;
+    void *slotEdges;
+    void *playerPicture;
+    void *clip;
+    void *slotList;
+    void *hintText;
+    void *slotLists;
+    void *playerFrames;
+    void *colorButtons;
+    void *pageItemButtons;
+    void *pickerWidgets;
+    void *sweepWidget;
+    void *playerBase;
+    void *slotBase;
 
-    CallInitializeScenePromptControls();
+    StartSceneBase();
     LoadMessageBank(&gMessageBank, 0xE);
     LoadMessageBank(&gMessageBank, 0xF);
-    temp_r0 = IsGraphicsEditTargetPart();
-    if (temp_r0 != 0) {
+    isPart = IsGraphicsEditTargetPart();
+    if (isPart != 0) {
         LoadMessageBank(&gMessageBank, 0x34);
         LoadMessageBank(&gMessageBank, 0x35);
     }
-    if ((gGraphicsEditTarget != 1) && (gGraphicsEditTarget != 4)) {
-
-    } else {
-        M2C_FIELD(arg0, s32 *, 0x1CD90) = GetObjectSize(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C), gGraphicsEditObject);
+    if ((gGraphicsEditTarget == GRAPHICS_EDIT_OBJECT) || (gGraphicsEditTarget == GRAPHICS_EDIT_OBJECT_PART)) {
+        editor->objectSize = GetObjectSize(EDITED_GAME, gGraphicsEditObject);
     }
-    M2C_FIELD(arg0, s8 *, 0x24C4) = 0;
-    if (M2C_FIELD(&gTutorialScript, s32 *, 0xD0) == 0x43) {
-        M2C_FIELD(arg0, s8 *, 0x1CDCF) = 1;
+    *(s8 *)&editor->editorPanelOpen = 0;
+    if (TUTORIAL_FILE == 0x43) {
+        *(s8 *)&editor->flag1CDCF = 1;  /* the tutorial file 0x43 */
     }
     ResetScreenSettings(&gScreens);
-    M2C_FIELD(&gScreens, s32 *, 0x10) = 0x1B;
-    var_r1 = 3;
-    M2C_FIELD(&gScreens, s32 *, 4) = 3;
-    M2C_FIELD(&gScreens, s32 *, 0x130) = 3;
-    M2C_FIELD(&gScreens, s32 *, 0x60) = 5;
-    M2C_FIELD(&gScreens, s32 *, 0x158) = 3;
-    M2C_FIELD(&gScreens, s32 *, 0x170) = 3;
-    M2C_FIELD(&gScreens, s32 *, 0x188) = 5;
-    M2C_FIELD(&gScreens, s32 *, 0x240) = 1;
-    M2C_FIELD(&gScreens, s32 *, 0x244) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x248) = 0x1F;
-    M2C_FIELD(&gScreens, s32 *, 0x24C) = 0xC;
-    M2C_FIELD(&gScreens, s32 *, 0x250) = 3;
-    M2C_FIELD(&gScreens, s32 *, 0x68) = 2;
-    M2C_FIELD(&gScreens, s32 *, 0x70) = 2;
-    if (gGraphicsEditTarget != 1) {
-        var_r1 = 1;
+    SCREEN_WORD(SCREEN_MAIN, 0x10) = 0x1B;
+    bgWord198 = 3;
+    SCREEN_WORD(SCREEN_MAIN, 0x04) = 3;
+    SCREEN_WORD(SCREEN_SUB, 0x08) = 3;
+    SCREEN_WORD(SCREEN_MAIN, 0x60) = 5;
+    SCREEN_WORD(SCREEN_SUB, 0x30) = 3;
+    SCREEN_WORD(SCREEN_SUB, 0x48) = 3;
+    SCREEN_WORD(SCREEN_SUB, 0x60) = 5;
+    SCREEN_WORD(SCREEN_SUB, 0x118) = 1;
+    SCREEN_WORD(SCREEN_SUB, 0x11c) = 0;
+    SCREEN_WORD(SCREEN_SUB, 0x120) = 0x1F;
+    SCREEN_WORD(SCREEN_SUB, 0x124) = 0xC;
+    SCREEN_WORD(SCREEN_SUB, 0x128) = 3;
+    SCREEN_WORD(SCREEN_MAIN, 0x68) = 2;
+    SCREEN_WORD(SCREEN_MAIN, 0x70) = 2;
+    if (gGraphicsEditTarget != GRAPHICS_EDIT_OBJECT) {
+        bgWord198 = 1;
     }
-    M2C_FIELD(&gScreens, s32 *, 0x198) = var_r1;
+    SCREEN_WORD(SCREEN_SUB, 0x70) = bgWord198;
     ApplyDisplaySettings();
     ResetBackgroundLayers((s32) &gBgLayers);
     ResetAllBackgroundLayers(&gBgLayers);
-    LoadTwoResources((s32) &target_022052c4);
+    SetRomDirectory((s32) &target_022052c4);
     LoadCharacterGraphicsFile(0x34, (s32) &target_022052d0, 0, 1);
-    LoadBackgroundDefault((s32) &gPalettes, 0x34, (s32) &target_022052e0, 0);
-    LoadBackgroundDefault((s32) &gPalettes, 0x38, (s32) &target_022052ec, 0);
+    LoadPaletteFileForTarget((s32) &gPalettes, 0x34, (s32) &target_022052e0, 0);
+    LoadPaletteFileForTarget((s32) &gPalettes, 0x38, (s32) &target_022052ec, 0);
     LoadObjCharFile(0x10, &target_022052f8, 0, 1);
     LoadObjCharFile(0x20, &target_02205308, 0, 1);
-    M2C_FIELD(arg0, s32 *, 0x24C8) = LoadAndRegisterPaletteFile((s32) (((u8 *)arg0) + 0x24D0), (s32) &target_02205318, 1);
-    M2C_FIELD(arg0, s32 *, 0x24CC) = LoadAndRegisterTextureFile((s32) (((u8 *)arg0) + 0x24D4), (s32) &target_02205328, 1);
-    M2C_FIELD(arg0, s32 *, 0x24D8) = LoadAndRegisterPaletteFile((s32) (((u8 *)arg0) + 0x24E0), (s32) &target_02205338, 0);
-    M2C_FIELD(arg0, s32 *, 0x24DC) = LoadAndRegisterTextureFile((s32) (((u8 *)arg0) + 0x24E4), (s32) &target_02205344, 0);
-    M2C_FIELD(arg0, s32 *, 0x24E8) = LoadAndRegisterPaletteFile((s32) (((u8 *)arg0) + 0x24F0), (s32) &target_02205350, 0);
-    M2C_FIELD(arg0, s32 *, 0x24EC) = LoadAndRegisterTextureFile((s32) (((u8 *)arg0) + 0x24F4), (s32) &target_0220535c, 0);
-    ConstructSpriteB((s32) sp1C8);
-    SetSpriteAnimParams(sp1C8, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-    SetSpriteAnimationIndex(sp290, 0x12C);
-    temp_r0_2 = GetSpriteTileNumber(sp290);
-    var_r2 = 1;
-    if ((gGraphicsEditTarget != 2) && (gGraphicsEditTarget != 5)) {
-        var_r2 = 0;
+    *(s32 *)&editor->heap24C8 = LoadCellBankFile((s32) editor->spriteParams, (s32) &target_02205318, 1);
+    *(s32 *)&editor->heap24CC = LoadAnimationBankFile((s32) &editor->spriteParams[1], (s32) &target_02205328, 1);
+    *(s32 *)&editor->heap24D8 = LoadCellBankFile((s32) editor->pad24E0, (s32) &target_02205338, 0);
+    *(s32 *)&editor->heap24DC = LoadAnimationBankFile((s32) &editor->pad24E0[4], (s32) &target_02205344, 0);
+    *(s32 *)&editor->heap24E8 = LoadCellBankFile((s32) editor->pad24F0, (s32) &target_02205350, 0);
+    *(s32 *)&editor->heap24EC = LoadAnimationBankFile((s32) &editor->pad24F0[4], (s32) &target_0220535c, 0);
+    ConstructSpriteB((s32) cursorSprite);
+    SetSpriteAnimParams(cursorSprite, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SetSpriteAnimationIndex(cursorImage, 0x12C);
+    stampTile = GetSpriteTileNumber(cursorImage);
+    isComic = 1;
+    if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
+        isComic = 0;
     }
-    if (var_r2 != 0) {
-        var_r1_2 = &target_02205368;
+    if (isComic != 0) {
+        stampFile = &target_02205368;
     } else {
-        var_r1_2 = &target_0220537c;
+        stampFile = &target_0220537c;
     }
-    LoadObjCharFile(0x10, var_r1_2, temp_r0_2 << 7, 0);
-    DoNothing_02009ec8();
-    DestroySoundHandle((s32) sp288);
-    DestroyMemberAt20((s32) sp1EC);
-    M2C_FIELD(&gBgLayers, s8 *, 0x10) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x24) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x60) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x74) = 1;
-    M2C_FIELD(&gBgLayers, s8 *, 0x88) = 1;
+    LoadObjCharFile(0x10, stampFile, stampTile << 7, 0);
+    DestructSpriteImage();
+    DestroySoundHandle((s32) cursorSound);
+    DestroyMemberAt20((s32) cursorMotion);
+    BG_VISIBLE(0) = 1;
+    BG_VISIBLE(1) = 1;
+    BG_VISIBLE(4) = 1;
+    BG_VISIBLE(5) = 1;
+    BG_VISIBLE(6) = 1;
     FillTilemapRange(&gMainBg1, 0U);
     FillTilemapRange(&target_021a0b0c, 0U);
     FillTilemapRange(&target_021a0b20, 0U);
-    FillTilemapRange(&target_021a0b5c, 0U);
-    if (gGraphicsEditTarget != 2) {
-        var_r1_3 = &target_02205390;
+    FillTilemapRange(&gSubBg3, 0U);
+    if (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) {
+        paletteFile = &target_02205390;
     } else {
-        var_r1_3 = &target_022053a8;
+        paletteFile = &target_022053a8;
     }
-    LoadCanvasCharFileWithFormat(((u8 *)arg0) + 0x2524, (s32) var_r1_3, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2A4C, &target_022053c0, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2A74, &target_022053cc, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2A9C, &target_022053d8, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2AB0, &target_022053ec, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2AC4, &target_02205400, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2AD8, &target_02205414, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2B28, &target_02205428, 0, 0);
+    LoadCanvasCharFileWithFormat(editor->images2524, (s32) paletteFile, 0, 0);
+    LoadScreenTilemap(editor->tilemaps, &target_022053c0, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[2], &target_022053cc, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[4], &target_022053d8, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[5], &target_022053ec, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[6], &target_02205400, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[7], &target_02205414, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[11], &target_02205428, 0, 0);
     LoadSceneExtendedPalettes();
-    LoadGraphicsEditorResourceSet(arg0);
-    LoadTwoResources((s32) &target_02205438);
-    LoadCanvasCharFileWithFormat(((u8 *)arg0) + 0x25C4, (s32) &target_02205444, 0, 0);
-    LoadCanvasCharFileWithFormat(((u8 *)arg0) + 0x25EC, (s32) &target_02205458, 0, 1);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2AEC, &target_02205470, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2B00, &target_02205484, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2B14, &target_02205498, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2B3C, &target_022054ac, 0, 0);
-    LoadScreenTilemap(((u8 *)arg0) + 0x2B50, &target_022054c0, 0, 0);
-    var_r0 = arg0;
-    if (arg0 != NULL) {
-        var_r0 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AddRadioButtonArray(((u8 *)arg0) + 0x2B8C, ((u8 *)arg0) + 0x2C74, &target_022007e8, 0xA, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_2 = arg0;
-    if (arg0 != NULL) {
-        var_r0_2 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_2;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AddRadioButtonArray(((u8 *)arg0) + 0x3AFC, ((u8 *)arg0) + 0x3BE4, &target_02200368, 9, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_3 = arg0;
-    if (arg0 != NULL) {
-        var_r0_3 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_3;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AddRadioButtonArray(((u8 *)arg0) + 0x48F8, ((u8 *)arg0) + 0x49E0, &target_021ffe28, 5, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_4 = arg0;
-    if (arg0 != NULL) {
-        var_r0_4 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_4;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AddRadioButtonArray(((u8 *)arg0) + 0x5124, ((u8 *)arg0) + 0x520C, &target_021fff68, 5, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_5 = arg0;
-    if (arg0 != NULL) {
-        var_r0_5 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_5;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AddRadioButtonArray(((u8 *)arg0) + 0x5950, ((u8 *)arg0) + 0x5A38, &target_021ff9a8, 2, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_6 = arg0;
-    if (arg0 != NULL) {
-        var_r0_6 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_6;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AddRadioButtonArray(((u8 *)arg0) + 0x5D20, ((u8 *)arg0) + 0x5E08, &target_022000a8, 5, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_7 = arg0;
-    if (arg0 != NULL) {
-        var_r0_7 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_7;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0x8E50, ((u8 *)arg0) + 0x8F28, &target_02204184, 0x20, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_8 = arg0;
-    if (arg0 != NULL) {
-        var_r0_8 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_8;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0xBD28, ((u8 *)arg0) + 0xBE00, &target_02203d04, 0x12, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_9 = arg0;
-    if (arg0 != NULL) {
-        var_r0_9 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_9;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24E0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24E4);
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0xD7E0, ((u8 *)arg0) + 0xD8B8, &target_022005a8, 9, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_10 = arg0;
-    if (arg0 != NULL) {
-        var_r0_10 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_10;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24E0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24E4);
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0xE5A8, ((u8 *)arg0) + 0xE680, &target_022001e8, 6, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_11 = arg0;
-    if (arg0 != NULL) {
-        var_r0_11 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_11;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0x115D8, ((u8 *)arg0) + 0x116B0, &target_0220328c, 3, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_12 = arg0;
-    if (arg0 != NULL) {
-        var_r0_12 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_12;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0x11B00, ((u8 *)arg0) + 0x11BD8, &target_02203944, 0xF, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_13 = arg0;
-    if (arg0 != NULL) {
-        var_r0_13 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_13;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0x13168, ((u8 *)arg0) + 0x13240, &target_02203704, 9, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_14 = arg0;
-    if (arg0 != NULL) {
-        var_r0_14 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_14;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0x13F30, ((u8 *)arg0) + 0x14008, &target_02203544, 7, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
-    var_r0_15 = arg0;
-    if (arg0 != NULL) {
-        var_r0_15 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = var_r0_15;
-    outgoing_4 = M2C_FIELD(arg0, s32 *, 0x24D0);
-    outgoing_8 = M2C_FIELD(arg0, s32 *, 0x24D4);
-    var_r4 = 0;
-    outgoing_c = 0;
-    AttachSpriteWidgetToVector(((u8 *)arg0) + 0x14A18, ((u8 *)arg0) + 0x14AF0, &target_02204984, 0x25, outgoing_0, outgoing_4, outgoing_8, outgoing_c);
+    LoadGraphicsEditorResourceSet(scene);
+    SetRomDirectory((s32) &target_02205438);
+    LoadCanvasCharFileWithFormat(editor->promptImages, (s32) &target_02205444, 0, 0);
+    LoadCanvasCharFileWithFormat(&editor->promptImages[1], (s32) &target_02205458, 0, 1);
+    LoadScreenTilemap(&editor->tilemaps[8], &target_02205470, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[9], &target_02205484, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[10], &target_02205498, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[12], &target_022054ac, 0, 0);
+    LoadScreenTilemap(&editor->tilemaps[13], &target_022054c0, 0, 0);
+    SET_SCENE_CONTROL(control);
+    AddRadioButtonArray(&editor->toolGroup, editor->toolButtons, &target_022007e8, 0xA, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AddRadioButtonArray(&editor->shapeGroup, editor->shapeButtons, &target_02200368, 9, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AddRadioButtonArray(&editor->stampCategoryGroup, editor->stampCategoryButtons, &target_021ffe28, 5, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AddRadioButtonArray(&editor->textOptionGroup, editor->textOptionButtons, &target_021fff68, 5, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AddRadioButtonArray(&editor->selectionOptionGroup, editor->selectionOptionButtons, &target_021ff9a8, 2, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AddRadioButtonArray(&editor->tool9OptionGroup, editor->tool9OptionButtons, &target_022000a8, 5, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AttachSpriteWidgetToVector(&editor->buttonList, editor->buttons, &target_02204184, 0x20, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AttachSpriteWidgetToVector(&editor->frameList, editor->frameWidgets, &target_02203d04, 0x12, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AttachSpriteWidgetToVector(&editor->toolPanelList, editor->toolPanel, &target_022005a8, 9, control, TOP_CELLS, TOP_ANIMATIONS, 0);
+    SET_SCENE_CONTROL(control);
+    AttachSpriteWidgetToVector(&editor->slidePanel, editor->slideWidgets, &target_022001e8, 6, control, TOP_CELLS, TOP_ANIMATIONS, 0);
+    SET_SCENE_CONTROL(control);
+    AttachSpriteWidgetToVector(&editor->subPanelList, editor->subPanelWidgets, &target_0220328c, 3, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AttachSpriteWidgetToVector(&editor->textColorList, editor->textColorWidgets, &target_02203944, 0xF, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AttachSpriteWidgetToVector(&editor->fontList, editor->fontWidgets, &target_02203704, 9, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    AttachSpriteWidgetToVector(&editor->speedList, editor->speedWidgets, &target_02203544, 7, control, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SET_SCENE_CONTROL(control);
+    tool = 0;
+    stackC = 0;
+    AttachSpriteWidgetToVector(&editor->pickerList, editor->pickerWidgets, &target_02204984, 0x25, control, editor->spriteParams[0], editor->spriteParams[1], stackC);
     do {
-        SetControlOffsetY((void *) ((var_r4 * 0x174) + (s32) (((u8 *)arg0) + 0x2C74)), 0x20);
-        var_r4 += 1;
-    } while (var_r4 < 0xA);
-    var_r1_4 = arg0;
-    sp120 = M2C_FIELD(&target_02202600, s32 *, 0x3CC) - 0x70;
-    sp11C = M2C_FIELD(&target_02202600, s32 *, 0x3C8);
-    if (arg0 != NULL) {
-        var_r1_4 = ((u8 *)arg0) + 0x38;
+        SetSlideOutDown((void *) ((tool * sizeof(GraphicsButton)) + (s32) editor->toolButtons), 0x20);
+        tool += 1;
+    } while (tool < 0xA);
+    toolAdjust = CALLBACK_WORD(121, 1) - 0x70;
+    toolHandler = CALLBACK_WORD(121, 0);
+    SET_SCENE_CONTROL(control);
+    SetRadioChangeHandler(&editor->toolGroup, control, toolHandler, toolAdjust);
+    SetSlideOutDown(&editor->toolGroup, 0x20);
+    shapeAdjust = CALLBACK_WORD(29, 1) - 0x70;
+    shapeHandler = CALLBACK_WORD(29, 0);
+    SET_SCENE_CONTROL(control);
+    SetRadioChangeHandler(&editor->shapeGroup, control, shapeHandler, shapeAdjust);
+    SetSlideInFromBottom((s32) &editor->shapeGroup, 0x20);
+    stampAdjust = CALLBACK_WORD(32, 1) - 0x70;
+    stampHandler = CALLBACK_WORD(32, 0);
+    SET_SCENE_CONTROL(control);
+    SetRadioChangeHandler(&editor->stampCategoryGroup, control, stampHandler, stampAdjust);
+    SetSlideInFromBottom((s32) &editor->stampCategoryGroup, 0x20);
+    isComic2 = 1;
+    if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
+        isComic2 = 0;
     }
-    SetRadioChangeHandler(((u8 *)arg0) + 0x2B8C, var_r1_4, sp11C, sp120);
-    SetControlOffsetY(((u8 *)arg0) + 0x2B8C, 0x20);
-    var_r1_5 = arg0;
-    sp118 = M2C_FIELD(&target_02202600, s32 *, 0xEC) - 0x70;
-    sp114 = M2C_FIELD(&target_02202600, s32 *, 0xE8);
-    if (arg0 != NULL) {
-        var_r1_5 = ((u8 *)arg0) + 0x38;
-    }
-    SetRadioChangeHandler(((u8 *)arg0) + 0x3AFC, var_r1_5, sp114, sp118);
-    SetWidgetPositionY((s32) (((u8 *)arg0) + 0x3AFC), 0x20);
-    var_r1_6 = arg0;
-    sp110 = M2C_FIELD(&target_02202600, s32 *, 0x104) - 0x70;
-    sp10C = M2C_FIELD(&target_02202600, s32 *, 0x100);
-    if (arg0 != NULL) {
-        var_r1_6 = ((u8 *)arg0) + 0x38;
-    }
-    SetRadioChangeHandler(((u8 *)arg0) + 0x48F8, var_r1_6, sp10C, sp110);
-    SetWidgetPositionY((s32) (((u8 *)arg0) + 0x48F8), 0x20);
-    var_r1_7 = 1;
-    if ((gGraphicsEditTarget != 2) && (gGraphicsEditTarget != 5)) {
-        var_r1_7 = 0;
-    }
-    SetControlVisibility(((u8 *)arg0) + 0x4FB0, var_r1_7);
-    var_r1_8 = arg0;
-    sp108 = M2C_FIELD(&target_02202600, s32 *, 0x40C) - 0x70;
-    sp104 = M2C_FIELD(&target_02202600, s32 *, 0x408);
-    if (arg0 != NULL) {
-        var_r1_8 = ((u8 *)arg0) + 0x38;
-    }
-    SetRadioChangeHandler(((u8 *)arg0) + 0x5124, var_r1_8, sp104, sp108);
-    SetWidgetPositionY((s32) (((u8 *)arg0) + 0x5124), 0x20);
-    var_r1_9 = arg0;
-    spFC = M2C_FIELD(&target_02202600, s32 *, 0x380);
-    sp100 = M2C_FIELD(&target_02202600, s32 *, 0x384) - 0x70;
-    if (arg0 != NULL) {
-        var_r1_9 = ((u8 *)arg0) + 0x38;
-    }
-    SetRadioChangeHandler(((u8 *)arg0) + 0x5950, var_r1_9, spFC, sp100);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x5950), 0x20);
-    SetScrollY(((u8 *)arg0) + 0x5A38, 0x20);
-    SetScrollY(((u8 *)arg0) + 0x5BAC, 0x20);
-    var_r1_10 = arg0;
-    spF8 = M2C_FIELD(&target_02202600, s32 *, 0x35C) - 0x70;
-    spF4 = M2C_FIELD(&target_02202600, s32 *, 0x358);
-    if (arg0 != NULL) {
-        var_r1_10 = ((u8 *)arg0) + 0x38;
-    }
-    SetRadioChangeHandler(((u8 *)arg0) + 0x5D20, var_r1_10, spF4, spF8);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x5D20), 0x20);
-    var_r8 = 0;
-    temp_r7 = ((u8 *)arg0) + 0x6634;
+    SetControlVisibility(&editor->stampCategoryButtons[4], isComic2);
+    textAdjust = CALLBACK_WORD(129, 1) - 0x70;
+    textHandler = CALLBACK_WORD(129, 0);
+    SET_SCENE_CONTROL(control);
+    SetRadioChangeHandler(&editor->textOptionGroup, control, textHandler, textAdjust);
+    SetSlideInFromBottom((s32) &editor->textOptionGroup, 0x20);
+    selectionHandler = CALLBACK_WORD(112, 0);
+    selectionAdjust = CALLBACK_WORD(112, 1) - 0x70;
+    SET_SCENE_CONTROL(control);
+    SetRadioChangeHandler(&editor->selectionOptionGroup, control, selectionHandler, selectionAdjust);
+    SetSlideInFromTop((s32) &editor->selectionOptionGroup, 0x20);
+    SetSlideOutUp(editor->selectionOptionButtons, 0x20);
+    SetSlideOutUp(&editor->selectionOptionButtons[1], 0x20);
+    eraserAdjust = CALLBACK_WORD(107, 1) - 0x70;
+    eraserHandler = CALLBACK_WORD(107, 0);
+    SET_SCENE_CONTROL(control);
+    SetRadioChangeHandler(&editor->tool9OptionGroup, control, eraserHandler, eraserAdjust);
+    SetSlideInFromTop((s32) &editor->tool9OptionGroup, 0x20);
+    color = 0;
+    colorButtons = editor->colorButtons;
     do {
-        SetSpriteAnimParams((void *) ((var_r8 * 0x174) + (s32) temp_r7), M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        temp_r6 = var_r8 * 0x174;
-        temp_r0_3 = (void **)(((u8 *)temp_r7) + temp_r6);
-        var_r2_2 = arg0;
-        if (arg0 != NULL) {
-            var_r2_2 = ((u8 *)arg0) + 0x38;
-        }
-        M2C_FIELD(*temp_r0_3, M2C_UNK (**)(void **, void *, void *), 0x38)(temp_r0_3, (u8 *)&target_02200d28 + (var_r8 << 6), var_r2_2);
-        outgoing_0 = 0;
-        AddRadioButton((s32) (((u8 *)arg0) + 0x654C), ((u8 *)temp_r7) + temp_r6, (s32 *)1, 1, (u8) outgoing_0);
-        var_r8 += 1;
-    } while (var_r8 < 0xE);
-    var_r1_11 = arg0;
-    spF0 = M2C_FIELD(&target_02202600, s32 *, 0x354) - 0x70;
-    spEC = M2C_FIELD(&target_02202600, s32 *, 0x350);
-    if (arg0 != NULL) {
-        var_r1_11 = ((u8 *)arg0) + 0x38;
-    }
-    SetRadioChangeHandler(((u8 *)arg0) + 0x654C, var_r1_11, spEC, spF0);
-    M2C_FIELD(arg0, s8 *, 0x6626) = 1;
-    M2C_FIELD(arg0, s16 *, 0x6560) = 0x80;
-    M2C_FIELD(arg0, s16 *, 0x6562) = 0x10;
-    M2C_FIELD(arg0, s16 *, 0x6566) = 0x72;
-    M2C_FIELD(arg0, s16 *, 0x6568) = 0xA;
-    SetScrollY(((u8 *)arg0) + 0x654C, 0x20);
-    SetSpriteAnimParams(((u8 *)arg0) + 0x7A8C, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-    SetSpriteAnimationIndex(((u8 *)arg0) + 0x7B54, 0x6C);
-    SetScrollY(((u8 *)arg0) + 0x7A8C, 0x20);
-    var_r8_2 = 0;
-    temp_r7_2 = ((u8 *)arg0) + 0x7CE4;
+        SetSpriteAnimParams((void *) ((color * sizeof(GraphicsButton)) + (s32) colorButtons), editor->spriteParams[0], editor->spriteParams[1], 0);
+        colorOffset = color * sizeof(GraphicsButton);
+        colorButton = (void **)(((u8 *)colorButtons) + colorOffset);
+        SET_SCENE_CONTROL(control);
+        FIELD_AT(*colorButton, Unknown (**)(void **, void *, void *), 0x38)(colorButton, (u8 *)&target_02200d28 + (color << 6), control);
+        stack0 = 0;
+        AddRadioButton((s32) &editor->colorGroup, ((u8 *)colorButtons) + colorOffset, (s32 *)1, 1, (u8) stack0);
+        color += 1;
+    } while (color < 0xE);
+    colorAdjust = CALLBACK_WORD(106, 1) - 0x70;
+    colorHandler = CALLBACK_WORD(106, 0);
+    SET_SCENE_CONTROL(control);
+    SetRadioChangeHandler(&editor->colorGroup, control, colorHandler, colorAdjust);
+    /* the groups as controls: GraphicsWidget names */
+    *(s8 *)&editor->colorGroup.pad[2] = 1;
+    *(s16 *)&editor->colorGroup.head[20] = 0x80;  /* x */
+    *(s16 *)&editor->colorGroup.head[22] = 0x10;  /* y */
+    *(s16 *)&editor->colorGroup.head[26] = 0x72;  /* halfWidth */
+    *(s16 *)&editor->colorGroup.head[28] = 0xA;  /* halfHeight */
+    SetSlideOutUp(&editor->colorGroup, 0x20);
+    SetSpriteAnimParams(&editor->colorMark, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SetSpriteAnimationIndex(editor->colorMark.image, 0x6C);
+    SetSlideOutUp(&editor->colorMark, 0x20);
+    pageItem = 0;
+    pageItemButtons = editor->pageItemButtons;
     do {
-        SetSpriteAnimParams((void *) ((var_r8_2 * 0x174) + (s32) temp_r7_2), M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        temp_r6_2 = var_r8_2 * 0x174;
-        temp_r0_4 = (void **)(((u8 *)temp_r7_2) + temp_r6_2);
-        var_r2_3 = arg0;
-        if (arg0 != NULL) {
-            var_r2_3 = ((u8 *)arg0) + 0x38;
-        }
-        M2C_FIELD(*temp_r0_4, M2C_UNK (**)(void **, void *, void *), 0x38)(temp_r0_4, (u8 *)&target_02200a68 + (var_r8_2 << 6), var_r2_3);
-        outgoing_0 = 0;
-        AddRadioButton((s32) (((u8 *)arg0) + 0x7BFC), ((u8 *)temp_r7_2) + temp_r6_2, (s32 *)1, 1, (u8) outgoing_0);
-        var_r8_2 += 1;
-    } while (var_r8_2 < 0xB);
-    var_r1_12 = arg0;
-    spE8 = M2C_FIELD(&target_02202600, s32 *, 0x34C) - 0x70;
-    spE4 = M2C_FIELD(&target_02202600, s32 *, 0x348);
-    if (arg0 != NULL) {
-        var_r1_12 = ((u8 *)arg0) + 0x38;
+        SetSpriteAnimParams((void *) ((pageItem * sizeof(GraphicsButton)) + (s32) pageItemButtons), editor->spriteParams[0], editor->spriteParams[1], 0);
+        pageItemOffset = pageItem * sizeof(GraphicsButton);
+        pageItemButton = (void **)(((u8 *)pageItemButtons) + pageItemOffset);
+        SET_SCENE_CONTROL(control);
+        FIELD_AT(*pageItemButton, Unknown (**)(void **, void *, void *), 0x38)(pageItemButton, (u8 *)&target_02200a68 + (pageItem << 6), control);
+        stack0 = 0;
+        AddRadioButton((s32) &editor->pageItemGroup, ((u8 *)pageItemButtons) + pageItemOffset, (s32 *)1, 1, (u8) stack0);
+        pageItem += 1;
+    } while (pageItem < 0xB);
+    itemAdjust = CALLBACK_WORD(105, 1) - 0x70;
+    itemHandler = CALLBACK_WORD(105, 0);
+    SET_SCENE_CONTROL(control);
+    SetRadioChangeHandler(&editor->pageItemGroup, control, itemHandler, itemAdjust);
+    *(s8 *)&editor->pageItemGroup.pad[2] = 1;
+    *(s16 *)&editor->pageItemGroup.head[20] = 0x80;  /* x */
+    *(s16 *)&editor->pageItemGroup.head[22] = 0x10;  /* y */
+    *(s16 *)&editor->pageItemGroup.head[26] = 0x72;  /* halfWidth */
+    *(s16 *)&editor->pageItemGroup.head[28] = 0xA;  /* halfHeight */
+    SetSlideInFromTop((s32) &editor->pageItemGroup, 0x20);
+    SetSpriteAnimParams(&editor->pageItemMark, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SetSpriteAnimationIndex(editor->pageItemMark.image, 0x6D);
+    SetSlideInFromTop((s32) &editor->pageItemMark, 0x20);
+    SetSlideInFromBottomLeft((s32) editor->buttons, 0x20);
+    SetDiagonalSlideOutMotion(&editor->buttons[BUTTON_PANEL], 0x20);
+    SetSlideInFromBottomLeft((s32) &editor->buttons[2], 0x20);
+    SetSlideInFromBottomLeft((s32) &editor->buttons[3], 0x20);
+    SetSlideOutLeft((s32) &editor->buttons[21], 0x20);
+    SetSlideInFromLeft((s32) &editor->buttons[5], 0x20);
+    SetSlideInFromLeft((s32) &editor->buttons[24], 0x20);
+    SetSlideOutLeft((s32) &editor->buttons[19], 0x20);
+    SetSlideOutRight(&editor->buttons[20], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[6], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[7], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[8], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[9], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[10], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[11], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[12], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[13], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[14], 0x20);
+    SetSlideInFromTop((s32) &editor->buttons[15], 0x20);
+    SetSlideInFromLeft((s32) &editor->buttons[16], 0x20);
+    SetSlideInFromLeft((s32) &editor->buttons[17], 0x20);
+    SetSlideInFromLeft((s32) &editor->buttons[18], 0x20);
+    adjust19 = CALLBACK_WORD(104, 1) - 0x70;
+    REPEAT_HANDLER(editor->buttons[19]) = CALLBACK_WORD(104, 0);
+    REPEAT_ADJUST(editor->buttons[19]) = adjust19;
+    adjust20 = CALLBACK_WORD(103, 1) - 0x70;
+    REPEAT_HANDLER(editor->buttons[20]) = CALLBACK_WORD(103, 0);
+    REPEAT_ADJUST(editor->buttons[20]) = adjust20;
+    adjust26 = CALLBACK_WORD(102, 1) - 0x70;
+    REPEAT_HANDLER(editor->buttons[26]) = CALLBACK_WORD(102, 0);
+    REPEAT_ADJUST(editor->buttons[26]) = adjust26;
+    adjust27 = CALLBACK_WORD(101, 1) - 0x70;
+    REPEAT_HANDLER(editor->buttons[27]) = CALLBACK_WORD(101, 0);
+    REPEAT_ADJUST(editor->buttons[27]) = adjust27;
+    SetSlideOutRight(&editor->buttons[22], 0x20);
+    SetSlideOutRight(&editor->buttons[23], 0x20);
+    SetEntryAnimation(&editor->buttons[23], 1, 0);
+    if (isPart != 0) {
+        *(s8 *)&editor->guideShown = 1;
     }
-    SetRadioChangeHandler(((u8 *)arg0) + 0x7BFC, var_r1_12, spE4, spE8);
-    M2C_FIELD(arg0, s8 *, 0x7CD6) = 1;
-    M2C_FIELD(arg0, s16 *, 0x7C10) = 0x80;
-    M2C_FIELD(arg0, s16 *, 0x7C12) = 0x10;
-    M2C_FIELD(arg0, s16 *, 0x7C16) = 0x72;
-    M2C_FIELD(arg0, s16 *, 0x7C18) = 0xA;
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x7BFC), 0x20);
-    SetSpriteAnimParams(((u8 *)arg0) + 0x8CE0, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-    SetSpriteAnimationIndex(((u8 *)arg0) + 0x8DA8, 0x6D);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x8CE0), 0x20);
-    StartSlideInDiagonal((s32) (((u8 *)arg0) + 0x8F28), 0x20);
-    SetDiagonalSlideOutMotion(((u8 *)arg0) + 0x9098, 0x20);
-    StartSlideInDiagonal((s32) (((u8 *)arg0) + 0x9208), 0x20);
-    StartSlideInDiagonal((s32) (((u8 *)arg0) + 0x9378), 0x20);
-    SetBgScrollY((s32) (((u8 *)arg0) + 0xAD58), 0x20);
-    SetControlOffsetYAndRefresh((s32) (((u8 *)arg0) + 0x9658), 0x20);
-    SetControlOffsetYAndRefresh((s32) (((u8 *)arg0) + 0xB1A8), 0x20);
-    SetBgScrollY((s32) (((u8 *)arg0) + 0xAA78), 0x20);
-    SetControlOffsetX(((u8 *)arg0) + 0xABE8, 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x97C8), 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x9938), 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x9AA8), 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x9C18), 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x9D88), 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0x9EF8), 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0xA068), 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0xA1D8), 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0xA348), 0x20);
-    StartSlideInVertical((s32) (((u8 *)arg0) + 0xA4B8), 0x20);
-    SetControlOffsetYAndRefresh((s32) (((u8 *)arg0) + 0xA628), 0x20);
-    SetControlOffsetYAndRefresh((s32) (((u8 *)arg0) + 0xA798), 0x20);
-    SetControlOffsetYAndRefresh((s32) (((u8 *)arg0) + 0xA908), 0x20);
-    spDC = M2C_FIELD(&target_02202600, s32 *, 0x340);
-    temp_r2 = M2C_FIELD(&target_02202600, s32 *, 0x344) - 0x70;
-    M2C_FIELD(arg0, s32 *, 0xAB14) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x340);
-    M2C_FIELD(arg0, s32 *, 0xAB18) = temp_r2;
-    spE0 = temp_r2;
-    spD4 = M2C_FIELD(&target_02202600, s32 *, 0x338);
-    temp_r2_2 = M2C_FIELD(&target_02202600, s32 *, 0x33C) - 0x70;
-    M2C_FIELD(arg0, s32 *, 0xAC84) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x338);
-    M2C_FIELD(arg0, s32 *, 0xAC88) = temp_r2_2;
-    spD8 = temp_r2_2;
-    temp_r2_3 = M2C_FIELD(&target_02202600, s32 *, 0x334) - 0x70;
-    M2C_FIELD(arg0, s32 *, 0xB524) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x330);
-    M2C_FIELD(arg0, s32 *, 0xB528) = temp_r2_3;
-    spD0 = temp_r2_3;
-    spCC = M2C_FIELD(&target_02202600, s32 *, 0x330);
-    temp_r1 = M2C_FIELD(&target_02202600, s32 *, 0x32C) - 0x70;
-    M2C_FIELD(arg0, s32 *, 0xB694) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x328);
-    M2C_FIELD(arg0, s32 *, 0xB698) = temp_r1;
-    spC8 = temp_r1;
-    spC4 = M2C_FIELD(&target_02202600, s32 *, 0x328);
-    SetControlOffsetX(((u8 *)arg0) + 0xAEC8, 0x20);
-    SetControlOffsetX(((u8 *)arg0) + 0xB038, 0x20);
-    SetEntryAnimation(((u8 *)arg0) + 0xB038, 1, 0);
-    if (temp_r0 != 0) {
-        M2C_FIELD(arg0, s8 *, 0x23E55) = 1;
-    }
-    var_r6 = 0;
+    nameLabel = 0;
     do {
-        temp_r7_3 = (var_r6 * 0x170) + (s32) (((u8 *)arg0) + 0xBE00);
-        ClearMotion(temp_r7_3 + 0x24);
-        outgoing_0 = 0;
-        outgoing_4 = 4;
-        PushShownMotionKeyframe(temp_r7_3 + 0x24, 0U, -1, 0x58, (s32) outgoing_0, outgoing_4);
-        outgoing_0 = 0;
-        outgoing_4 = 0;
-        PushShownMotionKeyframe(temp_r7_3 + 0x24, 8U, -1, 0, (s32) outgoing_0, outgoing_4);
-        var_r6 += 1;
-    } while (var_r6 < 2);
-    temp_r4 = M2C_FIELD(&target_02202600, s32 *, 0x324) - 0x70;
-    M2C_FIELD(arg0, s32 *, 0xCFDC) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x320);
-    M2C_FIELD(arg0, s32 *, 0xCFE0) = temp_r4;
-    spBC = M2C_FIELD(&target_02202600, s32 *, 0x320);
-    temp_r0_5 = M2C_FIELD(&target_02202600, s32 *, 0x31C) - 0x70;
-    M2C_FIELD(arg0, s32 *, 0xD14C) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x318);
-    spC0 = temp_r4;
-    spB4 = M2C_FIELD(&target_02202600, s32 *, 0x318);
-    spB8 = temp_r0_5;
-    M2C_FIELD(arg0, s32 *, 0xD150) = temp_r0_5;
-    var_r7 = 0xE;
+        label = (nameLabel * sizeof(GraphicsWidget)) + (s32) editor->frameWidgets;
+        ClearMotion(label + 0x24);
+        stack0 = 0;
+        stack4 = 4;
+        PushShownMotionKeyframe(label + 0x24, 0U, -1, 0x58, (s32) stack0, stack4);
+        stack0 = 0;
+        stack4 = 0;
+        PushShownMotionKeyframe(label + 0x24, 8U, -1, 0, (s32) stack0, stack4);
+        nameLabel += 1;
+    } while (nameLabel < 2);
+    adjustStepBack = CALLBACK_WORD(100, 1) - 0x70;
+    REPEAT_HANDLER(editor->frameWidgets[12]) = CALLBACK_WORD(100, 0);
+    REPEAT_ADJUST(editor->frameWidgets[12]) = adjustStepBack;
+    adjustStepForward = CALLBACK_WORD(99, 1) - 0x70;
+    REPEAT_HANDLER(editor->frameWidgets[13]) = CALLBACK_WORD(99, 0);
+    REPEAT_ADJUST(editor->frameWidgets[13]) = adjustStepForward;
+    frameWidget = 0xE;
     do {
-        SetControlVisibility((void *) ((var_r7 * 0x170) + (s32) (((u8 *)arg0) + 0xBE00)), 0);
-        var_r7 += 1;
-    } while (var_r7 <= 0x11);
-    M2C_FIELD(arg0, u8 *, 0xE5C8) = (u8) (M2C_FIELD(arg0, u8 *, 0xE5C8) & ~0x20);
-    if ((gGraphicsEditTarget == 1) || (temp_r0 != 0)) {
-        var_r4_2 = 1;
+        SetControlVisibility((void *) ((frameWidget * sizeof(GraphicsWidget)) + (s32) editor->frameWidgets), 0);
+        frameWidget += 1;
+    } while (frameWidget <= 0x11);
+    editor->slidePanel.flags20 = (u8) (editor->slidePanel.flags20 & ~0x20);
+    if ((gGraphicsEditTarget == GRAPHICS_EDIT_OBJECT) || (isPart != 0)) {
+        showName = 1;
     } else {
-        var_r4_2 = 0;
+        showName = 0;
     }
-    SetControlVisibility(((u8 *)arg0) + 0xE7F0, var_r4_2);
-    SetControlVisibility(((u8 *)arg0) + 0xE960, var_r4_2);
-    SetEntryAnimation(((u8 *)arg0) + 0xEDB0, 0, gEditLock);
-    var_r2_4 = 1;
-    if ((gGraphicsEditTarget != 2) && (gGraphicsEditTarget != 5)) {
-        var_r2_4 = 0;
+    SetControlVisibility(&editor->slideWidgets[1], showName);
+    SetControlVisibility(&editor->slideWidgets[2], showName);
+    SetEntryAnimation(&editor->slideWidgets[5], 0, gEditLock);
+    isComic3 = 1;
+    if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
+        isComic3 = 0;
     }
-    SetEntryAnimation(((u8 *)arg0) + 0xE680, 0, var_r2_4);
-    var_r3 = arg0;
-    spAC = M2C_FIELD(&target_02202600, s32 *, 0x310);
-    spB0 = M2C_FIELD(&target_02202600, s32 *, 0x314) - 0x70;
-    outgoing_0 = (void *)spAC;
-    if (arg0 != NULL) {
-        var_r3 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_4 = spB0;
-    StartSlideInFromLeft(((u8 *)arg0) + 0xDE78, 0x20, 8U, (s32) var_r3, (s32) outgoing_0, outgoing_4);
-    outgoing_0 = (void *)(M2C_FIELD(&gNoCallback, s32 *, 0));
-    var_r3_2 = arg0;
-    if (arg0 != NULL) {
-        var_r3_2 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_4 = M2C_FIELD(&gNoCallback, s32 *, 4);
-    StartSlideInFromLeft(((u8 *)arg0) + 0xDFE8, 0x20, 8U, (s32) var_r3_2, (s32) outgoing_0, outgoing_4);
-    var_r3_3 = arg0;
-    if (arg0 != NULL) {
-        var_r3_3 = ((u8 *)arg0) + 0x38;
-    }
-    outgoing_0 = (void *)(M2C_FIELD(&gNoCallback, s32 *, 0));
-    outgoing_4 = M2C_FIELD(&gNoCallback, s32 *, 4);
-    StartSlideInFromLeft(((u8 *)arg0) + 0xDA28, 0x20, 8U, (s32) var_r3_3, (s32) outgoing_0, outgoing_4);
-    JumpMotionToEnd(((u8 *)arg0) + 0xDA4C);
-    SetControlVisibility(((u8 *)arg0) + 0xE158, 0);
-    SetControlVisibility(((u8 *)arg0) + 0x115D8, 0);
-    M2C_FIELD(arg0, u16 *, 0x1315C) = (u16) ((M2C_FIELD(arg0, u16 *, 0x1315C) & ~0xC00) | 0xC00);
-    SetControlVisibility(((u8 *)arg0) + 0x11B00, 0);
-    SetControlVisibility(((u8 *)arg0) + 0x13168, 0);
-    M2C_FIELD(arg0, u8 *, 0x13D2F) = (u8) ((M2C_FIELD(arg0, u8 *, 0x13D2F) & ~1) | 1);
-    UpdateSpriteImageMatrix(((u8 *)arg0) + 0x13D18);
-    temp_r4_2 = ((u8 *)arg0) + 0x13DC0;
-    M2C_FIELD(arg0, u16 *, 0x13C44) = (u16) ((M2C_FIELD(arg0, u16 *, 0x13C44) & ~0xC00) | 0xC00);
-    ClearMotion(((u8 *)temp_r4_2) + 0x24);
-    outgoing_0 = (void *)(-0x28);
-    outgoing_4 = 4;
-    outgoing_8 = 1;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0U, 0x1A5U, -0x50, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 0;
-    outgoing_8 = 1;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0xAU, 0x1A6U, 0, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 0;
-    outgoing_8 = 1;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0xEU, 0x1A6U, 0, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x10U, 0x1A6U, 0x10, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x12U, 0x1A6U, 0x20, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x14U, 0x1A6U, 0x30, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x16U, 0x1A6U, 0x40, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x18U, 0x1A6U, 0x50, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x1AU, 0x1A6U, 0x60, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x1CU, 0x1A6U, 0x70, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x1EU, 0x1A6U, 0x80, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x20U, 0x1A6U, 0x90, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x22U, 0x1A6U, 0xA0, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 1;
-    outgoing_8 = 9;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x24U, 0x1A6U, 0xA0, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = 0;
-    outgoing_4 = 2;
-    outgoing_8 = 1;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x26U, 0x1A5U, 0xA0, (s32) outgoing_0, outgoing_4, outgoing_8);
-    outgoing_0 = (void *)(-0x28);
-    outgoing_4 = 0;
-    outgoing_8 = 1;
-    PushMotionKeyframe((((u8 *)temp_r4_2) + 0x24), 0x30U, 0x1A5U, 0xF0, (s32) outgoing_0, outgoing_4, outgoing_8);
-    SetControlVisibility(((u8 *)arg0) + 0x13F30, 0);
-    M2C_FIELD(arg0, u16 *, 0x1489C) = (u16) ((M2C_FIELD(arg0, u16 *, 0x1489C) & ~0xC00) | 0xC00);
-    SetControlVisibility(((u8 *)arg0) + 0x14A18, 0);
-    SetControlVisibility(((u8 *)arg0) + 0x18020, 0);
-    SetControlVisibility(((u8 *)arg0) + 0x19CC8, 0);
-    var_r6_2 = 0;
-    M2C_FIELD(arg0, u8 *, 0x18041) = (u8) ((M2C_FIELD(arg0, u8 *, 0x18041) & ~1) | 1);
-    sp2C = ((u8 *)arg0) + 0x19598;
-    sp30 = ((u8 *)arg0) + 0x1A100;
-    sp58 = ((u8 *)arg0) + 0x20;
-    sp68 = 0x18B84;
-    sp64 = 0x19144;
-    sp38 = ((u8 *)arg0) + 0x1AC80;
-    sp3C = ((u8 *)arg0) + 0x1B240;
-    sp5C = ((u8 *)arg0) + 0xC8;
-    sp24 = ((u8 *)arg0) + 0x18458;
-    sp34 = ((u8 *)arg0) + 0x1A6C0;
-    temp_r10 = ((u8 *)arg0) + 0x19DA0;
-    sp28 = ((u8 *)arg0) + 0x18A18;
-    temp_r11 = ((u8 *)arg0) + 0x18FD8;
-    temp_r5 = ((u8 *)arg0) + 0x180F8;
-    sp60 = 0x19704;
+    SetEntryAnimation(editor->slideWidgets, 0, isComic3);
+    slideHandler = CALLBACK_WORD(98, 0);
+    slideAdjust = CALLBACK_WORD(98, 1) - 0x70;
+    stack0 = (void *)slideHandler;
+    SET_SCENE_CONTROL(control);
+    stack4 = slideAdjust;
+    MoveLeftThen(&editor->toolPanel[4], 0x20, 8U, (s32) control, (s32) stack0, stack4);
+    stack0 = (void *)(FIELD_AT(&gNoCallback, s32 *, 0));
+    SET_SCENE_CONTROL(control);
+    stack4 = FIELD_AT(&gNoCallback, s32 *, 4);
+    MoveLeftThen(&editor->toolPanel[5], 0x20, 8U, (s32) control, (s32) stack0, stack4);
+    SET_SCENE_CONTROL(control);
+    MoveLeftThen(&editor->toolPanel[1], 0x20, 8U, (s32) control, (s32) (void *)(FIELD_AT(&gNoCallback, s32 *, 0)), FIELD_AT(&gNoCallback, s32 *, 4));
+    JumpMotionToEnd(editor->toolPanel[1].motion);
+    SetControlVisibility(&editor->toolPanel[6], 0);
+    SetControlVisibility(&editor->subPanelList, 0);
+    SET_PRIORITY(FIELD_AT(scene, u16 *, EDITOR_OFFSET(textColorWidgets[TEXT_COLOR_CURSOR]) + 0x164), 3);
+    SetControlVisibility(&editor->textColorList, 0);
+    SetControlVisibility(&editor->fontList, 0);
+    editor->fontWidgets[FONT_HINT_ICON].image[23] = (u8) ((editor->fontWidgets[FONT_HINT_ICON].image[23] & ~1) | 1);
+    UpdateSpriteImageMatrix(editor->fontWidgets[FONT_HINT_ICON].image);
+    hintText = &editor->fontWidgets[FONT_HINT_TEXT];
+    SET_PRIORITY(FIELD_AT(scene, u16 *, EDITOR_OFFSET(fontWidgets[FONT_CURSOR]) + 0x164), 3);
+    ClearMotion(((u8 *)hintText) + 0x24);
+    HINT_KEY(0, 0x1a5, -80, -40, 4, 1);
+    HINT_KEY(10, 0x1a6, 0, 0, 0, 1);
+    HINT_KEY(14, 0x1a6, 0, 0, 0, 1);
+    HINT_KEY(16, 0x1a6, 16, 0, 1, 9);
+    HINT_KEY(18, 0x1a6, 32, 0, 1, 9);
+    HINT_KEY(20, 0x1a6, 48, 0, 1, 9);
+    HINT_KEY(22, 0x1a6, 64, 0, 1, 9);
+    HINT_KEY(24, 0x1a6, 80, 0, 1, 9);
+    HINT_KEY(26, 0x1a6, 96, 0, 1, 9);
+    HINT_KEY(28, 0x1a6, 112, 0, 1, 9);
+    HINT_KEY(30, 0x1a6, 128, 0, 1, 9);
+    HINT_KEY(32, 0x1a6, 144, 0, 1, 9);
+    HINT_KEY(34, 0x1a6, 160, 0, 1, 9);
+    HINT_KEY(36, 0x1a6, 160, 0, 1, 9);
+    HINT_KEY(38, 0x1a5, 160, 0, 2, 1);
+    HINT_KEY(48, 0x1a5, 240, -40, 0, 1);
+    SetControlVisibility(&editor->speedList, 0);
+    SET_PRIORITY(FIELD_AT(scene, u16 *, EDITOR_OFFSET(speedWidgets[SPEED_CURSOR]) + 0x164), 3);
+    SetControlVisibility(&editor->pickerList, 0);
+    SetControlVisibility(&editor->pickerAnimationPanel, 0);
+    SetControlVisibility(&editor->pickerFramePanel, 0);
+    slot = 0;
+    editor->pickerAnimationPanel.pad21[0] = (u8) ((editor->pickerAnimationPanel.pad21[0] & ~1) | 1);
+    pickerMarks = editor->widgets19598;
+    frameBacks = editor->widgets1A100;
+    animationPanelBase = &editor->pad14[0x20 - 0x14];  /* + 0x18000 is pickerAnimationPanel */
+    pictureEngineOffset = EDITOR_OFFSET(framePreviewSprites[0].imageEngine);
+    edgeEngineOffset = EDITOR_OFFSET(widgets18FD8[0].imageEngine);
+    frameEdges = editor->widgets1AC80;
+    frameMarks = editor->widgets1B240;
+    framePanelBase = &editor->pad9C[0xC8 - 0x9C];  /* + 0x19C00 is pickerFramePanel */
+    slotBacks = editor->widgets18458;
+    framePictures = editor->pickerFrames;
+    frameSlots = editor->pickerFrameSlots;
+    slotPictures = editor->framePreviewSprites;
+    slotEdges = editor->widgets18FD8;
+    slotLists = editor->lists180F8;
+    markEngineOffset = EDITOR_OFFSET(widgets19598[0].imageEngine);
     do {
-        temp_r7_4 = var_r6_2 * 0x170;
-        temp_r0_6 = ((u8 *)sp24) + temp_r7_4;
-        sp20 = temp_r0_6;
-        SetSpriteAnimParams(temp_r0_6, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-        SetSpriteAnimationIndex(((u8 *)temp_r0_6) + 0xC8, 0x66);
-        temp_r8 = ((u8 *)arg0) + temp_r7_4;
-        M2C_FIELD(temp_r8, s16 *, 0x185C4) = 0x28;
-        temp_r0_7 = ((u8 *)sp28) + temp_r7_4;
-        sp1C = temp_r0_7;
-        SetSpriteAnimParams(temp_r0_7, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-        SetSpriteAnimationIndex(((u8 *)temp_r0_7) + 0xC8, (s16) (var_r6_2 + 0x99));
-        *(s16 *)(((u8 *)temp_r8) + sp68) = 0x28;
-        SetSpriteAnimParams(((u8 *)temp_r11) + temp_r7_4, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-        *(s16 *)(((u8 *)temp_r8) + sp64) = 0x28;
-        SetSpriteAnimParams(((u8 *)sp2C) + temp_r7_4, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-        *(s16 *)(((u8 *)temp_r8) + sp60) = 0x28;
-        temp_r8_2 = var_r6_2 * 0xD8;
-        AddDisplayChild(((u8 *)temp_r5) + temp_r8_2, sp20);
-        AddDisplayChild(((u8 *)temp_r5) + temp_r8_2, ((u8 *)temp_r11) + temp_r7_4);
-        AddDisplayChild(((u8 *)temp_r5) + temp_r8_2, sp1C);
-        AddDisplayChild(((u8 *)temp_r5) + temp_r8_2, ((u8 *)sp2C) + temp_r7_4);
-        AddDisplayChild(((u8 *)sp58) + 0x18000, ((u8 *)temp_r5) + temp_r8_2);
-        temp_r0_8 = ((u8 *)sp30) + temp_r7_4;
-        sp18 = temp_r0_8;
-        SetSpriteAnimParams(temp_r0_8, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        SetSpriteAnimationIndex(((u8 *)temp_r0_8) + 0xC8, 0x66);
-        temp_r0_9 = ((u8 *)sp34) + temp_r7_4;
-        sp14 = temp_r0_9;
-        SetSpriteAnimParams(temp_r0_9, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        SetSpriteAnimationIndex(((u8 *)temp_r0_9) + 0xC8, (s16) (var_r6_2 + 0x99));
-        SetSpriteAnimParams(((u8 *)sp38) + temp_r7_4, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        SetSpriteAnimParams(((u8 *)sp3C) + temp_r7_4, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        AddDisplayChild(((u8 *)temp_r10) + temp_r8_2, sp18);
-        AddDisplayChild(((u8 *)temp_r10) + temp_r8_2, ((u8 *)sp38) + temp_r7_4);
-        AddDisplayChild(((u8 *)temp_r10) + temp_r8_2, sp14);
-        AddDisplayChild(((u8 *)temp_r10) + temp_r8_2, ((u8 *)sp3C) + temp_r7_4);
-        temp_r3 = ((u8 *)arg0) + temp_r8_2;
-        temp_r1_2 = M2C_FIELD(&target_02202600, s32 *, 0x30C) - 0x70;
-        M2C_FIELD(temp_r3, s32 *, 0x19E0C) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x308);
-        M2C_FIELD(temp_r3, s32 *, 0x19E10) = temp_r1_2;
-        spA8 = temp_r1_2;
-        var_r1_13 = arg0;
-        M2C_FIELD(temp_r3, s8 *, 0x19E5C) = var_r6_2;
-        if (arg0 != NULL) {
-            var_r1_13 = ((u8 *)arg0) + 0x38;
-        }
-        M2C_FIELD(temp_r3, void **, 0x19DF8) = var_r1_13;
-        spA4 = M2C_FIELD(&target_02202600, s32 *, 0x308);
-        AddDisplayChild(((u8 *)sp5C) + 0x19C00, ((u8 *)temp_r10) + temp_r8_2);
-        var_r6_2 += 1;
-    } while ((s32) var_r6_2 < 4);
-    SetSpriteAnimParams(((u8 *)arg0) + 0x19B58, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-    SetSpriteAnimationIndex(((u8 *)arg0) + 0x19C20, 0x94);
-    M2C_FIELD(arg0, s16 *, 0x19CC4) = 0x28;
-    AddDisplayChild(((u8 *)arg0) + 0x18020, ((u8 *)arg0) + 0x19B58);
-    SetSpriteAnimParams(((u8 *)arg0) + 0x1B800, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-    SetSpriteAnimationIndex(((u8 *)arg0) + 0x1B8C8, 0x94);
-    AddDisplayChild(((u8 *)arg0) + 0x19CC8, ((u8 *)arg0) + 0x1B800);
-    SetBgScrollY((s32) (((u8 *)arg0) + 0x17BD0), 0x30);
-    var_r8_3 = 0;
-    temp_r7_5 = ((u8 *)arg0) + 0x14AF0;
+        slotOffset = slot * sizeof(GraphicsWidget);
+        slotBack = ((u8 *)slotBacks) + slotOffset;
+        slotBackCopy = slotBack;
+        SetSpriteAnimParams(slotBack, TOP_CELLS, TOP_ANIMATIONS, 0);
+        SetSpriteAnimationIndex(((u8 *)slotBack) + 0xC8, 0x66);
+        slotBase = ((u8 *)scene) + slotOffset;
+        FIELD_AT(slotBase, s16 *, EDITOR_OFFSET(widgets18458[0].imageEngine)) = 0x28;
+        slotPicture = ((u8 *)slotPictures) + slotOffset;
+        slotPictureCopy = slotPicture;
+        SetSpriteAnimParams(slotPicture, TOP_CELLS, TOP_ANIMATIONS, 0);
+        SetSpriteAnimationIndex(((u8 *)slotPicture) + 0xC8, (s16) (slot + 0x99));
+        *(s16 *)(((u8 *)slotBase) + pictureEngineOffset) = 0x28;
+        SetSpriteAnimParams(((u8 *)slotEdges) + slotOffset, TOP_CELLS, TOP_ANIMATIONS, 0);
+        *(s16 *)(((u8 *)slotBase) + edgeEngineOffset) = 0x28;
+        SetSpriteAnimParams(((u8 *)pickerMarks) + slotOffset, TOP_CELLS, TOP_ANIMATIONS, 0);
+        *(s16 *)(((u8 *)slotBase) + markEngineOffset) = 0x28;
+        listOffset = slot * sizeof(GraphicsWidgetList);
+        AddDisplayChild(((u8 *)slotLists) + listOffset, slotBackCopy);
+        AddDisplayChild(((u8 *)slotLists) + listOffset, ((u8 *)slotEdges) + slotOffset);
+        AddDisplayChild(((u8 *)slotLists) + listOffset, slotPictureCopy);
+        AddDisplayChild(((u8 *)slotLists) + listOffset, ((u8 *)pickerMarks) + slotOffset);
+        AddDisplayChild(((u8 *)animationPanelBase) + 0x18000, ((u8 *)slotLists) + listOffset);
+        frameBack = ((u8 *)frameBacks) + slotOffset;
+        frameBackCopy = frameBack;
+        SetSpriteAnimParams(frameBack, editor->spriteParams[0], editor->spriteParams[1], 0);
+        SetSpriteAnimationIndex(((u8 *)frameBack) + 0xC8, 0x66);
+        framePicture = ((u8 *)framePictures) + slotOffset;
+        framePictureCopy = framePicture;
+        SetSpriteAnimParams(framePicture, editor->spriteParams[0], editor->spriteParams[1], 0);
+        SetSpriteAnimationIndex(((u8 *)framePicture) + 0xC8, (s16) (slot + 0x99));
+        SetSpriteAnimParams(((u8 *)frameEdges) + slotOffset, editor->spriteParams[0], editor->spriteParams[1], 0);
+        SetSpriteAnimParams(((u8 *)frameMarks) + slotOffset, editor->spriteParams[0], editor->spriteParams[1], 0);
+        AddDisplayChild(((u8 *)frameSlots) + listOffset, frameBackCopy);
+        AddDisplayChild(((u8 *)frameSlots) + listOffset, ((u8 *)frameEdges) + slotOffset);
+        AddDisplayChild(((u8 *)frameSlots) + listOffset, framePictureCopy);
+        AddDisplayChild(((u8 *)frameSlots) + listOffset, ((u8 *)frameMarks) + slotOffset);
+        slotList = ((u8 *)scene) + listOffset;
+        adjustSlot = CALLBACK_WORD(97, 1) - 0x70;
+        FIELD_AT(slotList, s32 *, EDITOR_OFFSET(pickerFrameSlots[0].pad64[8])) = CALLBACK_WORD(97, 0);
+        FIELD_AT(slotList, s32 *, EDITOR_OFFSET(pickerFrameSlots[0].pad64[12])) = adjustSlot;
+        FIELD_AT(slotList, s8 *, EDITOR_OFFSET(pickerFrameSlots[0].pad64[88])) = slot;
+        SET_SCENE_CONTROL(control);
+        FIELD_AT(slotList, void **, EDITOR_OFFSET(pickerFrameSlots[0].pad2D[43])) = control;
+        AddDisplayChild(((u8 *)framePanelBase) + 0x19C00, ((u8 *)frameSlots) + listOffset);
+        slot += 1;
+    } while ((s32) slot < 4);
+    SetSpriteAnimParams(&editor->widget19B58, TOP_CELLS, TOP_ANIMATIONS, 0);
+    SetSpriteAnimationIndex(editor->widget19B58.image, 0x94);
+    editor->widget19B58.imageEngine = 0x28;
+    AddDisplayChild(&editor->pickerAnimationPanel, &editor->widget19B58);
+    SetSpriteAnimParams(&editor->widget1B800, editor->spriteParams[0], editor->spriteParams[1], 0);
+    SetSpriteAnimationIndex(editor->widget1B800.image, 0x94);
+    AddDisplayChild(&editor->pickerFramePanel, &editor->widget1B800);
+    SetSlideOutLeft((s32) &editor->pickerWidgets[PICKER_BACK_BUTTON], 0x30);
+    nameWidget = 0;
+    pickerWidgets = editor->pickerWidgets;
     do {
-        temp_r6_3 = (var_r8_3 + 0x23) * 0x170;
-        outgoing_0 = (void *)(4);
-        MoveDisplayObjectBy(((u8 *)temp_r7_5) + temp_r6_3, 0x48, 0, 8U, (u8) outgoing_0);
-        SetMotionReverse(((u8 *)temp_r7_5) + temp_r6_3, 1);
-        var_r8_3 += 1;
-    } while (var_r8_3 < 2);
-    var_r2_5 = arg0;
-    if (arg0 != NULL) {
-        var_r2_5 = ((u8 *)arg0) + 0x38;
-    }
-    M2C_FIELD(arg0, void **, 0x17F08) = var_r2_5;
-    temp_r4_3 = M2C_FIELD(&target_02202600, s32 *, 0x304) - 0x70;
-    M2C_FIELD(arg0, s32 *, 0x17F64) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x300);
-    M2C_FIELD(arg0, s32 *, 0x17F68) = temp_r4_3;
-    sp9C = M2C_FIELD(&target_02202600, s32 *, 0x300);
-    spA0 = temp_r4_3;
-    SetSpriteAnimParams(((u8 *)arg0) + 0x1C380, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-    M2C_FIELD(arg0, u16 *, 0x1C4E4) = (u16) ((M2C_FIELD(arg0, u16 *, 0x1C4E4) & ~0xC00) | 0x400);
-    SetControlVisibility(((u8 *)arg0) + 0x1C380, 0);
-    M2C_FIELD(arg0, s16 *, 0x1C4EC) = 0x18;
-    SetSpriteAnimParams(((u8 *)arg0) + 0x1C4F0, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-    M2C_FIELD(arg0, u16 *, 0x1C654) = (u16) ((M2C_FIELD(arg0, u16 *, 0x1C654) & ~0xC00) | 0x400);
-    SetControlVisibility(((u8 *)arg0) + 0x1C4F0, 0);
-    M2C_FIELD(arg0, s16 *, 0x1C65C) = 0x28;
-    SetCanvasFrameSprites(arg0);
-    SetSpriteAnimParams(((u8 *)arg0) + 0x1C660, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-    SetControlVisibility(((u8 *)arg0) + 0x1C660, 0);
-    var_r1_14 = arg0;
-    if (arg0 != NULL) {
-        var_r1_14 = ((u8 *)arg0) + 0x38;
-    }
-    M2C_FIELD(arg0, void **, 0x1C6B8) = var_r1_14;
-    M2C_FIELD(arg0, s16 *, 0x1C7CC) = 0x38;
-    M2C_FIELD(arg0, u8 *, 0x1C680) = (u8) (M2C_FIELD(arg0, u8 *, 0x1C680) | 0x80);
-    SetSpriteAnimationIndex(((u8 *)arg0) + 0x1C728, 0x2C);
-    M2C_FIELD(arg0, u8 *, 0x1C73F) = (u8) ((M2C_FIELD(arg0, u8 *, 0x1C73F) & ~1) | 1);
-    UpdateSpriteImageMatrix(((u8 *)arg0) + 0x1C728);
-    temp_r4_4 = M2C_FIELD(&target_02202600, s32 *, 0x2FC) - 0x70;
-    M2C_FIELD(arg0, s32 *, 0x1C704) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x2F8);
-    M2C_FIELD(arg0, s32 *, 0x1C708) = temp_r4_4;
-    sp94 = M2C_FIELD(&target_02202600, s32 *, 0x2F8);
-    sp98 = temp_r4_4;
-    SetSpriteAnimParams(((u8 *)arg0) + 0x1C7D0, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-    SetControlVisibility(((u8 *)arg0) + 0x1C7D0, 0);
-    var_r1_15 = arg0;
-    if (arg0 != NULL) {
-        var_r1_15 = ((u8 *)arg0) + 0x38;
-    }
-    M2C_FIELD(arg0, void **, 0x1C828) = var_r1_15;
-    M2C_FIELD(arg0, s16 *, 0x1C93C) = 0x38;
-    M2C_FIELD(arg0, u16 *, 0x1C934) = (u16) ((M2C_FIELD(arg0, u16 *, 0x1C934) & ~0xC00) | 0xC00);
-    M2C_FIELD(arg0, u8 *, 0x1C7F0) = (u8) (M2C_FIELD(arg0, u8 *, 0x1C7F0) | 0x80);
-    temp_r4_5 = M2C_FIELD(&target_02202600, s32 *, 0x2F4) - 0x70;
-    M2C_FIELD(arg0, s32 *, 0x1C884) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x2F0);
-    M2C_FIELD(arg0, s32 *, 0x1C888) = temp_r4_5;
-    sp8C = M2C_FIELD(&target_02202600, s32 *, 0x2F0);
-    sp90 = temp_r4_5;
-    SetSpriteAnimParams(((u8 *)arg0) + 0x1C940, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-    SetControlVisibility(((u8 *)arg0) + 0x1C940, 0);
-    M2C_FIELD(arg0, s16 *, 0x1CAAC) = 0x38;
-    var_r5 = 0;
-    M2C_FIELD(arg0, u8 *, 0x1C960) = (u8) (M2C_FIELD(arg0, u8 *, 0x1C960) | 0x80);
+        nameWidgetOffset = (nameWidget + 0x23) * sizeof(GraphicsWidget);
+        MoveDisplayObjectBy(((u8 *)pickerWidgets) + nameWidgetOffset, 0x48, 0, 8U, (u8) (void *)(4));
+        SetMotionReverse(((u8 *)pickerWidgets) + nameWidgetOffset, 1);
+        nameWidget += 1;
+    } while (nameWidget < 2);
+    SET_SCENE_CONTROL(control);
+    editor->pickerWidgets[36].receiver = control;
+    adjustName = CALLBACK_WORD(96, 1) - 0x70;
+    editor->pickerWidgets[36].callback.function = CALLBACK_WORD(96, 0);
+    editor->pickerWidgets[36].callback.thisAdjust = adjustName;
+    SetSpriteAnimParams(editor->toolCursors, TOP_CELLS, TOP_ANIMATIONS, 0);
+    SET_PRIORITY(FIELD_AT(scene, u16 *, EDITOR_OFFSET(toolCursors[0]) + 0x164), 1);
+    SetControlVisibility(editor->toolCursors, 0);
+    editor->toolCursors[0].imageEngine = 0x18;
+    SetSpriteAnimParams(&editor->toolCursors[1], TOP_CELLS, TOP_ANIMATIONS, 0);
+    SET_PRIORITY(FIELD_AT(scene, u16 *, EDITOR_OFFSET(toolCursors[1]) + 0x164), 1);
+    SetControlVisibility(&editor->toolCursors[1], 0);
+    editor->toolCursors[1].imageEngine = 0x28;
+    SetCanvasFrameSprites(scene);
+    SetSpriteAnimParams(&editor->toolCursors[2], editor->spriteParams[0], editor->spriteParams[1], 0);
+    SetControlVisibility(&editor->toolCursors[2], 0);
+    SET_SCENE_CONTROL(control);
+    editor->toolCursors[2].receiver = control;
+    editor->toolCursors[2].imageEngine = 0x38;
+    FIELD_AT(scene, u8 *, EDITOR_OFFSET(toolCursors[2]) + 0x20) = (u8) (FIELD_AT(scene, u8 *, EDITOR_OFFSET(toolCursors[2]) + 0x20) | 0x80);
+    SetSpriteAnimationIndex(editor->toolCursors[2].image, 0x2C);
+    editor->toolCursors[2].image[23] = (u8) ((editor->toolCursors[2].image[23] & ~1) | 1);
+    UpdateSpriteImageMatrix(editor->toolCursors[2].image);
+    adjustCursor = CALLBACK_WORD(95, 1) - 0x70;
+    editor->toolCursors[2].callbackA4.function = CALLBACK_WORD(95, 0);
+    editor->toolCursors[2].callbackA4.thisAdjust = adjustCursor;
+    SetSpriteAnimParams(&editor->toolCursors[TOOL_HIGHLIGHT], editor->spriteParams[0], editor->spriteParams[1], 0);
+    SetControlVisibility(&editor->toolCursors[TOOL_HIGHLIGHT], 0);
+    SET_SCENE_CONTROL(control);
+    editor->toolCursors[TOOL_HIGHLIGHT].receiver = control;
+    editor->toolCursors[TOOL_HIGHLIGHT].imageEngine = 0x38;
+    SET_PRIORITY(FIELD_AT(scene, u16 *, EDITOR_OFFSET(toolCursors[TOOL_HIGHLIGHT]) + 0x164), 3);
+    FIELD_AT(scene, u8 *, EDITOR_OFFSET(toolCursors[TOOL_HIGHLIGHT]) + 0x20) = (u8) (FIELD_AT(scene, u8 *, EDITOR_OFFSET(toolCursors[TOOL_HIGHLIGHT]) + 0x20) | 0x80);
+    adjustHighlight = CALLBACK_WORD(94, 1) - 0x70;
+    editor->toolCursors[TOOL_HIGHLIGHT].callback.function = CALLBACK_WORD(94, 0);
+    editor->toolCursors[TOOL_HIGHLIGHT].callback.thisAdjust = adjustHighlight;
+    SetSpriteAnimParams(&editor->toolCursors[4], editor->spriteParams[0], editor->spriteParams[1], 0);
+    SetControlVisibility(&editor->toolCursors[4], 0);
+    editor->toolCursors[4].imageEngine = 0x38;
+    sweep = 0;
+    FIELD_AT(scene, u8 *, EDITOR_OFFSET(toolCursors[4]) + 0x20) = (u8) (FIELD_AT(scene, u8 *, EDITOR_OFFSET(toolCursors[4]) + 0x20) | 0x80);
     do {
-        temp_r6_4 = var_r5 * 0x170;
-        temp_r7_6 = ((u8 *)arg0) + 0x1CAB0 + temp_r6_4;
-        if (var_r5 == 0) {
-            var_r8_4 = 0x10;
+        sweepOffset = sweep * sizeof(GraphicsWidget);
+        sweepWidget = (u8 *)editor->sweepWidgets + sweepOffset;
+        if (sweep == 0) {
+            engine = 0x10;
         } else {
-            var_r8_4 = 0x20;
+            engine = 0x20;
         }
-        SetSpriteAnimParams(temp_r7_6, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        SetControlVisibility(temp_r7_6, 0);
-        M2C_FIELD((((u8 *)arg0) + temp_r6_4), s16 *, 0x1CC1C) = (s16) (var_r8_4 | 8);
-        var_r5 += 1;
-        M2C_FIELD(temp_r7_6, u8 *, 0x20) = (u8) (M2C_FIELD(temp_r7_6, u8 *, 0x20) | 0x80);
-    } while (var_r5 < 2);
-    sp54 = ((u8 *)arg0) + 0x10A58;
-    sp40 = ((u8 *)arg0) + 0xF358;
-    sp70 = ((u8 *)arg0) + 0x1C000;
-    sp78 = 0x10BC4;
-    sp50 = -0xCU;
-    sp44 = ((u8 *)arg0) + 0xF918;
-    sp48 = ((u8 *)arg0) + 0xFED8;
-    sp4C = ((u8 *)arg0) + 0x10498;
-    var_r8_5 = 0;
-    temp_r5_2 = ((u8 *)arg0) + 0xEFF8;
-    sp6C = ((u8 *)arg0) + 0xF20;
-    sp74 = 0x10A6E;
+        SetSpriteAnimParams(sweepWidget, editor->spriteParams[0], editor->spriteParams[1], 0);
+        SetControlVisibility(sweepWidget, 0);
+        FIELD_AT((((u8 *)scene) + sweepOffset), s16 *, EDITOR_OFFSET(sweepWidgets[0].imageEngine)) = (s16) (engine | 8);
+        sweep += 1;
+        FIELD_AT(sweepWidget, u8 *, 0x20) = (u8) (FIELD_AT(sweepWidget, u8 *, 0x20) | 0x80);
+    } while (sweep < 2);
+    playerNumbers = editor->widgets10A58;
+    playerBacks = editor->widgetsF358;
+    objectSizeBase = &editor->widget1BF04.imageFrameTime;
+    numberEngineOffset = EDITOR_OFFSET(widgets10A58[0].imageEngine);
+    iconY = -0xCU;
+    playerPictures = editor->objectFrameSprites;
+    playerEdges = editor->widgetsFED8;
+    playerIcons = editor->widgets10498;
+    frameIndex = 0;
+    playerFrames = editor->playerFrames;
+    playerListBase = &editor->padC88[0xF20 - 0xC88];  /* + 0xE000 is playerList */
+    numberYOffset = EDITOR_OFFSET(widgets10A58[0].y);
     do {
-        temp_r6_5 = var_r8_5 * 0x170;
-        temp_r10_2 = ((u8 *)sp40) + temp_r6_5;
-        SetSpriteAnimParams(temp_r10_2, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-        SetSpriteAnimationIndex(((u8 *)temp_r10_2) + 0xC8, 0x66);
-        M2C_FIELD(temp_r10_2, u16 *, 0x164) = (u16) ((M2C_FIELD(temp_r10_2, u16 *, 0x164) & ~0xC00) | 0xC00);
-        M2C_FIELD((((u8 *)arg0) + temp_r6_5), s16 *, 0xF4C4) = 0x28;
-        InitSpriteImage(sp124);
-        sp124[6] = M2C_FIELD(arg0, s32 *, 0x24D0);
-        temp_r0_10 = M2C_FIELD(arg0, s32 *, 0x24D4);
-        sp124[7] = temp_r0_10;
-        if (temp_r0_10 != 0) {
-            ApplyIndexedResourceFrame((s32) sp124);
-            SetSpriteAnimationIndex(sp124, 0);
+        playerOffset = frameIndex * sizeof(GraphicsWidget);
+        playerBack = ((u8 *)playerBacks) + playerOffset;
+        SetSpriteAnimParams(playerBack, TOP_CELLS, TOP_ANIMATIONS, 0);
+        SetSpriteAnimationIndex(((u8 *)playerBack) + 0xC8, 0x66);
+        SET_PRIORITY(FIELD_AT(playerBack, u16 *, 0x164), 3);
+        FIELD_AT((((u8 *)scene) + playerOffset), s16 *, EDITOR_OFFSET(widgetsF358[0].imageEngine)) = 0x28;
+        InitSpriteImage(pictureCells);
+        pictureCells[6] = editor->spriteParams[0];
+        animationBank = editor->spriteParams[1];
+        pictureCells[7] = animationBank;
+        if (animationBank != 0) {
+            ApplyIndexedResourceFrame((s32) pictureCells);
+            SetSpriteAnimationIndex(pictureCells, 0);
         }
-        SetSpriteAnimationIndex(sp124, 0x99);
-        temp_r6_6 = var_r8_5 * 0x170;
-        temp_r11_2 = ((u8 *)sp44) + temp_r6_6;
-        SetSpriteAnimParams(temp_r11_2, M2C_FIELD(arg0, s32 *, 0x24F0), M2C_FIELD(arg0, s32 *, 0x24F4), (s32) (u16) GetSpriteTileNumber(sp124, 0, ((u8 *)arg0) + temp_r6_5 + 0xF400)); /* r2: retail leaves the strh base there; the input scan counts it as read */
-        DoNothing_02009ec8();
-        SetSpriteAnimationIndex(((u8 *)temp_r11_2) + 0xC8, var_r8_5);
-        temp_r7_7 = ((u8 *)arg0) + temp_r6_6;
-        M2C_FIELD(temp_r7_7, s16 *, 0xFA84) = 0x28;
-        SetSpriteAnimParams(((u8 *)sp48) + temp_r6_6, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-        M2C_FIELD(temp_r7_7, s16 *, 0x10044) = 0x28;
-        temp_r0_11 = ((u8 *)sp4C) + temp_r6_6;
-        sp10 = temp_r0_11;
-        SetSpriteAnimParams(temp_r0_11, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-        SetSpriteAnimationIndex(((u8 *)temp_r0_11) + 0xC8, (s16) (var_r8_5 + 0x88));
-        M2C_FIELD(temp_r7_7, s16 *, 0x10604) = 0x28;
-        SetSpritePosition_021e30a0((u32) temp_r0_11, (u32) (s16) (sp50 - ((M2C_FIELD(sp70, s32 *, 0xD90) + 1) * 8)), sp50);
-        temp_r10_3 = var_r8_5 * 0xD8;
-        AddDisplayChild(((u8 *)temp_r5_2) + temp_r10_3, temp_r10_2);
-        AddDisplayChild(((u8 *)temp_r5_2) + temp_r10_3, ((u8 *)sp48) + temp_r6_6);
-        AddDisplayChild(((u8 *)temp_r5_2) + temp_r10_3, temp_r11_2);
-        AddDisplayChild(((u8 *)temp_r5_2) + temp_r10_3, sp10);
-        AddDisplayChild(((u8 *)sp6C) + 0xE000, ((u8 *)temp_r5_2) + temp_r10_3);
-        SetSpriteAnimParams(((u8 *)sp54) + temp_r6_6, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-        *(s16 *)(((u8 *)temp_r7_7) + sp78) = 0x28;
-        M2C_FIELD(temp_r7_7, s16 *, 0x10A6C) = (s16) ((var_r8_5 * 0xB) + 0xA9);
-        *(s16 *)(((u8 *)temp_r7_7) + sp74) = 0x7A;
-        SetControlVisibility(((u8 *)sp54) + temp_r6_6, 0);
-        var_r8_5 += 1;
-    } while ((s32) var_r8_5 < 4);
-    var_r7_2 = 0;
+        SetSpriteAnimationIndex(pictureCells, 0x99);
+        playerOffset2 = frameIndex * sizeof(GraphicsWidget);
+        playerPicture = ((u8 *)playerPictures) + playerOffset2;
+        SetSpriteAnimParams(playerPicture, PICTURE_CELLS, PICTURE_ANIMATIONS, (s32) (u16) GetSpriteTileNumber(pictureCells, 0, ((u8 *)scene) + playerOffset + 0xF400)); /* r2: retail leaves the strh base there; the input scan counts it as read */
+        DestructSpriteImage();
+        SetSpriteAnimationIndex(((u8 *)playerPicture) + 0xC8, frameIndex);
+        playerBase = ((u8 *)scene) + playerOffset2;
+        FIELD_AT(playerBase, s16 *, EDITOR_OFFSET(objectFrameSprites[0].imageEngine)) = 0x28;
+        SetSpriteAnimParams(((u8 *)playerEdges) + playerOffset2, TOP_CELLS, TOP_ANIMATIONS, 0);
+        FIELD_AT(playerBase, s16 *, EDITOR_OFFSET(widgetsFED8[0].imageEngine)) = 0x28;
+        playerIcon = ((u8 *)playerIcons) + playerOffset2;
+        playerIconCopy = playerIcon;
+        SetSpriteAnimParams(playerIcon, TOP_CELLS, TOP_ANIMATIONS, 0);
+        SetSpriteAnimationIndex(((u8 *)playerIcon) + 0xC8, (s16) (frameIndex + 0x88));
+        FIELD_AT(playerBase, s16 *, EDITOR_OFFSET(widgets10498[0].imageEngine)) = 0x28;
+        SetSpritePosition_021e30a0((u32) playerIcon, (u32) (s16) (iconY - ((FIELD_AT(objectSizeBase, s32 *, EDITOR_OFFSET(objectSize) - EDITOR_OFFSET(widget1BF04.imageFrameTime)) + 1) * 8)), iconY);
+        playerListOffset = frameIndex * sizeof(GraphicsWidgetList);
+        AddDisplayChild(((u8 *)playerFrames) + playerListOffset, playerBack);
+        AddDisplayChild(((u8 *)playerFrames) + playerListOffset, ((u8 *)playerEdges) + playerOffset2);
+        AddDisplayChild(((u8 *)playerFrames) + playerListOffset, playerPicture);
+        AddDisplayChild(((u8 *)playerFrames) + playerListOffset, playerIconCopy);
+        AddDisplayChild(((u8 *)playerListBase) + 0xE000, ((u8 *)playerFrames) + playerListOffset);
+        SetSpriteAnimParams(((u8 *)playerNumbers) + playerOffset2, TOP_CELLS, TOP_ANIMATIONS, 0);
+        *(s16 *)(((u8 *)playerBase) + numberEngineOffset) = 0x28;
+        FIELD_AT(playerBase, s16 *, EDITOR_OFFSET(widgets10A58[0].x)) = (s16) ((frameIndex * 0xB) + 0xA9);
+        *(s16 *)(((u8 *)playerBase) + numberYOffset) = 0x7A;
+        SetControlVisibility(((u8 *)playerNumbers) + playerOffset2, 0);
+        frameIndex += 1;
+    } while ((s32) frameIndex < 4);
+    number = 0;
     do {
-        AddDisplayChild(((u8 *)arg0) + 0xEF20, (void *) ((var_r7_2 * 0x170) + (s32) (((u8 *)arg0) + 0x10A58)));
-        var_r7_2 += 1;
-    } while (var_r7_2 < 4);
-    var_r1_16 = arg0;
-    if (arg0 != NULL) {
-        var_r1_16 = ((u8 *)arg0) + 0x38;
+        AddDisplayChild(&editor->playerList, (void *) ((number * sizeof(GraphicsWidget)) + (s32) editor->widgets10A58));
+        number += 1;
+    } while (number < 4);
+    SET_SCENE_CONTROL(control);
+    *(void **)&editor->playerList.pad2D[0x58 - 0x2D] = control;
+    editor->playerList.flags20 = (u8) (editor->playerList.flags20 | 0x80);
+    SetSpriteAnimParams(editor->widgets11018, TOP_CELLS, TOP_ANIMATIONS, 0);
+    editor->widgets11018[0].imageEngine = 0x28;
+    editor->widgets11018[0].x = 0xB8;
+    editor->widgets11018[0].y = 0x68;
+    SetControlVisibility(editor->widgets11018, 0);
+    AddDisplayChild(&editor->playerList, editor->widgets11018);
+    SetSpriteAnimParams(&editor->widgets11018[1], TOP_CELLS, TOP_ANIMATIONS, 0);
+    editor->widgets11018[1].imageEngine = 0x28;
+    SetSpriteAnimationIndex(editor->widgets11018[1].image, 0xCA);
+    editor->widgets11018[1].x = 0x80;
+    editor->widgets11018[1].y = 0x36;
+    SetControlVisibility(&editor->widgets11018[1], 0);
+    AddDisplayChild(&editor->playerList, &editor->widgets11018[1]);
+    SetSpriteAnimParams(&editor->widgets11018[2], TOP_CELLS, TOP_ANIMATIONS, 0);
+    editor->widgets11018[2].imageEngine = 0x28;
+    SetSpriteAnimationIndex(editor->widgets11018[2].image, 0x94);
+    AddDisplayChild(&editor->playerList, &editor->widgets11018[2]);
+    SetSpriteAnimParams(&editor->widgets11018[3], TOP_CELLS, TOP_ANIMATIONS, 0);
+    editor->widgets11018[3].imageEngine = 0x28;
+    AddDisplayChild(&editor->playerList, &editor->widgets11018[3]);
+    SET_SCENE_CONTROL(control);
+    *(void **)&editor->gridControlMotion[52] = control;
+    editor->gridControl[33] = (u8) ((editor->gridControl[33] & ~1) | 1);
+    AddDisplayChild(&editor->vtable38, &editor->canvasControl);
+    AddDisplayChild(&editor->vtable38, &editor->pageItemGroup);
+    AddDisplayChild(&editor->vtable38, &editor->colorGroup);
+    AddDisplayChild(&editor->vtable38, &editor->tool9OptionGroup);
+    AddDisplayChild(&editor->vtable38, &editor->selectionOptionGroup);
+    AddDisplayChild(&editor->vtable38, &editor->stampCategoryGroup);
+    AddDisplayChild(&editor->vtable38, &editor->textOptionGroup);
+    AddDisplayChild(&editor->vtable38, &editor->shapeGroup);
+    AddDisplayChild(&editor->vtable38, &editor->toolGroup);
+    AddDisplayChild(&editor->vtable38, &editor->colorMark);
+    AddDisplayChild(&editor->vtable38, &editor->pageItemMark);
+    AddDisplayChild(&editor->vtable38, &editor->buttonList);
+    AddDisplayChild(&editor->vtable38, &editor->frameList);
+    AddDisplayChild(&editor->vtable38, &editor->toolPanelList);
+    AddDisplayChild(&editor->vtable38, SCENE_WIDGET(0x19C));
+    AddDisplayChild(&editor->vtable38, &editor->subPanelList);
+    AddDisplayChild(&editor->vtable38, &editor->textColorList);
+    AddDisplayChild(&editor->vtable38, &editor->fontList);
+    AddDisplayChild(&editor->vtable38, &editor->speedList);
+    AddDisplayChild(&editor->vtable38, editor->toolCursors);
+    AddDisplayChild(&editor->vtable38, &editor->toolCursors[1]);
+    AddDisplayChild(&editor->vtable38, &editor->pickerAnimationPanel);
+    AddDisplayChild(&editor->vtable38, &editor->pickerFramePanel);
+    AddDisplayChild(&editor->vtable38, &editor->pickerList);
+    AddDisplayChild(&editor->vtable38, &editor->toolCursors[2]);
+    AddDisplayChild(&editor->vtable38, &editor->toolCursors[TOOL_HIGHLIGHT]);
+    AddDisplayChild(&editor->vtable38, &editor->toolCursors[4]);
+    AddDisplayChild(&editor->vtable38, &editor->playerList);
+    AddDisplayChild(&editor->vtable38, &editor->slidePanel);
+    AddDisplayChild(&editor->vtable38, editor->sweepWidgets);
+    AddDisplayChild(&editor->vtable38, &editor->sweepWidgets[1]);
+    AddDisplayChild(&editor->vtable38, editor->controlC84);
+    AddDisplayChild(&editor->vtable38, &editor->widget1BF04);
+    AddDisplayChild(&editor->vtable38, SCENE_WIDGET(0xEDC));
+    AddDisplayChild(&editor->vtable38, editor->canvasControl.object);
+    AddDisplayChild(&editor->vtable38, editor->gridControl);
+    AddDisplayChild(&editor->vtable38, editor->textPanel);
+    if (ResumeTutorialScript(editor->textPanel) != 0) {
+        SetUpSceneBalloon(scene);
+        HideControlAndRefresh((s32) editor->canvasControl.object);
+        SET_SCENE_CONTROL(control);
+        *(void **)&editor->canvasControl.object[0x58] = control;
+        SetSpriteAnimParams(&editor->widget1BF04, editor->spriteParams[0], editor->spriteParams[1], 0);
+        SET_SCENE_CONTROL(control);
+        FIELD_AT(editor->widget1BF04.vtable, Unknown (**)(void *, Unknown *, void *), 0x38)(&editor->widget1BF04, &target_021ff968, control);
+        SetControlVisibility(&editor->widget1BF04, 0);
+        *(s8 *)&editor->widget1BF04.pad18[0] = 1;
+        SetUpEventProcSprite(editor->textPanel, editor->spriteParams[0], editor->spriteParams[1], 0, (s32) (void *)(0xBE));
+        SET_SCENE_CONTROL(control);
+        *(void **)&editor->textPanel[0x58] = control;
+        *(void **)&editor->textPanel[0x118] = (void *) editor->gridControl;
+        *(void **)&editor->textPanel[0x11C] = (void *) SCENE_WIDGET(0xEDC);
+        *(void **)&editor->textPanel[0x120] = (void *) &editor->widget1BF04;
+        *(void **)&editor->textPanel[0x124] = (void *) editor->canvasControl.object;
+        *(void **)&editor->textPanel[0x114] = (void *) SCENE_WIDGET(0x19C);
+        *(void **)&editor->textPanel[0x110] = (void *) &editor->tilemaps[9];
+        *(s16 *)&editor->textPanel[0xD8] = 0x200;
+        adjustText = CALLBACK_WORD(93, 1) - 0x70;
+        *(s32 *)&editor->textPanel[0x2F8] = CALLBACK_WORD(93, 0);
+        *(s32 *)&editor->textPanel[0x2FC] = adjustText;
+        adjustTextEnd = CALLBACK_WORD(92, 1) - 0x70;
+        *(s32 *)&editor->textPanel[0x2E0] = CALLBACK_WORD(92, 0);
+        *(s32 *)&editor->textPanel[0x2E4] = adjustTextEnd;
     }
-    M2C_FIELD(arg0, void **, 0xEF78) = var_r1_16;
-    M2C_FIELD(arg0, u8 *, 0xEF40) = (u8) (M2C_FIELD(arg0, u8 *, 0xEF40) | 0x80);
-    SetSpriteAnimParams(((u8 *)arg0) + 0x11018, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-    M2C_FIELD(arg0, s16 *, 0x11184) = 0x28;
-    M2C_FIELD(arg0, s16 *, 0x1102C) = 0xB8;
-    M2C_FIELD(arg0, s16 *, 0x1102E) = 0x68;
-    SetControlVisibility(((u8 *)arg0) + 0x11018, 0);
-    AddDisplayChild(((u8 *)arg0) + 0xEF20, ((u8 *)arg0) + 0x11018);
-    SetSpriteAnimParams(((u8 *)arg0) + 0x11188, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-    M2C_FIELD(arg0, s16 *, 0x112F4) = 0x28;
-    SetSpriteAnimationIndex(((u8 *)arg0) + 0x11250, 0xCA);
-    M2C_FIELD(arg0, s16 *, 0x1119C) = 0x80;
-    M2C_FIELD(arg0, s16 *, 0x1119E) = 0x36;
-    SetControlVisibility(((u8 *)arg0) + 0x11188, 0);
-    AddDisplayChild(((u8 *)arg0) + 0xEF20, ((u8 *)arg0) + 0x11188);
-    SetSpriteAnimParams(((u8 *)arg0) + 0x112F8, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-    M2C_FIELD(arg0, s16 *, 0x11464) = 0x28;
-    SetSpriteAnimationIndex(((u8 *)arg0) + 0x113C0, 0x94);
-    AddDisplayChild(((u8 *)arg0) + 0xEF20, ((u8 *)arg0) + 0x112F8);
-    SetSpriteAnimParams(((u8 *)arg0) + 0x11468, M2C_FIELD(arg0, s32 *, 0x24E0), M2C_FIELD(arg0, s32 *, 0x24E4), 0);
-    M2C_FIELD(arg0, s16 *, 0x115D4) = 0x28;
-    AddDisplayChild(((u8 *)arg0) + 0xEF20, ((u8 *)arg0) + 0x11468);
-    var_r0_16 = arg0;
-    if (arg0 != NULL) {
-        var_r0_16 = ((u8 *)arg0) + 0x38;
+    isComic4 = 1;
+    if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
+        isComic4 = 0;
     }
-    M2C_FIELD(arg0, void **, 0x1BE80) = var_r0_16;
-    M2C_FIELD(arg0, u8 *, 0x1BE49) = (u8) ((M2C_FIELD(arg0, u8 *, 0x1BE49) & ~1) | 1);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1B970);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x7BFC);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x654C);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x5D20);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x5950);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x48F8);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x5124);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x3AFC);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x2B8C);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x7A8C);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x8CE0);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x8E50);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xBD28);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xD7E0);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x19C);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x115D8);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x11B00);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x13168);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x13F30);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1C380);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1C4F0);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x18020);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x19CC8);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x14A18);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1C660);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1C7D0);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1C940);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xEF20);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xE5A8);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1CAB0);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1CC20);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xC84);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1BF04);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0xEDC);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1BA38);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1BE28);
-    AddDisplayChild(((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x1C074);
-    if (CheckScriptSceneReady(((u8 *)arg0) + 0x1C074) != 0) {
-        InitSceneScriptControls(arg0);
-        HideControlAndRefresh((s32) (((u8 *)arg0) + 0x1BA38));
-        var_r1_17 = arg0;
-        if (arg0 != NULL) {
-            var_r1_17 = ((u8 *)arg0) + 0x38;
-        }
-        M2C_FIELD(arg0, void **, 0x1BA90) = var_r1_17;
-        SetSpriteAnimParams(((u8 *)arg0) + 0x1BF04, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0);
-        var_r2_6 = arg0;
-        if (arg0 != NULL) {
-            var_r2_6 = ((u8 *)arg0) + 0x38;
-        }
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x1BF04), M2C_UNK (**)(void *, M2C_UNK *, void *), 0x38)(((u8 *)arg0) + 0x1BF04, &target_021ff968, var_r2_6);
-        SetControlVisibility(((u8 *)arg0) + 0x1BF04, 0);
-        M2C_FIELD(arg0, s8 *, 0x1BF1C) = 1;
-        outgoing_0 = (void *)(0xBE);
-        SetUpEventProcSprite(((u8 *)arg0) + 0x1C074, M2C_FIELD(arg0, s32 *, 0x24D0), M2C_FIELD(arg0, s32 *, 0x24D4), 0, (s32) outgoing_0);
-        var_r5_2 = arg0;
-        if (arg0 != NULL) {
-            var_r5_2 = ((u8 *)arg0) + 0x38;
-        }
-        M2C_FIELD(arg0, void **, 0x1C0CC) = var_r5_2;
-        M2C_FIELD(arg0, void **, 0x1C18C) = (void *) (((u8 *)arg0) + 0x1BE28);
-        M2C_FIELD(arg0, void **, 0x1C190) = (void *) (((u8 *)arg0) + 0xEDC);
-        M2C_FIELD(arg0, void **, 0x1C194) = (void *) (((u8 *)arg0) + 0x1BF04);
-        M2C_FIELD(arg0, void **, 0x1C198) = (void *) (((u8 *)arg0) + 0x1BA38);
-        M2C_FIELD(arg0, void **, 0x1C188) = (void *) (((u8 *)arg0) + 0x19C);
-        M2C_FIELD(arg0, void **, 0x1C184) = (void *) (((u8 *)arg0) + 0x2B00);
-        M2C_FIELD(arg0, s16 *, 0x1C14C) = 0x200;
-        sp84 = M2C_FIELD(&target_02202600, s32 *, 0x2E8);
-        temp_r3_2 = M2C_FIELD(&target_02202600, s32 *, 0x2EC) - 0x70;
-        M2C_FIELD(arg0, s32 *, 0x1C36C) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x2E8);
-        M2C_FIELD(arg0, s32 *, 0x1C370) = temp_r3_2;
-        sp88 = temp_r3_2;
-        temp_r0_12 = M2C_FIELD(&target_02202600, s32 *, 0x2E4) - 0x70;
-        M2C_FIELD(arg0, s32 *, 0x1C354) = (s32) M2C_FIELD(&target_02202600, s32 *, 0x2E0);
-        sp7C = M2C_FIELD(&target_02202600, s32 *, 0x2E0);
-        sp80 = temp_r0_12;
-        M2C_FIELD(arg0, s32 *, 0x1C358) = temp_r0_12;
-    }
-    var_r1_18 = 1;
-    if ((gGraphicsEditTarget != 2) && (gGraphicsEditTarget != 5)) {
-        var_r1_18 = 0;
-    }
-    temp_r0_13 = M2C_FIELD(arg0, u32 *, 0x2534);
-    if (var_r1_18 != 0) {
-        var_r4_3 = 1;
+    colorRows = editor->images2524[0].heightTiles;
+    if (isComic4 != 0) {
+        ownRows = 1;
     } else {
-        var_r4_3 = 2;
+        ownRows = 2;
     }
-    M2C_FIELD(arg0, s32 *, 0x1DE04) = (s32) (((gGraphicsColorPage - (((s32) (temp_r0_13 + (temp_r0_13 >> 0x1F)) >> 1) - var_r4_3)) * 0xE) + gGraphicsEditColor);
-    InitCanvasSurface(((u8 *)arg0) + 0x2574, 4, 4U);
-    M2C_FIELD(arg0, M2C_UNK **, 0x1DE48) = &target_021ffb28;
-    M2C_FIELD(arg0, void **, 0x1DE4C) = (void *) (((u8 *)arg0) + 0x1DE54);
-    M2C_FIELD(arg0, s16 *, 0x1DE50) = 0x10;
-    M2C_FIELD(arg0, s16 *, 0x1DE52) = 0x10;
-    var_r2_7 = 0;
-    temp_r1_3 = ((u8 *)arg0) + 0x1DE48;
+    /* the colour chosen last, counted from the first of the player's own pages */
+    editor->subEditItem = (s32) (((gGraphicsColorPage - (((s32) (colorRows + (colorRows >> 0x1F)) >> 1) - ownRows)) * 0xE) + gGraphicsEditColor);
+    InitCanvasSurface(&editor->glyphSurface, 4, 4U);
+    editor->brushMask = (const u8 *) &target_021ffb28;
+    editor->selectionData = editor->selectionPixels;
+    *(s16 *)&editor->selectionWidth = 0x10;
+    *(s16 *)&editor->selectionHeight = 0x10;
+    canvasFrame = 0;
+    clip = &editor->brushMask;
     do {
-        temp_r0_14 = ((u8 *)arg0) + (var_r2_7 << 8);
-        M2C_FIELD(temp_r0_14, void **, 0x1CE68) = temp_r1_3;
-        var_r2_7 += 1;
-        M2C_FIELD(temp_r0_14, void **, 0x1CEE8) = temp_r1_3;
-    } while (var_r2_7 < 4);
-    M2C_FIELD(arg0, u32 *, 0x1DDF4) = (u32) gGraphicsColorPage;
-    M2C_FIELD(arg0, s8 *, 0x1DDFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1DE00) = 0;
-    PlaceColorMark(arg0);
-    target_021efc38(arg0, 0x38);
-    RenderColorButtonIcons(arg0, 0, 0, &target_021ffb28); /* r3: retail leftover, counted as read by the input scan */
-    if ((gGraphicsEditTarget != 0) && (gGraphicsEditTarget != 3)) {
-
-    } else {
+        canvasFrameBase = ((u8 *)scene) + (canvasFrame << 8);
+        FIELD_AT(canvasFrameBase, void **, EDITOR_OFFSET(canvas[0][0].pad28)) = clip;
+        canvasFrame += 1;
+        FIELD_AT(canvasFrameBase, void **, EDITOR_OFFSET(canvas[0][1].pad28)) = clip;
+    } while (canvasFrame < 4);
+    *(u32 *)&editor->optionPage = (u32) gGraphicsColorPage;
+    *(s8 *)&editor->optionToggle = 0;
+    editor->optionValue = 0;
+    PlaceColorMark(scene);
+    DrawPatternToolIcon(scene, 0x38);
+    RenderColorButtonIcons(scene, 0, 0, &target_021ffb28); /* r3: retail leftover, counted as read by the input scan */
+    if ((gGraphicsEditTarget == GRAPHICS_EDIT_BACKGROUND) || (gGraphicsEditTarget == GRAPHICS_EDIT_BACKGROUND_PART)) {
         gGraphicsEditFrame = 0;
     }
     switch (gGraphicsEditTarget) {
     default:
         break;
-    case 0:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-        ResetGraphicsCanvasForAssetType(arg0, gGraphicsEditFrame, GetGraphicsEditTargetData((u32) arg0, gGraphicsEditTarget, gGraphicsEditFrame));
-        UploadTileLayer((void *) ((gGraphicsEditFrame * 0xC) + (s32) (((u8 *)arg0) + 0x1CDD4)));
-        UploadTileLayer((void *) ((gGraphicsEditFrame * 0xC) + (s32) (((u8 *)arg0) + 0x1CE04)));
+    case GRAPHICS_EDIT_BACKGROUND:
+    case GRAPHICS_EDIT_COMIC_PANEL:
+    case GRAPHICS_EDIT_BACKGROUND_PART:
+    case GRAPHICS_EDIT_OBJECT_PART:
+    case GRAPHICS_EDIT_COMIC_PANEL_PART:
+        ResetGraphicsCanvasForAssetType(scene, gGraphicsEditFrame, GetGraphicsEditTargetData((u32) scene, gGraphicsEditTarget, gGraphicsEditFrame));
+        UploadTileLayer((void *) ((gGraphicsEditFrame * 0xC) + (s32) editor->mainLayers));
+        UploadTileLayer((void *) ((gGraphicsEditFrame * 0xC) + (s32) editor->subLayers));
         break;
-    case 1:
-        var_r7_3 = 0;
+    case GRAPHICS_EDIT_OBJECT:
+        layerFrame = 0;
         do {
-            ResetGraphicsCanvasForAssetType(arg0, var_r7_3, GetGraphicsEditTargetData((u32) arg0, gGraphicsEditTarget, var_r7_3));
-            UploadTileLayer((void *) ((var_r7_3 * 0xC) + (s32) (((u8 *)arg0) + 0x1CE04)));
-            var_r7_3 += 1;
-        } while (var_r7_3 < 4);
-        UploadTileLayer((void *) ((gGraphicsEditFrame * 0xC) + (s32) (((u8 *)arg0) + 0x1CDD4)));
-        CopyCanvasLayerBuffer(((u8 *)arg0) + 0x1D8C0, ((u8 *)arg0) + 0x1D240 + (gGraphicsEditFrame << 7));
+            ResetGraphicsCanvasForAssetType(scene, layerFrame, GetGraphicsEditTargetData((u32) scene, gGraphicsEditTarget, layerFrame));
+            UploadTileLayer((void *) ((layerFrame * 0xC) + (s32) editor->subLayers));
+            layerFrame += 1;
+        } while (layerFrame < 4);
+        UploadTileLayer((void *) ((gGraphicsEditFrame * 0xC) + (s32) editor->mainLayers));
+        CopyCanvasLayerBuffer(&editor->backgroundUnderObject, (u8 *)editor->mainCanvas + (gGraphicsEditFrame << 7));
         break;
     }
     switch (gGraphicsEditTarget) {
-    case 3:
-        LoadRecordBackgroundPart(arg0, target_020c0b6c);
+    case GRAPHICS_EDIT_BACKGROUND_PART:
+        LoadRecordBackgroundPart(scene, target_020c0b6c);
         break;
-    case 4:
-        outgoing_0 = (void *)(gGraphicsEditFrame);
-        LoadRecordFramePart(arg0, target_020c0b6c, (s32) gGraphicsEditObject, gGraphicsEditAnimation, (u32) outgoing_0);
+    case GRAPHICS_EDIT_OBJECT_PART:
+        LoadRecordFramePart(scene, target_020c0b6c, (s32) gGraphicsEditObject, gGraphicsEditAnimation, (u32) (void *)(gGraphicsEditFrame));
         break;
     }
-    temp_r1_4 = M2C_FIELD(arg0, u32 *, 0x1DD54);
-    M2C_FIELD(arg0, s32 *, 0x1DD4C) = (s32) ((s32) (temp_r1_4 + (temp_r1_4 >> 0x1F)) >> 1);
-    temp_r1_5 = M2C_FIELD(arg0, u32 *, 0x1DD58);
-    M2C_FIELD(arg0, s32 *, 0x1DD50) = (s32) ((s32) (temp_r1_5 + (temp_r1_5 >> 0x1F)) >> 1);
-    ClampCanvasScrollAndUpdateArrows(arg0);
-    DrawSelectionFrame(arg0);
-    DrawGraphicsCanvasBorder(arg0);
+    width = *(u32 *)&editor->canvasWidth;
+    editor->targetScrollX = (s32) ((s32) (width + (width >> 0x1F)) >> 1);
+    height = *(u32 *)&editor->canvasHeight;
+    editor->targetScrollY = (s32) ((s32) (height + (height >> 0x1F)) >> 1);
+    ClampCanvasScrollAndUpdateArrows(scene);
+    DrawSelectionFrame(scene);
+    DrawGraphicsCanvasBorder(scene);
     switch (gGraphicsEditTarget) {
     default:
         break;
-    case 0:
-        M2C_FIELD(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C), s8 *, 0x34) = 0;
-        DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
+    case GRAPHICS_EDIT_BACKGROUND:
+        FIELD_AT(EDITED_GAME, s8 *, 0x34) = 0;
+        DrawSpriteText_0203753c((s32) &editor->slideWidgets[4], EDITED_GAME + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
         break;
-    case 1:
-        M2C_FIELD(gSaveWriteRecord, s8 *, 0x34) = 0;
-        DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), ((u8 *)gSaveWriteRecord) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
-        DrawSpriteText_020375f0(((u8 *)arg0) + 0xE960, (s32 *) GetObjectName((s32) gSaveWriteRecord, gGraphicsEditObject), ((u8 *)arg0) + 0x960); /* r2: retail address temp, counted as read */
-        DrawEditedAnimationName((s32) arg0);
-        LoadBackgroundBehindObject(arg0);
-        RenderPreviousFrameOnionSkin(arg0);
-        UpdateFrameIndicator((s32) arg0);
-        UpdateFrameAddDeleteButtons(arg0);
-        UpdatePlayButtonIcon(arg0, 1);
-        UpdateFrameAnimationControls(arg0);
-        UpdateFrameOverlayButton(arg0);
-        UpdateGraphicsMenuObjects(arg0, 1);
+    case GRAPHICS_EDIT_OBJECT:
+        FIELD_AT(gSaveWriteRecord, s8 *, 0x34) = 0;
+        DrawSpriteText_0203753c((s32) &editor->slideWidgets[4], ((u8 *)gSaveWriteRecord) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
+        DrawSpriteText_020375f0(&editor->slideWidgets[2], (s32 *) GetObjectName((s32) gSaveWriteRecord, gGraphicsEditObject), SCENE_WIDGET(0x960)); /* r2: retail address temp, counted as read */
+        DrawEditedAnimationName((s32) scene);
+        LoadBackgroundBehindObject(scene);
+        RenderPreviousFrameOnionSkin(scene);
+        UpdateFrameIndicator((s32) scene);
+        UpdateFrameAddDeleteButtons(scene);
+        UpdatePlayButtonIcon(scene, 1);
+        UpdateFrameAnimationControls(scene);
+        UpdateFrameOverlayButton(scene);
+        UpdateGraphicsMenuObjects(scene, 1);
         break;
-    case 2:
-    case 5:
-        M2C_FIELD((((u8 *)gSaveWriteRecord) + gGraphicsEditFrame), s8 *, 0x3100) = 1;
-        M2C_FIELD(gSaveWriteRecord, s8 *, 0x34) = 0;
-        DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), ((u8 *)gSaveWriteRecord) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
+    case GRAPHICS_EDIT_COMIC_PANEL:
+    case GRAPHICS_EDIT_COMIC_PANEL_PART:
+        FIELD_AT((((u8 *)gSaveWriteRecord) + gGraphicsEditFrame), s8 *, 0x3100) = 1;
+        FIELD_AT(gSaveWriteRecord, s8 *, 0x34) = 0;
+        DrawSpriteText_0203753c((s32) &editor->slideWidgets[4], ((u8 *)gSaveWriteRecord) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
         break;
-    case 3:
-    case 4:
-        M2C_FIELD(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C), s8 *, 0x34) = 0;
-        DrawSpriteText_0203753c((s32) (((u8 *)arg0) + 0xEC40), M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C) + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
-        SetSpriteAnimationIndex(((u8 *)arg0) + 0xE8B8, 0xC0);
-        DrawSpriteText_020375f0(((u8 *)arg0) + 0xE960, (s32 *) GetMessageString((s32) &gMessageBank, target_021a2bbc), ((u8 *)arg0) + 0x960); /* r2: retail address temp, counted as read */
+    case GRAPHICS_EDIT_BACKGROUND_PART:
+    case GRAPHICS_EDIT_OBJECT_PART:
+        FIELD_AT(EDITED_GAME, s8 *, 0x34) = 0;
+        DrawSpriteText_0203753c((s32) &editor->slideWidgets[4], EDITED_GAME + 0x1C, 0); /* r2 = 0 left from the strb, counted as read */
+        SetSpriteAnimationIndex(editor->slideWidgets[1].image, 0xC0);
+        DrawSpriteText_020375f0(&editor->slideWidgets[2], (s32 *) GetMessageString((s32) &gMessageBank, target_021a2bbc), SCENE_WIDGET(0x960)); /* r2: retail address temp, counted as read */
         break;
     }
-    M2C_FIELD(arg0, s16 *, 0x1CD98) = (s16) gGraphicsLastTool;
+    editor->previousTool = (s16) gGraphicsLastTool;
     if ((s32) gGraphicsLastTool >= 5) {
-        M2C_FIELD(arg0, s16 *, 0x1CD98) = 1;
+        editor->previousTool = 1;
     }
-    InitializePromptTextLayers(arg0, (s32) GetMessageString((s32) &gMessageBank, *(s32 *)((u8 *)&target_022007f8 + (M2C_FIELD(arg0, s16 *, 0x1CD98) << 6))), 1U, 1);
+    InitializePromptTextLayers(scene, (s32) GetMessageString((s32) &gMessageBank, *(s32 *)((u8 *)&target_022007f8 + (editor->previousTool << 6))), 1U, 1);
     if (gEditLock != 3) {
         switch (gGraphicsEditTarget) {
         default:
             break;
-        case 0:
-            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &gMessageBank, 0xF009E));
+        case GRAPHICS_EDIT_BACKGROUND:
+            SetPromptTextImmediate((s32) scene, GetMessageString((s32) &gMessageBank, 0xF009E));
             break;
-        case 1:
-            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &gMessageBank, 0xF00A1));
+        case GRAPHICS_EDIT_OBJECT:
+            SetPromptTextImmediate((s32) scene, GetMessageString((s32) &gMessageBank, 0xF00A1));
             break;
-        case 2:
-            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &gMessageBank, 0xF00A0));
+        case GRAPHICS_EDIT_COMIC_PANEL:
+            SetPromptTextImmediate((s32) scene, GetMessageString((s32) &gMessageBank, 0xF00A0));
             break;
-        case 3:
-        case 4:
-        case 5:
-            SetPromptTextImmediate((s32) arg0, GetMessageString((s32) &gMessageBank, 0xF009F));
+        case GRAPHICS_EDIT_BACKGROUND_PART:
+        case GRAPHICS_EDIT_OBJECT_PART:
+        case GRAPHICS_EDIT_COMIC_PANEL_PART:
+            SetPromptTextImmediate((s32) scene, GetMessageString((s32) &gMessageBank, 0xF009F));
             break;
         }
     } else {
-        ResetPromptText((s32) arg0);
-        HideElementAtD4C((s32) arg0);
-        InitSceneSubobjectD4C((s32) arg0);
-        SetControlVisibility(((u8 *)arg0) + 0xD8B8, 0);
-        SetMotionReverse(((u8 *)arg0) + 0xDFE8, 0);
-        SeekControlAnimationToEnd(((u8 *)arg0) + 0xDFE8);
+        ResetPromptText((s32) scene);
+        SlideHelpTextOut((s32) scene);
+        FinishHelpTextSlide((s32) scene);
+        SetControlVisibility(editor->toolPanel, 0);
+        SetMotionReverse(&editor->toolPanel[5], 0);
+        JumpObjectMotionToEnd(&editor->toolPanel[5]);
     }
-    if (IsGraphicsEditLocked(arg0) != 0) {
-        HideElementAtD4C((s32) arg0);
-        InitSceneSubobjectD4C((s32) arg0);
+    if (IsGraphicsEditLocked(scene) != 0) {
+        SlideHelpTextOut((s32) scene);
+        FinishHelpTextSlide((s32) scene);
     }
-    LoadBgPaletteSlot(0x14, 0);
-    LoadBgPaletteSlot(0x15, 0);
-    LoadBgPaletteSlot(0x17, 0);
-    LoadBgPaletteSlot(0x17, 1);
-    LoadBgPaletteSlot(0x24, 0);
-    LoadBgPaletteSlot(0x27, 0);
-    LoadBgPaletteSlot(0x27, 1);
-    SelectRadioButton(((u8 *)arg0) + 0x2B8C, M2C_FIELD(arg0, s16 *, 0x1CD98));
-    SelectRadioButton(((u8 *)arg0) + 0x3AFC, 0);
-    SelectRadioButton(((u8 *)arg0) + 0x48F8, 0);
-    SelectRadioButton(((u8 *)arg0) + 0x5124, 0);
-    SelectRadioButton(((u8 *)arg0) + 0x5950, 0);
-    SelectRadioButton(((u8 *)arg0) + 0x5D20, 0);
-    SelectRadioButton(((u8 *)arg0) + 0x654C, gGraphicsEditColor);
-    SelectRadioButton(((u8 *)arg0) + 0x7BFC, M2C_FIELD(arg0, s16 *, 0x1DE20));
-    RefreshGraphicsCanvasControls(arg0);
-    temp_r0_15 = M2C_FIELD(arg0, s16 *, 0x2C62);
-    switch (temp_r0_15) {
+    ClearVramTile(0x14, 0);
+    ClearVramTile(0x15, 0);
+    ClearVramTile(0x17, 0);
+    ClearVramTile(0x17, 1);
+    ClearVramTile(0x24, 0);
+    ClearVramTile(0x27, 0);
+    ClearVramTile(0x27, 1);
+    SelectRadioButton(&editor->toolGroup, editor->previousTool);
+    SelectRadioButton(&editor->shapeGroup, 0);
+    SelectRadioButton(&editor->stampCategoryGroup, 0);
+    SelectRadioButton(&editor->textOptionGroup, 0);
+    SelectRadioButton(&editor->selectionOptionGroup, 0);
+    SelectRadioButton(&editor->tool9OptionGroup, 0);
+    SelectRadioButton(&editor->colorGroup, gGraphicsEditColor);
+    SelectRadioButton(&editor->pageItemGroup, editor->textItem);
+    RefreshGraphicsCanvasControls(scene);
+    chosenTool = editor->toolGroup.selected;
+    switch (chosenTool) {
     default:
         break;
     case 0:
-        M2C_FIELD(arg0, M2C_UNK **, 0x1DE48) = &target_021ffa28;
+        editor->brushMask = (const u8 *) &target_021ffa28;
         break;
     case 1:
-        M2C_FIELD(arg0, M2C_UNK **, 0x1DE48) = &target_021ffb28;
+        editor->brushMask = (const u8 *) &target_021ffb28;
         break;
     case 2:
-        M2C_FIELD(arg0, M2C_UNK **, 0x1DE48) = &target_021ffc28;
+        editor->brushMask = (const u8 *) &target_021ffc28;
         break;
     case 3:
-        M2C_FIELD(arg0, M2C_UNK **, 0x1DE48) = &target_021ffd28;
+        editor->brushMask = (const u8 *) &target_021ffd28;
         break;
     case 6:
-        M2C_FIELD(arg0, M2C_UNK **, 0x1DE48) = NULL;
+        editor->brushMask = NULL;
         break;
     }
-    SetSpriteAnimationIndex(((u8 *)arg0) + 0xD980, *(s16 *)((u8 *)&target_022007f0 + (M2C_FIELD(arg0, s16 *, 0x1CD98) << 6)));
-    if (gGraphicsEditTarget == 2) {
-        var_r1_19 = 1;
+    SetSpriteAnimationIndex(editor->toolPanel[0].image, *(s16 *)((u8 *)&target_022007f0 + (editor->previousTool << 6)));
+    if (gGraphicsEditTarget == GRAPHICS_EDIT_COMIC_PANEL) {
+        isComicPanel = 1;
     } else {
-        var_r1_19 = 0;
+        isComicPanel = 0;
     }
-    SetControlVisibility(((u8 *)arg0) + 0xE438, var_r1_19);
-    SetEntryAnimation(((u8 *)arg0) + 0xE438, 0, gGraphicsEditFrame);
-    HideRestrictedGraphicsControls((s32) arg0);
-    outgoing_0 = (void *)(1);
-    StartDisplayFade((s32) (((u8 *)arg0) + 0x1BE28), 1, 0x10, 1, (s8) outgoing_0);
-    M2C_FIELD(arg0, s32 *, 0x1BEDC) = (s32) M2C_FIELD(&gNoCallback, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x1BEE0) = (s32) M2C_FIELD(&gNoCallback, s32 *, 4);
-    temp_r1_6 = (unsigned char *)(GetMessageString((s32) &gMessageBank, 0xE0022));
-    if ((gGraphicsEditTarget != 2) && (gGraphicsEditTarget != 5)) {
-
-    }
-    M2C_FIELD(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C), s8 *, 0x34) = 0;
-    if (strcmp(M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB2C) + 0x1C, temp_r1_6) == 0) {
-        var_r1_20 = 1;
+    SetControlVisibility(&editor->toolPanel[8], isComicPanel);
+    SetEntryAnimation(&editor->toolPanel[8], 0, gGraphicsEditFrame);
+    HideRestrictedGraphicsControls((s32) scene);
+    StartDisplayFade((s32) editor->gridControl, 1, 0x10, 1, (s8) (void *)(1));
+    editor->gridControlCallback.function = (s32) FIELD_AT(&gNoCallback, s32 *, 0);
+    editor->gridControlCallback.thisAdjust = (s32) FIELD_AT(&gNoCallback, s32 *, 4);
+    secretTitle = (u8 *) (GetMessageString((s32) &gMessageBank, 0xE0022));
+    FIELD_AT(EDITED_GAME, s8 *, 0x34) = 0;
+    if (strcmp(EDITED_GAME + 0x1C, secretTitle) == 0) {
+        isSecretTitle = 1;
     } else {
-        var_r1_20 = 0;
+        isSecretTitle = 0;
     }
-    M2C_FIELD(arg0, u8 *, 0x1CDC4) = var_r1_20;
-    if (var_r1_20 & 0xFF) {
-        var_r1_21 = 0x1B;
+    editor->isMarioPaint = isSecretTitle;
+    if (isSecretTitle & 0xFF) {
+        musicGroup = 0x1B;
     } else {
-        var_r1_21 = 0x19;
+        musicGroup = 0x19;
     }
-    CheckFileExistsWhenIdle(&gSound, var_r1_21);
-    if (IsSceneEnabled() != 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x1CDC4) != 0) {
-            var_r1_22 = 0x10F;
+    LoadScreenSoundGroup(&gSound, musicGroup);
+    if (IsSaveFlag2ClearOrEditLocked() != 0) {
+        if (editor->isMarioPaint != 0) {
+            music = 0x10F;
         } else {
-            var_r1_22 = 0x164;
+            music = 0x164;
         }
-        PlayMusicOnce(&gSound, var_r1_22);
+        PlayMusicOnce(&gSound, music);
     }
-    SeekControlAnimationToEnd(((u8 *)arg0) + 0xAEC8);
-    SeekControlAnimationToEnd(((u8 *)arg0) + 0xB038);
+    JumpObjectMotionToEnd(&editor->buttons[22]);
+    JumpObjectMotionToEnd(&editor->buttons[23]);
 }
 

@@ -25,64 +25,64 @@ void DrawSceneMessage_021f884c(MicrogameEditor *, int message, int lower),
 extern "C" void ShowEditorActionChoiceHelp(MicrogameEditor *editor, int rows) {
   int lower = rows == 4;
   switch (editor->state.current) {
-  case 5:
+  case EDITOR_START_PLACE_KIND:
     DrawSceneMessage_021f884c(editor, 0x1500D4 + editor->pickedValue, lower);
     break;
-  case 6:
+  case EDITOR_START_POINT_OR_AREA:
     DrawSceneMessage_021f884c(editor, 0x1500D0 + editor->pickedValue, lower);
     break;
-  case 7:
+  case EDITOR_START_OVERLAP:
     DrawSceneMessage_021f884c(editor, 0x1500D2 + editor->pickedValue, lower);
     break;
-  case 15:
+  case EDITOR_TAP_TARGET:
     DrawSceneMessage_021f884c(editor, 0x1500C8 + editor->pickedValue, lower);
     break;
-  case 16:
+  case EDITOR_TIME_KIND:
     DrawSceneMessage_021f884c(editor, 0x1500C6 + editor->pickedValue, lower);
     break;
-  case 18:
+  case EDITOR_CONTACT_KIND:
     DrawSceneMessage_021f884c(editor, 0x1500B8 + editor->pickedValue, lower);
     break;
-  case 19:
+  case EDITOR_TOUCH_SHAPE:
     DrawSceneMessage_021f884c(editor, 0x1500B4 + editor->pickedValue, lower);
     break;
-  case 20:
+  case EDITOR_OVERLAP_SHAPE:
     DrawSceneMessage_021f884c(editor, 0x1500B6 + editor->pickedValue, lower);
     break;
-  case 24:
+  case EDITOR_SWITCH_TEST:
     DrawSceneMessage_021f884c(editor, 0x1500C0 + editor->pickedValue, lower);
     break;
-  case 25:
+  case EDITOR_ART_TEST:
     DrawSceneMessage_021f884c(editor, 0x1500B2 + editor->pickedValue, lower);
     break;
-  case 32:
+  case EDITOR_GO_START_KIND:
     DrawSceneMessage_021f884c(editor, 0x150052 + editor->pickedValue, lower);
     break;
-  case 33:
+  case EDITOR_GO_START_POINT_OR_OBJECT:
     DrawSceneMessage_021f884c(editor, 0x150050 + editor->pickedValue, lower);
     break;
-  case 37:
+  case EDITOR_GO_DIRECTION_KIND:
     DrawSceneMessage_021f884c(editor, 0x15004D + editor->pickedValue, lower);
     break;
-  case 41:
+  case EDITOR_JUMP_KIND:
     DrawSceneMessage_021f884c(editor, 0x15004B + editor->pickedValue, lower);
     break;
-  case 42:
+  case EDITOR_JUMP_POINT_OR_AREA:
     DrawSceneMessage_021f884c(editor, 0x150047 + editor->pickedValue, lower);
     break;
-  case 43:
+  case EDITOR_JUMP_OVERLAP:
     DrawSceneMessage_021f884c(editor, 0x150049 + editor->pickedValue, lower);
     break;
-  case 50:
+  case EDITOR_ROAM_OVERLAP:
     DrawSceneMessage_021f884c(editor, 0x15005A + editor->pickedValue, lower);
     break;
-  case 56:
+  case EDITOR_SWITCH_ACTION:
     DrawSceneMessage_021f884c(editor, 0x1500AA + editor->pickedValue, lower);
     break;
-  case 57:
+  case EDITOR_ART_ACTION:
     DrawSceneMessage_021f884c(editor, 0x15003F + editor->pickedValue, lower);
     break;
-  case 67:
+  case EDITOR_WIN_SWITCH_TEST:
     DrawSceneMessage_021f884c(editor, 0x1500D6 + editor->pickedValue, lower);
     break;
   }

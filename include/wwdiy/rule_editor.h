@@ -16,13 +16,13 @@
 #define EditorCallbacks target_0220b5e0           // member callback table
 #define RestartControlAnimation target_0200f274
 #define SetPromptTextImmediate target_02039814
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define SetEntryAnimation target_02011960
 #define PositionEditorPanel target_02204278
 #define IsObjectRuleSlotUsed target_02030a34
-#define IsEditorRuleSet target_02030ad8
+#define IsWinConditionGroupUsed target_02030ad8
 #define CopyRuleEntries target_0202f5a8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
 #define Messages target_021a2760
 #define NoCallback target_020bfc00
@@ -30,10 +30,10 @@ extern "C" {
 extern u8 *CurrentGame;
 extern u8 EditorCallbacks[];
 void RestartControlAnimation(u8 *, int), SetPromptTextImmediate(u8 *, int),
-    MoveSpriteToObjectPos(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int),
+    MoveDisplayObjectToObject(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int),
     PositionEditorPanel(u8 *, MemberCallbackRecord);
 int IsObjectRuleSlotUsed(u8 *game, int object, int rule),
-    IsEditorRuleSet(u8 *game, int group);
+    IsWinConditionGroupUsed(u8 *game, int group);
 SavedRule *CopyRuleEntries(SavedRule *, const SavedRule *);
 }
 

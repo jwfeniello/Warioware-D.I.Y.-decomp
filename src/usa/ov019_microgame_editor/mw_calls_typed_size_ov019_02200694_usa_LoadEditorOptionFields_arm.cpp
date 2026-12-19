@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorArtPlaybackChoice ov019_02200694_usa_LoadEditorOptionFields
 #define ClampUnsigned_021e389c target_021e389c
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
 #define ReadRuleBits target_0202d690
 #define GetMessageString target_0200c3cc
 #define ShowSlidingEditorControl_022032e4 target_022032e4
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ResetEditorPanelControlVisibility target_021fc9c0
 #define GetObjectArtRate target_020310a4
 #define ShowFramePreviewPage target_02203dd0
@@ -23,9 +23,9 @@ extern "C" {
 extern u8 gSaveManagerHigh[], gMessageBank[];
 int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
     GetMessageString(u8 *, int);
-void MoveControlToControl(EditorControl *, EditorControl *),
+void PlaceDisplayObjectAt(EditorControl *, EditorControl *),
     ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *);
 /* Byte 0x15 of the art's entry: its speed. */
 int GetObjectArtRate(u8 *game, int object, int art);
@@ -91,15 +91,15 @@ extern "C" void OpenEditorArtPlaybackChoice(MicrogameEditor *editor, int refresh
     editor->chosenArt = editor->previewArt;
   editor->control.flags |= CONTROL_BUSY;
   ShowSlidingEditorControl_022032e4(editor, &editor->artPlaybackPanel, refresh, 1);
-  MoveControlToControl(&editor->PLAYBACK_CURSOR, &editor->artPlaybackButtons[editor->option]);
-  MoveControlToControl(&editor->SPEED_CURSOR,
+  PlaceDisplayObjectAt(&editor->PLAYBACK_CURSOR, &editor->artPlaybackButtons[editor->option]);
+  PlaceDisplayObjectAt(&editor->SPEED_CURSOR,
                   &editor->artPlaybackButtons[editor->artSpeed + SPEED_BUTTONS]);
   if (!((EnabledBit *)&editor->previewPanel.inputFlags)->enabled) {
     editor->areaLeft = 180;
     editor->areaTop = -19;
     ShowFramePreviewPage(editor);
   }
-  DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14008F));
+  DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14008F));
   ResetEditorPanelControlVisibility(editor);
   DrawObjectAnimationName(editor, editor->chosenObject, editor->chosenArt);
   DrawMenuLabels_021f6f14(editor);

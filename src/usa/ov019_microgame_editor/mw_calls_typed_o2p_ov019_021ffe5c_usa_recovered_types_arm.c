@@ -1,16 +1,15 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorObjectChoice ov019_021ffe5c_usa_recovered_types
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ReadRuleBits target_0202d690
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ClampUnsigned_021e389c target_021e389c
 #define UpdateObjectSelectorButtons target_021f8a94
 #define LoadEditorBackgrounds target_021f168c
 #define gPalettes target_021a0a6c
-#define LoadTwoResources target_0200136c
-#define LoadBackgroundDefault target_02007f08
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFileForTarget target_02007f08
 #define gBgLayers target_021a0ad0
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
@@ -41,12 +40,12 @@ extern u8 target_021a0b0c[];
 u8 *GetMessageString(s32 *bank, s32 id);
 u32 ReadRuleBits(const void *bits, s32 start, s32 width);
 u32 ClampUnsigned_021e389c(u32, u32, u32);
-void LoadTwoResources(u8 *);
-void LoadBackgroundDefault(u8 *layer, s32, s32 *file, s32);
+void SetRomDirectory(u8 *);
+void LoadPaletteFileForTarget(u8 *layer, s32, s32 *file, s32);
 void FillTilemapRange(u8 *layer, u16 tile);
 void LoadScreenTilemap(u8 *layer, s32 *file, s32, s32);
 void SetControlVisibility(void *, s32);
-void DrawEditorPromptBackground(MicrogameEditor *, u8 *image, s32 text);
+void DrawPromptTextLayer(MicrogameEditor *, u8 *image, s32 text);
 void HideInactiveEditorPanel(MicrogameEditor *);
 void LoadEditorBackgrounds(MicrogameEditor *, s32);
 void UpdateObjectSelectorButtons(MicrogameEditor *, s32, s32, s32, s32, s32, s32);
@@ -71,29 +70,29 @@ void OpenEditorObjectChoice(MicrogameEditor *editor, s32 refresh) {
         if ((editor->newRule == 0) && (editor->newItem == 0) && (editor->actionChanged == 0)) {
             goto read_from_item;
         }
-        switch (editor->state.current) { case 23: editor->chosenObject = editor->object; break; default: editor->chosenObject = -1U; break; }
+        switch (editor->state.current) { case EDITOR_SWITCH_OBJECT: editor->chosenObject = editor->object; break; default: editor->chosenObject = -1U; break; }
     } else {
 read_from_item:
         switch (editor->state.current) {
-        case 10:
+        case EDITOR_START_ATTACH_OBJECT:
             editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 13, 4), 0U, 0xEU);
             break;
-        case 21:
+        case EDITOR_CONTACT_OBJECT:
             editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 6, 4), 0U, 0xEU);
             break;
-        case 23:
+        case EDITOR_SWITCH_OBJECT:
             editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 12, 4), 0U, 0xEU);
             break;
-        case 35:
+        case EDITOR_GO_START_OBJECT:
             editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 4), 0U, 0xEU);
             break;
-        case 46:
+        case EDITOR_JUMP_OBJECT:
             editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 18, 4), 0U, 0xEU);
             break;
-        case 48:
+        case EDITOR_SWAP_OBJECT:
             editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0U, 0xEU);
             break;
-        case 53:
+        case EDITOR_TARGET_OBJECT:
             editor->chosenObject = ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0U, 0xEU);
             break;
         case EDITOR_PICK_WIN_CONDITION:
@@ -104,37 +103,37 @@ read_from_item:
     ShowSlidingEditorControl_022032e4(editor, &editor->objectPanel, refresh, 1);
     SetControlVisibility(&editor->objectButtons[0], 0);
     switch (editor->state.current) {
-    case 10:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x140092));
+    case EDITOR_START_ATTACH_OBJECT:
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x140092));
         break;
-    case 21:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14007C));
+    case EDITOR_CONTACT_OBJECT:
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14007C));
         break;
-    case 23:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x140082));
+    case EDITOR_SWITCH_OBJECT:
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x140082));
         break;
-    case 35:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14006B));
+    case EDITOR_GO_START_OBJECT:
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14006B));
         break;
-    case 46:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x140061));
+    case EDITOR_JUMP_OBJECT:
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x140061));
         break;
-    case 48:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14005F));
+    case EDITOR_SWAP_OBJECT:
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14005F));
         break;
-    case 53:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14005D));
+    case EDITOR_TARGET_OBJECT:
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14005D));
         break;
     case EDITOR_PICK_WIN_CONDITION:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14009A));
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, 0x14009A));
         break;
     }
     ResetEditorPanelControlVisibility(editor);
-    LoadTwoResources(&target_0220f170);
+    SetRomDirectory(&target_0220f170);
     LoadScreenTilemap(gBgLayers, &target_0220f444, 0, 0);
     FillTilemapRange(target_021a0b0c, 0U);
     switch (editor->state.current) {
-    case 10:
+    case EDITOR_START_ATTACH_OBJECT:
         UpdateObjectSelectorButtons(editor, 0, 1, 0, 1, 0, 1);
         LoadEditorBackgrounds(editor, 0);
         break;
@@ -142,15 +141,15 @@ read_from_item:
         UpdateObjectSelectorButtons(editor, 0, 1, 1, 1, 1, 0);
         LoadEditorBackgrounds(editor, 1);
         break;
-    case 23:
+    case EDITOR_SWITCH_OBJECT:
         UpdateObjectSelectorButtons(editor, 0, 1, 1, 1, 0, 0);
         LoadEditorBackgrounds(editor, 0);
         break;
     case EDITOR_PICK_WIN_CONDITION:
         UpdateObjectSelectorButtons(editor, 0, 1, 1, 1, 0, 0);
-        LoadTwoResources(&target_0220f170);
-        LoadBackgroundDefault(gPalettes, 0x34, &target_0220f31c, 0);
-        LoadBackgroundDefault(gPalettes, 0x18, &target_0220f328, 0);
+        SetRomDirectory(&target_0220f170);
+        LoadPaletteFileForTarget(gPalettes, 0x34, &target_0220f31c, 0);
+        LoadPaletteFileForTarget(gPalettes, 0x18, &target_0220f328, 0);
         break;
     default:
         UpdateObjectSelectorButtons(editor, 0, 1, 0, 1, 0, 0);

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferResponse ov005_021e606c_usa_UpdateTransferResponse
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define IsTransferIdleFlagClear target_0220286c
 #define IsAnimationFinished target_02047940
 #define IsTransferWidgetActive target_02202b54
@@ -37,7 +37,7 @@ extern "C" {
 int IsTransferIdleFlagClear(u8 *), IsAnimationFinished(void *), IsTransferWidgetActive(u8 *);
 u8 ReadTransferSelectionAndReply(u8 *, int);
 void DispatchTransferResponse(u8 *), CancelPromptWindow(u8 *), PressPromptChoiceSecond(u8 *),
-    PlaySoundEffectAlt(u8 *, int);
+    StopSoundEffect(u8 *, int);
 }
 
 extern "C" void UpdateTransferResponse(u8 *s) {
@@ -60,14 +60,14 @@ extern "C" void UpdateTransferResponse(u8 *s) {
         CancelPromptWindow(s);
         s[0x25ae] = 1;
         *(int *)(s + 0x25b0) = result;
-        PlaySoundEffectAlt(s + 0x4bb80, 15);
+        StopSoundEffect(s + 0x4bb80, 15);
         return;
       }
     } else {
       if ((unsigned)(result - 1) > 1 || *(int *)(s + 0x2534) < 60)
         return;
       PressPromptChoiceSecond(s);
-      PlaySoundEffectAlt(s + 0x4bb80, 15);
+      StopSoundEffect(s + 0x4bb80, 15);
       s[0x264c] |= 128;
       return;
     }

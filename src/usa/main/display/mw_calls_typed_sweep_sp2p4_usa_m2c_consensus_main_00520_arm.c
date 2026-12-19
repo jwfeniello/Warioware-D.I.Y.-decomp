@@ -1,25 +1,24 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SyncSpriteAffinePosition main_02011798_usa_m2c_consensus_sweep_sp2p4_byte
 #define ComputeSpriteAffinePosition target_02009f0c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
+#include "wwdiy/widget.h"
 
-void ComputeSpriteAffinePosition(void *, s16);
+void ComputeSpriteAffinePosition(void *, short);  /* enters the image's OAM entries */
 
-void SyncSpriteAffinePosition(void *arg0) {
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x20) << 0x1C) >> 0x1F) == 0) {
+#define FIXED(pixels) ((pixels) << 12)
+
+/* CSprite's DRAW: while it and its motion are visible, puts its image at its
+ * place on the screen and draws it on the screens of `target`. */
+void SyncSpriteAffinePosition(DisplaySpriteControl *sprite) {
+    if (sprite->object.flags.visible == 0) {
         return;
     }
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x40) << 0x1F) >> 0x1F) == 0) {
+    if (sprite->object.motionFlags.shown == 0) {
         return;
     }
-    M2C_FIELD(arg0, s32 *, 0xCC) = (s32) (M2C_FIELD(arg0, s16 *, 0x10) << 0xC);
-    M2C_FIELD(arg0, s32 *, 0xD0) = (s32) (M2C_FIELD(arg0, s16 *, 0x12) << 0xC);
-    ComputeSpriteAffinePosition(((void *)arg0) + 0xC8, M2C_FIELD(arg0, s16 *, 0x16C));
+    SPRITE_IMAGE(sprite)->x = FIXED(sprite->object.screenX);
+    SPRITE_IMAGE(sprite)->y = FIXED(sprite->object.screenY);
+    ComputeSpriteAffinePosition(sprite->image, sprite->target);
 }
-

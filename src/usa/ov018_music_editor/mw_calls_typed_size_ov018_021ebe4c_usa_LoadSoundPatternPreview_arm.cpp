@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadSoundPatternPreview ov018_021ebe4c_usa_LoadSoundPatternPreview
+#define RefreshReferenceNoteSprites target_021eaa44
 #define AllocWithFlags target_02002730
-#define ClearAndInitRecord_0202e7c0 target_0202e7c0
+#define ClearGame target_0202e7c0
 #define LoadFile target_02001304
 #define ValidateLoadedCreation target_0202d79c
 #define FreeHeapLocked target_0200274c
@@ -14,9 +15,9 @@ struct PatternPair {
 };
 extern "C" {
 u8 *AllocWithFlags(int, int);
-void ClearAndInitRecord_0202e7c0(u8 *), LoadFile(int, u8 *),
+void ClearGame(u8 *), LoadFile(int, u8 *),
     ValidateLoadedCreation(u8 *, int, int), FreeHeapLocked(u8 *),
-    target_021eaa44(NoteEditor *);
+    RefreshReferenceNoteSprites(NoteEditor *);
 }
 
 #define RECORD_BUFFER_SIZE 65536
@@ -24,10 +25,10 @@ void ClearAndInitRecord_0202e7c0(u8 *), LoadFile(int, u8 *),
 
 /* Loads the microgame record of file `item` into a 64 KB buffer and copies
  * the header and first two patterns of its song into referenceHeader and
- * referencePatterns, then frees the buffer and calls target_021eaa44. */
+ * referencePatterns, then frees the buffer and calls RefreshReferenceNoteSprites. */
 extern "C" void LoadSoundPatternPreview(NoteEditor *editor, int item) {
   u8 *buffer = AllocWithFlags(RECORD_BUFFER_SIZE, 1);
-  ClearAndInitRecord_0202e7c0(buffer);
+  ClearGame(buffer);
   LoadFile(item, buffer);
   ValidateLoadedCreation(buffer, 0, 0);
   u8 *song = buffer + RECORD_SONG_OFFSET;
@@ -41,5 +42,5 @@ extern "C" void LoadSoundPatternPreview(NoteEditor *editor, int item) {
   *(PatternPair *)editor->referencePatterns = *(PatternPair *)(song + MUSIC_SONG_PATTERNS_OFFSET);
   if (buffer)
     FreeHeapLocked(buffer);
-  target_021eaa44(editor);
+  RefreshReferenceNoteSprites(editor);
 }

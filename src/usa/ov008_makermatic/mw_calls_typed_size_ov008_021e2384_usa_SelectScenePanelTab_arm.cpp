@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectMakerMaticGameLength ov008_021e2384_usa_SelectScenePanelTab
 #define SetControlVisibility target_0200ea20
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
 extern "C" {
-void MoveSpriteToObjectPos(MakerMaticSprite *, MakerMaticSprite *, int, int), SetControlVisibility(SceneList *, int),
+void MoveDisplayObjectToObject(MakerMaticSprite *, MakerMaticSprite *, int, int), SetControlVisibility(SceneList *, int),
     PlaySoundEffect(u8 *, int);
 }
 
@@ -22,7 +22,7 @@ extern "C" void SelectMakerMaticGameLength(MakerMatic *scene, MakerMaticSprite *
   scene->length = length;
   /* The option is addressed from the array as bytes, as the retail code
    * computes it. */
-  MoveSpriteToObjectPos(&scene->lengthSprites[MAKERMATIC_LENGTH_CURSOR],
+  MoveDisplayObjectToObject(&scene->lengthSprites[MAKERMATIC_LENGTH_CURSOR],
                         (MakerMaticSprite *)((u8 *)scene->lengthSprites + length * MAKERMATIC_SPRITE_SIZE), 8, 4);
   scene->lengthSprites[MAKERMATIC_LENGTH_CURSOR].active = 0;
   SetControlVisibility(&scene->shortList, scene->length == MAKERMATIC_LENGTH_SHORT);

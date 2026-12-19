@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitTransferScreen ov005_021e1004_usa_indexed_structs
 #define SetTransferPanelCallback target_021fbcd8_a2485581291

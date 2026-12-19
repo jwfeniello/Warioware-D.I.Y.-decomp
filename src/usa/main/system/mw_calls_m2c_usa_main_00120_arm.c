@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SendCardCommand8B main_020030b4_usa_m2c
 #define SendCardCommand85 main_020030a0_usa_m2c
@@ -8,121 +7,140 @@
 #define SendCardCommand84 main_020030e8_usa_m2c
 #define CheckCardTransferArguments main_02003474_usa_m2c
 #define RestartCardRead main_02003418_usa_m2c
-#define CopyDefaultRect main_02003a88_usa_m2c
-#define GetCardStatus main_02003ab4_usa_m2c
+#define GetCardNandId main_02003a88_usa_m2c
+#define GetCardNandError main_02003ab4_usa_m2c
 #define gCardNand target_020c94a8
 #define CloseCardRead target_02003314
 #define SendCardCommandWaitIdle target_02002c48
 #define CheckCardNandLayout target_02003178
 #define StartCardRead target_02003378
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/system.h"
 
- SendCardCommandWaitIdle();
- CheckCardNandLayout();
- CloseCardRead();
-extern M2C_UNK gCardNand;
-extern s32 StartCardRead();
+void SendCardCommandWaitIdle();
+void CheckCardNandLayout();
+int CloseCardRead();
+int StartCardRead();
 
-void SendCardCommand8B(s32 arg0) {
-    SendCardCommandWaitIdle(0x8B000000U, arg0);
+/* The game card's header, which the system keeps in shared memory. */
+#define CARD_HEADER_AREAS 0x027FFE94       /* + 0x94: the ends of the read-only and save areas */
+#define HEADER_AREA(i) (((unsigned short *)CARD_HEADER_AREAS)[i])
+#define HEADER_CHIP_SIZE (*((unsigned char *)CARD_HEADER_AREAS - 0x80))  /* + 0x14 */
+#define HEADER_ROM_CONTROL (*(int *)((unsigned char *)CARD_HEADER_AREAS - 0x34))  /* + 0x60 */
+#define AREA_UNIT_SHIFT 17                 /* areas are counted in 128 KB */
+
+/* CardNandState.error values set here. */
+#define ERROR_ARGUMENTS 1
+#define ERROR_SEEK 0x83
+#define ERROR_CLOSE 0x8E
+#define ERROR_STEP 0x80                    /* set in the errors of a failed command */
+
+/* The card commands sent on their own; `flags` is or-ed into the card
+ * control register. */
+void SendCardCommand8B(int flags) {
+    SendCardCommandWaitIdle(CARD_CMD_8B, flags);
 }
 
-void SendCardCommand85(s32 arg0) {
-    SendCardCommandWaitIdle(0x85000000U, arg0);
+void SendCardCommand85(int flags) {
+    SendCardCommandWaitIdle(CARD_CMD_85, flags);
 }
 
-void SendCardCommand82(s32 arg0) {
-    SendCardCommandWaitIdle(0x82000000U, arg0);
+void SendCardCommand82(int flags) {
+    SendCardCommandWaitIdle(CARD_CMD_82, flags);
 }
 
+/* Takes the layout of the card's NAND chip (the read-only area, the save
+ * area, the chip size) and the bus settings from the card header. */
 void ReadCardHeaderMemoryInfo(void) {
-    s32 temp_r0;
+    int romControl;
 
-    M2C_FIELD(&gCardNand, s32 *, 0) = (s32) (M2C_FIELD((void *)0x027FFE94, u16 *, 0) << 0x11);
-    M2C_FIELD(&gCardNand, s32 *, 4) = (s32) (M2C_FIELD((void *)0x027FFE94, u16 *, 2) << 0x11);
-    M2C_FIELD(&gCardNand, s32 *, 0x20) = (s32) (0x20000 << M2C_FIELD((void *)0x027FFE94, u8 *, -0x80));
-    temp_r0 = M2C_FIELD((void *)0x027FFE94, s32 *, -0x34) & 0x7F7FFF;
-    M2C_FIELD(&gCardNand, s32 *, 0x40) = temp_r0;
-    M2C_FIELD(&gCardNand, s32 *, 0x44) = (s32) (temp_r0 & 0x406000);
+    gCardNand.romEnd = HEADER_AREA(0) << AREA_UNIT_SHIFT;
+    gCardNand.saveStart = HEADER_AREA(1) << AREA_UNIT_SHIFT;
+    gCardNand.capacity = 0x20000 << HEADER_CHIP_SIZE;
+    romControl = HEADER_ROM_CONTROL & 0x7F7FFF;
+    gCardNand.romControl = romControl;
+    gCardNand.commandFlags = romControl & 0x406000;
     CheckCardNandLayout();
 }
 
-void SendCardCommandB5(s32 arg0) {
-    SendCardCommandWaitIdle(0xB5000000U, arg0);
+void SendCardCommandB5(int flags) {
+    SendCardCommandWaitIdle(CARD_CMD_B5, flags);
 }
 
-void SendCardCommand84(s32 arg0) {
-    SendCardCommandWaitIdle(0x84000000U, arg0);
+void SendCardCommand84(int flags) {
+    SendCardCommandWaitIdle(CARD_CMD_84, flags);
 }
 
-s32 CheckCardTransferArguments(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_r3;
+/* Checks the arguments of a card read or write: `transfer` must be 1-3 or -1
+ * (how the words are moved), `offset` and `size` multiples of `unit`, and the
+ * range inside the save area. Returns 0 and records the error otherwise;
+ * `progress` then tells which check failed. */
+int CheckCardTransferArguments(int offset, int size, int transfer, int unit) {
+    int mask;
 
-    if (((arg2 < 1) || (arg2 > 3)) && (arg2 != -1)) {
-        M2C_FIELD(&gCardNand, s32 *, 0x38) = 2;
+    if (((transfer < 1) || (transfer > 3)) && (transfer != -1)) {
+        gCardNand.progress = 2;
         CloseCardRead();
-        M2C_FIELD(&gCardNand, s32 *, 0x28) = 1;
+        gCardNand.error = ERROR_ARGUMENTS;
         return 0;
     }
-    if ((arg3 - 1) != 0) {
-        var_r3 = 1;
+    /* Probably meant as `unit - 1`: as written only odd values are refused. */
+    if ((unit - 1) != 0) {
+        mask = 1;
     } else {
-        var_r3 = 0;
+        mask = 0;
     }
-    if (var_r3 & (arg0 | arg1)) {
-        M2C_FIELD(&gCardNand, s32 *, 0x38) = 0;
+    if (mask & (offset | size)) {
+        gCardNand.progress = 0;
         CloseCardRead();
-        M2C_FIELD(&gCardNand, s32 *, 0x28) = 1;
+        gCardNand.error = ERROR_ARGUMENTS;
         return 0;
     }
-    if (arg1 == 0) {
-        M2C_FIELD(&gCardNand, s32 *, 0x38) = 1;
+    if (size == 0) {
+        gCardNand.progress = 1;
         CloseCardRead();
-        M2C_FIELD(&gCardNand, s32 *, 0x28) = 1;
+        gCardNand.error = ERROR_ARGUMENTS;
         return 0;
     }
-    if ((u32) (arg1 + (M2C_FIELD(&gCardNand, s32 *, 4) + arg0)) <= (u32) M2C_FIELD(&gCardNand, u32 *, 0x20)) {
+    if (size + (gCardNand.saveStart + offset) <= gCardNand.capacity) {
         return 1;
     }
     CloseCardRead();
-    M2C_FIELD(&gCardNand, s32 *, 0x28) = 1;
+    gCardNand.error = ERROR_ARGUMENTS;
     return 0;
 }
 
-s32 RestartCardRead(u32 arg0) {
+/* Ends the open read and starts one at `address`; a read has to be opened
+ * again at every 128 KB block. Returns 0 on failure. */
+int RestartCardRead(unsigned int address) {
     if (CloseCardRead() == 0) {
         CloseCardRead();
-        M2C_FIELD(&gCardNand, s32 *, 0x28) = 0x8E;
+        gCardNand.error = ERROR_CLOSE;
         return 0;
     }
-    if (StartCardRead(arg0) != 0) {
+    if (StartCardRead(address) != 0) {
         return 1;
     }
     CloseCardRead();
-    M2C_FIELD(&gCardNand, s32 *, 0x28) = 0x83;
+    gCardNand.error = ERROR_SEEK;
     return 0;
 }
 
-void CopyDefaultRect(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(&gCardNand, s32 *, 0x10);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(&gCardNand, s32 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(&gCardNand, s32 *, 0x18);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(&gCardNand, s32 *, 0x1C);
+/* Copies the 16-byte ID of the card's NAND chip. */
+void GetCardNandId(unsigned int *id) {
+    id[0] = gCardNand.id[0];
+    id[1] = gCardNand.id[1];
+    id[2] = gCardNand.id[2];
+    id[3] = gCardNand.id[3];
 }
 
-s32 GetCardStatus(void) {
-    s32 var_r0;
+/* The card driver's last error; 4 stands for any failed command. */
+int GetCardNandError(void) {
+    int error;
 
-    var_r0 = M2C_FIELD(&gCardNand, s32 *, 0x28);
-    if (var_r0 & 0x80) {
-        var_r0 = 4;
+    error = gCardNand.error;
+    if (error & ERROR_STEP) {
+        error = 4;
     }
-    return var_r0;
+    return error;
 }
-

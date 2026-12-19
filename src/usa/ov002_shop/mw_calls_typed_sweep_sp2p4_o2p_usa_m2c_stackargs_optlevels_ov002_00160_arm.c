@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMenuCategoryControlVisibility ov002_021ea710_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 #define CompareScoreRecords ov002_021ebe98_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
@@ -21,7 +20,7 @@ void SetEntryAnimation(void *, s32, s32);
 /* Shows the arrows of the booth view that lead to another booth: up from
  * the bottom row, down from the top row, left from the right column and
  * right from the left column (left and right also when entered in mode 1
- * or 2 with data_021a2b67 set; up and down only in entry mode 0). Shows
+ * or 2 with gShopEntryHome set; up and down only in entry mode 0). Shows
  * each arrow's mark with it (the shifts test MENU_CONTROL_VISIBLE, bit 3;
  * a mask compiles differently), sets the marks' animations from the booth's
  * column and row, and resets the arrows' animations. */

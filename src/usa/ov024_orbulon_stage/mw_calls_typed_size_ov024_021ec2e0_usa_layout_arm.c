@@ -1,77 +1,66 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_OnCommand ov024_021ec2e0_usa_layout
 #define LoadTileResourceAt target_02008fac
-#define gScreens target_020c94f4
-#define gMainBg1 target_021a0ae4
-#define gSubBg1 target_021a0b34
 #define LoadSceneBackgroundCharData target_02008a28
 #define SetControlVisibility target_0200ea20
-#define SetScenePanelVisibility target_021ef674
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
+#define ShowOrbulonOverlay target_021ef674
+#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/orbulon_stage.h"
 
-M2C_UNK LoadSceneBackgroundCharData();
-M2C_UNK LoadTileResourceAt();
-M2C_UNK SetControlVisibility();
-M2C_UNK SetScenePanelVisibility();
-extern M2C_UNK gScreens;
-extern M2C_UNK gMainBg1;
-extern M2C_UNK gSubBg1;
-extern M2C_UNK target_021f04a8;
+int LoadSceneBackgroundCharData();
+int LoadTileResourceAt();
+int SetControlVisibility();
+int ShowOrbulonOverlay();
 
-void OrbulonStage_OnCommand(void *arg0) {
-    struct ObjectFields {
-        u8 reserved_0[280412];
-        s32 field_4475c;
-        s32 field_44760;
-        s32 field_44764;
-    };
+/* gOrbulonMainOpenCharacters[0] and gOrbulonSubOpenCharacters[0]: the
+ * compiler reached both from one address, that of a table before them. */
+#define FIRST_MAIN_OPEN_CHARACTERS gOrbulonMainOpenRedFiles[(0x021f0500 - 0x021f04a8) / 4]
+#define FIRST_SUB_OPEN_CHARACTERS gOrbulonMainOpenRedFiles[(0x021f0560 - 0x021f04a8) / 4]
 
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 var_r4;
+/* The command text comes: hides the rocket, the height and the sky and
+ * shows the first picture of the smoke that will part before the microgame
+ * (OrbulonStage_UpdateCommand). */
+void OrbulonStage_OnCommand(OrbulonStage *stage) {
+    int mainSky;
+    int subSky;
+    int i;
 
-    var_r4 = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~4);
-    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) & ~4);
-    do {
-        SetControlVisibility((void *) ((var_r4 * 0x170) + (arg0 + 0x42D68)), 0);
-        var_r4 += 1;
-    } while (var_r4 < 3);
-    SetControlVisibility(arg0 + 0x431B8, 0);
-    LoadSceneBackgroundCharData(0x15, M2C_FIELD(&target_021f04a8, M2C_UNK **, 0x58), 0, 1);
-    temp_r0 = ((struct ObjectFields *)arg0)->field_4475c;
-    switch (temp_r0) {
-    case 0:
-        LoadTileResourceAt(&gMainBg1, 0, arg0 + 0x42A5C);
+    gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG2;
+    gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG2;
+    for (i = 0; i < STAGE_SCORE_DIGITS; i++)
+        SetControlVisibility(&stage->heightDigits[i], 0);
+    SetControlVisibility(&stage->rocket, 0);
+    LoadSceneBackgroundCharData(TARGET_MAIN_BG1, FIRST_MAIN_OPEN_CHARACTERS, 0, 1);
+    mainSky = stage->sky;
+    switch (mainSky) {
+    case ORBULON_SKY_BLUE:
+        LoadTileResourceAt(&gMainBg1, 0, stage->mainOpen);
         break;
-    case 1:
-        LoadTileResourceAt(&gMainBg1, 0, arg0 + 0x42BB0);
+    case ORBULON_SKY_RED:
+        LoadTileResourceAt(&gMainBg1, 0, stage->mainOpenRed);
         break;
     default:
-        LoadTileResourceAt(&gMainBg1, 0, arg0 + 0x42C78);
+        LoadTileResourceAt(&gMainBg1, 0, stage->mainOpenViolet);
         break;
     }
-    LoadSceneBackgroundCharData(0x25, M2C_FIELD(&target_021f04a8, M2C_UNK **, 0xB8), 0, 1);
-    temp_r0_2 = ((struct ObjectFields *)arg0)->field_4475c;
-    switch (temp_r0_2) {
-    case 0:
-        LoadTileResourceAt(&gSubBg1, 0, arg0 + 0x42AFC);
+    LoadSceneBackgroundCharData(TARGET_SUB_BG1, FIRST_SUB_OPEN_CHARACTERS, 0, 1);
+    subSky = stage->sky;
+    switch (subSky) {
+    case ORBULON_SKY_BLUE:
+        LoadTileResourceAt(&gSubBg1, 0, stage->subOpen);
         break;
-    case 1:
-        LoadTileResourceAt(&gSubBg1, 0, arg0 + 0x42BD8);
+    case ORBULON_SKY_RED:
+        LoadTileResourceAt(&gSubBg1, 0, stage->subOpenRed);
         break;
     default:
-        LoadTileResourceAt(&gSubBg1, 0, arg0 + 0x42CA0);
+        LoadTileResourceAt(&gSubBg1, 0, stage->subOpenViolet);
         break;
     }
-    ((struct ObjectFields *)arg0)->field_44760 = -1;
-    ((struct ObjectFields *)arg0)->field_44764 = -1;
-    SetScenePanelVisibility(arg0, 0);
+    stage->shownMainBg2 = ORBULON_NO_PICTURE;
+    stage->shownSubBg2 = ORBULON_NO_PICTURE;
+    ShowOrbulonOverlay(stage, 0);
 }
-

@@ -39,7 +39,7 @@ typedef struct EditorCallback {
 #define CONTROL_ENABLED 0x01   /* probably accepts touches */
 
 /* The 0xD8-byte control that heads a group of buttons ("panel"; constructed
- * by ConstructMenuControlBaseB). It shares its first 0xD8 bytes with
+ * by ConstructDisplayContainerB). It shares its first 0xD8 bytes with
  * EditorControl. Positions are relative to the parent; originX/originY are
  * the parent's absolute position (GetAbsoluteX returns x + originX). */
 typedef struct EditorPanel {
@@ -66,7 +66,8 @@ typedef struct EditorPanel {
      * (BeginEditorPanelCloseTransition) and set again when state 2 is
      * restored (RestoreEditorModeControls); meaning unknown. */
     unsigned char flags40;
-    unsigned char pad41[0x5C - 0x41];
+    unsigned char pad41[0x58 - 0x41];
+    void *receiver;                /* 0x58 the object the callbacks run on: the scene's control at 0x38 */
     /* 0x5C Probably called every frame while set (graphics_editor.h has
      * the same): the preview steps on panelF370 (AdvanceEditorRotationPreview,
      * ResetEditorControlPosition) wait for its time and then set the next
@@ -84,6 +85,7 @@ MICROGAME_EDITOR_FIELD(EditorPanel, animation, 0x24);
 MICROGAME_EDITOR_FIELD(EditorPanel, inputFlags, 0x2C);
 MICROGAME_EDITOR_FIELD(EditorPanel, flags40, 0x40);
 MICROGAME_EDITOR_FIELD(EditorPanel, originX, 0x38);
+MICROGAME_EDITOR_FIELD(EditorPanel, receiver, 0x58);
 MICROGAME_EDITOR_FIELD(EditorPanel, onUpdate, 0x5C);
 MICROGAME_EDITOR_FIELD(EditorPanel, onFinish, 0xB4);
 
@@ -134,13 +136,21 @@ typedef struct EditorControl {
     short top52;
     short left54;
     short top56;
-    unsigned char pad58[0x5C - 0x58];
+    void *receiver;                /* 0x58 as in EditorPanel */
     EditorCallback onUpdate;       /* 0x5C as in EditorPanel */
-    unsigned char pad64[0x74 - 0x64];
+    unsigned char pad64[0x6C - 0x64];
+    EditorCallback onPress;        /* 0x6C the stylus went down on it (menu_ui.h MenuSprite.press) */
     /* 0x74 Another callback slot (music_editor.h has one at the same
      * offset); PositionEditorControl sets callback 79 on its control. */
     EditorCallback callback74;
-    unsigned char pad7C[0xB4 - 0x7C];
+    unsigned char pad7C[0x8C - 0x7C];
+    /* 0x8C, 0x94 Probably called while the control is held, as in
+     * menu_ui.h (MenuSprite): the sliders, the timeline cursors and the
+     * draggable objects get their drag handler in both (SceneInit). */
+    EditorCallback hold8C;
+    EditorCallback hold94;
+    unsigned char pad9C[0xAC - 0x9C];
+    EditorCallback onRewound;      /* 0xAC probably run when its motion has played back to the start */
     EditorCallback onFinish;       /* 0xB4 */
     /* 0xBC Number of a list button: SelectEditorListItemOnTouch makes it
      * the selected item. */
@@ -154,7 +164,7 @@ typedef struct EditorControl {
      * object's place in objectOrder + 1 on the object's controls. */
     unsigned char drawOrder;
     unsigned char imageDF[0xF4 - 0xDF];
-    int imageF4;                   /* 0xF4 in the image; RefreshEditorPlaybackControls sets 1 while playing, 0 when paused */
+    int imageF4;                   /* 0xF4 in the image; ToggleTrialPlay sets 1 while playing, 0 when paused */
     unsigned char imageF8[0x164 - 0xF8];
     /* 0x164 In the image; probably OAM attribute 2. Bits 12-15 are
      * probably the sprite's palette: UpdateObjectSelectorButtons sets 0 on
@@ -180,7 +190,11 @@ MICROGAME_EDITOR_FIELD(EditorControl, left50, 0x50);
 MICROGAME_EDITOR_FIELD(EditorControl, top52, 0x52);
 MICROGAME_EDITOR_FIELD(EditorControl, left54, 0x54);
 MICROGAME_EDITOR_FIELD(EditorControl, onUpdate, 0x5C);
+MICROGAME_EDITOR_FIELD(EditorControl, receiver, 0x58);
+MICROGAME_EDITOR_FIELD(EditorControl, onPress, 0x6C);
 MICROGAME_EDITOR_FIELD(EditorControl, callback74, 0x74);
+MICROGAME_EDITOR_FIELD(EditorControl, hold8C, 0x8C);
+MICROGAME_EDITOR_FIELD(EditorControl, onRewound, 0xAC);
 MICROGAME_EDITOR_FIELD(EditorControl, onFinish, 0xB4);
 MICROGAME_EDITOR_FIELD(EditorControl, id, 0xBC);
 MICROGAME_EDITOR_FIELD(EditorControl, image, 0xC8);
@@ -208,7 +222,8 @@ typedef struct EditorSprite {
     /* 0x58 Object the callbacks run on (graphics_editor.h has the same):
      * InitStageDisplaySprites sets the scene's control at 0x38. */
     void *receiver;
-    unsigned char pad5C[0x6C - 0x5C];
+    EditorCallback onUpdate;       /* 0x5C as in EditorPanel */
+    unsigned char pad64[0x6C - 0x64];
     /* 0x6C Probably the press handler, as in graphics_editor.h:
      * InitStageDisplaySprites sets editor callback 172 on every
      * stageDisplay sprite. */
@@ -216,13 +231,17 @@ typedef struct EditorSprite {
     /* 0x74 Another callback slot, as in EditorControl: LoadEditorObjectPosition
      * clears positionSprite's. */
     EditorCallback callback74;
-    unsigned char pad7C[0xC8 - 0x7C];
+    unsigned char pad7C[0x8C - 0x7C];
+    EditorCallback hold8C;         /* 0x8C as in EditorControl */
+    EditorCallback hold94;
+    unsigned char pad9C[0xC8 - 0x9C];
     /* 0xC8-0xF8 The animation record of an object sprite. Read by
      * HasObjectAnimationPlayedOnce (0x02033198), which reports whether the
      * art has played once: frame count x frame time, or 60 ticks for a
      * one-frame art. */
     unsigned char *game;           /* 0xC8 the game the object is read from; 0 for none */
-    unsigned char padCC[0xD4 - 0xCC];
+    unsigned char padCC[0xD0 - 0xCC];
+    int target;                    /* 0xD0 VRAM target flags (DisplaySprite.target): 0x28 on the sub screen */
     /* 0xD4 Probably the draw layer: LoadEditorComparisonPreview sets 3 on
      * the second object when IsObjectInFrontOf(object, other) is set, else
      * 2; LoadEditorObjectPosition sets 2 or 1 the same way. */
@@ -249,7 +268,9 @@ typedef struct EditorSprite {
     /* 0xF8 20.12 time the animation has played; the preview steps on
      * panelF370 keep spriteF5B8's at 0. */
     int elapsed;
-    unsigned char padFC[0x101 - 0xFC];
+    short offsetX;                 /* 0xFC added to the position when drawn (DisplaySprite.offsetX) */
+    short offsetY;                 /* 0xFE */
+    unsigned char pad100;
     /* 0x101 Probably the switch state shown with the object (was byte101).
      * StartEditorSwitchPreview sets it on spriteFD10 from pickedValue in
      * the states of switch settings (24: the switch condition, whose
@@ -281,6 +302,10 @@ MICROGAME_EDITOR_FIELD(EditorSprite, receiver, 0x58);
 MICROGAME_EDITOR_FIELD(EditorSprite, onPress, 0x6C);
 MICROGAME_EDITOR_FIELD(EditorSprite, callback74, 0x74);
 MICROGAME_EDITOR_FIELD(EditorSprite, game, 0xC8);
+MICROGAME_EDITOR_FIELD(EditorSprite, onUpdate, 0x5C);
+MICROGAME_EDITOR_FIELD(EditorSprite, hold8C, 0x8C);
+MICROGAME_EDITOR_FIELD(EditorSprite, target, 0xD0);
+MICROGAME_EDITOR_FIELD(EditorSprite, offsetX, 0xFC);
 MICROGAME_EDITOR_FIELD(EditorSprite, layer, 0xD4);
 MICROGAME_EDITOR_FIELD(EditorSprite, wordDC, 0xDC);
 MICROGAME_EDITOR_FIELD(EditorSprite, object, 0xE0);
@@ -312,24 +337,43 @@ typedef struct EditorButtonLayout {
     short y;                       /* 0x04 */
     unsigned char halfWidth;       /* 0x06 */
     unsigned char halfHeight;      /* 0x07 */
-    unsigned char pad8[0x40 - 0x8];
+    short animation;               /* 0x08 sprite animation, -1 for a button without a picture */
+    short otherAnimation;          /* 0x0A probably the second one of a toggle (play / pause), else 0 */
+    int wordC;
+    int hint;                      /* 0x10 message shown when it is pressed, -1 for none ("Trial Play started!") */
+    int pressSound;                /* 0x14 */
+    EditorCallback onPress;        /* 0x18 */
+    unsigned char pad20[0x40 - 0x20]; /* 0x30 and 0x38 hold two more callbacks of a few buttons */
 } EditorButtonLayout;
 MICROGAME_EDITOR_SIZE(EditorButtonLayout, 0x40);
 MICROGAME_EDITOR_FIELD(EditorButtonLayout, halfWidth, 0x06);
+MICROGAME_EDITOR_FIELD(EditorButtonLayout, hint, 0x10);
+MICROGAME_EDITOR_FIELD(EditorButtonLayout, onPress, 0x18);
 
 /* The screen a running preview draws on (ConstructMicrogameDisplay,
  * 0x1188 bytes): the Display of wwdiy/microgame.h with one sprite per
  * object. MicrogameRuntime.display points at one of the editor's two. */
 typedef struct EditorDisplay {
-    unsigned char pad0[0x18];
+    unsigned char pad0[0xC];
+    /* 0x0C-0x14, 0x10E0, 0x117C As in MicrogameDisplay
+     * (wwdiy/microgame_engine.h). */
+    int target;
+    int bgPalette;                 /* 0x10 */
+    int objPalette;                /* 0x14 */
     EditorSprite sprites[EDITOR_OBJECTS]; /* 0x18 */
-    unsigned char pad1080[0x1180 - 0x1080];
+    unsigned char pad1080[0x10E0 - 0x1080];
+    void *particles;               /* 0x10E0 the confetti of the stage effect: confettiPanel */
+    unsigned char pad10E4[0x117C - 0x10E4];
+    int extraOams;                 /* 0x117C 2 on stageDisplay: the switch and centre marker of each object */
     short cursorX;                 /* 0x1180 -1 when reset (SetEditorFlagAndResetCursor) */
     short cursorY;                 /* 0x1182 */
     unsigned char pad1184[0x1188 - 0x1184];
 } EditorDisplay;
 MICROGAME_EDITOR_SIZE(EditorDisplay, 0x1188);
+MICROGAME_EDITOR_FIELD(EditorDisplay, bgPalette, 0x10);
 MICROGAME_EDITOR_FIELD(EditorDisplay, sprites, 0x18);
+MICROGAME_EDITOR_FIELD(EditorDisplay, particles, 0x10E0);
+MICROGAME_EDITOR_FIELD(EditorDisplay, extraOams, 0x117C);
 MICROGAME_EDITOR_FIELD(EditorDisplay, cursorX, 0x1180);
 
 /* A state with a pending next state (ClearSequenceCounter, AdvanceSequenceCounter).
@@ -344,23 +388,157 @@ typedef struct EditorStateMachine {
 } EditorStateMachine;
 
 /* Editor states (MicrogameEditor.state.current). GetEditorModePanel maps
- * each one to the panel it shows. Only states whose meaning the code shows
- * are named; the others appear as numbers in the sources. */
+ * each one to the panel it shows. From 3 on (except 13, 64 and 65) each is one
+ * question of a set-up, named after the prompt it draws (message id and text;
+ * scripts/messages.py). AdvanceEditorRuleWizardState holds their order,
+ * CancelEditorChoiceStep the way back.
+ * "Go" is MOVE_TRAVEL, "jump" MOVE_PLACE, "roam" MOVE_IN_AREA and "target"
+ * MOVE_FOLLOW of enum MoveMode (wwdiy/microgame_engine.h), by the names the
+ * editor shows (0x1400E3-E8). */
 enum MicrogameEditorState {
-    EDITOR_TOP = 0,                  /* probably the object view (its panel is artPanel);
-                                      * backing out of an unused new rule leads here */
-    EDITOR_OBJECT_RULE = 1,          /* a rule of the selected object */
-    EDITOR_RULE_ITEM = 13,           /* a condition (0-5) or action (6-11) of a rule */
-    EDITOR_PICK_CONDITION = 14,      /* probably the grid of condition kinds */
-    EDITOR_EDIT_CONDITION = 28,      /* closing it moves to the next condition */
-    EDITOR_PICK_ACTION = 30,         /* probably the grid of action kinds */
-    EDITOR_EDIT_ACTION = 63,         /* closing it moves to the next action */
-    EDITOR_WIN_GROUP = 64,           /* a win-condition group */
-    EDITOR_WIN_CONDITION = 65,       /* one condition of a win-condition group */
-    EDITOR_PICK_WIN_CONDITION = 66,  /* picks the object of the win condition (bits 4-7;
-                                      * OpenEditorObjectChoice); state 67 then picks
-                                      * its kind, 1 or 2 (OpenEditorRowChoice) */
-    EDITOR_EDIT_WIN_CONDITION = 68   /* closing it moves to the next win condition */
+    /* The views. */
+    EDITOR_TOP = 0,                        /* the object view (its panel is artPanel); backing out of an unused new rule leads here */
+    EDITOR_OBJECT_RULE = 1,                /* the AI of the selected object: Start (rule 0) and AI 1-5 */
+    EDITOR_LAYER_ORDER = 2,                /* "Decide what order objects are layered in." (0x150018) */
+    /* Start settings of an object (rule 0). */
+    EDITOR_START_ART = 3,                  /* 0x140090 "Set to which art?" */
+    EDITOR_START_ART_PLAYBACK = 4,         /* 0x14008F "Animation style and speed?"; skipped for an art of one frame */
+    EDITOR_START_PLACE_KIND = 5,           /* 0x140098 "At a location or attach to an object?" */
+    EDITOR_START_POINT_OR_AREA = 6,        /* 0x140091 "At a point or within an area?" */
+    EDITOR_START_OVERLAP = 7,              /* 0x140094 "Place anywhere or try not to overlap?" */
+    EDITOR_START_POINT = 8,                /* 0x140095 "Where?" */
+    EDITOR_START_AREA = 9,                 /* 0x140096 "What area?" */
+    EDITOR_START_ATTACH_OBJECT = 10,       /* 0x140092 "Attach to which object?" */
+    EDITOR_START_ATTACH_POINT = 11,        /* 0x140095 "Where?", relative to that object */
+    EDITOR_START_CONFIRM = 12,             /* 0x14008E "Are these Start settings OK?" */
+    /* Triggers (conditions) of a rule. */
+    EDITOR_RULE_ITEM = 13,                 /* a trigger (0-5) or action (6-11) of a rule */
+    EDITOR_PICK_CONDITION = 14,            /* 0x140089 "Select a trigger type." (enum ConditionKind - 1) */
+    EDITOR_TAP_TARGET = 15,                /* 0x140088 "When what is tapped?" (enum TouchTest) */
+    EDITOR_TIME_KIND = 16,                 /* 0x140087 "Set timing exactly or randomly?" (enum TimeTest) */
+    EDITOR_TIME = 17,                      /* 0x140085 "When?" or 0x140086 "Randomly between what points?" */
+    EDITOR_CONTACT_KIND = 18,              /* 0x140080 "What kind of contact?" (enum ContactTest) */
+    EDITOR_TOUCH_SHAPE = 19,               /* 0x14007E "When this object touches what?" (enum ContactShape) */
+    EDITOR_OVERLAP_SHAPE = 20,             /* 0x14007F "While this object overlaps what?" (enum ContactShape) */
+    EDITOR_CONTACT_OBJECT = 21,            /* 0x14007C "Which object?" */
+    EDITOR_CONTACT_AREA = 22,              /* 0x14007D "Which area?" */
+    EDITOR_SWITCH_OBJECT = 23,             /* 0x140082 "Trigger on which switch?" */
+    EDITOR_SWITCH_TEST = 24,               /* 0x140083 "Trigger when...?" (enum SwitchTest) */
+    EDITOR_ART_TEST = 25,                  /* 0x14007B "Based on what?" (enum AnimationTest) */
+    EDITOR_ART_TEST_ART = 26,              /* 0x14007A "While using which art?" */
+    EDITOR_OUTCOME_TEST = 27,              /* 0x140081 "What game condition should be met?" (enum OutcomeTest) */
+    EDITOR_EDIT_CONDITION = 28,            /* 0x140079 "Is this trigger OK?"; closing it moves to the next condition */
+    EDITOR_ASK_ACTION = 29,                /* 0x140055 "Decide on an action to perform for this trigger. Ready?" */
+    /* Actions of a rule. */
+    EDITOR_PICK_ACTION = 30,               /* 0x140078 "Select an action type." (enum ActionKind - 1) */
+    EDITOR_TRAVEL_TYPE = 31,               /* 0x140070 "Select a travel type." (enum MoveMode) */
+    EDITOR_GO_START_KIND = 32,             /* 0x14006F "Starting where?": current or another location */
+    EDITOR_GO_START_POINT_OR_OBJECT = 33,  /* 0x14006E "From a point or another object?" */
+    EDITOR_GO_START_POINT = 34,            /* 0x14006D "Start from what point?" */
+    EDITOR_GO_START_OBJECT = 35,           /* 0x14006B "From which object?" */
+    EDITOR_GO_START_OBJECT_POINT = 36,     /* 0x14006C "Start from where?", relative to that object */
+    EDITOR_GO_DIRECTION_KIND = 37,         /* 0x140069 "Move how?": specific or random direction, or location */
+    EDITOR_GO_TARGET_POINT = 38,           /* 0x140068 "Move to where?" */
+    EDITOR_GO_DIRECTION = 39,              /* 0x140067 "Which direction?" */
+    EDITOR_GO_SPEED = 40,                  /* 0x14006A "Speed?" */
+    EDITOR_JUMP_KIND = 41,                 /* 0x140066 "Move to where?": location or another object */
+    EDITOR_JUMP_POINT_OR_AREA = 42,        /* 0x140060 "Move to a point or an area?" */
+    EDITOR_JUMP_OVERLAP = 43,              /* 0x140063 "Move anywhere or try not to overlap?" */
+    EDITOR_JUMP_POINT = 44,                /* 0x140064 "Move to where?" */
+    EDITOR_JUMP_AREA = 45,                 /* 0x140065 "Which area?" */
+    EDITOR_JUMP_OBJECT = 46,               /* 0x140061 "Which object?" */
+    EDITOR_JUMP_OBJECT_POINT = 47,         /* 0x140062 "Jump to where?", relative to that object */
+    EDITOR_SWAP_OBJECT = 48,               /* 0x14005F "Swap positions with which object?" */
+    EDITOR_ROAM_STYLE = 49,                /* 0x140074 "Which style of roaming?" (enum RoamStyle) */
+    EDITOR_ROAM_OVERLAP = 50,              /* 0x140071 "Roam anywhere or try not to overlap?" */
+    EDITOR_ROAM_AREA = 51,                 /* 0x140072 "Roam within what area?" */
+    EDITOR_ROAM_SPEED = 52,                /* 0x14006A "Speed?" */
+    EDITOR_TARGET_OBJECT = 53,             /* 0x14005D "Target which object?" */
+    EDITOR_TARGET_OBJECT_POINT = 54,       /* 0x14005E "Target where on the object?" */
+    EDITOR_TARGET_SPEED = 55,              /* 0x14006A "Speed?" */
+    EDITOR_SWITCH_ACTION = 56,             /* 0x140077 "Do what to the switch?": 0 on, 1 off */
+    EDITOR_ART_ACTION = 57,                /* 0x14005B "Do what to the art?": 0 change, 1 stop playing */
+    EDITOR_ART_ACTION_ART = 58,            /* 0x140090 "Set to which art?" */
+    EDITOR_ART_ACTION_PLAYBACK = 59,       /* 0x14008F "Animation style and speed?"; skipped for an art of one frame */
+    EDITOR_SOUND_CATEGORY = 60,            /* 0x140075 "What type of sound effect?" */
+    EDITOR_SOUND = 61,                     /* 0x140076 "Play which sound effect?" (enum MicrogameSound) */
+    EDITOR_STAGE_EFFECT = 62,              /* 0x14005C "Which stage effect?" (enum EffectMode) */
+    EDITOR_EDIT_ACTION = 63,               /* 0x140058 "Is this action OK?"; closing it moves to the next action */
+    /* Win conditions. */
+    EDITOR_WIN_GROUP = 64,                 /* the win-condition groups */
+    EDITOR_WIN_CONDITION = 65,             /* the conditions of one group */
+    EDITOR_PICK_WIN_CONDITION = 66,        /* 0x14009A "Monitor which switch?": the object (bits 4-7) */
+    EDITOR_WIN_SWITCH_TEST = 67,           /* 0x14009B "Watch for when...?": on or off (enum WinConditionKind - 1) */
+    EDITOR_EDIT_WIN_CONDITION = 68         /* 0x140099 "Is this win condition OK?"; closing it moves to the next one */
+};
+
+/* Indexes into MicrogameEditor.controls2AC8, the buttons around the bottom
+ * screen (layout table data_0220d9b0: place, hint message and press
+ * handler). NEXT, BACK and CANCEL come twice: at the bottom and at the top
+ * of the screen, for the position and area set-ups. */
+enum EditorToolbarButton {
+    TOOLBAR_EXIT = 0,                /* leaves the editor (PressEditorExitButton: 0x140056) */
+    TOOLBAR_LESSON_EXIT = 1,         /* the same in a lesson (0x140057 "Submit answer?" once it is complete) */
+    TOOLBAR_RULES_BACK = 2,          /* HandleEditorInputModeButton */
+    TOOLBAR_VIEW_BACK = 3,           /* HandleEditorPanelButton_021e3728 */
+    TOOLBAR_WIN_CONDITIONS = 4,      /* 0x15001E "The game is won when the object's switch does what?" */
+    TOOLBAR_LAYER_ORDER = 5,         /* 0x150018 "Decide what order objects are layered in." */
+    TOOLBAR_EDIT = 6,                /* 6-8 share one place and handler (PressEditorItemButton) */
+    TOOLBAR_VIEW = 7,                /* shown for a locked item */
+    TOOLBAR_ADD = 8,                 /* on an empty slot */
+    TOOLBAR_NEXT = 9,                /* CommitEditorActionChanges: on to the next question */
+    TOOLBAR_NEXT_TOP = 10,
+    TOOLBAR_BACK = 11,               /* 11-14: back a question, with two pictures */
+    TOOLBAR_BACK_TOP = 12,
+    TOOLBAR_CANCEL = 13,
+    TOOLBAR_CANCEL_TOP = 14,
+    TOOLBAR_CONFIRM_OK = 15,         /* the "Is this action OK?" screens */
+    TOOLBAR_CONFIRM_BACK = 16,
+    TOOLBAR_CONFIRM_WIDE = 17,       /* HandleEditorSubpanelCloseButton */
+    TOOLBAR_SETUP_EXIT = 18,         /* 0x140014 "Return without setting?" (SetupPanelPrompt) */
+    TOOLBAR_DELETE = 19,             /* PressEditorDeleteButton: "Delete this action?" */
+    TOOLBAR_MOVE_UP = 20,            /* MoveEditorRuleEarlier */
+    TOOLBAR_MOVE_DOWN = 21,          /* MoveEditorRuleLater */
+    TOOLBAR_COPY = 22,               /* DuplicateSelectedRule: "Made a copy of AI 1!" */
+    TOOLBAR_LESSON_LEAVE = 23,       /* 23-25 only in a lesson: fades out to another scene (ChangeSceneMode1) */
+    TOOLBAR_LESSON_HINT_1 = 24,      /* message 0x140015 + lesson */
+    TOOLBAR_LESSON_HINT_2 = 25,      /* message 0x140035 + lesson */
+    TOOLBAR_TAB_STAGE = 26,          /* 0x150012 "Objects with AI assigned are displayed." (tab 0) */
+    TOOLBAR_TAB_OBJECTS = 27,        /* 0x150011 "All objects in the game are displayed." (tab 1) */
+    TOOLBAR_ORDER_OK = 28,           /* ApplyEditorObjectOrder */
+    TOOLBAR_ORDER_CANCEL = 29        /* CloseEditorObjectOrder */
+};
+
+/* Indexes into MicrogameEditor.controls56C0, the Trial Play buttons (layout
+ * table data_0220cc30). */
+enum EditorTrialPlayButton {
+    TRIAL_PLAY_STOP = 0,             /* 0x15001D "-Trial Play: Stop-" */
+    TRIAL_PLAY_START = 1,            /* 0x150014 "-Trial Play: Start-", then pause and continue */
+    TRIAL_PLAY_SWITCH_GUIDE = 2,     /* 0x150030 / 0x150031 "The Switch Guide appeared!" */
+    TRIAL_PLAY_SPEED_BAR = 3,
+    TRIAL_PLAY_SPEED_SLOW = 4,       /* the marks of playbackSpeed 0-2 (0x150019-1B) */
+    TRIAL_PLAY_SPEED_NORMAL = 5,
+    TRIAL_PLAY_SPEED_FAST = 6,
+    TRIAL_PLAY_SPEED_KNOB = 7
+};
+
+/* MicrogameEditor.example: the animated examples of the top screen, by their
+ * captions (message 0x150032 + example). 0-5 follow enum MoveMode, 6-8 the
+ * rows of EDITOR_GO_DIRECTION_KIND, 9-12 enum RoamStyle (StartEditorExample). */
+enum EditorExample {
+    EXAMPLE_GO = 0,                  /* "travels straight from a specified location" */
+    EXAMPLE_STOP = 1,                /* "stops traveling" */
+    EXAMPLE_JUMP = 2,                /* "jumps instantly to another location" */
+    EXAMPLE_SWAP = 3,                /* "swaps positions instantly with another object" */
+    EXAMPLE_ROAM = 4,                /* "roams around within an area" */
+    EXAMPLE_TARGET = 5,              /* "travels toward another object" */
+    EXAMPLE_GO_DIRECTION = 6,        /* "travels straight in a specified direction" */
+    EXAMPLE_GO_RANDOM = 7,           /* "travels straight in a random direction" */
+    EXAMPLE_GO_TO = 8,               /* "travels straight to a specified location" */
+    EXAMPLE_WIGGLE = 9,              /* "wiggles around a specified area" */
+    EXAMPLE_INSECT = 10,             /* "buzzes like an insect within an area" */
+    EXAMPLE_REFLECT = 11,            /* "careens around within an area, reflecting off boundaries" */
+    EXAMPLE_BOUNCE = 12              /* "bounces around within an area, affected by gravity" */
 };
 
 /* Rule items: conditions are items 0-5, actions items 6-11. */
@@ -396,8 +574,12 @@ typedef struct MicrogameEditor {
     unsigned char padEDC[0x24C0 - 0xEDC];
     int idleTimer;                       /* 0x24C0 ResetEditorIdleTimer */
     int pad24C4;
-    /* 0x24C8 Cleared by the constructor; [0]-[3] are heap blocks that the
-     * destructor frees (FreeHeapLocked) when set. */
+    /* 0x24C8 Cleared by the constructor. [0]-[3] the loaded files
+     * GTCET.NCER, GTCET.NANR, GTCEB.NCER and GTCEB.NANR (cells and cell
+     * animations; heap blocks the destructor frees), [4], [5] the cell and
+     * animation banks of GTCET and [6], [7] those of GTCEB, which every
+     * control's sprite is set up with (SceneInit, SetSpriteAnimParams): T
+     * for the controls of the top screen, B for the bottom one. */
     int words24C8[8];
     unsigned char palettes[2][0xC];      /* 0x24E8 ConstructPaletteResource */
     /* 0x2500 CanvasSurface objects (ConstructImageBuffer), kept as bytes
@@ -419,7 +601,7 @@ typedef struct MicrogameEditor {
      * are loaded by LoadEditorFrameTilemap and LoadEditorBufferedTilemap,
      * [5] by DrawRuleIconSlotsTilemap. Prompts are drawn on [9], [10] and
      * [11] (SizePromptToText, ShowSizedPromptChoice2,
-     * ConfigureSelectionPrompt_02202ad0). The tile at
+     * AskEditorAddAction). The tile at
      * (8, 8) of [4] covers unused option and row buttons
      * (ClearOptionButtonTiles/86e0); [6] and [7] hold the tiles copied
      * under an option or row button (CopyOptionButtonTiles/879c). */
@@ -430,14 +612,14 @@ typedef struct MicrogameEditor {
      * musicVolume (UpdateMicrogameEditorFrame). */
     unsigned char sound29E8[8];
     EditorPanel panel29F0;
-    /* 0x2AC8 Probably the toolbar. Indexes seen: [3]-[8] and [19]-[25]
+    /* 0x2AC8 The toolbar, indexed by enum EditorToolbarButton. Indexes seen: [3]-[8] and [19]-[25]
      * change with the view (HandleEditorInputModeButton), [9]-[12] are the
      * popup arrows (UpdatePopupSideArrows), [20]/[21] move the selected win
      * condition earlier/later (RefreshEditorListEntryButtons), [17] is reset
      * when a set-up panel is cancelled, [9]-[14] are chosen by the
      * motion-preview area (UpdateRegionPopupButtons), [26]/[27] are the two
-     * tab buttons (SelectFirstEditorTab), [4] needs one object and [5] two
-     * (RefreshEditorPlaybackControls). For a rule or rule item
+     * tab buttons (SelectEditorStageTab), [4] needs one object and [5] two
+     * (ToggleTrialPlay). For a rule or rule item
      * (RefreshObjectSlotEditButtons, RefreshEditorRecordButtons): [6] is
      * active when it may be edited, [7] when it is locked, [8] on an empty
      * slot (probably add), [19] probably remove, [20]/[21] move earlier /
@@ -451,7 +633,7 @@ typedef struct MicrogameEditor {
      * 21 pixels for a new rule or item. */
     EditorControl controls2AC8[30];
     EditorPanel panel55E8;
-    /* 0x56C0 [1] the play button (CloseEditorPreview); [4]-[6] the marks
+    /* 0x56C0 enum EditorTrialPlayButton: [1] the play button; [4]-[6] the marks
      * of the three playback speeds and [7] the speed slider's knob
      * (SetEditorPlaybackSpeed, SetEditorPlaybackSpeedWidget); [8] shown
      * while playing. */
@@ -474,9 +656,9 @@ typedef struct MicrogameEditor {
     unsigned char widget7CA0[0xC8];
     EditorControl control7D68;           /* 0x7D68 */
     /* 0x7ED8, 0x9468 One control each per object. controls9468[i] is shown
-     * while toggle2B74C is on and the object exists; controls7ED8[i] while
+     * while switchGuide is on and the object exists; controls7ED8[i] while
      * the preview is paused or controls9468[i] is shown
-     * (ToggleEditorObjectVisibility). RebuildEditorObjectDrawList makes
+     * (ToggleSwitchGuide). RebuildEditorObjectDrawList makes
      * controls9468[i] the switchMarker of stageDisplay sprite i (at its
      * top-right corner, animation id + switchOn) and controls7ED8[i] its
      * centreMarker (animation 0x51 + the object's size). */
@@ -497,7 +679,7 @@ typedef struct MicrogameEditor {
      * icons, [9] the art marker and [10] the fade bar of
      * UpdateObjectAnimationPreviewCycle (RefreshObjectAnimationSlotPreviews). */
     EditorControl objectInfoControls[12];
-    EditorSprite artPreview;             /* 0xEAE8 SetObjectAnimationPreviewParams */
+    EditorSprite artPreview;             /* 0xEAE8 SetDisplaySpriteFrame */
     /* 0xEC00 The window that shows one page during a set-up (was
      * panelEC00): the ActivateEditorPanel functions show one of panelF370
      * (the rule preview), panelF7E8 (the switch preview), panelFE28 (the
@@ -657,22 +839,27 @@ typedef struct MicrogameEditor {
     EditorControl controls232E0[EDITOR_OBJECTS]; /* 0x232E0 */
     EditorControl controls24870[EDITOR_OBJECTS]; /* 0x24870 */
     EditorControl controls25E00[EDITOR_OBJECTS]; /* 0x25E00 */
-    EditorPanel panel27390;
-    EditorControl controls27468[40];     /* 0x27468 */
+    /* 0x27390 The 40 confetti pieces of the stage effect "Confetti"
+     * (animation 0x79): SceneInit makes the panel stageDisplay.particles. */
+    EditorPanel confettiPanel;
+    EditorControl confetti[40];     /* 0x27468 */
     unsigned char textWidget[0x2B1D8 - 0x2ADE8]; /* 0x2ADE8 ConstructSceneTextWidget */
     /* 0x2B1D8 ConstructDisplayFade. Like widget7CA0 it has a member at
      * +0x24 and a sound handle at +0xC0 (destructor); +0xB4 is a callback
-     * slot (SetupEditorControl_021e8024). */
+     * slot (LeaveLessonEditor). */
     unsigned char listControl[0x2B2B4 - 0x2B1D8];
     EditorControl control2B2B4;          /* 0x2B2B4 */
     unsigned char promptSprite[0x2B730 - 0x2B424]; /* 0x2B424 InitPromptSprite */
     EditorStateMachine state;            /* 0x2B730 */
-    int tab;                             /* 0x2B744 0 or 1 (SelectFirstEditorTab, SelectSecondEditorTab) */
-    int playbackSpeed;                   /* 0x2B748 0-2, starts at 1 */
-    /* 0x2B74C Flipped by a button; probably shows the switch markers
-     * (controls9468; ToggleEditorObjectVisibility,
-     * RebuildEditorObjectDrawList). */
-    signed char toggle2B74C;
+    /* 0x2B744 The view of the objects: 0 "Assembly Mode: Stage" (objects
+     * with AI, where they start; SelectEditorStageTab), 1 "Assembly Mode:
+     * Objects" (all of them; SelectEditorObjectsTab). */
+    int tab;
+    int playbackSpeed;                   /* 0x2B748 Trial Play speed 0 slow, 1 normal (the start value), 2 fast */
+    /* 0x2B74C The Switch Guide: shows the switch markers (controls9468).
+     * Flipped by controls56C0[TRIAL_PLAY_SWITCH_GUIDE]
+     * (ToggleSwitchGuide: "The Switch Guide appeared!"). */
+    signed char switchGuide;
     signed char objectOrder[EDITOR_OBJECTS]; /* 0x2B74D */
     /* 0x2B75C The example animation played on examplePanel, -1 for none: set
      * from the picked option (state 31: pickedOption, 37: pickedValue + 6,
@@ -857,7 +1044,7 @@ MICROGAME_EDITOR_FIELD(MicrogameEditor, positionSprite, 0x1F310);
 MICROGAME_EDITOR_FIELD(MicrogameEditor, areaPanel, 0x1F540);
 MICROGAME_EDITOR_FIELD(MicrogameEditor, controls21828, 0x21828);
 MICROGAME_EDITOR_FIELD(MicrogameEditor, panel22F28, 0x22F28);
-MICROGAME_EDITOR_FIELD(MicrogameEditor, panel27390, 0x27390);
+MICROGAME_EDITOR_FIELD(MicrogameEditor, confettiPanel, 0x27390);
 MICROGAME_EDITOR_FIELD(MicrogameEditor, textWidget, 0x2ADE8);
 MICROGAME_EDITOR_FIELD(MicrogameEditor, control2B2B4, 0x2B2B4);
 MICROGAME_EDITOR_FIELD(MicrogameEditor, state, 0x2B730);

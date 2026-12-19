@@ -1,67 +1,59 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NineVoltStage_OnCommand ov025_021ead90_usa_PrepareSceneTransition
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define LoadTileResourceAt target_02008fac
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define gScreens target_020c94f4
+#define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFromBuffer target_02007b0c
 #define LoadSceneBackgroundCharData target_02008a28
+#define gPalettes target_021a0a6c
 /* NAMES END */
+#include "wwdiy/nine_volt_stage.h"
 
-typedef unsigned char u8;
-struct Display {
-  u8 p[16];
-  unsigned primary;
-  u8 p2[0xa8];
-  int scroll1;
-  u8 p3[0x78];
-  unsigned secondary;
-  u8 p4[0xa8];
-  int scroll2;
-};
-struct Resources {
-  int ids[64];
-};
 extern "C" {
-extern Resources target_021efd88;
-extern Display gScreens;
-extern u8 gPalettes[], target_021f0b30[], target_021f0bac[],
-    target_021a0af8[], target_021a0b48[];
-int GetSpriteShapeSizeIndex(int);
-void LoadPaletteFromBuffer(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
+int GetPaletteIndexForTarget(int target);
+void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int),
+    SetControlVisibility(StageSprite *sprite, int visible),
+    LoadSceneBackgroundCharData(int target, const void *chars, int, int),
+    LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
 }
-extern "C" void NineVoltStage_OnCommand(u8 *scene) {
-  gScreens.primary |= 4;
-  gScreens.secondary |= 4;
-  gScreens.scroll1 = 0;
-  gScreens.scroll2 = 0;
-  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(20), target_021f0b30,
-                  0);
-  LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(36), target_021f0bac,
-                  0);
-  LoadSceneBackgroundCharData(22, target_021efd88.ids[40], 0, 1);
-  if (scene[0x44fe0])
-    LoadTileResourceAt(target_021a0af8, 0, scene + 0x4259c);
+
+/* The first character sets of the zoom. The original code addresses them
+ * from the start of the overlay's data, where gNineVoltFireworkY is:
+ * OPEN_CHARS[40] is gNineVoltOpenMainChars[0], [60] gNineVoltOpenSubChars[0]. */
+#define OPEN_CHARS ((const void **)gNineVoltFireworkY)
+
+/* onCommand (slot 50): the microgame opens. Both screens get the first
+ * picture of the zoom into the "?" block, under the red sky for the boss, and
+ * all the sprites are hidden, as the pictures contain them. */
+extern "C" void NineVoltStage_OnCommand(NineVoltStage *stage) {
+  gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG2;
+  gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG2;
+  gScreens[SCREEN_MAIN].bgScroll[1][0] = 0;
+  gScreens[SCREEN_SUB].bgScroll[1][0] = 0;
+  LoadPaletteFromBuffer(gPalettes + GetPaletteIndexForTarget(STAGE_MAIN_BG), gNineVoltOpenMainPalette, 0);
+  LoadPaletteFromBuffer(gPalettes + GetPaletteIndexForTarget(STAGE_SUB_BG), gNineVoltOpenSubPalette, 0);
+  LoadSceneBackgroundCharData(STAGE_MAIN_BG2, OPEN_CHARS[40], 0, 1);
+  if (stage->bossSky)
+    LoadTileResourceAt(&gMainBg2, 0, stage->bossOpenMain);
   else
-    LoadTileResourceAt(target_021a0af8, 0, scene + 0x4240c);
-  LoadSceneBackgroundCharData(38, target_021efd88.ids[60], 0, 1);
-  if (scene[0x44fe0])
-    LoadTileResourceAt(target_021a0b48, 0, scene + 0x42664);
+    LoadTileResourceAt(&gMainBg2, 0, stage->openMain);
+  LoadSceneBackgroundCharData(STAGE_SUB_BG2, OPEN_CHARS[60], 0, 1);
+  if (stage->bossSky)
+    LoadTileResourceAt(&gSubBg2, 0, stage->bossOpenSub);
   else
-    LoadTileResourceAt(target_021a0b48, 0, scene + 0x424d4);
-  for (int i = 0; i < 3; i++)
-    SetControlVisibility(scene + 0x4290c + i * 0x170, 0);
-  SetControlVisibility(scene + 0x42d5c, 0);
-  SetControlVisibility(scene + 0x43a4c, 0);
-  SetControlVisibility(scene + 0x43bbc, 0);
-  SetControlVisibility(scene + 0x42ecc, 0);
-  SetControlVisibility(scene + 0x4303c, 0);
-  SetControlVisibility(scene + 0x431ac, 0);
-  SetControlVisibility(scene + 0x4331c, 0);
-  SetControlVisibility(scene + 0x4348c, 0);
-  SetControlVisibility(scene + 0x435fc, 0);
-  scene[0x44fe1] = 0;
-  scene[0x44fed] = 0;
+    LoadTileResourceAt(&gSubBg2, 0, stage->openSub);
+  for (int i = 0; i < NINE_VOLT_DIGITS; i++)
+    SetControlVisibility(&stage->scoreDigits[i], 0);
+  SetControlVisibility(&stage->livesLabel, 0);
+  SetControlVisibility(&stage->nameLabel, 0);
+  SetControlVisibility(&stage->livesIcon, 0);
+  SetControlVisibility(&stage->nineVolt, 0);
+  SetControlVisibility(&stage->block, 0);
+  SetControlVisibility(&stage->coinMain, 0);
+  SetControlVisibility(&stage->coinSub, 0);
+  SetControlVisibility(&stage->board, 0);
+  SetControlVisibility(&stage->eyes, 0);
+  stage->firstRound = 0;
+  stage->fromCastle = 0;
 }

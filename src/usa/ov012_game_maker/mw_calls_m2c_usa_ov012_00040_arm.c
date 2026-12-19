@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMakerObjectRefundWindow ov012_021e5c30_usa_m2c
 #define DrawMakerObjectSpendWindow ov012_021e5c20_usa_m2c

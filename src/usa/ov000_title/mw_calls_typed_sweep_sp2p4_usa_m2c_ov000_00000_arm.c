@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructTitleScene ov000_021de508_usa_m2c_sweep_sp2p4_byte
 #define ConstructArrayElements target_020b5f70
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructTitleCaption target_021de4e0
 #define ConstructTask target_0200138c
 #define ClearSequenceCounter target_02001c34
@@ -17,48 +16,45 @@
 #define DestructTilemap target_02008c44
 /* NAMES END */
 #include "wwdiy/title_screen.h"
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
 
 /* Declared without prototypes, as in the matched code. */
- ConstructTask();
- ClearSequenceCounter();
- ConstructDisplayObjectB();
- ConstructMenuControlBaseB();
- ConstructDisplayFade();
- ConstructSceneBase();
- ConstructArrayElements();
- ConstructTitleCaption();
-extern M2C_UNK ConstructImageBuffer;
-extern M2C_UNK DestructImageBuffer;
-extern M2C_UNK ConstructTilemap;
-extern M2C_UNK DestructTilemap;
-extern M2C_UNK ConstructSpriteB;
-extern M2C_UNK DestructWidget_02012898;
-/* The vtables: see DestructScene_ov000. */
-extern M2C_UNK target_021e2a34;
-extern M2C_UNK target_021e3200;
-extern M2C_UNK target_021e3260;
-extern M2C_UNK target_021e32d0;
+s32 ConstructTask();
+s32 ClearSequenceCounter();
+s32 ConstructDisplayObjectB();
+s32 ConstructDisplayContainerB();
+s32 ConstructDisplayFade();
+s32 ConstructSceneBase();
+s32 ConstructArrayElements();
+s32 ConstructTitleCaption();
+extern s32 ConstructImageBuffer;
+extern s32 DestructImageBuffer;
+extern s32 ConstructTilemap;
+extern s32 DestructTilemap;
+extern s32 ConstructSpriteB;
+extern s32 DestructSprite;
+/* The vtables: see DestructTitleScene. */
+extern s32 target_021e2a34;
+extern s32 target_021e3200;
+extern s32 target_021e3260;
+extern s32 target_021e32d0;
 
 /* The title scene's constructor (scene mode 1): builds the scene base and
  * the members, clears the sequence and the file pointers. */
 void * ConstructTitleScene(TitleScreen *title) {
     ConstructTask(&title->virtualBaseVtable);
     ConstructSceneBase(title, &target_021e2a34);
-    *(M2C_UNK **)&title->base.vtable = &target_021e3200;
-    *(M2C_UNK **)&title->virtualBaseVtable = &target_021e32d0;
-    *(M2C_UNK **)&title->base.control.vtable = &target_021e3260;
+    *(s32 **)&title->base.vtable = &target_021e3200;
+    *(s32 **)&title->virtualBaseVtable = &target_021e32d0;
+    *(s32 **)&title->base.control.vtable = &target_021e3260;
     ConstructArrayElements(title->images, TITLE_IMAGES, sizeof(CanvasSurface), &ConstructImageBuffer, &DestructImageBuffer);
     ConstructArrayElements(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), &ConstructTilemap, &DestructTilemap);
-    ConstructMenuControlBaseB(&title->actorList);
-    ConstructArrayElements(title->actors, TITLE_ACTORS, sizeof(SceneSprite), &ConstructSpriteB, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(&title->particleList);
-    ConstructArrayElements(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), &ConstructSpriteB, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(&title->logoList);
-    ConstructArrayElements(title->logo, 1, sizeof(SceneSprite), &ConstructSpriteB, &DestructWidget_02012898);
+    ConstructDisplayContainerB(&title->actorList);
+    ConstructArrayElements(title->actors, TITLE_ACTORS, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&title->particleList);
+    ConstructArrayElements(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&title->logoList);
+    ConstructArrayElements(title->logo, 1, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayObjectB(&title->widget);
     ConstructDisplayFade(&title->fade);
     ConstructTitleCaption(&title->captions[0]);
@@ -66,12 +62,12 @@ void * ConstructTitleScene(TitleScreen *title) {
     ClearSequenceCounter(&title->sequence);
     title->sprites[0].files[0] = 0;
     title->sprites[0].files[1] = 0;
-    title->sprites[0].palette = 0;
-    title->sprites[0].characters = 0;
+    title->sprites[0].cells = 0;
+    title->sprites[0].animations = 0;
     title->sprites[1].files[0] = 0;
     title->sprites[1].files[1] = 0;
-    title->sprites[1].palette = 0;
-    title->sprites[1].characters = 0;
+    title->sprites[1].cells = 0;
+    title->sprites[1].animations = 0;
     title->fontFile = 0;
     return title;
 }

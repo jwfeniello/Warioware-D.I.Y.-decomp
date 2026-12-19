@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestartPlaySession ov020_021e0c7c_usa_idavirtual
 #define StartPlaySessionIntro target_021e4034

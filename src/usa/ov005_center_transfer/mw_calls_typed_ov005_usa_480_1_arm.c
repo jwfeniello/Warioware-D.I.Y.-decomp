@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CheckTransferPromptState ov005_021fc1f4_usa_typed
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshRecordTabControls_021e21d4 ov014_021e21d4_usa_ast
 #define SetControlVisibility target_0200ea20
@@ -9,20 +8,19 @@
 /* NAMES END */
 #include "wwdiy/comic_home.h"
 typedef int s32;
-typedef s32 M2C_UNK;
 
-M2C_UNK SetControlVisibility();
-M2C_UNK SetEntryAnimation();
+s32 SetControlVisibility();
+s32 SetEntryAnimation();
 extern s32 gComicHomeTab;
 extern s32 gEditLock;
 extern s32 gComicSelectedPanel;
 s32 IsRecordTabAvailable();
 s32 IsSceneModeFlagSet_021e2648();
 
-/* Hides the buttons that can't be used (proposed HideLockedComicButtons):
- * while read-only the Save, View and Ship buttons. On the panels tab, for a
- * locked panel everything but Edit, which shows the locked animation; on
- * the title tab, Edit while the title is locked. */
+/* Hides the buttons that can't be used: while read-only the Save, View and
+ * Ship buttons. On the panels tab, for a locked panel everything but Edit,
+ * which shows the locked animation; on the title tab, Edit while the title
+ * is locked. */
 void RefreshRecordTabControls_021e21d4(ComicHome *home) {
     if (gEditLock == COMIC_EDIT_READ_ONLY) {
         SetControlVisibility(&home->menuButtons[COMIC_BUTTON_SAVE], 0);

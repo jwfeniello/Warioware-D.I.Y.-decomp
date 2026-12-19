@@ -2,7 +2,7 @@
 #define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/comic_home.h"
@@ -25,7 +25,7 @@ void StartDisplayFade(SceneFade *, int, int, int, int);
  * runs from here on (gComicImporting). */
 extern "C" void ov014_021e0538_usa_UpdateSceneControls(ComicHome *home,
                                                        MenuSprite *button) {
-  ActivateButtonAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
+  ShowButtonStateAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
   StartDisplayFade(&home->fade, COMIC_FADE_OUT, COMIC_FADE_FRAMES, 1, 1);
   {
     MemberCallbackRecord callback = gComicHomeCallbacks[COMIC_CB_OPEN_IMPORT_SHOP];

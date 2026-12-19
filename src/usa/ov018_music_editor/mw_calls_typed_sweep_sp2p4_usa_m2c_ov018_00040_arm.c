@@ -1,16 +1,16 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleSoundEditorPasteNotes_021e6724 ov018_021e6724_usa_m2c_sweep_sp2p4_byte
 #define ActivateSoundPanelControl ov018_021e6820_usa_m2c_sweep_sp2p4_byte
 #define ActivateSoundEditorPanel ov018_021e687c_usa_m2c_sweep_sp2p4_byte
 #define PlayAnimIfFlagSet ov018_021e6ce0_usa_m2c_sweep_sp2p4_byte
 #define StartWidgetMotionAnimated target_0200f954
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartPanelScrollTracks target_021e01e4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SaveUndoPattern target_021e973c
 #define RestoreSongNoteBackup target_021e9918
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshPatternOverview target_021eac94
 #define AnimatePromptTextFromTable target_02037cf8
 #define MarkNoteEditorEdited target_021e9834
 #define ClearMovedNotes target_021e99a8
@@ -28,7 +28,7 @@ typedef unsigned char u8;
 
 SetSpriteAnimationIndex();
 StartWidgetMotionAnimated();
-ActivateButtonAndPlaySound();
+ShowButtonStateAndPlaySound();
 AnimatePromptTextFromTable();
 StartPanelScrollTracks();
 SaveUndoPattern();
@@ -40,7 +40,7 @@ RevertPendingScoreEdit();
 ShowEditorPromptMessage();
 ClearScoreSelection();
 RefreshScoreNoteSprites();
-target_021eac94();
+RefreshPatternOverview();
 extern s32 gMusicEditTrack;
 
 /* Button handler: saves the edited pattern to backups[0]
@@ -50,14 +50,14 @@ extern s32 gMusicEditTrack;
  * [9], clears the selection, resets trackListShift and sets the track's
  * icon (panelWidgets[4]). */
 void HandleSoundEditorPasteNotes_021e6724(NoteEditor *editor, MusicWidget *button) {
-    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
     AnimatePromptTextFromTable(editor, button, 0, 0);
     SaveUndoPattern(editor);
     MarkNoteEditorEdited(editor);
     PasteSelectedNotes(editor);
     ClearMovedNotes(editor);
     RefreshScoreNoteSprites(editor);
-    target_021eac94(editor);
+    RefreshPatternOverview(editor);
     editor->selectState = 0;
     StartWidgetMotionAnimated(&editor->widgets314C[10]);
     editor->widgets314C[10].motionFlags &= ~1;
@@ -74,7 +74,7 @@ void HandleSoundEditorPasteNotes_021e6724(NoteEditor *editor, MusicWidget *butto
  * and clears bit 0 of its motionFlags. */
 /* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov018_usa_0_1_arm.c. */
 void ActivateSoundPanelControl(NoteEditor *editor, MusicWidget *button) {
-    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
     RevertPendingScoreEdit(editor);
     StartWidgetMotionAnimated(&editor->widgets314C[11]);
     editor->widgets314C[11].motionFlags &= ~1;
@@ -86,11 +86,11 @@ void ActivateSoundPanelControl(NoteEditor *editor, MusicWidget *button) {
  * (RestoreSongNoteBackup), shows a prompt, redraws the score, animates
  * widgets314C[12] and clears bit 0 of its motionFlags. */
 void ActivateSoundEditorPanel(NoteEditor *editor, MusicWidget *button) {
-    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
     RestoreSongNoteBackup(editor);
     ShowEditorPromptMessage(editor);
     RefreshScoreNoteSprites(editor);
-    target_021eac94(editor);
+    RefreshPatternOverview(editor);
     StartWidgetMotionAnimated(&editor->widgets314C[12]);
     editor->widgets314C[12].motionFlags &= ~1;
     editor->trackListShift = 0;

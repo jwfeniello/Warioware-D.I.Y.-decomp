@@ -3,7 +3,7 @@
 #define AddDisplayChild target_02010eb0
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
-#define LoadBgPaletteSlot target_020085c0
+#define ClearVramTile target_020085c0
 #define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define FillTilemapRange target_02008e20
@@ -12,9 +12,9 @@
 #define SetEntryAnimation target_02011960
 #define gMessageBank target_021a2760
 #define LoadMessageBank target_0200c2e0
-#define LoadTwoResources target_0200136c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define SetRomDirectory target_0200136c
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadObjCharFile target_0200aff0
 #define SetSpriteAnimParams target_020118bc
@@ -27,15 +27,15 @@
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define ResetBackgroundLayers target_02009b20
-#define SetSceneLayerParams target_02008ddc
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define SetTilemapFormatAndSize target_02008ddc
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define AddRadioButtonArray target_02011ddc
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetRadioChangeHandler target_02011dbc
-#define CheckScriptSceneReady target_02046d6c
-#define InitSceneScriptControls target_02039d9c
+#define ResumeTutorialScript target_02046d6c
+#define SetUpSceneBalloon target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define GetMessageString target_0200c3cc
@@ -43,14 +43,14 @@
 #define SelectRadioButton target_02011cc8
 #define IsRecordSongBlank target_021e2044
 #define IsRecordPatternUsed target_021dff98
-#define StartSlideInFromLeft target_0200f3b4
+#define MoveLeftThen target_0200f3b4
 #define DrawRecordTitle target_021e1df0
 #define ShowRecordSongLength target_021e1f64
 #define ShowRecordPlaybackTime target_021e1e60
 #define ApplyRecordEditLock target_021e1684
 #define InitTempoTiming target_020346e8
-#define CheckFileExistsWhenIdle target_0200604c
-#define IsSceneEnabled target_02039dbc
+#define LoadScreenSoundGroup target_0200604c
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlayMusicOnce target_02005f30
 #define StartDisplayFade target_02012198
 #define gPalettes target_021a0a6c
@@ -72,19 +72,19 @@ void InitializeScenePromptControls(RecordHome *home);
 void LoadMessageBank(void *a, int b);
 void ResetScreenSettings(void *a);
 void ApplyDisplaySettings(void *a);
-void LoadTwoResources(void *a);
-int GetSpriteShapeSizeIndex(int a);
-void LoadSceneResourceDefault(void *a, void *b, int c);
+void SetRomDirectory(void *a);
+int GetPaletteIndexForTarget(int a);
+void LoadPaletteFile(void *a, void *b, int c);
 void LoadCharacterGraphicsFile(int a, void *b, int c, int d);
 void LoadObjCharFile(int a, void *b, int c, int d);
 void ResetBackgroundLayers(void *a);
-void SetSceneLayerParams(void *a, int b, int c);
+void SetTilemapFormatAndSize(void *a, int b, int c);
 void FillTilemapRange(void *a, int b);
 void LoadScreenTilemap(void *a, void *b, int c, int d);
-int LoadAndRegisterPaletteFile(void *a, void *b, int c);
-int LoadAndRegisterTextureFile(void *a, void *b, int c);
+int LoadCellBankFile(void *a, void *b, int c);
+int LoadAnimationBankFile(void *a, void *b, int c);
 void LoadCanvasCharFileWithFormat(void *a, void *b, int c, int d);
-void LoadBgPaletteSlot(int a, int b);
+void ClearVramTile(int a, int b);
 void AddRadioButtonArray(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
 void AttachSpriteWidgetToVector(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
 /* A callback passed by value, as its two words. */
@@ -94,8 +94,8 @@ struct Vec2 { int x, y; };
 struct CallbackWords { u32 words[2]; };
 void SetRadioChangeHandler(void *a, void *b, Vec2 v);
 int AddDisplayChild(void *a, void *b);
-int CheckScriptSceneReady(void *a);
-void InitSceneScriptControls(RecordHome *home);
+int ResumeTutorialScript(void *a);
+void SetUpSceneBalloon(RecordHome *home);
 void HideControlAndRefresh(void *a);
 void SetSpriteAnimParams(void *a, int b, int c, int d);
 void SetControlVisibility(void *a, int b);
@@ -108,14 +108,14 @@ void SetSpriteAnimationIndex(void *a, int b);
 int DrawPatternThumbnail(RecordHome *home, void *b, void *c, int d);
 int IsRecordPatternUsed(void *a, int b);
 void SetEntryAnimation(void *a, int b, int c);
-void StartSlideInFromLeft(void *a, int b, int c, void *d, Vec2 v);
+void MoveLeftThen(void *a, int b, int c, void *d, Vec2 v);
 void DrawRecordTitle(RecordHome *home);
 void ShowRecordSongLength(RecordHome *home);
 void ShowRecordPlaybackTime(RecordHome *home);
 void ApplyRecordEditLock(RecordHome *home);
 void InitTempoTiming(void *a, int b);
-void CheckFileExistsWhenIdle(void *a, int b);
-int IsSceneEnabled(void);
+void LoadScreenSoundGroup(void *a, int b);
+int IsSaveFlag2ClearOrEditLocked(void);
 void PlayMusicOnce(void *a, int b);
 void StartDisplayFade(void *a, int b, int c, int d, int e);
 
@@ -177,15 +177,15 @@ struct SceneClass : SceneHead, SceneControlBase {};
  * through gSaveManagerHigh. */
 #define SAVE_MANAGER_WORD(offset) (*(s32 *)((u8 *)&gSaveManagerHigh + (offset) - SAVE_MANAGER_HIGH))
 
-#define LOAD_BG_PALETTE(target) LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(target)], \
+#define LOAD_BG_PALETTE(target) LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(target)], \
     target_021e4230, 0)
-#define LOAD_OBJ_PALETTE(target) LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(target)], \
+#define LOAD_OBJ_PALETTE(target) LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(target)], \
     target_021e423c, 0)
 
 /* Attaches a sprite array to its list with its layout table. */
 #define ATTACH_SPRITES(list, array, layouts, count) \
     AttachSpriteWidgetToVector(&home->list, array, layouts, count, RECEIVER(home), \
-        home->sprites.palette, home->sprites.characters, 0)
+        home->sprites.cells, home->sprites.animations, 0)
 
 /* Sets the screen up: releases what a previous setup loaded, loads the
  * message banks, the display settings, palettes, characters, tilemaps
@@ -213,7 +213,7 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     if (gEditLock == RECORD_HOME_EDIT_READ_ONLY)
         gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_021e4224);
+    SetRomDirectory(target_021e4224);
 
     LOAD_BG_PALETTE(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
     LOAD_BG_PALETTE(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
@@ -225,7 +225,7 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_021e4254, 0, 1);
 
     ResetBackgroundLayers(gBgLayers);
-    SetSceneLayerParams(&gSubBg1, 3, 0);
+    SetTilemapFormatAndSize(&gSubBg1, 3, 0);
     gBgLayers[0].visible = 1;
     gBgLayers[1].visible = 1;
     gBgLayers[2].visible = 1;
@@ -248,25 +248,25 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     for (int page = 0; page < RECORD_HOME_PAGES; page++)
         LoadScreenTilemap(home->pageBackgrounds[page], target_021e3460[page], 0, 0);
 
-    home->sprites.files[0] = (void *)LoadAndRegisterPaletteFile(&home->sprites.palette, target_021e4278, 0);
-    home->sprites.files[1] = (void *)LoadAndRegisterTextureFile(&home->sprites.characters, target_021e4284, 0);
-    LoadTwoResources(target_021e4290);
+    home->sprites.files[0] = (void *)LoadCellBankFile(&home->sprites.cells, target_021e4278, 0);
+    home->sprites.files[1] = (void *)LoadAnimationBankFile(&home->sprites.animations, target_021e4284, 0);
+    SetRomDirectory(target_021e4290);
     LoadCanvasCharFileWithFormat(&home->windowImage, target_021e429c, 0, 0);
     LoadScreenTilemap(home->windowFrame, target_021e42b0, 0, 0);
     LoadScreenTilemap(home->windowFrameAlt, target_021e42c4, 0, 0);
 
-    LoadBgPaletteSlot(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 0, 0);
-    LoadBgPaletteSlot(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 1, 0);
-    LoadBgPaletteSlot(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2, 0);
-    LoadBgPaletteSlot(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 3, 0);
-    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 0, 0);
-    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1, 0);
-    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 2, 0);
-    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 0);
-    LoadBgPaletteSlot(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 1);
+    ClearVramTile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 0, 0);
+    ClearVramTile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 1, 0);
+    ClearVramTile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2, 0);
+    ClearVramTile(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 3, 0);
+    ClearVramTile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 0, 0);
+    ClearVramTile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1, 0);
+    ClearVramTile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 2, 0);
+    ClearVramTile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 0);
+    ClearVramTile(GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3, 1);
 
     AddRadioButtonArray(&home->pageTabGroup, home->pageTabs, target_021e21ac, RECORD_HOME_PAGES,
-                                    RECEIVER(home), home->sprites.palette, home->sprites.characters, 0);
+                                    RECEIVER(home), home->sprites.cells, home->sprites.animations, 0);
     ATTACH_SPRITES(menuList, home->menuButtons, target_021e3a64, RECORD_HOME_MENU_BUTTONS);
     ATTACH_SPRITES(barList, home->bars, target_021e3b64, RECORD_HOME_BARS);
     ATTACH_SPRITES(titleList, home->titleSprites, target_021e3664, 2);
@@ -305,19 +305,19 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     AddDisplayChild(&home->base.control, &home->fade);
     AddDisplayChild(&home->base.control, &home->script);
 
-    if (CheckScriptSceneReady(&home->script)) {
+    if (ResumeTutorialScript(&home->script)) {
         RecordHomeSprite *sprite;
-        InitSceneScriptControls(home);
+        SetUpSceneBalloon(home);
         HideControlAndRefresh(&home->scriptText);
         home->scriptText.receiver = RECEIVER(home);
-        SetSpriteAnimParams(&home->scriptSprite, home->sprites.palette, home->sprites.characters, 0);
+        SetSpriteAnimParams(&home->scriptSprite, home->sprites.cells, home->sprites.animations, 0);
         sprite = &home->scriptSprite;
         /* Virtual slot 14 (vtable + 0x38), given a layout table and the
          * receiver; probably attaches the sprite to its layout. */
         (*(void (**)(void *, void *, void *))(*(u8 **)sprite + 0x38))(sprite, target_021e216c, RECEIVER(home));
         SetControlVisibility(&home->scriptSprite, 0);
         home->scriptSprite.unknown18 = 1;
-        SetUpEventProcSprite(&home->script, home->sprites.palette, home->sprites.characters, 0, 0xc4);
+        SetUpEventProcSprite(&home->script, home->sprites.cells, home->sprites.animations, 0, 0xc4);
         home->script.receiver = RECEIVER(home);
         home->script.fade = &home->fade;
         home->script.panel = home->base.panel;
@@ -352,7 +352,7 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     }
     SetControlVisibility(&home->nameList, 0);
 
-    SetSpriteAnimParams(&home->savingWindow, home->sprites.palette, home->sprites.characters, 0);
+    SetSpriteAnimParams(&home->savingWindow, home->sprites.cells, home->sprites.animations, 0);
     home->savingWindow.sprite.x = 0x80;
     home->savingWindow.sprite.y = 0x6c;
     home->savingWindow.sprite.receiver = RECEIVER(home);
@@ -414,7 +414,7 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
         SetSpriteAnimationIndex(home->topSprites[HOME_TOP_3].image, 0x46);
     }
     home->topSprites[HOME_TOP_PLAYHEAD].priority = 1;
-    StartSlideInFromLeft(&home->topSprites[HOME_TOP_HEADER], 0x48, 8, RECEIVER(home), gNoCallback);
+    MoveLeftThen(&home->topSprites[HOME_TOP_HEADER], 0x48, 8, RECEIVER(home), gNoCallback);
     DrawRecordTitle(home);
     ShowRecordSongLength(home);
     ShowRecordPlaybackTime(home);
@@ -445,8 +445,8 @@ extern "C" void InitPreviewSceneDisplay(RecordHome *home)
     }
 
     if (target_021a2b5e == 0) {
-        CheckFileExistsWhenIdle(gSound, 0x17);
-        if (IsSceneEnabled())
+        LoadScreenSoundGroup(gSound, 0x17);
+        if (IsSaveFlag2ClearOrEditLocked())
             PlayMusicOnce(gSound, 0x162);
     }
     if (gEditLock == RECORD_HOME_EDIT_3) {

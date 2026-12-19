@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NudgeEditorObjectPositionWithDpad ov019_021eb648_usa_recovered_types
 #define gKeyInput target_020c975c

@@ -5,8 +5,8 @@
 #define gShopView target_020c0b64
 #define gShopBooth target_021a2bdc
 #define gShopOption target_021a2be0
-#define SetControlPositionAndRefresh target_0200ef44
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define PlaceDisplayObject target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
 #define LoadViewBackgrounds target_021e69a8
 #define ShowBoothOptionLogo target_021e7200
 /* NAMES END */
@@ -17,7 +17,7 @@ struct Pair {
 extern "C" {
 extern int gScreens[], gShopView, gShopBooth, gShopOption;
 extern Pair gShopSteps[];
-void SetControlPositionAndRefresh(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
+void PlaceDisplayObject(u8 *, int), MoveDisplayObjectTo(u8 *, int, int, int, int),
     LoadViewBackgrounds(u8 *, int, int, int), ShowBoothOptionLogo(u8 *, int, int);
 }
 
@@ -26,8 +26,8 @@ extern "C" void InitializeMenuSlotDisplay(u8 *scene) {
   gScreens[133] = 256;
   gScreens[122] = 0;
   gScreens[143] = 0;
-  SetControlPositionAndRefresh(scene + 0x18060, 255);
-  MoveWidgetToAbsolutePositionAlt(scene + 0x18060, 1, 0, 8, 4);
+  PlaceDisplayObject(scene + 0x18060, 255);
+  MoveDisplayObjectTo(scene + 0x18060, 1, 0, 8, 4);
   {
     Pair p = gShopSteps[70];
     p.v[1] -= 112;

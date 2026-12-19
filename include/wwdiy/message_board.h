@@ -107,7 +107,7 @@ enum BoardRowColumn {
 #define BOARD_SOUND_GRAB 44            /* the scroll bar thumb is touched */
 #define BOARD_SOUND_DRAG 46            /* while the thumb moves; stopped while it rests */
 #define BOARD_SOUND_DROP 45            /* the thumb is let go */
-/* PlaySoundEffectAlt arguments: probably fade-out frames for the sound
+/* StopSoundEffect arguments: probably fade-out frames for the sound
  * playing (the drag sound is stopped with 1 while the thumb rests, and with
  * 8 when it is let go). */
 #define BOARD_SOUND_STOP_REST 1

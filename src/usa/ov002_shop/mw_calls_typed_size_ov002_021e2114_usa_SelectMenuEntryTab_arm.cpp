@@ -2,9 +2,9 @@
 #define SelectMenuEntryTab ov002_021e2114_usa_SelectMenuEntryTab
 #define PushShownMotionKeyframe target_0200d75c
 #define PlayEntrySoundEffect_021e66b0 target_021e66b0
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define SetEntryAnimation target_02011960
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define ClearMotion target_0200d814
 #define RefreshRankingTabs target_021e832c
 #define DrawSalesRanking target_021e8550
@@ -16,8 +16,8 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gShopSteps[];
 extern int gShopShelfPage, gShopSlot;
-void PlayEntrySoundEffect_021e66b0(ShopScene *, MenuSprite *, int), MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int),
-    SetEntryAnimation(MenuSprite *, int, int), MoveControlToControl(MenuSprite *, MenuSprite *),
+void PlayEntrySoundEffect_021e66b0(ShopScene *, MenuSprite *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
+    SetEntryAnimation(MenuSprite *, int, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
     ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
     RefreshRankingTabs(ShopScene *, int), DrawSalesRanking(ShopScene *);
 }
@@ -35,9 +35,9 @@ extern "C" void SelectMenuEntryTab(ShopScene *scene, MenuSprite *tab) {
   PlayEntrySoundEffect_021e66b0(scene, tab, 0);
   gShopShelfPage = tab->id;
   gShopSlot = 0;
-  MoveSpriteToObjectPos(&scene->tabSprites[6], tab, 8, 4);
+  MoveDisplayObjectToObject(&scene->tabSprites[6], tab, 8, 4);
   SetEntryAnimation(&scene->tabSprites[6], 0, gShopShelfPage);
-  MoveControlToControl(&scene->entrySprites[20], &scene->entrySprites[gShopSlot]);
+  PlaceDisplayObjectAt(&scene->entrySprites[20], &scene->entrySprites[gShopSlot]);
   /* entryList + 0x24 (its motion), as one byte address: from &scene->entryList
    * it compiles differently. */
   u8 *motion = (u8 *)scene + 0x9088;

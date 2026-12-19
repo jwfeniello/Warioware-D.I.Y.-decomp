@@ -1,15 +1,14 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenMakerRenameEntry ov008_021e1cc4_usa_typed_bounded
 #define gSaveManagerHigh target_021cad24
 #define OpenMakerNameEntry target_021e1a78
-#define EnableButtonAndRefresh target_0200e47c
+#define JumpObjectMotionToStart target_0200e47c
 #define SetKeyboardText target_0203b350
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 
 extern unsigned char gSaveManagerHigh[];
-extern void EnableButtonAndRefresh();
+extern void JumpObjectMotionToStart();
 extern void SetKeyboardText();
 extern void OpenMakerNameEntry();
 
@@ -29,5 +28,5 @@ void OpenMakerRenameEntry(MakerMatic *scene)
   title = (void *)((*(unsigned int *)(gSaveManagerHigh + HIGH_WRITE_RECORD)) + CREATION_TITLE);
   *(unsigned char *)((*(unsigned int *)(gSaveManagerHigh + HIGH_WRITE_RECORD)) + CREATION_TITLE_END) = 0;
   SetKeyboardText(&scene->keyboard, title);
-  EnableButtonAndRefresh(&scene->keyboard.okButton);
+  JumpObjectMotionToStart(&scene->keyboard.okButton);
 }

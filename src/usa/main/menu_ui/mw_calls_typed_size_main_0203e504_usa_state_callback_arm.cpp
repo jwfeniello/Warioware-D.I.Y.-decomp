@@ -3,8 +3,8 @@
 #define gKeyInput target_020c975c
 #define ClampInt_0203e654 target_0203e654
 #define PlaySoundEffect target_02005ba4
-#define MoveSpriteToObjectPos target_0200f144
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectToObject target_0200f144
+#define MoveDisplayObjectTo target_0200f084
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -15,8 +15,8 @@ typedef void (Receiver::*Callback)(void *);
 extern "C" u8 gKeyInput[];
 extern "C" void ClampInt_0203e654(int *value, int low, int high),
     PlaySoundEffect(void *sound, short id),
-    MoveSpriteToObjectPos(void *sprite, void *target, int frames, int curve),
-    MoveWidgetToAbsolutePositionAlt(void *control, short x, short y, int frames, int curve);
+    MoveDisplayObjectToObject(void *sprite, void *target, int frames, int curve),
+    MoveDisplayObjectTo(void *control, short x, short y, int frames, int curve);
 
 #define HELD_BUTTONS() (gKeyInput[0x78] ? *(int *)gKeyInput : 0)
 
@@ -40,8 +40,8 @@ extern "C" void PressShelfPageTab(Shelf *shelf, MenuSprite *tab) {
   short sound = tab->layout->pressSound;
   if (sound != MENU_NO_SOUND)
     PlaySoundEffect(shelf->list.sound, (short)(sound + forward));
-  MoveSpriteToObjectPos(&shelf->buttons[SHELF_BUTTON_MARKER], tab, 8, 4);
-  MoveWidgetToAbsolutePositionAlt(&shelf->strip, (short)(-shelf->page * SHELF_PAGE_WIDTH), -2, 8, 4);
+  MoveDisplayObjectToObject(&shelf->buttons[SHELF_BUTTON_MARKER], tab, 8, 4);
+  MoveDisplayObjectTo(&shelf->strip, (short)(-shelf->page * SHELF_PAGE_WIDTH), -2, 8, 4);
   shelf->hoverTimer = 0;
   if (*(Callback *)&shelf->onPageChange && shelf->list.receiver)
     (((Receiver *)shelf->list.receiver)->*(*(Callback *)&shelf->onPageChange))(shelf);

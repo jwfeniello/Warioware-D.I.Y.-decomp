@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterRecordHome ov013_021ded18_usa_context
 #define InitPreviewSceneDisplay target_021df0e0

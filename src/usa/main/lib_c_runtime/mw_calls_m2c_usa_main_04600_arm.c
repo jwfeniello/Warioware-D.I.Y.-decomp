@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallCallTerminate main_020b6460_usa_m2c
 #define CallAbortProgram main_020b6454_usa_m2c

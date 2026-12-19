@@ -1,44 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_OnSpeedUp ov026_021eaa18_usa_SetSceneSpriteFrames
-#define PlaySoundIfEnabled target_02005b84
 #define SetSpriteAnimationIndex target_0200aa2c
-#define IsSceneEnabled target_02039dbc
-#define ShowSceneActorsAndBackgrounds target_021ebcac
+#define PlaySoundIfEnabled target_02005b84
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
+#define ShowTvSet target_021ebcac
 /* NAMES END */
-#include "generated/ov026_scene_animation.h"
+#include "wwdiy/tv_stage.h"
+
 extern "C" {
-extern short target_021ec988[], target_021ec91c[], target_021ec970[],
-    target_021ec9dc[], target_021eca0c[];
-int IsSceneEnabled();
-void PlaySoundIfEnabled(u8 *, int);
-void ShowSceneActorsAndBackgrounds(u8 *);
+int IsSaveFlag2ClearOrEditLocked();
+void PlaySoundIfEnabled(unsigned char *player, int sound);
+void ShowTvSet(TvStage *stage);
+void SetSpriteAnimationIndex(SpriteImage *image, short animation);
 }
-extern "C" void TvStage_OnSpeedUp(u8 *scene) {
-  if (IsSceneEnabled()) {
-    switch (*(int *)(scene + 0x43e58)) {
-    case 2:
-      PlaySoundIfEnabled(scene + 0x411c8, 462);
+
+/* onSpeedUp (slot 64): the speed-up jingle, and the whole set dances: the
+ * emblem and the speakers bounce, the moustache cheers. The "SPEED UP"
+ * message slides over it in TvStage_UpdateSpeedUp. */
+extern "C" void TvStage_OnSpeedUp(TvStage *stage) {
+  if (IsSaveFlag2ClearOrEditLocked()) {
+    switch (stage->series) {
+    case TV_SERIES_DIY:
+      PlaySoundIfEnabled(stage->play.music, TV_MUSIC1_SPEED_UP);
       break;
-    case 0:
-      PlaySoundIfEnabled(scene + 0x411c8, 470);
+    case TV_SERIES_DIAMOND:
+      PlaySoundIfEnabled(stage->play.music, TV_MUSIC2_SPEED_UP);
       break;
-    case 1:
-      PlaySoundIfEnabled(scene + 0x411c8, 478);
+    case TV_SERIES_MIX:
+      PlaySoundIfEnabled(stage->play.music, TV_MUSIC3_SPEED_UP);
       break;
     default:
-      PlaySoundIfEnabled(scene + 0x411c8, 462);
+      PlaySoundIfEnabled(stage->play.music, TV_MUSIC1_SPEED_UP);
       break;
     }
   }
-  ShowSceneActorsAndBackgrounds(scene);
-  for (int i = 0; i < *(int *)(scene + 0x411f4); i++)
-    SetSpriteAnimationIndex(((SceneSprite *)(scene + 0x42a34))[i].animation,
-                    (short)(target_021ec9dc[*(int *)(scene + 0x43e54)] + 1));
-  SetSpriteAnimationIndex(scene + 0x430bc, target_021ec988[*(int *)(scene + 0x43e54)]);
-  SetSpriteAnimationIndex(scene + 0x4350c, target_021ec91c[*(int *)(scene + 0x43e54)]);
-  SetSpriteAnimationIndex(scene + 0x4367c, target_021ec970[*(int *)(scene + 0x43e54)]);
+  ShowTvSet(stage);
+  for (int i = 0; i < stage->play.lives; i++)
+    SetSpriteAnimationIndex(STAGE_SPRITES(stage->dials)[i].image,
+                            (short)(gTvDialFirst[stage->style] + TV_DIAL_IDLE));
+  SetSpriteAnimationIndex(stage->emblem.image, gTvEmblemBounce[stage->style]);
+  SetSpriteAnimationIndex(stage->mustache[0].image, gTvMustacheLeftCheer[stage->style]);
+  SetSpriteAnimationIndex(stage->mustache[1].image, gTvMustacheRightCheer[stage->style]);
   for (int i = 0; i < 2; ++i)
-    SetSpriteAnimationIndex(((SceneSprite *)(scene + 0x43724))[i].animation,
-                    (short)(target_021eca0c[*(int *)(scene + 0x43e54)] + 3));
-  *(int *)(scene + 0x43e60) = 0;
+    SetSpriteAnimationIndex(STAGE_SPRITES(stage->speakers)[i].image,
+                            (short)(gTvSpeakerFirst[stage->style] + TV_SPEAKER_BOUNCE));
+  stage->messageState = TV_MESSAGE_WAITING;
 }

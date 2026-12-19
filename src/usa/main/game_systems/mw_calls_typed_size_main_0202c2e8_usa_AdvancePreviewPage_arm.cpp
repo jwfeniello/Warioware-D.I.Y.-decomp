@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SwitchSaveCopy main_0202c2e8_usa_AdvancePreviewPage
-#define StartCardWriteThread target_02007188
+#define StartBackupClear target_02007188
 /* NAMES END */
 #include "wwdiy/save.h"
 
@@ -8,7 +8,7 @@
 extern "C" {
 extern u8 gBackupDevice[];
 // Starts the device thread on `size` bytes at `offset` (no buffer).
-void StartCardWriteThread(void *device, int offset, int size);
+void StartBackupClear(void *device, int offset, int size);
 }
 
 // Moves the save manager to the other copy of the save record (copyIndex
@@ -20,5 +20,5 @@ extern "C" void SwitchSaveCopy(SaveManager *manager) {
     manager->copyIndex -= SAVE_COPIES;
   while (manager->copyIndex < 0)
     manager->copyIndex += SAVE_COPIES;
-  StartCardWriteThread(gBackupDevice, manager->copyIndex * SAVE_RECORD_SIZE, SAVE_RECORD_SIZE);
+  StartBackupClear(gBackupDevice, manager->copyIndex * SAVE_RECORD_SIZE, SAVE_RECORD_SIZE);
 }

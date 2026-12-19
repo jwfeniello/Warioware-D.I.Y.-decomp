@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MoveBalloonControl main_020458c4_usa_MovePanelObjectAndGuide
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gBalloonCallbacks target_020c210c
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define GetAbsoluteY target_0200eeec
 #define LinearInterpolate target_0200c4b8
 /* NAMES END */
@@ -13,16 +13,16 @@ extern "C" {
  * [5] a moved object's. */
 extern SceneCallback gBalloonCallbacks[];
 int GetAbsoluteY(void *), LinearInterpolate(int, int, int, int, int);
-void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int), SetControlPositionAndRefresh(void *, int, int);
+void MoveDisplayObjectTo(void *, int, int, int, int), PlaceDisplayObject(void *, int, int);
 }
 
-/* MoveWidgetToAbsolutePositionAlt for the balloon list. The arguments
+/* MoveDisplayObjectTo for the balloon list. The arguments
  * passed by reference through this template give the retail register
  * use; a direct call compiles differently. */
 template <class A0, class A1, class A2, class A3, class A4>
 inline void moveGuide(const A0 &widget, A1 x, const A2 &y, const A3 &duration,
                                 const A4 &mode) {
-  MoveWidgetToAbsolutePositionAlt(widget, x, y, duration, mode);
+  MoveDisplayObjectTo(widget, x, y, duration, mode);
 }
 
 /* Moves one of the tutorial balloon's controls (MenuSprite view: x and the
@@ -42,7 +42,7 @@ extern "C" int MoveBalloonControl(
                                                  BALLOON_Y_MIN, BALLOON_Y_MAX)
                       : -1;
     if (duration) {
-      MoveWidgetToAbsolutePositionAlt(object, x, y, duration, mode);
+      MoveDisplayObjectTo(object, x, y, duration, mode);
       object->done = gBalloonCallbacks[5];
       if (guide != -1) {
         moveGuide(&balloon->balloon, 0, guide, duration, mode);
@@ -50,9 +50,9 @@ extern "C" int MoveBalloonControl(
       }
       return 1;
     }
-    SetControlPositionAndRefresh(object, x, y);
+    PlaceDisplayObject(object, x, y);
     if (guide != -1)
-      SetControlPositionAndRefresh(&balloon->balloon, 0, guide);
+      PlaceDisplayObject(&balloon->balloon, 0, guide);
     return 0;
   }
   return 0;

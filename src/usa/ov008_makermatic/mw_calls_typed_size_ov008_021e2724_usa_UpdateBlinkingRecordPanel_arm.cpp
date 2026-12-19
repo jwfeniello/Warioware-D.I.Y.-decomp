@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BlinkGameLengthFrame ov008_021e2724_usa_UpdateBlinkingRecordPanel
 #define gNoCallback target_020bfc00
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ConstructTilemap target_02008c18
 #define DestructTilemap target_02008c44
 #define LoadScreenTilemap target_02009380
@@ -15,7 +15,7 @@ extern char target_021e63a4[];   /* "Menu/Studio" */
 extern char target_021e654c[];   /* "StudioBack1.NSCR" */
 extern char target_021e6560[];   /* "StudioBack2.NSCR" */
 extern SceneCallback gNoCallback;
-void LoadTwoResources(char *), ConstructTilemap(BgLayer *), DestructTilemap(BgLayer *),
+void SetRomDirectory(char *), ConstructTilemap(BgLayer *), DestructTilemap(BgLayer *),
     LoadScreenTilemap(BgLayer *, char *, int, int),
     CopyTilemap(BgLayer *, int, int, BgLayer *), StartGameLengthDemo(MakerMatic *);
 }
@@ -27,7 +27,7 @@ void LoadTwoResources(char *), ConstructTilemap(BgLayer *), DestructTilemap(BgLa
  * StudioBack1 and StudioBack2 every 4 frames; after 30 frames the step
  * stops and the demonstration starts again. */
 extern "C" void BlinkGameLengthFrame(MakerMatic *scene) {
-  LoadTwoResources(target_021e63a4);
+  SetRomDirectory(target_021e63a4);
   int phase = ((scene->lengthList.timer / TIMER_ONE) >> 2) & 1;
   BgLayer tilemap;
   ConstructTilemap(&tilemap);

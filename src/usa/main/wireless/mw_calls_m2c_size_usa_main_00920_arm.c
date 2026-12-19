@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartChannelSendRequest main_0201fb20_usa_m2c
 #define MpAssertFailed target_0201856c

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HasObjectAnimationPlayedOnce main_02033198_usa_ast
 #define GetObjectArtRate target_020310a4

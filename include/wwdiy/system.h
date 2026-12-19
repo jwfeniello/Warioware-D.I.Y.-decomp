@@ -157,7 +157,7 @@ SYSTEM_CHECK(sizeof(DmaCommand) == 0x10);
 #define DMA_QUEUE_LENGTH 192
 typedef struct DmaQueue {
     DmaCommand commands[DMA_QUEUE_LENGTH];
-    unsigned int count;            /* 0xC00 cleared by ClearFieldC00 and ProcessDmaQueue */
+    unsigned int count;            /* 0xC00 cleared by ClearDmaQueue and ProcessDmaQueue */
 } DmaQueue;
 SYSTEM_FIELD(DmaQueue, count, 0xC00);
 #define DMA_QUEUE_CHANNEL 3
@@ -437,7 +437,7 @@ typedef struct SoundSystem {
     unsigned char fadingOut;       /* 0xD50D3 UpdateSoundVolumeFade lowers the volume */
     int volume;                    /* 0xD50D4 0-127, 4 a frame towards the target */
     int minVolume;                 /* 0xD50D8 the fade-out stops here */
-    int unknownD50DC;              /* 127 at construction */
+    int restoredMasterVolume;              /* 127 at construction */
     unsigned char musicHandle[4];  /* 0xD50E0 an NNSSndHandle */
     unsigned char unknownD50E4;
     unsigned char padD50E5[3];
@@ -458,7 +458,7 @@ SYSTEM_CHECK(sizeof(SoundSystem) == 0xD50F8);
 #define SOUND_BLOCK_SIZE 0x19000
 #define SOUND_MAX_VOLUME 127
 #define SOUND_FADE_STEP 4
-/* Stream effects (the callback table data_020b7508, SetStreamEffect). */
+/* Stream effects (the callback table gStreamEffects, SetStreamEffect). */
 enum SoundEffect {
     SOUND_EFFECT_0 = 0,            /* 0x0200626c, 32 KB work area */
     SOUND_EFFECT_WAVE = 1,         /* 0x02006384 volume follows a triangle wave */
@@ -478,7 +478,7 @@ enum SoundEffect {
 #define COLOR_R(c) ((c) & 31)
 #define COLOR_G(c) (((c) >> 5) & 31)
 #define COLOR_B(c) (((c) >> 10) & 31)
-#define PALETTE_COUNT 7            /* the palette buffer array of ConstructStaticArray7x12 */
+#define PALETTE_COUNT 7            /* the palette buffer array of ConstructPaletteBuffers */
 #define PALETTE_BYTES 0x200        /* 256 colours */
 
 /* ---- Globals -----------------------------------------------------------

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JumpToTutorialCommand main_02034f8c_usa_signed_state
 #define CopyTutorialCommand target_02034ca8

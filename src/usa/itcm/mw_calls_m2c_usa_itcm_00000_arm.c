@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyCanvasToVram itcm_01ff8724_usa_m2c
 #define CopyClampedBufferRange itcm_01ff8488_usa_m2c

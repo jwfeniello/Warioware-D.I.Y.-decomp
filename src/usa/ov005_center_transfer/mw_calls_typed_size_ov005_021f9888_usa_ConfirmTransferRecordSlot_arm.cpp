@@ -1,15 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmTransferRecordSlot ov005_021f9888_usa_ConfirmTransferRecordSlot
 #define gMessageBank target_021a2760
-#define Transfer_Call02022044 target_02026664
-#define Transfer_Call0202220c target_020266c4
+#define Transfer_FindFriendIndex target_02026664
+#define Transfer_SetUniqueEntryAndFinalize target_020266c4
 #define SetMessageArg target_0200c250
 #define GetMessageString target_0200c3cc
 #define gNoCallback target_020bfc00
 #define GetTransferContext_020263b8 target_020263b8
 #define LookUpSaveRecordSlot target_0202669c
-#define Transfer_Call02021f44 target_02026634
-#define Transfer_Call02022258 target_020266d4
+#define Transfer_IsNetworkEntryFlag2Set target_02026634
+#define Transfer_ProcessStateUpdate target_020266d4
 #define MemCopyAsm target_020956d8
 #define IncrementTransferCounter target_021f8634
 #define SaveTransferChanges target_021f8284
@@ -35,9 +35,9 @@ extern Action target_02204fa0[];
 extern u8 gMessageBank[], *target_021a2b90, target_021a2b5f;
 extern int target_021a2b84, target_021a2bc8;
 u8 *GetTransferContext_020263b8();
-int Transfer_Call02022044(u8 *, u8 *), LookUpSaveRecordSlot(u8 *, u8 *, int *, int, int),
-    Transfer_Call02021f44(u8 *, int);
-void Transfer_Call0202220c(u8 *, u8 *, int), Transfer_Call02022258(u8 *, int),
+int Transfer_FindFriendIndex(u8 *, u8 *), LookUpSaveRecordSlot(u8 *, u8 *, int *, int, int),
+    Transfer_IsNetworkEntryFlag2Set(u8 *, int);
+void Transfer_SetUniqueEntryAndFinalize(u8 *, u8 *, int), Transfer_ProcessStateUpdate(u8 *, int),
     MemCopyAsm(u8 *, u8 *, int), IncrementTransferCounter(u8 *),
     SaveTransferChanges(u8 *), MemClear(u8 *, int),
     SetMessageArg(u8 *, int, u8 *), ExpandTextMarkers(u8 *, u8 *),
@@ -50,8 +50,8 @@ extern "C" void ConfirmTransferRecordSlot(u8 *s) {
   int slot = 0;
   u8 *context = GetTransferContext_020263b8();
   int entry = target_021a2b84 + target_021a2bc8 * 5;
-  int old = Transfer_Call02022044(context, target_021a2b90 + 0x80),
-      current = Transfer_Call02022044(context, target_021a2b90 + 0x74);
+  int old = Transfer_FindFriendIndex(context, target_021a2b90 + 0x80),
+      current = Transfer_FindFriendIndex(context, target_021a2b90 + 0x74);
   if (old == current)
     old = -1;
   if (old < 0 && current < 0) {
@@ -62,17 +62,17 @@ extern "C" void ConfirmTransferRecordSlot(u8 *s) {
     }
   } else if (old >= 0 && current < 0) {
     slot = old;
-    Transfer_Call0202220c(context, target_021a2b90 + 0x74, old);
+    Transfer_SetUniqueEntryAndFinalize(context, target_021a2b90 + 0x74, old);
     target_021a2b5f = 1;
   } else if (old < 0 && current >= 0) {
     slot = current;
-    if (!Transfer_Call02021f44(context, current)) {
-      Transfer_Call0202220c(context, target_021a2b90 + 0x74, current);
+    if (!Transfer_IsNetworkEntryFlag2Set(context, current)) {
+      Transfer_SetUniqueEntryAndFinalize(context, target_021a2b90 + 0x74, current);
       target_021a2b5f = 1;
     }
   } else if (old != current) {
     slot = current;
-    Transfer_Call02022258(context, old);
+    Transfer_ProcessStateUpdate(context, old);
     target_021a2b5f = 1;
   }
   SaveTransferChanges(s);

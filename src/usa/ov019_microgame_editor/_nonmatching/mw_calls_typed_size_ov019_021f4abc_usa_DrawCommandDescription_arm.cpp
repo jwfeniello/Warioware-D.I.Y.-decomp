@@ -1,15 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawCommandDescription ov019_021f4abc_usa_DrawCommandDescription
+#define DrawActionDescription ov019_021f4abc_usa_DrawCommandDescription
 #define gEditorSpaceText target_0220f360
 #define gMessageBank target_021a2760
 #define ShowDescriptionBalloon target_021f8fe4
+#define InitTextStringBuffer target_0200c034
 #define CopyUppercaseMessage target_0200c404
 #define ExpandTextMarkers target_0200c084
 #define GetObjectName target_02030f94
 #define gSaveManagerHigh target_021cad24
 #define MemClear target_020b68d0
 #define GetMessageString target_0200c3cc
-#define InitTextStringBuffer target_0200c034
 #define FreeTextStringBuffer target_0200c05c
 #define SetMessageArg target_0200c250
 #define ReadRuleBits target_0202d690
@@ -28,7 +28,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
+#include "wwdiy/microgame_editor.h"
+#include "wwdiy/microgame_engine.h"
 
+/* A text string buffer (InitTextStringBuffer): str is the built string. */
 struct MsgBuilder {
   u32 head;
   void *str;
@@ -62,506 +65,571 @@ void DrawRegionPreviewIcon(u8 *, int, int, int, int, int, int, int);
 void ShowDescriptionBalloon(u8 *, int, int, int);
 }
 
-#define BITS(pos, n, mx) ClampUnsigned_021e389c(ReadRuleBits(bits, pos, n), 0, mx)
-#define SBITS(pos) ((s16)ReadSignedRuleBits(bits, pos, 10))
+/* ---- The saved bit fields of an action (12 bytes), by kind ------------
+ * The kind is bits 0-3 (RULE_KIND_BIT), the lesson state bits 68-69
+ * (RULE_ACTION_LOCK_BIT); positions are signed 10-bit fields in pixels of
+ * the stage. A field one above its last value means "not chosen yet", as
+ * the editor sets it while the action is being made. */
+#define ACTION_VALUE_BIT 4          /* 8 bits: the mode of every kind but ACTION_MOVE */
+/* MOVE_TRAVEL, "Go" */
+#define GO_START_BIT 8              /* 0 from the current location, 1 from another */
+#define GO_START_KIND_BIT 10        /* 0 a point, 1 an object */
+#define GO_START_OBJECT_BIT 12
+#define GO_START_X_BIT 16
+#define GO_START_Y_BIT 26
+#define GO_DIRECTION_KIND_BIT 36    /* 0 a direction, 1 a random one, 2 to a point */
+#define GO_TARGET_X_BIT 38
+#define GO_TARGET_Y_BIT 48
+#define GO_DIRECTION_BIT 58         /* 0 north, clockwise to 7 */
+/* MOVE_PLACE, "Jump to" */
+#define JUMP_KIND_BIT 8             /* 0 a location, 1 another object */
+#define JUMP_SHAPE_BIT 12           /* 0 a point, 1 an area */
+#define JUMP_OBJECT_BIT 18
+#define JUMP_LEFT_BIT 22            /* also the x and y of a point */
+#define JUMP_TOP_BIT 32
+#define JUMP_RIGHT_BIT 42
+#define JUMP_BOTTOM_BIT 52
+/* MOVE_SWAP and MOVE_FOLLOW ("Target") */
+#define MOVE_OBJECT_BIT 8
+/* MOVE_IN_AREA, "Roam" */
+#define ROAM_STYLE_BIT 8            /* enum RoamStyle */
+#define ROAM_LEFT_BIT 15
+#define ROAM_TOP_BIT 25
+#define ROAM_RIGHT_BIT 35
+#define ROAM_BOTTOM_BIT 45
+/* ACTION_SOUND: the category is the value; ACTION_ANIMATION uses
+ * START_ART_BIT and START_PLAYBACK_BIT of wwdiy/microgame.h. */
+#define SOUND_ENTRY_BIT 12
+/* ACTION_START_POSITION: START_PLACEMENT_BIT, START_PARENT_BIT, START_X_BIT
+ * and START_Y_BIT (the left and top of an area) of wwdiy/microgame.h. */
+#define START_SHAPE_BIT 7           /* 0 a point, 1 an area */
+#define START_RIGHT_BIT 37
+#define START_BOTTOM_BIT 47
+
+#define NOT_A_KIND 8                /* ACTION_START_POSITION + 1: shown as " " */
+#define NO_OBJECT 15
+#define NOT_PLACED (-0x200)         /* x of a position not chosen yet */
+
+/* `width` bits at `bit` of the action, at most `most`. */
+#define FIELD(bit, width, most) ClampUnsigned_021e389c(ReadRuleBits(bits, bit, width), 0, most)
+#define SIGNED_FIELD(bit) ((s16)ReadSignedRuleBits(bits, bit, 10))
 #define MSG(id) GetMessageString(gMessageBank, id)
-#define SETP(i, v) SetMessageArg(&mb, i, v)
-#define CAD (*(u32 *)(gSaveManagerHigh + 0xb2c))
-#define SBF (*(u32 *)(self + 0x2b768))
-#define SET_ITEM(pos, mx)                                                     \
-  do {                                                                        \
-    int v_ = BITS(pos, 4, mx);                                                \
-    SETP(2, GetObjectName(CAD, v_));                                        \
+/* Argument {i} of the text. */
+#define SET_ARG(i, v) SetMessageArg(&builder, i, v)
+#define EDITED_GAME (*(u32 *)(gSaveManagerHigh + 0xb2c))
+#define EDITED_OBJECT (*(u32 *)(scene + 0x2b768))
+/* Argument {2}: the name of the object in a 4-bit field. */
+#define SET_OBJECT(pos, mx) \
+  do { \
+    int v_ = FIELD(pos, 4, mx); \
+    SET_ARG(2, GetObjectName(EDITED_GAME, v_)); \
   } while (0)
-#define SET_ITEM_IF(pos, mx1, mx2)                                            \
-  do {                                                                        \
-    SETP(2, p4);                                                              \
-    if (BITS(pos, 4, mx1) != 15)                                              \
-      SET_ITEM(pos, mx2);                                                     \
+/* The same, with a gap while no object is chosen. */
+#define SET_OBJECT_IF_CHOSEN(pos, mx1, mx2) \
+  do { \
+    SET_ARG(2, gap); \
+    if (FIELD(pos, 4, mx1) != 15) \
+      SET_OBJECT(pos, mx2); \
   } while (0)
-#define SET_COUNT(v)                                                          \
-  do {                                                                        \
-    int c_ = (v);                                                             \
-    SETP(3, GetObjectArtName(CAD, SBF, c_));                                   \
+/* Argument {3}: the name of an art of the edited object. */
+#define SET_ART(v) \
+  do { \
+    int c_ = (v); \
+    SET_ARG(3, GetObjectArtName(EDITED_GAME, EDITED_OBJECT, c_)); \
   } while (0)
-#define WIDTH(buf, src, n)                                                    \
-  (CopyTextUntilMarker(buf, src, n), ExpandTextMarkers(&mb, buf),                  \
-   MeasureTextLine(target_021a0a50, 0, mb.str, 0))
-#define DRAW2(buf, n, pa, pb)                                                 \
-  do {                                                                        \
-    int a_ = SBITS(pa);                                                       \
-    int b_ = SBITS(pb);                                                       \
-    int w_ = WIDTH(buf, sl, n);                                               \
-    DrawPositionPreviewIcon(self, b_, a_, arg5, base + w_, arg7 - 2);                 \
+/* The width of the text up to its marker `n`, where the argument goes. */
+#define WIDTH(buf, src, n) \
+  (CopyTextUntilMarker(buf, src, n), ExpandTextMarkers(&builder, buf), \
+   MeasureTextLine(target_021a0a50, 0, builder.str, 0))
+/* Draws the little stage map with the point, or the area, in the gap at
+ * marker `n`. */
+#define DRAW_POINT(buf, n, pa, pb) \
+  do { \
+    int a_ = SIGNED_FIELD(pa); \
+    int b_ = SIGNED_FIELD(pb); \
+    int w_ = WIDTH(buf, text, n); \
+    DrawPositionPreviewIcon(scene, b_, a_, icons, base + w_, y - 2); \
   } while (0)
-#define DRAW4(buf, n, pa, pb, pc, pd)                                         \
-  do {                                                                        \
-    int a_ = SBITS(pa);                                                       \
-    int b_ = SBITS(pb);                                                       \
-    int c_ = SBITS(pc);                                                       \
-    int d_ = SBITS(pd);                                                       \
-    int w_ = WIDTH(buf, sl, n);                                               \
-    DrawRegionPreviewIcon(self, d_, c_, b_, a_, arg5, base + w_, arg7 - 2);         \
+#define DRAW_AREA(buf, n, pa, pb, pc, pd) \
+  do { \
+    int a_ = SIGNED_FIELD(pa); \
+    int b_ = SIGNED_FIELD(pb); \
+    int c_ = SIGNED_FIELD(pc); \
+    int d_ = SIGNED_FIELD(pd); \
+    int w_ = WIDTH(buf, text, n); \
+    DrawRegionPreviewIcon(scene, d_, c_, b_, a_, icons, base + w_, y - 2); \
   } while (0)
 
-extern "C" int DrawCommandDescription(
-    u8 *self, int draw, void *bits, int alt, int arg4, int arg5, int arg6,
-    int arg7, u8 arg8, void *arg9) {
-  u16 out[0x40];
-  MsgBuilder mb;
-  u16 nameBuf[0x80];
-  u16 itemBuf[0x80];
-  u16 b1[0x20], b2[0x20], b3[0x20], b4[0x20], b5[0x20], b6[0x20], b7[0x20];
-  void *p4;
-  void *p5;
-  void *sl;
-  int sub;
-  int r;
+/* Draws one action of a rule as a sentence, "Go N-EAST", "Play Gong sound
+ * effect", on `canvas` at (x, y) in `color`, ending with `ending` (" and" or
+ * "."), or only measures it when `draw` is 0. Returns the lines it takes: 2,
+ * 0 for an empty slot. `rule` is the rule number: in rule 0 (Start) an
+ * animation action reads "Set art to ..." instead of "Change art to ...".
+ *
+ * Points and areas are shown as a small map of the stage on `icons` at the
+ * place of the argument. While the action is being made, the part that is
+ * not chosen yet is a gap with a description balloon: kind 1 over a word,
+ * kind 0 over a map, kind 2 over the whole line. An action that a lesson
+ * disabled (RULE_LOCK_DISABLED) is shown as the mark the player has to fill
+ * in (0x1401ab). */
+extern "C" int DrawActionDescription(
+    u8 *scene, int draw, void *bits, int rule, int canvas, int icons, int x,
+    int y, u8 color, void *ending) {
+  u16 textBefore[0x40];
+  MsgBuilder builder;
+  u16 soundName[0x80];
+  u16 effectName[0x80];
+  u16 targetText[0x20], startText[0x20], jumpText[0x20], jumpAreaText[0x20], roamText[0x20], placeText[0x20], placeAreaText[0x20];
+  void *gap;
+  void *iconGap;
+  void *text;
+  int start;
+  int choice;
 
-  MemClear(out, 0x80);
-  p4 = MSG(0x1401a8);
-  p5 = MSG(0x1401a9);
-  InitTextStringBuffer(&mb);
-  SETP(0, arg9);
-  sl = 0;
+  MemClear(textBefore, 0x80);
+  gap = MSG(0x1401a8);
+  iconGap = MSG(0x1401a9);
+  InitTextStringBuffer(&builder);
+  SET_ARG(0, ending);
+  text = 0;
 
-  switch (BITS(0, 4, 8)) {
-  case 1:
-    switch (BITS(4, 4, 6)) {
-    case 0:
-      SETP(8, p5);
-      SETP(10, p5);
-      switch (BITS(8, 2, 2)) {
+  switch (FIELD(RULE_KIND_BIT, 4, 8)) {
+  case ACTION_MOVE:
+    switch (FIELD(ACTION_MOVE_MODE_BIT, 4, 6)) {
+    case MOVE_TRAVEL:
+      SET_ARG(8, iconGap);
+      SET_ARG(10, iconGap);
+      switch (FIELD(GO_START_BIT, 2, 2)) {
       case 0:
-        switch (BITS(0x24, 2, 3)) {
+        switch (FIELD(GO_DIRECTION_KIND_BIT, 2, 3)) {
         case 0:
-          sl = MSG(0x1400d6);
-          SETP(9, MSG(BITS(0x3a, 4, 7) + 0x1400ba));
+          text = MSG(0x1400d6);  /* "Go {9}{0}" */
+          SET_ARG(9, MSG(FIELD(GO_DIRECTION_BIT, 4, 7) + 0x1400ba));
           break;
         case 1:
-          sl = MSG(0x1400db);
+          text = MSG(0x1400db);  /* "Go some direction{0}" */
           break;
         case 2:
-          sl = MSG(0x1400d7);
+          text = MSG(0x1400d7);  /* "Go to {10}{0}" */
           break;
         default:
-          sl = MSG(0x1400d6);
-          SETP(9, p4);
+          text = MSG(0x1400d6);  /* "Go {9}{0}" */
+          SET_ARG(9, gap);
           break;
         }
         break;
       case 1:
-        switch (BITS(0xa, 2, 1)) {
+        switch (FIELD(GO_START_KIND_BIT, 2, 1)) {
         case 0:
-          switch (BITS(0x24, 2, 3)) {
+          switch (FIELD(GO_DIRECTION_KIND_BIT, 2, 3)) {
           case 0:
-            sl = MSG(0x1400d9);
-            SETP(9, MSG(BITS(0x3a, 4, 7) + 0x1400ba));
+            text = MSG(0x1400d9);  /* "Go {9} from {8}{0}" */
+            SET_ARG(9, MSG(FIELD(GO_DIRECTION_BIT, 4, 7) + 0x1400ba));
             break;
           case 1:
-            sl = MSG(0x1400dd);
+            text = MSG(0x1400dd);  /* "Go some direction from {8}{0}" */
             break;
           case 2:
-            sl = MSG(0x1400da);
+            text = MSG(0x1400da);  /* "Go from {8} to {10}{0}" */
             break;
           default:
-            sl = MSG(0x1400d9);
-            SETP(9, p4);
+            text = MSG(0x1400d9);  /* "Go {9} from {8}{0}" */
+            SET_ARG(9, gap);
             break;
           }
           break;
         case 1:
-          switch (BITS(0x24, 2, 3)) {
+          switch (FIELD(GO_DIRECTION_KIND_BIT, 2, 3)) {
           case 0:
-            sl = MSG(0x1400d8);
-            SET_ITEM_IF(0xc, 0xe, 0xe);
-            SETP(9, MSG(BITS(0x3a, 4, 7) + 0x1400ba));
+            text = MSG(0x1400d8);  /* "Go {9} from {2}{0}" */
+            SET_OBJECT_IF_CHOSEN(GO_START_OBJECT_BIT, 14, 14);
+            SET_ARG(9, MSG(FIELD(GO_DIRECTION_BIT, 4, 7) + 0x1400ba));
             break;
           case 1:
-            sl = MSG(0x1400dc);
-            SET_ITEM_IF(0xc, 0xe, 0xe);
+            text = MSG(0x1400dc);  /* "Go some direction from {2}{0}" */
+            SET_OBJECT_IF_CHOSEN(GO_START_OBJECT_BIT, 14, 14);
             break;
           case 2:
-            sl = MSG(0x1400de);
-            SET_ITEM_IF(0xc, 0xe, 0xe);
+            text = MSG(0x1400de);  /* "Go from {2} to {10}{0}" */
+            SET_OBJECT_IF_CHOSEN(GO_START_OBJECT_BIT, 14, 14);
             break;
           default:
-            sl = MSG(0x1400d8);
-            SET_ITEM_IF(0xc, 0xe, 0xe);
-            SETP(9, p4);
+            text = MSG(0x1400d8);  /* "Go {9} from {2}{0}" */
+            SET_OBJECT_IF_CHOSEN(GO_START_OBJECT_BIT, 14, 14);
+            SET_ARG(9, gap);
             break;
           }
           break;
         default:
-          sl = MSG(0x1400d6);
-          SETP(9, p4);
+          text = MSG(0x1400d6);  /* "Go {9}{0}" */
+          SET_ARG(9, gap);
           break;
         }
         break;
       default:
-        sl = MSG(0x1400d6);
-        SETP(9, p4);
+        text = MSG(0x1400d6);  /* "Go {9}{0}" */
+        SET_ARG(9, gap);
         break;
       }
       break;
-    case 1:
-      sl = MSG(0x1400d2);
+    case MOVE_STOP:
+      text = MSG(0x1400d2);  /* "Stop traveling{0}" */
       break;
-    case 2:
-      switch (BITS(8, 4, 2)) {
+    case MOVE_PLACE:
+      switch (FIELD(JUMP_KIND_BIT, 4, 2)) {
       case 0:
-        switch (BITS(0xc, 3, 1)) {
+        switch (FIELD(JUMP_SHAPE_BIT, 3, 1)) {
         case 0:
-          sl = MSG(0x1400c7);
+          text = MSG(0x1400c7);  /* "Jump to {10}{0}" */
           break;
         case 1:
-          sl = MSG(0x1400ca);
+          text = MSG(0x1400ca);  /* "Jump to somewhere in {10}{0}" */
           break;
         }
-        SETP(10, p5);
+        SET_ARG(10, iconGap);
         break;
       case 1:
-        sl = MSG(0x1400c8);
-        SET_ITEM_IF(0x12, 0xf, 0xe);
+        text = MSG(0x1400c8);  /* "Jump to {2}{0}" */
+        SET_OBJECT_IF_CHOSEN(JUMP_OBJECT_BIT, 0xf, 14);
         break;
       default:
-        sl = MSG(0x1400c9);
-        SETP(1, p4);
+        text = MSG(0x1400c9);  /* "Jump to {1}{0}" */
+        SET_ARG(1, gap);
         break;
       }
       break;
-    case 3:
-      sl = MSG(0x1400c2);
-      SET_ITEM_IF(8, 0xf, 0xf);
+    case MOVE_SWAP:
+      text = MSG(0x1400c2);  /* "Swap places with {2}{0}" */
+      SET_OBJECT_IF_CHOSEN(MOVE_OBJECT_BIT, 0xf, NO_OBJECT);
       break;
-    case 4:
-      if (BITS(8, 4, 4) == 4) {
-        sl = MSG(0x1400ec);
-        SETP(8, p4);
+    case MOVE_IN_AREA:
+      if (FIELD(ROAM_STYLE_BIT, 4, 4) == 4) {
+        text = MSG(0x1400ec);  /* "Roam within {8}{0}" */
+        SET_ARG(8, gap);
       } else {
-        sl = MSG(0x1400eb);
-        SETP(8, p5);
+        text = MSG(0x1400eb);  /* "Roam within {8}{0}" */
+        SET_ARG(8, iconGap);
       }
       break;
-    case 5:
-      sl = MSG(0x1400b9);
-      SET_ITEM_IF(8, 0xf, 0xf);
+    case MOVE_FOLLOW:
+      text = MSG(0x1400b9);  /* "Target {2}{0}" */
+      SET_OBJECT_IF_CHOSEN(MOVE_OBJECT_BIT, 0xf, NO_OBJECT);
       break;
     default:
-      sl = gEditorSpaceText;
+      text = gEditorSpaceText;
       break;
     }
     break;
-  case 2:
-    SETP(2, GetObjectName(CAD, SBF));
-    if (BITS(4, 8, 2) != 2) {
-      sl = MSG(BITS(4, 8, 2) + 0x140143);
+  case ACTION_SWITCH:
+    SET_ARG(2, GetObjectName(EDITED_GAME, EDITED_OBJECT));
+    if (FIELD(ACTION_VALUE_BIT, 8, 2) != 2) {
+      text = MSG(FIELD(ACTION_VALUE_BIT, 8, 2) + 0x140143);  /* "Turn {2} switch ON{0}" */
     } else {
-      sl = MSG(0x140145);
-      SETP(1, p4);
+      text = MSG(0x140145);  /* "Turn {2} switch {1}{0}" */
+      SET_ARG(1, gap);
     }
     break;
-  case 3:
-    sl = MSG(0x1400b8);
+  case ACTION_LOSE:
+    text = MSG(0x1400b8);  /* "End game in a loss{0}" */
     break;
-  case 4:
-    if (alt == 0) {
-      if (BITS(0xc, 8, 4) == 4) {
-        sl = MSG(0x1401b0);
-        SETP(3, p4);
-      } else if (BITS(0x14, 8, 3) == 3) {
-        sl = MSG(0x1401b1);
-        SET_COUNT(BITS(0xc, 8, 4));
-        SETP(1, p4);
+  case ACTION_ANIMATION:
+    if (rule == 0) {
+      if (FIELD(START_ART_BIT, 8, 4) == 4) {
+        text = MSG(0x1401b0);  /* "Set art to {3}{0}" */
+        SET_ARG(3, gap);
+      } else if (FIELD(START_PLAYBACK_BIT, 8, 3) == 3) {
+        text = MSG(0x1401b1);  /* "Set art to {3} and {1}{0}" */
+        SET_ART(FIELD(START_ART_BIT, 8, 4));
+        SET_ARG(1, gap);
       } else {
-        int c = BITS(0xc, 8, 4);
-        if (GetObjectArtFrameCount(CAD, SBF, c) >= 2) {
-          sl = MSG(BITS(0x14, 8, 2) + 0x1401ad);
-          SET_COUNT(BITS(0xc, 8, 4));
+        int c = FIELD(START_ART_BIT, 8, 4);
+        if (GetObjectArtFrameCount(EDITED_GAME, EDITED_OBJECT, c) >= 2) {
+          text = MSG(FIELD(START_PLAYBACK_BIT, 8, 2) + 0x1401ad);  /* "Set art to {3} and hold{0}" */
+          SET_ART(FIELD(START_ART_BIT, 8, 4));
         } else {
-          sl = MSG(0x1401b2);
-          SET_COUNT(BITS(0xc, 8, 4));
+          text = MSG(0x1401b2);  /* "Set art to {3}{0}" */
+          SET_ART(FIELD(START_ART_BIT, 8, 4));
         }
       }
     } else {
-      switch (BITS(4, 8, 2)) {
+      switch (FIELD(ACTION_VALUE_BIT, 8, 2)) {
       case 0:
-        sl = MSG(0x1400a6);
-        if (BITS(0xc, 8, 4) == 4) {
-          SETP(3, p4);
+        text = MSG(0x1400a6);  /* "Change art to {3}{0}" */
+        if (FIELD(START_ART_BIT, 8, 4) == 4) {
+          SET_ARG(3, gap);
         } else {
-          SET_COUNT(BITS(0xc, 8, 4));
+          SET_ART(FIELD(START_ART_BIT, 8, 4));
         }
         break;
       case 1:
-        sl = MSG(0x1400a7);
+        text = MSG(0x1400a7);  /* "Stop playing art{0}" */
         break;
       default:
-        sl = gEditorSpaceText;
+        text = gEditorSpaceText;
         break;
       }
     }
     break;
-  case 5:
-    if (BITS(0xc, 8, 8) != 8) {
-      sl = MSG(0x140142);
-      int a = BITS(4, 8, 7);
-      int b = BITS(0xc, 8, 8);
-      SETP(4, CopyUppercaseMessage(gMessageBank, nameBuf, 0x100,
+  case ACTION_SOUND:
+    if (FIELD(SOUND_ENTRY_BIT, 8, 8) != 8) {
+      text = MSG(0x140142);  /* "Play {4} sound effect{0}" */
+      int a = FIELD(ACTION_VALUE_BIT, 8, 7);
+      int b = FIELD(SOUND_ENTRY_BIT, 8, 8);
+      SET_ARG(4, CopyUppercaseMessage(gMessageBank, soundName, 0x100,
                               b + a * 8 + 0x140102));
     } else {
-      sl = MSG(0x140142);
-      SETP(4, p4);
+      text = MSG(0x140142);  /* "Play {4} sound effect{0}" */
+      SET_ARG(4, gap);
     }
     break;
-  case 6:
-    if (BITS(4, 8, 4) != 4) {
-      sl = MSG(0x1400ab);
-      SETP(5, CopyUppercaseMessage(gMessageBank, itemBuf, 0x100,
-                              BITS(4, 8, 4) + 0x1400ac));
+  case ACTION_EFFECT:
+    if (FIELD(ACTION_VALUE_BIT, 8, 4) != 4) {
+      text = MSG(0x1400ab);  /* "Activate {5} effect{0}" */
+      SET_ARG(5, CopyUppercaseMessage(gMessageBank, effectName, 0x100,
+                              FIELD(ACTION_VALUE_BIT, 8, 4) + 0x1400ac));
     } else {
-      sl = MSG(0x1400ab);
-      SETP(5, p4);
+      text = MSG(0x1400ab);  /* "Activate {5} effect{0}" */
+      SET_ARG(5, gap);
     }
     break;
-  case 7:
-    switch (BITS(4, 3, 2)) {
+  case ACTION_START_POSITION:
+    switch (FIELD(START_PLACEMENT_BIT, 3, 2)) {
     case 0:
-      switch (BITS(7, 3, 2)) {
+      switch (FIELD(START_SHAPE_BIT, 3, 2)) {
       case 0:
-        sl = MSG(0x1401b3);
-        SETP(8, p5);
+        text = MSG(0x1401b3);  /* "Locate at {8}{0}" */
+        SET_ARG(8, iconGap);
         break;
       case 1:
-        sl = MSG(0x1401b6);
-        SETP(8, p5);
+        text = MSG(0x1401b6);  /* "Locate within {8}{0}" */
+        SET_ARG(8, iconGap);
         break;
       default:
-        sl = MSG(0x1401b5);
-        SETP(1, p4);
+        text = MSG(0x1401b5);  /* "Locate {1}{0}" */
+        SET_ARG(1, gap);
         break;
       }
       break;
     case 1:
-      sl = MSG(0x1401b4);
-      SETP(2, p4);
-      if (BITS(0xd, 4, 0xf) != 15 && BITS(0xd, 4, 0xf) != -1)
-        SET_ITEM(0xd, 0xe);
+      text = MSG(0x1401b4);  /* "Attach to {2}{0}" */
+      SET_ARG(2, gap);
+      if (FIELD(START_PARENT_BIT, 4, NO_OBJECT) != NO_OBJECT && FIELD(START_PARENT_BIT, 4, NO_OBJECT) != -1)
+        SET_OBJECT(START_PARENT_BIT, 14);
       break;
     default:
-      sl = gEditorSpaceText;
+      text = gEditorSpaceText;
       break;
     }
     break;
-  case 8:
-    sl = gEditorSpaceText;
+  case NOT_A_KIND:
+    text = gEditorSpaceText;
     break;
   }
 
-  int custom = BITS(0x44, 2, 2) == 1;
+  int custom = FIELD(RULE_ACTION_LOCK_BIT, RULE_LOCK_WIDTH, 2) == RULE_LOCK_DISABLED;
   if (custom)
-    sl = MSG(arg8 + 0x1401ab);
+    text = MSG(color + 0x1401ab);
 
-  if (draw != 0 && sl != 0) {
-    ExpandTextMarkers(&mb, sl);
-    int base = DrawTaggedTextOptionallyCentered(arg4, arg6, arg7, 2, mb.str, HandleTextColorTag,
-                               0, arg8);
-    int show = 0;
-    int blank = 0;
-    int bad = 0;
-    int len = 0;
+  if (draw != 0 && text != 0) {
+    ExpandTextMarkers(&builder, text);
+    int base = DrawTaggedTextOptionallyCentered(canvas, x, y, 2, builder.str, HandleTextColorTag,
+                               0, color);
+    int gapBalloon = 0;
+    int iconBalloon = 0;
+    int lineBalloon = 0;
+    int marker = 0;
     if (!custom) {
-      switch (BITS(0, 4, 8)) {
-      case 1:
-        switch (BITS(4, 4, 6)) {
-        case 0:
-          sub = BITS(8, 2, 2);
-          if (sub == 0 || sub == 1) {
-            r = BITS(0x24, 2, 3);
-            if (r != 0 && r != 1) {
-              if (r == 2) {
-                DRAW2(b1, 10, 0x30, 0x26);
+      switch (FIELD(RULE_KIND_BIT, 4, 8)) {
+      case ACTION_MOVE:
+        switch (FIELD(ACTION_MOVE_MODE_BIT, 4, 6)) {
+        case MOVE_TRAVEL:
+          start = FIELD(GO_START_BIT, 2, 2);
+          if (start == 0 || start == 1) {
+            choice = FIELD(GO_DIRECTION_KIND_BIT, 2, 3);
+            if (choice != 0 && choice != 1) {
+              if (choice == 2) {
+                DRAW_POINT(targetText, 10, GO_TARGET_Y_BIT, GO_TARGET_X_BIT);
               } else {
-                show = 1;
-                len = 9;
+                gapBalloon = 1;
+                marker = 9;
               }
             }
           }
-          sub = BITS(8, 2, 2);
-          if (sub == 0)
+          start = FIELD(GO_START_BIT, 2, 2);
+          if (start == 0)
             break;
-          if (sub == 1) {
-            r = BITS(0xa, 2, 1);
-            if (r == 0) {
-              DRAW2(b2, 8, 0x1a, 0x10);
-            } else if (r != 1) {
-              show = 1;
-              len = 9;
+          if (start == 1) {
+            choice = FIELD(GO_START_KIND_BIT, 2, 1);
+            if (choice == 0) {
+              DRAW_POINT(startText, 8, GO_START_Y_BIT, GO_START_X_BIT);
+            } else if (choice != 1) {
+              gapBalloon = 1;
+              marker = 9;
             }
           } else {
-            show = 1;
-            len = 9;
+            gapBalloon = 1;
+            marker = 9;
           }
           break;
-        case 1:
+        case MOVE_STOP:
           break;
-        case 2:
-          switch (BITS(8, 4, 2)) {
+        case MOVE_PLACE:
+          switch (FIELD(JUMP_KIND_BIT, 4, 2)) {
           case 0:
-            switch (BITS(0xc, 3, 1)) {
+            switch (FIELD(JUMP_SHAPE_BIT, 3, 1)) {
             case 0:
-              if (SBITS(0x16) == -0x200) {
-                blank = 1;
-                len = 10;
+              if (SIGNED_FIELD(JUMP_LEFT_BIT) == NOT_PLACED) {
+                iconBalloon = 1;
+                marker = 10;
               } else {
-                DRAW2(b3, 10, 0x20, 0x16);
+                DRAW_POINT(jumpText, 10, JUMP_TOP_BIT, JUMP_LEFT_BIT);
               }
               break;
             case 1:
-              if (SBITS(0x16) == -0x200) {
-                blank = 1;
-                len = 10;
+              if (SIGNED_FIELD(JUMP_LEFT_BIT) == NOT_PLACED) {
+                iconBalloon = 1;
+                marker = 10;
               } else {
-                DRAW4(b4, 10, 0x34, 0x2a, 0x20, 0x16);
+                DRAW_AREA(jumpAreaText, 10, JUMP_BOTTOM_BIT, JUMP_RIGHT_BIT, JUMP_TOP_BIT, JUMP_LEFT_BIT);
               }
               break;
             }
             break;
           case 1:
-            if (BITS(0x12, 4, 0xf) == 15) {
-              show = 1;
-              len = 2;
+            if (FIELD(JUMP_OBJECT_BIT, 4, NO_OBJECT) == NO_OBJECT) {
+              gapBalloon = 1;
+              marker = 2;
             }
             break;
           default:
-            show = 1;
-            len = 1;
+            gapBalloon = 1;
+            marker = 1;
             break;
           }
           break;
-        case 3:
-          if (BITS(8, 4, 0xf) == 15) {
-            show = 1;
-            len = 2;
+        case MOVE_SWAP:
+          if (FIELD(MOVE_OBJECT_BIT, 4, NO_OBJECT) == NO_OBJECT) {
+            gapBalloon = 1;
+            marker = 2;
           }
           break;
-        case 4:
-          if (BITS(8, 4, 4) == 4) {
-            show = 1;
-            len = 8;
+        case MOVE_IN_AREA:
+          if (FIELD(ROAM_STYLE_BIT, 4, 4) == 4) {
+            gapBalloon = 1;
+            marker = 8;
           } else {
-            DRAW4(b5, 8, 0x2d, 0x23, 0x19, 0xf);
+            DRAW_AREA(roamText, 8, ROAM_BOTTOM_BIT, ROAM_RIGHT_BIT, ROAM_TOP_BIT, ROAM_LEFT_BIT);
           }
           break;
-        case 5:
-          if (BITS(8, 4, 0xf) == 15) {
-            show = 1;
-            len = 2;
+        case MOVE_FOLLOW:
+          if (FIELD(MOVE_OBJECT_BIT, 4, NO_OBJECT) == NO_OBJECT) {
+            gapBalloon = 1;
+            marker = 2;
           }
           break;
         default:
-          bad = 1;
+          lineBalloon = 1;
           break;
         }
         break;
-      case 2:
-        if (BITS(4, 8, 2) == 2) {
-          show = 1;
-          len = 1;
+      case ACTION_SWITCH:
+        if (FIELD(ACTION_VALUE_BIT, 8, 2) == 2) {
+          gapBalloon = 1;
+          marker = 1;
         }
         break;
-      case 4:
-        if (alt == 0) {
-          if (BITS(0xc, 8, 4) == 4) {
-            show = 1;
-            len = 3;
-          } else if (BITS(0x14, 8, 3) == 3) {
-            show = 1;
-            len = 1;
+      case ACTION_ANIMATION:
+        if (rule == 0) {
+          if (FIELD(START_ART_BIT, 8, 4) == 4) {
+            gapBalloon = 1;
+            marker = 3;
+          } else if (FIELD(START_PLAYBACK_BIT, 8, 3) == 3) {
+            gapBalloon = 1;
+            marker = 1;
           }
         } else {
-          switch (BITS(4, 8, 2)) {
+          switch (FIELD(ACTION_VALUE_BIT, 8, 2)) {
           case 0:
-            if (BITS(0xc, 8, 4) == 4) {
-              show = 1;
-              len = 3;
+            if (FIELD(START_ART_BIT, 8, 4) == 4) {
+              gapBalloon = 1;
+              marker = 3;
             }
             break;
           case 1:
             break;
           default:
-            bad = 1;
+            lineBalloon = 1;
             break;
           }
         }
         break;
-      case 5:
-        if (BITS(0xc, 8, 8) == 8) {
-          show = 1;
-          len = 4;
+      case ACTION_SOUND:
+        if (FIELD(SOUND_ENTRY_BIT, 8, 8) == 8) {
+          gapBalloon = 1;
+          marker = 4;
         }
         break;
-      case 6:
-        if (BITS(4, 8, 4) == 4) {
-          show = 1;
-          len = 5;
+      case ACTION_EFFECT:
+        if (FIELD(ACTION_VALUE_BIT, 8, 4) == 4) {
+          gapBalloon = 1;
+          marker = 5;
         }
         break;
-      case 7:
-        switch (BITS(4, 3, 2)) {
+      case ACTION_START_POSITION:
+        switch (FIELD(START_PLACEMENT_BIT, 3, 2)) {
         case 0:
-          switch (BITS(7, 3, 2)) {
+          switch (FIELD(START_SHAPE_BIT, 3, 2)) {
           case 0:
-            if (SBITS(0x11) == -0x200) {
-              blank = 1;
-              len = 8;
+            if (SIGNED_FIELD(START_X_BIT) == NOT_PLACED) {
+              iconBalloon = 1;
+              marker = 8;
             } else {
-              DRAW2(b6, 8, 0x1b, 0x11);
+              DRAW_POINT(placeText, 8, START_Y_BIT, START_X_BIT);
             }
             break;
           case 1:
-            if (SBITS(0x11) == -0x200) {
-              blank = 1;
-              len = 8;
+            if (SIGNED_FIELD(START_X_BIT) == NOT_PLACED) {
+              iconBalloon = 1;
+              marker = 8;
             } else {
-              DRAW4(b7, 8, 0x2f, 0x25, 0x1b, 0x11);
+              DRAW_AREA(placeAreaText, 8, START_BOTTOM_BIT, START_RIGHT_BIT, START_Y_BIT, START_X_BIT);
             }
             break;
           default:
-            show = 1;
-            len = 1;
+            gapBalloon = 1;
+            marker = 1;
             break;
           }
           break;
         case 1:
-          if (BITS(0xd, 4, 0xf) == 15) {
-            show = 1;
-            len = 2;
+          if (FIELD(START_PARENT_BIT, 4, NO_OBJECT) == NO_OBJECT) {
+            gapBalloon = 1;
+            marker = 2;
           }
           break;
         default:
-          bad = 1;
+          lineBalloon = 1;
           break;
         }
         break;
-      case 8:
-        bad = 1;
+      case NOT_A_KIND:
+        lineBalloon = 1;
         break;
       }
     }
 
-    if (show) {
-      int w = WIDTH(out, sl, len);
-      ShowDescriptionBalloon(self, (s16)(w + (base + 0x10)), (s16)(arg7 + 0x35), 1);
-    } else if (blank) {
-      int w = WIDTH(out, sl, len);
-      ShowDescriptionBalloon(self, (s16)(w + (base + 0x10)), (s16)(arg7 + 0x35), 0);
-    } else if (bad) {
-      ShowDescriptionBalloon(self, (s16)(arg6 + 0x10), (s16)(arg7 + 0x35), 2);
+    if (gapBalloon) {
+      int w = WIDTH(textBefore, text, marker);
+      ShowDescriptionBalloon(scene, (s16)(w + (base + 16)), (s16)(y + 53), 1);
+    } else if (iconBalloon) {
+      int w = WIDTH(textBefore, text, marker);
+      ShowDescriptionBalloon(scene, (s16)(w + (base + 16)), (s16)(y + 53), 0);
+    } else if (lineBalloon) {
+      ShowDescriptionBalloon(scene, (s16)(x + 16), (s16)(y + 53), 2);
     }
   }
 
-  int ret = BITS(0, 4, 7) == 0 ? 0 : 2;
-  FreeTextStringBuffer(&mb);
+  int ret = FIELD(RULE_KIND_BIT, 4, 7) == 0 ? 0 : 2;
+  FreeTextStringBuffer(&builder);
   return ret;
 }

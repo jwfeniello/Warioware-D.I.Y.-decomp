@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyLinkPoolElement main_0201aa3c_usa_typed_bounded
 #define GetPoolElement target_0201aa14

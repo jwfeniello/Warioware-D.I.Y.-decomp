@@ -1,23 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_UpdateGameOver ov022_021ead30_usa_UpdateFrameResources
-#define SetPrimarySceneFrame target_021eb180
-#define SetSecondarySceneFrame target_021eb1f8
+#define JimmyTStage_ShowBottomFrame target_021eb180
+#define JimmyTStage_ShowTopFrame target_021eb1f8
 /* NAMES END */
-#include "generated/ov022_animation_step.h"
+#include "wwdiy/jimmy_t_stage.h"
 
 extern "C" {
-extern AnimationStep target_021eba48[];
+extern JimmyTStep gJimmyTGameOverSteps[];
 }
-extern "C" void JimmyTStage_UpdateGameOver(u8 *scene, int time) {
-  int frame = time >> 12;
-  int layer, image;
+
+/* Hook updateGameOver: Jimmy sinks to his knees in the dark and sobs,
+ * probably (frames GOver1 and 2 alternate); he stands up again at 225. */
+extern "C" void JimmyTStage_UpdateGameOver(JimmyTStage *stage, int time) {
+  int tick = STAGE_TICKS(time);
+  int bottom, top;
   for (int i = 0; i < 21; ++i) {
-    if (frame <= target_021eba48[i].end) {
-      layer = target_021eba48[i].layer;
-      image = target_021eba48[i].frame;
+    if (tick <= gJimmyTGameOverSteps[i].end) {
+      bottom = gJimmyTGameOverSteps[i].bottom;
+      top = gJimmyTGameOverSteps[i].top;
       break;
     }
   }
-  SetPrimarySceneFrame(scene, layer);
-  SetSecondarySceneFrame(scene, image, 1, 0);
+  JimmyTStage_ShowBottomFrame(stage, bottom);
+  JimmyTStage_ShowTopFrame(stage, top, 1, 0);
 }

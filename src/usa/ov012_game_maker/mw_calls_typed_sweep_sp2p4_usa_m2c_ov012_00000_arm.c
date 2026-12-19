@@ -1,13 +1,12 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectMakerTab ov012_021e1a78_usa_m2c_sweep_sp2p4_byte
 #define SelectArtItem ov012_021e2a04_usa_m2c_sweep_sp2p4_byte
 #define PlaySoundEffect target_02005ba4
-#define LoadCreationObjectPreview target_021e7150
+#define ShowMakerTabPreview target_021e7150
 #define DrawCreationModeBackgrounds target_021e787c
 #define ChooseMakerItemIcon target_021e7b80
 #define RefreshMakerPartButtons target_021e7c8c
-#define ShowCreationModeEntryControl target_021e8370
+#define MoveMakerArtCursor target_021e8370
 #define RefreshCreationPreviewWidgets target_021e8574
 #define LayoutMakerAnimationPreviews target_021e896c
 #define RefreshCreationModeScreen target_021e9884
@@ -20,11 +19,11 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
 
  PlaySoundEffect();
- LoadCreationObjectPreview();
+ ShowMakerTabPreview();
  DrawCreationModeBackgrounds();
  ChooseMakerItemIcon();
  RefreshMakerPartButtons();
- ShowCreationModeEntryControl();
+ MoveMakerArtCursor();
  RefreshCreationPreviewWidgets();
  LayoutMakerAnimationPreviews();
  RefreshCreationModeScreen();
@@ -63,13 +62,13 @@ void SelectArtItem(MicrogameMaker *scene, MakerWidget *button) {
     gMakerObject = item - 1;
     PlaySoundEffect(scene->sound, MAKER_SOUND_SELECT);
     if (scene->copySourceItem == MAKER_NO_ITEM) {
-        LoadCreationObjectPreview(scene);
+        ShowMakerTabPreview(scene);
         DrawCreationModeBackgrounds(scene);
         ChooseMakerItemIcon(scene);
         RefreshMakerPartButtons(scene);
         scene->copyCost = 1;
     }
-    ShowCreationModeEntryControl(scene, 0);
+    MoveMakerArtCursor(scene, 0);
     LayoutMakerAnimationPreviews(scene, gMakerArtItem - 1, 0);
     RefreshCreationPreviewWidgets(scene);
     UpdateMakerHelpText(scene);

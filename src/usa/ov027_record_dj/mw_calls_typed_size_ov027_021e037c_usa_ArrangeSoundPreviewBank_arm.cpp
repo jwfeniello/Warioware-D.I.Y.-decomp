@@ -3,14 +3,14 @@
 #define SetEntryAnimation target_02011960
 #define gNoCallback target_020bfc00
 #define SetControlVisibility target_0200ea20
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 /* NAMES END */
 #include "generated/member_callback.h"
 #include "wwdiy/record_dj.h"
 extern "C" {
 extern u8 gRecordDjPadLayout[];
 extern SceneCallback gNoCallback;
-void SetControlVisibility(void *, int), MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int),
+void SetControlVisibility(void *, int), MoveDisplayObjectTo(void *, int, int, int, int),
     SetEntryAnimation(void *, int, int);
 }
 
@@ -32,7 +32,7 @@ extern "C" void ArrangeRecordDjPadBank(RecordDj *dj) {
   for (int i = 0; i < RECORD_DJ_BANKS; i++) {
     RecordDjSprite *widget = &dj->pads[label + RECORD_DJ_BANK_LABEL];
     u8 *layout = gRecordDjPadLayout + i * 64;
-    MoveWidgetToAbsolutePositionAlt(widget,
+    MoveDisplayObjectTo(widget,
                     *(short *)(((u8 *)gRecordDjPadLayout + i * 64) + 0x282),
                     *(short *)(layout + 0x284), 0, 4);
     if (++label >= RECORD_DJ_BANKS)

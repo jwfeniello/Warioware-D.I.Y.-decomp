@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateTrackSliderTowardValue ov018_021e92bc_usa_switch_mode
 #define SetAnimationIfChanged target_0200aa6c
@@ -6,6 +5,7 @@
 #define ResetTrackPan target_021ebd6c_a3
 #define DynamicCast target_020b6384
 #define _s32_div_f target_020b3f68
+#define gTypeInfoCDisplayObject target_020c0544
 #define gMusicEditPatternIndex target_021a2bac
 #define gMusicEditSong target_021a2c50
 /* NAMES END */
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 #define NULL 0
 
-extern s32 target_020c0544; /* DynamicCast type descriptors */
+extern s32 gTypeInfoCDisplayObject; /* DynamicCast type descriptors */
 extern s32 target_020c0588;
 extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
@@ -59,7 +59,7 @@ void AnimateTrackSliderTowardValue(NoteEditor *editor, MusicWidget *slider) {
 
     object = slider;
     if (slider != NULL) {
-        object = DynamicCast(object, &target_020c0544, &target_020c0588, -1);
+        object = DynamicCast(object, &gTypeInfoCDisplayObject, &target_020c0588, -1);
     }
     x = slider->x;
     target_x = editor->panPicker[2 + EDIT_TRACK_PAN].x;

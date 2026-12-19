@@ -1,25 +1,26 @@
 /* WarioWare D.I.Y., ARM946E-S. Scene init routine (ov017). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitGraphicsObjectMenuScene ov017_021f76dc_usa_Function
 #define AddDisplayChild target_02010eb0
 #define SetSpriteAnimParams target_020118bc
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define SetSpriteAnimationIndex target_0200aa2c
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
 #define gMessageBank target_021a2760
 #define LoadMessageBank target_0200c2e0
-#define SetWidgetPositionY target_0200f610
+#define SetSlideInFromBottom target_0200f610
 #define gNoCallback target_020bfc00
-#define SetWidgetPositionX target_0200f5e0
+#define SetSlideInFromRight target_0200f5e0
 #define gScreens target_020c94f4
 #define gEditLock target_021a2c24
 #define gGraphicsObjectExisted target_021a2c68
 #define gSaveWriteRecord target_021cb850
-#define LoadTwoResources target_0200136c
-#define LoadBackgroundDefault target_02007f08
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFileForTarget target_02007f08
 #define FreeHeapLocked target_0200274c
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define SetControlOffsetYAndRefresh target_0200f67c
+#define SetSlideInFromLeft target_0200f67c
 #define SetControlVisibility target_0200ea20
 #define PushShownMotionKeyframe target_0200d75c
 #define gPalettes target_021a0a6c
@@ -29,47 +30,48 @@
 #define GetMessageString target_0200c3cc
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define SetSceneLayerParams target_02008ddc
+#define SetTilemapFormatAndSize target_02008ddc
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadObjCharFile target_0200aff0
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
-#define LoadBgPaletteSlot target_020085c0
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
+#define ClearVramTile target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetDiagonalSlideOutMotion target_0200f558
 #define ClearMotion target_0200d814
 #define SetEntryAnimation target_02011960
-#define CheckScriptSceneReady target_02046d6c
-#define InitSceneScriptControls target_02039d9c
+#define ResumeTutorialScript target_02046d6c
+#define SetUpSceneBalloon target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define LoadKeyboard target_0203ac8c
 #define InitSceneMessageWindow target_02038de4
 #define InitCanvasSurface target_01ff82f0
-#define GetOffset100 target_02031490
+#define GetGameBackground target_02031490
 #define WritePackedTileRegion target_01ff8bc4
 #define SetTileLayer target_02016854
-#define ApplyTextFieldBuffer target_02037518
+#define DrawWorkCreationTitle target_02037518
 #define ShowObjectNameLabel target_021fdc98
 #define SetObjectAnimationControlsVisibility_021ff690 target_021ff690
 #define ResetKeyboardResult target_0203b330
 #define GetObjectName target_02030f94
 #define SetKeyboardTypedText target_0203b390
 #define SetUpObjectNameEditor target_021fbd7c
-#define EnableButtonAndRefresh target_0200e47c
+#define JumpObjectMotionToStart target_0200e47c
 #define OpenObjectFrameEditor target_021f8a0c
 #define UpdateObjectMenuButtons target_021fe5a8
 #define ResetGlobalMask1E8 target_02038dd0
 #define PlayMotionWithCallback target_0200ee5c
 #define StartDisplayFade target_02012198
 #define strcmp target_020ab570
-#define CheckFileExistsWhenIdle target_0200604c
-#define IsSceneEnabled target_02039dbc
+#define LoadScreenSoundGroup target_0200604c
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlayMusicOnce target_02005f30
 #define gGraphicsMenuObject target_021a2c64
 #define gBgLayers target_021a0ad0
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
+#define gSubBg3 target_021a0b5c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -85,23 +87,23 @@ extern "C" void LoadMessageBank(...);
 extern "C" s32 GetMessageString(...);
 extern "C" void ResetScreenSettings(...);
 extern "C" void ApplyDisplaySettings(...);
-extern "C" void LoadTwoResources(...);
-extern "C" void SetSceneLayerParams(...);
+extern "C" void SetRomDirectory(...);
+extern "C" void SetTilemapFormatAndSize(...);
 extern "C" void LoadScreenTilemap(...);
-extern "C" void LoadBackgroundDefault(...);
+extern "C" void LoadPaletteFileForTarget(...);
 extern "C" void LoadCharacterGraphicsFile(...);
 extern "C" void LoadObjCharFile(...);
 extern "C" void FillTilemapRange(...);
 extern "C" void FreeHeapLocked(...);
-extern "C" s32 LoadAndRegisterPaletteFile(...);
-extern "C" s32 LoadAndRegisterTextureFile(...);
+extern "C" s32 LoadCellBankFile(...);
+extern "C" s32 LoadAnimationBankFile(...);
 extern "C" void LoadCanvasCharFileWithFormat(...);
-extern "C" void LoadBgPaletteSlot(...);
+extern "C" void ClearVramTile(...);
 extern "C" void AttachSpriteWidgetToVector(...);
 extern "C" void SetDiagonalSlideOutMotion(...);
-extern "C" void SetWidgetPositionX(...);
-extern "C" void SetWidgetPositionY(...);
-extern "C" void SetControlOffsetYAndRefresh(...);
+extern "C" void SetSlideInFromRight(...);
+extern "C" void SetSlideInFromBottom(...);
+extern "C" void SetSlideInFromLeft(...);
 extern "C" void SetControlVisibility(...);
 extern "C" void AddDisplayChild(...);
 extern "C" void SetSpriteAnimParams(...);
@@ -109,33 +111,33 @@ extern "C" void SetSpriteAnimationIndex(...);
 extern "C" void ClearMotion(...);
 extern "C" void PushShownMotionKeyframe(...);
 extern "C" void SetEntryAnimation(...);
-extern "C" s32 CheckScriptSceneReady(...);
-extern "C" void InitSceneScriptControls(...);
+extern "C" s32 ResumeTutorialScript(...);
+extern "C" void SetUpSceneBalloon(...);
 extern "C" void HideControlAndRefresh(...);
 extern "C" void SetUpEventProcSprite(...);
 extern "C" void LoadKeyboard(...);
 extern "C" void InitSceneMessageWindow(...);
 extern "C" void InitCanvasSurface(...);
-extern "C" s32 GetOffset100(...);
+extern "C" s32 GetGameBackground(...);
 extern "C" void WritePackedTileRegion(...);
 extern "C" void SetTileLayer(...);
-extern "C" void ApplyTextFieldBuffer(...);
+extern "C" void DrawWorkCreationTitle(...);
 extern "C" void ShowObjectNameLabel(...);
 extern "C" void SetObjectAnimationControlsVisibility_021ff690(...);
 extern "C" void ResetKeyboardResult(...);
 extern "C" s32 GetObjectName(...);
 extern "C" void SetKeyboardTypedText(...);
 extern "C" void SetUpObjectNameEditor(...);
-extern "C" void EnableButtonAndRefresh(...);
+extern "C" void JumpObjectMotionToStart(...);
 extern "C" void OpenObjectFrameEditor(...);
 extern "C" void UpdateObjectMenuButtons(...);
-extern "C" void SeekControlAnimationToEnd(...);
+extern "C" void JumpObjectMotionToEnd(...);
 extern "C" void ResetGlobalMask1E8(...);
 extern "C" void PlayMotionWithCallback(...);
 extern "C" void StartDisplayFade(...);
 extern "C" s32 strcmp(...);
-extern "C" void CheckFileExistsWhenIdle(...);
-extern "C" s32 IsSceneEnabled(...);
+extern "C" void LoadScreenSoundGroup(...);
+extern "C" s32 IsSaveFlag2ClearOrEditLocked(...);
 extern "C" void PlayMusicOnce(...);
 
 extern "C" u8 gMessageBank[];
@@ -158,7 +160,7 @@ extern "C" u8 target_021a0b0c[];
 extern "C" u8 target_021a0b20[];
 extern "C" u8 gSubBg1[];
 extern "C" u8 target_021a0b48[];
-extern "C" u8 target_021a0b5c[];
+extern "C" u8 gSubBg3[];
 extern "C" u8 target_02206cf8[];
 extern "C" u8 target_02206d04[];
 extern "C" u8 target_02206d10[];
@@ -197,7 +199,7 @@ extern "C" u8 gSound[];
 #define LOAD_ANIM(a, b, c, d) AttachSpriteWidgetToVector(P(a), P(b), c, d, SUB38, RES0, RES1, 0)
 #define VCALL(obj, off) (*(VFn *)(*(u8 **)(obj) + (off)))
 
-extern "C" void ov017_021f76dc_usa_Function(u8 *s)
+extern "C" void InitGraphicsObjectMenuScene(u8 *s)
 {
     u8 *g;
     s32 i;
@@ -223,11 +225,11 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         GW(g, 0x138) = 0x1b & ~2;
     }
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_02206ca4);
-    SetSceneLayerParams(target_021a0af8, 1, 0);
+    SetRomDirectory(target_02206ca4);
+    SetTilemapFormatAndSize(target_021a0af8, 1, 0);
     LoadScreenTilemap(P(0x2654), target_02206cb0, 0, 0);
-    LoadBackgroundDefault(gPalettes, 0x34, target_02206cc0, 0);
-    LoadBackgroundDefault(gPalettes, 0x38, target_02206ccc, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x34, target_02206cc0, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, target_02206ccc, 0);
     LoadCharacterGraphicsFile(0x34, target_02206cd8, 0, 1);
     LoadObjCharFile(0x30, target_02206ce8, 0, 1);
     for (i = 0; i < 8; i++) {
@@ -239,7 +241,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     FillTilemapRange(target_021a0b20, 0);
     FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
-    FillTilemapRange(target_021a0b5c, 0);
+    FillTilemapRange(gSubBg3, 0);
     if (W(0x24c8) != 0) {
         FreeHeapLocked(W(0x24c8));
         W(0x24c8) = 0;
@@ -248,9 +250,9 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         FreeHeapLocked(W(0x24cc));
         W(0x24cc) = 0;
     }
-    W(0x24c8) = LoadAndRegisterPaletteFile(P(0x24d0), target_02206cf8, 1);
-    W(0x24cc) = LoadAndRegisterTextureFile(P(0x24d4), target_02206d04, 1);
-    LoadTwoResources(target_02206d10);
+    W(0x24c8) = LoadCellBankFile(P(0x24d0), target_02206cf8, 1);
+    W(0x24cc) = LoadAnimationBankFile(P(0x24d4), target_02206d04, 1);
+    SetRomDirectory(target_02206d10);
     LoadCanvasCharFileWithFormat(P(0x24d8), target_02206d1c, 0, 0);
     LoadCanvasCharFileWithFormat(P(0x25a0), target_02206d30, 0, 1);
     LoadScreenTilemap(P(0x25f0), target_02206d48, 0, 0);
@@ -258,7 +260,7 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     LoadScreenTilemap(P(0x2618), target_02206d70, 0, 0);
     LoadScreenTilemap(P(0x262c), target_02206d84, 0, 0);
     LoadScreenTilemap(P(0x2640), target_02206d98, 0, 0);
-    LoadBgPaletteSlot(0x25, 0);
+    ClearVramTile(0x25, 0);
 
     LOAD_ANIM(0x2678, 0x2750, target_02205da4, 0xa);
     LOAD_ANIM(0x35b0, 0x3688, target_02206424, 0x22);
@@ -274,15 +276,15 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     LOAD_ANIM(0xf030, 0xf108, target_0220110c, 1);
 
     SetDiagonalSlideOutMotion(P(0x2750), 0x20);
-    SetWidgetPositionX(P(0x28c0), 0x30);
-    SetWidgetPositionX(P(0x2a30), 0x30);
-    SetWidgetPositionY(P(0x2ba0), 0x20);
-    SetWidgetPositionY(P(0x2d10), 0x20);
-    SetWidgetPositionY(P(0x2e80), 0x20);
-    SetWidgetPositionY(P(0x2ff0), 0x20);
-    SetWidgetPositionX(P(0x3160), 0x30);
-    SetControlOffsetYAndRefresh(P(0x32d0), 0x30);
-    SetControlOffsetYAndRefresh(P(0x3440), 0x30);
+    SetSlideInFromRight(P(0x28c0), 0x30);
+    SetSlideInFromRight(P(0x2a30), 0x30);
+    SetSlideInFromBottom(P(0x2ba0), 0x20);
+    SetSlideInFromBottom(P(0x2d10), 0x20);
+    SetSlideInFromBottom(P(0x2e80), 0x20);
+    SetSlideInFromBottom(P(0x2ff0), 0x20);
+    SetSlideInFromRight(P(0x3160), 0x30);
+    SetSlideInFromLeft(P(0x32d0), 0x30);
+    SetSlideInFromLeft(P(0x3440), 0x30);
     *(u8 **)P(0x67c0) = SUB38;
     SetControlVisibility(P(0x6768), 0);
 
@@ -406,8 +408,8 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     AddDisplayChild(P(0x38), P(0xf7d8));
     AddDisplayChild(P(0x38), P(0xf8b4));
 
-    if (CheckScriptSceneReady(P(0xf8b4)) != 0) {
-        InitSceneScriptControls(s);
+    if (ResumeTutorialScript(P(0xf8b4)) != 0) {
+        SetUpSceneBalloon(s);
         HideControlAndRefresh(P(0xf3e8));
         *(u8 **)P(0xf440) = SUB38;
         SetSpriteAnimParams(P(0xf278), RES0, RES1, 0);
@@ -432,10 +434,10 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     LoadKeyboard(P(0xfbd8), 0x370, 9, 0x68, 0x34);
     InitSceneMessageWindow(s, 0);
     InitCanvasSurface(P(0x25c8), 0x18, 0x10);
-    r = GetOffset100(gSaveWriteRecord);
+    r = GetGameBackground(gSaveWriteRecord);
     WritePackedTileRegion(P(0x25c8), r);
     SetTileLayer(P(0x1b224), P(0x25c8), 0x27, 2);
-    ApplyTextFieldBuffer(P(0x95e8));
+    DrawWorkCreationTitle(P(0x95e8));
     ShowObjectNameLabel(s);
     SetSpriteAnimationIndex(P(0x9a68), gGraphicsObjectExisted == 0 ? 0x9e : 0x9f);
     SetObjectAnimationControlsVisibility_021ff690(s);
@@ -444,25 +446,25 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
         r = GetObjectName(gSaveWriteRecord, gGraphicsMenuObject);
         SetKeyboardTypedText(P(0xfbd8), r);
         SetUpObjectNameEditor(s);
-        EnableButtonAndRefresh(P(0xc84));
+        JumpObjectMotionToStart(P(0xc84));
     } else if (gGraphicsObjectExisted == 1) {
         OpenObjectFrameEditor(s);
         UpdateObjectMenuButtons(s);
-        SeekControlAnimationToEnd(P(0x28c0));
-        SeekControlAnimationToEnd(P(0x2a30));
-        SeekControlAnimationToEnd(P(0x2ba0));
-        SeekControlAnimationToEnd(P(0x2d10));
-        SeekControlAnimationToEnd(P(0x2e80));
-        SeekControlAnimationToEnd(P(0x2ff0));
-        SeekControlAnimationToEnd(P(0x3160));
-        SeekControlAnimationToEnd(P(0x32d0));
-        SeekControlAnimationToEnd(P(0x3440));
+        JumpObjectMotionToEnd(P(0x28c0));
+        JumpObjectMotionToEnd(P(0x2a30));
+        JumpObjectMotionToEnd(P(0x2ba0));
+        JumpObjectMotionToEnd(P(0x2d10));
+        JumpObjectMotionToEnd(P(0x2e80));
+        JumpObjectMotionToEnd(P(0x2ff0));
+        JumpObjectMotionToEnd(P(0x3160));
+        JumpObjectMotionToEnd(P(0x32d0));
+        JumpObjectMotionToEnd(P(0x3440));
     }
     if (gEditLock == 3) {
         VCALL(s, 0x40)(s);
         ResetGlobalMask1E8(s);
         PlayMotionWithCallback(P(0x99a0), 0, *(s32 *)gNoCallback, *(s32 *)(gNoCallback + 4));
-        SeekControlAnimationToEnd(P(0x99a0));
+        JumpObjectMotionToEnd(P(0x99a0));
     }
     StartDisplayFade(P(0xf7d8), 1, 0x10, 1, 1);
     W(0xf88c) = *(s32 *)gNoCallback;
@@ -471,8 +473,8 @@ extern "C" void ov017_021f76dc_usa_Function(u8 *s)
     g = gSaveWriteRecord;
     g[0x34] = 0;
     flag = strcmp(g + 0x1c, r) == 0;
-    CheckFileExistsWhenIdle(gSound, flag ? 0x1b : 0x19);
-    if (IsSceneEnabled() != 0) {
+    LoadScreenSoundGroup(gSound, flag ? 0x1b : 0x19);
+    if (IsSaveFlag2ClearOrEditLocked() != 0) {
         PlayMusicOnce(gSound, flag ? 0x10f : 0x164);
     }
 }

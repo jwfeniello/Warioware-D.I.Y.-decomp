@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenGameLengthPicker ov012_021e4108_usa_OpenSavedModeSelector
 #define SetControlVisibility target_0200ea20
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define gSaveManagerHigh target_021cad24
-#define MoveControlToControl target_0200ef78
-#define LoadTwoResources target_0200136c
+#define PlaceDisplayObjectAt target_0200ef78
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -15,9 +15,9 @@ extern "C" {
 /* The length picker's background, loaded with the resources at
  * target_021ef1d0 into main BG0. */
 extern u8 gSaveManagerHigh[], target_021ef1d0[], target_021ef33c[];
-void SetControlVisibility(u8 *, int), CloseControlIfOpen(u8 *),
-    SetMotionReverse(u8 *, int), MoveControlToControl(u8 *, u8 *),
-    LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int);
+void SetControlVisibility(u8 *, int), JumpObjectMotionForward(u8 *),
+    SetMotionReverse(u8 *, int), PlaceDisplayObjectAt(u8 *, u8 *),
+    SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int);
 }
 /* lengthWidgets[4] and [5]: probably the OK and back buttons. */
 #define LENGTH_BUTTON_A 4
@@ -37,14 +37,14 @@ extern "C" void OpenGameLengthPicker(MicrogameMaker *scene) {
   SetControlVisibility((u8 *)&scene->partPanel, 0);
   SetControlVisibility((u8 *)&scene->objectPanel, 0);
   scene->gameButtonList.flags |= MAKER_LOCKED;
-  CloseControlIfOpen((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_A]);
+  JumpObjectMotionForward((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_A]);
   SetMotionReverse((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_A], 1);
-  CloseControlIfOpen((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_B]);
+  JumpObjectMotionForward((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_B]);
   SetMotionReverse((u8 *)&scene->lengthWidgets[LENGTH_BUTTON_B], 1);
   int mode = (*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET))[MAKER_GAME_LENGTH];
   scene->lengthChoice = mode;
-  MoveControlToControl((u8 *)&scene->lengthWidgets[LENGTH_CURSOR],
+  PlaceDisplayObjectAt((u8 *)&scene->lengthWidgets[LENGTH_CURSOR],
                   (u8 *)&scene->lengthWidgets[scene->lengthChoice]);
-  LoadTwoResources(target_021ef1d0);
+  SetRomDirectory(target_021ef1d0);
   LoadScreenTilemap((u8 *)gBgLayers, target_021ef33c, 0, 0);
 }

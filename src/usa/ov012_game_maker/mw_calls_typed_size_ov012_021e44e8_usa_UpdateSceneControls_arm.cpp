@@ -3,7 +3,7 @@
 #define gSaveManagerHigh target_021cad24
 #define SetMotionReverse target_0200ee2c
 #define StartMotionDelay target_0200f274
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
@@ -12,7 +12,7 @@ extern u8 gSaveManagerHigh[];
 extern SceneCallback gMakerCallbacks[];
 void SetMotionReverse(void *control, int active);
 void StartMotionDelay(void *control, int animation);
-void ActivateButtonAndPlaySound(void *scene, void *button, int, int, int);
+void ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int);
 }
 
 /* The length picker's cancel button (lengthWidgets[LENGTH_BUTTON_CANCEL]):
@@ -21,7 +21,7 @@ void ActivateButtonAndPlaySound(void *scene, void *button, int, int, int);
  * choice goes back to the game's length and the picker's blink starts
  * over. */
 extern "C" void CancelMakerGameLength(MicrogameMaker *scene, MakerWidget *button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   SetMotionReverse(&scene->lengthWidgets[LENGTH_BUTTON_OK], 0);
   MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
   scene->base.control.flags |= MAKER_LOCKED;

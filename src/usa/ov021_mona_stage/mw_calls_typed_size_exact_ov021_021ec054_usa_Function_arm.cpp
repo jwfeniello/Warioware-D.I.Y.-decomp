@@ -1,6 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdatePhaseMeterDisplay ov021_021ec054_usa_Function
-#define gScreens target_020c94f4
+#define MonaStage_UpdateFilm ov021_021ec054_usa_Function
 #define SetSpriteAnimationIndex target_0200aa2c
 #define QueueCanvasToVram target_01ff87cc
 #define LoadTileResourceAt target_02008fac
@@ -9,165 +8,150 @@
 #define SetControlVisibility target_0200ea20
 #define CopyTilemapRectangle target_0200906c
 #define PlaySoundIfEnabled target_02005b84
-#define ConfigureSceneBackgroundBanks target_021ece94
-#define UpdateStageLayerBlendAndVisibility target_021ed0b4
-#define SetLayerBlendAlpha target_021ed220
-#define LoadPhaseMeterTiles target_021ed160
+#define MonaStage_ShowCorridor target_021ece94
+#define MonaStage_WalkToTemple target_021ed0b4
+#define MonaStage_SetDarkness target_021ed220
+#define MonaStage_OpenLight target_021ed160
 #define FX_Inv target_0208f6e8
+#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned char u8;
-typedef signed short s16;
-typedef int s32;
+#include "wwdiy/mona_stage.h"
 
 extern "C" {
 int _s32_div_f(int num, int den);
-void SetControlVisibility(void *obj, int on);
-void SetSpriteAnimationIndex(void *anim, int id);
-void QueueCanvasToVram(void *p, int id, int a);
-void LoadTileResourceAt(void *ctx, int a, void *data);
-void CopyTilemapRectangle(void *ctx, int a, int b, int c, int d, void *data, int e, int g);
-void PlaySoundIfEnabled(void *p, int v);
-void ConfigureSceneBackgroundBanks(void *o);
-void UpdateStageLayerBlendAndVisibility(void *o, void *p, int d);
-void SetLayerBlendAlpha(void *o, int v);
-void LoadPhaseMeterTiles(void *o, int d);
-int FX_Inv(int v);
-
-extern s32 target_021ed34c[];
-struct G94 {
-    u8 pad0[0xc8];
-    s32 f0c8;
-    u8 pad1[0x138 - 0xcc];
-    s32 f138;
-    u8 pad2[0x1bc - 0x13c];
-    s32 f1bc, f1c0, f1c4, f1c8;
-    u8 pad3[0x1f0 - 0x1cc];
-    s32 f1f0;
-};
-extern G94 gScreens;
-extern u8 target_021a0af8[];
-extern u8 target_021a0b0c[];
-extern u8 target_021a0b48[];
-extern s16 FX_SinCosTable_[];
+void SetControlVisibility(StageSprite *, int);
+void SetSpriteAnimationIndex(SpriteImage *, int);
+void QueueCanvasToVram(CanvasSurface *, int, int);
+void LoadTileResourceAt(BgLayer *, int, Tilemap *);
+void CopyTilemapRectangle(BgLayer *, int, int, int, int, Tilemap *, int, int);
+void PlaySoundIfEnabled(u8 *, int);
+void MonaStage_ShowCorridor(MonaStage *);
+void MonaStage_WalkToTemple(MonaStage *, StageSprite *, int);
+void MonaStage_SetDarkness(MonaStage *, int);
+void MonaStage_OpenLight(MonaStage *, int);
+int FX_Inv(int);
+extern int gMonaFilmStepEnds[];
+extern short FX_SinCosTable_[];            /* sine, cosine; 4096 angles */
 }
 
-#define O32(off) (*(s32 *)(o + (off)))
-#define S16(off) (*(s16 *)(o + (off)))
-#define STAGE O32(0x461a0)
+#define SHOW(sprite, visible) SetControlVisibility(&stage->filmSprites[sprite], visible)
 
-#define ON(off, v) SetControlVisibility(o + (off), v)
-
-extern "C" int UpdatePhaseMeterDisplay(u8 *o, s32 t)
+/* One tick of the opening film (enum MonaFilmStep), for the hook introDone;
+ * returns 1 when it is over. The two explorers are seen from afar, then
+ * searching the undergrowth; they find something ("!"); the view moves up
+ * along the temple, they walk to its gate, and after a fade to black the
+ * corridor appears in their torchlight. */
+extern "C" int MonaStage_UpdateFilm(MonaStage *stage, int time)
 {
-    s32 ret = 0;
-    s32 f = t >> 12;
-    s32 ang = 0;
-    s32 scale = 0x1000;
-    s32 st = STAGE;
-    s32 d;
-    s32 x;
-    s32 a;
+    int done = 0;
+    int tick = STAGE_TICKS(time);
+    int angle = 0;                 /* of the logo; 0x10000 a full turn */
+    int scale = 0x1000;            /* its inverse size */
+    int step = stage->filmStep;
+    int elapsed;
 
-    if (target_021ed34c[st] <= f && st < 6) {
-        STAGE = st + 1;
-        switch (st + 1) {
-        case 1:
-            ON(0x42898, 0);
-            ON(0x42a08, 1);
-            ON(0x42b78, 1);
-            ON(0x42ce8, 1);
-            gScreens.f138 &= ~8;
-            QueueCanvasToVram(o + 0x4232c, 0x16, 0);
-            LoadTileResourceAt(target_021a0af8, 0, o + 0x423f4);
-            QueueCanvasToVram(o + 0x42354, 0x17, 0);
-            LoadTileResourceAt(target_021a0b0c, 0, o + 0x42408);
-            QueueCanvasToVram(o + 0x4237c, 0x26, 0);
-            LoadTileResourceAt(target_021a0b48, 0, o + 0x4241c);
+    if (gMonaFilmStepEnds[step] <= tick && step < MONA_FILM_LIGHT) {
+        stage->filmStep = step + 1;
+        switch (step + 1) {
+        case MONA_FILM_SEARCH:
+            SHOW(0, 0);
+            SHOW(1, 1);
+            SHOW(2, 1);
+            SHOW(3, 1);
+            gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG3; /* the logo */
+            QueueCanvasToVram(&stage->jungleImages[0], STAGE_BOTTOM_BG | 2, 0);
+            LoadTileResourceAt(&gMainBg2, 0, &stage->jungleTilemaps[0]);
+            QueueCanvasToVram(&stage->jungleImages[1], STAGE_BOTTOM_BG | 3, 0);
+            LoadTileResourceAt(&gMainBg3, 0, &stage->jungleTilemaps[1]);
+            QueueCanvasToVram(&stage->jungleImages[2], STAGE_TOP_BG | 2, 0);
+            LoadTileResourceAt(&gSubBg2, 0, &stage->jungleTilemaps[2]);
             break;
-        case 2:
-            SetSpriteAnimationIndex(o + 0x42ad0, 6);
-            ON(0x42b78, 0);
-            SetSpriteAnimationIndex(o + 0x42db0, 7);
-            S16(0x42cfc) = 0x7d;
-            S16(0x42cfe) = 0x40;
-            ON(0x42e58, 1);
+        case MONA_FILM_FOUND:
+            SetSpriteAnimationIndex(&stage->filmSprites[1].image, MONA_FILM_SEQUENCE_MONA_PLEASED);
+            SHOW(2, 0);
+            SetSpriteAnimationIndex(&stage->filmSprites[3].image, MONA_FILM_SEQUENCE_BOTH_PLEASED);
+            stage->filmSprites[3].x = 125;
+            stage->filmSprites[3].y = 64;
+            SHOW(4, 1);
             break;
-        case 3:
-            ON(0x42a08, 0);
-            ON(0x42b78, 0);
-            ON(0x42ce8, 0);
-            ON(0x42e58, 0);
-            QueueCanvasToVram(o + 0x423a4, 0x16, 0);
-            CopyTilemapRectangle(target_021a0af8, 0, 0, 0x20, 0x21, o + 0x42430, 0, 0x19);
-            QueueCanvasToVram(o + 0x423a4, 0x26, 0);
-            LoadTileResourceAt(target_021a0b48, 0, o + 0x42430);
+        case MONA_FILM_TEMPLE:
+            SHOW(1, 0);
+            SHOW(2, 0);
+            SHOW(3, 0);
+            SHOW(4, 0);
+            QueueCanvasToVram(&stage->templeImage, STAGE_BOTTOM_BG | 2, 0);
+            CopyTilemapRectangle(&gMainBg2, 0, 0, 32, 33, &stage->templeTilemap, 0, 25);
+            QueueCanvasToVram(&stage->templeImage, STAGE_TOP_BG | 2, 0);
+            LoadTileResourceAt(&gSubBg2, 0, &stage->templeTilemap);
             break;
-        case 4:
-            PlaySoundIfEnabled(o + 0x411c8, 0x1bd);
-            ON(0x42fc8, 1);
+        case MONA_FILM_WALK:
+            PlaySoundIfEnabled(stage->play.music, MONA_MUSIC_SESSION_INTRO);
+            SHOW(5, 1);
             break;
-        case 5:
-            ON(0x42fc8, 0);
-            ConfigureSceneBackgroundBanks(o);
+        case MONA_FILM_CORRIDOR:
+            SHOW(5, 0);
+            MonaStage_ShowCorridor(stage);
             break;
-        case 6:
+        case MONA_FILM_LIGHT:
             break;
         }
     }
 
-    st = STAGE;
-    d = st != 0 ? f - target_021ed34c[st - 1] : f;
-    switch (st) {
-    case 0:
-        if (d <= 0x1e) {
-            ON(0x42898, 1);
-            ang = (d * -0x14db + 0x271c7) % 0x10000;
-            scale = d * -0xf5 + 0xcc + 0x2c00;
-        } else if (d <= 0x24) {
-            scale = (d - 0x1e) * 0xcc + 0x1000;
-        } else if (f <= 0x2a) {
-            scale = 0x14cc - (d - 0x24) * 0xcc;
+    step = stage->filmStep;
+    elapsed = step != 0 ? tick - gMonaFilmStepEnds[step - 1] : tick;
+    switch (step) {
+    case MONA_FILM_LOGO:
+        /* The logo turns and grows for 30 ticks; then its size settles
+         * with a small bounce (`scale` is the inverse of the size). */
+        if (elapsed <= 30) {
+            SHOW(0, 1);
+            angle = (elapsed * -0x14db + 0x271c7) % 0x10000;
+            scale = elapsed * -0xf5 + 0xcc + 0x2c00;
+        } else if (elapsed <= 36) {
+            scale = (elapsed - 30) * 0xcc + 0x1000;
+        } else if (tick <= 42) {
+            scale = 0x14cc - (elapsed - 36) * 0xcc;
             if (scale < 0x1000)
                 scale = 0x1000;
         }
-        SetSpriteAnimationIndex(o + 0x42ad0, 3);
-        SetSpriteAnimationIndex(o + 0x42c40, 4);
-        SetSpriteAnimationIndex(o + 0x42db0, 5);
+        SetSpriteAnimationIndex(&stage->filmSprites[1].image, MONA_FILM_SEQUENCE_MONA);
+        SetSpriteAnimationIndex(&stage->filmSprites[2].image, MONA_FILM_SEQUENCE_LEGS);
+        SetSpriteAnimationIndex(&stage->filmSprites[3].image, MONA_FILM_SEQUENCE_CAMERAMAN);
         break;
-    case 3: {
-        s32 v = 0x60 - d / 2;
-        gScreens.f1f0 = v;
-        if (v < 0)
-            gScreens.f1f0 = 0;
-        gScreens.f0c8 = gScreens.f1f0;
+    case MONA_FILM_TEMPLE: {
+        int scroll = 96 - elapsed / 2;
+        gStageDisplay.sub.scroll[2][1] = scroll;
+        if (scroll < 0)
+            gStageDisplay.sub.scroll[2][1] = 0;
+        gStageDisplay.main.scroll[2][1] = gStageDisplay.sub.scroll[2][1];
         break;
     }
-    case 4:
-        UpdateStageLayerBlendAndVisibility(o, o + 0x42fc8, d);
+    case MONA_FILM_WALK:
+        MonaStage_WalkToTemple(stage, &stage->filmSprites[5], elapsed);
         break;
-    case 5:
-        SetLayerBlendAlpha(o, 0x10 - d / 2);
+    case MONA_FILM_CORRIDOR:
+        MonaStage_SetDarkness(stage, MONA_DARKNESS_FULL - elapsed / 2);
         break;
-    case 6:
-        LoadPhaseMeterTiles(o, d);
+    case MONA_FILM_LIGHT:
+        MonaStage_OpenLight(stage, elapsed);
         break;
     }
 
-    S16(0x428ae) = (s16)(0x87 - _s32_div_f(f, 0x18));
-    a = (ang >> 4) * 2;
-    s32 t1 = FX_Inv(scale % 0x10000);
-    s32 sn, c;
-    s32 vc = FX_SinCosTable_[a + 1];
-    s32 vs = FX_SinCosTable_[a];
-    c = vc * t1;
-    sn = vs * t1;
-    c >>= 12;
-    sn >>= 12;
-    gScreens.f1bc = c;
-    gScreens.f1c0 = sn;
-    gScreens.f1c4 = -sn;
-    gScreens.f1c8 = c;
-    if (f > 0x384)
-        ret = 1;
-    return ret;
+    stage->filmSprites[0].y = (short)(135 - _s32_div_f(tick, 24));
+    int entry = (angle >> 4) * 2;
+    int inverse = FX_Inv(scale % 0x10000);
+    int sine, cosine;
+    int tableCosine = FX_SinCosTable_[entry + 1];
+    int tableSine = FX_SinCosTable_[entry];
+    cosine = tableCosine * inverse;
+    sine = tableSine * inverse;
+    cosine >>= 12;
+    sine >>= 12;
+    gStageDisplay.sub.affine[1].matrix[0] = cosine;
+    gStageDisplay.sub.affine[1].matrix[1] = sine;
+    gStageDisplay.sub.affine[1].matrix[2] = -sine;
+    gStageDisplay.sub.affine[1].matrix[3] = cosine;
+    if (tick > MONA_FILM_END)
+        done = 1;
+    return done;
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SplitNumberIntoDigits ov005_021de7d4_usa_typed
 #define _s32_div_f target_020b3f68

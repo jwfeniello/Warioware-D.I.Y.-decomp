@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitBlankRecord main_02031ebc_usa_ast
 #define InitBlankMusicPattern target_0202e688
@@ -8,7 +7,7 @@
 #include "wwdiy/music.h"
 
 /* A record (a song creation, SAVE_KIND_RECORD) is 0x2000 bytes
- * (GetSaveRecordSize): the CreationHeader, then a MusicSong. */
+ * (GetCreationSize): the CreationHeader, then a MusicSong. */
 #define RECORD_SIZE 0x2000
 #define RECORD_SONG(record) ((MusicSong *)((u8 *)(record) + SAVE_HEADER_SIZE))
 

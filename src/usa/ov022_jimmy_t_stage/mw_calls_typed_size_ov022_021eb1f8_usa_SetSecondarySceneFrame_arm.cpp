@@ -1,56 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSecondarySceneFrame ov022_021eb1f8_usa_SetSecondarySceneFrame
-#define gScreens target_020c94f4
+#define JimmyTStage_ShowTopFrame ov022_021eb1f8_usa_SetSecondarySceneFrame
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
-#define SetSpritePosition_021e8ae4 target_021e8ae4
+#define gScreens target_020c94f4
+#define SetStageSpritePosition_ov022 target_021e8ae4
 /* NAMES END */
+#include "wwdiy/jimmy_t_stage.h"
 
-struct SceneSprite {
-  unsigned char prefix[0xc8];
-  unsigned char animation[0xa8];
-};
-typedef unsigned char u8;
-struct Display {
-  u8 pad[16];
-  unsigned first;
-  u8 pad2[0x124];
-  unsigned second;
-};
-struct Point {
-  int x, y;
-};
+#define SetSpritePosition SetStageSpritePosition_ov022
 extern "C" {
-extern Display gScreens;
-extern int target_021ed1c4[];
-extern Point target_021ebb44[][4];
-extern u8 target_021a0af8[], target_021a0b48[];
-void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *),
-    SetSpriteAnimationIndex(u8 *, int), SetSpritePosition_021e8ae4(u8 *, short, short);
+extern int gJimmyTFrameChars[];
+extern JimmyTNotePosition gJimmyTNotePositions[][JIMMY_NOTES];
+void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(BgLayer *, int, Tilemap *),
+    SetSpriteAnimationIndex(SpriteImage *, int), SetSpritePosition(StageSprite *, short, short);
 }
-extern "C" void SetSecondarySceneFrame(u8 *scene, int frame,
-                                                          int animate,
-                                                          int all) {
+
+/* Shows stage frame `frame` (enum JimmyTFrame) on the top screen, or hides
+ * the picture if it is negative, and puts the life notes where they belong
+ * on Jimmy's back in this frame: those of the lives left, or all four with
+ * `allNotes`. `resetNotes` also gives them their plain animation, or the
+ * squashed one in the frame where he bends down. */
+extern "C" void JimmyTStage_ShowTopFrame(JimmyTStage *stage, int frame, int resetNotes, int allNotes) {
   if (frame < 0) {
-    gScreens.second &= ~4;
+    gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG2;
     return;
   }
-  gScreens.second |= 4;
-  LoadSceneBackgroundCharData(38, target_021ed1c4[frame], 0, 1);
-  LoadTileResourceAt(target_021a0b48, 0, scene + 0x425c8 + frame * 20);
-  int count = *(int *)(scene + 0x411f4);
-  if (all)
-    count = 4;
+  gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG2;
+  LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gJimmyTFrameChars[frame], 0, 1);
+  LoadTileResourceAt(&gSubBg2, 0, &stage->frameTilemaps[frame]);
+  int count = stage->play.lives;
+  if (allNotes)
+    count = JIMMY_NOTES;
   for (int i = 0; i < count; i++) {
-    if (animate) {
-      if (frame == 53)
-        SetSpriteAnimationIndex(((SceneSprite *)(scene + 0x43184))[i].animation, 15);
+    if (resetNotes) {
+      if (frame == JIMMY_LOST_TOP_BENT)
+        SetSpriteAnimationIndex(&JIMMY_LIFE_NOTES(stage)[i].image, JIMMY_SEQUENCE_NOTE_FLAT);
       else
-        SetSpriteAnimationIndex(((SceneSprite *)(scene + 0x43184))[i].animation, 12);
+        SetSpriteAnimationIndex(&JIMMY_LIFE_NOTES(stage)[i].image, JIMMY_SEQUENCE_NOTE);
     }
-    SetSpritePosition_021e8ae4((u8 *)(((SceneSprite *)(scene + 0x43184)) + i),
-                    (short)target_021ebb44[frame][i].x,
-                    (short)target_021ebb44[frame][i].y);
+    SetSpritePosition(&JIMMY_LIFE_NOTES(stage)[i], (short)gJimmyTNotePositions[frame][i].x,
+                      (short)gJimmyTNotePositions[frame][i].y);
   }
 }

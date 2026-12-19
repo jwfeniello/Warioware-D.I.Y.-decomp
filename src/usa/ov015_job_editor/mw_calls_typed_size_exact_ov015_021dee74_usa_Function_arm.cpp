@@ -2,19 +2,19 @@
 #define SetUpJobEditorScreens ov015_021dee74_usa_Function
 #define AddDisplayChild target_02010eb0
 #define gBgLayers target_021a0ad0
-#define LoadBgPaletteSlot target_020085c0
+#define ClearVramTile target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
 #define SetControlVisibility target_0200ea20
-#define LoadSceneResourceDefault target_02007a58
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define LoadPaletteFile target_02007a58
+#define GetPaletteIndexForTarget target_02007eb0
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
 #define gPalettes target_021a0a6c
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define PlayMusicOnce target_02005f30
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define LoadCharacterGraphicsFile target_020088e0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadObjCharFile target_0200aff0
@@ -27,31 +27,32 @@
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define SetSceneLayerParams target_02008ddc
+#define SetTilemapFormatAndSize target_02008ddc
 #define ResetBackgroundLayers target_02009b20
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
-#define EnableButtonAndRefresh target_0200e47c
-#define CloseControlIfOpen target_0200e4a4
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
+#define JumpObjectMotionToStart target_0200e47c
+#define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
-#define SetupScrollerNoOffset target_0200f388
-#define StartSlideInFromLeft target_0200f3b4
+#define MoveDownThen target_0200f388
+#define MoveLeftThen target_0200f3b4
 #define SetSpriteAnimParams target_020118bc
 #define SelectRadioButton target_02011cc8
 #define SetRadioChangeHandler target_02011dbc
 #define AddRadioButtonArray target_02011ddc
 #define StartDisplayFade target_02012198
 #define SetTileLayer target_02016854
-#define LoadSaveRecordToBuffer target_0202be60
+#define LoadWholeCreation target_0202be60
 #define InitializeScenePromptControls target_02035678
 #define DrawSpriteText_020375f0 target_020375f0
 #define InitSceneMessageWindow target_02038de4
 #define SetUpEventProcSprite target_02046ca8
-#define CheckScriptSceneReady target_02046d6c
+#define ResumeTutorialScript target_02046d6c
 #define ReleaseJobEditorResources target_021dfa90
 #define DrawJobTitle target_021e0d18
 #define RefreshJobPartIcons target_021e13f8
 #define UpdateJobDeleteButton target_021e1954
+#define gSubBg3 target_021a0b5c
 #define gSubBg1 target_021a0b34
 #define gScreens target_020c94f4
 #define gMainBg1 target_021a0ae4
@@ -67,31 +68,31 @@ typedef unsigned char u8;
 
 extern "C" {
 s32 LoadCanvasCharFileWithFormat(...);
-s32 LoadTwoResources(...);
+s32 SetRomDirectory(...);
 s32 ResetScreenSettings(...);
 s32 ApplyDisplaySettings(...);
 s32 PlayMusicOnce(...);
-s32 CheckFileExistsWhenIdle(...);
-s32 LoadSceneResourceDefault(...);
-s32 GetSpriteShapeSizeIndex(...);
-s32 LoadBgPaletteSlot(...);
+s32 LoadScreenSoundGroup(...);
+s32 LoadPaletteFile(...);
+s32 GetPaletteIndexForTarget(...);
+s32 ClearVramTile(...);
 s32 LoadCharacterGraphicsFile(...);
-s32 SetSceneLayerParams(...);
+s32 SetTilemapFormatAndSize(...);
 s32 FillTilemapRange(...);
 s32 LoadScreenTilemap(...);
 s32 ResetBackgroundLayers(...);
 s32 SetSpriteAnimationIndex(...);
 s32 LoadObjCharFile(...);
-s32 LoadAndRegisterPaletteFile(...);
-s32 LoadAndRegisterTextureFile(...);
+s32 LoadCellBankFile(...);
+s32 LoadAnimationBankFile(...);
 s32 LoadMessageBank(...);
 s32 GetMessageString(...);
-s32 EnableButtonAndRefresh(...);
-s32 CloseControlIfOpen(...);
+s32 JumpObjectMotionToStart(...);
+s32 JumpObjectMotionForward(...);
 s32 SetControlVisibility(...);
 s32 SetMotionReverse(...);
-s32 SetupScrollerNoOffset(SceneList *, s32, s32, u8 *, CB);
-s32 StartSlideInFromLeft(SceneSprite *, s32, s32, u8 *, CB);
+s32 MoveDownThen(SceneList *, s32, s32, u8 *, CB);
+s32 MoveLeftThen(SceneSprite *, s32, s32, u8 *, CB);
 s32 AddDisplayChild(...);
 s32 AttachSpriteWidgetToVector(...);
 s32 SetSpriteAnimParams(...);
@@ -100,12 +101,12 @@ s32 SetRadioChangeHandler(...);
 s32 AddRadioButtonArray(...);
 s32 StartDisplayFade(...);
 s32 SetTileLayer(...);
-s32 LoadSaveRecordToBuffer(...);
+s32 LoadWholeCreation(...);
 s32 InitializeScenePromptControls(...);
 s32 DrawSpriteText_020375f0(...);
 s32 InitSceneMessageWindow(...);
 s32 SetUpEventProcSprite(...);
-s32 CheckScriptSceneReady(...);
+s32 ResumeTutorialScript(...);
 s32 ReleaseJobEditorResources(...);
 s32 DrawJobTitle(...);
 s32 DrawJobPartPreview(...);
@@ -115,12 +116,12 @@ s32 GetJobPartShape(...);
 
 extern u32 gNoCallback[];
 extern s32 gJobSelectedPart;
-/* Probably the sound system: CheckFileExistsWhenIdle and
+/* Probably the sound system: LoadScreenSoundGroup and
  * PlayMusicOnce take it. */
 extern u8 gSound[];
 /* gBgLayers[3] and [7], declared apart to keep their own relocations
  * (see wwdiy/scene.h). */
-extern BgLayer target_021a0b0c, target_021a0b5c;
+extern BgLayer target_021a0b0c, gSubBg3;
 extern u8 gMessageBank[];
 extern s32 gJobEditorTab;
 extern u8 gSaveManager[];
@@ -192,7 +193,7 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     /* The address goes through a byte pointer (+ 0); &target_021cb86c alone
      * allocates other registers. */
     { u32 *job = (u32 *)((u8 *)&target_021cb86c + 0); editor->job = *job;
-    LoadSaveRecordToBuffer(gSaveManager, editor->originalGame, 0 /* SAVE_KIND_GAME */, JOB_SAVE_GROUP, *job); }
+    LoadWholeCreation(gSaveManager, editor->originalGame, 0 /* SAVE_KIND_GAME */, JOB_SAVE_GROUP, *job); }
     LoadMessageBank(gMessageBank, JOB_MESSAGE_BANK);
     LoadMessageBank(gMessageBank, JOB_HELP_BANK);
     screens = gScreens;
@@ -207,17 +208,17 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     screens[SCREEN_MAIN].layers = SCREEN_LAYER_OBJ | SCREEN_LAYER_BG2 | 3;  /* BG0-2 and OBJ */
     screens[SCREEN_SUB].layers = SCREEN_LAYER_OBJ | SCREEN_LAYER_BG3 | 3;   /* BG0, 1, 3 and OBJ */
     ApplyDisplaySettings(screens);
-    LoadTwoResources(target_021e3ac4);
-    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x14)], target_021e3ad0, 0);
-    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x24)], target_021e3ad0, 0);
-    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x18)], target_021e3adc, 0);
-    LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(0x28)], target_021e3adc, 0);
+    SetRomDirectory(target_021e3ac4);
+    LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(0x14)], target_021e3ad0, 0);
+    LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(0x24)], target_021e3ad0, 0);
+    LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(0x18)], target_021e3adc, 0);
+    LoadPaletteFile(&gPalettes[GetPaletteIndexForTarget(0x28)], target_021e3adc, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3ae8, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3ae8, 0, 1);
     LoadObjCharFile(0x10, target_021e3af4, 0, 1);
     LoadObjCharFile(0x20, target_021e3af4, 0, 1);
     ResetBackgroundLayers(gBgLayers);
-    SetSceneLayerParams(&gSubBg1, 3, 0);
+    SetTilemapFormatAndSize(&gSubBg1, 3, 0);
     gBgLayers[0].visible = 1;
     gBgLayers[1].visible = 1;
     gBgLayers[2].visible = 1;
@@ -232,7 +233,7 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     FillTilemapRange(&gSubBg0, 0);
     FillTilemapRange(&gSubBg1, 0);
     FillTilemapRange(&gSubBg2, 0);
-    FillTilemapRange(&target_021a0b5c, 0);
+    FillTilemapRange(&gSubBg3, 0);
     LoadScreenTilemap(gBgLayers, target_021e3b00, 0, 0);
     gBgLayers[0].visible = 1;
     gBgLayers[4].visible = 1;
@@ -244,31 +245,31 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     }
     }
     LoadScreenTilemap(editor->partFrame, target_021e3b0c, 0, 0);
-    editor->sprites.files[0] = (void *)LoadAndRegisterPaletteFile(&editor->sprites.palette, target_021e3b1c, 0);
-    editor->sprites.files[1] = (void *)LoadAndRegisterTextureFile(&editor->sprites.characters, target_021e3b28, 0);
-    LoadTwoResources(target_021e3b34);
+    editor->sprites.files[0] = (void *)LoadCellBankFile(&editor->sprites.cells, target_021e3b1c, 0);
+    editor->sprites.files[1] = (void *)LoadAnimationBankFile(&editor->sprites.animations, target_021e3b28, 0);
+    SetRomDirectory(target_021e3b34);
     LoadCanvasCharFileWithFormat(&editor->messageBackground, target_021e3b40, 0, 0);
     LoadScreenTilemap(editor->tilemap12534, target_021e3b54, 0, 0);
     LoadScreenTilemap(editor->promptFrame, target_021e3b68, 0, 0);
     LoadScreenTilemap(editor->deletePromptFrame, target_021e3b7c, 0, 0);
-    LoadBgPaletteSlot(0x14, 0);
-    LoadBgPaletteSlot(0x15, 0);
-    LoadBgPaletteSlot(0x16, 0);
-    LoadBgPaletteSlot(0x17, 0);
-    LoadBgPaletteSlot(0x24, 0);
-    LoadBgPaletteSlot(0x25, 0);
-    LoadBgPaletteSlot(0x26, 0);
-    LoadBgPaletteSlot(0x27, 0);
-    LoadBgPaletteSlot(0x27, 1);
+    ClearVramTile(0x14, 0);
+    ClearVramTile(0x15, 0);
+    ClearVramTile(0x16, 0);
+    ClearVramTile(0x17, 0);
+    ClearVramTile(0x24, 0);
+    ClearVramTile(0x25, 0);
+    ClearVramTile(0x26, 0);
+    ClearVramTile(0x27, 0);
+    ClearVramTile(0x27, 1);
 
-    AddRadioButtonArray(&editor->tabGroup, editor->tabs, target_021e1c0c, JOB_TABS, BASE, editor->sprites.palette, editor->sprites.characters, 0);
-    AttachSpriteWidgetToVector(&editor->menuList, editor->menuButtons, target_021e3584, 4, BASE, editor->sprites.palette, editor->sprites.characters, 0);
-    AttachSpriteWidgetToVector(&editor->list1301C, editor->widgets130F4, target_021e2dcc, 4, BASE, editor->sprites.palette, editor->sprites.characters, 0);
-    AttachSpriteWidgetToVector(&editor->titleList, editor->titleWidgets, target_021e1c8c, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
-    AttachSpriteWidgetToVector(&editor->labelPanel, editor->labelWidgets, target_021e1d0c, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
-    AttachSpriteWidgetToVector(&editor->partList, editor->partWidgets, target_021e3684, JOB_PART_WIDGETS, BASE, editor->sprites.palette, editor->sprites.characters, 0);
-    AttachSpriteWidgetToVector(&editor->titleTabList, editor->titleTabWidgets, target_021e1d8c, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
-    AttachSpriteWidgetToVector(&editor->partButtonList, editor->partButtons, target_021e3204, 2, BASE, editor->sprites.palette, editor->sprites.characters, 0);
+    AddRadioButtonArray(&editor->tabGroup, editor->tabs, target_021e1c0c, JOB_TABS, BASE, editor->sprites.cells, editor->sprites.animations, 0);
+    AttachSpriteWidgetToVector(&editor->menuList, editor->menuButtons, target_021e3584, 4, BASE, editor->sprites.cells, editor->sprites.animations, 0);
+    AttachSpriteWidgetToVector(&editor->list1301C, editor->widgets130F4, target_021e2dcc, 4, BASE, editor->sprites.cells, editor->sprites.animations, 0);
+    AttachSpriteWidgetToVector(&editor->titleList, editor->titleWidgets, target_021e1c8c, 2, BASE, editor->sprites.cells, editor->sprites.animations, 0);
+    AttachSpriteWidgetToVector(&editor->labelPanel, editor->labelWidgets, target_021e1d0c, 2, BASE, editor->sprites.cells, editor->sprites.animations, 0);
+    AttachSpriteWidgetToVector(&editor->partList, editor->partWidgets, target_021e3684, JOB_PART_WIDGETS, BASE, editor->sprites.cells, editor->sprites.animations, 0);
+    AttachSpriteWidgetToVector(&editor->titleTabList, editor->titleTabWidgets, target_021e1d8c, 2, BASE, editor->sprites.cells, editor->sprites.animations, 0);
+    AttachSpriteWidgetToVector(&editor->partButtonList, editor->partButtons, target_021e3204, 2, BASE, editor->sprites.cells, editor->sprites.animations, 0);
     SetRadioChangeHandler(&editor->tabGroup, BASE, CALLBACK(JOB_CB_SWITCH_TAB));
     AddDisplayChild(&editor->base.control, &editor->tabGroup);
     AddDisplayChild(&editor->base.control, &editor->menuList);
@@ -284,7 +285,7 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     AddDisplayChild(&editor->base.control, &editor->base.promptList);
     AddDisplayChild(&editor->base.control, &editor->fade);
     AddDisplayChild(&editor->base.control, &editor->scriptPanel);
-    SetUpEventProcSprite(&editor->scriptPanel, editor->sprites.palette, editor->sprites.characters, 0, 0x22);
+    SetUpEventProcSprite(&editor->scriptPanel, editor->sprites.cells, editor->sprites.animations, 0, 0x22);
     editor->scriptPanel.receiver = BASE;
     editor->scriptPanel.fade = &editor->fade;
     editor->scriptPanel.panel = editor->base.panel;
@@ -293,7 +294,7 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     editor->scriptPanel.unknownD8 = 0x200;
     *(Callback *)&editor->scriptPanel.onLeave = CALLBACK(JOB_CB_LEAVE_2);
     *(Callback *)&editor->scriptPanel.onOpenScene = CALLBACK(JOB_CB_OPEN_WIDGET_SCENE);
-    CheckScriptSceneReady(&editor->scriptPanel);
+    ResumeTutorialScript(&editor->scriptPanel);
     InitSceneMessageWindow(editor, GetMessageString(gMessageBank, JOB_MSG_HELP));
     /* SceneBase.helpText + 0x50 (0x2334): set after the sub screen text
      * changes; scene.h does not name it. */
@@ -305,15 +306,15 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
         u8 notShown = (i != gJobEditorTab) ? 1 : 0;
         ((TabView *)editor->tabs)[i].part.attributes.priority = notShown;
     }
-    SetSpriteAnimParams(&editor->savingSprite, editor->sprites.palette, editor->sprites.characters, 0);
+    SetSpriteAnimParams(&editor->savingSprite, editor->sprites.cells, editor->sprites.animations, 0);
     editor->savingSprite.sprite.x = 0x80;
     editor->savingSprite.sprite.y = 0x6c;
     editor->savingSprite.sprite.receiver = BASE;
     SetControlVisibility(&editor->savingSprite, 0);
-    SetupScrollerNoOffset(&editor->labelPanel, 0x48, 8, BASE, *(CB *)gNoCallback);
-    CloseControlIfOpen(&editor->labelPanel);
+    MoveDownThen(&editor->labelPanel, 0x48, 8, BASE, *(CB *)gNoCallback);
+    JumpObjectMotionForward(&editor->labelPanel);
     SetMotionReverse(&editor->labelPanel, 1);
-    StartSlideInFromLeft(&editor->widgets130F4[JOB_WIDGET_TAB_TITLE], 0x48, 8, BASE, *(CB *)gNoCallback);
+    MoveLeftThen(&editor->widgets130F4[JOB_WIDGET_TAB_TITLE], 0x48, 8, BASE, *(CB *)gNoCallback);
     editor->fade.receiver = BASE;
     editor->fade.flag21 = 1;
     StartDisplayFade(&editor->fade, 1, 0x10, 1, 1);
@@ -358,7 +359,7 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     r = GetMessageString(gMessageBank, gJobSelectedPart + (editor->job * JOB_PARTS + 6 + 0x340000));
     DrawSpriteText_020375f0(&editor->labelWidgets[1], r);
     UpdateJobDeleteButton(editor);
-    EnableButtonAndRefresh(&editor->labelPanel);
-    CheckFileExistsWhenIdle(gSound, 0x10);
+    JumpObjectMotionToStart(&editor->labelPanel);
+    LoadScreenSoundGroup(gSound, 0x10);
     PlayMusicOnce(gSound, 0x155);
 }

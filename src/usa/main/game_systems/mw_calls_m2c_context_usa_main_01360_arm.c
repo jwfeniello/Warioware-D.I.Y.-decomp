@@ -1,34 +1,34 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetTiledPixel4bpp main_0202ccb8_usa_context
-#define SetGroupAndFindUnused main_0202c4b0_usa_context
+#define FindFreeCreationBlock main_0202c4b0_usa_context
 #define Get4bppTiledPixelAddress target_0200811c
 #define FindUnusedGroupId target_020288c4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/save.h"
 
-extern s32 Get4bppTiledPixelAddress();
-extern s32 FindUnusedGroupId();
+int Get4bppTiledPixelAddress();
+int FindUnusedGroupId();
 
-u8 GetTiledPixel4bpp(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 & 1) {
-        return (u8) ((s32) *(u8 *) Get4bppTiledPixelAddress(arg0, arg1, arg2, arg3) >> 4);
+/* The pixel (x, y) of 4-bit tile data, `widthTiles` tiles wide; the odd
+ * pixels are in the high nibble. */
+u8 GetTiledPixel4bpp(int pixels, int x, int y, int widthTiles) {
+    if (x & 1) {
+        return *(u8 *)Get4bppTiledPixelAddress(pixels, x, y, widthTiles) >> 4;
     }
-    return *(u8 *) Get4bppTiledPixelAddress(arg0, arg1, arg2, arg3) & 0xF;
+    return *(u8 *)Get4bppTiledPixelAddress(pixels, x, y, widthTiles) & 0xF;
 }
 
-s32 SetGroupAndFindUnused(void *arg0, s32 arg1) {
-    s32 temp_r0;
+/* Looks for a free block on the card for a new creation of `kind` and keeps
+ * it in SaveManager.freeId for the functions that write one. Returns whether
+ * there is one. */
+int FindFreeCreationBlock(SaveManager *manager, int kind) {
+    int id;
 
-    M2C_FIELD(arg0, s32 *, 0x28B20) = arg1;
-    temp_r0 = FindUnusedGroupId((s32) arg0, arg1);
-    M2C_FIELD(arg0, s32 *, 0x28B24) = temp_r0;
-    if (temp_r0 != -1) {
+    manager->writeKind = kind;
+    id = FindUnusedGroupId(manager, kind);
+    manager->freeId = id;
+    if (id != -1) {
         return 1;
     }
     return 0;
 }
-

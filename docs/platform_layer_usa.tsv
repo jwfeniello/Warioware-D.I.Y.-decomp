@@ -64,7 +64,7 @@ routine	graphics	G2_GetBG2ScrPtr	main	02090fe4	2	1
 routine	graphics	G2_GetBG3ScrPtr	main	020910dc	2	1
 routine	graphics	GX_SetGraphicsMode	main	0208fdc8	2	1
 routine	graphics	GX_VBlankIntr	main	0208fd10	2	2
-routine	graphics	GetSpriteTileIndex	main	02088938	2	2
+routine	graphics	GetAnimationFrameIndex	main	02088938	2	2
 routine	graphics	GetSubBg0ScreenBase	main	02090f70	2	1
 routine	graphics	GetSubBg1ScreenBase	main	02090fc4	2	1
 routine	graphics	NNS_G2dEntryOamManagerAffine	main	02088d2c	2	1
@@ -178,7 +178,7 @@ routine	memory	Copy32	main	02095540	8	3
 routine	memory	MemMove	main	020a8c64	6	1
 routine	memory	MI_StopDma	main	0209528c	4	2
 routine	memory	CopyHalfwords	main	020954f0	3	1
-routine	memory	AllocNextFreeSlot	main	0208dce0	2	1
+routine	memory	NNS_SndHeapSaveState	main	0208dce0	2	1
 routine	memory	CallFindBlockABNKAndInit	main	02088218	2	1
 routine	memory	CreateHeapInRegion	main	0208db34	2	1
 routine	memory	MI_DmaCopy32	main	02094f6c	2	1
@@ -252,7 +252,7 @@ routine	sound	NNS_SndHeapLoadState	main	0208dd2c	7	3
 routine	sound	ReleaseHandle_0208c230	main	0208c230	5	3
 routine	sound	PlaySoundById	main	0208e930	4	2
 routine	sound	NNS_SndHeapClear	main	0208dbbc	3	1
-routine	sound	CallSendSoundCommand17	main	0208bf6c	2	1
+routine	sound	NNS_SndSetMasterVolume	main	0208bf6c	2	1
 routine	sound	ClearWord	main	0208c33c	2	1
 routine	sound	NNS_SndHandleReleaseSeq	main	0208c348	2	1
 routine	sound	ReleaseHandleAlt	main	0208c2dc	2	2

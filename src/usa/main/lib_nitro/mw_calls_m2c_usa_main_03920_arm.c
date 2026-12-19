@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SendCommand06 main_02095f44_usa_m2c
 #define SetTrackParam09 main_02095f90_usa_m2c

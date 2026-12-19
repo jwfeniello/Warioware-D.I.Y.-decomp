@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateEditorListScroll ov019_021eb30c_usa_recovered_types
 #define SetEntryAnimationIfChanged target_02011994

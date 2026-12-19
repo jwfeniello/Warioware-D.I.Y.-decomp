@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectArrangementPickerTrack ov018_021f292c_usa_SelectSoundPatternChannel
 #define SetEntryAnimation target_02011960
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -9,7 +9,7 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 extern "C" {
-void MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, int, int),
+void MoveDisplayObjectTo(MusicWidget *, short, short, int, int),
     SetEntryAnimation(MusicWidget *, int, int), SetSpriteAnimationIndex(u8 *, int),
     PlaySoundEffect(MusicSound *, int);
 }
@@ -27,7 +27,7 @@ extern "C" void SelectArrangementPickerTrack(ArrangementScene *scene, MusicWidge
   if (scene->pickerTrack == option->value)
     return;
   scene->pickerTrack = option->value;
-  MoveWidgetToAbsolutePositionAlt(&scene->trackPicker[5], option->x, option->y, 8, 4);
+  MoveDisplayObjectTo(&scene->trackPicker[5], option->x, option->y, 8, 4);
   if (scene->pickerTrack != MUSIC_RHYTHM_TRACK)
     SetEntryAnimation(&scene->trackPicker[9], 0, 0);
   else

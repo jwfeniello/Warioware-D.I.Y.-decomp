@@ -1,10 +1,10 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawModeTypeLabelPanel main_02040f98_usa_m2c_stackargs_sweep_sp2p4_byte_s
-#define DrawDateTimeSprites main_020419f4_usa_m2c_stackargs_sweep_sp2p4_natural_s
+#define DrawGameCase main_02040f98_usa_m2c_stackargs_sweep_sp2p4_byte_s
+#define DrawCaseDate main_020419f4_usa_m2c_stackargs_sweep_sp2p4_natural_s
 #define SetCaseKind main_020422a8_usa_m2c_stackargs_sweep_sp2p4_natural_s
-#define SetKeyboardButtonsVisible main_02042388_usa_m2c_stackargs_sweep_sp2p4_natural_s
-#define SetTextPositionOffset main_020424a0_usa_m2c_stackargs_sweep_sp2p4_natural_s
+#define ShowCaseLengthDigits main_02042388_usa_m2c_stackargs_sweep_sp2p4_natural_s
+#define PlaceCaseLengthDigit main_020424a0_usa_m2c_stackargs_sweep_sp2p4_natural_s
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define _s32_div_f target_020b3f68
@@ -13,13 +13,13 @@
 #define QueueCanvasToVram target_01ff87cc
 #define GetDateTimeFields target_0200131c
 #define LoadCaseTilemap target_02040c48
-#define DrawMenuSubPageEntry target_02040e78
+#define DrawCaseCommonParts target_02040e78
 #define DrawAlignedSpriteLabel target_02041598
 #define PlaceCase target_020423c8
-#define PlaceCaseSprite220 target_02042420
-#define PlaceCaseTitleLabel target_0204246c
-#define GetTextControlPos22C target_020424b8
-#define GetTextControlPos230 target_020424ec
+#define PlaceCaseTitle target_02042420
+#define PlaceCaseAuthorLabel target_0204246c
+#define PlaceCaseBrandLabel target_020424b8
+#define PlaceCaseOriginLabel target_020424ec
 #define PlaceCaseSprite234 target_02042520
 #define PlaceCaseDateSprite target_02042568
 /* NAMES END */
@@ -43,19 +43,19 @@ void GetDateTimeFields(s32, s32 *, s32 *, s32 *, s32 *);
 void SetControlVisibility(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 void LoadCaseTilemap(void *);
-void DrawMenuSubPageEntry(void *, void *, s32);
+void DrawCaseCommonParts(void *, void *, s32);
 void DrawAlignedSpriteLabel(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
 void target_020422a8(void *, s32);
 void target_02042388(void *, s32);
 void PlaceCase(void *);
-void PlaceCaseSprite220(void *, void *);
-void PlaceCaseTitleLabel(void *, void *);
-void GetTextControlPos22C(void *, void *);
-void GetTextControlPos230(void *, void *);
+void PlaceCaseTitle(void *, void *);
+void PlaceCaseAuthorLabel(void *, void *);
+void PlaceCaseBrandLabel(void *, void *);
+void PlaceCaseOriginLabel(void *, void *);
 void PlaceCaseSprite234(void *, s32, void *);
 void PlaceCaseDateSprite(void *, s32, void *);
 
-void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
+void DrawGameCase(void *arg0, void *arg1, s32 arg2, u8 arg3) {
     u8 outgoing_14;
     u8 outgoing_10;
     u8 outgoing_c;
@@ -69,7 +69,7 @@ void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
         if (M2C_FIELD(arg0, s32 *, 0x1C8) != 0) {
             target_020422a8(arg0, 0);
         }
-        DrawMenuSubPageEntry(arg0, arg1, arg2);
+        DrawCaseCommonParts(arg0, arg1, arg2);
         if (M2C_FIELD(arg0, s32 **, 0x224) != NULL) {
             M2C_FIELD(arg1, s8 *, 0x5A) = 0;
             outgoing_0 = 2;
@@ -91,7 +91,7 @@ void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
     }
 }
 
-void DrawDateTimeSprites(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4) {
+void DrawCaseDate(void *arg0, void *arg1, s32 arg2, u8 arg3, u8 arg4) {
     s32 *outgoing_0;
     s32 sp10;
     s32 spC;
@@ -173,19 +173,19 @@ void SetCaseKind(void *arg0, s32 arg1) {
     PlaceCase(arg0);
     temp_r1 = M2C_FIELD(arg0, void **, 0x220);
     if (temp_r1 != NULL) {
-        PlaceCaseSprite220(arg0, temp_r1);
+        PlaceCaseTitle(arg0, temp_r1);
     }
     temp_r1_2 = M2C_FIELD(arg0, void **, 0x224);
     if (temp_r1_2 != NULL) {
-        PlaceCaseTitleLabel(arg0, temp_r1_2);
+        PlaceCaseAuthorLabel(arg0, temp_r1_2);
     }
     temp_r1_3 = M2C_FIELD(arg0, void **, 0x22C);
     if (temp_r1_3 != NULL) {
-        GetTextControlPos22C(arg0, temp_r1_3);
+        PlaceCaseBrandLabel(arg0, temp_r1_3);
     }
     temp_r1_4 = M2C_FIELD(arg0, void **, 0x230);
     if (temp_r1_4 != NULL) {
-        GetTextControlPos230(arg0, temp_r1_4);
+        PlaceCaseOriginLabel(arg0, temp_r1_4);
     }
     var_r4 = 0;
     do {
@@ -206,7 +206,7 @@ void SetCaseKind(void *arg0, s32 arg1) {
     target_02042388(arg0, M2C_FIELD(arg0, s32 *, 0x1C8));
 }
 
-void SetKeyboardButtonsVisible(void *arg0, s32 arg1) {
+void ShowCaseLengthDigits(void *arg0, s32 arg1) {
     s32 var_r4;
     s32 var_r5;
     void *temp_r0;
@@ -226,7 +226,7 @@ void SetKeyboardButtonsVisible(void *arg0, s32 arg1) {
     } while (var_r4 < 3);
 }
 
-void SetTextPositionOffset(void *arg0, s32 *arg1, s32 arg2) {
+void PlaceCaseLengthDigit(void *arg0, s32 *arg1, s32 arg2) {
     if (arg1 != NULL) {
         M2C_FIELD(arg1, s16 *, 0x14) = (s16) (arg2 + 0x51);
         M2C_FIELD(arg1, s16 *, 0x16) = 0x27;

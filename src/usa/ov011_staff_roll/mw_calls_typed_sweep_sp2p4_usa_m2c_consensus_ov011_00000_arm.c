@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructStaffRoll ov011_021de864_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructStaffRollDeleting ov011_021dea74_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroySoundHandle target_02005b70
 #define DestructActiveMessage target_02012838
 #define DestructTilemap target_02008c44
@@ -24,7 +23,7 @@ extern int target_021e5ef8;
 extern int target_021e5f68;
 int DestroySoundHandle(void *);
 int DestroyMemberAt20(void *);
-int DestructWidget_02012898(void *);
+int DestructSprite(void *);
 void *DestructTilemap(void *);
 void *DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
@@ -46,23 +45,23 @@ StaffRoll *DestructStaffRoll(StaffRoll *scene) {
     DestructActiveMessage(&scene->captions[0]);
     DestroySoundHandle(scene->fade.sound);
     DestroyMemberAt20(scene->fade.motion);
-    DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseList);
-    DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->boardObjectList);
-    DestroyArray(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->stageList);
-    DestroyArray(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->digitList);
-    DestroyArray(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->trailList);
-    DestroyArray(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->fallerList);
-    DestroyArray(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->effectList);
-    DestroyArray(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->targetList);
-    DestroyArray(&scene->pauseButton, 1, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(&scene->pauseButton, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseButtonList);
     DestroyArray(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     DestroyArray(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
@@ -82,23 +81,23 @@ StaffRoll *DestructStaffRollDeleting(StaffRoll *scene) {
     DestructActiveMessage(&scene->captions[0]);
     DestroySoundHandle(scene->fade.sound);
     DestroyMemberAt20(scene->fade.motion);
-    DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->pauseSprites, STAFF_PAUSE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseList);
-    DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->boardObjects, 8, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->boardObjectList);
-    DestroyArray(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->stageSprites, STAFF_STAGE_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->stageList);
-    DestroyArray(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->digits, STAFF_DIGITS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->digitList);
-    DestroyArray(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->trailSprites, STAFF_TRAILS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->trailList);
-    DestroyArray(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->fallerSprites, STAFF_FALLERS, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->fallerList);
-    DestroyArray(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->sparks, STAFF_SPARKS + STAFF_PARTICLES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->effectList);
-    DestroyArray(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->targetSprites, STAFF_TARGET_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->targetList);
-    DestroyArray(&scene->pauseButton, 1, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(&scene->pauseButton, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->pauseButtonList);
     DestroyArray(scene->boardOn, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);
     DestroyArray(scene->boardOff, STAFF_COLORS, TILEMAP_SIZE, DestructTilemap);

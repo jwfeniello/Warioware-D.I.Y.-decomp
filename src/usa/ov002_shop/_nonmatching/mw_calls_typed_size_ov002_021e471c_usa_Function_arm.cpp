@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define LoadItemUnderRankingCursor ov002_021e471c_usa_Function
 #define CancelPendingSaveOperation target_0202c010
 #define LoadRankedItem target_021e49c0
 #define gShopSlot target_021a2cc4
@@ -17,7 +18,7 @@ extern u8 gSaveManager[];
 #define O(o) (*(u32 *)((u8 *)obj + (o)))
 #define DIFFERS(x, y, tx, ty) ((x) != (tx) || ((y) != (ty) && (x) != 0))
 
-extern "C" void ov002_021e471c_usa_Function(void *self, void *obj)
+extern "C" void LoadItemUnderRankingCursor(void *self, void *obj)
 {
     if (gShopSlot == -1) return;
     if (!DIFFERS(O(0x5c), O(0x60), T(0x5a8), T(0x5ac) - 0x70)) {

@@ -7,8 +7,8 @@
 #define IsGraphicsEditLocked target_021f5f7c
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define NNS_SndHeapLoadState target_0208dd2c
-#define IsIdle target_0208dea0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define NNS_SndArcLoadGroup target_0208dea0
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define ApplyGraphicsSelection target_021f1dd4
 #define SaveCanvasUndoSnapshot target_021f1a80
@@ -36,8 +36,8 @@ extern "C" void ClearGraphicsCanvas(GraphicsEditor *editor,
     /* Read through a u8 ** cast: audio->data compiles differently. */
     u8 *audio = (u8 *)&target_0219f040;
     NNS_SndHeapLoadState(*(u8 **)audio, 2);
-    IsIdle(6, *(u8 **)audio);
-    ActivateButtonAndPlaySound((u8 *)editor, (u8 *)button, 0, 1, 0);
+    NNS_SndArcLoadGroup(6, *(u8 **)audio);
+    ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)button, 0, 1, 0);
     if (!IsGraphicsEditLocked((u8 *)editor)) {
       AnimatePromptTextFromTable((u8 *)editor, (u8 *)button, 0, 0);
       ApplyGraphicsSelection((u8 *)editor);

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gSaveManagerHigh target_021cad24
 #define gNoCallback target_020bfc00
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define StartDisplayFade target_02012198
 #define OpenImportPanelPicker target_021e0ae8
 /* NAMES END */
@@ -13,7 +13,7 @@ extern "C" {
 extern volatile int gComicSelectedPanel;
 extern u8 gComicImporting, gComicImportSource[], gComicWork[], gSaveManagerHigh[];
 extern MemberCallbackRecord gNoCallback;
-int IsValidArchiveHeader(u8 *);
+int IsCreationHeaderValid(u8 *);
 void StartDisplayFade(SceneFade *, int, int, int, int),
     target_021defd8(ComicHome *), OpenImportPanelPicker(ComicHome *, int);
 }
@@ -33,7 +33,7 @@ void StartDisplayFade(SceneFade *, int, int, int, int),
 extern "C" void ov014_021dee1c_usa_RestoreSceneRecordOnEntry(ComicHome *home) {
   if (gComicImporting) {
     u8 *source = gComicImportSource;
-    if (IsValidArchiveHeader(source)) {
+    if (IsCreationHeaderValid(source)) {
       if (!home->tabGroup.selected) {
         WRITE_RECORD = source;
         target_021defd8(home);

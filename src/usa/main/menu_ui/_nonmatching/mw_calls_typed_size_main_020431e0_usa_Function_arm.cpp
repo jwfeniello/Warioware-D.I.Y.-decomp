@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScrollBalloonTextRows main_020431e0_usa_Function
 #define MemCopy32 target_020955c4
 /* NAMES END */
 typedef unsigned char u8;
@@ -13,7 +14,7 @@ struct Canvas {
 extern "C" {
 void MemCopy32(void *, void *, int);
 
-void main_020431e0_usa_Function(Canvas *cv, int x, int w) {
+void ScrollBalloonTextRows(Canvas *cv, int x, int w) {
   if (cv == 0)
     return;
   int tsz = (cv->bpp * 8) / 8;

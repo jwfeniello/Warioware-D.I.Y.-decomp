@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawPatternToolIcon ov017_021efc38_usa_Function
 #define gGraphicsEditTarget target_021a2c94
 #define SetCanvasPixel target_01ff89bc
 #define gGraphicsEditColor target_021a2b78
@@ -48,7 +49,7 @@ extern s16 gGraphicsEditColor;
         }                                                                     \
     }
 
-extern "C" void ov017_021efc38_usa_Function(u8 *self, s32 arg)
+extern "C" void DrawPatternToolIcon(u8 *self, s32 arg)
 {
     int x, y;
     int k;

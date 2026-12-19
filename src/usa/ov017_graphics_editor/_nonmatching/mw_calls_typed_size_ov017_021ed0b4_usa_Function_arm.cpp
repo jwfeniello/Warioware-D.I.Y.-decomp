@@ -1,12 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PressOrientationRotate ov017_021ed0b4_usa_Function
 #define AnimatePromptTextFromTable target_02037cf8
 #define PushMotionKeyframe target_0200d78c
 #define WrapValueToRange target_021e98b0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define gPaintScreenCallbacks target_02202600
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define GetArrayElement16 target_02088374
-#define SumAnimFrameDurations target_0204f2b4
+#define GetAnimationFrameCount target_0204f2b4
 #define ClearMotion target_0200d814
 #define OpenEditorSubPanelForMode target_021eeca0
 /* NAMES END */
@@ -17,20 +19,20 @@ typedef int s32;
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
-extern "C" void ActivateButtonAndPlaySound(void *, int, int, int, int);
+extern "C" void ShowButtonStateAndPlaySound(void *, int, int, int, int);
 extern "C" void AnimatePromptTextFromTable(void *, int, int, int);
 extern "C" void ApplyGraphicsSelection(void *);
 extern "C" void FinishGraphicsToolStep_021f4ea4(void *);
 extern "C" void WrapValueToRange(int *, int, int);
 extern "C" int GetArrayElement16(int, u16);
-extern "C" int SumAnimFrameDurations(int);
+extern "C" int GetAnimationFrameCount(int);
 extern "C" void ClearMotion(void *);
 extern "C" void PushMotionKeyframe(void *, int, int, int, int, int, int);
 extern "C" void OpenEditorSubPanelForMode(void *, u8 *);
-extern "C" u8 target_02202600[];
+extern "C" u8 gPaintScreenCallbacks[];
 
-extern "C" void ov017_021ed0b4_usa_Function(u8 *self, int arg) {
-  ActivateButtonAndPlaySound(self, arg, 0, 1, 0);
+extern "C" void PressOrientationRotate(u8 *self, int arg) {
+  ShowButtonStateAndPlaySound(self, arg, 0, 1, 0);
   s16 mode = *(s16 *)(self + 0x2c62);
   if (mode == 6)
     AnimatePromptTextFromTable(self, arg, 1, 0);
@@ -70,7 +72,7 @@ extern "C" void ov017_021ed0b4_usa_Function(u8 *self, int arg) {
     offy = 0x1d4;
   }
   u16 glyph =
-      (u16)SumAnimFrameDurations(GetArrayElement16(I32(self, 0x24d4), (u16)a));
+      (u16)GetAnimationFrameCount(GetArrayElement16(I32(self, 0x24d4), (u16)a));
   for (int k = 0; k < 2; k++) {
     u8 *w = k == 0 ? self + 0x11990 : self + 0xdd08;
     ClearMotion(w + 0x24);
@@ -79,8 +81,8 @@ extern "C" void ov017_021ed0b4_usa_Function(u8 *self, int arg) {
     PushMotionKeyframe(w + 0x24, glyph, b, 0, 0, 0, 1);
     if (k == 1) {
       OpenEditorSubPanelForMode(self, w);
-      I32(w, 0xa4) = I32(target_02202600, offx);
-      I32(w, 0xa8) = I32(target_02202600, offy) - 0x70;
+      I32(w, 0xa4) = I32(gPaintScreenCallbacks, offx);
+      I32(w, 0xa8) = I32(gPaintScreenCallbacks, offy) - 0x70;
     }
   }
   mode = *(s16 *)(self + 0x2c62);

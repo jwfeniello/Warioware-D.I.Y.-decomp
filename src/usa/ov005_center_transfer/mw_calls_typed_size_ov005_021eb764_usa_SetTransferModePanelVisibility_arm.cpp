@@ -23,7 +23,7 @@
 #define SetTransferSelectionPreview target_02201e48
 #define MemCopyAsm target_020956d8
 #define FocusTransferRecordEntry target_021ede64
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define SetSpriteAnimationIndex target_0200aa2c
 #define HideTransferPanelControls4 target_02202574
 /* NAMES END */
@@ -46,7 +46,7 @@ void SetTransferPromptEnabled(u8 *, int, int), SetTransferSlotEnabled(u8 *, int,
     SetTransferWidgetAnimations(u8 *, int), ShowTransferModePanelLayout(u8 *, int),
     HideTransferPanel(u8 *), SetTransferSelectionPreview(u8 *, int, int, int),
     MemCopyAsm(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    FocusTransferRecordEntry(u8 *, u8 *), SeekControlAnimationToEnd(u8 *),
+    FocusTransferRecordEntry(u8 *, u8 *), JumpObjectMotionToEnd(u8 *),
     target_021eda80(u8 *, int, int), SetSpriteAnimationIndex(u8 *, short),
     HideTransferPanelControls4(u8 *);
 }

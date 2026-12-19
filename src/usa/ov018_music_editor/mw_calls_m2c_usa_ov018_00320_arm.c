@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallShowSoundSelectionPrompt_021f8ac0 ov018_021f8fd8_usa_m2c
 #define CallShowGeneratorOptionPrompt ov018_021f92b0_usa_m2c
@@ -7,8 +6,8 @@
 #define LoadSceneResource ov018_021f8a9c_usa_m2c
 #define CopyTilemap target_02008fe0
 #define ComposeGeneratedSong target_021f8678
-#define ShowSoundSelectionPrompt_021f8ac0 target_021f8ac0
-#define ShowSongGeneratorOptionPrompt1 target_021f8d38
+#define ShowSongGeneratorIntro target_021f8ac0
+#define ShowSongGeneratorMoodQuestion target_021f8d38
 #define gMainBg1 target_021a0ae4
 #define SetUpSongGeneratorControls target_021f7fec
 /* NAMES END */
@@ -21,18 +20,18 @@ typedef short s16;
  CopyTilemap();
  SetUpSongGeneratorControls();
  ComposeGeneratedSong();
- ShowSoundSelectionPrompt_021f8ac0();
- ShowSongGeneratorOptionPrompt1();
+ ShowSongGeneratorIntro();
+ ShowSongGeneratorMoodQuestion();
 extern s32 gMainBg1;
 
-/* Wrapper for ShowSoundSelectionPrompt_021f8ac0 (the panel stays in r0). */
+/* Wrapper for ShowSongGeneratorIntro (the panel stays in r0). */
 void CallShowSoundSelectionPrompt_021f8ac0(void) {
-    ShowSoundSelectionPrompt_021f8ac0();
+    ShowSongGeneratorIntro();
 }
 
-/* Wrapper for ShowSongGeneratorOptionPrompt1 (the panel stays in r0). */
+/* Wrapper for ShowSongGeneratorMoodQuestion (the panel stays in r0). */
 void CallShowGeneratorOptionPrompt(void) {
-    ShowSongGeneratorOptionPrompt1();
+    ShowSongGeneratorMoodQuestion();
 }
 
 /* Composes `count` patterns into `patterns` with ComposeGeneratedSong,

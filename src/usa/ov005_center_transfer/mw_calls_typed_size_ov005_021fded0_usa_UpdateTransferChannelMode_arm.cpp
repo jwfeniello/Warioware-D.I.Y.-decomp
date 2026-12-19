@@ -5,7 +5,7 @@
 #define GetTransferChannelMode target_0201dc78
 #define GetChannelCurrentState target_0201e16c
 #define ConfigureTransferPrompt target_021fff34
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define QueueTransferProfileName target_021ff878
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -15,7 +15,7 @@ extern u8 *gMpMgr;
 extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 int GetTransferChannelMode(u8 *), GetChannelCurrentState(u8 *);
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    PlaySoundEffectAlt(u8 *, int), QueueTransferProfileName(u8 *);
+    StopSoundEffect(u8 *, int), QueueTransferProfileName(u8 *);
 }
 
 extern "C" void UpdateTransferChannelMode(u8 *s) {
@@ -35,7 +35,7 @@ extern "C" void UpdateTransferChannelMode(u8 *s) {
   }
   if (wait) {
     if (*(int *)(s + 0x2534) >= 60) {
-      PlaySoundEffectAlt(s + 0x4bb80, 15);
+      StopSoundEffect(s + 0x4bb80, 15);
       MemberCallbackRecord action = target_02204fa0[434];
       action.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)(s + 0x158) = action;

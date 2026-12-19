@@ -1,21 +1,24 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSoundModeBySetting main_020060b8_usa_context
+#define SetSoundOutputMode main_020060b8_usa_context
 #define NNS_SndCaptureChangeOutputEffect target_0208f074
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+void NNS_SndCaptureChangeOutputEffect();
 
- NNS_SndCaptureChangeOutputEffect();
+/* Applies the sound output setting (SAVE_FLAG_SOUND_MODE): 0 "for listening
+ * through the DS system speakers" (message 0x180009), 1 "makes the game sound
+ * better through headphones" (0x18000a). `sound` is not used. */
+#define SETTING_SPEAKERS 0
+#define SETTING_HEADPHONES 1
+#define OUTPUT_EFFECT_SPEAKERS 0           /* the sound library's values */
+#define OUTPUT_EFFECT_HEADPHONES 2
 
-void SetSoundModeBySetting(s32 arg0, s32 arg1) {
-    switch (arg1) {
-    case 0:
-        NNS_SndCaptureChangeOutputEffect(0U);
+void SetSoundOutputMode(int sound, int setting) {
+    switch (setting) {
+    case SETTING_SPEAKERS:
+        NNS_SndCaptureChangeOutputEffect(OUTPUT_EFFECT_SPEAKERS);
         return;
-    case 1:
-        NNS_SndCaptureChangeOutputEffect(2U);
+    case SETTING_HEADPHONES:
+        NNS_SndCaptureChangeOutputEffect(OUTPUT_EFFECT_HEADPHONES);
         return;
     }
 }
-

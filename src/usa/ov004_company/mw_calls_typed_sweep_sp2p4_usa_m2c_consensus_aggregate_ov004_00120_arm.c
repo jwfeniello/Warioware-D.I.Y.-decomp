@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowFadeTilemapControl_Fade159 ov004_021e8844_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ShowFadeTilemapControl_Fade15A ov004_021e88d4_usa_m2c_consensus_sweep_sp2p4_aggregate

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateFrameAnimationControls ov017_021f3944_usa_native_null
 #define gSaveManagerHigh target_021cad24

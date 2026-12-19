@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TransferRestoreStateAndResetB ov005_021e8dcc_usa_pair_copy
 #define HandleTransferChannelChoiceState target_021ffa80

@@ -1,42 +1,45 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_UpdateRoundStart ov022_021e9ae4_usa_UpdateFrameResources
-#define SetFrameSpriteAnimation target_021eb0ec
-#define SetPrimarySceneFrame target_021eb180
-#define SetSecondarySceneFrame target_021eb1f8
+#define JimmyTStage_SetScoreDigits target_021eb0ec
+#define JimmyTStage_ShowBottomFrame target_021eb180
+#define JimmyTStage_ShowTopFrame target_021eb1f8
 /* NAMES END */
-#include "generated/ov022_animation_step.h"
+#include "wwdiy/jimmy_t_stage.h"
 
 extern "C" {
-extern AnimationStep target_021eb88c[];
-extern AnimationStep target_021eb91c[];
-void SetFrameSpriteAnimation(u8 *, int);
+extern JimmyTStep gJimmyTRoundStartLeftSteps[];
+extern JimmyTStep gJimmyTRoundStartRightSteps[];
+void JimmyTStage_SetScoreDigits(JimmyTStage *, int);
 }
-extern "C" void JimmyTStage_UpdateRoundStart(u8 *scene, int time) {
-  int frame = time >> 12;
-  if (frame > 15) {
-    int score = *(int *)(scene + 0x411f8);
-    if (score > 999)
-      score = 999;
-    SetFrameSpriteAnimation(scene, score);
+
+/* Hook updateRoundStart: Jimmy steps twice and leans to the left or the
+ * right, by turns every round. The new score appears after tick 15. */
+extern "C" void JimmyTStage_UpdateRoundStart(JimmyTStage *stage, int time) {
+  int tick = STAGE_TICKS(time);
+  if (tick > 15) {
+    int score = stage->play.gamesPlayed;
+    if (score > PLAY_SHOWN_SCORE_MAX)
+      score = PLAY_SHOWN_SCORE_MAX;
+    JimmyTStage_SetScoreDigits(stage, score);
   }
-  int layer, image;
-  if (scene[0x43fe4]) {
+  int bottom, top;
+  if (stage->leanLeft) {
     for (int i = 0; i < 12; ++i) {
-      if (frame <= target_021eb88c[i].end) {
-        layer = target_021eb88c[i].layer;
-        image = target_021eb88c[i].frame;
+      if (tick <= gJimmyTRoundStartLeftSteps[i].end) {
+        bottom = gJimmyTRoundStartLeftSteps[i].bottom;
+        top = gJimmyTRoundStartLeftSteps[i].top;
         break;
       }
     }
   } else {
     for (int i = 0; i < 12; ++i) {
-      if (frame <= target_021eb91c[i].end) {
-        layer = target_021eb91c[i].layer;
-        image = target_021eb91c[i].frame;
+      if (tick <= gJimmyTRoundStartRightSteps[i].end) {
+        bottom = gJimmyTRoundStartRightSteps[i].bottom;
+        top = gJimmyTRoundStartRightSteps[i].top;
         break;
       }
     }
   }
-  SetPrimarySceneFrame(scene, layer);
-  SetSecondarySceneFrame(scene, image, 1, 0);
+  JimmyTStage_ShowBottomFrame(stage, bottom);
+  JimmyTStage_ShowTopFrame(stage, top, 1, 0);
 }

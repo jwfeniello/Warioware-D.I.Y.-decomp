@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OnGraphicsCanvasTouchDrag ov017_021e675c_usa_variable_lifetimes
 #define PlaySoundOnce target_02005bbc
@@ -14,6 +13,7 @@
 #define GetCanvasClearColor target_021f5de8
 #define GetTouchHistoryEntry target_02005950
 #define ResetEditorIdleTimer target_02039d3c
+#define UpdateCanvasEdgeScroll target_021e69cc
 #define IsGraphicsEditLocked target_021f5f7c
 /* NAMES END */
 typedef unsigned int u32;
@@ -27,7 +27,7 @@ typedef unsigned char u8;
 int PlaySoundOnce();
 int DrawCanvasBrushLine();
 int ResetEditorIdleTimer();
-int target_021e69cc(); /* drag edge scrolling and the rectangle steps */
+int UpdateCanvasEdgeScroll(); /* drag edge scrolling and the rectangle steps */
 extern u8 gKeyInput[]; /* pad state: u32 keys at 0, valid flag at 0x78 */
 extern u8 gTouchInput[]; /* touch history */
 extern s32 gGraphicsEditFrame;  /* frame being edited */
@@ -103,6 +103,6 @@ void OnGraphicsCanvasTouchDrag(GraphicsEditor *editor, GraphicsCanvasControl *co
             break;
         }
         ResetEditorIdleTimer(editor);
-        target_021e69cc(editor, control);
+        UpdateCanvasEdgeScroll(editor, control);
     }
 }

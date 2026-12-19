@@ -2,14 +2,14 @@
 #define GrabListHandle ov004_021e7b70_usa_BeginMenuSlotTracking
 #define gTouchInput target_020c97d8
 #define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define GetTouchY target_021e7c00
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/company.h"
 extern "C" {
 extern u8 gTouchInput[];
-void PlaySoundEffect(u8 *, int), ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void PlaySoundEffect(u8 *, int), ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 /* The touch's y (from gTouchInput). */
 short GetTouchY(u8 *);
 }
@@ -27,5 +27,5 @@ extern "C" void GrabListHandle(CompanyScene *s) {
   s->dragTouchY = GetTouchY(gTouchInput);
   s->dragHandleY = s->listSprites[HANDLE].screenY;
   for (int i = HANDLE; i <= HANDLE_LAST; ++i)
-    ActivateButtonAndPlaySound(s, &s->listSprites[i], s->barAnimation, 1, 0);
+    ShowButtonStateAndPlaySound(s, &s->listSprites[i], s->barAnimation, 1, 0);
 }

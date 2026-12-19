@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ProcessFieldB318 ov017_021f51e0_usa_m2c
 #define StopGraphicsToolSound ov017_021f51c8_usa_m2c
@@ -13,7 +12,7 @@
 #define ClampInt_021e4664 target_021e4664
 #define gGraphicsEditFrame target_021a2c88
 #define StopSoundHandle_02005be0 target_02005be0
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define GetObjectArtFrameCount target_02031458
 #define HandleGraphicsToolOptionButton target_021e8968
 #define gSaveManagerHigh target_021cad24
@@ -24,12 +23,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
 void StopSoundHandle_02005be0();
 void SetControlVisibility();
-void MoveWidgetToAbsolutePositionAlt();
+void MoveDisplayObjectTo();
 void SetEntryAnimation();
 s32 GetObjectArtFrameCount();
 s32 _s32_div_f();
@@ -85,7 +83,7 @@ void UpdateFrameIndicator(GraphicsEditor *editor) {
     frameCount = GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation);
     SetEntryAnimation(&editor->frameWidgets[FRAME_NUMBER], 0U, gGraphicsEditFrame);
     SetEntryAnimation(&editor->frameWidgets[FRAME_COUNT], 0U, frameCount - 1);
-    MoveWidgetToAbsolutePositionAlt(&editor->frameWidgets[FRAME_MARKER], (s16) ((gGraphicsEditFrame * 0xC) + 0xB2), 0x43, 8, 4);
+    MoveDisplayObjectTo(&editor->frameWidgets[FRAME_MARKER], (s16) ((gGraphicsEditFrame * 0xC) + 0xB2), 0x43, 8, 4);
     SetControlVisibility(&editor->frameWidgets[FRAME_STEP_BUTTONS], frameCount >= 2);
     SetControlVisibility(&editor->frameWidgets[FRAME_STEP_BUTTONS + 1], frameCount >= 2);
 }

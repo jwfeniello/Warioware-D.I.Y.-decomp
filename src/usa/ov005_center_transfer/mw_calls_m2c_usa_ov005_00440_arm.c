@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetTransferSelectionPreviewBThunkD ov005_021f2840_usa_m2c
 #define ClampInt_021f384c ov005_021f384c_usa_m2c

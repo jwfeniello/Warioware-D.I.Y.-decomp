@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferPromptD08 ov005_021e9638_usa_table_scans
 #define ConfigureTransferPrompt target_021fff34

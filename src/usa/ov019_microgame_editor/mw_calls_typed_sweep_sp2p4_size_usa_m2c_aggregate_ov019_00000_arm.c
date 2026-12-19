@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetEditorPreviewControls ov019_021e422c_usa_m2c_sweep_sp2p4_aggregate_s
 #define SetControlVisibility target_0200ea20
@@ -8,12 +7,11 @@
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
-M2C_UNK RestartMicrogameRuntime();
-M2C_UNK SetControlVisibility();
-M2C_UNK PositionObjectSpriteOverlays();
+void RestartMicrogameRuntime();
+void SetControlVisibility();
+void PositionObjectSpriteOverlays();
 extern EditorCallback gNoCallback;   /* the empty callback */
 
 /* Restarts the preview runtime, repositions the overlays of every object

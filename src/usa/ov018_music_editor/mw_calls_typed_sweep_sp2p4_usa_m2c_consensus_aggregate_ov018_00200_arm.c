@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetCallbackAndClearFlags ov018_021f0e2c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ResetSoundControlState ov018_021f18f4_usa_m2c_consensus_sweep_sp2p4_aggregate
@@ -10,7 +9,6 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
 extern MusicCallback gNoCallback; /* empty callback */

@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMaskRoundedRect main_0204656c_usa_loadtypes
 #define SetTextRowWindows target_02046700_a5
 #define FX_Sqrt target_0208f6f8_a1
-#define ClearTextRowBuffer target_0204645c_a1
+#define ClearMaskRows target_0204645c_a1
 #define SetMaskRowPair target_0204674c_a5
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -15,7 +14,7 @@ typedef unsigned int uint;
 typedef unsigned short ushort;
 extern s32 SetTextRowWindows(MenuMask *, s32, s32, s32, u16);
 extern s32 FX_Sqrt(s32);
-extern void ClearTextRowBuffer(MenuMask *);
+extern void ClearMaskRows(MenuMask *);
 extern void SetMaskRowPair(MenuMask *, s32, s32, s32, u16);
 
 /* Draws a rounded rectangle into the mask's rows: centre (x, y), half
@@ -36,7 +35,7 @@ void DrawMaskRoundedRect(MenuMask *mask,int x,int y,ushort halfWidth,ushort half
     SetTextRowWindows(mask,x,y,(uint)halfWidth,halfHeight);
   }
   else {
-    ClearTextRowBuffer(mask);
+    ClearMaskRows(mask);
     r = (uint)radius;
     row = 0;
     cornerStart = halfHeight - r;

@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReadTouchSampleToScriptVariables main_020495b0_usa_ReadTouchSampleToScriptVariables
+#define ScriptCmdReadTouch main_020495b0_usa_ReadTouchSampleToScriptVariables
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define ReadScriptU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
 #define gTutorialScript target_021cc990
+#define gScriptCommand target_021cc998
 /* NAMES END */
 #include "generated/script_command.h"
 extern "C" {
@@ -12,12 +13,12 @@ extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(u8 *);
 }
 
-extern "C" int ReadTouchSampleToScriptVariables(u8 *script) {
-  u8 *command = (u8 *)&target_021cc998;
+extern "C" int ScriptCmdReadTouch(u8 *script) {
+  u8 *command = (u8 *)&gScriptCommand;
   u8 x = 0, y = 0, pressed = 0;
-  ResolveScriptVariableOperandU8(script, &x, command + 4);
-  ResolveScriptVariableOperandU8(script, &y, command + 12);
-  ResolveScriptVariableOperandU8(script, &pressed, command + 20);
+  ReadScriptU8(script, &x, command + 4);
+  ReadScriptU8(script, &y, command + 12);
+  ReadScriptU8(script, &pressed, command + 20);
   if (x < 8) {
     ScriptValue *out = GetScriptVariableSlot(gTutorialScript, x);
     if (out) {

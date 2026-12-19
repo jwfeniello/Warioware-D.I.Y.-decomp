@@ -1,33 +1,29 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateKeyboardPageArrows main_0203fe00_usa_m2c_consensus_sweep_sp2p4_natural
+#define UpdateShelfPageArrows main_0203fe00_usa_m2c_consensus_sweep_sp2p4_natural
 #define GetAbsoluteX target_0200eed4
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
-s16 GetAbsoluteX(void *);
-void SetControlVisibility(void *, s32);
+short GetAbsoluteX(MenuList *);
+void SetControlVisibility(MenuSprite *, int);
 
-void UpdateKeyboardPageArrows(void *arg0) {
-    s32 var_r1;
-    s32 var_r1_2;
+/* Shows the shelf's previous and next arrows while there is a page on that
+ * side of the strip. */
+void UpdateShelfPageArrows(Shelf *shelf) {
+    int previous;
+    int next;
 
-    if (GetAbsoluteX(arg0 + 0x8804) != 0) {
-        var_r1 = 1;
+    if (GetAbsoluteX(&shelf->strip) != 0) {
+        previous = 1;
     } else {
-        var_r1 = 0;
+        previous = 0;
     }
-    SetControlVisibility(arg0 + 0x9254, var_r1);
-    if (((M2C_FIELD(arg0, s32 *, 0x9998) - 1) * -0xD8) != GetAbsoluteX(arg0 + 0x8804)) {
-        var_r1_2 = 1;
+    SetControlVisibility(&shelf->buttons[SHELF_BUTTON_PREVIOUS], previous);
+    if (((shelf->pageCount - 1) * -SHELF_PAGE_WIDTH) != GetAbsoluteX(&shelf->strip)) {
+        next = 1;
     } else {
-        var_r1_2 = 0;
+        next = 0;
     }
-    SetControlVisibility(arg0 + 0x93C4, var_r1_2);
+    SetControlVisibility(&shelf->buttons[SHELF_BUTTON_NEXT], next);
 }
-

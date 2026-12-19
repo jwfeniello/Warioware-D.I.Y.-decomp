@@ -1,35 +1,39 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplySceneLayerStep_021ed69c ov023_021ed69c_usa_ApplySceneLayerStep
+#define ShowAshleyFigureStep ov023_021ed69c_usa_ApplySceneLayerStep
 #define gScreens target_020c94f4
 #define LoadPaletteFromBuffer target_02007b0c
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 #define gMainBg1 target_021a0ae4
 /* NAMES END */
-#include "generated/ov023_scene_layers.h"
-extern "C" void ApplySceneLayerStep_021ed69c(u8 *scene, int frame,
-                                                       Step *steps, int count) {
+#include "wwdiy/ashley_stage.h"
+
+// Shows Ashley on main BG1, over the scenery: finds the step of `steps`
+// that `ticks` falls in and loads its picture unless it is already there.
+// Her palette goes into rows 3 and up. Sub BG1 stays hidden.
+extern "C" void ShowAshleyFigureStep(AshleyStage *stage, int ticks, AshleyStep *steps,
+                                             int count) {
   for (int i = 0; i < count; i++) {
-    Step *step = steps + i;
-    if (frame <= step->end) {
+    AshleyStep *step = steps + i;
+    if (ticks <= step->end) {
       {
-        int image = step->primary;
-        if (image < 0) {
-          gScreens.primary &= ~2;
-          *(int *)(scene + 0x4500c) = -1;
-        } else if (*(int *)(scene + 0x4500c) != image) {
-          LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(20),
-                          target_021efb2c[target_021eec6c[image].tiles], 96);
-          LoadSceneBackgroundCharData(21, target_021eff90[target_021eec6c[image].image], 0,
-                          1);
-          LoadTileResourceAt(gMainBg1, 0, scene + 0x428f4 + image * 20);
-          gScreens.primary |= 2;
-          *(int *)(scene + 0x4500c) = image;
+        int picture = step->main;
+        if (picture < 0) {
+          gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG1;
+          stage->shownMainBg1 = ASHLEY_NO_PICTURE;
+        } else if (stage->shownMainBg1 != picture) {
+          LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_BG),
+                                gAshleyPalettes[gAshleyMainPictures[picture].palette],
+                                3 * PALETTE_ROW_BYTES);
+          LoadSceneBackgroundCharData(TARGET_MAIN_BG1,
+                                      gAshleyCharacters[gAshleyMainPictures[picture].characters],
+                                      0, 1);
+          LoadTileResourceAt(&gMainBg1, 0, &stage->mainScreens[picture]);
+          gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG1;
+          stage->shownMainBg1 = picture;
         }
       }
-      gScreens.secondary &= ~2;
+      gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
       return;
     }
   }

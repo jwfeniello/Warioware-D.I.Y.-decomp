@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressMakerShipButton ov012_021e1c84_usa_SetupPrompt
 #define gNoCallback target_020bfc00
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -21,7 +21,7 @@ extern MemberCallbackRecord gMakerCallbacks[];
  * (MAKER_MSG_SHIP); its first button runs callback CALLBACK_HELP_CONFIRMED
  * (despite the name, the shipping). */
 extern "C" void PressMakerShipButton(MicrogameMaker *scene, MakerWidget *control) {
-  ActivateButtonAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
   SizePromptToText((u8 *)scene, (u8 *)&scene->promptTiles,
                   GetMessageString(gMessageBank, MAKER_MSG_SHIP), PROMPT_TEXT_TILE, 1, MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND,
                   20);

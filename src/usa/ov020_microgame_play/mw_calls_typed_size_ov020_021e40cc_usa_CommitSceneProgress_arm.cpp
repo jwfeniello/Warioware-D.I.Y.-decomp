@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LeavePlayScene ov020_021e40cc_usa_CommitSceneProgress
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define ReturnToPreviousScene target_020022b0
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define gLid target_021a2b3c
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
@@ -13,8 +13,8 @@ extern unsigned char gLid[];
 extern SaveManager gSaveManager;
 extern u8 gSaveMenuEntryState[BLENDER_STAGES];
 extern SaveManagerHigh gSaveManagerHigh;
-void ReturnToPreviousScene(void *), PlaySoundEffectAlt(unsigned char *, int),
-    CommitSaveWithWorkerSync(SaveManager *);
+void ReturnToPreviousScene(void *), StopSoundEffect(unsigned char *, int),
+    WriteSaveAndWait(SaveManager *);
 }
 
 /* Byte 5 of data_021a2b3c, bit 6: cleared while the scene is paused and
@@ -28,14 +28,14 @@ void ReturnToPreviousScene(void *), PlaySoundEffectAlt(unsigned char *, int),
  * Flags the scene's manager (ReturnToPreviousScene), stops the two music
  * players and the effect sounds, and in the set modes marks the menu entry
  * gPlaySet cleared (state 2). In PLAY_MODE_SETS that marks the save dirty
- * when it changes, and a dirty save is written (CommitSaveWithWorkerSync)
+ * when it changes, and a dirty save is written (WriteSaveAndWait)
  * in every mode but PLAY_MODE_SETS_TO_BOSS. */
 extern "C" void LeavePlayScene(MicrogamePlay *play) {
   ReturnToPreviousScene(play->manager);
   gLid[LID_STATE_BYTE] |= LID_STATE_PLAYING;
-  PlaySoundEffectAlt(play->music, 0);
-  PlaySoundEffectAlt(play->music2, 0);
-  PlaySoundEffectAlt(play->effectSounds, 0);
+  StopSoundEffect(play->music, 0);
+  StopSoundEffect(play->music2, 0);
+  StopSoundEffect(play->effectSounds, 0);
   int mode = gPlayMode;
   if (mode == PLAY_MODE_SETS) {
     /* Through locals: indexing the global directly compiles differently. */
@@ -48,5 +48,5 @@ extern "C" void LeavePlayScene(MicrogamePlay *play) {
   } else if (mode == PLAY_MODE_SETS_TO_BOSS)
     gSaveMenuEntryState[gPlaySet] = MENU_ENTRY_CLEARED;
   if (mode != PLAY_MODE_SETS_TO_BOSS && gSaveManagerHigh.dirty)
-    CommitSaveWithWorkerSync(&gSaveManager);
+    WriteSaveAndWait(&gSaveManager);
 }

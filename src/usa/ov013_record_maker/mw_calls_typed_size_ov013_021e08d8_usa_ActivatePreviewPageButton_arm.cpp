@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OnRecordMakeButton ov013_021e08d8_usa_ActivatePreviewPageButton
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define gSound target_020ca010
 #define gEditLock target_021a2c24
 #define HideBgLayers_021e1984 target_021e1984
@@ -26,7 +26,7 @@ void HideBgLayers_021e1984(RecordHome *),
  * (HOME_HANDLER_OPEN_EDITOR); a read-only record plays sound variant 3. */
 extern "C" void OnRecordMakeButton(RecordHome *home, RecordHomeSprite *button) {
   if (home->pageTabGroup.selected == RECORD_HOME_PAGE_TITLE) {
-    ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+    ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
     StartMotionDelay(&home->base.control, 8);
     SceneCallback onDone = gRecordHomeHandlers[HOME_HANDLER_OPEN_KEYBOARD];
     onDone.adjust -= SCENE_CALLBACK_ADJUST;
@@ -41,9 +41,9 @@ extern "C" void OnRecordMakeButton(RecordHome *home, RecordHomeSprite *button) {
     HideBgLayers_021e1984(home);
   }
   if (gEditLock == RECORD_HOME_EDIT_READ_ONLY)
-    ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 3, 0);
+    ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 3, 0);
   else
-    ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+    ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
   StartDisplayFade(&home->fade, RECORD_HOME_FADE_OUT, RECORD_HOME_FADE_FRAMES, 8, 1);
   SceneCallback onDone = gRecordHomeHandlers[HOME_HANDLER_OPEN_EDITOR];
   onDone.adjust -= SCENE_CALLBACK_ADJUST;

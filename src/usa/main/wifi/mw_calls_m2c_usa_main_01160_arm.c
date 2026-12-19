@@ -1,26 +1,25 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define Transfer_Call020221b8 main_020266b4_usa_m2c
-#define Transfer_Call02021eec main_02026624_usa_m2c
-#define Transfer_Call0202220c main_020266c4_usa_m2c
-#define Transfer_Call02021ea0 main_02026614_usa_m2c
-#define Transfer_Call02022044 main_02026664_usa_m2c
-#define Transfer_Call02022258 main_020266d4_usa_m2c
+#define Transfer_LookupAndFinalize main_020266b4_usa_m2c
+#define Transfer_IsNetworkEntryFlag1Set main_02026624_usa_m2c
+#define Transfer_SetUniqueEntryAndFinalize main_020266c4_usa_m2c
+#define Transfer_ReleaseWorkerEntry main_02026614_usa_m2c
+#define Transfer_FindFriendIndex main_02026664_usa_m2c
+#define Transfer_ProcessStateUpdate main_020266d4_usa_m2c
 #define HasSaveFieldF9C main_02026544_usa_m2c
-#define Transfer_Call020223b4 main_020267e0_usa_m2c
-#define Transfer_Call02021e3c main_02026604_usa_m2c
-#define Transfer_Call02023c64 main_02026574_usa_m2c
-#define Transfer_Call02021f44 main_02026634_usa_m2c
-#define Transfer_Call02021ff4 main_02026654_usa_m2c
-#define Transfer_Call02026748 main_02026738_usa_m2c
+#define Transfer_HasPendingConnectionWork main_020267e0_usa_m2c
+#define Transfer_CopyFriendRecords main_02026604_usa_m2c
+#define Transfer_GetHeadEventGroup main_02026574_usa_m2c
+#define Transfer_IsNetworkEntryFlag2Set main_02026634_usa_m2c
+#define Transfer_ProcessWorkerEntry main_02026654_usa_m2c
+#define Transfer_SetPendingRequest main_02026738_usa_m2c
 #define Transfer_Call02021ac4 main_02026534_usa_m2c
-#define Transfer_Call02022294 main_020266e4_usa_m2c
-#define Transfer_Call02021df4 main_020265b0_usa_m2c
-#define Transfer_Call02021dd0 main_02026594_usa_m2c
-#define Transfer_Call02021f9c main_02026644_usa_m2c
-#define Transfer_Call020222e8 main_02026704_usa_m2c
-#define Transfer_Call02022360 main_020267d0_usa_m2c
-#define Transfer_Call02021ae8 main_02026584_usa_m2c
+#define Transfer_RequestOperationBEnabled main_020266e4_usa_m2c
+#define Transfer_CopyHeader main_020265b0_usa_m2c
+#define Transfer_CopyToWorkerBuffer main_02026594_usa_m2c
+#define Transfer_IsFriendRecordValid main_02026644_usa_m2c
+#define Transfer_HasPendingNetworkFlags main_02026704_usa_m2c
+#define Transfer_RequestOperationCEnabled main_020267d0_usa_m2c
+#define Transfer_AnswerEvent main_02026584_usa_m2c
 #define RequestWorkerStop target_02021ac4
 #define AnswerTransferEvent target_02021ae8
 #define CopyToWorkerBuffer target_02021dd0
@@ -68,27 +67,27 @@ typedef unsigned char u8;
  GetHeadEventGroup();
  SetPendingRequest();
 
-void Transfer_Call020221b8(s32 *arg0) {
+void Transfer_LookupAndFinalize(s32 *arg0) {
     LookupAndFinalize(*arg0);
 }
 
-void Transfer_Call02021eec(s32 *arg0) {
+void Transfer_IsNetworkEntryFlag1Set(s32 *arg0) {
     IsNetworkEntryFlag1Set(*arg0);
 }
 
-void Transfer_Call0202220c(s32 *arg0) {
+void Transfer_SetUniqueEntryAndFinalize(s32 *arg0) {
     SetUniqueEntryAndFinalize(*arg0);
 }
 
-void Transfer_Call02021ea0(s32 *arg0) {
+void Transfer_ReleaseWorkerEntry(s32 *arg0) {
     ReleaseWorkerEntry(*arg0);
 }
 
-void Transfer_Call02022044(s32 *arg0) {
+void Transfer_FindFriendIndex(s32 *arg0) {
     FindFriendIndex(*arg0);
 }
 
-void Transfer_Call02022258(s32 *arg0) {
+void Transfer_ProcessStateUpdate(s32 *arg0) {
     ProcessTransferStateUpdate(*arg0);
 }
 
@@ -99,27 +98,27 @@ s32 HasSaveFieldF9C(void **arg0) {
     return 0;
 }
 
-void Transfer_Call020223b4(s32 *arg0) {
+void Transfer_HasPendingConnectionWork(s32 *arg0) {
     HasPendingConnectionWork(*arg0);
 }
 
-void Transfer_Call02021e3c(s32 *arg0) {
+void Transfer_CopyFriendRecords(s32 *arg0) {
     CopyFriendRecords(*arg0);
 }
 
-void Transfer_Call02023c64(s32 *arg0) {
+void Transfer_GetHeadEventGroup(s32 *arg0) {
     GetHeadEventGroup(*arg0);
 }
 
-void Transfer_Call02021f44(s32 *arg0) {
+void Transfer_IsNetworkEntryFlag2Set(s32 *arg0) {
     IsNetworkEntryFlag2Set(*arg0);
 }
 
-void Transfer_Call02021ff4(s32 *arg0) {
+void Transfer_ProcessWorkerEntry(s32 *arg0) {
     ProcessWorkerEntry(*arg0);
 }
 
-void Transfer_Call02026748(void **arg0) {
+void Transfer_SetPendingRequest(void **arg0) {
     SetPendingRequest(*arg0);
 }
 
@@ -127,31 +126,31 @@ void Transfer_Call02021ac4(s32 *arg0) {
     RequestWorkerStop(*arg0);
 }
 
-void Transfer_Call02022294(s32 *arg0) {
+void Transfer_RequestOperationBEnabled(s32 *arg0) {
     RequestOperationBEnabled(*arg0);
 }
 
-void Transfer_Call02021df4(s32 *arg0) {
+void Transfer_CopyHeader(s32 *arg0) {
     CopyTransferHeader(*arg0);
 }
 
-void Transfer_Call02021dd0(s32 *arg0) {
+void Transfer_CopyToWorkerBuffer(s32 *arg0) {
     CopyToWorkerBuffer(*arg0);
 }
 
-void Transfer_Call02021f9c(s32 *arg0) {
+void Transfer_IsFriendRecordValid(s32 *arg0) {
     IsFriendRecordValid(*arg0);
 }
 
-void Transfer_Call020222e8(s32 *arg0) {
+void Transfer_HasPendingNetworkFlags(s32 *arg0) {
     HasPendingNetworkFlags(*arg0);
 }
 
-void Transfer_Call02022360(s32 *arg0) {
+void Transfer_RequestOperationCEnabled(s32 *arg0) {
     RequestOperationCEnabled(*arg0);
 }
 
-void Transfer_Call02021ae8(s32 *arg0) {
+void Transfer_AnswerEvent(s32 *arg0) {
     AnswerTransferEvent(*arg0);
 }
 

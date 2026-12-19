@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MeasureMessageGlyph main_0200b7d4_usa_m2c_consensus_composed
+#define HandleHelpTextColorTag main_0200b7d4_usa_m2c_consensus_composed
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-void MeasureMessageGlyph(s8 arg0, void *arg1) {
+void HandleHelpTextColorTag(s8 arg0, void *arg1) {
     u8 temp_r0;
     u8 temp_r0_2;
     void *temp_r2;

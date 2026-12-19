@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitStageDisplaySprites ov019_021f8960_usa_InitializeEditorOverlayWidgets
+#define gMicrogameEditorCallbacks target_0220b5e0
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
@@ -17,7 +18,7 @@ struct Scene : SceneBase, SceneControl {
 };
 typedef void (Scene::*Action)();
 typedef void (SceneControl::*Callback)();
-extern "C" Action target_0220b5e0[];  /* the editor's member callbacks */
+extern "C" Action gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 
 /* EditorSprite.flags as bit fields: bit 7 is CONTROL_BUSY. */
 struct SpriteFlags {
@@ -37,7 +38,7 @@ extern "C" void InitStageDisplaySprites(MicrogameEditor *editor) {
     /* A derived-to-base conversion, which keeps a null pointer null;
      * &editor->control compiles without that check. */
     sprite->receiver = (SceneControl *)(Scene *)editor;
-    *(Callback *)&sprite->onPress = static_cast<Callback>(target_0220b5e0[STAGE_PRESS_CALLBACK]);
+    *(Callback *)&sprite->onPress = static_cast<Callback>(gMicrogameEditorCallbacks[STAGE_PRESS_CALLBACK]);
     sprite->flags &= ~CONTROL_BUSY;
     ((SpriteFlags *)&sprite->flags)->bit5 = 1;
     sprite->wordDC = 1;

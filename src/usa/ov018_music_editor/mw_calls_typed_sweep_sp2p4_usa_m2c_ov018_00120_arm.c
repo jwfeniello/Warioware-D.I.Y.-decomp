@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowEditorPromptMessage ov018_021ea080_usa_m2c_sweep_sp2p4_byte
 #define ClearScoreSelection ov018_021ea0ec_usa_m2c_sweep_sp2p4_byte
@@ -16,7 +15,7 @@
 #define StopSoundHandle_02005be0 target_02005be0
 #define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define SetPromptTextImmediate target_02039814
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
@@ -29,7 +28,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
 FillCanvas();
@@ -39,24 +37,25 @@ SetSpriteAnimationIndex();
 SetControlVisibility();
 SetMotionReverse();
 SetEntryAnimation();
-GetSpriteTileOffsetForEngine();
+QueueTileLayerUpload();
 SetPromptTextImmediate();
 target_021ea0ec();
 SetMusicSettingSpriteFrame107();
 SetMusicSettingSpriteFrame10C();
 UpdateNoteSelectionHighlight_021eaf3c();
 UpdateScoreBlendStep();
-extern M2C_UNK gMessageBank;
+extern u8 gMessageBank[];
 extern s32 gMusicEditTrack;
 s32 GetMessageString();
 s32 _s32_div_f();
 s32 IsEditedPatternLocked();
 
-/* Plays sound 6, shows message 0x130063, clears the selection and sets the
+/* Plays sound 6, shows message 0x130063 ("Changes to the selected
+ * area canceled!"), clears the selection and sets the
  * edited track's icon (panelWidgets[4]). */
 void ShowEditorPromptMessage(NoteEditor *editor) {
     PlaySoundEffect(&editor->soundEffects, 6);
-    SetPromptTextImmediate(editor, GetMessageString(&gMessageBank, 0x130063));
+    SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x130063));
     target_021ea0ec(editor);
     SetSpriteAnimationIndex(editor->panelWidgets[4].image, (s16)((gMusicEditTrack * 3) + 0x114));
 }
@@ -79,7 +78,7 @@ void ClearScoreSelection(NoteEditor *editor) {
     editor->widgets314C[9].motionFlags = (u8)((editor->widgets314C[9].motionFlags & ~1) | 1);
     UpdateNoteSelectionHighlight_021eaf3c(editor);
     FillCanvas(editor->imageBuffer, 0);
-    GetSpriteTileOffsetForEngine(editor->object2BE6C);
+    QueueTileLayerUpload(editor->object2BE6C);
     editor->selectState = NOTE_SELECT_CLEARED;
     UpdateScoreBlendStep(editor);
 }
@@ -97,17 +96,17 @@ void UpdateTrackSelectorSprite(NoteEditor *editor) {
  * second overview sprite, overview[49], is shown only while the position
  * is not negative. */
 void UpdatePlayheadSprites(NoteEditor *editor) {
-    s32 x;
-    s32 x2;
-    s32 x3;
+    s32 firstX;
+    s32 secondX;
+    s32 scoreX;
     s32 visible;
 
-    x = _s32_div_f(editor->timing.position * 192, 240);
-    editor->overview[2].x = (s16)((x / 4096) + 32);
-    x2 = _s32_div_f(editor->timing.position * 192, 240);
-    editor->overview[49].x = (s16)((x2 / 4096) + 32);
-    x3 = _s32_div_f((editor->timing.position - (editor->firstVisibleStep * MUSIC_STEP_TIME)) * 384, 240);
-    editor->widgets5E5C[0].x = (s16)((x3 / 4096) + 24);
+    firstX = _s32_div_f(editor->timing.position * 192, 240);
+    editor->overview[2].x = (s16)((firstX / 4096) + 32);
+    secondX = _s32_div_f(editor->timing.position * 192, 240);
+    editor->overview[49].x = (s16)((secondX / 4096) + 32);
+    scoreX = _s32_div_f((editor->timing.position - (editor->firstVisibleStep * MUSIC_STEP_TIME)) * 384, 240);
+    editor->widgets5E5C[0].x = (s16)((scoreX / 4096) + 24);
     if (editor->timing.position >= 0) {
         visible = 1;
     } else {
@@ -142,7 +141,7 @@ void HideScoreControlsWhileBusy(NoteEditor *editor) {
 /* Stores `flag` in flag2B779 and makes widgets314C[1] active only when it
  * is zero. */
 void SetSoundEditorFlagAndControlVisibility(NoteEditor *editor, s8 flag) {
-    M2C_UNK active;
+    s32 active;
 
     editor->flag2B779 = flag;
     if (!(flag & 0xFF)) {

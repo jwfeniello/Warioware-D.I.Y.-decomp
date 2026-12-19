@@ -1,76 +1,72 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructKeyboard main_0203a888_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
-#define DestructWidget_02012898 target_02012898
-#define gNoCallback target_020bfc00
+#define DestructSprite target_02012898
 #define ConstructImageBuffer target_01ff81c4
+#define gNoCallback target_020bfc00
 #define DestructImageBuffer target_01ff81fc
 #define InitSoundHandle target_02005b54
-#define ConstructMenuControlBase target_0200fe84
+#define ConstructDisplayContainer target_0200fe84
 #define SetControlVisibility target_0200ea20
 #define ClearKeyboardText target_0203ca04
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern s32 target_020c1b7c;
-s32 DestructWidget_02012898(void *);
-void * DestructImageBuffer(void *);
-void * InitSoundHandle(void *);
-void * ConstructMenuControlBase(void);
-void * ConstructSpriteB(void *);
+/* Callbacks are copied as two words. */
+typedef struct { unsigned int word[2]; } CallbackWords;
+#define CLEAR_CALLBACK(callback) (*(CallbackWords *)&(callback) = *(const CallbackWords *)&gNoCallback)
+extern int gNoCallback;
+extern int target_020c1b7c;        /* CKeyboard's vtable */
+int DestructSprite(void *);
+void *DestructImageBuffer(void *);
+void *InitSoundHandle(void *);
+void *ConstructDisplayContainer(void);
+void *ConstructSpriteB(void *);
 void ConstructImageBuffer(void *);
-void SetControlVisibility(void *, s32);
-void ClearKeyboardText(void *);
-void ConstructArrayElements(void *, s32, s32, void *, void *);
+void SetControlVisibility(void *, int);
+void ClearKeyboardText(Keyboard *);
+void ConstructArrayElements(void *, int count, int size, void *constructor, void *destructor);
 
-void * ConstructKeyboard(void *arg0) {
-    ConstructMenuControlBase();
-    M2C_FIELD(arg0, s32 **, 0) = &target_020c1b7c;
-    ConstructImageBuffer(arg0 + 0xE8);
-    ConstructImageBuffer(arg0 + 0x110);
-    ConstructArrayElements(arg0 + 0x138, 0x24, 0x28, ConstructImageBuffer, DestructImageBuffer);
-    InitSoundHandle(arg0 + 0x6D8);
-    ConstructArrayElements(arg0 + 0x6E0, 0x41, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructArrayElements(arg0 + 0x6450, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructArrayElements(arg0 + 0x68A0, 0xA, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(arg0 + 0x7700);
-    ConstructArrayElements(arg0 + 0x7870, 0x24, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(arg0 + 0xAC30);
-    ConstructSpriteB(arg0 + 0xADA0);
-    ConstructSpriteB(arg0 + 0xAF10);
-    ConstructSpriteB(arg0 + 0xB080);
-    ConstructSpriteB(arg0 + 0xB1F0);
-    ConstructSpriteB(arg0 + 0xB360);
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB4D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB4D4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB4D8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xB4DC) = 0;
-    M2C_FIELD(arg0, s8 *, 0xB624) = 0;
-    M2C_FIELD(arg0, s8 *, 0xB625) = 0;
-    M2C_FIELD(arg0, s8 *, 0xB626) = 0;
-    SetControlVisibility(arg0 + 0xAF10, 0);
-    M2C_FIELD(arg0, s16 *, 0xB628) = 0;
-    M2C_FIELD(arg0, s16 *, 0xB62A) = 2;
-    M2C_FIELD(arg0, s8 *, 0xB62C) = 0;
-    ClearKeyboardText(arg0);
-    M2C_FIELD(arg0, Copy2 *, 0xb630) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0xb638) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0xb640) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, s32 *, 0xB648) = 0;
-    return arg0;
+/* Builds a keyboard (C++ class CKeyboard): the full layout, no text, the
+ * random button hidden, no callbacks. */
+Keyboard *ConstructKeyboard(Keyboard *keyboard) {
+    ConstructDisplayContainer();
+    keyboard->list.vtable = &target_020c1b7c;
+    ConstructImageBuffer(&keyboard->keyFace);
+    ConstructImageBuffer(&keyboard->keyFacePressed);
+    ConstructArrayElements(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    InitSoundHandle(keyboard->sound);
+    ConstructArrayElements(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructArrayElements(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructArrayElements(keyboard->sprites68A0, 10, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructSpriteB(&keyboard->backspaceButton);
+    ConstructArrayElements(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructSpriteB(&keyboard->okButton);
+    ConstructSpriteB(&keyboard->cancelButton);
+    ConstructSpriteB(&keyboard->randomButton);
+    ConstructSpriteB(&keyboard->cursor);
+    ConstructSpriteB(&keyboard->keyFaceSprite);
+    ConstructSpriteB(&keyboard->keyFacePressedSprite);
+    keyboard->sprites.files[0] = 0;
+    keyboard->sprites.files[1] = 0;
+    keyboard->sprites.cells = 0;
+    keyboard->sprites.animations = 0;
+    keyboard->layout = KEYBOARD_LAYOUT_FULL;
+    keyboard->page = 0;
+    keyboard->length = 0;
+    keyboard->cursorIndex = 0;
+    keyboard->confirmed = 0;
+    keyboard->cancelled = 0;
+    keyboard->allowBlank = 0;
+    SetControlVisibility(&keyboard->randomButton, 0);
+    keyboard->okAnimation = 0;
+    keyboard->cancelAnimation = 2;
+    keyboard->alternateKeys = 0;
+    ClearKeyboardText(keyboard);
+    CLEAR_CALLBACK(keyboard->onConfirm);
+    CLEAR_CALLBACK(keyboard->onCancel);
+    CLEAR_CALLBACK(keyboard->onChange);
+    keyboard->randomText = 0;
+    return keyboard;
 }
-

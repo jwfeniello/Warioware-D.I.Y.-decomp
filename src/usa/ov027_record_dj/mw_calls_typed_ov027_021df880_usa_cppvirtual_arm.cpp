@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestroySceneBuffers ov027_021df880_usa_cppvirtual
 #define FreeHeapLocked target_0200274c

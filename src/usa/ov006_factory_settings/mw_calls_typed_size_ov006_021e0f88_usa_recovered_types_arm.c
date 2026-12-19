@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectSoundMode ov006_021e0f88_usa_recovered_types
-#define SetSoundModeBySetting target_020060b8
+#define SetSoundOutputMode target_020060b8
 #define SetControlVisibility target_0200ea20
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define SetEntryAnimation target_02011960
 #define SetMessageWindowText target_02043ae4
 #define gSound target_020ca010
@@ -12,9 +11,9 @@
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 
-int SetSoundModeBySetting();
+int SetSoundOutputMode();
 int SetControlVisibility();
-int MoveSpriteToObjectPos();
+int MoveDisplayObjectToObject();
 int SetEntryAnimation();
 int SetMessageWindowText();
 extern unsigned char gSound[];   /* the sound manager */
@@ -23,7 +22,7 @@ int GetMessageString();
 
 /* Selects sound mode `mode` (0 or 1) on the sound screen: locks and
  * highlights its sprite and unlocks the other, applies the mode at once
- * (SetSoundModeBySetting), shows its help and moves the cursor
+ * (SetSoundOutputMode), shows its help and moves the cursor
  * (soundOptions[2]) onto it. The lock bit is written as (selected << 31) >> 24,
  * the retail shape. */
 void SelectSoundMode(FactoryScene *scene, int mode) {
@@ -50,8 +49,8 @@ void SelectSoundMode(FactoryScene *scene, int mode) {
         i += 1;
     } while (i <= 1);
     scene->soundMode = mode;
-    SetSoundModeBySetting(gSound, mode);
+    SetSoundOutputMode(gSound, mode);
     SetMessageWindowText(scene->base.messageWindow, GetMessageString(gMessageBank, scene->soundMode + FACTORY_MSG_SOUND_HELP));
     SetControlVisibility(&scene->soundOptions[2], 1);
-    MoveSpriteToObjectPos(&scene->soundOptions[2], &scene->soundOptions[scene->soundMode], 8, 4);
+    MoveDisplayObjectToObject(&scene->soundOptions[2], &scene->soundOptions[scene->soundMode], 8, 4);
 }

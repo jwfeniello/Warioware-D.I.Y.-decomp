@@ -5,7 +5,7 @@
 #define GetTouchPosition target_020059b4
 #define ClampInt_021f384c target_021f384c
 #define PlaySoundEffect target_02005ba4
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
 typedef unsigned char u8;
 struct Scroll {
@@ -30,7 +30,7 @@ extern "C" {
 extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void ClampInt_021f384c(int *, int, int), PlaySoundEffect(void *, int),
-    PlaySoundEffectAlt(void *, int);
+    StopSoundEffect(void *, int);
 }
 
 extern "C" void DragTransferScrollThumb(u8 *s) {
@@ -68,7 +68,7 @@ extern "C" void DragTransferScrollThumb(u8 *s) {
   if (p->idle && !same)
     PlaySoundEffect(s + 0x4bb88, 46);
   else if (!p->idle && same)
-    PlaySoundEffectAlt(s + 0x4bb88, 1);
+    StopSoundEffect(s + 0x4bb88, 1);
   p->idle = same;
   s[0x25dc] = 1;
   PositionTransferScrollRows(s);

@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PressKeyboardKey main_0203b6f4_usa_Function
 #define IsBlankChar target_0203ce5c
 #define gKeyboardHandlers target_020c1b1c
 #define gFont target_021a0a38
@@ -7,11 +8,11 @@
 #define PushShownMotionKeyframe target_0200d75c
 #define PushMotionKeyframe target_0200d78c
 #define GetKeyboardKeyString target_0203cccc
-#define IsUtf8Char309B target_0203ceb8
-#define IsUtf8Char309C target_0203cedc
+#define IsDakutenCharacter target_0203ceb8
+#define IsHandakutenCharacter target_0203cedc
 #define ConvertMessageCharacter_0203cb10 target_0203cb10
 #define ConvertMessageCharacter_0203cba8 target_0203cba8
-#define IsCharNull3 target_0203ce38
+#define IsEmptyKeyboardCell target_0203ce38
 #define GetUtf8SequenceLength target_020011ec
 #define InitCanvasSurface target_01ff82f0
 #define DrawKeyboardGlyph target_0203c3c8
@@ -32,12 +33,12 @@ extern "C" void ClearMotion(u8 *);
 extern "C" void PushShownMotionKeyframe(u8 *, int, int, int, int, int);
 extern "C" void PushMotionKeyframe(u8 *, int, int, int, int, int, int);
 extern "C" u8 *GetKeyboardKeyString(u8 *);
-extern "C" int IsUtf8Char309B(u8 *, u8 *);
-extern "C" int IsUtf8Char309C(u8 *, u8 *);
+extern "C" int IsDakutenCharacter(u8 *, u8 *);
+extern "C" int IsHandakutenCharacter(u8 *, u8 *);
 extern "C" int IsBlankChar(u8 *, u8 *);
 extern "C" int ConvertMessageCharacter_0203cb10(u8 *, u8 *);
 extern "C" int ConvertMessageCharacter_0203cba8(u8 *, u8 *);
-extern "C" int IsCharNull3(u8 *, u8 *);
+extern "C" int IsEmptyKeyboardCell(u8 *, u8 *);
 extern "C" int GetUtf8SequenceLength(u8 *);
 extern "C" void InitCanvasSurface(u8 *, int, int);
 extern "C" void DrawKeyboardGlyph(u8 *, u8 *, int, int, u8 *, u8 *, u8 **, int);
@@ -47,7 +48,7 @@ extern "C" void PlaySoundEffect(u8 *, int);
 extern "C" u8 gKeyboardHandlers[];
 extern "C" u8 gFont[];
 
-extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
+extern "C" void PressKeyboardKey(u8 *self, u8 *item) {
   DrawKeyboardKey(self, item[0xbc], 1);
   ClearMotion(item + 0x24);
   PushShownMotionKeyframe(item + 0x24, 0, -1, 0, 0, 0);
@@ -65,7 +66,7 @@ extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
   u8 *base = self + 0xb4e0;
   int sb = I32(self, 0xb4dc);
   int ok = 1;
-  if (IsUtf8Char309B(self, p)) {
+  if (IsDakutenCharacter(self, p)) {
     if (IsBlankChar(self, base + sb * 3)) {
       if (sb >= 1)
         sb--;
@@ -74,7 +75,7 @@ extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
       ok = 0;
     else if (I32(self, 0xb4dc) != sb)
       ok = 0;
-  } else if (IsUtf8Char309C(self, p)) {
+  } else if (IsHandakutenCharacter(self, p)) {
     if (IsBlankChar(self, base + sb * 3)) {
       if (sb >= 1)
         sb--;
@@ -92,7 +93,7 @@ extern "C" void main_0203b6f4_usa_Function(u8 *self, u8 *item) {
   }
 
   for (int i = 0; i < sb; i++) {
-    if (IsCharNull3(self, base + i * 3)) {
+    if (IsEmptyKeyboardCell(self, base + i * 3)) {
       u8 *c = self + i * 3;
       c[0xb4e0] = 0x20;
       c[0xb4e1] = 0;

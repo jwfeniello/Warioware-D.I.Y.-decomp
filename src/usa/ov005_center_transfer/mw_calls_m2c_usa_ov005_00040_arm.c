@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShutdownTransferChannelAndSave ov005_021e3f34_usa_m2c
 #define OpenTransferDialog2 ov005_021e49dc_usa_m2c
@@ -8,7 +7,7 @@
 #define SetTransferPanelMode target_021e4b50
 #define ReturnToPreviousScene target_020022b0
 #define ShutDownMpSession target_0201db08
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define SetUpTransferModeControls target_021e3f78
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
@@ -22,7 +21,7 @@ typedef s32 M2C_UNK;
 
  ReturnToPreviousScene();
  ShutDownMpSession();
- CommitSaveWithWorkerSync();
+ WriteSaveAndWait();
  SetUpTransferModeControls();
  SetTransferPanelMode();
 extern M2C_UNK gSaveManager;
@@ -35,7 +34,7 @@ void ShutdownTransferChannelAndSave(void *arg0) {
     if (M2C_FIELD(&gSaveManagerHigh, u8 *, 0xB08) == 0) {
         return;
     }
-    CommitSaveWithWorkerSync(&gSaveManager);
+    WriteSaveAndWait(&gSaveManager);
 }
 
 void OpenTransferDialog2(void *arg0, void *arg1) {

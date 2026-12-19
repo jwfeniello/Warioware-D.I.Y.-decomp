@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseRefAndNotify main_0208ef38_usa_m2c
 #define StartSoundStreamThread main_0208eff8_usa_m2c

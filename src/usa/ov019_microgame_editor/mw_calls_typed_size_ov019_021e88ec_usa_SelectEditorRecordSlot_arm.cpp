@@ -1,16 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorRecordSlot ov019_021e88ec_usa_SelectEditorRecordSlot
 #define PositionEditorPanel_02204278 target_02204278
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gNoCallback target_020bfc00
 #define IsNewRuleLocked target_022063dc
 #define IsWinConditionsLocked target_02206698
 #define LoadEditingRule target_021fd4e8
 #define gSaveManagerHigh target_021cad24
 #define IsObjectRuleSlotUsed target_02030a34
-#define IsEditorRuleSet target_02030ad8
+#define IsWinConditionGroupUsed target_02030ad8
 #define ReturnMessageBar target_02039864
 #define SetControlVisibility target_0200ea20
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define RefreshObjectSlotEditButtons target_021fab54
 #define RefreshWinGroupToolbar target_021fccf0
 #define PlaySoundEffect target_02005ba4
@@ -21,11 +22,11 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-extern MemberCallbackRecord target_0220b5e0[], gNoCallback;
-int IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsEditorRuleSet(u8 *game, int group),
+extern MemberCallbackRecord gMicrogameEditorCallbacks[], gNoCallback;
+int IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsWinConditionGroupUsed(u8 *game, int group),
     IsNewRuleLocked(MicrogameEditor *), IsWinConditionsLocked(MicrogameEditor *);
 void LoadEditingRule(MicrogameEditor *), ReturnMessageBar(MicrogameEditor *),
-    SetControlVisibility(EditorControl *, int), MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
+    SetControlVisibility(EditorControl *, int), MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord),
     RefreshObjectSlotEditButtons(MicrogameEditor *), RefreshWinGroupToolbar(MicrogameEditor *),
     PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
@@ -57,7 +58,7 @@ extern "C" void SelectEditorRecordSlot(MicrogameEditor *editor,
       empty = 1;
     break;
   case EDITOR_WIN_GROUP:
-    if (!IsEditorRuleSet(EDITED_GAME, button->id))
+    if (!IsWinConditionGroupUsed(EDITED_GAME, button->id))
       empty = 1;
     break;
   }
@@ -75,11 +76,11 @@ extern "C" void SelectEditorRecordSlot(MicrogameEditor *editor,
   LoadEditingRule(editor);
   ReturnMessageBar(editor);
   SetControlVisibility(&editor->RULE_CURSOR, 1);
-  MoveSpriteToObjectPos(&editor->RULE_CURSOR, button, 8, 4);
+  MoveDisplayObjectToObject(&editor->RULE_CURSOR, button, 8, 4);
   switch (editor->state.current) {
   case EDITOR_OBJECT_RULE:
     if (!empty) {
-      MemberCallbackRecord c = target_0220b5e0[99];
+      MemberCallbackRecord c = gMicrogameEditorCallbacks[99];
       c.encodedThisAdjustment -= 112;
       PositionEditorPanel_02204278(editor, c);
     } else
@@ -87,7 +88,7 @@ extern "C" void SelectEditorRecordSlot(MicrogameEditor *editor,
     break;
   case EDITOR_WIN_GROUP:
     if (!empty) {
-      MemberCallbackRecord c = target_0220b5e0[98];
+      MemberCallbackRecord c = gMicrogameEditorCallbacks[98];
       c.encodedThisAdjustment -= 112;
       PositionEditorPanel_02204278(editor, c);
     } else

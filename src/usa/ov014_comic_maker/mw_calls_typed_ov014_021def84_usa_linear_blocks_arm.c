@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSceneAnimCallbackPos_021def84 ov014_021def84_usa_linear_blocks
 #define PlayMotionWithCallback target_0200ee5c_a539956157

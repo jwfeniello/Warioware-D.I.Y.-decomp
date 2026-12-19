@@ -9,7 +9,7 @@ extern "C" int CountObtainedRowItems(SaveRecord *save, int kind, int row) {
   int count = 0;
   for (int i = 0; i < SAVE_ITEM_ROW; ++i) {
     u8 status = save->itemStatus[kind][row * SAVE_ITEM_ROW + i];
-    if (status && status != ITEM_DONE)
+    if (status && status != ITEM_ARRIVED)
       ++count;
   }
   return count;

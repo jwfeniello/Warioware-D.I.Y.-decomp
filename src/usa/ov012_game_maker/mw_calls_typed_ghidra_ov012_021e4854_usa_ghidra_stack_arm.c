@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectMakerImportObject ov012_021e4854_usa_ghidra_stack
 #define SetMotionReverse target_0200ee2c
 #define UpdateMakerImportObjectButton target_021e9488
 #define PlaySoundEffect target_02005ba4
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define LoadObjectPreviewFrames target_021e7208
 #define LayoutMakerAnimationPreviews target_021e896c
 /* NAMES END */
@@ -15,7 +14,7 @@ typedef unsigned char u8;
 extern int gMakerObject;
 void PlaySoundEffect(void *sound, int effect);
 void SetMotionReverse(void *control, int active);
-void MoveSpriteToObjectPos(void *sprite, void *target, int, int);
+void MoveDisplayObjectToObject(void *sprite, void *target, int, int);
 void LoadObjectPreviewFrames(MicrogameMaker *scene);
 void LayoutMakerAnimationPreviews(MicrogameMaker *scene, int object, int);
 void UpdateMakerImportObjectButton(MicrogameMaker *scene);
@@ -32,7 +31,7 @@ void SelectMakerImportObject(MicrogameMaker *scene, MakerWidget *object)
   }
   PlaySoundEffect(scene->sound, MAKER_SOUND_SELECT);
   scene->importWidgets[IMPORT_CURSOR].id = object->id;
-  MoveSpriteToObjectPos(&scene->importWidgets[IMPORT_CURSOR], object, 8, 4);
+  MoveDisplayObjectToObject(&scene->importWidgets[IMPORT_CURSOR], object, 8, 4);
   gMakerObject = (u32)object->id;
   LoadObjectPreviewFrames(scene);
   LayoutMakerAnimationPreviews(scene, gMakerObject, 0);

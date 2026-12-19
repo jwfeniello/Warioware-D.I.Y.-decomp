@@ -1,56 +1,53 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetScriptObjectMessage main_0204bdcc_usa_ast
+#define ScriptCmdWindowMessage main_0204bdcc_usa_ast
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetMessageWindowText target_02043ae4
-#define ResolveScriptVariableOperandS32 target_0204ce94
+#define ReadScriptS32 target_0204ce94
 #define DynamicCast target_020b6384
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/event_script.h"
 
-extern M2C_UNK gMessageBank;
-extern s32 GetMessageString();
-extern s32 SetMessageWindowText();
-extern s32 ResolveScriptVariableOperandS32();
-extern s32 DynamicCast();
-extern s32 target_020c0544;
-extern s32 target_020c165c;
-extern u32 target_021cc99c;
+#define SCRIPT_NO_MESSAGE (-1)
+extern int gMessageBank;
+extern int GetMessageString();
+extern int SetMessageWindowText();
+extern int ReadScriptS32();
+extern int DynamicCast();
+extern int gTypeInfoCDisplayObject;
+extern int gTypeInfoIMenuBase;
+extern unsigned int gScriptOperands;
 
-s32 GetScriptObjectMessage(void **arg0)
+/* Script command 0x46 (SCRIPT_OP_WINDOW_MESSAGE): types message operand 0
+ * in the scene's message window and waits until its text ended; -1 does
+ * nothing. The shop's demos speak this way. Returns 0, or 1 when the
+ * processor is not in a menu screen. The code after the last return is
+ * kept: without it the compiler arranges the function differently. */
+int ScriptCmdWindowMessage(EventProc *proc)
 {
-  s32 sp0;
-  s32 *var_r4;
-  var_r4 = *((s32 **) (((u8 *) arg0) + 8));
-  if (var_r4 != 0)
-  {
-    var_r4 = (s32 *) DynamicCast(var_r4, &target_020c0544, &target_020c165c, -1);
-  }
-  if (var_r4 == 0)
-  {
-    return 1;
-  }
-  sp0 = 0;
-  ResolveScriptVariableOperandS32(arg0, &sp0, &target_021cc99c);
-  if (sp0 != (-1))
-  {
-    if ((*((u8 *) (((u8 *) arg0) + 0xD5))) == 0)
-    {
-      *((u8 *) (((u8 *) arg0) + 0xD5)) = 1U;
-      SetMessageWindowText((s32) (((void *) var_r4) + 0x23E8), (s32) GetMessageString((s32) (&gMessageBank), sp0));
-    }
-    if ((((u32) ((*((u8 *) (((u8 *) var_r4) + 0x24B4))) << 0x1D)) >> 0x1F) == 0)
-    {
-      return 0;
-    }
-  }
-  *((u8 *) (((u8 *) arg0) + 0xD5)) = 0U;
-  return 0;
-  return 0;
-  *((u8 *) (((u8 *) arg0) + 0xD5)) = 0U;
-}
+    int message;
+    SceneBase *scene;
 
+    scene = proc->list.parent;
+    if (scene != 0) {
+        scene = (SceneBase *)DynamicCast(scene, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, DYNAMIC_CAST_NO_HINT);
+    }
+    if (scene == 0) {
+        return 1;
+    }
+    message = 0;
+    ReadScriptS32(proc, &message, &gScriptOperands);
+    if (message != SCRIPT_NO_MESSAGE) {
+        if (proc->waiting == 0) {
+            proc->waiting = 1;
+            SetMessageWindowText((int)MESSAGE_WINDOW_OF(scene), (int)GetMessageString((int)&gMessageBank, message));
+        }
+        if (MESSAGE_WINDOW_BITS(MESSAGE_WINDOW_OF(scene))->done == 0) {
+            return 0;
+        }
+    }
+    proc->waiting = 0;
+    return 0;
+    return 0;
+    proc->waiting = 0;
+}

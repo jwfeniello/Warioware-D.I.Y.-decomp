@@ -1,179 +1,166 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NineVoltStage_StartSessionIntro ov025_021eeacc_usa_StartScoreDisplayTracks
-#define gPlayTempo target_020c0b70
-#define _s32_div_f target_020b3f68
 #define PushShownMotionKeyframe target_0200d75c
 #define SetControlVisibility target_0200ea20
-#define SetSpriteAnimationIndex target_0200aa2c
 #define AddDisplayChild target_02010eb0
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadPaletteFromBuffer target_02007b0c
+#define SetSpriteAnimationIndex target_0200aa2c
 #define ClearMotion target_0200d814
 #define SetSpriteAnimParams target_020118bc
-#define gPlayHighScores target_021a2c6c
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFromBuffer target_02007b0c
+#define gPalettes target_021a0a6c
 #define CopyTilemapRectangle target_0200906c
 #define PushAnimationKeyframe target_0200d7bc
-#define PlaySoundEffectAlt target_02005bb0
+#define UpdateSpriteImageMatrix target_0200a90c
+#define StopSoundEffect target_02005bb0
 #define PlaySoundIfEnabled target_02005b84
+#define gPlayHighScores target_021a2c6c
+#define _s32_div_f target_020b3f68
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
-#define UpdateSpriteImageMatrix target_0200a90c
-#define gScreens target_020c94f4
-#define LoadSceneSpriteTiles target_021ef5d0
-#define SetAnimationIfChanged target_0200aa6c
-#define LoadCuedSpriteTrackTiles target_021ef734
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/nine_volt_stage.h"
+
 extern "C" {
-extern u8 gScreens[], gPalettes[], target_021f098c[];
-extern int gPlayTempo;
-int GetSpriteShapeSizeIndex(int), _s32_div_f(int, int);
-void LoadPaletteFromBuffer(void *, void *, int), LoadSceneSpriteTiles(void *),
-    SetControlVisibility(void *, int), SetAnimationIfChanged(void *, int),
-    ClearMotion(void *),
-    PushShownMotionKeyframe(void *, unsigned short, short, short, short, int);
-}
-typedef unsigned short u16;
-extern "C" {
-void SetSpriteAnimationIndex(void *, int),
-    PushAnimationKeyframe(void *, u16, int, int, int, int, int, int),
-    LoadCuedSpriteTrackTiles(void *), PlaySoundEffectAlt(void *, int),
-    PlaySoundIfEnabled(void *, int);
-}
-extern "C" {
-extern u16 *gPlayHighScores;
-extern u8 gMainBg1[], gSubBg1[], target_021f0a4c[];
-void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int),
-    SetSpriteAnimParams(void *, int, int, int), AddDisplayChild(void *, void *),
-    UpdateSpriteImageMatrix(void *);
+void SetControlVisibility(StageSprite *sprite, int visible);
+int _s32_div_f(int, int);
+void ClearMotion(WidgetMotion *motion);
+void PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, short animation, short x,
+                             short y, int curve);
+void PushAnimationKeyframe(WidgetMotion *motion, unsigned short time, int animation, int x, int y,
+                           int curve, int flags, int sound);
+void SetSpriteAnimParams(StageSprite *sprite, int cells, int animations, int firstTile);
+void AddDisplayChild(PlayList *list, StageSprite *sprite);
+void UpdateSpriteImageMatrix(SpriteImage *image);
+int GetPaletteIndexForTarget(int target);
+void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
+void CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
+                          int sourceX, int sourceY);
+void SetSpriteAnimationIndex(SpriteImage *image, int animation);
+void StopSoundEffect(unsigned char *player, int fadeFrames);
+void PlaySoundIfEnabled(unsigned char *player, int sound);
 }
 
-extern "C" void NineVoltStage_StartSessionIntro(u8 *scene) {
-  int offset;
+/* Not byte-matched yet. */
+/* onSessionStart (slot 74): the intro before a session starts over: the
+ * second half of NineVoltStage_IsIntroDone, at the title board. The
+ * skateboard rolls in, 9-Volt runs after it and leaps on; "GAME START!!", the
+ * best score after "TOP-", and the lives filling up from "x00" to "x04". */
+extern "C" void NineVoltStage_StartSessionIntro(NineVoltStage *stage) {
   int i;
   int n;
-  u16 score;
-  u16 value;
-  u8 *row;
-  u8 *digits;
+  unsigned short score;
+  unsigned short best;
+  StageSprite *digits;
 
-  (*(int *)(scene + 0x44FDC)) = 0;
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
-                  target_021f098c, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
-                  target_021f098c, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
-                  target_021f0a4c, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes),
-                  target_021f0a4c, 0);
-  CopyTilemapRectangle(gMainBg1, 0, 0, 0x40U, 0x18U, scene + 0x42380, 0, 0);
-  CopyTilemapRectangle(gSubBg1, 0, 0, 0x40U, 0x18U, scene + 0x423E4, 0, 0);
-  (*(short *)(scene + 0x42EE0)) = 0;
-  (*(short *)(scene + 0x42EE2)) = 0;
-  ClearMotion(scene + 0x42EF0);
-  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0, gPlayTempo), -1,
-                  -0x20, -0x20, 0);
-  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x1590, gPlayTempo),
-                  1, -0x16, 0x7F, 1);
-  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x27D8, gPlayTempo),
-                  1, 0x70, 0x7F, 1);
-  PushAnimationKeyframe(scene + 0x42EF0,
-                  (u16)_s32_div_f(0x2850, gPlayTempo), 2, 0x6E, 0x7D,
-                  4U, 1U, 0x117);
-  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x2EE0, gPlayTempo),
-                  2, 0x73, 0x45, 4);
-  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x3138, gPlayTempo),
-                  2, 0x73, 0x45, 2);
-  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x35E8, gPlayTempo),
-                  2, 0x78, 0x7D, 2);
-  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x3660, gPlayTempo),
-                  4, 0x78, 0x7D, 2);
-  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x3F48, gPlayTempo),
-                  4, 0x78, 0x7D, 2);
-  PushShownMotionKeyframe((scene + 0x42EF0), _s32_div_f(0x3FC0, gPlayTempo),
-                  5, 0x78, 0x7D, 2);
-  (*(u8 *)(scene + 0x42EF8)) = (u8)((*(u8 *)(scene + 0x42EF8)) & ~2);
-  SetControlVisibility(scene + 0x42ECC, 1);
-  (*(short *)(scene + 0x434A0)) = 0;
-  (*(short *)(scene + 0x434A2)) = 0;
-  ClearMotion(scene + 0x434B0);
-  PushShownMotionKeyframe((scene + 0x434B0), _s32_div_f(0, gPlayTempo), 0,
-                  -0x16, 0x7D, 4);
-  PushShownMotionKeyframe((scene + 0x434B0), _s32_div_f(0xE10, gPlayTempo), 0,
-                  0x78, 0x7D, 0);
-  PushShownMotionKeyframe((scene + 0x434B0), _s32_div_f(0x3660, gPlayTempo),
-                  -1, -0x20, -0x20, 0);
-  (*(u8 *)(scene + 0x434B8)) = (u8)((*(u8 *)(scene + 0x434B8)) & ~2);
-  SetControlVisibility(scene + 0x4348C, 1);
-  ClearMotion(scene + 0x43900);
-  SetSpriteAnimationIndex(scene + 0x439A4, 0x11);
-  (*(short *)(scene + 0x438F0)) = 0x80;
-  (*(short *)(scene + 0x438F2)) = 0x3C;
-  UpdateSpriteImageMatrix(scene + 0x439A4);
-  SetControlVisibility(scene + 0x438DC, 1);
+  stage->scroll = 0;
+  LoadPaletteFromBuffer(&gPalettes[GetPaletteIndexForTarget(STAGE_MAIN_BG)], gNineVoltStreetPalette, 0);
+  LoadPaletteFromBuffer(&gPalettes[GetPaletteIndexForTarget(STAGE_SUB_BG)], gNineVoltStreetPalette, 0);
+  LoadPaletteFromBuffer(&gPalettes[GetPaletteIndexForTarget(STAGE_MAIN_OBJ)], gNineVoltObjPalette, 0);
+  LoadPaletteFromBuffer(&gPalettes[GetPaletteIndexForTarget(STAGE_SUB_OBJ)], gNineVoltObjPalette, 0);
+  CopyTilemapRectangle(&gMainBg1, 0, 0, 64, 24, &stage->introMain[NINE_VOLT_INTRO_TITLE], 0, 0);
+  CopyTilemapRectangle(&gSubBg1, 0, 0, 64, 24, &stage->introSub[NINE_VOLT_INTRO_TITLE], 0, 0);
+  stage->nineVolt.x = 0;
+  stage->nineVolt.y = 0;
+  ClearMotion(&stage->nineVolt.motion);
+  PushShownMotionKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(0), NINE_VOLT_ANIM_KEEP,
+                          -32, -32, MOTION_CURVE_HOLD);
+  PushShownMotionKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(46), NINE_VOLT_ANIM_RUN,
+                          -22, 127, MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(85), NINE_VOLT_ANIM_RUN,
+                          112, 127, MOTION_CURVE_LINEAR);
+  PushAnimationKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(86), NINE_VOLT_ANIM_LEAP, 110,
+                        125, MOTION_CURVE_EASE_OUT, MOTION_KEY_SHOWN, NINE_VOLT_SOUND_JUMP);
+  PushShownMotionKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(100), NINE_VOLT_ANIM_LEAP,
+                          115, 69, MOTION_CURVE_EASE_OUT);
+  PushShownMotionKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(105), NINE_VOLT_ANIM_LEAP,
+                          115, 69, MOTION_CURVE_EASE_IN);
+  PushShownMotionKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(115), NINE_VOLT_ANIM_LEAP,
+                          120, 125, MOTION_CURVE_EASE_IN);
+  PushShownMotionKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(116), NINE_VOLT_ANIM_RIDE,
+                          120, 125, MOTION_CURVE_EASE_IN);
+  PushShownMotionKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(135), NINE_VOLT_ANIM_RIDE,
+                          120, 125, MOTION_CURVE_EASE_IN);
+  PushShownMotionKeyframe(&stage->nineVolt.motion, NINE_VOLT_TICKS_CALL(136), NINE_VOLT_ANIM_PUSH,
+                          120, 125, MOTION_CURVE_EASE_IN);
+  stage->nineVolt.motion.control.loop = 0;
+  SetControlVisibility(&stage->nineVolt, 1);
+  stage->board.x = 0;
+  stage->board.y = 0;
+  ClearMotion(&stage->board.motion);
+  PushShownMotionKeyframe(&stage->board.motion, NINE_VOLT_TICKS_CALL(0), NINE_VOLT_ANIM_BOARD, -22,
+                          125, MOTION_CURVE_EASE_OUT);
+  PushShownMotionKeyframe(&stage->board.motion, NINE_VOLT_TICKS_CALL(30), NINE_VOLT_ANIM_BOARD, 120,
+                          125, MOTION_CURVE_HOLD);
+  PushShownMotionKeyframe(&stage->board.motion, NINE_VOLT_TICKS_CALL(116), NINE_VOLT_ANIM_KEEP, -32,
+                          -32, MOTION_CURVE_HOLD);
+  stage->board.motion.control.loop = 0;
+  SetControlVisibility(&stage->board, 1);
+  ClearMotion(&stage->message.motion);
+  SetSpriteAnimationIndex(stage->message.image, NINE_VOLT_ANIM_GAME_START);
+  stage->message.x = 128;
+  stage->message.y = 60;
+  UpdateSpriteImageMatrix(stage->message.image);
+  SetControlVisibility(&stage->message, 1);
   n = 0;
   if (gPlayHighScores != 0) {
-    value = *gPlayHighScores;
+    best = *gPlayHighScores;
   } else {
-    value = 0;
+    best = 0;
   }
-  score = value;
-  digits = scene + 0x43E9C;
+  score = best;
+  digits = stage->topScoreDigits;
   do {
-    offset = n * 0x170;
-    SetSpriteAnimParams(digits + offset, (*(int *)(scene + 0x422F4)),
-                    (*(int *)(scene + 0x422F8)), 0);
-    row = scene + offset;
-    (*(short *)(row + 0x44008)) = 0x18;
-    (*(short *)(row + 0x43EB0)) = (short)((n * 8) + 0x8E);
-    (*(short *)(row + 0x43EB2)) = 0x5C;
-    SetControlVisibility(digits + offset, 1);
+    SetSpriteAnimParams(&digits[n], stage->mainSprites.cells, stage->mainSprites.animations, 0);
+    stage->topScoreDigits[n].target = STAGE_MAIN_OBJ;
+    stage->topScoreDigits[n].x = (short)((n * 8) + 142);
+    stage->topScoreDigits[n].y = 92;
+    SetControlVisibility(&digits[n], 1);
     n += 1;
-  } while (n < 3);
-  SetSpriteAnimationIndex(scene + 0x43f64, (short)(score / 100 % 10 + 22));
-  SetSpriteAnimationIndex(scene + 0x440d4, (short)(score / 10 % 10 + 22));
-  SetSpriteAnimationIndex(scene + 0x44244, (short)(score % 10 + 22));
-  ClearMotion(scene + 0x43D50);
-  SetSpriteAnimationIndex(scene + 0x43DF4, 0x15);
-  (*(short *)(scene + 0x43D40)) = 0x200;
-  (*(short *)(scene + 0x43D42)) = 0x63;
-  SetControlVisibility(scene + 0x43D2C, 1);
-  SetSpriteAnimParams(scene + 0x42D5C, (*(int *)(scene + 0x42304)),
-                  (*(int *)(scene + 0x42308)), 0);
-  (*(short *)(scene + 0x42EC8)) = 0x28;
-  SetSpriteAnimationIndex(scene + 0x42E24, 0x21);
-  (*(short *)(scene + 0x42D70)) = 0x78;
-  (*(short *)(scene + 0x42D72)) = 0x14;
-  SetControlVisibility(scene + 0x42D5C, 1);
-  SetSpriteAnimParams(scene + 0x43A4C, (*(int *)(scene + 0x42304)),
-                  (*(int *)(scene + 0x42308)), 0);
-  (*(short *)(scene + 0x43BB8)) = 0x28;
-  SetSpriteAnimationIndex(scene + 0x43B14, 0x16);
-  (*(short *)(scene + 0x43A60)) = 0x30;
-  (*(short *)(scene + 0x43A62)) = 0x14;
-  SetControlVisibility(scene + 0x43A4C, 1);
-  SetSpriteAnimParams(scene + 0x43BBC, (*(int *)(scene + 0x42304)),
-                  (*(int *)(scene + 0x42308)), 0);
-  (*(short *)(scene + 0x43D28)) = 0x28;
-  SetSpriteAnimationIndex(scene + 0x43C84, 0x17);
-  (*(short *)(scene + 0x43BD0)) = 0x60;
-  (*(short *)(scene + 0x43BD2)) = 0x15;
-  SetControlVisibility(scene + 0x43BBC, 1);
-  AddDisplayChild(scene + 0x262c, scene + 0x438dc);
-  AddDisplayChild(scene + 0x262c, scene + 0x42ecc);
-  AddDisplayChild(scene + 0x262c, scene + 0x4348c);
-  AddDisplayChild(scene + 0x262c, scene + 0x43d2c);
+  } while (n < NINE_VOLT_DIGITS);
+  SetSpriteAnimationIndex(stage->topScoreDigits[0].image,
+                          (short)(score / 100 % 10 + NINE_VOLT_ANIM_SMALL_DIGIT));
+  SetSpriteAnimationIndex(stage->topScoreDigits[1].image,
+                          (short)(score / 10 % 10 + NINE_VOLT_ANIM_SMALL_DIGIT));
+  SetSpriteAnimationIndex(stage->topScoreDigits[2].image,
+                          (short)(score % 10 + NINE_VOLT_ANIM_SMALL_DIGIT));
+  ClearMotion(&stage->goSign.motion);
+  SetSpriteAnimationIndex(stage->goSign.image, NINE_VOLT_SUB_GO);
+  stage->goSign.x = 512;
+  stage->goSign.y = 99;
+  SetControlVisibility(&stage->goSign, 1);
+  SetSpriteAnimParams(&stage->livesLabel, stage->subSprites.cells, stage->subSprites.animations, 0);
+  stage->livesLabel.target = STAGE_SUB_OBJ;
+  SetSpriteAnimationIndex(stage->livesLabel.image, NINE_VOLT_SUB_LIVES_FILL);
+  stage->livesLabel.x = 120;
+  stage->livesLabel.y = 20;
+  SetControlVisibility(&stage->livesLabel, 1);
+  SetSpriteAnimParams(&stage->nameLabel, stage->subSprites.cells, stage->subSprites.animations, 0);
+  stage->nameLabel.target = STAGE_SUB_OBJ;
+  SetSpriteAnimationIndex(stage->nameLabel.image, NINE_VOLT_SUB_NAME);
+  stage->nameLabel.x = 48;
+  stage->nameLabel.y = 20;
+  SetControlVisibility(&stage->nameLabel, 1);
+  SetSpriteAnimParams(&stage->livesIcon, stage->subSprites.cells, stage->subSprites.animations, 0);
+  stage->livesIcon.target = STAGE_SUB_OBJ;
+  SetSpriteAnimationIndex(stage->livesIcon.image, NINE_VOLT_SUB_HELMET);
+  stage->livesIcon.x = 96;
+  stage->livesIcon.y = 21;
+  SetControlVisibility(&stage->livesIcon, 1);
+  AddDisplayChild(&stage->play.list262C, &stage->message);
+  AddDisplayChild(&stage->play.list262C, &stage->nineVolt);
+  AddDisplayChild(&stage->play.list262C, &stage->board);
+  AddDisplayChild(&stage->play.list262C, &stage->goSign);
   i = 0;
   do {
-    AddDisplayChild(scene + 0x262c, scene + 0x43e9c + i * 368);
+    AddDisplayChild(&stage->play.list262C, &stage->topScoreDigits[i]);
     i += 1;
-  } while (i < 3);
-  AddDisplayChild(scene + 0x262c, scene + 0x42d5c);
-  AddDisplayChild(scene + 0x262c, scene + 0x43a4c);
-  AddDisplayChild(scene + 0x262c, scene + 0x43bbc);
-  (*(signed char *)(scene + 0x44FE1)) = 1;
-  (*(signed char *)(scene + 0x44FF8)) = 0;
-  PlaySoundEffectAlt(scene + 0x411c8, 16);
-  PlaySoundIfEnabled((scene + 0x411C8), 0x1EE);
+  } while (i < NINE_VOLT_DIGITS);
+  AddDisplayChild(&stage->play.list262C, &stage->livesLabel);
+  AddDisplayChild(&stage->play.list262C, &stage->nameLabel);
+  AddDisplayChild(&stage->play.list262C, &stage->livesIcon);
+  stage->firstRound = 1;
+  stage->skateSoundPlayed = 0;
+  StopSoundEffect(stage->play.music, 16);
+  PlaySoundIfEnabled(stage->play.music, NINE_VOLT_MUSIC_BRIDGE);
 }

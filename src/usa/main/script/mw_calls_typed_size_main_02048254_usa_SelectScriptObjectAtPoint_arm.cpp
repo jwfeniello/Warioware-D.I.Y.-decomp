@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectScriptObjectAtPoint main_02048254_usa_SelectScriptObjectAtPoint
-#define ResolveScriptVariableOperandS16 target_0204c84c
+#define ScriptCmdHoldControl main_02048254_usa_SelectScriptObjectAtPoint
+#define ReadScriptS16 target_0204c84c
 #define SetControlVisibility target_0200ea20
-#define ClearScriptObjectSlot target_0204ca2c
+#define ReleaseScriptSlot target_0204ca2c
 #define ReadScriptBoolean target_0204c52c
-#define ResolveScriptVariableOperandS32 target_0204ce94
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define gScriptCommand target_021cc998
+#define ReadScriptS32 target_0204ce94
+#define ReadScriptU8 target_0204c6d4
 /* NAMES END */
 #include "generated/script_command.h"
 struct SlotFlags {
@@ -16,20 +17,20 @@ struct ObjectFlags {
   u8 first : 1, inactive : 1;
 };
 extern "C" {
-short ResolveScriptVariableOperandS16(u8 *, short *, const void *);
-void SetControlVisibility(u8 *, int), ClearScriptObjectSlot(u8 *, int);
+short ReadScriptS16(u8 *, short *, const void *);
+void SetControlVisibility(u8 *, int), ReleaseScriptSlot(u8 *, int);
 }
 typedef u8 *(*Lookup)(u8 *, int, int);
 
-extern "C" int SelectScriptObjectAtPoint(u8 *script) {
-  u8 *command = (u8 *)&target_021cc998;
+extern "C" int ScriptCmdHoldControl(u8 *script) {
+  u8 *command = (u8 *)&gScriptCommand;
   int slot = 0;
   short x = 0, y = 0;
   u8 id = 0, active = 0, wait = 0;
-  ResolveScriptVariableOperandS32(script, &slot, command + 4);
-  ResolveScriptVariableOperandS16(script, &x, command + 12);
-  ResolveScriptVariableOperandS16(script, &y, command + 20);
-  ResolveScriptVariableOperandU8(script, &id, command + 28);
+  ReadScriptS32(script, &slot, command + 4);
+  ReadScriptS16(script, &x, command + 12);
+  ReadScriptS16(script, &y, command + 20);
+  ReadScriptU8(script, &id, command + 28);
   ReadScriptBoolean(script, &active, command + 36);
   ReadScriptBoolean(script, &wait, command + 44);
   if (slot < 0 || slot >= 4)
@@ -52,7 +53,7 @@ extern "C" int SelectScriptObjectAtPoint(u8 *script) {
   u8 *found = (*(Lookup **)scene)[15](scene, x, y);
   SetControlVisibility(script, 1);
   if (found && !(*(SlotFlags *)(script + 0x12d + slot * 8)).locked) {
-    ClearScriptObjectSlot(script, slot);
+    ReleaseScriptSlot(script, slot);
     (*(u8 **)(script + slot * 8 + 0x128)) = found;
     (script + slot * 8)[0x12c] = id;
     (*(SlotFlags *)(script + 0x12d + slot * 8)).active = active;

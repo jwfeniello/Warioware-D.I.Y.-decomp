@@ -5,268 +5,266 @@
 #define SetAnimationIfChanged target_0200aa6c
 #define CopyTilemapRectangle target_0200906c
 #define LoadTileResourceAt target_02008fac
-#define StartInterpolationReversed target_0200c558
-#define gMainBg1 target_021a0ae4
-#define gPalettes target_021a0a6c
-#define SetSecondarySceneFrame target_021eb1f8
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadPaletteFromBuffer target_02007b0c
 #define gScreens target_020c94f4
-#define gSubBg1 target_021a0b34
+#define StartInterpolationReversed target_0200c558
+#define LoadPaletteFromBuffer target_02007b0c
+#define gMainBg1 target_021a0ae4
 #define LinearInterpolate target_0200c4b8
 #define _s32_div_f target_020b3f68
-#define SetPrimarySceneFrame target_021eb180
 #define FillTilemapRange target_02008e20
 #define PlaySoundIfEnabled target_02005b84
+#define JimmyTStage_ShowTopFrame target_021eb1f8
+#define GetPaletteIndexForTarget target_02007eb0
+#define JimmyTStage_ShowBottomFrame target_021eb180
+#define gSubBg1 target_021a0b34
 /* NAMES END */
-typedef unsigned char u8;
-typedef signed short s16;
-typedef signed int s32;
-
-struct StepEntry { s32 limit; s32 a; s32 b; };
+#include "wwdiy/jimmy_t_stage.h"
 
 extern "C" {
-extern s32 gScreens[];
-extern u8 target_021a0af8[];
-extern u8 gMainBg1[];
-extern u8 target_021a0b48[];
-extern u8 gSubBg1[];
-extern u8 gPalettes[];
-extern u8 target_021ed7f0[];
-extern StepEntry target_021eb6b8[];
-void SetControlVisibility(void *, s32);
-void SetAnimationIfChanged(void *, s32);
-s32 StartInterpolationReversed(s32, s32, s32, s32, s32);
-s32 LinearInterpolate(s32, s32, s32, s32, s32);
-s32 _s32_div_f(s32, s32);
-void QueueCanvasToVram(void *, s32, s32);
-void LoadTileResourceAt(void *, s32, void *);
-void CopyTilemapRectangle(void *, s32, s32, s32, s32, void *, s32, s32);
-void SetPrimarySceneFrame(u8 *, s32);
-void SetSecondarySceneFrame(u8 *, s32, s32, s32);
-void FillTilemapRange(void *, s32);
-s32 GetSpriteShapeSizeIndex(s32);
-void LoadPaletteFromBuffer(void *, void *, s32);
-void PlaySoundIfEnabled(void *, s32);
+extern u8 gJimmyTPalette[];
+extern JimmyTStep gJimmyTSessionIntroSteps[];
+void SetControlVisibility(StageSprite *, int);
+void SetAnimationIfChanged(SpriteImage *, int);
+int StartInterpolationReversed(int, int, int, int, int);
+int LinearInterpolate(int, int, int, int, int);
+int _s32_div_f(int, int);
+void QueueCanvasToVram(CanvasSurface *, int, int);
+void LoadTileResourceAt(BgLayer *, int, Tilemap *);
+void CopyTilemapRectangle(BgLayer *, int, int, int, int, Tilemap *, int, int);
+void FillTilemapRange(BgLayer *, int);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFromBuffer(PaletteBuffer *, void *, int);
+void PlaySoundIfEnabled(u8 *, int);
 }
 
-#define G(o) (gScreens[(o) / 4])
-#define W(o) (*(s32 *)(base + (o)))
-#define H(o) (*(s16 *)(base + (o)))
-#define P(o) ((void *)(base + (o)))
+/* A BG's vertical scroll. */
+#define BOTTOM_SCROLL_Y(bg) gStageDisplay.main.scroll[bg][1]
+#define TOP_SCROLL_Y(bg) gStageDisplay.sub.scroll[bg][1]
 
-extern "C" s32 JimmyTStage_IsIntroDone(u8 *base, s32 time)
+/* Hook introDone: the stage's opening film. "Are You Ready?": Jimmy's
+ * face, then the man in a coat, then a leg, the hem of the coat and a hand
+ * (probably he throws the coat off), each fading to black at its end;
+ * his silhouette and spotlights scroll in, the lights flash while the logo
+ * "Jimmy's Aerobics" rises on the bottom screen; then the same as the
+ * session intro: the life notes appear and he dances. Done at 900 ticks. */
+extern "C" int JimmyTStage_IsIntroDone(JimmyTStage *stage, int time)
 {
-    s32 t;
-    s32 sel;
-    s32 mode;
-    s32 i;
-    s32 d;
-    s32 arg;
-    s32 q;
-    s32 v;
-    s32 off;
-    t = time >> 12;
-    off = 0;
-    mode = 0x16;
+    int tick;
+    int top;
+    int bottomFadeLayers;
+    int i;
+    int elapsed;
+    int bottom;
+    int rows;
+    int logoY;
+    int brightness;
+    tick = STAGE_TICKS(time);
+    brightness = 0;
+    bottomFadeLayers = STAGE_LAYER_BG1 | STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
 
-    switch (W(0x442d0)) {
-    case 0:
-        if (t > 0x3e) {
-            off = -((t - 0x3e) * 2);
-            SetControlVisibility(P(0x44160), 1);
+    /* The current step. The words are not faded (OBJ is left out). */
+    switch (stage->introStep) {
+    case JIMMY_INTRO_STEP_FACE:
+        if (tick > 62) {
+            brightness = -((tick - 62) * 2);
+            SetControlVisibility(&stage->introWords, 1);
         }
-        if (t >= 0x51)
-            SetAnimationIfChanged(P(0x44228), 7);
-        mode = 6;
+        if (tick >= 81)
+            SetAnimationIfChanged(&stage->introWords.image, JIMMY_SEQUENCE_ARE + 1);
+        bottomFadeLayers = STAGE_LAYER_BG1 | STAGE_LAYER_BG2;
         break;
-    case 1:
-        if (t > 0xb6) {
-            d = t - 0xb6;
-            off = -(d * 2);
-            if (d <= 8) {
-                G(0xc8) = 8 - d;
-                G(0x1f0) = 8 - d;
+    case JIMMY_INTRO_STEP_COAT:
+        if (tick > 182) {
+            elapsed = tick - 182;
+            brightness = -(elapsed * 2);
+            if (elapsed <= 8) {
+                BOTTOM_SCROLL_Y(2) = 8 - elapsed;
+                TOP_SCROLL_Y(2) = 8 - elapsed;
             }
         }
-        if (t >= 0xc9) {
-            SetAnimationIfChanged(P(0x44228), 9);
-        } else if (t > 0xb6) {
-            SetAnimationIfChanged(P(0x44228), 8);
-            H(0x44174) = 0x80;
-            H(0x44176) = 0x64;
-            SetControlVisibility(P(0x44160), 1);
+        if (tick >= 201) {
+            SetAnimationIfChanged(&stage->introWords.image, JIMMY_SEQUENCE_YOU + 1);
+        } else if (tick > 182) {
+            SetAnimationIfChanged(&stage->introWords.image, JIMMY_SEQUENCE_YOU);
+            stage->introWords.x = 128;
+            stage->introWords.y = 100;
+            SetControlVisibility(&stage->introWords, 1);
         }
-        mode = 6;
+        bottomFadeLayers = STAGE_LAYER_BG1 | STAGE_LAYER_BG2;
         break;
-    case 2:
-        if (t > 0x12e) {
-            d = t - 0x12e;
-            off = -(d * 2);
-            if (d <= 8)
-                G(0x1f0) = d * 2;
+    case JIMMY_INTRO_STEP_LEG:
+        if (tick > 302) {
+            elapsed = tick - 302;
+            brightness = -(elapsed * 2);
+            if (elapsed <= 8)
+                TOP_SCROLL_Y(2) = elapsed * 2;
         }
-        if (t >= 0x141) {
-            SetAnimationIfChanged(P(0x44228), 0xb);
-        } else if (t > 0x12e) {
-            SetAnimationIfChanged(P(0x44228), 0xa);
-            H(0x44174) = 0x7c;
-            H(0x44176) = 0x4b;
-            SetControlVisibility(P(0x44160), 1);
+        if (tick >= 321) {
+            SetAnimationIfChanged(&stage->introWords.image, JIMMY_SEQUENCE_READY + 1);
+        } else if (tick > 302) {
+            SetAnimationIfChanged(&stage->introWords.image, JIMMY_SEQUENCE_READY);
+            stage->introWords.x = 124;
+            stage->introWords.y = 75;
+            SetControlVisibility(&stage->introWords, 1);
         }
-        mode = 6;
+        bottomFadeLayers = STAGE_LAYER_BG1 | STAGE_LAYER_BG2;
         break;
-    case 3:
-        G(0xc0) = StartInterpolationReversed(t, 0x169, 0x1a4, 0, 0x20);
-        G(0x1e8) = StartInterpolationReversed(t, 0x169, 0x1a4, 0, 0x20);
-        G(0xc8) = StartInterpolationReversed(t, 0x169, 0x1a4, 0x28, 0);
-        G(0x1f0) = StartInterpolationReversed(t, 0x169, 0x1a4, 0x28, 0);
+    case JIMMY_INTRO_STEP_SILHOUETTE:
+        BOTTOM_SCROLL_Y(1) = StartInterpolationReversed(tick, 361, 420, 0, 32);
+        TOP_SCROLL_Y(1) = StartInterpolationReversed(tick, 361, 420, 0, 32);
+        BOTTOM_SCROLL_Y(2) = StartInterpolationReversed(tick, 361, 420, 40, 0);
+        TOP_SCROLL_Y(2) = StartInterpolationReversed(tick, 361, 420, 40, 0);
         break;
-    case 4:
-        if (_s32_div_f(t - 1, 10) % 2 != 0) {
-            QueueCanvasToVram(P(0x42384), 0x16, 0);
-            LoadTileResourceAt(target_021a0af8, 0, P(0x42528));
+    case JIMMY_INTRO_STEP_LOGO:
+        if (_s32_div_f(tick - 1, 10) % 2 != 0) {
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_LEGS_B], STAGE_BOTTOM_BG | 2, 0);
+            LoadTileResourceAt(&gMainBg2, 0, &stage->introTilemaps[JIMMY_INTRO_LEGS_B]);
         } else {
-            QueueCanvasToVram(P(0x4235c), 0x16, 0);
-            LoadTileResourceAt(target_021a0af8, 0, P(0x42514));
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_LEGS_A], STAGE_BOTTOM_BG | 2, 0);
+            LoadTileResourceAt(&gMainBg2, 0, &stage->introTilemaps[JIMMY_INTRO_LEGS_A]);
         }
-        if (t >= 0x1eb && t <= 0x21c) {
-            W(0x442d4) = LinearInterpolate(t, 0x1eb, 0x21c, 0xc0000, 0);
-            G(0x10) |= 2;
-            v = W(0x442d4) >> 12;
-            q = v / 8;
-            CopyTilemapRectangle(gMainBg1, 0, (s16)q, 0x20, (s16)(0x19 - q), P(0x425b4), 0, 0);
-            G(0xc0) = (-v) % 8;
+        /* The logo comes up from the bottom edge: whole rows by copying the
+         * tilemap lower, the rest by scrolling. */
+        if (tick >= 491 && tick <= 540) {
+            stage->introLogoY = LinearInterpolate(tick, 491, 540, 192 << 12, 0);
+            gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG1;
+            logoY = stage->introLogoY >> 12;
+            rows = logoY / 8;
+            CopyTilemapRectangle(&gMainBg1, 0, (short)rows, 32, (short)(25 - rows),
+                                 &stage->introTilemaps[JIMMY_INTRO_LOGO], 0, 0);
+            BOTTOM_SCROLL_Y(1) = (-logoY) % 8;
         }
         break;
-    case 5: {
-        arg = 0;
-        sel = 0;
+    case JIMMY_INTRO_STEP_SESSION: {
+        bottom = 0;
+        top = 0;
         for (i = 0; i < 9; i++) {
-            if (t - 0x294 <= target_021eb6b8[i].limit) {
-                arg = target_021eb6b8[i].a;
-                sel = target_021eb6b8[i].b;
+            if (tick - JIMMY_INTRO_LOGO_END <= gJimmyTSessionIntroSteps[i].end) {
+                bottom = gJimmyTSessionIntroSteps[i].bottom;
+                top = gJimmyTSessionIntroSteps[i].top;
                 break;
             }
         }
-        SetPrimarySceneFrame(base, arg);
-        if (t <= 0x30c) {
-            SetSecondarySceneFrame(base, sel, 0, 1);
-            if (t > 0x294) {
-                SetAnimationIfChanged(P(0x4369c), 0xe);
-                SetControlVisibility(P(0x435d4), 1);
+        JimmyTStage_ShowBottomFrame(stage, bottom);
+        if (tick <= JIMMY_INTRO_LOGO_END + 120) {
+            JimmyTStage_ShowTopFrame(stage, top, 0, 1);
+            if (tick > JIMMY_INTRO_LOGO_END) {
+                SetAnimationIfChanged(&stage->lifeNotes[3].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+                SetControlVisibility(&stage->lifeNotes[3], 1);
             }
-            if (t > 0x2b2) {
-                SetAnimationIfChanged(P(0x4352c), 0xe);
-                SetControlVisibility(P(0x43464), 1);
+            if (tick > JIMMY_INTRO_LOGO_END + 30) {
+                SetAnimationIfChanged(&stage->lifeNotes[2].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+                SetControlVisibility(&stage->lifeNotes[2], 1);
             }
-            if (t > 0x2d0) {
-                SetAnimationIfChanged(P(0x433bc), 0xe);
-                SetControlVisibility(P(0x432f4), 1);
+            if (tick > JIMMY_INTRO_LOGO_END + 60) {
+                SetAnimationIfChanged(&stage->lifeNotes[1].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+                SetControlVisibility(&stage->lifeNotes[1], 1);
             }
-            if (t > 0x2ee) {
-                SetAnimationIfChanged(P(0x4324c), 0xe);
-                SetControlVisibility(P(0x43184), 1);
+            if (tick > JIMMY_INTRO_LOGO_END + 90) {
+                SetAnimationIfChanged(&stage->lifeNotes[0].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+                SetControlVisibility(&stage->lifeNotes[0], 1);
             }
         } else {
-            SetSecondarySceneFrame(base, sel, 1, 1);
+            JimmyTStage_ShowTopFrame(stage, top, 1, 1);
         }
         break;
     }
     }
 
-    switch (W(0x442d0)) {
-    case 0:
-        if (t >= 0x78) {
-            W(0x442d0) = 1;
-            QueueCanvasToVram(P(0x4244c), 0x16, 0);
-            CopyTilemapRectangle(target_021a0af8, 0, 0, 0x20, 0x19, P(0x4258c), 0, 0x20);
-            QueueCanvasToVram(P(0x4244c), 0x26, 0);
-            CopyTilemapRectangle(target_021a0b48, 0, 0, 0x20, 0x19, P(0x4258c), 0, 0);
-            G(0xc8) = 8;
-            G(0x1f0) = 8;
-            SetControlVisibility(P(0x44160), 0);
+    /* On to the next step: load its pictures. The tall ones are split, the
+     * upper half on the top screen. */
+    switch (stage->introStep) {
+    case JIMMY_INTRO_STEP_FACE:
+        if (tick >= JIMMY_INTRO_FACE_END) {
+            stage->introStep = JIMMY_INTRO_STEP_COAT;
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_COAT], STAGE_BOTTOM_BG | 2, 0);
+            CopyTilemapRectangle(&gMainBg2, 0, 0, 32, 25, &stage->introTilemaps[JIMMY_INTRO_COAT], 0, 32);
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_COAT], STAGE_TOP_BG | 2, 0);
+            CopyTilemapRectangle(&gSubBg2, 0, 0, 32, 25, &stage->introTilemaps[JIMMY_INTRO_COAT], 0, 0);
+            BOTTOM_SCROLL_Y(2) = 8;
+            TOP_SCROLL_Y(2) = 8;
+            SetControlVisibility(&stage->introWords, 0);
         }
         break;
-    case 1:
-        if (t >= 0xf0) {
-            W(0x442d0) = 2;
-            QueueCanvasToVram(P(0x42334), 0x16, 0);
-            LoadTileResourceAt(target_021a0af8, 0, P(0x42500));
-            QueueCanvasToVram(P(0x42474), 0x26, 0);
-            LoadTileResourceAt(target_021a0b48, 0, P(0x425a0));
-            G(0xc8) = 0;
-            G(0x1f0) = 0;
-            SetControlVisibility(P(0x43ff0), 1);
-            SetControlVisibility(P(0x44160), 0);
+    case JIMMY_INTRO_STEP_COAT:
+        if (tick >= JIMMY_INTRO_COAT_END) {
+            stage->introStep = JIMMY_INTRO_STEP_LEG;
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_LEG], STAGE_BOTTOM_BG | 2, 0);
+            LoadTileResourceAt(&gMainBg2, 0, &stage->introTilemaps[JIMMY_INTRO_LEG]);
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_COAT_TAIL], STAGE_TOP_BG | 2, 0);
+            LoadTileResourceAt(&gSubBg2, 0, &stage->introTilemaps[JIMMY_INTRO_COAT_TAIL]);
+            BOTTOM_SCROLL_Y(2) = 0;
+            TOP_SCROLL_Y(2) = 0;
+            SetControlVisibility(&stage->introHand, 1);
+            SetControlVisibility(&stage->introWords, 0);
         }
         break;
-    case 2:
-        if (t >= 0x168) {
-            W(0x442d0) = 3;
-            QueueCanvasToVram(P(0x423fc), 0x15, 0);
-            CopyTilemapRectangle(gMainBg1, 0, 0, 0x20, 0x1c, P(0x42564), 0, 0x20);
-            QueueCanvasToVram(P(0x423fc), 0x25, 0);
-            CopyTilemapRectangle(gSubBg1, 0, 0, 0x20, 0x1c, P(0x42564), 0, 0);
-            QueueCanvasToVram(P(0x42424), 0x16, 0);
-            CopyTilemapRectangle(target_021a0af8, 0, 0, 0x20, 0x1c, P(0x42578), 0, 0x20);
-            QueueCanvasToVram(P(0x42424), 0x26, 0);
-            CopyTilemapRectangle(target_021a0b48, 0, 0, 0x20, 0x1c, P(0x42578), 0, 0);
-            G(0x10) |= 2;
-            G(0x138) |= 2;
-            G(0xc0) = 0;
-            G(0x1e8) = 0;
-            G(0xc8) = 0x28;
-            G(0x1f0) = 0x28;
-            SetControlVisibility(P(0x43ff0), 0);
-            SetControlVisibility(P(0x44160), 0);
+    case JIMMY_INTRO_STEP_LEG:
+        if (tick >= JIMMY_INTRO_LEG_END) {
+            stage->introStep = JIMMY_INTRO_STEP_SILHOUETTE;
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_SILHOUETTE], STAGE_BOTTOM_BG | 1, 0);
+            CopyTilemapRectangle(&gMainBg1, 0, 0, 32, 28, &stage->introTilemaps[JIMMY_INTRO_SILHOUETTE], 0, 32);
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_SILHOUETTE], STAGE_TOP_BG | 1, 0);
+            CopyTilemapRectangle(&gSubBg1, 0, 0, 32, 28, &stage->introTilemaps[JIMMY_INTRO_SILHOUETTE], 0, 0);
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_LIGHTS], STAGE_BOTTOM_BG | 2, 0);
+            CopyTilemapRectangle(&gMainBg2, 0, 0, 32, 28, &stage->introTilemaps[JIMMY_INTRO_LIGHTS], 0, 32);
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_LIGHTS], STAGE_TOP_BG | 2, 0);
+            CopyTilemapRectangle(&gSubBg2, 0, 0, 32, 28, &stage->introTilemaps[JIMMY_INTRO_LIGHTS], 0, 0);
+            gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG1;
+            gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG1;
+            BOTTOM_SCROLL_Y(1) = 0;
+            TOP_SCROLL_Y(1) = 0;
+            BOTTOM_SCROLL_Y(2) = 40;
+            TOP_SCROLL_Y(2) = 40;
+            SetControlVisibility(&stage->introHand, 0);
+            SetControlVisibility(&stage->introWords, 0);
         }
         break;
-    case 3:
-        if (t >= 0x1a4) {
-            W(0x442d0) = 4;
-            QueueCanvasToVram(P(0x4235c), 0x16, 0);
-            LoadTileResourceAt(target_021a0af8, 0, P(0x42514));
-            QueueCanvasToVram(P(0x423d4), 0x26, 0);
-            LoadTileResourceAt(target_021a0b48, 0, P(0x42550));
-            QueueCanvasToVram(P(0x4249c), 0x15, 0);
-            FillTilemapRange(gMainBg1, 0);
-            W(0x442d4) = 0xc0000;
-            G(0x10) &= ~2;
-            G(0x138) &= ~2;
-            G(0xc0) = 0;
-            G(0x1e8) = 0;
-            G(0xc8) = 0;
-            G(0x1f0) = 0;
+    case JIMMY_INTRO_STEP_SILHOUETTE:
+        if (tick >= JIMMY_INTRO_SILHOUETTE_END) {
+            stage->introStep = JIMMY_INTRO_STEP_LOGO;
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_LEGS_A], STAGE_BOTTOM_BG | 2, 0);
+            LoadTileResourceAt(&gMainBg2, 0, &stage->introTilemaps[JIMMY_INTRO_LEGS_A]);
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_AFRO], STAGE_TOP_BG | 2, 0);
+            LoadTileResourceAt(&gSubBg2, 0, &stage->introTilemaps[JIMMY_INTRO_AFRO]);
+            QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_LOGO], STAGE_BOTTOM_BG | 1, 0);
+            FillTilemapRange(&gMainBg1, 0);
+            stage->introLogoY = 192 << 12;
+            gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG1;
+            gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG1;
+            BOTTOM_SCROLL_Y(1) = 0;
+            TOP_SCROLL_Y(1) = 0;
+            BOTTOM_SCROLL_Y(2) = 0;
+            TOP_SCROLL_Y(2) = 0;
         }
         break;
-    case 4:
-        if (t >= 0x294) {
-            W(0x442d0) = 5;
-            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x14), target_021ed7f0, 0);
-            LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(0x24), target_021ed7f0, 0);
-            G(0xc0) = 0;
-            G(0x1e8) = 0;
-            G(0xc8) = 0;
-            G(0x1f0) = 0;
-            G(0x10) &= ~2;
-            G(0x138) &= ~2;
-            PlaySoundIfEnabled(P(0x411c8), 0x180);
+    case JIMMY_INTRO_STEP_LOGO:
+        if (tick >= JIMMY_INTRO_LOGO_END) {
+            stage->introStep = JIMMY_INTRO_STEP_SESSION;
+            LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_BG), gJimmyTPalette, 0);
+            LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_BG), gJimmyTPalette, 0);
+            BOTTOM_SCROLL_Y(1) = 0;
+            TOP_SCROLL_Y(1) = 0;
+            BOTTOM_SCROLL_Y(2) = 0;
+            TOP_SCROLL_Y(2) = 0;
+            gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG1;
+            gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG1;
+            PlaySoundIfEnabled(stage->play.music, JIMMY_MUSIC_SESSION_INTRO);
         }
         break;
-    case 5:
+    case JIMMY_INTRO_STEP_SESSION:
         break;
     }
 
-    if (off > 0)
-        off = 0;
-    if (off < -16)
-        off = -16;
-    G(0x118) = 2;
-    G(0x11c) = mode;
-    G(0x12c) = off;
-    G(0x240) = 2;
-    G(0x244) = 0x16;
-    G(0x254) = off;
-    return t >= 0x384;
+    if (brightness > 0)
+        brightness = 0;
+    if (brightness < STAGE_BLACK)
+        brightness = STAGE_BLACK;
+    gStageDisplay.main.blendMode = DISPLAY_BLEND_BRIGHTNESS;
+    gStageDisplay.main.blend[STAGE_BLEND_TOP_LAYERS] = bottomFadeLayers;
+    gStageDisplay.main.blend[STAGE_BLEND_BRIGHTNESS] = brightness;
+    gStageDisplay.sub.blendMode = DISPLAY_BLEND_BRIGHTNESS;
+    gStageDisplay.sub.blend[STAGE_BLEND_TOP_LAYERS] = STAGE_LAYER_BG1 | STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
+    gStageDisplay.sub.blend[STAGE_BLEND_BRIGHTNESS] = brightness;
+    return tick >= JIMMY_INTRO_END;
 }

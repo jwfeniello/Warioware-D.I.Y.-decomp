@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenSavingWindow ov013_021e1544_usa_OpenSceneActionPrompt
-#define GetScenePromptConfig target_0203a2dc
+#define StartSaveJob target_0203a2dc
 #define PickSavingMessage target_021e20ac
 #define ShowPromptPlain target_020386ec
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -17,11 +17,11 @@ extern u8 target_0219f010[];
 extern SceneCallback gRecordHomeHandlers[];
 int PickSavingMessage(RecordHome *);
 void ShowPromptPlain(u8 *, MenuPromptSprite *, MemberCallbackRecord),
-    SetSpriteAnimationIndex(u8 *, int), GetScenePromptConfig(MenuPromptSprite *, int),
+    SetSpriteAnimationIndex(u8 *, int), StartSaveJob(MenuPromptSprite *, int),
     PlaySoundEffect(MusicSound *, int);
 }
 
-/* The saving window's style, passed to GetScenePromptConfig (meaning not
+/* The saving window's style, passed to StartSaveJob (meaning not
  * known). */
 #define SAVING_WINDOW_STYLE 9
 
@@ -35,7 +35,7 @@ extern "C" void OpenSavingWindow(RecordHome *home) {
                    HOME_PROMPT_OPEN_SOUND, HOME_PROMPT_CLOSE_SOUND, HOME_PROMPT_PADDING);
   ShowPromptPlain((u8 *)home, &home->savingWindow, gNoCallback);
   SetSpriteAnimationIndex(home->savingWindow.sprite.image, HOME_SAVING_ANIMATION);
-  GetScenePromptConfig(&home->savingWindow, SAVING_WINDOW_STYLE);
+  StartSaveJob(&home->savingWindow, SAVING_WINDOW_STYLE);
   SceneCallback onDone = gRecordHomeHandlers[HOME_HANDLER_SAVED];
   onDone.adjust -= SCENE_CALLBACK_ADJUST;
   home->savingWindow.sprite.done = onDone;

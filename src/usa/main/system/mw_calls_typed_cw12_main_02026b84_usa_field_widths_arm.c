@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TurnScreensOffForLid main_02026b84_usa_field_widths
 #define RetryCardOperation target_020076b4
 #define PM_GetBackLight target_0209bc84
 #define PM_SetLCDPower target_0209c234
 #define gBackupDevice target_0219f920
-#define ForwardLidCall_02006238 target_02006238
+#define StopAllSequences target_02006238
 /* NAMES END */
 #include "wwdiy/scene_manager.h"
 
@@ -19,7 +18,7 @@ extern int target_0209bb10();
 extern int PM_GetBackLight();
 extern int PM_SetLCDPower();
 extern unsigned char gBackupDevice[];
-extern void ForwardLidCall_02006238();
+extern void StopAllSequences();
 extern void target_0208fd44();
 
 /* Turns the screens off without sleeping (powerOffOnClose or blankOnClose
@@ -35,7 +34,7 @@ void TurnScreensOffForLid(LidState *lid)
 
   RetryCardOperation(gBackupDevice);
   if (lid->muteSound) {
-    ForwardLidCall_02006238(&gSound, 1);
+    StopAllSequences(&gSound, 1);
   }
   if (PM_GetBackLight(&topOn, &bottomOn) == 0) {
     lid->topBacklight = topOn == 1;

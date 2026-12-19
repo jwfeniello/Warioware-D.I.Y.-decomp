@@ -344,7 +344,7 @@ background as a BG. Its vtable fills the `Display` slots:
 | 2 | `InitMicrogameDisplay` | numbers the sprites, loads `Menu/Misc` `BNorm.NCLR` and `BNega.NCLR`, makes the 24 x 16-tile background canvas and its BG, allocates the 0x8000-byte object tile buffer |
 | 3 | `ResetMicrogameDisplay` | ends every effect (`StopMicrogameDisplayEffects`) |
 | 4 | `AnimateSceneChildSprites` (not matched) | ends the effects, then sends the particles from the top of the screen to the bottom (bottom to top with `flipY`) at random x |
-| 5, 6 | `ResetMicrogameObjectTimers`, `ShowControlIfPresent` | pause and resume: hide or show the particles (5 also clears the shake) |
+| 5, 6 | `PauseMicrogameDisplay`, `ResumeMicrogameDisplay` | pause and resume: hide or show the particles (5 also clears the shake) |
 | 7 | `SetMicrogameDisplayTempo` | the particle step = value * 0x1000 / 120: *probably* the tempo; no caller found |
 | 8 | `UpdateSceneFlashAndShake` | `tick`: runs the flash and the shake |
 | 9 | `DrawMicrogameDisplayBackground` | draws the background BG, mirrored by `flipX` / `flipY` |
@@ -371,7 +371,7 @@ The play area is drawn at (32, 32) on the screen.
 | `0x10D8` / `0x10DC` | `flashTime`, `shakeTime` | effects 0 and 1 |
 | `0x10E0` | `particles` | a widget list; effect 2 |
 | `0x10E4` | `frozen` | effect 3 |
-| `0x10EC` | `background` | a `CanvasSurface` at the start of a larger image object, filled from `GAME_BACKGROUND` (`WriteTileRegionIfLoaded`) |
+| `0x10EC` | `background` | a `CanvasSurface` at the start of a larger image object, filled from `GAME_BACKGROUND` (`LoadMicrogameDisplayBackground`) |
 | `0x116C` | `backgroundLayer` | the BG that shows it |
 | `0x1178` | `objectTiles` | 0x8000 bytes, the art blocks in OBJ tile order, sent to OBJ VRAM `0x18000` (`0x020343AC`) |
 | `0x117C` | `extraOams` | added per object by `CountMicrogameObjectOams`; 0 at construction (*meaning unsure*) |
@@ -459,7 +459,7 @@ widget list, vtable `data_020C19F8`) and a virtual base after the object's
 end (vtable `data_020C1A68` for a plain `SceneBase`). `receiver` (`+0x154`)
 points at the control; every scene callback runs on it.
 
-`DeleteSceneBase` and `DestructSceneBase` are
+`DeleteMenuBase` and `DestructSceneBase` are
 its deleting and base-object destructors; `DestroySceneWidgetResources`
 frees what it loaded.
 
@@ -479,7 +479,7 @@ stored copy has the adjustment lowered by 0x70 = 2 * 0x38, which turns
 | --- | --- | --- |
 | `0x0010` | `manager` | *probably* the scene manager (`SetSceneDirtyFlag` in ov019 and ov020) |
 | `0x0038` | `control` | `SceneList` (0xD8); flags at `+0x58` (ov020's `controlFlags`) |
-| `0x0110` | `sprites` | heap blocks and results of `LoadAndRegisterPaletteFile` / `LoadAndRegisterTextureFile`: the prompt buttons' sprites |
+| `0x0110` | `sprites` | heap blocks and results of `LoadCellBankFile` / `LoadAnimationBankFile`: the prompt buttons' sprites |
 | `0x0120` | `sounds[2]` | sound handles; [0] plays the prompt sounds |
 | `0x0130`-`0x0136` | `promptX`, `promptY`, `promptWidth`, `promptHeight` | the window in tiles (`SetCircleWindow`, `DrawTiledWindow`) |
 | `0x0138`-`0x013E` | `textX`, `textY`, `textWidth`, `textHeight` | the text area (`NNS_G2dMapScrToCharText`) |
@@ -631,7 +631,7 @@ tables of the pause menu (`021E7A94`) and the score panel (`021E790C`).
 | 18 | `QuitPlaySession` | quit: music fade, screen fade (`+0xD564`), then entry 1 |
 | 1, 13 | `LeavePlayScene` | leave the scene: flags the scene manager (`+0x10`, `SetSceneDirtyFlag`), stops the sounds, marks the set's menu entry cleared, writes a dirty save |
 | 12 | `0200FC40` | not seen in use |
-| 22 | `SetAnimation2` | animation 2 on `widgets7114[0]`; not seen in use |
+| 22 | `SetAnimation2` | animation 2 on `openingPictures[0]`; not seen in use |
 
 ### Time and speed
 
@@ -684,8 +684,8 @@ centred.
 runs the selector of `gPlaySet` (`data_021A2C78`); the selector picks the
 next game (`rounds.selectedKind` / `selectedId`, loaded by
 `LoadPlayRoundGame`) and sets `speedUp` / `boss`. An entry's kind is the
-save group `LoadSaveRecordToBuffer` loads from: 0 the save's game slots
-(`SaveRecord.groupSlots[0][id]`, tested with `GetSaveRecordTableEntry`), 1
+save group `LoadWholeCreation` loads from: 0 the save's game slots
+(`SaveRecord.groupSlots[0][id]`, tested with `GetShelfSlotEntry`), 1
 the built-in games (0-89, 18 per set; 90-94 the boss games). Every
 selector refills its list when the round number reaches a multiple of the
 count and shuffles it (`ShuffleIndexes`, Fisher-Yates on the ITCM
@@ -805,7 +805,7 @@ for a shown round button). `PlayList` (0xD8): `timer` `+0x0C`, `receiver` /
 | `0x0010` | `manager` | passed to `SetSceneDirtyFlag` when the scene ends (*probably* the scene manager, as in other scenes) |
 | `0x0038` | `control` | the second base class; every `receiver` points here; slots 3, 8, 9 called by scene slots 5, 9 and `ShutdownSceneThread` |
 | `0x0058` | `controlFlags` | bit 7 set by the button handlers, cleared by `RestartPlaySession` and on resume (*probably* locks input) |
-| `0x24C8` | `sprites[4]` | four file pairs loaded by the init: heap blocks (freed by `ShutdownSceneThread`) and the results of `LoadAndRegisterPaletteFile` / `LoadAndRegisterTextureFile`, which widgets get in `SetSpriteAnimParams`: [0] the scene's widgets, [1] text (the command text; its first value goes to every `BuildTextGlyphs`), [2] `widgets7114`, [3] the round buttons (not in mode 7) |
+| `0x24C8` | `sprites[4]` | four file pairs loaded by the init: heap blocks (freed by `ShutdownSceneThread`) and the results of `LoadCellBankFile` / `LoadAnimationBankFile`, which widgets get in `SetSpriteAnimParams`: [0] the scene's widgets, [1] text (the command text; its first value goes to every `BuildTextGlyphs`), [2] `openingPictures`, [3] the round buttons (not in mode 7) |
 | `0x2508` | `surfaces[4]` | `CanvasSurface`s; `surfaces[2]` is the BG canvas sent to both screens, `surfaces[3]` the main OBJ one |
 | `0x25A8` | `resources[6]` | [0] and [1] the BG and OBJ palettes (`LoadPaletteResourceAt`) |
 | `0x2704` | `stepList` | see "The step machine"; also draws the display's 15 objects, `widget27DC`, the countdown and the command text |
@@ -816,8 +816,8 @@ for a shown round button). `PlayList` (0xD8): `timer` `+0x0C`, `receiver` /
 | `0x6684` / `0x675C` | `pauseMenu`, `pauseMenuItems[3]` | see "Pause" |
 | `0x6BAC` | `gameOverPanel` | shown when a session with lives ends |
 | `0x6C84` / `0x6D5C` | `scorePanel`, `scoreButtons[2]` | the score panel with labels 2-11 and the retry and quit buttons |
-| `0x703C` / `0x7114` | `list703C`, `widgets7114[5]` | the set modes' list (round buttons); hidden while paused |
-| `0xBE04` | `roundButtons[8]` | copies of `buttons7844` shown at random x by `StartPlayRound` in some sets (`ShowsRoundButtons`) |
+| `0x703C` / `0x7114` | `openingList`, `openingPictures[5]` | the set modes' list (round buttons); hidden while paused |
+| `0xBE04` | `roundButtons[8]` | copies of `cartridges` shown at random x by `StartPlayRound` in some sets (`ShowsRoundButtons`) |
 | `0xC9A4` | `labels[12]` | the game's title (8, 24) and subtitle (248, 176) (data `+0x1C`, `+0x48`, cut at `+0x34` / `+0x5A`), the score panel texts; `highlighted` set for the headings, label 7, the score and the matching high score row |
 | `0xD3F4` | `pauseButton` | see "Pause" |
 | `0xD564` | `fade` | the closing fade, its `done` callback and sound |
@@ -830,7 +830,7 @@ for a shown round button). `PlayList` (0xD8): `timer` `+0x0C`, `receiver` /
 | `0x411E4` / `0x411E8` | `time`, `previousTime` | scene clock |
 | `0x411F4`-`0x4120C` | `lives`, `gamesPlayed`, `level`, `playLength`, `newHighScore`, `gamesInLevel` | above |
 | `0x41204` | `paletteCycleTime` | `UpdatePlayPaletteCycle` adds the frame time and shows colour row (ticks / 4) % 3 of `data_ov020_021E761C` in OBJ palette entries 245-248 |
-| `0x41210` | `roundButtonCount` | how many of `buttons7844` `StartPlayRound` shuffles |
+| `0x41210` | `roundButtonCount` | how many of `cartridges` `StartPlayRound` shuffles |
 | `0x41218` / `0x41224` | `fontLarge`, `fontSmall` | `BuildTextGlyphs` arguments for 32 and 16 px text (*probably* fonts) |
 | `0x4122C` | `thread` | the scene's thread, ended by `ShutdownSceneThread`, woken on pause |
 
@@ -849,9 +849,9 @@ goes through (proposed `gBackupDevice`).
 (`enum SaveKind`): 0 game, 1 record (song), 2 comic. Evidence:
 `GetSaveBlockOffset` puts kind 0 in 0x10000-byte blocks from 0x120000,
 kind 1 in 0x2000-byte blocks from 0x920000 and kind 2 in 0x3800-byte blocks
-from 0xA20000 (`GetSaveRecordSize`: 0x10000, 0x2000, 0x3800); the built-in
+from 0xA20000 (`GetCreationSize`: 0x10000, 0x2000, 0x3800); the built-in
 files are `G/.../*.GP`, `R/.../*.RP`, `M/.../*.MP`; `0x0202B318` resets kind
-1 work data with `ClearTrackEntryFlags`.
+1 work data with `ResetWorkRecord`.
 
 **Cartridge layout**: two copies of the record at 0 and 0x3000
 (`SaveManager.copyIndex` picks the one written next); eight
@@ -867,14 +867,14 @@ the bank kept in `SaveRecord.blockBank` (`ToggleSaveBlockBank`,
 | `jobStatus`, `techniqueStatus` | `0xA6D`, `0xA94` | the 16 jobs and the dojo's 32 techniques |
 | `groupPairSlots`, `groupSlots`, `extraSlots`, `smallSlots` | `0x6D4`-`0x94F` | slot entries: id + 1 in the low byte, flags `0xE000` placeholder (data still in work buffer 1), `0xC000` built-in Mn file, `0xB000` built-in G/B file |
 | `itemStatus[3][95]` | `0x950` | status of built-in item i of a kind (file `GetBuiltinMnPath(kind, i)`): 0 none, 1 obtained, 3 done; 90 used in 5 rows of 18 |
-| `lessonStepsDone[3][3]` | `0xA8B` | per kind, steps done of the D.I.Y. 101 lessons; `SetSceneRecordProgress` writes it |
+| `lessonStepsDone[3][3]` | `0xA8B` | per kind, steps done of the D.I.Y. 101 lessons; `SetLessonProgress` writes it |
 | `unknown0ab4`-`bestScores` | `0xAB4`-`0x2649` | sales and scores per shelf slot (and per built-in game), swapped with the slots (`SwapGroupSlots`) and cleared with them (`ClearGameSlotTables`) |
 | `stageState[22]` | `0x2A82` | the Game Blender's stages: 0 locked, then 1 or 2 |
 | `stageScores[22][3]` | `0x2A98` | the best three scores per stage, shown 0-999 by `ShowEntryScoreDigits` |
 | `medalState[120]` | `0x2C31` | per medal (text: message 0x39007A + medal); 0 -> 1 by `UpdateMedals`, +2 by `GiveMedalRewards` (+2 more with a reward) |
 | `editTime` | `0x2CB0` | per kind, frames; medals at 1-50 hours (216000 frames each) |
 
-`CreationHeader`: versions `0x11` at `+0` and `+2` (`IsValidArchiveHeader`
+`CreationHeader`: versions `0x11` at `+0` and `+2` (`IsCreationHeaderValid`
 wants both above `0x10`), `packedSize` at `+4` (nonzero for an LZ-packed
 body), magic `"DSMIO_S"` at `+8`, header and body checksums at `+0x10` /
 `+0x14`, `previewSeed` at `+0x18`, kind at `+0xA4`, origin at `+0xA5`, the
@@ -889,7 +889,7 @@ compares them).
 `dirty`, the arguments of the last `LoadCreation`, `loadState`
 (0 idle, 1 async ROM file read, 2 card read thread, 3 worker thread;
 `UpdateSaveLoad` steps it), `writeKind`/`freeId`
-(`SetGroupAndFindUnused`), the two day-check bytes set by `LoadLatestSave`,
+(`FindFreeCreationBlock`), the two day-check bytes set by `LoadLatestSave`,
 `writeRecord` (the creation to write), `pairSlot[3]`, `selection[3]`, an
 `FSFile` at `0x28B58`, an `OSThread` at `0x28BA0` and its 0x1000-byte stack.
 
@@ -926,7 +926,7 @@ runtime decodes. The layout is in [microgame.h](../include/wwdiy/microgame.h)
 | `0xB8FC` | 15 | per-object lock bytes of the graphics editor (docs/graphics_editor.md) | |
 | `0xB95A` | `7 + 2 * 0x114` | the song: a `MusicSong` with two patterns (`GAME_SONG_PATTERNS`); its first byte is `GAME_TIMER_SETTING` | `InitMicrogameArchive`, `InitGameSongPatterns`, `IsGameSongPatternUsed`, `GetMicrogameMusicCell_*` |
 | `0xBB89` | `0x2A30` | packed rules (`SavedRules`), then the win conditions at `0xE5B9` | the rule routines |
-| `0xE5F6` | 15 | `GAME_OBJECT_ORDER`: object numbers, front first | `GetMicrogameObjectSlotOrder`; `CopyMicrogameObjectRules` and `StoreObjectRule` shift it and put the new object first; `ClearObjectRule` removes one |
+| `0xE5F6` | 15 | `GAME_OBJECT_ORDER`: object numbers, front first | `GetObjectInOrder`; `CopyMicrogameObjectRules` and `StoreObjectRule` shift it and put the new object first; `ClearObjectRule` removes one |
 | `0xE605` | 1 | length setting (`enum MicrogameLength`) | see "Timing and length" |
 | `0xE606` | 15 | `GAME_OBJECT_RANK`: each object's place in the order | `RebuildObjectOrder` |
 | `0xE615` | 1 | `GAME_LOCKED`: nonzero makes the ov019 lock checks (`0x022063DC`, `0x02206430`, ...) report locked unless the editor mode is 0 or 1 | |
@@ -1020,7 +1020,7 @@ level `+0xE0`-`+0xE8`.
 | `020C1478` | `gSceneSteps` | the scene base's callback table |
 | `020C94F4` | `gScreens` | two 0x128-byte screen settings (main, sub): `+0x0C` busy (no skip input while set; kept by `InitializeScenePromptControls`), `+0x10` visible layers (DISPCNT bits 8-12: 0x1D in play, 0x10 paused, 0x11 in the set intro), `+0xB4` BG0-3 scroll; `+0x14`, `+0x48`, `+0x60`, `+0x64`, `+0x6C` set to fixed values, meaning unknown |
 | `021A0A38` | `gFont` | the font of the prompt, message bar and sprite texts |
-| `021A0A6C` | `gPalettes` | palette buffers `{?, u16 *colors, ?}`: main BG, main OBJ, sub BG, sub OBJ (`GetSpriteShapeSizeIndex(0x14)` = 0, `(0x24)` = 2), then [4] the main BG extended palette, [5] sub BG and [6] sub OBJ (`LoadSceneExtendedPalettes`). Colour 0 of the BG palettes is the backdrop. Elements 1-3 are linked as `data_021A0A78`, `0A84`, `0A90` |
+| `021A0A6C` | `gPalettes` | palette buffers `{?, u16 *colors, ?}`: main BG, main OBJ, sub BG, sub OBJ (`GetPaletteIndexForTarget(0x14)` = 0, `(0x24)` = 2), then [4] the main BG extended palette, [5] sub BG and [6] sub OBJ (`LoadSceneExtendedPalettes`). Colour 0 of the BG palettes is the backdrop. Elements 1-3 are linked as `data_021A0A78`, `0A84`, `0A90` |
 | `021A0AD0` | `gBgLayers` | eight 0x14-byte BG layers, *probably* main BG0-3 and sub BG0-3: tilemaps (`+0x04` screen data, `+0x0A` / `+0x0C` width and height) with a visible byte `+0x10`, set for 0, 2, 3, 4, 6, 7 (the BGs of mask 0x1D). Elements 1, 2, 4, 5, 6 are linked as `data_021A0AE4` (prompt window), `0AF8`, `0B20`, `0B34`, `0B48` (message bar) |
 | `01FFE200` | `gRandom` | the ITCM `RandomState` seeded at start-up |
 | `021A2D24` / `021CAD24` | `gSaveManager` / `gSaveManagerHigh` | see "Save data" |
@@ -1078,14 +1078,14 @@ The ITCM also holds the NitroSDK `OS_IrqHandler` (`01FFDEDC`) and
   which buttons' press handlers are the `DismissPromptWindow_*` routines
   (the button descriptions `data_020C167C`-`data_020C17FC` are not decoded).
 - Play scene: what modes 0, 4, 5, 7, 9 and 11 are in the game's menus;
-  which slot B overlay goes with which mode; step entries 12 (`0200FC40`)
+  step entries 12 (`0200FC40`)
   and 22 (no user seen); `flag6` (nothing matched sets it); what
   `gPlayRoundRule` is outside the tempo rule (it also indexes the menu
   entry states for the skip check); what `widget27DC`, `widgets2D04` and
-  `widgets7114` show; the meaning of `ScreenSettings` `+0x14`-`+0x6C` and
+  `openingPictures` show; the meaning of `ScreenSettings` `+0x14`-`+0x6C` and
   of `data_ov020_021E763C` (a byte per `SaveManagerHigh.unknown28b54`
   tested in mode 8 by `IsSceneVariantSoundEnabled`, whose result decides
-  whether `GetSceneVariantSoundFlag` reports `runtime.won`).
+  whether `IsPlayedGameWon` reports `runtime.won`).
 - Save data: what item status 2 means; what the table at `0xAB4`
-  was for; what `StartCardWriteThread` does to the copy
+  was for; what `StartBackupClear` does to the copy
   `SwitchSaveCopy` switches to (*probably* clears it).

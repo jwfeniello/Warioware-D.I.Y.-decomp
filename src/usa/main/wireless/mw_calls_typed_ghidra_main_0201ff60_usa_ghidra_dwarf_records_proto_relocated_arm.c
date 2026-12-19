@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleSetGameInfoResult main_0201ff60_usa_ghidra_dwarf_records_proto_relocated
 /* NAMES END */

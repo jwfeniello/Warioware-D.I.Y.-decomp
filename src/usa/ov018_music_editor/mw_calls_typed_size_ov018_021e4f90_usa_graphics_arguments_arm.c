@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowSoundEditorPromptWindow ov018_021e4f90_usa_graphics_arguments
 #define gNoCallback target_020bfc00
@@ -6,7 +5,7 @@
 #define gMessageBank target_021a2760
 #define gEditLock target_021a2c24
 #define SetControlVisibility target_0200ea20
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowSizedPromptChoice2 target_02038a28
 #define SetSoundEditorPanelFlags_021e6f48 target_021e6f48
 #define StopPlaybackAndShowControl target_021e7670
@@ -26,7 +25,7 @@ extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
  * and r3 as well (GetMessageString in the names block). */
 s8 *  GetMessageString(s32 *, s32, s32, s32);
 void SetControlVisibility();
-void ActivateButtonAndPlaySound();
+void ShowButtonStateAndPlaySound();
 void ShowSizedPromptChoice2();
 void SetSoundEditorPanelFlags_021e6f48();
 void StopPlaybackAndShowControl();
@@ -43,7 +42,7 @@ void ShowSoundEditorPromptWindow(NoteEditor *editor, MusicWidget *button) {
     s32 adjust;
     s8 *message;
 
-    ActivateButtonAndPlaySound(editor, button, editor->flag2B778, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, editor->flag2B778, 1, 0);
     editor->callback94 = gNoCallback;
     if (editor->flag2B778 == 0) {
         if (gEditLock == MUSIC_EDIT_LOCKED) {

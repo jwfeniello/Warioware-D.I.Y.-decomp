@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadViewBackgrounds ov002_021e69a8_usa_LoadMenuScreenBackgrounds
 #define LoadScreenTilemap target_02009380
-#define LoadBackgroundDefault target_02007f08
+#define LoadPaletteFileForTarget target_02007f08
 #define QueueCanvasToVram target_01ff87cc
 #define LoadCharacterGraphicsFile target_020088e0
 #define FillTilemapRange target_02008e20
@@ -13,12 +13,12 @@
 #define GetBackgroundLayerIndex target_02009c9c
 #define gFont target_021a0a38
 #define gPalettes target_021a0a6c
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ClearGraphicsVram target_02008154
-#define DmaCopyGraphicsTiles_020084d0 target_020084d0
+#define ClearVramBytes target_020084d0
 #define SetupHelpTextLayer target_02016fe4
-#define LoadMenuBackgroundResources target_02040bd0
-#define LoadMenuScreenResource target_02040c04
+#define LoadCaseCharacters target_02040bd0
+#define LoadCasePalette target_02040c04
 /* NAMES END */
 /* ShopScene.flags2 as bit fields: bit 3 is SHOP_FLAG2_LAST_STAGES
  * (wwdiy/shop.h, which this source does not include: it passes the scene
@@ -68,10 +68,10 @@ extern char gFont[], gPalettes[], gBgLayers[],
     gShopMonitorSmall[];
 void QueueCanvasToVram(unsigned, unsigned, unsigned);
 void QueueCanvasToVramDmaCopy(unsigned, unsigned, unsigned, unsigned, unsigned);
-void LoadTwoResources(unsigned);
-void LoadBackgroundDefault(unsigned, unsigned, unsigned, unsigned);
+void SetRomDirectory(unsigned);
+void LoadPaletteFileForTarget(unsigned, unsigned, unsigned, unsigned);
 void ClearGraphicsVram(unsigned);
-void DmaCopyGraphicsTiles_020084d0(unsigned, unsigned, unsigned);
+void ClearVramBytes(unsigned, unsigned, unsigned);
 void LoadCharacterGraphicsFile(unsigned, unsigned, unsigned, unsigned);
 void FillTilemapRange(unsigned, unsigned);
 void LoadTileResourceAt(unsigned, unsigned, unsigned);
@@ -82,8 +82,8 @@ unsigned GetBackgroundLayerIndex(unsigned);
 void SetupHelpTextLayer(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
 void SetHelpTextAndRestart(unsigned, unsigned);
-void LoadMenuBackgroundResources(unsigned);
-void LoadMenuScreenResource(unsigned);
+void LoadCaseCharacters(unsigned);
+void LoadCasePalette(unsigned);
 }
 
 /* Loads the backgrounds of `view` (enum ShopView; 5-6 the sales boards,
@@ -105,14 +105,14 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
                                                              int mainScreen) {
   unsigned title;
 
-  LoadTwoResources(((unsigned)gShopDirectory));
+  SetRomDirectory(((unsigned)gShopDirectory));
   unsigned palettes = (unsigned)gPalettes;
   unsigned layers = (unsigned)gBgLayers;
   if (subScreen != 0) {
     switch (view) {
 
     case 0:
-      LoadBackgroundDefault(palettes, 0x24, ((unsigned)gShopHomePalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x24, ((unsigned)gShopHomePalette), 0);
       QueueCanvasToVram(scene + 0x2638, 0x24, 0); /* homeImage */
       LoadScreenTilemap(layers + 0x50, gShopHomeBack, 0, 0);
       LoadScreenTilemap(layers + 0x64, gShopBlind, 0, 0);
@@ -120,13 +120,13 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       FillTilemapSequence(layers + 0x8C, 5U, 4, 0xD001U, 0x17U, 0x11U);
       break;
     case 1:
-      LoadBackgroundDefault(palettes, 0x24, ((unsigned)gShopHomePalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x24, ((unsigned)gShopHomePalette), 0);
       QueueCanvasToVram(scene + 0x2638, 0x24, 0);
       LoadScreenTilemap(layers + 0x50, gShopHomeBack, 0, 0);
       break;
     case 2:
     case 3:
-      LoadBackgroundDefault(palettes, 0x24, ((unsigned)gShopBoothTopPalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x24, ((unsigned)gShopBoothTopPalette), 0);
       /* boothTopImages[gShopBooth], logoImage */
       QueueCanvasToVram(((gShopBooth * 0x28) + (scene + 0x24F8)), 0x24, 0);
       QueueCanvasToVram(scene + 0x2660, 0x25, 0);
@@ -137,13 +137,13 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       break;
     case 4:
     case 5:
-      LoadBackgroundDefault(palettes, 0x24, ((unsigned)gShopBoothTopPalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x24, ((unsigned)gShopBoothTopPalette), 0);
       QueueCanvasToVram(((gShopBooth * 0x28) + (scene + 0x24F8)), 0x24, 0);
       LoadScreenTilemap(
           layers + 0x50, (const void *)(*(unsigned *)(((unsigned)gShopBoothTopTilemaps) + (gShopBooth * 4))), 0,
           0);
-      LoadMenuBackgroundResources(scene + 0x12854); /* itemPanel */
-      LoadMenuScreenResource(scene + 0x12854);
+      LoadCaseCharacters(scene + 0x12854); /* itemPanel */
+      LoadCasePalette(scene + 0x12854);
       break;
     case 6:
       /* ShopBackTI.NSCR */
@@ -151,7 +151,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
                       0);
       break;
     case 7:
-      LoadBackgroundDefault(palettes, 0x24, ((unsigned)gShopBoothTopPalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x24, ((unsigned)gShopBoothTopPalette), 0);
       QueueCanvasToVram(scene + 0x24F8, 0x24, 0); /* boothTopImages[0] */
       LoadCharacterGraphicsFile(0x25, ((unsigned)gShopPlateGraphics), 0, 1);
       /* ShopBackTG.NSCR */
@@ -165,7 +165,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
 
     case 0:
     case 1:
-      LoadBackgroundDefault(palettes, 0x14, ((unsigned)gShopHomePalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x14, ((unsigned)gShopHomePalette), 0);
       QueueCanvasToVram(scene + 0x2638, 0x14, 0);
       LoadScreenTilemap(layers, gShopHomeSelect, 0, 0);
       FillTilemapRange(layers + 0x28, 0U);
@@ -173,7 +173,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       return;
     case 2:
     case 3:
-      LoadBackgroundDefault(palettes, 0x14, ((unsigned)gShopHomePalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x14, ((unsigned)gShopHomePalette), 0);
       QueueCanvasToVram(scene + 0x2638, 0x14, 0);
       /* boothImages[gShopBooth] to main BG3 and BG2 */
       QueueCanvasToVramDmaCopy(((gShopBooth * 0x28) + (scene + 0x2598)), 0x17, 0, 0,
@@ -193,7 +193,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       SetHelpTextAndRestart(scene + 0x22E4, 0);
       return;
     case 4:
-      LoadBackgroundDefault(palettes, 0x14, ((unsigned)gShopShelfPalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x14, ((unsigned)gShopShelfPalette), 0);
       LoadCharacterGraphicsFile(
           0x14,
           *(unsigned *)(((unsigned)gShopBoothBackGraphics) + (gShopBooth * 4)), 0,
@@ -205,8 +205,8 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
           0);
       return;
     case 5:
-      LoadBackgroundDefault(palettes, 0x14, ((unsigned)gShopBoardPalette), 0);
-      DmaCopyGraphicsTiles_020084d0(0x17, 0, 0x8000);
+      LoadPaletteFileForTarget(palettes, 0x14, ((unsigned)gShopBoardPalette), 0);
+      ClearVramBytes(0x17, 0, 0x8000);
       /* ShopBBoard.NCGR.P, ShopBoardBack.NSCR */
       LoadCharacterGraphicsFile(0x14, target_021ed24c[0xCC / 4],
                       0, 1);
@@ -219,7 +219,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       SetHelpTextAndRestart(scene + 0x22E4, 0);
       return;
     case 6:
-      LoadBackgroundDefault(palettes, 0x14, ((unsigned)gShopBoardPalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x14, ((unsigned)gShopBoardPalette), 0);
       LoadCharacterGraphicsFile(0x14, target_021ed24c[0xCC / 4],
                       0, 1);
       LoadScreenTilemap(
@@ -228,7 +228,7 @@ extern "C" void LoadViewBackgrounds(unsigned scene,
       SetHelpTextAndRestart(scene + 0x22E4, 0);
       return;
     case 7:
-      LoadBackgroundDefault(palettes, 0x14, ((unsigned)gShopPlayPalette), 0);
+      LoadPaletteFileForTarget(palettes, 0x14, ((unsigned)gShopPlayPalette), 0);
       LoadCharacterGraphicsFile(0x14, ((unsigned)gShopPlayGraphics), 0, 1);
       ClearGraphicsVram(0x17);
       LoadScreenTilemap(layers, gShopMonitorBack, 0, 0);

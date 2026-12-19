@@ -6,15 +6,15 @@
 #define PlayMakerPreviewDrum target_021e9cc0
 #define StartAnimationSimple target_0200d730
 #define QueueCanvasToVramDmaCopy target_01ff87fc
-#define UpdateSceneLayerScroll target_02038cf0
+#define UpdateHelpTextAhead target_02038cf0
 #define SeekTempoTiming target_02034728
 #define PositionSongPreviewCursor target_021e904c
 #define InitTempoTiming target_020346e8
 #define StopSongPreview target_021e2acc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClearMotion target_0200d814
-#define UpdateScrollWithSpeedButton target_02038d04
-#define ScrollBackgroundStep target_02038d8c
+#define ScrollHelpTextWithShoulderKeys target_02038d04
+#define SlideBarTextLayer target_02038d8c
 #define UpdatePromptPaletteCycle target_020378f8
 #define GetSpriteTileNumber target_0200aa84
 #define IncrementCounter target_02039d4c
@@ -30,7 +30,7 @@ typedef signed int s32;
 struct VObj { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(s32); };
 
 extern "C" {
-void UpdateSceneLayerScroll(void *);
+void UpdateHelpTextAhead(void *);
 void SeekTempoTiming(void *, s32);
 void PositionSongPreviewCursor(void *);
 void InitTempoTiming(void *, int);
@@ -42,8 +42,8 @@ void PlayMakerPreviewDrum(void *, int, int);
 void SetSpriteAnimationIndex(void *, int);
 void ClearMotion(void *);
 void StartAnimationSimple(void *, int, int);
-void UpdateScrollWithSpeedButton(void *);
-void ScrollBackgroundStep(void *);
+void ScrollHelpTextWithShoulderKeys(void *);
+void SlideBarTextLayer(void *);
 void UpdatePromptPaletteCycle(void *, int, s32);
 int GetSpriteTileNumber(void *);
 void QueueCanvasToVramDmaCopy(void *, int, u32, int, int);
@@ -73,7 +73,7 @@ extern u8 *MAKER_GAME_SYMBOL;
 extern "C" void UpdateMicrogameMaker(MicrogameMaker *scene) {
   u8 **gp = &MAKER_GAME_SYMBOL;
   int alt = (*gp)[MAKER_GAME_LENGTH] == MAKER_LENGTH_LONG ? 1 : 0;
-  UpdateSceneLayerScroll(scene);
+  UpdateHelpTextAhead(scene);
   if (scene->tabGroup.selected == MAKER_TAB_MUSIC) {
   switch (scene->songState) {
   case SONG_PLAYING: {
@@ -148,8 +148,8 @@ end:
   {
     ((VObj *)&scene->base.control)->v3(FRAME_TIME());
   }
-  UpdateScrollWithSpeedButton(scene);
-  ScrollBackgroundStep(scene);
+  ScrollHelpTextWithShoulderKeys(scene);
+  SlideBarTextLayer(scene);
   UpdatePromptPaletteCycle(scene, 0x20, FRAME_TIME());
   int tile = GetSpriteTileNumber(scene->widgetsE1C4[0].image) << 7;
   /* The palette: bits 14-17 of the control's timer (+0x0C of the control,

@@ -3,14 +3,14 @@
 #define SetControlVisibility target_0200ea20
 #define RunLeftSpeakerCommand target_02045294
 #define RunRightSpeakerCommand target_020454a4
-#define MovePanelObjectByOffset target_0204585c
+#define RunBalloonMoveTag target_0204585c
 #define RunBalloonCommand target_020456c8
-#define ComputeMessageScrollPosition target_02045c58
+#define ResetBalloonPen target_02045c58
 #define UploadSpriteFrame target_02045a08
 #define LoadPaletteFileToBuffer target_02007a6c
-#define LoadTwoResources target_0200136c
-#define FlushPendingStreamIfNeeded target_02044db0
-#define ResetMessageScrollState target_02045c94
+#define SetRomDirectory target_0200136c
+#define StartBalloonTextScroll target_02044db0
+#define CenterSingleBalloonLine target_02045c94
 #define MeasureMessageWidth target_02042fa0
 #define GetAbsoluteY target_0200eeec
 #define LinearInterpolate target_0200c4b8
@@ -41,16 +41,16 @@ extern u8 target_020c21b0[];
 extern u8 target_020c2218[];
 extern s16 target_020b8104[];
 extern u8 target_0219f010[];
-void LoadTwoResources(void *);
-void FlushPendingStreamIfNeeded(TutorialBalloon *);
-void ResetMessageScrollState(TutorialBalloon *);
+void SetRomDirectory(void *);
+void StartBalloonTextScroll(TutorialBalloon *);
+void CenterSingleBalloonLine(TutorialBalloon *);
 void SetControlVisibility(void *, int);
 u32 MeasureMessageWidth(const char *, int);
-void ComputeMessageScrollPosition(TutorialBalloon *);
+void ResetBalloonPen(TutorialBalloon *);
 int RunLeftSpeakerCommand(TutorialBalloon *, int);
 int RunRightSpeakerCommand(TutorialBalloon *, int);
 int RunBalloonCommand(TutorialBalloon *, int);
-void MovePanelObjectByOffset(TutorialBalloon *, void *, MenuMessageCommand *, int, int);
+void RunBalloonMoveTag(TutorialBalloon *, void *, MenuMessageCommand *, int, int);
 void UploadSpriteFrame(TutorialBalloon *, int, int);
 void LoadPaletteFileToBuffer(void *, void *, int, int, int);
 int GetAbsoluteY(void *);
@@ -61,11 +61,11 @@ void PlaySoundEffect(void *, int);
  * speaker commands that finish at once set command->more so that reading
  * goes on in the same frame. */
 void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
-  LoadTwoResources(target_020c21b0);
+  SetRomDirectory(target_020c21b0);
   switch (command->kind) {
   case BALLOON_TAG_CLEAR:
-    FlushPendingStreamIfNeeded(balloon);
-    ResetMessageScrollState(balloon);
+    StartBalloonTextScroll(balloon);
+    CenterSingleBalloonLine(balloon);
     break;
   case BALLOON_TAG_WAIT_PRESS:
     balloon->flags |= 0x10; /* BalloonBits.paused */
@@ -80,7 +80,7 @@ void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
   case BALLOON_TAG_CENTER: {
     /* Centre the text up to the next tag that takes time. */
     u32 width = MeasureMessageWidth(balloon->text.text + balloon->position, 1);
-    ComputeMessageScrollPosition(balloon);
+    ResetBalloonPen(balloon);
     balloon->penStartX -= 2;
     u32 space = balloon->fullWidth * 8 - 0x10;
     if (width < space)
@@ -102,7 +102,7 @@ void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
     break;
   }
   case BALLOON_TAG_MOVE_PANEL:
-    MovePanelObjectByOffset(balloon, &balloon->panel, command, 0, 0);
+    RunBalloonMoveTag(balloon, &balloon->panel, command, 0, 0);
     break;
   case BALLOON_TAG_SPEAKER: {
     /* The old speaker's mouth closes; the new one's frame is shown and its
@@ -114,7 +114,7 @@ void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
       balloon->speaker = speaker;
       UploadSpriteFrame(balloon, speaker & 0xff, balloon->speakerFrames[speaker & 0xff]);
     }
-    ComputeMessageScrollPosition(balloon);
+    ResetBalloonPen(balloon);
     LoadPaletteFileToBuffer(&gSubObjPalette, target_020c2218, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
     LoadPaletteFileToBuffer(&gMainObjPalette, target_020c2218, 0x190, (balloon->speaker << 5) + 0x10, 0xe);
     break;
@@ -130,14 +130,14 @@ void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
       command->more = 1;
     break;
   case BALLOON_TAG_MOVE_LEFT:
-    MovePanelObjectByOffset(balloon, &balloon->leftSpeaker, command, BALLOON_SPEAKER_X, BALLOON_SPEAKER_Y);
+    RunBalloonMoveTag(balloon, &balloon->leftSpeaker, command, BALLOON_SPEAKER_X, BALLOON_SPEAKER_Y);
     break;
   case BALLOON_TAG_RIGHT_SPEAKER:
     if (RunRightSpeakerCommand(balloon, command->value & 0xff))
       command->more = 1;
     break;
   case BALLOON_TAG_MOVE_RIGHT:
-    MovePanelObjectByOffset(balloon, &balloon->rightSpeaker, command, BALLOON_SPEAKER_X, BALLOON_SPEAKER_Y);
+    RunBalloonMoveTag(balloon, &balloon->rightSpeaker, command, BALLOON_SPEAKER_X, BALLOON_SPEAKER_Y);
     break;
   case BALLOON_TAG_BALLOON:
     if (RunBalloonCommand(balloon, command->value & 0xff))
@@ -146,7 +146,7 @@ void RunBalloonTag(TutorialBalloon *balloon, MenuMessageCommand *command) {
   case BALLOON_TAG_MOVE_BALLOON: {
     int y = LinearInterpolate(GetAbsoluteY(&balloon->panel), BALLOON_PANEL_Y_MIN, BALLOON_PANEL_Y_MAX,
                               BALLOON_Y_MIN, BALLOON_Y_MAX);
-    MovePanelObjectByOffset(balloon, &balloon->balloon, command, 0, (s16)y);
+    RunBalloonMoveTag(balloon, &balloon->balloon, command, 0, (s16)y);
     break;
   }
   case BALLOON_TAG_POINTER: {

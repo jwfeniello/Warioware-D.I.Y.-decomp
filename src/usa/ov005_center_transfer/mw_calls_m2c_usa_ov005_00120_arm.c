@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallConfigureTransferCallbacksAndReset ov005_021e7a1c_usa_m2c
 #define StartTransferPromptMode4 ov005_021e79d8_usa_m2c

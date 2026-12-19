@@ -1,27 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_UpdateLostOutro ov022_021ea404_usa_UpdateFrameResources
 #define SetControlVisibility target_0200ea20
-#define SetPrimarySceneFrame target_021eb180
-#define SetSecondarySceneFrame target_021eb1f8
+#define JimmyTStage_ShowBottomFrame target_021eb180
+#define JimmyTStage_ShowTopFrame target_021eb1f8
 /* NAMES END */
-#include "generated/ov022_animation_step.h"
+#include "wwdiy/jimmy_t_stage.h"
 
 extern "C" {
-extern AnimationStep target_021eb9ac[];
-void SetControlVisibility(u8 *, int);
+extern JimmyTStep gJimmyTLostSteps[];
+void SetControlVisibility(StageSprite *, int);
 }
-extern "C" void JimmyTStage_UpdateLostOutro(u8 *scene, int time) {
-  int frame = time >> 12;
-  if (frame > 38)
-    SetControlVisibility(scene + 0x43184 + *(int *)(scene + 0x411f4) * 0x170, 0);
-  int layer, image;
+
+/* Hook updateLostOutro: the lights go out, Jimmy bends down until he looks
+ * at the player upside down between his legs, shaking, and comes up again.
+ * The lost life's note is hidden after tick 38. */
+extern "C" void JimmyTStage_UpdateLostOutro(JimmyTStage *stage, int time) {
+  int tick = STAGE_TICKS(time);
+  if (tick > 38)
+    SetControlVisibility(&stage->lifeNotes[stage->play.lives], 0);
+  int bottom, top;
   for (int i = 0; i < 13; ++i) {
-    if (frame <= target_021eb9ac[i].end) {
-      layer = target_021eb9ac[i].layer;
-      image = target_021eb9ac[i].frame;
+    if (tick <= gJimmyTLostSteps[i].end) {
+      bottom = gJimmyTLostSteps[i].bottom;
+      top = gJimmyTLostSteps[i].top;
       break;
     }
   }
-  SetPrimarySceneFrame(scene, layer);
-  SetSecondarySceneFrame(scene, image, 1, 0);
+  JimmyTStage_ShowBottomFrame(stage, bottom);
+  JimmyTStage_ShowTopFrame(stage, top, 1, 0);
 }

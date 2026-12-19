@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetComicButtonsActive ov028_021df840_usa_ghidra
 #define SetMotionReverse target_0200ee2c

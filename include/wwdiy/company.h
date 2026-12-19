@@ -101,9 +101,9 @@ enum CompanyLessonKind {
 /* jobStates (ReadJobStates) and techniqueStates: from the save's
  * status bytes (3 complete). */
 #define COMPANY_ENTRY_PLAYED 0     /* status set, no saved entry */
-#define COMPANY_ENTRY_SAVED 1      /* status set and GetSaveGroupEntry non-zero */
+#define COMPANY_ENTRY_SAVED 1      /* status set and GetJobSlotEntry non-zero */
 #define COMPANY_ENTRY_LOCKED 2     /* status 0 */
-#define COMPANY_STATUS_COMPLETE 3  /* GetMenuSlotStatePrimary/Secondary */
+#define COMPANY_STATUS_COMPLETE 3  /* GetJobStatus/Secondary */
 
 /* Messages: bank 8, MesgCompanyW.bmg. */
 #define COMPANY_MESSAGE_BANK 8
@@ -264,7 +264,7 @@ typedef BgLayer CompanyTilemap;
 
 /* The speech window the notices open in is a MenuMask (wwdiy/menu_ui.h,
  * ConstructMask): `id` is set when a notice's window closes
- * (func_ov004_021e396c): 4 for notice 4 (the Super MakerMatic 21 opens; the
+ * (FinishCompanyNotice): 4 for notice 4 (the Super MakerMatic 21 opens; the
  * brand keyboard follows), else 0. OnNoticeClosed, its `done`,
  * tests it. */
 
@@ -451,7 +451,7 @@ typedef struct CompanyScene {
      * and one room 9 loads per technique (data_ov004_021ed358). */
     unsigned char palettes[3][0xC];
     CompanyLabels labels;              /* 0x03160 */
-    unsigned char promptSprite[0x3BB8 - 0x3A28]; /* 0x03A28 ConstructPromptSprite */
+    unsigned char promptSprite[0x3BB8 - 0x3A28]; /* 0x03A28 ConstructSavingWindow */
     MenuMask speechWindow;             /* 0x03BB8 the notices */
     Keyboard keyboard;                 /* 0x03FA8 ConstructSceneMenuControls */
     /* 0x0F5F4 the brand typed on the keyboard (GetKeyboardResult in
@@ -539,7 +539,7 @@ COMPANY_FIELD(CompanyScene, zoomDirection, 0x02C34);
 COMPANY_FIELD(CompanyScene, startState, 0x02C38);
 COMPANY_FIELD(CompanyScene, zoomFrames, 0x02C3C);
 COMPANY_FIELD(CompanyScene, spriteFiles, 0x02C40);
-COMPANY_FIELD(CompanyScene, spriteFiles.palette, 0x02C48);
+COMPANY_FIELD(CompanyScene, spriteFiles.cells, 0x02C48);
 COMPANY_FIELD(CompanyScene, lobbyTilemaps, 0x02C50);
 COMPANY_FIELD(CompanyScene, jobTilemaps, 0x02CB4);
 COMPANY_FIELD(CompanyScene, classTilemaps, 0x02D04);
@@ -620,7 +620,7 @@ COMPANY_FIELD(CompanyScene, resourceVtable, 0x23EA4);
  * group 8 by microgame play mode 8 (PlayTechniqueGame). */
 #define COMPANY_SAVE_GROUP_TECHNIQUE_PLAY 8
 #define COMPANY_SAVE_GROUP_TECHNIQUE_EDIT 9
-/* Save group of the jobs (OpenRecordEntry). */
+/* Save group of the jobs (StartCreationLoad). */
 #define COMPANY_SAVE_GROUP_JOBS 6
 
 /* Scene modes requested from here (RequestSceneMode). */

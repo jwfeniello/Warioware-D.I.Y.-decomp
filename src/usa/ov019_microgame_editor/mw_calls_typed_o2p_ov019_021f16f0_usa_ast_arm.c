@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawSelectedObjectName_021f16f0 ov019_021f16f0_usa_ast
 #define IsObjectSlotUsed target_02030964

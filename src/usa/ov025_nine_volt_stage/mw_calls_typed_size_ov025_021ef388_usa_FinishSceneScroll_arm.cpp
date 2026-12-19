@@ -7,44 +7,39 @@
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 /* NAMES END */
+#include "wwdiy/nine_volt_stage.h"
 
-typedef unsigned char u8;
 extern "C" {
-int StartInterpolationReversed(int, int, int, int, int);
-void PlaySoundEffect(u8 *, int);
-struct Display {
-  u8 pad[0xbc];
-  int primary;
-  u8 pad2[0x124];
-  int secondary;
-};
-extern Display gScreens;
-extern u8 gMainBg1[], gSubBg1[];
-void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int);
+int StartInterpolationReversed(int time, int start, int end, int from, int to);
+void PlaySoundEffect(unsigned char *handle, int sound);
+void CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
+                          int sourceX, int sourceY);
 }
-extern "C" int NineVoltStage_IsSessionIntroDone(u8 *scene, int time) {
-  int frame = time >> 12;
-  if (frame >= 151 && frame <= 240) {
-    (*(int *)(scene + 0x44fdc)) =
-        StartInterpolationReversed(frame, 151, 240, 0, 384 << 12);
-    if (!scene[0x44ff8]) {
-      PlaySoundEffect(scene + 0x44ff0, 0x118);
-      scene[0x44ff8] = 1;
+
+/* sessionIntroDone (slot 75): from tick 151 to 240 the street scrolls away
+ * from the title board, with the message "GAME START!!", the best score and
+ * the "GO!!" sign fixed to it. Done after 240 ticks. */
+extern "C" int NineVoltStage_IsSessionIntroDone(NineVoltStage *stage, int time) {
+  int tick = time >> 12;
+  if (tick >= 151 && tick <= 240) {
+    stage->scroll = StartInterpolationReversed(tick, 151, 240, 0, NINE_VOLT_SCROLL_LENGTH << 12);
+    if (!stage->skateSoundPlayed) {
+      PlaySoundEffect(stage->sound, NINE_VOLT_SOUND_SKATEBOARD);
+      stage->skateSoundPlayed = 1;
     }
   }
-  if (((*(int *)(scene + 0x44fdc)) >> 12) > 256) {
-    gScreens.primary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
-    gScreens.secondary = ((*(int *)(scene + 0x44fdc)) >> 12) - 256;
-    CopyTilemapRectangle(gMainBg1, 0, 0, 48, 24, scene + 0x42380, 32, 0);
-    CopyTilemapRectangle(gSubBg1, 0, 0, 48, 24, scene + 0x423e4, 32, 0);
+  if ((stage->scroll >> 12) > NINE_VOLT_SCROLL_WRAP) {
+    gScreens[SCREEN_MAIN].bgScroll[1][0] = (stage->scroll >> 12) - NINE_VOLT_SCROLL_WRAP;
+    gScreens[SCREEN_SUB].bgScroll[1][0] = (stage->scroll >> 12) - NINE_VOLT_SCROLL_WRAP;
+    CopyTilemapRectangle(&gMainBg1, 0, 0, 48, 24, &stage->introMain[NINE_VOLT_INTRO_TITLE], 32, 0);
+    CopyTilemapRectangle(&gSubBg1, 0, 0, 48, 24, &stage->introSub[NINE_VOLT_INTRO_TITLE], 32, 0);
   } else {
-    gScreens.primary = ((*(int *)(scene + 0x44fdc)) >> 12);
-    gScreens.secondary = ((*(int *)(scene + 0x44fdc)) >> 12);
+    gScreens[SCREEN_MAIN].bgScroll[1][0] = stage->scroll >> 12;
+    gScreens[SCREEN_SUB].bgScroll[1][0] = stage->scroll >> 12;
   }
-  *(short *)(scene + 0x438f0) = 128 - ((*(int *)(scene + 0x44fdc)) >> 12);
-  *(short *)(scene + 0x43d40) = 512 - ((*(int *)(scene + 0x44fdc)) >> 12);
-  for (int i = 0; i < 3; i++)
-    *(short *)(scene + 0x43eb0 + i * 0x170) =
-        142 + 8 * i - ((*(int *)(scene + 0x44fdc)) >> 12);
-  return frame >= 240;
+  stage->message.x = 128 - (stage->scroll >> 12);
+  stage->goSign.x = 512 - (stage->scroll >> 12);
+  for (int i = 0; i < NINE_VOLT_DIGITS; i++)
+    stage->topScoreDigits[i].x = 142 + 8 * i - (stage->scroll >> 12);
+  return tick >= NINE_VOLT_SESSION_INTRO_TICKS;
 }

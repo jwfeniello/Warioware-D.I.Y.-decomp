@@ -1,29 +1,24 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PositionAssemblyCursor ov012_021e9280_usa_m2c_sweep_sp2p4_natural
 #define UpdateMakerHelpText ov012_021e9b10_usa_m2c_sweep_sp2p4_byte
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
-#define MoveSpriteToObjectPos target_0200f144
+#define PlaceDisplayObjectAt target_0200ef78
+#define MoveDisplayObjectToObject target_0200f144
 #define SetEntryAnimation target_02011960
 #define RestartHelpText target_02017330
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_maker.h"
 
- SetControlVisibility();
- MoveControlToControl();
- MoveSpriteToObjectPos();
- SetEntryAnimation();
- RestartHelpText();
-extern M2C_UNK gMessageBank;
+s32 SetControlVisibility();
+s32 PlaceDisplayObjectAt();
+s32 MoveDisplayObjectToObject();
+s32 SetEntryAnimation();
+s32 RestartHelpText();
+extern s32 gMessageBank;
 extern s32 gMakerInfoItem;
 extern s32 gMakerAssemblyItem;
 extern s32 gMakerArtItem;
@@ -36,16 +31,12 @@ void PositionAssemblyCursor(MicrogameMaker *scene, s32 immediate) {
     s32 onCommand;
 
     if (immediate != 0) {
-        MoveControlToControl(&scene->assemblyItems[ASSEMBLY_CURSOR], &scene->assemblyItems[gMakerAssemblyItem]);
+        PlaceDisplayObjectAt(&scene->assemblyItems[ASSEMBLY_CURSOR], &scene->assemblyItems[gMakerAssemblyItem]);
     } else {
-        MoveSpriteToObjectPos(&scene->assemblyItems[ASSEMBLY_CURSOR], &scene->assemblyItems[gMakerAssemblyItem], 8, 4);
+        MoveDisplayObjectToObject(&scene->assemblyItems[ASSEMBLY_CURSOR], &scene->assemblyItems[gMakerAssemblyItem], 8, 4);
     }
     SetEntryAnimation(&scene->assemblyItems[ASSEMBLY_CURSOR], gMakerAssemblyItem, 0);
-    if (gMakerAssemblyItem == ASSEMBLY_COMMAND) {
-        onCommand = 1;
-    } else {
-        onCommand = 0;
-    }
+    onCommand = gMakerAssemblyItem == ASSEMBLY_COMMAND;
     SetControlVisibility(&scene->commandSprite, onCommand);
 }
 
@@ -61,11 +52,7 @@ void UpdateMakerHelpText(MicrogameMaker *scene) {
     default:
         break;
     case MAKER_TAB_ART:
-        if (gMakerArtItem != MAKER_ART_BACKGROUND) {
-            isObject = 1;
-        } else {
-            isObject = 0;
-        }
+        isObject = gMakerArtItem != MAKER_ART_BACKGROUND;
         MAKER_HELP_BAR(scene)->text = (const char *)GetMessageString(&gMessageBank, isObject + MAKER_MSG_HELP_TEXT + 5);
         break;
     case MAKER_TAB_MUSIC:

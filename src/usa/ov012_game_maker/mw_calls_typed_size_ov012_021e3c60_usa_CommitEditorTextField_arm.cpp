@@ -5,9 +5,9 @@
 #define gSaveManagerHigh target_021cad24
 #define IsMicrogameObjectNameTaken target_0203187c
 #define GetObjectName target_02030f94
-#define ClearTextFieldTerminator target_020315e4
+#define GetGameCommand target_020315e4
 #define DrawCommandText target_021e74ec
-#define ApplyTextFieldBuffer target_02037518
+#define DrawWorkCreationTitle target_02037518
 #define DrawMakerGameTitle target_021e7594
 #define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
@@ -25,9 +25,9 @@ extern int gMakerArtItem;
 extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord gMakerCallbacks[];
 int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
-u8 *GetObjectName(u8 *, int), *ClearTextFieldTerminator(u8 *);
+u8 *GetObjectName(u8 *, int), *GetGameCommand(u8 *);
 void GetKeyboardResult(u8 *, u8 *, int), DrawCommandText(u8 *),
-    ApplyTextFieldBuffer(u8 *), DrawMakerGameTitle(u8 *), StartMotionDelay(u8 *, int),
+    DrawWorkCreationTitle(u8 *), DrawMakerGameTitle(u8 *), StartMotionDelay(u8 *, int),
     SetMotionReverse(u8 *, int), PlaySoundEffect(u8 *, int),
     ResetKeyboardResult(u8 *);
 }
@@ -63,14 +63,14 @@ extern "C" void CommitEditorTextField(MicrogameMaker *scene) {
       break;
     case MAKER_TAB_ASSEMBLY:
       GetKeyboardResult((u8 *)&scene->textEditor,
-                      ClearTextFieldTerminator(GAME), 0);
+                      GetGameCommand(GAME), 0);
       DrawCommandText((u8 *)scene);
       break;
     case MAKER_TAB_INFO: {
       u8 *data = GAME;
       data[INFO_TEXT_END] = 0;
       GetKeyboardResult((u8 *)&scene->textEditor, data + INFO_TEXT, 0);
-      ApplyTextFieldBuffer((u8 *)&scene->fadeWidgets[INFO_LABEL]);
+      DrawWorkCreationTitle((u8 *)&scene->fadeWidgets[INFO_LABEL]);
       DrawMakerGameTitle((u8 *)scene);
       break;
     }

@@ -1,16 +1,15 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructTransferPanelState ov005_021def48_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define DestructTransferScene ov005_021dfbe0_usa_m2c_consensus_sweep_sp2p4_this_all
 #define DeletingDestructTransferScene ov005_021e026c_usa_m2c_consensus_sweep_sp2p4_this_all
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroyArray target_020b6020
 #define DestructDisplayContainerBase target_02011b80
 #define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
 #define DestructImageBuffer target_01ff81fc
-#define DestructWidget_0203a420 target_0203a420
+#define DestructSavingWindow target_0203a420
 #define DestructShelfMedia target_0203d6e4
 #define OperatorDelete_02002878 target_02002878
 #define DestructShelf target_0203d70c
@@ -42,8 +41,8 @@ extern M2C_UNK target_02206ee4;
 extern M2C_UNK target_02206f54;
 s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
-s32 DestructWidget_02012898(void *);
-s32 DestructWidget_0203a420(void *);
+s32 DestructSprite(void *);
+s32 DestructSavingWindow(void *);
 s32 DestructShelfMedia(void *);
 void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
@@ -110,73 +109,73 @@ void * DestructTransferScene(void *arg0) {
     DestroyMemberAt20(arg0 + 0x2856C);
     DestroySoundHandle(arg0 + 0x28540);
     DestroyMemberAt20(arg0 + 0x284A4);
-    DestroyArray(arg0 + 0x27EC0, 4, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x27A70, 3, 0x170, DestructWidget_02012898);
-    DestructWidget_0203a420(arg0 + 0x278E0);
-    DestructWidget_0203a420(arg0 + 0x27750);
-    DestroyArray(arg0 + 0x26610, 0xC, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x27EC0, 4, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x27A70, 3, 0x170, DestructSprite);
+    DestructSavingWindow(arg0 + 0x278E0);
+    DestructSavingWindow(arg0 + 0x27750);
+    DestroyArray(arg0 + 0x26610, 0xC, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x26538);
-    DestructWidget_02012898(arg0 + 0x263C8);
-    DestructWidget_02012898(arg0 + 0x26258);
-    DestroyArray(arg0 + 0x22E98, 0x24, 0x170, DestructWidget_02012898);
+    DestructSprite(arg0 + 0x263C8);
+    DestructSprite(arg0 + 0x26258);
+    DestroyArray(arg0 + 0x22E98, 0x24, 0x170, DestructSprite);
     DestructCase(arg0 + 0x22BDC);
     temp_r0 = M2C_FIELD(arg0, void ***, 0x22BD8);
     if (temp_r0 != NULL) {
         M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
     }
     DestructShelf(arg0 + 0x191F4);
-    DestructWidget_02012898(arg0 + 0x19084);
-    DestroyArray(arg0 + 0x18C34, 3, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x187E4, 3, 0x170, DestructWidget_02012898);
+    DestructSprite(arg0 + 0x19084);
+    DestroyArray(arg0 + 0x18C34, 3, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x187E4, 3, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x1870C);
     DestructDisplayContainerBase(arg0 + 0x18634);
-    DestructWidget_02012898(arg0 + 0x184C4);
-    DestructWidget_02012898(arg0 + 0x18354);
+    DestructSprite(arg0 + 0x184C4);
+    DestructSprite(arg0 + 0x18354);
     DestructDisplayContainerBase(arg0 + 0x1827C);
-    DestructWidget_02012898(arg0 + 0x1810C);
-    DestroyArray(arg0 + 0x1758C, 8, 0x170, DestructWidget_02012898);
+    DestructSprite(arg0 + 0x1810C);
+    DestroyArray(arg0 + 0x1758C, 8, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x174B4);
-    DestroyArray(arg0 + 0x16934, 8, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x15DB4, 8, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x16934, 8, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x15DB4, 8, 0x170, DestructSprite);
     DestroyArray(arg0 + 0x15214, 8, 0x174, DestructShelfMedia);
-    DestroyArray(arg0 + 0x14694, 8, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x14694, 8, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x145BC);
     DestructDisplayContainerBase(arg0 + 0x144E4);
-    DestroyArray(arg0 + 0x13F24, 4, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x13F24, 4, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x13E4C);
-    DestroyArray(arg0 + 0x11BCC, 0x18, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x11BCC, 0x18, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x11AF4);
-    DestroyArray(arg0 + 0x11254, 6, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x11254, 6, 0x170, DestructSprite);
     DestroyArray(arg0 + 0x1099C, 6, 0x174, DestructShelfMedia);
-    DestroyArray(arg0 + 0x1054C, 3, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x1054C, 3, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x10474);
-    DestroyArray(arg0 + 0x10194, 2, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x10194, 2, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x100BC);
-    DestroyArray(arg0 + 0xF25C, 0xA, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0xE3FC, 0xA, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0xF25C, 0xA, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0xE3FC, 0xA, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0xE324);
-    DestroyArray(arg0 + 0xB804, 0x1E, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0xA9A4, 0xA, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0xA274, 5, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x9B44, 5, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0xB804, 0x1E, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0xA9A4, 0xA, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0xA274, 5, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x9B44, 5, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x9A6C);
-    DestroyArray(arg0 + 0x94AC, 4, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x94AC, 4, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x93D4);
-    DestroyArray(arg0 + 0x6E74, 0x1A, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x6E74, 0x1A, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x6D9C);
     DestructDisplayContainerBase(arg0 + 0x6CC4);
     DestructDisplayContainerBase(arg0 + 0x6BEC);
-    DestroyArray(arg0 + 0x4ADC, 0x17, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x4ADC, 0x17, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x4A04);
-    DestroyArray(arg0 + 0x45B4, 3, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x45B4, 3, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x44DC);
-    DestroyArray(arg0 + 0x408C, 3, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x3ACC, 4, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x37EC, 2, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x408C, 3, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x3ACC, 4, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x37EC, 2, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x3714);
-    DestroyArray(arg0 + 0x32C4, 3, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x32C4, 3, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x31EC);
-    DestroyArray(arg0 + 0x27DC, 7, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x27DC, 7, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x2704);
     DestructDisplayContainerBase(arg0 + 0x262C);
     DestructSceneBase(arg0, &target_02206464);
@@ -224,73 +223,73 @@ void * DeletingDestructTransferScene(void *arg0) {
     DestroyMemberAt20(arg0 + 0x2856C);
     DestroySoundHandle(arg0 + 0x28540);
     DestroyMemberAt20(arg0 + 0x284A4);
-    DestroyArray(arg0 + 0x27EC0, 4, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x27A70, 3, 0x170, DestructWidget_02012898);
-    DestructWidget_0203a420(arg0 + 0x278E0);
-    DestructWidget_0203a420(arg0 + 0x27750);
-    DestroyArray(arg0 + 0x26610, 0xC, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x27EC0, 4, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x27A70, 3, 0x170, DestructSprite);
+    DestructSavingWindow(arg0 + 0x278E0);
+    DestructSavingWindow(arg0 + 0x27750);
+    DestroyArray(arg0 + 0x26610, 0xC, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x26538);
-    DestructWidget_02012898(arg0 + 0x263C8);
-    DestructWidget_02012898(arg0 + 0x26258);
-    DestroyArray(arg0 + 0x22E98, 0x24, 0x170, DestructWidget_02012898);
+    DestructSprite(arg0 + 0x263C8);
+    DestructSprite(arg0 + 0x26258);
+    DestroyArray(arg0 + 0x22E98, 0x24, 0x170, DestructSprite);
     DestructCase(arg0 + 0x22BDC);
     temp_r0 = M2C_FIELD(arg0, void ***, 0x22BD8);
     if (temp_r0 != NULL) {
         M2C_FIELD(*temp_r0, M2C_UNK (**)(), 4)(temp_r0);
     }
     DestructShelf(arg0 + 0x191F4);
-    DestructWidget_02012898(arg0 + 0x19084);
-    DestroyArray(arg0 + 0x18C34, 3, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x187E4, 3, 0x170, DestructWidget_02012898);
+    DestructSprite(arg0 + 0x19084);
+    DestroyArray(arg0 + 0x18C34, 3, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x187E4, 3, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x1870C);
     DestructDisplayContainerBase(arg0 + 0x18634);
-    DestructWidget_02012898(arg0 + 0x184C4);
-    DestructWidget_02012898(arg0 + 0x18354);
+    DestructSprite(arg0 + 0x184C4);
+    DestructSprite(arg0 + 0x18354);
     DestructDisplayContainerBase(arg0 + 0x1827C);
-    DestructWidget_02012898(arg0 + 0x1810C);
-    DestroyArray(arg0 + 0x1758C, 8, 0x170, DestructWidget_02012898);
+    DestructSprite(arg0 + 0x1810C);
+    DestroyArray(arg0 + 0x1758C, 8, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x174B4);
-    DestroyArray(arg0 + 0x16934, 8, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x15DB4, 8, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x16934, 8, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x15DB4, 8, 0x170, DestructSprite);
     DestroyArray(arg0 + 0x15214, 8, 0x174, DestructShelfMedia);
-    DestroyArray(arg0 + 0x14694, 8, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x14694, 8, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x145BC);
     DestructDisplayContainerBase(arg0 + 0x144E4);
-    DestroyArray(arg0 + 0x13F24, 4, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x13F24, 4, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x13E4C);
-    DestroyArray(arg0 + 0x11BCC, 0x18, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x11BCC, 0x18, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x11AF4);
-    DestroyArray(arg0 + 0x11254, 6, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x11254, 6, 0x170, DestructSprite);
     DestroyArray(arg0 + 0x1099C, 6, 0x174, DestructShelfMedia);
-    DestroyArray(arg0 + 0x1054C, 3, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x1054C, 3, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x10474);
-    DestroyArray(arg0 + 0x10194, 2, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x10194, 2, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x100BC);
-    DestroyArray(arg0 + 0xF25C, 0xA, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0xE3FC, 0xA, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0xF25C, 0xA, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0xE3FC, 0xA, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0xE324);
-    DestroyArray(arg0 + 0xB804, 0x1E, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0xA9A4, 0xA, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0xA274, 5, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x9B44, 5, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0xB804, 0x1E, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0xA9A4, 0xA, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0xA274, 5, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x9B44, 5, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x9A6C);
-    DestroyArray(arg0 + 0x94AC, 4, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x94AC, 4, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x93D4);
-    DestroyArray(arg0 + 0x6E74, 0x1A, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x6E74, 0x1A, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x6D9C);
     DestructDisplayContainerBase(arg0 + 0x6CC4);
     DestructDisplayContainerBase(arg0 + 0x6BEC);
-    DestroyArray(arg0 + 0x4ADC, 0x17, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x4ADC, 0x17, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x4A04);
-    DestroyArray(arg0 + 0x45B4, 3, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x45B4, 3, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x44DC);
-    DestroyArray(arg0 + 0x408C, 3, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x3ACC, 4, 0x170, DestructWidget_02012898);
-    DestroyArray(arg0 + 0x37EC, 2, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x408C, 3, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x3ACC, 4, 0x170, DestructSprite);
+    DestroyArray(arg0 + 0x37EC, 2, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x3714);
-    DestroyArray(arg0 + 0x32C4, 3, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x32C4, 3, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x31EC);
-    DestroyArray(arg0 + 0x27DC, 7, 0x170, DestructWidget_02012898);
+    DestroyArray(arg0 + 0x27DC, 7, 0x170, DestructSprite);
     DestructDisplayContainerBase(arg0 + 0x2704);
     DestructDisplayContainerBase(arg0 + 0x262C);
     DestructSceneBase(arg0, &target_02206464);

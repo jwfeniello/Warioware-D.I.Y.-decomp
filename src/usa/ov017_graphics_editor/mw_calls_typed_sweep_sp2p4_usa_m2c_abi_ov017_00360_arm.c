@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetObjectCapacitySprite_021ff348 ov017_021ff348_usa_m2c_abi_sweep_sp2p4_natural
 #define SetFrameCopySprite_021ff414 ov017_021ff414_usa_m2c_abi_sweep_sp2p4_natural
@@ -11,7 +10,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
 /* The digits are taken with explicit calls to the division routine
@@ -21,8 +19,8 @@ typedef s32 M2C_UNK;
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 #define REMAINDER(a, b) SECOND_REG(target_020b3f68_pair((a), (b)))
 
-M2C_UNK SetSpriteAnimationIndex();
-M2C_UNK SetControlVisibility();
+void SetSpriteAnimationIndex();
+void SetControlVisibility();
 extern u64 target_020b3f68_pair();
 s32 _s32_div_f();
 

@@ -6,12 +6,13 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define ClosePromptAndRestoreState target_021eca38
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define SetPromptLayout target_02038880
 #define ShowPromptPair target_0203812c
+#define gPaintScreenCallbacks target_02202600
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 
 #include "generated/ov017_graphics_tool.h"
@@ -25,7 +26,7 @@ extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ClosePromptAndRestoreState(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int),
     SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
-    SetControlPositionAndRefresh(GraphicsWidget *, short, short),
+    PlaceDisplayObject(GraphicsWidget *, short, short),
     SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
                     int, int, int, int, int, int),
     ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
@@ -34,7 +35,7 @@ void ClosePromptAndRestoreState(GraphicsEditor *), SetControlVisibility(Graphics
 /* Entry index of the callback table at 02202600, with the this adjustment
  * of the scene's control at 0x38. */
 static inline MemberCallbackRecord panelCallback(int index) {
-  MemberCallbackRecord p = target_02202600[index];
+  MemberCallbackRecord p = gPaintScreenCallbacks[index];
   p.encodedThisAdjustment -= 112;
   return p;
 }
@@ -52,7 +53,7 @@ extern "C" void OpenFontSetPrompt(GraphicsEditor *editor,
   ApplyGraphicsSelection((u8 *)editor);
   FinishGraphicsToolStep_021f4ea4((u8 *)editor);
   editor->toolStep = 0;
-  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, editor->fontSet * 2 + 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, editor->fontSet * 2 + 1, 0);
   SetWidgetTextFromTable(editor, &editor->fontWidgets[editor->fontSet],
                   0);
   editor->subPanelToggle = editor->fontSet;
@@ -67,6 +68,6 @@ extern "C" void OpenFontSetPrompt(GraphicsEditor *editor,
   *(MemberCallbackRecord *)&editor->fontWidgets[FONT_HINT_ICON].updateCallback = gNoCallback;
   ClosePromptAndRestoreState(editor);
   GraphicsWidget *button = &editor->fontWidgets[editor->fontSet];
-  SetControlPositionAndRefresh(&editor->fontWidgets[FONT_CURSOR], button->x,
+  PlaceDisplayObject(&editor->fontWidgets[FONT_CURSOR], button->x,
                   button->y);
 }

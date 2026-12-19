@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleSoundEditorPasteAction_021e4e90 ov018_021e4e90_usa_refined
 #define gScreens target_020c94f4
@@ -9,6 +8,7 @@
 #define PasteSelectedNotes target_021e9dac
 #define DrawScoreGridTiles target_021ea40c
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshPatternOverview target_021eac94
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c
 /* NAMES END */
 typedef unsigned int u32;
@@ -24,7 +24,7 @@ void ResetEditorIdleTimer(NoteEditor *);
 void PasteSelectedNotes(NoteEditor *);
 void DrawScoreGridTiles(NoteEditor *);
 void RefreshScoreNoteSprites(NoteEditor *);
-void target_021eac94(void *);
+void RefreshPatternOverview(void *);
 void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *);
 
 /* Pastes the selection: shows the prompt text of the chosen group2CA4
@@ -42,7 +42,7 @@ void HandleSoundEditorPasteAction_021e4e90(NoteEditor *editor) {
     PlaySoundEffect(&editor->soundEffects, 5);
     PasteSelectedNotes(editor);
     RefreshScoreNoteSprites(editor);
-    target_021eac94(editor);
+    RefreshPatternOverview(editor);
     UpdateNoteSelectionHighlight_021eaf3c(editor);
     DrawScoreGridTiles(editor);
     enable = 0;

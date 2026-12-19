@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetStateHandler_021f684c ov005_021f684c_usa_m2c_consensus_sweep_sp2p4_aggregate
 /* NAMES END */

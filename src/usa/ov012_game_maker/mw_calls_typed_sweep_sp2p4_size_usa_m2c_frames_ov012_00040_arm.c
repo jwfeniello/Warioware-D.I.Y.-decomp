@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawEditedCommandText ov012_021e4084_usa_m2c_sweep_sp2p4_frame_24_s
 #define GetKeyboardText target_0203b3d0
@@ -6,16 +5,13 @@
 #define DrawRemappedSpriteText target_02039bd8
 #define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_maker.h"
 
-M2C_UNK QueueCanvasToVram();
-M2C_UNK DrawRemappedSpriteText();
-M2C_UNK GetKeyboardText();
+s32 QueueCanvasToVram();
+s32 DrawRemappedSpriteText();
+s32 GetKeyboardText();
 s32 GetSpriteTileNumber();
 
 /* On the assembly tab, redraws the command sprite from the text being
@@ -24,7 +20,7 @@ s32 GetSpriteTileNumber();
  * tiles in sub OBJ VRAM. */
 void DrawEditedCommandText(MicrogameMaker *scene) {
     struct {
-        M2C_UNK text;
+        s32 text;
         u8 pad_c[24];
     } frame;
 

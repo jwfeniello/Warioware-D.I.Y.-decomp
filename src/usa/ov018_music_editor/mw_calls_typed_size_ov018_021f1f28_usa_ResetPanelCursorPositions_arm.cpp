@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetPanelCursorPositions ov018_021f1f28_usa_ResetPanelCursorPositions
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -10,7 +10,7 @@ extern "C" {
 /* Layout records of songSettings (same format as the table at 0220b5dc). */
 extern const ArrangementLayout target_0220ad1c[];
 void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(MusicWidget *, int),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, int, int, int, int);
+    MoveDisplayObjectTo(MusicWidget *, int, int, int, int);
 }
 
 #define ANIM_MARKER_OFF 0xAE /* widgetsCE94[10] */
@@ -31,6 +31,6 @@ extern "C" void ResetPanelCursorPositions(ArrangementScene *scene) {
   SetControlVisibility(&scene->widgetsA90C[3], 0);
   y = target_0220ad1c[1].y;
   x = target_0220ad1c[1].x;
-  MoveWidgetToAbsolutePositionAlt(&scene->widgetsA90C[2], x, (short)(y + 32), 8, 4);
-  MoveWidgetToAbsolutePositionAlt(&scene->songSettings[1], x, y, 8, 4);
+  MoveDisplayObjectTo(&scene->widgetsA90C[2], x, (short)(y + 32), 8, 4);
+  MoveDisplayObjectTo(&scene->songSettings[1], x, y, 8, 4);
 }

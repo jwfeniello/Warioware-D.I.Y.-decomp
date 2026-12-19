@@ -5,8 +5,8 @@
 /* x and y of the date per kind, and each date sprite's x offset. */
 extern "C" const short target_020b806e[], target_020b808c[], target_020b80d0[];
 
-/* Places date sprite `item` (letterSprites, DrawDateTimeSprites; stored by
- * SetMenuSpriteSlotPointer) for the case's kind; nothing for no sprite or
+/* Places date sprite `item` (caseDateDigits, DrawCaseDate; stored by
+ * SetCaseDateSprite) for the case's kind; nothing for no sprite or
  * an item out of range. */
 extern "C" void PlaceCaseDateSprite(CreationCase *box, int item, MenuSprite *sprite) {
   if (!sprite || item < 0 || item >= CASE_DATE_SPRITES)

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMpPeer main_0201ae58_usa_indexed_structs
 #define MemCopyAsm target_020956d8

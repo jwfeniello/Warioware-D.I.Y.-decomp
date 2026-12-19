@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadEditingRule ov019_021fd4e8_usa_linear_blocks
 #define MemCopyAsm target_020956d8

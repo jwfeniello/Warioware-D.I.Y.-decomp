@@ -5,7 +5,7 @@
 #define HasNonEmptyShopSlotEntry target_021e97a4
 #define IsValidSlotIndex target_021de4e0
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
@@ -19,7 +19,7 @@ extern int gShopSlot;
 extern u8 gMessageBank[];
 int HasNonEmptyShopSlotEntry(ShopScene *, int), IsValidSlotIndex(int),
     GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int),
+void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
     SizePromptToText(ShopScene *, BgLayer *, int, int, int, int, int, int),
     ShowPromptChoice2(ShopScene *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord,
@@ -36,7 +36,7 @@ extern "C" void AskDeleteStageScores(ShopScene *scene, int button) {
   if (stage < 0 || stage >= SHOP_STAGES || !HasNonEmptyShopSlotEntry(scene, stage) ||
       IsValidSlotIndex(gShopSlot))
     return;
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   int message = GetMessageString(gMessageBank, SHOP_MSG_DELETE_SCORES);
   SizePromptToText(scene, &scene->windowTilemap2, message, 0x300, 1, MENU_PROMPT_OPEN_SOUND,
                    MENU_PROMPT_CLOSE_SOUND, 20);

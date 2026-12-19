@@ -1,14 +1,16 @@
 /* WarioWare D.I.Y., ARM946E-S. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetControlPositionAndRefresh target_0200ef44
+#define PressEditorOrderObject ov019_021f0d80_usa_global_method_raw
+#define PlaceDisplayObject target_0200ef44
 #define gSaveWriteRecord target_021cb850
 #define SetSpriteAnimationIndex target_0200aa2c
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define GetObjectName target_02030f94
 #define CountActiveMicrogameObjects target_020313b4
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
-#define SaveWidgetPositionAndReset target_0200ee98
+#define MoveMotionIntoPosition target_0200ee98
 #define PositionObjectSelectionCursor target_021e9ab0
 #define LoadEditorBackgrounds target_021f168c
 #define DrawObjectLabelText target_021f17e0
@@ -64,14 +66,14 @@ struct Scene_21f0d80 {
 extern "C" void *GetObjectName(s32, s32);
 extern "C" s32 CountActiveMicrogameObjects(s32);
 extern "C" s32 gSaveWriteRecord;
-extern "C" DerivedFn target_0220b5e0[];
+extern "C" DerivedFn gMicrogameEditorCallbacks[];
 extern "C" u8 target_0220f344[];
 extern "C" void PlaySoundEffect(void *, s32);
 extern "C" void SetSpriteAnimationIndex(void *, s32);
 extern "C" void SetControlVisibility(void *, s32);
-extern "C" void SaveWidgetPositionAndReset(void *);
-extern "C" void SetControlPositionAndRefresh(void *, s32, s32);
-extern "C" void MoveControlToControl(void *, void *);
+extern "C" void MoveMotionIntoPosition(void *);
+extern "C" void PlaceDisplayObject(void *, s32, s32);
+extern "C" void PlaceDisplayObjectAt(void *, void *);
 extern "C" void PositionObjectSelectionCursor(Scene_21f0d80 *);
 extern "C" void LoadEditorBackgrounds(Scene_21f0d80 *, s32);
 extern "C" void DrawObjectLabelText(Scene_21f0d80 *, s32, Entry_21f0d80 *, void *, s32);
@@ -91,7 +93,7 @@ struct Object_021a0b0c {
 };
 extern "C" Object_021a0b0c target_021a0b0c;
 
-extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21f0d80 *arg)
+extern "C" void PressEditorOrderObject(Scene_21f0d80 *self, Arg_21f0d80 *arg)
 {
     Entry_21f0d80 *e;
     s16 x;
@@ -111,15 +113,15 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
     target_0220f170.method_0200136c();
     gBgLayers.method_02009380(target_0220f344, 0, 0);
     target_021a0b0c.method_02009770(3, 4, 0x1e1, 0x20, 5);
-    MoveControlToControl(&self->current, &self->a[self->selected]);
+    PlaceDisplayObjectAt(&self->current, &self->a[self->selected]);
     sel = arg->selection;
     if (self->selected != sel) {
         self->selected = sel;
         self->selected2 = sel;
         ShowObjectInfoPanel(self);
-        PositionEditorPanel_02204278(self, static_cast<BaseFn>(target_0220b5e0[173]));
+        PositionEditorPanel_02204278(self, static_cast<BaseFn>(gMicrogameEditorCallbacks[173]));
     }
-    SaveWidgetPositionAndReset(&self->a[self->selected]);
+    MoveMotionIntoPosition(&self->a[self->selected]);
     count = CountActiveMicrogameObjects(gSaveWriteRecord);
     for (found = 0; found < count; found++) {
         if (self->selected == self->ids[found]) {
@@ -140,7 +142,7 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
             b->order = 0;
             d->mode = 0;
             d->order = 0;
-            MoveControlToControl(&self->current, e);
+            PlaceDisplayObjectAt(&self->current, e);
             self->current.order = 0;
         } else {
             e = &self->a[id];
@@ -157,9 +159,9 @@ extern "C" void ov019_021f0d80_usa_global_method_raw(Scene_21f0d80 *self, Arg_21
         }
         x = i - found + 0x5d;
         y = 0x4a - (x - 0x5d + 1) * 14;
-        SetControlPositionAndRefresh(c, x, y);
-        SetControlPositionAndRefresh(b, x, y);
-        SetControlPositionAndRefresh(d, (s16)(x - 0x2e), y);
+        PlaceDisplayObject(c, x, y);
+        PlaceDisplayObject(b, x, y);
+        PlaceDisplayObject(d, (s16)(x - 0x2e), y);
         if (i <= found) {
             priority = 0xe;
         } else {

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreSoundControlGrid ov018_021f1d08_usa_RestoreSoundControlGrid
 #define SetSpriteAnimationIndex target_0200aa2c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetPromptLayout target_02038880
@@ -24,7 +24,7 @@ void SetPromptLayout(ArrangementScene *, int, int, int, int, int, int, int, int,
     ShowPromptPair(ArrangementScene *, MusicWidgetList *, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord, MemberCallbackRecord),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(MusicWidget *, int),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, int, int);
+    MoveDisplayObjectTo(MusicWidget *, short, short, int, int);
 }
 
 #define ANIM_MARKER_ON 176  /* widgetsCE94[10] while gridFlags[2] is set */
@@ -69,6 +69,6 @@ extern "C" void RestoreSoundControlGrid(ArrangementScene *scene) {
   if (scene->flags22458[0])
     SetControlVisibility(&scene->widgetsA90C[3], 1);
   short y = target_0220ad1c[1].y, x = target_0220ad1c[1].x;
-  MoveWidgetToAbsolutePositionAlt(&scene->widgetsA90C[2], x, y, 8, 4);
-  MoveWidgetToAbsolutePositionAlt(&scene->songSettings[1], x, y + 32, 8, 4);
+  MoveDisplayObjectTo(&scene->widgetsA90C[2], x, y, 8, 4);
+  MoveDisplayObjectTo(&scene->songSettings[1], x, y + 32, 8, 4);
 }

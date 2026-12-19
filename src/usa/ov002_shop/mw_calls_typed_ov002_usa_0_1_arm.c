@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleMenuSlotZoomButton ov002_021e3768_usa_typed
+#define OpenBoothOptionView ov002_021e3768_usa_typed
 #define SetControlVisibility target_0200ea20
 #define StartMenuZoom target_021eb2c8
 #define SetEntryAnimation target_02011960
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartSlotWidgetSlide target_021e59cc
 #define ChangeView target_021e647c
 /* NAMES END */
@@ -14,7 +13,7 @@ typedef unsigned char u8;
 
 extern void SetControlVisibility();
 extern void SetEntryAnimation();
-extern void ActivateButtonAndPlaySound();
+extern void ShowButtonStateAndPlaySound();
 extern void StartSlotWidgetSlide();
 extern void ChangeView();
 extern void StartMenuZoom();
@@ -29,7 +28,7 @@ extern void StartMenuZoom();
  * transition, shows the controls of view 5 + gShopOption, zooms the main
  * screen in from 1.0 to 2.0 (StartMenuZoom(target 2.0, current 1.0),
  * mode 3: on the option) and presses `button`. */
-void  HandleMenuSlotZoomButton(ShopScene *scene, int button)
+void  OpenBoothOptionView(ShopScene *scene, int button)
 {
   scene->flags |= SHOP_FLAG_04;
   scene->flags2 &= ~SHOP_FLAG2_PANEL_PAGE;
@@ -39,5 +38,5 @@ void  HandleMenuSlotZoomButton(ShopScene *scene, int button)
   StartSlotWidgetSlide(scene, 0);
   ChangeView(scene, SHOP_OPTION + 5, 0);
   StartMenuZoom(scene, SHOP_ZOOM_2X, SHOP_ZOOM_1X, 3);
-  ActivateButtonAndPlaySound((int)scene, (void *)button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((int)scene, (void *)button, 0, 1, 0);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GX_DispOff main_0208fd44_usa_m2c
 #define DisableSubObjExtPalette main_02090c80_usa_m2c

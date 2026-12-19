@@ -1,25 +1,31 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_UpdateWonLifeOutro ov026_021ea968_usa_UpdateSceneTimeline
+#define UpdateTvSignalIcon target_021ec804
+#define GetTvTimelinePicture target_021ebc74
+#define SetTvPicture target_021ec000
+#define SlideTvMessageIn target_021ec6f0
+#define SlideTvMessageOut target_021ec780
 #define gPlayTempo target_020c0b70
-#define SetSceneSpriteFromTransferValue target_021ec804
-#define SelectTimedEntry target_021ebc74
-#define SetSceneBackground target_021ec000
-#define UpdateSceneTimelineControl target_021ec6f0
-#define StartSceneSpriteMotion target_021ec780
 /* NAMES END */
-#include "generated/ov026_scene_animation.h"
+#include "wwdiy/tv_stage.h"
+
 extern "C" {
-extern FrameStep target_021eca54[];
-extern short target_021ec9ac[];
-extern int gPlayTempo;
+void UpdateTvSignalIcon(TvStage *stage);
+int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int count, int loopFrom);
+void SetTvPicture(TvStage *stage, int picture);
+void SlideTvMessageIn(TvStage *stage, int animation), SlideTvMessageOut(TvStage *stage);
 }
-extern "C" void TvStage_UpdateWonLifeOutro(u8 *scene, int time) {
-  SetSceneSpriteFromTransferValue(scene);
-  int frame = time >> 12;
-  int image = SelectTimedEntry(scene, frame, target_021eca54, 3, 2);
-  SetSceneBackground(scene, image);
-  if (*(int *)(scene + 0x43e60) == 0 && frame >= 15)
-    UpdateSceneTimelineControl(scene, target_021ec9ac[*(int *)(scene + 0x43e54)]);
-  if (*(int *)(scene + 0x43e60) == 1 && frame >= 105 - 2880 / gPlayTempo)
-    StartSceneSpriteMotion(scene);
+
+/* updateWonLifeOutro (slot 63): Wario grins on the television, then it goes
+ * dark under the "1UP" message, which slides in after 15 ticks and leaves in
+ * time for the end of the outro. */
+extern "C" void TvStage_UpdateWonLifeOutro(TvStage *stage, int time) {
+  UpdateTvSignalIcon(stage);
+  int tick = time >> 12;
+  int picture = GetTvTimelinePicture(stage, tick, gTvOneUpTimeline, 3, 2);
+  SetTvPicture(stage, picture);
+  if (stage->messageState == TV_MESSAGE_WAITING && tick >= 15)
+    SlideTvMessageIn(stage, gTvMessageOneUp[stage->style]);
+  if (stage->messageState == TV_MESSAGE_SHOWN && tick >= 105 - TV_MESSAGE_SLIDE_FRAMES(gPlayTempo))
+    SlideTvMessageOut(stage);
 }

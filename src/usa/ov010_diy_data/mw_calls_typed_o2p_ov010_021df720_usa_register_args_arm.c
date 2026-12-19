@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowNextMedalPage ov010_021df720_usa_register_args
 #define SetControlVisibility target_0200ea20_a2

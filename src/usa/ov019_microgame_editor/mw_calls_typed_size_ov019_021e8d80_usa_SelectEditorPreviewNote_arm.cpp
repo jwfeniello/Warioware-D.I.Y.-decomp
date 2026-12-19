@@ -4,7 +4,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define DrawEditorOptionCaption target_021fe924
 #define StopEditorExample target_022061a0
 #define ResetEditorIdleTimer target_02039d3c
@@ -18,7 +18,7 @@ struct Flags {
 extern "C" {
 int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
     ReadRuleBits(void *bits, int first, int count), ClampUnsigned_021e389c(int, int, int);
-void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
+void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
     DrawEditorOptionCaption(MicrogameEditor *, int), StopEditorExample(MicrogameEditor *),
     PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
 }
@@ -39,11 +39,11 @@ void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
 extern "C" void SelectEditorOption(MicrogameEditor *editor, EditorControl *button) {
   if (IsRuleItemLocked(editor, editor->object, editor->rule, editor->item))
     return;
-  if (editor->state.current != 31 && editor->state.current != 61 &&
+  if (editor->state.current != EDITOR_TRAVEL_TYPE && editor->state.current != EDITOR_SOUND &&
       editor->pickedOption == button->id)
     return;
   editor->pickedOption = button->id;
-  MoveSpriteToObjectPos(&editor->OPTION_CURSOR, button, 8, 4);
+  MoveDisplayObjectToObject(&editor->OPTION_CURSOR, button, 8, 4);
   int shown = 0;
   for (int i = 0; i < OPTION_BUTTONS; i++)
     if (((Flags *)&editor->optionButtons[i].flags)->shown)
@@ -51,12 +51,12 @@ extern "C" void SelectEditorOption(MicrogameEditor *editor, EditorControl *butto
   if (shown != OPTION_BUTTONS)
     DrawEditorOptionCaption(editor, shown);
   switch (editor->state.current) {
-  case 31:
-  case 49:
+  case EDITOR_TRAVEL_TYPE:
+  case EDITOR_ROAM_STYLE:
     StopEditorExample(editor);
     PlaySoundEffect(editor->soundEffects, 14);
     break;
-  case 61: {
+  case EDITOR_SOUND: {
     int group = ClampUnsigned_021e389c(
         ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0, 7);
     ((Display *)&editor->stageDisplay)->playSound(editor->pickedOption + 8 * group, 96);

@@ -1,90 +1,93 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSoundEditorPanelAnimation main_02047bac_usa_m2c_consensus_control_sweep_sp2p4_default_last_11_s
+#define ScriptCmdHand main_02047bac_usa_m2c_consensus_control_sweep_sp2p4_default_last_11_s
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define LoadSpriteTilesToVram target_0204d1b0
+#define LoadScriptHandTiles target_0204d1b0
 #define StartAnimationSimple target_0200d730
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define ReadScriptU8 target_0204c6d4
 #define ClearMotion target_0200d814
-#define SaveWidgetPositionAndReset target_0200ee98
+#define MoveMotionIntoPosition target_0200ee98
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/event_script.h"
 
-extern u32 target_021cc99c;
-u8 ResolveScriptVariableOperandU8(void **, u8 *, u32 *);
-void StartAnimationSimple(void *, s32, s32);
-void ClearMotion(void *);
-void SetControlVisibility(void *, s32);
-void SaveWidgetPositionAndReset(void *);
-void SetEntryAnimation(void *, s32, s32);
-void LoadSpriteTilesToVram(void *, s32);
+extern unsigned int gScriptOperands;
+unsigned char ReadScriptU8(EventProc *, unsigned char *, unsigned int *);
+void StartAnimationSimple(void *motion, int frame, int animation);
+void ClearMotion(void *motion);
+void SetControlVisibility(MenuSprite *, int);
+void MoveMotionIntoPosition(MenuSprite *);
+void SetEntryAnimation(MenuSprite *, int animation, int frame);
+void LoadScriptHandTiles(EventProc *, int hand);
 
-u8 UpdateSoundEditorPanelAnimation(void *arg0) {
-    u8 sp0;
-    void *temp_r0;
-    void *temp_r0_2;
-    void *temp_r2;
+/* Word 0xF4 of the hand, cleared while it moves (EventProc.control120). */
+#define HAND_WORD_F4(hand) (*(int *)((unsigned char *)(hand) + 0xF4))
+#define HAND_PENNY 0               /* LoadScriptHandTiles's hands */
+#define HAND_WARIO 1
+#define HAND_PLAYER 2
+#define MOTION_LOOP 2              /* MenuSprite.motionFlags */
 
-    if (M2C_FIELD(arg0, void **, 0x120) == NULL) {
+/* Script command 7 (SCRIPT_OP_HAND): the pointing hand that shows the
+ * player what to do (proc->control120). Operand 0 is an enum
+ * ScriptHandCommand. Returns 0 for a tap (it starts next frame), else 1. */
+unsigned char ScriptCmdHand(EventProc *proc) {
+    unsigned char command;
+    MenuSprite *downHand;
+    MenuSprite *upHand;
+    MenuSprite *hand;
+
+    if (proc->control120 == 0) {
         return 1U;
     }
-    sp0 = 0;
-    ResolveScriptVariableOperandU8((void **) arg0, &sp0, &target_021cc99c);
-    switch (sp0) {
-    case 0:
-        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 1);
+    command = 0;
+    ReadScriptU8(proc, &command, &gScriptOperands);
+    switch (command) {
+    case SCRIPT_HAND_SHOW:
+        SetControlVisibility(proc->control120, 1);
         return 1U;
-    case 1:
-        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 0);
+    case SCRIPT_HAND_HIDE:
+        SetControlVisibility(proc->control120, 0);
         return 1U;
-    case 2:
-        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 0);
+    case SCRIPT_HAND_UP:
+        SetEntryAnimation(proc->control120, 0, 0);
         return 1U;
-    case 3:
-        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 1);
+    case SCRIPT_HAND_DOWN:
+        SetEntryAnimation(proc->control120, 0, 1);
         return 1U;
-    case 4:
-        SaveWidgetPositionAndReset(M2C_FIELD(arg0, void **, 0x120));
-        ClearMotion(M2C_FIELD(arg0, void **, 0x120) + 0x24);
-        temp_r0 = M2C_FIELD(arg0, void **, 0x120);
-        StartAnimationSimple(temp_r0 + 0x24, 0, (s32) (s16) (M2C_FIELD(M2C_FIELD(temp_r0, void **, 4), s16 *, 8) + 1));
-        temp_r0_2 = M2C_FIELD(arg0, void **, 0x120);
-        StartAnimationSimple(temp_r0_2 + 0x24, 8, (s32) M2C_FIELD(M2C_FIELD(temp_r0_2, void **, 4), s16 *, 8));
-        temp_r2 = M2C_FIELD(arg0, void **, 0x120);
-        M2C_FIELD(temp_r2, u8 *, 0x2C) = (u8) (M2C_FIELD(temp_r2, u8 *, 0x2C) & ~2);
+    case SCRIPT_HAND_TAP:
+        MoveMotionIntoPosition(proc->control120);
+        ClearMotion(proc->control120->motion);
+        downHand = proc->control120;
+        StartAnimationSimple(downHand->motion, 0, (int)(short)(downHand->layout->animations[0] + 1));
+        upHand = proc->control120;
+        StartAnimationSimple(upHand->motion, SCRIPT_HAND_TAP_FRAMES, (int)upHand->layout->animations[0]);
+        hand = proc->control120;
+        hand->motionFlags = (unsigned char)(hand->motionFlags & ~MOTION_LOOP);
         return 0U;
-    case 5:
-        M2C_FIELD(M2C_FIELD(arg0, void **, 0x120), s32 *, 0xF4) = 0;
+    case SCRIPT_HAND_STOP:
+        HAND_WORD_F4(proc->control120) = 0;
         return 1U;
-    case 6:
-        M2C_FIELD(arg0, u8 *, 0xE4) = (u8) (M2C_FIELD(arg0, u8 *, 0xE4) | 2);
+    case SCRIPT_HAND_FOLLOW_PEN:
+        proc->flags = (unsigned char)(proc->flags | 2); /* EventProcBits.touchInput */
         return 1U;
-    case 7:
-        M2C_FIELD(arg0, u8 *, 0xE4) = (u8) (M2C_FIELD(arg0, u8 *, 0xE4) & ~2);
+    case SCRIPT_HAND_FOLLOW_OFF:
+        proc->flags = (unsigned char)(proc->flags & ~2);
         return 1U;
-    case 8:
-        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 1);
-        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 0);
-        LoadSpriteTilesToVram(arg0, 0);
+    case SCRIPT_HAND_SHOW_PENNY:
+        SetControlVisibility(proc->control120, 1);
+        SetEntryAnimation(proc->control120, 0, 0);
+        LoadScriptHandTiles(proc, HAND_PENNY);
         return 1U;
-    case 9:
-        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 1);
-        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 0);
-        LoadSpriteTilesToVram(arg0, 1);
+    case SCRIPT_HAND_SHOW_WARIO:
+        SetControlVisibility(proc->control120, 1);
+        SetEntryAnimation(proc->control120, 0, 0);
+        LoadScriptHandTiles(proc, HAND_WARIO);
         return 1U;
-    case 10:
-        SetControlVisibility(M2C_FIELD(arg0, void **, 0x120), 1);
-        SetEntryAnimation(M2C_FIELD(arg0, void **, 0x120), 0, 2);
-        LoadSpriteTilesToVram(arg0, 2);
+    case SCRIPT_HAND_SHOW_PLAYER:
+        SetControlVisibility(proc->control120, 1);
+        SetEntryAnimation(proc->control120, 0, 2);
+        LoadScriptHandTiles(proc, HAND_PLAYER);
         return 1U;
     default:
         return 0U;
     }
 }
-

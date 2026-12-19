@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadRankedItem ov002_021e49c0_usa_ActivateSelectedMenuEntry
-#define OpenRecordEntry target_0202bff0
+#define StartCreationLoad target_0202bff0
 #define gSaveManager target_021a2d24
 #define SetSelectedEntryPanelCallback target_021e5c04
 #define gNoCallback target_020bfc00
@@ -13,7 +13,7 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 
-/* The group of a ranked entry as OpenRecordEntry takes it: 0 the player's
+/* The group of a ranked entry as StartCreationLoad takes it: 0 the player's
  * own items, 1 the built-in ones. */
 enum EntryGroup { ENTRY_GROUP_OWN, ENTRY_GROUP_BUILTIN };
 /* A callback copied as two words. */
@@ -26,7 +26,7 @@ extern int gShopShelfPage, gShopEntryTab, gShopSlot, gShopKind;
 /* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. */
 extern u8 gSaveManager[], gSaveWorkBuffer[];
 ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
-int OpenRecordEntry(u8 *, u8 *, int, int, int);
+int StartCreationLoad(u8 *, u8 *, int, int, int);
 void StartMotionDelay(SceneList *, int), SetSelectedEntryPanelCallback(ShopScene *, int),
     SetMotionReverse(MenuSprite *, int), SetControlVisibility(MenuSprite *, int);
 }
@@ -36,12 +36,12 @@ static inline int getEntryGroup(int group) {
 }
 
 /* Opens the ranked item at (gShopShelfPage, gShopEntryTab, gShopSlot)
- * (called by func_ov002_021e471c, step 78, with the control that runs the
+ * (called by LoadItemUnderRankingCursor, step 78, with the control that runs the
  * step): stops the control's step, clears SHOP_FLAG2_PANEL_TOGGLED, sets
  * SHOP_FLAG_10, and when the entry exists starts loading it into work
  * buffer 0. If the load starts, the control polls it with
  * RefreshMenuRecordAvailability (SHOP_STEP_ITEM_AVAILABILITY) and list6954
- * restarts its animation 1, then RefreshMenuPanelAndSetPos. Otherwise
+ * restarts its animation 1, then StartItemPanelWait. Otherwise
  * SetSelectedEntryPanelCallback(scene, 0) runs when the stats are shown,
  * secondaryActionButtons[3] stops and the cursor (entrySprites[20]) is
  * hidden. */
@@ -54,7 +54,7 @@ extern "C" void LoadRankedItem(ShopScene *scene, ShopControl *control) {
   ShopRankEntry *entry = GetRankingEntry(scene, gShopShelfPage, gShopEntryTab, gShopSlot);
   if (!entry || entry->index == -1)
     return;
-  if (OpenRecordEntry(gSaveManager, gSaveWorkBuffer, gShopKind, getEntryGroup(entry->group),
+  if (StartCreationLoad(gSaveManager, gSaveWorkBuffer, gShopKind, getEntryGroup(entry->group),
                       entry->index)) {
     {
       Point p = gShopSteps[SHOP_STEP_ITEM_AVAILABILITY];

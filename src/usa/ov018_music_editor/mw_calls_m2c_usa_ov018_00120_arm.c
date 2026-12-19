@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadUpperScoreBackground ov018_021ea640_usa_m2c
 #define OpenScriptTextWindow ov018_021ebde8_usa_m2c
@@ -8,7 +7,7 @@
 #define CopyTilemapCells target_02008f1c
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define gMusicEditTrack target_021a2c48
 /* NAMES END */
 typedef unsigned int u32;
@@ -16,7 +15,7 @@ typedef int s32;
 #include "wwdiy/music_editor.h"
 
  CopyTilemapCells();
- SeekControlAnimationToEnd();
+ JumpObjectMotionToEnd();
  SetControlVisibility();
  SndPlayerSetTrackPan();
 extern s32 gBgLayers;
@@ -52,5 +51,5 @@ void ResetTrackPan(NoteEditor *editor, s32 track) {
 
 /* Seeks the animation of widgets314C[1] to its end. */
 void InitScriptSubobject32BC(NoteEditor *editor) {
-    SeekControlAnimationToEnd(&editor->widgets314C[1]);
+    JumpObjectMotionToEnd(&editor->widgets314C[1]);
 }

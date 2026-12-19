@@ -1,14 +1,13 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectShipLock ov016_021e3aa0_usa_m2c_records_flowtables_sweep_sp2p4_loop1
 #define SetControlVisibility target_0200ea20
 #define gMessageBank target_021a2760
 #define gEditLock target_021a2c24
 #define GetMessageString target_0200c3cc
-#define SeekControlAnimationToEnd target_0200e360
-#define LoadTwoResources target_0200136c
+#define JumpObjectMotionToEnd target_0200e360
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define DrawWrappedMessage target_021e3bec
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -23,11 +22,11 @@ extern unsigned char gMessageBank[];
 extern int gEditLock;
 extern int gShipKind;
 const char *GetMessageString(unsigned char *, int);
-unsigned int SeekControlAnimationToEnd(ShipSprite *);
-void LoadTwoResources(unsigned char *);
+unsigned int JumpObjectMotionToEnd(ShipSprite *);
+void SetRomDirectory(unsigned char *);
 void LoadScreenTilemap(BgLayer *, char *, int, int);
 void SetControlVisibility(ShipSprite *, int);
-void MoveSpriteToObjectPos(ShipSprite *, ShipSprite *, unsigned short, int);
+void MoveDisplayObjectToObject(ShipSprite *, ShipSprite *, unsigned short, int);
 void DrawWrappedMessage(ShipScreen *, const char *);
 
 /* Selects import setting `lock` (SHIP_LOCK_FREE or SHIP_LOCK_LOCKED): shows
@@ -41,7 +40,7 @@ void SelectShipLock(ShipScreen *ship, int lock) {
     int message;
     int cursorShown;
 
-    LoadTwoResources(target_021e6108);
+    SetRomDirectory(target_021e6108);
     ship->lock = lock;
     if ((lock >= 0) && (lock < SHIP_LOCK_OPTIONS)) {
         LoadScreenTilemap(gBgLayers, target_021e41ec[lock + SHIP_PAGE_TILEMAP_LOCK], 0, 0);
@@ -51,9 +50,9 @@ void SelectShipLock(ShipScreen *ship, int lock) {
             cursorShown = 0;
         }
         SetControlVisibility(&ship->locks[SHIP_LOCK_CURSOR], 1);
-        MoveSpriteToObjectPos(&ship->locks[SHIP_LOCK_CURSOR], &ship->locks[ship->lock], 8U, 4);
+        MoveDisplayObjectToObject(&ship->locks[SHIP_LOCK_CURSOR], &ship->locks[ship->lock], 8U, 4);
         if (cursorShown == 0) {
-            SeekControlAnimationToEnd(&ship->locks[SHIP_LOCK_CURSOR]);
+            JumpObjectMotionToEnd(&ship->locks[SHIP_LOCK_CURSOR]);
         }
         if (ship->lock == SHIP_LOCK_LOCKED) {
             locked = 1;

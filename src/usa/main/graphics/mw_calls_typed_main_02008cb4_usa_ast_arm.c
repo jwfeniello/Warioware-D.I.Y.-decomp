@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AllocTilemapBuffer main_02008cb4_usa_ast
 #define AllocWithFlags target_02002730

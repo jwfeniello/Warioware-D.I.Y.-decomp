@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferRecordCountMax100 ov005_021f0938_usa_context
 #define CanShowTransferEntry ov005_021f0880_usa_context

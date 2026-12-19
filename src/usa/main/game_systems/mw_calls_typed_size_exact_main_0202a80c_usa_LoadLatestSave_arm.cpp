@@ -6,13 +6,13 @@
 /* NAMES END */
 #include "wwdiy/save.h"
 
-#define FreeSaveDataBuffer target_0202b2c0
+#define FreeSavedCreationCopy target_0202b2c0
 #define InitFileHandle target_02098a98
 #define ReadDeviceDataWithRetry ReadBackupData
-#define ResetSaveDataAndMarkDirty target_0202876c
+#define ResetSaveData target_0202876c
 #define MemFill32 target_02095568
 #define FreeHeapLocked target_0200274c
-#define SetSoundModeBySetting target_020060b8
+#define SetSoundOutputMode target_020060b8
 #define AllocWithFlags target_02002730
 #define VerifySaveRecordChecksum target_0202d2dc
 #define SaveMatchesMacAddress target_02028870
@@ -23,10 +23,10 @@
 extern "C" {
 extern u8 gBackupDevice[], SoundSettings[];
 extern int MenuEntryCounts[];
-void FreeSaveDataBuffer(SaveManager *), InitFileHandle(void *),
+void FreeSavedCreationCopy(SaveManager *), InitFileHandle(void *),
     ReadDeviceDataWithRetry(void *, unsigned, void *, unsigned),
-    ResetSaveDataAndMarkDirty(SaveManager *), MemFill32(unsigned, void *, unsigned),
-    FreeHeapLocked(void *), SetSoundModeBySetting(void *, int);
+    ResetSaveData(SaveManager *), MemFill32(unsigned, void *, unsigned),
+    FreeHeapLocked(void *), SetSoundOutputMode(void *, int);
 u8 *AllocWithFlags(unsigned, int);
 int VerifySaveRecordChecksum(SaveManager *, SaveRecord *), SaveMatchesMacAddress(SaveManager *);
 u16 GetCurrentDayNumber();
@@ -44,7 +44,7 @@ template <class T, int N> struct ArrayBlock {
 // and resets the daily item limit.
 extern "C" void LoadLatestSave(SaveManager *manager) {
   SaveRecord *dest = &manager->record;
-  FreeSaveDataBuffer(manager);
+  FreeSavedCreationCopy(manager);
   manager->dirty = 0;
   manager->dayWentBack = 0;
   manager->savedLaterElsewhere = 0;
@@ -162,7 +162,7 @@ extern "C" void LoadLatestSave(SaveManager *manager) {
     manager->savedLaterElsewhere = later;
   } else {
     manager->copyIndex = 0;
-    ResetSaveDataAndMarkDirty(manager);
+    ResetSaveData(manager);
   }
   MemFill32(0, manager->workBuffers[0], SAVE_WORK_BUFFER_SIZE);
   MemFill32(0, manager->workBuffers[1], SAVE_WORK_BUFFER_SIZE);
@@ -182,7 +182,7 @@ extern "C" void LoadLatestSave(SaveManager *manager) {
   }
   dest->lastDay = day;
   FreeHeapLocked(buffer);
-  SetSoundModeBySetting(SoundSettings, (dest->flags & SAVE_FLAG_SOUND_MODE) != 0);
+  SetSoundOutputMode(SoundSettings, (dest->flags & SAVE_FLAG_SOUND_MODE) != 0);
   int selected = dest->selectedEntry;
   if (selected >= MenuEntryCounts[JOB_TOTAL])
     selected = 0;

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetEditorBlendMode2 ov019_02204444_usa_m2c
 #define SetEditorBlendMode1 ov019_022043e8_usa_m2c
@@ -10,28 +9,27 @@
 #define IsRuleActionLocked target_022065a0
 #define CountRuleConditions target_0202dde8
 #define CountRuleActions target_0202de40
-#define IsObjectRuleBitsTwo target_0202e54c
+#define IsLessonConditionOpened target_0202e54c
 #define gSaveManagerHigh target_021cad24
 #define gEditLock target_021a2c24
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
 
- IsRuleConditionLocked();
- IsRuleActionLocked();
-extern M2C_UNK gSaveManagerHigh;
+s32 IsRuleConditionLocked();
+s32 IsRuleActionLocked();
+extern u8 gSaveManagerHigh[];
 extern s32 gEditLock;   /* EDIT_SESSION_LESSON while a lesson runs */
 s32 CountRuleConditions();
 s32 CountRuleActions();
-s32 IsObjectRuleBitsTwo();
+s32 IsLessonConditionOpened();
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (the same
  * address as CurrentGame, data_021cb850). The retail code addresses it from
  * data_021cad24, so the relocation must name that symbol. */
-#define EDITED_GAME (*(u8 **)((u8 *)&gSaveManagerHigh + 0xB2C))
+#define EDITED_GAME (*(u8 **)((u8 *)gSaveManagerHigh + 0xB2C))
 /* The saved rules of the selected object and rule. */
 #define SELECTED_SAVED_RULE(editor) \
     (&((SavedRules *)(EDITED_GAME + GAME_RULES))->objects[(editor)->object].rules[(editor)->rule])
@@ -81,10 +79,10 @@ s32 IsFirstEmptyConditionItem(MicrogameEditor *editor, s32 item) {
     return 0;
 }
 
-/* Returns 1 in a lesson when IsObjectRuleBitsTwo holds for the rules of the
+/* Returns 1 in a lesson when IsLessonConditionOpened holds for the rules of the
  * edited game. */
 s32 IsEditorRuleValueTwo(void) {
-    if ((gEditLock == EDIT_SESSION_LESSON) && (IsObjectRuleBitsTwo(EDITED_GAME + GAME_RULES) != 0)) {
+    if ((gEditLock == EDIT_SESSION_LESSON) && (IsLessonConditionOpened(EDITED_GAME + GAME_RULES) != 0)) {
         return 1;
     }
     return 0;

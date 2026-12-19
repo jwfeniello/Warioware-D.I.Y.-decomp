@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishGraphicsToolStep_021f4ea4 ov017_021f4ea4_usa_copies
 #define SetEntryAnimation target_02011960

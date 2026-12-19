@@ -3,7 +3,7 @@
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowPromptChoice2 target_02038290
 #define SizePromptToText target_020388fc
 /* NAMES END */
@@ -13,7 +13,7 @@ extern "C" {
 extern SceneCallback gNoCallback;
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int);
+void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int);
 void ShowPromptChoice2(MakerMatic *, int, SceneCallback, SceneCallback,
                                      SceneCallback, SceneCallback, SceneCallback);
 void SizePromptToText(MakerMatic *, BgLayer *, int, int, int, int, int, int);
@@ -23,7 +23,7 @@ void SizePromptToText(MakerMatic *, BgLayer *, int, int, int, int, int, int);
  * in a two-button prompt; its first button runs
  * MAKERMATIC_CB_DELETE_CONFIRMED. */
 extern "C" void AskDeleteMakerSlot(MakerMatic *scene, MakerMaticSprite *button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   SizePromptToText(scene, &scene->windowFrames[2],
                   GetMessageString(gMessageBank, (gMakerMaticKind + 5) + 0x30000),
                   MAKERMATIC_PROMPT_WIDTH, 1, MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND,

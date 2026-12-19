@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSaveLoad main_0202c054_usa_UpdatePreviewWorker
-#define CallWithGlobalField target_0202d360
+#define ValidateLastLoadedCreation target_0202d360
 #define WakeThreadLocked target_020934dc
 #define FS_WaitAsync target_02098dfc
 #define FileResetSeekState target_02098dc0
@@ -13,7 +13,7 @@
 #define gBackupDevice target_0219f920  // cartridge backup (save) device
 extern "C" {
 extern u8 gBackupDevice[];
-void CallWithGlobalField(void *), FS_WaitAsync(void *), FileResetSeekState(void *),
+void ValidateLastLoadedCreation(void *), FS_WaitAsync(void *), FileResetSeekState(void *),
     OS_CreateThread(void *, void (*)(void *), void *, void *, int, int),
     WakeThreadLocked(void *);
 int IsLidOrWorkerIdle(void *), OS_IsThreadTerminated(void *);
@@ -23,10 +23,10 @@ int IsLidOrWorkerIdle(void *), OS_IsThreadTerminated(void *);
 #define FS_FILE_STAT 0x0c
 #define FS_FILE_STATUS_BUSY 1
 
-// Starts the worker thread (CallWithGlobalField(arg)) on the manager's own
+// Starts the worker thread (ValidateLastLoadedCreation(arg)) on the manager's own
 // stack.
 #define START_WORKER()                                                        \
-  OS_CreateThread(manager->thread, CallWithGlobalField, arg,                  \
+  OS_CreateThread(manager->thread, ValidateLastLoadedCreation, arg,                  \
                   manager->threadStack + SAVE_WORKER_STACK_SIZE,              \
                   SAVE_WORKER_STACK_SIZE, SAVE_WORKER_PRIORITY)
 

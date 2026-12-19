@@ -1,29 +1,27 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitSceneFadeAnimation main_02039948_usa_context
-#define SetGraphicsEditorPalette main_02039534_usa_context
+#define StartWidgetHop main_02039948_usa_context
+#define SetDefaultMessageBarText main_02039534_usa_context
 #define PushShownMotionKeyframe target_0200d75c
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define ShowMessageBarText target_02039324
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- PushShownMotionKeyframe();
- SetControlPositionAndRefresh();
- ShowMessageBarText();
+void PushShownMotionKeyframe();
+void PlaceDisplayObject();
+void ShowMessageBarText();
 
-void InitSceneFadeAnimation(s32 arg0) {
-    SetControlPositionAndRefresh((void *) arg0, 0x1E, 0xC0);
-    PushShownMotionKeyframe(arg0 + 0x24, 0U, -1, 0, 0x58, 0);
-    PushShownMotionKeyframe(arg0 + 0x24, 0xCU, -1, 0, 0x58, 7);
-    PushShownMotionKeyframe(arg0 + 0x24, 0x18U, -1, 0, 0, 0);
+/* Puts a widget at (30, 192) and gives it a three-keyframe motion: 88 pixels
+ * lower from frame 0 to 12, then up to its place at frame 24. */
+void StartWidgetHop(MenuWidget *widget) {
+    PlaceDisplayObject(widget, 30, 192);
+    PushShownMotionKeyframe(widget->motion, 0U, -1, 0, 88, 0);
+    PushShownMotionKeyframe(widget->motion, 12U, -1, 0, 88, 7);
+    PushShownMotionKeyframe(widget->motion, 24U, -1, 0, 0, 0);
 }
 
-void SetGraphicsEditorPalette(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x23D0) = arg1;
-    ShowMessageBarText(arg0, arg1);
+/* Shows `text` in the message bar and makes it the bar's default text. */
+void SetDefaultMessageBarText(SceneBase *scene, const char *text) {
+    scene->barDefaultMessage = text;
+    ShowMessageBarText(scene, text);
 }
-

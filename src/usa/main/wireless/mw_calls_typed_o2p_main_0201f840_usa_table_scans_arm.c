@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MpStepStartScan main_0201f840_usa_table_scans
 #define RaiseMpError target_0201ef74

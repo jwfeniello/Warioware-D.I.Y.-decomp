@@ -9,7 +9,7 @@
 #define CreateObjectAnimation target_0202ed94
 #define IsObjectAnimationNameTaken target_020318e8
 #define GetSavedArtRate target_0202e5f0
-#define SetAnimationSlotByte target_0202e5d4
+#define SetSavedArtRate target_0202e5d4
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -21,7 +21,7 @@ void CopyNameWithAlternateSuffix(u8 *, u8 *, u8 *, int);
 int IsObjectAnimationNameTaken(u8 *, u8 *, int, int);
 int GetObjectSize(u8 *, int);
 int GetSavedArtRate(u8 *, int);
-void SetAnimationSlotByte(u8 *, int, int);
+void SetSavedArtRate(u8 *, int, int);
 // Block copy; the comparator treats r3 as read (conditional ldm), so the
 // value retail leaves there is passed too.
 void MemCopy32(u8 *, u8 *, unsigned int, int);
@@ -62,7 +62,7 @@ extern "C" int CopyObjectAnimation(u8 *s, int a, int b, int c, int d,
   }
   int ka = GetObjectSize(s, a);
   int kb = GetObjectSize(s, b);
-  SetAnimationSlotByte(s + 0xb104 + gb, d, GetSavedArtRate(s + 0xb104 + ga, c));
+  SetSavedArtRate(s + 0xb104 + gb, d, GetSavedArtRate(s + 0xb104 + ga, c));
   u8 *tiles = s + 0x3104;
   u8 *sa = s + ga + ec + 0xb000;
   u8 *sb = s + gb + ed + 0xb000;

@@ -1,15 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmMakerImportObject ov012_021e4900_usa_Function
 #define SetEntryAnimation target_02011960
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetMotionReverse target_0200ee2c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define ShowSelectionPromptMessage target_02038ab8
 #define GetFreeObjectTileCount target_0203135c
 #define GetObjectArtFrameCount target_02031458
 #define CountArtBlocks target_02031200
-#define EnableButtonAndRefresh target_0200e47c
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionToStart target_0200e47c
+#define JumpObjectMotionForward target_0200e4a4
 #define CountObjectAnimations target_02031408
 #define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
@@ -24,12 +24,12 @@ int GetFreeObjectTileCount(void *game);
 int GetObjectArtFrameCount(void *game, int object, int animation);
 int CountArtBlocks(void *game, int object, int animation);
 void SetEntryAnimation(void *control, int animation, int frame);
-void EnableButtonAndRefresh(void *button);
-void CloseControlIfOpen(void *button);
+void JumpObjectMotionToStart(void *button);
+void JumpObjectMotionForward(void *button);
 int CountObjectAnimations(void *game, int object);
-void ActivateButtonAndPlaySound(void *scene, void *button, int, int, int);
+void ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int);
 void SetMotionReverse(void *control, int active);
-void MoveWidgetToAbsolutePositionAlt(void *control, int x, int y, int, int);
+void MoveDisplayObjectTo(void *control, int x, int y, int, int);
 void StartMotionDelay(void *control, int animation);
 void PlaySoundEffect(void *sound, int effect);
 void ShowSelectionPromptMessage(void *scene, int message, void *tiles, int firstTile);
@@ -89,22 +89,22 @@ extern "C" void ConfirmMakerImportObject(MicrogameMaker *scene, MakerWidget *but
     }
   }
   if (any) {
-    EnableButtonAndRefresh(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK]);
+    JumpObjectMotionToStart(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK]);
     SetEntryAnimation(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK], 0, 0);
   } else {
-    CloseControlIfOpen(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK]);
+    JumpObjectMotionForward(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK]);
     SetEntryAnimation(&scene->importAnimationWidgets[IMPORT_ANIMATION_OK], 0, MAKER_BUTTON_VIEW);
   }
   if (CountObjectAnimations(*game, gMakerObject) >= 2) {
-    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
     SetMotionReverse(&scene->costList, 0);
-    MoveWidgetToAbsolutePositionAlt(&scene->capacityList, 8, 0, 8, 4);
+    MoveDisplayObjectTo(&scene->capacityList, 8, 0, 8, 4);
     CLOSE_CONTROL(MAKER_CB_OPEN_ANIMATION_PICKER);
   } else if (any) {
-    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
-    MoveWidgetToAbsolutePositionAlt(&scene->capacityList, 0x48, 0, 8, 4);
+    MoveDisplayObjectTo(&scene->capacityList, 0x48, 0, 8, 4);
     SetMotionReverse(&scene->importWidgets[IMPORT_BUTTON_BACK], 0);
     CLOSE_CONTROL(MAKER_CB_ASK_IMPORT_OBJECT);
   } else {

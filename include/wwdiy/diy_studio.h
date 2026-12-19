@@ -60,7 +60,7 @@ enum StudioOption {
 /* The screen fade control is SceneFade (wwdiy/menu_ui.h). */
 
 /* The speech window drawn around the studio's messages is a MenuMask
- * (wwdiy/menu_ui.h, ConstructMask / DestroySceneObject). */
+ * (wwdiy/menu_ui.h, ConstructMask / DestructMask). */
 #define STUDIO_SPEECH_OPEN 1           /* MASK_OPENING */
 #define STUDIO_SPEECH_CLOSE 2          /* MASK_CLOSING */
 
@@ -89,7 +89,7 @@ enum StudioButton {
  * STUDIO_WEEKDAY_ANIMATION + day of the week. */
 enum StudioInfoSprite {
     STUDIO_INFO_LOCKED_0 = 0,      /* hidden while making is locked */
-    STUDIO_INFO_FADE = 1,          /* InitSceneFadeAnimation; hidden while locked */
+    STUDIO_INFO_FADE = 1,          /* StartWidgetHop; hidden while locked */
     STUDIO_INFO_TEXT_MORE = 2,     /* shown while STUDIO_TEXT_MORE is set */
     STUDIO_INFO_YEAR = 5,          /* 5-8: the four year digits */
     STUDIO_INFO_MONTH_TENS = 9,    /* hidden below October */

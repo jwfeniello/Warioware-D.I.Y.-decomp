@@ -1,33 +1,32 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectSoundPanelEntry_021e50c4 ov018_021e50c4_usa_game_expression
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define SelectRadioButton target_02011cc8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ReturnMessageBar target_02039864
 #define StartPanelScrollTracks target_021e01e4
 #define RevertPendingScoreEdit target_021e9fbc
 #define HideScoreControlsWhileBusy target_021eb444
 #define UpdateScoreBlendStep target_021eb4fc
+#define ApplyNoteEditorTool target_021e48b0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
-M2C_UNK SetControlVisibility();
-M2C_UNK SelectRadioButton();
-M2C_UNK ActivateButtonAndPlaySound();
-M2C_UNK ReturnMessageBar();
-M2C_UNK StartPanelScrollTracks();
-M2C_UNK RevertPendingScoreEdit();
-M2C_UNK HideScoreControlsWhileBusy();
-M2C_UNK UpdateScoreBlendStep();
+void SetControlVisibility();
+void SelectRadioButton();
+void ShowButtonStateAndPlaySound();
+void ReturnMessageBar();
+void StartPanelScrollTracks();
+void RevertPendingScoreEdit();
+void HideScoreControlsWhileBusy();
+void UpdateScoreBlendStep();
 extern s32 gScreens[];
-extern s32 target_021e48b0();
+extern s32 ApplyNoteEditorTool();
 
 /* Bit 0 of a motionFlags byte, as the matched translation reads and writes
  * it. */
@@ -46,11 +45,11 @@ void SelectSoundPanelEntry_021e50c4(NoteEditor *editor, MusicWidget *button) {
     s32 active;
 
     SelectRadioButton(&editor->toolGroup, editor->savedTool);
-    target_021e48b0(editor);
+    ApplyNoteEditorTool(editor);
     RevertPendingScoreEdit(editor);
     ReturnMessageBar(editor);
     editor->selectState = 0;
-    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
     editor->toolGroup.motionFlags = (u8) ((editor->toolGroup.motionFlags & ~1) | 1);
     editor->group2CA4.motionFlags = (u8) (editor->group2CA4.motionFlags & ~1);
     if (*(u8 *)&editor->flag2B779 == 0) { /* read unsigned; the signed read compiles differently */

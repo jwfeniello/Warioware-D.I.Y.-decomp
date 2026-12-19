@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SaveSceneStateAndRelease ov002_021dff84_usa_context
 #define ReleaseSceneResources_021e1964 target_021e1964

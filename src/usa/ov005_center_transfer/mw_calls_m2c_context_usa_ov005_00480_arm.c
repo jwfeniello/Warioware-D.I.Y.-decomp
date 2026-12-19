@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitTransferWidgetPriorities ov005_021f3c80_usa_context
 #define gScreens target_020c94f4

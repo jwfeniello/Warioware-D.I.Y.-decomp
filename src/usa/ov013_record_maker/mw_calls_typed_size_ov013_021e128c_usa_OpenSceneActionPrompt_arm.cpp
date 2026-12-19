@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenSavingWindowThenLeave ov013_021e128c_usa_OpenSceneActionPrompt
-#define GetScenePromptConfig target_0203a2dc
+#define StartSaveJob target_0203a2dc
 #define PickSavingMessage target_021e20ac
 #define ShowPromptPlain target_020386ec
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -18,13 +18,13 @@ extern u8 target_0219f010[];
 extern SceneCallback gRecordHomeHandlers[];
 int PickSavingMessage(RecordHome *);
 void ShowPromptPlain(u8 *, MenuPromptSprite *, MemberCallbackRecord),
-    SetSpriteAnimationIndex(u8 *, int), GetScenePromptConfig(MenuPromptSprite *, int),
+    SetSpriteAnimationIndex(u8 *, int), StartSaveJob(MenuPromptSprite *, int),
     PlaySoundEffect(MusicSound *, int);
 }
 
 extern "C" int gEditLock;
 
-/* The saving window's style, passed to GetScenePromptConfig (meaning not
+/* The saving window's style, passed to StartSaveJob (meaning not
  * known; RECORD_HOME_EDIT_2 uses the second). */
 #define SAVING_WINDOW_STYLE 9
 #define SAVING_WINDOW_STYLE_2 11
@@ -45,10 +45,10 @@ extern "C" void OpenSavingWindowThenLeave(RecordHome *home) {
   switch (gEditLock) {
   case RECORD_HOME_EDIT_FREE:
   case RECORD_HOME_EDIT_LESSON:
-    GetScenePromptConfig(&home->savingWindow, SAVING_WINDOW_STYLE);
+    StartSaveJob(&home->savingWindow, SAVING_WINDOW_STYLE);
     break;
   case RECORD_HOME_EDIT_2:
-    GetScenePromptConfig(&home->savingWindow, SAVING_WINDOW_STYLE_2);
+    StartSaveJob(&home->savingWindow, SAVING_WINDOW_STYLE_2);
     break;
   }
   PlaySoundEffect(&home->effectSound, HOME_SOUND_SAVING);

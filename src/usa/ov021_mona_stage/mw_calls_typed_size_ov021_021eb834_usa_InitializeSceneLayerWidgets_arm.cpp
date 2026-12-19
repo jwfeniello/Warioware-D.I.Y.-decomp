@@ -1,61 +1,58 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_StartSessionIntro ov021_021eb834_usa_InitializeSceneLayerWidgets
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadPaletteFromBuffer target_02007b0c
-#define LoadSceneResourceDefault target_02007a58
-#define LoadTwoResources target_0200136c
-#define PlaySoundEffectAlt target_02005bb0
+#define LoadPaletteFile target_02007a58
+#define SetRomDirectory target_0200136c
+#define StopSoundEffect target_02005bb0
 #define PlaySoundIfEnabled target_02005b84
 #define AddDisplayChild target_02010eb0
+#define GetPaletteIndexForTarget target_02007eb0
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "wwdiy/mona_stage.h"
+
 extern "C" {
-extern u8 target_021ee15c[], gPalettes[], target_021eee54[],
-    target_021ee248[];
-int GetSpriteShapeSizeIndex(int);
-void LoadTwoResources(void *), PlaySoundEffectAlt(void *, int),
-    PlaySoundIfEnabled(void *, int), SetSpriteAnimParams(void *, int, int, int),
-    SetSpriteAnimationIndex(void *, int), AddDisplayChild(void *, void *),
-    LoadPaletteFromBuffer(void *, void *, int), LoadSceneResourceDefault(void *, void *, int);
+extern char gMonaDirectory[], gMonaFilmPaletteFile[];
+extern u8 gMonaSpritePalette[];
+int GetPaletteIndexForTarget(int);
+void SetRomDirectory(char *), StopSoundEffect(u8 *, int),
+    PlaySoundIfEnabled(u8 *, int), SetSpriteAnimParams(StageSprite *, int, int, int),
+    SetSpriteAnimationIndex(SpriteImage *, int), AddDisplayChild(PlayList *, StageSprite *),
+    LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int), LoadPaletteFile(PaletteBuffer *, char *, int);
 }
 
-extern "C" void MonaStage_StartSessionIntro(u8 *scene) {
+/* Hook onSessionStart: a retry starts outside the temple again (where the
+ * game over left the view), with the film's MONA_FILM_WALK. Fades the
+ * music out over 16 frames, and puts the explorers at the bottom edge and
+ * the angry face on the temple. */
+extern "C" void MonaStage_StartSessionIntro(MonaStage *stage) {
   int i;
 
-  LoadTwoResources(target_021ee15c);
-  PlaySoundEffectAlt(scene + 0x411c8, 16);
-  PlaySoundIfEnabled((scene + 0x411C8), 0x1BD);
-  SetSpriteAnimParams(scene + 0x44C88, (*(int *)(scene + 0x42304)),
-                  (*(int *)(scene + 0x42308)), 0);
-  (*(short *)(scene + 0x44DF4)) = 0x18;
-  SetSpriteAnimationIndex(scene + 0x44D50, 8);
-  (*(short *)(scene + 0x44C9C)) = 0x80;
-  (*(short *)(scene + 0x44C9E)) = 0xD9;
-  (*(u16 *)(scene + 0x44DEC)) =
-      (u16)(((*(u16 *)(scene + 0x44DEC)) & ~0xC00) | 0x400);
-  SetSpriteAnimParams(scene + 0x44DF8, (*(int *)(scene + 0x42314)),
-                  (*(int *)(scene + 0x42318)), 0);
-  (*(short *)(scene + 0x44F64)) = 0x28;
-  SetSpriteAnimationIndex(scene + 0x44EC0, 0x10);
-  (*(short *)(scene + 0x44E0C)) = 0x80;
-  (*(short *)(scene + 0x44E0E)) = 0x55;
+  SetRomDirectory(gMonaDirectory);
+  StopSoundEffect(stage->play.music, 16);
+  PlaySoundIfEnabled(stage->play.music, MONA_MUSIC_SESSION_INTRO);
+  SetSpriteAnimParams(&stage->explorers, stage->bottomBank.cells, stage->bottomBank.animations, 0);
+  stage->explorers.target = STAGE_BOTTOM_OBJ;
+  SetSpriteAnimationIndex(&stage->explorers.image, MONA_SEQUENCE_WALK_IN);
+  stage->explorers.x = 128;
+  stage->explorers.y = 217;
+  stage->explorers.image.attributes =
+      (u16)((stage->explorers.image.attributes & ~STAGE_SPRITE_PRIORITY_MASK) | STAGE_SPRITE_PRIORITY(1));
+  SetSpriteAnimParams(&stage->templeFace, stage->topBank.cells, stage->topBank.animations, 0);
+  stage->templeFace.target = STAGE_TOP_OBJ;
+  SetSpriteAnimationIndex(&stage->templeFace.image, MONA_SEQUENCE_TEMPLE_FACE);
+  stage->templeFace.x = 128;
+  stage->templeFace.y = 85;
   i = 0;
   do {
-    AddDisplayChild(scene + 0x262c, scene + 0x44c88 + i * 368);
+    AddDisplayChild(&stage->play.list262C, &stage->explorers + i); /* and templeFace */
     i += 1;
   } while (i < 2);
-  (*(int *)(scene + 0x461A4)) = 4;
-  (*(int *)(scene + 0x461A8)) = 0;
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
-                  target_021eee54, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes),
-                  target_021eee54, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes,
-                  target_021ee248, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes,
-                  target_021ee248, 0);
+  stage->sessionIntroStep = MONA_FILM_WALK;
+  stage->gateTick = 0;
+  LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_OBJ), gMonaSpritePalette, 0);
+  LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_OBJ), gMonaSpritePalette, 0);
+  LoadPaletteFile(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaFilmPaletteFile, 0);
+  LoadPaletteFile(STAGE_PALETTE(STAGE_TOP_BG), gMonaFilmPaletteFile, 0);
 }

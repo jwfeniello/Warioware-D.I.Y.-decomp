@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTechniqueButtons ov004_021e57ac_usa_arithmetic
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -9,7 +8,7 @@ typedef unsigned char u8;
 #include "wwdiy/company.h"
 
 /* Declared without parameters, as the matched code was built. */
-s32 ActivateButtonAndPlaySound();
+s32 ShowButtonStateAndPlaySound();
 
 /* Animations of the technique buttons and their marks. */
 #define BUTTON_LOCKED 9
@@ -32,20 +31,20 @@ void UpdateTechniqueButtons(CompanyScene *scene) {
         default:
             break;
         case 0:
-            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i], 0, BUTTON_LOCKED, 0);
-            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_LOCKED, 0);
+            ShowButtonStateAndPlaySound(scene, &scene->dojoSprites[i], 0, BUTTON_LOCKED, 0);
+            ShowButtonStateAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_LOCKED, 0);
             break;
         case 1:
-            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i], 0, i / 8 + BUTTON_NEW, 0);
-            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_NONE, 0);
+            ShowButtonStateAndPlaySound(scene, &scene->dojoSprites[i], 0, i / 8 + BUTTON_NEW, 0);
+            ShowButtonStateAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_NONE, 0);
             break;
         case 2:
-            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i], 0, i / 8, 0);
-            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_NONE, 0);
+            ShowButtonStateAndPlaySound(scene, &scene->dojoSprites[i], 0, i / 8, 0);
+            ShowButtonStateAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_NONE, 0);
             break;
         case 3:
-            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i], 0, BUTTON_DONE, 0);
-            ActivateButtonAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_NONE, 0);
+            ShowButtonStateAndPlaySound(scene, &scene->dojoSprites[i], 0, BUTTON_DONE, 0);
+            ShowButtonStateAndPlaySound(scene, &scene->dojoSprites[i + COMPANY_DOJO_MARK], 0, MARK_NONE, 0);
             break;
         }
         i += 1;

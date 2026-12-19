@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSoundEditorPanelVisibilityWide_021f7428 ov018_021f7428_usa_m2c
 #define SetSoundEditorPanelVisibilityNarrow_021f74d8 ov018_021f74d8_usa_m2c

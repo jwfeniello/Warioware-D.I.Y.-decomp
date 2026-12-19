@@ -6,7 +6,7 @@
 #define SetControlVisibility target_0200ea20
 #define StartSoundStreamIfInactive target_020183a4
 #define AnimatePromptTextFromTable target_02037cf8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
@@ -33,7 +33,7 @@ void AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int);
  * count-in. */
 extern "C" void HandleNoteEditorResumeButton(NoteEditor *editor,
                                              MusicWidget *button) {
-  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)button, 0, 1, 0);
   AnimatePromptTextFromTable(editor, button, (editor->timing.step == COUNT_IN_STEPS ? 0 : 2), 0);
   {
     MemberCallbackRecord callback = target_02207820[102];

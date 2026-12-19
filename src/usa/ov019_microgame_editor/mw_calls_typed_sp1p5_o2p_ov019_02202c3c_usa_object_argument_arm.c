@@ -1,16 +1,15 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenWinConditionGroupList ov019_02202c3c_usa_object_argument
 #define SetMotionReverse target_0200ee2c
 #define gPalettes target_021a0a6c
-#define IsEditorRuleSet target_02030ad8
-#define LoadBackgroundDefault target_02007f08
+#define IsWinConditionGroupUsed target_02030ad8
+#define LoadPaletteFileForTarget target_02007f08
 #define RefreshWinGroupToolbar target_021fccf0
 #define gSaveManagerHigh target_021cad24
-#define SeekControlAnimationToEnd target_0200e360
-#define LoadTwoResources target_0200136c
+#define JumpObjectMotionToEnd target_0200e360
+#define SetRomDirectory target_0200136c
 #define SetControlVisibility target_0200ea20
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define DrawWinConditionGroupList target_021f7188
 #define LoadEditorToolbarTilesBottom target_021f7734
 #define LoadEditorRowTilesOffset30 target_021f77a8
@@ -31,14 +30,14 @@ extern u8 gPalettes[];  /* a tile layer, probably main screen */
 extern s32 target_0220f170;
 extern s32 target_0220f31c;
 extern s32 target_0220f328;
-/* IsEditorRuleSet(game, group): the win-condition group is used. */
-s32 IsEditorRuleSet(s32 game, s32 group);
-u32 SeekControlAnimationToEnd(EditorControl *);
-void LoadTwoResources(s32 *);
-void LoadBackgroundDefault(u8 *layer, s32, s32 *file, s32);
+/* IsWinConditionGroupUsed(game, group): the win-condition group is used. */
+s32 IsWinConditionGroupUsed(s32 game, s32 group);
+u32 JumpObjectMotionToEnd(EditorControl *);
+void SetRomDirectory(s32 *);
+void LoadPaletteFileForTarget(u8 *layer, s32, s32 *file, s32);
 void SetControlVisibility(EditorControl *, s32);
 void SetMotionReverse(EditorControl *, s32);
-void SetControlPositionAndRefresh(EditorControl *, s16 x, s16 y);
+void PlaceDisplayObject(EditorControl *, s16 x, s16 y);
 void DrawWinConditionGroupList(MicrogameEditor *);
 void LoadEditorToolbarTilesBottom(MicrogameEditor *);
 void LoadEditorRowTilesOffset30(MicrogameEditor *);
@@ -67,10 +66,10 @@ void OpenWinConditionGroupList(MicrogameEditor *editor, s32 reverse) {
     SetEditorInputMode1(editor);
     SetControlVisibility(&editor->GROUP_CURSOR, 1);
     button = &editor->ruleButtons[editor->rule];
-    SetControlPositionAndRefresh(&editor->GROUP_CURSOR, button->x, button->y);
+    PlaceDisplayObject(&editor->GROUP_CURSOR, button->x, button->y);
     ShowSlidingEditorControl_02203498(editor, &editor->rulePanel, reverse, 1);
     SetMotionReverse(&editor->TOOLBAR(2), 1);
-    SetMotionReverse(&editor->TOOLBAR(3), IsEditorRuleSet(EDITED_GAME, editor->rule));
+    SetMotionReverse(&editor->TOOLBAR(3), IsWinConditionGroupUsed(EDITED_GAME, editor->rule));
     SetMotionReverse(&editor->TOOLBAR(4), 0);
     SetMotionReverse(&editor->TOOLBAR(9), 0);
     SetMotionReverse(&editor->TOOLBAR(11), 0);
@@ -80,13 +79,13 @@ void OpenWinConditionGroupList(MicrogameEditor *editor, s32 reverse) {
     SetMotionReverse(&editor->TOOLBAR(18), 0);
     SetMotionReverse(&editor->TOOLBAR(28), 0);
     SetMotionReverse(&editor->TOOLBAR(29), 0);
-    SeekControlAnimationToEnd(&editor->TOOLBAR(15));
+    JumpObjectMotionToEnd(&editor->TOOLBAR(15));
     SetMotionReverse(&editor->TOOLBAR(23), 0);
     SetMotionReverse(&editor->TOOLBAR(24), 0);
     SetMotionReverse(&editor->TOOLBAR(25), 0);
-    LoadTwoResources(&target_0220f170);
-    LoadBackgroundDefault(gPalettes, 0x34, &target_0220f31c, 0);
-    LoadBackgroundDefault(gPalettes, 0x18, &target_0220f328, 0);
+    SetRomDirectory(&target_0220f170);
+    LoadPaletteFileForTarget(gPalettes, 0x34, &target_0220f31c, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x18, &target_0220f328, 0);
     DrawWinConditionGroupList(editor);
     LoadEditorToolbarTilesBottom(editor);
     LoadEditorRowTilesOffset30(editor);

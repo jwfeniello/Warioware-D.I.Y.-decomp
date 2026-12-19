@@ -20,7 +20,7 @@ extern "C" void MoveEditorRuleLater(u8 *editor, u8 *widget) {
   scene = editor;
   currentGame = &CurrentGame;
   rules = (SavedRules *)(*currentGame + GAME_RULES);
-  ActivateButtonAndPlaySound(scene, widget, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, widget, 0, 1, 0);
   scene[SCENE_OFFSET(control.flags)] |= CONTROL_BUSY;
   RestartControlAnimation(scene + SCENE_OFFSET(control), 12);
   {
@@ -33,7 +33,7 @@ extern "C" void MoveEditorRuleLater(u8 *editor, u8 *widget) {
   case EDITOR_OBJECT_RULE: {
     SetPromptTextImmediate(scene, GetMessageString(Messages,
                                            selectedRule(scene) + 0x150008));
-    MoveSpriteToObjectPos(scene + RULE_CURSOR,
+    MoveDisplayObjectToObject(scene + RULE_CURSOR,
                     scene + SCENE_OFFSET(ruleButtons) + (selectedRule(scene) + 1) * SCENE_CONTROL_SIZE, 12, 4);
     SetEntryAnimation(scene + RULE_CURSOR, 0, 2);
     int wasEmpty = !IsObjectRuleSlotUsed((*currentGame), selectedObject(scene),
@@ -58,7 +58,7 @@ extern "C" void MoveEditorRuleLater(u8 *editor, u8 *widget) {
     break;
   }
   case EDITOR_RULE_ITEM: {
-    MoveSpriteToObjectPos(scene + ITEM_CURSOR,
+    MoveDisplayObjectToObject(scene + ITEM_CURSOR,
                     scene + SCENE_OFFSET(ruleItemButtons) + (selectedItem(scene) + 1) * SCENE_CONTROL_SIZE, 12, 4);
     SetEntryAnimation(scene + ITEM_CURSOR, 0, 2);
     selectedItem(scene) += 1;
@@ -96,10 +96,10 @@ extern "C" void MoveEditorRuleLater(u8 *editor, u8 *widget) {
   case EDITOR_WIN_GROUP: {
     SetPromptTextImmediate(scene, GetMessageString(Messages,
                                            selectedRule(scene) + 0x150026));
-    MoveSpriteToObjectPos(scene + RULE_CURSOR,
+    MoveDisplayObjectToObject(scene + RULE_CURSOR,
                     scene + SCENE_OFFSET(ruleButtons) + (selectedRule(scene) + 1) * SCENE_CONTROL_SIZE, 12, 4);
     SetEntryAnimation(scene + RULE_CURSOR, 0, 2);
-    int wasEmpty = !IsEditorRuleSet((*currentGame), selectedRule(scene));
+    int wasEmpty = !IsWinConditionGroupUsed((*currentGame), selectedRule(scene));
     selectedRule(scene) += 1;
     savedGroup = rules->winConditions[selectedRule(scene)];
     rules->winConditions[selectedRule(scene)] = rules->winConditions[selectedRule(scene) - 1];
@@ -115,7 +115,7 @@ extern "C" void MoveEditorRuleLater(u8 *editor, u8 *widget) {
   }
   case EDITOR_WIN_CONDITION: {
     SetPromptTextImmediate(scene, GetMessageString(Messages, 0x15001f));
-    MoveSpriteToObjectPos(scene + ITEM_CURSOR,
+    MoveDisplayObjectToObject(scene + ITEM_CURSOR,
                     scene + SCENE_OFFSET(ruleItemButtons) + (selectedItem(scene) + 1) * SCENE_CONTROL_SIZE, 12, 4);
     SetEntryAnimation(scene + ITEM_CURSOR, 0, 2);
     selectedItem(scene) += 1;

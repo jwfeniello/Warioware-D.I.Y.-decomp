@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressShipNext ov016_021e0c18_usa_CommitSceneRecordSelections
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetMotionReverse target_0200ee2c
 #define StartMotionDelay target_0200f274
 #define StartDisplayFade target_02012198
 #define SlideShipList target_021e2a0c
-#define ComputeRecordChecksum target_0202d8dc
-#define ComputeSaveRecordChecksum target_0202d914
+#define SetCreationHeaderChecksum target_0202d8dc
+#define SetCreationBodyChecksum target_0202d914
 #define GetKeyboardText target_0203b3d0
 #define SlideCaseOut target_02042710
 /* NAMES END */
@@ -14,13 +14,13 @@
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[];
-void ActivateButtonAndPlaySound(ShipScreen *, ShipSprite *, int, int, int), SetMotionReverse(void *, int),
+void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int, int, int), SetMotionReverse(void *, int),
     StartMotionDelay(SceneList *, int), SlideCaseOut(ShipCase *),
     StartDisplayFade(SceneFade *, int, int, int, int);
 }
 extern "C" {
-void SlideShipList(ShipScreen *, ShipList *, int), ComputeRecordChecksum(ShipHeader *),
-    ComputeSaveRecordChecksum(ShipHeader *), GetKeyboardText(Keyboard *, char *);
+void SlideShipList(ShipScreen *, ShipList *, int), SetCreationHeaderChecksum(ShipHeader *),
+    SetCreationBodyChecksum(ShipHeader *), GetKeyboardText(Keyboard *, char *);
 }
 
 /* The next button and the keyboard's OK (SHIP_CB_KEYBOARD_OK): locks the
@@ -36,7 +36,7 @@ extern "C" void PressShipNext(ShipScreen *ship,
   ship->base.control.flags |= SCENE_CONTROL_LOCKED;
   switch (ship->page) {
   case SHIP_PAGE_PACKAGE:
-    ActivateButtonAndPlaySound(ship, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(ship, button, 0, 1, 0);
     if (ship->creation) {
       if (ship->color >= 0)
         ship->creation->color = ship->color;
@@ -50,7 +50,7 @@ extern "C" void PressShipNext(ShipScreen *ship,
     SHIP_SET_CALLBACK(ship->base.control.done, SHIP_CB_NEXT_TO_LOGO);
     break;
   case SHIP_PAGE_LOGO:
-    ActivateButtonAndPlaySound(ship, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(ship, button, 0, 1, 0);
     if (ship->creation) {
       if (ship->logoColor >= 0)
         ship->creation->logoColor = ship->logoColor;
@@ -63,7 +63,7 @@ extern "C" void PressShipNext(ShipScreen *ship,
     SHIP_SET_CALLBACK(ship->base.control.done, SHIP_CB_NEXT_TO_LOCK);
     break;
   case SHIP_PAGE_LOCK:
-    ActivateButtonAndPlaySound(ship, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(ship, button, 0, 1, 0);
     if (ship->creation) {
       if (ship->lock >= 0)
         ship->creation->lock = ship->lock;
@@ -74,8 +74,8 @@ extern "C" void PressShipNext(ShipScreen *ship,
     ship->fade.engines = 16;
     StartDisplayFade(&ship->fade, SCENE_FADE_OUT, SHIP_FADE_FRAMES, 8, 1);
     SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_OPEN_PAGE_NEXT);
-    ComputeRecordChecksum(ship->creation);
-    ComputeSaveRecordChecksum(ship->creation);
+    SetCreationHeaderChecksum(ship->creation);
+    SetCreationBodyChecksum(ship->creation);
     break;
   case SHIP_PAGE_DESCRIPTION:
     if (ship->creation) {

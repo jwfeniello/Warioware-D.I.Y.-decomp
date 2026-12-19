@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DropQueuedRecordsForAid main_0201c168_usa_ghidra
 #define RemoveQueuedRecord target_0201bfc8

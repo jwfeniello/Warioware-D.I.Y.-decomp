@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowExplanationPicture ov004_021e5fcc_usa_global_method
 #define gSubBg1 target_021a0b34
-#define LoadTwoResources target_0200136c_a1
+#define SetRomDirectory target_0200136c_a1
 #define SetupSpriteWithResource target_02007a40_a5
-#define GetSpriteShapeSizeIndex target_02007eb0_a1
+#define GetPaletteIndexForTarget target_02007eb0_a1
 #define gExplanationPictures target_021ee398
 #define FillTileGrid target_020095d4_a2
 #define gPalettes target_021a0a6c
@@ -20,9 +19,9 @@ typedef unsigned char u8;
 #define PICTURE_PALETTE 11
 #define PALETTE_BYTES 0x20
 
-extern "C" s32 LoadTwoResources(s32);
+extern "C" s32 SetRomDirectory(s32);
 extern "C" s32 SetupSpriteWithResource(s32, s32, s32, s32, s32);
-extern "C" s32 GetSpriteShapeSizeIndex(s32);
+extern "C" s32 GetPaletteIndexForTarget(s32);
 extern "C" u8 target_021f0db8[];       /* "Menu/Company" */
 /* data_ov004_021ee398: per technique, COMPANY_HINT_PAGES tilemap files
  * of the pages' pictures (null past the technique's last page). */
@@ -40,8 +39,8 @@ struct Object_021a0b34 {
  * tilemap file (data_ov004_021ee398) into gSubBg1 with that palette. */
 extern "C" void ShowExplanationPicture(CompanyScene *scene, short technique, u8 page)
 {
-  LoadTwoResources((s32)target_021f0db8);
-  SetupSpriteWithResource((s32)&gPalettes[GetSpriteShapeSizeIndex(TARGET_SUB_BG)],
+  SetRomDirectory((s32)target_021f0db8);
+  SetupSpriteWithResource((s32)&gPalettes[GetPaletteIndexForTarget(TARGET_SUB_BG)],
                           PICTURE_PALETTE * PALETTE_BYTES, (s32)scene->palettes[2],
                           page * PALETTE_BYTES, PALETTE_BYTES);
   ((Object_021a0b34 *)&gSubBg1)->method_02009380((s32)gExplanationPictures[technique][page], 0, 0);

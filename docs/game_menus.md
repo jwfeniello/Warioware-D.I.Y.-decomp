@@ -200,8 +200,8 @@ Callers set these globals and then request mode 4:
 | `gShopEntryMode` | `0x021A2C60` | 0 from the main menu; 1 from the ship screen (place the new item); 2 to choose an item to import (MakerMatic, ov012, ov014, ov018) |
 | `gShopEntryBooth` | `0x021A2B94` | the booth (kind) to open |
 | `gShopFreshEntry` | `0x020C0B55` | 1 resets the shop's view and selection on start |
-| `data_021a2b98` | | a message offset in entry mode 2: message 0x50008 + it ("Select the game you want to import a background from", ...) |
-| `data_021a2b67` | | entry mode 2: open the home view instead of the booth; also lets the booth arrows show |
+| `gShopEntryMessage` | | a message offset in entry mode 2: message 0x50008 + it ("Select the game you want to import a background from", ...) |
+| `gShopEntryHome` | | entry mode 2: open the home view instead of the booth; also lets the booth arrows show |
 | `data_021a2b68` | | *probably* music timing; copied to the shelf's `showSlotMark` |
 | `data_020c0b56` | | set by `ExitShop`; meaning unknown |
 
@@ -258,9 +258,9 @@ The notes of the different screens do not agree on 3 and 4 (open question).
   changed flag at `+0x2334`). scene.h names it `helpText` (it used to call it `audioStream`).
 - **Saving window.** A `MenuPromptSprite` (0x190 bytes) shown with
   `ShowPromptPlain(scene, sprite, gNoCallback)` and started with
-  `GetScenePromptConfig(sprite, variant)`; sound 88. Its message is
+  `StartSaveJob(sprite, variant)`; sound 88. Its message is
   `MesgCommonW` 0 "Saving game!", 1 "Saving record!", 2 "Saving comic!",
-  4 "Saving job!" or, once the counter at `data_021a2cd4 + 0x18` has passed
+  4 "Saving job!" or, once the counter at `gGameApp + 0x18` has passed
   108000 frames (30 minutes), a random one of 5-7 ("How about taking a
   break?"). While the window is up `data_0219f010 + 0xD3` is 1.
 - **Edit-time counter.** While a maker home is shown (and its saving window
@@ -269,7 +269,7 @@ The notes of the different screens do not agree on 3 and 4 (open question).
   `SaveRecord.editTime[kind]`.
 - **Tutorial scripts.** Screens that run lessons embed an `EventProc` (0x30C
   bytes, `ConstructEventProc`), a sprite and a `MenuMask` for it, and start
-  it with `CheckScriptSceneReady`.
+  it with `ResumeTutorialScript`.
 
 ## Title screen (ov000)
 
@@ -312,7 +312,7 @@ effect registers, see [menu_ui.md](menu_ui.md#display-globals));
 0..16.
 
 Open questions: the pad at `0x9344`; the meaning of `StartScreenFadeOnce`
-and `CheckFileExistsWhenIdle` on `data_020ca010` (they take sound ids 0x14E,
+and `LoadScreenSoundGroup` on `data_020ca010` (they take sound ids 0x14E,
 0x14F, 0x150, 0x15, 0x3D, 0x0B; the names look wrong).
 
 ## Main menu (ov001)
@@ -350,7 +350,7 @@ date, tap OK to turn off", `AskToSetSystemDate`), then
 | `0x263C` / `0x2714` | `buttonList`, `buttons[11]` | 0-4 buildings, 5-9 highlights, 10 cursor |
 | `0x3E54` / `0x3F2C` | `signList`, `sign[1]` | `ShowMainMenuSign`, `DrawMainMenuDescription` |
 | `0x409C` | `fade` | |
-| `0x4178` | `scriptPanel` | an `EventProc`; `CheckScriptSceneReady` starts the lesson scripts with it; its done callback requests the mode in the button's id |
+| `0x4178` | `scriptPanel` | an `EventProc`; `ResumeTutorialScript` starts the lesson scripts with it; its done callback requests the mode in the button's id |
 | `0x4484`-`0x44A0` | picture scroll and zoom state | |
 
 Callbacks: `gMainMenuCallbacks` (`0x021E0580`, 21 entries, enum
@@ -407,7 +407,7 @@ position, and `StartMenuZoom` zooms BG2 (`gScreens` main words
 Each booth's shelf is the main binary's `Shelf` (`CShelf`, 0x99E4 bytes,
 [menu_ui.md](menu_ui.md#the-shelf-cshelf)) drawn with `ShopO_Shelf`. Pressing
 an item loads it into `workBuffers[0]`. The shelf buttons (secondary set 4)
-are [0] `SaveSelectedEntryAndRefresh`, [1] delete (`AskDeleteShelfItem`:
+are [0] `CloseShopShelf`, [1] delete (`AskDeleteShelfItem`:
 0x50061 + kind "Is it OK to delete this game?", or 0x5005D + kind for
 corrupted data), [2] edit (`EditShelfItem`, shown only while the byte at
 `SaveRecord + 0x6B6 + kind` is set, never for comics) and [3] play
@@ -422,7 +422,7 @@ will lose the game resting on the hand. Is this OK?"), then
 `SaveShelfAndLeave` saves the shelf (`SaveShelf`) and ends with
 `EndShopPlaced`; `LeaveWithoutPlacingItem` ends with `EndShopNotPlaced`. In
 entry mode 2 `ChooseShelfItem` (step 146) is the choose button.
-`SaveAndCloseScene` replaces the shop with mode 17 (the music editor on a
+`OpenShopRecordMusic` replaces the shop with mode 17 (the music editor on a
 record) when `gShopEntryBooth` is 0 and the kind is 1. `ExitShop` clears
 work buffer 0, saves when the save is dirty (entry mode 0) and returns.
 
@@ -479,7 +479,7 @@ player's games (group 0), `builtinRanks[period][10]` the built-in ones
 1 the week, 2 total. Lists (in `gShopShelfPage`): 0 both merged, 1 built-in,
 2 own; the period is in `gShopEntryTab`, the rank under the cursor in
 `gShopSlot`. So in views 5 and 6 those three globals do not mean shelf page,
-entry tab and slot. `SortMenuEntriesByScore` collects the counts into three
+entry tab and slot. `RankShopSales` collects the counts into three
 heaps (180 entries each) and sorts them (value descending, then group * 100
 + index); `SplitRankingByGroup` fills `itemRanks[4][90]` (own day, own total,
 built-in day, built-in total; 255 not ranked). `DrawSalesRanking` shows the
@@ -570,7 +570,7 @@ Open questions: view 6 and how it is reached (booth 3 has one option);
 `flags` bit 2; who reads `gShipPlaced` besides the ship screen; `gEditLock`
 values 2 and 3 in the shop; `data_0219f010 + 0xD3` (set when
 `data_021a2b68` is set and the shelf opens); whether `topFive` is the
-previous ranking; `DrawRankingLine` and `func_0204020c` (called with the
+previous ranking; `DrawRankingLine` and `CancelShelfLoad` (called with the
 shelf on every view change); which editors `editFrames[0]` and `[1]` count.
 
 ## D.I.Y. Studio (ov003)
@@ -642,15 +642,15 @@ and its opening message shown (`ShowCompanyRoomMessage`).
   8 and 8 steps (`gLessonStepCounts`); the steps of all three are numbered
   together (`gCompanyStep`, from 0, 6, 14). `StartSelectedLesson` requests
   mode 29 and calls `StartTutorial(gTutorialScript, kind, lesson, step)`.
-- **Jobs.** `StartSelectedJob` loads the job (`OpenRecordEntry(save, work
+- **Jobs.** `StartSelectedJob` loads the job (`StartCreationLoad(save, work
   buffer 1, 0, group 6, job)`) and stores it in
   `SaveManager.selection[0]`; if the save was dirty the "Saving!" window
   runs first. `OpenJobEditor` makes work buffer 1 the `writeRecord`, sets
-  `gEditLock` 2 and `data_021a2cd4 + 0x1C` to 1, and requests mode 15.
+  `gEditLock` 2 and `gGameApp + 0x1C` to 1, and requests mode 15.
   `AskEraseJob` / `EraseSelectedJob` erase a job's saved data. Job states
-  (`GetMenuSlotStatePrimary(save, 0, job)`, `SaveRecord + 0xA6D + job`): 3
+  (`GetJobStatus(save, 0, job)`, `SaveRecord + 0xA6D + job`): 3
   complete.
-- **Dojo.** Technique states (`GetMenuSlotStateSecondary`): 0 locked, 1 new,
+- **Dojo.** Technique states (`GetTechniqueStatus`): 0 locked, 1 new,
   2 open, 3 complete. In the problem room, Start (`PressProblemStart`)
   runs the board animation and after 80 frames `OpenTechniqueGame` loads
   the technique's game into work buffer 1, sets `gEditLock` 4 and requests
@@ -667,7 +667,7 @@ and its opening message shown (`ShowCompanyRoomMessage`).
 `CheckCompanyNotice` picks a notice (`CompanyScene.notice`): 1
 `SaveRecord.flags` bit 0x10000 clear (*probably* "name the company"), 2 the
 record lesson opens, 3 the comic lesson opens, 4/6/7 a kind's maker opens,
-5 when `startState` was 2, 8 `HasStorageNotification`, 9 new jobs, 10 new techniques,
+5 when `startState` was 2, 8 `CanOpenDojo`, 9 new jobs, 10 new techniques,
 11 all techniques complete. The window opens with
 `StartMaskTransition(1, 16)` on the speech window (a `CMask`). Notice 4 (the
 Super MakerMatic 21 opens) closes into `OpenBrandKeyboard`: `FactBrd.NSCR`,
@@ -712,7 +712,7 @@ Scene mode 9, class `CFactory`, type `FactoryScene`. Files from
 | ---: | --- |
 | 0 name | keyboard on the player's name (`OpenNameEntry`, `FactNam.NSCR`, random names from bank 54); `SaveRecord.playerName` |
 | 1 brand | keyboard on the brand (`OpenBrandEntry`, `FactBrd.NSCR`, random from bank 55); three labels join the brand with "games", "records", "comics" while typing (`PreviewBrandLabels`, `DrawBrandLabels`); `SaveRecord.brand` |
-| 2 sound | two options, applied at once (`SetSoundModeBySetting`); OK keeps it, cancel restores `savedSoundMode`; `SAVE_FLAG_SOUND_MODE` (flags bit 0) |
+| 2 sound | two options, applied at once (`SetSoundOutputMode`); OK keeps it, cancel restores `savedSoundMode`; `SAVE_FLAG_SOUND_MODE` (flags bit 0) |
 | 3 mic test | volume 50, mic stream on, meter 0-4 from the mean of the last 8 levels (`OpenMicTest`, `UpdateMicTestMeter`) |
 | 4 erase all data | two questions (0x18000B, 0x18000C), then a timing game; only a hit erases (`EraseAllSaveData`), message 0x18000E; a miss shows 0x18000F |
 | 5 staff roll | `LeaveFactoryForMode32`: mode 32; hidden while `progressFlags[8]` is 0; moves that byte from 1 to 2 and saves (*probably* a "new" mark) |
@@ -744,7 +744,7 @@ hit (`CheckEraseTimingHit`, sound 329, `eraseConfirmed` = 1), else a miss
 | `0x11BE4` | `menuItem` | |
 
 Callbacks: `gFactorySteps` (`0x021E17A0`, 40 entries, enum
-`FactoryStep`). The code reaches the save through `data_021a4d24`
+`FactoryStep`). The code reaches the save through `gSaveRecord2000`
 (`gSaveManager + 0x2000`).
 
 Open questions: what `SetSpriteFieldA4(manager, 0)` does;
@@ -766,7 +766,7 @@ record booth opens it (option 2). The exit button's fade ends in
   the record's length (`ShowRecordLength`), the position bar and knob.
 - **Banks** (`banks[12]`): an "all" tab, ten discs (one per bank), a cursor.
   Banks 0-4 are source 0 pages 0-4, banks 5-9 source 1 pages 0-4
-  (`InitRecordPlayerBanks`); a record is `OpenRecordEntry(gSaveManager,
+  (`InitRecordPlayerBanks`); a record is `StartCreationLoad(gSaveManager,
   workBuffers[0], SAVE_KIND_RECORD, source == 1, page * 18 + slot)`. Source
   1 is *probably* the built-in records, source 0 the player's own. The
   discs can be dragged to reorder the row (`DragRecordBankDisc`,
@@ -806,7 +806,7 @@ Previous restarts the record if it played past position 0x3C000.
 Open questions: what sources 0 and 1 are exactly; `0x11928`, `0x11FB4`,
 `0x19048` (written, not read); `data_021a2b3c[5]` bits 3, 6, 7;
 `data_0219f010 + 0xD0` (playback is skipped while 0); the set-up
-`func_ov007_021defec` and the row drop are not matched.
+`SetUpRecordPlayer` and the row drop are not matched.
 
 ## Super MakerMatic 21 (ov008)
 
@@ -823,7 +823,7 @@ virtual base). Opened by the D.I.Y. Studio's first option. Banks 3 and 4
    button (`LeaveMakerMatic`, then `ExitMakerMatic`: commit the save and
    return to the studio).
 2. **Slot screen** (`ChooseMakerCategory` -> `OpenMakerSlotScreen`): the
-   kind's two slots are loaded with `LoadSaveRecordToBuffer(gSaveManager,
+   kind's two slots are loaded with `LoadWholeCreation(gSaveManager,
    slotData[i], kind, 10, i)`; a 60-frame opening, then
    `ShowMakerSlotScreen`. Slots A and B with their titles ("Empty..."), a
    thumbnail (games), the pattern list (records) or the four panels
@@ -878,7 +878,7 @@ MakerMatic slot always counts as made by this save.
 Globals: `gMakerMaticKind` (`0x021A2C34`), `gMakerMaticSlot`
 (`0x021A2BEC`), `gMakerMaticLabel` (`0x021A2BF0`, 1 + 2 * kind + slot, 7
 while naming), `gMakerMaticCallbacks` (`0x021E5540`, 50 entries).
-`data_021a2cd4 + 0x1C` is set when a maker is opened from here;
+`gGameApp + 0x1C` is set when a maker is opened from here;
 `data_0219f010` bytes `0xD8`, `0xD3`, `0xD4` are set on the category screen
 (meaning unknown). Music: files 0x15 (category) and 0x16 + kind (slots).
 
@@ -1041,7 +1041,7 @@ opens:
 The game buttons are quit, save, test play and ship. Test play
 (`StartMakerTestPlay`) requests mode 19 with `gPlayMode` 3 and tempo 120.
 Ship (`PressMakerShipButton`, "Ship it?", then `StartMakerShipping` and
-`ExitSceneWithAnimationMode0`) replaces the scene with mode 28. Quit (`PressMakerQuitButton`, "Quit editing this
+`OpenShipScreenForGame`) replaces the scene with mode 28. Quit (`PressMakerQuitButton`, "Quit editing this
 game?") asks to save if the game changed (`AreGamesEqual` with the pointer
 at `gSaveManager + 0x23000`); the music keeps playing when the scene below
 is the MakerMatic. The microgame editor returns with
@@ -1163,7 +1163,7 @@ Handlers: `gRecordHomeHandlers` (`0x021E3440`, 41 entries, enum
 `gEditLock` 4 (a lesson) makes the play sequence do nothing.
 
 Open questions: the delete function and the page loaders are not matched;
-what `GetScenePromptConfig`'s variants 9 and 11 select; bar 24 and
+what `StartSaveJob`'s variants 9 and 11 select; bar 24 and
 `patternSprites[48]`, `[49]`; `SceneBase.unknown24C5`.
 
 ## Comic maker home (ov014)
@@ -1194,14 +1194,14 @@ Edit, Copy, Delete (used panel); on the title tab only Edit.
   (`PasteComicPanel`, `CopyComicPanel`) or Cancel -> `EndComicPanelCopy`.
 - Delete -> "Delete this panel?" -> `DeleteComicPanelAndRefresh`.
 - Import -> the shop (`OpenImportShop`: booth 2, entry mode 2,
-  `data_021a2b98` 7); back in slot 13 (`ResumeComicHome`) the import
+  `gShopEntryMessage` 7); back in slot 13 (`ResumeComicHome`) the import
   picker ("Import which panel?") -> "Import this panel?" ->
   `ImportComicPanel` (`CopyComicPanelFrom`) -> "You imported a panel!".
   "Other comic" goes back to the shop (`PressOtherComic`).
 - Quit -> "Quit comic editing?" / "Quit viewing comic?" -> unchanged:
   `LeaveComicHome`; changed: "Save?" -> yes saves and leaves; no -> "Your
   changes will not be saved. OK?".
-- Save -> `FinishComicSave` (`CopyFromSaveDataBuffer(gSaveManager,
+- Save -> `FinishComicSave` (`UpdateSavedCreationCopy(gSaveManager,
   workBuffers[1], 2)`).
 - Ship -> "Ship it?" -> `ShipComic`: mode 28 (replace), `gShipKind` 2.
 
@@ -1331,7 +1331,7 @@ the box lifts and closes (sound 369), the conveyor drops the pairs (sound
 | `0xC6C0` / `0xC6C4` | `page`, `nextPage` | |
 | `0xC6F4` | `keyboard` | |
 
-`GetScenePromptConfig`'s variant for the saving window is 5 + 7 * kind for
+`StartSaveJob`'s variant for the saving window is 5 + 7 * kind for
 an own creation, 6 + 7 * kind for a lesson, 7 + 7 * kind for a job.
 Callbacks: `gShipCallbacks` (`0x021E53F0`, 65 entries, enum
 `ShipCallback`); file names `gShipFiles` (`0x021E419C`; entry 0 is
@@ -1451,7 +1451,7 @@ import source) and `[1]` (`0x13000`, the creation being edited);
 creation (`SaveManager.savedCopy`, formerly `headerCount`); `loadSource` (`0x28B10`, 0 a
 creation from a save slot, 1 a built-in one); `writeRecord` (`0x28B2C`);
 `pairSlot[3]` (`0x28B30`); `selection[0]` (`0x28B48`, the job number);
-`dirty` (`0x28B08`). `data_021a4d24` is `gSaveManager + 0x2000`; several
+`dirty` (`0x28B08`). `gSaveRecord2000` is `gSaveManager + 0x2000`; several
 screens reach the record's flags through it.
 
 ## Other globals

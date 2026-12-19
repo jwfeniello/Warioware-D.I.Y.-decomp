@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitOsTimerSubsystem main_0209b6b0_usa_recovered_operand
 #define TailCall_02097064 target_02097058

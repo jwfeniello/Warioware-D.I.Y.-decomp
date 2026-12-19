@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferSelectionAnimation ov005_021fce78_usa_signed_state
 #define SetEntryAnimation target_02011960

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MakeFriendFromKey main_02024a88_usa_ghidra_stack
 #define IsFriendKeyValid target_02024a1c

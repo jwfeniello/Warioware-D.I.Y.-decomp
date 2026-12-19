@@ -6,7 +6,7 @@
 #define SizePromptToText target_020388fc
 #define ShowPromptPlain target_020386ec
 #define SetSpriteAnimationIndex target_0200aa2c
-#define GetScenePromptConfig target_0203a2dc
+#define StartSaveJob target_0203a2dc
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned char u8;
@@ -22,7 +22,7 @@ int GetMessageString(u8 *, int);
 void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise);
 void ShowPromptPlain(CompanyScene *, MenuPromptSprite *, SceneCallback),
-    SetSpriteAnimationIndex(void *, int), GetScenePromptConfig(MenuPromptSprite *, int),
+    SetSpriteAnimationIndex(void *, int), StartSaveJob(MenuPromptSprite *, int),
     PlaySoundEffect(void *sound, int);
 }
 #define UNKNOWN_0219F010_D3 0xD3
@@ -44,7 +44,7 @@ extern "C" void OpenJobSavingWindow(CompanyScene *s) {
   SizePromptToText(s, &s->windowTilemap1, message, COMPANY_PROMPT_ARGS);
   ShowPromptPlain(s, PROMPT_SPRITE(s), gNoCallback);
   SetSpriteAnimationIndex(&s->promptSprite[PROMPT_IMAGE], SAVING_ANIMATION);
-  GetScenePromptConfig(PROMPT_SPRITE(s), 1);
+  StartSaveJob(PROMPT_SPRITE(s), 1);
   SceneCallback next = gCompanyCallbacks[COMPANY_CALLBACK_SAVED_START_JOB];
   next.adjust -= SCENE_CALLBACK_ADJUST;
   PROMPT_SPRITE(s)->sprite.done = next;

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 typedef unsigned int u32;
 typedef unsigned short u16;
 

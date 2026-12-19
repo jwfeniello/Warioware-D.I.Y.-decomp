@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FinishCompanyNotice ov004_021e396c_usa_Function
 #define gCompanyCallbacks target_021eb480
 #define GetLessonProgress target_0202a4b4
-#define SetSceneRecordProgress target_0202a4a0
+#define SetLessonProgress target_0202a4a0
 #define gSaveManager target_021a2d24
 #define SetControlVisibility target_0200ea20
 #define StartMaskTransition target_020463c0
@@ -18,14 +19,14 @@ extern "C" u8 target_021a2b6c[];
 extern "C" u8 gCompanyCallbacks[];
 extern "C" void SetControlVisibility(void *a, s32 b);
 extern "C" s32 GetLessonProgress(void *a, s32 b, s32 c);
-extern "C" void SetSceneRecordProgress(void *a, s32 b, s32 c, s32 d);
+extern "C" void SetLessonProgress(void *a, s32 b, s32 c, s32 d);
 extern "C" void StartMaskTransition(void *a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
 #define B(x) (*(u8 *)(x))
 #define W(x) (*(u32 *)(x))
 #define S(x) (*(s32 *)(x))
 
-extern "C" void ov004_021e396c_usa_Function(u8 *p, u8 *q, void *r)
+extern "C" void FinishCompanyNotice(u8 *p, u8 *q, void *r)
 {
     if (S(p + 0x2b50) == 0) {
         return;
@@ -43,12 +44,12 @@ extern "C" void ov004_021e396c_usa_Function(u8 *p, u8 *q, void *r)
         break;
     case 2:
         if (GetLessonProgress(g, 1, 0) == 0) {
-            SetSceneRecordProgress(g, 1, 0, 1);
+            SetLessonProgress(g, 1, 0, 1);
         }
         break;
     case 3:
         if (GetLessonProgress(g, 2, 0) == 0) {
-            SetSceneRecordProgress(g, 2, 0, 1);
+            SetLessonProgress(g, 2, 0, 1);
         }
         break;
     case 5:

@@ -5,7 +5,7 @@
 #define gGraphicsMenuAnimation target_021a2ba0
 #define gSaveManagerHigh target_021cad24
 #define gBgLayers target_021a0ad0
-#define SquarePlusOne16 target_02031868
+#define GetArtBlocksPerFrame target_02031868
 #define GetFreeObjectTileCount target_0203135c
 #define PlaySoundEffect target_02005ba4
 #define PlayMotionWithCallback target_0200ee5c
@@ -23,7 +23,7 @@ extern u8 gBgLayers[]; /* the tilemap DrawNumberAlt writes into */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
-int SquarePlusOne16(int);
+int GetArtBlocksPerFrame(int);
 int GetFreeObjectTileCount(u8 *);
 void PlaySoundEffect(GraphicsSound *, int), DrawNumberAlt(u8 *, int, int, int, int, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
@@ -43,7 +43,7 @@ void PlaySoundEffect(GraphicsSound *, int), DrawNumberAlt(u8 *, int, int, int, i
  * ends in OpenObjectNameEditor. */
 extern "C" void AnimateObjectSizeCost(GraphicsObjectMenu *menu) {
   int frame = menu->controlTimer >> 12;
-  int cost = SquarePlusOne16(menu->objectSize);
+  int cost = GetArtBlocksPerFrame(menu->objectSize);
   if (frame <= cost && (frame & 1))
     PlaySoundEffect(&menu->soundEffects, SOUND_COUNT);
   if (frame > cost)

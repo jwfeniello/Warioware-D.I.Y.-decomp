@@ -1,56 +1,58 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SendGraphicsTilesToCard main_020085d4_usa_m2c
-#define DmaCopyGraphicsTiles_020084d0 main_020084d0_usa_m2c
+#define QueueClearVramBytes main_020085d4_usa_m2c
+#define ClearVramBytes main_020084d0_usa_m2c
 #define gDmaQueue target_020c88a4
 #define GetGraphicsTileBase target_02008ac0
 #define QueueDmaFill target_0200289c
-#define FlushAndStartDmaCopy target_02002ac0
+#define FlushAndDmaFill32 target_02002ac0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+#include "wwdiy/widget.h"
 
- QueueDmaFill();
- FlushAndStartDmaCopy();
-extern M2C_UNK gDmaQueue;
-s32 GetGraphicsTileBase();
+void QueueDmaFill();
+void FlushAndDmaFill32();               /* a 32-bit fill at once */
+extern int gDmaQueue;
+int GetGraphicsTileBase();
 
-void SendGraphicsTilesToCard(s32 arg0, s32 arg1, M2C_UNK arg2) {
-    if (arg0 & 0x10) {
-        if (arg0 & 4) {
-            QueueDmaFill(&gDmaQueue, arg1 + GetGraphicsTileBase(arg0 & ~0x28), 0, arg2, 0x20);
+/* Both functions clear `size` bytes of the VRAM of every target in `target`
+ * (main and sub engine, BG and OBJ), `offset` bytes from its character
+ * base. */
+
+/* With the DMA queue of the next VBlank. */
+void QueueClearVramBytes(int target, int offset, int size) {
+    if (target & GRAPHICS_MAIN_ENGINE) {
+        if (target & GRAPHICS_BG) {
+            QueueDmaFill(&gDmaQueue, offset + GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_BG(target)), 0, size, DMA_WIDTH_32);
         }
-        if (arg0 & 8) {
-            QueueDmaFill(&gDmaQueue, arg1 + GetGraphicsTileBase(arg0 & ~0x24), 0, arg2, 0x20);
+        if (target & GRAPHICS_OBJ) {
+            QueueDmaFill(&gDmaQueue, offset + GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_OBJ(target)), 0, size, DMA_WIDTH_32);
         }
     }
-    if (arg0 & 0x20) {
-        if (arg0 & 4) {
-            QueueDmaFill(&gDmaQueue, arg1 + GetGraphicsTileBase(arg0 & ~0x18), 0, arg2, 0x20);
+    if (target & GRAPHICS_SUB_ENGINE) {
+        if (target & GRAPHICS_BG) {
+            QueueDmaFill(&gDmaQueue, offset + GetGraphicsTileBase(GRAPHICS_ONLY_SUB_BG(target)), 0, size, DMA_WIDTH_32);
         }
-        if (arg0 & 8) {
-            QueueDmaFill(&gDmaQueue, arg1 + GetGraphicsTileBase(arg0 & ~0x14), 0, arg2, 0x20);
-        }
-    }
-}
-
-void DmaCopyGraphicsTiles_020084d0(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg0 & 0x10) {
-        if (arg0 & 4) {
-            FlushAndStartDmaCopy(&gDmaQueue, arg1 + GetGraphicsTileBase(arg0 & ~0x28), 0, arg2, 1);
-        }
-        if (arg0 & 8) {
-            FlushAndStartDmaCopy(&gDmaQueue, arg1 + GetGraphicsTileBase(arg0 & ~0x24), 0, arg2, 1);
-        }
-    }
-    if (arg0 & 0x20) {
-        if (arg0 & 4) {
-            FlushAndStartDmaCopy(&gDmaQueue, arg1 + GetGraphicsTileBase(arg0 & ~0x18), 0, arg2, 1);
-        }
-        if (arg0 & 8) {
-            FlushAndStartDmaCopy(&gDmaQueue, arg1 + GetGraphicsTileBase(arg0 & ~0x14), 0, arg2, 1);
+        if (target & GRAPHICS_OBJ) {
+            QueueDmaFill(&gDmaQueue, offset + GetGraphicsTileBase(GRAPHICS_ONLY_SUB_OBJ(target)), 0, size, DMA_WIDTH_32);
         }
     }
 }
 
+/* At once. */
+void ClearVramBytes(int target, int offset, int size) {
+    if (target & GRAPHICS_MAIN_ENGINE) {
+        if (target & GRAPHICS_BG) {
+            FlushAndDmaFill32(&gDmaQueue, offset + GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_BG(target)), 0, size, DMA_FLUSH);
+        }
+        if (target & GRAPHICS_OBJ) {
+            FlushAndDmaFill32(&gDmaQueue, offset + GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_OBJ(target)), 0, size, DMA_FLUSH);
+        }
+    }
+    if (target & GRAPHICS_SUB_ENGINE) {
+        if (target & GRAPHICS_BG) {
+            FlushAndDmaFill32(&gDmaQueue, offset + GetGraphicsTileBase(GRAPHICS_ONLY_SUB_BG(target)), 0, size, DMA_FLUSH);
+        }
+        if (target & GRAPHICS_OBJ) {
+            FlushAndDmaFill32(&gDmaQueue, offset + GetGraphicsTileBase(GRAPHICS_ONLY_SUB_OBJ(target)), 0, size, DMA_FLUSH);
+        }
+    }
+}

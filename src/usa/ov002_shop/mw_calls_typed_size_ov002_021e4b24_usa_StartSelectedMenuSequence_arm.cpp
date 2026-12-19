@@ -5,7 +5,7 @@
 #define RequestSceneMode target_02002298
 #define gEditLock target_021a2c24
 #define CloseSceneFileAndWaitDevice target_0202c1a4
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gSaveManager[], gSaveManagerHigh[];
 extern int gShopKind, gEditLock;
-void CloseSceneFileAndWaitDevice(u8 *, u8 *), CommitSaveWithWorkerSync(u8 *),
+void CloseSceneFileAndWaitDevice(u8 *, u8 *), WriteSaveAndWait(u8 *),
     RequestSceneMode(void *, int);
 }
 
@@ -28,7 +28,7 @@ extern "C" void StartItemEditor(ShopScene *scene) {
   CloseSceneFileAndWaitDevice(gSaveManager, data);
   *(u8 **)(gSaveManagerHigh + 0xb2c) = data;
   if (gSaveManagerHigh[0xb08]) /* SaveManager.dirty */
-    CommitSaveWithWorkerSync(gSaveManager);
+    WriteSaveAndWait(gSaveManager);
   switch (gShopKind) {
   case 0:
   default:

@@ -11,7 +11,7 @@
 #define QueueTransferChannelRequest target_021ff5e0
 #define SelectTransferDialogSprites target_021fc8ec
 #define ClearTransferContextFlags target_022003f0
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define IsTransferReceiveModeActive target_021ea9f4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
@@ -33,7 +33,7 @@ u8 *SelectTransferDialogSprites(u8 *, int);
 extern "C" {
 extern u8 target_0219f010[];
 void SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    ClearTransferContextFlags(u8 *), PlaySoundEffectAlt(u8 *, int);
+    ClearTransferContextFlags(u8 *), StopSoundEffect(u8 *, int);
 int IsTransferReceiveModeActive(u8 *);
 }
 

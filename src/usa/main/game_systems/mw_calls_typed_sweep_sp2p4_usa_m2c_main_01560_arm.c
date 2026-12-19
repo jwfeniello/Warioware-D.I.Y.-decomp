@@ -1,48 +1,46 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMicrogameDisplayObject main_02033b4c_usa_m2c_sweep_sp2p4_byte
-#define WriteTileRegionIfLoaded main_0203416c_usa_m2c_sweep_sp2p4_byte
+#define LoadMicrogameDisplayBackground main_0203416c_usa_m2c_sweep_sp2p4_byte
 #define WritePackedTileRegion target_01ff8bc4
-#define SetObjectAnimationPreviewParams target_02032f98
+#define SetDisplaySpriteFrame target_02032f98
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_engine.h"
 
- WritePackedTileRegion();
- SetObjectAnimationPreviewParams();
+void WritePackedTileRegion();
+void SetDisplaySpriteFrame();
 
-void DrawMicrogameDisplayObject(void *arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s16 arg4, s16 arg5, u8 arg6) {
-    s32 temp_r1;
-    s32 temp_r5;
-    void *temp_r3;
+/* Display slot 10: shows frame `frame` of an object's art at (x, y) of the
+ * play area; art -1 hides it. */
+void DrawMicrogameDisplayObject(MicrogameDisplay *display, int object, int art, int frame, short x, short y,
+                                u8 switchOn) {
+    u8 *game;
+    int offset;
+    u8 *base;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r1 == 0) {
+    game = display->game;
+    if (game == 0) {
         return;
     }
-    temp_r5 = arg1 * 0x118;
-    SetObjectAnimationPreviewParams(((void *)arg0) + 0x18 + temp_r5, temp_r1, arg1, arg2, arg3);
-    temp_r3 = ((void *)arg0) + temp_r5;
-    M2C_FIELD(temp_r3, s32 *, 0xE8) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
-    M2C_FIELD(temp_r3, s16 *, 0x2C) = (s16) (arg4 + 0x20);
-    M2C_FIELD(temp_r3, s16 *, 0x2E) = (s16) (arg5 + 0x20);
-    M2C_FIELD(temp_r3, u8 *, 0x119) = arg6;
-    M2C_FIELD(temp_r3, u8 *, 0x11A) = (u8) M2C_FIELD(arg0, u8 *, 8);
-    M2C_FIELD(temp_r3, u8 *, 0x11B) = (u8) M2C_FIELD(arg0, u8 *, 9);
+    offset = object * DISPLAY_SPRITE_SIZE;
+    SetDisplaySpriteFrame((u8 *)display->sprites + offset, game, object, art, frame);
+    base = (u8 *)display + offset;         /* DISPLAY_SHIFTED_BASE */
+    DISPLAY_SHIFTED_SPRITE(base)->target = display->target;
+    DISPLAY_SHIFTED_SPRITE(base)->x = x + DISPLAY_SCREEN_OFFSET;
+    DISPLAY_SHIFTED_SPRITE(base)->y = y + DISPLAY_SCREEN_OFFSET;
+    DISPLAY_SHIFTED_SPRITE(base)->switchOn = switchOn;
+    DISPLAY_SHIFTED_SPRITE(base)->flipX = display->flipX;
+    DISPLAY_SHIFTED_SPRITE(base)->flipY = display->flipY;
 }
 
-/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_780_1_arm.c. */
-void WriteTileRegionIfLoaded(void *arg0) {
-    s32 temp_r1;
+/* Older version, not used by the build (the current one is in
+ * mw_calls_typed_main_usa_780_1_arm.c): unpacks the game's background into
+ * the display's canvas. */
+void LoadMicrogameDisplayBackground(MicrogameDisplay *display) {
+    u8 *game;
 
-    temp_r1 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r1 == 0) {
+    game = display->game;
+    if (game == 0) {
         return;
     }
-    WritePackedTileRegion(((void *)arg0) + 0x10EC, temp_r1 + 0x100);
+    WritePackedTileRegion(&display->background, game + GAME_BACKGROUND);
 }
-

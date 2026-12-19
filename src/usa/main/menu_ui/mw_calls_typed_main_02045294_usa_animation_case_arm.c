@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RunLeftSpeakerCommand main_02045294_usa_animation_case
 #define SetControlVisibility target_0200ea20
 #define gBalloonCallbacks target_020c210c
 #define PushShownMotionKeyframe target_0200d75c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define UploadSpriteFrame target_02045a08
 #define ClearMotion target_0200d814
 #define SetMotionBob target_0200d91c
@@ -25,7 +24,7 @@ extern void ClearMotion();
 extern void SetMotionBob();
 extern void SetMotionOffset();
 extern void SetControlVisibility();
-extern void MoveWidgetToAbsolutePositionAlt();
+extern void MoveDisplayObjectTo();
 extern void UploadSpriteFrame();
 
 /* Runs a BalloonSpeakerCommand on the left speaker: hide or show it
@@ -56,14 +55,14 @@ int RunLeftSpeakerCommand(TutorialBalloon *balloon, int command, int unused3, in
     balloon->leftSpeaker.x = 0x60;
     balloon->leftSpeaker.y = BALLOON_SPEAKER_Y;
     SetMotionOffset(&balloon->leftSpeaker,0,0);
-    MoveWidgetToAbsolutePositionAlt(&balloon->leftSpeaker,BALLOON_SPEAKER_X,BALLOON_SPEAKER_Y,(ushort)balloon->delay,
+    MoveDisplayObjectTo(&balloon->leftSpeaker,BALLOON_SPEAKER_X,BALLOON_SPEAKER_Y,(ushort)balloon->delay,
                   '');
     balloon->leftSpeaker.motionFlags = balloon->leftSpeaker.motionFlags & ~0x2u;
     balloon->leftSpeaker.done = gBalloonCallbacks[0];
     break;
   case BALLOON_SPEAKER_LEAVE:
     balloon->delay = BALLOON_SPEAKER_MOVE_FRAMES;
-    MoveWidgetToAbsolutePositionAlt(&balloon->leftSpeaker,0x60,BALLOON_SPEAKER_Y,(ushort)balloon->delay,
+    MoveDisplayObjectTo(&balloon->leftSpeaker,0x60,BALLOON_SPEAKER_Y,(ushort)balloon->delay,
                   '');
     balloon->leftSpeaker.motionFlags = balloon->leftSpeaker.motionFlags & ~0x2u;
     balloon->leftSpeaker.done = gBalloonCallbacks[2];

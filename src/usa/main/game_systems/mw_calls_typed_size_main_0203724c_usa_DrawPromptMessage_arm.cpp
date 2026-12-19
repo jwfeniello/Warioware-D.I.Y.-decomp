@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMessageBarText main_0203724c_usa_DrawPromptMessage
 #define NNSi_G2dGetTextDirection target_02037360
-#define MeasureMessageGlyph target_0200b7d4
+#define HandleHelpTextColorTag target_0200b7d4
 #define CopyCanvasToVram target_01ff8724
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
 /* NAMES END */
@@ -16,7 +16,7 @@ extern "C" {
 void target_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
 Direction NNSi_G2dGetTextDirection(void *);
 // The tag callback of the tagged text drawing (NNSiG2dTagCallback).
-extern u8 MeasureMessageGlyph[];
+extern u8 HandleHelpTextColorTag[];
 // (canvas, target, VRAM offset): copies a canvas surface to VRAM.
 void CopyCanvasToVram(CanvasSurface *, int, int);
 // NNS_G2dCharCanvasInitForBG: (canvas, characters, width, height, colour
@@ -43,7 +43,7 @@ extern "C" void DrawMessageBarText(SceneBase *scene, SceneWidget *widget) {
   characters.methods->clear(&characters, BAR_TEXT_BACKGROUND);
   const char *text = scene->barText;
   if (text)
-    NNSi_G2dTextCanvasDrawTaggedText(&canvas, 2, 1, BAR_TEXT_COLOR, text, MeasureMessageGlyph, 0,
+    NNSi_G2dTextCanvasDrawTaggedText(&canvas, 2, 1, BAR_TEXT_COLOR, text, HandleHelpTextColorTag, 0,
                     NNSi_G2dGetTextDirection(canvas.font));
   CopyCanvasToVram(&scene->barImages[1], BAR_TEXT_TARGET, BAR_TEXT_VRAM);
   SceneCallback next = gSceneSteps[SCENE_STEP_REFRESH_TILES];

@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetField00 target_0204f800
-#define InvokeCallbackAndProcess target_0204f97c
+#define ArrayLength target_0204f800
+#define ArrayDeleteAt target_0204f97c
 #define DestructAndReturnSelf_020a8cb0 target_020a8cb0
 #define gsimalloc target_020511fc
-#define CreateDynamicArray target_0204f760
-#define GetArrayElement target_0204f808
+#define ArrayNew target_0204f760
+#define ArrayNth target_0204f808
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -14,15 +13,15 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-M2C_UNK InvokeCallbackAndProcess();
+M2C_UNK ArrayDeleteAt();
 M2C_UNK target_0205ffb4();
 M2C_UNK DestructAndReturnSelf_020a8cb0();
 extern s32 target_02066350();
 s32 * gsimalloc();
-s32 CreateDynamicArray();
-s32 GetField00();
+s32 ArrayNew();
+s32 ArrayLength();
 s32 target_02050548();
-void * GetArrayElement();
+void * ArrayNth();
 void target_0206656c();
 
 void main_0206639c_usa_m2c_abi_sweep_sp2p4_natural(void **arg0, void *arg1) {
@@ -56,15 +55,15 @@ loop_7:
 block_10:
             M2C_FIELD(var_r2, void **, 0x4C) = (void *) M2C_FIELD(arg1, void **, 0x4C);
 block_11:
-            if (GetField00(M2C_FIELD(arg1, s32 *, 0x3C)) != 0) {
+            if (ArrayLength(M2C_FIELD(arg1, s32 *, 0x3C)) != 0) {
                 do {
-                    temp_r0 = GetArrayElement(M2C_FIELD(arg1, s32 *, 0x3C), 0);
+                    temp_r0 = ArrayNth(M2C_FIELD(arg1, s32 *, 0x3C), 0);
                     temp_r2 = M2C_FIELD(temp_r0, s32 *, 0x10);
                     if (temp_r2 < 0x64) {
                         target_0205ffb4(arg0, M2C_FIELD(arg1, s32 *, 0x10), temp_r2, M2C_FIELD(temp_r0, s32 *, 0) + M2C_FIELD(temp_r0, s32 *, 0x14));
                     }
-                    InvokeCallbackAndProcess(M2C_FIELD(arg1, s32 *, 0x3C), 0);
-                } while (GetField00(M2C_FIELD(arg1, s32 *, 0x3C)) != 0);
+                    ArrayDeleteAt(M2C_FIELD(arg1, s32 *, 0x3C), 0);
+                } while (ArrayLength(M2C_FIELD(arg1, s32 *, 0x3C)) != 0);
             }
             target_02066350(arg0, arg1);
         }
@@ -86,7 +85,7 @@ s32 * main_02066588_usa_m2c_abi_sweep_sp2p4_natural(void **arg0, s32 arg1, s32 a
     M2C_FIELD(temp_r0, s32 *, 0x10) = arg1;
     M2C_FIELD(temp_r0, s32 *, 0x14) = (s32) (target_02050548(0) + 0x2710);
     M2C_FIELD(temp_r0, s32 **, 0x4C) = (s32 *) M2C_FIELD(temp_r5, s32 **, 0x5D4);
-    M2C_FIELD(temp_r0, s32 *, 0x3C) = CreateDynamicArray(0x18, 0, target_0206656c);
+    M2C_FIELD(temp_r0, s32 *, 0x3C) = ArrayNew(0x18, 0, target_0206656c);
     M2C_FIELD(temp_r5, s32 **, 0x5D4) = temp_r0;
     M2C_FIELD(temp_r0, s32 *, 0x44) = 0;
     M2C_FIELD(temp_r0, s32 *, 0x48) = 0;

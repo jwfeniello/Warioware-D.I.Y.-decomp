@@ -9,16 +9,16 @@
 #define PushShownMotionKeyframe target_0200d75c
 #define gMessageBank target_021a2760
 #define gBgLayers target_021a0ad0
-#define SetWidgetPositionX target_0200f5e0
+#define SetSlideInFromRight target_0200f5e0
 #define GetMessageString target_0200c3cc
 #define DrawMakerLabelText target_021e2b20
-#define SetWidgetPositionY target_0200f610
+#define SetSlideInFromBottom target_0200f610
 #define LoadMessageBank target_0200c2e0
-#define LoadTwoResources target_0200136c
-#define LoadBackgroundDefault target_02007f08
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFileForTarget target_02007f08
 #define FreeHeapLocked target_0200274c
-#define SetControlOffsetYAndRefresh target_0200f67c
-#define MoveControlToControl target_0200ef78
+#define SetSlideInFromLeft target_0200f67c
+#define PlaceDisplayObjectAt target_0200ef78
 #define StartAnimationSimple target_0200d730
 #define gNoCallback target_020bfc00
 #define gSaveManager target_021a2d24
@@ -30,13 +30,13 @@
 #define LoadObjCharFile target_0200aff0
 #define ResetBackgroundLayers target_02009b20
 #define AllocateTileBuffer target_02008d08
-#define ReloadBackgroundPalettes target_02009b8c
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define ClearAllBgLayers target_02009b8c
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define StartSlideInDiagonal target_0200f640
-#define IsStorageFlag2Clear target_02039df4
-#define StartSlideInFromLeft target_0200f3b4
+#define SetSlideInFromBottomLeft target_0200f640
+#define IsSaveFlag2Clear target_02039df4
+#define MoveLeftThen target_0200f3b4
 #define SetSpriteAnimParams target_020118bc
 #define StartDisplayFade target_02012198
 #define LoadKeyboard target_0203ac8c
@@ -57,27 +57,27 @@ void InitializeScenePromptControls(MakerMatic *);
 void LoadMessageBank(u8 *, s32);
 void ResetScreenSettings(ScreenSettings *);
 void ApplyDisplaySettings(ScreenSettings *);
-void LoadTwoResources(char *);
-void LoadBackgroundDefault(PaletteBuffer *, s32, char *, s32);
+void SetRomDirectory(char *);
+void LoadPaletteFileForTarget(PaletteBuffer *, s32, char *, s32);
 void LoadCharacterGraphicsFile(s32, char *, s32, s32);
 void LoadObjCharFile(s32, char *, s32, s32);
 void ResetBackgroundLayers(BgLayer *);
 void AllocateTileBuffer(BgLayer *, s32);
-void ReloadBackgroundPalettes(BgLayer *);
+void ClearAllBgLayers(BgLayer *);
 void LoadScreenTilemap(BgLayer *, char *, s32, s32);
 void FreeHeapLocked(void *);
-void *LoadAndRegisterPaletteFile(s32 *, char *, s32);
-void *LoadAndRegisterTextureFile(s32 *, char *, s32);
+void *LoadCellBankFile(s32 *, char *, s32);
+void *LoadAnimationBankFile(s32 *, char *, s32);
 void LoadCanvasCharFileWithFormat(CanvasSurface *, char *, s32, s32);
 void AttachSpriteWidgetToVector(SceneList *, MakerMaticSprite *, u8 *, s32, u8 *, s32, s32, s32);
-void StartSlideInDiagonal(MakerMaticSprite *, s32);
-void SetWidgetPositionX(MakerMaticSprite *, s32);
-void SetControlOffsetYAndRefresh(MakerMaticSprite *, s32);
-void SetWidgetPositionY(MakerMaticSprite *, s32);
-void MoveControlToControl(MakerMaticSprite *, MakerMaticSprite *);
-s32 IsStorageFlag2Clear(void);
+void SetSlideInFromBottomLeft(MakerMaticSprite *, s32);
+void SetSlideInFromRight(MakerMaticSprite *, s32);
+void SetSlideInFromLeft(MakerMaticSprite *, s32);
+void SetSlideInFromBottom(MakerMaticSprite *, s32);
+void PlaceDisplayObjectAt(MakerMaticSprite *, MakerMaticSprite *);
+s32 IsSaveFlag2Clear(void);
 void SetEntryAnimation(MakerMaticSprite *, s32, s32);
-void StartSlideInFromLeft(MakerMaticSprite *, s32, s32, u8 *, unsigned long long);
+void MoveLeftThen(MakerMaticSprite *, s32, s32, u8 *, unsigned long long);
 void SetSpriteAnimParams(MenuPromptSprite *, s32, s32, s32);
 void SetControlVisibility(void *, s32);
 void AddDisplayChild(SceneList *, void *);
@@ -157,14 +157,14 @@ extern "C" void SetUpMakerMaticScreen(MakerMatic *scene)
     *(s32 *)((u8 *)gScreens + 0x190) = 1;
     *(s32 *)((u8 *)gScreens + 0x194) = 0;
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_021e63a4);
-    LoadBackgroundDefault(gPalettes, 0x34, target_021e63b0, 0);
-    LoadBackgroundDefault(gPalettes, 0x38, target_021e63c0, 0);
+    SetRomDirectory(target_021e63a4);
+    LoadPaletteFileForTarget(gPalettes, 0x34, target_021e63b0, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, target_021e63c0, 0);
     LoadCharacterGraphicsFile(0x34, target_021e63d0, 0, 1);
     LoadObjCharFile(0x30, target_021e63e0, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     AllocateTileBuffer(&gSubBg1, 3);
-    ReloadBackgroundPalettes(gBgLayers);
+    ClearAllBgLayers(gBgLayers);
     LoadScreenTilemap(gBgLayers, target_021e63f0, 0, 0);
     LoadScreenTilemap(&gSubBg0, target_021e6400, 0, 0);
     LoadScreenTilemap(&gSubBg2, target_021e6410, 0, 0);
@@ -182,47 +182,47 @@ extern "C" void SetUpMakerMaticScreen(MakerMatic *scene)
         FreeHeapLocked(scene->spriteFiles.files[1]);
         scene->spriteFiles.files[1] = 0;
     }
-    scene->spriteFiles.files[0] = LoadAndRegisterPaletteFile(&scene->spriteFiles.palette, target_021e6448, 1);
-    scene->spriteFiles.files[1] = LoadAndRegisterTextureFile(&scene->spriteFiles.characters, target_021e6458, 1);
-    LoadTwoResources(target_021e6468);
+    scene->spriteFiles.files[0] = LoadCellBankFile(&scene->spriteFiles.cells, target_021e6448, 1);
+    scene->spriteFiles.files[1] = LoadAnimationBankFile(&scene->spriteFiles.animations, target_021e6458, 1);
+    SetRomDirectory(target_021e6468);
     LoadCanvasCharFileWithFormat(&scene->messageImage, target_021e6474, 0, 0);
     LoadScreenTilemap(&scene->windowFrames[0], target_021e6488, 0, 0);
     LoadScreenTilemap(&scene->windowFrames[1], target_021e649c, 0, 0);
     LoadScreenTilemap(&scene->windowFrames[2], target_021e64b0, 0, 0);
 
-    AttachSpriteWidgetToVector(&scene->categoryList, scene->categories, target_021e5da4, MAKERMATIC_CATEGORY_SPRITES, RECEIVER(scene), scene->spriteFiles.palette, scene->spriteFiles.characters, 0);
-    AttachSpriteWidgetToVector(&scene->slotButtonList, scene->slotButtons, target_021e6064, MAKERMATIC_SLOT_BUTTONS, RECEIVER(scene), scene->spriteFiles.palette, scene->spriteFiles.characters, 0);
-    AttachSpriteWidgetToVector(&scene->slotList, scene->slots, target_021e5c64, MAKERMATIC_SLOT_SPRITES, RECEIVER(scene), scene->spriteFiles.palette, scene->spriteFiles.characters, 0);
-    AttachSpriteWidgetToVector(&scene->lengthList, scene->lengthSprites, target_021e5b64, MAKERMATIC_LENGTH_SPRITES, RECEIVER(scene), scene->spriteFiles.palette, scene->spriteFiles.characters, 0);
-    AttachSpriteWidgetToVector(&scene->shortList, scene->shortMarks, target_021e39c8, MAKERMATIC_SHORT_MARKS, RECEIVER(scene), scene->spriteFiles.palette, scene->spriteFiles.characters, 0);
-    AttachSpriteWidgetToVector(&scene->longList, scene->longMarks, target_021e3e48, MAKERMATIC_LONG_MARKS, RECEIVER(scene), scene->spriteFiles.palette, scene->spriteFiles.characters, 0);
-    AttachSpriteWidgetToVector(&scene->patternList, scene->patternSprites, target_021e46c8, MAKERMATIC_PATTERN_SPRITES, RECEIVER(scene), scene->spriteFiles.palette, scene->spriteFiles.characters, 0);
-    AttachSpriteWidgetToVector(&scene->comicList, scene->comicSprites, target_021e37c8, MAKERMATIC_COMIC_SPRITES, RECEIVER(scene), scene->spriteFiles.palette, scene->spriteFiles.characters, 0);
+    AttachSpriteWidgetToVector(&scene->categoryList, scene->categories, target_021e5da4, MAKERMATIC_CATEGORY_SPRITES, RECEIVER(scene), scene->spriteFiles.cells, scene->spriteFiles.animations, 0);
+    AttachSpriteWidgetToVector(&scene->slotButtonList, scene->slotButtons, target_021e6064, MAKERMATIC_SLOT_BUTTONS, RECEIVER(scene), scene->spriteFiles.cells, scene->spriteFiles.animations, 0);
+    AttachSpriteWidgetToVector(&scene->slotList, scene->slots, target_021e5c64, MAKERMATIC_SLOT_SPRITES, RECEIVER(scene), scene->spriteFiles.cells, scene->spriteFiles.animations, 0);
+    AttachSpriteWidgetToVector(&scene->lengthList, scene->lengthSprites, target_021e5b64, MAKERMATIC_LENGTH_SPRITES, RECEIVER(scene), scene->spriteFiles.cells, scene->spriteFiles.animations, 0);
+    AttachSpriteWidgetToVector(&scene->shortList, scene->shortMarks, target_021e39c8, MAKERMATIC_SHORT_MARKS, RECEIVER(scene), scene->spriteFiles.cells, scene->spriteFiles.animations, 0);
+    AttachSpriteWidgetToVector(&scene->longList, scene->longMarks, target_021e3e48, MAKERMATIC_LONG_MARKS, RECEIVER(scene), scene->spriteFiles.cells, scene->spriteFiles.animations, 0);
+    AttachSpriteWidgetToVector(&scene->patternList, scene->patternSprites, target_021e46c8, MAKERMATIC_PATTERN_SPRITES, RECEIVER(scene), scene->spriteFiles.cells, scene->spriteFiles.animations, 0);
+    AttachSpriteWidgetToVector(&scene->comicList, scene->comicSprites, target_021e37c8, MAKERMATIC_COMIC_SPRITES, RECEIVER(scene), scene->spriteFiles.cells, scene->spriteFiles.animations, 0);
 
     /* The slot screen's buttons slide in from below and the sides. */
-    StartSlideInDiagonal(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 0x20);
-    SetWidgetPositionX(&scene->slotButtons[MAKERMATIC_SLOT_OK], 0x30);
-    SetControlOffsetYAndRefresh(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 0x30);
-    SetWidgetPositionX(&scene->slotButtons[MAKERMATIC_SLOT_NEW], 0x30);
-    SetWidgetPositionX(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 0x30);
-    SetWidgetPositionY(&scene->slotButtons[MAKERMATIC_SLOT_DELETE], 0x20);
-    SetWidgetPositionY(&scene->slotButtons[MAKERMATIC_SLOT_COPY], 0x20);
-    SetWidgetPositionY(&scene->slotButtons[MAKERMATIC_SLOT_IMPORT], 0x20);
-    SetControlOffsetYAndRefresh(&scene->slotButtons[MAKERMATIC_SLOT_COPY_HERE], 0x30);
-    SetWidgetPositionX(&scene->slotButtons[MAKERMATIC_SLOT_COPY_CANCEL], 0x30);
+    SetSlideInFromBottomLeft(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 0x20);
+    SetSlideInFromRight(&scene->slotButtons[MAKERMATIC_SLOT_OK], 0x30);
+    SetSlideInFromLeft(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL], 0x30);
+    SetSlideInFromRight(&scene->slotButtons[MAKERMATIC_SLOT_NEW], 0x30);
+    SetSlideInFromRight(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 0x30);
+    SetSlideInFromBottom(&scene->slotButtons[MAKERMATIC_SLOT_DELETE], 0x20);
+    SetSlideInFromBottom(&scene->slotButtons[MAKERMATIC_SLOT_COPY], 0x20);
+    SetSlideInFromBottom(&scene->slotButtons[MAKERMATIC_SLOT_IMPORT], 0x20);
+    SetSlideInFromLeft(&scene->slotButtons[MAKERMATIC_SLOT_COPY_HERE], 0x30);
+    SetSlideInFromRight(&scene->slotButtons[MAKERMATIC_SLOT_COPY_CANCEL], 0x30);
 
     scene->slotButtonList.receiver = RECEIVER(scene);
     scene->slotButtonList.step = gNoCallback;
-    MoveControlToControl(&scene->categories[MAKERMATIC_CATEGORY_CURSOR], (MakerMaticSprite *)((u8 *)scene->categories + gMakerMaticKind * MAKERMATIC_SPRITE_SIZE));
-    SetEntryAnimation(&scene->categories[MAKERMATIC_CATEGORY_MUSIC], 0, IsStorageFlag2Clear());
+    PlaceDisplayObjectAt(&scene->categories[MAKERMATIC_CATEGORY_CURSOR], (MakerMaticSprite *)((u8 *)scene->categories + gMakerMaticKind * MAKERMATIC_SPRITE_SIZE));
+    SetEntryAnimation(&scene->categories[MAKERMATIC_CATEGORY_MUSIC], 0, IsSaveFlag2Clear());
     {
         SceneCallback callback = gMakerMaticCallbacks[MAKERMATIC_CB_SHOW_LABEL];
         callback.adjust -= SCENE_CALLBACK_ADJUST;
         SceneCallback *callbackPointer = &callback;
-        StartSlideInFromLeft(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0x48, 8, RECEIVER(scene), *(unsigned long long *)callbackPointer);
+        MoveLeftThen(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0x48, 8, RECEIVER(scene), *(unsigned long long *)callbackPointer);
     }
-    MoveControlToControl(&scene->slots[MAKERMATIC_SLOT_CURSOR], (MakerMaticSprite *)((u8 *)scene->slots + gMakerMaticSlot * MAKERMATIC_SPRITE_SIZE));
-    SetSpriteAnimParams(&scene->promptSprite, scene->spriteFiles.palette, scene->spriteFiles.characters, 0);
+    PlaceDisplayObjectAt(&scene->slots[MAKERMATIC_SLOT_CURSOR], (MakerMaticSprite *)((u8 *)scene->slots + gMakerMaticSlot * MAKERMATIC_SPRITE_SIZE));
+    SetSpriteAnimParams(&scene->promptSprite, scene->spriteFiles.cells, scene->spriteFiles.animations, 0);
     scene->promptSprite.sprite.x = 0x80;
     scene->promptSprite.sprite.y = 0x6c;
     scene->promptSprite.sprite.receiver = RECEIVER(scene);

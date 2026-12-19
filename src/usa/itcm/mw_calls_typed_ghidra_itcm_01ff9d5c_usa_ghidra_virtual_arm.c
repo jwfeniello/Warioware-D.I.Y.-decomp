@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestartMicrogameRuntime itcm_01ff9d5c_usa_ghidra_virtual
 #define DecodeMicrogameRulesAndInitializeObjects target_01ff9e48

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlaySoundEffect24 ov017_021fcca0_usa_m2c
 #define LeaveGraphicsObjectMenuScene ov017_021fd0d4_usa_m2c
@@ -29,7 +28,6 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
 void WritePackedTileRegion();

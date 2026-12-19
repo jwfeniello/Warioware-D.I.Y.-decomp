@@ -1,48 +1,51 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_IsSessionIntroDone ov021_021eba04_usa_UpdateScenePhase
 #define SetControlVisibility target_0200ea20
-#define ConfigureSceneBackgroundBanks target_021ece94
-#define UpdateStageLayerBlendAndVisibility target_021ed0b4
-#define SetLayerBlendAlpha target_021ed220
-#define LoadPhaseMeterTiles target_021ed160
+#define MonaStage_ShowCorridor target_021ece94
+#define MonaStage_WalkToTemple target_021ed0b4
+#define MonaStage_SetDarkness target_021ed220
+#define MonaStage_OpenLight target_021ed160
 /* NAMES END */
+#include "wwdiy/mona_stage.h"
 
-typedef unsigned char u8;
 extern "C" {
-extern int target_021ed34c[];
-void SetControlVisibility(u8 *, int), ConfigureSceneBackgroundBanks(u8 *),
-    UpdateStageLayerBlendAndVisibility(u8 *, u8 *, int), SetLayerBlendAlpha(u8 *, int),
-    LoadPhaseMeterTiles(u8 *, int);
+extern int gMonaFilmStepEnds[];
+void SetControlVisibility(StageSprite *, int), MonaStage_ShowCorridor(MonaStage *),
+    MonaStage_WalkToTemple(MonaStage *, StageSprite *, int), MonaStage_SetDarkness(MonaStage *, int),
+    MonaStage_OpenLight(MonaStage *, int);
 }
-extern "C" int MonaStage_IsSessionIntroDone(u8 *scene, int time) {
-  int frame = time >> 12;
-  if (frame + 660 >= target_021ed34c[(*(int *)(scene + 0x461a4))] &&
-      (*(int *)(scene + 0x461a4)) < 6) {
-    ++(*(int *)(scene + 0x461a4));
-    switch ((*(int *)(scene + 0x461a4))) {
-    case 5:
-      SetControlVisibility(scene + 0x44c88, 0);
-      SetControlVisibility(scene + 0x44df8, 0);
-      ConfigureSceneBackgroundBanks(scene);
+
+/* Hook sessionIntroDone: the film from its tick 660 on, so 240 ticks: the
+ * explorers walk into the temple, the corridor appears. */
+extern "C" int MonaStage_IsSessionIntroDone(MonaStage *stage, int time) {
+  int tick = STAGE_TICKS(time);
+  if (tick + MONA_FILM_WALK_START >= gMonaFilmStepEnds[stage->sessionIntroStep] &&
+      stage->sessionIntroStep < MONA_FILM_LIGHT) {
+    ++stage->sessionIntroStep;
+    switch (stage->sessionIntroStep) {
+    case MONA_FILM_CORRIDOR:
+      SetControlVisibility(&stage->explorers, 0);
+      SetControlVisibility(&stage->templeFace, 0);
+      MonaStage_ShowCorridor(stage);
       break;
-    case 6:
+    case MONA_FILM_LIGHT:
       break;
     }
   }
   int elapsed =
-      (*(int *)(scene + 0x461a4)) == 0
-          ? frame + 660
-          : frame + 660 - target_021ed34c[(*(int *)(scene + 0x461a4)) - 1];
-  switch ((*(int *)(scene + 0x461a4))) {
-  case 4:
-    UpdateStageLayerBlendAndVisibility(scene, scene + 0x44c88, elapsed);
+      stage->sessionIntroStep == 0
+          ? tick + MONA_FILM_WALK_START
+          : tick + MONA_FILM_WALK_START - gMonaFilmStepEnds[stage->sessionIntroStep - 1];
+  switch (stage->sessionIntroStep) {
+  case MONA_FILM_WALK:
+    MonaStage_WalkToTemple(stage, &stage->explorers, elapsed);
     break;
-  case 5:
-    SetLayerBlendAlpha(scene, 16 - elapsed / 2);
+  case MONA_FILM_CORRIDOR:
+    MonaStage_SetDarkness(stage, MONA_DARKNESS_FULL - elapsed / 2);
     break;
-  case 6:
-    LoadPhaseMeterTiles(scene, elapsed);
+  case MONA_FILM_LIGHT:
+    MonaStage_OpenLight(stage, elapsed);
     break;
   }
-  return frame + 660 > 900;
+  return tick + MONA_FILM_WALK_START > MONA_FILM_END;
 }

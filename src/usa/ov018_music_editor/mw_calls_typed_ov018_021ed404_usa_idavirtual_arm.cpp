@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSoundEditorFrame ov018_021ed404_usa_idavirtual
 #define DrawNextMessageGlyph target_02039198

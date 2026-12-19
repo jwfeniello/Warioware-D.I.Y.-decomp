@@ -5,13 +5,13 @@
 #define gSound target_020ca010
 #define gSaveManagerHigh target_021cad24
 #define StopSongPreview target_021e2acc
-#define PlaySoundEffectAlt target_02005bb0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define StopSoundEffect target_02005bb0
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
 extern "C" {
-void PlaySoundEffectAlt(u8 *, int);
+void StopSoundEffect(u8 *, int);
 void StartDisplayFade(u8 *, int, int, int, int);
 }
 
@@ -39,7 +39,7 @@ struct Stats {
  * preview and the music, and counts one play in the game's statistics. */
 extern "C" void PressMakerTestPlayButton(MicrogameMaker *scene,
                                                                   MakerWidget *control) {
-  ActivateButtonAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
   StartDisplayFade((u8 *)&scene->fade, FADE_OUT, 16, 1, 1);
   {
     MemberCallbackRecord callback =

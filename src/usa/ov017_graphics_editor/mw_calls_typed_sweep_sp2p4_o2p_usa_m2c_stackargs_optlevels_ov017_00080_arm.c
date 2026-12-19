@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawPickerAnimationName ov017_021ec440_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 #define gSaveManagerHigh target_021cad24
@@ -10,14 +9,13 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */
 s32 GetObjectArtName(unsigned char *game, s32 object, s32 animation);
 void SetMotionReverse(void *, s32);
-void DrawSpriteText_020376c4(void *, M2C_UNK *, s32);
+void DrawSpriteText_020376c4(void *, void *, s32);
 
 /* Draws the name of the animation chosen in the frame picker and sets the
  * active bit of the two picker name widgets. */

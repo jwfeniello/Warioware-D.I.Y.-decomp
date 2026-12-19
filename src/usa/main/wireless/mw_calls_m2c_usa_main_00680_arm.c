@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AssertMpHandleBusy main_02018744_usa_m2c
 #define GetPendingByteCount main_02018be8_usa_m2c

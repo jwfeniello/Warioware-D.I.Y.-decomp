@@ -2,13 +2,13 @@
 #define DrawCaseHeader main_0204128c_usa_ConfigureSceneControlText
 #define DrawPackageNumber target_02041808
 #define GetCharacterSpriteWidth target_020406a0
-#define DrawDateTimeSprites target_020419f4
+#define DrawCaseDate target_020419f4
 #define GetCaseShippedDay target_02042cfc
 #define LayoutCaseFront target_02041be4
 #define DrawAlignedSpriteLabel target_02041598
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define SetTextPositionOffset target_020424a0
+#define PlaceCaseLengthDigit target_020424a0
 #define GetTextMaxLineWidth target_0200b738
 #define gFont target_021a0a38
 /* NAMES END */
@@ -27,10 +27,10 @@ extern "C" {
 /* A value per kind passed to DrawPackageNumber. */
 extern signed char target_020b8038[];
 void LayoutCaseFront(CreationCase *), DrawPackageNumber(CreationCase *, int, int, u8 *),
-    DrawDateTimeSprites(CreationCase *, void *, int, int, int),
+    DrawCaseDate(CreationCase *, void *, int, int, int),
     DrawAlignedSpriteLabel(CreationCase *, void *, u8 *, int, int, int, int, int, int, int),
     SetControlVisibility(void *, int), SetEntryAnimation(void *, int, int),
-    SetTextPositionOffset(CreationCase *, void *, int);
+    PlaceCaseLengthDigit(CreationCase *, void *, int);
 int GetCaseShippedDay(CreationCase *, u8 *), GetCharacterSpriteWidth(int),
     GetTextMaxLineWidth(u8 *, int, u8 *);
 }
@@ -38,7 +38,7 @@ int GetCaseShippedDay(CreationCase *, u8 *), GetCharacterSpriteWidth(int),
 /* Draws a creation's header on the case: takes the colours, design and
  * sticker from it (a special design, 8, sets them all to 8), draws the
  * package layout, then by kind: a game gets the letter and number sprites
- * in the accent colour's style; a comic its title on titleLabel and
+ * in the accent colour's style; a comic its title on caseAuthor and
  * sprite228 right-aligned beside it (56 less the title's width) and the
  * same sprites in the main colour's style. Records are drawn by
  * DrawSceneControlLabel. */
@@ -62,14 +62,14 @@ extern "C" void DrawCaseHeader(CreationCase *box,
                     target_020b8038[box->kind], header);
     int count = GetCaseShippedDay(box, header);
     int alternate = GetCharacterSpriteWidth(box->accentColor) == 1;
-    DrawDateTimeSprites(box, box->letterSprites, count, (u8)alternate, 1);
+    DrawCaseDate(box, box->caseDateDigits, count, (u8)alternate, 1);
     break;
   }
   case 2: {
     int style = GetCharacterSpriteWidth(box->color);
-    if (box->titleLabel) {
+    if (box->caseAuthor) {
       header[HEADER_TITLE_END] = 0;
-      DrawAlignedSpriteLabel(box, box->titleLabel, header + HEADER_TITLE, 8, 2,
+      DrawAlignedSpriteLabel(box, box->caseAuthor, header + HEADER_TITLE, 8, 2,
                       style, 0, 0, 1, 0);
     }
     if (box->sprite228) {
@@ -77,13 +77,13 @@ extern "C" void DrawCaseHeader(CreationCase *box,
       SetEntryAnimation(box->sprite228, 0, style == 1);
       header[HEADER_TITLE_END] = 0;
       int width = GetTextMaxLineWidth(gFont, 0, header + HEADER_TITLE);
-      SetTextPositionOffset(box, box->sprite228, 56 - width);
+      PlaceCaseLengthDigit(box, box->sprite228, 56 - width);
     }
     DrawPackageNumber(box, box->color,
                     target_020b8038[box->kind], header);
     int count = GetCaseShippedDay(box, header);
     int alternate = GetCharacterSpriteWidth(box->color) == 1;
-    DrawDateTimeSprites(box, box->letterSprites, count, (u8)alternate, 1);
+    DrawCaseDate(box, box->caseDateDigits, count, (u8)alternate, 1);
     break;
   }
   }

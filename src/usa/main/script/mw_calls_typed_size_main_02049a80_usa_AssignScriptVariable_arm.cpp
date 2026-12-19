@@ -1,18 +1,20 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AssignScriptVariable main_02049a80_usa_AssignScriptVariable
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define ScriptCmdAssign main_02049a80_usa_AssignScriptVariable
+#define gScriptVariables target_021cc9dc
+#define gScriptCommand target_021cc998
+#define ReadScriptU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
 #define gTutorialScript target_021cc990
 /* NAMES END */
 #include "generated/script_command.h"
 extern "C" {
-extern ScriptValue target_021cc9dc[];
+extern ScriptValue gScriptVariables[];
 }
 
-extern "C" int AssignScriptVariable(u8 *script) {
-  u8 *command = (u8 *)&target_021cc998;
+extern "C" int ScriptCmdAssign(u8 *script) {
+  u8 *command = (u8 *)&gScriptCommand;
   u8 slot = 0;
-  ResolveScriptVariableOperandU8(script, &slot, command + 4);
+  ReadScriptU8(script, &slot, command + 4);
   if (slot >= 8)
     return 1;
   ScriptValue *out = GetScriptVariableSlot(gTutorialScript, slot);
@@ -40,7 +42,7 @@ extern "C" int AssignScriptVariable(u8 *script) {
     unsigned i = source.data.byte;
     if (i >= 8)
       return 1;
-    ScriptValue *other = i < 8 ? target_021cc9dc + i : 0;
+    ScriptValue *other = i < 8 ? gScriptVariables + i : 0;
     out->kind = other->kind;
     out->data.integer = other->data.integer;
     break;

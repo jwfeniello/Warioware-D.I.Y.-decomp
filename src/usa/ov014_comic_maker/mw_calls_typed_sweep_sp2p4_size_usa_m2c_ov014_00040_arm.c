@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadComicHomeTabBackground ov014_021e1994_usa_m2c_sweep_sp2p4_byte_s
 #define gScreens target_020c94f4

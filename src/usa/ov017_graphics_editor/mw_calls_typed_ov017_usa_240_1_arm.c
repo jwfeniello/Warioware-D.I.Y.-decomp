@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreFrameEditorPanel_021fd548 ov017_021fd548_usa_typed
 #define SetControlVisibility target_0200ea20

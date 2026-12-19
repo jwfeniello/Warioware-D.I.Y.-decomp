@@ -3,7 +3,7 @@
 #define GetTransferRecordSlotAtOffset target_021f5b68
 #define RequestTransferPreviewRefresh target_022022b0
 #define SlideCaseOut target_02042710
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -13,7 +13,7 @@ extern int target_021a2b80, target_021a2bd0;
 extern u8 *target_021a2b90;
 extern MemberCallbackRecord target_02205fa0[];
 int GetTransferRecordSlotAtOffset(u8 *, int);
-void RequestTransferPreviewRefresh(u8 *), SlideCaseOut(u8 *), SeekControlAnimationToEnd(u8 *),
+void RequestTransferPreviewRefresh(u8 *), SlideCaseOut(u8 *), JumpObjectMotionToEnd(u8 *),
     SetControlVisibility(u8 *, int);
 }
 
@@ -62,7 +62,7 @@ extern "C" void SetTransferSelectionPreview(u8 *s, int open,
     *(MemberCallbackRecord *)(s + 0x22e90) = action;
     *(int *)(s + 0x2554) = 0;
     if (hide) {
-      SeekControlAnimationToEnd(s + 0x22bdc);
+      JumpObjectMotionToEnd(s + 0x22bdc);
       SetControlVisibility(s + 0x22bdc, 0);
     }
   }

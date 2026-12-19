@@ -5,7 +5,7 @@
 #define UpdateSaveLoad target_0202c054
 #define gShelfHandlers target_020c1bf4
 #define gNoCallback target_020bfc00
-#define LoadSaveRecordFromArchive target_0202bef8
+#define StartCreationLoadFrom target_0202bef8
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ extern "C" SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum
 extern "C" SceneCallback gNoCallback;
 /* UpdateSaveLoad: nonzero when the save manager is idle. */
 extern "C" int UpdateSaveLoad(void *manager, void *buffer),
-    LoadSaveRecordFromArchive(void *manager, void *buffer, int kind, int source, int slot, struct SaveRecord *record);
+    StartCreationLoadFrom(void *manager, void *buffer, int kind, int source, int slot, struct SaveRecord *record);
 
 /* Shelf loading step (SHELF_HANDLER_LOAD, on the button list): once the
  * save manager is idle, starts loading the selected slot's creation into
@@ -28,7 +28,7 @@ extern "C" void StartShelfLoad(Shelf *shelf) {
   if (!UpdateSaveLoad(gSaveManager, buffer))
     return;
   shelf->buttonList.step = gNoCallback;
-  if (!LoadSaveRecordFromArchive(gSaveManager, buffer, shelf->kind, shelf->source, shelf->selected, shelf->record))
+  if (!StartCreationLoadFrom(gSaveManager, buffer, shelf->kind, shelf->source, shelf->selected, shelf->record))
     return;
   shelf->buttonList.step = gShelfHandlers[SHELF_HANDLER_LOAD_WAIT];
   if (*(Callback *)&shelf->onLoadStart && shelf->list.receiver)

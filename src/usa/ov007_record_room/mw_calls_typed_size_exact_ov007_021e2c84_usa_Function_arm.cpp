@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateRecordList ov007_021e2c84_usa_Function
 #define StartInterpolationReversed target_0200c558
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define AssignVisibleRecordRows target_021e3360
 #define DrawRecordListRow target_021e3cb0
 #define _s32_div_f target_020b3f68
@@ -14,7 +14,7 @@ typedef int s32;
 
 extern "C" int StartInterpolationReversed(int, int, int, int, int);
 extern "C" void AssignVisibleRecordRows(RecordPlayer *);
-extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+extern "C" void MoveDisplayObjectTo(void *, int, int, int, int);
 extern "C" void DrawRecordListRow(RecordPlayer *, int);
 extern "C" int _s32_div_f(int, int);
 /* gRecordListLayout and symbols inside it: data_ov007_021e6000 is its
@@ -47,10 +47,10 @@ extern "C" void UpdateRecordList(RecordPlayer *player) {
   player->list[RECORD_LIST_HIGHLIGHT].y =
       (player->order[player->current] - q) * RECORD_ROW_HEIGHT + RECORD_LIST_TOP - m;
   if (player->scrollFrames != 0)
-    MoveWidgetToAbsolutePositionAlt(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
+    MoveDisplayObjectTo(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
                     (s16)((player->order[player->current] - q) * RECORD_ROW_HEIGHT + RECORD_LIST_TOP - m), 0, 4);
   else
-    MoveWidgetToAbsolutePositionAlt(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
+    MoveDisplayObjectTo(&player->list[RECORD_LIST_PLAY_MARKER], RECORD_MARKER_X,
                     (s16)((player->order[player->current] - q) * RECORD_ROW_HEIGHT + RECORD_LIST_TOP - m), 8, 4);
 
   int idx;

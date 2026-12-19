@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FadeOutRecordHome ov013_021e13d8_usa_point_update
 #define gSound target_020ca010

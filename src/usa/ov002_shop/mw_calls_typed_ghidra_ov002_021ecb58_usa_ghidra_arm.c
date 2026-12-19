@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayPreviewDrum ov002_021ecb58_usa_ghidra
-#define ShiftLeft6 target_020346b8
+#define GetTrackPitch target_020346b8
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
-#define GetTempoScaledValue target_02034698
+#define GetTempoRatioForPitch target_02034698
 #define gShopPanByIndex target_021ed434
 #define gShopVolumeByIndex target_021ed43c
 #define NNS_SndPlayerSetVolume target_0208c368
@@ -19,9 +19,9 @@ typedef unsigned int uint;
 typedef unsigned char byte;
 typedef unsigned short ushort;
 typedef unsigned char undefined;
-extern s32 ShiftLeft6();
+extern s32 GetTrackPitch();
 extern s32 NNS_SndArcPlayerStartSeqArcEx();
-extern u16 GetTempoScaledValue();
+extern u16 GetTempoRatioForPitch();
 extern u8 gShopPanByIndex[];   /* pan by index, {-64, -32, 0, 32, 64} */
 extern u8 gShopVolumeByIndex[];   /* volume by index, {0, 32, 64, 96, 127} */
 extern void NNS_SndPlayerSetVolume();
@@ -57,8 +57,8 @@ void PlayPreviewDrum(undefined *scene,undefined *song,undefined *pattern,int pla
   else {
     bpm = (uint)(byte)song[1] * 10 + 0x3c;
   }
-  pitch = ShiftLeft6(bpm,0);
-  scale = GetTempoScaledValue(bpm,0);
+  pitch = GetTrackPitch(bpm,0);
+  scale = GetTempoRatioForPitch(bpm,0);
   NNS_SndPlayerSetTempoRatio(DRUM_HANDLE(scene),(uint)scale);
   NNS_SndPlayerSetTrackPitch(DRUM_HANDLE(scene),0xffff,pitch);
   return;

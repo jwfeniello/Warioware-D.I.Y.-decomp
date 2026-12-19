@@ -4,10 +4,10 @@
 #define SetControlVisibility target_0200ea20
 #define StartTransferPromptAnimation target_02202800
 #define ConfigureTransferSceneLayers target_021fa5b0
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
 typedef unsigned char u8; struct Receiver {}; typedef void (Receiver::*Callback)(void*); typedef void (Receiver::*Action)();
-extern "C" Action gNoCallback;extern "C" void SetControlVisibility(void*,int),StartTransferPromptAnimation(void*,Action),ConfigureTransferSceneLayers(void*,int),PlaySoundEffectAlt(void*,int);
+extern "C" Action gNoCallback;extern "C" void SetControlVisibility(void*,int),StartTransferPromptAnimation(void*,Action),ConfigureTransferSceneLayers(void*,int),StopSoundEffect(void*,int);
 extern "C" void StartTransferPromptWithSound(u8 *self){
  if(!self[0x2620])return;
  self[0x2620]=0;self[0x2621]=0;
@@ -20,5 +20,5 @@ extern "C" void StartTransferPromptWithSound(u8 *self){
  (((Receiver *)self)->*(*(Action *)(self+0x2600)))();
  *(Action *)(self+0x2600)=gNoCallback;
  }
- ConfigureTransferSceneLayers(self,1);PlaySoundEffectAlt(self+0x4bb88,15);
+ ConfigureTransferSceneLayers(self,1);StopSoundEffect(self+0x4bb88,15);
 }

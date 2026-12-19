@@ -8,7 +8,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 /* NAMES END */
@@ -24,7 +24,7 @@ unsigned GetFreeObjectTileCount(int);
 
 void PlaySoundEffect(u8 *, int), ShowSelectionPromptMessage(u8 *, int, u8 *, int),
     ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
-    ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int),
+    ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int),
     StartDisplayFade(u8 *, int, int, int, int), ResetMenuSoundState(u8 *, int),
     PlayMotionWithCallback(u8 *, int, MemberCallbackRecord);
 }
@@ -51,7 +51,7 @@ extern "C" void PressMakerImportButton(MicrogameMaker *scene,
     callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     ShowPromptSingleA((u8 *)scene, gNoCallback, callback);
   } else {
-    ActivateButtonAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
+    ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
     StartDisplayFade((u8 *)&scene->fade, FADE_OUT, 16, 1, 1);
     MemberCallbackRecord callback = gMakerCallbacks[CALLBACK_OPEN_EDITOR];
     callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;

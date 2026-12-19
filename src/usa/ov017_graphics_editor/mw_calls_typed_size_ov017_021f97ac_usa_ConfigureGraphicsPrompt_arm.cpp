@@ -8,7 +8,7 @@
 #define PlaySoundEffect target_02005ba4
 #define GetMessageString target_0200c3cc
 #define ShowSelectionPromptMessage target_02038ab8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowPromptSingleA target_02038514
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
@@ -27,7 +27,7 @@ void PlaySoundEffect(GraphicsSound *, int);
 int ObjectRulesUseArt(u8 *, int, int);
 int GetMessageString(u8 *, int);
 void ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
-    ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
+    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, int, int, int, int, int, int),
     ShowPromptChoice2(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
@@ -61,7 +61,7 @@ extern "C" void PressDeleteAnimationButton(GraphicsObjectMenu *menu,
     SizePromptToText(menu, &menu->tilemaps[2], promptText, 512, 1, 11, 12, 20);
     ShowPromptSingleA(menu, gNoCallback, gNoCallback);
   } else {
-    ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     ShowSelectionPromptMessage(menu, PROMPT_CONFIRM_DELETE, &menu->tilemaps[2], 512);
     MemberCallbackRecord callback0, callback1, callback2;
     callback2 = target_02205524[CALLBACK_DELETE_ANIMATION];

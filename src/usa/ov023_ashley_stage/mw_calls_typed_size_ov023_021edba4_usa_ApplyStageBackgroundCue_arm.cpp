@@ -1,74 +1,60 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplyStageBackgroundCue ov023_021edba4_usa_ApplyStageBackgroundCue
+#define ShowAshleyDemoStep ov023_021edba4_usa_ApplyStageBackgroundCue
 #define gScreens target_020c94f4
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
 #define QueueCanvasToVram target_01ff87cc
-#define LoadTileResourceAt target_02008fac
-#define LoadTwoResources target_0200136c
 #define CopyTilemapRectangle target_0200906c
+#define LoadPaletteFile target_02007a58
+#define LoadTileResourceAt target_02008fac
+#define SetRomDirectory target_0200136c
 /* NAMES END */
-typedef unsigned char u8;
-struct Cue {
-  int frame, top, bottom;
-};
-struct Display {
-  u8 pad[16];
-  unsigned primary;
-  u8 gap[0x124];
-  unsigned secondary;
-};
-struct Resource {
-  u8 bytes[12];
-};
+#include "wwdiy/ashley_stage.h"
+
+// The second words of the picture tables: the code loads their addresses
+// directly, so they are symbols of their own.
+#define gAshleyMainDemoCharacters target_021ee7a8
+#define gAshleySubDemoCharacters target_021ee43c
 extern "C" {
-extern u8 target_021f03f4[], target_021a0af8[], target_021a0b48[];
-extern int target_021ee7a4[][2], target_021ee7a8[][2], target_021ee438[][2],
-    target_021ee43c[][2], target_021eee3c[];
-extern Display gScreens;
-extern Resource gPalettes[];
-int GetSpriteShapeSizeIndex(int);
-void LoadTwoResources(void *), LoadSceneResourceDefault(void *, int, int),
-    QueueCanvasToVram(void *, int, int), LoadTileResourceAt(void *, int, void *),
-    CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
+extern int gAshleyMainDemoCharacters[][2], gAshleySubDemoCharacters[][2];
+void QueueCanvasToVram(CanvasSurface *, int target, int),
+    CopyTilemapRectangle(BgLayer *, int x, int y, int width, int height, BgLayer *source,
+                         int sourceX, int sourceY);
 }
 
-extern "C" void ApplyStageBackgroundCue(u8 *s, int frame,
-                                                           Cue *cues,
-                                                           int count) {
-  LoadTwoResources(target_021f03f4);
+// The scenery of the intro, on BG2 of both screens: shows the step of
+// `steps` that `ticks` falls in, from the files SetUp loaded.
+extern "C" void ShowAshleyDemoStep(AshleyStage *stage, int ticks, AshleyStep *steps,
+                                        int count) {
+  SetRomDirectory(gAshleyFolder);
   for (int i = 0; i < count; i++) {
-    Cue *c = cues + i;
-    if (frame > c->frame)
+    AshleyStep *step = steps + i;
+    if (ticks > step->end)
       continue;
-    int k0 = c->top;
-    if (k0 < 0) {
-      gScreens.primary &= ~4;
-      (*(int *)(s + 0x45004)) = -1;
-    } else if ((*(int *)(s + 0x45004)) != k0) {
-      LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(20)],
-                      target_021eee3c[target_021ee7a4[k0][0]], 0);
-      QueueCanvasToVram(s + 0x4232c + target_021ee7a8[k0][0] * 40, 22, 0);
-      if (k0 == 9)
-        CopyTilemapRectangle(target_021a0af8, 0, 0, 64, 24, (s + 0x42fd4 + k0 * 20),
-                        0, 0);
+    int main = step->main;
+    if (main < 0) {
+      gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG2;
+      stage->shownMainBg2 = ASHLEY_NO_PICTURE;
+    } else if (stage->shownMainBg2 != main) {
+      LoadPaletteFile(STAGE_PALETTE(TARGET_MAIN_BG),
+                               gAshleyDemoPaletteFiles[gAshleyMainDemoPictures[main].palette], 0);
+      QueueCanvasToVram(&stage->demoImages[gAshleyMainDemoCharacters[main][0]], TARGET_MAIN_BG2, 0);
+      if (main == ASHLEY_MAIN_DEMO_MANSION)  // 64 tiles wide
+        CopyTilemapRectangle(&gMainBg2, 0, 0, 64, 24, &stage->mainDemoScreens[main], 0, 0);
       else
-        LoadTileResourceAt(target_021a0af8, 0, (s + 0x42fd4 + k0 * 20));
-      gScreens.primary |= 4;
-      (*(int *)(s + 0x45004)) = k0;
+        LoadTileResourceAt(&gMainBg2, 0, &stage->mainDemoScreens[main]);
+      gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG2;
+      stage->shownMainBg2 = main;
     }
-    int k1 = c->bottom;
-    if (k1 < 0) {
-      gScreens.secondary &= ~4;
-      (*(int *)(s + 0x45008)) = -1;
-    } else if ((*(int *)(s + 0x45008)) != k1) {
-      LoadSceneResourceDefault(&gPalettes[GetSpriteShapeSizeIndex(36)],
-                      target_021eee3c[target_021ee438[k1][0]], 0);
-      QueueCanvasToVram(s + 0x4232c + target_021ee43c[k1][0] * 40, 38, 0);
-      LoadTileResourceAt(target_021a0b48, 0, (s + 0x4318c + k1 * 20));
-      gScreens.secondary |= 4;
-      (*(int *)(s + 0x45008)) = k1;
+    int sub = step->sub;
+    if (sub < 0) {
+      gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG2;
+      stage->shownSubBg2 = ASHLEY_NO_PICTURE;
+    } else if (stage->shownSubBg2 != sub) {
+      LoadPaletteFile(STAGE_PALETTE(TARGET_SUB_BG),
+                               gAshleyDemoPaletteFiles[gAshleySubDemoPictures[sub].palette], 0);
+      QueueCanvasToVram(&stage->demoImages[gAshleySubDemoCharacters[sub][0]], TARGET_SUB_BG2, 0);
+      LoadTileResourceAt(&gSubBg2, 0, &stage->subDemoScreens[sub]);
+      gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG2;
+      stage->shownSubBg2 = sub;
     }
     break;
   }

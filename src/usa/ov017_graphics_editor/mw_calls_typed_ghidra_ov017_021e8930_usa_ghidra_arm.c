@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressZoomOutButton ov017_021e8930_usa_ghidra
 #define ZoomOutGraphicsCanvas target_021e877c

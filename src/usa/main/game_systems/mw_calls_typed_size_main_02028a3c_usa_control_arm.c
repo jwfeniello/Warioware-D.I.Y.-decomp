@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SwapGroupSlots main_02028a3c_usa_control
 #define SwapHalfwords_02028b58 target_02028b58

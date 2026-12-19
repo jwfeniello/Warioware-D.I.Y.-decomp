@@ -7,13 +7,13 @@
 #define ReadSignedRuleBits target_0202d6f8
 #define GetAbsoluteX target_0200eed4
 #define IsObjectRuleSlotUsed target_02030a34
-#define IsSceneEnabled target_02039dbc
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define SetEditorInputMode1 target_022043bc
 #define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define ShowSlidingEditorControl_02203498 target_02203498
 #define ShowObjectInfoPanel target_02203568
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define LoadEditorBackgrounds target_021f168c
 #define PlaySoundIfEnabled target_02005b84
 #define DrawObjectRuleList target_021f6a54
@@ -29,12 +29,12 @@ extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
     ReadSignedRuleBits(const void *bits, int start, int width), GetAbsoluteX(EditorPanel *),
-    IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsSceneEnabled();
+    IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsSaveFlag2ClearOrEditLocked();
 void SetEditorInputMode1(MicrogameEditor *), SetControlVisibility(EditorControl *, int),
-    MoveControlToControl(EditorControl *, EditorControl *),
+    PlaceDisplayObjectAt(EditorControl *, EditorControl *),
     ShowSlidingEditorControl_02203498(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowObjectInfoPanel(MicrogameEditor *), SetMotionReverse(EditorControl *, int),
-    SeekControlAnimationToEnd(EditorControl *), LoadEditorBackgrounds(MicrogameEditor *, int),
+    JumpObjectMotionToEnd(EditorControl *), LoadEditorBackgrounds(MicrogameEditor *, int),
     PlaySoundIfEnabled(u8 *sound, int),
     DrawObjectRuleList(MicrogameEditor *), LoadEditorToolbarTilesTop(MicrogameEditor *),
     LoadEditorRowTilesNext(MicrogameEditor *), LoadEditorModePanelTilemapA(MicrogameEditor *),
@@ -90,7 +90,7 @@ extern "C" void LoadEditorRecordControls(MicrogameEditor *editor, int refresh) {
   editor->control.flags |= CONTROL_BUSY;
   SetEditorInputMode1(editor);
   SetControlVisibility(&editor->RULE_CURSOR, 1);
-  MoveControlToControl(&editor->RULE_CURSOR, &editor->ruleButtons[editor->rule]);
+  PlaceDisplayObjectAt(&editor->RULE_CURSOR, &editor->ruleButtons[editor->rule]);
   ShowSlidingEditorControl_02203498(editor, &editor->rulePanel, refresh, 1);
   if (GetAbsoluteX(&editor->objectInfoPanel) == 256)
     ShowObjectInfoPanel(editor);
@@ -104,7 +104,7 @@ extern "C" void LoadEditorRecordControls(MicrogameEditor *editor, int refresh) {
   SetMotionReverse(&editor->TOOLBAR(18), 0);
   SetMotionReverse(&editor->TOOLBAR(28), 0);
   SetMotionReverse(&editor->TOOLBAR(29), 0);
-  SeekControlAnimationToEnd(&editor->TOOLBAR(15));
+  JumpObjectMotionToEnd(&editor->TOOLBAR(15));
   LoadEditorBackgrounds(editor, 0);
   DrawObjectRuleList(editor);
   LoadEditorToolbarTilesTop(editor);
@@ -113,6 +113,6 @@ extern "C" void LoadEditorRecordControls(MicrogameEditor *editor, int refresh) {
   RefreshObjectSlotEditButtons(editor);
   if (refresh)
     RefreshObjectAnimationSlotPreviews(editor);
-  if (IsSceneEnabled())
+  if (IsSaveFlag2ClearOrEditLocked())
     PlaySoundIfEnabled(editor->sound29E8, RULE_LIST_SOUND);
 }

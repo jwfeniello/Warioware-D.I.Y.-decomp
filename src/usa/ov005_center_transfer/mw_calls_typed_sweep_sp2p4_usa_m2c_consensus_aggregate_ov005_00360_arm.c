@@ -1,12 +1,11 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QueueTransferRecordWorkerCommand ov005_021ef158_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define QueueTransferRecordCommands ov005_021ef1e0_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define GetTransferContext_020263b8 target_020263b8
 #define GetTransferRecordInPair target_021ed528
-#define Call_QueueWorkerCommand1 target_02026814
-#define Call_QueueWorkerCommand2 target_0202682c
-#define Call_QueueWorkerCommand8 target_0202686c
+#define Transfer_QueueWorkerCommand1 target_02026814
+#define Transfer_QueueWorkerCommand2 target_0202682c
+#define Transfer_QueueWorkerCommand8 target_0202686c
 #define GetTransferBuffer_0220298c target_0220298c
 /* NAMES END */
 typedef unsigned int u32;
@@ -28,9 +27,9 @@ extern s32 target_02203b5c;
 extern u8 target_02203b20;
 extern u8 target_02203b28;
 extern void *target_021a2b90;
-s32 Call_QueueWorkerCommand1(s32, M2C_UNK *, void *, s32, u8 *);
-s32 Call_QueueWorkerCommand2(s32, M2C_UNK *, s32, void *, s32);
-s32 Call_QueueWorkerCommand8(s32, void *, s32, s32, u8 *);
+s32 Transfer_QueueWorkerCommand1(s32, M2C_UNK *, void *, s32, u8 *);
+s32 Transfer_QueueWorkerCommand2(s32, M2C_UNK *, s32, void *, s32);
+s32 Transfer_QueueWorkerCommand8(s32, void *, s32, s32, u8 *);
 void * GetTransferRecordInPair(void *, s32, s32);
 void * GetTransferBuffer_0220298c(void *, void **, s32 *);
 
@@ -43,7 +42,7 @@ void QueueTransferRecordWorkerCommand(void *arg0) {
     temp_r0 = GetTransferRecordInPair(arg0, target_021a2b80, target_021a2bd0);
     temp_r6 = M2C_FIELD(arg0, s32 *, 0x4B1B8);
     M2C_FIELD(temp_r0, s32 *, 0x14) = temp_r6;
-    Call_QueueWorkerCommand8((s32) temp_r5, arg0 + 0x39FB4, temp_r6, 0, temp_r0 + 0x10);
+    Transfer_QueueWorkerCommand8((s32) temp_r5, arg0 + 0x39FB4, temp_r6, 0, temp_r0 + 0x10);
     M2C_FIELD(arg0, s32 *, 0x2614) = temp_r6;
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x350);
 }
@@ -76,9 +75,9 @@ void QueueTransferRecordCommands(void *arg0) {
     M2C_FIELD(target_021a2b90, void **, 0x908) = temp_r0;
     M2C_FIELD(target_021a2b90, s32 *, 0x90C) = 0x100;
     if (M2C_FIELD(temp_r5, u8 *, 0) != 0) {
-        Call_QueueWorkerCommand2((s32) temp_r4, &target_02203b5c, M2C_FIELD(temp_r5, s32 *, 4), target_021a2b90 + 0x8C0, 5);
+        Transfer_QueueWorkerCommand2((s32) temp_r4, &target_02203b5c, M2C_FIELD(temp_r5, s32 *, 4), target_021a2b90 + 0x8C0, 5);
     } else {
-        Call_QueueWorkerCommand1((s32) temp_r4, &target_02203b5c, target_021a2b90 + 0x8C0, 5, temp_r5 + 4);
+        Transfer_QueueWorkerCommand1((s32) temp_r4, &target_02203b5c, target_021a2b90 + 0x8C0, 5, temp_r5 + 4);
     }
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x868);
 }

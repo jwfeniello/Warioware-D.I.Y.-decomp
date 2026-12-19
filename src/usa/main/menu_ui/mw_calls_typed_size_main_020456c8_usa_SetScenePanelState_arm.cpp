@@ -2,8 +2,8 @@
 #define RunBalloonCommand main_020456c8_usa_SetScenePanelState
 #define SetControlVisibility target_0200ea20
 #define UpdateMessageScrollPosition target_02044bfc
-#define ComputeMessageScrollPosition target_02045c58
-#define ResetMessageScrollState target_02045c94
+#define ResetBalloonPen target_02045c58
+#define CenterSingleBalloonLine target_02045c94
 #define DrawBalloonAtWidth target_02045a5c
 #define SetMotionShake target_0200da28
 #define MeasureMessageWidth target_02042fa0
@@ -12,7 +12,7 @@
 typedef unsigned char u8;
 extern "C" {
 void SetControlVisibility(void *, int), UpdateMessageScrollPosition(TutorialBalloon *),
-    ComputeMessageScrollPosition(TutorialBalloon *), ResetMessageScrollState(TutorialBalloon *),
+    ResetBalloonPen(TutorialBalloon *), CenterSingleBalloonLine(TutorialBalloon *),
     DrawBalloonAtWidth(TutorialBalloon *, int, int), SetMotionShake(u8 *, int, int);
 unsigned MeasureMessageWidth(const char *, int);
 }
@@ -34,8 +34,8 @@ extern "C" int RunBalloonCommand(TutorialBalloon *balloon, int command) {
   case BALLOON_SHOW:
     SetControlVisibility(&balloon->body, 1);
     done = 1;
-    ComputeMessageScrollPosition(balloon);
-    ResetMessageScrollState(balloon);
+    ResetBalloonPen(balloon);
+    CenterSingleBalloonLine(balloon);
     break;
   case BALLOON_OPEN:
     BALLOON_BITS(balloon)->skip = 0;
@@ -55,8 +55,8 @@ extern "C" int RunBalloonCommand(TutorialBalloon *balloon, int command) {
       balloon->nextIcon.x = 203 - ((BALLOON_MAX_WIDTH - balloon->fullWidth) << 3);
       balloon->nextIcon.y = 104;
     }
-    ComputeMessageScrollPosition(balloon);
-    ResetMessageScrollState(balloon);
+    ResetBalloonPen(balloon);
+    CenterSingleBalloonLine(balloon);
     DrawBalloonAtWidth(balloon, balloon->speaker, (u8)balloon->width);
     break;
   case BALLOON_CLOSE:

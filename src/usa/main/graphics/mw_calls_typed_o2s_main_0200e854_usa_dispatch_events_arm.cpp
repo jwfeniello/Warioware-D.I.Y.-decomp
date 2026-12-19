@@ -16,7 +16,7 @@ typedef void (Receiver::*Callback)(void *);
 extern "C" void SeekKeyframeToEnd(WidgetMotion *), PlaySoundEffect(void *, short);
 
 /* Runs the callbacks of what the object's motion passed in its last step
- * (as SeekControlAnimationToEnd, without moving it), then plays the sound
+ * (as JumpObjectMotionToEnd, without moving it), then plays the sound
  * of a keyframe it reached on the object's sound handle. Nothing without a
  * receiver or keyframes. */
 extern "C" void RunMotionCallbacks(DisplayObject *object) {

@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitMicrogameDisplay main_020334c4_usa_palette_setup
-#define LoadSceneResourceDefault target_02007a58
+#define LoadPaletteFile target_02007a58
 #define InitCanvasSurface target_01ff82f0
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
 #define SetTileLayer target_02016854
@@ -12,10 +11,10 @@
 typedef unsigned int u32;
 
 extern int InitCanvasSurface();
-extern int LoadTwoResources();
+extern int SetRomDirectory();
 extern int AllocWithFlags();
 extern int FreeHeapLocked();
-extern int LoadSceneResourceDefault();
+extern int LoadPaletteFile();
 extern int SetTileLayer();
 
 extern const char target_020c0f50[]; /* Menu/Misc */
@@ -36,7 +35,7 @@ void InitMicrogameDisplay(MicrogameDisplay *display)
     unsigned int i;
     unsigned int object;
 
-    LoadTwoResources(target_020c0f50);
+    SetRomDirectory(target_020c0f50);
     i = MICROGAME_OBJECTS - 1;
     do
     {
@@ -44,8 +43,8 @@ void InitMicrogameDisplay(MicrogameDisplay *display)
         display->sprites[object].id = object;
         i = object - 1;
     } while ((int)(object - 1) >= 0);
-    LoadSceneResourceDefault(display->normalPalette, target_020c0f5c, 0);
-    LoadSceneResourceDefault(display->negativePalette, target_020c0f68, 0);
+    LoadPaletteFile(display->normalPalette, target_020c0f5c, 0);
+    LoadPaletteFile(display->negativePalette, target_020c0f68, 0);
     display->background.format = CANVAS_4BPP;
     InitCanvasSurface(&display->background, BACKGROUND_WIDTH_TILES, BACKGROUND_HEIGHT_TILES);
     SetTileLayer(display->backgroundLayer, &display->background, 23, 1);

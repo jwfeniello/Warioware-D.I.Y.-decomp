@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HideTransferPanelControls3 ov005_02201c78_usa_m2c
 #define HideTransferPanelControls4 ov005_02202574_usa_m2c

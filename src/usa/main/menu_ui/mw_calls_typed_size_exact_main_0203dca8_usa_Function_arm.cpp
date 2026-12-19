@@ -8,13 +8,15 @@
 #define SetControlVisibility target_0200ea20
 #define gShelfHandlers target_020c1bf4
 #define gNoCallback target_020bfc00
+#define gTypeInfoCDisplayObject target_020c0544
 #define ClearMotion target_0200d814
 #define GetAbsoluteY target_0200eeec
 #define GetAbsoluteX target_0200eed4
 #define SetMotionOffset target_0200e560
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define PlaySoundOnce target_02005bbc
 #define MoveShelfSlotCursor target_0203ff2c
+#define RequestShelfLoad target_0203ed90
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -28,7 +30,7 @@ extern "C" {
 extern u8 gTouchInput[];
 extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
 extern SceneCallback gNoCallback;
-extern u8 target_020c0544[];              /* RTTI of the control classes (DynamicCast to CSprite) */
+extern u8 gTypeInfoCDisplayObject[];              /* RTTI of the control classes (DynamicCast to CSprite) */
 extern u8 target_020c0588[];
 /* The position of slot `column` (0-17) of `page` on the strip; the extra
  * slot's position for page >= pageCount. GetShelfSlotX returns x,
@@ -42,11 +44,11 @@ s16 *GetTouchHistoryEntry(u8 *touch, s32 index);
 void SetMotionOffset(MenuSprite *sprite, s32 x, s32 y);
 MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
 void SetControlVisibility(void *control, s32 visible);
-void SetControlPositionAndRefresh(void *control, s32 x, s32 y);
+void PlaceDisplayObject(void *control, s32 x, s32 y);
 void PlaySoundOnce(u8 *sound, s32 id);
 void MoveShelfSlotCursor(Shelf *shelf, s32 slot);
 /* Starts loading the selected creation, probably (SHELF_HANDLER_PREVIEW). */
-void target_0203ed90(Shelf *shelf);
+void RequestShelfLoad(Shelf *shelf);
 void PlaySoundEffect(u8 *sound, s32 id);
 }
 
@@ -107,11 +109,11 @@ extern "C" void PressShelfItem(Shelf *shelf, MenuSprite *item)
         item->done = gNoCallback;
         MenuSprite *sprite = item;
         if (sprite != 0) {
-            sprite = DynamicCast(sprite, target_020c0544, target_020c0588, -1);
+            sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, target_020c0588, -1);
         }
         sprite->attributes = (sprite->attributes & ~SCENE_SPRITE_PRIORITY_MASK) | SCENE_SPRITE_PRIORITY_MASK;
         SetControlVisibility(&shelf->originMark, slot != shelf->pageCount * SHELF_PAGE_SLOTS);
-        SetControlPositionAndRefresh(&shelf->originMark, x, y);
+        PlaceDisplayObject(&shelf->originMark, x, y);
         PlaySoundOnce(shelf->sound, SHELF_SOUND_GRAB);
     }
     MoveShelfSlotCursor(shelf, slot);
@@ -124,6 +126,6 @@ extern "C" void PressShelfItem(Shelf *shelf, MenuSprite *item)
     }
     shelf->selected = slot;
     shelf->hoverSlot = slot;
-    target_0203ed90(shelf);
+    RequestShelfLoad(shelf);
     PlaySoundEffect(shelf->list.sound, SHELF_SOUND_SELECT);
 }

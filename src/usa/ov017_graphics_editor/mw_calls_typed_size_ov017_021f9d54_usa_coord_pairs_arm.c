@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectSourceObject ov017_021f9d54_usa_coord_pairs
 #define gGraphicsSelectorObject target_021a2ba4
 #define PlaySoundEffect target_02005ba4
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define RefreshObjectAnimationPreviews target_021fe09c
 #define ArrangeEditorFramePreviews target_021fe9f0
 #define PlayMotionWithCallback target_0200ee5c_a2268080218
@@ -18,7 +17,7 @@ typedef unsigned char u8;
 extern GraphicsCallback target_02205524[];
 extern s32 gGraphicsSelectorObject; /* object of the animation selector */
 void PlaySoundEffect(GraphicsSound *, s32);
-void MoveSpriteToObjectPos(GraphicsWidget *, GraphicsWidget *, u16, s32);
+void MoveDisplayObjectToObject(GraphicsWidget *, GraphicsWidget *, u16, s32);
 void RefreshObjectAnimationPreviews(GraphicsObjectMenu *);
 void ArrangeEditorFramePreviews(GraphicsObjectMenu *);
 void PlayMotionWithCallback(GraphicsWidgetList *, s32, GraphicsCallback);
@@ -40,7 +39,7 @@ void SelectSourceObject(GraphicsObjectMenu *menu, GraphicsWidget *button) {
         gGraphicsSelectorObject = (s32) object;
         RefreshObjectAnimationPreviews(menu);
         ArrangeEditorFramePreviews(menu);
-        MoveSpriteToObjectPos(&menu->objectWidgets[OBJECT_CURSOR], button, 8U, 4);
+        MoveDisplayObjectToObject(&menu->objectWidgets[OBJECT_CURSOR], button, 8U, 4);
         callback = target_02205524[CALLBACK_UPDATE_CONTROLS];
         callback.thisAdjust = callback.thisAdjust - 0x70;
         PlayMotionWithCallback(&menu->sourceNameList, 0, callback);

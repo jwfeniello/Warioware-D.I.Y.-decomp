@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowAlternateTransferPrompt ov005_021eef98_usa_coord_pairs
 #define gMessageBank target_021a2760

@@ -1,29 +1,22 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadPhaseMeterTiles ov021_021ed160_usa_m2c
+#define MonaStage_OpenLight ov021_021ed160_usa_m2c
 #define LoadTileResourceAt target_02008fac
-#define gBgLayers target_021a0ad0
 #define gMainBg1 target_021a0ae4
+#define gBgLayers target_021a0ad0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/mona_stage.h"
 
- LoadTileResourceAt();
-extern M2C_UNK gBgLayers;
-extern M2C_UNK gMainBg1;
+void LoadTileResourceAt();
 
-void LoadPhaseMeterTiles(s32 arg0, s32 arg1) {
-    s32 var_r2;
+/* Opens the circle of light on the bottom screen: from a small one at tick
+ * 0 to the size it has in play, one picture every 4 ticks. */
+void MonaStage_OpenLight(MonaStage *stage, int tick) {
+    int step;
 
-    var_r2 = (s32) (arg1 + ((u32) (arg1 >> 1) >> 0x1E)) >> 2;
-    if (var_r2 > 3) {
-        var_r2 = 3;
+    step = (int)(tick + ((unsigned int)(tick >> 1) >> 30)) >> 2; /* tick / 4, as the compiler does it */
+    if (step > 3) {
+        step = 3;
     }
-    LoadTileResourceAt(&gMainBg1, 0, ((4 - var_r2) * 0x14) + (arg0 + 0x42764));
-    M2C_FIELD(&gBgLayers, s8 *, 0x24) = 1;
+    LoadTileResourceAt(&gMainBg1, 0, &stage->lightBottom[4 - step]);
+    gBgLayers[1].visible = 1;
 }
-

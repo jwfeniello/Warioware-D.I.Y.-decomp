@@ -1,34 +1,29 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_OnCommand ov021_021e966c_usa_m2c
-#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
+#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/mona_stage.h"
 
- SetControlVisibility();
-extern M2C_UNK gScreens;
+void SetControlVisibility();
 
-void MonaStage_OnCommand(s32 arg0) {
-    s32 var_r7;
-    s32 var_r8;
+/* Hook onCommand: the microgame opens. Turns the light layer off and hides
+ * the dark end of the corridor, the score and the torches. */
+void MonaStage_OnCommand(MonaStage *stage) {
+    int i;
+    int j;
 
-    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~2);
-    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) & ~2);
-    SetControlVisibility(arg0 + 0x44B18, 0);
-    var_r8 = 0;
+    gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG1;
+    gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG1;
+    SetControlVisibility(&stage->corridorEnd, 0);
+    j = 0;
     do {
-        SetControlVisibility((var_r8 * 0x170) + (arg0 + 0x43138), 0);
-        var_r8 += 1;
-    } while (var_r8 < 3);
-    var_r7 = 0;
+        SetControlVisibility(&stage->scoreDigits[j], 0);
+        j += 1;
+    } while (j < MONA_SCORE_DIGITS);
+    i = 0;
     do {
-        SetControlVisibility((var_r7 * 0x170) + (arg0 + 0x43588), 0);
-        var_r7 += 1;
-    } while (var_r7 < 4);
+        SetControlVisibility(&stage->torches[i], 0);
+        i += 1;
+    } while (i < MONA_TORCHES);
 }
-

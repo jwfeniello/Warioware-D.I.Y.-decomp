@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GoToShopForShipping ov016_021e28bc_usa_m2c
 #define ReturnFromShipScreen ov016_021e2938_usa_m2c
@@ -11,8 +10,10 @@
 #define ReturnToPreviousScene target_020022b0
 #define FX_Inv target_0208f6e8
 #define gShopEntryBooth target_021a2b94
+#define gShopEntryMessage target_021a2b98
 #define gEditLock target_021a2c24
 #define gShopFreshEntry target_020c0b55
+#define gShopEntryHome target_021a2b67
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 
@@ -24,13 +25,13 @@ void ReplaceSceneMode(void *manager, int mode);
 void RequestSceneMode(void *manager, int mode);
 void ReturnToPreviousScene(void *manager);
 extern int gShopEntryBooth;              /* the shop's kind on return (shop.h) */
-extern int target_021a2b98;
+extern int gShopEntryMessage;
 extern int gEditLock;
 extern int target_021a2c60;              /* gShopEntryMode (shop.h) */
 extern int gShipKind;
 extern signed char gShopFreshEntry;
 extern signed char target_020c0b56;
-extern signed char target_021a2b67;
+extern signed char gShopEntryHome;
 extern signed char target_021a2b68;
 int FX_Inv(int);
 
@@ -40,10 +41,10 @@ int FX_Inv(int);
 void GoToShopForShipping(ShipScreen *ship) {
     RequestSceneMode(ship->base.manager, SHIP_MODE_SHOP);
     gShopEntryBooth = gShipKind;
-    target_021a2b98 = 0;
+    gShopEntryMessage = 0;
     target_021a2c60 = 1;
     gShopFreshEntry = 1;
-    target_021a2b67 = 0;
+    gShopEntryHome = 0;
     target_020c0b56 = 1;
     target_021a2b68 = 0;
 }

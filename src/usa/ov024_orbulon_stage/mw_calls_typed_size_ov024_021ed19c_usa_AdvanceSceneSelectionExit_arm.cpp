@@ -3,109 +3,99 @@
 #define SetControlVisibility target_0200ea20
 #define SetAnimationIfChanged target_0200aa6c
 #define InterpolateQuadratic target_0200c4e8
-#define GetSceneActorPositionIndex target_021ef6ec
-#define SetSceneActorPairPosition target_021ef748
-#define SelectPrimaryResource target_021ef100
-#define SetPrimarySceneVariant target_021ef200
-#define SelectLowerBackgroundLayer target_021ef180
-#define UpdateLowerBackgroundLayer target_021ef2e0
-#define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
+#define GetOrbulonRocketAnimation target_021ef6ec
+#define SetOrbulonLoosePartY target_021ef748
+#define SetOrbulonMainBg1 target_021ef100
+#define SetOrbulonMainBg2 target_021ef200
+#define SetOrbulonSubBg1 target_021ef180
+#define SetOrbulonSubBg2 target_021ef2e0
+#define ScrollOrbulonSky target_021ef5f8
 #define StartInterpolationReversed target_0200c558
 #define LinearInterpolate target_0200c4b8
-#define gScreens target_020c94f4
-#define gPlayTempo target_020c0b70
-#define _s32_div_f target_020b3f68
-#define SetSpriteAnimationIndex target_0200aa2c
-#define SetScenePanelVisibility target_021ef674
-#define PlaySoundEffect target_02005ba4
-#define CubicInterpolate target_0200c51c
 /* NAMES END */
-struct Record {
-  int value, pad[4];
-};
-typedef unsigned char u8;
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/orbulon_stage.h"
+
 extern "C" {
-extern u8 gScreens[];
-extern short target_021ef900[], target_021ef908[];
-extern int gPlayTempo;
-int _s32_div_f(int, int), GetSceneActorPositionIndex(void *, int, int);
-void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
-    SetScenePanelVisibility(void *, int), SetSceneActorPairPosition(void *, int);
-}
-extern "C" {
-void SetAnimationIfChanged(void *, int), PlaySoundEffect(void *, int),
-    SelectPrimaryResource(void *, int), SetPrimarySceneVariant(void *, int),
-    SelectLowerBackgroundLayer(void *, int), UpdateLowerBackgroundLayer(void *, int),
-    UpdateSceneScrollOffset_021ef5f8(void *, int);
-int CubicInterpolate(int, int, int, int, int),
-    InterpolateQuadratic(int, int, int, int, int),
+int GetOrbulonRocketAnimation(OrbulonStage *, int lives, int pose);
+void SetControlVisibility(void *, int), SetOrbulonLoosePartY(OrbulonStage *, int),
+    SetAnimationIfChanged(void *, int), SetOrbulonMainBg1(OrbulonStage *, int),
+    SetOrbulonMainBg2(OrbulonStage *, int), SetOrbulonSubBg1(OrbulonStage *, int),
+    SetOrbulonSubBg2(OrbulonStage *, int),
+    ScrollOrbulonSky(OrbulonStage *, int);
+int InterpolateQuadratic(int, int, int, int, int),
     StartInterpolationReversed(int, int, int, int, int),
     LinearInterpolate(int, int, int, int, int);
 }
-extern "C" {
-extern Record target_021efc28[], target_021efc2c[], target_021efc30[],
-    target_021efc34[], target_021efc38[];
-}
+// The other columns of gOrbulonWonLifeScenery: the original has the address
+// of each one, which the build links as symbols of their own.
+#define stepMainBg1 target_021efc2c
+#define stepMainBg2 target_021efc30
+#define stepSubBg1 target_021efc34
+#define stepSubBg2 target_021efc38
+extern "C" int stepMainBg1[][5], stepMainBg2[][5], stepSubBg1[][5], stepSubBg2[][5];
 
-extern "C" void OrbulonStage_UpdateWonLifeOutro(u8 *scene,
-                                                             int timer) {
+// Every frame while a life comes back: a new stage, its flame below it,
+// flies up through both screens (ticks 16-40) and docks with a flash; from
+// 41 on the rocket is one stage longer. "1-Up" flies in from the right and
+// leaves at the left; the sky scrolls by.
+extern "C" void OrbulonStage_UpdateWonLifeOutro(OrbulonStage *stage, int time) {
   int position;
-  int frame;
+  int ticks;
 
   int k;
   int j;
 
-  frame = timer >> 0xC;
-  if (frame > 0x41) {
-    SetControlVisibility(scene + 0x44018, 0);
-  } else if (frame > 0x28) {
-    SetAnimationIfChanged(scene + 0x43280,
-                    GetSceneActorPositionIndex(scene, (*(int *)(scene + 0x411F4)), 9));
-    SetAnimationIfChanged(scene + 0x440E0, 0x3F);
-    SetControlVisibility(scene + 0x44018, 1);
+  ticks = STAGE_TICKS(time);
+  if (ticks > 65) {
+    SetControlVisibility(&stage->burst, 0);
+  } else if (ticks > 40) {
+    SetAnimationIfChanged(stage->rocket.image,
+                          GetOrbulonRocketAnimation(stage, stage->play.lives,
+                                                     ORBULON_POSE_GAINS_STAGE));
+    SetAnimationIfChanged(stage->burst.image, ORBULON_SUB_BURST);
+    SetControlVisibility(&stage->burst, 1);
   }
-  if ((frame >= 0x10) && (frame <= 0x28)) {
+  if ((ticks >= 16) && (ticks <= 40)) {
     k = 0;
     do {
-      SetControlVisibility((void *)((k * 0x170) + (scene + 0x43328)), 1);
+      SetControlVisibility(&stage->loosePart[k], 1);
       k += 1;
     } while (k < 2);
-    position = InterpolateQuadratic(frame, 0x10, 0x28, 0x1C8000, 0x7A000);
-    (*(int *)(scene + 0x44754)) = position;
-    SetSceneActorPairPosition(scene, ((*(int *)(scene + 0x44754)) >> 0xC));
+    position = InterpolateQuadratic(ticks, 16, 40, ORBULON_PIXELS(456), ORBULON_PIXELS(122));
+    stage->loosePartY = position;
+    SetOrbulonLoosePartY(stage, (stage->loosePartY >> 12));
   } else {
     j = 0;
     do {
-      SetControlVisibility((void *)((j * 0x170) + (scene + 0x43328)), 0);
+      SetControlVisibility(&stage->loosePart[j], 0);
       j += 1;
     } while (j < 2);
   }
   {
-    short y = (short)(((int)(*(int *)(scene + 0x44754)) >> 0xC) - 0x4A);
-    *(short *)(scene + 0x4419C) = 0x80;
-    *(short *)(scene + 0x4419E) = y;
+    short y = (short)((stage->loosePartY >> 12) - 74);
+    stage->flames[0].x = 128;
+    stage->flames[0].y = y;
   }
-  if (frame > 0x41) {
-    SetControlVisibility(scene + 0x44188, 0);
-  } else if (frame > 0x28) {
-    SetAnimationIfChanged(scene + 0x44250, 0xA);
+  if (ticks > 65) {
+    SetControlVisibility(&stage->flames[0], 0);
+  } else if (ticks > 40) {
+    SetAnimationIfChanged(stage->flames[0].image, ORBULON_FLAME);
   }
-  if (frame >= 0x63) {
-    (*(short *)(scene + 0x4447C)) =
-        (short)InterpolateQuadratic(frame, 0x63, 0x69, 0x80, -0x80);
-  } else if ((frame < 9) && (frame >= 1)) {
-    (*(short *)(scene + 0x4447C)) = StartInterpolationReversed(frame, 1, 8, 0x180, 0x80);
-    SetControlVisibility(scene + 0x44468, 1);
+  if (ticks >= 99) {
+    stage->caption.x = (short)InterpolateQuadratic(ticks, 99, 105, 128, -128);
+  } else if ((ticks < 9) && (ticks >= 1)) {
+    stage->caption.x = StartInterpolationReversed(ticks, 1, 8, 384, 128);
+    SetControlVisibility(&stage->caption, 1);
   }
-  (*(int *)(scene + 0x44748)) = LinearInterpolate(
-      frame, 0, 0xF0, (*(int *)(scene + 0x4474C)), (*(int *)(scene + 0x44750)));
-  for (int i = 0; i < 14; ++i) {
-    if (frame <= (int)target_021efc28[i].value) {
-      SelectPrimaryResource(scene, target_021efc2c[i].value);
-      SetPrimarySceneVariant(scene, target_021efc30[i].value);
-      SelectLowerBackgroundLayer(scene, target_021efc34[i].value);
-      UpdateLowerBackgroundLayer(scene, target_021efc38[i].value);
-      UpdateSceneScrollOffset_021ef5f8(scene, 1);
+  stage->skyScroll = LinearInterpolate(ticks, 0, 240, stage->skyScrollFrom, stage->skyScrollTo);
+  for (int i = 0; i < ORBULON_WON_LIFE_STEPS; ++i) {
+    if (ticks <= gOrbulonWonLifeScenery[i].end) {
+      SetOrbulonMainBg1(stage, stepMainBg1[i][0]);
+      SetOrbulonMainBg2(stage, stepMainBg2[i][0]);
+      SetOrbulonSubBg1(stage, stepSubBg1[i][0]);
+      SetOrbulonSubBg2(stage, stepSubBg2[i][0]);
+      ScrollOrbulonSky(stage, 1);
       return;
     }
   }

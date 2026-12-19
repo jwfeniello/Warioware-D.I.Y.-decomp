@@ -2,8 +2,8 @@
 #define OpenUnlockAnnouncement ov002_021e27d4_usa_HighlightSelectedMenuMode
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
-#define ComputeMenuWindowCoordinates target_02046830
-#define MoveControlToControl target_0200ef78
+#define SelectMaskWindow target_02046830
+#define PlaceDisplayObjectAt target_0200ef78
 #define StartMaskTransition target_020463c0
 #define UnlockFinalMenuEntries target_021e26b0
 #define gNoCallback target_020bfc00
@@ -30,8 +30,8 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gNoCallback, target_021ef7c0[]; /* gShopSteps */
 extern int gScreens[];
-void SetControlVisibility(u8 *, int), ComputeMenuWindowCoordinates(u8 *, int, int),
-    MoveControlToControl(u8 *, u8 *), StartMaskTransition(u8 *, int, int, int),
+void SetControlVisibility(u8 *, int), SelectMaskWindow(u8 *, int, int),
+    PlaceDisplayObjectAt(u8 *, u8 *), StartMaskTransition(u8 *, int, int, int),
     UnlockFinalMenuEntries(u8 *, u8 *);
 }
 
@@ -48,8 +48,8 @@ extern "C" void OpenUnlockAnnouncement(u8 *scene,
   switch (*(int *)(scene + SHOP_ANNOUNCED_STAGE)) {
   case 5: {
     SetControlVisibility(scene + SHOP_TEXT_WIDGET, 1);
-    ComputeMenuWindowCoordinates(scene + SHOP_TEXT_WIDGET, 16, 1);
-    MoveControlToControl(scene + SHOP_TEXT_WIDGET, scene + SHOP_STAGE_TILE_5);
+    SelectMaskWindow(scene + SHOP_TEXT_WIDGET, 16, 1);
+    PlaceDisplayObjectAt(scene + SHOP_TEXT_WIDGET, scene + SHOP_STAGE_TILE_5);
     scene[SHOP_TEXT_UNKNOWN_CA] = 1;
     *(short *)(scene + SHOP_TEXT_WIDTH) = 20;
     *(short *)(scene + SHOP_TEXT_HEIGHT) = 20;
@@ -64,8 +64,8 @@ extern "C" void OpenUnlockAnnouncement(u8 *scene,
   }
   case 6: {
     SetControlVisibility(scene + SHOP_TEXT_WIDGET, 1);
-    ComputeMenuWindowCoordinates(scene + SHOP_TEXT_WIDGET, 16, 1);
-    MoveControlToControl(scene + SHOP_TEXT_WIDGET, scene + SHOP_STAGE_TILE_6);
+    SelectMaskWindow(scene + SHOP_TEXT_WIDGET, 16, 1);
+    PlaceDisplayObjectAt(scene + SHOP_TEXT_WIDGET, scene + SHOP_STAGE_TILE_6);
     scene[SHOP_TEXT_UNKNOWN_CA] = 1;
     *(short *)(scene + SHOP_TEXT_WIDTH) = 20;
     *(short *)(scene + SHOP_TEXT_HEIGHT) = 20;

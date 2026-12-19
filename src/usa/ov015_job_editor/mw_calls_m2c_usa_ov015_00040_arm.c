@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetJobPartShape ov015_021e19c0_usa_m2c
 #define GetJobPart target_021e1a2c

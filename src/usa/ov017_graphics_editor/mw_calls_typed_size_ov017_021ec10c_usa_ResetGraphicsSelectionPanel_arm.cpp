@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowFramePickerFrames ov017_021ec10c_usa_ResetGraphicsSelectionPanel
+#define gPaintScreenCallbacks target_02202600
 #define SetMotionReverse target_0200ee2c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define ActivateButtonAndPlaySound target_02037bd4
+#define MoveDisplayObjectTo target_0200f084
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetControlVisibility target_0200ea20
 #define StartMotionDelay target_0200f274
 /* NAMES END */
@@ -10,10 +11,10 @@
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
 
-/* ov017_graphics_tool.h declares ActivateButtonAndPlaySound with u8 *
+/* ov017_graphics_tool.h declares ShowButtonStateAndPlaySound with u8 *
  * parameters, hence the casts. */
 extern "C" {
-void SetMotionReverse(void *, int), MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, short, short, int, int),
+void SetMotionReverse(void *, int), MoveDisplayObjectTo(GraphicsWidgetList *, short, short, int, int),
     SetControlVisibility(GraphicsWidget *, int), StartMotionDelay(void *, int);
 }
 
@@ -27,28 +28,28 @@ void SetMotionReverse(void *, int), MoveWidgetToAbsolutePositionAlt(GraphicsWidg
  * end callback. */
 extern "C" void ShowFramePickerFrames(GraphicsEditor *editor,
                                                                GraphicsWidget *control) {
-  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
   SetMotionReverse(editor->controlC84, 0);
-  MoveWidgetToAbsolutePositionAlt(&editor->pickerAnimationPanel, 22, 192, 8, 4);
-  MoveWidgetToAbsolutePositionAlt(&editor->pickerFramePanel, 0, 0, 8, 4);
+  MoveDisplayObjectTo(&editor->pickerAnimationPanel, 22, 192, 8, 4);
+  MoveDisplayObjectTo(&editor->pickerFramePanel, 0, 0, 8, 4);
   for (int i = 0; i <= PICKER_CURSOR; ++i)
     SetControlVisibility(&editor->pickerWidgets[i], 0);
   {
-    MemberCallbackRecord p = {target_02202600[38].functionAddress,
-                              target_02202600[38].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gPaintScreenCallbacks[38].functionAddress,
+                              gPaintScreenCallbacks[38].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->pickerWidgets[PICKER_OK_BUTTON].pressCallback = p;
   }
   {
-    MemberCallbackRecord p = {target_02202600[37].functionAddress,
-                              target_02202600[37].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gPaintScreenCallbacks[37].functionAddress,
+                              gPaintScreenCallbacks[37].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->pickerWidgets[PICKER_BACK_BUTTON].pressCallback = p;
   }
   SetMotionReverse(&editor->pickerWidgets[PICKER_BACK_BUTTON], 0);
   editor->controlFlags |= GRAPHICS_SCENE_BUSY;
   StartMotionDelay(&editor->vtable38, 1);
   {
-    MemberCallbackRecord p = {target_02202600[36].functionAddress,
-                              target_02202600[36].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gPaintScreenCallbacks[36].functionAddress,
+                              gPaintScreenCallbacks[36].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->animationEndCallback = p;
   }
 }

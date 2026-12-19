@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorGridPanel ov017_021ebca4_usa_OpenEditorGridPanel
 #define SetControlVisibility target_0200ea20
+#define gPaintScreenCallbacks target_02202600
 #define SetEntryAnimation target_02011960
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define FillTilemapRange target_02008e20
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define RefreshGraphicsSelectionPreviews target_021f45f0
 #define RefreshGraphicsFramePreviews target_021f489c
 #define GetMessageString target_0200c3cc
@@ -14,11 +15,11 @@
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-extern MemberCallbackRecord target_02202600[];
+extern MemberCallbackRecord gPaintScreenCallbacks[];
 extern u8 target_021a0af8[]; /* a tilemap, cleared here */
 void SetControlVisibility(void *, int), SetEntryAnimation(GraphicsWidget *, int, int),
-    SetControlPositionAndRefresh(GraphicsWidgetList *, int, int), FillTilemapRange(u8 *, int),
-    DrawEditorPromptBackground(GraphicsEditor *, GraphicsSurface *, int), RefreshGraphicsSelectionPreviews(GraphicsEditor *),
+    PlaceDisplayObject(GraphicsWidgetList *, int, int), FillTilemapRange(u8 *, int),
+    DrawPromptTextLayer(GraphicsEditor *, GraphicsSurface *, int), RefreshGraphicsSelectionPreviews(GraphicsEditor *),
     RefreshGraphicsFramePreviews(GraphicsEditor *, int);
 }
 
@@ -60,10 +61,10 @@ extern "C" void OpenEditorGridPanel(GraphicsEditor *editor) {
   /* [0]-[32], the cursor included: i < 33 compiles differently. */
   for (int i = 0; i <= PICKER_CURSOR; i++)
     SetControlVisibility(&editor->pickerWidgets[i], 1);
-  MemberCallbackRecord cb0 = target_02202600[86];
+  MemberCallbackRecord cb0 = gPaintScreenCallbacks[86];
   cb0.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&editor->pickerWidgets[PICKER_OK_BUTTON].pressCallback = cb0;
-  MemberCallbackRecord cb1 = target_02202600[39];
+  MemberCallbackRecord cb1 = gPaintScreenCallbacks[39];
   cb1.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&editor->pickerWidgets[PICKER_BACK_BUTTON].pressCallback = cb1;
   SetEntryAnimation(&editor->pickerWidgets[PICKER_OK_BUTTON], 0, 0);
@@ -71,11 +72,11 @@ extern "C" void OpenEditorGridPanel(GraphicsEditor *editor) {
   SetControlVisibility(&editor->pickerWidgets[PICKER_CURSOR], 1);
   SetControlVisibility(&editor->pickerFramePanel, 1);
   SetEntryAnimation(&editor->pickerWidgets[PICKER_BACK_BUTTON], 0, 0);
-  SetControlPositionAndRefresh(&editor->pickerAnimationPanel, 0, 0);
-  SetControlPositionAndRefresh(&editor->pickerFramePanel, -22, -192);
+  PlaceDisplayObject(&editor->pickerAnimationPanel, 0, 0);
+  PlaceDisplayObject(&editor->pickerFramePanel, -22, -192);
   FillTilemapRange(target_021a0af8, 0);
   SetControlVisibility(editor->controlC84, 1);
-  DrawEditorPromptBackground(editor, &editor->promptImages[0], GetMessageString(gMessageBank, 0xe001b));
+  DrawPromptTextLayer(editor, &editor->promptImages[0], GetMessageString(gMessageBank, 0xe001b));
   RefreshGraphicsSelectionPreviews(editor);
   RefreshGraphicsFramePreviews(editor, 0);
   editor->controlFlags &= ~GRAPHICS_SCENE_BUSY;

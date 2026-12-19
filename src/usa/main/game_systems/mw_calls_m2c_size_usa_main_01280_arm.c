@@ -1,74 +1,79 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSaveGroupEntryValue main_0202a350_usa_m2c
+#define GetCreationSlotEntry main_0202a350_usa_m2c
 #define ClearGameSlotTables main_02028b90_usa_m2c
-#define GetSaveGroupEntry target_0202a448
+#define GetJobSlotEntry target_0202a448
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/save.h"
 
-u16 GetSaveGroupEntry();
+u16 GetJobSlotEntry();
 
-u16 GetSaveGroupEntryValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u16 var_ip;
+/* Where a creation is (a part of enum LoadSource in the source of
+ * LoadCreation). */
+#define SOURCE_SHELF 0                     /* groupSlots */
+#define SOURCE_SMALL_SLOT 3                /* smallSlots */
+#define SOURCE_EXTRA_SLOT 6                /* extraSlots, the job games */
+#define SOURCE_PAIR_SLOT 10                /* groupPairSlots */
 
-    var_ip = 0;
-    switch (arg2) {
-    case 10:
-        var_ip = M2C_FIELD((arg0 + (arg1 * 4) + (arg3 * 2)), u16 *, 0x6D4);
+/* The slot entry (block number + 1 and SLOT_* flags) of creation `index` of
+ * a source; 0 for sources without slots. */
+u16 GetCreationSlotEntry(SaveRecord *save, int kind, int source, int index) {
+    u16 entry;
+
+    entry = 0;
+    switch (source) {
+    case SOURCE_PAIR_SLOT:
+        entry = save->groupPairSlots[kind][index];
         break;
-    case 0:
-        var_ip = M2C_FIELD(((arg1 * 0xB6) + arg0 + (arg3 * 2)), u16 *, 0x6E0);
+    case SOURCE_SHELF:
+        entry = save->groupSlots[kind][index];
         break;
-    case 3:
-        var_ip = M2C_FIELD(((arg1 * 6) + arg0 + (arg3 * 2)), u16 *, 0x93E);
+    case SOURCE_SMALL_SLOT:
+        entry = save->smallSlots[kind][index];
         break;
-    case 6:
-        var_ip = GetSaveGroupEntry(arg0, arg1, arg3);
+    case SOURCE_EXTRA_SLOT:
+        entry = GetJobSlotEntry(save, kind, index);
         break;
     }
-    return var_ip;
+    return entry;
 }
 
-void ClearGameSlotTables(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_lr;
-    s32 var_r3;
+/* Clears the sales and the best scores of a place of the games shelf, when
+ * its game is replaced. Only games have them; the kind is tested at every
+ * table because each is cleared by an inlined setter. */
+void ClearGameSlotTables(SaveRecord *save, int kind, int slot) {
+    int week;
+    int place;
 
-    if (arg1 == 0) {
-        M2C_FIELD((arg0 + (arg2 * 2)), s16 *, 0xAB4) = 0;
+    if (kind == SAVE_KIND_GAME) {
+        save->unknown0ab4[slot] = 0;
     }
-    if (arg1 == 0) {
-        M2C_FIELD((arg0 + (arg2 * 2)), s16 *, 0xC1E) = 0;
+    if (kind == SAVE_KIND_GAME) {
+        save->totalSales[slot] = 0;
     }
-    if (arg1 == 0) {
-        M2C_FIELD((arg0 + (arg2 * 2)), s16 *, 0xD88) = 0;
+    if (kind == SAVE_KIND_GAME) {
+        save->salesToday[slot] = 0;
     }
-    if (arg1 == 0) {
-        M2C_FIELD((arg0 + (arg2 * 2)), s16 *, 0xEF2) = 0;
+    if (kind == SAVE_KIND_GAME) {
+        save->salesYesterday[slot] = 0;
     }
-    var_lr = 0;
+    week = 0;
     do {
-        if (arg1 == 0) {
-            M2C_FIELD(((arg2 * 0x18) + arg0 + (var_lr * 2)), s16 *, 0x105C) = 0;
+        if (kind == SAVE_KIND_GAME) {
+            save->weeklySales[slot][week] = 0;
         }
-        var_lr += 1;
-    } while (var_lr < 0xC);
-    if (arg1 == 0) {
-        M2C_FIELD((arg0 + (arg2 * 2)), s16 *, 0x2154) = 0;
+        week += 1;
+    } while (week < 12);
+    if (kind == SAVE_KIND_GAME) {
+        save->salesLastWeek[slot] = 0;
     }
-    if (arg1 == 0) {
-        M2C_FIELD((arg0 + (arg2 * 2)), s16 *, 0x22BE) = 0;
+    if (kind == SAVE_KIND_GAME) {
+        save->salesThisWeek[slot] = 0;
     }
-    var_r3 = 0;
+    place = 0;
     do {
-        if (arg1 == 0) {
-            M2C_FIELD(((arg2 * 6) + arg0 + (var_r3 * 2)), s16 *, 0x2428) = 0;
+        if (kind == SAVE_KIND_GAME) {
+            save->bestScores[slot][place] = 0;
         }
-        var_r3 += 1;
-    } while (var_r3 < 3);
+        place += 1;
+    } while (place < 3);
 }
-

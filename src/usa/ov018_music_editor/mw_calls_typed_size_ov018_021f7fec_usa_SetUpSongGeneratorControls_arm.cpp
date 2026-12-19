@@ -5,11 +5,11 @@
 #define PushMotionKeyframe target_0200d78c
 #define SetControlVisibility target_0200ea20
 #define GetArrayElement16 target_02088374
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define AttachSpriteWidgetToVector target_020114b0
 #define ClearMotion target_0200d814
-#define EnableButtonAndRefresh target_0200e47c
+#define JumpObjectMotionToStart target_0200e47c
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
@@ -19,12 +19,12 @@ extern MemberCallbackRecord target_0220c3dc[]; /* the panel's callback table */
 extern u8 target_0220cb34[], target_0220cb40[], target_0220c634[],
     target_0220c774[], target_0220c8f4[], target_022007c4[], target_0220c574[],
     target_02200d18[];
-void LoadTwoResources(void *), LoadScreenTilemap(void *, void *, int, int),
+void SetRomDirectory(void *), LoadScreenTilemap(void *, void *, int, int),
     AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int),
     SetEntryAnimation(void *, int, int), SetControlVisibility(void *, int),
     ClearMotion(void *),
     PushMotionKeyframe(void *, unsigned short, int, int, int, int, int),
-    EnableButtonAndRefresh(void *), AddDisplayChild(void *, void *);
+    JumpObjectMotionToStart(void *), AddDisplayChild(void *, void *);
 u8 *GetArrayElement16(int, int);
 }
 
@@ -53,7 +53,7 @@ struct Animation {
  * widgets2724[0] four callbacks from the panel's table, and the lists are
  * attached to the prompt and the prompt to the panel. */
 extern "C" void SetUpSongGeneratorControls(SongGeneratorPanel *panel) {
-  LoadTwoResources(target_0220cb34);
+  SetRomDirectory(target_0220cb34);
   LoadScreenTilemap(panel->tilemap, target_0220cb40, 0, 0);
   panel->promptOwner = panel;
   SetControlVisibility(panel->prompt, 0);
@@ -96,7 +96,7 @@ extern "C" void SetUpSongGeneratorControls(SongGeneratorPanel *panel) {
      * member form compiles differently. */
     motion[8] &= ~2;
   }
-  EnableButtonAndRefresh(&panel->widgets21FC[2]);
+  JumpObjectMotionToStart(&panel->widgets21FC[2]);
   ATTACH(list264C, widgets2724, target_0220c574, 3);
   for (int i = 0; i < 3; ++i)
     SetEntryAnimation(&panel->widgets2724[i], 0, panel->animBase);

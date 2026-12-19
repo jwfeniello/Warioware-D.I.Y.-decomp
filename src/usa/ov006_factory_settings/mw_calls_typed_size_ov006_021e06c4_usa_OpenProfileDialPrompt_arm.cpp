@@ -4,7 +4,7 @@
 #define ClearMotion target_0200d814
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetPromptLayout target_02038880
 #define ShowPromptPlain target_020386ec
 /* NAMES END */
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 /* Probably the window (x, y, width, height) and text area in tiles, then
  * the frame, the message and its first tile, three button settings and
  * the open and close sounds. */
@@ -40,7 +40,7 @@ extern "C" void OpenEraseTimingGame(FactoryScene *scene) {
   ClearMotion(scene->eraseSprites[1].motion);
   scene->eraseSprites[1].motionX = 0;
   scene->eraseSprites[1].motionY = 0;
-  ActivateButtonAndPlaySound(scene, &scene->eraseSprites[2], 0, 0, 0);
+  ShowButtonStateAndPlaySound(scene, &scene->eraseSprites[2], 0, 0, 0);
   scene->eraseSprites[2].x = FACTORY_ERASE_TARGET_X;
   scene->eraseSprites[2].unknownDE = 0;
   u8 *swing = scene->eraseSprites[2].motion;

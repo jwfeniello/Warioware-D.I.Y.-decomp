@@ -6,18 +6,19 @@
 #define gBgLayers target_021a0ad0
 #define LoadScreenTilemap target_02009380
 #define FillTilemapRange target_02008e20
-#define LoadBgPaletteSlot target_020085c0
+#define ClearVramTile target_020085c0
 #define gMusicSong target_021a2c1c
 #define SetEntryAnimation target_02011960
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsArrangementHighlighting target_021f7928
 #define gMessageBank target_021a2760
+#define gSubBg3 target_021a0b5c
 #define LoadMessageBank target_0200c2e0
 #define IsPatternInUse target_021ed3c8
 #define gScreens target_020c94f4
 #define gEditLock target_021a2c24
-#define SetSceneLayerParams target_02008ddc
-#define LoadTwoResources target_0200136c
+#define SetTilemapFormatAndSize target_02008ddc
+#define SetRomDirectory target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadObjCharFile target_0200aff0
 #define GetShownSongTempo target_021f78a0
@@ -29,16 +30,16 @@
 #define GetMessageString target_0200c3cc
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define ResetBackgroundLayers target_02009b20
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define InitWidgets target_021de834
 #define AttachSpriteWidgetToVector target_020114b0
-#define CheckScriptSceneReady target_02046d6c
-#define InitSceneScriptControls target_02039d9c
+#define ResumeTutorialScript target_02046d6c
+#define SetUpSceneBalloon target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define SetSpriteAnimParams target_020118bc
 #define SetUpEventProcSprite target_02046ca8
@@ -51,10 +52,10 @@
 #define IsArrangementModeAtMost2 target_021f79a0
 #define InitializePromptTextLayers target_02038e58
 #define SetPromptTextImmediate target_02039814
-#define HideElementAtD4C target_0203984c
-#define InitSceneSubobjectD4C target_02039934
+#define SlideHelpTextOut target_0203984c
+#define FinishHelpTextSlide target_02039934
 #define ResetArrangementPickerCursors target_021f7338
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define StartDisplayFade target_02012198
 #define gPalettes target_021a0a6c
 #define gMainBg1 target_021a0ae4
@@ -75,25 +76,25 @@ extern "C" void LoadMessageBank(...);
 extern "C" s32 GetMessageString(...);
 extern "C" void ResetScreenSettings(...);
 extern "C" void ApplyDisplaySettings(...);
-extern "C" void SetSceneLayerParams(...);
-extern "C" void LoadTwoResources(...);
-extern "C" s32 GetSpriteShapeSizeIndex(...);
-extern "C" void LoadSceneResourceDefault(...);
+extern "C" void SetTilemapFormatAndSize(...);
+extern "C" void SetRomDirectory(...);
+extern "C" s32 GetPaletteIndexForTarget(...);
+extern "C" void LoadPaletteFile(...);
 extern "C" void LoadCharacterGraphicsFile(...);
 extern "C" void LoadObjCharFile(...);
 extern "C" void ResetBackgroundLayers(...);
 extern "C" void FillTilemapRange(...);
 extern "C" s32 IsArrangementHighlighting(...);
 extern "C" void LoadScreenTilemap(...);
-extern "C" s32 LoadAndRegisterPaletteFile(...);
-extern "C" s32 LoadAndRegisterTextureFile(...);
+extern "C" s32 LoadCellBankFile(...);
+extern "C" s32 LoadAnimationBankFile(...);
 extern "C" void LoadCanvasCharFileWithFormat(...);
-extern "C" void LoadBgPaletteSlot(...);
+extern "C" void ClearVramTile(...);
 extern "C" void InitWidgets(...);
 extern "C" void AttachSpriteWidgetToVector(...);
 extern "C" s32 AddDisplayChild(...);
-extern "C" s32 CheckScriptSceneReady(...);
-extern "C" void InitSceneScriptControls(...);
+extern "C" s32 ResumeTutorialScript(...);
+extern "C" void SetUpSceneBalloon(...);
 extern "C" void HideControlAndRefresh(...);
 extern "C" void SetSpriteAnimParams(...);
 extern "C" void SetControlVisibility(...);
@@ -113,10 +114,10 @@ extern "C" void RefreshArrangementBarControls_021f3af0(...);
 extern "C" s32 IsArrangementModeAtMost2(...);
 extern "C" void InitializePromptTextLayers(...);
 extern "C" void SetPromptTextImmediate(...);
-extern "C" void HideElementAtD4C(...);
-extern "C" void InitSceneSubobjectD4C(...);
+extern "C" void SlideHelpTextOut(...);
+extern "C" void FinishHelpTextSlide(...);
 extern "C" void ResetArrangementPickerCursors(...);
-extern "C" void CheckFileExistsWhenIdle(...);
+extern "C" void LoadScreenSoundGroup(...);
 extern "C" void StartDisplayFade(...);
 
 /* Graphics state and resource names (file name strings in 0220c2dc and
@@ -131,7 +132,7 @@ extern "C" u8 target_0220c2f4[];
 extern "C" u8 target_0220c300[];
 extern "C" u8 target_0220c30c[];
 extern "C" u8 gBgLayers[];
-extern "C" u8 target_021a0b5c[];
+extern "C" u8 gSubBg3[];
 extern "C" u8 gMainBg1[];
 extern "C" u8 target_021a0b0c[];
 extern "C" u8 target_021a0b20[];
@@ -197,7 +198,7 @@ struct Scene : Head, Part {};
 /* Loads the widgets of `list` from a layout table and attaches them. */
 #define LOAD_WIDGETS(list, widgets, table, count) \
     AttachSpriteWidgetToVector(&scene->list, scene->widgets, table, count, RECEIVER, PALETTE_FILE, TEXTURE_FILE, 0)
-#define LOAD_PAL(id, name) LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(id) * 0xc, name, 0)
+#define LOAD_PAL(id, name) LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(id) * 0xc, name, 0)
 #define NO_EXTRA_FLAGS (target_021a2b6b == 0 && target_021a2b75 == 0 && scene->otherSongShown == 0)
 /* Members of the scene base, of the text panel and of the list control
  * that the header does not name yet, by offset. */
@@ -238,8 +239,8 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     GW(g, 0x10) = 0x17;
     GW(g, 0x138) = 0x1f;
     ApplyDisplaySettings(gScreens);
-    SetSceneLayerParams(target_021a0af8, 1, 0);
-    LoadTwoResources(target_0220c2dc);
+    SetTilemapFormatAndSize(target_021a0af8, 1, 0);
+    SetRomDirectory(target_0220c2dc);
     LOAD_PAL(0x14, target_0220c2e8);
     LOAD_PAL(0x24, target_0220c2e8);
     LOAD_PAL(0x18, target_0220c2f4);
@@ -249,7 +250,7 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     LoadObjCharFile(0x10, target_0220c30c, 0, 1);
     LoadObjCharFile(0x20, target_0220c30c, 0, 1);
     ResetBackgroundLayers(gBgLayers);
-    SetSceneLayerParams(target_021a0b5c, 3, 0);
+    SetTilemapFormatAndSize(gSubBg3, 3, 0);
     gBgLayers[0x10] = 1;
     gBgLayers[0x24] = 1;
     gBgLayers[0x38] = 1;
@@ -264,14 +265,14 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     FillTilemapRange(target_021a0b20, 0);
     FillTilemapRange(gSubBg1, 0);
     FillTilemapRange(target_021a0b48, 0);
-    FillTilemapRange(target_021a0b5c, 0);
+    FillTilemapRange(gSubBg3, 0);
     if (IsArrangementHighlighting(scene) != 0) {
         LoadScreenTilemap(gBgLayers, target_0220c318, 0, 0);
     } else {
         LoadScreenTilemap(gBgLayers, target_0220c324, 0, 0);
     }
     LoadScreenTilemap(target_021a0b20, target_0220c330, 0, 0);
-    LoadScreenTilemap(target_021a0b5c, target_0220c33c, 0, 0);
+    LoadScreenTilemap(gSubBg3, target_0220c33c, 0, 0);
     gBgLayers[0x10] = 1;
     gBgLayers[0x60] = 1;
     gBgLayers[0x9c] = 1;
@@ -279,20 +280,20 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     LoadScreenTilemap(&scene->images[3], target_0220c34c, 0, 0);
     LoadScreenTilemap(&scene->images[4], target_0220c35c, 0, 0);
     LoadScreenTilemap(&scene->images[5], target_0220c36c, 0, 0);
-    scene->paletteHandle = LoadAndRegisterPaletteFile(&scene->paletteFile, target_0220c37c, 1);
-    scene->textureHandle = LoadAndRegisterTextureFile(&scene->textureFile, target_0220c388, 1);
-    LoadTwoResources(target_0220c394);
+    scene->paletteHandle = LoadCellBankFile(&scene->paletteFile, target_0220c37c, 1);
+    scene->textureHandle = LoadAnimationBankFile(&scene->textureFile, target_0220c388, 1);
+    SetRomDirectory(target_0220c394);
     LoadCanvasCharFileWithFormat(scene->image24D8, target_0220c3a0, 0, 0);
     LoadScreenTilemap(&scene->images[0], target_0220c3b4, 0, 0);
     LoadScreenTilemap(&scene->images[1], target_0220c3c8, 0, 0);
-    LoadBgPaletteSlot(0x14, 0);
-    LoadBgPaletteSlot(0x15, 0);
-    LoadBgPaletteSlot(0x16, 0);
-    LoadBgPaletteSlot(0x17, 0);
-    LoadBgPaletteSlot(0x24, 0);
-    LoadBgPaletteSlot(0x25, 0);
-    LoadBgPaletteSlot(0x26, 0);
-    LoadBgPaletteSlot(0x27, 0);
+    ClearVramTile(0x14, 0);
+    ClearVramTile(0x15, 0);
+    ClearVramTile(0x16, 0);
+    ClearVramTile(0x17, 0);
+    ClearVramTile(0x24, 0);
+    ClearVramTile(0x25, 0);
+    ClearVramTile(0x26, 0);
+    ClearVramTile(0x27, 0);
     InitWidgets(&scene->picker, PALETTE_FILE, TEXTURE_FILE, 0, 0x29);
     scene->picker.base.owner = RECEIVER;
     {
@@ -346,8 +347,8 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     AddDisplayChild(&scene->vtable38, scene->listControl);
     AddDisplayChild(&scene->vtable38, scene->textPanel);
 
-    if (CheckScriptSceneReady(scene->textPanel) != 0) {
-        InitSceneScriptControls(scene);
+    if (ResumeTutorialScript(scene->textPanel) != 0) {
+        SetUpSceneBalloon(scene);
         HideControlAndRefresh(scene->sceneObject);
         *(u8 **)(scene->sceneObject + 0x58) = RECEIVER;
         SetSpriteAnimParams(&scene->widget1BD60, PALETTE_FILE, TEXTURE_FILE, 0);
@@ -472,8 +473,8 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
         r = GetMessageString(gMessageBank, 0x170008);
         SetPromptTextImmediate(scene, r);
     }
-    HideElementAtD4C(scene);
-    InitSceneSubobjectD4C(scene);
+    SlideHelpTextOut(scene);
+    FinishHelpTextSlide(scene);
     SetControlVisibility(&scene->trackPickerList, 0);
     SetControlVisibility(&scene->volumePickerList, 0);
     SetControlVisibility(&scene->panPickerList, 0);
@@ -491,8 +492,8 @@ extern "C" void InitSongArrangementScene(ArrangementScene *scene)
     scene->listCDBC.flags &= ~0x10;
     scene->beatMarkList.flags &= ~0x10;
     scene->timeDigitList.flags &= ~0x10;
-    FillTilemapRange(target_021a0b5c, 0);
-    CheckFileExistsWhenIdle(gSound, 0x1d);
+    FillTilemapRange(gSubBg3, 0);
+    LoadScreenSoundGroup(gSound, 0x1d);
     StartDisplayFade(scene->listControl, 1, 0x10, 1, 1);
     ((MusicListControl *)scene->listControl)->callback = gNoCallback;
 }

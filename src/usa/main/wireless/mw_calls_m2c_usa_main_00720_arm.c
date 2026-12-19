@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetChannelModeAndConfigure main_02019fe8_usa_m2c
 #define SetMpPeer target_0201ae58

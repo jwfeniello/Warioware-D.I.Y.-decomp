@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowEditorRuleListPanels ov019_021efb48_usa_native_null
 #define PositionEditorPanel_02204278 target_02204278
 #define PositionEditorPanel_022041c0 target_022041c0_a2
 #define gSaveManagerHigh target_021cad24
 #define IsObjectRuleSlotUsed target_02030a34
-#define IsEditorRuleSet target_02030ad8
+#define IsWinConditionGroupUsed target_02030ad8
 #define ShowRuleTextPage target_02203818
 #define ShowWinGroupTextPage target_02203fc4
 /* NAMES END */
@@ -18,7 +17,7 @@ class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 extern "C" s32 gSaveManagerHigh;
 extern "C" s32 IsObjectRuleSlotUsed(void *game, s32 object, s32 rule);
-extern "C" s32 IsEditorRuleSet(s32 game, s32 group);
+extern "C" s32 IsWinConditionGroupUsed(s32 game, s32 group);
 extern "C" void  PositionEditorPanel_022041c0(MicrogameEditor *, Callback);
 extern "C" void ShowRuleTextPage(MicrogameEditor *);
 extern "C" void ShowWinGroupTextPage(MicrogameEditor *);
@@ -51,7 +50,7 @@ extern "C" void ShowEditorRuleListPanels(MicrogameEditor *editor, EditorPanel *p
         PositionEditorPanel_02204278(editor, static_cast<Callback>(0));
         return;
     case EDITOR_WIN_GROUP:
-        if (IsEditorRuleSet(EDITED_GAME, editor->rule) != 0) {
+        if (IsWinConditionGroupUsed(EDITED_GAME, editor->rule) != 0) {
             ShowWinGroupTextPage(editor);
             return;
         }

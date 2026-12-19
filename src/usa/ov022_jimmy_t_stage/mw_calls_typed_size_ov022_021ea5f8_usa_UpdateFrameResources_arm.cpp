@@ -1,24 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_UpdateSpeedUp ov022_021ea5f8_usa_UpdateFrameResources
-#define SetPrimarySceneFrame target_021eb180
-#define SetSecondarySceneFrame target_021eb1f8
+#define JimmyTStage_ShowBottomFrame target_021eb180
+#define JimmyTStage_ShowTopFrame target_021eb1f8
 /* NAMES END */
-#include "generated/ov022_animation_step.h"
+#include "wwdiy/jimmy_t_stage.h"
 
 extern "C" {
-extern AnimationStep target_021eb610[];
+extern JimmyTStep gJimmyTSpeedUpSteps[];
 }
-extern "C" void JimmyTStage_UpdateSpeedUp(u8 *scene, int time) {
-  int frame = time >> 12;
-  frame %= 30;
-  int layer, image; /* The final entry covers the rest of the 30-frame cycle. */
+
+/* Hook updateSpeedUp: Jimmy runs on the spot, two strides every 30 ticks. */
+extern "C" void JimmyTStage_UpdateSpeedUp(JimmyTStage *stage, int time) {
+  int tick = STAGE_TICKS(time);
+  tick %= JIMMY_CYCLE_TICKS;
+  int bottom, top; /* the last step covers the rest of the cycle, so they are always set */
   for (int i = 0; i < 4; ++i) {
-    if (frame <= target_021eb610[i].end) {
-      layer = target_021eb610[i].layer;
-      image = target_021eb610[i].frame;
+    if (tick <= gJimmyTSpeedUpSteps[i].end) {
+      bottom = gJimmyTSpeedUpSteps[i].bottom;
+      top = gJimmyTSpeedUpSteps[i].top;
       break;
     }
   }
-  SetPrimarySceneFrame(scene, layer);
-  SetSecondarySceneFrame(scene, image, 1, 0);
+  JimmyTStage_ShowBottomFrame(stage, bottom);
+  JimmyTStage_ShowTopFrame(stage, top, 1, 0);
 }

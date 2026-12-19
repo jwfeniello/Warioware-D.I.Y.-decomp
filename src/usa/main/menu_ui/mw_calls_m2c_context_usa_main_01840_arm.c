@@ -1,23 +1,22 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LayoutMenuPanelByMode main_02041bbc_usa_context
+#define LayoutCaseView main_02041bbc_usa_context
 #define LayoutCaseFront target_02041be4
 #define LayoutCaseBack target_02042078
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/menu_ui.h"
 
- LayoutCaseFront();
- LayoutCaseBack();
+void LayoutCaseFront();
+void LayoutCaseBack();
 
-void LayoutMenuPanelByMode(s32 arg0, s32 arg1) {
-    switch (arg1) {
+/* Draws the front (0, the package) or the back (1, the sales chart) of the
+ * case: the values of CreationCase.view. */
+void LayoutCaseView(CreationCase *box, int view) {
+    switch (view) {
     case 0:
-        LayoutCaseFront((void *) arg0);
+        LayoutCaseFront(box);
         return;
     case 1:
-        LayoutCaseBack((void *) arg0);
+        LayoutCaseBack(box);
         return;
     }
 }
-

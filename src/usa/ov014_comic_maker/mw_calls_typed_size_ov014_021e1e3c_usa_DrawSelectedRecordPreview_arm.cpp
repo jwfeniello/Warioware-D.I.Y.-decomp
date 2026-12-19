@@ -4,7 +4,7 @@
 #define SetTileLayer target_02016854
 #define gBgLayers target_021a0ad0
 #define FillCanvas target_01ff8398
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define MapTileLayerToBg target_020169b0
 #define DrawTiledWindow target_0200910c
 #define GetComicPanel target_02032274
@@ -12,14 +12,14 @@
 /* NAMES END */
 #include "wwdiy/comic_home.h"
 typedef unsigned char u8;
-/* gBgLayers[7], sub BG3 (data_021a0b5c). */
+/* gBgLayers[7], sub BG3 (gSubBg3). */
 #define gSubBg3 target_021a0b5c
 extern "C" {
 extern BgLayer gSubBg3;
 extern u8 *gSaveWriteRecord;
 void FillTilemapRange(BgLayer *, int), FillCanvas(CanvasSurface *, int),
     DrawScaledTileMask(CanvasSurface *, u8 *, int, int, int),
-    SetTileLayer(ComicPreviewView *, CanvasSurface *, int, int), GetSpriteTileOffsetForEngine(ComicPreviewView *),
+    SetTileLayer(ComicPreviewView *, CanvasSurface *, int, int), QueueTileLayerUpload(ComicPreviewView *),
     MapTileLayerToBg(ComicPreviewView *, int, int, int, int, int, int),
     DrawTiledWindow(BgLayer *, int, int, int, int, u8 *);
 u8 *GetComicPanel(u8 *, int);
@@ -50,7 +50,7 @@ extern "C" void ov014_021e1e3c_usa_DrawSelectedRecordPreview(ComicHome *home) {
                     COMIC_PREVIEW_COLOR, PREVIEW_MASK_ARGS);
     SetTileLayer(&home->previewView, &home->preview, PREVIEW_DESCRIPTOR_ARGS);
     home->previewView.image = &home->preview;
-    GetSpriteTileOffsetForEngine(&home->previewView);
+    QueueTileLayerUpload(&home->previewView);
     MapTileLayerToBg(&home->previewView, COMIC_PREVIEW_X, COMIC_PREVIEW_Y, 0, 1, 0, 0);
     DrawTiledWindow(layer, COMIC_PREVIEW_FRAME_X, COMIC_PREVIEW_FRAME_Y, COMIC_PREVIEW_FRAME_WIDTH,
                     COMIC_PREVIEW_FRAME_HEIGHT, home->previewFrame);

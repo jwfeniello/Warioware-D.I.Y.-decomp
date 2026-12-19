@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawPromptWindowText main_02037ebc_usa_ast
 #define DrawCenteredTaggedText target_0200bea0_a7

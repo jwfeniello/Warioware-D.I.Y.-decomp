@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallReleaseSongArrangementResources ov018_021ed494_usa_m2c
 #define LoadSoundPanelPalette ov018_021ec2e4_usa_m2c

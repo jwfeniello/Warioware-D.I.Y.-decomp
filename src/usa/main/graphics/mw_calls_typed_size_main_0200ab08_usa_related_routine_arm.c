@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetSpriteImagePalette main_0200ab08_usa_related_routine
 #define NNS_G2dMakeCellToOams target_02089b5c

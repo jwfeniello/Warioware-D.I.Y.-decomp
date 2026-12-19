@@ -1,72 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_OnWonLife ov026_021ea388_usa_InitializeStagePlayerMarkers
 #define SetSpriteAnimationIndex target_0200aa2c
-#define gScreens target_020c94f4
-#define gPalettes target_021a0a6c
-#define LoadSceneResourceDefault target_02007a58
+#define LoadPaletteFile target_02007a58
 #define SetControlVisibility target_0200ea20
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadTwoResources target_0200136c
-#define ShowSceneActorsAndBackgrounds target_021ebcac
+#define GetPaletteIndexForTarget target_02007eb0
+#define gScreens target_020c94f4
+#define SetRomDirectory target_0200136c
+#define ShowTvSet target_021ebcac
 #define SetAnimationIfChanged target_0200aa6c
-#define LoadSceneBackgroundCharData target_02008a28
-#define LoadTileResourceAt target_02008fac
-#define SetSceneSpriteFromTransferValue target_021ec804
+#define gPalettes target_021a0a6c
 /* NAMES END */
+#include "wwdiy/tv_stage.h"
 
-typedef unsigned char u8;
 extern "C" {
-struct Display {
-  u8 pad[16];
-  unsigned primary;
-  u8 p2[0x54];
-  int priority;
-  u8 p3[0xcc];
-  unsigned secondary;
-};
-extern Display gScreens;
-void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
-void SetSceneSpriteFromTransferValue(u8 *);
-extern int target_021ed4f4[][7], target_021ed59c[][9];
-extern u8 target_021a0af8[], target_021a0b48[];
-}
-struct Icon {
-  u8 data[200], animation[168];
-};
-extern "C" {
-extern const short target_021ec9dc[], target_021ec91c[], target_021ec970[],
-    target_021eca0c[];
-extern u8 target_021eda88[], target_021eda94[], gPalettes[];
-void LoadTwoResources(u8 *), LoadSceneResourceDefault(u8 *, u8 *, int),
-    ShowSceneActorsAndBackgrounds(u8 *), SetControlVisibility(void *, int),
-    SetSpriteAnimationIndex(void *, short), SetAnimationIfChanged(void *, short);
-int GetSpriteShapeSizeIndex(int);
+void SetRomDirectory(char *folder), LoadPaletteFile(PaletteBuffer *, char *file, int),
+    ShowTvSet(TvStage *stage), SetControlVisibility(StageSprite *, int visible),
+    SetSpriteAnimationIndex(SpriteImage *, short), SetAnimationIfChanged(SpriteImage *, short);
+int GetPaletteIndexForTarget(int target);
 }
 
-extern "C" void TvStage_OnWonLife(u8 *s) {
-  gScreens.primary &= ~1;
-  gScreens.secondary &= ~1;
-  gScreens.primary |= 2;
-  LoadTwoResources(target_021eda88);
-  LoadSceneResourceDefault(gPalettes + 12 * GetSpriteShapeSizeIndex(20), target_021eda94,
-                  0);
-  LoadSceneResourceDefault(gPalettes + 12 * GetSpriteShapeSizeIndex(36), target_021eda94,
-                  0);
-  ShowSceneActorsAndBackgrounds(s);
-  for (int i = 0; i < 4; ++i) {
-    if (s[0x43e66])
-      SetControlVisibility(&((Icon *)(s + 0x42a34))[i], i < *(int *)(s + 0x411f4));
-    SetSpriteAnimationIndex(((Icon *)(s + 0x42a34))[i].animation,
-                    target_021ec9dc[*(int *)(s + 0x43e54)]);
+/* onWonLife (slot 60): a boss game won that gives a life back. The set is
+ * shown again; the dial of the new life appears, the moustache and the
+ * speakers cheer. The "1UP" message follows in TvStage_UpdateWonLifeOutro. */
+extern "C" void TvStage_OnWonLife(TvStage *stage) {
+  gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_GAME;
+  gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_GAME;
+  gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG1;
+  SetRomDirectory(gTvFolder);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(STAGE_MAIN_BG), gTvPaletteFile, 0);
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(STAGE_SUB_BG), gTvPaletteFile, 0);
+  ShowTvSet(stage);
+  for (int i = 0; i < TV_DIALS; ++i) {
+    if (stage->showsDials)
+      SetControlVisibility(&stage->dials[i], i < stage->play.lives);
+    SetSpriteAnimationIndex(STAGE_SPRITES(stage->dials)[i].image, gTvDialFirst[stage->style]);
   }
-  SetAnimationIfChanged((((Icon *)(s + 0x42a34)))[*(int *)(s + 0x411f4)].animation,
-                  (int)(target_021ec9dc[*(int *)(s + 0x43e54)] + 3));
-  if (s[0x43e66])
-    SetControlVisibility(&(((Icon *)(s + 0x42a34)))[*(int *)(s + 0x411f4)], 1);
-  SetSpriteAnimationIndex(s + 0x4350c, target_021ec91c[*(int *)(s + 0x43e54)]);
-  SetSpriteAnimationIndex(s + 0x4367c, target_021ec970[*(int *)(s + 0x43e54)]);
+  SetAnimationIfChanged(STAGE_SPRITES(stage->dials)[stage->play.lives].image,
+                        (int)(gTvDialFirst[stage->style] + TV_DIAL_APPEAR));
+  if (stage->showsDials)
+    SetControlVisibility(&stage->dials[stage->play.lives], 1);
+  SetSpriteAnimationIndex(stage->mustache[0].image, gTvMustacheLeftCheer[stage->style]);
+  SetSpriteAnimationIndex(stage->mustache[1].image, gTvMustacheRightCheer[stage->style]);
   for (int j = 0; j < 2; ++j)
-    SetSpriteAnimationIndex(((Icon *)(s + 0x43724))[j].animation,
-                    target_021eca0c[*(int *)(s + 0x43e54)] + 4);
-  *(int *)(s + 0x43e60) = 0;
+    SetSpriteAnimationIndex(STAGE_SPRITES(stage->speakers)[j].image,
+                            gTvSpeakerFirst[stage->style] + TV_SPEAKER_CHEER);
+  stage->messageState = TV_MESSAGE_WAITING;
 }

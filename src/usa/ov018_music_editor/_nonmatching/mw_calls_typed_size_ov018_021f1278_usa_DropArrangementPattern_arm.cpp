@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DropArrangementPattern ov018_021f1278_usa_DropArrangementPattern
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define GetArrangementBarY target_021f44b0
 #define gArrangementLayoutX target_0220b5de
 #define gNoCallback target_020bfc00
@@ -9,7 +9,7 @@
 #define gMusicSong target_021a2c1c
 #define gEditLock target_021a2c24
 #define ReturnMessageBar target_02039864
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define PlaySoundEffect target_02005ba4
 #define SetArrangementMode target_021f66a4
 #define SelectArrangementSlot target_021f6df4
@@ -31,10 +31,10 @@ extern short gArrangementLayoutX[];
 extern const u8 gArrangementLayout[];
 extern MusicSong *gMusicSong;
 extern int gEditLock;
-void ReturnMessageBar(u8 *), PlaySoundEffectAlt(void *, int),
+void ReturnMessageBar(u8 *), StopSoundEffect(void *, int),
     PlaySoundEffect(void *, int), SetArrangementMode(u8 *, int),
     SelectArrangementSlot(u8 *, int, int),
-    MoveWidgetToAbsolutePositionAlt(void *, short, short, unsigned short, int);
+    MoveDisplayObjectTo(void *, short, short, unsigned short, int);
 int IsArrangementHighlighting(u8 *), IsArrangementBarEditable(u8 *, int);
 short GetArrangementBarY(u8 *, int), GetAbsoluteX(void *),
     GetAbsoluteY(void *);
@@ -55,7 +55,7 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
     ReturnMessageBar(scene);
     CALLBACK(control, 0x74) = gNoCallback;
     CALLBACK(control, 0x5c) = gNoCallback;
-    PlaySoundEffectAlt(scene + 0x25a0, 1);
+    StopSoundEffect(scene + 0x25a0, 1);
     PlaySoundEffect(scene + 0x25a0, 51);
     scene[0x12f2a] = 0;
     scene[0xa9ea] = 0;
@@ -95,20 +95,20 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
         if (source < to) {
             short x = gArrangementLayoutX[(to + 24) * 32];
             short y = GetArrangementBarY(scene, to - 1);
-            MoveWidgetToAbsolutePositionAlt(WIDGET(source), x, y, 6, 4);
+            MoveDisplayObjectTo(WIDGET(source), x, y, 6, 4);
             for (int i = source + 1; i < destination; ++i) {
                 short y = GetArrangementBarY(scene, i - 1);
-                MoveWidgetToAbsolutePositionAlt(WIDGET(i),
+                MoveDisplayObjectTo(WIDGET(i),
                                 *(const short *)(gArrangementLayout + i * 64 + 0x602),
                                 y, 6, 4);
             }
         } else {
             short y = GetArrangementBarY(scene, to);
             short x = gArrangementLayoutX[(to + 25) * 32];
-            MoveWidgetToAbsolutePositionAlt(WIDGET(source), x, y, 6, 4);
+            MoveDisplayObjectTo(WIDGET(source), x, y, 6, 4);
             for (int i = destination; i < source; ++i) {
                 short y = GetArrangementBarY(scene, i + 1);
-                MoveWidgetToAbsolutePositionAlt(WIDGET(i),
+                MoveDisplayObjectTo(WIDGET(i),
                                 *(const short *)(gArrangementLayout + i * 64 + 0x682),
                                 y, 6, 4);
             }
@@ -132,7 +132,7 @@ extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
     for (time = 2; time <= 8; ++time)
         if (distance < (time * 32) * (time * 32))
             break;
-    MoveWidgetToAbsolutePositionAlt(WIDGET(source), x, y, time, 4);
+    MoveDisplayObjectTo(WIDGET(source), x, y, time, 4);
     for (int i = 0; i < MUSIC_PATTERNS; ++i)
         CALLBACK(scene + i * 368, WIDGETS + 25 * 368 + 0xb4) = gNoCallback;
     MemberCallbackRecord cb = target_0220a244[106];

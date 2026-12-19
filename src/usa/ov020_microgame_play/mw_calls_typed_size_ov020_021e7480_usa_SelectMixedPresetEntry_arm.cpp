@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectListedAndSavedRound ov020_021e7480_usa_SelectMixedPresetEntry
 #define ShuffleIndexes target_021e5384
-#define GetSaveRecordTableEntry target_0202a41c
+#define GetShelfSlotEntry target_0202a41c
 #define ClampInt target_021e4fac
 /* NAMES END */
 
@@ -11,7 +11,7 @@ extern "C" {
 extern SaveManager gSaveManager;
 void ShuffleIndexes(RandomState *, int *order, int count);
 /* SaveRecord.groupSlots[kind][slot]: nonzero when the slot holds a creation. */
-int GetSaveRecordTableEntry(SaveManager *, int kind, int slot);
+int GetShelfSlotEntry(SaveManager *, int kind, int slot);
 void ClampInt(int *value, int min, int max);
 }
 
@@ -38,7 +38,7 @@ extern "C" void SelectListedAndSavedRound(PlayRoundList *list) {
       list->entries[list->count++].id = gListedGames[i];
     }
     for (int i = 0; i < PLAY_ROUND_BUILTIN_GAMES; i++) {
-      if (GetSaveRecordTableEntry(&gSaveManager, SAVE_KIND_GAME, i)) {
+      if (GetShelfSlotEntry(&gSaveManager, SAVE_KIND_GAME, i)) {
         list->entries[list->count].kind = PLAY_ROUND_SAVED;
         list->entries[list->count++].id = i;
       }

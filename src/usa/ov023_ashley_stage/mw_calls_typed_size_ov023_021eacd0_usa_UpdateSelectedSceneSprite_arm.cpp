@@ -1,37 +1,29 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_UpdateWonLifeOutro ov023_021eacd0_usa_UpdateSelectedSceneSprite
 #define SetAnimationIfChanged target_0200aa6c
-#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
-#define ApplySceneLayerStep_021ed69c target_021ed69c
+#define ShowAshleySceneryStep target_021ed7c4
+#define ShowAshleyFigureStep target_021ed69c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-#include "generated/ov023_scene_layers.h"
-struct Sprite {
-  u8 pad[0xc8], animation[0xa8];
-};
-extern "C" {
-extern Step target_021ee330[], target_021ee3b4[];
-void ApplySceneLayerStep_021ed7c4(u8 *, int, Step *, int),
-    ApplySceneLayerStep_021ed69c(u8 *, int, Step *, int), SetAnimationIfChanged(u8 *, short),
-    SetControlVisibility(u8 *, int);
-}
-extern "C" void AshleyStage_UpdateWonLifeOutro(u8 *scene,
-                                                             int time) {
-  int frame = time >> 12;
-  ApplySceneLayerStep_021ed7c4(scene, frame, target_021ee330, 11);
-  ApplySceneLayerStep_021ed69c(scene, frame, target_021ee3b4, 11);
-  if (frame > 67)
-    SetAnimationIfChanged(
-        ((Sprite *)(scene + 0x43794))[*(int *)(scene + 0x411f4)].animation, 15);
-  else if (frame > 32) {
-    SetAnimationIfChanged(
-        ((Sprite *)(scene + 0x43794))[*(int *)(scene + 0x411f4)].animation, 14);
-    SetControlVisibility(
-        (u8 *)&((Sprite *)(scene + 0x43794))[*(int *)(scene + 0x411f4)], 1);
+#include "wwdiy/ashley_stage.h"
+
+// Every frame while a life comes back: a puff of smoke where the new book
+// stands (from tick 33), then the book (from 68). Red dances from tick 11.
+extern "C" void AshleyStage_UpdateWonLifeOutro(AshleyStage *stage, int time) {
+  int ticks = STAGE_TICKS(time);
+  ShowAshleySceneryStep(stage, ticks, gAshleyWonLifeScenery, ASHLEY_WON_LIFE_STEPS);
+  ShowAshleyFigureStep(stage, ticks, gAshleyWonLifeFigure, ASHLEY_WON_LIFE_STEPS);
+  if (ticks > 67) {
+    SceneSprite *newBook = &stage->books[stage->play.lives];
+    SetAnimationIfChanged(newBook->image, ASHLEY_SUB_BOOK_OPENS);
+  } else if (ticks > 32) {
+    SceneSprite *newBook = &stage->books[stage->play.lives];
+    SetAnimationIfChanged(newBook->image, ASHLEY_SUB_BOOK_POOF);
+    SetControlVisibility(&stage->books[stage->play.lives], 1);
   }
-  if (frame > 10) {
-    *(short *)(scene + 0x44ea8) = 177;
-    *(short *)(scene + 0x44eaa) = 137;
-    SetAnimationIfChanged(scene + 0x44f5c, 12);
+  if (ticks > 10) {
+    stage->red.x = ASHLEY_RED_X;
+    stage->red.y = ASHLEY_RED_Y;
+    SetAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_DANCE_GREY);
   }
 }

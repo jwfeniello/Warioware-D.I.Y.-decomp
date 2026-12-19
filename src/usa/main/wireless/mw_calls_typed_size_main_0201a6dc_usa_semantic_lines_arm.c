@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PackByteIntoHalfword main_0201a6dc_usa_semantic_lines
 #define ByteSwap16 target_02019234_a2

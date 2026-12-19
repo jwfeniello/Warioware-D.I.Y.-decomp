@@ -4,7 +4,7 @@
 #define PlayMusicOnce target_02005f30
 #define gSound target_020ca010
 #define GetMessageString target_0200c3cc
-#define SetGraphicsEditorPalette target_02039534
+#define SetDefaultMessageBarText target_02039534
 #define ApplyGraphicsSelection target_021f1dd4
 #define LoadImageResourceToSprite target_021f293c
 #define SelectRadioButton target_02011cc8
@@ -21,12 +21,12 @@
 #define HideGraphicsEditorPanels target_021efaf0
 #define ShowGraphicsModeControls_NoCursor target_021efb6c
 #define RefreshGraphicsSelectionView target_021ef75c
-#define IsSceneEnabled target_02039dbc
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define ResetMenuSoundState target_02005f8c
 #define SetPromptTextFromTable target_02037cb4
 #define LoadResourceAtOffset target_02037c4c
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define UpdateStampToolIcon target_021f42e8
 #define UpdateTextToolIcon target_021f429c
 #define LoadStampSheetAndRenderIcons target_021f2358
@@ -36,6 +36,7 @@
 #define BuildRotatedStampImage target_021f0180
 #define BuildTextToolImage target_021f0d50
 #define InitCanvasTextCursor target_021f12a8
+#define DrawPatternToolIcon target_021efc38
 #define ResetEditorIdleTimer target_02039d3c
 /* NAMES END */
 typedef unsigned char u8;
@@ -56,16 +57,16 @@ void ShowGraphicsTextModeControls(GraphicsEditor *editor);
 void HideGraphicsEditorPanels(GraphicsEditor *editor);
 void ShowGraphicsModeControls_NoCursor(GraphicsEditor *editor);
 void RefreshGraphicsSelectionView(GraphicsEditor *editor);
-int IsSceneEnabled(void);
+int IsSaveFlag2ClearOrEditLocked(void);
 void ResetMenuSoundState(void *a, int b);
 void PlayMusicOnce(void *a, int b);
 int GetMessageString(void *a, int b);
-void SetGraphicsEditorPalette(GraphicsEditor *editor, int v);
+void SetDefaultMessageBarText(GraphicsEditor *editor, int v);
 void SetPromptTextFromTable(GraphicsEditor *editor, int a, int b);
 void LoadResourceAtOffset(GraphicsEditor *editor, int a, int b);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
 void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
-void LoadTwoResources(void *a);
+void SetRomDirectory(void *a);
 void LoadImageResourceToSprite(GraphicsEditor *editor, void *p);
 void UpdateStampToolIcon(GraphicsEditor *editor);
 void UpdateTextToolIcon(GraphicsEditor *editor);
@@ -79,7 +80,7 @@ void SetMotionReverse(void *a, int b);
 void BuildRotatedStampImage(GraphicsEditor *editor, int b);
 void BuildTextToolImage(GraphicsEditor *editor, int b);
 void InitCanvasTextCursor(GraphicsEditor *editor);
-void target_021efc38(GraphicsEditor *editor, int b);
+void DrawPatternToolIcon(GraphicsEditor *editor, int b);
 void ResetEditorIdleTimer(GraphicsEditor *editor);
 
 extern u8 target_022007e8[]; /* 64 bytes per tool */
@@ -112,7 +113,7 @@ static inline int IsG(void)
  * shows the tool's panel and picks its prompt entry (the option of tools 5-9,
  * the tool otherwise; prompt variants for tool 4 and tool 9 option 4 on a
  * record slot), for tools 5-7 outside a piece edit passes 0x165 (0x14B
- * when flag1CDC4 is set) to PlayMusicOnce, finishes the running step, sets the brush mask (tools 0-3, 5), loads the stamp sheet
+ * when isMarioPaint is set) to PlayMusicOnce, finishes the running step, sets the brush mask (tools 0-3, 5), loads the stamp sheet
  * or the glyphs for tools 6 and 7 with the chosen item selected if its page
  * is shown, rebuilds the tool image for both engines' sprites (tool 9: the
  * text cursor) and stores tools 0-4, 8 and 9 in previousTool. */
@@ -154,9 +155,9 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
     }
 
     m = editor->toolGroup.selected;
-    if (((s16)m == 5 || (s16)m == 6 || (s16)m == 7) && IsSceneEnabled() && editor->subEdit == 0) {
+    if (((s16)m == 5 || (s16)m == 6 || (s16)m == 7) && IsSaveFlag2ClearOrEditLocked() && editor->subEdit == 0) {
         ResetMenuSoundState(gSound, 0x10);
-        if (editor->flag1CDC4 == 0)
+        if (editor->isMarioPaint == 0)
             PlayMusicOnce(gSound, 0x165);
         else
             PlayMusicOnce(gSound, 0x14b);
@@ -180,9 +181,9 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
 
     if (m == 6) {
         if (IS_G)
-            SetGraphicsEditorPalette(editor, GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0089));
+            SetDefaultMessageBarText(editor, GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0089));
         else
-            SetGraphicsEditorPalette(editor, GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0074));
+            SetDefaultMessageBarText(editor, GetMessageString(gMessageBank, editor->stampCategoryGroup.selected + 0xf0074));
     } else if (editor->toolStep != 5) {
         SetPromptTextFromTable(editor, prompt, sel);
     } else {
@@ -193,7 +194,7 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
     ApplyGraphicsSelection(editor);
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;
-    LoadTwoResources(target_022052c4);
+    SetRomDirectory(target_022052c4);
 
     switch (editor->toolGroup.selected) {
     case 0:
@@ -256,7 +257,7 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
         InitCanvasTextCursor(editor);
         break;
     default:
-        target_021efc38(editor, 0x38);
+        DrawPatternToolIcon(editor, 0x38);
         break;
     }
 

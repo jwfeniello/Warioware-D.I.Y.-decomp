@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceIfTransferContextReady ov005_021eaaa0_usa_m2c_sweep_sp2p4_aggregate
 #define StartTransferRequestIfAvailable ov005_021eac0c_usa_m2c_sweep_sp2p4_aggregate
@@ -6,9 +5,9 @@
 #define RequestTransferRecordsAndSetCallback ov005_021eb1cc_usa_m2c_sweep_sp2p4_aggregate
 #define GetTransferContext_020263b8 target_020263b8
 #define RequestWithFlag target_02026764
-#define Transfer_Call02022294 target_020266e4
+#define Transfer_RequestOperationBEnabled target_020266e4
 #define Transfer_GetWord31E8 target_02026780
-#define Transfer_Call02022360 target_020267d0
+#define Transfer_RequestOperationCEnabled target_020267d0
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -26,14 +25,14 @@ extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_022082b0;
 extern void *target_021a2b90;
 s32 GetTransferContext_020263b8();
-s32 Transfer_Call02022294();
+s32 Transfer_RequestOperationBEnabled();
 s32 Transfer_GetWord31E8();
-s32 Transfer_Call02022360();
+s32 Transfer_RequestOperationCEnabled();
 
 void AdvanceIfTransferContextReady(void *arg0) {
     s32 var_r0;
 
-    if (Transfer_Call02022360(GetTransferContext_020263b8(), 0) == 0) {
+    if (Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 0) == 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
@@ -47,7 +46,7 @@ void AdvanceIfTransferContextReady(void *arg0) {
 void StartTransferRequestIfAvailable(void *arg0) {
     s32 var_r0;
 
-    if (Transfer_Call02022294(GetTransferContext_020263b8(), 1) == 0) {
+    if (Transfer_RequestOperationBEnabled(GetTransferContext_020263b8(), 1) == 0) {
         var_r0 = 1;
     } else {
         var_r0 = 0;

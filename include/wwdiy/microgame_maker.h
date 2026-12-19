@@ -149,7 +149,7 @@ enum MakerTab {
 #define MAKER_SCENE_ASSEMBLY 13
 #define MAKER_SCENE_OBJECT 14
 #define MAKER_SCENE_TEST_PLAY 0x13
-#define MAKER_SCENE_SHIP 0x1C      /* after "Ship it?" (ExitSceneWithAnimationMode0) */
+#define MAKER_SCENE_SHIP 0x1C      /* after "Ship it?" (OpenShipScreenForGame) */
 
 /* Art items: 0 is the background, 1-15 the objects. */
 #define MAKER_ART_BACKGROUND 0
@@ -169,7 +169,7 @@ enum MakerTab {
 #define MAKER_SOUND_NAH 0xF2       /* an animation left out of the import */
 
 /* Message ids (GetMessageString) of the prompts drawn with
- * DrawEditorPromptBackground and SizePromptToText: bank 10, MesgGTHW.bmg.
+ * DrawPromptTextLayer and SizePromptToText: bank 10, MesgGTHW.bmg.
  * "Points" are the free art capacity (GetFreeObjectTileCount). */
 #define MAKER_MSG_IMPORT_BACKGROUND 0xA0000 /* "Import the background from <game>?" */
 #define MAKER_MSG_IMPORT_OBJECT 0xA0001     /* "Import <object> from <game>?" */
@@ -207,7 +207,7 @@ enum MakerCallback {
     MAKER_CB_SAVE_AND_QUIT = 8,            /* 021e63e0 OpenSceneModePrompt_021e63e0 */
     MAKER_CB_ASK_IMPORT_OBJECT = 19,       /* 021e51d0: "Import <object> from <game>?" */
     MAKER_CB_QUIT = 23,
-    MAKER_CB_REDRAW_COST = 25,             /* 021e68d8 RefreshCapacityDigitsAndMarkDirty */                    /* 021e6b58 CloseSceneAndFlush */
+    MAKER_CB_REDRAW_COST = 25,             /* 021e68d8 RedrawObjectCostStep */                    /* 021e6b58 CloseMicrogameMaker */
     MAKER_CB_QUIT_WITHOUT_SAVING = 26,     /* 021e662c ResetCursorAndCheckStack */
     MAKER_CB_ASK_DISCARD = 28,             /* 021e6554 SetupPrompt_021e6554 */
     MAKER_CB_QUIT_CONFIRMED = 30,          /* 021e62bc ShowSceneStatePrompt_021e62bc */
@@ -219,19 +219,19 @@ enum MakerCallback {
     MAKER_CB_IMPORT_ERROR_CLOSED_B = 45,   /* 021e5efc DrawObjectTileUsageCounters */
     MAKER_CB_ASK_IMPORT_OBJECT_B = 46,     /* 021e51d0 */
     MAKER_CB_IMPORT_ERROR_CLOSED = 48,     /* 021e5efc DrawObjectTileUsageCounters */
-    MAKER_CB_KEEP_EDITING = 52,            /* 021e6800 RestoreSaveDataBufferSlot0_021e6800 */
+    MAKER_CB_KEEP_EDITING = 52,            /* 021e6800 FinishMakerSave */
     MAKER_CB_LENGTH_BLINK = 54,            /* 021e3114 AnimateCreationModePanelTilemap (also 109) */
-    MAKER_CB_SHIP = 55,                    /* 021e6fc8 ExitSceneWithAnimationMode0 */
+    MAKER_CB_SHIP = 55,                    /* 021e6fc8 OpenShipScreenForGame */
     MAKER_CB_ASK_QUIT = 63,                /* 021e61e0 SetupPanelState_021e61e0 */
     MAKER_CB_COPY_WITH_RULES = 64,         /* 021e613c ResetSceneAndSetPos */
-    MAKER_CB_SAVED_QUIT = 67,              /* 021e6518 ReloadSaveAndReturnToMenu */
+    MAKER_CB_SAVED_QUIT = 67,              /* 021e6518 FinishMakerSaveAndQuit */
     MAKER_CB_OPEN_IMPORT_SOURCE = 75,      /* 021e6d6c ConfigureSceneMode */
     MAKER_CB_COPY_STEP_B = 77,             /* 021e34b8 */
     MAKER_CB_BACKGROUND_IMPORTED = 80,     /* 021e545c HandleCreationNameEntryPrompt (also 90) */
     MAKER_CB_IMPORT_TO_SOURCE_B = 83,      /* 021e5ad8 InitControlAnimAndPosition_Ov012 */
     MAKER_CB_IMPORT_BACKGROUND = 85,       /* 021e5a18 StartCreationRecordPreview */
     MAKER_CB_TEST_PLAY = 88,
-    MAKER_CB_REDRAW_OBJECT_NAME = 89,      /* 021e68a4 RefreshAndMarkDirtyA */               /* 021e6f24 RequestEditorSceneMode */
+    MAKER_CB_REDRAW_OBJECT_NAME = 89,      /* 021e68a4 RedrawObjectNameStep */               /* 021e6f24 RequestEditorSceneMode */
     MAKER_CB_OBJECT_IMPORTED = 90,         /* 021e545c HandleCreationNameEntryPrompt */
     MAKER_CB_IMPORT_OBJECT = 99,           /* 021e534c OpenCreationRecordPreview */
     MAKER_CB_RESTORE_PANELS = 100,         /* 021e44dc CallShowCreationModePanelB (also 118) */
@@ -259,7 +259,7 @@ enum MakerCallback {
 #define MAKER_PALETTE_GREY 0x2000
 
 /* The 0x170-byte sprite control (CSprite; MenuSprite in wwdiy/menu_ui.h;
- * ConstructSpriteB, DestructWidget_02012898): buttons, icons
+ * ConstructSpriteB, DestructSprite): buttons, icons
  * and labels. Press handlers get the pressed widget as their second
  * argument. Its motion is 0x1C bytes from 0x24 (menu_ui.h); this view
  * names the byte at 0x2C inside it, whose bit 0 SetMotionReverse
@@ -317,9 +317,9 @@ MAKER_FIELD(MakerWidget, imageFrameTime, 0xFC);
 MAKER_FIELD(MakerWidget, attributes, 0x164);
 MAKER_CHECK(sizeof(MakerWidget) == 0x170);
 
-/* The 0xD8-byte widget list (ConstructMenuControlBaseB,
+/* The 0xD8-byte widget list (ConstructDisplayContainerB,
  * DestructDisplayContainer) in front of each widget array: it draws and
- * moves the widgets attached to it (MoveWidgetToAbsolutePositionAlt). The
+ * moves the widgets attached to it (MoveDisplayObjectTo). The
  * same head as a widget. */
 typedef struct MakerList {
     void *vtable;
@@ -358,7 +358,7 @@ MAKER_CHECK(sizeof(MakerList) == 0xD8);
 /* The byte at 0x2C of any control (the base's widgets, the lists). */
 #define MAKER_FLAGS2C(control) (((MakerList *)(control))->flags2C)
 
-/* A 0x174-byte button (DestructWidget_020129c0): a widget and 4 bytes. */
+/* A 0x174-byte button (DestructDisplayButton): a widget and 4 bytes. */
 typedef struct MakerButton {
     MakerWidget widget;
     unsigned char tail[4];
@@ -366,7 +366,7 @@ typedef struct MakerButton {
 MAKER_CHECK(sizeof(MakerButton) == 0x174);
 
 /* The 0xE8-byte group in front of an array of buttons (ConstructRadioButtonContainer,
- * DestructWidgetBase_02012a18); SelectRadioButton sets the chosen index. */
+ * DestructRadioButtonContainer); SelectRadioButton sets the chosen index. */
 typedef struct MakerButtonGroup {
     unsigned char head[0x20];
     unsigned char flags;           /* 0x20 MAKER_LOCKED */
@@ -385,7 +385,7 @@ typedef struct MakerTilemap {
 } MakerTilemap;
 
 /* A 0xC-byte tile layer that shows a canvas as sprite tiles
- * (InitTileLayer, SetTileLayer, GetSpriteTileOffsetForEngine). */
+ * (InitTileLayer, SetTileLayer, QueueTileLayerUpload). */
 typedef struct MakerTileLayer {
     CanvasSurface *surface;        /* 0x00 the canvas shown */
     unsigned char pad4[0xC - 0x4];
@@ -441,7 +441,7 @@ MAKER_CHECK(sizeof(MakerTiming) == 0x1C);
  * the hub leaves and when the song preview stops. */
 #define MAKER_SYSTEM_BUSY 0xD3
 /* The saving window (promptSprite): sprite animation 41, and the style
- * GetScenePromptConfig takes by edit lock. */
+ * StartSaveJob takes by edit lock. */
 #define MAKER_SAVING_ANIMATION 41
 
 /* ---- Widget indexes ------------------------------------------------------ */
@@ -567,14 +567,14 @@ enum MakerSongState {
 
 typedef struct MicrogameMaker {
     SceneBase base;                          /* 0x00000 */
-    void *paletteFile;                       /* 0x024C8 LoadAndRegisterPaletteFile (heap block) */
-    void *textureFile;                       /* 0x024CC LoadAndRegisterTextureFile (heap block) */
+    void *paletteFile;                       /* 0x024C8 LoadCellBankFile (heap block) */
+    void *textureFile;                       /* 0x024CC LoadAnimationBankFile (heap block) */
     int spritePalette;                       /* 0x024D0 the sprites' palette and characters */
     int spriteCharacters;                    /* 0x024D4 (SetSpriteAnimParams) */
     /* 0x024D8 frame pictures of the four animations of the object shown
      * (CycleObjectAnimationPreview unpacks a frame into one). */
     CanvasSurface animationFrames[4];
-    CanvasSurface promptImage;               /* 0x02578 DrawEditorPromptBackground */
+    CanvasSurface promptImage;               /* 0x02578 DrawPromptTextLayer */
     /* 0x025A0 / 0x025C8 192 x 128 pictures of the game's start
      * (DrawMicrogameThumbnail, DrawGameStartPictures): the
      * background alone and the whole scene. */
@@ -660,7 +660,7 @@ typedef struct MicrogameMaker {
     MakerList longPreviewList;               /* 0x1A88C shown for the long length */
     MakerWidget longPreview[35];             /* 0x1A964 */
     MakerWidget commandSprite;               /* 0x1DBB4 shows commandImage */
-    unsigned char promptSprite[0x1DEB4 - 0x1DD24]; /* 0x1DD24 ConstructPromptSprite */
+    unsigned char promptSprite[0x1DEB4 - 0x1DD24]; /* 0x1DD24 ConstructSavingWindow */
     MakerWidget scriptSprite;                /* 0x1DEB4 used by the scene script */
     unsigned char sceneText[0x1E414 - 0x1E024];    /* 0x1E024 ConstructSceneTextWidget */
     /* 0x1E414 the screen fade: StartDisplayFade(&fade, 2, 16, 1, 1)
@@ -668,7 +668,7 @@ typedef struct MicrogameMaker {
      * (fade + 0xB4) runs at the end. */
     MakerList fade;
     unsigned char fadeTail[0x1E4F0 - 0x1E4EC];
-    unsigned char scriptPanel[0x1E7FC - 0x1E4F0];  /* 0x1E4F0 InitPromptSprite, DestructTextPanel */
+    unsigned char scriptPanel[0x1E7FC - 0x1E4F0];  /* 0x1E4F0 InitPromptSprite, DestructEventProc */
     int previousArtItem;                     /* 0x1E7FC SwitchCreationMode */
     int copySourceItem;                      /* 0x1E800 art item a copy starts from; MAKER_NO_ITEM */
     int previewFrame[4];                     /* 0x1E804 frame shown per animation */

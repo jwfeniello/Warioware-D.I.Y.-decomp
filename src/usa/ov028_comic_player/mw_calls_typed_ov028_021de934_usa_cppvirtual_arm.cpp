@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateComicPlayer ov028_021de934_usa_cppvirtual
 #define UpdateTransferCountDisplay target_021df880_a1

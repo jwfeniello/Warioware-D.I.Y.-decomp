@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawJobListRows ov004_021e4764_usa_Function
 #define SetControlVisibility target_0200ea20
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define gSaveManager target_021a2d24
-#define GetMenuSlotStatePrimary target_0202a4d8
+#define GetJobStatus target_0202a4d8
 #define ShowNumberSprites target_021e4eb4
 #define gCompanyRoom target_021a2b5d
 #define gBgLayers target_021a0ad0
@@ -20,8 +20,8 @@ typedef int s32;
 extern "C" u8 gCompanyRoom[];
 extern "C" u8 gSaveManager[];
 extern "C" u8 gBgLayers[];
-extern "C" s32 GetMenuSlotStatePrimary(void *g, s32 a, s32 b);
-extern "C" void ActivateButtonAndPlaySound(void *p, void *obj, s32 a, s32 b, s32 c);
+extern "C" s32 GetJobStatus(void *g, s32 a, s32 b);
+extern "C" void ShowButtonStateAndPlaySound(void *p, void *obj, s32 a, s32 b, s32 c);
 extern "C" void SetControlVisibility(void *obj, s32 v);
 extern "C" s32 _s32_div_f(s32 a, s32 b);
 extern "C" void CopyTilemapRectangle(void *a, s32 b, s32 c, s32 d, s32 e, void *f, s32 g, s32 h);
@@ -47,11 +47,11 @@ extern "C" void DrawJobListRows(u8 *p, s32 n)
         if (n == B(p + 0x2b3f) && i == 5) {
             continue;
         }
-        if (GetMenuSlotStatePrimary(gSaveManager, 0, n + i - 1) == 1) {
-            ActivateButtonAndPlaySound(p, OBJ(i + 0x1c), 0, 0, 0);
+        if (GetJobStatus(gSaveManager, 0, n + i - 1) == 1) {
+            ShowButtonStateAndPlaySound(p, OBJ(i + 0x1c), 0, 0, 0);
             SetControlVisibility(OBJ(i + 0x1c), 1);
-        } else if (GetMenuSlotStatePrimary(gSaveManager, 0, n + i - 1) == 3) {
-            ActivateButtonAndPlaySound(p, OBJ(i + 0x1c), 0, 1, 0);
+        } else if (GetJobStatus(gSaveManager, 0, n + i - 1) == 3) {
+            ShowButtonStateAndPlaySound(p, OBJ(i + 0x1c), 0, 1, 0);
             SetControlVisibility(OBJ(i + 0x1c), 1);
         } else {
             SetControlVisibility(OBJ(i + 0x1c), 0);
@@ -62,7 +62,7 @@ extern "C" void DrawJobListRows(u8 *p, s32 n)
         s32 v = *slot;
         if (v == 0 || v == 1) {
             ShowNumberSprites(p, OBJ(i * 2), n + i, 1, 1);
-            ActivateButtonAndPlaySound(p, OBJ(i + 0xc), 0, n + i - 1, 0);
+            ShowButtonStateAndPlaySound(p, OBJ(i + 0xc), 0, n + i - 1, 0);
             SetControlVisibility(OBJ(i + 0x16), 1);
             DrawCachedSpriteLabel(p + 0x3160, 0x18, OBJ(i + 0x16), S(p + (n + i) * 4 + 0x2534), 0, 1);
             if (i > 0 && i < 5) {
@@ -70,7 +70,7 @@ extern "C" void DrawJobListRows(u8 *p, s32 n)
             }
         } else if (v == 2) {
             ShowNumberSprites(p, OBJ(i * 2), n + i, 1, 0);
-            ActivateButtonAndPlaySound(p, OBJ(i + 0xc), 0, n + i + 0xf, 0);
+            ShowButtonStateAndPlaySound(p, OBJ(i + 0xc), 0, n + i + 0xf, 0);
             SetControlVisibility(OBJ(i + 0x16), 0);
             if (i > 0 && i < 5) {
                 SetControlVisibility(OBJ(i + 0x11), 0);

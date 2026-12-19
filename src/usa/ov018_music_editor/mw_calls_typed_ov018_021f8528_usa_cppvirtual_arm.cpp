@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseSongGeneratorPanel ov018_021f8528_usa_cppvirtual
 #define ReleaseTileBuffer target_02008dec

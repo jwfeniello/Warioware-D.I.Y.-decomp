@@ -1,89 +1,95 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyGameObjectOrder main_02030260_usa_m2c_sweep_sp2p4_natural
 #define StampShippedGame main_020307fc_usa_m2c_sweep_sp2p4_byte
 #define IsObjectRuleSlotUsed main_02030a34_usa_m2c_sweep_sp2p4_byte
 #define gSaveManager target_021a2d24
-#define CallIfEnabled target_020075e0
+#define ReadBackupChipId target_020075e0
 #define MakeBrandCode target_0202dba0
 #define BuildGamePreviewTiles target_02031678
 #define MemCopyAsm target_020956d8
 #define gBackupDevice target_0219f920
+#define gSaveOwnerMac target_021a2d7a
 #define CountRuleActions target_0202de40
 #define IsObjectSlotUsed target_02030964
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_engine.h"
+#include "wwdiy/save.h"
 
- CallIfEnabled();
- MakeBrandCode();
- BuildGamePreviewTiles();
- MemCopyAsm();
-extern M2C_UNK gBackupDevice;
-extern M2C_UNK gSaveManager;
-extern M2C_UNK target_021a2d7a;
-s32 CountRuleActions();
-s32 IsObjectSlotUsed();
+void ReadBackupChipId();
+void MakeBrandCode();
+void BuildGamePreviewTiles();
+void MemCopyAsm();
+extern int gBackupDevice;
+extern SaveManager gSaveManager;
+extern u8 gSaveOwnerMac[6];              /* gSaveManager.record.ownerMac */
+int CountRuleActions();
+int IsObjectSlotUsed();
 
-/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_720_1_arm.c. */
-s32 CopyGameObjectOrder(s32 arg0, s32 arg1) {
-    s32 var_ip;
-    s8 temp_r3;
-    void *temp_r2;
+/* Older version, not used by the build (the current one is in
+ * mw_calls_typed_main_usa_720_1_arm.c): copies the object order of a game. */
+int CopyGameObjectOrder(int dest, int source) {
+    int place;
+    signed char object;
+    signed char *to;
 
-    if (arg1 == 0) {
+    if (source == 0) {
         return 0;
     }
-    var_ip = 0;
+    place = 0;
     do {
-        temp_r3 = M2C_FIELD((arg1 + var_ip), s8 *, 0xE5F6);
-        temp_r2 = arg0 + var_ip + 0xE000;
-        var_ip += 1;
-        M2C_FIELD(temp_r2, s8 *, 0x5F6) = temp_r3;
-    } while (var_ip < 0xF);
+        object = ((signed char *)(source + place))[GAME_OBJECT_ORDER];
+        to = (signed char *)(dest + place + 0xE000);  /* the retail code splits the offset this way */
+        place += 1;
+        to[GAME_OBJECT_ORDER - 0xE000] = object;
+    } while (place < MICROGAME_OBJECTS);
     return 1;
 }
 
-void StampShippedGame(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
-    MemCopyAsm(&target_021a2d7a, ((void *)arg0) + 0xDA, 6);
-    M2C_FIELD(arg0, u16 *, 0xE0) = (u16) M2C_FIELD(&gSaveManager, u16 *, 0x54);
-    M2C_FIELD(arg0, s32 *, 0xE4) = (s32) M2C_FIELD(&gSaveManager, s32 *, 0x50);
-    CallIfEnabled(&gBackupDevice, ((void *)arg0) + 0xF0);
-    if (M2C_FIELD(arg0, u8 *, 0xA5) == 1) {
-        M2C_FIELD(arg0, u8 *, 0xA5) = 0U;
+/* The settings of a game's song (the MusicSong header of wwdiy/music.h). */
+#define SONG_OPTION (GAME_SONG + 0)
+#define SONG_TEMPO (GAME_SONG + 1)
+#define SONG_PATTERN_COUNT (GAME_SONG + 2)
+#define SONG_PATTERN_SLOTS (GAME_SONG + 6)
+#define SONG_TEMPO_120 6                   /* MUSIC_TEMPO_DEFAULT */
+
+/* Fills in the header of a game that is shipped: who made it, its package
+ * number and the day. A game made from a built-in one counts as the player's
+ * own. Also puts the song's settings back to their defaults and draws the
+ * preview picture, with `seed` for its random start positions. */
+void StampShippedGame(CreationHeader *game, int number, int seed, u16 day) {
+    MemCopyAsm(gSaveOwnerMac, game->authorMac, 6);
+    game->authorCreatedDay = gSaveManager.record.createdDay;
+    game->authorSaveId = gSaveManager.record.saveId;
+    ReadBackupChipId(&gBackupDevice, game->deviceId);
+    if (game->origin == CREATION_BUILTIN) {
+        game->origin = CREATION_OWN;
     }
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    MakeBrandCode(arg0);
-    M2C_FIELD(arg0, s16 *, 0xAC) = arg3;
-    M2C_FIELD(arg0, s16 *, 0xEE) = arg3;
-    M2C_FIELD(arg0, s32 *, 0xD4) = arg1;
-    M2C_FIELD(arg0, s8 *, 0xB95C) = 1;
-    M2C_FIELD(arg0, s8 *, 0xB960) = 1;
-    M2C_FIELD(arg0, s8 *, 0xB95B) = 6;
-    M2C_FIELD(arg0, s8 *, 0xB95A) = 0;
-    BuildGamePreviewTiles(arg0);
+    game->previewSeed = seed;
+    MakeBrandCode(game);
+    game->addedDay = day;
+    game->shippedDay = day;
+    game->number = number;
+    ((u8 *)game)[SONG_PATTERN_COUNT] = 1;
+    ((u8 *)game)[SONG_PATTERN_SLOTS] = 1;
+    ((u8 *)game)[SONG_TEMPO] = SONG_TEMPO_120;
+    ((u8 *)game)[SONG_OPTION] = 0;
+    BuildGamePreviewTiles(game);
 }
 
-s32 IsObjectRuleSlotUsed(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_r0;
+/* Whether rule `rule` of an existing object has an action. */
+int IsObjectRuleSlotUsed(u8 *game, int object, int rule) {
+    int used;
 
-    if (IsObjectSlotUsed() == 0) {
+    if (IsObjectSlotUsed() == 0) {         /* (game, object), still in their registers */
         return 0;
     }
-    if ((arg2 >= 0) && (arg2 < 6)) {
-        if (CountRuleActions((arg2 * 0x78) + ((arg1 * 0x2D0) + (((void *)arg0) + 0xBB89))) != 0) {
-            var_r0 = 1;
+    if ((rule >= 0) && (rule < MICROGAME_RULES)) {
+        if (CountRuleActions(&((SavedRules *)(game + GAME_RULES))->objects[object].rules[rule]) != 0) {
+            used = 1;
         } else {
-            var_r0 = 0;
+            used = 0;
         }
-        return var_r0;
+        return used;
     }
     return 0;
 }
-

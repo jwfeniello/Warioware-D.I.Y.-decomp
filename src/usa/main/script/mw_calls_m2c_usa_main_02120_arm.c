@@ -1,58 +1,68 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FreeEntryListWithCallbacks main_0204f7b8_usa_m2c
-#define GetArrayElement main_0204f808_usa_m2c
-#define ArrayRemoveThenInsert main_0204f99c_usa_m2c
+#define ArrayFree main_0204f7b8_usa_m2c
+#define ArrayNth main_0204f808_usa_m2c
+#define ArrayReplaceAt main_0204f99c_usa_m2c
 #define RecordErrorCode main_0204ffe8_usa_m2c
-#define InvokeCallbackForEntry target_0204f6e8
+#define ArrayFreeElement target_0204f6e8
 #define gsifree target_0205122c
-#define CopyEntryData target_0204f73c
+#define ArraySetElement target_0204f73c
+#define gLastSocketError target_021cca7c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+/* GameSpy's dynamic array (darray), which the network libraries use; the
+ * member names are descriptive, not the library's. */
+typedef struct DynamicArray {
+    int count;                     /* 0x00 elements in use */
+    int capacity;                  /* 0x04 */
+    int elementSize;               /* 0x08 */
+    int growBy;                    /* 0x0C */
+    void (*freeElement)(void *);   /* 0x10 called by ArrayFreeElement */
+    unsigned char *elements;       /* 0x14 */
+} DynamicArray;
 
- InvokeCallbackForEntry();
- CopyEntryData();
- gsifree();
-extern M2C_UNK target_021cca7c;
+void ArrayFreeElement();     /* frees element i */
+void ArraySetElement();              /* copies a value to element i */
+void gsifree();
+/* The last library error: [1] the code RecordErrorCode keeps. */
+extern int gLastSocketError[];
 
-void FreeEntryListWithCallbacks(s32 *arg0) {
-    s32 var_r4;
+/* Frees every element, the storage and the array. */
+void ArrayFree(DynamicArray *array) {
+    int i;
 
-    var_r4 = 0;
-    if ((s32) M2C_FIELD(arg0, s32 *, 0) > 0) {
+    i = 0;
+    if (array->count > 0) {
         do {
-            InvokeCallbackForEntry(arg0, var_r4);
-            var_r4 += 1;
-        } while (var_r4 < (s32) M2C_FIELD(arg0, s32 *, 0));
+            ArrayFreeElement(array, i);
+            i += 1;
+        } while (i < array->count);
     }
-    gsifree(M2C_FIELD(arg0, s32 **, 0x14));
-    gsifree(arg0);
+    gsifree(array->elements);
+    gsifree(array);
 }
 
-s32 GetArrayElement(s32 *arg0, s32 arg1) {
-    if ((arg1 < 0) || (arg1 >= (s32) M2C_FIELD(arg0, s32 *, 0))) {
+/* The address of element `index`, 0 when there is none. */
+int ArrayNth(DynamicArray *array, int index) {
+    if ((index < 0) || (index >= array->count)) {
         return 0;
     }
-    return (M2C_FIELD(arg0, s32 *, 8) * arg1) + M2C_FIELD(arg0, s32 *, 0x14);
+    return (array->elementSize * index) + (int)array->elements;
 }
 
-void ArrayRemoveThenInsert(s32 *arg0, s32 arg1, s32 arg2) {
-    InvokeCallbackForEntry(arg0, arg2);
-    CopyEntryData(arg0, arg1, arg2);
+/* Replaces element `index` with a copy of `value`. */
+void ArrayReplaceAt(DynamicArray *array, int value, int index) {
+    ArrayFreeElement(array, index);
+    ArraySetElement(array, value, index);
 }
 
-s32 RecordErrorCode(s32 arg0, s32 arg1) {
-    s32 var_r0;
+/* Passes a socket library result on; a negative one is kept as the last
+ * error and replaced by `failure`. */
+int RecordErrorCode(int result, int failure) {
+    int value;
 
-    var_r0 = arg0;
-    if (var_r0 < 0) {
-        M2C_FIELD(&target_021cca7c, s32 *, 4) = var_r0;
-        var_r0 = arg1;
+    value = result;
+    if (value < 0) {
+        gLastSocketError[1] = value;
+        value = failure;
     }
-    return var_r0;
+    return value;
 }
-

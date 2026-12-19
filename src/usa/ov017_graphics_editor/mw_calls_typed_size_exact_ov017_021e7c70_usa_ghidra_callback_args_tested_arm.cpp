@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowGraphicsEditorConfirmPrompt ov017_021e7c70_usa_ghidra_callback_args
+#define gPaintScreenCallbacks target_02202600
 #define ClosePromptAndRestoreState target_021eca38
 #define GetMessageString target_0200c3cc
 #define ShowSizedPromptChoice2 target_02038a28
@@ -8,7 +9,7 @@
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define EnableGraphicsEditorLayerFlags target_021ecac0
 #define gEditLock target_021a2c24
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ApplyGraphicsSelection target_021f1dd4
 #define FreeTextStringBuffer target_0200c05c
 #define SetMessageArg target_0200c250
@@ -69,7 +70,7 @@ typedef void (CallbackOwner::*Callback)();
 
 extern "C" {
 s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
-void ActivateButtonAndPlaySound(GraphicsEditor *, u32 *, int, int, int);
+void ShowButtonStateAndPlaySound(GraphicsEditor *, u32 *, int, int, int);
 void ApplyGraphicsSelection(GraphicsEditor *);
 void EnableGraphicsEditorLayerFlags(GraphicsEditor *);
 void ClosePromptAndRestoreState(GraphicsEditor *);
@@ -87,7 +88,7 @@ extern s32 gGraphicsEditFrame;
 extern s32 gGraphicsEditAnimation;
 extern u32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern GraphicsAppState gSaveManagerHigh;
-extern Table target_02202600;
+extern Table gPaintScreenCallbacks;
 }
 
 /* Press handler that asks to confirm, probably before leaving the editor.
@@ -104,7 +105,7 @@ extern "C" void ShowGraphicsEditorConfirmPrompt(GraphicsEditor *editor, u32 *but
 
     if (FinishGraphicsToolStep_021f4ea4(editor) != 0)
         return;
-    ActivateButtonAndPlaySound(editor, button, editor->flag1CDCF, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, editor->flag1CDCF, 1, 0);
     ApplyGraphicsSelection(editor);
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;
@@ -115,14 +116,14 @@ extern "C" void ShowGraphicsEditorConfirmPrompt(GraphicsEditor *editor, u32 *but
     switch (gGraphicsEditTarget) {
     case GRAPHICS_EDIT_BACKGROUND:
         ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0014), 0x200,
-                        KeyAdj(target_02202600.k268), KeyAdj(target_02202600.k260), 0);
+                        KeyAdj(gPaintScreenCallbacks.k268), KeyAdj(gPaintScreenCallbacks.k260), 0);
         ClosePromptAndRestoreState(editor);
         break;
     case GRAPHICS_EDIT_BACKGROUND_PART:
     case GRAPHICS_EDIT_OBJECT_PART:
     case GRAPHICS_EDIT_COMIC_PANEL_PART:
         ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, 0xe0015), 0x200,
-                        KeyAdj(target_02202600.k258), KeyAdj(target_02202600.k250), 0);
+                        KeyAdj(gPaintScreenCallbacks.k258), KeyAdj(gPaintScreenCallbacks.k250), 0);
         ClosePromptAndRestoreState(editor);
         break;
     case GRAPHICS_EDIT_OBJECT:
@@ -130,13 +131,13 @@ extern "C" void ShowGraphicsEditorConfirmPrompt(GraphicsEditor *editor, u32 *but
         SetMessageArg(&text, 3, GetObjectArtName((s32) gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation));
         ExpandTextMarkers(&text, GetMessageString(gMessageBank, 0xe001a));
         ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], text.str, 0x200,
-                        KeyAdj(target_02202600.k4c8), KeyAdj(target_02202600.k4b8), 0);
+                        KeyAdj(gPaintScreenCallbacks.k4c8), KeyAdj(gPaintScreenCallbacks.k4b8), 0);
         ClosePromptAndRestoreState(editor);
         FreeTextStringBuffer(&text);
         break;
     case GRAPHICS_EDIT_COMIC_PANEL:
         ShowSizedPromptChoice2(editor, (u8 *)&editor->tilemaps[9], GetMessageString(gMessageBank, gGraphicsEditFrame + 0xe0016), 0x200,
-                        KeyAdj(target_02202600.k238), KeyAdj(target_02202600.k4a0), 0);
+                        KeyAdj(gPaintScreenCallbacks.k238), KeyAdj(gPaintScreenCallbacks.k4a0), 0);
         ClosePromptAndRestoreState(editor);
         break;
     }

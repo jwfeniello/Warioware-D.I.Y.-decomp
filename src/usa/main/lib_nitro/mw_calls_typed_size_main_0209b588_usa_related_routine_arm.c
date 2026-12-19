@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define WaitForPendingCardOps main_0209b588_usa_related_routine
 #define OS_GetProcMode target_02094bd0

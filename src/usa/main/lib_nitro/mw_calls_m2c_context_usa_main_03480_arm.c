@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NNS_G2dCharCanvasInitForBG main_0208b098_usa_context
 /* NAMES END */

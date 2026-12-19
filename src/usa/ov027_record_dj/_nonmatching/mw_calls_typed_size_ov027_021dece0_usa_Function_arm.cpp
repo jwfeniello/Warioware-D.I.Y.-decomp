@@ -5,9 +5,9 @@
 #define FillTilemapRange target_02008e20
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
-#define LoadBgPaletteSlot target_020085c0
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
+#define ClearVramTile target_020085c0
 #define SetEntryAnimation target_02011960
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gPalettes target_021a0a6c
@@ -26,13 +26,13 @@
 #define InitializeScenePromptControls target_02035678
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ResetBackgroundLayers target_02009b20
-#define SetSceneLayerParams target_02008ddc
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define SetTilemapFormatAndSize target_02008ddc
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define DrawSpriteText_0203753c target_0203753c
-#define FormatRecordLabelText target_02042e48
+#define FormatCaseBrand target_02042e48
 #define GetGraphicsTileBase target_02008ac0
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define GetBackgroundMapAddress target_02009d54
@@ -84,18 +84,18 @@ void DestroySceneBuffers(u8 *);
 void InitializeScenePromptControls(u8 *);
 void ResetScreenSettings(u8 *);
 void ApplyDisplaySettings(u8 *);
-void LoadTwoResources(u8 *);
-int GetSpriteShapeSizeIndex(int);
-void LoadSceneResourceDefault(u8 *, u8 *, int);
+void SetRomDirectory(u8 *);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFile(u8 *, u8 *, int);
 void LoadCharacterGraphicsFile(int, u8 *, int, int);
 void LoadObjCharFile(int, u8 *, int, int);
 void ResetBackgroundLayers(u8 *);
-void SetSceneLayerParams(u8 *, int, int);
+void SetTilemapFormatAndSize(u8 *, int, int);
 void FillTilemapRange(u8 *, int);
 void LoadScreenTilemap(u8 *, u8 *, int, int);
-u32 LoadAndRegisterPaletteFile(u8 *, u8 *, int);
-u32 LoadAndRegisterTextureFile(u8 *, u8 *, int);
-void LoadBgPaletteSlot(int, int);
+u32 LoadCellBankFile(u8 *, u8 *, int);
+u32 LoadAnimationBankFile(u8 *, u8 *, int);
+void ClearVramTile(int, int);
 void AttachSpriteWidgetToVector(u8 *, u8 *, u8 *, int, u8 *, u32, u32, int);
 void AddDisplayChild(u8 *, u8 *);
 void DrawSpriteText_0203753c(u8 *, u8 *, int);
@@ -104,7 +104,7 @@ void NNS_G2dCharCanvasInitForOBJ1D(void *, u32, int, int, int);
 void NNS_G2dTextCanvasInit(void *, void *, u8 *, int, int);
 void DrawOrientedText(void *, int, int, int, int, void *);
 void SetEntryAnimation(u8 *, int, int);
-void FormatRecordLabelText(void *, u8 *, int);
+void FormatCaseBrand(void *, u8 *, int);
 void SetControlVisibility(u8 *, int);
 int GetGraphicsTileBase(int);
 void NNS_G2dCharCanvasInitForBG(void *, int, int, int, int);
@@ -191,17 +191,17 @@ extern "C" void SetUpRecordDj(u8 *a)
     W(0x10) = 0x13;
     W(0x138) = 0x11;
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_021e3be8);
-    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x14) * 0xc, target_021e3bf4, 0);
-    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x24) * 0xc, target_021e3bf4, 0);
-    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x18) * 0xc, target_021e3c00, 0);
-    LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x28) * 0xc, target_021e3c00, 0);
+    SetRomDirectory(target_021e3be8);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x14) * 0xc, target_021e3bf4, 0);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x24) * 0xc, target_021e3bf4, 0);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x18) * 0xc, target_021e3c00, 0);
+    LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x28) * 0xc, target_021e3c00, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3c0c, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3c0c, 0, 1);
     LoadObjCharFile(0x10, target_021e3c1c, 0, 1);
     LoadObjCharFile(0x20, target_021e3c1c, 0, 1);
     ResetBackgroundLayers(gBgLayers);
-    SetSceneLayerParams(gSubBg1, 1, 0);
+    SetTilemapFormatAndSize(gSubBg1, 1, 0);
     for (i = 0; i < 8; i++)
         gBgLayers[0x10 + i * 0x14] = 1;
     FillTilemapRange(gMainBg1, 0);
@@ -214,12 +214,12 @@ extern "C" void SetUpRecordDj(u8 *a)
     LoadScreenTilemap(target_021a0b20, target_021e3c3c, 0, 0);
     gBgLayers[0x10] = 1;
     gBgLayers[0x60] = 1;
-    U32(0x24c8) = LoadAndRegisterPaletteFile(a + 0x24d0, target_021e3c4c, 0);
-    U32(0x24cc) = LoadAndRegisterTextureFile(a + 0x24d4, target_021e3c58, 0);
-    LoadBgPaletteSlot(0x14, 0);
-    LoadBgPaletteSlot(0x15, 0);
-    LoadBgPaletteSlot(0x16, 0);
-    LoadBgPaletteSlot(0x17, 0);
+    U32(0x24c8) = LoadCellBankFile(a + 0x24d0, target_021e3c4c, 0);
+    U32(0x24cc) = LoadAnimationBankFile(a + 0x24d4, target_021e3c58, 0);
+    ClearVramTile(0x14, 0);
+    ClearVramTile(0x15, 0);
+    ClearVramTile(0x16, 0);
+    ClearVramTile(0x17, 0);
 
     AttachSpriteWidgetToVector(a + 0x24d8, a + 0x25b0, gRecordDjExitLayout, 1, Sub(a), U32(0x24d0), U32(0x24d4), 0);
     AttachSpriteWidgetToVector(a + 0x2720, a + 0x27f8, gRecordDjControlLayout, 0x22, Sub(a), U32(0x24d0), U32(0x24d4), 0);
@@ -258,7 +258,7 @@ extern "C" void SetUpRecordDj(u8 *a)
         f.buf48.vt[1](&f.buf48, 0);
         NNS_G2dTextCanvasInit(f.buf38, &f.buf48, target_021a0a30, 0, 2);
         (*gp)[0x47] = 0;
-        FormatRecordLabelText(f.strd4, (*gp) + 0x35, 1);
+        FormatCaseBrand(f.strd4, (*gp) + 0x35, 1);
         DrawOrientedText(f.buf38, 0x20, 0x11, 0xe, 0x412, f.strd4);
         SetControlVisibility(a + 0xca90, 1);
     } else {

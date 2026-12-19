@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructJimmyTStage ov022_021e8080_usa_m2c_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTilemap target_02008c18
 #define DestructTilemap target_02008c44
@@ -11,54 +10,51 @@
 #define ConstructTask target_0200138c
 #define InitSoundHandle target_02005b54
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/jimmy_t_stage.h"
 
- ConstructImageBuffer();
- DestructImageBuffer();
- ConstructTask();
- InitSoundHandle();
- ConstructSpriteB();
- DestructWidget_02012898();
- ConstructArrayElements();
- target_021de4e0();
-M2C_UNK ConstructTilemap();
-M2C_UNK DestructTilemap();
-extern M2C_UNK target_021ecf44;
-extern M2C_UNK target_021ed4c8;
-extern M2C_UNK target_021ed528;
-extern M2C_UNK target_021ed628;
+#define ConstructMicrogamePlayBase target_021de4e0
 
-void * ConstructJimmyTStage(void *arg0) {
-    ConstructTask(((void *)arg0) + 0x44450);
-    target_021de4e0(arg0, &target_021ecf44);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021ed4c8;
-    M2C_FIELD(arg0, M2C_UNK **, 0x44450) = &target_021ed628;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021ed528;
-    ConstructArrayElements(((void *)arg0) + 0x4230C, 0xB, 0x28, ConstructImageBuffer, DestructImageBuffer);
-    ConstructImageBuffer(((void *)arg0) + 0x424C4);
-    ConstructArrayElements(((void *)arg0) + 0x424EC, 0xB, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x425C8, 0x5F, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x42D34, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x43184, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructArrayElements(((void *)arg0) + 0x43744, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(((void *)arg0) + 0x43D04);
-    ConstructSpriteB(((void *)arg0) + 0x43E74);
-    InitSoundHandle(((void *)arg0) + 0x43FE8);
-    ConstructSpriteB(((void *)arg0) + 0x43FF0);
-    ConstructSpriteB(((void *)arg0) + 0x44160);
-    ConstructSpriteB(((void *)arg0) + 0x442D8);
-    M2C_FIELD(arg0, s32 *, 0x422EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422F0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422F4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422F8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422FC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42300) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42304) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42308) = 0;
-    return arg0;
+void ConstructImageBuffer();
+void DestructImageBuffer();
+void ConstructTask();
+void InitSoundHandle();
+void ConstructSpriteB();
+void DestructSprite();
+void ConstructArrayElements();
+void ConstructMicrogamePlayBase();
+void ConstructTilemap();
+void DestructTilemap();
+extern void *gJimmyTStageBaseVtables[];
+extern void *gJimmyTStageVtable[], *gJimmyTStageVirtualBaseVtable[], *gJimmyTStageControlVtable[];
+
+/* The constructor: the virtual base (at the end of the object), the play
+ * scene, then the stage's own members. */
+void *ConstructJimmyTStage(JimmyTStage *stage) {
+    ConstructTask(stage + 1);
+    ConstructMicrogamePlayBase(stage, gJimmyTStageBaseVtables);
+    *(void ***)stage = gJimmyTStageVtable;
+    *(void ***)(stage + 1) = gJimmyTStageVirtualBaseVtable;
+    *(void ***)stage->play.control = gJimmyTStageControlVtable;
+    ConstructArrayElements(stage->introImages, JIMMY_INTRO_PICTURES, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    ConstructImageBuffer(&stage->blankImage);
+    ConstructArrayElements(stage->introTilemaps, JIMMY_INTRO_PICTURES, sizeof(Tilemap), ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->frameTilemaps, JIMMY_FRAMES, sizeof(Tilemap), ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->scoreDigits, JIMMY_SCORE_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    ConstructArrayElements(stage->lifeNotes, JIMMY_NOTES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    ConstructArrayElements(stage->sparkles, JIMMY_SPARKLES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    ConstructSpriteB(&stage->hair);
+    ConstructSpriteB(&stage->banner);
+    InitSoundHandle(stage->sound);
+    ConstructSpriteB(&stage->introHand);
+    ConstructSpriteB(&stage->introWords);
+    ConstructSpriteB(&stage->logo);
+    stage->bottomSprites.cellsFile = 0;
+    stage->bottomSprites.animationsFile = 0;
+    stage->bottomSprites.cells = 0;
+    stage->bottomSprites.animations = 0;
+    stage->topSprites.cellsFile = 0;
+    stage->topSprites.animationsFile = 0;
+    stage->topSprites.cells = 0;
+    stage->topSprites.animations = 0;
+    return stage;
 }
-

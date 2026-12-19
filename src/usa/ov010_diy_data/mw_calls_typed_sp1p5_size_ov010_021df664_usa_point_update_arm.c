@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressDiyDataBack ov010_021df664_usa_point_update
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/diy_data.h"
 
@@ -12,7 +11,7 @@
 
 extern int gDiyDataHandlers[];
 extern int StartDisplayFade();
-extern int ActivateButtonAndPlaySound();
+extern int ShowButtonStateAndPlaySound();
 
 /* The back button (DIY_DATA_HANDLER_BACK): presses it, fades the screen
  * out and then leaves (DIY_DATA_HANDLER_LEAVE,
@@ -21,7 +20,7 @@ void PressDiyDataBack(DiyData *data, int button) {
     int outgoing_0;
 
     outgoing_0 = 0;
-    ActivateButtonAndPlaySound((int) data, (void *) button, 0U, 1, outgoing_0);
+    ShowButtonStateAndPlaySound((int) data, (void *) button, 0U, 1, outgoing_0);
     outgoing_0 = 1;
     StartDisplayFade((int) &data->fade, SCENE_FADE_OUT, 0x10, 1, (signed char) outgoing_0);
     {

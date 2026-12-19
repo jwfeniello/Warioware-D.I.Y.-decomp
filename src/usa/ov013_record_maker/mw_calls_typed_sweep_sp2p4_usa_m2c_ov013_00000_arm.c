@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMusicArrangeScene ov013_021de4e0_usa_m2c_sweep_sp2p4_natural
 #define ConstructArrayElements target_020b5f70
 #define ConstructSpriteB target_02011758
-#define ConstructMenuControlBaseB target_0200feb4
-#define DestructWidget_02012898 target_02012898
+#define ConstructDisplayContainerB target_0200feb4
+#define DestructSprite target_02012898
 #define InitSoundHandle target_02005b54
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
@@ -15,12 +14,12 @@
 #define ConstructDisplayFade target_02011f90
 #define ConstructTempoTiming target_020346c0
 #define ConstructSceneBase target_02035084
-#define ConstructPromptSprite target_02039e10
+#define ConstructSavingWindow target_02039e10
 #define ConstructKeyboard target_0203a888
 #define ConstructMask target_02045d24
 #define ConstructEventProc target_02046ad8
 #define ConstructDisplayButton target_02011b58
-#define DestructWidget_020129c0 target_020129c0
+#define DestructDisplayButton target_020129c0
 /* NAMES END */
 #include "wwdiy/record_home.h"
 
@@ -32,20 +31,20 @@ int InitSoundHandle();
 int DestroySoundHandle();
 int ConstructTilemap();
 int DestructTilemap();
-int ConstructMenuControlBaseB();
+int ConstructDisplayContainerB();
 int ConstructSpriteB();
 int ConstructRadioButtonContainer();
 int ConstructDisplayFade();
-int DestructWidget_02012898();
+int DestructSprite();
 int ConstructTempoTiming();
 int ConstructSceneBase();
-int ConstructPromptSprite();
+int ConstructSavingWindow();
 int ConstructKeyboard();
 int ConstructMask();
 int ConstructEventProc();
 int ConstructArrayElements();
 int ConstructDisplayButton();
-int DestructWidget_020129c0();
+int DestructDisplayButton();
 /* The vtables of the scene, its virtual base and its control, and the
  * table of vtables (VTT) passed to the SceneBase constructor. */
 extern int target_021e358c;
@@ -74,35 +73,35 @@ void *ConstructMusicArrangeScene(RecordHome *home) {
     InitSoundHandle(&home->sound2580);
     ConstructRadioButtonContainer(&home->pageTabGroup);
     ConstructArrayElements(home->pageTabs, RECORD_HOME_PAGES, sizeof(RecordHomeTab),
-                           ConstructDisplayButton, DestructWidget_020129c0);
-    ConstructMenuControlBaseB(&home->menuList);
+                           ConstructDisplayButton, DestructDisplayButton);
+    ConstructDisplayContainerB(&home->menuList);
     ConstructArrayElements(home->menuButtons, RECORD_HOME_MENU_BUTTONS, sizeof(RecordHomeSprite),
-                           ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&home->barList);
+                           ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->barList);
     ConstructArrayElements(home->bars, RECORD_HOME_BARS, sizeof(RecordHomeSprite),
-                           ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&home->titleList);
+                           ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->titleList);
     ConstructArrayElements(home->titleSprites, 2, sizeof(RecordHomeSprite),
-                           ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&home->makeList);
+                           ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->makeList);
     ConstructArrayElements(&home->makeButton, 1, sizeof(RecordHomeSprite),
-                           ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&home->editList);
+                           ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->editList);
     ConstructArrayElements(home->editButtons, 2, sizeof(RecordHomeSprite),
-                           ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&home->nameList);
+                           ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->nameList);
     ConstructArrayElements(&home->nameButton, 1, sizeof(RecordHomeSprite),
-                           ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&home->topList);
+                           ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->topList);
     ConstructArrayElements(home->topSprites, RECORD_HOME_TOP_SPRITES, sizeof(RecordHomeSprite),
-                           ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&home->timeList);
+                           ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->timeList);
     ConstructArrayElements(home->timeDigits, RECORD_HOME_TIME_DIGITS, sizeof(RecordHomeSprite),
-                           ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&home->patternList);
+                           ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->patternList);
     ConstructArrayElements(home->patternSprites, RECORD_HOME_PATTERN_SPRITES, sizeof(RecordHomeSprite),
-                           ConstructSpriteB, DestructWidget_02012898);
-    ConstructPromptSprite(&home->savingWindow);
+                           ConstructSpriteB, DestructSprite);
+    ConstructSavingWindow(&home->savingWindow);
     ConstructDisplayFade(&home->fade);
     ConstructSpriteB(&home->scriptSprite);
     ConstructMask(&home->scriptText);
@@ -111,8 +110,8 @@ void *ConstructMusicArrangeScene(RecordHome *home) {
     ConstructTempoTiming(&home->timing);
     home->sprites.files[0] = 0;
     home->sprites.files[1] = 0;
-    home->sprites.palette = 0;
-    home->sprites.characters = 0;
+    home->sprites.cells = 0;
+    home->sprites.animations = 0;
     home->page = RECORD_HOME_PAGE_SONG;
     home->playing = 0;
     return home;

@@ -1,55 +1,57 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyTilemapRowAtPosition main_0203fd00_usa_m2c_abi_sweep_sp2p4_byte
+#define ScrollShelfBackground main_0203fd00_usa_m2c_abi_sweep_sp2p4_byte
 #define GetShelfSlotX main_020402fc_usa_m2c_abi_sweep_sp2p4_natural
 #define GetTilemapCellAddress target_020099ec
 #define MemCopy32 target_020955c4
 #define GetAbsoluteX target_0200eed4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+#include "wwdiy/menu_ui.h"
 
-M2C_UNK MemCopy32();
-extern M2C_UNK target_021a0af8;
-extern u64 target_020b3f68_pair();
-s16 GetAbsoluteX();
-s32 GetTilemapCellAddress();
+#define SECOND_REG(value) ((unsigned int)((unsigned long long)(value) >> 32))
+extern unsigned long long target_020b3f68_pair(); /* _s32_div_f, both results */
+#define REMAINDER(value, divisor) SECOND_REG(target_020b3f68_pair(value, divisor))
 
-void CopyTilemapRowAtPosition(void *arg0) {
-    s32 temp_r1;
-    s32 temp_r1_2;
-    s32 temp_r4;
-    s32 temp_r5;
-    s32 temp_r6;
+int MemCopy32();
+short GetAbsoluteX();
+int GetTilemapCellAddress();
 
-    if (M2C_FIELD(arg0, M2C_UNK **, 0xE4) == NULL) {
+#define SHELF_TOP_ROW 3            /* BG2's rows 3-20 show the shelf */
+#define SHELF_BG_ROWS 18
+#define SHELF_HALF_BYTES 0x480     /* 32 x 18 cells */
+
+/* Scrolls the shelf's background with the strip: copies the two 32-tile
+ * wide pieces of the shelf's tilemap (unknownE4) that are in view into the
+ * two halves of main BG2, the even piece always left. Does nothing without
+ * that tilemap. */
+void ScrollShelfBackground(Shelf *shelf) {
+    int scroll;
+    int tiles;
+    int rightHalf;
+    int leftHalf;
+    int piece;
+
+    if (shelf->unknownE4 == 0) {
         return;
     }
-    temp_r5 = GetTilemapCellAddress(&target_021a0af8, 0, 3);
-    temp_r4 = GetTilemapCellAddress(&target_021a0af8, 0x20, 3);
-    temp_r1 = 0 - GetAbsoluteX(((void *)arg0) + 0x8804);
-    temp_r1_2 = ((s32) (temp_r1 + ((u32) (temp_r1 >> 2) >> 0x1D)) >> 3) - 4;
-    temp_r6 = (s32) (temp_r1_2 + ((u32) (temp_r1_2 >> 4) >> 0x1B)) >> 5;
-    if (temp_r6 & 1) {
-        MemCopy32((s32 *) GetTilemapCellAddress(M2C_FIELD(arg0, M2C_UNK **, 0xE4), 0, (temp_r6 + 1) * 0x12), temp_r5, 0x480);
-        MemCopy32((s32 *) GetTilemapCellAddress(M2C_FIELD(arg0, M2C_UNK **, 0xE4), 0, temp_r6 * 0x12), temp_r4, 0x480);
+    leftHalf = GetTilemapCellAddress(&gMainBg2, 0, SHELF_TOP_ROW);
+    rightHalf = GetTilemapCellAddress(&gMainBg2, 0x20, SHELF_TOP_ROW);
+    scroll = 0 - GetAbsoluteX(&shelf->strip);
+    tiles = (scroll / 8) - 4;
+    piece = tiles / 32;
+    if (piece & 1) {
+        MemCopy32((int *)GetTilemapCellAddress(shelf->unknownE4, 0, (piece + 1) * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
+        MemCopy32((int *)GetTilemapCellAddress(shelf->unknownE4, 0, piece * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
         return;
     }
-    MemCopy32((s32 *) GetTilemapCellAddress(M2C_FIELD(arg0, M2C_UNK **, 0xE4), 0, temp_r6 * 0x12), temp_r5, 0x480);
-    MemCopy32((s32 *) GetTilemapCellAddress(M2C_FIELD(arg0, M2C_UNK **, 0xE4), 0, (temp_r6 + 1) * 0x12), temp_r4, 0x480);
+    MemCopy32((int *)GetTilemapCellAddress(shelf->unknownE4, 0, piece * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
+    MemCopy32((int *)GetTilemapCellAddress(shelf->unknownE4, 0, (piece + 1) * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
 }
 
-s16 GetShelfSlotX(void *arg0, u8 arg1, s32 arg2) {
-    if (arg2 >= (s32) M2C_FIELD(arg0, s32 *, 0x9998)) {
-        return 0x20;
+/* The x of slot `slot` of a page on the strip; the extra slot's when `page`
+ * is past the last one. */
+short GetShelfSlotX(Shelf *shelf, unsigned char slot, int page) {
+    if (page >= shelf->pageCount) {
+        return SHELF_EXTRA_SLOT_X;
     }
-    return (s16) ((arg2 * 0xD8) + 0x30 + (SECOND_REG(target_020b3f68_pair(arg1, 6)) << 5));
+    return (short)((page * SHELF_PAGE_WIDTH) + 0x30 + (REMAINDER(slot, SHELF_COLUMNS) << 5));
 }
-

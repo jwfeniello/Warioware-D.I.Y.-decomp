@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComposeAndRefreshMusicTrack_021e794c ov018_021e794c_usa_m2c_consensus_sweep_sp2p4_natural
 #define RestoreTrackSettingsFromBackup ov018_021e7a84_usa_m2c_consensus_sweep_sp2p4_natural
@@ -13,6 +12,7 @@
 #define UploadDrumPreviewTiles target_021def24
 #define ConfigureScoreWindow target_021ea214
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshPatternOverview target_021eac94
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
 #define UpdateTrackIndicatorSprite target_021eb0cc
@@ -43,7 +43,7 @@ void UploadDrumPreviewTiles(void *);
 void SetSoundEditorPanelFlags_021e6f48(void *, s32);
 void ConfigureScoreWindow(void *);
 void RefreshScoreNoteSprites(void *);
-void target_021eac94(void *);
+void RefreshPatternOverview(void *);
 void UpdateTrackSelectorSprite(void *);
 void SetMusicSettingSpriteFrame107(void *, s32);
 void SetMusicSettingSpriteFrame10C(void *, s32);
@@ -53,7 +53,7 @@ void ComposeSongWithCurrentSettings(void *, s32, s32);
 #define EDIT_PATTERN (&gMusicEditSong->patterns[gMusicEditPatternIndex])
 
 /* NoteEditor.backups: [0] and [1] are saved and restored by the copy
- * functions below, [2] by OpenTrackSettingsPrompt, [3] is saved here and
+ * functions below, [2] by OpenSongGenerator, [3] is saved here and
  * restored by RestoreSongNoteBackup. */
 
 /* Resets the edited pattern (InitBlankMusicPattern), passes it to
@@ -69,13 +69,13 @@ void ComposeAndRefreshMusicTrack_021e794c(NoteEditor *editor) {
     CopySoundTrackIcon(&editor->picker, &editor->widgets314C[3]);
     UploadDrumPreviewTiles(&editor->picker);
     RefreshScoreNoteSprites(editor);
-    target_021eac94(editor);
+    RefreshPatternOverview(editor);
     SetMusicSettingSpriteFrame107(editor, 0);
     SetMusicSettingSpriteFrame10C(editor, 0);
 }
 
 /* Probably cancels the track settings prompt: copies the pattern saved by
- * OpenTrackSettingsPrompt back into the edited pattern and redraws the
+ * OpenSongGenerator back into the edited pattern and redraws the
  * score, track icon and setting sprites. */
 void RestoreTrackSettingsFromBackup(NoteEditor *editor) {
     editor->settingsOpen = 0;
@@ -86,7 +86,7 @@ void RestoreTrackSettingsFromBackup(NoteEditor *editor) {
     CopySoundTrackIcon(&editor->picker, &editor->widgets314C[3]);
     UploadDrumPreviewTiles(&editor->picker);
     RefreshScoreNoteSprites(editor);
-    target_021eac94(editor);
+    RefreshPatternOverview(editor);
     UpdateTrackSelectorSprite(editor);
     SetMusicSettingSpriteFrame107(editor, 0);
     SetMusicSettingSpriteFrame10C(editor, 0);

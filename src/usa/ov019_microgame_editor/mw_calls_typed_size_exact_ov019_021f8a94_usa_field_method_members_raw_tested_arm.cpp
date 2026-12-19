@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateObjectSelectorButtons ov019_021f8a94_usa_field_method_members_raw
 #define SetEntryAnimation target_02011960_a3
@@ -7,8 +6,8 @@
 #define IsObjectFollowChainClear target_02206288_a3
 #define SetControlVisibility target_0200ea20_a2
 #define IsObjectSlotUsed target_02030964_a2
-#define MoveControlToControl target_0200ef78_a2
-#define MoveSpriteToObjectPos target_0200f144_a4
+#define PlaceDisplayObjectAt target_0200ef78_a2
+#define MoveDisplayObjectToObject target_0200f144_a4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -25,8 +24,8 @@ s32 IsObjectSlotUsed(s32 game, s32 object);
 s32 IsObjectRuleSlotUsed(void *game, s32 object, s32 rule);
 s32 IsObjectFollowChainClear(void *editor, s32 object, s32 other);
 void SetControlVisibility(void *, s32);
-void MoveControlToControl(void *, void *);
-void MoveSpriteToObjectPos(void *, void *, u16, s32);
+void PlaceDisplayObjectAt(void *, void *);
+void MoveDisplayObjectToObject(void *, void *, u16, s32);
 void SetEntryAnimation(void *, s32, s32);
 }
 
@@ -114,8 +113,8 @@ extern "C" void UpdateObjectSelectorButtons(MicrogameEditor *editor, u8 animate,
     int chosen = editor->chosenObject;
     if (chosen != -1) {
         if (animate != 0)
-            MoveSpriteToObjectPos(&editor->OBJECT_CURSOR, &editor->OBJECT_BUTTON(chosen), 8, 4);
+            MoveDisplayObjectToObject(&editor->OBJECT_CURSOR, &editor->OBJECT_BUTTON(chosen), 8, 4);
         else
-            MoveControlToControl(&editor->OBJECT_CURSOR, &editor->OBJECT_BUTTON(chosen));
+            PlaceDisplayObjectAt(&editor->OBJECT_CURSOR, &editor->OBJECT_BUTTON(chosen));
     }
 }

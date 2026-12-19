@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UnlockMutex_021d4a04 main_0209633c_usa_m2c
 #define InitSoundSystemOnce main_020962f0_usa_m2c

@@ -3,7 +3,7 @@
 #define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
@@ -19,7 +19,7 @@ void StartDisplayFade(void *, int, int, int, int);
  * scene mode 25 (HOME_HANDLER_OPEN_SCENE_25), and clears the busy flag. */
 extern "C" void OnRecordScene25Button(RecordHome *home,
                                                        RecordHomeSprite *button) {
-  ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
   ResetMenuSoundState(gSound, HOME_MUSIC_FADE_FRAMES);
   StartDisplayFade(&home->fade, RECORD_HOME_FADE_OUT, RECORD_HOME_FADE_FRAMES, 1, 1);
   {

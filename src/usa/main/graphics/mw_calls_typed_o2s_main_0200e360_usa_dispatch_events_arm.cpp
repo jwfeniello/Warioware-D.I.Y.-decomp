@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SeekControlAnimationToEnd main_0200e360_usa_dispatch_events
+#define JumpObjectMotionToEnd main_0200e360_usa_dispatch_events
 #define SeekKeyframeToEnd target_0200d3d8
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
@@ -20,7 +20,7 @@ extern "C" void SeekKeyframeToEnd(WidgetMotion *), PlaySoundEffect(void *, short
  * keyframe, callbackAC when a reverse motion reached its start, and `done`
  * when a forward motion reached its end. Nothing without keyframes; no
  * callbacks without a receiver. */
-extern "C" void SeekControlAnimationToEnd(DisplayObject *object) {
+extern "C" void JumpObjectMotionToEnd(DisplayObject *object) {
   if (!object->keyframeCount)
     return;
   SeekKeyframeToEnd(WIDGET_MOTION(object));

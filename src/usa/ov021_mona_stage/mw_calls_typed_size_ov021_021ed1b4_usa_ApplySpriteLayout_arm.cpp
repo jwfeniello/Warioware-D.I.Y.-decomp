@@ -1,27 +1,28 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplySpriteLayout ov021_021ed1b4_usa_ApplySpriteLayout
+#define MonaStage_ShowProduct ov021_021ed1b4_usa_ApplySpriteLayout
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetSpritePosition_021e9458 target_021e9458
+#define SetStageSpritePosition_ov021 target_021e9458
 /* NAMES END */
+#include "wwdiy/mona_stage.h"
 
-typedef unsigned char u8;
+#define SetSpritePosition SetStageSpritePosition_ov021
 extern "C" {
-struct Layout {
-  short x, y, frame;
-};
-extern Layout *target_021ed870[];
-void SetSpriteAnimationIndex(u8 *, short), SetSpritePosition_021e9458(u8 *, short, short);
+extern MonaShopPlace *gMonaProducts[];
+void SetSpriteAnimationIndex(SpriteImage *, short), SetSpritePosition(StageSprite *, short, short);
 }
-extern "C" void ApplySpriteLayout(u8 *scene, int index) {
-  if (index < 0)
-    index = 0;
-  if (index >= 8)
-    index = 7;
-  Layout *layout = target_021ed870[index];
-  for (int i = 0; i < 10; ++i) {
-    Layout *entry = layout + i;
-    u8 *sprite = scene + 0x450d8 + i * 0x170;
-    SetSpriteAnimationIndex(sprite + 0xc8, entry->frame);
-    SetSpritePosition_021e9458(sprite, entry->x, entry->y);
+
+/* Sets up the shop screen for product `product` (0-7): the pictures and
+ * places of its ten sprites. */
+extern "C" void MonaStage_ShowProduct(MonaStage *stage, int product) {
+  if (product < 0)
+    product = 0;
+  if (product >= MONA_PRODUCTS)
+    product = MONA_PRODUCTS - 1;
+  MonaShopPlace *places = gMonaProducts[product];
+  for (int i = 0; i < MONA_SHOP_SPRITES; ++i) {
+    MonaShopPlace *place = places + i;
+    StageSprite *sprite = &stage->shopSprites[i];
+    SetSpriteAnimationIndex(&sprite->image, place->sequence);
+    SetSpritePosition(sprite, place->x, place->y);
   }
 }

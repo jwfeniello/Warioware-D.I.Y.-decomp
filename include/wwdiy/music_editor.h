@@ -66,7 +66,7 @@ typedef char arrangement_layout_size_check[sizeof(ArrangementLayout) == 0x40 ? 1
 #define ARRANGE_LAYOUT_SHORTS 32       /* halfwords per layout record */
 
 /* The 0x170-byte control used for buttons, sprites and keys on both screens.
- * Both scene destructors free arrays of them with DestructWidget_02012898. */
+ * Both scene destructors free arrays of them with DestructSprite. */
 typedef struct MusicWidget {
     void *vtable;
     /* 0x04 Its layout record: SetUpSongGeneratorControls reads the
@@ -161,7 +161,7 @@ MUSIC_EDITOR_FIELD(MusicWidget, animationOffset, 0x16E);
 typedef char music_widget_size_check[sizeof(MusicWidget) == 0x170 ? 1 : -1];
 
 /* A 0x18C-byte widget with a position and a velocity (ConstructSpriteEx2,
- * DestructWidget_02012968), used for particles. The frame update
+ * DestructSpriteEx2), used for particles. The frame update
  * (021e14a4, not matched yet) starts them with x, y and the words up to
  * 0x188; HideOffscreenParticles hides those that rose above the
  * screen. */
@@ -214,7 +214,7 @@ MUSIC_EDITOR_FIELD(MusicListControl, flags, 0x20);
 MUSIC_EDITOR_FIELD(MusicListControl, callback, 0xB4);
 typedef char music_list_control_size_check[sizeof(MusicListControl) == 0xC0 ? 1 : -1];
 
-/* A 0x174-byte button (DestructWidget_020129c0) and the 0xE8-byte group in
+/* A 0x174-byte button (DestructDisplayButton) and the 0xE8-byte group in
  * front of an array of them (DestructDisplayContainerBase). The group keeps
  * the index of the chosen button: the note editor's tool is the `selected`
  * of the group in front of its four tool buttons. */
@@ -354,7 +354,7 @@ typedef struct SongGeneratorPanel {
     int promptE8;                        /* 0xE8 passed to SetSelectionPromptLayout */
     unsigned char tilemap[0x100 - 0xEC]; /* 0xEC CopyTilemap source (LoadSceneResource); ConstructSceneControlBase */
     int messageBase;                     /* 0x100 message id of the first prompt; +1 to +3 for the options */
-    /* 0x104 The prompt (ConstructMenuControlBaseB, as the lists): the
+    /* 0x104 The prompt (ConstructDisplayContainerB, as the lists): the
      * lists below are attached to it, and it to the panel. Passed to
      * ConfigurePrompt*. */
     unsigned char prompt[0x124 - 0x104];
@@ -471,7 +471,7 @@ MUSIC_EDITOR_FIELD(SongGeneratorPanel, rhythmPresets, 0x358C);
 typedef char song_generator_size_check[sizeof(SongGeneratorPanel) == 0x3590 ? 1 : -1];
 
 /* The 0xD8-byte menu control at the start of the instrument picker
- * (ConstructMenuControlBase). */
+ * (ConstructDisplayContainer). */
 typedef struct MusicMenuControl {
     void *vtable;                        /* 0x00 */
     unsigned char pad4[0x20 - 4];
@@ -624,7 +624,7 @@ typedef struct NoteEditor {
     unsigned char pad3C[0x58 - 0x3C];
     unsigned char flags58;               /* 0x58 bit 7 cleared by ResetAnimationAndClearSceneFlag_021e9690 */
     unsigned char pad59[0x94 - 0x59];
-    MusicCallback callback94;            /* 0x94 cleared by OpenTrackSettingsPrompt */
+    MusicCallback callback94;            /* 0x94 cleared by OpenSongGenerator */
     unsigned char pad9C[0xEC - 0x9C];
     MusicCallback callbackEC;            /* 0xEC cleared by RestoreScoreScreenGraphics */
     unsigned char padF4[0xC84 - 0xF4];
@@ -636,8 +636,8 @@ typedef struct NoteEditor {
      * while it is 0. */
     unsigned char flag24C4;
     unsigned char pad24C5[3];
-    /* 0x24C8 Palette and texture handles from LoadAndRegisterPaletteFile /
-     * LoadAndRegisterTextureFile, freed with FreeHeapLocked, and the files
+    /* 0x24C8 Palette and texture handles from LoadCellBankFile /
+     * LoadAnimationBankFile, freed with FreeHeapLocked, and the files
      * they were loaded from. The texture file is also read as the animation
      * table (GetArrayElement16). */
     int paletteHandle;
@@ -721,22 +721,22 @@ typedef struct NoteEditor {
     MusicWidget noteLabel;
     MusicWidget widget21F0C;
     MusicWidget widget2207C;
-    /* 0x221EC Two rows of three particles (DestructWidget_02012968), shown
+    /* 0x221EC Two rows of three particles (DestructSpriteEx2), shown
      * by the frame update (021e14a4, not matched yet) when microphone
      * recording starts. */
     MusicParticle particles[2][3];
     unsigned char listControl22B34[0x22BF4 - 0x22B34];
     MusicSound sound22BF4;
     unsigned char pad22BFC[0x22C10 - 0x22BFC];
-    unsigned char sceneObject[0x23000 - 0x22C10]; /* 0x22C10 DestroySceneObject */
+    unsigned char sceneObject[0x23000 - 0x22C10]; /* 0x22C10 DestructMask */
     MusicWidget widget23000;
-    unsigned char textPanel[0x2347C - 0x23170];   /* 0x23170 DestructTextPanel */
+    unsigned char textPanel[0x2347C - 0x23170];   /* 0x23170 DestructEventProc */
     MusicSound soundEffects;             /* 0x2347C PlaySoundEffect player */
     MusicSound sound23484;
     MusicSound trackSounds[MUSIC_TRACKS]; /* 0x2348C sound handle per track; the
                                           * destructor frees [0]-[3] as an array */
     MusicInstrumentPicker picker;        /* 0x234B4 picker.track (0x2B724) is set by SelectMusicEditorTrack */
-    /* 0x2B740 0 after StopSongPlayback; OpenTrackSettingsPrompt tests for 1
+    /* 0x2B740 0 after StopSongPlayback; OpenSongGenerator tests for 1
      * or 2. The playback buttons set 0 (stop), 1 (play) and 2. */
     int playState;
     int selectState;                     /* 0x2B744 enum NoteSelectState */
@@ -802,9 +802,9 @@ typedef struct NoteEditor {
     signed char clipDrums[MUSIC_DRUM_ROWS][16]; /* 0x2BE09 */
     unsigned char pad2BE49[0x2BE4C - 0x2BE49];
     MusicTiming timing;                  /* 0x2BE4C */
-    unsigned char settingsOpen;          /* 0x2BE68 set by OpenTrackSettingsPrompt; read unsigned */
+    unsigned char settingsOpen;          /* 0x2BE68 set by OpenSongGenerator; read unsigned */
     unsigned char pad2BE69[3];
-    unsigned char object2BE6C[0x2BE78 - 0x2BE6C]; /* GetSpriteTileOffsetForEngine (ClearScoreSelection) */
+    unsigned char object2BE6C[0x2BE78 - 0x2BE6C]; /* QueueTileLayerUpload (ClearScoreSelection) */
     unsigned char imageBuffer[0x2BEF8 - 0x2BE78]; /* 0x2BE78 FreeImageBufferB; size unknown */
     /* 0x2BEF8 The selection rectangle, in grid pixels (12 per step). */
     int touchX, touchY;
@@ -946,7 +946,7 @@ typedef struct ArrangementScene {
     unsigned char pad3C[0x58 - 0x3C];
     unsigned char flags58;               /* 0x58 bit 7 cleared by ResetAnimationAndClearSceneFlag_021e9690 */
     unsigned char pad59[0x94 - 0x59];
-    MusicCallback callback94;            /* 0x94 cleared by OpenTrackSettingsPrompt */
+    MusicCallback callback94;            /* 0x94 cleared by OpenSongGenerator */
     unsigned char pad9C[0xEC - 0x9C];
     MusicCallback callbackEC;            /* 0xEC cleared by RestoreScoreScreenGraphics */
     unsigned char padF4[0xC84 - 0xF4];
@@ -954,8 +954,8 @@ typedef struct ArrangementScene {
      * ResetSoundPromptControls turn its animation on and off. */
     unsigned char object0C84[0xD4C - 0xC84];
     unsigned char padD4C[0x24C8 - 0xD4C];
-    /* 0x24C8 Palette and texture handles from LoadAndRegisterPaletteFile /
-     * LoadAndRegisterTextureFile, freed with FreeHeapLocked, and the files
+    /* 0x24C8 Palette and texture handles from LoadCellBankFile /
+     * LoadAnimationBankFile, freed with FreeHeapLocked, and the files
      * they were loaded from. The texture file is also read as the animation
      * table (GetArrayElement16). */
     int paletteHandle;
@@ -1026,8 +1026,8 @@ typedef struct ArrangementScene {
     int value1BD50;
     unsigned char pad1BD54[0x1BD60 - 0x1BD54];
     MusicWidget widget1BD60;
-    unsigned char sceneObject[0x1C2C0 - 0x1BED0]; /* 0x1BED0 ConstructSceneTextWidget / DestroySceneObject */
-    unsigned char textPanel[0x1C5CC - 0x1C2C0];   /* 0x1C2C0 InitPromptSprite / DestructTextPanel */
+    unsigned char sceneObject[0x1C2C0 - 0x1BED0]; /* 0x1BED0 ConstructSceneTextWidget / DestructMask */
+    unsigned char textPanel[0x1C5CC - 0x1C2C0];   /* 0x1C2C0 InitPromptSprite / DestructEventProc */
     int mode;                            /* 0x1C5CC enum ArrangementMode */
     /* 0x1C5D0 Set by RestoreSoundControlGrid and tested by
      * DragArrangementEndMarker; the constructor sets 0, 0, 1, 0. */

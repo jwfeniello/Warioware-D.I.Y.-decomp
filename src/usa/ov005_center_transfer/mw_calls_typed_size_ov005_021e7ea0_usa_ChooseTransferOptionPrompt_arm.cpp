@@ -4,8 +4,8 @@
 #define ShowTransferMenuPrompt target_021fcb2c
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define IsSaveRecordMatchDefault target_02040060
-#define CheckShopRecordAvailable target_02040038
+#define IsShelfEntryInExtraSlot target_02040060
+#define HasShelfExtraItem target_02040038
 #define SetTransferDialogText target_021fc71c
 #define IncrementTransferCountAndShowPrompt target_021e8054
 #define ShowPromptChoice2 target_02038290
@@ -30,13 +30,13 @@ void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
 u8 *SelectTransferDialogSprites(u8 *, int);
 }
 extern "C" {
-int IsSaveRecordMatchDefault(u8 *), CheckShopRecordAvailable(u8 *);
+int IsShelfEntryInExtraSlot(u8 *), HasShelfExtraItem(u8 *);
 void SetTransferDialogText(u8 *, int, int), IncrementTransferCountAndShowPrompt(u8 *);
 }
 
 extern "C" void ChooseTransferOptionPrompt(u8 *s) {
   *(int *)(s + 0x25c4) = 1;
-  if (IsSaveRecordMatchDefault(s + 0x191f4)) {
+  if (IsShelfEntryInExtraSlot(s + 0x191f4)) {
     MemberCallbackRecord first, second;
     ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7008c), s + 0x28610,
                     s + 0x28b60);
@@ -48,7 +48,7 @@ extern "C" void ChooseTransferOptionPrompt(u8 *s) {
                     gNoCallback);
     SetTransferDialogText(s, GetMessageString(gMessageBank, 0x70018), 0);
     *(int *)(s + 0x25c4) = 0;
-  } else if (CheckShopRecordAvailable(s + 0x191f4)) {
+  } else if (HasShelfExtraItem(s + 0x191f4)) {
     ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x70087), s + 0x28610,
                     s + 0x28b60);
     MemberCallbackRecord next = target_02204fa0[470];

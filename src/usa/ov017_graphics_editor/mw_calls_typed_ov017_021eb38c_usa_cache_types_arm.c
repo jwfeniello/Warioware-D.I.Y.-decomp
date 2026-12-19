@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleFrameOverlayButton ov017_021eb38c_usa_cache_types
 #define AnimatePromptTextFromTable target_02037cf8
@@ -7,7 +6,7 @@
 #define gGraphicsEditAnimation target_021a2c8c
 #define GetObjectArtFrameCount target_02031458
 #define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ToggleBackgroundLayerButton target_021eb2c0
 /* NAMES END */
 typedef int s32;
@@ -19,7 +18,7 @@ extern s32 gGraphicsEditObject; /* object being edited */
 extern s32 gGraphicsEditAnimation; /* animation being edited */
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count */
 void PlaySoundEffect(GraphicsSound *, s32);
-void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, s32, s32);
+void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, s32, s32);
 void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void ToggleBackgroundLayerButton(GraphicsEditor *, GraphicsWidget *);
 
@@ -51,6 +50,6 @@ void ToggleFrameOverlayButton(GraphicsEditor *editor, GraphicsWidget *button) {
     } else {
         off = 0;
     }
-    ActivateButtonAndPlaySound(editor, button, off, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, off, 1, 0);
     AnimatePromptTextFromTable(editor, button, (s32) editor->onionSkinShown, 0);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallOpenMenuMessage_021e9060 ov005_021e9054_usa_m2c
 #define StartTransferPromptIfChannelIdleWithFlag ov005_021e9720_usa_m2c

@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorSpeed ov019_021e90f0_usa_ApplyEditorSelectionMode
 #define IsRuleItemLocked target_02206510
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gRandom target_01ffe200
 #define NextMicrogameRandomValue target_01ff8024
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define SetControlVisibility target_0200ea20
 #define StartEditorObjectMotionPreview target_021f908c
 #define PlaySoundEffect target_02005ba4
@@ -25,11 +26,11 @@ struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" {
-extern Action target_0220b5e0[];  /* the editor's member callbacks */
+extern Action gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 gRandom[];      /* probably a random generator (RandomState) */
 int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
     NextMicrogameRandomValue(u8 *);
-void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
+void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
     SetControlVisibility(EditorPanel *, int), StartEditorObjectMotionPreview(MicrogameEditor *),
     PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
 }
@@ -47,15 +48,15 @@ extern "C" void SelectEditorSpeed(MicrogameEditor *editor, EditorControl *button
   if (IsRuleItemLocked(editor, editor->object, editor->rule, editor->item))
     return;
   editor->chosenSpeed = button->id;
-  MoveSpriteToObjectPos(&editor->SPEED_CURSOR, button, 8, 4);
+  MoveDisplayObjectToObject(&editor->SPEED_CURSOR, button, 8, 4);
   switch (editor->state.current) {
-  case 40:
-  case 55:
+  case EDITOR_GO_SPEED:
+  case EDITOR_TARGET_SPEED:
     editor->panelF370.time = 0;
     SetControlVisibility(&editor->panelF370, 0);
-    *(Callback *)&editor->panelF370.onUpdate = static_cast<Callback>(target_0220b5e0[95]);
+    *(Callback *)&editor->panelF370.onUpdate = static_cast<Callback>(gMicrogameEditorCallbacks[95]);
     break;
-  case 52:
+  case EDITOR_ROAM_SPEED:
     editor->runtime.objects[editor->object].angle = NextMicrogameRandomValue(gRandom);
     editor->runtime.objects[editor->object].speed = editor->chosenSpeed;
     StartEditorObjectMotionPreview(editor);

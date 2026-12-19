@@ -1,69 +1,55 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructJimmyTStage ov022_021e8250_usa_ghidra
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroyArray target_020b6020
-#define FreeHeapLocked target_0200274c
 #define DestructImageBuffer target_01ff81fc
 #define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
+#define FreeHeapLocked target_0200274c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/jimmy_t_stage.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern s32 DestroySoundHandle();
-extern s32 DestructWidget_02012898();
-extern s32 DestructMicrogameRuntimeSceneBase();
-extern u8 target_021ecf44[];
-extern u8 target_021ed4c8[];
-extern u8 target_021ed528[];
-extern u8 target_021ed628[];
-extern void * DestructImageBuffer();
-extern void * DestructTilemap();
+extern void DestroySoundHandle();
+extern int DestructSprite();
+extern void DestructMicrogameRuntimeSceneBase();
+extern void *DestructImageBuffer();
+extern void *DestructTilemap();
 extern void FreeHeapLocked();
 extern void DestroyArray();
+extern void *gJimmyTStageBaseVtables[];
+extern void *gJimmyTStageVtable[], *gJimmyTStageVirtualBaseVtable[], *gJimmyTStageControlVtable[];
 
-undefined * DestructJimmyTStage(undefined *arg0)
+#define FREE_BANK_FILE(file) \
+    if ((file) != 0) { \
+        FreeHeapLocked(file); \
+        (file) = 0; \
+    }
 
+/* The destructor without the virtual base: frees the sprite bank files and
+ * destroys the members in reverse order. */
+JimmyTStage *DestructJimmyTStage(JimmyTStage *stage)
 {
-  *(undefined4 *)arg0 = ((u32)target_021ed4c8);
-  *(undefined4 *)(arg0 + 0x44450) = ((u32)target_021ed628);
-  *(undefined4 *)(arg0 + 0x38) = ((u32)target_021ed528);
-  if (*(int *)(arg0 + 0x422ec) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x422ec));
-    *(undefined4 *)(arg0 + 0x422ec) = 0;
-  }
-  if (*(int *)(arg0 + 0x422f0) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x422f0));
-    *(undefined4 *)(arg0 + 0x422f0) = 0;
-  }
-  if (*(int *)(arg0 + 0x422fc) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x422fc));
-    *(undefined4 *)(arg0 + 0x422fc) = 0;
-  }
-  if (*(int *)(arg0 + 0x42300) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x42300));
-    *(undefined4 *)(arg0 + 0x42300) = 0;
-  }
-  DestructWidget_02012898((int)(arg0 + 0x442d8));
-  DestructWidget_02012898((int)(arg0 + 0x44160));
-  DestructWidget_02012898((int)(arg0 + 0x43ff0));
-  DestroySoundHandle((int)(arg0 + 0x43fe8));
-  DestructWidget_02012898((int)(arg0 + 0x43e74));
-  DestructWidget_02012898((int)(arg0 + 0x43d04));
-  DestroyArray((int)(arg0 + 0x43744),4,0x170,DestructWidget_02012898);
-  DestroyArray((int)(arg0 + 0x43184),4,0x170,DestructWidget_02012898);
-  DestroyArray((int)(arg0 + 0x42d34),3,0x170,DestructWidget_02012898);
-  DestroyArray((int)(arg0 + 0x425c8),0x5f,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x424ec),0xb,0x14,DestructTilemap);
-  DestructImageBuffer(arg0 + 0x424c4);
-  DestroyArray((int)(arg0 + 0x4230c),0xb,0x28,DestructImageBuffer);
-  DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021ecf44));
-  return arg0;
+    *(void ***)stage = gJimmyTStageVtable;
+    *(void ***)(stage + 1) = gJimmyTStageVirtualBaseVtable;
+    *(void ***)stage->play.control = gJimmyTStageControlVtable;
+    FREE_BANK_FILE(stage->bottomSprites.cellsFile)
+    FREE_BANK_FILE(stage->bottomSprites.animationsFile)
+    FREE_BANK_FILE(stage->topSprites.cellsFile)
+    FREE_BANK_FILE(stage->topSprites.animationsFile)
+    DestructSprite(&stage->logo);
+    DestructSprite(&stage->introWords);
+    DestructSprite(&stage->introHand);
+    DestroySoundHandle(stage->sound);
+    DestructSprite(&stage->banner);
+    DestructSprite(&stage->hair);
+    DestroyArray(stage->sparkles, JIMMY_SPARKLES, sizeof(StageSprite), DestructSprite);
+    DestroyArray(stage->lifeNotes, JIMMY_NOTES, sizeof(StageSprite), DestructSprite);
+    DestroyArray(stage->scoreDigits, JIMMY_SCORE_DIGITS, sizeof(StageSprite), DestructSprite);
+    DestroyArray(stage->frameTilemaps, JIMMY_FRAMES, sizeof(Tilemap), DestructTilemap);
+    DestroyArray(stage->introTilemaps, JIMMY_INTRO_PICTURES, sizeof(Tilemap), DestructTilemap);
+    DestructImageBuffer(&stage->blankImage);
+    DestroyArray(stage->introImages, JIMMY_INTRO_PICTURES, sizeof(CanvasSurface), DestructImageBuffer);
+    DestructMicrogameRuntimeSceneBase(stage, gJimmyTStageBaseVtables);
+    return stage;
 }
-

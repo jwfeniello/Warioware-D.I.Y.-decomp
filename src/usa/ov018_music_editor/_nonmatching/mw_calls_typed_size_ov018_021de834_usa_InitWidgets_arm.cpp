@@ -4,7 +4,7 @@
 #define InitCanvasSurface target_01ff82f0
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define SetSpriteAnimParams target_020118bc
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned char u8;
@@ -22,7 +22,7 @@ extern u8 target_02208ad8[];
 extern u8 target_022094d8[];
 extern u8 target_021fb130[];
 extern u8 target_02207820[];
-void LoadTwoResources(void *p);
+void SetRomDirectory(void *p);
 void InitCanvasSurface(void *p, int a, int b);
 void LoadCanvasCharFileWithFormat(void *p, void *s, int a, int b);
 void SetSpriteAnimParams(void *p, int a, int b, int c);
@@ -39,7 +39,7 @@ extern "C" void InitWidgets(u8 *self, int a1, int a2, int a3, u16 a5)
     u8 *base;
     u8 *obj;
 
-    LoadTwoResources(target_0220a098);
+    SetRomDirectory(target_0220a098);
     InitCanvasSurface(self + 0xd8, 2, 2);
     for (i = 0; i < 14; i++)
         InitCanvasSurface(self + 0x150 + i * 0x28, 2, 2);

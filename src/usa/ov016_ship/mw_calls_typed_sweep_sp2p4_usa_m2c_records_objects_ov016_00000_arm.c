@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterPreviousShipPage ov016_021e0ed0_usa_m2c_records_objects_sweep_sp2p4_both
 #define EnterNextShipPage ov016_021e0f70_usa_m2c_records_objects_sweep_sp2p4_both
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
 #define OpenScenePaletteScreen target_021e3470
@@ -13,7 +12,7 @@
 #include "wwdiy/ship_screen.h"
 
 extern SceneCallback gNoCallback;
-unsigned int SeekControlAnimationToEnd(ShipSprite *);
+unsigned int JumpObjectMotionToEnd(ShipSprite *);
 void SetControlVisibility(ShipSprite *, int);
 void SetMotionReverse(ShipSprite *, int);
 void OpenRecordSelectionScreen(ShipScreen *);
@@ -31,12 +30,12 @@ void EnterPreviousShipPage(ShipScreen *ship, ShipList *control) {
     switch (page) {
     case SHIP_PAGE_PACKAGE:
         OpenRecordSelectionScreen(ship);
-        SeekControlAnimationToEnd(&ship->navButtons[SHIP_NAV_BACK]);
+        JumpObjectMotionToEnd(&ship->navButtons[SHIP_NAV_BACK]);
         SetControlVisibility(&ship->navButtons[SHIP_NAV_BACK], 0);
         break;
     case SHIP_PAGE_LOGO:
         OpenScenePaletteScreen(ship);
-        SeekControlAnimationToEnd(&ship->navButtons[SHIP_NAV_BACK]);
+        JumpObjectMotionToEnd(&ship->navButtons[SHIP_NAV_BACK]);
         SetControlVisibility(&ship->navButtons[SHIP_NAV_BACK], 1);
         break;
     }
@@ -55,13 +54,13 @@ void EnterNextShipPage(ShipScreen *ship, ShipList *control) {
     switch (page) {
     case SHIP_PAGE_LOGO:
         OpenScenePaletteScreen(ship);
-        SeekControlAnimationToEnd(&ship->navButtons[SHIP_NAV_QUIT]);
+        JumpObjectMotionToEnd(&ship->navButtons[SHIP_NAV_QUIT]);
         SetMotionReverse(&ship->navButtons[SHIP_NAV_BACK], 1);
         SetControlVisibility(&ship->navButtons[SHIP_NAV_BACK], 1);
         break;
     case SHIP_PAGE_LOCK:
         OpenShipLockPage(ship);
-        SeekControlAnimationToEnd(&ship->navButtons[SHIP_NAV_BACK]);
+        JumpObjectMotionToEnd(&ship->navButtons[SHIP_NAV_BACK]);
         SetControlVisibility(&ship->navButtons[SHIP_NAV_BACK], 1);
         break;
     }

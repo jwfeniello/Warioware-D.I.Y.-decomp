@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressSourceSelectorCancel ov017_021f9fa8_usa_point_update
 #define gNoCallback target_020bfc00
 #define PlayMotionWithCallback target_0200ee5c
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -16,7 +15,7 @@ extern GraphicsCallback gNoCallback;
 extern GraphicsCallback target_02205524[];
 void PlayMotionWithCallback();
 void StartDisplayFade();
-void ActivateButtonAndPlaySound();
+void ShowButtonStateAndPlaySound();
 
 #define CALLBACK_BACK_TO_OBJECT_SCREEN 66 /* ResetObjectFrameEditor */
 
@@ -27,7 +26,7 @@ void ActivateButtonAndPlaySound();
  * end. */
 void PressSourceSelectorCancel(GraphicsObjectMenu *menu, GraphicsWidget *button) {
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
-    ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     PlayMotionWithCallback(&menu->sourceNameList, 0, gNoCallback);
     StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
     {

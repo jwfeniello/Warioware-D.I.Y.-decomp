@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsChannelRegistered main_02019c30_usa_typed_bounded
 #define ContainsMessage main_0201b97c_usa_typed_bounded

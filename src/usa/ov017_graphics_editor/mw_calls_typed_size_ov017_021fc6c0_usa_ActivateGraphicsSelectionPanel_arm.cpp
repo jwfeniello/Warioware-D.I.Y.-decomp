@@ -6,7 +6,7 @@
 #define gNoCallback target_020bfc00
 #define ResetKeyboardResult target_0203b330
 #define SetKeyboardText target_0203b350
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
 #define PlayMotionWithCallback target_0200ee5c
 #define SetObjectNameLabelsActive target_021fefa4
@@ -23,7 +23,7 @@ extern int gGraphicsMenuObject; /* object chosen on the object screen */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 void ResetKeyboardResult(GraphicsTextEditor *), SetKeyboardText(GraphicsTextEditor *, u8 *),
     SetMotionReverse(GraphicsWidget *, int),
-    ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
+    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     StartMotionDelay(void *, int), PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     SetObjectNameLabelsActive(GraphicsObjectMenu *, int);
 /* Returns the object's name (and terminates it). */
@@ -39,7 +39,7 @@ u8 *GetObjectName(u8 *, int);
  * off the back button, clears controlC84's callback and turns on the
  * object name labels. */
 extern "C" void PressObjectSizeBack(GraphicsObjectMenu *menu, GraphicsWidget *button) {
-  ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
   ResetKeyboardResult(&menu->nameEditor);
   SetKeyboardText(&menu->nameEditor, GetObjectName(gSaveManagerHigh.game, gGraphicsMenuObject));
   SetMotionReverse(&menu->nameEditor.buttons[1], 1);

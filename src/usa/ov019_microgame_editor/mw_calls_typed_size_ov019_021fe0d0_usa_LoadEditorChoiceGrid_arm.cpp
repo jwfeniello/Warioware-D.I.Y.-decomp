@@ -3,7 +3,7 @@
 #define gMessageBank target_021a2760
 #define ClampUnsigned_021e389c target_021e389c
 #define GetMessageString target_0200c3cc
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ShowRuleTextPage target_02203818
 #define gSaveManagerHigh target_021cad24
 #define gNoCallback target_020bfc00
@@ -11,12 +11,13 @@
 #define CountActiveMicrogameObjects target_020313b4
 #define GetEditorToolbarOffset target_02203634
 #define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define ShowExamplePage target_02203ea0
 #define ResetEditorPanelControlVisibility target_021fc9c0
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define PlayMotionWithCallback target_0200ee5c
+#define RefreshEditorOptionFocus target_021fe774
 #define NNS_SndPlayerSetVolume target_0208c368
 /* NAMES END */
 typedef unsigned char u8;
@@ -29,13 +30,13 @@ extern MemberCallbackRecord gNoCallback;  /* the empty callback */
 int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
     CountActiveMicrogameObjects(u8 *game), GetMessageString(u8 *, int),
     GetEditorToolbarOffset(MicrogameEditor *);
-void SetControlVisibility(EditorControl *, int), MoveControlToControl(EditorControl *, EditorControl *),
+void SetControlVisibility(EditorControl *, int), PlaceDisplayObjectAt(EditorControl *, EditorControl *),
     ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowRuleTextPage(MicrogameEditor *), ShowExamplePage(MicrogameEditor *),
-    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *),
-    MoveWidgetToAbsolutePositionAlt(EditorPanel *, int x, int y, int, int),
-    PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord), target_021fe774(MicrogameEditor *),
+    MoveDisplayObjectTo(EditorPanel *, int x, int y, int, int),
+    PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord), RefreshEditorOptionFocus(MicrogameEditor *),
     NNS_SndPlayerSetVolume(u8 *sound, int volume);
 }
 /* EditorControl.flags bit 7 (CONTROL_BUSY, probably "disabled") as a
@@ -87,7 +88,7 @@ extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
               READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], CONDITION_KIND), 0, 6) -
           1;
       break;
-    case 27:
+    case EDITOR_OUTCOME_TEST:
       editor->pickedOption = ClampUnsigned_021e389c(
           READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], CONDITION_ARG_4), 0, 5);
       break;
@@ -97,23 +98,23 @@ extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
               READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_KIND), 0, 7) -
           1;
       break;
-    case 31:
+    case EDITOR_TRAVEL_TYPE:
       editor->pickedOption = ClampUnsigned_021e389c(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_4), 0, 5);
       break;
-    case 49:
+    case EDITOR_ROAM_STYLE:
       editor->pickedOption = ClampUnsigned_021e389c(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_8), 0, 3);
       break;
-    case 60:
+    case EDITOR_SOUND_CATEGORY:
       editor->pickedOption = ClampUnsigned_021e389c(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_4_WIDE), 0, 7);
       break;
-    case 61:
+    case EDITOR_SOUND:
       editor->pickedOption = ClampUnsigned_021e389c(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_12), 0, 7);
       break;
-    case 62:
+    case EDITOR_STAGE_EFFECT:
       editor->pickedOption = ClampUnsigned_021e389c(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ACTION_ARG_4_WIDE), 0, 3);
       break;
@@ -128,25 +129,25 @@ extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
   case EDITOR_PICK_CONDITION:
     count = 6;
     break;
-  case 27:
+  case EDITOR_OUTCOME_TEST:
     count = 6;
     break;
   case EDITOR_PICK_ACTION:
     count = 6;
     break;
-  case 31:
+  case EDITOR_TRAVEL_TYPE:
     count = 6;
     break;
-  case 49:
+  case EDITOR_ROAM_STYLE:
     count = 4;
     break;
-  case 60:
+  case EDITOR_SOUND_CATEGORY:
     count = 8;
     break;
-  case 61:
+  case EDITOR_SOUND:
     count = 8;
     break;
-  case 62:
+  case EDITOR_STAGE_EFFECT:
     count = 4;
     break;
   }
@@ -155,58 +156,58 @@ extern "C" void LoadEditorChoiceGrid(MicrogameEditor *editor, int refresh) {
     ((ByteFlags *)&button->flags)->high = i >= count;
     SetControlVisibility(button, i < count);
   }
-  MoveControlToControl(&editor->OPTION_CURSOR, &editor->optionButtons[editor->pickedOption]);
+  PlaceDisplayObjectAt(&editor->OPTION_CURSOR, &editor->optionButtons[editor->pickedOption]);
   ShowSlidingEditorControl_022032e4(editor, &editor->optionPanel, refresh, 1);
-  if (editor->state.current == 31) {
+  if (editor->state.current == EDITOR_TRAVEL_TYPE) {
     unsigned char disabled =
         CountActiveMicrogameObjects(*(u8 **)(gSaveManagerHigh + 0xb2c)) <= 1;
     ((ByteFlags *)&editor->optionButtons[3].flags)->high = disabled;
     ((ByteFlags *)&editor->optionButtons[5].flags)->high = disabled;
   }
-  MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 256, GetEditorToolbarOffset(editor), 8, 4);
+  MoveDisplayObjectTo(&editor->objectInfoPanel, 256, GetEditorToolbarOffset(editor), 8, 4);
   PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
   switch (editor->state.current) {
   case EDITOR_PICK_CONDITION:
-  case 27:
+  case EDITOR_OUTCOME_TEST:
   case EDITOR_PICK_ACTION:
-  case 60:
-  case 61:
-  case 62:
+  case EDITOR_SOUND_CATEGORY:
+  case EDITOR_SOUND:
+  case EDITOR_STAGE_EFFECT:
     ShowRuleTextPage(editor);
     break;
-  case 31:
-  case 49:
+  case EDITOR_TRAVEL_TYPE:
+  case EDITOR_ROAM_STYLE:
     ShowExamplePage(editor);
     break;
   }
   switch (editor->state.current) {
   case EDITOR_PICK_CONDITION:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140089));
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140089));
     break;
-  case 27:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140081));
+  case EDITOR_OUTCOME_TEST:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140081));
     break;
   case EDITOR_PICK_ACTION:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140078));
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140078));
     break;
-  case 31:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140070));
+  case EDITOR_TRAVEL_TYPE:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140070));
     break;
-  case 49:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140074));
+  case EDITOR_ROAM_STYLE:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140074));
     break;
-  case 60:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140075));
+  case EDITOR_SOUND_CATEGORY:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140075));
     break;
-  case 61:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140076));
+  case EDITOR_SOUND:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140076));
     break;
-  case 62:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14005C));
+  case EDITOR_STAGE_EFFECT:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14005C));
     break;
   }
   ResetEditorPanelControlVisibility(editor);
-  target_021fe774(editor);
-  if (editor->state.current == 61)
+  RefreshEditorOptionFocus(editor);
+  if (editor->state.current == EDITOR_SOUND)
     NNS_SndPlayerSetVolume(editor->sound29E8, STATE_61_VOLUME);
 }

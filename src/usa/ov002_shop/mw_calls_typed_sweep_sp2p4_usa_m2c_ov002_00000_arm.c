@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MoveMenuEntryCursor ov002_021e2250_usa_m2c_sweep_sp2p4_byte
-#define MoveControlToControl target_0200ef78
-#define MoveSpriteToObjectPos target_0200f144
+#define PlaceDisplayObjectAt target_0200ef78
+#define MoveDisplayObjectToObject target_0200f144
 #define PlayEntrySoundEffect_021e66b0 target_021e66b0
 #define RefreshRankingTabs target_021e832c
 #define DrawSalesRanking target_021e8550
@@ -11,8 +10,8 @@ typedef int s32;
 #include "wwdiy/shop.h"
 
 /* Declared without prototypes, as the matched code was compiled. */
- MoveControlToControl();
- MoveSpriteToObjectPos();
+ PlaceDisplayObjectAt();
+ MoveDisplayObjectToObject();
  PlayEntrySoundEffect_021e66b0();
  RefreshRankingTabs();
  DrawSalesRanking();
@@ -29,8 +28,8 @@ void MoveMenuEntryCursor(ShopScene *scene, MenuSprite *tab) {
     PlayEntrySoundEffect_021e66b0(scene, tab, 0);
     gShopEntryTab = (s32) tab->id;
     gShopSlot = 0;
-    MoveSpriteToObjectPos(&scene->tabSprites[7], tab, 8, 4);
-    MoveControlToControl(&scene->entrySprites[20], &scene->entrySprites[gShopSlot]);
+    MoveDisplayObjectToObject(&scene->tabSprites[7], tab, 8, 4);
+    PlaceDisplayObjectAt(&scene->entrySprites[20], &scene->entrySprites[gShopSlot]);
     RefreshRankingTabs(scene, 0);
     DrawSalesRanking(scene);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartTransferPromptFromContext ov005_022010cc_usa_related_routine
 #define ClearTransferPromptIfIdle target_021fc6c4

@@ -16,8 +16,8 @@
 #define SelectTransferDialogSprites target_021fc8ec
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
-#define PlaySoundEffectAlt target_02005bb0
-#define CommitSaveWithWorkerSync target_0202c25c
+#define StopSoundEffect target_02005bb0
+#define WriteSaveAndWait target_0202c25c
 #define gNoCallback target_020bfc00
 /* NAMES END */
 #include "generated/prompt_positions.h"
@@ -39,7 +39,7 @@ extern u8 gSaveManagerHigh[], gSaveManager[];
 void ResetTransferPromptFields(u8 *),
     ShowPromptSingleB(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     SetTransferPromptEnabled(u8 *, int, int), SetTransferDialogText(u8 *, int, int),
-    PlaySoundEffectAlt(u8 *, int), CommitSaveWithWorkerSync(u8 *);
+    StopSoundEffect(u8 *, int), WriteSaveAndWait(u8 *);
 }
 
 extern "C" void OpenMenuResultDialog(u8 *s) {

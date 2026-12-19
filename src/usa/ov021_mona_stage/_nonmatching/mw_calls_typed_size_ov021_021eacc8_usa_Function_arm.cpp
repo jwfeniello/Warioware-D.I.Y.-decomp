@@ -1,237 +1,228 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_UpdateLevelUp ov021_021eacc8_usa_Function
 #define SetControlVisibility target_0200ea20
-#define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 #define LoadPaletteFromBuffer target_02007b0c
-#define SetLayerBlendAlpha target_021ed220
+#define LoadSceneBackgroundCharData target_02008a28
+#define MonaStage_SetDarkness target_021ed220
 #define PlaySoundIfEnabled target_02005b84
 #define LoadPaletteFromMemory target_02007bac
 #define QueueObjCharData target_0200b1c0
-#define gOamSystem target_021a0b70
-#define SetStageLayerBlendLevel target_021ed250
-#define ApplySpriteLayout target_021ed1b4
-#define GetInputStateByte810 target_020059d8
+#define MonaStage_SetBrightness target_021ed250
+#define MonaStage_ShowProduct target_021ed1b4
+#define IsTouchDown target_020059d8
 #define PlaySoundEffect target_02005ba4
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define NextMicrogameRandomValue target_01ff8024
+#define gOamSystem target_021a0b70
+#define GetPaletteIndexForTarget target_02007eb0
 #define gScreens target_020c94f4
-#define gTouchInput target_020c97d8
-#define gPalettes target_021a0a6c
 #define gMainBg1 target_021a0ae4
 #define gBgLayers target_021a0ad0
+#define gTouchInput target_020c97d8
 #define gRandom target_01ffe200
 /* NAMES END */
-typedef unsigned char u8;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/mona_stage.h"
 
 extern "C" {
-void SetControlVisibility(void *obj, int on);
-void SetLayerBlendAlpha(void *o, int v);
-void SetStageLayerBlendLevel(void *o, int v);
-void ApplySpriteLayout(void *o, int v);
-int GetInputStateByte810(void *p);
-void PlaySoundEffect(void *p, int v);
-void PlaySoundIfEnabled(void *p, int v);
-int GetSpriteShapeSizeIndex(int id);
-void LoadPaletteFromMemory(void *entry, u32 res, int a, int b, int c);
-void LoadPaletteFromBuffer(void *entry, void *res, int a);
-void LoadSceneBackgroundCharData(int id, void *res, int a, int b);
-void LoadSceneBackgroundCharData(int id, void *res, int a, int b);
-void LoadTileResourceAt(void *ctx, int a, void *data);
-void QueueObjCharData(void *ctx, int a, void *data, int b, int c);
-u32 NextMicrogameRandomValue(void *rng);
-
-extern u8 gScreens[];
-extern u8 gTouchInput[];
-extern u8 gPalettes[];
-extern u32 target_021ed694[];
-extern s32 target_021ed548[];
-extern u8 target_021a0af8[];
-extern u8 target_021a0b48[];
-extern u8 gMainBg1[];
-extern u8 gBgLayers[];
-extern u8 gOamSystem[];
-extern u8 target_0220f108[];
-extern u8 target_0220a6ec[];
-extern u8 target_0220cd34[];
-extern u8 target_0220b370[];
-extern u8 target_021eee54[];
-extern u8 target_02200440[];
-extern u8 gRandom[];
+void SetControlVisibility(StageSprite *, int);
+void MonaStage_SetDarkness(MonaStage *, int);
+void MonaStage_SetBrightness(MonaStage *, int);
+void MonaStage_ShowProduct(MonaStage *, int);
+int IsTouchDown(void *);
+void PlaySoundEffect(u8 *, int);
+void PlaySoundIfEnabled(u8 *, int);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int);
+void LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int);
+void LoadSceneBackgroundCharData(int, void *, int, int);
+void LoadTileResourceAt(BgLayer *, int, Tilemap *);
+void QueueObjCharData(OamSystem *, int, u8 *, int, int);
+unsigned int NextMicrogameRandomValue(RandomState *);
+extern MonaStageTables gMonaTables;
+extern int gMonaProductWeights[];
+extern u8 gMonaShopPalette[], gMonaShopBottomChars[], gMonaShopTopChars[], gMonaShopSpriteChars[];
+extern u8 gMonaSpritePalette[], gMonaBottomSpriteChars[];
 }
 
-#define O32(off) (*(s32 *)(o + (off)))
-#define S16(off) (*(s16 *)(o + (off)))
-#define SPR 0x170
-#define STATE O32(0x461ac)
-#define G32(off) (*(u32 *)(gScreens + (off)))
-#define ENTRY(id) (gPalettes + GetSpriteShapeSizeIndex(id) * 0xc)
+/* The screen's layers, written so that the compiler loads the field's own
+ * address. */
+#define LAYERS(screen) (*(unsigned int *)&gScreens[screen].layers)
 
-#define SET_GROUPS(on)                                         \
-    do {                                                       \
-        s32 i_;                                                \
-        for (i_ = 0; i_ < 4; i_++) {                           \
-            SetControlVisibility(o + 0x43588 + i_ * SPR, on);       \
-            SetControlVisibility(o + 0x43b48 + i_ * SPR, on);       \
-        }                                                      \
-        for (i_ = 0; i_ < 3; i_++)                             \
-            SetControlVisibility(o + 0x43138 + i_ * SPR, on);       \
-        SetControlVisibility(o + 0x44b18, on);                      \
-        SetControlVisibility(o + 0x44f68, on);                      \
+#define SHOW_CORRIDOR_SPRITES(on)                                  \
+    do {                                                           \
+        int n;                                                     \
+        for (n = 0; n < MONA_TORCHES; n++) {                       \
+            SetControlVisibility(&stage->torches[n], on);          \
+            SetControlVisibility(&stage->fallingTorches[n], on);   \
+        }                                                          \
+        for (n = 0; n < MONA_SCORE_DIGITS; n++)                    \
+            SetControlVisibility(&stage->scoreDigits[n], on);      \
+        SetControlVisibility(&stage->corridorEnd, on);             \
+        SetControlVisibility(&stage->logo, on);                    \
     } while (0)
 
-#define SET_SCORE(k)                                           \
-    do {                                                       \
-        LoadTileResourceAt(gMainBg1, 0, o + 0x42764 + (k) * 0x14); \
-        gBgLayers[0x24] = 1;                             \
+#define SHOW_LIGHT(index)                                          \
+    do {                                                           \
+        LoadTileResourceAt(&gMainBg1, 0, (Tilemap *)((u8 *)stage + \
+            (unsigned long)((MonaStage *)0)->lightBottom + (index) * sizeof(Tilemap))); \
+        gBgLayers[1].visible = 1;                                  \
     } while (0)
 
-extern "C" void MonaStage_UpdateLevelUp(u8 *o, s32 t)
+/* Hook updateLevelUp: the level-up screen. The logo slides in and the
+ * light closes; at tick 118 the "Home Treasure Shop Channel" comes on for
+ * 240 ticks, with Mona selling one of eight golden products, drawn by
+ * chance: the higher the level, the likelier the dear ones. A touch buys
+ * it ("Thank you!", "Sold Out"). Then back to the corridor, and the logo
+ * slides out. */
+extern "C" void MonaStage_UpdateLevelUp(MonaStage *stage, int time)
 {
-    s32 f = t >> 12;
-    s32 i;
+    int tick = STAGE_TICKS(time);
+    int i;
 
-    switch (STATE) {
-    case 0:
-        if (f >= 0x66) {
-            s32 k = f - 0x66 + 1;
-            if (k > 5)
-                k = 5;
-            SET_SCORE(k);
+    /* This step's animation. */
+    switch (stage->levelUpStep) {
+    case MONA_LEVEL_UP_LOGO:
+        if (tick >= 102) {
+            int light = tick - 102 + 1;
+            if (light > 5)
+                light = 5;
+            SHOW_LIGHT(light);
         }
-        if (f >= 0x6e) {
-            s32 n = (f - 0x6e) * 5 + 6;
-            SetLayerBlendAlpha(o, n);
-            if (n > 6) {
-                for (i = 0; i < 4; i++) {
-                    SetControlVisibility(o + 0x43588 + i * SPR, 0);
-                    SetControlVisibility(o + 0x43b48 + i * SPR, 0);
+        if (tick >= 110) {
+            int darkness = (tick - 110) * 5 + MONA_DARKNESS_MIN;
+            MonaStage_SetDarkness(stage, darkness);
+            if (darkness > MONA_DARKNESS_MIN) {
+                for (i = 0; i < MONA_TORCHES; i++) {
+                    SetControlVisibility(&stage->torches[i], 0);
+                    SetControlVisibility(&stage->fallingTorches[i], 0);
                 }
-                for (i = 0; i < 3; i++)
-                    SetControlVisibility(o + 0x43138 + i * SPR, 0);
-                SetControlVisibility(o + 0x44b18, 0);
-                SetControlVisibility(o + 0x44f68, 0);
+                for (i = 0; i < MONA_SCORE_DIGITS; i++)
+                    SetControlVisibility(&stage->scoreDigits[i], 0);
+                SetControlVisibility(&stage->corridorEnd, 0);
+                SetControlVisibility(&stage->logo, 0);
             }
         }
-        if (f >= 10) {
-            S16(0x44f7c) = (s16)(S16(0x44f7c) - 7);
-            if (S16(0x44f7c) < 0xb4)
-                S16(0x44f7c) = 0xb4;
+        if (tick >= 10) {
+            stage->logo.x = (short)(stage->logo.x - 7);
+            if (stage->logo.x < 180)
+                stage->logo.x = 180;
         }
         break;
-    case 1: {
-        s32 r = f - 0x76;
-        if (GetInputStateByte810(gTouchInput)) {
-            if ((*(u8 *)(o + 0x45548) >> 3) & 1)
-                PlaySoundEffect(o + 0x42890, 0x12e);
-            SetControlVisibility(o + 0x45528, 0);
-            SetControlVisibility(o + 0x45ae8, 1);
-            SetControlVisibility(o + 0x45c58, 1);
-            SetControlVisibility(o + 0x45dc8, 1);
+    case MONA_LEVEL_UP_SHOP: {
+        int elapsed = tick - MONA_LEVEL_UP_SHOP_START;
+        if (IsTouchDown(&gTouchInput)) {
+            if ((stage->shopSprites[MONA_SHOP_OFFER].flags >> PLAY_WIDGET_VISIBLE_BIT) & 1)
+                PlaySoundEffect(stage->sound, MONA_SOUND_BUY);
+            SetControlVisibility(&stage->shopSprites[MONA_SHOP_OFFER], 0);
+            SetControlVisibility(&stage->shopSprites[MONA_SHOP_WINK], 1);
+            SetControlVisibility(&stage->shopSprites[MONA_SHOP_THANKS], 1);
+            SetControlVisibility(&stage->shopSprites[MONA_SHOP_SOLD_OUT], 1);
         }
-        SetStageLayerBlendLevel(o, r >= 0xe6 ? -((r - 0xe6) << 3) : 0);
+        MonaStage_SetBrightness(stage, elapsed >= 230 ? -((elapsed - 230) << 3) : 0);
         break;
     }
-    case 2: {
-        s32 s = f - 0x166;
-        if (s < 3) {
-            s32 n = s * 8 - 0x10;
-            SetLayerBlendAlpha(o, n);
-            for (i = 0; i < 4; i++)
-                SetControlVisibility(o + 0x43588 + i * SPR, 1);
-            if (n <= 6) {
-                for (i = 0; i < 4; i++)
-                    SetControlVisibility(o + 0x43588 + i * SPR, 1);
-                for (i = 0; i < 3; i++)
-                    SetControlVisibility(o + 0x43138 + i * SPR, 1);
-                SetControlVisibility(o + 0x44b18, 1);
-                SetControlVisibility(o + 0x44f68, 1);
+    case MONA_LEVEL_UP_RETURN: {
+        int elapsed = tick - MONA_LEVEL_UP_SHOP_END;
+        if (elapsed < 3) {
+            int darkness = elapsed * 8 - 16; /* at most 0, so MonaStage_SetDarkness takes 6 */
+            MonaStage_SetDarkness(stage, darkness);
+            for (i = 0; i < MONA_TORCHES; i++)
+                SetControlVisibility(&stage->torches[i], 1);
+            if (darkness <= MONA_DARKNESS_MIN) {
+                for (i = 0; i < MONA_TORCHES; i++)
+                    SetControlVisibility(&stage->torches[i], 1);
+                for (i = 0; i < MONA_SCORE_DIGITS; i++)
+                    SetControlVisibility(&stage->scoreDigits[i], 1);
+                SetControlVisibility(&stage->corridorEnd, 1);
+                SetControlVisibility(&stage->logo, 1);
             }
         }
-        if (s >= 0x4c) {
-            s32 k = 5 - (s - 0x4c) / 2;
-            if (k < 1)
-                k = 1;
-            SET_SCORE(k);
+        if (elapsed >= 76) {
+            int light = 5 - (elapsed - 76) / 2;
+            if (light < 1)
+                light = 1;
+            SHOW_LIGHT(light);
         }
-        if (s > 0x56) {
-            S16(0x44f7c) = (s16)(S16(0x44f7c) + 7);
-            if (S16(0x44f7c) > 0x130)
-                S16(0x44f7c) = 0x130;
+        if (elapsed > 86) {
+            stage->logo.x = (short)(stage->logo.x + 7);
+            if (stage->logo.x > 304)
+                stage->logo.x = 304;
         }
         break;
     }
     }
 
-    switch (STATE) {
-    case 0: {
-        s32 v;
-        s32 r;
-        s32 sel;
-        s32 j;
-        if (f < 0x76)
+    /* On to the next step. */
+    switch (stage->levelUpStep) {
+    case MONA_LEVEL_UP_LOGO: {
+        int row;
+        int random;
+        int product;
+        int j;
+        if (tick < MONA_LEVEL_UP_SHOP_START)
             return;
-        G32(0x10) &= ~2;
-        G32(0x138) &= ~2;
-        LoadPaletteFromBuffer(ENTRY(0x14), target_0220f108, 0);
-        LoadPaletteFromBuffer(ENTRY(0x24), target_0220f108, 0);
-        LoadSceneBackgroundCharData(0x16, target_0220a6ec, 0, 1);
-        LoadSceneBackgroundCharData(0x26, target_0220cd34, 0, 1);
-        LoadTileResourceAt(target_021a0af8, 0, o + 0x42674);
-        LoadTileResourceAt(target_021a0b48, 0, o + 0x42688);
-        SET_GROUPS(0);
-        LoadPaletteFromBuffer(ENTRY(0x18), target_0220f108, 0);
-        QueueObjCharData(gOamSystem, 0x10, target_0220b370, 0, 1);
-        v = O32(0x411fc) - 1;
-        if (v < 0)
-            v = 0;
-        if (v > 8)
-            v = 9;
-        r = NextMicrogameRandomValue(gRandom) & 0xff;
-        sel = 0;
-        for (j = 0; j < 8; j++) {
-            s32 w = target_021ed548[v * 8 + j];
-            if (r < w) {
-                sel = j;
+        LAYERS(SCREEN_MAIN) &= ~STAGE_LAYER_BG1;
+        LAYERS(SCREEN_SUB) &= ~STAGE_LAYER_BG1;
+        LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaShopPalette, 0);
+        LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_BG), gMonaShopPalette, 0);
+        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaShopBottomChars, 0, 1);
+        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaShopTopChars, 0, 1);
+        LoadTileResourceAt(&gMainBg2, 0, &stage->shopBottom);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->shopTop);
+        SHOW_CORRIDOR_SPRITES(0);
+        LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_OBJ), gMonaShopPalette, 0);
+        QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gMonaShopSpriteChars, 0, 1);
+        /* The row of weights. The table has 9 rows, so from the tenth level
+         * up this reads past it: six zeros and then the string "5CGPMn",
+         * which always picks product 6 ("Gold Statue 3"). Probably a bug;
+         * 8 was meant. */
+        row = stage->play.level - 1;
+        if (row < 0)
+            row = 0;
+        if (row > 8)
+            row = 9;
+        random = NextMicrogameRandomValue(&gRandom) & 0xff;
+        product = 0;
+        for (j = 0; j < MONA_PRODUCTS; j++) {
+            int weight = gMonaProductWeights[row * MONA_PRODUCTS + j];
+            if (random < weight) {
+                product = j;
                 break;
             }
-            r -= w;
+            random -= weight;
         }
-        ApplySpriteLayout(o, sel);
-        for (i = 0; i < 10; i++)
-            SetControlVisibility(o + 0x450d8 + i * SPR, i <= 6 ? 1 : 0);
-        STATE = 1;
-        PlaySoundIfEnabled(o + 0x411c8, 0x1c4);
+        MonaStage_ShowProduct(stage, product);
+        for (i = 0; i < MONA_SHOP_SPRITES; i++)
+            SetControlVisibility(&stage->shopSprites[i], i <= MONA_SHOP_SHOWN - 1 ? 1 : 0);
+        stage->levelUpStep = MONA_LEVEL_UP_SHOP;
+        PlaySoundIfEnabled(stage->play.music, MONA_MUSIC_SHOP);
         break;
     }
-    case 1:
-        if (f < 0x166)
+    case MONA_LEVEL_UP_SHOP:
+        if (tick < MONA_LEVEL_UP_SHOP_END)
             return;
-        G32(0x10) |= 2;
-        G32(0x138) |= 2;
-        G32(0x11c) = 2;
-        G32(0x120) = 4;
-        G32(0x118) = 1;
-        G32(0x244) = 2;
-        G32(0x248) = 4;
-        G32(0x240) = 1;
-        LoadPaletteFromMemory(ENTRY(0x14), target_021ed694[0x1c / 4], 0, 0, 0x40);
-        LoadPaletteFromMemory(ENTRY(0x24), target_021ed694[0x5c / 4], 0, 0, 0x40);
-        LoadSceneBackgroundCharData(0x16, (void *)target_021ed694[0xdc / 4], 0, 1);
-        LoadTileResourceAt(target_021a0af8, 0, o + 0x42534);
-        LoadSceneBackgroundCharData(0x26, (void *)target_021ed694[0x2c / 4], 0, 1);
-        LoadTileResourceAt(target_021a0b48, 0, o + 0x42584);
-        LoadPaletteFromBuffer(ENTRY(0x18), target_021eee54, 0);
-        QueueObjCharData(gOamSystem, 0x10, target_02200440, 0, 1);
-        S16(0x44f7c) = 0xb4;
-        S16(0x44f7e) = 0x82;
-        for (i = 0; i < 10; i++)
-            SetControlVisibility(o + 0x450d8 + i * SPR, 0);
-        STATE = 2;
-        PlaySoundIfEnabled(o + 0x411c8, 0x1c5);
+        LAYERS(SCREEN_MAIN) |= STAGE_LAYER_BG1;
+        LAYERS(SCREEN_SUB) |= STAGE_LAYER_BG1;
+        gStageDisplay.main.blend[STAGE_BLEND_TOP_LAYERS] = STAGE_LAYER_BG1;
+        gStageDisplay.main.blend[STAGE_BLEND_BOTTOM_LAYERS] = STAGE_LAYER_BG2;
+        gStageDisplay.main.blendMode = DISPLAY_BLEND_ALPHA;
+        gStageDisplay.sub.blend[STAGE_BLEND_TOP_LAYERS] = STAGE_LAYER_BG1;
+        gStageDisplay.sub.blend[STAGE_BLEND_BOTTOM_LAYERS] = STAGE_LAYER_BG2;
+        gStageDisplay.sub.blendMode = DISPLAY_BLEND_ALPHA;
+        LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaTables.wonBottomPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+        LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaTables.wonTopPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, (void *)gMonaTables.wonBottomChars[0], 0, 1);
+        LoadTileResourceAt(&gMainBg2, 0, &stage->wonBottom[0]);
+        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, (void *)gMonaTables.wonTopChars[0], 0, 1);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->wonTop[0]);
+        LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_OBJ), gMonaSpritePalette, 0);
+        QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gMonaBottomSpriteChars, 0, 1);
+        stage->logo.x = 180;
+        stage->logo.y = 130;
+        for (i = 0; i < MONA_SHOP_SPRITES; i++)
+            SetControlVisibility(&stage->shopSprites[i], 0);
+        stage->levelUpStep = MONA_LEVEL_UP_RETURN;
+        PlaySoundIfEnabled(stage->play.music, MONA_MUSIC_SHOP_END);
         break;
     }
 }

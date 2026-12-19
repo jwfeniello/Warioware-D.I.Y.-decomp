@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateSceneScroll_021e0d74 ov020_021e0d74_usa_UpdateSceneScroll
+#define StepPlaySetIntro ov020_021e0d74_usa_UpdateSceneScroll
 #define SetupBgWithResource target_02008fc8
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 #define gPlayMode target_021a2c38
 #define gNoCallback target_020bfc00
-#define SetSceneLayerParams target_02008ddc
+#define SetTilemapFormatAndSize target_02008ddc
 #define FillTilemapRange target_02008e20
 #define gPlayRoundRule target_021a2c80
 #define IsPlayIntroSkipped target_021e4870
@@ -41,7 +41,7 @@ void FreeHeapLocked(s32);
 void AddDisplayChild(u8 *, u8 *);
 void SetSpriteAnimParams(u8 *, s32, s32, s32);
 void SetControlVisibility(u8 *, s32);
-void SetSceneLayerParams(u8 *, s32, s32);
+void SetTilemapFormatAndSize(u8 *, s32, s32);
 void FillTilemapRange(u8 *, s32);
 void SetupBgWithResource(u8 *, s32, u8 *, s32, s32);
 void StartPlaySession(u8 *);
@@ -58,7 +58,7 @@ typedef void (*VFn2)(u8 *, u8 *);
         F32(self, off) = 0; \
     }
 
-extern "C" void UpdateSceneScroll_021e0d74(u8 *self) {
+extern "C" void StepPlaySetIntro(u8 *self) {
     s32 limit;
     s32 a;
     s32 b;
@@ -110,8 +110,8 @@ extern "C" void UpdateSceneScroll_021e0d74(u8 *self) {
         F32(gScreens, 0xb8) = 0;
         F32(gScreens, 0x1dc) = 0;
         F32(gScreens, 0x1e0) = 0;
-        SetSceneLayerParams(gBgLayers, 1, 0);
-        SetSceneLayerParams(target_021a0b20, 1, 0);
+        SetTilemapFormatAndSize(gBgLayers, 1, 0);
+        SetTilemapFormatAndSize(target_021a0b20, 1, 0);
         SetupBgWithResource(gBgLayers, 0, self + 0x2618, 0x780, 0x600);
         SetupBgWithResource(target_021a0b20, 0, self + 0x2618, 0x180, 0x600);
     }

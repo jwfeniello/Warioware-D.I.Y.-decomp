@@ -1,51 +1,53 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadTransferRecordArchive main_0202b44c_usa_m2c_sweep_sp2p4_natural_o2p
-#define ClearBuffer100 target_0202d760
+#define LoadShelfHeaders main_0202b44c_usa_m2c_sweep_sp2p4_natural_o2p
+#define ClearCreationHeader target_0202d760
 #define DoNothing_0202d8d8 target_0202d8d8
-#define GetRecordStatPrimary target_0202a5a0
-#define GetSaveGroupEntryValue target_0202a350
-#define IsValidArchiveHeader target_0202da58
+#define GetSlotWeeklySales target_0202a5a0
+#define GetCreationSlotEntry target_0202a350
+#define IsCreationHeaderValid target_0202da58
 #define LoadCreation target_0202b670
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/save.h"
 
-M2C_UNK ClearBuffer100();
-M2C_UNK DoNothing_0202d8d8();
-extern s32 GetRecordStatPrimary();
-s32 GetSaveGroupEntryValue();
-s32 IsValidArchiveHeader();
+void ClearCreationHeader();
+void DoNothing_0202d8d8();
+int GetSlotWeeklySales();                /* SaveRecord.weeklySales[slot][week] */
+int GetCreationSlotEntry();
+int IsCreationHeaderValid();
 void LoadCreation();
 
-void LoadTransferRecordArchive(s32 arg0, s32 arg1) {
-    s32 *temp_r4;
-    s32 var_r7;
-    s32 var_r8;
-    u16 temp_r0;
-    void *temp_r1;
+#define SHELF_PLACES 91
+#define SALES_WEEKS 12
 
-    var_r7 = 0;
+/* Loads the headers of all creations of a kind on the player's shelf into
+ * SaveManager.headers and adds the weekly sales of each; the Center (ov005)
+ * shows and sends them. */
+void LoadShelfHeaders(SaveManager *manager, int kind) {
+    CreationHeader *header;
+    int place;
+    int week;
+    u16 sales;
+    u8 *base;
+
+    place = 0;
     do {
-        temp_r4 = arg0 + 0x23004 + (var_r7 << 8);
-        ClearBuffer100(temp_r4);
-        LoadCreation(arg0, temp_r4, arg1, 0U, var_r7, GetSaveGroupEntryValue(arg0, arg1, 0U, var_r7), 1, 0x100, 0, arg0);
-        DoNothing_0202d8d8(temp_r4);
-        IsValidArchiveHeader(temp_r4);
-        var_r8 = 0;
-loop_2:
-        temp_r0 = GetRecordStatPrimary(arg0, arg1, var_r7, var_r8);
-        temp_r1 = arg0 + (var_r7 << 8) + (var_r8 * 2) + 0x23000;
-        var_r8 += 1;
-        M2C_FIELD(temp_r1, u16 *, 0xB4) = temp_r0;
-        if (var_r8 < 0xC) {
-            goto loop_2;
+        header = &manager->headers[place];
+        ClearCreationHeader(header);
+        LoadCreation(manager, header, kind, 0, place, GetCreationSlotEntry(manager, kind, 0, place), 1,
+                     SAVE_HEADER_SIZE, 0, manager);
+        DoNothing_0202d8d8(header);
+        IsCreationHeaderValid(header);
+        week = 0;
+nextWeek:
+        sales = GetSlotWeeklySales(manager, kind, place, week);
+        /* headers[place].weeklySales[week]; the retail code adds the offsets
+         * in this order. */
+        base = (u8 *)manager + (place << 8) + (week * 2) + 0x23000;
+        week += 1;
+        *(u16 *)(base + 0xB4) = sales;
+        if (week < SALES_WEEKS) {
+            goto nextWeek;
         }
-        var_r7 += 1;
-    } while (var_r7 < 0x5B);
+        place += 1;
+    } while (place < SHELF_PLACES);
 }
-

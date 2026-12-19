@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectArrangementSlot ov018_021f6df4_usa_m2c_sweep_sp2p4_natural
 #define SetEntryAnimation target_02011960
@@ -12,12 +11,11 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
- SetAnimationIfChanged();
- SetEntryAnimation();
- PositionSoundPatternCursor();
+s32 SetAnimationIfChanged();
+s32 SetEntryAnimation();
+s32 PositionSoundPatternCursor();
 extern u32 gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
 extern u32 gArrangementSelectedSlot; /* selected slot */
 s32 IsArrangementHighlighting();
@@ -29,7 +27,7 @@ s32 IsArrangementPlaying();
  * and [9] and sets bit 2 of their motionFlags. Then places the pattern
  * cursor. IsArrangementHighlighting is first called without an argument; `scene`
  * is still in r0. */
-void SelectArrangementSlot(ArrangementScene *scene, u32 slot, M2C_UNK cursor) {
+void SelectArrangementSlot(ArrangementScene *scene, u32 slot, s32 cursor) {
     if (IsArrangementHighlighting() != 0) {
         SetEntryAnimation(&scene->widgets[gArrangementHighlightedSlot], 0, 0);
         gArrangementHighlightedSlot = slot;

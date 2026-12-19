@@ -1,53 +1,40 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReleaseScenePanelResources ov024_021eed68_usa_ReleaseScenePanelResources
+#define ReleaseOrbulonBroadcast ov024_021eed68_usa_ReleaseScenePanelResources
 #define ReleaseTileBuffer target_02008dec
-#define gMessageBank target_021a2760
 #define FreeMessageBank target_0200c390
 #define ReleaseImageBuffer target_01ff8364
+#define gMessageBank target_021a2760
 /* NAMES END */
-typedef unsigned char u8;
-struct Panel {
-  virtual void slot0();
-  virtual void slot1();
-  virtual void slot2();
-  virtual void slot3();
-  virtual void slot4();
-  virtual void slot5();
-  virtual void slot6();
-  virtual void slot7();
-  virtual void slot8();
-  virtual void slot9();
-  virtual void slot10();
-  virtual void slot11();
-  virtual void slot12();
-  virtual void slot13();
-  virtual void slot14();
-  virtual void slot15();
-  virtual void remove(u8 *);
-};
-extern "C" {
-extern u8 gMessageBank[];
-void FreeMessageBank(u8 *, int), ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *);
-}
+#include "wwdiy/orbulon_stage.h"
+#include "wwdiy/display.h"
 
-extern "C" void ReleaseScenePanelResources(u8 *scene) {
-  ((Panel *)(scene + 0x2704))->remove(scene + 0x44998);
-  ((Panel *)(scene + 0x2704))->remove(scene + 0x44b08);
-  ((Panel *)(scene + 0x2704))->remove(scene + 0x44c78);
-  ((Panel *)(scene + 0x2704))->remove(scene + 0x44de8);
-  ((Panel *)(scene + 0x2704))->remove(scene + 0x457f8);
+extern "C" void FreeMessageBank(MessageBank *, int bank), ReleaseImageBuffer(CanvasSurface *),
+    ReleaseTileBuffer(BgLayer *);
+extern "C" MessageBank gMessageBank;
+
+#define REMOVE_SPRITE(sprite) \
+  DISPLAY_VIRTUAL(&stage->play.stepList)->RemoveChild((DisplayObject *)(sprite))
+
+// The broadcast is over (OrbulonStage_PrepareSession): takes its sprites and
+// the subtitles off the display list and frees its messages and pictures.
+extern "C" void ReleaseOrbulonBroadcast(OrbulonStage *stage) {
+  REMOVE_SPRITE(&stage->demoLive);
+  REMOVE_SPRITE(&stage->demoCloud);
+  REMOVE_SPRITE(&stage->reporter);
+  REMOVE_SPRITE(&stage->subtitleBand);
+  REMOVE_SPRITE(&stage->liftoff);
   for (int i = 0; i < 2; i++)
-    ((Panel *)(scene + 0x2704))->remove(scene + 0x44f58 + i * 0x170);
-  ((Panel *)(scene + 0x2704))->remove(scene + 0x45238);
-  ((Panel *)(scene + 0x2704))->remove(scene + 0x453a8);
+    REMOVE_SPRITE(&stage->demoRocket[i]);
+  REMOVE_SPRITE(&stage->oinker);
+  REMOVE_SPRITE(&stage->demoSmoke);
   for (int i = 0; i < 2; i++)
-    ((Panel *)(scene + 0x2704))->remove(scene + 0x45518 + i * 0x170);
-  ((Panel *)(scene + 0x2704))->remove(scene + 0x45968);
-  ((Panel *)(scene + 0x2704))->remove(scene + 0x45ad8);
-  FreeMessageBank(gMessageBank, 56);
-  for (int i = 0; i < 7; i++)
-    ReleaseImageBuffer(scene + 0x44768 + i * 40);
-  ReleaseTileBuffer(scene + 0x44880);
-  for (int i = 0; i < 13; i++)
-    ReleaseTileBuffer(scene + 0x44894 + i * 20);
+    REMOVE_SPRITE(&stage->demoOrbulon[i]);
+  REMOVE_SPRITE(&stage->demoPuff);
+  REMOVE_SPRITE(&stage->subtitle);
+  FreeMessageBank(&gMessageBank, ORBULON_MESSAGES);
+  for (int i = 0; i < ORBULON_DEMO_IMAGES; i++)
+    ReleaseImageBuffer(&stage->demoImages[i]);
+  ReleaseTileBuffer(&stage->logoScreen);
+  for (int i = 0; i < ORBULON_DEMO_SCREENS; i++)
+    ReleaseTileBuffer(&stage->demoScreens[i]);
 }

@@ -16,7 +16,7 @@
 #define snprintf target_020ab05c
 #define ShowTransferErrorIndicator target_021fb020
 #define ClearTransferContextFlags target_022003f0
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define ConfigureTransferPrompt target_021fff34
@@ -46,7 +46,7 @@ extern u8 target_02208450[], target_022082b0[];
 void SetTransferPromptCallback(u8 *, int, MemberCallbackRecord), InitTextStringBuffer(u8 *),
     FreeTextStringBuffer(u8 *), SetMessageArg(u8 *, int, u8 *),
     ExpandTextMarkers(u8 *, int), snprintf(u8 *, int, u8 *, ...),
-    ShowTransferErrorIndicator(u8 *), ClearTransferContextFlags(u8 *), PlaySoundEffectAlt(u8 *, int);
+    ShowTransferErrorIndicator(u8 *), ClearTransferContextFlags(u8 *), StopSoundEffect(u8 *, int);
 }
 
 extern "C" void
@@ -83,5 +83,5 @@ ShowMenuStatusDetails(u8 *s, MemberCallbackRecord action) {
   FreeTextStringBuffer(msg);
   ShowTransferErrorIndicator(s);
   ClearTransferContextFlags(s);
-  PlaySoundEffectAlt(s + 0x4bb80, 15);
+  StopSoundEffect(s + 0x4bb80, 15);
 }

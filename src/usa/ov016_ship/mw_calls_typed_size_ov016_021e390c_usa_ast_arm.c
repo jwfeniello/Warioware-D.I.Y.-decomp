@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenShipLockPage ov016_021e390c_usa_ast
 #define SetControlVisibility target_0200ea20
@@ -6,7 +5,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define FillTilemapSequence target_02009770
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define SetWidgetListVisibility target_020116a4
 #define DrawPromptText target_02038bbc
@@ -21,7 +20,7 @@ extern BgLayer target_021a0b0c;
 extern unsigned char gMessageBank[];
 char *GetMessageString(unsigned char *, int);
 void FillTilemapSequence(BgLayer *, unsigned int, int, unsigned short, unsigned int, unsigned int);
-void CloseControlIfOpen(void *);
+void JumpObjectMotionForward(void *);
 void SetControlVisibility(void *, int);
 void SetMotionReverse(void *, int);
 void SetWidgetListVisibility(void *, int);
@@ -48,7 +47,7 @@ void OpenShipLockPage(ShipScreen *ship)
   FillTilemapSequence(&target_021a0b0c, 4U, 0x10, 0xD358U, 0x18U, 3U);
   SetSceneControlsVisibility_021e2e78(ship);
   DrawPromptText(ship, &ship->windowImage, GetMessageString(gMessageBank, SHIP_MSG_IMPORT_SETTING));
-  CloseControlIfOpen(&ship->base.widgets[0]);
+  JumpObjectMotionForward(&ship->base.widgets[0]);
   ((ShipWidget *)&ship->base.widgets[0])->motionFlags = (((ShipWidget *)&ship->base.widgets[0])->motionFlags & (~1)) | 1;
   ClearTopScreenTilemap(ship);
   SetControlVisibility(&ship->previewList, 1);

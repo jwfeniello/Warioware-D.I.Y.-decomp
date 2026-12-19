@@ -79,7 +79,7 @@
 #define VRAM_SIZE_384K 0x60000
 #define VRAM_SIZE_512K 0x80000
 
-/* The last argument of the DMA queue calls (FlushAndStartDmaCopy and the
+/* The last argument of the DMA queue calls (FlushAndDmaFill32 and the
  * others in 0x02002900-0x02002b90): nonzero flushes the data cache over
  * the destination (and the source, for copies) first. */
 #define DMA_FLUSH 1

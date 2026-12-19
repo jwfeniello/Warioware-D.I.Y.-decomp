@@ -60,8 +60,8 @@
 #define gShopKind target_021a2c04
 /* data_021a2c60: how the shop was entered. The shop is scene mode 4: the
  * screens that request it set this first, with data_021a2b94 (the booth
- * or kind to show), data_021a2b98 (a message), data_020c0b55 (reset the
- * shop's position) and the flags data_021a2b67, data_020c0b56 and
+ * or kind to show), gShopEntryMessage (a message), data_020c0b55 (reset the
+ * shop's position) and the flags gShopEntryHome, data_020c0b56 and
  * data_021a2b68. ov001 (main menu) sets mode 0, ov016 mode 1, ov008,
  * ov012, ov014 and ov018 mode 2. In mode 0 the stage tutorials 0x18-0x1A
  * can start; mode 1 enters the shelf, mode 2 a booth or the shelf (the
@@ -75,7 +75,7 @@
 #define gShopFreshEntry target_020c0b55
 /* data_021a2be0: the option chosen in a booth: SelectSingleMenuOptionIfChanged
  * compares an option sprite's id with it, LoadRackTilemap picks the
- * rack tilemap by it and HandleMenuSlotZoomButton shows view 5 + it. */
+ * rack tilemap by it and OpenBoothOptionView shows view 5 + it. */
 #define gShopOption target_021a2be0
 /* data_021a2c7c and data_021a2cc4: the shelf position kept between visits
  * (SaveSceneStateAndRelease copies Shelf.page and .selected into them in
@@ -157,15 +157,15 @@ enum ShopStep {
     SHOP_STEP_RESET_FADE = 30,             /* ResetWidgetMotion */
     SHOP_STEP_LOSE_HELD_ITEM = 35,         /* ShowShopRecordResultPrompt */
     SHOP_STEP_PLAY_ITEM = 36,              /* StartMenuSelectionDetail */
-    SHOP_STEP_DELETE_ITEM = 37,            /* SaveMenuAndClearTileCell */
+    SHOP_STEP_DELETE_ITEM = 37,            /* DeleteShelfItem */
     SHOP_STEP_PLAY_ITEM_B = 39,            /* StartMenuSelectionDetail */
     SHOP_STEP_UPDATE_CURSOR_B = 41,        /* UpdateMenuCursorSelection */
     SHOP_STEP_SELECTED_MESSAGE = 46,       /* ShowSelectedMenuMessage */
     SHOP_STEP_FADE_AND_SET_CURSOR_C = 54,  /* the same */
     SHOP_STEP_BG_SCROLL_FROM_OBJECT = 55,  /* SetBgScrollFromObjectPos */
-    SHOP_STEP_RECORD_ACTIONS = 56,         /* RefreshRecordMenuActions */
+    SHOP_STEP_RECORD_ACTIONS = 56,         /* OnShelfItemDropped */
     SHOP_STEP_ACTIVATE_CURSOR = 57,        /* ActivateMenuCursorSelection */
-    SHOP_STEP_FINISH_ROUND = 58,           /* FinishRoundAndStartCursorTransition */
+    SHOP_STEP_FINISH_ROUND = 58,           /* LeaveShopAfterSaving */
     SHOP_STEP_PLATE_SHOWN = 62,            /* SetBgScrollOffsetAndClearCallbacks */
     SHOP_STEP_RESET_GLOBAL_556C = 63,      /* UpdateAndResetGlobal_021e556c */
     SHOP_STEP_START_SCORE_DELAY = 64,      /* InitControlAndSetCallback65B4 */
@@ -174,11 +174,11 @@ enum ShopStep {
     SHOP_STEP_CLEAR_BG_FLAG = 71,          /* CallClearBgFlagAndCallbacks */
     SHOP_STEP_INIT_SLOT_DISPLAY = 72,      /* InitMenuSlotDisplay */
     SHOP_STEP_BG_SCROLL_FROM_X = 73,       /* SetBgScrollFromControlX */
-    SHOP_STEP_RELEASE_B = 75,              /* SaveAndReleaseScene */
-    SHOP_STEP_PANEL_AND_SET_POS_C = 76,    /* RefreshMenuPanelAndSetPos */
+    SHOP_STEP_RELEASE_B = 75,              /* LeaveShop */
+    SHOP_STEP_PANEL_AND_SET_POS_C = 76,    /* StartItemPanelWait */
     SHOP_STEP_ITEM_AVAILABILITY = 77,      /* RefreshMenuRecordAvailability */
-    SHOP_STEP_RELEASE_C = 82,              /* SaveAndReleaseScene */
-    SHOP_STEP_EDIT_RECORD_MUSIC = 83,      /* SaveAndCloseScene: scene mode 0x11 */
+    SHOP_STEP_RELEASE_C = 82,              /* LeaveShop */
+    SHOP_STEP_EDIT_RECORD_MUSIC = 83,      /* OpenShopRecordMusic: scene mode 0x11 */
     SHOP_STEP_COMMIT_SELECTION_SET = 85,   /* CommitSceneSelection_021e4f28 */
     SHOP_STEP_COMMIT_SELECTION_CLEAR = 87, /* CommitSceneSelection_021e4eac */
     SHOP_STEP_APPLY_THEME = 91,            /* ApplySelectedMenuBadge */
@@ -187,12 +187,12 @@ enum ShopStep {
     SHOP_STEP_PLAY_STAGE_B = 99,           /* HandleMenuBadgeSelection */
     SHOP_STEP_HOME_OPTIONS = 100,          /* SelectFourOptionMenuEntryVisual */
     SHOP_STEP_CATEGORY_AND_LOAD = 101,     /* SelectMenuCategoryAndLoad */
-    SHOP_STEP_PANEL_AND_SET_POS = 103,     /* RefreshMenuPanelAndSetPos */
+    SHOP_STEP_PANEL_AND_SET_POS = 103,     /* StartItemPanelWait */
     SHOP_STEP_PANEL_WHEN_READY = 104,      /* RefreshMenuPanelWhenReady */
     SHOP_STEP_UNLOCK_STAGE_5 = 114,        /* RestartMenuControlAnimationA87 */
-    SHOP_STEP_PANEL_AND_SET_POS_B = 115,   /* RefreshMenuPanelAndSetPos */
+    SHOP_STEP_PANEL_AND_SET_POS_B = 115,   /* StartItemPanelWait */
     SHOP_STEP_RESTORE_DISPLAY = 116,       /* RestoreDisplayAndClearCallback */
-    SHOP_STEP_RELEASE = 120,               /* SaveAndReleaseScene */
+    SHOP_STEP_RELEASE = 120,               /* LeaveShop */
     SHOP_STEP_EDIT_ITEM = 123,             /* StartSelectedMenuSequence */
     SHOP_STEP_PREPARE_PANEL = 126,         /* PrepareSelectedEntryPanel */
     SHOP_STEP_APPLY_WIDGET_MODE_B = 128,   /* ApplySelectedWidgetMode */
@@ -326,14 +326,14 @@ SHOP_CHECK(sizeof(ShopStagePlate) == 0x2F0);
  * The grid of saved items is a Shelf (class CShelf, wwdiy/menu_ui.h), drawn
  * with sprite set 2 (ShopO_Shelf). The shop reads and writes:
  * - list.flags bit 7 (SHOP_SHELF_SAVING): set while the shelf saves
- *   (SaveSelectedEntryAndRefresh); RefreshRecordMenuActions does nothing
+ *   (CloseShopShelf); OnShelfItemDropped does nothing
  *   while it is set;
  * - page and selected, kept in gShopShelfPage and gShopSlot;
  * - showSlotMark, set from data_021a2b68;
  * - the callbacks (SceneInit): onLoadStart SHOP_STEP_PREPARE_PANEL,
  *   onPageChange SHOP_STEP_SELECTED_MESSAGE, onLoaded
  *   SHOP_STEP_AVAILABLE_CONTROLS, onDrop SHOP_STEP_RECORD_ACTIONS;
- * - record, passed to ClearTileCellAndUpdate and SortMenuEntriesByScore: in
+ * - record, passed to ClearShelfSlot and RankShopSales: in
  *   view 4 the stat panel and GetItemStatus/SetItemStatus read the save
  *   through it, other views use gSaveManager (ShowStatPanel). */
 #define SHOP_SHELF_SAVING 0x80
@@ -356,13 +356,13 @@ SHOP_CHECK(sizeof(ShopStagePlate) == 0x2F0);
  * cast the byte to ShopFlagBits. */
 #define SHOP_FLAG_DAILY_CHANGED 0x01   /* UpdateDailyRecords returned 1 this visit */
 #define SHOP_FLAG_RANK_VALID 0x02      /* the first ranked record is not empty */
-/* 0x04: set by the constructor, SceneInit and HandleMenuSlotZoomButton,
+/* 0x04: set by the constructor, SceneInit and OpenBoothOptionView,
  * cleared by PrepareSelectedEntryPanel, which passes it to
  * SetUpShelfView. */
 #define SHOP_FLAG_04 0x04
 /* 0x08: the chosen item is ready: RefreshAvailableMenuControls sets it with
  * 0x10, PrepareSelectedEntryPanel clears it, RefreshMenuPanelWhenReady
- * waits for it, and RefreshRecordMenuActions passes it to
+ * waits for it, and OnShelfItemDropped passes it to
  * RefreshShelfButtons. */
 #define SHOP_FLAG_ITEM_READY 0x08
 #define SHOP_FLAG_10 0x10              /* set by PrepareSelectedEntryPanel and RefreshAvailableMenuControls */
@@ -389,7 +389,7 @@ typedef struct ShopFlagBits {
 #define SHOP_FLAG2_PANEL_TOGGLED 0x01
 /* 0x02: which of its two pages the item panel shows: ToggleMenuPanelMode
  * flips it (and presses its button with animation 3 or 1);
- * HandleMenuSlotZoomButton and, in entry mode 1, PrepareSelectedEntryPanel
+ * OpenBoothOptionView and, in entry mode 1, PrepareSelectedEntryPanel
  * clear it. */
 #define SHOP_FLAG2_PANEL_PAGE 0x02
 /* 0x08: stages 18-21 exist: SaveRecord.stageState[18] is set and the
@@ -450,7 +450,7 @@ typedef struct ShopScene {
     SceneList statList;                      /* 0x1107C (DisplayMenuStatRows) */
     MenuSprite statSprites[16];             /* 0x11154 */
     /* 0x12854 the case that shows the chosen item: its text and record
-     * sprites point into itemSprites (SetTextControl*, SetRecordSlotPointer). */
+     * sprites point into itemSprites (SetTextControl*, SetCaseSprite234). */
     ShopCase itemPanel;
     MenuSprite itemSprites[38];             /* 0x12B10 [8]-[22] records, [23]-[28], [29]-[34] slots */
     SceneList scoreList;                     /* 0x161B0 */
@@ -466,14 +466,14 @@ typedef struct ShopScene {
     MenuWidget pageWidget;                   /* 0x17F98 slides the booths (SlideToAdjacentMenuPage) */
     MenuWidget slotWidget;                   /* 0x18060 (FocusSelectedMenuSlot, AnimateMenuSlotTransition) */
     Shelf shelf;                             /* 0x18128 */
-    /* 0x21B0C the prompt sprite (ConstructPromptSprite, destructor
+    /* 0x21B0C the prompt sprite (ConstructSavingWindow, destructor
      * 0x0203a420) at (128, 116); its done callback is SHOP_STEP_FINISH_ROUND. */
     MenuPromptSprite promptSprite;
     MenuMask textWidget;                     /* 0x21C9C */
     SceneFade fade;                          /* 0x2208C */
     MenuSprite sprite22168;                 /* 0x22168 */
     /* 0x222D8 the tutorial script's control (ConstructEventProc,
-     * CheckScriptSceneReady, 0x30C bytes). */
+     * ResumeTutorialScript, 0x30C bytes). */
     unsigned char script[0x30C];
     /* 0x225E4 the keyboard (CKeyboard: ConstructKeyboard,
      * OpenNameKeyboard). */
@@ -482,7 +482,7 @@ typedef struct ShopScene {
     unsigned char editedName[0x14];
     int view;                                /* 0x2DC44 enum ShopView, a copy of gShopView */
     /* 0x2DC48 the item or stage the panel shows: shelf.selected
-     * (PrepareSelectedEntryPanel, RefreshRecordMenuActions). */
+     * (PrepareSelectedEntryPanel, OnShelfItemDropped). */
     int shownEntry;
     /* 0x2DC4C the stage whose unlock is being announced (5, 6 and 18
      * seen: OpenUnlockAnnouncement); 0 none. */
@@ -504,11 +504,11 @@ typedef struct ShopScene {
     int zoomStep;                            /* 0x2DC80 */
     ShopRankEntry topFive[SHOP_TOP_FIVE];    /* 0x2DC84 BuildTopFiveMenuEntries */
     /* 0x2DD74 and 0x2E314 two rank tables per period: the player's games
-     * (group 0) and the built-in games (group 1) (SortMenuEntriesByScore,
+     * (group 0) and the built-in games (group 1) (RankShopSales,
      * GetRankedRecordValue2DD75 / 2E315). */
     ShopRankEntry ownRanks[SHOP_KINDS][SHOP_RANKS];
     ShopRankEntry builtinRanks[SHOP_KINDS][SHOP_RANKS];
-    /* 0x2E8B4 four tables of one byte per built-in item (SortMenuEntriesByScore
+    /* 0x2E8B4 four tables of one byte per built-in item (RankShopSales
      * clears them; SplitRankingByGroup fills them). */
     unsigned char itemRanks[4][90];
     unsigned char musicPlaying;              /* 0x2EA1C AdvanceMenuMusicSequence runs while set */
@@ -523,7 +523,7 @@ typedef struct ShopScene {
     void *virtualBaseVtable;
 } ShopScene;
 SHOP_FIELD(ShopScene, spriteSets, 0x24C8);
-SHOP_FIELD(ShopScene, spriteSets[2].palette, 0x24F0);
+SHOP_FIELD(ShopScene, spriteSets[2].cells, 0x24F0);
 SHOP_FIELD(ShopScene, boothTopImages, 0x24F8);
 SHOP_FIELD(ShopScene, boothImages, 0x2598);
 SHOP_FIELD(ShopScene, homeImage, 0x2638);
@@ -588,7 +588,7 @@ SHOP_FIELD(ShopScene, musicPlaying, 0x2EA1C);
 SHOP_FIELD(ShopScene, musicTiming, 0x2EA20);
 SHOP_FIELD(ShopScene, musicSounds, 0x2EA3C);
 SHOP_FIELD(ShopScene, virtualBaseVtable, 0x2EA64);
-/* Zoom values (20.12): 1.0 and 2.0 (HandleMenuSlotZoomButton zooms to 2). */
+/* Zoom values (20.12): 1.0 and 2.0 (OpenBoothOptionView zooms to 2). */
 #define SHOP_ZOOM_1X 0x1000
 #define SHOP_ZOOM_2X 0x2000
 
@@ -638,7 +638,7 @@ typedef struct ShopKindMessages {
 #define SHOP_MODE_PLAY_STAGE 19
 #define SHOP_MODE_PLAY_STAGE_RULE 20
 #define SHOP_MODE_RECORD_PLAYER 26     /* ov007, the record room; option 2 of the record booth */
-#define SHOP_MODE_RECORD_MUSIC 0x11    /* ov018 on a record (SaveAndCloseScene) */
+#define SHOP_MODE_RECORD_MUSIC 0x11    /* ov018 on a record (OpenShopRecordMusic) */
 /* MesgShopW messages of the prompts and the message window (sources of
  * 0x021e3400-0x021e7a00). */
 /* 0x5003D "The newest sales rankings are in! Check the Sales Charts!"
@@ -800,7 +800,7 @@ enum ShopRankingList {           /* GetRankedMenuRecord */
     SHOP_RANKING_BUILTIN = 1,    /* builtinRanks: built-in games (group 1) */
     SHOP_RANKING_OWN = 2         /* ownRanks: the player's games (group 0) */
 };
-/* The period, the first index of ownRanks / builtinRanks. SortMenuEntriesByScore
+/* The period, the first index of ownRanks / builtinRanks. RankShopSales
  * fills [0] from SaveRecord.salesToday/0E3E, [1] from salesLastWeek/220A and [2]
  * from totalSales/0CD4. DrawSalesRanking shows the day before
  * SaveRecord.saveDay for 0, the week before for 1 and no date for 2, so
@@ -813,7 +813,7 @@ enum ShopRankingPeriod {
 /* The periods, the first dimension of ShopScene.ownRanks and builtinRanks (declared
  * there with SHOP_KINDS, the same number). */
 #define SHOP_RANKING_PERIODS 3
-#define SHOP_RANK_GROUP_OWN 0        /* ShopRankEntry.group: a saved slot (GetSaveRecordTableEntry) */
+#define SHOP_RANK_GROUP_OWN 0        /* ShopRankEntry.group: a saved slot (GetShelfSlotEntry) */
 #define SHOP_RANK_GROUP_BUILTIN 1    /* a built-in item with status 1 or 2 (GetItemStatus) */
 #define SHOP_RANK_GROUP_ITEMS 90     /* entries per group (CollectScoredMenuEntries) */
 #define SHOP_RANKING_LIST_MARKER 6   /* tabSprites[6] */

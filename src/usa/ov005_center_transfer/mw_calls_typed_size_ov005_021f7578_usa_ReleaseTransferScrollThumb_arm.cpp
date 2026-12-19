@@ -3,7 +3,7 @@
 #define SetEntryAnimation target_02011960
 #define gNoCallback target_020bfc00
 #define PlaySoundEffect target_02005ba4
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define IsTransferRecordScrolling target_021f2d08
 #define PositionTransferScrollRows target_021f6f20
 #define gTouchInput target_020c97d8
@@ -33,7 +33,7 @@ extern "C" {
 extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void ClampInt_021f384c(int *, int, int), PlaySoundEffect(void *, int),
-    PlaySoundEffectAlt(void *, int);
+    StopSoundEffect(void *, int);
 }
 #include "generated/member_callback.h"
 struct Widget {
@@ -62,6 +62,6 @@ extern "C" void ReleaseTransferScrollThumb(u8 *s, u8 *w) {
     SetEntryAnimation(&((Widget *)(s + 0x11bcc))[i + 13], 0, 0);
   SetEntryAnimation(s + 0x13b6c, 0, 0);
   SetEntryAnimation(s + 0x13cdc, 0, 0);
-  PlaySoundEffectAlt(s + 0x4bb88, 8);
+  StopSoundEffect(s + 0x4bb88, 8);
   PlaySoundEffect(s + 0x4bb88, 45);
 }

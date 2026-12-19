@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FreeSoundDataBuffers main_02005e68_usa_ast
 #define ReleaseHandle_0208dba4 target_0208dba4

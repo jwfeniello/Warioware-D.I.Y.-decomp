@@ -10,7 +10,7 @@
 #define gMessageBank target_021a2760
 #define gNoCallback target_020bfc00
 #define RefreshTransferRecordDisplay target_021f3868
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define SetAnimationTotalDuration target_0200ac00
 #define _s32_div_f target_020b3f68
 #define SortAndRefreshTransferRecordColumn target_021f5310
@@ -44,7 +44,7 @@ extern "C" void SelectTransferRecordIndex(u8 *p, s32 a);
 extern "C" void SetControlVisibility(void *p, s32 a);
 extern "C" void UpdateTransferChoiceWidgets(u8 *p, void *o, s32 a, s32 b);
 extern "C" void RefreshTransferRecordDisplay(u8 *p, void *o);
-extern "C" void SeekControlAnimationToEnd(void *o);
+extern "C" void JumpObjectMotionToEnd(void *o);
 extern "C" void SetAnimationTotalDuration(void *o);
 extern "C" void UpdateTransferRecordDigits_021f57c4(u8 *p);
 extern "C" void DrawSceneText_021f5970(u8 *p);
@@ -142,7 +142,7 @@ extern "C" void ov005_021f3d1c_usa_Function(u8 *p, s32 a, s32 b, s32 c)
             if (c == 0) {
                 u8 *o = p + 0x11eac + GS32(G, 0xf94) * 0x170;
                 RefreshTransferRecordDisplay(p, o);
-                SeekControlAnimationToEnd(o);
+                JumpObjectMotionToEnd(o);
                 SetAnimationTotalDuration(o + 0xc8);
             } else {
                 UpdateTransferRecordDigits_021f57c4(p);

@@ -3,13 +3,13 @@
 #define gMessageBank target_021a2760
 #define ReadRuleBits target_0202d690
 #define GetMessageString target_0200c3cc
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ClampUnsigned_021e389c target_021e389c
 #define gSaveWriteRecord target_021cb850
 #define IsObjectRuleSlotUsed target_02030a34
 #define CountActiveMicrogameObjects target_020313b4
 #define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define ShowRuleTextPage target_02203818
 #define ShowExamplePage target_02203ea0
@@ -25,11 +25,11 @@ extern u8 gMessageBank[];
 int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
     IsObjectRuleSlotUsed(u8 *game, int object, int rule), CountActiveMicrogameObjects(u8 *game),
     GetMessageString(u8 *, int);
-void SetControlVisibility(EditorControl *, int), MoveControlToControl(EditorControl *, EditorControl *),
+void SetControlVisibility(EditorControl *, int), PlaceDisplayObjectAt(EditorControl *, EditorControl *),
     ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowRuleTextPage(MicrogameEditor *), ShowExamplePage(MicrogameEditor *),
     ShowSwitchPreviewPage(MicrogameEditor *),
-    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *), RefreshRowButtonLabels(MicrogameEditor *);
 }
 /* EditorControl.flags bit 7 (CONTROL_BUSY, probably "disabled") as a
@@ -60,102 +60,102 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
     editor->pickedValue = 0;
   } else {
     switch (editor->state.current) {
-    case 5:
+    case EDITOR_START_PLACE_KIND:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 3), 0,
           1);
       break;
-    case 6:
+    case EDITOR_START_POINT_OR_AREA:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 7, 3), 0,
           1);
       break;
-    case 7:
+    case EDITOR_START_OVERLAP:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 10, 3), 0,
           1);
       break;
-    case 15:
+    case EDITOR_TAP_TARGET:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 2), 0,
           1);
       break;
-    case 16:
+    case EDITOR_TIME_KIND:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 8), 0,
           1);
       break;
-    case 18:
+    case EDITOR_CONTACT_KIND:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 2), 0,
           1);
       break;
-    case 19:
+    case EDITOR_TOUCH_SHAPE:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 50, 2), 0,
           1);
       break;
-    case 20:
+    case EDITOR_OVERLAP_SHAPE:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 50, 2), 0,
           1);
       break;
-    case 24:
+    case EDITOR_SWITCH_TEST:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 16, 8), 0,
           3);
       break;
-    case 25:
+    case EDITOR_ART_TEST:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 8), 0,
           1);
       break;
-    case 41:
+    case EDITOR_JUMP_KIND:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 4), 0,
           1);
       break;
-    case 42:
+    case EDITOR_JUMP_POINT_OR_AREA:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 3), 0,
           1);
       break;
-    case 43:
+    case EDITOR_JUMP_OVERLAP:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 15, 3), 0,
           1);
       break;
-    case 32:
+    case EDITOR_GO_START_KIND:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 8, 2), 0,
           1);
       break;
-    case 33:
+    case EDITOR_GO_START_POINT_OR_OBJECT:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 10, 2), 0,
           1);
       break;
-    case 37:
+    case EDITOR_GO_DIRECTION_KIND:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 36, 2), 0,
           2);
       break;
-    case 50:
+    case EDITOR_ROAM_OVERLAP:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 3), 0,
           1);
       break;
-    case 56:
+    case EDITOR_SWITCH_ACTION:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0,
           1);
       break;
-    case 57:
+    case EDITOR_ART_ACTION:
       editor->pickedValue = ClampUnsigned_021e389c(
           ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 4, 8), 0,
           1);
       break;
-    case 67:
+    case EDITOR_WIN_SWITCH_TEST:
       editor->pickedValue =
           ReadRuleBits(&editor->editingWinGroup.conditions[editor->conditionIndex], 0, 4) - 1;
       break;
@@ -167,64 +167,64 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
   editor->areaTop = 64;
   int count = 0;
   switch (editor->state.current) {
-  case 5:
+  case EDITOR_START_PLACE_KIND:
     count = 2;
     break;
-  case 6:
+  case EDITOR_START_POINT_OR_AREA:
     count = 2;
     break;
-  case 7:
+  case EDITOR_START_OVERLAP:
     count = 2;
     break;
-  case 15:
+  case EDITOR_TAP_TARGET:
     count = 2;
     break;
-  case 16:
+  case EDITOR_TIME_KIND:
     count = 2;
     break;
-  case 18:
+  case EDITOR_CONTACT_KIND:
     count = 2;
     break;
-  case 19:
+  case EDITOR_TOUCH_SHAPE:
     count = 2;
     break;
-  case 20:
+  case EDITOR_OVERLAP_SHAPE:
     count = 2;
     break;
-  case 24:
+  case EDITOR_SWITCH_TEST:
     count = 4;
     break;
-  case 25:
+  case EDITOR_ART_TEST:
     count = 2;
     break;
-  case 32:
+  case EDITOR_GO_START_KIND:
     count = 2;
     break;
-  case 33:
+  case EDITOR_GO_START_POINT_OR_OBJECT:
     count = 2;
     break;
-  case 37:
+  case EDITOR_GO_DIRECTION_KIND:
     count = 3;
     break;
-  case 41:
+  case EDITOR_JUMP_KIND:
     count = 2;
     break;
-  case 42:
+  case EDITOR_JUMP_POINT_OR_AREA:
     count = 2;
     break;
-  case 43:
+  case EDITOR_JUMP_OVERLAP:
     count = 2;
     break;
-  case 50:
+  case EDITOR_ROAM_OVERLAP:
     count = 2;
     break;
-  case 56:
+  case EDITOR_SWITCH_ACTION:
     count = 2;
     break;
-  case 57:
+  case EDITOR_ART_ACTION:
     count = 2;
     break;
-  case 67:
+  case EDITOR_WIN_SWITCH_TEST:
     count = 2;
     break;
   }
@@ -237,9 +237,9 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
     SetControlVisibility(button, i < count);
   }
   switch (editor->state.current) {
-  case 5:
-  case 33:
-  case 41: {
+  case EDITOR_START_PLACE_KIND:
+  case EDITOR_GO_START_POINT_OR_OBJECT:
+  case EDITOR_JUMP_KIND: {
     int otherObjects;
     u8 **const game = &gSaveWriteRecord;
     otherObjects = CountActiveMicrogameObjects(*game);
@@ -251,8 +251,8 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
     }
     break;
   }
-  case 19:
-  case 20: {
+  case EDITOR_TOUCH_SHAPE:
+  case EDITOR_OVERLAP_SHAPE: {
     int otherObjects;
     u8 **const game = &gSaveWriteRecord;
     otherObjects = CountActiveMicrogameObjects(*game);
@@ -267,96 +267,96 @@ extern "C" void OpenEditorRowChoice(MicrogameEditor *editor, int refresh) {
     break;
   }
   }
-  MoveControlToControl(&editor->ROW_CURSOR, &editor->rowButtons[editor->pickedValue]);
+  PlaceDisplayObjectAt(&editor->ROW_CURSOR, &editor->rowButtons[editor->pickedValue]);
   ShowSlidingEditorControl_022032e4(editor, &editor->rowPanel, refresh, 1);
   switch (editor->state.current) {
-  case 5:
-  case 6:
-  case 7:
-  case 15:
-  case 16:
-  case 18:
-  case 19:
-  case 20:
-  case 25:
-  case 32:
-  case 33:
-  case 41:
-  case 42:
-  case 43:
-  case 50:
-  case 57:
+  case EDITOR_START_PLACE_KIND:
+  case EDITOR_START_POINT_OR_AREA:
+  case EDITOR_START_OVERLAP:
+  case EDITOR_TAP_TARGET:
+  case EDITOR_TIME_KIND:
+  case EDITOR_CONTACT_KIND:
+  case EDITOR_TOUCH_SHAPE:
+  case EDITOR_OVERLAP_SHAPE:
+  case EDITOR_ART_TEST:
+  case EDITOR_GO_START_KIND:
+  case EDITOR_GO_START_POINT_OR_OBJECT:
+  case EDITOR_JUMP_KIND:
+  case EDITOR_JUMP_POINT_OR_AREA:
+  case EDITOR_JUMP_OVERLAP:
+  case EDITOR_ROAM_OVERLAP:
+  case EDITOR_ART_ACTION:
     ShowRuleTextPage(editor);
     break;
-  case 37:
+  case EDITOR_GO_DIRECTION_KIND:
     ShowExamplePage(editor);
     break;
-  case 24:
-  case 56:
-  case 67:
+  case EDITOR_SWITCH_TEST:
+  case EDITOR_SWITCH_ACTION:
+  case EDITOR_WIN_SWITCH_TEST:
     ShowSwitchPreviewPage(editor);
     break;
   }
   switch (editor->state.current) {
-  case 5:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140098));
+  case EDITOR_START_PLACE_KIND:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140098));
     break;
-  case 6:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140091));
+  case EDITOR_START_POINT_OR_AREA:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140091));
     break;
-  case 7:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140094));
+  case EDITOR_START_OVERLAP:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140094));
     break;
-  case 15:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140088));
+  case EDITOR_TAP_TARGET:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140088));
     break;
-  case 16:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140087));
+  case EDITOR_TIME_KIND:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140087));
     break;
-  case 18:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140080));
+  case EDITOR_CONTACT_KIND:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140080));
     break;
-  case 19:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007E));
+  case EDITOR_TOUCH_SHAPE:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007E));
     break;
-  case 20:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007F));
+  case EDITOR_OVERLAP_SHAPE:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007F));
     break;
-  case 24:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140083));
+  case EDITOR_SWITCH_TEST:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140083));
     break;
-  case 25:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007B));
+  case EDITOR_ART_TEST:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007B));
     break;
-  case 32:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14006F));
+  case EDITOR_GO_START_KIND:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14006F));
     break;
-  case 33:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14006E));
+  case EDITOR_GO_START_POINT_OR_OBJECT:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14006E));
     break;
-  case 37:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140069));
+  case EDITOR_GO_DIRECTION_KIND:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140069));
     break;
-  case 41:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140066));
+  case EDITOR_JUMP_KIND:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140066));
     break;
-  case 42:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140060));
+  case EDITOR_JUMP_POINT_OR_AREA:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140060));
     break;
-  case 43:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140063));
+  case EDITOR_JUMP_OVERLAP:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140063));
     break;
-  case 50:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140071));
+  case EDITOR_ROAM_OVERLAP:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140071));
     break;
-  case 56:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140077));
+  case EDITOR_SWITCH_ACTION:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140077));
     break;
-  case 57:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14005B));
+  case EDITOR_ART_ACTION:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14005B));
     break;
-  case 67:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14009B));
+  case EDITOR_WIN_SWITCH_TEST:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14009B));
     break;
   }
   ResetEditorPanelControlVisibility(editor);

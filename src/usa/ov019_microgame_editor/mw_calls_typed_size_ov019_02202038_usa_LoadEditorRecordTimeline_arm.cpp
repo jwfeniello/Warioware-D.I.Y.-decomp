@@ -3,14 +3,17 @@
 #define SetControlVisibility target_0200ea20
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
 #define ClampInt_021e93b8 target_021e93b8
+#define DrawEditedRuleText target_021f1b0c
 #define gMessageBank target_021a2760
 #define gEditLock target_021a2c24
 #define GetMessageString target_0200c3cc
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define LoadEditorTimelineTilemapA_021f82e4 target_021f82e4
 #define SetEntryAnimation target_02011960
 #define LoadEditorTimelineTilemapB_021f8378 target_021f8378
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define DrawWinGroupText target_021f33e4
+#define QueueTileLayerUpload target_020168f8
+#define SlideEditorListPanels target_021fbc8c
 #define ShowSlidingEditorControl_022033b4 target_022033b4
 /* NAMES END */
 typedef unsigned char u8;
@@ -31,18 +34,18 @@ extern int gEditLock;  /* edit permission: 1 nothing may be edited */
 int GetMessageString(u8 *, int);
 int SetControlVisibility(EditorControl *, int);
 int SetEntryAnimation(EditorControl *, int, int);
-int GetSpriteTileOffsetForEngine(u8 *tileGraphic);
+int QueueTileLayerUpload(u8 *tileGraphic);
 /* Probably CountRuleConditions (renames file). */
 int target_0202dde8(SavedRule *);
-int DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text);
+int DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text);
 int ClampInt_021e93b8(int *value, int low, int high);
 /* Probably draw the rows of the rule-item list / the win-condition list. */
-int target_021f1b0c(MicrogameEditor *, int, int rows, int);
-int target_021f33e4(MicrogameEditor *, int, int rows, int);
+int DrawEditedRuleText(MicrogameEditor *, int, int rows, int);
+int DrawWinGroupText(MicrogameEditor *, int, int rows, int);
 int LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int row, int rows);
 int LoadEditorTimelineTilemapA_021f82e4(MicrogameEditor *);
 int LoadEditorTimelineTilemapB_021f8378(MicrogameEditor *);
-int target_021fbc8c(MicrogameEditor *, int, int);
+int SlideEditorListPanels(MicrogameEditor *, int, int);
 int ShowSlidingEditorControl_022033b4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal);
 /* Probably IsRuleItemLocked / IsWinConditionsLocked (renames file). */
 int target_02206510(MicrogameEditor *, int object, int rule, int item);
@@ -100,20 +103,20 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       (s16)editor->savedArea[3];
   titleState = editor->state.current;
   switch (titleState) {
-  case 12:
-    DrawEditorPromptBackground(editor, editor->images[1],
+  case EDITOR_START_CONFIRM:
+    DrawPromptTextLayer(editor, editor->images[1],
                     GetMessageString(&gMessageBank, 0x14008E));
     break;
   case EDITOR_EDIT_CONDITION:
-    DrawEditorPromptBackground(editor, editor->images[1],
+    DrawPromptTextLayer(editor, editor->images[1],
                     GetMessageString(&gMessageBank, 0x140079));
     break;
   case EDITOR_EDIT_ACTION:
-    DrawEditorPromptBackground(editor, editor->images[1],
+    DrawPromptTextLayer(editor, editor->images[1],
                     GetMessageString(&gMessageBank, 0x140058));
     break;
   case EDITOR_EDIT_WIN_CONDITION:
-    DrawEditorPromptBackground(editor, editor->images[1],
+    DrawPromptTextLayer(editor, editor->images[1],
                     GetMessageString(&gMessageBank, 0x140099));
     break;
   }
@@ -132,7 +135,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
   editor->TOOLBAR(17).y = layoutY17;
   toolbarState = editor->state.current;
   switch (toolbarState) {
-  case 12:
+  case EDITOR_START_CONFIRM:
     ((Flag *)&editor->TOOLBAR(15).inputFlags)->enabled = 1;
     ((Flag *)&editor->TOOLBAR(16).inputFlags)->enabled = 1;
     ruleEditable = gEditLock != EDIT_SESSION_LOCKED;
@@ -217,8 +220,8 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
   }
   listState = editor->state.current;
   switch (listState) {
-  case 12:
-    target_021f1b0c(editor, 0, LIST_ROWS, 0);
+  case EDITOR_START_CONFIRM:
+    DrawEditedRuleText(editor, 0, LIST_ROWS, 0);
     LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1,
                     editor->listScroll,
                     LIST_ROWS);
@@ -230,7 +233,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       goto fullConditionList;
     }
     if ((s32)editor->conditionIndex < 5) {
-      target_021f1b0c(editor, 0, SHORT_LIST_ROWS, 0);
+      DrawEditedRuleText(editor, 0, SHORT_LIST_ROWS, 0);
       editor->listScroll =
           (s32)((editor->conditionIndex * 3) - 5);
       ClampInt_021e93b8(&editor->listScroll, 0,
@@ -241,7 +244,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       LoadEditorTimelineTilemapB_021f8378(editor);
     } else {
     fullConditionList:
-      target_021f1b0c(editor, 0, LIST_ROWS, 0);
+      DrawEditedRuleText(editor, 0, LIST_ROWS, 0);
       editor->listScroll =
           (s32)((editor->conditionIndex * 3) - 8);
       ClampInt_021e93b8(&editor->listScroll, 0,
@@ -259,7 +262,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       goto fullActionList;
     }
     if ((s32)editor->actionIndex < 5) {
-      target_021f1b0c(editor, 0, SHORT_LIST_ROWS, 0);
+      DrawEditedRuleText(editor, 0, SHORT_LIST_ROWS, 0);
       editor->listScroll =
           (s32)((editor->actionIndex +
                  target_0202dde8(&editor->editingRule)) *
@@ -272,7 +275,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       LoadEditorTimelineTilemapB_021f8378(editor);
     } else {
     fullActionList:
-      target_021f1b0c(editor, 0, LIST_ROWS, 0);
+      DrawEditedRuleText(editor, 0, LIST_ROWS, 0);
       editor->listScroll =
           (s32)(((editor->actionIndex +
                   target_0202dde8(&editor->editingRule)) *
@@ -293,7 +296,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       goto fullWinConditionList;
     }
     if ((s32)editor->conditionIndex < 5) {
-      target_021f33e4(editor, 0, SHORT_LIST_ROWS, 0);
+      DrawWinGroupText(editor, 0, SHORT_LIST_ROWS, 0);
       editor->listScroll =
           (s32)((editor->conditionIndex + 1) * 3);
       ClampInt_021e93b8(&editor->listScroll, 0,
@@ -304,7 +307,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       LoadEditorTimelineTilemapB_021f8378(editor);
     } else {
     fullWinConditionList:
-      target_021f33e4(editor, 0, LIST_ROWS, 0);
+      DrawWinGroupText(editor, 0, LIST_ROWS, 0);
       editor->listScroll =
           (s32)(editor->conditionIndex * 3);
       ClampInt_021e93b8(&editor->listScroll, 0,
@@ -321,7 +324,7 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
       (s32)editor->listScroll;
   markerState = editor->state.current;
   switch (markerState) {
-  case 12:
+  case EDITOR_START_CONFIRM:
     SetControlVisibility(&editor->ROW_MARKER_A, 1);
     editor->ROW_MARKER_A.originY =
         (s16)((((editor->actionIndex - 1) *
@@ -364,6 +367,6 @@ extern "C" void OpenEditorSetupConfirmation(MicrogameEditor *editor, s32 refresh
     break;
   }
   ShowSlidingEditorControl_022033b4(editor, &editor->confirmPanel, refresh, 1);
-  GetSpriteTileOffsetForEngine(editor->tileGraphics[1]);
-  target_021fbc8c(editor, 0, 0);
+  QueueTileLayerUpload(editor->tileGraphics[1]);
+  SlideEditorListPanels(editor, 0, 0);
 }

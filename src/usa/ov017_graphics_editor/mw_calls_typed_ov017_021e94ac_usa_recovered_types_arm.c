@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyGraphicsListSelection ov017_021e94ac_usa_recovered_types
 #define gGraphicsEditTarget target_021a2c94
@@ -14,6 +13,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define AnimatePromptText target_0203956c
 #define gGraphicsEditColor target_021a2b78
+#define gTypeInfoCDisplayObject target_020c0544
 #define CountUtf8Characters target_02001174
 #define _s32_div_f target_020b3f68
 #define SetEntryAnimation target_02011960
@@ -33,7 +33,7 @@ typedef signed char s8;
 #define PAGE_ITEMS 11
 
 extern s16 gGraphicsEditColor;   /* the drawing colour */
-extern s32 target_020c0544;   /* RTTI descriptors for DynamicCast */
+extern s32 gTypeInfoCDisplayObject;   /* RTTI descriptors for DynamicCast */
 extern s32 target_020c0588;
 extern s32 gMessageBank;
 extern u32 gGraphicsColorPage;   /* page of the drawing colour */
@@ -184,7 +184,7 @@ void ApplyGraphicsListSelection(GraphicsEditor *editor, void *button) {
         break;
     }
     if (widget != NULL) {
-        widget = (void *) DynamicCast(widget, &target_020c0544, &target_020c0588, -1);
+        widget = (void *) DynamicCast(widget, &gTypeInfoCDisplayObject, &target_020c0588, -1);
     }
     if (widget == NULL) {
         return;

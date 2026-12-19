@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseListScrollHandle ov004_021e7c28_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SnapListScroll target_021e6478
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +13,7 @@ typedef signed char s8;
 
 void PlaySoundEffect(void *, s32);
 void StopSoundHandle_02005be0(void *, s32);
-void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void SnapListScroll(void *);
 
 /* Sound played on base.sounds[0] when the scroll handle is let go. */
@@ -38,7 +37,7 @@ void ReleaseListScrollHandle(CompanyScene *scene, MenuSprite *handle) {
     i = LIST_BAR_FIRST;
     do {
         fifth = 0;
-        ActivateButtonAndPlaySound(scene, &scene->listSprites[i], scene->barAnimation, 0, fifth);
+        ShowButtonStateAndPlaySound(scene, &scene->listSprites[i], scene->barAnimation, 0, fifth);
         i += 1;
     } while (i <= LIST_BAR_LAST);
     SnapListScroll(scene);

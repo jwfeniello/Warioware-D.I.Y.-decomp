@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenAnimationSpeedPrompt ov017_021eaf64_usa_OpenGraphicsPrompt
 #define GetObjectArtRate target_020310a4
+#define gPaintScreenCallbacks target_02202600
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define gSaveManagerHigh target_021cad24
@@ -11,14 +12,14 @@
 #define PlaySoundEffect target_02005ba4
 #define SetPromptLayout target_02038880
 #define ShowPromptPair target_0203812c
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define SetAnimationSpeedIcon target_021f4334
 #define StopSoundHandle_02005be0 target_02005be0
 #define PlaySoundOnce target_02005bbc
 #define ClosePromptAndRestoreState target_021eca38
 #define IsGraphicsEditLocked target_021f5f7c
 #define AnimatePromptTextFromTable target_02037cf8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 
 #include "generated/ov017_graphics_tool.h"
@@ -37,7 +38,7 @@ void SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int), PlaySoundE
                     int, int, int, int, int, int),
     ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord),
-    SetControlPositionAndRefresh(GraphicsWidget *, short, short), SetAnimationSpeedIcon(GraphicsEditor *),
+    PlaceDisplayObject(GraphicsWidget *, short, short), SetAnimationSpeedIcon(GraphicsEditor *),
     StopSoundHandle_02005be0(GraphicsSound *, int), PlaySoundOnce(GraphicsSound *, short),
     ClosePromptAndRestoreState(GraphicsEditor *);
 }
@@ -48,7 +49,7 @@ void SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int), PlaySoundE
  * speed * 3 + 1), keeps the animation's speed (GetObjectArtRate) in
  * subPanelToggle and opens the speed prompt (message 0xE0013, speedList)
  * with the callbacks ShowGraphicsToolPrompt (entry 43),
- * CommitGraphicsFrameAndShowPrompt (42) and StopSoundHandle_021f51c8 (41).
+ * CancelAnimationSpeed (42) and StopSoundHandle_021f51c8 (41).
  * The cursor goes onto the current speed's button, the speed icon is
  * updated and that button's sound is started on toolSound. */
 extern "C" void OpenAnimationSpeedPrompt(GraphicsEditor *editor, GraphicsWidget *control) {
@@ -61,22 +62,22 @@ extern "C" void OpenAnimationSpeedPrompt(GraphicsEditor *editor, GraphicsWidget 
   }
   int speed = GetObjectArtRate(gSaveManagerHigh.game,
                                   gGraphicsEditObject, gGraphicsEditAnimation);
-  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, speed * 3 + 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, speed * 3 + 1, 0);
   SetWidgetTextFromTable(editor, &editor->speedWidgets[speed], 0);
   editor->subPanelToggle = speed;
   SetPromptLayout(editor, 6, 4, 20, 16, 7, 6, 18, 2, &editor->tilemaps[9],
                   GetMessageString(gMessageBank, 0xe0013), 512, 0, 1, 2, 11,
                   12);
   MemberCallbackRecord showPrompt, commit, stopSound;
-  stopSound = target_02202600[41];
+  stopSound = gPaintScreenCallbacks[41];
   stopSound.encodedThisAdjustment -= 112;
-  commit = target_02202600[42];
+  commit = gPaintScreenCallbacks[42];
   commit.encodedThisAdjustment -= 112;
-  showPrompt = target_02202600[43];
+  showPrompt = gPaintScreenCallbacks[43];
   showPrompt.encodedThisAdjustment -= 112;
   ShowPromptPair(editor, &editor->speedList, showPrompt, commit, gNoCallback, stopSound);
   ClosePromptAndRestoreState(editor);
-  SetControlPositionAndRefresh(&editor->speedWidgets[SPEED_CURSOR],
+  PlaceDisplayObject(&editor->speedWidgets[SPEED_CURSOR],
                   editor->speedWidgets[speed].x,
                   editor->speedWidgets[speed].y);
   SetAnimationSpeedIcon(editor);

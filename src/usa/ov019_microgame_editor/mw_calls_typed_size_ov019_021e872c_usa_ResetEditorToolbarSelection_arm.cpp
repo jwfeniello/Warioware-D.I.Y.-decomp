@@ -3,11 +3,12 @@
 #define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define FillTilemapRange target_02008e20
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gBgLayers target_021a0ad0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ReleaseImageBuffer target_01ff8364
 #define RebuildEditorObjectDrawList target_021fcaf0
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
@@ -25,11 +26,11 @@ struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" {
-extern Action target_0220b5e0[];   /* the editor's member callbacks */
+extern Action gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 extern u8 gBgLayers[], target_021a0b0c[];  /* main-screen tile layers */
-void ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int), ReleaseImageBuffer(void *),
+void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int), ReleaseImageBuffer(void *),
     RebuildEditorObjectDrawList(MicrogameEditor *), SetControlVisibility(void *, int),
-    MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int), SetMotionReverse(void *, int),
+    MoveDisplayObjectTo(void *, int, int, int, int), SetMotionReverse(void *, int),
     FillTilemapRange(u8 *, int);
 }
 
@@ -44,7 +45,7 @@ void ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int), Relea
  * layers. */
 extern "C" void CloseEditorObjectOrder(MicrogameEditor *editor,
                                             EditorControl *pressed) {
-  ActivateButtonAndPlaySound(editor, pressed, 0, 1, 0);
+  ShowButtonStateAndPlaySound(editor, pressed, 0, 1, 0);
   for (int i = 0; i < EDITOR_OBJECTS; ++i)
     ReleaseImageBuffer(editor->objectImages[i]);
   RebuildEditorObjectDrawList(editor);
@@ -52,8 +53,8 @@ extern "C" void CloseEditorObjectOrder(MicrogameEditor *editor,
   editor->chosenObject = -1;
   editor->control.flags |= CONTROL_BUSY;
   SetControlVisibility(&editor->panel21678, 0);
-  MoveWidgetToAbsolutePositionAlt(&editor->panel21678, 0, 0, 8, 4);
-  *(Callback *)&editor->panel21678.onFinish = static_cast<Callback>(target_0220b5e0[100]);
+  MoveDisplayObjectTo(&editor->panel21678, 0, 0, 8, 4);
+  *(Callback *)&editor->panel21678.onFinish = static_cast<Callback>(gMicrogameEditorCallbacks[100]);
   SetControlVisibility(&editor->panel22F28, 0);
   SetMotionReverse(&editor->sceneControlC84, 0);
   if (pressed == &editor->controls2AC8[28])

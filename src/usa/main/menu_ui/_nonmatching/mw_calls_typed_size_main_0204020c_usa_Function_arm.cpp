@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CancelShelfLoad main_0204020c_usa_Function
 #define gShelfHandlers target_020c1bf4
 #define gSaveManager target_021a2d24
 #define CancelPendingSaveOperation target_0202c010
@@ -13,7 +14,7 @@ extern u8 gShelfHandlers[];
 extern u8 gSaveManager[];
 void CancelPendingSaveOperation(void *);
 
-int main_0204020c_usa_Function(u8 *obj) {
+int CancelShelfLoad(u8 *obj) {
   u8 *o = obj + 0x8000;
   u32 lo = U32(o, 0x938);
   u32 hi = U32(o, 0x93c);

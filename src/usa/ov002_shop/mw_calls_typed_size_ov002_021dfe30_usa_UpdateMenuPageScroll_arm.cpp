@@ -3,11 +3,11 @@
 #define HideLayerForZoom target_021eb3c0
 #define gTutorialScript target_021cc990
 #define IsTutorialScriptDone target_02034e88
-#define UpdateSceneLayerScroll target_02038cf0
+#define UpdateHelpTextAhead target_02038cf0
 #define UpdatePreviewMusic target_021ec888
 #define UpdateMessageWindow target_020437b0
 #define UpdatePromptPaletteCycle target_020378f8
-#define UpdateScrollWithSpeedButton target_02038d04
+#define ScrollHelpTextWithShoulderKeys target_02038d04
 #define SetControlVisibility target_0200ea20
 #define SetMenuZoomScale target_021eb3fc
 /* NAMES END */
@@ -29,8 +29,8 @@ struct ControlVirtuals {
 extern "C" {
 extern u8 gTutorialScript[];  /* the tutorial script state */
 int IsTutorialScriptDone(u8 *);
-void UpdateSceneLayerScroll(ShopScene *), UpdatePreviewMusic(ShopScene *), UpdateMessageWindow(u8 *),
-    UpdatePromptPaletteCycle(ShopScene *, int, int), UpdateScrollWithSpeedButton(ShopScene *),
+void UpdateHelpTextAhead(ShopScene *), UpdatePreviewMusic(ShopScene *), UpdateMessageWindow(u8 *),
+    UpdatePromptPaletteCycle(ShopScene *, int, int), ScrollHelpTextWithShoulderKeys(ShopScene *),
     SetControlVisibility(MenuSprite *, int), SetMenuZoomScale(ShopScene *), HideLayerForZoom(ShopScene *);
 }
 /* Bit 0 of the byte at +0x2C of a sprite (inside its motion). */
@@ -47,14 +47,14 @@ struct MotionState {
  * is found through the vtable (offset at vtable[-3]), as C++ does. */
 extern "C" void UpdateShopFrame(ShopScene *scene) {
   u8 *s = (u8 *)scene;
-  UpdateSceneLayerScroll(scene);
+  UpdateHelpTextAhead(scene);
   if (scene->musicPlaying)
     UpdatePreviewMusic(scene);
   UpdateMessageWindow(scene->base.messageWindow);
   ((ControlVirtuals *)&scene->base.control)->update(*(int *)(s + (*(int **)s)[-3] + 28));
   UpdatePromptPaletteCycle(scene, 16, *(int *)(s + (*(int **)s)[-3] + 28));
   if (*(int *)(scene->base.helpText + 0x40)) /* SceneBase + 0x2324 */
-    UpdateScrollWithSpeedButton(scene);
+    ScrollHelpTextWithShoulderKeys(scene);
   if (!IsTutorialScriptDone(gTutorialScript) &&
       !((MotionState *)((u8 *)&scene->sprites17900[0] + 0x2c))->active)
     SetControlVisibility(&scene->sprites17900[1],

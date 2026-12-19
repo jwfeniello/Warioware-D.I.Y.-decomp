@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SkipExceptionRecordHeader main_020b6788_usa_m2c_sweep_sp2p4_byte
 #define DecodeUnsignedNumber target_020b4a08

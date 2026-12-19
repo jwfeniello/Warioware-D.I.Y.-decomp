@@ -5,20 +5,20 @@
 #define SetMotionReverse target_0200ee2c
 #define ShowKeyboardRandomButton target_0203cd4c
 #define SetKeyboardText target_0203b350
-#define DrawEditorPromptBackground target_02038ca0
-#define CloseControlIfOpen target_0200e4a4
+#define DrawPromptTextLayer target_02038ca0
+#define JumpObjectMotionForward target_0200e4a4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 #define gSaveManagerHigh target_021cad24
 #define GetObjectName target_02030f94
-#define ClearTextFieldTerminator target_020315e4
+#define GetGameCommand target_020315e4
 #define ResetKeyboardResult target_0203b330
 #define PickRandomMessageFromBank29 target_0203a4c8
 #define LoadEditorTextFieldTilemap target_021e7ae0
 #define IsMicrogameObjectNameTaken target_0203187c
 #define GetKeyboardResult target_0203b55c
 #define DrawCommandText target_021e74ec
-#define ApplyTextFieldBuffer target_02037518
+#define DrawWorkCreationTitle target_02037518
 #define DrawMakerGameTitle target_021e7594
 #define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
@@ -30,16 +30,16 @@ extern int gMakerArtItem;
 extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord gMakerCallbacks[];
 int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
-u8 *GetObjectName(u8 *, int), *ClearTextFieldTerminator(u8 *);
+u8 *GetObjectName(u8 *, int), *GetGameCommand(u8 *);
 void GetKeyboardResult(u8 *, u8 *, int), DrawCommandText(u8 *),
-    ApplyTextFieldBuffer(u8 *), DrawMakerGameTitle(u8 *), StartMotionDelay(u8 *, int),
+    DrawWorkCreationTitle(u8 *), DrawMakerGameTitle(u8 *), StartMotionDelay(u8 *, int),
     SetMotionReverse(u8 *, int), PlaySoundEffect(u8 *, int),
     ResetKeyboardResult(u8 *);
 }
 extern "C" {
 void LoadKeyboard(u8 *, int, int, int, int), ShowKeyboardRandomButton(u8 *, int),
-    SetKeyboardText(u8 *, u8 *), DrawEditorPromptBackground(u8 *, u8 *, int),
-    SetControlVisibility(u8 *, int), PickRandomMessageFromBank29(), CloseControlIfOpen(u8 *),
+    SetKeyboardText(u8 *, u8 *), DrawPromptTextLayer(u8 *, u8 *, int),
+    SetControlVisibility(u8 *, int), PickRandomMessageFromBank29(), JumpObjectMotionForward(u8 *),
     LoadEditorTextFieldTilemap(u8 *);
 }
 
@@ -75,7 +75,7 @@ extern "C" void OpenEditorTextField(MicrogameMaker *scene) {
     ShowKeyboardRandomButton((u8 *)&scene->textEditor, 0);
     SetKeyboardText((u8 *)&scene->textEditor,
                     GetObjectName(GAME, gMakerArtItem - 1));
-    DrawEditorPromptBackground((u8 *)scene, (u8 *)&scene->promptImage, GetMessageString(gMessageBank, MAKER_MSG_OBJECT_NAME));
+    DrawPromptTextLayer((u8 *)scene, (u8 *)&scene->promptImage, GetMessageString(gMessageBank, MAKER_MSG_OBJECT_NAME));
     break;
   }
   case MAKER_TAB_ASSEMBLY: {
@@ -84,8 +84,8 @@ extern "C" void OpenEditorTextField(MicrogameMaker *scene) {
     scene->textEditor.allowBlank = 1;
     ShowKeyboardRandomButton((u8 *)&scene->textEditor, 0);
     SetKeyboardText((u8 *)&scene->textEditor,
-                    ClearTextFieldTerminator(GAME));
-    DrawEditorPromptBackground((u8 *)scene, (u8 *)&scene->promptImage, GetMessageString(gMessageBank, MAKER_MSG_COMMAND));
+                    GetGameCommand(GAME));
+    DrawPromptTextLayer((u8 *)scene, (u8 *)&scene->promptImage, GetMessageString(gMessageBank, MAKER_MSG_COMMAND));
     break;
   }
   case MAKER_TAB_INFO: {
@@ -96,7 +96,7 @@ extern "C" void OpenEditorTextField(MicrogameMaker *scene) {
     u8 *data = GAME;
     data[INFO_TEXT_END] = 0;
     SetKeyboardText((u8 *)&scene->textEditor, data + INFO_TEXT);
-    DrawEditorPromptBackground((u8 *)scene, (u8 *)&scene->promptImage, GetMessageString(gMessageBank, MAKER_MSG_GAME_TITLE));
+    DrawPromptTextLayer((u8 *)scene, (u8 *)&scene->promptImage, GetMessageString(gMessageBank, MAKER_MSG_GAME_TITLE));
     break;
   }
   }
@@ -111,9 +111,9 @@ extern "C" void OpenEditorTextField(MicrogameMaker *scene) {
   cb2.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
   *(MemberCallbackRecord *)&scene->textEditor.onChange = cb2;
   *(void (**)())&scene->textEditor.randomText = PickRandomMessageFromBank29;
-  CloseControlIfOpen((u8 *)&scene->textEditor.okButton);
-  CloseControlIfOpen((u8 *)&scene->textEditor.cancelButton);
-  CloseControlIfOpen((u8 *)&scene->textEditor.randomButton);
+  JumpObjectMotionForward((u8 *)&scene->textEditor.okButton);
+  JumpObjectMotionForward((u8 *)&scene->textEditor.cancelButton);
+  JumpObjectMotionForward((u8 *)&scene->textEditor.randomButton);
   SetMotionReverse((u8 *)&scene->textEditor.okButton, 1);
   SetMotionReverse((u8 *)&scene->textEditor.cancelButton, 1);
   SetMotionReverse((u8 *)&scene->textEditor.randomButton, 1);

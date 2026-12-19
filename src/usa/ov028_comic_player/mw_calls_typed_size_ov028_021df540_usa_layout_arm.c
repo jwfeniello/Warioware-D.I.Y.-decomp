@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawComicPanel ov028_021df540_usa_layout
 #define FillTilemapRange target_02008e20
 #define GetComicPanel target_02032274
-#define GetSpriteTileOffsetForEngine target_020168f8_a2
+#define QueueTileLayerUpload target_020168f8_a2
 #define MapTileLayerToBg target_020169b0_a7
 #define FillCanvas target_01ff8398
 #define DrawScaledTileMask target_01ff8f88
@@ -15,7 +14,7 @@
 #include "wwdiy/comic_player.h"
 
 int GetComicPanel(unsigned char *comic, int panel);
-void  GetSpriteTileOffsetForEngine(void *, int);
+void  QueueTileLayerUpload(void *, int);
 void  MapTileLayerToBg(void *, int, int, int, unsigned char, int, int);
 void FillCanvas(CanvasSurface *, int);
 void DrawScaledTileMask(CanvasSurface *, int, int, int, int);
@@ -42,7 +41,7 @@ void DrawComicPanel(ComicPlayer *scene) {
         SetTileLayer(&scene->preview, &scene->canvas, 0x17, 2);
         canvas = &scene->canvas;
         scene->preview.canvas = canvas;
-        GetSpriteTileOffsetForEngine(&scene->preview, (int) canvas);
+        QueueTileLayerUpload(&scene->preview, (int) canvas);
         MapTileLayerToBg(&scene->preview, 4, 4, 0, 1, 0, 0);
         DrawTiledWindow(gBgLayers, 3U, 3U, 0x1A, 0x12, scene->frameTilemap);
     }

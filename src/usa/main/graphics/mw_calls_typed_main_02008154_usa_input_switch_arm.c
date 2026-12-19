@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearGraphicsVram main_02008154_usa_input_switch
 #define GetGraphicsTileBase target_02008ac0
-#define FlushAndStartDmaCopy target_02002ac0
+#define FlushAndDmaFill32 target_02002ac0
 #define gDmaQueue target_020c88a4
 #define GetHeaderU16_02 target_02090efc
 #define GetHeaderU16_04 target_02090f0c
@@ -13,7 +12,7 @@
 
 /* A 32-bit DMA fill (the name says copy): queue, destination, value,
  * size, flush. */
-int FlushAndStartDmaCopy();
+int FlushAndDmaFill32();
 extern int gDmaQueue;
 int GetGraphicsTileBase();
 /* The SDK's VRAM bank queries (GX_GetBankForBG, GX_GetBankForOBJ,
@@ -147,7 +146,7 @@ void ClearGraphicsVram(int target)
 
       if (size != 0)
       {
-        FlushAndStartDmaCopy(&gDmaQueue, GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_BG(target)), 0, size, DMA_FLUSH);
+        FlushAndDmaFill32(&gDmaQueue, GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_BG(target)), 0, size, DMA_FLUSH);
       }
     }
     if (target & GRAPHICS_OBJ)
@@ -191,7 +190,7 @@ void ClearGraphicsVram(int target)
 
       if (objSize != 0)
       {
-        FlushAndStartDmaCopy(&gDmaQueue, GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_OBJ(target)), 0, objSize, DMA_FLUSH);
+        FlushAndDmaFill32(&gDmaQueue, GetGraphicsTileBase(GRAPHICS_ONLY_MAIN_OBJ(target)), 0, objSize, DMA_FLUSH);
       }
     }
   }
@@ -224,7 +223,7 @@ void ClearGraphicsVram(int target)
 
     if (subSize != 0)
     {
-      FlushAndStartDmaCopy(&gDmaQueue, GetGraphicsTileBase(GRAPHICS_ONLY_SUB_BG(target)), 0, subSize, DMA_FLUSH);
+      FlushAndDmaFill32(&gDmaQueue, GetGraphicsTileBase(GRAPHICS_ONLY_SUB_BG(target)), 0, subSize, DMA_FLUSH);
     }
   }
   if (!(target & GRAPHICS_OBJ))
@@ -252,5 +251,5 @@ void ClearGraphicsVram(int target)
   {
     return;
   }
-  FlushAndStartDmaCopy(&gDmaQueue, GetGraphicsTileBase(GRAPHICS_ONLY_SUB_OBJ(target)), 0, subObjSize, DMA_FLUSH);
+  FlushAndDmaFill32(&gDmaQueue, GetGraphicsTileBase(GRAPHICS_ONLY_SUB_OBJ(target)), 0, subObjSize, DMA_FLUSH);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshGraphicsEditorState ov017_021eca68_usa_m2c_consensus_sweep_sp2p4_byte
 #define SetGraphicsEditorControlsFlag target_021ec958
@@ -9,14 +8,13 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
-extern M2C_UNK gScreens;
+extern u8 gScreens[];
 /* The screen settings (ScreenSettings in wwdiy/microgame_play.h): [0] the
  * main and [1] the sub screen, 0x128 bytes each; +0x10 is a screen's
  * visible layers (DISPCNT bits 8-12). */
-#define SCREEN_SETTINGS_WORD(offset) (*(s32 *)((u8 *)&gScreens + (offset)))
+#define SCREEN_SETTINGS_WORD(offset) (*(s32 *)((u8 *)gScreens + (offset)))
 #define SCREEN_SETTINGS_SIZE 0x128
 #define SCREEN_LAYERS 0x10
 #define SCREEN_SETTINGS_114 0x114 /* a word of the main screen's settings; meaning unknown */

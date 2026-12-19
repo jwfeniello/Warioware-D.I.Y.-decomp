@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ScriptCmdWaitControl main_020486d4_usa_Function
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define GetInputStateByte810 target_020059d8
+#define IsTouchDown target_020059d8
 #define GetTouchHistoryEntry target_02005950
-#define GetScriptInputEvent target_0204cf50
+#define DetectSlotUse target_0204cf50
 #define JumpToScriptLabel target_02034f04
 #define SetControlVisibility target_0200ea20
 #define gTutorialScript target_021cc990
@@ -12,6 +13,7 @@
 #define IsButtonJustPressed target_020059e8
 #define IsButtonJustReleased target_02005a2c
 #define SetSpritePulse target_0200fab4
+#define gScriptOperands target_021cc99c
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -30,26 +32,26 @@ typedef int (*Fn3)(u8 *, int, int);
 
 extern "C" void ReadScriptBoolean(u8 *, u8 *, void *, int);
 extern "C" u8 *GetTouchPosition(void *);
-extern "C" int GetInputStateByte810(void *);
+extern "C" int IsTouchDown(void *);
 extern "C" int GetInputStateByte811(void *);
 extern "C" u8 *GetTouchHistoryEntry(void *, int);
 extern "C" int IsButtonJustPressed(void *, int);
 extern "C" int IsButtonJustReleased(void *, int);
-extern "C" int GetScriptInputEvent(u8 *, int, int, int, int, u8 *, u8 *, u8 *, int, int, int);
+extern "C" int DetectSlotUse(u8 *, int, int, int, int, u8 *, u8 *, u8 *, int, int, int);
 extern "C" void SetSpritePulse(u8 *, int, int);
 extern "C" void JumpToScriptLabel(void *, int, int);
 extern "C" void SetControlVisibility(u8 *, int);
-extern "C" u8 target_021cc99c[];
+extern "C" u8 gScriptOperands[];
 extern "C" u8 gTouchInput[];
 extern "C" u8 gTutorialScript[];
 
-extern "C" int main_020486d4_usa_Function(u8 *self) {
+extern "C" int ScriptCmdWaitControl(u8 *self) {
   self[0xd5] = 1;
   if (*(u8 *)(I32(self, 8) + 0x20) & 0x80)
     return 0;
   u8 flag43 = 0;
   u8 b42, b41, b40;
-  ReadScriptBoolean(self, &flag43, target_021cc99c, 0);
+  ReadScriptBoolean(self, &flag43, gScriptOperands, 0);
   int count = 0;
   int result = 0;
   int found = -1;
@@ -75,9 +77,9 @@ extern "C" int main_020486d4_usa_Function(u8 *self) {
       }
       int fpv = U16(GetTouchPosition(gTouchInput), 4) != 0;
       int sb = (*fl >> 5) & 1;
-      int a24 = GetInputStateByte810(gTouchInput);
+      int a24 = IsTouchDown(gTouchInput);
       int a0 = GetInputStateByte811(gTouchInput);
-      r = GetScriptInputEvent(self, fpv, s2c, a24, a0, &b42, &b41, &b40, sb == 0, (*fl >> 4) & 1, sb);
+      r = DetectSlotUse(self, fpv, s2c, a24, a0, &b42, &b41, &b40, sb == 0, (*fl >> 4) & 1, sb);
     } else {
       u32 n = I32(gTouchInput, 4) + 1;
       if (n > 0x78)
@@ -93,7 +95,7 @@ extern "C" int main_020486d4_usa_Function(u8 *self) {
         int fb = (*fl >> 5) & 1;
         int s1c = IsButtonJustPressed(gTouchInput, k);
         int a = IsButtonJustReleased(gTouchInput, k);
-        r = GetScriptInputEvent(self, s20, s28, s1c, a, &b42, &b41, &b40, fb == 0, (*fl >> 4) & 1, fb);
+        r = DetectSlotUse(self, s20, s28, s1c, a, &b42, &b41, &b40, fb == 0, (*fl >> 4) & 1, fb);
         if (r)
           break;
       }
@@ -117,7 +119,7 @@ extern "C" int main_020486d4_usa_Function(u8 *self) {
     result = 0;
     break;
   }
-  if (found == -1 && self[0xd6] != 0xff && GetInputStateByte810(gTouchInput)) {
+  if (found == -1 && self[0xd6] != 0xff && IsTouchDown(gTouchInput)) {
     SetControlVisibility(self, 0);
     int y = S16(GetTouchPosition(gTouchInput), 2);
     int x = S16(GetTouchPosition(gTouchInput), 0);

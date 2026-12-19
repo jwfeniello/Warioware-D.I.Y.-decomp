@@ -6,20 +6,21 @@
 #define FinishListAnimations target_021ea6d4
 #define gSaveManager target_021a2d24
 #define gSaveWorkBuffer target_021a5d24
-#define CallSceneManagerFunc0202c1a4 target_020402b8
+#define AbortShelfLoad target_020402b8
 #define SetViewDisplay target_021e66e0
 #define InitializeMenuSlotDisplay target_021e5b10
 #define SetMenuEntryAnimationState target_021eb1ec
 #define SetMenuPanelControlsVisibility target_021e751c
 #define SelectBoothOption target_021e7d4c
 #define SelectRankingBoothOption target_021e7f88
-#define ClearBuffer100 target_0202d760
-#define CommitSaveWithWorkerSync target_0202c25c
+#define ClearCreationHeader target_0202d760
+#define WriteSaveAndWait target_0202c25c
 #define SetUpShelfView target_021e97e8
 #define OpenStageMenu target_021e907c
 #define OpenSalesRanking target_021e812c
 #define SetSceneTransitionMode target_021e8fe4
 #define StartDisplayFade target_02012198
+#define gTypeInfoCDisplayObject target_020c0544
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 #pragma always_inline on
@@ -27,7 +28,7 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 #include "wwdiy/shop.h"
 extern "C" {
 void *DynamicCast(void *, void *, void *, int);
-void CallSceneManagerFunc0202c1a4(void *);
+void AbortShelfLoad(void *);
 void SetViewDisplay(void *, int, int, int);
 void LoadViewBackgrounds(void *, int, int, int);
 void SetControlVisibility(void *, int);
@@ -37,8 +38,8 @@ void SetMenuPanelControlsVisibility(void *);
 void SelectBoothOption(void *, int, int);
 void SelectRankingBoothOption(void *, int, int);
 void FinishListAnimations(void *, void *);
-void ClearBuffer100(void *);
-void CommitSaveWithWorkerSync(void *);
+void ClearCreationHeader(void *);
+void WriteSaveAndWait(void *);
 void SetUpShelfView(void *, int, int);
 void OpenStageMenu(void *, int);
 void OpenSalesRanking(void *, int, int, int);
@@ -46,7 +47,7 @@ void SetSceneTransitionMode(void *, int);
 void StartDisplayFade(void *, int, int, int, int);
 /* RTTI descriptors for DynamicCast: the control base class and the fade's
  * class. */
-extern u8 target_020c0544[], target_020c0570[];
+extern u8 gTypeInfoCDisplayObject[], target_020c0570[];
 extern int gShopOption;
 /* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. */
 extern u8 gSaveWorkBuffer[];
@@ -59,7 +60,7 @@ extern u8 gShopSteps[];
 /* Work buffer 0; clearing its first 0x100 bytes (the creation header) is
  * written as an inline member that checks `this`, the shape the matched
  * code has. */
-struct WorkBuffer { void ClearHeader() { if (this) ClearBuffer100(this); } };
+struct WorkBuffer { void ClearHeader() { if (this) ClearCreationHeader(this); } };
 /* A callback copied as two words. */
 struct Pos { int x, y; };
 
@@ -83,8 +84,8 @@ struct Pos { int x, y; };
 extern "C" void EnterView(ShopScene *scene, void *control)
 {
     u8 *fade = (u8 *)control;
-    if (fade) fade = (u8 *)DynamicCast(fade, target_020c0544, target_020c0570, -1);
-    CallSceneManagerFunc0202c1a4(&scene->shelf);
+    if (fade) fade = (u8 *)DynamicCast(fade, gTypeInfoCDisplayObject, target_020c0570, -1);
+    AbortShelfLoad(&scene->shelf);
     if (!fade) return;
     u32 engines = ((SceneFade *)fade)->engines;
     int subScreen = (engines & GRAPHICS_SUB_ENGINE) ? 1 : 0;
@@ -116,7 +117,7 @@ extern "C" void EnterView(ShopScene *scene, void *control)
             ((WorkBuffer *)gSaveWorkBuffer)->ClearHeader();
             if (gShopEntryMode == 0 && gShopView == SHOP_VIEW_SHELF &&
                 gSaveManagerHigh[0xb08] != 0) /* SaveManager.dirty */
-                CommitSaveWithWorkerSync(gSaveManager);
+                WriteSaveAndWait(gSaveManager);
             break;
         case SHOP_VIEW_FOURTH_BOOTH:
             SelectRankingBoothOption(scene, gShopOption, 1);

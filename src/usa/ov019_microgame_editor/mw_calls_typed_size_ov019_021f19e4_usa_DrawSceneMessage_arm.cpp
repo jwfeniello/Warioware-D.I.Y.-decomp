@@ -10,7 +10,7 @@
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
 #define NNS_G2dCharCanvasInitForBG target_0208b098
-#define MeasureMessageGlyph target_0200b7d4
+#define HandleHelpTextColorTag target_0200b7d4
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define NNSi_G2dTextCanvasDrawTaggedText target_0208b9cc
@@ -38,7 +38,7 @@ void InitTextStringBuffer(Message *), FreeTextStringBuffer(Message *),
     BuildTextPrefix(Message *, const char *, int);
 void InitCanvasSurface(u8 *, int, int), FillCanvas(u8 *, int);
 void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int);
-extern u8 MeasureMessageGlyph[], gMessageBank[];
+extern u8 HandleHelpTextColorTag[], gMessageBank[];
 const char *GetMessageString(u8 *, int);
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, u8 *, void *,
                      Direction);
@@ -69,7 +69,7 @@ extern "C" void DrawEditorExampleCaption(MicrogameEditor *editor, int count) {
         GetMessageString(gMessageBank, EXAMPLE_CAPTIONS + editor->example),
         count);
     const char *text = msg.text;
-    NNSi_G2dTextCanvasDrawTaggedText(&canvas, 2, 1, 2, text, MeasureMessageGlyph, 0,
+    NNSi_G2dTextCanvasDrawTaggedText(&canvas, 2, 1, 2, text, HandleHelpTextColorTag, 0,
                     NNSi_G2dGetTextDirection(canvas.font));
   }
   QueueCanvasToVram(editor->images2848[1], CAPTION_VRAM, CAPTION_VRAM_OFFSET);

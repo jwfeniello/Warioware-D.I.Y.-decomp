@@ -6,7 +6,7 @@
 #define GetRankingEntry target_021eb42c
 #define IsMenuRecordValid target_021eb548
 #define SetMotionReverse target_0200ee2c
-#define SortMenuEntriesByScore target_021eb5e4
+#define RankShopSales target_021eb5e4
 #define BuildTopFiveMenuEntries target_021eba74
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNS_G2dTextCanvasInit target_0203734c
@@ -20,7 +20,7 @@ extern "C" {
 void SetControlVisibility(void *, int);
 void SetMotionReverse(void *, int);
 int LoadRankingNames(void *);
-void SortMenuEntriesByScore(void *, int, int);
+void RankShopSales(void *, int, int);
 void BuildTopFiveMenuEntries(void *, int, int);
 u8 *GetRankingEntry(void *, int, int, int);
 int IsMenuRecordValid(void *, void *);
@@ -65,7 +65,7 @@ extern "C" void ShowTopFiveSales(ShopScene *scene)
     *(V *)&scene->list275C.step = v;
     for (;;) {
         if (!LoadRankingNames(scene)) break;
-        SortMenuEntriesByScore(scene, 0, 0);
+        RankShopSales(scene, 0, 0);
     }
     BuildTopFiveMenuEntries(scene, 0, 0);
     u32 rank = 0;

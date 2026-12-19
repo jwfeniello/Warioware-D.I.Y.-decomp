@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadTutorialFile main_02034a4c_usa_table_scans
 #define LoadFile target_02001304_a2
-#define LoadTwoResources target_0200136c_a1
+#define SetRomDirectory target_0200136c_a1
 #define FreeHeapLocked target_0200274c_a1
 #define gTutorialFileNames target_020b7d94
 /* NAMES END */
@@ -11,7 +10,7 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern s32 LoadFile(s32, s32);
-extern s32 LoadTwoResources(s32);
+extern s32 SetRomDirectory(s32);
 extern s32 FreeHeapLocked(s32);
 /* data_020b7d94: the names of the tutorial files, "TutG1_1.E" ... */
 extern const char *gTutorialFileNames[];
@@ -31,7 +30,7 @@ void LoadTutorialFile(TutorialScript *script)
     FreeHeapLocked((int)script->commands);
     script->commands = (void *)0x0;
   }
-  LoadTwoResources(((u32)target_020c1474));
+  SetRomDirectory(((u32)target_020c1474));
   commands = (void *)LoadFile((s32)gTutorialFileNames[script->file], 0);
   script->commands = commands;
   script->count = 0;

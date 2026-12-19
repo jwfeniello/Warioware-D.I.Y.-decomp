@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateLessonButtons ov004_021e4f64_usa_m2c_sweep_sp2p4_byte
 #define ClearMotion target_0200d814
 #define SetMotionOffset target_0200e560
-#define PushControlAnimationKeyframe target_0200d840
+#define SetMotionHop target_0200d840
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,7 +10,7 @@ typedef int s32;
 
 /* Declared without parameters, as the matched code was built. */
 void ClearMotion();
-void PushControlAnimationKeyframe();
+void SetMotionHop();
 void SetMotionOffset();
 
 /* Animates the selected game lesson's button (keyframe 3) and stops the
@@ -19,7 +18,7 @@ void SetMotionOffset();
 void AnimateLessonButtons(CompanyScene *scene, s32 lesson) {
     switch (lesson) {
     case 0:
-        PushControlAnimationKeyframe(scene->lessonSprites[COMPANY_LESSON_BUTTON + 0].motion, 3);
+        SetMotionHop(scene->lessonSprites[COMPANY_LESSON_BUTTON + 0].motion, 3);
         ClearMotion(scene->lessonSprites[COMPANY_LESSON_BUTTON + 1].motion);
         SetMotionOffset(&scene->lessonSprites[COMPANY_LESSON_BUTTON + 1], 0, 0);
         ClearMotion(scene->lessonSprites[COMPANY_LESSON_BUTTON + 2].motion);
@@ -28,7 +27,7 @@ void AnimateLessonButtons(CompanyScene *scene, s32 lesson) {
     case 1:
         ClearMotion(scene->lessonSprites[COMPANY_LESSON_BUTTON + 0].motion);
         SetMotionOffset(&scene->lessonSprites[COMPANY_LESSON_BUTTON + 0], 0, 0);
-        PushControlAnimationKeyframe(scene->lessonSprites[COMPANY_LESSON_BUTTON + 1].motion, 3);
+        SetMotionHop(scene->lessonSprites[COMPANY_LESSON_BUTTON + 1].motion, 3);
         ClearMotion(scene->lessonSprites[COMPANY_LESSON_BUTTON + 2].motion);
         SetMotionOffset(&scene->lessonSprites[COMPANY_LESSON_BUTTON + 2], 0, 0);
         return;
@@ -37,7 +36,7 @@ void AnimateLessonButtons(CompanyScene *scene, s32 lesson) {
         SetMotionOffset(&scene->lessonSprites[COMPANY_LESSON_BUTTON + 0], 0, 0);
         ClearMotion(scene->lessonSprites[COMPANY_LESSON_BUTTON + 1].motion);
         SetMotionOffset(&scene->lessonSprites[COMPANY_LESSON_BUTTON + 1], 0, 0);
-        PushControlAnimationKeyframe(scene->lessonSprites[COMPANY_LESSON_BUTTON + 2].motion, 3);
+        SetMotionHop(scene->lessonSprites[COMPANY_LESSON_BUTTON + 2].motion, 3);
         return;
     }
 }

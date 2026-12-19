@@ -3,10 +3,10 @@
 #define GetTransferContext_020263b8 target_020263b8
 #define MI_CpuFill8 target_0209561c
 #define ReadTransferQueryResults target_021ec2e0
-#define Transfer_Call02022360 target_020267d0
-#define Transfer_Call02021eec target_02026624
-#define Transfer_Call02021ff4 target_02026654
-#define TransferSetCommand5 target_02026844
+#define Transfer_RequestOperationCEnabled target_020267d0
+#define Transfer_IsNetworkEntryFlag1Set target_02026624
+#define Transfer_ProcessWorkerEntry target_02026654
+#define Transfer_SetWorkerCommand5 target_02026844
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define ShowTransferMenuPrompt target_021fcb2c
@@ -32,12 +32,12 @@ extern "C" {
 extern int target_021a2bd8;
 extern u8 *target_021a2b90;
 extern u8 ReadTransferQueryResults[], target_02203b5c[], target_022039f4[];
-int GetTransferContext_020263b8(), Transfer_Call02022360(int, int),
-    Transfer_Call02021eec(int, unsigned), Transfer_Call02021ff4(int, unsigned);
+int GetTransferContext_020263b8(), Transfer_RequestOperationCEnabled(int, int),
+    Transfer_IsNetworkEntryFlag1Set(int, unsigned), Transfer_ProcessWorkerEntry(int, unsigned);
 void MI_CpuFill8(u8 *, int, int),
-    TransferSetCommand5(int, u8 *, u8 *, int, u8 *, u8 *);
+    Transfer_SetWorkerCommand5(int, u8 *, u8 *, int, u8 *, u8 *);
 }
-static int unavailable() { return Transfer_Call02022360(GetTransferContext_020263b8(), 1) == 0; }
+static int unavailable() { return Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 1) == 0; }
 
 extern "C" void EnumerateTransferEntries(u8 *s) {
   if (unavailable())
@@ -45,14 +45,14 @@ extern "C" void EnumerateTransferEntries(u8 *s) {
   int state = GetTransferContext_020263b8();
   if (!target_021a2bd8) {
     MI_CpuFill8(target_021a2b90 + 0x818, 0, 168);
-    TransferSetCommand5(state, target_02203b5c, target_022039f4, 10,
+    Transfer_SetWorkerCommand5(state, target_02203b5c, target_022039f4, 10,
                     ReadTransferQueryResults, s);
   } else {
     MI_CpuFill8(target_021a2b90 + 0x10f8, 0, 0x20d0);
     *(int *)(target_021a2b90 + 0x15dc8) = 0;
     *(int *)(target_021a2b90 + 0x10f4) = 0;
     for (unsigned i = 0; i < 50; i++) {
-      int id = Transfer_Call02021eec(state, i) ? Transfer_Call02021ff4(state, i) : 0;
+      int id = Transfer_IsNetworkEntryFlag1Set(state, i) ? Transfer_ProcessWorkerEntry(state, i) : 0;
       if (id > 0) {
         *(int *)((target_021a2b90 + 4 * (*(int *)(target_021a2b90 + 0x10f4))) +
                  0xf64) = id;

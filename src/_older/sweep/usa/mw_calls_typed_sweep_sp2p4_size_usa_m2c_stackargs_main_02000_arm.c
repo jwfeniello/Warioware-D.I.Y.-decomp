@@ -1,11 +1,14 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ScriptCmdCastObject main_02049064_usa_m2c_stackargs_sweep_sp2p4_byte_s
-#define ScriptResetVariableSlot main_02049868_usa_m2c_stackargs_sweep_sp2p4_natural_s
+#define ScriptCmdWaitPrompt main_02049064_usa_m2c_stackargs_sweep_sp2p4_byte_s
+#define ScriptCmdReadTrack main_02049868_usa_m2c_stackargs_sweep_sp2p4_natural_s
+#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCGTSEditor target_020c27c8
 #define gMusicEditTrack target_021a2c48
 #define gTutorialScript target_021cc990
+#define gScriptOperands target_021cc99c
 #define DynamicCast target_020b6384
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define ReadScriptU8 target_0204c6d4
 #define GetScriptVariableSlot target_02048db8
 /* NAMES END */
 typedef unsigned int u32;
@@ -16,16 +19,16 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-extern s32 target_020c0544;
-extern s32 target_020c27c8;
+extern s32 gTypeInfoCDisplayObject;
+extern s32 gTypeInfoCGTSEditor;
 extern s32 gMusicEditTrack;
 extern s32 gTutorialScript;
-extern u32 target_021cc99c;
+extern u32 gScriptOperands;
 s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
-u8 ResolveScriptVariableOperandU8(void **, u8 *, u32 *);
+u8 ReadScriptU8(void **, u8 *, u32 *);
 void * GetScriptVariableSlot(M2C_UNK *, u32);
 
-s32 ScriptCmdCastObject(void *arg0) {
+s32 ScriptCmdWaitPrompt(void *arg0) {
     s32 *temp_r0_2;
     s32 *var_r0;
     void *temp_r0;
@@ -38,7 +41,7 @@ s32 ScriptCmdCastObject(void *arg0) {
     }
     var_r0 = M2C_FIELD(arg0, s32 **, 8);
     if (var_r0 != NULL) {
-        var_r0 = (s32 *) DynamicCast(var_r0, &target_020c0544, &target_020c27c8, -1);
+        var_r0 = (s32 *) DynamicCast(var_r0, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, -1);
     }
     if (var_r0 != NULL) {
         temp_r0_2 = ((void *)var_r0) + 0x234B4;
@@ -51,12 +54,12 @@ s32 ScriptCmdCastObject(void *arg0) {
     return 0;
 }
 
-s32 ScriptResetVariableSlot(void *arg0) {
+s32 ScriptCmdReadTrack(void *arg0) {
     u8 sp0;
     void *temp_r0;
 
     sp0 = 0;
-    ResolveScriptVariableOperandU8((void **) arg0, &sp0, &target_021cc99c);
+    ReadScriptU8((void **) arg0, &sp0, &gScriptOperands);
     if ((u32) sp0 < 8U) {
         temp_r0 = GetScriptVariableSlot(&gTutorialScript, (u32) sp0);
         if (temp_r0 != NULL) {

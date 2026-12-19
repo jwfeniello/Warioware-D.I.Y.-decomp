@@ -5,8 +5,8 @@
 #define ShowTransferMenuPrompt target_021fcb2c
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
-#define PlaySoundEffectAlt target_02005bb0
-#define CommitSaveWithWorkerSync target_0202c25c
+#define StopSoundEffect target_02005bb0
+#define WriteSaveAndWait target_0202c25c
 #define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
 #define RequestTransferChannelItem target_021ff748
@@ -40,7 +40,7 @@ extern u8 gSaveManagerHigh[], gSaveManager[];
 void ResetTransferPromptFields(u8 *),
     ShowPromptSingleB(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     SetTransferPromptEnabled(u8 *, int, int), SetTransferDialogText(u8 *, int, int),
-    PlaySoundEffectAlt(u8 *, int), CommitSaveWithWorkerSync(u8 *);
+    StopSoundEffect(u8 *, int), WriteSaveAndWait(u8 *);
 }
 
 extern "C" void RecordMenuResult(u8 *s) {
@@ -51,7 +51,7 @@ extern "C" void RecordMenuResult(u8 *s) {
   MemberCallbackRecord cb = target_02205fa0[39];
   cb.encodedThisAdjustment -= 112;
   ShowPromptSingleA(s, cb, gNoCallback);
-  PlaySoundEffectAlt(s + 0x4bb80, 15);
+  StopSoundEffect(s + 0x4bb80, 15);
   {
     unsigned maximum = 9999;
     unsigned *const counter = &target_021a59e8;
@@ -61,5 +61,5 @@ extern "C" void RecordMenuResult(u8 *s) {
       *counter = maximum;
   }
   gSaveManagerHigh[0xb08] = 1;
-  CommitSaveWithWorkerSync(gSaveManager);
+  WriteSaveAndWait(gSaveManager);
 }

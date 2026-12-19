@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ExitMakerMatic ov008_021e28dc_usa_m2c
 #define OpenComicMaker ov008_021e29ac_usa_m2c
@@ -11,16 +10,16 @@
 #define gGraphicsEditColor target_021a2b78
 #define gGraphicsColorPage target_021a2bb4
 #define ReturnToPreviousScene target_020022b0
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 #include "wwdiy/save.h"
 
 void RequestSceneMode(void *manager, int mode);
 void ReturnToPreviousScene(void *manager);
-void CommitSaveWithWorkerSync(SaveManager *manager);
+void WriteSaveAndWait(SaveManager *manager);
 
-/* data_021a2cd4: a main binary state block (layout unknown). The byte at
+/* gGameApp: a main binary state block (layout unknown). The byte at
  * +0x1C is set when a maker is opened from here and cleared when this
  * screen comes back (SaveRecordWithPrompt); +0x18 is probably the frame
  * counter of the editors' break reminders (wwdiy/record_home.h). */
@@ -41,7 +40,7 @@ extern int gGraphicsColorPage;
  * returns to the screen below (the studio). */
 void ExitMakerMatic(MakerMatic *scene) {
     if (gSaveManagerHigh.dirty != 0) {
-        CommitSaveWithWorkerSync(&gSaveManager);
+        WriteSaveAndWait(&gSaveManager);
     }
     ReturnToPreviousScene(scene->base.manager);
 }

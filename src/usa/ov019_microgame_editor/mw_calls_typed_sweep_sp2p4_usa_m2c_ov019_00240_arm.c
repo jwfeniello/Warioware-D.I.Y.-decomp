@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetEditorStageControls ov019_022011e0_usa_m2c_sweep_sp2p4_byte
 #define DrawEditorRegionPreviewBox ov019_022018bc_usa_m2c_sweep_sp2p4_natural
@@ -6,20 +5,19 @@
 #define SetMotionReverse target_0200ee2c
 #define CopyCanvasLayerBuffer target_02012c1c
 #define DrawDashedCanvasRectangle target_02013820
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
- SetMotionReverse();
- CopyCanvasLayerBuffer();
- DrawDashedCanvasRectangle();
- GetSpriteTileOffsetForEngine();
- LoadEditorBufferedTilemap();
+s32 SetMotionReverse();
+s32 CopyCanvasLayerBuffer();
+s32 DrawDashedCanvasRectangle();
+s32 QueueTileLayerUpload();
+s32 LoadEditorBufferedTilemap();
 
 #define DISABLE(control) ((control).inputFlags = (u8) ((control).inputFlags & ~CONTROL_ENABLED))
 
@@ -28,15 +26,15 @@ typedef s32 M2C_UNK;
  * reloads the buffered tilemap (LoadEditorBufferedTilemap(editor,
  * drawGraphic): with tile graphic 0 when `drawGraphic` is set). */
 /* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_ov019_usa_180_1_arm.c. */
-void ResetEditorStageControls(MicrogameEditor *editor, M2C_UNK drawGraphic) {
+void ResetEditorStageControls(MicrogameEditor *editor, s32 drawGraphic) {
     SetMotionReverse(&editor->sceneControlC84, 0);
-    DISABLE(editor->controls2AC8[3]);
-    DISABLE(editor->controls2AC8[9]);
-    DISABLE(editor->controls2AC8[11]);
-    DISABLE(editor->controls2AC8[12]);
-    DISABLE(editor->controls2AC8[13]);
-    DISABLE(editor->controls2AC8[14]);
-    DISABLE(editor->controls2AC8[10]);
+    DISABLE(editor->controls2AC8[TOOLBAR_VIEW_BACK]);
+    DISABLE(editor->controls2AC8[TOOLBAR_NEXT]);
+    DISABLE(editor->controls2AC8[TOOLBAR_BACK]);
+    DISABLE(editor->controls2AC8[TOOLBAR_BACK_TOP]);
+    DISABLE(editor->controls2AC8[TOOLBAR_CANCEL]);
+    DISABLE(editor->controls2AC8[TOOLBAR_CANCEL_TOP]);
+    DISABLE(editor->controls2AC8[TOOLBAR_NEXT_TOP]);
     editor->areaControl.halfWidth = 128;
     editor->areaControl.halfHeight = 96;
     LoadEditorBufferedTilemap(editor, drawGraphic);
@@ -59,5 +57,5 @@ void DrawEditorRegionPreviewBox(MicrogameEditor *editor) {
         phase = editor->control.time >> 12;
         DrawDashedCanvasRectangle(editor->canvas2B8F8, editor->areaLeft + 32, editor->areaTop + 32, editor->areaRight + 32, editor->areaBottom + 32, 5, 3, &phase);
     }
-    GetSpriteTileOffsetForEngine(editor->tileGraphics[2]);
+    QueueTileLayerUpload(editor->tileGraphics[2]);
 }

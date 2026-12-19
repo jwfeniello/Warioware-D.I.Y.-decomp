@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EraseAllSaveData ov006_021e0b70_usa_OpenSceneActionPrompt
-#define ResetSaveDataAndMarkDirty target_0202876c
+#define ResetSaveData target_0202876c
 #define gSaveManager target_021a2d24
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
@@ -8,7 +8,7 @@
 #define SizePromptToText target_020388fc
 #define ShowPromptPlain target_020386ec
 #define SetSpriteAnimationIndex target_0200aa2c
-#define GetScenePromptConfig target_0203a2dc
+#define StartSaveJob target_0203a2dc
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
@@ -24,14 +24,14 @@ extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void SizePromptToText(FactoryScene *, void *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise);
-void ResetSaveDataAndMarkDirty(SaveManager *),
+void ResetSaveData(SaveManager *),
     ShowPromptPlain(FactoryScene *, MenuPromptSprite *, SceneCallback),
-    SetSpriteAnimationIndex(void *, int), GetScenePromptConfig(MenuPromptSprite *, int),
+    SetSpriteAnimationIndex(void *, int), StartSaveJob(MenuPromptSprite *, int),
     PlaySoundEffect(void *sound, int);
 }
 #define UNKNOWN_0219F010_D3 0xD3
 
-/* Erases all save data (ResetSaveDataAndMarkDirty) once the timing game was
+/* Erases all save data (ResetSaveData) once the timing game was
  * won: shows FACTORY_MSG_ERASED in a prompt with the prompt sprite, whose
  * animation end runs FACTORY_STEP_AFTER_ERASE. */
 extern "C" void EraseAllSaveData(FactoryScene *scene) {
@@ -39,9 +39,9 @@ extern "C" void EraseAllSaveData(FactoryScene *scene) {
   SizePromptToText(scene, scene->windowFrames[1], message, 768, 1, MENU_PROMPT_OPEN_SOUND,
                    MENU_PROMPT_CLOSE_SOUND, PROMPT_BUTTON_RISE);
   ShowPromptPlain(scene, &scene->promptSprite, gNoCallback);
-  ResetSaveDataAndMarkDirty(&gSaveManager);
+  ResetSaveData(&gSaveManager);
   SetSpriteAnimationIndex(scene->promptSprite.sprite.image, FACTORY_ERASED_ANIMATION);
-  GetScenePromptConfig(&scene->promptSprite, 1);
+  StartSaveJob(&scene->promptSprite, 1);
   SceneCallback next = gFactorySteps[FACTORY_STEP_AFTER_ERASE];
   next.adjust -= SCENE_CALLBACK_ADJUST;
   scene->promptSprite.sprite.done = next;

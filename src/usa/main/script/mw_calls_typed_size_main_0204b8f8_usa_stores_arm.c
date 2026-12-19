@@ -1,138 +1,142 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitSoundEditorPanelControls main_0204b8f8_usa_stores
+#define ScriptCmdEditorPanel main_0204b8f8_usa_stores
 #define DynamicCast target_020b6384
 #define SetSoundEditorFlagAndControlVisibility target_021ebfec
 #define SetSoundPanelButtonState target_021ebfc8
 #define InitScriptSubobject32BC target_021ec014
-#define ResolveScriptVariableOperandU8 target_0204c6d4_a4
+#define ReadScriptU8 target_0204c6d4_a4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/event_script.h"
+
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
 
-extern s32 target_020c0544;
-extern s32 target_020c165c;
-extern s32 target_020c27c8;
-extern u32 target_021cc99c;
-s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
-u8  ResolveScriptVariableOperandU8(void **, u8 *, u32 *, s32);
-void SetSoundPanelButtonState(void *, u8);
-void SetSoundEditorFlagAndControlVisibility(void *, s8);
-void InitScriptSubobject32BC(void **);
+extern int gTypeInfoCDisplayObject;
+extern int gTypeInfoIMenuBase;
+extern int gTypeInfoCGTSEditor;
+extern unsigned int gScriptOperands; /* the command's operands */
+int DynamicCast(void *, void *, void *, int);
+u8 ReadScriptU8(EventProc *, u8 *, unsigned int *, int);
+void SetSoundPanelButtonState(int *editor, u8 state);
+void SetSoundEditorFlagAndControlVisibility(int *editor, signed char hidden);
+void InitScriptSubobject32BC(int *editor);
 
-u32 InitSoundEditorPanelControls(void **arg0) {
-    u8 sp0;
-    s32 *var_r0;
-    s32 *var_r0_2;
-    s32 *var_r0_3;
-    s32 *var_r0_4;
-    s32 *var_r0_5;
-    s32 *var_r5;
-    s32 *var_r5_2;
+/* Virtual method `offset` / 4 of a scene. */
+#define SCENE_METHOD(scene, offset) (*(void (**)())(*(int *)(scene) + (offset)))
+#define SCENE_PANEL_FLAG(scene) (((SceneBase *)(scene))->unknown24C4)
+/* Ticks of list.timer after which the command is done. */
+#define PANEL_SLIDE_TIME 0x10000       /* 16 frames */
 
-    if (M2C_FIELD(arg0, u8 *, 0xD5) == 0) {
-        M2C_FIELD(arg0, u8 *, 0xD5) = 1U;
-        sp0 = 0;
-        ResolveScriptVariableOperandU8(arg0, &sp0, &target_021cc99c, 0);
-        var_r0 = M2C_FIELD(arg0, s32 **, 8);
-        if (var_r0 != NULL) {
-            var_r0 = (s32 *) DynamicCast(var_r0, &target_020c0544, &target_020c165c, -1);
+/* Script command 0x40 (SCRIPT_OP_EDITOR_PANEL): opens, closes or locks the
+ * panel of the editor the script runs on (operand 0, enum
+ * ScriptPanelCommand). 2-4, 5, 6, 9 and 10 are done at once, the others
+ * take PANEL_SLIDE_TIME. Returns 0. */
+unsigned int ScriptCmdEditorPanel(EventProc *proc) {
+    u8 command;
+    int *scene;
+    int *editor;
+    int *editor6;
+    int *editor7;
+    int *editor8;
+    int *editor9;
+    int *editor10;
+
+    if (proc->waiting == 0) {
+        proc->waiting = 1;
+        command = 0;
+        ReadScriptU8(proc, &command, &gScriptOperands, 0);
+        scene = proc->list.parent;
+        if (scene != 0) {
+            scene = (int *)DynamicCast(scene, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, DYNAMIC_CAST_NO_HINT);
         }
-        if (var_r0 != NULL) {
-            switch (sp0) {
+        if (scene != 0) {
+            switch (command) {
             default:
                 break;
-            case 0:
-                M2C_FIELD(M2C_FIELD(var_r0, s32 *, 0), M2C_UNK (**)(), 0x48)(var_r0);
-                M2C_FIELD(arg0, s32 *, 0xC) = 0;
+            case SCRIPT_PANEL_SLOT_18:
+                SCENE_METHOD(scene, 0x48)(scene);
+                proc->list.timer = 0;
                 break;
-            case 1:
-                M2C_FIELD(M2C_FIELD(var_r0, s32 *, 0), M2C_UNK (**)(), 0x4C)(var_r0);
-                M2C_FIELD(arg0, s32 *, 0xC) = 0;
+            case SCRIPT_PANEL_SLOT_19:
+                SCENE_METHOD(scene, 0x4C)(scene);
+                proc->list.timer = 0;
                 break;
-            case 2:
-                M2C_FIELD(M2C_FIELD(var_r0, s32 *, 0), M2C_UNK (**)(), 0x54)(var_r0);
-                M2C_FIELD(arg0, s32 *, 0xC) = 0x10000;
+            case SCRIPT_PANEL_SLOT_21:
+                SCENE_METHOD(scene, 0x54)(scene);
+                proc->list.timer = PANEL_SLIDE_TIME;
                 break;
-            case 3:
-                M2C_FIELD(var_r0, s8 *, 0x24C4) = 1;
-                M2C_FIELD(arg0, s32 *, 0xC) = 0x10000;
+            case SCRIPT_PANEL_OPEN_FLAG:
+                SCENE_PANEL_FLAG(scene) = 1;
+                proc->list.timer = PANEL_SLIDE_TIME;
                 break;
-            case 4:
-                M2C_FIELD(var_r0, s8 *, 0x24C4) = 0;
-                M2C_FIELD(arg0, s32 *, 0xC) = 0x10000;
+            case SCRIPT_PANEL_CLOSED_FLAG:
+                SCENE_PANEL_FLAG(scene) = 0;
+                proc->list.timer = PANEL_SLIDE_TIME;
                 break;
-            case 5:
-                var_r0_2 = M2C_FIELD(arg0, s32 **, 8);
-                if (var_r0_2 != NULL) {
-                    var_r0_2 = (s32 *) DynamicCast(var_r0_2, &target_020c0544, &target_020c27c8, -1);
+            case SCRIPT_PANEL_BUTTON_ON:
+                editor = proc->list.parent;
+                if (editor != 0) {
+                    editor = (int *)DynamicCast(editor, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
-                if (var_r0_2 != NULL) {
-                    SetSoundPanelButtonState(var_r0_2, 1U);
+                if (editor != 0) {
+                    SetSoundPanelButtonState(editor, 1);
                 }
-                M2C_FIELD(arg0, s32 *, 0xC) = 0x10000;
+                proc->list.timer = PANEL_SLIDE_TIME;
                 break;
-            case 6:
-                var_r0_3 = M2C_FIELD(arg0, s32 **, 8);
-                if (var_r0_3 != NULL) {
-                    var_r0_3 = (s32 *) DynamicCast(var_r0_3, &target_020c0544, &target_020c27c8, -1);
+            case SCRIPT_PANEL_BUTTON_OFF:
+                editor6 = proc->list.parent;
+                if (editor6 != 0) {
+                    editor6 = (int *)DynamicCast(editor6, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
-                if (var_r0_3 != NULL) {
-                    SetSoundPanelButtonState(var_r0_3, 0U);
+                if (editor6 != 0) {
+                    SetSoundPanelButtonState(editor6, 0);
                 }
-                M2C_FIELD(arg0, s32 *, 0xC) = 0x10000;
+                proc->list.timer = PANEL_SLIDE_TIME;
                 break;
-            case 7:
-                var_r0_4 = M2C_FIELD(arg0, s32 **, 8);
-                if (var_r0_4 != NULL) {
-                    var_r0_4 = (s32 *) DynamicCast(var_r0_4, &target_020c0544, &target_020c27c8, -1);
+            case SCRIPT_PANEL_BUTTON_FREE:
+                editor7 = proc->list.parent;
+                if (editor7 != 0) {
+                    editor7 = (int *)DynamicCast(editor7, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
-                if (var_r0_4 != NULL) {
-                    SetSoundEditorFlagAndControlVisibility(var_r0_4, 0);
+                if (editor7 != 0) {
+                    SetSoundEditorFlagAndControlVisibility(editor7, 0);
                 }
-                M2C_FIELD(arg0, s32 *, 0xC) = 0;
+                proc->list.timer = 0;
                 break;
-            case 8:
-                var_r0_5 = M2C_FIELD(arg0, s32 **, 8);
-                if (var_r0_5 != NULL) {
-                    var_r0_5 = (s32 *) DynamicCast(var_r0_5, &target_020c0544, &target_020c27c8, -1);
+            case SCRIPT_PANEL_BUTTON_HIDDEN:
+                editor8 = proc->list.parent;
+                if (editor8 != 0) {
+                    editor8 = (int *)DynamicCast(editor8, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
-                if (var_r0_5 != NULL) {
-                    SetSoundEditorFlagAndControlVisibility(var_r0_5, 1);
+                if (editor8 != 0) {
+                    SetSoundEditorFlagAndControlVisibility(editor8, 1);
                 }
-                M2C_FIELD(arg0, s32 *, 0xC) = 0;
+                proc->list.timer = 0;
                 break;
-            case 9:
-                var_r5 = M2C_FIELD(arg0, s32 **, 8);
-                if (var_r5 != NULL) {
-                    var_r5 = (s32 *) DynamicCast(var_r5, &target_020c0544, &target_020c27c8, -1);
+            case SCRIPT_PANEL_BUTTON_FREE_NOW:
+                editor9 = proc->list.parent;
+                if (editor9 != 0) {
+                    editor9 = (int *)DynamicCast(editor9, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
-                if (var_r5 != NULL) {
-                    SetSoundEditorFlagAndControlVisibility(var_r5, 0);
-                    InitScriptSubobject32BC((void **) var_r5);
+                if (editor9 != 0) {
+                    SetSoundEditorFlagAndControlVisibility(editor9, 0);
+                    InitScriptSubobject32BC(editor9);
                 }
-                M2C_FIELD(arg0, s32 *, 0xC) = 0x10000;
+                proc->list.timer = PANEL_SLIDE_TIME;
                 break;
-            case 10:
-                var_r5_2 = M2C_FIELD(arg0, s32 **, 8);
-                if (var_r5_2 != NULL) {
-                    var_r5_2 = (s32 *) DynamicCast(var_r5_2, &target_020c0544, &target_020c27c8, -1);
+            case SCRIPT_PANEL_BUTTON_HIDDEN_NOW:
+                editor10 = proc->list.parent;
+                if (editor10 != 0) {
+                    editor10 = (int *)DynamicCast(editor10, &gTypeInfoCDisplayObject, &gTypeInfoCGTSEditor, DYNAMIC_CAST_NO_HINT);
                 }
-                if (var_r5_2 != NULL) {
-                    SetSoundEditorFlagAndControlVisibility(var_r5_2, 1);
-                    InitScriptSubobject32BC((void **) var_r5_2);
+                if (editor10 != 0) {
+                    SetSoundEditorFlagAndControlVisibility(editor10, 1);
+                    InitScriptSubobject32BC(editor10);
                 }
-                M2C_FIELD(arg0, s32 *, 0xC) = 0x10000;
+                proc->list.timer = PANEL_SLIDE_TIME;
                 break;
             }
         }
     }
-    if ((s32) M2C_FIELD(arg0, s32 *, 0xC) >= 0x10000) return (M2C_FIELD(arg0, u8 *, 0xD5) = 0);
+    if (proc->list.timer >= PANEL_SLIDE_TIME) return (proc->waiting = 0);
     return 0;
 }
-

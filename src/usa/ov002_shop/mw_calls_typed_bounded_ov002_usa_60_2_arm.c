@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpViewControls ov002_021e7088_usa_typed_bounded
 #define SetMenuEntryAnimationState target_021eb1ec

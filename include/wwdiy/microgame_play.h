@@ -245,7 +245,7 @@ enum PlayStep {
     PLAY_STEP_ROUND_INTRO = 19,    /* 021e11f0 (not matched), set by StartPlayRound */
     PLAY_STEP_GAME_OVER = 20,      /* 021e269c */
     PLAY_STEP_COMMAND_ZOOM = 21,   /* 021e3014 ZoomCommandText (commandText's callback) */
-    PLAY_STEP_22 = 22,             /* 021e41ac: animation 2 on widgets7114[0] */
+    PLAY_STEP_22 = 22,             /* 021e41ac: animation 2 on openingPictures[0] */
     PLAY_STEP_PAUSE_BUTTON = 23,   /* 021e0a30 PressPauseButton: press handler
                                     * of pauseButton; animation 14 on it, then pauses */
     PLAY_STEP_INTRO = 24,          /* 021e118c: waits for introDone, then StartPlaySession */
@@ -267,9 +267,9 @@ typedef struct PlayRoundEntry {
     unsigned short id;
 } PlayRoundEntry;
 /* PlayRoundEntry.kind: the save group LoadPlayRoundGame passes to
- * LoadSaveRecordToBuffer with the id. */
+ * LoadWholeCreation with the id. */
 enum PlayRoundKind {
-    PLAY_ROUND_SAVED = 0,          /* the game in save slot `id` (GetSaveRecordTableEntry,
+    PLAY_ROUND_SAVED = 0,          /* the game in save slot `id` (GetShelfSlotEntry,
                                     * SaveRecord.groupSlots[0]) */
     PLAY_ROUND_BUILTIN = 1         /* built-in game `id`: 0-89 in sets of 18, 90-94 the
                                     * boss games */
@@ -343,7 +343,7 @@ extern const unsigned short gListedGames[PLAY_LISTED_GAMES];
  * callbacks at 0x58 (the same classes as SceneSprite and SceneList in
  * wwdiy/scene.h and those of wwdiy/graphics_editor.h). */
 
-/* The 0x170-byte widget (DestructWidget_02012898): a control with a
+/* The 0x170-byte widget (DestructSprite): a control with a
  * sprite image at 0xC8. */
 typedef struct PlayWidget {
     void *vtable;
@@ -484,21 +484,20 @@ enum PlayLabelIndex {
 #define PLAY_INPUT_LOCKED 0x80
 
 /* Two files loaded together by the scene's init (021df314):
- * LoadAndRegisterPaletteFile stores its result in `palette` and returns the
- * file's heap block, LoadAndRegisterTextureFile likewise for `characters`.
- * Widgets take the pair in SetSpriteAnimParams. The names follow the
- * loaders. */
+ * LoadCellBankFile stores the cell bank (.NCER) in `cells` and returns
+ * the file's heap block, LoadAnimationBankFile likewise the animation bank
+ * (.NANR) in `animations`. Widgets take the pair in SetSpriteAnimParams. */
 typedef struct PlaySpriteSet {
     void *files[2];                /* +0x0 heap blocks freed by ShutdownSceneThread */
-    int palette;                   /* +0x8 */
-    int characters;                /* +0xC */
+    int cells;                   /* +0x8 */
+    int animations;                /* +0xC */
 } PlaySpriteSet;
 MICROGAME_PLAY_CHECK(sizeof(PlaySpriteSet) == 0x10);
 /* MicrogamePlay.sprites. */
 enum PlaySpriteSetIndex {
     PLAY_SPRITES_SCENE = 0,        /* widget27DC, countdown, widgets2D04, the panels */
-    PLAY_SPRITES_TEXT = 1,         /* commandText; `palette` goes to every BuildTextGlyphs */
-    PLAY_SPRITES_SETS = 2,         /* widgets7114 (modes 2 and 10) */
+    PLAY_SPRITES_TEXT = 1,         /* commandText; `cells` goes to every BuildTextGlyphs */
+    PLAY_SPRITES_SETS = 2,         /* openingPictures (modes 2 and 10) */
     PLAY_SPRITES_ROUND_BUTTONS = 3 /* roundButtons; not loaded in PLAY_MODE_7 */
 };
 
@@ -543,10 +542,10 @@ typedef struct MicrogamePlay {
     /* 0x6D5C the score panel's buttons (table data_ov020_021e790c): [0]
      * retry (PLAY_STEP_RETRY_BUTTON), [1] quit (PLAY_STEP_QUIT_BUTTON). */
     PlayWidget scoreButtons[2];
-    PlayList list703C;                             /* 0x703C the round buttons; hidden while paused */
-    PlayWidget widgets7114[5];                     /* 0x7114 sprites[PLAY_SPRITES_SETS] */
-    PlayButton buttons7844[48];                    /* 0x7844 */
-    /* 0xBE04 up to 8 of buttons7844, copied and shown at random x by
+    PlayList openingList;                             /* 0x703C the round buttons; hidden while paused */
+    PlayWidget openingPictures[5];                     /* 0x7114 sprites[PLAY_SPRITES_SETS] */
+    PlayButton cartridges[48];                    /* 0x7844 */
+    /* 0xBE04 up to 8 of cartridges, copied and shown at random x by
      * StartPlayRound for some round sets (ShowsRoundButtons). */
     PlayButton roundButtons[8];
     PlayLabel labels[PLAY_LABELS];                 /* 0xC9A4 enum PlayLabelIndex */
@@ -581,7 +580,7 @@ typedef struct MicrogamePlay {
     unsigned char newHighScore;                    /* 0x41208 set by InsertPlayHighScore */
     unsigned char pad41209[3];
     int gamesInLevel;                              /* 0x4120C games started since the last level up */
-    int roundButtonCount;                          /* 0x41210 buttons7844 entries StartPlayRound shuffles */
+    int roundButtonCount;                          /* 0x41210 cartridges entries StartPlayRound shuffles */
     void *buffer41214;                             /* 0x41214 freed by ShutdownSceneThread */
     unsigned char fontLarge[8];                    /* 0x41218 BuildTextGlyphs font, 32 px text */
     void *buffer41220;                             /* 0x41220 freed by ShutdownSceneThread */
@@ -593,7 +592,7 @@ typedef struct MicrogamePlay {
 MICROGAME_PLAY_FIELD(MicrogamePlay, manager, 0x10);
 MICROGAME_PLAY_FIELD(MicrogamePlay, controlFlags, 0x58);
 MICROGAME_PLAY_FIELD(MicrogamePlay, sprites, 0x24C8);
-MICROGAME_PLAY_FIELD(MicrogamePlay, sprites[1].palette, 0x24E0);
+MICROGAME_PLAY_FIELD(MicrogamePlay, sprites[1].cells, 0x24E0);
 MICROGAME_PLAY_FIELD(MicrogamePlay, surfaces, 0x2508);
 MICROGAME_PLAY_FIELD(MicrogamePlay, resources, 0x25A8);
 MICROGAME_PLAY_FIELD(MicrogamePlay, bgResources, 0x25F0);
@@ -617,9 +616,9 @@ MICROGAME_PLAY_FIELD(MicrogamePlay, scorePanel, 0x6C84);
 MICROGAME_PLAY_FIELD(MicrogamePlay, scorePanel.timer, 0x6C90);
 MICROGAME_PLAY_FIELD(MicrogamePlay, scorePanel.done, 0x6D38);
 MICROGAME_PLAY_FIELD(MicrogamePlay, scoreButtons, 0x6D5C);
-MICROGAME_PLAY_FIELD(MicrogamePlay, list703C, 0x703C);
-MICROGAME_PLAY_FIELD(MicrogamePlay, widgets7114, 0x7114);
-MICROGAME_PLAY_FIELD(MicrogamePlay, buttons7844, 0x7844);
+MICROGAME_PLAY_FIELD(MicrogamePlay, openingList, 0x703C);
+MICROGAME_PLAY_FIELD(MicrogamePlay, openingPictures, 0x7114);
+MICROGAME_PLAY_FIELD(MicrogamePlay, cartridges, 0x7844);
 MICROGAME_PLAY_FIELD(MicrogamePlay, roundButtons, 0xBE04);
 MICROGAME_PLAY_FIELD(MicrogamePlay, labels, 0xC9A4);
 MICROGAME_PLAY_FIELD(MicrogamePlay, pauseButton, 0xD3F4);

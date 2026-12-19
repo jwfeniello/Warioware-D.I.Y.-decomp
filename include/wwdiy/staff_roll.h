@@ -434,7 +434,7 @@ enum StaffPauseSprite {
 
 /* ---- Sounds and display -------------------------------------------------- */
 #define STAFF_SOUND_PEN 0x13D          /* sounds[STAFF_SOUND_PEN_HANDLE]: touch held; pan and pitch follow it */
-#define STAFF_SOUND_STOP 0x10          /* PlaySoundEffectAlt: stops it */
+#define STAFF_SOUND_STOP 0x10          /* StopSoundEffect: stops it */
 #define STAFF_SOUND_SPARK 318
 #define STAFF_SOUND_EXPLOSION_SPARK 320
 #define STAFF_SOUND_GUARDED_SPARK 323  /* every spark once a GUARDED creature came */
@@ -472,7 +472,7 @@ enum StaffPauseSprite {
 #define STAFF_SCREEN_BG2_PRIORITY 0x64 /* probably: 2 or 3 as the front layer swaps */
 #define STAFF_SCREEN_BG0_PRIORITY 0x6C /* probably */
 
-/* A caption (0xDC bytes; ConstructStaffCaption: ConstructMenuControlBase,
+/* A caption (0xDC bytes; ConstructStaffCaption: ConstructDisplayContainer,
  * vtable data_020c07b4, +0xD8 = 0; DestructActiveMessage):
  * a control holding text glyphs (BuildTextGlyphs). The layout of
  * TitleCaption in wwdiy/title_screen.h and ComicText in comic_player.h. */

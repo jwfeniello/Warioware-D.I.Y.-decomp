@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ZoomInGraphicsCanvas ov017_021e8598_usa_recovered_operand
 #define DynamicCast target_020b6384
@@ -7,6 +6,7 @@
 #define StartAnimationSimple target_0200d730
 #define ClearMotion target_0200d814
 #define AnimatePromptTextFromTable target_02037cf8
+#define gTypeInfoCDisplayObject target_020c0544
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClampInt_021e4664 target_021e4664
 #define DrawGraphicsEditorBrushPanel_021f33b0 target_021f33b0
@@ -19,7 +19,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-extern s32 target_020c0544; /* RTTI descriptors for DynamicCast */
+extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for DynamicCast */
 extern s32 target_020c0588;
 extern s16 target_021ff8e4[]; /* sound per zoom level index */
 void *DynamicCast(void *, s32 *, s32 *, s32);
@@ -54,7 +54,7 @@ void ZoomInGraphicsCanvas(GraphicsEditor *editor, GraphicsWidget *button) {
     entry = button;
     editor->zoomChanged = 1;
     if (button != NULL) {
-        entry = DynamicCast(button, &target_020c0544, &target_020c0588, -1);
+        entry = DynamicCast(button, &gTypeInfoCDisplayObject, &target_020c0588, -1);
     }
     if (editor->zoomScale == (editor->zoom << 0xC)) {
         editor->brushPanelSetting = editor->brushPanelShown;

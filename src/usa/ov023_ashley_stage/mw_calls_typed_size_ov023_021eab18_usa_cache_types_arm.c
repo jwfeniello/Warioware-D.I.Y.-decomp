@@ -1,107 +1,69 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_UpdateLostOutro ov023_021eab18_usa_cache_types
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
-#define PlaySoundEffect target_02005ba4
+#define ShowAshleySceneryStep target_021ed7c4
+#define ShowAshleyFigureStep target_021ed69c
 #define SetAnimationIfChanged target_0200aa6c
+#define PlaySoundEffect target_02005ba4
 #define SetTrackTempoAndPitch target_021e42ec
-#define ApplySceneLayerStep_021ed69c target_021ed69c
-#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/ashley_stage.h"
 
-extern s32 target_021ee0c8;
-extern s32 target_021ee678;
-void PlaySoundEffect(void *, s32);
-void SetSpriteAnimationIndex(void *, s16);
-void SetAnimationIfChanged(void *, s32);
-void SetControlVisibility(void *, s32);
-void SetTrackTempoAndPitch(void *, void *);
-void ApplySceneLayerStep_021ed69c(void *, s32, M2C_UNK *, s32);
-void ApplySceneLayerStep_021ed7c4(void *, s32, M2C_UNK *, s32);
-
-void AshleyStage_UpdateLostOutro(void *arg0, s32 arg1)
+/* Every frame after a lost game: the inverted picture and, if Ashley is
+ * cursed, the pumpkin or the cat's head, which follows the pictures of her
+ * that leave it free (43-49). After tick 21 Red hides behind her and a
+ * sound plays. */
+void AshleyStage_UpdateLostOutro(AshleyStage *stage, int time)
 {
-  s32 temp_r1;
-  s32 temp_r4;
-  u32 temp_r0;
-  temp_r4 = arg1 >> 0xC;
-  ApplySceneLayerStep_021ed7c4(arg0, temp_r4, &target_021ee0c8, 5);
-  ApplySceneLayerStep_021ed69c(arg0, temp_r4, &target_021ee678, 0xC);
-  temp_r1 = *((s32 *) (((u8 *) arg0) + 0x45014));
-  if (temp_r1 != 0)
-  {
-    temp_r0 = (*((s32 *) (((u8 *) arg0) + 0x4500C))) - 0x2B;
-    switch (temp_r0)
-    {
-      case 0:
-        if (temp_r1 == 1)
-      {
-        SetSpriteAnimationIndex(arg0 + 0x44DEC, 0xF);
-      }
-      else
-      {
-        SetSpriteAnimationIndex(arg0 + 0x44DEC, 0x12);
-      }
-        SetControlVisibility(arg0 + 0x44D24, 1);
-        break;
-
-      case 1:
-
-      case 2:
-
-      case 3:
-
-      case 4:
-
-      case 5:
-        if (temp_r1 == 1)
-      {
-        SetSpriteAnimationIndex(arg0 + 0x44DEC, 0x10);
-      }
-      else
-      {
-        SetSpriteAnimationIndex(arg0 + 0x44DEC, 0x13);
-      }
-        SetControlVisibility(arg0 + 0x44D24, 1);
-        break;
-
-      case 6:
-        if (temp_r1 == 1)
-      {
-        SetSpriteAnimationIndex(arg0 + 0x44DEC, 0x11);
-      }
-      else
-      {
-        SetSpriteAnimationIndex(arg0 + 0x44DEC, 0x14);
-      }
-        SetControlVisibility(arg0 + 0x44D24, 1);
-        break;
-
-      default:
-        SetControlVisibility(arg0 + 0x44D24, 0);
-        break;
-
+    int curse;
+    int ticks;
+    unsigned int step;
+    ticks = STAGE_TICKS(time);
+    ShowAshleySceneryStep(stage, ticks, gAshleyLostScenery, ASHLEY_LOST_SCENERY_STEPS);
+    ShowAshleyFigureStep(stage, ticks, gAshleyLostFigure, ASHLEY_LOST_FIGURE_STEPS);
+    curse = stage->curse;
+    if (curse != ASHLEY_CURSE_NONE) {
+        step = stage->shownMainBg1 - (ASHLEY_MAIN_ASHLEY_LOST + 2);
+        switch (step) {
+        case 0:
+            if (curse == ASHLEY_CURSE_PUMPKIN)
+                SetSpriteAnimationIndex(stage->ashleyHead.image, ASHLEY_MAIN_PUMPKIN_FAR);
+            else
+                SetSpriteAnimationIndex(stage->ashleyHead.image, ASHLEY_MAIN_CAT_FAR);
+            SetControlVisibility(&stage->ashleyHead, 1);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            if (curse == ASHLEY_CURSE_PUMPKIN)
+                SetSpriteAnimationIndex(stage->ashleyHead.image, ASHLEY_MAIN_PUMPKIN);
+            else
+                SetSpriteAnimationIndex(stage->ashleyHead.image, ASHLEY_MAIN_CAT);
+            SetControlVisibility(&stage->ashleyHead, 1);
+            break;
+        case 6:
+            if (curse == ASHLEY_CURSE_PUMPKIN)
+                SetSpriteAnimationIndex(stage->ashleyHead.image, ASHLEY_MAIN_PUMPKIN_NARROW);
+            else
+                SetSpriteAnimationIndex(stage->ashleyHead.image, ASHLEY_MAIN_CAT_NARROW);
+            SetControlVisibility(&stage->ashleyHead, 1);
+            break;
+        default:
+            SetControlVisibility(&stage->ashleyHead, 0);
+            break;
+        }
     }
-
-  }
-  if (temp_r4 <= 0x15)
-  {
-    return;
-  }
-  *((s16 *) (((u8 *) arg0) + 0x44EA8)) = 0xD1;
-  *((s16 *) (((u8 *) arg0) + 0x44EAA)) = 0x70;
-  SetAnimationIfChanged(arg0 + 0x44F5C, 0xD);
-  if ((*((u8 *) (arg0 + 0x46068))) != 0)
-  {
-    return;
-  }
-  PlaySoundEffect(arg0 + 0x46060, 0x124);
-  SetTrackTempoAndPitch(arg0, arg0 + 0x46060);
-  *((u8 *) (((u8 *) arg0) + 0x46068)) = 1U;
+    if (ticks <= 21)
+        return;
+    stage->red.x = ASHLEY_RED_PEEK_X;
+    stage->red.y = ASHLEY_RED_PEEK_Y;
+    SetAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_PEEK);
+    if (stage->soundPlayed)
+        return;
+    PlaySoundEffect(stage->sound, ASHLEY_SOUND_LOST);
+    SetTrackTempoAndPitch(stage, stage->sound);
+    stage->soundPlayed = 1;
 }

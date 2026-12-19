@@ -1,20 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectTimedEntry ov026_021ebc74_usa_SelectTimedEntry
+#define GetTvTimelinePicture ov026_021ebc74_usa_SelectTimedEntry
 /* NAMES END */
-struct TimedEntry {
-  int value;
-  int duration;
-};
-extern "C" int SelectTimedEntry(void *, int time,
-                                                   const TimedEntry *entries,
-                                                   int count, int restart) {
+#include "wwdiy/tv_stage.h"
+
+/* The picture a timeline shows at a tick. After the last step the timeline
+ * goes on at step loopFrom. The first argument is the stage, unused. */
+extern "C" int GetTvTimelinePicture(TvStage *, int tick, const TvTimelineStep *steps, int count,
+                                int loopFrom) {
   int index = 0;
   for (;;) {
-    const TimedEntry *entry = entries + index;
-    time -= entry->duration;
-    if (time <= 0)
-      return entry->value;
+    const TvTimelineStep *step = steps + index;
+    tick -= step->duration;
+    if (tick <= 0)
+      return step->picture;
     if (++index >= count)
-      index = restart;
+      index = loopFrom;
   }
 }

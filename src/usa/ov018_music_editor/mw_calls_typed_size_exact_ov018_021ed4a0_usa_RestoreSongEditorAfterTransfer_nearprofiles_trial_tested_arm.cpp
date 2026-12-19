@@ -11,8 +11,8 @@
 #define gShopGameSong target_021b167e
 #define gShopRecordSong target_021a5e24
 #define GetMessageString target_0200c3cc
-#define IsValidArchiveHeader target_0202da58
-#define CopySoundRecord target_02031e70
+#define IsCreationHeaderValid target_0202da58
+#define CopySongPattern target_02031e70
 #define SetEntryAnimation target_02011960
 #define MoveArrangementPlaybackToSlot target_021f6550
 #define SelectArrangementSlot target_021f6df4
@@ -20,8 +20,8 @@
 #define IsPatternInUse target_021ed3c8
 #define ShowPromptSingleA target_02038514
 #define MemCopyAsm target_020956d8
-#define ClearAndInitRecord_0202e7c0 target_0202e7c0
-#define DrawEditorPromptBackground target_02038ca0
+#define ClearGame target_0202e7c0
+#define DrawPromptTextLayer target_02038ca0
 #define SizePromptToText target_020388fc
 #define PlaySoundEffect target_02005ba4
 #define ClearMotion target_0200d814
@@ -56,11 +56,11 @@ extern u8 gMessageBank[], gSaveWorkBuffer[], gShopGameSong[], gShopRecordSong[],
 extern int gArrangementHighlightedSlot;              /* highlighted slot in mode 5 */
 extern int gArrangementSelectedSlot;              /* selected slot */
 u8 *GetMessageString(u8 *, int);
-int IsValidArchiveHeader(u8 *), IsPatternInUse(MusicSong *, int);
+int IsCreationHeaderValid(u8 *), IsPatternInUse(MusicSong *, int);
 void ShowPromptSingleA(ArrangementScene *, Binding, Binding),
     MemCopyAsm(void *source, void *destination, unsigned size),
-    CopySoundRecord(MusicSong *, u8 *, int, int), ClearAndInitRecord_0202e7c0(u8 *),
-    DrawEditorPromptBackground(ArrangementScene *, u8 *, u8 *),
+    CopySongPattern(MusicSong *, u8 *, int, int), ClearGame(u8 *),
+    DrawPromptTextLayer(ArrangementScene *, u8 *, u8 *),
     SizePromptToText(ArrangementScene *, MusicImage *, u8 *, int, int, int, int, int),
     SetEntryAnimation(MusicWidget *, int, int), SetControlVisibility(MusicWidget *, int),
     PlaySoundEffect(MusicSound *, int), ClearMotion(u8 *), SetSpriteAnimationIndex(u8 *, int),
@@ -76,7 +76,7 @@ void ShowPromptSingleA(ArrangementScene *, Binding, Binding),
 /* Sets up the song arrangement screen again after a transfer. If
  * target_021a2b6b is set (cleared here in most paths) and the record at
  * gSaveWorkBuffer has a valid header, either (data_021cad24 + 0xB0C == 0)
- * saves the song gArrangementOwnSong as the undo song, applies CopySoundRecord
+ * saves the song gArrangementOwnSong as the undo song, applies CopySongPattern
  * with the record data at gShopGameSong, clears that record and shows
  * prompt 0x160002 with the undo button lit, or (otherwise) switches to the
  * song at gShopRecordSong in ARRANGE_HIGHLIGHTING and highlights the first
@@ -95,23 +95,23 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(ArrangementScene *scene)
     u8 *record;
     if (*(s32 *)(gSaveManagerHigh + 0xB0C) == 0) {
       record = gSaveWorkBuffer;
-      if (IsValidArchiveHeader(record) != 0) {
+      if (IsCreationHeaderValid(record) != 0) {
         MemCopyAsm(gArrangementOwnSong, scene->undoSong, sizeof(MusicSong));
         scene->undoAvailable = 1;
-        CopySoundRecord(gArrangementOwnSong, gShopGameSong, 0, gArrangementSelectedSlot);
+        CopySongPattern(gArrangementOwnSong, gShopGameSong, 0, gArrangementSelectedSlot);
         target_021a2c20 = target_021a2c08;
         gMusicSong = gArrangementOwnSong;
         target_021a2b6b = 0;
         scene->mode = ARRANGE_NORMAL;
         showPrompt = 1;
-        ClearAndInitRecord_0202e7c0(record);
+        ClearGame(record);
       } else {
         target_021a2c20 = target_021a2c08;
         gMusicSong = gArrangementOwnSong;
         target_021a2b6b = 0;
         scene->mode = ARRANGE_NORMAL;
       }
-    } else if (IsValidArchiveHeader(record = gSaveWorkBuffer) != 0) {
+    } else if (IsCreationHeaderValid(record = gSaveWorkBuffer) != 0) {
       scene->mode = ARRANGE_HIGHLIGHTING;
       target_021a2c20 = record;
       gMusicSong = (MusicSong *)gShopRecordSong;
@@ -139,7 +139,7 @@ extern "C" void RestoreSongEditorAfterTransfer_021ed4a0(ArrangementScene *scene)
   UpdateTempoIndexDigits(scene);
   if (chooseSlot != 0) {
     SetArrangementMode(scene, ARRANGE_HIGHLIGHTING);
-    DrawEditorPromptBackground(scene, scene->image24D8, GetMessageString(gMessageBank, 0x16000C));
+    DrawPromptTextLayer(scene, scene->image24D8, GetMessageString(gMessageBank, 0x16000C));
     SeekKeyframeToEnd(scene->object0C84 + 0x24 /* its motion */);
     found = 0;
     gArrangementHighlightedSlot = 0;

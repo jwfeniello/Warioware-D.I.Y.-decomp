@@ -1,9 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FreeEntryListWithCallbacks target_0204f7b8
+#define ArrayFree target_0204f7b8
+#define TableFree target_0204fc98
 #define gsimalloc target_020511fc
 #define gsifree target_0205122c
 #define PollDiscoveryPackets target_0206f480
+#define TableMapSafe2 target_0204feec
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,8 +12,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- FreeEntryListWithCallbacks();
- target_0204fc98();
+ ArrayFree();
+ TableFree();
  target_02050014();
  target_02050660();
  gsimalloc();
@@ -20,7 +21,7 @@ typedef unsigned char u8;
  target_0206c584();
  target_0206e734();
  PollDiscoveryPackets();
-s32 target_0204feec();
+s32 TableMapSafe2();
 s32 target_02050664();
 s32 target_0206dfc4();
 s32 target_0206e0b8();
@@ -60,7 +61,7 @@ s32 main_0206f0d8_usa_m2c(void *arg0) {
     s32 sp0;
 
     sp0 = target_02050664();
-    if (target_0204feec(M2C_FIELD(arg0, s32 *, 0xC), target_0206f080, &sp0) == 0) {
+    if (TableMapSafe2(M2C_FIELD(arg0, s32 *, 0xC), target_0206f080, &sp0) == 0) {
         return 1;
     }
     return 0;
@@ -103,8 +104,8 @@ void main_0206eb3c_usa_m2c(void *arg0) {
         return;
     }
     target_02050014(M2C_FIELD(arg0, s32 *, 0));
-    target_0204fc98(M2C_FIELD(arg0, s32 *, 0xC));
-    FreeEntryListWithCallbacks(M2C_FIELD(arg0, s32 *, 0x10));
+    TableFree(M2C_FIELD(arg0, s32 *, 0xC));
+    ArrayFree(M2C_FIELD(arg0, s32 *, 0x10));
     gsifree(arg0);
     target_02050660();
 }

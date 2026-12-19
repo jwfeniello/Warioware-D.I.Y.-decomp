@@ -1,35 +1,21 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectLowerBackgroundLayer ov024_021ef180_usa_SelectLowerBackgroundLayer
+#define SetOrbulonSubBg1 ov024_021ef180_usa_SelectLowerBackgroundLayer
 #define gScreens target_020c94f4
-#define gSubBg1 target_021a0b34
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
-#define gMainBg1 target_021a0ae4
-#define QueueCanvasToVram target_01ff87cc
+#define gSubBg1 target_021a0b34
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" {
-struct LayerState {
-  u8 reserved[16];
-  unsigned primary;
-  u8 reserved2[0x138 - 0x14];
-  unsigned secondary;
-};
-extern LayerState gScreens;
-extern u8 gMainBg1[], gSubBg1[];
-const int extern target_021ef9a8[];
-int extern target_021f111c[];
-void LoadSceneBackgroundCharData(int, int, int, int), QueueCanvasToVram(u8 *, int, int),
-    LoadTileResourceAt(u8 *, int, u8 *);
-}
+#include "wwdiy/orbulon_stage.h"
 
-extern "C" void SelectLowerBackgroundLayer(u8 *state,
-                                                              int index) {
-  if (index < 0) {
-    gScreens.secondary &= ~2;
+// Shows a picture (enum OrbulonSubScreen) on sub BG1, the smoke in front of
+// the sky; a negative number hides the layer.
+extern "C" void SetOrbulonSubBg1(OrbulonStage *stage, int picture) {
+  if (picture < 0) {
+    gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
     return;
   }
-  gScreens.secondary |= 2;
-  LoadSceneBackgroundCharData(37, target_021f111c[target_021ef9a8[index]], 0, 1);
-  LoadTileResourceAt(gSubBg1, 0, state + 0x42750 + index * 20);
+  gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG1;
+  LoadSceneBackgroundCharData(TARGET_SUB_BG1, gOrbulonCharacters[gOrbulonSubCharacters[picture]],
+                              0, 1);
+  LoadTileResourceAt(&gSubBg1, 0, &stage->subScreens[picture]);
 }

@@ -2,7 +2,7 @@
 #define SelectFrameCopySource ov017_021fa240_usa_SelectFrameCopySource
 #define gGraphicsSelectorObject target_021a2ba4
 #define PlayMotionWithCallback target_0200ee5c
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define gSaveManagerHigh target_021cad24
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectSize target_02030fec
@@ -23,7 +23,7 @@ int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 wh
 int GetObjectSize(u8 *, int);         /* object size 0-3 */
 void PlaySoundEffect(GraphicsSound *, int),
     PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
-    MoveSpriteToObjectPos(GraphicsWidget *, GraphicsWidget *, int, int),
+    MoveDisplayObjectToObject(GraphicsWidget *, GraphicsWidget *, int, int),
     UpdateFrameCopyOkButton(GraphicsObjectMenu *),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int);
@@ -57,8 +57,8 @@ extern "C" void SelectFrameCopySource(GraphicsObjectMenu *menu,
       cb.encodedThisAdjustment -= 112;
       PlayMotionWithCallback(&menu->costList, 0, cb);
     }
-    MoveSpriteToObjectPos(&menu->animationWidgets[ANIMATION_MARK], button, 8, 4);
-    MoveSpriteToObjectPos(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);
+    MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_MARK], button, 8, 4);
+    MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);
     UpdateFrameCopyOkButton(menu);
     int size = GetObjectSize(*game, gGraphicsSelectorObject);
     menu->selectorObject = gGraphicsSelectorObject;

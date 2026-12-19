@@ -2,8 +2,8 @@
 #define ShowTransferStatePrompt ov005_021fa0cc_usa_ShowTransferStatePrompt
 #define gNoCallback target_020bfc00
 #define ShowTransferMenuPrompt target_021fcb2c
-#define IsSaveRecordMatchDefault target_02040060
-#define CheckShopRecordAvailable target_02040038
+#define IsShelfEntryInExtraSlot target_02040060
+#define HasShelfExtraItem target_02040038
 #define IsTransferSendModeActive target_021fa288
 #define SetTransferPromptCallbackSetFlag target_021fa2b8
 #define GetMessageString target_0200c3cc
@@ -32,7 +32,7 @@ void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
 u8 *SelectTransferDialogSprites(u8 *, int);
 }
 extern "C" {
-int IsSaveRecordMatchDefault(u8 *), CheckShopRecordAvailable(u8 *);
+int IsShelfEntryInExtraSlot(u8 *), HasShelfExtraItem(u8 *);
 void SetTransferDialogText(u8 *, int, int), IncrementTransferCountAndShowPrompt(u8 *);
 }
 extern "C" {
@@ -42,12 +42,12 @@ void SetTransferPromptCallbackSetFlag(u8 *);
 
 extern "C" void ShowTransferStatePrompt(u8 *s) {
   *(int *)(s + 0x25c4) = 1;
-  if (!IsSaveRecordMatchDefault(s + 0x191f4) && IsTransferSendModeActive(s)) {
+  if (!IsShelfEntryInExtraSlot(s + 0x191f4) && IsTransferSendModeActive(s)) {
     u8 *save = *(u8 **)(s + 0x22bd4);
     if (!save[0x2c9a])
       save[0x2c9a] = 1;
   }
-  if (IsSaveRecordMatchDefault(s + 0x191f4)) {
+  if (IsShelfEntryInExtraSlot(s + 0x191f4)) {
     ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7004c), s + 0x28610,
                     s + 0x28b60);
     MemberCallbackRecord next = target_02204fa0[291];
@@ -55,7 +55,7 @@ extern "C" void ShowTransferStatePrompt(u8 *s) {
     ShowPromptChoice2(s, 0, next, gNoCallback, gNoCallback,
                     gNoCallback, gNoCallback);
     *(int *)(s + 0x25c4) = 0;
-  } else if (CheckShopRecordAvailable(s + 0x191f4)) {
+  } else if (HasShelfExtraItem(s + 0x191f4)) {
     ShowTransferMenuPrompt(s, GetMessageString(gMessageBank, 0x7004c), s + 0x28610,
                     s + 0x28b60);
     MemberCallbackRecord next = target_02204fa0[290];

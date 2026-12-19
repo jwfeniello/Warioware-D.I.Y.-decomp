@@ -1,13 +1,15 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PlayRecordedInput main_02049148_usa_PlayRecordedInput
+#define ScriptCmdPlayTouch main_02049148_usa_PlayRecordedInput
 #define gTouchInput target_020c97d8
+#define gTouchRecordings target_020b8470
 #define FreeHeapLocked target_0200274c
-#define ResolveScriptVariableOperandS32 target_0204ce94
-#define LoadTwoResources target_0200136c
+#define ReadScriptS32 target_0204ce94
+#define SetRomDirectory target_0200136c
 #define StartTouchPlayback target_02005ae8
-#define ReadScriptedTouchPosition target_0204d0bc
-#define ClearField814 target_02005b48
+#define MoveHandToNextTouch target_0204d0bc
+#define StopTouchPlayback target_02005b48
 #define ReadFileIntoBuffer target_02001248
+#define gScriptCommand target_021cc998
 /* NAMES END */
 #include "generated/script_command.h"
 struct InputRecording {
@@ -16,35 +18,35 @@ struct InputRecording {
 };
 extern "C" {
 extern u8 gTouchInput[], target_020c28c4[];
-extern InputRecording target_020b8470[];
-void FreeHeapLocked(void *), LoadTwoResources(u8 *),
+extern InputRecording gTouchRecordings[];
+void FreeHeapLocked(void *), SetRomDirectory(u8 *),
     StartTouchPlayback(u8 *, void *, unsigned, int, int, int),
-    ReadScriptedTouchPosition(u8 *), ClearField814(u8 *);
+    MoveHandToNextTouch(u8 *), StopTouchPlayback(u8 *);
 u8 *ReadFileIntoBuffer(u8 *, int, unsigned *);
 }
-extern "C" int PlayRecordedInput(u8 *script) {
+extern "C" int ScriptCmdPlayTouch(u8 *script) {
   if (!script[0xd5]) {
-    u8 *command = (u8 *)&target_021cc998;
+    u8 *command = (u8 *)&gScriptCommand;
     script[0xd5] = 1;
     int id = 0, x = 0, y = 0;
-    ResolveScriptVariableOperandS32(script, &id, command + 4);
-    ResolveScriptVariableOperandS32(script, &x, command + 12);
-    ResolveScriptVariableOperandS32(script, &y, command + 20);
+    ReadScriptS32(script, &id, command + 4);
+    ReadScriptS32(script, &x, command + 12);
+    ReadScriptS32(script, &y, command + 20);
     if (id < 71) {
       if (*(u8 **)(script + 0x308)) {
         FreeHeapLocked(*(u8 **)(script + 0x308));
         *(u8 **)(script + 0x308) = 0;
       }
       *(unsigned *)(script + 0xe0) = 0;
-      LoadTwoResources(target_020c28c4);
-      *(u8 **)(script + 0x308) = ReadFileIntoBuffer(target_020b8470[id].file, 0,
+      SetRomDirectory(target_020c28c4);
+      *(u8 **)(script + 0x308) = ReadFileIntoBuffer(gTouchRecordings[id].file, 0,
                                                  (unsigned *)(script + 0xe0));
       *(unsigned *)(script + 0xe0) >>= 3;
-      script[0xdc] = target_020b8470[id].kind;
+      script[0xdc] = gTouchRecordings[id].kind;
       StartTouchPlayback(gTouchInput, *(u8 **)(script + 0x308),
                       *(unsigned *)(script + 0xe0), script[0xdc], x, y);
       if (((unsigned)script[0xe4] << 30) >> 31)
-        ReadScriptedTouchPosition(script);
+        MoveHandToNextTouch(script);
     }
     return 0;
   }
@@ -52,7 +54,7 @@ extern "C" int PlayRecordedInput(u8 *script) {
     script[0x21] &= ~1;
     return 0;
   }
-  ClearField814(gTouchInput);
+  StopTouchPlayback(gTouchInput);
   if (*(u8 **)(script + 0x308)) {
     FreeHeapLocked(*(u8 **)(script + 0x308));
     *(u8 **)(script + 0x308) = 0;

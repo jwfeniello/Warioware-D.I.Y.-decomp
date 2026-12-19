@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferEntryScrollAnimationForwardA ov005_021f8c70_usa_m2c
 #define ProcessField22BD8 ov005_021f93dc_usa_m2c
@@ -7,7 +6,7 @@
 #define IsTransferSendModeActive ov005_021fa288_usa_m2c
 #define UpdateTransferEntryScrollAnimation target_021f8c80
 #define GetTransferContext_020263b8 target_020263b8
-#define Transfer_Call02022258 target_020266d4
+#define Transfer_ProcessStateUpdate target_020266d4
 #define ResetKeyboardResult target_0203b330
 #define SaveTransferChanges target_021f8284
 #define RefreshTransferSlotActions target_021f8304
@@ -21,7 +20,7 @@ typedef signed char s8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
  GetTransferContext_020263b8();
- Transfer_Call02022258();
+ Transfer_ProcessStateUpdate();
  ResetKeyboardResult();
  SaveTransferChanges();
  RefreshTransferSlotActions();
@@ -42,7 +41,7 @@ void ProcessField22BD8(void *arg0) {
 }
 
 void CommitTransferSlotChanges(void *arg0) {
-    Transfer_Call02022258(GetTransferContext_020263b8(), target_021a2b84 + (target_021a2bc8 * 5));
+    Transfer_ProcessStateUpdate(GetTransferContext_020263b8(), target_021a2b84 + (target_021a2bc8 * 5));
     UpdateTransferContextByte(arg0);
     target_021a2b5f = 1;
     SaveTransferChanges(arg0);

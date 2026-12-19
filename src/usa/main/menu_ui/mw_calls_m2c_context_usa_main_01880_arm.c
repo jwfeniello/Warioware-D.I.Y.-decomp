@@ -1,91 +1,99 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetRecordSlotPointer main_02042b6c_usa_context
-#define SetMenuSlotPointer main_02042bf4_usa_context
-#define SetMenuSpriteSlotPointer main_02042b98_usa_context
-#define GetRecordBarChartValue main_02042d84_usa_context
+#define SetCaseSprite234 main_02042b6c_usa_context
+#define SetCaseBackDigit main_02042bf4_usa_context
+#define SetCaseDateSprite main_02042b98_usa_context
+#define GetCaseChartValue main_02042d84_usa_context
 #define PlaceCaseSprite234 target_02042520
 #define PlaceCaseDateSprite target_02042568
-#define SetMenuSlotWidthFromTable target_02042604
-#define GetRecordStatPrimary target_0202a5a0
-#define GetRecordStatSecondary target_0202a5c0
+#define PlaceCaseBackDigit target_02042604
+#define GetSlotWeeklySales target_0202a5a0
+#define GetBuiltinWeeklySales target_0202a5c0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
+#include "wwdiy/save.h"
 
- PlaceCaseSprite234();
- PlaceCaseDateSprite();
- SetMenuSlotWidthFromTable();
-extern s32 GetRecordStatPrimary();
-extern s32 GetRecordStatSecondary();
+void PlaceCaseSprite234();
+void PlaceCaseDateSprite();
+void PlaceCaseBackDigit();
+extern int GetSlotWeeklySales();
+extern int GetBuiltinWeeklySales();
 
-void SetRecordSlotPointer(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg1 < 0) {
+/* A sprite array of the case by its first element's field; the elements are
+ * addressed as the case plus i * 4, as in the retail code. */
+#define CASE_SPRITE(box, array, i) (((CreationCase *)((box) + ((i) * 4)))->array[0])
+
+/* Gives the case sprite `i` of sprites234 (null to take it away) and places
+ * it. */
+void SetCaseSprite234(int box, int i, int sprite) {
+    if (i < 0) {
         return;
     }
-    if (arg1 >= 0xF) {
+    if (i >= CASE_SPRITES_234) {
         return;
     }
-    M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x234) = arg2;
-    if (arg2 == 0) {
+    CASE_SPRITE(box, sprites234, i) = (MenuSprite *)sprite;
+    if (sprite == 0) {
         return;
     }
-    PlaceCaseSprite234((void *) arg0, arg1, (void *) arg2);
+    PlaceCaseSprite234(box, i, sprite);
 }
 
-void SetMenuSlotPointer(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg1 < 0) {
+/* Gives the case digit `i` of the date on its back (null to take it away)
+ * and places it. */
+void SetCaseBackDigit(int box, int i, int sprite) {
+    if (i < 0) {
         return;
     }
-    if (arg1 >= 6) {
+    if (i >= CASE_BACK_SPRITES) {
         return;
     }
-    M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x294) = arg2;
-    if (arg2 == 0) {
+    CASE_SPRITE(box, caseBackDateDigits, i) = (MenuSprite *)sprite;
+    if (sprite == 0) {
         return;
     }
-    SetMenuSlotWidthFromTable(arg0, (void *) arg1, arg2);
+    PlaceCaseBackDigit(box, i, sprite);
 }
 
-void SetMenuSpriteSlotPointer(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg1 < 0) {
+/* Gives the case digit `i` of the date on the package (null to take it
+ * away) and places it. */
+void SetCaseDateSprite(int box, int i, int sprite) {
+    if (i < 0) {
         return;
     }
-    if (arg1 >= 6) {
+    if (i >= CASE_DATE_SPRITES) {
         return;
     }
-    M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0x270) = arg2;
-    if (arg2 == 0) {
+    CASE_SPRITE(box, caseDateDigits, i) = (MenuSprite *)sprite;
+    if (sprite == 0) {
         return;
     }
-    PlaceCaseDateSprite((void *) arg0, arg1, (void *) arg2);
+    PlaceCaseDateSprite(box, i, sprite);
 }
 
-u32 GetRecordBarChartValue(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    u16 var_r0;
+/* Bar `week` of the sales chart on the back of the case: from the save
+ * record's tables (source 0 and 1) or from the creation's own header
+ * (source 2, CreationHeader.weeklySales). */
+unsigned int GetCaseChartValue(CreationCase *box, int header, int record, int source, int slot, int week) {
+    unsigned short sales;
 
-    var_r0 = 0;
-    switch (arg3) {
+    sales = 0;
+    switch (source) {
     default:
         return 0U;
     case 0:
-        if (arg2 == 0) {
+        if (record == 0) {
             return 0U;
         }
-        return (u32) GetRecordStatPrimary(arg2, M2C_FIELD(arg0, s32 *, 0x1C8), arg4, arg5);
+        return (unsigned int)GetSlotWeeklySales(record, box->kind, slot, week);
     case 1:
-        if (arg2 == 0) {
+        if (record == 0) {
             return 0U;
         }
-        return (u32) GetRecordStatSecondary(arg2, M2C_FIELD(arg0, s32 *, 0x1C8), arg4, arg5);
+        return (unsigned int)GetBuiltinWeeklySales(record, box->kind, slot, week);
     case 2:
-        if (arg1 != 0) {
-            var_r0 = M2C_FIELD((arg1 + (arg5 * 2)), u16 *, 0xB0);
+        if (header != 0) {
+            sales = ((CreationHeader *)(header + (week * 2)))->weeklySales[0];
         }
-        return (u32) var_r0;
+        return (unsigned int)sales;
     }
 }
-

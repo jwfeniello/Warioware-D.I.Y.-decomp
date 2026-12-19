@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmGeneratorOptionsAndRandomize ov018_021f9814_usa_state_callback
 #define gRandom target_01ffe200
+#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoIMenuBase target_020c165c
 #define NextMicrogameRandomValue target_01ff8024
 #define RuntimeU32Div target_020b4174
 #define DynamicCast target_020b6384
@@ -20,7 +22,7 @@ typedef void (Receiver::*Callback)(void *);
     if (obj && (*(Callback *)&(panel)->field))                                 \
       (obj->*(*(Callback *)&(panel)->field))(panel);                           \
   }
-extern "C" u8 gRandom[], target_020c0544[], target_020c165c[], target_0220c3dc[];
+extern "C" u8 gRandom[], gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[], target_0220c3dc[];
 extern "C" unsigned NextMicrogameRandomValue(void *);
 /* Quotient in the low word, remainder in the high word (r1). */
 extern "C" unsigned long long RuntimeU32Div(unsigned, unsigned);
@@ -42,7 +44,7 @@ extern "C" void ConfirmGeneratorOptionsAndRandomize(SongGeneratorPanel *panel) {
   }
   u8 *p = (u8 *)panel->parent;
   if (p)
-    p = DynamicCast(p, target_020c0544, target_020c165c, -1);
+    p = DynamicCast(p, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
   if (p) {
     CancelPromptWindow(p);
     *(Callback *)(p + 0x158) = *(Callback *)(target_0220c3dc + 0x20);

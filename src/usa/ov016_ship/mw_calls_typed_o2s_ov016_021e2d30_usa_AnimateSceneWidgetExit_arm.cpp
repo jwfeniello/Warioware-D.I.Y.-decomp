@@ -2,6 +2,7 @@
 #define DropShipSprite ov016_021e2d30_usa_AnimateSceneWidgetExit
 #define PushShownMotionKeyframe target_0200d75c
 #define DynamicCast target_020b6384
+#define gTypeInfoCDisplayObject target_020c0544
 #define ClearMotion target_0200d814
 #define PushAnimationKeyframe target_0200d7bc
 /* NAMES END */
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 /* The type descriptors DynamicCast converts between: data_020c0588 is
  * probably the sprite class (CSprite). */
 extern "C" {
-extern u8 target_020c0544[], target_020c0588[];
+extern u8 gTypeInfoCDisplayObject[], target_020c0588[];
 ShipSprite *DynamicCast(ShipSprite *, u8 *, u8 *, int);
 void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
     PushAnimationKeyframe(u8 *, int, int, int, int, int, int, int);
@@ -23,7 +24,7 @@ void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
 extern "C" void DropShipSprite(ShipScreen *, ShipSprite *widget) {
   ShipSprite *sprite = widget;
   if (sprite)
-    sprite = DynamicCast(sprite, target_020c0544, target_020c0588, -1);
+    sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, target_020c0588, -1);
   bool upper = sprite && (sprite->target & GRAPHICS_MAIN_ENGINE);
   short y = (upper ? -192 : 0) + 120;
   short end = y + 238;

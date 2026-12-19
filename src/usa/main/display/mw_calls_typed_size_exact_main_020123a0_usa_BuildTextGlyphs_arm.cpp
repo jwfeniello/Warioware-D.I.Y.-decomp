@@ -8,7 +8,7 @@
 #define strncpy target_020ab4f0
 #define NNS_G2dFontFindGlyphIndex target_0208a018
 #define NNS_G2dFontGetCharWidthsFromIndex target_0208a060
-#define Alloc target_02002840
+#define OperatorNew target_02002840
 #define ConstructSpriteB target_02011758
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
 #define MemClear target_020b68d0
@@ -48,7 +48,7 @@ extern "C" int GetUtf8SequenceLength(const char *);
 extern "C" void strncpy(char *, const char *, int);
 extern "C" u32 NNS_G2dFontFindGlyphIndex(Font *font, int c);
 extern "C" u8 *NNS_G2dFontGetCharWidthsFromIndex(Font *font, u32 c);
-extern "C" u8 *Alloc(u32 size); /* callee ignores r1; the comparator sees its conditional mov as a read */
+extern "C" u8 *OperatorNew(u32 size); /* callee ignores r1; the comparator sees its conditional mov as a read */
 extern "C" u8 *ConstructSpriteB(u8 *);
 extern "C" void NNS_G2dCharCanvasInitForOBJ1D(SceneCharCanvas *, u8 *characters, int widthTiles, int heightTiles, int colorMode);
 extern "C" void *MemClear(void *, u32);
@@ -135,7 +135,7 @@ extern "C" void BuildTextGlyphs(u8 *message, u32 cells, u16 charName, s16 objInd
             x = (s16)(x + (spacing + (CHAR_WIDTH(widths) - 2)));
             continue;
         }
-        GlyphSprite *sprite = (GlyphSprite *)Alloc(sizeof(DisplaySpriteControl));
+        GlyphSprite *sprite = (GlyphSprite *)OperatorNew(sizeof(DisplaySpriteControl));
         if (sprite != 0)
             sprite = (GlyphSprite *)ConstructSpriteB((u8 *)sprite);
         sprite->cells = cells;

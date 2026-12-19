@@ -1,22 +1,24 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorListPanel ov019_021fde10_usa_menu_arguments
 #define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ShowSlidingEditorControl_022033b4 target_022033b4
 #define GetEditorToolbarOffset target_02203634
-#define IsSceneEnabled target_02039dbc
-#define SeekControlAnimationToEnd target_0200e360
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
+#define JumpObjectMotionToEnd target_0200e360
 #define PlaySoundIfEnabled target_02005b84
 #define PlayMotionWithCallback target_0200ee5c
-#define MoveControlToControl target_0200ef78
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define PlaceDisplayObjectAt target_0200ef78
+#define MoveDisplayObjectTo target_0200f084
+#define DrawEditedRuleText target_021f1b0c
+#define DrawWinGroupText target_021f33e4
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
 #define LoadEditorTimelineTilemapA_021f82e4 target_021f82e4
 #define RefreshEditorRecordButtons target_021fae68
+#define SlideEditorListPanels target_021fbc8c
 #define RefreshEditorListEntryButtons target_021fd060
 #define PositionEditorPanel_0220421c target_0220421c
 #define SetEditorInputMode1 target_022043bc
@@ -33,22 +35,22 @@ typedef signed char s8;
 extern EditorCallback gNoCallback;  /* the empty callback */
 extern s32 gMessageBank;
 s16 GetEditorToolbarOffset(MicrogameEditor *);
-s32 IsSceneEnabled(void);
+s32 IsSaveFlag2ClearOrEditLocked(void);
 s8 *GetMessageString(s32 *bank, s32 id);
-u32 SeekControlAnimationToEnd(EditorControl *);
+u32 JumpObjectMotionToEnd(EditorControl *);
 void PlaySoundIfEnabled(u8 *sound, s32 id);
 void SetMotionReverse(EditorControl *, s32 active);
 void PlayMotionWithCallback(EditorPanel *, s32, EditorCallback);
-void MoveControlToControl(EditorControl *, EditorControl *);
-void MoveWidgetToAbsolutePositionAlt(EditorPanel *, s32 x, s32 y, u32, u8);
-void DrawEditorPromptBackground(MicrogameEditor *, u8 *image, s32 text);
+void PlaceDisplayObjectAt(EditorControl *, EditorControl *);
+void MoveDisplayObjectTo(EditorPanel *, s32 x, s32 y, u32, u8);
+void DrawPromptTextLayer(MicrogameEditor *, u8 *image, s32 text);
 /* Probably draw the rows of the rule-item list / the win-condition list. */
-s32 target_021f1b0c(MicrogameEditor *, s32, s32, s32);
-void target_021f33e4(MicrogameEditor *, s32, s32, s32);
+s32 DrawEditedRuleText(MicrogameEditor *, s32, s32, s32);
+void DrawWinGroupText(MicrogameEditor *, s32, s32, s32);
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, s32, s32, s32 row, s32 rows);
 void LoadEditorTimelineTilemapA_021f82e4(void *);
 void RefreshEditorRecordButtons(MicrogameEditor *);
-void target_021fbc8c(MicrogameEditor *, s32, s32);
+void SlideEditorListPanels(MicrogameEditor *, s32, s32);
 void RefreshEditorListEntryButtons(MicrogameEditor *);
 void ShowSlidingEditorControl_022033b4(MicrogameEditor *, EditorPanel *, s32 reverse, s32 horizontal);
 void PositionEditorPanel_0220421c(MicrogameEditor *, EditorCallback onFinish);
@@ -78,15 +80,15 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
 
     editor->control.flags |= CONTROL_BUSY;
     offset = GetEditorToolbarOffset(editor);
-    MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 0x100, (s32) offset, 8U, 4);
+    MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, (s32) offset, 8U, 4);
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
     PositionEditorPanel_0220421c(editor, gNoCallback);
     switch (editor->state.current) {
     case EDITOR_RULE_ITEM:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, RULE_ITEMS_TITLE));
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, RULE_ITEMS_TITLE));
         break;
     case EDITOR_WIN_CONDITION:
-        DrawEditorPromptBackground(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, WIN_CONDITIONS_TITLE));
+        DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, WIN_CONDITIONS_TITLE));
         break;
     }
     SetMotionReverse(&editor->TOOLBAR(2), 0);
@@ -97,13 +99,13 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
     SetMotionReverse(&editor->TOOLBAR(16), 0);
     SetMotionReverse(&editor->TOOLBAR(17), 0);
     SetMotionReverse(&editor->TOOLBAR(18), 0);
-    SeekControlAnimationToEnd(&editor->TOOLBAR(15));
+    JumpObjectMotionToEnd(&editor->TOOLBAR(15));
     switch (editor->state.current) {
     case EDITOR_RULE_ITEM:
-        target_021f1b0c(editor, 0, LIST_ROWS, 1);
+        DrawEditedRuleText(editor, 0, LIST_ROWS, 1);
         break;
     case EDITOR_WIN_CONDITION:
-        target_021f33e4(editor, 0, LIST_ROWS, 1);
+        DrawWinGroupText(editor, 0, LIST_ROWS, 1);
         break;
     }
     LoadEditorTimelineTilemapA_021f82e4(editor);
@@ -117,7 +119,7 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
         SetEditorInputMode2(editor);
         ShowSlidingEditorControl_022033b4(editor, &editor->ruleItemPanel, reverse, 0);
     }
-    target_021fbc8c(editor, 0, 0);
+    SlideEditorListPanels(editor, 0, 0);
     switch (editor->state.current) {
     case EDITOR_RULE_ITEM:
         RefreshEditorRecordButtons(editor);
@@ -126,11 +128,11 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
         RefreshEditorListEntryButtons(editor);
         break;
     }
-    MoveControlToControl(&editor->ITEM_CURSOR, &editor->ruleItemButtons[editor->item]);
+    PlaceDisplayObjectAt(&editor->ITEM_CURSOR, &editor->ruleItemButtons[editor->item]);
     if (editor->state.current != EDITOR_RULE_ITEM) {
         return;
     }
-    if (IsSceneEnabled() == 0) {
+    if (IsSaveFlag2ClearOrEditLocked() == 0) {
         return;
     }
     PlaySoundIfEnabled(editor->sound29E8, ITEM_LIST_SOUND);

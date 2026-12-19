@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressRecordDjStopButton ov027_021e0598_usa_RestartSelectedSoundItem
 #define InitTempoTiming target_020346e8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetEntryAnimation target_02011960
 #define SlideRecordDjDiscLabel target_021e1030
 #define HighlightRecordDjPattern target_021e1204
@@ -10,7 +10,7 @@
 #include "generated/member_callback.h"
 #include "wwdiy/record_dj.h"
 extern "C" {
-void ActivateButtonAndPlaySound(void *, void *, int, int, int),
+void ShowButtonStateAndPlaySound(void *, void *, int, int, int),
     SetEntryAnimation(void *, int, int), InitTempoTiming(MusicTiming *, int),
     SlideRecordDjDiscLabel(RecordDj *, int), HighlightRecordDjPattern(RecordDj *),
     StopRecordDjVoices(RecordDj *);
@@ -27,7 +27,7 @@ template <class T, class P> inline T &sceneField(const P &base, int offset) {
  * is there (stopped, not on the first pattern), to the first pattern. The
  * step is read through sceneField: dj->timing.step compiles differently. */
 extern "C" void PressRecordDjStopButton(RecordDj *dj, RecordDjSprite *button) {
-  ActivateButtonAndPlaySound(dj, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(dj, button, 0, 1, 0);
   SetEntryAnimation(&dj->controls[RECORD_DJ_PLAY], 2, 0);
   RECORD_DJ_SET_CALLBACK(dj->controls[RECORD_DJ_PLAY].press, RECORD_DJ_CB_PLAY_B);
   int pattern = dj->pattern;

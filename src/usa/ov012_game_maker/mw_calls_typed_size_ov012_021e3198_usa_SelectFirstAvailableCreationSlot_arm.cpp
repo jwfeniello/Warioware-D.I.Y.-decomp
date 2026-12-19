@@ -3,14 +3,14 @@
 #define SetControlVisibility target_0200ea20
 #define IsObjectSlotUsed target_02030964
 #define SetMotionReverse target_0200ee2c
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define LayoutMakerAnimationPreviews target_021e896c
 #define gSaveManagerHigh target_021cad24
 #define LoadTileResourceAt target_02008fac
 #define CopyTilemap target_02008fe0
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define SetSpriteAnimationIndex target_0200aa2c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -19,14 +19,14 @@ typedef unsigned short u16;
 #include "wwdiy/microgame_maker.h"
 extern "C" {
 void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
-    SetControlVisibility(u8 *, int), SetControlPositionAndRefresh(u8 *, int, int),
-    SetSpriteAnimationIndex(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
+    SetControlVisibility(u8 *, int), PlaceDisplayObject(u8 *, int, int),
+    SetSpriteAnimationIndex(u8 *, int), MoveDisplayObjectTo(u8 *, int, int, int, int),
     StartMotionDelay(u8 *, u16);
 }
 extern "C" {
 extern int gMakerArtItem, gMakerObject;
 int IsObjectSlotUsed(u8 *, int);
-void MoveSpriteToObjectPos(u8 *, u8 *, int, int), LayoutMakerAnimationPreviews(u8 *, int, int),
+void MoveDisplayObjectToObject(u8 *, u8 *, int, int), LayoutMakerAnimationPreviews(u8 *, int, int),
     SetMotionReverse(u8 *, int);
 }
 extern "C" u8 gSaveManagerHigh[];
@@ -57,7 +57,7 @@ extern "C" void BeginObjectCopy(MicrogameMaker *scene) {
       break;
     }
   }
-  MoveSpriteToObjectPos((u8 *)&scene->artButtons[ART_BUTTON_CURSOR], (u8 *)&scene->artButtons[gMakerArtItem], 8, 4);
+  MoveDisplayObjectToObject((u8 *)&scene->artButtons[ART_BUTTON_CURSOR], (u8 *)&scene->artButtons[gMakerArtItem], 8, 4);
   LayoutMakerAnimationPreviews((u8 *)scene, gMakerArtItem - 1, 0);
   SetMotionReverse((u8 *)&scene->objectNameList, 0);
   SetMotionReverse((u8 *)&scene->costList, 0);

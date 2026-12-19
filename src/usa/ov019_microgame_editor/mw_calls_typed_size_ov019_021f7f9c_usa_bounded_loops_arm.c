@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadRowButtonBackground ov019_021f7f9c_usa_bounded_loops
 #define gScreens target_020c94f4
@@ -6,7 +5,7 @@
 #define LoadScreenTilemap target_02009380
 #define ClearRowButtonTiles target_021f86e0
 #define CopyRowButtonTiles target_021f879c
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define FillTilemapRange target_02008e20
 #define FillTilemapSequence target_02009770
 /* NAMES END */
@@ -14,7 +13,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
-extern int LoadTwoResources();
+extern int SetRomDirectory();
 extern u8 gScreens[];   /* background layer settings */
 extern u8 gBgLayers[];   /* probably a main-screen tile layer */
 extern u8 target_021a0b0c[];   /* the layer the label canvas is shown on */
@@ -43,7 +42,7 @@ void LoadRowButtonBackground(MicrogameEditor *editor, int rows, const u8 *flags)
   int i;
   int j;
 
-  LoadTwoResources(target_0220f170);
+  SetRomDirectory(target_0220f170);
   if (rows == 4)
     LoadScreenTilemap(gBgLayers, target_0220f424, 0, 0);
   else

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TransferScrollButtonHandlerPrev ov005_021f702c_usa_point_update
 #define SelectTransferScrollTarget target_021f37a0

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartTransferPromptAnim5720 ov005_021f1b8c_usa_m2c_objects_sweep_sp2p4_args
 #define PlayTransferPromptSequenceA ov005_021f1bc0_usa_m2c_objects_sweep_sp2p4_args

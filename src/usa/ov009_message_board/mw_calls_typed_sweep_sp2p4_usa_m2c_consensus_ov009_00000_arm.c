@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMessageBoard ov009_021de704_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteMessageBoard ov009_021de85c_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ReleaseMessageBoardResources target_021df5ac
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
@@ -22,7 +21,7 @@ extern int target_021e1ee0;
 extern int target_021e1f50;
 int DestroySoundHandle(void *);
 int DestroyMemberAt20(void *);
-int DestructWidget_02012898(void *);
+int DestructSprite(void *);
 void * DestructImageBuffer(void *);
 void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
@@ -39,17 +38,17 @@ MessageBoard * DestructMessageBoard(MessageBoard *board) {
     ReleaseMessageBoardResources(board);
     DestroySoundHandle(board->fade.sound);
     DestroyMemberAt20(board->fade.motion);
-    DestroyArray(board->startSprites, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(board->startSprites, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->startList);
-    DestroyArray(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->detailList);
-    DestroyArray(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->scrollBarList);
-    DestroyArray(&board->cursor, 3, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(&board->cursor, 3, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->cursorList);
-    DestroyArray(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->rowList);
-    DestroyArray(&board->backButton, 1, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(&board->backButton, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->backList);
     DestroyArray(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(board, &target_021e1cec);
@@ -64,17 +63,17 @@ MessageBoard * DeleteMessageBoard(MessageBoard *board) {
     ReleaseMessageBoardResources(board);
     DestroySoundHandle(board->fade.sound);
     DestroyMemberAt20(board->fade.motion);
-    DestroyArray(board->startSprites, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(board->startSprites, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->startList);
-    DestroyArray(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->detailList);
-    DestroyArray(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->scrollBarList);
-    DestroyArray(&board->cursor, 3, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(&board->cursor, 3, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->cursorList);
-    DestroyArray(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->rowList);
-    DestroyArray(&board->backButton, 1, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(&board->backButton, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&board->backList);
     DestroyArray(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(board, &target_021e1cec);

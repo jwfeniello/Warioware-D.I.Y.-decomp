@@ -3,10 +3,11 @@
 #define ShowTransferMenuPrompt target_021fcb2c
 #define ClearTransferPromptIfIdle target_021fc6c4
 #define RouteTransferPrompt target_02200620
+#define gSaveRecord2000 target_021a4d24
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define RestoreTransferState target_021e6ec4
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define GetCappedSceneCounter target_021f08d0
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
@@ -45,8 +46,8 @@ void ConfigureTransferTransition(u8 *, MemberCallbackRecord, int, int, int),
 extern "C" {
 extern MemberCallbackRecord target_02205660;
 extern unsigned target_021a59ec;
-extern u8 target_021a4d24[], gSaveManagerHigh[], gSaveManager[];
-void RestoreTransferState(u8 *), CommitSaveWithWorkerSync(u8 *);
+extern u8 gSaveRecord2000[], gSaveManagerHigh[], gSaveManager[];
+void RestoreTransferState(u8 *), WriteSaveAndWait(u8 *);
 int GetCappedSceneCounter(u8 *);
 }
 
@@ -64,7 +65,7 @@ extern "C" void ShowTransferResultNotice(u8 *s) {
   unsigned *const counter = &target_021a59ec;
   if (++*counter > maximum)
     *counter = maximum;
-  target_021a4d24[0xd7f] = GetCappedSceneCounter(s);
+  gSaveRecord2000[0xd7f] = GetCappedSceneCounter(s);
   gSaveManagerHigh[0xb08] = 1;
-  CommitSaveWithWorkerSync(gSaveManager);
+  WriteSaveAndWait(gSaveManager);
 }

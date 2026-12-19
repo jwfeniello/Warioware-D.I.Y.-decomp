@@ -1,7 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSpritePulse main_0200fc9c_usa_recovered_types
 #define UpdateSpriteImageMatrix target_0200a90c
+#define gTypeInfoCDisplayObject target_020c0544
 #define DynamicCast target_020b6384
 /* NAMES END */
 #include "wwdiy/display.h"
@@ -9,7 +9,7 @@
 
 void UpdateSpriteImageMatrix(SpriteImage *image);
 /* The typeinfo objects of CDisplayObject and CSprite (__dynamic_cast). */
-extern int target_020c0544;
+extern int gTypeInfoCDisplayObject;
 extern int target_020c0588;
 extern DisplaySpriteControl *DynamicCast(DisplayObject *object, int *from, int *to, int hint);
 
@@ -34,7 +34,7 @@ void UpdateSpritePulse(void *receiver, DisplayObject *object) {
 
     sprite = (DisplaySpriteControl *) object;
     if (object != 0) {
-        sprite = DynamicCast(object, &target_020c0544, &target_020c0588, -1);
+        sprite = DynamicCast(object, &gTypeInfoCDisplayObject, &target_020c0588, -1);
     }
     if (sprite == 0) {
         return;

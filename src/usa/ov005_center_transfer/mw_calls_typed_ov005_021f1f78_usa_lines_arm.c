@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnableTransferSlotAndRefresh ov005_021f1f78_usa_lines
 #define SetTransferSlotEnabled target_0220185c

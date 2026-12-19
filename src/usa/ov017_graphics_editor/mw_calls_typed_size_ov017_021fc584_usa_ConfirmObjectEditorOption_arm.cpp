@@ -6,10 +6,10 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define CreateObjectAnimation target_0202ed94
 #define SetObjectSize target_02030fd8
-#define SquarePlusOne16 target_02031868
+#define GetArtBlocksPerFrame target_02031868
 #define GetFreeObjectTileCount target_0203135c
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -24,12 +24,12 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
-    ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
+    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     CreateObjectAnimation(u8 *, int, int);
 /* Writes the size index (byte 0 of the object record). */
 void SetObjectSize(u8 *, int, int);
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
-unsigned SquarePlusOne16(unsigned);
+unsigned GetArtBlocksPerFrame(unsigned);
 unsigned GetFreeObjectTileCount(u8 *);
 }
 
@@ -51,7 +51,7 @@ extern "C" void PressObjectSizeOk(GraphicsObjectMenu *menu, GraphicsWidget *butt
   unsigned capacity;
   size = menu->objectSize;
   capacity = GetFreeObjectTileCount(*game);
-  int available = capacity >= SquarePlusOne16(size);
+  int available = capacity >= GetArtBlocksPerFrame(size);
   if (!available) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
     ShowSelectionPromptMessage(menu, PROMPT_SIZE_DOES_NOT_FIT, &menu->tilemaps[2], 512);
@@ -59,7 +59,7 @@ extern "C" void PressObjectSizeOk(GraphicsObjectMenu *menu, GraphicsWidget *butt
     cb0.encodedThisAdjustment -= 112;
     ShowPromptSingleA(menu, gNoCallback, cb0);
   } else {
-    ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     SetObjectSize(*game, gGraphicsMenuObject, menu->objectSize);
     CreateObjectAnimation(*game, gGraphicsMenuObject, 0);
     menu->controlTimer = 0;

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayMusicOnce main_02005f30_usa_ast
 #define PlaySoundById target_0208e930_a2

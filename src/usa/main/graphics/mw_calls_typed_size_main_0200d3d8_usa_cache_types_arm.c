@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SeekKeyframeToEnd main_0200d3d8_usa_cache_types
 #define AdvanceKeyframes target_0200cdc4

@@ -10,7 +10,7 @@
 #define InvokeTransferStateCallback target_021fc198
 #define CancelPromptWindow target_020387d4
 #define SetTransferPromptCallback target_021fc004
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -21,7 +21,7 @@ int MarkTransferPromptRequestAndCheckIdle(u8 *), CheckScenePromptState(u8 *), Tr
 u8 *GetTransferContext_020263b8();
 void InvokeTransferStateCallback(u8 *), CancelPromptWindow(u8 *),
     SetTransferPromptCallback(u8 *, int, MemberCallbackRecord),
-    PlaySoundEffectAlt(u8 *, int);
+    StopSoundEffect(u8 *, int);
 }
 extern "C" void UpdateScenePrompt(u8 *scene) {
   if (!MarkTransferPromptRequestAndCheckIdle(scene))
@@ -45,5 +45,5 @@ extern "C" void UpdateScenePrompt(u8 *scene) {
     return;
   CancelPromptWindow(scene);
   SetTransferPromptCallback(scene, 0, gNoCallback);
-  PlaySoundEffectAlt(scene + 0x4bb80, 15);
+  StopSoundEffect(scene + 0x4bb80, 15);
 }

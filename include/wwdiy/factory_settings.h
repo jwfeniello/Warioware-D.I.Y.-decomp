@@ -102,7 +102,7 @@ enum FactoryButton {
     FACTORY_BUTTON_OK = 3              /* menu: FACTORY_STEP_OPEN_ITEM; sound screen:
                                         * FACTORY_STEP_CONFIRM_SOUND */
 };
-#define FACTORY_BUTTON_OK_Y 32         /* SetControlOffsetY of the OK button */
+#define FACTORY_BUTTON_OK_Y 32         /* SetSlideOutDown of the OK button */
 
 /* Messages of bank 24 (LoadMessageBank(gMessageBank, 24)). */
 #define FACTORY_MESSAGE_BANK 24

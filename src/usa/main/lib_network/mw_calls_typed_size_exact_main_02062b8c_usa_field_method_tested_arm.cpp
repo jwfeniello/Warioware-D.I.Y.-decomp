@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define gsifree target_0205122c
-#define FreeEntryListWithCallbacks target_0204f7b8
+#define ArrayFree target_0204f7b8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -9,7 +8,7 @@ typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-extern "C" void FreeEntryListWithCallbacks(s32 *);
+extern "C" void ArrayFree(s32 *);
 extern "C" void gsifree(void *);
 
 struct Object_02067160 {
@@ -43,7 +42,7 @@ extern "C" s32 main_02062b8c_usa_field_method(void **arg0, void *arg1) {
         M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), void **, 0x14) = NULL;
         temp_r0 = M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), s32 **, 0x38);
         if (temp_r0 != NULL) {
-            FreeEntryListWithCallbacks(temp_r0);
+            ArrayFree(temp_r0);
             M2C_FIELD(M2C_FIELD(arg1, void **, 0xC), s32 **, 0x38) = NULL;
         }
         gsifree(M2C_FIELD(arg1, void **, 0xC));

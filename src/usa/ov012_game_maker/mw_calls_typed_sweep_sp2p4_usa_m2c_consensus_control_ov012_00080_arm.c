@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChooseMakerItemIcon ov012_021e7b80_usa_m2c_consensus_control_sweep_sp2p4_default_last_6
 #define SetMakerItemIcon target_021e7c18

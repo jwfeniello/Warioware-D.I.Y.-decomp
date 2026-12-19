@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructMpSRMgr main_02019744_usa_affine
 #define ConstructMpSysSendHandle target_020196e4_a1

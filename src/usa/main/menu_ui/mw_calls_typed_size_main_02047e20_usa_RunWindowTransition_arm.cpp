@@ -4,10 +4,14 @@
 #define LoadUpperScoreBackground target_021ea640
 #define OpenScriptTextWindow target_021ebde8
 #define DynamicCast target_020b6384
-#define ResolveScriptVariableOperandS16 target_0204c84c
+#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoCGTSEditor target_020c27c8
+#define gTypeInfoCRTEditor target_020c2840
+#define ReadScriptS16 target_0204c84c
 #define StartMaskTransition target_020463c0
 #define RestoreMaskDisplay target_02046a2c
 #define ReadScriptBoolean target_0204c52c
+#define gScriptCommand target_021cc998
 /* NAMES END */
 #include "generated/script_command.h"
 /* This file does not include wwdiy/menu_ui.h: through it gScreens is
@@ -50,9 +54,9 @@ extern DisplayMasks gScreens;
 /* RTTI of two scene classes the processor's parent is cast to (the first
  * is ov018's, whose LoadUpperScoreBackground and OpenScriptTextWindow are
  * called). */
-extern u8 target_020c27c8[], target_020c2840[];
+extern u8 gTypeInfoCGTSEditor[], gTypeInfoCRTEditor[];
 void LoadUpperScoreBackground(u8 *), OpenScriptTextWindow(u8 *, int);
-short ResolveScriptVariableOperandS16(u8 *, short *, const void *);
+short ReadScriptS16(u8 *, short *, const void *);
 void StartMaskTransition(Mask *, int, int, int), RestoreMaskDisplay(Mask *);
 }
 /* Operand i of the current command (ScriptCommand.operands[i]), from the
@@ -74,21 +78,21 @@ void StartMaskTransition(Mask *, int, int, int), RestoreMaskDisplay(Mask *);
 extern "C" int ScriptCmdMask(Proc *proc) {
   if (!proc->mask)
     return 1;
-  u8 *command = (u8 *)&target_021cc998;
+  u8 *command = (u8 *)&gScriptCommand;
   u8 open = 1;
   ReadScriptBoolean((u8 *)proc, &open, OPERAND(command, 0));
   if (!proc->waiting) {
     proc->waiting = 1;
     short duration = 0, scale = 1;
     u8 skip = 0;
-    ResolveScriptVariableOperandS16((u8 *)proc, &duration, OPERAND(command, 1));
-    ResolveScriptVariableOperandS16((u8 *)proc, &scale, OPERAND(command, 2));
+    ReadScriptS16((u8 *)proc, &duration, OPERAND(command, 1));
+    ReadScriptS16((u8 *)proc, &scale, OPERAND(command, 2));
     ReadScriptBoolean((u8 *)proc, &skip, OPERAND(command, 3));
     int mode = open ? MASK_OPENING : MASK_CLOSING;
     {
       u8 *object = proc->parent;
       if (object)
-        object = DynamicCast(object, target_020c0544, target_020c27c8, -1);
+        object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCGTSEditor, -1);
       if (object) {
         LoadUpperScoreBackground(object);
         OpenScriptTextWindow(object, 0);
@@ -97,7 +101,7 @@ extern "C" int ScriptCmdMask(Proc *proc) {
     {
       u8 *object = proc->parent;
       if (object)
-        object = DynamicCast(object, target_020c0544, target_020c2840, -1);
+        object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCRTEditor, -1);
       if (object)
         object[SCENE_BYTE_22458] = 0;
     }
@@ -129,7 +133,7 @@ extern "C" int ScriptCmdMask(Proc *proc) {
     {
       u8 *object = proc->parent;
       if (object)
-        object = DynamicCast(object, target_020c0544, target_020c27c8, -1);
+        object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCGTSEditor, -1);
       if (object) {
         LoadUpperScoreBackground(object);
         OpenScriptTextWindow(object, 1);
@@ -138,7 +142,7 @@ extern "C" int ScriptCmdMask(Proc *proc) {
     {
       u8 *object = proc->parent;
       if (object)
-        object = DynamicCast(object, target_020c0544, target_020c2840, -1);
+        object = DynamicCast(object, gTypeInfoCDisplayObject, gTypeInfoCRTEditor, -1);
       if (object)
         object[SCENE_BYTE_22458] = 1;
     }

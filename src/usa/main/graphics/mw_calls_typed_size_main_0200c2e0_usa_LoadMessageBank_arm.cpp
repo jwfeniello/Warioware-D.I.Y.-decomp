@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadMessageBank main_0200c2e0_usa_LoadMessageBank
 #define gMessageBankFileNames target_020c03d8
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define FreeMessageBank target_0200c390
 #define LoadFile target_02001304
 /* NAMES END */
@@ -11,7 +11,7 @@ extern "C" {
 /* data_020c04cc "Data", the directory of the message files (probably);
  * data_020c03d8 the file names of the MESSAGE_BANKS banks. */
 extern const char target_020c04cc[], *gMessageBankFileNames[];
-void LoadTwoResources(const char *), FreeMessageBank(MessageBank *, int);
+void SetRomDirectory(const char *), FreeMessageBank(MessageBank *, int);
 u8 *LoadFile(const char *, int);
 }
 
@@ -19,7 +19,7 @@ u8 *LoadFile(const char *, int);
  * before, and records where its INF1 entries and DAT1 strings are. */
 extern "C" void LoadMessageBank(MessageBank *banks, int bank) {
   unsigned i;
-  LoadTwoResources(target_020c04cc);
+  SetRomDirectory(target_020c04cc);
   if (bank < 0 || bank >= MESSAGE_BANKS)
     return;
   FreeMessageBank(banks, bank);

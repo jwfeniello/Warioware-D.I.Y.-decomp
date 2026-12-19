@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawAnimationNameLabel ov017_021fe188_usa_shared_context
 #define gGraphicsSelectorObject target_021a2ba4

@@ -1,29 +1,36 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_UpdateGameOver ov026_021eaf94_usa_UpdateSceneTimeline
+#define UpdateTvSignalIcon target_021ec804
+#define GetTvTimelinePicture target_021ebc74
+#define SetTvPicture target_021ec000
+#define SlideTvMessageIn target_021ec6f0
+#define SlideTvMessageOut target_021ec780
 #define gPlayTempo target_020c0b70
-#define SetSceneSpriteFromTransferValue target_021ec804
-#define SelectTimedEntry target_021ebc74
-#define SetSceneBackground target_021ec000
-#define UpdateSceneTimelineControl target_021ec6f0
-#define StartSceneSpriteMotion target_021ec780
 /* NAMES END */
-#include "generated/ov026_scene_animation.h"
+#include "wwdiy/tv_stage.h"
+
 extern "C" {
-extern FrameStep target_021ecae4[];
-extern short target_021ec9d0[];
-extern int gPlayTempo;
+void UpdateTvSignalIcon(TvStage *stage);
+int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int count, int loopFrom);
+void SetTvPicture(TvStage *stage, int picture);
+void SlideTvMessageIn(TvStage *stage, int animation), SlideTvMessageOut(TvStage *stage);
 }
-extern "C" void TvStage_UpdateGameOver(u8 *scene, int time) {
-  SetSceneSpriteFromTransferValue(scene);
-  int frame = time >> 12;
-  if (scene[0x43e5c])
+
+/* updateGameOver (slot 71): beaten Wario is on the picture for 30 ticks,
+ * then the television switches itself off (burst, line, dark). After 60 ticks
+ * "GAME OVER" slides in. As gameOverSettled is set then, the later calls
+ * return early and the message stays. */
+extern "C" void TvStage_UpdateGameOver(TvStage *stage, int time) {
+  UpdateTvSignalIcon(stage);
+  int tick = time >> 12;
+  if (stage->gameOverSettled)
     return;
-  int image = SelectTimedEntry(scene, frame, target_021ecae4, 6, 0);
-  SetSceneBackground(scene, image);
-  if (frame > 60)
-    scene[0x43e5c] = 1;
-  if (*(int *)(scene + 0x43e60) == 0 && frame >= 60)
-    UpdateSceneTimelineControl(scene, target_021ec9d0[*(int *)(scene + 0x43e54)]);
-  if (*(int *)(scene + 0x43e60) == 1 && frame >= 240 - 2880 / gPlayTempo)
-    StartSceneSpriteMotion(scene);
+  int picture = GetTvTimelinePicture(stage, tick, gTvGameOverTimeline, 6, 0);
+  SetTvPicture(stage, picture);
+  if (tick > 60)
+    stage->gameOverSettled = 1;
+  if (stage->messageState == TV_MESSAGE_WAITING && tick >= 60)
+    SlideTvMessageIn(stage, gTvMessageGameOver[stage->style]);
+  if (stage->messageState == TV_MESSAGE_SHOWN && tick >= 240 - TV_MESSAGE_SLIDE_FRAMES(gPlayTempo))
+    SlideTvMessageOut(stage);
 }

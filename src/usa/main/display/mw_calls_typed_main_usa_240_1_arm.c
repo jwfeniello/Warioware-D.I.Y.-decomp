@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SwapPointerVectors main_0201147c_usa_typed
 #define SwapWords_02001c0c target_02001c0c

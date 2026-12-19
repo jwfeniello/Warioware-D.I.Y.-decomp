@@ -4,8 +4,9 @@
 #define gNoCallback target_020bfc00
 #define PositionEditorPanel_02204278 target_02204278
 #define ClampInt_021e93b8 target_021e93b8
+#define SlideEditorListPanels target_021fbc8c
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define gSaveManagerHigh target_021cad24
 #define PlaySoundEffect target_02005ba4
 #define DrawObjectRuleList target_021f6a54
@@ -25,6 +26,8 @@
 #define ClearObjectRule target_02030520
 #define RemoveWinCondition target_02030784
 #define RefreshEditorObjectToolbar target_021fd5b0
+#define DrawEditedRuleText target_021f1b0c
+#define DrawWinGroupText target_021f33e4
 /* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
@@ -53,13 +56,13 @@ void RemoveRuleAction(u8 *rule, int action);
 void ClearWinConditionGroup(u8 *game, int group);
 void ClearObjectRule(u8 *game, int object, int rule);
 void ClampInt_021e93b8(int *, int, int);
-void target_021fbc8c(MicrogameEditor *, int, int);
+void SlideEditorListPanels(MicrogameEditor *, int, int);
 void RemoveWinCondition(u8 *game, int group, int condition);
 void RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int);
-void target_021f1b0c(MicrogameEditor *, int, int, int);  /* probably draws the rule-item list */
-void target_021f33e4(MicrogameEditor *, int, int, int);  /* probably draws the win-condition list */
+void DrawEditedRuleText(MicrogameEditor *, int, int, int);  /* probably draws the rule-item list */
+void DrawWinGroupText(MicrogameEditor *, int, int, int);  /* probably draws the win-condition list */
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int, int);
-void MoveControlToControl(EditorControl *, EditorControl *);
+void PlaceDisplayObjectAt(EditorControl *, EditorControl *);
 }
 
 /* The game being edited (data_021cad24 + 0xB2C, CurrentGame); addressed
@@ -116,7 +119,7 @@ extern "C" void RemoveEditorScriptEntry(MicrogameEditor *editor) {
   }
     LoadEditingRule(editor);
     editor->savedListScroll = editor->listScrollTarget;
-    target_021f1b0c(editor, 0, 0x11, 1);
+    DrawEditedRuleText(editor, 0, 0x11, 1);
     editor->listScrollTarget = editor->savedListScroll;
     ClampInt_021e93b8(&editor->listScrollTarget, 0,
                       editor->listRows - (editor->listRowOffset + editor->listVisibleRows));
@@ -127,9 +130,9 @@ extern "C" void RemoveEditorScriptEntry(MicrogameEditor *editor) {
                                        visibleRows);
     }
     editor->ruleItemPanel.originY = (s16)((0 - editor->listScroll) * 8);
-    MoveControlToControl(&editor->ITEM_CURSOR, &editor->ruleItemButtons[editor->item]);
+    PlaceDisplayObjectAt(&editor->ITEM_CURSOR, &editor->ruleItemButtons[editor->item]);
     RefreshEditorRecordButtons(editor);
-    target_021fbc8c(editor, 0, 0);
+    SlideEditorListPanels(editor, 0, 0);
     return;
   case EDITOR_WIN_GROUP:
     ClearWinConditionGroup(EDITED_GAME, editor->rule);
@@ -143,7 +146,7 @@ extern "C" void RemoveEditorScriptEntry(MicrogameEditor *editor) {
     RemoveWinCondition(EDITED_GAME, editor->rule, editor->item);
     LoadEditingRule(editor);
     editor->savedListScroll = editor->listScrollTarget;
-    target_021f33e4(editor, 0, 0x11, 1);
+    DrawWinGroupText(editor, 0, 0x11, 1);
     editor->listScrollTarget = editor->savedListScroll;
     ClampInt_021e93b8(&editor->listScrollTarget, 0,
                       editor->listRows - (editor->listRowOffset + editor->listVisibleRows));
@@ -154,9 +157,9 @@ extern "C" void RemoveEditorScriptEntry(MicrogameEditor *editor) {
                                        visibleRows2);
     }
     editor->ruleItemPanel.originY = (s16)((0 - editor->listScroll) * 8);
-    MoveControlToControl(&editor->ITEM_CURSOR, &editor->ruleItemButtons[editor->item]);
+    PlaceDisplayObjectAt(&editor->ITEM_CURSOR, &editor->ruleItemButtons[editor->item]);
     RefreshEditorListEntryButtons(editor);
-    target_021fbc8c(editor, 0, 0);
+    SlideEditorListPanels(editor, 0, 0);
     return;
   }
 }

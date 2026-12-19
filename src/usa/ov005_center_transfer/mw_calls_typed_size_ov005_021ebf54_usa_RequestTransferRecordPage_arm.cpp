@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestTransferRecordPage ov005_021ebf54_usa_RequestTransferRecordPage
 #define GetTransferContext_020263b8 target_020263b8
-#define Transfer_Call02022360 target_020267d0
+#define Transfer_RequestOperationCEnabled target_020267d0
 #define ReadTransferPageResults target_021ec540
-#define RequestTransferPageWrapper target_020268cc
+#define Transfer_SetConnectionCommandParams target_020268cc
 #define ConfigureTransferPrompt target_021fff34
 #define StartTransferPromptAction target_021fc26c
 #define ShowTransferMenuPrompt target_021fcb2c
@@ -13,10 +13,10 @@
 #define QueueTransferChannelRequest target_021ff5e0
 #define SelectTransferDialogSprites target_021fc8ec
 #define ReadTransferQueryResults target_021ec2e0
-#define Transfer_Call02021eec target_02026624
-#define Transfer_Call02021ff4 target_02026654
+#define Transfer_IsNetworkEntryFlag1Set target_02026624
+#define Transfer_ProcessWorkerEntry target_02026654
 #define MI_CpuFill8 target_0209561c
-#define TransferSetCommand5 target_02026844
+#define Transfer_SetWorkerCommand5 target_02026844
 /* NAMES END */
 #include "generated/prompt_positions.h"
 extern "C" {
@@ -34,16 +34,16 @@ extern "C" {
 extern int target_021a2bd8;
 extern u8 *target_021a2b90;
 extern u8 ReadTransferQueryResults[], target_02203b5c[], target_022039f4[];
-int GetTransferContext_020263b8(), Transfer_Call02022360(int, int),
-    Transfer_Call02021eec(int, unsigned), Transfer_Call02021ff4(int, unsigned);
+int GetTransferContext_020263b8(), Transfer_RequestOperationCEnabled(int, int),
+    Transfer_IsNetworkEntryFlag1Set(int, unsigned), Transfer_ProcessWorkerEntry(int, unsigned);
 void MI_CpuFill8(u8 *, int, int),
-    TransferSetCommand5(int, u8 *, u8 *, int, u8 *, u8 *);
+    Transfer_SetWorkerCommand5(int, u8 *, u8 *, int, u8 *, u8 *);
 }
-static int unavailable() { return Transfer_Call02022360(GetTransferContext_020263b8(), 1) == 0; }
+static int unavailable() { return Transfer_RequestOperationCEnabled(GetTransferContext_020263b8(), 1) == 0; }
 extern "C" {
 extern const int target_02203924;
 extern u8 target_022082b0[], target_02208458[], ReadTransferPageResults[];
-void RequestTransferPageWrapper(int, u8 *, u8 *, int, u8 *, u8 *, u8 *);
+void Transfer_SetConnectionCommandParams(int, u8 *, u8 *, int, u8 *, u8 *, u8 *);
 }
 
 extern "C" void RequestTransferRecordPage(u8 *s) {
@@ -61,7 +61,7 @@ extern "C" void RequestTransferRecordPage(u8 *s) {
     *(u8 **)(target_021a2b90 + 2392) = target_021a2b90 + 0xf64 + first * 4;
     *(int *)(target_021a2b90 + 2396) = count;
     *(int *)(target_021a2b90 + 2400) = 0;
-    RequestTransferPageWrapper(state, target_02203b5c, target_022039f4, 10,
+    Transfer_SetConnectionCommandParams(state, target_02203b5c, target_022039f4, 10,
                     target_021a2b90 + 0x940, ReadTransferPageResults, s);
     ++*(int *)(target_021a2b90 + 0x15dc8);
   } else

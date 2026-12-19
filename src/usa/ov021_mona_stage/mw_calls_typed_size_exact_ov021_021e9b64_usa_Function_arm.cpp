@@ -2,7 +2,7 @@
 #define MonaStage_OnLost ov021_021e9b64_usa_Function
 #define SetControlVisibility target_0200ea20
 #define NextMicrogameRandomValue target_01ff8024
-#define gScreens target_020c94f4
+#define gRandom target_01ffe200
 #define SetSpriteAnimationIndex target_0200aa2c
 #define UpdateSpriteImageMatrix target_0200a90c
 #define FX_SinCosTable_ target_020ba9c0
@@ -13,136 +13,125 @@
 #define SetTrackTempoAndPitch target_021e42ec
 #define gPlayTempo target_020c0b70
 #define gPlayMaxLives target_021a2c44
-#define gRandom target_01ffe200
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned long long u64;
+#include "wwdiy/mona_stage.h"
 
 extern "C" {
 int _s32_div_f(int num, int den);
-u64 RuntimeU32Div(u32 num, u32 den);
-u32 NextMicrogameRandomValue(void *rng);
-int RandomRangeInclusive_01ff80b4(void *rng, int lo, int hi);
-void SetControlVisibility(void *obj, int on);
-void SetSpriteAnimationIndex(void *anim, int id);
-void UpdateSpriteImageMatrix(void *anim);
-void PlaySoundEffect(void *p, int v);
-void SetTrackTempoAndPitch(void *o, void *p);
-
-extern s32 gPlayTempo;
-extern u8 gScreens[];
-extern s32 gPlayMaxLives;
-extern u8 gRandom[];
-extern s16 FX_SinCosTable_[];
+u64 RuntimeU32Div(unsigned int num, unsigned int den);   /* the remainder is the high word */
+unsigned int NextMicrogameRandomValue(RandomState *);
+int RandomRangeInclusive_01ff80b4(RandomState *, int low, int high);
+void SetControlVisibility(StageSprite *, int);
+void SetSpriteAnimationIndex(SpriteImage *, int);
+void UpdateSpriteImageMatrix(SpriteImage *);
+void PlaySoundEffect(u8 *, int);
+void SetTrackTempoAndPitch(MonaStage *, u8 *sound);
+extern short FX_SinCosTable_[];            /* sine, cosine; 4096 angles */
 }
 
-struct Anim { u8 p0[0xc]; s32 d4; s32 d8; s16 dc; u8 p1[0x34 - 0x16]; };
-struct Obj {
-    u8 p0[0x14]; s16 x; s16 y; u8 p1[0xc8 - 0x18];
-    Anim anim; s32 q; u8 p2[0x164 - 0x100]; u16 bits; u8 p3[0x170 - 0x166];
-};
-struct Rec { s32 x, y, dx, dy, c, d, r, n; };
-struct Self {
-    u8 p0[0x411f4]; s32 idx; u8 p1[0x42890 - 0x411f8];
-    u8 snd[0x43138 - 0x42890];
-    Obj a[3]; Obj b[4]; Obj c[4]; Obj d[7]; Obj e;
-    u8 p2[0x45f38 - 0x44c88];
-    s32 px, py, vx, vy; u8 flag; u8 p3[3];
-    Rec recs[7];
-};
-#define RNG gRandom
-#define UMOD(a, b) ((u32)(RuntimeU32Div((a), (b)) >> 32))
-#define SET_BITS(p) ((p)->bits = (u16)(((p)->bits & ~0xc00) | 0x400))
+#define RandomRange RandomRangeInclusive_01ff80b4
+#define REMAINDER(a, b) ((unsigned int)(RuntimeU32Div((a), (b)) >> 32))
+#define SET_PRIORITY_1(sprite) \
+    (sprite)->image.attributes = \
+        (u16)(((sprite)->image.attributes & ~STAGE_SPRITE_PRIORITY_MASK) | STAGE_SPRITE_PRIORITY(1))
 
 #pragma always_inline on
-static inline void SetAnim(Obj *p, int id) { SetSpriteAnimationIndex(&p->anim, id); }
-static inline void SetBits(Obj *p) { p->bits = (u16)((p->bits & ~0xc00) | 0x400); }
-static inline void SetPos(Obj *p, s16 x, s16 y) { p->x = x; p->y = y; }
-static inline void StartAnim(Obj *p) { UpdateSpriteImageMatrix(&p->anim); }
+static inline void SetAnimation(StageSprite *sprite, int sequence) { SetSpriteAnimationIndex(&sprite->image, sequence); }
+static inline void SetPriority1(StageSprite *sprite) { SET_PRIORITY_1(sprite); }
+static inline void SetPosition(StageSprite *sprite, short x, short y) { sprite->x = x; sprite->y = y; }
+static inline void UpdateMatrix(StageSprite *sprite) { UpdateSpriteImageMatrix(&sprite->image); }
 
-extern "C" void MonaStage_OnLost(Self *o)
+/* Hook onLost: the flame of the lost life's torch dies, and the stick that
+ * updateLostOutro lets fall is put above the bottom screen, at the same
+ * spot as the one on the top screen. Seven bats start at the dark end of
+ * the corridor, one every 4 ticks or so: the first straight at the player,
+ * the others each in a random direction, spread over the circle by a
+ * shuffle of its 8 parts (the last part is never used). `lives` has
+ * already been lowered. */
+extern "C" void MonaStage_OnLost(MonaStage *stage)
 {
-    s32 perm[7];
-    u32 vals[7];
-    s32 q;
-    s32 i;
+    int parts[MONA_BATS];
+    unsigned int directions[MONA_BATS];   /* 0x10000 a full turn */
+    int speed;
+    int i;
 
-    *(s32 *)(gScreens + 0x64) = 0;
-    *(s32 *)(gScreens + 0x68) = 1;
-    *(s32 *)(gScreens + 0x6c) = 2;
-    q = _s32_div_f(gPlayTempo << 12, 0x78);
+    gStageDisplay.main.priority[0] = 0;
+    gStageDisplay.main.priority[1] = 1;
+    gStageDisplay.main.priority[2] = 2;
+    speed = _s32_div_f(gPlayTempo << 12, PLAY_TEMPO_BASE);
 
-    for (i = 0; i < 3; i++)
-        SetControlVisibility(&o->a[i], 1);
-    for (i = 0; i < 4; i++)
-        SetControlVisibility(&o->b[i], i < gPlayMaxLives ? 1 : 0);
+    for (i = 0; i < MONA_SCORE_DIGITS; i++)
+        SetControlVisibility(&stage->scoreDigits[i], 1);
+    for (i = 0; i < MONA_TORCHES; i++)
+        SetControlVisibility(&stage->torches[i], i < gPlayMaxLives ? 1 : 0);
 
-    SetAnim(&o->b[o->idx], 0xd);
-    o->b[o->idx].q = q;
-    SetAnim(&o->c[o->idx], 0xb);
-    o->c[o->idx].q = q;
-    SetControlVisibility(&o->c[o->idx], 1);
-    { Obj *s = &o->b[o->idx]; s16 y = s->y - 0x100; s16 x = s->x; SetPos(&o->c[o->idx], x - 5, y + 10); }
-    SetBits(&o->c[o->idx]);
-    o->c[o->idx].anim.dc = 0;
-    StartAnim(&o->c[o->idx]);
-
-    for (i = 0; i < 7; i++)
-        perm[i] = i;
-    for (i = 6; i > 0; i--) {
-        u32 j = UMOD(NextMicrogameRandomValue(RNG), i + 1);
-        s32 t = perm[i];
-        perm[i] = perm[j];
-        perm[j] = t;
+    SetAnimation(&stage->torches[stage->play.lives], MONA_SEQUENCE_TORCH_OUT);
+    STAGE_SPRITE_SPEED(&stage->torches[stage->play.lives]) = speed;
+    SetAnimation(&stage->fallingTorches[stage->play.lives], MONA_SEQUENCE_FALLING_TORCH);
+    STAGE_SPRITE_SPEED(&stage->fallingTorches[stage->play.lives]) = speed;
+    SetControlVisibility(&stage->fallingTorches[stage->play.lives], 1);
+    {
+        StageSprite *torch = &stage->torches[stage->play.lives];
+        short y = torch->y - 256;
+        short x = torch->x;
+        SetPosition(&stage->fallingTorches[stage->play.lives], x - 5, y + 10);
     }
-    for (i = 0; i < 7; i++)
-        vals[i] = (NextMicrogameRandomValue(RNG) & 0x1fff) + (perm[i] << 13);
+    SetPriority1(&stage->fallingTorches[stage->play.lives]);
+    stage->fallingTorches[stage->play.lives].image.rotation = 0;
+    UpdateMatrix(&stage->fallingTorches[stage->play.lives]);
 
-    for (i = 0; i < 7; i++) {
-        Obj *p = &o->d[i];
-        s32 r;
-        s32 m;
-        s32 a;
-        SetControlVisibility(&o->d[i], 1);
-        o->d[i].x = 0x80;
-        o->d[i].y = 0x46;
-        r = RandomRangeInclusive_01ff80b4(RNG, -0x1000, 0x1000);
-        p->anim.dc = (s16)r;
-        p->anim.d4 = 0x30;
-        p->anim.d8 = 0x30;
-        UpdateSpriteImageMatrix(&p->anim);
-        SET_BITS(p);
-        p->q = q;
-        o->recs[i].x = 0x80000;
-        o->recs[i].y = 0x46000;
+    for (i = 0; i < MONA_BATS; i++)
+        parts[i] = i;
+    for (i = MONA_BATS - 1; i > 0; i--) {
+        unsigned int j = REMAINDER(NextMicrogameRandomValue(&gRandom), i + 1);
+        int part = parts[i];
+        parts[i] = parts[j];
+        parts[j] = part;
+    }
+    for (i = 0; i < MONA_BATS; i++)
+        directions[i] = (NextMicrogameRandomValue(&gRandom) & 0x1fff) + (parts[i] << 13);
+
+    for (i = 0; i < MONA_BATS; i++) {
+        StageSprite *bat = &stage->bats[i];
+        int rotation;
+        int distance;
+        int angle;
+        SetControlVisibility(&stage->bats[i], 1);
+        stage->bats[i].x = 128;
+        stage->bats[i].y = 70;
+        rotation = RandomRange(&gRandom, -0x1000, 0x1000);
+        bat->image.rotation = (short)rotation;
+        bat->image.scaleX = MONA_BAT_SCALE;
+        bat->image.scaleY = MONA_BAT_SCALE;
+        UpdateSpriteImageMatrix(&bat->image);
+        SET_PRIORITY_1(bat);
+        STAGE_SPRITE_SPEED(bat) = speed;
+        stage->batStates[i].x = 128 << 12;
+        stage->batStates[i].y = 70 << 12;
         if (i == 0) {
-            m = 0;
+            distance = 0;
         } else {
-            NextMicrogameRandomValue(RNG);
-            m = 3;
+            NextMicrogameRandomValue(&gRandom); /* the value is not used */
+            distance = 3;
         }
-        a = (s32)(u16)vals[i] >> 4;
-        o->recs[i].dx = m * FX_SinCosTable_[a * 2 + 1];
-        o->recs[i].dy = m * FX_SinCosTable_[a * 2];
-        o->recs[i].c = 0x30;
-        o->recs[i].d = 0xaa;
-        o->recs[i].r = r;
-        o->recs[i].n = (s32)UMOD(NextMicrogameRandomValue(RNG), 3) + (7 - i) * 4 - 1;
+        angle = (int)(u16)directions[i] >> 4;
+        stage->batStates[i].speedX = distance * FX_SinCosTable_[angle * 2 + 1];
+        stage->batStates[i].speedY = distance * FX_SinCosTable_[angle * 2];
+        stage->batStates[i].scale = MONA_BAT_SCALE;
+        stage->batStates[i].scaleSpeed = 0xaa;
+        stage->batStates[i].rotation = rotation;
+        stage->batStates[i].start = (int)REMAINDER(NextMicrogameRandomValue(&gRandom), 3) + (MONA_BATS - i) * 4 - 1;
     }
 
-    SetSpriteAnimationIndex(&o->e.anim, 7);
-    SetControlVisibility(&o->e, 1);
-    SET_BITS(&o->e);
-    o->e.q = q;
-    o->px = o->b[o->idx].x << 12;
-    o->py = o->b[o->idx].y << 12;
-    o->vx = 0;
-    o->vy = 0;
-    o->flag = 0;
-    PlaySoundEffect(o->snd, 0x24b);
-    SetTrackTempoAndPitch(o, o->snd);
+    SetSpriteAnimationIndex(&stage->corridorEnd.image, MONA_SEQUENCE_DARK_SHRINKS);
+    SetControlVisibility(&stage->corridorEnd, 1);
+    SET_PRIORITY_1(&stage->corridorEnd);
+    STAGE_SPRITE_SPEED(&stage->corridorEnd) = speed;
+    stage->torchX = stage->torches[stage->play.lives].x << 12;
+    stage->torchY = stage->torches[stage->play.lives].y << 12;
+    stage->torchSpeedX = 0;
+    stage->torchSpeedY = 0;
+    stage->torchBounced = 0;
+    PlaySoundEffect(stage->sound, MONA_SOUND_LOST);
+    SetTrackTempoAndPitch(stage, stage->sound);
 }

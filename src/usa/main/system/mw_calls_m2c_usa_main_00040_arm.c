@@ -1,17 +1,16 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* A reverse iterator over an update list (GetVectorReverseBegin). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IteratorNotEqual_020017cc main_020017cc_usa_m2c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+typedef struct ReverseIterator {
+    void **element;
+    void **base;                       /* 0x4 one past the element */
+} ReverseIterator;
 
-s32 IteratorNotEqual_020017cc(M2C_UNK *arg0, M2C_UNK *arg1) {
-    if (M2C_FIELD(arg0, s32 *, 4) != M2C_FIELD(arg1, s32 *, 4)) {
+/* a != b for two reverse iterators. */
+int IteratorNotEqual_020017cc(ReverseIterator *a, ReverseIterator *b) {
+    if (a->base != b->base) {
         return 1;
     }
     return 0;
 }
-

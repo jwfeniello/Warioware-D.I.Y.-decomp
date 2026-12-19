@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressStepsBack ov004_021e7974_usa_UpdateSceneControls
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/company.h"
 extern "C" {
 extern SceneCallback gCompanyCallbacks[];
-void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
@@ -16,7 +16,7 @@ void StartDisplayFade(SceneFade *, int, int, int, int);
  * which keeps its selection (unknown2B4A). */
 extern "C" void PressStepsBack(CompanyScene *s, CompanySprite *button) {
   s->nextRoom = COMPANY_ROOM_LESSONS;
-  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(s, button, 0, 1, 0);
   StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
   {
     SceneCallback callback = gCompanyCallbacks[COMPANY_CALLBACK_STEPS_TO_LESSONS];

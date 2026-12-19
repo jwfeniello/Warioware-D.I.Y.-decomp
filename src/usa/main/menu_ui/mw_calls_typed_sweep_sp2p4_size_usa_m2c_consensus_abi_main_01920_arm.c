@@ -1,25 +1,24 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MovePanelObjectByOffset main_0204585c_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
+#define RunBalloonMoveTag main_0204585c_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
 #define MoveBalloonControl target_020458c4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/menu_ui.h"
 
-s32 MoveBalloonControl(void *, void *, s16, s16, u16, u8);
+int MoveBalloonControl(TutorialBalloon *, MenuList *, short x, short y, unsigned short frames, unsigned char curve);
 
-void MovePanelObjectByOffset(void *arg0, void *arg1, void *arg2, s32 arg3, s16 arg4) {
-    s32 temp_lr;
+/* Arguments 1 and 2 of a tag follow its value. */
+#define TAG_ARGUMENT(command, i) (((int *)(command)->data)[(i) - 1])
 
-    if ((arg1 != NULL) && (arg2 != NULL)) {
-        temp_lr = M2C_FIELD(arg2, s32 *, 0xC);
-        M2C_FIELD(arg0, s32 *, 0x13E8) = (s32) (u8) temp_lr;
-        MoveBalloonControl(arg0, arg1, (s16) (arg3 + (s16) M2C_FIELD(arg2, s32 *, 4)), (s16) (arg4 + (s16) M2C_FIELD(arg2, s32 *, 8)), (u16) (s32) (u8) temp_lr, 1U);
+/* A message tag that moves a part of the balloon (the panel, a speaker or
+ * the balloon itself): to its x and y arguments plus (x, y), in as many
+ * frames as its third argument says. The text waits that long. */
+void RunBalloonMoveTag(TutorialBalloon *balloon, MenuList *control, MenuMessageCommand *command, int x, short y) {
+    int frames;
+
+    if ((control != 0) && (command != 0)) {
+        frames = TAG_ARGUMENT(command, 2);
+        balloon->delay = (int)(unsigned char)frames;
+        MoveBalloonControl(balloon, control, (short)(x + (short)command->value), (short)(y + (short)TAG_ARGUMENT(command, 1)),
+                           (unsigned short)(int)(unsigned char)frames, 1U);
     }
 }
-

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseRefAndDestroy main_020b1f78_usa_cppvirtual
 #define ReleaseRefCounted target_020b1fa8

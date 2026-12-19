@@ -2,7 +2,7 @@
 #define ChooseSoundPanelPosition ov018_021efc64_usa_ChooseSoundPanelCallback
 #define StartDisplayFade target_02012198
 #define SetBgLayersVisibility_021f4430 target_021f4430
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 
 #include "generated/ov018_sound_panel.h"
@@ -11,7 +11,7 @@ extern "C" {
 extern u8 target_021a2b75; /* probably the track copy mode */
 extern u8 target_021a2b6b;
 extern int target_021a2be4; /* pattern to copy a track from, or -1 */
-void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
     StartDisplayFade(u8 *, int, int, int, int),
     SetBgLayersVisibility_021f4430(ArrangementScene *, int);
 }
@@ -35,7 +35,7 @@ void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int
  * (otherSongShown) the handler is 50; otherwise it is 62 and
  * target_021a2b6b is set. */
 extern "C" void ChooseSoundPanelPosition(ArrangementScene *scene, MusicWidget *button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   StartDisplayFade(scene->listControl, 2, 16, 1, 1);
   if (target_021a2b75) {
     StartDisplayFade(scene->listControl, 2, 16, 1, 1);

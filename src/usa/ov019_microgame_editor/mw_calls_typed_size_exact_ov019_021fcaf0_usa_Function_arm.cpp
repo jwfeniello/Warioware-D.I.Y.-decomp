@@ -3,7 +3,7 @@
 #define AddDisplayChild target_02010eb0
 #define SetControlVisibility target_0200ea20
 #define CountActiveMicrogameObjects target_020313b4
-#define GetMicrogameObjectSlotOrder target_02031618
+#define GetObjectInOrder target_02031618
 #define gSaveWriteRecord target_021cb850
 #define RestartMicrogameRuntime target_01ff9d5c
 #define UpdatePreviewTimeDisplay target_021e9c3c
@@ -42,7 +42,7 @@ void AddDisplayChild(EditorPanel *panel, void *child);
 s32 IsObjectRuleSlotUsed(u8 *game, s32 object, s32 rule);
 s32 CountActiveMicrogameObjects(u8 *game);
 /* The object at place `place` of the object order (0 = front). */
-s32 GetMicrogameObjectSlotOrder(u8 *game, s32 place);
+s32 GetObjectInOrder(u8 *game, s32 place);
 /* The object's size n: its art is (n + 1) * 16 pixels square. */
 s32 GetObjectSize(u8 *game, s32 object);
 void SetSpriteAnimationIndex(u8 *image, s32 animation);
@@ -58,7 +58,7 @@ void PositionObjectSpriteOverlays(EditorSprite *);
  * the object order to the front, its sprite (with switchMarker
  * controls9468[object] and centreMarker controls7ED8[object]) and
  * controls7ED8[object] (animation 0x51 + size; controls9468[object]
- * shown when toggle2B74C is set); control7D68; and controls9468 of each
+ * shown when switchGuide is set); control7D68; and controls9468 of each
  * active object, back to front. Finally places the overlays of all 15
  * sprites. */
 extern "C" void RebuildEditorObjectDrawList(MicrogameEditor *editor)
@@ -80,7 +80,7 @@ extern "C" void RebuildEditorObjectDrawList(MicrogameEditor *editor)
             AddDisplayChild(&editor->firstTabPanel, &editor->stageDisplay.sprites[i]);
     }
     for (place = CountActiveMicrogameObjects(*game) - 1; place >= 0; place--) {
-        object = GetMicrogameObjectSlotOrder(*game, place);
+        object = GetObjectInOrder(*game, place);
         sprite = &editor->stageDisplay.sprites[object];
         switchMarker = &editor->controls9468[object];
         centreMarker = &editor->controls7ED8[object];
@@ -89,13 +89,13 @@ extern "C" void RebuildEditorObjectDrawList(MicrogameEditor *editor)
         AddDisplayChild(&editor->firstTabPanel, sprite);
         SetSpriteAnimationIndex(centreMarker->image,
                                 (s16)(GetObjectSize(*game, object) + CENTRE_MARKER_ANIMATION));
-        SetControlVisibility(switchMarker, (u8)editor->toggle2B74C);
+        SetControlVisibility(switchMarker, (u8)editor->switchGuide);
         AddDisplayChild(&editor->firstTabPanel, centreMarker);
     }
     AddDisplayChild(&editor->firstTabPanel, &editor->control7D68);
     for (place = CountActiveMicrogameObjects(*game) - 1; place >= 0; place--)
         AddDisplayChild(&editor->firstTabPanel,
-                                     &editor->controls9468[GetMicrogameObjectSlotOrder(*game, place)]);
+                                     &editor->controls9468[GetObjectInOrder(*game, place)]);
     for (i = 0; i < EDITOR_OBJECTS; i++)
         PositionObjectSpriteOverlays(&editor->stageDisplay.sprites[i]);
 }

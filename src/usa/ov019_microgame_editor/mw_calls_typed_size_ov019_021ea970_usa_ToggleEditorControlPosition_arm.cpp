@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleEditorControlPosition ov019_021ea970_usa_ToggleEditorControlPosition
+#define gMicrogameEditorCallbacks target_0220b5e0
 /* NAMES END */
 typedef unsigned char u8;
 #include "generated/member_callback.h"
@@ -14,7 +15,7 @@ public:
   virtual void slot3(int);
 };
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 }
 
 /* Preview step run from panelF7E8's onUpdate: every 16 ticks (20.12),
@@ -24,8 +25,8 @@ extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks
 extern "C" void ToggleEditorControlPosition(MicrogameEditor *editor) {
   if (editor->panelF7E8.time >= 0x10000 && editor->controlsF8C0[2].imageF4) {
     editor->spriteFD10.switchOn = !editor->spriteFD10.switchOn;
-    MemberCallbackRecord p = {target_0220b5e0[189].functionAddress,
-                              target_0220b5e0[189].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gMicrogameEditorCallbacks[189].functionAddress,
+                              gMicrogameEditorCallbacks[189].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->panelF7E8.onUpdate = p;
     ((PanelObject *)&editor->panelF7E8)->slot3(0);
   }

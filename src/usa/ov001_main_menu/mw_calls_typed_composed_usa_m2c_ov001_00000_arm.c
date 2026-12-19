@@ -1,11 +1,12 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterMainMenuBuilding ov001_021dfbe4_usa_m2c_composed
 #define RequestSceneMode target_02002298
 #define gNoCallback target_020bfc00
 #define gShopEntryBooth target_021a2b94
+#define gShopEntryMessage target_021a2b98
 #define gShopEntryMode target_021a2c60
 #define gShopFreshEntry target_020c0b55
+#define gShopEntryHome target_021a2b67
 #define ReturnToPreviousScene target_020022b0
 /* NAMES END */
 #include "wwdiy/main_menu.h"
@@ -19,11 +20,11 @@ extern s32 gMainMenuSelection;
 /* Globals of the Shop (ov002) cleared when it is opened; their meaning is
  * not known here. */
 extern s32 gShopEntryBooth;
-extern s32 target_021a2b98;
+extern s32 gShopEntryMessage;
 extern s32 gShopEntryMode;
 extern s8 gShopFreshEntry;
 extern s8 target_020c0b56;
-extern s8 target_021a2b67;
+extern s8 gShopEntryHome;
 extern s8 target_021a2b68;
 void RequestSceneMode();
 void ReturnToPreviousScene();
@@ -42,9 +43,9 @@ void EnterMainMenuBuilding(MainMenu *menu) {
         RequestSceneMode(menu->base.manager, SCENE_MODE_SHOP);
         gShopEntryMode = 0;
         gShopEntryBooth = 0;
-        target_021a2b98 = 0;
+        gShopEntryMessage = 0;
         gShopFreshEntry = 1;
-        target_021a2b67 = 0;
+        gShopEntryHome = 0;
         target_020c0b56 = 1;
         target_021a2b68 = 0;
         return;

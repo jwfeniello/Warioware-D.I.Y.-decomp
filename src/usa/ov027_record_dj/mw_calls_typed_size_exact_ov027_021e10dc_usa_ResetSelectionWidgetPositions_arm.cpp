@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetRecordDjDiscLabel ov027_021e10dc_usa_ResetSelectionWidgetPositions
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gNoCallback target_020bfc00
 #define SetEntryAnimation target_02011960
 /* NAMES END */
@@ -11,7 +11,7 @@ extern SceneCallback gNoCallback;
 /* gRecordDjControlLayout4 is entry RECORD_DJ_NEXT_LABEL of the table, which
  * the code loads through a symbol of its own. */
 extern const RecordLayout gRecordDjControlLayout[], gRecordDjControlLayout4[];
-void SetEntryAnimation(void *, int, int), MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+void SetEntryAnimation(void *, int, int), MoveDisplayObjectTo(void *, int, int, int, int);
 }
 
 /* `done` of the incoming disc label (RECORD_DJ_CB_LABEL_DONE): once it has
@@ -21,9 +21,9 @@ void SetEntryAnimation(void *, int, int), MoveWidgetToAbsolutePositionAlt(void *
 extern "C" void ResetRecordDjDiscLabel(RecordDj *dj, RecordDjSprite *label) {
   label->done = gNoCallback;
   SetEntryAnimation(&dj->controls[RECORD_DJ_LABEL], 0, dj->pattern * 2);
-  MoveWidgetToAbsolutePositionAlt(&dj->controls[RECORD_DJ_LABEL],
+  MoveDisplayObjectTo(&dj->controls[RECORD_DJ_LABEL],
                                   gRecordDjControlLayout[RECORD_DJ_LABEL].x,
                                   gRecordDjControlLayout[RECORD_DJ_LABEL].y, 0, 4);
-  MoveWidgetToAbsolutePositionAlt(&dj->controls[RECORD_DJ_NEXT_LABEL],
+  MoveDisplayObjectTo(&dj->controls[RECORD_DJ_NEXT_LABEL],
                                   gRecordDjControlLayout4[0].x, gRecordDjControlLayout4[0].y, 0, 4);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearBackupData main_02006f38_usa_global_method_raw
 #define OS_UnlockMutex target_02093c68

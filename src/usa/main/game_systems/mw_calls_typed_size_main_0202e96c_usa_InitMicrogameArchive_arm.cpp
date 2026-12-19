@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitMicrogameArchive main_0202e96c_usa_InitMicrogameArchive
 #define MemCopyAsm target_020956d8
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define MemFill32 target_02095568
 #define InitGameSongPatterns target_020304f0
 #define ClearGameBackground target_020302c0
@@ -13,7 +13,7 @@
 #define gCreationMagic target_020b7d00
 extern "C" {
 extern u8 gCreationMagic[];  // "DSMIO_S"
-int IsValidArchiveHeader(u8 *);
+int IsCreationHeaderValid(u8 *);
 void MemFill32(int value, void *destination, int size), InitGameSongPatterns(u8 *),
     MemCopyAsm(const void *source, void *destination, int size),
     ClearGameBackground(u8 *);
@@ -30,7 +30,7 @@ void MemFill32(int value, void *destination, int size), InitGameSongPatterns(u8 
 extern "C" int InitMicrogameArchive(u8 *game, const u8 *authorMac, int authorDay,
                                     int authorSaveId) {
   int i;
-  if (IsValidArchiveHeader(game))
+  if (IsCreationHeaderValid(game))
     return 0;
   MemFill32(0, game, GAME_SIZE);
   InitGameSongPatterns(game);

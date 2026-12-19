@@ -2,6 +2,7 @@
 #define AdvanceEditorRotationPreview ov019_021ea0a4_usa_AdvanceEditorRotationPreview
 #define ClampUnsigned_021e389c target_021e389c
 #define ReadRuleBits target_0202d690
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gRandom target_01ffe200
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 /* NAMES END */
@@ -33,7 +34,7 @@ struct PanelObject {
   virtual void slot3(int);
 };
 extern "C" {
-extern Action target_0220b5e0[];  /* the editor's member callbacks */
+extern Action gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 gRandom[];      /* probably a random generator (RandomState) */
 int ClampUnsigned_021e389c(int, int, int), ReadRuleBits(u8 *, int, int),
     RandomRangeInclusive_01ff80b4(u8 *, int, int);
@@ -61,12 +62,12 @@ extern "C" void AdvanceEditorRotationPreview(MicrogameEditor *editor) {
   if (editor->panelF370.time >= 0x24000) {
     state = editor->state.current;
     switch (state) {
-    case 55:
+    case EDITOR_TARGET_SPEED:
       editor->angle = 0;
       editor->spriteF6D0.started = 1;
       editor->spriteF6D0.elapsed = 0;
       break;
-    case 40:
+    case EDITOR_GO_SPEED:
       mode = ClampUnsigned_021e389c(
           ReadRuleBits(editor->editingRule.actions[editor->actionIndex].bits,
                        DIRECTION_MODE_BIT, 2),
@@ -88,7 +89,7 @@ extern "C" void AdvanceEditorRotationPreview(MicrogameEditor *editor) {
       break;
     }
     editor->panelF370.time = 0;
-    *(Callback *)&editor->panelF370.onUpdate = static_cast<Callback>(target_0220b5e0[38]);
+    *(Callback *)&editor->panelF370.onUpdate = static_cast<Callback>(gMicrogameEditorCallbacks[38]);
     ((PanelObject *)&editor->panelF370)->slot3(0);
   }
 }

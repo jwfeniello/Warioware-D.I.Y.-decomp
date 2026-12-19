@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetSlideOutMotion main_0200f3f0_usa_loadtypes
 #define PushMotionKeyframe target_0200d78c

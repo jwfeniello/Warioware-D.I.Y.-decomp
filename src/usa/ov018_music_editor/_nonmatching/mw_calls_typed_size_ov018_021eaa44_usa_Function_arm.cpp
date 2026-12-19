@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define RefreshReferenceNoteSprites ov018_021eaa44_usa_Function
 #define SetControlVisibility target_0200ea20
 #define gMusicEditTrack target_021a2c48
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -36,7 +37,7 @@ extern "C" s32 gMusicEditPatternIndex;
  * note. Sprites whose flag bit 3 is set are also given the track's animation
  * (or the drum's, from drum row 0), placed at the note's height and hidden
  * when they lie more than 96 pixels from the score's scroll position. */
-extern "C" void ov018_021eaa44_usa_Function(u8 *editor)
+extern "C" void RefreshReferenceNoteSprites(u8 *editor)
 {
     s32 scroll = FS16(editor, 0xafc8) - 120;
     s32 step, note;

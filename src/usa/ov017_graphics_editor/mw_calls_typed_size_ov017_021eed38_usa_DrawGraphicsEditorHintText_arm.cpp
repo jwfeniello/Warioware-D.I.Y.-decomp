@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawGraphicsEditorHintText ov017_021eed38_usa_DrawGraphicsEditorHintText
+#define gPaintScreenCallbacks target_02202600
 #define strcpy target_020ab428
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define NNSi_G2dTextCanvasDrawText target_0208b7c8
@@ -16,7 +17,7 @@
 #define CALLBACK_HINT_ICON 115
 
 extern "C" {
-extern MemberCallbackRecord target_02202600[];
+extern MemberCallbackRecord gPaintScreenCallbacks[];
 void strcpy(char *, const char *),
     NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
     NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
@@ -84,7 +85,7 @@ extern "C" void DrawGraphicsEditorHintText(GraphicsEditor *editor, GraphicsWidge
         return;
       if (!text[0]) {
         editor->fontWidgets[FONT_HINT_ICON].timer = 0;
-        MemberCallbackRecord cb = target_02202600[CALLBACK_HINT_ICON];
+        MemberCallbackRecord cb = gPaintScreenCallbacks[CALLBACK_HINT_ICON];
         cb.encodedThisAdjustment -= 112;
         *(MemberCallbackRecord *)&editor->fontWidgets[FONT_HINT_ICON].updateCallback = cb;
         return;

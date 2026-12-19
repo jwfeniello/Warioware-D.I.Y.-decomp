@@ -342,7 +342,7 @@ MICROGAME_ENGINE_CHECK(sizeof(MicrogameObject) == MICROGAME_OBJECT_SIZE);
 #define DISPLAY_SLOT_RESUME 6      /* ResumeMicrogame, which clears paused */
 #define DISPLAY_SLOT_9 9           /* CallChildVirtual24 */
 /* RenderAllMicrogameObjects: (object, layer). Layer 0 for every object, then
- * 1, 2, ... in the game's object order (GetMicrogameObjectSlotOrder). */
+ * 1, 2, ... in the game's object order (GetObjectInOrder). */
 #define DISPLAY_SLOT_SET_LAYER 11
 
 /* The data fields at the start of the display object (MicrogameDisplay
@@ -469,7 +469,7 @@ typedef struct MicrogameDisplay {
     unsigned char frozen;        /* 0x10E4 set by effect 3: negative palettes, no more effects */
     unsigned char pad10E5[0x10EC - 0x10E5];
     /* 0x10EC the background: a 24 x 16-tile 4-bit canvas (192 x 128) that
-     * WriteTileRegionIfLoaded fills from GAME_BACKGROUND. It starts a larger
+     * LoadMicrogameDisplayBackground fills from GAME_BACKGROUND. It starts a larger
      * image object (ConstructBitmapData, DestructBitmapData). */
     CanvasSurface background;
     unsigned char pad1114[0x116C - 0x1114];
@@ -588,7 +588,7 @@ typedef struct TutorialScript {
     TutorialCommand *commands;   /* 0x04 the loaded file (heap), null for none */
     TutorialCommand current;     /* 0x08 a copy of commands[index]; opcode 0 when stopped */
     unsigned char pad4C[0x8C - 0x4C];
-    int callStack[8][2];         /* 0x8C (file, index) pairs (PushScriptCallFrame) */
+    int callStack[8][2];         /* 0x8C (file, index) pairs (CallTutorialFile) */
     int depth;                   /* 0xCC entries used in callStack */
     int file;                    /* 0xD0 index into gTutorialFileNames, the file names; -1 none */
     int index;                   /* 0xD4 the command being run */

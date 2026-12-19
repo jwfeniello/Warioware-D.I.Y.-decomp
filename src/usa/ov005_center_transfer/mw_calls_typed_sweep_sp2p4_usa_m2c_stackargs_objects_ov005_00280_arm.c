@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferOptionMessage_Flag0 ov005_021ebad8_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define ShowTransferOptionMessage_Flag1 ov005_021ebb3c_usa_m2c_stackargs_objects_sweep_sp2p4_args

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawAnimationSlotObjectName ov019_021f1740_usa_related_routine
 #define IsObjectSlotUsed target_02030964

@@ -4,7 +4,7 @@
 #define GetCanvasPixel target_01ff8a38
 #define SetControlVisibility target_0200ea20
 #define gGraphicsEditTarget target_021a2c94
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ReleaseImageBuffer target_01ff8364
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define ConstructImageBuffer target_01ff81c4
@@ -21,7 +21,7 @@ typedef int s32;
 #include "wwdiy/graphics_editor.h"
 
 extern "C" {
-void LoadTwoResources(void *p);
+void SetRomDirectory(void *p);
 void ReleaseImageBuffer(GraphicsSurface *surface);
 void LoadCanvasCharFileWithFormat(GraphicsSurface *surface, u32 file, int a, int b);
 void ConstructImageBuffer(GraphicsSurface *surface);
@@ -86,7 +86,7 @@ extern "C" void LoadStampSheetAndRenderIcons(GraphicsEditor *editor)
     int x, y, i;
     GraphicsButton *button;
 
-    LoadTwoResources(target_022052c4);
+    SetRomDirectory(target_022052c4);
     ReleaseImageBuffer(&editor->images2524[1]);
     {
         int category = CATEGORY;

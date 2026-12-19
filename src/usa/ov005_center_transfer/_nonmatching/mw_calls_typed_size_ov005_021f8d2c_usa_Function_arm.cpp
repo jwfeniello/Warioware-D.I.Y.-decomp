@@ -6,7 +6,7 @@
 #define GetTransferContext_020263b8 target_020263b8
 #define GetMessageString target_0200c3cc
 #define SetTransferDialogText target_021fc71c
-#define Transfer_Call02021ea0 target_02026614
+#define Transfer_ReleaseWorkerEntry target_02026614
 #define FormatTransferMessageText target_021decc0
 #define LayoutKeyboard target_0203b250
 #define ShowTextEditorControls target_02202bcc
@@ -23,7 +23,7 @@ extern "C" int GetTransferContext_020263b8(void);
 extern "C" int GetMessageString(void *, int);
 extern "C" void SetTransferDialogText(void *, int, int);
 extern "C" void SetTransferSlotEnabled(void *, int, int, int);
-extern "C" u64 Transfer_Call02021ea0(int, int, u8 *, int);
+extern "C" u64 Transfer_ReleaseWorkerEntry(int, int, u8 *, int);
 extern "C" void ShowTransferModePanelLayout(void *, int, int, int);
 extern "C" void FormatTransferMessageText(u8 *, u32, u32, int);
 extern "C" void LayoutKeyboard(int, int, int, int, int);
@@ -63,7 +63,7 @@ extern "C" void ov005_021f8d2c_usa_Function(u8 *self, int show, int quiet,
       left = base;
       if (g[off + 0x69a] != 0) {
         // The conversion also sees the scratch registers left by the test.
-        u64 v = Transfer_Call02021ea0(h, off, g, base);
+        u64 v = Transfer_ReleaseWorkerEntry(h, off, g, base);
         I32(target_021a2b90, 0x744) = (u32)v;
         I32(target_021a2b90, 0x748) = (u32)(v >> 32);
       }

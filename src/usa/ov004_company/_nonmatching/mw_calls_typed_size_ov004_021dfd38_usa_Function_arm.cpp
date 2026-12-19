@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StartCompanyScene ov004_021dfd38_usa_Function
 #define gCompanyRoom target_021a2b5d
 #define gSaveManager target_021a2d24
 #define gCompanyDoor target_021a2b5c
@@ -40,7 +41,7 @@ extern "C" void InitMenuScene(u8 *p);
 #define B(x) (*(u8 *)(x))
 #define H(x) (*(u16 *)(x))
 
-extern "C" void ov004_021dfd38_usa_Function(u8 *p)
+extern "C" void StartCompanyScene(u8 *p)
 {
     u8 mode = B(target_021a2b72);
     u8 *g = gSaveManager;

@@ -1,16 +1,15 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSlotValue3 main_02006248_usa_m2c
+#define GetSoundHeap main_02006248_usa_m2c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/system.h"
 
-s32 GetSlotValue3(s32 arg0, s32 arg1) {
-    if ((arg1 >= 0) && (arg1 < 3)) {
-        return M2C_FIELD((arg0 + (arg1 * 4)), s32 *, 0xD5030);
+#define SOUND_HEAPS 3
+
+/* The sound heap `index`: 0 SoundSystem.heap, 1 and 2 SoundSystem.heaps; 0
+ * for any other index. */
+int GetSoundHeap(int sound, int index) {
+    if ((index >= 0) && (index < SOUND_HEAPS)) {
+        return *(int *)(sound + (index * 4) + (unsigned long)&((SoundSystem *)0)->heap);
     }
     return 0;
 }
-

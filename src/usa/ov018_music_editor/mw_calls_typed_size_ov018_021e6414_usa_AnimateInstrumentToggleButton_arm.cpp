@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateUndoButton ov018_021e6414_usa_AnimateInstrumentToggleButton
 #define PushMotionKeyframe target_0200d78c
-#define SumAnimFrameDurations target_0204f2b4
+#define GetAnimationFrameCount target_0204f2b4
 #define GetArrayElement16 target_02088374
 #define PlaySoundEffect target_02005ba4
 #define ClearMotion target_0200d814
+#define gTypeInfoCDisplayObject target_020c0544
 #define DynamicCast target_020b6384
 #define AnimatePromptTextFromTable target_02037cf8
 /* NAMES END */
@@ -26,13 +27,13 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
 extern Action target_02207820[];
-extern u8 target_020c0544[], target_020c0588[]; /* RTTI of the widget classes */
+extern u8 gTypeInfoCDisplayObject[], target_020c0588[]; /* RTTI of the widget classes */
 MusicWidget *DynamicCast(void *, u8 *, u8 *, int);
 void PlaySoundEffect(MusicSound *, int), ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, int, int, int, int, int, int),
     AnimatePromptTextFromTable(NoteEditor *, void *, int, int);
 u8 *GetArrayElement16(void *, int);
-int SumAnimFrameDurations(u8 *);
+int GetAnimationFrameCount(u8 *);
 }
 
 /* Animation numbers in the texture file's animation table. */
@@ -47,7 +48,7 @@ int SumAnimFrameDurations(u8 *);
  * animation (sound 3, handler 34); otherwise it flips undone and plays
  * the on animation (sound 17, handler 33) or the off animation (sound 18,
  * handler 32). Each animation is followed by its end animation, timed
- * with SumAnimFrameDurations; the handler goes to the button's
+ * with GetAnimationFrameCount; the handler goes to the button's
  * callbackA4. Sets bit 7 of flags58. */
 extern "C" void AnimateUndoButton(NoteEditor *editor,
                                               MusicWidget *control) {
@@ -56,11 +57,11 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
   MusicWidget *button;
   button = control;
   if (button)
-    button = DynamicCast(control, target_020c0544, target_020c0588, -1);
+    button = DynamicCast(control, gTypeInfoCDisplayObject, target_020c0588, -1);
   if (!editor->undoAvailable) {
     PlaySoundEffect(&editor->soundEffects, 3);
     u16 firstFrameCount =
-        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_PRESS));
+        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_PRESS));
     button->motionFlags &= ~1;
     ClearMotion(button->motion);
     PushMotionKeyframe(button->motion, 0, ANIM_PRESS, 0, 0, 0, 1);
@@ -70,10 +71,10 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
   } else if (!editor->undone) {
     editor->undone = 1;
     firstDuration =
-        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_ON));
+        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_ON));
     totalDuration =
         firstDuration +
-        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_ON_END));
+        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_ON_END));
     button->motionFlags &= ~1;
     ClearMotion(button->motion);
     PushMotionKeyframe(button->motion, 0, ANIM_ON, 0, 0, 0, 1);
@@ -84,10 +85,10 @@ extern "C" void AnimateUndoButton(NoteEditor *editor,
   } else {
     editor->undone = 0;
     int firstFrameCount =
-        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_OFF));
+        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_OFF));
     int endFrame =
         firstFrameCount +
-        SumAnimFrameDurations(GetArrayElement16(editor->textureFile, ANIM_OFF_END));
+        GetAnimationFrameCount(GetArrayElement16(editor->textureFile, ANIM_OFF_END));
     button->motionFlags &= ~1;
     ClearMotion(button->motion);
     PushMotionKeyframe(button->motion, 0, ANIM_OFF, 0, 0, 0, 1);

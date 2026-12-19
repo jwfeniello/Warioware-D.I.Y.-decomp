@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RecoveredRoutine_0220dbc0 ov030_0220dbc0_usa_RecoveredRoutine
 #define MemCopyAsm target_020956d8

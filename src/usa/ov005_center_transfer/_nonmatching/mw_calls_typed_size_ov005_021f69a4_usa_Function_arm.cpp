@@ -11,8 +11,8 @@
 #define InitMainExtPaletteAddress target_0209205c
 #define GX_LoadOBJExtPltt target_020920a4
 #define GX_EndLoadOBJExtPltt target_02092110
-#define FlushCopyGraphicsTiles target_020086d8
-#define DmaCopyGraphicsTiles_020084d0 target_020084d0
+#define CopyToVram target_020086d8
+#define ClearVramBytes target_020084d0
 #define NNSi_G2dGetTextDirection target_02037360
 #define NNSi_G2dTextCanvasDrawString target_0208b5ac
 #define QueueCanvasToVram target_01ff87cc
@@ -42,8 +42,8 @@ extern "C" void DC_FlushRange(void *p, u32 n);
 extern "C" void InitMainExtPaletteAddress(void);
 extern "C" void GX_LoadOBJExtPltt(void *p, u32 a, u32 n);
 extern "C" void GX_EndLoadOBJExtPltt(void);
-extern "C" void FlushCopyGraphicsTiles(s32 ch, void *src, u32 dst, u32 n);
-extern "C" void DmaCopyGraphicsTiles_020084d0(s32 ch, u32 dst, u32 n);
+extern "C" void CopyToVram(s32 ch, void *src, u32 dst, u32 n);
+extern "C" void ClearVramBytes(s32 ch, u32 dst, u32 n);
 extern "C" u32 NNSi_G2dGetTextDirection(u32 x);
 extern "C" void NNSi_G2dTextCanvasDrawString(void *o, s32 x, s32 y, s32 d, void *s, void **out, Two c);
 extern "C" void QueueCanvasToVram(void *p, s32 a, s32 b);
@@ -84,8 +84,8 @@ extern "C" void ov005_021f69a4_usa_Function(u8 *p, s32 a, s32 b, s32 c)
         GX_EndLoadOBJExtPltt();
         for (i = 0; i < 8; i++) {
             u32 dst = (i << 9) + 0x13000;
-            FlushCopyGraphicsTiles(0x18, base, dst, 0x1c0);
-            DmaCopyGraphicsTiles_020084d0(0x18, dst + 0x1c0, 0x40);
+            CopyToVram(0x18, base, dst, 0x1c0);
+            ClearVramBytes(0x18, dst + 0x1c0, 0x40);
             base += 0x1c0;
         }
         ((VFn *)(*(u8 **)(p + 0x28c14)))[1](p + 0x28c00, 0);

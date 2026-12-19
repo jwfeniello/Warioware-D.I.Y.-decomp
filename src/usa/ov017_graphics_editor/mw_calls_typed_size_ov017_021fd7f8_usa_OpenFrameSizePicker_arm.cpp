@@ -6,13 +6,13 @@
 #define GetMessageString target_0200c3cc
 #define gSaveManagerHigh target_021cad24
 #define GetFreeObjectTileCount target_0203135c
-#define SquarePlusOne16 target_02031868
-#define DrawEditorPromptBackground target_02038ca0
+#define GetArtBlocksPerFrame target_02031868
+#define DrawPromptTextLayer target_02038ca0
 #define DrawFrameSizePickerTilemap_021fe378 target_021fe378
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define MapTileLayerToBg target_020169b0
 #define DrawTiledWindow target_0200910c
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define SetHelpText target_020176c4
 /* NAMES END */
 typedef unsigned char u8;
@@ -24,13 +24,13 @@ extern u8 gMessageBank[];
 extern u8 target_021a0b20[]; /* the tilemap the background's window frame is drawn into */
 unsigned short GetFreeObjectTileCount(u8 *);
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
-unsigned SquarePlusOne16(int);
+unsigned GetArtBlocksPerFrame(int);
 u8 *GetMessageString(u8 *, int);
-void SetEntryAnimation(void *, int, int), DrawEditorPromptBackground(GraphicsObjectMenu *, GraphicsSurface *, u8 *),
-    DrawFrameSizePickerTilemap_021fe378(GraphicsObjectMenu *), GetSpriteTileOffsetForEngine(GraphicsTileLayer *),
+void SetEntryAnimation(void *, int, int), DrawPromptTextLayer(GraphicsObjectMenu *, GraphicsSurface *, u8 *),
+    DrawFrameSizePickerTilemap_021fe378(GraphicsObjectMenu *), QueueTileLayerUpload(GraphicsTileLayer *),
     MapTileLayerToBg(GraphicsTileLayer *, int, int, int, int, int, int),
     DrawTiledWindow(u8 *, int, int, int, int, GraphicsImageC *),
-    MoveControlToControl(GraphicsWidget *, void *), SetControlVisibility(void *, int),
+    PlaceDisplayObjectAt(GraphicsWidget *, void *), SetControlVisibility(void *, int),
     SetHelpText(u8 *, u8 *);
 }
 
@@ -52,19 +52,19 @@ extern "C" void OpenObjectSizePicker(GraphicsObjectMenu *menu) {
     unsigned have = GetFreeObjectTileCount(*owner);
     /* A bool set from a conditional: testing the comparison directly
      * compiles differently. */
-    bool enough = (have >= SquarePlusOne16(i)) ? 1 : 0;
+    bool enough = (have >= GetArtBlocksPerFrame(i)) ? 1 : 0;
     if (!enough)
       SetEntryAnimation(&menu->sizePickerWidgets[i], 1, 0);
   }
-  DrawEditorPromptBackground(menu, &menu->promptImage, GetMessageString(gMessageBank, PROMPT_CHOOSE_SIZE));
+  DrawPromptTextLayer(menu, &menu->promptImage, GetMessageString(gMessageBank, PROMPT_CHOOSE_SIZE));
   DrawFrameSizePickerTilemap_021fe378(menu);
   if (!(*owner)[GAME_NO_BACKGROUND]) {
-    GetSpriteTileOffsetForEngine(&menu->backgroundLayer);
+    QueueTileLayerUpload(&menu->backgroundLayer);
     MapTileLayerToBg(&menu->backgroundLayer, 4, 4, 1, 1, 0, 0);
     DrawTiledWindow(target_021a0b20, 3, 3, 26, 18, &menu->tilemaps[5]);
   }
   SetEntryAnimation(&menu->sizePickerWidgets[SIZE_PICKER_CURSOR], 0, menu->objectSize);
-  MoveControlToControl(&menu->sizePickerWidgets[SIZE_PICKER_CURSOR], &menu->sizePickerWidgets[menu->objectSize]);
+  PlaceDisplayObjectAt(&menu->sizePickerWidgets[SIZE_PICKER_CURSOR], &menu->sizePickerWidgets[menu->objectSize]);
   SetEntryAnimation(&menu->sizeIcon, 0, menu->objectSize);
   SetControlVisibility(&menu->nameEditor, 0);
   SetControlVisibility(&menu->menuList, 0);

@@ -4,7 +4,7 @@
 #define gEditLock target_021a2c24
 #define gSound target_020ca010
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ extern u8 gEditLock[];
 extern u8 gShopSteps[];
 void ResetMenuSoundState(u8 *, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
-void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int);
+void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int);
 }
 
 /* Press callback of a button that leaves the shop without placing the item
@@ -28,7 +28,7 @@ void ActivateButtonAndPlaySound(ShopScene *, int, int, int, int);
  * gEditLock is 2 the menu sound is reset. The table entry is read by byte
  * offset, as the matched code was compiled. */
 extern "C" void LeaveWithoutPlacingItem(ShopScene *scene, int button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   scene->base.control.flag21 = 1;
   scene->base.control.flags |= SCENE_CONTROL_LOCKED;
   StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);

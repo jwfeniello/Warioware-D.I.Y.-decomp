@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SendCardCommandWaitReady main_02002c04_usa_typed
 #define WriteCardCommand target_02002c8c

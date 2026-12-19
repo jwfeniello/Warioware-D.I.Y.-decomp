@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallShutdownStudioScene ov003_021de7cc_usa_m2c
 #define CallSetUpStudioScene ov003_021de7d8_usa_m2c

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShiftOutWinCondition main_0202dee0_usa_loadtypes
 #define WriteRuleBits target_0202d610

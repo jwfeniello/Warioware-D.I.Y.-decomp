@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowMakerGameThumbnail ov008_021e2d8c_usa_RefreshSelectedRecordPreview
 #define FillTilemapRange target_02008e20
-#define IsValidArchiveHeader target_0202da58
+#define gSubBg3 target_021a0b5c
+#define IsCreationHeaderValid target_0202da58
 #define SetTileLayer target_02016854
 #define MapTileLayerToBg target_020169b0
 #define DrawTiledWindow target_0200910c
@@ -9,8 +10,8 @@
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
 extern "C" {
-extern BgLayer target_021a0b5c;     /* gBgLayers[7], sub BG3 */
-int IsValidArchiveHeader(u8 *);
+extern BgLayer gSubBg3;     /* gBgLayers[7], sub BG3 */
+int IsCreationHeaderValid(u8 *);
 void SetTileLayer(MakerMaticPreview *, u8 *, int, int),
     MapTileLayerToBg(MakerMaticPreview *, int, int, int, int, int, int),
     DrawTiledWindow(BgLayer *, int, int, int, int, BgLayer *), FillTilemapRange(BgLayer *, int);
@@ -27,7 +28,7 @@ void SetTileLayer(MakerMaticPreview *, u8 *, int, int),
  * (4, 4) in a StudioCanvas frame when the slot holds a game, otherwise
  * clears sub BG0 and BG3. Records and comics show nothing here. */
 extern "C" void ShowMakerGameThumbnail(MakerMatic *scene) {
-  if (IsValidArchiveHeader(scene->slotData[gMakerMaticSlot])) {
+  if (IsCreationHeaderValid(scene->slotData[gMakerMaticSlot])) {
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_GAME:
       SetTileLayer(&scene->preview, (u8 *)scene->thumbnails + gMakerMaticSlot * sizeof(CanvasSurface),
@@ -44,7 +45,7 @@ extern "C" void ShowMakerGameThumbnail(MakerMatic *scene) {
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_GAME:
       FillTilemapRange(&gSubBg0, 0);
-      FillTilemapRange(&target_021a0b5c, 0);
+      FillTilemapRange(&gSubBg3, 0);
       break;
     case MAKERMATIC_KIND_RECORD:
       break;

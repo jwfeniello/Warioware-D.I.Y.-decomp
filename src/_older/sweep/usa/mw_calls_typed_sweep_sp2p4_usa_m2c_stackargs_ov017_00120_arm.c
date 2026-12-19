@@ -3,6 +3,7 @@
 #define SetWidgetAnimationForEditorMode ov017_021eef00_usa_m2c_stackargs_sweep_sp2p4_natural
 #define SetEntryAnimation target_02011960
 #define DynamicCast target_020b6384
+#define gTypeInfoCDisplayObject target_020c0544
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 #define NULL 0
 
-extern s32 target_020c0544; /* RTTI descriptors for DynamicCast */
+extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for DynamicCast */
 extern s32 target_020c0588;
 void *DynamicCast(void *, s32 *, s32 *, s32);
 void SetEntryAnimation(void *, s32, s32);
@@ -25,7 +26,7 @@ void SetWidgetAnimationForEditorMode(GraphicsEditor *editor, GraphicsWidget *wid
     entry = widget;
     GRAPHICS_SET_ACTIVE(entry, 1);
     if (entry != NULL) {
-        entry = DynamicCast(entry, &target_020c0544, &target_020c0588, -1);
+        entry = DynamicCast(entry, &gTypeInfoCDisplayObject, &target_020c0588, -1);
     }
     if (entry == NULL) {
         return;

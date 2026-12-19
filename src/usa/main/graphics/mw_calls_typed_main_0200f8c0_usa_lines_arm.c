@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartWidgetMotionSequence main_0200f8c0_usa_lines
 #define PushMotionKeyframe target_0200d78c

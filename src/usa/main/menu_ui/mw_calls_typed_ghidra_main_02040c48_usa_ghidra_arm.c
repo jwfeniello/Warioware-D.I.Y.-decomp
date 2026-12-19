@@ -1,7 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadCaseTilemap main_02040c48_usa_ghidra
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
+#define gCaseTilemapFiles target_020b80c4
 #define ReleaseTileBuffer target_02008dec
 #define LoadScreenTilemap target_02009380
 /* NAMES END */
@@ -10,10 +10,10 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 /* The package tilemap file of each kind (CreationCase.tilemap). */
-extern int target_020b80c4[];
-/* The case's resource group (LoadTwoResources). */
+extern int gCaseTilemapFiles[];
+/* The case's resource group (SetRomDirectory). */
 extern u8 target_020c20f0[];
-extern void LoadTwoResources();
+extern void SetRomDirectory();
 extern void ReleaseTileBuffer();
 extern void LoadScreenTilemap();
 
@@ -21,8 +21,8 @@ extern void LoadScreenTilemap();
 void LoadCaseTilemap(CreationCase *box)
 
 {
-  LoadTwoResources((u8 *)((u32)target_020c20f0));
+  SetRomDirectory((u8 *)((u32)target_020c20f0));
   ReleaseTileBuffer(&box->tilemap);
-  LoadScreenTilemap(&box->tilemap,target_020b80c4[box->kind],0,0);
+  LoadScreenTilemap(&box->tilemap,gCaseTilemapFiles[box->kind],0,0);
   return;
 }

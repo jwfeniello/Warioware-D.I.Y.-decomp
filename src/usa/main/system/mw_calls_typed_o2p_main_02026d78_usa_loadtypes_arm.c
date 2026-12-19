@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PowerOnLcdsAfterLid main_02026d78_usa_loadtypes
 #define PM_SetLCDPower target_0209c234_a1

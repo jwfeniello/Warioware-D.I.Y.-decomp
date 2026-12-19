@@ -2,7 +2,7 @@
 #define ShowTransferErrorDialog ov005_021ffddc_usa_ShowTransferErrorDialog
 #define ShowTransferMenuPrompt target_021fcb2c
 #define CloseTransferDialog target_021ff514
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define ShowTransferErrorIndicator target_021fb020
 #define GetTransferChannelStatus target_021ff998
 #define ConfigureTransferPrompt target_021fff34
@@ -40,7 +40,7 @@ extern "C" {
 extern MemberCallbackRecord target_02205120;
 void ShowMenuTransferMessage(u8 *), OpenMenuTransferPrompt(u8 *),
     SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    CloseTransferDialog(u8 *, int), PlaySoundEffectAlt(u8 *, int),
+    CloseTransferDialog(u8 *, int), StopSoundEffect(u8 *, int),
     ShowTransferErrorIndicator(u8 *);
 int ReadTransferSelectionAndReply(u8 *, int), GetTransferMessageBuffer(u8 *, int),
     IsTransferReceiveModeActive(u8 *), GetTransferChannelStatus(u8 *);
@@ -56,7 +56,7 @@ extern "C" void ShowTransferErrorDialog(u8 *s) {
   cb.encodedThisAdjustment -= 112;
   ShowPromptSingleA(s, cb, gNoCallback);
   CloseTransferDialog(s, 1);
-  PlaySoundEffectAlt(s + 0x4bb80, 15);
+  StopSoundEffect(s + 0x4bb80, 15);
   ShowTransferErrorIndicator(s);
   s[0x28e8d] = 1;
 }

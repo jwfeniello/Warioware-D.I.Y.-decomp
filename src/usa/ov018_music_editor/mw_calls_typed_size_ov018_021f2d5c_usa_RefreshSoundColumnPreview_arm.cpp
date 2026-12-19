@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseArrangementInstrumentPicker ov018_021f2d5c_usa_RefreshSoundColumnPreview
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
@@ -8,7 +8,7 @@
 #define SetControlVisibility target_0200ea20
 #define gMusicSong target_021a2c1c
 #define SaveSongUndoSnapshotFromSource target_021f46b4
-#define HideElementAtD4C target_0203984c
+#define SlideHelpTextOut target_0203984c
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
@@ -16,7 +16,7 @@ extern "C" {
 /* Layout records of songSettings (same format as the table at 0220b5dc). */
 extern const ArrangementLayout target_0220ad1c[];
 void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(MusicWidget *, int),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, int, int);
+    MoveDisplayObjectTo(MusicWidget *, short, short, int, int);
 }
 
 extern "C" {
@@ -27,7 +27,7 @@ void SetPromptTextImmediate(ArrangementScene *, int),
     SaveSongUndoSnapshotFromSource(ArrangementScene *);
 }
 
-extern "C" void HideElementAtD4C(ArrangementScene *);
+extern "C" void SlideHelpTextOut(ArrangementScene *);
 
 #define ANIM_MARKER_OFF 174 /* widgetsCE94[10], as ResetPanelCursorPositions sets it */
 
@@ -41,7 +41,7 @@ extern "C" void CloseArrangementInstrumentPicker(ArrangementScene *scene) {
   int i;
   MusicSong *song;
   int count;
-  HideElementAtD4C(scene);
+  SlideHelpTextOut(scene);
   if (scene->pickerTrack != MUSIC_RHYTHM_TRACK)
     SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x130042));
   else
@@ -52,8 +52,8 @@ extern "C" void CloseArrangementInstrumentPicker(ArrangementScene *scene) {
   scene->widgetsCE94[10].y = 110;
   SetControlVisibility(&scene->widgetsA90C[3], 0);
   short y = target_0220ad1c[1].y, x = target_0220ad1c[1].x;
-  MoveWidgetToAbsolutePositionAlt(&scene->widgetsA90C[2], x, y + 32, 8, 4);
-  MoveWidgetToAbsolutePositionAlt(&scene->songSettings[1], x, y, 8, 4);
+  MoveDisplayObjectTo(&scene->widgetsA90C[2], x, y + 32, 8, 4);
+  MoveDisplayObjectTo(&scene->songSettings[1], x, y, 8, 4);
   same = 1;
   song = gMusicSong;
   count = (u8)song->pattern_slots; /* (u8): retail reads it unsigned */

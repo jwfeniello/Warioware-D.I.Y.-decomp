@@ -4,8 +4,8 @@
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define LoadPaletteResourceAt target_02007a24
-#define SetSceneLayerParams target_02008ddc
-#define LoadObjPaletteSlot target_020086c4
+#define SetTilemapFormatAndSize target_02008ddc
+#define QueueClearVramTile target_020086c4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define FillTilemapRange target_02008e20
 #define SetupBgWithResource target_02008fc8
@@ -44,10 +44,10 @@ extern unsigned char gPauseMenuInfos[], gScoreButtonInfos[];
 void LoadPaletteResourceAt(PaletteBuffer *, int, unsigned char *resource);
 void QueueCanvasToVram(CanvasSurface *, int, int);
 void CopyBufferRange(CanvasSurface *, int, int, int);
-void SetSceneLayerParams(BgLayer *, int, int);
+void SetTilemapFormatAndSize(BgLayer *, int, int);
 void FillTilemapRange(BgLayer *, int);
 void SetupBgWithResource(BgLayer *, int, unsigned char *, int, int);
-void LoadObjPaletteSlot(int, int);
+void QueueClearVramTile(int, int);
 int AddDisplayChild(PlayList *list, void *child);
 void SetSpriteAnimParams(void *widget, int palette, int characters, int);
 void SetSpriteAnimationIndex(unsigned char *image, int animation);
@@ -128,10 +128,10 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
         }
     }
     CopyBufferRange(&play->surfaces[3], GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, 0, 0x10000);
-    SetSceneLayerParams(gBgLayers, 1, 0);
-    SetSceneLayerParams(&gMainBg2, 1, 0);
-    SetSceneLayerParams(&gSubBg0, 1, 0);
-    SetSceneLayerParams(&gSubBg2, 1, 0);
+    SetTilemapFormatAndSize(gBgLayers, 1, 0);
+    SetTilemapFormatAndSize(&gMainBg2, 1, 0);
+    SetTilemapFormatAndSize(&gSubBg0, 1, 0);
+    SetTilemapFormatAndSize(&gSubBg2, 1, 0);
     SetupBgWithResource(gBgLayers, 0, play->bgResources[2], 0x780, 0x600);
     SetupBgWithResource(&gSubBg0, 0, play->bgResources[2], 0x180, 0x600);
     FillTilemapRange(&gMainBg2, 0);
@@ -144,10 +144,10 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     gBgLayers[7].visible = 1;
     gPalettes[PALETTE_MAIN_BG].colors[PALETTE_BACKDROP] = 0;
     gPalettes[PALETTE_SUB_BG].colors[PALETTE_BACKDROP] = 0;
-    LoadObjPaletteSlot(0x16, 0);
-    LoadObjPaletteSlot(0x17, 0);
-    LoadObjPaletteSlot(0x26, 0);
-    LoadObjPaletteSlot(0x27, 0);
+    QueueClearVramTile(0x16, 0);
+    QueueClearVramTile(0x17, 0);
+    QueueClearVramTile(0x26, 0);
+    QueueClearVramTile(0x27, 0);
     ((PlayListClass *)&play->stepList)->reset();
     ((PlayListClass *)&play->pauseMenu)->reset();
     ((PlayListClass *)&play->gameOverPanel)->reset();
@@ -162,16 +162,16 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     AddDisplayChild(&play->stepList, &play->countdown);
     AddDisplayChild(&play->stepList, &play->commandText);
 
-    SetSpriteAnimParams(&play->widget27DC, play->sprites[PLAY_SPRITES_SCENE].palette,
-                        play->sprites[PLAY_SPRITES_SCENE].characters, SPRITE_PARAM);
+    SetSpriteAnimParams(&play->widget27DC, play->sprites[PLAY_SPRITES_SCENE].cells,
+                        play->sprites[PLAY_SPRITES_SCENE].animations, SPRITE_PARAM);
     play->widget27DC.x = 0x80;
     play->widget27DC.y = 0xc0;
     play->widget27DC.attributes =
         (unsigned short)((play->widget27DC.attributes & ~PLAY_WIDGET_PALETTE_MASK) | PLAY_WIDGET_PALETTE);
     play->widget27DC.imageF4 = 0;
 
-    SetSpriteAnimParams(&play->countdown, play->sprites[PLAY_SPRITES_SCENE].palette,
-                        play->sprites[PLAY_SPRITES_SCENE].characters, SPRITE_PARAM);
+    SetSpriteAnimParams(&play->countdown, play->sprites[PLAY_SPRITES_SCENE].cells,
+                        play->sprites[PLAY_SPRITES_SCENE].animations, SPRITE_PARAM);
     SetSpriteAnimationIndex(play->countdown.image, COUNTDOWN_ANIMATION);
     play->countdown.attributes =
         (unsigned short)((play->countdown.attributes & ~PLAY_WIDGET_PALETTE_MASK) | PLAY_WIDGET_PALETTE);
@@ -179,8 +179,8 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     play->countdown.y = 0x9a;
     SetControlVisibility(&play->countdown, 0);
 
-    SetSpriteAnimParams(&play->commandText, play->sprites[PLAY_SPRITES_TEXT].palette,
-                        play->sprites[PLAY_SPRITES_TEXT].characters, TEXT_SPRITE_PARAM);
+    SetSpriteAnimParams(&play->commandText, play->sprites[PLAY_SPRITES_TEXT].cells,
+                        play->sprites[PLAY_SPRITES_TEXT].animations, TEXT_SPRITE_PARAM);
     SetSpriteAnimationIndex(play->commandText.image, COMMAND_TEXT_ANIMATION);
     play->commandText.scaled = 1;
     UpdateSpriteImageMatrix(play->commandText.image);
@@ -192,8 +192,8 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     play->commandText.receiver = PLAY_CONTROL(play);
     play->commandText.step = gNoCallback;
     for (i = 0; i < 40; i++) {
-        SetSpriteAnimParams(&play->widgets2D04[i], play->sprites[PLAY_SPRITES_SCENE].palette,
-                            play->sprites[PLAY_SPRITES_SCENE].characters, SPRITE_PARAM);
+        SetSpriteAnimParams(&play->widgets2D04[i], play->sprites[PLAY_SPRITES_SCENE].cells,
+                            play->sprites[PLAY_SPRITES_SCENE].animations, SPRITE_PARAM);
         /* The image as a byte offset of the widget: `.image` compiles
          * differently here. */
         SetSpriteAnimationIndex((unsigned char *)&play->widgets2D04[i] + OFFSET_OF(PlayWidget, image), WIDGETS_2D04_ANIMATION);
@@ -205,8 +205,8 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     play->list2C2C.receiver = PLAY_CONTROL(play);
     SetWidgetListVisibility(&play->list2C2C, 0);
 
-    SetSpriteAnimParams(&play->pauseButton, play->sprites[PLAY_SPRITES_SCENE].palette,
-                        play->sprites[PLAY_SPRITES_SCENE].characters, SPRITE_PARAM);
+    SetSpriteAnimParams(&play->pauseButton, play->sprites[PLAY_SPRITES_SCENE].cells,
+                        play->sprites[PLAY_SPRITES_SCENE].animations, SPRITE_PARAM);
     SetSpriteAnimationIndex(play->pauseButton.image, PAUSE_BUTTON_ANIMATION);
     play->pauseButton.attributes =
         (unsigned short)((play->pauseButton.attributes & ~PLAY_WIDGET_PALETTE_MASK) | PLAY_WIDGET_PALETTE);
@@ -219,11 +219,11 @@ extern "C" void StartPlaySession(MicrogamePlay *play) {
     SetControlVisibility(&play->pauseButton, 0);
 
     AttachSpriteWidgetToVector(&play->pauseMenu, play->pauseMenuItems, gPauseMenuInfos, 3,
-                               PLAY_CONTROL(play), play->sprites[PLAY_SPRITES_SCENE].palette,
-                               play->sprites[PLAY_SPRITES_SCENE].characters, SPRITE_PARAM);
+                               PLAY_CONTROL(play), play->sprites[PLAY_SPRITES_SCENE].cells,
+                               play->sprites[PLAY_SPRITES_SCENE].animations, SPRITE_PARAM);
     AttachSpriteWidgetToVector(&play->scorePanel, play->scoreButtons, gScoreButtonInfos, 2,
-                               PLAY_CONTROL(play), play->sprites[PLAY_SPRITES_SCENE].palette,
-                               play->sprites[PLAY_SPRITES_SCENE].characters, SPRITE_PARAM);
+                               PLAY_CONTROL(play), play->sprites[PLAY_SPRITES_SCENE].cells,
+                               play->sprites[PLAY_SPRITES_SCENE].animations, SPRITE_PARAM);
     if (gPlayMode == PLAY_MODE_SETS_TO_BOSS) {
         SetControlVisibility(&play->pauseMenuItems[2], 0);
         play->pauseMenuItems[1].x = 0x80;

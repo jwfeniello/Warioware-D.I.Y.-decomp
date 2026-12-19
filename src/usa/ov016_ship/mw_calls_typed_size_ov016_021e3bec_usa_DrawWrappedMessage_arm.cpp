@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawWrappedMessage ov016_021e3bec_usa_DrawWrappedMessage
-#define MeasureMessageGlyph target_0200b7d4
+#define HandleHelpTextColorTag target_0200b7d4
 #define gFont target_021a0a38
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define QueueCanvasToVram target_01ff87cc
@@ -16,7 +16,7 @@ extern "C" {
 void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
     QueueCanvasToVram(CanvasSurface *, int, int);
 extern u8 gFont[];
-void MeasureMessageGlyph(unsigned short, TagCallbackInfo *);
+void HandleHelpTextColorTag(unsigned short, TagCallbackInfo *);
 int GetUtf8SequenceLength(const char *),
     MeasureTextLine(void *, int, const char *, int);
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, TagCallback,
@@ -26,7 +26,7 @@ void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *,
 /* Draws a message into helpImage (24 x 3 characters, cleared to colour
  * 1): it wraps at a newline or when a character would pass x 192, lines 13
  * pixels apart, and handles the message tags (0x1A) with
- * MeasureMessageGlyph. The text direction comes from the font. Then the
+ * HandleHelpTextColorTag. The text direction comes from the font. Then the
  * image is queued to VRAM (target 23, offset 0x6B00). */
 extern "C" void DrawWrappedMessage(ShipScreen *ship, const char *text) {
   CharCanvas chars;
@@ -46,7 +46,7 @@ extern "C" void DrawWrappedMessage(ShipScreen *ship, const char *text) {
       while (*text) {
         if (*text == 26) {
           tag.next = text + 1;
-          MeasureMessageGlyph(*text, &tag);
+          HandleHelpTextColorTag(*text, &tag);
           text = tag.next;
           continue;
         }
@@ -82,7 +82,7 @@ extern "C" void DrawWrappedMessage(ShipScreen *ship, const char *text) {
         break;
       }
 
-      NNSi_G2dTextCanvasDrawTaggedText(&canvas, x, y, 2, glyph, MeasureMessageGlyph, 0, dir);
+      NNSi_G2dTextCanvasDrawTaggedText(&canvas, x, y, 2, glyph, HandleHelpTextColorTag, 0, dir);
       x += MeasureTextLine(gFont, 2, glyph, 0);
     }
   }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadEditorPanelTiles_Surface25A0 ov019_021f697c_usa_m2c_sweep_sp2p4_volatile
 #define LoadEditorPanelTiles_Surface25C8 ov019_021f69e8_usa_m2c_sweep_sp2p4_volatile
@@ -22,15 +21,14 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
- InitCanvasSurface();
- QueueCanvasToVram();
- QueueCanvasToVramDmaCopy();
- JumpMotionToEnd();
- Copy32();
- AnimateEditorSlotControlMove();
+s32 InitCanvasSurface();
+s32 QueueCanvasToVram();
+s32 QueueCanvasToVramDmaCopy();
+s32 JumpMotionToEnd();
+s32 Copy32();
+s32 AnimateEditorSlotControlMove();
 s32 GetSpriteTileNumber();
 s32 GetCanvasPixelAddress();
 s32 ReadRuleBits();
@@ -43,7 +41,7 @@ u32 ClampUnsigned_021e389c();
  * it with the pixels of image 3 from tile row `row` on, and copies it to
  * VRAM `target` at tile `tile`. The size and pixels are read through a
  * volatile pointer in this order; plain reads compile differently. */
-void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *editor, M2C_UNK target, s32 tile, s32 row, s32 heightTiles) {
+void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *editor, s32 target, s32 tile, s32 row, s32 heightTiles) {
     s32 size;
     s32 pixels;
 
@@ -55,7 +53,7 @@ void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *editor, M2C_UNK target, s
 }
 
 /* The same with editor image 5. */
-void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *editor, M2C_UNK target, s32 tile, s32 row, s32 heightTiles) {
+void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *editor, s32 target, s32 tile, s32 row, s32 heightTiles) {
     s32 size;
     s32 pixels;
 

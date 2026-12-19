@@ -1,112 +1,103 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_UpdateGameOver ov021_021eb548_usa_UpdateStageLayerTransition
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
-#define gPlayTempo target_020c0b70
-#define StartSceneSpriteRandomMove target_021ece3c
+#define MonaStage_SlideBannerOut target_021ece3c
+#define LoadPaletteFile target_02007a58
 #define QueueCanvasToVram target_01ff87cc
 #define CopyTilemapRectangle target_0200906c
 #define _s32_div_f target_020b3f68
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetLayerBlendAlpha target_021ed220
-#define SetStageLayerBlendLevel target_021ed250
-#define PlaySoundEffectAlt target_02005bb0
-#define PlaySoundIfEnabled target_02005b84
-#define SetSpriteAnimParams target_020118bc
-#define AddDisplayChild target_02010eb0
-#define LoadPaletteFromBuffer target_02007b0c
+#define MonaStage_SetDarkness target_021ed220
+#define MonaStage_SetBrightness target_021ed250
+#define gPlayTempo target_020c0b70
+#define gScreens target_020c94f4
+#define GetPaletteIndexForTarget target_02007eb0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/mona_stage.h"
+
 extern "C" {
-extern u8 target_021ee15c[], gPalettes[], target_021eee54[],
-    target_021ee248[];
-int GetSpriteShapeSizeIndex(int);
-void LoadTwoResources(void *), PlaySoundEffectAlt(void *, int),
-    PlaySoundIfEnabled(void *, int), SetSpriteAnimParams(void *, int, int, int),
-    SetSpriteAnimationIndex(void *, int), AddDisplayChild(void *, void *),
-    LoadPaletteFromBuffer(void *, void *, int), LoadSceneResourceDefault(void *, void *, int);
-}
-extern "C" {
-extern int gPlayTempo;
-extern u8 gScreens[], target_021a0af8[], target_021a0b48[];
-void StartSceneSpriteRandomMove(void *), SetLayerBlendAlpha(void *, int),
-    SetStageLayerBlendLevel(void *, int), SetControlVisibility(void *, int),
-    QueueCanvasToVram(void *, int, int),
-    CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
+extern char gMonaDirectory[], gMonaFilmPaletteFile[];
+int GetPaletteIndexForTarget(int);
+void SetRomDirectory(char *), SetSpriteAnimationIndex(SpriteImage *, int),
+    LoadPaletteFile(PaletteBuffer *, char *, int), MonaStage_SlideBannerOut(MonaStage *),
+    MonaStage_SetDarkness(MonaStage *, int), MonaStage_SetBrightness(MonaStage *, int),
+    SetControlVisibility(void *, int), QueueCanvasToVram(CanvasSurface *, int, int),
+    CopyTilemapRectangle(BgLayer *, int, int, int, int, Tilemap *, int, int);
 int _s32_div_f(int, int);
 }
 
+#define BANNER_TICKS 24            /* MonaStage_SlideBannerOut */
+#define DARK_START 150             /* the light goes out */
+#define OUTSIDE 171                /* the temple from outside */
+
+/* The compiler only produces the retail code when the arguments of one of
+ * the two palette loads pass through an inline function. */
 template <class A0, class A1, class A2>
-inline void updatePalette(const A0 &v0, A1 v1, A2 v2) {
-  LoadSceneResourceDefault(v0, v1, v2);
+inline void loadPalette(const A0 &palette, A1 file, A2 offset) {
+  LoadPaletteFile(palette, file, offset);
 }
 
-extern "C" void MonaStage_UpdateGameOver(u8 *scene,
-                                                              int timer) {
+/* Hook updateGameOver: "GAME OVER" in the dark corridor; the banner leaves
+ * by tick 150, when the last light goes out. From 171 on the temple is
+ * seen from outside and fades in, its face angry, while the two explorers
+ * come out of the gate and walk down out of the picture. */
+extern "C" void MonaStage_UpdateGameOver(MonaStage *stage, int time) {
   short y;
-  int frame;
+  int tick;
   int i;
-  int elapsed;
-  int elapsed2;
+  int darkTicks;
+  int outsideTicks;
 
-  frame = timer >> 0xC;
-  if (frame < 0xAB) {
-    if (((*(u8 *)(scene + 0x4619C)) == 0) &&
-        (frame >= (int)(0x96 - _s32_div_f(0xB40, gPlayTempo)))) {
-      StartSceneSpriteRandomMove(scene);
+  tick = STAGE_TICKS(time);
+  if (tick < OUTSIDE) {
+    if ((stage->bannerLeaving == 0) &&
+        (tick >= DARK_START - _s32_div_f(BANNER_TICKS * PLAY_TEMPO_BASE, gPlayTempo))) {
+      MonaStage_SlideBannerOut(stage);
     }
-    if (frame > 0x96) {
-      elapsed = frame - 0x96;
-      SetLayerBlendAlpha(scene, (elapsed / 2) + 6);
+    if (tick > DARK_START) {
+      darkTicks = tick - DARK_START;
+      MonaStage_SetDarkness(stage, (darkTicks / 2) + MONA_DARKNESS_MIN);
     }
   } else {
-    if ((*(u8 *)(scene + 0x4619D)) == 0) {
-      SetControlVisibility(scene + 0x2704, 0);
-      (*(int *)(gScreens + 0x10)) =
-          (int)((*(int *)(gScreens + 0x10)) & ~2);
-      (*(int *)(gScreens + 0x138)) =
-          (int)((*(int *)(gScreens + 0x138)) & ~2);
-      LoadTwoResources(target_021ee15c);
-      LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes,
-                      target_021ee248, 0);
-      updatePalette((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes,
-                         target_021ee248, 0);
-      QueueCanvasToVram(scene + 0x423A4, 0x16, 0);
-      CopyTilemapRectangle(target_021a0af8, 0, 0, 0x20U, 0x18U, scene + 0x42430, 0,
-                      0x19);
-      QueueCanvasToVram(scene + 0x423A4, 0x26, 0);
-      CopyTilemapRectangle(target_021a0b48, 0, 0, 0x20U, 0x18U, scene + 0x42430, 0,
-                      0);
-      SetControlVisibility(scene + 0x44DF8, 1);
-      SetSpriteAnimationIndex(scene + 0x44D50, 9);
-      (*(volatile short *)(scene + 0x44C9C)) = 0x80;
-      (*(volatile short *)(scene + 0x44C9E)) = 0x4D;
-      SetControlVisibility(scene + 0x44C88, 0);
+    if (stage->leftTemple == 0) {
+      SetControlVisibility(&stage->play.stepList, 0);
+      gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG1;
+      gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG1;
+      SetRomDirectory(gMonaDirectory);
+      LoadPaletteFile(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaFilmPaletteFile, 0);
+      loadPalette(STAGE_PALETTE(STAGE_TOP_BG), gMonaFilmPaletteFile, 0);
+      QueueCanvasToVram(&stage->templeImage, STAGE_BOTTOM_BG | 2, 0);
+      CopyTilemapRectangle(&gMainBg2, 0, 0, 32, 24, &stage->templeTilemap, 0, 25);
+      QueueCanvasToVram(&stage->templeImage, STAGE_TOP_BG | 2, 0);
+      CopyTilemapRectangle(&gSubBg2, 0, 0, 32, 24, &stage->templeTilemap, 0, 0);
+      SetControlVisibility(&stage->templeFace, 1);
+      SetSpriteAnimationIndex(&stage->explorers.image, MONA_SEQUENCE_WALK_OUT);
+      /* volatile keeps the two stores apart, as in the retail code. */
+      *(volatile short *)&stage->explorers.x = 128;
+      *(volatile short *)&stage->explorers.y = 77;
+      SetControlVisibility(&stage->explorers, 0);
       i = 0;
       do {
-        SetControlVisibility((void *)((i * 0x170) + (scene + 0x43138)), 0);
+        SetControlVisibility(&stage->scoreDigits[i], 0);
         i += 1;
-      } while (i < 3);
-      SetControlVisibility(scene + 0x44B18, 0);
-      (*(u8 *)(scene + 0x4619D)) = 1U;
+      } while (i < MONA_SCORE_DIGITS);
+      SetControlVisibility(&stage->corridorEnd, 0);
+      stage->leftTemple = 1U;
     }
-    elapsed2 = frame - 0xAB;
-    SetStageLayerBlendLevel(scene, (elapsed2 / 2) - 0x10);
-    if (frame >= 0x10) {
-      SetControlVisibility(scene + 0x44C88, 1);
-      y = (*(short *)(scene + 0x44C9E)) + 3;
-      if ((int)y > 0xD9) {
-        y = 0xD9;
+    outsideTicks = tick - OUTSIDE;
+    MonaStage_SetBrightness(stage, (outsideTicks / 2) + STAGE_BLACK);
+    if (tick >= 16) { /* always true here */
+      SetControlVisibility(&stage->explorers, 1);
+      y = stage->explorers.y + 3;
+      if ((int)y > 217) {
+        y = 217;
       }
-      (*(short *)(scene + 0x44C9E)) = y;
+      stage->explorers.y = y;
     }
   }
-  if (((*(u8 *)(scene + 0x4619C)) == 0) &&
-      (frame >= (int)(0xF0 - _s32_div_f(0xB40, gPlayTempo)))) {
-    StartSceneSpriteRandomMove(scene);
+  if ((stage->bannerLeaving == 0) &&
+      (tick >= 240 - _s32_div_f(BANNER_TICKS * PLAY_TEMPO_BASE, gPlayTempo))) {
+    MonaStage_SlideBannerOut(stage);
   }
 }

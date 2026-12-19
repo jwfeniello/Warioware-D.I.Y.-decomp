@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConstructStreamBaseVirtual main_02028464_usa_semantic_lines
+#define ConstructSceneObjectBase main_02028464_usa_semantic_lines
 /* NAMES END */
 typedef unsigned int u32;
 
 /* The non-virtual part of a C++ object with a virtual base (0x38 bytes; the
- * virtual base follows at +0x38, see ConstructSceneObject). Every vtable keeps
+ * virtual base follows at +0x38, see ConstructBootScene). Every vtable keeps
  * the offset of the virtual base at index -3. */
 typedef struct VirtualBaseObject {
     int *vtable;            /* 0x00 */
@@ -26,11 +25,11 @@ typedef struct ConstructionVtables {
 
 #define VIRTUAL_BASE_OFFSET(vtable) ((vtable)[-3])
 
-/* Constructor body called by ConstructSceneObject after it has built the
+/* Constructor body called by ConstructBootScene after it has built the
  * virtual base: runs the base-class part (vtables from vtt->base, three words
  * cleared), then installs this class's vtables and clears its own fields and
  * the eight words at +0x18. */
-void ConstructStreamBaseVirtual(VirtualBaseObject *object, ConstructionVtables *vtt)
+void ConstructSceneObjectBase(VirtualBaseObject *object, ConstructionVtables *vtt)
 {
   int *vtable;
   int i;

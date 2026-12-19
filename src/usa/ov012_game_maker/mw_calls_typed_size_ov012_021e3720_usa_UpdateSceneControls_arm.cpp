@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressMakerCopyCancelButton ov012_021e3720_usa_UpdateSceneControls
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define StartMotionDelay target_0200f274
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
 extern "C" {
 extern u8 gMakerCallbacks[];
-void MoveWidgetToAbsolutePositionAlt(u8 *, short, int, unsigned short, u8);
+void MoveDisplayObjectTo(u8 *, short, int, unsigned short, u8);
 void StartMotionDelay(u8 *, int);
 }
 /* Callback table entry run when the scene's control animation ends
@@ -20,7 +20,7 @@ void StartMotionDelay(u8 *, int);
  * first widget and moves the art list back to x 0. */
 extern "C" void PressMakerCopyCancelButton(MicrogameMaker *scene,
                                                        MakerWidget *control) {
-  ActivateButtonAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
   StartMotionDelay((u8 *)&scene->base.control, MAKER_ANIMATION_CLOSE);
   {
     MemberCallbackRecord callback =
@@ -30,5 +30,5 @@ extern "C" void PressMakerCopyCancelButton(MicrogameMaker *scene,
   }
   scene->base.control.flags = (scene->base.control.flags | MAKER_LOCKED);
   MAKER_BASE_WIDGET_FLAGS(scene) = (MAKER_BASE_WIDGET_FLAGS(scene) & ~MAKER_ACTIVE);
-  MoveWidgetToAbsolutePositionAlt((u8 *)&scene->artList, 0, 0, 8, 4);
+  MoveDisplayObjectTo((u8 *)&scene->artList, 0, 0, 8, 4);
 }

@@ -253,7 +253,7 @@ enum RecordDjEffectControl {
 /* RecordDj.effect: the sound output effect chosen with the effect buttons,
  * started on data_020ca010 (probably the sound manager) with
  * SetStreamEffect(manager, kind). SetStreamEffect picks one of six
- * sample generators: kind 0 mixes in a delayed copy (func_0200626c),
+ * sample generators: kind 0 mixes in a delayed copy (StreamEffectEcho),
  * kind 4 mixes in /Sound/NoiseData1_32k.bin, kind 5
  * /Sound/NoiseData2_Grange_32k.bin. */
 enum RecordDjEffect {
@@ -349,8 +349,8 @@ enum RecordDjCard {
 /* ---- The scene -------------------------------------------------------- */
 typedef struct RecordDj {
     SceneBase base;
-    /* 0x24C8 RPlay.NCER and RPlay.NANR (LoadAndRegisterPaletteFile,
-     * LoadAndRegisterTextureFile); DestroySceneBuffers frees the files. */
+    /* 0x24C8 RPlay.NCER and RPlay.NANR (LoadCellBankFile,
+     * LoadAnimationBankFile); DestroySceneBuffers frees the files. */
     SceneSpriteSet spriteFiles;
     SceneList exitList;            /* 0x24D8 */
     RecordDjSprite exitButton;     /* 0x25B0 shows the fade, which leaves */

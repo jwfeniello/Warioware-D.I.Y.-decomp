@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MovePanelObjectByOffset main_0204585c_usa_m2c_consensus_access_sweep_sp2p4_calls_s
+#define RunBalloonMoveTag main_0204585c_usa_m2c_consensus_access_sweep_sp2p4_calls_s
 #define MoveBalloonControl target_020458c4
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 s32 MoveBalloonControl();
 
-void MovePanelObjectByOffset(void *arg0, void *arg1, void *arg2, s32 arg3, s16 arg4) {
+void RunBalloonMoveTag(void *arg0, void *arg1, void *arg2, s32 arg3, s16 arg4) {
     s32 temp_lr;
 
     if ((arg1 != NULL) && (arg2 != NULL)) {

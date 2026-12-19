@@ -1,49 +1,47 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetSpriteTileOffsetForEngine main_020168f8_usa_m2c_stackargs_sweep_sp2p4_natural_s
+#define QueueTileLayerUpload main_020168f8_usa_m2c_stackargs_sweep_sp2p4_natural_s
 #define UploadSpriteTilesToVram target_020087c8
 #define GetTileLayerVramOffset target_02016d7c
 #define GetTileLayerMainVramOffset target_02016e48
 #define GetTileLayerSubVramOffset target_02016ef8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/canvas.h"
 
-s32 GetTileLayerVramOffset(void *);
-s32 GetTileLayerMainVramOffset(void *);
-s32 GetTileLayerSubVramOffset(void *);
-void UploadSpriteTilesToVram(s32, s32, s32, s32, u32 *);
+int GetTileLayerVramOffset(const void *);
+int GetTileLayerMainVramOffset(const void *);
+int GetTileLayerSubVramOffset(const void *);
+void UploadSpriteTilesToVram(int, int, int, int, unsigned int *);
 
-void GetSpriteTileOffsetForEngine(void *arg0) {
-    u32 *outgoing_0;
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r6;
-    void *temp_r1;
-    void *temp_r3;
-    void *temp_r3_2;
-    void *temp_r3_3;
+/* Queues the pixels of the canvas a tile layer shows for the VRAM of its
+ * target: of both screens when both engine bits are set. UploadTileLayer does the same at once. */
+void QueueTileLayerUpload(CanvasTileLayer *layer) {
+    unsigned int *unused;                  /* the last argument, always null */
+    int subOffset;
+    int offset;
+    int mainOffset;
+    const CanvasSurface *surface;
+    const CanvasSurface *mainSurface;
+    const CanvasSurface *subSurface;
+    const CanvasSurface *onlySurface;
 
-    temp_r1 = M2C_FIELD(arg0, void **, 0);
-    if ((temp_r1 != NULL) && (M2C_FIELD(temp_r1, s32 *, 4) != 0)) {
-        if ((M2C_FIELD(arg0, s32 *, 4) & 0x30) == 0x30) {
-            temp_r6 = GetTileLayerMainVramOffset(arg0);
-            temp_r0 = GetTileLayerSubVramOffset(arg0);
-            temp_r3 = M2C_FIELD(arg0, void **, 0);
-            outgoing_0 = 0;
-            UploadSpriteTilesToVram((M2C_FIELD(arg0, s32 *, 4) & ~0x30) | 0x10, M2C_FIELD(temp_r3, s32 *, 4), temp_r6, M2C_FIELD(temp_r3, s32 *, 8), outgoing_0);
-            temp_r3_2 = M2C_FIELD(arg0, void **, 0);
-            outgoing_0 = 0;
-            UploadSpriteTilesToVram((M2C_FIELD(arg0, s32 *, 4) & ~0x30) | 0x20, M2C_FIELD(temp_r3_2, s32 *, 4), temp_r0, M2C_FIELD(temp_r3_2, s32 *, 8), outgoing_0);
+    surface = layer->surface;
+    if ((surface != 0) && (surface->pixels != 0)) {
+        if ((layer->target & CANVAS_TARGET_ENGINES) == CANVAS_TARGET_ENGINES) {
+            mainOffset = GetTileLayerMainVramOffset(layer);
+            subOffset = GetTileLayerSubVramOffset(layer);
+            mainSurface = layer->surface;
+            unused = 0;
+            UploadSpriteTilesToVram((layer->target & ~CANVAS_TARGET_ENGINES) | GRAPHICS_MAIN_ENGINE,
+                                    (int)mainSurface->pixels, mainOffset, mainSurface->size, unused);
+            subSurface = layer->surface;
+            unused = 0;
+            UploadSpriteTilesToVram((layer->target & ~CANVAS_TARGET_ENGINES) | GRAPHICS_SUB_ENGINE,
+                                    (int)subSurface->pixels, subOffset, subSurface->size, unused);
             return;
         }
-        temp_r0_2 = GetTileLayerVramOffset(arg0);
-        temp_r3_3 = M2C_FIELD(arg0, void **, 0);
-        outgoing_0 = 0;
-        UploadSpriteTilesToVram(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(temp_r3_3, s32 *, 4), temp_r0_2, M2C_FIELD(temp_r3_3, s32 *, 8), outgoing_0);
+        offset = GetTileLayerVramOffset(layer);
+        onlySurface = layer->surface;
+        unused = 0;
+        UploadSpriteTilesToVram(layer->target, (int)onlySurface->pixels, offset, onlySurface->size, unused);
     }
 }
-

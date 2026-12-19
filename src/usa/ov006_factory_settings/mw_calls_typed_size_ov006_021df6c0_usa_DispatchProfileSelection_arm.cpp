@@ -2,7 +2,7 @@
 #define OpenSelectedFactoryItem ov006_021df6c0_usa_DispatchProfileSelection
 #define ResetMenuSoundState target_02005f8c
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define gSound target_020ca010
 #define AskEraseAllData target_021e053c
 /* NAMES END */
@@ -10,7 +10,7 @@
 extern "C" {
 void ResetMenuSoundState(unsigned char *, int);
 void StartDisplayFade(void *, int, int, int, int);
-void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 extern unsigned char gSound[];   /* the sound manager */
 void AskEraseAllData(FactoryScene *, FactorySprite *);
 }
@@ -30,7 +30,7 @@ extern "C" void OpenSelectedFactoryItem(FactoryScene *scene,
 
   unsigned item;
 
-  ActivateButtonAndPlaySound(scene, button, 0U, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0U, 1, 0);
   item = scene->menuItem;
   switch (item) {
   default:

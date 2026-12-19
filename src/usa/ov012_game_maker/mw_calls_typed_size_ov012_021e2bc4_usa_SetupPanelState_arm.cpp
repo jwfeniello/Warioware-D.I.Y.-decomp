@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartSongPreview ov012_021e2bc4_usa_SetupPanelState
 #define SetSpriteAnimationIndex target_0200aa2c
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
@@ -17,7 +17,7 @@ void SetSpriteAnimationIndex(u8 *, int);
 /* Play button handler: starts the song preview. The button gets the
  * handler for a playing song, the playhead shows its playing sprite. */
 extern "C" void StartSongPreview(MicrogameMaker *scene, MakerWidget *control) {
-  ActivateButtonAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
   {
     MemberCallbackRecord selected = gMakerCallbacks[CALLBACK_PLAYING];
     selected.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;

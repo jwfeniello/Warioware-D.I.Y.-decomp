@@ -1,17 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_PrepareSession ov021_021e90e4_usa_ReloadSceneResources
 #define LoadTileResourceAt target_02008fac
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromMemory target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
-#define gMainBg1 target_021a0ae4
-#define gSubBg1 target_021a0b34
 #define ReleaseImageBuffer target_01ff8364
 #define ReleaseTileBuffer target_02008dec
+#define MonaStage_SetUpSession target_021ec50c
+#define GetPaletteIndexForTarget target_02007eb0
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 /* NAMES END */
+#include "wwdiy/mona_stage.h"
 
-typedef unsigned char u8;
+/* The widget list as a C++ class: slot 16 takes a control off the list. */
 struct SpriteList {
   virtual void slot0();
   virtual void slot1();
@@ -29,36 +30,34 @@ struct SpriteList {
   virtual void slot13();
   virtual void slot14();
   virtual void slot15();
-  virtual void remove(u8 *);
+  virtual void remove(StageSprite *);
 };
-struct Resources {
-  int ids[96];
-};
+#define SetUpMonaSession MonaStage_SetUpSession
 extern "C" {
-extern Resources target_021ed694;
-extern u8 gPalettes[], target_021a0af8[], target_021a0b48[],
-    gMainBg1[], gSubBg1[];
-int GetSpriteShapeSizeIndex(int);
-void ReleaseImageBuffer(u8 *), ReleaseTileBuffer(u8 *), target_021ec50c(u8 *),
-    LoadPaletteFromMemory(u8 *, int, int, int, int),
-    LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
+extern MonaStageTables gMonaTables;
+int GetPaletteIndexForTarget(int);
+void ReleaseImageBuffer(CanvasSurface *), ReleaseTileBuffer(Tilemap *), SetUpMonaSession(MonaStage *),
+    LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int),
+    LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(BgLayer *, int, Tilemap *);
 }
-extern "C" void MonaStage_PrepareSession(u8 *scene) {
-  for (int i = 0; i < 6; i++)
-    ((SpriteList *)(scene + 0x2704))->remove(scene + 0x42898 + i * 0x170);
+
+/* Hook prepareSession: takes the film's sprites off the screen, frees the
+ * jungle pictures (the temple stays for the game over), sets the session's
+ * sprites up and shows the first picture of the corridor, with the light. */
+extern "C" void MonaStage_PrepareSession(MonaStage *stage) {
+  for (int i = 0; i < MONA_FILM_SPRITES; i++)
+    ((SpriteList *)&stage->play.stepList)->remove(&stage->filmSprites[i]);
   for (int i = 0; i < 3; i++) {
-    ReleaseImageBuffer(scene + 0x4232c + i * 40);
-    ReleaseTileBuffer(scene + 0x423f4 + i * 20);
+    ReleaseImageBuffer(&stage->jungleImages[i]);
+    ReleaseTileBuffer(&stage->jungleTilemaps[i]);
   }
-  target_021ec50c(scene);
-  LoadPaletteFromMemory(gPalettes + GetSpriteShapeSizeIndex(20) * 12,
-                  target_021ed694.ids[65], 0, 0, 64);
-  LoadPaletteFromMemory(gPalettes + GetSpriteShapeSizeIndex(36) * 12,
-                  target_021ed694.ids[95], 0, 0, 64);
-  LoadSceneBackgroundCharData(22, target_021ed694.ids[71], 0, 1);
-  LoadTileResourceAt(target_021a0af8, 0, scene + 0x42444);
-  LoadSceneBackgroundCharData(38, target_021ed694.ids[77], 0, 1);
-  LoadTileResourceAt(target_021a0b48, 0, scene + 0x424bc);
-  LoadTileResourceAt(gMainBg1, 0, scene + 0x427dc);
-  LoadTileResourceAt(gSubBg1, 0, scene + 0x4287c);
+  SetUpMonaSession(stage);
+  LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaTables.walkBottomPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+  LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaTables.walkTopPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+  LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaTables.walkBottomChars[0], 0, 1);
+  LoadTileResourceAt(&gMainBg2, 0, &stage->walkBottom[0]);
+  LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaTables.walkTopChars[0], 0, 1);
+  LoadTileResourceAt(&gSubBg2, 0, &stage->walkTop[0]);
+  LoadTileResourceAt(&gMainBg1, 0, &stage->swayLight[0]);
+  LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[2]);
 }

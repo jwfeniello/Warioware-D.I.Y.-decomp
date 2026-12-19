@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetKeyboardPage main_0203b2b8_usa_ghidra_stack
 #define DrawKeyboardKeys target_0203c1b8

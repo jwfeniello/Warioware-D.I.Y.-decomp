@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define BranchOnPointInSlot main_0204a028_usa_BranchOnPointInSlot
-#define ResolveScriptVariableOperandS32 target_0204ce94
+#define ScriptCmdIfInSlot main_0204a028_usa_BranchOnPointInSlot
+#define ReadScriptS32 target_0204ce94
+#define gScriptCommand target_021cc998
 #define ReadScriptBoolean target_0204c52c
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define ReadScriptU8 target_0204c6d4
 #define JumpToScriptLabel target_02034f04
 #define gTutorialScript target_021cc990
 /* NAMES END */
@@ -25,18 +26,18 @@ public:
   short x, y;
 };
 
-extern "C" int BranchOnPointInSlot(u8 *script) {
-  u8 *command = (u8 *)&target_021cc998;
+extern "C" int ScriptCmdIfInSlot(u8 *script) {
+  u8 *command = (u8 *)&gScriptCommand;
   int slot = 0;
   int x = 0;
   int y = 0;
   u8 expected = 0;
   u8 label = 0;
-  ResolveScriptVariableOperandS32(script, &slot, command + 4);
-  ResolveScriptVariableOperandS32(script, &x, command + 12);
-  ResolveScriptVariableOperandS32(script, &y, command + 20);
+  ReadScriptS32(script, &slot, command + 4);
+  ReadScriptS32(script, &x, command + 12);
+  ReadScriptS32(script, &y, command + 20);
   ReadScriptBoolean(script, &expected, command + 28);
-  ResolveScriptVariableOperandU8(script, &label, command + 36);
+  ReadScriptU8(script, &label, command + 36);
   // The cartridge checks both bounds with a conjunction here.
   if (slot < 0 && slot >= 5)
     return 0;

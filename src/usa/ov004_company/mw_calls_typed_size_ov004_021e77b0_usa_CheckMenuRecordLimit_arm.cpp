@@ -6,7 +6,7 @@
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define gSound target_020ca010
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
 #define ResetMenuSoundState target_02005f8c
 #define GetMessageString target_0200c3cc
@@ -35,7 +35,7 @@ extern Action gCompanyCallbacks[];
 extern u8 gCompanyRoom, gCompanyLesson, gSaveManager[], gMessageBank[];
 extern u8 gSound[];   /* probably the menu music player */
 extern Callback gNoCallback;
-void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 void ResetMenuSoundState(u8 *, int);
 int IsStorageCategoryFull(u8 *, int), GetMessageString(u8 *, int);
@@ -53,7 +53,7 @@ void ShowPromptSingleA(CompanyScene *, Callback, Callback);
 extern "C" void PressStepsOk(CompanyScene *s, CompanySprite *button) {
   int full;
   int room = gCompanyRoom;
-  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(s, button, 0, 1, 0);
   full = 0;
   switch (gCompanyLesson) {
   case 0:

@@ -7,7 +7,7 @@
 #define AbortProgram target_020a78d0
 #define SwapWords_02001c0c target_02001c0c
 #define InitVectorNode_0200dc38 target_0200dc38
-#define Alloc target_02002840
+#define OperatorNew target_02002840
 /* NAMES END */
 #include "wwdiy/widget.h"
 typedef unsigned char u8;
@@ -45,7 +45,7 @@ void CopyWidgetVectorEntry(Elem *dst, const Elem *src);
 u32 GetKeyframeVectorCapacity(Vec *vec, u32 extra);
 void Printf(const char *msg);
 void AbortProgram(void);
-Elem *Alloc(u32 size);
+Elem *OperatorNew(u32 size);
 void SwapWords_02001c0c(void *a, void *b);
 void InitVectorNode_0200dc38(void *buffer);
 /* The messages printed before aborting: too many elements, and out of
@@ -88,7 +88,7 @@ extern "C" void KeyframeVectorPushBack(Vec *vec, const Elem *value)
         Printf(target_020c04f0);
         AbortProgram();
     }
-    storage = Alloc(capacity * sizeof(Elem));
+    storage = OperatorNew(capacity * sizeof(Elem));
     if (storage == 0) {
         Printf(target_020c04d4);
         AbortProgram();

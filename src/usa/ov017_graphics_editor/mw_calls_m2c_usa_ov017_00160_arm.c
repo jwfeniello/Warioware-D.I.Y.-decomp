@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClampInt_021f17f0 ov017_021f17f0_usa_m2c
 #define SaveSelectionAndExitScene ov017_021ef00c_usa_m2c
@@ -18,7 +17,6 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
 void ReturnToPreviousScene();

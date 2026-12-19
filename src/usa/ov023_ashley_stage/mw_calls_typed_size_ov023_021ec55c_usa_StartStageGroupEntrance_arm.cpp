@@ -1,115 +1,81 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_OnGameOver ov023_021ec55c_usa_StartStageGroupEntrance
-#define gPlayTempo target_020c0b70
 #define PushShownMotionKeyframe target_0200d75c
-#define _s32_div_f target_020b3f68
 #define SetControlVisibility target_0200ea20
 #define ClearMotion target_0200d814
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundIfEnabled target_02005b84
-#define gPlayMaxLives target_021a2c44
-#define gScreens target_020c94f4
-#define SetAnimationIfChanged target_0200aa6c
-#define SetSpritePosition_021e920c target_021e920c
-#define PlaySoundEffectAlt target_02005bb0
-#define SetPlayMusicTempo target_021e41c4
-#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
-#define ApplySceneLayerStep_021ed69c target_021ed69c
-#define PlaySoundEffect target_02005ba4
-#define SetTrackTempoAndPitch target_021e42ec
 /* NAMES END */
-typedef unsigned char u8;
-struct Widget {
-  u8 padding[20];
-  short x, y;
-  u8 middle[176], image[52];
-  int speed;
-  u8 tail[112];
-};
-extern "C" {
-extern int gPlayMaxLives, gPlayTempo;
-extern u8 gScreens[], target_021ee920[], target_021ee5e8[];
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
-    SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
-    PlaySoundEffectAlt(u8 *, int), PlaySoundIfEnabled(u8 *, int),
-    SetPlayMusicTempo(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
-    ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
-    SetTrackTempoAndPitch(u8 *, u8 *);
-}
-extern "C" {
-extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
-}
-extern "C" {
-extern u8 target_021ee330[], target_021ee3b4[];
-void ClearMotion(void *),
-    PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
-int _s32_div_f(int, int);
-}
+#include "wwdiy/ashley_stage.h"
 
-extern "C" void AshleyStage_OnGameOver(u8 *s) {
-  SetControlVisibility(s + 0x2704, 1);
-  (*(short *)(s + 0x44EA8)) = 0xB1;
-  (*(short *)(s + 0x44EAA)) = 0x89;
-  SetSpriteAnimationIndex(s + 0x44F5C, 0xA);
-  SetControlVisibility(s + 0x44E94, 1);
-  SetSpriteAnimationIndex(s + 0x44DEC, 0);
-  (*(short *)(s + 0x44D38)) = 0x7B;
-  (*(short *)(s + 0x44D3A)) = 0x46;
-  (*(short *)(s + 0x44328)) = 0;
-  (*(short *)(s + 0x4432A)) = 0;
-  SetControlVisibility(s + 0x44314, 1);
-  ClearMotion(s + 0x44338);
-  PushShownMotionKeyframe((s + 0x44338), _s32_div_f(0, gPlayTempo), -1, -0x40,
-                  -0x40, 0);
-  PushShownMotionKeyframe((s + 0x44338), _s32_div_f(0x1C20, gPlayTempo), 0x16,
-                  0x118, 0x64, 1);
-  PushShownMotionKeyframe((s + 0x44338), _s32_div_f(0x2328, gPlayTempo), 0x16,
-                  0xDD, 0x70, 1);
-  s[0x44340] &= ~2;
-  (*(short *)(s + 0x44498)) = 0;
-  (*(short *)(s + 0x4449A)) = 0;
-  SetControlVisibility(s + 0x44484, 1);
-  ClearMotion(s + 0x444A8);
-  PushShownMotionKeyframe((s + 0x444A8), _s32_div_f(0, gPlayTempo), -1, -0x40,
-                  -0x40, 0);
-  PushShownMotionKeyframe((s + 0x444A8), _s32_div_f(0x1C20, gPlayTempo), 0x17,
-                  -0x20, 0x10, 1);
-  PushShownMotionKeyframe((s + 0x444A8), _s32_div_f(0x2328, gPlayTempo), 0x17,
-                  0x29, 0x2B, 1);
-  s[0x444B0] &= ~2;
-  (*(short *)(s + 0x44608)) = 0;
-  (*(short *)(s + 0x4460A)) = 0;
-  SetControlVisibility(s + 0x445F4, 1);
-  ClearMotion(s + 0x44618);
-  PushShownMotionKeyframe((s + 0x44618), _s32_div_f(0, gPlayTempo), -1, -0x40,
-                  -0x40, 0);
-  PushShownMotionKeyframe((s + 0x44618), _s32_div_f(0x1C20, gPlayTempo), 0x18,
-                  -0x1E, 0xB4, 1);
-  PushShownMotionKeyframe((s + 0x44618), _s32_div_f(0x2328, gPlayTempo), 0x18,
-                  0x2B, 0x8C, 1);
-  s[0x44620] &= ~2;
-  (*(short *)(s + 0x44778)) = 0;
-  (*(short *)(s + 0x4477A)) = 0;
-  SetControlVisibility(s + 0x44764, 1);
-  ClearMotion(s + 0x44788);
-  PushShownMotionKeyframe((s + 0x44788), _s32_div_f(0, gPlayTempo), -1, -0x40,
-                  -0x40, 0);
-  PushShownMotionKeyframe((s + 0x44788), _s32_div_f(0x1C20, gPlayTempo), 0x11,
-                  0x118, 0x80, 1);
-  PushShownMotionKeyframe((s + 0x44788), _s32_div_f(0x2328, gPlayTempo), 0x11,
-                  0x87, 0x6F, 1);
-  s[0x44790] &= ~2;
-  (*(short *)(s + 0x448D0)) = 0x28;
-  (*(short *)(s + 0x43D68)) = 0;
-  (*(short *)(s + 0x43D6A)) = 0;
-  SetControlVisibility(s + 0x43D54, 1);
-  ClearMotion(s + 0x43D78);
-  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0, gPlayTempo), 8, -0x40,
-                  -0x40, 0);
-  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x3CF0, gPlayTempo), 8,
-                  0x7B, 0xF0, 1);
-  PushShownMotionKeyframe((s + 0x43D78), _s32_div_f(0x4650, gPlayTempo), 8,
-                  0x7B, 0x61, 1);
-  s[0x43D80] &= ~2;
-  PlaySoundIfEnabled((s + 0x411C8), 0x1E5);
+// Game over: it was all a film. The light goes on and the crew, ghosts with
+// pumpkin heads, comes into the picture: the director from the right, the
+// microphone and the camera from the left, and the clapperboard "THE END"
+// (on the top screen). "GAME OVER" rises from below.
+extern "C" void AshleyStage_OnGameOver(AshleyStage *stage) {
+  SetControlVisibility(&stage->play.stepList, 1);
+  stage->red.x = ASHLEY_RED_X;
+  stage->red.y = ASHLEY_RED_Y;
+  SetSpriteAnimationIndex(stage->red.image, ASHLEY_MAIN_RED_GREY);
+  SetControlVisibility(&stage->red, 1);
+  SetSpriteAnimationIndex(stage->ashleyHead.image, ASHLEY_MAIN_NONE);
+  stage->ashleyHead.x = 123;
+  stage->ashleyHead.y = 70;
+  stage->extras[0].x = 0;
+  stage->extras[0].y = 0;
+  SetControlVisibility(&stage->extras[0], 1);
+  ClearMotion(stage->extras[0].motion);
+  PushShownMotionKeyframe(stage->extras[0].motion, STAGE_TEMPO_FRAMES(0), -1, -64, -64,
+                          MOTION_CURVE_HOLD);
+  PushShownMotionKeyframe(stage->extras[0].motion, STAGE_TEMPO_FRAMES(60), ASHLEY_MAIN_DIRECTOR,
+                          280, 100, MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[0].motion, STAGE_TEMPO_FRAMES(75), ASHLEY_MAIN_DIRECTOR,
+                          221, 112, MOTION_CURVE_LINEAR);
+  SPRITE_MOTION_ONCE(&stage->extras[0]);
+  stage->extras[1].x = 0;
+  stage->extras[1].y = 0;
+  SetControlVisibility(&stage->extras[1], 1);
+  ClearMotion(stage->extras[1].motion);
+  PushShownMotionKeyframe(stage->extras[1].motion, STAGE_TEMPO_FRAMES(0), -1, -64, -64,
+                          MOTION_CURVE_HOLD);
+  PushShownMotionKeyframe(stage->extras[1].motion, STAGE_TEMPO_FRAMES(60), ASHLEY_MAIN_SOUND_MAN,
+                          -32, 16, MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[1].motion, STAGE_TEMPO_FRAMES(75), ASHLEY_MAIN_SOUND_MAN,
+                          41, 43, MOTION_CURVE_LINEAR);
+  SPRITE_MOTION_ONCE(&stage->extras[1]);
+  stage->extras[2].x = 0;
+  stage->extras[2].y = 0;
+  SetControlVisibility(&stage->extras[2], 1);
+  ClearMotion(stage->extras[2].motion);
+  PushShownMotionKeyframe(stage->extras[2].motion, STAGE_TEMPO_FRAMES(0), -1, -64, -64,
+                          MOTION_CURVE_HOLD);
+  PushShownMotionKeyframe(stage->extras[2].motion, STAGE_TEMPO_FRAMES(60), ASHLEY_MAIN_CAMERA_MAN,
+                          -30, 180, MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[2].motion, STAGE_TEMPO_FRAMES(75), ASHLEY_MAIN_CAMERA_MAN,
+                          43, 140, MOTION_CURVE_LINEAR);
+  SPRITE_MOTION_ONCE(&stage->extras[2]);
+  stage->extras[3].x = 0;
+  stage->extras[3].y = 0;
+  SetControlVisibility(&stage->extras[3], 1);
+  ClearMotion(stage->extras[3].motion);
+  PushShownMotionKeyframe(stage->extras[3].motion, STAGE_TEMPO_FRAMES(0), -1, -64, -64,
+                          MOTION_CURVE_HOLD);
+  PushShownMotionKeyframe(stage->extras[3].motion, STAGE_TEMPO_FRAMES(60), ASHLEY_SUB_THE_END,
+                          280, 128, MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->extras[3].motion, STAGE_TEMPO_FRAMES(75), ASHLEY_SUB_THE_END,
+                          135, 111, MOTION_CURVE_LINEAR);
+  SPRITE_MOTION_ONCE(&stage->extras[3]);
+  stage->extras[3].target = SPRITE_TOP_SCREEN;
+  stage->caption.x = 0;
+  stage->caption.y = 0;
+  SetControlVisibility(&stage->caption, 1);
+  ClearMotion(stage->caption.motion);
+  PushShownMotionKeyframe(stage->caption.motion, STAGE_TEMPO_FRAMES(0), ASHLEY_MAIN_GAME_OVER,
+                          -64, -64, MOTION_CURVE_HOLD);
+  PushShownMotionKeyframe(stage->caption.motion, STAGE_TEMPO_FRAMES(130), ASHLEY_MAIN_GAME_OVER,
+                          123, 240, MOTION_CURVE_LINEAR);
+  PushShownMotionKeyframe(stage->caption.motion, STAGE_TEMPO_FRAMES(150), ASHLEY_MAIN_GAME_OVER,
+                          123, 97, MOTION_CURVE_LINEAR);
+  SPRITE_MOTION_ONCE(&stage->caption);
+  PlaySoundIfEnabled(stage->play.music, ASHLEY_MUSIC_GAME_OVER);
 }

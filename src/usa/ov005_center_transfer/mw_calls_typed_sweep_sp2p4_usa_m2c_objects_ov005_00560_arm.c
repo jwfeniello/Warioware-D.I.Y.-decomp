@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferPromptDefault ov005_021f9400_usa_m2c_objects_sweep_sp2p4_args
 #define ShowTransferPromptWithArg ov005_021f9590_usa_m2c_objects_sweep_sp2p4_args
@@ -18,8 +17,8 @@
 #define gMpMgr target_021a2b34
 #define IsChannelIdle target_0201dc28
 #define GetTransferContext_020263b8 target_020263b8
-#define Transfer_Call02021df4 target_020265b0
-#define ForwardLidCall_020265d0 target_020265d0
+#define Transfer_CopyHeader target_020265b0
+#define Transfer_IsStatusBit0Set target_020265d0
 #define MarkTransferPromptRequestAndCheckIdle target_021fc1d8
 /* NAMES END */
 typedef unsigned int u32;
@@ -46,8 +45,8 @@ extern void *target_021a2b90;
 s32 IsChannelIdle();
 s32 GetTransferContext_020263b8();
 s32 GetInnerField94();
-s32 Transfer_Call02021df4();
-s32 ForwardLidCall_020265d0();
+s32 Transfer_CopyHeader();
+s32 Transfer_IsStatusBit0Set();
 s32 MarkTransferPromptRequestAndCheckIdle();
 
 void ShowTransferPromptDefault(void *arg0) {
@@ -66,7 +65,7 @@ void StartTransferChannelPrompt(void *arg0) {
     StartTransferPromptAction(arg0, M2C_FIELD(&target_022057d8, const Copy2 *, 0x0));
     temp_r4 = GetTransferContext_020263b8();
     MemCopyAsm(GetInnerField94(), (s32) (target_021a2b90 + 0x5C), 0xC);
-    if ((Transfer_Call02021df4(temp_r4, target_021a2b90 + 0x68) == 0) && (ForwardLidCall_020265d0(temp_r4, target_021a2b90 + 0x68) == 0)) {
+    if ((Transfer_CopyHeader(temp_r4, target_021a2b90 + 0x68) == 0) && (Transfer_IsStatusBit0Set(temp_r4, target_021a2b90 + 0x68) == 0)) {
         MemCopyAsm(GetInnerField94(temp_r4), (s32) (target_021a2b90 + 0x68), 0xC);
     }
     QueueTransferChannelRequest(arg0, 0, target_021a2b90 + 0x5C, 0xC);

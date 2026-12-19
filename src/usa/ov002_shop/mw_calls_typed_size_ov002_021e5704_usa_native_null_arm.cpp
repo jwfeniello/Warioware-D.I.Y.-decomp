@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishBoothSlide ov002_021e5704_usa_native_null
 #define StartBoothSlide target_021e5650

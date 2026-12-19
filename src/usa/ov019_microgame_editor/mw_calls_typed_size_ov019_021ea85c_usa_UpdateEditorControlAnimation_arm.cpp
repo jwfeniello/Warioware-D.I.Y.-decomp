@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateEditorControlAnimation_021ea85c ov019_021ea85c_usa_UpdateEditorControlAnimation
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define CopyTilemapRectangle target_0200906c
 #define FillTileRect_02008ec0 target_02008ec0
 #define SetControlVisibility target_0200ea20
@@ -17,7 +18,7 @@ public:
   virtual void slot3(int);
 };
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 target_021a0b20[];  /* a tile layer, probably on the sub screen */
 void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
     FillTileRect_02008ec0(u8 *, int, int, int, int, int), SetControlVisibility(EditorPanel *, int);
@@ -37,13 +38,13 @@ extern "C" void UpdateEditorControlAnimation_021ea85c(MicrogameEditor *editor) {
                        0, 0);
   if (editor->panelF7E8.time >= 0x14000) {
     FillTileRect_02008ec0(target_021a0b20, 4, 7, 24, 16, 0);
-    if (editor->state.current == 24 &&
+    if (editor->state.current == EDITOR_SWITCH_TEST &&
         (editor->pickedValue == 0 || editor->pickedValue == 2))
       editor->controlsF8C0[2].imageF4 = 1;
     SetControlVisibility(&editor->panelF7E8, 1);
     editor->panelF7E8.time = 0;
-    MemberCallbackRecord p = {target_0220b5e0[87].functionAddress,
-                              target_0220b5e0[87].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gMicrogameEditorCallbacks[87].functionAddress,
+                              gMicrogameEditorCallbacks[87].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->panelF7E8.onUpdate = p;
     ((PanelObject *)&editor->panelF7E8)->slot3(0);
   }

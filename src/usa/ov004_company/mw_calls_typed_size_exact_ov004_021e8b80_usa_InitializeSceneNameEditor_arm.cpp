@@ -4,8 +4,8 @@
 #define LoadKeyboard target_0203ac8c
 #define gNoCallback target_020bfc00
 #define PickRandomMessageFromBank55 target_0203a7c8
-#define LoadTwoResources target_0200136c
-#define LoadBackgroundDefault target_02007f08
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFileForTarget target_02007f08
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
 #define SetWidgetListVisibility target_020116a4
@@ -28,8 +28,8 @@ extern u8 target_021f10cc[];   /* "FactBB.NCGR.P" */
 extern u8 target_021f10dc[];   /* "FactBrd.NSCR", the brand screen's background */
 extern SceneCallback gCompanyCallbacks[];
 extern SceneCallback gNoCallback;
-void PickRandomMessageFromBank55(), LoadTwoResources(u8 *),
-    LoadBackgroundDefault(PaletteBuffer *, int, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
+void PickRandomMessageFromBank55(), SetRomDirectory(u8 *),
+    LoadPaletteFileForTarget(PaletteBuffer *, int, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
     LoadScreenTilemap(BgLayer *, u8 *, int, int), SetWidgetListVisibility(SceneList *, int),
     MemFill32(int, u8 *, int), LoadKeyboard(Keyboard *, int, int, int, int),
     ShowKeyboardRandomButton(Keyboard *, int), SetSpriteAnimationIndex(u8 *, int),
@@ -62,8 +62,8 @@ struct Scene : Primary, Secondary {};
  * COMPANY_CALLBACK_BRAND_TYPED and whose random button picks from message
  * bank 55; then a fade in. */
 extern "C" void OpenBrandKeyboard(CompanyScene *s) {
-  LoadTwoResources(target_021f10b0);
-  LoadBackgroundDefault(gPalettes, TARGET_MAIN_BG, target_021f10c0, 0);
+  SetRomDirectory(target_021f10b0);
+  LoadPaletteFileForTarget(gPalettes, TARGET_MAIN_BG, target_021f10c0, 0);
   LoadCharacterGraphicsFile(TARGET_MAIN_BG, target_021f10cc, 0, 1);
   LoadScreenTilemap(gBgLayers, target_021f10dc, 0, 0);
   SetWidgetListVisibility(&s->lists[COMPANY_GROUP_CLASS], 0);

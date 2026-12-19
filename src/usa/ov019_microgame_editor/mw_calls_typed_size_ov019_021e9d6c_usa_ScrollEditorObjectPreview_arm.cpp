@@ -46,33 +46,33 @@ extern "C" void ScrollEditorObjectPreview(MicrogameEditor *editor,
   SUB_LAYER_B_X = 0 - (panel->x + panel->originX);
   SUB_LAYER_B_Y = -24 - (panel->y + panel->originY);
   switch (editor->state.current) {
-  case 9:
-  case 22:
-  case 45:
-  case 51:
+  case EDITOR_START_AREA:
+  case EDITOR_CONTACT_AREA:
+  case EDITOR_JUMP_AREA:
+  case EDITOR_ROAM_AREA:
     SetTileLayer(editor->tileGraphics[2], editor->canvas2B8F8, 55, 1);
     DrawEditorRegionPreviewBox(editor);
     break;
-  case 52:
+  case EDITOR_ROAM_SPEED:
     SetTileLayer(editor->tileGraphics[2], editor->canvas2B8F8, 39, 1);
     DrawEditorRegionPreviewBox(editor);
     break;
   }
   int state = editor->state.current;
-  if (state == 22)
+  if (state == EDITOR_CONTACT_AREA)
     return;
   int object = editor->object;
   EditorSprite *sprite = &editor->ruleDisplay.sprites[object];
   if (!((WidgetState *)&sprite->flags)->active || editor->areaMoving)
     return;
   switch (state) {
-  case 45:
-  case 9:
+  case EDITOR_JUMP_AREA:
+  case EDITOR_START_AREA:
     if (sprite->time >= MOTION_PREVIEW_TICKS)
       StartEditorObjectMotionPreview(editor);
     break;
-  case 51:
-  case 52:
+  case EDITOR_ROAM_AREA:
+  case EDITOR_ROAM_SPEED:
     target_01ffc2e4(&editor->runtime, object);
     ApplyMicrogameObjectVelocity(&editor->runtime, editor->object);
     SubmitMicrogameObjectPosition(&editor->runtime, editor->object,

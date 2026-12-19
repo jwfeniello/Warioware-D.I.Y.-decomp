@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleSongOptionButton ov018_021ef248_usa_m2c_sweep_sp2p4_byte
 #define SetControlVisibility target_0200ea20
 #define GetShownSongOption target_021f78e4
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define ActivateButtonAndPlaySound target_02037bd4
+#define MoveDisplayObjectTo target_0200f084
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define gMusicSong target_021a2c1c
 #define IsSoundOptionFlag3Clear target_021f7a04
@@ -15,8 +14,8 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
 SetControlVisibility();
-MoveWidgetToAbsolutePositionAlt();
-ActivateButtonAndPlaySound();
+MoveDisplayObjectTo();
+ShowButtonStateAndPlaySound();
 AnimatePromptTextFromTable();
 SaveSongUndoSnapshot();
 extern MusicSong *gMusicSong;
@@ -34,19 +33,19 @@ void ToggleSongOptionButton(ArrangementScene *scene, MusicWidget *button) {
     }
     SaveSongUndoSnapshot(scene);
     if (GetShownSongOption(scene) != 0) {
-        ActivateButtonAndPlaySound(scene, button, 0, 3, 0);
+        ShowButtonStateAndPlaySound(scene, button, 0, 3, 0);
         AnimatePromptTextFromTable(scene, button, 1, 0);
         gMusicSong->option = 0;
         SetControlVisibility(&scene->widgetsCE94[8], 1);
         SetControlVisibility(&scene->widgetsCE94[9], 0);
-        MoveWidgetToAbsolutePositionAlt(&scene->widgetsCE94[5], 0xA2, -0x15, 8, 4);
+        MoveDisplayObjectTo(&scene->widgetsCE94[5], 0xA2, -0x15, 8, 4);
     } else {
-        ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+        ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
         AnimatePromptTextFromTable(scene, button, 0, 0);
         gMusicSong->option = 1;
         SetControlVisibility(&scene->widgetsCE94[8], 0);
         SetControlVisibility(&scene->widgetsCE94[9], 1);
-        MoveWidgetToAbsolutePositionAlt(&scene->widgetsCE94[5], 0xA2, 0xB, 8, 4);
+        MoveDisplayObjectTo(&scene->widgetsCE94[5], 0xA2, 0xB, 8, 4);
     }
     scene->timing.option = GetShownSongOption(scene);
 }

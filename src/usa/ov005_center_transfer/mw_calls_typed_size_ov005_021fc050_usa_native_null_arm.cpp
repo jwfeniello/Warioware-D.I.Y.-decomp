@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferPromptWidgetState ov005_021fc050_usa_native_null
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define CancelPromptWindow target_020387d4
 #define SetTransferPromptCallback target_021fc004
 #define IsTransferWidgetActive target_02202b54
@@ -14,7 +13,7 @@ typedef unsigned char u8;
 
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" s32 PlaySoundEffectAlt(...);
+extern "C" s32 StopSoundEffect(...);
 extern "C" s32 CancelPromptWindow(...);
 extern "C" s32 SetTransferPromptCallback(...);
 extern "C" s32 IsTransferWidgetActive(...);
@@ -32,7 +31,7 @@ extern "C" void UpdateTransferPromptWidgetState(void *arg0) {
             var_r5 = 1;
         } else {
             CancelPromptWindow((s32) arg0);
-            PlaySoundEffectAlt(((u8 *)arg0) + 0x4BB80, 0xF);
+            StopSoundEffect(((u8 *)arg0) + 0x4BB80, 0xF);
         }
     } else if (IsTransferWidgetInactive(arg0) == 0) {
         var_r5 = 1;

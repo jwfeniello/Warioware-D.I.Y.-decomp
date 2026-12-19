@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowGraphicsShapeModeControls ov017_021ef78c_usa_m2c_sweep_sp2p4_byte
 #define ShowGraphicsStampModeControls ov017_021ef840_usa_m2c_sweep_sp2p4_byte
@@ -14,11 +13,11 @@
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetControlPositionAndRefresh target_0200ef44
-#define SetControlOffsetX target_0200f520
+#define PlaceDisplayObject target_0200ef44
+#define SetSlideOutRight target_0200f520
 #define SetTileLayer target_02016854
 #define UploadTileLayer target_02016860
-#define InitFramePreviewCanvas target_02035d60
+#define InitObjectFrameCanvas target_02035d60
 #define WrapValueToRange target_021e98b0
 #define PlaceColorMark target_021f35e0
 #define PlaceStampMark target_021f3650
@@ -40,11 +39,11 @@ void FillCanvas(GraphicsSurface *, s32);
 void WritePackedTileRegion(GraphicsSurface *, s32);
 void SetSpriteAnimationIndex(void *, s32);
 void SetControlVisibility(void *, s32);
-void SetControlPositionAndRefresh(GraphicsWidget *, s16, s16);
-void SetControlOffsetX(GraphicsWidget *, s32);
+void PlaceDisplayObject(GraphicsWidget *, s16, s16);
+void SetSlideOutRight(GraphicsWidget *, s32);
 void SetTileLayer(GraphicsTileLayer *, GraphicsCanvas *, s32, s32);
 void UploadTileLayer(GraphicsTileLayer *);
-void InitFramePreviewCanvas(GraphicsSurface *, s32);
+void InitObjectFrameCanvas(GraphicsSurface *, s32);
 void WrapValueToRange(s32 *, s32, s32);
 void RefreshGraphicsSelectionView();
 void PlaceColorMark(GraphicsEditor *);
@@ -196,7 +195,7 @@ void RenderPreviousFrameOnionSkin(GraphicsEditor *editor) {
         return;
     }
     editor->onionSkin.format = CANVAS_8BPP;
-    InitFramePreviewCanvas(&editor->onionSkin, editor->objectSize);
+    InitObjectFrameCanvas(&editor->onionSkin, editor->objectSize);
     previous = gGraphicsEditFrame - 1;
     WrapValueToRange(&previous, 0, frameCount - 1);
     WritePackedTileRegion(&editor->onionSkin, GetGraphicsEditTargetData(editor, gGraphicsEditTarget, previous));
@@ -205,7 +204,7 @@ void RenderPreviousFrameOnionSkin(GraphicsEditor *editor) {
 /* Puts main button 25 at its position from the layout table 02204784,
  * shifted 32 px right, and deactivates it. */
 void PositionScrollWidget_021f34d0(GraphicsEditor *editor) {
-    SetControlPositionAndRefresh(&editor->buttons[25], *(s16 *)(target_02204784 + 0x42), *(s16 *)(target_02204784 + 0x44));
-    SetControlOffsetX(&editor->buttons[25], 0x20);
+    PlaceDisplayObject(&editor->buttons[25], *(s16 *)(target_02204784 + 0x42), *(s16 *)(target_02204784 + 0x44));
+    SetSlideOutRight(&editor->buttons[25], 0x20);
     editor->buttons[25].active = 0;
 }

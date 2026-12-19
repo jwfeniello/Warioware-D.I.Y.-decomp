@@ -25,13 +25,13 @@ extern "C" void ShowOpeningCaption(TitleScreen *title, int number,
   int elapsed = title->sequence.time >> 12;
   int shown = title->caption;
   if ((shown < number) && (elapsed > time)) {
-    BuildTextGlyphs(&title->captions[0], title->sprites[0].palette, 0, 43, 6, 0, 16, 16, 16,
+    BuildTextGlyphs(&title->captions[0], title->sprites[0].cells, 0, 43, 6, 0, 16, 16, 16,
                     GetMessageString(gMessageBank, TITLE_MESSAGE(number - 1)), 0,
                     title->font, 12, 2, 2);
     SetControlVisibility(&title->captions[0], 1);
     title->caption = number;
     if (number == TITLE_CAPTION_LABS) {
-      BuildTextGlyphs(&title->captions[1], title->sprites[0].palette, 0, 50, 6, 0, 16, 16, 16,
+      BuildTextGlyphs(&title->captions[1], title->sprites[0].cells, 0, 50, 6, 0, 16, 16, 16,
                       GetMessageString(gMessageBank, TITLE_MESSAGE(TITLE_MESSAGE_CRYGOR)), 0,
                       title->font, 12, 2, 2);
       SetControlVisibility(&title->captions[1], 1);

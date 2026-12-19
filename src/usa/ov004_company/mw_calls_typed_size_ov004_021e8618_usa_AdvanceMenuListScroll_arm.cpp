@@ -1,12 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishListScroll ov004_021e8618_usa_AdvanceMenuListScroll
 #define GetCompanyListTop target_021ea4b8
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define DrawStepRows target_021e5214
 #define DrawJobListRows target_021e4764
 #define ScrollCompanyListDown target_021ea188
 #define ScrollCompanyListUp target_021ea1f0
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/company.h"
@@ -15,8 +15,8 @@ extern u8 gCompanyRoom;
 short GetCompanyListTop(CompanyScene *, int);
 void DrawJobListRows(CompanyScene *, int);
 void ScrollCompanyListDown(CompanyScene *, int), ScrollCompanyListUp(CompanyScene *, int),
-    SetControlPositionAndRefresh(MenuWidget *, short, short),
-    MoveWidgetToAbsolutePositionAlt(MenuWidget *, short, short, int, int),
+    PlaceDisplayObject(MenuWidget *, short, short),
+    MoveDisplayObjectTo(MenuWidget *, short, short, int, int),
     DrawStepRows(CompanyScene *, int);
 }
 
@@ -63,7 +63,7 @@ extern "C" void FinishListScroll(CompanyScene *s, MenuWidget *list) {
   }
   s->scrollSteps = 1;
   s->scrollState = SCROLL_DONE;
-  SetControlPositionAndRefresh(list, 0, REST_Y);
+  PlaceDisplayObject(list, 0, REST_Y);
   switch (room) {
   case COMPANY_ROOM_JOBS:
     DrawJobListRows(s, GetCompanyListTop(s, room));
@@ -75,13 +75,13 @@ extern "C" void FinishListScroll(CompanyScene *s, MenuWidget *list) {
   if (s->scrollPending > 0) {
     if (GetCompanyListTop(s, room) != 0) {
       s->scrollState = SCROLL_UP;
-      MoveWidgetToAbsolutePositionAlt(&s->widgets[0], 0, ROW_UP_Y, SCROLL_FRAMES, 1);
+      MoveDisplayObjectTo(&s->widgets[0], 0, ROW_UP_Y, SCROLL_FRAMES, 1);
     }
     --s->scrollPending;
   } else if (s->scrollPending < 0) {
     if (s->listLastTop != GetCompanyListTop(s, room)) {
       s->scrollState = SCROLL_DOWN;
-      MoveWidgetToAbsolutePositionAlt(&s->widgets[0], 0, ROW_DOWN_Y, SCROLL_FRAMES, 1);
+      MoveDisplayObjectTo(&s->widgets[0], 0, ROW_DOWN_Y, SCROLL_FRAMES, 1);
     }
     ++s->scrollPending;
   }

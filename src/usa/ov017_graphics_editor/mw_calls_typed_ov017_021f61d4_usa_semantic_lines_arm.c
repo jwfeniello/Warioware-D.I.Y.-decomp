@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SaveOwnPatternsAndStamps ov017_021f61d4_usa_semantic_lines
 #define gSaveManager target_021a2d24
@@ -6,14 +5,14 @@
 #define gGraphicsEditTarget target_021a2c94
 #define gSaveManagerHigh target_021cad24
 #define gEditLock target_021a2c24
-#define CommitSaveWithWorkerSync target_0202c25c_a1
+#define WriteSaveAndWait target_0202c25c_a1
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
-extern s32 CommitSaveWithWorkerSync(s32);
+extern s32 WriteSaveAndWait(s32);
 extern s32 gEditLock; /* edit lock */
 extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern u8 gSaveManager[]; /* the save data */
@@ -71,6 +70,6 @@ void SaveOwnPatternsAndStamps(GraphicsEditor *editor)
   if (gSaveManagerHigh.saveNeeded == 0) {
     return;
   }
-  CommitSaveWithWorkerSync(((u32)gSaveManager));
+  WriteSaveAndWait(((u32)gSaveManager));
   return;
 }

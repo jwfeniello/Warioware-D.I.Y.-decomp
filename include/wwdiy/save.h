@@ -34,7 +34,7 @@ typedef unsigned short u16;
 // byte blocks from 0x120000, kind 1 in 0x2000-byte blocks from 0x920000 and
 // kind 2 in 0x3800-byte blocks from 0xa20000; the built-in files are
 // G/.../*.GP, R/.../*.RP and M/.../*.MP (GetBuiltinMnPath-2), and
-// 0x0202b318 resets kind 1 work data with ClearTrackEntryFlags.
+// 0x0202b318 resets kind 1 work data with ResetWorkRecord.
 enum SaveKind {
   SAVE_KIND_GAME = 0,     // microgame
   SAVE_KIND_RECORD = 1,   // song
@@ -68,10 +68,12 @@ enum SaveKind {
 #define SAVE_ITEM_ROW 18
 
 // Item status (itemStatus). CountObtainedItems counts 1 and 2;
-// IsItemRowObtained wants every item of a row at 1 or 2.
+// IsItemRowObtained wants every item of a row at 1 or 2. Games arrive in the
+// shop with 3 (UpdateDailyRecords) and become 1 when first played
+// (StepPlayRoundIntro).
 #define ITEM_NONE 0
 #define ITEM_OBTAINED 1            // GiveMedalRewards grants with this
-#define ITEM_DONE 3
+#define ITEM_ARRIVED 3             // in the shop, not played yet
 
 // The jobs (jobStatus) and the Assembly Dojo's techniques (techniqueStatus)
 // open a row at a time. The counts are the four ints at gMenuEntryCounts,
@@ -135,7 +137,7 @@ typedef struct SaveRecord {
   u8 unknown009c[12];  // 0x009c
   u8 unknown00a8[600];  // 0x00a8
   u8 unknown0300[950];  // 0x0300
-  // 0x06b6: one byte per kind (CountMenuStorageEntries reads 0x6b6 + kind),
+  // 0x06b6: one byte per kind (CanOpenMakerMatic reads 0x6b6 + kind),
   // nonzero once the kind's MakerMatic can be used (ov008, ov002, ov003);
   // CollectUnlockedItems awards items while the first is set.
   u8 gameMakerOpen;  // 0x06b6
@@ -155,7 +157,7 @@ typedef struct SaveRecord {
   // is GetBuiltinMnPath(kind, item)); 90 used, 5 rows of 18.
   u8 itemStatus[3][95];
   u8 jobStatus[30];  // 0x0a6d: the 16 jobs, ENTRY_*
-  // 0x0a8b: [kind][3], steps done of the D.I.Y. 101 lessons. SetSceneRecordProgress writes it; CountMenuStorageEntries
+  // 0x0a8b: [kind][3], steps done of the D.I.Y. 101 lessons. SetLessonProgress writes it; CanOpenMakerMatic
   // compares [kind][0] with 7 or 2, CollectUnlockedItems [0][2] with 9.
   u8 lessonStepsDone[3][3];
   u8 techniqueStatus[32];  // 0x0a94: the Assembly Dojo's 32 techniques, ENTRY_*
@@ -185,7 +187,7 @@ typedef struct SaveRecord {
   // UpdateShelfPageTabs, UpdateMedals).
   u8 stageState[BLENDER_STAGES];
   // 0x2a98: the three best scores per stage, shown clamped to 0-999 by
-  // ShowStageScorePanel; ClearMenuEntryScores clears a stage's; UpdateMedals tests [0..6][0].
+  // ShowStageScorePanel; ClearBlenderStageScores clears a stage's; UpdateMedals tests [0..6][0].
   u16 stageScores[BLENDER_STAGES][BLENDER_STAGE_SCORES];
   u8 progressFlags[13];  // 0x2b1c: 0x2b21 and 0x2b22 start at 1
   unsigned flags;  // 0x2b2c: SAVE_FLAG_*
@@ -238,8 +240,8 @@ WWDIY_CHECK(CheckSaveLastMac, OFFSET_OF(SaveRecord, lastMac) == 0x2d78);
 
 // The first 0x100 bytes of every saved creation (SAVE_HEADER_SIZE). The two
 // checksums use ByteChecksum with 0x04, 0x10 and 0x14 zeroed
-// (ComputeRecordChecksum, ComputeSaveRecordChecksum).
-#define CREATION_VERSION 0x11      // WriteCreationToFreeBlock writes it to both
+// (SetCreationHeaderChecksum, SetCreationBodyChecksum).
+#define CREATION_VERSION 0x11      // WriteCreationToPairSlot writes it to both
 #define CREATION_DESIGN_SPECIAL 8  // CreationHeader.design
 // CreationHeader.origin (the ROM's built-in files and the downloads show the
 // meaning).
@@ -252,7 +254,7 @@ enum CreationOrigin {
   CREATION_THEMED = 5      // a design challenge's theme (code "them")
 };
 typedef struct CreationHeader {
-  u16 version;               // 0x00: IsValidArchiveHeader wants > 0x10
+  u16 version;               // 0x00: IsCreationHeaderValid wants > 0x10
   u16 version2;              // 0x02: likewise
   // 0x04: left out of both checksums. Nonzero: the body is LZ-compressed
   // and this is the packed size including the header; ValidateLoadedCreation
@@ -270,7 +272,7 @@ typedef struct CreationHeader {
   // 0x5b: the description typed when shipping (ov016), up to 0xa2; 0xa3 is
   // cleared before the text is written.
   u8 description[0xa4 - 0x5b];
-  u8 kind;                   // 0xa4: enum SaveKind; GetSaveRecordSize(kind)
+  u8 kind;                   // 0xa4: enum SaveKind; GetCreationSize(kind)
   // 0xa5: enum CreationOrigin. Only CREATION_OWN is sold and rated; the
   // record card shows it as an animation and hides the brand when it is set.
   u8 origin;
@@ -287,7 +289,7 @@ typedef struct CreationHeader {
   u16 addedDay;
   u16 unusedAE;              // 0xae: only copied
   // 0xb0: sales per week, for the chart on the back of a case that is not on
-  // a shelf (GetRecordBarChartValue; a game on the shelf has its own in
+  // a shelf (GetCaseChartValue; a game on the shelf has its own in
   // SaveRecord.weeklySales). Cleared when a creation is received.
   u16 weeklySales[12];
   // 0xc8: cleared with them and otherwise only copied; the shape of
@@ -379,8 +381,8 @@ typedef struct SaveManager {
   int loadSource;                          // 0x28b10
   int loadIndex;                           // 0x28b14
   int loadState;                           // 0x28b18: enum SaveLoadState
-  int unknown28b1c;                        // 0x28b1c
-  int writeKind;                           // 0x28b20: SetGroupAndFindUnused
+  int newestVersion;                        // 0x28b1c
+  int writeKind;                           // 0x28b20: FindFreeCreationBlock
   int freeId;                              // 0x28b24: FindUnusedGroupId result, -1 none
   u8 dayWentBack;                          // 0x28b28: today < SaveRecord.saveDay
   u8 savedLaterElsewhere;                  // 0x28b29: other console, today > saveDay
@@ -414,7 +416,7 @@ WWDIY_CHECK(CheckManagerStackTop, sizeof(SaveManager) == 0x29c60);
 #define gSaveManagerHigh target_021cad24     // gSaveManager + 0x28000: SaveManagerHigh
 #define SAVE_MANAGER_HIGH 0x28000
 #define SAVE_MENU_ENTRY_STATE (0x021a57a6 - 0x021a2d24)
-// data_021a4d24, gSaveManager + 0x2000: the code reaches the record's last
+// gSaveRecord2000, gSaveManager + 0x2000: the code reaches the record's last
 // fields (progressFlags, flags, medalState, selectedEntry) through this
 // symbol. Each source declares it with the type it reads it as.
 #define gSaveRecord2000 target_021a4d24

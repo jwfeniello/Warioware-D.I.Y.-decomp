@@ -213,7 +213,7 @@ SHIP_FIELD(ShipSprite, target, 0x16C);
 SHIP_CHECK(sizeof(ShipSprite) == 0x170);
 #define SHIP_SPRITE_SIZE 0x170         /* sizeof(ShipSprite), as an int */
 
-/* The 0xD8-byte widget list (ConstructMenuControlBaseB): the sprites of an
+/* The 0xD8-byte widget list (ConstructDisplayContainerB): the sprites of an
  * array are attached to it and move with it. */
 typedef struct ShipList {
     SHIP_CONTROL_HEAD;
@@ -256,10 +256,10 @@ SHIP_FIELD(ShipCase, done, 0x2B4);
 SHIP_CHECK(sizeof(ShipCase) == 0x2BC);
 
 /* The saving window (MenuPromptSprite, wwdiy/menu_ui.h), placed at
- * (128, 116). GetScenePromptConfig starts its animation; `done` runs when it
+ * (128, 116). StartSaveJob starts its animation; `done` runs when it
  * ends. */
 
-/* GetScenePromptConfig's second argument, by kind: the saving window
+/* StartSaveJob's second argument, by kind: the saving window
  * variant. Own creations 5/12/19, lessons 6/13/20, jobs 7/14/21. */
 #define SHIP_SAVING_OWN 5
 #define SHIP_SAVING_LESSON 6
@@ -272,9 +272,9 @@ SHIP_CHECK(sizeof(ShipCase) == 0x2BC);
  * out. */
 #define SHIP_FADE_FRAMES 16
 
-/* The script panel (ConstructEventProc, DestructTextPanel; 0x30C bytes,
+/* The script panel (ConstructEventProc, DestructEventProc; 0x30C bytes,
  * JobScriptPanel in wwdiy/job_editor.h): set up only when
- * CheckScriptSceneReady says a script runs. */
+ * ResumeTutorialScript says a script runs. */
 typedef struct ShipScriptPanel {
     unsigned char pad0[0x58];
     void *receiver;                /* 0x58 */

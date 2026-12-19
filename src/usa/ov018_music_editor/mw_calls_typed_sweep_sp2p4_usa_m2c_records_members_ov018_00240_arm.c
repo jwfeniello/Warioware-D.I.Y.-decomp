@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SaveSongUndoSnapshot ov018_021f4584_usa_m2c_records_members_sweep_sp2p4_byte
 #define SaveSongUndoSnapshotNoAnim ov018_021f4620_usa_m2c_records_members_sweep_sp2p4_natural

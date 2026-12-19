@@ -1,76 +1,78 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_UpdateWonOutro ov024_021ecd7c_usa_flowtables
 #define SetAnimationIfChanged target_0200aa6c
-#define SetFourSpriteAnimations target_021ef7e8
-#define GetSceneActorPositionIndex target_021ef6ec
+#define SetOrbulonBoosterAnimations target_021ef7e8
+#define GetOrbulonRocketAnimation target_021ef6ec
 #define LinearInterpolate target_0200c4b8
-#define SelectLowerBackgroundLayer target_021ef180
-#define SetPrimarySceneVariant target_021ef200
-#define UpdateLowerBackgroundLayer target_021ef2e0
-#define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
-#define SetPanelSpriteYPositions target_021ef77c
+#define SetOrbulonSubBg1 target_021ef180
+#define SetOrbulonMainBg2 target_021ef200
+#define SetOrbulonSubBg2 target_021ef2e0
+#define ScrollOrbulonSky target_021ef5f8
+#define SetOrbulonBoosterY target_021ef77c
+#define SetOrbulonMainBg1 target_021ef100
 #define InterpolateQuadratic target_0200c4e8
-#define SelectPrimaryResource target_021ef100
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/orbulon_stage.h"
 
-M2C_UNK SetAnimationIfChanged();
-M2C_UNK SelectLowerBackgroundLayer();
-M2C_UNK SetPrimarySceneVariant();
-M2C_UNK UpdateLowerBackgroundLayer();
-M2C_UNK UpdateSceneScrollOffset_021ef5f8();
-M2C_UNK SetPanelSpriteYPositions();
-M2C_UNK SetFourSpriteAnimations();
-extern M2C_UNK target_021ef958;
-extern M2C_UNK target_021ef95c;
-extern M2C_UNK target_021ef960;
-extern M2C_UNK target_021ef964;
-extern M2C_UNK target_021ef968;
-s16 GetSceneActorPositionIndex();
-s32 LinearInterpolate();
-s32 InterpolateQuadratic();
-void SelectPrimaryResource();
+int SetAnimationIfChanged();
+int SetOrbulonSubBg1();
+int SetOrbulonMainBg2();
+int SetOrbulonSubBg2();
+int ScrollOrbulonSky();
+int SetOrbulonBoosterY();
+int SetOrbulonBoosterAnimations();
+void SetOrbulonMainBg1();
+short GetOrbulonRocketAnimation();
+int LinearInterpolate();
+int InterpolateQuadratic();
 
-void OrbulonStage_UpdateWonOutro(void *arg0, s32 arg1) {
-    s32 temp_r4;
-    s32 temp_r5;
-    s32 var_r3;
+/* The other columns of gOrbulonSmokeSinks: the original has the
+ * address of each one, which the build links as symbols of their
+ * own. */
+#define stepMainBg1 target_021ef95c
+#define stepMainBg2 target_021ef960
+#define stepSubBg1 target_021ef964
+#define stepSubBg2 target_021ef968
+extern int stepMainBg1[][5], stepMainBg2[][5], stepSubBg1[][5], stepSubBg2[][5];
 
-    temp_r4 = arg1 >> 0xC;
-    if (temp_r4 >= 0x10) {
-        SetAnimationIfChanged(arg0 + 0x43280, GetSceneActorPositionIndex(arg0, M2C_FIELD(arg0, s32 *, 0x411F4), 6));
-    } else if (temp_r4 >= 9) {
-        SetAnimationIfChanged(arg0 + 0x43280, GetSceneActorPositionIndex(arg0, M2C_FIELD(arg0, s32 *, 0x411F4), 1));
+/* Every frame after a won game: the rocket squashes (tick 9) and rises
+ * (16) while two small rockets come up beside it on both screens, ignite
+ * and (from 46) fly off at the top; the sky scrolls by. */
+void OrbulonStage_UpdateWonOutro(OrbulonStage *stage, int time) {
+    int ticks;
+    int i;
+
+    ticks = STAGE_TICKS(time);
+    if (ticks >= 16) {
+        SetAnimationIfChanged(stage->rocket.image,
+                              GetOrbulonRocketAnimation(stage, stage->play.lives,
+                                                         ORBULON_POSE_RISES));
+    } else if (ticks >= 9) {
+        SetAnimationIfChanged(stage->rocket.image,
+                              GetOrbulonRocketAnimation(stage, stage->play.lives,
+                                                         ORBULON_POSE_SQUASHED));
     }
-    if (temp_r4 <= 0xF) {
-        M2C_FIELD(arg0, s32 *, 0x44758) = LinearInterpolate(temp_r4, 0, 0xF, 0x280000, 0x1A0000);
-    } else if (temp_r4 <= 0x2D) {
-        SetFourSpriteAnimations(arg0, 0x11, 9);
+    if (ticks <= 15) {
+        stage->boosterY = LinearInterpolate(ticks, 0, 15, ORBULON_PIXELS(640), ORBULON_PIXELS(416));
+    } else if (ticks <= 45) {
+        SetOrbulonBoosterAnimations(stage, ORBULON_MAIN_BOOSTER_IGNITES, ORBULON_BOOSTER_FLIES);
     } else {
-        M2C_FIELD(arg0, s32 *, 0x44758) = InterpolateQuadratic(temp_r4, 0x2D, 0x69, 0x1A0000, -0x80000);
-        SetFourSpriteAnimations(arg0, 9, 9);
+        stage->boosterY =
+            InterpolateQuadratic(ticks, 45, 105, ORBULON_PIXELS(416), ORBULON_PIXELS(-128));
+        SetOrbulonBoosterAnimations(stage, ORBULON_BOOSTER_FLIES, ORBULON_BOOSTER_FLIES);
     }
-    SetPanelSpriteYPositions(arg0, (s32) M2C_FIELD(arg0, s32 *, 0x44758) >> 0xC);
-    M2C_FIELD(arg0, s32 *, 0x44748) = LinearInterpolate(temp_r4, 1, 0x69, M2C_FIELD(arg0, s32 *, 0x4474C), M2C_FIELD(arg0, s32 *, 0x44750));
-    var_r3 = 0;
-    while (var_r3 < 4) {
-        temp_r5 = var_r3 * 0x14;
-        if (temp_r4 <= (s32) *(u32 *)((u8 *)&target_021ef958 + (temp_r5))) {
-            SelectPrimaryResource(arg0, *(u32 *)((u8 *)&target_021ef95c + (temp_r5)));
-            SetPrimarySceneVariant(arg0, *(u32 *)((u8 *)&target_021ef960 + (temp_r5)));
-            SelectLowerBackgroundLayer(arg0, *(u32 *)((u8 *)&target_021ef964 + (temp_r5)));
-            UpdateLowerBackgroundLayer(arg0, *(u32 *)((u8 *)&target_021ef968 + (temp_r5)));
-            UpdateSceneScrollOffset_021ef5f8(arg0, 1);
+    SetOrbulonBoosterY(stage, stage->boosterY >> 12);
+    stage->skyScroll =
+        LinearInterpolate(ticks, 1, 105, stage->skyScrollFrom, stage->skyScrollTo);
+    for (i = 0; i < ORBULON_SINK_STEPS; i++) {
+        if (ticks <= gOrbulonSmokeSinks[i].end) {
+            SetOrbulonMainBg1(stage, stepMainBg1[i][0]);
+            SetOrbulonMainBg2(stage, stepMainBg2[i][0]);
+            SetOrbulonSubBg1(stage, stepSubBg1[i][0]);
+            SetOrbulonSubBg2(stage, stepSubBg2[i][0]);
+            ScrollOrbulonSky(stage, 1);
             return;
         }
-        var_r3 += 1;
     }
-    return;
 }
-

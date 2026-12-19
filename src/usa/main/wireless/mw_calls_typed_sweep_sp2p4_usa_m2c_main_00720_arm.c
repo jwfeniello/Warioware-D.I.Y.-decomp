@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMpSRMgr main_0201988c_usa_m2c_sweep_sp2p4_byte
 #define DestroyChannelManager main_020198f8_usa_m2c_sweep_sp2p4_byte

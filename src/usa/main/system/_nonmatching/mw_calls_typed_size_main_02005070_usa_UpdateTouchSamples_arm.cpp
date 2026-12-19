@@ -1,10 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTouchSamples main_02005070_usa_UpdateTouchSamples
-#define CopyHalfwordQuad target_02004fdc
+#define CopyTouchSample target_02004fdc
 #define GetTouchHistoryEntry target_02005950
 #define gLid target_021a2b3c
 #define TP_GetCalibratedPoint target_0209af24
 #define Abs_020a7c48 target_020a7c48
+#define gEmptyTouchSample target_020b7500
 #define GetTouchStateField10 target_0209ad28
 #define WrapByteRange target_02005000
 /* NAMES END */
@@ -34,11 +35,11 @@ struct Touch {
 
 extern "C" {
 extern u8 gLid[];
-extern Sample target_020b7500;
+extern Sample gEmptyTouchSample;
 int GetTouchStateField10(void);
 int WrapByteRange(int);
 void TP_GetCalibratedPoint(Sample *, Sample *);
-void CopyHalfwordQuad(Sample *, Sample *);
+void CopyTouchSample(Sample *, Sample *);
 Sample *GetTouchHistoryEntry(Touch *, int);
 int Abs_020a7c48(int);
 }
@@ -78,9 +79,9 @@ extern "C" void UpdateTouchSamples(Touch *t) {
         TP_GetCalibratedPoint(p, p);
         if (S(idx)->touch) {
             if (S(idx)->valid == 0)
-                CopyHalfwordQuad(&t->latest, p);
+                CopyTouchSample(&t->latest, p);
             else
-                CopyHalfwordQuad(p, &t->latest);
+                CopyTouchSample(p, &t->latest);
         } else {
             S(idx)->x = t->latest.x;
             S(idx)->y = t->latest.y;
@@ -91,7 +92,7 @@ extern "C" void UpdateTouchSamples(Touch *t) {
     TP_GetCalibratedPoint(&f.cur, S(raw));
     if (f.cur.touch) {
         if (f.cur.valid)
-            CopyHalfwordQuad(&f.cur, &t->latest);
+            CopyTouchSample(&f.cur, &t->latest);
     } else {
         f.cur.x = t->latest.x;
         f.cur.y = t->latest.y;
@@ -109,10 +110,10 @@ extern "C" void UpdateTouchSamples(Touch *t) {
                 for (int j = i - run; j < i; ++j) {
                     int a = W(t->cur + 1 + j);
                     int b = W(t->cur + j);
-                    CopyHalfwordQuad(S(a), S(b));
+                    CopyTouchSample(S(a), S(b));
                 }
                 if (p->touch == 0)
-                    CopyHalfwordQuad(p, S(W(idx - 1)));
+                    CopyTouchSample(p, S(W(idx - 1)));
             }
             run = 1;
         }
@@ -221,29 +222,29 @@ extern "C" void UpdateTouchSamples(Touch *t) {
                 found = 1;
                 if (GetTouchHistoryEntry(t, i)->touch) {
                     for (--i; i >= 0; --i)
-                        CopyHalfwordQuad(GetTouchHistoryEntry(t, i), GetTouchHistoryEntry(t, i + 1));
+                        CopyTouchSample(GetTouchHistoryEntry(t, i), GetTouchHistoryEntry(t, i + 1));
                     break;
                 }
                 if (i == t->count - 1)
                     continue;
                 for (; i >= 0; --i)
-                    CopyHalfwordQuad(GetTouchHistoryEntry(t, i), GetTouchHistoryEntry(t, i + 1));
+                    CopyTouchSample(GetTouchHistoryEntry(t, i), GetTouchHistoryEntry(t, i + 1));
                 break;
             } else {
                 if (GetTouchHistoryEntry(t, i)->touch != wasDown)
                     continue;
                 for (; i >= 0; --i)
-                    CopyHalfwordQuad(GetTouchHistoryEntry(t, i), GetTouchHistoryEntry(t, i + 1));
+                    CopyTouchSample(GetTouchHistoryEntry(t, i), GetTouchHistoryEntry(t, i + 1));
                 break;
             }
         }
         if (gLid[4] != 0 || (gLid[5] & 1) == 0) {
             for (int k = t->count - 1; k >= 0; --k)
-                CopyHalfwordQuad(GetTouchHistoryEntry(t, k), &target_020b7500);
+                CopyTouchSample(GetTouchHistoryEntry(t, k), &gEmptyTouchSample);
         }
     }
 
-    CopyHalfwordQuad(&t->latest, S(t->cur));
+    CopyTouchSample(&t->latest, S(t->cur));
     t->pressed = (!wasDown && t->latest.touch) ? 1 : 0;
     t->released = (wasDown && !t->latest.touch) ? 1 : 0;
     t->idle++;

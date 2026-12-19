@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearIrqFlag_021d45a2 target_02090db0
 #define ClearIrqFlag_021d45a4 target_02090dc4

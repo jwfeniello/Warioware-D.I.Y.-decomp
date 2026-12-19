@@ -1,32 +1,33 @@
 /* WarioWare D.I.Y. USA ov012 021e00d8: scene initialisation (hand written). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUpMicrogameMaker ov012_021e00d8_usa_Function
 #define AddDisplayChild target_02010eb0
 #define AttachSpriteWidgetToVector target_020114b0
 #define LoadScreenTilemap target_02009380
 #define gScreens target_020c94f4
 #define gMakerCallbacks target_021ecd00
-#define LoadBgPaletteSlot target_020085c0
+#define ClearVramTile target_020085c0
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimParams target_020118bc
 #define FillTilemapRange target_02008e20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define gEditLock target_021a2c24
 #define gMakerImporting target_021a2b66
 #define gNoCallback target_020bfc00
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define InitCanvasSurface target_01ff82f0
 #define SetEntryAnimation target_02011960
-#define SetupScrollerNoOffset target_0200f388
+#define MoveDownThen target_0200f388
 #define gMessageBank target_021a2760
 #define gMakerTab target_021a2cb0
 #define gSaveWriteRecord target_021cb850
 #define LoadMessageBank target_0200c2e0
-#define LoadBackgroundDefault target_02007f08
+#define LoadPaletteFileForTarget target_02007f08
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define SetControlOffsetX target_0200f520
-#define SetBgScrollY target_0200f580
-#define CloseControlIfOpen target_0200e4a4
+#define SetSlideOutRight target_0200f520
+#define SetSlideOutLeft target_0200f580
+#define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define GetSpriteTileNumber target_0200aa84
 #define CopyVramToCanvas target_01ff8898
@@ -41,43 +42,45 @@
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadObjCharFile target_0200aff0
 #define ResetBackgroundLayers target_02009b20
-#define SetSceneLayerParams target_02008ddc
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define SetTilemapFormatAndSize target_02008ddc
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define AddRadioButtonArray target_02011ddc
 #define SetRadioChangeHandler target_02011dbc
-#define StartSlideInFromLeft target_0200f3b4
+#define MoveLeftThen target_0200f3b4
 #define JumpMotionToEnd target_0200d49c
-#define MoveControlToControl target_0200ef78
-#define SetWidgetPositionX target_0200f5e0
-#define SetControlOffsetYAndRefresh target_0200f67c
-#define CheckScriptSceneReady target_02046d6c
-#define InitSceneScriptControls target_02039d9c
+#define PlaceDisplayObjectAt target_0200ef78
+#define SetSlideInFromRight target_0200f5e0
+#define SetSlideInFromLeft target_0200f67c
+#define ResumeTutorialScript target_02046d6c
+#define SetUpSceneBalloon target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define GetMessageString target_0200c3cc
 #define InitSceneMessageWindow target_02038de4
 #define InitTempoTiming target_020346e8
-#define ApplyTextFieldBuffer target_02037518
+#define DrawWorkCreationTitle target_02037518
 #define DrawGameStartPictures target_021e7014
+#define DrawMakerObjectIcons target_021e7318
 #define GetFreeObjectTileCount target_0203135c
 #define ShowArtCapacityDigits target_021e87d4
 #define RefreshMakerArtButtons target_021e8460
 #define LayoutMakerAnimationPreviews target_021e896c
 #define DrawSongOverviewNotes target_021e8c5c
+#define UpdateSongOverviewMarks target_021e914c
 #define ShowMakerItemIcon target_021e7c48
 #define FreeHeapLocked target_0200274c
 #define LoadFile target_02001304
 #define NNS_G2dFontInitAuto target_02089fc4
-#define ClearTextFieldTerminator target_020315e4
+#define GetGameCommand target_020315e4
 #define DrawRemappedSpriteText target_02039bd8
 #define SelectRadioButton target_02011cc8
 #define RefreshCreationModeScreen target_021e9884
 #define ApplyMakerReadOnly target_021e9768
 #define ResetGlobalMask1E8 target_02038dd0
 #define PlayMotionWithCallback target_0200ee5c
-#define CheckFileExistsWhenIdle target_0200604c
-#define IsSceneEnabled target_02039dbc
+#define LoadScreenSoundGroup target_0200604c
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlayMusicOnce target_02005f30
 #define gMainBg1 target_021a0ae4
 #define gSaveManagerHigh target_021cad24
@@ -95,40 +98,40 @@ void ReleaseMakerResources(...);
 void InitializeScenePromptControls(...);
 void LoadMessageBank(...);
 void ApplyDisplaySettings(...);
-void LoadTwoResources(...);
-void LoadBackgroundDefault(...);
+void SetRomDirectory(...);
+void LoadPaletteFileForTarget(...);
 void LoadCharacterGraphicsFile(...);
 void LoadObjCharFile(...);
 void InitCanvasSurface(...);
 void ResetBackgroundLayers(...);
-void SetSceneLayerParams(...);
+void SetTilemapFormatAndSize(...);
 void FillTilemapRange(...);
 void LoadScreenTilemap(...);
-s32 LoadAndRegisterPaletteFile(...);
-s32 LoadAndRegisterTextureFile(...);
+s32 LoadCellBankFile(...);
+s32 LoadAnimationBankFile(...);
 void LoadCanvasCharFileWithFormat(...);
-void LoadBgPaletteSlot(...);
+void ClearVramTile(...);
 void AddRadioButtonArray(...);
 void AttachSpriteWidgetToVector(...);
 void SetRadioChangeHandler(...);
-void SetControlOffsetX(...);
-void SetBgScrollY(...);
+void SetSlideOutRight(...);
+void SetSlideOutLeft(...);
 void SetEntryAnimation(...);
 void SetControlVisibility(...);
-void StartSlideInFromLeft(...);
-void SetupScrollerNoOffset(...);
-void CloseControlIfOpen(...);
+void MoveLeftThen(...);
+void MoveDownThen(...);
+void JumpObjectMotionForward(...);
 void SetMotionReverse(...);
-void SeekControlAnimationToEnd(...);
+void JumpObjectMotionToEnd(...);
 void JumpMotionToEnd(...);
 void SetSpriteAnimParams(...);
 void SetSpriteAnimationIndex(...);
 void AddDisplayChild(...);
-void MoveControlToControl(...);
-void SetWidgetPositionX(...);
-void SetControlOffsetYAndRefresh(...);
-s32 CheckScriptSceneReady(...);
-void InitSceneScriptControls(...);
+void PlaceDisplayObjectAt(...);
+void SetSlideInFromRight(...);
+void SetSlideInFromLeft(...);
+s32 ResumeTutorialScript(...);
+void SetUpSceneBalloon(...);
 void HideControlAndRefresh(...);
 void SetUpEventProcSprite(...);
 s32 GetMessageString(...);
@@ -136,28 +139,28 @@ void InitSceneMessageWindow(...);
 void InitTempoTiming(...);
 s32 GetSpriteTileNumber(...);
 void CopyVramToCanvas(...);
-void ApplyTextFieldBuffer(...);
+void DrawWorkCreationTitle(...);
 void DrawGameStartPictures(...);
-void target_021e7318(...);
+void DrawMakerObjectIcons(...);
 s32 GetFreeObjectTileCount(...);
 void ShowArtCapacityDigits(...);
 void RefreshMakerArtButtons(...);
 void LayoutMakerAnimationPreviews(...);
 void DrawSongOverviewNotes(...);
-void target_021e914c(...);
+void UpdateSongOverviewMarks(...);
 void ShowMakerItemIcon(...);
 void FreeHeapLocked(...);
 s32 LoadFile(...);
 void NNS_G2dFontInitAuto(...);
-s32 ClearTextFieldTerminator(...);
+s32 GetGameCommand(...);
 void DrawRemappedSpriteText(...);
 void SelectRadioButton(...);
 void RefreshCreationModeScreen(...);
 void ApplyMakerReadOnly(...);
 void ResetGlobalMask1E8(...);
 void PlayMotionWithCallback(...);
-void CheckFileExistsWhenIdle(...);
-s32 IsSceneEnabled(...);
+void LoadScreenSoundGroup(...);
+s32 IsSaveFlag2ClearOrEditLocked(...);
 void PlayMusicOnce(...);
 
 extern u8 gMessageBank[];
@@ -239,7 +242,7 @@ extern u8 gSound[];
 #define LOAD_SET(fn, off, off2, tbl, n) fn(A(off), A(off2), tbl, n, SUB38, RES0, RES1, 0)
 #define VCALL(obj, slot) ((VFn)((*(void ***)(obj))[(slot) / 4]))
 
-extern "C" void ov012_021e00d8_usa_Function(u8 *s)
+extern "C" void SetUpMicrogameMaker(u8 *s)
 {
     s32 i;
     s32 j;
@@ -269,14 +272,14 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
         G32(gScreens, 0x138) &= ~2;
     }
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_021ef1d0);
-    LoadBackgroundDefault(gPalettes, 0x34, target_021ef1dc, 0);
-    LoadBackgroundDefault(gPalettes, 0x38, target_021ef1e8, 0);
+    SetRomDirectory(target_021ef1d0);
+    LoadPaletteFileForTarget(gPalettes, 0x34, target_021ef1dc, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, target_021ef1e8, 0);
     LoadCharacterGraphicsFile(0x34, target_021ef1f4, 0, 1);
     LoadObjCharFile(0x30, target_021ef200, 0, 1);
     InitCanvasSurface(A(0x2668), 0x20, 4);
     ResetBackgroundLayers(gBgLayers);
-    SetSceneLayerParams(gSubBg1, 3, 0);
+    SetTilemapFormatAndSize(gSubBg1, 3, 0);
     for (i = 0; i < 8; i++) {
         gBgLayers[0x10 + i * 0x14] = 1;
     }
@@ -296,9 +299,9 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     }
     LoadScreenTilemap(A(0x2834), target_021ef24c, 0, 0);
     LoadScreenTilemap(A(0x2848), target_021ef25c, 0, 0);
-    F32(0x24c8) = LoadAndRegisterPaletteFile(A(0x24d0), target_021ef26c, 1);
-    F32(0x24cc) = LoadAndRegisterTextureFile(A(0x24d4), target_021ef278, 1);
-    LoadTwoResources(target_021ef284);
+    F32(0x24c8) = LoadCellBankFile(A(0x24d0), target_021ef26c, 1);
+    F32(0x24cc) = LoadAnimationBankFile(A(0x24d4), target_021ef278, 1);
+    SetRomDirectory(target_021ef284);
     LoadCanvasCharFileWithFormat(A(0x2578), target_021ef290, 0, 0);
     LoadCanvasCharFileWithFormat(A(0x2640), target_021ef2a4, 0, 1);
     LoadScreenTilemap(A(0x27d0), target_021ef2bc, 0, 0);
@@ -307,15 +310,15 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     LoadScreenTilemap(A(0x280c), target_021ef2f8, 0, 0);
     LoadScreenTilemap(A(0x2820), target_021ef30c, 0, 0);
 
-    LoadBgPaletteSlot(0x14, 0);
-    LoadBgPaletteSlot(0x15, 0);
-    LoadBgPaletteSlot(0x16, 0);
-    LoadBgPaletteSlot(0x17, 0);
-    LoadBgPaletteSlot(0x24, 0);
-    LoadBgPaletteSlot(0x25, 0);
-    LoadBgPaletteSlot(0x26, 0);
-    LoadBgPaletteSlot(0x27, 0);
-    LoadBgPaletteSlot(0x27, 1);
+    ClearVramTile(0x14, 0);
+    ClearVramTile(0x15, 0);
+    ClearVramTile(0x16, 0);
+    ClearVramTile(0x17, 0);
+    ClearVramTile(0x24, 0);
+    ClearVramTile(0x25, 0);
+    ClearVramTile(0x26, 0);
+    ClearVramTile(0x27, 0);
+    ClearVramTile(0x27, 1);
 
     LOAD_SET(AddRadioButtonArray, 0x2894, 0x297c, target_021ea2d8, 4);
     LOAD_SET(AttachSpriteWidgetToVector, 0x2f4c, 0x3024, target_021ed7d0, 4);
@@ -342,10 +345,10 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     LOAD_SET(AttachSpriteWidgetToVector, 0x1a88c, 0x1a964, target_021eb018, 0x23);
 
     SetRadioChangeHandler(A(0x2894), SUB38, G32(gMakerCallbacks, 0x2f8), G32(gMakerCallbacks, 0x2fc) - 0x70);
-    SetControlOffsetX(A(0x60ec), 0x30);
-    SetBgScrollY(A(0x625c), 0x30);
-    SetControlOffsetX(A(0x8ce4), 0x30);
-    SetBgScrollY(A(0x8e54), 0x30);
+    SetSlideOutRight(A(0x60ec), 0x30);
+    SetSlideOutLeft(A(0x625c), 0x30);
+    SetSlideOutRight(A(0x8ce4), 0x30);
+    SetSlideOutLeft(A(0x8e54), 0x30);
     {
         s32 v = G32(gSaveManagerHigh, 0xb30);
         if (gEditLock != 0) {
@@ -358,19 +361,19 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     SetControlVisibility(A(0x94ec), gMakerImporting == 0 ? 1 : 0);
     SetEntryAnimation(A(0x94ec), 0, gEditLock);
 
-    StartSlideInFromLeft(A(0x9734), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2f0), G32(gMakerCallbacks, 0x2f4) - 0x70);
+    MoveLeftThen(A(0x9734), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2f0), G32(gMakerCallbacks, 0x2f4) - 0x70);
     SetControlVisibility(A(0x63cc), 0);
-    SetupScrollerNoOffset(A(0xcca4), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2e8), G32(gMakerCallbacks, 0x2ec) - 0x70);
-    CloseControlIfOpen(A(0xcca4));
+    MoveDownThen(A(0xcca4), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2e8), G32(gMakerCallbacks, 0x2ec) - 0x70);
+    JumpObjectMotionForward(A(0xcca4));
     SetMotionReverse(A(0xcca4), 0);
-    SetupScrollerNoOffset(A(0xd05c), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2e0), G32(gMakerCallbacks, 0x2e4) - 0x70);
-    CloseControlIfOpen(A(0xd05c));
+    MoveDownThen(A(0xd05c), 0x48, 8, SUB38, G32(gMakerCallbacks, 0x2e0), G32(gMakerCallbacks, 0x2e4) - 0x70);
+    JumpObjectMotionForward(A(0xd05c));
     SetMotionReverse(A(0xd05c), 0);
     if (gMakerTab != 0) {
-        SeekControlAnimationToEnd(A(0xcca4));
-        SeekControlAnimationToEnd(A(0xd05c));
+        JumpObjectMotionToEnd(A(0xcca4));
+        JumpObjectMotionToEnd(A(0xd05c));
     }
-    SetupScrollerNoOffset(A(0xd6f4), 0x48, 8, 0, gNoCallback[0], gNoCallback[1]);
+    MoveDownThen(A(0xd6f4), 0x48, 8, 0, gNoCallback[0], gNoCallback[1]);
     if (gMakerArtItem == 0) {
         JumpMotionToEnd(A(0xd718));
     }
@@ -420,9 +423,9 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     F16(0x183fc) = 0;
     F16(0x1856c) = 0;
     SetControlVisibility(A(0x186a4), 0);
-    MoveControlToControl(A(0x18814), A(0x183c4) + F32(0x1e824) * 0x170);
-    SetWidgetPositionX(A(0x18984), 0x30);
-    SetControlOffsetYAndRefresh(A(0x18af4), 0x30);
+    PlaceDisplayObjectAt(A(0x18814), A(0x183c4) + F32(0x1e824) * 0x170);
+    SetSlideInFromRight(A(0x18984), 0x30);
+    SetSlideInFromLeft(A(0x18af4), 0x30);
     SetEntryAnimation(A(0x1800c), 0, F32(0x1e824));
     *(u16 *)A(0x1a710) = (*(u16 *)A(0x1a710) & ~0xc00) | 0xc00;
     *(u16 *)A(0x1da38) = (*(u16 *)A(0x1da38) & ~0xc00) | 0xc00;
@@ -471,8 +474,8 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     AddDisplayChild(A(0x38), A(0x1e414));
     AddDisplayChild(A(0x38), A(0x1e4f0));
 
-    if (CheckScriptSceneReady(A(0x1e4f0)) != 0) {
-        InitSceneScriptControls(s);
+    if (ResumeTutorialScript(A(0x1e4f0)) != 0) {
+        SetUpSceneBalloon(s);
         HideControlAndRefresh(A(0x1e024));
         *(u8 **)A(0x1e07c) = SUB38;
         SetSpriteAnimParams(A(0x1deb4), RES0, RES1, 0);
@@ -501,23 +504,23 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
     InitCanvasSurface(A(0x26b8), 8, 8);
     CopyVramToCanvas(A(0x2690), 0x18, GetSpriteTileNumber(A(0x10c7c)) << 7);
     CopyVramToCanvas(A(0x26b8), 0x18, (GetSpriteTileNumber(A(0x10c7c)) << 7) + 0x800);
-    ApplyTextFieldBuffer(A(0x920c));
+    DrawWorkCreationTitle(A(0x920c));
     DrawGameStartPictures(s);
-    target_021e7318(s);
+    DrawMakerObjectIcons(s);
     ShowArtCapacityDigits(s, GetFreeObjectTileCount(gSaveWriteRecord));
     RefreshMakerArtButtons(s);
     LayoutMakerAnimationPreviews(s, gMakerArtItem - 1, 0);
     DrawSongOverviewNotes(s);
-    target_021e914c(s);
+    UpdateSongOverviewMarks(s);
     ShowMakerItemIcon(s);
     if (F32(0x29ea0) != 0) {
         FreeHeapLocked(F32(0x29ea0));
         F32(0x29ea0) = 0;
     }
-    LoadTwoResources(target_021ef320);
+    SetRomDirectory(target_021ef320);
     F32(0x29ea0) = LoadFile(target_021ef328, 0);
     NNS_G2dFontInitAuto(A(0x29ea4), F32(0x29ea0));
-    DrawRemappedSpriteText(A(0x1dbb4), A(0x29ea4), ClearTextFieldTerminator(gSaveWriteRecord), 0, 1, 1);
+    DrawRemappedSpriteText(A(0x1dbb4), A(0x29ea4), GetGameCommand(gSaveWriteRecord), 0, 1, 1);
     SelectRadioButton(A(0x2894), (s16)gMakerTab);
     RefreshCreationModeScreen(s);
     ApplyMakerReadOnly(s);
@@ -529,13 +532,13 @@ extern "C" void ov012_021e00d8_usa_Function(u8 *s)
         VCALL(s, 0x40)(s);
         ResetGlobalMask1E8(s);
         PlayMotionWithCallback(A(0x9734), 0, gNoCallback[0], gNoCallback[1]);
-        SeekControlAnimationToEnd(A(0x9734));
+        JumpObjectMotionToEnd(A(0x9734));
         VCALL(s, 0x38)(s);
-        SeekControlAnimationToEnd(A(0x8fc4));
+        JumpObjectMotionToEnd(A(0x8fc4));
     }
     if (gMakerImporting == 0) {
-        CheckFileExistsWhenIdle(gSound, 0x16);
-        if (IsSceneEnabled() != 0) {
+        LoadScreenSoundGroup(gSound, 0x16);
+        if (IsSaveFlag2ClearOrEditLocked() != 0) {
             PlayMusicOnce(gSound, 0x161);
         }
     }

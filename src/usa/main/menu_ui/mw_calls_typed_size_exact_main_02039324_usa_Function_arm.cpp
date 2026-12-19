@@ -3,7 +3,7 @@
 #define PushShownMotionKeyframe target_0200d75c
 #define ClearMotion target_0200d814
 #define QueueCanvasToVram target_01ff87cc
-#define SaveWidgetPositionAndReset target_0200ee98
+#define MoveMotionIntoPosition target_0200ee98
 #define CopyTilemapRectangle target_0200906c
 #define FillTilemapSequence target_02009770
 /* NAMES END */
@@ -13,7 +13,7 @@ typedef unsigned short u16;
 
 extern "C" {
 void QueueCanvasToVram(void *, int, int);
-void SaveWidgetPositionAndReset(void *);
+void MoveMotionIntoPosition(void *);
 void ClearMotion(void *);
 /* (motion, frame, x, ?, y, ?): adds a keyframe; -1 keeps x. */
 void PushShownMotionKeyframe(void *, int, int, int, int, int);
@@ -52,7 +52,7 @@ extern "C" void ShowMessageBarText(SceneBase *scene, const char *text) {
     }
     scene->barPenX = 2;
     scene->barPenY = 1;
-    SaveWidgetPositionAndReset(&scene->widgets[MENU_BAR_WIDGET]);
+    MoveMotionIntoPosition(&scene->widgets[MENU_BAR_WIDGET]);
     y = MENU_BAR_WIDGET_OF(scene)->y;
     if (y == MENU_BAR_REST_Y) {
         scene->barMessage = text;

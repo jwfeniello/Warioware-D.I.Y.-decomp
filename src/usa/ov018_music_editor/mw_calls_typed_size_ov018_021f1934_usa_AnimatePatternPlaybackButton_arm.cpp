@@ -5,17 +5,18 @@
 #define AnimatePromptTextFromTable target_02037cf8
 #define PlaySoundEffect target_02005ba4
 #define DynamicCast target_020b6384
+#define gTypeInfoCDisplayObject target_020c0544
 #define GetArrayElement16 target_02088374
-#define SumAnimFrameDurations target_0204f2b4
+#define GetAnimationFrameCount target_0204f2b4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
-extern u8 target_020c0544[], target_020c0588[]; /* DynamicCast type descriptors */
+extern u8 gTypeInfoCDisplayObject[], target_020c0588[]; /* DynamicCast type descriptors */
 extern MemberCallbackRecord target_0220a244[];
 MusicWidget *DynamicCast(MusicWidget *, u8 *, u8 *, int);
 u8 *GetArrayElement16(void *, int);
-int SumAnimFrameDurations(u8 *);
+int GetAnimationFrameCount(u8 *);
 void ClearMotion(u8 *),
     PushMotionKeyframe(u8 *, unsigned short, short, short, short, int, int),
     AnimatePromptTextFromTable(ArrangementScene *, MusicWidget *, int, int),
@@ -36,7 +37,7 @@ void ClearMotion(u8 *),
 
 /* Frames of animation `id` of the scene's animation table (the texture
  * file). */
-#define DURATION(scene, id) SumAnimFrameDurations(GetArrayElement16((scene)->textureFile, id))
+#define DURATION(scene, id) GetAnimationFrameCount(GetArrayElement16((scene)->textureFile, id))
 
 /* Callback `field` of widget `w` set from entry `index` of the callback
  * table. */
@@ -59,7 +60,7 @@ extern "C" void AnimateArrangementUndoButton(ArrangementScene *scene, MusicWidge
   int end;
   MusicWidget *button = widget;
   if (widget)
-    button = DynamicCast(widget, target_020c0544, target_020c0588, -1);
+    button = DynamicCast(widget, gTypeInfoCDisplayObject, target_020c0588, -1);
   if (scene->undoAvailable) {
     int t = DURATION(scene, ANIM_UNDO_PRESS);
     end = t + DURATION(scene, ANIM_AFTER_UNDO);

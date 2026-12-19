@@ -1,9 +1,12 @@
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define TableEnter target_0204fd30
+/* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
 extern "C" int target_02066fe0(void *, s32, u32 *);
-extern "C" void target_0204fd30(u32, u32 *);
+extern "C" void TableEnter(u32, u32 *);
 
 extern "C" u32 main_02066f30_usa_Function(u8 **self, s32 size)
 {
@@ -19,7 +22,7 @@ extern "C" u32 main_02066f30_usa_Function(u8 **self, s32 size)
     for (i = 0; i < 8; i++)
         req[i] = 0;
     req[0] = size;
-    target_0204fd30(*(u32 *)(st + 0x5c8), req);
+    TableEnter(*(u32 *)(st + 0x5c8), req);
     *(u32 *)(st + 0x5cc) += 1;
     if (target_02066fe0(self, size, &out))
         return out;

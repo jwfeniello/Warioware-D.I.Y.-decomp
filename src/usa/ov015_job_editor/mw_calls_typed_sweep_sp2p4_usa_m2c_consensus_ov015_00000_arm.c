@@ -1,19 +1,18 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructJobEditor ov015_021de788_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructJobEditorDeleting ov015_021de9a8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
-#define DestructMenuWidget target_0203aa6c
-#define DestructTextPanel target_02046c20
+#define DestructKeyboard target_0203aa6c
+#define DestructEventProc target_02046c20
 #define DestroyMemberAt20 target_0200cd04
-#define DestructWidget_020129c0 target_020129c0
-#define DestructWidgetBase_02012a18 target_02012a18
-#define DestructWidget_0203a420 target_0203a420
+#define DestructDisplayButton target_020129c0
+#define DestructRadioButtonContainer target_02012a18
+#define DestructSavingWindow target_0203a420
 #define DestructSceneBase target_0203553c
 #define ReleaseJobEditorResources target_021dfa90
 #define OperatorDelete_02002878 target_02002878
@@ -21,24 +20,23 @@
 #include "wwdiy/job_editor.h"
 
 typedef int s32;
-typedef int M2C_UNK;
 
-M2C_UNK ** DestructDisplayContainer(void *);
-M2C_UNK ** DestructMenuWidget(void *);
-M2C_UNK ** DestructTextPanel(void *);
+s32 ** DestructDisplayContainer(void *);
+s32 ** DestructKeyboard(void *);
+s32 ** DestructEventProc(void *);
 /* The vtables of the scene: the base-class table passed to the scene base,
  * and the scene's own tables for offset 0, its control (0x38) and its
  * second base class (0x21AA8). */
-extern M2C_UNK target_021e316c;
-extern M2C_UNK target_021e3398;
-extern M2C_UNK target_021e33f8;
-extern M2C_UNK target_021e3468;
+extern s32 target_021e316c;
+extern s32 target_021e3398;
+extern s32 target_021e33f8;
+extern s32 target_021e3468;
 s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
-s32 DestructWidget_02012898(void *);
-s32 DestructWidget_020129c0(void *);
-s32 DestructWidgetBase_02012a18(void *);
-s32 DestructWidget_0203a420(void *);
+s32 DestructSprite(void *);
+s32 DestructDisplayButton(void *);
+s32 DestructRadioButtonContainer(void *);
+s32 DestructSavingWindow(void *);
 void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
@@ -54,27 +52,27 @@ void * DestructJobEditor(JobEditor *editor) {
     editor->vtable21AA8 = &target_021e3468;
     editor->base.control.vtable = &target_021e33f8;
     ReleaseJobEditorResources(editor);
-    DestructMenuWidget(&editor->titleEditor);
-    DestructTextPanel(&editor->scriptPanel);
+    DestructKeyboard(&editor->titleEditor);
+    DestructEventProc(&editor->scriptPanel);
     DestroySoundHandle(editor->fade.sound);
     DestroyMemberAt20(editor->fade.motion);
-    DestructWidget_0203a420(&editor->savingSprite);
-    DestroyArray(editor->partButtons, 2, sizeof(SceneSprite), DestructWidget_02012898);
+    DestructSavingWindow(&editor->savingSprite);
+    DestroyArray(editor->partButtons, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partButtonList);
-    DestroyArray(editor->titleTabWidgets, 2, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->titleTabWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->titleTabList);
-    DestroyArray(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partList);
-    DestroyArray(editor->labelWidgets, 2, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->labelWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->labelPanel);
-    DestroyArray(editor->titleWidgets, 2, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->titleWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->titleList);
-    DestroyArray(editor->widgets130F4, 4, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->widgets130F4, 4, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->list1301C);
-    DestroyArray(editor->menuButtons, 4, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->menuButtons, 4, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->menuList);
-    DestroyArray(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructWidget_020129c0);
-    DestructWidgetBase_02012a18(&editor->tabGroup);
+    DestroyArray(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructDisplayButton);
+    DestructRadioButtonContainer(&editor->tabGroup);
     DestroySoundHandle(editor->sound);
     DestructTilemap(editor->partFrame);
     DestroyArray(editor->tabBackgrounds, JOB_TABS, 0x14, DestructTilemap);
@@ -93,27 +91,27 @@ void * DestructJobEditorDeleting(JobEditor *editor) {
     editor->vtable21AA8 = &target_021e3468;
     editor->base.control.vtable = &target_021e33f8;
     ReleaseJobEditorResources(editor);
-    DestructMenuWidget(&editor->titleEditor);
-    DestructTextPanel(&editor->scriptPanel);
+    DestructKeyboard(&editor->titleEditor);
+    DestructEventProc(&editor->scriptPanel);
     DestroySoundHandle(editor->fade.sound);
     DestroyMemberAt20(editor->fade.motion);
-    DestructWidget_0203a420(&editor->savingSprite);
-    DestroyArray(editor->partButtons, 2, sizeof(SceneSprite), DestructWidget_02012898);
+    DestructSavingWindow(&editor->savingSprite);
+    DestroyArray(editor->partButtons, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partButtonList);
-    DestroyArray(editor->titleTabWidgets, 2, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->titleTabWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->titleTabList);
-    DestroyArray(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->partList);
-    DestroyArray(editor->labelWidgets, 2, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->labelWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->labelPanel);
-    DestroyArray(editor->titleWidgets, 2, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->titleWidgets, 2, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->titleList);
-    DestroyArray(editor->widgets130F4, 4, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->widgets130F4, 4, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->list1301C);
-    DestroyArray(editor->menuButtons, 4, sizeof(SceneSprite), DestructWidget_02012898);
+    DestroyArray(editor->menuButtons, 4, sizeof(SceneSprite), DestructSprite);
     DestructDisplayContainer(&editor->menuList);
-    DestroyArray(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructWidget_020129c0);
-    DestructWidgetBase_02012a18(&editor->tabGroup);
+    DestroyArray(editor->tabs, JOB_TABS, sizeof(JobTabButton), DestructDisplayButton);
+    DestructRadioButtonContainer(&editor->tabGroup);
     DestroySoundHandle(editor->sound);
     DestructTilemap(editor->partFrame);
     DestroyArray(editor->tabBackgrounds, JOB_TABS, 0x14, DestructTilemap);

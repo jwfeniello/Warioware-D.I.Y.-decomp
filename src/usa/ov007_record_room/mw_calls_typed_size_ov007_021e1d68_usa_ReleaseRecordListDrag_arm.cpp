@@ -2,13 +2,13 @@
 #define ReleaseRecordScrollThumb ov007_021e1d68_usa_ReleaseRecordListDrag
 #define SetEntryAnimation target_02011960
 #define gNoCallback target_020bfc00
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 #include "wwdiy/record_player.h"
 extern "C" {
 extern SceneCallback gNoCallback;
-void SetEntryAnimation(void *, int, int), PlaySoundEffectAlt(void *, int),
+void SetEntryAnimation(void *, int, int), StopSoundEffect(void *, int),
     PlaySoundEffect(void *, int);
 }
 
@@ -29,6 +29,6 @@ extern "C" void ReleaseRecordScrollThumb(RecordPlayer *player, RecordSprite *thu
     SetEntryAnimation(&player->list[RECORD_LIST_THUMB + i], 0, 0);
   SetEntryAnimation(&player->list[RECORD_LIST_THUMB_TOP], 0, 0);
   SetEntryAnimation(&player->list[RECORD_LIST_THUMB_BOTTOM], 0, 0);
-  PlaySoundEffectAlt(player->sound, 8);
+  StopSoundEffect(player->sound, 8);
   PlaySoundEffect(player->sound, RECORD_SOUND_THUMB_RELEASE);
 }

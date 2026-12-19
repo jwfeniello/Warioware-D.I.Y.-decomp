@@ -1,12 +1,11 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructComicPlayer ov028_021de508_usa_m2c_sweep_sp2p4_byte
 #define PressComicReplayButton ov028_021df380_usa_m2c_sweep_sp2p4_byte
 #define UpdateTransferCountDisplay ov028_021df880_usa_m2c_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructArrayElements target_020b5f70
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructComicText target_021de4e0
 #define SetControlVisibility target_0200ea20
 #define GetTransferContext_020263b8 target_020263b8
@@ -20,7 +19,7 @@
 #define ConstructPaletteResource target_02007930
 #define InitTileLayer target_0201683c
 #define InitSoundHandle target_02005b54
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define RestartComic target_021df3c4
 #define SetMotionReverse target_0200ee2c
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -33,17 +32,17 @@
  ConstructTask();
  ConstructTilemap();
  ConstructDisplayObjectB();
- ConstructMenuControlBaseB();
+ ConstructDisplayContainerB();
  ConstructDisplayFade();
  ConstructSceneBase();
  ConstructArrayElements();
  ConstructSpriteB();
- DestructWidget_02012898();
+ DestructSprite();
  ConstructComicText();
  ConstructPaletteResource();
  InitTileLayer();
  InitSoundHandle();
- ActivateButtonAndPlaySound();
+ ShowButtonStateAndPlaySound();
  RestartComic();
  SetMotionReverse();
  SetSpriteAnimationIndex();
@@ -71,14 +70,14 @@ ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
     ConstructImageBuffer(&scene->canvas);
     ConstructTilemap(scene->frameTilemap);
     ConstructPaletteResource(&scene->palette);
-    ConstructMenuControlBaseB(&scene->titleList);
-    ConstructArrayElements(&scene->titleSprite, 1, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->buttonList);
-    ConstructArrayElements(scene->buttons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructWidget_02012898);
+    ConstructDisplayContainerB(&scene->titleList);
+    ConstructArrayElements(&scene->titleSprite, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&scene->buttonList);
+    ConstructArrayElements(scene->buttons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
     ConstructDisplayObjectB(&scene->widget2B20);
     ConstructSpriteB(&scene->pageNumber);
     ConstructSpriteB(&scene->transferCount);
-    ConstructMenuControlBaseB(&scene->list2EC8);
+    ConstructDisplayContainerB(&scene->list2EC8);
     ConstructComicText(&scene->titleText);
     ConstructComicText(&scene->subtitleText);
     ConstructDisplayFade(&scene->fade);
@@ -86,8 +85,8 @@ ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
     InitSoundHandle(scene->sound);
     scene->sprites.files[0] = 0;
     scene->sprites.files[1] = 0;
-    scene->sprites.palette = 0;
-    scene->sprites.characters = 0;
+    scene->sprites.cells = 0;
+    scene->sprites.animations = 0;
     scene->page = 0;
     scene->jingle = 0;
     scene->comic = 0;
@@ -100,7 +99,7 @@ ComicPlayer *ConstructComicPlayer(ComicPlayer *scene) {
  * comic again from the title page, deactivates the back button and locks
  * the scene control's input. */
 void PressComicReplayButton(ComicPlayer *scene, MenuSprite *button) {
-    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     RestartComic(scene, button);
     SetMotionReverse(&scene->buttons[0], 0);
     scene->base.control.flags = (unsigned char) (scene->base.control.flags | SCENE_CONTROL_LOCKED);

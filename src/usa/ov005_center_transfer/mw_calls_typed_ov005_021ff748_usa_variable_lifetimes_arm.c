@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestTransferChannelItem ov005_021ff748_usa_variable_lifetimes
 #define AssertMpHandleBusy target_02018744

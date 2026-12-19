@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetBgScrollFromControlY ov028_021df478_usa_context
 #define ShowNextComicPageOnA ov028_021df240_usa_context

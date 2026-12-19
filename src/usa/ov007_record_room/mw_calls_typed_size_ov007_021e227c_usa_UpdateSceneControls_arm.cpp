@@ -2,7 +2,7 @@
 #define GrabRecordPositionKnob ov007_021e227c_usa_UpdateSceneControls
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define PlaySoundEffect target_02005ba4
 #define StopRecordVoices target_021e2bb4
 /* NAMES END */
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 gTouchInput[];
 extern SceneCallback gRecordPlayerCallbacks[];
-void ActivateButtonAndPlaySound(void *, void *, int, int, int);
+void ShowButtonStateAndPlaySound(void *, void *, int, int, int);
 unsigned short *GetTouchPosition(void *);
 void PlaySoundEffect(void *, int);
 void StopRecordVoices(RecordPlayer *);
@@ -21,7 +21,7 @@ void StopRecordVoices(RecordPlayer *);
  * (RECORD_CB_DRAG_POSITION every frame, RECORD_CB_RELEASE_POSITION on
  * release). It ends the gap before a record and stops the voices. */
 extern "C" void GrabRecordPositionKnob(RecordPlayer *player, RecordSprite *knob) {
-  ActivateButtonAndPlaySound(player, knob, 0, 1, 0);
+  ShowButtonStateAndPlaySound(player, knob, 0, 1, 0);
   RECORD_SET_CALLBACK(knob->release, RECORD_CB_RELEASE_POSITION);
   RECORD_SET_CALLBACK(knob->step, RECORD_CB_DRAG_POSITION);
   player->touchX = GetTouchPosition(gTouchInput)[0];

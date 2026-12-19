@@ -1,15 +1,14 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayoutTitleScreen ov000_021e16cc_usa_title_layout
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define QueueCanvasToVram target_01ff87cc
-#define SetSceneLayerParams target_02008ddc
+#define SetTilemapFormatAndSize target_02008ddc
 #define FillTilemapRange target_02008e20
 #define LoadTitlePalette target_021e1d7c
 #define gSubBg1 target_021a0b34
 #define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteFileToBuffer target_02007a6c
 #define CopyTilemapRectangle target_0200906c
 #define SetTitleBrightnessDark target_021e1208
@@ -21,15 +20,13 @@ typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
 
 /* data_ov000_021e2f9c: the palette files. */
-extern M2C_UNK *target_021e2f9c[];
-extern "C" s32 GetSpriteShapeSizeIndex(s32);
-extern "C" u32 LoadPaletteFileToBuffer(void *, M2C_UNK *, s32, s32, u32);
+extern s32 *target_021e2f9c[];
+extern "C" s32 GetPaletteIndexForTarget(s32);
+extern "C" u32 LoadPaletteFileToBuffer(void *, s32 *, s32, s32, u32);
 extern "C" void QueueCanvasToVram(void *, s32, s32);
-extern "C" void SetSceneLayerParams(void *, s16, s32);
+extern "C" void SetTilemapFormatAndSize(void *, s16, s32);
 extern "C" void FillTilemapRange(void *, u16);
 extern "C" void CopyTilemapRectangle(void *, s32, s32, u32, u32, void *, s32, s32);
 extern "C" void SetControlVisibility(void *, s32);
@@ -79,14 +76,14 @@ extern "C" void LayoutTitleScreen(TitleScreen *title) {
     SCREEN_WORD(SCREEN_MAIN, 0x68) = 0;
     gScreens[SCREEN_SUB].unknown14 = 1;
     SCREEN_WORD(SCREEN_SUB, 0x24) = 1;
-    SetSceneLayerParams(&gSubBg0, 3, 0);
+    SetTilemapFormatAndSize(&gSubBg0, 3, 0);
     FillTilemapRange(&gSubBg0, 0U);
-    SetSceneLayerParams(&gSubBg1, 3, 0);
+    SetTilemapFormatAndSize(&gSubBg1, 3, 0);
     FillTilemapRange(&gSubBg1, 0U);
     LoadTitlePalette(title, GRAPHICS_MAIN_ENGINE | GRAPHICS_BG, TITLE_PALETTE_MAIN);
     QueueCanvasToVram(MAIN_BG1_IMAGE(title), GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 1, 0);
     LoadTitlePalette(title, GRAPHICS_SUB_ENGINE | GRAPHICS_BG, TITLE_PALETTE_SUB);
-    LoadPaletteFileToBuffer(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_SUB_ENGINE | GRAPHICS_BG)],
+    LoadPaletteFileToBuffer(&gPalettes[GetPaletteIndexForTarget(GRAPHICS_SUB_ENGINE | GRAPHICS_BG)],
                              target_021e2f9c[TITLE_PALETTE_MAIN], 0, 0, 0x40U);
     QueueCanvasToVram(&title->images[TITLE_IMAGE_SUB_BG1], GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 1, 0);
     CopyTilemapRectangle(&gSubBg1, 0, 0, 0x20U, 0x18U, &title->tilemaps[TITLE_TILEMAP_SUB_BG1], 0, 0x18);
@@ -107,7 +104,7 @@ extern "C" void LayoutTitleScreen(TitleScreen *title) {
     SetControlVisibility(&title->actors[31], 1);
     SetControlVisibility(&title->actors[32], 1);
     ((TitleSprite *)&title->actors[28])->position(0x78000);
-    title->actors[29].attributes = (u16) (title->actors[29].attributes & ~SCENE_SPRITE_PRIORITY_MASK);
+    title->actors[29].attributes &= ~SCENE_SPRITE_PRIORITY_MASK;
     title->rowScroll = 0;
     title->unknown9824 = 0;
     title->unknown9828 = 0;

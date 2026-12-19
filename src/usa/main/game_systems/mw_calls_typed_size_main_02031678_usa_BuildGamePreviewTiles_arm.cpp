@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BuildGamePreviewTiles main_02031678_usa_BuildGamePreviewTiles
-#define Alloc target_02002840
+#define OperatorNew target_02002840
 #define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
 #define ResetMicrogameRuntime target_01ff9ccc
 #define DecodeMicrogameRulesAndInitializeObjects target_01ff9e48
@@ -19,7 +19,7 @@
 // `scale` (proposed DrawMicrogameThumbnail).
 #define DrawMicrogameThumbnail target_0202c934
 extern "C" {
-MicrogameRuntime *Alloc(unsigned),
+MicrogameRuntime *OperatorNew(unsigned),
     *ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *);
 void ResetMicrogameRuntime(MicrogameRuntime *, int seed),
     DecodeMicrogameRulesAndInitializeObjects(MicrogameRuntime *),
@@ -35,7 +35,7 @@ void ResetMicrogameRuntime(MicrogameRuntime *, int seed),
 // temporary runtime, seeded from the header, draws it at half size into a
 // 12 x 8-tile canvas and copies the pixels into the game.
 extern "C" void BuildGamePreviewTiles(u8 *game) {
-  MicrogameRuntime *preview = Alloc(sizeof(MicrogameRuntime));
+  MicrogameRuntime *preview = OperatorNew(sizeof(MicrogameRuntime));
   if (preview)
     preview = ConstructMicrogameRuntime_01ff9bc0(preview);
   ResetMicrogameRuntime(preview, ((CreationHeader *)game)->previewSeed);

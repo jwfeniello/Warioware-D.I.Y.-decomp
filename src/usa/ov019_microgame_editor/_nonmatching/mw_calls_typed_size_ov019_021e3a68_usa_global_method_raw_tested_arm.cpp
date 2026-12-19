@@ -1,21 +1,22 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OpenEditorObjectOrder ov019_021e3a68_usa_global_method_raw
 #define SetControlVisibility target_0200ea20
 #define SetMotionReverse target_0200ee2c
-#define SetControlPositionAndRefresh target_0200ef44
+#define gMicrogameEditorCallbacks target_0220b5e0
+#define PlaceDisplayObject target_0200ef44
 #define CountActiveMicrogameObjects target_020313b4
 #define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
 #define IsObjectRuleSlotUsed target_02030a34
 #define GetObjectName target_02030f94
-#define GetMicrogameObjectSlotOrder target_02031618
+#define GetObjectInOrder target_02031618
 #define gSaveWriteRecord target_021cb850
 #define InitCanvasSurface target_01ff82f0
 #define RestartMicrogameRuntime target_01ff9d5c
-#define MoveControlToControl target_0200ef78
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define PlaceDisplayObjectAt target_0200ef78
+#define MoveDisplayObjectTo target_0200f084
 #define PositionObjectSpriteOverlays target_02033068
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowPromptTextFromRecord target_02037d3c
 #define ResetEditorIdleTimer target_02039d3c
 #define PositionObjectSelectionCursor target_021e9ab0
@@ -34,20 +35,20 @@ typedef signed char s8;
 extern "C" s32 IsObjectRuleSlotUsed(...);
 extern "C" s32 GetObjectName(...);
 extern "C" s32 CountActiveMicrogameObjects(...);
-extern "C" s8 GetMicrogameObjectSlotOrder(...);
+extern "C" s8 GetObjectInOrder(...);
 extern "C" u8 gScreens[];
 extern "C" u8 gSaveWriteRecord[];
-extern "C" u8 target_0220b5e0[];
+extern "C" u8 gMicrogameEditorCallbacks[];
 extern "C" void InitCanvasSurface(...);
 extern "C" void RestartMicrogameRuntime(...);
 extern "C" void SetSpriteAnimationIndex(...);
 extern "C" void SetControlVisibility(...);
 extern "C" void SetMotionReverse(...);
-extern "C" void SetControlPositionAndRefresh(...);
-extern "C" void MoveControlToControl(...);
-extern "C" void MoveWidgetToAbsolutePositionAlt(...);
+extern "C" void PlaceDisplayObject(...);
+extern "C" void PlaceDisplayObjectAt(...);
+extern "C" void MoveDisplayObjectTo(...);
 extern "C" void PositionObjectSpriteOverlays(...);
-extern "C" void ActivateButtonAndPlaySound(...);
+extern "C" void ShowButtonStateAndPlaySound(...);
 extern "C" void ShowPromptTextFromRecord(...);
 extern "C" void ResetEditorIdleTimer(...);
 extern "C" void PositionObjectSelectionCursor(...);
@@ -64,19 +65,19 @@ struct Object_021a0b0c {
 };
 extern "C" Object_021a0b0c target_021a0b0c;
 #define LIST (*(u32 **)gSaveWriteRecord)
-extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
+extern "C" void OpenEditorObjectOrder(u8 *a0, u8 *a1)
 {
   int i;
   int n;
   int sel;
   int half;
 
-  ActivateButtonAndPlaySound(a0, a1, 0, 1, 0);
+  ShowButtonStateAndPlaySound(a0, a1, 0, 1, 0);
   a0[0x58] |= 0x80;
   SetControlVisibility(a0 + 0x21678, 0);
-  MoveWidgetToAbsolutePositionAlt(a0 + 0x21678, 0, 0, 8, 4);
-  *(u32 *)(a0 + 0x2172c) = *(u32 *)(target_0220b5e0 + 0xd8);
-  *(s32 *)(a0 + 0x21730) = *(s32 *)(target_0220b5e0 + 0xdc) - 0x70;
+  MoveDisplayObjectTo(a0 + 0x21678, 0, 0, 8, 4);
+  *(u32 *)(a0 + 0x2172c) = *(u32 *)(gMicrogameEditorCallbacks + 0xd8);
+  *(s32 *)(a0 + 0x21730) = *(s32 *)(gMicrogameEditorCallbacks + 0xdc) - 0x70;
   SetControlVisibility(a0 + 0x22f28, 0);
   ShowPromptTextFromRecord(a0, a1, 0);
   SetMotionReverse(a0 + 0x2ac8, 0);
@@ -122,7 +123,7 @@ extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
     a0[i + 0x2b74d] = 0;
   }
   for (i = 0; i < CountActiveMicrogameObjects(LIST); i++) {
-    a0[i + 0x2b74d] = GetMicrogameObjectSlotOrder(LIST, i);
+    a0[i + 0x2b74d] = GetObjectInOrder(LIST, i);
   }
   *(s32 *)(a0 + 0x2b768) = -1;
   n = CountActiveMicrogameObjects(LIST);
@@ -131,8 +132,8 @@ extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
     *(s32 *)(a0 + 0x2b768) = (s8)a0[0x2b74d];
     *(s32 *)(a0 + 0x2b814) = (s8)a0[0x2b74d];
     ShowObjectInfoPanel(a0);
-    PositionEditorPanel_02204278(a0, *(s32 *)(target_0220b5e0 + 0x420),
-                    *(s32 *)(target_0220b5e0 + 0x424) - 0x70);
+    PositionEditorPanel_02204278(a0, *(s32 *)(gMicrogameEditorCallbacks + 0x420),
+                    *(s32 *)(gMicrogameEditorCallbacks + 0x424) - 0x70);
   }
   for (i = 0; i < 0xf; i++) {
     a0[i * 0x170 + 0x21840] = 0xf;
@@ -161,7 +162,7 @@ extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
       } else {
         *fl = (*fl & 0xfff) | 0x2000;
       }
-      SetControlPositionAndRefresh(w, (s16)(k * 0xb + 0x36), (s16)(0x87 - k * 5));
+      PlaceDisplayObject(w, (s16)(k * 0xb + 0x36), (s16)(0x87 - k * 5));
     }
   }
   {
@@ -193,15 +194,15 @@ extern "C" void ov019_021e3a68_usa_global_method_raw(u8 *a0, u8 *a1)
       d = i - sel;
       x = d + 0x5d;
       y = 0x4a - (d + 1) * 0xe;
-      SetControlPositionAndRefresh(qa, x, y);
-      SetControlPositionAndRefresh(qb, x, y);
-      SetControlPositionAndRefresh(qc, (s16)(x - 0x2e), y);
+      PlaceDisplayObject(qa, x, y);
+      PlaceDisplayObject(qb, x, y);
+      PlaceDisplayObject(qc, (s16)(x - 0x2e), y);
       InitCanvasSurface(p4 + id * 0x28, 8, 2);
       DrawObjectLabelText(a0, id, qc, GetObjectName(LIST, id), 0xe);
     }
   }
   a0[0x22e96] = sel + 1;
   PositionObjectSelectionCursor(a0);
-  MoveControlToControl(a0 + 0x22db8, a0 + *(s32 *)(a0 + 0x2b768) * 0x170 + 0x21828);
+  PlaceDisplayObjectAt(a0 + 0x22db8, a0 + *(s32 *)(a0 + 0x2b768) * 0x170 + 0x21828);
   ResetEditorIdleTimer(a0);
 }

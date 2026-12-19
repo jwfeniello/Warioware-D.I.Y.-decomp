@@ -4,7 +4,7 @@
 #define gSaveManagerHigh target_021cad24
 #define ClearMotion target_0200d814
 #define HideBgLayers_021e1984 target_021e1984
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
@@ -21,7 +21,7 @@ extern "C" void HideBgLayers_021e1984(RecordHome *);
  * again (HOME_HANDLER_PLAY_35); clears the busy flag, stops the song where
  * it is and shows the stopped playhead. */
 extern "C" void PauseRecordPlayback(RecordHome *home, RecordHomeSprite *button) {
-  ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 1, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 1, 1, 0);
   {
     SceneCallback onPress = gRecordHomeHandlers[HOME_HANDLER_PLAY_35];
     onPress.adjust -= SCENE_CALLBACK_ADJUST;

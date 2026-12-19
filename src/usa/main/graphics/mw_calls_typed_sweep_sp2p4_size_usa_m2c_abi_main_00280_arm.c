@@ -1,46 +1,43 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadCharacterDataFile main_0200897c_usa_m2c_abi_sweep_sp2p4_natural_s
 #define FreeHeapLocked target_0200274c
-#define FlushCopyGraphicsTiles target_020086d8
+#define CopyToVram target_020086d8
 #define FindBlockCHARAndInit target_020884bc
 #define MI_UncompressLZ8 target_02095860
 #define LoadFile target_02001304
 #define AllocWithFlags target_02002730
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/widget.h"
 
-M2C_UNK FreeHeapLocked();
-M2C_UNK FlushCopyGraphicsTiles();
-M2C_UNK FindBlockCHARAndInit();
-M2C_UNK MI_UncompressLZ8();
-u32 * LoadFile();
-u32 * AllocWithFlags();
+void FreeHeapLocked();
+void CopyToVram();
+void FindBlockCHARAndInit();
+void MI_UncompressLZ8();
+unsigned int *LoadFile();
+unsigned int *AllocWithFlags();
 
-void LoadCharacterDataFile(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4, u8 arg5) {
-    void *sp0;
-    u32 *temp_r0;
-    u32 *var_r4;
+/* Loads an NCGR file and copies `size` bytes of its pixels, from
+ * `sourceOffset` on, to the VRAM of `target` at `vramOffset`, at once.
+ * `compressed` nonzero: the file is LZ-compressed (the first word holds the
+ * unpacked size). */
+void LoadCharacterDataFile(int target, int path, int vramOffset, int sourceOffset, int size, unsigned char compressed) {
+    CharFileData *data;
+    unsigned int *unpacked;
+    unsigned int *file;
 
-    var_r4 = LoadFile(arg1, 0);
-    if (arg5 != 0) {
-        temp_r0 = AllocWithFlags((u32) *var_r4 >> 8, 0);
-        MI_UncompressLZ8(var_r4, temp_r0);
-        if (var_r4 != NULL) {
-            FreeHeapLocked(var_r4);
+    file = LoadFile(path, 0);
+    if (compressed != 0) {
+        unpacked = AllocWithFlags(*file >> 8, 0);
+        MI_UncompressLZ8(file, unpacked);
+        if (file != 0) {
+            FreeHeapLocked(file);
         }
-        var_r4 = temp_r0;
+        file = unpacked;
     }
-    sp0 = NULL;
-    FindBlockCHARAndInit(var_r4, &sp0);
-    FlushCopyGraphicsTiles(arg0, M2C_FIELD(sp0, s32 *, 0x14) + arg3, arg2, arg4);
-    if (var_r4 != NULL) {
-        FreeHeapLocked(var_r4);
+    data = 0;
+    FindBlockCHARAndInit(file, &data);
+    CopyToVram(target, (int)data->pixels + sourceOffset, vramOffset, size);
+    if (file != 0) {
+        FreeHeapLocked(file);
     }
 }
-

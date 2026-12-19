@@ -1,74 +1,70 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructShelf main_0203d560_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ConstructSpriteB target_02011758
-#define gNoCallback target_020bfc00
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructArrayElements target_020b5f70
-#define DestructWidget_02012898 target_02012898
+#define gNoCallback target_020bfc00
+#define DestructSprite target_02012898
 #define DestructShelfMedia target_0203d6e4
 #define InitSoundHandle target_02005b54
-#define ConstructMenuControlBase target_0200fe84
+#define ConstructDisplayContainer target_0200fe84
 #define ConstructShelfMedia target_0203d4f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
-typedef struct { u32 word[2]; } Copy2;
-extern M2C_UNK gNoCallback;
-extern M2C_UNK target_020c1d70;
-s32 DestructWidget_02012898(void *);
-s32 DestructShelfMedia(void *);
-void * InitSoundHandle(void *);
-void * ConstructMenuControlBase(void);
-void * ConstructMenuControlBaseB(void *);
-void * ConstructSpriteB(void *);
-void * ConstructShelfMedia(void *);
-void ConstructArrayElements(void *, s32, s32, void *, void *);
+/* Callbacks are copied as two words. */
+typedef struct { unsigned int word[2]; } CallbackWords;
+#define CLEAR_CALLBACK(callback) (*(CallbackWords *)&(callback) = *(const CallbackWords *)&gNoCallback)
+extern int gNoCallback;
+extern int target_020c1d70;        /* CShelf's vtable */
+int DestructSprite(void *);
+int DestructShelfMedia(void *);
+void *InitSoundHandle(void *);
+void *ConstructDisplayContainer(void);
+void *ConstructDisplayContainerB(void *);
+void *ConstructSpriteB(void *);
+void *ConstructShelfMedia(void *);
+void ConstructArrayElements(void *, int count, int size, void *constructor, void *destructor);
 
-void * ConstructShelf(void *arg0) {
-    ConstructMenuControlBase();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c1d70;
-    ConstructArrayElements(arg0 + 0xE8, 0x5B, 0x174, ConstructShelfMedia, DestructShelfMedia);
-    ConstructSpriteB(arg0 + 0x8524);
-    ConstructSpriteB(arg0 + 0x8694);
-    ConstructMenuControlBaseB(arg0 + 0x8804);
-    ConstructMenuControlBaseB(arg0 + 0x88DC);
-    ConstructArrayElements(arg0 + 0x89B4, 8, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(arg0 + 0x9534);
-    ConstructSpriteB(arg0 + 0x96A4);
-    ConstructSpriteB(arg0 + 0x9814);
-    InitSoundHandle(arg0 + 0x99B8);
-    M2C_FIELD(arg0, s32 *, 0xD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xDC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x9984) = 0;
-    M2C_FIELD(arg0, s32 *, 0x9988) = 0;
-    M2C_FIELD(arg0, s32 *, 0x998C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x9990) = -1;
-    M2C_FIELD(arg0, s32 *, 0x9994) = -1;
-    M2C_FIELD(arg0, s32 *, 0x9998) = 0;
-    M2C_FIELD(arg0, s16 *, 0x999C) = 0;
-    M2C_FIELD(arg0, s8 *, 0x999E) = 0;
-    M2C_FIELD(arg0, s8 *, 0x999F) = 1;
-    M2C_FIELD(arg0, s8 *, 0x99A0) = 0;
-    M2C_FIELD(arg0, s8 *, 0x99A1) = 0;
-    M2C_FIELD(arg0, s32 *, 0x99A8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x99AC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x99A4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x99B0) = 0;
-    M2C_FIELD(arg0, s8 *, 0x99B4) = 0;
-    M2C_FIELD(arg0, Copy2 *, 0x99c0) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0x99c8) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0x99d0) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, Copy2 *, 0x99d8) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);
-    M2C_FIELD(arg0, s32 *, 0x99E0) = 0;
-    return arg0;
+/* Builds a shelf (C++ class CShelf): nothing selected, dragging allowed,
+ * the extra slot off. LoadShelf and SetUpShelf do the rest. */
+Shelf *ConstructShelf(Shelf *shelf) {
+    ConstructDisplayContainer();
+    shelf->list.vtable = &target_020c1d70;
+    ConstructArrayElements(shelf->media, SHELF_ITEMS, sizeof(ShelfMedia), ConstructShelfMedia, DestructShelfMedia);
+    ConstructSpriteB(&shelf->slotCursor);
+    ConstructSpriteB(&shelf->originMark);
+    ConstructDisplayContainerB(&shelf->strip);
+    ConstructDisplayContainerB(&shelf->buttonList);
+    ConstructArrayElements(shelf->buttons, SHELF_BUTTONS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructSpriteB(&shelf->sprite9534);
+    ConstructSpriteB(&shelf->extraSlotButton);
+    ConstructSpriteB(&shelf->slotMark);
+    InitSoundHandle(shelf->sound);
+    shelf->cells = 0;
+    shelf->animations = 0;
+    shelf->firstTile = 0;
+    shelf->unknownE4 = 0;
+    shelf->kind = 0;
+    shelf->source = 0;
+    shelf->page = 0;
+    shelf->selected = SHELF_NO_SLOT;
+    shelf->hoverSlot = SHELF_NO_SLOT;
+    shelf->pageCount = 0;
+    shelf->unknown999C = 0;
+    shelf->extraSlotEnabled = 0;
+    shelf->dragEnabled = 1;
+    shelf->unknown99A0 = 0;
+    shelf->unknown99A1 = 0;
+    shelf->dragFrames = 0;
+    shelf->hoverTimer = 0;
+    shelf->unknown99A4 = 0;
+    shelf->hoverButton = 0;
+    shelf->showSlotMark = 0;
+    CLEAR_CALLBACK(shelf->onLoadStart);
+    CLEAR_CALLBACK(shelf->onPageChange);
+    CLEAR_CALLBACK(shelf->onLoaded);
+    CLEAR_CALLBACK(shelf->onDrop);
+    shelf->record = 0;
+    return shelf;
 }
-

@@ -23,7 +23,7 @@
 #define ApplyOamAndFlushImageUploads target_0200ad84
 #define FlushSpriteImageUploads target_0200aeac
 #define ResetOamManagers target_0200afa8
-#define RunSceneLoopStep target_02004e3c
+#define UpdateKeyInput target_02004e3c
 #define CallUpdateChannelState target_0201dc48
 #define UpdateLidState target_020269c0
 #define UpdateTouchSamples target_02005070
@@ -62,7 +62,7 @@ void OS_WaitVBlankIntr(), MI_StopDma(int), ApplyDisplaySettings(void *),
 void *GetTransferContext_020263a8();
 void Transfer_Call02020fe4_020263c8(void *), RunPendingDmaFill(void *), ProcessDmaQueue(void *),
     CopyPalettesToVram(void *), UploadBgLayers(void *), ApplyOamAndFlushImageUploads(void *),
-    FlushSpriteImageUploads(void *), ResetOamManagers(void *), RunSceneLoopStep(void *),
+    FlushSpriteImageUploads(void *), ResetOamManagers(void *), UpdateKeyInput(void *),
     CallUpdateChannelState(void *), UpdateLidState(void *), UpdateTouchSamples(void *),
     UpdateSoundVolumeFade(void *);
 }
@@ -111,7 +111,7 @@ extern "C" void RunSceneLoop(App *app) {
     ApplyOamAndFlushImageUploads(gOamSystem);
     FlushSpriteImageUploads(gOamSystem);
     ResetOamManagers(gOamSystem);
-    RunSceneLoopStep(gKeyInput);
+    UpdateKeyInput(gKeyInput);
     if (gMpMgr)
       CallUpdateChannelState(gMpMgr);
     UpdateLidState(&target_021a2b3c);

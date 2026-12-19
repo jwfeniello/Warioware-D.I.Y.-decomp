@@ -3,8 +3,8 @@
 #define SetControlVisibility target_0200ea20
 #define GetShelfSlotX target_020402fc
 #define GetShelfSlotY target_02040340
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetControlPositionAndRefresh target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
+#define PlaceDisplayObject target_0200ef44
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -16,8 +16,8 @@ void SetControlVisibility(void *control, s32 visible);
 /* The position of slot `column` of `page`: x and y (see menu_ui.h). */
 s32 GetShelfSlotX(Shelf *shelf, s32 column, s32 page);
 s32 GetShelfSlotY(Shelf *shelf, s32 column, s32 page);
-void MoveWidgetToAbsolutePositionAlt(void *control, s32 x, s32 y, s32 frames, s32 curve);
-void SetControlPositionAndRefresh(void *control, s32 x, s32 y);
+void MoveDisplayObjectTo(void *control, s32 x, s32 y, s32 frames, s32 curve);
+void PlaceDisplayObject(void *control, s32 x, s32 y);
 }
 
 /* Moves the slot cursor to `slot`: hidden (with the slot mark) for no slot
@@ -36,9 +36,9 @@ extern "C" void MoveShelfSlotCursor(Shelf *shelf, s32 slot)
     s32 x = GetShelfSlotX(shelf, column, page);
     s32 y = GetShelfSlotY(shelf, column, page);
     if (MENU_CONTROL_BITS(&shelf->slotCursor)->visible) {
-        MoveWidgetToAbsolutePositionAlt(&shelf->slotCursor, x, y, 8, 4);
+        MoveDisplayObjectTo(&shelf->slotCursor, x, y, 8, 4);
     } else {
-        SetControlPositionAndRefresh(&shelf->slotCursor, x, y);
+        PlaceDisplayObject(&shelf->slotCursor, x, y);
     }
     SetControlVisibility(&shelf->slotCursor, 1);
     shelf->slotMark.x = x;

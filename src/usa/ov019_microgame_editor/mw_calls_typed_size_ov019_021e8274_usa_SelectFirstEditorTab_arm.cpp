@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectFirstEditorTab ov019_021e8274_usa_SelectFirstEditorTab
+#define SelectEditorStageTab ov019_021e8274_usa_SelectFirstEditorTab
 #define SetEntryAnimation target_02011960
 #define SetAnimationTotalDuration target_0200ac00
 #define AnimatePromptTextFromTable target_02037cf8
@@ -20,7 +20,7 @@ void AnimatePromptTextFromTable(MicrogameEditor *, void *, int, int), SetEntryAn
  * control 26 selected and 27 not (without a button, probably finishing
  * their image animations at once), refreshes the object toolbar, plays sound 13
  * and resets the idle timer. */
-extern "C" void SelectFirstEditorTab(MicrogameEditor *editor, void *button) {
+extern "C" void SelectEditorStageTab(MicrogameEditor *editor, void *button) {
   if (editor->tab == 0)
     return;
   if (button)

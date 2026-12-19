@@ -14,14 +14,14 @@
 #define gNoCallback target_020bfc00
 #define GetMessageString target_0200c3cc
 #define ShowSlidingEditorControl_022032e4 target_022032e4
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ResetEditorPanelControlVisibility target_021fc9c0
 #define RestartMicrogameRuntime target_01ff9d5c
 #define ShowSetupStagePreview target_02203a44
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define LoadEditorRegionTilemap_021f81ac target_021f81ac
-#define SetObjectAnimationPreviewParams target_02032f98
-#define UpdateEditorObjectAnimationRecord target_02032fd8
+#define SetDisplaySpriteFrame target_02032f98
+#define SetDisplaySpriteStartArt target_02032fd8
 /* NAMES END */
 typedef unsigned char u8;
 #include "generated/member_callback.h"
@@ -36,13 +36,13 @@ int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c
     target_02206510(MicrogameEditor *, int object, int rule, int item);
 void SetControlVisibility(void *, int),
     ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *);
 void RestartMicrogameRuntime(MicrogameRuntime *), ShowSetupStagePreview(MicrogameEditor *),
-    GetSpriteTileOffsetForEngine(u8 *tileGraphic),
+    QueueTileLayerUpload(u8 *tileGraphic),
     LoadEditorRegionTilemap_021f81ac(MicrogameEditor *, int);
-void SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int art, int),
-    UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
+void SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
+    SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
     SetEntryAnimation(EditorControl *, int, int),
     SetEditorObjectPositionClamped(MicrogameEditor *, int x, int y, int sound),
     JumpMotionToEnd(u8 *animation);
@@ -97,12 +97,12 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
   RestartMicrogameRuntime(&editor->runtime);
   if (!refresh && (editor->newRule || editor->actionChanged)) {
     switch (editor->state.current) {
-    case 34:
-    case 44:
+    case EDITOR_GO_START_POINT:
+    case EDITOR_JUMP_POINT:
       editor->areaLeft = editor->runtime.objects[editor->object].x / 4096;
       editor->areaTop = editor->runtime.objects[editor->object].y / 4096;
       break;
-    case 38:
+    case EDITOR_GO_TARGET_POINT:
       switch (ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 8, 2), 0, 1)) {
       case 0:
         editor->areaLeft = editor->runtime.objects[editor->object].x / 4096;
@@ -114,7 +114,7 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
         break;
       }
       break;
-    case 8:
+    case EDITOR_START_POINT:
       editor->areaLeft = AREA_CENTRE_X + OBJECT_START_X(gSaveWriteRecord, editor->object);
       editor->areaTop = AREA_CENTRE_Y + OBJECT_START_Y(gSaveWriteRecord, editor->object);
       break;
@@ -125,26 +125,26 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
     }
   } else {
     switch (editor->state.current) {
-    case 8:
-    case 11:
+    case EDITOR_START_POINT:
+    case EDITOR_START_ATTACH_POINT:
       editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 17, 10);
       editor->areaTop = ReadSignedRuleBits(ACTION(editor), 27, 10);
       break;
-    case 44:
-    case 47:
+    case EDITOR_JUMP_POINT:
+    case EDITOR_JUMP_OBJECT_POINT:
       editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 22, 10);
       editor->areaTop = ReadSignedRuleBits(ACTION(editor), 32, 10);
       break;
-    case 34:
-    case 36:
+    case EDITOR_GO_START_POINT:
+    case EDITOR_GO_START_OBJECT_POINT:
       editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 16, 10);
       editor->areaTop = ReadSignedRuleBits(ACTION(editor), 26, 10);
       break;
-    case 38:
+    case EDITOR_GO_TARGET_POINT:
       editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 38, 10);
       editor->areaTop = ReadSignedRuleBits(ACTION(editor), 48, 10);
       break;
-    case 54:
+    case EDITOR_TARGET_OBJECT_POINT:
       editor->areaLeft = ReadSignedRuleBits(ACTION(editor), 12, 10);
       editor->areaTop = ReadSignedRuleBits(ACTION(editor), 22, 10);
       break;
@@ -158,29 +158,29 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
   int other;
   u8 **const game = &gSaveWriteRecord;
   *(MemberCallbackRecord *)&editor->positionSprite.callback74 = gNoCallback;
-  SetObjectAnimationPreviewParams(sprite, (*game), editor->object, editor->previewArt, 0);
+  SetDisplaySpriteFrame(sprite, (*game), editor->object, editor->previewArt, 0);
   editor->positionSprite.x = x;
   editor->positionSprite.y = y;
   SetControlVisibility(&editor->referenceSprite, 0);
   other = -1;
   switch (editor->state.current) {
-  case 11:
+  case EDITOR_START_ATTACH_POINT:
     other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 13, 4), 0, 14);
     break;
-  case 47:
+  case EDITOR_JUMP_OBJECT_POINT:
     other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 18, 4), 0, 14);
     break;
-  case 36:
+  case EDITOR_GO_START_OBJECT_POINT:
     other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 12, 4), 0, 14);
     break;
-  case 54:
+  case EDITOR_TARGET_OBJECT_POINT:
     other = ClampUnsigned_021e389c(ReadRuleBits(ACTION(editor), 8, 4), 0, 14);
     break;
   }
   SetControlVisibility(&editor->positionControls[1], 0);
   if (other != -1) {
     SetControlVisibility(&editor->referenceSprite, 1);
-    UpdateEditorObjectAnimationRecord(&editor->referenceSprite, (*game), other);
+    SetDisplaySpriteStartArt(&editor->referenceSprite, (*game), other);
     editor->referenceSprite.layer = IsObjectInFrontOf((*game), editor->object, other) ? 2 : 1;
     SetControlVisibility(&editor->positionControls[1], 1);
     SetEntryAnimation(&editor->positionControls[1], 0, GetObjectSize((*game), other));
@@ -201,29 +201,29 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
   ShowSetupStagePreview(editor);
   int title;
   switch (editor->state.current) {
-  case 44:
+  case EDITOR_JUMP_POINT:
     title = 0x140064;
     break;
-  case 47:
+  case EDITOR_JUMP_OBJECT_POINT:
     title = 0x140062;
     break;
-  case 34:
+  case EDITOR_GO_START_POINT:
     title = 0x14006D;
     break;
-  case 36:
+  case EDITOR_GO_START_OBJECT_POINT:
     title = 0x14006C;
     break;
-  case 38:
+  case EDITOR_GO_TARGET_POINT:
     title = 0x140068;
     break;
-  case 54:
+  case EDITOR_TARGET_OBJECT_POINT:
     title = 0x14005E;
     break;
   default:
     title = 0x140095;
     break;
   }
-  DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, title));
+  DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, title));
   ResetEditorPanelControlVisibility(editor);
   ((EnabledBit *)&editor->TOOLBAR(9).inputFlags)->enabled = 1;
   ((EnabledBit *)&editor->TOOLBAR(11).inputFlags)->enabled = 1;
@@ -231,7 +231,7 @@ extern "C" void LoadEditorObjectPosition(MicrogameEditor *editor, int refresh) {
   ((EnabledBit *)&editor->TOOLBAR(12).inputFlags)->enabled = 0;
   JumpMotionToEnd(editor->TOOLBAR(10).animation);
   JumpMotionToEnd(editor->TOOLBAR(12).animation);
-  GetSpriteTileOffsetForEngine(editor->tileGraphics[0]);
+  QueueTileLayerUpload(editor->tileGraphics[0]);
   LoadEditorRegionTilemap_021f81ac(editor, !((VisibleBit *)&editor->referenceSprite.flags)->visible);
   {
     int locked = target_02206510(editor, editor->object, editor->rule, editor->item);

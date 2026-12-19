@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DragRecordDjEffectKnob ov027_021dffec_usa_variable_lifetimes
 #define gTouchInput target_020c97d8

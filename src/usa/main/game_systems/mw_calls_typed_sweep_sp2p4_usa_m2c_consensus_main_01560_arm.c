@@ -1,34 +1,32 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayMicrogameWonSound main_0203411c_usa_m2c_consensus_sweep_sp2p4_byte
 #define PlayMicrogameLostSound main_02034144_usa_m2c_consensus_sweep_sp2p4_byte
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/microgame_engine.h"
 
-void PlaySoundEffect(void *, s32);
+void PlaySoundEffect(void *, int);
 
-void PlayMicrogameWonSound(void *arg0) {
-    s16 temp_r1;
+#define NO_SOUND (-1)
 
-    temp_r1 = M2C_FIELD(arg0, s16 *, 0x1180);
-    if (temp_r1 == -1) {
+/* Display slot 19: the sound of a microgame that is won. */
+void PlayMicrogameWonSound(MicrogameDisplay *display) {
+    short sound;
+
+    sound = display->wonSound;
+    if (sound == NO_SOUND) {
         return;
     }
-    PlaySoundEffect(((void *)arg0) + 0x10D0, (s32) temp_r1);
+    PlaySoundEffect(display->resultPlayer, sound);
 }
 
-void PlayMicrogameLostSound(void *arg0) {
-    s16 temp_r1;
+/* Display slot 20: the sound of a microgame that is lost. */
+void PlayMicrogameLostSound(MicrogameDisplay *display) {
+    short sound;
 
-    temp_r1 = M2C_FIELD(arg0, s16 *, 0x1182);
-    if (temp_r1 == -1) {
+    sound = display->lostSound;
+    if (sound == NO_SOUND) {
         return;
     }
-    PlaySoundEffect(((void *)arg0) + 0x10D0, (s32) temp_r1);
+    PlaySoundEffect(display->resultPlayer, sound);
 }
-

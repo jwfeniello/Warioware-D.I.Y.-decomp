@@ -1,8 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateArrangementPanFigure ov018_021f2be4_usa_switch_mode
 #define SetAnimationIfChanged target_0200aa6c
 #define DynamicCast target_020b6384
+#define gTypeInfoCDisplayObject target_020c0544
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 #define NULL 0
 
-extern s32 target_020c0544; /* DynamicCast type descriptors */
+extern s32 gTypeInfoCDisplayObject; /* DynamicCast type descriptors */
 extern s32 target_020c0588;
 MusicWidget *DynamicCast(MusicWidget *, s32 *, s32 *, s32);
 void SetAnimationIfChanged(u8 *, s32);
@@ -41,7 +41,7 @@ void AnimateArrangementPanFigure(ArrangementScene *scene, MusicWidget *figure) {
 
     object = figure;
     if (figure != NULL) {
-        object = DynamicCast(object, &target_020c0544, &target_020c0588, -1);
+        object = DynamicCast(object, &gTypeInfoCDisplayObject, &target_020c0588, -1);
     }
     x = figure->x;
     /* panPicker[pickerPan].x as byte arithmetic (index times the widget

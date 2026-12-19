@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define AnimateGraphicsFrameDeletion ov017_021ede5c_usa_Function
 #define gGraphicsEditFrame target_021a2c88
 #define gGraphicsEditObject target_021a2bcc
 #define CopyCanvasLayerBuffer target_02012c1c
@@ -11,7 +12,7 @@
 #define PlaySoundEffect target_02005ba4
 #define CopyTilemap target_02008fe0
 #define DrawNumberAlt target_02037ad4
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define RenderPreviousFrameOnionSkin target_021f2aa4
 #define UpdateFrameIndicator target_021f3720
 #define UpdateFrameAddDeleteButtons target_021f37f0
@@ -38,7 +39,7 @@ void CopyTilemap(void *w, int a, int b, u8 *c);
 void DrawNumberAlt(void *w, int x, int y, int v, int s0, int s1);
 void DrawNumber(void *w, int x, int y, int v, int s0, int s1);
 void CopyCanvasLayerBuffer(u8 *dst, u8 *src);
-void GetSpriteTileOffsetForEngine(u8 *p);
+void QueueTileLayerUpload(u8 *p);
 void RenderPreviousFrameOnionSkin(u8 *self);
 void UpdateFrameIndicator(u8 *self);
 void UpdateFrameAddDeleteButtons(u8 *self);
@@ -64,7 +65,7 @@ struct Entry {
 
 #define SND(v) PlaySoundEffect(self + 0x2b64, (v))
 
-extern "C" int ov017_021ede5c_usa_Function(u8 *self, u8 *p)
+extern "C" int AnimateGraphicsFrameDeletion(u8 *self, u8 *p)
 {
     void **gp = (void **)&gSaveWriteRecord;
     s32 v = *(s32 *)(p + 0xc);
@@ -105,7 +106,7 @@ extern "C" int ov017_021ede5c_usa_Function(u8 *self, u8 *p)
             for (j = 0; j < 2; j++)
                 CopyCanvasLayerBuffer(cur + (j << 7), next + (j << 7));
             CopyCanvasLayerBuffer(self + 0x1d440 + (i << 7), cur + (*(s32 *)(self + 0x1dd40) << 7));
-            GetSpriteTileOffsetForEngine(self + 0x1ce04 + i * 12);
+            QueueTileLayerUpload(self + 0x1ce04 + i * 12);
             CopyCanvasLayerBuffer(self + 0x1d6c0 + (i << 7), self + 0x1d6c0 + (k << 7));
         }
         RemoveObjectAnimationFrame(*gp, gGraphicsEditObject, gGraphicsEditAnimation, gGraphicsEditFrame);

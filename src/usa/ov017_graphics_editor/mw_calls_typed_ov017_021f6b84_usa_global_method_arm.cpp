@@ -1,19 +1,18 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructGraphicsEditorPanel_021f6b84 ov017_021f6b84_usa_global_method
 #define DestroyArray target_020b6020_a4
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908_a1
 #define DestructTilemap target_02008c44_a1
 #define DestroySoundHandle target_02005b70_a1
 #define DestructImageBuffer target_01ff81fc_a1
 #define gMessageBank target_021a2760
 #define DestructSceneBase target_0203553c_a2
-#define DestructMenuWidget target_0203aa6c_a1
+#define DestructKeyboard target_0203aa6c_a1
 #define FreeHeapLocked target_0200274c_a1
 #define DestroyMemberAt20 target_0200cd04_a1
-#define DestructTextPanel target_02046c20_a1
-#define DestroySceneObject target_02045da8_a1
+#define DestructEventProc target_02046c20_a1
+#define DestructMask target_02045da8_a1
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -24,22 +23,22 @@ typedef unsigned char u8;
  * destructor) are declared a second time under their plain link name. */
 extern "C" void *target_02012908(...);        /* DestructDisplayContainer */
 extern "C" void *DestructDisplayContainer(GraphicsWidgetList *);
-extern "C" s32 **DestructMenuWidget(void *);
+extern "C" s32 **DestructKeyboard(void *);
 extern "C" s32 FreeHeapLocked(void *);
 extern "C" s32 DestroySoundHandle(GraphicsSound *);
 extern "C" s32 DestroyMemberAt20(void *);
-extern "C" s32 DestructWidget_02012898(...);
-extern "C" s32 target_02012898_a1(GraphicsWidget *); /* DestructWidget_02012898 */
+extern "C" s32 DestructSprite(...);
+extern "C" s32 target_02012898_a1(GraphicsWidget *); /* DestructSprite */
 extern "C" u32 *target_01ff81fc(...);          /* DestructImageBuffer */
 extern "C" u32 *DestructImageBuffer(GraphicsSurface *);
 extern "C" u32 *DestructTilemap(GraphicsImageC *);
-extern "C" u32 *DestructTextPanel(void *);
+extern "C" u32 *DestructEventProc(void *);
 extern "C" u8 target_02205888[]; /* passed to DestructSceneBase */
 extern "C" u8 target_022059f8[]; /* vtable at 0 */
 extern "C" u8 target_02205a58[]; /* vtable of the scene's control at 0x38 */
 extern "C" u8 target_02205ac8[]; /* vtable at 0x1B230 */
 extern "C" void *DestructSceneBase(void *, void *);
-extern "C" void **DestroySceneObject(void *);
+extern "C" void **DestructMask(void *);
 extern "C" void DestroyArray(void *, s32, s32, void *);
 /* The same functions under their plain link names. Not used here: the
  * native port build turns each alias (target_..._aN) into its plain name
@@ -49,11 +48,11 @@ extern "C" void target_020b6020(...);
 extern "C" u32 *target_02008c44(GraphicsImageC *); /* DestructTilemap */
 extern "C" s32 target_02005b70(GraphicsSound *); /* DestroySoundHandle */
 extern "C" void *target_0203553c(void *, void *); /* DestructSceneBase */
-extern "C" s32 **target_0203aa6c(void *); /* DestructMenuWidget */
+extern "C" s32 **target_0203aa6c(void *); /* DestructKeyboard */
 extern "C" s32 target_0200274c(void *); /* FreeHeapLocked */
 extern "C" s32 target_0200cd04(void *); /* DestroyMemberAt20 */
-extern "C" u32 *target_02046c20(void *); /* DestructTextPanel */
-extern "C" void **target_02045da8(void *); /* DestroySceneObject */
+extern "C" u32 *target_02046c20(void *); /* DestructEventProc */
+extern "C" void **target_02045da8(void *); /* DestructMask */
 
 /* The message bank object (021a2760); method_0200c390 unloads a bank. */
 struct Object_021a2760 {
@@ -82,48 +81,48 @@ extern "C" void * DestructGraphicsEditorPanel_021f6b84(GraphicsObjectMenu *menu)
   gMessageBank.method_0200c390((s32)(0x11));
   gMessageBank.method_0200c390((s32)(0xe));
   gMessageBank.method_0200c390((s32)(0xf));
-  DestructMenuWidget(&menu->nameEditor);
-  DestructTextPanel(menu->promptSprite);
+  DestructKeyboard(&menu->nameEditor);
+  DestructEventProc(menu->promptSprite);
   DestroySoundHandle(&menu->fadeSound);
   DestroyMemberAt20(menu->fadeControl + 0x24);
-  DestroySceneObject(menu->textWidget);
+  DestructMask(menu->textWidget);
   target_02012898_a1(&menu->widgetF278);
-  DestroyArray(&menu->sizeIcon, 1, 0x170, DestructWidget_02012898);
+  DestroyArray(&menu->sizeIcon, 1, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->sizeIconList);
-  DestroyArray(menu->frameMarks, 0x10, 0x170, DestructWidget_02012898);
-  DestroyArray(menu->animationPreviewSprites, 4, 0x170, DestructWidget_02012898);
-  DestroyArray(menu->widgetsCDB0, 4, 0x170, DestructWidget_02012898);
-  DestroyArray(menu->widgetsC7F0, 4, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->frameMarks, 0x10, 0x170, DestructSprite);
+  DestroyArray(menu->animationPreviewSprites, 4, 0x170, DestructSprite);
+  DestroyArray(menu->widgetsCDB0, 4, 0x170, DestructSprite);
+  DestroyArray(menu->widgetsC7F0, 4, 0x170, DestructSprite);
   DestroyArray(menu->listsC490, 4, 0xd8, target_02012908);
   DestructDisplayContainer(&menu->listC3B8);
   target_02012898_a1(&menu->previewSpeedIcon);
-  DestroyArray(menu->previewFrameNumbers, 4, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->previewFrameNumbers, 4, 0x170, DestructSprite);
   target_02012898_a1(&menu->widgetBB18);
   target_02012898_a1(&menu->previewSizeIcon);
-  DestroyArray(menu->previewFrameSprites, 4, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->previewFrameSprites, 4, 0x170, DestructSprite);
   DestroyArray(menu->previewFrames, 4, 0xd8, target_02012908);
   DestructDisplayContainer(&menu->previewList);
-  DestroyArray(menu->digits, 4, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->digits, 4, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->digitList);
-  DestroyArray(menu->costWidgets, 4, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->costWidgets, 4, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->costList);
-  DestroyArray(menu->framePanelWidgets, 2, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->framePanelWidgets, 2, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->framePanel);
-  DestroyArray(menu->sourceNameWidgets, 2, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->sourceNameWidgets, 2, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->sourceNameList);
-  DestroyArray(&menu->modeIcon, 1, 0x170, DestructWidget_02012898);
+  DestroyArray(&menu->modeIcon, 1, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->modeIconList);
-  DestroyArray(menu->slideWidgets, 6, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->slideWidgets, 6, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->slidePanel);
-  DestroyArray(menu->resizeWidgets, 3, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->resizeWidgets, 3, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->resizePanel);
-  DestroyArray(menu->sizePickerWidgets, 7, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->sizePickerWidgets, 7, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->sizePickerList);
-  DestroyArray(menu->objectWidgets, 0x10, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->objectWidgets, 0x10, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->objectList);
-  DestroyArray(menu->animationWidgets, 0x22, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->animationWidgets, 0x22, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->animationList);
-  DestroyArray(menu->menuButtons, 10, 0x170, DestructWidget_02012898);
+  DestroyArray(menu->menuButtons, 10, 0x170, DestructSprite);
   DestructDisplayContainer(&menu->menuList);
   DestroySoundHandle(&menu->dragSound);
   DestroySoundHandle(&menu->soundEffects);

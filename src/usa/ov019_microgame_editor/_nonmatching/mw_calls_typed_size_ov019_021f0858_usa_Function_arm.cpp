@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DragEditorAreaSelection ov019_021f0858_usa_Function
 #define gTouchInput target_020c97d8
 #define GetTouchHistoryEntry target_02005950
 #define gKeyInput target_020c975c
@@ -83,7 +84,7 @@ void SetMicrogameObjectPosAndUpdateOthers(Sub *p, s32 idx, s32 x, s32 y);
 void SubmitMicrogameObjectPosition(Sub *p, s32 idx, s32 v, s32 z);
 void ResetEditorIdleTimer(Self *self);
 
-void ov019_021f0858_usa_Function(Self *self, Obj *obj)
+void DragEditorAreaSelection(Self *self, Obj *obj)
 {
     if (!obj->visible || self->enabled == 0)
         return;

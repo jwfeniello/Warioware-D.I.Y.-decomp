@@ -3,8 +3,8 @@
 /* NAMES END */
 #include "wwdiy/save.h"
 
-#define GetSaveGroupEntry target_0202a448
-extern "C" int GetSaveGroupEntry(SaveRecord *, int kind, int i);  // extraSlots[i], 0 unless kind 0
+#define GetJobSlotEntry target_0202a448
+extern "C" int GetJobSlotEntry(SaveRecord *, int kind, int i);  // extraSlots[i], 0 unless kind 0
 
 // Note: retail evaluates `entry` twice, so this stays a macro.
 #define HOLDS(entry, id) (((entry) & SLOT_FLAGS) == 0 && (id) == SLOT_ID(entry))
@@ -21,7 +21,7 @@ extern "C" int FindUnusedGroupId(SaveRecord *save, int kind) {
       if (HOLDS(save->groupSlots[kind][i], id))
         goto inUse;
     for (int i = 0; i < 30; ++i)
-      if (HOLDS(GetSaveGroupEntry(save, kind, i), id))
+      if (HOLDS(GetJobSlotEntry(save, kind, i), id))
         goto inUse;
     for (int i = 0; i < 3; ++i)
       if (HOLDS(save->smallSlots[kind][i], id))

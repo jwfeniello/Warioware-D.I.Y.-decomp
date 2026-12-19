@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferControlCallback_021e5400 ov005_021e5400_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define SetTransferControlCallback_021e5c5c ov005_021e5c5c_usa_m2c_stackargs_objects_sweep_sp2p4_args

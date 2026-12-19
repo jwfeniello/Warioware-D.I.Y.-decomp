@@ -2,7 +2,7 @@
 #define RefreshEditorObjectToolbar ov019_021fd5b0_usa_RefreshEditorObjectToolbar
 #define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define IsEditedGameComplete target_02206b60
 #define gNoCallback target_020bfc00
 #define RebuildEditorObjectDrawList target_021fcaf0
@@ -13,12 +13,13 @@
 #define IsObjectRulesLocked target_02206430
 #define IsRuleItemLocked target_02206510
 #define IsNewRuleLocked target_022063dc
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gSaveManagerHigh target_021cad24
 #define gEditLock target_021a2c24
 #define SetEditorInputMode1 target_022043bc
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define PlayMotionWithCallback target_0200ee5c
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define LoadEditorTabBackground target_021f77f8
 #define InitStageDisplaySprites target_021f8960
 #define UpdateChosenObjectMarker target_021f89e4
@@ -32,13 +33,13 @@ typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 }
 /* Callback `i` of the editor's table, made a member of the scene control
  * at 0x38 (this adjustment stored doubled: 112 = 2 x 0x38). */
 static inline MemberCallbackRecord cursorCallback(int i) {
-  MemberCallbackRecord p = target_0220b5e0[i];
+  MemberCallbackRecord p = gMicrogameEditorCallbacks[i];
   p.encodedThisAdjustment -= 112;
   return p;
 }
@@ -48,12 +49,12 @@ extern u8 gSaveManagerHigh[];
 extern int gEditLock;  /* edit permission (EDIT_SESSION_LESSON in a lesson) */
 void SetEditorInputMode1(MicrogameEditor *), RebuildEditorObjectDrawList(MicrogameEditor *),
     ShowObjectInfoPanel(MicrogameEditor *),
-    MoveWidgetToAbsolutePositionAlt(EditorPanel *, int x, int y, int, int),
+    MoveDisplayObjectTo(EditorPanel *, int x, int y, int, int),
     PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord onFinish),
-    CloseControlIfOpen(void *), SetControlVisibility(void *, int),
+    JumpObjectMotionForward(void *), SetControlVisibility(void *, int),
     SetMotionReverse(void *, int), SetEntryAnimation(EditorControl *, int, int),
-    GetSpriteTileOffsetForEngine(u8 *tileGraphic),
+    QueueTileLayerUpload(u8 *tileGraphic),
     LoadEditorTabBackground(MicrogameEditor *, int), InitStageDisplaySprites(MicrogameEditor *),
     UpdateChosenObjectMarker(MicrogameEditor *),
     UpdateObjectSelectorButtons(MicrogameEditor *, int, int, int, int, int, int),
@@ -110,19 +111,19 @@ extern "C" void RefreshEditorObjectToolbar(MicrogameEditor *editor, int reset,
     if (refresh)
       ShowObjectInfoPanel(editor);
   } else {
-    MoveWidgetToAbsolutePositionAlt(&editor->objectInfoPanel, 256, GetEditorToolbarOffset(editor), 8, 4);
+    MoveDisplayObjectTo(&editor->objectInfoPanel, 256, GetEditorToolbarOffset(editor), 8, 4);
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
   }
   if (refresh) {
     PositionEditorPanel_02204278(editor, cursorCallback(CLOSE_SETUP_CALLBACK));
-    CloseControlIfOpen(&editor->previewPanel);
+    JumpObjectMotionForward(&editor->previewPanel);
   }
   if (!selected)
     PositionEditorPanel_02204278(editor, gNoCallback);
   SetMotionReverse(&editor->TOOLBAR(0), !selected);
   SetMotionReverse(&editor->TOOLBAR(1), !selected);
   SetEntryAnimation(&editor->TOOLBAR(1), IsEditedGameComplete(editor), 0);
-  CloseControlIfOpen(&editor->TOOLBAR(2));
+  JumpObjectMotionForward(&editor->TOOLBAR(2));
   SetMotionReverse(&editor->TOOLBAR(3), selected && !empty);
   SetMotionReverse(&editor->TOOLBAR(4), !selected && CountActiveMicrogameObjects(EDITED_GAME) >= 1);
   SetMotionReverse(&editor->TOOLBAR(5), !selected && CountActiveMicrogameObjects(EDITED_GAME) >= 2);
@@ -155,16 +156,16 @@ extern "C" void RefreshEditorObjectToolbar(MicrogameEditor *editor, int reset,
     SetMotionReverse(&editor->TOOLBAR(8), selected && empty && !IsNewRuleLocked(editor));
     SetMotionReverse(&editor->TOOLBAR(19), selected && !empty && !IsNewRuleLocked(editor));
   }
-  CloseControlIfOpen(&editor->TOOLBAR(28));
-  CloseControlIfOpen(&editor->TOOLBAR(29));
+  JumpObjectMotionForward(&editor->TOOLBAR(28));
+  JumpObjectMotionForward(&editor->TOOLBAR(29));
   SetMotionReverse(&editor->panel55E8, !selected);
   SetMotionReverse(&editor->panel63B0, !selected);
   if (selected && !empty)
     SetEntryAnimation(&editor->TOOLBAR(19), 0,
                       IsMicrogameObjectInUse(EDITED_GAME, editor->chosenObject) ? 2 : 0);
   if (selected)
-    CloseControlIfOpen(&editor->TOOLBAR(9));
-  GetSpriteTileOffsetForEngine(editor->tileGraphics[0]);
+    JumpObjectMotionForward(&editor->TOOLBAR(9));
+  QueueTileLayerUpload(editor->tileGraphics[0]);
   LoadEditorTabBackground(editor, !selected);
   InitStageDisplaySprites(editor);
   UpdateChosenObjectMarker(editor);

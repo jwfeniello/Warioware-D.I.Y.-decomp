@@ -2,16 +2,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructShipScreen ov016_021de4e0_usa_m2c_stackargs_control_sweep_sp2p4_init_chain_54
 #define ConstructArrayElements target_020b5f70
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructSpriteB target_02011758
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTilemap target_02008c18
 #define ConstructDisplayObjectB target_0200dcd0
 #define DestructTilemap target_02008c44
 #define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
-#define ConstructPromptSprite target_02039e10
+#define ConstructSavingWindow target_02039e10
 #define ConstructKeyboard target_0203a888
 #define ConstructCaseBase target_02040814
 #define ConstructEventProc target_02046ad8
@@ -33,13 +33,13 @@ extern M2C_UNK target_021e55fc;
 extern M2C_UNK target_021e5a5c;
 extern M2C_UNK target_021e5abc;
 extern M2C_UNK target_021e5b2c;
-s32 DestructWidget_02012898(void *);
+s32 DestructSprite(void *);
 void * DestructTilemap(void *);
-void * ConstructMenuControlBaseB(void *);
+void * ConstructDisplayContainerB(void *);
 void * ConstructSpriteB(void *);
 void * ConstructDisplayFade(void *);
 void * ConstructSceneBase(void *, void *);
-void * ConstructPromptSprite(void *);
+void * ConstructSavingWindow(void *);
 void * ConstructKeyboard(void *);
 void * ConstructCaseBase(void *);
 void * ConstructEventProc(void *);
@@ -68,44 +68,44 @@ void * ConstructShipScreen(void *ship) {
     destruct = DestructTilemap;
     ConstructArrayElements(ship + SHIP_OFFSET(tilemaps), SHIP_TILEMAPS, sizeof(BgLayer), ConstructTilemap, destruct);
     ConstructTilemap(ship + SHIP_OFFSET(windowTilemap));
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(colorList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(colorList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(colors), SHIP_COLOR_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(shapeList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(shapeList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(shapes), SHIP_SHAPE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(logoList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(logoList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(logos), SHIP_LOGO_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(lockList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(lockList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(locks), SHIP_LOCK_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(navList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(navList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(navButtons), SHIP_NAV_BUTTONS, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(previewList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(previewList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(preview), SHIP_PREVIEW_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(finaleList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(finaleList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(finale), SHIP_FINALE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(conveyorList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(conveyorList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(conveyor), SHIP_CONVEYOR_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(list8A58));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(list8A58));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(sprite8B30), 1, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(truckList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(truckList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(truck), SHIP_TRUCK_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructDisplayObjectB(ship + SHIP_OFFSET(timer));
-    ConstructMenuControlBaseB(ship + SHIP_OFFSET(savedList));
-    destruct = DestructWidget_02012898;
+    ConstructDisplayContainerB(ship + SHIP_OFFSET(savedList));
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(saved), SHIP_SAVED_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
     ConstructCaseBase(ship + SHIP_OFFSET(packageCase));
-    destruct = DestructWidget_02012898;
+    destruct = DestructSprite;
     ConstructArrayElements(ship + SHIP_OFFSET(caseSprites), SHIP_CASE_SPRITES, SHIP_SPRITE_SIZE, ConstructSpriteB, destruct);
-    ConstructPromptSprite(ship + SHIP_OFFSET(savingWindow));
+    ConstructSavingWindow(ship + SHIP_OFFSET(savingWindow));
     ConstructDisplayFade(ship + SHIP_OFFSET(fade));
     ConstructEventProc(ship + SHIP_OFFSET(scriptPanel));
     ConstructKeyboard(ship + SHIP_OFFSET(keyboard));

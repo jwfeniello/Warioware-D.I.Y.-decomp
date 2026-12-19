@@ -7,7 +7,7 @@
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
 #define SetMenuSecondaryActionButtons target_021e9fe4
-#define ResetMenuPanelLayout target_0204263c
+#define HideCase target_0204263c
 #define GetRankingEntry target_021eb42c
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -19,7 +19,7 @@ extern MemberCallbackRecord gNoCallback;
 extern int gShopShelfPage, gShopEntryTab, gShopSlot;
 void SetEntryAnimation(MenuSprite *, int, int), target_021e471c(ShopScene *, SceneList *),
     SetMenuSecondaryActionButtons(ShopScene *, int, int, MemberCallbackRecord),
-    ResetMenuPanelLayout(ShopCase *), StartStatRowsDelay(ShopScene *),
+    HideCase(ShopCase *), StartStatRowsDelay(ShopScene *),
     SetSelectedEntryPanelCallback(ShopScene *, int), SetMotionReverse(MenuSprite *, int),
     SetControlVisibility(MenuSprite *, int);
 ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
@@ -27,7 +27,7 @@ ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
 
 /* Redraws the sales ranking's tabs and the entry under the cursor: the list
  * tabs (tabSprites[0]-[2]) and period tabs ([3]-[5]) are shown unselected
- * except gShopShelfPage's and gShopEntryTab's; func_ov002_021e471c runs on
+ * except gShopShelfPage's and gShopEntryTab's; LoadItemUnderRankingCursor runs on
  * the tab list; flags bits 2 and 3 are cleared and panelDelay set to 20.
  * When rank gShopSlot holds an entry its index becomes shownEntry, the item
  * panel is reset and opened (SetSelectedEntryPanelCallback(1) when flags
@@ -52,7 +52,7 @@ extern "C" void RefreshRankingTabs(ShopScene *scene, int animate) {
   ShopRankEntry *entry = GetRankingEntry(scene, gShopShelfPage, gShopEntryTab, gShopSlot);
   if (entry && entry->index != -1) {
     scene->shownEntry = entry->index;
-    ResetMenuPanelLayout(&scene->itemPanel);
+    HideCase(&scene->itemPanel);
     if (!SHOP_FLAG_BITS(scene)->statsShown)
       StartStatRowsDelay(scene);
     else

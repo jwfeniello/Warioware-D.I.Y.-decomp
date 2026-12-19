@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AbortProgram main_020a78d0_usa_context
 #define RunExitHandlersThenExit target_020a79c8

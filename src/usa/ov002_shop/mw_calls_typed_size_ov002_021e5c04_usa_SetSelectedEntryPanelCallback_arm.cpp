@@ -17,7 +17,7 @@ void SetControlVisibility(ShopCase *, int), SlideCaseOut(ShopCase *),
 }
 
 /* Starts the item panel's SlideCaseOut (called by
- * func_ov002_021e381c, 0x021e832c, ConfigureRecordMenuActions and
+ * CloseSalesRanking, 0x021e832c, ConfigureRecordMenuActions and
  * ActivateSelectedMenuEntry): clears the panel list's step and done, shows the item panel and starts
  * the animation, whose callback is InitControlAndSetCallback6574
  * (SHOP_STEP_START_STAT_DELAY: the stat rows follow after a delay) when

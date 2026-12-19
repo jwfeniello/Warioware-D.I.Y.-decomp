@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTitleBrightnessDark ov000_021e1208_usa_m2c
 #define CallFreeTitleSceneResources ov000_021e0854_usa_m2c

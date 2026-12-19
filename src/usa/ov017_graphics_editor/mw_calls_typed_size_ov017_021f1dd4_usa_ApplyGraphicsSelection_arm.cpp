@@ -9,7 +9,7 @@
 #define SetPromptTextFromTable target_02037cb4
 #define UpdateUndoButton target_021f3434
 #define BlitCanvasBrush target_0201308c
-#define SetWidgetPositionX target_0200f5e0
+#define SetSlideInFromRight target_0200f5e0
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned char u8;
@@ -24,7 +24,7 @@ u8 *GetMessageString(u8 *, int);
 void SetPromptTextImmediate(GraphicsEditor *, u8 *), SetPromptTextFromTable(GraphicsEditor *, GraphicsButton *, int),
     UpdateUndoButton(GraphicsEditor *), RestoreGraphicsSelectionLayers(GraphicsEditor *),
     SwapGraphicsEditorBuffers(GraphicsEditor *), BlitCanvasBrush(GraphicsCanvas *, int, int),
-    SetWidgetPositionX(GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int);
+    SetSlideInFromRight(GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int);
 }
 static inline int minCoordinate(int a, int b) { return a <= b ? a : b; }
 
@@ -61,7 +61,7 @@ extern "C" void ApplyGraphicsSelection(GraphicsEditor *editor) {
   editor->buttons[8].active = 0;
   editor->buttons[9].active = 0;
   editor->buttons[10].active = 0;
-  SetWidgetPositionX(&editor->buttons[25], 32);
+  SetSlideInFromRight(&editor->buttons[25], 32);
   editor->buttons[25].active = 1;
   editor->toolStep = GRAPHICS_STEP_SELECTION_DONE;
   PlaySoundEffect(&editor->soundEffects, 8);

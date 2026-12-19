@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowFramePreviewPage ov019_02203dd0_usa_ActivateEditorPanel
 #define SetControlVisibility target_0200ea20
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gNoCallback target_020bfc00
-#define SetEditorListControlsVisibility target_02034430
+#define SetMicrogameObjectsVisible target_02034430
 #define PositionEditorPanel_02204164 target_02204164
 #define RefreshAnimationFrameControls target_021f9654
 #define LoadEditorPanelBackground target_021f7abc
@@ -11,10 +12,10 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void SetControlVisibility(EditorPanel *, int visible),
-    SetEditorListControlsVisibility(EditorDisplay *, int visible),
+    SetMicrogameObjectsVisible(EditorDisplay *, int visible),
     PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
 void RefreshAnimationFrameControls(MicrogameEditor *);
 void LoadEditorPanelBackground(MicrogameEditor *);
@@ -29,7 +30,7 @@ void LoadEditorPanelBackground(MicrogameEditor *);
  * refreshes the frame controls, slides previewPanel to y 0 with onUpdate
  * callback 33 and loads the page background. */
 extern "C" void ShowFramePreviewPage(MicrogameEditor *editor) {
-  SetEditorListControlsVisibility(&editor->ruleDisplay, 0);
+  SetMicrogameObjectsVisible(&editor->ruleDisplay, 0);
   SetControlVisibility(&editor->panelF370, 0);
   SetControlVisibility(&editor->panelF7E8, 0);
   SetControlVisibility(&editor->panelFE28, 1);
@@ -39,8 +40,8 @@ extern "C" void ShowFramePreviewPage(MicrogameEditor *editor) {
   PositionEditorPanel_02204164(editor, gNoCallback);
   {
     MemberCallbackRecord p = {
-        target_0220b5e0[FRAME_PAGE_UPDATE_CALLBACK].functionAddress,
-        target_0220b5e0[FRAME_PAGE_UPDATE_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
+        gMicrogameEditorCallbacks[FRAME_PAGE_UPDATE_CALLBACK].functionAddress,
+        gMicrogameEditorCallbacks[FRAME_PAGE_UPDATE_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
     *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = p;
   }
   SetControlVisibility(&editor->previewPanel, 1);

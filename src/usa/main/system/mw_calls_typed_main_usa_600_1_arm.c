@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadSceneOverlaysAndInit main_020273f0_usa_typed
-#define ClearTileCellAndUpdate main_02028b6c_usa_typed
-#define ResetTileRowAndPointer main_0202b428_usa_typed
+#define ClearShelfSlot main_02028b6c_usa_typed
+#define ReserveExtraShelfSlot main_0202b428_usa_typed
 #define LoadSceneOverlays target_02027794
 #define DoNothing_021e0bb8 target_021e0bb8
 #define ClearGameSlotTables target_02028b90
@@ -24,7 +23,7 @@ int  LoadSceneOverlaysAndInit(int a1, int a2)
   return result;
 }
 
-void  ClearTileCellAndUpdate(int a1, int a2, int a3)
+void  ClearShelfSlot(int a1, int a2, int a3)
 {
   int v3; 
 
@@ -33,7 +32,7 @@ void  ClearTileCellAndUpdate(int a1, int a2, int a3)
   ClearGameSlotTables(a1, a2, a3, v3);
 }
 
-void  ResetTileRowAndPointer(int a1, int a2)
+void  ReserveExtraShelfSlot(int a1, int a2)
 {
   *(u16 *)(a1 + 182 * a2 + 1940) = -8192;
   *(u32 *)(a1 + 166700) = a1 + 77824;

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetStaffRollPaused ov011_021e3190_usa_recovered_types
 #define SetControlVisibility target_0200ea20
@@ -7,7 +6,7 @@
 #define gPalettes target_021a0a6c
 #define gMusicHandle target_0219f0f0
 #define PlaySoundEffect target_02005ba4
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 
@@ -20,7 +19,7 @@ extern unsigned char gLid[];
 #define INPUT_FLAGS_5 5
 #define INPUT_FLAG_5_BIT6 0x40
 extern void PlaySoundEffect();
-extern void PlaySoundEffectAlt();
+extern void StopSoundEffect();
 extern void SetControlVisibility();
 extern void target_0208c2dc();
 
@@ -61,7 +60,7 @@ void SetStaffRollPaused(StaffRoll *scene, unsigned char paused)
         target_0208c2dc(gMusicHandle, 1);
         PlaySoundEffect(scene->sounds[STAFF_SOUND_EFFECTS], STAFF_SOUND_PAUSE);
         if (scene->touchX != -1) {
-            PlaySoundEffectAlt(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_STOP);
+            StopSoundEffect(scene->sounds[STAFF_SOUND_PEN_HANDLE], STAFF_SOUND_STOP);
             scene->touchX = -1;
             scene->touchY = -1;
         }

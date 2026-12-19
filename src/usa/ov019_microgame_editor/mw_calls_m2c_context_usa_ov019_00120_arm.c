@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetEditorListScrollFromTouchA ov019_021f0c5c_usa_context
 #define SetEditorListScrollFromTouchB ov019_021f0ce0_usa_context
@@ -11,7 +10,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
-typedef s32 M2C_UNK;
+typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
 typedef struct TouchPoint {
@@ -19,7 +18,7 @@ typedef struct TouchPoint {
     u16 y;
 } TouchPoint;
 
-extern M2C_UNK gTouchInput;
+extern u8 gTouchInput[];
 extern TouchPoint *GetTouchPosition();
 extern s32 GetEditorRemainingSpace();
 /* The division helper is called by name: the names block maps it to its
@@ -51,7 +50,7 @@ void SetEditorListScrollFromTouchA(MicrogameEditor *editor, EditorControl *bar) 
     maxScroll = GetEditorRemainingSpace(editor);
     offset = bar->top56;
     top = bar->top52;
-    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(&gTouchInput)->y - (top + offset)), editor->scrollTrackLength));
+    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(gTouchInput)->y - (top + offset)), editor->scrollTrackLength));
 }
 
 /* The same code as SetEditorListScrollFromTouchA. */
@@ -75,5 +74,5 @@ void SetEditorListScrollFromTouchB(MicrogameEditor *editor, EditorControl *bar) 
     maxScroll = GetEditorRemainingSpace(editor);
     offset = bar->top56;
     top = bar->top52;
-    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(&gTouchInput)->y - (top + offset)), editor->scrollTrackLength));
+    editor->listScrollTarget = (s32) (editor->scrollDragStart + _s32_div_f(maxScroll * (GetTouchPosition(gTouchInput)->y - (top + offset)), editor->scrollTrackLength));
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComputeChannelMask main_0201c684_usa_m2c_sweep_sp2p4_volatile
 #define DestroyMemberAtE4 main_0201d6b4_usa_m2c_sweep_sp2p4_byte

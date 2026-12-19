@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RequestChannelClose_0201dd94 main_0201dd94_usa_m2c_consensus_sweep_sp2p4_natural
 #define RequestChannelTransition main_0201def8_usa_m2c_consensus_sweep_sp2p4_natural

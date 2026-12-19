@@ -2,7 +2,7 @@
 #define RefreshAvailableMenuControls ov002_021e2d5c_usa_RefreshAvailableMenuControls
 #define SetMotionReverse target_0200ee2c
 #define gSaveManager target_021a2d24
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define RefreshShelfButtons target_021ea33c
 #define gSaveWorkBuffer target_021a5d24
 /* NAMES END */
@@ -15,7 +15,7 @@ struct ShelfFlags {
 extern "C" {
 extern u8 gSaveManager[], gSaveWorkBuffer[];
 extern int gShopOption, gShopEntryMode;
-int IsValidArchiveHeader(u8 *);
+int IsCreationHeaderValid(u8 *);
 void SetMotionReverse(MenuSprite *, int), RefreshShelfButtons(ShopScene *);
 }
 
@@ -30,7 +30,7 @@ extern "C" void RefreshAvailableMenuControls(ShopScene *scene) {
     return;
   scene->flags |= SHOP_FLAG_ITEM_READY | SHOP_FLAG_10;
   u8 *data = gSaveManager + 0x3000; /* SaveManager.workBuffers[0] */
-  if (!data || !IsValidArchiveHeader(data)) {
+  if (!data || !IsCreationHeaderValid(data)) {
     if (!gShopOption) {
       SetMotionReverse(&scene->secondaryActionButtons[1], 1);
       scene->secondaryActionButtons[1].flags &= ~SCENE_CONTROL_LOCKED;

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QueueTransferProfileName ov005_021ff878_usa_cache_types
 #define QueueTransferChannelRequest target_021ff5e0

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetObjectTotalCapacity main_02031188_usa_ast
 #define GetObjectAnimationByte16 target_02031458

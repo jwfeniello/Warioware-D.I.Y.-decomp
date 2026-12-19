@@ -1,22 +1,19 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadMenuBackgroundResources main_02040bd0_usa_m2c
-#define LoadTwoResources target_0200136c
+#define LoadCaseCharacters main_02040bd0_usa_m2c
+#define SetRomDirectory target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
+#define gCaseFiles target_020b803c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- LoadTwoResources();
- LoadCharacterGraphicsFile();
-extern M2C_UNK target_020b803c;
-extern M2C_UNK target_020c20f0;
+void SetRomDirectory();
+void LoadCharacterGraphicsFile();
+extern int gCaseFiles[];      /* the case's files; [4] the characters */
+extern int target_020c20f0;        /* their folder */
+#define CASE_FILE_CHARACTERS 4
 
-void LoadMenuBackgroundResources(void *arg0) {
-    LoadTwoResources(&target_020c20f0);
-    LoadCharacterGraphicsFile(M2C_FIELD(arg0, s32 *, 0xD8), M2C_FIELD(&target_020b803c, s32 *, 0x10), 0, 0);
+/* Loads the characters of the packages to the case's BG layer. */
+void LoadCaseCharacters(CreationCase *box) {
+    SetRomDirectory(&target_020c20f0);
+    LoadCharacterGraphicsFile(box->layer, gCaseFiles[CASE_FILE_CHARACTERS], 0, 0);
 }
-

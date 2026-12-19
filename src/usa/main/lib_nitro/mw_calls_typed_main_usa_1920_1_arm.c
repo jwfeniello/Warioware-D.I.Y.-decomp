@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsReadyAndNotBusy main_020a59b4_usa_typed
 #define SendWmCommand11 main_0209bc68_usa_typed

@@ -1,52 +1,49 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetMakerTabContent ov012_021e5c40_usa_m2c_sweep_dsi12_byte
 #define gSaveManagerHigh target_021cad24
 #define ClearGameBackground target_020302c0
 #define InitGameSongPatterns target_020304f0
-#define ClearRecordFlags25 target_020307c4
+#define ClearGameCommand target_020307c4
 #define DrawGameStartPictures target_021e7014
 #define RefreshMakerArtButtons target_021e8460
 #define QueueCanvasToVram target_01ff87cc
 #define PlaySoundEffect target_02005ba4
 #define ResetAllMicrogameObjects target_02030688
-#define ResetAllMicrogameSlots target_0203075c
+#define ClearAllWinConditions target_0203075c
 #define StopSongPreview target_021e2acc
-#define LoadCreationObjectPreview target_021e7150
+#define ShowMakerTabPreview target_021e7150
 #define DrawCommandText target_021e74ec
 #define DrawCreationModeBackgrounds target_021e787c
 #define RefreshMakerPartButtons target_021e7c8c
-#define ShowCreationModeEntryControl target_021e8370
+#define MoveMakerArtCursor target_021e8370
 #define DrawSongOverviewNotes target_021e8c5c
+#define UpdateSongOverviewMarks target_021e914c
 #define GetSpriteTileNumber target_0200aa84
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/save.h"
 
- QueueCanvasToVram();
- PlaySoundEffect();
- ClearGameBackground();
- InitGameSongPatterns();
- ResetAllMicrogameObjects();
- ResetAllMicrogameSlots();
- ClearRecordFlags25();
- StopSongPreview();
- DrawGameStartPictures();
- LoadCreationObjectPreview();
- DrawCommandText();
- DrawCreationModeBackgrounds();
- RefreshMakerPartButtons();
- ShowCreationModeEntryControl();
- RefreshMakerArtButtons();
- DrawSongOverviewNotes();
- target_021e914c();
-extern M2C_UNK *MAKER_GAME_SYMBOL;
-extern M2C_UNK gSaveManagerHigh;
+s32 QueueCanvasToVram();
+s32 PlaySoundEffect();
+s32 ClearGameBackground();
+s32 InitGameSongPatterns();
+s32 ResetAllMicrogameObjects();
+s32 ClearAllWinConditions();
+s32 ClearGameCommand();
+s32 StopSongPreview();
+s32 DrawGameStartPictures();
+s32 ShowMakerTabPreview();
+s32 DrawCommandText();
+s32 DrawCreationModeBackgrounds();
+s32 RefreshMakerPartButtons();
+s32 MoveMakerArtCursor();
+s32 RefreshMakerArtButtons();
+s32 DrawSongOverviewNotes();
+s32 UpdateSongOverviewMarks();
+extern s32 *MAKER_GAME_SYMBOL;
+extern SaveManagerHigh gSaveManagerHigh;
 extern s32 gMakerAssemblyItem;
 extern s32 gMakerArtItem;
 s32 GetSpriteTileNumber();
@@ -55,7 +52,7 @@ s32 GetSpriteTileNumber();
  * art tab with the background chosen: ClearGameBackground and the
  * start pictures; music tab: stops the preview and resets the song
  * (InitGameSongPatterns); assembly tab, item 0: every object and slot,
- * the start pictures and the preview; item 1: ClearRecordFlags25 and the
+ * the start pictures and the preview; item 1: ClearGameCommand and the
  * command text. Plays MAKER_SOUND_CLEARED. */
 void ResetMakerTabContent(MicrogameMaker *scene) {
     s16 tab;
@@ -64,28 +61,28 @@ void ResetMakerTabContent(MicrogameMaker *scene) {
     switch (tab) {
     case MAKER_TAB_ART:
         if (gMakerArtItem == MAKER_ART_BACKGROUND) {
-            ClearGameBackground(M2C_FIELD(&gSaveManagerHigh, s32 *, MAKER_GAME_OFFSET));
+            ClearGameBackground(gSaveManagerHigh.writeRecord);
             DrawGameStartPictures(scene);
             RefreshMakerArtButtons(scene);
-            ShowCreationModeEntryControl(scene, 0);
+            MoveMakerArtCursor(scene, 0);
         }
         break;
     case MAKER_TAB_MUSIC:
         StopSongPreview(scene, 0);
-        InitGameSongPatterns(M2C_FIELD(&gSaveManagerHigh, s32 *, MAKER_GAME_OFFSET));
+        InitGameSongPatterns(gSaveManagerHigh.writeRecord);
         DrawSongOverviewNotes(scene);
-        target_021e914c(scene);
+        UpdateSongOverviewMarks(scene);
         break;
     case MAKER_TAB_ASSEMBLY:
         if (gMakerAssemblyItem == 0) {
             ResetAllMicrogameObjects(MAKER_GAME_SYMBOL);
-            ResetAllMicrogameSlots(MAKER_GAME_SYMBOL);
+            ClearAllWinConditions(MAKER_GAME_SYMBOL);
             DrawGameStartPictures(scene);
             QueueCanvasToVram(&scene->smallScenePicture, GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ, GetSpriteTileNumber(scene->assemblyItems[0].image) << 7);
-            LoadCreationObjectPreview(scene);
+            ShowMakerTabPreview(scene);
             RefreshMakerArtButtons(scene);
         } else {
-            ClearRecordFlags25(M2C_FIELD(&gSaveManagerHigh, s32 *, MAKER_GAME_OFFSET));
+            ClearGameCommand(gSaveManagerHigh.writeRecord);
             DrawCommandText(scene);
         }
         break;

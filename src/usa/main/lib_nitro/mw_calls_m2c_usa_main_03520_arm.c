@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StopSoundIfActive main_0208caf4_usa_m2c
 #define TailCall_0208c9c0 main_0208c710_usa_m2c

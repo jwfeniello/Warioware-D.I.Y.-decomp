@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetAnimationSpeedIcon ov017_021f4334_usa_typed_bounded
 #define SetEntryAnimation target_02011960

@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define PressRandomInstrumentButton ov018_021df614_usa_Function
 #define PushShownMotionKeyframe target_0200d75c
 #define PushMotionKeyframe target_0200d78c
 #define ClearMotion target_0200d814
@@ -6,6 +7,7 @@
 #define RandomRangeInclusive_01ff8090 target_01ff8090
 #define SetControlVisibility target_0200ea20
 #define PushAnimationKeyframe target_0200d7bc
+#define gTypeInfoCDisplayObject target_020c0544
 #define DynamicCast target_020b6384
 #define SetEntryAnimation target_02011960
 /* NAMES END */
@@ -16,7 +18,7 @@ typedef short s16;
 #include "wwdiy/music.h"
 
 extern "C" {
-extern u8 target_020c0544[];
+extern u8 gTypeInfoCDisplayObject[];
 extern u8 target_020c0588[];
 extern u8 gRandom[];
 extern u8 target_02207820[];
@@ -61,7 +63,7 @@ struct Scene {
  * for the rhythm track a random drum kit 0-7 other than the current one.
  * The pick is stored in `pick`, not in the song, and two widgets are
  * animated to point at it. */
-extern "C" void ov018_021df614_usa_Function(Scene *self, void *obj)
+extern "C" void PressRandomInstrumentButton(Scene *self, void *obj)
 {
     s16 x, y, base;
     int s5, s6, s8;
@@ -69,7 +71,7 @@ extern "C" void ov018_021df614_usa_Function(Scene *self, void *obj)
     Slot *o;
 
     if (obj != 0)
-        obj = DynamicCast(obj, target_020c0544, target_020c0588, -1);
+        obj = DynamicCast(obj, gTypeInfoCDisplayObject, target_020c0588, -1);
     SetEntryAnimation(obj, 1, 0);
 
     if (self->track != 4) {

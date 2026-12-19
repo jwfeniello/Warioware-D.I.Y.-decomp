@@ -3,16 +3,17 @@
 #define ReadScriptBoolean target_0204c52c
 #define gTouchInput target_020c97d8
 #define gKeyInput target_020c975c
-#define GetInputStateByte810 target_020059d8
+#define IsTouchDown target_020059d8
 #define GetInputStateByte811 target_020059e0
-#define ResolveScriptVariableOperandS32 target_0204ce94
+#define gScriptCommand target_021cc998
+#define ReadScriptS32 target_0204ce94
 /* NAMES END */
 #include "generated/script_command.h"
 #include "wwdiy/menu_ui.h"
 extern "C" {
 extern u8 gTouchInput[];
 extern int gKeyInput[];
-int GetInputStateByte810(u8 *), GetInputStateByte811(u8 *);
+int IsTouchDown(u8 *), GetInputStateByte811(u8 *);
 }
 /* Operand i of the current command (ScriptCommand.operands[i]), from the
  * command's address held in a register. */
@@ -26,7 +27,7 @@ int GetInputStateByte810(u8 *), GetInputStateByte811(u8 *);
  * to stop, and a number of frames (counted on list.timer from the start
  * of the wait). Returns 0 while waiting. */
 extern "C" int ScriptCmdWait(EventProc *proc) {
-  u8 *command = (u8 *)&target_021cc998;
+  u8 *command = (u8 *)&gScriptCommand;
   if (!proc->waiting)
     proc->list.timer = 0;
   proc->waiting = 1;
@@ -36,8 +37,8 @@ extern "C" int ScriptCmdWait(EventProc *proc) {
   ReadScriptBoolean((u8 *)proc, &press, OPERAND(command, 1));
   ReadScriptBoolean((u8 *)proc, &release, OPERAND(command, 2));
   ReadScriptBoolean((u8 *)proc, &animation, OPERAND(command, 3));
-  ResolveScriptVariableOperandS32((u8 *)proc, &frames, OPERAND(command, 4));
-  if (press && !GetInputStateByte810(gTouchInput) && !(gKeyInput[1] & 1))
+  ReadScriptS32((u8 *)proc, &frames, OPERAND(command, 4));
+  if (press && !IsTouchDown(gTouchInput) && !(gKeyInput[1] & 1))
     return 0;
   if (release && !GetInputStateByte811(gTouchInput))
     return 0;

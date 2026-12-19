@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsMakerEditLock2Or4 ov012_021e9de8_usa_ghidra
 #define gEditLock target_021a2c24

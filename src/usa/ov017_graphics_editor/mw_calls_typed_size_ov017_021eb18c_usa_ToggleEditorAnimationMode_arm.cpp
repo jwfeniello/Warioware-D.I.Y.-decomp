@@ -7,7 +7,7 @@
 #define gGraphicsEditAnimation target_021a2c8c
 #define GetObjectArtFrameCount target_02031458
 #define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define DrawSelectionFrame target_021f2d0c
 #define DrawGraphicsCanvasBorder target_021f311c
@@ -23,7 +23,7 @@ extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
 int GetObjectArtFrameCount(u8 *, int, int); /* frame count */
 void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, int, int), PlaySoundEffect(GraphicsSound *, int),
-    ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
+    ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
     ClampCanvasScrollAndUpdateArrows(GraphicsEditor *),
     DrawSelectionFrame(GraphicsEditor *), DrawGraphicsCanvasBorder(GraphicsEditor *), UpdatePlayButtonIcon(GraphicsEditor *, int),
     UpdateGraphicsMenuObjects(GraphicsEditor *, int), SetZoomLevelIcon(GraphicsEditor *),
@@ -45,7 +45,7 @@ extern "C" void ToggleAnimationPlayback(GraphicsEditor *editor,
     return;
   }
   editor->animationPlaying = !editor->animationPlaying;
-  ActivateButtonAndPlaySound(editor, button, !editor->animationPlaying, 1, 0);
+  ShowButtonStateAndPlaySound(editor, button, !editor->animationPlaying, 1, 0);
   AnimatePromptTextFromTable(editor, button, editor->animationPlaying, 0);
   editor->playerList.timer = -32768;
   ClampCanvasScrollAndUpdateArrows(editor);

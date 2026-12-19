@@ -1,88 +1,86 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectMessageEntry main_02044bc4_usa_m2c
-#define SetPanelGuideModes main_02044d28_usa_m2c
-#define CallLoadCanvasTextScreen main_02043688_usa_m2c
-#define CanAdvanceEntryIndex main_02044aac_usa_m2c
-#define FlushPendingStreamIfNeeded main_02044db0_usa_m2c
+#define ShowBalloonMessage main_02044bc4_usa_m2c
+#define SlideBalloonSpeakers main_02044d28_usa_m2c
+#define LoadMessageWindowThunk main_02043688_usa_m2c
+#define IsBalloonMoving main_02044aac_usa_m2c
+#define StartBalloonTextScroll main_02044db0_usa_m2c
 #define RunLeftSpeakerCommand target_02045294
 #define RunRightSpeakerCommand target_020454a4
 #define LoadMessageWindow target_02043694
-#define LoadMessageEntryText target_02044b0c
-#define ComputeMessageScrollPosition target_02045c58
+#define SetBalloonText target_02044b0c
+#define ResetBalloonPen target_02045c58
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- LoadMessageWindow();
- LoadMessageEntryText();
- RunLeftSpeakerCommand();
- RunRightSpeakerCommand();
- ComputeMessageScrollPosition();
-extern M2C_UNK gMessageBank;
-s32 GetMessageString();
+void LoadMessageWindow();
+void SetBalloonText();
+void RunLeftSpeakerCommand();
+void RunRightSpeakerCommand();
+void ResetBalloonPen();
+extern int gMessageBank;
+int GetMessageString();
 
-void SelectMessageEntry(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x13DC) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x13E0) = -1;
-    LoadMessageEntryText(arg0, GetMessageString(&gMessageBank, M2C_FIELD(arg0, s32 *, 0x13DC)));
+/* Makes the tutorial balloon say message `entry`. */
+void ShowBalloonMessage(TutorialBalloon *balloon, int entry) {
+    balloon->entry = entry;
+    balloon->nextEntry = BALLOON_NO_ENTRY;
+    SetBalloonText(balloon, GetMessageString(&gMessageBank, balloon->entry));
 }
 
-void SetPanelGuideModes(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 != 0) {
-        if (arg2 != 0) {
-            RunLeftSpeakerCommand(arg0, 2U);
+/* Slides the left and / or the right speaker in (`enter`) or out. */
+void SlideBalloonSpeakers(TutorialBalloon *balloon, int enter, int left, int right) {
+    if (enter != 0) {
+        if (left != 0) {
+            RunLeftSpeakerCommand(balloon, BALLOON_SPEAKER_ENTER);
         }
-        if (arg3 == 0) {
+        if (right == 0) {
             return;
         }
-        RunRightSpeakerCommand(arg0, 2U);
+        RunRightSpeakerCommand(balloon, BALLOON_SPEAKER_ENTER);
         return;
     }
-    if (arg2 != 0) {
-        RunLeftSpeakerCommand(arg0, 3U);
+    if (left != 0) {
+        RunLeftSpeakerCommand(balloon, BALLOON_SPEAKER_LEAVE);
     }
-    if (arg3 == 0) {
+    if (right == 0) {
         return;
     }
-    RunRightSpeakerCommand(arg0, 3U);
+    RunRightSpeakerCommand(balloon, BALLOON_SPEAKER_LEAVE);
 }
 
-void CallLoadCanvasTextScreen(void) {
+/* Loads the message window (called by InitSceneMessageWindow). */
+void LoadMessageWindowThunk(void) {
     LoadMessageWindow();
 }
 
-s32 CanAdvanceEntryIndex(void *arg0) {
-    s32 var_ip;
-    s32 var_lr;
-    u32 temp_r4;
+/* Whether the balloon is still opening or closing; the typing waits then. */
+int IsBalloonMoving(TutorialBalloon *balloon) {
+    int moving;
+    int opening;
+    unsigned int open;
 
-    var_ip = 1;
-    var_lr = 0;
-    temp_r4 = (u32) (M2C_FIELD(arg0, u8 *, 0x1400) << 0x1E) >> 0x1F;
-    if ((temp_r4 != 0) && ((s32) M2C_FIELD(arg0, s8 *, 0x13F1) < (s32) M2C_FIELD(arg0, u8 *, 0x13F2))) {
-        var_lr = 1;
+    moving = 1;
+    opening = 0;
+    open = BALLOON_BITS(balloon)->open;
+    if ((open != 0) && (balloon->width < (int)balloon->fullWidth)) {
+        opening = 1;
     }
-    if ((var_lr == 0) && ((temp_r4 != 0) || ((s32) M2C_FIELD(arg0, s8 *, 0x13F1) <= 0))) {
-        var_ip = 0;
+    if ((opening == 0) && ((open != 0) || (balloon->width <= 0))) {
+        moving = 0;
     }
-    return var_ip;
+    return moving;
 }
 
-void FlushPendingStreamIfNeeded(void *arg0) {
-    if (((s32) M2C_FIELD(arg0, s16 *, 0x13FC) <= (s32) M2C_FIELD(arg0, s16 *, 0x13FA)) && ((s32) M2C_FIELD(arg0, s16 *, 0x13FE) <= 0)) {
+/* A new text while one is shown: if the pen has left the start of the
+ * first line, scrolls the old text away first (BalloonBits.scrolling). */
+void StartBalloonTextScroll(TutorialBalloon *balloon) {
+    if ((balloon->penX <= balloon->penStartX) && (balloon->penY <= 0)) {
         return;
     }
-    M2C_FIELD(arg0, u8 *, 0x1400) = (u8) (M2C_FIELD(arg0, u8 *, 0x1400) | 8);
-    M2C_FIELD(arg0, s8 *, 0x13F3) = 0;
-    ComputeMessageScrollPosition(arg0);
-    M2C_FIELD(arg0, s16 *, 0x13FE) = 0;
+    balloon->flags = (unsigned char)(balloon->flags | 8); /* scrolling */
+    balloon->scrollFrames = 0;
+    ResetBalloonPen(balloon);
+    balloon->penY = 0;
 }
-

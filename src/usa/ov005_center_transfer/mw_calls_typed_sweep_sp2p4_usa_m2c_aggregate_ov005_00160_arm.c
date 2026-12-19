@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QueueTransferRecordRequest ov005_021e8218_usa_m2c_sweep_sp2p4_aggregate
-#define LoadTransferRecordArchive target_0202b44c
+#define LoadShelfHeaders target_0202b44c
 #define ShowTransferSelectionPreview target_021fae40
 #define QueueTransferChannelRequest target_021ff5e0
 #define gSaveManager target_021a2d24
@@ -17,7 +16,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
 typedef struct { u32 word[2]; } Copy2;
-M2C_UNK LoadTransferRecordArchive();
+M2C_UNK LoadShelfHeaders();
 M2C_UNK ShowTransferSelectionPreview();
 M2C_UNK QueueTransferChannelRequest();
 extern M2C_UNK gSaveManager;
@@ -40,7 +39,7 @@ void QueueTransferRecordRequest(void *arg0) {
     if (M2C_FIELD(M2C_FIELD(arg0, void **, 0x28E7C), s32 *, 0x10) != 3) {
         return;
     }
-    LoadTransferRecordArchive(&gSaveManager, NormalizeTransferMode(M2C_FIELD(arg0, s32 *, 0x25B8)));
+    LoadShelfHeaders(&gSaveManager, NormalizeTransferMode(M2C_FIELD(arg0, s32 *, 0x25B8)));
     QueueTransferChannelRequest(arg0, 0, &target_021c5d28, 0x5B00);
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0xe80);
     if (M2C_FIELD(arg0, u8 *, 0x25A1) != 0) {

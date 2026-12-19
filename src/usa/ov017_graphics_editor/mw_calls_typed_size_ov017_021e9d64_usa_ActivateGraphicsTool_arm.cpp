@@ -3,11 +3,12 @@
 #define InitCanvasEffectBuffers target_020152f8
 #define gGraphicsEditFrame target_021a2c88
 #define GetCanvasClearColor target_021f5de8
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
+#define gPaintScreenCallbacks target_02202600
 #define NNS_SndHeapLoadState target_0208dd2c
-#define IsIdle target_0208dea0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define NNS_SndArcLoadGroup target_0208dea0
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define IsGraphicsEditLocked target_021f5f7c
 #define ApplyGraphicsSelection target_021f1dd4
 #define SaveCanvasUndoSnapshot target_021f1a80
@@ -22,7 +23,7 @@ extern "C" {
 extern int gGraphicsEditFrame; /* frame being edited */
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
 extern u8 target_022052c4[], target_0220550c[]; /* resource list and effect table, as passed */
-void LoadTwoResources(u8 *), InitCanvasEffectBuffers(GraphicsCanvas *, int, u8 *);
+void SetRomDirectory(u8 *), InitCanvasEffectBuffers(GraphicsCanvas *, int, u8 *);
 }
 
 /* Entry 59 of the callback table at 02202600: ApplyCanvasToolStep_ResizeBuffer. */
@@ -38,8 +39,8 @@ extern "C" void ActivateGraphicsTool_021e9d64(GraphicsEditor *editor,
     return;
   u8 *context = (u8 *)&target_0219f040;
   NNS_SndHeapLoadState(*(u8 **)context, 2);
-  IsIdle(8, *(u8 **)context);
-  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
+  NNS_SndArcLoadGroup(8, *(u8 **)context);
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
   if (IsGraphicsEditLocked((u8 *)editor))
     return;
   ApplyGraphicsSelection((u8 *)editor);
@@ -48,13 +49,13 @@ extern "C" void ActivateGraphicsTool_021e9d64(GraphicsEditor *editor,
   SaveCanvasUndoSnapshot((u8 *)editor);
   AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, 0, 1000);
   editor->effectRunning = 1;
-  LoadTwoResources(target_022052c4);
+  SetRomDirectory(target_022052c4);
   int blank = GetCanvasClearColor(editor);
   InitCanvasEffectBuffers(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
                   blank, target_0220550c);
   {
-    MemberCallbackRecord p = {target_02202600[CALLBACK_EFFECT_STEP].functionAddress,
-                              target_02202600[CALLBACK_EFFECT_STEP].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gPaintScreenCallbacks[CALLBACK_EFFECT_STEP].functionAddress,
+                              gPaintScreenCallbacks[CALLBACK_EFFECT_STEP].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->updateCallback = p;
   }
 }

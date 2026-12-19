@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResumeShopScene ov002_021dffc8_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ShowFourOptionMenuScreen ov002_021e1d00_usa_m2c_consensus_sweep_sp2p4_aggregate
@@ -10,7 +9,7 @@
 #define SetUpShopScene target_021e0124
 #define SetUpViewControls target_021e7088
 #define SelectHomeOption target_021e7ba8
-#define SortMenuEntriesByScore target_021eb5e4
+#define RankShopSales target_021eb5e4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -27,7 +26,7 @@ void SetViewDisplay(ShopScene *, u32, s32, s32);
 void LoadViewBackgrounds(ShopScene *, u32, s32, s32);
 void SetUpViewControls(ShopScene *, u32);
 void SelectHomeOption(ShopScene *, s32, s32);
-void SortMenuEntriesByScore(ShopScene *, void *, s32);
+void RankShopSales(ShopScene *, void *, s32);
 
 /* Vtable slot 13: starts the shop again in the view kept in gShopView
  * (probably when it comes back from another scene): sets the scene up,
@@ -35,7 +34,7 @@ void SortMenuEntriesByScore(ShopScene *, void *, s32);
 void ResumeShopScene(ShopScene *scene) {
     scene->view = (u32) gShopView;
     SetUpShopScene(scene);
-    SortMenuEntriesByScore(scene, NULL, 0);
+    RankShopSales(scene, NULL, 0);
     StartDisplayFade(&scene->fade, 1, 0x10, 1, 1U);
     scene->fade.done = gNoCallback;
     SetViewDisplay(scene, gShopView, 1, 1);

@@ -1,116 +1,124 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SceneInit_021e078c ov019_021e078c_usa_SceneInit
+#define InitMicrogameEditorScene ov019_021e078c_usa_SceneInit
 #define AddDisplayChild target_02010eb0
-#define AttachSpriteWidgetToVector target_020114b0
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
-#define gScreens target_020c94f4
 #define SetSpriteAnimParams target_020118bc
-#define gEditLock target_021a2c24
-#define gSaveWriteRecord target_021cb850
-#define SetWidgetPositionX target_0200f5e0
-#define SetSceneLayerParams target_02008ddc
+#define SetSlideInFromRight target_0200f5e0
+#define gScreens target_020c94f4
+#define SetTilemapFormatAndSize target_02008ddc
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetWidgetPositionY target_0200f610
+#define SetSlideInFromBottom target_0200f610
 #define SetEntryAnimation target_02011960
 #define InsertChild target_0201108c
-#define SetControlOffsetYAndRefresh target_0200f67c
-#define LoadBgPaletteSlot target_020085c0
+#define SetSlideInFromLeft target_0200f67c
+#define ClearVramTile target_020085c0
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
-#define SetBgScrollY target_0200f580
+#define SetSlideOutLeft target_0200f580
 #define StartWidgetMotionSequence target_0200f8c0
 #define SetTileLayer target_02016854
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
-#define IsSceneEnabled target_02039dbc
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
-#define SeekControlAnimationToEnd target_0200e360
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
+#define JumpObjectMotionToEnd target_0200e360
+#define gSaveWriteRecord target_021cb850
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define InitCanvasSurface target_01ff82f0
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define PlaySoundIfEnabled target_02005b84
 #define LoadObjCharFile target_0200aff0
 #define LoadMessageBank target_0200c2e0
 #define JumpMotionToEnd target_0200d49c
 #define StartAnimationSimple target_0200d730
 #define StartWidgetMotionToPosition target_0200f190
-#define StartSlideInFromLeft target_0200f3b4
-#define SetControlOffsetY target_0200f53c
-#define StartSlideInDiagonal target_0200f640
+#define MoveLeftThen target_0200f3b4
+#define SetSlideOutDown target_0200f53c
+#define SetSlideInFromBottomLeft target_0200f640
 #define SetWidgetListVisibility target_020116a4
 #define SetMicrogameDisplayGame target_02033aa0
+#define gBgLayers target_021a0ad0
 #define NextMicrogameRandomValue target_01ff8024
 #define LoadCanvasCharFile target_01ff863c
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define GetSpriteTileNumber target_0200aa84
 #define RebuildObjectOrder target_0202e804
 #define HasBackgroundPixels target_02030914
 #define HasAnyMicrogameObject target_02030a98
-#define CheckScriptSceneReady target_02046d6c
+#define ResumeTutorialScript target_02046d6c
 #define IsNewRuleLocked target_022063dc
 #define IsEditedGameComplete target_02206b60
 #define GetMessageString target_0200c3cc
 #define gRandom target_01ffe200
 #define gSound target_020ca010
-#define gPalettes target_021a0a6c
-#define gMainBg1 target_021a0ae4
-#define gSubBg1 target_021a0b34
+#define gSubBg3 target_021a0b5c
+#define gEditLock target_021a2c24
+#define gAreaControlLayout target_0220be70
+#define gPositionControlLayout target_0220c038
 #define gRowButtonLayout target_0220c2f0
+#define gTimeControlLayout target_0220c430
+#define gTimeRangeControlLayout target_0220c570
 #define gSpeedButtonLayout target_0220c6f0
+#define gRuleButtonLayout target_0220ca30
+#define gTrialPlayButtonLayout target_0220cc30
 #define gArtPlaybackButtonLayout target_0220ce70
 #define gOptionButtonLayout target_0220d0f0
+#define gDirectionButtonLayout target_0220d3b0
+#define gRuleItemButtonLayout target_0220d670
+#define gEditorToolbarLayout target_0220d9b0
+#define gEditorObjectButtonLayout target_0220e130
+#define gArtButtonLayout target_0220e930
 #define FillCanvas target_01ff8398
 #define FillCanvasRect target_01ff842c
 #define WritePackedTileRegion target_01ff8bc4
 #define ResetMicrogameRuntime target_01ff9ccc
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define LoadBackgroundDefault target_02007f08
+#define LoadPaletteFileForTarget target_02007f08
 #define LoadCharacterGraphicsFile target_020088e0
 #define ResetBackgroundLayers target_02009b20
 #define ResetAllBackgroundLayers target_02009bc8
 #define SetAnimationTotalDuration target_0200ac00
 #define ClearMotion target_0200d814
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetupScrollerNoOffset target_0200f388
+#define MoveDisplayObjectTo target_0200f084
+#define MoveDownThen target_0200f388
 #define SetDiagonalSlideOutMotion target_0200f558
-#define StartSlideInVertical target_0200f5a4
+#define SetSlideInFromTop target_0200f5a4
+#define AttachSpriteWidgetToVector target_020114b0
 #define SetChildrenReceiver target_020116e0
 #define StartDisplayFade target_02012198
 #define RebuildObjectAnimationTiles target_020343ac
 #define InitializeScenePromptControls target_02035678
 #define LoadSceneExtendedPalettes target_02035b5c
-#define ApplyTextFieldBuffer target_02037518
+#define DrawWorkCreationTitle target_02037518
 #define InitializePromptTextLayers target_02038e58
 #define SetPromptTextImmediate target_02039814
-#define HideElementAtD4C target_0203984c
-#define InitSceneSubobjectD4C target_02039934
-#define InitSceneScriptControls target_02039d9c
+#define SlideHelpTextOut target_0203984c
+#define FinishHelpTextSlide target_02039934
+#define SetUpSceneBalloon target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define SetUpEventProcSprite target_02046ca8
-#define SelectSecondEditorTab target_021e8338
+#define SelectEditorObjectsTab target_021e8338
 #define SetEditorPlaybackSpeedWidget target_021e9a38
 #define LoadEditorBackgrounds target_021f168c
 #define DrawAllObjectSlotPreviews target_021f18cc
 #define AnimateEditorSlotControlMove target_021fd270
 #define RefreshEditorObjectToolbar target_021fd5b0
 #define InitLessonCursorShown target_022066d8
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
+#define gPalettes target_021a0a6c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
+#include "wwdiy/microgame_editor.h"
+#include "wwdiy/scene.h"
 
-typedef unsigned int uint;
-typedef unsigned char byte;
-typedef unsigned short ushort;
-typedef unsigned char undefined;
-typedef unsigned short undefined2;
-typedef unsigned int undefined4;
 struct DispatchSlot2 {
     virtual void method_0();
     virtual void method_1();
@@ -138,31 +146,23 @@ extern "C" s16 GetAbsoluteY(...);
 extern "C" s32 NextMicrogameRandomValue(...);
 extern "C" s32 LoadCanvasCharFileWithFormat(...);
 extern "C" s32 LoadCanvasCharFile(...);
-extern "C" s32 CheckFileExistsWhenIdle(...);
+extern "C" s32 LoadScreenSoundGroup(...);
 extern "C" s32 GetSpriteTileNumber(...);
 extern "C" s32 InsertChild(...);
 extern "C" s32 RebuildObjectOrder(...);
 extern "C" s32 HasBackgroundPixels(...);
 extern "C" s32 HasAnyMicrogameObject(...);
-extern "C" s32 IsSceneEnabled(...);
-extern "C" s32 CheckScriptSceneReady(...);
+extern "C" s32 IsSaveFlag2ClearOrEditLocked(...);
+extern "C" s32 ResumeTutorialScript(...);
 extern "C" s32 IsNewRuleLocked(...);
 extern "C" s32 IsEditedGameComplete(...);
 extern "C" s8 * GetMessageString(...);
-extern "C" u32 * LoadAndRegisterPaletteFile(...);
-extern "C" u32 * LoadAndRegisterTextureFile(...);
-extern "C" u32 SeekControlAnimationToEnd(...);
+extern "C" u32 * LoadCellBankFile(...);
+extern "C" u32 * LoadAnimationBankFile(...);
+extern "C" u32 JumpObjectMotionToEnd(...);
 extern "C" u8 gRandom[];
-extern "C" u8 gScreens[];
 extern "C" u8 gSound[];
-extern "C" u8 gPalettes[];
-extern "C" u8 gBgLayers[];
-extern "C" u8 gMainBg1[];
-extern "C" u8 target_021a0af8[];
-extern "C" u8 target_021a0b0c[];
-extern "C" u8 target_021a0b20[];
-extern "C" u8 gSubBg1[];
-extern "C" u8 target_021a0b5c[];
+extern "C" u8 gSubBg3[];
 extern "C" u8 gMessageBank[];
 extern "C" u8 gEditLock[];
 extern "C" u8 gSaveWriteRecord[];
@@ -184,63 +184,63 @@ extern "C" u8 target_022094bc[];
 extern "C" u8 target_0220967c[];
 extern "C" u8 target_0220993c[];
 extern "C" u8 target_02209c3c[];
-extern "C" u8 target_0220b5e0[];
-extern "C" u8 target_0220be70[];
-extern "C" u8 target_0220c038[];
+extern "C" u8 gMicrogameEditorCallbacks[];
+extern "C" u8 gAreaControlLayout[];
+extern "C" u8 gPositionControlLayout[];
 extern "C" u8 gRowButtonLayout[];
-extern "C" u8 target_0220c430[];
-extern "C" u8 target_0220c570[];
+extern "C" u8 gTimeControlLayout[];
+extern "C" u8 gTimeRangeControlLayout[];
 extern "C" u8 gSpeedButtonLayout[];
 extern "C" u8 target_0220c870[];
-extern "C" u8 target_0220ca30[];
-extern "C" u8 target_0220cc30[];
+extern "C" u8 gRuleButtonLayout[];
+extern "C" u8 gTrialPlayButtonLayout[];
 extern "C" u8 gArtPlaybackButtonLayout[];
 extern "C" u8 gOptionButtonLayout[];
-extern "C" u8 target_0220d3b0[];
-extern "C" u8 target_0220d670[];
-extern "C" u8 target_0220d9b0[];
-extern "C" u8 target_0220e130[];
-extern "C" u8 target_0220e930[];
-extern "C" u8 target_0220f170[];
-extern "C" u8 target_0220f17c[];
-extern "C" u8 target_0220f18c[];
-extern "C" u8 target_0220f198[];
-extern "C" u8 target_0220f1a4[];
-extern "C" u8 target_0220f1b4[];
-extern "C" u8 target_0220f1c4[];
-extern "C" u8 target_0220f1d0[];
-extern "C" u8 target_0220f1dc[];
-extern "C" u8 target_0220f1e8[];
-extern "C" u8 target_0220f1f4[];
-extern "C" u8 target_0220f208[];
-extern "C" u8 target_0220f218[];
-extern "C" u8 target_0220f228[];
-extern "C" u8 target_0220f238[];
-extern "C" u8 target_0220f248[];
-extern "C" u8 target_0220f258[];
-extern "C" u8 target_0220f268[];
-extern "C" u8 target_0220f278[];
-extern "C" u8 target_0220f288[];
-extern "C" u8 target_0220f298[];
-extern "C" u8 target_0220f2a8[];
-extern "C" u8 target_0220f2b4[];
-extern "C" u8 target_0220f2c8[];
-extern "C" u8 target_0220f2e0[];
-extern "C" u8 target_0220f2f4[];
-extern "C" u8 target_0220f308[];
+extern "C" u8 gDirectionButtonLayout[];
+extern "C" u8 gRuleItemButtonLayout[];
+extern "C" u8 gEditorToolbarLayout[];
+extern "C" u8 gEditorObjectButtonLayout[];
+extern "C" u8 gArtButtonLayout[];
+extern "C" u8 target_0220f170[];  /* Menu/GTC */
+extern "C" u8 target_0220f17c[];  /* GTCEB.NCGR.P */
+extern "C" u8 target_0220f18c[];  /* GTCEO0.NCLR */
+extern "C" u8 target_0220f198[];  /* GTCE0.NSCR */
+extern "C" u8 target_0220f1a4[];  /* GTCEOB.NCGR.P */
+extern "C" u8 target_0220f1b4[];  /* GTCEOT.NCGR.P */
+extern "C" u8 target_0220f1c4[];  /* GTCET.NCER */
+extern "C" u8 target_0220f1d0[];  /* GTCET.NANR */
+extern "C" u8 target_0220f1dc[];  /* GTCEB.NCER */
+extern "C" u8 target_0220f1e8[];  /* GTCEB.NANR */
+extern "C" u8 target_0220f1f4[];  /* GTCEBParts.NCGR.P */
+extern "C" u8 target_0220f208[];  /* GTCEOTab.NCGR.P */
+extern "C" u8 target_0220f218[];  /* GTCEBack0.NSCR */
+extern "C" u8 target_0220f228[];  /* GTCEBack1.NSCR */
+extern "C" u8 target_0220f238[];  /* GTCEBack2.NSCR */
+extern "C" u8 target_0220f248[];  /* GTCEBack3.NSCR */
+extern "C" u8 target_0220f258[];  /* GTCESel0.NSCR */
+extern "C" u8 target_0220f268[];  /* GTCESel1.NSCR */
+extern "C" u8 target_0220f278[];  /* GTCESel6.NSCR */
+extern "C" u8 target_0220f288[];  /* GTCESel7.NSCR */
+extern "C" u8 target_0220f298[];  /* GTCEPlace1.NSCR */
+extern "C" u8 target_0220f2a8[];  /* Menu/Misc */
+extern "C" u8 target_0220f2b4[];  /* MBaseBWindow1.NCGR */
+extern "C" u8 target_0220f2c8[];  /* MBaseOCanvasBg.NCGR.P */
+extern "C" u8 target_0220f2e0[];  /* MBaseWindow1.NSCR */
+extern "C" u8 target_0220f2f4[];  /* MBaseWindow2.NSCR */
+extern "C" u8 target_0220f308[];  /* MBaseWindow3.NSCR */
 extern "C" void InitCanvasSurface(...);
 extern "C" void FillCanvas(...);
 extern "C" void FillCanvasRect(...);
 extern "C" void WritePackedTileRegion(...);
 extern "C" void ResetMicrogameRuntime(...);
-extern "C" void LoadTwoResources(...);
+extern "C" void SetRomDirectory(...);
 extern "C" void ResetScreenSettings(...);
 extern "C" void ApplyDisplaySettings(...);
 extern "C" void PlaySoundIfEnabled(...);
-extern "C" void LoadBackgroundDefault(...);
-extern "C" void LoadBgPaletteSlot(...);
+extern "C" void LoadPaletteFileForTarget(...);
+extern "C" void ClearVramTile(...);
 extern "C" void LoadCharacterGraphicsFile(...);
-extern "C" void SetSceneLayerParams(...);
+extern "C" void SetTilemapFormatAndSize(...);
 extern "C" void LoadScreenTilemap(...);
 extern "C" void ResetBackgroundLayers(...);
 extern "C" void ResetAllBackgroundLayers(...);
@@ -252,18 +252,18 @@ extern "C" void JumpMotionToEnd(...);
 extern "C" void StartAnimationSimple(...);
 extern "C" void ClearMotion(...);
 extern "C" void SetControlVisibility(...);
-extern "C" void MoveWidgetToAbsolutePositionAlt(...);
+extern "C" void MoveDisplayObjectTo(...);
 extern "C" void StartWidgetMotionToPosition(...);
-extern "C" void SetupScrollerNoOffset(...);
-extern "C" void StartSlideInFromLeft(...);
-extern "C" void SetControlOffsetY(...);
+extern "C" void MoveDownThen(...);
+extern "C" void MoveLeftThen(...);
+extern "C" void SetSlideOutDown(...);
 extern "C" void SetDiagonalSlideOutMotion(...);
-extern "C" void SetBgScrollY(...);
-extern "C" void StartSlideInVertical(...);
-extern "C" void SetWidgetPositionX(...);
-extern "C" void SetWidgetPositionY(...);
-extern "C" void StartSlideInDiagonal(...);
-extern "C" void SetControlOffsetYAndRefresh(...);
+extern "C" void SetSlideOutLeft(...);
+extern "C" void SetSlideInFromTop(...);
+extern "C" void SetSlideInFromRight(...);
+extern "C" void SetSlideInFromBottom(...);
+extern "C" void SetSlideInFromBottomLeft(...);
+extern "C" void SetSlideInFromLeft(...);
 extern "C" void StartWidgetMotionSequence(...);
 extern "C" void AddDisplayChild(...);
 extern "C" void AttachSpriteWidgetToVector(...);
@@ -277,15 +277,15 @@ extern "C" void SetMicrogameDisplayGame(...);
 extern "C" void RebuildObjectAnimationTiles(...);
 extern "C" void InitializeScenePromptControls(...);
 extern "C" void LoadSceneExtendedPalettes(...);
-extern "C" void ApplyTextFieldBuffer(...);
+extern "C" void DrawWorkCreationTitle(...);
 extern "C" void InitializePromptTextLayers(...);
 extern "C" void SetPromptTextImmediate(...);
-extern "C" void HideElementAtD4C(...);
-extern "C" void InitSceneSubobjectD4C(...);
-extern "C" void InitSceneScriptControls(...);
+extern "C" void SlideHelpTextOut(...);
+extern "C" void FinishHelpTextSlide(...);
+extern "C" void SetUpSceneBalloon(...);
 extern "C" void HideControlAndRefresh(...);
 extern "C" void SetUpEventProcSprite(...);
-extern "C" void SelectSecondEditorTab(...);
+extern "C" void SelectEditorObjectsTab(...);
 extern "C" void SetEditorPlaybackSpeedWidget(...);
 extern "C" void LoadEditorBackgrounds(...);
 extern "C" void DrawAllObjectSlotPreviews(...);
@@ -293,870 +293,660 @@ extern "C" void AnimateEditorSlotControlMove(...);
 extern "C" void RefreshEditorObjectToolbar(...);
 extern "C" void InitLessonCursorShown(...);
 
-extern "C" void SceneInit_021e078c(undefined *arg0)
+/* The scene comes as a byte pointer: with a MicrogameEditor pointer the
+ * addresses are computed differently. */
+#define OFFSET(member) ((int)&((MicrogameEditor *)0)->member)
+#define AT(member) (scene + OFFSET(member))
+#define CONTROL(member) ((int)&((EditorControl *)0)->member)
+#define CONTROL_SIZE 0x170      /* sizeof(EditorControl) */
+#define SPRITE_SIZE 0x118       /* sizeof(EditorSprite) */
+
+/* A word of a screen's settings without a name in scene.h. */
+#define SCREEN_WORD(screen, offset) (*(s32 *)((u8 *)gScreens + (screen) * sizeof(ScreenSettings) + (offset)))
+
+#define EDIT_LOCK (*(s32 *)gEditLock)
+#define EDITED_GAME (*(u32 * *)gSaveWriteRecord)
+
+/* Word `word` of entry `index` of the editor's member callback table. */
+#define CALLBACK_WORD(index, word) (*(s32 *)(gMicrogameEditorCallbacks + (index) * 8 + (word) * 4))
+/* Copies an entry into a callback slot, made a callback of the scene's own
+ * control (the stored adjustment is doubled: 0x70 = 2 x 0x38). */
+#define SET_CALLBACK(temp, slot, index) \
+  temp = CALLBACK_WORD(index, 1) + -0x70; \
+  *(u32 *)(slot) = *(u32 *)(gMicrogameEditorCallbacks + (index) * 8); \
+  *(int *)((slot) + 4) = temp
+/* The scene's own control at 0x38, which receives the callbacks. The null
+ * test comes from the derived-to-base conversion. */
+#define SET_SCENE_CONTROL(var) \
+  var = scene; \
+  if (scene != 0) { \
+    var = AT(control); \
+  }
+/* Makes the controls of a panel from a layout table and attaches them, with
+ * the sprite cells of the top or the bottom screen. */
+#define ATTACH_CONTROLS(panel, controls, layout, count, bank) \
+  SET_SCENE_CONTROL(ptr); \
+  AttachSpriteWidgetToVector(AT(panel), (int)AT(controls), (u32)layout, count, (int)ptr, \
+                *(int *)AT(words24C8[bank]), *(int *)AT(words24C8[(bank) + 1]), 0)
+#define ATTACH_TOP(panel, controls, layout, count) ATTACH_CONTROLS(panel, controls, layout, count, 4)
+#define ATTACH_BOTTOM(panel, controls, layout, count) ATTACH_CONTROLS(panel, controls, layout, count, 6)
+/* OAM priority (bits 10-11 of EditorControl.attr164). */
+#define SET_PRIORITY(attr, priority) \
+  *(u16 *)(attr) = *(u16 *)(attr) & 0xf3ff | (priority) << 10
+
+/* Sets up the microgame editor when the scene opens. In order: the message
+ * banks 0x14 and 0x15, the screen layers, the GTCE* graphics, cells and
+ * tilemaps of Menu/GTC and the window graphics of Menu/Misc, the two
+ * displays and the preview runtime of the edited game; then every panel gets
+ * its controls from its layout table, every control its slide, receiver and
+ * callbacks, and the panels are hung under the scene's control in drawing
+ * order. It ends with the opening notice 0x15001c ("This is the Assembly
+ * area, where you assemble games."), the preview canvas (the game's
+ * background, or blank), the object view and, for a game without objects, a
+ * switch to the Objects tab. In a lesson the toolbar shows controls 1 and
+ * 23-25 in place of control 0.
+ * Draft: the second argument of most AddDisplayChild calls (the child) is
+ * missing; retail passes it. The (u32) casts of addresses keep the draft's
+ * register use. */
+extern "C" void InitMicrogameEditorScene(u8 *scene)
 
 {
-  byte bVar1;
-  short sVar2;
-  short sVar3;
-  undefined *puVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  undefined *puVar8;
+  u8 flags;
+  short x;
+  short y;
+  u8 *ptr;
+  int i;
+  int word;
+  int offset;
+  u8 *sprite;
   
-  if ((*(s32 *)gEditLock) == 4) {
-    InitLessonCursorShown(arg0);
+  if (EDIT_LOCK == EDIT_SESSION_LESSON) {
+    InitLessonCursorShown(scene);
   }
-  InitializeScenePromptControls(arg0);
-  LoadMessageBank(((u32)gMessageBank),0x14);
-  LoadMessageBank(((u32)gMessageBank),0x15);
-  ResetScreenSettings((undefined *)((u32)gScreens));
-  (*(u32 *)(gScreens+0x14)) = 1;
-  (*(u32 *)(gScreens+0x4c)) = 1;
-  (*(u32 *)(gScreens+0x60)) = 5;
-  (*(u32 *)(gScreens+0x13c)) = 2;
-  (*(u32 *)(gScreens+0x158)) = 3;
-  (*(u32 *)(gScreens+0x170)) = 3;
-  (*(u32 *)(gScreens+0x174)) = 2;
-  (*(u32 *)(gScreens+0x188)) = 5;
-  (*(u32 *)(gScreens+0x70)) = 2;
-  ApplyDisplaySettings((undefined *)((u32)gScreens));
-  ResetBackgroundLayers(((u32)gBgLayers));
-  SetSceneLayerParams((undefined *)((u32)gBgLayers),3,0);
-  SetSceneLayerParams((undefined *)((u32)gMainBg1),1,0);
-  SetSceneLayerParams((undefined *)((u32)target_021a0af8),1,0);
-  SetSceneLayerParams((undefined *)((u32)target_021a0b0c),3,0);
-  SetSceneLayerParams((undefined *)((u32)target_021a0b20),2,0);
-  SetSceneLayerParams((undefined *)((u32)gSubBg1),1,0);
-  SetSceneLayerParams((undefined *)((u32)target_021a0b5c),2,0);
+  InitializeScenePromptControls(scene);
+  LoadMessageBank((u32)gMessageBank, 0x14);
+  LoadMessageBank((u32)gMessageBank, 0x15);
+  ResetScreenSettings((u32)gScreens);
+  gScreens[SCREEN_MAIN].unknown14 = 1;
+  SCREEN_WORD(SCREEN_MAIN, 0x4c) = 1;
+  gScreens[SCREEN_MAIN].unknown60 = 5;
+  gScreens[SCREEN_SUB].unknown14 = 2;
+  gScreens[SCREEN_SUB].bg1CharBase = 3;
+  gScreens[SCREEN_SUB].unknown48 = 3;
+  SCREEN_WORD(SCREEN_SUB, 0x4c) = 2;
+  gScreens[SCREEN_SUB].unknown60 = 5;
+  SCREEN_WORD(SCREEN_MAIN, 0x70) = 2;
+  ApplyDisplaySettings((u32)gScreens);
+  ResetBackgroundLayers((u32)gBgLayers);
+  SetTilemapFormatAndSize((u32)gBgLayers, 3, 0);
+  SetTilemapFormatAndSize((u32)&gMainBg1, 1, 0);
+  SetTilemapFormatAndSize((u32)&gMainBg2, 1, 0);
+  SetTilemapFormatAndSize((u32)&gMainBg3, 3, 0);
+  SetTilemapFormatAndSize((u32)&gSubBg0, 2, 0);
+  SetTilemapFormatAndSize((u32)&gSubBg1, 1, 0);
+  SetTilemapFormatAndSize((u32)gSubBg3, 2, 0);
   ResetAllBackgroundLayers();
-  LoadTwoResources((undefined *)((u32)target_0220f170));
-  LoadCharacterGraphicsFile(0x34,((u32)target_0220f17c),0,1);
-  LoadBackgroundDefault(((u32)gPalettes),0x38,((u32)target_0220f18c),0);
-  LoadEditorBackgrounds(arg0,1);
-  LoadScreenTilemap((undefined *)((u32)gBgLayers),((u32)target_0220f198),0,0);
-  LoadObjCharFile(0x10,((u32)target_0220f1a4),0,1);
-  LoadObjCharFile(0x20,((u32)target_0220f1b4),0,1);
-  puVar4 = (unsigned char *)(LoadAndRegisterPaletteFile((int)(arg0 + 0x24d8),((u32)target_0220f1c4),0));
-  *(undefined **)(arg0 + 0x24c8) = puVar4;
-  puVar4 = (unsigned char *)(LoadAndRegisterTextureFile((int)(arg0 + 0x24dc),((u32)target_0220f1d0),0));
-  *(undefined **)(arg0 + 0x24cc) = puVar4;
-  puVar4 = (unsigned char *)(LoadAndRegisterPaletteFile((int)(arg0 + 0x24e0),((u32)target_0220f1dc),0));
-  *(undefined **)(arg0 + 0x24d0) = puVar4;
-  puVar4 = (unsigned char *)(LoadAndRegisterTextureFile((int)(arg0 + 0x24e4),((u32)target_0220f1e8),0));
-  *(undefined **)(arg0 + 0x24d4) = puVar4;
-  LoadBgPaletteSlot(0x14,0);
-  LoadBgPaletteSlot(0x17,0);
-  LoadBgPaletteSlot(0x27,0);
-  LoadBgPaletteSlot(0x27,1);
-  LoadCanvasCharFileWithFormat(arg0 + 0x2500,((u32)target_0220f1f4),0,1);
-  LoadCanvasCharFile(arg0 + 0x2550,((u32)target_0220f208),0,1);
-  InitCanvasSurface(arg0 + 0x2898,4,4);
-  LoadScreenTilemap(arg0 + 0x28e8,((u32)target_0220f218),0,0);
-  LoadScreenTilemap(arg0 + 0x28fc,((u32)target_0220f228),0,0);
-  LoadScreenTilemap(arg0 + 0x2910,((u32)target_0220f238),0,0);
-  LoadScreenTilemap(arg0 + 0x2924,((u32)target_0220f248),0,0);
-  LoadScreenTilemap(arg0 + 0x2938,((u32)target_0220f258),0,0);
-  LoadScreenTilemap(arg0 + 0x294c,((u32)target_0220f268),0,0);
-  LoadScreenTilemap(arg0 + 0x2960,((u32)target_0220f278),0,0);
-  LoadScreenTilemap(arg0 + 0x2974,((u32)target_0220f288),0,0);
-  LoadScreenTilemap(arg0 + 0x2988,((u32)target_0220f298),0,0);
-  LoadTwoResources((undefined *)((u32)target_0220f2a8));
-  LoadCanvasCharFileWithFormat(arg0 + 0x2528,((u32)target_0220f2b4),0,0);
-  LoadCanvasCharFileWithFormat(arg0 + 0x28c0,((u32)target_0220f2c8),0,1);
-  LoadScreenTilemap(arg0 + 0x299c,((u32)target_0220f2e0),0,0);
-  LoadScreenTilemap(arg0 + 0x29b0,((u32)target_0220f2f4),0,0);
-  LoadScreenTilemap(arg0 + 0x29c4,((u32)target_0220f308),0,0);
+  SetRomDirectory((u32)target_0220f170);
+  LoadCharacterGraphicsFile(0x34, (u32)target_0220f17c, 0, 1);
+  LoadPaletteFileForTarget((u32)gPalettes, 0x38, (u32)target_0220f18c, 0);
+  LoadEditorBackgrounds(scene, 1);
+  LoadScreenTilemap((u32)gBgLayers, (u32)target_0220f198, 0, 0);
+  LoadObjCharFile(0x10, (u32)target_0220f1a4, 0, 1);
+  LoadObjCharFile(0x20, (u32)target_0220f1b4, 0, 1);
+  ptr = (u8 *)(LoadCellBankFile((int)AT(words24C8[4]), (u32)target_0220f1c4, 0));
+  *(u8 **)AT(words24C8) = ptr;
+  ptr = (u8 *)(LoadAnimationBankFile((int)AT(words24C8[5]), (u32)target_0220f1d0, 0));
+  *(u8 **)AT(words24C8[1]) = ptr;
+  ptr = (u8 *)(LoadCellBankFile((int)AT(words24C8[6]), (u32)target_0220f1dc, 0));
+  *(u8 **)AT(words24C8[2]) = ptr;
+  ptr = (u8 *)(LoadAnimationBankFile((int)AT(words24C8[7]), (u32)target_0220f1e8, 0));
+  *(u8 **)AT(words24C8[3]) = ptr;
+  ClearVramTile(0x14, 0);
+  ClearVramTile(0x17, 0);
+  ClearVramTile(0x27, 0);
+  ClearVramTile(0x27, 1);
+  LoadCanvasCharFileWithFormat(AT(images), (u32)target_0220f1f4, 0, 1);
+  LoadCanvasCharFile(AT(images[2]), (u32)target_0220f208, 0, 1);
+  InitCanvasSurface(AT(images2848[2]), 4, 4);
+  LoadScreenTilemap(AT(tilemaps), (u32)target_0220f218, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[1]), (u32)target_0220f228, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[2]), (u32)target_0220f238, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[3]), (u32)target_0220f248, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[4]), (u32)target_0220f258, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[5]), (u32)target_0220f268, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[6]), (u32)target_0220f278, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[7]), (u32)target_0220f288, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[8]), (u32)target_0220f298, 0, 0);
+  SetRomDirectory((u32)target_0220f2a8);
+  LoadCanvasCharFileWithFormat(AT(images[1]), (u32)target_0220f2b4, 0, 0);
+  LoadCanvasCharFileWithFormat(AT(images2848[3]), (u32)target_0220f2c8, 0, 1);
+  LoadScreenTilemap(AT(tilemaps[9]), (u32)target_0220f2e0, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[10]), (u32)target_0220f2f4, 0, 0);
+  LoadScreenTilemap(AT(tilemaps[11]), (u32)target_0220f308, 0, 0);
   LoadSceneExtendedPalettes();
-  RebuildObjectOrder((*(u32 * *)gSaveWriteRecord));
-  ((DispatchSlot2 *)((arg0 + 0x5db80)))->method_2();
-  SetMicrogameDisplayGame(arg0 + 0x5db80,(int)(*(u32 * *)gSaveWriteRecord),0x18);
-  *(undefined **)(arg0 + 0x5ec60) = arg0 + 0x27390;
-  *(undefined4 *)(arg0 + 0x5db90) = 1;
-  *(undefined4 *)(arg0 + 0x5db94) = 1;
-  *(undefined4 *)(arg0 + 0x5ecfc) = 2;
-  RebuildObjectAnimationTiles(arg0 + 0x5db80);
-  ((DispatchSlot2 *)((arg0 + 0x5ed08)))->method_2();
-  SetMicrogameDisplayGame(arg0 + 0x5ed08,(int)(*(u32 * *)gSaveWriteRecord),0x28);
-  iVar5 = NextMicrogameRandomValue(&(*(u32 *)gRandom));
-  ResetMicrogameRuntime(arg0 + 0x2b99c,iVar5);
-  *(undefined **)(arg0 + 0x2b99c) = (unsigned char *)((*(u32 * *)gSaveWriteRecord));
-  arg0[0x2b9c1] = 1;
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x29f0,(int)(arg0 + 0x2ac8),((u32)target_0220d9b0),0x1e,(int)puVar4,
-                *(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x55e8,(int)(arg0 + 0x56c0),((u32)target_0220cc30),9,(int)puVar4,*(int *)(arg0 + 0x24e0),
-                *(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x63b0,(int)(arg0 + 0x6488),((u32)target_022094bc),7,(int)puVar4,*(int *)(arg0 + 0x24d8),
-                *(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x6e98,(int)(arg0 + 0x6f70),((u32)target_0220933c),6,(int)puVar4,*(int *)(arg0 + 0x24d8),
-                *(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0xa9f8,(int)(arg0 + 0xaad0),((u32)target_0220e130),0x20,(int)puVar4,
-                *(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0xd8d0,(int)(arg0 + 0xd9a8),((u32)target_0220993c),0xc,(int)puVar4,*(int *)(arg0 + 0x24d8)
-                ,*(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0xec00,(int)(arg0 + 0xedb0),((u32)target_02208d3c),4,(int)puVar4,*(int *)(arg0 + 0x24d8),
-                *(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0xf370,(int)(arg0 + 0xf448),((u32)target_02208abc),1,(int)puVar4,*(int *)(arg0 + 0x24d8),
-                *(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0xf7e8,(int)(arg0 + 0xf8c0),((u32)target_02208c7c),3,(int)puVar4,*(int *)(arg0 + 0x24d8),
-                *(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0xfe28,(int)(arg0 + 0xff00),((u32)target_0220967c),0xb,(int)puVar4,*(int *)(arg0 + 0x24d8)
-                ,*(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x10fe8,(int)(arg0 + 0x110c0),((u32)target_022091fc),5,(int)puVar4,*(int *)(arg0 + 0x24d8)
-                ,*(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x117f0,(int)(arg0 + 0x118c8),((u32)target_02208afc),1,(int)puVar4,*(int *)(arg0 + 0x24d8)
-                ,*(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x11a38,(int)(arg0 + 0x11b10),((u32)target_02208b3c),1,(int)puVar4,*(int *)(arg0 + 0x24d8)
-                ,*(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x11c80,(int)(arg0 + 0x11d58),((u32)target_0220c870),7,(int)puVar4,*(int *)(arg0 + 0x24d8)
-                ,*(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x12768,(int)(arg0 + 0x12840),((u32)target_02209c3c),0x16,(int)puVar4,
-                *(int *)(arg0 + 0x24d8),*(int *)(arg0 + 0x24dc),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x147e0,(int)(arg0 + 0x148b8),((u32)target_0220ca30),8,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x15438,(int)(arg0 + 0x15510),((u32)target_0220d670),0xd,(int)puVar4,
-                *(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x167c0,(int)(arg0 + 0x16898),((u32)gOptionButtonLayout),0xb,(int)puVar4,
-                *(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x17868,(int)(arg0 + 0x17940),((u32)gRowButtonLayout),5,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x18070,(int)(arg0 + 0x185a8),((u32)target_0220e930),0x21,(int)puVar4,
-                *(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x1b518,(int)(arg0 + 0x1b5f0),((u32)gArtPlaybackButtonLayout),10,(int)puVar4,
-                *(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x1c450,(int)(arg0 + 0x1c528),((u32)target_0220c430),5,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x1cc58,(int)(arg0 + 0x1cd30),((u32)target_02208e3c),5,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x1d460,(int)(arg0 + 0x1d538),((u32)target_0220c570),6,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x1ddd8,(int)(arg0 + 0x1deb0),((u32)target_02208f7c),5,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x1e5e0,(int)(arg0 + 0x1e6b8),((u32)target_022090bc),5,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x1ede8,(int)(arg0 + 0x1eec0),((u32)target_0220c038),3,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x1f540,(int)(arg0 + 0x1f618),((u32)target_0220be70),1,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x20948,(int)(arg0 + 0x20a20),((u32)gSpeedButtonLayout),6,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x1f788,(int)(arg0 + 0x1f978),((u32)target_0220d3b0),0xb,(int)puVar4,
-                *(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x215a0,(int)(arg0 + 0x212c0),((u32)target_02208b7c),2,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x21678,(int)(arg0 + 0x22db8),((u32)target_02208a3c),1,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  AttachSpriteWidgetToVector(arg0 + 0x22f28,(int)(arg0 + 0x23000),((u32)target_02208bfc),2,(int)puVar4,*(int *)(arg0 + 0x24e0)
-                ,*(int *)(arg0 + 0x24e4),0);
-  SetControlOffsetY(arg0 + 0x2ac8,0x20);
-  SetDiagonalSlideOutMotion(arg0 + 0x2c38,0x20);
-  StartSlideInDiagonal((int)(arg0 + 0x2da8),0x20);
-  SetWidgetPositionX((int)(arg0 + 0x2f18),0x20);
-  StartSlideInVertical((int)(arg0 + 0x3088),0x20);
-  SetWidgetPositionX((int)(arg0 + 0x31f8),0x20);
-  SetWidgetPositionX((int)(arg0 + 0x3368),0x40);
-  SetWidgetPositionX((int)(arg0 + 0x34d8),0x40);
-  SetWidgetPositionX((int)(arg0 + 0x3648),0x40);
-  SetWidgetPositionX((int)(arg0 + 0x37b8),0x40);
-  SetWidgetPositionX((int)(arg0 + 0x3928),0x40);
-  SetControlOffsetYAndRefresh((int)(arg0 + 15000),0x40);
-  SetControlOffsetYAndRefresh((int)(arg0 + 0x3c08),0x40);
-  SetControlOffsetYAndRefresh((int)(arg0 + 0x3d78),0x40);
-  SetControlOffsetYAndRefresh((int)(arg0 + 0x3ee8),0x40);
-  SetWidgetPositionY((int)(arg0 + 0x4058),0x40);
-  SetWidgetPositionY((int)(arg0 + 0x41c8),0x40);
-  SetWidgetPositionY((int)(arg0 + 0x4338),0x40);
-  StartSlideInDiagonal((int)(arg0 + 0x44a8),0x20);
-  SetWidgetPositionY((int)(arg0 + 0x4618),0x20);
-  SetWidgetPositionY((int)(arg0 + 0x4788),0x20);
-  SetWidgetPositionY((int)(arg0 + 0x48f8),0x20);
-  SetWidgetPositionY((int)(arg0 + 0x4a68),0x20);
-  SetBgScrollY((int)(arg0 + 0x4bd8),0x20);
-  SetBgScrollY((int)(arg0 + 0x4d48),0x20);
-  SetBgScrollY((int)(arg0 + 0x4eb8),0x20);
-  StartWidgetMotionSequence(arg0 + 0x5028);
-  StartWidgetMotionSequence(arg0 + 0x5198);
-  SetWidgetPositionX((int)(arg0 + 0x5308),0x40);
-  SetControlOffsetYAndRefresh((int)(arg0 + 0x5478),0x40);
-  iVar5 = IsEditedGameComplete();
-  SetEntryAnimation(arg0 + 0x2c38,iVar5,0);
-  *(ushort *)(arg0 + 0x3bfc) = *(ushort *)(arg0 + 0x3bfc) & 0xf3ff | 0xc00;
-  *(ushort *)(arg0 + 0x391c) = *(ushort *)(arg0 + 0x391c) & 0xf3ff | 0xc00;
-  *(ushort *)(arg0 + 0x3d6c) = *(ushort *)(arg0 + 0x3d6c) & 0xf3ff | 0xc00;
-  *(ushort *)(arg0 + 0x3a8c) = *(ushort *)(arg0 + 0x3a8c) & 0xf3ff | 0xc00;
-  SetControlVisibility(arg0 + 0x2ac8,(uint)((*(s32 *)gEditLock) != 4));
-  SetControlVisibility(arg0 + 0x2c38,(uint)((*(s32 *)gEditLock) == 4));
-  SetControlVisibility(arg0 + 0x4bd8,(uint)((*(s32 *)gEditLock) == 4));
-  SetControlVisibility(arg0 + 0x4d48,(uint)((*(s32 *)gEditLock) == 4));
-  SetControlVisibility(arg0 + 0x4eb8,(uint)((*(s32 *)gEditLock) == 4));
-  SetEntryAnimation(arg0 + 0x5028,0,1);
-  SetAnimationTotalDuration(arg0 + 0x50f0);
-  iVar5 = IsNewRuleLocked();
-  SetControlVisibility(arg0 + 0x5308,(uint)(iVar5 == 0));
-  *(ushort *)(arg0 + 0x31ec) = *(ushort *)(arg0 + 0x31ec) & 0xf3ff | 0x400;
-  *(ushort *)(arg0 + 0x518c) = *(ushort *)(arg0 + 0x518c) & 0xf3ff | 0x400;
-  *(ushort *)(arg0 + 0x52fc) = *(ushort *)(arg0 + 0x52fc) & 0xf3ff | 0x400;
-  SetControlOffsetY(arg0 + 0x55e8,0x20);
-  iVar5 = (*(s32 *)(target_0220b5e0+0x554)) + -0x70;
-  *(undefined4 *)(arg0 + 0x615c) = (*(u32 *)(target_0220b5e0+0x550));
-  *(int *)(arg0 + 0x6160) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x54c)) + -0x70;
-  *(undefined4 *)(arg0 + 0x6164) = (*(u32 *)(target_0220b5e0+0x548));
-  *(int *)(arg0 + 0x6168) = iVar5;
-  SetEditorPlaybackSpeedWidget(arg0,0);
-  SetControlVisibility(arg0 + 0x6240,0);
-  iVar5 = 4;
+  RebuildObjectOrder(EDITED_GAME);
+  ((DispatchSlot2 *)(AT(stageDisplay)))->method_2();
+  SetMicrogameDisplayGame(AT(stageDisplay), (int)EDITED_GAME, 0x18);
+  *(u8 **)AT(stageDisplay.particles) = AT(confettiPanel);
+  *(u32 *)AT(stageDisplay.bgPalette) = 1;
+  *(u32 *)AT(stageDisplay.objPalette) = 1;
+  *(u32 *)AT(stageDisplay.extraOams) = 2;
+  RebuildObjectAnimationTiles(AT(stageDisplay));
+  ((DispatchSlot2 *)(AT(ruleDisplay)))->method_2();
+  SetMicrogameDisplayGame(AT(ruleDisplay), (int)EDITED_GAME, 0x28);
+  i = NextMicrogameRandomValue(&(*(u32 *)gRandom));
+  ResetMicrogameRuntime(AT(runtime), i);
+  *(u8 **)AT(runtime.game) = (unsigned char *)(EDITED_GAME);
+  *AT(runtime.paused) = 1;
+  /* The panels and their controls. */
+  ATTACH_BOTTOM(panel29F0, controls2AC8, gEditorToolbarLayout, 30);
+  ATTACH_BOTTOM(panel55E8, controls56C0, gTrialPlayButtonLayout, 9);
+  ATTACH_TOP(panel63B0, controls6488, target_022094bc, 7);
+  ATTACH_TOP(topBar, topBarButtons, target_0220933c, 6);
+  ATTACH_BOTTOM(objectPanel, objectButtons, gEditorObjectButtonLayout, 32);
+  ATTACH_TOP(objectInfoPanel, objectInfoControls, target_0220993c, 12);
+  ATTACH_TOP(previewPanel, controlsEDB0, target_02208d3c, 4);
+  ATTACH_TOP(panelF370, controlF448, target_02208abc, 1);
+  ATTACH_TOP(panelF7E8, controlsF8C0, target_02208c7c, 3);
+  ATTACH_TOP(panelFE28, controlsFF00, target_0220967c, 11);
+  ATTACH_TOP(examplePanel, exampleControls, target_022091fc, 5);
+  ATTACH_TOP(panel117F0, control118C8, target_02208afc, 1);
+  ATTACH_TOP(panel11A38, control11B10, target_02208b3c, 1);
+  ATTACH_TOP(listPanelA, listControlsA, target_0220c870, 7);
+  ATTACH_TOP(listPanelB, listControlsB, target_02209c3c, 22);
+  ATTACH_BOTTOM(rulePanel, ruleButtons, gRuleButtonLayout, 8);
+  ATTACH_BOTTOM(ruleItemPanel, ruleItemButtons, gRuleItemButtonLayout, 13);
+  ATTACH_BOTTOM(optionPanel, optionButtons, gOptionButtonLayout, 11);
+  ATTACH_BOTTOM(rowPanel, rowButtons, gRowButtonLayout, 5);
+  ATTACH_BOTTOM(artPanel, artButtons, gArtButtonLayout, 33);
+  ATTACH_BOTTOM(artPlaybackPanel, artPlaybackButtons, gArtPlaybackButtonLayout, 10);
+  ATTACH_BOTTOM(timePanel, timeControls, gTimeControlLayout, 5);
+  ATTACH_BOTTOM(timeCounter, timeCounterControls, target_02208e3c, 5);
+  ATTACH_BOTTOM(timeRangePanel, timeRangeControls, gTimeRangeControlLayout, 6);
+  ATTACH_BOTTOM(rangeStartCounter, rangeStartCounterControls, target_02208f7c, 5);
+  ATTACH_BOTTOM(rangeEndCounter, rangeEndCounterControls, target_022090bc, 5);
+  ATTACH_BOTTOM(positionPanel, positionControls, gPositionControlLayout, 3);
+  ATTACH_BOTTOM(areaPanel, areaControl, gAreaControlLayout, 1);
+  ATTACH_BOTTOM(speedPanel, speedButtons, gSpeedButtonLayout, 6);
+  ATTACH_BOTTOM(directionPanel, directionButtons, gDirectionButtonLayout, 11);
+  ATTACH_BOTTOM(confirmPanel, confirmRowMarkers, target_02208b7c, 2);
+  ATTACH_BOTTOM(panel21678, control22DB8, target_02208a3c, 1);
+  ATTACH_BOTTOM(panel22F28, controls23000, target_02208bfc, 2);
+
+  /* The toolbar: how each button slides in, and what a lesson changes. */
+  SetSlideOutDown(AT(controls2AC8), 0x20);
+  SetDiagonalSlideOutMotion(AT(controls2AC8[1]), 0x20);
+  SetSlideInFromBottomLeft((int)AT(controls2AC8[2]), 0x20);
+  SetSlideInFromRight((int)AT(controls2AC8[3]), 0x20);
+  SetSlideInFromTop((int)AT(controls2AC8[4]), 0x20);
+  SetSlideInFromRight((int)AT(controls2AC8[5]), 0x20);
+  SetSlideInFromRight((int)AT(controls2AC8[6]), 0x40);
+  SetSlideInFromRight((int)AT(controls2AC8[7]), 0x40);
+  SetSlideInFromRight((int)AT(controls2AC8[8]), 0x40);
+  SetSlideInFromRight((int)AT(controls2AC8[9]), 0x40);
+  SetSlideInFromRight((int)AT(controls2AC8[10]), 0x40);
+  SetSlideInFromLeft((int)AT(controls2AC8[11]), 0x40);
+  SetSlideInFromLeft((int)AT(controls2AC8[12]), 0x40);
+  SetSlideInFromLeft((int)AT(controls2AC8[13]), 0x40);
+  SetSlideInFromLeft((int)AT(controls2AC8[14]), 0x40);
+  SetSlideInFromBottom((int)AT(controls2AC8[15]), 0x40);
+  SetSlideInFromBottom((int)AT(controls2AC8[16]), 0x40);
+  SetSlideInFromBottom((int)AT(controls2AC8[17]), 0x40);
+  SetSlideInFromBottomLeft((int)AT(controls2AC8[18]), 0x20);
+  SetSlideInFromBottom((int)AT(controls2AC8[19]), 0x20);
+  SetSlideInFromBottom((int)AT(controls2AC8[20]), 0x20);
+  SetSlideInFromBottom((int)AT(controls2AC8[21]), 0x20);
+  SetSlideInFromBottom((int)AT(controls2AC8[22]), 0x20);
+  SetSlideOutLeft((int)AT(controls2AC8[23]), 0x20);
+  SetSlideOutLeft((int)AT(controls2AC8[24]), 0x20);
+  SetSlideOutLeft((int)AT(controls2AC8[25]), 0x20);
+  StartWidgetMotionSequence(AT(controls2AC8[26]));
+  StartWidgetMotionSequence(AT(controls2AC8[27]));
+  SetSlideInFromRight((int)AT(controls2AC8[28]), 0x40);
+  SetSlideInFromLeft((int)AT(controls2AC8[29]), 0x40);
+  i = IsEditedGameComplete();
+  SetEntryAnimation(AT(controls2AC8[1]), i, 0);
+  SET_PRIORITY(AT(controls2AC8[11].attr164), 3);
+  SET_PRIORITY(AT(controls2AC8[9].attr164), 3);
+  SET_PRIORITY(AT(controls2AC8[12].attr164), 3);
+  SET_PRIORITY(AT(controls2AC8[10].attr164), 3);
+  SetControlVisibility(AT(controls2AC8), (u32)(EDIT_LOCK != EDIT_SESSION_LESSON));
+  SetControlVisibility(AT(controls2AC8[1]), (u32)(EDIT_LOCK == EDIT_SESSION_LESSON));
+  SetControlVisibility(AT(controls2AC8[23]), (u32)(EDIT_LOCK == EDIT_SESSION_LESSON));
+  SetControlVisibility(AT(controls2AC8[24]), (u32)(EDIT_LOCK == EDIT_SESSION_LESSON));
+  SetControlVisibility(AT(controls2AC8[25]), (u32)(EDIT_LOCK == EDIT_SESSION_LESSON));
+  SetEntryAnimation(AT(controls2AC8[26]), 0, 1);
+  SetAnimationTotalDuration(AT(controls2AC8[26].image));
+  i = IsNewRuleLocked();
+  SetControlVisibility(AT(controls2AC8[28]), (u32)(i == 0));
+  SET_PRIORITY(AT(controls2AC8[4].attr164), 1);
+  SET_PRIORITY(AT(controls2AC8[26].attr164), 1);
+  SET_PRIORITY(AT(controls2AC8[27].attr164), 1);
+
+  /* The playback controls. */
+  SetSlideOutDown(AT(panel55E8), 0x20);
+  SET_CALLBACK(i, AT(controls56C0[7].hold8C), 170);
+  SET_CALLBACK(i, AT(controls56C0[7].hold94), 169);
+  SetEditorPlaybackSpeedWidget(scene, 0);
+  SetControlVisibility(AT(controls56C0[8]), 0);
+  i = 4;
   do {
-    SetEntryAnimation(arg0 + iVar5 * 0x170 + 0x56c0,0,(uint)(iVar5 + -4 == *(int *)(arg0 + 0x2b748)));
-    iVar5 = iVar5 + 1;
-  } while (iVar5 < 7);
-  StartWidgetMotionSequence(arg0 + 0x63b0);
-  arg0[0x63d0] = arg0[0x63d0] | 0x80;
-  SetEntryAnimation(arg0 + 0x68d8,0,*(int *)(arg0 + 0x2b748) << 1);
-  *(undefined4 *)(arg0 + 0x69cc) = 0;
-  SetEntryAnimation(arg0 + 0x65f8,0,(uint)(((u8 *)*(u32 * *)gSaveWriteRecord)[0xe605] == '\x01'));
-  SetControlVisibility(arg0 + 0x6d28,0);
-  iVar5 = 0;
-  arg0[0x6eb8] = arg0[0x6eb8] & 0xdf;
+    SetEntryAnimation(scene + i * CONTROL_SIZE + OFFSET(controls56C0), 0, (u32)(i + -4 == *(int *)AT(playbackSpeed)));
+    i = i + 1;
+  } while (i < 7);
+
+  /* The time display and the top bar. */
+  StartWidgetMotionSequence(AT(panel63B0));
+  *AT(panel63B0.flags) = *AT(panel63B0.flags) | 0x80;
+  SetEntryAnimation(AT(controls6488[3]), 0, *(int *)AT(playbackSpeed) << 1);
+  *(u32 *)AT(controls6488[3].imageF4) = 0;
+  SetEntryAnimation(AT(controls6488[1]), 0, (u32)(((u8 *)*(u32 * *)gSaveWriteRecord)[0xe605] == 1));
+  SetControlVisibility(AT(controls6488[6]), 0);
+  i = 0;
+  *AT(topBar.flags) = *AT(topBar.flags) & 0xdf;
   do {
-    puVar4 = arg0;
-    if (arg0 != (undefined *)0x0) {
-      puVar4 = arg0 + 0x38;
-    }
-    SetupScrollerNoOffset(arg0 + iVar5 * 0x170 + 0x6f70,0x48,8,(int)puVar4,0,0);
-    JumpMotionToEnd(arg0 + iVar5 * 0x170 + 0x6f70 + 0x24);
-    iVar5 = iVar5 + 1;
-  } while (iVar5 < 2);
-  SetEntryAnimation(arg0 + 0x76a0,0,(*(s32 *)gEditLock));
-  *(undefined2 *)(arg0 + 0x7cb4) = 0x80;
-  *(undefined2 *)(arg0 + 0x7cb6) = 0x60;
-  *(undefined2 *)(arg0 + 0x7cba) = 0x60;
-  *(undefined2 *)(arg0 + 0x7cbc) = 0x40;
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0x7cf8) = puVar4;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x544)) + -0x70;
-  *(undefined4 *)(arg0 + 0x7d0c) = (*(u32 *)(target_0220b5e0+0x540));
-  *(int *)(arg0 + 0x7d10) = iVar5;
-  InsertChild((int)(arg0 + 0x7bc8),(int)(arg0 + 0x7ca0),0);
-  iVar5 = 0;
+    SET_SCENE_CONTROL(ptr);
+    MoveDownThen(scene + i * CONTROL_SIZE + OFFSET(topBarButtons), 0x48, 8, (int)ptr, 0, 0);
+    JumpMotionToEnd(scene + i * CONTROL_SIZE + OFFSET(topBarButtons[0].animation));
+    i = i + 1;
+  } while (i < 2);
+  SetEntryAnimation(AT(topBarButtons[5]), 0, EDIT_LOCK);
+
+  /* The stage: a touch area over it and two markers per object. */
+  *(u16 *)(AT(widget7CA0) + CONTROL(x)) = 0x80;
+  *(u16 *)(AT(widget7CA0) + CONTROL(y)) = 0x60;
+  *(u16 *)(AT(widget7CA0) + CONTROL(halfWidth)) = 0x60;
+  *(u16 *)(AT(widget7CA0) + CONTROL(halfHeight)) = 0x40;
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)(AT(widget7CA0) + CONTROL(receiver)) = ptr;
+  SET_CALLBACK(i, (AT(widget7CA0) + CONTROL(onPress)), 168);
+  InsertChild((int)AT(firstTabPanel), (int)AT(widget7CA0), 0);
+  i = 0;
   do {
-    iVar7 = iVar5 * 0x170;
-    puVar8 = arg0 + iVar7 + 0x9468;
-    SetSpriteAnimParams(puVar8,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-    SetSpriteAnimationIndex(puVar8 + 200,0x34);
-    *(ushort *)(puVar8 + 0x164) = *(ushort *)(puVar8 + 0x164) & 0xf3ff | 0x800;
-    arg0[iVar7 + 0x9524] = 0x34;
-    SetControlVisibility(puVar8,0);
-    bVar1 = puVar8[0x20];
-    puVar4 = arg0 + iVar7 + 0x7ed8;
-    puVar8[0x20] = bVar1 | 0x80;
-    puVar8[0x20] = bVar1 & 0xdf | 0x80;
-    SetSpriteAnimParams(puVar4,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-    iVar5 = iVar5 + 1;
-    *(ushort *)(puVar4 + 0x164) = *(ushort *)(puVar4 + 0x164) & 0xf3ff | 0x800;
-    bVar1 = puVar4[0x20];
-    puVar4[0x20] = bVar1 | 0x80;
-    puVar4[0x20] = bVar1 & 0xef | 0x80;
-    puVar4[0x20] = bVar1 & 0xcf | 0x80;
-  } while (iVar5 < 0xf);
-  SetSpriteAnimParams(arg0 + 0x7d68,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-  SetSpriteAnimationIndex(arg0 + 0x7e30,0x4d);
-  *(ushort *)(arg0 + 0x7ecc) = *(ushort *)(arg0 + 0x7ecc) & 0xf3ff | 0x800;
-  SetControlVisibility(arg0 + 0xe978,0);
-  SetControlVisibility(arg0 + 0xe808,0);
-  ClearMotion(arg0 + 0xe82c);
-  StartAnimationSimple((int)(arg0 + 0xe82c),0,-1);
-  StartAnimationSimple((int)(arg0 + 0xe82c),0x1e,-1);
-  arg0[0xe834] = arg0[0xe834] & 0xfe | 1;
-  *(undefined2 *)(arg0 + 0xeafc) = 0x88;
-  *(undefined2 *)(arg0 + 0xeafe) = 0x3c;
-  *(undefined4 *)(arg0 + 0xebb8) = 0x28;
-  *(undefined2 *)(arg0 + 0xebbc) = 1;
-  arg0[0xebd4] = 1;
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0xeb40) = puVar4;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x53c)) + -0x70;
-  *(undefined4 *)(arg0 + 0xeb44) = (*(u32 *)(target_0220b5e0+0x538));
-  *(int *)(arg0 + 0xeb48) = iVar5;
-  arg0[0xeb08] = arg0[0xeb08] | 0x20;
-  AddDisplayChild(arg0 + 0xd8d0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0xd928) = puVar4;
-  SetControlVisibility(arg0 + 0xd8d0,0);
-  arg0[0xd8f0] = arg0[0xd8f0] | 0x80;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x534)) + -0x70;
-  *(undefined4 *)(arg0 + 0xdbcc) = (*(u32 *)(target_0220b5e0+0x530));
-  *(int *)(arg0 + 0xdbd0) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x52c)) + -0x70;
-  *(undefined4 *)(arg0 + 0xdd3c) = (*(u32 *)(target_0220b5e0+0x528));
-  *(int *)(arg0 + 0xdd40) = iVar5;
-  sVar2 = GetAbsoluteX(arg0 + 0xdb18);
-  sVar3 = GetAbsoluteY(arg0 + 0xdb18);
-  StartWidgetMotionToPosition(arg0 + 0xdb18,(s16)(sVar2 + -0x58),(int)sVar3,0xf,0x1d,'\x02');
-  sVar2 = GetAbsoluteX(arg0 + 0xdc88);
-  sVar3 = GetAbsoluteY(arg0 + 0xdc88);
-  StartWidgetMotionToPosition(arg0 + 0xdc88,(s16)(sVar2 + -0x58),(int)sVar3,0xf,0x1d,'\x02');
-  iVar5 = 0;
-  arg0[0xdb44] = arg0[0xdb44] & 0xfe | 1;
-  arg0[0xdcb4] = arg0[0xdcb4] & 0xfe | 1;
+    offset = i * CONTROL_SIZE;
+    sprite = scene + offset + OFFSET(controls9468);
+    SetSpriteAnimParams(sprite, *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0);
+    SetSpriteAnimationIndex(sprite + CONTROL(image), 0x34);
+    SET_PRIORITY((sprite + CONTROL(attr164)), 2);
+    scene[offset + OFFSET(controls9468[0].id)] = 0x34;
+    SetControlVisibility(sprite, 0);
+    flags = sprite[CONTROL(flags)];
+    ptr = scene + offset + OFFSET(controls7ED8);
+    sprite[CONTROL(flags)] = flags | 0x80;
+    sprite[CONTROL(flags)] = flags & 0xdf | 0x80;
+    SetSpriteAnimParams(ptr, *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0);
+    i = i + 1;
+    SET_PRIORITY((ptr + CONTROL(attr164)), 2);
+    flags = ptr[CONTROL(flags)];
+    ptr[CONTROL(flags)] = flags | 0x80;
+    ptr[CONTROL(flags)] = flags & 0xef | 0x80;
+    ptr[CONTROL(flags)] = flags & 0xcf | 0x80;
+  } while (i < 0xf);
+  SetSpriteAnimParams(AT(control7D68), *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0);
+  SetSpriteAnimationIndex(AT(control7D68.image), 0x4d);
+  SET_PRIORITY(AT(control7D68.attr164), 2);
+
+  /* The info panel of the chosen object, with its art preview. */
+  SetControlVisibility(AT(objectInfoControls[11]), 0);
+  SetControlVisibility(AT(objectInfoControls[10]), 0);
+  ClearMotion(AT(objectInfoControls[10].animation));
+  StartAnimationSimple((int)AT(objectInfoControls[10].animation), 0, -1);
+  StartAnimationSimple((int)AT(objectInfoControls[10].animation), 0x1e, -1);
+  *AT(objectInfoControls[10].inputFlags) = *AT(objectInfoControls[10].inputFlags) & 0xfe | 1;
+  *(u16 *)AT(artPreview.x) = 0x88;
+  *(u16 *)AT(artPreview.y) = 0x3c;
+  *(u32 *)AT(artPreview.target) = 0x28;
+  *(u16 *)AT(artPreview.layer) = 1;
+  *AT(artPreview.started) = 1;
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)AT(artPreview.receiver) = ptr;
+  SET_CALLBACK(i, AT(artPreview.onUpdate), 167);
+  *AT(artPreview.flags) = *AT(artPreview.flags) | 0x20;
+  AddDisplayChild(AT(objectInfoPanel));
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)AT(objectInfoPanel.receiver) = ptr;
+  SetControlVisibility(AT(objectInfoPanel), 0);
+  *AT(objectInfoPanel.flags) = *AT(objectInfoPanel.flags) | 0x80;
+  SET_CALLBACK(i, AT(objectInfoControls[1].onFinish), 166);
+  SET_CALLBACK(i, AT(objectInfoControls[2].onFinish), 165);
+  x = GetAbsoluteX(AT(objectInfoControls[1]));
+  y = GetAbsoluteY(AT(objectInfoControls[1]));
+  StartWidgetMotionToPosition(AT(objectInfoControls[1]), (s16)(x + -0x58), (int)y, 0xf, 0x1d, 2);
+  x = GetAbsoluteX(AT(objectInfoControls[2]));
+  y = GetAbsoluteY(AT(objectInfoControls[2]));
+  StartWidgetMotionToPosition(AT(objectInfoControls[2]), (s16)(x + -0x58), (int)y, 0xf, 0x1d, 2);
+  i = 0;
+  *AT(objectInfoControls[1].inputFlags) = *AT(objectInfoControls[1].inputFlags) & 0xfe | 1;
+  *AT(objectInfoControls[2].inputFlags) = *AT(objectInfoControls[2].inputFlags) & 0xfe | 1;
   do {
-    *(undefined2 *)(arg0 + iVar5 * 0x118 + 0x5ed20 + 0xfe) = 0x18;
-    InsertChild((int)(arg0 + 0xec00),(int)(arg0 + iVar5 * 0x118 + 0x5ed20),0);
-    iVar5 = iVar5 + 1;
-  } while (iVar5 < 0xf);
-  iVar5 = 0;
+    *(u16 *)(scene + i * SPRITE_SIZE + OFFSET(ruleDisplay.sprites[0].offsetY)) = 0x18;
+    InsertChild((int)AT(previewPanel), (int)(scene + i * SPRITE_SIZE + OFFSET(ruleDisplay.sprites)), 0);
+    i = i + 1;
+  } while (i < 0xf);
+  i = 0;
   do {
-    AnimateEditorSlotControlMove(arg0,iVar5,iVar5 + 1);
-    JumpMotionToEnd(arg0 + iVar5 * 0x170 + 0xedd4);
-    iVar5 = iVar5 + 1;
-  } while (iVar5 < 3);
-  AddDisplayChild(arg0 + 0xec00);
-  AddDisplayChild(arg0 + 0xec00);
-  AddDisplayChild(arg0 + 0xec00);
-  AddDisplayChild(arg0 + 0xec00);
-  AddDisplayChild(arg0 + 0xec00);
-  AddDisplayChild(arg0 + 0xecd8);
-  arg0[0xec20] = arg0[0xec20] | 0x80;
-  arg0[0xecf8] = arg0[0xecf8] | 0x80;
-  *(undefined2 *)(arg0 + 0xf6e4) = 0x60;
-  *(undefined2 *)(arg0 + 0xf6e6) = 0x40;
-  *(undefined2 *)(arg0 + 0xf7cc) = 0x20;
-  *(undefined2 *)(arg0 + 0xf7ce) = 0x38;
-  *(undefined4 *)(arg0 + 0xf7a0) = 0x28;
-  *(undefined2 *)(arg0 + 0xf7a4) = 3;
-  arg0[0xf7bc] = 1;
-  *(undefined4 *)(arg0 + 0xf7c0) = 2;
-  AddDisplayChild(arg0 + 0xf370);
-  *(undefined2 *)(arg0 + 0xf5cc) = 0x60;
-  *(undefined2 *)(arg0 + 0xf5ce) = 0x40;
-  *(undefined2 *)(arg0 + 0xf6b4) = 0x20;
-  *(undefined2 *)(arg0 + 0xf6b6) = 0x38;
-  *(undefined4 *)(arg0 + 0xf688) = 0x28;
-  *(undefined2 *)(arg0 + 0xf68c) = 3;
-  arg0[0xf6a4] = 1;
-  *(undefined4 *)(arg0 + 0xf6a8) = 2;
-  *(undefined **)(arg0 + 0xf6bc) = arg0 + 0xfa30;
-  *(undefined **)(arg0 + 0xf6c0) = arg0 + 0xf8c0;
-  AddDisplayChild(arg0 + 0xf370);
-  SetControlVisibility(arg0 + 0xf370,0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0xf3c8) = puVar4;
-  arg0[0xfaec] = 0x34;
-  *(undefined2 *)(arg0 + 0xfd24) = 100;
-  *(undefined2 *)(arg0 + 0xfd26) = 0x80;
-  *(undefined4 *)(arg0 + 0xfde0) = 0x28;
-  arg0[0xfdfc] = 1;
-  *(undefined4 *)(arg0 + 0xfe00) = 2;
-  *(undefined **)(arg0 + 0xfe14) = arg0 + 0xfa30;
-  *(undefined **)(arg0 + 0xfe18) = arg0 + 0xf8c0;
-  AddDisplayChild(arg0 + 0xf7e8);
-  SetControlVisibility(arg0 + 0xf7e8,0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0xf840) = puVar4;
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  StartSlideInFromLeft(arg0 + 0x101e0,0x58,10,(int)puVar4,(*(s32 *)(target_0220b5e0+0x520)),(*(s32 *)(target_0220b5e0+0x524)) + -0x70);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  StartSlideInFromLeft(arg0 + 0x10350,0x58,10,(int)puVar4,(*(s32 *)(target_0220b5e0+0x518)),(*(s32 *)(target_0220b5e0+0x51c)) + -0x70);
-  iVar5 = (*(s32 *)(target_0220b5e0+0x514)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1028c) = (*(u32 *)(target_0220b5e0+0x510));
-  *(int *)(arg0 + 0x10290) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x50c)) + -0x70;
-  *(undefined4 *)(arg0 + 0x103fc) = (*(u32 *)(target_0220b5e0+0x508));
-  *(int *)(arg0 + 0x10400) = iVar5;
-  SetControlVisibility(arg0 + 0x10630,0);
-  *(ushort *)(arg0 + 0x10064) = *(ushort *)(arg0 + 0x10064) & 0xf3ff | 0x800;
-  *(undefined2 *)(arg0 + 0x10ee4) = 0x80;
-  *(undefined2 *)(arg0 + 0x10ee6) = 0x80;
-  *(undefined4 *)(arg0 + 0x10fa0) = 0x28;
-  *(undefined2 *)(arg0 + 0x10fa4) = 1;
-  arg0[0x10fbc] = 1;
-  *(undefined4 *)(arg0 + 0x10fc0) = 2;
-  AddDisplayChild(arg0 + 0xfe28);
-  SetControlVisibility(arg0 + 0xfe28,0);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0xfe80) = puVar4;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x504)) + -0x70;
-  *(undefined4 *)(arg0 + 0xfe84) = (*(u32 *)(target_0220b5e0+0x500));
-  *(int *)(arg0 + 0xfe88) = iVar5;
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0x11040) = puVar4;
-  SetControlVisibility(arg0 + 0x117f0,0);
-  *(ushort *)(arg0 + 0x11a2c) = *(ushort *)(arg0 + 0x11a2c) & 0xf3ff | 0x800;
-  *(ushort *)(arg0 + 0x11c74) = *(ushort *)(arg0 + 0x11c74) & 0xf3ff | 0x800;
-  iVar5 = 0;
+    AnimateEditorSlotControlMove(scene, i, i + 1);
+    JumpMotionToEnd(scene + i * CONTROL_SIZE + OFFSET(controlsEDB0[0].animation));
+    i = i + 1;
+  } while (i < 3);
+  AddDisplayChild(AT(previewPanel));
+  AddDisplayChild(AT(previewPanel));
+  AddDisplayChild(AT(previewPanel));
+  AddDisplayChild(AT(previewPanel));
+  AddDisplayChild(AT(previewPanel));
+  AddDisplayChild(AT(panelECD8));
+  *AT(previewPanel.flags) = *AT(previewPanel.flags) | 0x80;
+  *AT(panelECD8.flags) = *AT(panelECD8.flags) | 0x80;
+
+  /* The pages of the preview panel on the top screen. */
+  *(u16 *)AT(spriteF6D0.x) = 0x60;
+  *(u16 *)AT(spriteF6D0.y) = 0x40;
+  *(u16 *)AT(spriteF6D0.offsetX) = 0x20;
+  *(u16 *)AT(spriteF6D0.offsetY) = 0x38;
+  *(u32 *)AT(spriteF6D0.target) = 0x28;
+  *(u16 *)AT(spriteF6D0.layer) = 3;
+  *AT(spriteF6D0.started) = 1;
+  *(u32 *)AT(spriteF6D0.playback) = 2;
+  AddDisplayChild(AT(panelF370));
+  *(u16 *)AT(spriteF5B8.x) = 0x60;
+  *(u16 *)AT(spriteF5B8.y) = 0x40;
+  *(u16 *)AT(spriteF5B8.offsetX) = 0x20;
+  *(u16 *)AT(spriteF5B8.offsetY) = 0x38;
+  *(u32 *)AT(spriteF5B8.target) = 0x28;
+  *(u16 *)AT(spriteF5B8.layer) = 3;
+  *AT(spriteF5B8.started) = 1;
+  *(u32 *)AT(spriteF5B8.playback) = 2;
+  *(u8 **)AT(spriteF5B8.switchMarker) = AT(controlsF8C0[1]);
+  *(u8 **)AT(spriteF5B8.centreMarker) = AT(controlsF8C0);
+  AddDisplayChild(AT(panelF370));
+  SetControlVisibility(AT(panelF370), 0);
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)AT(panelF370.receiver) = ptr;
+  *AT(controlsF8C0[1].id) = 0x34;
+  *(u16 *)AT(spriteFD10.x) = 100;
+  *(u16 *)AT(spriteFD10.y) = 0x80;
+  *(u32 *)AT(spriteFD10.target) = 0x28;
+  *AT(spriteFD10.started) = 1;
+  *(u32 *)AT(spriteFD10.playback) = 2;
+  *(u8 **)AT(spriteFD10.switchMarker) = AT(controlsF8C0[1]);
+  *(u8 **)AT(spriteFD10.centreMarker) = AT(controlsF8C0);
+  AddDisplayChild(AT(panelF7E8));
+  SetControlVisibility(AT(panelF7E8), 0);
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)AT(panelF7E8.receiver) = ptr;
+  SET_SCENE_CONTROL(ptr);
+  MoveLeftThen(AT(controlsFF00[2]), 0x58, 10, (int)ptr, CALLBACK_WORD(164, 0), CALLBACK_WORD(164, 1) + -0x70);
+  SET_SCENE_CONTROL(ptr);
+  MoveLeftThen(AT(controlsFF00[3]), 0x58, 10, (int)ptr, CALLBACK_WORD(163, 0), CALLBACK_WORD(163, 1) + -0x70);
+  SET_CALLBACK(i, AT(controlsFF00[2].onRewound), 162);
+  SET_CALLBACK(i, AT(controlsFF00[3].onRewound), 161);
+  SetControlVisibility(AT(controlsFF00[5]), 0);
+  SET_PRIORITY(AT(controlsFF00[0].attr164), 2);
+  *(u16 *)AT(sprite10ED0.x) = 0x80;
+  *(u16 *)AT(sprite10ED0.y) = 0x80;
+  *(u32 *)AT(sprite10ED0.target) = 0x28;
+  *(u16 *)AT(sprite10ED0.layer) = 1;
+  *AT(sprite10ED0.started) = 1;
+  *(u32 *)AT(sprite10ED0.playback) = 2;
+  AddDisplayChild(AT(panelFE28));
+  SetControlVisibility(AT(panelFE28), 0);
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)AT(panelFE28.receiver) = ptr;
+  SET_CALLBACK(i, AT(panelFE28.onUpdate), 160);
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)AT(examplePanel.receiver) = ptr;
+  SetControlVisibility(AT(panel117F0), 0);
+  SET_PRIORITY(AT(control118C8.attr164), 2);
+  SET_PRIORITY(AT(control11B10.attr164), 2);
+  i = 0;
   do {
-    iVar7 = iVar5 + 1;
-    *(ushort *)(arg0 + iVar5 * 0x170 + 0x15674) =
-         *(ushort *)(arg0 + iVar5 * 0x170 + 0x15674) & 0xf3ff | 0x400;
-    iVar5 = iVar7;
-  } while (iVar7 < 0xd);
-  iVar5 = 0;
+    offset = i + 1;
+    SET_PRIORITY((scene + i * CONTROL_SIZE + OFFSET(ruleItemButtons[0].attr164)), 1);
+    i = offset;
+  } while (offset < 0xd);
+  i = 0;
   do {
-    *(short *)(arg0 + iVar5 * 0x118 + 0x1815c) = *(short *)(iVar5 * 0x40 + 0x220ee32) + 5;
-    *(undefined2 *)(arg0 + iVar5 * 0x118 + 0x1815e) = *(undefined2 *)(iVar5 * 0x40 + 0x220ee34);
-    *(undefined2 *)(arg0 + iVar5 * 0x118 + 0x1821c) = 1;
-    *(undefined4 *)(arg0 + iVar5 * 0x118 + 0x18238) = 0;
-    AddDisplayChild(arg0 + 0x18070);
-    iVar5 = iVar5 + 1;
-  } while (iVar5 < 4);
-  *(ushort *)(arg0 + 0x1b50c) = *(ushort *)(arg0 + 0x1b50c) & 0xf3ff | 0xc00;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x23c)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1cb74) = (*(u32 *)(target_0220b5e0+0x238));
-  *(int *)(arg0 + 0x1cb78) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x3dc)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1cb7c) = (*(u32 *)(target_0220b5e0+0x3d8));
-  *(int *)(arg0 + 0x1cb80) = iVar5;
-  AddDisplayChild(arg0 + 0x1c450);
-  iVar5 = (*(s32 *)(target_0220b5e0+0x3cc)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1db84) = (*(u32 *)(target_0220b5e0+0x3c8));
-  *(int *)(arg0 + 0x1db88) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x61c)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1db8c) = (*(u32 *)(target_0220b5e0+0x618));
-  *(int *)(arg0 + 0x1db90) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x4dc)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1dcf4) = (*(u32 *)(target_0220b5e0+0x4d8));
-  *(int *)(arg0 + 0x1dcf8) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x74)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1dcfc) = (*(u32 *)(target_0220b5e0+0x70));
-  *(int *)(arg0 + 0x1dd00) = iVar5;
-  MoveWidgetToAbsolutePositionAlt(arg0 + 0x1e5e0,0,-0x10,8,'\x04');
-  arg0[0x1e60c] = arg0[0x1e60c] & 0xfe;
-  AddDisplayChild(arg0 + 0x1d460);
-  AddDisplayChild(arg0 + 0x1d460);
-  *(undefined4 *)(arg0 + 0x1f400) = 0;
-  *(undefined4 *)(arg0 + 0x1f3ec) = 1;
-  *(undefined2 *)(arg0 + 0x1f324) = 0x80;
-  *(undefined2 *)(arg0 + 0x1f326) = 0x60;
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0x1f368) = puVar4;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x4cc)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1f37c) = (*(u32 *)(target_0220b5e0+0x4c8));
-  *(int *)(arg0 + 0x1f380) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x4c4)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1f39c) = (*(u32 *)(target_0220b5e0+0x4c0));
-  *(int *)(arg0 + 0x1f3a0) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x21c)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1f3a4) = (*(u32 *)(target_0220b5e0+0x218));
-  *(int *)(arg0 + 0x1f3a8) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x4b4)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1f36c) = (*(u32 *)(target_0220b5e0+0x4b0));
-  *(int *)(arg0 + 0x1f370) = iVar5;
-  *(undefined2 *)(arg0 + 0x1f3e4) = 2;
-  bVar1 = arg0[0x1f330];
-  arg0[0x1f330] = bVar1 | 0x10;
-  arg0[0x1f330] = bVar1 | 0x30;
-  InsertChild((int)(arg0 + 0x1ede8),(int)(arg0 + 0x1f310),1);
-  *(undefined4 *)(arg0 + 0x1f518) = 0;
-  *(undefined2 *)(arg0 + 0x1f43c) = 0x80;
-  *(undefined2 *)(arg0 + 0x1f43e) = 0x60;
-  InsertChild((int)(arg0 + 0x1ede8),(int)(arg0 + 0x1f428),0);
-  iVar5 = (*(s32 *)(target_0220b5e0+0x4ac)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1f6a4) = (*(u32 *)(target_0220b5e0+0x4a8));
-  *(int *)(arg0 + 0x1f6a8) = iVar5;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x4a4)) + -0x70;
-  *(undefined4 *)(arg0 + 0x1f674) = (*(u32 *)(target_0220b5e0+0x4a0));
-  *(int *)(arg0 + 0x1f678) = iVar5;
-  arg0[0x1f639] = arg0[0x1f639] | 8;
-  *(undefined4 *)(arg0 + 0x1f950) = 0;
-  *(undefined2 *)(arg0 + 0x1f874) = 0x80;
-  *(undefined2 *)(arg0 + 0x1f876) = 0x68;
-  AddDisplayChild(arg0 + 0x1f788);
-  *(ushort *)(arg0 + 0x2065c) = *(ushort *)(arg0 + 0x2065c) & 0xf3ff | 0x400;
-  *(ushort *)(arg0 + 0x207cc) = *(ushort *)(arg0 + 0x207cc) & 0xf3ff | 0x800;
-  iVar5 = 0;
+    *(s16 *)(scene + i * SPRITE_SIZE + OFFSET(artSlotPreviews[0].x)) = *(s16 *)(i * 0x40 + 0x220ee32) + 5;
+    *(u16 *)(scene + i * SPRITE_SIZE + OFFSET(artSlotPreviews[0].y)) = *(u16 *)(i * 0x40 + 0x220ee34);
+    *(u16 *)(scene + i * SPRITE_SIZE + OFFSET(artSlotPreviews[0].layer)) = 1;
+    *(u32 *)(scene + i * SPRITE_SIZE + OFFSET(artSlotPreviews[0].playback)) = 0;
+    AddDisplayChild(AT(artPanel));
+    i = i + 1;
+  } while (i < 4);
+  SET_PRIORITY(AT(artButtons[32].attr164), 3);
+
+  /* The set-up panels: time, position, area, direction. */
+  SET_CALLBACK(i, AT(timeControls[4].hold8C), 71);
+  SET_CALLBACK(i, AT(timeControls[4].hold94), 123);
+  AddDisplayChild(AT(timePanel));
+  SET_CALLBACK(i, AT(timeRangeControls[4].hold8C), 121);
+  SET_CALLBACK(i, AT(timeRangeControls[4].hold94), 195);
+  SET_CALLBACK(i, AT(timeRangeControls[5].hold8C), 155);
+  SET_CALLBACK(i, AT(timeRangeControls[5].hold94), 14);
+  MoveDisplayObjectTo(AT(rangeEndCounter), 0, -0x10, 8, 4);
+  *AT(rangeEndCounter.inputFlags) = *AT(rangeEndCounter.inputFlags) & 0xfe;
+  AddDisplayChild(AT(timeRangePanel));
+  AddDisplayChild(AT(timeRangePanel));
+  *(u32 *)AT(positionSprite.playback) = 0;
+  *(u32 *)AT(positionSprite.wordDC) = 1;
+  *(u16 *)AT(positionSprite.x) = 0x80;
+  *(u16 *)AT(positionSprite.y) = 0x60;
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)AT(positionSprite.receiver) = ptr;
+  SET_CALLBACK(i, AT(positionSprite.onPress), 153);
+  SET_CALLBACK(i, AT(positionSprite.hold8C), 152);
+  SET_CALLBACK(i, AT(positionSprite.hold94), 67);
+  SET_CALLBACK(i, AT(positionSprite.onUpdate), 150);
+  *(u16 *)AT(positionSprite.layer) = 2;
+  flags = *AT(positionSprite.flags);
+  *AT(positionSprite.flags) = flags | 0x10;
+  *AT(positionSprite.flags) = flags | 0x30;
+  InsertChild((int)AT(positionPanel), (int)AT(positionSprite), 1);
+  *(u32 *)AT(referenceSprite.playback) = 0;
+  *(u16 *)AT(referenceSprite.x) = 0x80;
+  *(u16 *)AT(referenceSprite.y) = 0x60;
+  InsertChild((int)AT(positionPanel), (int)AT(referenceSprite), 0);
+  SET_CALLBACK(i, AT(areaControl.hold8C), 149);
+  SET_CALLBACK(i, AT(areaControl.onUpdate), 148);
+  *AT(areaControl.touchState) = *AT(areaControl.touchState) | 8;
+  *(u32 *)AT(sprite1F860.playback) = 0;
+  *(u16 *)AT(sprite1F860.x) = 0x80;
+  *(u16 *)AT(sprite1F860.y) = 0x68;
+  AddDisplayChild(AT(directionPanel));
+  SET_PRIORITY(AT(directionButtons[8].attr164), 1);
+  SET_PRIORITY(AT(directionButtons[9].attr164), 2);
+  i = 0;
   do {
-    iVar7 = iVar5 + 1;
-    *(ushort *)(arg0 + iVar5 * 0x170 + 0x21424) =
-         *(ushort *)(arg0 + iVar5 * 0x170 + 0x21424) & 0xf3ff | 0x400;
-    iVar5 = iVar7;
-  } while (iVar7 < 2);
-  arg0[0x230de] = 0x14;
-  iVar5 = (*(s32 *)(target_0220b5e0+0x49c)) + -0x70;
-  *(undefined4 *)(arg0 + 0x2305c) = (*(u32 *)(target_0220b5e0+0x498));
-  *(int *)(arg0 + 0x23060) = iVar5;
-  iVar5 = 0;
+    offset = i + 1;
+    SET_PRIORITY((scene + i * CONTROL_SIZE + OFFSET(confirmRowMarkers[0].attr164)), 1);
+    i = offset;
+  } while (offset < 2);
+
+  /* The layer order view: a button per object, its label, number and place. */
+  *AT(controls23000[0].drawOrder) = 0x14;
+  SET_CALLBACK(i, AT(controls23000[0].onUpdate), 147);
+  i = 0;
   do {
-    iVar7 = iVar5 * 0x170;
-    SetSpriteAnimParams(arg0 + iVar7 + 0x21828,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-    SetSpriteAnimationIndex(arg0 + iVar7 + 0x21828 + 200,(short)((uint)((iVar5 + 0x38) * 0x10000) >> 0x10));
-    sVar2 = (short)iVar5;
-    *(short *)(arg0 + iVar7 + 0x2183c) = sVar2 * 0xb + 0x36;
-    *(short *)(arg0 + iVar7 + 0x2183e) = sVar2 * -5 + 0x87;
-    *(undefined2 *)(arg0 + iVar7 + 0x21842) = 0xc;
-    *(undefined2 *)(arg0 + iVar7 + 0x21844) = 0xc;
-    arg0[iVar7 + 0x218e4] = (char)iVar5;
-    puVar4 = arg0;
-    if (arg0 != (undefined *)0x0) {
-      puVar4 = arg0 + 0x38;
-    }
-    *(undefined **)(arg0 + iVar7 + 0x21880) = puVar4;
-    iVar6 = (*(s32 *)(target_0220b5e0+0x494)) + -0x70;
-    *(undefined4 *)(arg0 + iVar7 + 0x21894) = (*(u32 *)(target_0220b5e0+0x490));
-    *(int *)(arg0 + iVar7 + 0x21898) = iVar6;
-    iVar6 = (*(s32 *)(target_0220b5e0+0x48c)) + -0x70;
-    *(undefined4 *)(arg0 + iVar7 + 0x2189c) = (*(u32 *)(target_0220b5e0+0x488));
-    *(int *)(arg0 + iVar7 + 0x218a0) = iVar6;
-    iVar6 = (*(s32 *)(target_0220b5e0+0x484)) + -0x70;
-    *(undefined4 *)(arg0 + iVar7 + 0x218b4) = (*(u32 *)(target_0220b5e0+0x480));
-    *(int *)(arg0 + iVar7 + 0x218b8) = iVar6;
-    iVar6 = (*(s32 *)(target_0220b5e0+0x47c)) + -0x70;
-    *(undefined4 *)(arg0 + iVar7 + 0x218bc) = (*(u32 *)(target_0220b5e0+0x478));
-    *(int *)(arg0 + iVar7 + 0x218c0) = iVar6;
-    AddDisplayChild(arg0 + 0x21750);
-    puVar4 = arg0 + iVar7 + 0x24870;
-    SetSpriteAnimParams(puVar4,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-    SetSpriteAnimationIndex(puVar4 + 200,0xda);
-    *(ushort *)(puVar4 + 0x164) = *(ushort *)(puVar4 + 0x164) & 0xf3ff | 0x800;
-    sVar3 = sVar2 * -0xe + 0x4a;
-    *(short *)(arg0 + iVar7 + 0x24884) = sVar2 + 0x5c;
-    *(short *)(arg0 + iVar7 + 0x24886) = sVar3;
-    puVar4 = arg0 + iVar7 + 0x232e0;
-    SetSpriteAnimParams(puVar4,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-    SetSpriteAnimationIndex(puVar4 + 200,(short)((uint)((iVar5 + 0x38) * 0x10000) >> 0x10));
-    puVar8 = arg0 + iVar7 + 0x25e00;
-    *(ushort *)(puVar4 + 0x164) = *(ushort *)(puVar4 + 0x164) & 0xf3ff | 0x800;
-    *(short *)(arg0 + iVar7 + 0x232f4) = sVar2 + 0x5c;
-    *(short *)(arg0 + iVar7 + 0x232f6) = sVar3;
-    iVar6 = *(int *)(arg0 + 0x24e4);
-    SetSpriteAnimParams(puVar8,*(int *)(arg0 + 0x24e0),iVar6,0);
-    SetSpriteAnimationIndex(puVar8 + 200,0x2b);
-    iVar6 = GetSpriteTileNumber(puVar8 + 200);
-    *(ushort *)(puVar8 + 0x164) =
-         *(ushort *)(puVar8 + 0x164) & 0xfc00 | (0x300 - (short)iVar6) + sVar2 * 4 & 0x3ffU;
-    *(ushort *)(puVar8 + 0x164) = *(ushort *)(puVar8 + 0x164) & 0xf3ff | 0x800;
-    *(short *)(arg0 + iVar7 + 0x25e14) = sVar2 + 0x34;
-    *(short *)(arg0 + iVar7 + 0x25e16) = sVar3;
-    AddDisplayChild(arg0 + 0x22f28);
-    AddDisplayChild(arg0 + 0x22f28);
-    AddDisplayChild(arg0 + 0x22f28);
-    iVar5 = iVar5 + 1;
-  } while (iVar5 < 0xf);
-  arg0[0x21824] = 1;
-  InsertChild((int)(arg0 + 0x21678),(int)(arg0 + 0x21750),0);
-  iVar5 = 0;
+    offset = i * CONTROL_SIZE;
+    SetSpriteAnimParams(scene + offset + OFFSET(controls21828), *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0);
+    SetSpriteAnimationIndex(scene + offset + OFFSET(controls21828) + CONTROL(image), (short)((u32)((i + 0x38) * 0x10000) >> 0x10));
+    x = (short)i;
+    *(s16 *)(scene + offset + OFFSET(controls21828[0].x)) = x * 0xb + 0x36;
+    *(s16 *)(scene + offset + OFFSET(controls21828[0].y)) = x * -5 + 0x87;
+    *(u16 *)(scene + offset + OFFSET(controls21828[0].halfWidth)) = 0xc;
+    *(u16 *)(scene + offset + OFFSET(controls21828[0].halfHeight)) = 0xc;
+    scene[offset + OFFSET(controls21828[0].id)] = (char)i;
+    SET_SCENE_CONTROL(ptr);
+    *(u8 **)(scene + offset + OFFSET(controls21828[0].receiver)) = ptr;
+    SET_CALLBACK(word, (scene + offset + OFFSET(controls21828[0].onPress)), 146);
+    SET_CALLBACK(word, (scene + offset + OFFSET(controls21828[0].callback74)), 145);
+    SET_CALLBACK(word, (scene + offset + OFFSET(controls21828[0].hold8C)), 144);
+    SET_CALLBACK(word, (scene + offset + OFFSET(controls21828[0].hold94)), 143);
+    AddDisplayChild(AT(panel21750));
+    ptr = scene + offset + OFFSET(controls24870);
+    SetSpriteAnimParams(ptr, *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0);
+    SetSpriteAnimationIndex(ptr + CONTROL(image), 0xda);
+    SET_PRIORITY((ptr + CONTROL(attr164)), 2);
+    y = x * -0xe + 0x4a;
+    *(s16 *)(scene + offset + OFFSET(controls24870[0].x)) = x + 0x5c;
+    *(s16 *)(scene + offset + OFFSET(controls24870[0].y)) = y;
+    ptr = scene + offset + OFFSET(controls232E0);
+    SetSpriteAnimParams(ptr, *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0);
+    SetSpriteAnimationIndex(ptr + CONTROL(image), (short)((u32)((i + 0x38) * 0x10000) >> 0x10));
+    sprite = scene + offset + OFFSET(controls25E00);
+    SET_PRIORITY((ptr + CONTROL(attr164)), 2);
+    *(s16 *)(scene + offset + OFFSET(controls232E0[0].x)) = x + 0x5c;
+    *(s16 *)(scene + offset + OFFSET(controls232E0[0].y)) = y;
+    word = *(int *)AT(words24C8[7]);
+    SetSpriteAnimParams(sprite, *(int *)AT(words24C8[6]), word, 0);
+    SetSpriteAnimationIndex(sprite + CONTROL(image), 0x2b);
+    word = GetSpriteTileNumber(sprite + CONTROL(image));
+    *(u16 *)(sprite + CONTROL(attr164)) =
+         *(u16 *)(sprite + CONTROL(attr164)) & 0xfc00 | (0x300 - (short)word) + x * 4 & 0x3ffU;
+    SET_PRIORITY((sprite + CONTROL(attr164)), 2);
+    *(s16 *)(scene + offset + OFFSET(controls25E00[0].x)) = x + 0x34;
+    *(s16 *)(scene + offset + OFFSET(controls25E00[0].y)) = y;
+    AddDisplayChild(AT(panel22F28));
+    AddDisplayChild(AT(panel22F28));
+    AddDisplayChild(AT(panel22F28));
+    i = i + 1;
+  } while (i < 0xf);
+  *AT(panel21750.padBC[24]) = 1;
+  InsertChild((int)AT(panel21678), (int)AT(panel21750), 0);
+  i = 0;
   do {
-    iVar7 = iVar5 * 0x170;
-    puVar4 = arg0 + iVar7 + 0x27468;
-    SetSpriteAnimParams(puVar4,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-    SetSpriteAnimationIndex(puVar4 + 200,0x79);
-    arg0[iVar7 + 0x27524] = (char)iVar5;
-    puVar4[0x20] = puVar4[0x20] | 0x80;
-    puVar4 = arg0;
-    if (arg0 != (undefined *)0x0) {
-      puVar4 = arg0 + 0x38;
-    }
-    *(undefined **)(arg0 + iVar7 + 0x274c0) = puVar4;
-    AddDisplayChild(arg0 + 0x27390);
-    iVar5 = iVar5 + 1;
-  } while (iVar5 < 0x28);
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
+    offset = i * CONTROL_SIZE;
+    ptr = scene + offset + OFFSET(confetti);
+    SetSpriteAnimParams(ptr, *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0);
+    SetSpriteAnimationIndex(ptr + CONTROL(image), 0x79);
+    scene[offset + OFFSET(confetti[0].id)] = (char)i;
+    ptr[CONTROL(flags)] = ptr[CONTROL(flags)] | 0x80;
+    SET_SCENE_CONTROL(ptr);
+    *(u8 **)(scene + offset + OFFSET(confetti[0].receiver)) = ptr;
+    AddDisplayChild(AT(confettiPanel));
+    i = i + 1;
+  } while (i < 0x28);
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)AT(confettiPanel.receiver) = ptr;
+  SetWidgetListVisibility(AT(confettiPanel), 0);
+  *AT(confettiPanel.flags) = *AT(confettiPanel.flags) & 0xdf | 0x80;
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)(AT(listControl) + CONTROL(receiver)) = ptr;
+  *AT(listControl[33]) = *AT(listControl[33]) & 0xfe | 1;
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  AddDisplayChild(AT(control));
+  i = ResumeTutorialScript(AT(promptSprite));
+  if (i != 0) {
+    SetUpSceneBalloon(scene);
+    HideControlAndRefresh(AT(textWidget));
+    SET_SCENE_CONTROL(ptr);
+    *(u8 **)(AT(textWidget) + CONTROL(receiver)) = ptr;
+    SetSpriteAnimParams(AT(control2B2B4), *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0);
+    SET_SCENE_CONTROL(ptr);
+    ((DispatchSlot14 *)(AT(control2B2B4)))->method_14(&(*(u8 *)target_02208a7c), ptr);
+    SetControlVisibility(AT(control2B2B4), 0);
+    *AT(control2B2B4.pad18) = 1;
+    SetUpEventProcSprite(AT(promptSprite), *(int *)AT(words24C8[6]), *(int *)AT(words24C8[7]), 0, 0x7a);
+    SET_SCENE_CONTROL(ptr);
+    *(u8 **)AT(promptSprite[88]) = ptr;
+    *(u8 **)AT(promptSprite[280]) = AT(listControl);
+    *(u8 **)AT(promptSprite[284]) = AT(padEDC);
+    *(u8 **)AT(promptSprite[288]) = AT(control2B2B4);
+    *(u8 **)AT(promptSprite[292]) = AT(textWidget);
+    *(u8 **)AT(promptSprite[276]) = AT(pad110[140]);
+    *(u8 **)AT(promptSprite[272]) = AT(tilemaps[9]);
+    *(u16 *)AT(promptSprite[216]) = 0x280;
+    SET_CALLBACK(i, AT(promptSprite[736]), 142);
   }
-  *(undefined **)(arg0 + 0x273e8) = puVar4;
-  SetWidgetListVisibility(arg0 + 0x27390,0);
-  arg0[0x273b0] = arg0[0x273b0] & 0xdf | 0x80;
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
+  SET_SCENE_CONTROL(ptr);
+  *(u8 **)AT(control.receiver) = ptr;
+  SET_SCENE_CONTROL(ptr);
+  SetChildrenReceiver(AT(control), (int)ptr);
+  SetWidgetListVisibility(AT(control), 0);
+  SetControlVisibility(AT(panel29F0), 1);
+  SetControlVisibility(AT(panel55E8), 1);
+  SetControlVisibility(AT(panel63B0), 1);
+  SetControlVisibility(AT(topBar), 1);
+  SetControlVisibility(AT(previewPanel), 1);
+  SetControlVisibility(AT(padEDC), 1);
+  SetControlVisibility(AT(promptSprite), 1);
+  InitializePromptTextLayers(scene, 0, 0, 1);
+  if (EDIT_LOCK != 3) {
+    ptr = (unsigned char *)(GetMessageString((u32)gMessageBank, 0x15001c));
+    SetPromptTextImmediate(scene, (int)ptr);
   }
-  *(undefined **)(arg0 + 0x2b230) = puVar4;
-  arg0[0x2b1f9] = arg0[0x2b1f9] & 0xfe | 1;
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  AddDisplayChild(arg0 + 0x38);
-  iVar5 = CheckScriptSceneReady(arg0 + 0x2b424);
-  if (iVar5 != 0) {
-    InitSceneScriptControls(arg0);
-    HideControlAndRefresh(arg0 + 0x2ade8);
-    puVar4 = arg0;
-    if (arg0 != (undefined *)0x0) {
-      puVar4 = arg0 + 0x38;
-    }
-    *(undefined **)(arg0 + 0x2ae40) = puVar4;
-    SetSpriteAnimParams(arg0 + 0x2b2b4,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0);
-    puVar4 = arg0;
-    if (arg0 != (undefined *)0x0) {
-      puVar4 = arg0 + 0x38;
-    }
-    ((DispatchSlot14 *)((arg0 + 0x2b2b4)))->method_14(&(*(u8 *)target_02208a7c), puVar4);
-    SetControlVisibility(arg0 + 0x2b2b4,0);
-    arg0[0x2b2cc] = 1;
-    SetUpEventProcSprite(arg0 + 0x2b424,*(int *)(arg0 + 0x24e0),*(int *)(arg0 + 0x24e4),0,0x7a);
-    puVar4 = arg0;
-    if (arg0 != (undefined *)0x0) {
-      puVar4 = arg0 + 0x38;
-    }
-    *(undefined **)(arg0 + 0x2b47c) = puVar4;
-    *(undefined **)(arg0 + 0x2b53c) = arg0 + 0x2b1d8;
-    *(undefined **)(arg0 + 0x2b540) = arg0 + 0xedc;
-    *(undefined **)(arg0 + 0x2b544) = arg0 + 0x2b2b4;
-    *(undefined **)(arg0 + 0x2b548) = arg0 + 0x2ade8;
-    *(undefined **)(arg0 + 0x2b538) = arg0 + 0x19c;
-    *(undefined **)(arg0 + 0x2b534) = arg0 + 0x299c;
-    *(undefined2 *)(arg0 + 0x2b4fc) = 0x280;
-    iVar5 = (*(s32 *)(target_0220b5e0+0x474)) + -0x70;
-    *(undefined4 *)(arg0 + 0x2b704) = (*(u32 *)(target_0220b5e0+0x470));
-    *(int *)(arg0 + 0x2b708) = iVar5;
-  }
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  *(undefined **)(arg0 + 0x90) = puVar4;
-  puVar4 = arg0;
-  if (arg0 != (undefined *)0x0) {
-    puVar4 = arg0 + 0x38;
-  }
-  SetChildrenReceiver(arg0 + 0x38,(int)puVar4);
-  SetWidgetListVisibility(arg0 + 0x38,0);
-  SetControlVisibility(arg0 + 0x29f0,1);
-  SetControlVisibility(arg0 + 0x55e8,1);
-  SetControlVisibility(arg0 + 0x63b0,1);
-  SetControlVisibility(arg0 + 0x6e98,1);
-  SetControlVisibility(arg0 + 0xec00,1);
-  SetControlVisibility(arg0 + 0xedc,1);
-  SetControlVisibility(arg0 + 0x2b424,1);
-  InitializePromptTextLayers(arg0,0,'\0',1);
-  if ((*(s32 *)gEditLock) != 3) {
-    puVar4 = (unsigned char *)(GetMessageString(((u32)gMessageBank),0x15001c));
-    SetPromptTextImmediate(arg0,(int)puVar4);
-  }
-  HideElementAtD4C((int)arg0);
-  InitSceneSubobjectD4C((int)arg0);
-  SetControlVisibility(arg0 + 0xd4c,0);
-  *(undefined2 *)(arg0 + 0x2b88c) = 0;
-  InitCanvasSurface(arg0 + 0x2b878,0x20,0x18);
-  FillCanvas(arg0 + 0x2b878,0);
-  *(undefined4 *)(arg0 + 0x2b890) = 0x20;
-  *(undefined4 *)(arg0 + 0x2b894) = 0xe0;
-  *(undefined4 *)(arg0 + 0x2b898) = 0x20;
-  *(undefined4 *)(arg0 + 0x2b89c) = 0xa0;
-  iVar5 = HasBackgroundPixels((*(u32 * *)gSaveWriteRecord));
-  if (iVar5 == 0) {
-    FillCanvasRect(arg0 + 0x2b878,0x20,0x20,0xc0,0x80,0xe);
+  SlideHelpTextOut((int)scene);
+  FinishHelpTextSlide((int)scene);
+  SetControlVisibility(AT(sceneWidgetD4C), 0);
+  *(u16 *)AT(canvas2B878[20]) = 0;
+  InitCanvasSurface(AT(canvas2B878), 0x20, 0x18);
+  FillCanvas(AT(canvas2B878), 0);
+  *(u32 *)AT(canvas2B878[24]) = 0x20;
+  *(u32 *)AT(canvas2B878[28]) = 0xe0;
+  *(u32 *)AT(canvas2B878[32]) = 0x20;
+  *(u32 *)AT(canvas2B878[36]) = 0xa0;
+  i = HasBackgroundPixels(EDITED_GAME);
+  if (i == 0) {
+    FillCanvasRect(AT(canvas2B878), 0x20, 0x20, 0xc0, 0x80, 0xe);
   }
   else {
-    WritePackedTileRegion(arg0 + 0x2b878,(u8 *)(*(u32 * *)gSaveWriteRecord) + 0x100);
+    WritePackedTileRegion(AT(canvas2B878), (u8 *)EDITED_GAME + 0x100);
   }
-  SetTileLayer(arg0 + 0x2b978,(int)(arg0 + 0x2b878),0x17,1);
-  SetTileLayer(arg0 + 0x2b984,(int)(arg0 + 0x2b878),0x27,1);
-  SetTileLayer(arg0 + 0x2b990,(int)(arg0 + 0x2b8f8),0x37,1);
-  ApplyTextFieldBuffer((int)(arg0 + 0x73c0));
-  DrawAllObjectSlotPreviews((int)arg0);
-  RefreshEditorObjectToolbar(arg0,1,1,0);
-  iVar5 = IsSceneEnabled();
-  if (iVar5 != 0) {
-    PlaySoundIfEnabled((int)(arg0 + 0x29e8),0x168);
+  SetTileLayer(AT(tileGraphics), (int)AT(canvas2B878), 0x17, 1);
+  SetTileLayer(AT(tileGraphics[1]), (int)AT(canvas2B878), 0x27, 1);
+  SetTileLayer(AT(tileGraphics[2]), (int)AT(canvas2B8F8), 0x37, 1);
+  DrawWorkCreationTitle((int)AT(topBarButtons[3]));
+  DrawAllObjectSlotPreviews((int)scene);
+  RefreshEditorObjectToolbar(scene, 1, 1, 0);
+  i = IsSaveFlag2ClearOrEditLocked();
+  if (i != 0) {
+    PlaySoundIfEnabled((int)AT(sound29E8), 0x168);
   }
-  SeekControlAnimationToEnd(arg0 + 0x3088);
-  SeekControlAnimationToEnd(arg0 + 0x31f8);
-  iVar5 = HasAnyMicrogameObject((int)(*(u32 * *)gSaveWriteRecord));
-  if (iVar5 == 0) {
-    SelectSecondEditorTab(arg0,(undefined *)0x0);
+  JumpObjectMotionToEnd(AT(controls2AC8[4]));
+  JumpObjectMotionToEnd(AT(controls2AC8[5]));
+  i = HasAnyMicrogameObject((int)EDITED_GAME);
+  if (i == 0) {
+    SelectEditorObjectsTab(scene, 0);
   }
-  CheckFileExistsWhenIdle((undefined *)((u32)gSound),0x1e);
-  StartDisplayFade(arg0 + 0x2b1d8,1,0x10,1,'\x01');
-  *(undefined4 *)(arg0 + 0x2b28c) = 0;
-  *(undefined4 *)(arg0 + 0x2b290) = 0;
-  iVar5 = IsSceneEnabled();
-  if (iVar5 != 0) {
-    PlaySoundIfEnabled((int)(arg0 + 0x29e8),0x168);
+  LoadScreenSoundGroup((u32)gSound, 0x1e);
+  StartDisplayFade(AT(listControl), 1, 0x10, 1, 1);
+  *(u32 *)AT(listControl[180]) = 0;
+  *(u32 *)AT(listControl[184]) = 0;
+  i = IsSaveFlag2ClearOrEditLocked();
+  if (i != 0) {
+    PlaySoundIfEnabled((int)AT(sound29E8), 0x168);
   }
-  return;
 }
 

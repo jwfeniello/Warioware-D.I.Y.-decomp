@@ -1,30 +1,37 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlaySoundOnce main_02005bbc_usa_context
 #define PlaySoundIfEnabled main_02005b84_usa_context
 #define PlaySoundById target_0208e930
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/system.h"
 
- PlaySoundById();
-extern M2C_UNK target_0219f010;
+void PlaySoundById();
 
-void PlaySoundOnce(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 4) != 0) {
+/* The word block at data_0219f010; the byte at 0xD0 (BSS before the backup
+ * device) allows sounds, probably a sound option. */
+extern unsigned char target_0219f010[];
+#define SOUND_ALLOWED target_0219f010[0xD0]
+
+/* A sound handle of a screen. */
+typedef struct SoundPlayer {
+    int handle;
+    unsigned char playing;             /* 0x4 set by PlaySoundOnce */
+} SoundPlayer;
+
+/* Plays a sound effect unless the handle has already played one; the caller
+ * clears `playing` to allow the next (StopSoundHandle_02005be0). */
+void PlaySoundOnce(SoundPlayer *player, int sound) {
+    if (player->playing != 0) {
         return;
     }
-    PlaySoundById((s32) arg0, arg1);
-    M2C_FIELD(arg0, u8 *, 4) = 1U;
+    PlaySoundById(player, sound);
+    player->playing = 1;
 }
 
-void PlaySoundIfEnabled(s32 arg0, s32 arg1) {
-    if (M2C_FIELD(&target_0219f010, u8 *, 0xD0) == 0) {
+/* Plays a sound effect if sounds are allowed. */
+void PlaySoundIfEnabled(int player, int sound) {
+    if (SOUND_ALLOWED == 0) {
         return;
     }
-    PlaySoundById(arg0, arg1);
+    PlaySoundById(player, sound);
 }
-

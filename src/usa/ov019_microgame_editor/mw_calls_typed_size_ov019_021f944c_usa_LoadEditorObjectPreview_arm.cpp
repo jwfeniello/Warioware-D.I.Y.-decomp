@@ -5,9 +5,10 @@
 #define SetEntryAnimation target_02011960
 #define GetObjectSize target_02030fec
 #define gSaveWriteRecord target_021cb850
-#define UpdateEditorObjectAnimationRecord target_02032fd8
+#define gMicrogameEditorCallbacks target_0220b5e0
+#define SetDisplaySpriteStartArt target_02032fd8
 #define ReadRuleBits target_0202d690
-#define UpdateEditorAnimationE8 target_02011910
+#define RestartSpriteImageAnimation target_02011910
 #define SetMotionOffset target_0200e560
 #define IsObjectInFrontOf target_02031b7c
 /* NAMES END */
@@ -18,8 +19,8 @@ typedef unsigned u32;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
-void UpdateEditorAnimationE8(u8 *), UpdateEditorObjectAnimationRecord(EditorSprite *, u8 *game, int object),
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
+void RestartSpriteImageAnimation(u8 *), SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
     SetMotionOffset(u8 *, short, short), SetControlVisibility(void *, int);
 int IsObjectInFrontOf(u8 *, int, int), ClampUnsigned_021e389c(int, int, int),
     ReadRuleBits(const void *bits, int start, int width);
@@ -65,7 +66,7 @@ extern "C" void StartEditorSwitchPreview(MicrogameEditor *editor) {
   state = editor->state.current;
   object = -1U;
   switch (state) {
-  case 24:
+  case EDITOR_SWITCH_TEST:
     value = editor->pickedValue;
     on24 = 1;
     if ((value != 1) && (value != 2)) {
@@ -76,7 +77,7 @@ extern "C" void StartEditorSwitchPreview(MicrogameEditor *editor) {
         READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], SWITCH_CONDITION_OBJECT),
         0U, 0xEU);
     break;
-  case 56:
+  case EDITOR_SWITCH_ACTION:
     if (editor->pickedValue == 0) {
       on56 = 1;
     } else {
@@ -85,7 +86,7 @@ extern "C" void StartEditorSwitchPreview(MicrogameEditor *editor) {
     editor->spriteFD10.switchOn = on56;
     object = editor->object;
     break;
-  case 67:
+  case EDITOR_WIN_SWITCH_TEST:
     if (editor->pickedValue == 0) {
       on67 = 1;
     } else {
@@ -99,7 +100,7 @@ extern "C" void StartEditorSwitchPreview(MicrogameEditor *editor) {
     SetControlVisibility(&editor->panelF7E8, 1);
     SetControlVisibility(&editor->spriteFD10, 1);
     u8 **const model = &gSaveWriteRecord;
-    UpdateEditorObjectAnimationRecord(&editor->spriteFD10, (*model), object);
+    SetDisplaySpriteStartArt(&editor->spriteFD10, (*model), object);
     startRule = (SavedRule *)((object * GAME_RULES_PER_OBJECT) + (s32)((*model) + GAME_RULES));
     editor->spriteFD10.playback =
         ClampUnsigned_021e389c(READ_FIELD(&startRule->actions[0], START_PLAYBACK), 0U, 2U);
@@ -114,7 +115,7 @@ extern "C" void StartEditorSwitchPreview(MicrogameEditor *editor) {
     SetEntryAnimation(&editor->controlsF8C0[2], 0, offAnimation);
     editor->controlsF8C0[2].imageF4 = 0;
     editor->panelF7E8.time = 0;
-    MemberCallbackRecord c = target_0220b5e0[SWITCH_PREVIEW_CALLBACK];
+    MemberCallbackRecord c = gMicrogameEditorCallbacks[SWITCH_PREVIEW_CALLBACK];
     c.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&editor->panelF7E8.onUpdate = c;
   }

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetScenePanelControlsVisibility ov024_021ef05c_usa_m2c_sweep_sp2p4_natural_o2p
+#define ShowOrbulonHeight ov024_021ef05c_usa_m2c_sweep_sp2p4_natural_o2p
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,7 +12,7 @@ typedef s32 M2C_UNK;
 
 M2C_UNK SetControlVisibility();
 
-void SetScenePanelControlsVisibility(void *arg0) {
+void ShowOrbulonHeight(void *arg0) {
     s32 var_r7;
 
     SetControlVisibility(arg0 + 0x43048, 1);

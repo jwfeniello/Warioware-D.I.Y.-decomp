@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define GetField00 target_0204f800
-#define GetArrayElement target_0204f808
-#define FreeEntryListWithCallbacks target_0204f7b8
+#define ArrayLength target_0204f800
+#define ArrayNth target_0204f808
+#define ArrayFree target_0204f7b8
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -10,9 +9,9 @@ typedef unsigned char u8;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-s32 GetField00(s32 *);
-s32 GetArrayElement(s32 *, s32);
-void FreeEntryListWithCallbacks(s32 *);
+s32 ArrayLength(s32 *);
+s32 ArrayNth(s32 *, s32);
+void ArrayFree(s32 *);
 void target_0205a620(s32 *);
 void target_0205ac24(void *);
 
@@ -24,15 +23,15 @@ void main_0205ada4_usa_refined(void *arg0) {
 
     temp_r0 = M2C_FIELD(arg0, s32 **, 0x164);
     if (temp_r0 != NULL) {
-        temp_r0_2 = GetField00(temp_r0);
+        temp_r0_2 = ArrayLength(temp_r0);
         var_r4 = 0;
         if (temp_r0_2 > 0) {
             do {
-                target_0205ac24((void *) GetArrayElement(M2C_FIELD(arg0, s32 **, 0x164), var_r4));
+                target_0205ac24((void *) ArrayNth(M2C_FIELD(arg0, s32 **, 0x164), var_r4));
                 var_r4 += 1;
             } while (var_r4 < temp_r0_2);
         }
-        FreeEntryListWithCallbacks(M2C_FIELD(arg0, s32 **, 0x164));
+        ArrayFree(M2C_FIELD(arg0, s32 **, 0x164));
         M2C_FIELD(arg0, s32 **, 0x164) = NULL;
     }
     temp_r0_3 = M2C_FIELD(arg0, s32 **, 0x160);

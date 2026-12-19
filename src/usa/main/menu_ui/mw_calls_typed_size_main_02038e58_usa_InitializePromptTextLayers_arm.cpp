@@ -11,10 +11,10 @@
 #define AddDisplayChild target_02010eb0
 #define gBgLayers target_021a0ad0
 #define gSubBg1 target_021a0b34
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define QueueCanvasToVram target_01ff87cc
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gScreens target_020c94f4
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -37,14 +37,14 @@ struct MotionFlags {
 };
 extern "C" {
 extern u8 target_020c1a88[], target_020c1ae4[], gFont[];
-void LoadTwoResources(u8 *), InitCanvasSurface(CanvasSurface *, int, int),
+void SetRomDirectory(u8 *), InitCanvasSurface(CanvasSurface *, int, int),
     LoadCharacterGraphicsFile(int, u8 *, int, int), FillTilemapRange(BgLayer *, int),
     CopyTilemapRectangle(BgLayer *, int, int, int, int, u8 *, int, int),
     FillTilemapSequence(BgLayer *, int, int, int, int, int),
     NNS_G2dCharCanvasInitForBG(SceneCharCanvas *, u8 *, int, int, int),
     NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, u8 *, int, int),
     QueueCanvasToVram(CanvasSurface *, int, int),
-    MoveWidgetToAbsolutePositionAlt(SceneWidget *, int, int, int, int),
+    MoveDisplayObjectTo(SceneWidget *, int, int, int, int),
     AddDisplayChild(SceneList *, SceneWidget *);
 }
 
@@ -68,7 +68,7 @@ void LoadTwoResources(u8 *), InitCanvasSurface(CanvasSurface *, int, int),
  * control too; widgets[2] always is. */
 extern "C" void InitializePromptTextLayers(SceneBase *scene, const char *message,
                                            u8 alternate, int attach) {
-  LoadTwoResources(target_020c1a88);
+  SetRomDirectory(target_020c1a88);
   scene->barAlternate = alternate;
   InitCanvasSurface(&scene->barImages[0], BAR_COLUMNS, BAR_ROWS);
   InitCanvasSurface(&scene->barImages[1], BAR_COLUMNS, BAR_ROWS);
@@ -113,7 +113,7 @@ extern "C" void InitializePromptTextLayers(SceneBase *scene, const char *message
     ((MenuWidget *)&scene->widgets[1])->x = 2;
     ((MenuWidget *)&scene->widgets[1])->receiver = SCENE_RECEIVER(scene);
     ((MenuWidget *)&scene->widgets[1])->step = gSceneSteps[SCENE_STEP_BG_SCROLL_1EC];
-    MoveWidgetToAbsolutePositionAlt(&scene->widgets[1], 2, 32, 16, 1);
+    MoveDisplayObjectTo(&scene->widgets[1], 2, 32, 16, 1);
     ((MotionFlags *)&scene->widgets[1].motion[8])->active = 1;
     AddDisplayChild(&scene->control, &scene->widgets[1]);
   }

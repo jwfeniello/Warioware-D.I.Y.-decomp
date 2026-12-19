@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TickDelayedTransferSound ov005_02201d80_usa_m2c_records_members_sweep_sp2p4_natural
 #define UpdateTransferRecordPreview ov005_022022e4_usa_m2c_records_members_sweep_sp2p4_natural
 #define gSaveManager target_021a2d24
 #define gSaveWorkBuffer target_021a5d24
 #define UpdateSaveLoad target_0202c054
-#define IsSaveRecordMatch target_02040094
+#define IsShelfEntryInSlot target_02040094
 #define IsTransferWidgetActive target_02202b54
 #define PlaySoundEffect target_02005ba4
 #define CopyRecordPreviewTiles target_02042790
@@ -105,7 +104,7 @@ struct Data_func_ov005_02202b54_arg0 {
 extern s32 gSaveManager;
 extern s32 gSaveWorkBuffer;
 s32 UpdateSaveLoad(struct Data_UpdatePreviewWorker_arg0 *, M2C_UNK *);
-s32 IsSaveRecordMatch(struct Data_IsSaveRecordMatch_arg0 *, s32);
+s32 IsShelfEntryInSlot(struct Data_IsSaveRecordMatch_arg0 *, s32);
 s32 IsTransferWidgetActive(struct Data_func_ov005_02202b54_arg0 *);
 void PlaySoundEffect(void *, s32);
 void CopyRecordPreviewTiles(struct Data_CopyRecordPreviewTiles_arg0 *, M2C_UNK *);
@@ -175,7 +174,7 @@ void UpdateTransferRecordPreview(struct Data_func_ov005_022022e4_arg0 *arg0) {
             CopyRecordPreviewTiles((struct Data_CopyRecordPreviewTiles_arg0 *) (&arg0->padding_0[0x3DC] + 0x22800), (s32 *) temp_r1_3);
             if (((u32) (arg0->field_19214 << 0x1C) >> 0x1F) != 0) {
                 temp_r1_4 = arg0->field_22b84;
-                if ((temp_r1_4 >= 0) && (arg0->field_25de != 0) && ((arg0->field_25ac == 0) || (IsSaveRecordMatch((struct Data_IsSaveRecordMatch_arg0 *) (&arg0->padding_0[0x1F4] + 0x19000), temp_r1_4) == 0))) {
+                if ((temp_r1_4 >= 0) && (arg0->field_25de != 0) && ((arg0->field_25ac == 0) || (IsShelfEntryInSlot((struct Data_IsSaveRecordMatch_arg0 *) (&arg0->padding_0[0x1F4] + 0x19000), temp_r1_4) == 0))) {
                     SetTransferSelectionControlVisibility(arg0, 1, 0);
                 }
             }

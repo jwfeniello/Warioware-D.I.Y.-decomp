@@ -1,101 +1,91 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_StartIntro ov022_021e87b8_usa_InitializeBackgroundAndSpriteGroup
-#define gScreens target_020c94f4
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define SetSpriteAnimParams target_020118bc
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define AddDisplayChild target_02010eb0
-#define gOamSystem target_021a0b70
 #define QueueObjCharData target_0200b1c0
-#define LoadSceneResourceDefault target_02007a58
+#define LoadPaletteFile target_02007a58
 #define LoadPaletteFromBuffer target_02007b0c
 #define QueueCanvasToVram target_01ff87cc
 #define LoadTileResourceAt target_02008fac
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define PlaySoundIfEnabled target_02005b84
+#define gOamSystem target_021a0b70
+#define GetPaletteIndexForTarget target_02007eb0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/jimmy_t_stage.h"
+
 extern "C" {
-extern u8 gScreens[], gPalettes[], target_021a0af8[],
-    target_021a0b48[], gOamSystem[], target_021ed7d4[], target_021ed7e0[],
-    target_021ed8d4[], target_022180ac[], target_0221a974[];
-int GetSpriteShapeSizeIndex(int);
-int LoadTwoResources(void *), QueueObjCharData(void *, int, void *, int, int),
-    LoadSceneResourceDefault(void *, void *, int), LoadPaletteFromBuffer(void *, void *, int),
-    QueueCanvasToVram(void *, int, int), LoadTileResourceAt(void *, int, void *),
-    SetSpriteAnimParams(void *, int, int, int), SetSpriteAnimationIndex(void *, int),
-    SetControlVisibility(void *, int), AddDisplayChild(void *, void *),
-    PlaySoundIfEnabled(void *, int);
+extern char gJimmyTDirectory[], gJimmyTIntroPaletteFile[];
+extern u8 gJimmyTSpritePalette[], gJimmyTBottomSpriteChars[], gJimmyTTopSpriteChars[];
+int GetPaletteIndexForTarget(int);
+int SetRomDirectory(char *), QueueObjCharData(OamSystem *, int, u8 *, int, int),
+    LoadPaletteFile(PaletteBuffer *, char *, int), LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int),
+    QueueCanvasToVram(CanvasSurface *, int, int), LoadTileResourceAt(BgLayer *, int, Tilemap *),
+    SetSpriteAnimParams(StageSprite *, int, int, int), SetSpriteAnimationIndex(SpriteImage *, int),
+    SetControlVisibility(StageSprite *, int), AddDisplayChild(PlayList *, StageSprite *),
+    PlaySoundIfEnabled(u8 *, int);
 }
 
-extern "C" void
-JimmyTStage_StartIntro(u8 *scene) {
-  int offset;
+/* Hook startIntro: the first picture of the opening film, Jimmy's face in
+ * grey on the top screen and his fist on the bottom one, with the hand,
+ * the words and the four life notes still hidden. */
+extern "C" void JimmyTStage_StartIntro(JimmyTStage *stage) {
   int i;
   int j;
-  u8 *actor;
 
-  LoadTwoResources(target_021ed7d4);
-  (*(int *)(gScreens + 0x10)) = 0x15;
-  (*(int *)(gScreens + 0x138)) = 0x15;
-  (*(int *)(gScreens + 0x30)) = 2;
-  (*(int *)(gScreens + 0x158)) = 2;
-  (*(int *)(gScreens + 0x48)) = 4;
-  (*(int *)(gScreens + 0x170)) = 4;
-  (*(int *)(gScreens + 0x64)) = 0;
-  (*(int *)(gScreens + 0x68)) = 1;
-  (*(int *)(gScreens + 0x6C)) = 2;
-  (*(int *)(gScreens + 0x18C)) = 0;
-  (*(int *)(gScreens + 0x190)) = 1;
-  (*(int *)(gScreens + 0x194)) = 2;
-  QueueObjCharData(gOamSystem, 0x10, target_022180ac, 0, 1U);
-  QueueObjCharData(gOamSystem, 0x20, target_0221a974, 0, 1U);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes,
-                  target_021ed7e0, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes,
-                  target_021ed7e0, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
-                  target_021ed8d4, 0);
-  LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes),
-                  target_021ed8d4, 0);
-  QueueCanvasToVram(scene + 0x4230C, 0x16, 0);
-  LoadTileResourceAt(target_021a0af8, 0, scene + 0x424EC);
-  QueueCanvasToVram(scene + 0x423AC, 0x26, 0);
-  LoadTileResourceAt(target_021a0b48, 0, scene + 0x4253C);
-  SetSpriteAnimParams(scene + 0x43FF0, (*(int *)(scene + 0x42304)),
-                  (*(int *)(scene + 0x42308)), 0);
-  (*(short *)(scene + 0x4415C)) = 0x28;
-  (*(short *)(scene + 0x44004)) = 0x80;
-  (*(short *)(scene + 0x44006)) = 0x80;
-  SetSpriteAnimationIndex(scene + 0x440B8, 0x10);
-  SetControlVisibility(scene + 0x43FF0, 0);
-  SetSpriteAnimParams(scene + 0x44160, (*(int *)(scene + 0x422F4)),
-                  (*(int *)(scene + 0x422F8)), 0);
-  (*(short *)(scene + 0x442CC)) = 0x18;
-  (*(short *)(scene + 0x44174)) = 0x46;
-  (*(short *)(scene + 0x44176)) = 0x82;
-  SetSpriteAnimationIndex(scene + 0x44228, 6);
-  SetControlVisibility(scene + 0x44160, 0);
+  SetRomDirectory(gJimmyTDirectory);
+  gStageDisplay.main.layers = SCREEN_LAYER_BG0 | STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
+  gStageDisplay.sub.layers = SCREEN_LAYER_BG0 | STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
+  gStageDisplay.main.bg01[1].charBase = 2;
+  gStageDisplay.sub.bg01[1].charBase = 2;
+  gStageDisplay.main.bg2.charBase = 4;
+  gStageDisplay.sub.bg2.charBase = 4;
+  gStageDisplay.main.priority[0] = 0;
+  gStageDisplay.main.priority[1] = 1;
+  gStageDisplay.main.priority[2] = 2;
+  gStageDisplay.sub.priority[0] = 0;
+  gStageDisplay.sub.priority[1] = 1;
+  gStageDisplay.sub.priority[2] = 2;
+  QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gJimmyTBottomSpriteChars, 0, 1U);
+  QueueObjCharData(&gOamSystem, GRAPHICS_SUB_ENGINE, gJimmyTTopSpriteChars, 0, 1U);
+  LoadPaletteFile(STAGE_PALETTE(STAGE_BOTTOM_BG), gJimmyTIntroPaletteFile, 0);
+  LoadPaletteFile(STAGE_PALETTE(STAGE_TOP_BG), gJimmyTIntroPaletteFile, 0);
+  LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_BOTTOM_OBJ), gJimmyTSpritePalette, 0);
+  LoadPaletteFromBuffer(STAGE_PALETTE(STAGE_TOP_OBJ), gJimmyTSpritePalette, 0);
+  QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_FIST], STAGE_BOTTOM_BG | 2, 0);
+  LoadTileResourceAt(&gMainBg2, 0, &stage->introTilemaps[JIMMY_INTRO_FIST]);
+  QueueCanvasToVram(&stage->introImages[JIMMY_INTRO_FACE], STAGE_TOP_BG | 2, 0);
+  LoadTileResourceAt(&gSubBg2, 0, &stage->introTilemaps[JIMMY_INTRO_FACE]);
+  SetSpriteAnimParams(&stage->introHand, stage->topSprites.cells, stage->topSprites.animations, 0);
+  stage->introHand.target = STAGE_TOP_OBJ;
+  stage->introHand.x = 128;
+  stage->introHand.y = 128;
+  SetSpriteAnimationIndex(&stage->introHand.image, JIMMY_SEQUENCE_HAND);
+  SetControlVisibility(&stage->introHand, 0);
+  SetSpriteAnimParams(&stage->introWords, stage->bottomSprites.cells, stage->bottomSprites.animations, 0);
+  stage->introWords.target = STAGE_BOTTOM_OBJ;
+  stage->introWords.x = 70;
+  stage->introWords.y = 130;
+  SetSpriteAnimationIndex(&stage->introWords.image, JIMMY_SEQUENCE_ARE);
+  SetControlVisibility(&stage->introWords, 0);
   i = 0;
   do {
-    offset = i * 0x170;
-    actor = scene + 0x43184 + offset;
-    SetSpriteAnimParams(scene + 0x43184 + offset, (*(int *)(scene + 0x42304)),
-                    (*(int *)(scene + 0x42308)), 0);
-    (*(short *)(scene + offset + 0x432f0)) = 0x28;
-    SetSpriteAnimationIndex(actor + 0xC8, 0);
-    SetControlVisibility(scene + 0x43184 + offset, 0);
+    StageSprite *note = &JIMMY_LIFE_NOTES(stage)[i];
+    SetSpriteAnimParams(&JIMMY_LIFE_NOTES(stage)[i], stage->topSprites.cells, stage->topSprites.animations, 0);
+    stage->lifeNotes[i].target = STAGE_TOP_OBJ;
+    SetSpriteAnimationIndex(&note->image, JIMMY_SEQUENCE_NONE);
+    SetControlVisibility(&JIMMY_LIFE_NOTES(stage)[i], 0);
     i += 1;
-  } while (i < 4);
-  AddDisplayChild(scene + 0x2704, scene + 0x43ff0);
-  AddDisplayChild(scene + 0x2704, scene + 0x44160);
+  } while (i < JIMMY_NOTES);
+  AddDisplayChild(&stage->play.stepList, &stage->introHand);
+  AddDisplayChild(&stage->play.stepList, &stage->introWords);
   j = 0;
   do {
-    AddDisplayChild(scene + 0x2704, scene + 0x43184 + j * 368);
+    AddDisplayChild(&stage->play.stepList, &stage->lifeNotes[j]);
     j += 1;
-  } while (j < 4);
-  (*(int *)(scene + 0x442D0)) = 0;
-  PlaySoundIfEnabled((scene + 0x411C8), 0x17E);
+  } while (j < JIMMY_NOTES);
+  stage->introStep = JIMMY_INTRO_STEP_FACE;
+  PlaySoundIfEnabled(stage->play.music, JIMMY_MUSIC_INTRO);
 }

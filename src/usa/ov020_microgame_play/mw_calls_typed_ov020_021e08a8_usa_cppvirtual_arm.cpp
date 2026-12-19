@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShutdownSceneThread ov020_021e08a8_usa_cppvirtual
 #define WakeThreadIfNotDone target_020933e0

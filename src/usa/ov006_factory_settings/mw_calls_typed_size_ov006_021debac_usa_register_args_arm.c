@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitFactoryDisplay ov006_021debac_usa_register_args
 #define AddDisplayChild target_02010eb0
@@ -9,31 +8,31 @@
 #define LoadScreenTilemap target_02009380
 #define gScreens target_020c94f4
 #define gSound target_020ca010
-#define LoadTwoResources target_0200136c
-#define LoadBackgroundDefault target_02007f08
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFileForTarget target_02007f08
 #define gSaveManager target_021a2d24
 #define gMessageBank target_021a2760
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define CheckFileExistsWhenIdle target_0200604c
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define LoadScreenSoundGroup target_0200604c
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define PlayMusicOnce target_02005f30
 #define AllocateTileBuffer target_02008d08
 #define FillTilemapRange target_02008e20
 #define ResetBackgroundLayers target_02009b20
-#define ReloadBackgroundPalettes target_02009b8c
+#define ClearAllBgLayers target_02009b8c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadObjCharFile target_0200aff0
 #define LoadMessageBank target_0200c2e0
 #define SetSpriteAnimParams target_020118bc
 #define InitMicSampler target_02018318
 #define InitializeScenePromptControls target_02035678
-#define InitSceneFadeAnimation target_02039948
+#define StartWidgetHop target_02039948
 #define LoadKeyboard target_0203ac8c
 #define ShowKeyboardRandomButton target_0203cd4c
-#define CallLoadCanvasTextScreen target_02043688
+#define LoadMessageWindowThunk target_02043688
 #define OpenMessageWindow target_02043aa0
 #define ReleaseFactoryResources target_021df3d4
 #define gPalettes target_021a0a6c
@@ -103,20 +102,20 @@ extern FactoryLayout target_021e1aec[];    /* eraseSprites */
 extern FactoryLayout target_021e1da4[];    /* buttons */
 extern FactoryLayout target_021e1ea4[];    /* menuItems */
 int LoadCanvasCharFileWithFormat(CanvasSurface *, u8 *, int, int);
-int CheckFileExistsWhenIdle(u8 *, int);
-void *LoadAndRegisterPaletteFile(int *, u8 *, int);
-void *LoadAndRegisterTextureFile(int *, u8 *, int);
-void LoadTwoResources(u8 *);
+int LoadScreenSoundGroup(u8 *, int);
+void *LoadCellBankFile(int *, u8 *, int);
+void *LoadAnimationBankFile(int *, u8 *, int);
+void SetRomDirectory(u8 *);
 void ResetScreenSettings(ScreenSettings *);
 void ApplyDisplaySettings(ScreenSettings *);
 void PlayMusicOnce(u8 *, int);
-void LoadBackgroundDefault(PaletteBuffer *, int, u8 *, int);
+void LoadPaletteFileForTarget(PaletteBuffer *, int, u8 *, int);
 void LoadCharacterGraphicsFile(int, u8 *, int, int);
 void AllocateTileBuffer(BgLayer *, unsigned);
 void FillTilemapRange(BgLayer *, unsigned short);
 void LoadScreenTilemap(void *, u8 *, int, int);
 void ResetBackgroundLayers(BgLayer *);
-void ReloadBackgroundPalettes(BgLayer *);
+void ClearAllBgLayers(BgLayer *);
 void SetSpriteAnimationIndex(void *, short);
 void LoadObjCharFile(int, u8 *, int, int);
 void LoadMessageBank(u8 *, int);
@@ -127,10 +126,10 @@ void AttachSpriteWidgetToVector(SceneList *, FactorySprite *, FactoryLayout *, i
 void SetSpriteAnimParams(MenuPromptSprite *, int, int, int);
 void InitMicSampler(FactoryMicInput *);
 void InitializeScenePromptControls(FactoryScene *);
-void InitSceneFadeAnimation(FactorySprite *);
+void StartWidgetHop(FactorySprite *);
 void LoadKeyboard(Keyboard *, int, int, int, int);
 void ShowKeyboardRandomButton(Keyboard *, int);
-void CallLoadCanvasTextScreen(void *);
+void LoadMessageWindowThunk(void *);
 void OpenMessageWindow(void *, int);
 void ReleaseFactoryResources(FactoryScene *);
 
@@ -182,9 +181,9 @@ void InitFactoryDisplay(FactoryScene *scene) {
     gScreenSetup[SCREEN_MAIN].unknown48 = 3;
     gScreenSetup[SCREEN_MAIN].unknown60 = 1;
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_021e2064);
-    LoadBackgroundDefault(gPalettes, 0x34, target_021e2074, 0);
-    LoadBackgroundDefault(gPalettes, 0x38, target_021e2080, 0);
+    SetRomDirectory(target_021e2064);
+    LoadPaletteFileForTarget(gPalettes, 0x34, target_021e2074, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, target_021e2080, 0);
     LoadCharacterGraphicsFile(0x14, target_021e208c, 0, 1);
     LoadCharacterGraphicsFile(0x15, target_021e208c, 0, 1);
     LoadCharacterGraphicsFile(0x16, target_021e208c, 0, 1);
@@ -193,7 +192,7 @@ void InitFactoryDisplay(FactoryScene *scene) {
     LoadObjCharFile(0x30, target_021e20ac, 0, 1);
     ResetBackgroundLayers(gBgLayers);
     AllocateTileBuffer(&gSubBg1, 3U);
-    ReloadBackgroundPalettes(gBgLayers);
+    ClearAllBgLayers(gBgLayers);
     gBgLayers[4].visible = 1;
     gBgLayers[5].visible = 1;
     gBgLayers[6].visible = 1;
@@ -203,25 +202,25 @@ void InitFactoryDisplay(FactoryScene *scene) {
     gBgLayers[3].visible = 1;
     LoadScreenTilemap(&gSubBg0, target_021e20bc, 0, 0);
     LoadScreenTilemap(gBgLayers, target_021e20bc, 0, 0);
-    scene->sprites.files[0] = LoadAndRegisterPaletteFile(&scene->sprites.palette, target_021e20cc, 0);
-    scene->sprites.files[1] = LoadAndRegisterTextureFile(&scene->sprites.characters, target_021e20d8, 0);
-    LoadTwoResources(target_021e20e4);
+    scene->sprites.files[0] = LoadCellBankFile(&scene->sprites.cells, target_021e20cc, 0);
+    scene->sprites.files[1] = LoadAnimationBankFile(&scene->sprites.animations, target_021e20d8, 0);
+    SetRomDirectory(target_021e20e4);
     LoadCanvasCharFileWithFormat(&scene->windowImage, target_021e20f0, 0, 0);
     LoadScreenTilemap(scene->windowFrames[0], target_021e2104, 0, 0);
     LoadScreenTilemap(scene->windowFrames[1], target_021e2118, 0, 0);
 
     AttachSpriteWidgetToVector(&scene->titleList, scene->titleSprites, target_021e13ac, 3,
-                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+                               CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->titleList.receiver = CONTROL_OF(scene);
-    InitSceneFadeAnimation(scene->titleSprites);
+    StartWidgetHop(scene->titleSprites);
     AttachSpriteWidgetToVector(&scene->brandList, scene->brandSprites, target_021e146c, 6,
-                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+                               CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->brandList.receiver = CONTROL_OF(scene);
     AttachSpriteWidgetToVector(&scene->micList, &scene->micMeter, target_021e136c, 1,
-                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+                               CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->micList.receiver = CONTROL_OF(scene);
     AttachSpriteWidgetToVector(&scene->menuList, scene->menuItems, target_021e1ea4, 7,
-                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+                               CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->menuList.receiver = CONTROL_OF(scene);
     if (gSaveRecord2000[FACTORY_SAVE_UNLOCK_0] == 0) {
         SetControlVisibility(&scene->menuItems[FACTORY_ITEM_NAME], 0);
@@ -237,15 +236,15 @@ void InitFactoryDisplay(FactoryScene *scene) {
         SetControlVisibility(&scene->menuItems[FACTORY_ITEM_MODE_32], 0);
     }
     AttachSpriteWidgetToVector(&scene->soundList, scene->soundOptions, target_021e1a2c, 3,
-                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+                               CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->soundList.receiver = CONTROL_OF(scene);
     scene->soundMode = scene->savedSoundMode != 0 ? 1 : 0;
     AttachSpriteWidgetToVector(&scene->eraseList, scene->eraseSprites, target_021e1aec, 3,
-                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+                               CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->eraseList.receiver = CONTROL_OF(scene);
     SetControlVisibility(&scene->eraseList, 0);
     AttachSpriteWidgetToVector(&scene->buttonList, scene->buttons, target_021e1da4, 4,
-                               CONTROL_OF(scene), scene->sprites.palette, scene->sprites.characters, 0);
+                               CONTROL_OF(scene), scene->sprites.cells, scene->sprites.animations, 0);
     scene->buttonList.receiver = CONTROL_OF(scene);
 
     AddDisplayChild(&scene->base.control, &scene->menuList);
@@ -270,7 +269,7 @@ void InitFactoryDisplay(FactoryScene *scene) {
     SetSpriteAnimationIndex(scene->keyboard.cancelButton.image, 2);
     SetControlVisibility(&scene->keyboard, 0);
     SetControlVisibility(&scene->base.widgets[0], 0);
-    SetSpriteAnimParams(&scene->promptSprite, scene->sprites.palette, scene->sprites.characters, 0);
+    SetSpriteAnimParams(&scene->promptSprite, scene->sprites.cells, scene->sprites.animations, 0);
     scene->promptSprite.sprite.x = 0x80;
     scene->promptSprite.sprite.y = 0x74;
     scene->promptSprite.sprite.receiver = CONTROL_OF(scene);
@@ -278,9 +277,9 @@ void InitFactoryDisplay(FactoryScene *scene) {
     scene->fade.receiver = CONTROL_OF(scene);
     scene->fade.flag21 = 1;
     InitMicSampler(&scene->micInput);
-    CallLoadCanvasTextScreen(scene->base.messageWindow);
+    LoadMessageWindowThunk(scene->base.messageWindow);
     OpenMessageWindow(scene->base.messageWindow, FACTORY_MESSAGE_BANK);
     FillTilemapRange(&gSubBg2, 0U);
-    CheckFileExistsWhenIdle(gSound, 0x13);
+    LoadScreenSoundGroup(gSound, 0x13);
     PlayMusicOnce(gSound, 0x160);
 }

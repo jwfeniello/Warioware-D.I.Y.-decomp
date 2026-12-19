@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ReloadBackgroundPalettes main_02009b8c_usa_m2c_sweep_sp2p4_natural_o2p
+#define ClearAllBgLayers main_02009b8c_usa_m2c_sweep_sp2p4_natural_o2p
 #define FillTilemapCells target_02008e38
 #define gBgLayers target_021a0ad0
 /* NAMES END */
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK;
 M2C_UNK FillTilemapCells();
 extern M2C_UNK gBgLayers;
 
-void ReloadBackgroundPalettes(void) {
+void ClearAllBgLayers(void) {
     s32 temp_r0;
     s32 var_r7;
 

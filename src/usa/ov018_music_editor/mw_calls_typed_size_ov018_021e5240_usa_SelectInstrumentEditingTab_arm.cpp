@@ -5,7 +5,7 @@
 #define SetEntryAnimation target_02011960
 #define gBgLayers target_021a0ad0
 #define gSound target_020ca010
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define InitTempoTiming target_020346e8
 #define CopyTilemapRectangle target_0200906c
@@ -36,7 +36,7 @@ extern "C" {
 extern Action target_02207820[];
 extern int target_021a2c40;
 extern u8 gBgLayers[], gSound[], gLid[];
-void ActivateButtonAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
     AnimatePromptTextFromTable(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
     InitTempoTiming(MusicTiming *, int),
     CopyTilemapRectangle(u8 *, int, int, int, int, MusicImage *, int, int),
@@ -61,7 +61,7 @@ extern "C" void HandleNoteEditorStopButton(NoteEditor *editor, MusicWidget *widg
   s32 index;
   s8 demoPlaying;
 
-  ActivateButtonAndPlaySound(editor, widget, 0U, 1, 0);
+  ShowButtonStateAndPlaySound(editor, widget, 0U, 1, 0);
   if (editor->toolGroup.selected == NOTE_TOOL_MICROPHONE) {
     useMic = 1;
   } else {

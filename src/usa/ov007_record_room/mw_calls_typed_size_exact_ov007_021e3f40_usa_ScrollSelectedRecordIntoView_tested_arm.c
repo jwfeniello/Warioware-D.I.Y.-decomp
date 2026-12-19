@@ -2,12 +2,12 @@
 #define ScrollSelectedRecordIntoView ov007_021e3f40_usa_ScrollSelectedRecordIntoView
 #define gNoCallback target_020bfc00
 #define SetEntryAnimation target_02011960
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
 extern SceneCallback gNoCallback;
-void SetEntryAnimation(void *, int, int), PlaySoundEffectAlt(void *, int);
+void SetEntryAnimation(void *, int, int), StopSoundEffect(void *, int);
 
 /* Scrolls the list so that the current record's row is one of the five
  * visible rows, if it is not already. A thumb drag in progress is ended
@@ -25,7 +25,7 @@ void ScrollSelectedRecordIntoView(RecordPlayer *player)
     }
     player->thumbHeld = 0;
     if (!player->thumbStill) {
-        PlaySoundEffectAlt(player->sound, 1);
+        StopSoundEffect(player->sound, 1);
         player->thumbStill = 1;
     }
     player->list[RECORD_LIST_THUMB_TOP].release = gNoCallback;

@@ -1,9 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetAnimationAndClearSceneFlag_021eec68 ov017_021eec68_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define OpenEditorSubPanelForMode ov017_021eeca0_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
 #define ClearMotion target_0200d814
+#define DrawPatternToolIcon target_021efc38
 #define BuildRotatedStampImage target_021f0180
 #define BuildTextToolImage target_021f0d50
 /* NAMES END */
@@ -11,12 +11,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
 extern GraphicsCallback gNoCallback; /* the empty callback */
 void ClearMotion(void *);
-void target_021efc38(GraphicsEditor *, s32);
+void DrawPatternToolIcon(GraphicsEditor *, s32);
 void BuildRotatedStampImage(GraphicsEditor *, s32);
 void BuildTextToolImage(GraphicsEditor *, s32);
 
@@ -41,7 +40,7 @@ void OpenEditorSubPanelForMode(GraphicsEditor *editor, GraphicsWidget *button) {
         BuildTextToolImage(editor, 0x38);
         return;
     default:
-        target_021efc38(editor, 0x38);
+        DrawPatternToolIcon(editor, 0x38);
         return;
     }
 }

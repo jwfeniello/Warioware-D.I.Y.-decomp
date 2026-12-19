@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateStateBusyFlag main_020262cc_usa_m2c_consensus_integers_sweep_sp2p4_boolean
 /* NAMES END */

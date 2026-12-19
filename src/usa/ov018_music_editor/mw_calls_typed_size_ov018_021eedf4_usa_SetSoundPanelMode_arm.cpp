@@ -3,7 +3,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetPromptTextImmediate target_02039814
 #define SetArrangementMode target_021f66a4
 /* NAMES END */
@@ -12,7 +12,7 @@
 extern "C" {
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
     SetPromptTextImmediate(ArrangementScene *, int), SetArrangementMode(ArrangementScene *, int);
 void SetSpriteAnimationIndex(u8 *, int);
 }
@@ -23,7 +23,7 @@ void SetSpriteAnimationIndex(u8 *, int);
  * [9], shows their playing animations (143, 146) and stops the picker's
  * demo phrase. */
 extern "C" void HandleArrangementPlayButton(ArrangementScene *scene, MusicWidget *button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170005));
   MemberCallbackRecord p = {target_0220a244[20].functionAddress,
                             target_0220a244[20].encodedThisAdjustment - 112};

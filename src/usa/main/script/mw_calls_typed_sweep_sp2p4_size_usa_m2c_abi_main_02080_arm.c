@@ -1,64 +1,69 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ConfigureSceneEntry main_0204e9a8_usa_m2c_abi_sweep_sp2p4_byte_s
-#define ConfigureSceneEntrySprites target_0204eee8
+#define HandleEventMessageTag main_0204e9a8_usa_m2c_abi_sweep_sp2p4_byte_s
+#define ChangeEventObject target_0204eee8
 #define DynamicCast target_020b6384
-#define ConfigureSceneEntrySlot target_0204f2e8
-#define LoadSceneScriptTilemap target_0204f318
+#define MoveEventObject target_0204f2e8
+#define ShowEventPicture target_0204f318
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/event_script.h"
 
-extern M2C_UNK target_020c0544;
-extern M2C_UNK target_020c213c;
-void * DynamicCast();
-void ConfigureSceneEntrySprites();
-void ConfigureSceneEntrySlot();
-void LoadSceneScriptTilemap();
+extern int gTypeInfoCDisplayObject;
+extern int gTypeInfoCTutorialBalloon;
+TutorialBalloon *DynamicCast();
+void ChangeEventObject();
+void MoveEventObject();
+void ShowEventPicture();
 
-void ConfigureSceneEntry(void *arg0, void *arg1) {
-    s32 temp_r1;
-    s32 var_r6;
-    u16 temp_r2;
-    void *temp_r4;
-    void *var_r1;
+/* MenuMessageCommand.kind once the tag has been handled. */
+#define MESSAGE_TAG_DONE 24
+/* Argument i (1-3) of a tag; argument 0 is `value`. */
+#define TAG_ARGUMENT(command, i) (((unsigned int *)(command)->data)[(i) - 1])
 
-    var_r1 = arg1;
-    if (var_r1 != NULL) {
-        var_r1 = DynamicCast(var_r1, &target_020c0544, &target_020c213c, -1);
+/* EVENT_CB_MESSAGE_TAG: the speech moves the stage. Called by the tutorial
+ * balloon for the message tags
+ *   19  object, animation, effect: shows, changes or hides an object, or
+ *       all of them (EVENT_ALL_OBJECTS)
+ *   20  object, x, y, frames: moves it
+ *   21  picture, palette: changes the sub screen's background
+ * such as "{1:22:0200}First you need a background! {1:19:0c0102}...
+ * {1:21:0103}" (message 0x230003). */
+void HandleEventMessageTag(EventScene *scene, void *control) {
+    int object;
+    int i;
+    unsigned short kind;
+    MenuMessageCommand *command;
+    TutorialBalloon *balloon;
+
+    balloon = control;
+    if (balloon != 0) {
+        balloon = DynamicCast(balloon, &gTypeInfoCDisplayObject, &gTypeInfoCTutorialBalloon, DYNAMIC_CAST_NO_HINT);
     }
-    if (var_r1 != NULL) {
-        temp_r2 = M2C_FIELD(var_r1, u16 *, 0x1368);
-        temp_r4 = ((void *)var_r1) + 0x1368;
-        switch (temp_r2) {
-        case 19:
-            M2C_FIELD(var_r1, u16 *, 0x1368) = 0x18U;
-            temp_r1 = M2C_FIELD(temp_r4, s32 *, 4);
-            if (temp_r1 == 0x7F) {
-                var_r6 = 0;
+    if (balloon != 0) {
+        kind = balloon->command.kind;
+        command = &balloon->command;
+        switch (kind) {
+        case BALLOON_TAG_CALLBACK:
+            command->kind = MESSAGE_TAG_DONE;
+            object = command->value;
+            if (object == EVENT_ALL_OBJECTS) {
+                i = 0;
                 do {
-                    ConfigureSceneEntrySprites(arg0, var_r6, M2C_FIELD(temp_r4, u32 *, 8), M2C_FIELD(temp_r4, u32 *, 0xC));
-                    var_r6 += 1;
-                } while (var_r6 < 0x5B);
+                    ChangeEventObject(scene, i, TAG_ARGUMENT(command, 1), TAG_ARGUMENT(command, 2));
+                    i += 1;
+                } while (i < EVENT_OBJECTS);
                 return;
             }
-            ConfigureSceneEntrySprites(arg0, temp_r1, M2C_FIELD(temp_r4, u32 *, 8), M2C_FIELD(temp_r4, u32 *, 0xC));
+            ChangeEventObject(scene, object, TAG_ARGUMENT(command, 1), TAG_ARGUMENT(command, 2));
             return;
-        case 20:
-            M2C_FIELD(var_r1, u16 *, 0x1368) = 0x18U;
-            ConfigureSceneEntrySlot(arg0, M2C_FIELD(temp_r4, s32 *, 4), (s16) M2C_FIELD(temp_r4, u32 *, 8), (s16) M2C_FIELD(temp_r4, u32 *, 0xC), (s32) (u16) M2C_FIELD(temp_r4, s32 *, 0x10));
+        case BALLOON_TAG_CALLBACK_2:
+            command->kind = MESSAGE_TAG_DONE;
+            MoveEventObject(scene, command->value, (short)TAG_ARGUMENT(command, 1),
+                                    (short)TAG_ARGUMENT(command, 2), (int)(unsigned short)TAG_ARGUMENT(command, 3));
             return;
-        case 21:
-            M2C_FIELD(var_r1, u16 *, 0x1368) = 0x18U;
-            LoadSceneScriptTilemap(arg0, 1U, (u8) M2C_FIELD(temp_r4, s32 *, 4), (u8) M2C_FIELD(temp_r4, u32 *, 8));
+        case BALLOON_TAG_CALLBACK_3:
+            command->kind = MESSAGE_TAG_DONE;
+            ShowEventPicture(scene, 1U, (unsigned char)command->value, (unsigned char)TAG_ARGUMENT(command, 1));
             break;
         }
     }
 }
-

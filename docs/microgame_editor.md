@@ -31,7 +31,7 @@ and in every source that uses them once the code shows what they are.
 The scene is made of four kinds of object. They share a prefix, so the same
 offsets mean the same thing in all of them.
 
-- `EditorPanel` (0xD8 bytes, `ConstructMenuControlBaseB`): heads a group of
+- `EditorPanel` (0xD8 bytes, `ConstructDisplayContainerB`): heads a group of
   controls. Each panel in the scene is followed by its control array.
 - `EditorControl` (0x170 bytes, `ConstructWidgetList_02011758`): buttons,
   labels and cursors, with a sprite image from `+0xC8`.
@@ -103,10 +103,10 @@ animation.
 | `0x7BC8` | `firstTabPanel` | Visible only while `tab` is 0 |
 | `0x7CA0` | `widget7CA0` (0xC8 bytes) | Byte `+0x20` bit 7 set while the preview plays; destroyed through `+0x24` and a sound handle at `+0xC0` |
 | `0x7D68` | `control7D68` | Moved onto `chosenObject`'s stage sprite with its icon (`UpdateChosenObjectMarker`) |
-| `0x7ED8`, `0x9468` | `controls7ED8[15]`, `controls9468[15]`, one per object | Each stage sprite's `centreMarker` and `switchMarker`; `controls9468[i]` shown while `toggle2B74C` is on, `controls7ED8[i]` while paused or `controls9468[i]` is shown |
+| `0x7ED8`, `0x9468` | `controls7ED8[15]`, `controls9468[15]`, one per object | Each stage sprite's `centreMarker` and `switchMarker`; `controls9468[i]` shown while `switchGuide` is on, `controls7ED8[i]` while paused or `controls9468[i]` is shown |
 | `0xA9F8` | `objectPanel`, `objectButtons[32]` | `[1 + object]` the objects (id object + 1), `[16]` the cursor, `[17 + object]` shown while the object's rule 0 is used |
 | `0xD8D0` | `objectInfoPanel`, `objectInfoControls[12]` | `[2]` the art name, `[4]` the name of `chosenObject`, `[5 + art]` the arts with their icons, `[9]` the art marker, `[10]` the fade bar of the art cycle. Slid to (256, toolbar offset) when an object choice closes |
-| `0xEAE8` | `artPreview` | `SetObjectAnimationPreviewParams` |
+| `0xEAE8` | `artPreview` | `SetDisplaySpriteFrame` |
 | `0xEC00` | `previewPanel` (was `panelEC00`) | See [the preview panel](#the-preview-panel) |
 | `0xECD8` | `panelECD8` | Slid from y -192 to 0 when a panel closes (`AnimateEditorControl`), hidden when the view is restored |
 | `0xEDB0` | `controlsEDB0[4]` | `[1]` the kind icon of the item being edited, `[0]` a move action's mode icon; placed from `data_02208d3c` |
@@ -132,12 +132,12 @@ animation.
 | `0x20948` | `speedPanel`, `speedButtons[6]` | Probably: the id touched becomes `chosenSpeed`, `[5]` the cursor; labels 0x1400cd-d1 |
 | `0x212C0` | `confirmRowMarkers[2]`, `confirmPanel` (was `controls212C0`, `panel215A0`) | The set-up confirmation; the markers are placed by `originY` at the edited item's rows |
 | `0x21678`, `0x22F28` | `panel21678`, `panel21750`, `controls21828[15]`, `control22DB8`, `panel22F28`, `controls23000[2]` and three arrays of 15 | Probably the object order view (state 2): `controls23000[1]` its cursor (`PositionObjectSelectionCursor`) |
-| `0x27390` | `panel27390`, `controls27468[40]` | Unknown |
+| `0x27390` | `confettiPanel`, `confetti[40]` | Unknown |
 | `0x2ADE8` | `textWidget`, `listControl`, `control2B2B4`, `promptSprite` | `ConstructSceneTextWidget`, `ConstructListControl`, `InitPromptSprite` |
 | `0x2B730` | `state` (`EditorStateMachine`) | See [states](#the-state-machine) |
-| `0x2B744` | `tab`, 0 or 1 | `SelectFirstEditorTab`, `SelectSecondEditorTab` |
+| `0x2B744` | `tab`, 0 or 1 | `SelectEditorStageTab`, `SelectEditorObjectsTab` |
 | `0x2B748` | `playbackSpeed`, 0-2, starts at 1 | Index into `022089c4` |
-| `0x2B74C` | `toggle2B74C`, probably "show the switch markers" | `ToggleEditorObjectVisibility`, `RebuildEditorObjectDrawList` |
+| `0x2B74C` | `switchGuide`, probably "show the switch markers" | `ToggleSwitchGuide`, `RebuildEditorObjectDrawList` |
 | `0x2B74D` | `objectOrder[15]` | Written into the game's object order (`ApplyEditorObjectOrder`) |
 | `0x2B75C` | `example`, -1 for none | Set from the picked option in states 31, 37, 49 (021f9724); caption message 0x150032 + example |
 | `0x2B760` | `musicVolume`, 0-0x7F in steps of 4 | Faded to 0, 63 (states 60, 61) or 127 by `UpdateMicrogameEditorFrame` |
@@ -217,7 +217,7 @@ reset it and set the next step.
 
 | Index | Use |
 | --- | --- |
-| `[0]`, `[1]`, `[4]`, `[5]`, `[13]`, `[23]`-`[25]` | The object view (state 0). `[4]` needs one object and `[5]` two (`RefreshEditorPlaybackControls`) |
+| `[0]`, `[1]`, `[4]`, `[5]`, `[13]`, `[23]`-`[25]` | The object view (state 0). `[4]` needs one object and `[5]` two (`ToggleTrialPlay`) |
 | `[2]` | Enabled in the rule list and the win-condition groups |
 | `[3]` | Reset to x 0x20, animation 0 when a view is restored; changes with the view (`HandleEditorInputModeButton`) |
 | `[6]` / `[7]` | Active when the rule or item may be edited / when it is locked |
@@ -330,7 +330,7 @@ Notes on single states, all probable:
 | `data_0220f360` | The string " " |
 | `data_0220f170` | The `Menu/GTC` background archive; `GTCE0`/`GTCE1.NSCR` (by tab), `GTCE2.NSCR`, `GTCESel4`/`GTCESel5.NSCR` and the tilemaps `0220f2xx`-`0220f4xx` |
 | `data_020c94f4` | `gScreens`: the settings of both screens. The editor sets the BG0/BG3 scroll of each (`bgScroll[0]`, `[3]`), `unknown14`, `unknown60`, `unknown64` and the words at 0x4C and 0x70 (values 1-3 with each tilemap) |
-| `data_021a0ad0`, `data_021a0b0c`, `data_021a0b20`, `data_021a0b5c` | BG layer records (`gBgLayers`, `gSubBg0`): main BG0 and BG3, sub BG0 and BG3, probably |
+| `data_021a0ad0`, `data_021a0b0c`, `data_021a0b20`, `gSubBg3` | BG layer records (`gBgLayers`, `gSubBg0`): main BG0 and BG3, sub BG0 and BG3, probably |
 | `data_020ba9c0` | Sine/cosine table, (sin, cos) pairs in 4.12 by a 16-bit angle >> 4 (probably `FX_SinCosTable_`) |
 | `gKeyInput` | Key input: +0 held, +8 repeating, +0x78 nonzero while keys are read |
 | `gTouchInput` | Touch input (`GetTouchPosition`, `GetTouchHistoryEntry`) |
@@ -374,7 +374,7 @@ conditions (`CheckLessonWinAllThreeOn`, `CheckLessonWinOneEachOn`,
   (`LoadEditorComparisonPreview`, `RefreshEditorRecordButtons`,
   `OpenEditorSetupConfirmation`, `RestoreEditorModeControls`) did not need it.
 - Signed char fields that the retail code reads unsigned (`cursorShown`,
-  `pad2B854`, `toggle2B74C`) need a `(u8)` cast; `newRule`, `newItem`,
+  `pad2B854`, `switchGuide`) need a `(u8)` cast; `newRule`, `newItem`,
   `actionChanged` and `areaMoving` are `unsigned char` because a cast does
   not give `ldrb` in a truth test.
 - Bit tests on control flags often stay in the shift form
@@ -443,7 +443,7 @@ when one fails. Shapes that matter there:
   width come from one `bit, width` macro looks like a call with too few
   arguments and sends the function to the interpreter. Seven sources read
   such fields through `READ_FIELD` / `READ_SIGNED_FIELD`.
-- Still interpreted: callers of `SetControlPositionAndRefresh` (`0200ef44`)
+- Still interpreted: callers of `PlaceDisplayObject` (`0200ef44`)
   and `RestartControlAnimation` (`0200f274`), whose decompiled definitions in
   main take four parameters; callers of `021f7b18`, `021e9ab0` and
   `02201c10`, whose addresses other overlays use too (the port's parameter
@@ -453,11 +453,11 @@ when one fails. Shapes that matter there:
 ## Open questions
 
 - What `option` 0-2 mean exactly (probably the art's playback mode: 0 no
-  animation), and what `toggle2B74C`, `pad2B828` and `pad2B854` are.
+  animation), and what `switchGuide`, `pad2B828` and `pad2B854` are.
 - `previewPanel` is probably on the top screen and `panelECD8` its
   counterpart; the screen is not shown by the code read so far.
 - State 2 (probably the object order) and the members from 0x21678 to
-  0x2ADE8 (`panel21678`, `panel22F28`, `panel27390` and their arrays).
+  0x2ADE8 (`panel21678`, `panel22F28`, `confettiPanel` and their arrays).
 - `flags40` of panel22F28, `widget7CA0`, the two `sceneWidget`s.
 - The meaning of `ScreenSettings` words 0x4C and 0x70 (proposed for
   microgame_play.h).

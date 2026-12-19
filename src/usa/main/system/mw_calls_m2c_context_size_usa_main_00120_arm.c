@@ -1,34 +1,32 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenCardReadIfClosed main_020033c8_usa_context
 #define gCardNand target_020c94a8
 #define CloseCardRead target_02003314
 #define StartCardRead target_02003378
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/system.h"
 
- CloseCardRead();
-extern M2C_UNK gCardNand;
-extern s32 StartCardRead();
+int CloseCardRead();
+int StartCardRead();
 
-s32 OpenCardReadIfClosed(s32 arg0) {
-    s32 var_r0;
+#define ERROR_ALREADY_OPEN 0x82
+#define ERROR_SEEK 0x83
 
-    if (M2C_FIELD(&gCardNand, s32 *, 0x3C) == 0) {
-        if (StartCardRead((u32) arg0) == 0) {
-            M2C_FIELD(&gCardNand, s32 *, 0x28) = 0x83;
-            var_r0 = 0;
+/* Opens a read at `address`. Fails, recording the error, when the chip does
+ * not answer or a read is already open (which is closed). */
+int OpenCardReadIfClosed(int address) {
+    int opened;
+
+    if (gCardNand.readOpen == 0) {
+        if (StartCardRead(address) == 0) {
+            gCardNand.error = ERROR_SEEK;
+            opened = 0;
         } else {
-            var_r0 = 1;
+            opened = 1;
         }
-        return var_r0;
+        return opened;
     }
     CloseCardRead();
-    M2C_FIELD(&gCardNand, s32 *, 0x28) = 0x82;
+    gCardNand.error = ERROR_ALREADY_OPEN;
     return 0;
 }
-

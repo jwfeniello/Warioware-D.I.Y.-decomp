@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ActivateButtonWithSound ov019_021f0008_usa_m2c_abi_sweep_sp2p4_natural
 #define HandleEditorButtonRelease ov019_021f0064_usa_m2c_abi_sweep_sp2p4_natural
@@ -6,17 +5,18 @@
 #define PlaySoundEffect target_02005ba4
 #define DynamicCast target_020b6384
 #define SetEntryAnimation target_02011960
+#define gTypeInfoCDisplayObject target_020c0544
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef s32 M2C_UNK;
+typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 #define NULL 0
 
-M2C_UNK SetEntryAnimation();
+void SetEntryAnimation();
 /* Type descriptors for DynamicCast(object, from type, to type, -1). */
-extern M2C_UNK target_020c0544;
-extern M2C_UNK target_020c0588;
+extern u8 gTypeInfoCDisplayObject[];
+extern u8 target_020c0588[];
 u32 PlaySoundEffect();
 void * DynamicCast();
 
@@ -30,7 +30,7 @@ void ActivateButtonWithSound(MicrogameEditor *editor, void *control) {
 
     animated = control;
     if (animated != NULL) {
-        animated = DynamicCast(animated, &target_020c0544, &target_020c0588, -1);
+        animated = DynamicCast(animated, gTypeInfoCDisplayObject, target_020c0588, -1);
     }
     if (animated != NULL) {
         SetEntryAnimation(animated, 0, 1);
@@ -51,7 +51,7 @@ u32 HandleEditorButtonRelease(MicrogameEditor *editor, EditorControl *control) {
     }
     animated = control;
     if (animated != NULL) {
-        animated = DynamicCast(animated, &target_020c0544, &target_020c0588, -1);
+        animated = DynamicCast(animated, gTypeInfoCDisplayObject, target_020c0588, -1);
     }
     if (animated != NULL) {
         SetEntryAnimation(animated, 0, 0);
@@ -72,7 +72,7 @@ u32 HandleEditorButtonPress(MicrogameEditor *editor, void *control) {
         return blocked;
     }
     if (animated != NULL) {
-        animated = DynamicCast(animated, &target_020c0544, &target_020c0588, -1);
+        animated = DynamicCast(animated, gTypeInfoCDisplayObject, target_020c0588, -1);
     }
     if (animated != NULL) {
         SetEntryAnimation(animated, 0, 1);

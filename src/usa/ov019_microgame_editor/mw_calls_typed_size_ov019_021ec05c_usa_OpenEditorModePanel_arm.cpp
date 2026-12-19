@@ -8,7 +8,8 @@
 #define LoadEditingRule target_021fd4e8
 #define gNoCallback target_020bfc00
 #define PlaySoundIfEnabled target_02005b84
-#define IsSceneEnabled target_02039dbc
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define SetControlVisibility target_0200ea20
 #define gEditLock target_021a2c24
 #define GetMessageString target_0200c3cc
@@ -22,10 +23,10 @@
 #define StopSoundHandle_02005be0 target_02005be0
 #define ExpandTextMarkers target_0200c084
 #define SetMessageArg target_0200c250
-#define CloseControlIfOpen target_0200e4a4
-#define MoveControlToControl target_0200ef78
+#define JumpObjectMotionForward target_0200e4a4
+#define PlaceDisplayObjectAt target_0200ef78
 #define CountWinConditions target_0202de9c
-#define IsEditorRuleSet target_02030ad8
+#define IsWinConditionGroupUsed target_02030ad8
 #define GetObjectName target_02030f94
 #define ShowPromptChoice2 target_02038290
 #define SizePromptToText target_020388fc
@@ -52,28 +53,28 @@ typedef int s32;
 typedef unsigned u32;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord gNoCallback, target_0220b5e0[];
+extern MemberCallbackRecord gNoCallback, gMicrogameEditorCallbacks[];
 int AdvanceSequenceCounter(u8 *, int);
 int PlaySoundIfEnabled(u8 *, int);
 int StopSoundHandle_02005be0(u8 *, int);
 int ExpandTextMarkers(u8 *, int);
 int SetMessageArg(u8 *, int, int);
 int GetMessageString(void *, int);
-int CloseControlIfOpen(u8 *);
+int JumpObjectMotionForward(u8 *);
 int SetControlVisibility(u8 *, int);
-int MoveControlToControl(u8 *, u8 *);
+int PlaceDisplayObjectAt(u8 *, u8 *);
 int WriteRuleBits(u8 *, int, int, int);
 int ReadRuleBits(u8 *, int, int);
 int ReadSignedRuleBits(u8 *, int, int);
 int CountWinConditions(u8 *);
 int IsObjectRuleSlotUsed(u8 *, int, int);
-int IsEditorRuleSet(u8 *, int);
+int IsWinConditionGroupUsed(u8 *, int);
 int GetObjectName(u8 *, int);
 void ShowPromptChoice2(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord);
 int SizePromptToText(u8 *, u8 *, int, int, int, int, int, int);
-int IsSceneEnabled();
+int IsSaveFlag2ClearOrEditLocked();
 extern int gMessageBank;
 extern int gEditLock;
 extern u8 *gSaveWriteRecord;
@@ -225,16 +226,16 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
         MemberCallbackRecord c82;
         MemberCallbackRecord c81;
         MemberCallbackRecord c80;
-        c80 = target_0220b5e0[80];
+        c80 = gMicrogameEditorCallbacks[80];
         c80.encodedThisAdjustment -= 112;
-        c81 = target_0220b5e0[81];
+        c81 = gMicrogameEditorCallbacks[81];
         c81.encodedThisAdjustment -= 112;
-        c82 = target_0220b5e0[82];
+        c82 = gMicrogameEditorCallbacks[82];
         c82.encodedThisAdjustment -= 112;
         ShowPromptChoice2(editor, 0, c82, c81, gNoCallback, c80,
                                         gNoCallback);
       }
-      CloseControlIfOpen(AT(controls2AC8[8]));
+      JumpObjectMotionForward(AT(controls2AC8[8]));
       return;
     }
     ED->rule = 0;
@@ -251,7 +252,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
     ED->startY = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x1B, 0xA);
     SetEditorInputMode2(editor);
     SetControlVisibility(AT(ruleButtons[6]), 1);
-    MoveControlToControl(
+    PlaceDisplayObjectAt(
         AT(ruleButtons[6]),
         (u8 *)((ED->rule * sizeof(EditorControl)) + (s32)AT(ruleButtons)));
     ShowSlidingEditorControl_02203498(editor, AT(rulePanel), 0, 0);
@@ -264,7 +265,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
     DrawObjectRuleList(editor);
     LoadEditorModePanelTilemapA(editor);
     RefreshObjectSlotEditButtons(editor);
-    if (IsSceneEnabled() != 0) {
+    if (IsSaveFlag2ClearOrEditLocked() != 0) {
       PlaySoundIfEnabled(AT(sound29E8), 0x16A);
       return;
     }
@@ -303,7 +304,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       ED->nextState = 3;
       AdvanceSequenceCounter(AT(state), 0);
       OpenEditorArtChoice(editor, 0);
-      if (IsSceneEnabled() != 0) {
+      if (IsSaveFlag2ClearOrEditLocked() != 0) {
         PlaySoundIfEnabled(AT(sound29E8), 0x169);
       }
     } else if (IsObjectRuleSlotUsed((*game), ED->object, ED->rule) == 0) {
@@ -316,7 +317,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
       ED->nextState = EDITOR_PICK_CONDITION;
       AdvanceSequenceCounter(AT(state), 0);
       LoadEditorChoiceGrid(editor, 0);
-      if (IsSceneEnabled() != 0) {
+      if (IsSaveFlag2ClearOrEditLocked() != 0) {
         PlaySoundIfEnabled(AT(sound29E8), 0x16C);
       }
     } else {
@@ -391,13 +392,13 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
     } else {
       sound = 0x16D;
     }
-    if (IsSceneEnabled() != 0) {
+    if (IsSaveFlag2ClearOrEditLocked() != 0) {
       PlaySoundIfEnabled(AT(sound29E8), sound);
       return;
     }
     break;
   case EDITOR_WIN_GROUP:
-    if (IsEditorRuleSet((*game), ED->rule) == 0) {
+    if (IsWinConditionGroupUsed((*game), ED->rule) == 0) {
       ED->newRule = 1;
       ED->newItem = 0;
       ED->actionChanged = 0;

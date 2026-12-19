@@ -1,61 +1,54 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TvStage_UpdateCommand ov026_021e97a4_usa_UpdateStageBackgroundFrames
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
-#define SetSceneSpriteFromTransferValue target_021ec804
+#define gScreens target_020c94f4
+#define UpdateTvSignalIcon target_021ec804
 /* NAMES END */
+#include "wwdiy/tv_stage.h"
 
-typedef unsigned char u8;
 extern "C" {
-struct Display {
-  u8 pad[16];
-  unsigned primary;
-  u8 p2[0x54];
-  int priority;
-  u8 p3[0xcc];
-  unsigned secondary;
-};
-extern Display gScreens;
-void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
-void SetSceneSpriteFromTransferValue(u8 *);
-extern int target_021ed4f4[][7], target_021ed59c[][9];
-extern u8 target_021a0af8[], target_021a0b48[];
+void LoadSceneBackgroundCharData(int target, const void *chars, int, int),
+    LoadTileResourceAt(BgLayer *layer, int, BgLayer *tilemap);
+void UpdateTvSignalIcon(TvStage *stage);
+void SetControlVisibility(StageSprite *sprite, int visible);
 }
-extern "C" void SetControlVisibility(u8 *, int);
 
-extern "C" void TvStage_UpdateCommand(u8 *s,
-                                                               int time) {
-  SetSceneSpriteFromTransferValue(s);
+/* updateCommand (slot 51): the zoom into the television, a picture per tick:
+ * 7 on the bottom screen and 9 on the top one, through whose growing hole the
+ * microgame shows; then the stage's layer is off. The sprites and the picture
+ * layer (BG1) are hidden, as the pictures of the zoom contain them. */
+extern "C" void TvStage_UpdateCommand(TvStage *stage, int time) {
+  UpdateTvSignalIcon(stage);
   if (time < 0)
     return;
   int frame = (time >> 12) - 1;
   if (frame < 0)
     frame = 0;
-  if (frame <= 6) {
-    LoadSceneBackgroundCharData(22, target_021ed4f4[*(int *)(s + 0x43e54)][frame], 0, 1);
-    LoadTileResourceAt(target_021a0af8, 0, s + 271156 + frame * 20);
+  if (frame <= TV_OPEN_MAIN_FRAMES - 1) {
+    LoadSceneBackgroundCharData(STAGE_MAIN_BG2, gTvOpenMainChars[stage->style][frame], 0, 1);
+    LoadTileResourceAt(&gMainBg2, 0, &stage->openMain[frame]);
   } else {
-    gScreens.primary &= ~4;
+    gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG2;
   }
-  if (frame <= 8) {
-    LoadSceneBackgroundCharData(38, target_021ed59c[*(int *)(s + 0x43e54)][frame], 0, 1);
-    LoadTileResourceAt(target_021a0b48, 0, s + 271296 + frame * 20);
+  if (frame <= TV_OPEN_SUB_FRAMES - 1) {
+    LoadSceneBackgroundCharData(STAGE_SUB_BG2, gTvOpenSubChars[stage->style][frame], 0, 1);
+    LoadTileResourceAt(&gSubBg2, 0, &stage->openSub[frame]);
   } else {
-    gScreens.secondary &= ~4;
+    gScreens[SCREEN_SUB].layers &= ~STAGE_LAYER_BG2;
   }
-  gScreens.primary &= ~2;
-  for (int i = 0; i < 3; ++i)
-    SetControlVisibility(s + 271844 + i * 368, 0);
-  for (int i = 0; i < 4; ++i)
-    SetControlVisibility(s + 272948 + i * 368, 0);
-  SetControlVisibility(s + 0x42ff4, 0);
-  SetControlVisibility(s + 0x43164, 0);
-  if (*(int *)(s + 0x43e58) != -1)
-    SetControlVisibility(s + 0x43b74, 0);
+  gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG1;
+  for (int i = 0; i < TV_SCORE_DIGITS; ++i)
+    SetControlVisibility(&stage->scoreDigits[i], 0);
+  for (int i = 0; i < TV_DIALS; ++i)
+    SetControlVisibility(&stage->dials[i], 0);
+  SetControlVisibility(&stage->emblem, 0);
+  SetControlVisibility(&stage->scoreBox, 0);
+  if (stage->series != TV_SERIES_NONE)
+    SetControlVisibility(&stage->plate, 0);
   for (int i = 0; i < 2; ++i)
-    SetControlVisibility(s + 275524 + i * 368, 0);
+    SetControlVisibility(&stage->mustache[i], 0);
   for (int i = 0; i < 2; ++i)
-    SetControlVisibility(s + 276260 + i * 368, 0);
+    SetControlVisibility(&stage->speakers[i], 0);
 }

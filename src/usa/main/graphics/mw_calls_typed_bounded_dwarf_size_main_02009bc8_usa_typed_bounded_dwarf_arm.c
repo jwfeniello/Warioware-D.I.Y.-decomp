@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetAllBackgroundLayers main_02009bc8_usa_typed_bounded_dwarf
 #define FillTilemapCells target_02008e38

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishEditorRectSelection ov019_021f0770_usa_ast
 #define PlaySoundEffect target_02005ba4
@@ -36,7 +35,7 @@ void FinishEditorRectSelection(MicrogameEditor *editor, EditorControl *stage)
     {
       SwapHalfwords_021f0844(&editor->areaTop, &editor->areaBottom);
     }
-    if (editor->state.current != 22)
+    if (editor->state.current != EDITOR_CONTACT_AREA)
     {
       StartEditorObjectMotionPreview(editor);
     }

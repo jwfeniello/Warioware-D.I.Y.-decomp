@@ -1,7 +1,7 @@
 /* The two scene objects of the graphics editor (ov017):
  *
  * - GraphicsEditor, the paint screen: canvas, tools, colours, zoom, frames
- *   (functions 021de4e0-021f662c; built by ConstructSceneWidgetArrays).
+ *   (functions 021de4e0-021f662c; built by ConstructGraphicsEditorPaintScene).
  * - GraphicsObjectMenu, the object screen in front of it: pick an object and
  *   one of its animations, set the object size and frame count, copy, rename
  *   (functions 021f669c-021ff8b8; built by ConstructGraphicsEditorScene_021f669c).
@@ -79,7 +79,7 @@ typedef struct GraphicsCanvas {
 GRAPHICS_EDITOR_SIZE(GraphicsCanvas, 0x80);
 
 /* A 0xC-byte tile layer that shows a canvas on screen (SetTileLayer,
- * GetSpriteTileOffsetForEngine, MapTileLayerToBg). */
+ * QueueTileLayerUpload, MapTileLayerToBg). */
 typedef struct GraphicsTileLayer {
     unsigned char bytes[0xC];
 } GraphicsTileLayer;
@@ -91,7 +91,7 @@ typedef struct GraphicsWidgetInfo {
 } GraphicsWidgetInfo;
 
 /* The 0x170-byte control used for buttons, sprites and labels (freed with
- * DestructWidget_02012898). Press handlers get the touched widget as their
+ * DestructSprite). Press handlers get the touched widget as their
  * second argument. */
 typedef struct GraphicsWidget {
     void *vtable;
@@ -203,7 +203,7 @@ GRAPHICS_EDITOR_SIZE(GraphicsWidget, 0x170);
 #define GRAPHICS_SET_ACTIVE(widget, value) (GRAPHICS_WIDGET_ACTIVE_BYTE(widget) = (unsigned char) ((GRAPHICS_WIDGET_ACTIVE_BYTE(widget) & ~1) | ((value) & 1)))
 
 /* The 0xD8-byte list object in front of each widget array (freed with
- * DestructDisplayContainer). Moving it (MoveWidgetToAbsolutePositionAlt)
+ * DestructDisplayContainer). Moving it (MoveDisplayObjectTo)
  * moves the whole array. */
 typedef struct GraphicsWidgetList {
     unsigned char head[0xC];
@@ -228,7 +228,7 @@ GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, flags20, 0x20);
 GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, updateCallback, 0x5C);
 GRAPHICS_EDITOR_SIZE(GraphicsWidgetList, 0xD8);
 
-/* A 0x174-byte menu button (DestructWidget_020129c0): a widget with four
+/* A 0x174-byte menu button (DestructDisplayButton): a widget with four
  * more bytes. */
 typedef struct GraphicsButton {
     GraphicsWidget widget;
@@ -237,7 +237,7 @@ typedef struct GraphicsButton {
 GRAPHICS_EDITOR_SIZE(GraphicsButton, 0x174);
 
 /* The 0xE8-byte group in front of an array of buttons
- * (DestructWidgetBase_02012a18). It keeps the index of the chosen button
+ * (DestructRadioButtonContainer). It keeps the index of the chosen button
  * (SelectRadioButton sets it). */
 typedef struct GraphicsButtonGroup {
     unsigned char head[0x20];
@@ -283,7 +283,7 @@ typedef struct GraphicsCanvasControl {
     GraphicsCallback callbacks[6];
     unsigned char pad9C[0xC0 - 0x9C];
     GraphicsSound sound;               /* 0xC0 */
-    unsigned char object[0x4B8 - 0xC8]; /* 0xC8 DestroySceneObject */
+    unsigned char object[0x4B8 - 0xC8]; /* 0xC8 DestructMask */
 } GraphicsCanvasControl;
 GRAPHICS_EDITOR_FIELD(GraphicsCanvasControl, touchLeft, 0x10);
 GRAPHICS_EDITOR_FIELD(GraphicsCanvasControl, x, 0x14);
@@ -321,7 +321,7 @@ enum GraphicsEditTarget {
 typedef struct GraphicsAppState {
     unsigned char pad0[0xB08];
     unsigned char saveNeeded;          /* 0xB08 set when save data changed; SaveOwnPatternsAndStamps
-                                        *       then commits the save (CommitSaveWithWorkerSync) */
+                                        *       then commits the save (WriteSaveAndWait) */
     unsigned char padB09[0xB2C - 0xB09];
     unsigned char *game;               /* 0xB2C the microgame being edited (021cb850) */
 } GraphicsAppState;
@@ -431,7 +431,7 @@ typedef struct GraphicsEditor {
                                           *      set after StartMotionDelay(&vtable38, n) */
     unsigned char padF4[0xC84 - 0xF4];
     unsigned char controlC84[4];         /* 0xC84 start of a control of unknown size, in both scenes:
-                                          *       PlayMotionWithCallback, CloseControlIfOpen, SeekControlAnimationToEnd */
+                                          *       PlayMotionWithCallback, JumpObjectMotionForward, JumpObjectMotionToEnd */
     unsigned char padC88[0x24C4 - 0xC88];
     unsigned char editorPanelOpen;       /* 0x24C4 1 while buttons[1] is hidden (ShowEditorPanelControls),
                                           *        0 when it is shown again (ShowGraphicsControlAndAnimate) */
@@ -461,7 +461,7 @@ typedef struct GraphicsEditor {
     GraphicsSurface glyphSurface;        /* 0x2574 text tool glyph (InitCanvasTextCursor, DrawEditorGlyphWithSprite);
                                           *        BuildRotatedStampImage puts the stamp's 16x16 icon at (8, 8) */
     GraphicsSurface onionSkin;           /* 0x259C previous animation frame (RenderPreviousFrameOnionSkin) */
-    GraphicsSurface promptImages[2];     /* 0x25C4 [0] the frame picker's prompt (DrawEditorPromptBackground,
+    GraphicsSurface promptImages[2];     /* 0x25C4 [0] the frame picker's prompt (DrawPromptTextLayer,
                                           *        message 0xE001B) */
     GraphicsSurface stampSheet;          /* 0x2614 stamp sheet of the stamp category (SelectGraphicsStampCategory) */
     GraphicsSurface stampImage;          /* 0x263C the chosen stamp (BuildRotatedStampImage) */
@@ -560,7 +560,7 @@ typedef struct GraphicsEditor {
     GraphicsSound gridControlSound;      /* 0x1BEE8 */
     unsigned char pad1BEF0[0x1BF04 - 0x1BEF0];
     GraphicsWidget widget1BF04;          /* 0x1BF04 */
-    unsigned char textPanel[0x1C380 - 0x1C074]; /* 0x1C074 DestructTextPanel; the size of
+    unsigned char textPanel[0x1C380 - 0x1C074]; /* 0x1C074 DestructEventProc; the size of
                                           *         GraphicsObjectMenu.promptSprite */
     GraphicsWidget toolCursors[5];       /* 0x1C380 [2] moved to the chosen tool (ApplyGraphicsEditorToolMode);
                                           *         [3] TOOL_HIGHLIGHT; [4] slid in by ExitGraphicsZoomedEditMode */
@@ -614,11 +614,11 @@ typedef struct GraphicsEditor {
                                           *         "the selection has left its place" */
     unsigned char pad1CDAC[0x1CDB4 - 0x1CDAC];
     int subPanelToggle;                  /* 0x1CDB4 copied to the toggle of the tool's sub-panel; also written
-                                          *         as the animation byte by CommitGraphicsFrameAndShowPrompt */
+                                          *         as the animation byte by CancelAnimationSpeed */
     int subPanelValue;                   /* 0x1CDB8 */
     int pickerAnimation;                 /* 0x1CDBC animation chosen in the frame picker, -1 for none */
     int pickerFrame;                     /* 0x1CDC0 frame chosen in the frame picker */
-    unsigned char flag1CDC4;             /* 0x1CDC4 picks the sound CancelGraphicsSubTool starts */
+    unsigned char isMarioPaint;             /* 0x1CDC4 picks the sound CancelGraphicsSubTool starts */
     unsigned char pad1CDC5[0x1CDCC - 0x1CDC5];
     unsigned char patternsChanged;       /* 0x1CDCC patternData must be saved (SaveOwnPatternsAndStamps) */
     unsigned char stampsChanged;         /* 0x1CDCD the same for stampData */
@@ -758,7 +758,7 @@ typedef struct GraphicsEditor {
      * picture into the high nibbles of the shown image, where it otherwise
      * puts the onion skin or the background under the object. Toggled by
      * ToggleGuideButton; 1 after InitScene. The scene script
-     * command SetSceneOption (main 0204b69c) sets it and subEditGuideShown. */
+     * command ScriptCmdShowGuide (main 0204b69c) sets it and subEditGuideShown. */
     unsigned char guideShown;
     unsigned char subEditGuideShown;     /* 0x23E56 the same for piece edits */
     unsigned char pad23E57;
@@ -855,7 +855,7 @@ GRAPHICS_EDITOR_FIELD(GraphicsEditor, backgroundShown, 0x1CDA9);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, onionSkinShown, 0x1CDAA);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, subPanelToggle, 0x1CDB4);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, pickerAnimation, 0x1CDBC);
-GRAPHICS_EDITOR_FIELD(GraphicsEditor, flag1CDC4, 0x1CDC4);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, isMarioPaint, 0x1CDC4);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, flag1CDCF, 0x1CDCF);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, zoomChanged, 0x1CDCE);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, patternsChanged, 0x1CDCC);
@@ -926,7 +926,7 @@ GRAPHICS_EDITOR_FIELD(GraphicsEditor, vtable23E5C, 0x23E5C);
 /* ---- Object screen --------------------------------------------------- */
 
 /* The 0xB64C-byte text input editor of the name screens
- * (ConstructKeyboard, DestructMenuWidget): SetKeyboardText
+ * (ConstructKeyboard, DestructKeyboard): SetKeyboardText
  * starts it on a name, GetKeyboardResult copies the edited text
  * out. Like a widget it starts with a control whose animation end
  * callback is at 0xB4. */
@@ -1065,7 +1065,7 @@ typedef struct GraphicsObjectMenu {
     /* 0x25A0 [0] holds 16 frames of 1 KB; UpdateGraphicsObjectMenu copies
      * one of them into widgetBB18's sprite tiles every frame. [1] is the
      * microgame background, 192x128 (the setup 021f76dc fills it from
-     * GetOffset100), shown by backgroundLayer. */
+     * GetGameBackground), shown by backgroundLayer. */
     GraphicsSurface images25A0[2];
     GraphicsImageC tilemaps[6];          /* 0x25F0 tilemap resources; [1] and [2] are the prompt windows
                                           *        (ShowSelectionPromptMessage, SizePromptToText) */

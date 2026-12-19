@@ -1,16 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdMoveBalloonPanel main_02047860_usa_MoveSceneScriptObject
-#define ResolveScriptVariableOperandS16 target_0204c84c
-#define ResolveScriptVariableOperandU16 target_0204c790
+#define ReadScriptS16 target_0204c84c
+#define ReadScriptU16 target_0204c790
 #define MoveBalloonPanel target_02044cf8
 #define IsAnimationFinished target_02047940
-#define ResolveScriptVariableOperandU8 target_0204c6d4
+#define gScriptCommand target_021cc998
+#define ReadScriptU8 target_0204c6d4
 /* NAMES END */
 #include "generated/script_command.h"
 #include "wwdiy/menu_ui.h"
 extern "C" {
-short ResolveScriptVariableOperandS16(u8 *, short *, const void *);
-unsigned short ResolveScriptVariableOperandU16(u8 *, unsigned short *, const void *);
+short ReadScriptS16(u8 *, short *, const void *);
+unsigned short ReadScriptU16(u8 *, unsigned short *, const void *);
 }
 extern "C" {
 int MoveBalloonPanel(TutorialBalloon *, int, int, int, int), IsAnimationFinished(u8 *motion);
@@ -27,14 +28,14 @@ extern "C" int ScriptCmdMoveBalloonPanel(EventProc *proc) {
   if (!proc->balloon)
     return 1;
   if (!proc->waiting) {
-    u8 *command = (u8 *)&target_021cc998;
+    u8 *command = (u8 *)&gScriptCommand;
     short x = 0, y = 0;
     unsigned short duration = 0;
     u8 mode = 0;
-    ResolveScriptVariableOperandS16((u8 *)proc, &x, OPERAND(command, 0));
-    ResolveScriptVariableOperandS16((u8 *)proc, &y, OPERAND(command, 1));
-    ResolveScriptVariableOperandU16((u8 *)proc, &duration, OPERAND(command, 2));
-    ResolveScriptVariableOperandU8((u8 *)proc, &mode, OPERAND(command, 3));
+    ReadScriptS16((u8 *)proc, &x, OPERAND(command, 0));
+    ReadScriptS16((u8 *)proc, &y, OPERAND(command, 1));
+    ReadScriptU16((u8 *)proc, &duration, OPERAND(command, 2));
+    ReadScriptU8((u8 *)proc, &mode, OPERAND(command, 3));
     if (MoveBalloonPanel(proc->balloon, x, y, duration, mode)) {
       proc->waiting = 1;
       return 0;

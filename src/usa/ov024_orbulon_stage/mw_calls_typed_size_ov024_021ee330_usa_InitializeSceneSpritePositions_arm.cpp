@@ -2,27 +2,25 @@
 #define OrbulonStage_OnGameOver ov024_021ee330_usa_InitializeSceneSpritePositions
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetSceneActorPairPosition target_021ef748
+#define SetOrbulonLoosePartY target_021ef748
 #define PlaySoundIfEnabled target_02005b84
 /* NAMES END */
+#include "wwdiy/orbulon_stage.h"
 
-typedef unsigned char u8;
-extern "C" {
-void SetControlVisibility(u8 *, int), SetSpriteAnimationIndex(u8 *, short),
-    SetSceneActorPairPosition(u8 *, int), PlaySoundIfEnabled(u8 *, int);
-}
-extern "C" void OrbulonStage_OnGameOver(u8 *scene) {
-  SetControlVisibility(scene + 0x2704, 1);
-  SetControlVisibility(scene + 0x431b8, 0);
-  SetSpriteAnimationIndex(scene + 0x433f0, 8);
-  SetSpriteAnimationIndex(scene + 0x43560, 8);
-  SetControlVisibility(scene + 0x43328, 1);
-  SetControlVisibility(scene + 0x43498, 1);
-  *(int *)(scene + 0x44754) = 114 << 12;
-  SetSceneActorPairPosition(scene, *(int *)(scene + 0x44754) >> 12);
-  SetSpriteAnimationIndex(scene + 0x44530, 15);
-  *(short *)(scene + 0x4447c) = 128;
-  *(short *)(scene + 0x4447e) = 288;
-  SetControlVisibility(scene + 0x44468, 0);
-  PlaySoundIfEnabled(scene + 0x411c8, 0x1fe);
+// Game over: only the rocket's nose is left, with Orbulon looking up; the
+// caption "GameOver" waits below the screen.
+extern "C" void OrbulonStage_OnGameOver(OrbulonStage *stage) {
+  SetControlVisibility(&stage->play.stepList, 1);
+  SetControlVisibility(&stage->rocket, 0);
+  SetSpriteAnimationIndex(stage->loosePart[0].image, ORBULON_PART_PINK_FALLS);
+  SetSpriteAnimationIndex(stage->loosePart[1].image, ORBULON_PART_PINK_FALLS);
+  SetControlVisibility(&stage->loosePart[0], 1);
+  SetControlVisibility(&stage->loosePart[1], 1);
+  stage->loosePartY = ORBULON_PIXELS(114);
+  SetOrbulonLoosePartY(stage, stage->loosePartY >> 12);
+  SetSpriteAnimationIndex(stage->caption.image, ORBULON_MAIN_CAPTION_GAME_OVER);
+  stage->caption.x = 128;
+  stage->caption.y = 288;
+  SetControlVisibility(&stage->caption, 0);
+  PlaySoundIfEnabled(stage->play.music, ORBULON_MUSIC_GAME_OVER);
 }

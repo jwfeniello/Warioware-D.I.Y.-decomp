@@ -60,7 +60,7 @@ extern "C" void BeginOrMoveEditorRectSelection(MicrogameEditor *editor, EditorCo
         editor->areaBottom = editor->areaTop;
         editor->areaMoving = 0;
         editor->motionPreview = 1;
-        if (editor->state.current != 22) {
+        if (editor->state.current != EDITOR_CONTACT_AREA) {
             SetControlVisibility(&editor->ruleDisplay.sprites[editor->object], 0);
         }
         if (gKeyInput[0x78] != 0) {

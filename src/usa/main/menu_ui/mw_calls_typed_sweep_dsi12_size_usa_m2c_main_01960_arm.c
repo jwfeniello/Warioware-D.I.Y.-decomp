@@ -1,48 +1,46 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ProcessTextBuffer main_02046980_usa_m2c_sweep_dsi12_volatile_s
+#define SaveMaskDisplay main_02046980_usa_m2c_sweep_dsi12_volatile_s
 #define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#include "wwdiy/menu_ui.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-extern M2C_UNK gScreens;
+/* The display settings and the mask are read and written as volatile, in the
+ * order the retail code has. */
+#define SCREENS ((volatile MenuDisplayWindows *)gScreens)
 
-void ProcessTextBuffer(void *arg0) {
-    u8 var_r1;
-    u8 var_r2;
-    u8 var_r2_2;
+/* Keeps the display settings of the mask's screen that it changes while it
+ * moves; RestoreMaskDisplay puts them back. */
+void SaveMaskDisplay(volatile MenuMask *mask) {
+    unsigned char effectOn;
+    unsigned char mainLayers;
+    unsigned char subLayers;
 
-    if (((u32) (VOL_FIELD(arg0, u8 *, 0xC8) << 0x1F) >> 0x1F) != 0) {
-        VOL_FIELD(arg0, s32 *, 0x3D8) = (s32) VOL_FIELD(&gScreens, s32 *, 0x118);
-        VOL_FIELD(arg0, s32 *, 0x3DC) = (s32) VOL_FIELD(&gScreens, s32 *, 0x11C);
-        VOL_FIELD(arg0, s32 *, 0x3E0) = (s32) VOL_FIELD(&gScreens, s32 *, 0x120);
-        VOL_FIELD(arg0, s32 *, 0x3E4) = (s32) VOL_FIELD(&gScreens, s32 *, 0x12C);
-        VOL_FIELD(arg0, s32 *, 0x3E8) = (s32) VOL_FIELD(&gScreens, s32 *, 0x114);
-        if (((u32) (VOL_FIELD(arg0, u8 *, 0xC8) << 0x1E) >> 0x1F) != 0) {
-            var_r2 = VOL_FIELD(&gScreens, u8 *, 0xF8);
+    if (((volatile MaskBits *)&mask->bits)->mainScreen != 0) {
+        mask->savedBlend[0] = SCREENS->mainEffect[0];
+        mask->savedBlend[1] = SCREENS->mainEffect[1];
+        mask->savedBlend[2] = SCREENS->mainEffect[2];
+        mask->savedBlend[3] = SCREENS->mainBrightness;
+        mask->savedWindows = SCREENS->mainWindowEnable;
+        if (((volatile MaskBits *)&mask->bits)->window0 != 0) {
+            mainLayers = SCREENS->mainWindow0Layers;
         } else {
-            var_r2 = VOL_FIELD(&gScreens, u8 *, 0x100);
+            mainLayers = SCREENS->mainWindow1Layers;
         }
-        VOL_FIELD(arg0, u8 *, 0x3EC) = var_r2;
-        var_r1 = VOL_FIELD(&gScreens, u8 *, 0x110);
+        mask->savedWindowLayers = mainLayers;
+        effectOn = SCREENS->mainEffectOn;
     } else {
-        VOL_FIELD(arg0, s32 *, 0x3D8) = (s32) VOL_FIELD(&gScreens, s32 *, 0x240);
-        VOL_FIELD(arg0, s32 *, 0x3DC) = (s32) VOL_FIELD(&gScreens, s32 *, 0x244);
-        VOL_FIELD(arg0, s32 *, 0x3E0) = (s32) VOL_FIELD(&gScreens, s32 *, 0x248);
-        VOL_FIELD(arg0, s32 *, 0x3E4) = (s32) VOL_FIELD(&gScreens, s32 *, 0x254);
-        VOL_FIELD(arg0, s32 *, 0x3E8) = (s32) VOL_FIELD(&gScreens, s32 *, 0x23C);
-        if (((u32) (VOL_FIELD(arg0, u8 *, 0xC8) << 0x1E) >> 0x1F) != 0) {
-            var_r2_2 = VOL_FIELD(&gScreens, u8 *, 0x220);
+        mask->savedBlend[0] = SCREENS->subEffect[0];
+        mask->savedBlend[1] = SCREENS->subEffect[1];
+        mask->savedBlend[2] = SCREENS->subEffect[2];
+        mask->savedBlend[3] = SCREENS->subBrightness;
+        mask->savedWindows = SCREENS->subWindowEnable;
+        if (((volatile MaskBits *)&mask->bits)->window0 != 0) {
+            subLayers = SCREENS->subWindow0Layers;
         } else {
-            var_r2_2 = VOL_FIELD(&gScreens, u8 *, 0x228);
+            subLayers = SCREENS->subWindow1Layers;
         }
-        VOL_FIELD(arg0, u8 *, 0x3EC) = var_r2_2;
-        var_r1 = VOL_FIELD(&gScreens, u8 *, 0x238);
+        mask->savedWindowLayers = subLayers;
+        effectOn = SCREENS->subEffectOn;
     }
-    VOL_FIELD(arg0, u8 *, 0x3ED) = var_r1;
+    mask->savedEffect = effectOn;
 }
-

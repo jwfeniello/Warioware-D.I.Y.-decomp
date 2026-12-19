@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleSoundEditorMode ov018_021e5934_usa_typed
 #define ActivateSoundPanelControl ov018_021e6820_usa_typed
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define UpdateTrackIndicatorSprite target_021eb0cc
 #define StartWidgetMotionAnimated target_0200f954
 #define AnimatePromptTextFromTable target_02037cf8
@@ -14,7 +13,7 @@ typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
 
 extern void StartWidgetMotionAnimated();
-extern void ActivateButtonAndPlaySound();
+extern void ShowButtonStateAndPlaySound();
 extern void AnimatePromptTextFromTable();
 extern void StartPanelScrollTracks();
 extern void RevertPendingScoreEdit();
@@ -32,7 +31,7 @@ extern void UpdateTrackIndicatorSprite();
 void ToggleSoundEditorMode(NoteEditor *editor, MusicWidget *button)
 {
   SOUND_EDITOR_MODE = SOUND_EDITOR_MODE == 0;
-  ActivateButtonAndPlaySound((int)editor, button, SOUND_EDITOR_MODE, 1, SOUND_EDITOR_MODE == 0);
+  ShowButtonStateAndPlaySound((int)editor, button, SOUND_EDITOR_MODE, 1, SOUND_EDITOR_MODE == 0);
   AnimatePromptTextFromTable(editor, button, SOUND_EDITOR_MODE == 0, 0);
   UpdateTrackIndicatorSprite(editor);
 }
@@ -42,7 +41,7 @@ void ToggleSoundEditorMode(NoteEditor *editor, MusicWidget *button)
  * back to shift 0. */
 void ActivateSoundPanelControl(NoteEditor *editor, MusicWidget *button)
 {
-  ActivateButtonAndPlaySound((int)editor, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((int)editor, button, 0, 1, 0);
   RevertPendingScoreEdit(editor);
   StartWidgetMotionAnimated(&editor->widgets314C[11]);
   editor->widgets314C[11].motionFlags &= ~1u;

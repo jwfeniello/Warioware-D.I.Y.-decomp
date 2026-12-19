@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferSessionCheckState ov005_021effe0_usa_compiler_settings
 #define RefreshTransferRecordList target_021f43c0

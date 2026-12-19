@@ -5,7 +5,7 @@
 #define SetControlVisibility target_0200ea20
 #define gRecordHomeHandlers target_021e3440
 #define InitBlankMusicPattern target_0202e688
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetEntryAnimation target_02011960
 #define InitTempoTiming target_020346e8
 #define PositionArrangementTimelineMarkers target_021e1d4c
@@ -28,7 +28,7 @@ extern "C" {
 void InitBlankMusicPattern(...);
 void SetControlVisibility(...);
 void SetSpriteAnimationIndex(...);
-void MoveWidgetToAbsolutePositionAlt(...);
+void MoveDisplayObjectTo(...);
 void SetEntryAnimation(...);
 void InitTempoTiming(...);
 void PositionArrangementTimelineMarkers(...);
@@ -62,7 +62,7 @@ void ov013_021e0dc0_usa_Function(void *self)
         SetControlVisibility(e, 1);
     }
     SetSpriteAnimationIndex(P(0xc2e8), (s16)(gSaveWriteRecord[0x101] + 0x65));
-    MoveWidgetToAbsolutePositionAlt(P(0xc390), 0xa0, -0x15, 8, 4);
+    MoveDisplayObjectTo(P(0xc390), 0xa0, -0x15, 8, 4);
     *(s16 *)P(0x6bb4) = *(s16 *)(P(0x7a54) + (gSaveWriteRecord[0x102] + 0x17) * 0x170) + 0xd;
     *(s16 *)P(0x6bb6) = *(s16 *)(P(0x7a56) + (gSaveWriteRecord[0x102] + 0x17) * 0x170) - 0x20;
     if (*P(0x18628) != 0) {

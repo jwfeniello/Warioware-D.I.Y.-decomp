@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowGraphicsEditorMainControls ov017_021eb960_usa_cache_types
 #define SetControlVisibility target_0200ea20

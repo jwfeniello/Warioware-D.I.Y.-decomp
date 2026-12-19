@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartEditorObjectMotionPreview ov019_021f908c_usa_m2c_sweep_sp2p4_natural_s
 #define ReadRuleBits target_0202d690
@@ -28,17 +27,17 @@ void StartEditorObjectMotionPreview(MicrogameEditor *editor) {
 
     placeFlag = 0;
     switch (editor->state.current) {
-    case 9:
+    case EDITOR_START_AREA:
         if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 10, 3), 0, 1) == 0) {
             placeFlag = 1;
         }
         break;
-    case 45:
+    case EDITOR_JUMP_AREA:
         if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 15, 3), 0, 1) == 0) {
             placeFlag = 1;
         }
         break;
-    case 51:
+    case EDITOR_ROAM_AREA:
         if (ClampUnsigned_021e389c(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], 12, 3), 0, 1) == 0) {
             placeFlag = 1;
         }

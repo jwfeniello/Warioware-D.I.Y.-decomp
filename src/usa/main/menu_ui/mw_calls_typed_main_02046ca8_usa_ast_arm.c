@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpEventProcSprite main_02046ca8_usa_ast
 #define LoadCanvasCharFile target_01ff863c
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define AddDisplayChild target_02010eb0
@@ -14,7 +13,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern s32 LoadCanvasCharFile();
-extern s32 LoadTwoResources();
+extern s32 SetRomDirectory();
 /* The event processor's files: a resource pair and the characters of
  * its image. */
 extern u8 target_020c28ac[];
@@ -41,7 +40,7 @@ void SetUpEventProcSprite(EventProc *proc, int palette, int characters, int firs
     proc->sprite.sprite.receiver = proc;
     SetControlVisibility(&proc->sprite, 0);
   }
-  LoadTwoResources((u32) target_020c28ac);
+  SetRomDirectory((u32) target_020c28ac);
   LoadCanvasCharFile(&proc->image, (u32) target_020c28b8, 0, 0);
   AddDisplayChild(proc, &proc->sprite);
   return;

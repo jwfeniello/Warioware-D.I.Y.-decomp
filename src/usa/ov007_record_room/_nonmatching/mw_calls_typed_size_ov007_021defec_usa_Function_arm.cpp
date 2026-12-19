@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SetUpRecordPlayer ov007_021defec_usa_Function
 #define FillTilemapRange target_02008e20
 #define SetControlVisibility target_0200ea20
 #define CopyTilemapRectangle target_0200906c
 #define LoadScreenTilemap target_02009380
-#define LoadBgPaletteSlot target_020085c0
+#define ClearVramTile target_020085c0
 #define InitCanvasSurface target_01ff82f0
 #define NNS_G2dTextCanvasInit target_0203734c
 #define DrawOrientedText target_020175e4
@@ -21,18 +22,18 @@
 #define InitializeScenePromptControls target_02035678
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define LoadTwoResources target_0200136c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define SetRomDirectory target_0200136c
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define ResetBackgroundLayers target_02009b20
-#define SetSceneLayerParams target_02008ddc
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define SetTilemapFormatAndSize target_02008ddc
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define AttachSpriteWidgetToVector target_020114b0
 #define AddDisplayChild target_02010eb0
-#define LoadValidatedArchiveRecordB target_0202bddc
+#define LoadCreationHeader target_0202bddc
 #define CloseSceneFileAndWaitDevice target_0202c1a4
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define NNS_G2dCharCanvasInitForBG target_0208b098
 #define GetBackgroundMapAddress target_02009d54
 #define NNS_G2dMapScrToCharText target_0208b14c
@@ -82,24 +83,24 @@ void ShutdownSceneResources_021e009c(void *);
 void InitializeScenePromptControls(void *);
 void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
-void LoadTwoResources(void *);
-int GetSpriteShapeSizeIndex(int);
-void LoadSceneResourceDefault(void *, void *, int);
+void SetRomDirectory(void *);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFile(void *, void *, int);
 void LoadCharacterGraphicsFile(int, void *, int, int);
 void LoadObjCharFile(int, void *, int, int);
 void ResetBackgroundLayers(void *);
-void SetSceneLayerParams(void *, int, int);
+void SetTilemapFormatAndSize(void *, int, int);
 void FillTilemapRange(void *, int);
 void LoadScreenTilemap(void *, void *, int, int);
-int LoadAndRegisterPaletteFile(void *, void *, int);
-int LoadAndRegisterTextureFile(void *, void *, int);
-void LoadBgPaletteSlot(int, int);
+int LoadCellBankFile(void *, void *, int);
+int LoadAnimationBankFile(void *, void *, int);
+void ClearVramTile(int, int);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int);
 void AddDisplayChild(void *, void *);
 void SetSpriteAnimationIndex(void *, int);
-int LoadValidatedArchiveRecordB(void *, void *, int, int, int);
+int LoadCreationHeader(void *, void *, int, int, int);
 void CloseSceneFileAndWaitDevice(void *, void *);
-int IsValidArchiveHeader(void *);
+int IsCreationHeaderValid(void *);
 void MemCopyAsm(void *, void *, int);
 void InitCanvasSurface(void *, int, int);
 void NNS_G2dCharCanvasInitForBG(VObj *, int, int, int, int);
@@ -161,11 +162,11 @@ extern u8 target_021e6ec8[];
   AttachSpriteWidgetToVector(self + (a), self + (a) + 0xd8, tbl, n, BASE(), W(0x24d0), W(0x24d4), 0)
 #define SLOT(o) AddDisplayChild(self + 0x38, self + (o))
 #define LOADRES(id, name) \
-  LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(id) * 12, name, 0)
+  LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(id) * 12, name, 0)
 #define LAYER(o) (gBgLayers + (o))
 #define ROW(i) (self + (i) * 12)
 
-extern "C" void ov007_021defec_usa_Function(u8 *self) {
+extern "C" void SetUpRecordPlayer(u8 *self) {
   ShutdownSceneResources_021e009c(self);
   InitializeScenePromptControls(self);
   ResetScreenSettings(gScreens);
@@ -181,7 +182,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   G(0x10) = 0x19;
   G(0x138) = 0x11;
   ApplyDisplaySettings(gScreens);
-  LoadTwoResources(target_021e6e40);
+  SetRomDirectory(target_021e6e40);
   LOADRES(0x14, target_021e6e4c);
   LOADRES(0x24, target_021e6e4c);
   LOADRES(0x18, target_021e6e58);
@@ -191,7 +192,7 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   LoadObjCharFile(0x10, target_021e6e74, 0, 1);
   LoadObjCharFile(0x20, target_021e6e74, 0, 1);
   ResetBackgroundLayers(LAYER(0));
-  SetSceneLayerParams(LAYER(0x64), 1, 0);
+  SetTilemapFormatAndSize(LAYER(0x64), 1, 0);
   for (int k = 0; k < 8; k++) {
     LAYER(0x10)[k * 0x14] = 1;
   }
@@ -208,12 +209,12 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
   LAYER(0x4c)[0] = 1;
   LAYER(0x60)[0] = 1;
   LoadScreenTilemap(self + 0x24d8, target_021e6e90, 0, 0);
-  W(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, target_021e6eb0, 0);
-  W(0x24cc) = LoadAndRegisterTextureFile(self + 0x24d4, target_021e6ebc, 0);
-  LoadBgPaletteSlot(0x14, 0);
-  LoadBgPaletteSlot(0x15, 0);
-  LoadBgPaletteSlot(0x16, 0);
-  LoadBgPaletteSlot(0x17, 0);
+  W(0x24c8) = LoadCellBankFile(self + 0x24d0, target_021e6eb0, 0);
+  W(0x24cc) = LoadAnimationBankFile(self + 0x24d4, target_021e6ebc, 0);
+  ClearVramTile(0x14, 0);
+  ClearVramTile(0x15, 0);
+  ClearVramTile(0x16, 0);
+  ClearVramTile(0x17, 0);
 
   REG(0x24ec, gRecordButtonLayout, 8);
   REG(0x3144, gRecordClockLayout, 9);
@@ -266,12 +267,12 @@ extern "C" void ov007_021defec_usa_Function(u8 *self) {
       VObj obj;
       Text text;
       u16 name[0x26];
-      if (LoadValidatedArchiveRecordB(gSaveManager, f, 1, *(s32 *)(row + 0xf360) == 1,
+      if (LoadCreationHeader(gSaveManager, f, 1, *(s32 *)(row + 0xf360) == 1,
                           *(s32 *)(row + 0xf364) * 0x12 + j) == 0) {
         continue;
       }
       CloseSceneFileAndWaitDevice(gSaveManager, f);
-      if (IsValidArchiveHeader(f) == 0) {
+      if (IsCreationHeaderValid(f) == 0) {
         continue;
       }
       u8 *slot = self + i * 0x32a + j * 0x2d;

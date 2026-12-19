@@ -1,89 +1,80 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_UpdateWonOutro ov021_021ea12c_usa_UpdateAlternatingBackgroundFrames
 #define LoadTileResourceAt target_02008fac
-#define gScreens target_020c94f4
-#define gSubBg1 target_021a0b34
-#define gPalettes target_021a0a6c
-#define gBgLayers target_021a0ad0
-#define gMainBg1 target_021a0ae4
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromMemory target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
-#define _s32_div_f target_020b3f68
-#define SetControlVisibility target_0200ea20
+#define gSubBg1 target_021a0b34
+#define gScreens target_020c94f4
+#define gMainBg1 target_021a0ae4
+#define gBgLayers target_021a0ad0
+#define GetPaletteIndexForTarget target_02007eb0
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/mona_stage.h"
+
 extern "C" {
-extern u8 gScreens[], gPalettes[], gBgLayers[],
-    gMainBg1[], target_021a0af8[], gSubBg1[], target_021a0b48[];
-extern void *target_021ed6b0[], *target_021ed6c0[], *target_021ed6f0[],
-    *target_021ed770[];
-int GetSpriteShapeSizeIndex(int), _s32_div_f(int, int);
-void LoadPaletteFromMemory(void *, void *, int, int, int),
-    LoadSceneBackgroundCharData(int, void *, int, int),
-    LoadTileResourceAt(void *, int, void *), SetControlVisibility(void *, int);
+extern int gMonaWonBottomPalettes[], gMonaWonTopChars[], gMonaWonTopPalettes[], gMonaWonBottomChars[];
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int),
+    LoadSceneBackgroundCharData(int, int, int, int),
+    LoadTileResourceAt(BgLayer *, int, Tilemap *);
 }
 
-extern "C" void
-MonaStage_UpdateWonOutro(u8 *scene, int timer) {
-  int frame;
-  int offset;
-  int phase;
+/* Hook updateWonOutro: the tiki faces on the walls light up and laugh
+ * (pictures 2 and 3 alternate), then go dark; at the end the light layer
+ * comes back and the circle of light shrinks to its size in a round. */
+extern "C" void MonaStage_UpdateWonOutro(MonaStage *stage, int time) {
+  int tick;
+  int picture;
 
-  frame = timer >> 0xC;
-  if (frame < 0xF) {
-    phase = 0;
-  } else if (frame < 0x16) {
-    phase = 1;
-  } else if (frame < 0x1D) {
-    phase = 2;
-  } else if (frame < 0x24) {
-    phase = 3;
-  } else if (frame < 0x2C) {
-    phase = 2;
-  } else if (frame < 0x34) {
-    phase = 3;
-  } else if (frame < 0x3C) {
-    phase = 2;
-  } else if (frame < 0x44) {
-    phase = 3;
-  } else if (frame < 0x4B) {
-    phase = 2;
-  } else if (frame < 0x52) {
-    phase = 1;
+  tick = STAGE_TICKS(time);
+  if (tick < 15) {
+    picture = 0;
+  } else if (tick < 22) {
+    picture = 1;
+  } else if (tick < 29) {
+    picture = 2;
+  } else if (tick < 36) {
+    picture = 3;
+  } else if (tick < 44) {
+    picture = 2;
+  } else if (tick < 52) {
+    picture = 3;
+  } else if (tick < 60) {
+    picture = 2;
+  } else if (tick < 68) {
+    picture = 3;
+  } else if (tick < 75) {
+    picture = 2;
+  } else if (tick < 82) {
+    picture = 1;
   } else {
-    phase = 0;
+    picture = 0;
   }
-  LoadPaletteFromMemory((void *)((0xC * GetSpriteShapeSizeIndex(0x14)) + gPalettes),
-                  target_021ed6b0[phase], 0, 0, 0x40U);
-  LoadPaletteFromMemory((void *)((0xC * GetSpriteShapeSizeIndex(0x24)) + gPalettes),
-                  target_021ed6f0[phase], 0, 0, 0x40U);
-  LoadSceneBackgroundCharData(0x16, target_021ed770[phase], 0, 1);
-  offset = phase * 0x14;
-  LoadTileResourceAt(target_021a0af8, 0, scene + 0x42534 + offset);
-  LoadSceneBackgroundCharData(0x26, target_021ed6c0[phase], 0, 1);
-  LoadTileResourceAt(target_021a0b48, 0, scene + 0x42584 + offset);
-  if (frame > 0x64) {
-    (*(int *)(gScreens + 0x10)) =
-        (int)((*(int *)(gScreens + 0x10)) | 2);
-    if (frame > 0x67) {
-      LoadTileResourceAt(gMainBg1, 0, scene + 0x42778);
+  LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaWonBottomPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
+  LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaWonTopPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
+  LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaWonBottomChars[picture], 0, 1);
+  LoadTileResourceAt(&gMainBg2, 0, &stage->wonBottom[picture]);
+  LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaWonTopChars[picture], 0, 1);
+  LoadTileResourceAt(&gSubBg2, 0, &stage->wonTop[picture]);
+  if (tick > 100) {
+    gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG1;
+    if (tick > 103) {
+      LoadTileResourceAt(&gMainBg1, 0, &stage->lightBottom[1]);
     } else {
-      LoadTileResourceAt(gMainBg1, 0, scene + 0x42764);
+      LoadTileResourceAt(&gMainBg1, 0, &stage->lightBottom[0]);
     }
-    (*(signed char *)(gBgLayers + 0x24)) = 1;
+    gBgLayers[1].visible = 1;
   }
-  if (frame <= 0x5C) {
+  if (tick <= 92) {
     return;
   }
-  (*(int *)(gScreens + 0x138)) =
-      (int)((*(int *)(gScreens + 0x138)) | 2);
-  if (frame > 0x62) {
-    LoadTileResourceAt(gSubBg1, 0, scene + 0x4287C);
-  } else if (frame > 0x5F) {
-    LoadTileResourceAt(gSubBg1, 0, scene + 0x42868);
+  gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG1;
+  if (tick > 98) {
+    LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[2]);
+  } else if (tick > 95) {
+    LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[1]);
   } else {
-    LoadTileResourceAt(gSubBg1, 0, scene + 0x42854);
+    LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[0]);
   }
-  (*(signed char *)(gBgLayers + 0x74)) = 1;
+  gBgLayers[5].visible = 1;
 }

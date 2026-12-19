@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowJobDetails ov004_021e4a68_usa_DrawMenuRecordThumbnail
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define DrawCenteredTextPanel target_021de738
 #define DrawCachedSpriteLabel target_021deb3c
 #define ShowNumberSprites target_021e4eb4
@@ -10,7 +10,7 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
 extern "C" {
-void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void DrawCenteredTextPanel(CompanyLabels *, int, int, const char *, int, int, int, int, int, int, int,
                      int, int, int),
     DrawCachedSpriteLabel(CompanyLabels *, int, CompanySprite *, const char *, int, int);
@@ -48,7 +48,7 @@ extern "C" void ShowJobDetails(CompanyScene *s, int job) {
   DrawCenteredTextPanel(&s->labels, TARGET_SUB_BG1, PANEL_FIRST_TILE, s->jobDescriptions[job], 14, 5, 16, 8,
                   0, 14, 0, 2, 0, 0);
   if (target_021ea6cc[job])
-    ActivateButtonAndPlaySound(s, &s->jobDetailSprites[COMPANY_JOB_MARK], 0, 1, 0);
+    ShowButtonStateAndPlaySound(s, &s->jobDetailSprites[COMPANY_JOB_MARK], 0, 1, 0);
   else
-    ActivateButtonAndPlaySound(s, &s->jobDetailSprites[COMPANY_JOB_MARK], 0, 0, 0);
+    ShowButtonStateAndPlaySound(s, &s->jobDetailSprites[COMPANY_JOB_MARK], 0, 0, 0);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferRecordLength ov005_021f0cb0_usa_m2c_consensus_sweep_sp2p4_natural_s
 /* NAMES END */

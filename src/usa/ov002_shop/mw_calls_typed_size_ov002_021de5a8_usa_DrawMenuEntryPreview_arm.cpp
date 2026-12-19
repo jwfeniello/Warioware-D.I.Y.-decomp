@@ -3,7 +3,7 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define IsValidSlotIndex target_021de4e0
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
 #define GetBackgroundLayerIndex target_02009c9c
 #define LoadPaletteData target_02007a08
 #define LoadPaletteFileToBuffer target_02007a6c
@@ -37,7 +37,7 @@ extern "C" {
 extern const StagePalettes target_021ed4c4;
 extern u8 target_021f2404[], /* "ShopBStage.NCLR" */
     gMessageBank[];
-int IsValidSlotIndex(int), GetSpriteShapeSizeIndex(int), GetBackgroundLayerIndex(int);
+int IsValidSlotIndex(int), GetPaletteIndexForTarget(int), GetBackgroundLayerIndex(int);
 void LoadPaletteData(PaletteBuffer *, int, unsigned short *, int, int),
     LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int), FillTilemapRange(BgLayer *, int),
     CopyTilemapRectangle(BgLayer *, int, int, int, int, BgLayer *, int, int),
@@ -68,7 +68,7 @@ extern "C" void DrawStagePlate(ShopStagePlate *plate, int stage) {
     kind = STAGE_KIND_FIRST;
   else
     kind = STAGE_KIND_LAST;
-  int paletteIndex = GetSpriteShapeSizeIndex(36);
+  int paletteIndex = GetPaletteIndexForTarget(36);
   PaletteBuffer *palette = &gPalettes[paletteIndex];
   LoadPaletteData(palette, 160, plate->palette.colors, 0, 32);
   LoadPaletteFileToBuffer(palette, target_021f2404, 224, row << 5, 32);

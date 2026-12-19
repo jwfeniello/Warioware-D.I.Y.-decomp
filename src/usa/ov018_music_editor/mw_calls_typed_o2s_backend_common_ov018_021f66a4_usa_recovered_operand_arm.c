@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetArrangementMode ov018_021f66a4_usa_recovered_operand
 #define SetControlVisibility target_0200ea20_a2
@@ -6,7 +5,7 @@
 #define GetArrangementBarY target_021f44b0_a2
 #define SetEntryAnimation target_02011960_a3
 #define gMusicSong target_021a2c1c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084_a5
+#define MoveDisplayObjectTo target_0200f084_a5
 #define IsPatternInUse target_021ed3c8_a2
 #define HasBlankPatternSlot target_021f7958_a1
 #define SetArrangementButtonsEnabled target_021f75bc_a2
@@ -32,7 +31,7 @@ extern MusicSong *gMusicSong;
 extern u8 target_0220ad1c[]; /* layout records of songSettings */
 extern s16 gArrangementLayoutX[]; /* x of the arrangement layout records */
 extern void SetControlVisibility(void *, s32);
-extern void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, int);
+extern void MoveDisplayObjectTo(void *, s16, s32, u16, int);
 extern void SetEntryAnimation(void *, s32, s32);
 extern void RefreshArrangementBarControls_021f3af0(ArrangementScene *);
 extern void RefreshArrangementStripPositions(ArrangementScene *);
@@ -184,7 +183,7 @@ void SetArrangementMode(ArrangementScene *scene, u32 mode)
     SetEntryAnimation(&scene->widgets[gArrangementHighlightedSlot], 0, 1);
     x = SLOT_BAR_X(gArrangementHighlightedSlot);
     bar_y = GetArrangementBarY(scene, gArrangementHighlightedSlot);
-    MoveWidgetToAbsolutePositionAlt(CURSOR, x, (int)bar_y, 0, 4);
+    MoveDisplayObjectTo(CURSOR, x, (int)bar_y, 0, 4);
     MoveArrangementPlaybackToSlot(scene, gArrangementHighlightedSlot);
     scene->widgetList.flags = scene->widgetList.flags & ~FLAG_OFF;
     SetControlVisibility(CURSOR, 1);
@@ -197,7 +196,7 @@ void SetArrangementMode(ArrangementScene *scene, u32 mode)
     scene->widgets[ARRANGE_END_MARKER].flags = scene->widgets[ARRANGE_END_MARKER].flags | FLAG_OFF;
     SetEntryAnimation(&scene->songSettings[5], 0, 2);
     scene->songSettings[5].flags = scene->songSettings[5].flags | FLAG_OFF;
-    MoveWidgetToAbsolutePositionAlt(&scene->songSettings[1], OPTION_X,
+    MoveDisplayObjectTo(&scene->songSettings[1], OPTION_X,
                                     (s16)(OPTION_Y + 0x20), 8, 4);
     scene->songSettings[1].flags = scene->songSettings[1].flags | FLAG_OFF;
   }
@@ -214,7 +213,7 @@ void SetArrangementMode(ArrangementScene *scene, u32 mode)
       /* Volatile reads keep the retail load order. */
       int optionX = *(volatile s16 *)(target_0220ad1c + 0x42);
       int optionY = *(volatile s16 *)(target_0220ad1c + 0x44);
-      MoveWidgetToAbsolutePositionAlt(&scene->songSettings[1], optionX, optionY, 8, 4);
+      MoveDisplayObjectTo(&scene->songSettings[1], optionX, optionY, 8, 4);
     }
     scene->songSettings[1].flags = scene->songSettings[1].flags & ~FLAG_OFF;
   }

@@ -2,19 +2,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshWinGroupToolbar ov019_021fccf0_usa_field_method_members_raw
 #define SetMotionReverse target_0200ee2c
-#define IsEditorRuleSet target_02030ad8
+#define IsWinConditionGroupUsed target_02030ad8
 #define IsWinConditionsLocked target_02206698
 #define IsNewRuleLocked target_022063dc
 #define SetEntryAnimation target_02011960
 #define gSaveWriteRecord target_021cb850
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
-/* IsEditorRuleSet(game, group): the win-condition group is used. */
-extern "C" s32 IsEditorRuleSet(s32 game, s32 group);
+/* IsWinConditionGroupUsed(game, group): the win-condition group is used. */
+extern "C" s32 IsWinConditionGroupUsed(s32 game, s32 group);
 /* The lock tests return 1 when the part may NOT be edited: new or moved
  * groups (IsNewRuleLocked), win conditions at all
  * (IsWinConditionsLocked). */
@@ -22,7 +22,7 @@ extern "C" s32 IsNewRuleLocked(MicrogameEditor *);
 extern "C" s32 IsWinConditionsLocked(MicrogameEditor *);
 extern "C" s32 gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern "C" void SetMotionReverse(EditorControl *, s32);
-extern "C" void MoveControlToControl(EditorControl *, EditorControl *);
+extern "C" void PlaceDisplayObjectAt(EditorControl *, EditorControl *);
 extern "C" void SetEntryAnimation(EditorControl *, s32, s32);
 
 /* SetControlVisibility (0200ea20), called as a member function. The code
@@ -68,7 +68,7 @@ extern "C" void RefreshWinGroupToolbar(MicrogameEditor *editor)
     ((EnabledBit *)&editor->TOOLBAR(2).inputFlags)->enabled = 1;
     s32 &g = gSaveWriteRecord;
     game = g;
-    unused = IsEditorRuleSet(game, editor->rule) == 0;
+    unused = IsWinConditionGroupUsed(game, editor->rule) == 0;
     used = unused == 0;
     SetMotionReverse(&editor->TOOLBAR(3), used);
     SetMotionReverse(&editor->TOOLBAR(6), used && IsWinConditionsLocked(editor) == 0);
@@ -79,17 +79,17 @@ extern "C" void RefreshWinGroupToolbar(MicrogameEditor *editor)
 
     canMoveEarlier = 0;
     if (editor->rule >= 1 &&
-        (IsEditorRuleSet(game, editor->rule) != 0 || IsEditorRuleSet(game, editor->rule - 1) != 0)) {
+        (IsWinConditionGroupUsed(game, editor->rule) != 0 || IsWinConditionGroupUsed(game, editor->rule - 1) != 0)) {
         canMoveEarlier = 1;
     }
     canMoveLater = 0;
     if (editor->rule <= LAST_WIN_GROUP - 1 &&
-        (IsEditorRuleSet(game, editor->rule) != 0 || IsEditorRuleSet(game, editor->rule + 1) != 0)) {
+        (IsWinConditionGroupUsed(game, editor->rule) != 0 || IsWinConditionGroupUsed(game, editor->rule + 1) != 0)) {
         canMoveLater = 1;
     }
     canDuplicate = 0;
-    if (editor->rule <= LAST_WIN_GROUP - 1 && IsEditorRuleSet(game, editor->rule) != 0 &&
-        IsEditorRuleSet(game, editor->rule + 1) == 0) {
+    if (editor->rule <= LAST_WIN_GROUP - 1 && IsWinConditionGroupUsed(game, editor->rule) != 0 &&
+        IsWinConditionGroupUsed(game, editor->rule + 1) == 0) {
         canDuplicate = 1;
     }
     SetMotionReverse(&editor->TOOLBAR(20), IsNewRuleLocked(editor) == 0 && canMoveEarlier);
@@ -99,14 +99,14 @@ extern "C" void RefreshWinGroupToolbar(MicrogameEditor *editor)
 
     if (IsWinConditionsLocked(editor) != 0) {
         SetMotionReverse(&editor->TOOLBAR(3), 0);
-        if (IsEditorRuleSet(g, editor->rule) == 0) {
+        if (IsWinConditionGroupUsed(g, editor->rule) == 0) {
             ((Object_0200ea20 *)&editor->GROUP_CURSOR)->method_0200ea20(0);
             for (i = 0; i < WIN_GROUPS; i++) {
-                if (IsEditorRuleSet(g, i) != 0) {
+                if (IsWinConditionGroupUsed(g, i) != 0) {
                     editor->rule = i;
                     SetMotionReverse(&editor->TOOLBAR(7), 1);
                     ((Object_0200ea20 *)&editor->GROUP_CURSOR)->method_0200ea20(1);
-                    MoveControlToControl(&editor->GROUP_CURSOR, &editor->ruleButtons[editor->rule]);
+                    PlaceDisplayObjectAt(&editor->GROUP_CURSOR, &editor->ruleButtons[editor->rule]);
                     SetMotionReverse(&editor->TOOLBAR(3), 1);
                     break;
                 }

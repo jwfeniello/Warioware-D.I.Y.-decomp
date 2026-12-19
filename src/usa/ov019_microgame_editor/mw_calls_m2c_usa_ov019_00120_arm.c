@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshAnimationFrameControls_021effb0 ov019_021effb0_usa_m2c
 #define RefreshEditorAndShowWidgets ov019_021eff6c_usa_m2c
@@ -10,12 +9,11 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
- DrawObjectAnimationName();
- RefreshAnimationFrameControls();
- ResetEditorStageControls();
+s32 DrawObjectAnimationName();
+s32 RefreshAnimationFrameControls();
+s32 ResetEditorStageControls();
 
 /* Draws the name of the chosen object's chosen art, enables `button` and
  * refreshes the animation frame controls. */
@@ -38,7 +36,7 @@ void RefreshEditorAndShowWidgets(MicrogameEditor *editor) {
  * is hidden and decides whether tileGraphics[0] is drawn. Nothing here moves
  * a cursor or writes a flag bit, despite the names. */
 void RefreshEditorStageControls(MicrogameEditor *editor) {
-    M2C_UNK draw;
+    s32 draw;
 
     /* Bit 3 is CONTROL_VISIBLE. The retail code extracts it with shifts (a
      * bit-field read); testing flags & CONTROL_VISIBLE compiles differently. */

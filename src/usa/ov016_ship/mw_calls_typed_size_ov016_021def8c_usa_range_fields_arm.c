@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResumeShipScreen ov016_021def8c_usa_range_fields
 #define SetUpShipScreen target_021df020

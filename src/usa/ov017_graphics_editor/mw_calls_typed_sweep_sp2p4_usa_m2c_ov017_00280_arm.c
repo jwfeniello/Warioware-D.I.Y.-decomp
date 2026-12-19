@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetScrollValueBottom_021fb984 ov017_021fb984_usa_m2c_sweep_sp2p4_byte
 #define OpenFrameEditorObjectSelector_021fbbbc ov017_021fbbbc_usa_m2c_sweep_sp2p4_byte
@@ -6,7 +5,7 @@
 #define gGraphicsMenuObject target_021a2c64
 #define ResetAnimationIfActive target_0200e460
 #define SetMotionReverse target_0200ee2c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetHelpText target_020176c4
 #define PopulateObjectAnimationSelector target_021fd148
 #define RenderResizedAnimationFrames target_021fdd2c
@@ -29,7 +28,7 @@ typedef unsigned char u8;
 void SetSpriteAnimationIndex(void *, s16);
 void ResetAnimationIfActive(GraphicsWidget *);
 void SetMotionReverse(GraphicsWidget *, s32);
-void MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, s32, s32, s32, s32);
+void MoveDisplayObjectTo(GraphicsWidgetList *, s32, s32, s32, s32);
 void SetHelpText(void *, s32);
 void PopulateObjectAnimationSelector(GraphicsObjectMenu *, s32, s32);
 void RenderResizedAnimationFrames(GraphicsObjectMenu *, s32, s32, s32);
@@ -68,7 +67,7 @@ void OpenFrameEditorObjectSelector_021fbbbc(GraphicsObjectMenu *menu) {
     SetUpAnimationPlayer(menu, size);
     DrawAnimationNameLabel(menu);
     SetFrameEditorPanelCallback(menu, 0, 1, 1);
-    MoveWidgetToAbsolutePositionAlt(&menu->digitList, 0, 0, 8, 4);
+    MoveDisplayObjectTo(&menu->digitList, 0, 0, 8, 4);
     SetHelpText(menu->helpText, GetMessageString(gMessageBank, 0x110000));
 }
 
@@ -84,6 +83,6 @@ void OpenObjectAnimationSelector_021fbcb0(GraphicsObjectMenu *menu) {
     menu->selectorObject = gGraphicsMenuObject;
     RenderResizedAnimationFrames(menu, size, 0, 0);
     SetUpAnimationPlayer(menu, size);
-    MoveWidgetToAbsolutePositionAlt(&menu->digitList, 0, 0, 8, 4);
+    MoveDisplayObjectTo(&menu->digitList, 0, 0, 8, 4);
     SetHelpText(menu->helpText, GetMessageString(gMessageBank, 0x110000));
 }

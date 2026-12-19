@@ -5,14 +5,14 @@
 #define GetSpriteTileNumber target_0200aa84
 #define gSaveManagerHigh target_021cad24
 #define UpdateMakerHelpText target_021e9b10
-#define LoadCreationObjectPreview target_021e7150
+#define ShowMakerTabPreview target_021e7150
 #define DrawCommandText target_021e74ec
 #define DrawMakerGameTitle target_021e7594
 #define DrawCreationModeBackgrounds target_021e787c
 #define ChooseMakerItemIcon target_021e7b80
 #define RefreshMakerPartButtons target_021e7c8c
 #define DrawSongOverviewNotes target_021e8c5c
-#define ShowCreationModeEntryControl target_021e8370
+#define MoveMakerArtCursor target_021e8370
 #define PositionAssemblyCursor target_021e9280
 #define LayoutMakerInfoTab target_021e9324
 #define StopSongPreview target_021e2acc
@@ -40,14 +40,14 @@ extern int gMakerTab, gMakerAssemblyItem;
 void SetControlVisibility(void *control, int visible), QueueCanvasToVram(CanvasSurface *canvas, int target, int offset);
 int GetSpriteTileNumber(u8 *image);
 void UpdateMakerHelpText(MicrogameMaker *scene);
-void LoadCreationObjectPreview(MicrogameMaker *scene);
+void ShowMakerTabPreview(MicrogameMaker *scene);
 void DrawCommandText(MicrogameMaker *scene);
 void DrawMakerGameTitle(MicrogameMaker *scene);
 void DrawCreationModeBackgrounds(MicrogameMaker *scene);
 void ChooseMakerItemIcon(MicrogameMaker *scene);
 void RefreshMakerPartButtons(MicrogameMaker *scene);
 void DrawSongOverviewNotes(MicrogameMaker *scene);
-void ShowCreationModeEntryControl(MicrogameMaker *scene, int immediately);
+void MoveMakerArtCursor(MicrogameMaker *scene, int immediately);
 void PositionAssemblyCursor(MicrogameMaker *scene, int immediately);
 void LayoutMakerInfoTab(MicrogameMaker *scene, int immediately);
 void StopSongPreview(MicrogameMaker *scene, MakerWidget *button);
@@ -81,7 +81,7 @@ extern "C" void RefreshCreationModeScreen(MicrogameMaker *scene) {
     SUB_SCREEN_WORD(0x60) = 1;
     break;
   }
-  LoadCreationObjectPreview(scene);
+  ShowMakerTabPreview(scene);
   switch (scene->tabGroup.selected) {
   case MAKER_TAB_ASSEMBLY:
     DrawCommandText(scene);
@@ -93,7 +93,7 @@ extern "C" void RefreshCreationModeScreen(MicrogameMaker *scene) {
   DrawCreationModeBackgrounds(scene);
   ChooseMakerItemIcon(scene);
   RefreshMakerPartButtons(scene);
-  ShowCreationModeEntryControl(scene, 1);
+  MoveMakerArtCursor(scene, 1);
   PositionAssemblyCursor(scene, 1);
   LayoutMakerInfoTab(scene, 1);
   DrawSongOverviewNotes(scene);

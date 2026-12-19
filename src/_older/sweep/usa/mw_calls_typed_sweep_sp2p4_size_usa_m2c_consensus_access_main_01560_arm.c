@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetMicrogameObjectTimers main_02033850_usa_m2c_consensus_access_sweep_sp2p4_calls_s
+#define PauseMicrogameDisplay main_02033850_usa_m2c_consensus_access_sweep_sp2p4_calls_s
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK;
 extern M2C_UNK gScreens;
 void SetControlVisibility();
 
-void ResetMicrogameObjectTimers(s32 arg0) {
+void PauseMicrogameDisplay(s32 arg0) {
     s32 temp_r3;
     s32 var_ip;
     void *temp_r0;

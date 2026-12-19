@@ -15,10 +15,10 @@
 #define GetObjectSize target_02030fec
 #define RenderResizedFramePreview target_021fde64
 #define SetUpAnimationPlayer target_021ff4e0
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
 #define FillTilemapRange target_02008e20
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define OpenObjectFrameCopyPrompt_02038b48 target_02038b48
 #define FreeTextStringBuffer target_0200c05c
 #define ShowPromptChoice2 target_02038290
@@ -48,9 +48,9 @@ extern int gGraphicsSelectorObject; /* object of the animation selector (the cop
 u8 GetObjectSize(u8 *, int); /* object size 0-3 */
 void RenderResizedFramePreview(GraphicsObjectMenu *, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
-    LoadTwoResources(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
+    SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
     FillTilemapRange(u8 *, int), SetControlVisibility(GraphicsWidgetList *, int),
-    CloseControlIfOpen(GraphicsWidget *), InitTextStringBuffer(Text *),
+    JumpObjectMotionForward(GraphicsWidget *), InitTextStringBuffer(Text *),
     SetMessageArg(Text *, int, u8 *), ExpandTextMarkers(Text *, u8 *),
     OpenObjectFrameCopyPrompt_02038b48(GraphicsObjectMenu *, u8 *, GraphicsImageC *, int),
     FreeTextStringBuffer(Text *),
@@ -82,13 +82,13 @@ extern "C" void OpenObjectFrameCopyPrompt(GraphicsObjectMenu *menu) {
   menu->selectorObject = gGraphicsSelectorObject;
   RenderResizedFramePreview(menu, size);
   SetUpAnimationPlayer(menu, size);
-  LoadTwoResources(target_02206ca4);
+  SetRomDirectory(target_02206ca4);
   LoadScreenTilemap(gBgLayers, target_02206dac, 0, 0);
   FillTilemapRange(target_021a0b0c, 0);
   SetControlVisibility(&menu->menuList, 0);
   SetControlVisibility(&menu->animationList, 0);
   SetControlVisibility(&menu->resizePanel, 0);
-  CloseControlIfOpen(&menu->menuButtons[MENU_BUTTON_OK]);
+  JumpObjectMotionForward(&menu->menuButtons[MENU_BUTTON_OK]);
   Text text;
   InitTextStringBuffer(&text);
   SetMessageArg(&text, 2, GetObjectName(*game, gGraphicsSelectorObject));

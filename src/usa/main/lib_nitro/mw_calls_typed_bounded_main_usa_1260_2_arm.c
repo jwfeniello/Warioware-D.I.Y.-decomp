@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MicGetResultCallback main_0209b540_usa_typed_bounded
 #define PM_SetAmp main_0209bc20_usa_typed_bounded

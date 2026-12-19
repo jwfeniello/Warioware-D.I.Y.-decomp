@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetCardCommandRegisters main_02094164_usa_m2c_composed
 #define SetCardCommandWord target_0209393c

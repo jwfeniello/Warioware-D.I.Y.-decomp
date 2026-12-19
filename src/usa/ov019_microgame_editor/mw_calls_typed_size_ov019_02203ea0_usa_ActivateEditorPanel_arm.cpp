@@ -1,9 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowExamplePage ov019_02203ea0_usa_ActivateEditorPanel
 #define SetControlVisibility target_0200ea20
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define DrawEditorExampleCaption target_021f19e4
 #define gNoCallback target_020bfc00
-#define SetEditorListControlsVisibility target_02034430
+#define SetMicrogameObjectsVisible target_02034430
 #define PositionEditorPanel_02204164 target_02204164
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
@@ -15,10 +16,10 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void SetControlVisibility(EditorPanel *, int visible),
-    SetEditorListControlsVisibility(EditorDisplay *, int visible),
+    SetMicrogameObjectsVisible(EditorDisplay *, int visible),
     PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
 void InitCanvasSurface(CanvasSurface *, int widthTiles, int heightTiles);
 void FillCanvas(CanvasSurface *, int);
@@ -40,7 +41,7 @@ void StartEditorExample(MicrogameEditor *);
  * characters), then sets `example` to -1 and has 021f9724 start the
  * example of the picked option. */
 extern "C" void ShowExamplePage(MicrogameEditor *editor) {
-  SetEditorListControlsVisibility(&editor->ruleDisplay, 0);
+  SetMicrogameObjectsVisible(&editor->ruleDisplay, 0);
   SetControlVisibility(&editor->panelF370, 0);
   SetControlVisibility(&editor->panelF7E8, 0);
   SetControlVisibility(&editor->panelFE28, 0);
@@ -49,8 +50,8 @@ extern "C" void ShowExamplePage(MicrogameEditor *editor) {
   PositionEditorPanel_02204164(editor, gNoCallback);
   {
     MemberCallbackRecord p = {
-        target_0220b5e0[EXAMPLE_UPDATE_CALLBACK].functionAddress,
-        target_0220b5e0[EXAMPLE_UPDATE_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
+        gMicrogameEditorCallbacks[EXAMPLE_UPDATE_CALLBACK].functionAddress,
+        gMicrogameEditorCallbacks[EXAMPLE_UPDATE_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
     *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = p;
   }
   SetControlVisibility(&editor->previewPanel, 1);

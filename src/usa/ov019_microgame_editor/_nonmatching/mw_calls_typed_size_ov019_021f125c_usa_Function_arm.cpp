@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define DragEditorOrderObject ov019_021f125c_usa_Function
+#define MoveDisplayObjectTo target_0200f084
 #define _s32_div_f target_020b3f68
 #define GetTouchHistoryEntry target_02005950
 #define gTouchInput target_020c97d8
@@ -7,7 +8,7 @@
 #define CountActiveMicrogameObjects target_020313b4
 #define ClampInt_021e93b8 target_021e93b8
 #define SetMotionOffset target_0200e560
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define PositionObjectSelectionCursor target_021e9ab0
 #define PlaySoundById target_0208e930
 #define gSaveManagerHigh target_021cad24
@@ -28,8 +29,8 @@ extern "C" int _s32_div_f(int, int);
 extern "C" int CountActiveMicrogameObjects(int);
 extern "C" void ClampInt_021e93b8(int *, int, int);
 extern "C" void SetMotionOffset(void *, int, int);
-extern "C" void MoveControlToControl(void *, void *);
-extern "C" void MoveWidgetToAbsolutePositionAlt(void *, int, int, int, int);
+extern "C" void PlaceDisplayObjectAt(void *, void *);
+extern "C" void MoveDisplayObjectTo(void *, int, int, int, int);
 extern "C" void PositionObjectSelectionCursor(u8 *);
 extern "C" void PlaySoundById(void *, int);
 extern "C" u8 gTouchInput[];
@@ -39,7 +40,7 @@ extern "C" u8 gSaveManagerHigh[];
 #define ORDER(self) ((s8 *)((self) + 0x2b74d))
 #define ENTRY(self, id) ((self) + 0x21828 + (id) * 0x170)
 
-extern "C" void ov019_021f125c_usa_Function(u8 *self, u8 *p) {
+extern "C" void DragEditorOrderObject(u8 *self, u8 *p) {
   if (IsNewRuleLocked() != 0)
     return;
   if (((p[0x21] >> 6) & 1) == 0)
@@ -65,7 +66,7 @@ extern "C" void ov019_021f125c_usa_Function(u8 *self, u8 *p) {
   int xv = x;
   int yv = _s32_div_f(-xv * 5, 11);
   SetMotionOffset(ENTRY(self, CUR(self)), (s16)xv, (s16)yv);
-  MoveControlToControl(self + 0x22db8, ENTRY(self, CUR(self)));
+  PlaceDisplayObjectAt(self + 0x22db8, ENTRY(self, CUR(self)));
 
   s8 *order = ORDER(self);
   int before;
@@ -105,15 +106,15 @@ extern "C" void ov019_021f125c_usa_Function(u8 *self, u8 *p) {
     u8 *e = self + 0x21828 + off;
     int slot = j + half;
     U16(e, 0x164) = (U16(e, 0x164) & ~0xf000) | 0x2000;
-    MoveWidgetToAbsolutePositionAlt(e, (s16)(slot * 11 + 0x36), (s16)(0x87 - slot * 5), 8, 4);
+    MoveDisplayObjectTo(e, (s16)(slot * 11 + 0x36), (s16)(0x87 - slot * 5), 8, 4);
     if (before == after)
       continue;
     int d = j - after;
     s16 yx = d + 0x5d;
     s16 yy = 0x4a - (d + 1) * 14;
-    MoveWidgetToAbsolutePositionAlt(self + 0x24870 + off, yx, yy, 8, 4);
-    MoveWidgetToAbsolutePositionAlt(self + 0x232e0 + off, yx, yy, 8, 4);
-    MoveWidgetToAbsolutePositionAlt(self + 0x25e00 + off, (s16)(yx - 0x2e), yy, 8, 4);
+    MoveDisplayObjectTo(self + 0x24870 + off, yx, yy, 8, 4);
+    MoveDisplayObjectTo(self + 0x232e0 + off, yx, yy, 8, 4);
+    MoveDisplayObjectTo(self + 0x25e00 + off, (s16)(yx - 0x2e), yy, 8, 4);
   }
   PositionObjectSelectionCursor(self);
   PlaySoundById(self + 0x29d8, 0xd6);

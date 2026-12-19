@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ValidateAndLoadTransferRecords ov005_021f01d0_usa_recovered_operand
 #define IsCreationHeaderChecksumValid target_0202d95c_a2
-#define IsValidArchiveHeader target_0202da58_a1
+#define IsCreationHeaderValid target_0202da58_a1
 #define FindTransferRecordSlot target_02202ae0_a4
 #define InitFourSlotsInvalid target_021efe84_a2
 #define ProcessTransferStateTable target_021efea0_a2
@@ -58,7 +57,7 @@ struct Data_func_ov005_021f01d0_arg0 {
     u32 field_39fa4;
 };
 extern s32 IsCreationHeaderChecksumValid(struct Data_ValidateRecordChecksum_arg0 *, void *);
-extern s32 IsValidArchiveHeader(struct Data_IsValidArchiveHeader_arg0 *);
+extern s32 IsCreationHeaderValid(struct Data_IsValidArchiveHeader_arg0 *);
 extern s32 FindTransferRecordSlot(struct Data_func_ov005_02202ae0_arg0 *, s32, struct Data_func_ov005_02202ae0_arg2 *, u32 *);
 extern void InitFourSlotsInvalid(s32, s32);
 extern void ProcessTransferStateTable(struct Data_func_ov005_021efea0_arg0 *, s32);
@@ -86,7 +85,7 @@ if (arg7 != 0) bVar1 = (GetTransferRecordDateAndApply((int)arg0,(int)(arg7 + arg
     if (!bVar1) {
       bVar2 = false;
       arg0_00 = (struct Data_ValidateRecordChecksum_arg0 *)(arg5 + arg1 * 0x100);
-      iVar4 = IsValidArchiveHeader((struct Data_IsValidArchiveHeader_arg0 *)arg0_00);
+      iVar4 = IsCreationHeaderValid((struct Data_IsValidArchiveHeader_arg0 *)arg0_00);
       if ((iVar4 != 0) && (iVar4 = IsCreationHeaderChecksumValid(arg0_00,arg0[1].padding_2530 + 0xf5a8), iVar4 != 0)
          ) {
         bVar2 = true;

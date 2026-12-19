@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitStaticObjectsWithAtExit target_020a78f4
 #define DestructAndReturnSelf_020a8cb0 target_020a8cb0

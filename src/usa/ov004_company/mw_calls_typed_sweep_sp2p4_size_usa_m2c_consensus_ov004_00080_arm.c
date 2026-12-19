@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectGamesLessonKind ov004_021e735c_usa_m2c_consensus_sweep_sp2p4_natural_s
 #define SelectRecordsLessonKind ov004_021e73f8_usa_m2c_consensus_sweep_sp2p4_natural_s
@@ -6,8 +5,8 @@
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define PlaySoundEffect target_02005ba4
-#define MoveSpriteToObjectPos target_0200f144
-#define ActivateButtonAndPlaySound target_02037bd4
+#define MoveDisplayObjectToObject target_0200f144
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetMessageWindowText target_02043ae4
 #define AnimateClassKindButtons target_021e5594
 /* NAMES END */
@@ -22,8 +21,8 @@ extern s32 gMessageBank;
 extern u8 gCompanyLessonKind;
 s8 * GetMessageString(void *, s32);
 void PlaySoundEffect(void *, s32);
-void MoveSpriteToObjectPos(void *, void *, u16, s32);
-void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void MoveDisplayObjectToObject(void *, void *, u16, s32);
+void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void SetMessageWindowText(void *, s32);
 void AnimateClassKindButtons(void *, u8);
 
@@ -37,8 +36,8 @@ void AnimateClassKindButtons(void *, u8);
  * sound. */
 void SelectGamesLessonKind(CompanyScene *scene, MenuSprite *pressed) {
     if (gCompanyLessonKind != COMPANY_LESSON_GAMES) {
-        MoveSpriteToObjectPos(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
-        ActivateButtonAndPlaySound(scene, &scene->classSprites[COMPANY_CLASS_CURSOR], 0U, 0, 0);
+        MoveDisplayObjectToObject(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
+        ShowButtonStateAndPlaySound(scene, &scene->classSprites[COMPANY_CLASS_CURSOR], 0U, 0, 0);
         gCompanyLessonKind = COMPANY_LESSON_GAMES;
         AnimateClassKindButtons(scene, COMPANY_LESSON_GAMES);
         SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x190)));
@@ -48,8 +47,8 @@ void SelectGamesLessonKind(CompanyScene *scene, MenuSprite *pressed) {
 
 void SelectRecordsLessonKind(CompanyScene *scene, MenuSprite *pressed) {
     if (gCompanyLessonKind != COMPANY_LESSON_RECORDS) {
-        MoveSpriteToObjectPos(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
-        ActivateButtonAndPlaySound(scene, &scene->classSprites[COMPANY_CLASS_CURSOR], 0U, 0, 0);
+        MoveDisplayObjectToObject(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
+        ShowButtonStateAndPlaySound(scene, &scene->classSprites[COMPANY_CLASS_CURSOR], 0U, 0, 0);
         gCompanyLessonKind = COMPANY_LESSON_RECORDS;
         AnimateClassKindButtons(scene, COMPANY_LESSON_RECORDS);
         SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x192)));
@@ -59,8 +58,8 @@ void SelectRecordsLessonKind(CompanyScene *scene, MenuSprite *pressed) {
 
 void SelectComicsLessonKind(CompanyScene *scene, MenuSprite *pressed) {
     if (gCompanyLessonKind != COMPANY_LESSON_COMICS) {
-        MoveSpriteToObjectPos(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
-        ActivateButtonAndPlaySound(scene, &scene->classSprites[COMPANY_CLASS_CURSOR], 0U, 0, 0);
+        MoveDisplayObjectToObject(&scene->classSprites[COMPANY_CLASS_CURSOR], pressed, 8U, 4);
+        ShowButtonStateAndPlaySound(scene, &scene->classSprites[COMPANY_CLASS_CURSOR], 0U, 0, 0);
         gCompanyLessonKind = COMPANY_LESSON_COMICS;
         AnimateClassKindButtons(scene, COMPANY_LESSON_COMICS);
         SetMessageWindowText(scene->base.messageWindow, (s32) GetMessageString(&gMessageBank, COMPANY_MESSAGE(0x191)));

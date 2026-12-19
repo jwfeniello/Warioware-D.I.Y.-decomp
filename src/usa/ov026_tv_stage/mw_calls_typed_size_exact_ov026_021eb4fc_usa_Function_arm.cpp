@@ -2,81 +2,73 @@
 #define TvStage_IsSessionIntroDone ov026_021eb4fc_usa_Function
 #define SetAnimationIfChanged target_0200aa6c
 #define SetAnimationTotalDuration target_0200ac00
-#define gPlayMaxLives target_021a2c44
 #define SetControlVisibility target_0200ea20
-#define SetSceneSpriteFromTransferValue target_021ec804
-#define SelectTimedEntry target_021ebc74
-#define SetSceneBackground target_021ec000
+#define gPlayMaxLives target_021a2c44
+#define UpdateTvSignalIcon target_021ec804
+#define GetTvTimelinePicture target_021ebc74
+#define SetTvPicture target_021ec000
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
+#include "wwdiy/tv_stage.h"
 
 extern "C" {
-void SetSceneSpriteFromTransferValue(u8 *);
-s32 SelectTimedEntry(u8 *, s32, void *, s32, s32);
-void SetSceneBackground(u8 *, s32);
-void SetAnimationIfChanged(void *, s32);
-void SetAnimationTotalDuration(void *);
-void SetControlVisibility(void *, s32);
+void UpdateTvSignalIcon(TvStage *stage);
+int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int count, int loopFrom);
+void SetTvPicture(TvStage *stage, int picture);
+void SetAnimationIfChanged(SpriteImage *image, int animation);
+void SetAnimationTotalDuration(SpriteImage *image);
+void SetControlVisibility(StageSprite *sprite, int visible);
 int _s32_div_f(int, int);
-extern s16 target_021ec97c[];
-extern s16 target_021ec9dc[];
-extern s16 target_021eca0c[];
-extern s16 target_021ec94c[];
-extern s16 target_021eca18[];
-extern s16 target_021ec9b8[];
-extern s16 target_021ec964[];
-extern s16 target_021eca3c[];
-extern s32 gPlayMaxLives;
-extern u8 target_021ecbac[];
 }
 
-struct Slot { u8 head[0xc8]; u8 tail[0x170 - 0xc8]; };
-#define SLOTS ((Slot *)(p + 0x42a34))
-#define IDX (*(s32 *)(p + 0x43e54))
-#define AT(o) ((void *)(p + (o)))
-
-extern "C" s32 TvStage_IsSessionIntroDone(u8 *p, s32 t)
-{
-    s32 f;
-    s32 i; s32 n; s32 j;
-    SetSceneSpriteFromTransferValue(p);
-    f = t >> 12;
-    SetSceneBackground(p, SelectTimedEntry(p, f, target_021ecbac, 0xf, 0xc));
-    if (f >= 0x78) {
-        SetAnimationIfChanged(AT(0x430bc), target_021ec97c[IDX]);
-        for (i = 0; i < gPlayMaxLives; i++)
-            SetAnimationIfChanged(SLOTS[i].tail, (s16)(target_021ec9dc[IDX] + 1));
-        if (*(s32 *)(p + 0x43e58) != -1)
-            SetControlVisibility(AT(0x43b74), 1);
-        SetAnimationIfChanged(AT(0x437ec), (s16)(target_021eca0c[IDX] + 1));
-        SetAnimationIfChanged(AT(0x4395c), (s16)(target_021eca0c[IDX] + 1));
-        SetAnimationIfChanged(AT(0x4350c), target_021ec94c[IDX]);
-        SetAnimationIfChanged(AT(0x4367c), target_021eca18[IDX]);
-    } else if (f >= 0x23) {
-        SetAnimationIfChanged(AT(0x430bc), target_021ec9b8[IDX]);
-        SetAnimationIfChanged(AT(0x437ec), (s16)(target_021eca0c[IDX] + 2));
-        SetAnimationIfChanged(AT(0x4395c), (s16)(target_021eca0c[IDX] + 2));
-        SetAnimationIfChanged(AT(0x4350c), target_021ec964[IDX]);
-        SetAnimationIfChanged(AT(0x4367c), target_021eca3c[IDX]);
-        n = _s32_div_f(f - 0x23, 10) + 1;
-        if (n > gPlayMaxLives)
-            n = gPlayMaxLives;
-        for (j = 0; j < n; j++) {
-            Slot *q = &SLOTS[j];
-            SetAnimationIfChanged(q->tail, (s16)(target_021ec9dc[IDX] + 3));
-            if (p[0x43e66] != 0)
-                SetControlVisibility(q, 1);
-        }
-    } else {
-        SetAnimationTotalDuration(AT(0x430bc));
-        SetAnimationTotalDuration(AT(0x437ec));
-        SetAnimationTotalDuration(AT(0x4395c));
-        SetAnimationTotalDuration(AT(0x4350c));
-        SetAnimationTotalDuration(AT(0x4367c));
+/* sessionIntroDone (slot 75): the intro of TvStage_StartSessionIntro. The
+ * set is held at the end of its droop for 35 ticks, then rises while the
+ * television comes on and a dial appears every 10 ticks, one per life; from
+ * tick 120 on it idles and the plate is shown. Done after 240 ticks. */
+extern "C" int TvStage_IsSessionIntroDone(TvStage *stage, int time) {
+  int tick;
+  int i;
+  int dials;
+  int j;
+  UpdateTvSignalIcon(stage);
+  tick = time >> 12;
+  SetTvPicture(stage, GetTvTimelinePicture(stage, tick, gTvPowerOnTimeline, 15, 12));
+  if (tick >= 120) {
+    SetAnimationIfChanged(stage->emblem.image, gTvEmblemIdle[stage->style]);
+    for (i = 0; i < gPlayMaxLives; i++)
+      SetAnimationIfChanged(STAGE_SPRITES(stage->dials)[i].image,
+                            (short)(gTvDialFirst[stage->style] + TV_DIAL_IDLE));
+    if (stage->series != TV_SERIES_NONE)
+      SetControlVisibility(&stage->plate, 1);
+    SetAnimationIfChanged(stage->speakers[0].image,
+                          (short)(gTvSpeakerFirst[stage->style] + TV_SPEAKER_IDLE));
+    SetAnimationIfChanged(stage->speakers[1].image,
+                          (short)(gTvSpeakerFirst[stage->style] + TV_SPEAKER_IDLE));
+    SetAnimationIfChanged(stage->mustache[0].image, gTvMustacheLeftIdle[stage->style]);
+    SetAnimationIfChanged(stage->mustache[1].image, gTvMustacheRightIdle[stage->style]);
+  } else if (tick >= 35) {
+    SetAnimationIfChanged(stage->emblem.image, gTvEmblemRise[stage->style]);
+    SetAnimationIfChanged(stage->speakers[0].image,
+                          (short)(gTvSpeakerFirst[stage->style] + TV_SPEAKER_RISE));
+    SetAnimationIfChanged(stage->speakers[1].image,
+                          (short)(gTvSpeakerFirst[stage->style] + TV_SPEAKER_RISE));
+    SetAnimationIfChanged(stage->mustache[0].image, gTvMustacheLeftRise[stage->style]);
+    SetAnimationIfChanged(stage->mustache[1].image, gTvMustacheRightRise[stage->style]);
+    dials = _s32_div_f(tick - 35, 10) + 1;
+    if (dials > gPlayMaxLives)
+      dials = gPlayMaxLives;
+    for (j = 0; j < dials; j++) {
+      StageSprite *dial = &STAGE_SPRITES(stage->dials)[j];
+      SetAnimationIfChanged(dial->image, (short)(gTvDialFirst[stage->style] + TV_DIAL_APPEAR));
+      if (stage->showsDials != 0)
+        SetControlVisibility(dial, 1);
     }
-    return f >= 0xf0;
+  } else {
+    SetAnimationTotalDuration(stage->emblem.image);
+    SetAnimationTotalDuration(stage->speakers[0].image);
+    SetAnimationTotalDuration(stage->speakers[1].image);
+    SetAnimationTotalDuration(stage->mustache[0].image);
+    SetAnimationTotalDuration(stage->mustache[1].image);
+  }
+  return tick >= TV_INTRO_TICKS;
 }

@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestartControlSpriteAnimation ov012_021e3000_usa_point_update
 #define SetSpriteAnimationIndex target_0200aa2c_a2
-#define MoveWidgetToAbsolutePositionAlt target_0200f084_a5
+#define MoveDisplayObjectTo target_0200f084_a5
 #define StartMotionDelay target_0200f274_a2
 /* NAMES END */
 typedef unsigned int u32;
@@ -14,7 +13,7 @@ typedef unsigned char u8;
 
 extern u8 gMakerCallbacks[];
 extern void SetSpriteAnimationIndex(void *, s16);
-extern void MoveWidgetToAbsolutePositionAlt(void *, s16, s32, u16, u8);
+extern void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
 extern void StartMotionDelay(void *, u16);
 
 #define PREVIEW_SPRITE_MOVING 0xCA
@@ -28,9 +27,9 @@ void RestartControlSpriteAnimation(MicrogameMaker *scene)
 
 {
   SetSpriteAnimationIndex(scene->shortPreview[0].image,PREVIEW_SPRITE_MOVING);
-  MoveWidgetToAbsolutePositionAlt(&scene->shortPreview[0],200,0x68,0x3c,'\x01');
+  MoveDisplayObjectTo(&scene->shortPreview[0],200,0x68,0x3c,'\x01');
   SetSpriteAnimationIndex(scene->longPreview[0].image,PREVIEW_SPRITE_MOVING);
-  MoveWidgetToAbsolutePositionAlt(&scene->longPreview[0],200,0x68,0x3c,'\x01');
+  MoveDisplayObjectTo(&scene->longPreview[0],200,0x68,0x3c,'\x01');
   StartMotionDelay(&scene->lengthPicker,0x3c);
   {
       struct Point { int x,y; } point;

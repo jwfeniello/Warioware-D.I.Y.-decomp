@@ -2,15 +2,15 @@
 #define CheckEraseTimingHit ov006_021e0940_usa_CheckProfileDialAlignment
 #define StartMotionDelay target_0200f274
 #define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
-#define SaveWidgetPositionAndReset target_0200ee98
+#define ShowButtonStateAndPlaySound target_02037bd4
+#define MoveMotionIntoPosition target_0200ee98
 #define GetArrayElement16 target_02088374
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
 extern "C" {
-void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
-void SaveWidgetPositionAndReset(FactorySprite *), StartMotionDelay(SceneList *, unsigned short),
+void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
+void MoveMotionIntoPosition(FactorySprite *), StartMotionDelay(SceneList *, unsigned short),
     PlaySoundEffect(void *sound, int);
 u8 *GetArrayElement16(u8 *, unsigned short);
 }
@@ -30,7 +30,7 @@ u8 *GetArrayElement16(u8 *, unsigned short);
  * landed on and waits 60 frames. Either way the list's end closes the
  * prompt (FACTORY_STEP_CLOSE_PROMPT). */
 extern "C" void CheckEraseTimingHit(FactoryScene *scene) {
-  SaveWidgetPositionAndReset(&scene->eraseSprites[2]);
+  MoveMotionIntoPosition(&scene->eraseSprites[2]);
   int diff = scene->eraseSprites[1].x - scene->eraseSprites[2].x;
   int result;
   if (diff > -FACTORY_ERASE_TOLERANCE && diff < FACTORY_ERASE_TOLERANCE)
@@ -39,11 +39,11 @@ extern "C" void CheckEraseTimingHit(FactoryScene *scene) {
     result = FACTORY_ERASE_MISS_RIGHT;
   else
     result = FACTORY_ERASE_MISS_LEFT;
-  ActivateButtonAndPlaySound(scene, &scene->eraseSprites[2], result, 0, 0);
+  ShowButtonStateAndPlaySound(scene, &scene->eraseSprites[2], result, 0, 0);
   if (result == FACTORY_ERASE_HIT) {
     const FactoryLayout *layout = scene->eraseSprites[2].layout;
     if (layout) {
-      u8 *anim = GetArrayElement16((u8 *)scene->sprites.characters,
+      u8 *anim = GetArrayElement16((u8 *)scene->sprites.animations,
                                  layout->animations[result]);
       int frames = 0;
       unsigned i;

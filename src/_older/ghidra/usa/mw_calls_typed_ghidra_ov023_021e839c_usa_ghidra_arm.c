@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructAshleyStage ov023_021e839c_usa_ghidra
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroyArray target_020b6020
 #define FreeHeapLocked target_0200274c
 #define DestructTilemap target_02008c44
@@ -17,7 +17,7 @@ typedef int bool;
 typedef unsigned char undefined;
 typedef unsigned int undefined4;
 extern s32 DestroySoundHandle();
-extern s32 DestructWidget_02012898();
+extern s32 DestructSprite();
 extern s32 DestructMicrogameRuntimeSceneBase();
 extern u8 target_021eee60[];
 extern u8 target_021f00e8[];
@@ -67,25 +67,25 @@ undefined * DestructAshleyStage(undefined *arg0)
     *(undefined4 *)(arg0 + 0x42320) = 0;
   }
   DestroySoundHandle((int)(arg0 + 0x46060));
-  DestructWidget_02012898((int)(arg0 + 0x45ec0));
-  DestructWidget_02012898((int)(arg0 + 0x45d50));
-  DestructWidget_02012898((int)(arg0 + 0x45be0));
-  DestructWidget_02012898((int)(arg0 + 0x45a70));
-  DestructWidget_02012898((int)(arg0 + 0x45900));
-  DestructWidget_02012898((int)(arg0 + 0x45790));
-  DestructWidget_02012898((int)(arg0 + 0x45610));
-  DestructWidget_02012898((int)(arg0 + 0x454a0));
-  DestructWidget_02012898((int)(arg0 + 0x45330));
-  DestructWidget_02012898((int)(arg0 + 0x451c0));
-  DestructWidget_02012898((int)(arg0 + 0x45050));
-  DestructWidget_02012898((int)(arg0 + 0x44e94));
-  DestructWidget_02012898((int)(arg0 + 0x44d24));
-  DestroyArray((int)(arg0 + 0x448d4),3,0x170,DestructWidget_02012898);
-  DestroyArray((int)(arg0 + 0x44314),4,0x170,DestructWidget_02012898);
-  DestroyArray((int)(arg0 + 0x43ec4),3,0x170,DestructWidget_02012898);
-  DestructWidget_02012898((int)(arg0 + 0x43d54));
-  DestroyArray((int)(arg0 + 0x43794),4,0x170,DestructWidget_02012898);
-  DestroyArray((int)(arg0 + 0x43344),3,0x170,DestructWidget_02012898);
+  DestructSprite((int)(arg0 + 0x45ec0));
+  DestructSprite((int)(arg0 + 0x45d50));
+  DestructSprite((int)(arg0 + 0x45be0));
+  DestructSprite((int)(arg0 + 0x45a70));
+  DestructSprite((int)(arg0 + 0x45900));
+  DestructSprite((int)(arg0 + 0x45790));
+  DestructSprite((int)(arg0 + 0x45610));
+  DestructSprite((int)(arg0 + 0x454a0));
+  DestructSprite((int)(arg0 + 0x45330));
+  DestructSprite((int)(arg0 + 0x451c0));
+  DestructSprite((int)(arg0 + 0x45050));
+  DestructSprite((int)(arg0 + 0x44e94));
+  DestructSprite((int)(arg0 + 0x44d24));
+  DestroyArray((int)(arg0 + 0x448d4),3,0x170,DestructSprite);
+  DestroyArray((int)(arg0 + 0x44314),4,0x170,DestructSprite);
+  DestroyArray((int)(arg0 + 0x43ec4),3,0x170,DestructSprite);
+  DestructSprite((int)(arg0 + 0x43d54));
+  DestroyArray((int)(arg0 + 0x43794),4,0x170,DestructSprite);
+  DestroyArray((int)(arg0 + 0x43344),3,0x170,DestructSprite);
   DestroyArray((int)(arg0 + 0x432f4),4,0x14,DestructTilemap);
   DestroyArray((int)(arg0 + 0x4318c),0x12,0x14,DestructTilemap);
   DestroyArray((int)(arg0 + 0x42fd4),0x16,0x14,DestructTilemap);

@@ -1,11 +1,11 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleStaffRollPause ov011_021e0464_usa_ToggleSceneView
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetStaffRollPaused target_021e3190
 /* NAMES END */
 #include "wwdiy/staff_roll.h"
 extern "C" {
-void ActivateButtonAndPlaySound(StaffRoll *, MenuSprite *, int, int, int);
+void ShowButtonStateAndPlaySound(StaffRoll *, MenuSprite *, int, int, int);
 void SetStaffRollPaused(StaffRoll *, int);
 }
 
@@ -15,7 +15,7 @@ void SetStaffRollPaused(StaffRoll *, int);
 extern "C" void ToggleStaffRollPause(StaffRoll *scene, MenuSprite *button) {
   if (scene->inputLocked)
     return;
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   if (scene->paused) {
     scene->paused = 0;
   } else {

@@ -4,7 +4,7 @@
 #define GetTiledPixel4bpp target_0202ccb8
 #define FillCanvas target_01ff8398
 #define CountActiveMicrogameObjects target_020313b4
-#define GetMicrogameObjectSlotOrder target_02031618
+#define GetObjectInOrder target_02031618
 #define GetObjectSize target_02030fec
 #define GetObjectFrameTiles_020314c0 target_020314c0
 /* NAMES END */
@@ -20,7 +20,7 @@ void FillCanvas(void *bmp, s32 a);
 void SetCanvasPixel(void *bmp, s32 x, s32 y, s32 color);
 s32 GetTiledPixel4bpp(void *img, s32 x, s32 y, s32 stride);
 s32 CountActiveMicrogameObjects(void *obj);
-s32 GetMicrogameObjectSlotOrder(void *obj, s32 i);
+s32 GetObjectInOrder(void *obj, s32 i);
 s32 GetObjectSize(void *obj, s32 id);
 void *GetObjectFrameTiles_020314c0(void *obj, s32 id, u32 a, s32 b);
 }
@@ -45,7 +45,7 @@ extern "C" void DrawMicrogameThumbnail(u8 *self, u8 *bmp, s32 drawParts, s32 dra
     }
     if (drawParts) {
         for (i = CountActiveMicrogameObjects(obj) - 1; i >= 0; i--) {
-            s32 id = GetMicrogameObjectSlotOrder(obj, i);
+            s32 id = GetObjectInOrder(obj, i);
             s32 size = (GetObjectSize(obj, id) + 1) << 4;
             u8 *ent = self + 0x50 + id * 0x2a14;
             void *img = GetObjectFrameTiles_020314c0(obj, id, AT(u32, ent, 0x54), 0);

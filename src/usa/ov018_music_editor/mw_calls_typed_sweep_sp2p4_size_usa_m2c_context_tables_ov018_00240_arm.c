@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetArrangementBarY ov018_021f44b0_usa_m2c_context_tables_sweep_sp2p4_array0_s
 #define gArrangementLayoutY target_0220b5e0

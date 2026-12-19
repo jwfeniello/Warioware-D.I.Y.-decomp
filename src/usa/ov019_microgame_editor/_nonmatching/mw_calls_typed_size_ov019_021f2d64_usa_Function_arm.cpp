@@ -1,7 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawObjectRulesText ov019_021f2d64_usa_Function
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define DrawCommandDescription target_021f4abc
+#define DrawConditionDescription target_021f3fd4
+#define DrawActionDescription target_021f4abc
 #define SetControlVisibility target_0200ea20
 #define gSaveWriteRecord target_021cb850
 #define CopyClampedBufferRange target_01ff8488
@@ -29,8 +31,8 @@ extern u8 *gSaveWriteRecord;
 extern u8 target_021a0a50[];
 extern u8 gMessageBank[];
 void SetControlVisibility(void *p, s32 v);
-s32 target_021f3fd4(void *self, s32 mode, void *item, void *r3, void *a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
-s32 DrawCommandDescription(void *self, s32 mode, void *item, s32 page, void *a4, void *a5, s32 a6, s32 a7, s32 a8, s32 a9);
+s32 DrawConditionDescription(void *self, s32 mode, void *item, void *r3, void *a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+s32 DrawActionDescription(void *self, s32 mode, void *item, s32 page, void *a4, void *a5, s32 a6, s32 a7, s32 a8, s32 a9);
 void InitCanvasSurface(void *list, s32 a, s32 b);
 void FillCanvas(void *list, s32 a);
 void InitTextStringBuffer(void *p);
@@ -42,7 +44,7 @@ s32 CountRuleConditions(void *p);
 s32 CountRuleActions(void *p);
 s32 GetMessageString(void *t, s32 id);
 
-void ov019_021f2d64_usa_Function(u8 *self)
+void DrawObjectRulesText(u8 *self)
 {
     u8 buf5c[0x4c];
     u8 buf44[0x18];
@@ -61,9 +63,9 @@ void ov019_021f2d64_usa_Function(u8 *self)
     for (i = 0; i < 6; i++) {
         u8 *page = PAGE(i);
         for (j = 0; j < 6; j++)
-            total += target_021f3fd4(self, 0, page + j * 8, 0, 0, 0, 0, 0, 0, 0);
+            total += DrawConditionDescription(self, 0, page + j * 8, 0, 0, 0, 0, 0, 0, 0);
         for (j = 0; j < 6; j++)
-            total += DrawCommandDescription(self, 0, page + 0x30 + j * 0xc, i, 0, 0, 0, 0, 0, 0);
+            total += DrawActionDescription(self, 0, page + 0x30 + j * 0xc, i, 0, 0, 0, 0, 0, 0);
         total += 4;
     }
     {
@@ -89,10 +91,10 @@ void ov019_021f2d64_usa_Function(u8 *self)
         CountRuleActions(page);
         a = 0;
         for (j = 0; j < 6; j++)
-            a += target_021f3fd4(self, 0, page + j * 8, 0, 0, 0, 0, 0, 0, 0);
+            a += DrawConditionDescription(self, 0, page + j * 8, 0, 0, 0, 0, 0, 0, 0);
         b = 0;
         for (j = 0; j < 6; j++)
-            b += DrawCommandDescription(self, 0, page + 0x30 + j * 0xc, i, 0, 0, 0, 0, 0, 0);
+            b += DrawActionDescription(self, 0, page + 0x30 + j * 0xc, i, 0, 0, 0, 0, 0, 0);
         k = i * 3;
         b = a + b;
         ROW(CUR, (k + 1) << 10);
@@ -116,14 +118,14 @@ void ov019_021f2d64_usa_Function(u8 *self)
                 s0 = GetMessageString(gMessageBank, 0x1401a3);
                 s1 = GetMessageString(gMessageBank, 0x1401a4);
             }
-            CUR += target_021f3fd4(self, 1, page + j * 8, buf34, LIST, 8, pos, 0, s0, s1);
+            CUR += DrawConditionDescription(self, 1, page + j * 8, buf34, LIST, 8, pos, 0, s0, s1);
         }
         {
             s32 xo = a ? 0xc : 8;
             for (j = 0; j < 6; j++) {
                 s32 pos = xo + (CUR << 3);
                 s32 s1 = GetMessageString(gMessageBank, 0x1400f3);
-                CUR += DrawCommandDescription(self, 1, page + 0x30 + j * 0xc, i, buf34, LIST, 8, pos, 0, s1);
+                CUR += DrawActionDescription(self, 1, page + 0x30 + j * 0xc, i, buf34, LIST, 8, pos, 0, s1);
             }
         }
         CUR += 2;

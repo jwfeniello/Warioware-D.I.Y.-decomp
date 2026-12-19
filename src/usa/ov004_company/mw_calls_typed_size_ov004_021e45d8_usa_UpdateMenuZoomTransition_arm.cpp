@@ -4,13 +4,14 @@
 #define FX_Inv target_0208f6e8
 #define StartLobbyZoom target_021ea290
 #define gScreens target_020c94f4
+#define gSaveRecord2000 target_021a4d24
 #define gSaveManager target_021a2d24
 #define SetWidgetListVisibility target_020116a4
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/company.h"
 extern "C" {
-extern u8 target_021a4d24[];       /* gSaveManager + 0x2000 */
+extern u8 gSaveRecord2000[];       /* gSaveManager + 0x2000 */
 void SetWidgetListVisibility(SceneList *, int), SetControlVisibility(void *, int);
 int FX_Inv(int);
 void StartLobbyZoom(CompanyScene *, int, short);
@@ -72,7 +73,7 @@ extern "C" void UpdateLobbyZoom(CompanyScene *s) {
     scale = SCALE_ONE;
     SetWidgetListVisibility(&s->lists[COMPANY_GROUP_ZOOM], 1);
     SetControlVisibility(&s->lobbySprites[COMPANY_LOBBY_CURSOR], 1);
-    if (target_021a4d24[SAVE_ENTRANCE_FLAG_2000])
+    if (gSaveRecord2000[SAVE_ENTRANCE_FLAG_2000])
       SetControlVisibility(&s->lobbySprites[COMPANY_LOBBY_EXTRA], 1);
     break;
   }

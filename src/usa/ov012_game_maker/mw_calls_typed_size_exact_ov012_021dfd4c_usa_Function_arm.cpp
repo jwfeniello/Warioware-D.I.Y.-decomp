@@ -1,12 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResumeMicrogameMaker ov012_021dfd4c_usa_Function
+#define SetUpMicrogameMaker target_021e00d8
 #define gSaveManagerHigh target_021cad24
 #define StartMakerObjectImport target_021e4774
 #define MemCopyAsm target_020956d8
 #define gNoCallback target_020bfc00
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define AskImportMakerBackground target_021e5844
 #define DrawSongOverviewNotes target_021e8c5c
+#define UpdateSongOverviewMarks target_021e914c
 #define DrawCreationModeBackgrounds target_021e787c
 #define RefreshMakerPartButtons target_021e7c8c
 #define GetMessageString target_0200c3cc
@@ -32,13 +34,13 @@ union Pair {
 };
 
 extern "C" {
-int IsValidArchiveHeader(void *);
-void target_021e00d8(void *);
+int IsCreationHeaderValid(void *);
+void SetUpMicrogameMaker(void *);
 void AskImportMakerBackground(void *);
 void StartMakerObjectImport(void *);
 void MemCopyAsm(void *, void *, int);
 void DrawSongOverviewNotes(void *);
-void target_021e914c(void *);
+void UpdateSongOverviewMarks(void *);
 void DrawCreationModeBackgrounds(void *);
 void RefreshMakerPartButtons(void *);
 int GetMessageString(void *, int);
@@ -55,7 +57,7 @@ extern u8 gSaveWorkBuffer[];
 extern u8 target_021a8d24[];   /* workBuffers[0] + 0x3000 */
 extern u8 target_021b1685[];   /* workBuffers[0] + MAKER_GAME_PATTERN */
 /* workBuffers[0] + 0x107: the patterns of a record's song (after its
- * 0x100-byte header), indexed by data_021a2c9c. */
+ * 0x100-byte header), indexed by gMusicImportPattern. */
 extern u8 target_021a5e2b[];
 extern s32 gMakerTab;
 extern s32 gMakerArtItem;
@@ -83,24 +85,24 @@ extern Pair gNoCallback;
  * with byte 0x3101 cleared) and "Import the background from <game>?"
  * (021e5844) or the object picker (StartMakerObjectImport)
  * comes next; on the music tab the game in workBuffers[1] stays and gets
- * the chosen phrase (the game's pattern, or pattern data_021a2c9c of a
+ * the chosen phrase (the game's pattern, or pattern gMusicImportPattern of a
  * record's song when loadKind is not 0), its notes are redrawn and "You
  * imported a phrase!" opens. Without a valid game the game in
  * workBuffers[1] is kept. */
 extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
   if (gMakerImporting[0] != 0) {
     u8 *f = gSaveWorkBuffer;
-    if (IsValidArchiveHeader(f) != 0) {
+    if (IsCreationHeaderValid(f) != 0) {
       switch (gMakerTab) {
       case MAKER_TAB_ART:
         if (gMakerArtItem == MAKER_ART_BACKGROUND) {
           GAME = f;
           target_021a8d24[0x101] = 0;
-          target_021e00d8(scene);
+          SetUpMicrogameMaker(scene);
           AskImportMakerBackground(scene);
         } else {
           GAME = f;
-          target_021e00d8(scene);
+          SetUpMicrogameMaker(scene);
           StartMakerObjectImport(scene);
         }
         break;
@@ -110,7 +112,7 @@ extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
           *cb = target_021b5d24;
           gMakerImporting[0] = 0;
           gMakerObject = gMakerArtItem - 1;
-          target_021e00d8(scene);
+          SetUpMicrogameMaker(scene);
           MemCopyAsm(target_021b1685, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
         } else {
           u8 **cb = &GAME;
@@ -118,11 +120,11 @@ extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
 
           gMakerImporting[0] = 0;
           gMakerObject = gMakerArtItem - 1;
-          target_021e00d8(scene);
+          SetUpMicrogameMaker(scene);
           MemCopyAsm(target_021a5e2b + target_021a2c9c * MUSIC_PATTERN_SIZE, *cb + MAKER_GAME_PATTERN, MUSIC_PATTERN_SIZE);
         }
         DrawSongOverviewNotes(scene);
-        target_021e914c(scene);
+        UpdateSongOverviewMarks(scene);
         DrawCreationModeBackgrounds(scene);
         RefreshMakerPartButtons(scene);
         int str = GetMessageString(gMessageBank, MAKER_MSG_IMPORTED_PHRASE);
@@ -137,10 +139,10 @@ extern "C" void ResumeMicrogameMaker(MicrogameMaker *scene) {
       GAME = target_021b5d24;
       gMakerImporting[0] = 0;
       gMakerObject = gMakerArtItem - 1;
-      target_021e00d8(scene);
+      SetUpMicrogameMaker(scene);
     }
   } else {
-    target_021e00d8(scene);
+    SetUpMicrogameMaker(scene);
   }
   StartDisplayFade(&scene->fade, 1, 0x10, 1, 1);
   *(Pair *)&scene->fade.done = gNoCallback;

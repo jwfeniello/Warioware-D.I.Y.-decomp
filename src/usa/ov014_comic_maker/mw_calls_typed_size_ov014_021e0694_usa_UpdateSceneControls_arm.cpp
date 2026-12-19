@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
 #define StartMotionDelay target_0200f274
-#define DrawEditorPromptBackground target_02038ca0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define DrawPromptTextLayer target_02038ca0
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -18,7 +18,7 @@ extern "C" {
 extern int gComicSelectedPanel;
 void SetControlVisibility(SceneWidget *, int);
 void StartMotionDelay(SceneList *, int);
-void DrawEditorPromptBackground(u8 *, CanvasSurface *, int);
+void DrawPromptTextLayer(u8 *, CanvasSurface *, int);
 }
 
 /* The Copy button (COMIC_CB_PRESS_COPY, proposed PressCopyPanel): the
@@ -27,7 +27,7 @@ void DrawEditorPromptBackground(u8 *, CanvasSurface *, int);
  * copying when the control's animation ends (COMIC_CB_START_COPY). */
 extern "C" void ov014_021e0694_usa_UpdateSceneControls(ComicHome *home,
                                                        MenuSprite *button) {
-  ActivateButtonAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
+  ShowButtonStateAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
   home->copySource = gComicSelectedPanel;
   StartMotionDelay(&home->base.control, COMIC_CONTROL_FRAMES);
   {
@@ -39,5 +39,5 @@ extern "C" void ov014_021e0694_usa_UpdateSceneControls(ComicHome *home,
   SetControlVisibility(&home->base.widgets[0], 1);
   *COMIC_WIDGET_ACTIVE_FLAGS(home) = ((*COMIC_WIDGET_ACTIVE_FLAGS(home) & ~1) | 1);
   int message = GetMessageString(gMessageBank, COMIC_MSG_COPY_WHERE);
-  DrawEditorPromptBackground(SCENE(home), &home->windowImage, message);
+  DrawPromptTextLayer(SCENE(home), &home->windowImage, message);
 }

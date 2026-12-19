@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMakerSlotButtons ov008_021e2f18_usa_UpdateRecordSlotActions
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define SetMotionReverse target_0200ee2c
 #define DrawMakerSlotTitle target_021e2bc4
 #define gMessageBank target_021a2760
@@ -12,7 +12,7 @@
 typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
-int IsValidArchiveHeader(u8 *);
+int IsCreationHeaderValid(u8 *);
 void SetMotionReverse(MakerMaticSprite *, int);
 void DrawMakerSlotTitle(MakerMatic *, MakerMaticSprite *, u8 *), SetEntryAnimation(MakerMaticSprite *, int, int),
     SetControlVisibility(MakerMaticSprite *, int);
@@ -32,13 +32,13 @@ extern "C" void UpdateMakerSlotButtons(MakerMatic *scene) {
   int i;
   for (i = 0; i < MAKERMATIC_SLOTS; i++) {
     creation = scene->slotData[i];
-    if (IsValidArchiveHeader(creation)) {
+    if (IsCreationHeaderValid(creation)) {
       creation[CREATION_TITLE_END] = 0;
       DrawMakerSlotTitle(scene, &scene->slots[i + MAKERMATIC_SLOT_TITLE], creation + CREATION_TITLE);
     } else
       DrawMakerSlotTitle(scene, &scene->slots[i + MAKERMATIC_SLOT_TITLE],
                       GetMessageString(gMessageBank, MAKERMATIC_MSG_EMPTY));
-    empty = !IsValidArchiveHeader(creation);
+    empty = !IsCreationHeaderValid(creation);
     SetEntryAnimation(&scene->slots[i], 0,
                     gMakerMaticKind * MAKERMATIC_SLOT_ANIMATIONS + empty);
   }
@@ -49,12 +49,12 @@ extern "C" void UpdateMakerSlotButtons(MakerMatic *scene) {
   SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_BACK], 1);
   SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_COPY_CANCEL], 0);
   SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_COPY_HERE], 0);
-  if (IsValidArchiveHeader(chosen)) {
+  if (IsCreationHeaderValid(chosen)) {
     scene->slotButtons[MAKERMATIC_SLOT_NEW].active = 0;
     scene->slotButtons[MAKERMATIC_SLOT_EDIT].active = 1;
     scene->slotButtons[MAKERMATIC_SLOT_DELETE].active = 1;
     scene->slotButtons[MAKERMATIC_SLOT_IMPORT].active = 0;
-    if (!IsValidArchiveHeader(other))
+    if (!IsCreationHeaderValid(other))
       scene->slotButtons[MAKERMATIC_SLOT_COPY].active = 1;
   } else {
     scene->slotButtons[MAKERMATIC_SLOT_NEW].active = 1;

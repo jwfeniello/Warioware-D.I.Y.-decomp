@@ -1,46 +1,50 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplySceneLayerStep_021ed7c4 ov023_021ed7c4_usa_ApplySceneLayerStep
+#define ShowAshleySceneryStep ov023_021ed7c4_usa_ApplySceneLayerStep
 #define gScreens target_020c94f4
 #define LoadPaletteFromBuffer target_02007b0c
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 /* NAMES END */
-#include "generated/ov023_scene_layers.h"
-extern "C" void ApplySceneLayerStep_021ed7c4(u8 *scene, int frame,
-                                                       Step *steps, int count) {
+#include "wwdiy/ashley_stage.h"
+
+// Shows the forest (or the television around it) on BG2 of both screens:
+// finds the step of `steps` that `ticks` falls in and loads its pictures
+// unless they are already there.
+extern "C" void ShowAshleySceneryStep(AshleyStage *stage, int ticks, AshleyStep *steps,
+                                             int count) {
   for (int i = 0; i < count; i++) {
-    Step *step = steps + i;
-    if (frame <= step->end) {
+    AshleyStep *step = steps + i;
+    if (ticks <= step->end) {
       {
-        int image = step->primary;
-        if (image < 0) {
-          gScreens.primary &= ~4;
-          *(int *)(scene + 0x45004) = -1;
-        } else if (*(int *)(scene + 0x45004) != image) {
-          LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(20),
-                          target_021efb2c[target_021eec6c[image].tiles], 0);
-          LoadSceneBackgroundCharData(22, target_021eff90[target_021eec6c[image].image], 0,
-                          1);
-          LoadTileResourceAt(target_021a0af8, 0, scene + 0x428f4 + image * 20);
-          gScreens.primary |= 4;
-          *(int *)(scene + 0x45004) = image;
+        int picture = step->main;
+        if (picture < 0) {
+          gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG2;
+          stage->shownMainBg2 = ASHLEY_NO_PICTURE;
+        } else if (stage->shownMainBg2 != picture) {
+          LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_BG),
+                                gAshleyPalettes[gAshleyMainPictures[picture].palette], 0);
+          LoadSceneBackgroundCharData(TARGET_MAIN_BG2,
+                                      gAshleyCharacters[gAshleyMainPictures[picture].characters],
+                                      0, 1);
+          LoadTileResourceAt(&gMainBg2, 0, &stage->mainScreens[picture]);
+          gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG2;
+          stage->shownMainBg2 = picture;
         }
       }
       {
-        int image = step->secondary;
-        if (image < 0) {
-          gScreens.secondary &= ~4;
-          *(int *)(scene + 0x45008) = -1;
-        } else if (*(int *)(scene + 0x45008) != image) {
-          LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(36),
-                          target_021efb2c[target_021eea04[image].tiles], 0);
-          LoadSceneBackgroundCharData(38, target_021eff90[target_021eea04[image].image], 0,
-                          1);
-          LoadTileResourceAt(target_021a0b48, 0, scene + 0x42d18 + image * 20);
-          gScreens.secondary |= 4;
-          *(int *)(scene + 0x45008) = image;
+        int picture = step->sub;
+        if (picture < 0) {
+          gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG2;
+          stage->shownSubBg2 = ASHLEY_NO_PICTURE;
+        } else if (stage->shownSubBg2 != picture) {
+          LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_SUB_BG),
+                                gAshleyPalettes[gAshleySubPictures[picture].palette], 0);
+          LoadSceneBackgroundCharData(TARGET_SUB_BG2,
+                                      gAshleyCharacters[gAshleySubPictures[picture].characters],
+                                      0, 1);
+          LoadTileResourceAt(&gSubBg2, 0, &stage->subScreens[picture]);
+          gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG2;
+          stage->shownSubBg2 = picture;
         }
       }
       return;

@@ -1,6 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseEditorSubPanelAndRestoreControls ov019_021e9948_usa_point_update
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define LoadEditingRule target_021fd4e8
 #define PositionEditorPanel_0220421c target_0220421c
 #define gNoCallback target_020bfc00
@@ -19,7 +19,7 @@ typedef unsigned char u8;
 #define NULL 0
 
 extern EditorCallback gNoCallback;     /* the empty callback */
-extern EditorCallback target_0220b5e0[];   /* the editor's member callbacks */
+extern EditorCallback gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 u32 ClearEditorActionHighlights();
 EditorPanel *GetEditorModePanel();
 void SetMotionReverse();
@@ -50,8 +50,8 @@ void CloseEditorSubPanelAndRestoreControls(MicrogameEditor *editor) {
         SetupScrolledPanelSlideA(editor, panel);
         {
             struct Point { s32 x, y; } point;
-            point.x = target_0220b5e0[202].words[0];
-            point.y = target_0220b5e0[202].words[1] - 0x70;
+            point.x = gMicrogameEditorCallbacks[202].words[0];
+            point.y = gMicrogameEditorCallbacks[202].words[1] - 0x70;
             *(struct Point *)&panel->onFinish = point;
         }
     }

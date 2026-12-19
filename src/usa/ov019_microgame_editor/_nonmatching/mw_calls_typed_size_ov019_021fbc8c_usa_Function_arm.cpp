@@ -1,15 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define SlideEditorListPanels ov019_021fbc8c_usa_Function
 #define PushMotionKeyframe target_0200d78c
 #define PushShownMotionKeyframe target_0200d75c
 #define SetEntryAnimation target_02011960
 #define _s32_div_f target_020b3f68
 #define ClearMotion target_0200d814
 #define gNoCallback target_020bfc00
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define SetControlVisibility target_0200ea20
-#define SnapWidgetToAbsolutePosition target_0200ef04
+#define MovePositionIntoMotion target_0200ef04
 #define GetEditorRemainingSpace target_021f0d64
-#define SaveWidgetPositionAndReset target_0200ee98
+#define gMicrogameEditorCallbacks target_0220b5e0
+#define MoveMotionIntoPosition target_0200ee98
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,23 +21,23 @@ typedef unsigned int u32;
 
 extern "C" u8 target_0220c870[];
 extern "C" u8 target_02209c3c[];
-extern "C" u8 target_0220b5e0[];
+extern "C" u8 gMicrogameEditorCallbacks[];
 extern "C" u32 gNoCallback[];
-extern "C" void SetControlPositionAndRefresh(void *obj, s32 x, s32 y);
+extern "C" void PlaceDisplayObject(void *obj, s32 x, s32 y);
 extern "C" void SetEntryAnimation(void *obj, s32 a, s32 b);
 extern "C" void SetControlVisibility(void *obj, s32 a);
 extern "C" void ClearMotion(void *obj);
 extern "C" void PushMotionKeyframe(void *obj, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-extern "C" void SnapWidgetToAbsolutePosition(void *obj);
+extern "C" void MovePositionIntoMotion(void *obj);
 extern "C" void PushShownMotionKeyframe(void *obj, s32 a, s32 b, s32 x, s32 y, s32 f);
 extern "C" s32 _s32_div_f(s32 a, s32 b);
 extern "C" s32 GetEditorRemainingSpace(void *p);
-extern "C" void SaveWidgetPositionAndReset(void *obj);
+extern "C" void MoveMotionIntoPosition(void *obj);
 
 #define W(o) (*(s32 *)(p + (o)))
 #define TX(t, i) (*(s16 *)((t) + (i) * 0x40 + 2))
 #define TY(t, i) (*(s16 *)((t) + (i) * 0x40 + 4))
-#define BW(o) (*(s32 *)(target_0220b5e0 + (o)))
+#define BW(o) (*(s32 *)(gMicrogameEditorCallbacks + (o)))
 
 #define CopyZero(p, off) \
     do { \
@@ -43,7 +45,7 @@ extern "C" void SaveWidgetPositionAndReset(void *obj);
         *(u32 *)((p) + (off) + 4) = gNoCallback[1]; \
     } while (0)
 
-extern "C" void ov019_021fbc8c_usa_Function(u8 *p, s32 mode, s32 flag)
+extern "C" void SlideEditorListPanels(u8 *p, s32 mode, s32 flag)
 {
     s32 i;
     u8 *q = p + 0x2b000;
@@ -51,12 +53,12 @@ extern "C" void ov019_021fbc8c_usa_Function(u8 *p, s32 mode, s32 flag)
     for (i = 0; i < 7; i++) {
         u8 *o = p + 0x11d58 + i * 0x170;
         o[0x2c] &= ~1;
-        SetControlPositionAndRefresh(o, TX(target_0220c870, i), TY(target_0220c870, i));
+        PlaceDisplayObject(o, TX(target_0220c870, i), TY(target_0220c870, i));
     }
     for (i = 0; i < 0x16; i++) {
         u8 *o = p + 0x12840 + i * 0x170;
         o[0x2c] &= ~1;
-        SetControlPositionAndRefresh(o, TX(target_02209c3c, i), TY(target_02209c3c, i));
+        PlaceDisplayObject(o, TX(target_02209c3c, i), TY(target_02209c3c, i));
     }
 
     if (mode != 0) {
@@ -135,7 +137,7 @@ extern "C" void ov019_021fbc8c_usa_Function(u8 *p, s32 mode, s32 flag)
         u8 *e = target_02209c3c + i * 0x40;
         u8 *o = p + 0x12840 + i * 0x170;
         s16 *slot = (s16 *)(p + i * 0x170 + 0x12856);
-        SnapWidgetToAbsolutePosition(o);
+        MovePositionIntoMotion(o);
         if (mode != 0) {
             s32 a = -1, b = -1;
             if (i == 9 || i == 0xf) {
@@ -177,7 +179,7 @@ extern "C" void ov019_021fbc8c_usa_Function(u8 *p, s32 mode, s32 flag)
 
     for (i = 1; i <= 6; i++) {
         u8 *o = p + 0x11d58 + i * 0x170;
-        SnapWidgetToAbsolutePosition(o);
+        MovePositionIntoMotion(o);
         s32 x = TX(target_0220c870, i);
         if (mode != 0) {
             s32 y = TY(target_0220c870, i);
@@ -194,7 +196,7 @@ extern "C" void ov019_021fbc8c_usa_Function(u8 *p, s32 mode, s32 flag)
     }
 
     if (mode != 0) {
-        SaveWidgetPositionAndReset(p + 0x2f18);
+        MoveMotionIntoPosition(p + 0x2f18);
         p[0x2f44] &= ~1;
         ClearMotion(p + 0x2f3c);
         PushMotionKeyframe(p + 0x2f3c, 0, -1, 0, 0, 0, 1);

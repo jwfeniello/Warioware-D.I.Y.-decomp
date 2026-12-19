@@ -1,13 +1,28 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetScriptSceneSelectedObject main_0204f410_usa_object_setup
+#define SetEventNextLesson main_0204f410_usa_object_setup
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/event_script.h"
 
-struct Point {s32 x,y;};
-extern int target_020c28d0;
+struct CallbackWords { int function, adjust; };
+extern unsigned char gEventSceneCallbacks[];
+#define CALLBACK_WORD(index, word) (*(int *)(gEventSceneCallbacks + (index) * 8 + (word) * 4))
+#define NO_NEXT_LESSON (-1)
 
-void SetScriptSceneSelectedObject(void *p,int index){struct Point one,two;M2C_FIELD(p,s32 *,0xc05c)=index;if(index==-1){one.x=M2C_FIELD(&target_020c28d0,s32 *,0);one.y=M2C_FIELD(&target_020c28d0,s32 *,4)-112;*(struct Point*)((u8*)p+148)=one;}else{two.x=M2C_FIELD(&target_020c28d0,s32 *,120);two.y=M2C_FIELD(&target_020c28d0,s32 *,124)-112;*(struct Point*)((u8*)p+148)=two;}}
+/* The script of the tutorial stage has ended (EndTutorialScript): stores
+ * the lesson that follows and sets the scene's next step: without one it
+ * leaves (EVENT_CB_STEP_SCRIPT_0), else it saves the progress first
+ * (EVENT_CB_SAVE_PROGRESS). */
+void SetEventNextLesson(EventScene *scene, int nextLesson) {
+    struct CallbackWords leave, save;
+
+    scene->nextLesson = nextLesson;
+    if (nextLesson == NO_NEXT_LESSON) {
+        leave.function = CALLBACK_WORD(EVENT_CB_STEP_SCRIPT_0, 0);
+        leave.adjust = CALLBACK_WORD(EVENT_CB_STEP_SCRIPT_0, 1) - SCENE_CALLBACK_ADJUST;
+        *(struct CallbackWords *)&scene->base.control.step = leave;
+    } else {
+        save.function = CALLBACK_WORD(EVENT_CB_SAVE_PROGRESS, 0);
+        save.adjust = CALLBACK_WORD(EVENT_CB_SAVE_PROGRESS, 1) - SCENE_CALLBACK_ADJUST;
+        *(struct CallbackWords *)&scene->base.control.step = save;
+    }
+}

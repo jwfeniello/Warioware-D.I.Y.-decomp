@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawDashedCanvasRectangle main_02013820_usa_context
 #define StepCanvasScatterEffect main_02015e9c_usa_context
@@ -9,103 +8,106 @@
 #define DrawCanvasScatterBand target_02015f54
 #define UpdateBurstParticles target_020164bc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/canvas.h"
 
- FillCanvas();
- FreeHeapLocked();
- DrawDashedCanvasLine();
-extern s32 DrawCanvasScatterBand();
-extern s32 UpdateBurstParticles();
+void FillCanvas();
+void FreeHeapLocked();
+void DrawDashedCanvasLine();
+int DrawCanvasScatterBand();
+int UpdateBurstParticles();
 
-void DrawDashedCanvasRectangle(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    DrawDashedCanvasLine(arg0, arg1, arg2, arg3, arg2, arg5, arg6, (s32 *) arg7);
-    DrawDashedCanvasLine(arg0, arg3, arg2, arg3, arg4, arg5, arg6, (s32 *) arg7);
-    DrawDashedCanvasLine(arg0, arg3, arg4, arg1, arg4, arg5, arg6, (s32 *) arg7);
-    DrawDashedCanvasLine(arg0, arg1, arg4, arg1, arg2, arg5, arg6, (s32 *) arg7);
+/* Draws the outline of a rectangle in two alternating colours. `phase` is the
+ * dash counter, which runs on from one side to the next. */
+void DrawDashedCanvasRectangle(int canvas, int left, int top, int right, int bottom, int colorA, int colorB, int phase) {
+    DrawDashedCanvasLine(canvas, left, top, right, top, colorA, colorB, phase);
+    DrawDashedCanvasLine(canvas, right, top, right, bottom, colorA, colorB, phase);
+    DrawDashedCanvasLine(canvas, right, bottom, left, bottom, colorA, colorB, phase);
+    DrawDashedCanvasLine(canvas, left, bottom, left, top, colorA, colorB, phase);
 }
 
-s32 StepCanvasScatterEffect(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
+/* One frame of the scatter clear effect (InitCanvasDisplacementField): draws
+ * the picture's pixels further out. At the end fills the canvas with the
+ * blank colour, frees the buffers and returns 1; also 1 when the canvas is
+ * not 8-bit or has no buffers. */
+int StepCanvasScatterEffect(CanvasBitmap *canvas) {
+    void *copy;
+    void *work;
+    void *offsets;
 
-    if (M2C_FIELD(arg0, u16 *, 0x14) == 0) {
+    if (canvas->surface.format == CANVAS_4BPP) {
         return 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x6C) == 0) {
+    if (canvas->buffers[2] == 0) {
         return 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x70) == 0) {
+    if (canvas->buffers[3] == 0) {
         return 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x64) == 0) {
+    if (canvas->buffers[0] == 0) {
         return 1;
     }
-    if (DrawCanvasScatterBand(arg0) != 0) {
-        FillCanvas(arg0, M2C_FIELD(arg0, s32 *, 0x78));
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0x6C);
-        if (temp_r0 != 0) {
-            FreeHeapLocked(temp_r0);
-            M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    if (DrawCanvasScatterBand(canvas) != 0) {
+        FillCanvas(canvas, canvas->fillColor);
+        copy = canvas->buffers[2];
+        if (copy != 0) {
+            FreeHeapLocked(copy);
+            canvas->buffers[2] = 0;
         }
-        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x70);
-        if (temp_r0_2 != 0) {
-            FreeHeapLocked(temp_r0_2);
-            M2C_FIELD(arg0, s32 *, 0x70) = 0;
+        work = canvas->buffers[3];
+        if (work != 0) {
+            FreeHeapLocked(work);
+            canvas->buffers[3] = 0;
         }
-        temp_r0_3 = M2C_FIELD(arg0, s32 *, 0x64);
-        if (temp_r0_3 != 0) {
-            FreeHeapLocked(temp_r0_3);
-            M2C_FIELD(arg0, s32 *, 0x64) = 0;
+        offsets = canvas->buffers[0];
+        if (offsets != 0) {
+            FreeHeapLocked(offsets);
+            canvas->buffers[0] = 0;
         }
         return 1;
     }
     return 0;
 }
 
-s32 UpdateBurstParticleTool(void *arg0) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r0_3;
-    s32 temp_r0_4;
+/* The same for the burst clear effect (InitCanvasBurstEffect), which uses
+ * the particle tables in buffers 0 and 1. */
+int UpdateBurstParticleTool(CanvasBitmap *canvas) {
+    void *buffer2;
+    void *buffer3;
+    void *buffer0;
+    void *buffer1;
 
-    if (M2C_FIELD(arg0, u16 *, 0x14) == 0) {
+    if (canvas->surface.format == CANVAS_4BPP) {
         return 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x64) == 0) {
+    if (canvas->buffers[0] == 0) {
         return 1;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x68) == 0) {
+    if (canvas->buffers[1] == 0) {
         return 1;
     }
-    if (UpdateBurstParticles(arg0) != 0) {
-        FillCanvas(arg0, M2C_FIELD(arg0, s32 *, 0x78));
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0x6C);
-        if (temp_r0 != 0) {
-            FreeHeapLocked(temp_r0);
-            M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+    if (UpdateBurstParticles(canvas) != 0) {
+        FillCanvas(canvas, canvas->fillColor);
+        buffer2 = canvas->buffers[2];
+        if (buffer2 != 0) {
+            FreeHeapLocked(buffer2);
+            canvas->buffers[2] = 0;
         }
-        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x70);
-        if (temp_r0_2 != 0) {
-            FreeHeapLocked(temp_r0_2);
-            M2C_FIELD(arg0, s32 *, 0x70) = 0;
+        buffer3 = canvas->buffers[3];
+        if (buffer3 != 0) {
+            FreeHeapLocked(buffer3);
+            canvas->buffers[3] = 0;
         }
-        temp_r0_3 = M2C_FIELD(arg0, s32 *, 0x64);
-        if (temp_r0_3 != 0) {
-            FreeHeapLocked(temp_r0_3);
-            M2C_FIELD(arg0, s32 *, 0x64) = 0;
+        buffer0 = canvas->buffers[0];
+        if (buffer0 != 0) {
+            FreeHeapLocked(buffer0);
+            canvas->buffers[0] = 0;
         }
-        temp_r0_4 = M2C_FIELD(arg0, s32 *, 0x68);
-        if (temp_r0_4 != 0) {
-            FreeHeapLocked(temp_r0_4);
-            M2C_FIELD(arg0, s32 *, 0x68) = 0;
+        buffer1 = canvas->buffers[1];
+        if (buffer1 != 0) {
+            FreeHeapLocked(buffer1);
+            canvas->buffers[1] = 0;
         }
         return 1;
     }
     return 0;
 }
-

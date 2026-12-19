@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetPacketType main_0201d344_usa_m2c
 #define GetPacketHighByte main_0201d360_usa_m2c

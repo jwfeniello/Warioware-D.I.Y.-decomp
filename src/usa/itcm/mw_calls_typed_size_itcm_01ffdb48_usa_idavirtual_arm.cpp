@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RenderAllMicrogameObjects itcm_01ffdb48_usa_idavirtual
 #define CountActiveMicrogameObjects target_020313b4
-#define GetMicrogameObjectSlotOrder target_02031618
+#define GetObjectInOrder target_02031618
 #define DrawMicrogameObjectFrame target_01ffdbdc
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
@@ -24,7 +23,7 @@ struct LayerDisplay {
     virtual void setObjectLayer(int object, int layer);  // slot 11
 };
 extern "C" int CountActiveMicrogameObjects(u8 *game);
-extern "C" signed char GetMicrogameObjectSlotOrder(u8 *game, int position);
+extern "C" signed char GetObjectInOrder(u8 *game, int position);
 extern "C" void DrawMicrogameObjectFrame(MicrogameRuntime *runtime, int object);
 
 // Draws every object, then gives the display the drawing order: layer 0 for
@@ -44,7 +43,7 @@ extern "C" void RenderAllMicrogameObjects(MicrogameRuntime *runtime)
   for ( position = 0; position < CountActiveMicrogameObjects(runtime->game); ++position )
   {
     display = (LayerDisplay *)runtime->display;
-    ordered = GetMicrogameObjectSlotOrder(runtime->game, position);
+    ordered = GetObjectInOrder(runtime->game, position);
     display->setObjectLayer(ordered, position + 1);
   }
 }

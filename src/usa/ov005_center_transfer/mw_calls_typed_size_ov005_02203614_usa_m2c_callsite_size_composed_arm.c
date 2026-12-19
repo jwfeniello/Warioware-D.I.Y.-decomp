@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitTransferDeviceAndDisplay ov005_02203614_usa_m2c_callsite_size_composed
 #define gScreens target_020c94f4
@@ -15,8 +14,8 @@
 #define Call_InitSaveWorkerSession target_020263d8_a5
 #define InitTransferConfig target_02020b98
 #define DoNothing_0200283c target_0200283c
-#define InitDeviceOnce target_02005a70
-#define StopCameraIfActive target_02005ab4
+#define StartTouchSampling target_02005a70
+#define StopTouchSampling target_02005ab4
 #define InitSoundStreamHeapAndThread target_02005cb4
 #define ShutdownSoundSystem_02005d5c target_02005d5c
 #define GX_DispOn target_0208fd80
@@ -44,8 +43,8 @@ void  ApplyDisplaySettings();
 void  Call_InitSaveWorkerSession();
 void * InitTransferConfig();
 void DoNothing_0200283c();
-void InitDeviceOnce();
-void StopCameraIfActive();
+void StartTouchSampling();
+void StopTouchSampling();
 void InitSoundStreamHeapAndThread();
 void ShutdownSoundSystem_02005d5c();
 void GX_DispOn();
@@ -61,7 +60,7 @@ void InitTransferDeviceAndDisplay(void *arg0) {
     s32 *temp_r4;
 
     temp_r4 = GetTransferContext_020263b8();
-    StopCameraIfActive(&gTouchInput);
+    StopTouchSampling(&gTouchInput);
     ShutdownSoundSystem_02005d5c(&gSound);
     OS_WaitVBlankIntr();
     DoNothing_0200283c(&target_020c88a0);
@@ -72,7 +71,7 @@ void InitTransferDeviceAndDisplay(void *arg0) {
     GX_VBlankIntr(1);
     EnableInterrupts_021ea1ec();
     EnableIrq();
-    InitDeviceOnce(&gTouchInput);
+    StartTouchSampling(&gTouchInput);
     InitSoundStreamHeapAndThread(&gSound);
     M2C_FIELD(&gScreens, s32 *, 0xC) = 0x10;
     M2C_FIELD(&gScreens, s32 *, 0x134) = 0x10;

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectSavedSetRound ov020_021e6390_usa_SelectBankRoundEntry
 #define ShuffleIndexes target_021e5384
-#define GetSaveRecordTableEntry target_0202a41c
+#define GetShelfSlotEntry target_0202a41c
 #define ClampInt target_021e4fac
 #define ApplyTempoRule47 target_021e53e0
 #define ApplyTempoRulePerCycle target_021e57ac
@@ -15,7 +15,7 @@ extern "C" {
 extern SaveManager gSaveManager;
 void ShuffleIndexes(RandomState *, int *order, int count);
 /* SaveRecord.groupSlots[kind][slot]: nonzero when the slot holds a creation. */
-int GetSaveRecordTableEntry(SaveManager *, int kind, int slot);
+int GetShelfSlotEntry(SaveManager *, int kind, int slot);
 void ClampInt(int *value, int min, int max);
 void ApplyTempoRule47(PlayRoundList *, int round, int size, int index, int cycle);
 void ApplyTempoRulePerCycle(PlayRoundList *, int round, int size, int index, int cycle);
@@ -82,7 +82,7 @@ extern "C" void SelectSavedSetRound(PlayRoundList *list) {
     list->count = 0;
     for (int i = (gPlaySet - PLAY_SET_SAVED_FIRST) * PLAY_ROUND_SET_GAMES;
          i < (gPlaySet - PLAY_SET_SAVED_FIRST + 1) * PLAY_ROUND_SET_GAMES; i++) {
-      if (GetSaveRecordTableEntry(&gSaveManager, SAVE_KIND_GAME, i)) {
+      if (GetShelfSlotEntry(&gSaveManager, SAVE_KIND_GAME, i)) {
         list->entries[list->count].kind = PLAY_ROUND_SAVED;
         list->entries[list->count++].id = i;
       }

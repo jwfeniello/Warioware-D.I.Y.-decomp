@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MIC_StartAutoSampling main_0209b210_usa_family
 #define WaitWhileBusy_0209b550 target_0209b550_a1002

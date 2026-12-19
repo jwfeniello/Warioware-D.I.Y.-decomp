@@ -1,43 +1,39 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScriptCmdSelectMessage main_0204796c_usa_m2c_abi_sweep_sp2p4_natural_s
-#define SelectMessageEntry target_02044bc4
-#define ClearFlag4AndUpdate target_02044c94
-#define ResolveScriptVariableOperandS32 target_0204ce94
+#define ShowBalloonMessage target_02044bc4
+#define ClearBalloonText target_02044c94
+#define ReadScriptS32 target_0204ce94
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/event_script.h"
 
-M2C_UNK SelectMessageEntry();
-M2C_UNK ClearFlag4AndUpdate();
-M2C_UNK ResolveScriptVariableOperandS32();
-extern M2C_UNK target_021cc99c;
+int ShowBalloonMessage();
+int ClearBalloonText();
+int ReadScriptS32();
+extern int gScriptOperands;
+#define SCRIPT_NO_MESSAGE (-1)
 
-u8 ScriptCmdSelectMessage(void *arg0) {
-    s32 sp0;
+/* Script command 5 (SCRIPT_OP_MESSAGE): the speakers say message operand 0
+ * (its tags say who speaks and how); waits until the text has ended. -1
+ * clears the balloon. Returns 0, or 1 without a balloon. */
+unsigned char ScriptCmdSelectMessage(EventProc *proc) {
+    int message;
 
-    if (M2C_FIELD(arg0, void **, 0x11C) == NULL) {
+    if (proc->balloon == 0) {
         return 1U;
     }
-    sp0 = 0;
-    ResolveScriptVariableOperandS32(arg0, &sp0, &target_021cc99c);
-    if (sp0 != -1) {
-        if (M2C_FIELD(arg0, u8 *, 0xD5) == 0) {
-            M2C_FIELD(arg0, u8 *, 0xD5) = 1U;
-            SelectMessageEntry(M2C_FIELD(arg0, void **, 0x11C), sp0);
+    message = 0;
+    ReadScriptS32(proc, &message, &gScriptOperands);
+    if (message != SCRIPT_NO_MESSAGE) {
+        if (proc->waiting == 0) {
+            proc->waiting = 1;
+            ShowBalloonMessage(proc->balloon, message);
         }
-        if (((u32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x11C), u8 *, 0x1400) << 0x1D) >> 0x1F) == 0) {
+        if (BALLOON_BITS(proc->balloon)->done == 0) {
             return 0U;
         }
-        goto block_8;
+    } else {
+        ClearBalloonText(proc->balloon);
     }
-    ClearFlag4AndUpdate(M2C_FIELD(arg0, void **, 0x11C));
-block_8:
-    M2C_FIELD(arg0, u8 *, 0xD5) = 0U;
+    proc->waiting = 0;
     return 0U;
 }
-

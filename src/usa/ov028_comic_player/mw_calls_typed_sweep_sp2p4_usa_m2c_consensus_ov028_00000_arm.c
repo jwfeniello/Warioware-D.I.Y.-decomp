@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructComicPlayer ov028_021de67c_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteComicPlayer ov028_021de7a8_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestroySoundHandle target_02005b70
 #define DestructActiveMessage target_02012838
@@ -27,7 +26,7 @@ extern int target_021dfd14;
 extern int target_021dfd84;
 int DestroySoundHandle(void *);
 int DestroyMemberAt20(void *);
-int DestructWidget_02012898(void *);
+int DestructSprite(void *);
 void *DestructImageBuffer(void *);
 void *DestructTilemap(void *);
 void *DestructSceneBase(void *, void *);
@@ -48,13 +47,13 @@ ComicPlayer *DestructComicPlayer(ComicPlayer *scene) {
     DestructActiveMessage(&scene->subtitleText);
     DestructActiveMessage(&scene->titleText);
     DestructDisplayContainer(&scene->list2EC8);
-    DestructWidget_02012898(&scene->transferCount);
-    DestructWidget_02012898(&scene->pageNumber);
+    DestructSprite(&scene->transferCount);
+    DestructSprite(&scene->pageNumber);
     DestroySoundHandle(scene->widget2B20.sound);
     DestroyMemberAt20(scene->widget2B20.motion);
-    DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->buttonList);
-    DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
     DestructPaletteResource(&scene->palette);
     DestructTilemap(scene->frameTilemap);
@@ -75,13 +74,13 @@ ComicPlayer *DeleteComicPlayer(ComicPlayer *scene) {
     DestructActiveMessage(&scene->subtitleText);
     DestructActiveMessage(&scene->titleText);
     DestructDisplayContainer(&scene->list2EC8);
-    DestructWidget_02012898(&scene->transferCount);
-    DestructWidget_02012898(&scene->pageNumber);
+    DestructSprite(&scene->transferCount);
+    DestructSprite(&scene->pageNumber);
     DestroySoundHandle(scene->widget2B20.sound);
     DestroyMemberAt20(scene->widget2B20.motion);
-    DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(scene->buttons, 2, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->buttonList);
-    DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructWidget_02012898);
+    DestroyArray(&scene->titleSprite, 1, sizeof(MenuSprite), DestructSprite);
     DestructDisplayContainer(&scene->titleList);
     DestructPaletteResource(&scene->palette);
     DestructTilemap(scene->frameTilemap);

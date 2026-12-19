@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComputeMusicScore ov029_021f2bf8_usa_m2c
 #define ClampS8_021f2a70 ov029_021f2a70_usa_m2c

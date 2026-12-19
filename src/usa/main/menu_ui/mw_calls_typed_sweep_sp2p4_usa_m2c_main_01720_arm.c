@@ -1,105 +1,134 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitSceneScriptControls main_02039d9c_usa_m2c_sweep_sp2p4_byte
-#define UpdatePreviewPageWidget main_02039e48_usa_m2c_sweep_sp2p4_byte
-#define DestructMenuWidget main_0203aa6c_usa_m2c_sweep_sp2p4_byte
-#define DestructMenuWidgetDeleting main_0203ab78_usa_m2c_sweep_sp2p4_byte
+#define SetUpSceneBalloon main_02039d9c_usa_m2c_sweep_sp2p4_byte
+#define UpdateSavingWindow main_02039e48_usa_m2c_sweep_sp2p4_byte
+#define DestructKeyboard main_0203aa6c_usa_m2c_sweep_sp2p4_byte
+#define DeleteKeyboard main_0203ab78_usa_m2c_sweep_sp2p4_byte
 #define gSaveManager target_021a2d24
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroyArray target_020b6020
 #define gSaveManagerHigh target_021cad24
+#define WriteCreationToPairSlot target_0202c52c
+#define WriteCreationToSmallSlot target_0202c6c4
+#define WriteCreationToJobSlot target_0202c854
 #define DestructImageBuffer target_01ff81fc
-#define WriteCreationToFreeBlock target_0202c52c
-#define WriteSaveRecord target_0202c6c4
-#define WriteSaveRecordWithGroupSlots target_0202c854
-#define SetRecordSlotHalfword target_0202a3dc
-#define SetMenuSlotHalfword target_0202a434
-#define SetSaveGroupEntry target_0202a460
-#define WriteSaveRecordWithChecksum target_0202c7a0
+#define WriteCreationToReservedSlots target_0202c7a0
+#define SetPairSlotEntry target_0202a3dc
+#define SetJobSlotEntry target_0202a434
+#define SetSmallSlotEntry target_0202a460
 #define DestroySoundHandle target_02005b70
 #define DestructDisplayContainerBase target_02011b80
 #define SwitchSaveCopy target_0202c2e8
 #define FlushAndWriteSaveChecksum target_0202c364
+#define FinishSavingWindow target_0203a394
 #define ReleaseKeyboardSprites target_0203b2e8
 #define AdvanceSequenceCounter target_02001c50
 #define OperatorDelete_02002878 target_02002878
 #define TickDisplayObject target_0200df2c
 #define ReadSaveBlock target_0202c4e0
-#define FinishPromptSprite target_0203a394
 #define SetUpTutorialBalloon target_020440cc
 #define gBackupDevice target_0219f920
 #define IsLidOrWorkerIdle target_02007558
-#define SetGroupAndFindUnused target_0202c4b0
+#define FindFreeCreationBlock target_0202c4b0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
+#include "wwdiy/save.h"
 
- DestructImageBuffer();
- AdvanceSequenceCounter();
- OperatorDelete_02002878();
- DestroySoundHandle();
- TickDisplayObject();
- DestructDisplayContainerBase();
- DestructWidget_02012898();
- SetRecordSlotHalfword();
- SetMenuSlotHalfword();
- SetSaveGroupEntry();
- SwitchSaveCopy();
- FlushAndWriteSaveChecksum();
- ReadSaveBlock();
- WriteCreationToFreeBlock();
- WriteSaveRecord();
- WriteSaveRecordWithChecksum();
- WriteSaveRecordWithGroupSlots();
- FinishPromptSprite();
- ReleaseKeyboardSprites();
- SetUpTutorialBalloon();
- DestroyArray();
-extern M2C_UNK target_020c1b7c;
-extern M2C_UNK gBackupDevice;
-extern M2C_UNK gSaveManager;
-extern M2C_UNK gSaveManagerHigh;
-s32 IsLidOrWorkerIdle();
-s32 SetGroupAndFindUnused();
+void DestructImageBuffer();
+void AdvanceSequenceCounter();
+void OperatorDelete_02002878();
+void DestroySoundHandle();
+void TickDisplayObject();
+void DestructDisplayContainerBase();
+void DestructSprite();
+void SetPairSlotEntry();
+void SetJobSlotEntry();
+void SetSmallSlotEntry();
+void SwitchSaveCopy();
+void FlushAndWriteSaveChecksum();
+void ReadSaveBlock();
+void WriteCreationToPairSlot();
+void WriteCreationToSmallSlot();
+void WriteCreationToReservedSlots();
+void WriteCreationToJobSlot();
+void FinishSavingWindow();
+void ReleaseKeyboardSprites();
+void SetUpTutorialBalloon();
+void DestroyArray();
+extern int target_020c1b7c;        /* CKeyboard's vtable */
+extern int gBackupDevice;
+extern SaveManager gSaveManager;
+extern SaveManagerHigh gSaveManagerHigh;
+int IsLidOrWorkerIdle();
+int FindFreeCreationBlock();
 
-/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_840_1_arm.c. */
-void InitSceneScriptControls(void *arg0) {
-    SetUpTutorialBalloon(((void *)arg0) + 0xEDC, M2C_FIELD(arg0, s32 *, 0x118), M2C_FIELD(arg0, s32 *, 0x11C), 0);
+/* SaveManager.unknown28b3c through gSaveManagerHigh. */
+#define SAVE_SELECTION_28B3C(kind) (((int *)gSaveManagerHigh.pad28b3c)[kind])
+/* MenuPromptSprite.unknown18C is the kind saved (enum SaveKind). */
+#define PROMPT_MIN_TIME 0x3C000    /* the saving window stays 60 frames at least */
+
+/* MenuPromptSprite.state, what the saving window writes: only the save
+ * record, or a creation of `kind` first (2 + 7 * kind on): the player's
+ * own work, a lesson's or, probably, a job's, each kept in slots of its
+ * own. The "done" forms also empty the slot it was edited in; the ship
+ * screen uses them. */
+enum SaveJob {
+    SAVE_JOB_NONE = 0,
+    SAVE_JOB_RECORD = 1,
+    SAVE_JOB_OWN = 2,             /* WriteCreationToPairSlot */
+    SAVE_JOB_LESSON = 3,           /* WriteCreationToSmallSlot */
+    SAVE_JOB_OFFICE = 4,           /* WriteCreationToJobSlot */
+    SAVE_JOB_OWN_DONE = 5,
+    SAVE_JOB_LESSON_DONE = 6,
+    SAVE_JOB_OFFICE_DONE = 7,
+    SAVE_JOB_CREATION = 8          /* WriteCreationToReservedSlots */
+};
+#define SAVE_JOB(job, kind) ((job) + 7 * (kind))
+#define DONE_JOB(job, kind) (SAVE_JOB(job, kind) - SAVE_JOB_OWN_DONE)
+
+/* Loads the scene's tutorial balloon with the scene's own sprites. */
+void SetUpSceneBalloon(SceneBase *scene) {
+    SetUpTutorialBalloon(scene->panel, scene->sprites.cells, scene->sprites.animations, 0);
 }
 
-void UpdatePreviewPageWidget(void *arg0) {
-    u32 temp_r0;
-    u32 temp_r0_2;
-    u32 temp_r0_3;
-    u32 temp_r1;
+/* The saving window's update: writes the save to the game card while the
+ * window is shown. One step (sequence[0]) begins each time the card is
+ * idle again:
+ *   the save record alone (SAVE_JOB_RECORD): switch to the other of the
+ *   two copies, write it, done;
+ *   a creation: find a free block, read it, write the creation, switch
+ *   the copy, write the save record, done. Without a free block it ends at
+ *   once.
+ * When it is done and 60 frames have passed, FinishSavingWindow closes
+ * the window. */
+void UpdateSavingWindow(MenuPromptSprite *prompt) {
+    unsigned int recordStep;
+    unsigned int step;
+    unsigned int job;
 
     TickDisplayObject();
-    if (M2C_FIELD(arg0, u32 *, 0x170) == 0) {
+    if (prompt->state == 0) {
         return;
     }
-    if (M2C_FIELD(arg0, u8 *, 0x188) != 0) {
-        if ((s32) M2C_FIELD(arg0, s32 *, 0xC) < 0x3C000) {
+    if (prompt->finished != 0) {
+        if (prompt->sprite.timer < PROMPT_MIN_TIME) {
             return;
         }
-        FinishPromptSprite(arg0);
+        FinishSavingWindow(prompt);
         return;
     }
     if (IsLidOrWorkerIdle(&gBackupDevice) == 0) {
         return;
     }
-    AdvanceSequenceCounter(((void *)arg0) + 0x174, 0);
-    temp_r1 = M2C_FIELD(arg0, u32 *, 0x170);
-    switch (temp_r1) {
+    AdvanceSequenceCounter(prompt->sequence, 0);
+    job = prompt->state;
+    switch (job) {
     default:
         break;
-    case 1:
-        temp_r0 = M2C_FIELD(arg0, u32 *, 0x174);
-        switch (temp_r0) {
+    case SAVE_JOB_RECORD:
+        recordStep = prompt->sequence[0];
+        switch (recordStep) {
         case 2:
-            M2C_FIELD(arg0, u8 *, 0x188) = 1U;
+            prompt->finished = 1;
             break;
         case 0:
             SwitchSaveCopy(&gSaveManager);
@@ -130,84 +159,84 @@ void UpdatePreviewPageWidget(void *arg0) {
     case 20:
     case 21:
     case 22:
-        temp_r0_2 = M2C_FIELD(arg0, u32 *, 0x174);
-        switch (temp_r0_2) {
+        step = prompt->sequence[0];
+        switch (step) {
         default:
             break;
         case 0:
-            if (SetGroupAndFindUnused(&gSaveManager, M2C_FIELD(arg0, s32 *, 0x18C)) == 0) {
-                M2C_FIELD(arg0, u8 *, 0x188) = 1U;
+            if (FindFreeCreationBlock(&gSaveManager, prompt->unknown18C) == 0) {
+                prompt->finished = 1;
             }
             break;
         case 1:
-            ReadSaveBlock(&gSaveManager, M2C_FIELD(arg0, s32 *, 0x18C));
+            ReadSaveBlock(&gSaveManager, prompt->unknown18C);
             break;
         case 2:
-            switch (temp_r1) {
+            switch (job) {
             default:
                 break;
-            case 2:
-                WriteCreationToFreeBlock(&gSaveManager, 0);
+            case SAVE_JOB(SAVE_JOB_OWN, 0):
+                WriteCreationToPairSlot(&gSaveManager, 0);
                 break;
-            case 3:
-                WriteSaveRecord(&gSaveManager, 0);
+            case SAVE_JOB(SAVE_JOB_LESSON, 0):
+                WriteCreationToSmallSlot(&gSaveManager, 0);
                 break;
-            case 4:
-                WriteSaveRecordWithGroupSlots(&gSaveManager, 0);
+            case SAVE_JOB(SAVE_JOB_OFFICE, 0):
+                WriteCreationToJobSlot(&gSaveManager, 0);
                 break;
-            case 5:
-                WriteCreationToFreeBlock(&gSaveManager, 0);
+            case SAVE_JOB(SAVE_JOB_OWN_DONE, 0):
+                WriteCreationToPairSlot(&gSaveManager, 0);
                 break;
-            case 6:
-                WriteSaveRecord(&gSaveManager, 0);
+            case SAVE_JOB(SAVE_JOB_LESSON_DONE, 0):
+                WriteCreationToSmallSlot(&gSaveManager, 0);
                 break;
-            case 7:
-                WriteSaveRecordWithGroupSlots(&gSaveManager, 0);
+            case SAVE_JOB(SAVE_JOB_OFFICE_DONE, 0):
+                WriteCreationToJobSlot(&gSaveManager, 0);
                 break;
-            case 8:
-                WriteSaveRecordWithChecksum(&gSaveManager, 0);
+            case SAVE_JOB(SAVE_JOB_CREATION, 0):
+                WriteCreationToReservedSlots(&gSaveManager, 0);
                 break;
-            case 9:
-                WriteCreationToFreeBlock(&gSaveManager, 1);
+            case SAVE_JOB(SAVE_JOB_OWN, 1):
+                WriteCreationToPairSlot(&gSaveManager, 1);
                 break;
-            case 10:
-                WriteSaveRecord(&gSaveManager, 1);
+            case SAVE_JOB(SAVE_JOB_LESSON, 1):
+                WriteCreationToSmallSlot(&gSaveManager, 1);
                 break;
-            case 11:
-                WriteSaveRecordWithGroupSlots(&gSaveManager, 1);
+            case SAVE_JOB(SAVE_JOB_OFFICE, 1):
+                WriteCreationToJobSlot(&gSaveManager, 1);
                 break;
-            case 12:
-                WriteCreationToFreeBlock(&gSaveManager, 1);
+            case SAVE_JOB(SAVE_JOB_OWN_DONE, 1):
+                WriteCreationToPairSlot(&gSaveManager, 1);
                 break;
-            case 13:
-                WriteSaveRecord(&gSaveManager, 1);
+            case SAVE_JOB(SAVE_JOB_LESSON_DONE, 1):
+                WriteCreationToSmallSlot(&gSaveManager, 1);
                 break;
-            case 14:
-                WriteSaveRecordWithGroupSlots(&gSaveManager, 1);
+            case SAVE_JOB(SAVE_JOB_OFFICE_DONE, 1):
+                WriteCreationToJobSlot(&gSaveManager, 1);
                 break;
-            case 15:
-                WriteSaveRecordWithChecksum(&gSaveManager, 1);
+            case SAVE_JOB(SAVE_JOB_CREATION, 1):
+                WriteCreationToReservedSlots(&gSaveManager, 1);
                 break;
-            case 16:
-                WriteCreationToFreeBlock(&gSaveManager, 2);
+            case SAVE_JOB(SAVE_JOB_OWN, 2):
+                WriteCreationToPairSlot(&gSaveManager, 2);
                 break;
-            case 17:
-                WriteSaveRecord(&gSaveManager, 2);
+            case SAVE_JOB(SAVE_JOB_LESSON, 2):
+                WriteCreationToSmallSlot(&gSaveManager, 2);
                 break;
-            case 18:
-                WriteSaveRecordWithGroupSlots(&gSaveManager, 2);
+            case SAVE_JOB(SAVE_JOB_OFFICE, 2):
+                WriteCreationToJobSlot(&gSaveManager, 2);
                 break;
-            case 19:
-                WriteCreationToFreeBlock(&gSaveManager, 2);
+            case SAVE_JOB(SAVE_JOB_OWN_DONE, 2):
+                WriteCreationToPairSlot(&gSaveManager, 2);
                 break;
-            case 20:
-                WriteSaveRecord(&gSaveManager, 2);
+            case SAVE_JOB(SAVE_JOB_LESSON_DONE, 2):
+                WriteCreationToSmallSlot(&gSaveManager, 2);
                 break;
-            case 21:
-                WriteSaveRecordWithGroupSlots(&gSaveManager, 2);
+            case SAVE_JOB(SAVE_JOB_OFFICE_DONE, 2):
+                WriteCreationToJobSlot(&gSaveManager, 2);
                 break;
-            case 22:
-                WriteSaveRecordWithChecksum(&gSaveManager, 2);
+            case SAVE_JOB(SAVE_JOB_CREATION, 2):
+                WriteCreationToReservedSlots(&gSaveManager, 2);
                 break;
             }
             break;
@@ -215,92 +244,94 @@ void UpdatePreviewPageWidget(void *arg0) {
             SwitchSaveCopy(&gSaveManager);
             break;
         case 4:
-            temp_r0_3 = temp_r1 - 5;
-            switch (temp_r0_3) {
+            /* The slot the finished creation was edited in is emptied. (The switch is on the
+             * difference: on `job` itself it compiles differently.) */
+            switch (job - SAVE_JOB_OWN_DONE) {
             default:
                 break;
-            case 0:
-                SetRecordSlotHalfword(&gSaveManager, 0, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB30), 0);
+            case DONE_JOB(SAVE_JOB_OWN_DONE, 0):
+                SetPairSlotEntry(&gSaveManager, 0, gSaveManagerHigh.pairSlot[0], 0);
                 break;
-            case 1:
-                SetSaveGroupEntry(&gSaveManager, 0, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB3C), 0);
+            case DONE_JOB(SAVE_JOB_LESSON_DONE, 0):
+                SetSmallSlotEntry(&gSaveManager, 0, SAVE_SELECTION_28B3C(0), 0);
                 break;
-            case 2:
-                SetMenuSlotHalfword(&gSaveManager, 0, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB48), 0);
+            case DONE_JOB(SAVE_JOB_OFFICE_DONE, 0):
+                SetJobSlotEntry(&gSaveManager, 0, gSaveManagerHigh.selection[0], 0);
                 break;
-            case 7:
-                SetRecordSlotHalfword(&gSaveManager, 1, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB34), 0);
+            case DONE_JOB(SAVE_JOB_OWN_DONE, 1):
+                SetPairSlotEntry(&gSaveManager, 1, gSaveManagerHigh.pairSlot[1], 0);
                 break;
-            case 8:
-                SetSaveGroupEntry(&gSaveManager, 1, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB40), 0);
+            case DONE_JOB(SAVE_JOB_LESSON_DONE, 1):
+                SetSmallSlotEntry(&gSaveManager, 1, SAVE_SELECTION_28B3C(1), 0);
                 break;
-            case 9:
-                SetMenuSlotHalfword(&gSaveManager, 1, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB4C), 0);
+            case DONE_JOB(SAVE_JOB_OFFICE_DONE, 1):
+                SetJobSlotEntry(&gSaveManager, 1, gSaveManagerHigh.selection[1], 0);
                 break;
-            case 14:
-                SetRecordSlotHalfword(&gSaveManager, 2, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB38), 0);
+            case DONE_JOB(SAVE_JOB_OWN_DONE, 2):
+                SetPairSlotEntry(&gSaveManager, 2, gSaveManagerHigh.pairSlot[2], 0);
                 break;
-            case 15:
-                SetSaveGroupEntry(&gSaveManager, 2, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB44), 0);
+            case DONE_JOB(SAVE_JOB_LESSON_DONE, 2):
+                SetSmallSlotEntry(&gSaveManager, 2, SAVE_SELECTION_28B3C(2), 0);
                 break;
-            case 16:
-                SetMenuSlotHalfword(&gSaveManager, 2, M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB50), 0);
+            case DONE_JOB(SAVE_JOB_OFFICE_DONE, 2):
+                SetJobSlotEntry(&gSaveManager, 2, gSaveManagerHigh.selection[2], 0);
                 break;
             }
             FlushAndWriteSaveChecksum(&gSaveManager);
             break;
         case 5:
-            M2C_FIELD(arg0, u8 *, 0x188) = 1U;
+            prompt->finished = 1;
             break;
         }
         break;
     }
-    M2C_FIELD(arg0, s32 *, 0x178) = (s32) (M2C_FIELD(arg0, u32 *, 0x174) + 1);
+    prompt->sequence[1] = prompt->sequence[0] + 1;
 }
 
-/* Older version, not used by the build: the current source of this function is src/typed/usa/mw_calls_typed_main_usa_840_1_arm.c. */
-M2C_UNK ** DestructMenuWidget(M2C_UNK **arg0) {
-    *arg0 = &target_020c1b7c;
+/* Destroys the keyboard (CKeyboard): releases what it loaded, then its
+ * members in reverse order of construction and the list base. */
+Keyboard *DestructKeyboard(Keyboard *keyboard) {
+    keyboard->list.vtable = &target_020c1b7c;
     ReleaseKeyboardSprites();
-    DestructWidget_02012898(((void *)arg0) + 0xB360);
-    DestructWidget_02012898(((void *)arg0) + 0xB1F0);
-    DestructWidget_02012898(((void *)arg0) + 0xB080);
-    DestructWidget_02012898(((void *)arg0) + 0xAF10);
-    DestructWidget_02012898(((void *)arg0) + 0xADA0);
-    DestructWidget_02012898(((void *)arg0) + 0xAC30);
-    DestroyArray(((void *)arg0) + 0x7870, 0x24, 0x170, DestructWidget_02012898);
-    DestructWidget_02012898(((void *)arg0) + 0x7700);
-    DestroyArray(((void *)arg0) + 0x68A0, 0xA, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x6450, 3, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x6E0, 0x41, 0x170, DestructWidget_02012898);
-    DestroySoundHandle(((void *)arg0) + 0x6D8);
-    DestroyArray(((void *)arg0) + 0x138, 0x24, 0x28, DestructImageBuffer);
-    DestructImageBuffer(((void *)arg0) + 0x110);
-    DestructImageBuffer(((void *)arg0) + 0xE8);
-    DestructDisplayContainerBase(arg0);
-    return arg0;
+    DestructSprite(&keyboard->keyFacePressedSprite);
+    DestructSprite(&keyboard->keyFaceSprite);
+    DestructSprite(&keyboard->cursor);
+    DestructSprite(&keyboard->randomButton);
+    DestructSprite(&keyboard->cancelButton);
+    DestructSprite(&keyboard->okButton);
+    DestroyArray(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), DestructSprite);
+    DestructSprite(&keyboard->backspaceButton);
+    DestroyArray(keyboard->sprites68A0, 10, sizeof(MenuSprite), DestructSprite);
+    DestroyArray(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), DestructSprite);
+    DestroyArray(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), DestructSprite);
+    DestroySoundHandle(keyboard->sound);
+    DestroyArray(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), DestructImageBuffer);
+    DestructImageBuffer(&keyboard->keyFacePressed);
+    DestructImageBuffer(&keyboard->keyFace);
+    DestructDisplayContainerBase(keyboard);
+    return keyboard;
 }
 
-M2C_UNK ** DestructMenuWidgetDeleting(M2C_UNK **arg0) {
-    *arg0 = &target_020c1b7c;
+/* The same, and frees the keyboard (the deleting destructor). */
+Keyboard *DeleteKeyboard(Keyboard *keyboard) {
+    keyboard->list.vtable = &target_020c1b7c;
     ReleaseKeyboardSprites();
-    DestructWidget_02012898(((void *)arg0) + 0xB360);
-    DestructWidget_02012898(((void *)arg0) + 0xB1F0);
-    DestructWidget_02012898(((void *)arg0) + 0xB080);
-    DestructWidget_02012898(((void *)arg0) + 0xAF10);
-    DestructWidget_02012898(((void *)arg0) + 0xADA0);
-    DestructWidget_02012898(((void *)arg0) + 0xAC30);
-    DestroyArray(((void *)arg0) + 0x7870, 0x24, 0x170, DestructWidget_02012898);
-    DestructWidget_02012898(((void *)arg0) + 0x7700);
-    DestroyArray(((void *)arg0) + 0x68A0, 0xA, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x6450, 3, 0x170, DestructWidget_02012898);
-    DestroyArray(((void *)arg0) + 0x6E0, 0x41, 0x170, DestructWidget_02012898);
-    DestroySoundHandle(((void *)arg0) + 0x6D8);
-    DestroyArray(((void *)arg0) + 0x138, 0x24, 0x28, DestructImageBuffer);
-    DestructImageBuffer(((void *)arg0) + 0x110);
-    DestructImageBuffer(((void *)arg0) + 0xE8);
-    DestructDisplayContainerBase(arg0);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+    DestructSprite(&keyboard->keyFacePressedSprite);
+    DestructSprite(&keyboard->keyFaceSprite);
+    DestructSprite(&keyboard->cursor);
+    DestructSprite(&keyboard->randomButton);
+    DestructSprite(&keyboard->cancelButton);
+    DestructSprite(&keyboard->okButton);
+    DestroyArray(keyboard->cells, KEYBOARD_CELLS, sizeof(MenuSprite), DestructSprite);
+    DestructSprite(&keyboard->backspaceButton);
+    DestroyArray(keyboard->sprites68A0, 10, sizeof(MenuSprite), DestructSprite);
+    DestroyArray(keyboard->pageTabs, KEYBOARD_PAGES, sizeof(MenuSprite), DestructSprite);
+    DestroyArray(keyboard->keys, KEYBOARD_KEYS, sizeof(MenuSprite), DestructSprite);
+    DestroySoundHandle(keyboard->sound);
+    DestroyArray(keyboard->cellImages, KEYBOARD_CELLS, sizeof(CanvasSurface), DestructImageBuffer);
+    DestructImageBuffer(&keyboard->keyFacePressed);
+    DestructImageBuffer(&keyboard->keyFace);
+    DestructDisplayContainerBase(keyboard);
+    OperatorDelete_02002878(keyboard);
+    return keyboard;
 }
-

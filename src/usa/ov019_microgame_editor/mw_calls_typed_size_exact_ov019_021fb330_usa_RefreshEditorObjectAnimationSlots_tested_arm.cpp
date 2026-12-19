@@ -5,8 +5,8 @@
 #define gSaveManagerHigh target_021cad24
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectSize target_02030fec
-#define SetObjectAnimationPreviewParams target_02032f98
-#define MoveControlToControl target_0200ef78
+#define SetDisplaySpriteFrame target_02032f98
+#define PlaceDisplayObjectAt target_0200ef78
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
@@ -22,9 +22,9 @@ extern EditorGlobals gSaveManagerHigh;
 int GetObjectArtFrameCount(u8 *game, int object, int art);
 /* The object's size n: its art is (n + 1) * 16 pixels square. */
 u8 GetObjectSize(u8 *game, int object);
-void SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int art, int),
+void SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
     SetControlVisibility(void *, int), SetEntryAnimation(EditorControl *, int, int),
-    MoveControlToControl(EditorControl *, EditorControl *);
+    PlaceDisplayObjectAt(EditorControl *, EditorControl *);
 }
 
 #define ARTS_PER_OBJECT 4
@@ -59,14 +59,14 @@ extern "C" void RefreshEditorObjectAnimationSlots(MicrogameEditor *editor) {
     }
   }
   u8 **game = &gSaveManagerHigh.game;
-  SetObjectAnimationPreviewParams(&editor->artPreview, (*game), editor->object, editor->chosenArt, 0);
+  SetDisplaySpriteFrame(&editor->artPreview, (*game), editor->object, editor->chosenArt, 0);
   editor->artPreview.playback = 2;
   objectSize = GetObjectSize((*game), editor->object);
   for (art = 0; art < ARTS_PER_OBJECT; ++art) {
     frames = GetObjectArtFrameCount((*game), editor->object, art);
     if (frames) {
       SetControlVisibility(&editor->artSlotPreviews[art], 1);
-      SetObjectAnimationPreviewParams(&editor->artSlotPreviews[art], (*game), editor->object, art, 0);
+      SetDisplaySpriteFrame(&editor->artSlotPreviews[art], (*game), editor->object, art, 0);
       SetEntryAnimation(&editor->artButtons[art + ART_BUTTONS], 0, objectSize);
       SetControlVisibility(&editor->artButtons[art + EMPTY_ART_MARKERS], 0);
     } else {
@@ -79,5 +79,5 @@ extern "C" void RefreshEditorObjectAnimationSlots(MicrogameEditor *editor) {
                         frame < frames ? 0 : FRAME_UNUSED_ANIMATION);
     SetEntryAnimation(&editor->artButtons[art + ART_BUTTONS], 0, objectSize);
   }
-  MoveControlToControl(&editor->artButtons[ART_CURSOR], &editor->artButtons[editor->chosenArt + ART_BUTTONS]);
+  PlaceDisplayObjectAt(&editor->artButtons[ART_CURSOR], &editor->artButtons[editor->chosenArt + ART_BUTTONS]);
 }

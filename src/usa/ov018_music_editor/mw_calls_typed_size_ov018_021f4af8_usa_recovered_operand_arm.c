@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshSoundPatternView_021f4af8 ov018_021f4af8_usa_recovered_operand
 #define SetControlVisibility target_0200ea20_a2
@@ -6,7 +5,7 @@
 #define _s32_div_f target_020b3f68_a2
 #define GetShownSongTempo target_021f78a0_a1
 #define SetSpriteAnimationIndex target_0200aa2c_a2
-#define MoveWidgetToAbsolutePositionAlt target_0200f084_a5
+#define MoveDisplayObjectTo target_0200f084_a5
 #define UpdateSongLengthTimeDigits target_021f38f0_a1
 #define RefreshArrangementBarImages target_021f3560_a1
 #define UpdateTempoIndexDigits target_021f3698_a1
@@ -28,7 +27,7 @@ extern u64 _s32_div_f(s32, s32);
 extern u8 GetShownSongTempo(ArrangementScene *);
 extern void SetSpriteAnimationIndex(u8 *, s16);
 extern void SetControlVisibility(MusicWidget *, s32);
-extern void MoveWidgetToAbsolutePositionAlt(MusicWidget *, s16, s32, u16, u8);
+extern void MoveDisplayObjectTo(MusicWidget *, s16, s32, u16, u8);
 extern void RefreshArrangementBarImages(ArrangementScene *);
 extern void UpdateTempoIndexDigits(ArrangementScene *);
 extern void UpdatePlaybackTimeDigits(ArrangementScene *);
@@ -68,13 +67,13 @@ void RefreshSoundPatternView_021f4af8(ArrangementScene *scene, s32 optionChanged
             SetControlVisibility(&scene->widgetsCE94[9], 0);
             SetSpriteAnimationIndex(scene->songSettings[1].image, ANIM_OPTION_OFF);
             outgoing_0 = 4;
-            MoveWidgetToAbsolutePositionAlt(&scene->widgetsCE94[5], 0xa2, -0x15, 8, outgoing_0);
+            MoveDisplayObjectTo(&scene->widgetsCE94[5], 0xa2, -0x15, 8, outgoing_0);
         } else {
             SetControlVisibility(&scene->widgetsCE94[8], 0);
             SetControlVisibility(&scene->widgetsCE94[9], 1);
             SetSpriteAnimationIndex(scene->songSettings[1].image, ANIM_OPTION_ON);
             outgoing_0 = 4;
-            MoveWidgetToAbsolutePositionAlt(&scene->widgetsCE94[5], 0xa2, 0xb, 8, outgoing_0);
+            MoveDisplayObjectTo(&scene->widgetsCE94[5], 0xa2, 0xb, 8, outgoing_0);
         }
         scene->timing.option = GetShownSongOption(scene);
     }

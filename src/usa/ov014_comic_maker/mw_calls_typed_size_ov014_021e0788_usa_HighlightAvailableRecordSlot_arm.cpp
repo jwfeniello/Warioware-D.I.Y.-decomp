@@ -2,7 +2,7 @@
 #define IsComicPanelUsed target_021e2330
 #define SetControlVisibility target_0200ea20
 #define ChooseComicPanel target_021e1c78
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 /* NAMES END */
 #include "wwdiy/comic_home.h"
 typedef unsigned char u8;
@@ -10,7 +10,7 @@ extern "C" {
 extern u8 gComicWork[];
 extern int gComicSelectedPanel;
 int IsComicPanelUsed(ComicHome *, u8 *, int);
-void ChooseComicPanel(ComicHome *, int), MoveSpriteToObjectPos(MenuSprite *, MenuSprite *, int, int),
+void ChooseComicPanel(ComicHome *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
     SetControlVisibility(SceneList *, int);
 }
 #define ATTRIBUTES(sprite) ((ComicSpriteAttributes *)&(sprite)->attributes)
@@ -41,7 +41,7 @@ extern "C" void ov014_021e0788_usa_HighlightAvailableRecordSlot(ComicHome *home)
       break;
     }
   }
-  MoveSpriteToObjectPos(&home->panelSprites[COMIC_CURSOR], &home->panelSprites[gComicSelectedPanel], 8, 4);
+  MoveDisplayObjectToObject(&home->panelSprites[COMIC_CURSOR], &home->panelSprites[gComicSelectedPanel], 8, 4);
   home->tabGroup.flags |= SCENE_CONTROL_LOCKED;
   SetControlVisibility(&home->panelButtonList, 0);
   SetControlVisibility(&home->copyList, 1);

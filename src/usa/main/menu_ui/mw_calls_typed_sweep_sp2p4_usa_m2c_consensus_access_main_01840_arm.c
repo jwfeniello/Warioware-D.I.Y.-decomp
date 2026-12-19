@@ -1,73 +1,75 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawMenuEntryBarChart main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls
+#define DrawCaseBack main_02041490_usa_m2c_consensus_access_sweep_sp2p4_calls
 #define gSaveManagerHigh target_021cad24
 #define gSaveManager target_021a2d24
 #define _s32_div_f target_020b3f68
 #define GetCaseDay target_02042d58
 #define CopyClampedBufferRange target_01ff8488
 #define SetControlVisibility target_0200ea20
-#define DrawDateTimeSprites target_020419f4
+#define DrawCaseDate target_020419f4
 #define LayoutCaseBack target_02042078
 #define DrawBarChart target_020427e8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/menu_ui.h"
+#include "wwdiy/save.h"
 
-extern M2C_UNK gSaveManagerHigh;
-extern s32 gSaveManager;
-s32 _s32_div_f();
-u16 GetCaseDay();
+extern SaveManagerHigh gSaveManagerHigh;
+extern SaveManager gSaveManager;
+int _s32_div_f();
+unsigned short GetCaseDay();
 void CopyClampedBufferRange();
 void SetControlVisibility();
-void DrawDateTimeSprites();
+void DrawCaseDate();
 void LayoutCaseBack();
 void DrawBarChart();
 
-void DrawMenuEntryBarChart(void *arg0, s32 *arg1, s32 *arg2, s32 arg3) {
-    s32 *var_r6;
-    s32 temp_r9;
-    s32 var_r1;
-    s32 var_r5;
-    u16 temp_r4;
-    void *temp_r0;
+/* SaveManager.loadIndex through gSaveManagerHigh. */
+#define SAVE_LOAD_INDEX (*(int *)&gSaveManagerHigh.pad28b14[0])
+#define CASE_NO_CHART (-1)         /* CreationCase.dateSource */
+#define DAYS_A_WEEK 7
+#define CHART_DAYS (CASE_CHART_BARS * DAYS_A_WEEK)
 
-    var_r6 = arg2;
-    var_r5 = arg3;
-    if (arg1 == NULL) {
+/* Draws the back of the case of creation `header`: the date it came to
+ * this save, the chart of its sales over the 12 weeks since then, and the
+ * marker (backSprite2AC) on this week's bar while those weeks last. The
+ * figures are those of slot `slot` of the save record `record` (null: the
+ * loaded save; -1: the creation loaded last). */
+void DrawCaseBack(CreationCase *box, CreationHeader *header, SaveRecord *record, int slot) {
+    SaveRecord *chartRecord;
+    int days;
+    int visible;
+    int chartSlot;
+    unsigned short day;
+    MenuSprite *marker;
+
+    chartRecord = record;
+    chartSlot = slot;
+    if (header == 0) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x1CC) != -1) {
-        if (var_r6 == NULL) {
-            var_r6 = &gSaveManager;
+    if (box->dateSource != CASE_NO_CHART) {
+        if (chartRecord == 0) {
+            chartRecord = &gSaveManager.record;
         }
-        if (var_r5 == -1) {
-            var_r5 = M2C_FIELD(&gSaveManagerHigh, s32 *, 0xB14);
+        if (chartSlot == -1) {
+            chartSlot = SAVE_LOAD_INDEX;
         }
-        temp_r4 = GetCaseDay(arg0, arg1, var_r6, var_r5);
-        temp_r0 = M2C_FIELD(arg0, void **, 0x2AC);
-        if (temp_r0 != NULL) {
-            temp_r9 = M2C_FIELD(var_r6, u16 *, 0x26) - temp_r4;
-            if ((temp_r9 > 0) && (temp_r9 < 0x54)) {
-                var_r1 = 1;
+        day = GetCaseDay(box, header, chartRecord, chartSlot);
+        marker = box->backSprite2AC;
+        if (marker != 0) {
+            days = chartRecord->saveDay - day;
+            if ((days > 0) && (days < CHART_DAYS)) {
+                visible = 1;
             } else {
-                var_r1 = 0;
+                visible = 0;
             }
-            SetControlVisibility(temp_r0, var_r1);
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2AC), s8 *, 0xBC) = (s8) _s32_div_f(temp_r9, 7);
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0x2AC), s16 *, 0x16) = 0xC0;
+            SetControlVisibility(marker, visible);
+            box->backSprite2AC->id = (signed char)_s32_div_f(days, DAYS_A_WEEK);
+            box->backSprite2AC->y = 0xC0;
         }
-        DrawDateTimeSprites(arg0, arg0 + 0x294, (s32) temp_r4, 0U, 0);
-        CopyClampedBufferRange(arg0 + 0x138, 0, M2C_FIELD(arg0, s32 *, 0x164), 0, M2C_FIELD(arg0, s32 *, 0x168));
-        DrawBarChart(arg0, (s32) arg1, var_r6, M2C_FIELD(arg0, s32 *, 0x1CC), var_r5);
+        DrawCaseDate(box, box->caseBackDateDigits, (int)day, 0U, 0);
+        CopyClampedBufferRange(&box->image138, 0, box->chartBackground.pixels, 0, box->chartBackground.size);
+        DrawBarChart(box, (int)header, chartRecord, box->dateSource, chartSlot);
     }
-    LayoutCaseBack(arg0);
+    LayoutCaseBack(box);
 }
-

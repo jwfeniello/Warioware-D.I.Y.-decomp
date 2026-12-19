@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyBackgroundArea ov015_021e16e8_usa_SampleRuleBackgroundPreview
 #define Get4bppTiledPixelAddress target_0200811c
-#define GetOffset100 target_02031490
+#define GetGameBackground target_02031490
 #define SetCanvasPixel target_01ff89bc
 /* NAMES END */
 #include "wwdiy/job_editor.h"
 typedef unsigned char u8;
 extern "C" {
-u8 *GetOffset100(u8 *game), *Get4bppTiledPixelAddress(u8 *pixels, int x, int y, int widthTiles);
+u8 *GetGameBackground(u8 *game), *Get4bppTiledPixelAddress(u8 *pixels, int x, int y, int widthTiles);
 void SetCanvasPixel(CanvasSurface *, int, int, u8);
 }
 /* The background is 192 x 128 pixels, 24 tiles wide, 4 bits a pixel. */
@@ -21,7 +21,7 @@ extern "C" void CopyBackgroundArea(
     JobEditor *editor, u8 *game, CanvasSurface *canvas, int x, int y, int width, int height, int step) {
   if (!step)
     return;
-  u8 *pixels = GetOffset100(game);
+  u8 *pixels = GetGameBackground(game);
   if (!pixels)
     return;
   int left = canvas->clipLeft, top = canvas->clipTop;

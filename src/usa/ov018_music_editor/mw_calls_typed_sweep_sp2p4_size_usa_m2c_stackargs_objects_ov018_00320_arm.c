@@ -1,21 +1,22 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ShowSongGeneratorOptionPrompt1 ov018_021f8d38_usa_m2c_stackargs_objects_sweep_sp2p4_args_s
-#define ShowSongGeneratorOptionPrompt2 ov018_021f8fe4_usa_m2c_stackargs_objects_sweep_sp2p4_args_s
-#define ShowSongGeneratorOptionPrompt3 ov018_021f92bc_usa_m2c_stackargs_objects_sweep_sp2p4_both_s
+#define ShowSongGeneratorMoodQuestion ov018_021f8d38_usa_m2c_stackargs_objects_sweep_sp2p4_args_s
+#define ShowSongGeneratorStyleQuestion ov018_021f8fe4_usa_m2c_stackargs_objects_sweep_sp2p4_args_s
+#define ShowSongGeneratorWorkPage ov018_021f92bc_usa_m2c_stackargs_objects_sweep_sp2p4_both_s
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
-#define gNoCallback target_020bfc00
-#define SetPromptLayout target_02038880
+#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoIMenuBase target_020c165c
 #define gMessageBank target_021a2760
 #define DynamicCast target_020b6384
 #define GetMessageString target_0200c3cc
-#define ShowPromptPairAlt target_0203822c
+#define SetPromptLayout target_02038880
 #define HideSoundOptionControls target_021f99f8
-#define EnableButtonAndRefresh target_0200e47c
+#define gNoCallback target_020bfc00
+#define ShowPromptPairAlt target_0203822c
+#define JumpObjectMotionToStart target_0200e47c
 #define StartMotionDelay target_0200f274
 #define SetWidgetListVisibility target_020116a4
-#define UpdateEditorAnimationE8 target_02011910
+#define RestartSpriteImageAnimation target_02011910
 #define ShowPromptPlain target_020386ec
 /* NAMES END */
 typedef unsigned int u32;
@@ -23,7 +24,6 @@ typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 #define NULL 0
 
@@ -32,77 +32,40 @@ extern MusicCallback target_0220c3dc[]; /* callback table of the panel */
 extern MusicCallback target_0220c45c;
 extern MusicCallback target_0220c474;
 extern MusicCallback target_0220c4cc;
-extern s32 target_020c0544;
-extern s32 target_020c165c;
+extern s32 gTypeInfoCDisplayObject;
+extern s32 gTypeInfoIMenuBase;
 extern s32 gMessageBank;
 s32 DynamicCast();
 s8 * GetMessageString();
-void EnableButtonAndRefresh();
+void JumpObjectMotionToStart();
 void SetControlVisibility();
 void StartMotionDelay();
 void SetWidgetListVisibility();
-void UpdateEditorAnimationE8();
+void RestartSpriteImageAnimation();
 void SetEntryAnimation();
 void ShowPromptPairAlt();
 void ShowPromptPlain();
 void SetPromptLayout();
 void HideSoundOptionControls();
 
-/* The three option prompts below pass SetPromptLayout's stack
- * arguments through the outgoing_N locals, named after their stack offsets,
- * and also store the 8-byte callbacks given to
- * ShowPromptPairAlt into them one word at a time: that is
- * the shape the retail code compiles from. */
-
-/* Shows the generator's first option prompt (message messageBase + 1):
+/* Shows the generator's first question, "What kind of mood are you going
+ * for?" (message messageBase + 1 = 0x120003):
  * hides the option controls, lays out the prompt in the parent window, shows
  * the list at 0x9E4 and the first four widgets at 0x2C4C with animations
  * from animBase. Does nothing past the hiding when the parent is not of the
  * class at 020c165c. */
-void ShowSongGeneratorOptionPrompt1(SongGeneratorPanel *panel) {
-    s16 outgoing_30;
-    s32 outgoing_2c;
-    s32 outgoing_28;
-    s32 outgoing_24;
-    s32 outgoing_20;
-    s32 outgoing_1c;
-    s32 outgoing_18;
-    void *outgoing_14;
-    u16 outgoing_10;
-    u16 outgoing_c;
-    s16 outgoing_8;
-    s16 outgoing_4;
-    u16 outgoing_0;
+void ShowSongGeneratorMoodQuestion(SongGeneratorPanel *panel) {
     s32 *window;
     s8 *message;
 
     window = panel->parent;
     if (window != NULL) {
-        window = (s32 *) DynamicCast(window, &target_020c0544, &target_020c165c, -1);
+        window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
     HideSoundOptionControls(panel);
     if (window != NULL) {
         message = GetMessageString(&gMessageBank, panel->messageBase + 1);
-        outgoing_0 = 0x15;
-        outgoing_4 = 4;
-        outgoing_8 = 2;
-        outgoing_c = 0x18;
-        outgoing_10 = 4;
-        outgoing_14 = panel->promptE8;
-        outgoing_18 = message;
-        outgoing_1c = (s32) panel->promptE2;
-        outgoing_20 = 6;
-        outgoing_24 = 1;
-        outgoing_28 = 6;
-        outgoing_2c = 0xB;
-        outgoing_30 = 0xC;
-        SetPromptLayout(window, 1, 0, 0x1EU, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14, outgoing_18, outgoing_1c, outgoing_20, outgoing_24, outgoing_28, outgoing_2c, outgoing_30);
-        outgoing_0 = target_0220c3dc[0x60 / 8].word[0];
-        outgoing_4 = target_0220c3dc[0x60 / 8].word[1];
-        outgoing_8 = target_0220c3dc[0xA0 / 8].word[0];
-        outgoing_c = target_0220c3dc[0xA0 / 8].word[1];
-        outgoing_10 = gNoCallback.word[0];
-        outgoing_14 = gNoCallback.word[1];
+        SetPromptLayout(window, 1, 0, 0x1EU, 0x15, 4, 2, 0x18, 4, panel->promptE8, message, (s32) panel->promptE2, 6, 1, 6, 0xB, 0xC);
         ShowPromptPairAlt(window, (s32) panel->prompt, target_0220c4cc, target_0220c3dc[0x60 / 8], target_0220c3dc[0xA0 / 8], gNoCallback);
         SetControlVisibility(&panel->levelPrompt, 1);
         SetControlVisibility(&panel->summaryList, 1);
@@ -119,53 +82,22 @@ void ShowSongGeneratorOptionPrompt1(SongGeneratorPanel *panel) {
     }
 }
 
-/* The second option prompt (message messageBase + 2): as the first, with
+/* The second question, "What style of music do you like?" (message
+ * messageBase + 2): as the first, with
  * the list at 0x135C and five widgets at 0x2C4C, the fifth animated by
  * level. */
-void ShowSongGeneratorOptionPrompt2(SongGeneratorPanel *panel) {
-    s16 outgoing_30;
-    s32 outgoing_2c;
-    s32 outgoing_28;
-    s32 outgoing_24;
-    s32 outgoing_20;
-    s32 outgoing_1c;
-    s32 outgoing_18;
-    void *outgoing_14;
-    u16 outgoing_10;
-    u16 outgoing_c;
-    s16 outgoing_8;
-    s16 outgoing_4;
-    u16 outgoing_0;
+void ShowSongGeneratorStyleQuestion(SongGeneratorPanel *panel) {
     s32 *window;
     s8 *message;
 
     window = panel->parent;
     if (window != NULL) {
-        window = (s32 *) DynamicCast(window, &target_020c0544, &target_020c165c, -1);
+        window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
     HideSoundOptionControls(panel);
     if (window != NULL) {
         message = GetMessageString(&gMessageBank, panel->messageBase + 2);
-        outgoing_0 = 0x15;
-        outgoing_4 = 4;
-        outgoing_8 = 2;
-        outgoing_c = 0x18;
-        outgoing_10 = 4;
-        outgoing_14 = panel->promptE8;
-        outgoing_18 = message;
-        outgoing_1c = (s32) panel->promptE2;
-        outgoing_20 = 6;
-        outgoing_24 = 1;
-        outgoing_28 = 6;
-        outgoing_2c = 0xB;
-        outgoing_30 = 0xC;
-        SetPromptLayout(window, 1, 0, 0x1EU, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14, outgoing_18, outgoing_1c, outgoing_20, outgoing_24, outgoing_28, outgoing_2c, outgoing_30);
-        outgoing_0 = target_0220c3dc[0x90 / 8].word[0];
-        outgoing_4 = target_0220c3dc[0x90 / 8].word[1];
-        outgoing_8 = target_0220c3dc[0x88 / 8].word[0];
-        outgoing_c = target_0220c3dc[0x88 / 8].word[1];
-        outgoing_10 = gNoCallback.word[0];
-        outgoing_14 = gNoCallback.word[1];
+        SetPromptLayout(window, 1, 0, 0x1EU, 0x15, 4, 2, 0x18, 4, panel->promptE8, message, (s32) panel->promptE2, 6, 1, 6, 0xB, 0xC);
         ShowPromptPairAlt(window, (s32) panel->prompt, target_0220c474, target_0220c3dc[0x90 / 8], target_0220c3dc[0x88 / 8], gNoCallback);
         SetControlVisibility(&panel->stylePrompt, 1);
         SetControlVisibility(&panel->summaryList, 1);
@@ -183,59 +115,34 @@ void ShowSongGeneratorOptionPrompt2(SongGeneratorPanel *panel) {
     }
 }
 
-/* The third option prompt (message messageBase + 3), with the list at
+/* The page shown while it works, "Shh! The maestro is composing!" (message
+ * messageBase + 3), with the list at
  * 0x2124. When the step value is 0 (random choices) it also shows
  * widgets21FC[1] and [2], the latter animated by level, and sets the
  * callbacks; otherwise it shows widgets21FC[0] and restarts the list's
  * animation. */
-void ShowSongGeneratorOptionPrompt3(SongGeneratorPanel *panel) {
-    s16 outgoing_30;
-    s32 outgoing_2c;
-    s32 outgoing_28;
-    s32 outgoing_24;
-    s32 outgoing_20;
-    s32 outgoing_1c;
-    s32 outgoing_18;
-    void *outgoing_14;
-    u16 outgoing_10;
-    u16 outgoing_c;
-    s16 outgoing_8;
-    s16 outgoing_4;
-    u16 outgoing_0;
+void ShowSongGeneratorWorkPage(SongGeneratorPanel *panel) {
     s32 *window;
     s8 *message;
 
     window = panel->parent;
     if (window != NULL) {
-        window = (s32 *) DynamicCast(window, &target_020c0544, &target_020c165c, -1);
+        window = (s32 *) DynamicCast(window, &gTypeInfoCDisplayObject, &gTypeInfoIMenuBase, -1);
     }
     HideSoundOptionControls(panel);
     if (window != NULL) {
         message = GetMessageString(&gMessageBank, panel->messageBase + 3);
-        outgoing_0 = 0xC;
-        outgoing_4 = 0xA;
-        outgoing_8 = 8;
-        outgoing_c = 0xC;
-        outgoing_10 = 6;
-        outgoing_14 = panel->promptE8;
-        outgoing_18 = message;
-        outgoing_1c = (s32) panel->promptE2;
-        outgoing_20 = 0;
-        outgoing_24 = 1;
-        outgoing_28 = 2;
-        outgoing_2c = 0xB;
-        outgoing_30 = 0xC;
-        SetPromptLayout(window, 8, 6, 0x10U, outgoing_0, outgoing_4, outgoing_8, outgoing_c, outgoing_10, outgoing_14, outgoing_18, outgoing_1c, outgoing_20, outgoing_24, outgoing_28, outgoing_2c, outgoing_30);
+        SetPromptLayout(window, 8, 6, 0x10U, 0xC, 0xA, 8, 0xC, 6, panel->promptE8, message, (s32) panel->promptE2, 0, 1, 2, 0xB, 0xC);
         ShowPromptPlain(window, panel->prompt, target_0220c45c);
         SetControlVisibility(&panel->list2124, 1);
         SetWidgetListVisibility(&panel->list2124, 0);
         if (panel->randomOptions[2].value == 0) {
             SetControlVisibility(&panel->widgets21FC[1], 1);
-            UpdateEditorAnimationE8(&panel->widgets21FC[1]);
+            RestartSpriteImageAnimation(&panel->widgets21FC[1]);
             panel->widgets21FC[1].imageF4 = 0;
             SetControlVisibility(&panel->widgets21FC[2], 1);
             SetEntryAnimation(&panel->widgets21FC[2], 0, panel->animBase + panel->level);
-            EnableButtonAndRefresh(&panel->widgets21FC[2]);
+            JumpObjectMotionToStart(&panel->widgets21FC[2]);
             panel->widgets21FC[2].callback = target_0220c3dc[0x38 / 8];
             panel->list2124.callback5C = target_0220c3dc[0x70 / 8];
             return;

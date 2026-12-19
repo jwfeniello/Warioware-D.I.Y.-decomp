@@ -3,7 +3,7 @@
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
 #define GetMessageString target_0200c3cc
@@ -16,7 +16,7 @@ extern "C" {
 extern MemberCallbackRecord gNoCallback;
 extern int gShopSlot;
 extern u8 gMessageBank[];
-void SetControlVisibility(MenuSprite *, int), MoveControlToControl(MenuSprite *, MenuSprite *),
+void SetControlVisibility(MenuSprite *, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
     SizePromptToText(ShopScene *, BgLayer *, int, int, int, int, int, int),
     ShowPromptSingleA(ShopScene *, MemberCallbackRecord, MemberCallbackRecord);
 int GetMessageString(u8 *, int);
@@ -32,7 +32,7 @@ extern "C" void AnnounceStageThemes(ShopScene *scene, SceneWidget *widget) {
   *(MemberCallbackRecord *)&widget->callbackA4 = gNoCallback;
   *(MemberCallbackRecord *)&widget->done = gNoCallback;
   SetControlVisibility(&scene->stageTiles[22], 1);
-  MoveControlToControl(&scene->stageTiles[22], &scene->stageTiles[gShopSlot]);
+  PlaceDisplayObjectAt(&scene->stageTiles[22], &scene->stageTiles[gShopSlot]);
   SizePromptToText(scene, &scene->windowTilemap,
                    GetMessageString(gMessageBank, SHOP_MSG_THEMES_UNLOCKED), 0x300, 1,
                    MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, 20);

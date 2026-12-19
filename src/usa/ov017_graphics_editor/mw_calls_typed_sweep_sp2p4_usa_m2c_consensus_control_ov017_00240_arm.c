@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetCanvasClearColor ov017_021f5de8_usa_m2c_consensus_control_sweep_sp2p4_default_last_4
 #define gGraphicsEditTarget target_021a2c94

@@ -1,14 +1,13 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructStudioScene ov003_021de4e0_usa_m2c_sweep_sp2p4_byte
 #define ShowStudioOptionMessage ov003_021df3c0_usa_m2c_sweep_sp2p4_byte
 #define SetMessageWindowText target_02043ae4
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructArrayElements target_020b5f70
 #define ConstructSpriteB target_02011758
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructTask target_0200138c
 #define ConstructDisplayFade target_02011f90
 #define ConstructSceneBase target_02035084
@@ -17,14 +16,14 @@
 #include "wwdiy/diy_studio.h"
 
 void ConstructTask(void *handle);
-void ConstructMenuControlBaseB(SceneList *list);
+void ConstructDisplayContainerB(SceneList *list);
 void ConstructDisplayFade(SceneFade *fade);
 void ConstructSceneBase(void *scene, void *vtables);
 void SetMessageWindowText(unsigned char *window, int text);
 void ConstructMask(MenuMask *window);
 void ConstructArrayElements(void *array, int count, int size, void *constructor, void *destructor);
 extern int ConstructSpriteB;
-extern int DestructWidget_02012898;
+extern int DestructSprite;
 extern int gMessageBank;
 /* The vtables: see DestructCalendarScene. */
 extern int target_021dfa6c;
@@ -42,16 +41,16 @@ void *ConstructStudioScene(DiyStudio *studio) {
     *(int **)&studio->base.vtable = &target_021dfbbc;
     *(int **)&studio->virtualBaseVtable = &target_021dfc8c;
     *(int **)&studio->base.control.vtable = &target_021dfc1c;
-    ConstructMenuControlBaseB(&studio->buttonList);
-    ConstructArrayElements(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), &ConstructSpriteB, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(&studio->infoList);
-    ConstructArrayElements(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), &ConstructSpriteB, &DestructWidget_02012898);
+    ConstructDisplayContainerB(&studio->buttonList);
+    ConstructArrayElements(studio->buttons, STUDIO_BUTTONS, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&studio->infoList);
+    ConstructArrayElements(studio->infoSprites, STUDIO_INFO_SPRITES, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayFade(&studio->fade);
     ConstructMask(&studio->speech);
     studio->sprites.files[0] = 0;
     studio->sprites.files[1] = 0;
-    studio->sprites.palette = 0;
-    studio->sprites.characters = 0;
+    studio->sprites.cells = 0;
+    studio->sprites.animations = 0;
     studio->makingUnlocked = 1;
     return studio;
 }

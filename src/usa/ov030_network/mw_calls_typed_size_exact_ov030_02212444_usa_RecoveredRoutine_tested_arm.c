@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RecoveredRoutine_02212444 ov030_02212444_usa_RecoveredRoutine
 #define Strlen_020ab40c target_020ab40c

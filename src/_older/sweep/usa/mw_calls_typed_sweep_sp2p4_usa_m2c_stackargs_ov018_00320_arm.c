@@ -4,8 +4,8 @@
 #define gRandom target_01ffe200
 #define NextMicrogameRandomValue target_01ff8024
 #define LinkCastChildToSelfAndResetPos target_021f8604
-#define ShowSongGeneratorOptionPrompt1 target_021f8d38
-#define ShowSongGeneratorOptionPrompt3 target_021f92bc
+#define ShowSongGeneratorMoodQuestion target_021f8d38
+#define ShowSongGeneratorWorkPage target_021f92bc
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -23,8 +23,8 @@ extern u64 target_020b4174_pair();
 extern s32 gRandom; /* random number state */
 s32 NextMicrogameRandomValue(void *);
 void LinkCastChildToSelfAndResetPos(SongGeneratorPanel *);
-void ShowSongGeneratorOptionPrompt1(SongGeneratorPanel *);
-void ShowSongGeneratorOptionPrompt3(SongGeneratorPanel *);
+void ShowSongGeneratorMoodQuestion(SongGeneratorPanel *);
+void ShowSongGeneratorWorkPage(SongGeneratorPanel *);
 
 /* Advances the generator by the value of option widget randomOptions[2]: 0
  * picks random choices (style 0-5, level 0-2) and shows the third
@@ -38,10 +38,10 @@ void UpdateSongGeneratorState(SongGeneratorPanel *panel) {
     case 0:
         panel->style = (s8) REMAINDER(NextMicrogameRandomValue(&gRandom), 6);
         panel->level = (s8) REMAINDER(NextMicrogameRandomValue(&gRandom), 3);
-        ShowSongGeneratorOptionPrompt3(panel);
+        ShowSongGeneratorWorkPage(panel);
         return;
     case 1:
-        ShowSongGeneratorOptionPrompt1(panel);
+        ShowSongGeneratorMoodQuestion(panel);
         return;
     default:
         LinkCastChildToSelfAndResetPos(panel);

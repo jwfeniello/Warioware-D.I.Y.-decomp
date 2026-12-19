@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginTransferPromptTransitionStep ov005_021ee2c4_usa_stack_layout
 #define ReplaceTransferPromptCallback target_021fc664_a2444853730

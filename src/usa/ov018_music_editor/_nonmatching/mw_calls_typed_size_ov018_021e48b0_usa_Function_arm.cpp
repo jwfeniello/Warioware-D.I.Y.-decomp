@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define ApplyNoteEditorTool ov018_021e48b0_usa_Function
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
 #define GetDisplayChild target_0201168c
@@ -154,7 +155,7 @@ struct Self {
  * If `mode` is 3 it also resets tempo timing and master volume. Entries 2
  * and 3 then set up their own controls; any other entry is stored in
  * lastChoice. */
-extern "C" void ov018_021e48b0_usa_Function(Self *self)
+extern "C" void ApplyNoteEditorTool(Self *self)
 {
     s32 entry;
     s16 choice;

@@ -1,47 +1,56 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearPointerVector main_0201139c_usa_m2c
 #define ConstructSpriteEx2 main_020119c8_usa_m2c
-#define UpdateEditorAnimationE8 main_02011910_usa_m2c
+#define RestartSpriteImageAnimation main_02011910_usa_m2c
 #define ConstructSprite target_02011718
 #define ResetNodeAndUpdate target_02089b3c
 #define MemClear target_020b68d0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
 
- ConstructSprite();
- ResetNodeAndUpdate();
- MemClear();
-extern M2C_UNK target_020c076c;
+void ConstructSprite();
+void ResetNodeAndUpdate();                 /* starts a NitroSystem animation over */
+void MemClear();                           /* on a byte of the stack: left by inlined library helpers */
+extern int target_020c076c;                /* CSpriteEx2's vtable */
 
-void ClearPointerVector(void *arg0) {
-    M2C_UNK sp0;
-    s32 temp_r4;
+/* Removes all elements of a child list; the storage stays. */
+void ClearPointerVector(DisplayChildVector *vector) {
+    int tag;
+    int size;
 
-    temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-    MemClear(&sp0, 1);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - temp_r4);
+    size = vector->size;
+    MemClear(&tag, 1);
+    vector->size = vector->size - size;
 }
 
-void * ConstructSpriteEx2(void *arg0) {
-    ConstructSprite();
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c076c;
-    M2C_FIELD(arg0, s32 *, 0x170) = 0;
-    M2C_FIELD(arg0, s32 *, 0x174) = 0;
-    M2C_FIELD(arg0, s32 *, 0x178) = 0;
-    M2C_FIELD(arg0, s32 *, 0x17C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x180) = 0;
-    M2C_FIELD(arg0, s32 *, 0x184) = 0;
-    M2C_FIELD(arg0, s32 *, 0x188) = 0;
-    M2C_FIELD(arg0, u8 *, 0xDF) = (u8) ((M2C_FIELD(arg0, u8 *, 0xDF) & ~1) | 1);
-    return arg0;
+/* CSpriteEx2: a CSprite with seven more words; AdvanceWidgetMotion, its TICK,
+ * uses them. */
+typedef struct DisplaySpriteEx2 {
+    DisplaySpriteControl sprite;
+    int values[7];                         /* 0x170 */
+} DisplaySpriteEx2;
+
+/* SpriteImage.affine (wwdiy/widget.h), in its byte 0x17: draw the image with
+ * its scale and rotation. */
+#define IMAGE_FLAGS(sprite) ((sprite)->image[0x17])
+#define IMAGE_AFFINE 1
+
+/* CSpriteEx2's constructor. */
+DisplaySpriteEx2 *ConstructSpriteEx2(DisplaySpriteEx2 *object) {
+    ConstructSprite();                     /* (object), still in its register */
+    *(int **)object = &target_020c076c;
+    object->values[0] = 0;
+    object->values[1] = 0;
+    object->values[2] = 0;
+    object->values[3] = 0;
+    object->values[4] = 0;
+    object->values[5] = 0;
+    object->values[6] = 0;
+    IMAGE_FLAGS(&object->sprite) = (IMAGE_FLAGS(&object->sprite) & ~IMAGE_AFFINE) | IMAGE_AFFINE;
+    return object;
 }
 
-void UpdateEditorAnimationE8(s32 arg0) {
-    ResetNodeAndUpdate(arg0 + 0xE8);
+/* Starts a sprite's animation over. */
+void RestartSpriteImageAnimation(DisplaySpriteControl *sprite) {
+    ResetNodeAndUpdate(sprite->frameTimer);
 }
-

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshArrangementBarControls_021f3af0 ov018_021f3af0_usa_display_update
 #define SetControlVisibility target_0200ea20

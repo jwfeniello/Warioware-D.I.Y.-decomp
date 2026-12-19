@@ -9,9 +9,9 @@
 #define CountArtBlocks target_02031200
 #define GetObjectArtFrameCount target_02031458
 #define SetEntryAnimation target_02011960
-#define SetControlPositionAndRefresh target_0200ef44
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SeekControlAnimationToEnd target_0200e360
+#define PlaceDisplayObject target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
+#define JumpObjectMotionToEnd target_0200e360
 /* NAMES END */
 typedef unsigned char u8;
 typedef int s32;
@@ -28,9 +28,9 @@ s32 GetObjectArtFrameCount(s32 *game, s32 *object, s32 animation);
 void SetEntryAnimation(void *widget, int frame, int animation);
 void SetControlVisibility(void *widget, int on);
 void SetSpriteAnimationIndex(void *image, s16 animation);
-void SetControlPositionAndRefresh(void *list, int x, int y);
-void MoveWidgetToAbsolutePositionAlt(void *list, int x, int y, int a, int b);
-void SeekControlAnimationToEnd(void *list);
+void PlaceDisplayObject(void *list, int x, int y);
+void MoveDisplayObjectTo(void *list, int x, int y, int a, int b);
+void JumpObjectMotionToEnd(void *list);
 void PlayMotionWithCallback(void *list, int slot, GraphicsCallback callback);
 }
 
@@ -91,9 +91,9 @@ extern "C" void UpdateAnimationCostDisplay(GraphicsObjectMenu *menu, int y, int 
         SetControlVisibility(&menu->costWidgets[3], tiles >= 100);
     }
     if (place != 0) {
-        SetControlPositionAndRefresh(&menu->costList, 0, y);
-        MoveWidgetToAbsolutePositionAlt(&menu->costList, COUNTER_X, y, 8, 4);
-        SeekControlAnimationToEnd(&menu->costList);
+        PlaceDisplayObject(&menu->costList, 0, y);
+        MoveDisplayObjectTo(&menu->costList, COUNTER_X, y, 8, 4);
+        JumpObjectMotionToEnd(&menu->costList);
     }
     PlayMotionWithCallback(&menu->costList, slot, gNoCallback);
 }

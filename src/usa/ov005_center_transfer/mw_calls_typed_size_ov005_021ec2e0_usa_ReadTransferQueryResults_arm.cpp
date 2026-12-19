@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReadTransferQueryResults ov005_021ec2e0_usa_ReadTransferQueryResults
 #define strcmp target_020ab570
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define IsCreationHeaderChecksumValid target_0202d95c
 #define MemCopyAsm target_020956d8
 #define ConfigureTransferPrompt target_021fff34
@@ -39,7 +39,7 @@ extern u8 *target_021a2b90;
 extern u8 target_02203b20[], target_02203b28[], target_02203b38[],
     target_02203b44[], target_02203b68[], target_02203b50[], target_02203b8c[],
     target_02203be0[], target_02203b9c[];
-int strcmp(u8 *, u8 *), IsValidArchiveHeader(u8 *),
+int strcmp(u8 *, u8 *), IsCreationHeaderValid(u8 *),
     IsCreationHeaderChecksumValid(u8 *, u8 *);
 void MemCopyAsm(u8 *, u8 *, int);
 }
@@ -81,7 +81,7 @@ ReadTransferQueryResults(int count, Field **rows, u8 *s) {
         *(int *)(target + 24) = row[j].number;
     }
     u8 *data = target_021a2b90 + 0x964 + a * 512 + b * 256;
-    if (!IsValidArchiveHeader(data) || !IsCreationHeaderChecksumValid(data, s + 0x4ba80))
+    if (!IsCreationHeaderValid(data) || !IsCreationHeaderChecksumValid(data, s + 0x4ba80))
       *(int *)(target + 8) = 0;
   }
 }

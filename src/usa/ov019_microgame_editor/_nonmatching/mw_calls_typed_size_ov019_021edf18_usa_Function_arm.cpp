@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define StepBackEditorRuleWizard ov019_021edf18_usa_Function
 #define OpenEditorRowChoice target_021feafc
 #define LoadEditorChoiceGrid target_021fe0d0
 #define OpenEditorObjectChoice target_021ffe5c
@@ -7,7 +8,7 @@
 #define OpenEditorSetupConfirmation target_02202038
 #define LoadEditorRegionBounds target_02201284
 #define SetMotionReverse target_0200ee2c
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define LoadEditorRecordControls target_021fdb88
 #define OpenEditorListPanel target_021fde10
 #define OpenEditorSpeedChoice target_02201d1c
@@ -24,15 +25,15 @@
 #define gSound target_020ca010
 #define gSaveManagerHigh target_021cad24
 #define SetEditorPanelInputDisabled target_021e31d0
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define StopSoundHandle_02005be0 target_02005be0
 #define NNS_SndPlayerSetVolume target_0208c368
-#define SeekControlAnimationToEnd target_0200e360
-#define CheckFileExistsWhenIdle target_0200604c
+#define JumpObjectMotionToEnd target_0200e360
+#define LoadScreenSoundGroup target_0200604c
 #define AdvanceSequenceCounter target_02001c50
-#define IsSceneEnabled target_02039dbc
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlaySoundIfEnabled target_02005b84
-#define SelectFirstEditorTab target_021e8274
+#define SelectEditorStageTab target_021e8274
 #define ReturnMessageBar target_02039864
 #define LoadEditorPanelTiles3480 target_021f7684
 #define ClampUnsigned_021e389c target_021e389c
@@ -55,19 +56,19 @@ extern u8 gSound[];
 extern u8 gSaveManagerHigh[];
 void SetEditorPanelInputDisabled(u8 *, int);
 void SetControlVisibility(u8 *, int);
-void SetControlPositionAndRefresh(u8 *, int, int);
+void PlaceDisplayObject(u8 *, int, int);
 void StopSoundHandle_02005be0(u8 *, int);
 void NNS_SndPlayerSetVolume(u8 *, int);
 void SetMotionReverse(u8 *, int);
-void SeekControlAnimationToEnd(u8 *);
-void CheckFileExistsWhenIdle(u8 *, int);
+void JumpObjectMotionToEnd(u8 *);
+void LoadScreenSoundGroup(u8 *, int);
 void AdvanceSequenceCounter(u8 *, int);
 void RefreshEditorObjectToolbar(u8 *, int, int, int);
-int IsSceneEnabled(void);
+int IsSaveFlag2ClearOrEditLocked(void);
 void PlaySoundIfEnabled(u8 *, int);
-void SelectFirstEditorTab(u8 *, int);
+void SelectEditorStageTab(u8 *, int);
 void ReturnMessageBar(u8 *);
-void CloseControlIfOpen(u8 *);
+void JumpObjectMotionForward(u8 *);
 void ResetAnimationIfActive(u8 *);
 void LoadEditorRecordControls(u8 *, int);
 void OpenEditorArtChoice(u8 *, int);
@@ -117,18 +118,18 @@ void OpenWinConditionGroupList(u8 *, int);
 #define GLOBAL (*(u32 *)(gSaveManagerHigh + 0xb2c))
 #define SOUND(id)                                                              \
   do {                                                                         \
-    if (IsSceneEnabled())                                                     \
+    if (IsSaveFlag2ClearOrEditLocked())                                                     \
       PlaySoundIfEnabled(self + 0x29e8, id);                                      \
   } while (0)
 
-extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
+extern "C" void StepBackEditorRuleWizard(u8 *self, u8 *obj) {
   if (STATE == 0x1d) {
     SetEditorPanelInputDisabled(self, 0);
   } else {
     COPY8(obj + 0x5c);
     COPY8(obj + 0xb4);
     SetControlVisibility(obj, 0);
-    SetControlPositionAndRefresh(obj, 0, 0);
+    PlaceDisplayObject(obj, 0, 0);
   }
   *(int *)(gScreens + 0x188) = 5;
   COPY8(self + 0xf3cc);
@@ -141,7 +142,7 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
     int s = STATE;
     if (s == 0x1c || s == 0xc || s == 0x3f || s == 0x44) {
       SetMotionReverse(self + 0x41c8, 0);
-      SeekControlAnimationToEnd(self + 0x41c8);
+      JumpObjectMotionToEnd(self + 0x41c8);
     }
   }
 
@@ -150,17 +151,17 @@ extern "C" void ov019_021edf18_usa_Function(u8 *self, u8 *obj) {
   case 1:
   case 0x40:
     if (STATE == 0x40)
-      CheckFileExistsWhenIdle(gSound, 0x1e);
+      LoadScreenSoundGroup(gSound, 0x1e);
     GO(0);
     RefreshEditorObjectToolbar(self, 1, 1, 0);
     SOUND(0x168);
-    SelectFirstEditorTab(self, 0);
+    SelectEditorStageTab(self, 0);
     ReturnMessageBar(self);
-    CloseControlIfOpen(self + 0x3a98);
-    CloseControlIfOpen(self + 0x2ac8);
+    JumpObjectMotionForward(self + 0x3a98);
+    JumpObjectMotionForward(self + 0x2ac8);
     SetMotionReverse(self + 0x2ac8, 1);
     ResetAnimationIfActive(self + 0x2ac8);
-    CloseControlIfOpen(self + 0x2c38);
+    JumpObjectMotionForward(self + 0x2c38);
     SetMotionReverse(self + 0x2c38, 1);
     ResetAnimationIfActive(self + 0x2c38);
     return;

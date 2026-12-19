@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StrToLongBase10 target_020ad0a4
 #define MemMove target_020a8c64
-#define GetArrayElement target_0204f808
+#define ArrayNth target_0204f808
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -20,7 +19,7 @@ extern M2C_UNK target_020c5a98;
 extern M2C_UNK target_020c5a9c;
 extern M2C_UNK target_020c5ab0;
 extern M2C_UNK target_021ccda4;
-extern s32 GetArrayElement();
+extern s32 ArrayNth();
 extern s32 target_0206abb8();
 extern s32 StrToLongBase10();
 
@@ -36,7 +35,7 @@ void main_0206acec_usa_context(s8 *arg0) {
     if (temp_r0 == -1) {
         return;
     }
-    M2C_FIELD((void *) GetArrayElement(M2C_FIELD(&target_021ccda4, s32 **, 0x14), temp_r0), s32 *, 8) = temp_r4;
+    M2C_FIELD((void *) ArrayNth(M2C_FIELD(&target_021ccda4, s32 **, 0x14), temp_r0), s32 *, 8) = temp_r4;
     if (temp_r4 > 0) {
         var_r1 = 1;
     } else {

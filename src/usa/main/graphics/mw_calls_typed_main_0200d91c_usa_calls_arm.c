@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMotionBob main_0200d91c_usa_calls
 #define PushAnimationKeyframe target_0200d7bc

@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressRecordStopButton ov007_021e0108_usa_m2c_sweep_sp2p4_byte
 #define PressRecordNextButton ov007_021e02dc_usa_m2c_sweep_sp2p4_byte
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StopRecordVoices target_021e2bb4
 #define PlaySoundEffect target_02005ba4
 #define InitTempoTiming target_020346e8
@@ -16,7 +15,7 @@ typedef unsigned char u8;
 
  PlaySoundEffect();
  InitTempoTiming();
- ActivateButtonAndPlaySound();
+ ShowButtonStateAndPlaySound();
  StopRecordVoices();
  StopRecordPlayback();
  PlayNextRecord();
@@ -24,7 +23,7 @@ typedef unsigned char u8;
 /* Press handler of the stop button: rewinds the record, ends a gap, stops
  * playback and the voices. */
 void PressRecordStopButton(RecordPlayer *player, RecordSprite *button) {
-    ActivateButtonAndPlaySound(player, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(player, button, 0, 1, 0);
     InitTempoTiming(&player->timing, 0);
     player->gapTime = 0;
     StopRecordPlayback(player);
@@ -34,7 +33,7 @@ void PressRecordStopButton(RecordPlayer *player, RecordSprite *button) {
 /* Press handler of the next button: stops the voices and goes to the next
  * record without a gap. */
 void PressRecordNextButton(RecordPlayer *player, RecordSprite *button) {
-    ActivateButtonAndPlaySound(player, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(player, button, 0, 1, 0);
     StopRecordVoices(player);
     PlayNextRecord(player);
     player->gapTime = 0;

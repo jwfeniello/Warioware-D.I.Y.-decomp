@@ -1,109 +1,121 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructOrbulonStage ov024_021e80a8_usa_m2c_consensus_sweep_sp2p4_byte
 #define ConstructSpriteB target_02011758
 #define ConstructArrayElements target_020b5f70
 #define ConstructTilemap target_02008c18
 #define DestructTilemap target_02008c44
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
 #define InitSoundHandle target_02005b54
-#define ConstructSceneBase_021e8080 target_021e8080
+#define ConstructActiveMessage target_021e8080
 #define ConstructTask target_0200138c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/orbulon_stage.h"
 
-extern M2C_UNK target_021f149c;
-extern M2C_UNK target_021f14fc;
-extern M2C_UNK target_021f15fc;
-extern s32 target_021f05ac;
-s32 DestructWidget_02012898(void *);
-void * DestructImageBuffer(void *);
-void * InitSoundHandle(void *);
-void * DestructTilemap(void *);
-void * ConstructSpriteB(void *);
-void * target_021de4e0(void *, M2C_UNK *);
-void * ConstructSceneBase_021e8080(void *);
+/* The vtables: the stage's, its control's and its virtual base's. */
+extern void *target_021f149c, *target_021f14fc, *target_021f15fc;
+extern void *target_021f05ac;  /* the table for the base class part (VTT) */
+#define ConstructPlayScene target_021de4e0
+
+int DestructSprite(void *);
+void *DestructImageBuffer(void *);
+void *InitSoundHandle(void *);
+void *DestructTilemap(void *);
+void *ConstructSpriteB(void *);
+void *ConstructPlayScene(void *, void *);
+void *ConstructActiveMessage(void *);  /* in fact a CActiveMessage, a text label */
 void ConstructImageBuffer(void *);
 void ConstructTask(void *);
 void ConstructTilemap(void *);
-void ConstructArrayElements(void *, s32, s32, void *, void *);
+void ConstructArrayElements(void *, int count, int size, void *construct, void *destruct);
 
-void * ConstructOrbulonStage(void *arg0) {
-    ConstructTask(((void *)arg0) + 0x46308);
-    target_021de4e0(arg0, &target_021f05ac);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_021f149c;
-    M2C_FIELD(arg0, M2C_UNK **, 0x46308) = &target_021f15fc;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_021f14fc;
-    ConstructImageBuffer(((void *)arg0) + 0x4232C);
-    ConstructArrayElements(((void *)arg0) + 0x42354, 0x33, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x42750, 0x27, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x42A5C, 8, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x42AFC, 9, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x42BB0, 2, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x42BD8, 8, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x42C78, 2, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructArrayElements(((void *)arg0) + 0x42CA0, 8, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructTilemap(((void *)arg0) + 0x42D40);
-    ConstructTilemap(((void *)arg0) + 0x42D54);
-    ConstructArrayElements(((void *)arg0) + 0x42D68, 3, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(((void *)arg0) + 0x431B8);
-    ConstructArrayElements(((void *)arg0) + 0x43328, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(((void *)arg0) + 0x43608);
-    ConstructSpriteB(((void *)arg0) + 0x43778);
-    ConstructArrayElements(((void *)arg0) + 0x438E8, 4, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(((void *)arg0) + 0x43EA8);
-    ConstructSpriteB(((void *)arg0) + 0x44018);
-    ConstructArrayElements(((void *)arg0) + 0x44188, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(((void *)arg0) + 0x44468);
-    ConstructSpriteB(((void *)arg0) + 0x445D8);
-    ConstructArrayElements(((void *)arg0) + 0x44768, 7, 0x28, ConstructImageBuffer, DestructImageBuffer);
-    ConstructTilemap(((void *)arg0) + 0x44880);
-    ConstructArrayElements(((void *)arg0) + 0x44894, 0xD, 0x14, ConstructTilemap, DestructTilemap);
-    ConstructSpriteB(((void *)arg0) + 0x44998);
-    ConstructSpriteB(((void *)arg0) + 0x44B08);
-    ConstructSpriteB(((void *)arg0) + 0x44C78);
-    ConstructSpriteB(((void *)arg0) + 0x44DE8);
-    ConstructArrayElements(((void *)arg0) + 0x44F58, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(((void *)arg0) + 0x45238);
-    ConstructSpriteB(((void *)arg0) + 0x453A8);
-    ConstructArrayElements(((void *)arg0) + 0x45518, 2, 0x170, ConstructSpriteB, DestructWidget_02012898);
-    ConstructSpriteB(((void *)arg0) + 0x457F8);
-    ConstructSpriteB(((void *)arg0) + 0x45968);
-    ConstructSceneBase_021e8080(((void *)arg0) + 0x45AD8);
-    ConstructSpriteB(((void *)arg0) + 0x45BCC);
-    ConstructSpriteB(((void *)arg0) + 0x45D3C);
-    ConstructSpriteB(((void *)arg0) + 0x45EAC);
-    ConstructSpriteB(((void *)arg0) + 0x4601C);
-    ConstructSpriteB(((void *)arg0) + 0x4618C);
-    InitSoundHandle(((void *)arg0) + 0x462FC);
-    M2C_FIELD(arg0, s32 *, 0x422EC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422F0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422F4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422F8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x422FC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42300) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42304) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42308) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4230C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42310) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42314) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42318) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4231C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42320) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42324) = 0;
-    M2C_FIELD(arg0, s32 *, 0x42328) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4475C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44760) = -1;
-    M2C_FIELD(arg0, s32 *, 0x44764) = -1;
-    M2C_FIELD(arg0, s8 *, 0x45BC0) = 0;
-    M2C_FIELD(arg0, s8 *, 0x45BC1) = 0;
-    return arg0;
+/* Orbulon's stage: the constructor. Constructs the play scene and the
+ * members; nothing is loaded yet (OrbulonStage_SetUp does). */
+void *ConstructOrbulonStage(OrbulonStage *stage) {
+    ConstructTask(&stage->virtualBase);
+    ConstructPlayScene(stage, &target_021f05ac);
+    stage->play.vtable = &target_021f149c;
+    stage->virtualBase = &target_021f15fc;
+    *(void **)stage->play.control = &target_021f14fc;
+    ConstructImageBuffer(&stage->blankTile);
+    ConstructArrayElements(stage->mainScreens, ORBULON_MAIN_SCREENS, sizeof(BgLayer),
+                           ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->subScreens, ORBULON_SUB_SCREENS, sizeof(BgLayer),
+                           ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->mainOpen, ORBULON_MAIN_OPEN_STEPS, sizeof(BgLayer),
+                           ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->subOpen, ORBULON_SUB_OPEN_STEPS, sizeof(BgLayer),
+                           ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->mainOpenRed, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
+                           ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->subOpenRed, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer),
+                           ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->mainOpenViolet, ORBULON_MAIN_OPEN_SKY_STEPS, sizeof(BgLayer),
+                           ConstructTilemap, DestructTilemap);
+    ConstructArrayElements(stage->subOpenViolet, ORBULON_SUB_OPEN_SKY_STEPS, sizeof(BgLayer),
+                           ConstructTilemap, DestructTilemap);
+    ConstructTilemap(&stage->newsMainScreen);
+    ConstructTilemap(&stage->newsSubScreen);
+    ConstructArrayElements(stage->heightDigits, STAGE_SCORE_DIGITS, sizeof(SceneSprite),
+                           ConstructSpriteB, DestructSprite);
+    ConstructSpriteB(&stage->rocket);
+    ConstructArrayElements(stage->loosePart, 2, sizeof(SceneSprite), ConstructSpriteB,
+                           DestructSprite);
+    ConstructSpriteB(&stage->live);
+    ConstructSpriteB(&stage->metres);
+    ConstructArrayElements(stage->boosters, 4, sizeof(SceneSprite), ConstructSpriteB,
+                           DestructSprite);
+    ConstructSpriteB(&stage->smokePuff);
+    ConstructSpriteB(&stage->burst);
+    ConstructArrayElements(stage->flames, 2, sizeof(SceneSprite), ConstructSpriteB,
+                           DestructSprite);
+    ConstructSpriteB(&stage->caption);
+    ConstructSpriteB(&stage->ticker);
+    ConstructArrayElements(stage->demoImages, ORBULON_DEMO_IMAGES, sizeof(CanvasSurface),
+                           ConstructImageBuffer, DestructImageBuffer);
+    ConstructTilemap(&stage->logoScreen);
+    ConstructArrayElements(stage->demoScreens, ORBULON_DEMO_SCREENS, sizeof(BgLayer),
+                           ConstructTilemap, DestructTilemap);
+    ConstructSpriteB(&stage->demoLive);
+    ConstructSpriteB(&stage->demoCloud);
+    ConstructSpriteB(&stage->reporter);
+    ConstructSpriteB(&stage->subtitleBand);
+    ConstructArrayElements(stage->demoRocket, 2, sizeof(SceneSprite), ConstructSpriteB,
+                           DestructSprite);
+    ConstructSpriteB(&stage->oinker);
+    ConstructSpriteB(&stage->demoSmoke);
+    ConstructArrayElements(stage->demoOrbulon, 2, sizeof(SceneSprite), ConstructSpriteB,
+                           DestructSprite);
+    ConstructSpriteB(&stage->liftoff);
+    ConstructSpriteB(&stage->demoPuff);
+    ConstructActiveMessage(&stage->subtitle);
+    ConstructSpriteB(&stage->newsTitle);
+    ConstructSpriteB(&stage->newsLine);
+    ConstructSpriteB(&stage->newsBand);
+    ConstructSpriteB(&stage->professor);
+    ConstructSpriteB(&stage->newsPicture);
+    InitSoundHandle(stage->sound);
+    stage->demoSprites.files[0] = 0;
+    stage->demoSprites.files[1] = 0;
+    stage->demoSprites.cells = 0;
+    stage->demoSprites.animations = 0;
+    stage->mainSprites.files[0] = 0;
+    stage->mainSprites.files[1] = 0;
+    stage->mainSprites.cells = 0;
+    stage->mainSprites.animations = 0;
+    stage->subSprites.files[0] = 0;
+    stage->subSprites.files[1] = 0;
+    stage->subSprites.cells = 0;
+    stage->subSprites.animations = 0;
+    stage->newsSprites.files[0] = 0;
+    stage->newsSprites.files[1] = 0;
+    stage->newsSprites.cells = 0;
+    stage->newsSprites.animations = 0;
+    stage->sky = ORBULON_SKY_BLUE;
+    stage->shownMainBg2 = ORBULON_NO_PICTURE;
+    stage->shownSubBg2 = ORBULON_NO_PICTURE;
+    stage->tilesLoaded = 0;
+    stage->paletteLoaded = 0;
+    return stage;
 }
-

@@ -1,12 +1,11 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectPrevAnimationFrameButton ov017_021eb478_usa_m2c_sweep_sp2p4_byte
 #define SelectNextAnimationFrameButton ov017_021eb574_usa_m2c_sweep_sp2p4_byte
 #define gGraphicsEditFrame target_021a2c88
 #define CopyCanvasLayerBuffer target_02012c1c
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define GetObjectArtFrameCount target_02031458
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define WrapValueToRange target_021e98b0
 #define CommitCanvasRectFill target_021f1d0c
@@ -24,9 +23,9 @@ typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
 
 void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *);
-void GetSpriteTileOffsetForEngine(GraphicsTileLayer *);
+void QueueTileLayerUpload(GraphicsTileLayer *);
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count of an animation */
-void ActivateButtonAndPlaySound(GraphicsEditor *, void *, s32, s32, s32);
+void ShowButtonStateAndPlaySound(GraphicsEditor *, void *, s32, s32, s32);
 void AnimatePromptTextFromTable(GraphicsEditor *, void *, u32, s32);
 void WrapValueToRange(s32 *, s32, s32);
 void CommitCanvasRectFill(GraphicsEditor *);
@@ -45,11 +44,11 @@ extern s32 gGraphicsEditAnimation; /* animation being edited */
  * onion skin of the previous frame. */
 
 void SelectPrevAnimationFrameButton(GraphicsEditor *editor, void *button) {
-    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
     AnimatePromptTextFromTable(editor, button, 0U, 0);
     CommitCanvasRectFill(editor);
     CopyCanvasLayerBuffer(&editor->subCanvas[gGraphicsEditFrame], &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
-    GetSpriteTileOffsetForEngine(&editor->subLayers[gGraphicsEditFrame]);
+    QueueTileLayerUpload(&editor->subLayers[gGraphicsEditFrame]);
     editor->canvasChanged = 1;
     gGraphicsEditFrame -= 1;
     WrapValueToRange(&gGraphicsEditFrame, 0, GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation) - 1);
@@ -60,11 +59,11 @@ void SelectPrevAnimationFrameButton(GraphicsEditor *editor, void *button) {
 
 /* The same one frame forward. */
 void SelectNextAnimationFrameButton(GraphicsEditor *editor, void *button) {
-    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
     AnimatePromptTextFromTable(editor, button, 0U, 0);
     CommitCanvasRectFill(editor);
     CopyCanvasLayerBuffer(&editor->subCanvas[gGraphicsEditFrame], &editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
-    GetSpriteTileOffsetForEngine(&editor->subLayers[gGraphicsEditFrame]);
+    QueueTileLayerUpload(&editor->subLayers[gGraphicsEditFrame]);
     editor->canvasChanged = 1;
     gGraphicsEditFrame += 1;
     WrapValueToRange(&gGraphicsEditFrame, 0, GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject, gGraphicsEditAnimation) - 1);

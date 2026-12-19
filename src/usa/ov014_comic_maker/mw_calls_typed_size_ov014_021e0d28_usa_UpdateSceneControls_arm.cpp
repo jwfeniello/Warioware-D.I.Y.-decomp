@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetMotionReverse target_0200ee2c
 #define StartMotionDelay target_0200f274
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/comic_home.h"
@@ -22,7 +22,7 @@ void StartMotionDelay(SceneList *, int);
  * "Import this panel?" when its animation ends (COMIC_CB_ASK_IMPORT). */
 extern "C" void ov014_021e0d28_usa_UpdateSceneControls(ComicHome *home,
                                                        MenuSprite *button) {
-  ActivateButtonAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
+  ShowButtonStateAndPlaySound(SCENE(home), SCENE(button), 0, 1, 0);
   *COMIC_WIDGET_ACTIVE_FLAGS(home) = (*COMIC_WIDGET_ACTIVE_FLAGS(home) & ~1);
   StartMotionDelay(&home->base.control, COMIC_CONTROL_FRAMES);
   {

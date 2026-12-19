@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawMakerGameThumbnails ov008_021e2c6c_usa_RenderRecordSlotPreviews
 #define gRandom target_01ffe200
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define NextMicrogameRandomValue target_01ff8024
-#define Alloc target_02002840
+#define OperatorNew target_02002840
 #define ConstructMicrogameRuntime_01ff9bc0 target_01ff9bc0
 #define ResetMicrogameRuntime target_01ff9ccc
 #define DecodeMicrogameRulesAndInitializeObjects target_01ff9e48
@@ -12,19 +12,19 @@
 #define DestructMicrogameRuntime target_01ff9ca0
 #define OperatorDelete_02002878 target_02002878
 #define SetTileLayer target_02016854
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gRandom[];
-int IsValidArchiveHeader(u8 *), NextMicrogameRandomValue(u8 *);
-u8 *Alloc(unsigned), *ConstructMicrogameRuntime_01ff9bc0(u8 *);
+int IsCreationHeaderValid(u8 *), NextMicrogameRandomValue(u8 *);
+u8 *OperatorNew(unsigned), *ConstructMicrogameRuntime_01ff9bc0(u8 *);
 void ResetMicrogameRuntime(u8 *, int), DecodeMicrogameRulesAndInitializeObjects(u8 *),
     InitCanvasSurface(CanvasSurface *, int, int),
     DrawMicrogameThumbnail(u8 *, CanvasSurface *, int, int, int), DestructMicrogameRuntime(u8 *),
     OperatorDelete_02002878(u8 *), SetTileLayer(MakerMaticPreview *, CanvasSurface *, int, int),
-    GetSpriteTileOffsetForEngine(MakerMaticPreview *);
+    QueueTileLayerUpload(MakerMaticPreview *);
 }
 /* The microgame runtime object (wwdiy/microgame.h); its first word is the
  * game it runs. */
@@ -45,8 +45,8 @@ extern "C" void DrawMakerGameThumbnails(MakerMatic *scene) {
     return;
   for (i = 0; i < MAKERMATIC_SLOTS; i++) {
     game = scene->slotData[i];
-    if (IsValidArchiveHeader(game)) {
-      runtime = Alloc(MICROGAME_RUNTIME_SIZE);
+    if (IsCreationHeaderValid(game)) {
+      runtime = OperatorNew(MICROGAME_RUNTIME_SIZE);
       if (runtime)
         runtime = ConstructMicrogameRuntime_01ff9bc0(runtime);
       ResetMicrogameRuntime(runtime, NextMicrogameRandomValue(gRandom));
@@ -63,5 +63,5 @@ extern "C" void DrawMakerGameThumbnails(MakerMatic *scene) {
   }
   SetTileLayer(&scene->preview, &scene->thumbnails[gMakerMaticSlot], MAKERMATIC_PREVIEW_MODE,
                   1);
-  GetSpriteTileOffsetForEngine(&scene->preview);
+  QueueTileLayerUpload(&scene->preview);
 }

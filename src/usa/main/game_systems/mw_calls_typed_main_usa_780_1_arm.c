@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define WriteTileRegionIfLoaded main_0203416c_usa_typed
-#define PopScriptCallStack main_0203502c_usa_typed
+#define LoadMicrogameDisplayBackground main_0203416c_usa_typed
+#define ReturnFromTutorialFile main_0203502c_usa_typed
 #define CopyTutorialCommand target_02034ca8
 #define WritePackedTileRegion target_01ff8bc4
 #define LoadTutorialFile target_02034a4c
@@ -12,7 +11,7 @@ extern int * CopyTutorialCommand();
 extern void WritePackedTileRegion();
 extern void LoadTutorialFile();
 
-void  WriteTileRegionIfLoaded(void *a1)
+void  LoadMicrogameDisplayBackground(void *a1)
 {
   int v1; 
 
@@ -21,7 +20,7 @@ void  WriteTileRegionIfLoaded(void *a1)
     WritePackedTileRegion((char *)a1 + 4332, (unsigned char *)(v1 + 256));
 }
 
-void  PopScriptCallStack(void *a1)
+void  ReturnFromTutorialFile(void *a1)
 {
   int v2; 
   int v3; 

@@ -1,31 +1,35 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JimmyTStage_UpdateWonOutro ov022_021ea32c_usa_UpdateFrameResources
 #define SetControlVisibility target_0200ea20
-#define SetPrimarySceneFrame target_021eb180
-#define SetSecondarySceneFrame target_021eb1f8
+#define JimmyTStage_ShowBottomFrame target_021eb180
+#define JimmyTStage_ShowTopFrame target_021eb1f8
 /* NAMES END */
-#include "generated/ov022_animation_step.h"
+#include "wwdiy/jimmy_t_stage.h"
 
 extern "C" {
-extern AnimationStep target_021eb814[];
-void SetControlVisibility(u8 *, int);
+extern JimmyTStep gJimmyTWonSteps[];
+void SetControlVisibility(StageSprite *, int);
 }
-extern "C" void JimmyTStage_UpdateWonOutro(u8 *scene, int time) {
-  int frame = time >> 12;
-  if (frame > 20) {
-    for (int j = 0; j < 4; ++j)
-      SetControlVisibility(scene + 0x43744 + j * 0x170, 1);
+
+/* Hook updateWonOutro: Jimmy swings a leg out and back, with sparkles on
+ * both screens after tick 20. From 90 on it hides the 1-Up afro unless a
+ * bald 1-Up frame is shown; this function's own table has none. */
+extern "C" void JimmyTStage_UpdateWonOutro(JimmyTStage *stage, int time) {
+  int tick = STAGE_TICKS(time);
+  if (tick > 20) {
+    for (int j = 0; j < JIMMY_SPARKLES; ++j)
+      SetControlVisibility(&stage->sparkles[j], 1);
   }
-  int layer, image;
+  int bottom, top;
   for (int i = 0; i < 10; ++i) {
-    if (frame <= target_021eb814[i].end) {
-      layer = target_021eb814[i].layer;
-      image = target_021eb814[i].frame;
+    if (tick <= gJimmyTWonSteps[i].end) {
+      bottom = gJimmyTWonSteps[i].bottom;
+      top = gJimmyTWonSteps[i].top;
       break;
     }
   }
-  SetPrimarySceneFrame(scene, layer);
-  SetSecondarySceneFrame(scene, image, 1, 0);
-  if (frame >= 90 && image != 89 && image != 90)
-    SetControlVisibility(scene + 0x43d04, 0);
+  JimmyTStage_ShowBottomFrame(stage, bottom);
+  JimmyTStage_ShowTopFrame(stage, top, 1, 0);
+  if (tick >= 90 && top != JIMMY_1UP_TOP + 1 && top != JIMMY_1UP_TOP + 2)
+    SetControlVisibility(&stage->hair, 0);
 }

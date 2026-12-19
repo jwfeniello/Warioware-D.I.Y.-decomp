@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallResetButtonAndStopSoundA ov017_021eb89c_usa_m2c
 #define EnableGraphicsEditorLayerFlags ov017_021ecac0_usa_m2c
 #define CallResetButtonAndStopSoundB ov017_021eb934_usa_m2c
-#define ShowGraphicsEditorModePrompt ov017_021ecb2c_usa_m2c
+#define ConfirmOrientation ov017_021ecb2c_usa_m2c
 #define SetPromptTextImmediate target_02039814
 #define ResetButtonAndStopSound target_021eb6fc
 #define gMessageBank target_021a2760
@@ -16,14 +15,13 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/graphics_editor.h"
 
 void SetPromptTextImmediate();
 void ResetButtonAndStopSound();
 void RefreshGraphicsEditorState();
 void StartGraphicsEditorExit();
-extern M2C_UNK gMessageBank;
+extern u8 gMessageBank[];
 extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 s32 GetMessageString();
 
@@ -51,18 +49,19 @@ void CallResetButtonAndStopSoundB(void) {
     ResetButtonAndStopSound();
 }
 
-/* Shows the prompt for the current tool (stamp, text or any other) and
- * refreshes the editor. */
-void ShowGraphicsEditorModePrompt(GraphicsEditor *editor) {
+/* Shows the message for the current tool, "You set the stamp orientation!"
+ * (0xF0011), "... character ..." (0xF0012) or "... palette orientation!"
+ * (0xF0010), and refreshes the editor. */
+void ConfirmOrientation(GraphicsEditor *editor) {
     switch (editor->toolGroup.selected) {
     case GRAPHICS_TOOL_STAMP:
-        SetPromptTextImmediate(editor, GetMessageString(&gMessageBank, 0xF0011));
+        SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xF0011));
         break;
     case GRAPHICS_TOOL_TEXT:
-        SetPromptTextImmediate(editor, GetMessageString(&gMessageBank, 0xF0012));
+        SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xF0012));
         break;
     default:
-        SetPromptTextImmediate(editor, GetMessageString(&gMessageBank, 0xF0010));
+        SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0xF0010));
         break;
     }
     RefreshGraphicsEditorState(editor);

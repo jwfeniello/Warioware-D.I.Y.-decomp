@@ -4,7 +4,7 @@
 #define PlaySoundEffect target_02005ba4
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gSaveManagerHigh target_021cad24
 /* NAMES END */
 #include "wwdiy/message_board.h"
@@ -13,7 +13,7 @@ extern "C" {
 void PlaySoundEffect(u8 *, int);
 extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(u8 *);
-void MoveWidgetToAbsolutePositionAlt(MenuSprite *, short, short, int, unsigned char);
+void MoveDisplayObjectTo(MenuSprite *, short, short, int, unsigned char);
 extern u8 gBoardThreadStates[];
 extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
@@ -46,7 +46,7 @@ extern "C" void SelectTouchedThread(MessageBoard *board, MenuSprite *button) {
   if (!states[board->selectedThread])
     return;
   PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SELECT);
-  MoveWidgetToAbsolutePositionAlt(&board->cursor, 120,
+  MoveDisplayObjectTo(&board->cursor, 120,
                                   button->y - (board->cursorList.y - board->rowList.y), 8, 4);
   if (states[board->selectedThread] == BOARD_THREAD_UNREAD) {
     states[board->selectedThread] = BOARD_THREAD_READ;

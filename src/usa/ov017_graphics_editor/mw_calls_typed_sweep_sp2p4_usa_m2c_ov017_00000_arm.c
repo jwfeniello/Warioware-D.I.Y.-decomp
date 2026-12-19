@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowEditorPanelControls ov017_021e47fc_usa_m2c_sweep_sp2p4_byte
 #define ShowGraphicsControlAndAnimate ov017_021e485c_usa_m2c_sweep_sp2p4_byte
@@ -15,8 +14,8 @@
 #define ResetEditorIdleTimer target_02039d3c
 #define StopSoundHandle_02005be0 target_02005be0
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetControlPositionAndRefresh target_0200ef44
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define PlaceDisplayObject target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
 #define ApplyGraphicsSelection target_021f1dd4
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 /* NAMES END */
@@ -32,8 +31,8 @@ void StopSoundHandle_02005be0(GraphicsSound *, s32);
 void SetSpriteAnimationIndex(void *, s32);
 void SetControlVisibility(void *, s32);
 void SetMotionReverse(void *, s32);
-void SetControlPositionAndRefresh(void *, s16, s16);
-void MoveWidgetToAbsolutePositionAlt(void *, s16, s16, s32, s32);
+void PlaceDisplayObject(void *, s16, s16);
+void MoveDisplayObjectTo(void *, s16, s16, s32, s32);
 void *GetDisplayChild(GraphicsButtonGroup *, s32);
 void SetPromptTextFromTable(GraphicsEditor *, void *, s32);
 void ResetEditorIdleTimer(GraphicsEditor *);
@@ -160,6 +159,6 @@ void MoveGraphicsToolHighlight(GraphicsEditor *editor, GraphicsWidget *button) {
     anchor = &editor->toolPanel[3];
     SetControlVisibility(&editor->toolCursors[TOOL_HIGHLIGHT], 1);
     SetSpriteAnimationIndex(editor->toolCursors[TOOL_HIGHLIGHT].image, button->imageAnimation);
-    SetControlPositionAndRefresh(&editor->toolCursors[TOOL_HIGHLIGHT], (s16) ((s16) (button->x + button->originX) + 0x80), (s16) ((s16) (button->y + button->originY) + 0xD0));
-    MoveWidgetToAbsolutePositionAlt(&editor->toolCursors[TOOL_HIGHLIGHT], anchor->x, (s16) (anchor->y - 0x16), 0x18, 4);
+    PlaceDisplayObject(&editor->toolCursors[TOOL_HIGHLIGHT], (s16) ((s16) (button->x + button->originX) + 0x80), (s16) ((s16) (button->y + button->originY) + 0xD0));
+    MoveDisplayObjectTo(&editor->toolCursors[TOOL_HIGHLIGHT], anchor->x, (s16) (anchor->y - 0x16), 0x18, 4);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateSelectedSoundSlot ov018_021dfb44_usa_cache_types
 #define ShowInstrumentGroup target_021dff6c

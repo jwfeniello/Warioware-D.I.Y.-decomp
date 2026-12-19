@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleScoreTouchRelease ov018_021e81d0_usa_menu_arguments
 #define gMusicEditTrack target_021a2c48
-#define SetWidgetPositionY target_0200f610
+#define SetSlideInFromBottom target_0200f610
 #define _s32_div_f target_020b3f68
 #define StopSoundHandle_02005be0 target_02005be0
 #define SetControlVisibility target_0200ea20
@@ -14,6 +13,7 @@
 #define StartPanelScrollTracks target_021e01e4
 #define CopySelectedNotes target_021e9c48
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshPatternOverview target_021eac94
 #define UpdateScoreBlendStep target_021eb4fc
 #define RemoveDuplicateDrumNotes target_021eb550
 /* NAMES END */
@@ -29,13 +29,13 @@ void PlaySoundEffect(MusicSound *, s32);
 void StopSoundHandle_02005be0(MusicSound *, s32);
 void SetSpriteAnimationIndex(void *, short);
 void SetControlVisibility(MusicWidget *, s32);
-void SetWidgetPositionY(MusicWidget *, s32);
+void SetSlideInFromBottom(MusicWidget *, s32);
 void StartPanelScrollTracks(NoteEditor *);
 void MarkNoteEditorEdited(NoteEditor *);
 void CopySceneTrackRowToSave(NoteEditor *);
 void CopySelectedNotes(NoteEditor *);
 void RefreshScoreNoteSprites(NoteEditor *);
-void target_021eac94(NoteEditor *);
+void RefreshPatternOverview(NoteEditor *);
 void UpdateScoreBlendStep(NoteEditor *);
 void RemoveDuplicateDrumNotes(NoteEditor *, s32);
 
@@ -77,7 +77,7 @@ void HandleScoreTouchRelease(NoteEditor *editor) {
             } while (step < MUSIC_STEPS);
             RefreshScoreNoteSprites(editor);
         }
-        target_021eac94(editor);
+        RefreshPatternOverview(editor);
         editor->drawStep = -1;
     }
     if (editor->eraseBackedUp != 0) {
@@ -99,9 +99,9 @@ void HandleScoreTouchRelease(NoteEditor *editor) {
             SetSpriteAnimationIndex(editor->panelWidgets[4].image, (short)((gMusicEditTrack * 3) + 0x116));
         }
         if ((editor->moveX == 0) && (editor->moveY == 0)) {
-            SetWidgetPositionY(&editor->widgets314C[10], 0x20);
-            SetWidgetPositionY(&editor->widgets314C[11], 0x20);
-            SetWidgetPositionY(&editor->widgets314C[12], 0x20);
+            SetSlideInFromBottom(&editor->widgets314C[10], 0x20);
+            SetSlideInFromBottom(&editor->widgets314C[11], 0x20);
+            SetSlideInFromBottom(&editor->widgets314C[12], 0x20);
             editor->widgets314C[10].motionFlags = (editor->widgets314C[10].motionFlags & ~1) | 1;
             editor->widgets314C[12].motionFlags = (editor->widgets314C[12].motionFlags & ~1) | 1;
             editor->widgets314C[11].motionFlags &= ~1;

@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartCanvasSweepClear ov017_021e9c0c_usa_ActivateGraphicsTool
+#define gPaintScreenCallbacks target_02202600
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define NNS_SndHeapLoadState target_0208dd2c
-#define IsIdle target_0208dea0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define NNS_SndArcLoadGroup target_0208dea0
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define IsGraphicsEditLocked target_021f5f7c
 #define ApplyGraphicsSelection target_021f1dd4
 #define SaveCanvasUndoSnapshot target_021f1a80
@@ -36,8 +37,8 @@ extern "C" void StartCanvasSweepClear(GraphicsEditor *editor,
     return;
   u8 *context = (u8 *)&target_0219f040;
   NNS_SndHeapLoadState(*(u8 **)context, 2);
-  IsIdle(7, *(u8 **)context);
-  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
+  NNS_SndArcLoadGroup(7, *(u8 **)context);
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
   if (IsGraphicsEditLocked((u8 *)editor))
     return;
   ApplyGraphicsSelection((u8 *)editor);
@@ -47,8 +48,8 @@ extern "C" void StartCanvasSweepClear(GraphicsEditor *editor,
   AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, 0, 1000);
   editor->effectRunning = 1;
   {
-    MemberCallbackRecord p = {target_02202600[CALLBACK_SWEEP_ROW].functionAddress,
-                              target_02202600[CALLBACK_SWEEP_ROW].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gPaintScreenCallbacks[CALLBACK_SWEEP_ROW].functionAddress,
+                              gPaintScreenCallbacks[CALLBACK_SWEEP_ROW].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->updateCallback = p;
   }
   SetControlVisibility(&editor->sweepWidgets[0], 1);
@@ -62,8 +63,8 @@ extern "C" void StartCanvasSweepClear(GraphicsEditor *editor,
     owner += 56;
   editor->sweepWidgets[1].receiver = owner;
   {
-    MemberCallbackRecord p = {target_02202600[CALLBACK_SWEEP_MOVE].functionAddress,
-                              target_02202600[CALLBACK_SWEEP_MOVE].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gPaintScreenCallbacks[CALLBACK_SWEEP_MOVE].functionAddress,
+                              gPaintScreenCallbacks[CALLBACK_SWEEP_MOVE].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->sweepWidgets[1].updateCallback = p;
   }
   SetSpriteAnimationIndex(editor->sweepWidgets[1].image, 105);

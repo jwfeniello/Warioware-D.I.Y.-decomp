@@ -1,99 +1,104 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestructWidget_02012898 main_02012898_usa_m2c
+#define DestructSprite main_02012898_usa_m2c
 #define ClampInt_0201217c main_0201217c_usa_m2c
-#define DestructWidget_020129c0 main_020129c0_usa_m2c
-#define DestructWidget_02012968 main_02012968_usa_m2c
+#define DestructDisplayButton main_020129c0_usa_m2c
+#define DestructSpriteEx2 main_02012968_usa_m2c
 #define CopyCanvasLayerBuffer main_02012c1c_usa_m2c
 #define Get8bppTiledPixelAddress main_02012d9c_usa_m2c
 #define FreeHeapLocked target_0200274c
 #define DestroySoundHandle target_02005b70
-#define DoNothing_02009ec8 target_02009ec8
+#define DestructSpriteImage target_02009ec8
 #define DestroyMemberAt20 target_0200cd04
 #define CopyClampedBufferRange target_01ff8488
 #define InitCanvasSurface target_01ff82f0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
+#include "wwdiy/canvas.h"
 
- InitCanvasSurface();
- CopyClampedBufferRange();
- FreeHeapLocked();
- DestroySoundHandle();
- DoNothing_02009ec8();
- DestroyMemberAt20();
+void InitCanvasSurface();
+void CopyClampedBufferRange();             /* (surface, offset, pixels, 0, size) */
+void FreeHeapLocked();
+void DestroySoundHandle();
+void DestructSpriteImage();                 /* the sprite image's destructor, empty */
+void DestroyMemberAt20();                  /* the motion's destructor */
 
-s32 DestructWidget_02012898(s32 arg0) {
-    DoNothing_02009ec8(arg0 + 0xC8);
-    DestroySoundHandle(arg0 + 0xC0);
-    DestroyMemberAt20(arg0 + 0x24);
-    return arg0;
+/* CSprite's destructor. CDisplayButton and CSpriteEx2 have a copy each, below,
+ * since their own members need no destroying. */
+DisplaySpriteControl *DestructSprite(DisplaySpriteControl *sprite) {
+    DestructSpriteImage(sprite->image);
+    DestroySoundHandle(sprite->object.sound);
+    DestroyMemberAt20(sprite->object.motion);
+    return sprite;
 }
 
-void ClampInt_0201217c(s32 *arg0, s32 arg1, s32 arg2) {
-    if ((s32) *arg0 < arg1) {
-        *arg0 = arg1;
+void ClampInt_0201217c(int *value, int min, int max) {
+    if (*value < min) {
+        *value = min;
     }
-    if ((s32) *arg0 > arg2) {
-        *arg0 = arg2;
+    if (*value > max) {
+        *value = max;
     }
 }
 
-s32 DestructWidget_020129c0(s32 arg0) {
-    DoNothing_02009ec8(arg0 + 0xC8);
-    DestroySoundHandle(arg0 + 0xC0);
-    DestroyMemberAt20(arg0 + 0x24);
-    return arg0;
+/* CDisplayButton's destructor. */
+DisplaySpriteControl *DestructDisplayButton(DisplaySpriteControl *button) {
+    DestructSpriteImage(button->image);
+    DestroySoundHandle(button->object.sound);
+    DestroyMemberAt20(button->object.motion);
+    return button;
 }
 
-s32 DestructWidget_02012968(s32 arg0) {
-    DoNothing_02009ec8(arg0 + 0xC8);
-    DestroySoundHandle(arg0 + 0xC0);
-    DestroyMemberAt20(arg0 + 0x24);
-    return arg0;
+/* CSpriteEx2's destructor. */
+DisplaySpriteControl *DestructSpriteEx2(DisplaySpriteControl *sprite) {
+    DestructSpriteImage(sprite->image);
+    DestroySoundHandle(sprite->object.sound);
+    DestroyMemberAt20(sprite->object.motion);
+    return sprite;
 }
 
-M2C_UNK * CopyCanvasLayerBuffer(M2C_UNK *arg0, void *arg1) {
-    if ((M2C_FIELD(arg1, s32 *, 8) == M2C_FIELD(arg0, s32 *, 8)) && (M2C_FIELD(arg1, u16 *, 0x14) == M2C_FIELD(arg0, u16 *, 0x14))) {
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
-        M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0x24);
-        CopyClampedBufferRange(arg0, 0, M2C_FIELD(arg1, s32 *, 4), 0, M2C_FIELD(arg1, s32 *, 8));
+/* Makes a drawing canvas a copy of another: the clip rectangle, the pixels
+ * and the brush. The pixels are allocated again only when the size or the
+ * format differs. A shape or effect in progress is not copied, and the
+ * effect's buffers of `dest` are freed. */
+CanvasBitmap *CopyCanvasLayerBuffer(CanvasBitmap *dest, CanvasBitmap *source) {
+    if ((source->surface.size == dest->surface.size) && (source->surface.format == dest->surface.format)) {
+        dest->surface.clipLeft = source->surface.clipLeft;
+        dest->surface.clipTop = source->surface.clipTop;
+        dest->surface.clipRight = source->surface.clipRight;
+        dest->surface.clipBottom = source->surface.clipBottom;
+        CopyClampedBufferRange(dest, 0, source->surface.pixels, 0, source->surface.size);
     } else {
-        M2C_FIELD(arg0, u16 *, 0x14) = (u16) M2C_FIELD(arg1, u16 *, 0x14);
-        InitCanvasSurface(arg0, M2C_FIELD(arg1, s32 *, 0xC), M2C_FIELD(arg1, s32 *, 0x10));
-        M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 0x18);
-        M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(arg1, s32 *, 0x20);
-        M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 0x1C);
-        M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(arg1, s32 *, 0x24);
-        CopyClampedBufferRange(arg0, 0, M2C_FIELD(arg1, s32 *, 4), 0, M2C_FIELD(arg1, s32 *, 8));
+        dest->surface.format = source->surface.format;
+        InitCanvasSurface(dest, source->surface.widthTiles, source->surface.heightTiles);
+        dest->surface.clipLeft = source->surface.clipLeft;
+        dest->surface.clipTop = source->surface.clipTop;
+        dest->surface.clipRight = source->surface.clipRight;
+        dest->surface.clipBottom = source->surface.clipBottom;
+        CopyClampedBufferRange(dest, 0, source->surface.pixels, 0, source->surface.size);
     }
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) M2C_FIELD(arg1, s32 *, 0x28);
-    if (M2C_FIELD(arg0, s32 *, 0x64) != 0) {
+    dest->brush = source->brush;
+    /* FreeHeapLocked takes each buffer in the register it is already in. */
+    if (dest->buffers[0] != 0) {
         FreeHeapLocked();
-        M2C_FIELD(arg0, s32 *, 0x64) = 0;
+        dest->buffers[0] = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x68) != 0) {
+    if (dest->buffers[1] != 0) {
         FreeHeapLocked();
-        M2C_FIELD(arg0, s32 *, 0x68) = 0;
+        dest->buffers[1] = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x6C) != 0) {
+    if (dest->buffers[2] != 0) {
         FreeHeapLocked();
-        M2C_FIELD(arg0, s32 *, 0x6C) = 0;
+        dest->buffers[2] = 0;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x70) != 0) {
+    if (dest->buffers[3] != 0) {
         FreeHeapLocked();
-        M2C_FIELD(arg0, s32 *, 0x70) = 0;
+        dest->buffers[3] = 0;
     }
-    return arg0;
+    return dest;
 }
 
-s32 Get8bppTiledPixelAddress(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return arg0 + ((((arg2 >> 3) << 6) * arg3) + ((arg1 & 7) + ((arg1 >> 3) << 6)) + ((u32) (arg2 << 0x1D) >> 0x1A));
+/* The address of pixel (x, y) in 8-bit tile data, `widthTiles` tiles wide:
+ * tile row, tile column and column in the tile, row in the tile. */
+int Get8bppTiledPixelAddress(int pixels, int x, int y, int widthTiles) {
+    return pixels + ((((y >> 3) << 6) * widthTiles) + ((x & 7) + ((x >> 3) << 6)) + ((unsigned int)(y << 29) >> 26));
 }
-

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterSelectedDoor ov004_021e6a6c_usa_StartMenuSlotTransition
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define gSound target_020ca010
 #define StartDisplayFade target_02012198
 #define HideMenuSlotControls target_021e612c
@@ -27,7 +27,7 @@ extern "C" {
 extern Action gCompanyCallbacks[];
 extern u8 gCompanyDoor;
 extern u8 gSound[];   /* probably the menu music player */
-void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 void HideMenuSlotControls(CompanyScene *, int);
 void ResetMenuSoundState(u8 *, int);
@@ -40,7 +40,7 @@ void ResetMenuSoundState(u8 *, int);
 extern "C" void EnterSelectedDoor(CompanyScene *s, CompanySprite *button) {
   signed char next = COMPANY_ROOM_LOBBY;
   u8 door = gCompanyDoor;
-  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(s, button, 0, 1, 0);
   switch (door) {
   case COMPANY_DOOR_DOJO:
     next = COMPANY_ROOM_DOJO;
@@ -53,7 +53,7 @@ extern "C" void EnterSelectedDoor(CompanyScene *s, CompanySprite *button) {
     break;
   }
   s->nextRoom = next;
-  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(s, button, 0, 1, 0);
   HideMenuSlotControls(s, 1);
   StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
   FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_ENTER_DOOR);

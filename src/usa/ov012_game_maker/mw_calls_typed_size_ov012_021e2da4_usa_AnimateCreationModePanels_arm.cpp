@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartLengthPreview ov012_021e2da4_usa_AnimateCreationModePanels
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define StartMotionDelay target_0200f274
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define LoadTileResourceAt target_02008fac
 #define CopyTilemap target_02008fe0
 /* NAMES END */
@@ -18,8 +18,8 @@ extern "C" {
 extern int target_021ea1a8[];
 extern MemberCallbackRecord gMakerCallbacks[];
 void LoadTileResourceAt(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
-    SetControlVisibility(u8 *, int), SetControlPositionAndRefresh(u8 *, int, int),
-    SetSpriteAnimationIndex(u8 *, int), MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int),
+    SetControlVisibility(u8 *, int), PlaceDisplayObject(u8 *, int, int),
+    SetSpriteAnimationIndex(u8 *, int), MoveDisplayObjectTo(u8 *, int, int, int, int),
     StartMotionDelay(u8 *, u16);
 }
 struct Panel {
@@ -44,17 +44,17 @@ extern "C" void StartLengthPreview(MicrogameMaker *scene) {
   SetControlVisibility((u8 *)&scene->shortPreviewList, scene->lengthChoice == MAKER_LENGTH_SHORT);
   SetControlVisibility((u8 *)&scene->longPreviewList, scene->lengthChoice == MAKER_LENGTH_LONG);
   scene->shortPreview[0].unknown08 = 0;
-  SetControlPositionAndRefresh((u8 *)&scene->shortPreview[0], 80, 104);
+  PlaceDisplayObject((u8 *)&scene->shortPreview[0], 80, 104);
   SetSpriteAnimationIndex(scene->shortPreview[0].image, PREVIEW_SPRITE);
   ((Panel *)&scene->shortPreview[0])->update(0x4000);
   scene->longPreview[0].unknown08 = 0;
-  SetControlPositionAndRefresh((u8 *)&scene->longPreview[0], 80, 104);
+  PlaceDisplayObject((u8 *)&scene->longPreview[0], 80, 104);
   SetSpriteAnimationIndex(scene->longPreview[0].image, PREVIEW_SPRITE);
   ((Panel *)&scene->longPreview[0])->update(0x4000);
-  SetControlPositionAndRefresh((u8 *)&scene->shortPreviewList, 0, 0);
-  MoveWidgetToAbsolutePositionAlt((u8 *)&scene->shortPreviewList, -480, 0, 240, 1);
-  SetControlPositionAndRefresh((u8 *)&scene->longPreviewList, 0, 0);
-  MoveWidgetToAbsolutePositionAlt((u8 *)&scene->longPreviewList, -960, 0, 480, 1);
+  PlaceDisplayObject((u8 *)&scene->shortPreviewList, 0, 0);
+  MoveDisplayObjectTo((u8 *)&scene->shortPreviewList, -480, 0, 240, 1);
+  PlaceDisplayObject((u8 *)&scene->longPreviewList, 0, 0);
+  MoveDisplayObjectTo((u8 *)&scene->longPreviewList, -960, 0, 480, 1);
   /* The control at 0x38 (null stays null, as a C++ base class pointer). */
   u8 *owner = (u8 *)scene;
   if (scene)

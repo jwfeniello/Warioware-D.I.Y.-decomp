@@ -4,6 +4,7 @@
 #define DynamicCast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gSaveManagerHigh target_021cad24
+#define gTypeInfoCDisplayObject target_020c0544
 #define GetObjectArtFrameCount target_02031458
 #define DrawObjectFrameTilePreview target_021fe128
 /* NAMES END */
@@ -13,7 +14,7 @@ typedef unsigned char u8;
 extern "C" {
 extern int gGraphicsSelectorObject; /* object of the animation selector */
 extern GraphicsAppState gSaveManagerHigh;
-extern u8 target_020c0544[], target_020c0588[]; /* type descriptors for DynamicCast */
+extern u8 gTypeInfoCDisplayObject[], target_020c0588[]; /* type descriptors for DynamicCast */
 int GetObjectArtFrameCount(void *, int, int); /* frame count of an animation */
 GraphicsWidget *DynamicCast(GraphicsWidget *, void *, void *, int);
 void DrawObjectFrameTilePreview(GraphicsWidget *, GraphicsSurface *, int, int, int),
@@ -38,7 +39,7 @@ extern "C" void UpdateAnimationFrameHighlight(GraphicsObjectMenu *menu,
                                gGraphicsSelectorObject, animation);
   int frame = (*(unsigned *)widget->motion >> 12) % frames;
   if (widget)
-    widget = DynamicCast(widget, target_020c0544, target_020c0588, -1);
+    widget = DynamicCast(widget, gTypeInfoCDisplayObject, target_020c0588, -1);
   DrawObjectFrameTilePreview(widget, &menu->animationPreviews[animation], gGraphicsSelectorObject, animation,
                   frame);
   /* the marks taken as rows of four: indexing frameMarks[animation * 4]

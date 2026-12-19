@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructRecordPlayer ov007_021de960_usa_DestroySceneResources
 #define DestroyArray target_020b6020
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestroySoundHandle target_02005b70
 #define DestructImageBuffer target_01ff81fc
@@ -27,7 +27,7 @@ void DestructSceneBase(RecordPlayer *, u8 *);
 void DestroySoundHandle(u8 *);
 void DestructTilemap(u8 *);
 void DestroyMemberAt20(u8 *);
-void DestructWidget_02012898(u8 *);
+void DestructSprite(u8 *);
 void DestructDisplayContainer(void *);
 }
 
@@ -50,25 +50,25 @@ extern "C" RecordPlayer *DestructRecordPlayer(RecordPlayer *player) {
   DestroyArray(player->voices, MUSIC_MELODIC_TRACKS, 8, DestroySoundHandle);
   DestroySoundHandle(player->fade.sound);
   DestroyMemberAt20(player->fade.motion);
-  DestroyArray(player->card, RECORD_CARDS, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(player->card, RECORD_CARDS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->cardList);
-  DestroyArray(player->meters, MUSIC_TRACKS * RECORD_LEVEL_BARS, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(player->meters, MUSIC_TRACKS * RECORD_LEVEL_BARS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->meterList);
-  DestroyArray(player->beatLights, 16, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(player->beatLights, 16, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->lightList);
-  DestroyArray(&player->playingSprite, 1, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(&player->playingSprite, 1, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->playingList);
-  DestroyArray(player->beatSprites, 2, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(player->beatSprites, 2, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->beatList);
-  DestroyArray(player->speakers, 2, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(player->speakers, 2, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->speakerList);
-  DestroyArray(player->list, RECORD_LIST_WIDGETS, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(player->list, RECORD_LIST_WIDGETS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->listList);
-  DestroyArray(player->banks, RECORD_BANK_WIDGETS, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(player->banks, RECORD_BANK_WIDGETS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->bankList);
-  DestroyArray(player->display, RECORD_DISPLAYS, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(player->display, RECORD_DISPLAYS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->displayList);
-  DestroyArray(player->buttons, RECORD_BUTTONS, sizeof(RecordSprite), DestructWidget_02012898);
+  DestroyArray(player->buttons, RECORD_BUTTONS, sizeof(RecordSprite), DestructSprite);
   DestructDisplayContainer(&player->buttonList);
   DestructTilemap(player->tiles);
   DestructSceneBase(player, target_021e545c);

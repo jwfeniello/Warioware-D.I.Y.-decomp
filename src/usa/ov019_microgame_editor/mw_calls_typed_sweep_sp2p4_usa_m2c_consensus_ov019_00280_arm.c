@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define BeginEditorPanelReturnTransition ov019_02204da0_usa_m2c_consensus_sweep_sp2p4_byte
 #define IsObjectFollowChainClear ov019_02206288_usa_m2c_consensus_sweep_sp2p4_natural
@@ -7,7 +6,7 @@
 #define gEditLock target_021a2c24
 #define gSaveManagerHigh target_021cad24
 #define RuleHasLessonEntries target_0202e3b4
-#define IsRuleValueNonZero target_0202e504
+#define IsLessonAction target_0202e504
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
 #define CountRuleActions target_0202de40
@@ -20,14 +19,13 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
-extern M2C_UNK gSaveManagerHigh;
+extern u8 gSaveManagerHigh[];
 extern s32 gEditLock;   /* edit session; see EDIT_SESSION_LESSON */
 s32 CountRuleActions(s32);
 s32 RuleHasLessonEntries(s32, s32, s32);
-s32 IsRuleValueNonZero(s32, s32, s32, s32);
+s32 IsLessonAction(s32, s32, s32, s32);
 s32 target_02206288(MicrogameEditor *, s32, s32);   /* IsObjectFollowChainClear itself */
 u32 ReadRuleBits(s32, s32, s32);
 u32 ClampUnsigned_021e389c(u32, u32, u32);
@@ -39,8 +37,8 @@ void SlidePreviewPanelDown(MicrogameEditor *);
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
  * The relocation names data_021cad24, so it is addressed from there. */
-#define EDITED_GAME_WORD (*(s32 *)((u8 *)&gSaveManagerHigh + 0xB2C))
-#define EDITED_GAME (*(u8 **)((u8 *)&gSaveManagerHigh + 0xB2C))
+#define EDITED_GAME_WORD (*(s32 *)((u8 *)gSaveManagerHigh + 0xB2C))
+#define EDITED_GAME (*(u8 **)((u8 *)gSaveManagerHigh + 0xB2C))
 /* Game byte checked by the lock tests below; when it is nonzero every rule
  * part is locked. */
 #define GAME_LOCKED 0xE615
@@ -61,7 +59,7 @@ void BeginEditorPanelReturnTransition(MicrogameEditor *editor) {
     if (state == EDITOR_OBJECT_RULE) {
         longMotion = 0;
     }
-    if (state == 2) {
+    if (state == EDITOR_LAYER_ORDER) {
         longMotion = 0;
     }
     editor->control.flags = (u8) (editor->control.flags | CONTROL_BUSY);
@@ -73,7 +71,7 @@ void BeginEditorPanelReturnTransition(MicrogameEditor *editor) {
         SlidePreviewPanelToMiddle(editor);
     }
     editor->panelECD8.inputFlags = (u8) ((editor->panelECD8.inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
-    editor->controls2AC8[3].inputFlags = (u8) ((editor->controls2AC8[3].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
+    editor->controls2AC8[TOOLBAR_VIEW_BACK].inputFlags = (u8) ((editor->controls2AC8[TOOLBAR_VIEW_BACK].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
     PlaySoundEffect(editor->soundEffects, 0xE0);
 }
 
@@ -122,7 +120,7 @@ s32 IsRuleLocked(MicrogameEditor *editor, s32 object, s32 rule) {
     return 0;
 }
 
-/* Whether action `action` of a rule is locked (IsRuleValueNonZero). */
+/* Whether action `action` of a rule is locked (IsLessonAction). */
 s32 IsRuleActionLocked(MicrogameEditor *editor, s32 object, s32 rule, s32 action) {
     if (gEditLock == 0) {
         return 0;
@@ -133,7 +131,7 @@ s32 IsRuleActionLocked(MicrogameEditor *editor, s32 object, s32 rule, s32 action
     if (EDITED_GAME[GAME_LOCKED] != 0) {
         return 1;
     }
-    if ((gEditLock == EDIT_SESSION_LESSON) && (IsRuleValueNonZero((s32) (EDITED_GAME + GAME_RULES), object, rule, action) == 0)) {
+    if ((gEditLock == EDIT_SESSION_LESSON) && (IsLessonAction((s32) (EDITED_GAME + GAME_RULES), object, rule, action) == 0)) {
         return 1;
     }
     return 0;

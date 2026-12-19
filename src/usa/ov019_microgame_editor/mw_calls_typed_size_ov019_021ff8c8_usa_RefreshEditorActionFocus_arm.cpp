@@ -37,64 +37,64 @@ extern "C" void RefreshRowButtonLabels(MicrogameEditor *editor) {
   }
   int firstMessage = -1;
   switch (editor->state.current) {
-  case 5:
+  case EDITOR_START_PLACE_KIND:
     firstMessage = 0x1400F8;
     break;
-  case 6:
+  case EDITOR_START_POINT_OR_AREA:
     firstMessage = 0x1400F4;
     break;
-  case 7:
+  case EDITOR_START_OVERLAP:
     firstMessage = 0x1400F6;
     break;
-  case 15:
+  case EDITOR_TAP_TARGET:
     firstMessage = 0x1401A1;
     break;
-  case 16:
+  case EDITOR_TIME_KIND:
     firstMessage = 0x140199;
     break;
-  case 18:
+  case EDITOR_CONTACT_KIND:
     firstMessage = 0x140165;
     break;
-  case 19:
+  case EDITOR_TOUCH_SHAPE:
     firstMessage = 0x140161;
     break;
-  case 20:
+  case EDITOR_OVERLAP_SHAPE:
     firstMessage = 0x140163;
     break;
-  case 24:
+  case EDITOR_SWITCH_TEST:
     firstMessage = 0x14018C;
     break;
-  case 25:
+  case EDITOR_ART_TEST:
     firstMessage = 0x140156;
     break;
-  case 32:
+  case EDITOR_GO_START_KIND:
     firstMessage = 0x1400E1;
     break;
-  case 33:
+  case EDITOR_GO_START_POINT_OR_OBJECT:
     firstMessage = 0x1400DF;
     break;
-  case 37:
+  case EDITOR_GO_DIRECTION_KIND:
     firstMessage = 0x1400D3;
     break;
-  case 41:
+  case EDITOR_JUMP_KIND:
     firstMessage = 0x1400CB;
     break;
-  case 42:
+  case EDITOR_JUMP_POINT_OR_AREA:
     firstMessage = 0x1400C3;
     break;
-  case 43:
+  case EDITOR_JUMP_OVERLAP:
     firstMessage = 0x1400C5;
     break;
-  case 50:
+  case EDITOR_ROAM_OVERLAP:
     firstMessage = 0x1400E9;
     break;
-  case 56:
+  case EDITOR_SWITCH_ACTION:
     firstMessage = 0x140146;
     break;
-  case 57:
+  case EDITOR_ART_ACTION:
     firstMessage = 0x1400A9;
     break;
-  case 67:
+  case EDITOR_WIN_SWITCH_TEST:
     firstMessage = 0x1401BB;
     break;
   }

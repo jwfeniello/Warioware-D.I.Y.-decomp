@@ -3,16 +3,16 @@
 #define SetControlVisibility target_0200ea20
 #define SetMotionReverse target_0200ee2c
 #define OpenMakerImportObjectPicker target_021e45a8
-#define MoveControlToControl target_0200ef78
-#define SeekControlAnimationToEnd target_0200e360
+#define PlaceDisplayObjectAt target_0200ef78
+#define JumpObjectMotionToEnd target_0200e360
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
 extern "C" {
 extern int gMakerObject;
-void SetControlVisibility(void *control, int visible), MoveControlToControl(void *control, void *target),
+void SetControlVisibility(void *control, int visible), PlaceDisplayObjectAt(void *control, void *target),
     SetMotionReverse(void *control, int active), OpenMakerImportObjectPicker(MicrogameMaker *scene),
-    SeekControlAnimationToEnd(void *control);
+    JumpObjectMotionToEnd(void *control);
 }
 
 /* Starts an object import, once the other game is shown: the cursor goes
@@ -28,7 +28,7 @@ extern "C" void StartMakerObjectImport(MicrogameMaker *scene) {
     if (!MENU_CONTROL_BITS(object)->locked) {
       SetControlVisibility(&scene->importWidgets[IMPORT_CURSOR], 1);
       scene->importWidgets[IMPORT_CURSOR].id = i;
-      MoveControlToControl(&scene->importWidgets[IMPORT_CURSOR], object);
+      PlaceDisplayObjectAt(&scene->importWidgets[IMPORT_CURSOR], object);
       gMakerObject = i;
       SetMotionReverse(&scene->objectNameList, 0);
       break;
@@ -38,5 +38,5 @@ extern "C" void StartMakerObjectImport(MicrogameMaker *scene) {
                        MENU_CONTROL_BITS(&scene->importWidgets[IMPORT_CURSOR])->visible != 0);
   SetMotionReverse(&scene->costList, 0);
   OpenMakerImportObjectPicker(scene);
-  SeekControlAnimationToEnd(&scene->base.widgets[0]);
+  JumpObjectMotionToEnd(&scene->base.widgets[0]);
 }

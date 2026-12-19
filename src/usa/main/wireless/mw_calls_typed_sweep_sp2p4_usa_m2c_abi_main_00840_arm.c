@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AllocChannelBufferAligned main_0201e23c_usa_m2c_abi_sweep_sp2p4_natural
 #define CallChannelFreeCallback main_0201e2ac_usa_m2c_abi_sweep_sp2p4_natural

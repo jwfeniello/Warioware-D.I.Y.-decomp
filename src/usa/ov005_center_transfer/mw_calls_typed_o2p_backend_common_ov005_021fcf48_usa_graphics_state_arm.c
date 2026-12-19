@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferSlotAvailability ov005_021fcf48_usa_graphics_state
 #define SetTransferSlotEnabled target_0220185c
 #define gSaveWorkBuffer target_021a5d24
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define IsCreationFromThisSave target_0202878c
-#define IsEntryFlagSet target_020400d8
+#define GetShelfItemBit0 target_020400d8
 #define IsTransferReceiveModeActive target_021ea9f4
 #define IsTransferSendModeActive target_021fa288
 /* NAMES END */
@@ -63,8 +62,8 @@ struct Data_func_ov005_021fcf48_arg0 {
 };
 extern struct Data_IsValidArchiveHeader_arg0 gSaveWorkBuffer;
 s32 IsCreationFromThisSave(struct Data_ClearSaveRecordIfEnabled_arg0 *, struct Data_ClearSaveRecordIfEnabled_arg1 *, s32);
-s32 IsValidArchiveHeader(struct Data_IsValidArchiveHeader_arg0 *);
-s32 IsEntryFlagSet(s32, s32);
+s32 IsCreationHeaderValid(struct Data_IsValidArchiveHeader_arg0 *);
+s32 GetShelfItemBit0(s32, s32);
 s32 IsTransferReceiveModeActive(struct Data_func_ov005_021ea9f4_arg0 *);
 s32 IsTransferSendModeActive(struct Data_func_ov005_021fa288_arg0 *);
 void SetTransferSlotEnabled(void *, s32, s32, s32);
@@ -82,11 +81,11 @@ void UpdateTransferSlotAvailability(struct Data_func_ov005_021fcf48_arg0 *arg0, 
 
     temp_r1 = arg0->field_22b84;
     var_r5 = 0;
-    if ((temp_r1 >= 0) && (IsEntryFlagSet((s32) (&arg0->padding_0[0x1F4] + 0x19000), temp_r1) != 0)) {
+    if ((temp_r1 >= 0) && (GetShelfItemBit0((s32) (&arg0->padding_0[0x1F4] + 0x19000), temp_r1) != 0)) {
         var_r5 = 1;
     }
     var_r4 = 0;
-    if (((s32) arg0->field_22b84 >= 0) && (IsValidArchiveHeader(&gSaveWorkBuffer) == 0)) {
+    if (((s32) arg0->field_22b84 >= 0) && (IsCreationHeaderValid(&gSaveWorkBuffer) == 0)) {
         var_r4 = 1;
     }
     if ((u32) arg0->field_25e4 <= 1U) {
@@ -138,7 +137,7 @@ void UpdateTransferSlotAvailability(struct Data_func_ov005_021fcf48_arg0 *arg0, 
         return;
     }
     var_r4_2 = 0;
-    if ((s32)arg0->field_22b84 >= 0) { data=&gSaveWorkBuffer; if (IsValidArchiveHeader(data)!=0) {
+    if ((s32)arg0->field_22b84 >= 0) { data=&gSaveWorkBuffer; if (IsCreationHeaderValid(data)!=0) {
         var_r4_2 = IsCreationFromThisSave((struct Data_ClearSaveRecordIfEnabled_arg0 *) arg0->field_22bd4, (struct Data_ClearSaveRecordIfEnabled_arg1 *) data, 0);
     }
     }

@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectArrangementVolumeOption ov018_021f2a60_usa_object_fields
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 #define SetSongTrackVolume target_021f4ca0
 #define PlaySoundEffect target_02005ba4
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define AnimatePromptTextFromTable target_02037cf8
 /* NAMES END */
 typedef unsigned int u32;
@@ -18,7 +17,7 @@ typedef unsigned char u8;
 void PlaySoundEffect(MusicSound *, s32);
 void SetSpriteAnimationIndex(u8 *, s16);
 void SetControlVisibility(MusicWidget *, s32);
-void MoveWidgetToAbsolutePositionAlt(MusicWidget *, s16, s32, u16, u8);
+void MoveDisplayObjectTo(MusicWidget *, s16, s32, u16, u8);
 void AnimatePromptTextFromTable(ArrangementScene *, MusicWidget *, s32, s32);
 void SetSongTrackVolume(ArrangementScene *, u8, u8);
 
@@ -40,7 +39,7 @@ void SelectArrangementVolumeOption(ArrangementScene *scene, MusicWidget *option)
     if (scene->pickerVolume != value) {
         AnimatePromptTextFromTable(scene, option, 0, 0);
         scene->pickerVolume = (s32) value;
-        MoveWidgetToAbsolutePositionAlt(&scene->volumePicker[5], option->x, (s32) option->y, 8U, 4U);
+        MoveDisplayObjectTo(&scene->volumePicker[5], option->x, (s32) option->y, 8U, 4U);
         SetSpriteAnimationIndex(scene->volumePicker[6].image, (s16) (scene->pickerVolume + ANIM_VOLUME));
         volume = scene->pickerVolume;
         if (volume != 0) {

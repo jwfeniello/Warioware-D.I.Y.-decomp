@@ -1,13 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DuplicateSelectedRule ov019_021e608c_usa_CopyEditorRecordSlot
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gMessageBank target_021a2760
 #define SetPromptTextImmediate target_02039814
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define SetEntryAnimation target_02011960
 #define PositionEditorPanel_02204278 target_02204278
 #define GetMessageString target_0200c3cc
 #define gSaveManagerHigh target_021cad24
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
 #define CopyRuleEntries target_0202f5a8
 /* NAMES END */
@@ -20,9 +21,9 @@ typedef int s32;
 #define EDITED_GAME (*(u8 **)((u8 *)&gSaveManagerHigh + 0xb2c))
 extern "C" {
 extern int gSaveManagerHigh, gMessageBank;
-extern MemberCallbackRecord target_0220b5e0[];   /* the editor's member callbacks */
-void ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int), StartMotionDelay(EditorPanel *, int),
-    SetPromptTextImmediate(MicrogameEditor *, int), MoveSpriteToObjectPos(EditorControl *, void *, int, int),
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
+void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int), StartMotionDelay(EditorPanel *, int),
+    SetPromptTextImmediate(MicrogameEditor *, int), MoveDisplayObjectToObject(EditorControl *, void *, int, int),
     SetEntryAnimation(EditorControl *, int, int), CopyRuleEntries(u8 *, u8 *, int),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
 int GetMessageString(void *, int);
@@ -51,11 +52,11 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
   u8 *model;
 
   model = EDITED_GAME + GAME_RULES;
-  ActivateButtonAndPlaySound(editor, control, 0U, 1, 0);
+  ShowButtonStateAndPlaySound(editor, control, 0U, 1, 0);
   editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
   StartMotionDelay(&editor->control, 0xCU);
   {
-    MemberCallbackRecord c = target_0220b5e0[234];
+    MemberCallbackRecord c = gMicrogameEditorCallbacks[234];
     c.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
     *(MemberCallbackRecord *)&editor->control.onFinish = c;
   }
@@ -65,7 +66,7 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
     SetPromptTextImmediate(editor, (s32)GetMessageString(
                                 &gMessageBank,
                                 editor->rule + 0x150004));
-    MoveSpriteToObjectPos(&editor->ruleButtons[6],
+    MoveDisplayObjectToObject(&editor->ruleButtons[6],
                     &editor->ruleButtons[editor->rule + 1],
                     0xCU, 4);
     SetEntryAnimation(&editor->ruleButtons[6], 0, 3);
@@ -75,7 +76,7 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
     CopyRuleEntries((u8 *)((slotIndex * GAME_RULE_SIZE) + object),
                     (u8 *)(((slotIndex - 1) * GAME_RULE_SIZE) + object), GAME_RULE_SIZE);
     {
-      MemberCallbackRecord c = target_0220b5e0[240];
+      MemberCallbackRecord c = gMicrogameEditorCallbacks[240];
       c.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
       PositionEditorPanel_02204278(editor, c);
     }
@@ -84,7 +85,7 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
     SetPromptTextImmediate(editor, (s32)GetMessageString(
                                 &gMessageBank,
                                 editor->rule + 0x150021));
-    MoveSpriteToObjectPos(&editor->ruleButtons[6],
+    MoveDisplayObjectToObject(&editor->ruleButtons[6],
                     &editor->ruleButtons[editor->rule + 1],
                     0xCU, 4);
     SetEntryAnimation(&editor->ruleButtons[6], 0, 3);
@@ -96,7 +97,7 @@ extern "C" void DuplicateSelectedRule(MicrogameEditor *editor,
           *(SavedWinConditionGroup *)(model + (idx - 1) * 6 + WIN_GROUPS);
     }
     {
-      MemberCallbackRecord c = target_0220b5e0[110];
+      MemberCallbackRecord c = gMicrogameEditorCallbacks[110];
       c.encodedThisAdjustment -= CONTROL_THIS_ADJUSTMENT;
       PositionEditorPanel_02204278(editor, c);
     }

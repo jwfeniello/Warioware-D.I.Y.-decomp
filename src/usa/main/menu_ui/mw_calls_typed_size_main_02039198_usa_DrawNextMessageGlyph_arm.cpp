@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawNextMessageGlyph main_02039198_usa_DrawNextMessageGlyph
-#define MeasureMessageGlyph target_0200b7d4
+#define HandleHelpTextColorTag target_0200b7d4
 #define gFont target_021a0a38
 #define NNSi_G2dGetTextDirection target_02037360
 #define GetUtf8SequenceLength target_020011ec
@@ -37,7 +37,7 @@ struct MessageScene {
   int x, y;                       /* 0x23DC the pen position in pixels */
   u8 color;                       /* 0x23E4 set by colour tags */
 };
-extern "C" void MeasureMessageGlyph(unsigned short, TagState *),
+extern "C" void HandleHelpTextColorTag(unsigned short, TagState *),
     QueueCanvasToVram(CanvasSurface *, int, int);
 extern "C" void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *,
                                 void (*)(unsigned short, TagState *), void *,
@@ -52,7 +52,7 @@ extern "C" int MeasureTextLine(void *, int, const char *, int);
 #define BAR_VRAM 0x200
 
 /* Draws the next character of the bar's message: tags before it are run
- * through MeasureMessageGlyph (they can change the colour), a newline moves
+ * through HandleHelpTextColorTag (they can change the colour), a newline moves
  * the pen to the start of the next line, the character is drawn at the pen,
  * the pen moves right by its width, and the image is queued for sub BG2. */
 extern "C" void DrawNextMessageGlyph(MessageScene *scene) {
@@ -64,7 +64,7 @@ extern "C" void DrawNextMessageGlyph(MessageScene *scene) {
   while (*scene->cursor) {
     if (*scene->cursor == MESSAGE_TAG_START) {
       tag.next = scene->cursor + 1;
-      MeasureMessageGlyph(*scene->cursor, &tag);
+      HandleHelpTextColorTag(*scene->cursor, &tag);
       scene->cursor = tag.next;
       scene->color = tag.color;
       continue;
@@ -83,7 +83,7 @@ extern "C" void DrawNextMessageGlyph(MessageScene *scene) {
   int color = scene->color;
   /* Read through a volatile pointer: a plain read is scheduled earlier. */
   int x = ((const volatile MessageScene *)scene)->x;
-  NNSi_G2dTextCanvasDrawTaggedText(&scene->canvas, x, y, color, glyph, MeasureMessageGlyph, 0,
+  NNSi_G2dTextCanvasDrawTaggedText(&scene->canvas, x, y, color, glyph, HandleHelpTextColorTag, 0,
                   NNSi_G2dGetTextDirection(scene->canvas.font));
   scene->x += MeasureTextLine(gFont, 2, glyph, 0);
   QueueCanvasToVram(&scene->image, BAR_TARGET, BAR_VRAM);

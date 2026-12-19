@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LeaveShippedJob ov015_021e0ddc_usa_m2c
 #define CloseJobEditor ov015_021e0d88_usa_m2c

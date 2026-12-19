@@ -2,44 +2,50 @@
 #define JimmyTStage_IsSessionIntroDone ov022_021eaf94_usa_UpdateFrameResources
 #define SetAnimationIfChanged target_0200aa6c
 #define SetControlVisibility target_0200ea20
-#define SetSecondarySceneFrame target_021eb1f8
-#define SetPrimarySceneFrame target_021eb180
+#define JimmyTStage_ShowTopFrame target_021eb1f8
+#define JimmyTStage_ShowBottomFrame target_021eb180
 /* NAMES END */
-#include "generated/ov022_animation_step.h"
+#include "wwdiy/jimmy_t_stage.h"
+
 extern "C" {
-extern AnimationStep target_021eb6b8[];
-void SetAnimationIfChanged(u8 *, int), SetControlVisibility(u8 *, int);
+extern JimmyTStep gJimmyTSessionIntroSteps[];
+void SetAnimationIfChanged(SpriteImage *, int), SetControlVisibility(StageSprite *, int);
 }
-extern "C" int JimmyTStage_IsSessionIntroDone(u8 *scene, int time) {
-  int frame = time >> 12;
-  int layer = 0, image = 0;
+
+/* Hook sessionIntroDone: the intro of a session without the opening film
+ * (a retry). Jimmy stands still while the four life notes appear one by
+ * one, from the last to the first, then dances to both sides; done after
+ * 240 ticks. */
+extern "C" int JimmyTStage_IsSessionIntroDone(JimmyTStage *stage, int time) {
+  int tick = STAGE_TICKS(time);
+  int bottom = 0, top = 0;
   for (int i = 0; i < 9; ++i) {
-    if (frame <= target_021eb6b8[i].end) {
-      layer = target_021eb6b8[i].layer;
-      image = target_021eb6b8[i].frame;
+    if (tick <= gJimmyTSessionIntroSteps[i].end) {
+      bottom = gJimmyTSessionIntroSteps[i].bottom;
+      top = gJimmyTSessionIntroSteps[i].top;
       break;
     }
   }
-  SetPrimarySceneFrame(scene, layer);
-  if (frame <= 120) {
-    SetSecondarySceneFrame(scene, image, 0, 1);
-    if (frame > 0) {
-      SetAnimationIfChanged(scene + 0x4369c, 14);
-      SetControlVisibility(scene + 0x435d4, 1);
+  JimmyTStage_ShowBottomFrame(stage, bottom);
+  if (tick <= 120) {
+    JimmyTStage_ShowTopFrame(stage, top, 0, 1);
+    if (tick > 0) {
+      SetAnimationIfChanged(&stage->lifeNotes[3].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+      SetControlVisibility(&stage->lifeNotes[3], 1);
     }
-    if (frame > 30) {
-      SetAnimationIfChanged(scene + 0x4352c, 14);
-      SetControlVisibility(scene + 0x43464, 1);
+    if (tick > 30) {
+      SetAnimationIfChanged(&stage->lifeNotes[2].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+      SetControlVisibility(&stage->lifeNotes[2], 1);
     }
-    if (frame > 60) {
-      SetAnimationIfChanged(scene + 0x433bc, 14);
-      SetControlVisibility(scene + 0x432f4, 1);
+    if (tick > 60) {
+      SetAnimationIfChanged(&stage->lifeNotes[1].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+      SetControlVisibility(&stage->lifeNotes[1], 1);
     }
-    if (frame > 90) {
-      SetAnimationIfChanged(scene + 0x4324c, 14);
-      SetControlVisibility(scene + 0x43184, 1);
+    if (tick > 90) {
+      SetAnimationIfChanged(&stage->lifeNotes[0].image, JIMMY_SEQUENCE_NOTE_APPEARS);
+      SetControlVisibility(&stage->lifeNotes[0], 1);
     }
   } else
-    SetSecondarySceneFrame(scene, image, 1, 1);
-  return frame >= 240;
+    JimmyTStage_ShowTopFrame(stage, top, 1, 1);
+  return tick >= 240;
 }

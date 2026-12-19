@@ -1,6 +1,5 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SortMenuEntriesByScore ov002_021eb5e4_usa_m2c_abi_sweep_sp2p4_natural_s
+#define RankShopSales ov002_021eb5e4_usa_m2c_abi_sweep_sp2p4_natural_s
 #define MI_CpuFill8 target_0209561c
 #define CompareScoreRecords target_021ebe98
 #define FreeHeapLocked target_0200274c
@@ -17,18 +16,15 @@
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 #include "wwdiy/shop.h"
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
 /* Declared without prototypes, as the matched code was compiled. */
-M2C_UNK FreeHeapLocked();
-M2C_UNK MI_CpuFill8();
-M2C_UNK QSort();
-extern M2C_UNK gSaveManager;
+s32 FreeHeapLocked();
+s32 MI_CpuFill8();
+s32 QSort();
+extern s32 gSaveManager;
 s16 IsRankableItem();
 s32 GetGameSalesToday();
 s32 GetGameSalesLastWeek();
@@ -47,8 +43,8 @@ void SplitRankingByGroup();
  * code was compiled; &scene->itemRanks[0] or SHOP_OFFSET compile
  * differently. The offsets: 0x2E8B4 + i * 0x5A itemRanks[i]; 0x2DD74,
  * 0x2DF54, 0x2E134 ownRanks[0..2]; 0x2E314, 0x2E4F4, 0x2E6D4 builtinRanks[0..2]. */
-void SortMenuEntriesByScore(s32 scene, s32 (*filter)(s32, s32 unused2, u32 unused3, s32), M2C_UNK *save) {
-    M2C_UNK *source;
+void RankShopSales(s32 scene, s32 (*filter)(s32, s32 unused2, u32 unused3, s32), s32 *save) {
+    s32 *source;
     s32 entry;
     s32 kind;
     s32 rank;
@@ -71,20 +67,14 @@ void SortMenuEntriesByScore(s32 scene, s32 (*filter)(s32, s32 unused2, u32 unuse
         MI_CpuFill8(scene + 0x2E90E, 0, 0x5A);
         MI_CpuFill8(scene + 0x2E968, 0, 0x5A);
         MI_CpuFill8(scene + 0x2E9C2, 0, 0x5A);
-        kind = 0;
-        do {
-            rank = 0;
-loop_5:
+        for (kind = 0; kind < SHOP_KINDS; kind++) {
+            for (rank = 0; rank < SHOP_RANKS; rank++) {
             /* ownRanks[kind][rank].index and builtinRanks[kind][rank].index = -1 */
             entry = (rank * 0x30) + ((kind * 0x1E0) + scene);
-            M2C_FIELD(entry, s8 *, 0x2DD75) = -1;
-            M2C_FIELD(entry, s8 *, 0x2E315) = -1;
-            rank += 1;
-            if (rank < SHOP_RANKS) {
-                goto loop_5;
+            *(s8 *)(entry + 0x2DD75) = -1;
+            *(s8 *)(entry + 0x2E315) = -1;
             }
-            kind += 1;
-        } while (kind < SHOP_KINDS);
+        }
         count1 = CollectScoredMenuEntries(scene, source, entries1, filter, IsRankableItem, GetGameSalesToday);
         count2 = CollectScoredMenuEntries(scene, source, entries2, filter, IsRankableItem, GetGameSalesLastWeek);
         count3 = CollectScoredMenuEntries(scene, source, entries3, filter, IsRankableItem, GetGameTotalSales);

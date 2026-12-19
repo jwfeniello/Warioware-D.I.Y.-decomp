@@ -1,69 +1,73 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_UpdateRoundStart ov024_021ec170_usa_flowtables
-#define GetSceneActorPositionIndex target_021ef6ec_a3
+#define GetOrbulonRocketAnimation target_021ef6ec_a3
 #define SetAnimationIfChanged target_0200aa6c_a3
-#define UpdateSceneScrollOffset_021ef5f8 target_021ef5f8
+#define ScrollOrbulonSky target_021ef5f8
 #define LinearInterpolate target_0200c4b8
-#define SelectPrimaryResource target_021ef100
-#define SelectLowerBackgroundLayer target_021ef180
-#define SetPrimarySceneVariant target_021ef200
-#define UpdateLowerBackgroundLayer target_021ef2e0
+#define SetOrbulonMainBg1 target_021ef100
+#define SetOrbulonSubBg1 target_021ef180
+#define SetOrbulonMainBg2 target_021ef200
+#define SetOrbulonSubBg2 target_021ef2e0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/orbulon_stage.h"
 
-extern M2C_UNK target_021efb10;
-extern M2C_UNK target_021efb14;
-extern M2C_UNK target_021efb18;
-extern M2C_UNK target_021efb1c;
-extern M2C_UNK target_021efb20;
-s16  GetSceneActorPositionIndex(s32, s32, s32);
-s32 LinearInterpolate(s32, s32, s32, s32, s32);
-void  SetAnimationIfChanged(void *, s32, s32);
-void SelectPrimaryResource(void *, s32);
-void SelectLowerBackgroundLayer(void *, s32);
-void SetPrimarySceneVariant(void *, s32);
-void UpdateLowerBackgroundLayer(void *, s32);
-void UpdateSceneScrollOffset_021ef5f8(void *, s32);
+short GetOrbulonRocketAnimation(int stage, int lives, int pose);
+int LinearInterpolate(int, int, int, int, int);
+/* The third argument is left over in the original's register. */
+void SetAnimationIfChanged(void *image, int animation, int);
+void SetOrbulonMainBg1(OrbulonStage *, int);
+void SetOrbulonSubBg1(OrbulonStage *, int);
+void SetOrbulonMainBg2(OrbulonStage *, int);
+void SetOrbulonSubBg2(OrbulonStage *, int);
+void ScrollOrbulonSky(OrbulonStage *, int);
 
-void OrbulonStage_UpdateRoundStart(void *arg0, s32 arg1) {
-    s32 outgoing_0;
-    s32 temp_r4;
-    s32 temp_r4_2;
-    s32 temp_r5;
-    s32 var_r3;
+/* The other columns of gOrbulonRoundScenery: the original has the
+ * address of each one, which the build links as symbols of their
+ * own. */
+#define stepMainBg1 target_021efb14
+#define stepMainBg2 target_021efb18
+#define stepSubBg1 target_021efb1c
+#define stepSubBg2 target_021efb20
+extern int stepMainBg1[][5], stepMainBg2[][5], stepSubBg1[][5], stepSubBg2[][5];
 
-    temp_r4 = arg1 >> 0xC;
-    if (temp_r4 < 0x3D) {
-        outgoing_0 = M2C_FIELD(arg0, s32 *, 0x44750);
-        M2C_FIELD(arg0, s32 *, 0x44748) = LinearInterpolate(temp_r4, 0, 0x3C, M2C_FIELD(arg0, s32 *, 0x4474C), outgoing_0);
+/* Every frame of a round's start: the sky scrolls by for 60 ticks, the
+ * rocket crouches (tick 61) and takes off (91) into the speed lines. */
+void OrbulonStage_UpdateRoundStart(OrbulonStage *stage, int time) {
+    int to;
+    int ticks;
+    int picture;
+    int i;
+
+    ticks = STAGE_TICKS(time);
+    if (ticks < 61) {
+        to = stage->skyScrollTo;
+        stage->skyScroll = LinearInterpolate(ticks, 0, 60, stage->skyScrollFrom, to);
     }
-    if (temp_r4 >= 0x5B) {
-        SetAnimationIfChanged(arg0 + 0x43280, (s32) GetSceneActorPositionIndex((s32) arg0, M2C_FIELD(arg0, s32 *, 0x411F4), 6), (s32) (arg0 + 0x3280));
-    } else if (temp_r4 >= 0x3D) {
-        SetAnimationIfChanged(arg0 + 0x43280, (s32) GetSceneActorPositionIndex((s32) arg0, M2C_FIELD(arg0, s32 *, 0x411F4), 4), (s32) (arg0 + 0x3280));
+    if (ticks >= 91) {
+        SetAnimationIfChanged(stage->rocket.image,
+                              (int)GetOrbulonRocketAnimation((int)stage, stage->play.lives,
+                                                              ORBULON_POSE_RISES),
+                              (int)stage + 0x3280);
+    } else if (ticks >= 61) {
+        SetAnimationIfChanged(stage->rocket.image,
+                              (int)GetOrbulonRocketAnimation((int)stage, stage->play.lives,
+                                                              ORBULON_POSE_CROUCHES),
+                              (int)stage + 0x3280);
     }
-    for (var_r3 = 0; var_r3 < 0xE; var_r3 += 1) {
-    temp_r5 = var_r3 * 0x14;
-    if (temp_r4 <= (s32) *(u32 *)((u8 *)&target_021efb10 + (temp_r5))) {
-        SelectPrimaryResource(arg0, *(u32 *)((u8 *)&target_021efb14 + (temp_r5)));
-        temp_r4_2 = *(u32 *)((u8 *)&target_021efb18 + (temp_r5));
-        SetPrimarySceneVariant(arg0, temp_r4_2);
-        SelectLowerBackgroundLayer(arg0, *(u32 *)((u8 *)&target_021efb1c + (temp_r5)));
-        UpdateLowerBackgroundLayer(arg0, *(u32 *)((u8 *)&target_021efb20 + (temp_r5)));
-        if (temp_r4_2 != 0) {
-            UpdateSceneScrollOffset_021ef5f8(arg0, 0);
+    for (i = 0; i < ORBULON_ROUND_STEPS; i++) {
+        if (ticks <= gOrbulonRoundScenery[i].end) {
+            SetOrbulonMainBg1(stage, stepMainBg1[i][0]);
+            picture = stepMainBg2[i][0];
+            SetOrbulonMainBg2(stage, picture);
+            SetOrbulonSubBg1(stage, stepSubBg1[i][0]);
+            SetOrbulonSubBg2(stage, stepSubBg2[i][0]);
+            if (picture != ORBULON_MAIN_SKY) {
+                ScrollOrbulonSky(stage, 0);
+                return;
+            }
+            ScrollOrbulonSky(stage, 1);
             return;
         }
-        UpdateSceneScrollOffset_021ef5f8(arg0, 1);
-        return;
     }
-    }
-    return;
 }
-

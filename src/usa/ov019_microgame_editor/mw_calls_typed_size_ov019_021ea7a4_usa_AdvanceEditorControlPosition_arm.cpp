@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceEditorControlPosition ov019_021ea7a4_usa_AdvanceEditorControlPosition
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define FillTileRect_02008ec0 target_02008ec0
 /* NAMES END */
 typedef unsigned char u8;
@@ -15,7 +16,7 @@ public:
   virtual void slot3(int);
 };
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 target_021a0b20[];  /* a tile layer, probably on the sub screen */
 void FillTileRect_02008ec0(u8 *, int, int, int, int, int);
 }
@@ -29,12 +30,12 @@ void FillTileRect_02008ec0(u8 *, int, int, int, int, int);
 extern "C" void AdvanceEditorControlPosition(MicrogameEditor *editor) {
   if (editor->panelF7E8.time >= 0x14000) {
     FillTileRect_02008ec0(target_021a0b20, 4, 7, 24, 16, 0);
-    if (editor->state.current == 24 &&
+    if (editor->state.current == EDITOR_SWITCH_TEST &&
         (editor->pickedValue == 0 || editor->pickedValue == 2))
       editor->controlsF8C0[2].imageF4 = 1;
     editor->panelF7E8.time = 0;
-    MemberCallbackRecord p = {target_0220b5e0[192].functionAddress,
-                              target_0220b5e0[192].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gMicrogameEditorCallbacks[192].functionAddress,
+                              gMicrogameEditorCallbacks[192].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->panelF7E8.onUpdate = p;
     ((PanelObject *)&editor->panelF7E8)->slot3(0);
   }

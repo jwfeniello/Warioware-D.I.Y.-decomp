@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetEditorStageControls ov019_022011e0_usa_typed
 #define LoadEditorBufferedTilemap target_021f825c

@@ -2,9 +2,10 @@
 #define SelectEditorObjectListEntry ov019_021e855c_usa_SelectEditorObjectListEntry
 #define IsWinConditionsLocked target_02206698
 #define IsRuleItemLocked target_02206510
-#define MoveSpriteToObjectPos target_0200f144
+#define gMicrogameEditorCallbacks target_0220b5e0
+#define MoveDisplayObjectToObject target_0200f144
 #define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define ReturnMessageBar target_02039864
 #define ShowObjectInfoPanel target_02203568
 #define PositionEditorPanel_02204278 target_02204278
@@ -32,11 +33,11 @@ struct Flags {
   u8 low : 3, visible : 1, high : 4;
 };
 extern "C" {
-extern Action target_0220b5e0[];   /* the editor's member callbacks */
+extern Action gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 int IsWinConditionsLocked(MicrogameEditor *),
     IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
-void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int), SetControlVisibility(EditorControl *, int),
-    MoveControlToControl(EditorControl *, EditorControl *), ReturnMessageBar(MicrogameEditor *),
+void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int), SetControlVisibility(EditorControl *, int),
+    PlaceDisplayObjectAt(EditorControl *, EditorControl *), ReturnMessageBar(MicrogameEditor *),
     ShowObjectInfoPanel(MicrogameEditor *), PositionEditorPanel_02204278(MicrogameEditor *, Callback),
     RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int), PlaySoundEffect(void *, int),
     ResetEditorIdleTimer(MicrogameEditor *);
@@ -68,16 +69,16 @@ extern "C" void SelectEditorObjectListEntry(MicrogameEditor *editor,
   }
   editor->chosenObject = button->id - 1;
   if (((Flags *)&editor->OBJECT_CURSOR.flags)->visible)
-    MoveSpriteToObjectPos(&editor->OBJECT_CURSOR, button, 8, 4);
+    MoveDisplayObjectToObject(&editor->OBJECT_CURSOR, button, 8, 4);
   else {
     SetControlVisibility(&editor->OBJECT_CURSOR, 1);
-    MoveControlToControl(&editor->OBJECT_CURSOR, button);
+    PlaceDisplayObjectAt(&editor->OBJECT_CURSOR, button);
   }
   ReturnMessageBar(editor);
   ShowObjectInfoPanel(editor);
   if (editor->state.current == EDITOR_TOP) {
     editor->object = editor->chosenObject;
-    PositionEditorPanel_02204278(editor, static_cast<Callback>(target_0220b5e0[219]));
+    PositionEditorPanel_02204278(editor, static_cast<Callback>(gMicrogameEditorCallbacks[219]));
     RefreshEditorObjectToolbar(editor, 0, 0, 1);
   }
   PlaySoundEffect(editor->soundEffects, 14);

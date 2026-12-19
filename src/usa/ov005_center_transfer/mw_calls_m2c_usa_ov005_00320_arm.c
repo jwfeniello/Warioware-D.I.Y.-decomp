@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallShowTransferSelectionPrompt ov005_021ed584_usa_m2c
 #define SelectTransferGridWidgetMode0 ov005_021ed590_usa_m2c

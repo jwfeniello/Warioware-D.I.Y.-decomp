@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetChannelManagerSlots main_02019f64_usa_operand_order
 #define ReleaseChannelSlotByPointer target_02019b7c

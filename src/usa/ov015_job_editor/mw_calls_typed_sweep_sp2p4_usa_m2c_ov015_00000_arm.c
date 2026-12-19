@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructJobEditor ov015_021de4e0_usa_m2c_sweep_sp2p4_byte
 #define ConstructArrayElements target_020b5f70
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructSpriteB target_02011758
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
@@ -14,41 +13,40 @@
 #define ConstructDisplayFade target_02011f90
 #define InitTileLayer target_0201683c
 #define ConstructSceneBase target_02035084
-#define ConstructPromptSprite target_02039e10
+#define ConstructSavingWindow target_02039e10
 #define ConstructKeyboard target_0203a888
 #define ConstructEventProc target_02046ad8
 #define ConstructDisplayButton target_02011b58
-#define DestructWidget_020129c0 target_020129c0
+#define DestructDisplayButton target_020129c0
 /* NAMES END */
 #include "wwdiy/job_editor.h"
 
-typedef int M2C_UNK;
 
 /* Old-style declarations (no prototypes), kept as the generated source had
  * them. */
- ConstructImageBuffer();
- ConstructTask();
- InitSoundHandle();
- ConstructTilemap();
- DestructTilemap();
- ConstructMenuControlBaseB();
- ConstructRadioButtonContainer();
- ConstructDisplayFade();
- InitTileLayer();
- ConstructSceneBase();
- ConstructPromptSprite();
- ConstructKeyboard();
- ConstructEventProc();
- ConstructArrayElements();
-M2C_UNK ConstructSpriteB();
-M2C_UNK ConstructDisplayButton();
-M2C_UNK DestructWidget_02012898();
-M2C_UNK DestructWidget_020129c0();
+int ConstructImageBuffer();
+int ConstructTask();
+int InitSoundHandle();
+int ConstructTilemap();
+int DestructTilemap();
+int ConstructDisplayContainerB();
+int ConstructRadioButtonContainer();
+int ConstructDisplayFade();
+int InitTileLayer();
+int ConstructSceneBase();
+int ConstructSavingWindow();
+int ConstructKeyboard();
+int ConstructEventProc();
+int ConstructArrayElements();
+int ConstructSpriteB();
+int ConstructDisplayButton();
+int DestructSprite();
+int DestructDisplayButton();
 /* The vtables, as in DestructJobEditor. */
-extern M2C_UNK target_021e316c;
-extern M2C_UNK target_021e3398;
-extern M2C_UNK target_021e33f8;
-extern M2C_UNK target_021e3468;
+extern int target_021e316c;
+extern int target_021e3398;
+extern int target_021e33f8;
+extern int target_021e3468;
 
 /* The constructor of the job editor (JobEditor): builds the scene base and
  * every member in layout order and clears the sprite files, the job and
@@ -69,29 +67,29 @@ void * ConstructJobEditor(JobEditor *editor) {
     ConstructTilemap(editor->partFrame);
     InitSoundHandle(editor->sound);
     ConstructRadioButtonContainer(&editor->tabGroup);
-    ConstructArrayElements(editor->tabs, JOB_TABS, sizeof(JobTabButton), ConstructDisplayButton, DestructWidget_020129c0);
-    ConstructMenuControlBaseB(&editor->menuList);
-    ConstructArrayElements(editor->menuButtons, 4, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&editor->list1301C);
-    ConstructArrayElements(editor->widgets130F4, 4, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&editor->titleList);
-    ConstructArrayElements(editor->titleWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&editor->labelPanel);
-    ConstructArrayElements(editor->labelWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&editor->partList);
-    ConstructArrayElements(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&editor->titleTabList);
-    ConstructArrayElements(editor->titleTabWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructMenuControlBaseB(&editor->partButtonList);
-    ConstructArrayElements(editor->partButtons, 2, sizeof(SceneSprite), ConstructSpriteB, DestructWidget_02012898);
-    ConstructPromptSprite(&editor->savingSprite);
+    ConstructArrayElements(editor->tabs, JOB_TABS, sizeof(JobTabButton), ConstructDisplayButton, DestructDisplayButton);
+    ConstructDisplayContainerB(&editor->menuList);
+    ConstructArrayElements(editor->menuButtons, 4, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&editor->list1301C);
+    ConstructArrayElements(editor->widgets130F4, 4, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&editor->titleList);
+    ConstructArrayElements(editor->titleWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&editor->labelPanel);
+    ConstructArrayElements(editor->labelWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&editor->partList);
+    ConstructArrayElements(editor->partWidgets, JOB_PART_WIDGETS, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&editor->titleTabList);
+    ConstructArrayElements(editor->titleTabWidgets, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&editor->partButtonList);
+    ConstructArrayElements(editor->partButtons, 2, sizeof(SceneSprite), ConstructSpriteB, DestructSprite);
+    ConstructSavingWindow(&editor->savingSprite);
     ConstructDisplayFade(&editor->fade);
     ConstructEventProc(&editor->scriptPanel);
     ConstructKeyboard(&editor->titleEditor);
     editor->sprites.files[0] = 0;
     editor->sprites.files[1] = 0;
-    editor->sprites.palette = 0;
-    editor->sprites.characters = 0;
+    editor->sprites.cells = 0;
+    editor->sprites.animations = 0;
     editor->job = 0;
     editor->pointerPhase = 0;
     return editor;

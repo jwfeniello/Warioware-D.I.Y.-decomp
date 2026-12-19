@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MeasureNextChannel main_0201f3d4_usa_ast
 #define RaiseMpError target_0201ef74

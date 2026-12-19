@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreDisplayAndClearCallback ov002_021e2ab0_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define SelectMenuCategoryAndLoad ov002_021e3338_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define SelectFourOptionMenuEntryVisual ov002_021e3500_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ShowEntryBadgeAndScore ov002_021e3e5c_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define SetControlVisibility target_0200ea20
 #define SetMotionReverse target_0200ee2c
 #define RestoreMaskDisplay target_02046a2c
@@ -26,7 +25,7 @@ typedef unsigned char u8;
 extern SceneCallback gNoCallback;
 extern s32 gShopBooth;
 extern s32 gShopKind;
-u32 SeekControlAnimationToEnd(void *);
+u32 JumpObjectMotionToEnd(void *);
 void SetControlVisibility(void *, s32);
 void SetMotionReverse(void *, s32);
 void RestoreMaskDisplay(void *);
@@ -61,9 +60,9 @@ void SelectMenuCategoryAndLoad(ShopScene *scene, ShopControl *control) {
         gShopKind = 0;
         SelectRankingBoothOption(scene, 0, 1);
     }
-    SeekControlAnimationToEnd(&scene->pairSprites[0]);
+    JumpObjectMotionToEnd(&scene->pairSprites[0]);
     SetMotionReverse(&scene->pairSprites[1], 0);
-    SeekControlAnimationToEnd(&scene->pairSprites[1]);
+    JumpObjectMotionToEnd(&scene->pairSprites[1]);
     SetControlVisibility(&scene->pairSprites[1], 0);
     control->done = gNoCallback;
 }
@@ -74,9 +73,9 @@ void SelectMenuCategoryAndLoad(ShopScene *scene, ShopControl *control) {
 void SelectFourOptionMenuEntryVisual(s32 scene, ShopControl *control) {
     SelectHomeOption((ShopScene *) scene, gShopBooth, 1);
     SetMotionReverse(&((ShopScene *) scene)->actionButtons[0], 0);
-    SeekControlAnimationToEnd(&((ShopScene *) scene)->actionButtons[0]);
+    JumpObjectMotionToEnd(&((ShopScene *) scene)->actionButtons[0]);
     SetControlVisibility(&((ShopScene *) scene)->actionButtons[0], 0);
-    SeekControlAnimationToEnd(&((ShopScene *) scene)->actionButtons[1]);
+    JumpObjectMotionToEnd(&((ShopScene *) scene)->actionButtons[1]);
     control->callbackAC = gNoCallback;
     control->done = gNoCallback;
 }

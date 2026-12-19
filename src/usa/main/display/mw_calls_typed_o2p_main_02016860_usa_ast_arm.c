@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UploadTileLayer main_02016860_usa_ast
-#define FlushCopyGraphicsTiles target_020086d8
+#define CopyToVram target_020086d8
 #define GetTileLayerVramOffset target_02016d7c
 #define GetTileLayerMainVramOffset target_02016e48
 #define GetTileLayerSubVramOffset target_02016ef8
@@ -12,10 +12,10 @@
 extern int GetTileLayerVramOffset();
 extern int GetTileLayerMainVramOffset(const CanvasTileLayer *layer);
 extern int GetTileLayerSubVramOffset(const CanvasTileLayer *layer);
-extern void FlushCopyGraphicsTiles(unsigned int target, const void *source, int offset,
+extern void CopyToVram(unsigned int target, const void *source, int offset,
                                    unsigned int size);
 
-/* Copies a tile layer's surface to its tiles in VRAM (FlushCopyGraphicsTiles
+/* Copies a tile layer's surface to its tiles in VRAM (CopyToVram
  * to the byte offset of `tile`). A layer on both engines is copied to each,
  * with the offset computed for that engine. Does nothing without a
  * surface or before the surface has pixels. The second and third
@@ -30,13 +30,13 @@ void UploadTileLayer(const CanvasTileLayer *layer, int unused1, int unused2) {
         if ((layer->target & CANVAS_TARGET_ENGINES) == CANVAS_TARGET_ENGINES) {
             offset = GetTileLayerMainVramOffset(layer);
             subOffset = GetTileLayerSubVramOffset(layer);
-            FlushCopyGraphicsTiles((layer->target & ~CANVAS_TARGET_ENGINES) | GRAPHICS_MAIN_ENGINE,
+            CopyToVram((layer->target & ~CANVAS_TARGET_ENGINES) | GRAPHICS_MAIN_ENGINE,
                                    layer->surface->pixels, offset, layer->surface->size);
-            FlushCopyGraphicsTiles((layer->target & ~CANVAS_TARGET_ENGINES) | GRAPHICS_SUB_ENGINE,
+            CopyToVram((layer->target & ~CANVAS_TARGET_ENGINES) | GRAPHICS_SUB_ENGINE,
                                    layer->surface->pixels, subOffset, layer->surface->size);
             return;
         }
         offset = GetTileLayerVramOffset(layer, layer->target & CANVAS_TARGET_ENGINES, unused2);
-        FlushCopyGraphicsTiles(layer->target, layer->surface->pixels, offset, layer->surface->size);
+        CopyToVram(layer->target, layer->surface->pixels, offset, layer->surface->size);
     }
 }

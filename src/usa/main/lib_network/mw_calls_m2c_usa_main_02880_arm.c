@@ -1,6 +1,5 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FreeEntryListWithCallbacks target_0204f7b8
+#define ArrayFree target_0204f7b8
 #define memcmp target_020a8d1c
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,7 +9,7 @@ typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
- FreeEntryListWithCallbacks();
+ ArrayFree();
  target_020736bc();
  target_020736fc();
  target_0207432c();
@@ -56,7 +55,7 @@ void main_02074e7c_usa_m2c(void *arg0) {
     target_020744c4(arg0);
     target_020736bc(arg0);
     if (M2C_FIELD(arg0, s32 *, 4) != 0) {
-        FreeEntryListWithCallbacks();
+        ArrayFree();
     }
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }

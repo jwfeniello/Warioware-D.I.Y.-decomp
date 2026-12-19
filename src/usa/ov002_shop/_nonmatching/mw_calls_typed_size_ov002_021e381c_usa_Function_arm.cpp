@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define CloseSalesRanking ov002_021e381c_usa_Function
 #define gNoCallback target_020bfc00
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetSelectedEntryPanelCallback target_021e5c04
 #define ChangeView target_021e647c
 #define CancelPendingSaveOperation target_0202c010
@@ -10,7 +11,7 @@
 /* NAMES END */
 typedef unsigned char u8; typedef unsigned int u32;
 extern "C" {
-void ActivateButtonAndPlaySound(void *, int, int, int, int);
+void ShowButtonStateAndPlaySound(void *, int, int, int, int);
 void SetSelectedEntryPanelCallback(void *, int);
 void ChangeView(void *, int, int);
 void CancelPendingSaveOperation(void *);
@@ -24,10 +25,10 @@ extern u8 gSaveManager[];
 #define T(o) (*(u32 *)(gShopSteps + (o)))
 #define DIFFERS(x, y, tx, ty) ((x) != (tx) || ((y) != (ty) && (x) != 0))
 
-extern "C" void ov002_021e381c_usa_Function(void *self, int arg)
+extern "C" void CloseSalesRanking(void *self, int arg)
 {
     gShopSlot = 0;
-    ActivateButtonAndPlaySound(self, arg, 0, 1, 0);
+    ShowButtonStateAndPlaySound(self, arg, 0, 1, 0);
     SetSelectedEntryPanelCallback(self, 0);
     ChangeView(self, 3, 0);
     W32(0x2dc7c) = 0x2000;

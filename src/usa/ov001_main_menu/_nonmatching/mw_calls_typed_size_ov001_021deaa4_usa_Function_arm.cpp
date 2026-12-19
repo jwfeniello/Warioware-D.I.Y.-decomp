@@ -4,7 +4,7 @@
 #define gMainMenuSelection target_021a2b88
 #define gBgLayers target_021a0ad0
 #define gMainMenuCallbacks target_021e0580
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
 #define LoadScreenTilemap target_02009380
 #define AddDisplayChild target_02010eb0
 #define LoadCharacterGraphicsFile target_020088e0
@@ -14,32 +14,34 @@
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetEntryAnimation target_02011960
 #define gScreens target_020c94f4
-#define LoadSceneResourceDefault target_02007a58
+#define LoadPaletteFile target_02007a58
 #define gSubBg1 target_021a0b34
 #define LoadMessageBank target_0200c2e0
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadObjCharFile target_0200aff0
-#define SetSceneLayerParams target_02008ddc
+#define SetTilemapFormatAndSize target_02008ddc
 #define FillTilemapRange target_02008e20
-#define LoadBgPaletteSlot target_020085c0
+#define ClearVramTile target_020085c0
 #define FX_Inv target_0208f6e8
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
 #define gPalettes target_021a0a6c
+#define gSubBg3 target_021a0b5c
 #define gMainBg1 target_021a0ae4
 #define gSaveManager target_021a2d24
+#define gSaveRecord2000 target_021a4d24
 #define FreeMainMenuResources target_021df56c
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define ResetBackgroundLayers target_02009b20
-#define ReloadBackgroundPalettes target_02009b8c
+#define ClearAllBgLayers target_02009b8c
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
-#define CheckScriptSceneReady target_02046d6c
-#define InitSceneScriptControls target_02039d9c
-#define StartSlideInFromLeft target_0200f3b4
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
+#define ResumeTutorialScript target_02046d6c
+#define SetUpSceneBalloon target_02039d9c
+#define MoveLeftThen target_0200f3b4
 #define ShowMainMenuSign target_021dfce8
 #define CopyTilemap target_02008fe0
 #define StartDisplayFade target_02012198
@@ -68,7 +70,7 @@ extern "C" u8 gBgLayers[];
 extern "C" u8 target_021a0b20[];
 extern "C" u8 gSubBg1[];
 extern "C" u8 target_021e1020[];
-extern "C" u8 target_021a0b5c[];
+extern "C" u8 gSubBg3[];
 extern "C" u8 target_021e1034[];
 extern "C" u8 gMainBg1[];
 extern "C" u32 target_021e0628[];
@@ -91,34 +93,34 @@ extern "C" u32 target_021e0664[];
 extern "C" u8 target_021a0b48[];
 extern "C" u8 target_021e108c[];
 extern "C" u8 target_021e1098[];
-extern "C" u8 target_021a4d24[];
+extern "C" u8 gSaveRecord2000[];
 extern "C" u8 gSaveManagerHigh[];
 
 extern "C" s32 FreeMainMenuResources(...);
 extern "C" s32 LoadMessageBank(...);
 extern "C" s32 ResetScreenSettings(...);
 extern "C" s32 ApplyDisplaySettings(...);
-extern "C" s32 LoadTwoResources(...);
-extern "C" s32 GetSpriteShapeSizeIndex(...);
-extern "C" s32 LoadSceneResourceDefault(...);
+extern "C" s32 SetRomDirectory(...);
+extern "C" s32 GetPaletteIndexForTarget(...);
+extern "C" s32 LoadPaletteFile(...);
 extern "C" s32 LoadPaletteFileToBuffer(...);
 extern "C" s32 LoadCharacterGraphicsFile(...);
 extern "C" s32 LoadObjCharFile(...);
 extern "C" s32 ResetBackgroundLayers(...);
-extern "C" s32 ReloadBackgroundPalettes(...);
-extern "C" s32 SetSceneLayerParams(...);
+extern "C" s32 ClearAllBgLayers(...);
+extern "C" s32 SetTilemapFormatAndSize(...);
 extern "C" s32 LoadScreenTilemap(...);
 extern "C" s32 FillTilemapRange(...);
 extern "C" s32 LoadCanvasCharFileWithFormat(...);
-extern "C" s32 LoadAndRegisterPaletteFile(...);
-extern "C" s32 LoadAndRegisterTextureFile(...);
-extern "C" s32 LoadBgPaletteSlot(...);
+extern "C" s32 LoadCellBankFile(...);
+extern "C" s32 LoadAnimationBankFile(...);
+extern "C" s32 ClearVramTile(...);
 extern "C" s32 AttachSpriteWidgetToVector(...);
 extern "C" s32 AddDisplayChild(...);
-extern "C" s32 CheckScriptSceneReady(...);
-extern "C" s32 InitSceneScriptControls(...);
+extern "C" s32 ResumeTutorialScript(...);
+extern "C" s32 SetUpSceneBalloon(...);
 extern "C" s32 SetEntryAnimation(...);
-extern "C" s32 StartSlideInFromLeft(...);
+extern "C" s32 MoveLeftThen(...);
 extern "C" s32 ShowMainMenuSign(...);
 extern "C" s32 CopyTilemap(...);
 extern "C" s32 FX_Inv(...);
@@ -159,19 +161,19 @@ extern "C" void SetUpMainMenu(u8 *p)
     GW(0x170) = 3;
     GW(0x188) = 7;
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_021e0f54);
+    SetRomDirectory(target_021e0f54);
 
-    r = GetSpriteShapeSizeIndex(0x14);
-    LoadSceneResourceDefault(SLOT(r), target_021e0f64, 0);
-    r = GetSpriteShapeSizeIndex(0x18);
-    LoadSceneResourceDefault(SLOT(r), target_021e0f78, 0);
-    r = GetSpriteShapeSizeIndex(0x28);
-    LoadSceneResourceDefault(SLOT(r), target_021e0f78, 0);
-    r = GetSpriteShapeSizeIndex(0x24);
+    r = GetPaletteIndexForTarget(0x14);
+    LoadPaletteFile(SLOT(r), target_021e0f64, 0);
+    r = GetPaletteIndexForTarget(0x18);
+    LoadPaletteFile(SLOT(r), target_021e0f78, 0);
+    r = GetPaletteIndexForTarget(0x28);
+    LoadPaletteFile(SLOT(r), target_021e0f78, 0);
+    r = GetPaletteIndexForTarget(0x24);
     LoadPaletteFileToBuffer(SLOT(r), target_021e0f8c, 0x40, 0x40, 0xe0);
-    r = GetSpriteShapeSizeIndex(0x24);
+    r = GetPaletteIndexForTarget(0x24);
     LoadPaletteFileToBuffer(SLOT(r), target_021e0fa0, 0x100, 0x100, 0x20);
-    r = GetSpriteShapeSizeIndex(0x24);
+    r = GetPaletteIndexForTarget(0x24);
     LoadPaletteFileToBuffer(SLOT(r), target_021e0fb4, 0x120, 0x120, 0x20);
 
     LoadCharacterGraphicsFile(0x14, target_021e0fc8, 0, 1);
@@ -180,11 +182,11 @@ extern "C" void SetUpMainMenu(u8 *p)
     LoadObjCharFile(0x10, target_021e100c, 0, 1);
     LoadObjCharFile(0x20, target_021e100c, 0, 1);
     ResetBackgroundLayers(gBgLayers);
-    ReloadBackgroundPalettes(gBgLayers);
-    SetSceneLayerParams(target_021a0b20, 3, 0);
-    SetSceneLayerParams(gSubBg1, 3, 0);
+    ClearAllBgLayers(gBgLayers);
+    SetTilemapFormatAndSize(target_021a0b20, 3, 0);
+    SetTilemapFormatAndSize(gSubBg1, 3, 0);
     LoadScreenTilemap(gBgLayers, target_021e1020, 0, 0);
-    LoadScreenTilemap(target_021a0b5c, target_021e1034, 0, 0);
+    LoadScreenTilemap(gSubBg3, target_021e1034, 0, 0);
     gBgLayers[0x10] = 1;
     gBgLayers[0x24] = 1;
     gBgLayers[0x60] = 1;
@@ -198,10 +200,10 @@ extern "C" void SetUpMainMenu(u8 *p)
         LoadScreenTilemap(p + 0x25a0 + i * 0x14, target_021e063c[i], 0, 0);
     }
     LoadScreenTilemap(p + 0x2604, target_021e104c, 0, 0);
-    PW(0x24c8) = LoadAndRegisterPaletteFile(p + 0x24d0, target_021e1064, 0);
-    PW(0x24cc) = LoadAndRegisterTextureFile(p + 0x24d4, target_021e1078, 0);
-    LoadBgPaletteSlot(0x14, 0);
-    LoadBgPaletteSlot(0x15, 0);
+    PW(0x24c8) = LoadCellBankFile(p + 0x24d0, target_021e1064, 0);
+    PW(0x24cc) = LoadAnimationBankFile(p + 0x24d4, target_021e1078, 0);
+    ClearVramTile(0x14, 0);
+    ClearVramTile(0x15, 0);
 
     AttachSpriteWidgetToVector(p + 0x263c, p + 0x2714, target_021e0c94, 0xb, NODE(p), PW(0x24d0), PW(0x24d4), 0);
     AttachSpriteWidgetToVector(p + 0x36e4, p + 0x37bc, target_021e03f0, 2, NODE(p), PW(0x24d0), PW(0x24d4), 0);
@@ -215,8 +217,8 @@ extern "C" void SetUpMainMenu(u8 *p)
     AddDisplayChild(p + 0x38, p + 0x4178);
     AddDisplayChild(p + 0x38, p + 0x19c);
 
-    if (CheckScriptSceneReady(p + 0x4178) != 0) {
-        InitSceneScriptControls(p);
+    if (ResumeTutorialScript(p + 0x4178) != 0) {
+        SetUpSceneBalloon(p);
         PW(0x41d0) = (s32)NODE(p);
         PW(0x4290) = (s32)(p + 0x409c);
         PW(0x4294) = (s32)(p + 0xedc);
@@ -237,7 +239,7 @@ extern "C" void SetUpMainMenu(u8 *p)
         }
     }
 
-    r = GetSpriteShapeSizeIndex(0x24);
+    r = GetPaletteIndexForTarget(0x24);
     LoadPaletteFileToBuffer(SLOT(r), target_021e0678[gMainMenuSelection], 0, 0, 0x40);
     LoadCharacterGraphicsFile(0x25, target_021e0628[gMainMenuSelection], 0, 1);
     LoadCharacterGraphicsFile(0x26, target_021e0650[gMainMenuSelection], 0, 1);
@@ -254,7 +256,7 @@ extern "C" void SetUpMainMenu(u8 *p)
         *(s16 *)(p + 0x3588) = x;
         *(s16 *)(p + 0x358a) = y;
     }
-    StartSlideInFromLeft(p + 0x3f2c, 0x68, 8, NODE(p), gNoCallback[0], gNoCallback[1]);
+    MoveLeftThen(p + 0x3f2c, 0x68, 8, NODE(p), gNoCallback[0], gNoCallback[1]);
     ShowMainMenuSign(p);
     PW(0x40f4) = (s32)NODE(p);
     p[0x40bd] = (p[0x40bd] & ~1) | 1;
@@ -279,10 +281,10 @@ extern "C" void SetUpMainMenu(u8 *p)
     StartDisplayFade(p + 0x409c, 1, 0x10, 1, 1);
     PW(0x4150) = gNoCallback[0];
     PW(0x4154) = gNoCallback[1];
-    LoadTwoResources(target_021e108c);
+    SetRomDirectory(target_021e108c);
     LoadScreenTilemap(p + 0x2618, target_021e1098, 0, 0);
 
-    if ((*(u32 *)(target_021a4d24 + 0xb2c) & 0x1000) == 0) {
+    if ((*(u32 *)(gSaveRecord2000 + 0xb2c) & 0x1000) == 0) {
         ShowDateTimeQuestion(p);
         s32 z0 = gNoCallback[0];
         s32 z1 = gNoCallback[1];

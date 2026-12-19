@@ -2,7 +2,7 @@
 #define ApplyEditorObjectOrder ov019_021e86a4_usa_ApplyEditorObjectOrder
 #define CloseEditorObjectOrder target_021e872c
 #define gSaveWriteRecord target_021cb850
-#define SetObjectOrder target_020315fc
+#define SetGameObjectOrder target_020315fc
 #define CountActiveMicrogameObjects target_020313b4
 /* NAMES END */
 typedef signed char s8;
@@ -15,7 +15,7 @@ struct GameData {
 };
 extern "C" {
 extern GameData *gSaveWriteRecord;  /* the game being edited (CurrentGame) */
-void SetObjectOrder(GameData *, int place, int object),
+void SetGameObjectOrder(GameData *, int place, int object),
     CloseEditorObjectOrder(MicrogameEditor *, void *);
 int CountActiveMicrogameObjects(GameData *);
 }
@@ -29,7 +29,7 @@ extern "C" void ApplyEditorObjectOrder(MicrogameEditor *editor, void *button) {
   int j;
   GameData **game = &gSaveWriteRecord;
   for (i = 0; i < EDITOR_OBJECTS; i++)
-    SetObjectOrder(*game, i, editor->objectOrder[i]);
+    SetGameObjectOrder(*game, i, editor->objectOrder[i]);
   for (j = 0; j < CountActiveMicrogameObjects(*game); j++)
     (*game)->rank[editor->objectOrder[j]] = j;
   CloseEditorObjectOrder(editor, button);

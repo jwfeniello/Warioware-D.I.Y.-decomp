@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitEditorActionChanges ov019_021e630c_usa_CommitEditorActionChanges
 #define WriteRuleBits target_0202d610
-#define CallWriteRuleBits target_0202d684
+#define WriteRuleBitsB target_0202d684
 #define ReadRuleBits target_0202d690
 #define ClampUnsigned_021e389c target_021e389c
 #define gNoCallback target_020bfc00
@@ -11,15 +11,15 @@
 #define InvalidateEditorListItems target_021fc764
 #define ClearEditorControlsDirtyFlag target_022036c0
 #define GetObjectArtFrameCount target_02031458
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ReleaseHandle_0208c230 target_0208c230
 #define GetEditorModePanel target_022059e8
 #define gSaveManagerHigh target_021cad24
 #define StopSoundHandle_02005be0 target_02005be0
 #define PlayMotionWithCallback target_0200ee5c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define ResetEditorIdleTimer target_02039d3c
-#define SuspendEditorPanelControls target_021e4714
+#define PressEditorItemButton target_021e4714
 #define AnimateEditorSlotControlMove target_021fd270
 #define ClearEditorActionHighlights target_021fd344
 #define SetupActionPanelSlide target_02202f80
@@ -45,17 +45,17 @@ extern MemberCallbackRecord gNoCallback;
 int StopSoundHandle_02005be0(u8 *, int);
 int SetMotionReverse(u8 *, int);
 int PlayMotionWithCallback(u8 *, int, MemberCallbackRecord);
-int MoveWidgetToAbsolutePositionAlt(u8 *, int, int, int, int);
+int MoveDisplayObjectTo(u8 *, int, int, int, int);
 void WriteRuleBits(void *, int, int, int);
-int CallWriteRuleBits(void *, int, int, int);
+int WriteRuleBitsB(void *, int, int, int);
 int ReadRuleBits(void *, int, int);
 int GetObjectArtFrameCount(int, int, int);
-int ActivateButtonAndPlaySound(u8 *, u8 *, int, int, int);
+int ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int);
 int ResetEditorIdleTimer(u8 *);
 int ReleaseHandle_0208c230(u8 *, int);
 extern int gSaveManagerHigh;
 int ClampUnsigned_021e389c(int, int, int);
-int SuspendEditorPanelControls(u8 *, u8 *);
+int PressEditorItemButton(u8 *, u8 *);
 int InvalidateEditorListItems(u8 *);
 int AnimateEditorSlotControlMove(u8 *, int, int);
 int ClearEditorActionHighlights(u8 *);
@@ -138,7 +138,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   switch (state) {
   case EDITOR_WIN_CONDITION:
   case EDITOR_RULE_ITEM:
-    SuspendEditorPanelControls(editor, panel);
+    PressEditorItemButton(editor, panel);
     break;
   case 0x1D:
     SCENE->control.flags = (u8)(SCENE->control.flags | CONTROL_BUSY);
@@ -147,12 +147,12 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   case EDITOR_EDIT_ACTION:
   case EDITOR_EDIT_CONDITION:
   case 0xC:
-    ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, panel, 0, 1, 0);
     SCENE->control.flags = (u8)(SCENE->control.flags | CONTROL_BUSY);
     SetupScrolledPanelSlideA(editor, GetEditorModePanel(editor));
     break;
   default:
-    ActivateButtonAndPlaySound(editor, panel, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, panel, 0, 1, 0);
     SCENE->control.flags = (u8)(SCENE->control.flags | CONTROL_BUSY);
     nextControl = GetEditorModePanel(editor);
     if (nextControl != 0) {
@@ -220,10 +220,10 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   case 0x8:
   case 0x9:
   case 0xB:
-    CallWriteRuleBits(actions + actionOffset, 0x11, 0xA, ED->areaLeft);
-    CallWriteRuleBits(actions + actionOffset, 0x1B, 0xA, ED->areaTop);
-    CallWriteRuleBits(actions + actionOffset, 0x25, 0xA, ED->areaRight);
-    CallWriteRuleBits(actions + actionOffset, 0x2F, 0xA, ED->areaBottom);
+    WriteRuleBitsB(actions + actionOffset, 0x11, 0xA, ED->areaLeft);
+    WriteRuleBitsB(actions + actionOffset, 0x1B, 0xA, ED->areaTop);
+    WriteRuleBitsB(actions + actionOffset, 0x25, 0xA, ED->areaRight);
+    WriteRuleBitsB(actions + actionOffset, 0x2F, 0xA, ED->areaBottom);
     ED->savedLeft =
         (s16)ED->areaLeft;
     ED->savedTop =
@@ -261,8 +261,8 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     WriteRuleBits(condition, 4, 8, ED->pickedValue);
     break;
   case 0x11:
-    CallWriteRuleBits(condition, 0xC, 8, ED->areaLeft);
-    CallWriteRuleBits(condition, 0x14, 8, ED->areaRight);
+    WriteRuleBitsB(condition, 0xC, 8, ED->areaLeft);
+    WriteRuleBitsB(condition, 0x14, 8, ED->areaRight);
     break;
   case 0x12:
     if (ED->pickedValue !=
@@ -289,10 +289,10 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     WriteRuleBits(condition, 6, 4, ED->chosenObject);
     break;
   case 0x16:
-    CallWriteRuleBits(condition, 0xA, 0xA, ED->areaLeft);
-    CallWriteRuleBits(condition, 0x14, 0xA, ED->areaTop);
-    CallWriteRuleBits(condition, 0x1E, 0xA, ED->areaRight);
-    CallWriteRuleBits(condition, 0x28, 0xA, ED->areaBottom);
+    WriteRuleBitsB(condition, 0xA, 0xA, ED->areaLeft);
+    WriteRuleBitsB(condition, 0x14, 0xA, ED->areaTop);
+    WriteRuleBitsB(condition, 0x1E, 0xA, ED->areaRight);
+    WriteRuleBitsB(condition, 0x28, 0xA, ED->areaBottom);
     break;
   case 0x17:
     WriteRuleBits(condition, 0xC, 4, ED->chosenObject);
@@ -355,15 +355,15 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     WriteRuleBits(actions + actionOffset, 0xA, 2, ED->pickedValue);
     break;
   case 0x22:
-    CallWriteRuleBits(actions + actionOffset, 0x10, 0xA, ED->areaLeft);
-    CallWriteRuleBits(actions + actionOffset, 0x1A, 0xA, ED->areaTop);
+    WriteRuleBitsB(actions + actionOffset, 0x10, 0xA, ED->areaLeft);
+    WriteRuleBitsB(actions + actionOffset, 0x1A, 0xA, ED->areaTop);
     break;
   case 0x23:
     WriteRuleBits(actions + actionOffset, 0xC, 4, ED->chosenObject);
     break;
   case 0x24:
-    CallWriteRuleBits(actions + actionOffset, 0x10, 0xA, ED->areaLeft);
-    CallWriteRuleBits(actions + actionOffset, 0x1A, 0xA, ED->areaTop);
+    WriteRuleBitsB(actions + actionOffset, 0x10, 0xA, ED->areaLeft);
+    WriteRuleBitsB(actions + actionOffset, 0x1A, 0xA, ED->areaTop);
     break;
   case 0x25:
     if (ED->pickedValue !=
@@ -373,8 +373,8 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     WriteRuleBits(actions + actionOffset, 0x24, 2, ED->pickedValue);
     break;
   case 0x26:
-    CallWriteRuleBits(actions + actionOffset, 0x26, 0xA, ED->areaLeft);
-    CallWriteRuleBits(actions + actionOffset, 0x30, 0xA, ED->areaTop);
+    WriteRuleBitsB(actions + actionOffset, 0x26, 0xA, ED->areaLeft);
+    WriteRuleBitsB(actions + actionOffset, 0x30, 0xA, ED->areaTop);
     break;
   case 0x27:
     WriteRuleBits(actions + actionOffset, 0x3A, 4, ED->angle);
@@ -403,10 +403,10 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   case 0x2C:
   case 0x2D:
   case 0x2F:
-    CallWriteRuleBits(actions + actionOffset, 0x16, 0xA, ED->areaLeft);
-    CallWriteRuleBits(actions + actionOffset, 0x20, 0xA, ED->areaTop);
-    CallWriteRuleBits(actions + actionOffset, 0x2A, 0xA, ED->areaRight);
-    CallWriteRuleBits(actions + actionOffset, 0x34, 0xA, ED->areaBottom);
+    WriteRuleBitsB(actions + actionOffset, 0x16, 0xA, ED->areaLeft);
+    WriteRuleBitsB(actions + actionOffset, 0x20, 0xA, ED->areaTop);
+    WriteRuleBitsB(actions + actionOffset, 0x2A, 0xA, ED->areaRight);
+    WriteRuleBitsB(actions + actionOffset, 0x34, 0xA, ED->areaBottom);
     break;
   case 0x2E:
     WriteRuleBits(actions + actionOffset, 0x12, 4, ED->chosenObject);
@@ -421,10 +421,10 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     WriteRuleBits(actions + actionOffset, 0xC, 3, ED->pickedValue);
     break;
   case 0x33:
-    CallWriteRuleBits(actions + actionOffset, 0xF, 0xA, ED->areaLeft);
-    CallWriteRuleBits(actions + actionOffset, 0x19, 0xA, ED->areaTop);
-    CallWriteRuleBits(actions + actionOffset, 0x23, 0xA, ED->areaRight);
-    CallWriteRuleBits(actions + actionOffset, 0x2D, 0xA, ED->areaBottom);
+    WriteRuleBitsB(actions + actionOffset, 0xF, 0xA, ED->areaLeft);
+    WriteRuleBitsB(actions + actionOffset, 0x19, 0xA, ED->areaTop);
+    WriteRuleBitsB(actions + actionOffset, 0x23, 0xA, ED->areaRight);
+    WriteRuleBitsB(actions + actionOffset, 0x2D, 0xA, ED->areaBottom);
     break;
   case 0x34:
     WriteRuleBits(actions + actionOffset, 0x37, 3, ED->chosenSpeed);
@@ -433,8 +433,8 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
     WriteRuleBits(actions + actionOffset, 8, 4, ED->chosenObject);
     break;
   case 0x36:
-    CallWriteRuleBits(actions + actionOffset, 0xC, 0xA, ED->areaLeft);
-    CallWriteRuleBits(actions + actionOffset, 0x16, 0xA, ED->areaTop);
+    WriteRuleBitsB(actions + actionOffset, 0xC, 0xA, ED->areaLeft);
+    WriteRuleBitsB(actions + actionOffset, 0x16, 0xA, ED->areaTop);
     break;
   case 0x37:
     WriteRuleBits(actions + actionOffset, 0x20, 0xA, ED->chosenSpeed);
@@ -597,7 +597,7 @@ extern "C" void CommitEditorActionChanges(u8 *editor,
   case 0x30:
   case 0x23:
   case 0xA:
-    MoveWidgetToAbsolutePositionAlt(editor + SCENE_OFFSET(objectInfoPanel), 0x100, GetEditorToolbarOffset(editor), 8, 4);
+    MoveDisplayObjectTo(editor + SCENE_OFFSET(objectInfoPanel), 0x100, GetEditorToolbarOffset(editor), 8, 4);
     PlayMotionWithCallback(editor + SCENE_OFFSET(objectInfoPanel), 0, gNoCallback);
     break;
   }

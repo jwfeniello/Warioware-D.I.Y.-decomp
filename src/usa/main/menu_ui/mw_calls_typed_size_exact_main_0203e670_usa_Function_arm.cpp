@@ -3,13 +3,14 @@
 #define gKeyInput target_020c975c
 #define DynamicCast target_020b6384
 #define StartAnimationSimple target_0200d730
+#define gTypeInfoCDisplayObject target_020c0544
 #define SetEntryAnimation target_02011960
 #define ClearMotion target_0200d814
 #define GetAbsoluteX target_0200eed4
 #define ClampInt_0203e654 target_0203e654
 #define PlaySoundEffect target_02005ba4
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectTo target_0200f084
+#define MoveDisplayObjectToObject target_0200f144
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -20,7 +21,7 @@ typedef unsigned int u32;
 extern "C" {
 /* gKeyInput: word 0 probably the held buttons; valid while byte 0x78 is set. */
 extern u8 gKeyInput[];
-extern u8 target_020c0544[];              /* RTTI of the control classes (DynamicCast to CSprite) */
+extern u8 gTypeInfoCDisplayObject[];              /* RTTI of the control classes (DynamicCast to CSprite) */
 extern u8 target_020c0588[];
 MenuSprite *DynamicCast(MenuSprite *object, void *from, void *to, s32 offset);
 void SetEntryAnimation(MenuSprite *sprite, s32 a, s32 b);
@@ -30,8 +31,8 @@ void StartAnimationSimple(u8 *motion, s32 time, s32 animation);
 s32 GetAbsoluteX(void *control);
 void ClampInt_0203e654(s32 *value, s32 low, s32 high);
 void PlaySoundEffect(u8 *sound, s32 id);
-void MoveWidgetToAbsolutePositionAlt(void *control, s32 x, s32 y, s32 frames, s32 curve);
-void MoveSpriteToObjectPos(void *sprite, void *target, s32 frames, s32 curve);
+void MoveDisplayObjectTo(void *control, s32 x, s32 y, s32 frames, s32 curve);
+void MoveDisplayObjectToObject(void *sprite, void *target, s32 frames, s32 curve);
 }
 
 struct ShelfReceiver;
@@ -55,7 +56,7 @@ extern "C" void ShowPreviousShelfPage(Shelf *shelf, MenuSprite *arrow)
     }
     MenuSprite *sprite = arrow;
     if (sprite != 0) {
-        sprite = DynamicCast(sprite, target_020c0544, target_020c0588, -1);
+        sprite = DynamicCast(sprite, gTypeInfoCDisplayObject, target_020c0588, -1);
     }
     const MenuLayout *layout = sprite->layout;
     SetEntryAnimation(sprite, 0, 1);
@@ -68,8 +69,8 @@ extern "C" void ShowPreviousShelfPage(Shelf *shelf, MenuSprite *arrow)
         PlaySoundEffect(shelf->list.sound, layout->pressSound);
     }
     shelf->page = page;
-    MoveWidgetToAbsolutePositionAlt(&shelf->strip, (s16)(-shelf->page * SHELF_PAGE_WIDTH), -2, 8, 4);
-    MoveSpriteToObjectPos(&shelf->buttons[SHELF_BUTTON_MARKER], &shelf->buttons[shelf->page], 8, 4);
+    MoveDisplayObjectTo(&shelf->strip, (s16)(-shelf->page * SHELF_PAGE_WIDTH), -2, 8, 4);
+    MoveDisplayObjectToObject(&shelf->buttons[SHELF_BUTTON_MARKER], &shelf->buttons[shelf->page], 8, 4);
     shelf->hoverTimer = 0;
     if (*(ShelfCallback *)&shelf->onPageChange != 0 && shelf->list.receiver != 0) {
         (((ShelfReceiver *)shelf->list.receiver)->**(ShelfCallback *)&shelf->onPageChange)(shelf);

@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetObjectFrameEditor ov017_021f8b90_usa_native_null
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define OpenObjectFrameEditor target_021f8a0c
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +10,7 @@ typedef unsigned char u8;
 
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" u32 SeekControlAnimationToEnd(void *);
+extern "C" u32 JumpObjectMotionToEnd(void *);
 extern "C" void OpenObjectFrameEditor(GraphicsObjectMenu *);
 
 /* Fade callback (table entry 66) set by the cancel button of the copy
@@ -25,11 +24,11 @@ extern "C" void ResetObjectFrameEditor(GraphicsObjectMenu *menu) {
     menu->controlFlags &= ~GRAPHICS_SCENE_BUSY;
     *(Callback *)&menu->fadeCallback = 0;
     OpenObjectFrameEditor(menu);
-    SeekControlAnimationToEnd(&menu->digitList);
-    SeekControlAnimationToEnd(&menu->animationList);
+    JumpObjectMotionToEnd(&menu->digitList);
+    JumpObjectMotionToEnd(&menu->animationList);
     i = 0;
     do {
-        SeekControlAnimationToEnd(&menu->menuButtons[i]);
+        JumpObjectMotionToEnd(&menu->menuButtons[i]);
         i += 1;
     } while (i < 10);
 }

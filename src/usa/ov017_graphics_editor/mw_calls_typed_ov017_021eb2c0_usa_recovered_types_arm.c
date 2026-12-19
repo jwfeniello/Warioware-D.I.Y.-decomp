@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ToggleBackgroundLayerButton ov017_021eb2c0_usa_recovered_types
 #define DrawSelectionFrame target_021f2d0c
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define ToggleFrameOverlayButton target_021eb38c
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
@@ -15,7 +14,7 @@ typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
 
 void DrawSelectionFrame(GraphicsEditor *);
-void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, s32, s32, s32);
+void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, s32, s32, s32);
 void AnimatePromptTextFromTable(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void ToggleFrameOverlayButton(GraphicsEditor *, GraphicsWidget *);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *);
@@ -49,7 +48,7 @@ void ToggleBackgroundLayerButton(GraphicsEditor *editor, GraphicsWidget *button)
     } else {
         off = 0;
     }
-    ActivateButtonAndPlaySound(editor, button, off, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, off, 1, 0);
     AnimatePromptTextFromTable(editor, button, (s32) editor->backgroundShown, 0);
     ClampCanvasScrollAndUpdateArrows(editor);
     DrawSelectionFrame(editor);

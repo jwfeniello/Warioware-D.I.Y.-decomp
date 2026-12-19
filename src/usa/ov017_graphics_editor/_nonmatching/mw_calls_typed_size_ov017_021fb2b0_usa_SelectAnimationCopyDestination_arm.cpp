@@ -5,7 +5,7 @@
 #define GetObjectArtFrameCount target_02031458
 #define gSaveManagerHigh target_021cad24
 #define GetObjectSize target_02030fec
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define ShowAnimationCopyDestPrompt target_021fdba8
 #define RenderResizedAnimationFrames target_021fdd2c
 #define SetUpAnimationPlayer target_021ff4e0
@@ -25,7 +25,7 @@ extern u8 gSaveManagerHigh[];
 extern int gGraphicsSelectorObject, gGraphicsMenuObject;
 int GetObjectArtFrameCount(u8 *, int, int);
 u8 GetObjectSize(u8 *, int);
-void MoveSpriteToObjectPos(u8 *, Widget *, int, int), ShowAnimationCopyDestPrompt(u8 *),
+void MoveDisplayObjectToObject(u8 *, Widget *, int, int), ShowAnimationCopyDestPrompt(u8 *),
     RenderResizedAnimationFrames(u8 *, int, int, int), SetUpAnimationPlayer(u8 *, int),
     DrawAnimationNameLabel(u8 *), SetFrameEditorPanelCallback(u8 *, int, int, int),
     UpdateAnimationCostDisplay(u8 *, int, int, int, int), SetControlVisibility(u8 *, int);
@@ -54,7 +54,7 @@ extern "C" void SelectAnimationCopyDestination(u8 *s) {
       break;
     ++(*(int *)(s + 0xfbd0));
   }
-  MoveSpriteToObjectPos(s + 0x65f8,
+  MoveDisplayObjectToObject(s + 0x65f8,
                   &((Widget *)(s + 0x3688))[*(int *)(s + 0xfbd0) + 20], 8, 4);
   ShowAnimationCopyDestPrompt(s);
   int size = GetObjectSize(*owner, gGraphicsMenuObject);

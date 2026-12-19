@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ScrollMenuListDown ov009_021df93c_usa_ScrollMenuListDown
 #define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/message_board.h"
 extern "C" {
 extern SceneCallback gBoardHandlers[];
 void PlaySoundEffect(unsigned char *, int);
-void ActivateButtonAndPlaySound(MessageBoard *, MenuSprite *, int, int, int);
+void ShowButtonStateAndPlaySound(MessageBoard *, MenuSprite *, int, int, int);
 }
 
 /* The down arrow is touched (BOARD_HANDLER_DOWN): presses the button, sets
@@ -16,7 +16,7 @@ void ActivateButtonAndPlaySound(MessageBoard *, MenuSprite *, int, int, int);
  * played twice, as in the retail code. */
 extern "C" void ScrollMenuListDown(MessageBoard *board, MenuSprite *arrow) {
   PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_SCROLL);
-  ActivateButtonAndPlaySound(board, arrow, 0, 1, 0);
+  ShowButtonStateAndPlaySound(board, arrow, 0, 1, 0);
   SceneCallback release, callback7C, repeat;
   release = gBoardHandlers[BOARD_HANDLER_DOWN_RELEASE + 1];
   release.adjust -= SCENE_CALLBACK_ADJUST;

@@ -1,7 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SettleShelfItemInExtraSlot main_02040604_usa_angr
 #define DynamicCast target_020b6384
+#define gTypeInfoCDisplayObject target_020c0544
 #define gNoCallback target_020bfc00
 #define gShelfHandlers target_020c1bf4
 /* NAMES END */
@@ -11,7 +11,7 @@ typedef unsigned short u16;
 
 extern MenuSprite *DynamicCast();
 /* RTTI of the control classes (DynamicCast to CSprite). */
-extern int target_020c0544;
+extern int gTypeInfoCDisplayObject;
 extern int target_020c0588;
 extern SceneCallback gNoCallback;
 extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
@@ -25,7 +25,7 @@ void SettleShelfItemInExtraSlot(unsigned int shelf, MenuSprite *item)
 
     sprite = item;
     if (item)
-        sprite = DynamicCast(sprite, &target_020c0544, &target_020c0588, -0x1);
+        sprite = DynamicCast(sprite, &gTypeInfoCDisplayObject, &target_020c0588, -0x1);
     sprite->attributes &= ~SCENE_SPRITE_PRIORITY_MASK;
     item->done = gNoCallback;
     item->step = gShelfHandlers[SHELF_HANDLER_EXTRA_SLOT_STEP];

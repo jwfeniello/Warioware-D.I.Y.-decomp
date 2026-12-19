@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferRecordDigits_021f5654 ov005_021f5654_usa_UpdateTransferRecordDigits
 #define ParseTransferRecordNumber target_021dea28
-#define GetSpriteTileIndex target_02088938
+#define GetAnimationFrameIndex target_02088938
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -19,7 +19,7 @@ struct Record {
 };
 extern "C" {
 extern u8 *target_021a2b90;
-int ParseTransferRecordNumber(u8 *), GetSpriteTileIndex(void *);
+int ParseTransferRecordNumber(u8 *), GetAnimationFrameIndex(void *);
 void SetSpriteAnimationIndex(void *, short), SetControlVisibility(void *, int);
 }
 static inline void place(Widget *w, short x, short y) {
@@ -46,7 +46,7 @@ extern "C" void UpdateTransferRecordDigits_021f5654(u8 *s) {
       value = 0;
     anchor = &((Widget *)(s + 0x11bcc))[row + 2];
     shift = row == *(int *)(target_021a2b90 + 0xf94);
-    if (shift && !GetSpriteTileIndex((u8 *)anchor + 0xe8))
+    if (shift && !GetAnimationFrameIndex((u8 *)anchor + 0xe8))
       shift++;
     digits = &((Digits *)(s + 0x13f24))[row];
     for (n = 0; n < 2; n++) {

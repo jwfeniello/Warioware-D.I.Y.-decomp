@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define OnGraphicsCanvasTouchUp ov017_021e5df8_usa_Function
 #define PlaySoundOnce target_02005bbc
 #define PlaySoundEffect target_02005ba4
 #define StopSoundHandle_02005be0 target_02005be0
-#define StartSlideInVertical target_0200f5a4
+#define SetSlideInFromTop target_0200f5a4
 #define gGraphicsEditFrame target_021a2c88
 #define BlitCanvasBrush target_0201308c
 #define SwapWords_021e5de4 target_021e5de4
@@ -25,6 +26,7 @@
 #define ClearFieldAndResetCastSprite_021ea334 target_021ea334
 #define ClearFieldAndResetCastSprite_021ea418 target_021ea418
 #define ClearFieldAndResetCastSprite_021ea4f8 target_021ea4f8
+#define gPaintScreenCallbacks target_02202600
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -51,7 +53,7 @@ void PlaySoundEffect(u8 *a, int b);
 void StopSoundHandle_02005be0(u8 *a, int b);
 void PlaySoundOnce(u8 *a, int b);
 void SetControlVisibility(u8 *a, int b);
-void StartSlideInVertical(u8 *a, int b);
+void SetSlideInFromTop(u8 *a, int b);
 void SwapWords_021e5de4(s32 *a, s32 *b);
 int Abs_020a7c48(int v);
 void ClearFieldAndResetCastSprite_021ea254(u8 *o, u8 *p);
@@ -60,14 +62,14 @@ void ClearFieldAndResetCastSprite_021ea418(u8 *o, u8 *p);
 void ClearFieldAndResetCastSprite_021ea4f8(u8 *o, u8 *p);
 
 extern s32 gGraphicsEditFrame;
-extern u8 target_02202600[];
+extern u8 gPaintScreenCallbacks[];
 extern u8 target_021ff8c8[];
 }
 
 #define O8(off) (*(u8 *)(o + (off)))
 #define O16(off) (*(u16 *)(o + (off)))
 #define O32(off) (*(s32 *)(o + (off)))
-#define T32(off) (*(s32 *)(target_02202600 + (off)))
+#define T32(off) (*(s32 *)(gPaintScreenCallbacks + (off)))
 #define STATE O32(0x1cd94)
 #define X0 O32(0x1dda0)
 #define Y0 O32(0x1dda4)
@@ -80,7 +82,7 @@ extern u8 target_021ff8c8[];
     PlaySoundEffect(o + 0x2b64, 0x30);                                        \
     StopSoundHandle_02005be0(o + 0x2b6c, 0)
 
-extern "C" void ov017_021e5df8_usa_Function(u8 *o)
+extern "C" void OnGraphicsCanvasTouchUp(u8 *o)
 {
     s32 st;
     if (IsGraphicsEditLocked(o) != 0)
@@ -185,9 +187,9 @@ extern "C" void ov017_021e5df8_usa_Function(u8 *o)
         O8(0x1cd9e) = 1;
         STATE = 5;
         PlaySoundEffect(o + 0x2b64, 0x33);
-        StartSlideInVertical(o + 0x9aa8, 0x20);
-        StartSlideInVertical(o + 0x9c18, 0x20);
-        StartSlideInVertical(o + 0x9d88, 0x20);
+        SetSlideInFromTop(o + 0x9aa8, 0x20);
+        SetSlideInFromTop(o + 0x9c18, 0x20);
+        SetSlideInFromTop(o + 0x9d88, 0x20);
         O8(0x97f4) |= 1;
         O8(0x9964) |= 1;
         O8(0x9ad4) |= 1;

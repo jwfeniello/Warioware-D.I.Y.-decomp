@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitBackupDevice main_02006cb0_usa_resource_names
 #define RetryCardOperation target_020076b4

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetRecordBeatSpeed ov007_021e40bc_usa_m2c
 #define _s32_div_f target_020b3f68

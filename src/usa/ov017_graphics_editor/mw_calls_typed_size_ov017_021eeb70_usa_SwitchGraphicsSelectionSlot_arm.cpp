@@ -3,8 +3,9 @@
 #define AnimatePromptTextFromTable target_02037cf8
 #define gGraphicsEditTarget target_021a2c94
 #define CopyCanvasLayerBuffer target_02012c1c
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define PlaySoundEffect target_02005ba4
+#define gPaintScreenCallbacks target_02202600
 /* NAMES END */
 
 #include "generated/ov017_graphics_tool.h"
@@ -17,7 +18,7 @@
  * parameters, hence the casts. */
 extern "C" {
 extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
-void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *), GetSpriteTileOffsetForEngine(GraphicsTileLayer *),
+void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *), QueueTileLayerUpload(GraphicsTileLayer *),
     PlaySoundEffect(GraphicsSound *, int);
 }
 
@@ -31,8 +32,8 @@ extern "C" void SwapCanvasUndoBuffer(GraphicsEditor *editor,
                                                                GraphicsWidget *control) {
   AnimatePromptTextFromTable((u8 *)editor, (u8 *)control, editor->undoDone ? 1 : 2, 0);
   {
-    MemberCallbackRecord p = {target_02202600[CALLBACK_RESET_BUTTON].functionAddress,
-                              target_02202600[CALLBACK_RESET_BUTTON].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gPaintScreenCallbacks[CALLBACK_RESET_BUTTON].functionAddress,
+                              gPaintScreenCallbacks[CALLBACK_RESET_BUTTON].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&control->callbackA4 = p;
   }
   editor->canvasBuffer = !editor->canvasBuffer;
@@ -40,7 +41,7 @@ extern "C" void SwapCanvasUndoBuffer(GraphicsEditor *editor,
     for (int i = 0; i < GRAPHICS_CANVAS_FRAMES; ++i) {
       CopyCanvasLayerBuffer(&editor->subCanvas[i],
                       &editor->canvas[i][editor->canvasBuffer]);
-      GetSpriteTileOffsetForEngine(&editor->subLayers[i]);
+      QueueTileLayerUpload(&editor->subLayers[i]);
     }
   }
   PlaySoundEffect(&editor->soundEffects, editor->undoDone ? 15 : 16);

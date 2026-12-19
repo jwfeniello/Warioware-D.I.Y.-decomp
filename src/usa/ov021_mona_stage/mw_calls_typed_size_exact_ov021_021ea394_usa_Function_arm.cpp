@@ -3,168 +3,147 @@
 #define LoadTileResourceAt target_02008fac
 #define LoadPaletteFromMemory target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
+#define SetControlVisibility target_0200ea20
+#define UpdateSpriteImageMatrix target_0200a90c
 #define gScreens target_020c94f4
 #define gBgLayers target_021a0ad0
 #define gSubBg1 target_021a0b34
-#define SetControlVisibility target_0200ea20
-#define UpdateSpriteImageMatrix target_0200a90c
-#define gMainBg1 target_021a0ae4
 #define _s32_div_f target_020b3f68
-#define SetSpritePosition_021e9458 target_021e9458
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define SetStageSpritePosition_ov021 target_021e9458
+#define gMainBg1 target_021a0ae4
+#define GetPaletteIndexForTarget target_02007eb0
 #define gPlayTempo target_020c0b70
-#define gPalettes target_021a0a6c
 /* NAMES END */
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/mona_stage.h"
 
 extern "C" {
 int _s32_div_f(int num, int den);
-void SetControlVisibility(void *obj, int on);
-void UpdateSpriteImageMatrix(void *anim);
-void SetSpritePosition_021e9458(void *obj, int x, int y);
-int GetSpriteShapeSizeIndex(int id);
-void LoadPaletteFromMemory(void *entry, u32 res, int a, int b, int c);
-void LoadSceneBackgroundCharData(int id, u32 res, int a, int b);
-void LoadTileResourceAt(void *ctx, int a, void *data);
-
-extern s32 gPlayTempo;
-struct G94 { u8 p0[0x10]; u32 f10; u8 p1[0x138 - 0x14]; u32 f138; };
-extern struct G94 gScreens;
-extern u8 gPalettes[];
-extern u32 target_021ed694[];
-extern u32 target_021ed700[];
-extern u32 target_021ed710[];
-extern u32 target_021ed740[];
-extern u32 target_021ed750[];
-extern u8 target_021a0af8[];
-extern u8 target_021a0b48[];
-extern u8 gMainBg1[];
-extern u8 gBgLayers[];
-extern u8 gSubBg1[];
+void SetControlVisibility(StageSprite *, int);
+void UpdateSpriteImageMatrix(SpriteImage *);
+void SetStageSpritePosition_ov021(StageSprite *, int x, int y);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int);
+void LoadSceneBackgroundCharData(int, int, int, int);
+void LoadTileResourceAt(BgLayer *, int, Tilemap *);
+extern MonaStageTables gMonaTables;
+extern int gMonaLostBottomChars[], gMonaLostTopChars[], gMonaLostBottomPalettes[], gMonaLostTopPalettes[];
 }
 
-struct Anim { u8 p0[0xc]; s32 d4; s32 d8; u16 dc; u8 p1[0x34 - 0x16]; };
-struct Obj {
-    u8 p0[0x14]; s16 x; s16 y; u8 p1[0xc8 - 0x18];
-    Anim anim; s32 q; u8 p2[0x164 - 0x100]; u16 bits; u8 p3[0x170 - 0x166];
-};
-struct Rec { s32 x, y, dx, dy, c, d, r, n; };
-struct Self {
-    u8 p0[0x411f4]; s32 idx; u8 p1[0x42890 - 0x411f8];
-    u8 snd[0x43138 - 0x42890];
-    Obj a[3]; Obj b[4]; Obj c[4]; Obj d[7]; Obj e;
-    u8 p2[0x45f38 - 0x44c88];
-    s32 px, py, vx, vy; u8 flag; u8 p3[3];
-    Rec recs[7];
-};
-#define FX(a, b) ((a) * (b) / 4096)
-#define ENTRY(id) (gPalettes + GetSpriteShapeSizeIndex(id) * 0xc)
-#define RAW(off) ((u8 *)o + (off))
+#define SetSpritePosition SetStageSpritePosition_ov021
+/* The floor the torch falls on, in pixels from the top of the top screen. */
+#define TORCH_FLOOR 384
+/* A tilemap by address: for the same code. */
+#define TILEMAP(member, index) \
+    ((Tilemap *)((u8 *)stage + (unsigned long)((MonaStage *)0)->member + (index) * sizeof(Tilemap)))
+/* Product of two 20.12 numbers. */
+#define FX_MUL(a, b) ((a) * (b) / 4096)
 
 #pragma always_inline on
-static inline void SetPos(Obj *p, s16 x, s16 y) { p->x = x; p->y = y; }
-static inline void StartAnim(Obj *p) { UpdateSpriteImageMatrix(&p->anim); }
+static inline void SetPosition(StageSprite *sprite, short x, short y) { sprite->x = x; sprite->y = y; }
+static inline void UpdateMatrix(StageSprite *sprite) { UpdateSpriteImageMatrix(&sprite->image); }
 
-extern "C" void MonaStage_UpdateLostOutro(Self *o, s32 t)
+/* Hook updateLostOutro: the torch of the lost life, burnt out, falls from
+ * the top screen to the bottom one, hits the floor and bounces away
+ * turning; seven bats fly out of the dark and grow until they are past the
+ * player; the corridor shakes from tick 46 to 54. The circle of light
+ * closes to black at the start and opens again after tick 92, unless that
+ * was the last life. */
+extern "C" void MonaStage_UpdateLostOutro(MonaStage *stage, int time)
 {
-    s32 f = t >> 12;
-    s32 q = _s32_div_f(gPlayTempo << 12, 0x78);
-    s32 i;
+    int tick = STAGE_TICKS(time);
+    int speed = _s32_div_f(gPlayTempo << 12, PLAY_TEMPO_BASE);  /* ticks per frame, 20.12 */
+    int i;
 
-    if (f > 0x18) {
-        s32 x, y;
-        o->vy += FX(q, 0x800);
-        o->px += FX(o->vx, q);
-        o->py += FX(o->vy, q);
-        y = o->py >> 12;
-        x = o->px >> 12;
-        if (y >= 0x180 && o->flag == 0) {
-            o->py = 0x180000;
-            o->vy *= -1;
-            o->vy /= 2;
-            o->flag = 1;
-            o->vx = 0x8000;
-            y = 0x180;
+    if (tick > 24) {
+        int x, y;
+        stage->torchSpeedY += FX_MUL(speed, 0x800);
+        stage->torchX += FX_MUL(stage->torchSpeedX, speed);
+        stage->torchY += FX_MUL(stage->torchSpeedY, speed);
+        y = stage->torchY >> 12;
+        x = stage->torchX >> 12;
+        if (y >= TORCH_FLOOR && stage->torchBounced == 0) {
+            stage->torchY = TORCH_FLOOR << 12;
+            stage->torchSpeedY *= -1;
+            stage->torchSpeedY /= 2;
+            stage->torchBounced = 1;
+            stage->torchSpeedX = 8 << 12;
+            y = TORCH_FLOOR;
         }
-        SetPos(&o->b[o->idx], x, y);
-        SetPos(&o->c[o->idx], x - 5, y - 0xf6);
-        if (o->flag != 0) {
-            Obj *p = &o->c[o->idx];
-            p->anim.dc = (p->anim.dc + FX(q, 0x2aaa)) % 0x10000;
-            StartAnim(&o->c[o->idx]);
+        SetPosition(&stage->torches[stage->play.lives], x, y);
+        SetPosition(&stage->fallingTorches[stage->play.lives], x - 5, y - 246);
+        if (stage->torchBounced != 0) {
+            StageSprite *torch = &stage->fallingTorches[stage->play.lives];
+            torch->image.rotation = (torch->image.rotation + FX_MUL(speed, 0x2aaa)) % 0x10000;
+            UpdateMatrix(&stage->fallingTorches[stage->play.lives]);
         }
     }
 
-    for (i = 0; i < 7; i++) {
-        Obj *p;
-        if (f > 0x48) {
-            SetControlVisibility(&o->d[i], 0);
+    for (i = 0; i < MONA_BATS; i++) {
+        StageSprite *bat;
+        if (tick > 72) {
+            SetControlVisibility(&stage->bats[i], 0);
             continue;
         }
-        if (f < o->recs[i].n)
+        if (tick < stage->batStates[i].start)
             continue;
-        p = &o->d[i];
-        o->recs[i].x += FX(q, o->recs[i].dx);
-        o->recs[i].y += FX(q, o->recs[i].dy);
-        o->recs[i].c += FX(q, o->recs[i].d);
-        SetSpritePosition_021e9458(p, (s16)(o->recs[i].x >> 12), (s16)(o->recs[i].y >> 12));
+        bat = &stage->bats[i];
+        stage->batStates[i].x += FX_MUL(speed, stage->batStates[i].speedX);
+        stage->batStates[i].y += FX_MUL(speed, stage->batStates[i].speedY);
+        stage->batStates[i].scale += FX_MUL(speed, stage->batStates[i].scaleSpeed);
+        SetSpritePosition(bat, (short)(stage->batStates[i].x >> 12), (short)(stage->batStates[i].y >> 12));
         {
-            s32 c = o->recs[i].c;
-            p->anim.d4 = c;
-            p->anim.d8 = c;
+            int scale = stage->batStates[i].scale;
+            bat->image.scaleX = scale;
+            bat->image.scaleY = scale;
         }
-        UpdateSpriteImageMatrix(&p->anim);
-        if (o->recs[i].c > 0x2200)
-            SetControlVisibility(p, 0);
+        UpdateSpriteImageMatrix(&bat->image);
+        if (stage->batStates[i].scale > MONA_BAT_SCALE_MAX)
+            SetControlVisibility(bat, 0);
     }
 
-    if (f < 0x2e || f > 0x36) {
-        LoadPaletteFromMemory(ENTRY(0x14), target_021ed694[0x1c / 4], 0, 0, 0x40);
-        LoadPaletteFromMemory(ENTRY(0x24), target_021ed694[0x5c / 4], 0, 0, 0x40);
-        LoadSceneBackgroundCharData(0x16, target_021ed694[0xdc / 4], 0, 1);
-        LoadTileResourceAt(target_021a0af8, 0, RAW(0x42534));
-        LoadSceneBackgroundCharData(0x26, target_021ed694[0x2c / 4], 0, 1);
-        LoadTileResourceAt(target_021a0b48, 0, RAW(0x42584));
+    if (tick < 46 || tick > 54) {
+        LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaTables.wonBottomPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+        LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaTables.wonTopPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaTables.wonBottomChars[0], 0, 1);
+        LoadTileResourceAt(&gMainBg2, 0, &stage->wonBottom[0]);
+        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaTables.wonTopChars[0], 0, 1);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->wonTop[0]);
     } else {
-        s32 k = (f - 0x2e) / 2;
-        if (k > 3)
-            k = 3;
-        LoadPaletteFromMemory(ENTRY(0x14), target_021ed740[k], 0, 0, 0x40);
-        LoadPaletteFromMemory(ENTRY(0x24), target_021ed750[k], 0, 0, 0x40);
-        LoadSceneBackgroundCharData(0x16, target_021ed700[k], 0, 1);
-        LoadTileResourceAt(target_021a0af8, 0, RAW(0x425d4) + k * 0x14);
-        LoadSceneBackgroundCharData(0x26, target_021ed710[k], 0, 1);
-        LoadTileResourceAt(target_021a0b48, 0, RAW(0x42624) + k * 0x14);
+        int picture = (tick - 46) / 2;
+        if (picture > 3)
+            picture = 3;
+        LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaLostBottomPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
+        LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaLostTopPalettes[picture], 0, 0, STAGE_PALETTE_BYTES);
+        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaLostBottomChars[picture], 0, 1);
+        LoadTileResourceAt(&gMainBg2, 0, TILEMAP(lostBottom, picture));
+        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaLostTopChars[picture], 0, 1);
+        LoadTileResourceAt(&gSubBg2, 0, TILEMAP(lostTop, picture));
     }
 
-    if (f > 0x5c && o->idx != 0) {
-        s32 k;
-        gScreens.f10 |= 2;
-        k = 4 - (f - 0x5c) / 2;
-        if (k < 1)
-            k = 1;
-        LoadTileResourceAt(gMainBg1, 0, RAW(0x42764) + k * 0x14);
-        gBgLayers[0x24] = 1;
-    } else if (f > 5) {
-        s32 k;
-        gScreens.f10 |= 2;
-        k = f - 6;
-        if (k > 5)
-            k = 5;
-        LoadTileResourceAt(gMainBg1, 0, RAW(0x42764) + k * 0x14);
-        gBgLayers[0x24] = 1;
+    if (tick > 92 && stage->play.lives != 0) {
+        int light;
+        gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG1;
+        light = 4 - (tick - 92) / 2;
+        if (light < 1)
+            light = 1;
+        LoadTileResourceAt(&gMainBg1, 0, TILEMAP(lightBottom, light));
+        gBgLayers[1].visible = 1;
+    } else if (tick > 5) {
+        int light;
+        gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG1;
+        light = tick - 6;
+        if (light > 5)
+            light = 5;
+        LoadTileResourceAt(&gMainBg1, 0, TILEMAP(lightBottom, light));
+        gBgLayers[1].visible = 1;
     }
 
-    gScreens.f138 |= 2;
-    if (f > 4)
-        LoadTileResourceAt(gSubBg1, 0, RAW(0x4287c));
-    else if (f > 2)
-        LoadTileResourceAt(gSubBg1, 0, RAW(0x42868));
+    gScreens[SCREEN_SUB].layers |= STAGE_LAYER_BG1;
+    if (tick > 4)
+        LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[2]);
+    else if (tick > 2)
+        LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[1]);
     else
-        LoadTileResourceAt(gSubBg1, 0, RAW(0x42854));
-    gBgLayers[0x74] = 1;
+        LoadTileResourceAt(&gSubBg1, 0, &stage->lightTop[0]);
+    gBgLayers[5].visible = 1;
 }

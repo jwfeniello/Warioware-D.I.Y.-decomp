@@ -13,7 +13,7 @@
 #define StartMotionDelay target_0200f274
 #define ResetMenuSoundState target_02005f8c
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
@@ -36,7 +36,7 @@ void InitTempoTiming(MusicTiming *, int), PositionArrangementTimelineMarkers(Rec
  * next press plays (HOME_HANDLER_PLAY_37). */
 extern "C" void ResetPreviewPlayback(RecordHome *home, RecordHomeSprite *button) {
   if (button)
-    ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+    ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
   target_0219f010[HOME_SYSTEM_BUSY] = 0;
   home->playing = 0;
   InitTempoTiming(&home->timing, 0);

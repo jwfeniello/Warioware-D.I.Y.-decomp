@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyCanvasToolStep_BrushLine ov017_021ee1f4_usa_m2c_sweep_sp2p4_byte
 #define ApplyCanvasBrushOutlineStep ov017_021ee24c_usa_m2c_sweep_sp2p4_byte

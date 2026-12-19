@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitStagePlateResources ov002_021de4fc_usa_cppvirtual
 #define InitCanvasSurface target_01ff82f0
 #define LoadCanvasCharFileWithFormat target_01ff8540
 #define AllocDynamicBuffer target_02007994
-#define LoadSceneResourceDefault target_02007a58
+#define LoadPaletteFile target_02007a58
 #define LoadScreenTilemap target_02009380
 /* NAMES END */
 typedef unsigned int u32;
@@ -43,7 +42,7 @@ extern "C" u8 target_021f23dc[]; /* "ShopBPlateG.NCLR" */
 extern "C" u8 target_021f23f0[]; /* "ShopBStage.NCGR.P" */
 extern "C" void InitCanvasSurface(...);
 extern "C" void AllocDynamicBuffer(...);
-extern "C" void LoadSceneResourceDefault(...);
+extern "C" void LoadPaletteFile(...);
 extern "C" void LoadScreenTilemap(...);
 
 /* The stage plate's resource set-up (probably a virtual function of
@@ -59,7 +58,7 @@ extern "C" void InitStagePlateResources(ShopStagePlate *plate)
   InitCanvasSurface(&plate->base.textImage,0xc,8);
   LoadScreenTilemap(&plate->base.tilemap,((u32)target_021f23cc),0,0);
   AllocDynamicBuffer(&plate->palette,0x1e0);
-  LoadSceneResourceDefault((int)(&plate->palette),((u32)target_021f23dc),0);
+  LoadPaletteFile((int)(&plate->palette),((u32)target_021f23dc),0);
   LoadCanvasCharFileWithFormat(&plate->stageImages,((u32)target_021f23f0),0,1);
   return;
 }

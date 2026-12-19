@@ -1,10 +1,10 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateMicTestMeter ov006_021e0174_usa_UpdateAveragedSceneMeter
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
 extern "C" {
-void ActivateButtonAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 }
 
 /* Offset of FactoryScene.micHistory. */
@@ -42,5 +42,5 @@ extern "C" void UpdateMicTestMeter(FactoryScene *scene) {
     level = 1;
   else
     level = 0;
-  ActivateButtonAndPlaySound(scene, &scene->micMeter, 0, level, 0);
+  ShowButtonStateAndPlaySound(scene, &scene->micMeter, 0, level, 0);
 }

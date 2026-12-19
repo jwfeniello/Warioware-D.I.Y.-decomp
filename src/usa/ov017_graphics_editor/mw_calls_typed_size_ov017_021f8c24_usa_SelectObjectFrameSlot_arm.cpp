@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectObjectAnimation ov017_021f8c24_usa_SelectObjectFrameSlot
 #define gGraphicsMenuObject target_021a2c64
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define gSaveManagerHigh target_021cad24
 #define GetObjectSize target_02030fec
 #define PlaySoundEffect target_02005ba4
@@ -33,7 +33,7 @@ void PlaySoundEffect(GraphicsSound *, int), SetMotionReverse(GraphicsWidgetList 
     UpdateObjectMenuButtons(GraphicsObjectMenu *),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
-    MoveSpriteToObjectPos(GraphicsWidget *, GraphicsWidget *, int, int);
+    MoveDisplayObjectToObject(GraphicsWidget *, GraphicsWidget *, int, int);
 }
 
 /* Entries of the callback table. */
@@ -70,8 +70,8 @@ extern "C" void SelectObjectAnimation(GraphicsObjectMenu *menu,
     RenderResizedAnimationFrames(menu, size, 0, 0);
     SetUpAnimationPlayer(menu, size);
     RefreshObjectAnimationSelector_021fe400(menu);
-    MoveSpriteToObjectPos(&menu->animationWidgets[ANIMATION_MARK], button, 8, 4);
-    MoveSpriteToObjectPos(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);
+    MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_MARK], button, 8, 4);
+    MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);
     {
       MemberCallbackRecord cb = target_02205524[CALLBACK_RESET_ANIM_CALLBACK];
       cb.encodedThisAdjustment -= 112;
@@ -90,7 +90,7 @@ extern "C" void SelectObjectAnimation(GraphicsObjectMenu *menu,
         menu->copySourceAnimation != animation) {
       menu->animation = animation;
       SetMotionReverse(&menu->framePanel, 0);
-      MoveSpriteToObjectPos(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);
+      MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);
       int size = GetObjectSize(*game, gGraphicsMenuObject);
       menu->selectorObject = gGraphicsMenuObject;
       RenderResizedAnimationFrames(menu, size, 0, 0);

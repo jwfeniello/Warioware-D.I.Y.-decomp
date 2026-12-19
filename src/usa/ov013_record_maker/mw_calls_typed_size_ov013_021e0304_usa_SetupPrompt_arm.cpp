@@ -5,7 +5,7 @@
 #define SizePromptToText target_020388fc
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
 #include "generated/prompt_positions.h"
@@ -18,7 +18,7 @@ extern MemberCallbackRecord gRecordHomeHandlers[];
 /* The Quit button: asks "Quit record editing?", or "Quit viewing record?"
  * while the record is read-only; yes goes on to HOME_HANDLER_ASK_SAVE. */
 extern "C" void OnRecordQuitButton(RecordHome *home, RecordHomeSprite *button) {
-  ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
   if (gEditLock == RECORD_HOME_EDIT_READ_ONLY) {
     SizePromptToText((u8 *)home, home->windowFrame,
                     GetMessageString(gMessageBank, RECORD_HOME_MSG_QUIT_VIEWING), HOME_PROMPT_FIRST_TILE, 1,

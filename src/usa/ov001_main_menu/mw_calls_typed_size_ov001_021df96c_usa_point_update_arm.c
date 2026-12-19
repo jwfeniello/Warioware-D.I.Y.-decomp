@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressMainMenuBack ov001_021df96c_usa_point_update
 #define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c
 #define StartDisplayFade target_02012198
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "wwdiy/main_menu.h"
 typedef unsigned int u32;
@@ -19,7 +18,7 @@ extern s32 gSound;
 extern s32 gMainMenuCallbacks[];
 void ResetMenuSoundState(void *, s32);
 void StartDisplayFade(void *, s32, s32, s32, u8);
-void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
+void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
 /* The back button (MAIN_MENU_CALLBACK_BACK): presses it, resets the menu
  * sound (0x10), fades the screen out and then ends the scene
@@ -28,7 +27,7 @@ void PressMainMenuBack(MainMenu *menu, SceneSprite *button) {
     s32 outgoing_0;
 
     outgoing_0 = 0;
-    ActivateButtonAndPlaySound(menu, button, 0U, 1, outgoing_0);
+    ShowButtonStateAndPlaySound(menu, button, 0U, 1, outgoing_0);
     ResetMenuSoundState(&gSound, 0x10);
     outgoing_0 = 1;
     StartDisplayFade(&menu->fade, SCENE_FADE_OUT, 0x10, 1, (u8) outgoing_0);

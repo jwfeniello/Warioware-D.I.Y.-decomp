@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EnterShipScreenState ov016_021e2f24_usa_value_layout
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define StartShipIntro target_021e296c
 #define StartShippingAnimation target_021e2abc
 #define SelectShipColor target_021e3268
@@ -14,7 +13,7 @@
 #include "wwdiy/ship_screen.h"
 
 extern int gShipPlaced;
-unsigned int SeekControlAnimationToEnd(void *);
+unsigned int JumpObjectMotionToEnd(void *);
 void StartShipIntro(ShipScreen *);
 void StartShippingAnimation(ShipScreen *);
 void SelectShipColor(ShipScreen *, int);
@@ -46,10 +45,10 @@ void EnterShipScreenState(ShipScreen *ship, unsigned char intro) {
         OpenShipDescriptionPage(ship);
         i = 0;
         do {
-            SeekControlAnimationToEnd(&ship->navButtons[i]);
+            JumpObjectMotionToEnd(&ship->navButtons[i]);
             i += 1;
         } while (i < SHIP_NAV_BUTTONS);
-        SeekControlAnimationToEnd(&ship->base.widgets[0]);
+        JumpObjectMotionToEnd(&ship->base.widgets[0]);
         return;
     case 1:
         ship->page = SHIP_PAGE_SHIPPING;

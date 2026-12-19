@@ -3,7 +3,7 @@
 #define gMessageBank target_021a2760
 #define ClampUnsigned_021e389c target_021e389c
 #define GetMessageString target_0200c3cc
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ShowFramePreviewPage target_02203dd0
 #define gSaveManagerHigh target_021cad24
 #define ReadRuleBits target_0202d690
@@ -25,7 +25,7 @@ extern u8 gSaveManagerHigh[], gMessageBank[];
 int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c(int, int, int),
     GetMessageString(u8 *, int);
 void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *), LoadEditorFrameTilemap(MicrogameEditor *);
 /* Byte 0x15 of the art's entry: its speed. */
 int GetObjectArtRate(u8 *game, int object, int art);
@@ -74,14 +74,14 @@ extern "C" void OpenEditorArtChoice(MicrogameEditor *editor, int refresh) {
     editor->option = 2;
   } else {
     switch (editor->state.current) {
-    case 3:
-    case 58:
+    case EDITOR_START_ART:
+    case EDITOR_ART_ACTION_ART:
       editor->chosenArt = ClampUnsigned_021e389c(
           READ_FIELD(&editor->editingRule.actions[editor->actionIndex], ART), 0,
           3);
       editor->option = 2;
       break;
-    case 26:
+    case EDITOR_ART_TEST_ART:
       editor->chosenArt = ClampUnsigned_021e389c(
           READ_FIELD(&editor->editingRule.conditions[editor->conditionIndex], ART), 0,
           3);
@@ -101,12 +101,12 @@ extern "C" void OpenEditorArtChoice(MicrogameEditor *editor, int refresh) {
     ShowFramePreviewPage(editor);
   }
   switch (editor->state.current) {
-  case 3:
-  case 58:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x140090));
+  case EDITOR_START_ART:
+  case EDITOR_ART_ACTION_ART:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x140090));
     break;
-  case 26:
-    DrawEditorPromptBackground(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007A));
+  case EDITOR_ART_TEST_ART:
+    DrawPromptTextLayer(editor, editor->images[1], GetMessageString(gMessageBank, 0x14007A));
     break;
   }
   ResetEditorPanelControlVisibility(editor);

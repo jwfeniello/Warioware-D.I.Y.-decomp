@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearLockBit main_0208c110_usa_m2c
 #define StopSoundChannels main_0208c058_usa_m2c
 #define NNS_SndPlayerPause main_0208c2dc_usa_m2c
 #define ClearSoundFlags main_0208c0ac_usa_m2c
 #define LockSoundChannels main_0208c010_usa_m2c
-#define CallSendSoundCommand17 main_0208bf6c_usa_m2c
+#define NNS_SndSetMasterVolume main_0208bf6c_usa_m2c
 #define ReleaseHandle_0208c230 main_0208c230_usa_m2c
 #define ShutdownSoundSystem main_0208beb4_usa_m2c
 #define TailCall_0208d2d0 main_0208c004_usa_m2c
@@ -78,7 +77,7 @@ s32 LockSoundChannels(s32 arg0) {
     return 1;
 }
 
-void CallSendSoundCommand17(void) {
+void NNS_SndSetMasterVolume(void) {
     SendSoundCommand17();
 }
 

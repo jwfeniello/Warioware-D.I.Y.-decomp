@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateChannelGameInfo main_020208ec_usa_relations_v0
 #define WM_SetGameInfo target_020a0924

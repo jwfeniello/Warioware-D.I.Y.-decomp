@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsSceneVariantSoundEnabled ov020_021e428c_usa_tables
 /* NAMES END */
@@ -14,7 +13,7 @@ extern SaveManagerHigh gSaveManagerHigh;
 
 /* Returns 1, except in PLAY_MODE_SLOT_8 where it returns whether the byte
  * of data_ov020_021e763c for SaveManagerHigh.unknown28b54 is set.
- * GetSceneVariantSoundFlag returns runtime.won when this holds, else 1. */
+ * IsPlayedGameWon returns runtime.won when this holds, else 1. */
 int IsSceneVariantSoundEnabled(void) {
     if (gPlayMode != PLAY_MODE_SLOT_8) {
         return 1;

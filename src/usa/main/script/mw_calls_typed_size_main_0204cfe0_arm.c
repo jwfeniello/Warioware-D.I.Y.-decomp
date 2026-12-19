@@ -1,92 +1,72 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
+/* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define FollowTouchPlaybackWithHand main_0204cfe0_usa_ast
+#define gTouchInput target_020c97d8
+#define GetTouchPosition target_020059b4
+#define IsTouchDown target_020059d8
+#define GetInputStateByte811 target_020059e0
+#define ClearMotion target_0200d814
+#define MoveMotionIntoPosition target_0200ee98
+#define SetEntryAnimation target_02011960
+#define MoveHandToNextTouch target_0204d0bc
+/* NAMES END */
+#include "wwdiy/event_script.h"
+#include "wwdiy/system.h"
 
-typedef long long s64;
-typedef unsigned long long u64;
-typedef float f32;
-typedef double f64;
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-typedef s64 M2C_UNK64;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
-static inline u32 ROTATE_RIGHT(u32 value, unsigned shift) {
-    return (value >> (shift & 31)) | (value << ((0u - shift) & 31));
-}
-static inline s32 MULT_HI(s32 a, s32 b) {
-    return (s32)((u64)((s64)a * b) >> 32);
-}
-static inline u32 MULTU_HI(u32 a, u32 b) {
-    return (u32)(((u64)a * b) >> 32);
-}
-#define CLZ(value) __clz(value)
+/* The touch record: x, y, pen down. The second declaration passes the hand
+ * along, which the retail code does too. */
+unsigned short *target_020059b4_a2(void *, int);
+unsigned short *GetTouchPosition(void *);
+unsigned char IsTouchDown(void *); /* the pen just touched */
+unsigned char GetInputStateByte811(void *); /* the pen was just lifted */
+void ClearMotion(void *);
+void MoveMotionIntoPosition(void *);
+void SetEntryAnimation(void *, int animation, int frame);
+void MoveHandToNextTouch(void *);
 
+#define SUB_SCREEN_Y 192               /* the touch screen starts at y 192 for the hand */
+/* Word 0xF4 of the hand, cleared while it moves (EventProc.control120). */
+#define HAND_WORD_F4(hand) (*(int *)((unsigned char *)(hand) + 0xF4))
 
-extern M2C_UNK target_020c97d8;
-u16 *  target_020059b4_a2(void *, s32);
-u16 * target_020059b4(void *);
-u8 target_020059d8(void *);
-u8 target_020059e0(void *);
-void target_0200d814(void *);
-void target_0200ee98(void *);
-void target_02011960(void *, s32, s32);
-void target_0204d0bc(void *);
+/* While a pen recording plays and SCRIPT_HAND_FOLLOW_PEN is on, draws the
+ * pointing hand (control120) at the pen: frame 1 while it touches; once it
+ * is lifted frame 0, and the hand sets off for the next touch of the
+ * recording (MoveHandToNextTouch). */
+void FollowTouchPlaybackWithHand(EventProc *proc) {
+    int hand;
+    int movedHand;
+    int down;
+    unsigned short y;
+    unsigned short x;
 
-void main_0204cfe0_usa_ast(void *arg0)
-{
-  s32 temp_r1;
-  s32 temp_r1_2;
-  s32 var_r0;
-  u16 temp_r5;
-  u16 new_var;
-  if ((*((s32 *) (((u8 *) (&target_020c97d8)) + 0x814))) != 1)
-  {
-    return;
-  }
-  temp_r1 = *((s32 *) (((u8 *) arg0) + 0x120));
-  if (temp_r1 == 0)
-  {
-    return;
-  }
-  if ((*((u16 *) (((u8 *) target_020059b4_a2(&target_020c97d8, temp_r1)) + 4))) != 0)
-  {
-    var_r0 = 1;
-  }
-  else
-  {
-    var_r0 = 0;
-  }
-  if (var_r0 != 0)
-  {
-    if (target_020059d8(&target_020c97d8) != 0)
-    {
-      target_0200ee98((void *) (*((s32 *) (((u8 *) arg0) + 0x120))));
-      target_0200d814((*((s32 *) (((u8 *) arg0) + 0x120))) + 0x24);
-      target_02011960((void *) (*((s32 *) (((u8 *) arg0) + 0x120))), 0, 1);
-      *((s32 *) (((u8 *) (*((s32 *) (((u8 *) arg0) + 0x120)))) + 0xF4)) = 0;
+    if (gTouchInput.playing != 1) {
+        return;
     }
-    temp_r5 = *((u16 *) (((u8 *) target_020059b4(&target_020c97d8)) + 2));
-    new_var = *target_020059b4(&target_020c97d8);
-    temp_r1_2 = *((s32 *) (((u8 *) arg0) + 0x120));
-    *((u16 *) (((u8 *) temp_r1_2) + 0x14)) = (u16) new_var;
-    *((s16 *) (((u8 *) temp_r1_2) + 0x16)) = (s16) (temp_r5 + 0xC0);
-    return;
-  }
-  if (target_020059e0(&target_020c97d8) == 0)
-  {
-    return;
-  }
-  target_02011960((void *) (*((s32 *) (((u8 *) arg0) + 0x120))), 0, 0);
-  target_0204d0bc(arg0);
+    hand = (int)proc->control120;
+    if (hand == 0) {
+        return;
+    }
+    if (target_020059b4_a2(&gTouchInput, hand)[2] != 0) {
+        down = 1;
+    } else {
+        down = 0;
+    }
+    if (down != 0) {
+        if (IsTouchDown(&gTouchInput) != 0) {
+            MoveMotionIntoPosition(proc->control120);
+            ClearMotion(proc->control120->motion);
+            SetEntryAnimation(proc->control120, 0, 1);
+            HAND_WORD_F4(proc->control120) = 0;
+        }
+        y = GetTouchPosition(&gTouchInput)[1];
+        x = *GetTouchPosition(&gTouchInput);
+        movedHand = (int)proc->control120;
+        ((MenuSprite *)movedHand)->x = x;
+        ((MenuSprite *)movedHand)->y = (short)(y + SUB_SCREEN_Y);
+        return;
+    }
+    if (GetInputStateByte811(&gTouchInput) == 0) {
+        return;
+    }
+    SetEntryAnimation(proc->control120, 0, 0);
+    MoveHandToNextTouch(proc);
 }
-
-
-

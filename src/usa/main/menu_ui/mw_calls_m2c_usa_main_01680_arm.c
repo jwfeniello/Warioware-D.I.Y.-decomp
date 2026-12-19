@@ -1,66 +1,74 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawEditorPromptBackground main_02038ca0_usa_m2c
-#define ShowElementAtD4C main_02039834_usa_m2c
-#define HideElementAtD4C main_0203984c_usa_m2c
-#define InitSceneSubobjectD4C main_02039934_usa_m2c
-#define ScrollBackgroundStep main_02038d8c_usa_m2c
-#define UpdateSceneLayerScroll main_02038cf0_usa_m2c
+#define DrawPromptTextLayer main_02038ca0_usa_m2c
+#define SlideHelpTextIn main_02039834_usa_m2c
+#define SlideHelpTextOut main_0203984c_usa_m2c
+#define FinishHelpTextSlide main_02039934_usa_m2c
+#define SlideBarTextLayer main_02038d8c_usa_m2c
+#define UpdateHelpTextAhead main_02038cf0_usa_m2c
 #define SetMotionReverse target_0200ee2c
-#define gScreens target_020c94f4
+#define DrawPromptText target_02038bbc
 #define FillTilemapSequence target_02009770
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define FillHelpTextAhead target_020172b0
 #define ClampInt_02038110 target_02038110
-#define DrawPromptText target_02038bbc
+#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- FillTilemapSequence();
- SeekControlAnimationToEnd();
- SetMotionReverse();
- FillHelpTextAhead();
- ClampInt_02038110();
- DrawPromptText();
-extern M2C_UNK gScreens;
-extern M2C_UNK target_020c96dc;
-extern M2C_UNK target_021a0af8;
+void FillTilemapSequence();
+void JumpObjectMotionToEnd();
+void SetMotionReverse();
+void FillHelpTextAhead();
+void ClampInt_02038110();
+void DrawPromptText();
+/* gScreens[SCREEN_SUB].bgScroll[1][1] as a symbol of its own: the y scroll
+ * of sub BG1, where the message bar's text is. */
+extern int target_020c96dc;
+#define SUB_BG1_SCROLL_Y gScreens[SCREEN_SUB].bgScroll[1][1]
+#define BAR_HIDDEN_SCROLL (-32)
+/* SceneBase.widgets[1], the help text's widget; 0xD4C in the scene. */
+#define WIDGET_MOTION_FLAGS(widget) (((unsigned char *)(widget))[0x2C]) /* MenuSprite.motionFlags */
+#define HELP_WIDGET(scene) ((scene) + 0xD4C)
 
-void DrawEditorPromptBackground(void *arg0) {
+/* Draws the one-line text over an image (DrawPromptText) and puts its
+ * characters on rows 0-2 of main BG2; the widget that scrolls that layer
+ * (widgets[0]) starts its motion (motion byte 8 bit 0). */
+void DrawPromptTextLayer(SceneBase *scene) {
     DrawPromptText();
-    FillTilemapSequence(&target_021a0af8, 0, 0, 0x330, 0x20, 3);
-    M2C_FIELD(arg0, u8 *, 0xCB0) = (u8) ((M2C_FIELD(arg0, u8 *, 0xCB0) & ~1) | 1);
+    FillTilemapSequence(&gMainBg2, 0, 0, 0x330, 0x20, 3);
+    WIDGET_MOTION_FLAGS(&scene->widgets[0]) = (unsigned char)((WIDGET_MOTION_FLAGS(&scene->widgets[0]) & ~1) | 1);
 }
 
-void ShowElementAtD4C(s32 arg0) {
-    SetMotionReverse(arg0 + 0xD4C, 1);
+/* Slides the scene's second widget (help text) into view. */
+void SlideHelpTextIn(int scene) {
+    SetMotionReverse(HELP_WIDGET(scene), 1);
 }
 
-void HideElementAtD4C(s32 arg0) {
-    SetMotionReverse(arg0 + 0xD4C, 0);
+/* Slides it out again. */
+void SlideHelpTextOut(int scene) {
+    SetMotionReverse(HELP_WIDGET(scene), 0);
 }
 
-void InitSceneSubobjectD4C(s32 arg0) {
-    SeekControlAnimationToEnd(arg0 + 0xD4C);
+/* Puts it at the end of its movement at once. */
+void FinishHelpTextSlide(int scene) {
+    JumpObjectMotionToEnd(HELP_WIDGET(scene));
 }
 
-void ScrollBackgroundStep(void *arg0) {
-    s32 var_ip;
+/* Moves the message bar's text layer 2 pixels a frame: out of view
+ * (scroll -32) while the scene's byte 0x24C5 is set, else back (0). */
+void SlideBarTextLayer(SceneBase *scene) {
+    int step;
 
-    if (M2C_FIELD(arg0, u8 *, 0x24C5) != 0) {
-        var_ip = -2;
+    if (scene->unknown24C5 != 0) {
+        step = -2;
     } else {
-        var_ip = 2;
+        step = 2;
     }
-    M2C_FIELD(&gScreens, s32 *, 0x1E8) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x1E8) + var_ip);
-    ClampInt_02038110(&target_020c96dc, -0x20, 0);
+    SUB_BG1_SCROLL_Y = SUB_BG1_SCROLL_Y + step;
+    ClampInt_02038110(&target_020c96dc, BAR_HIDDEN_SCROLL, 0);
 }
 
-void UpdateSceneLayerScroll(s32 arg0) {
-    FillHelpTextAhead(arg0 + 0x22E4);
+/* Draws the next characters of the scrolling help text. */
+void UpdateHelpTextAhead(SceneBase *scene) {
+    FillHelpTextAhead(scene->helpText);
 }
-

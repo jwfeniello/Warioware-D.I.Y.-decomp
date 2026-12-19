@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StoreEditingRule ov019_021fd558_usa_m2c_consensus_sweep_dsi12_natural_o2p
 #define gSaveWriteRecord target_021cb850

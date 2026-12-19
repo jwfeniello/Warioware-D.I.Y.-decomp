@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsArrangementModeAtMost2 ov018_021f79a0_usa_m2c
 #define ExitMusicEditorToSceneMode4_Style3 ov018_021f7828_usa_m2c
@@ -16,12 +15,14 @@
 #define gEditLock target_021a2c24
 #define RequestSceneMode target_02002298
 #define gShopEntryBooth target_021a2b94
+#define gShopEntryMessage target_021a2b98
 #define gShopEntryMode target_021a2c60
 #define gShopFreshEntry target_020c0b55
+#define gShopEntryHome target_021a2b67
 #define ReplaceSceneMode target_02002288
 #define gMusicEditPatternIndex target_021a2bac
 #define gArrangementSelectedSlot target_021a2bfc
-#define ClearSlotFlag target_02031f8c
+#define MarkRecordPatternUsed target_02031f8c
 #define SaveSongUndoSnapshot target_021f4584
 #define gSaveManagerHigh target_021cad24
 #define gMusicEditSong target_021a2c50
@@ -34,12 +35,12 @@ typedef signed char s8;
 
  ReplaceSceneMode();
  RequestSceneMode();
- ClearSlotFlag();
+ MarkRecordPatternUsed();
  SaveSongUndoSnapshot();
 extern u8 gSaveManagerHigh[];
 extern s32 target_020c0b60;
 extern s32 gShopEntryBooth;
-extern s32 target_021a2b98;
+extern s32 gShopEntryMessage;
 extern s32 target_021a2be8;
 extern s32 target_021a2c20;
 extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
@@ -48,7 +49,7 @@ extern s32 target_021a2c4c;
 extern s32 gShopEntryMode;
 extern s8 gShopFreshEntry;
 extern s8 target_020c0b56;
-extern s8 target_021a2b67;
+extern s8 gShopEntryHome;
 extern s8 target_021a2b68;
 extern u32 gMusicEditPatternIndex;
 extern u32 gArrangementSelectedSlot; /* selected slot; becomes gMusicEditPatternIndex */
@@ -74,10 +75,10 @@ s32 IsArrangementModeAtMost2(void) {
 void ExitMusicEditorToSceneMode4_Style3(ArrangementScene *scene) {
     ReplaceSceneMode(scene->sceneManager, 4);
     gShopEntryBooth = 0;
-    target_021a2b98 = 3;
+    gShopEntryMessage = 3;
     gShopEntryMode = 2;
     gShopFreshEntry = 0;
-    target_021a2b67 = 1;
+    gShopEntryHome = 1;
     target_020c0b56 = 1;
     target_021a2b68 = 1;
 }
@@ -95,10 +96,10 @@ s32 GetShownSongOption(ArrangementScene *scene) {
 void ExitMusicEditorToSceneMode4_Style5_Flag1(ArrangementScene *scene) {
     RequestSceneMode(scene->sceneManager, 4);
     gShopEntryBooth = 1;
-    target_021a2b98 = 5;
+    gShopEntryMessage = 5;
     gShopEntryMode = 2;
     gShopFreshEntry = 1;
-    target_021a2b67 = 1;
+    gShopEntryHome = 1;
     target_020c0b56 = 1;
     target_021a2b68 = 1;
 }
@@ -140,10 +141,10 @@ s32 IsSoundOptionFlag3Clear(void) {
 void ExitMusicEditorToSceneMode4_Style5(ArrangementScene *scene) {
     RequestSceneMode(scene->sceneManager, 4);
     gShopEntryBooth = 1;
-    target_021a2b98 = 5;
+    gShopEntryMessage = 5;
     gShopEntryMode = 2;
     gShopFreshEntry = 0;
-    target_021a2b67 = 1;
+    gShopEntryHome = 1;
     target_020c0b56 = 1;
     target_021a2b68 = 1;
 }
@@ -168,7 +169,7 @@ s32 IsSoundOptionFlag5Clear(void) {
 void PrepareSongEditorExit(ArrangementScene *scene) {
     SaveSongUndoSnapshot();
     RequestSceneMode(scene->sceneManager, 0xC);
-    ClearSlotFlag(*(s32 *)(gSaveManagerHigh + 0xB2C), gArrangementSelectedSlot);
+    MarkRecordPatternUsed(*(s32 *)(gSaveManagerHigh + 0xB2C), gArrangementSelectedSlot);
     target_021a2be8 = target_021a2c20;
     gMusicEditSong = gMusicSong;
     target_021a2c4c = 0;

@@ -1,28 +1,24 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetPrimarySceneFrame ov022_021eb180_usa_SetPrimarySceneFrame
-#define gScreens target_020c94f4
+#define JimmyTStage_ShowBottomFrame ov022_021eb180_usa_SetPrimarySceneFrame
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
+#define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned char u8;
-struct Display {
-  u8 pad[16];
-  unsigned first;
-  u8 pad2[0x124];
-  unsigned second;
-};
+#include "wwdiy/jimmy_t_stage.h"
+
 extern "C" {
-extern Display gScreens;
-extern int target_021ed1c4[];
-extern u8 target_021a0af8[];
-void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(u8 *, int, u8 *);
+extern int gJimmyTFrameChars[];
+void LoadSceneBackgroundCharData(int, int, int, int), LoadTileResourceAt(BgLayer *, int, Tilemap *);
 }
-extern "C" void SetPrimarySceneFrame(u8 *scene, int frame) {
+
+/* Shows stage frame `frame` (enum JimmyTFrame) on the bottom screen, or
+ * hides the picture if it is negative. */
+extern "C" void JimmyTStage_ShowBottomFrame(JimmyTStage *stage, int frame) {
   if (frame < 0) {
-    gScreens.first &= ~4;
+    gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG2;
     return;
   }
-  gScreens.first |= 4;
-  LoadSceneBackgroundCharData(22, target_021ed1c4[frame], 0, 1);
-  LoadTileResourceAt(target_021a0af8, 0, scene + 0x425c8 + frame * 20);
+  gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG2;
+  LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gJimmyTFrameChars[frame], 0, 1);
+  LoadTileResourceAt(&gMainBg2, 0, &stage->frameTilemaps[frame]);
 }

@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadMessageWindow main_02043694_usa_flag_updates
 #define LoadScreenTilemap target_02009380
 #define InitCanvasSurface target_01ff82f0
 #define ReleaseImageBuffer target_01ff8364
 #define QueueCanvasToVram target_01ff87cc
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define ReleaseTileBuffer target_02008dec
 #define NNS_G2dTextCanvasInit target_0203734c
@@ -26,7 +25,7 @@ extern s32 target_020c21e4;
 void InitCanvasSurface(void *, s32, u32);
 void ReleaseImageBuffer(void *);
 void QueueCanvasToVram(void *, s32, s32);
-void LoadTwoResources(s32 *);
+void SetRomDirectory(s32 *);
 void LoadCharacterGraphicsFile(s32, s32 *, s32, s32);
 void ReleaseTileBuffer(void *);
 void LoadScreenTilemap(void *, s32 *, s32, s32);
@@ -42,7 +41,7 @@ void LoadMessageWindow(MessageWindow *window) {
 
     ReleaseImageBuffer(&window->image);
     ReleaseTileBuffer(&window->tilemap);
-    LoadTwoResources(&target_020c21b0);
+    SetRomDirectory(&target_020c21b0);
     if (window->wide == 0) {
         LoadScreenTilemap(&window->tilemap, &target_020c21bc, 0, 0);
     } else {

@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define DrawMessageWindowFrame main_02043b68_usa_Function
 #define GetTilemapCell target_0200967c
 #define SetTilemapCell target_020094f0
 #define FillTilemapRange target_02008e20
@@ -25,7 +26,7 @@ int GetTilemapCell(void *, int, int);
 void SetTilemapCell(void *, int, int, int);
 void FillTileRect_02008ec0(void *, int, int, int, int, int);
 
-void main_02043b68_usa_Function(u8 *obj, int pos) {
+void DrawMessageWindowFrame(u8 *obj, int pos) {
   u8 *bg = target_021a0b48;
   bg[0x10] = 1;
   FillTilemapRange(bg, 0);

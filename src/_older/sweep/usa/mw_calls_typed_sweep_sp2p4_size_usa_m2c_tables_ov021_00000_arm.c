@@ -6,7 +6,10 @@
 #define LoadTileResourceAt target_02008fac
 #define gScreens target_020c94f4
 #define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define gMonaZoomPalette target_021eedd8
+#define GetPaletteIndexForTarget target_02007eb0
+#define gMonaZoomTopChars target_021ed760
+#define gMonaZoomBottomChars target_021ed858
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -21,10 +24,10 @@ extern M2C_UNK gScreens;
 extern M2C_UNK gPalettes;
 extern M2C_UNK target_021a0af8;
 extern M2C_UNK target_021a0b48;
-extern M2C_UNK target_021ed760;
-extern M2C_UNK target_021ed858;
-extern M2C_UNK target_021eedd8;
-s32 GetSpriteShapeSizeIndex();
+extern M2C_UNK gMonaZoomTopChars;
+extern M2C_UNK gMonaZoomBottomChars;
+extern M2C_UNK gMonaZoomPalette;
+s32 GetPaletteIndexForTarget();
 
 void MonaStage_UpdateCommand(s32 arg0, s32 arg1) {
     s32 temp_r0;
@@ -44,13 +47,13 @@ void MonaStage_UpdateCommand(s32 arg0, s32 arg1) {
         if (var_r4 >= 6) {
             M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~4);
         } else {
-            LoadPaletteFromMemory((0xC * GetSpriteShapeSizeIndex(0x14)) + (s32) &gPalettes, &target_021eedd8, 0, 0, 0x40);
-            LoadSceneBackgroundCharData(0x16, *(u32 *)((u8 *)&target_021ed858 + ((var_r4 * 4))), 0, 1);
+            LoadPaletteFromMemory((0xC * GetPaletteIndexForTarget(0x14)) + (s32) &gPalettes, &gMonaZoomPalette, 0, 0, 0x40);
+            LoadSceneBackgroundCharData(0x16, *(u32 *)((u8 *)&gMonaZoomBottomChars + ((var_r4 * 4))), 0, 1);
             LoadTileResourceAt(&target_021a0af8, 0, (void *) ((var_r4 * 0x14) + (arg0 + 0x4269C)));
         }
         if (var_r5 >= 0) {
-            LoadPaletteFromMemory((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &gPalettes, &target_021eedd8, 0, 0, 0x40);
-            LoadSceneBackgroundCharData(0x26, *(u32 *)((u8 *)&target_021ed760 + ((var_r5 * 4))), 0, 1);
+            LoadPaletteFromMemory((0xC * GetPaletteIndexForTarget(0x24)) + (s32) &gPalettes, &gMonaZoomPalette, 0, 0, 0x40);
+            LoadSceneBackgroundCharData(0x26, *(u32 *)((u8 *)&gMonaZoomTopChars + ((var_r5 * 4))), 0, 1);
             LoadTileResourceAt(&target_021a0b48, 0, (void *) ((var_r5 * 0x14) + (arg0 + 0x42714)));
         }
     }

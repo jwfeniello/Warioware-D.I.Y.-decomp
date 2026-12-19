@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawGraphicsEditorBrushPanel_021f33b0 ov017_021f33b0_usa_ast
 #define gMainBg1 target_021a0ae4
 #define GetZoomLevelIndex target_021f5e64
 #define IsGraphicsEditTargetPart target_021e3080
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define FillTilemapRange target_02008e20
 #define LoadScreenTilemap target_02009380
 /* NAMES END */
@@ -18,7 +17,7 @@ extern s32 GetZoomLevelIndex();
 extern u8 gMainBg1[];   /* the BG layer the panel is drawn on */
 extern u8 target_02202c10[];   /* tilemap per zoom level (GetZoomLevelIndex, really the zoom index) */
 extern u8 target_022052c4[];
-extern void LoadTwoResources();
+extern void SetRomDirectory();
 extern void FillTilemapRange();
 extern void LoadScreenTilemap();
 
@@ -31,7 +30,7 @@ void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor)
 {
   int zoomIndex;
   u8 *layer;
-  LoadTwoResources(target_022052c4);
+  SetRomDirectory(target_022052c4);
   if (editor->subEdit == 0 && IsGraphicsEditTargetPart(editor) != 0)
     return;
   layer = gMainBg1; /* kept in a local: passing gMainBg1 again compiles differently */

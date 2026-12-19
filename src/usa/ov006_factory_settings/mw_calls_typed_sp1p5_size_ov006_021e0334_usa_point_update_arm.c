@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConfirmTextEntry ov006_021e0334_usa_point_update
 #define GetKeyboardResult target_0203b55c

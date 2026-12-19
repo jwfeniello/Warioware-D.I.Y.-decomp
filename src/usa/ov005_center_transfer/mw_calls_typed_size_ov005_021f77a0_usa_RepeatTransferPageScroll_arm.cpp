@@ -7,7 +7,7 @@
 #define PositionTransferScrollRows target_021f6f20
 #define ClampInt_021f384c target_021f384c
 #define PlaySoundEffect target_02005ba4
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
 typedef unsigned char u8;
 struct Scroll {
@@ -31,7 +31,7 @@ extern "C" {
 extern u8 gTouchInput[];
 unsigned short *GetTouchPosition(void *);
 void ClampInt_021f384c(int *, int, int), PlaySoundEffect(void *, int),
-    PlaySoundEffectAlt(void *, int);
+    StopSoundEffect(void *, int);
 }
 #include "generated/member_callback.h"
 typedef MemberCallbackRecord CB;

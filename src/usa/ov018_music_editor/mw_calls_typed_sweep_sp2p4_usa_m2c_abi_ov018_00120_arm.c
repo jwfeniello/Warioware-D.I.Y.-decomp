@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowDrawnNoteLabel ov018_021eb22c_usa_m2c_abi_sweep_sp2p4_byte
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -14,8 +13,7 @@ typedef unsigned long long u64;
  * remainder in r1; this takes the remainder with the same call. */
 #define REMAINDER(value, divisor) ((u32)((u64)target_020b3f68_pair((value), (divisor)) >> 32))
 
-typedef s32 M2C_UNK;
-M2C_UNK SetSpriteAnimationIndex();
+void SetSpriteAnimationIndex();
 extern u64 target_020b3f68_pair();
 s32 SetControlVisibility();
 

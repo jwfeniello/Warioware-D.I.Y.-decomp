@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SwapGlobalCallback main_0208d75c_usa_m2c
-#define IsIdle main_0208dea0_usa_m2c
+#define NNS_SndArcLoadGroup main_0208dea0_usa_m2c
 #define CallWithZeroArg_0208de00 main_0208de00_usa_m2c
 #define CreateHeapInRegion main_0208db34_usa_m2c
 #define NNS_FndInitList target_02087690
@@ -25,7 +24,7 @@ void * SwapGlobalCallback(void *arg0) {
     return temp_r2;
 }
 
-s32 IsIdle(void) {
+s32 NNS_SndArcLoadGroup(void) {
     if (target_0208deb8() == 0) {
         return 1;
     }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseMakerResources ov012_021e18f4_usa_embedded_dispatch
 #define ReleaseImageBuffer target_01ff8364
@@ -9,18 +8,14 @@
 #define DestroySceneWidgetResources target_02035ad4
 #define ReleaseKeyboardSprites target_0203b2e8
 /* NAMES END */
-typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_maker.h"
 
 extern s32 gMessageBank;
 extern "C" void ReleaseImageBuffer(CanvasSurface *);
 extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTileBuffer(MakerTilemap *);
-extern "C" void FreeMessageBank(M2C_UNK *, s32);
+extern "C" void FreeMessageBank(s32 *, s32);
 extern "C" void DestroySceneWidgetResources(void);
 extern "C" void ReleaseKeyboardSprites(Keyboard *);
 
@@ -78,6 +73,6 @@ extern "C" void ReleaseMakerResources(MicrogameMaker *scene) {
         scene->fontFile = 0;
     }
     ReleaseKeyboardSprites(&scene->textEditor);
-    FreeMessageBank((M2C_UNK *) &gMessageBank, MAKER_MESSAGE_BANK_A);
-    FreeMessageBank((M2C_UNK *) &gMessageBank, MAKER_MESSAGE_BANK_B);
+    FreeMessageBank((s32 *) &gMessageBank, MAKER_MESSAGE_BANK_A);
+    FreeMessageBank((s32 *) &gMessageBank, MAKER_MESSAGE_BANK_B);
 }

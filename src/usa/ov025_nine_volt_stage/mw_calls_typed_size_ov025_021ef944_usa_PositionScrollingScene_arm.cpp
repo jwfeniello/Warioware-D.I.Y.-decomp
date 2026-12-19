@@ -1,77 +1,75 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define PositionScrollingScene ov025_021ef944_usa_PositionScrollingScene
+#define ScrollNineVoltStreet ov025_021ef944_usa_PositionScrollingScene
 #define CopyTilemapRectangle target_0200906c
 #define gScreens target_020c94f4
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetScrollingSceneSpriteAnimation target_021ef538
+#define ShowNineVoltScore target_021ef538
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/nine_volt_stage.h"
+
 extern "C" {
-struct Display {
-  u8 pad[0xbc];
-  int primary;
-  u8 pad2[0x124];
-  int secondary;
-};
-void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
-    SetScrollingSceneSpriteAnimation(u8 *, int);
-extern Display gScreens;
-extern u8 gMainBg1[], gSubBg1[];
-void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int);
+void SetSpriteAnimationIndex(SpriteImage *image, int animation),
+    SetControlVisibility(StageSprite *sprite, int visible),
+    ShowNineVoltScore(NineVoltStage *stage, int score),
+    CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
+                         int sourceX, int sourceY);
 }
-extern "C" void PositionScrollingScene(u8 *scene,
-                                                          int offset) {
-  int x, scroll, digits, start, i;
+
+/* Draws the street scrolled by `offset` (20.12) and moves the block, the
+ * score and the "GO!!" sign with it. When the old block has left the screen
+ * the next one comes in from the right, a "?" block again, with the new score
+ * over it. In the first round there is none before that. */
+extern "C" void ScrollNineVoltStreet(NineVoltStage *stage, int offset) {
+  int x, scroll, scoreX, start, i;
   scroll = offset >> 12;
-  if (scroll > 256) {
-    gScreens.primary = scroll - 256;
-    gScreens.secondary = scroll - 256;
-    if (scene[0x44fe1]) {
-      CopyTilemapRectangle(gMainBg1, 0, 0, 48, 24, scene + 0x427f4, 32, 0);
-      CopyTilemapRectangle(gSubBg1, 0, 0, 48, 24, scene + 0x42808, 32, 0);
+  if (scroll > NINE_VOLT_SCROLL_WRAP) {
+    gScreens[SCREEN_MAIN].bgScroll[1][0] = scroll - NINE_VOLT_SCROLL_WRAP;
+    gScreens[SCREEN_SUB].bgScroll[1][0] = scroll - NINE_VOLT_SCROLL_WRAP;
+    if (stage->firstRound) {
+      CopyTilemapRectangle(&gMainBg1, 0, 0, 48, 24, &stage->firstStreetMain, 32, 0);
+      CopyTilemapRectangle(&gSubBg1, 0, 0, 48, 24, &stage->firstStreetSub, 32, 0);
     } else {
-      CopyTilemapRectangle(gMainBg1, 0, 0, 48, 24, scene + 0x427a4, 32, 0);
-      CopyTilemapRectangle(gSubBg1, 0, 0, 48, 24, scene + 0x427b8, 32, 0);
+      CopyTilemapRectangle(&gMainBg1, 0, 0, 48, 24, &stage->streetMain, 32, 0);
+      CopyTilemapRectangle(&gSubBg1, 0, 0, 48, 24, &stage->streetSub, 32, 0);
     }
   } else {
-    gScreens.primary = scroll;
-    gScreens.secondary = scroll;
-    if (scene[0x44fe1]) {
-      CopyTilemapRectangle(gMainBg1, 0, 0, 64, 24, scene + 0x427f4, 0, 0);
-      CopyTilemapRectangle(gSubBg1, 0, 0, 64, 24, scene + 0x42808, 0, 0);
+    gScreens[SCREEN_MAIN].bgScroll[1][0] = scroll;
+    gScreens[SCREEN_SUB].bgScroll[1][0] = scroll;
+    if (stage->firstRound) {
+      CopyTilemapRectangle(&gMainBg1, 0, 0, 64, 24, &stage->firstStreetMain, 0, 0);
+      CopyTilemapRectangle(&gSubBg1, 0, 0, 64, 24, &stage->firstStreetSub, 0, 0);
     } else {
-      CopyTilemapRectangle(gMainBg1, 0, 0, 64, 24, scene + 0x427a4, 0, 0);
-      CopyTilemapRectangle(gSubBg1, 0, 0, 64, 24, scene + 0x427b8, 0, 0);
+      CopyTilemapRectangle(&gMainBg1, 0, 0, 64, 24, &stage->streetMain, 0, 0);
+      CopyTilemapRectangle(&gSubBg1, 0, 0, 64, 24, &stage->streetSub, 0, 0);
     }
   }
   x = 124 - scroll;
-  if (x < -32 || scene[0x44fe1]) {
-    x += 384;
-    SetSpriteAnimationIndex(scene + 0x43104, 13);
-    if (scene[0x44fe1] || scene[0x44fed])
-      SetControlVisibility(scene + 0x4303c, 1);
+  if (x < -32 || stage->firstRound) {
+    x += NINE_VOLT_SCROLL_LENGTH;
+    SetSpriteAnimationIndex(stage->block.image, NINE_VOLT_ANIM_BLOCK);
+    if (stage->firstRound || stage->fromCastle)
+      SetControlVisibility(&stage->block, 1);
   }
-  *(short *)(scene + 0x43050) = x;
+  stage->block.x = x;
   start = 128 - scroll;
-  digits = start;
-  if (digits < -32 || scene[0x44fe1]) {
-    digits += 384;
-    int score = *(int *)(scene + 0x411f8);
-    if (score > 999)
-      score = 999;
-    SetScrollingSceneSpriteAnimation(scene, score);
-    if (scene[0x44fe1])
-      for (i = 0; i < 3; i++)
-        SetControlVisibility(scene + 0x4290c + i * 0x170, 1);
+  scoreX = start;
+  if (scoreX < -32 || stage->firstRound) {
+    scoreX += NINE_VOLT_SCROLL_LENGTH;
+    int score = stage->play.gamesPlayed;
+    if (score > PLAY_SHOWN_SCORE_MAX)
+      score = PLAY_SHOWN_SCORE_MAX;
+    ShowNineVoltScore(stage, score);
+    if (stage->firstRound)
+      for (i = 0; i < NINE_VOLT_DIGITS; i++)
+        SetControlVisibility(&stage->scoreDigits[i], 1);
   }
-  *(short *)(scene + 0x43d40) = start;
-  *(short *)(scene + 0x43d42) = 99;
-  for (i = 0; i < 3; i++) {
-    u8 *sprite = scene + i * 0x170;
-    *(short *)(sprite + 0x42920) = digits - 16 + i * 16;
-    *(short *)(sprite + 0x42922) = 99;
+  stage->goSign.x = start;
+  stage->goSign.y = 99;
+  for (i = 0; i < NINE_VOLT_DIGITS; i++) {
+    stage->scoreDigits[i].x = scoreX - 16 + i * 16;
+    stage->scoreDigits[i].y = 99;
   }
 }

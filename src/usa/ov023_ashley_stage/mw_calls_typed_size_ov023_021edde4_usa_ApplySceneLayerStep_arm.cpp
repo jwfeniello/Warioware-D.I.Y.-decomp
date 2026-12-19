@@ -1,48 +1,54 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplySceneLayerStep_021edde4 ov023_021edde4_usa_ApplySceneLayerStep
+#define ShowAshleyWipeStep ov023_021edde4_usa_ApplySceneLayerStep
 #define gScreens target_020c94f4
 #define LoadPaletteFromBuffer target_02007b0c
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
 #define gMainBg1 target_021a0ae4
 #define gSubBg1 target_021a0b34
 /* NAMES END */
-#include "generated/ov023_scene_layers.h"
-extern "C" void ApplySceneLayerStep_021edde4(u8 *scene, int frame,
-                                                       Step *steps, int count) {
+#include "wwdiy/ashley_stage.h"
+
+// The wipe at the start of a session, on BG1 of both screens
+// (gAshleySessionWipe). It remembers its pictures in the fields of BG2,
+// which the caller's ShowAshleyDemoStep also uses.
+extern "C" void ShowAshleyWipeStep(AshleyStage *stage, int ticks, AshleyStep *steps,
+                                             int count) {
   for (int i = 0; i < count; i++) {
-    Step *step = steps + i;
-    if (frame <= step->end) {
+    AshleyStep *step = steps + i;
+    if (ticks <= step->end) {
       {
-        int image = step->primary;
-        if (image < 0) {
-          gScreens.primary &= ~2;
-          *(int *)(scene + 0x45004) = -1;
-        } else if (*(int *)(scene + 0x45004) != image) {
-          LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(20),
-                          target_021efb2c[target_021eec6c[image].tiles], 192);
-          LoadSceneBackgroundCharData(21, target_021eff90[target_021eec6c[image].image], 0,
-                          1);
-          LoadTileResourceAt(gMainBg1, 0, scene + 0x428f4 + image * 20);
-          gScreens.primary |= 2;
-          *(int *)(scene + 0x45004) = image;
+        int picture = step->main;
+        if (picture < 0) {
+          gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG1;
+          stage->shownMainBg2 = ASHLEY_NO_PICTURE;
+        } else if (stage->shownMainBg2 != picture) {
+          LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_BG),
+                                gAshleyPalettes[gAshleyMainPictures[picture].palette],
+                                6 * PALETTE_ROW_BYTES);
+          LoadSceneBackgroundCharData(TARGET_MAIN_BG1,
+                                      gAshleyCharacters[gAshleyMainPictures[picture].characters],
+                                      0, 1);
+          LoadTileResourceAt(&gMainBg1, 0, &stage->mainScreens[picture]);
+          gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG1;
+          stage->shownMainBg2 = picture;
         }
       }
       {
-        int image = step->secondary;
-        if (image < 0) {
-          gScreens.secondary &= ~2;
-          *(int *)(scene + 0x45008) = -1;
-        } else if (*(int *)(scene + 0x45008) != image) {
-          LoadPaletteFromBuffer(gPalettes + 12 * GetSpriteShapeSizeIndex(36),
-                          target_021efb2c[target_021eea04[image].tiles], 192);
-          LoadSceneBackgroundCharData(37, target_021eff90[target_021eea04[image].image], 0,
-                          1);
-          LoadTileResourceAt(gSubBg1, 0, scene + 0x42d18 + image * 20);
-          gScreens.secondary |= 2;
-          *(int *)(scene + 0x45008) = image;
+        int picture = step->sub;
+        if (picture < 0) {
+          gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
+          stage->shownSubBg2 = ASHLEY_NO_PICTURE;
+        } else if (stage->shownSubBg2 != picture) {
+          LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_SUB_BG),
+                                gAshleyPalettes[gAshleySubPictures[picture].palette],
+                                6 * PALETTE_ROW_BYTES);
+          LoadSceneBackgroundCharData(TARGET_SUB_BG1,
+                                      gAshleyCharacters[gAshleySubPictures[picture].characters],
+                                      0, 1);
+          LoadTileResourceAt(&gSubBg1, 0, &stage->subScreens[picture]);
+          gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG1;
+          stage->shownSubBg2 = picture;
         }
       }
       return;

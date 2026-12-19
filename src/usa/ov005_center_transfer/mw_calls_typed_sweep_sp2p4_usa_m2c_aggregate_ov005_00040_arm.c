@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HandleTransferChannelRefresh ov005_021e4e54_usa_m2c_sweep_sp2p4_aggregate
 #define UpdateTransferChannelInfo target_021ff8f0

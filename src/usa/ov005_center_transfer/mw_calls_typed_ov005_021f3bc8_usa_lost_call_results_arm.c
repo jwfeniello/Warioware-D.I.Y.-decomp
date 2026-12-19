@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ProcessTransferEntryTilemap ov005_021f3bc8_usa_lost_call_results
 #define gScreens target_020c94f4

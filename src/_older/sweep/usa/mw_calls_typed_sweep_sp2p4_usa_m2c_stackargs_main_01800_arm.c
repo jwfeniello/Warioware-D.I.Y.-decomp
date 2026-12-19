@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CopyTilemapRowAtPosition main_0203fd00_usa_m2c_stackargs_sweep_sp2p4_byte
+#define ScrollShelfBackground main_0203fd00_usa_m2c_stackargs_sweep_sp2p4_byte
 #define GetShelfSlotX main_020402fc_usa_m2c_stackargs_sweep_sp2p4_natural
 #define GetTilemapCellAddress target_020099ec
 #define MemCopy32 target_020955c4
@@ -23,7 +23,7 @@ s16 GetAbsoluteX(void *);
 u16 * GetTilemapCellAddress(void *, u32, s32);
 void MemCopy32(u32 *, s32, u32);
 
-void CopyTilemapRowAtPosition(void *arg0) {
+void ScrollShelfBackground(void *arg0) {
     s32 temp_r1;
     s32 temp_r1_2;
     s32 temp_r6;

@@ -5,7 +5,7 @@
 #define SetMotionReverse target_0200ee2c
 #define SetControlVisibility target_0200ea20
 #define PlaySoundEffect target_02005ba4
-#define ShowMenuNotificationAndSetPos target_021e1cac
+#define ShowNoticeThenRunCursor target_021e1cac
 #define StartMaskTransition target_020463c0
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -19,7 +19,7 @@ struct MessageWindowFlags {
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
 void SetMotionReverse(void *, int), SetControlVisibility(void *, int),
-    PlaySoundEffect(void *, int), ShowMenuNotificationAndSetPos(ShopScene *, u8 *),
+    PlaySoundEffect(void *, int), ShowNoticeThenRunCursor(ShopScene *, u8 *),
     StartMaskTransition(void *, int, int, int);
 int HasPendingNotice(ShopScene *);
 }
@@ -38,7 +38,7 @@ extern "C" void ActivateMenuCursorSelection(ShopScene *scene,
     SetControlVisibility(&scene->sprites17900[1], 0);
     PlaySoundEffect(scene->base.sounds[0], 25);
     if (HasPendingNotice(scene))
-      ShowMenuNotificationAndSetPos(scene, widget);
+      ShowNoticeThenRunCursor(scene, widget);
     else {
       StartMaskTransition(&scene->textWidget, 2, 16, -1);
       MemberCallbackRecord p = gShopSteps[SHOP_STEP_FOUR_OPTION_SCREEN];

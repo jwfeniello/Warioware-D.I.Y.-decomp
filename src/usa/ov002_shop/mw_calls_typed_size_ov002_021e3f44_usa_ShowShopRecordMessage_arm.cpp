@@ -3,10 +3,10 @@
 #define gNoCallback target_020bfc00
 #define gSaveWorkBuffer target_021a5d24
 #define gMessageBank target_021a2760
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define GetMessageString target_0200c3cc
-#define RefreshShopButtons target_020402d4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define FinishShelfItemMoves target_020402d4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
@@ -21,9 +21,9 @@ extern int gShopKind;
  * the chosen item is loaded. */
 extern u8 gSaveWorkBuffer[];
 extern u8 gMessageBank[];
-int IsValidArchiveHeader(u8 *), GetMessageString(u8 *, int);
-void RefreshShopButtons(Shelf *),
-    ActivateButtonAndPlaySound(ShopScene *, int, int, int, int),
+int IsCreationHeaderValid(u8 *), GetMessageString(u8 *, int);
+void FinishShelfItemMoves(Shelf *),
+    ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
     SizePromptToText(ShopScene *, BgLayer *, int, int, int, int, int, int),
     ShowPromptChoice2(ShopScene *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord,
@@ -34,15 +34,15 @@ void RefreshShopButtons(Shelf *),
  * 144): presses it, refreshes the shelf's buttons and asks "Is it OK to
  * delete this game?" (record, comic: + gShopKind), or "This game's data is
  * corrupted. Is it OK to delete?" when work buffer 0 does not hold a valid
- * creation. The window's first button runs SaveMenuAndClearTileCell
+ * creation. The window's first button runs DeleteShelfItem
  * (SHOP_STEP_DELETE_ITEM). */
 extern "C" void AskDeleteShelfItem(ShopScene *scene, int button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
-  int base = (u8 *)gSaveWorkBuffer != 0 && IsValidArchiveHeader(gSaveWorkBuffer)
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
+  int base = (u8 *)gSaveWorkBuffer != 0 && IsCreationHeaderValid(gSaveWorkBuffer)
                  ? SHOP_MSG_DELETE_ITEM
                  : SHOP_MSG_CORRUPTED;
   int kind = gShopKind;
-  RefreshShopButtons(&scene->shelf);
+  FinishShelfItemMoves(&scene->shelf);
   int message = GetMessageString(gMessageBank, kind + base);
   SizePromptToText(scene, &scene->windowTilemap2, message, 0x300, 1, MENU_PROMPT_OPEN_SOUND,
                    MENU_PROMPT_CLOSE_SOUND, 20);

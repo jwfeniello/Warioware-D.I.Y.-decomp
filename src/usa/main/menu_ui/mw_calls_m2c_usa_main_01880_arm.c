@@ -1,27 +1,27 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define FormatRecordLabelText main_02042e48_usa_m2c
+#define FormatCaseBrand main_02042e48_usa_m2c
 #define sprintf target_020ab084
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define CountTextCharacters target_0200b4f0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
+void sprintf();
+extern char target_020c20fc[];     /* "%s\n%s" */
+extern char target_020c2104[];     /* "%s %s" */
+extern int gMessageBank;
+int CountTextCharacters();
+int GetMessageString();
 
- sprintf();
-extern M2C_UNK target_020c20fc;
-extern M2C_UNK target_020c2104;
-extern M2C_UNK gMessageBank;
-s32 CountTextCharacters();
-s32 GetMessageString();
+/* Messages 0x11 "Software", 0x12 "Music", 0x13 "Publishing". */
+#define MESSAGE_COMPANY_SUFFIX 0x11
 
-void FormatRecordLabelText(M2C_UNK arg0, M2C_UNK arg1, s32 arg2) {
-    if (CountTextCharacters(arg1) > 1) {
-        sprintf(arg0, &target_020c20fc, arg1, GetMessageString(&gMessageBank, arg2 + 0x11));
+/* The company name on a package: the brand with "Software", "Music" or
+ * "Publishing" for the kind of creation (enum SaveKind), on a line of its
+ * own unless the brand is a single character. */
+void FormatCaseBrand(int out, int brand, int kind) {
+    if (CountTextCharacters(brand) > 1) {
+        sprintf(out, target_020c20fc, brand, GetMessageString(&gMessageBank, kind + MESSAGE_COMPANY_SUFFIX));
         return;
     }
-    sprintf(arg0, &target_020c2104, arg1, GetMessageString(&gMessageBank, arg2 + 0x11));
+    sprintf(out, target_020c2104, brand, GetMessageString(&gMessageBank, kind + MESSAGE_COMPANY_SUFFIX));
 }
-

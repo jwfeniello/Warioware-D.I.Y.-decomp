@@ -14,7 +14,7 @@
 #define SetMessageArg target_0200c250
 #define ExpandTextMarkers target_0200c084
 #define CloseTransferDialog target_021ff514
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define ShowTransferErrorIndicator target_021fb020
 #define ReadTransferSelectionAndReply target_021e5a34
 #define GetTransferMessageBuffer target_02202524
@@ -38,7 +38,7 @@ extern "C" {
 extern MemberCallbackRecord target_02205120;
 void ShowMenuTransferMessage(u8 *), OpenMenuTransferPrompt(u8 *),
     SetMessageArg(u8 *, int, int), ExpandTextMarkers(u8 *, int),
-    CloseTransferDialog(u8 *, int), PlaySoundEffectAlt(u8 *, int),
+    CloseTransferDialog(u8 *, int), StopSoundEffect(u8 *, int),
     ShowTransferErrorIndicator(u8 *);
 int ReadTransferSelectionAndReply(u8 *, int), GetTransferMessageBuffer(u8 *, int),
     IsTransferReceiveModeActive(u8 *), GetTransferChannelStatus(u8 *);

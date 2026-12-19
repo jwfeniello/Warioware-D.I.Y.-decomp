@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyPalettesToVram main_02007e4c_usa_ghidra_infer
 #define FlushAndDmaCopy target_02002b00

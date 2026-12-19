@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayOutFinalStageTiles ov002_021e6104_usa_AnimateMenuTileExit
 #define gShopStageTileLayout target_021f1d4c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define StartMenuTileExitAnimation target_021e6364
 #define PushShownMotionKeyframe target_0200d75c
 #define PushMotionKeyframe target_0200d78c
@@ -20,7 +20,7 @@ extern MemberCallbackRecord gShopSteps[];
 extern int gShopSlot;
 void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
     PushMotionKeyframe(u8 *, int, int, int, int, int, int),
-    MoveWidgetToAbsolutePositionAlt(MenuSprite *, int, int, int, int),
+    MoveDisplayObjectTo(MenuSprite *, int, int, int, int),
     StartMenuTileExitAnimation(ShopScene *, MenuSprite *), SetControlVisibility(MenuSprite *, int);
 }
 
@@ -53,15 +53,15 @@ extern "C" void LayOutFinalStageTiles(ShopScene *scene) {
     *(MemberCallbackRecord *)&scene->pageWidget.done = cb;
   }
   int selected = gShopSlot;
-  MoveWidgetToAbsolutePositionAlt(&scene->stageTiles[22], gShopStageTileLayout[selected].x,
+  MoveDisplayObjectTo(&scene->stageTiles[22], gShopStageTileLayout[selected].x,
                                   gShopStageTileLayout[selected].y, 16, 1);
   for (int i = 0; i < 18; i++) {
     short x = gShopStageTileLayout[i].x, y = gShopStageTileLayout[i].y;
-    MoveWidgetToAbsolutePositionAlt(&scene->stageTiles[i], x, y, 16, 1);
-    MoveWidgetToAbsolutePositionAlt(&scene->stageMarks[i], x, y, 16, 1);
+    MoveDisplayObjectTo(&scene->stageTiles[i], x, y, 16, 1);
+    MoveDisplayObjectTo(&scene->stageMarks[i], x, y, 16, 1);
   }
   for (int i = 23; i < 25; i++)
-    MoveWidgetToAbsolutePositionAlt(&scene->stageTiles[i], gShopStageTileLayout[i].x,
+    MoveDisplayObjectTo(&scene->stageTiles[i], gShopStageTileLayout[i].x,
                                     gShopStageTileLayout[i].y, 16, 1);
   for (int i = 18; i <= 21; i++) {
     StartMenuTileExitAnimation(scene, &scene->stageTiles[i]);

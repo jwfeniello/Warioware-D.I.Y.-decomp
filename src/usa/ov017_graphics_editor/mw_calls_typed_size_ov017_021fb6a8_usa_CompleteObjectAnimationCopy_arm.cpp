@@ -4,7 +4,7 @@
 #define PlayMotionWithCallback target_0200ee5c
 #define gGraphicsSelectorObject target_021a2ba4
 #define PlaySoundEffect target_02005ba4
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gSaveWriteRecord target_021cb850
 #define gGraphicsMenuObject target_021a2c64
 #define gGraphicsMenuAnimation target_021a2ba0
@@ -31,7 +31,7 @@ void PlaySoundEffect(GraphicsSound *, int), SetFrameCopySprite_021ff414(Graphics
      *  destination animation, 1, x offset, y offset) */
     CopyObjectAnimation(u8 *, int, int, int, int, int, int, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
+    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     UpdateObjectMenuButtons(GraphicsObjectMenu *), StartMotionDelay(void *, int);
 }
 
@@ -64,10 +64,10 @@ extern "C" void CompleteObjectAnimationCopy(GraphicsObjectMenu *menu) {
     CopyObjectAnimation(*game, gGraphicsSelectorObject, gGraphicsSelectorObject,
                     menu->copySourceAnimation, menu->animation, 1, 0, 0);
     PlayMotionWithCallback(menu->controlC84, 0, gNoCallback);
-    MoveWidgetToAbsolutePositionAlt(&menu->animationList, 0, 0, 8, 4);
+    MoveDisplayObjectTo(&menu->animationList, 0, 0, 8, 4);
     PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
     PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
-    MoveWidgetToAbsolutePositionAlt(&menu->digitList, 0, 0, 8, 4);
+    MoveDisplayObjectTo(&menu->digitList, 0, 0, 8, 4);
     gGraphicsMenuAnimation = menu->animation;
     menu->copySourceAnimation = -1;
     UpdateObjectMenuButtons(menu);

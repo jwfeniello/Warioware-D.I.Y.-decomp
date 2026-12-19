@@ -2,7 +2,7 @@
 #define DropRecordListRow ov007_021e12f4_usa_Function
 #define gNoCallback target_020bfc00
 #define CopyWordPair_021e16f4 target_021e16f4
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define PlaySoundEffect target_02005ba4
 #define SetControlVisibility target_0200ea20
 #define LoadPlaylistRecord target_021e2be8
@@ -24,7 +24,7 @@ typedef int s32;
 
 extern "C" {
 extern s32 gNoCallback[];
-void PlaySoundEffectAlt(u8 *, s32);
+void StopSoundEffect(u8 *, s32);
 void PlaySoundEffect(u8 *, s32);
 void SetControlVisibility(u8 *, s32);
 void CopyWordPair_021e16f4(u8 *, u8 *);
@@ -43,7 +43,7 @@ extern "C" void DropRecordListRow(u8 *s, u8 *w)
     W(w, 0x5c) = gNoCallback[0];
     W(w, 0x60) = gNoCallback[1];
     s[0x19050] = 0;
-    PlaySoundEffectAlt(s + 0xf350, 1);
+    StopSoundEffect(s + 0xf350, 1);
     PlaySoundEffect(s + 0xf350, 0x33);
     for (s32 i = 0x2b; i <= 0x2e; i++)
         SetControlVisibility(s + 0x51fc + i * 0x170, 0);

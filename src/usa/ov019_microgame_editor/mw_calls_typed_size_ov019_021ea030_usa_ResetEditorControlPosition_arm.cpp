@@ -1,11 +1,12 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetEditorControlPosition ov019_021ea030_usa_ResetEditorControlPosition
+#define gMicrogameEditorCallbacks target_0220b5e0
 /* NAMES END */
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 }
 /* An EditorPanel seen through its vtable; slot 3 is called with 0 when a
  * preview step restarts (meaning unknown). */
@@ -25,8 +26,8 @@ extern "C" void ResetEditorControlPosition(MicrogameEditor *editor) {
   editor->spriteF5B8.elapsed = 0;
   if (editor->panelF370.time >= 0x8000) {
     editor->panelF370.time = 0;
-    MemberCallbackRecord p = {target_0220b5e0[201].functionAddress,
-                              target_0220b5e0[201].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gMicrogameEditorCallbacks[201].functionAddress,
+                              gMicrogameEditorCallbacks[201].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->panelF370.onUpdate = p;
     ((PanelObject *)&editor->panelF370)->slot3(0);
     editor->spriteF6D0.started = 0;

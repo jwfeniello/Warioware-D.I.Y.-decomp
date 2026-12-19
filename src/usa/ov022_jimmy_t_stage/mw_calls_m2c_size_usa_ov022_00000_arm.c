@@ -1,78 +1,80 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define InitTileBuffersAndTilemaps ov022_021eb314_usa_m2c
+#define JimmyTStage_ReleaseIntroPictures ov022_021eb314_usa_m2c
 #define JimmyTStage_OnWon ov022_021e9dbc_usa_m2c
 #define JimmyTStage_OnBoss ov022_021ea678_usa_m2c
 #define JimmyTStage_OnSpeedUp ov022_021ea5a0_usa_m2c
 #define SetControlVisibility target_0200ea20
-#define StartControlMotion target_021eb36c
+#define JimmyTStage_SlideBanner target_021eb36c
 #define ReleaseImageBuffer target_01ff8364
 #define PlaySoundIfEnabled target_02005b84
 #define ReleaseTileBuffer target_02008dec
 #define gPlayMaxLives target_021a2c44
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/jimmy_t_stage.h"
 
- ReleaseImageBuffer();
- PlaySoundIfEnabled();
- ReleaseTileBuffer();
- SetControlVisibility();
- StartControlMotion();
-extern s32 gPlayMaxLives;
+void ReleaseImageBuffer();
+void PlaySoundIfEnabled();
+void ReleaseTileBuffer();
+void SetControlVisibility();
+void JimmyTStage_SlideBanner();
 
-void InitTileBuffersAndTilemaps(s32 arg0) {
-    s32 var_r6;
-    s32 var_r7;
+/* Frees the intro's pictures and tilemaps (PrepareSession: the session
+ * does not show them again). */
+void JimmyTStage_ReleaseIntroPictures(JimmyTStage *stage) {
+    int i;
+    int j;
 
-    var_r7 = 0;
+    j = 0;
     do {
-        ReleaseImageBuffer((var_r7 * 0x28) + (arg0 + 0x4230C));
-        var_r7 += 1;
-    } while (var_r7 < 0xB);
-    var_r6 = 0;
+        ReleaseImageBuffer(&stage->introImages[j]);
+        j += 1;
+    } while (j < JIMMY_INTRO_PICTURES);
+    i = 0;
     do {
-        ReleaseTileBuffer((var_r6 * 0x14) + (arg0 + 0x424EC));
-        var_r6 += 1;
-    } while (var_r6 < 0xB);
+        ReleaseTileBuffer(&stage->introTilemaps[i]);
+        i += 1;
+    } while (i < JIMMY_INTRO_PICTURES);
 }
 
-void JimmyTStage_OnWon(s32 arg0) {
-    s32 var_r1;
-    s32 var_r4;
+/* Hook onWon: shows the notes again (all of them while lives remain;
+ * ShowTopFrame moves them with the picture). */
+void JimmyTStage_OnWon(JimmyTStage *stage) {
+    int visible;
+    int i;
 
-    var_r4 = 0;
+    i = 0;
     do {
-        if (var_r4 < (s32) gPlayMaxLives) {
-            var_r1 = 1;
+        if (i < gPlayMaxLives) {
+            visible = 1;
         } else {
-            var_r1 = 0;
+            visible = 0;
         }
-        SetControlVisibility((void *) ((var_r4 * 0x170) + (arg0 + 0x43184)), var_r1);
-        var_r4 += 1;
-    } while (var_r4 < 4);
+        SetControlVisibility(&stage->lifeNotes[i], visible);
+        i += 1;
+    } while (i < JIMMY_NOTES);
 }
 
-void JimmyTStage_OnBoss(s32 arg0) {
-    s32 var_r7;
+/* Hook onBoss: slides "Boss Stage" across the bottom screen. */
+void JimmyTStage_OnBoss(JimmyTStage *stage) {
+    int i;
 
-    StartControlMotion(arg0, 3);
-    var_r7 = 0;
+    JimmyTStage_SlideBanner(stage, JIMMY_SEQUENCE_BOSS);
+    i = 0;
     do {
-        SetControlVisibility((void *) ((var_r7 * 0x170) + (arg0 + 0x43744)), 0);
-        var_r7 += 1;
-    } while (var_r7 < 4);
+        SetControlVisibility(&stage->sparkles[i], 0);
+        i += 1;
+    } while (i < JIMMY_SPARKLES);
 }
 
-void JimmyTStage_OnSpeedUp(s32 arg0) {
-    s32 var_r7;
+/* Hook onSpeedUp: slides "Speed Up" across the bottom screen. */
+void JimmyTStage_OnSpeedUp(JimmyTStage *stage) {
+    int i;
 
-    StartControlMotion(arg0, 4);
-    var_r7 = 0;
+    JimmyTStage_SlideBanner(stage, JIMMY_SEQUENCE_SPEED_UP);
+    i = 0;
     do {
-        SetControlVisibility((void *) ((var_r7 * 0x170) + (arg0 + 0x43744)), 0);
-        var_r7 += 1;
-    } while (var_r7 < 4);
-    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1B9);
+        SetControlVisibility(&stage->sparkles[i], 0);
+        i += 1;
+    } while (i < JIMMY_SPARKLES);
+    PlaySoundIfEnabled(stage->play.music, JIMMY_MUSIC_SPEED_UP);
 }
-

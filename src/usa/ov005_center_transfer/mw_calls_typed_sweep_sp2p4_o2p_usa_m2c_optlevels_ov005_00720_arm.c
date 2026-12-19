@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferContextByte ov005_021ffffc_usa_m2c_sweep_sp2p4_natural_o2p
 #define GetTransferContext_020263b8 target_020263b8
 #define Transfer_GetByte31F8 target_02026428
-#define Transfer_Call02021eec target_02026624
-#define Transfer_Call02021f44 target_02026634
-#define Transfer_Call02021f9c target_02026644
+#define Transfer_IsNetworkEntryFlag1Set target_02026624
+#define Transfer_IsNetworkEntryFlag2Set target_02026634
+#define Transfer_IsFriendRecordValid target_02026644
 #define CommitTransferAndSave target_02200088
 /* NAMES END */
 typedef unsigned int u32;
@@ -18,9 +17,9 @@ typedef s32 M2C_UNK;
 extern u8 *target_021a2b90;
 s32 GetTransferContext_020263b8();
 s32 Transfer_GetByte31F8();
-s8 Transfer_Call02021eec();
-s8 Transfer_Call02021f44();
-s8 Transfer_Call02021f9c();
+s8 Transfer_IsNetworkEntryFlag1Set();
+s8 Transfer_IsNetworkEntryFlag2Set();
+s8 Transfer_IsFriendRecordValid();
 void CommitTransferAndSave();
 
 void UpdateTransferContextByte(M2C_UNK arg0) {
@@ -32,9 +31,9 @@ void UpdateTransferContextByte(M2C_UNK arg0) {
     temp_r4 = GetTransferContext_020263b8();
     var_r5 = 0;
     do {
-        M2C_FIELD(&target_021a2b90[var_r5], s8 *, 0x69A) = Transfer_Call02021eec(temp_r4, var_r5);
-        M2C_FIELD(&target_021a2b90[var_r5], s8 *, 0x6CC) = Transfer_Call02021f44(temp_r4, var_r5);
-        temp_r0 = Transfer_Call02021f9c(temp_r4, var_r5);
+        M2C_FIELD(&target_021a2b90[var_r5], s8 *, 0x69A) = Transfer_IsNetworkEntryFlag1Set(temp_r4, var_r5);
+        M2C_FIELD(&target_021a2b90[var_r5], s8 *, 0x6CC) = Transfer_IsNetworkEntryFlag2Set(temp_r4, var_r5);
+        temp_r0 = Transfer_IsFriendRecordValid(temp_r4, var_r5);
         temp_r1 = &target_021a2b90[var_r5];
         var_r5 += 1;
         M2C_FIELD(temp_r1, s8 *, 0x6FE) = temp_r0;

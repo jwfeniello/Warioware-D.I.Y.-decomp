@@ -5,10 +5,10 @@
 #define SetEntryAnimation target_02011960
 #define SetBgLayersVisibility_021ecc44 target_021ecc44
 #define StartMotionDelay target_0200f274
-#define ResetMenuPanelLayout target_0204263c
+#define HideCase target_0204263c
 #define SetControlVisibility target_0200ea20
-#define IsSaveRecordMatch target_02040094
-#define IsValidArchiveHeader target_0202da58
+#define IsShelfEntryInSlot target_02040094
+#define IsCreationHeaderValid target_0202da58
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
@@ -20,8 +20,8 @@ extern u8 gSaveManager[];
 extern MemberCallbackRecord gShopSteps[];
 void SetUpShelfView(ShopScene *, int, int), SetEntryAnimation(MenuSprite *, int, int),
     SetBgLayersVisibility_021ecc44(ShopScene *, int), StartMotionDelay(SceneList *, int),
-    ResetMenuPanelLayout(ShopCase *), SetControlVisibility(SceneList *, int);
-int IsSaveRecordMatch(Shelf *, int), IsValidArchiveHeader(u8 *);
+    HideCase(ShopCase *), SetControlVisibility(SceneList *, int);
+int IsShelfEntryInSlot(Shelf *, int), IsCreationHeaderValid(u8 *);
 }
 /* The shelf's control flags: bit 7 SHOP_SHELF_SAVING. */
 struct ShelfFlags {
@@ -36,7 +36,7 @@ struct ShelfFlags {
  * a slot matching the save record shows the panel's first page. When work
  * buffer 0 holds a creation (valid archive header at gSaveManager +
  * SAVE_RECORD_SIZE) the panel list restarts and runs
- * RefreshMenuPanelAndSetPos (gShopSteps[SHOP_STEP_PANEL_AND_SET_POS_B]) when done. Resets the item
+ * StartItemPanelWait (gShopSteps[SHOP_STEP_PANEL_AND_SET_POS_B]) when done. Resets the item
  * panel and hides the stat list. */
 extern "C" void PrepareSelectedEntryPanel(ShopScene *scene) {
   if (((ShelfFlags *)&scene->shelf.list.flags)->saving)
@@ -49,19 +49,19 @@ extern "C" void PrepareSelectedEntryPanel(ShopScene *scene) {
   scene->panelDelay = 20;
   SetUpShelfView(scene, 0, ((ShopFlagBits *)&scene->flags)->bit2);
   if (gShopEntryMode == 1 &&
-      IsSaveRecordMatch(&scene->shelf, scene->shelf.selected)) {
+      IsShelfEntryInSlot(&scene->shelf, scene->shelf.selected)) {
     ((ShopFlag2Bits *)&scene->flags2)->panelPage = 0;
     SetEntryAnimation(&scene->panelSprites[1], 0, 0);
   }
   scene->musicPlaying = 0;
   SetBgLayersVisibility_021ecc44(scene, 0);
   u8 *data = gSaveManager + 0x3000; /* SaveManager.workBuffers[0] */
-  if (data && IsValidArchiveHeader(data)) {
+  if (data && IsCreationHeaderValid(data)) {
     StartMotionDelay(&scene->panelList, 1);
     MemberCallbackRecord p = gShopSteps[SHOP_STEP_PANEL_AND_SET_POS_B];
     p.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     *(MemberCallbackRecord *)&scene->panelList.done = p;
   }
-  ResetMenuPanelLayout(&scene->itemPanel);
+  HideCase(&scene->itemPanel);
   SetControlVisibility(&scene->statList, 0);
 }

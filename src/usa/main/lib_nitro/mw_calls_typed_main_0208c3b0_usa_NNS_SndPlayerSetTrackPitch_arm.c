@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NNS_SndPlayerSetTrackPitch main_0208c3b0_usa_NNS_SndPlayerSetTrackPitch
 #define SetTrackParam0C target_02095f74

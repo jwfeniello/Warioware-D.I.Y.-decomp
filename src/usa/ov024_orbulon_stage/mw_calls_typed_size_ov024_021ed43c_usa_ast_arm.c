@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_OnSpeedUp ov024_021ed43c_usa_ast
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -6,51 +5,42 @@
 #define PlaySoundIfEnabled target_02005b84
 #define PlaySoundEffect target_02005ba4
 #define SetAnimationIfChanged target_0200aa6c
-#define GetSceneActorPositionIndex target_021ef6ec
+#define GetOrbulonRocketAnimation target_021ef6ec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/orbulon_stage.h"
 
-M2C_UNK PlaySoundIfEnabled();
-M2C_UNK PlaySoundEffect();
-M2C_UNK SetSpriteAnimationIndex();
-M2C_UNK SetAnimationIfChanged();
-M2C_UNK SetControlVisibility();
-s16 GetSceneActorPositionIndex();
+int PlaySoundIfEnabled();
+int PlaySoundEffect();
+int SetSpriteAnimationIndex();
+int SetAnimationIfChanged();
+int SetControlVisibility();
+short GetOrbulonRocketAnimation();
 
-void OrbulonStage_OnSpeedUp(void *arg0)
+/* "SpeedUp": puts the flames under the rocket and the caption to the right
+ * of the screen, still hidden (OrbulonStage_UpdateSpeedUp shows them); the
+ * sky is about to scroll 682 pixels. */
+void OrbulonStage_OnSpeedUp(OrbulonStage *stage)
 {
-  struct ObjectArray_arg0_44188_170_2
-  {
-    u8 before[278920];
-    u8 items[2][368];
-  };
-  s32 temp_r3;
-  s32 var_r8;
-  PlaySoundIfEnabled(arg0 + 0x411C8, 0x200);
-  SetAnimationIfChanged(arg0 + 0x43280, GetSceneActorPositionIndex(arg0, *((s32 *) (((u8 *) arg0) + 0x411F4)), 0));
-  SetSpriteAnimationIndex(arg0 + 0x44250, 0xA);
-  SetSpriteAnimationIndex(arg0 + 0x443C0, 0xA);
-  var_r8 = 0;
-  do
-  {
-    SetControlVisibility((void *) ((s32) ((struct ObjectArray_arg0_44188_170_2 *) arg0)->items[var_r8]), 0);
-    var_r8 += 1;
-  }
-  while (var_r8 < 2);
-  *((s16 *) (((u8 *) arg0) + 0x4419C)) = 0x80;
-  *((s16 *) (((u8 *) arg0) + 0x4419E)) = 0x32;
-  *((s16 *) (((u8 *) arg0) + 0x4430C)) = 0x80;
-  *((s16 *) (((u8 *) arg0) + 0x4430E)) = 0x132;
-  SetSpriteAnimationIndex(arg0 + 0x44530, 0xC);
-  *((s16 *) (((u8 *) arg0) + 0x4447C)) = 0x180;
-  *((s16 *) (((u8 *) arg0) + 0x4447E)) = 0x60;
-  SetControlVisibility(arg0 + 0x44468, 0);
-  temp_r3 = (*((s32 *) (((u8 *) arg0) + 0x4474C)) = *((s32 *) (((u8 *) arg0) + 0x44748)));
-  *((s32 *) (((u8 *) arg0) + 0x44750)) = (s32) (temp_r3 + 0x2AA000);
-  PlaySoundEffect(arg0 + 0x462FC, 0x248);
+    int scroll;
+    int i;
+    PlaySoundIfEnabled(stage->play.music, ORBULON_MUSIC_SPEED_UP);
+    SetAnimationIfChanged(stage->rocket.image,
+                          GetOrbulonRocketAnimation(stage, stage->play.lives,
+                                                     ORBULON_POSE_STANDS));
+    SetSpriteAnimationIndex(stage->flames[0].image, ORBULON_FLAME);
+    SetSpriteAnimationIndex(stage->flames[1].image, ORBULON_FLAME);
+    for (i = 0; i < 2; i++)
+        SetControlVisibility(&stage->flames[i], 0);
+    stage->flames[0].x = 128;
+    stage->flames[0].y = 50;
+    stage->flames[1].x = 128;
+    stage->flames[1].y = 50 + ORBULON_SCREEN_STEP;
+    SetSpriteAnimationIndex(stage->caption.image, ORBULON_MAIN_CAPTION_SPEED_UP);
+    stage->caption.x = 384;
+    stage->caption.y = 96;
+    SetControlVisibility(&stage->caption, 0);
+    scroll = (stage->skyScrollFrom = stage->skyScroll);
+    stage->skyScrollTo = scroll + ORBULON_PIXELS(682);
+    PlaySoundEffect(stage->sound, ORBULON_SOUND_SPEED_UP);
 }
-

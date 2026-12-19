@@ -1,7 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartMicrogameSceneEffect main_02033f84_usa_StartMicrogameSceneEffect
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
 #define LoadPaletteResourceAt target_02007a24
+#define gTypeInfoCDisplayObject target_020c0544
 #define GetDisplayChild target_0201168c
 #define DynamicCast target_020b6384
 #define SetControlVisibility target_0200ea20
@@ -9,14 +10,14 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/microgame_play.h"
 extern "C" {
-// GetSpriteShapeSizeIndex turns VRAM target flags into a gPalettes index.
-int GetSpriteShapeSizeIndex(int);
+// GetPaletteIndexForTarget turns VRAM target flags into a gPalettes index.
+int GetPaletteIndexForTarget(int);
 // (palette, byte offset, palette resource)
 void LoadPaletteResourceAt(PaletteBuffer *, int, u8 *);
 }
 extern "C" {
 // RTTI of the list entry type and of the particle widget type.
-extern u8 target_020c0544[], target_020c0588[];
+extern u8 gTypeInfoCDisplayObject[], target_020c0588[];
 void SetControlVisibility(u8 *, int);
 u8 *GetDisplayChild(u8 *, unsigned),
     *DynamicCast(u8 *, const void *, const void *, int);
@@ -55,7 +56,7 @@ StartMicrogameSceneEffect(MicrogameDisplay *display, int effect, int tempo) {
         u8 *particle = GetDisplayChild(display->particles, i);
         if (particle)
           particle =
-              DynamicCast(particle, target_020c0544, target_020c0588, -1);
+              DynamicCast(particle, gTypeInfoCDisplayObject, target_020c0588, -1);
         *(int *)(particle + PARTICLE_STEP) = step;
         particle[PARTICLE_FLAGS] |= PARTICLE_MOVING;
       }
@@ -69,13 +70,13 @@ StartMicrogameSceneEffect(MicrogameDisplay *display, int effect, int tempo) {
         u8 *particle = GetDisplayChild(display->particles, i);
         if (particle)
           particle =
-              DynamicCast(particle, target_020c0544, target_020c0588, -1);
+              DynamicCast(particle, gTypeInfoCDisplayObject, target_020c0588, -1);
         particle[PARTICLE_FLAGS] &= ~PARTICLE_MOVING;
       }
     }
-    LoadPaletteResourceAt(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)],
+    LoadPaletteResourceAt(&gPalettes[GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)],
                           display->bgPalette * PALETTE_ROW_BYTES, display->negativePalette);
-    LoadPaletteResourceAt(&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ)],
+    LoadPaletteResourceAt(&gPalettes[GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ)],
                           display->objPalette * PALETTE_ROW_BYTES, display->negativePalette);
     break;
   }

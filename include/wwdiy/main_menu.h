@@ -134,9 +134,9 @@ typedef struct MainMenuTilemap {
     unsigned char bytes[0x14];
 } MainMenuTilemap;
 
-/* The text panel (ConstructEventProc / DestructTextPanel, 0x30C bytes). When
- * CheckScriptSceneReady says so at set-up, the menu starts the scene's
- * script controls (InitSceneScriptControls) with it; its done callback
+/* The text panel (ConstructEventProc / DestructEventProc, 0x30C bytes). When
+ * ResumeTutorialScript says so at set-up, the menu starts the scene's
+ * script controls (SetUpSceneBalloon) with it; its done callback
  * then requests the scene mode of the button it was given
  * (MAIN_MENU_CALLBACK_SCRIPT_MODE). Probably the tutorial events. */
 typedef struct MainMenuScriptPanel {

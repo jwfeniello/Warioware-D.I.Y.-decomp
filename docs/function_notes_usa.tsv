@@ -57,7 +57,7 @@ ov017	0x021ec4b4	ShowFramePickerPrompt	medium	Opens the frame-picker view by sho
 ov017	0x021ec620	SelectFramePickerFrame	medium	Selects the touched frame in the picker when it is enabled, moves the cursor, marks it as current if it matches, and plays a sound.
 ov017	0x021ec894	ReturnToFramePickerAnimations	low	Presses the button, hides the controls, moves the picker widgets into place and repositions the view relative to a global camera.
 ov017	0x021ec958	SetGraphicsEditorControlsFlag	medium	Writes the argument into bit 7 of the flags byte of 11 editor controls, a bulk show/hide or enable setting.
-ov017	0x021ecb2c	ShowGraphicsEditorModePrompt	medium	Sets the prompt text for the current editor mode (6, 7 or default) and refreshes the editor state.
+ov017	0x021ecb2c	ConfirmOrientation	medium	Sets the prompt text for the current editor mode (6, 7 or default) and refreshes the editor state.
 ov017	0x021ecbbc	OpenGraphicsEditorModeSubPanel	medium	Sets the mode's prompt, copies the toggle values into that mode's slot, updates its toggle button and opens the matching sub-panel.
 ov017	0x021eef00	SetWidgetAnimationForEditorMode	medium	Callback that marks a widget dirty, dynamic-casts it to a sprite entry and sets its animation to 1/2/0 depending on editor mode 0x2c62 being 6, 7 or other.
 ov017	0x021ef030	RefreshGraphicsCanvasControls	medium	Base control refresh: computes canvas scroll limits from zoom and shows the four scroll arrows, positions them around the canvas, and resets visibility of many tool/menu widgets.
@@ -132,7 +132,7 @@ ov018	0x021e47a4	ReleaseSoundEditorResources_021e47a4	medium	Frees the scene's h
 ov018	0x021e4e90	HandleSoundEditorPasteAction_021e4e90	low	Activates the chosen button, plays sound effect 5, redraws the score grid, notes and selection, and updates paste-button availability from the selection state.
 ov018	0x021e4f90	ShowSoundEditorPromptWindow	low	Activates a button; if no flag is set, it either stops playback and shows a control, or draws prompt window 0x120008 and disables the panel buttons.
 ov018	0x021e50c4	SelectSoundPanelEntry_021e50c4	low	Selects the list entry at +0x2B748, resets the selection mode, sets button visibility and enable bits, clears the global touch counters, and refreshes the panels.
-ov018	0x021e6054	OpenTrackSettingsPrompt	low	Unless busy, activates the button, disables the panel buttons, backs up the current track record (0x114 bytes) to +0x2BBD1, and opens the transfer prompt 0x120002.
+ov018	0x021e6054	OpenSongGenerator	low	Unless busy, activates the button, disables the panel buttons, backs up the current track record (0x114 bytes) to +0x2BBD1, and opens the transfer prompt 0x120002.
 ov018	0x021e629c	HandleMusicPromptButtonA_021e629c	low	Unless D-pad or A is held, activates button choice 0, animates the prompt, and moves the prompt points.
 ov018	0x021e6358	HandleMusicPromptButtonB_021e6358	low	Unless D-pad or A is held, activates button choice 1 (the other option), animates the prompt, and moves the prompt points.
 ov018	0x021e6724	HandleSoundEditorPasteNotes_021e6724	low	Activates a button, then commits or clears moved and pasted notes, redraws the score, resets the selection mode, and updates the panel labels.
@@ -208,7 +208,7 @@ ov018	0x021f7690	PrepareSongEditorExit	low	Saves an undo snapshot, requests scen
 ov018	0x021f7da0	DestructSoundTransferPanel	high	Non-deleting destructor: resets the vtable, resets the arrangement state, and destroys the widget arrays, widget lists and image buffer.
 ov018	0x021f7eac	DestructSoundTransferPanelDeleting_021f7eac	high	Deleting destructor: same teardown as DestructSoundTransferPanel, then frees the object.
 ov018	0x021f8570	SetPromptMessageAndShow	medium	Stores the prompt text parameters (+0xE8, +0xE2, +0x100), invokes the owner's member callback, links the owner window back to this object and shows the selection prompt.
-ov018	0x021f8ac0	ShowSoundSelectionPrompt_021f8ac0	medium	Hides the option controls, then configures and shows the owner's prompt window with the stored message and layout and makes this panel visible.
+ov018	0x021f8ac0	ShowSongGeneratorIntro	medium	Hides the option controls, then configures and shows the owner's prompt window with the stored message and layout and makes this panel visible.
 ov018	0x021f8bf0	SelectGeneratorOptionButtonA	medium	Radio-selects button field_bc in the first option button group (index at +0x650), swapping highlight animations, moving the cursor sprite onto it and playing sound 14.
 ov018	0x021f8d38	ShowGeneratorOptionPromptA	medium	Hides option controls, opens a selection window with message (base+1), sets its positions, and shows/animates the first set of option buttons.
 ov018	0x021f8f34	SelectGeneratorOptionButtonB	medium	Radio-selects button field_bc in the second option button group (index at +0xfc8), updating highlights, cursor sprite and playing sound 14.
@@ -230,11 +230,11 @@ ov019	0x021e031c	ExitEditorSceneAndCommitSave_021e031c	medium	Scene exit hook: w
 ov019	0x021e03a4	UpdateMicrogameEditorFrame	medium	Per-frame scene update: ticks preview/runtime and message display, fades BGM volume by mode, scrolls background in play mode and bumps the play-time counter.
 ov019	0x021e331c	HandleEditorPromptButtonA	low	Button handler: activates the button, and in mode 1 jumps to a helper, otherwise disables panel input and shows message 0x140056 in a positioned prompt.
 ov019	0x021e33f8	HandleEditorPromptButtonB	low	Button handler that shows message 0x140056 or 0x140057 in a positioned prompt depending on a check helper's result.
-ov019	0x021e3578	HandleEditorInputModeButton_021e3578	medium	Button handler that switches between editor modes 1/0x40 sliding the panel, then sets enabled states of toolbar buttons and repositions the panel.
+ov019	0x021e3578	PressEditorListBackButton	medium	Button handler that switches between editor modes 1/0x40 sliding the panel, then sets enabled states of toolbar buttons and repositions the panel.
 ov019	0x021e3728	HandleEditorPanelButton_021e3728	low	Button handler valid only in most editor modes that activates the button and opens one of two toolbar panels depending on flag +0x2b854.
-ov019	0x021e38b0	HandleEditorHideControlsButton	low	Button handler that hides/disables many editor controls, resets display layer settings and resets the idle timer (likely entering a full-screen sub-view).
+ov019	0x021e38b0	PressWinConditionsButton	low	Button handler that hides/disables many editor controls, resets display layer settings and resets the idle timer (likely entering a full-screen sub-view).
 ov019	0x021e422c	ResetEditorPreviewControls	low	Resets the preview runtime and all 15 object previews, hides a widget, shows the toolbar if +0x2b744 is 0 and clears the busy flag.
-ov019	0x021e4be0	ShowEditorModeConfirmPrompt	medium	Builds a mode-dependent confirmation/notice message (0x140001-0x14000f, with the current item's name) and opens a yes/no or info prompt window.
+ov019	0x021e4be0	PressEditorDeleteButton	medium	Builds a mode-dependent confirmation/notice message (0x140001-0x14000f, with the current item's name) and opens a yes/no or info prompt window.
 ov019	0x021e583c	RefreshEditorModePanelA	medium	Redraws the record list/panel tilemaps and controls for the current editor mode (1, 0xd, 0x40, 0x41) and clears the busy flag.
 ov019	0x021e5f58	RefreshEditorModePanelB	medium	Identical copy of RefreshEditorModePanelA used from another state callback.
 ov019	0x021e7da8	HandleEditorSubpanelCloseButton	low	Button handler for modes 0x1c/0x3f/0x44 that closes the action subpanel, resets controls and sound, and increments mode-specific usage counters.

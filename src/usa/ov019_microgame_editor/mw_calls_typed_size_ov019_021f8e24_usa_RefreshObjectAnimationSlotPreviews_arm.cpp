@@ -5,8 +5,8 @@
 #define HasObjectAnimationFrames target_0203099c
 #define SetEntryAnimation target_02011960
 #define gSaveManagerHigh target_021cad24
-#define SetObjectAnimationPreviewParams target_02032f98
-#define MoveControlToControl target_0200ef78
+#define SetDisplaySpriteFrame target_02032f98
+#define PlaceDisplayObjectAt target_0200ef78
 #define SetControlVisibility target_0200ea20
 #define DrawAnimationSlotObjectName target_021f1740
 #define DrawObjectAnimationName target_021f1790
@@ -22,9 +22,9 @@ extern "C" {
 /* gSaveWriteRecord is CurrentGame; data_021cad24 + 0xB2C is the same word. */
 extern u8 *gSaveWriteRecord, gSaveManagerHigh[];
 int HasObjectAnimationFrames(u8 *game, int object, int art);
-void SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int art, int),
+void SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
     JumpMotionToStart(void *animation),
-    MoveControlToControl(EditorControl *, EditorControl *), SetControlVisibility(EditorControl *, int),
+    PlaceDisplayObjectAt(EditorControl *, EditorControl *), SetControlVisibility(EditorControl *, int),
     DrawAnimationSlotObjectName(MicrogameEditor *), DrawObjectAnimationName(MicrogameEditor *, int, int),
     SetEntryAnimation(EditorControl *, int, int), ConstructImageBuffer(int *),
     InitCanvasSurface(int *, int, int), FillCanvas(int *, int),
@@ -50,7 +50,7 @@ extern "C" void RefreshObjectAnimationSlotPreviews(MicrogameEditor *editor) {
   for (int i = 0; i < ARTS_PER_OBJECT; ++i) {
     u8 **save = &gSaveWriteRecord;
     if (HasObjectAnimationFrames(*save, editor->chosenObject, i)) {
-      SetObjectAnimationPreviewParams(&editor->artPreview, *save, editor->chosenObject, i, 0);
+      SetDisplaySpriteFrame(&editor->artPreview, *save, editor->chosenObject, i, 0);
       editor->artPreview.speedOverride = -1;
       editor->artPreview.playback = 1;
       editor->artPreview.elapsed = 0;
@@ -60,7 +60,7 @@ extern "C" void RefreshObjectAnimationSlotPreviews(MicrogameEditor *editor) {
   }
   JumpMotionToStart(editor->objectInfoControls[1].animation);
   JumpMotionToStart(editor->objectInfoControls[2].animation);
-  MoveControlToControl(
+  PlaceDisplayObjectAt(
       &editor->objectInfoControls[ART_MARKER],
       &editor->objectInfoControls[ART_ENTRIES + (unsigned)editor->artPreview.art]);
   JumpMotionToStart(editor->objectInfoControls[FADE_BAR].animation);

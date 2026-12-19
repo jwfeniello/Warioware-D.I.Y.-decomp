@@ -1,8 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectEditorObjectOnTouch ov019_021e845c_usa_coordinate_fields
 #define gTouchInput target_020c97d8
 #define GetTouchPosition target_020059b4
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define PlaySoundEffect target_02005ba4
 #define ReturnMessageBar target_02039864
 #define ResetEditorIdleTimer target_02039d3c
@@ -15,7 +15,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
-extern EditorCallback target_0220b5e0[];   /* the editor's member callbacks */
+extern EditorCallback gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 extern u8 gTouchInput[];               /* touch input state */
 u16 *GetTouchPosition();
 void PlaySoundEffect();
@@ -52,7 +52,7 @@ void SelectEditorObjectOnTouch(MicrogameEditor *editor, EditorControl *control) 
             editor->object = object;
             editor->chosenObject = object;
             ShowObjectInfoPanel(editor);
-            callback = target_0220b5e0[102];
+            callback = gMicrogameEditorCallbacks[102];
             callback.words[1] -= 0x70;
             PositionEditorPanel_02204278(editor, callback);
             ReturnMessageBar(editor);

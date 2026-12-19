@@ -8,9 +8,9 @@
 #define gShelfButtonLayouts target_020c1dbc
 #define ReleaseShelf target_0203dc58
 #define AllocateTileBuffer target_02008d08
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define AttachSpriteWidgetToVector target_020114b0
-#define UpdateKeyboardPageArrows target_0203fe00
+#define UpdateShelfPageArrows target_0203fe00
 #define MoveShelfSlotCursor target_0203ff2c
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -19,11 +19,11 @@ extern "C" {
 extern MenuLayout gShelfButtonLayouts[];      /* the layout table of Shelf.buttons */
 extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
 void ReleaseShelf(Shelf *), AllocateTileBuffer(BgLayer *, int),
-    SetControlPositionAndRefresh(void *, int, int), SetSpriteAnimParams(MenuSprite *, int, int, int),
+    PlaceDisplayObject(void *, int, int), SetSpriteAnimParams(MenuSprite *, int, int, int),
     SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(void *, int),
     AddDisplayChild(void *, void *),
     AttachSpriteWidgetToVector(MenuList *, MenuSprite *, MenuLayout *, int, Shelf *, int, int, int),
-    UpdateKeyboardPageArrows(Shelf *), MoveShelfSlotCursor(Shelf *, int);
+    UpdateShelfPageArrows(Shelf *), MoveShelfSlotCursor(Shelf *, int);
 }
 
 #define SHELF_ANIM_SPRITE_9534 147
@@ -43,10 +43,10 @@ extern "C" void LayoutShelf(Shelf *shelf) {
   /* gScreens[0] + 0x34: not named in wwdiy/scene.h. */
   *(int *)((u8 *)gScreens + 0x34) = 1;
   AllocateTileBuffer(&gMainBg2, 3);
-  SetControlPositionAndRefresh(&shelf->strip, 0, -2);
+  PlaceDisplayObject(&shelf->strip, 0, -2);
   shelf->strip.receiver = shelf;
   shelf->strip.step = gShelfHandlers[SHELF_HANDLER_STRIP_STEP];
-  SetSpriteAnimParams(&shelf->sprite9534, shelf->palette, shelf->characters,
+  SetSpriteAnimParams(&shelf->sprite9534, shelf->cells, shelf->animations,
                   shelf->firstTile);
   SetSpriteAnimationIndex(shelf->sprite9534.image, SHELF_ANIM_SPRITE_9534);
   SetControlVisibility(&shelf->sprite9534, 0);
@@ -56,17 +56,17 @@ extern "C" void LayoutShelf(Shelf *shelf) {
   AddDisplayChild(&shelf->strip, &shelf->sprite9534);
   shelf->sprite9534.parent = 0;
   shelf->sprite9534.receiver = shelf;
-  SetSpriteAnimParams(&shelf->originMark, shelf->palette, shelf->characters,
+  SetSpriteAnimParams(&shelf->originMark, shelf->cells, shelf->animations,
                   shelf->firstTile);
   SetSpriteAnimationIndex(shelf->originMark.image, SHELF_ANIM_ORIGIN_MARK);
   SetControlVisibility(&shelf->originMark, 0);
   shelf->originMark.order = 1;
   AddDisplayChild(&shelf->strip, &shelf->originMark);
-  SetSpriteAnimParams(&shelf->slotCursor, shelf->palette, shelf->characters,
+  SetSpriteAnimParams(&shelf->slotCursor, shelf->cells, shelf->animations,
                   shelf->firstTile);
   SetSpriteAnimationIndex(shelf->slotCursor.image, SHELF_ANIM_SLOT_CURSOR);
   AddDisplayChild(&shelf->strip, &shelf->slotCursor);
-  SetSpriteAnimParams(&shelf->extraSlotButton, shelf->palette, shelf->characters,
+  SetSpriteAnimParams(&shelf->extraSlotButton, shelf->cells, shelf->animations,
                   shelf->firstTile);
   SetSpriteAnimationIndex(shelf->extraSlotButton.image, SHELF_ANIM_EXTRA_SLOT_BUTTON);
   SetControlVisibility(&shelf->extraSlotButton, 0);
@@ -76,7 +76,7 @@ extern "C" void LayoutShelf(Shelf *shelf) {
   shelf->extraSlotButton.touchHeight = 16;
   AddDisplayChild(&shelf->strip, &shelf->extraSlotButton);
   shelf->extraSlotButton.parent = 0;
-  SetSpriteAnimParams(&shelf->slotMark, shelf->palette, shelf->characters,
+  SetSpriteAnimParams(&shelf->slotMark, shelf->cells, shelf->animations,
                   shelf->firstTile);
   SetSpriteAnimationIndex(shelf->slotMark.image, SHELF_ANIM_SLOT_MARK);
   SetControlVisibility(&shelf->slotMark, shelf->showSlotMark);
@@ -89,7 +89,7 @@ extern "C" void LayoutShelf(Shelf *shelf) {
   for (i = 0; i < SHELF_ITEMS; ++i) {
     ShelfMedia *media = (ShelfMedia *)((u8 *)shelf->media + i * stride);
 #define ITEM(field) (((ShelfMedia *)((u8 *)shelf + i * stride + 0xE8))->field)
-    SetSpriteAnimParams(&media->sprite, shelf->palette, 0, shelf->firstTile);
+    SetSpriteAnimParams(&media->sprite, shelf->cells, 0, shelf->firstTile);
     ITEM(sprite.id) = i;
     ITEM(sprite.touchWidth) = 16;
     ITEM(sprite.touchHeight) = 16;
@@ -105,7 +105,7 @@ extern "C" void LayoutShelf(Shelf *shelf) {
   }
   shelf->strip.unknownD4 = 1;
   AttachSpriteWidgetToVector(&shelf->buttonList, shelf->buttons, gShelfButtonLayouts, SHELF_BUTTONS, shelf,
-                  shelf->palette, shelf->characters,
+                  shelf->cells, shelf->animations,
                   shelf->firstTile);
   shelf->buttonList.receiver = shelf;
   shelf->buttonList.step = gShelfHandlers[SHELF_HANDLER_PREVIEW];
@@ -113,6 +113,6 @@ extern "C" void LayoutShelf(Shelf *shelf) {
   shelf->buttons[SHELF_BUTTON_NEXT].callback9C = gShelfHandlers[SHELF_HANDLER_NEXT_PAGE];
   AddDisplayChild(shelf, &shelf->strip);
   AddDisplayChild(shelf, &shelf->buttonList);
-  UpdateKeyboardPageArrows(shelf);
+  UpdateShelfPageArrows(shelf);
   MoveShelfSlotCursor(shelf, shelf->selected);
 }

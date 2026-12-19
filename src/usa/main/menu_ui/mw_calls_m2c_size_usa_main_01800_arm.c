@@ -1,87 +1,94 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define HandleControlTouchDrag main_020403e4_usa_m2c
-#define RefreshShopButtons main_020402d4_usa_m2c
+#define FindShelfSlotUnderPen main_020403e4_usa_m2c
+#define FinishShelfItemMoves main_020402d4_usa_m2c
 #define MoveShelfSprite9534ToTouch target_02040520
 #define ClampInt_0203e654 target_0203e654
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
- SeekControlAnimationToEnd();
- ClampInt_0203e654();
-s32 MoveShelfSprite9534ToTouch();
-s32 _s32_div_f();
+void JumpObjectMotionToEnd();
+void ClampInt_0203e654();
+int MoveShelfSprite9534ToTouch();
+int _s32_div_f();
 
-s32 HandleControlTouchDrag(void *arg0, s16 arg1, s16 arg2) {
-    s32 sp4;
-    s32 sp0;
-    s32 temp_ip;
-    s32 temp_r0;
-    s32 temp_r3;
-    s32 temp_r3_2;
-    s32 var_r0;
-    s32 var_r0_2;
-    s32 var_r0_3;
-    s32 var_r0_4;
+/* The touch is turned into a column and a row counted from ten slots left
+ * of and above the first one, so that the divisions are of positive
+ * numbers. */
+#define SLOT_BIAS 10
+#define SLOT_COLUMN(x) (((x) + 0x121) / 32)  /* 32 * 10 + 16 - 47 */
+#define SLOT_ROW_OFFSET 0x115                /* 34 * 10 + 17 - 80 */
+#define SLOT_ROW_PITCH 34
+#define SHELF_ROWS 3
 
-    temp_r3 = arg1 + 0x121;
-    sp4 = (s32) (temp_r3 + ((u32) (temp_r3 >> 4) >> 0x1B)) >> 5;
-    temp_r0 = _s32_div_f(arg2 + 0x115, 0x22);
-    sp0 = temp_r0;
-    temp_ip = sp4 - 0xA;
-    if (temp_ip < 0) {
-        if (MoveShelfSprite9534ToTouch(arg0) != 0) {
-            var_r0_4 = M2C_FIELD(arg0, s32 *, 0x9998) * 0x12;
+/* The shelf slot under a touch at (x, y) while an item is dragged: a slot of
+ * the page shown, or, when the pen is off the page's 6 x 3 slots, the extra
+ * slot if MoveShelfSprite9534ToTouch accepts it there, else SHELF_NO_SLOT. */
+int FindShelfSlotUnderPen(Shelf *shelf, short x, short y) {
+    int column;
+    int row;
+    int columnOnPage;
+    int rowQuotient;
+    int rowOnPage;
+    int slot4;
+    int slot3;
+    int slot2;
+    int slot1;
+
+    column = SLOT_COLUMN(x);
+    rowQuotient = _s32_div_f(y + SLOT_ROW_OFFSET, SLOT_ROW_PITCH);
+    row = rowQuotient;
+    columnOnPage = column - SLOT_BIAS;
+    if (columnOnPage < 0) {
+        if (MoveShelfSprite9534ToTouch(shelf) != 0) {
+            slot1 = SHELF_EXTRA_SLOT(shelf);
         } else {
-            var_r0_4 = -1;
+            slot1 = SHELF_NO_SLOT;
         }
-        return var_r0_4;
+        return slot1;
     }
-    if (temp_ip > 5) {
-        if (MoveShelfSprite9534ToTouch(arg0) != 0) {
-            var_r0_3 = M2C_FIELD(arg0, s32 *, 0x9998) * 0x12;
+    if (columnOnPage > SHELF_COLUMNS - 1) {
+        if (MoveShelfSprite9534ToTouch(shelf) != 0) {
+            slot2 = SHELF_EXTRA_SLOT(shelf);
         } else {
-            var_r0_3 = -1;
+            slot2 = SHELF_NO_SLOT;
         }
-        return var_r0_3;
+        return slot2;
     }
-    temp_r3_2 = temp_r0 - 0xA;
-    if (temp_r3_2 < 0) {
-        if (MoveShelfSprite9534ToTouch(arg0) != 0) {
-            var_r0_2 = M2C_FIELD(arg0, s32 *, 0x9998) * 0x12;
+    rowOnPage = rowQuotient - SLOT_BIAS;
+    if (rowOnPage < 0) {
+        if (MoveShelfSprite9534ToTouch(shelf) != 0) {
+            slot3 = SHELF_EXTRA_SLOT(shelf);
         } else {
-            var_r0_2 = -1;
+            slot3 = SHELF_NO_SLOT;
         }
-        return var_r0_2;
+        return slot3;
     }
-    if (temp_r3_2 > 2) {
-        if (MoveShelfSprite9534ToTouch(arg0) != 0) {
-            var_r0 = M2C_FIELD(arg0, s32 *, 0x9998) * 0x12;
+    if (rowOnPage > SHELF_ROWS - 1) {
+        if (MoveShelfSprite9534ToTouch(shelf) != 0) {
+            slot4 = SHELF_EXTRA_SLOT(shelf);
         } else {
-            var_r0 = -1;
+            slot4 = SHELF_NO_SLOT;
         }
-        return var_r0;
+        return slot4;
     }
-    sp4 = temp_ip;
-    sp0 = temp_r3_2;
-    ClampInt_0203e654(&sp4, 0, 5);
-    ClampInt_0203e654(&sp0, 0, 2);
-    return (sp0 * 6) + ((M2C_FIELD(arg0, s32 *, 0x998C) * 0x12) + sp4);
+    column = columnOnPage;
+    row = rowOnPage;
+    ClampInt_0203e654(&column, 0, SHELF_COLUMNS - 1);
+    ClampInt_0203e654(&row, 0, SHELF_ROWS - 1);
+    return (row * SHELF_COLUMNS) + ((shelf->page * SHELF_PAGE_SLOTS) + column);
 }
 
-void RefreshShopButtons(s32 arg0) {
-    s32 var_r6;
+#define SHELF_MEDIA 0xE8           /* Shelf.media, added in the retail order */
 
-    var_r6 = 0;
+/* Puts all shelf items at the end of their movements. */
+void FinishShelfItemMoves(int shelf) {
+    int i;
+
+    i = 0;
     do {
-        SeekControlAnimationToEnd((var_r6 * 0x174) + (arg0 + 0xE8));
-        var_r6 += 1;
-    } while (var_r6 < 0x5B);
+        JumpObjectMotionToEnd((i * (int)sizeof(ShelfMedia)) + (shelf + SHELF_MEDIA));
+        i += 1;
+    } while (i < SHELF_ITEMS);
 }
-

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyPresetDrums ov018_021fa2ac_usa_recovered_types
 #define MemCopyAsm target_020956d8_a3

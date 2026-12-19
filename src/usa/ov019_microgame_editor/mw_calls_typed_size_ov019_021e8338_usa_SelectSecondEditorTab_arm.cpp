@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SelectSecondEditorTab ov019_021e8338_usa_SelectSecondEditorTab
+#define SelectEditorObjectsTab ov019_021e8338_usa_SelectSecondEditorTab
 #define SetEntryAnimation target_02011960
 #define SetAnimationTotalDuration target_0200ac00
 #define AnimatePromptTextFromTable target_02037cf8
@@ -16,12 +16,12 @@ void AnimatePromptTextFromTable(MicrogameEditor *, void *, int, int), SetEntryAn
 }
 
 /* Switches to tab 1 unless it is already shown: the counterpart of
- * SelectFirstEditorTab. Animates the button's prompt text (when called from
+ * SelectEditorStageTab. Animates the button's prompt text (when called from
  * a button), sets tab, shows toolbar control 27 selected and 26 not
  * (without a button, probably finishing their image animations at once),
  * refreshes the object toolbar, plays sound 13 only when called from a
  * button, and resets the idle timer. */
-extern "C" void SelectSecondEditorTab(MicrogameEditor *editor, void *button) {
+extern "C" void SelectEditorObjectsTab(MicrogameEditor *editor, void *button) {
   if (editor->tab == 1)
     return;
   if (button)

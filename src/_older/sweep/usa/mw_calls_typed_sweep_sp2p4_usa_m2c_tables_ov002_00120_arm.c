@@ -1,7 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadRackTilemap ov002_021e74ac_usa_m2c_tables_sweep_sp2p4_array1
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ReleaseTileBuffer target_02008dec
 #define LoadScreenTilemap target_02009380
 /* NAMES END */
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK;
 /* target_021ed34c: the rack tilemaps, ShopRackO0, ShopRackD, ShopRackO1
  * and ShopRackM.NSCR; target_021f2414: "Menu/Shop". */
 /* Declared without prototypes, as the matched code was compiled. */
-M2C_UNK LoadTwoResources();
+M2C_UNK SetRomDirectory();
 M2C_UNK ReleaseTileBuffer();
 M2C_UNK LoadScreenTilemap();
 extern M2C_UNK target_021ed34c;
@@ -28,7 +28,7 @@ void LoadRackTilemap(ShopScene *scene, s32 option) {
     s32 rack;
 
     rack = option;
-    LoadTwoResources(&target_021f2414);
+    SetRomDirectory(&target_021f2414);
     if ((rack == 1) && (gShopKind == 2)) {
         rack = 3;
     }

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenEditorTimeCondition ov019_0220197c_usa_RefreshEditorCoordinateControls
 #define ClampUnsigned_021e389c target_021e389c
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
 #define ReadRuleBits target_0202d690
@@ -10,7 +10,7 @@
 #define ShowSlidingEditorControl_022032e4 target_022032e4
 #define RefreshEditorRangeControls target_021fb614
 #define ShowRuleTextPage target_02203818
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define ResetEditorPanelControlVisibility target_021fc9c0
 #define LoadEditorFrameTilemap target_021f80b0
 /* NAMES END */
@@ -23,9 +23,9 @@ int ReadRuleBits(const void *bits, int start, int width), ClampUnsigned_021e389c
     ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int);
 void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     RefreshEditorRangeControls(MicrogameEditor *), ShowRuleTextPage(MicrogameEditor *),
-    DrawEditorPromptBackground(MicrogameEditor *, u8 *image, int text),
+    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ResetEditorPanelControlVisibility(MicrogameEditor *), LoadEditorFrameTilemap(MicrogameEditor *),
-    SeekControlAnimationToEnd(EditorPanel *);
+    JumpObjectMotionToEnd(EditorPanel *);
 /* Probably IsRuleItemLocked (renames file): 1 when the item may not be
  * edited. Declared unsigned char here, as the retail code reads it. */
 unsigned char target_02206510(MicrogameEditor *, int object, int rule, int item);
@@ -87,10 +87,10 @@ extern "C" void OpenEditorTimeCondition(MicrogameEditor *editor, int refresh) {
           : &editor->timeRangePanel,
       refresh, 1);
   RefreshEditorRangeControls(editor);
-  SeekControlAnimationToEnd(&editor->rangeStartCounter);
-  SeekControlAnimationToEnd(&editor->rangeEndCounter);
+  JumpObjectMotionToEnd(&editor->rangeStartCounter);
+  JumpObjectMotionToEnd(&editor->rangeEndCounter);
   ShowRuleTextPage(editor);
-  DrawEditorPromptBackground(
+  DrawPromptTextLayer(
       editor, editor->images[1],
       GetMessageString(
           gMessageBank,

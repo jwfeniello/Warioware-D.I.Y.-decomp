@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsExpectedPacket main_02018ba0_usa_call_order
 #define GetPendingByteCount target_02018be8

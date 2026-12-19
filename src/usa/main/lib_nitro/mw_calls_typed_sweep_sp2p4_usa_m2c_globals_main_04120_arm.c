@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FsSyncCall_b9f0 main_0209ba54_usa_m2c_globals_sweep_sp2p4_natural
 #define PM_SetBackLight main_0209bb10_usa_m2c_globals_sweep_sp2p4_natural

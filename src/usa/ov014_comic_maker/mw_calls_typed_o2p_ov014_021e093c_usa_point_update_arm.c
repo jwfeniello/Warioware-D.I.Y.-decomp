@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyComicPanel target_021e23e4
 #define PlaySoundEffect target_02005ba4
 #define StartMotionDelay target_0200f274
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define DrawComicPanelThumbnails target_021e1f4c
 /* NAMES END */
 #include "wwdiy/comic_home.h"
@@ -17,7 +16,7 @@ extern s32 gComicSelectedPanel;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 extern void PlaySoundEffect();
 extern void StartMotionDelay();
-extern void ActivateButtonAndPlaySound();
+extern void ShowButtonStateAndPlaySound();
 /* func_ov014_021e1f4c (not matched): draws the panels' thumbnails. */
 extern void DrawComicPanelThumbnails();
 
@@ -27,7 +26,7 @@ extern void DrawComicPanelThumbnails();
  * animation ends (COMIC_CB_END_COPY_2), with a sound. */
 void ov014_021e093c_usa_point_update(ComicHome *home, MenuSprite *button)
 {
-  ActivateButtonAndPlaySound(home, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(home, button, 0, 1, 0);
   CopyComicPanel(home, home->copySource, gComicSelectedPanel);
   DrawComicPanelThumbnails(home);
   StartMotionDelay(&home->base.control, COMIC_CONTROL_FRAMES);

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetCanvasPixel itcm_01ff89bc_usa_forwarded_arg
 #define GetTilePixelAddress target_020080c8

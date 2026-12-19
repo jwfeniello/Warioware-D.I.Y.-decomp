@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define JumpMotionToEnd main_0200d49c_usa_m2c
 #define JumpMotionToStart main_0200d480_usa_m2c
@@ -10,60 +9,66 @@
 #define SeekKeyframeToEnd target_0200d3d8
 #define RewindMotion target_0200d4b4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/widget.h"
 
- OperatorDelete_02002878();
- SeekKeyframeToEnd();
- RewindMotion();
- MemClear();
+void OperatorDelete_02002878();
+void SeekKeyframeToEnd();                  /* to the end the motion runs to */
+void RewindMotion();
+void MemClear();                           /* on a byte of the stack: left by inlined library helpers */
 
-void JumpMotionToEnd(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 8) = (u8) (M2C_FIELD(arg0, u8 *, 8) & ~1);
+/* Jumps to the last keyframe; the motion runs forwards from now on. */
+void JumpMotionToEnd(WidgetMotion *motion) {
+    motion->control.reverse = 0;
+    SeekKeyframeToEnd();                   /* (motion), still in its register */
+}
+
+/* Jumps to the first keyframe; the motion runs backwards from now on. */
+void JumpMotionToStart(WidgetMotion *motion) {
+    motion->control.reverse = 1;
     SeekKeyframeToEnd();
 }
 
-void JumpMotionToStart(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 8) = (u8) ((M2C_FIELD(arg0, u8 *, 8) & ~1) | 1);
-    SeekKeyframeToEnd();
+/* Rewinds a motion and removes all its keyframes. */
+void ClearMotion(WidgetMotion *motion) {
+    int tag;
+    int count;
+
+    RewindMotion();                        /* (motion) */
+    count = motion->keyframeCount;
+    MemClear(&tag, 1);
+    motion->keyframeCount = motion->keyframeCount - count;
 }
 
-void ClearMotion(void *arg0) {
-    M2C_UNK sp0;
-    s32 temp_r4;
+/* A std::vector; the two functions are its destructor for two element
+ * types. */
+typedef struct Vector {
+    void *data;
+    int size;
+    int capacity;
+} Vector;
 
-    RewindMotion();
-    temp_r4 = M2C_FIELD(arg0, s32 *, 0x24);
-    MemClear(&sp0, 1);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (M2C_FIELD(arg0, s32 *, 0x24) - temp_r4);
-}
+void *DestroyVectorStorage_0200db3c(Vector *vector) {
+    int tag;
+    int size;
 
-void * DestroyVectorStorage_0200db3c(void *arg0) {
-    M2C_UNK sp0;
-    s32 temp_r4;
-
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-        MemClear(&sp0, 1);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - temp_r4);
-        OperatorDelete_02002878(M2C_FIELD(arg0, s32 *, 0));
+    if (vector->data != 0) {
+        size = vector->size;
+        MemClear(&tag, 1);
+        vector->size = vector->size - size;
+        OperatorDelete_02002878(vector->data);
     }
-    return arg0;
+    return vector;
 }
 
-void * DestroyVectorStorage_0200dc54(void *arg0) {
-    M2C_UNK sp0;
-    s32 temp_r4;
+void *DestroyVectorStorage_0200dc54(Vector *vector) {
+    int tag;
+    int size;
 
-    if (M2C_FIELD(arg0, s32 *, 0) != 0) {
-        temp_r4 = M2C_FIELD(arg0, s32 *, 4);
-        MemClear(&sp0, 1);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) - temp_r4);
-        OperatorDelete_02002878(M2C_FIELD(arg0, s32 *, 0));
+    if (vector->data != 0) {
+        size = vector->size;
+        MemClear(&tag, 1);
+        vector->size = vector->size - size;
+        OperatorDelete_02002878(vector->data);
     }
-    return arg0;
+    return vector;
 }
-

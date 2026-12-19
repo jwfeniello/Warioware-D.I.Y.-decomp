@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FormatTransferMessageText ov005_021decc0_usa_glyph_copy
 #define GetTransferContext_020263b8 target_020263b8

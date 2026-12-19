@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenAnimationSourceSelector ov017_021f9a68_usa_OpenAnimationSourceSelector
 #define SetControlVisibility target_0200ea20
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define gGraphicsSelectorObject target_021a2ba4
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define gGraphicsMenuObject target_021a2c64
 #define gSaveManagerHigh target_021cad24
 #define gMessageBank target_021a2760
@@ -18,9 +18,9 @@
 #define RefreshSourceObjectButtons target_021fe8a8
 #define OpenAnimationSourcePanel target_021fe98c
 #define ArrangeEditorFramePreviews target_021fe9f0
-#define EnableButtonAndRefresh target_0200e47c
+#define JumpObjectMotionToStart target_0200e47c
 #define SetMotionReverse target_0200ee2c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetHelpText target_020176c4
 #define SetEntryAnimation target_02011960
 #define StartDisplayFade target_02012198
@@ -41,9 +41,9 @@ void ShowAnimationSourcePrompt(GraphicsObjectMenu *), RefreshObjectSlotIcons(Gra
     ShowSourceObjectNameLabel(GraphicsObjectMenu *), RefreshObjectAnimationPreviews(GraphicsObjectMenu *),
     LoadAnimationSourceScreen(GraphicsObjectMenu *), RefreshSourceObjectButtons(GraphicsObjectMenu *),
     OpenAnimationSourcePanel(GraphicsObjectMenu *), ArrangeEditorFramePreviews(GraphicsObjectMenu *),
-    SeekControlAnimationToEnd(void *), SetControlVisibility(void *, int), CloseControlIfOpen(void *),
-    EnableButtonAndRefresh(GraphicsWidget *), SetMotionReverse(GraphicsWidget *, int),
-    MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int),
+    JumpObjectMotionToEnd(void *), SetControlVisibility(void *, int), JumpObjectMotionForward(void *),
+    JumpObjectMotionToStart(GraphicsWidget *), SetMotionReverse(GraphicsWidget *, int),
+    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
     SetHelpText(void *, int), SetEntryAnimation(GraphicsWidget *, int, int),
     StartDisplayFade(void *, int, int, int, int);
 }
@@ -83,20 +83,20 @@ extern "C" void OpenAnimationSourceSelector(GraphicsObjectMenu *menu) {
   if (find)
     OpenAnimationSourcePanel(menu);
   ArrangeEditorFramePreviews(menu);
-  SeekControlAnimationToEnd(menu->controlC84);
+  JumpObjectMotionToEnd(menu->controlC84);
   SetControlVisibility(&menu->menuButtons[MENU_BUTTON_OK], gGraphicsSelectorObject != -1);
   SetControlVisibility(&menu->menuButtons[MENU_BUTTON_CANCEL], 1);
-  CloseControlIfOpen(&menu->menuButtons[0]);
-  CloseControlIfOpen(&menu->menuButtons[1]);
-  CloseControlIfOpen(&menu->menuButtons[2]);
-  CloseControlIfOpen(&menu->menuButtons[3]);
-  CloseControlIfOpen(&menu->menuButtons[5]);
-  CloseControlIfOpen(&menu->menuButtons[6]);
-  EnableButtonAndRefresh(&menu->menuButtons[MENU_BUTTON_OK]);
+  JumpObjectMotionForward(&menu->menuButtons[0]);
+  JumpObjectMotionForward(&menu->menuButtons[1]);
+  JumpObjectMotionForward(&menu->menuButtons[2]);
+  JumpObjectMotionForward(&menu->menuButtons[3]);
+  JumpObjectMotionForward(&menu->menuButtons[5]);
+  JumpObjectMotionForward(&menu->menuButtons[6]);
+  JumpObjectMotionToStart(&menu->menuButtons[MENU_BUTTON_OK]);
   SetMotionReverse(&menu->menuButtons[MENU_BUTTON_CANCEL], 1);
-  CloseControlIfOpen(&menu->menuButtons[MENU_BUTTON_BACK]);
-  MoveWidgetToAbsolutePositionAlt(&menu->digitList, 72, 0, 8, 4);
-  SeekControlAnimationToEnd(&menu->digitList);
+  JumpObjectMotionForward(&menu->menuButtons[MENU_BUTTON_BACK]);
+  MoveDisplayObjectTo(&menu->digitList, 72, 0, 8, 4);
+  JumpObjectMotionToEnd(&menu->digitList);
   SetControlVisibility(&menu->menuList, 1);
   SetControlVisibility(&menu->animationList, 0);
   SetControlVisibility(&menu->objectList, 1);

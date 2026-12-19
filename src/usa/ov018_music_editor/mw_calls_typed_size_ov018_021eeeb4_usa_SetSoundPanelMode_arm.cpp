@@ -2,7 +2,7 @@
 #define HandleArrangementPauseButton ov018_021eeeb4_usa_SetSoundPanelMode
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetPromptTextImmediate target_02039814
 #define SetArrangementMode target_021f66a4
 #define HideBgLayers_021f43fc target_021f43fc
@@ -12,7 +12,7 @@
 extern "C" {
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
     SetPromptTextImmediate(ArrangementScene *, int), SetArrangementMode(ArrangementScene *, int);
 void HideBgLayers_021f43fc(ArrangementScene *);
 }
@@ -23,7 +23,7 @@ void HideBgLayers_021f43fc(ArrangementScene *);
  * widgetsCE94[8] and [9] and clears their imageF4, and lets the picker's
  * demo phrase play again. */
 extern "C" void HandleArrangementPauseButton(ArrangementScene *scene, MusicWidget *button) {
-  ActivateButtonAndPlaySound(scene, button, 1, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 1, 1, 0);
   SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170004));
   MemberCallbackRecord p = {target_0220a244[75].functionAddress,
                             target_0220a244[75].encodedThisAdjustment - 112};

@@ -1,5 +1,6 @@
 ﻿/* ov018 021e2770: large scene setup routine (hand written from retail disassembly). */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define InitNoteEditorScene ov018_021e2770_usa_Function
 #define AddDisplayChild target_02010eb0
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
@@ -9,31 +10,31 @@
 #define gMusicEditSong target_021a2c50
 #define SetEntryAnimation target_02011960
 #define PushShownMotionKeyframe target_0200d75c
-#define LoadBgPaletteSlot target_020085c0
-#define SetControlOffsetY target_0200f53c
-#define SetControlOffsetX target_0200f520
+#define ClearVramTile target_020085c0
+#define SetSlideOutDown target_0200f53c
+#define SetSlideOutRight target_0200f520
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
-#define SetWidgetPositionY target_0200f610
+#define SetSlideInFromBottom target_0200f610
 #define AttachSpriteWidgetToVector target_020114b0
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gEditLock target_021a2c24
 #define gScreens target_020c94f4
 #define gPalettes target_021a0a6c
 #define LoadMessageBank target_0200c2e0
-#define SetSceneLayerParams target_02008ddc
-#define LoadTwoResources target_0200136c
-#define LoadBackgroundDefault target_02007f08
+#define SetTilemapFormatAndSize target_02008ddc
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFileForTarget target_02007f08
 #define LoadObjCharFile target_0200aff0
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define SetRadioChangeHandler target_02011dbc
 #define SetMotionReverse target_0200ee2c
-#define SeekControlAnimationToEnd target_0200e360
-#define StartSlideInDiagonal target_0200f640
+#define JumpObjectMotionToEnd target_0200e360
+#define SetSlideInFromBottomLeft target_0200f640
 #define GetMessageString target_0200c3cc
-#define HideElementAtD4C target_0203984c
-#define InitSceneSubobjectD4C target_02039934
+#define SlideHelpTextOut target_0203984c
+#define FinishHelpTextSlide target_02039934
 #define SelectRadioButton target_02011cc8
 #define gSaveManagerHigh target_021cad24
 #define gMainBg1 target_021a0ae4
@@ -53,8 +54,8 @@
 #define SetSpriteAnimParams target_020118bc
 #define AddRadioButton target_02011c68
 #define SetDiagonalSlideOutMotion target_0200f558
-#define StartSlideInFromLeft target_0200f3b4
-#define SetScrollY target_0200f4f8
+#define MoveLeftThen target_0200f3b4
+#define SetSlideOutUp target_0200f4f8
 #define SetSpritePosition_021dee60 target_021dee60
 #define InitWidgets target_021de834
 #define InitCanvasSurface target_01ff82f0
@@ -69,8 +70,8 @@
 #define SetSongGeneratorParams target_021f7fc0
 #define InitTempoTiming target_020346e8
 #define InitMicSampler target_02018318
-#define CheckScriptSceneReady target_02046d6c
-#define InitSceneScriptControls target_02039d9c
+#define ResumeTutorialScript target_02046d6c
+#define SetUpSceneBalloon target_02039d9c
 #define HideControlAndRefresh target_02045e50
 #define SetUpEventProcSprite target_02046ca8
 #define ConfigureScoreWindow target_021ea214
@@ -79,6 +80,8 @@
 #define DrawSpriteText_0203753c target_0203753c
 #define LoadScoreBackgroundForTrack target_021ea350
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshReferenceNoteSprites target_021eaa44
+#define RefreshPatternOverview target_021eac94
 #define UpdateTrackSelectorSprite target_021eadfc
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
@@ -87,7 +90,7 @@
 #define HideScoreControlsWhileBusy target_021eb444
 #define UpdateTrackIndicatorSprite target_021eb0cc
 #define StartDisplayFade target_02012198
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -169,34 +172,34 @@ s32 SaveUndoPattern(...);
 s32 ResetScreenSettings(...);
 s32 ApplyDisplaySettings(...);
 s32 ResetBackgroundLayers(...);
-s32 SetSceneLayerParams(...);
+s32 SetTilemapFormatAndSize(...);
 s32 ResetAllBackgroundLayers(...);
-s32 LoadTwoResources(...);
+s32 SetRomDirectory(...);
 s32 LoadCharacterGraphicsFile(...);
-s32 LoadBackgroundDefault(...);
+s32 LoadPaletteFileForTarget(...);
 s32 LoadScreenTilemap(...);
 s32 LoadObjCharFile(...);
-s32 LoadAndRegisterPaletteFile(...);
-s32 LoadAndRegisterTextureFile(...);
+s32 LoadCellBankFile(...);
+s32 LoadAnimationBankFile(...);
 s32 FillTilemapRange(...);
 s32 LoadSceneExtendedPalettes(...);
 s32 SetSpriteAnimParams(...);
-s32 SetControlOffsetY(...);
+s32 SetSlideOutDown(...);
 s32 AddRadioButton(...);
 s32 SetRadioChangeHandler(...);
 s32 SetMotionReverse(...);
-s32 SeekControlAnimationToEnd(...);
-s32 SetWidgetPositionY(...);
+s32 JumpObjectMotionToEnd(...);
+s32 SetSlideInFromBottom(...);
 s32 AddDisplayChild(...);
-s32 SetControlOffsetX(...);
-s32 StartSlideInDiagonal(...);
+s32 SetSlideOutRight(...);
+s32 SetSlideInFromBottomLeft(...);
 s32 SetDiagonalSlideOutMotion(...);
 s32 SetControlVisibility(...);
 s32 SetEntryAnimation(...);
 s32 PushShownMotionKeyframe(...);
 s32 AttachSpriteWidgetToVector(...);
-s32 StartSlideInFromLeft(...);
-s32 SetScrollY(...);
+s32 MoveLeftThen(...);
+s32 SetSlideOutUp(...);
 s32 SetSpritePosition_021dee60(...);
 s32 SetSpriteAnimationIndex(...);
 s32 InitWidgets(...);
@@ -209,17 +212,17 @@ s32 GetMessageString(...);
 s32 InitializePromptTextLayers(...);
 s32 SetPromptTextImmediate(...);
 s32 ResetPromptText(...);
-s32 HideElementAtD4C(...);
-s32 InitSceneSubobjectD4C(...);
+s32 SlideHelpTextOut(...);
+s32 FinishHelpTextSlide(...);
 s32 IsEditedPatternLocked(...);
 s32 SetSongGeneratorParams(...);
 s32 InitTempoTiming(...);
 s32 InitMicSampler(...);
-s32 CheckScriptSceneReady(...);
-s32 InitSceneScriptControls(...);
+s32 ResumeTutorialScript(...);
+s32 SetUpSceneBalloon(...);
 s32 HideControlAndRefresh(...);
 s32 SetUpEventProcSprite(...);
-s32 LoadBgPaletteSlot(...);
+s32 ClearVramTile(...);
 s32 ConfigureScoreWindow(...);
 s32 SelectRadioButton(...);
 s32 CopySoundTrackIcon(...);
@@ -227,8 +230,8 @@ s32 UploadDrumPreviewTiles(...);
 s32 DrawSpriteText_0203753c(...);
 s32 LoadScoreBackgroundForTrack(...);
 s32 RefreshScoreNoteSprites(...);
-s32 target_021eaa44(...);
-s32 target_021eac94(...);
+s32 RefreshReferenceNoteSprites(...);
+s32 RefreshPatternOverview(...);
 s32 UpdateTrackSelectorSprite(...);
 s32 SetMusicSettingSpriteFrame107(...);
 s32 SetMusicSettingSpriteFrame10C(...);
@@ -237,7 +240,7 @@ s32 UpdateNoteSelectionHighlight_021eaf3c(...);
 s32 HideScoreControlsWhileBusy(...);
 s32 UpdateTrackIndicatorSprite(...);
 s32 StartDisplayFade(...);
-s32 CheckFileExistsWhenIdle(...);
+s32 LoadScreenSoundGroup(...);
 }
 
 typedef void (*VFunc)(u8 *, u8 *, u8 *);
@@ -294,7 +297,7 @@ typedef void (*VFunc)(u8 *, u8 *, u8 *);
  * is a pattern index, the current track's notes (all four drum rows for the
  * rhythm track), volume, pan and instrument are first copied from that
  * pattern into the pattern being edited. */
-extern "C" void ov018_021e2770_usa_Function(u8 *editor)
+extern "C" void InitNoteEditorScene(u8 *editor)
 {
     s32 i;
     s32 j;
@@ -354,20 +357,20 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     }
 
     ResetBackgroundLayers(gBgLayers);
-    SetSceneLayerParams(target_021a0af8, 3, 0);
-    SetSceneLayerParams(gSubBg1, 1, 0);
+    SetTilemapFormatAndSize(target_021a0af8, 3, 0);
+    SetTilemapFormatAndSize(gSubBg1, 1, 0);
     ResetAllBackgroundLayers(gBgLayers);
-    LoadTwoResources(target_0220a098);
+    SetRomDirectory(target_0220a098);
     LoadCharacterGraphicsFile(0x34, target_0220a0cc, 0, 1);
-    LoadBackgroundDefault(gPalettes, 0x34, target_0220a0dc, 0);
-    LoadBackgroundDefault(gPalettes, 0x38, target_0220a0e8, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x34, target_0220a0dc, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, target_0220a0e8, 0);
     LoadScreenTilemap(target_021a0b20, target_0220a0f4, 0, 0);
     LoadObjCharFile(0x10, target_0220a100, 0, 1);
     LoadObjCharFile(0x20, target_0220a110, 0, 1);
-    W(0x24c8) = LoadAndRegisterPaletteFile(editor + 0x24d0, target_0220a120, 1);
-    W(0x24cc) = LoadAndRegisterTextureFile(editor + 0x24d4, target_0220a130, 1);
-    W(0x24d8) = LoadAndRegisterPaletteFile(editor + 0x24e0, target_0220a140, 1);
-    W(0x24dc) = LoadAndRegisterTextureFile(editor + 0x24e4, target_0220a150, 1);
+    W(0x24c8) = LoadCellBankFile(editor + 0x24d0, target_0220a120, 1);
+    W(0x24cc) = LoadAnimationBankFile(editor + 0x24d4, target_0220a130, 1);
+    W(0x24d8) = LoadCellBankFile(editor + 0x24e0, target_0220a140, 1);
+    W(0x24dc) = LoadAnimationBankFile(editor + 0x24e4, target_0220a150, 1);
     gBgLayers[0x10] = 1;
     gBgLayers[0x24] = 1;
     gBgLayers[0x38] = 1;
@@ -385,37 +388,37 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     LoadScreenTilemap(editor + 0x25b0, target_0220a1c4, 0, 0);
     LoadScreenTilemap(editor + 0x25c4, target_0220a1d4, 0, 0);
     LoadScreenTilemap(editor + 0x25d8, target_0220a1e8, 0, 0);
-    LoadTwoResources(target_0220a1fc);
+    SetRomDirectory(target_0220a1fc);
     LoadScreenTilemap(editor + 0x24e8, target_0220a208, 0, 0);
     LoadScreenTilemap(editor + 0x24fc, target_0220a21c, 0, 0);
     LoadScreenTilemap(editor + 0x2510, target_0220a230, 0, 0);
     LoadSceneExtendedPalettes();
 
-    LOOP_C68(0x26d4, 4, target_021fb398, 0x25ec, SetControlOffsetY(o, 0x20));
+    LOOP_C68(0x26d4, 4, target_021fb398, 0x25ec, SetSlideOutDown(o, 0x20));
     SetRadioChangeHandler(editor + 0x25ec, CAST(editor), GW(0x268), GW(0x26c) - 0x70);
-    SetControlOffsetY(editor + 0x25ec, 0x20);
+    SetSlideOutDown(editor + 0x25ec, 0x20);
     SetMotionReverse(editor + 0x2b30, gMusicEditTrack != 4);
-    SeekControlAnimationToEnd(editor + 0x2b30);
+    JumpObjectMotionToEnd(editor + 0x2b30);
 
     LOOP_C68(0x2d8c, 2, target_021fb318, 0x2ca4, (void)0);
     SetRadioChangeHandler(editor + 0x2ca4, CAST(editor), GW(0x260), GW(0x264) - 0x70);
-    SetWidgetPositionY(editor + 0x2ca4, 0x20);
-    SetControlOffsetY(editor + 0x2d8c, 0x20);
-    SetControlOffsetY(editor + 0x2f00, 0x20);
+    SetSlideInFromBottom(editor + 0x2ca4, 0x20);
+    SetSlideOutDown(editor + 0x2d8c, 0x20);
+    SetSlideOutDown(editor + 0x2f00, 0x20);
 
     LOOP_ADD(0x314c, 0x170, 0xd, target_02208798, 0x3074);
-    SetControlOffsetX(editor + 0x359c, 0x30);
-    SetControlOffsetX(editor + 0x387c, 0x30);
-    SetControlOffsetX(editor + 0x370c, 0x30);
-    StartSlideInDiagonal(editor + 0x314c, 0x20);
+    SetSlideOutRight(editor + 0x359c, 0x30);
+    SetSlideOutRight(editor + 0x387c, 0x30);
+    SetSlideOutRight(editor + 0x370c, 0x30);
+    SetSlideInFromBottomLeft(editor + 0x314c, 0x20);
     SetDiagonalSlideOutMotion(editor + 0x32bc, 0x20);
-    StartSlideInDiagonal(editor + 0x342c, 0x20);
-    SetControlOffsetX(editor + 0x39ec, 0x30);
-    SetControlOffsetX(editor + 0x3ccc, 0x30);
-    SetWidgetPositionY(editor + 0x3fac, 0x20);
-    SetWidgetPositionY(editor + 0x411c, 0x20);
-    SetWidgetPositionY(editor + 0x428c, 0x20);
-    SetControlOffsetY(editor + 0x3b5c, 0x20);
+    SetSlideInFromBottomLeft(editor + 0x342c, 0x20);
+    SetSlideOutRight(editor + 0x39ec, 0x30);
+    SetSlideOutRight(editor + 0x3ccc, 0x30);
+    SetSlideInFromBottom(editor + 0x3fac, 0x20);
+    SetSlideInFromBottom(editor + 0x411c, 0x20);
+    SetSlideInFromBottom(editor + 0x428c, 0x20);
+    SetSlideOutDown(editor + 0x3b5c, 0x20);
     SetControlVisibility(editor + 0x39ec, target_020c0b60 == -1);
     SetControlVisibility(editor + 0x3b5c, target_020c0b60 != -1);
 
@@ -469,11 +472,11 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     SetEntryAnimation(editor + 0x64f4, 0, target_021a2c40 == 1 ? 3 : 0);
     B(0x615c) &= ~0x20;
     B(0x5da4) &= ~0x20;
-    StartSlideInFromLeft(editor + 0xae44, 0x20, 8, CAST(editor), gNoCallback[0], gNoCallback[1]);
+    MoveLeftThen(editor + 0xae44, 0x20, 8, CAST(editor), gNoCallback[0], gNoCallback[1]);
 
     LOOP_ADD_CLR(0xb08c, 0x170, 0x80, target_021fcf78, 0xafb4);
     LOOP_ADD_CLR(0x16964, 0x170, 8, target_021fb658, 0x1688c);
-    SetScrollY(editor + 0x1688c, 0x20);
+    SetSlideOutUp(editor + 0x1688c, 0x20);
     AddDisplayChild(editor + 0xafb4, editor + 0x1688c);
     B(0xafd4) |= 0x80;
     H(0xafc8) = (s16)(0x78 - W(0x2b74c) * 12);
@@ -622,15 +625,15 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x13006b));
     } else {
         ResetPromptText(editor);
-        HideElementAtD4C(editor);
-        InitSceneSubobjectD4C(editor);
+        SlideHelpTextOut(editor);
+        FinishHelpTextSlide(editor);
         SetControlVisibility(editor + 0xacd4, 0);
         SetMotionReverse(editor + 0xae44, 0);
-        SeekControlAnimationToEnd(editor + 0xae44);
+        JumpObjectMotionToEnd(editor + 0xae44);
     }
     if (IsEditedPatternLocked(editor) != 0) {
-        HideElementAtD4C(editor);
-        InitSceneSubobjectD4C(editor);
+        SlideHelpTextOut(editor);
+        FinishHelpTextSlide(editor);
     }
     SetSongGeneratorParams(editor + 0x2cfb4, W(0x24d0), W(0x24d4), 0, 0x13e);
     W(0x304a0) = GW(0xd8);
@@ -683,9 +686,9 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     AddDisplayChild(editor + 0x38, editor + 0x22b34);
     AddDisplayChild(editor + 0x38, editor + 0x23170);
 
-    if (CheckScriptSceneReady(editor + 0x23170) != 0) {
+    if (ResumeTutorialScript(editor + 0x23170) != 0) {
         u8 *o = editor + 0x23000;
-        InitSceneScriptControls(editor);
+        SetUpSceneBalloon(editor);
         HideControlAndRefresh(editor + 0x22c10);
         WP(0x22c68) = CAST(editor);
         INIT(o);
@@ -705,12 +708,12 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
         W(0x23454) = GW(0x3ac) - 0x70;
     }
 
-    LoadBgPaletteSlot(0x14, 0);
-    LoadBgPaletteSlot(0x15, 0);
-    LoadBgPaletteSlot(0x16, 0);
-    LoadBgPaletteSlot(0x17, 0);
-    LoadBgPaletteSlot(0x17, 1);
-    LoadBgPaletteSlot(0x24, 0);
+    ClearVramTile(0x14, 0);
+    ClearVramTile(0x15, 0);
+    ClearVramTile(0x16, 0);
+    ClearVramTile(0x17, 0);
+    ClearVramTile(0x17, 1);
+    ClearVramTile(0x24, 0);
     ConfigureScoreWindow(editor);
     {
         u8 *q = gScreens;
@@ -744,8 +747,8 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     }
     LoadScoreBackgroundForTrack(editor);
     RefreshScoreNoteSprites(editor);
-    target_021eaa44(editor);
-    target_021eac94(editor);
+    RefreshReferenceNoteSprites(editor);
+    RefreshPatternOverview(editor);
     UpdateTrackSelectorSprite(editor);
     SetMusicSettingSpriteFrame107(editor, 0);
     SetMusicSettingSpriteFrame10C(editor, 0);
@@ -756,5 +759,5 @@ extern "C" void ov018_021e2770_usa_Function(u8 *editor)
     StartDisplayFade(editor + 0x22b34, 1, 0x10, 1, 1);
     W(0x22be8) = gNoCallback[0];
     W(0x22bec) = gNoCallback[1];
-    CheckFileExistsWhenIdle(gSound, 0x1d);
+    LoadScreenSoundGroup(gSound, 0x1d);
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadEditorTabBackground ov019_021f77f8_usa_recovered_types
 #define gBgLayers target_021a0ad0
@@ -6,7 +5,7 @@
 #define gScreens target_020c94f4
 #define ConstructTilemap target_02008c18
 #define FillTilemapRange target_02008e20
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define DestructTilemap target_02008c44
 #define CopyTilemapRectangle target_0200906c
 #define MapTileLayerToBg target_020169b0
@@ -24,7 +23,7 @@ extern char target_0220f170[]; /* "Menu/GTC" */
 extern char target_0220f198[]; /* "GTCE0.NSCR" */
 extern char target_0220f370[]; /* "GTCE1.NSCR" */
 extern char target_0220f37c[]; /* "GTCE2.NSCR" */
-extern s32 LoadTwoResources();
+extern s32 SetRomDirectory();
 extern s32 ConstructTilemap();
 extern s32 DestructTilemap();
 extern s32 FillTilemapRange();
@@ -46,7 +45,7 @@ void LoadEditorTabBackground(MicrogameEditor *editor, u8 firstScreen) {
     /* A tilemap buffer like MicrogameEditor.tilemaps (ConstructTilemap). */
     struct { void *methods; void *data; u16 dimensions[4]; u8 flags; } tilemap;
 
-    LoadTwoResources(target_0220f170);
+    SetRomDirectory(target_0220f170);
     switch (editor->tab) {
     case 0:
         if (firstScreen != 0) {

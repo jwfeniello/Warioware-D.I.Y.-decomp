@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_StartSessionIntro ov023_021ecc08_usa_fields
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -7,84 +6,79 @@
 #define ClearMotion target_0200d814
 #define SetSpriteAnimParams target_020118bc
 /* NAMES END */
-typedef unsigned int u32;
+#define STAGE_OWN_PROTOTYPES
+#include "wwdiy/ashley_stage.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned short undefined2;
-typedef unsigned int undefined4;
-extern void SetSpriteAnimationIndex();
-extern void ClearMotion();
-extern void SetControlVisibility();
-extern void AddDisplayChild();
-extern void SetSpriteAnimParams();
+void SetSpriteAnimationIndex();
+void ClearMotion();
+void SetControlVisibility();
+void AddDisplayChild();
+void SetSpriteAnimParams();
 
-void AshleyStage_StartSessionIntro(undefined *arg0)
-
+/* Before a session (StartPlaySessionIntro): places the film crew, ghosts
+ * with pumpkin heads and the "THE END" clapperboard, where the game over
+ * screen left them, and prepares the sprites of the close-up that
+ * AshleyStage_IsSessionIntroDone shows after it. */
+void AshleyStage_StartSessionIntro(AshleyStage *stage)
 {
-  int iVar1;
-  
-  *(undefined2 *)(arg0 + 0x44328) = 0xdd;
-  *(undefined2 *)(arg0 + 0x4432a) = 0x70;
-  SetControlVisibility(arg0 + 0x44314,1);
-  SetSpriteAnimationIndex(arg0 + 0x443dc,0x16);
-  ClearMotion(arg0 + 0x44338);
-  *(undefined2 *)(arg0 + 0x44498) = 0x29;
-  *(undefined2 *)(arg0 + 0x4449a) = 0x2b;
-  SetControlVisibility(arg0 + 0x44484,1);
-  SetSpriteAnimationIndex(arg0 + 0x4454c,0x17);
-  ClearMotion(arg0 + 0x444a8);
-  *(undefined2 *)(arg0 + 0x44608) = 0x2b;
-  *(undefined2 *)(arg0 + 0x4460a) = 0x8c;
-  SetControlVisibility(arg0 + 0x445f4,1);
-  SetSpriteAnimationIndex(arg0 + 0x446bc,0x18);
-  ClearMotion(arg0 + 0x44618);
-  *(undefined2 *)(arg0 + 0x44778) = 0x87;
-  *(undefined2 *)(arg0 + 0x4477a) = 0x6f;
-  SetControlVisibility(arg0 + 0x44764,1);
-  SetSpriteAnimationIndex(arg0 + 0x4482c,0x11);
-  ClearMotion(arg0 + 0x44788);
-  *(undefined2 *)(arg0 + 0x448d0) = 0x28;
-  *(undefined2 *)(arg0 + 0x44ea8) = 0xb1;
-  *(undefined2 *)(arg0 + 0x44eaa) = 0x89;
-  SetSpriteAnimationIndex(arg0 + 0x44f5c,0xe);
-  SetControlVisibility(arg0 + 0x44e94,1);
-  *(undefined2 *)(arg0 + 0x44d38) = 0x7b;
-  *(undefined2 *)(arg0 + 0x44d3a) = 0x46;
-  SetSpriteAnimationIndex(arg0 + 0x44dec,0x15);
-  SetControlVisibility(arg0 + 0x44d24,1);
-  SetSpriteAnimParams(arg0 + 0x451c0,*(int *)(arg0 + 0x422f4),*(int *)(arg0 + 0x422f8),0);
-  *(undefined2 *)(arg0 + 0x4532c) = 0x18;
-  SetSpriteAnimationIndex(arg0 + 0x45288,0);
-  SetControlVisibility(arg0 + 0x451c0,0);
-  SetSpriteAnimParams(arg0 + 0x45330,*(int *)(arg0 + 0x422f4),*(int *)(arg0 + 0x422f8),0);
-  *(undefined2 *)(arg0 + 0x4549c) = 0x28;
-  SetSpriteAnimationIndex(arg0 + 0x453f8,0);
-  SetControlVisibility(arg0 + 0x45330,0);
-  SetSpriteAnimParams(arg0 + 0x454a0,*(int *)(arg0 + 0x422f4),*(int *)(arg0 + 0x422f8),0);
-  *(undefined2 *)(arg0 + 0x4560c) = 0x28;
-  SetSpriteAnimationIndex(arg0 + 0x45568,0);
-  SetControlVisibility(arg0 + 0x454a0,0);
-  SetSpriteAnimParams(arg0 + 0x45610,*(int *)(arg0 + 0x422f4),*(int *)(arg0 + 0x422f8),0);
-  *(undefined2 *)(arg0 + 0x4577c) = 0x18;
-  SetSpriteAnimationIndex(arg0 + 0x456d8,0);
-  SetControlVisibility(arg0 + 0x45610,0);
-  iVar1 = 0;
-  do {
-    AddDisplayChild(arg0 + 0x262c,((unsigned char (*)[0x170])(arg0 + 0x44314))[iVar1]);
-    iVar1 = iVar1 + 1;
-  } while (iVar1 < 4);
-  AddDisplayChild(arg0 + 0x262c,arg0 + 0x44e94);
-  AddDisplayChild(arg0 + 0x262c,arg0 + 0x44d24);
-  AddDisplayChild(arg0 + 0x262c,arg0 + 0x451c0);
-  AddDisplayChild(arg0 + 0x262c,arg0 + 0x45330);
-  AddDisplayChild(arg0 + 0x262c,arg0 + 0x454a0);
-  AddDisplayChild(arg0 + 0x262c,arg0 + 0x45610);
-  *(undefined4 *)(arg0 + 0x45018) = 0;
-  *(undefined4 *)(arg0 + 0x45004) = 0xffffffff;
-  *(undefined4 *)(arg0 + 0x45008) = 0xffffffff;
-  arg0[0x4501c] = 0;
-  arg0[0x46068] = 0;
-  return;
-}
+    int i;
 
+    stage->extras[0].x = 221;
+    stage->extras[0].y = 112;
+    SetControlVisibility(&stage->extras[0], 1);
+    SetSpriteAnimationIndex(stage->extras[0].image, ASHLEY_MAIN_DIRECTOR);
+    ClearMotion(stage->extras[0].motion);
+    stage->extras[1].x = 41;
+    stage->extras[1].y = 43;
+    SetControlVisibility(&stage->extras[1], 1);
+    SetSpriteAnimationIndex(stage->extras[1].image, ASHLEY_MAIN_SOUND_MAN);
+    ClearMotion(stage->extras[1].motion);
+    stage->extras[2].x = 43;
+    stage->extras[2].y = 140;
+    SetControlVisibility(&stage->extras[2], 1);
+    SetSpriteAnimationIndex(stage->extras[2].image, ASHLEY_MAIN_CAMERA_MAN);
+    ClearMotion(stage->extras[2].motion);
+    stage->extras[3].x = 135;
+    stage->extras[3].y = 111;
+    SetControlVisibility(&stage->extras[3], 1);
+    SetSpriteAnimationIndex(stage->extras[3].image, ASHLEY_SUB_THE_END);
+    ClearMotion(stage->extras[3].motion);
+    stage->extras[3].target = SPRITE_TOP_SCREEN;
+    stage->red.x = ASHLEY_RED_X;
+    stage->red.y = ASHLEY_RED_Y;
+    SetSpriteAnimationIndex(stage->red.image, ASHLEY_MAIN_RED_SMIRK);
+    SetControlVisibility(&stage->red, 1);
+    stage->ashleyHead.x = 123;
+    stage->ashleyHead.y = 70;
+    SetSpriteAnimationIndex(stage->ashleyHead.image, ASHLEY_MAIN_EYES);
+    SetControlVisibility(&stage->ashleyHead, 1);
+    STAGE_USE_SPRITES(&stage->demoAshley, stage->demoSprites);
+    stage->demoAshley.target = SPRITE_BOTTOM_SCREEN;
+    SetSpriteAnimationIndex(stage->demoAshley.image, ASHLEY_DEMO_NONE);
+    SetControlVisibility(&stage->demoAshley, 0);
+    STAGE_USE_SPRITES(&stage->demoAshleyHead, stage->demoSprites);
+    stage->demoAshleyHead.target = SPRITE_TOP_SCREEN;
+    SetSpriteAnimationIndex(stage->demoAshleyHead.image, ASHLEY_DEMO_NONE);
+    SetControlVisibility(&stage->demoAshleyHead, 0);
+    STAGE_USE_SPRITES(&stage->demoAshleyEyes, stage->demoSprites);
+    stage->demoAshleyEyes.target = SPRITE_TOP_SCREEN;
+    SetSpriteAnimationIndex(stage->demoAshleyEyes.image, ASHLEY_DEMO_NONE);
+    SetControlVisibility(&stage->demoAshleyEyes, 0);
+    STAGE_USE_SPRITES(&stage->demoRed, stage->demoSprites);
+    stage->demoRed.target = SPRITE_BOTTOM_SCREEN;
+    SetSpriteAnimationIndex(stage->demoRed.image, ASHLEY_DEMO_NONE);
+    SetControlVisibility(&stage->demoRed, 0);
+    for (i = 0; i < 4; i++)
+        AddDisplayChild(&stage->play.list262C, &stage->extras[i]);
+    AddDisplayChild(&stage->play.list262C, &stage->red);
+    AddDisplayChild(&stage->play.list262C, &stage->ashleyHead);
+    AddDisplayChild(&stage->play.list262C, &stage->demoAshley);
+    AddDisplayChild(&stage->play.list262C, &stage->demoAshleyHead);
+    AddDisplayChild(&stage->play.list262C, &stage->demoAshleyEyes);
+    AddDisplayChild(&stage->play.list262C, &stage->demoRed);
+    stage->sessionIntroPhase = ASHLEY_SESSION_FADE;
+    stage->shownMainBg2 = ASHLEY_NO_PICTURE;
+    stage->shownSubBg2 = ASHLEY_NO_PICTURE;
+    stage->musicStarted = 0;
+    stage->soundPlayed = 0;
+}

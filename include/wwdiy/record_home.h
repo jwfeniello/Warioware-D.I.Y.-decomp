@@ -92,7 +92,7 @@
 #define RECORD_HOME_MSG_SONG_HELP 0xD0001       /* "Put phrases together to create a record. ..." */
 /* The saving window's text, from bank 0 (MesgCommonW.bmg): "Saving
  * record!", or after half an hour (RECORD_HOME_BREAK_TIME frames of the
- * counter at data_021a2cd4 + 0x18) one of three break reminders
+ * counter at gGameApp + 0x18) one of three break reminders
  * (PickSavingMessage). */
 #define RECORD_HOME_MSG_SAVING 1
 #define RECORD_HOME_MSG_FIRST_BREAK 5
@@ -216,7 +216,7 @@ RECORD_HOME_FIELD(RecordHomeSprite, animation, 0x140);
 RECORD_HOME_CHECK(sizeof(RecordHomeSprite) == 0x170);
 
 /* A page tab: a 0x174-byte button (ConstructDisplayButton,
- * DestructWidget_020129c0). */
+ * DestructDisplayButton). */
 typedef struct RecordHomeTab {
     RecordHomeSprite sprite;
     unsigned char pad170[4];
@@ -224,7 +224,7 @@ typedef struct RecordHomeTab {
 RECORD_HOME_CHECK(sizeof(RecordHomeTab) == 0x174);
 
 /* The 0xE8-byte group in front of the tabs (ConstructRadioButtonContainer,
- * DestructWidgetBase_02012a18): `selected` is the tab chosen. */
+ * DestructRadioButtonContainer): `selected` is the tab chosen. */
 typedef struct RecordHomeTabGroup {
     unsigned char head[0xD6];
     short selected;                /* 0xD6 */
@@ -244,8 +244,8 @@ RECORD_HOME_CHECK(sizeof(RecordHomeTabGroup) == 0xE8);
 
 /* The lesson script's text box is a MenuMask (wwdiy/menu_ui.h). */
 
-/* The lesson script (ConstructEventProc, DestructTextPanel): set up only
- * when CheckScriptSceneReady says a script runs; it gets pointers to the
+/* The lesson script (ConstructEventProc, DestructEventProc): set up only
+ * when ResumeTutorialScript says a script runs; it gets pointers to the
  * scene's prompt parts. */
 typedef struct RecordHomeScript {
     unsigned char pad0[0x58];

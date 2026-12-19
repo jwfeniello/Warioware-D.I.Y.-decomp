@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TogglePlayPause ov020_021e4354_usa_embedded_dispatch
 #define SetControlVisibility target_0200ea20
@@ -9,7 +8,7 @@
 #define WakeThreadIfNotDone target_020933e0
 #define OS_IsThreadTerminated target_02093410
 #define WakeThreadLocked target_020934dc
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
 #include "wwdiy/microgame_play.h"
 
@@ -19,7 +18,7 @@ extern "C" int WakeThreadIfNotDone(void *thread);
 extern "C" int OS_IsThreadTerminated(void *thread);
 extern "C" int WakeThreadLocked(void *thread);
 extern "C" void PlaySoundEffect(void *, int);
-extern "C" void PlaySoundEffectAlt(void *, int);
+extern "C" void StopSoundEffect(void *, int);
 extern "C" void SetControlVisibility(void *, int);
 extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int player, int frames);
 extern "C" void NNS_SndPlayerPause(void *, int);
@@ -64,13 +63,13 @@ extern "C" void TogglePlayPause(MicrogamePlayScene *scene) {
         WakeThreadIfNotDone(play->thread);
         SetControlVisibility(&play->list2C2C, 0);
         SetControlVisibility(&play->stepList, 0);
-        SetControlVisibility(&play->list703C, 0);
+        SetControlVisibility(&play->openingList, 0);
         SetControlVisibility(&play->pauseMenu, 1);
         play->savedLayers[SCREEN_MAIN] = gScreens[SCREEN_MAIN].layers;
         play->savedLayers[SCREEN_SUB] = gScreens[SCREEN_SUB].layers;
         gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_OBJ;
         gScreens[SCREEN_SUB].layers = SCREEN_LAYER_OBJ;
-        PlaySoundEffectAlt(play->display + PLAY_DISPLAY_SOUND, 0);
+        StopSoundEffect(play->display + PLAY_DISPLAY_SOUND, 0);
         player = 0;
         do {
             NNS_SndPlayerStopSeqByPlayerNo(player + PAUSE_STOP_PLAYER_FIRST, 0);
@@ -88,7 +87,7 @@ extern "C" void TogglePlayPause(MicrogamePlayScene *scene) {
     }
     SetControlVisibility(&play->list2C2C, 1);
     SetControlVisibility(&play->stepList, 1);
-    SetControlVisibility(&play->list703C, 1);
+    SetControlVisibility(&play->openingList, 1);
     SetControlVisibility(&play->pauseMenu, 0);
     gScreens[SCREEN_MAIN].layers = play->savedLayers[SCREEN_MAIN];
     gScreens[SCREEN_SUB].layers = play->savedLayers[SCREEN_SUB];

@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetMessageScrollState main_02045c94_usa_m2c_consensus_access_sweep_sp2p4_calls
+#define CenterSingleBalloonLine main_02045c94_usa_m2c_consensus_access_sweep_sp2p4_calls
 #define CountMessageLines target_020430ec
 /* NAMES END */
 typedef unsigned int u32;
@@ -12,7 +12,7 @@ typedef unsigned char u8;
 
 s32 CountMessageLines();
 
-void * ResetMessageScrollState(void *arg0) {
+void * CenterSingleBalloonLine(void *arg0) {
     s32 var_r0;
     u8 *temp_r0;
 

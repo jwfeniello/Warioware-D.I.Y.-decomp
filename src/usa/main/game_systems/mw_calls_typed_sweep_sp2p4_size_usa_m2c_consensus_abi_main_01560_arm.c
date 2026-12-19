@@ -1,36 +1,34 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetMicrogameObjectTimers main_02033850_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
+#define PauseMicrogameDisplay main_02033850_usa_m2c_consensus_abi_sweep_sp2p4_natural_s
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/microgame_engine.h"
 
-extern M2C_UNK gScreens;
-void SetControlVisibility(void *, s32);
+extern int gScreens;
+void SetControlVisibility(void *, int);
 
-void ResetMicrogameObjectTimers(s32 arg0) {
-    s32 temp_r3;
-    s32 var_ip;
-    void *temp_r0;
+/* gScreens' main BG3 scroll x (DisplaySettings.main.scroll[3][0]). */
+#define MAIN_BG3_SCROLL_X (*(int *)((u8 *)&gScreens + 0xCC))
 
-    var_ip = 0;
-    M2C_FIELD(&gScreens, s32 *, 0xCC) = 0;
+/* Display slot 5, called when the microgame is paused: puts the background
+ * and the sprites back where they are when the screen does not shake and
+ * hides the confetti. ResumeMicrogameDisplay (slot 6) undoes the latter. */
+void PauseMicrogameDisplay(MicrogameDisplay *display) {
+    u8 *base;
+    int object;
+    u8 *particles;
+
+    object = 0;
+    MAIN_BG3_SCROLL_X = 0;
     do {
-        temp_r3 = (var_ip * 0x118) + arg0;
-        var_ip += 1;
-        M2C_FIELD(temp_r3, s16 *, 0x50) = 0;
-    } while (var_ip < 0xF);
-    temp_r0 = M2C_FIELD(arg0, void **, 0x10E0);
-    if (temp_r0 == NULL) {
+        base = DISPLAY_SHIFTED_BASE(display, object);
+        object += 1;
+        DISPLAY_SHIFTED_SPRITE(base)->shakeX = 0;
+    } while (object < MICROGAME_OBJECTS);
+    particles = display->particles;
+    if (particles == 0) {
         return;
     }
-    SetControlVisibility(temp_r0, 0);
+    SetControlVisibility(particles, 0);
 }
-

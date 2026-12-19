@@ -8,7 +8,7 @@
 #define UpdateWidgetAbsoluteYAnimation target_021e1868
 #define StartMotionDelay target_0200f274
 #define GetArrayElement16 target_02088374
-#define SumAnimFrameDurations target_0204f2b4
+#define GetAnimationFrameCount target_0204f2b4
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 typedef unsigned char u8;
@@ -20,7 +20,7 @@ void UpdateWidgetAbsoluteYAnimation(ShipScreen *, ShipList *), ClearMotion(u8 *)
     PushAnimationKeyframe(u8 *, u16, int, int, int, int, int, int),
     StartMotionDelay(SceneList *, u16);
 void *GetArrayElement16(void *, u16);
-int SumAnimFrameDurations(void *);
+int GetAnimationFrameCount(void *);
 }
 
 /* SHIP_CB_FINALE_LIFT, finaleList's `done` when it stopped: scrolls the
@@ -51,8 +51,8 @@ extern "C" void LiftShipFinaleBox(ShipScreen *ship, ShipList *list) {
   u16 duration = 0;
   u8 *clip = (u8 *)ship->finale[6].layout;
   if (clip)
-    duration = SumAnimFrameDurations(
-        GetArrayElement16((void *)ship->sprites[0].characters, *(u16 *)(clip + 8)));
+    duration = GetAnimationFrameCount(
+        GetArrayElement16((void *)ship->sprites[0].animations, *(u16 *)(clip + 8)));
   ClearMotion(ship->finale[3].motion);
   PushShownMotionKeyframe(ship->finale[3].motion, 0, -1, 0, 0, 0);
   PushAnimationKeyframe(ship->finale[3].motion, 20, -1, 0, 0, 0, 1, 245);

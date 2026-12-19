@@ -1,6 +1,7 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ActivateButtonAndPlaySound main_02037bd4_usa_m2c_stackargs_sweep_sp2p4_byte
+#define ShowButtonStateAndPlaySound main_02037bd4_usa_m2c_stackargs_sweep_sp2p4_byte
+#define gTypeInfoCDisplayObject target_020c0544
 #define DynamicCast target_020b6384
 #define PlaySoundEffect target_02005ba4
 #define SetEntryAnimation target_02011960
@@ -13,20 +14,20 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-extern s32 target_020c0544;
+extern s32 gTypeInfoCDisplayObject;
 extern s32 target_020c0588;
 s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 void PlaySoundEffect(void *, s32);
 void SetEntryAnimation(void *, s32, s32);
 
-void ActivateButtonAndPlaySound(void *arg0, void *arg1, u8 arg2, s32 arg3, s32 arg4) {
+void ShowButtonStateAndPlaySound(void *arg0, void *arg1, u8 arg2, s32 arg3, s32 arg4) {
     s16 temp_r2;
     void *temp_r4;
     void *var_r1;
 
     var_r1 = arg1;
     if (var_r1 != NULL) {
-        var_r1 = (void *) DynamicCast((s32 *) var_r1, &target_020c0544, &target_020c0588, -1);
+        var_r1 = (void *) DynamicCast((s32 *) var_r1, &gTypeInfoCDisplayObject, &target_020c0588, -1);
     }
     temp_r4 = M2C_FIELD(var_r1, void **, 4);
     SetEntryAnimation(var_r1, (s32) arg2, arg3);

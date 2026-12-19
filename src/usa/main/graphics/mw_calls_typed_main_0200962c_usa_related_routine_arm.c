@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetTilemapCellByIndex main_0200962c_usa_related_routine
 #define GetTilemapCellAddressByIndex target_020094d4

@@ -1,6 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdatePagedArrangementScore ov018_021f5298_usa_global_method_raw
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gScreens target_020c94f4
+#define gSubBg3 target_021a0b5c
 #define gArrangementHighlightedSlot target_021a2bf4
 #define gMusicSong target_021a2c1c
 #define SetControlVisibility target_0200ea20
@@ -32,7 +34,7 @@ extern "C" void UpdateTrackNoteIndicator(void *, int, int, int);
 struct Object_021a0b5c {
     void method_0200906c(s32, s32, s32, s32, void *, s32, s32);
 };
-extern "C" Object_021a0b5c target_021a0b5c;
+extern "C" Object_021a0b5c gSubBg3;
 
 #define F16(o) (*(s16 *)(scene + (o)))
 #define F32(o) (*(s32 *)(scene + (o)))
@@ -44,7 +46,7 @@ extern "C" Object_021a0b5c target_021a0b5c;
  * 0xe1/0xe2 and pattern * 2 + 0xb2), then lays out the 11-column by 5-lane
  * grid of beat sprites from the beat masks at 0x1c620 and places each
  * lane's play marker, as UpdateScrollingArrangementScore does. */
-extern "C" void ov018_021f5298_usa_global_method_raw(u8 *scene)
+extern "C" void UpdatePagedArrangementScore(u8 *scene)
 {
     int cur = gArrangementHighlightedSlot;
     int next = cur + 1;
@@ -60,13 +62,13 @@ extern "C" void ov018_021f5298_usa_global_method_raw(u8 *scene)
     if (next >= (u8)gMusicSong->pattern_slots)
         next = 0;
     if (cur % 2 != 0)
-        target_021a0b5c.method_0200906c(0, 6, 0x18, 0xf, scene + 0x2528, 0x18, 6);
+        gSubBg3.method_0200906c(0, 6, 0x18, 0xf, scene + 0x2528, 0x18, 6);
     else
-        target_021a0b5c.method_0200906c(0, 6, 0x18, 0xf, scene + 0x2528, 0, 6);
+        gSubBg3.method_0200906c(0, 6, 0x18, 0xf, scene + 0x2528, 0, 6);
     if (next % 2 != 0)
-        target_021a0b5c.method_0200906c(0x18, 6, 0x10, 0xf, scene + 0x2528, 0x18, 6);
+        gSubBg3.method_0200906c(0x18, 6, 0x10, 0xf, scene + 0x2528, 0x18, 6);
     else
-        target_021a0b5c.method_0200906c(0x18, 6, 0x10, 0xf, scene + 0x2528, 0, 6);
+        gSubBg3.method_0200906c(0x18, 6, 0x10, 0xf, scene + 0x2528, 0, 6);
     gScreens.x = -0x20;
     v = _s32_div_f((time - cur * 0xf0000) * 0xc0, 0xf0000) + 0x20;
     F16(0xda28) = (s16)v;

@@ -6,7 +6,7 @@
 #define gArrangementLayout target_0220b5dc
 #define gMusicSong target_021a2c1c
 #define SelectArrangementSlot target_021f6df4
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
 #define InitTempoTiming target_020346e8
@@ -20,7 +20,7 @@ extern u8 gTouchInput[];
 extern u8 target_021a2b75; /* probably the track copy mode */
 extern int target_021a2c0c; /* track copied in that mode */
 void SelectArrangementSlot(ArrangementScene *, int, int),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, unsigned short, int),
+    MoveDisplayObjectTo(MusicWidget *, short, short, unsigned short, int),
     SetEntryAnimation(MusicWidget *, int, int), SetControlVisibility(MusicWidget *, int),
     InitTempoTiming(MusicTiming *, int);
 short GetArrangementBarY(ArrangementScene *, int);
@@ -63,7 +63,7 @@ extern "C" void DragArrangementEndMarker(ArrangementScene *scene) {
   scene->widgetsCE94[8].motionFlags &= ~4;
   scene->widgetsCE94[9].motionFlags &= ~4;
   InitTempoTiming(&scene->timing, (scene->endMarkerCount - 1) * MUSIC_STEPS);
-  MoveWidgetToAbsolutePositionAlt(&scene->widgets[ARRANGE_END_MARKER], x, y, 0, 4);
+  MoveDisplayObjectTo(&scene->widgets[ARRANGE_END_MARKER], x, y, 0, 4);
   scene->dragX = x;
   scene->dragY = y;
 }

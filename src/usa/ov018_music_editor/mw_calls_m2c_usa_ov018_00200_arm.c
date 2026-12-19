@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallWithFlagTrue_021f3264 ov018_021f3264_usa_m2c
 #define ApplyFirstSoundPatternAndPrompt ov018_021f305c_usa_m2c
@@ -16,7 +15,7 @@
 #define RestoreSavedTrackPans target_021f4dac
 #define RestoreSavedTrackInstruments target_021f4df8
 #define SetSoundEditorPanelVisibilityWide_021f7428 target_021f7428
-#define HideElementAtD4C target_0203984c
+#define SlideHelpTextOut target_0203984c
 #define gScreens target_020c94f4
 /* NAMES END */
 typedef unsigned int u32;
@@ -27,7 +26,7 @@ typedef unsigned char u8;
  SetControlVisibility();
  SetMotionReverse();
  SetPromptTextImmediate();
- HideElementAtD4C();
+ SlideHelpTextOut();
  RestoreSoundControlGrid();
  RestoreSavedTrackVolumes();
  RestoreSavedTrackPans();
@@ -84,7 +83,7 @@ void CallWithFlagTrue_021f32dc(ArrangementScene *scene) {
  * track, restores the control grid and shows message 0x130041 for the rhythm
  * track or 0x130040 otherwise. */
 void RefreshSoundPatternPrompt(ArrangementScene *scene) {
-    HideElementAtD4C();
+    SlideHelpTextOut();
     RestoreSavedTrackInstruments(scene, (u8) scene->pickerTrack);
     RestoreSoundControlGrid(scene);
     if (scene->pickerTrack == MUSIC_RHYTHM_TRACK) {

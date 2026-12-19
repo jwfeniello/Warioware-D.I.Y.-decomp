@@ -1,24 +1,23 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ApplyPitchScale main_0203465c_usa_m2c_sweep_cw12_natural
+#define GetTempoForPitch main_0203465c_usa_m2c_sweep_cw12_natural
 #define _s32_div_f target_020b3f68
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
+unsigned short _s32_div_f();
 
-u16 _s32_div_f();
+#define SEMITONES 12
 
-s32 ApplyPitchScale(s32 arg0, s32 arg1) {
-    s32 temp_r0;
+/* The tempo at which a song sounds `semitones` higher or lower: `bpm` rises in
+ * even steps to twice the tempo an octave up and falls to half of it an octave
+ * down. */
+int GetTempoForPitch(int bpm, int semitones) {
+    int scaled;
 
-    if (arg1 == 0) {
-        return arg0;
+    if (semitones == 0) {
+        return bpm;
     }
-    temp_r0 = arg0 * arg1;
-    if (arg1 > 0) {
-        return arg0 + _s32_div_f(temp_r0, 0xC);
+    scaled = bpm * semitones;
+    if (semitones > 0) {
+        return bpm + _s32_div_f(scaled, SEMITONES);
     }
-    return arg0 + _s32_div_f(temp_r0, 0x18);
+    return bpm + _s32_div_f(scaled, SEMITONES * 2);
 }
-

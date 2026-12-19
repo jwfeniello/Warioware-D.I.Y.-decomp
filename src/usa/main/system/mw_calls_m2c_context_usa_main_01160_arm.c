@@ -1,14 +1,12 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ForwardLidCall_020265d0 main_020265d0_usa_context
+#define Transfer_IsStatusBit0Set main_020265d0_usa_context
 #define IsStatusBit0Set target_02021e24
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+void IsStatusBit0Set();
 
- IsStatusBit0Set();
-
-void ForwardLidCall_020265d0(s32 arg0, s32 arg1) {
-    IsStatusBit0Set(arg1);
+/* Game-side wrapper of the Wi-Fi Connection worker: bit 0 of the network
+ * status flags for `friend` (GetNetworkStatusFlags); the holder is not
+ * used. */
+void Transfer_IsStatusBit0Set(int holder, int friend) {
+    IsStatusBit0Set(friend);
 }
-

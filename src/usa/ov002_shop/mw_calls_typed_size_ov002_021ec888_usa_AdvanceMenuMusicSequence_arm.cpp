@@ -4,7 +4,7 @@
 #define PlayPreviewNote target_021eca48
 #define PlayPreviewDrum target_021ecb58
 #define gSaveManager target_021a2d24
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
 #define InitTempoTiming target_020346e8
 /* NAMES END */
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ extern "C" {
 extern u8 target_0219f010[];
 extern u8 gSaveManager[], gShopRecordSong[], gShopGameSong[];
 extern int gShopKind;
-int IsValidArchiveHeader(u8 *);
+int IsCreationHeaderValid(u8 *);
 void InitTempoTiming(ShopMusicTiming *, int), SeekTempoTiming(ShopMusicTiming *, int),
     PlayPreviewNote(ShopScene *, u8 *, u8 *, int, int, int),
     PlayPreviewDrum(ShopScene *, u8 *, u8 *, int, int);
@@ -38,7 +38,7 @@ void InitTempoTiming(ShopMusicTiming *, int), SeekTempoTiming(ShopMusicTiming *,
 extern "C" void UpdatePreviewMusic(ShopScene *scene) {
   if (target_0219f010[0xD0]) {
     u8 *data = gSaveManager + 0x3000;
-    if (data && IsValidArchiveHeader(data)) {
+    if (data && IsCreationHeaderValid(data)) {
       SeekTempoTiming(SHOP_MUSIC_TIMING(scene), FRAME_TIME(scene));
       if (!SHOP_MUSIC_TIMING(scene)->stepReached)
         return;

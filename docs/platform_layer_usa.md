@@ -107,7 +107,7 @@ before them, so their area is a best guess.
 | routine | `ReleaseHandle_0208c230` | 5 | 3 |
 | routine | `PlaySoundById` | 4 | 2 |
 | routine | `NNS_SndHeapClear` | 3 | 1 |
-| routine | `CallSendSoundCommand17` | 2 | 1 |
+| routine | `NNS_SndSetMasterVolume` | 2 | 1 |
 | routine | `ClearWord` | 2 | 1 |
 | routine | `NNS_SndHandleReleaseSeq` | 2 | 1 |
 | routine | `ReleaseHandleAlt` | 2 | 2 |
@@ -159,7 +159,7 @@ before them, so their area is a best guess.
 | routine | `MemMove` | 6 | 1 |
 | routine | `MI_StopDma` | 4 | 2 |
 | routine | `CopyHalfwords` | 3 | 1 |
-| routine | `AllocNextFreeSlot` | 2 | 1 |
+| routine | `NNS_SndHeapSaveState` | 2 | 1 |
 | routine | `CallFindBlockABNKAndInit` | 2 | 1 |
 | routine | `CreateHeapInRegion` | 2 | 1 |
 | routine | `MI_DmaCopy32` | 2 | 1 |

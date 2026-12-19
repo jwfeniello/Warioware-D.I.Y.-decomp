@@ -22,13 +22,13 @@
 #define Transfer_Call020219cc target_0202646c
 #define Transfer_Call02021a78 target_0202647c
 #define GetInnerFieldFAC target_02026568
-#define Transfer_Call02023c64 target_02026574
+#define Transfer_GetHeadEventGroup target_02026574
 #define GetMessageString target_0200c3cc
 #define ShowPromptSingleA target_02038514
 #define ShowPromptChoice2 target_02038290
 #define ShowPromptPlain target_020386ec
 #define PlaySoundEffect target_02005ba4
-#define Transfer_Call02021ae8 target_02026584
+#define Transfer_AnswerEvent target_02026584
 #define Transfer_GetWord31B0 target_02026504
 #define IsTransferStatus3Or5 target_02200328
 #define Transfer_GetByte31AA target_0202649c
@@ -64,7 +64,7 @@ void Transfer_Call020219cc(u8 *);
 void Transfer_Call02021a78(u8 *, int);
 int GetInnerFieldF9C(u8 *);
 int GetInnerFieldFAC(u8 *);
-int Transfer_Call02023c64(u8 *);
+int Transfer_GetHeadEventGroup(u8 *);
 u8 *GetMessageString(void *, int);
 void ShowTransferMenuPrompt(u8 *, u8 *, u8 *, u8 *);
 void ShowPromptSingleA(u8 *, Pair, Pair);
@@ -74,7 +74,7 @@ void ShowPromptPlain(u8 *, u8 *, Pair);
 void SetTransferPromptCallback(u8 *, int, Pair);
 void PlaySoundEffect(void *, int);
 int FinishTransferAndSave(u8 *, int);
-void Transfer_Call02021ae8(u8 *, int);
+void Transfer_AnswerEvent(u8 *, int);
 int Transfer_GetWord31B0(u8 *);
 int IsTransferStatus3Or5(int);
 int Transfer_GetByte31AA(u8 *);
@@ -144,7 +144,7 @@ extern "C" void ov005_02200870_usa_Function(u8 *self) {
       msg = GetInnerFieldFAC(net) + 0x70051;
     else if (GetInnerFieldF9C(net) == 3)
       msg = 0x7006e;
-    switch (Transfer_Call02023c64(net)) {
+    switch (Transfer_GetHeadEventGroup(net)) {
     case 0:
       ShowTransferMenuPrompt(self, TEXT(msg), self + 0x28610, self + 0x28b4c);
       POS(p, 0xe0);
@@ -171,7 +171,7 @@ extern "C" void ov005_02200870_usa_Function(u8 *self) {
         PlaySoundEffect(self + 0x4bb80, 0x26);
       } else if (GetInnerFieldF9C(net) == 2) {
         if (FinishTransferAndSave(self, 0) == 2) {
-          Transfer_Call02021ae8(net, 3);
+          Transfer_AnswerEvent(net, 3);
           POS(p, 0x3e8);
           SetTransferPromptCallback(self, 1, p);
         }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReloadStaffRoll ov011_021df8c0_usa_m2c
 #define CallFreeSceneResources_021e0324 ov011_021df8b4_usa_m2c

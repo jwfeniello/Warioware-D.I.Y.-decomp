@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GenerateSongBass ov018_021f9ee0_usa_cache_types
 #define FillChordRootRhythmTrack target_021f9f20

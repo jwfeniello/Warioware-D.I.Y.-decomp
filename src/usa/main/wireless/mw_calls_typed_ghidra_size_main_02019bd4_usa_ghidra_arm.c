@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReleaseAllChannelSlots main_02019bd4_usa_ghidra
 #define UnregisterMpSender target_0201c6ac

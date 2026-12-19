@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ActivateEditorPanelForMode ov019_02205014_usa_m2c_objects_sweep_sp2p4_args
 #define ShowRuleTextPage target_02203818
 #define ShowSetupStagePreview target_02203a44
 #define RestoreEditorModeControls target_022051d8
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define ShowEditorItemList target_022036f0
 #define gNoCallback target_020bfc00
 #define ShowRulePreviewPage target_02203c30
@@ -16,13 +15,12 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
-M2C_UNK SetControlPositionAndRefresh();
-M2C_UNK ShowEditorItemList();
-M2C_UNK ShowRuleTextPage();
-M2C_UNK ShowSetupStagePreview();
+void PlaceDisplayObject();
+void ShowEditorItemList();
+void ShowRuleTextPage();
+void ShowSetupStagePreview();
 extern EditorCallback gNoCallback;   /* the empty callback */
 extern s32 ShowRulePreviewPage();
 extern s32 ShowSwitchPreviewPage();
@@ -39,7 +37,7 @@ void RestoreEditorModeControls();
  * selection list for the win-condition groups. Ends with
  * RestoreEditorModeControls. */
 void ActivateEditorPanelForMode(MicrogameEditor *editor) {
-    SetControlPositionAndRefresh(&editor->previewPanel, 0, 0x93);
+    PlaceDisplayObject(&editor->previewPanel, 0, 0x93);
     switch ((u32) editor->state.current) {
     default:
         break;
@@ -47,73 +45,73 @@ void ActivateEditorPanelForMode(MicrogameEditor *editor) {
         ShowEditorItemList(editor);
         break;
     case EDITOR_OBJECT_RULE:
-    case 2:
+    case EDITOR_LAYER_ORDER:
         ShowRuleTextPage(editor);
         PositionEditorPanel_022041c0(editor, gNoCallback);
         break;
-    case 8:
-    case 9:
-    case 11:
-    case 22:
-    case 34:
-    case 36:
-    case 38:
-    case 44:
-    case 45:
-    case 47:
-    case 51:
-    case 52:
-    case 54:
+    case EDITOR_START_POINT:
+    case EDITOR_START_AREA:
+    case EDITOR_START_ATTACH_POINT:
+    case EDITOR_CONTACT_AREA:
+    case EDITOR_GO_START_POINT:
+    case EDITOR_GO_START_OBJECT_POINT:
+    case EDITOR_GO_TARGET_POINT:
+    case EDITOR_JUMP_POINT:
+    case EDITOR_JUMP_AREA:
+    case EDITOR_JUMP_OBJECT_POINT:
+    case EDITOR_ROAM_AREA:
+    case EDITOR_ROAM_SPEED:
+    case EDITOR_TARGET_OBJECT_POINT:
         ShowSetupStagePreview(editor);
         break;
-    case 3:
-    case 4:
-    case 26:
-    case 58:
-    case 59:
+    case EDITOR_START_ART:
+    case EDITOR_START_ART_PLAYBACK:
+    case EDITOR_ART_TEST_ART:
+    case EDITOR_ART_ACTION_ART:
+    case EDITOR_ART_ACTION_PLAYBACK:
         ShowFramePreviewPage(editor);
         break;
-    case 5:
-    case 6:
-    case 7:
+    case EDITOR_START_PLACE_KIND:
+    case EDITOR_START_POINT_OR_AREA:
+    case EDITOR_START_OVERLAP:
     case EDITOR_PICK_CONDITION:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 25:
-    case 27:
+    case EDITOR_TAP_TARGET:
+    case EDITOR_TIME_KIND:
+    case EDITOR_TIME:
+    case EDITOR_CONTACT_KIND:
+    case EDITOR_TOUCH_SHAPE:
+    case EDITOR_OVERLAP_SHAPE:
+    case EDITOR_ART_TEST:
+    case EDITOR_OUTCOME_TEST:
     case EDITOR_PICK_ACTION:
-    case 32:
-    case 33:
-    case 41:
-    case 42:
-    case 43:
-    case 50:
-    case 57:
-    case 60:
-    case 61:
-    case 62:
+    case EDITOR_GO_START_KIND:
+    case EDITOR_GO_START_POINT_OR_OBJECT:
+    case EDITOR_JUMP_KIND:
+    case EDITOR_JUMP_POINT_OR_AREA:
+    case EDITOR_JUMP_OVERLAP:
+    case EDITOR_ROAM_OVERLAP:
+    case EDITOR_ART_ACTION:
+    case EDITOR_SOUND_CATEGORY:
+    case EDITOR_SOUND:
+    case EDITOR_STAGE_EFFECT:
         ShowRuleTextPage(editor);
         break;
     case EDITOR_WIN_GROUP:
         ShowWinGroupTextPage(editor);
         break;
-    case 39:
-    case 40:
-    case 55:
+    case EDITOR_GO_DIRECTION:
+    case EDITOR_GO_SPEED:
+    case EDITOR_TARGET_SPEED:
         ShowRulePreviewPage(editor);
         break;
-    case 24:
-    case 56:
-    case 67:
+    case EDITOR_SWITCH_TEST:
+    case EDITOR_SWITCH_ACTION:
+    case EDITOR_WIN_SWITCH_TEST:
         ShowSwitchPreviewPage(editor);
         break;
-    case 31:
-    case 37:
-    case 49:
+    case EDITOR_TRAVEL_TYPE:
+    case EDITOR_GO_DIRECTION_KIND:
+    case EDITOR_ROAM_STYLE:
         ShowExamplePage(editor);
         break;
     }

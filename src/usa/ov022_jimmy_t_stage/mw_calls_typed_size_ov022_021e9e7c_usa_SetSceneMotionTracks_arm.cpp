@@ -2,58 +2,65 @@
 #define JimmyTStage_OnWonLife ov022_021e9e7c_usa_SetSceneMotionTracks
 #define PushShownMotionKeyframe target_0200d75c
 #define SetControlVisibility target_0200ea20
-#define gPlayMaxLives target_021a2c44
 #define SetSpriteAnimationIndex target_0200aa2c
 #define ClearMotion target_0200d814
 #define _s32_div_f target_020b3f68
 #define gPlayTempo target_020c0b70
+#define gPlayMaxLives target_021a2c44
 /* NAMES END */
+#include "wwdiy/jimmy_t_stage.h"
 #include "generated/scene_motion_tracks.h"
-struct Sprite {
-  u8 pad[20];
-  short x, y;
-  u8 pad2[0xb0];
-  u8 animation[0xa8];
-};
+
 extern "C" {
-extern int gPlayMaxLives;
-void SetSpriteAnimationIndex(u8 *, int);
+void SetSpriteAnimationIndex(SpriteImage *, int);
 }
-extern "C" void JimmyTStage_OnWonLife(u8 *scene) {
-  for (int i = 0; i < 4; ++i) {
-    SetControlVisibility(scene + 0x43184 + i * 368, (i < gPlayMaxLives));
+
+/* Adds a keyframe at `time` / PLAY_TEMPO_BASE ticks. */
+#define HAIR_KEY(time, x, y, curve) \
+  PushShownMotionKeyframe((u8 *)&stage->hair.motion, SCENE_MOTION_TIME(time), JIMMY_SEQUENCE_HAIR, x, y, curve)
+#define BANNER_KEY(time, x) \
+  PushShownMotionKeyframe((u8 *)&stage->banner.motion, SCENE_MOTION_TIME(time), JIMMY_SEQUENCE_1UP, x, 80, \
+                          MOTION_CURVE_LINEAR)
+
+/* Hook onWonLife: a life comes back. Places the note that was lost (it is
+ * blank until updateWonLifeOutro lets it appear), lets the afro drop in
+ * from above the top screen, leave and land on Jimmy's head, and slides
+ * "1-Up" through the bottom screen. */
+extern "C" void JimmyTStage_OnWonLife(JimmyTStage *stage) {
+  for (int i = 0; i < JIMMY_NOTES; ++i) {
+    SetControlVisibility((u8 *)&stage->lifeNotes[i], (i < gPlayMaxLives));
   }
-  SetSpriteAnimationIndex(
-      ((Sprite *)(scene + 0x43184))[*(int *)(scene + 0x411f4)].animation, 0);
-  int index = *(int *)(scene + 0x411f4);
-  ((Sprite *)(scene + 0x43184))[index].x = index * 43 + 64;
-  ((Sprite *)(scene + 0x43184))[index].y = 120;
-  *(short *)(scene + 0x43d18) = 0;
-  *(short *)(scene + 0x43d1a) = 0;
-  ClearMotion(scene + 0x43d28);
-  PushShownMotionKeyframe(scene + 0x43d28,
-                  (unsigned short)(_s32_div_f(0, gPlayTempo)), 17,
-                  -128, -64, 0);
-  PushShownMotionKeyframe(scene + 0x43d28, SCENE_MOTION_TIME(1680), 17, -128, -64, 0);
-  PushShownMotionKeyframe(scene + 0x43d28, SCENE_MOTION_TIME(1800), 17, 128, 52, 4);
-  PushShownMotionKeyframe(scene + 0x43d28, SCENE_MOTION_TIME(2400), 17, 128, -64, 4);
-  PushShownMotionKeyframe(scene + 0x43d28, SCENE_MOTION_TIME(5400), 17, 128, -64, 2);
-  PushShownMotionKeyframe(scene + 0x43d28, SCENE_MOTION_TIME(6240), 17, 128, 56, 2);
-  PushShownMotionKeyframe(scene + 0x43d28, SCENE_MOTION_TIME(7080), 17, 128, 56, 2);
-  PushShownMotionKeyframe(scene + 0x43d28, SCENE_MOTION_TIME(7200), 17, 128, 52, 2);
-  PushShownMotionKeyframe(scene + 0x43d28, SCENE_MOTION_TIME(10800), 17, 128, 52, 0);
-  PushShownMotionKeyframe(scene + 0x43d28, SCENE_MOTION_TIME(14400), 17, -128, -64, 0);
-  scene[0x43d30] = (scene[0x43d30] & ~2);
-  SetControlVisibility(scene + 0x43d04, 1);
-  *(short *)(scene + 0x43e88) = 0;
-  *(short *)(scene + 0x43e8a) = 0;
-  ClearMotion(scene + 0x43e98);
-  PushShownMotionKeyframe(scene + 0x43e98,
-                  (unsigned short)(_s32_div_f(0, gPlayTempo)), 2, 360,
-                  80, 1);
-  PushShownMotionKeyframe(scene + 0x43e98, SCENE_MOTION_TIME(1800), 2, 128, 80, 1);
-  PushShownMotionKeyframe(scene + 0x43e98, SCENE_MOTION_TIME(10920), 2, 128, 80, 1);
-  PushShownMotionKeyframe(scene + 0x43e98, SCENE_MOTION_TIME(12600), 2, -104, 80, 1);
-  scene[0x43ea0] = (scene[0x43ea0] & ~2);
-  SetControlVisibility(scene + 0x43e74, 1);
+  StageSprite *note = &stage->lifeNotes[stage->play.lives];
+  SetSpriteAnimationIndex(&note->image, JIMMY_SEQUENCE_NONE);
+  int index = stage->play.lives;
+  StageSprite *notes = stage->lifeNotes;
+  notes[index].x = index * 43 + 64;
+  notes[index].y = 120;
+  stage->hair.x = 0;
+  stage->hair.y = 0;
+  ClearMotion((u8 *)&stage->hair.motion);
+  /* Time 0, as a division the compiler must not fold. */
+  PushShownMotionKeyframe((u8 *)&stage->hair.motion, (unsigned short)(_s32_div_f(0, gPlayTempo)),
+                          JIMMY_SEQUENCE_HAIR, -128, -64, MOTION_CURVE_HOLD);
+  HAIR_KEY(1680, -128, -64, MOTION_CURVE_HOLD);
+  HAIR_KEY(1800, 128, 52, MOTION_CURVE_EASE_OUT);   /* tick 15: on his head */
+  HAIR_KEY(2400, 128, -64, MOTION_CURVE_EASE_OUT);  /* tick 20: up and away */
+  HAIR_KEY(5400, 128, -64, MOTION_CURVE_EASE_IN);
+  HAIR_KEY(6240, 128, 56, MOTION_CURVE_EASE_IN);    /* tick 52: back down */
+  HAIR_KEY(7080, 128, 56, MOTION_CURVE_EASE_IN);
+  HAIR_KEY(7200, 128, 52, MOTION_CURVE_EASE_IN);
+  HAIR_KEY(10800, 128, 52, MOTION_CURVE_HOLD);      /* tick 90 */
+  HAIR_KEY(14400, -128, -64, MOTION_CURVE_HOLD);
+  stage->hair.motion.control.loop = 0;
+  SetControlVisibility((u8 *)&stage->hair, 1);
+  stage->banner.x = 0;
+  stage->banner.y = 0;
+  ClearMotion((u8 *)&stage->banner.motion);
+  PushShownMotionKeyframe((u8 *)&stage->banner.motion, (unsigned short)(_s32_div_f(0, gPlayTempo)),
+                          JIMMY_SEQUENCE_1UP, 360, 80, MOTION_CURVE_LINEAR);
+  BANNER_KEY(1800, 128);
+  BANNER_KEY(10920, 128);
+  BANNER_KEY(12600, -104);
+  stage->banner.motion.control.loop = 0;
+  SetControlVisibility((u8 *)&stage->banner, 1);
 }

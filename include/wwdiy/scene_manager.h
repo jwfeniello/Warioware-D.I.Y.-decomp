@@ -40,7 +40,7 @@
  * The mode numbers of SceneManager (nextMode, modes[], previousMode) and
  * CreateScene. docs/game_menus.md "Scene modes" has the screens. */
 enum SceneMode {
-    SCENE_MODE_BOOT = 0,               /* main ConstructSceneObject, 0x5C bytes; probably CBoot (RTTI 0x020c0d30) */
+    SCENE_MODE_BOOT = 0,               /* main ConstructBootScene, 0x5C bytes; probably CBoot (RTTI 0x020c0d30) */
     SCENE_MODE_TITLE = 1,              /* ov000 CTitle */
     SCENE_MODE_MAIN_MENU = 2,          /* ov001 CMainMenu */
     SCENE_MODE_MAKERMATIC = 3,         /* ov008 CStudio, Super MakerMatic 21 */
@@ -69,7 +69,7 @@ enum SceneMode {
     SCENE_MODE_RECORD_ROOM = 26,       /* ov007 CRRoom */
     SCENE_MODE_COMIC_PLAYER = 27,      /* ov028 CMPlay */
     SCENE_MODE_SHIP = 28,              /* ov016 + ov029 CShip */
-    SCENE_MODE_TUTORIAL = 29,          /* main ConstructScriptScene (0x0204d474) */
+    SCENE_MODE_TUTORIAL = 29,          /* main ConstructEventScene (0x0204d474) */
     SCENE_MODE_MESSAGE_BOARD = 30,     /* ov009 CBrowser */
     SCENE_MODE_DIY_DATA = 31,          /* ov010 COData */
     SCENE_MODE_STAFF_ROLL = 32         /* ov011 CStaff */

@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartCanvasScrollYNegative ov017_021ea1c4_usa_recovered_operand
 #define _s32_div_f target_020b3f68
 #define PlaySoundOnce target_02005bbc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ClampInt_021e4664 target_021e4664
 /* NAMES END */
 typedef unsigned int u32;
@@ -13,7 +12,7 @@ typedef unsigned char u8;
 
 s32 _s32_div_f(s32, s32);
 void PlaySoundOnce(GraphicsSound *, s32);
-void ActivateButtonAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
+void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
 void ClampInt_021e4664(s32 *, s32, s32);
 
 /* Press handler of a canvas scroll button (Y -1, up): while the
@@ -32,7 +31,7 @@ void StartCanvasScrollYNegative(GraphicsEditor *editor, GraphicsWidget *button) 
     }
     editor->scrollDirY = -1;
     editor->canvasTouchEnabled = 0;
-    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
     PlaySoundOnce(&editor->canvasScrollSound, 0xA7);
     canvasHeight = editor->canvasHeight;
     span = (canvasHeight - editor->imageHeight) + _s32_div_f(editor->viewMaxHeight << 12, editor->zoomScale);

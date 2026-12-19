@@ -1,15 +1,14 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadCompanyTilemaps ov004_021e30c0_usa_m2c_tables_sweep_sp2p4_array23_s
 #define LoadScreenTilemap target_02009380
-#define LoadTwoResources target_0200136c
-#define LoadSceneResourceDefault target_02007a58
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFile target_02007a58
 /* NAMES END */
 #include "wwdiy/company.h"
 
 /* Declared without parameters, as the matched code was built. */
-int LoadTwoResources();
-int LoadSceneResourceDefault();
+int SetRomDirectory();
+int LoadPaletteFile();
 int LoadScreenTilemap();
 /* File name tables (.NSCR names in Menu/Company), one per tilemap array. */
 extern const char *target_021eb760[];  /* hintTilemaps */
@@ -35,10 +34,10 @@ extern int target_021f107c;            /* "CompanyBDojoBRoll.NCLR" */
 void LoadCompanyTilemaps(CompanyScene *scene) {
     int i;
 
-    LoadTwoResources(&target_021f1030);
+    SetRomDirectory(&target_021f1030);
     LoadScreenTilemap(&scene->windowTilemap1, &target_021f103c, 0, 0);
     LoadScreenTilemap(&scene->windowTilemap2, &target_021f1050, 0, 0);
-    LoadTwoResources(&target_021f0db8);
+    SetRomDirectory(&target_021f0db8);
     i = 0;
     do {
         LoadScreenTilemap(&scene->lobbyTilemaps[i], target_021eb9ec[i], 0, 0);
@@ -94,6 +93,6 @@ void LoadCompanyTilemaps(CompanyScene *scene) {
         LoadScreenTilemap(&scene->tilemaps3074[i], target_021eb9a8[i], 0, 0);
         i += 1;
     } while (i < 4);
-    LoadSceneResourceDefault(scene->palettes[0], &target_021f1064, 0);
-    LoadSceneResourceDefault(scene->palettes[1], &target_021f107c, 0);
+    LoadPaletteFile(scene->palettes[0], &target_021f1064, 0);
+    LoadPaletteFile(scene->palettes[1], &target_021f107c, 0);
 }

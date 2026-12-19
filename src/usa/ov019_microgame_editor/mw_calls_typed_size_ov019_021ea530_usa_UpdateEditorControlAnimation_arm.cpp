@@ -1,8 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateEditorControlAnimation_021ea530 ov019_021ea530_usa_UpdateEditorControlAnimation
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define CopyTilemapRectangle target_0200906c
 #define FillTileRect_02008ec0 target_02008ec0
-#define UpdateEditorAnimationE8 target_02011910
+#define RestartSpriteImageAnimation target_02011910
 #define SetMotionOffset target_0200e560
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -19,10 +20,10 @@ public:
   virtual void slot3(int);
 };
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 target_021a0b20[];  /* a tile layer, probably on the sub screen */
 void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
-    FillTileRect_02008ec0(u8 *, int, int, int, int, int), UpdateEditorAnimationE8(EditorControl *),
+    FillTileRect_02008ec0(u8 *, int, int, int, int, int), RestartSpriteImageAnimation(EditorControl *),
     SetMotionOffset(EditorSprite *, short, short), SetControlVisibility(EditorPanel *, int);
 }
 
@@ -43,13 +44,13 @@ extern "C" void UpdateEditorControlAnimation_021ea530(MicrogameEditor *editor) {
     FillTileRect_02008ec0(target_021a0b20, 4, 7, 24, 16, 0);
     editor->previewX = 0;
     editor->previewY = 0;
-    UpdateEditorAnimationE8(&editor->controlF448);
+    RestartSpriteImageAnimation(&editor->controlF448);
     SetMotionOffset(&editor->spriteF5B8, (short)(editor->previewX / 4096),
                       (short)(editor->previewY / 4096));
     SetControlVisibility(&editor->panelF370, 1);
     editor->panelF370.time = 0;
-    MemberCallbackRecord p = {target_0220b5e0[196].functionAddress,
-                              target_0220b5e0[196].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gMicrogameEditorCallbacks[196].functionAddress,
+                              gMicrogameEditorCallbacks[196].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->panelF370.onUpdate = p;
     ((PanelObject *)&editor->panelF370)->slot3(0);
     editor->spriteF6D0.started = 0;

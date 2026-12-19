@@ -1,44 +1,43 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CopyMicrogameRuleEntries main_02030054_usa_m2c_composed
 #define IsObjectSlotUsed target_02030964
 #define CopyRuleEntries target_0202f5a8
 #define IsObjectRuleSlotUsed target_02030a34
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
-#define NULL 0
+#include "wwdiy/microgame_engine.h"
 
-M2C_UNK CopyRuleEntries();
-s32 IsObjectSlotUsed();
-s32 IsObjectRuleSlotUsed();
+void CopyRuleEntries();                    /* (to, from) */
+int IsObjectSlotUsed();
+int IsObjectRuleSlotUsed();
 
-s32 CopyMicrogameRuleEntries(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 temp_ip;
+#define SAVED_RULES(game) ((SavedRules *)((game) + GAME_RULES))
 
-    if (arg1 == NULL) {
+/* Copies rule `rule` of object `sourceObject` in `source` to the same rule of
+ * object `destObject` in `game`. Both objects must exist in `game`, and the
+ * rule must have an action. Returns 0 when nothing was copied. */
+int CopyMicrogameRuleEntries(u8 *game, u8 *source, int sourceObject, int destObject, int rule) {
+    if (source == 0) {
         return 0;
     }
-    if ((arg2 < 0) || (arg2 >= 0xF)) {
+    if ((sourceObject < 0) || (sourceObject >= MICROGAME_OBJECTS)) {
         return 0;
     }
-    if ((arg3 < 0) || (arg3 >= 0xF)) {
+    if ((destObject < 0) || (destObject >= MICROGAME_OBJECTS)) {
         return 0;
     }
-    if ((arg4 < 0) || (arg4 >= 6)) {
+    if ((rule < 0) || (rule >= MICROGAME_RULES)) {
         return 0;
     }
-    if (IsObjectSlotUsed(arg0, arg2) == 0) {
+    if (IsObjectSlotUsed(game, sourceObject) == 0) {
         return 0;
     }
-    if (IsObjectSlotUsed(arg0, arg3) == 0) {
+    if (IsObjectSlotUsed(game, destObject) == 0) {
         return 0;
     }
-    if (IsObjectRuleSlotUsed(arg1, arg2, arg4) == 0) {
+    if (IsObjectRuleSlotUsed(source, sourceObject, rule) == 0) {
         return 0;
     }
-    CopyRuleEntries((arg3 * 0x2D0) + (arg0 + 0xBB89) + (arg4 * 0x78), (arg2 * 0x2D0) + (s32) (arg1 + 0xBB89) + (arg4 * 0x78));
+    CopyRuleEntries(&SAVED_RULES(game)->objects[destObject].rules[rule],
+                    &SAVED_RULES(source)->objects[sourceObject].rules[rule]);
     return 1;
 }
-

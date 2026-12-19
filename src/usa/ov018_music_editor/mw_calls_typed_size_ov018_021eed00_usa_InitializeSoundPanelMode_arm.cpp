@@ -3,7 +3,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetPromptTextImmediate target_02039814
 #define SetEntryAnimation target_02011960
 #define ResetArrangementPlaybackView target_021f5fec
@@ -16,7 +16,7 @@
 extern "C" {
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
     SetPromptTextImmediate(ArrangementScene *, int), SetEntryAnimation(MusicWidget *, int, int),
     ResetArrangementPlaybackView(ArrangementScene *), SelectArrangementSlot(ArrangementScene *, int, int),
     SetArrangementMode(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int),
@@ -30,7 +30,7 @@ void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int
  * bit 2 of their motionFlags set, and lets the picker's demo phrase play
  * again. */
 extern "C" void HandleArrangementStopButton(ArrangementScene *scene, MusicWidget *button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   SetPromptTextImmediate(scene, GetMessageString(gMessageBank, 0x170009));
   SetEntryAnimation(&scene->widgetsA90C[1], 2, 0);
   {

@@ -4,7 +4,7 @@
 #define gMusicEditSong target_021a2c50
 #define gMusicEditPatternIndex target_021a2bac
 #define SetWidgetTextFromTable target_02037c78
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define PlaySoundEffect target_02005ba4
 #define ApplyTrackVolumeToChannel target_021ebce4
 /* NAMES END */
@@ -17,7 +17,7 @@ extern int gMusicEditPatternIndex, gMusicEditTrack;
 }
 extern "C" {
 void SetWidgetTextFromTable(NoteEditor *, MusicWidget *, int),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, int, int, int, int), PlaySoundEffect(MusicSound *, int),
+    MoveDisplayObjectTo(MusicWidget *, int, int, int, int), PlaySoundEffect(MusicSound *, int),
     ApplyTrackVolumeToChannel(NoteEditor *, int);
 }
 
@@ -40,7 +40,7 @@ extern "C" void SelectSecondSoundSetting(NoteEditor *editor, MusicWidget *button
     return;
   SetWidgetTextFromTable(editor, button, 0);
   gMusicEditSong->patterns[gMusicEditPatternIndex].pan[gMusicEditTrack] = button->value;
-  MoveWidgetToAbsolutePositionAlt(&editor->panPicker[7], button->x, button->y, 8, 4);
+  MoveDisplayObjectTo(&editor->panPicker[7], button->x, button->y, 8, 4);
   ApplyTrackVolumeToChannel(editor, gMusicEditTrack);
   PlaySoundEffect(&editor->soundEffects, SOUND_OPTION);
 }

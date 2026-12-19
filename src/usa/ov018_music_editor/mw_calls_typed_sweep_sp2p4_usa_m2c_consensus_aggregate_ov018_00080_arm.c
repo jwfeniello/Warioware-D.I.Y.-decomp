@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetAnimationAndClearSceneFlag_021e9690 ov018_021e9690_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define gNoCallback target_020bfc00

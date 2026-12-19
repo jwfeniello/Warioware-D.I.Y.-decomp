@@ -1,215 +1,156 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_IsSessionIntroDone ov023_021ecfd4_usa_UpdateStageFinalScene
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetAnimationIfChanged target_0200aa6c
-#define gPalettes target_021a0a6c
 #define gOamSystem target_021a0b70
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define ApplyStageBackgroundCue target_021edba4
-#define LoadSceneResourceDefault target_02007a58
+#define SetAnimationIfChanged target_0200aa6c
+#define LoadPaletteFile target_02007a58
 #define QueueObjCharFile target_0200b0d8
-#define ApplySceneLayerStep_021edde4 target_021edde4
-#define PlaySoundEffectAlt target_02005bb0
+#define ShowAshleyDemoStep target_021edba4
+#define ShowAshleyWipeStep target_021edde4
+#define StopSoundEffect target_02005bb0
 #define PlaySoundIfEnabled target_02005b84
-#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
-#define ApplySceneLayerStep_021ed69c target_021ed69c
 #define PlaySoundEffect target_02005ba4
-#define LoadTwoResources target_0200136c
-#define ApplySceneTileLayerStep target_021ed9a8
+#define SetRomDirectory target_0200136c
+#define ShowAshleyFilmNoiseStep target_021ed9a8
 #define LoadPaletteFromBuffer target_02007b0c
 #define QueueObjCharData target_0200b1c0
-#define gPlayMaxLives target_021a2c44
-#define gPlayTempo target_020c0b70
-#define SetSpritePosition_021e920c target_021e920c
-#define SetPlayMusicTempo target_021e41c4
-#define SetTrackTempoAndPitch target_021e42ec
-#define ClearMotion target_0200d814
-#define PushShownMotionKeyframe target_0200d75c
-#define _s32_div_f target_020b3f68
-#define SetSceneLayerParams target_02008ddc
-#define SetSpriteAnimParams target_020118bc
-#define AddDisplayChild target_02010eb0
+#define ShowAshleySceneryStep target_021ed7c4
+#define ShowAshleyFigureStep target_021ed69c
 /* NAMES END */
-typedef unsigned char u8;
-struct Widget {
-  u8 padding[20];
-  short x, y;
-  u8 middle[176], image[52];
-  int speed;
-  u8 tail[112];
-};
-extern "C" {
-extern int gPlayMaxLives, gPlayTempo;
-extern u8 gScreens[], target_021ee920[], target_021ee5e8[];
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
-    SetAnimationIfChanged(void *, int), SetSpritePosition_021e920c(Widget *, short, short),
-    PlaySoundEffectAlt(u8 *, int), PlaySoundIfEnabled(u8 *, int),
-    SetPlayMusicTempo(u8 *), ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
-    ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), PlaySoundEffect(u8 *, int),
-    SetTrackTempoAndPitch(u8 *, u8 *);
-}
-extern "C" {
-extern int target_021ee0a4[], target_021ee08c[], target_021ee098[];
-}
-extern "C" {
-extern u8 target_021ee330[], target_021ee3b4[];
-void ClearMotion(void *),
-    PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
-int _s32_div_f(int, int);
-}
-extern "C" {
-extern u8 target_021f03f4[], target_021a0af8[], target_021eeb1c[],
-    target_021ee264[], gPalettes[], target_021f0420[], gOamSystem[],
-    target_021f0430[];
-void LoadTwoResources(void *), SetSceneLayerParams(void *, int, int),
-    ApplyStageBackgroundCue(void *, int, void *, int),
-    ApplySceneTileLayerStep(void *, int, void *, int),
-    LoadSceneResourceDefault(void *, void *, int),
-    QueueObjCharFile(void *, int, void *, int, int),
-    SetSpriteAnimParams(void *, int, int, int), AddDisplayChild(void *, void *);
-int GetSpriteShapeSizeIndex(int);
-}
-extern "C" {
-extern u8 target_021ee0b0[], target_021ee854[], target_021f0d50[],
-    target_02215d3c[], target_021ee4c8[], target_021ee708[];
-void ApplySceneLayerStep_021edde4(void *, int, void *, int),
-    LoadPaletteFromBuffer(void *, void *, int),
-    QueueObjCharData(void *, int, void *, int, int);
-}
+#include "wwdiy/ashley_stage.h"
 
-struct EndingPosition {
-  short x, y;
-};
+// Ticks at which the parts of the opening start and end.
+#define CLOSE_START 16
+#define CLOSE_FADE_OUT 350
+#define SESSION_STAGE_START 358
+#define SESSION_INTRO_END 376
 
-extern "C" int AshleyStage_IsSessionIntroDone(u8 *s, int arg1) {
+// Every frame of the opening before a session, one tick a frame: the film
+// crew's scene goes dark, then the close-up of the intro, in colour. Red
+// tells Ashley off, a band wipes over the screens and the film goes on in
+// grey: she bows her head and Red speaks, as in the intro. Then the stage.
+// True when the session can start.
+extern "C" int AshleyStage_IsSessionIntroDone(AshleyStage *stage, int time) {
   int phase;
   int elapsed;
-  int frame;
+  int ticks;
   int brightness;
   int i;
 
-  frame = arg1 >> 0xC;
+  ticks = STAGE_TICKS(time);
   brightness = 0;
-  if (((*(u8 *)(s + 0x4501C)) == 0) && (frame >= 0x10)) {
-    PlaySoundEffectAlt(s + 0x411c8, 16);
-    PlaySoundIfEnabled((s + 0x411C8), 0x1E7);
-    (*(u8 *)(s + 0x4501C)) = 1U;
+  if ((stage->musicStarted == 0) && (ticks >= 16)) {
+    StopSoundEffect(stage->play.music, 16);
+    PlaySoundIfEnabled(stage->play.music, ASHLEY_MUSIC_SESSION);
+    stage->musicStarted = 1U;
   }
-  if (((*(u8 *)(s + 0x46068)) == 0) && (frame >= 0x88)) {
-    PlaySoundEffect(s + 0x46060, 294);
-    (*(u8 *)(s + 0x46068)) = 1U;
+  if ((stage->soundPlayed == 0) && (ticks >= 136)) {
+    PlaySoundEffect(stage->sound, ASHLEY_SOUND_SESSION);
+    stage->soundPlayed = 1U;
   }
-  phase = (*(int *)(s + 0x45018));
+  phase = stage->sessionIntroPhase;
   switch (phase) {
-  case 0:
-    brightness = (0 - frame) * 2;
-    if (frame >= 8) {
-      (*(int *)(s + 0x45018)) = 1;
+  case ASHLEY_SESSION_FADE:
+    brightness = (0 - ticks) * 2;
+    if (ticks >= 8) {
+      stage->sessionIntroPhase = ASHLEY_SESSION_CLOSE;
       i = 0;
       do {
-        SetControlVisibility((void *)((i * 0x170) + (s + 0x44314)), 0);
+        SetControlVisibility(&stage->extras[i], 0);
         i += 1;
       } while (i < 4);
-      SetControlVisibility(s + 0x44E94, 0);
-      SetControlVisibility(s + 0x44D24, 0);
-      LoadTwoResources(target_021f03f4);
-      LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes,
-                      target_021f0420, 0);
-      LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x28)) + gPalettes,
-                      target_021f0420, 0);
-      QueueObjCharFile(gOamSystem, 0x10, target_021f0430, 0, 1U);
-      QueueObjCharFile(gOamSystem, 0x20, target_021f0430, 0, 1U);
-      SetSpriteAnimationIndex(s + 0x45288, 0x10);
-      (*(short *)(s + 0x451D4)) = 0x57;
-      (*(short *)(s + 0x451D6)) = 0x37;
-      SetControlVisibility(s + 0x451C0, 1);
-      SetSpriteAnimationIndex(s + 0x453F8, 0xF);
-      (*(short *)(s + 0x45344)) = 0x6C;
-      (*(short *)(s + 0x45346)) = 0x94;
-      SetControlVisibility(s + 0x45330, 1);
-      SetSpriteAnimationIndex(s + 0x45568, 0xE);
+      SetControlVisibility(&stage->red, 0);
+      SetControlVisibility(&stage->ashleyHead, 0);
+      SetRomDirectory(gAshleyFolder);
+      LoadPaletteFile(STAGE_PALETTE(TARGET_MAIN_OBJ), gAshleyDemoPaletteFile, 0);
+      LoadPaletteFile(STAGE_PALETTE(TARGET_SUB_OBJ), gAshleyDemoPaletteFile, 0);
+      QueueObjCharFile(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyDemoTilesFile, 0, 1U);
+      QueueObjCharFile(&gOamSystem, GRAPHICS_SUB_ENGINE, gAshleyDemoTilesFile, 0, 1U);
+      SetSpriteAnimationIndex(stage->demoAshley.image, ASHLEY_DEMO_DRESS_COLOR);
+      stage->demoAshley.x = 87;
+      stage->demoAshley.y = 55;
+      SetControlVisibility(&stage->demoAshley, 1);
+      SetSpriteAnimationIndex(stage->demoAshleyHead.image, ASHLEY_DEMO_HEAD_COLOR);
+      stage->demoAshleyHead.x = 108;
+      stage->demoAshleyHead.y = 148;
+      SetControlVisibility(&stage->demoAshleyHead, 1);
+      SetSpriteAnimationIndex(stage->demoAshleyEyes.image, ASHLEY_DEMO_EYE_COLOR);
       {
-        short *pos = (short *)(s + 283828);
-        pos[0] = 64;
-        pos[1] = 147;
+        short *place = &stage->demoAshleyEyes.x;
+        place[0] = 64;
+        place[1] = 147;
       }
-      SetControlVisibility(s + 0x454A0, 1);
-      SetSpriteAnimationIndex(s + 0x456D8, 0xD);
-      ((EndingPosition *)(s + 284196))->x = 207;
-      ((EndingPosition *)(s + 284196))->y = 117;
-      SetControlVisibility(s + 0x45610, 1);
-      (*(int *)(gScreens + 0x68)) = 0;
-      (*(int *)(gScreens + 0x190)) = 0;
-      ApplyStageBackgroundCue(s, 0, target_021ee0b0, 2);
-      ApplySceneLayerStep_021edde4(s, 0, target_021ee854, 0x11);
+      SetControlVisibility(&stage->demoAshleyEyes, 1);
+      SetSpriteAnimationIndex(stage->demoRed.image, ASHLEY_DEMO_RED_COLOR);
+      ((AshleyPlace *)&stage->demoRed.x)->x = 207;
+      ((AshleyPlace *)&stage->demoRed.x)->y = 117;
+      SetControlVisibility(&stage->demoRed, 1);
+      STAGE_BOTTOM.priority[1] = 0;
+      STAGE_TOP.priority[1] = 0;
+      ShowAshleyDemoStep(stage, 0, gAshleySessionScenery, ASHLEY_SESSION_STEPS);
+      ShowAshleyWipeStep(stage, 0, gAshleySessionWipe, ASHLEY_SESSION_WIPE_STEPS);
     }
     break;
-  case 1:
-    if (frame > 0x15E) {
-      brightness = 0 - ((frame - 0x15E) * 2);
-    } else if (frame <= 0x11) {
-      brightness = ((frame - 9) * 2) - 0x10;
+  case ASHLEY_SESSION_CLOSE:
+    if (ticks > CLOSE_FADE_OUT) {
+      brightness = 0 - ((ticks - CLOSE_FADE_OUT) * 2);
+    } else if (ticks <= 17) {
+      brightness = ((ticks - 9) * 2) + STAGE_BLACK;
     } else {
       brightness = 0;
     }
-    ApplyStageBackgroundCue(s, frame - 0x10, target_021ee0b0, 2);
-    elapsed = frame - 0x10;
-    if (elapsed <= 0x78) {
-      ApplySceneLayerStep_021edde4(s, elapsed, target_021ee854, 0x11);
+    ShowAshleyDemoStep(stage, ticks - CLOSE_START, gAshleySessionScenery, ASHLEY_SESSION_STEPS);
+    elapsed = ticks - CLOSE_START;
+    if (elapsed <= 120) {
+      ShowAshleyWipeStep(stage, elapsed, gAshleySessionWipe, ASHLEY_SESSION_WIPE_STEPS);
     } else {
 
-      ApplySceneTileLayerStep(s, frame % 64, target_021ee264, 8);
+      ShowAshleyFilmNoiseStep(stage, ticks % ASHLEY_NOISE_TICKS, gAshleyFilmNoise,
+                              ASHLEY_NOISE_STEPS);
     }
-    if (frame > 0x112) {
-      SetAnimationIfChanged(s + 0x456D8, 0xC);
-    } else if (frame > 0xD1) {
-      SetAnimationIfChanged(s + 0x45288, 0xA);
-      SetAnimationIfChanged(s + 0x453F8, 8);
-    } else if (frame > 0x81) {
-      SetSpriteAnimationIndex(s + 0x45288, 9);
-      SetSpriteAnimationIndex(s + 0x453F8, 7);
-      SetControlVisibility(s + 0x454A0, 0);
-      SetSpriteAnimationIndex(s + 0x456D8, 0xB);
+    if (ticks > 274) {
+      SetAnimationIfChanged(stage->demoRed.image, ASHLEY_DEMO_RED_TALKS);
+    } else if (ticks > 209) {
+      SetAnimationIfChanged(stage->demoAshley.image, ASHLEY_DEMO_DRESS_STEP);
+      SetAnimationIfChanged(stage->demoAshleyHead.image, ASHLEY_DEMO_HEAD_BOWED);
+    } else if (ticks > 129) {
+      SetSpriteAnimationIndex(stage->demoAshley.image, ASHLEY_DEMO_DRESS);
+      SetSpriteAnimationIndex(stage->demoAshleyHead.image, ASHLEY_DEMO_HEAD);
+      SetControlVisibility(&stage->demoAshleyEyes, 0);
+      SetSpriteAnimationIndex(stage->demoRed.image, ASHLEY_DEMO_RED);
     }
-    if (frame >= 0x166) {
-      SetControlVisibility(s + 0x451C0, 0);
-      SetControlVisibility(s + 0x45330, 0);
-      SetControlVisibility(s + 0x45610, 0);
-      LoadPaletteFromBuffer((void *)((0xC * GetSpriteShapeSizeIndex(0x18)) + gPalettes),
-                      target_021f0d50, 0);
-      QueueObjCharData(gOamSystem, 0x10, target_02215d3c, 0, 1U);
-      (*(short *)(s + 0x44EA8)) = 0xB1;
-      (*(short *)(s + 0x44EAA)) = 0x89;
-      SetSpriteAnimationIndex(s + 0x44F5C, 0xA);
-      SetControlVisibility(s + 0x44E94, 1);
-      (*(int *)(s + 0x45018)) = 2;
+    if (ticks >= SESSION_STAGE_START) {
+      SetControlVisibility(&stage->demoAshley, 0);
+      SetControlVisibility(&stage->demoAshleyHead, 0);
+      SetControlVisibility(&stage->demoRed, 0);
+      LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_OBJ), gAshleySpritePalette, 0);
+      QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyMainSpriteTiles, 0, 1U);
+      stage->red.x = ASHLEY_RED_X;
+      stage->red.y = ASHLEY_RED_Y;
+      SetSpriteAnimationIndex(stage->red.image, ASHLEY_MAIN_RED_GREY);
+      SetControlVisibility(&stage->red, 1);
+      stage->sessionIntroPhase = ASHLEY_SESSION_STAGE;
     }
     break;
-  case 2:
-    if (frame < 0x16F) {
-      brightness = ((frame - 0x167) * 2) - 0x10;
+  case ASHLEY_SESSION_STAGE:
+    if (ticks < 367) {
+      brightness = ((ticks - 359) * 2) + STAGE_BLACK;
     } else {
       brightness = 0;
     }
-    ApplySceneLayerStep_021ed7c4(s, 0, target_021ee4c8, 0xC);
-    ApplySceneLayerStep_021ed69c(s, 0, target_021ee708, 0xD);
+    ShowAshleySceneryStep(stage, 0, gAshleyIdleScenery, ASHLEY_IDLE_SCENERY_STEPS);
+    ShowAshleyFigureStep(stage, 0, gAshleyIdleFigure, ASHLEY_IDLE_FIGURE_STEPS);
     break;
   }
   if (brightness > 0) {
     brightness = 0;
   }
-  if (brightness < -0x10) {
-    brightness = -0x10;
+  if (brightness < STAGE_BLACK) {
+    brightness = STAGE_BLACK;
   }
-  (*(int *)(gScreens + 0x118)) = 2;
-  (*(int *)(gScreens + 0x11C)) = 0x16;
-  (*(int *)(gScreens + 0x12C)) = brightness;
-  (*(int *)(gScreens + 0x240)) = 2;
-  (*(int *)(gScreens + 0x244)) = 0x16;
-  (*(int *)(gScreens + 0x254)) = brightness;
-  if (frame >= 0x178) {
+  STAGE_SET_BRIGHTNESS(brightness);
+  if (ticks >= SESSION_INTRO_END) {
     return 1;
   }
   return 0;

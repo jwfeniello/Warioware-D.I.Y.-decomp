@@ -10,7 +10,7 @@
 #define MoveLoneTarget target_021e1c88
 #define GlideLoneTargetToCenter target_021e1fd0
 #define PositionStaffTargetSprites target_021e13f0
-#define GetInputStateByte810 target_020059d8
+#define IsTouchDown target_020059d8
 #define SetControlVisibility target_0200ea20
 #define ShowStaffScore target_021e16f4
 #define AimLoneTargetAtCenter target_021e1f7c
@@ -32,7 +32,7 @@ void MoveLoneTarget(StaffRoll *, int);
 void GlideLoneTargetToCenter(StaffRoll *, int);
 void PositionStaffTargetSprites(StaffRoll *, int, int, int);
 /* Nonzero on the frame the screen is touched, probably. */
-int GetInputStateByte810(void *);
+int IsTouchDown(void *);
 /* The touch position: x, y. */
 u16 *GetTouchPosition(void *);
 void PlaySoundEffect(u8 *, int);
@@ -157,7 +157,7 @@ extern "C" void UpdateStaffTarget(StaffRoll *scene, int i) {
     }
 
     PositionStaffTargetSprites(scene, i, target->x, (short)target->y);
-    if (!GetInputStateByte810(gTouchInput))
+    if (!IsTouchDown(gTouchInput))
         return;
     if (scene->sequence.time > STAFF_TOUCH_TIME)
         return;

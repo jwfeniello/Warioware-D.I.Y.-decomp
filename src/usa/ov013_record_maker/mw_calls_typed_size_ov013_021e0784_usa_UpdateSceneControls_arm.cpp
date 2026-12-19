@@ -3,7 +3,7 @@
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gSaveManagerHigh target_021cad24
 #define ClearMotion target_0200d814
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
@@ -19,7 +19,7 @@ void ClearMotion(u8 *);
  * busy flag, starts the song and shows the playing playhead. */
 extern "C" void StartRecordPlayback(RecordHome *home,
                                                        RecordHomeSprite *button) {
-  ActivateButtonAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
   {
     SceneCallback onPress = gRecordHomeHandlers[HOME_HANDLER_PAUSE];
     onPress.adjust -= SCENE_CALLBACK_ADJUST;

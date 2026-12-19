@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReopenMakerImportSource ov012_021e6e4c_usa_ast
 #define RequestSceneMode target_02002298
@@ -11,11 +10,11 @@ typedef unsigned char u8;
 #define gShopEntryMode target_021a2c60   /* 2: from a creation screen */
 #define gShopEntryBooth target_021a2b94
 #define gShopFreshEntry target_020c0b55  /* 1: start from the default place */
-/* data_021a2b98: the shop's message is 0x50008 + it: "Select the game you
+/* gShopEntryMessage: the shop's message is 0x50008 + it: "Select the game you
  * want to import a background (1) / an object (2) from", "Select the
  * product you want to import a phrase from" (3). */
 #define gShopImportMessage target_021a2b98
-/* data_021a2b67, data_020c0b56, data_021a2b68: shop flags, set for a
+/* gShopEntryHome, data_020c0b56, data_021a2b68: shop flags, set for a
  * phrase (wwdiy/shop.h; probably the music shelves). */
 #define gShopFlag2b67 target_021a2b67
 #define gShopFlag0b56 target_020c0b56

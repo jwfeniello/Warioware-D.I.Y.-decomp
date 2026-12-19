@@ -4,7 +4,7 @@
 #define CountArtBlocks target_02031200
 #define SetControlVisibility target_0200ea20
 #define PlayMotionWithCallback target_0200ee5c
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gSaveManagerHigh target_021cad24
 #define gGraphicsMenuObject target_021a2c64
 #define gGraphicsSelectorObject target_021a2ba4
@@ -12,7 +12,7 @@
 #define PlaySoundEffect target_02005ba4
 #define ShowSelectionPromptMessage target_02038ab8
 #define ShowPromptSingleA target_02038514
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -30,10 +30,10 @@ unsigned short CountArtBlocks(u8 *, int, int); /* tiles used by an animation */
 void PlaySoundEffect(GraphicsSound *, int),
     ShowSelectionPromptMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
     ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
-    ActivateButtonAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
+    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
     StartMotionDelay(void *, int), SetControlVisibility(GraphicsWidget *, int),
     PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
-    MoveWidgetToAbsolutePositionAlt(GraphicsWidgetList *, int, int, int, int);
+    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int);
 }
 
 /* Entries of the callback table. */
@@ -72,7 +72,7 @@ extern "C" void PressCopyAnimationButton(GraphicsObjectMenu *menu,
     ShowPromptSingleA(menu, gNoCallback, cb);
     return;
   }
-  ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
   menu->menuButtons[0].active = 0;
   menu->menuButtons[1].active = 0;
   menu->menuButtons[4].active = 0;
@@ -85,8 +85,8 @@ extern "C" void PressCopyAnimationButton(GraphicsObjectMenu *menu,
   SetControlVisibility(&menu->menuButtons[MENU_BUTTON_CANCEL], 1);
   PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
   PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
-  MoveWidgetToAbsolutePositionAlt(&menu->digitList, 8, 0, 8, 4);
-  MoveWidgetToAbsolutePositionAlt(&menu->animationList, 30, 23, 8, 4);
+  MoveDisplayObjectTo(&menu->digitList, 8, 0, 8, 4);
+  MoveDisplayObjectTo(&menu->animationList, 30, 23, 8, 4);
   {
     MemberCallbackRecord cb = target_02205524[CALLBACK_CONFIRM_COPY];
     cb.encodedThisAdjustment -= 112;

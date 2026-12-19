@@ -12,6 +12,7 @@
 #define DrawNumberAlt target_02037ad4
 #define ShowArtCapacityDigits target_021e87d4
 #define DeleteObjectArt target_02030328
+#define DrawMakerObjectIcons target_021e7318
 #define RefreshMakerArtButtons target_021e8460
 #define LayoutMakerAnimationPreviews target_021e896c
 #define gSaveWriteRecord target_021cb850
@@ -31,7 +32,7 @@ int CountArtBlocks(u8 *, int, int);
 void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
     DrawNumberAlt(u8 *, int, int, int, int, int),
     DrawNumber(u8 *, int, int, int, int, int), ShowArtCapacityDigits(u8 *, int),
-    DeleteObjectArt(u8 *, int), target_021e7318(u8 *), RefreshMakerArtButtons(u8 *),
+    DeleteObjectArt(u8 *, int), DrawMakerObjectIcons(u8 *), RefreshMakerArtButtons(u8 *),
     LayoutMakerAnimationPreviews(u8 *, int, int), SetMotionReverse(u8 *, int);
 }
 
@@ -55,7 +56,7 @@ extern "C" int AnimateEntryCapacityRefund(u8 *scene,
   if (*(int *)(animation + 12) < (needed + 30) * 4096)
     return 0;
   DeleteObjectArt((*owner), gMakerArtItem - 1);
-  target_021e7318(scene);
+  DrawMakerObjectIcons(scene);
   RefreshMakerArtButtons(scene);
   LayoutMakerAnimationPreviews(scene, gMakerArtItem - 1, 0);
   SetMotionReverse(scene + 0xcca4, 0);

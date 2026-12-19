@@ -5,7 +5,7 @@
 #define SetArrangementButtonsEnabled target_021f75bc
 #define DrawPatternThumbnail target_02039a64
 #define GetArrangementBarY target_021f44b0
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gArrangementLayoutX target_0220b5de
 /* NAMES END */
 typedef unsigned char u8;
@@ -14,7 +14,7 @@ extern "C" {
 extern MusicSong *gMusicSong;
 short GetArrangementBarY(ArrangementScene *, int);
 void SetSpriteAnimationIndex(u8 *, short),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, short, short, int, int),
+    MoveDisplayObjectTo(MusicWidget *, short, short, int, int),
     SetArrangementButtonsEnabled(ArrangementScene *, int);
 int DrawPatternThumbnail(ArrangementScene *, MusicPattern *, u8 *, int);
 }
@@ -42,7 +42,7 @@ extern "C" void RefreshArrangementBarImages(ArrangementScene *scene) {
     /* x of the bar of slot count - 1 */
     short x = gArrangementLayoutX[(count + ARRANGE_SLOT_WIDGETS - 1) * ARRANGE_LAYOUT_SHORTS] + 8;
     short y = GetArrangementBarY(scene, count - 1); /* the bar's y */
-    MoveWidgetToAbsolutePositionAlt(&scene->widgets[ARRANGE_END_MARKER], x, y - 9, 0, 4);
+    MoveDisplayObjectTo(&scene->widgets[ARRANGE_END_MARKER], x, y - 9, 0, 4);
     if (scene->mode != ARRANGE_PLAYING)
       SetArrangementButtonsEnabled(scene, 1);
   } else if (scene->mode != ARRANGE_PLAYING)

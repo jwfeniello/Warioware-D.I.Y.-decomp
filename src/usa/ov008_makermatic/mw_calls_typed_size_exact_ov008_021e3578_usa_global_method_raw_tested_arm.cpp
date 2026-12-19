@@ -3,7 +3,8 @@
 #define gSaveManager target_021a2d24
 #define gBackupDevice target_0219f920
 #define IsCreationFromThisSave target_0202878c
-#define IsValidArchiveHeader target_0202da58
+#define IsCreationHeaderValid target_0202da58
+#define gSaveOwnerMac target_021a2d7a
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" s32 IsCreationFromThisSave(...);
-extern "C" s32 IsValidArchiveHeader(...);
+extern "C" s32 IsCreationHeaderValid(...);
 
 /* gSaveManager.record (wwdiy/save.h): saveId and createdDay. */
 struct Global_021a2d24 {
@@ -28,7 +29,7 @@ extern "C" Global_021a2d24 gSaveManager;
 struct Object_021a2d7a {
     void method_020956d8(s32, s32);
 };
-extern "C" Object_021a2d7a target_021a2d7a;
+extern "C" Object_021a2d7a gSaveOwnerMac;
 /* CallIfEnabled (0x020075e0) on gBackupDevice: reads the console's 16-byte
  * id (CreationHeader.deviceId). */
 struct Object_0219f920 {
@@ -87,7 +88,7 @@ extern "C" void AdoptMakerSlotCreations(MakerMaticSlots *scene)
 {
     for (int i = 0; i < 2; i++) {
         SlotCreation *creation = &scene->slots[i];
-        if (IsValidArchiveHeader(creation) == 0) {
+        if (IsCreationHeaderValid(creation) == 0) {
             continue;
         }
         int reset = 0;
@@ -141,7 +142,7 @@ extern "C" void AdoptMakerSlotCreations(MakerMaticSlots *scene)
             creation->state = 0;
         }
         creation->state = 0;
-        target_021a2d7a.method_020956d8((s32)creation->authorMac, 6);
+        gSaveOwnerMac.method_020956d8((s32)creation->authorMac, 6);
         creation->authorCreatedDay = gSaveManager.w54;
         creation->authorSaveId = gSaveManager.w50;
         gBackupDevice.method_020075e0((s32)creation->deviceId);

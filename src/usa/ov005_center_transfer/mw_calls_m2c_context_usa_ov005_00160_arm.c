@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetFlagAndRefresh_021e8480 ov005_021e8480_usa_context
 #define DispatchTransferMenuMessage ov005_021e8714_usa_context

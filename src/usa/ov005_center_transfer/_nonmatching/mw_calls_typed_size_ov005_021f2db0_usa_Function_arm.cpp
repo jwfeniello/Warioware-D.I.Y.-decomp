@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define GetTransferContext_020263b8 target_020263b8
-#define Transfer_Call020222e8 target_02026704
+#define Transfer_HasPendingNetworkFlags target_02026704
 #define IsTransferPromptFinished target_02203400
 #define Transfer_GetByte31E4 target_020266f4
 #define StartTransferPayloadLoadAlt target_02203508
@@ -13,10 +13,10 @@
 #define LoadTransferColumnTiles target_021f0bf0
 #define ValidateAndLoadTransferRecords target_021f01d0
 #define IsTransferWidgetInactive target_02202b90
-#define Transfer_Call02022294 target_020266e4
+#define Transfer_RequestOperationBEnabled target_020266e4
 #define Transfer_GetByte31E7 target_02026714
 #define SetTransferFlag314B target_02026724
-#define Transfer_Call02026748 target_02026738
+#define Transfer_SetPendingRequest target_02026738
 #define SetTransferRequest16C target_020267b0
 /* NAMES END */
 typedef unsigned char u8;
@@ -26,7 +26,7 @@ typedef int s32;
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
 extern "C" int GetTransferContext_020263b8(void);
-extern "C" int Transfer_Call020222e8(int);
+extern "C" int Transfer_HasPendingNetworkFlags(int);
 extern "C" int IsTransferPromptFinished(void *);
 extern "C" int Transfer_GetByte31E4(int);
 extern "C" void StartTransferPayloadLoadAlt(void *, void *, int, int);
@@ -40,16 +40,16 @@ extern "C" void LoadTransferColumnTiles(void *);
 extern "C" void ValidateAndLoadTransferRecords(void *, int, int, u8 *, u8 *, u8 *, int, int,
                                 int);
 extern "C" int IsTransferWidgetInactive(void *);
-extern "C" int Transfer_Call02022294(int, int);
+extern "C" int Transfer_RequestOperationBEnabled(int, int);
 extern "C" int Transfer_GetByte31E7(int);
 extern "C" void SetTransferFlag314B(int);
-extern "C" void Transfer_Call02026748(int, u8 *, u8 *, u8 *);
+extern "C" void Transfer_SetPendingRequest(int, u8 *, u8 *, u8 *);
 extern "C" void SetTransferRequest16C(int, u8 *, u8 *, int);
 extern "C" u8 *target_021a2b90;
 
 extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
   int h = GetTransferContext_020263b8();
-  if (Transfer_Call020222e8(h) != 0)
+  if (Transfer_HasPendingNetworkFlags(h) != 0)
     return;
   if (IsTransferPromptFinished(self) != 0)
     return;
@@ -158,7 +158,7 @@ extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
     return;
   if (flag != 0)
     return;
-  if (Transfer_Call02022294(GetTransferContext_020263b8(), 1) == 0)
+  if (Transfer_RequestOperationBEnabled(GetTransferContext_020263b8(), 1) == 0)
     return;
   if (Transfer_GetByte31E7(h) != 0) {
     SetTransferFlag314B(h);
@@ -190,7 +190,7 @@ extern "C" void ov005_021f2db0_usa_Function(u8 *self, int flag) {
   if (size > 0x111f4)
     size = 0;
   if (src != 0 && size != 0) {
-    Transfer_Call02026748(h, src + 0x88, src + 0x93, src + 0x93);
+    Transfer_SetPendingRequest(h, src + 0x88, src + 0x93, src + 0x93);
     SetTransferRequest16C(h, src, dst, size);
     S[0xe2c] = 1;
     S[0xe2d] = 0;

@@ -1,105 +1,114 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define ResetSceneRuntimeFieldsB main_02028350_usa_m2c
-#define ResetSceneRuntimeStateB main_020282ac_usa_m2c
-#define SetSpriteAnimation1 main_0202854c_usa_m2c
-#define CallInitializeSceneRuntime main_02028540_usa_m2c
-#define ResetSceneRuntimeStateA main_0202820c_usa_m2c
-#define ResetSaveDataAndMarkDirty main_0202876c_usa_m2c
-#define ResetSceneRuntimeGlobalsB main_02028198_usa_m2c
-#define gCompanyDoor target_021a2b5c
-#define gShipShowIntro target_020c0b54
+#define ResetCompanyGlobals main_02028350_usa_m2c
+#define ResetMicrogamePlayGlobals main_020282ac_usa_m2c
+#define UpdateBootScene main_0202854c_usa_m2c
+#define StartBootScene main_02028540_usa_m2c
+#define ResetMusicEditorGlobals main_0202820c_usa_m2c
+#define ResetSaveData main_0202876c_usa_m2c
+#define ResetGraphicsEditorGlobals main_02028198_usa_m2c
 #define ReplaceSceneMode target_02002288
-#define InitializeSceneRuntime target_02028050
+#define InitSceneGlobals target_02028050
 #define InitSaveDataAndClear target_0202874c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/scene_globals.h"
+#include "wwdiy/save.h"
 
- ReplaceSceneMode();
- InitializeSceneRuntime();
- InitSaveDataAndClear();
-extern M2C_UNK gShipShowIntro;
-extern M2C_UNK gCompanyDoor;
-extern M2C_UNK target_021a4d24;
+void ReplaceSceneMode();
+void InitSceneGlobals();
+void InitSaveDataAndClear();
+extern int gSaveRecord2000;
+/* Declared as words: with the struct types the stores come out in another
+ * order. */
+extern int gSceneGlobals, gSceneGlobalDefaults;
+#define GLOBALS ((SceneGlobals *)&gSceneGlobals)
+#define DEFAULTS ((SceneGlobalDefaults *)&gSceneGlobalDefaults)
 
-void ResetSceneRuntimeFieldsB(void) {
-    M2C_FIELD(&gCompanyDoor, s8 *, 1) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 0x16) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 0) = 0;
-    M2C_FIELD(&gShipShowIntro, s16 *, 6) = -1;
-    M2C_FIELD(&gCompanyDoor, s16 *, 0x22) = 0;
-    M2C_FIELD(&gCompanyDoor, s16 *, 0x1E) = 0;
-    M2C_FIELD(&gCompanyDoor, s16 *, 0x20) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 0x17) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 0x15) = 0;
-    M2C_FIELD(&gCompanyDoor, s16 *, 0x1A) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 0x11) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 8) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 0x13) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 0x10) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 5) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 0xD) = 0;
+/* The start values of the company's globals (ov004). */
+void ResetCompanyGlobals(void) {
+    GLOBALS->companyRoom = 0;
+    GLOBALS->unknown16 = 0;
+    GLOBALS->companyDoor = 0;
+    DEFAULTS->companyJob = -1;
+    GLOBALS->companyJobTop = 0;
+    GLOBALS->companyStep = 0;
+    GLOBALS->companyStepTop = 0;
+    GLOBALS->companyLessonKind = 0;
+    GLOBALS->companyLesson = 0;
+    GLOBALS->companyEntry = 0;
+    GLOBALS->unknown11 = 0;
+    GLOBALS->unknown08 = 0;
+    GLOBALS->unknown13 = 0;
+    GLOBALS->unknown10 = 0;
+    GLOBALS->unknown05 = 0;
+    GLOBALS->unknown0D = 0;
 }
 
-void ResetSceneRuntimeStateB(void) {
-    M2C_FIELD(&gCompanyDoor, s32 *, 0xDC) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0xE8) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0xF8) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x110) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x114) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x11C) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x124) = 0;
-    M2C_FIELD(&gShipShowIntro, s32 *, 0x1C) = 0x78;
-    M2C_FIELD(&gShipShowIntro, s32 *, 0x20) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x150) = 0;
+/* The start values of the globals of microgame play (ov020). */
+void ResetMicrogamePlayGlobals(void) {
+    GLOBALS->playMode = 0;
+    GLOBALS->playMaxLives = 0;
+    GLOBALS->playGame = 0;
+    GLOBALS->playHighScores = 0;
+    GLOBALS->playHighScoreCount = 0;
+    GLOBALS->playSet = 0;
+    GLOBALS->playRoundRule = 0;
+    DEFAULTS->playTempo = 120;
+    DEFAULTS->playList = 0;
+    GLOBALS->playListLength = 0;
 }
 
-void SetSpriteAnimation1(void *arg0) {
-    ReplaceSceneMode(M2C_FIELD(arg0, s32 *, 0x10), 1);
+#define SCENE_MODE_TITLE 1                 /* enum SceneMode of wwdiy/scene_manager.h */
+/* The scene manager of a scene (SceneBase.manager). */
+#define SCENE_MANAGER(scene) (((int *)(scene))[4])
+
+/* CBoot's frame update: the boot scene only goes on to the title screen. */
+void UpdateBootScene(void *scene) {
+    ReplaceSceneMode(SCENE_MANAGER(scene), SCENE_MODE_TITLE);
 }
 
-void CallInitializeSceneRuntime(void) {
-    InitializeSceneRuntime();
+/* CBoot's start function. */
+void StartBootScene(void) {
+    InitSceneGlobals();
 }
 
-void ResetSceneRuntimeStateA(void) {
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x8C) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0xF4) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0xF0) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0xEC) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x50) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0xE4) = 0;
-    M2C_FIELD(&gShipShowIntro, s32 *, 0xC) = -1;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x88) = 0;
-    M2C_FIELD(&gShipShowIntro, s8 *, 3) = 1;
+/* The start values of the globals of the song editor for games (ov018). */
+void ResetMusicEditorGlobals(void) {
+    GLOBALS->unknown8C = 0;
+    GLOBALS->musicEditSong = 0;
+    GLOBALS->unknownF0 = 0;
+    GLOBALS->musicEditTrack = 0;
+    GLOBALS->musicEditPatternIndex = 0;
+    GLOBALS->unknownE4 = 0;
+    DEFAULTS->unknown0C = -1;
+    GLOBALS->unknown88 = 0;
+    DEFAULTS->unknown03 = 1;
 }
 
-void ResetSaveDataAndMarkDirty(void) {
+/* SaveRecord.progressFlags[i] (0x2b1c + i), reached through gSaveRecord2000. */
+#define PROGRESS_FLAG(i) (((signed char *)&gSaveRecord2000)[0xB1C + (i)])
+
+/* Makes a new save record and sets two of its progress flags; their meaning
+ * is not known. */
+void ResetSaveData(void) {
     InitSaveDataAndClear();
-    M2C_FIELD(&target_021a4d24, s8 *, 0xB1C) = 1;
-    M2C_FIELD(&target_021a4d24, s8 *, 0xB20) = 1;
+    PROGRESS_FLAG(0) = 1;
+    PROGRESS_FLAG(4) = 1;
 }
 
-void ResetSceneRuntimeGlobalsB(void) {
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x138) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x70) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x130) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x12C) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x68) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x30) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x128) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x64) = 0;
-    M2C_FIELD(&gCompanyDoor, s8 *, 7) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x60) = 0;
-    M2C_FIELD(&gShipShowIntro, s32 *, 0x18) = 0;
-    M2C_FIELD(&gShipShowIntro, s16 *, 8) = 1;
-    M2C_FIELD(&gCompanyDoor, s16 *, 0x1C) = 0;
-    M2C_FIELD(&gCompanyDoor, s32 *, 0x58) = 0;
+/* The start values of the graphics editor's globals (ov017). */
+void ResetGraphicsEditorGlobals(void) {
+    GLOBALS->graphicsEditTarget = 0;
+    GLOBALS->graphicsEditObject = 0;
+    GLOBALS->graphicsEditAnimation = 0;
+    GLOBALS->graphicsEditFrame = 0;
+    GLOBALS->graphicsPartX = 0;
+    GLOBALS->graphicsPartY = 0;
+    GLOBALS->graphicsPartWidth = 0;
+    GLOBALS->graphicsPartHeight = 0;
+    GLOBALS->unknown07 = 0;
+    GLOBALS->unknown60 = 0;
+    DEFAULTS->unknown18 = 0;
+    DEFAULTS->graphicsLastTool = 1;
+    GLOBALS->graphicsEditColor = 0;
+    GLOBALS->graphicsColorPage = 0;
 }
-

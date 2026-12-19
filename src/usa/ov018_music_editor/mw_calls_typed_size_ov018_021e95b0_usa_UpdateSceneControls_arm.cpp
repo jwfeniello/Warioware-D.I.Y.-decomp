@@ -8,6 +8,7 @@
 #define SaveRedoPattern target_021e97b8
 #define RestoreRedoPattern target_021e97f8
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshPatternOverview target_021eac94
 #define SetMusicSettingSpriteFrame107 target_021eae58
 #define SetMusicSettingSpriteFrame10C target_021eaeac
 /* NAMES END */
@@ -23,7 +24,7 @@ void RestoreUndoPattern(NoteEditor *);
 void SaveRedoPattern(NoteEditor *);
 void RestoreRedoPattern(NoteEditor *);
 void RefreshScoreNoteSprites(NoteEditor *);
-void target_021eac94(NoteEditor *);
+void RefreshPatternOverview(NoteEditor *);
 void SetMusicSettingSpriteFrame107(NoteEditor *, int);
 void SetMusicSettingSpriteFrame10C(NoteEditor *, int);
 }
@@ -54,7 +55,7 @@ extern "C" void HandleNoteEditorUndoButton(NoteEditor *editor, MusicWidget *butt
   CopySoundTrackIcon(&editor->picker, &editor->widgets314C[3]);
   UploadDrumPreviewTiles(&editor->picker);
   RefreshScoreNoteSprites(editor);
-  target_021eac94(editor);
+  RefreshPatternOverview(editor);
   SetMusicSettingSpriteFrame107(editor, 0);
   SetMusicSettingSpriteFrame10C(editor, 0);
   PlaySoundEffect(&editor->soundEffects, (editor->undone != 0 ? SOUND_UNDO : SOUND_REDO));

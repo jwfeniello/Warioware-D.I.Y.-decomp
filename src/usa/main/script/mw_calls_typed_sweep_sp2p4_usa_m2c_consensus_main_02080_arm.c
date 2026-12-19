@@ -1,81 +1,79 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DestructSceneObjects main_0204d598_usa_m2c_consensus_sweep_sp2p4_byte
-#define DeletingDestructSceneObjects main_0204d67c_usa_m2c_consensus_sweep_sp2p4_byte
-#define DestructWidget_02012898 target_02012898
+#define DestructEventScene main_0204d598_usa_m2c_consensus_sweep_sp2p4_byte
+#define DeleteEventScene main_0204d67c_usa_m2c_consensus_sweep_sp2p4_byte
+#define DestructSprite target_02012898
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
-#define DestroySceneObject target_02045da8
-#define DestructTextPanel target_02046c20
+#define DestructMask target_02045da8
+#define DestructEventProc target_02046c20
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
-#define DestructWidget_0203a420 target_0203a420
+#define DestructSavingWindow target_0203a420
 #define DestructTilemap target_02008c44
 #define DestructSceneBase target_0203553c
-#define DoNothing_0204d470 target_0204d470
-#define ShutdownSceneResources_0204e794 target_0204e794
+#define DestructEventObject target_0204d470
+#define UnloadEventScene target_0204e794
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/event_script.h"
 
-M2C_UNK ** DestructDisplayContainer(M2C_UNK **);
-M2C_UNK ** DestroySceneObject(M2C_UNK **);
-M2C_UNK ** DestructTextPanel(M2C_UNK **);
-extern M2C_UNK target_020c295c;
-extern M2C_UNK target_020c2afc;
-extern M2C_UNK target_020c2b5c;
-extern M2C_UNK target_020c2bcc;
-s32 DestroySoundHandle(void *);
-s32 DestroyMemberAt20(void *);
-s32 DestructWidget_02012898(void *);
-s32 DestructWidget_0203a420(void *);
-void * DestructTilemap(void *);
-void * DestructSceneBase(void *, void *);
+/* Types of the destructors as the retail compiler saw them. */
+int *DestructDisplayContainer(void *);
+int *DestructMask(void *);
+int *DestructEventProc(void *);
+extern int target_020c295c;        /* the vtables of CEvent's base classes */
+extern int target_020c2afc;        /* CEvent's vtables: the scene, */
+extern int target_020c2b5c;        /* its control (base class at 0x38) */
+extern int target_020c2bcc;        /* and its virtual base Task */
+int DestroySoundHandle(void *);
+int DestroyMemberAt20(void *);
+int DestructSprite(void *);
+int DestructSavingWindow(void *);
+void *DestructTilemap(void *);
+void *DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void DoNothing_0204d470(void);
-void ShutdownSceneResources_0204e794(void *);
-void DestroyArray(void *, s32, s32, void *);
+void DestructEventObject(void);     /* CEventObj's destructor */
+void UnloadEventScene(EventScene *);
+void DestroyArray(void *, int count, int size, void *destructor);
 
-void * DestructSceneObjects(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c2afc;
-    M2C_FIELD(arg0, M2C_UNK **, 0xCA54) = &target_020c2bcc;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_020c2b5c;
-    ShutdownSceneResources_0204e794(arg0);
-    DestroyArray(((void *)arg0) + 0xC060, 0x5B, 0x1C, DoNothing_0204d470);
-    DestructTextPanel(((void *)arg0) + 0xBD50);
-    DestroySoundHandle(((void *)arg0) + 0xBD34);
-    DestroyMemberAt20(((void *)arg0) + 0xBC98);
-    DestroySceneObject(((void *)arg0) + 0xB884);
-    DestructWidget_02012898(((void *)arg0) + 0xB714);
-    DestructWidget_0203a420(((void *)arg0) + 0xB584);
-    DestroyArray(((void *)arg0) + 0x25C4, 0x64, 0x170, DestructWidget_02012898);
-    DestructDisplayContainer(((void *)arg0) + 0x24EC);
-    DestructTilemap(((void *)arg0) + 0x24D8);
-    DestructSceneBase(arg0, &target_020c295c);
-    return arg0;
+/* Destroys the tutorial stage (CEvent): frees what it loaded, then its
+ * members in reverse order of construction and the scene base. */
+void *DestructEventScene(EventScene *scene) {
+    scene->base.vtable = &target_020c2afc;
+    *(void **)scene->task = &target_020c2bcc;
+    scene->base.control.vtable = &target_020c2b5c;
+    UnloadEventScene(scene);
+    DestroyArray(scene->objects, EVENT_OBJECTS, sizeof(EventObject), DestructEventObject);
+    DestructEventProc(&scene->script);
+    DestroySoundHandle(scene->fade.sound);
+    DestroyMemberAt20(scene->fade.motion);
+    DestructMask(&scene->mask);
+    DestructSprite(&scene->hand);
+    DestructSavingWindow(&scene->savingSprite);
+    DestroyArray(scene->sprites, EVENT_SPRITES, sizeof(MenuSprite), DestructSprite);
+    DestructDisplayContainer(&scene->spriteList);
+    DestructTilemap(&scene->promptFrame);
+    DestructSceneBase(scene, &target_020c295c);
+    return scene;
 }
 
-void * DeletingDestructSceneObjects(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &target_020c2afc;
-    M2C_FIELD(arg0, M2C_UNK **, 0xCA54) = &target_020c2bcc;
-    M2C_FIELD(arg0, M2C_UNK **, 0x38) = &target_020c2b5c;
-    ShutdownSceneResources_0204e794(arg0);
-    DestroyArray(((void *)arg0) + 0xC060, 0x5B, 0x1C, DoNothing_0204d470);
-    DestructTextPanel(((void *)arg0) + 0xBD50);
-    DestroySoundHandle(((void *)arg0) + 0xBD34);
-    DestroyMemberAt20(((void *)arg0) + 0xBC98);
-    DestroySceneObject(((void *)arg0) + 0xB884);
-    DestructWidget_02012898(((void *)arg0) + 0xB714);
-    DestructWidget_0203a420(((void *)arg0) + 0xB584);
-    DestroyArray(((void *)arg0) + 0x25C4, 0x64, 0x170, DestructWidget_02012898);
-    DestructDisplayContainer(((void *)arg0) + 0x24EC);
-    DestructTilemap(((void *)arg0) + 0x24D8);
-    DestructSceneBase(arg0, &target_020c295c);
-    OperatorDelete_02002878(arg0);
-    return arg0;
+/* The same, and frees the scene (the deleting destructor). */
+void *DeleteEventScene(EventScene *scene) {
+    scene->base.vtable = &target_020c2afc;
+    *(void **)scene->task = &target_020c2bcc;
+    scene->base.control.vtable = &target_020c2b5c;
+    UnloadEventScene(scene);
+    DestroyArray(scene->objects, EVENT_OBJECTS, sizeof(EventObject), DestructEventObject);
+    DestructEventProc(&scene->script);
+    DestroySoundHandle(scene->fade.sound);
+    DestroyMemberAt20(scene->fade.motion);
+    DestructMask(&scene->mask);
+    DestructSprite(&scene->hand);
+    DestructSavingWindow(&scene->savingSprite);
+    DestroyArray(scene->sprites, EVENT_SPRITES, sizeof(MenuSprite), DestructSprite);
+    DestructDisplayContainer(&scene->spriteList);
+    DestructTilemap(&scene->promptFrame);
+    DestructSceneBase(scene, &target_020c295c);
+    OperatorDelete_02002878(scene);
+    return scene;
 }
-

@@ -6,13 +6,14 @@
 #define GetClampedCanvasY target_021f5d20
 #define gKeyInput target_020c975c
 #define DrawCanvasBrushLine target_02013418
-#define CopyCanvasPixelRegion target_02014d5c
+#define InitCanvasFloodFill target_02014d5c
 #define PlaySoundEffect target_02005ba4
 #define UpdateUndoButton target_021f3434
 #define _s32_div_f target_020b3f68
 #define ClampInt_021e4664 target_021e4664
 #define gGraphicsEditFrame target_021a2c88
 #define gTouchInput target_020c97d8
+#define gPaintScreenCallbacks target_02202600
 #define IsGraphicsEditLocked target_021f5f7c
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define SaveCanvasUndoSnapshot target_021f1a80
@@ -40,7 +41,7 @@ extern "C" {
 extern s32 gGraphicsEditFrame; /* frame being edited */
 extern u8 gTouchInput[]; /* touch history */
 extern u8 gKeyInput[]; /* pad state: u32 keys at 0, valid flag at 0x78 */
-extern u8 target_02202600[]; /* member function pointer table */
+extern u8 gPaintScreenCallbacks[]; /* member function pointer table */
 
 s32 IsGraphicsEditLocked(GraphicsEditor *editor);
 s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
@@ -52,7 +53,7 @@ s32 GetTouchYRelative_021e5dbc(GraphicsCanvasControl *control, s32 idx);
 s32 ClampToImageX(GraphicsEditor *editor, s32 v);
 s32 ClampToImageY(GraphicsEditor *editor, s32 v);
 void DrawCanvasBrushLine(void *p, s32 a, s32 b, s32 c, s32 d, s32 e);
-void CopyCanvasPixelRegion(void *p, s32 a, s32 b, s32 c, s32 d);
+void InitCanvasFloodFill(void *p, s32 a, s32 b, s32 c, s32 d);
 s32 GetCanvasPixel(void *p, s32 a, s32 b);
 void PlaySoundOnce(GraphicsSound *p, s32 v);
 void PlaySoundEffect(GraphicsSound *p, s32 v);
@@ -74,7 +75,7 @@ void OnGraphicsCanvasTouchDown(GraphicsEditor *editor, GraphicsCanvasControl *co
 struct Vec { s32 v[2]; };
 struct Bits { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; };
 /* Word `off` of the member function pointer table. */
-#define TABLE_WORD(off) (*(s32 *)(target_02202600 + (off)))
+#define TABLE_WORD(off) (*(s32 *)(gPaintScreenCallbacks + (off)))
 /* The brush masks 021ffa28/b28/c28/d28, stored as plain numbers: the
  * retail code loads the addresses without relocations. */
 #define BRUSH_MASK(address) ((const u8 *)(address))
@@ -225,7 +226,7 @@ void OnGraphicsCanvasTouchDown(GraphicsEditor *editor, GraphicsCanvasControl *co
                     Vec p;
                     editor->effectRunning = 1;
                     v = GetCanvasClearColor(editor);
-                    CopyCanvasPixelRegion(CURRENT_CANVAS, x, y, v, 0);
+                    InitCanvasFloodFill(CURRENT_CANVAS, x, y, v, 0);
                     p.v[0] = TABLE_WORD(0x2a8);
                     p.v[1] = TABLE_WORD(0x2ac) - 0x70;
                     *(Vec *)&editor->updateCallback = p;
@@ -256,7 +257,7 @@ void OnGraphicsCanvasTouchDown(GraphicsEditor *editor, GraphicsCanvasControl *co
     case 4:
         if (IsCanvasPixelDifferentFromColor(editor, x, y) != 0) {
             editor->effectRunning = 1;
-            CopyCanvasPixelRegion(CURRENT_CANVAS, x, y, 0, 0);
+            InitCanvasFloodFill(CURRENT_CANVAS, x, y, 0, 0);
             Vec p;
             p.v[0] = TABLE_WORD(0x2a0);
             p.v[1] = TABLE_WORD(0x2a4) - 0x70;

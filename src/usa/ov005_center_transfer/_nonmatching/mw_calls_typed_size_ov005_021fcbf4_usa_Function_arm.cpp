@@ -4,7 +4,7 @@
 #define SetControlVisibility target_0200ea20
 #define gSaveManager target_021a2d24
 #define MI_CpuFill8 target_0209561c
-#define ResetTileRowAndPointer target_0202b428
+#define ReserveExtraShelfSlot target_0202b428
 #define ShowTransferModePanelLayout target_021fa784
 #define SetCaseKind target_020422a8
 #define SetUpShelf target_0203f134
@@ -22,7 +22,7 @@ extern u8 target_02204fa0[];
 void MI_CpuFill8(void *, int, int);
 void MemCopyAsm(void *, void *, int);
 int NormalizeTransferMode(int);
-void ResetTileRowAndPointer(void *, int);
+void ReserveExtraShelfSlot(void *, int);
 void ShowTransferModePanelLayout(u8 *, int);
 void SetCaseKind(void *, int);
 void SetControlVisibility(void *, int);
@@ -60,7 +60,7 @@ extern "C" void ov005_021fcbf4_usa_Function(u8 *self, int a, int b, int slot,
                     0x5b00);
   }
   if (a != 0)
-    ResetTileRowAndPointer(gSaveManager, NormalizeTransferMode(slot));
+    ReserveExtraShelfSlot(gSaveManager, NormalizeTransferMode(slot));
   ShowTransferModePanelLayout(self, 0xc);
   SetCaseKind(self + 0x22bdc, NormalizeTransferMode(slot));
   W(0x22b78) = NormalizeTransferMode(slot);

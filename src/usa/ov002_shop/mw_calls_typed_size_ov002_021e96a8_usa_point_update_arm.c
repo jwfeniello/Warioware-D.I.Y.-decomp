@@ -4,7 +4,7 @@
 #define StartStageScoresDelay target_021e65b4
 #define SetControlVisibility target_0200ea20
 #define StartMotionDelay target_0200f274
-#define ResetMenuPanelLayout target_0204263c
+#define HideCase target_0204263c
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -16,7 +16,7 @@ extern u8 gShopSteps[];
 extern s32 gShopSlot;
 void SetControlVisibility(void *, s32);
 void StartMotionDelay(void *, u16);
-void ResetMenuPanelLayout(void *);
+void HideCase(void *);
 void StartStagePlateAnimation(ShopScene *, s32);
 void StartStageScoresDelay(ShopScene *);
 
@@ -42,7 +42,7 @@ void ShowStageDetail(ShopScene *scene) {
                 *(struct Point *)&scene->stageList.done = point;
             }
         }
-        ResetMenuPanelLayout(&scene->stagePlate);
+        HideCase(&scene->stagePlate);
         SetControlVisibility(&scene->scoreList, 0);
         return;
     }

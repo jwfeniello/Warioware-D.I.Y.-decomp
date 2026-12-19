@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructFactoryScene ov006_021de4e0_usa_m2c_sweep_sp2p4_byte
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define ConstructArrayElements target_020b5f70
 #define ConstructSpriteB target_02011758
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructTilemap target_02008c18
 #define ConstructImageBuffer target_01ff81c4
 #define ConstructTask target_0200138c
@@ -12,7 +11,7 @@
 #define ConstructDisplayFade target_02011f90
 #define ConstructWaveChannel target_020184f8
 #define ConstructSceneBase target_02035084
-#define ConstructPromptSprite target_02039e10
+#define ConstructSavingWindow target_02039e10
 #define ConstructKeyboard target_0203a888
 /* NAMES END */
 #include "wwdiy/factory_settings.h"
@@ -22,15 +21,15 @@
  ConstructTask();
  ConstructTilemap();
  ConstructDisplayObjectB();
- ConstructMenuControlBaseB();
+ ConstructDisplayContainerB();
  ConstructDisplayFade();
  ConstructWaveChannel();
  ConstructSceneBase();
- ConstructPromptSprite();
+ ConstructSavingWindow();
  ConstructKeyboard();
  ConstructArrayElements();
 extern int ConstructSpriteB;
-extern int DestructWidget_02012898;
+extern int DestructSprite;
 /* data_ov006_021e18e4: the vtables the base class constructor and
  * destructor get (a table of seven); 021e1bb8 the scene's vtable,
  * 021e1c18 the control's (at 0x38), 021e1c88 the resource handle's. */
@@ -52,29 +51,29 @@ FactoryScene *ConstructFactoryScene(FactoryScene *scene) {
     ConstructImageBuffer(&scene->windowImage);
     ConstructTilemap(scene->windowFrames[0]);
     ConstructTilemap(scene->windowFrames[1]);
-    ConstructMenuControlBaseB(&scene->menuList);
-    ConstructArrayElements(scene->menuItems, 7, sizeof(FactorySprite), &ConstructSpriteB, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->brandList);
-    ConstructArrayElements(scene->brandSprites, 6, sizeof(FactorySprite), &ConstructSpriteB, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->soundList);
-    ConstructArrayElements(scene->soundOptions, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->micList);
-    ConstructArrayElements(&scene->micMeter, 1, sizeof(FactorySprite), &ConstructSpriteB, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->eraseList);
-    ConstructArrayElements(scene->eraseSprites, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->buttonList);
-    ConstructArrayElements(scene->buttons, 4, sizeof(FactorySprite), &ConstructSpriteB, &DestructWidget_02012898);
-    ConstructMenuControlBaseB(&scene->titleList);
-    ConstructArrayElements(scene->titleSprites, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructWidget_02012898);
+    ConstructDisplayContainerB(&scene->menuList);
+    ConstructArrayElements(scene->menuItems, 7, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&scene->brandList);
+    ConstructArrayElements(scene->brandSprites, 6, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&scene->soundList);
+    ConstructArrayElements(scene->soundOptions, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&scene->micList);
+    ConstructArrayElements(&scene->micMeter, 1, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&scene->eraseList);
+    ConstructArrayElements(scene->eraseSprites, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&scene->buttonList);
+    ConstructArrayElements(scene->buttons, 4, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&scene->titleList);
+    ConstructArrayElements(scene->titleSprites, 3, sizeof(FactorySprite), &ConstructSpriteB, &DestructSprite);
     ConstructDisplayObjectB(&scene->widget51E0);
-    ConstructPromptSprite(&scene->promptSprite);
+    ConstructSavingWindow(&scene->promptSprite);
     ConstructDisplayFade(&scene->fade);
     ConstructKeyboard(&scene->keyboard);
     ConstructWaveChannel(&scene->micInput);
     scene->sprites.files[0] = 0;
     scene->sprites.files[1] = 0;
-    scene->sprites.palette = 0;
-    scene->sprites.characters = 0;
+    scene->sprites.cells = 0;
+    scene->sprites.animations = 0;
     scene->menuItem = 0;
     scene->eraseConfirmed = 0;
     return scene;

@@ -5,7 +5,7 @@
 #define gMusicEditTrack target_021a2c48
 #define SetWidgetTextFromTable target_02037c78
 #define RefreshTrackVolumeSprite target_021eb2a8
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define PlaySoundEffect target_02005ba4
 /* NAMES END */
 typedef unsigned char u8;
@@ -17,7 +17,7 @@ extern int gMusicEditPatternIndex, gMusicEditTrack;
 }
 extern "C" {
 void SetWidgetTextFromTable(NoteEditor *, MusicWidget *, int), RefreshTrackVolumeSprite(NoteEditor *),
-    MoveWidgetToAbsolutePositionAlt(MusicWidget *, int, int, int, int), PlaySoundEffect(MusicSound *, int);
+    MoveDisplayObjectTo(MusicWidget *, int, int, int, int), PlaySoundEffect(MusicSound *, int);
 }
 
 #define SOUND_OPTION 14
@@ -39,6 +39,6 @@ extern "C" void SelectVolumePickerOption(NoteEditor *editor, MusicWidget *button
 
   SetWidgetTextFromTable(editor, button, 0);
   RefreshTrackVolumeSprite(editor);
-  MoveWidgetToAbsolutePositionAlt(&editor->volumePicker[7], button->x, button->y, 8, 4);
+  MoveDisplayObjectTo(&editor->volumePicker[7], button->x, button->y, 8, 4);
   PlaySoundEffect(&editor->soundEffects, SOUND_OPTION);
 }

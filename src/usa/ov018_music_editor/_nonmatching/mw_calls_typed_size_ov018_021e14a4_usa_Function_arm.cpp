@@ -1,4 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateNoteEditorFrame ov018_021e14a4_usa_Function
 #define gMusicEditTrack target_021a2c48
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
@@ -19,7 +20,7 @@
 #define StartAnimatedSoundNotes target_021ec0dc
 #define FillCanvas target_01ff8398
 #define DrawDashedCanvasRectangle target_02013820
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define ConfigureScoreWindow target_021ea214
 #define ScrollScorePageRight target_021e9080
 #define ScrollScorePageLeft target_021e919c
@@ -34,6 +35,7 @@
 #define GetSampledValueByte target_02018490
 #define RandomRangeInclusive_01ff80b4 target_01ff80b4
 #define RefreshScoreNoteSprites target_021ea7ec
+#define RefreshPatternOverview target_021eac94
 #define PlayMelodicTrackNote target_021eb994
 #define PlayDrumTrackNote target_021ebb68
 #define StopSoundHandle_02005be0 target_02005be0
@@ -41,7 +43,7 @@
 #define DrawNextMessageGlyph target_02039198
 #define UpdatePromptPaletteCycle target_020378f8
 #define ResetEditorIdleTimer target_02039d3c
-#define DecrementCounter_02039d1c target_02039d1c
+#define CountDownIdleTimer target_02039d1c
 #define IncrementCounter target_02039d4c
 #define gLid target_021a2b3c
 #define gEditLock target_021a2c24
@@ -73,7 +75,7 @@ void StartAnimatedSoundNotes(void *);
 void SetControlVisibility(void *, int);
 void FillCanvas(void *, int);
 void DrawDashedCanvasRectangle(void *, s32, s32, s32, s32, int, int, s32 *);
-void GetSpriteTileOffsetForEngine(void *);
+void QueueTileLayerUpload(void *);
 void ConfigureScoreWindow(void *);
 void PlaySoundEffect(void *, int);
 void ScrollScorePageRight(void *);
@@ -96,7 +98,7 @@ void NNS_SndPlayerSetVolume(void *, int);
 int GetSampledValueByte(void *, int);
 int RandomRangeInclusive_01ff80b4(void *, int, int);
 void RefreshScoreNoteSprites(void *);
-void target_021eac94(void *);
+void RefreshPatternOverview(void *);
 void PlayMelodicTrackNote(void *, int, int, int, int, int);
 void PlayDrumTrackNote(void *, int, int, int, int);
 void StartAnimationSimple(void *, int, int);
@@ -106,7 +108,7 @@ void UpdateMicPitchLevel(void *);
 void DrawNextMessageGlyph(void *);
 void UpdatePromptPaletteCycle(void *, int, s32);
 void ResetEditorIdleTimer(void *);
-int DecrementCounter_02039d1c(void *);
+int CountDownIdleTimer(void *);
 void IncrementCounter(void *, int);
 
 extern u8 gLid[];
@@ -164,7 +166,7 @@ extern u8 gTouchInput[];
  * from the microphone pitch into the current track in mode 3 (or clearing
  * the step), and playing and flashing the notes and rhythm hits of the step.
  * Then runs per-frame helpers and counters. */
-extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
+extern "C" void UpdateNoteEditorFrame(u8 *editor) {
   if ((gLid[5] & 2) && gEditLock != 3 && !(B(0x58) & 0x80) &&
       gMusicEditTrack != 4 && MODE() != 3 && !(B(0x21cf4) & 0x80) && !(B(0x21c2d) & 0x40) &&
       !(B(0x21cf5) & 0x40) && !(B(0x4b8d) & 0x40) && !(B(0x21dbc) & 8)) {
@@ -210,7 +212,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
     FillCanvas(editor + 0x2be78, 0);
     DrawDashedCanvasRectangle(editor + 0x2be78, W(0x2bf00) + W(0x2bf10) + 1, W(0x2bf04) + W(0x2bf14),
                     W(0x2bf08) - 1 + W(0x2bf10), W(0x2bf0c) - 1 + W(0x2bf14), 1, 12, &speed);
-    GetSpriteTileOffsetForEngine(editor + 0x2be6c);
+    QueueTileLayerUpload(editor + 0x2be6c);
     ConfigureScoreWindow(editor);
   }
 
@@ -365,7 +367,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
               EDIT_NOTE(gMusicEditTrack, STEP()) = (u8)MUSIC_NO_NOTE;
             }
             RefreshScoreNoteSprites(editor);
-            target_021eac94(editor);
+            RefreshPatternOverview(editor);
           }
         }
 
@@ -443,7 +445,7 @@ extern "C" void ov018_021e14a4_usa_Function(u8 *editor) {
   if (MODE() == 3) {
     ResetEditorIdleTimer(editor);
   }
-  if (target_021a2c4c != 0 && DecrementCounter_02039d1c(editor) != 0) {
+  if (target_021a2c4c != 0 && CountDownIdleTimer(editor) != 0) {
     u8 *q = target_021a2c4c;
     if (*(u32 *)(q + 4) < 0x34bc0) {
       *(u32 *)(q + 4) = *(u32 *)(q + 4) + 1;

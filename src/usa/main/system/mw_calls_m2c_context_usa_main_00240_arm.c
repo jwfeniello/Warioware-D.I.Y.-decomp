@@ -1,21 +1,20 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define LoadSceneResourceDefault main_02007a58_usa_context
-#define LoadBackgroundDefault main_02007f08_usa_context
+#define LoadPaletteFile main_02007a58_usa_context
+#define LoadPaletteFileForTarget main_02007f08_usa_context
 #define LoadPaletteFileToBuffer target_02007a6c
 #define LoadPaletteFileToTarget target_02007f28
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
+void LoadPaletteFileToBuffer();
+void LoadPaletteFileToTarget();
 
- LoadPaletteFileToBuffer();
- LoadPaletteFileToTarget();
-
-void LoadSceneResourceDefault(s32 arg0, s32 arg1, s32 arg2) {
-    LoadPaletteFileToBuffer((void *) arg0, (s32 *) arg1, arg2, 0, 0U);
+/* Loads a palette file into a palette buffer `offset` bytes from its start,
+ * from a file that is not compressed. */
+void LoadPaletteFile(int palette, int path, int offset) {
+    LoadPaletteFileToBuffer(palette, path, offset, 0, 0);
 }
 
-void LoadBackgroundDefault(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    LoadPaletteFileToTarget((void *) arg0, arg1, (s32 *) arg2, arg3, 0, 0U);
+/* The same for the palette buffer a VRAM target uses (`palettes` is
+ * gPalettes). */
+void LoadPaletteFileForTarget(int palettes, int target, int path, int offset) {
+    LoadPaletteFileToTarget(palettes, target, path, offset, 0, 0);
 }
-

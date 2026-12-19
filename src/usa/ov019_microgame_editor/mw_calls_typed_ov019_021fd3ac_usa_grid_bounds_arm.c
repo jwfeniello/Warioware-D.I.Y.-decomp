@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SnapEditorRegionToGrid ov019_021fd3ac_usa_grid_bounds
 /* NAMES END */

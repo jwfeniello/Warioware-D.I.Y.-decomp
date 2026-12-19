@@ -1,5 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressKeyboardCancel main_0203c024_usa_callback_state
+#define gTypeInfoCDisplayObject target_020c0544
 #define DynamicCast target_020b6384
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PlaySoundEffect target_02005ba4
@@ -9,7 +10,7 @@ typedef unsigned char u8;
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 /* RTTI of CSprite and of the control class the handlers get. */
-extern "C" u8 target_020c0544[], target_020c0588[];
+extern "C" u8 gTypeInfoCDisplayObject[], target_020c0588[];
 extern "C" u8 *DynamicCast(void *, void *, void *, int);
 extern "C" void SetSpriteAnimationIndex(void *, short), PlaySoundEffect(void *, int);
 
@@ -18,7 +19,7 @@ extern "C" void SetSpriteAnimationIndex(void *, short), PlaySoundEffect(void *, 
  * KEYBOARD_SOUND_CANCEL. */
 extern "C" void PressKeyboardCancel(Keyboard *keyboard, u8 *source) {
   if (source)
-    source = DynamicCast(source, target_020c0544, target_020c0588, -1);
+    source = DynamicCast(source, gTypeInfoCDisplayObject, target_020c0588, -1);
   SetSpriteAnimationIndex(((MenuSprite *)source)->image,
                           (short)(keyboard->cancelAnimation + 1));
   keyboard->cancelled = 1;

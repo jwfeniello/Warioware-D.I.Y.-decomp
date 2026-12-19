@@ -1,26 +1,26 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitializeSongGenerator ov018_021f7b48_usa_InitializeSongGenerator
-#define ConstructMenuControlBaseB target_0200feb4
+#define ConstructDisplayContainerB target_0200feb4
 #define gNoCallback target_020bfc00
-#define ConstructMenuControlBase target_0200fe84
+#define ConstructDisplayContainer target_0200fe84
 #define ConstructTilemap target_02008c18
 #define ConstructSpriteB target_02011758
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define ConstructArrayElements target_020b5f70
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
 extern "C" {
 extern u8 target_0220c528[]; /* the panel's vtable */
-void ConstructMenuControlBase(void *), ConstructTilemap(void *),
-    ConstructMenuControlBaseB(void *), ConstructSpriteB(u8 *),
-    DestructWidget_02012898(u8 *);
+void ConstructDisplayContainer(void *), ConstructTilemap(void *),
+    ConstructDisplayContainerB(void *), ConstructSpriteB(u8 *),
+    DestructSprite(u8 *);
 void ConstructArrayElements(void *, int, int, void (*)(u8 *), void (*)(u8 *));
 }
 
 #define CONSTRUCT_WIDGETS(array, count)                                         \
   ConstructArrayElements(array, count, sizeof(MusicWidget), ConstructSpriteB, \
-                         DestructWidget_02012898)
+                         DestructSprite)
 
 /* Constructor of the song generator panel: builds the base control, the
  * tilemap holder, the prompt and the six widget lists with their widgets,
@@ -31,21 +31,21 @@ void ConstructArrayElements(void *, int, int, void (*)(u8 *), void (*)(u8 *));
 extern "C" SongGeneratorPanel *InitializeSongGenerator(SongGeneratorPanel *panel) {
   int j;
   int k;
-  ConstructMenuControlBase(panel);
+  ConstructDisplayContainer(panel);
   panel->vtable = target_0220c528;
   ConstructTilemap(panel->tilemap);
-  ConstructMenuControlBaseB(panel->prompt);
-  ConstructMenuControlBaseB(&panel->randomPrompt);
+  ConstructDisplayContainerB(panel->prompt);
+  ConstructDisplayContainerB(&panel->randomPrompt);
   CONSTRUCT_WIDGETS(panel->randomOptions, 5);
-  ConstructMenuControlBaseB(&panel->levelPrompt);
+  ConstructDisplayContainerB(&panel->levelPrompt);
   CONSTRUCT_WIDGETS(panel->levelOptions, 6);
-  ConstructMenuControlBaseB(&panel->stylePrompt);
+  ConstructDisplayContainerB(&panel->stylePrompt);
   CONSTRUCT_WIDGETS(panel->styleOptions, 9);
-  ConstructMenuControlBaseB(&panel->list2124);
+  ConstructDisplayContainerB(&panel->list2124);
   CONSTRUCT_WIDGETS(panel->widgets21FC, 3);
-  ConstructMenuControlBaseB(&panel->list264C);
+  ConstructDisplayContainerB(&panel->list264C);
   CONSTRUCT_WIDGETS(panel->widgets2724, 3);
-  ConstructMenuControlBaseB(&panel->summaryList);
+  ConstructDisplayContainerB(&panel->summaryList);
   CONSTRUCT_WIDGETS(panel->summary, 6);
   panel->paramD8 = 0;
   panel->animationFile = 0;

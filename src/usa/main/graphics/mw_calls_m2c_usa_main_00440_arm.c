@@ -1,89 +1,101 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetControlOffsetX main_0200f520_usa_m2c
-#define EnableButtonAndRefresh main_0200e47c_usa_m2c
-#define IsPointPairDifferent main_0200e7ac_usa_m2c
+#define SetSlideOutRight main_0200f520_usa_m2c
+#define JumpObjectMotionToStart main_0200e47c_usa_m2c
+#define DidTouchMove main_0200e7ac_usa_m2c
 #define SetMotionReverse main_0200ee2c_usa_m2c
-#define MoveControlToControl main_0200ef78_usa_m2c
-#define SetControlPositionNegY main_0200f350_usa_m2c
-#define StartSlideInFromLeft main_0200f3b4_usa_m2c
+#define PlaceDisplayObjectAt main_0200ef78_usa_m2c
+#define MoveUpThen main_0200f350_usa_m2c
+#define MoveLeftThen main_0200f3b4_usa_m2c
 #define GetTouchHistoryEntry target_02005950
-#define SetControlPositionFromAbsolute target_0200f2cc
-#define SeekControlAnimationToEnd target_0200e360
+#define MoveDisplayObjectByThen target_0200f2cc
+#define SetSlideOutMotion target_0200f3f0
+#define JumpObjectMotionToEnd target_0200e360
 #define NotifyMotionAtStart target_0200e960
 #define NotifyMotionAtEnd target_0200e9b4
-#define SetControlPositionAndRefresh target_0200ef44
-#define SetSlideOutMotion target_0200f3f0
+#define PlaceDisplayObject target_0200ef44
 #define GetAbsoluteX target_0200eed4
 #define GetAbsoluteY target_0200eeec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
+#include "wwdiy/widget.h"
+#include "wwdiy/system.h"
 
- SeekControlAnimationToEnd();
- NotifyMotionAtStart();
- NotifyMotionAtEnd();
- SetControlPositionAndRefresh();
- SetControlPositionFromAbsolute();
- SetSlideOutMotion();
-s16 GetAbsoluteX();
-s16 GetAbsoluteY();
-u16 * GetTouchHistoryEntry();
+void JumpObjectMotionToEnd();
+void NotifyMotionAtStart();
+void NotifyMotionAtEnd();
+void PlaceDisplayObject();
+void MoveDisplayObjectByThen();
+void SetSlideOutMotion();                  /* (object, x0, y0, x1, y1) */
+short GetAbsoluteX();                      /* x + motionX */
+short GetAbsoluteY();
+TouchSample *GetTouchHistoryEntry();       /* (input, samples back from the newest) */
 
-void SetControlOffsetX(void *arg0, s16 arg1) {
-    SetSlideOutMotion(arg0, 0, 0, arg1, 0);
+#define MOTION_CONTROL_BYTE(object) (*(unsigned char *)&WIDGET_MOTION(object)->control)
+
+/* A slide motion to the right by `distance`, which waits at its start until
+ * it is played forwards (see SetSlideOutMotion). */
+void SetSlideOutRight(DisplayObject *object, short distance) {
+    SetSlideOutMotion(object, 0, 0, distance, 0);
 }
 
-void EnableButtonAndRefresh(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x48) == 0) {
+/* Jumps to the start of the object's motion and runs the callbacks that
+ * playing it backwards would have run; nothing without keyframes. */
+void JumpObjectMotionToStart(DisplayObject *object) {
+    if (object->keyframeCount == 0) {
         return;
     }
-    M2C_FIELD(arg0, u8 *, 0x2C) = (u8) ((M2C_FIELD(arg0, u8 *, 0x2C) & ~1) | 1);
-    SeekControlAnimationToEnd();
+    WIDGET_MOTION(object)->control.reverse = 1;
+    JumpObjectMotionToEnd();           /* the object, still in its register */
 }
 
-s32 IsPointPairDifferent(M2C_UNK *arg0, s32 arg1) {
-    s32 var_r4;
-    u16 *temp_r7;
-    u16 *temp_r7_2;
+/* Whether the touch moved between two samples of the touch history: the one
+ * `back` samples old and the one before it. */
+int DidTouchMove(TouchInput *input, int back) {
+    int moved;
+    TouchSample *newer;
+    TouchSample *newerAgain;
 
-    var_r4 = 1;
-    temp_r7 = GetTouchHistoryEntry();
-    if ((*temp_r7 - *GetTouchHistoryEntry(arg0, arg1 + 1)) == 0) {
-        temp_r7_2 = GetTouchHistoryEntry(arg0, arg1);
-        if ((M2C_FIELD(temp_r7_2, u16 *, 2) - M2C_FIELD(GetTouchHistoryEntry(arg0, arg1 + 1), u16 *, 2)) == 0) {
-            var_r4 = 0;
+    moved = 1;
+    newer = GetTouchHistoryEntry();        /* (input, back), still in their registers */
+    if ((newer->x - GetTouchHistoryEntry(input, back + 1)->x) == 0) {
+        newerAgain = GetTouchHistoryEntry(input, back);
+        if ((newerAgain->y - GetTouchHistoryEntry(input, back + 1)->y) == 0) {
+            moved = 0;
         }
     }
-    return var_r4;
+    return moved;
 }
 
-void SetMotionReverse(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x2C) = (u8) ((M2C_FIELD(arg0, u8 *, 0x2C) & ~1) | (arg1 & 1));
-    if (arg1 != 0) {
-        NotifyMotionAtStart();
+/* Sets the direction of the object's motion. When it is already at the end
+ * it would run to, the callback for that end runs at once. */
+void SetMotionReverse(DisplayObject *object, int reverse) {
+    /* control.reverse = reverse, as masks: the bit-field store compiles
+     * differently here. */
+    MOTION_CONTROL_BYTE(object) = (MOTION_CONTROL_BYTE(object) & ~MOTION_REVERSE) | (reverse & MOTION_REVERSE);
+    if (reverse != 0) {
+        NotifyMotionAtStart();             /* (object) */
         return;
     }
     NotifyMotionAtEnd();
 }
 
-void MoveControlToControl(void *arg0, void *arg1) {
-    s16 temp_r4;
+/* Puts an object at the position of another one and ends its motion. */
+void PlaceDisplayObjectAt(DisplayObject *object, DisplayObject *other) {
+    short x;
 
-    temp_r4 = GetAbsoluteX(arg1);
-    SetControlPositionAndRefresh(arg0, temp_r4, GetAbsoluteY(arg1));
+    x = GetAbsoluteX(other);
+    PlaceDisplayObject(object, x, GetAbsoluteY(other));
 }
 
-void SetControlPositionNegY(void *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    SetControlPositionFromAbsolute(arg0, 0, (s16) (0 - arg1), arg2, arg3, arg4, arg5);
+/* Moves an object up by `distance` in `frames` frames and then runs a
+ * callback (its two words) on `receiver`. */
+void MoveUpThen(DisplayObject *object, int distance, unsigned short frames, int receiver, int callback0,
+                            int callback1) {
+    MoveDisplayObjectByThen(object, 0, (short)(0 - distance), frames, receiver, callback0, callback1);
 }
 
-void StartSlideInFromLeft(void *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    SetControlPositionFromAbsolute(arg0, (s16) (0 - arg1), 0, arg2, arg3, arg4, arg5);
+/* The same to the left. */
+void MoveLeftThen(DisplayObject *object, int distance, unsigned short frames, int receiver, int callback0,
+                          int callback1) {
+    MoveDisplayObjectByThen(object, (short)(0 - distance), 0, frames, receiver, callback0, callback1);
 }
-

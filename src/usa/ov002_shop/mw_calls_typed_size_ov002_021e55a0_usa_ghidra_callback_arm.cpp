@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define TickStageScoresDelay ov002_021e55a0_usa_ghidra_callback
 #define ShowStagePlate target_021e5fb0_a1

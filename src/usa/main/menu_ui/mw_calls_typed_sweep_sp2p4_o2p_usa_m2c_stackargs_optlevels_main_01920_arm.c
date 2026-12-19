@@ -1,77 +1,77 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitTutorialBalloonCanvases main_0204436c_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 #define AddDisplayChild target_02010eb0
 #define LoadCanvasCharFile target_01ff863c
 #define InitCanvasSurface target_01ff82f0
 #define FillCanvas target_01ff8398
-#define gFont target_021a0a38
 #define GetSpriteTileNumber target_0200aa84
 #define CopyClampedBufferRange target_01ff8488
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define NNS_G2dTextCanvasInit target_0203734c
 #define NNS_G2dCharCanvasInitForOBJ1D target_0208b0c4
+#define gFont target_021a0a38
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
-extern s32 target_020c21b0;
-extern s32 target_020c21f8;
-extern s32 target_020c2208;
-extern s32 gFont;
-s32 LoadCanvasCharFile(void *, M2C_UNK *, s32, s32);
-s32 GetSpriteTileNumber(void *);
-void InitCanvasSurface(void *, s32, u32);
-void FillCanvas(void *, s32);
-void CopyClampedBufferRange(void *, s32, s32, s32, s32);
-void LoadTwoResources(M2C_UNK *);
-void AddDisplayChild(void *, void *);
-void NNS_G2dTextCanvasInit(M2C_UNK *, M2C_UNK *, M2C_UNK *, s32, s32);
-void NNS_G2dCharCanvasInitForOBJ1D(M2C_UNK *, s32, s32, s32, s32);
+extern int target_020c21b0;        /* Menu/Misc */
+extern int target_020c21f8;        /* Teacher.NCGR: Penny */
+extern int target_020c2208;        /* TeacherW.NCGR: Wario */
+int LoadCanvasCharFile(CanvasSurface *, int *file, int, int);
+int GetSpriteTileNumber(void *image);
+void InitCanvasSurface(CanvasSurface *, int width, unsigned int height);
+void FillCanvas(CanvasSurface *, int color);
+void CopyClampedBufferRange(CanvasSurface *, int, int source, int, int size);
+void SetRomDirectory(int *);
+void AddDisplayChild(void *list, void *control);
+void NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, void *font, int, int);
+void NNS_G2dCharCanvasInitForOBJ1D(SceneCharCanvas *, int characters, int, int, int);
 
-void InitTutorialBalloonCanvases(void *arg0) {
-    s32 outgoing_0;
-    s32 temp_r1;
-    s32 var_r7;
-    s32 var_r8;
+#define BALLOON_ROWS 4
+#define BALLOON_IMAGE_BYTES (BALLOON_MAX_WIDTH * BALLOON_ROWS * 32)
 
-    LoadTwoResources(&target_020c21b0);
-    AddDisplayChild(arg0 + 0x1A8, arg0 + 0x280);
-    AddDisplayChild(arg0 + 0x1A8, arg0 + 0x3F0);
-    AddDisplayChild(arg0 + 0x1A8, arg0 + 0x560);
-    AddDisplayChild(arg0 + 0x560, arg0 + 0x638);
-    AddDisplayChild(arg0 + 0x560, arg0 + 0x7A8);
-    AddDisplayChild(arg0 + 0x560, arg0 + 0x918);
-    AddDisplayChild(arg0 + 0x560, arg0 + 0xA88);
-    var_r8 = 0;
+/* Second part of the tutorial balloon's set-up (after SetUpTutorialBalloon):
+ * builds the tree of controls (menu_ui.h), copies the empty balloon from
+ * the body's tiles to blankImage, loads the other two pictures and points
+ * the text canvas at the body's tiles on the sub screen. */
+void InitTutorialBalloonCanvases(TutorialBalloon *balloon) {
+    int size;
+    int offset;
+    int i;
+    int j;
+
+    SetRomDirectory(&target_020c21b0);
+    AddDisplayChild(&balloon->panel, &balloon->leftSpeaker);
+    AddDisplayChild(&balloon->panel, &balloon->rightSpeaker);
+    AddDisplayChild(&balloon->panel, &balloon->balloon);
+    AddDisplayChild(&balloon->balloon, &balloon->body);
+    AddDisplayChild(&balloon->balloon, &balloon->nextIcon);
+    AddDisplayChild(&balloon->balloon, &balloon->sprite918);
+    AddDisplayChild(&balloon->balloon, &balloon->pointer);
+    j = 0;
     do {
-        AddDisplayChild(arg0 + 0xA88, (void *) ((var_r8 * 0x170) + (s32) (arg0 + 0xB60)));
-        var_r8 += 1;
-    } while (var_r8 < 2);
-    var_r7 = 0;
+        AddDisplayChild(&balloon->pointer, (void *)((j * sizeof(MenuSprite)) + (int)balloon->pointerSprites));
+        j += 1;
+    } while (j < 2);
+    i = 0;
     do {
-        AddDisplayChild(arg0 + 0xE40, (void *) ((var_r7 * 0x170) + (s32) (arg0 + 0xF18)));
-        var_r7 += 1;
-    } while (var_r7 < 3);
-    AddDisplayChild(arg0, arg0 + 0x1A8);
-    AddDisplayChild(arg0, arg0 + 0xE40);
-    temp_r1 = GetSpriteTileNumber(arg0 + 0x700) << 7;
-    M2C_FIELD(arg0, s32 *, 0x1A0) = (s32) (temp_r1 + 0x06600000);
-    M2C_FIELD(arg0, s32 *, 0x1A4) = (s32) (temp_r1 + 0x06400000);
-    InitCanvasSurface(arg0 + 0xD8, 0x18, 4U);
-    FillCanvas(arg0 + 0xD8, 0);
-    outgoing_0 = 0xC00;
-    CopyClampedBufferRange(arg0 + 0xD8, 0, M2C_FIELD(arg0, s32 *, 0x1A4), 0, outgoing_0);
-    InitCanvasSurface(arg0 + 0x100, 0x18, 4U);
-    FillCanvas(arg0 + 0x100, 0);
-    LoadCanvasCharFile(arg0 + 0x128, &target_020c21f8, 0, 0);
-    LoadCanvasCharFile(arg0 + 0x150, &target_020c2208, 0, 0);
-    outgoing_0 = 4;
-    NNS_G2dCharCanvasInitForOBJ1D(arg0 + 0x178, M2C_FIELD(arg0, s32 *, 0x1A0), 0x18, 4, outgoing_0);
-    outgoing_0 = 1;
-    NNS_G2dTextCanvasInit(arg0 + 0x190, arg0 + 0x178, &gFont, 0, outgoing_0);
+        AddDisplayChild(&balloon->groupE40, (void *)((i * sizeof(MenuSprite)) + (int)balloon->spritesF18));
+        i += 1;
+    } while (i < 3);
+    AddDisplayChild(balloon, &balloon->panel);
+    AddDisplayChild(balloon, &balloon->groupE40);
+    offset = GetSpriteTileNumber(balloon->body.image) << 7;
+    balloon->subTiles = (unsigned char *)(offset + SCENE_SUB_OBJ_VRAM);
+    balloon->mainTiles = (unsigned char *)(offset + SCENE_MAIN_OBJ_VRAM);
+    InitCanvasSurface(&balloon->blankImage, BALLOON_MAX_WIDTH, BALLOON_ROWS);
+    FillCanvas(&balloon->blankImage, 0);
+    size = BALLOON_IMAGE_BYTES;
+    CopyClampedBufferRange(&balloon->blankImage, 0, (int)balloon->mainTiles, 0, size);
+    InitCanvasSurface(&balloon->image, BALLOON_MAX_WIDTH, BALLOON_ROWS);
+    FillCanvas(&balloon->image, 0);
+    LoadCanvasCharFile(&balloon->image128, &target_020c21f8, 0, 0);
+    LoadCanvasCharFile(&balloon->image150, &target_020c2208, 0, 0);
+    size = MENU_CHAR_COLORMODE_16;
+    NNS_G2dCharCanvasInitForOBJ1D(&balloon->charCanvas, (int)balloon->subTiles, BALLOON_MAX_WIDTH, BALLOON_ROWS, size);
+    size = 1;
+    NNS_G2dTextCanvasInit(&balloon->textCanvas, &balloon->charCanvas, &gFont, 0, size);
 }
-

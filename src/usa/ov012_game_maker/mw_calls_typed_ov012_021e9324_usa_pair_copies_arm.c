@@ -1,12 +1,11 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayoutMakerInfoTab ov012_021e9324_usa_pair_copies
 #define SetControlVisibility target_0200ea20
 #define gNoCallback target_020bfc00
 #define SetEntryAnimation target_02011960
 #define StartLengthPreview target_021e2da4
-#define MoveControlToControl target_0200ef78
-#define MoveSpriteToObjectPos target_0200f144
+#define PlaceDisplayObjectAt target_0200ef78
+#define MoveDisplayObjectToObject target_0200f144
 /* NAMES END */
 typedef int s32;
 typedef unsigned char u8;
@@ -15,8 +14,8 @@ typedef unsigned char u8;
 extern SceneCallback gNoCallback;
 extern s32 gMakerInfoItem;
 void SetControlVisibility(void *control, s32 visible);
-void MoveControlToControl(void *control, void *target);
-void MoveSpriteToObjectPos(void *sprite, void *target, s32, s32);
+void PlaceDisplayObjectAt(void *control, void *target);
+void MoveDisplayObjectToObject(void *sprite, void *target, s32, s32);
 void SetEntryAnimation(void *control, s32 animation, s32 frame);
 void StartLengthPreview(MicrogameMaker *scene);
 
@@ -31,9 +30,9 @@ void LayoutMakerInfoTab(MicrogameMaker *scene, s32 immediately) {
     s32 lengthShown;
 
     if (immediately != 0) {
-        MoveControlToControl(&scene->infoWidgets[INFO_CURSOR], &scene->infoWidgets[gMakerInfoItem]);
+        PlaceDisplayObjectAt(&scene->infoWidgets[INFO_CURSOR], &scene->infoWidgets[gMakerInfoItem]);
     } else {
-        MoveSpriteToObjectPos(&scene->infoWidgets[INFO_CURSOR], &scene->infoWidgets[gMakerInfoItem], 8, 4);
+        MoveDisplayObjectToObject(&scene->infoWidgets[INFO_CURSOR], &scene->infoWidgets[gMakerInfoItem], 8, 4);
     }
     SetEntryAnimation(&scene->infoWidgets[INFO_CURSOR], gMakerInfoItem, 0);
     SetEntryAnimation(&scene->infoWidgets[INFO_LENGTH], 0, scene->lengthChoice);

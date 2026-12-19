@@ -1,9 +1,9 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectShipColor ov016_021e3268_usa_UpdateSceneSelectionPalette
 #define SetControlVisibility target_0200ea20
-#define MoveSpriteToObjectPos target_0200f144
-#define SeekControlAnimationToEnd target_0200e360
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define MoveDisplayObjectToObject target_0200f144
+#define JumpObjectMotionToEnd target_0200e360
+#define GetPaletteIndexForTarget target_02007eb0
 #define gPalettes target_021a0a6c
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
@@ -17,9 +17,9 @@ struct Palette {
   int flags;
 };
 extern "C" {
-void SetControlVisibility(ShipSprite *, int), MoveSpriteToObjectPos(ShipSprite *, ShipSprite *, int, int),
-    SeekControlAnimationToEnd(ShipSprite *);
-int GetSpriteShapeSizeIndex(int);
+void SetControlVisibility(ShipSprite *, int), MoveDisplayObjectToObject(ShipSprite *, ShipSprite *, int, int),
+    JumpObjectMotionToEnd(ShipSprite *);
+int GetPaletteIndexForTarget(int);
 /* data_ov016_021e421c: per package colour, the palette entry the backdrop
  * takes (0x3F + 16 * colour). */
 extern const u8 target_021e421c[];
@@ -43,10 +43,10 @@ extern "C" void SelectShipColor(ShipScreen *ship, int selection) {
   if (selection >= 0 && selection < SHIP_COLORS) {
     bool shown = MENU_CONTROL_BITS(&ship->colors[SHIP_COLOR_CURSOR])->visible != 0;
     SetControlVisibility(&ship->colors[SHIP_COLOR_CURSOR], 1);
-    MoveSpriteToObjectPos(&ship->colors[SHIP_COLOR_CURSOR], &ship->colors[ship->color], 8, 4);
+    MoveDisplayObjectToObject(&ship->colors[SHIP_COLOR_CURSOR], &ship->colors[ship->color], 8, 4);
     if (!shown)
-      SeekControlAnimationToEnd(&ship->colors[SHIP_COLOR_CURSOR]);
-    Palette *p = (Palette *)&gPalettes[GetSpriteShapeSizeIndex(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2)];
+      JumpObjectMotionToEnd(&ship->colors[SHIP_COLOR_CURSOR]);
+    Palette *p = (Palette *)&gPalettes[GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2)];
     assignField(p->colors[PALETTE_BACKDROP], p->colors[target_021e421c[ship->color]]);
     ((Attribute *)&ship->preview[3].attributes)->palette = (u16)ship->color;
   } else

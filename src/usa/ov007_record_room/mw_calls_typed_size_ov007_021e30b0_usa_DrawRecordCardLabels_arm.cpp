@@ -12,7 +12,7 @@
 #define SetEntryAnimation target_02011960
 #define ConstructImageBuffer target_01ff81c4
 #define InitCanvasSurface target_01ff82f0
-#define FormatRecordLabelText target_02042e48
+#define FormatCaseBrand target_02042e48
 #define DestructImageBuffer target_01ff81fc
 /* NAMES END */
 #include "wwdiy/record_player.h"
@@ -26,7 +26,7 @@ void DrawSpriteText_0203753c(void *, char *), NNS_G2dCharCanvasInitForOBJ1D(u8 *
     DrawOrientedText(u8 *, int, int, int, int, char *),
     SetSpriteAnimationIndex(void *, short), SetControlVisibility(void *, int),
     SetEntryAnimation(void *, int, int), ConstructImageBuffer(CanvasSurface *),
-    InitCanvasSurface(CanvasSurface *, int, int), FormatRecordLabelText(u8 *, char *, int),
+    InitCanvasSurface(CanvasSurface *, int, int), FormatCaseBrand(u8 *, char *, int),
     CopyCanvasToVram(CanvasSurface *, int, int), DestructImageBuffer(CanvasSurface *);
 int GetSpriteTileNumber(void *);
 }
@@ -75,7 +75,7 @@ extern "C" void DrawRecordCardLabels(RecordPlayer *player) {
     rec = player->record;
     rec->text35[sizeof(rec->text35) - 1] = 0;
     u8 text[256];
-    FormatRecordLabelText(text, rec->text35, 1);
+    FormatCaseBrand(text, rec->text35, 1);
     DrawOrientedText(label, 32, 16, 14, 0x412, (char *)text);
     CopyCanvasToVram(&buffer, GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, tile * SCENE_OBJ_TILE_BYTES);
     SetControlVisibility(&player->card[RECORD_CARD_TEXT35], 1);

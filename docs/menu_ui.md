@@ -28,10 +28,10 @@ The classes come from the RTTI names next to their vtables:
 | --- | --- | --- | --- | --- |
 | `9IMenuBase` | `020C1998`, `020C19F8` (control), `020C1A68` (virtual base) | 0x24C8 | `ConstructSceneBaseControls` | `SceneBase` (scene.h) |
 | `14CDisplayObject` | (typeinfo `020C0544`) | 0xC8 | `ConstructWidget_0200dc94` | `SceneWidget`, `MenuWidget` |
-| `23CDisplayObjectContainer` | (typeinfo `020C0558`) | 0xD8 | `ConstructMenuControlBase` | `SceneList`, `MenuList` |
+| `23CDisplayObjectContainer` | (typeinfo `020C0558`) | 0xD8 | `ConstructDisplayContainer` | `SceneList`, `MenuList` |
 | `7CSprite` | (typeinfo `020C054C`) | 0x170 | `ConstructWidgetList_02011758` | `MenuSprite` (= `SceneSprite`) |
 | `9CKeyboard` | `020C1B7C` | 0xB64C | `ConstructKeyboard` (`0x0203A888`) | `Keyboard` |
-| (prompt sprite) | `020C1844` | 0x190 | `ConstructPromptSprite` (`0x02039E10`) | `MenuPromptSprite` |
+| (prompt sprite) | `020C1844` | 0x190 | `ConstructSavingWindow` (`0x02039E10`) | `MenuPromptSprite` |
 | `6CShelf` | `020C1D70` | 0x99E4 | `ConstructShelf` (`0x0203D560`) | `Shelf` |
 | `N6CShelf6CMediaE` | `020C1D28` | 0x174 | `ConstructShelfMedia` | `ShelfMedia` |
 | `5CCase` | `020C209C` | >= 0x2BC | `ConstructCase` / `ConstructCaseBase` (`0x020406DC` / `0x02040814`) | `CreationCase` |
@@ -98,7 +98,7 @@ layout record: halfwords 0 VRAM target, 2 x, 4 y, 8 animation, `pressSound`
 `0x14` (`MENU_NO_SOUND` -1), press callback `0x18` (filled by each overlay's
 `__sinit`).
 
-`ActivateButtonAndPlaySound(scene, sprite, set, animation, soundOffset)`
+`ShowButtonStateAndPlaySound(scene, sprite, set, animation, soundOffset)`
 (`0x02037BD4`, just below this range) is called on almost every button
 press: it casts the control to `CSprite`, sets the animation and, when the
 layout's sound is not -1, plays it plus `soundOffset` on `scene->sounds[0]`.
@@ -141,13 +141,13 @@ found (`MENU_SCENE_STEP_CLOSE_SINGLE_ALT`).
 
 ### The prompt sprite (`MenuPromptSprite`)
 
-A `MenuSprite` with a 23-state machine (`UpdatePreviewPageWidget`,
+A `MenuSprite` with a 23-state machine (`UpdateSavingWindow`,
 `0x02039E48`): `state` 0x170, `sequence[5]` 0x174 (`ClearSequenceCounter`,
 `AdvanceSequenceCounter`), `finished` 0x188, `unknown18C`. Built by
-`ConstructPromptSprite`. The screens use it as the saving window: shown with
+`ConstructSavingWindow`. The screens use it as the saving window: shown with
 `ShowPromptPlain(scene, sprite, gNoCallback)` and started with
-`GetScenePromptConfig(sprite, variant)` (`0x0203A2DC`; the ship screen
-passes 5, 6 or 7 + 7 * kind). `FinishPromptSprite` (`0x0203A394`) ends it:
+`StartSaveJob(sprite, variant)` (`0x0203A2DC`; the ship screen
+passes 5, 6 or 7 + 7 * kind). `FinishSavingWindow` (`0x0203A394`) ends it:
 state 0, the done callback, sound 89 (`MENU_PROMPT_SPRITE_SOUND`) and bit 2
 of `data_021a2b3c[5]`. ov006 `FactoryPromptSprite`, ov015 `JobSavingSprite`
 and shop.h's prompt sprite are the same class; the clean-up replaces them.
@@ -208,7 +208,7 @@ The tag kinds as the tutorial balloon runs them (`RunBalloonTag`, enum
 | 3 | speed = value (frames per character) |
 | 4 | centre the following text (up to the next timed tag) |
 | 5 | show or hide the panel, with the speakers and the balloon |
-| 6 | move the panel (`MovePanelObjectByOffset`) |
+| 6 | move the panel (`RunBalloonMoveTag`) |
 | 7 | select the speaker (0 left, 1 right); loads its palette on both screens |
 | 8, 9, 11 | a speaker command on both, left, right |
 | 10, 12 | move the left, right speaker |
@@ -234,7 +234,7 @@ A text window at `SceneBase + 0x23E8` (`MessageWindow`, 0xD8 bytes,
 | Offset | Field | Meaning |
 | --- | --- | --- |
 | `0xBC` / `0xC0` / `0xC4` | `delay`, `wait`, `speed` | typing timing |
-| `0xC5` | `width` | columns while opening or closing (-1 closed); `func_02043b68` redraws the frame at that width |
+| `0xC5` | `width` | columns while opening or closing (-1 closed); `DrawMessageWindowFrame` redraws the frame at that width |
 | `0xC6` | `color` | |
 | `0xC8` / `0xCA` | pen x, y | |
 | `0xCC` | `bits` | 0 stopped, 1 open, 2 done, 3 paused (waiting for a touch: the studio shows a "more" sprite), 4 skip |
@@ -298,7 +298,7 @@ Handlers (`gKeyboardHandlers`, `0x020C1B1C`, enum `KeyboardHandler`): 0
 random (`PressKeyboardRandom`), 1 cell (`PressKeyboardCell`), 2 backspace
 (`PressKeyboardBackspace`), 3 page tab (`PressKeyboardPageTab`), 4 cancel
 (`PressKeyboardCancel`), 5 OK (`PressKeyboardOk`), 6 key press
-(`func_0203b6f4`, not matched), 7 key release (`ReleaseKeyboardKey`). Sounds:
+(`PressKeyboardKey`, not matched), 7 key release (`ReleaseKeyboardKey`). Sounds:
 cancel 6, OK and random 7, backspace 20, page 21, cell 22.
 
 OK rules (`UpdateKeyboardOkButton`): in the full layout a blank text is
@@ -321,14 +321,14 @@ save record and stores the source and the selection).
   Slot s of page p is at (p * 216 + 48 + (s % 6) * 32, 81 + (s / 6) * 34)
   (`GetShelfSlotX`, `GetShelfSlotY`).
 - The extra slot: slot `pageCount * 18` at (32, 34), off the strip;
-  `GetSaveRecordTableEntry` reads it as entry 90. `SaveShelf` hides its item
+  `GetShelfSlotEntry` reads it as entry 90. `SaveShelf` hides its item
   and resets the work buffer, so it is *probably* the item "on the hand"
   that the shop asks about.
 - Dragging an item onto another slot swaps the two (`SwapGroupSlots`) in
   `record` (0x99E0), a heap copy of the save record; `WriteShelfRecord`
   copies it back and sets `SaveManager.dirty`.
 - Pressing an item (`PressShelfItem`) selects it and loads the creation into
-  `workBuffers[0]` (`StartShelfLoad`: `LoadSaveRecordFromArchive(kind,
+  `workBuffers[0]` (`StartShelfLoad`: `StartCreationLoadFrom(kind,
   source, selected, record)`; `WaitShelfLoad`).
 - Page keys: the strip's step (`UpdateShelfStrip`) reads `gKeyInput` word 8
   (*probably* the keys with repeat): Right or A turn to the next page, Left
@@ -372,10 +372,10 @@ Handlers (`gShelfHandlers`, `0x020C1BF4`, enum `ShelfHandler`):
 | 3 | `SwingShelfSprite9534` |
 | 5, 7, 15, 19 | `WaitShelfLoad` |
 | 8 | `StartShelfLoad` |
-| 9, 12 | `CopyFromMember9534` (the step of the item in the extra slot) |
+| 9, 12 | `FollowShelfSprite9534` (the step of the item in the extra slot) |
 | 10, 18 / 25 | `ShowPreviousShelfPage` / `ShowNextShelfPage` |
-| 11 | `BeginPreviewIfReady_0203ef88` |
-| 14, 17, 27 | `func_0203ed90` (*probably* starts the load) |
+| 11 | `WaitShelfLoadQuietly` |
+| 14, 17, 27 | `RequestShelfLoad` (*probably* starts the load) |
 | 20, 22 / 21, 23 | `SettleShelfItem` / `SettleShelfItemInExtraSlot` |
 | 24 | `DragShelfItem` |
 | 26 / 28, 29 / 30 | `PressShelfItem` / `HoldShelfItem` / `DropShelfItem` |
@@ -394,12 +394,12 @@ screen's package are cases. Its size is unknown; the known fields reach
 - `SetUpCase` sets the kind, the layer and the clip window, loads and
   places the case (`PlaceCase`, per-kind positions). `DrawCaseHeader` reads
   the colours, shape and logo style from the header and draws the case;
-  `DrawCaseRecordHeader` draws a record's title and length.
+  `DrawRecordCase` draws a record's title and length.
 - Two layouts (`view`): 0 the package (`LayoutCaseFront`), 1 a bar chart
   (`LayoutCaseBack`, `DrawBarChart`: 12 bars, values clamped to 150, 80 px
   tall: the sales of each week since the game was added, from
   `SaveRecord.weeklySales` or the header's `weeklySales` at `0xB0`).
-- The date: with `unknown1CC` == 1 (`CASE_DATE_OBTAINED`) the day the item
+- The date: with `dateSource` == 1 (`CASE_DATE_OBTAINED`) the day the item
   was obtained (`GetItemObtainedDay`: `SaveRecord.obtainedDay[kind][slot]`);
   otherwise the header's u16 at `0xAC` (`GetCaseDay`).
 - `SlideCaseIn` / `SlideCaseOut` move the case: x from 255 to 0 or from its
@@ -417,10 +417,10 @@ screen's package are cases. Its size is unknown; the known fields reach
 | `0x1C4` | `loaded` | |
 | `0x1C6` | `view` | 0 package, 1 chart |
 | `0x1C8` | `kind` | |
-| `0x1CC` | `unknown1CC` | 2 at construction; 1 = date obtained |
+| `0x1CC` | `dateSource` | 2 at construction; 1 = date obtained |
 | `0x1D0`-`0x1D3` | `color`, `accentColor`, `design`, `sticker` | header `0xA8` % 8, `0xA9` % 8, `0xA6` % 9, `0xA7` % 8; shape 8 sets all four to 8 |
 | `0x1D4` | `text[0x4C]` | `DrawCaseText` |
-| `0x220`-`0x2AC` | sprite pointers | title label `0x224` (`PlaceCaseTitleLabel`), date sprites (`PlaceCaseDateSprite`), a record's length digits `0x288`, `sprites234[15]` (`PlaceCaseSprite234`) |
+| `0x220`-`0x2AC` | sprite pointers | title label `0x224` (`PlaceCaseAuthorLabel`), date sprites (`PlaceCaseDateSprite`), a record's length digits `0x288`, `sprites234[15]` (`PlaceCaseSprite234`) |
 | `0x2B0` / `0x2B4` | `receiver`, `onScroll` | |
 
 Callbacks: `gCaseCallbacks` (`0x020C1FF8`). `DrawOutlinedText` draws a
@@ -486,7 +486,7 @@ Runs tutorial scripts (`.TP` files; "Tut04Put.TP" is stored after its RTTI
 name). `EventProc` is a widget list of about 0x30C bytes that screens embed
 as their "script panel" (the main menu, the shop, the maker homes, the job
 editor, the ship screen). `SetUpEventProcSprite` gives it its sprite;
-`CheckScriptSceneReady` starts it.
+`ResumeTutorialScript` starts it.
 
 `UpdateScriptInterpreter` runs commands through `ExecuteScriptCommand`
 (operations 1-0x4B, handlers `0x020474E0`-`0x0204CAC4`) until one sets
@@ -504,11 +504,11 @@ Objects: `animation` 0x118 (a sprite), `balloon` 0x11C (`TutorialBalloon`),
 The base list's members end at 0xD5, so the processor's own bytes 0xD5 and
 0xD6 sit in the base's tail padding (`EventProc` uses a union).
 
-Commands of this range: 1 play the animation (`ScriptCmdPlayAnimation`), 2
+Commands of this range: 1 play the animation (`ScriptCmdFade`), 2
 wait for touch or A, release, the animation or frames (`ScriptCmdWait`), 4
 move the balloon panel (`ScriptCmdMoveBalloonPanel`), 6 show balloon parts
 or point at `control120` (`ScriptCmdShowBalloonParts`), 8 move `control120`
-(`ScriptCmdMoveControl`), 9 open or close the mask and tell the scene
+(`ScriptCmdMoveHand`), 9 open or close the mask and tell the scene
 (`ScriptCmdMask`: ov018's `LoadUpperScoreBackground` /
 `OpenScriptTextWindow`, or a byte at `0x22458` of another scene class).
 
@@ -594,13 +594,13 @@ different code:
 
 ## Open questions
 
-- The prompt sprite's 23 states (`UpdatePreviewPageWidget`).
+- The prompt sprite's 23 states (`UpdateSavingWindow`).
 - `sprites68A0[10]` of the keyboard (no user in matched code; the
-  unmatched key press handler `func_0203b6f4` may use them); which
+  unmatched key press handler `PressKeyboardKey` may use them); which
   characters the keyboard pages (messages 26-31) hold.
 - `data_021a2b3c` byte 5 bit 2.
 - The shelf's extra slot; the `MenuSprite` callbacks 0x8C, 0x94, 0x9C;
-  `func_0203ed90`.
+  `RequestShelfLoad`.
 - The case's chart layout, its sprites, and the size of `CCase`.
 - The balloon's group (0xE40) and `sprite918`.
 - Mask shape 2, the exact meaning of the effect words, and byte 0x40 bit 0

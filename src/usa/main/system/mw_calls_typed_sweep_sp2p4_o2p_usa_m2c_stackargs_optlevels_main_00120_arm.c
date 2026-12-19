@@ -1,22 +1,25 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SendCardCommandWaitIdle main_02002c48_usa_m2c_stackargs_sweep_sp2p4_natural_o2p
 #define WriteCardCommand target_02002c8c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+/* CARD_CONTROL of wwdiy/system.h without `volatile`: the retail loop reads
+ * the register as an ordinary word. */
+#define CARD_CONTROL_WORD (*(int *)0x040001A4)
+#define CONTROL_START 0xA0800000           /* start, no data to move */
+#define CONTROL_BUSY 0x80000000
 
-s32 WriteCardCommand(u8, u8);
+int WriteCardCommand(unsigned char, unsigned char);
 
-s32 SendCardCommandWaitIdle(u8 arg0, s32 arg1) {
-    if (WriteCardCommand(arg0, 0U) == 0) {
+/* Sends a card command that moves no data and waits for its end; `flags` is
+ * or-ed into the control register. Returns 0 when the command could not be
+ * written. */
+int SendCardCommandWaitIdle(unsigned char command, int flags) {
+    if (WriteCardCommand(command, 0) == 0) {
         return 0;
     }
-    *(s32 *)0x040001A4 = arg1 | 0xA0800000;
+    CARD_CONTROL_WORD = flags | CONTROL_START;
     do {
 
-    } while (*(s32 *)0x040001A4 & 0x80000000);
+    } while (CARD_CONTROL_WORD & CONTROL_BUSY);
     return 1;
 }
-

@@ -1,52 +1,49 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSaveDayAndMacCheck main_0202b1b0_usa_m2c_sweep_sp2p4_natural_s
 #define GetCurrentDayNumber target_0202d37c
 #define SaveMatchesMacAddress target_02028870
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/save.h"
 
-s32 SaveMatchesMacAddress();
-u32 GetCurrentDayNumber();
+int SaveMatchesMacAddress();
+unsigned int GetCurrentDayNumber();
 
-void UpdateSaveDayAndMacCheck(void *arg0) {
-    s32 var_r2_2;
-    s8 var_r2;
-    s8 var_r5;
-    u16 temp_r5;
-    u16 temp_r6;
-    void *temp_r0;
+/* Resets what the save manager remembers outside the record: nothing to
+ * write, no creation selected, and whether the clock of the DS went back
+ * (dayWentBack) or the save was used in another DS since the last time
+ * (savedLaterElsewhere). */
+void UpdateSaveDayAndMacCheck(SaveManager *manager) {
+    int kind;
+    signed char wentBack;
+    signed char elsewhere;
+    u16 savedDay;
+    u16 lastDay;
+    u8 *base;
 
-    M2C_FIELD(arg0, s8 *, 0x28B08) = 0;
-    temp_r5 = M2C_FIELD(arg0, u16 *, 0x26);
-    if (GetCurrentDayNumber() < (u32) temp_r5) {
-        var_r2 = 1;
+    manager->dirty = 0;
+    savedDay = manager->record.saveDay;
+    if (GetCurrentDayNumber() < savedDay) {
+        wentBack = 1;
     } else {
-        var_r2 = 0;
+        wentBack = 0;
     }
-    M2C_FIELD(arg0, s8 *, 0x28B28) = var_r2;
-    var_r5 = 0;
-    if (SaveMatchesMacAddress(arg0) == 0) {
-        temp_r6 = M2C_FIELD(arg0, u16 *, 0x26);
-        if (GetCurrentDayNumber() > (u32) temp_r6) {
-            var_r5 = 1;
+    manager->dayWentBack = wentBack;
+    elsewhere = 0;
+    if (SaveMatchesMacAddress(manager) == 0) {
+        lastDay = manager->record.saveDay;
+        if (GetCurrentDayNumber() > lastDay) {
+            elsewhere = 1;
         }
     }
-    var_r2_2 = 0;
-    M2C_FIELD(arg0, s8 *, 0x28B29) = var_r5;
-    M2C_FIELD(arg0, s32 *, 0x28B2C) = 0;
+    kind = 0;
+    manager->savedLaterElsewhere = elsewhere;
+    manager->writeRecord = 0;
     do {
-        temp_r0 = arg0 + (var_r2_2 * 4);
-        M2C_FIELD(temp_r0, s32 *, 0x28B30) = 0;
-        M2C_FIELD(temp_r0, s32 *, 0x28B3C) = 0;
-        var_r2_2 += 1;
-        M2C_FIELD(temp_r0, s32 *, 0x28B48) = 0;
-    } while (var_r2_2 < 3);
-    M2C_FIELD(arg0, s32 *, 0x28B54) = 0;
+        base = (u8 *)manager + kind * 4;   /* the retail code adds the index first */
+        ((SaveManager *)base)->pairSlot[0] = 0;
+        ((SaveManager *)base)->unknown28b3c[0] = 0;
+        kind += 1;
+        ((SaveManager *)base)->selection[0] = 0;
+    } while (kind < SAVE_KINDS);
+    manager->unknown28b54 = 0;
 }
-

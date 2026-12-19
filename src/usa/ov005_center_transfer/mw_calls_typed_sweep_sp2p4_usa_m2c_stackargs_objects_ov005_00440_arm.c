@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferModeSlotsDialog ov005_021f1c24_usa_m2c_stackargs_objects_sweep_sp2p4_both
 #define HideTransferPanelAndLoadAssets ov005_021f2004_usa_m2c_stackargs_objects_sweep_sp2p4_args
@@ -11,7 +10,7 @@
 #define StartTransferPromptAnimation target_02202800
 #define GetTransferContext_020263b8 target_020263b8
 #define gMessageBank target_021a2760
-#define Call_QueueWorkerCommand8 target_0202686c
+#define Transfer_QueueWorkerCommand8 target_0202686c
 #define GetMessageString target_0200c3cc
 #define DrawTransferMessageText target_021e452c
 #define LoadTransferScreenAssets target_021ef884
@@ -36,7 +35,7 @@ extern M2C_UNK target_02204fa0;
 extern M2C_UNK target_022056e0;
 extern s32 gMessageBank;
 extern void *target_021a2b90;
-s32 Call_QueueWorkerCommand8();
+s32 Transfer_QueueWorkerCommand8();
 s8 * GetMessageString();
 void SetControlVisibility();
 void DrawTransferMessageText();
@@ -86,7 +85,7 @@ void SendTransferSaveData(void *arg0) {
     temp_r0 = GetTransferContext_020263b8();
     temp_r4 = M2C_FIELD(arg0, s32 *, 0x4B1B8);
     outgoing_0 = target_021a2b90 + 0x1D68;
-    Call_QueueWorkerCommand8((s32) temp_r0, arg0 + 0x39FB4, temp_r4, 0, outgoing_0);
+    Transfer_QueueWorkerCommand8((s32) temp_r0, arg0 + 0x39FB4, temp_r4, 0, outgoing_0);
     M2C_FIELD(arg0, s32 *, 0x2614) = temp_r4;
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02204fa0, const Copy2 *, 0x6d8);
 }

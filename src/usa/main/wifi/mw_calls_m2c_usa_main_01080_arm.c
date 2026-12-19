@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StartConnectionStage main_020248b0_usa_m2c
 #define UpdateLocalEntryState main_02024728_usa_m2c

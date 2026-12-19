@@ -1,27 +1,24 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetMenuSlotWidthFromTable main_02042604_usa_m2c_context_tables_sweep_sp2p4_array0
+#define PlaceCaseBackDigit main_02042604_usa_m2c_context_tables_sweep_sp2p4_array0
+#define gCaseBackDigitX target_020b80dc
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
-extern M2C_UNK target_020b80dc;
+extern int gCaseBackDigitX;        /* the x of the six digits, short[6] */
+#define BACK_DATE_X(i) (*(short *)((unsigned char *)&gCaseBackDigitX + (i) * 2))
+#define BACK_DATE_Y 16
 
-void SetMenuSlotWidthFromTable(s32 arg0, void *arg1, s32 arg2) {
-    if (arg2 == 0) {
+/* Places digit `i` of the date on the back of the case. */
+void PlaceCaseBackDigit(int box, int i, MenuSprite *digit) {
+    if (digit == 0) {
         return;
     }
-    if ((s32) arg1 < 0) {
+    if (i < 0) {
         return;
     }
-    if ((s32) arg1 >= 6) {
+    if (i >= CASE_BACK_SPRITES) {
         return;
     }
-    M2C_FIELD(arg2, s16 *, 0x14) = (s16) *(s16 *)((u8 *)&target_020b80dc + (((s32) arg1 * 2)));
-    M2C_FIELD(arg2, s16 *, 0x16) = 0x10;
+    digit->x = BACK_DATE_X(i);
+    digit->y = BACK_DATE_Y;
 }
-

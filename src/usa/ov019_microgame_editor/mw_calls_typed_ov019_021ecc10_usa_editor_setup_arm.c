@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AdvanceEditorRuleWizardState ov019_021ecc10_usa_editor_setup
 #define AdvanceSequenceCounter target_02001c50
@@ -20,11 +19,11 @@
 #define OpenEditorArtPlaybackChoice target_02200694
 #define gScreens target_020c94f4
 #define gSaveManagerHigh target_021cad24
-#define IsSceneEnabled target_02039dbc
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define PlaySoundIfEnabled target_02005b84
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define StopSoundHandle_02005be0 target_02005be0
-#define SetControlPositionAndRefresh target_0200ef44
+#define PlaceDisplayObject target_0200ef44
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SetEditorPanelInputDisabled target_021e31d0
 #define LoadEditorPanelTiles1400 target_021f7418
@@ -34,7 +33,7 @@
 #define LoadEditorPanelTiles3700 target_021f76dc
 #define OpenEditorTimeCondition target_0220197c
 #define OpenEditorDirectionChoice target_02201c10
-#define ConfigureSelectionPrompt_02202ad0 target_02202ad0
+#define AskEditorAddAction target_02202ad0
 #define OpenWinConditionGroupList target_02202c3c
 /* NAMES END */
 typedef unsigned int u32;
@@ -49,16 +48,16 @@ extern s32 gNoCallback;             /* the empty callback (two words) */
 extern s32 gScreens;             /* background layer settings */
 extern s32 gSaveManagerHigh;
 s32 GetObjectArtFrameCount(s32, s32, s32);
-s32 IsSceneEnabled(void);
+s32 IsSaveFlag2ClearOrEditLocked(void);
 u32 ReadRuleBits(s32, s32, s32);
 u32 ClampUnsigned_021e389c(u32, u32, u32);
 void AdvanceSequenceCounter(EditorStateMachine *, s32);
 void PlaySoundIfEnabled(void *, s32);
-void PlaySoundEffectAlt(void *, s32);
+void StopSoundEffect(void *, s32);
 void StopSoundHandle_02005be0(void *, s32);
 void JumpMotionToEnd(void *);
 void SetControlVisibility(void *, s32);
-void SetControlPositionAndRefresh(EditorPanel *, s16, s16);
+void PlaceDisplayObject(EditorPanel *, s16, s16);
 void NNS_SndPlayerSetVolume(u32 *, s8);
 void SetEditorPanelInputDisabled(MicrogameEditor *, s32);
 void LoadEditorPanelTiles1400(MicrogameEditor *);
@@ -78,7 +77,7 @@ void OpenEditorTimeCondition(MicrogameEditor *, s32);
 void OpenEditorDirectionChoice(MicrogameEditor *, s32);
 void OpenEditorSpeedChoice(MicrogameEditor *, s32);
 void OpenEditorSetupConfirmation(MicrogameEditor *, s32);
-void ConfigureSelectionPrompt_02202ad0(MicrogameEditor *);
+void AskEditorAddAction(MicrogameEditor *);
 void OpenWinConditionGroupList(MicrogameEditor *, s32);
 
 /* A callback copied as two words. */
@@ -132,13 +131,13 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
     u32 kind;
     u32 actionKind;
 
-    if (editor->state.current == 29) {
+    if (editor->state.current == EDITOR_ASK_ACTION) {
         SetEditorPanelInputDisabled(editor, 0);
     } else {
         *(EditorPair *)&panel->onUpdate = *(const EditorPair *)&gNoCallback;
         *(EditorPair *)&panel->onFinish = *(const EditorPair *)&gNoCallback;
         SetControlVisibility(panel, 0);
-        SetControlPositionAndRefresh(panel, 0, 0);
+        PlaceDisplayObject(panel, 0, 0);
     }
     LAYER_SETTING_188 = 5;
     *(EditorPair *)&editor->panelF370.onUpdate = *(const EditorPair *)&gNoCallback;
@@ -149,76 +148,76 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
     NNS_SndPlayerSetVolume((u32 *) editor->sound29E8, 0x7F);
     state = editor->state.current;
     switch (state) {
-    case 3:
+    case EDITOR_START_ART:
         if (GetObjectArtFrameCount(EDITED_GAME, editor->object, editor->chosenArt) != 1) {
-            editor->state.next = 4;
+            editor->state.next = EDITOR_START_ART_PLAYBACK;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorArtPlaybackChoice(editor, 0);
             return;
         }
         /* one frame: falls through */
-    case 4:
-        editor->state.next = 5;
+    case EDITOR_START_ART_PLAYBACK:
+        editor->state.next = EDITOR_START_PLACE_KIND;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorRowChoice(editor, 0);
         LoadEditorPanelTiles3700(editor);
         return;
-    case 5:
+    case EDITOR_START_PLACE_KIND:
         placement = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 4, 3), 0U, 1U);
         switch (placement) {
         case 0:
-            editor->state.next = 6;
+            editor->state.next = EDITOR_START_POINT_OR_AREA;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             return;
         case 1:
-            editor->state.next = 10;
+            editor->state.next = EDITOR_START_ATTACH_OBJECT;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorObjectChoice(editor, 0);
             return;
         }
         break;
-    case 6:
+    case EDITOR_START_POINT_OR_AREA:
         value = editor->pickedValue;
         switch (value) {
         case 0:
-            editor->state.next = 8;
+            editor->state.next = EDITOR_START_POINT;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorObjectPosition(editor, 0);
             return;
         case 1:
-            editor->state.next = 7;
+            editor->state.next = EDITOR_START_OVERLAP;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             return;
         }
         break;
-    case 7:
-        editor->state.next = 9;
+    case EDITOR_START_OVERLAP:
+        editor->state.next = EDITOR_START_AREA;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorRegionBounds(editor, 0);
         return;
-    case 8:
-        editor->state.next = 12;
+    case EDITOR_START_POINT:
+        editor->state.next = EDITOR_START_CONFIRM;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 9:
-        editor->state.next = 12;
+    case EDITOR_START_AREA:
+        editor->state.next = EDITOR_START_CONFIRM;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 10:
-        editor->state.next = 11;
+    case EDITOR_START_ATTACH_OBJECT:
+        editor->state.next = EDITOR_START_ATTACH_POINT;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorObjectPosition(editor, 0);
         return;
-    case 11:
-        editor->state.next = 12;
+    case EDITOR_START_ATTACH_POINT:
+        editor->state.next = EDITOR_START_CONFIRM;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 12:
+    case EDITOR_START_CONFIRM:
         editor->state.next = EDITOR_OBJECT_RULE;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorRecordControls(editor, 0);
@@ -229,98 +228,98 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
         default:
             break;
         case 1:
-            editor->state.next = 15;
+            editor->state.next = EDITOR_TAP_TARGET;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             break;
         case 2:
-            editor->state.next = 16;
+            editor->state.next = EDITOR_TIME_KIND;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             break;
         case 3:
-            editor->state.next = 18;
+            editor->state.next = EDITOR_CONTACT_KIND;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             break;
         case 4:
-            editor->state.next = 23;
+            editor->state.next = EDITOR_SWITCH_OBJECT;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorObjectChoice(editor, 0);
             break;
         case 5:
-            editor->state.next = 25;
+            editor->state.next = EDITOR_ART_TEST;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             break;
         case 6:
-            editor->state.next = 27;
+            editor->state.next = EDITOR_OUTCOME_TEST;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorChoiceGrid(editor, 0);
             break;
         }
         ShowConditionKindIcon(editor);
         return;
-    case 15:
+    case EDITOR_TAP_TARGET:
         editor->state.next = EDITOR_EDIT_CONDITION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 17:
-    case 21:
-    case 22:
-    case 24:
-    case 26:
-    case 27:
+    case EDITOR_TIME:
+    case EDITOR_CONTACT_OBJECT:
+    case EDITOR_CONTACT_AREA:
+    case EDITOR_SWITCH_TEST:
+    case EDITOR_ART_TEST_ART:
+    case EDITOR_OUTCOME_TEST:
         editor->state.next = EDITOR_EDIT_CONDITION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 16:
-        editor->state.next = 17;
+    case EDITOR_TIME_KIND:
+        editor->state.next = EDITOR_TIME;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorTimeCondition(editor, 0);
         return;
-    case 18:
+    case EDITOR_CONTACT_KIND:
         value2 = editor->pickedValue;
         switch (value2) {
         case 0:
-            editor->state.next = 19;
+            editor->state.next = EDITOR_TOUCH_SHAPE;
             AdvanceSequenceCounter(&editor->state, 0);
             break;
         case 1:
-            editor->state.next = 20;
+            editor->state.next = EDITOR_OVERLAP_SHAPE;
             AdvanceSequenceCounter(&editor->state, 0);
             break;
         }
         OpenEditorRowChoice(editor, 0);
         return;
-    case 19:
-    case 20:
+    case EDITOR_TOUCH_SHAPE:
+    case EDITOR_OVERLAP_SHAPE:
         value3 = editor->pickedValue;
         switch (value3) {
         case 0:
-            editor->state.next = 21;
+            editor->state.next = EDITOR_CONTACT_OBJECT;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorObjectChoice(editor, 0);
             return;
         case 1:
-            editor->state.next = 22;
+            editor->state.next = EDITOR_CONTACT_AREA;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorRegionBounds(editor, 0);
             return;
         }
         break;
-    case 23:
-        editor->state.next = 24;
+    case EDITOR_SWITCH_OBJECT:
+        editor->state.next = EDITOR_SWITCH_TEST;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorRowChoice(editor, 0);
         return;
-    case 25:
+    case EDITOR_ART_TEST:
         value4 = editor->pickedValue;
         switch (value4) {
         case 0:
-            editor->state.next = 26;
+            editor->state.next = EDITOR_ART_TEST_ART;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorArtChoice(editor, 0);
             return;
@@ -333,17 +332,17 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
         break;
     case EDITOR_EDIT_CONDITION:
         if (NEW_RULE != 0) {
-            editor->state.next = 29;
+            editor->state.next = EDITOR_ASK_ACTION;
             AdvanceSequenceCounter(&editor->state, 0);
-            ConfigureSelectionPrompt_02202ad0(editor);
-            PlaySoundEffectAlt(editor->sound29E8, 0x10);
+            AskEditorAddAction(editor);
+            StopSoundEffect(editor->sound29E8, 0x10);
             return;
         }
         editor->state.next = EDITOR_OBJECT_RULE;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorRecordControls(editor, 0);
         return;
-    case 29:
+    case EDITOR_ASK_ACTION:
         editor->state.next = EDITOR_PICK_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorChoiceGrid(editor, 0);
@@ -351,7 +350,7 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
         JumpMotionToEnd(editor->controlsEDB0[1].animation);
         JumpMotionToEnd(editor->controlsEDB0[0].animation);
         LoadEditorPanelTiles1400(editor);
-        if (IsSceneEnabled() == 0) {
+        if (IsSaveFlag2ClearOrEditLocked() == 0) {
             return;
         }
         PlaySoundIfEnabled(editor->sound29E8, 0x16D);
@@ -362,12 +361,12 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
         default:
             break;
         case 1:
-            editor->state.next = 31;
+            editor->state.next = EDITOR_TRAVEL_TYPE;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorChoiceGrid(editor, 0);
             break;
         case 2:
-            editor->state.next = 56;
+            editor->state.next = EDITOR_SWITCH_ACTION;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             break;
@@ -377,30 +376,30 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
             OpenEditorSetupConfirmation(editor, 0);
             break;
         case 4:
-            editor->state.next = 57;
+            editor->state.next = EDITOR_ART_ACTION;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             break;
         case 5:
-            editor->state.next = 60;
+            editor->state.next = EDITOR_SOUND_CATEGORY;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorChoiceGrid(editor, 0);
             break;
         case 6:
-            editor->state.next = 62;
+            editor->state.next = EDITOR_STAGE_EFFECT;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorChoiceGrid(editor, 0);
             break;
         }
         ShowActionKindIcon(editor);
         return;
-    case 31:
+    case EDITOR_TRAVEL_TYPE:
         subKind = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 4, 4), 0U, 5U);
         switch (subKind) {
         default:
             break;
         case 0:
-            editor->state.next = 32;
+            editor->state.next = EDITOR_GO_START_KIND;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             break;
@@ -410,197 +409,197 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
             OpenEditorSetupConfirmation(editor, 0);
             break;
         case 2:
-            editor->state.next = 41;
+            editor->state.next = EDITOR_JUMP_KIND;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             break;
         case 3:
-            editor->state.next = 48;
+            editor->state.next = EDITOR_SWAP_OBJECT;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorObjectChoice(editor, 0);
             break;
         case 4:
-            editor->state.next = 49;
+            editor->state.next = EDITOR_ROAM_STYLE;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorChoiceGrid(editor, 0);
             break;
         case 5:
-            editor->state.next = 53;
+            editor->state.next = EDITOR_TARGET_OBJECT;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorObjectChoice(editor, 0);
             break;
         }
         DrawMoveModeIconSprite(editor);
         return;
-    case 32:
+    case EDITOR_GO_START_KIND:
         bits8 = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 8, 2), 0U, 1U);
         switch (bits8) {
         case 0:
-            editor->state.next = 37;
+            editor->state.next = EDITOR_GO_DIRECTION_KIND;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             return;
         case 1:
-            editor->state.next = 33;
+            editor->state.next = EDITOR_GO_START_POINT_OR_OBJECT;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             return;
         }
         break;
-    case 33:
+    case EDITOR_GO_START_POINT_OR_OBJECT:
         bits10 = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 0xA, 2), 0U, 1U);
         switch (bits10) {
         case 0:
-            editor->state.next = 34;
+            editor->state.next = EDITOR_GO_START_POINT;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorObjectPosition(editor, 0);
             return;
         case 1:
-            editor->state.next = 35;
+            editor->state.next = EDITOR_GO_START_OBJECT;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorObjectChoice(editor, 0);
             return;
         }
         break;
-    case 34:
-        editor->state.next = 37;
+    case EDITOR_GO_START_POINT:
+        editor->state.next = EDITOR_GO_DIRECTION_KIND;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorRowChoice(editor, 0);
         return;
-    case 35:
-        editor->state.next = 36;
+    case EDITOR_GO_START_OBJECT:
+        editor->state.next = EDITOR_GO_START_OBJECT_POINT;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorObjectPosition(editor, 0);
         return;
-    case 36:
-        editor->state.next = 37;
+    case EDITOR_GO_START_OBJECT_POINT:
+        editor->state.next = EDITOR_GO_DIRECTION_KIND;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorRowChoice(editor, 0);
         return;
-    case 37:
+    case EDITOR_GO_DIRECTION_KIND:
         directionMode = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 0x24, 2), 0U, 2U);
         switch (directionMode) {
         case 0:
-            editor->state.next = 39;
+            editor->state.next = EDITOR_GO_DIRECTION;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorDirectionChoice(editor, 0);
             return;
         case 1:
-            editor->state.next = 40;
+            editor->state.next = EDITOR_GO_SPEED;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorSpeedChoice(editor, 0);
             return;
         case 2:
-            editor->state.next = 38;
+            editor->state.next = EDITOR_GO_TARGET_POINT;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorObjectPosition(editor, 0);
             return;
         }
         break;
-    case 38:
-    case 39:
-        editor->state.next = 40;
+    case EDITOR_GO_TARGET_POINT:
+    case EDITOR_GO_DIRECTION:
+        editor->state.next = EDITOR_GO_SPEED;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSpeedChoice(editor, 0);
         return;
-    case 40:
+    case EDITOR_GO_SPEED:
         editor->state.next = EDITOR_EDIT_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 41:
+    case EDITOR_JUMP_KIND:
         bits8b = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 8, 4), 0U, 1U);
         switch (bits8b) {
         case 0:
-            editor->state.next = 42;
+            editor->state.next = EDITOR_JUMP_POINT_OR_AREA;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             return;
         case 1:
-            editor->state.next = 46;
+            editor->state.next = EDITOR_JUMP_OBJECT;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorObjectChoice(editor, 0);
             return;
         }
         break;
-    case 42:
+    case EDITOR_JUMP_POINT_OR_AREA:
         bits12 = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 0xC, 3), 0U, 1U);
         switch (bits12) {
         case 0:
-            editor->state.next = 44;
+            editor->state.next = EDITOR_JUMP_POINT;
             AdvanceSequenceCounter(&editor->state, 0);
             LoadEditorObjectPosition(editor, 0);
             return;
         case 1:
-            editor->state.next = 43;
+            editor->state.next = EDITOR_JUMP_OVERLAP;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorRowChoice(editor, 0);
             return;
         }
         break;
-    case 43:
-        editor->state.next = 45;
+    case EDITOR_JUMP_OVERLAP:
+        editor->state.next = EDITOR_JUMP_AREA;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorRegionBounds(editor, 0);
         return;
-    case 44:
-    case 45:
-    case 47:
-    case 48:
+    case EDITOR_JUMP_POINT:
+    case EDITOR_JUMP_AREA:
+    case EDITOR_JUMP_OBJECT_POINT:
+    case EDITOR_SWAP_OBJECT:
         editor->state.next = EDITOR_EDIT_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 46:
-        editor->state.next = 47;
+    case EDITOR_JUMP_OBJECT:
+        editor->state.next = EDITOR_JUMP_OBJECT_POINT;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorObjectPosition(editor, 0);
         return;
-    case 49:
-        editor->state.next = 50;
+    case EDITOR_ROAM_STYLE:
+        editor->state.next = EDITOR_ROAM_OVERLAP;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorRowChoice(editor, 0);
         return;
-    case 50:
-        editor->state.next = 51;
+    case EDITOR_ROAM_OVERLAP:
+        editor->state.next = EDITOR_ROAM_AREA;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorRegionBounds(editor, 0);
         return;
-    case 51:
-        editor->state.next = 52;
+    case EDITOR_ROAM_AREA:
+        editor->state.next = EDITOR_ROAM_SPEED;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSpeedChoice(editor, 0);
         return;
-    case 52:
+    case EDITOR_ROAM_SPEED:
         editor->state.next = EDITOR_EDIT_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 53:
-        editor->state.next = 54;
+    case EDITOR_TARGET_OBJECT:
+        editor->state.next = EDITOR_TARGET_OBJECT_POINT;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorObjectPosition(editor, 0);
         return;
-    case 54:
-        editor->state.next = 55;
+    case EDITOR_TARGET_OBJECT_POINT:
+        editor->state.next = EDITOR_TARGET_SPEED;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSpeedChoice(editor, 0);
         return;
-    case 55:
+    case EDITOR_TARGET_SPEED:
         editor->state.next = EDITOR_EDIT_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 56:
+    case EDITOR_SWITCH_ACTION:
         editor->state.next = EDITOR_EDIT_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 57:
+    case EDITOR_ART_ACTION:
         bits4 = ClampUnsigned_021e389c(ReadRuleBits((editor->actionIndex * 0xC) + (s32) editor->editingRule.actions, 4, 8), 0U, 1U);
         switch (bits4) {
         case 0:
-            editor->state.next = 58;
+            editor->state.next = EDITOR_ART_ACTION_ART;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorArtChoice(editor, 0);
             return;
@@ -611,30 +610,30 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
             return;
         }
         break;
-    case 58:
+    case EDITOR_ART_ACTION_ART:
         if (GetObjectArtFrameCount(EDITED_GAME, editor->object, editor->chosenArt) != 1) {
-            editor->state.next = 59;
+            editor->state.next = EDITOR_ART_ACTION_PLAYBACK;
             AdvanceSequenceCounter(&editor->state, 0);
             OpenEditorArtPlaybackChoice(editor, 0);
             return;
         }
         /* one frame: falls through */
-    case 59:
+    case EDITOR_ART_ACTION_PLAYBACK:
         editor->state.next = EDITOR_EDIT_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 60:
-        editor->state.next = 61;
+    case EDITOR_SOUND_CATEGORY:
+        editor->state.next = EDITOR_SOUND;
         AdvanceSequenceCounter(&editor->state, 0);
         LoadEditorChoiceGrid(editor, 0);
         return;
-    case 61:
+    case EDITOR_SOUND:
         editor->state.next = EDITOR_EDIT_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
         return;
-    case 62:
+    case EDITOR_STAGE_EFFECT:
         editor->state.next = EDITOR_EDIT_ACTION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);
@@ -645,11 +644,11 @@ void AdvanceEditorRuleWizardState(MicrogameEditor *editor, EditorPanel *panel) {
         LoadEditorRecordControls(editor, 0);
         return;
     case EDITOR_PICK_WIN_CONDITION:
-        editor->state.next = 67;
+        editor->state.next = EDITOR_WIN_SWITCH_TEST;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorRowChoice(editor, 0);
         return;
-    case 67:
+    case EDITOR_WIN_SWITCH_TEST:
         editor->state.next = EDITOR_EDIT_WIN_CONDITION;
         AdvanceSequenceCounter(&editor->state, 0);
         OpenEditorSetupConfirmation(editor, 0);

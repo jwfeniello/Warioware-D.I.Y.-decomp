@@ -4,7 +4,7 @@
 #define AdvanceSequenceCounter target_02001c50
 #define ReleaseImageBuffer target_01ff8364
 #define SetControlVisibility target_0200ea20
-#define DecrementCounter_02039d1c target_02039d1c
+#define CountDownIdleTimer target_02039d1c
 #define IncrementCounter target_02039d4c
 #define gMessageBank target_021a2760
 #define gSaveManagerHigh target_021cad24
@@ -12,7 +12,7 @@
 #define SetEntryAnimationIfChanged target_02011994
 #define IsMicrogameEndDelayElapsed target_01ffd368
 #define IsMicrogameTimeUp target_01ffd2b8
-#define CloseEditorPreview target_021e40ac
+#define StopTrialPlay target_021e40ac
 #define IsNewRuleLocked target_022063dc
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
@@ -37,7 +37,7 @@ void SetControlVisibility(EditorControl *p, int v);
 void SetEntryAnimationIfChanged(EditorControl *p, int a, int b);
 int IsMicrogameEndDelayElapsed(MicrogameRuntime *p);
 int IsMicrogameTimeUp(MicrogameRuntime *p);
-void CloseEditorPreview(MicrogameEditor *o, EditorControl *p);
+void StopTrialPlay(MicrogameEditor *o, EditorControl *p);
 int IsNewRuleLocked(MicrogameEditor *o);
 u32 GetMessageString(u8 *p, u32 id);
 void SetPromptTextImmediate(MicrogameEditor *o, u32 v);
@@ -46,7 +46,7 @@ void DrawNextMessageGlyph(MicrogameEditor *o);
 void NNS_SndPlayerSetVolume(void *p, s32 v);
 int GetSpriteTileNumber(void *p);
 void QueueCanvasToVramDmaCopy(void *p, int a, int b, int c, int d);
-int DecrementCounter_02039d1c(MicrogameEditor *o);
+int CountDownIdleTimer(MicrogameEditor *o);
 void IncrementCounter(MicrogameEditor *o, int v);
 }
 
@@ -83,7 +83,7 @@ struct VIface {
  * up to 127
  * when the preview is paused or its time is up, else to 0. While paused,
  * animates the art button 16 sprite from image 2848[3] (16 frames of 0x400
- * bytes, on both screens). Finally, when DecrementCounter_02039d1c returns
+ * bytes, on both screens). Finally, when CountDownIdleTimer returns
  * nonzero, counts an editing frame in the game (GAME_EDIT_TIME), and calls
  * IncrementCounter(editor, 0). */
 extern "C" void UpdateMicrogameEditorFrame(MicrogameEditor *editor)
@@ -106,7 +106,7 @@ extern "C" void UpdateMicrogameEditorFrame(MicrogameEditor *editor)
         }
         if (IsMicrogameEndDelayElapsed(&editor->runtime) != 0) {
             editor->pad2B764 = editor->runtime.won;
-            CloseEditorPreview(editor, editor->controls56C0);
+            StopTrialPlay(editor, editor->controls56C0);
             if (IsNewRuleLocked(editor) == 0)
                 SetPromptTextImmediate(editor, GetMessageString(gMessageBank, 0x150017));
         }
@@ -147,7 +147,7 @@ extern "C" void UpdateMicrogameEditorFrame(MicrogameEditor *editor)
         QueueCanvasToVramDmaCopy(editor->images2848[3], 0x28, x, y + 0x400, 0x400);
     }
 
-    if (DecrementCounter_02039d1c(editor) != 0) {
+    if (CountDownIdleTimer(editor) != 0) {
         u32 *counter = (u32 *)(*(u8 **)(gSaveManagerHigh + 0xb2c) + GAME_EDIT_TIME);
         if (counter[2] < MAX_EDIT_FRAMES)
             counter[2]++;

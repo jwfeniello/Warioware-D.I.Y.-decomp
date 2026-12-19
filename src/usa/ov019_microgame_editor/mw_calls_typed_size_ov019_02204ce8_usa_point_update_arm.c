@@ -1,7 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FinishEditorListScroll ov019_02204ce8_usa_point_update
 #define SetEntryAnimation target_02011960
+#define gMicrogameEditorCallbacks target_0220b5e0
 /* NAMES END */
 /* WarioWare D.I.Y., ARM946E-S. */
 typedef unsigned int u32;
@@ -10,7 +10,7 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
 /* The editor's member callbacks (8 bytes each). */
-extern EditorCallback target_0220b5e0[];
+extern EditorCallback gMicrogameEditorCallbacks[];
 void SetEntryAnimation(EditorControl *, s32, s32 animation);
 
 #define SCROLL_ARROW_ACTIVE 0
@@ -49,8 +49,8 @@ void FinishEditorListScroll(MicrogameEditor *editor) {
     editor->control11B10.imageF4 = 1;
     {
         EditorCallback callback;
-        callback.words[0] = target_0220b5e0[LIST_PANEL_CALLBACK].words[0];
-        callback.words[1] = target_0220b5e0[LIST_PANEL_CALLBACK].words[1] - THIS_ADJUSTMENT;
+        callback.words[0] = gMicrogameEditorCallbacks[LIST_PANEL_CALLBACK].words[0];
+        callback.words[1] = gMicrogameEditorCallbacks[LIST_PANEL_CALLBACK].words[1] - THIS_ADJUSTMENT;
         editor->listPanelA.onUpdate = callback;
     }
 }

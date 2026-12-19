@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferAlternatePromptA ov005_021ee820_usa_m2c_stackargs_objects_sweep_sp2p4_args
 #define gMessageBank target_021a2760

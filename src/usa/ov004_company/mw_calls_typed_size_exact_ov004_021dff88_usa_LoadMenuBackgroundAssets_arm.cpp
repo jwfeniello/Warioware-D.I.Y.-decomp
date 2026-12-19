@@ -2,25 +2,25 @@
 #define LoadCompanyRoomGraphics ov004_021dff88_usa_LoadMenuBackgroundAssets
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadTileResourceAt target_02008fac
-#define LoadSceneResourceDefault target_02007a58
+#define LoadPaletteFile target_02007a58
 #define gSound target_020ca010
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define CheckFileExistsWhenIdle target_0200604c
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadScreenSoundGroup target_0200604c
 #define PlayMusicOnce target_02005f30
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
 #define SetMessageWindowText target_02043ae4
 #define AllocateTileBuffer target_02008d08
-#define ReloadBackgroundPalettes target_02009b8c
+#define ClearAllBgLayers target_02009b8c
 #define ClearGraphicsVram target_02008154
 #define CopyTilemapRectangle target_0200906c
-#define CallLoadCanvasTextScreen target_02043688
+#define LoadMessageWindowThunk target_02043688
 #define OpenMessageWindow target_02043aa0
 #define DrawLobbyDoors target_021e42a4
 #define gSaveManager target_021a2d24
 #define LoadCanvasCharFileWithFormat target_01ff8540
-#define LoadTwoResources target_0200136c
-#define SetSceneLayerParams target_02008ddc
+#define SetRomDirectory target_0200136c
+#define SetTilemapFormatAndSize target_02008ddc
 #define CopyTilemap target_02008fe0
 #define ResetBackgroundLayers target_02009b20
 #define gPalettes target_021a0a6c
@@ -64,23 +64,23 @@ extern u8 *target_021ed2d8[];  /* room 9 characters, per technique */
 extern u8 *target_021ed358[];  /* room 9 palette, per technique */
 extern u8 gCompanyDoor, gCompanyLesson;
 extern short gCompanyEntry;
-int GetSpriteShapeSizeIndex(int);
+int GetPaletteIndexForTarget(int);
 u8 *GetMessageString(u8 *, int);
 void LoadCanvasCharFileWithFormat(CanvasSurface *, u8 *, int, int);
-void LoadTwoResources(u8 *);
+void SetRomDirectory(u8 *);
 void PlayMusicOnce(u8 *, int);
-void CheckFileExistsWhenIdle(u8 *, int);
-void LoadSceneResourceDefault(void *, u8 *, int);
+void LoadScreenSoundGroup(u8 *, int);
+void LoadPaletteFile(void *, u8 *, int);
 void ClearGraphicsVram(int);
 void LoadCharacterGraphicsFile(int, u8 *, int, int);
 void AllocateTileBuffer(BgLayer *, int);
-void SetSceneLayerParams(BgLayer *, int, int);
+void SetTilemapFormatAndSize(BgLayer *, int, int);
 void LoadTileResourceAt(BgLayer *, int, CompanyTilemap *);
 void CopyTilemap(BgLayer *, int, int, CompanyTilemap *);
 void CopyTilemapRectangle(BgLayer *, int, int, int, int, CompanyTilemap *, int, int);
 void ResetBackgroundLayers(BgLayer *);
-u8 *ReloadBackgroundPalettes(BgLayer *);
-void CallLoadCanvasTextScreen(void *);
+u8 *ClearAllBgLayers(BgLayer *);
+void LoadMessageWindowThunk(void *);
 void OpenMessageWindow(void *, int);
 void SetMessageWindowText(void *, u8 *);
 void DrawLobbyDoors(CompanyScene *, int);
@@ -101,7 +101,7 @@ void DrawLobbyDoors(CompanyScene *, int);
  * palettes and characters of both screens, which BGs are shown, the
  * room's tilemaps, and for some rooms the message window's text ("new
  * lesson" or "new step" while one is left) or sprite priorities; then
- * starts the room's music (CheckFileExistsWhenIdle, probably) and screen
+ * starts the room's music (LoadScreenSoundGroup, probably) and screen
  * fade. */
 extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
   PaletteBuffer *palettes = gPalettes;
@@ -114,13 +114,13 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
   ClearGraphicsVram(0x14);
   ClearGraphicsVram(0x24);
   ResetBackgroundLayers(&layers[0]);
-  ReloadBackgroundPalettes(&layers[0]);
-  LoadTwoResources(target_021f0db8);
+  ClearAllBgLayers(&layers[0]);
+  SetRomDirectory(target_021f0db8);
   switch (room) {
   case COMPANY_ROOM_LOBBY:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0dc8,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0dc8,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0ddc,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0ddc,
                     0);
     LoadCharacterGraphicsFile(0x24, target_021f0df0, 0, 1);
     if (state[SAVE_ENTRANCE_FLAG] != 0) {
@@ -128,8 +128,8 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     } else {
       LoadCharacterGraphicsFile(0x17, target_021f0e28, 0, 1);
     }
-    SetSceneLayerParams(&layers[3], 1, 1);
-    ReloadBackgroundPalettes(&layers[0]);
+    SetTilemapFormatAndSize(&layers[3], 1, 1);
+    ClearAllBgLayers(&layers[0]);
     layers[6].visible = 1;
     layers[4].visible = 1;
     layers[3].visible = 1;
@@ -140,13 +140,13 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
       LoadTileResourceAt(&layers[3], 0, &s->lobbyTilemaps[1]);
     }
     DrawLobbyDoors(s, gCompanyDoor);
-    CheckFileExistsWhenIdle(gSound, 0xD);
+    LoadScreenSoundGroup(gSound, 0xD);
     PlayMusicOnce(gSound, 0x152);
     return;
   case COMPANY_ROOM_CLASS:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0e48,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0e48,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0e5c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0e5c,
                     0);
     LoadCharacterGraphicsFile(0x24, target_021f0e70, 0, 1);
     LoadCharacterGraphicsFile(0x14, target_021f0e84, 0, 1);
@@ -157,13 +157,13 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     layers[1].visible = 1;
     LoadTileResourceAt(&layers[4], 0, &s->classTilemaps[0]);
     LoadTileResourceAt(&layers[0], 0, &s->classTilemaps[1]);
-    CheckFileExistsWhenIdle(gSound, 0xE);
+    LoadScreenSoundGroup(gSound, 0xE);
     PlayMusicOnce(gSound, 0x153);
     return;
   case COMPANY_ROOM_LESSONS:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0e48,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0e48,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0e5c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0e5c,
                     0);
     LoadCharacterGraphicsFile(0x24, target_021f0e70, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021f0e70, 0, 1);
@@ -181,20 +181,20 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
       pageIndex = 4;
     }
     LoadTileResourceAt(&layers[0], 0, &s->lessonTilemaps[pageIndex]);
-    CallLoadCanvasTextScreen(s->base.messageWindow);
+    LoadMessageWindowThunk(s->base.messageWindow);
     OpenMessageWindow(s->base.messageWindow, 0x18);
     if ((u32)s->lessonProgress[2] <= COMPANY_LESSON_2_STEPS) {
       SetMessageWindowText(s->base.messageWindow, GetMessageString(gMessageBank, MESSAGE_NEW_LESSON));
     } else {
       SetMessageWindowText(s->base.messageWindow, GetMessageString(gMessageBank, MESSAGE_SELECT_LESSON));
     }
-    CheckFileExistsWhenIdle(gSound, 0xE);
+    LoadScreenSoundGroup(gSound, 0xE);
     PlayMusicOnce(gSound, 0x153);
     return;
   case COMPANY_ROOM_JOBS:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0e98,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0e98,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0eac,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0eac,
                     0);
     LoadCharacterGraphicsFile(0x24, target_021f0ec0, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021f0ec0, 0, 1);
@@ -211,15 +211,15 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     CopyTilemap(&layers[5], 0, 0, &s->jobTilemaps[1]);
     LoadTileResourceAt(&layers[4], 0, &s->jobTilemaps[0]);
     LoadTileResourceAt(&layers[2], 0, &s->jobTilemaps[3]);
-    CheckFileExistsWhenIdle(gSound, 0x10);
+    LoadScreenSoundGroup(gSound, 0x10);
     PlayMusicOnce(gSound, 0x155);
     s->jobDetailSprites[0].attributes = (u16)((s->jobDetailSprites[0].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | COMPANY_SPRITE_PRIORITY_2);
     s->jobDetailSprites[1].attributes = (u16)((s->jobDetailSprites[1].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | COMPANY_SPRITE_PRIORITY_2);
     return;
   case COMPANY_ROOM_STEPS:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0e48,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0e48,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0e5c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0e5c,
                     0);
     LoadCharacterGraphicsFile(0x24, target_021f0e70, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021f0e70, 0, 1);
@@ -243,7 +243,7 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
                       rowHeight, &s->stepTilemaps[2], 0, 0);
       row += 1;
     } while (row < STEP_LIST_ROWS);
-    CallLoadCanvasTextScreen(s->base.messageWindow);
+    LoadMessageWindowThunk(s->base.messageWindow);
     OpenMessageWindow(s->base.messageWindow, 0x18);
     switch (gCompanyLesson) {
     case 0:
@@ -268,13 +268,13 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
       }
       break;
     }
-    CheckFileExistsWhenIdle(gSound, 0xE);
+    LoadScreenSoundGroup(gSound, 0xE);
     PlayMusicOnce(gSound, 0x153);
     return;
   case COMPANY_ROOM_DOJO:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0f08,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f08,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
                     0);
     LoadCharacterGraphicsFile(0x24, target_021f0f30, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021f0f4c, 0, 1);
@@ -284,13 +284,13 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     layers[0].visible = 1;
     LoadTileResourceAt(&layers[4], 0, &s->dojoTilemaps[0]);
     LoadTileResourceAt(&layers[0], 0, &s->dojoTilemaps[1]);
-    CheckFileExistsWhenIdle(gSound, 0x11);
+    LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x156);
     return;
   case COMPANY_ROOM_PROBLEM:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0f08,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f08,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
                     0);
     LoadCharacterGraphicsFile(0x24, target_021f0f30, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021f0f4c, 0, 1);
@@ -299,7 +299,7 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     LoadCharacterGraphicsFile(0x17, target_021f0f7c, 0, 1);
     AllocateTileBuffer(&layers[2], 3U);
     AllocateTileBuffer(&layers[3], 3U);
-    ReloadBackgroundPalettes(&layers[0]);
+    ClearAllBgLayers(&layers[0]);
     layers[4].visible = 1;
     layers[5].visible = 1;
     layers[0].visible = 1;
@@ -310,7 +310,7 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     LoadTileResourceAt(&layers[0], 0, &s->problemTilemaps[1]);
     LoadTileResourceAt(&layers[3], 0, &s->problemTilemaps[2]);
     LoadTileResourceAt(&layers[2], 0, &s->problemTilemaps[3]);
-    CheckFileExistsWhenIdle(gSound, 0x11);
+    LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x156);
     s->problemSprites[2].attributes = (u16)((s->problemSprites[2].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | COMPANY_SPRITE_PRIORITY_2);
     s->problemSprites[3].attributes = (u16)((s->problemSprites[3].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | COMPANY_SPRITE_PRIORITY_2);
@@ -319,9 +319,9 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     s->problemSprites[7].attributes = (u16)((s->problemSprites[7].attributes & ~SCENE_SPRITE_PRIORITY_MASK) | COMPANY_SPRITE_PRIORITY_2);
     return;
   case COMPANY_ROOM_HINT:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0f08,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f08,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
                     0);
     LoadCharacterGraphicsFile(0x24, target_021f0f98, 0, 1);
     LoadCharacterGraphicsFile(0x14, target_021f0f64, 0, 1);
@@ -329,13 +329,13 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     layers[0].visible = 1;
     LoadTileResourceAt(&layers[4], 0, &s->hintTilemaps[0]);
     LoadTileResourceAt(&layers[0], 0, &s->hintTilemaps[1]);
-    CheckFileExistsWhenIdle(gSound, 0x11);
+    LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x156);
     return;
   case COMPANY_ROOM_RESULT:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f1c,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
                     0);
     LoadCharacterGraphicsFile(0x24, target_021f0fb4, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021f0fd0, 0, 1);
@@ -349,27 +349,27 @@ extern "C" void LoadCompanyRoomGraphics(CompanyScene *s, int room) {
     layers[1].visible = 1;
     LoadTileResourceAt(&layers[5], 0, &s->resultTilemaps[0]);
     LoadTileResourceAt(&layers[2], 0, &s->resultTilemaps[7]);
-    CheckFileExistsWhenIdle(gSound, 0x11);
+    LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x158);
     return;
   case COMPANY_ROOM_9:
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x24)], target_021f0f08,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x24)], target_021f0f08,
                     0);
-    LoadSceneResourceDefault(&palettes[GetSpriteShapeSizeIndex(0x14)], target_021f0f1c,
+    LoadPaletteFile(&palettes[GetPaletteIndexForTarget(0x14)], target_021f0f1c,
                     0);
-    LoadSceneResourceDefault(s->palettes[2], target_021ed358[gCompanyEntry], 0);
+    LoadPaletteFile(s->palettes[2], target_021ed358[gCompanyEntry], 0);
     LoadCharacterGraphicsFile(0x24, target_021f0f4c, 0, 1);
     LoadCharacterGraphicsFile(0x25, target_021ed2d8[gCompanyEntry], 0, 1);
     LoadCharacterGraphicsFile(0x14, target_021f0f64, 0, 1);
     AllocateTileBuffer(&layers[0], 3U);
     AllocateTileBuffer(&layers[2], 3U);
-    ReloadBackgroundPalettes(&layers[0]);
+    ClearAllBgLayers(&layers[0]);
     layers[4].visible = 1;
     layers[5].visible = 1;
     layers[0].visible = 1;
     layers[2].visible = 1;
     LoadTileResourceAt(&layers[4], 0, &s->tilemaps3074[0]);
-    CheckFileExistsWhenIdle(gSound, 0x11);
+    LoadScreenSoundGroup(gSound, 0x11);
     PlayMusicOnce(gSound, 0x15D);
     return;
   }

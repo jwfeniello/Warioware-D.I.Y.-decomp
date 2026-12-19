@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ConstructRadioButtonContainer main_02011bc0_usa_InitCallbackWidget
 #define gNoCallback target_020bfc00
-#define ConstructMenuControlBase target_0200fe84
+#define ConstructDisplayContainer target_0200fe84
 /* NAMES END */
 #include "wwdiy/display.h"
 class Receiver;
@@ -12,7 +12,7 @@ typedef void (Receiver::*Callback)(void *);
 extern "C" {
 extern Callback gRadioButtonHandlers[], gNoCallback;
 extern const DisplayMethods gRadioGroupVtable[];
-void ConstructMenuControlBase(DisplayRadioGroup *group);
+void ConstructDisplayContainer(DisplayRadioGroup *group);
 }
 
 #define CALLBACK(field) (*(Callback *)&(field))
@@ -23,7 +23,7 @@ void ConstructMenuControlBase(DisplayRadioGroup *group);
  * buttons take the touch as well. The empty callback is copied through a
  * local as the retail code does. */
 extern "C" DisplayRadioGroup *ConstructRadioButtonContainer(DisplayRadioGroup *group) {
-  ConstructMenuControlBase(group);
+  ConstructDisplayContainer(group);
   group->object.methods = gRadioGroupVtable;
   group->selected = 0;
   group->previous = 0;

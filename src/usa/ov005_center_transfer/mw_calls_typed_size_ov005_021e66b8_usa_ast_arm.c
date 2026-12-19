@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetTransferPromptPosAndClearPreview ov005_021e66b8_usa_ast
 #define SetTransferSelectionPreview target_02201e48

@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenMakerNameEntry ov008_021e1a78_usa_OpenTextEditorMode
 #define SetControlVisibility target_0200ea20
-#define CloseControlIfOpen target_0200e4a4
+#define JumpObjectMotionForward target_0200e4a4
 #define SetMotionReverse target_0200ee2c
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
@@ -15,7 +15,7 @@
 #define PickRandomMessageFromBank29 target_0203a4c8
 #define PickRandomMessageFromBank30 target_0203a588
 #define PickRandomComicTitle target_0203a648
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 typedef unsigned char u8;
@@ -25,10 +25,10 @@ extern u8 gMessageBank[];
 extern u8 gSaveManagerHigh[];
 int GetMessageString(u8 *, int);
 void LoadMakerNameEntryBackgrounds(MakerMatic *), SetControlVisibility(void *, int),
-    CloseControlIfOpen(void *), SetMotionReverse(void *, int), ResetKeyboardResult(Keyboard *),
+    JumpObjectMotionForward(void *), SetMotionReverse(void *, int), ResetKeyboardResult(Keyboard *),
     SetKeyboardPage(Keyboard *, int), SetKeyboardTypedText(Keyboard *, u8 *),
     ShowKeyboardRandomButton(Keyboard *, int), PickRandomMessageFromBank29(), PickRandomMessageFromBank30(),
-    PickRandomComicTitle(), DrawEditorPromptBackground(MakerMatic *, CanvasSurface *, int);
+    PickRandomComicTitle(), DrawPromptTextLayer(MakerMatic *, CanvasSurface *, int);
 }
 #define HIGH_WRITE_RECORD 0xb2c   /* SaveManagerHigh.writeRecord (wwdiy/save.h) */
 /* The creation's title (RecordFile.title of wwdiy/record_player.h): 24
@@ -50,8 +50,8 @@ extern "C" void OpenMakerNameEntry(MakerMatic *scene) {
   SetControlVisibility(&scene->lengthList, 0);
   SetControlVisibility(&scene->shortList, 0);
   SetControlVisibility(&scene->longList, 0);
-  CloseControlIfOpen(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
-  CloseControlIfOpen(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
+  JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_OK]);
+  JumpObjectMotionForward(&scene->slotButtons[MAKERMATIC_SLOT_CANCEL]);
   SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_NEW], 0);
   SetControlVisibility(&scene->slotButtons[MAKERMATIC_SLOT_EDIT], 0);
   scene->lengthList.done = gNoCallback;
@@ -69,11 +69,11 @@ extern "C" void OpenMakerNameEntry(MakerMatic *scene) {
   SceneCallback onCancel = gMakerMaticCallbacks[MAKERMATIC_CB_NAME_CANCEL];
   onCancel.adjust -= SCENE_CALLBACK_ADJUST;
   scene->keyboard.onCancel = onCancel;
-  CloseControlIfOpen(&scene->keyboard.okButton);
+  JumpObjectMotionForward(&scene->keyboard.okButton);
   SetMotionReverse(&scene->keyboard.okButton, 1);
-  CloseControlIfOpen(&scene->keyboard.cancelButton);
+  JumpObjectMotionForward(&scene->keyboard.cancelButton);
   SetMotionReverse(&scene->keyboard.cancelButton, 1);
-  CloseControlIfOpen(&scene->keyboard.randomButton);
+  JumpObjectMotionForward(&scene->keyboard.randomButton);
   SetMotionReverse(&scene->keyboard.randomButton, 1);
   switch (gMakerMaticKind) {
   case MAKERMATIC_KIND_GAME:
@@ -86,6 +86,6 @@ extern "C" void OpenMakerNameEntry(MakerMatic *scene) {
     *(void (**)())&scene->keyboard.randomText = PickRandomComicTitle;
     break;
   }
-  DrawEditorPromptBackground(scene, &scene->messageImage,
+  DrawPromptTextLayer(scene, &scene->messageImage,
                   GetMessageString(gMessageBank, gMakerMaticKind + MAKERMATIC_MSG_NAME));
 }

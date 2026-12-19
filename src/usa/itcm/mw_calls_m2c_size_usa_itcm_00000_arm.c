@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define QueueCanvasToVramDmaCopy itcm_01ff87fc_usa_m2c
 #define QueueDmaCopy target_02002918

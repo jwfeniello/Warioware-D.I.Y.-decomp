@@ -6,7 +6,8 @@
 #define StartDisplayFade target_02012198
 #define SetBgLayersVisibility_021f4430 target_021f4430
 #define gSaveWorkBuffer target_021a5d24
-#define CopySoundRecord target_02031e70
+#define gMusicImportPattern target_021a2c9c
+#define CopySongPattern target_02031e70
 #define gArrangementSelectedSlot target_021a2bfc
 #define MemCopyAsm target_020956d8
 #define InitBlankRecord target_02031ebc
@@ -36,21 +37,21 @@ extern MusicSong *gMusicSong;
 extern u8 gSaveWorkBuffer[];
 extern int target_021a2be4; /* pattern to copy a track from, or -1 */
 extern int gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
-extern int target_021a2c9c, gArrangementSelectedSlot /* selected slot */, target_021a2c20, target_021a2c08;
+extern int gMusicImportPattern, gArrangementSelectedSlot /* selected slot */, target_021a2c20, target_021a2c08;
 void StartDisplayFade(u8 *, int, int, int, int),
     SetBgLayersVisibility_021f4430(ArrangementScene *, int),
-    MemCopyAsm(MusicSong *, u8 *, int), CopySoundRecord(MusicSong *, MusicSong *, int, int),
+    MemCopyAsm(MusicSong *, u8 *, int), CopySongPattern(MusicSong *, MusicSong *, int, int),
     InitBlankRecord(u8 *), StartMotionDelay(void *, int);
 }
 
 /* Confirms the slot highlighted (gArrangementHighlightedSlot) in ARRANGE_HIGHLIGHTING.
  * In the track copy mode (target_021a2b75) it becomes the copy source
  * target_021a2be4; while another record's song is shown (otherSongShown)
- * it goes to target_021a2c9c. Both show the list control with table
+ * it goes to gMusicImportPattern. Both show the list control with table
  * handler 59 or 13, clear bit 7 of listA834's flags and call
  * SetBgLayersVisibility_021f4430(16). Otherwise, probably when a pattern
  * was picked from another record: saves the own song (gArrangementOwnSong) as
- * the undo song, CopySoundRecord(own song, gMusicSong, highlighted slot,
+ * the undo song, CopySongPattern(own song, gMusicSong, highlighted slot,
  * selected slot) (probably copies the highlighted pattern into the
  * selected slot), makes the own song gMusicSong again, restores
  * target_021a2c20 from target_021a2c08, clears target_021a2b6b, clears the
@@ -71,12 +72,12 @@ extern "C" void ConfirmSoundEditorSaveRoute(ArrangementScene *scene) {
         static_cast<Binding>(target_0220a244[13]);
     scene->listA834.flags &= ~128;
     SetBgLayersVisibility_021f4430(scene, 16);
-    target_021a2c9c = gArrangementHighlightedSlot;
+    gMusicImportPattern = gArrangementHighlightedSlot;
     return;
   }
   MemCopyAsm(gArrangementOwnSong, scene->undoSong, sizeof(MusicSong));
   scene->undoAvailable = 1;
-  CopySoundRecord(gArrangementOwnSong, gMusicSong, gArrangementHighlightedSlot,
+  CopySongPattern(gArrangementOwnSong, gMusicSong, gArrangementHighlightedSlot,
                   gArrangementSelectedSlot);
   target_021a2c20 = target_021a2c08;
   gMusicSong = gArrangementOwnSong;

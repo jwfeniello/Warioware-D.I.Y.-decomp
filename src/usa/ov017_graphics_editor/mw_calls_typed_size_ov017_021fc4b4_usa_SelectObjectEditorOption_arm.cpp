@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectObjectSize ov017_021fc4b4_usa_SelectObjectEditorOption
 #define SetEntryAnimation target_02011960
-#define SquarePlusOne16 target_02031868
+#define GetArtBlocksPerFrame target_02031868
 #define gSaveManagerHigh target_021cad24
 #define PlaySoundEffect target_02005ba4
 #define GetFreeObjectTileCount target_0203135c
@@ -13,7 +13,7 @@ extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 void SetEntryAnimation(GraphicsWidget *, int, int), PlaySoundEffect(GraphicsSound *, int);
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
-unsigned SquarePlusOne16(unsigned);
+unsigned GetArtBlocksPerFrame(unsigned);
 unsigned GetFreeObjectTileCount(u8 *);
 }
 
@@ -28,7 +28,7 @@ extern "C" void SelectObjectSize(GraphicsObjectMenu *menu, GraphicsWidget *butto
   if (menu->objectSize == button->id)
     return;
   menu->objectSize = button->id;
-  menu->frameCost = SquarePlusOne16(menu->objectSize);
+  menu->frameCost = GetArtBlocksPerFrame(menu->objectSize);
   SetEntryAnimation(&menu->sizePickerWidgets[SIZE_PICKER_CURSOR], 0, button->id);
   short y = button->y;
   short x = button->x;
@@ -37,7 +37,7 @@ extern "C" void SelectObjectSize(GraphicsObjectMenu *menu, GraphicsWidget *butto
   SetEntryAnimation(&menu->sizeIcon, 0, menu->objectSize);
   int size = button->id;
   unsigned capacity = GetFreeObjectTileCount(gSaveManagerHigh.game);
-  int available = capacity >= SquarePlusOne16(size);
+  int available = capacity >= GetArtBlocksPerFrame(size);
   SetEntryAnimation(&menu->sizePickerWidgets[SIZE_PICKER_OK], 0, available ? 0 : 2);
   PlaySoundEffect(&menu->soundEffects, SOUND_SELECT);
 }

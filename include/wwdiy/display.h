@@ -359,7 +359,7 @@ typedef struct DisplayReverseIterator {
     DisplayObject **current;
 } DisplayReverseIterator;
 
-/* Built by ConstructMenuControlBase (0x0200fe84) or ConstructMenuControlBaseB
+/* Built by ConstructDisplayContainer (0x0200fe84) or ConstructDisplayContainerB
  * (0x0200feb4, the same code), vtable 020c085c. */
 struct DisplayContainer {
     DisplayObject object;
@@ -485,7 +485,7 @@ typedef struct DisplaySpriteControl {
             const void *cells;        /* 0xE0 SetSpriteAnimParams */
             const void *animations;   /* 0xE4 the animation bank (SetSpriteAnimParams) */
             /* 0xE8 the frame timer of the image (UpdateNodeIfChanged,
-             * ResetNodeAndUpdate, UpdateEditorAnimationE8). */
+             * ResetNodeAndUpdate, RestartSpriteImageAnimation). */
             unsigned char frameTimer[8];
             int imageF0;              /* 0xF0 cleared when the keyframe animation changes */
             unsigned char imagePadF4[0x100 - 0xF4];

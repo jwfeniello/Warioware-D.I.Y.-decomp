@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AckMpSendWindow main_0201c868_usa_m2cvirtual
 #define ComputeChannelMask target_0201c684

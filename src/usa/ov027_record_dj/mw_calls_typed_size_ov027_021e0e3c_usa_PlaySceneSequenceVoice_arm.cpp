@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PlayRecordDjDrum ov027_021e0e3c_usa_PlaySceneSequenceVoice
 #define SetEntryAnimation target_02011960
-#define ShiftLeft6 target_020346b8
-#define GetTempoScaledValue target_02034698
+#define GetTrackPitch target_020346b8
+#define GetTempoRatioForPitch target_02034698
 #define NNS_SndArcPlayerStartSeqArcEx target_0208e9f8
 #define NNS_SndPlayerSetVolume target_0208c368
 #define SndPlayerSetTrackPan target_0208c3d0
@@ -17,10 +17,10 @@ void SetEntryAnimation(void *, int, int),
     NNS_SndArcPlayerStartSeqArcEx(void *, int, int, int, int, int), NNS_SndPlayerSetVolume(void *, int),
     SndPlayerSetTrackPan(void *, int, int), NNS_SndPlayerSetTempoRatio(void *, int),
     NNS_SndPlayerSetTrackPitch(void *, int, int);
-/* ShiftLeft6(bpm, pitch) returns pitch << 6, the track pitch of `pitch`
- * semitones; GetTempoScaledValue(bpm, pitch) the tempo ratio (256 for
- * 120 BPM) of the BPM raised by `pitch` (ApplyPitchScale). */
-int ShiftLeft6(int, int), GetTempoScaledValue(int, int);
+/* GetTrackPitch(bpm, pitch) returns pitch << 6, the track pitch of `pitch`
+ * semitones; GetTempoRatioForPitch(bpm, pitch) the tempo ratio (256 for
+ * 120 BPM) of the BPM raised by `pitch` (GetTempoForPitch). */
+int GetTrackPitch(int, int), GetTempoRatioForPitch(int, int);
 }
 
 /* Plays drum `drum` of the rhythm track of pattern `pattern` of the record
@@ -55,8 +55,8 @@ extern "C" void PlayRecordDjDrum(RecordDj *dj, int pattern,
     int tempo = RECORD_DJ_UBYTE((*record)->song.tempo);
     /* Never true: the tempo is read unsigned. */
     tempo = tempo == -1 ? RECORD_DEFAULT_BPM : MUSIC_TEMPO_BPM(tempo);
-    int pitchShift = ShiftLeft6(tempo, dj->pitch);
-    NNS_SndPlayerSetTempoRatio(dj->drumVoice, GetTempoScaledValue(tempo, dj->pitch));
+    int pitchShift = GetTrackPitch(tempo, dj->pitch);
+    NNS_SndPlayerSetTempoRatio(dj->drumVoice, GetTempoRatioForPitch(tempo, dj->pitch));
     NNS_SndPlayerSetTrackPitch(dj->drumVoice, 65535, pitchShift);
   }
 }

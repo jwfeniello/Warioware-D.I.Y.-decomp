@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateRecordDj ov027_021debac_usa_embedded_dispatch
 #define PlayRecordDjPad target_021e04c4

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadTransferResourceData ov005_021ded54_usa_ghidra_callback
 #define MI_CpuFill8 target_0209561c_a3

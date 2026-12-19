@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsTransferModeNot1Or2 ov005_021e8a3c_usa_ghidra
 /* NAMES END */

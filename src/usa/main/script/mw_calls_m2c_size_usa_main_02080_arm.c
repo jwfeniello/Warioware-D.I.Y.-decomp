@@ -1,43 +1,39 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSceneEntrySlotPosition main_0204f5e0_usa_m2c
-#define SetControlPositionAndRefresh target_0200ef44
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveEventObjectSprites main_0204f5e0_usa_m2c
+#define PlaceDisplayObject target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/event_script.h"
 
- SetControlPositionAndRefresh();
- MoveWidgetToAbsolutePositionAlt();
+void PlaceDisplayObject(MenuSprite *, int x, int y);
+void MoveDisplayObjectTo(MenuSprite *, int x, int y, int frames, int curve);
 
-void SetSceneEntrySlotPosition(s32 arg0, u16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 var_r7;
-    s32 var_r8;
+/* Moves an object's sprites to (x, y), at once or in `frames` frames. The
+ * sprites are addressed as the object plus i * 4, as in the retail code. */
+void MoveEventObjectSprites(int object, unsigned short frames, int x, int y) {
+    MenuSprite *sprite;
+    MenuSprite *movedSprite;
+    int i;
+    int j;
 
-    if (arg1 == 0) {
-        var_r7 = 0;
+#define SPRITE(i) (((EventObject *)(object + ((i) * 4)))->sprites[0])
+    if (frames == 0) {
+        i = 0;
         do {
-            temp_r0 = M2C_FIELD((arg0 + (var_r7 * 4)), s32 *, 0x10);
-            if (temp_r0 != 0) {
-                SetControlPositionAndRefresh(temp_r0, arg2, arg3);
+            sprite = SPRITE(i);
+            if (sprite != 0) {
+                PlaceDisplayObject(sprite, x, y);
             }
-            var_r7 += 1;
-        } while (var_r7 < 3);
+            i += 1;
+        } while (i < EVENT_OBJECT_SPRITES);
         return;
     }
-    var_r8 = 0;
+    j = 0;
     do {
-        temp_r0_2 = M2C_FIELD((arg0 + (var_r8 * 4)), s32 *, 0x10);
-        if (temp_r0_2 != 0) {
-            MoveWidgetToAbsolutePositionAlt(temp_r0_2, arg2, arg3, arg1, 1);
+        movedSprite = SPRITE(j);
+        if (movedSprite != 0) {
+            MoveDisplayObjectTo(movedSprite, x, y, frames, 1);
         }
-        var_r8 += 1;
-    } while (var_r8 < 3);
+        j += 1;
+    } while (j < EVENT_OBJECT_SPRITES);
 }
-

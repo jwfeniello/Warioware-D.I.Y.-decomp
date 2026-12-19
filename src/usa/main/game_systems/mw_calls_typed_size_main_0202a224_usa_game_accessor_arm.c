@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AreAllPrimaryEntriesComplete main_0202a224_usa_game_accessor
+#define AreAllJobsComplete main_0202a224_usa_game_accessor
 #define gMenuEntryCounts target_020c0df0
 /* NAMES END */
 #include "wwdiy/save.h"
@@ -9,7 +9,7 @@ extern const int MenuEntryCounts[4];
 
 /* Returns 1 when every primary menu entry (JOB_TOTAL of them) is
  * complete. */
-int AreAllPrimaryEntriesComplete(const SaveRecord *save) {
+int AreAllJobsComplete(const SaveRecord *save) {
     int index;
     int count = MenuEntryCounts[JOB_TOTAL];
 

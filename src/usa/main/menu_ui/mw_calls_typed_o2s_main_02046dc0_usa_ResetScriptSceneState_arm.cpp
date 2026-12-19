@@ -1,12 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EndTutorialScript main_02046dc0_usa_ResetScriptSceneState
+#define gTypeInfoCEvent target_020c2810
 #define gTouchInput target_020c97d8
-#define ResetScriptSceneSlots target_0204d1ec
+#define GetNextLessonFile target_0204d1ec
 #define FreeHeapLocked target_0200274c
-#define ClearField814 target_02005b48
-#define SetScriptSceneSelectedObject target_0204f410
+#define StopTouchPlayback target_02005b48
+#define SetEventNextLesson target_0204f410
 #define StopTutorialScript target_02034e08
 #define DynamicCast target_020b6384
+#define gTypeInfoCDisplayObject target_020c0544
 #define gTutorialScript target_021cc990
 /* NAMES END */
 #include "generated/script_command.h"
@@ -19,16 +21,16 @@ struct StateFlags {
 };
 extern "C" {
 /* The RTTI of the scene class the processor's parent is cast to. */
-extern u8 target_020c2810[], gTouchInput[];
-void FreeHeapLocked(void *), ClearField814(u8 *), SetScriptSceneSelectedObject(u8 *, int),
+extern u8 gTypeInfoCEvent[], gTouchInput[];
+void FreeHeapLocked(void *), StopTouchPlayback(u8 *), SetEventNextLesson(u8 *, int),
     StopTutorialScript(u8 *);
-int ResetScriptSceneSlots(EventProc *);
+int GetNextLessonFile(EventProc *);
 }
 
 /* Ends the tutorial script: releases (unlocks) the controls in the slots,
  * clears the selection and the flags, frees the heap block, clears the
  * touch state, gives the scene (the parent, if it is of the class
- * target_020c2810) the selection ResetScriptSceneSlots returns, stops the
+ * gTypeInfoCEvent) the selection GetNextLessonFile returns, stops the
  * interpreter (data_021cc990), calls `done` on the receiver and leaves
  * the processor waiting. */
 extern "C" void EndTutorialScript(EventProc *proc) {
@@ -54,13 +56,13 @@ extern "C" void EndTutorialScript(EventProc *proc) {
     FreeHeapLocked(proc->heap308);
     proc->heap308 = 0;
   }
-  ClearField814(gTouchInput);
+  StopTouchPlayback(gTouchInput);
   gTouchInput[0x812] = 0;
   u8 *scene = (u8 *)proc->list.parent;
   if (scene)
-    scene = DynamicCast(scene, target_020c0544, target_020c2810, -1);
+    scene = DynamicCast(scene, gTypeInfoCDisplayObject, gTypeInfoCEvent, -1);
   if (scene)
-    SetScriptSceneSelectedObject(scene, ResetScriptSceneSlots(proc));
+    SetEventNextLesson(scene, GetNextLessonFile(proc));
   StopTutorialScript(gTutorialScript);
   if (*(Receiver **)&proc->list.receiver && *(ScriptCallback *)&proc->list.done)
     ((*(Receiver **)&proc->list.receiver)->*(*(ScriptCallback *)&proc->list.done))(

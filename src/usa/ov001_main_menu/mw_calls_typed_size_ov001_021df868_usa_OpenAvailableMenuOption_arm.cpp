@@ -3,7 +3,7 @@
 #define gSound target_020ca010
 #define gNoCallback target_020bfc00
 #define ResetMenuSoundState target_02005f8c
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartDisplayFade target_02012198
 #define PlayMotionWithCallback target_0200ee5c
 #define gScreens target_020c94f4
@@ -14,7 +14,7 @@ extern "C" {
 extern int gMainMenuSelection, gMainMenuOpenFlag[];
 extern u8 gBuildingOpen[], gSound[];
 extern SceneCallback gMainMenuCallbacks[], gNoCallback;
-void ResetMenuSoundState(u8 *, int), ActivateButtonAndPlaySound(MainMenu *, SceneSprite *, int, int, int),
+void ResetMenuSoundState(u8 *, int), ShowButtonStateAndPlaySound(MainMenu *, SceneSprite *, int, int, int),
     StartDisplayFade(SceneFade *, int, int, int, int),
     PlayMotionWithCallback(SceneSprite *, int, SceneCallback);
 }
@@ -29,7 +29,7 @@ extern "C" void OpenMainMenuBuilding(MainMenu *menu, SceneSprite *button) {
   if (!gBuildingOpen[gMainMenuOpenFlag[gMainMenuSelection]])
     return;
   ResetMenuSoundState(gSound, 16);
-  ActivateButtonAndPlaySound(menu, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
   StartDisplayFade(&menu->fade, SCENE_FADE_OUT, 16, 1, 1);
   {
     SceneCallback action = gMainMenuCallbacks[MAIN_MENU_CALLBACK_ZOOM];

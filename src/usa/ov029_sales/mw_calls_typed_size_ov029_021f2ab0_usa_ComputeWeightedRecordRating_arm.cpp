@@ -1,23 +1,23 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ComputeArtScore ov029_021f2ab0_usa_ComputeWeightedRecordRating
-#define SumObjectAnimationBytesForGroup target_02031c24
+#define CountFramesOfObjectSize target_02031c24
 #define HwDivide64ThenConvert target_0208f6d8
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 extern "C" {
-int SumObjectAnimationBytesForGroup(ShopRatedGame *, int), HwDivide64ThenConvert(int, int);
+int CountFramesOfObjectSize(ShopRatedGame *, int), HwDivide64ThenConvert(int, int);
 }
 
 /* The art score of `game`, 20.12 (0-1.0): the objects' animation counts of
- * groups 0-3 (SumObjectAnimationBytesForGroup) weighted 1, 2, 3 and 4 and
+ * groups 0-3 (CountFramesOfObjectSize) weighted 1, 2, 3 and 4 and
  * capped at 130, as a fraction of 130, times the share of three hours
  * spent in editFrames[0]. */
 extern "C" int ComputeArtScore(ShopRatedGame *game) {
-  int a = SumObjectAnimationBytesForGroup(game, 0);
-  int b = SumObjectAnimationBytesForGroup(game, 1);
-  int d = SumObjectAnimationBytesForGroup(game, 3);
-  int c = SumObjectAnimationBytesForGroup(game, 2);
+  int a = CountFramesOfObjectSize(game, 0);
+  int b = CountFramesOfObjectSize(game, 1);
+  int d = CountFramesOfObjectSize(game, 3);
+  int c = CountFramesOfObjectSize(game, 2);
   int total = a + (c * 3 + d * 4 + b * 2);
   if (total > SHOP_RATING_ART_MAX)
     total = SHOP_RATING_ART_MAX;

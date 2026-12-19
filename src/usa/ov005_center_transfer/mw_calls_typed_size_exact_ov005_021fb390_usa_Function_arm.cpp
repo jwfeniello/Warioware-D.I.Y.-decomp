@@ -5,7 +5,7 @@
 #define IsTransferPanelTransitionComplete target_021fafc0
 #define RuntimeU32Div target_020b4174
 #define SetControlVisibility target_0200ea20
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 /* NAMES END */
 typedef unsigned char u8;
 typedef short s16;
@@ -18,7 +18,7 @@ extern "C" s32 IsTransferPanelTransitionComplete(void *p);
 extern "C" void ClampS16_021fb690(s16 *v, s32 lo, s32 hi);
 extern "C" s32 RuntimeU32Div(s32 a, s32 b);
 extern "C" void SetControlVisibility(void *p, s32 a);
-extern "C" void PlaySoundEffectAlt(void *p, s32 a);
+extern "C" void StopSoundEffect(void *p, s32 a);
 
 struct Flags { u8 b0:3, fast:1, rest:4; };
 struct Obj { u8 pad[0x14]; s16 v; u8 pad2[0x20 - 0x16]; Flags flags; };
@@ -115,5 +115,5 @@ extern "C" void UpdateTransferPanelSlide(P *p, s32 a)
     fast = o4->flags.fast ? 1 : 0;
     SetControlVisibility(o4, p->speed != 0x11c000);
     if (fast != 0 && o4->flags.fast == 0)
-        PlaySoundEffectAlt(p->snd, 0xf);
+        StopSoundEffect(p->snd, 0xf);
 }

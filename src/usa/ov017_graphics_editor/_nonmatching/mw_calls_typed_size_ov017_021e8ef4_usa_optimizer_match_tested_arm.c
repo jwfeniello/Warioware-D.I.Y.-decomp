@@ -1,30 +1,29 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define EnterGraphicsZoomedEditMode ov017_021e8ef4_usa_optimizer_match
 #define gGraphicsEditTarget target_021a2c94
 #define gSound target_020ca010
 #define gGraphicsColorPage target_021a2bb4
-#define gPalettes target_021a0a6c
 #define gGraphicsEditColor target_021a2b78
 #define PlayMusicOnce target_02005f30
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define gGraphicsLastTool target_020c0b5c
 #define gGraphicsEditFrame target_021a2c88
-#define IsSceneEnabled target_02039dbc
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
 #define GetFrameTileDataPtr target_021f5f54
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ResetMenuSoundState target_02005f8c
 #define SetSpriteAnimationIndex target_0200aa2c
 #define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
 #define SelectRadioButton target_02011cc8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define AnimatePromptTextFromTable target_02037cf8
 #define StartWidgetMotionPath target_02037d88
 #define ShowMessageBarText target_02039324
 #define ResetGraphicsCanvasForAssetType target_021e4ff0
 #define ApplyGraphicsEditorToolMode target_021e6d18
+#define DrawPatternToolIcon target_021efc38
 #define ApplyGraphicsSelection target_021f1dd4
 #define RenderColorButtonIcons target_021f20c4
 #define LoadImageResourceToSprite target_021f293c
@@ -32,422 +31,208 @@
 #define ResetGraphicsFrameAnim target_021f34a4
 #define UpdateOptionToolIcon target_021f4250
 #define WriteCanvasToEditTarget target_021f51f4
+#define gPalettes target_021a0a6c
+#define gScreens target_020c94f4
 /* NAMES END */
+#include "wwdiy/graphics_editor.h"
+#include "wwdiy/scene.h"
 typedef unsigned int u32;
 typedef int s32;
-typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-struct Data_StartScreenFadeOnce_arg0 {
-    u8 padding_0[872658];
-    u8 field_d50d2;
-    u8 padding_d50d3[1];
-    u32 field_d50d4;
-};
-struct Data_ResetMenuSoundState_arg0 {
-    u8 padding_0[872658];
-    u8 field_d50d2;
-};
-struct Data_SetSpriteAnimationIndex_arg0 {
-    u8 padding_0[28];
-    u32 field_1c;
-    u8 padding_20[12];
-    u32 field_2c;
-    u8 padding_30[72];
-    s16 field_78;
-};
-struct Data_SetControlVisibility_arg0 {
-    u8 padding_0[32];
-    u8 field_20;
-    u8 field_21;
-};
-struct Data_SetAnimationActive_arg0 {
-    u8 padding_0[44];
-    u8 field_2c;
-};
-struct Data_SetEntryAnimation_arg0 {
-    u8 padding_0[4];
-    u32 field_4;
-    u8 padding_8[358];
-    s16 field_16e;
-};
-struct Data_SelectNodeEntry_arg0 {
-    u8 padding_0[214];
-    s16 field_d6;
-    u16 field_d8;
-};
-struct Data_AnimatePromptTextFromTable_arg1_field4 {
-    u8 padding_0[16];
-    u32 field_10;
-};
-struct Data_AnimatePromptTextFromTable_arg1 {
-    u8 padding_0[4];
-    struct Data_AnimatePromptTextFromTable_arg1_field4 * field_4;
-};
-struct Data_UpdateWidgetMotionAnimation_arg0 {
-    u8 padding_0[20];
-    u16 field_14;
-    u16 field_16;
-    u8 padding_18[332];
-    u16 field_164;
-};
-struct Data_SetWidgetValueAndAnimate_arg0_field23b4 {
-    u8 padding_0[4];
-    u32 field_4;
-};
-struct Data_SetWidgetValueAndAnimate_arg0 {
-    u8 padding_0[3624];
-    u16 field_e28;
-    s16 field_e2a;
-    u8 padding_e2c[34];
-    u16 field_e4e;
-    u8 padding_e50[5476];
-    struct Data_SetWidgetValueAndAnimate_arg0_field23b4 * field_23b4;
-    u8 padding_23b8[16];
-    u32 field_23c8;
-    u32 field_23cc;
-    u32 field_23d0;
-    u32 field_23d4;
-    u8 padding_23d8[4];
-    u32 field_23dc;
-    u32 field_23e0;
-    u8 field_23e4;
-    u8 field_23e5;
-};
-struct Data_func_ov017_021e4ff0_arg0 {
-    u8 padding_0[118172];
-    u8 field_1cd9c;
-    u8 field_1cd9d;
-    u8 padding_1cd9e[4014];
-    u32 field_1dd4c;
-    u32 field_1dd50;
-    u8 padding_1dd54[48];
-    u32 field_1dd84;
-    u8 padding_1dd88[84];
-    u32 field_1dddc;
-    u32 field_1dde0;
-};
-struct Data_func_ov017_021e6d18_arg0 {
-    u8 padding_0[11362];
-    s16 field_2c62;
-    u8 padding_2c64[7530];
-    s16 field_49ce;
-    u8 padding_49d0[5158];
-    s16 field_5df6;
-    u8 padding_5df8[94108];
-    u32 field_1cd94;
-    u8 padding_1cd98[4];
-    u8 field_1cd9c;
-    u8 padding_1cd9d[39];
-    u8 field_1cdc4;
-};
-struct Data_func_ov017_021e8ef4_arg0 {
-    u8 padding_0[9524];
-    u32 field_2534;
-    u8 padding_2538[1834];
-    s16 field_2c62;
-    u8 padding_2c64[34528];
-    u8 field_b344;
-    u8 padding_b345[9999];
-    u8 field_da54;
-    u8 padding_da55[62271];
-    u32 field_1cd94;
-    u8 padding_1cd98[4];
-    u8 field_1cd9c;
-    u8 field_1cd9d;
-    u8 padding_1cd9e[38];
-    u8 field_1cdc4;
-    u8 padding_1cdc5[7];
-    u8 field_1cdcc;
-    u8 field_1cdcd;
-    u8 padding_1cdce[3958];
-    u32 field_1dd44;
-    u32 field_1dd48;
-    u32 field_1dd4c;
-    u32 field_1dd50;
-    u8 padding_1dd54[24];
-    u32 field_1dd6c;
-    u32 field_1dd70;
-    u8 padding_1dd74[16];
-    u32 field_1dd84;
-    u32 field_1dd88;
-    u8 padding_1dd8c[8];
-    u32 field_1dd94;
-    u8 padding_1dd98[92];
-    u32 field_1ddf4;
-    u32 field_1ddf8;
-    u8 padding_1ddfc[8];
-    u32 field_1de04;
-    u8 padding_1de08[4];
-    u32 field_1de0c;
-    u32 field_1de10;
-    u32 field_1de14;
-};
-struct Data_func_ov017_021e8ef4_arg1 {
-    u8 padding_0[32];
-    u8 field_20;
-};
-struct Data_func_ov017_021efc38_arg0 {
-    u8 padding_0[9500];
-    u32 field_251c;
-    u8 padding_2520[20];
-    u32 field_2534;
-    u8 padding_2538[112820];
-    u8 field_1ddec;
-    u8 padding_1dded[3];
-    u32 field_1ddf0;
-    u8 padding_1ddf4[12];
-    u32 field_1de00;
-    u8 padding_1de04[72];
-    u32 field_1de4c;
-};
-struct Data_func_ov017_021f1dd4_arg0 {
-    u8 padding_0[23140];
-    u8 field_5a64;
-    u8 padding_5a65[371];
-    u8 field_5bd8;
-    u8 padding_5bd9[15387];
-    u8 field_97f4;
-    u8 padding_97f5[367];
-    u8 field_9964;
-    u8 padding_9965[367];
-    u8 field_9ad4;
-    u8 padding_9ad5[367];
-    u8 field_9c44;
-    u8 padding_9c45[367];
-    u8 field_9db4;
-    u8 padding_9db5[5519];
-    u8 field_b344;
-    u8 padding_b345[72271];
-    u32 field_1cd94;
-    u8 padding_1cd98[6];
-    u8 field_1cd9e;
-    u8 padding_1cd9f[12];
-    u8 field_1cdab;
-    u8 padding_1cdac[3988];
-    u32 field_1dd40;
-    u8 padding_1dd44[92];
-    s32 field_1dda0;
-    s32 field_1dda4;
-    s32 field_1dda8;
-    s32 field_1ddac;
-    u8 padding_1ddb0[28];
-    u32 field_1ddcc;
-    u32 field_1ddd0;
-};
-struct Data_func_ov017_021f20c4_arg0 {
-    u8 padding_0[9524];
-    u32 field_2534;
-    u8 padding_2538[112828];
-    u32 field_1ddf4;
-};
-struct Data_func_ov017_021f293c_arg0 {
-    u8 padding_0[9424];
-    u32 field_24d0;
-    u32 field_24d4;
-};
-struct Data_func_ov017_021f33b0_arg0 {
-    u8 padding_0[118172];
-    u8 field_1cd9c;
-    u8 padding_1cd9d[8];
-    u8 field_1cda5;
-};
-struct Data_func_ov017_021f34a4_arg0 {
-    u8 padding_0[118175];
-    u8 field_1cd9f;
-    u8 padding_1cda0[4];
-    u8 field_1cda4;
-};
-struct Data_func_ov017_021f4250_arg0 {
-    u8 padding_0[122364];
-    u8 field_1ddfc;
-    u8 padding_1ddfd[3];
-    u32 field_1de00;
-};
-struct Data_func_ov017_021f4ea4_arg0 {
-    u8 padding_0[148];
-    u32 field_94;
-    u32 field_98;
-    u8 padding_9c[11206];
-    s16 field_2c62;
-    u8 padding_2c64[34528];
-    u8 field_b344;
-    u8 padding_b345[72284];
-    u8 field_1cda1;
-    u8 padding_1cda2[3998];
-    u32 field_1dd40;
-};
-struct Data_func_ov017_021f5f54_arg0 {
-    u8 padding_0[9504];
-    u32 field_2520;
-    u8 padding_2524[108665];
-    u8 field_1cd9d;
-};
-extern M2C_UNK gScreens;
-extern M2C_UNK gPalettes;
-extern M2C_UNK target_02200628;
-extern M2C_UNK target_022042c4;
+/* One entry of a layout table (0x40 bytes): the place and the picture of a
+ * widget, as EditorButtonLayout of wwdiy/microgame_editor.h. */
+typedef struct WidgetLayout {
+    s16 field0;
+    s16 x;
+    s16 y;
+    u8 halfWidth;
+    u8 halfHeight;
+    s16 animation;
+} WidgetLayout;
+
+extern WidgetLayout target_02200628;  /* entry of toolPanel[2] */
+extern WidgetLayout target_022042c4;  /* entry of buttons[5], the piece edit button */
 extern s16 gGraphicsLastTool;
 extern s16 gGraphicsEditColor;
 extern s32 gGraphicsEditFrame;
-extern s32 target_022052c4;
-extern s32 target_022054fc;
-extern struct Data_ResetMenuSoundState_arg0 gSound;
+extern u8 target_022052c4[];  /* Menu/GTG */
+extern u8 target_022054fc[];
+extern u8 gSound[];
 extern u32 gGraphicsColorPage;
 extern u32 gGraphicsEditTarget;
-s32 IsSceneEnabled(void);
-s32 FinishGraphicsToolStep_021f4ea4(struct Data_func_ov017_021f4ea4_arg0 *);
-s32 GetFrameTileDataPtr(struct Data_func_ov017_021f5f54_arg0 *, s32);
-void LoadTwoResources(M2C_UNK *);
-void PlayMusicOnce(struct Data_StartScreenFadeOnce_arg0 *, s32);
-void ResetMenuSoundState(struct Data_ResetMenuSoundState_arg0 *, s32);
-void SetSpriteAnimationIndex(struct Data_SetSpriteAnimationIndex_arg0 *, s16);
-void SetControlVisibility(struct Data_SetControlVisibility_arg0 *, s32);
-void SetMotionReverse(struct Data_SetAnimationActive_arg0 *, s32);
-void SetEntryAnimation(struct Data_SetEntryAnimation_arg0 *, s32, s32);
-void SelectRadioButton(struct Data_SelectNodeEntry_arg0 *, s16);
-void ActivateButtonAndPlaySound(void *, void *, u8, s32, s32);
-void AnimatePromptTextFromTable(void *, struct Data_AnimatePromptTextFromTable_arg1 *, s32, s32);
-void StartWidgetMotionPath(struct Data_UpdateWidgetMotionAnimation_arg0 *, s16, s16, s16, s16, s16);
-void ShowMessageBarText(struct Data_SetWidgetValueAndAnimate_arg0 *, s32);
-void ResetGraphicsCanvasForAssetType(struct Data_func_ov017_021e4ff0_arg0 *, s32, s32);
-void ApplyGraphicsEditorToolMode(struct Data_func_ov017_021e6d18_arg0 *);
-void target_021efc38(struct Data_func_ov017_021efc38_arg0 *, s32);
-void ApplyGraphicsSelection(struct Data_func_ov017_021f1dd4_arg0 *);
-void RenderColorButtonIcons(struct Data_func_ov017_021f20c4_arg0 *);
-void LoadImageResourceToSprite(struct Data_func_ov017_021f293c_arg0 *, M2C_UNK *);
-void DrawGraphicsEditorBrushPanel_021f33b0(struct Data_func_ov017_021f33b0_arg0 *);
-void ResetGraphicsFrameAnim(struct Data_func_ov017_021f34a4_arg0 *);
-void UpdateOptionToolIcon(struct Data_func_ov017_021f4250_arg0 *);
-void WriteCanvasToEditTarget(void *);
+s32 IsSaveFlag2ClearOrEditLocked(void);
+s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+s32 GetFrameTileDataPtr(GraphicsEditor *, s32 item);
+void SetRomDirectory(const void *);
+void PlayMusicOnce(void *, s32);
+void ResetMenuSoundState(void *, s32);
+void SetSpriteAnimationIndex(void *image, s16 animation);
+void SetControlVisibility(void *, s32);
+void SetMotionReverse(void *, s32);
+void SetEntryAnimation(void *, s32, s32);
+void SelectRadioButton(void *group, s16 index);
+void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
+void AnimatePromptTextFromTable(void *, void *, s32, s32);
+void StartWidgetMotionPath(void *, s16 animation, s16 x, s16 y, s16 toX, s16 toY);
+void ShowMessageBarText(void *, s32);
+void ResetGraphicsCanvasForAssetType(GraphicsEditor *, s32 frame, s32 data);
+void ApplyGraphicsEditorToolMode(GraphicsEditor *);
+void DrawPatternToolIcon(GraphicsEditor *, s32 vramTarget);
+void ApplyGraphicsSelection(GraphicsEditor *);
+void RenderColorButtonIcons(GraphicsEditor *);
+void LoadImageResourceToSprite(GraphicsEditor *, const void *);
+void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
+void ResetGraphicsFrameAnim(GraphicsEditor *);
+void UpdateOptionToolIcon(GraphicsEditor *);
+void WriteCanvasToEditTarget(GraphicsEditor *);
 
-void ov017_021e8ef4_usa_optimizer_match(struct Data_func_ov017_021e8ef4_arg0 *arg0, struct Data_func_ov017_021e8ef4_arg1 *arg1) {
-    s16 outgoing_4;
-    s32 outgoing_0;
-    s16 var_r1;
-    s32 var_r1_2;
-    s32 var_r3;
-    s32 var_r3_3;
-    s32 var_r6;
-    s32 var_r6_2;
-    s32 var_r7;
-    u32 temp_r0;
-    u32 var_r3_2;
-    u8 var_r2;
+/* Byte 0x20 of a widget (GraphicsWidget.touchDisabled is bit 7). */
+#define FLAGS20(widget) (((u8 *) (widget))[0x20])
+#define COLORS_PER_PAGE 14
+#define STAMPS_PER_PAGE 11
+#define TOOL_MEDIUM_PEN 1
+/* The blank colour of the canvas, entry 17 of both BG palettes. */
+#define BLANK_PALETTE_ENTRY 17
 
-    if (arg0->field_2c62 == 6) {
-        var_r2 = 1;
+/* Press handler of the piece edit button: starts "Palette Edit Mode" (a 16 x
+ * 16 pattern of the colour buttons) or, with the stamp tool, "Stamp Edit
+ * Mode" (a 64 x 64 stamp of the player's own), messages 0xF0031 and 0xF0032.
+ * It puts a lifted selection down, ends the running tool step and stores
+ * the picture, remembers page, view and tool for ExitGraphicsZoomedEditMode,
+ * loads the piece into the canvas (at zoom 8 or 1 at least) and selects the
+ * thin pen (pattern) or the medium one (stamp). The colour page goes back to the plain colours; in a
+ * comic the two plain colours are the only ones left to pick. The piece edit
+ * button gives way to the sprite toolCursors[4], which slides to the tool
+ * panel, and other music plays. */
+void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button) {
+    s16 toY;
+    s32 toX;
+    s16 tool;
+    s32 isComic;
+    s32 ownPages;
+    s32 sound;
+    s32 isComicPattern;
+    s32 largeOffset;
+    s32 color;
+    u32 rows;
+    u32 zoomMin;
+    u8 large;
+
+    if (editor->toolGroup.selected == GRAPHICS_TOOL_STAMP) {
+        large = 1;
     } else {
-        var_r2 = 0;
+        large = 0;
     }
-    arg0->field_1cd9d = var_r2;
-    ApplyGraphicsSelection((struct Data_func_ov017_021f1dd4_arg0 *) arg0);
-    FinishGraphicsToolStep_021f4ea4((struct Data_func_ov017_021f4ea4_arg0 *) arg0);
-    arg0->field_1cd94 = 0;
-    if (arg0->field_1cd9d == 0) {
-        var_r6 = 1;
-        arg0->field_1ddf8 = arg0->field_1ddf4;
-        arg0->field_1cdcc = 1;
-        if ((gGraphicsEditTarget != 2) && (gGraphicsEditTarget != 5)) {
-            var_r6 = 0;
+    editor->subEditLarge = large;
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+    if (editor->subEditLarge == 0) {
+        isComicPattern = 1;
+        editor->savedOptionPage = editor->optionPage;
+        editor->patternsChanged = 1;
+        if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
+            isComicPattern = 0;
         }
-        temp_r0 = arg0->field_2534;
-        if (var_r6 != 0) {
-            var_r3 = 1;
+        rows = editor->images2524[0].heightTiles;
+        if (isComicPattern != 0) {
+            ownPages = 1;
         } else {
-            var_r3 = 2;
+            ownPages = 2;
         }
-        arg0->field_1de04 = ((gGraphicsColorPage - (((s32) (temp_r0 + (temp_r0 >> 0x1F)) >> 1) - var_r3)) * 0xE) + gGraphicsEditColor;
+        /* the own patterns are the last pages: one in a comic, else two */
+        editor->subEditItem = ((gGraphicsColorPage - (((s32) (rows + (rows >> 0x1F)) >> 1) - ownPages)) * COLORS_PER_PAGE) + gGraphicsEditColor;
     } else {
-        arg0->field_1de14 = arg0->field_1de10;
-        arg0->field_1cdcd = 1;
-        arg0->field_1de04 = (arg0->field_1de0c * 0xB) + M2C_FIELD(arg0, s16 *, 0x1DE08);
+        editor->savedStampPage = editor->stampPage;
+        editor->stampsChanged = 1;
+        editor->subEditItem = (editor->stampItemPage * STAMPS_PER_PAGE) + editor->stampItem;
     }
-    WriteCanvasToEditTarget(arg0);
-    var_r3_2 = 1;
-    arg0->field_1cd9c = 1;
-    arg0->field_1dd44 = 0;
-    arg0->field_1dd48 = 0;
-    if (arg0->field_1cd9d == 0) {
-        var_r3_2 = 8;
+    WriteCanvasToEditTarget(editor);
+    zoomMin = 1;
+    editor->subEdit = 1;
+    editor->viewX = 0;
+    editor->viewY = 0;
+    if (editor->subEditLarge == 0) {
+        zoomMin = 8;
     }
-    arg0->field_1dd94 = var_r3_2;
-    arg0->field_1dd88 = arg0->field_1dd84;
-    arg0->field_1dd6c = arg0->field_1dd4c;
-    arg0->field_1dd70 = arg0->field_1dd50;
-    ResetGraphicsCanvasForAssetType((struct Data_func_ov017_021e4ff0_arg0 *) arg0, gGraphicsEditFrame, GetFrameTileDataPtr((struct Data_func_ov017_021f5f54_arg0 *) arg0, (s32) arg0->field_1de04));
-    arg0->field_1ddf4 = 0;
+    editor->zoomMin = zoomMin;
+    editor->savedZoom = editor->zoom;
+    editor->savedTargetScrollX = editor->targetScrollX;
+    editor->savedTargetScrollY = editor->targetScrollY;
+    ResetGraphicsCanvasForAssetType(editor, gGraphicsEditFrame, GetFrameTileDataPtr(editor, editor->subEditItem));
+    editor->optionPage = 0;
     if (gGraphicsColorPage != 0) {
         gGraphicsColorPage = 0;
         gGraphicsEditColor = 0;
     }
-    if (arg0->field_1cd9d != 0) {
-        SetSpriteAnimationIndex((struct Data_SetSpriteAnimationIndex_arg0 *) (&arg0->padding_0[0xE20] + 0xA000), 0xF0);
-        LoadTwoResources(&target_022052c4);
-        LoadImageResourceToSprite((struct Data_func_ov017_021f293c_arg0 *) arg0, &target_022054fc);
-        UpdateOptionToolIcon((struct Data_func_ov017_021f4250_arg0 *) arg0);
-        SetMotionReverse((struct Data_SetAnimationActive_arg0 *) (&arg0->padding_0[0x278] + 0xDC00), 0);
+    if (editor->subEditLarge != 0) {
+        SetSpriteAnimationIndex(editor->buttons[21].image, 0xF0);
+        SetRomDirectory(target_022052c4);
+        LoadImageResourceToSprite(editor, target_022054fc);
+        UpdateOptionToolIcon(editor);
+        SetMotionReverse(&editor->toolPanel[4], 0);
     }
-    target_021efc38((struct Data_func_ov017_021efc38_arg0 *) arg0, 0x38);
-    RenderColorButtonIcons((struct Data_func_ov017_021f20c4_arg0 *) arg0);
-    gGraphicsLastTool = arg0->field_2c62;
-    M2C_FIELD(arg0, s16 *, 0x1CD9A) = (s16) M2C_FIELD(arg0, s16 *, 0x1CD98);
-    if (arg0->field_1cd9d != 0) {
-        var_r1 = 1;
+    DrawPatternToolIcon(editor, 0x38);
+    RenderColorButtonIcons(editor);
+    gGraphicsLastTool = editor->toolGroup.selected;
+    editor->savedTool = editor->previousTool;
+    if (editor->subEditLarge != 0) {
+        tool = TOOL_MEDIUM_PEN;
     } else {
-        var_r1 = 0;
+        tool = 0;
     }
-    SelectRadioButton((struct Data_SelectNodeEntry_arg0 *) (&arg0->padding_0[0x38C] + 0x2800), var_r1);
-    ApplyGraphicsEditorToolMode((struct Data_func_ov017_021e6d18_arg0 *) arg0);
-    outgoing_0 = (s32) M2C_FIELD(&target_02200628, s16 *, 2);
-    outgoing_4 = (s32) M2C_FIELD(&target_02200628, s16 *, 4);
-    if (arg0->field_1cd9d != 0) {
-        var_r6_2 = 2;
+    SelectRadioButton(&editor->toolGroup, tool);
+    ApplyGraphicsEditorToolMode(editor);
+    toX = target_02200628.x;
+    toY = target_02200628.y;
+    if (editor->subEditLarge != 0) {
+        largeOffset = 2;
     } else {
-        var_r6_2 = 0;
+        largeOffset = 0;
     }
-    StartWidgetMotionPath((struct Data_UpdateWidgetMotionAnimation_arg0 *) (&arg0->padding_0[0x940] + 0x1C000), (s16) (M2C_FIELD(&target_022042c4, s16 *, 8) + 1 + var_r6_2), M2C_FIELD(&target_022042c4, s16 *, 2), (s16) (M2C_FIELD(&target_022042c4, s16 *, 4) + 0xC0), outgoing_0, outgoing_4);
-    SetControlVisibility((struct Data_SetControlVisibility_arg0 *) arg1, 0);
-    arg1->field_20 |= 0x80;
-    if (arg0->field_1cd9d != 0) {
-        var_r3_3 = 3;
+    /* from the button on the bottom screen (192 lines lower) to the top one */
+    StartWidgetMotionPath(&editor->toolCursors[4], (s16) (target_022042c4.animation + 1 + largeOffset), target_022042c4.x, (s16) (target_022042c4.y + 0xC0), toX, toY);
+    SetControlVisibility(button, 0);
+    FLAGS20(button) |= 0x80;
+    if (editor->subEditLarge != 0) {
+        sound = 3;
     } else {
-        var_r3_3 = 1;
+        sound = 1;
     }
-    outgoing_0 = 0;
-    ActivateButtonAndPlaySound(arg0, arg1, 0U, var_r3_3, (s32) outgoing_0);
-    ShowMessageBarText((struct Data_SetWidgetValueAndAnimate_arg0 *) arg0, 0);
-    AnimatePromptTextFromTable(arg0, (struct Data_AnimatePromptTextFromTable_arg1 *) arg1, (s32) arg0->field_1cd9d, 0);
-    ResetGraphicsFrameAnim((struct Data_func_ov017_021f34a4_arg0 *) arg0);
-    arg0->field_b344 = (arg0->field_b344 & ~1) | 1;
-    SetEntryAnimation((struct Data_SetEntryAnimation_arg0 *) (&arg0->padding_0[0x378] + 0x9000), 0, 0);
-    arg0->field_da54 = (arg0->field_da54 & ~1) | 1;
-    M2C_FIELD(arg0, s16 *, 0x1C394) = 0x80;
-    M2C_FIELD(arg0, s16 *, 0x1C396) = 0x60;
-    DrawGraphicsEditorBrushPanel_021f33b0((struct Data_func_ov017_021f33b0_arg0 *) arg0);
-    M2C_FIELD(&gScreens, s32 *, 0x198) = 1;
-    if (IsSceneEnabled() != 0) {
-        ResetMenuSoundState(&gSound, 0x10);
-        if (arg0->field_1cdc4 == 0) {
-            PlayMusicOnce((struct Data_StartScreenFadeOnce_arg0 *) &gSound, 0x166);
+    ShowButtonStateAndPlaySound(editor, button, 0U, sound, 0);
+    ShowMessageBarText(editor, 0);
+    AnimatePromptTextFromTable(editor, button, (s32) editor->subEditLarge, 0);
+    ResetGraphicsFrameAnim(editor);
+    GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->buttons[BUTTON_UNDO]) = (GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->buttons[BUTTON_UNDO]) & ~1) | 1;
+    SetEntryAnimation(&editor->buttons[3], 0, 0);
+    GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->toolPanel[1]) = (GRAPHICS_WIDGET_ACTIVE_BYTE(&editor->toolPanel[1]) & ~1) | 1;
+    editor->toolCursors[0].x = 128;
+    editor->toolCursors[0].y = 96;
+    DrawGraphicsEditorBrushPanel_021f33b0(editor);
+    *(s32 *)((u8 *)&gScreens[SCREEN_SUB] + 0x70) = 1;
+    if (IsSaveFlag2ClearOrEditLocked() != 0) {
+        ResetMenuSoundState(gSound, 0x10);
+        /* isMarioPaint: the game is named "Mario Paint" */
+        if (editor->isMarioPaint == 0) {
+            PlayMusicOnce(gSound, 0x166);
         } else {
-            PlayMusicOnce((struct Data_StartScreenFadeOnce_arg0 *) &gSound, 0x14C);
+            PlayMusicOnce(gSound, 0x14C);
         }
     }
-    var_r1_2 = 1;
-    if ((gGraphicsEditTarget != 2) && (gGraphicsEditTarget != 5)) {
-        var_r1_2 = 0;
+    isComic = 1;
+    if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
+        isComic = 0;
     }
-    if ((var_r1_2 != 0) && (arg0->field_1cd9d == 0)) {
-        var_r7 = 2;
+    if ((isComic != 0) && (editor->subEditLarge == 0)) {
+        color = 2;
         do {
-            SetControlVisibility((struct Data_SetControlVisibility_arg0 *) ((var_r7 * 0x174) + (s32) (&arg0->padding_0[0x234] + 0x6400)), 0);
-            var_r7 += 1;
-        } while (var_r7 < 0xE);
+            SetControlVisibility((void *) ((color * sizeof(GraphicsButton)) + (s32) editor->colorButtons), 0);
+            color += 1;
+        } while (color < COLORS_PER_PAGE);
     }
-    M2C_FIELD(M2C_FIELD(&gPalettes, void **, 4), s16 *, 0x22) = 0xFFF8;
-    M2C_FIELD(M2C_FIELD(&gPalettes, void **, 0x1C), s16 *, 0x22) = 0xFFF8;
+    /* stored as signed: 0xFFF8, the blank colour of a piece */
+    *(s16 *) &gPalettes[PALETTE_MAIN_BG].colors[BLANK_PALETTE_ENTRY] = 0xFFF8;
+    *(s16 *) &gPalettes[PALETTE_SUB_BG].colors[BLANK_PALETTE_ENTRY] = 0xFFF8;
 }

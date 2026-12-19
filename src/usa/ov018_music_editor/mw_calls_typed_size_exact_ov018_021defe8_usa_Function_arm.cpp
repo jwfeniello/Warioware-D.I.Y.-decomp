@@ -5,8 +5,8 @@
 #define StartAnimationSimple target_0200d730
 #define SetSpriteAnimationIndex target_0200aa2c
 #define PushAnimationKeyframe target_0200d7bc
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetControlPositionAndRefresh target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
+#define PlaceDisplayObject target_0200ef44
 #define SetControlVisibility target_0200ea20
 #define CopySoundTrackIcon target_021dee6c
 #define UploadDrumPreviewTiles target_021def24
@@ -17,8 +17,8 @@ typedef short s16;
 #include "wwdiy/music_editor.h"
 
 extern "C" {
-void MoveWidgetToAbsolutePositionAlt(void *p, int x, int y, int c, int d);
-void SetControlPositionAndRefresh(void *p, int x, int y);
+void MoveDisplayObjectTo(void *p, int x, int y, int c, int d);
+void PlaceDisplayObject(void *p, int x, int y);
 void SetControlVisibility(void *p, int on);
 void SetSpriteAnimationIndex(void *p, s16 v);
 void CopySoundTrackIcon(void *self, void *p);
@@ -77,9 +77,9 @@ extern "C" void SelectTrackInstrument(MusicInstrumentPicker *picker, MusicWidget
         s16 x = button->x, y = button->y;
         cursor = PAGE_WIDGET(picker, 42, 35);
         if (((WidgetFlags *)&cursor->flags)->b3) {
-            MoveWidgetToAbsolutePositionAlt(cursor, x, y, 8, 4);
+            MoveDisplayObjectTo(cursor, x, y, 8, 4);
         } else {
-            SetControlPositionAndRefresh(cursor, x, y);
+            PlaceDisplayObject(cursor, x, y);
             SetControlVisibility(cursor, 1);
         }
     }

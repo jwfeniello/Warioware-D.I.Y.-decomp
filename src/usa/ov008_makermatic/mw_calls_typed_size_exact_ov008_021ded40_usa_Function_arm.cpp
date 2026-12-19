@@ -3,25 +3,25 @@
 #define gSound target_020ca010
 #define gSaveManager target_021a2d24
 #define gSaveManagerHigh target_021cad24
-#define CheckFileExistsWhenIdle target_0200604c
-#define IsStorageFlag2Clear target_02039df4
+#define LoadScreenSoundGroup target_0200604c
+#define IsSaveFlag2Clear target_02039df4
 #define PlayMusicOnce target_02005f30
 #define gNoCallback target_020bfc00
-#define IsValidArchiveHeader target_0202da58
-#define LoadSaveRecordToBuffer target_0202be60
-#define SetRecordSlotHalfword target_0202a3dc
+#define IsCreationHeaderValid target_0202da58
+#define LoadWholeCreation target_0202be60
+#define SetPairSlotEntry target_0202a3dc
 #define AdoptMakerSlotCreations target_021e3578
 #define gSaveWorkBuffer target_021a5d24
 #define gMessageBank target_021a2760
 #define SetUpMakerMaticScreen target_021df038
-#define GetSaveRecordTableEntry target_0202a41c
-#define ClearBuffer100 target_0202d760
+#define GetShelfSlotEntry target_0202a41c
+#define ClearCreationHeader target_0202d760
 #define PlaySoundEffect target_02005ba4
 #define ShowMakerSlotScreen target_021e0e6c
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 /* NAMES END */
 #include "wwdiy/makermatic.h"
 #include "wwdiy/save.h"
@@ -35,25 +35,25 @@ extern SaveManager gSaveManager;
 extern u8 gSound[];   /* probably the menu music player */
 extern SaveManagerHigh gSaveManagerHigh;
 extern u8 gMessageBank[];
-/* data_021a2cd4: see EnterSceneMode10WithDefaultRecord. */
+/* gGameApp: see EnterSceneMode10WithDefaultRecord. */
 extern u8 target_021a2cd4[];
 extern SceneCallback gNoCallback;
-s32 IsValidArchiveHeader(u8 *);
-void LoadSaveRecordToBuffer(SaveManager *, u8 *, s32, s32, s32);
-void CheckFileExistsWhenIdle(u8 *, s32);
-s32 IsStorageFlag2Clear(void);
+s32 IsCreationHeaderValid(u8 *);
+void LoadWholeCreation(SaveManager *, u8 *, s32, s32, s32);
+void LoadScreenSoundGroup(u8 *, s32);
+s32 IsSaveFlag2Clear(void);
 void PlayMusicOnce(u8 *, s32);
 void SetUpMakerMaticScreen(MakerMatic *);
-s32 GetSaveRecordTableEntry(SaveManager *, s32, s32);
-void SetRecordSlotHalfword(SaveManager *, s32, s32, s32);
-void ClearBuffer100(u8 *);
+s32 GetShelfSlotEntry(SaveManager *, s32, s32);
+void SetPairSlotEntry(SaveManager *, s32, s32, s32);
+void ClearCreationHeader(u8 *);
 void PlaySoundEffect(u8 *, s32);
 void AdoptMakerSlotCreations(MakerMatic *);
 void ShowMakerSlotScreen(MakerMatic *);
 u8 *GetMessageString(u8 *, s32);
 void SizePromptToText(MakerMatic *, BgLayer *, u8 *, s32, s32, s32, s32, s32);
 void ShowPromptSingleA(MakerMatic *, SceneCallback, SceneCallback);
-void CommitSaveWithWorkerSync(SaveManager *);
+void WriteSaveAndWait(SaveManager *);
 }
 
 /* SaveManager.loadSource, read through gSaveManagerHigh as the retail code
@@ -73,52 +73,52 @@ void CommitSaveWithWorkerSync(SaveManager *);
  * source), the save is marked dirty, the slots are loaded again and
  * "You imported a game!" is shown. Then the slots' creations are made this
  * save's (AdoptMakerSlotCreations), the slot screen opens, and the maker
- * session flags at data_021a2cd4 are cleared. */
+ * session flags at gGameApp are cleared. */
 extern "C" void ReenterMakerMatic(MakerMatic *scene)
 {
     s32 i;
     u8 *imported = gSaveWorkBuffer;
-    if (IsValidArchiveHeader(imported) == 0) {
+    if (IsCreationHeaderValid(imported) == 0) {
         for (i = 0; i < MAKERMATIC_SLOTS; i++)
-            LoadSaveRecordToBuffer(&gSaveManager, scene->slotData[i],
+            LoadWholeCreation(&gSaveManager, scene->slotData[i],
                                    gMakerMaticKind, MAKERMATIC_SAVE_GROUP, i);
     }
     switch (gMakerMaticKind) {
     case MAKERMATIC_KIND_GAME:
-        CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_GAME);
-        if (IsStorageFlag2Clear())
+        LoadScreenSoundGroup(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_GAME);
+        if (IsSaveFlag2Clear())
             PlayMusicOnce(gSound, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_GAME);
         break;
     case MAKERMATIC_KIND_RECORD:
-        CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_RECORD);
-        if (IsStorageFlag2Clear())
+        LoadScreenSoundGroup(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_RECORD);
+        if (IsSaveFlag2Clear())
             PlayMusicOnce(gSound, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_RECORD);
         break;
     case MAKERMATIC_KIND_COMIC:
-        CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_COMIC);
-        if (IsStorageFlag2Clear())
+        LoadScreenSoundGroup(gSound, MAKERMATIC_MUSIC_SLOTS_FILE + MAKERMATIC_KIND_COMIC);
+        if (IsSaveFlag2Clear())
             PlayMusicOnce(gSound, MAKERMATIC_MUSIC_SLOTS + MAKERMATIC_KIND_COMIC);
         break;
     }
     SetUpMakerMaticScreen(scene);
     s32 didImport = 0;
-    if (IsValidArchiveHeader(imported) != 0) {
+    if (IsCreationHeaderValid(imported) != 0) {
         SaveManager *manager = &gSaveManager;
         switch (HIGH_LOAD_SOURCE) {
         case IMPORT_FROM_SAVE: {
-            s32 entry = GetSaveRecordTableEntry(manager, gMakerMaticKind, manager->loadIndex);
-            SetRecordSlotHalfword(manager, gMakerMaticKind, gMakerMaticSlot, entry);
+            s32 entry = GetShelfSlotEntry(manager, gMakerMaticKind, manager->loadIndex);
+            SetPairSlotEntry(manager, gMakerMaticKind, gMakerMaticSlot, entry);
             break;
         }
         case IMPORT_BUILTIN:
-            SetRecordSlotHalfword(manager, gMakerMaticKind, gMakerMaticSlot,
+            SetPairSlotEntry(manager, gMakerMaticKind, gMakerMaticSlot,
                                   (u16)((manager->loadIndex + 1) | SLOT_BUILTIN));
             break;
         }
         gSaveManagerHigh.dirty = 1;
-        ClearBuffer100(imported);
+        ClearCreationHeader(imported);
         for (i = 0; i < MAKERMATIC_SLOTS; i++)
-            LoadSaveRecordToBuffer(&gSaveManager, scene->slotData[i],
+            LoadWholeCreation(&gSaveManager, scene->slotData[i],
                                    gMakerMaticKind, MAKERMATIC_SAVE_GROUP, i);
         PlaySoundEffect(scene->sounds[0], MAKERMATIC_SOUND_STORED);
         didImport = 1;
@@ -131,7 +131,7 @@ extern "C" void ReenterMakerMatic(MakerMatic *scene)
                          MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, MAKERMATIC_PROMPT_ROW);
         ShowPromptSingleA(scene, gNoCallback, gNoCallback);
         if (gSaveManagerHigh.dirty != 0)
-            CommitSaveWithWorkerSync(&gSaveManager);
+            WriteSaveAndWait(&gSaveManager);
     }
     target_021a2cd4[MAKER_SESSION_OPEN] = 0;
     *(s32 *)(target_021a2cd4 + MAKER_BREAK_FRAMES) = 0;

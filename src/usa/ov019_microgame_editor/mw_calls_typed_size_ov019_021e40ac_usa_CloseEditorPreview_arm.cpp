@@ -1,13 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define CloseEditorPreview ov019_021e40ac_usa_CloseEditorPreview
+#define StopTrialPlay ov019_021e40ac_usa_CloseEditorPreview
 #define SetControlVisibility target_0200ea20
 #define NNS_SndPlayerStopSeqByPlayerNo target_0208c240
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define GetPaletteIndexForTarget target_02007eb0
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define ResetEditorIdleTimer target_02039d3c
 #define gPalettes target_021a0a6c
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetEntryAnimation target_02011960
-#define RefreshEditorPlaybackControls target_021e42c0
+#define ToggleTrialPlay target_021e42c0
 #define ShowPromptTextFromRecord target_02037d3c
 #define RestartMicrogameRuntime target_01ff9d5c
 #define PositionObjectSpriteOverlays target_02033068
@@ -30,7 +31,7 @@ struct Scene : Receiver, Parent {};
 typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" {
-extern Action target_0220b5e0[];   /* the editor's member callbacks */
+extern Action gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 void SetControlVisibility(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
 }
 /* A palette resource: `colors` points at its 16-bit colours. */
@@ -41,28 +42,28 @@ struct Palette {
 };
 extern "C" {
 extern Palette gPalettes[];
-void ActivateButtonAndPlaySound(MicrogameEditor *, void *, int, int, int),
-    SetEntryAnimation(EditorControl *, int, int), RefreshEditorPlaybackControls(MicrogameEditor *, void *),
+void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int),
+    SetEntryAnimation(EditorControl *, int, int), ToggleTrialPlay(MicrogameEditor *, void *),
     ShowPromptTextFromRecord(MicrogameEditor *, void *, int), RestartMicrogameRuntime(MicrogameRuntime *),
     PositionObjectSpriteOverlays(EditorSprite *), UpdatePreviewTimeDisplay(MicrogameEditor *),
     StartMotionDelay(EditorPanel *, int), NNS_SndPlayerStopSeqByPlayerNo(int, int);
-int GetSpriteShapeSizeIndex(int);
+int GetPaletteIndexForTarget(int);
 }
 
 /* Stops the preview: when called from a button, animates it with a sound
  * and shows its prompt text; unless paused, resets the play button
  * (controls56C0[1]) and the playback controls. Then restarts the runtime,
  * re-places the object sprites of the stage display, clears colours 16-31
- * of palette resource GetSpriteShapeSizeIndex(20), hides firstTabPanel and
+ * of palette resource GetPaletteIndexForTarget(20), hides firstTabPanel and
  * the result marker, updates the time display, starts a panel transition
  * on the scene control (animation 16, then callback 131), stops sound
  * players 11-15 and resets the idle timer. */
-extern "C" void CloseEditorPreview(MicrogameEditor *editor, void *button) {
+extern "C" void StopTrialPlay(MicrogameEditor *editor, void *button) {
   if (button)
-    ActivateButtonAndPlaySound(editor, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
   if (!editor->runtime.paused) {
     SetEntryAnimation(&editor->controls56C0[1], 0, 0);
-    RefreshEditorPlaybackControls(editor, 0);
+    ToggleTrialPlay(editor, 0);
   }
   if (button)
     ShowPromptTextFromRecord(editor, button, 0);
@@ -70,13 +71,13 @@ extern "C" void CloseEditorPreview(MicrogameEditor *editor, void *button) {
   for (int i = 0; i < EDITOR_OBJECTS; ++i)
     PositionObjectSpriteOverlays(&editor->stageDisplay.sprites[i]);
   for (int i = 0; i < 16; ++i)
-    gPalettes[GetSpriteShapeSizeIndex(20)].colors[i + 16] = 0;
+    gPalettes[GetPaletteIndexForTarget(20)].colors[i + 16] = 0;
   SetControlVisibility(&editor->firstTabPanel, 0);
   SetControlVisibility(&editor->controls6488[6], 0);
   UpdatePreviewTimeDisplay(editor);
   editor->control.flags |= CONTROL_BUSY;
   StartMotionDelay(&editor->control, 16);
-  *(Callback *)&editor->control.onFinish = static_cast<Callback>(target_0220b5e0[131]);
+  *(Callback *)&editor->control.onFinish = static_cast<Callback>(gMicrogameEditorCallbacks[131]);
   for (int i = 0; i < 4; ++i)
     NNS_SndPlayerStopSeqByPlayerNo(i + 11, 0);
   NNS_SndPlayerStopSeqByPlayerNo(15, 0);

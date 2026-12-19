@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowRecordLength ov007_021e3640_usa_m2c_abi_sweep_sp2p4_byte
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -9,16 +8,14 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
-typedef unsigned char u8;
 typedef unsigned long long u64;
-typedef s32 M2C_UNK;
 #include "wwdiy/record_player.h"
 /* _s32_div_f returns the quotient in r0 and the remainder in r1;
  * target_020b3f68_pair is the same routine declared to return both, and
  * SECOND_REG takes the remainder. */
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 
-M2C_UNK SetSpriteAnimationIndex();
+s32 SetSpriteAnimationIndex();
 extern u64 target_020b3f68_pair();
 s32 GetSongLengthSeconds();
 u16 _s32_div_f();

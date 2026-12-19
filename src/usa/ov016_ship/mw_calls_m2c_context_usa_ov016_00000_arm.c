@@ -1,11 +1,10 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressShipLogoColor ov016_021e10a0_usa_context
 #define PressShipShape ov016_021e1060_usa_context
 #define PressShipColor ov016_021e1020_usa_context
 #define UpdateWidgetAbsoluteYAnimation ov016_021e1868_usa_context
 #define gScreens target_020c94f4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define GetAbsoluteY target_0200eeec
 #define SelectShipColor target_021e3268
 #define SelectShipShape target_021e3358
@@ -13,9 +12,9 @@
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 
-/* ActivateButtonAndPlaySound (0x02037bd4) sets the sprite's animation
+/* ShowButtonStateAndPlaySound (0x02037bd4) sets the sprite's animation
  * (set, index) and plays the animation's sound plus the last argument. */
-void ActivateButtonAndPlaySound(ShipScreen *, ShipSprite *, int set, int animation, int soundOffset);
+void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int set, int animation, int soundOffset);
 void SelectShipColor(ShipScreen *, int);
 void SelectShipShape(ShipScreen *, int);
 void SelectShipLogoColor(ShipScreen *, int);
@@ -32,7 +31,7 @@ void PressShipLogoColor(ShipScreen *ship, ShipSprite *button) {
         return;
     }
     SelectShipLogoColor(ship, choice);
-    ActivateButtonAndPlaySound(ship, button, 0, 0, 0);
+    ShowButtonStateAndPlaySound(ship, button, 0, 0, 0);
 }
 
 /* Press handler of a package shape: selects shape `button->id` unless it
@@ -45,7 +44,7 @@ void PressShipShape(ShipScreen *ship, ShipSprite *button) {
         return;
     }
     SelectShipShape(ship, choice);
-    ActivateButtonAndPlaySound(ship, button, 0, 0, 0);
+    ShowButtonStateAndPlaySound(ship, button, 0, 0, 0);
 }
 
 /* Press handler of a package colour: selects colour `button->id` unless it
@@ -58,7 +57,7 @@ void PressShipColor(ShipScreen *ship, ShipSprite *button) {
         return;
     }
     SelectShipColor(ship, choice);
-    ActivateButtonAndPlaySound(ship, button, 0, 0, 0);
+    ShowButtonStateAndPlaySound(ship, button, 0, 0, 0);
 }
 
 /* Step of finaleList in the shipping animation (SHIP_CB_FINALE_SCROLL):

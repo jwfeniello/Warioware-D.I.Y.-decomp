@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallSetUpDiyData ov010_021dea7c_usa_m2c
 #define CallReleaseDiyDataResources ov010_021dea70_usa_m2c
@@ -6,7 +5,7 @@
 #define ReleaseDiyDataResources target_021df424
 #define ReturnToPreviousScene target_020022b0
 #define StopSoundAndFreeBuffer target_020061c8
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define SetUpDiyData target_021dea88
 #define gSound target_020ca010
 #define gSaveManager target_021a2d24
@@ -17,7 +16,7 @@
 
 void ReturnToPreviousScene(void *manager);
 void StopSoundAndFreeBuffer(void *player);
-void CommitSaveWithWorkerSync(void *save);
+void WriteSaveAndWait(void *save);
 void SetUpDiyData(DiyData *data);
 void ReleaseDiyDataResources(DiyData *data);
 /* data_020ca010, probably the menu music player (record_home.h). */
@@ -46,7 +45,7 @@ void LeaveDiyData(DiyData *data) {
     *(signed char *)(target_0219f010 + DIY_DATA_SYSTEM_BUSY) = 0;
     StopSoundAndFreeBuffer(&gSound);
     if (gSaveManagerHigh.dirty != 0) {
-        CommitSaveWithWorkerSync(&gSaveManager);
+        WriteSaveAndWait(&gSaveManager);
     }
     ReturnToPreviousScene(data->base.manager);
 }

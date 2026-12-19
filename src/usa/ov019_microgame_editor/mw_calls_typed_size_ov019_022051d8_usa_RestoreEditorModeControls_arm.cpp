@@ -5,9 +5,9 @@
 #define IsRuleLocked target_022064a0
 #define gNoCallback target_020bfc00
 #define gBgLayers target_021a0ad0
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadScreenTilemap target_02009380
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define SetEditorInputMode2 target_02204418
 #define FillTilemapSequence target_02009770
 #define DrawSpeedButtonLabels target_021f7084
@@ -17,7 +17,7 @@
 #define IsRuleItemLocked target_02206510
 #define gSaveManagerHigh target_021cad24
 #define FillTilemapRange target_02008e20
-#define SetControlOffsetX target_0200f520
+#define SetSlideOutRight target_0200f520
 #define SetEntryAnimation target_02011960
 #define ReadRuleBits target_0202d690
 #define IsObjectRuleSlotUsed target_02030a34
@@ -35,6 +35,7 @@
 #define UpdateRegionPopupButtons target_021fc8a0
 #define RefreshWinGroupToolbar target_021fccf0
 #define RefreshEditorObjectToolbar target_021fd5b0
+#define RefreshEditorOptionFocus target_021fe774
 #define RefreshRowButtonLabels target_021ff8c8
 #define DrawEditorRegionPreviewBox target_022018bc
 #define ShowObjectInfoPanel target_02203568
@@ -60,14 +61,14 @@ extern u8 target_0220f334;   /* Menu/GTC tilemaps of the object-order view */
 extern u8 target_0220f344;
 extern u8 target_0220f444;   /* Menu/GTC tilemap of the object choice */
 void SetControlVisibility(void *, int visible);
-int LoadTwoResources(void *);
+int SetRomDirectory(void *);
 int FillTilemapRange(void *, int);
 int LoadScreenTilemap(void *, void *, int, int);
 int FillTilemapSequence(void *, int, int, int, int, int);
 int SetMotionReverse(void *, int);
-int SetControlOffsetX(void *, int);
+int SetSlideOutRight(void *, int);
 int SetEntryAnimation(void *, int, int);
-int GetSpriteTileOffsetForEngine(void *);
+int QueueTileLayerUpload(void *);
 int ReadRuleBits(void *, int, int);
 int IsObjectRuleSlotUsed(int, int, int);
 int ClampUnsigned_021e389c(int, int, int);
@@ -88,7 +89,7 @@ int RefreshObjectSlotEditButtons(void *);
 int UpdateRegionPopupButtons(void *);
 int RefreshWinGroupToolbar(void *);
 int RefreshEditorObjectToolbar(void *, int, int, int);
-int target_021fe774(void *);
+int RefreshEditorOptionFocus(void *);
 int RefreshRowButtonLabels(void *);
 int DrawEditorRegionPreviewBox(void *);
 int ShowObjectInfoPanel(void *);
@@ -127,7 +128,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
   SetControlVisibility(&editor->listPanelB, 0);
   SetControlVisibility(&editor->listPanelA, 0);
   *(MemberCallbackRecord *)&editor->listPanelA.onUpdate = gNoCallback;
-  SetControlOffsetX(&editor->controls2AC8[3], 0x20);
+  SetSlideOutRight(&editor->controls2AC8[3], 0x20);
   SetEntryAnimation(&editor->controls2AC8[3], 0, 0);
   mode = editor->state.current;
   switch (mode) {
@@ -173,22 +174,22 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     LoadEditorModePanelTilemapA(editor);
     RefreshObjectSlotEditButtons(editor);
     return;
-  case 2:
+  case EDITOR_LAYER_ORDER:
     SetEditorInputMode2(editor);
     SetMotionReverse(&editor->sceneControlC84, 1);
     ((EditorFlags *)&editor->controls2AC8[29].inputFlags)->enabled = 1;
     ((EditorFlags *)&editor->controls2AC8[28].inputFlags)->enabled = 1;
-    GetSpriteTileOffsetForEngine(editor->tileGraphics[0]);
+    QueueTileLayerUpload(editor->tileGraphics[0]);
     SetControlVisibility(&editor->panel21678, 1);
     ((EditorFlags *)&editor->panel22F28.flags40)->enabled = 1;
     /* CONTROL_VISIBLE of panel22F28, in the shift form the code uses. */
     if (((u32)(editor->panel22F28.flags << 0x1C) >> 0x1F) != 0) {
-      LoadTwoResources(&target_0220f170);
+      SetRomDirectory(&target_0220f170);
       LoadScreenTilemap(&gBgLayers, &target_0220f344, 0, 0);
       FillTilemapSequence(&target_021a0b0c, 3, 4, 0x1E1, 0x20, 5);
       return;
     }
-    LoadTwoResources(&target_0220f170);
+    SetRomDirectory(&target_0220f170);
     LoadScreenTilemap(&gBgLayers, &target_0220f334, 0, 0);
     FillTilemapSequence(&target_021a0b0c, 3, 4, 0x1E1, 0x20, 5);
     return;
@@ -213,68 +214,68 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     panelMode = editor->state.current;
     switch (panelMode) {
     /* Option grids. */
-    case 14:
-    case 27:
-    case 30:
-    case 31:
-    case 49:
-    case 60:
-    case 61:
-    case 62:
+    case EDITOR_PICK_CONDITION:
+    case EDITOR_OUTCOME_TEST:
+    case EDITOR_PICK_ACTION:
+    case EDITOR_TRAVEL_TYPE:
+    case EDITOR_ROAM_STYLE:
+    case EDITOR_SOUND_CATEGORY:
+    case EDITOR_SOUND:
+    case EDITOR_STAGE_EFFECT:
       SetControlVisibility(&editor->optionPanel, 1);
-      target_021fe774(editor);
+      RefreshEditorOptionFocus(editor);
       return;
     /* Row choices. */
-    case 5:
-    case 6:
-    case 7:
-    case 15:
-    case 16:
-    case 18:
-    case 19:
-    case 20:
-    case 24:
-    case 25:
-    case 32:
-    case 33:
-    case 37:
-    case 41:
-    case 42:
-    case 43:
-    case 50:
-    case 56:
-    case 57:
-    case 67:
+    case EDITOR_START_PLACE_KIND:
+    case EDITOR_START_POINT_OR_AREA:
+    case EDITOR_START_OVERLAP:
+    case EDITOR_TAP_TARGET:
+    case EDITOR_TIME_KIND:
+    case EDITOR_CONTACT_KIND:
+    case EDITOR_TOUCH_SHAPE:
+    case EDITOR_OVERLAP_SHAPE:
+    case EDITOR_SWITCH_TEST:
+    case EDITOR_ART_TEST:
+    case EDITOR_GO_START_KIND:
+    case EDITOR_GO_START_POINT_OR_OBJECT:
+    case EDITOR_GO_DIRECTION_KIND:
+    case EDITOR_JUMP_KIND:
+    case EDITOR_JUMP_POINT_OR_AREA:
+    case EDITOR_JUMP_OVERLAP:
+    case EDITOR_ROAM_OVERLAP:
+    case EDITOR_SWITCH_ACTION:
+    case EDITOR_ART_ACTION:
+    case EDITOR_WIN_SWITCH_TEST:
       SetControlVisibility(&editor->rowPanel, 1);
       RefreshRowButtonLabels(editor);
       return;
     /* Object choices. */
-    case 10:
-    case 21:
-    case 23:
-    case 35:
-    case 46:
-    case 48:
-    case 53:
-    case 66:
+    case EDITOR_START_ATTACH_OBJECT:
+    case EDITOR_CONTACT_OBJECT:
+    case EDITOR_SWITCH_OBJECT:
+    case EDITOR_GO_START_OBJECT:
+    case EDITOR_JUMP_OBJECT:
+    case EDITOR_SWAP_OBJECT:
+    case EDITOR_TARGET_OBJECT:
+    case EDITOR_PICK_WIN_CONDITION:
       SetControlVisibility(&editor->objectPanel, 1);
-      LoadTwoResources(&target_0220f170);
+      SetRomDirectory(&target_0220f170);
       LoadScreenTilemap(&gBgLayers, &target_0220f444, 0, 0);
       FillTilemapRange(&target_021a0b0c, 0);
       ShowObjectInfoPanel(editor);
       HideInactiveEditorPanel(editor);
       return;
     /* Positions. */
-    case 8:
-    case 11:
-    case 34:
-    case 36:
-    case 38:
-    case 44:
-    case 47:
-    case 54:
+    case EDITOR_START_POINT:
+    case EDITOR_START_ATTACH_POINT:
+    case EDITOR_GO_START_POINT:
+    case EDITOR_GO_START_OBJECT_POINT:
+    case EDITOR_GO_TARGET_POINT:
+    case EDITOR_JUMP_POINT:
+    case EDITOR_JUMP_OBJECT_POINT:
+    case EDITOR_TARGET_OBJECT_POINT:
       SetControlVisibility(&editor->positionPanel, 1);
-      GetSpriteTileOffsetForEngine(editor->tileGraphics[0]);
+      QueueTileLayerUpload(editor->tileGraphics[0]);
       /* CONTROL_VISIBLE of referenceSprite, in the shift form. */
       if (((u32)(editor->referenceSprite.flags << 0x1C) >> 0x1F) == 0) {
         enableFocus = 1;
@@ -284,19 +285,19 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
       LoadEditorRegionTilemap_021f81ac(editor, enableFocus);
       return;
     /* Areas. */
-    case 9:
-    case 22:
-    case 45:
-    case 51:
+    case EDITOR_START_AREA:
+    case EDITOR_CONTACT_AREA:
+    case EDITOR_JUMP_AREA:
+    case EDITOR_ROAM_AREA:
       ((EditorFlags *)&editor->controls2AC8[9].inputFlags)->enabled = editor->motionPreview;
       SetControlVisibility(&editor->areaPanel, 1);
-      GetSpriteTileOffsetForEngine(editor->tileGraphics[0]);
+      QueueTileLayerUpload(editor->tileGraphics[0]);
       LoadEditorRegionTilemap_021f81ac(editor, 1);
       DrawEditorRegionPreviewBox(editor);
       UpdateRegionPopupButtons(editor);
       return;
     /* A time: condition bits 4-11 pick one time or a range. */
-    case 17:
+    case EDITOR_TIME:
       if (ClampUnsigned_021e389c(
               ReadRuleBits(&editor->editingRule.conditions[editor->conditionIndex], 4, 8),
               0, 1) == 0) {
@@ -307,34 +308,34 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
       LoadEditorFrameTilemap(editor);
       return;
     /* Art choices. */
-    case 3:
-    case 26:
-    case 58:
+    case EDITOR_START_ART:
+    case EDITOR_ART_TEST_ART:
+    case EDITOR_ART_ACTION_ART:
       SetControlVisibility(&editor->artPanel, 1);
       RefreshEditorArtNames(editor);
       LoadEditorFrameTilemap(editor);
       return;
     /* Art playback. */
-    case 4:
-    case 59:
+    case EDITOR_START_ART_PLAYBACK:
+    case EDITOR_ART_ACTION_PLAYBACK:
       SetControlVisibility(&editor->artPlaybackPanel, 1);
       DrawMenuLabels_021f6f14(editor);
       LoadEditorOptionTilemap_021f80f8(editor);
       return;
     /* Direction. */
-    case 39:
+    case EDITOR_GO_DIRECTION:
       SetControlVisibility(&editor->directionPanel, 1);
       RestoreEditorBackgroundLayers(editor);
       return;
     /* Speeds. */
-    case 40:
+    case EDITOR_GO_SPEED:
       SetControlVisibility(&editor->speedPanel, 1);
       DrawSpeedButtonLabels(editor);
       LoadEditorRegionModeTilemap(editor);
       return;
-    /* Kept apart from case 40: merged, the code compiles differently. */
-    case 52:
-    case 55:
+    /* Kept apart from case EDITOR_GO_SPEED: merged, the code compiles differently. */
+    case EDITOR_ROAM_SPEED:
+    case EDITOR_TARGET_SPEED:
       SetControlVisibility(&editor->speedPanel, 1);
       DrawSpeedButtonLabels(editor);
       LoadEditorRegionModeTilemap(editor);

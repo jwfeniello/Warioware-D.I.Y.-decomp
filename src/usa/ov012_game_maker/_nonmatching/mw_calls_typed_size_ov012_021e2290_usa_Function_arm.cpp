@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressMakerDeleteButton ov012_021e2290_usa_Function
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ShowPromptChoice2 target_02038290
 #define gMakerArtItem target_021a2ca8
 #define gNoCallback target_020bfc00
@@ -26,7 +26,7 @@ struct Pair {
 };
 
 extern "C" {
-void ActivateButtonAndPlaySound(void *, int, int, int, int);
+void ShowButtonStateAndPlaySound(void *, int, int, int, int);
 int GetMessageString(void *, int);
 void SizePromptToText(void *, void *, int, int, int, int, int, int);
 void ShowPromptChoice2(void *, int, s32, s32, u32, u32, u32, u32, u32, u32, u32, u32);
@@ -54,11 +54,11 @@ extern "C" void PressMakerDeleteButton(u8 *self, int arg) {
   switch (STATE) {
   case 0:
     if (gMakerArtItem == 0) {
-      ActivateButtonAndPlaySound(self, arg, 0, 1, 0);
+      ShowButtonStateAndPlaySound(self, arg, 0, 1, 0);
       PANEL(0xa000b);
       ShowPromptChoice2(self, 0, POS(0x118), NUL, NUL, NUL, NUL);
     } else if (IsObjectRuleSlotUsed(*(u8 **)(gSaveManagerHigh + 0xb2c), gMakerArtItem - 1, 0) == 0) {
-      ActivateButtonAndPlaySound(self, arg, 0, 1, 0);
+      ShowButtonStateAndPlaySound(self, arg, 0, 1, 0);
       ShowSelectionPromptMessage(self, 0xa000f, self + 0x27f8, 0x260);
       ShowPromptChoice2(self, 0, POS(0x158), NUL, POS(0xb0), POS(0x278), NUL);
     } else {
@@ -68,12 +68,12 @@ extern "C" void PressMakerDeleteButton(u8 *self, int arg) {
     }
     break;
   case 1:
-    ActivateButtonAndPlaySound(self, arg, 0, 1, 0);
+    ShowButtonStateAndPlaySound(self, arg, 0, 1, 0);
     PANEL(0xa000e);
     ShowPromptChoice2(self, 0, POS(0x270), NUL, NUL, NUL, NUL);
     break;
   case 2:
-    ActivateButtonAndPlaySound(self, arg, 0, 1, 0);
+    ShowButtonStateAndPlaySound(self, arg, 0, 1, 0);
     PANEL(gMakerAssemblyItem + 0xa000c);
     ShowPromptChoice2(self, 0, POS(0x130), NUL, NUL, NUL, NUL);
     break;

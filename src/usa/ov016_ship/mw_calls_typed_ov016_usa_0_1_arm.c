@@ -1,14 +1,13 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressShipLogoStyle ov016_021e10e0_usa_typed
 #define PressShipLock ov016_021e1140_usa_typed
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SelectShipLogoStyle target_021e37c4
 #define SelectShipLock target_021e3aa0
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 
-extern void ActivateButtonAndPlaySound();
+extern void ShowButtonStateAndPlaySound();
 extern void SelectShipLogoStyle();
 extern void SelectShipLock();
 /* gShipKind read through its absolute address, as the matched source does:
@@ -26,7 +25,7 @@ void PressShipLogoStyle(ShipScreen *ship, ShipSprite *button)
   if ( ship->logoStyle != choice )
   {
     SelectShipLogoStyle(ship, choice);
-    ActivateButtonAndPlaySound((int)ship, button, SHIP_KIND_AT_ADDRESS, ship->color == ship->logoColor, 0);
+    ShowButtonStateAndPlaySound((int)ship, button, SHIP_KIND_AT_ADDRESS, ship->color == ship->logoColor, 0);
   }
 }
 
@@ -40,6 +39,6 @@ void PressShipLock(ShipScreen *ship, ShipSprite *button)
   if ( ship->lock != choice )
   {
     SelectShipLock(ship, choice);
-    ActivateButtonAndPlaySound((int)ship, button, SHIP_KIND_AT_ADDRESS, 0, 0);
+    ShowButtonStateAndPlaySound((int)ship, button, SHIP_KIND_AT_ADDRESS, 0, 0);
   }
 }

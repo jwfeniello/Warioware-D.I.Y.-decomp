@@ -1,128 +1,119 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OrbulonStage_UpdateCommand ov024_021ec474_usa_m2c_consensus_tables_sweep_sp2p4_array5
 #define OrbulonStage_UpdateResult ov024_021ec710_usa_m2c_consensus_tables_sweep_sp2p4_array5
-#define gScreens target_020c94f4
 #define LoadTileResourceAt target_02008fac
 #define gMainBg1 target_021a0ae4
+#define gScreens target_020c94f4
 #define gSubBg1 target_021a0b34
 #define LoadSceneBackgroundCharData target_02008a28
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/orbulon_stage.h"
 
-extern M2C_UNK gScreens;
-extern M2C_UNK gMainBg1;
-extern M2C_UNK gSubBg1;
-extern M2C_UNK target_021f0500;
-extern M2C_UNK target_021f0560;
-void LoadSceneBackgroundCharData(s32, u32 *, s32, s32);
-void LoadTileResourceAt(void *, s32, void *);
+/* The smoke opens the screens to the microgame while the command shows: one
+ * picture a tick (GPObOB, GPObOT), in the first ones with the sky of this
+ * level; after the last the layer is hidden. */
+void OrbulonStage_UpdateCommand(OrbulonStage *stage, int time) {
+    int mainSky;
+    int subSky;
+    int step;
 
-void OrbulonStage_UpdateCommand(void *arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r4;
-
-    temp_r4 = arg1 >> 0xC;
-    if (temp_r4 < 8) {
-        LoadSceneBackgroundCharData(0x15, *(u32 *)((u8 *)&target_021f0500 + ((temp_r4 * 4))), 0, 1);
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0x4475C);
-        if ((temp_r0 == 0) || (temp_r4 >= 2)) {
-            LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42A5C)));
+    step = STAGE_TICKS(time);
+    if (step < ORBULON_MAIN_OPEN_STEPS) {
+        LoadSceneBackgroundCharData(TARGET_MAIN_BG1, gOrbulonMainOpenCharacters[step], 0, 1);
+        mainSky = stage->sky;
+        if ((mainSky == ORBULON_SKY_BLUE) || (step >= ORBULON_MAIN_OPEN_SKY_STEPS)) {
+            LoadTileResourceAt(&gMainBg1, 0, &stage->mainOpen[step]);
         } else {
-            switch (temp_r0) {
-            case 0:
-                LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42A5C)));
+            switch (mainSky) {
+            case ORBULON_SKY_BLUE:
+                LoadTileResourceAt(&gMainBg1, 0, &stage->mainOpen[step]);
                 break;
-            case 1:
-                LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42BB0)));
+            case ORBULON_SKY_RED:
+                LoadTileResourceAt(&gMainBg1, 0, &stage->mainOpenRed[step]);
                 break;
             default:
-                LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42C78)));
+                LoadTileResourceAt(&gMainBg1, 0, &stage->mainOpenViolet[step]);
                 break;
             }
         }
     } else {
-        M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~2);
+        gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG1;
     }
-    if (temp_r4 < 9) {
-        LoadSceneBackgroundCharData(0x25, *(u32 *)((u8 *)&target_021f0560 + ((temp_r4 * 4))), 0, 1);
-        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x4475C);
-        if ((temp_r0_2 == 0) || (temp_r4 >= 8)) {
-            LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42AFC)));
+    if (step < ORBULON_SUB_OPEN_STEPS) {
+        LoadSceneBackgroundCharData(TARGET_SUB_BG1, gOrbulonSubOpenCharacters[step], 0, 1);
+        subSky = stage->sky;
+        if ((subSky == ORBULON_SKY_BLUE) || (step >= ORBULON_SUB_OPEN_SKY_STEPS)) {
+            LoadTileResourceAt(&gSubBg1, 0, &stage->subOpen[step]);
         } else {
-            switch (temp_r0_2) {
-            case 0:
-                LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42AFC)));
+            switch (subSky) {
+            case ORBULON_SKY_BLUE:
+                LoadTileResourceAt(&gSubBg1, 0, &stage->subOpen[step]);
                 break;
-            case 1:
-                LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42BD8)));
+            case ORBULON_SKY_RED:
+                LoadTileResourceAt(&gSubBg1, 0, &stage->subOpenRed[step]);
                 break;
             default:
-                LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42CA0)));
+                LoadTileResourceAt(&gSubBg1, 0, &stage->subOpenViolet[step]);
                 break;
             }
         }
     } else {
-        M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) & ~2);
+        gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
     }
-    M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~4);
-    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) & ~4);
+    gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG2;
+    gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG2;
 }
 
-void OrbulonStage_UpdateResult(void *arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 temp_r0_2;
-    s32 temp_r4;
+/* The result: the same pictures backwards, from tick 10 down to 0; the
+ * smoke closes over the microgame. */
+void OrbulonStage_UpdateResult(OrbulonStage *stage, int time) {
+    int mainSky;
+    int subSky;
+    int step;
 
-    temp_r4 = 0xA - (arg1 >> 0xC);
-    if (temp_r4 < 8) {
-        LoadSceneBackgroundCharData(0x15, *(u32 *)((u8 *)&target_021f0500 + ((temp_r4 * 4))), 0, 1);
-        temp_r0 = M2C_FIELD(arg0, s32 *, 0x4475C);
-        if ((temp_r0 == 0) || (temp_r4 >= 2)) {
-            LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42A5C)));
+    step = PLAY_RESULT_TICKS - STAGE_TICKS(time);
+    if (step < ORBULON_MAIN_OPEN_STEPS) {
+        LoadSceneBackgroundCharData(TARGET_MAIN_BG1, gOrbulonMainOpenCharacters[step], 0, 1);
+        mainSky = stage->sky;
+        if ((mainSky == ORBULON_SKY_BLUE) || (step >= ORBULON_MAIN_OPEN_SKY_STEPS)) {
+            LoadTileResourceAt(&gMainBg1, 0, &stage->mainOpen[step]);
         } else {
-            switch (temp_r0) {
-            case 0:
-                LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42A5C)));
+            switch (mainSky) {
+            case ORBULON_SKY_BLUE:
+                LoadTileResourceAt(&gMainBg1, 0, &stage->mainOpen[step]);
                 break;
-            case 1:
-                LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42BB0)));
+            case ORBULON_SKY_RED:
+                LoadTileResourceAt(&gMainBg1, 0, &stage->mainOpenRed[step]);
                 break;
             default:
-                LoadTileResourceAt(&gMainBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42C78)));
+                LoadTileResourceAt(&gMainBg1, 0, &stage->mainOpenViolet[step]);
                 break;
             }
         }
-        M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) | 2);
+        gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG1;
     } else {
-        M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~2);
+        gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG1;
     }
-    if (temp_r4 < 9) {
-        LoadSceneBackgroundCharData(0x25, *(u32 *)((u8 *)&target_021f0560 + ((temp_r4 * 4))), 0, 1);
-        temp_r0_2 = M2C_FIELD(arg0, s32 *, 0x4475C);
-        if ((temp_r0_2 == 0) || (temp_r4 >= 8)) {
-            LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42AFC)));
+    if (step < ORBULON_SUB_OPEN_STEPS) {
+        LoadSceneBackgroundCharData(TARGET_SUB_BG1, gOrbulonSubOpenCharacters[step], 0, 1);
+        subSky = stage->sky;
+        if ((subSky == ORBULON_SKY_BLUE) || (step >= ORBULON_SUB_OPEN_SKY_STEPS)) {
+            LoadTileResourceAt(&gSubBg1, 0, &stage->subOpen[step]);
         } else {
-            switch (temp_r0_2) {
-            case 0:
-                LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42AFC)));
+            switch (subSky) {
+            case ORBULON_SKY_BLUE:
+                LoadTileResourceAt(&gSubBg1, 0, &stage->subOpen[step]);
                 break;
-            case 1:
-                LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42BD8)));
+            case ORBULON_SKY_RED:
+                LoadTileResourceAt(&gSubBg1, 0, &stage->subOpenRed[step]);
                 break;
             default:
-                LoadTileResourceAt(&gSubBg1, 0, (void *) ((temp_r4 * 0x14) + (s32) (arg0 + 0x42CA0)));
+                LoadTileResourceAt(&gSubBg1, 0, &stage->subOpenViolet[step]);
                 break;
             }
         }
-        M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) | 2);
+        gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG1;
         return;
     }
-    M2C_FIELD(&gScreens, s32 *, 0x138) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x138) & ~2);
+    gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
 }
-

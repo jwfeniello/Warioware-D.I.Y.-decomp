@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OnChannelEventState1A main_0201ffa0_usa_m2c
 #define Wireless_HandleChannelStateEvent main_0201fc24_usa_m2c

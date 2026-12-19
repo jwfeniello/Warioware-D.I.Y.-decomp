@@ -1,27 +1,23 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define OpenMenuSubPage main_020411f4_usa_m2c_abi_sweep_sp2p4_natural
-#define DrawMenuSubPageEntry target_02040e78
+#define DrawComicCase main_020411f4_usa_m2c_abi_sweep_sp2p4_natural
+#define DrawCaseCommonParts target_02040e78
 #define SetCaseKind target_020422a8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/menu_ui.h"
 
-extern s32 DrawMenuSubPageEntry();
+extern int DrawCaseCommonParts();
 void SetCaseKind();
+#define CASE_KIND_COMIC 2          /* SAVE_KIND_COMIC */
 
-void OpenMenuSubPage(void *arg0, void *arg1, s32 arg2) {
-    if (arg1 == NULL) {
+/* Draws a comic's cover on the case: switches the case to the comic layout
+ * if needed and draws what all kinds have. `chart` goes to dateSource. */
+void DrawComicCase(CreationCase *box, void *header, int chart) {
+    if (header == 0) {
         return;
     }
-    M2C_FIELD(arg0, s8 *, 0x1C5) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x1C8) != 2) {
-        SetCaseKind(arg0, 2);
+    box->unknown1C5 = 0;
+    if (box->kind != CASE_KIND_COMIC) {
+        SetCaseKind(box, CASE_KIND_COMIC);
     }
-    DrawMenuSubPageEntry(arg0, arg1, arg2);
+    DrawCaseCommonParts(box, header, chart);
 }
-

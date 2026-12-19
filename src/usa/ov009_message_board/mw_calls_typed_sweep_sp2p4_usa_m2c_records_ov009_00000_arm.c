@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RepeatScrollDown ov009_021dfa24_usa_m2c_records_sweep_sp2p4_natural
 #define PlaySoundEffect target_02005ba4

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsObjectInWinConditions main_02030d60_usa_ast
 #define ReadRuleBits target_0202d690

@@ -11,10 +11,10 @@
 #define gNoCallback target_020bfc00
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadObjCharFile target_0200aff0
-#define SetSceneLayerParams target_02008ddc
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
-#define LoadBgPaletteSlot target_020085c0
+#define SetTilemapFormatAndSize target_02008ddc
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
+#define ClearVramTile target_020085c0
 #define SetControlVisibility target_0200ea20
 #define DrawThreadTitle target_021e0dcc
 #define CopyTilemapRectangle target_0200906c
@@ -27,9 +27,9 @@
 #define LoadMessageBank target_0200c2e0
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
-#define LoadTwoResources target_0200136c
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define SetRomDirectory target_0200136c
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define ResetBackgroundLayers target_02009b20
 #define AttachSpriteWidgetToVector target_020114b0
 #define SizeMenuScrollBar target_021e0098
@@ -97,18 +97,18 @@ void InitializeScenePromptControls(u8 *);
 void LoadMessageBank(void *, int);
 void ResetScreenSettings(void *);
 void ApplyDisplaySettings(void *);
-void LoadTwoResources(const char *);
-int GetSpriteShapeSizeIndex(int);
-void LoadSceneResourceDefault(void *, const char *, int);
+void SetRomDirectory(const char *);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFile(void *, const char *, int);
 void LoadCharacterGraphicsFile(int, const char *, int, int);
 void LoadObjCharFile(int, const char *, int, int);
 void ResetBackgroundLayers(void *);
-void SetSceneLayerParams(void *, int, int);
+void SetTilemapFormatAndSize(void *, int, int);
 void FillTilemapRange(void *, int);
 void LoadScreenTilemap(void *, const char *, int, int);
-u32 LoadAndRegisterPaletteFile(void *, const char *, int);
-u32 LoadAndRegisterTextureFile(void *, const char *, int);
-void LoadBgPaletteSlot(int, int);
+u32 LoadCellBankFile(void *, const char *, int);
+u32 LoadAnimationBankFile(void *, const char *, int);
+void ClearVramTile(int, int);
 void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, int);
 void AddDisplayChild(void *, void *);
 void SetControlVisibility(void *, int);
@@ -123,7 +123,7 @@ void StartDisplayFade(void *, int, int, int, int);
 void PlaySoundOnce(void *, int);
 
 #define LOAD_PAL(slot, name) \
-    LoadSceneResourceDefault(gPalettes + 12 * GetSpriteShapeSizeIndex(slot), name, 0)
+    LoadPaletteFile(gPalettes + 12 * GetPaletteIndexForTarget(slot), name, 0)
 
 #define MAKE_LIST(a0, a1, tbl, n, lo, hi) \
     AttachSpriteWidgetToVector(self + (a0), self + (a1), tbl, n, OWNER, U32(lo), U32(hi), 0)
@@ -158,7 +158,7 @@ void SetUpMessageBoard(u8 *self)
     G32(0x10) = 0x17;
     G32(0x138) = 0x13;
     ApplyDisplaySettings(gScreens);
-    LoadTwoResources(target_021e3c6c);
+    SetRomDirectory(target_021e3c6c);
 
     LOAD_PAL(0x14, target_021e3c7c);
     LOAD_PAL(0x24, target_021e3c7c);
@@ -171,8 +171,8 @@ void SetUpMessageBoard(u8 *self)
     LoadObjCharFile(0x20, target_021e3cd8, 0, 1);
 
     ResetBackgroundLayers(gBgLayers);
-    SetSceneLayerParams(target_021a0b20, 2, 0);
-    SetSceneLayerParams(gMainBg1, 2, 0);
+    SetTilemapFormatAndSize(target_021a0b20, 2, 0);
+    SetTilemapFormatAndSize(gMainBg1, 2, 0);
     for (i = 0; i < 8; i++)
         gBgLayers[0x10 + i * 0x14] = 1;
     FillTilemapRange(gMainBg1, 0);
@@ -192,15 +192,15 @@ void SetUpMessageBoard(u8 *self)
     gBgLayers[0x60] = 1;
     gBgLayers[0x74] = 1;
 
-    U32(0x24c8) = LoadAndRegisterPaletteFile(self + 0x24d0, target_021e3d4c, 1);
-    U32(0x24cc) = LoadAndRegisterTextureFile(self + 0x24d4, target_021e3d5c, 1);
-    U32(0x24d8) = LoadAndRegisterPaletteFile(self + 0x24e0, target_021e3d6c, 0);
-    U32(0x24dc) = LoadAndRegisterTextureFile(self + 0x24e4, target_021e3d7c, 0);
+    U32(0x24c8) = LoadCellBankFile(self + 0x24d0, target_021e3d4c, 1);
+    U32(0x24cc) = LoadAnimationBankFile(self + 0x24d4, target_021e3d5c, 1);
+    U32(0x24d8) = LoadCellBankFile(self + 0x24e0, target_021e3d6c, 0);
+    U32(0x24dc) = LoadAnimationBankFile(self + 0x24e4, target_021e3d7c, 0);
 
     for (i = 0x14; i < 0x18; i++)
-        LoadBgPaletteSlot(i, 0);
+        ClearVramTile(i, 0);
     for (i = 0x24; i < 0x28; i++)
-        LoadBgPaletteSlot(i, 0);
+        ClearVramTile(i, 0);
 
     MAKE_LIST(0x3be8, 0x3cc0, target_021e1d2c, 1, 0x24d0, 0x24d4);
     MAKE_LIST(0x3e30, 0x3f08, target_021e236c, 0x64, 0x24d0, 0x24d4);

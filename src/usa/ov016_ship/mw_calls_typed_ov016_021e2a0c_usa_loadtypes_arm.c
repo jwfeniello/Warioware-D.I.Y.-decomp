@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SlideShipList ov016_021e2a0c_usa_loadtypes
 #define PushShownMotionKeyframe target_0200d75c

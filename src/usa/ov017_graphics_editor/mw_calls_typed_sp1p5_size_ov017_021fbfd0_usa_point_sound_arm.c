@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CancelObjectName ov017_021fbfd0_usa_point_sound
 #define ResetMenuSoundState target_02005f8c

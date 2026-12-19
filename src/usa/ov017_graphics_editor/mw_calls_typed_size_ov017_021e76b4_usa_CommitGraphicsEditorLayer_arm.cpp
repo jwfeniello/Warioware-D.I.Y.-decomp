@@ -4,7 +4,7 @@
 #define GetDisplayChild target_0201168c
 #define SetPromptTextFromTable target_02037cb4
 #define FillCanvasRectangle target_02013a84
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define PlaySoundEffect target_02005ba4
 #define ResetEditorIdleTimer target_02039d3c
 #define GetCanvasClearColor target_021f5de8
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 extern "C" {
 u8 *GetDisplayChild(GraphicsButtonGroup *, int);
 void SetPromptTextFromTable(GraphicsEditor *, u8 *, int), CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
-    FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int), GetSpriteTileOffsetForEngine(GraphicsTileLayer *),
+    FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int), QueueTileLayerUpload(GraphicsTileLayer *),
     PlaySoundEffect(GraphicsSound *, int), ResetEditorIdleTimer(GraphicsEditor *);
 int GetCanvasClearColor(GraphicsEditor *); /* canvas clear colour */
 }
@@ -41,7 +41,7 @@ extern "C" void CommitGraphicsEditorLayer(GraphicsEditor *editor) {
     int frame = editor->selectionFrame;
     CopyCanvasLayerBuffer(&editor->subCanvas[frame],
                           &editor->canvas[frame][editor->canvasBuffer]);
-    GetSpriteTileOffsetForEngine(&editor->subLayers[editor->selectionFrame]);
+    QueueTileLayerUpload(&editor->subLayers[editor->selectionFrame]);
   }
   PlaySoundEffect(&editor->soundEffects, 5);
   ResetEditorIdleTimer(editor);

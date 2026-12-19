@@ -2,7 +2,7 @@
 #define CheckTransferChoiceResult ov005_021fea1c_usa_CheckTransferChoiceResult
 #define gNoCallback target_020bfc00
 #define HandleTransferPromptChoiceState target_021fe940
-#define PlaySoundEffectAlt target_02005bb0
+#define StopSoundEffect target_02005bb0
 #define ReadTransferSelectionAndReply target_021e5a34
 #define gMpMgr target_021a2b34
 #define IsTransferChannelIdle target_021ff5a0
@@ -22,7 +22,7 @@ extern MemberCallbackRecord target_02204fa0[], gNoCallback;
 int HandleTransferPromptChoiceState(u8 *, int, int, int), IsTransferChannelIdle(u8 *),
     HasTransferChannelResult(u8 *);
 void ConfigureTransferPrompt(u8 *, int, int, MemberCallbackRecord),
-    PlaySoundEffectAlt(u8 *, int), SetTransferChannelByte(u8 *), RegisterTransferChannelItem(u8 *),
+    StopSoundEffect(u8 *, int), SetTransferChannelByte(u8 *), RegisterTransferChannelItem(u8 *),
     RequestTransferChannelItem(u8 *, int);
 }
 extern "C" {
@@ -40,7 +40,7 @@ extern "C" int CheckTransferChoiceResult(u8 *s, int close,
         return 1;
       if (state == 4) {
         if (close) {
-          PlaySoundEffectAlt(s + 0x4bb80, 15);
+          StopSoundEffect(s + 0x4bb80, 15);
           MemberCallbackRecord action = target_02204fa0[39];
           action.encodedThisAdjustment -= 112;
           *(MemberCallbackRecord *)(s + 0x158) = action;

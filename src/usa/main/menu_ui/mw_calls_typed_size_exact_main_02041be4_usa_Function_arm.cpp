@@ -1,13 +1,13 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LayoutCaseFront main_02041be4_usa_Function
 #define CopyTilemapRectangle target_0200906c
-#define RestartSpriteAnimation target_02042e00
+#define RestartCaseSpriteAnimation target_02042e00
 #define LoadPaletteData target_02007a08
 #define GetBackgroundLayerIndex target_02009c9c
 #define ClearMotion target_0200d814
 #define PushMotionKeyframe target_0200d78c
-#define PlaceCaseSprite220 target_02042420
-#define GetSpriteShapeSizeIndex target_02007eb0
+#define PlaceCaseTitle target_02042420
+#define GetPaletteIndexForTarget target_02007eb0
 #define FillTilemapRange target_02008e20
 #define SetTilemapRectPalette target_02009578
 #define FillTilemapSequence target_02009770
@@ -40,11 +40,11 @@ extern "C" {
 extern const u8 target_020b8030[];
 extern const s16 target_020b805c[];
 extern const s16 target_020b8086[];
-void PlaceCaseSprite220(CreationCase *, MenuSprite *);
+void PlaceCaseTitle(CreationCase *, MenuSprite *);
 void ClearMotion(void *);
 void PushMotionKeyframe(void *, int, int, int, int, int, int);
-void RestartSpriteAnimation(CreationCase *, MenuSprite *, int);
-int GetSpriteShapeSizeIndex(s32);
+void RestartCaseSpriteAnimation(CreationCase *, MenuSprite *, int);
+int GetPaletteIndexForTarget(s32);
 void LoadPaletteData(void *, int, s32, int, int);
 int GetBackgroundLayerIndex(s32);
 void FillTilemapRange(void *, int);
@@ -54,9 +54,9 @@ void FillTilemapSequence(void *, int, int, int, int, int);
 void SetBackgroundTileRegion(void *, int, int, int, int, int, int);
 void PlaceCase(void *);
 
-/* Draws the case's package layout (view 0): places sprite220, resets
+/* Draws the case's package layout (view 0): places caseTitle, resets
  * the package sprites' motions and restarts the second layout's sprites
- * (RestartSpriteAnimation, probably to hide them), loads the colour's 16
+ * (RestartCaseSpriteAnimation, probably to hide them), loads the colour's 16
  * colours and the accent colour's 4 into BG palette 5, and draws the
  * package tilemap (24 x 18 tiles) by kind: a game case by whether the
  * design is special (rows 2-3, or 0-1 while unknown1C5), a record sleeve by
@@ -65,23 +65,23 @@ void PlaceCase(void *);
 void LayoutCaseFront(CreationCase *box) {
   int i, j, k;
   box->view = 0;
-  if (box->sprite220 != 0)
-    PlaceCaseSprite220(box, box->sprite220);
-  RESET_ANIM(box->titleLabel);
+  if (box->caseTitle != 0)
+    PlaceCaseTitle(box, box->caseTitle);
+  RESET_ANIM(box->caseAuthor);
   RESET_ANIM(box->sprite228);
-  RESET_ANIM(box->sprite22C);
-  RESET_ANIM(box->sprite230);
+  RESET_ANIM(box->caseBrand);
+  RESET_ANIM(box->caseOriginLabel);
   for (i = 0; i < 15; i++)
     RESET_ANIM(box->sprites234[i]);
   for (j = 0; j < 6; j++)
-    RESET_ANIM(box->letterSprites[j]);
+    RESET_ANIM(box->caseDateDigits[j]);
   for (k = 0; k < 3; k++)
     RESET_ANIM(box->lengthDigits[k]);
   for (i = 0; i < CASE_BACK_SPRITES; i++)
-    RestartSpriteAnimation(box, box->backSprites[i], 0);
-  RestartSpriteAnimation(box, box->backSprite2AC, 0);
+    RestartCaseSpriteAnimation(box, box->caseBackDateDigits[i], 0);
+  RestartCaseSpriteAnimation(box, box->backSprite2AC, 0);
 
-  u8 *palette = (u8 *)gPalettes + GetSpriteShapeSizeIndex(box->layer) * sizeof(PaletteBuffer);
+  u8 *palette = (u8 *)gPalettes + GetPaletteIndexForTarget(box->layer) * sizeof(PaletteBuffer);
   LoadPaletteData(palette, 0xa0, (s32)box->palette.colors, box->color << 5, 0x20);
   LoadPaletteData(palette, 0xb8, (s32)box->palette.colors, (box->accentColor << 5) + 0x18, 8);
 

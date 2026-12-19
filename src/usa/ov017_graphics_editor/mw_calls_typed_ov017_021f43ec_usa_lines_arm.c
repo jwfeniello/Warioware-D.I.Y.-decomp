@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetCanvasFrameSprites ov017_021f43ec_usa_lines
 #define SetSpriteAnimationIndex target_0200aa2c

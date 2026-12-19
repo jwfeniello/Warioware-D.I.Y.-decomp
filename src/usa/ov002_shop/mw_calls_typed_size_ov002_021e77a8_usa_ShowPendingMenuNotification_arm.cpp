@@ -14,7 +14,7 @@ typedef unsigned char u8;
 #include "wwdiy/shop.h"
 
 extern "C" {
-/* data_021cc990: the tutorial script control; data_021a4d24 =
+/* data_021cc990: the tutorial script control; gSaveRecord2000 =
  * gSaveManager + 0x2000 (+ 0xB2C is SaveRecord.flags). */
 extern u8 gTutorialScript[], gMessageBank[], target_021a4d24[],
     gSaveManager[], gSaveMenuEntryState[];

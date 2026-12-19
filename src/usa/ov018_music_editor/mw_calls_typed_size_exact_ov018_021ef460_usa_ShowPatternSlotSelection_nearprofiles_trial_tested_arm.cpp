@@ -4,9 +4,9 @@
 #define gArrangementSelectedSlot target_021a2bfc
 #define ReturnMessageBar target_02039864
 #define StartMotionDelay target_0200f274
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define IsPatternInUse target_021ed3c8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define GetMessageString target_0200c3cc
 #define gMessageBank target_021a2760
 /* NAMES END */
@@ -17,7 +17,7 @@ extern MemberCallbackRecord target_0220a244[];
 extern MusicSong *gMusicSong;
 extern int gArrangementSelectedSlot; /* selected slot */
 void ReturnMessageBar(ArrangementScene *), StartMotionDelay(void *, int),
-    DrawEditorPromptBackground(ArrangementScene *, u8 *, int);
+    DrawPromptTextLayer(ArrangementScene *, u8 *, int);
 int IsPatternInUse(MusicSong *, int);
 }
 
@@ -39,7 +39,7 @@ int IsPatternInUse(MusicSong *, int);
  * returns 1 for every non-blank pattern), 0 otherwise. The prompt
  * functions take byte pointers (prompt_positions.h), hence the casts. */
 extern "C" void BeginPatternCopySelection(ArrangementScene *scene, MusicWidget *button) {
-  ActivateButtonAndPlaySound((u8 *)scene, (u8 *)button, 0, 1, 0);
+  ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)button, 0, 1, 0);
   ReturnMessageBar(scene);
   scene->selectSlot = gArrangementSelectedSlot;
   StartMotionDelay(&scene->vtable38, 8);
@@ -47,7 +47,7 @@ extern "C" void BeginPatternCopySelection(ArrangementScene *scene, MusicWidget *
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&scene->callbackEC = cb;
   scene->flags58 |= 0x80;
-  DrawEditorPromptBackground(scene, scene->image24D8,
+  DrawPromptTextLayer(scene, scene->image24D8,
                              GetMessageString(gMessageBank, 0x16000d));
   /* gMusicSong is re-read through a volatile access; a plain read compiles
    * differently. */

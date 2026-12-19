@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsRecordSongBlank ov013_021e2044_usa_typed_bounded
 #define IsRecordPatternUsed target_021dff98

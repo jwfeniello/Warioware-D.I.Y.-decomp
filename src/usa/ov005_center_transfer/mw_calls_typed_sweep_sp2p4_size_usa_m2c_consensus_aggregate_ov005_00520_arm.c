@@ -1,9 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateTransferRecordScrollAnimation ov005_021f7120_usa_m2c_consensus_sweep_sp2p4_aggregate_s
 #define ResetControlMotionAndFlagScrolling ov005_021f7850_usa_m2c_consensus_sweep_sp2p4_aggregate_s
 #define gNoCallback target_020bfc00
 #define IsTransferRecordScrolling target_021f2d08
+#define gTypeInfoCDisplayObject target_020c0544
 #define DynamicCast target_020b6384
 #define SetEntryAnimation target_02011960
 /* NAMES END */
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK;
 
 typedef struct { u32 word[2]; } Copy2;
 extern M2C_UNK gNoCallback;
-extern s32 target_020c0544;
+extern s32 gTypeInfoCDisplayObject;
 extern s32 target_020c0588;
 s32 DynamicCast(s32 *, M2C_UNK *, M2C_UNK *, s32);
 s32 IsTransferRecordScrolling(void *);
@@ -27,7 +27,7 @@ void UpdateTransferRecordScrollAnimation(void *arg0, void *arg1) {
 
     var_r0 = arg1;
     if (arg1 != NULL) {
-        var_r0 = (void *) DynamicCast((s32 *) var_r0, &target_020c0544, &target_020c0588, -1);
+        var_r0 = (void *) DynamicCast((s32 *) var_r0, &gTypeInfoCDisplayObject, &target_020c0588, -1);
     }
     SetEntryAnimation(var_r0, 0, 0);
     M2C_FIELD(arg1, Copy2 *, 0x74) = M2C_FIELD(&gNoCallback, const Copy2 *, 0x0);

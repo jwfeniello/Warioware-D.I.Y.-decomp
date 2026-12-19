@@ -40,7 +40,7 @@ int AddDisplayChild(void *, void *);
 #define RECEIVER(s) ((Parent *)(Scene *)(s))
 #define GROUP(s, list, sprites, layouts, count) \
   AttachSpriteWidgetToVector(&(s)->lists[list], (s)->sprites, layouts, count, RECEIVER(s), \
-                  (s)->spriteFiles.palette, (s)->spriteFiles.characters, 0)
+                  (s)->spriteFiles.cells, (s)->spriteFiles.animations, 0)
 /* The addresses of these members are written as byte offsets, as in the
  * matched code; &s->member compiles differently here. */
 #define AT(s, member) ((u8 *)((unsigned)(s) + (unsigned)&((CompanyScene *)0)->member))
@@ -57,7 +57,7 @@ int AddDisplayChild(void *, void *);
 extern "C" void BuildCompanyWidgetTree(CompanyScene *s) {
   GROUP(s, COMPANY_GROUP_LOBBY, lobbySprites, target_021ede98, 0xA);
   AttachSwingSpritesToList(&s->lists[COMPANY_GROUP_ZOOM], s->zoomSprites, target_021ea7fc, 2,
-                  RECEIVER(s), s->spriteFiles.palette, s->spriteFiles.characters, 0);
+                  RECEIVER(s), s->spriteFiles.cells, s->spriteFiles.animations, 0);
   GROUP(s, COMPANY_GROUP_JOBS, jobSprites, target_021ed758, 7);
   GROUP(s, COMPANY_GROUP_JOB_LIST, jobListSprites, target_021ef298, 0x22);
   GROUP(s, COMPANY_GROUP_JOB_DETAIL, jobDetailSprites, target_021ea87c, 4);

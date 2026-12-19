@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CallCheckNetworkRequestReady main_02025974_usa_m2c
 #define Worker_CallFreeCallback main_020262b0_usa_m2c

@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectTechnique ov004_021e7f0c_usa_SelectAvailableMenuSlot
 #define PlaySoundEffect target_02005ba4
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define SetTechniqueGroupColors target_021e5a4c
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/company.h"
 extern "C" {
 extern short gCompanyEntry;
-void PlaySoundEffect(u8 *, int), MoveSpriteToObjectPos(CompanySprite *, CompanySprite *, int, int),
+void PlaySoundEffect(u8 *, int), MoveDisplayObjectToObject(CompanySprite *, CompanySprite *, int, int),
     SetTechniqueGroupColors(CompanyScene *, int, short);
 }
 
@@ -25,7 +25,7 @@ extern "C" void SelectTechnique(CompanyScene *s, CompanySprite *button) {
   int technique = button->id;
   if (technique != gCompanyEntry && s->techniqueStates[technique]) {
     gCompanyEntry = technique;
-    MoveSpriteToObjectPos(&s->dojoSprites[DOJO_CURSOR], button, 8, 4);
+    MoveDisplayObjectToObject(&s->dojoSprites[DOJO_CURSOR], button, 8, 4);
     SetTechniqueGroupColors(s, COMPANY_ROOM_DOJO, technique);
     s->pageFrame = 1;
     if (s->techniqueStates[technique] == COMPANY_STATUS_COMPLETE)

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CancelTransferPromptAndRefreshList ov005_021ea190_usa_native_null
 #define CancelPromptWindow target_020387d4

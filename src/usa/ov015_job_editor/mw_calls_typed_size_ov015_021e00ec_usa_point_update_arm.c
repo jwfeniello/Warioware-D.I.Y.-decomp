@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PressPaintButton ov015_021e00ec_usa_point_update
-#define ActivateButtonAndPlaySound target_02037bd4_a5
+#define ShowButtonStateAndPlaySound target_02037bd4_a5
 #define gSound target_020ca010
 #define ResetMenuSoundState target_02005f8c_a2
 #define StartMotionDelay target_0200f274_a2
@@ -19,7 +18,7 @@ extern CallbackWords gJobEditorCallbacks[];
 extern void ResetMenuSoundState(u8 *, s32);
 extern void StartMotionDelay(SceneList *, unsigned short);
 extern void StartDisplayFade(SceneFade *, s32, s32, s32, u8);
-extern void ActivateButtonAndPlaySound(s32, void *, u8, s32, s32);
+extern void ShowButtonStateAndPlaySound(s32, void *, u8, s32, s32);
 
 /* The paint button (JOB_BUTTON_PAINT). On the title tab it locks the
  * scene's control and opens the title editor once the control's animation
@@ -29,7 +28,7 @@ extern void ActivateButtonAndPlaySound(s32, void *, u8, s32, s32);
 void PressPaintButton(JobEditor *editor, void *button)
 {
   if (gJobEditorTab == JOB_TAB_TITLE) {
-    ActivateButtonAndPlaySound((int)editor, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound((int)editor, button, 0, 1, 0);
     StartMotionDelay(&editor->base.control, 8);
     {
         CallbackWords done;
@@ -40,7 +39,7 @@ void PressPaintButton(JobEditor *editor, void *button)
     editor->base.control.flags = editor->base.control.flags | SCENE_CONTROL_LOCKED;
   }
   else {
-    ActivateButtonAndPlaySound((int)editor, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound((int)editor, button, 0, 1, 0);
     if (gJobSelectedPart != JOB_NO_PART) {
       ResetMenuSoundState(gSound, 0x10);
       StartDisplayFade(&editor->fade, 2, 0x10, 8, 1);

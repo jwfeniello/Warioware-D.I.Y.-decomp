@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CollectUnlockedItems main_020297b0_usa_ast
 #define AddCollectedItem target_0202a6d0

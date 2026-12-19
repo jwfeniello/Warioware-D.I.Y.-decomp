@@ -3,7 +3,7 @@
 #define GetObjectFrameTiles_02031498 target_02031498
 #define gSaveManagerHigh target_021cad24
 #define GetSpriteTileNumber target_0200aa84
-#define InitFramePreviewCanvas target_02035d60
+#define InitObjectFrameCanvas target_02035d60
 #define WritePackedTileRegion target_01ff8bc4
 #define BlitTiled4bppToCanvas target_01ff8cd0
 #define UploadSpriteTilesToVram target_020087c8
@@ -16,7 +16,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 int GetSpriteTileNumber(void *);
-void InitFramePreviewCanvas(GraphicsSurface *, int), WritePackedTileRegion(GraphicsSurface *, u8 *),
+void InitObjectFrameCanvas(GraphicsSurface *, int), WritePackedTileRegion(GraphicsSurface *, u8 *),
     BlitTiled4bppToCanvas(GraphicsSurface *, int, int, u8 *, int, int),
     UploadSpriteTilesToVram(int, u8 *, int, int, int);
 /* The frame count of animation (object, animation) and the size of an object. */
@@ -41,7 +41,7 @@ extern "C" void RenderResizedAnimationFrames(GraphicsObjectMenu *menu, int size,
      * image offset into the array address and compiles differently. */
     tile = (unsigned short)GetSpriteTileNumber(((GraphicsWidget *)((u8 *)menu + 0xb3e8))[i].image);
     GraphicsSurface *picture = &menu->animationPreviews[i];
-    InitFramePreviewCanvas(picture, size);
+    InitObjectFrameCanvas(picture, size);
     u8 sourceSize = GetObjectSize(*owner, menu->selectorObject);
     if (size == sourceSize) {
       WritePackedTileRegion(picture, GetObjectFrameTiles_02031498(*owner, menu->selectorObject,

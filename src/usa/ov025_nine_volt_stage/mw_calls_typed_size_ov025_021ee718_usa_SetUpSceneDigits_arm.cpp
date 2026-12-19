@@ -1,41 +1,49 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define NineVoltStage_OnScoreScreen ov025_021ee718_usa_SetUpSceneDigits
 #define SetSpriteAnimationIndex target_0200aa2c
-#define gPlayHighScores target_021a2c6c
 #define CopyTilemapRectangle target_0200906c
-#define gMainBg1 target_021a0ae4
-#define gSubBg1 target_021a0b34
 #define SetSpriteAnimParams target_020118bc
 #define SetControlVisibility target_0200ea20
 #define AddDisplayChild target_02010eb0
 #define PlaySoundIfEnabled target_02005b84
+#define gPlayHighScores target_021a2c6c
+#define gMainBg1 target_021a0ae4
+#define gSubBg1 target_021a0b34
 /* NAMES END */
+#include "wwdiy/nine_volt_stage.h"
 
-typedef unsigned char u8;
 extern "C" {
-extern unsigned short *gPlayHighScores;
-extern u8 gMainBg1[], gSubBg1[];
-void SetSpriteAnimParams(u8 *, int, int, int), SetControlVisibility(u8 *, int),
-    SetSpriteAnimationIndex(u8 *, short), AddDisplayChild(u8 *, u8 *),
-    CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
-    PlaySoundIfEnabled(u8 *, int);
+void SetSpriteAnimParams(StageSprite *sprite, int cells, int animations, int firstTile),
+    SetControlVisibility(StageSprite *sprite, int visible),
+    SetSpriteAnimationIndex(SpriteImage *image, short animation),
+    AddDisplayChild(PlayList *list, StageSprite *sprite),
+    CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
+                         int sourceX, int sourceY),
+    PlaySoundIfEnabled(unsigned char *player, int sound);
 }
-extern "C" void NineVoltStage_OnScoreScreen(u8 *scene) {
-  unsigned short number = gPlayHighScores ? *gPlayHighScores : 0;
-  for (int i = 0; i < 3; i++) {
-    SetSpriteAnimParams(scene + 0x43e9c + i * 0x170, *(int *)(scene + 0x422f4),
-                    *(int *)(scene + 0x422f8), 0);
-    *(short *)(scene + 0x44008 + i * 0x170) = 24;
-    *(short *)(scene + 0x43eb0 + i * 0x170) = 512 + (14 + 8 * i);
-    *(short *)(scene + 0x43eb2 + i * 0x170) = 92;
-    SetControlVisibility(scene + 0x43e9c + i * 0x170, 1);
+
+/* onScoreScreen (slot 72): the street that leads back to the title board,
+ * with the best score after "TOP-" at its far end
+ * (NineVoltStage_UpdateScoreScreen scrolls there), and the result music. */
+extern "C" void NineVoltStage_OnScoreScreen(NineVoltStage *stage) {
+  unsigned short best = gPlayHighScores ? *gPlayHighScores : 0;
+  for (int i = 0; i < NINE_VOLT_DIGITS; i++) {
+    SetSpriteAnimParams(&stage->topScoreDigits[i], stage->mainSprites.cells,
+                        stage->mainSprites.animations, 0);
+    stage->topScoreDigits[i].target = STAGE_MAIN_OBJ;
+    stage->topScoreDigits[i].x = 512 + (14 + 8 * i);
+    stage->topScoreDigits[i].y = 92;
+    SetControlVisibility(&stage->topScoreDigits[i], 1);
   }
-  SetSpriteAnimationIndex(scene + 0x43f64, (short)(22 + number / 100 % 10));
-  SetSpriteAnimationIndex(scene + 0x440d4, (short)(22 + number / 10 % 10));
-  SetSpriteAnimationIndex(scene + 0x44244, (short)(22 + number / 1 % 10));
-  for (int i = 0; i < 3; i++)
-    AddDisplayChild(scene + 0x2704, scene + 0x43e9c + i * 0x170);
-  CopyTilemapRectangle(gMainBg1, 0, 0, 64, 24, scene + 0x42894, 0, 0);
-  CopyTilemapRectangle(gSubBg1, 0, 0, 64, 24, scene + 0x428a8, 0, 0);
-  PlaySoundIfEnabled(scene + 0x411c8, 0x1f3);
+  SetSpriteAnimationIndex(stage->topScoreDigits[0].image,
+                          (short)(NINE_VOLT_ANIM_SMALL_DIGIT + best / 100 % 10));
+  SetSpriteAnimationIndex(stage->topScoreDigits[1].image,
+                          (short)(NINE_VOLT_ANIM_SMALL_DIGIT + best / 10 % 10));
+  SetSpriteAnimationIndex(stage->topScoreDigits[2].image,
+                          (short)(NINE_VOLT_ANIM_SMALL_DIGIT + best / 1 % 10));
+  for (int i = 0; i < NINE_VOLT_DIGITS; i++)
+    AddDisplayChild(&stage->play.stepList, &stage->topScoreDigits[i]);
+  CopyTilemapRectangle(&gMainBg1, 0, 0, 64, 24, &stage->scoreStreetMain, 0, 0);
+  CopyTilemapRectangle(&gSubBg1, 0, 0, 64, 24, &stage->scoreStreetSub, 0, 0);
+  PlaySoundIfEnabled(stage->play.music, NINE_VOLT_MUSIC_RESULT);
 }

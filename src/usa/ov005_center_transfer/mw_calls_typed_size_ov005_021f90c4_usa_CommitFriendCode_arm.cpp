@@ -1,8 +1,8 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CommitFriendCode ov005_021f90c4_usa_CommitFriendCode
 #define GetTransferContext_020263b8 target_020263b8
-#define Transfer_Call02021ea0 target_02026614
-#define Transfer_Call020221b8 target_020266b4
+#define Transfer_ReleaseWorkerEntry target_02026614
+#define Transfer_LookupAndFinalize target_020266b4
 #define TransferCommitFriendCode target_02026674
 #define strcmp target_020ab570
 #define GetKeyboardResult target_0203b55c
@@ -25,8 +25,8 @@ extern u8 *target_021a2b90;
 extern int target_021a2bc8, target_021a2b84;
 extern MemberCallbackRecord target_02204fa0[], target_02205048;
 u8 *GetTransferContext_020263b8();
-U64 Transfer_Call02021ea0(u8 *, int);
-int Transfer_Call020221b8(u8 *, U64, int), TransferCommitFriendCode(u8 *, U64, int, int, int),
+U64 Transfer_ReleaseWorkerEntry(u8 *, int);
+int Transfer_LookupAndFinalize(u8 *, U64, int), TransferCommitFriendCode(u8 *, U64, int, int, int),
     strcmp(u8 *, u8 *);
 void GetKeyboardResult(u8 *, signed char *, int),
     MemCopyAsm(u8 *, u8 *, int), IncrementTransferCounter(u8 *),
@@ -64,13 +64,13 @@ extern "C" void CommitFriendCode(u8 *s) {
   error = -1;
   if ((data + index)[0x69a]) {
     U64 code = *(U64 *)(data + 0x744);
-    if (code == Transfer_Call02021ea0(save, index)) {
+    if (code == Transfer_ReleaseWorkerEntry(save, index)) {
       status = 0;
       data = target_021a2b90;
       if (!strcmp(data + 0x730, data + 0x2e4 + index * 19))
         unchanged = 1;
     } else
-      status = Transfer_Call020221b8(save, code, index);
+      status = Transfer_LookupAndFinalize(save, code, index);
   } else
     status = TransferCommitFriendCode(save, *(U64 *)(data + 0x744), 0, index, 0);
   switch (status) {

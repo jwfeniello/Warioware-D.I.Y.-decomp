@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define CloseTransferPromptAfterDelay ov005_021fc480_usa_m2c_regobjects_sweep_sp2p4_registers_open
 #define CancelPromptWindow target_020387d4

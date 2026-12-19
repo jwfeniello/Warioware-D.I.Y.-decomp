@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ChangeSceneMode2 ov019_021e8250_usa_m2c
 #define SetStageWidgetActive ov019_021e920c_usa_m2c

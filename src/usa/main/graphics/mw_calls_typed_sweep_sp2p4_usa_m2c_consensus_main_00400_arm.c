@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsChildWidgetTouchable main_0200df5c_usa_m2c_consensus_sweep_sp2p4_volatile
 #define UpdateWidgetIfVisible main_0200dfd4_usa_m2c_consensus_sweep_sp2p4_natural
@@ -6,41 +5,54 @@
 #define InvokeWidgetCallback target_0200e814
 #define RunMotionCallbacks target_0200e854
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
 
-#define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((u8 *)(base) + (offset)))
-s32 UpdateWidgetTouchButtonState(void *, s32, s32);
-void InvokeWidgetCallback(void *);
+int UpdateWidgetTouchButtonState(void *, int, int);
+void InvokeWidgetCallback(void *);         /* the `step` callback */
 void RunMotionCallbacks(void *);
 
-s32 IsChildWidgetTouchable(void *arg0, s32 arg1, s32 arg2) {
-    u8 temp_ip;
-    u8 temp_lr;
+/* CDisplayObject's TOUCH: handles the touch when the object takes part in it,
+ * that is enabled, with a receiver, shown and not locked. `handled` tells
+ * whether another object has taken the touch, `blocked` whether one above
+ * this one covers it. Returns whether it is handled now. The fields are read
+ * through volatile and their bits with shifts, which keeps the retail order of
+ * the reads and the bit-field code. */
+#define BIT(byte, n) ((unsigned int)((byte) << (31 - (n))) >> 31)
+#define FLAG_BYTE(object) (*(volatile unsigned char *)&(object)->flags)
+#define MOTION_FLAG_BYTE(object) (*(volatile unsigned char *)&(object)->motionFlags)
+#define FLAG_VISIBLE 3                     /* bit numbers: DisplayFlags */
+#define FLAG_ENABLED 5
+#define FLAG_LOCKED 7
+#define MOTION_FLAG_SHOWN 0                /* DisplayMotionFlags */
+#define MOTION_FLAG_LOCKED 1
 
-    if (((u32) (VOL_FIELD(arg0, u8 *, 0x20) << 0x1A) >> 0x1F) == 0) {
+int IsChildWidgetTouchable(DisplayObject *object, int handled, int blocked) {
+    unsigned char motionFlags;
+    unsigned char flags;
+
+    if (BIT(FLAG_BYTE(object), FLAG_ENABLED) == 0) {
         return 0;
     }
-    if (VOL_FIELD(arg0, s32 *, 0x58) == 0) {
+    if (*(void *volatile *)&object->receiver == 0) {
         return 0;
     }
-    temp_lr = VOL_FIELD(arg0, u8 *, 0x20);
-    if ((((u32) (temp_lr << 0x1C) >> 0x1F) == 0) || (temp_ip = VOL_FIELD(arg0, u8 *, 0x40), (((u32) (temp_ip << 0x1F) >> 0x1F) == 0))) {
+    flags = FLAG_BYTE(object);
+    if ((BIT(flags, FLAG_VISIBLE) == 0) ||
+        (motionFlags = MOTION_FLAG_BYTE(object), BIT(motionFlags, MOTION_FLAG_SHOWN) == 0)) {
         return 0;
     }
-    if ((((u32) (temp_lr << 0x18) >> 0x1F) != 0) || (((u32) (temp_ip << 0x1E) >> 0x1F) != 0)) {
+    if ((BIT(flags, FLAG_LOCKED) != 0) || (BIT(motionFlags, MOTION_FLAG_LOCKED) != 0)) {
         return 0;
     }
-    return UpdateWidgetTouchButtonState(arg0, arg1, arg2);
+    return UpdateWidgetTouchButtonState(object, handled, blocked);
 }
 
-void UpdateWidgetIfVisible(void *arg0) {
-    if (((u32) (M2C_FIELD(arg0, u8 *, 0x20) << 0x1A) >> 0x1F) == 0) {
+/* CDisplayObject's UPDATE: while the object is enabled, runs the callbacks its
+ * motion has reached and then its own `step`. */
+void UpdateWidgetIfVisible(DisplayObject *object) {
+    if (object->flags.enabled == 0) {
         return;
     }
-    RunMotionCallbacks(arg0);
-    InvokeWidgetCallback(arg0);
+    RunMotionCallbacks(object);
+    InvokeWidgetCallback(object);
 }
-

@@ -1,14 +1,14 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenStageMenu ov002_021e907c_usa_OpenRecordTileMenu
 #define SetControlVisibility target_0200ea20
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define SetEntryAnimation target_02011960
 #define IsStageItemRowObtained target_021e9774
 #define GetItemStatus target_0202a48c
 #define SetMenuPanelControlsVisibility target_021e751c
 #define SetMenuSecondaryActionButtons target_021e9fe4
 #define FinishListAnimations target_021ea6d4
-#define GetSaveRecordTableEntry target_0202a41c
+#define GetShelfSlotEntry target_0202a41c
 #define SelectStage target_021e9494
 #define IsTutorialScriptDone target_02034e88
 #define GetMessageString target_0200c3cc
@@ -33,9 +33,9 @@ void FinishListAnimations(ShopScene *, SceneList *);
 void SetControlVisibility(void *, int);
 int IsStageItemRowObtained(ShopScene *, int);
 void SetEntryAnimation(MenuSprite *, int, int);
-int GetSaveRecordTableEntry(SaveRecord *, int, int);
+int GetShelfSlotEntry(SaveRecord *, int, int);
 void SelectStage(ShopScene *, int);
-void SeekControlAnimationToEnd(MenuSprite *);
+void JumpObjectMotionToEnd(MenuSprite *);
 int IsTutorialScriptDone(u8 *);
 void *GetMessageString(u8 *, u32);
 void SetMessageWindowText(u8 *, void *);
@@ -110,7 +110,7 @@ extern "C" void OpenStageMenu(ShopScene *self, int stage)
         AVAILABLE(i) = 0;
 
         for (j = 0; j < SAVE_ITEM_ROW; j++) {
-            if (GetSaveRecordTableEntry(save, SAVE_KIND_GAME, j + (i - SHOP_STAGE_ROWS_FIRST) * SAVE_ITEM_ROW) != 0) {
+            if (GetShelfSlotEntry(save, SAVE_KIND_GAME, j + (i - SHOP_STAGE_ROWS_FIRST) * SAVE_ITEM_ROW) != 0) {
                 *available = 1;
                 any = 1;
                 break;
@@ -132,10 +132,10 @@ extern "C" void OpenStageMenu(ShopScene *self, int stage)
     }
 
     SelectStage(self, stage);
-    SeekControlAnimationToEnd(&self->stageTiles[SHOP_STAGE_CURSOR]);
-    SeekControlAnimationToEnd(&self->secondaryActionButtons[1]);
-    SeekControlAnimationToEnd(&self->secondaryActionButtons[2]);
-    SeekControlAnimationToEnd(&self->secondaryActionButtons[3]);
+    JumpObjectMotionToEnd(&self->stageTiles[SHOP_STAGE_CURSOR]);
+    JumpObjectMotionToEnd(&self->secondaryActionButtons[1]);
+    JumpObjectMotionToEnd(&self->secondaryActionButtons[2]);
+    JumpObjectMotionToEnd(&self->secondaryActionButtons[3]);
 
     if (IsTutorialScriptDone(gTutorialScript)) {
         void *text = GetMessageString(gMessageBank, SHOP_MSG_SELECT_STAGE);
@@ -146,7 +146,7 @@ extern "C" void OpenStageMenu(ShopScene *self, int stage)
     if (save->stageState[5] == 0) {
         int all = 1;
         for (i = 0; i < SAVE_ITEMS; i++) {
-            if (GetItemStatus(save, SAVE_KIND_GAME, i) == ITEM_NONE || GetItemStatus(save, SAVE_KIND_GAME, i) == ITEM_DONE) {
+            if (GetItemStatus(save, SAVE_KIND_GAME, i) == ITEM_NONE || GetItemStatus(save, SAVE_KIND_GAME, i) == ITEM_ARRIVED) {
                 all = 0;
                 break;
             }

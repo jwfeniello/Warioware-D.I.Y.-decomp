@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenShipPageAfterFade ov016_021e2688_usa_point_update
 #define DynamicCast target_020b6384
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define gShipFiles target_021e419c
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadCharacterGraphicsFile target_020088e0
 #define StartDisplayFade target_02012198
 #define OpenRecordSelectionScreen target_021e2ffc
@@ -20,14 +19,14 @@
 extern unsigned char gShipFiles[];
 #define SHIP_FILE_SHIPB1 0x1C
 extern SceneCallback gShipCallbacks[];
-/* The C++ type descriptors DynamicCast converts between (data_020c0544 and
+/* The C++ type descriptors DynamicCast converts between (gTypeInfoCDisplayObject and
  * data_020c0570, probably the fade's class). */
 extern int target_020c0544;
 extern int target_020c0570;
 extern unsigned char target_021e6108[];  /* "Menu/Ship" */
 SceneFade *DynamicCast(SceneFade *, int *, int *, int);
-unsigned int SeekControlAnimationToEnd(void *);
-void LoadTwoResources(unsigned char *);
+unsigned int JumpObjectMotionToEnd(void *);
+void SetRomDirectory(unsigned char *);
 void LoadCharacterGraphicsFile(int, char *, int, int);
 void StartDisplayFade(SceneFade *, int, int, int, unsigned char);
 void OpenRecordSelectionScreen(ShipScreen *);
@@ -44,7 +43,7 @@ void OpenShipPageAfterFade(ShipScreen *ship, SceneFade *fade) {
     int i;
     unsigned int page;
 
-    LoadTwoResources(target_021e6108);
+    SetRomDirectory(target_021e6108);
     ship->base.control.flags &= ~SCENE_CONTROL_LOCKED;
     if (fade != NULL) {
         fade = DynamicCast(fade, &target_020c0544, &target_020c0570, -1);
@@ -72,10 +71,10 @@ void OpenShipPageAfterFade(ShipScreen *ship, SceneFade *fade) {
         }
         i = 0;
         do {
-            SeekControlAnimationToEnd(&ship->navButtons[i]);
+            JumpObjectMotionToEnd(&ship->navButtons[i]);
             i += 1;
         } while (i < SHIP_NAV_BUTTONS);
-        SeekControlAnimationToEnd(&ship->base.widgets[0]);
+        JumpObjectMotionToEnd(&ship->base.widgets[0]);
         ship->page = ship->nextPage;
         StartDisplayFade(fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
         SHIP_SET_CALLBACK(fade->done, SHIP_CB_FADE_IN_DONE);

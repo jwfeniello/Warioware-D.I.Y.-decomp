@@ -6,9 +6,10 @@
 #define gSaveWriteRecord target_021cb850
 #define gGraphicsEditAnimation target_021a2c8c
 #define gGraphicsEditFrame target_021a2c88
+#define gPaintScreenCallbacks target_02202600
 #define gNoCallback target_020bfc00
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
-#define SetControlPositionAndRefresh target_0200ef44
+#define MoveDisplayObjectTo target_0200f084
+#define PlaceDisplayObject target_0200ef44
 #define gGraphicsEditTarget target_021a2c94
 #define GetObjectArtRate target_020310a4
 #define GetObjectArtFrameCount target_02031458
@@ -28,7 +29,7 @@ extern s32 gGraphicsEditObject;
 extern s32 gGraphicsEditAnimation;
 extern s32 gGraphicsEditFrame;
 extern u8 *gSaveWriteRecord;
-extern u32 target_02202600[];
+extern u32 gPaintScreenCallbacks[];
 extern u32 gNoCallback[];
 void SetControlVisibility(void *obj, int visible);
 int GetObjectArtRate(u8 *a, s32 b, s32 c);
@@ -36,8 +37,8 @@ int GetObjectArtFrameCount(u8 *a, s32 b, s32 c);
 void SetSpriteAnimationIndex(void *obj, s16 v);
 void SetAnimationIfChanged(void *obj, s16 v);
 void SetMotionOffset(void *obj, s16 x, s16 y);
-void MoveWidgetToAbsolutePositionAlt(void *obj, s16 x, s16 y, int a, int b);
-void SetControlPositionAndRefresh(void *obj, s16 x, s16 y);
+void MoveDisplayObjectTo(void *obj, s16 x, s16 y, int a, int b);
+void PlaceDisplayObject(void *obj, s16 x, s16 y);
 }
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
@@ -107,7 +108,7 @@ extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
             SETMODE(c);
         }
         if (immediate) SetMotionOffset(self + 0xeff8 + i * 0xd8, x, y);
-        else MoveWidgetToAbsolutePositionAlt(self + 0xeff8 + i * 0xd8, x, y, 8, 4);
+        else MoveDisplayObjectTo(self + 0xeff8 + i * 0xd8, x, y, 8, 4);
         SetControlVisibility(a, A9 == 0);
         SetControlVisibility(b, 1);
     }
@@ -121,14 +122,14 @@ extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
     SetControlVisibility(self + 0x112f8, A8 == 0 && A9 == 0);
     if (A9 != 0) {
         u8 *o = CURSOBJ();
-        SetControlPositionAndRefresh(self + 0x11468, (s16)((s8)o[0x85] + 0x80), (s16)((s8)o[0x86] + 0x60));
+        PlaceDisplayObject(self + 0x11468, (s16)((s8)o[0x85] + 0x80), (s16)((s8)o[0x86] + 0x60));
         SETMODE(self + 0x115cc - 0x164);
     } else {
         s32 g = gGraphicsEditFrame;
         x = (s16)((g % 2) * 100 + 0x58);
         y = (s16)((g / 2) * 0x46 + 0x3d);
-        if (immediate) SetControlPositionAndRefresh(self + 0x11468, x, y);
-        else MoveWidgetToAbsolutePositionAlt(self + 0x11468, x, y, 8, 4);
+        if (immediate) PlaceDisplayObject(self + 0x11468, x, y);
+        else MoveDisplayObjectTo(self + 0x11468, x, y, 8, 4);
         FLD(self, 0x1130c, s16) = (s16)(x - (D90 + 1) * 8 - 0xc);
         FLD(self, 0x1130e, s16) = (s16)(y + 0x10);
         CLRMODE(self + 0x115cc - 0x164);
@@ -142,7 +143,7 @@ extern "C" void UpdateGraphicsMenuObjects(u8 *self, int immediate)
         FLD(self, 0xef80, u32) = gNoCallback[1];
     } else if (FLD(self, 0xef7c, s32) == 0) {
         FLD(self, 0xef2c, s32) = -0x8000;
-        FLD(self, 0xef7c, u32) = target_02202600[0xa8 / 4];
-        FLD(self, 0xef80, u32) = target_02202600[0xac / 4] - 0x70;
+        FLD(self, 0xef7c, u32) = gPaintScreenCallbacks[0xa8 / 4];
+        FLD(self, 0xef80, u32) = gPaintScreenCallbacks[0xac / 4] - 0x70;
     }
 }

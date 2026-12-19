@@ -1,17 +1,18 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateEditorControl ov019_02204bf0_usa_AnimateEditorControl
 #define PushMotionKeyframe target_0200d78c
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define SetControlVisibility target_0200ea20
-#define SnapWidgetToAbsolutePosition target_0200ef04
+#define MovePositionIntoMotion target_0200ef04
 #define ClearMotion target_0200d814
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 void SetControlVisibility(EditorPanel *, int visible);
-void SnapWidgetToAbsolutePosition(EditorPanel *);
+void MovePositionIntoMotion(EditorPanel *);
 void ClearMotion(unsigned char *motion);
 /* As StartWidgetMotionDefault (a key frame: at frame `time` the control is
  * at (x, y)) with one more argument. */
@@ -26,7 +27,7 @@ void PushMotionKeyframe(unsigned char *motion, int time, int, int x, int y, int,
  * down to (-12, 0) between frames 20 and 28, with onUpdate callback 68. */
 extern "C" void AnimateEditorControl(MicrogameEditor *editor) {
   SetControlVisibility(&editor->panelECD8, 1);
-  SnapWidgetToAbsolutePosition(&editor->panelECD8);
+  MovePositionIntoMotion(&editor->panelECD8);
   editor->panelECD8.inputFlags &= ~CONTROL_ENABLED;
   ClearMotion(editor->panelECD8.animation);
   PushMotionKeyframe(editor->panelECD8.animation, 0, -1, -12, -192, 0, 0);
@@ -34,8 +35,8 @@ extern "C" void AnimateEditorControl(MicrogameEditor *editor) {
   PushMotionKeyframe(editor->panelECD8.animation, 28, -1, -12, 0, 0, 1);
   {
     MemberCallbackRecord p = {
-        target_0220b5e0[PANEL_ECD8_UPDATE_CALLBACK].functionAddress,
-        target_0220b5e0[PANEL_ECD8_UPDATE_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
+        gMicrogameEditorCallbacks[PANEL_ECD8_UPDATE_CALLBACK].functionAddress,
+        gMicrogameEditorCallbacks[PANEL_ECD8_UPDATE_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
     *(MemberCallbackRecord *)&editor->panelECD8.onUpdate = p;
   }
 }

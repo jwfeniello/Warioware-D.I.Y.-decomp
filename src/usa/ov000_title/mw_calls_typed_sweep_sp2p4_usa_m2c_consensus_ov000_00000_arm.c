@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructTitleScene ov000_021de6a4_usa_m2c_consensus_sweep_sp2p4_byte
 #define DeleteTitleScene ov000_021de7dc_usa_m2c_consensus_sweep_sp2p4_byte
@@ -6,7 +5,7 @@
 #define gScreens target_020c94f4
 #define DestroyArray target_020b6020
 #define DestructDisplayContainer target_02012908
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructActiveMessage target_02012838
 #define DestroySoundHandle target_02005b70
 #define DestroyMemberAt20 target_0200cd04
@@ -25,27 +24,24 @@
 #define SetTitleBrightnessDark target_021e1208
 /* NAMES END */
 #include "wwdiy/title_screen.h"
-typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
 
 /* The declarations are those of the matched code (typed prototypes can
  * change the order arguments are loaded in). */
-M2C_UNK ** DestructActiveMessage(M2C_UNK **);
-M2C_UNK ** DestructDisplayContainer(M2C_UNK **);
-extern M2C_UNK gSound;
+s32 ** DestructActiveMessage(s32 **);
+s32 ** DestructDisplayContainer(s32 **);
+extern s32 gSound;
 /* The vtables: data_ov000_021e3200 (the scene), 021e3260 (its control at
  * 0x38), 021e32d0 (the virtual base at 0x983C); 021e2a34 is the table the
  * scene base takes. */
-extern M2C_UNK target_021e2a34;
-extern M2C_UNK target_021e3200;
-extern M2C_UNK target_021e3260;
-extern M2C_UNK target_021e32d0;
+extern s32 target_021e2a34;
+extern s32 target_021e3200;
+extern s32 target_021e3260;
+extern s32 target_021e32d0;
 s32 DestroySoundHandle(void *);
 s32 DestroyMemberAt20(void *);
-s32 DestructWidget_02012898(void *);
+s32 DestructSprite(void *);
 void * DestructImageBuffer(void *);
 void * DestructTilemap(void *);
 void * DestructSceneBase(void *, void *);
@@ -67,22 +63,22 @@ void SetTitleBrightnessDark(void *, s32, s32);
 /* The title scene's destructor: frees what the scene loaded, then its
  * members in reverse order of construction, then the scene base. */
 void * DestructTitleScene(TitleScreen *title) {
-    *(M2C_UNK **)&title->base.vtable = &target_021e3200;
-    *(M2C_UNK **)&title->virtualBaseVtable = &target_021e32d0;
-    *(M2C_UNK **)&title->base.control.vtable = &target_021e3260;
+    *(s32 **)&title->base.vtable = &target_021e3200;
+    *(s32 **)&title->virtualBaseVtable = &target_021e32d0;
+    *(s32 **)&title->base.control.vtable = &target_021e3260;
     FreeTitleSceneResources(title);
-    DestructActiveMessage((M2C_UNK **)&title->captions[1]);
-    DestructActiveMessage((M2C_UNK **)&title->captions[0]);
+    DestructActiveMessage((s32 **)&title->captions[1]);
+    DestructActiveMessage((s32 **)&title->captions[0]);
     DestroySoundHandle(title->fade.sound);
     DestroyMemberAt20(title->fade.motion);
     DestroySoundHandle(title->widget.sound);
     DestroyMemberAt20(title->widget.motion);
-    DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&title->logoList);
-    DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&title->particleList);
-    DestroyArray(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&title->actorList);
+    DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((s32 **)&title->logoList);
+    DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((s32 **)&title->particleList);
+    DestroyArray(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((s32 **)&title->actorList);
     DestroyArray(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), DestructTilemap);
     DestroyArray(title->images, TITLE_IMAGES, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(title, &target_021e2a34);
@@ -91,22 +87,22 @@ void * DestructTitleScene(TitleScreen *title) {
 
 /* The deleting destructor: the same, then frees the scene. */
 void * DeleteTitleScene(TitleScreen *title) {
-    *(M2C_UNK **)&title->base.vtable = &target_021e3200;
-    *(M2C_UNK **)&title->virtualBaseVtable = &target_021e32d0;
-    *(M2C_UNK **)&title->base.control.vtable = &target_021e3260;
+    *(s32 **)&title->base.vtable = &target_021e3200;
+    *(s32 **)&title->virtualBaseVtable = &target_021e32d0;
+    *(s32 **)&title->base.control.vtable = &target_021e3260;
     FreeTitleSceneResources(title);
-    DestructActiveMessage((M2C_UNK **)&title->captions[1]);
-    DestructActiveMessage((M2C_UNK **)&title->captions[0]);
+    DestructActiveMessage((s32 **)&title->captions[1]);
+    DestructActiveMessage((s32 **)&title->captions[0]);
     DestroySoundHandle(title->fade.sound);
     DestroyMemberAt20(title->fade.motion);
     DestroySoundHandle(title->widget.sound);
     DestroyMemberAt20(title->widget.motion);
-    DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&title->logoList);
-    DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&title->particleList);
-    DestroyArray(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructWidget_02012898);
-    DestructDisplayContainer((M2C_UNK **)&title->actorList);
+    DestroyArray(title->logo, 1, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((s32 **)&title->logoList);
+    DestroyArray(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((s32 **)&title->particleList);
+    DestroyArray(title->actors, TITLE_ACTORS, sizeof(SceneSprite), DestructSprite);
+    DestructDisplayContainer((s32 **)&title->actorList);
     DestroyArray(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), DestructTilemap);
     DestroyArray(title->images, TITLE_IMAGES, sizeof(CanvasSurface), DestructImageBuffer);
     DestructSceneBase(title, &target_021e2a34);

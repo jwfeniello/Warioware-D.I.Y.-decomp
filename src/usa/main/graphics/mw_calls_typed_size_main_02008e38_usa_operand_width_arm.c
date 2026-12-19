@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define FillTilemapCells main_02008e38_usa_operand_width
 #define gDmaQueue target_020c88a4
-#define FlushAndStartDmaFill target_02002b4c_a3951875510
+#define FlushAndDmaFill16 target_02002b4c_a3951875510
 /* NAMES END */
 #include "wwdiy/widget.h"
 typedef unsigned short u16;
@@ -16,7 +15,7 @@ extern int gDmaQueue;
 void FillTilemapCells(Tilemap *map, int offset, int value, u16 size) {
     /* The same DMA fill under two link names (a suffix after the
      * address): with a single name the two calls compile differently. */
-    extern void FlushAndStartDmaFill(int *queue, int destination, u16 value, int size, int flush);
+    extern void FlushAndDmaFill16(int *queue, int destination, u16 value, int size, int flush);
     extern void target_02002b4c_a1982784188(int *queue, int destination, u16 value, int size, int flush);
     int flush;
     int cells;
@@ -41,7 +40,7 @@ void FillTilemapCells(Tilemap *map, int offset, int value, u16 size) {
         return;
     case 2:
         flush = DMA_FLUSH;
-        FlushAndStartDmaFill(&gDmaQueue, cells + offset, value, size, flush);
+        FlushAndDmaFill16(&gDmaQueue, cells + offset, value, size, flush);
         return;
     }
 }

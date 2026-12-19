@@ -3,17 +3,17 @@
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimParams target_020118bc
 #define AddDisplayChild target_02010eb0
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define LoadObjCharFile target_0200aff0
 #define DestroySceneWidgetResources target_02035ad4
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define LoadScreenTilemap target_02009380
-#define SetControlPositionAndRefresh target_0200ef44
-#define SetControlPositionNegY target_0200f350
+#define PlaceDisplayObject target_0200ef44
+#define MoveUpThen target_0200f350
 #define JumpMotionToEnd target_0200d49c
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 /* NAMES END */
 #include "wwdiy/scene.h"
 typedef unsigned char u8;
@@ -41,7 +41,7 @@ struct SpriteControl {
   virtual void setup(u8 *description, u8 *receiver);
 };
 extern "C" {
-// data_020c1a88: the resources LoadTwoResources loads; data_020c1a94,
+// data_020c1a88: the resources SetRomDirectory loads; data_020c1a94,
 // data_020c1aa4, data_020c1ab4, data_020c1ac0: the character, tilemap,
 // palette and texture files of the prompt; data_020c173c ... data_020c16fc:
 // the descriptions of prompt buttons 0-6.
@@ -50,18 +50,18 @@ extern u8 target_020c1a88[], target_020c1a94[], target_020c1aa4[],
     target_020c177c[], target_020c17bc[], target_020c17fc[], target_020c167c[],
     target_020c16bc[], target_020c16fc[];
 extern SceneCallback gSceneNoCallback;
-void DestroySceneWidgetResources(SceneBase *), LoadTwoResources(u8 *),
+void DestroySceneWidgetResources(SceneBase *), SetRomDirectory(u8 *),
     ResetScreenSettings(ScreenSettings *), ApplyDisplaySettings(ScreenSettings *),
     LoadObjCharFile(int, u8 *, int, int),
     LoadScreenTilemap(u8 *, u8 *, int, int),
     SetSpriteAnimParams(SceneSprite *, int, int, int),
     SetControlVisibility(void *, int),
-    SetControlPositionAndRefresh(SceneWidget *, int, int),
-    SetControlPositionNegY(SceneWidget *, int, int, u8 *, SceneCallback),
+    PlaceDisplayObject(SceneWidget *, int, int),
+    MoveUpThen(SceneWidget *, int, int, u8 *, SceneCallback),
     JumpMotionToEnd(u8 *),
     AddDisplayChild(SceneList *, SceneSprite *);
-void *LoadAndRegisterPaletteFile(int *, u8 *, int),
-    *LoadAndRegisterTextureFile(int *, u8 *, int);
+void *LoadCellBankFile(int *, u8 *, int),
+    *LoadAnimationBankFile(int *, u8 *, int);
 }
 // The scene as a C++ class: the control at 0x38 is its second base, so a
 // static_cast to it gives the receiver (null stays null), as the retail
@@ -75,7 +75,7 @@ struct SceneControlBase {
 struct SceneClass : SceneBytes, SceneControlBase {};
 #define RECEIVER(scene)   ((u8 *)static_cast<SceneControlBase *>((SceneClass *)(scene)))
 #define PRIORITY(button) (((SpriteAttributes *)&(button).attributes)->priority)
-#define SPRITE_FILES(scene) (scene)->sprites.palette, (scene)->sprites.characters
+#define SPRITE_FILES(scene) (scene)->sprites.cells, (scene)->sprites.animations
 
 // Sets up the prompt window and the message bar: frees what was loaded,
 // resets both screens (keeping their `busy` flags), loads the prompt's
@@ -85,7 +85,7 @@ struct SceneClass : SceneBytes, SceneControlBase {};
 // prompt list.
 extern "C" void InitializeScenePromptControls(SceneBase *scene) {
   DestroySceneWidgetResources(scene);
-  LoadTwoResources(target_020c1a88);
+  SetRomDirectory(target_020c1a88);
   int mainBusy = gScreens[SCREEN_MAIN].busy;
   int subBusy = gScreens[SCREEN_SUB].busy;
   ResetScreenSettings(gScreens);
@@ -96,9 +96,9 @@ extern "C" void InitializeScenePromptControls(SceneBase *scene) {
   LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_020c1a94, 0, 1);
   LoadScreenTilemap(scene->barTilemap, target_020c1aa4, 0, 0);
   scene->sprites.files[0] =
-      LoadAndRegisterPaletteFile(&scene->sprites.palette, target_020c1ab4, 0);
+      LoadCellBankFile(&scene->sprites.cells, target_020c1ab4, 0);
   scene->sprites.files[1] =
-      LoadAndRegisterTextureFile(&scene->sprites.characters, target_020c1ac0, 0);
+      LoadAnimationBankFile(&scene->sprites.animations, target_020c1ac0, 0);
   SetSpriteAnimParams(&scene->promptButtons[0], SPRITE_FILES(scene), 0);
   ((SpriteControl *)&scene->promptButtons[0])->setup(target_020c173c, RECEIVER(scene));
   PRIORITY(scene->promptButtons[0]) = 3;
@@ -126,8 +126,8 @@ extern "C" void InitializeScenePromptControls(SceneBase *scene) {
   ((SpriteControl *)&scene->promptButtons[6])->setup(target_020c16fc, RECEIVER(scene));
   PRIORITY(scene->promptButtons[6]) = 3;
   SetControlVisibility(&scene->promptButtons[6], 0);
-  SetControlPositionAndRefresh(&scene->widgets[0], 0, 0);
-  SetControlPositionNegY(&scene->widgets[0], 32, 8, RECEIVER(scene), gSceneNoCallback);
+  PlaceDisplayObject(&scene->widgets[0], 0, 0);
+  MoveUpThen(&scene->widgets[0], 32, 8, RECEIVER(scene), gSceneNoCallback);
   scene->widgets[0].step = gSceneSteps[SCENE_STEP_BG_SCROLL_C4];
   JumpMotionToEnd(scene->widgets[0].motion);
   scene->widgets[0].flags |= SCENE_CONTROL_LOCKED;

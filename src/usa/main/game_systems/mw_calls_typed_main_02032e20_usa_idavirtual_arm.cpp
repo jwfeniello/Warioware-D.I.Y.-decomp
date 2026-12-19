@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DispatchTouchToHandler main_02032e20_usa_idavirtual
+#define IsTouchOnDisplaySprite main_02032e20_usa_idavirtual
 #define GetTouchPosition target_020059b4
-#define GetInputStateByte810 target_020059d8
+#define IsTouchDown target_020059d8
 /* NAMES END */
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -26,14 +25,14 @@ struct TouchHandler {
 // data_020c97d8: the touch input (proposed gTouchInput).
 extern "C" u8 target_020c97d8[];
 // Nonzero while the stylus is down (byte 0x810 of the touch input).
-extern "C" unsigned int GetInputStateByte810(...);
+extern "C" unsigned int IsTouchDown(...);
 // The current touch point: x, then y.
 extern "C" unsigned short * GetTouchPosition(...);
 
 // Returns 0 when the stylus is up. Otherwise passes the touch point,
 // relative to the control's position, to the control's slot 10 and
 // returns its result.
-extern "C" int  DispatchTouchToHandler(void *control)
+extern "C" int  IsTouchOnDisplaySprite(void *control)
 {
   short left;
   unsigned short *point;
@@ -41,7 +40,7 @@ extern "C" int  DispatchTouchToHandler(void *control)
   int x;
   unsigned short *point2;
 
-  if ( GetInputStateByte810((unsigned int)((void *)target_020c97d8)) == 0 )
+  if ( IsTouchDown((unsigned int)((void *)target_020c97d8)) == 0 )
     return 0;
   left = *((u16 *)control + 10);   // 0x14
   point = GetTouchPosition(((void *)target_020c97d8));

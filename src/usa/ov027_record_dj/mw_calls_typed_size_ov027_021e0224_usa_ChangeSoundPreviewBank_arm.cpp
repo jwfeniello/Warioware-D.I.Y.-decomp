@@ -2,13 +2,13 @@
 #define ChangeRecordDjPadBank ov027_021e0224_usa_ChangeSoundPreviewBank
 #define MoveDisplayObjectBy target_0200efac
 #define PlaySoundEffect target_02005ba4
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 #include "generated/member_callback.h"
 #include "wwdiy/record_dj.h"
 extern "C" {
-void ActivateButtonAndPlaySound(void *, void *, int, int, int),
+void ShowButtonStateAndPlaySound(void *, void *, int, int, int),
     MoveDisplayObjectBy(void *, int, int, int, int), PlaySoundEffect(void *, int),
     SetControlVisibility(void *, int);
 }
@@ -18,7 +18,7 @@ void ActivateButtonAndPlaySound(void *, void *, int, int, int),
  * wraps around, and until the move ends (RECORD_DJ_CB_BANK_ARRANGED on the
  * first label) the marker is hidden and both arrows are locked. */
 extern "C" void ChangeRecordDjPadBank(RecordDj *dj, RecordDjSprite *arrow) {
-  ActivateButtonAndPlaySound(dj, arrow, 0, 1, 0);
+  ShowButtonStateAndPlaySound(dj, arrow, 0, 1, 0);
   if (arrow->id == RECORD_DJ_BANK_UP) {
     for (int i = RECORD_DJ_BANK_LABEL; i <= RECORD_DJ_BANK_LABEL + RECORD_DJ_BANKS - 1; i++)
       MoveDisplayObjectBy(&dj->pads[i], 0, RECORD_DJ_BANK_STEP, RECORD_DJ_BANK_FRAMES, 4);

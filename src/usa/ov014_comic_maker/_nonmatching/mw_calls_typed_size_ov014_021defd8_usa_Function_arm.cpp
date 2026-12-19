@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpComicHome ov014_021defd8_usa_Function
 #define AddDisplayChild target_02010eb0
-#define LoadBgPaletteSlot target_020085c0
+#define ClearVramTile target_020085c0
 #define AttachSpriteWidgetToVector target_020114b0
 #define gBgLayers target_021a0ad0
 #define LoadCharacterGraphicsFile target_020088e0
@@ -11,8 +11,8 @@
 #define SetEntryAnimation target_02011960
 #define gMessageBank target_021a2760
 #define InitCanvasSurface target_01ff82f0
-#define LoadTwoResources target_0200136c
-#define LoadBackgroundDefault target_02007f08
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFileForTarget target_02007f08
 #define SetSpriteAnimationIndex target_0200aa2c
 #define LoadMessageBank target_0200c2e0
 #define SetSpriteAnimParams target_020118bc
@@ -23,29 +23,29 @@
 #define ResetScreenSettings target_02003b50
 #define ApplyDisplaySettings target_02003e9c
 #define PlayMusicOnce target_02005f30
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define AllocateTileBuffer target_02008d08
 #define ResetBackgroundLayers target_02009b20
-#define ReloadBackgroundPalettes target_02009b8c
+#define ClearAllBgLayers target_02009b8c
 #define LoadObjCharFile target_0200aff0
-#define LoadAndRegisterPaletteFile target_0200b288
-#define LoadAndRegisterTextureFile target_0200b360
+#define LoadCellBankFile target_0200b288
+#define LoadAnimationBankFile target_0200b360
 #define GetMessageString target_0200c3cc
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define PlayMotionWithCallback target_0200ee5c
-#define StartSlideInFromLeft target_0200f3b4
+#define MoveLeftThen target_0200f3b4
 #define SelectRadioButton target_02011cc8
 #define SetRadioChangeHandler target_02011dbc
 #define AddRadioButtonArray target_02011ddc
 #define InitializeScenePromptControls target_02035678
 #define ResetGlobalMask1E8 target_02038dd0
 #define InitSceneMessageWindow target_02038de4
-#define InitSceneScriptControls target_02039d9c
-#define IsSceneEnabled target_02039dbc
+#define SetUpSceneBalloon target_02039d9c
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define LoadKeyboard target_0203ac8c
 #define HideControlAndRefresh target_02045e50
 #define SetUpEventProcSprite target_02046ca8
-#define CheckScriptSceneReady target_02046d6c
+#define ResumeTutorialScript target_02046d6c
 #define ReleaseComicHomeResources target_021dfc24
 #define ShowComicHomeTab target_021e18a8
 #define ChooseComicPanel target_021e1c78
@@ -68,28 +68,28 @@ typedef unsigned char u8;
 extern "C" {
 s32 InitCanvasSurface(...);
 s32 LoadCanvasCharFileWithFormat(...);
-s32 LoadTwoResources(...);
+s32 SetRomDirectory(...);
 s32 ResetScreenSettings(...);
 s32 ApplyDisplaySettings(...);
 s32 PlayMusicOnce(...);
-s32 CheckFileExistsWhenIdle(...);
-s32 LoadBackgroundDefault(...);
-s32 LoadBgPaletteSlot(...);
+s32 LoadScreenSoundGroup(...);
+s32 LoadPaletteFileForTarget(...);
+s32 ClearVramTile(...);
 s32 LoadCharacterGraphicsFile(...);
 s32 AllocateTileBuffer(...);
 s32 LoadScreenTilemap(...);
 s32 ResetBackgroundLayers(...);
-s32 ReloadBackgroundPalettes(...);
+s32 ClearAllBgLayers(...);
 s32 SetSpriteAnimationIndex(...);
 s32 LoadObjCharFile(...);
-s32 LoadAndRegisterPaletteFile(...);
-s32 LoadAndRegisterTextureFile(...);
+s32 LoadCellBankFile(...);
+s32 LoadAnimationBankFile(...);
 s32 LoadMessageBank(...);
 s32 GetMessageString(...);
-s32 SeekControlAnimationToEnd(...);
+s32 JumpObjectMotionToEnd(...);
 s32 SetControlVisibility(...);
 s32 PlayMotionWithCallback(...);
-s32 StartSlideInFromLeft(...);
+s32 MoveLeftThen(...);
 s32 AddDisplayChild(...);
 s32 AttachSpriteWidgetToVector(...);
 s32 SetSpriteAnimParams(...);
@@ -100,12 +100,12 @@ s32 AddRadioButtonArray(...);
 s32 InitializeScenePromptControls(...);
 s32 ResetGlobalMask1E8(...);
 s32 InitSceneMessageWindow(...);
-s32 InitSceneScriptControls(...);
-s32 IsSceneEnabled(...);
+s32 SetUpSceneBalloon(...);
+s32 IsSaveFlag2ClearOrEditLocked(...);
 s32 LoadKeyboard(...);
 s32 HideControlAndRefresh(...);
 s32 SetUpEventProcSprite(...);
-s32 CheckScriptSceneReady(...);
+s32 ResumeTutorialScript(...);
 s32 ReleaseComicHomeResources(...);
 s32 ShowComicHomeTab(...);
 s32 ChooseComicPanel(...);
@@ -185,9 +185,9 @@ extern "C" void SetUpComicHome(u8 *p) {
     *(u32 *)(g + 0x10) = 0x17;
     *(u32 *)(g + 0x48) = 3;
     ApplyDisplaySettings(g);
-    LoadTwoResources(target_021e395c);
-    LoadBackgroundDefault(gPalettes, 0x34, target_021e3968, 0);
-    LoadBackgroundDefault(gPalettes, 0x38, target_021e3974, 0);
+    SetRomDirectory(target_021e395c);
+    LoadPaletteFileForTarget(gPalettes, 0x34, target_021e3968, 0);
+    LoadPaletteFileForTarget(gPalettes, 0x38, target_021e3974, 0);
     LoadCharacterGraphicsFile(0x14, target_021e3980, 0, 1);
     LoadCharacterGraphicsFile(0x16, target_021e3980, 0, 1);
     LoadCharacterGraphicsFile(0x24, target_021e3980, 0, 1);
@@ -201,7 +201,7 @@ extern "C" void SetUpComicHome(u8 *p) {
     }
     ResetBackgroundLayers(gBgLayers);
     AllocateTileBuffer(gSubBg1, 3);
-    ReloadBackgroundPalettes(gBgLayers);
+    ClearAllBgLayers(gBgLayers);
     gBgLayers[0x60] = 1;
     gBgLayers[0x74] = 1;
     gBgLayers[0x9c] = 1;
@@ -212,21 +212,21 @@ extern "C" void SetUpComicHome(u8 *p) {
     for (i = 0; i < 2; i++) {
         LoadScreenTilemap(p + 0x25dc + i * 0x14, target_021e2c98[i], 0, 0);
     }
-    W(0x24c8) = LoadAndRegisterPaletteFile(p + 0x24d0, target_021e39a8, 0);
-    W(0x24cc) = LoadAndRegisterTextureFile(p + 0x24d4, target_021e39b4, 0);
-    LoadTwoResources(target_021e39c0);
+    W(0x24c8) = LoadCellBankFile(p + 0x24d0, target_021e39a8, 0);
+    W(0x24cc) = LoadAnimationBankFile(p + 0x24d4, target_021e39b4, 0);
+    SetRomDirectory(target_021e39c0);
     LoadCanvasCharFileWithFormat(p + 0x24d8, target_021e39cc, 0, 0);
     LoadScreenTilemap(p + 0x2604, target_021e39e0, 0, 0);
     LoadScreenTilemap(p + 0x2618, target_021e39f4, 0, 0);
-    LoadBgPaletteSlot(0x14, 0);
-    LoadBgPaletteSlot(0x15, 0);
-    LoadBgPaletteSlot(0x16, 0);
-    LoadBgPaletteSlot(0x17, 0);
-    LoadBgPaletteSlot(0x24, 0);
-    LoadBgPaletteSlot(0x25, 0);
-    LoadBgPaletteSlot(0x26, 0);
-    LoadBgPaletteSlot(0x27, 0);
-    LoadBgPaletteSlot(0x27, 1);
+    ClearVramTile(0x14, 0);
+    ClearVramTile(0x15, 0);
+    ClearVramTile(0x16, 0);
+    ClearVramTile(0x17, 0);
+    ClearVramTile(0x24, 0);
+    ClearVramTile(0x25, 0);
+    ClearVramTile(0x26, 0);
+    ClearVramTile(0x27, 0);
+    ClearVramTile(0x27, 1);
 
     AttachSpriteWidgetToVector(p + 0x5f54, p + 0x602c, target_021e283c, 4, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x5fac) = (u32)BASE;
@@ -240,7 +240,7 @@ extern "C" void SetUpComicHome(u8 *p) {
     AttachSpriteWidgetToVector(p + 0x65ec, p + 0x66c4, target_021e273c, 1, BASE, W(0x24d0), W(0x24d4), 0);
     W(0x6644) = (u32)BASE;
     t = gComicHomeCallbacks;
-    StartSlideInFromLeft(p + 0x66c4, 0x48, 8, BASE, *(u32 *)(t + 0x188), *(s32 *)(t + 0x18c) - 0x70);
+    MoveLeftThen(p + 0x66c4, 0x48, 8, BASE, *(u32 *)(t + 0x188), *(s32 *)(t + 0x18c) - 0x70);
     SetSpriteAnimationIndex(p + 0x678c, (s16)(gComicGuidePose + 0x4b));
     AddRadioButtonArray(p + 0x262c, p + 0x2714, target_021e27bc, 2, BASE, W(0x24d0), W(0x24d4), 0);
     AttachSpriteWidgetToVector(p + 0x29fc, p + 0x2ad4, target_021e335c, 4, BASE, W(0x24d0), W(0x24d4), 0);
@@ -278,8 +278,8 @@ extern "C" void SetUpComicHome(u8 *p) {
     AddDisplayChild(p + 0x38, p + 0x69c4);
     AddDisplayChild(p + 0x38, p + 0x7000);
 
-    if (CheckScriptSceneReady(p + 0x7000)) {
-        InitSceneScriptControls(p);
+    if (ResumeTutorialScript(p + 0x7000)) {
+        SetUpSceneBalloon(p);
         HideControlAndRefresh(p + 0x6c10);
         W(0x6c68) = (u32)BASE;
         SetSpriteAnimParams(p + 0x6aa0, W(0x24d0), W(0x24d4), 0);
@@ -323,10 +323,10 @@ extern "C" void SetUpComicHome(u8 *p) {
         ((VFunc0)(*(u32 *)(*(u32 *)p + 0x40)))(p);
         ResetGlobalMask1E8(p);
         PlayMotionWithCallback(p + 0x66c4, 0, ((u32 *)gNoCallback)[0], ((u32 *)gNoCallback)[1]);
-        SeekControlAnimationToEnd(p + 0x66c4);
+        JumpObjectMotionToEnd(p + 0x66c4);
     }
-    CheckFileExistsWhenIdle(gSound, 0x18);
-    if (IsSceneEnabled()) {
+    LoadScreenSoundGroup(gSound, 0x18);
+    if (IsSaveFlag2ClearOrEditLocked()) {
         PlayMusicOnce(gSound, 0x163);
     }
 }

@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MD5Final main_02087684_usa_m2c
 #define NNSi_FndFinalizeHeap main_02087974_usa_m2c

@@ -5,7 +5,7 @@
 #define GetMessageString target_0200c3cc
 #define SetPromptTextImmediate target_02039814
 #define PlaySoundEffect target_02005ba4
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define UpdateFrameIndicator target_021f3720
 #define UpdateGraphicsMenuObjects target_021f3ae8
 /* NAMES END */
@@ -17,7 +17,7 @@ extern u8 gMessageBank[];
 u8 *GetMessageString(u8 *, int);
 void SetPromptTextImmediate(GraphicsEditor *, u8 *), PlaySoundEffect(GraphicsSound *, int),
     CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source),
-    GetSpriteTileOffsetForEngine(GraphicsTileLayer *), UpdateFrameIndicator(GraphicsEditor *),
+    QueueTileLayerUpload(GraphicsTileLayer *), UpdateFrameIndicator(GraphicsEditor *),
     UpdateGraphicsMenuObjects(GraphicsEditor *, int);
 }
 
@@ -36,7 +36,7 @@ extern "C" void RestoreGraphicsSelectionLayers(GraphicsEditor *editor) {
     GraphicsCanvas *frame = editor->canvas[i];
     CopyCanvasLayerBuffer(&frame[editor->canvasBuffer], &editor->framesWithoutSelection[i]);
     CopyCanvasLayerBuffer(&editor->subCanvas[i], &frame[editor->canvasBuffer]);
-    GetSpriteTileOffsetForEngine(&editor->subLayers[i]);
+    QueueTileLayerUpload(&editor->subLayers[i]);
   }
   UpdateFrameIndicator(editor);
   UpdateGraphicsMenuObjects(editor, 0);

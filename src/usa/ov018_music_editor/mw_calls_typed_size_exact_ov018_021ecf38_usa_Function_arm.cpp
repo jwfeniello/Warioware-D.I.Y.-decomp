@@ -16,7 +16,7 @@
 #define UpdateSongLengthTimeDigits target_021f38f0
 #define UpdateTempoIndexDigits target_021f3698
 #define GetMessageString target_0200c3cc
-#define DrawEditorPromptBackground target_02038ca0
+#define DrawPromptTextLayer target_02038ca0
 #define SeekKeyframeToEnd target_0200d3d8
 #define GetArrangementBarY target_021f44b0
 #define gArrangementOwnSong target_021a2bf8
@@ -39,7 +39,7 @@ extern "C" void UpdateSongLengthTimeDigits(ArrangementScene *);
 extern "C" void UpdateTempoIndexDigits(ArrangementScene *);
 extern "C" void SetArrangementMode(ArrangementScene *, s32);
 extern "C" void *GetMessageString(void *, s32);
-extern "C" void DrawEditorPromptBackground(ArrangementScene *, void *, void *);
+extern "C" void DrawPromptTextLayer(ArrangementScene *, void *, void *);
 extern "C" void SeekKeyframeToEnd(void *);
 extern "C" s32 IsPatternInUse(MusicSong *, s32);
 extern "C" void SetEntryAnimation(void *, s32, s32);
@@ -143,7 +143,7 @@ extern "C" void EnterSongArrangementScene(ArrangementScene *scene)
     SetArrangementMode(scene, ARRANGE_NORMAL);
     if (target_021a2b75 != 0 || scene->otherSongShown != 0) {
         SetArrangementMode(scene, ARRANGE_HIGHLIGHTING);
-        DrawEditorPromptBackground(scene, scene->image24D8, GetMessageString(gMessageBank, 0x16000c));
+        DrawPromptTextLayer(scene, scene->image24D8, GetMessageString(gMessageBank, 0x16000c));
         SeekKeyframeToEnd(scene->object0C84 + 0x24 /* its motion */);
         gArrangementHighlightedSlot = 0;
         for (i = 0; i < (u8)gMusicSong->pattern_slots; i++) {

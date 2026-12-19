@@ -1,6 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define HideEditorHintAfterTimeout ov019_021ea9f0_usa_point_update
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define CopyTilemapRectangle target_0200906c
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
-extern EditorCallback target_0220b5e0[];   /* the editor's member callbacks */
+extern EditorCallback gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 extern u8 target_021a0b20[];               /* a tile layer, probably on the sub screen */
 void CopyTilemapRectangle(u8 *, s32, s32, u32, u32, void *, s32, s32);
 void SetControlVisibility(EditorPanel *, s32);
@@ -26,8 +26,8 @@ void HideEditorHintAfterTimeout(MicrogameEditor *editor) {
         editor->panelF7E8.time = 0;
         {
             struct Point { s32 x, y; } point;
-            point.x = target_0220b5e0[35].words[0];
-            point.y = target_0220b5e0[35].words[1] - 0x70;
+            point.x = gMicrogameEditorCallbacks[35].words[0];
+            point.y = gMicrogameEditorCallbacks[35].words[1] - 0x70;
             *(struct Point *)&editor->panelF7E8.onUpdate = point;
         }
     }

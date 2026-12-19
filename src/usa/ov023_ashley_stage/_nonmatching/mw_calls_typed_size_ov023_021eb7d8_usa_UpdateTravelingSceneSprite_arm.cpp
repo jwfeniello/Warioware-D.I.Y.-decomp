@@ -1,55 +1,48 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_UpdateBoss ov023_021eb7d8_usa_UpdateTravelingSceneSprite
-#define SetControlVisibility target_0200ea20
 #define FX_SinCosTable_ target_020ba9c0
-#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
-#define ApplySceneLayerStep_021ed69c target_021ed69c
-#define SetAnimationIfChanged target_0200aa6c
+#define SetControlVisibility target_0200ea20
+#define ShowAshleySceneryStep target_021ed7c4
+#define ShowAshleyFigureStep target_021ed69c
 #define LinearInterpolate target_0200c4b8
+#define SetAnimationIfChanged target_0200aa6c
 /* NAMES END */
-typedef unsigned char u8;
+#include "wwdiy/ashley_stage.h"
 
-extern "C" {
-extern u8 target_021ee1d4[];
-extern u8 target_021ee708[];
-extern short FX_SinCosTable_[][2];
-void ApplySceneLayerStep_021ed7c4(u8 *scene, int phase, u8 *steps, int count);
-void ApplySceneLayerStep_021ed69c(u8 *scene, int phase, u8 *steps, int count);
-void SetAnimationIfChanged(u8 *anim, int id);
-void SetControlVisibility(u8 *sprite, int visible);
-int LinearInterpolate(int t, int t0, int t1, int v0, int v1);
-}
+// The sine and cosine table of the SDK: 4096 pairs, 4.12 fixed point.
+extern "C" short FX_SinCosTable_[][2];
 
-#define S16(p, off) (*(short *)((p) + (off)))
-
-extern "C" void AshleyStage_UpdateBoss(u8 *scene, int time)
+// Every frame of the boss screen: the grey forest loops, a ghost floats
+// across from right to left on a sine wave (ticks 32-100), and after tick
+// 18 Red hides behind Ashley.
+extern "C" void AshleyStage_UpdateBoss(AshleyStage *stage, int time)
 {
-    int frame = time >> 12;
-    int phase;
+    int ticks = STAGE_TICKS(time);
+    int step;
 
-    phase = frame;
-    while (phase > 60)
-        phase -= 60;
-    ApplySceneLayerStep_021ed7c4(scene, phase, target_021ee1d4, 6);
+    step = ticks;
+    while (step > 60)
+        step -= 60;
+    ShowAshleySceneryStep(stage, step, gAshleyLoopScenery, ASHLEY_LOOP_SCENERY_STEPS);
 
-    phase = frame;
-    while (phase > 64)
-        phase -= 60;
-    ApplySceneLayerStep_021ed69c(scene, phase, target_021ee708, 13);
+    step = ticks;
+    while (step > 64)
+        step -= 60;
+    ShowAshleyFigureStep(stage, step, gAshleyIdleFigure, ASHLEY_IDLE_FIGURE_STEPS);
 
-    if (frame >= 32 && frame <= 100) {
-        int x = LinearInterpolate(frame, 32, 100, 272, -32);
-        int angle = frame << 10; angle %= 65536; const short *e = FX_SinCosTable_[angle >> 4];
-        SetControlVisibility(scene + 0x44314, 1);
-        S16(scene, 0x4432a) = ((e[0] * 256) >> 16) + 97;
-        S16(scene, 0x44328) = x;
+    if (ticks >= 32 && ticks <= 100) {
+        int x = LinearInterpolate(ticks, 32, 100, 272, -32);
+        int angle = ticks << 10; angle %= 65536; const short *wave = FX_SinCosTable_[angle >> 4];
+        SetControlVisibility(&stage->extras[0], 1);
+        stage->extras[0].y = ((wave[0] * 256) >> 16) + 97;
+        stage->extras[0].x = x;
     } else {
-        SetControlVisibility(scene + 0x44314, 0);
+        SetControlVisibility(&stage->extras[0], 0);
     }
 
-    if (frame > 18) {
-        S16(scene, 0x44ea8) = 209;
-        S16(scene, 0x44eaa) = 112;
-        SetAnimationIfChanged(scene + 0x44f5c, 13);
+    if (ticks > 18) {
+        stage->red.x = ASHLEY_RED_PEEK_X;
+        stage->red.y = ASHLEY_RED_PEEK_Y;
+        SetAnimationIfChanged(stage->red.image, ASHLEY_MAIN_RED_PEEK);
     }
 }

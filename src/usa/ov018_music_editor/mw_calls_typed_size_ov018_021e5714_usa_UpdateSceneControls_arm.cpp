@@ -8,7 +8,7 @@
 #define AnimatePromptTextFromTable target_02037cf8
 #define UpdatePlayheadSprites target_021eb160
 #define MuteSoundChannels target_021ebda8
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
@@ -32,7 +32,7 @@ void MuteSoundChannels(NoteEditor *);
  * picker's demo phrase is enabled again. */
 extern "C" void HandleNoteEditorPauseButton(NoteEditor *editor,
                                              MusicWidget *button) {
-  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)button, 1, 1, 2);
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)button, 1, 1, 2);
   AnimatePromptTextFromTable(editor, button, 1, 0);
   {
     MemberCallbackRecord callback = target_02207820[42];

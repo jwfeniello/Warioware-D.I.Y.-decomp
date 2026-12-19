@@ -3,13 +3,15 @@
 #define SetControlVisibility target_0200ea20
 #define CountRuleConditions target_0202dde8
 #define gSaveManagerHigh target_021cad24
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define gNoCallback target_020bfc00
 #define IsObjectRuleSlotUsed target_02030a34
 #define LoadEditorRowTilesNext target_021f7370
+#define DrawEditedRuleText target_021f1b0c
 #define ClampInt_021e93b8 target_021e93b8
 #define LoadEditorPanelTiles_Surface25C8 target_021f69e8
 #define LoadEditorListTilemap_021f7bf8 target_021f7bf8
-#define SetEditorListControlsVisibility target_02034430
+#define SetMicrogameObjectsVisible target_02034430
 #define PositionEditorPanel_02204164 target_02204164
 /* NAMES END */
 #include "generated/member_callback.h"
@@ -17,15 +19,15 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 int IsObjectRuleSlotUsed(u8 *game, int object, int rule);
 int CountRuleConditions(SavedRule *);  /* the rule's conditions */
-void LoadEditorRowTilesNext(MicrogameEditor *), target_021f1b0c(MicrogameEditor *, int, int rows, int),
+void LoadEditorRowTilesNext(MicrogameEditor *), DrawEditedRuleText(MicrogameEditor *, int, int rows, int),
     ClampInt_021e93b8(int *, int min, int max);
 void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *, int, int, int row, int rows),
     LoadEditorListTilemap_021f7bf8(MicrogameEditor *);
-void SetEditorListControlsVisibility(EditorDisplay *, int visible),
+void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
     SetControlVisibility(EditorPanel *, int visible),
     PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
 }
@@ -53,7 +55,7 @@ extern "C" void ShowRuleTextPage(MicrogameEditor *editor) {
   if (editor->state.current == EDITOR_OBJECT_RULE &&
       !IsObjectRuleSlotUsed(EDITED_GAME, editor->object, editor->rule))
     return;
-  target_021f1b0c(editor, editor->state.current == EDITOR_OBJECT_RULE ? 11 : 18, 21, 0);
+  DrawEditedRuleText(editor, editor->state.current == EDITOR_OBJECT_RULE ? 11 : 18, 21, 0);
   int row = 0;
   if (editor->state.current != EDITOR_OBJECT_RULE) {
     if (editor->editingCondition)
@@ -69,13 +71,13 @@ extern "C" void ShowRuleTextPage(MicrogameEditor *editor) {
   editor->panel11A38.originY = -row * 8;
   LoadEditorPanelTiles_Surface25C8(editor, 39, 1, row, LIST_ROWS);
   LoadEditorListTilemap_021f7bf8(editor);
-  SetEditorListControlsVisibility(&editor->ruleDisplay, 0);
+  SetMicrogameObjectsVisible(&editor->ruleDisplay, 0);
   SetControlVisibility(&editor->panelF370, 0);
   SetControlVisibility(&editor->panelF7E8, 0);
   SetControlVisibility(&editor->panelFE28, 0);
   SetControlVisibility(&editor->examplePanel, 0);
   SetControlVisibility(&editor->panel117F0, 1);
-  MemberCallbackRecord cb = target_0220b5e0[RULE_TEXT_UPDATE_CALLBACK];
+  MemberCallbackRecord cb = gMicrogameEditorCallbacks[RULE_TEXT_UPDATE_CALLBACK];
   cb.encodedThisAdjustment -= THIS_ADJUSTMENT;
   *(MemberCallbackRecord *)&editor->previewPanel.onUpdate = cb;
   PositionEditorPanel_02204164(editor, gNoCallback);

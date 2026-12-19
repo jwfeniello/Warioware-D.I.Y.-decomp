@@ -1,70 +1,68 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawModeTypeLabelPanel main_02040f98_usa_m2c_abi_sweep_sp2p4_byte_s
-#define SetKeyboardButtonsVisible main_02042388_usa_m2c_abi_sweep_sp2p4_natural_s
+#define DrawGameCase main_02040f98_usa_m2c_abi_sweep_sp2p4_byte_s
+#define ShowCaseLengthDigits main_02042388_usa_m2c_abi_sweep_sp2p4_natural_s
 #define SetControlVisibility target_0200ea20
+#define DrawCaseCommonParts target_02040e78
 #define FillCanvasRange target_01ff83b0
 #define QueueCanvasToVram target_01ff87cc
-#define DrawMenuSubPageEntry target_02040e78
 #define DrawAlignedSpriteLabel target_02041598
 #define SetCaseKind target_020422a8
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
+#include "wwdiy/menu_ui.h"
+#include "wwdiy/save.h"
 
-M2C_UNK FillCanvasRange();
-M2C_UNK QueueCanvasToVram();
-M2C_UNK SetControlVisibility();
-extern s32 DrawMenuSubPageEntry();
+int FillCanvasRange();
+int QueueCanvasToVram();
+int SetControlVisibility();
+extern int DrawCaseCommonParts();
 void DrawAlignedSpriteLabel();
 void SetCaseKind();
 
-void DrawModeTypeLabelPanel(void *arg0, void *arg1, s32 arg2, u8 arg3) {
-    M2C_UNK *temp_r0;
+/* Draws a game's package on the case: switches the case to the game layout
+ * if needed, draws what all kinds have (DrawCaseCommonParts) and the
+ * maker's name. With `unknown1C5` set the package is drawn with other
+ * tilemap rows and image110 is cleared and shown on it. */
+void DrawGameCase(CreationCase *box, CreationHeader *header, int chart, unsigned char unknown1C5) {
+    MenuSprite *sprite228;
 
-    if (arg1 != NULL) {
-        M2C_FIELD(arg0, u8 *, 0x1C5) = arg3;
-        if (M2C_FIELD(arg0, s32 *, 0x1C8) != 0) {
-            SetCaseKind(arg0, 0);
+    if (header != 0) {
+        box->unknown1C5 = unknown1C5;
+        if (box->kind != SAVE_KIND_GAME) {
+            SetCaseKind(box, SAVE_KIND_GAME);
         }
-        DrawMenuSubPageEntry(arg0, arg1, arg2);
-        if (M2C_FIELD(arg0, M2C_UNK **, 0x224) != NULL) {
-            M2C_FIELD(arg1, s8 *, 0x5A) = 0;
-            DrawAlignedSpriteLabel(arg0, M2C_FIELD(arg0, M2C_UNK **, 0x224), ((void *)arg1) + 0x48, 8, 2, 1, 0U, 0U, 0U, 0U);
+        DrawCaseCommonParts(box, header, chart);
+        if (box->caseAuthor != 0) {
+            header->author[sizeof(header->author) - 1] = 0;
+            DrawAlignedSpriteLabel(box, box->caseAuthor, header->author, 8, 2, 1, 0U, 0U, 0U, 0U);
         }
-        temp_r0 = M2C_FIELD(arg0, M2C_UNK **, 0x228);
-        if (temp_r0 != NULL) {
-            SetControlVisibility(temp_r0, 0);
+        sprite228 = box->sprite228;
+        if (sprite228 != 0) {
+            SetControlVisibility(sprite228, 0);
         }
-        if (M2C_FIELD(arg0, u8 *, 0x1C5) != 0) {
-            FillCanvasRange(((void *)arg0) + 0x110, 0, 1, M2C_FIELD(arg0, s32 *, 0x118));
-            QueueCanvasToVram(((void *)arg0) + 0x110, M2C_FIELD(arg0, s32 *, 0xD8), 0x5400);
+        if (box->unknown1C5 != 0) {
+            FillCanvasRange(&box->image110, 0, 1, box->image110.size);
+            QueueCanvasToVram(&box->image110, box->layer, 0x5400);
         }
     }
 }
 
-void SetKeyboardButtonsVisible(void *arg0, s32 arg1) {
-    M2C_UNK *temp_r0;
-    M2C_UNK var_r5;
-    s32 var_r4;
+/* Shows the three digits of a record's length on a record's case only. */
+void ShowCaseLengthDigits(CreationCase *box, int kind) {
+    MenuSprite *digit;
+    int visible;
+    int i;
 
-    if (arg1 == 1) {
-        var_r5 = 1;
+    if (kind == SAVE_KIND_RECORD) {
+        visible = 1;
     } else {
-        var_r5 = 0;
+        visible = 0;
     }
-    var_r4 = 0;
+    i = 0;
     do {
-        temp_r0 = M2C_FIELD((arg0 + (var_r4 * 4)), M2C_UNK **, 0x288);
-        if (temp_r0 != NULL) {
-            SetControlVisibility(temp_r0, var_r5);
+        digit = box->lengthDigits[i];
+        if (digit != 0) {
+            SetControlVisibility(digit, visible);
         }
-        var_r4 += 1;
-    } while (var_r4 < 3);
+        i += 1;
+    } while (i < 3);
 }
-

@@ -4,7 +4,7 @@
 #define gSaveWriteRecord target_021cb850
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectArtRate target_020310a4
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define RefreshEditorFrameButtons target_022042d4
 #define PlaySoundEffect target_02005ba4
 #define ResetEditorIdleTimer target_02039d3c
@@ -15,7 +15,7 @@ extern "C" {
 extern u8 *gSaveWriteRecord;  /* the game being edited (CurrentGame) */
 int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
     GetObjectArtFrameCount(u8 *game, int object, int art), GetObjectArtRate(u8 *game, int object, int art);
-void MoveSpriteToObjectPos(EditorControl *, EditorControl *, int, int),
+void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
     RefreshEditorFrameButtons(MicrogameEditor *, int), PlaySoundEffect(void *, int),
     ResetEditorIdleTimer(MicrogameEditor *);
 }
@@ -40,7 +40,7 @@ extern "C" void SelectEditorObjectAnimation(MicrogameEditor *editor, EditorContr
     return;
   editor->chosenArt = art;
   editor->artSpeed = GetObjectArtRate(*game, editor->object, art);
-  MoveSpriteToObjectPos(&editor->ART_CURSOR, button, 8, 4);
+  MoveDisplayObjectToObject(&editor->ART_CURSOR, button, 8, 4);
   editor->controlsFF00[2].inputFlags &= ~CONTROL_ENABLED;
   editor->controlsFF00[3].inputFlags &= ~CONTROL_ENABLED;
   RefreshEditorFrameButtons(editor, 0);

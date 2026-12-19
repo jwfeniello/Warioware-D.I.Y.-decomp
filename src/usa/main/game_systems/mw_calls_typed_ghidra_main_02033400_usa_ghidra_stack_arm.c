@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DeleteMicrogameDisplay main_02033400_usa_ghidra_stack
 #define DestroySoundHandle target_02005b70
@@ -10,14 +9,11 @@
 #define OperatorDelete_02002878 target_02002878
 /* NAMES END */
 #include "wwdiy/microgame_engine.h"
-typedef unsigned int u32;
-typedef int s32;
-typedef s32 M2C_UNK;
 
-extern M2C_UNK ** DestructPaletteResource();   /* destroys a palette resource */
-extern M2C_UNK ** DestructBitmapData();
-extern s32 DestroySoundHandle();
-extern s32 DestructWidgetParts_0203237c();
+extern int **DestructPaletteResource();   /* destroys a palette resource */
+extern int **DestructBitmapData();
+extern int DestroySoundHandle();
+extern int DestructWidgetParts_0203237c();
 extern u8 target_020c0ea0[];  /* the display's vtable */
 extern void FreeHeapLocked();
 extern void OperatorDelete_02002878();
@@ -28,13 +24,13 @@ extern void DestroyArray();
 #define NOTE_PLAYERS 4
 
 /* The deleting destructor of the main display (vtable slot 1): the same
- * as DestroyEditorSubResources, then frees the display itself. The tile
+ * as DestructMicrogameDisplay, then frees the display itself. The tile
  * buffer is passed to FreeHeapLocked in the register it is already in;
  * the declaration has no parameters, as in the retail call. */
 MicrogameDisplay * DeleteMicrogameDisplay(MicrogameDisplay *display)
 
 {
-  display->vtable = (void **)((u32)target_020c0ea0);
+  display->vtable = (void **)target_020c0ea0;
   if (display->objectTiles != 0) {
     FreeHeapLocked();
     display->objectTiles = 0;

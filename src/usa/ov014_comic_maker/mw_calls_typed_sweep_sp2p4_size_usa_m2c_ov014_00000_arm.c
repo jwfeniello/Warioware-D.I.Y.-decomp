@@ -1,7 +1,6 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetControlVisibility target_0200ea20
-#define MoveSpriteToObjectPos target_0200f144
+#define MoveDisplayObjectToObject target_0200f144
 #define ShowComicHomeTab target_021e18a8
 #define ChooseComicPanel target_021e1c78
 /* NAMES END */
@@ -9,7 +8,7 @@
 typedef int s32;
 
 void SetControlVisibility(void *control, s32 visible);
-void MoveSpriteToObjectPos(MenuSprite *sprite, MenuSprite *target, s32 frames, s32 easing);
+void MoveDisplayObjectToObject(MenuSprite *sprite, MenuSprite *target, s32 frames, s32 easing);
 void ShowComicHomeTab(ComicHome *home);
 void ChooseComicPanel(ComicHome *home, s32 panel);
 extern s32 gComicSelectedPanel;
@@ -31,7 +30,7 @@ void ov014_021e09d8_usa_m2c_sweep_sp2p4_byte_s(ComicHome *home) {
     gComicSelectedPanel = home->copySource;
     home->copySource = -1;
     home->base.control.flags &= ~SCENE_CONTROL_LOCKED;
-    MoveSpriteToObjectPos(&home->panelSprites[COMIC_CURSOR], &thumbnails[gComicSelectedPanel], 8, 4);
+    MoveDisplayObjectToObject(&home->panelSprites[COMIC_CURSOR], &thumbnails[gComicSelectedPanel], 8, 4);
     home->tabGroup.flags &= ~SCENE_CONTROL_LOCKED;
     SetControlVisibility(&home->panelButtonList, 1);
     SetControlVisibility(&home->copyList, 0);

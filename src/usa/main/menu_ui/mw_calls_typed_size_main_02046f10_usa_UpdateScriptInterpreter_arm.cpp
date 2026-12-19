@@ -4,7 +4,7 @@
 #define gTutorialScript target_021cc990
 #define TickDisplayContainer target_0200fef8
 #define AdvanceScriptCommand target_02034ec0
-#define UpdateScriptTouchInputAnimation target_0204cfe0
+#define FollowTouchPlaybackWithHand target_0204cfe0
 #define ExecuteScriptCommand target_0204700c
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
@@ -18,7 +18,7 @@ struct ScriptState {
 extern "C" {
 extern ScriptState gTutorialScript;
 void TickDisplayContainer(EventProc *), AdvanceScriptCommand(ScriptState *),
-    UpdateScriptTouchInputAnimation(EventProc *);
+    FollowTouchPlaybackWithHand(EventProc *);
 int IsTutorialScriptDone(ScriptState *), ExecuteScriptCommand(EventProc *, int);
 }
 
@@ -62,5 +62,5 @@ extern "C" void UpdateScriptInterpreter(EventProc *proc) {
     }
   } while (!proc->waiting);
   if (flags->touchInput)
-    UpdateScriptTouchInputAnimation(proc);
+    FollowTouchPlaybackWithHand(proc);
 }

@@ -13,7 +13,7 @@
 #define LoadTitlePalette target_021e1d7c
 #define LoadTitlePanelMainBg1 target_021e1130
 #define gTouchInput target_020c97d8
-#define SetSceneLayerParams target_02008ddc
+#define SetTilemapFormatAndSize target_02008ddc
 #define PlaySoundEffect target_02005ba4
 #define gRandom target_01ffe200
 #define gPalettes target_021a0a6c
@@ -44,9 +44,9 @@
 #define LayoutIntroScreen target_021e1b7c
 #define PlayMusicOnce target_02005f30
 #define GetInputStateByte811 target_020059e0
-#define GetInputStateByte810 target_020059d8
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define IsTouchDown target_020059d8
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define LoadObjCharFile target_0200aff0
 #define StartDisplayFade target_02012198
 /* NAMES END */
@@ -89,15 +89,15 @@ void SetControlVisibility(void *, int);
 void UpdateSpriteImageMatrix(void *);
 void SetAnimationIfChanged(void *, int);
 void SetSpriteAnimationIndex(void *, int);
-void SetSceneLayerParams(void *, int, int);
+void SetTilemapFormatAndSize(void *, int, int);
 void FillTilemapRange(void *, int);
 void LoadTileResourceAt(void *, int, void *);
 void PlaySoundEffect(void *, int);
 u16 *GetTouchPosition(void *);
 int GetInputStateByte811(void *);
-int GetInputStateByte810(void *);
-int GetSpriteShapeSizeIndex(int);
-void LoadSceneResourceDefault(void *, void *, int);
+int IsTouchDown(void *);
+int GetPaletteIndexForTarget(int);
+void LoadPaletteFile(void *, void *, int);
 void LoadObjCharFile(int, void *, int, int);
 void StartDisplayFade(void *, int, int, int, int);
 }
@@ -465,10 +465,10 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     G(0x13c) = 1;
     G(0x24) = 1;
     G(0x14c) = 1;
-    SetSceneLayerParams(target_021a0b20, 3, 0);
-    SetSceneLayerParams(gBgLayers, 3, 0);
-    SetSceneLayerParams(gSubBg1, 3, 0);
-    SetSceneLayerParams(gMainBg1, 3, 0);
+    SetTilemapFormatAndSize(target_021a0b20, 3, 0);
+    SetTilemapFormatAndSize(gBgLayers, 3, 0);
+    SetTilemapFormatAndSize(gSubBg1, 3, 0);
+    SetTilemapFormatAndSize(gMainBg1, 3, 0);
     CopyTilemapRectangle(target_021a0b20, 0x20, 0, 0x20, 0x18, P(0x295c), 0, 0);
     CopyTilemapRectangle(gBgLayers, 0x20, 0, 0x20, 0x18, P(0x295c), 0, 0x18);
     ScrollIntroScreenLayers(self);
@@ -524,8 +524,8 @@ extern "C" void UpdateTitleSequence(u8 *self) {
     G(0x138) = 0x12;
     G(0x24) = 2;
     G(0x14c) = 2;
-    SetSceneLayerParams(gSubBg1, 2, 0);
-    SetSceneLayerParams(gMainBg1, 2, 0);
+    SetTilemapFormatAndSize(gSubBg1, 2, 0);
+    SetTilemapFormatAndSize(gMainBg1, 2, 0);
     FillTilemapRange(gMainBg1, 0);
     FillTilemapRange(gSubBg1, 0);
     LoadTitlePanelMainBg1(self, 0x1a);
@@ -684,10 +684,10 @@ extern "C" void UpdateTitleSequence(u8 *self) {
           B(0x9834) = 0;
           B(0x9839) = 0;
         } else {
-          if (GetInputStateByte810(gTouchInput) == 0)
+          if (IsTouchDown(gTouchInput) == 0)
             break;
           B(0x982c) = 1;
-          LoadSceneResourceDefault(gPalettes + GetSpriteShapeSizeIndex(0x18) * 0xc,
+          LoadPaletteFile(gPalettes + GetPaletteIndexForTarget(0x18) * 0xc,
                           target_021e33ec, 0);
           LoadObjCharFile(0x10, target_021e33f8, 0, 1);
           a = GetTouchPosition(gTouchInput)[0];

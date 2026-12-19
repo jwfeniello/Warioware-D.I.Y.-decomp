@@ -4,9 +4,9 @@
 #define gKeyInput target_020c975c
 #define ShowNextShelfPage target_0203e838
 #define ShowPreviousShelfPage target_0203e670
-#define SetBgScrollFromWidgetC4 target_0200fba4
-#define CopyTilemapRowAtPosition target_0203fd00
-#define UpdateKeyboardPageArrows target_0203fe00
+#define ScrollMainBg2WithObject target_0200fba4
+#define ScrollShelfBackground target_0203fd00
+#define UpdateShelfPageArrows target_0203fe00
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
@@ -51,12 +51,12 @@ struct ShelfListBits21 {
 extern "C" {
 extern KeyInput gKeyInput;
 /* The strip's BG scroll from the widget at 0xC4 (SCENE_STEP_BG_SCROLL_C4). */
-void SetBgScrollFromWidgetC4(Shelf *shelf);
+void ScrollMainBg2WithObject(Shelf *shelf);
 void ShowNextShelfPage(Shelf *shelf, MenuSprite *arrow);
 void ShowPreviousShelfPage(Shelf *shelf, MenuSprite *arrow);
 void PressShelfPageTab(Shelf *shelf, MenuSprite *tab);
-void CopyTilemapRowAtPosition(Shelf *shelf);
-void UpdateKeyboardPageArrows(Shelf *shelf);
+void ScrollShelfBackground(Shelf *shelf);
+void UpdateShelfPageArrows(Shelf *shelf);
 }
 
 #define IS_TOUCHED(sprite) (((SpriteMethods *)(sprite))->IsTouched())
@@ -69,7 +69,7 @@ void UpdateKeyboardPageArrows(Shelf *shelf);
  * background and the arrows are updated. */
 extern "C" void UpdateShelfStrip(Shelf *shelf)
 {
-    SetBgScrollFromWidgetC4(shelf);
+    ScrollMainBg2WithObject(shelf);
     if (!((ShelfListBits21 *)&shelf->list.flags21)->keysLocked) {
         u32 keys = gKeyInput.valid != 0 ? gKeyInput.repeated : 0;
         s32 direction = 0;
@@ -107,6 +107,6 @@ extern "C" void UpdateShelfStrip(Shelf *shelf)
             shelf->hoverTimer++;
         }
     }
-    CopyTilemapRowAtPosition(shelf);
-    UpdateKeyboardPageArrows(shelf);
+    ScrollShelfBackground(shelf);
+    UpdateShelfPageArrows(shelf);
 }

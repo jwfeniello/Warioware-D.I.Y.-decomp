@@ -1,80 +1,70 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define DrawCaseRecordHeader main_02041068_usa_lines
+#define DrawRecordCase main_02041068_usa_lines
 #define _s32_div_f target_020b3f68_a2
 #define SetEntryAnimation target_02011960_a3
 #define DrawPackageNumber target_02041808_a4
+#define DrawCaseCommonParts target_02040e78_a3
 #define GetCaseShippedDay target_02042cfc_a2
 #define SetControlVisibility target_0200ea20_a2
-#define DrawMenuSubPageEntry target_02040e78_a3
 #define DrawAlignedSpriteLabel target_02041598_a10
-#define DrawDateTimeSprites target_020419f4_a5
+#define DrawCaseDate target_020419f4_a5
 #define SetCaseKind target_020422a8_a2
 /* NAMES END */
 #include "wwdiy/menu_ui.h"
-typedef unsigned int u32;
-typedef int s32;
+#include "wwdiy/save.h"
+
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-
-/* CreationHeader fields (not yet named in wwdiy/save.h): the title at 0x48,
- * cut at 0x5A, and a byte at 0xCE, the length in seconds, probably. */
-#define HEADER_TITLE 0x48
-#define HEADER_TITLE_END 0x5a
-#define HEADER_LENGTH 0xce
 
 extern u16 GetCaseShippedDay(void *, void *);
 /* The runtime's signed division: the quotient in the low word, the
  * remainder in the high word. */
-extern u64 _s32_div_f(s32, s32);
+extern unsigned long long _s32_div_f(int, int);
 /* A value per kind passed to DrawPackageNumber. */
-extern s8 target_020b8038[];
-extern void SetControlVisibility(void *, s32);
-extern void SetEntryAnimation(void *, s32, s32);
-extern void DrawMenuSubPageEntry(void *, void *, s32);
-extern void DrawAlignedSpriteLabel(void *, M2C_UNK *, M2C_UNK *, s32, s32, u8, u8, u8, u8, u8);
-extern void DrawPackageNumber(void *, u32, s8, void *);
-extern void DrawDateTimeSprites(void *, void *, s32, u8, u8);
-extern void SetCaseKind(void *, s32);
+extern signed char target_020b8038[];
+extern void SetControlVisibility(void *, int);
+extern void SetEntryAnimation(void *, int, int);
+extern void DrawCaseCommonParts(void *, void *, int);
+extern void DrawAlignedSpriteLabel(void *, int *, int *, int, int, u8, u8, u8, u8, u8);
+extern void DrawPackageNumber(void *, unsigned int, signed char, void *);
+extern void DrawCaseDate(void *, void *, int, u8, u8);
+extern void SetCaseKind(void *, int);
 
 /* Draws a record's header on the case: switches the case to the record
- * layout if needed, draws the title on titleLabel, hides sprite228, draws
- * the letter and number sprites, and shows the length (header byte 0xCE,
- * probably seconds) as minutes and two digits of seconds on lengthDigits.
+ * layout if needed, draws what all kinds have (DrawCaseCommonParts), the
+ * maker's name on caseAuthor, the package number and the day, hides
+ * sprite228, and shows the length as minutes and two digits of seconds on
+ * lengthDigits. `chart` goes to CreationCase.dateSource.
  * The divisions keep the retail calls to the runtime (quotient and
  * remainder in one result); plain / and % compile differently. */
-void DrawCaseRecordHeader(CreationCase *box, u8 *header, int arg2)
-
+void DrawRecordCase(CreationCase *box, CreationHeader *header, int chart)
 {
   u8 length;
-  u16 textId;
+  u16 day;
   MenuSprite *digit;
-  u64 minutes;
+  unsigned long long minutes;
   int seconds;
-  u64 result;
+  unsigned long long result;
 
-  if (header != (u8 *)0x0) {
+  if (header != 0) {
     box->unknown1C5 = 0;
-    if (box->kind != 1) {
-      SetCaseKind(box,1);
+    if (box->kind != SAVE_KIND_RECORD) {
+      SetCaseKind(box,SAVE_KIND_RECORD);
     }
-    DrawMenuSubPageEntry(box,header,arg2);
-    if (box->titleLabel != 0) {
-      header[HEADER_TITLE_END] = 0;
-      DrawAlignedSpriteLabel(box,(int *)box->titleLabel,(int *)(header + HEADER_TITLE),8,2,14,1,1,0,0);
+    DrawCaseCommonParts(box,header,chart);
+    if (box->caseAuthor != 0) {
+      header->author[SAVE_NAME_BYTES - 1] = 0;
+      DrawAlignedSpriteLabel(box,(int *)box->caseAuthor,(int *)header->author,8,2,14,1,1,0,0);
     }
     if (box->sprite228 != 0) {
       SetControlVisibility(box->sprite228,0);
     }
     DrawPackageNumber(box,6,target_020b8038[box->kind],header);
-    textId = GetCaseShippedDay(box,header);
-    DrawDateTimeSprites(box,box->letterSprites,(u32)textId,1,1);
-    length = header[HEADER_LENGTH];
-    minutes = _s32_div_f((u32)length,60);
-    result = _s32_div_f((u32)length,60);
+    day = GetCaseShippedDay(box,header);
+    DrawCaseDate(box,box->caseDateDigits,(unsigned int)day,1,1);
+    length = header->length;
+    minutes = _s32_div_f((unsigned int)length,60);
+    result = _s32_div_f((unsigned int)length,60);
     seconds = (int)(result >> 0x20);
     digit = box->lengthDigits[0];
     if (digit != 0) {

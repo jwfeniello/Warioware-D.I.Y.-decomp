@@ -1,40 +1,32 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_OnGameOver ov021_021eb490_usa_m2c_sweep_sp2p4_natural_o2p
 #define SetControlVisibility target_0200ea20
-#define gScreens target_020c94f4
 #define PlaySoundIfEnabled target_02005b84
-#define SetupAffineSceneControls target_021ecd9c
+#define MonaStage_SlideBannerIn target_021ecd9c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/mona_stage.h"
 
-M2C_UNK PlaySoundIfEnabled();
-M2C_UNK SetControlVisibility();
-extern M2C_UNK gScreens;
-void SetupAffineSceneControls();
+void PlaySoundIfEnabled();
+void SetControlVisibility();
+void MonaStage_SlideBannerIn();
 
-void MonaStage_OnGameOver(void *arg0) {
-    s32 var_r8;
+/* Hook onGameOver: slides the "GAME OVER" banner in over the dark
+ * corridor. */
+void MonaStage_OnGameOver(MonaStage *stage) {
+    int i;
 
-    M2C_FIELD(&gScreens, s32 *, 0x64) = 0;
-    M2C_FIELD(&gScreens, s32 *, 0x68) = 1;
-    M2C_FIELD(&gScreens, s32 *, 0x6C) = 2;
-    M2C_FIELD(arg0, u16 *, 0x44C7C) = (u16) ((M2C_FIELD(arg0, u16 *, 0x44C7C) & ~0xC00) | 0x400);
-    SetupAffineSceneControls(arg0, 4);
-    PlaySoundIfEnabled(arg0 + 0x411C8, 0x1C1);
-    var_r8 = 0;
-    M2C_FIELD(arg0, s8 *, 0x4619D) = 0;
+    gStageDisplay.main.priority[0] = 0;
+    gStageDisplay.main.priority[1] = 1;
+    gStageDisplay.main.priority[2] = 2;
+    stage->corridorEnd.image.attributes = (unsigned short)((stage->corridorEnd.image.attributes & ~STAGE_SPRITE_PRIORITY_MASK) | STAGE_SPRITE_PRIORITY(1));
+    MonaStage_SlideBannerIn(stage, MONA_SEQUENCE_GAME_OVER);
+    PlaySoundIfEnabled(stage->play.music, MONA_MUSIC_GAME_OVER);
+    i = 0;
+    stage->leftTemple = 0;
     do {
-        SetControlVisibility((var_r8 * 0x170) + (s32) (arg0 + 0x43138), 0);
-        var_r8 += 1;
-    } while (var_r8 < 3);
-    SetControlVisibility((s32) (arg0 + 0x44B18), 0);
-    SetControlVisibility((s32) (arg0 + 0x2704), 1);
+        SetControlVisibility(&stage->scoreDigits[i], 0);
+        i += 1;
+    } while (i < MONA_SCORE_DIGITS);
+    SetControlVisibility(&stage->corridorEnd, 0);
+    SetControlVisibility(&stage->play.stepList, 1);
 }
-

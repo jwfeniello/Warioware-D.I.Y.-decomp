@@ -2,11 +2,11 @@
 #define OpenSoundSettings ov006_021dfbfc_usa_OpenProfileSettings
 #define SetControlVisibility target_0200ea20
 #define LoadScreenTilemap target_02009380
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define gScreens target_020c94f4
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define SetSpriteAnimationIndex target_0200aa2c
-#define SetControlOffsetY target_0200f53c
+#define SetSlideOutDown target_0200f53c
 #define StartDisplayFade target_02012198
 #define gNoCallback target_020bfc00
 #define SetProfileControlsVisibility target_021e0dd8
@@ -16,12 +16,12 @@
 #include "wwdiy/factory_settings.h"
 typedef unsigned char u8;
 extern "C" {
-void LoadTwoResources(u8 *);
+void SetRomDirectory(u8 *);
 void LoadScreenTilemap(BgLayer *, u8 *, int, int);
 void SetSpriteAnimationIndex(void *, short);
-void SeekControlAnimationToEnd(void *);
+void JumpObjectMotionToEnd(void *);
 int SetControlVisibility(void *, int);
-void SetControlOffsetY(void *, int);
+void SetSlideOutDown(void *, int);
 void StartDisplayFade(void *, int, int, int, int);
 extern SceneCallback gNoCallback;
 void SetProfileControlsVisibility(FactoryScene *);
@@ -39,7 +39,7 @@ extern u8 target_021e216c[];
  * mode and fades in. */
 extern "C" void OpenSoundSettings(FactoryScene *scene) {
 
-  LoadTwoResources(target_021e2064);
+  SetRomDirectory(target_021e2064);
   gScreens[SCREEN_SUB].layers = (gScreens[SCREEN_SUB].layers & ~FACTORY_LAYER_BG1) | (SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2);
   gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG0 | SCREEN_LAYER_BG3;
   LoadScreenTilemap(&gSubBg0, target_021e212c, 0, 0);
@@ -65,10 +65,10 @@ extern "C" void OpenSoundSettings(FactoryScene *scene) {
     confirm.adjust -= SCENE_CALLBACK_ADJUST;
     scene->buttons[FACTORY_BUTTON_OK].press = confirm;
   }
-  SetControlOffsetY(&scene->buttons[FACTORY_BUTTON_OK], FACTORY_BUTTON_OK_Y);
+  SetSlideOutDown(&scene->buttons[FACTORY_BUTTON_OK], FACTORY_BUTTON_OK_Y);
   SelectSoundMode(scene, scene->soundMode);
-  SeekControlAnimationToEnd(&scene->soundOptions[2]);
-  SeekControlAnimationToEnd(&scene->buttons[FACTORY_BUTTON_OK]);
+  JumpObjectMotionToEnd(&scene->soundOptions[2]);
+  JumpObjectMotionToEnd(&scene->buttons[FACTORY_BUTTON_OK]);
   StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
   scene->fade.done = gNoCallback;
 }

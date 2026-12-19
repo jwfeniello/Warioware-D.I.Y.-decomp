@@ -77,7 +77,7 @@ extern int gMakerMaticLabel;
 #define MAKERMATIC_LABEL_RECORD 3
 #define MAKERMATIC_LABEL_COMIC 5
 
-/* The save group the slots are loaded from (LoadSaveRecordToBuffer(...,
+/* The save group the slots are loaded from (LoadWholeCreation(...,
  * kind, MAKERMATIC_SAVE_GROUP, slot)). */
 #define MAKERMATIC_SAVE_GROUP 10
 #define MAKERMATIC_SLOTS 2
@@ -116,8 +116,8 @@ extern int gMakerMaticLabel;
 #define MAKERMATIC_HELP_BANK 4
 
 /* Music, on data_020ca010 (probably the menu music player, as in
- * wwdiy/record_home.h): CheckFileExistsWhenIdle(player, file) and, when
- * IsStorageFlag2Clear (probably "music on", SaveRecord.flags bit 1 clear),
+ * wwdiy/record_home.h): LoadScreenSoundGroup(player, file) and, when
+ * IsSaveFlag2Clear (probably "music on", SaveRecord.flags bit 1 clear),
  * PlayMusicOnce(player, sequence). The slot screen has one per kind. */
 #define MAKERMATIC_MUSIC_CATEGORY_FILE 0x15
 #define MAKERMATIC_MUSIC_CATEGORY 0x150
@@ -275,7 +275,7 @@ enum MakerMaticCategorySprite {
     MAKERMATIC_CATEGORY_COMIC = 2,
     MAKERMATIC_CATEGORY_CURSOR = 3,    /* moved to the chosen category */
     MAKERMATIC_CATEGORY_DECOR = 4,     /* 4-7: animated with motions at setup (meaning unknown) */
-    /* 8: the music switch: its animation is the music setting (IsStorageFlag2Clear);
+    /* 8: the music switch: its animation is the music setting (IsSaveFlag2Clear);
      * probably pressed into func_ov008_021e0238, which flips SaveRecord.flags bit 2. */
     MAKERMATIC_CATEGORY_MUSIC = 8,
     MAKERMATIC_CATEGORY_9 = 9,         /* at (224, 177), animation 35 */
@@ -332,7 +332,7 @@ enum MakerMaticSlotSprite {
 #define MAKERMATIC_SLOT_ANIMATIONS 6       /* per kind */
 #define MAKERMATIC_SLOT_ANIM_EMPTY 1
 #define MAKERMATIC_SLOT_ANIM_COPY_SOURCE 2
-#define MAKERMATIC_TITLE_BOUNCE 3          /* PushControlAnimationKeyframe on the chosen title */
+#define MAKERMATIC_TITLE_BOUNCE 3          /* SetMotionHop on the chosen title */
 
 /* lengthSprites (table data_ov008_021e5b64): the length choice. */
 enum MakerMaticLengthSprite {
@@ -373,8 +373,8 @@ enum MakerMaticLengthSprite {
 /* ---- The scene ------------------------------------------------------------- */
 typedef struct MakerMatic {
     SceneBase base;
-    /* 0x024C8 the creations in slots A and B (LoadSaveRecordToBuffer, group
-     * MAKERMATIC_SAVE_GROUP); a slot is empty when IsValidArchiveHeader
+    /* 0x024C8 the creations in slots A and B (LoadWholeCreation, group
+     * MAKERMATIC_SAVE_GROUP); a slot is empty when IsCreationHeaderValid
      * fails. Each starts with a CreationHeader (wwdiy/save.h). */
     unsigned char slotData[MAKERMATIC_SLOTS][MAKERMATIC_SLOT_SIZE];
     SceneSpriteSet spriteFiles;    /* 0x224C8 Studio.NCER and Studio.NANR */
@@ -382,7 +382,7 @@ typedef struct MakerMatic {
      * (DrawMicrogameThumbnail; games only). */
     CanvasSurface thumbnails[MAKERMATIC_SLOTS];
     /* 0x22528 MBaseBWindow0.NCGR: the image the screen's question is drawn
-     * into (DrawEditorPromptBackground: "Which game?" and the like). */
+     * into (DrawPromptTextLayer: "Which game?" and the like). */
     CanvasSurface messageImage;
     CanvasSurface comicPanels[MAKERMATIC_COMIC_PANELS]; /* 0x22550 12 x 8 tiles each */
     /* 0x225F0 tilemaps (ConstructTilemap, ReleaseTileBuffer): the
@@ -438,7 +438,7 @@ typedef struct MakerMatic {
 MAKERMATIC_FIELD(MakerMatic, slotData, 0x024C8);
 MAKERMATIC_FIELD(MakerMatic, slotData[1], 0x124C8);
 MAKERMATIC_FIELD(MakerMatic, spriteFiles, 0x224C8);
-MAKERMATIC_FIELD(MakerMatic, spriteFiles.palette, 0x224D0);
+MAKERMATIC_FIELD(MakerMatic, spriteFiles.cells, 0x224D0);
 MAKERMATIC_FIELD(MakerMatic, thumbnails, 0x224D8);
 MAKERMATIC_FIELD(MakerMatic, messageImage, 0x22528);
 MAKERMATIC_FIELD(MakerMatic, comicPanels, 0x22550);

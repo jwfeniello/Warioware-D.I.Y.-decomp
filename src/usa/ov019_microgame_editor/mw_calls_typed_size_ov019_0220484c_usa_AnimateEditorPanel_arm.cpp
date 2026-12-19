@@ -1,18 +1,19 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AnimateEditorPanel ov019_0220484c_usa_AnimateEditorPanel
 #define PushShownMotionKeyframe target_0200d75c
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define LoadEditorPanelTiles_Surface25A0 target_021f697c
 #define LoadEditorPanelTilemap_021f7c94 target_021f7c94
-#define SnapWidgetToAbsolutePosition target_0200ef04
+#define MovePositionIntoMotion target_0200ef04
 /* NAMES END */
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int row, int rows);
 void LoadEditorPanelTilemap_021f7c94(MicrogameEditor *);
-void SnapWidgetToAbsolutePosition(EditorPanel *);
+void MovePositionIntoMotion(EditorPanel *);
 /* Adds a key frame to a motion record: at frame `time` the control is at
  * (x, y). The last argument is probably the easing. */
 void PushShownMotionKeyframe(unsigned char *motion, int time, int, int x, int y, int);
@@ -30,7 +31,7 @@ extern "C" void AnimateEditorPanel(MicrogameEditor *editor) {
   LoadEditorPanelTiles_Surface25A0(editor, 23, 1, editor->listScroll + 11, 21);
   LoadEditorPanelTilemap_021f7c94(editor);
   editor->previewPanel.inputFlags &= ~CONTROL_ENABLED;
-  SnapWidgetToAbsolutePosition(&editor->previewPanel);
+  MovePositionIntoMotion(&editor->previewPanel);
   short y = editor->previewPanel.originY;
   PushShownMotionKeyframe(editor->previewPanel.animation, 0, -1, editor->previewPanel.originX, y, 4);
   PushShownMotionKeyframe(editor->previewPanel.animation, 8, -1, -12, y, 4);
@@ -38,8 +39,8 @@ extern "C" void AnimateEditorPanel(MicrogameEditor *editor) {
   PushShownMotionKeyframe(editor->previewPanel.animation, 28, -1, -12, 56, 0);
   {
     MemberCallbackRecord p = {
-        target_0220b5e0[PANEL_LOWERED_CALLBACK].functionAddress,
-        target_0220b5e0[PANEL_LOWERED_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
+        gMicrogameEditorCallbacks[PANEL_LOWERED_CALLBACK].functionAddress,
+        gMicrogameEditorCallbacks[PANEL_LOWERED_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
     *(MemberCallbackRecord *)&editor->previewPanel.onFinish = p;
   }
   editor->pad2B854 = !(u8)editor->pad2B854;

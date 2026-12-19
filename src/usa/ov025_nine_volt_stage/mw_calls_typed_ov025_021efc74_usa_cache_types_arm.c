@@ -1,32 +1,25 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define UpdateScrollOffsetFromWidgetY ov025_021efc74_usa_cache_types
+#define PushNineVoltBlock ov025_021efc74_usa_cache_types
 #define GetAbsoluteY target_0200eeec
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/nine_volt_stage.h"
 
-struct Data_GetAbsoluteY_arg0 {
-    u8 padding_0[22];
-    s16 field_16;
-    u8 padding_18[34];
-    s16 field_3a;
-};
-s16 GetAbsoluteY(struct Data_GetAbsoluteY_arg0 *);
+short GetAbsoluteY(StageSprite *sprite);
 
-void UpdateScrollOffsetFromWidgetY(void *arg0) {
-    void *var_r0;
-    int var_r1;
+/* Keeps the block on 9-Volt's head: it hangs at y 64 until a jump brings him
+ * up to y 104, then it is pushed up with him, 40 pixels above. */
+void PushNineVoltBlock(NineVoltStage *stage) {
+    /* stage->block.y, with the address split the way the original code
+     * computes it. */
+    unsigned char *page;
+    int y;
 
-    if ((s32) GetAbsoluteY(arg0 + 0x42ECC) > 0x68) {
-        var_r0 = arg0 + 0x43000;
-        var_r1 = 0x40;
+    if ((int)GetAbsoluteY(&stage->nineVolt) > 104) {
+        page = (unsigned char *)stage + 0x43000;
+        y = 64;
     } else {
-        var_r1 = GetAbsoluteY(arg0 + 0x42ECC) - 0x28;
-        var_r0 = arg0 + 0x43000;
+        y = GetAbsoluteY(&stage->nineVolt) - 40;
+        page = (unsigned char *)stage + 0x43000;
     }
-    M2C_FIELD(var_r0, s16 *, 0x52) = var_r1;
+    *(short *)(page + 0x52) = y;
 }

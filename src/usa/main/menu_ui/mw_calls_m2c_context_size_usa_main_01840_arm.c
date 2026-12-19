@@ -1,17 +1,13 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetDefaultTextPosition main_02042454_usa_context
+#define PlaceCaseSprite228 main_02042454_usa_context
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/menu_ui.h"
 
-void SetDefaultTextPosition(void *arg0, s32 arg1) {
-    if (arg1 != 0) {
-        M2C_FIELD(arg1, s16 *, 0x14) = 0x34;
-        M2C_FIELD(arg1, s16 *, 0x16) = 0xC;
+/* Places a sprite at (52, 12) on the case, for every kind the same:
+ * probably sprite228. */
+void PlaceCaseSprite228(CreationCase *box, int sprite) {
+    if (sprite != 0) {
+        ((MenuSprite *)sprite)->x = 52;
+        ((MenuSprite *)sprite)->y = 12;
     }
 }
-

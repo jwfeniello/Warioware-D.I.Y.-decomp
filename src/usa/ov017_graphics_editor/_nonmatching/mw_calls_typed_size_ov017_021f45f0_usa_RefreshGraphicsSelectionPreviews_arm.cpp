@@ -14,15 +14,15 @@
 #define GetObjectArtName target_02031018
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
-#define InitFramePreviewCanvas target_02035d60
+#define InitObjectFrameCanvas target_02035d60
 #define ReadPackedTileRegion target_01ff8ab0
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
-#define FlushCopyGraphicsTiles target_020086d8
+#define CopyToVram target_020086d8
 #define GetMessageString target_0200c3cc
 #define GetSpriteTileNumber target_0200aa84
 #define DrawSpriteText_020376c4 target_020376c4
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -48,18 +48,18 @@ u8 *GetObjectFrameTiles_02031498(u8 *ctx, int a, int b, int c);
 int GetObjectArtName(u8 *ctx, int a, int b);
 void ConstructImageBuffer(Preview *p);
 void DestructImageBuffer(Preview *p);
-void InitFramePreviewCanvas(Preview *p, int type);
+void InitObjectFrameCanvas(Preview *p, int type);
 void ReadPackedTileRegion(u8 *src, u8 *dst);
 void WritePackedTileRegion(Preview *p, u8 *data);
 u8 *AllocWithFlags(int a, int b);
 void FreeHeapLocked(u8 *p);
-void FlushCopyGraphicsTiles(int a, u8 *data, u32 offset, u32 size);
+void CopyToVram(int a, u8 *data, u32 offset, u32 size);
 int GetMessageString(u8 *p, int a);
 void SetEntryAnimation(u8 *obj, int a, int b);
 void SetSpriteAnimationIndex(u8 *obj, int v);
 int GetSpriteTileNumber(u8 *obj);
 void DrawSpriteText_020376c4(u8 *obj, int res, int a);
-void MoveControlToControl(u8 *obj, u8 *target);
+void PlaceDisplayObjectAt(u8 *obj, u8 *target);
 }
 
 #define FLD(p, off, T) (*(T *)((u8 *)(p) + (off)))
@@ -73,7 +73,7 @@ extern "C" void RefreshGraphicsSelectionPreviews(u8 *self)
     int i, f;
 
     ConstructImageBuffer(&preview);
-    InitFramePreviewCanvas(&preview, type);
+    InitObjectFrameCanvas(&preview, type);
     for (i = 0; i < 4; i++) {
         int count = GetObjectArtFrameCount(gSaveWriteRecord, gGraphicsEditObject, i);
         u8 *btns = self + 0x14af0;
@@ -97,7 +97,7 @@ extern "C" void RefreshGraphicsSelectionPreviews(u8 *self)
             } else {
                 WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(gSaveWriteRecord, gGraphicsEditObject, i, 0));
             }
-            FlushCopyGraphicsTiles(0x18, preview.data, tile << 7, preview.size);
+            CopyToVram(0x18, preview.data, tile << 7, preview.size);
         } else {
             SetSpriteAnimationIndex(icon + 0xc8, (short)(type + 0x193));
         }
@@ -106,7 +106,7 @@ extern "C" void RefreshGraphicsSelectionPreviews(u8 *self)
                                    : GetMessageString(gMessageBank, 0x24),
                         1);
     }
-    MoveControlToControl(self + 0x178f0, BTN(SEL + 20));
+    PlaceDisplayObjectAt(self + 0x178f0, BTN(SEL + 20));
     SetEntryAnimation(self + 0x178f0, 0, 0);
     DestructImageBuffer(&preview);
 }

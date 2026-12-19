@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define WriteChecksummedSaveBlock main_0202c45c_usa_typed
 #define WriteBackupData target_020071f8

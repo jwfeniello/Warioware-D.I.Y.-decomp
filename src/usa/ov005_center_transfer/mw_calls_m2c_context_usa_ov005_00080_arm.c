@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetFlagAndRefresh_021e5b18 ov005_021e5b18_usa_context
 #define CloseTransferPromptAndTransition target_021e5c08

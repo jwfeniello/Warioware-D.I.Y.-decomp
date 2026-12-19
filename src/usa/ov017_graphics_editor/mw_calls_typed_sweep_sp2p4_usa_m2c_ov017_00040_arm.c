@@ -1,10 +1,9 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ApplyCanvasSelectionButton ov017_021e9994_usa_m2c_sweep_sp2p4_byte
 #define ActivateGraphicsSelectionButton ov017_021e9a34_usa_m2c_sweep_sp2p4_byte
 #define RestoreGraphicsSelectionButton ov017_021e9ab0_usa_m2c_sweep_sp2p4_byte
 #define StartWidgetMotionAnimated target_0200f954
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define ApplyGraphicsSelection target_021f1dd4
 #define RestoreGraphicsSelectionLayers target_021f1f6c
 #define PlaySoundOnce target_02005bbc
@@ -19,7 +18,7 @@ typedef signed char s8;
 
 void PlaySoundOnce(GraphicsSound *, s32); /* plays a sound unless one is playing */
 void StartWidgetMotionAnimated(GraphicsWidget *);
-void ActivateButtonAndPlaySound(GraphicsEditor *, s32, u32, s32, s32);
+void ShowButtonStateAndPlaySound(GraphicsEditor *, s32, u32, s32, s32);
 void ClearGraphicsSelection(GraphicsEditor *);
 void CommitCanvasRectFill(GraphicsEditor *);
 void ApplyGraphicsSelection(GraphicsEditor *);
@@ -35,7 +34,7 @@ void RestoreGraphicsSelectionLayers(GraphicsEditor *);
 void ApplyCanvasSelectionButton(GraphicsEditor *editor, s32 button) {
     s32 index;
 
-    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
     editor->canvasChanged = 1;
     CommitCanvasRectFill(editor);
     ClearGraphicsSelection(editor);
@@ -54,7 +53,7 @@ void ApplyCanvasSelectionButton(GraphicsEditor *editor, s32 button) {
 void ActivateGraphicsSelectionButton(GraphicsEditor *editor, s32 button) {
     s32 index;
 
-    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
     ApplyGraphicsSelection(editor);
     StartWidgetMotionAnimated(&editor->buttons[9]);
     editor->buttons[9].active = 0;
@@ -71,7 +70,7 @@ void ActivateGraphicsSelectionButton(GraphicsEditor *editor, s32 button) {
 void RestoreGraphicsSelectionButton(GraphicsEditor *editor, s32 button) {
     s32 index;
 
-    ActivateButtonAndPlaySound(editor, button, 0U, 1, 0);
+    ShowButtonStateAndPlaySound(editor, button, 0U, 1, 0);
     RestoreGraphicsSelectionLayers(editor);
     StartWidgetMotionAnimated(&editor->buttons[10]);
     editor->buttons[10].active = 0;

@@ -1,5 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InvokeCallbackAndRefreshChild ov018_021f9494_usa_member_update
+#define gTypeInfoCDisplayObject target_020c0544
+#define gTypeInfoIMenuBase target_020c165c
 #define DynamicCast target_020b6384
 #define CancelPromptWindow target_020387d4
 /* NAMES END */
@@ -16,7 +18,7 @@ typedef void (Receiver::*Callback)(void *);
     if (obj && (*(Callback *)&(panel)->field))                                 \
       (obj->*(*(Callback *)&(panel)->field))(panel);                           \
   }
-extern "C" u8 target_020c0544[], target_020c165c[];
+extern "C" u8 gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[];
 extern "C" void *DynamicCast(void *, void *, void *, int);
 extern "C" void CancelPromptWindow(void *);
 
@@ -26,7 +28,7 @@ extern "C" void InvokeCallbackAndRefreshChild(SongGeneratorPanel *panel) {
   CALL_PANEL_CALLBACK(panel, callback34F4)
   void *p = panel->parent;
   if (p)
-    p = DynamicCast(p, target_020c0544, target_020c165c, -1);
+    p = DynamicCast(p, gTypeInfoCDisplayObject, gTypeInfoIMenuBase, -1);
   if (p)
     CancelPromptWindow(p);
 }

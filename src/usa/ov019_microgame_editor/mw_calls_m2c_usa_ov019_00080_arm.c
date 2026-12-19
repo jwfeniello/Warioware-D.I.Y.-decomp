@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetEditorScrollFromControlOffset ov019_021e9f94_usa_m2c
 #define SetEditorScrollToControlWithRowOffset ov019_021eb220_usa_m2c
@@ -10,7 +9,6 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
 

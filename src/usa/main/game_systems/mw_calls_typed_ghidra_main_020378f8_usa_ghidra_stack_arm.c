@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdatePromptPaletteCycle main_020378f8_usa_ghidra_stack
 #define gPromptCycleColors target_020b7ef0

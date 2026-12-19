@@ -7,8 +7,8 @@
 #define SndPlayerSetTrackPan target_0208c3d0
 #define NNS_SndPlayerSetTempoRatio target_0208c3f0
 #define NNS_SndPlayerSetTrackPitch target_0208c3b0
-#define ShiftLeft6 target_020346b8
-#define GetTempoScaledValue target_02034698
+#define GetTrackPitch target_020346b8
+#define GetTempoRatioForPitch target_02034698
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
@@ -22,7 +22,7 @@ extern signed char gShopPanByIndex[];
 void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
     SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
     NNS_SndPlayerSetTrackPitch(u8 *, int, int);
-int ShiftLeft6(int, int), GetTempoScaledValue(int, int);
+int GetTrackPitch(int, int), GetTempoRatioForPitch(int, int);
 }
 
 #define ALL_TRACKS 0xFFFF                /* track mask of the sound calls */
@@ -46,8 +46,8 @@ extern "C" void PlayPreviewNote(ShopScene *scene, u8 *song, u8 *pattern, int pla
   SndPlayerSetTrackPan(handle, ALL_TRACKS, gShopPanByIndex[pan]);
   int tempo = song[1];
   int bpm = tempo == -1 ? 120 : 60 + 10 * tempo;
-  int pitch = ShiftLeft6(bpm, 0);
-  int scale = GetTempoScaledValue(bpm, 0);
+  int pitch = GetTrackPitch(bpm, 0);
+  int scale = GetTempoRatioForPitch(bpm, 0);
   NNS_SndPlayerSetTempoRatio(scene->musicSounds[track], scale);
   NNS_SndPlayerSetTrackPitch(scene->musicSounds[track], ALL_TRACKS, pitch);
 }

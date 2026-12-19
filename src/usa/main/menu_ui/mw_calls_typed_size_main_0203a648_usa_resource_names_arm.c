@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PickRandomComicTitle main_0203a648_usa_resource_names
 #define gMessageBank target_021a2760

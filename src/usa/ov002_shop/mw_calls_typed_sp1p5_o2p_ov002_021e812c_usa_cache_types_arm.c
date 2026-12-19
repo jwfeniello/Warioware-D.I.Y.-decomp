@@ -1,18 +1,17 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenSalesRanking ov002_021e812c_usa_cache_types
 #define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define LoadRankingNames target_021eb9d4
-#define SortMenuEntriesByScore target_021eb5e4
+#define RankShopSales target_021eb5e4
 #define gMessageBank target_021a2760
 #define IsTutorialScriptDone target_02034e88
 #define GetMessageString target_0200c3cc
-#define SeekControlAnimationToEnd target_0200e360
+#define JumpObjectMotionToEnd target_0200e360
 #define ClearMotion target_0200d814
 #define SetMotionReverse target_0200ee2c
 #define SetEntryAnimation target_02011960
-#define LoadMenuBackgroundResources target_02040bd0
+#define LoadCaseCharacters target_02040bd0
 #define SetCaseKind target_020422a8
 #define SetMessageWindowText target_02043ae4
 #define SetMenuPanelControlsVisibility target_021e751c
@@ -33,20 +32,20 @@ extern s32 gShopSlot;
 s32 IsTutorialScriptDone(void *);
 s32 LoadRankingNames(ShopScene *);
 s8 *GetMessageString(u8 *, s32);
-void SeekControlAnimationToEnd(void *);
+void JumpObjectMotionToEnd(void *);
 void ClearMotion(void *);
 void SetControlVisibility(void *, s32);
 void SetMotionReverse(void *, s32);
-void MoveControlToControl(void *, void *);
+void PlaceDisplayObjectAt(void *, void *);
 void SetEntryAnimation(void *, s32, s32);
-void LoadMenuBackgroundResources(void *);
+void LoadCaseCharacters(void *);
 void SetCaseKind(void *, s32);
 void SetMessageWindowText(void *, s32);
 void SetMenuPanelControlsVisibility(ShopScene *);
 void RefreshRankingTabs(ShopScene *, s32);
 void DrawSalesRanking(ShopScene *);
 void FinishListAnimations(ShopScene *, void *);
-void SortMenuEntriesByScore(ShopScene *, void *, s32);
+void RankShopSales(ShopScene *, void *, s32);
 
 /* Opens the sales ranking (booth 3): selects list `list` (gShopShelfPage,
  * enum ShopRankingList), period `period` (gShopEntryTab, enum
@@ -62,7 +61,7 @@ void OpenSalesRanking(void *self, s32 list, s32 period, s32 rank)
   ShopScene *scene = self;
   u8 *motion;
   SetCaseKind(&scene->itemPanel, 0);
-  LoadMenuBackgroundResources(&scene->itemPanel);
+  LoadCaseCharacters(&scene->itemPanel);
   gShopShelfPage = list;
   gShopEntryTab = period;
   gShopSlot = rank;
@@ -73,26 +72,26 @@ void OpenSalesRanking(void *self, s32 list, s32 period, s32 rank)
   SetControlVisibility(&scene->panelList, 1);
   SetControlVisibility(&scene->panelSprites[0], 0);
   SetMotionReverse(&scene->panelSprites[1], 0);
-  SeekControlAnimationToEnd(&scene->panelSprites[1]);
+  JumpObjectMotionToEnd(&scene->panelSprites[1]);
   /* These sprites are addressed as byte offsets from the scene taken as a
    * void pointer (`self`): tabSprites[6] and [7] (0x7514, 0x7684), the tabs
    * from 0x6C74, entrySprites[20] (0xADFC), the entries from 0x913C and
    * entryList's motion (0x9088). With the members (&scene->tabSprites[i]) or
    * a ShopScene pointer the compiler keeps 0x6C74 in a register and the
    * code differs. */
-  MoveControlToControl(self + 0x7514, (void *) ((gShopShelfPage * 0x170) + (self + 0x6C74)));
+  PlaceDisplayObjectAt(self + 0x7514, (void *) ((gShopShelfPage * 0x170) + (self + 0x6C74)));
   SetEntryAnimation(&scene->tabSprites[SHOP_RANKING_LIST_MARKER], 0, gShopShelfPage);
-  MoveControlToControl(self + 0x7684, (void *) (((gShopEntryTab + SHOP_RANKING_PERIOD_TABS) * 0x170) + ((s32) (self + 0x6C74))));
-  MoveControlToControl(self + 0xADFC, (void *) ((gShopSlot * 0x170) + ((s32) (self + 0x913C))));
+  PlaceDisplayObjectAt(self + 0x7684, (void *) (((gShopEntryTab + SHOP_RANKING_PERIOD_TABS) * 0x170) + ((s32) (self + 0x6C74))));
+  PlaceDisplayObjectAt(self + 0xADFC, (void *) ((gShopSlot * 0x170) + ((s32) (self + 0x913C))));
   motion = self + 0x9088;
   *(short *)(motion + 0x14) = 0; /* the motion's x and y */
   *(short *)(motion + 0x16) = 0;
   ClearMotion(motion);
-  SortMenuEntriesByScore(scene, 0, 0);
+  RankShopSales(scene, 0, 0);
 loop:
   if (LoadRankingNames(scene) != 0)
   {
-    SortMenuEntriesByScore(scene, 0, 0);
+    RankShopSales(scene, 0, 0);
     goto loop;
   }
   RefreshRankingTabs(scene, 1);

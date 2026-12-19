@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RestoreScoreScreenGraphics ov018_021ec314_usa_m2c_consensus_sweep_sp2p4_aggregate
 #define ApplySoundControlAndRefresh ov018_021ef1c8_usa_m2c_consensus_sweep_sp2p4_aggregate
@@ -17,11 +16,10 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef s32 M2C_UNK;
 #include "wwdiy/music_editor.h"
 
 extern MusicCallback gNoCallback; /* empty callback */
-extern M2C_UNK gBgLayers;
+extern u8 gBgLayers[];
 u8 GetShownSongTempo(void *);
 void PlaySoundEffect(void *, s32);
 void CopyTilemapCells(void *, s32, void *, s32, u32);
@@ -34,7 +32,7 @@ void SaveSongUndoSnapshotFromSource(void *);
  * back into VRAM, clears bit 7 of flags58 and the callbacks at 0x94 and
  * 0xEC, shows the keyboard list and hides the list at 0x1F424. */
 void RestoreScoreScreenGraphics(NoteEditor *editor) {
-    CopyTilemapCells(&gBgLayers, 0, editor->images[3].data, 0, (u32) editor->images[3].size);
+    CopyTilemapCells(gBgLayers, 0, editor->images[3].data, 0, (u32) editor->images[3].size);
     editor->flags58 = (u8) (editor->flags58 & ~0x80);
     editor->callback94 = gNoCallback;
     editor->callbackEC = gNoCallback;

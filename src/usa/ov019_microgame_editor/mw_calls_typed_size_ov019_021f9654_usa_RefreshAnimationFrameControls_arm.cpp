@@ -2,7 +2,7 @@
 #define RefreshAnimationFrameControls ov019_021f9654_usa_RefreshAnimationFrameControls
 #define SetEntryAnimation target_02011960
 #define SetControlVisibility target_0200ea20
-#define SetObjectAnimationPreviewParams target_02032f98
+#define SetDisplaySpriteFrame target_02032f98
 #define RefreshArtSpeedButtons target_021fb548
 #define GetObjectArtFrameCount target_02031458
 #define gSaveManager target_021a2d24
@@ -10,7 +10,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-void SetControlVisibility(EditorSprite *, int), SetObjectAnimationPreviewParams(EditorSprite *, u8 *game, int object, int art, int),
+void SetControlVisibility(EditorSprite *, int), SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
     SetEntryAnimation(EditorControl *, int, int), RefreshArtSpeedButtons(MicrogameEditor *);
 /* Byte 0x16 of the art entry: its frame count. */
 int GetObjectArtFrameCount(u8 *game, int object, int art);
@@ -35,7 +35,7 @@ extern u8 gSaveManager[];
  * first one's animation to 4 and refreshes the frame selection. */
 extern "C" void RefreshAnimationFrameControls(MicrogameEditor *editor) {
   SetControlVisibility(&editor->sprite10ED0, 1);
-  SetObjectAnimationPreviewParams(&editor->sprite10ED0, EDITED_GAME,
+  SetDisplaySpriteFrame(&editor->sprite10ED0, EDITED_GAME,
                   editor->object, editor->chosenArt, 0);
   editor->sprite10ED0.playback = editor->option;
   editor->sprite10ED0.speedOverride = editor->artSpeed;

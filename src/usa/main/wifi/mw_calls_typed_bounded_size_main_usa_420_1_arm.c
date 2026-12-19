@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define PushTransferEvent main_02023d6c_usa_typed_bounded
 #define SetLocalTransferError target_020239dc

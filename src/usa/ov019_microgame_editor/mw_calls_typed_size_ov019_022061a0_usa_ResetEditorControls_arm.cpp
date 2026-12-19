@@ -1,6 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StopEditorExample ov019_022061a0_usa_ResetEditorControls
 #define SetControlVisibility target_0200ea20
+#define gMicrogameEditorCallbacks target_0220b5e0
 #define DrawEditorExampleCaption target_021f19e4
 #define LoadEditorPromptTilemap_021f7b18 target_021f7b18
 /* NAMES END */
@@ -8,7 +9,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern MemberCallbackRecord target_0220b5e0[];  /* the editor's member callbacks */
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 void SetControlVisibility(EditorControl *, int visible);
 void DrawEditorExampleCaption(MicrogameEditor *, int count);
 void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *, int);
@@ -26,8 +27,8 @@ extern "C" void StopEditorExample(MicrogameEditor *editor) {
   editor->examplePanel.time = 0;
   {
     MemberCallbackRecord p = {
-        target_0220b5e0[EXAMPLE_IDLE_CALLBACK].functionAddress,
-        target_0220b5e0[EXAMPLE_IDLE_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
+        gMicrogameEditorCallbacks[EXAMPLE_IDLE_CALLBACK].functionAddress,
+        gMicrogameEditorCallbacks[EXAMPLE_IDLE_CALLBACK].encodedThisAdjustment - THIS_ADJUSTMENT};
     *(MemberCallbackRecord *)&editor->examplePanel.onUpdate = p;
   }
   SetControlVisibility(&editor->exampleControls[0], 0);

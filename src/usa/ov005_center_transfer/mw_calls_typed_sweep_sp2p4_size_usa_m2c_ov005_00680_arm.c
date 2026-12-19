@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ResetTransferWidgets10AtE3FC ov005_021fecd8_usa_m2c_sweep_sp2p4_byte_s
 #define ResetTransferWidgets5At9B44 ov005_021fed1c_usa_m2c_sweep_sp2p4_byte_s

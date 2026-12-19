@@ -4,8 +4,8 @@
 #define gPalettes target_021a0a6c
 #define PickRandomMessageFromBank54 target_0203a708
 #define gBgLayers target_021a0ad0
-#define LoadTwoResources target_0200136c
-#define LoadBackgroundDefault target_02007f08
+#define SetRomDirectory target_0200136c
+#define LoadPaletteFileForTarget target_02007f08
 #define LoadCharacterGraphicsFile target_020088e0
 #define LoadScreenTilemap target_02009380
 #define SetMenuPanelControlsVisibility target_021e751c
@@ -29,8 +29,8 @@ extern u8 gPalettes[], gBgLayers[], target_021f268c[],
 /* gShopSteps (wwdiy/shop.h, which this file does not include: its
  * declarations of gPalettes and SceneCallback differ from these). */
 extern MemberCallbackRecord target_021ef7c0[];
-void PickRandomMessageFromBank54(), LoadTwoResources(u8 *),
-    LoadBackgroundDefault(u8 *, int, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
+void PickRandomMessageFromBank54(), SetRomDirectory(u8 *),
+    LoadPaletteFileForTarget(u8 *, int, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
     LoadScreenTilemap(u8 *, u8 *, int, int), SetMenuPanelControlsVisibility(u8 *),
     SetWidgetListVisibility(u8 *, int), MemFill32(int, u8 *, int),
     LoadKeyboard(u8 *, int, int, int, int), ShowKeyboardRandomButton(u8 *, int),
@@ -74,8 +74,8 @@ typedef void (Secondary::*BaseCallback)();
  * (step 147) and its random names to PickRandomMessageFromBank54, opens it
  * on editedName and fades the screen in. */
 extern "C" void OpenNameKeyboard(u8 *s) {
-  LoadTwoResources(target_021f268c);
-  LoadBackgroundDefault(gPalettes, 20, target_021f269c, 0);
+  SetRomDirectory(target_021f268c);
+  LoadPaletteFileForTarget(gPalettes, 20, target_021f269c, 0);
   LoadCharacterGraphicsFile(20, target_021f26a8, 0, 1);
   LoadScreenTilemap(gBgLayers, target_021f26b8, 0, 0);
   SetMenuPanelControlsVisibility(s);

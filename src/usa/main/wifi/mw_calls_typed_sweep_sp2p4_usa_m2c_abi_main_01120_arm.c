@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define StoreTransferResult main_02026090_usa_m2c_abi_sweep_sp2p4_natural
 #define CopyBufferChecked main_020260d4_usa_m2c_abi_sweep_sp2p4_natural
@@ -9,7 +8,7 @@
 #define TransferAssertFailed target_02020b8c
 #define gTransferWorkerHolder target_021a2b38
 #define OperatorDelete_02002878 target_02002878
-#define Alloc target_02002840
+#define OperatorNew target_02002840
 #define ReleaseWorkerResources target_0202178c
 #define MemCopyAsm target_020956d8
 #define CreateTransferWorker target_020262ec
@@ -22,7 +21,7 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 #define NULL 0
 
-M2C_UNK * Alloc();
+M2C_UNK * OperatorNew();
 M2C_UNK OperatorDelete_02002878();
 M2C_UNK TransferAssertFailed();
 M2C_UNK ReleaseWorkerResources();
@@ -94,7 +93,7 @@ M2C_UNK * GetOrCreateTransferWorker(void) {
     M2C_UNK *var_r0;
 
     if (gTransferWorkerHolder == NULL) {
-        var_r0 = Alloc(4);
+        var_r0 = OperatorNew(4);
         if (var_r0 != NULL) {
             var_r0 = CreateTransferWorker();
         }

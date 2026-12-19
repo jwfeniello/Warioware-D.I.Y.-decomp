@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define OpenTransferRecordEntryPreview ov005_022021d4_usa_ghidra_dwarf_records_proto_relocated
 #define NormalizeTransferMode target_0220247c_a1
-#define OpenRecordEntry target_0202bff0_a5
+#define StartCreationLoad target_0202bff0_a5
 #define gSaveManager target_021a2d24
 #define gSaveWorkBuffer target_021a5d24
 #define SetCaseKind target_020422a8_a2
@@ -54,7 +53,7 @@ struct Data_func_ov005_022021d4_arg0 {
     u32 field_28e24;
     u32 field_28e28;
 };
-extern s32 OpenRecordEntry(u32 *, s32, s32, s32, s32);
+extern s32 StartCreationLoad(u32 *, s32, s32, s32, s32);
 extern s32 NormalizeTransferMode(s32);
 extern u8 gSaveManager[];
 extern u8 gSaveWorkBuffer[];
@@ -83,7 +82,7 @@ void OpenTransferRecordEntryPreview(struct Data_func_ov005_022021d4_arg0 *arg0,i
   arg0->field_28e12 = '\0';
   arg4 = arg0->field_28e18;
   iVar1 = NormalizeTransferMode(arg0->field_28e14);
-  iVar1 = OpenRecordEntry((uint *)((u32)gSaveManager),((u32)gSaveWorkBuffer),iVar1,0,arg4);
+  iVar1 = StartCreationLoad((uint *)((u32)gSaveManager),((u32)gSaveWorkBuffer),iVar1,0,arg4);
   if (iVar1 == 0) {
     return;
   }

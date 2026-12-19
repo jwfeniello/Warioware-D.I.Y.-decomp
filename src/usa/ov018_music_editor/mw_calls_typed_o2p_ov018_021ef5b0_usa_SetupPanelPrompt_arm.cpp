@@ -3,7 +3,7 @@
 #define gNoCallback target_020bfc00
 #define gMessageBank target_021a2760
 #define GetMessageString target_0200c3cc
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define SizePromptToText target_020388fc
 #define ShowPromptChoice2 target_02038290
 /* NAMES END */
@@ -14,7 +14,7 @@ extern "C" {
 extern MemberCallbackRecord gNoCallback; /* empty callback */
 extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
-void ActivateButtonAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
+void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
     SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int),
     ShowPromptChoice2(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
@@ -33,7 +33,7 @@ static inline MemberCallbackRecord panelCallback(int index) {
  * window frame images[1], with table handlers 71 and 28 for its actions,
  * and sets bit 7 of listA834's flags (probably hides that list). */
 extern "C" void SetupPanelPrompt_021ef5b0(ArrangementScene *scene, MusicWidget *button) {
-  ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
   SizePromptToText(scene, &scene->images[1],
                   GetMessageString(gMessageBank, 0x160003), 544, 1, 11, 12,
                   20);

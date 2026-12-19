@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructMicrogameRuntimeScene ov020_021de8c8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructMicrogameRuntimeSceneDeleting ov020_021debd8_usa_m2c_consensus_sweep_sp2p4_byte
 #define DestructActiveMessage target_02012838
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructDisplayContainer target_02012908
 #define DestructPaletteResource target_0200794c
 #define DestroyArray target_020b6020
@@ -29,10 +28,9 @@
 #define gPlayControlVtable target_021e7cbc
 #define gPlayVirtualBaseVtable target_021e7dbc
 
-typedef int M2C_UNK;
-M2C_UNK ** DestructPaletteResource(void *);
-M2C_UNK ** DestructActiveMessage(void *);
-M2C_UNK ** DestructDisplayContainer(void *);
+int ** DestructPaletteResource(void *);
+int ** DestructActiveMessage(void *);
+int ** DestructDisplayContainer(void *);
 extern void *gSound;
 extern void *target_021e78cc;
 extern void *gPlaySceneVtable;
@@ -41,7 +39,7 @@ extern void *gPlayVirtualBaseVtable;
 int DestructMicrogameRuntime(MicrogameRuntime *);
 int DestroySoundHandle(void *);
 int DestroyMemberAt20(void *);
-int DestructWidget_02012898(void *);
+int DestructSprite(void *);
 int DestructShelfMedia(void *);
 void * DestructImageBuffer(CanvasSurface *);
 void * DestructTilemap(void *);
@@ -71,7 +69,7 @@ MicrogamePlay * DestructMicrogameRuntimeScene(MicrogamePlay *play) {
     DestructMicrogameRuntime(&play->runtime);
     DestroySoundHandle(play->fade.sound);
     DestroyMemberAt20(play->fade.motion);
-    DestructWidget_02012898(&play->pauseButton);
+    DestructSprite(&play->pauseButton);
     DestructActiveMessage(&play->labels[11]);
     DestructActiveMessage(&play->labels[10]);
     DestructActiveMessage(&play->labels[9]);
@@ -85,23 +83,23 @@ MicrogamePlay * DestructMicrogameRuntimeScene(MicrogamePlay *play) {
     DestructActiveMessage(&play->labels[1]);
     DestructActiveMessage(&play->labels[0]);
     DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
-    DestroyArray(play->buttons7844, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
-    DestructWidget_02012898(&play->widgets7114[4]);
-    DestructWidget_02012898(&play->widgets7114[3]);
-    DestructWidget_02012898(&play->widgets7114[2]);
-    DestructWidget_02012898(&play->widgets7114[1]);
-    DestructWidget_02012898(&play->widgets7114[0]);
-    DestructDisplayContainer(&play->list703C);
-    DestroyArray(play->scoreButtons, 2, PLAY_WIDGET_SIZE, DestructWidget_02012898);
+    DestroyArray(play->cartridges, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
+    DestructSprite(&play->openingPictures[4]);
+    DestructSprite(&play->openingPictures[3]);
+    DestructSprite(&play->openingPictures[2]);
+    DestructSprite(&play->openingPictures[1]);
+    DestructSprite(&play->openingPictures[0]);
+    DestructDisplayContainer(&play->openingList);
+    DestroyArray(play->scoreButtons, 2, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->scorePanel);
     DestructDisplayContainer(&play->gameOverPanel);
-    DestroyArray(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, DestructWidget_02012898);
+    DestroyArray(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->pauseMenu);
-    DestroyArray(play->widgets2D04, 40, PLAY_WIDGET_SIZE, DestructWidget_02012898);
+    DestroyArray(play->widgets2D04, 40, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->list2C2C);
-    DestructWidget_02012898(&play->commandText);
-    DestructWidget_02012898(&play->countdown);
-    DestructWidget_02012898(&play->widget27DC);
+    DestructSprite(&play->commandText);
+    DestructSprite(&play->countdown);
+    DestructSprite(&play->widget27DC);
     DestructDisplayContainer(&play->stepList);
     DestructDisplayContainer(&play->list262C);
     DestructTilemap(play->bgResources[2]);
@@ -135,7 +133,7 @@ MicrogamePlay * DestructMicrogameRuntimeSceneDeleting(MicrogamePlay *play) {
     DestructMicrogameRuntime(&play->runtime);
     DestroySoundHandle(play->fade.sound);
     DestroyMemberAt20(play->fade.motion);
-    DestructWidget_02012898(&play->pauseButton);
+    DestructSprite(&play->pauseButton);
     DestructActiveMessage(&play->labels[11]);
     DestructActiveMessage(&play->labels[10]);
     DestructActiveMessage(&play->labels[9]);
@@ -149,23 +147,23 @@ MicrogamePlay * DestructMicrogameRuntimeSceneDeleting(MicrogamePlay *play) {
     DestructActiveMessage(&play->labels[1]);
     DestructActiveMessage(&play->labels[0]);
     DestroyArray(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
-    DestroyArray(play->buttons7844, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
-    DestructWidget_02012898(&play->widgets7114[4]);
-    DestructWidget_02012898(&play->widgets7114[3]);
-    DestructWidget_02012898(&play->widgets7114[2]);
-    DestructWidget_02012898(&play->widgets7114[1]);
-    DestructWidget_02012898(&play->widgets7114[0]);
-    DestructDisplayContainer(&play->list703C);
-    DestroyArray(play->scoreButtons, 2, PLAY_WIDGET_SIZE, DestructWidget_02012898);
+    DestroyArray(play->cartridges, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
+    DestructSprite(&play->openingPictures[4]);
+    DestructSprite(&play->openingPictures[3]);
+    DestructSprite(&play->openingPictures[2]);
+    DestructSprite(&play->openingPictures[1]);
+    DestructSprite(&play->openingPictures[0]);
+    DestructDisplayContainer(&play->openingList);
+    DestroyArray(play->scoreButtons, 2, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->scorePanel);
     DestructDisplayContainer(&play->gameOverPanel);
-    DestroyArray(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, DestructWidget_02012898);
+    DestroyArray(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->pauseMenu);
-    DestroyArray(play->widgets2D04, 40, PLAY_WIDGET_SIZE, DestructWidget_02012898);
+    DestroyArray(play->widgets2D04, 40, PLAY_WIDGET_SIZE, DestructSprite);
     DestructDisplayContainer(&play->list2C2C);
-    DestructWidget_02012898(&play->commandText);
-    DestructWidget_02012898(&play->countdown);
-    DestructWidget_02012898(&play->widget27DC);
+    DestructSprite(&play->commandText);
+    DestructSprite(&play->countdown);
+    DestructSprite(&play->widget27DC);
     DestructDisplayContainer(&play->stepList);
     DestructDisplayContainer(&play->list262C);
     DestructTilemap(play->bgResources[2]);

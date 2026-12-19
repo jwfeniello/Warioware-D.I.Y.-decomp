@@ -1,7 +1,7 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowNumberSprites ov004_021e4eb4_usa_call_result
 #define _s32_div_f target_020b3f68
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -15,7 +15,7 @@ typedef unsigned long long u64;
 struct DigitSprites { u32 tens; u8 padding[0x16c]; u32 units; };
 extern u64 target_020b3f68_pair(s32, s32);   /* _s32_div_f seen as returning both registers */
 extern s32 _s32_div_f(s32, s32);
-extern void ActivateButtonAndPlaySound(void *, u32 *, u8, s32, s32);
+extern void ShowButtonStateAndPlaySound(void *, u32 *, u8, s32, s32);
 
 #define DIGIT_SET_B 0xA            /* animations 10-19: the second digit set */
 
@@ -38,15 +38,15 @@ void ShowNumberSprites(void *scene, struct DigitSprites *sprites, u16 value, s32
     case 0:
         digit = SECOND_REG(target_020b3f68_pair((s32) value, 0xA)); digit += offset;
         last = 0;
-        ActivateButtonAndPlaySound(scene, &sprites->tens, 0U, digit, last);
+        ShowButtonStateAndPlaySound(scene, &sprites->tens, 0U, digit, last);
         return;
     case 1:
         tens = _s32_div_f((s32)value,10);tens += offset;
         last = 0;
-        ActivateButtonAndPlaySound(scene, &sprites->tens, 0U, tens, last);
+        ShowButtonStateAndPlaySound(scene, &sprites->tens, 0U, tens, last);
         units = SECOND_REG(target_020b3f68_pair((s32) value, 0xA)); units += offset;
         last = 0;
-        ActivateButtonAndPlaySound(scene, &sprites->units, 0U, units, last);
+        ShowButtonStateAndPlaySound(scene, &sprites->units, 0U, units, last);
         return;
     }
 }

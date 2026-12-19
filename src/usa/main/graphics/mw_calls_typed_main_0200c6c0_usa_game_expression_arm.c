@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define EvaluateCubicCurve main_0200c6c0_usa_game_expression
 #define _s32_div_f target_020b3f68_a2

@@ -1,59 +1,62 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define IsCreationBodyChecksumValid main_0202d9d4_usa_m2c_abi_sweep_sp2p4_byte
 #define MakeBrandCode main_0202dba0_usa_m2c_abi_sweep_sp2p4_natural
 #define FreeHeapLocked target_0200274c
 #define MemCopyAsm target_020956d8
 #define ByteChecksum target_0202d3e8
-#define GetSaveRecordSize target_0202d410
+#define GetCreationSize target_0202d410
 #define AllocWithFlags target_02002730
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef signed char s8;
+#include "wwdiy/save.h"
 typedef unsigned long long u64;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
-#define NULL 0
-#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 
-M2C_UNK FreeHeapLocked();
-M2C_UNK MemCopyAsm();
-extern u64 target_020b3f68_pair();
-s32 ByteChecksum();
-s32 GetSaveRecordSize();
-void * AllocWithFlags();
+void FreeHeapLocked();
+void MemCopyAsm();
+extern u64 target_020b3f68_pair();         /* _s32_div_f: the quotient, and the remainder in the second register */
+int ByteChecksum();
+int GetCreationSize();
+void *AllocWithFlags();
 
-s32 IsCreationBodyChecksumValid(M2C_UNK *arg0, void *arg1) {
-    s32 temp_r0;
-    s32 var_r4;
-    void *var_r5;
+#define REMAINDER(value) ((unsigned)((u64)(value) >> 32))
+#define LETTERS 26
+/* A letter a-z made from three characters of the brand name. */
+#define BRAND_LETTER(b, i) \
+    (REMAINDER(target_020b3f68_pair((b)[(i) + 2] + ((b)[i] + (b)[(i) + 1]), LETTERS)) + 'a')
 
-    temp_r0 = GetSaveRecordSize(M2C_FIELD(arg0, u8 *, 0xA4));
-    var_r5 = arg1;
-    if (arg1 == NULL) {
-        var_r5 = AllocWithFlags(temp_r0, 0);
+/* Whether the body of a creation matches its checksum. `work` is a buffer of
+ * the creation's size for the copy the check needs, or null to allocate
+ * one. */
+int IsCreationBodyChecksumValid(CreationHeader *creation, CreationHeader *work) {
+    int size;
+    int valid;
+    CreationHeader *copy;
+
+    size = GetCreationSize(creation->kind);
+    copy = work;
+    if (work == 0) {
+        copy = AllocWithFlags(size, 0);
     }
-    MemCopyAsm(arg0, var_r5, temp_r0);
-    M2C_FIELD(var_r5, s32 *, 0x10) = 0;
-    M2C_FIELD(var_r5, s32 *, 0x14) = 0;
-    M2C_FIELD(var_r5, s32 *, 4) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x14) == ByteChecksum(((void *)var_r5) + 0x100, temp_r0 - 0x100)) {
-        var_r4 = 1;
+    MemCopyAsm(creation, copy, size);
+    copy->headerChecksum = 0;
+    copy->bodyChecksum = 0;
+    copy->packedSize = 0;
+    if (creation->bodyChecksum == ByteChecksum(copy + 1, size - SAVE_HEADER_SIZE)) {
+        valid = 1;
     } else {
-        var_r4 = 0;
+        valid = 0;
     }
-    if (arg1 == NULL) {
-        FreeHeapLocked(var_r5);
+    if (work == 0) {
+        FreeHeapLocked(copy);
     }
-    return var_r4;
+    return valid;
 }
 
-void MakeBrandCode(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0xCF) = 0x6F;
-    M2C_FIELD(arg0, s8 *, 0xD0) = (s8) (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, u8 *, 0x37) + (M2C_FIELD(arg0, u8 *, 0x35) + M2C_FIELD(arg0, u8 *, 0x36)), 0x1A)) + 0x61);
-    M2C_FIELD(arg0, s8 *, 0xD1) = (s8) (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, u8 *, 0x3A) + (M2C_FIELD(arg0, u8 *, 0x38) + M2C_FIELD(arg0, u8 *, 0x39)), 0x1A)) + 0x61);
-    M2C_FIELD(arg0, s8 *, 0xD2) = (s8) (SECOND_REG(target_020b3f68_pair(M2C_FIELD(arg0, u8 *, 0x3D) + (M2C_FIELD(arg0, u8 *, 0x3B) + M2C_FIELD(arg0, u8 *, 0x3C)), 0x1A)) + 0x61);
+/* Makes the four-letter code of the package number (CreationHeader.code)
+ * from the first nine characters of the brand: "o" and three letters. The
+ * ship screen replaces it when the brand has a code of its own. */
+void MakeBrandCode(CreationHeader *creation) {
+    creation->code[0] = 'o';
+    creation->code[1] = BRAND_LETTER(creation->brand, 0);
+    creation->code[2] = BRAND_LETTER(creation->brand, 3);
+    creation->code[3] = BRAND_LETTER(creation->brand, 6);
 }
-

@@ -1,6 +1,6 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define RefreshEditorObjectOrder ov019_021f1108_usa_RefreshEditorObjectOrder
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define gSaveManagerHigh target_021cad24
 #define CountActiveMicrogameObjects target_020313b4
 #define PlaySoundEffect target_02005ba4
@@ -14,7 +14,7 @@ struct ButtonFlags {
 extern "C" {
 extern u8 gSaveManagerHigh[];
 int CountActiveMicrogameObjects(u8 *);
-void MoveWidgetToAbsolutePositionAlt(EditorControl *, int, int, int, int), PlaySoundEffect(void *, int);
+void MoveDisplayObjectTo(EditorControl *, int, int, int, int), PlaySoundEffect(void *, int);
 }
 /* The game being edited; addressed from 021cad24 like the retail code. */
 #define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))
@@ -37,8 +37,8 @@ extern "C" void RefreshEditorObjectOrder(MicrogameEditor *editor,
     int x = (short)(row * 11 + 54);
     int y = (short)(135 - row * 5);
     if (id == editor->object) {
-      MoveWidgetToAbsolutePositionAlt(&editor->controls21828[id], x, y, 8, 4);
-      MoveWidgetToAbsolutePositionAlt(&editor->control22DB8, x, y, 8, 4);
+      MoveDisplayObjectTo(&editor->controls21828[id], x, y, 8, 4);
+      MoveDisplayObjectTo(&editor->control22DB8, x, y, 8, 4);
       editor->control22DB8.drawOrder = i + 1;
     }
     u8 rank = i + 1;

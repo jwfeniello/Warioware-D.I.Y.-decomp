@@ -1,45 +1,49 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetDualScrollOffsetsFromNode main_0200fc40_usa_context
-#define SetBgScrollFromWidgetB4 main_0200fb70_usa_context
-#define SetBgScrollFromWidget1E4 main_0200fbd8_usa_context
-#define SetBgScrollFromWidgetC4 main_0200fba4_usa_context
-#define SetBgScrollFromWidget1EC main_0200fc0c_usa_context
+#define ScrollBg0sWithObject main_0200fc40_usa_context
+#define ScrollMainBg0WithObject main_0200fb70_usa_context
+#define ScrollSubBg1WithObject main_0200fbd8_usa_context
+#define ScrollMainBg2WithObject main_0200fba4_usa_context
+#define ScrollSubBg2WithObject main_0200fc0c_usa_context
 #define gScreens target_020c94f4
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef short s16;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/display.h"
+#include "wwdiy/system.h"
 
-extern M2C_UNK gScreens;
+/* Callbacks (DisplayObject.step) that scroll a background with a display
+ * object, so that the picture on it moves as the object does. The receiver,
+ * the first argument, is not used. */
+#define SETTINGS ((DisplaySettings *)&gScreens)
+#define SCROLL_X(object) (0 - ((object)->x + (object)->motionX))
+#define SCROLL_Y(object) (0 - ((object)->y + (object)->motionY))
 
-void SetDualScrollOffsetsFromNode(void *arg0, s32 arg1) {
-    M2C_FIELD(&gScreens, s32 *, 0xB4) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&gScreens, s32 *, 0xB8) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
-    M2C_FIELD(&gScreens, s32 *, 0x1DC) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&gScreens, s32 *, 0x1E0) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
+/* BG0 of both screens. */
+void ScrollBg0sWithObject(void *receiver, DisplayObject *object) {
+    SETTINGS->main.scroll[0][0] = SCROLL_X(object);
+    SETTINGS->main.scroll[0][1] = SCROLL_Y(object);
+    SETTINGS->sub.scroll[0][0] = SCROLL_X(object);
+    SETTINGS->sub.scroll[0][1] = SCROLL_Y(object);
 }
 
-void SetBgScrollFromWidgetB4(void *arg0, s32 arg1) {
-    M2C_FIELD(&gScreens, s32 *, 0xB4) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&gScreens, s32 *, 0xB8) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
+/* Main BG0. */
+void ScrollMainBg0WithObject(void *receiver, DisplayObject *object) {
+    SETTINGS->main.scroll[0][0] = SCROLL_X(object);
+    SETTINGS->main.scroll[0][1] = SCROLL_Y(object);
 }
 
-void SetBgScrollFromWidget1E4(void *arg0, s32 arg1) {
-    M2C_FIELD(&gScreens, s32 *, 0x1E4) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&gScreens, s32 *, 0x1E8) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
+/* Sub BG1. */
+void ScrollSubBg1WithObject(void *receiver, DisplayObject *object) {
+    SETTINGS->sub.scroll[1][0] = SCROLL_X(object);
+    SETTINGS->sub.scroll[1][1] = SCROLL_Y(object);
 }
 
-void SetBgScrollFromWidgetC4(void *arg0, s32 arg1) {
-    M2C_FIELD(&gScreens, s32 *, 0xC4) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&gScreens, s32 *, 0xC8) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
+/* Main BG2. */
+void ScrollMainBg2WithObject(void *receiver, DisplayObject *object) {
+    SETTINGS->main.scroll[2][0] = SCROLL_X(object);
+    SETTINGS->main.scroll[2][1] = SCROLL_Y(object);
 }
 
-void SetBgScrollFromWidget1EC(void *arg0, s32 arg1) {
-    M2C_FIELD(&gScreens, s32 *, 0x1EC) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x14) + M2C_FIELD(arg1, s16 *, 0x38)));
-    M2C_FIELD(&gScreens, s32 *, 0x1F0) = (s32) (0 - (M2C_FIELD(arg1, s16 *, 0x16) + M2C_FIELD(arg1, s16 *, 0x3A)));
+/* Sub BG2. */
+void ScrollSubBg2WithObject(void *receiver, DisplayObject *object) {
+    SETTINGS->sub.scroll[2][0] = SCROLL_X(object);
+    SETTINGS->sub.scroll[2][1] = SCROLL_Y(object);
 }
-

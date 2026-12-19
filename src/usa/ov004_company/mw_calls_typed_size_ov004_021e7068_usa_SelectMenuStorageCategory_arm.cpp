@@ -10,7 +10,7 @@
 #define GetMessageString target_0200c3cc
 #define SizePromptToText target_020388fc
 #define ShowPromptSingleA target_02038514
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/company.h"
@@ -34,7 +34,7 @@ extern Action gCompanyCallbacks[];
 extern u8 gCompanyLessonKind, gSaveManager[], gMessageBank[];
 extern u8 gSound[];   /* probably the menu music player */
 extern Callback gNoCallback;
-void ActivateButtonAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 void ResetMenuSoundState(u8 *, int);
 /* Non-zero when the shelf of creations of a kind (SaveKind) is full. */
@@ -51,7 +51,7 @@ void ShowPromptSingleA(CompanyScene *, Callback, Callback);
  * records and comics start their tutorial (SelectSceneLevelScript),
  * unless the shelf for that kind is full, which a prompt says. */
 extern "C" void PressClassOk(CompanyScene *s, CompanySprite *button) {
-  ActivateButtonAndPlaySound(s, button, 0, 1, 0);
+  ShowButtonStateAndPlaySound(s, button, 0, 1, 0);
   switch (gCompanyLessonKind) {
   case COMPANY_LESSON_GAMES:
     StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);

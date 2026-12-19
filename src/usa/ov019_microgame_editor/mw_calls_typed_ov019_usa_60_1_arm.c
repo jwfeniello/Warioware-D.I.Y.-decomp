@@ -1,9 +1,8 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ReturnToEditorMainState ov019_021efe10_usa_typed
 #define SetMotionReverse target_0200ee2c
-#define CheckFileExistsWhenIdle target_0200604c
-#define IsSceneEnabled target_02039dbc
+#define LoadScreenSoundGroup target_0200604c
+#define IsSaveFlag2ClearOrEditLocked target_02039dbc
 #define AdvanceSequenceCounter target_02001c50
 #define PlaySoundIfEnabled target_02005b84
 #define RebuildObjectAnimationTiles target_020343ac
@@ -14,8 +13,8 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 
-extern int CheckFileExistsWhenIdle();
-extern int IsSceneEnabled();
+extern int LoadScreenSoundGroup();
+extern int IsSaveFlag2ClearOrEditLocked();
 extern void AdvanceSequenceCounter();
 extern void PlaySoundIfEnabled();
 extern void SetMotionReverse();
@@ -29,7 +28,7 @@ extern void RefreshEditorObjectToolbar();
 
 /* Switches to EDITOR_TOP at once and ends the panel transition, refreshes
  * the object toolbar and the object previews, hides the panel, calls
- * CheckFileExistsWhenIdle(SOUND_SYSTEM, 30), plays sound 360 on sound29E8
+ * LoadScreenSoundGroup(SOUND_SYSTEM, 30), plays sound 360 on sound29E8
  * when the scene is enabled, and activates toolbar control 5 while
  * deactivating 28 and 29. */
 void ReturnToEditorMainState(MicrogameEditor *editor)
@@ -40,8 +39,8 @@ void ReturnToEditorMainState(MicrogameEditor *editor)
   RefreshEditorObjectToolbar(editor, 0, 0, 0);
   RebuildObjectAnimationTiles(&editor->stageDisplay);
   ReturnMessageBar(editor);
-  CheckFileExistsWhenIdle(SOUND_SYSTEM, 30);
-  if ( IsSceneEnabled() != 0 )
+  LoadScreenSoundGroup(SOUND_SYSTEM, 30);
+  if ( IsSaveFlag2ClearOrEditLocked() != 0 )
     PlaySoundIfEnabled((int)editor->sound29E8, 360);
   SetMotionReverse(&editor->controls2AC8[5], 1);
   SetMotionReverse(&editor->controls2AC8[28], 0);

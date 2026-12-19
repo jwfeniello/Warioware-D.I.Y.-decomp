@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearEditorControlsDirtyFlag ov019_022036c0_usa_m2c
 #define ShowEditorModeButtons ov019_02203680_usa_m2c

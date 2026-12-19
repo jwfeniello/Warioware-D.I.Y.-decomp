@@ -6,7 +6,7 @@
 #define DrawDateDigits target_021e8bb0
 #define DrawRankingNames target_021e8d14
 #define GetRankingEntry target_021eb42c
-#define LookupAndDrawResource target_021e8b3c
+#define DrawRankingDate target_021e8b3c
 #define gSaveManager target_021a2d24
 /* NAMES END */
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16;
@@ -20,7 +20,7 @@ extern "C" {
 ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
 void SetControlVisibility(void *, int);
 void SetEntryAnimation(void *, int, int);
-void LookupAndDrawResource(ShopScene *, u16, MenuSprite *, const short *);
+void DrawRankingDate(ShopScene *, u16, MenuSprite *, const short *);
 void DrawDateDigits(ShopScene *, int, int, int, MenuSprite *, const short *);
 void GetDateTimeFields(u16, int *, int *, int *, int *);
 void DrawRankingNames(ShopScene *);
@@ -89,7 +89,7 @@ extern "C" void DrawSalesRanking(ShopScene *scene)
     switch (gShopEntryTab) {
     case SHOP_RANKING_DAY: {
         if (today != 0) {
-            LookupAndDrawResource(scene, (u16)(today - 1), &scene->tabSprites[RANKING_DATE], gShopDayDigitX);
+            DrawRankingDate(scene, (u16)(today - 1), &scene->tabSprites[RANKING_DATE], gShopDayDigitX);
             SetEntryAnimation(&scene->tabSprites[RANKING_SEPARATOR1], 0, 2);
             SetEntryAnimation(&scene->tabSprites[RANKING_SEPARATOR2], 0, 0);
         } else {

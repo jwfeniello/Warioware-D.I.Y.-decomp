@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTrackSelectionControls ov018_021ea1b8_usa_context
 #define UpdateNoteSelectionHighlight_021eaf3c target_021eaf3c

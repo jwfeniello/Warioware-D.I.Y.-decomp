@@ -1,8 +1,7 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SetUpClassRoomKinds ov004_021e27e0_usa_m2c_register
 #define SetControlVisibility target_0200ea20
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 #define AnimateClassKindButtons target_021e5594
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +10,7 @@ typedef unsigned char u8;
 
 /* Declared without parameters, as the matched code was built. */
 void SetControlVisibility();
-void MoveControlToControl();
+void PlaceDisplayObjectAt();
 void AnimateClassKindButtons();
 
 /* Sets up the class room's sprites for lesson kind `kind`: hides the
@@ -50,13 +49,13 @@ void SetUpClassRoomKinds(CompanyScene *scene, u8 kind) {
     }
     switch (selected) {
     case COMPANY_LESSON_GAMES:
-        MoveControlToControl(&s->classSprites[COMPANY_CLASS_CURSOR], &s->classSprites[COMPANY_CLASS_KIND + COMPANY_LESSON_GAMES]);
+        PlaceDisplayObjectAt(&s->classSprites[COMPANY_CLASS_CURSOR], &s->classSprites[COMPANY_CLASS_KIND + COMPANY_LESSON_GAMES]);
         break;
     case COMPANY_LESSON_RECORDS:
-        MoveControlToControl(&s->classSprites[COMPANY_CLASS_CURSOR], &s->classSprites[COMPANY_CLASS_KIND + COMPANY_LESSON_RECORDS]);
+        PlaceDisplayObjectAt(&s->classSprites[COMPANY_CLASS_CURSOR], &s->classSprites[COMPANY_CLASS_KIND + COMPANY_LESSON_RECORDS]);
         break;
     case COMPANY_LESSON_COMICS:
-        MoveControlToControl(&s->classSprites[COMPANY_CLASS_CURSOR], &s->classSprites[COMPANY_CLASS_KIND + COMPANY_LESSON_COMICS]);
+        PlaceDisplayObjectAt(&s->classSprites[COMPANY_CLASS_CURSOR], &s->classSprites[COMPANY_CLASS_KIND + COMPANY_LESSON_COMICS]);
         break;
     }
     AnimateClassKindButtons(s, selected);

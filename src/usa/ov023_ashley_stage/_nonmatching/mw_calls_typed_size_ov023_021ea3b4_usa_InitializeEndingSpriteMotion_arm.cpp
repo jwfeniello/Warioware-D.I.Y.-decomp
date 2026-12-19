@@ -1,64 +1,54 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define AshleyStage_OnWon ov023_021ea3b4_usa_InitializeEndingSpriteMotion
-#define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define SetSpriteAnimationIndex target_0200aa2c
 #define gPlayMaxLives target_021a2c44
-#define gPlayTempo target_020c0b70
 #define _s32_div_f target_020b3f68
-#define ApplySceneLayerStep_021ed7c4 target_021ed7c4
-#define ApplySceneLayerStep_021ed69c target_021ed69c
-#define FX_SinCosTable_ target_020ba9c0
-#define LinearInterpolate target_0200c4b8
-#define SetAnimationIfChanged target_0200aa6c
+#define gPlayTempo target_020c0b70
+#define ShowAshleySceneryStep target_021ed7c4
+#define ShowAshleyFigureStep target_021ed69c
 /* NAMES END */
-typedef unsigned char u8;
-extern "C" {
-extern u8 target_021ee1d4[], target_021ee708[], target_021ee920[],
-    target_021ee5e8[], gScreens[];
-extern short FX_SinCosTable_[];
-extern int gPlayMaxLives, gPlayTempo, target_021ee0a4[],
-    target_021ee08c[], target_021ee098[];
-int LinearInterpolate(int, int, int, int, int), _s32_div_f(int, int);
-void ApplySceneLayerStep_021ed7c4(u8 *, int, u8 *, int),
-    ApplySceneLayerStep_021ed69c(u8 *, int, u8 *, int), SetControlVisibility(u8 *, int),
-    SetAnimationIfChanged(u8 *, int), SetSpriteAnimationIndex(u8 *, int);
-}
+#include "wwdiy/ashley_stage.h"
 
-extern "C" void AshleyStage_OnWon(u8 *s) {
-  for (int i = 0; i < 3; ++i)
-    SetControlVisibility(s + 0x43344 + i * 368, 1);
-  for (int i = 0; i < 4; ++i) {
-    u8 *widget = s + 0x43794 + i * 368;
-    SetControlVisibility(widget, i < gPlayMaxLives);
-    if (i < *(int *)(s + 0x411f4))
-      SetSpriteAnimationIndex(widget + 200, 12);
+// stage->starMotion[i] is STAR_ROW(stage, i)->starMotion[0]: the compiler
+// makes other code of the plain expression.
+#define STAR_ROW(stage, i) \
+  ((AshleyStage *)((unsigned char *)(stage) + (i) * sizeof(AshleyStarMotion)))
+
+// A won game: the books open and close, and three shooting stars wait to
+// the right of the top screen; AshleyStage_UpdateWonOutro lets them fly.
+// Starts the scene in colour.
+extern "C" void AshleyStage_OnWon(AshleyStage *stage) {
+  for (int i = 0; i < STAGE_SCORE_DIGITS; ++i)
+    SetControlVisibility(&stage->scoreDigits[i], 1);
+  for (int i = 0; i < STAGE_MAX_LIVES; ++i) {
+    SceneSprite *book = &stage->books[i];
+    SetControlVisibility(book, i < gPlayMaxLives);
+    if (i < stage->play.lives)
+      SetSpriteAnimationIndex(book->image, ASHLEY_SUB_BOOK_FLAPS);
   }
-  for (int i = 0; i < 3; ++i) {
-    int px = target_021ee0a4[i] + 304, py = target_021ee08c[i];
-    *(int *)(s + i * 16 + 282656) = px << 12;
-    *(int *)(s + i * 16 + 282660) = py << 12;
-    int speed =
-        _s32_div_f((target_021ee098[i] * gPlayTempo) << 12, 120);
-    *(int *)(s + i * 16 + 282664) = speed;
-    *(int *)(s + i * 16 + 282668) = -speed / 4;
+  for (int i = 0; i < ASHLEY_STARS; ++i) {
+    int x = gAshleyStarX[i] + ASHLEY_STAR_START_X, y = gAshleyStarY[i];
+    AshleyStage *row = STAR_ROW(stage, i);
+    row->starMotion[0].x = x << 12;
+    row->starMotion[0].y = y << 12;
+    int speed = _s32_div_f((gAshleyStarSpeed[i] * gPlayTempo) << 12, PLAY_TEMPO_BASE);
+    row->starMotion[0].speedX = speed;
+    row->starMotion[0].speedY = -speed / 4;
   }
-  for (int i = 0; i < 3; ++i) {
-    u8 *widget = s + 0x448d4 + i * 368;
-    int x = *(int *)(s + i * 16 + 282656), y = *(int *)(s + i * 16 + 282660);
-    *(short *)(widget + 20) = x >> 12;
-    *(short *)(widget + 22) = y >> 12;
-    SetControlVisibility(widget, 1);
+  for (int i = 0; i < ASHLEY_STARS; ++i) {
+    SceneSprite *star = &stage->stars[i];
+    int x = stage->starMotion[i].x, y = stage->starMotion[i].y;
+    star->x = x >> 12;
+    star->y = y >> 12;
+    SetControlVisibility(star, 1);
   }
-  *(short *)(s + 0x44ea8) = 177;
-  *(short *)(s + 0x44eaa) = 137;
-  SetSpriteAnimationIndex(s + 0x44f5c, 10);
-  SetControlVisibility(s + 0x44e94, 1);
-  ApplySceneLayerStep_021ed7c4(s, 0, target_021ee920, 19);
-  ApplySceneLayerStep_021ed69c(s, 0, target_021ee5e8, 12);
-  *(int *)(gScreens + 104) = 1;
-  *(int *)(gScreens + 108) = 1;
-  *(int *)(gScreens + 400) = 1;
-  *(int *)(gScreens + 404) = 1;
-  s[0x46068] = 0;
+  stage->red.x = ASHLEY_RED_X;
+  stage->red.y = ASHLEY_RED_Y;
+  SetSpriteAnimationIndex(stage->red.image, ASHLEY_MAIN_RED_GREY);
+  SetControlVisibility(&stage->red, 1);
+  ShowAshleySceneryStep(stage, 0, gAshleyWonScenery, ASHLEY_WON_SCENERY_STEPS);
+  ShowAshleyFigureStep(stage, 0, gAshleyWonFigure, ASHLEY_WON_FIGURE_STEPS);
+  STAGE_SET_BG_PRIORITIES();
+  stage->soundPlayed = 0;
 }

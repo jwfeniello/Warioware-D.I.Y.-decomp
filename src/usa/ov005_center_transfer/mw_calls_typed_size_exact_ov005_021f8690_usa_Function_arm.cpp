@@ -2,7 +2,7 @@
 #define DrawTransferEntryText ov005_021f8690_usa_Function
 #define SetTransferSlotEnabled target_0220185c
 #define GetMessageString target_0200c3cc
-#define Transfer_Call02021ea0 target_02026614
+#define Transfer_ReleaseWorkerEntry target_02026614
 #define ShowTransferModePanelLayout target_021fa784
 #define SetTransferMenuAction target_021f8598
 #define SetControlVisibility target_0200ea20
@@ -46,7 +46,7 @@ void SetTransferSlotEnabled(void *, int, int, int);
 // Copies a 0x13-byte record; the size and index are still in r2/r3.
 void MemCopyAsm(void *, void *, int, int);
 void MI_CpuFill8(void *, int, int);
-u64 Transfer_Call02021ea0(int, int);
+u64 Transfer_ReleaseWorkerEntry(int, int);
 void ShowTransferModePanelLayout(void *, int);
 void LayoutKeyboard(int, int, int, int, int);
 void ShowTextEditorControls(void *, u8 *, Pos, Pos, int, int);
@@ -94,7 +94,7 @@ extern "C" void DrawTransferEntryText(u8 *self, int show, int quiet,
     }
     int off = target_021a2b84 + target_021a2bc8 * 5;
     int has = 0;
-    if ((target_021a2b90 + off)[0x69a] != 0 && Transfer_Call02021ea0(h, off) != 0)
+    if ((target_021a2b90 + off)[0x69a] != 0 && Transfer_ReleaseWorkerEntry(h, off) != 0)
       has = 1;
     ShowTransferModePanelLayout(self, has ? 0x15 : 0x14);
     LayoutKeyboard(I32(self, 0x22bd8), 0, 9, 0x76, 0x34);
@@ -107,7 +107,7 @@ extern "C" void DrawTransferEntryText(u8 *self, int show, int quiet,
     if (has) {
       // r2/r3 are leftovers: the comparator counts them as read through the
       // tail branch to 0x02021ea0.
-      u64 v = Transfer_Call02021ea0(h, off);
+      u64 v = Transfer_ReleaseWorkerEntry(h, off);
       u8 *obj = self + 0x28c00;
       Method *vt = *(Method **)(self + 0x28c14);
       vt[1](obj, 0);

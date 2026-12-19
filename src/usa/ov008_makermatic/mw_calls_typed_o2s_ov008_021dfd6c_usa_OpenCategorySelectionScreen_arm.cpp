@@ -3,32 +3,32 @@
 #define gScreens target_020c94f4
 #define SetControlVisibility target_0200ea20
 #define SetMotionReverse target_0200ee2c
-#define EnableButtonAndRefresh target_0200e47c
+#define JumpObjectMotionToStart target_0200e47c
 #define gSound target_020ca010
 #define LoadScreenTilemap target_02009380
 #define SetEntryAnimation target_02011960
 #define gSaveManager target_021a2d24
-#define SetControlPositionAndRefresh target_0200ef44
-#define GetSpriteShapeSizeIndex target_02007eb0
-#define LoadSceneResourceDefault target_02007a58
+#define PlaceDisplayObject target_0200ef44
+#define GetPaletteIndexForTarget target_02007eb0
+#define LoadPaletteFile target_02007a58
 #define gMessageBank target_021a2760
 #define gSaveManagerHigh target_021cad24
 #define gNoCallback target_020bfc00
 #define ResetScreenSettings target_02003b50
-#define CheckFileExistsWhenIdle target_0200604c
+#define LoadScreenSoundGroup target_0200604c
 #define PlayMusicOnce target_02005f30
-#define CommitSaveWithWorkerSync target_0202c25c
+#define WriteSaveAndWait target_0202c25c
 #define StartDisplayFade target_02012198
-#define LoadTwoResources target_0200136c
+#define SetRomDirectory target_0200136c
 #define ResetMenuSoundState target_02005f8c
 #define PlaySoundEffect target_02005ba4
-#define IsStorageFlag2Clear target_02039df4
+#define IsSaveFlag2Clear target_02039df4
 #define InitSceneMessageWindow target_02038de4
 #define LoadCharacterGraphicsFile target_020088e0
 #define ApplyDisplaySettings target_02003e9c
 #define GetMessageString target_0200c3cc
 #define FillTilemapRange target_02008e20
-#define LoadBgPaletteSlot target_020085c0
+#define ClearVramTile target_020085c0
 #define gPalettes target_021a0a6c
 #define gBgLayers target_021a0ad0
 #define gSubBg1 target_021a0b34
@@ -57,26 +57,26 @@ extern u8 target_0219f010[];
 void ResetScreenSettings(ScreenSettings *);
 void LoadScreenTilemap(BgLayer *, char *, int, int);
 void SetMotionReverse(MakerMaticSprite *, int);
-void CheckFileExistsWhenIdle(u8 *, int);
+void LoadScreenSoundGroup(u8 *, int);
 void PlayMusicOnce(u8 *, int);
-void SetControlPositionAndRefresh(MakerMaticSprite *, int, int);
+void PlaceDisplayObject(MakerMaticSprite *, int, int);
 void SetControlVisibility(void *, int);
-int GetSpriteShapeSizeIndex(int);
+int GetPaletteIndexForTarget(int);
 void SetEntryAnimation(MakerMaticSprite *, int, int);
-void CommitSaveWithWorkerSync(u8 *);
+void WriteSaveAndWait(u8 *);
 void StartDisplayFade(SceneFade *, int, int, int, int);
-void LoadTwoResources(char *);
+void SetRomDirectory(char *);
 void ResetMenuSoundState(u8 *, int);
 void PlaySoundEffect(u8 *, int);
-int IsStorageFlag2Clear();
+int IsSaveFlag2Clear();
 void InitSceneMessageWindow(MakerMatic *, u8 *);
-void LoadSceneResourceDefault(u8 *, char *, int);
+void LoadPaletteFile(u8 *, char *, int);
 void LoadCharacterGraphicsFile(int, char *, int, int);
 void ApplyDisplaySettings(ScreenSettings *);
-void EnableButtonAndRefresh(MakerMaticSprite *);
+void JumpObjectMotionToStart(MakerMaticSprite *);
 u8 *GetMessageString(u8 *, int);
 void FillTilemapRange(BgLayer *, int);
-void LoadBgPaletteSlot(int, int);
+void ClearVramTile(int, int);
 }
 
 /* SaveManagerHigh.dirty and SaveRecord.gameMakerOpen (wwdiy/save.h), as byte
@@ -100,7 +100,7 @@ extern "C" void OpenCategorySelectionScreen(MakerMatic *scene) {
   s32 cursorLayoutOffset;
 
   if (*(u8 *)(gSaveManagerHigh + HIGH_DIRTY) != 0) {
-    CommitSaveWithWorkerSync(gSaveManager);
+    WriteSaveAndWait(gSaveManager);
   }
   ResetScreenSettings(gScreens);
   /* Byte offsets from gScreens: most of these fields are not named in
@@ -115,17 +115,17 @@ extern "C" void OpenCategorySelectionScreen(MakerMatic *scene) {
   *(s32 *)((u8 *)gScreens + 0x194) = 0;
   *(s32 *)((u8 *)gScreens + 0x1E8) = 8;
   ApplyDisplaySettings(gScreens);
-  LoadTwoResources(target_021e63a4);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x14)) + (u8 *)gPalettes,
+  SetRomDirectory(target_021e63a4);
+  LoadPaletteFile((0xC * GetPaletteIndexForTarget(0x14)) + (u8 *)gPalettes,
                   target_021e63b0, 0);
-  LoadSceneResourceDefault((0xC * GetSpriteShapeSizeIndex(0x24)) + (u8 *)gPalettes,
+  LoadPaletteFile((0xC * GetPaletteIndexForTarget(0x24)) + (u8 *)gPalettes,
                   target_021e63b0, 0);
   LoadCharacterGraphicsFile(0x34, target_021e63d0, 0, 1);
   LoadScreenTilemap(gBgLayers, target_021e63f0, 0, 0);
   LoadScreenTilemap(&gSubBg0, target_021e6400, 0, 0);
   LoadScreenTilemap(&gSubBg2, target_021e6410, 0, 0);
   FillTilemapRange(&gSubBg1, 0U);
-  LoadBgPaletteSlot(0x25, 0);
+  ClearVramTile(0x25, 0);
   u8 *save = gSaveManager;
   for (; gMakerMaticKind < MAKERMATIC_KINDS; ++gMakerMaticKind) {
     if ((save + gMakerMaticKind)[SAVE_CAN_MAKE])
@@ -137,19 +137,19 @@ extern "C" void OpenCategorySelectionScreen(MakerMatic *scene) {
   }
   /* The chosen kind's record of the layout table, by byte offset. */
   layoutOffset = gMakerMaticKind << MAKERMATIC_LAYOUT_SHIFT;
-  SetControlPositionAndRefresh((MakerMaticSprite *)((gMakerMaticKind * MAKERMATIC_SPRITE_SIZE) + (u8 *)scene->categories),
+  PlaceDisplayObject((MakerMaticSprite *)((gMakerMaticKind * MAKERMATIC_SPRITE_SIZE) + (u8 *)scene->categories),
                   *(short *)(target_021e5da6 + layoutOffset),
                   *(short *)(target_021e5da8 + layoutOffset));
   cursorLayoutOffset = gMakerMaticKind << MAKERMATIC_LAYOUT_SHIFT;
-  SetControlPositionAndRefresh(&scene->categories[MAKERMATIC_CATEGORY_CURSOR], *(short *)(target_021e5da6 + cursorLayoutOffset),
+  PlaceDisplayObject(&scene->categories[MAKERMATIC_CATEGORY_CURSOR], *(short *)(target_021e5da6 + cursorLayoutOffset),
                   *(short *)(target_021e5da8 + cursorLayoutOffset));
   SetEntryAnimation(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 1], 0, 0);
   SetEntryAnimation(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 2], 0, 0);
   SetEntryAnimation(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 3], 0, 0);
-  EnableButtonAndRefresh(&scene->categories[MAKERMATIC_CATEGORY_DECOR]);
-  EnableButtonAndRefresh(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 1]);
-  EnableButtonAndRefresh(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 2]);
-  EnableButtonAndRefresh(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 3]);
+  JumpObjectMotionToStart(&scene->categories[MAKERMATIC_CATEGORY_DECOR]);
+  JumpObjectMotionToStart(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 1]);
+  JumpObjectMotionToStart(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 2]);
+  JumpObjectMotionToStart(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 3]);
   SetMotionReverse(&scene->categories[MAKERMATIC_CATEGORY_DECOR], 0);
   SetMotionReverse(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 1], 0);
   SetMotionReverse(&scene->categories[MAKERMATIC_CATEGORY_DECOR + 2], 0);
@@ -164,8 +164,8 @@ extern "C" void OpenCategorySelectionScreen(MakerMatic *scene) {
   SetControlVisibility(&scene->comicList, 0);
   StartDisplayFade(&scene->fade, SCENE_FADE_IN, 0x10, 1, 1U);
   scene->fade.done = gNoCallback;
-  CheckFileExistsWhenIdle(gSound, MAKERMATIC_MUSIC_CATEGORY_FILE);
-  if (IsStorageFlag2Clear() != 0) {
+  LoadScreenSoundGroup(gSound, MAKERMATIC_MUSIC_CATEGORY_FILE);
+  if (IsSaveFlag2Clear() != 0) {
     PlayMusicOnce(gSound, MAKERMATIC_MUSIC_CATEGORY);
     PlaySoundEffect(scene->sounds[1], MAKERMATIC_SOUND_CATEGORY_MUSIC);
   } else {

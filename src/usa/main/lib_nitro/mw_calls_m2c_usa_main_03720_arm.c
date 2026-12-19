@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadSubBg0CharData main_02091d24_usa_m2c
 #define LoadBgScreenDataE main_02091c64_usa_m2c

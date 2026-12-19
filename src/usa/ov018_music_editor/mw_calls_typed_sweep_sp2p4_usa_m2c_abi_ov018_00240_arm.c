@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define UpdateSongLengthTimeDigits ov018_021f38f0_usa_m2c_abi_sweep_sp2p4_byte
 #define SetSpriteAnimationIndex target_0200aa2c
@@ -12,12 +11,11 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
 #include "wwdiy/music_editor.h"
-typedef s32 M2C_UNK;
 /* _s32_div_f returns the remainder in r1; target_020b3f68_pair is that
  * function declared to return both registers. */
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 
-M2C_UNK SetSpriteAnimationIndex();
+void SetSpriteAnimationIndex();
 extern u64 target_020b3f68_pair();
 extern MusicSong *gMusicSong;
 s16 _s32_div_f();

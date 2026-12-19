@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define InitLidCallbacks main_02026910_usa_ghidra
 #define InitOsTimerSubsystem target_0209b6b0

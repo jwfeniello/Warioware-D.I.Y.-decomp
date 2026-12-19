@@ -1,16 +1,16 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define SelectShipShape ov016_021e3358_usa_UpdateSceneSelectionWidget
 #define SetControlVisibility target_0200ea20
-#define ActivateButtonAndPlaySound target_02037bd4
-#define MoveSpriteToObjectPos target_0200f144
-#define SeekControlAnimationToEnd target_0200e360
+#define ShowButtonStateAndPlaySound target_02037bd4
+#define MoveDisplayObjectToObject target_0200f144
+#define JumpObjectMotionToEnd target_0200e360
 /* NAMES END */
 #include "wwdiy/ship_screen.h"
 extern "C" {
-void SetControlVisibility(ShipSprite *, int), MoveSpriteToObjectPos(ShipSprite *, ShipSprite *, int, int),
-    SeekControlAnimationToEnd(ShipSprite *);
+void SetControlVisibility(ShipSprite *, int), MoveDisplayObjectToObject(ShipSprite *, ShipSprite *, int, int),
+    JumpObjectMotionToEnd(ShipSprite *);
 /* Sets a sprite's animation (set, index) and plays its sound. */
-void ActivateButtonAndPlaySound(ShipScreen *, ShipSprite *, int set, int animation, int soundOffset);
+void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int set, int animation, int soundOffset);
 extern int gShipKind;
 }
 
@@ -25,12 +25,12 @@ extern "C" void SelectShipShape(ShipScreen *ship, int selection) {
   if (selection >= 0 && selection < SHIP_SHAPES) {
     bool shown = MENU_CONTROL_BITS(&ship->shapes[SHIP_SHAPE_CURSOR])->visible != 0;
     SetControlVisibility(&ship->shapes[SHIP_SHAPE_CURSOR], 1);
-    MoveSpriteToObjectPos(&ship->shapes[SHIP_SHAPE_CURSOR], &ship->shapes[ship->shape], 8, 4);
+    MoveDisplayObjectToObject(&ship->shapes[SHIP_SHAPE_CURSOR], &ship->shapes[ship->shape], 8, 4);
     if (!shown)
-      SeekControlAnimationToEnd(&ship->shapes[SHIP_SHAPE_CURSOR]);
-    ActivateButtonAndPlaySound(ship, &ship->shapes[SHIP_SHAPE_CURSOR], gShipKind,
+      JumpObjectMotionToEnd(&ship->shapes[SHIP_SHAPE_CURSOR]);
+    ShowButtonStateAndPlaySound(ship, &ship->shapes[SHIP_SHAPE_CURSOR], gShipKind,
                                gShipKind == SHIP_KIND_GAME ? ship->shape : 0, 0);
-    ActivateButtonAndPlaySound(ship, &ship->preview[3], gShipKind, ship->shape % 8, 0);
+    ShowButtonStateAndPlaySound(ship, &ship->preview[3], gShipKind, ship->shape % 8, 0);
   } else
     SetControlVisibility(&ship->shapes[SHIP_SHAPE_CURSOR], 0);
 }

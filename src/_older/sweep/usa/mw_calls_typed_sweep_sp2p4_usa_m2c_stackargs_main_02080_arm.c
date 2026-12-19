@@ -1,6 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetSceneEntryChildVisibility main_0204f500_usa_m2c_stackargs_sweep_sp2p4_natural
+#define ShowEventObjectSprite main_0204f500_usa_m2c_stackargs_sweep_sp2p4_natural
 #define SetControlVisibility target_0200ea20
 /* NAMES END */
 typedef unsigned int u32;
@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 void SetControlVisibility(void *, s32);
 
-void SetSceneEntryChildVisibility(void *arg0, s32 arg1, s32 arg2) {
+void ShowEventObjectSprite(void *arg0, s32 arg1, s32 arg2) {
     void *temp_r0;
 
     if (arg1 < 0) {

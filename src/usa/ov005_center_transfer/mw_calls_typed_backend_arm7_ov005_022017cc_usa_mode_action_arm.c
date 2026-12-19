@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ClearGlobalFlagD3AndCall ov005_022017cc_usa_mode_action
 #define CancelPromptWindow target_020387d4

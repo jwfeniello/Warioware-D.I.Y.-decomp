@@ -13,7 +13,7 @@
 #define gMusicEditPatternIndex target_021a2bac
 #define CreateMicrogameObject target_0202ea98
 #define StopSongPreview target_021e2acc
-#define ClearEntryFlag target_0202ec8c
+#define MarkGamePatternUsed target_0202ec8c
 #define GetFreeObjectTileCount target_0203135c
 /* NAMES END */
 typedef unsigned char u8;
@@ -31,7 +31,7 @@ extern int gMakerArtItem, gGraphicsEditTarget, gGraphicsObjectExisted, gGraphics
     gGraphicsMenuAnimation, gMusicEditPatternIndex, target_021a2c40, target_020c0b60;
 void RequestSceneMode(void *manager, int mode), StartGameBackground(u8 *game),
     CreateMicrogameObject(u8 *game, int object, int), StopSongPreview(MicrogameMaker *scene, MakerWidget *button),
-    ClearEntryFlag(u8 *game, int);
+    MarkGamePatternUsed(u8 *game, int);
 int IsObjectSlotUsed(u8 *game, int object);
 unsigned short GetFreeObjectTileCount(u8 *game);
 }
@@ -75,7 +75,7 @@ extern "C" void OpenMakerPartEditor(MicrogameMaker *scene) {
     RequestSceneMode(scene->base.manager, MAKER_SCENE_MUSIC);
     /* Through a byte pointer: `&MAKER_GAME_SYMBOL` alone compiles differently. */
     u8 **game = (u8 **)((u8 *)&MAKER_GAME_SYMBOL + 0);
-    ClearEntryFlag(*game, 0);
+    MarkGamePatternUsed(*game, 0);
     target_021a2be8 = *game;
     gMusicEditSong = *game + MAKER_GAME_SONG;
     target_021a2c4c = *game + MAKER_GAME_EDIT_STATS;

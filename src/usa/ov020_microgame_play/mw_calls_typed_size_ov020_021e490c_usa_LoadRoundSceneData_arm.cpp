@@ -1,17 +1,17 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define LoadPlayRoundGame ov020_021e490c_usa_LoadRoundSceneData
-#define LoadSaveRecordToBuffer target_0202be60
+#define LoadWholeCreation target_0202be60
 #define BuildTextGlyphs target_020123a0
 #define gSound target_020ca010
-#define LoadTwoResources target_0200136c
-#define ReadSaveRecordFromCard target_0202bcd0
+#define SetRomDirectory target_0200136c
+#define LoadCreationFile target_0202bcd0
 #define RestartMicrogameRuntime target_01ff9d5c
 #define DrawRemappedSpriteText target_02039bd8
 #define SetMicrogameDisplayGame target_02033aa0
-#define WriteTileRegionIfLoaded target_0203416c
+#define LoadMicrogameDisplayBackground target_0203416c
 #define BuildObjectAnimationTiles target_02034190
-#define LoadSoundDataWhenIdle target_02005fb0
-#define ClearTextFieldTerminator target_020315e4
+#define LoadSoundGroupIntoHeap target_02005fb0
+#define GetGameCommand target_020315e4
 /* NAMES END */
 
 #include "wwdiy/microgame_play.h"
@@ -24,18 +24,18 @@ extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
 extern u8 gSaveWorkBuffer[], target_021e8078[], gSound[];
 extern int gPlayLengthTicks[];
-void LoadSaveRecordToBuffer(SaveManager *, u8 *buffer, int kind, int group, int index),
-    LoadTwoResources(u8 *), ReadSaveRecordFromCard(SaveManager *, u8 *buffer, int kind, int id),
+void LoadWholeCreation(SaveManager *, u8 *buffer, int kind, int group, int index),
+    SetRomDirectory(u8 *), LoadCreationFile(SaveManager *, u8 *buffer, int kind, int id),
     RestartMicrogameRuntime(MicrogameRuntime *),
     DrawRemappedSpriteText(PlayWidget *, u8 *font, int text, int, int, int),
-    SetMicrogameDisplayGame(u8 *display, u8 *game, int), WriteTileRegionIfLoaded(u8 *display),
-    BuildObjectAnimationTiles(u8 *display), LoadSoundDataWhenIdle(u8 *, int, int),
+    SetMicrogameDisplayGame(u8 *display, u8 *game, int), LoadMicrogameDisplayBackground(u8 *display),
+    BuildObjectAnimationTiles(u8 *display), LoadSoundGroupIntoHeap(u8 *, int, int),
     BuildTextGlyphs(PlayLabel *, int, int, int, int, int, int, int, int, u8 *, int,
                     u8 *, int, int, int);
-int ClearTextFieldTerminator(u8 *game);
+int GetGameCommand(u8 *game);
 }
 
-/* LoadSaveRecordToBuffer groups of PLAY_MODE_SLOT_8 and PLAY_MODE_SLOT_9. */
+/* LoadWholeCreation groups of PLAY_MODE_SLOT_8 and PLAY_MODE_SLOT_9. */
 #define SAVE_GROUP_SLOT_8 8
 #define SAVE_GROUP_SLOT_9 9
 /* Bytes of the game data: two strings (the title and the subtitle), each
@@ -73,20 +73,20 @@ extern "C" void LoadPlayRoundGame(MicrogamePlay *play) {
     break;
   case PLAY_MODE_SETS:
   case PLAY_MODE_SETS_TO_BOSS:
-    LoadSaveRecordToBuffer(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME,
+    LoadWholeCreation(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME,
                            play->rounds.selectedKind, play->rounds.selectedId);
     break;
   case PLAY_MODE_SLOT_8:
-    LoadSaveRecordToBuffer(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME, SAVE_GROUP_SLOT_8,
+    LoadWholeCreation(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME, SAVE_GROUP_SLOT_8,
                            gSaveManagerHigh.unknown28b54);
     break;
   case PLAY_MODE_SLOT_9:
-    LoadSaveRecordToBuffer(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME, SAVE_GROUP_SLOT_9,
+    LoadWholeCreation(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME, SAVE_GROUP_SLOT_9,
                            gSaveManagerHigh.unknown28b54);
     break;
   case PLAY_MODE_PLAYLIST:
-    LoadTwoResources(target_021e8078);
-    ReadSaveRecordFromCard(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME,
+    SetRomDirectory(target_021e8078);
+    LoadCreationFile(&gSaveManager, gSaveWorkBuffer, SAVE_KIND_GAME,
                            gPlayList[play->gamesPlayed % gPlayListLength]);
     break;
   }
@@ -104,20 +104,20 @@ extern "C" void LoadPlayRoundGame(MicrogamePlay *play) {
   play->playLength = gPlayLengthTicks[gPlayGame[GAME_LENGTH_SETTING]];
   play->loadTime = play->time;
   DrawRemappedSpriteText(&play->commandText, play->fontSmall,
-                         ClearTextFieldTerminator(gPlayGame), 0, 9, 0);
+                         GetGameCommand(gPlayGame), 0, 9, 0);
   SetMicrogameDisplayGame(play->display, gPlayGame, 24);
-  WriteTileRegionIfLoaded(play->display);
+  LoadMicrogameDisplayBackground(play->display);
   BuildObjectAnimationTiles(play->display);
   u8 *title = gPlayGame;
   title[GAME_TITLE_END] = 0;
   u8 *subtitle = gPlayGame;
   subtitle[GAME_SUBTITLE_END] = 0;
-  BuildTextGlyphs(&play->labels[PLAY_LABEL_TITLE], play->sprites[PLAY_SPRITES_TEXT].palette, 640, 13,
+  BuildTextGlyphs(&play->labels[PLAY_LABEL_TITLE], play->sprites[PLAY_SPRITES_TEXT].cells, 640, 13,
                   15, 2, 32, 16, 16, title + GAME_TITLE, 1, play->fontSmall, 1, 0, 1);
-  BuildTextGlyphs(&play->labels[PLAY_LABEL_SUBTITLE], play->sprites[PLAY_SPRITES_TEXT].palette, 640,
+  BuildTextGlyphs(&play->labels[PLAY_LABEL_SUBTITLE], play->sprites[PLAY_SPRITES_TEXT].cells, 640,
                   25, 15, 2, 32, 16, 16, subtitle + GAME_SUBTITLE, 1, play->fontSmall, 1, 1, 1);
   if (gPlayMode == PLAY_MODE_SETS && gPlaySet == PLAY_SET_MUSIC_CUES) {
     int n = play->gamesInLevel % MUSIC_CUES;
-    LoadSoundDataWhenIdle(gSound, MUSIC_CUE_SLOT_FIRST + (n & 1), MUSIC_CUE_DATA_FIRST + n);
+    LoadSoundGroupIntoHeap(gSound, MUSIC_CUE_SLOT_FIRST + (n & 1), MUSIC_CUE_DATA_FIRST + n);
   }
 }

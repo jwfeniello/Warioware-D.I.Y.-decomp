@@ -8,20 +8,20 @@
 #define gGraphicsEditObject target_021a2bcc
 #define gGraphicsEditAnimation target_021a2c8c
 #define WritePackedTileRegion target_01ff8bc4
-#define FlushCopyGraphicsTiles target_020086d8
+#define CopyToVram target_020086d8
 #define SetSpritePosition_021e30a0 target_021e30a0
 #define GetObjectSize target_02030fec
 #define GetObjectArtFrameCount target_02031458
 #define GetObjectFrameTiles_02031498 target_02031498
 #define ConstructImageBuffer target_01ff81c4
 #define DestructImageBuffer target_01ff81fc
-#define InitFramePreviewCanvas target_02035d60
+#define InitObjectFrameCanvas target_02035d60
 #define ReadPackedTileRegion target_01ff8ab0
 #define AllocWithFlags target_02002730
 #define FreeHeapLocked target_0200274c
 #define SetEntryAnimation target_02011960
 #define GetSpriteTileNumber target_0200aa84
-#define MoveControlToControl target_0200ef78
+#define PlaceDisplayObjectAt target_0200ef78
 /* NAMES END */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -46,18 +46,18 @@ int GetObjectArtFrameCount(u8 *ctx, int a, int b);
 u8 *GetObjectFrameTiles_02031498(u8 *ctx, int a, int b, int c);
 void ConstructImageBuffer(Preview *p);
 void DestructImageBuffer(Preview *p);
-void InitFramePreviewCanvas(Preview *p, int type);
+void InitObjectFrameCanvas(Preview *p, int type);
 void ReadPackedTileRegion(u8 *src, u8 *dst);
 void WritePackedTileRegion(Preview *p, u8 *data);
 u8 *AllocWithFlags(int a, int b);
 void FreeHeapLocked(u8 *p);
-void FlushCopyGraphicsTiles(int a, u8 *data, u32 offset, u32 size);
+void CopyToVram(int a, u8 *data, u32 offset, u32 size);
 void SetEntryAnimation(u8 *obj, int a, int b);
 void SetSpriteAnimationIndex(u8 *obj, s16 v);
 int GetSpriteTileNumber(u8 *obj);
 void SetControlVisibility(u8 *obj, int visible);
 void SetMotionOffset(u8 *obj, s16 x, s16 y);
-void MoveControlToControl(u8 *obj, u8 *target);
+void PlaceDisplayObjectAt(u8 *obj, u8 *target);
 void SetSpritePosition_021e30a0(u8 *obj, s16 x, s16 y);
 }
 
@@ -111,7 +111,7 @@ extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
     SetControlVisibility(self + 0x1b800, 0);
 
     ConstructImageBuffer(&preview);
-    InitFramePreviewCanvas(&preview, type);
+    InitObjectFrameCanvas(&preview, type);
     for (int i = 0; i < 4; i++) {
         s16 x = (s16)((i % 2) * 100 - 0x32);
         s16 y = (s16)((i / 2) * 0x46 - 0x23);
@@ -141,14 +141,14 @@ extern "C" void RefreshGraphicsFramePreviews(u8 *self, int upload)
             } else {
                 WritePackedTileRegion(&preview, GetObjectFrameTiles_02031498(gSaveWriteRecord, gGraphicsEditObject, SEL, i));
             }
-            FlushCopyGraphicsTiles(0x28, preview.data, tile << 7, preview.size);
-            if (upload) FlushCopyGraphicsTiles(0x18, preview.data, tile << 7, preview.size);
+            CopyToVram(0x28, preview.data, tile << 7, preview.size);
+            if (upload) CopyToVram(0x18, preview.data, tile << 7, preview.size);
         }
     }
     if (upload) {
         FLD(self, 0x1cdc0, s32) = 0;
         u8 *w = self + 0x178f0;
-        MoveControlToControl(w, self + 0x19da0);
+        PlaceDisplayObjectAt(w, self + 0x19da0);
         SetEntryAnimation(w, 1, type);
     }
     DestructImageBuffer(&preview);

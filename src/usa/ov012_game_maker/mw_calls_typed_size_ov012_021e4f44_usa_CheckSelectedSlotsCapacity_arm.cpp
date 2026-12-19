@@ -8,9 +8,9 @@
 #define CountArtBlocks target_02031200
 #define PlaySoundEffect target_02005ba4
 #define ShowPromptSingleA target_02038514
-#define ActivateButtonAndPlaySound target_02037bd4
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define StartMotionDelay target_0200f274
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 /* NAMES END */
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
@@ -23,9 +23,9 @@ int CountArtBlocks(u8 *game, int object, int animation);
 void PlaySoundEffect(void *sound, int effect),
     ShowSelectionPromptMessage(void *scene, int message, void *tiles, int firstTile),
     ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst),
-    ActivateButtonAndPlaySound(void *scene, void *button, int, int, int),
+    ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int),
     StartMotionDelay(void *control, int animation),
-    MoveWidgetToAbsolutePositionAlt(void *control, int x, int y, int, int),
+    MoveDisplayObjectTo(void *control, int x, int y, int, int),
     SetMotionReverse(void *control, int active);
 }
 
@@ -44,9 +44,9 @@ extern "C" void ConfirmMakerImportAnimations(MicrogameMaker *scene, MakerWidget 
     if (scene->importAnimations[i])
       cost += CountArtBlocks(*(u8 **)(gSaveManagerHigh + MAKER_GAME_OFFSET), gMakerObject, i);
   if (points >= cost) {
-    ActivateButtonAndPlaySound(scene, button, 0, 1, 0);
+    ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
     MAKER_BASE_WIDGET_FLAGS(scene) &= ~MAKER_ACTIVE;
-    MoveWidgetToAbsolutePositionAlt(&scene->capacityList, 72, 0, 8, 4);
+    MoveDisplayObjectTo(&scene->capacityList, 72, 0, 8, 4);
     SetMotionReverse(&scene->capacityList, 0);
     scene->base.control.flags |= MAKER_LOCKED;
     StartMotionDelay(&scene->base.control, MAKER_ANIMATION_CLOSE);

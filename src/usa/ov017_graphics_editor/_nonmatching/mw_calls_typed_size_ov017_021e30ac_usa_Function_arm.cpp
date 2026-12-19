@@ -1,5 +1,6 @@
 /* WarioWare D.I.Y., ARM946E-S. ov017 021e30ac: per-frame update of a scrollable canvas view. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
+#define UpdateGraphicsEditorFrame ov017_021e30ac_usa_Function
 #define SetEntryAnimation target_02011960
 #define gGraphicsEditTarget target_021a2c94
 #define StopSoundHandle_02005be0 target_02005be0
@@ -20,13 +21,14 @@
 #define SprayCanvasBrush target_02012f54
 #define ClampInt_021e4664 target_021e4664
 #define GetObjectArtFrameCount target_02031458
-#define GetSpriteTileOffsetForEngine target_020168f8
+#define QueueTileLayerUpload target_020168f8
 #define gKeyInput target_020c975c
 #define gGraphicsEditAnimation target_021a2c8c
 #define gSaveWriteRecord target_021cb850
 #define DrawEditorGlyphWithSprite target_021f1524
 #define RuntimeU32Div target_020b4174
 #define OnGraphicsCanvasTouchDrag target_021e675c
+#define UpdateCanvasEdgeScroll target_021e69cc
 #define ClampCanvasScrollAndUpdateArrows target_021f180c
 #define DrawSelectionFrame target_021f2d0c
 #define CopyBackgroundUnderObject target_021f2b74
@@ -38,7 +40,7 @@
 #define DrawNextMessageGlyph target_02039198
 #define UpdatePromptPaletteCycle target_020378f8
 #define UpdateCanvasZoom target_021f15a0
-#define DecrementCounter_02039d1c target_02039d1c
+#define CountDownIdleTimer target_02039d1c
 #define IncrementCounter target_02039d4c
 #define gGraphicsEditFrame target_021a2c88
 /* NAMES END */
@@ -56,7 +58,7 @@ extern "C" void QueueCanvasToVramDmaCopy(...);
 extern "C" u64 RuntimeU32Div(s32, s32);
 extern "C" s32 _s32_div_f(s32, s32);
 extern "C" void OnGraphicsCanvasTouchDrag(...);
-extern "C" void target_021e69cc(...);
+extern "C" void UpdateCanvasEdgeScroll(...);
 extern "C" void SetEntryAnimation(...);
 extern "C" void PlaySoundOnce(...);
 extern "C" void StopSoundHandle_02005be0(...);
@@ -76,12 +78,12 @@ extern "C" void DrawDashedCanvasRectangle(...);
 extern "C" void DrawDashedCanvasLine(...);
 extern "C" void DrawDashedCanvasEllipse(...);
 extern "C" s32 GetObjectArtFrameCount(...);
-extern "C" void GetSpriteTileOffsetForEngine(...);
+extern "C" void QueueTileLayerUpload(...);
 extern "C" u16 *GetTouchHistoryEntry(...);
 extern "C" void DrawNextMessageGlyph(...);
 extern "C" void UpdatePromptPaletteCycle(...);
 extern "C" void UpdateCanvasZoom(...);
-extern "C" s32 DecrementCounter_02039d1c(...);
+extern "C" s32 CountDownIdleTimer(...);
 extern "C" void IncrementCounter(...);
 
 extern "C" u8 gKeyInput[];
@@ -227,7 +229,7 @@ struct Self {
             StopSoundHandle_02005be0(P + 0x2b84, 0);                                 \
     } while (0)
 
-extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
+extern "C" void UpdateGraphicsEditorFrame(void *self, s32 a1, s32 a2, u32 a3)
 {
     Self *S = (Self *)self;
     /* r3v is a dead leftover (02039d4c reads only r1); kept to limit edits. */
@@ -319,7 +321,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
             u8 *obj = P + 0x1b970;
             if (VFN(obj, 0x2c)(obj) != 0)
                 OnGraphicsCanvasTouchDrag(self, obj);
-            target_021e69cc(self, obj);
+            UpdateCanvasEdgeScroll(self, obj);
         }
         SetEntryAnimation(P + 0xb768, 0, 0);
         SetEntryAnimation(P + 0xb8d8, 0, 0);
@@ -572,8 +574,8 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
         }
     }
 
-    GetSpriteTileOffsetForEngine(P + 0x1cdd4 + GIDX * 0xc);
-    GetSpriteTileOffsetForEngine(P + 0x1ce04 + GIDX * 0xc);
+    QueueTileLayerUpload(P + 0x1cdd4 + GIDX * 0xc);
+    QueueTileLayerUpload(P + 0x1ce04 + GIDX * 0xc);
     {
         u16 a0 = *GetTouchHistoryEntry(gTouchInput, 0xc);
         if (*GetTouchHistoryEntry(gTouchInput, 0) == a0) {
@@ -618,7 +620,7 @@ extern "C" void ov017_021e30ac_usa_Function(void *self, s32 a1, s32 a2, u32 a3)
     case 1:
     case 3:
     case 4:
-        if (DecrementCounter_02039d1c(self) != 0) {
+        if (CountDownIdleTimer(self) != 0) {
             u8 *base = *(u8 **)(gSaveManagerHigh + 0xb2c);
             u32 n = *(u32 *)(base + 0xea6c);
             r3v = (u32)base;

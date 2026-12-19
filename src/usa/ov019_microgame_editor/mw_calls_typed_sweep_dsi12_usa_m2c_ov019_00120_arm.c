@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DrawObjectAnimationName ov019_021f1790_usa_m2c_sweep_dsi12_byte
 #define gSaveWriteRecord target_021cb850
@@ -8,11 +7,10 @@
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
-typedef s32 M2C_UNK;
 #include "wwdiy/microgame_editor.h"
 
- DrawSpriteText_020376c4();
-M2C_UNK * GetObjectArtName();
+s32 DrawSpriteText_020376c4();
+void * GetObjectArtName();
 extern s32 gSaveWriteRecord;   /* CurrentGame: the game being edited */
 s32 IsObjectSlotUsed();
 

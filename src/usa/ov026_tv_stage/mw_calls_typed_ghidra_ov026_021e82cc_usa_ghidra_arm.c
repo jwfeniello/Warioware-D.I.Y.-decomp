@@ -1,75 +1,59 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructTvStage ov026_021e82cc_usa_ghidra
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestructTilemap target_02008c44
 #define DestroyArray target_020b6020
-#define FreeHeapLocked target_0200274c
 #define DestroySoundHandle target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define DestructImageBuffer target_01ff81fc
+#define FreeHeapLocked target_0200274c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/tv_stage.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern s32 DestroySoundHandle();
-extern s32 DestructWidget_02012898();
-extern s32 DestructMicrogameRuntimeSceneBase();
-extern u8 target_021ed360[];
-extern u8 target_021ed77c[];
-extern u8 target_021ed7dc[];
-extern u8 target_021ed8dc[];
-extern void * DestructImageBuffer();
-extern void * DestructTilemap();
+extern int DestroySoundHandle();
+extern int DestructSprite();
+extern int DestructMicrogameRuntimeSceneBase();
+extern void *DestructImageBuffer();
+extern void *DestructTilemap();
 extern void FreeHeapLocked();
 extern void DestroyArray();
 
-int DestructTvStage(int arg0)
+#define FREE_FILE(file) \
+    if ((file) != 0) { \
+        FreeHeapLocked(file); \
+        (file) = 0; \
+    }
 
+/* The destructor of the TV stage: frees the cell and animation files, then
+ * destroys the members from the last to the first and the play scene. */
+TvStage *DestructTvStage(TvStage *stage)
 {
-  *(undefined4 *)arg0 = ((u32)target_021ed77c);
-  *(undefined4 *)(arg0 + 0x43e68) = ((u32)target_021ed8dc);
-  *(undefined4 *)(arg0 + 0x38) = ((u32)target_021ed7dc);
-  if (*(int *)(arg0 + 0x422ec) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x422ec));
-    *(undefined4 *)(arg0 + 0x422ec) = 0;
-  }
-  if (*(int *)(arg0 + 0x422f0) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x422f0));
-    *(undefined4 *)(arg0 + 0x422f0) = 0;
-  }
-  if (*(int *)(arg0 + 0x422fc) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x422fc));
-    *(undefined4 *)(arg0 + 0x422fc) = 0;
-  }
-  if (*(int *)(arg0 + 0x42300) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x42300));
-    *(undefined4 *)(arg0 + 0x42300) = 0;
-  }
-  DestructWidget_02012898(arg0 + 0x43ce4);
-  DestructWidget_02012898(arg0 + 0x43b74);
-  DestructWidget_02012898(arg0 + 0x43a04);
-  DestroyArray(arg0 + 0x43724,2,0x170,DestructWidget_02012898);
-  DestroyArray(arg0 + 0x43444,2,0x170,DestructWidget_02012898);
-  DestructWidget_02012898(arg0 + 0x432d4);
-  DestructWidget_02012898(arg0 + 0x43164);
-  DestructWidget_02012898(arg0 + 0x42ff4);
-  DestroyArray(arg0 + 0x42a34,4,0x170,DestructWidget_02012898);
-  DestroyArray(arg0 + 0x425e4,3,0x170,DestructWidget_02012898);
-  DestroySoundHandle(arg0 + 0x425dc);
-  DestructTilemap((undefined *)(arg0 + 0x425c8));
-  DestructTilemap((undefined *)(arg0 + 0x425b4));
-  DestructTilemap((undefined *)(arg0 + 0x425a0));
-  DestructTilemap((undefined *)(arg0 + 0x4258c));
-  DestroyArray(arg0 + 0x42474,0xe,0x14,DestructTilemap);
-  DestroyArray(arg0 + 0x423c0,9,0x14,DestructTilemap);
-  DestroyArray(arg0 + 0x42334,7,0x14,DestructTilemap);
-  DestructImageBuffer((undefined *)(arg0 + 0x4230c));
-  DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021ed360));
-  return arg0;
+    stage->play.vtable = gTvStageVtable;
+    *(void ***)(stage + 1) = gTvStageVirtualBaseVtable;
+    *(void ***)stage->play.control = gTvStageControlVtable;
+    FREE_FILE(stage->mainSprites.files[0]);
+    FREE_FILE(stage->mainSprites.files[1]);
+    FREE_FILE(stage->subSprites.files[0]);
+    FREE_FILE(stage->subSprites.files[1]);
+    DestructSprite(&stage->signal);
+    DestructSprite(&stage->plate);
+    DestructSprite(&stage->message);
+    DestroyArray(stage->speakers, 2, sizeof(StageSprite), DestructSprite);
+    DestroyArray(stage->mustache, 2, sizeof(StageSprite), DestructSprite);
+    DestructSprite(&stage->unused432D4);
+    DestructSprite(&stage->scoreBox);
+    DestructSprite(&stage->emblem);
+    DestroyArray(stage->dials, TV_DIALS, sizeof(StageSprite), DestructSprite);
+    DestroyArray(stage->scoreDigits, TV_SCORE_DIGITS, sizeof(StageSprite), DestructSprite);
+    DestroySoundHandle(stage->sound);
+    DestructTilemap(&stage->gameOverSub);
+    DestructTilemap(&stage->gameOverMain);
+    DestructTilemap(&stage->frameSub);
+    DestructTilemap(&stage->frameMain);
+    DestroyArray(stage->pictures, TV_PICTURES, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->openSub, TV_OPEN_SUB_FRAMES, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->openMain, TV_OPEN_MAIN_FRAMES, sizeof(BgLayer), DestructTilemap);
+    DestructImageBuffer(&stage->blankTile);
+    DestructMicrogameRuntimeSceneBase(stage, gTvStageConstructionTables);
+    return stage;
 }
-

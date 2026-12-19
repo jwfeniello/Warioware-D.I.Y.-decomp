@@ -3,8 +3,8 @@
 #define PrepareTransferBufferAndPrompt ov005_021ef0e0_usa_m2c_consensus_composed
 #define GetTransferPromptPayloadBuffer target_022029dc
 #define GetTransferBuffer_0220298c target_0220298c
-#define ComputeRecordChecksum target_0202d8dc
-#define ComputeSaveRecordChecksum target_0202d914
+#define SetCreationHeaderChecksum target_0202d8dc
+#define SetCreationBodyChecksum target_0202d914
 #define ResetTransferStreamState target_0220348c
 /* NAMES END */
 typedef unsigned int u32;
@@ -19,8 +19,8 @@ extern M2C_UNK target_02205fa0;
 extern s32 target_021a2b80;
 s32 GetTransferPromptPayloadBuffer();
 void * GetTransferBuffer_0220298c();
-void ComputeRecordChecksum();
-void ComputeSaveRecordChecksum();
+void SetCreationHeaderChecksum();
+void SetCreationBodyChecksum();
 void ResetTransferStreamState();
 
 void PrepareTransferBufferAndPrompt(void *arg0) {
@@ -31,8 +31,8 @@ void PrepareTransferBufferAndPrompt(void *arg0) {
     void *temp_r0;
 
     temp_r0 = GetTransferBuffer_0220298c(arg0, (void **) target_021a2b80, NULL);
-    ComputeRecordChecksum(temp_r0);
-    ComputeSaveRecordChecksum(temp_r0);
+    SetCreationHeaderChecksum(temp_r0);
+    SetCreationBodyChecksum(temp_r0);
     frame.sp0 = 0;
     ResetTransferStreamState(arg0, GetTransferPromptPayloadBuffer(arg0, (void **) target_021a2b80, &frame.sp0), frame.sp0);
     M2C_FIELD(arg0, Copy2 *, 0x2588) = M2C_FIELD(&target_02205fa0, const Copy2 *, 0x360);

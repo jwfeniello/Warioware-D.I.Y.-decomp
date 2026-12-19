@@ -1,4 +1,3 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define ShowTransferModeTilemap ov005_021fd338_usa_nested
 #define ReleaseTransferLists target_021fd420

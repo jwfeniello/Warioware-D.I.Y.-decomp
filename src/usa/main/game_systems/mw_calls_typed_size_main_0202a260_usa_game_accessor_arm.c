@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define AreAllSecondaryEntriesComplete main_0202a260_usa_game_accessor
+#define AreAllTechniquesComplete main_0202a260_usa_game_accessor
 #define gMenuEntryCounts target_020c0df0
 /* NAMES END */
 #include "wwdiy/save.h"
@@ -9,7 +9,7 @@ extern const int MenuEntryCounts[4];
 
 /* Returns 1 when every secondary menu entry (TECHNIQUE_TOTAL of them)
  * is complete. */
-int AreAllSecondaryEntriesComplete(const SaveRecord *save) {
+int AreAllTechniquesComplete(const SaveRecord *save) {
     int index;
     int count = MenuEntryCounts[TECHNIQUE_TOTAL];
 

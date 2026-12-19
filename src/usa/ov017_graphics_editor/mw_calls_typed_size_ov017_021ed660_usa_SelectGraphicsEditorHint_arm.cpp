@@ -6,11 +6,12 @@
 #define SetControlVisibility target_0200ea20
 #define gBgLayers target_021a0ad0
 #define gMessageBank target_021a2760
+#define gPaintScreenCallbacks target_02202600
 #define gNoCallback target_020bfc00
 #define SetWidgetTextFromTable target_02037c78
 #define LoadGraphicsEditorResourceSet target_021e48c8
 #define BuildTextToolImage target_021f0d50
-#define MoveWidgetToAbsolutePositionAlt target_0200f084
+#define MoveDisplayObjectTo target_0200f084
 #define NNS_G2dMapScrToCharText target_0208b14c
 #define RewindMotion target_0200d4b4
 #define G2_GetBG1CharPtr target_02091228
@@ -40,10 +41,10 @@ struct HintCanvas {
 };
 extern "C" {
 extern u8 gBgLayers[], gMessageBank[], gRandom[]; /* gRandom: random state */
-extern MemberCallbackRecord target_02202600[], gNoCallback; /* the callback table, the empty callback */
+extern MemberCallbackRecord gPaintScreenCallbacks[], gNoCallback; /* the callback table, the empty callback */
 void PlaySoundEffect(GraphicsSound *, int), SetWidgetTextFromTable(GraphicsEditor *, GraphicsWidget *, int),
     LoadGraphicsEditorResourceSet(GraphicsEditor *), BuildTextToolImage(GraphicsEditor *, int),
-    MoveWidgetToAbsolutePositionAlt(GraphicsWidget *, int, int, int, int),
+    MoveDisplayObjectTo(GraphicsWidget *, int, int, int, int),
     NNS_G2dMapScrToCharText(u8 *, int, int, int, int, int, int, int),
     NNS_G2dCharCanvasInitForBG(HintCanvas *, u8 *, int, int, int), RewindMotion(unsigned char *),
     SetControlVisibility(GraphicsWidget *, int);
@@ -78,7 +79,7 @@ extern "C" void SelectGraphicsFontSet(GraphicsEditor *editor, GraphicsWidget *bu
   SetWidgetTextFromTable(editor, button, 0);
   LoadGraphicsEditorResourceSet(editor);
   BuildTextToolImage(editor, BOTH_ENGINES_OBJ);
-  MoveWidgetToAbsolutePositionAlt(&editor->fontWidgets[FONT_CURSOR], button->x, button->y, 8, 4);
+  MoveDisplayObjectTo(&editor->fontWidgets[FONT_CURSOR], button->x, button->y, 8, 4);
   NNS_G2dMapScrToCharText(*(u8 **)(gBgLayers + 24), 22, 2, 5, 9, 32, 768, 0);
   HintCanvas canvas;
   NNS_G2dCharCanvasInitForBG(&canvas, G2_GetBG1CharPtr() + 0x6000, 22, 2, 4);
@@ -87,7 +88,7 @@ extern "C" void SelectGraphicsFontSet(GraphicsEditor *editor, GraphicsWidget *bu
       gMessageBank, RandomRangeInclusive_01ff80b4(gRandom, 0, 9) + HINT_MESSAGE);
   editor->hintTextX = 0;
   RewindMotion(editor->fontWidgets[FONT_HINT_TEXT].motion);
-  MemberCallbackRecord cb = target_02202600[CALLBACK_DRAW_HINT];
+  MemberCallbackRecord cb = gPaintScreenCallbacks[CALLBACK_DRAW_HINT];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&editor->fontWidgets[FONT_HINT_TEXT].callbackA4 = cb;
   editor->fontWidgets[FONT_HINT_TEXT].flags40 &= ~1;

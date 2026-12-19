@@ -2,6 +2,7 @@
 #define UpdateEditorTimelineCounter ov019_021fb778_usa_UpdateEditorTimelineCounter
 #define SetControlVisibility target_0200ea20
 #define SetEntryAnimation target_02011960
+#define gTypeInfoCDisplayObject target_020c0544
 #define GetDisplayChild target_0201168c
 #define DynamicCast target_020b6384
 #define GetEditorTimelineScale target_02206258
@@ -9,7 +10,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 extern "C" {
-extern u8 target_020c0544[], target_020c0588[]; /* RTTI of the widget classes */
+extern u8 gTypeInfoCDisplayObject[], target_020c0588[]; /* RTTI of the widget classes */
 /* Length of the timeline in time units (chosen by the game length). */
 int GetEditorTimelineScale(MicrogameEditor *);
 EditorControl *GetDisplayChild(EditorPanel *, int),
@@ -37,19 +38,19 @@ extern "C" void UpdateEditorTimelineCounter(MicrogameEditor *editor,
   short position = time * TIMELINE_WIDTH / duration;
   EditorControl *frame = GetDisplayChild(counter, 0);
   if (frame)
-    frame = DynamicCast(frame, target_020c0544, target_020c0588, -1);
+    frame = DynamicCast(frame, gTypeInfoCDisplayObject, target_020c0588, -1);
   EditorControl *tens = GetDisplayChild(counter, 1);
   if (tens)
-    tens = DynamicCast(tens, target_020c0544, target_020c0588, -1);
+    tens = DynamicCast(tens, gTypeInfoCDisplayObject, target_020c0588, -1);
   EditorControl *ones = GetDisplayChild(counter, 2);
   if (ones)
-    ones = DynamicCast(ones, target_020c0544, target_020c0588, -1);
+    ones = DynamicCast(ones, gTypeInfoCDisplayObject, target_020c0588, -1);
   EditorControl *quarter = GetDisplayChild(counter, 3);
   if (quarter)
-    quarter = DynamicCast(quarter, target_020c0544, target_020c0588, -1);
+    quarter = DynamicCast(quarter, gTypeInfoCDisplayObject, target_020c0588, -1);
   EditorControl *marker = GetDisplayChild(counter, 4);
   if (marker)
-    marker = DynamicCast(marker, target_020c0544, target_020c0588, -1);
+    marker = DynamicCast(marker, gTypeInfoCDisplayObject, target_020c0588, -1);
   cursor->originX = position;
   frame->originX = position;
   tens->originX = position;

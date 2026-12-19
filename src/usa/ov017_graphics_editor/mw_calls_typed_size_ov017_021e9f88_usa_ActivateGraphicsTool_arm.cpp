@@ -4,9 +4,10 @@
 #define gGraphicsEditFrame target_021a2c88
 #define GetCanvasClearColor target_021f5de8
 #define FinishGraphicsToolStep_021f4ea4 target_021f4ea4
+#define gPaintScreenCallbacks target_02202600
 #define NNS_SndHeapLoadState target_0208dd2c
-#define IsIdle target_0208dea0
-#define ActivateButtonAndPlaySound target_02037bd4
+#define NNS_SndArcLoadGroup target_0208dea0
+#define ShowButtonStateAndPlaySound target_02037bd4
 #define IsGraphicsEditLocked target_021f5f7c
 #define ApplyGraphicsSelection target_021f1dd4
 #define SaveCanvasUndoSnapshot target_021f1a80
@@ -36,8 +37,8 @@ extern "C" void ActivateGraphicsTool_021e9f88(GraphicsEditor *editor,
     return;
   u8 *context = (u8 *)&target_0219f040;
   NNS_SndHeapLoadState(*(u8 **)context, 2);
-  IsIdle(10, *(u8 **)context);
-  ActivateButtonAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
+  NNS_SndArcLoadGroup(10, *(u8 **)context);
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
   if (IsGraphicsEditLocked((u8 *)editor))
     return;
   ApplyGraphicsSelection((u8 *)editor);
@@ -50,8 +51,8 @@ extern "C" void ActivateGraphicsTool_021e9f88(GraphicsEditor *editor,
   InitCanvasBurstEffect(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer],
                   blank);
   {
-    MemberCallbackRecord p = {target_02202600[CALLBACK_EFFECT_STEP].functionAddress,
-                              target_02202600[CALLBACK_EFFECT_STEP].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gPaintScreenCallbacks[CALLBACK_EFFECT_STEP].functionAddress,
+                              gPaintScreenCallbacks[CALLBACK_EFFECT_STEP].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&editor->updateCallback = p;
   }
 }

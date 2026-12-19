@@ -1,106 +1,84 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define DestructNineVoltStage ov025_021e846c_usa_ghidra
 #define DestructTilemap target_02008c44
-#define DestructWidget_02012898 target_02012898
+#define DestructSprite target_02012898
 #define DestroyArray target_020b6020
-#define FreeHeapLocked target_0200274c
 #define DestroySoundHandle target_02005b70
 #define DestructMicrogameRuntimeSceneBase target_021deef0
 #define DestructImageBuffer target_01ff81fc
+#define FreeHeapLocked target_0200274c
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
+#include "wwdiy/nine_volt_stage.h"
 
-typedef int bool;
-typedef unsigned char undefined;
-typedef unsigned int undefined4;
-extern s32 DestroySoundHandle();
-extern s32 DestructWidget_02012898();
-extern s32 DestructMicrogameRuntimeSceneBase();
-extern u8 target_021efe54[];
-extern u8 target_021f0504[];
-extern u8 target_021f0564[];
-extern u8 target_021f0664[];
-extern void * DestructImageBuffer();
-extern void * DestructTilemap();
+extern int DestroySoundHandle();
+extern int DestructSprite();
+extern int DestructMicrogameRuntimeSceneBase();
+extern void *DestructImageBuffer();
+extern void *DestructTilemap();
 extern void FreeHeapLocked();
 extern void DestroyArray();
 
-undefined * DestructNineVoltStage(undefined *arg0)
+#define FREE_FILE(file) \
+    if ((file) != 0) { \
+        FreeHeapLocked(file); \
+        (file) = 0; \
+    }
 
+/* The destructor of 9-Volt's stage: frees the cell and animation files, then
+ * destroys the members from the last to the first and the play scene. */
+NineVoltStage *DestructNineVoltStage(NineVoltStage *stage)
 {
-  *(undefined4 *)arg0 = ((u32)target_021f0504);
-  *(undefined4 *)(arg0 + 0x44ffc) = ((u32)target_021f0664);
-  *(undefined4 *)(arg0 + 0x38) = ((u32)target_021f0564);
-  if (*(int *)(arg0 + 0x422ec) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x422ec));
-    *(undefined4 *)(arg0 + 0x422ec) = 0;
-  }
-  if (*(int *)(arg0 + 0x422f0) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x422f0));
-    *(undefined4 *)(arg0 + 0x422f0) = 0;
-  }
-  if (*(int *)(arg0 + 0x422fc) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x422fc));
-    *(undefined4 *)(arg0 + 0x422fc) = 0;
-  }
-  if (*(int *)(arg0 + 0x42300) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x42300));
-    *(undefined4 *)(arg0 + 0x42300) = 0;
-  }
-  if (*(int *)(arg0 + 0x4230c) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x4230c));
-    *(undefined4 *)(arg0 + 0x4230c) = 0;
-  }
-  if (*(int *)(arg0 + 0x42310) != 0) {
-    FreeHeapLocked(*(int *)(arg0 + 0x42310));
-    *(undefined4 *)(arg0 + 0x42310) = 0;
-  }
-  DestroySoundHandle((int)(arg0 + 0x44ff0));
-  DestroyArray((int)(arg0 + 0x442ec),9,0x170,DestructWidget_02012898);
-  DestroyArray((int)(arg0 + 0x43e9c),3,0x170,DestructWidget_02012898);
-  DestructWidget_02012898((int)(arg0 + 0x43d2c));
-  DestructWidget_02012898((int)(arg0 + 0x43bbc));
-  DestructWidget_02012898((int)(arg0 + 0x43a4c));
-  DestructWidget_02012898((int)(arg0 + 0x438dc));
-  DestructWidget_02012898((int)(arg0 + 0x4376c));
-  DestructWidget_02012898((int)(arg0 + 0x435fc));
-  DestructWidget_02012898((int)(arg0 + 0x4348c));
-  DestructWidget_02012898((int)(arg0 + 0x4331c));
-  DestructWidget_02012898((int)(arg0 + 0x431ac));
-  DestructWidget_02012898((int)(arg0 + 0x4303c));
-  DestructWidget_02012898((int)(arg0 + 0x42ecc));
-  DestructWidget_02012898((int)(arg0 + 0x42d5c));
-  DestroyArray((int)(arg0 + 0x4290c),3,0x170,DestructWidget_02012898);
-  DestructTilemap(arg0 + 0x428f8);
-  DestructTilemap(arg0 + 0x428e4);
-  DestructTilemap(arg0 + 0x428d0);
-  DestructTilemap(arg0 + 0x428bc);
-  DestructTilemap(arg0 + 0x428a8);
-  DestructTilemap(arg0 + 0x42894);
-  DestructTilemap(arg0 + 0x42880);
-  DestructTilemap(arg0 + 0x4286c);
-  DestructTilemap(arg0 + 0x42858);
-  DestructTilemap(arg0 + 0x42844);
-  DestructTilemap(arg0 + 0x42830);
-  DestructTilemap(arg0 + 0x4281c);
-  DestructTilemap(arg0 + 0x42808);
-  DestructTilemap(arg0 + 0x427f4);
-  DestructTilemap(arg0 + 0x427e0);
-  DestructTilemap(arg0 + 0x427cc);
-  DestructTilemap(arg0 + 0x427b8);
-  DestructTilemap(arg0 + 0x427a4);
-  DestroyArray((int)(arg0 + 0x4272c),6,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x42664),10,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x4259c),10,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x424d4),10,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x4240c),10,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x423a8),5,0x14,DestructTilemap);
-  DestroyArray((int)(arg0 + 0x42344),5,0x14,DestructTilemap);
-  DestructImageBuffer(arg0 + 0x4231c);
-  DestructMicrogameRuntimeSceneBase(arg0,((u32)target_021efe54));
-  return arg0;
+    stage->play.vtable = gNineVoltStageVtable;
+    *(void ***)(stage + 1) = gNineVoltStageVirtualBaseVtable;
+    *(void ***)stage->play.control = gNineVoltStageControlVtable;
+    FREE_FILE(stage->mainSprites.files[0]);
+    FREE_FILE(stage->mainSprites.files[1]);
+    FREE_FILE(stage->subSprites.files[0]);
+    FREE_FILE(stage->subSprites.files[1]);
+    FREE_FILE(stage->castle.files[0]);
+    FREE_FILE(stage->castle.files[1]);
+    DestroySoundHandle(stage->sound);
+    DestroyArray(stage->castleSprites, NINE_VOLT_CASTLE_SPRITES, sizeof(StageSprite), DestructSprite);
+    DestroyArray(stage->topScoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), DestructSprite);
+    DestructSprite(&stage->goSign);
+    DestructSprite(&stage->livesIcon);
+    DestructSprite(&stage->nameLabel);
+    DestructSprite(&stage->message);
+    DestructSprite(&stage->powerUp);
+    DestructSprite(&stage->eyes);
+    DestructSprite(&stage->board);
+    DestructSprite(&stage->coinSub);
+    DestructSprite(&stage->coinMain);
+    DestructSprite(&stage->block);
+    DestructSprite(&stage->nineVolt);
+    DestructSprite(&stage->livesLabel);
+    DestroyArray(stage->scoreDigits, NINE_VOLT_DIGITS, sizeof(StageSprite), DestructSprite);
+    DestructTilemap(&stage->castleSub);
+    DestructTilemap(&stage->castleMain);
+    DestructTilemap(&stage->castleSkySub);
+    DestructTilemap(&stage->castleSkyMain);
+    DestructTilemap(&stage->scoreStreetSub);
+    DestructTilemap(&stage->scoreStreetMain);
+    DestructTilemap(&stage->bossSkySub);
+    DestructTilemap(&stage->bossSkyMain);
+    DestructTilemap(&stage->lostSkySub);
+    DestructTilemap(&stage->lostSkyMain);
+    DestructTilemap(&stage->wonSkySub);
+    DestructTilemap(&stage->wonSkyMain);
+    DestructTilemap(&stage->firstStreetSub);
+    DestructTilemap(&stage->firstStreetMain);
+    DestructTilemap(&stage->skySub);
+    DestructTilemap(&stage->skyMain);
+    DestructTilemap(&stage->streetSub);
+    DestructTilemap(&stage->streetMain);
+    DestroyArray(stage->pit, NINE_VOLT_PIT_FRAMES, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->bossOpenSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->bossOpenMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->openSub, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->openMain, NINE_VOLT_OPEN_FRAMES, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->introSub, 5, sizeof(BgLayer), DestructTilemap);
+    DestroyArray(stage->introMain, 5, sizeof(BgLayer), DestructTilemap);
+    DestructImageBuffer(&stage->blankTile);
+    DestructMicrogameRuntimeSceneBase(stage, gNineVoltConstructionTables);
+    return stage;
 }
-

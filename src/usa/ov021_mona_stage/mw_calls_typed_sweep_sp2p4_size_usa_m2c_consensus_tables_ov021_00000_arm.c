@@ -1,93 +1,87 @@
-/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
 #define MonaStage_UpdateCommand ov021_021e9708_usa_m2c_consensus_tables_sweep_sp2p4_array5_s
 #define MonaStage_UpdateResult ov021_021e98c8_usa_m2c_consensus_tables_sweep_sp2p4_array5_s
-#define gScreens target_020c94f4
-#define gPalettes target_021a0a6c
-#define GetSpriteShapeSizeIndex target_02007eb0
 #define LoadPaletteFromMemory target_02007bac
 #define LoadSceneBackgroundCharData target_02008a28
 #define LoadTileResourceAt target_02008fac
+#define gScreens target_020c94f4
+#define GetPaletteIndexForTarget target_02007eb0
 /* NAMES END */
-typedef unsigned int u32;
-typedef int s32;
-typedef unsigned char u8;
-typedef s32 M2C_UNK;
-#define M2C_FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
+#include "wwdiy/mona_stage.h"
 
-extern M2C_UNK gScreens;
-extern M2C_UNK gPalettes;
-extern M2C_UNK target_021a0af8;
-extern M2C_UNK target_021a0b48;
-extern M2C_UNK target_021ed694;
-extern M2C_UNK target_021ed760;
-extern M2C_UNK target_021ed858;
-extern M2C_UNK target_021eedd8;
-s32 GetSpriteShapeSizeIndex(s32);
-u32 LoadPaletteFromMemory(void *, void *, s32, s32, u32);
-void LoadSceneBackgroundCharData(s32, u32 *, s32, s32);
-void LoadTileResourceAt(void *, s32, void *);
+extern MonaStageTables gMonaTables;
+extern int gMonaZoomTopChars[], gMonaZoomBottomChars[];
+extern u8 gMonaZoomPalette[];
+int GetPaletteIndexForTarget(int);
+unsigned int LoadPaletteFromMemory(PaletteBuffer *, void *, int, int, unsigned int);
+void LoadSceneBackgroundCharData(int, int, int, int);
+void LoadTileResourceAt(BgLayer *, int, Tilemap *);
 
-void MonaStage_UpdateCommand(s32 arg0, s32 arg1) {
-    s32 temp_r0;
-    s32 var_r4;
-    s32 var_r5;
+/* Hook updateCommand: the zoom into the microgame. From tick 1 a hole
+ * grows out of the dark end of the corridor, one picture a tick, until the
+ * microgame fills the bottom screen; from tick 6 its green rises on the
+ * top screen too, and stays just below the sign. */
+void MonaStage_UpdateCommand(MonaStage *stage, int time) {
+    int tick;
+    int bottom;
+    int top;
 
-    if ((arg1 >= 0) && (arg1 <= 0xA000)) {
-        temp_r0 = arg1 >> 0xC;
-        var_r4 = temp_r0 - 1;
-        if (var_r4 < 0) {
-            var_r4 = 0;
+    if ((time >= 0) && (time <= PLAY_COMMAND_TICKS * PLAY_TICK)) {
+        tick = STAGE_TICKS(time);
+        bottom = tick - 1;
+        if (bottom < 0) {
+            bottom = 0;
         }
-        var_r5 = temp_r0 - 6;
-        if (var_r5 >= 4) {
-            var_r5 = 3;
+        top = tick - 6;
+        if (top >= 4) {
+            top = 3;
         }
-        if (var_r4 >= 6) {
-            M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~4);
+        if (bottom >= 6) {
+            gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG2;
         } else {
-            LoadPaletteFromMemory((void *) ((0xC * GetSpriteShapeSizeIndex(0x14)) + (s32) &gPalettes), &target_021eedd8, 0, 0, 0x40U);
-            LoadSceneBackgroundCharData(0x16, *(u32 *)((u8 *)&target_021ed858 + ((var_r4 * 4))), 0, 1);
-            LoadTileResourceAt(&target_021a0af8, 0, (void *) ((var_r4 * 0x14) + (arg0 + 0x4269C)));
+            LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaZoomPalette, 0, 0, STAGE_PALETTE_BYTES);
+            LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaZoomBottomChars[bottom], 0, 1);
+            LoadTileResourceAt(&gMainBg2, 0, &stage->zoomBottom[bottom]);
         }
-        if (var_r5 >= 0) {
-            LoadPaletteFromMemory((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &gPalettes), &target_021eedd8, 0, 0, 0x40U);
-            LoadSceneBackgroundCharData(0x26, *(u32 *)((u8 *)&target_021ed760 + ((var_r5 * 4))), 0, 1);
-            LoadTileResourceAt(&target_021a0b48, 0, (void *) ((var_r5 * 0x14) + (arg0 + 0x42714)));
+        if (top >= 0) {
+            LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaZoomPalette, 0, 0, STAGE_PALETTE_BYTES);
+            LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaZoomTopChars[top], 0, 1);
+            LoadTileResourceAt(&gSubBg2, 0, &stage->zoomTop[top]);
         }
     }
 }
 
-void MonaStage_UpdateResult(s32 arg0, s32 arg1) {
-    s32 temp_r1;
-    s32 var_r4;
-    s32 var_r5;
+/* Hook updateResult: the zoom of updateCommand backwards, over 10 ticks;
+ * the top screen ends on the plain corridor ceiling. */
+void MonaStage_UpdateResult(MonaStage *stage, int time) {
+    int tick;
+    int bottom;
+    int top;
 
-    temp_r1 = 0xA - (arg1 >> 0xC);
-    var_r4 = temp_r1 - 1;
-    if (var_r4 < 0) {
-        var_r4 = 0;
+    tick = PLAY_RESULT_TICKS - STAGE_TICKS(time);
+    bottom = tick - 1;
+    if (bottom < 0) {
+        bottom = 0;
     }
-    var_r5 = temp_r1 - 6;
-    if (var_r5 >= 4) {
-        var_r5 = 3;
+    top = tick - 6;
+    if (top >= 4) {
+        top = 3;
     }
-    if (var_r4 >= 6) {
-        M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) & ~4);
+    if (bottom >= 6) {
+        gScreens[SCREEN_MAIN].layers &= ~STAGE_LAYER_BG2;
     } else {
-        M2C_FIELD(&gScreens, s32 *, 0x10) = (s32) (M2C_FIELD(&gScreens, s32 *, 0x10) | 4);
-        LoadPaletteFromMemory((void *) ((0xC * GetSpriteShapeSizeIndex(0x14)) + (s32) &gPalettes), &target_021eedd8, 0, 0, 0x40U);
-        LoadSceneBackgroundCharData(0x16, *(u32 *)((u8 *)&target_021ed858 + ((var_r4 * 4))), 0, 1);
-        LoadTileResourceAt(&target_021a0af8, 0, (void *) ((var_r4 * 0x14) + (arg0 + 0x4269C)));
+        gScreens[SCREEN_MAIN].layers |= STAGE_LAYER_BG2;
+        LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaZoomPalette, 0, 0, STAGE_PALETTE_BYTES);
+        LoadSceneBackgroundCharData(STAGE_BOTTOM_BG | 2, gMonaZoomBottomChars[bottom], 0, 1);
+        LoadTileResourceAt(&gMainBg2, 0, &stage->zoomBottom[bottom]);
     }
-    if (var_r5 >= 0) {
-        LoadPaletteFromMemory((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &gPalettes), &target_021eedd8, 0, 0, 0x40U);
-        LoadSceneBackgroundCharData(0x26, *(u32 *)((u8 *)&target_021ed760 + ((var_r5 * 4))), 0, 1);
-        LoadTileResourceAt(&target_021a0b48, 0, (void *) ((var_r5 * 0x14) + (arg0 + 0x42714)));
+    if (top >= 0) {
+        LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaZoomPalette, 0, 0, STAGE_PALETTE_BYTES);
+        LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaZoomTopChars[top], 0, 1);
+        LoadTileResourceAt(&gSubBg2, 0, &stage->zoomTop[top]);
         return;
     }
-    LoadPaletteFromMemory((void *) ((0xC * GetSpriteShapeSizeIndex(0x24)) + (s32) &gPalettes), M2C_FIELD(&target_021ed694, void **, 0x190), 0, 0, 0x40U);
-    LoadSceneBackgroundCharData(0x26, M2C_FIELD(&target_021ed694, u32 **, 0x148), 0, 1);
-    LoadTileResourceAt(&target_021a0b48, 0, arg0 + 0x42520);
+    LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), (void *)gMonaTables.walkTopPalettes[5], 0, 0, STAGE_PALETTE_BYTES);
+    LoadSceneBackgroundCharData(STAGE_TOP_BG | 2, gMonaTables.walkTopChars[5], 0, 1);
+    LoadTileResourceAt(&gSubBg2, 0, &stage->walkTop[5]);
 }
-
