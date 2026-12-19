@@ -21,7 +21,18 @@ extern "C" void ReleaseKeyboardSprites(Keyboard *);
 
 /* The scene control's virtual functions; slot 9 releases the controls
  * attached to it. */
-struct CallTable9 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(); };
+struct CallTable9 {
+    virtual int method0();
+    virtual int method1();
+    virtual int method2();
+    virtual int method3();
+    virtual int method4();
+    virtual int method5();
+    virtual int method6();
+    virtual int method7();
+    virtual int method8();
+    virtual int method9();
+};
 
 /* Message banks 10 and 11, loaded for the hub. */
 #define MAKER_MESSAGE_BANK_A 0xA
@@ -73,6 +84,6 @@ extern "C" void ReleaseMakerResources(MicrogameMaker *scene) {
         scene->fontFile = 0;
     }
     ReleaseKeyboardSprites(&scene->textEditor);
-    FreeMessageBank((s32 *) &gMessageBank, MAKER_MESSAGE_BANK_A);
-    FreeMessageBank((s32 *) &gMessageBank, MAKER_MESSAGE_BANK_B);
+    FreeMessageBank((s32 *)&gMessageBank, MAKER_MESSAGE_BANK_A);
+    FreeMessageBank((s32 *)&gMessageBank, MAKER_MESSAGE_BANK_B);
 }

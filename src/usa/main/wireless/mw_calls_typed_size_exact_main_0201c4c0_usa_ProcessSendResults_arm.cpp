@@ -30,7 +30,15 @@ extern "C" u32 ComputeChannelMask(MpSRMgr *manager, u32 destMask, u32 doneMask);
 
 /* Holds the interrupt state; the empty constructor and destructor keep
  * the frame layout of the retail code. */
-struct ScopeTag { int state; ScopeTag() {} ~ScopeTag() {} };
+struct ScopeTag {
+    int state;
+
+    ScopeTag() {
+    }
+
+    ~ScopeTag() {
+    }
+};
 
 /* Once a frame: hands the results of finished WM sends to their senders
  * and retires finished senders. The done flags are copied with interrupts
@@ -64,7 +72,19 @@ extern "C" void ProcessSendResults(MpSRMgr *manager) {
                 MpRecord *record = GetChannelEntryForType(manager, port)->record;
                 if (record != 0) {
                     u8 kind = record->kind;
-                    int ok; switch (kind) { case MP_RECORD_8: case MP_RECORD_9: case MP_RECORD_10: ok = 1; break; default: ok = 0; break; } if (ok) AckMpSendWindow(manager, sender, 0xff, sender->base.window);
+                    int ok;
+                    switch (kind) {
+                    case MP_RECORD_8:
+                    case MP_RECORD_9:
+                    case MP_RECORD_10:
+                        ok = 1;
+                        break;
+                    default:
+                        ok = 0;
+                        break;
+                    }
+                    if (ok)
+                        AckMpSendWindow(manager, sender, 0xff, sender->base.window);
                 }
             }
         }

@@ -117,7 +117,7 @@ ov018	0x021f5298	1204	src/usa/ov018_music_editor/_nonmatching/mw_calls_typed_siz
 ov002	0x021de824	1528	src/usa/ov002_shop/_nonmatching/mw_calls_typed_size_ov002_021de824_usa_array_calls_tested_arm.c	80	74	0	6	0.969	64	32
 ov019	0x021e3a68	1604	src/usa/ov019_microgame_editor/_nonmatching/mw_calls_typed_size_ov019_021e3a68_usa_global_method_raw_tested_arm.cpp	80	59	21	0	0.965	64	32
 ov025	0x021e91e4	1608	src/usa/ov025_nine_volt_stage/_nonmatching/mw_calls_typed_size_ov025_021e91e4_usa_boundedarrays_tested_arm.c	80	77	0	3	0.908	64	32
-ov017	0x021f131c	344	src/usa/ov017_graphics_editor/_nonmatching/mw_calls_typed_size_ov017_021f131c_usa_RotateSelectionClockwise_nearprofiles_trial_tested_arm.cpp	80	40	40	0	0.988	64	32
+ov017	0x021f131c	344	src/usa/ov017_graphics_editor/_nonmatching/mw_calls_typed_size_ov017_021f131c_usa_RotateSelectionClockwise_nearprofiles_trial_tested_arm.cpp	80	79	0	1	0.988	64	32
 ov019	0x021f33e4	1788	src/usa/ov019_microgame_editor/_nonmatching/mw_calls_typed_size_ov019_021f33e4_usa_field_method_members_raw_tested_arm.cpp	80	41	39	0	0.895	64	0
 ov018	0x02207008	1792	src/usa/ov018_music_editor/_nonmatching/mw_calls_typed_size_ov018_02207008_usa_linear_tested_arm.c	80	80	0	0	0.973	64	32
 ov012	0x021ec558	1924	src/usa/ov012_game_maker/_nonmatching/mw_calls_typed_size_ov012_021ec558_usa_InitEventCallbacks_tested_arm.cpp	80	80	0	0	0.973	64	32

@@ -5,22 +5,47 @@
 #define SetControlVisibility target_0200ea20
 #define SplitNumberIntoDigits target_021de7d4
 /* NAMES END */
-typedef unsigned char u8;struct Widget{u8 base[200],animation[168];};typedef Widget DigitGrid[2][2][2];extern "C"{extern u8*target_021a2b90;void ParseTransferDate(void*,int*,int*,u8*),SplitNumberIntoDigits(int*,int,int),SetSpriteAnimationIndex(void*,short),SetControlVisibility(void*,int);}
-struct Record{u8 header[10],first[11],second[155];};struct TransferScene{u8 prefix[0x1758c];DigitGrid widgets;};
+typedef unsigned char u8;
+
+struct Widget {
+    u8 base[200], animation[168];
+};
+
+typedef Widget DigitGrid[2][2][2];
+extern "C" {
+extern u8 *target_021a2b90;
+void ParseTransferDate(void *, int *, int *, u8 *), SplitNumberIntoDigits(int *, int, int),
+    SetSpriteAnimationIndex(void *, short), SetControlVisibility(void *, int);
+}
+
+struct Record {
+    u8 header[10], first[11], second[155];
+};
+
+struct TransferScene {
+    u8 prefix[0x1758c];
+    DigitGrid widgets;
+};
 
 extern "C" void UpdateTransferRecordDigits_021f57c4(u8 *s) {
     int group, row, col, digit;
-    Widget (*g)[2][2];
-    Widget (*r)[2];
+    Widget(*g)[2][2];
+    Widget(*r)[2];
     Widget *w;
     if (*(int *)(target_021a2b90 + 0x1738)) {
         group = 0;
         do {
             int values[2], digits[2];
             if (group == 0)
-                ParseTransferDate(0, values + 1, values, ((Record *)(target_021a2b90 + 0x1a64))[*(int *)(target_021a2b90 + 0xf94)].first);
+                ParseTransferDate(
+                    0, values + 1, values,
+                    ((Record *)(target_021a2b90 + 0x1a64))[*(int *)(target_021a2b90 + 0xf94)]
+                        .first);
             else
-                ParseTransferDate(0, values + 1, values, ((Record *)(target_021a2b90 + 0x1a64))[*(int *)(target_021a2b90 + 0xf94)].second);
+                ParseTransferDate(
+                    0, values + 1, values,
+                    ((Record *)(target_021a2b90 + 0x1a64))[*(int *)(target_021a2b90 + 0xf94)]
+                        .second);
             g = &((TransferScene *)s)->widgets[group];
             row = 0;
             do {
@@ -41,26 +66,26 @@ extern "C" void UpdateTransferRecordDigits_021f57c4(u8 *s) {
         return;
     }
     {
-    int group2, row2, col2;
-    Widget (*g2)[2][2];
-    Widget (*r2)[2];
-    Widget *w2;
-    group2 = 0;
-    do {
-        g2 = &((TransferScene *)s)->widgets[group2];
-        row2 = 0;
+        int group2, row2, col2;
+        Widget(*g2)[2][2];
+        Widget(*r2)[2];
+        Widget *w2;
+        group2 = 0;
         do {
-            r2 = &(*g2)[row2];
-            col2 = 0;
+            g2 = &((TransferScene *)s)->widgets[group2];
+            row2 = 0;
             do {
-                w2 = &(*r2)[col2];
-                SetSpriteAnimationIndex(w2->animation, 44);
-                SetControlVisibility(w2, col2 == 0);
-                ++col2;
-            } while (col2 < 2);
-            ++row2;
-        } while (row2 < 2);
-        ++group2;
-    } while (group2 < 2);
+                r2 = &(*g2)[row2];
+                col2 = 0;
+                do {
+                    w2 = &(*r2)[col2];
+                    SetSpriteAnimationIndex(w2->animation, 44);
+                    SetControlVisibility(w2, col2 == 0);
+                    ++col2;
+                } while (col2 < 2);
+                ++row2;
+            } while (row2 < 2);
+            ++group2;
+        } while (group2 < 2);
     }
 }

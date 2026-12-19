@@ -10,6 +10,42 @@
 #define RequestSceneMode target_02002298
 #define ResetMenuSoundState target_02005f8c
 /* NAMES END */
-typedef unsigned char u8;extern "C"{extern u8 gSaveManager[],gSaveBrand[],target_021a2d5f[],gSaveRecord2000[],gSaveManagerHigh[],gSound[];extern unsigned gSaveFlags;void WriteSaveAndWait(u8*),RequestSceneMode(u8*,int),ResetMenuSoundState(u8*,int);}
+typedef unsigned char u8;
+extern "C" {
+extern u8 gSaveManager[], gSaveBrand[], target_021a2d5f[], gSaveRecord2000[], gSaveManagerHigh[],
+    gSound[];
+extern unsigned gSaveFlags;
+void WriteSaveAndWait(u8 *), RequestSceneMode(u8 *, int), ResetMenuSoundState(u8 *, int);
+}
 
-extern "C" void SaveFactorySettings(u8*s){int dirty=0;{u8*dst=gSaveManager+59;if(dst)for(int i=0;i<19;i++){u8 next=(s+i)[68448],old=*dst;*dst++=next;if(old!=next)dirty=1;}}{u8*dst=gSaveManager+40;if(dst)for(int i=0;i<19;i++){u8 next=(s+i)[68467],old=*dst;*dst++=next;if(old!=next)dirty=1;}}u8 flag=s[0x11be0];if(flag!=((*(unsigned*)(gSaveRecord2000+0xb2c)&1)!=0)){gSaveFlags=(gSaveFlags&~1)|flag;dirty=1;}gSaveManagerHigh[0xb08]=dirty;if(gSaveManagerHigh[0xb08])WriteSaveAndWait(gSaveManager);}
+extern "C" void SaveFactorySettings(u8 *s) {
+    int dirty = 0;
+    {
+        u8 *dst = gSaveManager + 59;
+        if (dst)
+            for (int i = 0; i < 19; i++) {
+                u8 next = (s + i)[68448], old = *dst;
+                *dst++ = next;
+                if (old != next)
+                    dirty = 1;
+            }
+    }
+    {
+        u8 *dst = gSaveManager + 40;
+        if (dst)
+            for (int i = 0; i < 19; i++) {
+                u8 next = (s + i)[68467], old = *dst;
+                *dst++ = next;
+                if (old != next)
+                    dirty = 1;
+            }
+    }
+    u8 flag = s[0x11be0];
+    if (flag != ((*(unsigned *)(gSaveRecord2000 + 0xb2c) & 1) != 0)) {
+        gSaveFlags = (gSaveFlags & ~1) | flag;
+        dirty = 1;
+    }
+    gSaveManagerHigh[0xb08] = dirty;
+    if (gSaveManagerHigh[0xb08])
+        WriteSaveAndWait(gSaveManager);
+}

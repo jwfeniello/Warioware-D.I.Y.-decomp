@@ -2,12 +2,15 @@
 
 import argparse
 import csv
+import time
 from multiprocessing import Pool
 from modules import ROOT, modules
 import differential
 
 
 def check(row):
+    started = time.time()
+    print("start", row["module"], row["address"], flush=True)
     module, address = row["module"], int(row["address"], 16)
     thumb = row["source"].rsplit("_", 1)[-1].startswith("thumb")
     result = differential.compare(
@@ -15,6 +18,7 @@ def check(row):
     )
     # The manifest stores coverage rounded to 3 decimals.
     ok = result["status"] == "pass" and result["coverage"] >= float(row["coverage"]) - 0.0006
+    print("ok" if ok else "FAILED", row["module"], row["address"], f"{time.time() - started:.0f} s", flush=True)
     return row, ok, result
 
 

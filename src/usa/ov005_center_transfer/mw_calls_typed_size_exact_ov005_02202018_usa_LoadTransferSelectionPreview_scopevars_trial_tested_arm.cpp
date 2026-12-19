@@ -8,12 +8,33 @@
 #define SlideCaseIn target_02042694
 /* NAMES END */
 #include "generated/member_callback.h"
-typedef unsigned char u8;extern "C"{extern u8* target_021a2bb8;extern u8 gSaveWorkBuffer[];extern MemberCallbackRecord gNoCallback;u8* GetTransferRecordData(u8*,int);void SetControlVisibility(u8*,int),DrawCreationCase(u8*,int,u8*,int,int),SlideCaseIn(u8*);}
+typedef unsigned char u8;
+extern "C" {
+extern u8 *target_021a2bb8;
+extern u8 gSaveWorkBuffer[];
+extern MemberCallbackRecord gNoCallback;
+u8 *GetTransferRecordData(u8 *, int);
+void SetControlVisibility(u8 *, int), DrawCreationCase(u8 *, int, u8 *, int, int),
+    SlideCaseIn(u8 *);
+}
 
 extern "C" void LoadTransferSelectionPreview(u8 *s) {
-    u8 *alternate; int kind; int flag; int mode; u8 *third; int empty; u8 *selected; int index; u8 *first, *second;
-    first = 0; second = 0; third = 0; selected = 0; alternate = 0;
-    empty = 0; mode = -1;
+    u8 *alternate;
+    int kind;
+    int flag;
+    int mode;
+    u8 *third;
+    int empty;
+    u8 *selected;
+    int index;
+    u8 *first, *second;
+    first = 0;
+    second = 0;
+    third = 0;
+    selected = 0;
+    alternate = 0;
+    empty = 0;
+    mode = -1;
     kind = *(int *)(s + 0x28e30);
     flag = s[0x28e38];
     SetControlVisibility(s + 0x22bdc, 1);
@@ -43,9 +64,15 @@ extern "C" void LoadTransferSelectionPreview(u8 *s) {
     if (!*(int *)(s + 0x28e3c))
         mode = flag && empty ? 0 : 2;
     switch (kind) {
-    case 0: selected = first; break;
-    case 1: selected = second; break;
-    case 2: selected = third; break;
+    case 0:
+        selected = first;
+        break;
+    case 1:
+        selected = second;
+        break;
+    case 2:
+        selected = third;
+        break;
     }
     DrawCreationCase(s + 0x22bdc, kind, selected, mode, flag);
     *(u8 **)(s + 0x2554) = kind ? 0 : selected;
@@ -53,4 +80,3 @@ extern "C" void LoadTransferSelectionPreview(u8 *s) {
         *(u8 **)(s + 0x2554) = alternate;
     SlideCaseIn(s + 0x22bdc);
 }
-

@@ -17,6 +17,34 @@
 #define StartDisplayFade target_02012198
 /* NAMES END */
 #include "generated/member_callback.h"
-typedef unsigned char u8;extern "C"{extern u8 gSaveManagerHigh[],gSound[],target_021a33da[],target_0219f010[];extern unsigned gSaveFlags;extern int gMakerMaticKind,gGraphicsColorPage;extern short gGraphicsLastTool,gGraphicsEditColor;extern MemberCallbackRecord gMakerMaticCallbacks[];void ShowButtonStateAndPlaySound(u8*,u8*,int,int,int),ResetMenuSoundState(u8*,int),StopSoundEffect(u8*,int),PlayMusicOnce(u8*,int),PlaySoundEffect(u8*,short),MoveDisplayObjectTo(u8*,int,int,int,int),StartDisplayFade(u8*,int,int,int,int);}
+typedef unsigned char u8;
+extern "C" {
+extern u8 gSaveManagerHigh[], gSound[], target_021a33da[], target_0219f010[];
+extern unsigned gSaveFlags;
+extern int gMakerMaticKind, gGraphicsColorPage;
+extern short gGraphicsLastTool, gGraphicsEditColor;
+extern MemberCallbackRecord gMakerMaticCallbacks[];
+void ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int), ResetMenuSoundState(u8 *, int),
+    StopSoundEffect(u8 *, int), PlayMusicOnce(u8 *, int), PlaySoundEffect(u8 *, short),
+    MoveDisplayObjectTo(u8 *, int, int, int, int), StartDisplayFade(u8 *, int, int, int, int);
+}
 
-extern "C" void ToggleMakerMaticMusic(u8*s,u8*b){unsigned*setting=&gSaveFlags;bool mute=!(*setting&2);ShowButtonStateAndPlaySound(s,b,0,mute?3:2,0);if(mute!=((*setting&2)!=0)){gSaveManagerHigh[0xb08]=1;unsigned opts=gSaveFlags;opts&=~2;opts|=mute<<1;gSaveFlags=opts;}if(*setting&2){ResetMenuSoundState(gSound,16);StopSoundEffect(s+0x2265c,0);}else{PlayMusicOnce(gSound,336);PlaySoundEffect(s+0x2265c,313);}}
+extern "C" void ToggleMakerMaticMusic(u8 *s, u8 *b) {
+    unsigned *setting = &gSaveFlags;
+    bool mute = !(*setting & 2);
+    ShowButtonStateAndPlaySound(s, b, 0, mute ? 3 : 2, 0);
+    if (mute != ((*setting & 2) != 0)) {
+        gSaveManagerHigh[0xb08] = 1;
+        unsigned opts = gSaveFlags;
+        opts &= ~2;
+        opts |= mute << 1;
+        gSaveFlags = opts;
+    }
+    if (*setting & 2) {
+        ResetMenuSoundState(gSound, 16);
+        StopSoundEffect(s + 0x2265c, 0);
+    } else {
+        PlayMusicOnce(gSound, 336);
+        PlaySoundEffect(s + 0x2265c, 313);
+    }
+}

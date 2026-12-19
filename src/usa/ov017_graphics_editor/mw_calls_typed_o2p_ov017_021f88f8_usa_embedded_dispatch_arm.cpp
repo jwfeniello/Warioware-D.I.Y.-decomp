@@ -21,7 +21,18 @@ extern "C" void DestroySceneWidgetResources(void);
 extern "C" void ReleaseKeyboardSprites(GraphicsTextEditor *);
 
 /* The vtable of the scene's control at 0x38; slot 9 is called here. */
-struct CallTable9 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(...); };
+struct CallTable9 {
+    virtual int method0();
+    virtual int method1();
+    virtual int method2();
+    virtual int method3();
+    virtual int method4();
+    virtual int method5();
+    virtual int method6();
+    virtual int method7();
+    virtual int method8();
+    virtual int method9(...);
+};
 
 /* Releases what the object screen loaded: the widget resources, tilemaps
  * 0, 1, 2 and 5, the heap blocks, the surfaces (promptImage twice, as the

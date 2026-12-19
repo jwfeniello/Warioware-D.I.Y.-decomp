@@ -21,7 +21,18 @@ extern "C" void FreeMessageBank(s32 *, s32);
 
 /* The scene's control (SceneBase.control): slot 9 releases the controls
  * attached to it. */
-struct CallTable9 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int releaseChildren(); };
+struct CallTable9 {
+    virtual int method0();
+    virtual int method1();
+    virtual int method2();
+    virtual int method3();
+    virtual int method4();
+    virtual int method5();
+    virtual int method6();
+    virtual int method7();
+    virtual int method8();
+    virtual int releaseChildren();
+};
 
 /* Frees what the menu's set-up loaded: the controls attached to the scene,
  * the sign's tilemap, the five pictures and their tilemaps, the prompt
@@ -46,6 +57,6 @@ extern "C" void FreeMainMenuResources(MainMenu *menu) {
         FreeHeapLocked();
         menu->sprites.files[1] = 0;
     }
-    FreeMessageBank((s32 *) &gMessageBank, MAIN_MENU_MESSAGE_BANK);
-    FreeMessageBank((s32 *) &gMessageBank, MAIN_MENU_MESSAGE_BANK_B);
+    FreeMessageBank((s32 *)&gMessageBank, MAIN_MENU_MESSAGE_BANK);
+    FreeMessageBank((s32 *)&gMessageBank, MAIN_MENU_MESSAGE_BANK_B);
 }

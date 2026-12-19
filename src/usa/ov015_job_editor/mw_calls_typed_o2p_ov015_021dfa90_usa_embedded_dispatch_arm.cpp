@@ -23,7 +23,18 @@ extern "C" void ReleaseKeyboardSprites(JobTitleEditor *);
 
 /* The scene's control (SceneBase.control) seen through its vtable: slot 9
  * releases the controls attached to it. */
-struct ControlTable { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int releaseChildren(); };
+struct ControlTable {
+    virtual int method0();
+    virtual int method1();
+    virtual int method2();
+    virtual int method3();
+    virtual int method4();
+    virtual int method5();
+    virtual int method6();
+    virtual int method7();
+    virtual int method8();
+    virtual int releaseChildren();
+};
 
 /* Releases what SetUpJobEditorScreens loaded: the scene base's
  * resources, the images and tilemaps, the controls attached to the scene's
@@ -53,6 +64,6 @@ extern "C" void ReleaseJobEditorResources(JobEditor *editor) {
         editor->sprites.files[1] = 0;
     }
     ReleaseKeyboardSprites(&editor->titleEditor);
-    FreeMessageBank((s32 *) &gMessageBank, JOB_MESSAGE_BANK);
-    FreeMessageBank((s32 *) &gMessageBank, JOB_HELP_BANK);
+    FreeMessageBank((s32 *)&gMessageBank, JOB_MESSAGE_BANK);
+    FreeMessageBank((s32 *)&gMessageBank, JOB_HELP_BANK);
 }

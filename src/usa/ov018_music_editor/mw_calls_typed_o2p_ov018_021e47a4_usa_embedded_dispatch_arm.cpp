@@ -26,7 +26,18 @@ extern "C" void OpenFileOrPanic(u8 *);
 extern "C" void DestroySceneWidgetResources(void);
 
 /* The scene's second base class, whose vtable is NoteEditor.vtable38. */
-struct SceneBase38 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(); };
+struct SceneBase38 {
+    virtual int method0();
+    virtual int method1();
+    virtual int method2();
+    virtual int method3();
+    virtual int method4();
+    virtual int method5();
+    virtual int method6();
+    virtual int method7();
+    virtual int method8();
+    virtual int method9();
+};
 
 /* Frees the note editor's resources: the scene widgets, the tile buffers of
  * images[0]-[2], the base object at 0x38 (virtual function 9), the four
@@ -58,5 +69,5 @@ extern "C" void ReleaseSoundEditorResources_021e47a4(NoteEditor *editor) {
     OpenFileOrPanic(editor->micInput);
     FreeMessageBank(&gMessageBank, 0x12);
     FreeMessageBank(&gMessageBank, 0x13);
-    gLid[5] = (u8) (gLid[5] & ~0x20);
+    gLid[5] = (u8)(gLid[5] & ~0x20);
 }

@@ -8,32 +8,42 @@ typedef unsigned int u32;
 typedef signed int s32;
 
 #define FN(a) extern "C" u32 target_##a(...);
-FN(01ff82f0) FN(02001248) FN(0200136c) FN(0200274c) FN(02002840) FN(02003b50)
-FN(02003e9c) FN(02005f30) FN(0200604c) FN(02007f08) FN(020085c0) FN(020088e0)
-FN(02008ddc) FN(02008e20) FN(02009380) FN(02009770) FN(0200aa2c) FN(0200aff0)
-FN(0200b288) FN(0200b360) FN(0200c2e0) FN(0200d49c) FN(0200d78c) FN(0200d814)
-FN(0200ea20) FN(0200ef44) FN(0200f084) FN(0200f5a4) FN(0200f610) FN(0200f67c)
-FN(0200f790) FN(0200f7ac) FN(0200f7ec) FN(0200f828) FN(0200f858) FN(0200f888)
-FN(02010eb0) FN(020114b0) FN(020118bc) FN(02011960) FN(02035678) FN(0203734c)
-FN(02039948) FN(0203a888) FN(0203ac8c) FN(0203d88c) FN(0203f134) FN(02040a8c)
-FN(02040bd0) FN(02040c04) FN(02042af0) FN(02042b08) FN(02042b20) FN(02042b3c)
-FN(02042b54) FN(02042b6c) FN(02042b98) FN(02042bc4) FN(02042bf4) FN(02042c20)
-FN(02043688) FN(02043aa0) FN(0208b098) FN(0209528c) FN(020ab40c) FN(020b18b4)
-FN(020b18dc) FN(020b1ab8) FN(021e3ba4) FN(021e3bb0) FN(021e3bd0) FN(021e3bf0)
-FN(021e3c0c) FN(021e3c24) FN(021e3c58) FN(021fa520) FN(022017e8) FN(02201844)
-FN(02201e48) FN(02202574) FN(022025a8) FN(02203820)
+FN(01ff82f0)
+FN(02001248) FN(0200136c) FN(0200274c) FN(02002840) FN(02003b50) FN(02003e9c) FN(02005f30) FN(
+    0200604c) FN(02007f08) FN(020085c0) FN(020088e0) FN(02008ddc) FN(02008e20) FN(02009380)
+    FN(02009770) FN(0200aa2c) FN(0200aff0) FN(0200b288) FN(0200b360) FN(0200c2e0) FN(0200d49c) FN(
+        0200d78c) FN(0200d814) FN(0200ea20) FN(0200ef44) FN(0200f084) FN(0200f5a4) FN(0200f610)
+        FN(0200f67c) FN(0200f790) FN(0200f7ac) FN(0200f7ec) FN(0200f828) FN(0200f858) FN(0200f888)
+            FN(02010eb0) FN(020114b0) FN(020118bc) FN(02011960) FN(02035678) FN(0203734c) FN(
+                02039948) FN(0203a888) FN(0203ac8c) FN(0203d88c) FN(0203f134) FN(02040a8c)
+                FN(02040bd0) FN(02040c04) FN(02042af0) FN(02042b08) FN(02042b20) FN(02042b3c) FN(
+                    02042b54) FN(02042b6c) FN(02042b98) FN(02042bc4) FN(02042bf4)
+                    FN(02042c20) FN(02043688) FN(02043aa0) FN(
+                        0208b098) FN(0209528c) FN(020ab40c) FN(020b18b4) FN(020b18dc)
+                        FN(020b1ab8) FN(021e3ba4) FN(021e3bb0) FN(
+                            021e3bd0) FN(021e3bf0) FN(021e3c0c) FN(021e3c24) FN(021e3c58)
+                            FN(021fa520) FN(022017e8) FN(02201844) FN(
+                                02201e48) FN(02202574) FN(022025a8) FN(02203820)
 
 #define DA(a) extern "C" u8 target_##a[];
-DA(020c94f4) DA(021a0b20) DA(021a0b34) DA(021a0b48) DA(021a0b5c) DA(021a0ad0)
-DA(021a0b0c) DA(021a0af8) DA(021a0ae4) DA(021a2760) DA(022082b4) DA(021a0a6c)
-DA(022082c0) DA(022082d0) DA(022082e0) DA(022082f0) DA(02208300) DA(02208310)
-DA(02208320) DA(02208330) DA(02208344) DA(02208354) DA(02208368) DA(02203aac)
-DA(0220837c) DA(02208384) DA(0220838c) DA(022039e4) DA(02203c18) DA(0220839c)
-DA(022083b0) DA(022083c4) DA(022083dc) DA(022083f0) DA(02208408) DA(0220841c)
-DA(02208428) DA(0220843c) DA(02203d00) DA(02206c38) DA(02205fa0) DA(02206928)
-DA(02206cf8) DA(02207070) DA(02204fa0) DA(02207c30) DA(022069a8) DA(02206794)
-DA(022067d4) DA(02206814) DA(02206a28) DA(02206db8) DA(02207630) DA(02206854)
-DA(02206894) DA(02203a4a) DA(021a0a38) DA(020ca010)
+                                DA(020c94f4) DA(021a0b20) DA(021a0b34) DA(
+                                    021a0b48) DA(021a0b5c) DA(021a0ad0) DA(021a0b0c) DA(021a0af8)
+                                    DA(021a0ae4) DA(021a2760) DA(022082b4) DA(
+                                        021a0a6c) DA(022082c0) DA(022082d0) DA(022082e0)
+                                        DA(022082f0) DA(02208300) DA(02208310) DA(
+                                            02208320) DA(02208330) DA(02208344) DA(02208354)
+                                            DA(02208368) DA(02203aac) DA(0220837c) DA(02208384) DA(
+                                                0220838c) DA(022039e4) DA(02203c18) DA(0220839c)
+                                                DA(022083b0) DA(022083c4) DA(022083dc) DA(
+                                                    022083f0) DA(02208408) DA(0220841c) DA(02208428)
+                                                    DA(0220843c) DA(02203d00) DA(02206c38) DA(
+                                                        02205fa0) DA(02206928) DA(02206cf8)
+                                                        DA(02207070) DA(02204fa0) DA(02207c30) DA(
+                                                            022069a8) DA(02206794) DA(022067d4)
+                                                            DA(02206814) DA(02206a28) DA(02206db8)
+                                                                DA(02207630) DA(02206854)
+                                                                    DA(02206894) DA(02203a4a)
+                                                                        DA(021a0a38) DA(020ca010)
 
 #define T(a) target_##a
 #define W(o) (*(u32 *)(p + (o)))
@@ -45,19 +55,29 @@ DA(02206894) DA(02203a4a) DA(021a0a38) DA(020ca010)
 #define PSH(q, o) (*(s16 *)((u8 *)(q) + (o)))
 #define PB(q, o) (*(u8 *)((u8 *)(q) + (o)))
 #define BASE (p != 0 ? p + 0x38 : (u8 *)0)
-typedef void (*VFn)(void *, void *, void *);
-#define VCALL(q, a1)                                                         \
-    do {                                                                     \
-        u8 *vq_ = (u8 *)(q);                                                 \
-        (*(VFn *)(*(u8 **)vq_ + 0x38))(vq_, (void *)(a1), BASE);             \
+                                                                            typedef void (*VFn)(
+                                                                                void *, void *,
+                                                                                void *);
+#define VCALL(q, a1)                                                                               \
+    do {                                                                                           \
+        u8 *vq_ = (u8 *)(q);                                                                       \
+        (*(VFn *)(*(u8 **)vq_ + 0x38))(vq_, (void *)(a1), BASE);                                   \
     } while (0)
 typedef void (*VFn2)(void *, u32);
-#define VCALL4(o, vt)                                                        \
-    do {                                                                     \
-        (*(VFn2 *)(W(vt) + 4))(p + (o), 0);                                  \
+#define VCALL4(o, vt)                                                                              \
+    do {                                                                                           \
+        (*(VFn2 *)(W(vt) + 4))(p + (o), 0);                                                        \
     } while (0)
 #define PRIO(q, v) (PH(q, 0x164) = (u16)((PH(q, 0x164) & ~0xc00) | (v)))
-#define FLAGS3(q) do { u8 *fq_ = (u8 *)(q); u8 fv_ = (u8)(PB(fq_, 0x20) | 0x80); PB(fq_, 0x20) = fv_; fv_ = (u8)(fv_ & ~0x10); PB(fq_, 0x20) = fv_; PB(fq_, 0x20) = (u8)(fv_ & ~0x20); } while (0)
+#define FLAGS3(q)                                                                                  \
+    do {                                                                                           \
+        u8 *fq_ = (u8 *)(q);                                                                       \
+        u8 fv_ = (u8)(PB(fq_, 0x20) | 0x80);                                                       \
+        PB(fq_, 0x20) = fv_;                                                                       \
+        fv_ = (u8)(fv_ & ~0x10);                                                                   \
+        PB(fq_, 0x20) = fv_;                                                                       \
+        PB(fq_, 0x20) = (u8)(fv_ & ~0x20);                                                         \
+    } while (0)
 #define T5(o) PW(T(02205fa0), o)
 #define T4(o) PW(T(02204fa0), o)
 

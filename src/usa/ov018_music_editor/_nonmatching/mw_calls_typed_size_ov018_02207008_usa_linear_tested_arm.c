@@ -10,7 +10,12 @@ typedef unsigned char u8;
  * function and the adjustment to `this`. Each copy here takes a record from
  * target_0220a244 and lowers its adjustment by 0x70. */
 #define THIS_ADJUST 0x70
-#define COPY_CALLBACK(dst, dstOffset, srcOffset)                          do {                                                                      u32 adjust = WORD(target_0220a244, (srcOffset) + 4);                  WORD(dst, dstOffset) = WORD(target_0220a244, srcOffset);              WORD(dst, (dstOffset) + 4) = adjust - THIS_ADJUST;                } while (0)
+#define COPY_CALLBACK(dst, dstOffset, srcOffset)                                                   \
+    do {                                                                                           \
+        u32 adjust = WORD(target_0220a244, (srcOffset) + 4);                                       \
+        WORD(dst, dstOffset) = WORD(target_0220a244, srcOffset);                                   \
+        WORD(dst, (dstOffset) + 4) = adjust - THIS_ADJUST;                                         \
+    } while (0)
 
 extern u8 target_0220a244[];
 extern u8 target_0220a69c[];
@@ -100,4 +105,3 @@ void __sinit_ov018_02207008(void) {
     COPY_CALLBACK(target_0220b09c, 0xd8, 0x2b8);
     COPY_CALLBACK(target_0220b09c, 0x118, 0x2b0);
 }
-

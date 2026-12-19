@@ -12,7 +12,63 @@
 #define AllocMpWmBuffers target_0201d954
 #define RequestChannelTransitionIfIdle target_0201dba4
 /* NAMES END */
-typedef unsigned char u8;struct ChannelSettings{int code;u8 enabled,mode,pad[2];int value;u8 reserved[9],active;};extern "C"{extern u8* gMpMgr;extern u8 target_021a2d5f[];int IsChannelIdle(u8*);ChannelSettings* GetMpConfig(u8*);void AllocateSceneMemory(),FreeSceneMemory(),ShutDownMpSession(u8*),InitDefaultChannelConfig(u8*),SelectMpPacketDataSize(u8*),StoreWordPairAt4(u8*,void(*)(),void(*)()),AllocMpWmBuffers(u8*),RequestChannelTransitionIfIdle(u8*);}
-struct ChannelIdentity{int flags;u8 name[19];};
+typedef unsigned char u8;
 
-extern "C" void InitializeTransferChannel(u8* s){unsigned i;if(**(u8**)(s+0x28e7c))return;u8* channel=gMpMgr;if(!IsChannelIdle(channel))return;ShutDownMpSession(channel);InitDefaultChannelConfig(channel);int mode=*(int*)(s+0x25e4);if(mode==1||mode==2)GetMpConfig(channel)->code=0x401056;else if(!mode)GetMpConfig(channel)->code=0x401057;GetMpConfig(channel)->enabled=1;GetMpConfig(channel)->mode=3;GetMpConfig(channel)->value=0;SelectMpPacketDataSize(channel);GetMpConfig(channel)->active=1;StoreWordPairAt4(channel,AllocateSceneMemory,FreeSceneMemory);AllocMpWmBuffers(channel);RequestChannelTransitionIfIdle(channel);u8* dst=((ChannelIdentity*)(channel+0x1758))->name;int valid=0;int nz=0;if(dst)nz=1;if(nz)valid=1;if(valid){for(i=0;i<19;i++)dst[i]=target_021a2d5f[i];}**(u8**)(s+0x28e7c)=1;}
+struct ChannelSettings {
+    int code;
+    u8 enabled, mode, pad[2];
+    int value;
+    u8 reserved[9], active;
+};
+
+extern "C" {
+extern u8 *gMpMgr;
+extern u8 target_021a2d5f[];
+int IsChannelIdle(u8 *);
+ChannelSettings *GetMpConfig(u8 *);
+void AllocateSceneMemory(), FreeSceneMemory(), ShutDownMpSession(u8 *),
+    InitDefaultChannelConfig(u8 *), SelectMpPacketDataSize(u8 *),
+    StoreWordPairAt4(u8 *, void (*)(), void (*)()), AllocMpWmBuffers(u8 *),
+    RequestChannelTransitionIfIdle(u8 *);
+}
+
+struct ChannelIdentity {
+    int flags;
+    u8 name[19];
+};
+
+extern "C" void InitializeTransferChannel(u8 *s) {
+    unsigned i;
+    if (**(u8 **)(s + 0x28e7c))
+        return;
+    u8 *channel = gMpMgr;
+    if (!IsChannelIdle(channel))
+        return;
+    ShutDownMpSession(channel);
+    InitDefaultChannelConfig(channel);
+    int mode = *(int *)(s + 0x25e4);
+    if (mode == 1 || mode == 2)
+        GetMpConfig(channel)->code = 0x401056;
+    else if (!mode)
+        GetMpConfig(channel)->code = 0x401057;
+    GetMpConfig(channel)->enabled = 1;
+    GetMpConfig(channel)->mode = 3;
+    GetMpConfig(channel)->value = 0;
+    SelectMpPacketDataSize(channel);
+    GetMpConfig(channel)->active = 1;
+    StoreWordPairAt4(channel, AllocateSceneMemory, FreeSceneMemory);
+    AllocMpWmBuffers(channel);
+    RequestChannelTransitionIfIdle(channel);
+    u8 *dst = ((ChannelIdentity *)(channel + 0x1758))->name;
+    int valid = 0;
+    int nz = 0;
+    if (dst)
+        nz = 1;
+    if (nz)
+        valid = 1;
+    if (valid) {
+        for (i = 0; i < 19; i++)
+            dst[i] = target_021a2d5f[i];
+    }
+    **(u8 **)(s + 0x28e7c) = 1;
+}

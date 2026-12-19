@@ -20,8 +20,42 @@ extern "C" void ReleaseKeyboardSprites(Keyboard *);
 
 /* The package case's and the control's virtual tables; slot 20 of the case
  * and slot 9 of the control release their resources. */
-struct CallTable20 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(); virtual int method10(); virtual int method11(); virtual int method12(); virtual int method13(); virtual int method14(); virtual int method15(); virtual int method16(); virtual int method17(); virtual int method18(); virtual int method19(); virtual int method20(); };
-struct CallTable9 { virtual int method0(); virtual int method1(); virtual int method2(); virtual int method3(); virtual int method4(); virtual int method5(); virtual int method6(); virtual int method7(); virtual int method8(); virtual int method9(); };
+struct CallTable20 {
+    virtual int method0();
+    virtual int method1();
+    virtual int method2();
+    virtual int method3();
+    virtual int method4();
+    virtual int method5();
+    virtual int method6();
+    virtual int method7();
+    virtual int method8();
+    virtual int method9();
+    virtual int method10();
+    virtual int method11();
+    virtual int method12();
+    virtual int method13();
+    virtual int method14();
+    virtual int method15();
+    virtual int method16();
+    virtual int method17();
+    virtual int method18();
+    virtual int method19();
+    virtual int method20();
+};
+
+struct CallTable9 {
+    virtual int method0();
+    virtual int method1();
+    virtual int method2();
+    virtual int method3();
+    virtual int method4();
+    virtual int method5();
+    virtual int method6();
+    virtual int method7();
+    virtual int method8();
+    virtual int method9();
+};
 
 /* Frees what the setup loaded: the scene base's resources, the two
  * images, the tilemaps, the package case's and the control's resources,

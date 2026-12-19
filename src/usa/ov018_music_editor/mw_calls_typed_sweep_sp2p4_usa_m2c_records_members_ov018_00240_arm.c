@@ -21,7 +21,16 @@ void MemCopyAsm(void *, u32, u32);
 
 /* Updates the undo button's sprite (0x192 if neither undo nor redo was
  * available, 0x193 if redo was) and marks undo available and redo not. */
-#define MARK_SNAPSHOT_SAVED()                                                      do {                                                                               if ((scene->undoAvailable == 0) && (scene->redoAvailable == 0)) {                  SetSpriteAnimationIndex(scene->UNDO_BUTTON.image, 0x192);                  } else if (scene->redoAvailable != 0) {                                            SetSpriteAnimationIndex(scene->UNDO_BUTTON.image, 0x193);                  }                                                                              scene->undoAvailable = 1;                                                      scene->redoAvailable = 0;                                                  } while (0)
+#define MARK_SNAPSHOT_SAVED()                                                                      \
+    do {                                                                                           \
+        if ((scene->undoAvailable == 0) && (scene->redoAvailable == 0)) {                          \
+            SetSpriteAnimationIndex(scene->UNDO_BUTTON.image, 0x192);                              \
+        } else if (scene->redoAvailable != 0) {                                                    \
+            SetSpriteAnimationIndex(scene->UNDO_BUTTON.image, 0x193);                              \
+        }                                                                                          \
+        scene->undoAvailable = 1;                                                                  \
+        scene->redoAvailable = 0;                                                                  \
+    } while (0)
 
 /* Copies the song to the undo buffer, restarts the undo button's motion
  * and updates the undo sprite and flags. */

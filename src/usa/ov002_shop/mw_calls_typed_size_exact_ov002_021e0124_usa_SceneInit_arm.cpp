@@ -147,19 +147,19 @@ void PlayMusicOnce(void *, s32);
 extern u8 gMessageBank[];
 /* File names: Menu/Shop and the shop's palettes (NCLR), characters (NCGR),
  * cells (NCER) and animations (NANR); see the strings at 021f2414-021f2554. */
-extern u8 target_021f2414[]; /* "Menu/Shop" */
-extern u8 target_021f2420[]; /* "ShopBHome.NCLR" */
-extern u8 target_021f2430[]; /* "ShopO_00.NCLR" */
-extern u8 target_021f2440[]; /* "ShopO_01.NCLR" */
-extern u8 target_021f2450[]; /* "ShopBLogo.NCLR" */
-extern u8 target_021f2460[]; /* "ShopBHome.NCGR.P" */
-extern u8 target_021f2474[]; /* "ShopO_00.NCGR.P" */
-extern u8 target_021f2484[]; /* "ShopO_Shelf.NCGR.P" */
-extern u8 target_021f2498[]; /* "ShopO_01.NCGR.P" */
+extern u8 target_021f2414[];    /* "Menu/Shop" */
+extern u8 target_021f2420[];    /* "ShopBHome.NCLR" */
+extern u8 target_021f2430[];    /* "ShopO_00.NCLR" */
+extern u8 target_021f2440[];    /* "ShopO_01.NCLR" */
+extern u8 target_021f2450[];    /* "ShopBLogo.NCLR" */
+extern u8 target_021f2460[];    /* "ShopBHome.NCGR.P" */
+extern u8 target_021f2474[];    /* "ShopO_00.NCGR.P" */
+extern u8 target_021f2484[];    /* "ShopO_Shelf.NCGR.P" */
+extern u8 target_021f2498[];    /* "ShopO_01.NCGR.P" */
 extern void *target_021ed31c[]; /* ShopBBackT{G,R,M,I}.NCGR.P */
 extern void *target_021ed33c[]; /* ShopBBooth{G,R,M,I}.NCGR.P */
-extern u8 target_021f24a8[]; /* "ShopBLogo.NCGR.P" */
-extern u8 gSubBg3[]; /* gBgLayers[7] */
+extern u8 target_021f24a8[];    /* "ShopBLogo.NCGR.P" */
+extern u8 gSubBg3[];            /* gBgLayers[7] */
 extern void *target_021ed3f0[]; /* ShopBooth{G,R,M,I}0.NSCR, then ...1 */
 extern s32 gShopEntryMode;
 extern u8 target_021f24bc[]; /* "ShopLogo.NSCR" */
@@ -203,27 +203,67 @@ extern u8 gSound[];
 }
 
 /* A layout record (0x40 bytes) of the stage tiles' table. */
-struct Rec40 { s16 a, x, y; u8 pad[0x3a]; };
+struct Rec40 {
+    s16 a, x, y;
+    u8 pad[0x3a];
+};
+
 /* The scene as C++ classes: the base up to the control, and the control
  * as a second base class. RECEIVER casts to the second base, which tests
  * for null as the retail code does; plain &scene->base.control compiles
  * differently. */
-struct SceneHead { u8 pad[0x38]; };
-struct SceneControlPart { int dummy; };
+struct SceneHead {
+    u8 pad[0x38];
+};
+
+struct SceneControlPart {
+    int dummy;
+};
+
 struct SceneAsClasses : SceneHead, SceneControlPart {};
+
 /* The scene's own virtual functions; slot 16 is ShowEditorPanel. */
-struct SceneVirtuals { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void showEditorPanel(); };
+struct SceneVirtuals {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void showEditorPanel();
+};
+
 #define RECEIVER ((u8 *)static_cast<SceneControlPart *>((SceneAsClasses *)scene))
 /* Attaches `count` sprites of `sprites` to `list` from layout `table`,
  * drawn with sprite set `set`. */
-#define ATTACH(list, sprites, table, count, set) \
-    AttachSpriteWidgetToVector(&(list), (sprites), (table), (count), RECEIVER, (set).cells, (set).animations, 0)
+#define ATTACH(list, sprites, table, count, set)                                                   \
+    AttachSpriteWidgetToVector(&(list), (sprites), (table), (count), RECEIVER, (set).cells,        \
+                               (set).animations, 0)
 #pragma always_inline on
-struct Vec2 { s32 x, y; };
+
+struct Vec2 {
+    s32 x, y;
+};
+
 /* Stores entry `index` of gShopSteps in `dst` with the adjustment lowered
  * by SCENE_CALLBACK_ADJUST (copied as two words, as the matched code was
  * compiled). */
-#define STEP(dst, index)     { Vec2 t_ = *(Vec2 *)(gShopSteps + (index) * 8); t_.y -= SCENE_CALLBACK_ADJUST; *(Vec2 *)&(dst) = t_; }
+#define STEP(dst, index)                                                                           \
+    {                                                                                              \
+        Vec2 t_ = *(Vec2 *)(gShopSteps + (index) * 8);                                             \
+        t_.y -= SCENE_CALLBACK_ADJUST;                                                             \
+        *(Vec2 *)&(dst) = t_;                                                                      \
+    }
 #define ADDOBJ(member) AddDisplayChild(&scene->base.control, &(member))
 
 /* Sets the shop scene up (called by the start routine and
@@ -233,8 +273,7 @@ struct Vec2 { s32 x, y; };
  * scene's control, hides the last four stages unless they are unlocked,
  * starts the tutorial control when a tutorial script is ready, resets the
  * zoom to 1.0 and starts the music. */
-extern "C" void SetUpShopScene(ShopScene *scene)
-{
+extern "C" void SetUpShopScene(ShopScene *scene) {
 
     u32 saved;
     u8 flag;
@@ -317,17 +356,23 @@ extern "C" void SetUpShopScene(ShopScene *scene)
     gBgLayers[6].visible = 1;
     for (s32 i = 0; i < SHOP_BOOTHS; i++) {
         LoadScreenTilemap(&scene->boothTilemaps[i],
-                        target_021ed3f0[i + (gShopEntryMode == 2 ? 4 : 0)], 0, 0);
+                          target_021ed3f0[i + (gShopEntryMode == 2 ? 4 : 0)], 0, 0);
     }
     LoadScreenTilemap(&scene->logoTilemap, target_021f24bc, 0, 0);
     LoadRackTilemap(scene, gShopOption);
 
-    scene->spriteSets[0].files[0] = (void *)LoadCellBankFile(&scene->spriteSets[0].cells, target_021f24cc, 0);
-    scene->spriteSets[0].files[1] = (void *)LoadAnimationBankFile(&scene->spriteSets[0].animations, target_021f24dc, 0);
-    scene->spriteSets[1].files[0] = (void *)LoadCellBankFile(&scene->spriteSets[1].cells, target_021f24ec, 0);
-    scene->spriteSets[1].files[1] = (void *)LoadAnimationBankFile(&scene->spriteSets[1].animations, target_021f24fc, 0);
-    scene->spriteSets[2].files[0] = (void *)LoadCellBankFile(&scene->spriteSets[2].cells, target_021f250c, 0);
-    scene->spriteSets[2].files[1] = (void *)LoadAnimationBankFile(&scene->spriteSets[2].animations, target_021f2520, 0);
+    scene->spriteSets[0].files[0] =
+        (void *)LoadCellBankFile(&scene->spriteSets[0].cells, target_021f24cc, 0);
+    scene->spriteSets[0].files[1] =
+        (void *)LoadAnimationBankFile(&scene->spriteSets[0].animations, target_021f24dc, 0);
+    scene->spriteSets[1].files[0] =
+        (void *)LoadCellBankFile(&scene->spriteSets[1].cells, target_021f24ec, 0);
+    scene->spriteSets[1].files[1] =
+        (void *)LoadAnimationBankFile(&scene->spriteSets[1].animations, target_021f24fc, 0);
+    scene->spriteSets[2].files[0] =
+        (void *)LoadCellBankFile(&scene->spriteSets[2].cells, target_021f250c, 0);
+    scene->spriteSets[2].files[1] =
+        (void *)LoadAnimationBankFile(&scene->spriteSets[2].animations, target_021f2520, 0);
     ClearVramTile(0x27, 0);
     SetRomDirectory(target_021f2534);
     LoadScreenTilemap(&scene->windowTilemap, target_021f2540, 0, 0);
@@ -341,7 +386,10 @@ extern "C" void SetUpShopScene(ShopScene *scene)
     for (s32 i = 0; i <= 4; i++) {
         /* OAM priority 1 (SCENE_SPRITE_PRIORITY_MASK of `attributes`); the
          * address is computed by bytes, as the matched code was compiled. */
-        struct Attr2 { u16 low : 10, priority : 2, palette : 4; };
+        struct Attr2 {
+            u16 low : 10, priority : 2, palette : 4;
+        };
+
         u8 *sprite = (u8 *)scene->sprites2834 + i * 0x170;
         ((Attr2 *)(sprite + 0x164))->priority = 1;
     }
@@ -358,7 +406,8 @@ extern "C" void SetUpShopScene(ShopScene *scene)
     SetTextOffsetAndApply(&scene->itemPanel, &scene->itemSprites[2]);
     SetTextControl22C(&scene->itemPanel, &scene->itemSprites[4]);
     SetTextControl230(&scene->itemPanel, &scene->itemSprites[3]);
-    SetTextControlLayout(&scene->itemPanel, &scene->itemSprites[5], &scene->itemSprites[6], &scene->itemSprites[7]);
+    SetTextControlLayout(&scene->itemPanel, &scene->itemSprites[5], &scene->itemSprites[6],
+                         &scene->itemSprites[7]);
     for (s32 i = 0; i < 0xf; i++)
         SetCaseSprite234(&scene->itemPanel, i, &scene->itemSprites[i + 8]);
     for (s32 i = 0; i < 6; i++)
@@ -403,7 +452,8 @@ extern "C" void SetUpShopScene(ShopScene *scene)
         scene->homeSprites[5 + i].id = (u8)i;
     scene->homeList.receiver = RECEIVER;
 
-    ATTACH(scene->categoryList, scene->categorySprites, target_021f0dcc, 0x10, scene->spriteSets[0]);
+    ATTACH(scene->categoryList, scene->categorySprites, target_021f0dcc, 0x10,
+           scene->spriteSets[0]);
     for (s32 i = 0; i < 3; i++)
         scene->categorySprites[4 + i].id = (u8)i;
     scene->categoryList.receiver = RECEIVER;
@@ -426,15 +476,19 @@ extern "C" void SetUpShopScene(ShopScene *scene)
 
     /* The stages: 26 tiles from the table, and a mark over each of the 22
      * stages at its tile's position. */
-    ATTACH(scene->stageList, scene->stageTiles, (void *)gShopStageTileLayout, 0x1a, scene->spriteSets[0]);
+    ATTACH(scene->stageList, scene->stageTiles, (void *)gShopStageTileLayout, 0x1a,
+           scene->spriteSets[0]);
     for (s32 i = 0; i < SHOP_STAGES; i++) {
         s32 off = i * 0x170;
         /* Byte offsets from the array, as the matched code was compiled. */
-        SetSpriteAnimParams((u8 *)scene->stageMarks + off, scene->spriteSets[0].cells, scene->spriteSets[0].animations, 0);
+        SetSpriteAnimParams((u8 *)scene->stageMarks + off, scene->spriteSets[0].cells,
+                            scene->spriteSets[0].animations, 0);
         SetSpriteAnimationIndex((u8 *)scene->stageMarks + off + 0xc8, 0x70);
         SetControlVisibility((u8 *)scene->stageMarks + off, 0);
         *((u8 *)scene + off + 0xd5bc) = 1; /* stageMarks[i] + 0x18 */
-        SetSpritePosition_021e194c((u8 *)scene->stageMarks + off, ((Rec40 *)gShopStageTileLayout)[i].x, ((Rec40 *)gShopStageTileLayout)[i].y);
+        SetSpritePosition_021e194c((u8 *)scene->stageMarks + off,
+                                   ((Rec40 *)gShopStageTileLayout)[i].x,
+                                   ((Rec40 *)gShopStageTileLayout)[i].y);
         AddDisplayChild(&scene->stageList, (u8 *)scene->stageMarks + off);
     }
     scene->stageList.receiver = RECEIVER;
@@ -494,7 +548,8 @@ extern "C" void SetUpShopScene(ShopScene *scene)
     SetSlideInFromLeft(&scene->actionButtons[0], 0x3a);
     SetSlideInFromRight(&scene->actionButtons[1], 0x3a);
 
-    ATTACH(scene->secondaryActionList, scene->secondaryActionButtons, target_021f060c, 4, scene->spriteSets[0]);
+    ATTACH(scene->secondaryActionList, scene->secondaryActionButtons, target_021f060c, 4,
+           scene->spriteSets[0]);
     scene->secondaryActionList.receiver = RECEIVER;
     SetSlideInFromBottom(&scene->secondaryActionButtons[1], 0x20);
     SetSlideInFromBottom(&scene->secondaryActionButtons[2], 0x20);
@@ -507,7 +562,8 @@ extern "C" void SetUpShopScene(ShopScene *scene)
         SetControlVisibility(&scene->homeSprites[8], 0);
     }
 
-    SetSpriteAnimParams(&scene->promptSprite, scene->spriteSets[0].cells, scene->spriteSets[0].animations, 0);
+    SetSpriteAnimParams(&scene->promptSprite, scene->spriteSets[0].cells,
+                        scene->spriteSets[0].animations, 0);
     scene->promptSprite.sprite.x = 0x80;
     scene->promptSprite.sprite.y = 0x74;
     scene->promptSprite.sprite.receiver = RECEIVER;
@@ -581,12 +637,14 @@ extern "C" void SetUpShopScene(ShopScene *scene)
     if (ResumeTutorialScript(scene->script) != 0) {
         u8 *obj;
         SetUpSceneBalloon(scene);
-        SetSpriteAnimParams(&scene->sprite22168, scene->spriteSets[0].cells, scene->spriteSets[0].animations, 0);
+        SetSpriteAnimParams(&scene->sprite22168, scene->spriteSets[0].cells,
+                            scene->spriteSets[0].animations, 0);
         obj = (u8 *)&scene->sprite22168;
         (*(VFn2 *)(*(u8 **)obj + 0x38))(obj, target_021ed484, RECEIVER);
         SetControlVisibility(&scene->sprite22168, 0);
         *((u8 *)&scene->sprite22168 + 0x18) = 1;
-        SetUpEventProcSprite(scene->script, scene->spriteSets[0].cells, scene->spriteSets[0].animations, 0, 0x71);
+        SetUpEventProcSprite(scene->script, scene->spriteSets[0].cells,
+                             scene->spriteSets[0].animations, 0, 0x71);
         *(u8 **)(scene->script + 0x58) = RECEIVER;
         *(void **)(scene->script + 0x118) = &scene->fade;
         *(void **)(scene->script + 0x11c) = scene->base.panel;
