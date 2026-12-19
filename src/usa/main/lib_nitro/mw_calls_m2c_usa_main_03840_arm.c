@@ -13,9 +13,9 @@
 #define InitSubsystemDefaults target_02095e8c
 #define TailCall_02097064 target_02097058
 #define InitOsTimerSubsystem target_0209b6b0
-#define SetupMemoryRegionCommand target_02094080
+#define OS_GetInitArenaHi target_02094080
 #define SetCardCommandWord target_0209393c
-#define SetCardCommandRegisters target_02094164
+#define OS_GetInitArenaLo target_02094164
 /* NAMES END */
 typedef unsigned int u32;
 typedef int s32;
@@ -43,10 +43,10 @@ typedef s32 M2C_UNK;
  InitOsTimerSubsystem();
  target_0209db14();
  target_020a5c94();
-M2C_UNK * SetupMemoryRegionCommand();
+M2C_UNK * OS_GetInitArenaHi();
 extern s32 SetCardCommandWord();
 extern s32 target_021d48d8;
-s32 SetCardCommandRegisters();
+s32 OS_GetInitArenaLo();
 
 void InitOsSubsystems(void) {
     OS_InitArena();
@@ -68,8 +68,8 @@ void InitOsSubsystems(void) {
 }
 
 void SetupMemoryProtectionRegions(void) {
-    OS_SetArenaHi(2, SetupMemoryRegionCommand(2U));
-    OS_SetArenaLo(2, SetCardCommandRegisters(2U));
+    OS_SetArenaHi(2, OS_GetInitArenaHi(2U));
+    OS_SetArenaLo(2, OS_GetInitArenaLo(2U));
     if ((M2C_FIELD(&target_021d48d8, s32 *, 4) != 0) && (((s32) SetCardCommandWord() & 3) != 1)) {
         return;
     }

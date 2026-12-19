@@ -10501,7 +10501,7 @@ usa	main	0x206ad78	arm	228	func_0206ad78	main_0206ad78_usa_sdk	tools/NitroDWC/li
 usa	main	0x20760a4	arm	228	func_020760a4	main_020760a4_usa_sdk	tools/pokebw2/lib/dwc/src/serverbrowsing/sb_serverlist.c#ProcessIncomingData
 usa	main	0x207c784	arm	228	func_0207c784	main_0207c784_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#reply_icmp
 usa	main	0x2080728	arm	228	func_02080728	main_02080728_usa_sdk	tools/pokebw2/lib/nitrowifi/src/ssl/ssl.c#auth_cert
-usa	main	0x2094080	arm	228	SetupMemoryRegionCommand	main_02094080_usa_angr	src/usa/main/lib_nitro/mw_calls_typed_size_exact_main_02094080_usa_angr_tested_arm.c#L24
+usa	main	0x2094080	arm	228	OS_GetInitArenaHi	main_02094080_usa_angr	src/usa/main/lib_nitro/mw_calls_typed_size_exact_main_02094080_usa_angr_tested_arm.c#L24
 usa	main	0x209e9d8	arm	228	func_0209e9d8	main_0209e9d8_usa_sdk	tools/NitroSDK/libraries/wm/src/wm_sync.c#WM_ReadMPData
 usa	ov005	0x21e5a34	arm	228	ReadPartnerCommand	ov005_021e5a34_usa_ReadTransferSelectionAndReply	src/usa/ov005_center_transfer/mw_calls_typed_size_ov005_021e5a34_usa_ReadTransferSelectionAndReply_arm.cpp#L18
 usa	ov005	0x21efea0	arm	228	MakeGameSortKey	ov005_021efea0_usa_PackTransferCharacterIndices_v0	src/usa/ov005_center_transfer/mw_calls_typed_size_exact_ov005_021efea0_usa_PackTransferCharacterIndices_sampled_fields_trial_tested_arm.cpp#L6
@@ -11421,7 +11421,7 @@ usa	main	0x2083e3c	arm	168	func_02083e3c	main_02083e3c_usa_sdk	tools/aletheia/sr
 usa	main	0x20909d8	arm	168	GX_SetBankForSubBG	main_020909d8_usa_sdk	tools/NitroSDK/libraries/gx/src/gx_vramcnt.c#GX_SetBankForSubBG
 usa	main	0x2093600	arm	168	func_02093600	main_02093600_usa_sdk	tools/NitroSDK/libraries/os/src/os_thread.c#OS_SetThreadPriority
 usa	main	0x20936b0	arm	168	OS_Sleep	main_020936b0_usa_sdk	tools/NitroSDK/libraries/os/src/os_thread.c#OS_Sleep
-usa	main	0x2094164	arm	168	SetCardCommandRegisters	main_02094164_usa_m2c_composed	src/usa/main/lib_nitro/mw_calls_typed_composed_usa_m2c_main_03840_arm.c#L13
+usa	main	0x2094164	arm	168	OS_GetInitArenaLo	main_02094164_usa_m2c_composed	src/usa/main/lib_nitro/mw_calls_typed_composed_usa_m2c_main_03840_arm.c#L13
 usa	main	0x2094234	arm	168	OS_InitAlloc	main_02094234_usa_sdk	tools/NitroSDK/libraries/os/src/os_alloc.c#OS_InitAlloc
 usa	main	0x20b0ed0	arm	168	func_020b0ed0	main_020b0ed0_usa_sdk	tools/pokebw2/lib/msl/src/ansi_fp.c#__num2dec
 usa	main	0x20b5a2c	arm	168	UnexpectedHandler	main_020b5a2c_usa_UnexpectedHandler	src/usa/main/lib_c_runtime/mw_calls_typed_size_exact_main_020b5a2c_usa_UnexpectedHandler_arm.cpp#L50

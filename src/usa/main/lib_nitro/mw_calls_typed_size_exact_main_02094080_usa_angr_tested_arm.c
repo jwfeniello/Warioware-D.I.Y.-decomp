@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetupMemoryRegionCommand main_02094080_usa_angr
+#define OS_GetInitArenaHi main_02094080_usa_angr
 #define SetCardCommandWord target_0209393c
 /* NAMES END */
 typedef unsigned int u32;
@@ -21,7 +21,7 @@ extern struct MainExState target_021d48d8;
 
 extern u32 SetCardCommandWord(void);
 
-void *SetupMemoryRegionCommand(int id)
+void *OS_GetInitArenaHi(int id)
 {
     switch (id) {
     case 0:

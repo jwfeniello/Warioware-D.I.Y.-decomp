@@ -1,5 +1,5 @@
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
-#define SetCardCommandRegisters main_02094164_usa_m2c_composed
+#define OS_GetInitArenaLo main_02094164_usa_m2c_composed
 #define SetCardCommandWord target_0209393c
 /* NAMES END */
 typedef unsigned int u32;
@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern s32 SetCardCommandWord();
 extern s32 target_021d48d8;
 
-s32 SetCardCommandRegisters(u32 arg0) {
+s32 OS_GetInitArenaLo(u32 arg0) {
     switch (arg0) {
     case 0:
         return 0x02256900;

@@ -165,8 +165,10 @@ def link(parts, funcs, units):
     overlay_end = max(p.base + len(p.data) + p.bss for p in parts.values() if p.name.startswith('ov'))
     main_end = max(overlay_end, 0x021de4e0)
     all_addresses.update({
-        'SDK_MAIN_ARENA_LO': (main_end + 31) & ~31, 'SDK_SECTION_ARENA_EX_START': 0x023e0000,
-        'SDK_SECTION_ARENA_DTCM_START': 0x027e0080, 'SDK_SECTION_ARENA_ITCM_START': 0x01ffe200,
+        # The heap starts after the highest overlay (ov030), as in retail's
+        # OS_GetInitArenaLo; any lower and loading the network code overwrites it.
+        'SDK_MAIN_ARENA_LO': 0x02256900, 'SDK_SECTION_ARENA_EX_START': 0x023e0000,
+        'SDK_SECTION_ARENA_DTCM_START': 0x027e0080, 'SDK_SECTION_ARENA_ITCM_START': 0x01ffe240,
         'SDK_AUTOLOAD_DTCM_START': 0x027e0000, 'SDK_SYS_STACKSIZE': 0, 'SDK_IRQ_STACKSIZE': 0x400,
         'SDK_OVERLAYTABLE_DIGEST': 0, 'SDK_OVERLAY_DIGEST': 0})
     # ---- library units ----

@@ -13,6 +13,7 @@ retail addresses recorded in sdk_sources.json.
 """
 import csv, hashlib, json, os, re, struct, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -486,7 +487,7 @@ def widen_params(body, impl):
     return body[:m.end()] + ', '.join(out) + body[end - 1:]
 
 
-def fill_passthrough(prelude, body, own_params, cpp, dropped=None, module=None):
+def fill_passthrough(prelude, body, own_params, cpp, dropped=None, module=None, declared=None):
     """ARM passes r0-r3 through untouched: decompiled code often calls a
     function with fewer arguments than it takes, relying on the caller's own
     arguments still being in those registers. Spell them out."""
@@ -501,6 +502,9 @@ def fill_passthrough(prelude, body, own_params, cpp, dropped=None, module=None):
         # there, only fill up to the callee's own parameter count.)
         known = callee_arity(module, int(m.group(1), 16))
         arity = (known if known is not None else 0) if cpp else max(known or 0, 4)
+        if declared and m.group(1) in declared:
+            # A project header gives the prototype: it was written by hand.
+            arity = declared[m.group(1)]
         end = _paren_end(body, m.end() - 1)
         if end < 0:
             continue
@@ -527,7 +531,60 @@ def fill_passthrough(prelude, body, own_params, cpp, dropped=None, module=None):
     return prelude, body
 
 
+def between_functions(lines, start):
+    """What stands between the functions before line `start`: macros, types,
+    declarations and static inline helpers. The definitions are left out;
+    function_text's prelude ends at the first of them."""
+    text = re.sub(r'/\*.*?\*/|//[^\n]*', lambda m: re.sub(r'[^\n]', ' ', m.group(0)),
+                  '\n'.join(lines[:start]), flags=re.S)
+    kept, chunk, depth = [], [], 0
+    joined = False
+    for line in text.split('\n'):
+        if joined or (not depth and not ''.join(chunk).strip() and line.lstrip().startswith('#')):
+            kept.append(line)
+            joined = line.rstrip().endswith('\\')
+            continue
+        chunk.append(line)
+        depth += line.count('{') - line.count('}')
+        whole = '\n'.join(chunk).strip()
+        if depth or not whole or whole[-1] not in ';}':
+            continue
+        head = whole.split('{')[0]
+        definition = ('{' in whole and whole[-1] == '}' and '(' in head and '=' not in head
+                      and not re.match(r'(struct|union|enum|typedef)\b', head))
+        if not definition or re.match(r'static\s+(__)?inline', head):
+            kept += chunk
+        chunk = []
+    return kept
+
+
+@lru_cache(maxsize=None)
+def header_arity(name):
+    """{address: parameters} of the functions include/<name> declares, with
+    the headers it includes."""
+    path = ROOT / 'include' / name
+    if not path.is_file():
+        return {}
+    text = re.sub(r'/\*.*?\*/|//[^\n]*', ' ', path.read_text(errors='replace'), flags=re.S)
+    found = {}
+    for other in re.findall(r'#include "([^"]+)"', text):
+        found.update(header_arity(other))
+    for m in re.finditer(r'\b[A-Za-z_][\w \*]*\btarget_([0-9a-f]{8})\s*\(', text):
+        end = _paren_end(text, m.end() - 1)
+        inside = text[m.end():end - 1].strip()
+        if end > 0 and inside and '...' not in inside and re.match(r'\s*[;,]', text[end:]):
+            found[m.group(1)] = 0 if inside == 'void' else len(split_args(inside))
+    return found
+
+
 def function_unit(f):
+    """Compile one function; declarations between the functions of its file
+    are tried first, and left out if they do not compile on their own."""
+    unit = build_function_unit(f, True)
+    return unit if unit[0] else build_function_unit(f, False)
+
+
+def build_function_unit(f, between):
     source = link_view(f.path.read_text(errors='replace'))
     # (Some USA entries point at a source written for the European build; its
     # target_ addresses are European, so such a function is left to the
@@ -535,6 +592,9 @@ def function_unit(f):
     lines = source.splitlines()
     try:
         prelude, body = player_build.function_text(lines, f.impl)
+        if between:
+            start = next(i for i in range(len(lines)) if lines[i:i + len(body)] == body)
+            prelude = prelude + between_functions(lines, start)[len(between_functions(lines, len(prelude))):]
         prelude, body = '\n'.join(prelude), '\n'.join(body)
     except StopIteration:
         found = extract_definition(source, f.impl)
@@ -562,7 +622,8 @@ def function_unit(f):
     prelude = widen_declarations(prelude)
     own = definition_params(body, f.impl)
     dropped = []
-    prelude, body = fill_passthrough(prelude, body, own if isinstance(own, list) else [], f.path.suffix == '.cpp', dropped, f.module)
+    prelude, body = fill_passthrough(prelude, body, own if isinstance(own, list) else [], f.path.suffix == '.cpp', dropped, f.module,
+                                     {k: v for h in re.findall(r'#include "([^"]+)"', source) for k, v in header_arity(h).items()})
     if dropped and not os.environ.get('PORT_GUESS_ARGS'):
         # The argument lives in a register the C does not say how it was
         # set (r0 often holds something the caller loaded just before):
@@ -624,6 +685,20 @@ def _block_end(text, i):
             if not depth:
                 return j + 1
     return len(text)
+
+
+def struct_result(text, name, struct):
+    """ARM returns a struct of more than 4 bytes through a pointer the caller
+    passes first; this i386 ABI uses edx:eax, and game code calls by the ARM
+    rule. Spell the pointer out in a library function and its callers."""
+    text = re.sub(rf'\breturn\s+{name}\s*\(([^;]*)\)\s*;',
+                  rf'{{ {struct} wwdiy_r; {name}(&wwdiy_r, \1); return wwdiy_r; }}', text)
+    m = re.search(rf'\b{struct}\s+{name}\s*\([^;{{]*\)\s*\{{', text)
+    if m:
+        end = _block_end(text, m.end() - 1)
+        body = re.sub(r'\breturn\s+(\w+)\s*;', r'{ *wwdiy_out = \1; return; }', text[m.end():end])
+        text = text[:m.end()] + body + text[end:]
+    return re.sub(rf'\b{struct}\s+{name}\s*\(', f'void {name}({struct} *wwdiy_out, ', text)
 
 
 def strip_asm(text):
@@ -729,6 +804,7 @@ def main():
             text = narrow_on_entry(text, f.impl)
             text = re.sub(r'\bstatic\s+(?:inline\s+|__inline\s+)?([^;{}()=]*?\b' + re.escape(f.impl) + r'\s*\()',
                           r'\1', text)
+        text = struct_result(text, 'NNSi_G2dFontGetTextRect', 'NNSG2dTextRect')
         obj, err = cached_compile(text, '.c', LIB_FLAGS, name)
         return key, obj, err
 
