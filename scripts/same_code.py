@@ -5,14 +5,20 @@ function. This compiles each given source and compares every function's
 code and relocations with the object `scripts/verify.py` left in
 build/matching. Run verify.py afterwards for the full ROM check.
 
-    python scripts/same_code.py src/exact/usa/mw_calls_..._arm.cpp [...]
+    python scripts/same_code.py src/usa/main/script/mw_calls_..._arm.cpp [...]
+
+A file with no object there yet (new, renamed or split) is compared with the
+retail code instead: every function whose link name carries an address must
+give the bytes at that address. `--retail` does that for all the files given.
 """
+import re
 import sys
 import tempfile
 from pathlib import Path
 
-from modules import ROOT
-from verify import address_functions, compile_c, functions_in_object
+from modules import ROOT, modules
+from runtime_calls import bind_runtime
+from verify import address_functions, compile_c, functions_in_object, module_memory, resolve_at
 
 
 def code_of(obj, name):
@@ -21,16 +27,33 @@ def code_of(obj, name):
     return functions_in_object(obj)
 
 
+def retail_differences(source, obj):
+    """(functions checked, names that differ from the retail code at their address)."""
+    region = "eur" if "_eur_" in source.name else "usa"
+    parts = {m.name: m for m in modules(region)}
+    sizes = {(m.name, a): size for m in parts.values() for _, _, size, a in m.symbols}
+    checked, wrong = 0, []
+    for name, code in address_functions(obj).items():
+        found = re.match(r"(main|itcm|ov\d{3})_([0-9a-f]{8})_" + region, name)
+        if not found:
+            continue
+        part, address = parts[found[1]], int(found[2], 16)
+        size = sizes.get((found[1], address))
+        built = resolve_at(bind_runtime(name, code), address, module_memory(part))
+        checked += 1
+        if size is None or built != module_memory(part)(address, size):
+            wrong.append(name)
+    return checked, wrong
+
+
 def main(paths):
     bad = 0
+    retail = "--retail" in paths
+    paths = [p for p in paths if p != "--retail"]
     with tempfile.TemporaryDirectory() as tmp:
         for p in map(Path, paths):
             p = p.resolve()
             old = ROOT / "build/matching" / (p.stem + ".o")
-            if not old.is_file():
-                print(f"{p.name}: no previous object (run verify.py first)")
-                bad += 1
-                continue
             new = Path(tmp) / (p.stem + ".o")
             mode = p.stem.rsplit("_", 1)[-1]
             try:
@@ -38,6 +61,12 @@ def main(paths):
             except Exception as e:
                 print(f"{p.name}: compile failed ({e.__class__.__name__})")
                 bad += 1
+                continue
+            if retail or not old.is_file():
+                count, wrong = retail_differences(p, new)
+                bad += bool(wrong) or not count
+                print(f"{p.name}: same as retail ({count} function(s))" if count and not wrong else
+                      f"{p.name}: DIFFERENT from retail: {' '.join(wrong) or 'no function found'}")
                 continue
             before, after = code_of(old, p.name), code_of(new, p.name)
             if before == after:

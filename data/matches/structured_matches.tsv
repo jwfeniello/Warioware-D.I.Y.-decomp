@@ -1,23 +1,17 @@
 region	module	symbol	address	mode	size	implementation
 usa	main	func_0200138c	0x200138c	arm	56	main_0200138c_usa_body
 usa	main	func_02001c0c	0x2001c0c	arm	20	main_02001c0c_usa_body
-usa	main	func_02001c20	0x2001c20	arm	20	main_02001c0c_usa_body
-usa	main	func_02010af4	0x2010af4	arm	20	main_02001c0c_usa_body
-usa	ov005	func_ov005_021de774	0x21de774	arm	20	main_02001c0c_usa_body
-usa	ov017	func_ov017_021e5de4	0x21e5de4	arm	20	main_02001c0c_usa_body
 eur	main	func_02001cac	0x2001cac	arm	20	main_02001c0c_usa_body
 eur	main	func_02001cc0	0x2001cc0	arm	20	main_02001c0c_usa_body
 eur	main	func_02010bd0	0x2010bd0	arm	20	main_02001c0c_usa_body
 eur	ov005	func_ov005_021df474	0x21df474	arm	20	main_02001c0c_usa_body
 eur	ov017	func_ov017_021e6b04	0x21e6b04	arm	20	main_02001c0c_usa_body
 usa	main	func_02001d04	0x2001d04	arm	20	main_02001d04_usa_body
-usa	main	func_0200e064	0x200e064	arm	20	main_02001d04_usa_body
 eur	main	func_02001da4	0x2001da4	arm	20	main_02001d04_usa_body
 eur	main	func_0200e140	0x200e140	arm	20	main_02001d04_usa_body
 usa	main	func_02002700	0x2002700	arm	24	main_02002700_usa_body
 eur	main	func_020027a0	0x20027a0	arm	24	main_02002700_usa_body
 usa	main	func_02002718	0x2002718	arm	24	main_02002718_usa_body
-usa	ov005	func_ov005_021ea1ec	0x21ea1ec	arm	24	main_02002718_usa_body
 eur	main	func_020027b8	0x20027b8	arm	24	main_02002718_usa_body
 eur	ov005	func_ov005_021eb048	0x21eb048	arm	24	main_02002718_usa_body
 usa	main	func_02002b8c	0x2002b8c	arm	64	main_02002b8c_usa_body
@@ -61,7 +55,6 @@ eur	main	func_0201b5d8	0x201b5d8	arm	36	main_0201b4fc_usa_body
 usa	main	func_0201c338	0x201c338	arm	24	main_0201c338_usa_body
 eur	main	func_0201c414	0x201c414	arm	24	main_0201c338_usa_body
 usa	main	func_0201d94c	0x201d94c	arm	8	main_0201d94c_usa_body
-usa	ov030	func_ov030_02244ddc	0x2244ddc	arm	8	main_0201d94c_usa_body
 eur	main	func_0201da28	0x201da28	arm	8	main_0201d94c_usa_body
 eur	ov054	func_ov054_02245adc	0x2245adc	arm	8	main_0201d94c_usa_body
 usa	main	func_0201dc54	0x201dc54	arm	12	main_0201dc54_usa_body
@@ -165,8 +158,6 @@ eur	main	func_0202b0fc	0x202b0fc	arm	24	main_0202a688_usa_body
 usa	main	func_0202d410	0x202d410	arm	60	main_0202d410_usa_body
 eur	main	func_0202df30	0x202df30	arm	60	main_0202d410_usa_body
 usa	main	func_0202dcec	0x202dcec	arm	20	main_0202dcec_usa_body
-usa	main	func_020322b0	0x20322b0	arm	20	main_0202dcec_usa_body
-usa	ov019	func_ov019_021e389c	0x21e389c	arm	20	main_0202dcec_usa_body
 eur	main	func_0202e80c	0x202e80c	arm	20	main_0202dcec_usa_body
 eur	main	func_02032dd0	0x2032dd0	arm	20	main_0202dcec_usa_body
 eur	ov019	func_ov019_021e459c	0x21e459c	arm	20	main_0202dcec_usa_body
@@ -226,7 +217,6 @@ eur	main	func_02051ce8	0x2051ce8	arm	8	main_020510c4_usa_body
 usa	main	func_02051d4c	0x2051d4c	arm	48	main_02051d4c_usa_body
 eur	main	func_02052970	0x2052970	arm	48	main_02051d4c_usa_body
 usa	main	func_020531cc	0x20531cc	arm	20	main_020531cc_usa_body
-usa	main	func_02071460	0x2071460	arm	20	main_020531cc_usa_body
 eur	main	func_02053df0	0x2053df0	arm	20	main_020531cc_usa_body
 eur	main	func_02072084	0x2072084	arm	20	main_020531cc_usa_body
 usa	main	func_02054e28	0x2054e28	arm	36	main_02054e28_usa_body
@@ -361,7 +351,6 @@ eur	main	func_020a6f20	0x20a6f20	arm	60	main_020a62fc_usa_body
 usa	main	func_020a6f78	0x20a6f78	arm	48	main_020a6f78_usa_body
 eur	main	func_020a7b9c	0x20a7b9c	arm	48	main_020a6f78_usa_body
 usa	main	func_020a7c48	0x20a7c48	arm	12	main_020a7c48_usa_body
-usa	main	func_020a7c54	0x20a7c54	arm	12	main_020a7c48_usa_body
 eur	main	func_020a886c	0x20a886c	arm	12	main_020a7c48_usa_body
 eur	main	func_020a8878	0x20a8878	arm	12	main_020a7c48_usa_body
 usa	main	func_020a7c68	0x20a7c68	arm	48	main_020a7c68_usa_body
@@ -371,7 +360,6 @@ eur	main	func_020add50	0x20add50	arm	28	main_020ad12c_usa_body
 usa	itcm	func_01ff8178	0x1ff8178	arm	20	itcm_01ff8178_usa_body
 eur	itcm	func_01ff8178	0x1ff8178	arm	20	itcm_01ff8178_usa_body
 usa	itcm	func_01ff818c	0x1ff818c	arm	56	itcm_01ff818c_usa_body
-usa	itcm	func_01ff81c4	0x1ff81c4	arm	56	itcm_01ff818c_usa_body
 usa	ov002	func_ov002_021dfe10	0x21dfe10	arm	32	ov002_021dfe10_usa_body
 eur	ov002	func_ov002_021e0b10	0x21e0b10	arm	32	ov002_021dfe10_usa_body
 usa	ov002	func_ov002_021ec6dc	0x21ec6dc	arm	24	ov002_021ec6dc_usa_body
@@ -384,12 +372,7 @@ eur	ov005	func_ov005_021df488	0x21df488	arm	76	ov005_021de788_usa_body
 usa	ov005	func_ov005_021e6ec4	0x21e6ec4	arm	24	ov005_021e6ec4_usa_body
 eur	ov005	func_ov005_021e7d20	0x21e7d20	arm	24	ov005_021e6ec4_usa_body
 usa	ov005	func_ov005_021eb4d4	0x21eb4d4	arm	32	ov005_021eb4d4_usa_body
-usa	ov005	func_ov005_021ee618	0x21ee618	arm	32	ov005_021eb4d4_usa_body
-usa	ov005	func_ov005_021ef41c	0x21ef41c	arm	32	ov005_021eb4d4_usa_body
-usa	ov005	func_ov005_021f686c	0x21f686c	arm	32	ov005_021eb4d4_usa_body
 usa	ov005	func_ov005_021fb690	0x21fb690	arm	28	ov005_021fb690_usa_body
-usa	ov017	func_ov017_021faa54	0x21faa54	arm	28	ov005_021fb690_usa_body
-usa	ov019	func_ov019_021eb858	0x21eb858	arm	28	ov005_021fb690_usa_body
 eur	ov005	func_ov005_021fc970	0x21fc970	arm	28	ov005_021fb690_usa_body
 eur	ov017	func_ov017_021fb770	0x21fb770	arm	28	ov005_021fb690_usa_body
 eur	ov019	func_ov019_021ec558	0x21ec558	arm	28	ov005_021fb690_usa_body
@@ -417,8 +400,6 @@ usa	ov018	func_ov018_021e8f1c	0x21e8f1c	arm	16	ov018_021e8f1c_usa_body
 eur	ov018	func_ov018_021e9c1c	0x21e9c1c	arm	16	ov018_021e8f1c_usa_body
 usa	ov018	func_ov018_021eaf00	0x21eaf00	arm	60	ov018_021eaf00_usa_body
 usa	ov018	func_ov018_021efbf0	0x21efbf0	arm	20	ov018_021efbf0_usa_body
-usa	ov018	func_ov018_021f339c	0x21f339c	arm	20	ov018_021efbf0_usa_body
-usa	ov018	func_ov018_021f3424	0x21f3424	arm	20	ov018_021efbf0_usa_body
 eur	ov018	func_ov018_021f08f0	0x21f08f0	arm	20	ov018_021efbf0_usa_body
 eur	ov018	func_ov018_021f4094	0x21f4094	arm	20	ov018_021efbf0_usa_body
 eur	ov018	func_ov018_021f411c	0x21f411c	arm	20	ov018_021efbf0_usa_body
@@ -449,7 +430,6 @@ eur	ov054	func_ov054_0221028c	0x221028c	arm	12	ov030_0220f58c_usa_body
 usa	ov030	func_ov030_0220fcd0	0x220fcd0	arm	52	ov030_0220fcd0_usa_body
 eur	ov054	func_ov054_022109d0	0x22109d0	arm	52	ov030_0220fcd0_usa_body
 usa	ov030	func_ov030_02211d58	0x2211d58	arm	12	ov030_02211d58_usa_body
-usa	ov030	func_ov030_02246fe4	0x2246fe4	arm	12	ov030_02211d58_usa_body
 eur	ov054	func_ov054_02212a58	0x2212a58	arm	12	ov030_02211d58_usa_body
 eur	ov054	func_ov054_02247ce4	0x2247ce4	arm	12	ov030_02211d58_usa_body
 usa	ov030	func_ov030_022127e0	0x22127e0	arm	24	ov030_022127e0_usa_body
@@ -459,7 +439,6 @@ usa	ov030	func_ov030_02216f3c	0x2216f3c	arm	44	ov030_02216f3c_usa_body
 eur	ov054	func_ov054_02217c3c	0x2217c3c	arm	44	ov030_02216f3c_usa_body
 usa	ov030	func_ov030_0222e1c4	0x222e1c4	arm	24	ov030_0222e1c4_usa_body
 usa	ov030	func_ov030_02230374	0x2230374	arm	104	ov030_02230374_usa_body
-usa	ov030	func_ov030_02230584	0x2230584	arm	104	ov030_02230374_usa_body
 eur	ov054	func_ov054_02231074	0x2231074	arm	104	ov030_02230374_usa_body
 eur	ov054	func_ov054_02231284	0x2231284	arm	104	ov030_02230374_usa_body
 usa	ov030	func_ov030_0223e04c	0x223e04c	arm	24	ov030_0223e04c_usa_body

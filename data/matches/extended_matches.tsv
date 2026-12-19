@@ -44,9 +44,7 @@ usa	main	func_02009f0c	0x2009f0c	arm	176	main_02009f0c_usa_call
 usa	main	func_0200e268	0x200e268	arm	40	main_0200e268_usa_call
 usa	main	func_0200e290	0x200e290	arm	40	main_0200e290_usa_call
 usa	main	func_0200fe84	0x200fe84	arm	48	main_0200fe84_usa_call
-usa	main	func_0200feb4	0x200feb4	arm	48	main_0200fe84_usa_call
 usa	main	func_02011718	0x2011718	arm	64	main_02011718_usa_call
-usa	main	func_02011758	0x2011758	arm	64	main_02011718_usa_call
 usa	main	func_02011b58	0x2011b58	arm	40	main_02011b58_usa_call
 usa	main	func_02012a90	0x2012a90	arm	124	main_02012a90_usa_call
 usa	main	func_02012b0c	0x2012b0c	arm	132	main_02012b0c_usa_call
@@ -185,7 +183,6 @@ usa	ov014	func_ov014_021dfd78	0x21dfd78	arm	52	ov014_021dfd78_usa_call
 usa	ov014	func_ov014_021e0750	0x21e0750	arm	56	ov014_021e0750_usa_call
 usa	ov014	func_ov014_021e0ab0	0x21e0ab0	arm	52	ov014_021e0ab0_usa_call
 usa	ov015	func_ov015_021e05a0	0x21e05a0	arm	172	ov015_021e05a0_usa_call
-usa	ov015	func_ov015_021e06c4	0x21e06c4	arm	172	ov015_021e05a0_usa_call
 usa	ov017	func_ov017_021f75cc	0x21f75cc	arm	56	ov017_021f75cc_usa_call
 usa	ov017	func_ov017_021fd698	0x21fd698	arm	352	ov017_021fd698_usa_call
 usa	ov017	func_ov017_021fe200	0x21fe200	arm	76	ov017_021fe200_usa_call
@@ -199,7 +196,6 @@ usa	ov018	func_ov018_021f7da0	0x21f7da0	arm	268	ov018_021f7da0_usa_call
 usa	ov018	func_ov018_021f7eac	0x21f7eac	arm	276	ov018_021f7eac_usa_call
 usa	ov020	func_ov020_021e42ec	0x21e42ec	arm	104	ov020_021e42ec_usa_call
 usa	ov021	func_ov021_021eaa80	0x21eaa80	arm	72	ov021_021eaa80_usa_call
-usa	ov021	func_ov021_021eab28	0x21eab28	arm	72	ov021_021eaa80_usa_call
 usa	ov023	func_ov023_021ea1d4	0x21ea1d4	arm	60	ov023_021ea1d4_usa_call
 usa	ov026	func_ov026_021ec7dc	0x21ec7dc	arm	40	ov026_021ec7dc_usa_call
 usa	ov030	func_ov030_0220e918	0x220e918	arm	100	ov030_0220e918_usa_call
@@ -293,7 +289,6 @@ usa	ov030	func_ov030_02231e60	0x2231e60	arm	52	ov030_02231e60_usa_call
 usa	ov030	func_ov030_02231e94	0x2231e94	arm	36	ov030_02231e94_usa_call
 usa	ov030	func_ov030_02231ecc	0x2231ecc	arm	60	ov030_02231ecc_usa_call
 usa	ov030	func_ov030_02231f08	0x2231f08	arm	112	ov030_02231f08_usa_call
-usa	ov030	func_ov030_02238454	0x2238454	arm	112	ov030_02231f08_usa_call
 usa	ov030	func_ov030_022323f4	0x22323f4	arm	84	ov030_022323f4_usa_call
 usa	ov030	func_ov030_02232484	0x2232484	arm	40	ov030_02232484_usa_call
 usa	ov030	func_ov030_02232a90	0x2232a90	arm	32	ov030_02232a90_usa_call

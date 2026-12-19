@@ -87,7 +87,7 @@ def apply(text, table):
     """Return (new text, number of names) for one source, or (text, 0) if nothing applies."""
     if BEGIN in text:
         text = link_view(text)
-    impls = re.findall(r"\b((main|itcm|ov\d{3})_([0-9a-f]{8})_usa_\w+)\s*\(", text)
+    impls = re.findall(r"\b((main|itcm|ov\d{3})_([0-9a-f]{8})_usa\w*)\s*\(", text)
     modules = {m for _, m, _ in impls}
     if len(modules) != 1:
         return text, 0
