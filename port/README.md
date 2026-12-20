@@ -44,7 +44,8 @@ the creation's block of the save as it is (`runtime/mio.c`); the format is in
 files into readable ones: a game's background, thumbnail and object art as
 PNGs, its rules and win conditions as text, and its music as MIDI; a record's
 song as MIDI and text; a comic's four panels as PNGs; and the package details
-for each.
+for each. `python scripts/mio_build.py FOLDER` builds a .mio file from such a
+folder ([docs/mio_build.md](../docs/mio_build.md)).
 
 **Pictures.** Drop a PNG, JPEG, BMP or GIF on the window while the graphics
 editor's paint screen is open. It replaces the picture being edited (a

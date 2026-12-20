@@ -15,7 +15,8 @@ to the file) holding:
 The colours are the game's own: Menu/Misc/BNorm.NCLR from the ROM when it can
 be found (--rom, or orig/usa/game.nds), else a copy of it below.
 
-The format is in docs/mio_format.md.
+The format is in docs/mio_format.md. scripts/mio_build.py makes a .mio file
+from such a folder.
 """
 import os
 import struct
@@ -364,6 +365,7 @@ def header_info(d):
     ]
     if kind == 1:
         lines.append(f'Length:      {d[0xCE] // 60}:{d[0xCE] % 60:02d}')
+        lines.append(f'Song option: {d[0x100]}')   # ToggleSongOptionButton; its meaning is not known
     if kind == 0:
         lines.append(f'Sales:       rating {u16(d, 0xEA)} of 19, strongest in {pick(["art", "music", "rules"], u16(d, 0xEC))}')
     return lines
@@ -385,10 +387,12 @@ def dump_game(d, folder, palette, lines):
     names = {}
     for o in range(15):
         rec = d[GAME_OBJECT_RECORDS + o * GAME_OBJECT_RECORD_SIZE:][:GAME_OBJECT_RECORD_SIZE]
-        names[o] = text(rec[2:0x15]) or f'object {o + 1}'
+        names[o] = text(rec[2:0x15])
 
     def obj(i):
-        return f'"{names[i]}"' if 0 <= i < 15 else f'object {i}'
+        # By number when the name does not tell which object it is.
+        unclear = i >= 15 or not names[i] or '"' in names[i] or list(names.values()).count(names[i]) > 1
+        return f'object {i + 1}' if unclear else f'"{names[i]}"'
 
     lines.append(f'Command:     {text(d[GAME_COMMAND:GAME_COMMAND + 25])}')
     length = d[GAME_LENGTH_SETTING]
@@ -427,6 +431,13 @@ def dump_game(d, folder, palette, lines):
         size = rec[0]
         layer = order.index(o) + 1 if o in order else '?'
         rules.append(f'Object {o + 1}: "{names[o]}" ({(size + 1) * 16}x{(size + 1) * 16}, layer {layer} from the front)')
+        x, y = struct.unpack_from('bb', rec, 0x85)
+        if x or y:
+            rules.append(f'  Painted at: ({x}, {y}) from the centre of the background')
+        for art in range(4):
+            a = rec[0x15 + art * 0x1C:][:0x1C]
+            if a[1]:
+                rules.append(f'  Art {art + 1}: "{text(a[6:0x18])}", {pick(SPEEDS, a[0])} in the paint screen')
         for s in start_text(rule0, obj):
             rules.append(f'  Start: {s}')
         for r in range(1, 6):

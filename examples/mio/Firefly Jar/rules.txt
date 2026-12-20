@@ -1,0 +1,63 @@
+# Tap the three fireflies, but not the wasp.
+# The wording is the game's own AI editor's; docs/mio_build.md lists every sentence.
+
+Win when any group holds (every entry of the group):
+  group 1: "Firefly-1" switch is ON and "Firefly-2" switch is ON and "Firefly-3" switch is ON
+
+Object 1: "Firefly-1" (32x32, layer 2 from the front)
+  Start: set art to art 1 and loop, fast
+  Start: locate within area (20, 20)-(172, 60), trying not to overlap
+  AI 1: when time 1-1 is hit
+        - roam (insect) within area (18, 18)-(174, 64), anywhere, slow
+  AI 2: when "Firefly-1" is tapped & while "Firefly-1" switch is OFF & while game is not yet lost
+        - turn switch ON
+        - change art to art 2 and hold
+        - go to (84, 104), fast
+        - play Coin sound effect
+  AI 3: when game is won
+        - jump to (96, 180)
+
+Object 2: "Firefly-2" (32x32, layer 3 from the front)
+  Start: set art to art 1 and loop, fast
+  Start: locate within area (20, 20)-(172, 60), trying not to overlap
+  AI 1: when time 1-1 is hit
+        - roam (insect) within area (18, 18)-(174, 64), anywhere, slow
+  AI 2: when "Firefly-2" is tapped & while "Firefly-2" switch is OFF & while game is not yet lost
+        - turn switch ON
+        - change art to art 2 and hold
+        - go to (96, 98), fast
+        - play Coin sound effect
+  AI 3: when game is won
+        - jump to (96, 180)
+
+Object 3: "Firefly-3" (32x32, layer 4 from the front)
+  Start: set art to art 1 and loop, fast
+  Start: locate within area (20, 20)-(172, 60), trying not to overlap
+  AI 1: when time 1-1 is hit
+        - roam (insect) within area (18, 18)-(174, 64), anywhere, slow
+  AI 2: when "Firefly-3" is tapped & while "Firefly-3" switch is OFF & while game is not yet lost
+        - turn switch ON
+        - change art to art 2 and hold
+        - go to (108, 104), fast
+        - play Coin sound effect
+  AI 3: when game is won
+        - jump to (96, 180)
+
+Object 4: "Wasp" (32x32, layer 5 from the front)
+  Start: set art to art 1 and loop, fastest
+  Start: locate within area (20, 20)-(172, 60), trying not to overlap
+  AI 1: when time 1-1 is hit
+        - roam (reflect) within area (18, 18)-(174, 64), anywhere, normal
+  AI 2: when "Wasp" is tapped & while game is not yet won
+        - end game in a loss
+        - change art to art 2 and loop, fastest
+        - play Gasp sound effect
+        - activate shake effect
+
+Object 5: "Jar" (48x48, layer 1 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (96, 100)
+  AI 1: when game is won
+        - change art to art 2 and loop, normal
+        - activate confetti effect
+        - play Victory sound effect

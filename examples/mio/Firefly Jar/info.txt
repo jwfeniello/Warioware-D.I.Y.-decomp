@@ -1,0 +1,8 @@
+Kind: game
+Title: Firefly Jar
+Brand: No Editor
+Author: mio_build
+Description: Fill the jar!|Mind the wasp...
+Package: design 3, colour 6, logo style 2, logo colour 1
+Command: Catch!
+Length: long

@@ -15,6 +15,8 @@ Tools:
 
 - `python scripts/mio_dump.py FILE.mio` unpacks one into pictures, MIDI and
   text; the AI comes out in the editor's own words.
+- `python scripts/mio_build.py FOLDER` makes one from such a folder, or from
+  nothing: see [mio_build.md](mio_build.md).
 - The [port](../port/README.md) adds dropped `.mio` files to the shop's
   shelves and exports them with F7.
 - `python scripts/messages.py` prints the game's texts, the source of most
@@ -84,6 +86,9 @@ follows from the brand (bank 0x20: `iorz`, `rofl`, `ttyl`, ...), except
 | `0xEA6C` | 20 | frames spent on art, music and AI (three words), then test plays at `+0x0E`; the rating uses them |
 | `0xEA80` | 0xC00 | thumbnail: 96 x 64, 4-bit tiles |
 | `0xF680` | 5 | jobs: 1 for each part not painted yet |
+
+All bytes not listed are 0 in the 49 games looked at; the second music pattern
+is blank.
 
 Pixels are 1-14 from `Menu/Misc/BNorm.NCLR`; 0 is empty: white on a
 background, see-through on an object.

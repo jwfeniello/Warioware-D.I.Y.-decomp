@@ -333,6 +333,22 @@ def return_this(text, f, cpp):
     return text
 
 
+def plain_narrow_types(text):
+    """Nintendo's own names for narrow types (fx16, GXRgb, ...) replaced by the
+    plain ones that widen_return and narrow_on_entry look for. Without it
+    FX_Atan2, an fx16, returned an angle with junk in the upper half."""
+    known = {'u8': 'u8', 'u16': 'u16', 's8': 's8', 's16': 's16'}
+    typedef = re.compile(r'\btypedef\s+(u8|u16|s8|s16|\w+)\s+(\w+)\s*;')
+    for m in typedef.finditer(text):
+        if m.group(1) in known and m.group(2) not in known:
+            known[m.group(2)] = known[m.group(1)]
+    names = [n for n in known if n not in ('u8', 'u16', 's8', 's16')]
+    if not names:
+        return text
+    text = typedef.sub(lambda m: '' if m.group(2) in names else m.group(0), text)
+    return re.sub(r'\b(?:' + '|'.join(map(re.escape, names)) + r')\b', lambda m: known[m.group(0)], text)
+
+
 def widen_return(text, name):
     """On ARM a function returns a narrow value extended to the full register,
     and decompiled callers often read it as an int. Return the full width:
@@ -799,6 +815,7 @@ def main():
         # Functions the cartridge has at their own address must stay ordinary
         # global functions: clang may inline away, or change the calling
         # convention of, a static one, and other code reaches them by address.
+        text = plain_narrow_types(text)
         for f in units[key]:
             text = widen_return(text, f.impl)
             text = narrow_on_entry(text, f.impl)

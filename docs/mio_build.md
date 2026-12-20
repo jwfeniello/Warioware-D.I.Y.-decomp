@@ -1,0 +1,136 @@
+# Making a .mio game without the game's editor
+
+`scripts/mio_build.py` builds a `.mio` file from pictures, music and text:
+
+```
+python scripts/mio_build.py "examples/mio/Firefly Jar" -o firefly.mio
+```
+
+![Firefly Jar: fireflies to tap, two on their way, won](firefly_jar.png)
+
+Drop the file on the [port](../port/README.md)'s window to put it on the
+D.I.Y. Shop's shelf. A file that is made this way is an ordinary creation: the
+format has no signature, only two sums of bytes ([format](mio_format.md)).
+
+The folder it reads is the one `scripts/mio_dump.py` writes, so any game can be
+unpacked, changed and built again. A new game needs these files (only
+`info.txt` has to be there):
+
+| File | What |
+| --- | --- |
+| `info.txt` | title, author, command, length |
+| `rules.txt` | objects, AI and win conditions |
+| `background.png` | 192 x 128 |
+| `objects/01 NAME/art1_frame1.png` | object 1-15, art 1-4, frame 1-4; 16, 32, 48 or 64 pixels square, one size per object |
+| `music.txt` or `music.mid` | 8 beats, looped |
+| `preview.png` | the picture on the package, 96 x 64; drawn from the start of the game when missing |
+
+Colours are matched to the game's 14; transparent pixels stay empty. All art
+together may use 256 blocks of 16 x 16 pixels (a 64 x 64 frame is 16 of them).
+Records need `info.txt` with `Kind: record` and music of up to 24 x 8 beats,
+comics `Kind: comic` and `panel1.png` to `panel4.png` (192 x 128, black and
+white).
+
+## info.txt
+
+```
+Kind: game
+Title: Firefly Jar
+Brand: No Editor
+Author: mio_build
+Description: Fill the jar!|Mind the wasp...
+Package: design 3, colour 6, logo style 2, logo colour 1
+Command: Catch!
+Length: long
+```
+
+The editor allows 12 characters for the title and the command and two lines of
+18 for the description (`|` starts the second). `Length` is `short` (8 beats)
+or `long` (16). The other lines `mio_dump.py` prints (Number, Shipped, Origin,
+Made on, Parts lock, Rules lock, Sales) are read too and may be left out.
+
+## rules.txt
+
+The wording is the AI editor's. Lines that start with `#` are remarks.
+
+```
+Win when any group holds (every entry of the group):
+  group 1: "Firefly" switch is ON and "Wasp" switch is OFF
+
+Object 1: "Firefly" (32x32, layer 1 from the front)
+  Start: set art to art 1 and loop, fast
+  Start: locate within area (20, 20)-(172, 60), trying not to overlap
+  AI 1: when "Firefly" is tapped & while game is not yet lost
+        - turn switch ON
+        - play Coin sound effect
+```
+
+- Up to 6 groups of up to 6 switches; a game without a group cannot be won.
+- An object is in the game only with both `Start` lines: its art and its place.
+- Up to 5 AIs an object, each with up to 6 triggers (joined by `&`, all have
+  to hold) and 6 actions.
+- Layer 1 is drawn on top. The size in the brackets is only a remark.
+- Positions are pixels from the top left of the 192 x 128 stage and may lie
+  outside it (-512 to 511). Times are beat-quarter from 1-1.
+- `"NAME"` is any object, `object 3` one by number. `"ME"` below has to be the
+  object the AI belongs to.
+- *speed* is slowest, slow, normal, fast or fastest. *AREA* is
+  `area (x, y)-(x, y)`. *HOW* is `anywhere` or `trying not to overlap`.
+
+**Start**
+
+- `set art to art 1 and hold`; `... and play, speed`; `... and loop, speed`
+- `locate at (x, y)`
+- `locate within AREA, HOW`
+- `attach to "NAME"`; `attach to "NAME" (+x, -y)`
+
+**Triggers** ("when" goes off once, "while" holds as long as it is true)
+
+- `when "ME" is tapped`; `when the stage is tapped`
+- `when time 3-1 is hit`; `when a time from 2-1 to 4-4 is hit` (picked at random)
+- `when "ME" touches "NAME"`; `when "ME" touches AREA`
+- `while "ME" overlaps "NAME"`; `while "ME" overlaps AREA`
+- `when "NAME" switch turns ON`; `while "NAME" switch is ON`; the same with `OFF`
+- `while art is set to "ME" art 2`; `when art finishes playing`
+- `when game is won`, `when game is lost`, `while game has been won`,
+  `while game has been lost`, `while game is not yet won`,
+  `while game is not yet lost`
+
+**Actions**
+
+- `go east, speed` (north, north-east, ... or `some direction`);
+  `go east from (x, y), speed`; `go east from "NAME" (+x, -y), speed`
+- `go to (x, y), speed`; `go from (x, y) to (x, y), speed`
+- `stop traveling`
+- `jump to (x, y)`; `jump to somewhere in AREA, HOW`
+- `jump to "NAME" (+x, -y) and stay attached`
+- `swap places with "NAME"`
+- `roam (STYLE) within AREA, HOW, speed`: wiggle, insect, reflect or bounce
+- `target "NAME" (+x, -y), speed` (follows it)
+- `turn switch ON`; `turn switch OFF`
+- `end game in a loss`
+- `change art to art 2 and hold` (or play, loop, as at the start); `stop playing art`
+- `play Coin sound effect`: the 64 names are `SOUNDS` in `scripts/mio_dump.py`
+- `activate flash effect`: flash, shake, confetti or freeze
+
+## Music
+
+`music.txt` is the editor's grid: four tracks of notes 0-24 (semitones above
+the instrument's lowest note) and up to four drums (0-13) at once, 32 steps of
+two characters, `.` for none. Tempos are 60, 70, ... 240 BPM. See the example
+and [diy_music_format.md](diy_music_format.md). Without it, `music.mid` is
+fitted to the grid the way the port's MIDI import does it. `music.txt` wins when
+both are there, so delete it to use a changed MIDI file. A MIDI file gives each
+track one instrument for the whole song; only `music.txt` can change it.
+
+## How far it has been checked
+
+- 49 games, 20 records and 8 comics were unpacked, built again and unpacked
+  again without a difference. The cartridge's own rule decoder, run in an
+  emulator, sets up the same objects and contact shapes from the rebuilt games;
+  the only rule fields that differ are ones their kind of rule does not use.
+- The example was built this way and played in the port, to a win and to a
+  loss. It has not been tried on a real DS.
+- Not kept, because the game does not need them: the editing time, the week by
+  week sales, the thumbnail's random seed and the id in the last 16 bytes of
+  the header.
