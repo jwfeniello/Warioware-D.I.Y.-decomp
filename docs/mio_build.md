@@ -3,7 +3,7 @@
 `scripts/mio_build.py` builds a `.mio` file from pictures, music and text:
 
 ```
-python scripts/mio_build.py "examples/mio/Firefly Jar" -o firefly.mio
+python scripts/mio_build.py "test_mio_games/source/Firefly Jar" -o firefly.mio
 ```
 
 ![Firefly Jar: fireflies to tap, two on their way, won](firefly_jar.png)
@@ -128,7 +128,7 @@ track one instrument for the whole song; only `music.txt` can change it.
 
 ![Neon Run: a shooter that flies into the screen](neon_run.gif)
 
-`examples/mio/Neon Run` is a shooter in "3D", on an engine without scaling,
+`test_mio_games/source/Neon Run` is a shooter in "3D", on an engine without scaling,
 rotation or variables. `make_art.py` there draws its pictures and writes its
 rules. What it relies on:
 
@@ -149,7 +149,7 @@ rules. What it relies on:
 
 ![Crypt Escape: through the maze to the key and out](crypt_escape.gif)
 
-`examples/mio/Crypt Escape` is a maze with turning, walking, a map, a key and a
+`test_mio_games/source/Crypt Escape` is a maze with turning, walking, a map, a key and a
 ghost. It uses all 15 objects and all 256 art blocks, and what is on the
 screen follows from the map; no view is written down anywhere. How:
 

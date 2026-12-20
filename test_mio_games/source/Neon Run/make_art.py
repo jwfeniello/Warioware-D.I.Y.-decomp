@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draws every picture of Neon Run and writes its rules.txt and music.txt.
 
-    python "examples/mio/Neon Run/make_art.py"
-    python scripts/mio_build.py "examples/mio/Neon Run"
+    python "test_mio_games/source/Neon Run/make_art.py"
+    python scripts/mio_build.py "test_mio_games/source/Neon Run"
 
 The tricks that make a 2D engine look 3D:
 - the floor is a checkerboard in perspective whose 4 frames loop exactly, cut

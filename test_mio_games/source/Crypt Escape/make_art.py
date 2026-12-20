@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draws every picture of Crypt Escape and writes its rules.txt and music.txt.
 
-    python "examples/mio/Crypt Escape/make_art.py"      (about half a minute)
-    python scripts/mio_build.py "examples/mio/Crypt Escape"
+    python "test_mio_games/source/Crypt Escape/make_art.py"      (about half a minute)
+    python scripts/mio_build.py "test_mio_games/source/Crypt Escape"
 
 A maze in the first person on an engine that only knows 15 flat objects with
 one switch each. docs/mio_build.md tells how it works; in short:

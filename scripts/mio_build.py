@@ -15,7 +15,7 @@ be edited and built again, and a new one can be written from nothing:
 Only info.txt is required, with at least a Title. Pictures get the nearest of
 the game's 14 colours; see-through pixels stay empty. music.txt is used when
 both music files are there. docs/mio_build.md describes the text files and
-examples/mio holds three whole games. The format itself is in docs/mio_format.md.
+test_mio_games/source holds three whole games. The format itself is in docs/mio_format.md.
 """
 import datetime
 import glob
