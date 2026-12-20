@@ -1,0 +1,234 @@
+# Written by make_art.py.
+
+Win when any group holds (every entry of the group):
+  group 1: "You" switch is ON
+
+Object 1: "You" (layer 1 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (161, 27)
+  AI 1: when "Front" switch turns ON & while "Ahead" switch is OFF & while game is not yet lost
+        - swap places with "Ahead"
+        - play Foot Stamp sound effect
+  AI 2: when "Front" switch turns ON & while "Ahead" switch is ON
+        - play Impact sound effect
+  AI 3: when "You" touches area (184, 2)-(185, 3) & while "Key" switch is ON & while game is not yet lost
+        - turn switch ON
+  AI 4: when "You" touches area (184, 2)-(185, 3) & while "Key" switch is OFF
+        - play Incorrect sound effect
+
+Object 2: "Ahead" (layer 5 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (161, 27)
+  AI 1: while "Torch" switch is OFF & while "Map" switch is OFF
+        - jump to "You" (+0, -2) and stay attached
+        - turn switch OFF
+  AI 2: while "Torch" switch is ON & while "Map" switch is OFF
+        - jump to "You" (+2, +0) and stay attached
+        - turn switch OFF
+  AI 3: while "Torch" switch is OFF & while "Map" switch is ON
+        - jump to "You" (+0, +2) and stay attached
+        - turn switch OFF
+  AI 4: while "Torch" switch is ON & while "Map" switch is ON
+        - jump to "You" (-2, +0) and stay attached
+        - turn switch OFF
+  AI 5: while "Ahead" overlaps "Map"
+        - turn switch ON
+
+Object 3: "Beyond" (layer 6 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (161, 27)
+  AI 1: while "Torch" switch is OFF & while "Map" switch is OFF
+        - jump to "You" (+0, -4) and stay attached
+        - turn switch OFF
+  AI 2: while "Torch" switch is ON & while "Map" switch is OFF
+        - jump to "You" (+4, +0) and stay attached
+        - turn switch OFF
+  AI 3: while "Torch" switch is OFF & while "Map" switch is ON
+        - jump to "You" (+0, +4) and stay attached
+        - turn switch OFF
+  AI 4: while "Torch" switch is ON & while "Map" switch is ON
+        - jump to "You" (-4, +0) and stay attached
+        - turn switch OFF
+  AI 5: while "Beyond" overlaps "Map"
+        - turn switch ON
+
+Object 4: "SideL" (layer 7 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (161, 27)
+  AI 1: while "Torch" switch is OFF & while "Map" switch is OFF
+        - jump to "You" (-2, +0) and stay attached
+        - turn switch OFF
+  AI 2: while "Torch" switch is ON & while "Map" switch is OFF
+        - jump to "You" (+0, -2) and stay attached
+        - turn switch OFF
+  AI 3: while "Torch" switch is OFF & while "Map" switch is ON
+        - jump to "You" (+2, +0) and stay attached
+        - turn switch OFF
+  AI 4: while "Torch" switch is ON & while "Map" switch is ON
+        - jump to "You" (+0, +2) and stay attached
+        - turn switch OFF
+  AI 5: while "SideL" overlaps "Map"
+        - turn switch ON
+
+Object 5: "SideR" (layer 8 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (161, 27)
+  AI 1: while "Torch" switch is OFF & while "Map" switch is OFF
+        - jump to "You" (+2, +0) and stay attached
+        - turn switch OFF
+  AI 2: while "Torch" switch is ON & while "Map" switch is OFF
+        - jump to "You" (+0, +2) and stay attached
+        - turn switch OFF
+  AI 3: while "Torch" switch is OFF & while "Map" switch is ON
+        - jump to "You" (-2, +0) and stay attached
+        - turn switch OFF
+  AI 4: while "Torch" switch is ON & while "Map" switch is ON
+        - jump to "You" (+0, -2) and stay attached
+        - turn switch OFF
+  AI 5: while "SideR" overlaps "Map"
+        - turn switch ON
+
+Object 6: "Map" (layer 4 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (174, 16)
+  AI 1: when "WallR-2" switch turns ON & while "Torch" switch is ON & while "Map" switch is OFF
+        - turn switch ON
+  AI 2: when "WallR-2" switch turns ON & while "Torch" switch is ON & while "Map" switch is ON
+        - turn switch OFF
+  AI 3: when "WallL-2" switch turns ON & while "Torch" switch is OFF & while "Map" switch is OFF
+        - turn switch ON
+  AI 4: when "WallL-2" switch turns ON & while "Torch" switch is OFF & while "Map" switch is ON
+        - turn switch OFF
+
+Object 7: "Torch" (layer 10 from the front)
+  Start: set art to art 1 and loop, fast
+  Start: locate at (56, 49)
+  AI 1: when "WallR-2" switch turns ON & while "Torch" switch is OFF
+        - turn switch ON
+        - play Swing sound effect
+  AI 2: when "WallR-2" switch turns ON & while "Torch" switch is ON
+        - turn switch OFF
+        - play Swing sound effect
+  AI 3: when "WallL-2" switch turns ON & while "Torch" switch is OFF
+        - turn switch ON
+        - play Swing sound effect
+  AI 4: when "WallL-2" switch turns ON & while "Torch" switch is ON
+        - turn switch OFF
+        - play Swing sound effect
+
+Object 8: "Ghost" (layer 2 from the front)
+  Start: set art to art 1 and play, slowest
+  Start: locate at (161, 3)
+  AI 1: while art is set to "Ghost" art 1 & when art finishes playing & while game is not yet won
+        - target "You", slowest
+        - change art to art 2 and play, fastest
+        - play Giggle sound effect
+  AI 2: while art is set to "Ghost" art 2 & when art finishes playing
+        - stop traveling
+        - change art to art 1 and play, slowest
+  AI 3: when "Ghost" touches "You" & while game is not yet won
+        - end game in a loss
+  AI 4: while game is not yet won
+        - turn switch OFF
+  AI 5: while "Ghost" overlaps "Ahead" & while game is not yet won
+        - turn switch ON
+
+Object 9: "WallL-1" (layer 12 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (24, 56)
+  AI 1: while "SideL" switch is ON
+        - change art to art 1 and hold
+        - turn switch OFF
+  AI 2: while "SideL" switch is OFF
+        - change art to art 2 and hold
+        - turn switch OFF
+  AI 3: when "WallL-1" is tapped & while game is not yet lost
+        - turn switch ON
+
+Object 10: "WallL-2" (layer 13 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (24, 104)
+  AI 1: while "SideL" switch is ON
+        - change art to art 1 and hold
+        - turn switch OFF
+  AI 2: while "SideL" switch is OFF
+        - change art to art 2 and hold
+        - turn switch OFF
+  AI 3: when "WallL-2" is tapped & while game is not yet lost
+        - turn switch ON
+  AI 4: when "WallL-1" switch turns ON
+        - turn switch ON
+
+Object 11: "WallR-1" (layer 14 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (168, 56)
+  AI 1: while "SideR" switch is ON
+        - change art to art 1 and hold
+        - turn switch OFF
+  AI 2: while "SideR" switch is OFF
+        - change art to art 2 and hold
+        - turn switch OFF
+  AI 3: when "WallR-1" is tapped & while game is not yet lost
+        - turn switch ON
+
+Object 12: "WallR-2" (layer 15 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (168, 104)
+  AI 1: while "SideR" switch is ON
+        - change art to art 1 and hold
+        - turn switch OFF
+  AI 2: while "SideR" switch is OFF
+        - change art to art 2 and hold
+        - turn switch OFF
+  AI 3: when "WallR-2" is tapped & while game is not yet lost
+        - turn switch ON
+  AI 4: when "WallR-1" switch turns ON
+        - turn switch ON
+
+Object 13: "Front" (layer 11 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (96, 80)
+  AI 1: while "Ahead" switch is ON
+        - change art to art 1 and hold
+        - turn switch OFF
+  AI 2: while "Ahead" switch is OFF & while "Beyond" switch is ON
+        - change art to art 2 and hold
+        - turn switch OFF
+  AI 3: while "Ahead" switch is OFF & while "Beyond" switch is OFF
+        - change art to art 3 and hold
+        - turn switch OFF
+  AI 4: when "Front" is tapped
+        - turn switch ON
+
+Object 14: "Spook" (layer 9 from the front)
+  Start: set art to art 1 and loop, normal
+  Start: locate at (96, -100)
+  AI 1: when "Front" switch turns ON & while "Ahead" switch is OFF & while game is not yet lost & while game is not yet won
+        - jump to (96, 80)
+        - change art to art 4 and play, fastest
+  AI 2: when "Ghost" switch turns ON & while game is not yet lost
+        - jump to (96, 80)
+        - change art to art 1 and loop, normal
+        - play Gasp sound effect
+  AI 3: when "Ghost" switch turns OFF & while game is not yet lost
+        - jump to (96, -100)
+  AI 4: when game is lost
+        - change art to art 2 and hold
+        - jump to (96, 72)
+        - roam (wiggle) within area (60, 36)-(132, 108), anywhere, fast
+        - play Scream sound effect
+        - activate shake effect
+  AI 5: when game is won
+        - change art to art 3 and hold
+        - jump to (96, 80)
+        - activate flash effect
+        - play Victory sound effect
+
+Object 15: "Key" (layer 3 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (181, 27)
+  AI 1: when "Key" touches "You"
+        - turn switch ON
+        - jump to (144, 9)
+        - change art to art 2 and hold
+        - play Power Up sound effect

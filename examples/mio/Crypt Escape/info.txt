@@ -1,0 +1,8 @@
+Kind: game
+Title: Crypt Escape
+Brand: No Editor
+Author: mio_build
+Description: Find the key, then|the way out. Run!
+Package: design 6, colour 4, logo style 7, logo colour 5
+Command: Escape!
+Length: untimed

@@ -80,7 +80,7 @@ follows from the brand (bank 0x20: `iorz`, `rofl`, `ttyl`, ...), except
 | `0xE5B9` | 6 x 6 | win conditions |
 | `0xE5DD` | 25 | the command shown as the game starts ("Dodge!") |
 | `0xE5F6` | 15 | object numbers, front first |
-| `0xE605` | 1 | length: 0 short (8 beats), 1 long (16 beats) |
+| `0xE605` | 1 | length: 0 short (8 beats), 1 long (16 beats), 2 untimed (only the five built-in boss games; the editor does not offer it) |
 | `0xE606` | 15 | each object's place in that order |
 | `0xE615` | 1 | 1 locks the AI |
 | `0xEA6C` | 20 | frames spent on art, music and AI (three words), then test plays at `+0x0E`; the rating uses them |

@@ -15,7 +15,7 @@ be edited and built again, and a new one can be written from nothing:
 Only info.txt is required, with at least a Title. Pictures get the nearest of
 the game's 14 colours; see-through pixels stay empty. music.txt is used when
 both music files are there. docs/mio_build.md describes the text files and
-examples/mio holds two whole games. The format itself is in docs/mio_format.md.
+examples/mio holds three whole games. The format itself is in docs/mio_format.md.
 """
 import datetime
 import glob
@@ -33,6 +33,9 @@ import mio_dump as fmt  # noqa: E402
 PALETTE = fmt.DEFAULT_PALETTE
 MAX_BLOCKS = 256
 STAGE = (192, 128)
+# The editor only makes the first two. An untimed game has no bomb and goes on
+# until it is won or lost (MICROGAME_LENGTH_UNTIMED, IsMicrogameTimeUp).
+LENGTHS = ['short', 'long', 'untimed']
 
 
 class BuildError(Exception):
@@ -833,7 +836,10 @@ def put_game(d, folder, info):
     used = put_art(d, rules, art)
     put_rules(d, rules, art)
     d[fmt.GAME_COMMAND:fmt.GAME_COMMAND + 25] = encode(info.get('command', ''), 25, 'Command')
-    d[fmt.GAME_LENGTH_SETTING] = info.get('length', 'short').startswith('long')
+    length = info.get('length', 'short').split(' ')[0]
+    if length not in LENGTHS:
+        raise BuildError(f'Length is {length}; it has to be {", ".join(LENGTHS)}')
+    d[fmt.GAME_LENGTH_SETTING] = LENGTHS.index(length)
     d[fmt.GAME_LOCKED] = info.get('rules lock') == 'locked'
     d[0xF680:0xF685] = b'\1' * 5
     put_song(d, fmt.GAME_SONG, 0, *read_music(folder, 0))

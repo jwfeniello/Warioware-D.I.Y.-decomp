@@ -45,8 +45,9 @@ Length: long
 ```
 
 The editor allows 12 characters for the title and the command and two lines of
-18 for the description (`|` starts the second). `Length` is `short` (8 beats)
-or `long` (16). The other lines `mio_dump.py` prints (Number, Shipped, Origin,
+18 for the description (`|` starts the second). `Length` is `short` (8 beats),
+`long` (16) or `untimed`: no bomb, and the game goes on until it is won or lost.
+The cartridge keeps that one for its boss games and the editor does not offer it. The other lines `mio_dump.py` prints (Number, Shipped, Origin,
 Made on, Parts lock, Rules lock, Sales) are read too and may be left out.
 
 ## rules.txt
@@ -141,8 +142,41 @@ rules. What it relies on:
   steer the ship. The boss lies behind them, so it can sink below the horizon.
 - **Counting.** An object has one switch and no number, but the art it shows
   can be tested: the gauge's four arts and its switch count five hits.
-- **Timers.** `when art finishes playing` after `play` goes off again and again:
-  it fires the ship's gun and ends the boss's flicker.
+- **Timers.** `when art finishes playing` after `play` goes off again and again
+  (it needs at least two frames, and a loop never finishes): it fires the ship's gun and ends the boss's flicker.
+
+### A maze in the first person
+
+![Crypt Escape: through the maze to the key and out](crypt_escape.gif)
+
+`examples/mio/Crypt Escape` is a maze with turning, walking, a map, a key and a
+ghost. It uses all 15 objects and 247 of the 256 art blocks, and what is on the
+screen follows from the map; no view is written down anywhere. How:
+
+- **The map is memory.** Contact is tested by the pixel, with the picture an
+  object shows at that moment. So the little map in the corner is also the table
+  of walls, and anything that lies on it can ask "is there a wall here?".
+- **Sensors.** The player is a dot on the map. Four more dots are attached to it:
+  one ahead, two ahead, left and right. Each turns its switch off every tick and,
+  in a later AI, on again while it overlaps the map. All triggers of a tick are
+  tested before any action runs, and of two actions on a switch the last counts,
+  so the others only ever see the result.
+- **A compass of two switches.** North, east, south and west are 0 to 3 in binary.
+  Two objects that had no use for their switch carry the bits: the torch and the
+  map itself. Every sensor has one AI for each direction, which moves it to its
+  side of the dot; its fifth AI is the test.
+- **Walking is one action**, whatever the direction: the dot swaps places with the
+  sensor ahead of it.
+- **Walls.** Five pictures at the left, right and middle of the screen show a wall or
+  an archway by the switches of the sensors. They are also the buttons. The
+  pictures are ray traced (`make_art.py`), the ceiling, floor and front wall are
+  the background.
+- **One object with four jobs.** The ghost, its face, the way out and the two
+  pictures of a step share an object. A step plays once and stops on its last
+  picture, which is empty, so no rule is needed to take it away.
+- **The ghost** is a dot on the map that targets the player, through the walls. Its
+  own art is its clock: it glides for 8 ticks, then rests for 3 seconds. When it
+  lies on the sensor ahead, it is seen in the archway.
 
 ## How far it has been checked
 
@@ -150,8 +184,8 @@ rules. What it relies on:
   again without a difference. The cartridge's own rule decoder, run in an
   emulator, sets up the same objects and contact shapes from the rebuilt games;
   the only rule fields that differ are ones their kind of rule does not use.
-- Both examples were built this way and played in the port, to a win and to a
-  loss. They have not been tried on a real DS.
+- The three examples were built this way and played in the port, to a win and
+  to a loss. They have not been tried on a real DS.
 - Not kept, because the game does not need them: the editing time, the week by
   week sales, the thumbnail's random seed and the id in the last 16 bytes of
   the header.

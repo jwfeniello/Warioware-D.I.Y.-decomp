@@ -74,6 +74,15 @@ could be reported. It needed the official servers, which have closed.
 **L + R + START + SELECT** restarts the game, except while it is busy (saving, for
 example).
 
+### A third game length
+
+The editor makes short games (8 beats) and long ones (16). The length byte has a
+third value, *untimed*: no bomb, and the game runs until it is won or lost. Only
+the five boss games on the cartridge have it (Bread Trap, Reflecting, Fly 'n'
+Fall, Blooper and Wily Tiles), but the game takes it from any file. Tried in the
+port: [Crypt Escape](mio_build.md#a-maze-in-the-first-person) is a homemade game
+that uses it.
+
 ## Bugs in the original game
 
 - **Mona runs out of luck at level 10.** Between levels Mona sells a random golden
