@@ -150,11 +150,11 @@ rules. What it relies on:
 ![Crypt Escape: through the maze to the key and out](crypt_escape.gif)
 
 `examples/mio/Crypt Escape` is a maze with turning, walking, a map, a key and a
-ghost. It uses all 15 objects and 247 of the 256 art blocks, and what is on the
+ghost. It uses all 15 objects and all 256 art blocks, and what is on the
 screen follows from the map; no view is written down anywhere. How:
 
 - **The map is memory.** Contact is tested by the pixel, with the picture an
-  object shows at that moment. So the little map in the corner is also the table
+  object shows at that moment. So the little map below the view is also the table
   of walls, and anything that lies on it can ask "is there a wall here?".
 - **Sensors.** The player is a dot on the map. Four more dots are attached to it:
   one ahead, two ahead, left and right. Each turns its switch off every tick and,
@@ -167,16 +167,22 @@ screen follows from the map; no view is written down anywhere. How:
   side of the dot; its fifth AI is the test.
 - **Walking is one action**, whatever the direction: the dot swaps places with the
   sensor ahead of it.
-- **Walls.** Five pictures at the left, right and middle of the screen show a wall or
-  an archway by the switches of the sensors. They are also the buttons. The
-  pictures are ray traced (`make_art.py`), the ceiling, floor and front wall are
-  the background.
-- **One object with four jobs.** The ghost, its face, the way out and the two
-  pictures of a step share an object. A step plays once and stops on its last
-  picture, which is empty, so no rule is needed to take it away.
+- **The view is three columns** of 64 x 64, side by side and also the buttons. The
+  outer two show a wall or an archway by the switches of their sensors. The middle
+  one always shows a wall. A way ahead is a 32 x 32 patch on it, and a wall behind
+  that way is a patch on the patch, which costs far less than whole pictures.
+- **A step moves everything.** All three columns play two pictures from between the
+  rooms, then show the new room. A step that moves only a part of the view looks
+  broken. So that nothing changes halfway, one object keeps the time: its switch
+  is on while its own art plays, and until then the others leave their art alone.
+- **A hole for the torch.** The flame burns behind the middle column, which has a
+  hole for it only in its picture at rest. No rule has to hide it during a step.
 - **The ghost** is a dot on the map that targets the player, through the walls. Its
   own art is its clock: it glides for 8 ticks, then rests for 3 seconds. When it
-  lies on the sensor ahead, it is seen in the archway.
+  lies on the sensor ahead, it stands in front of the player and the torch goes out.
+
+`make_art.py` ray traces the rooms and the ghost; it is also where the maze is
+drawn, as text.
 
 ## How far it has been checked
 
