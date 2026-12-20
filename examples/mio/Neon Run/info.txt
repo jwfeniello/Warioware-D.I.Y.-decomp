@@ -1,0 +1,8 @@
+Kind: game
+Title: Neon Run
+Brand: No Editor
+Author: mio_build
+Description: Tap lanes to dodge|Shoot out the eye!
+Package: design 4, colour 5, logo style 6, logo colour 2
+Command: Blast it!
+Length: long

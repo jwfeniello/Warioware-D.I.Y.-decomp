@@ -123,14 +123,35 @@ fitted to the grid the way the port's MIDI import does it. `music.txt` wins when
 both are there, so delete it to use a changed MIDI file. A MIDI file gives each
 track one instrument for the whole song; only `music.txt` can change it.
 
+## Doing more than the editor can
+
+![Neon Run: a shooter that flies into the screen](neon_run.gif)
+
+`examples/mio/Neon Run` is a shooter in "3D", on an engine without scaling,
+rotation or variables. `make_art.py` there draws its pictures and writes its
+rules. What it relies on:
+
+- **Pictures from a program.** The floor is a checkerboard in perspective with
+  4 frames that loop exactly. Fireballs are drawn at four sizes.
+- **Shared art.** Frames may use the same blocks, also between objects, and the
+  builder packs them that way: four fireballs cost as much as one. A creation
+  like this is best not changed in the game's paint screen, which probably
+  expects every frame to have its own blocks.
+- **Objects with two jobs.** The four pieces of the floor are the buttons that
+  steer the ship. The boss lies behind them, so it can sink below the horizon.
+- **Counting.** An object has one switch and no number, but the art it shows
+  can be tested: the gauge's four arts and its switch count five hits.
+- **Timers.** `when art finishes playing` after `play` goes off again and again:
+  it fires the ship's gun and ends the boss's flicker.
+
 ## How far it has been checked
 
 - 49 games, 20 records and 8 comics were unpacked, built again and unpacked
   again without a difference. The cartridge's own rule decoder, run in an
   emulator, sets up the same objects and contact shapes from the rebuilt games;
   the only rule fields that differ are ones their kind of rule does not use.
-- The example was built this way and played in the port, to a win and to a
-  loss. It has not been tried on a real DS.
+- Both examples were built this way and played in the port, to a win and to a
+  loss. They have not been tried on a real DS.
 - Not kept, because the game does not need them: the editing time, the week by
   week sales, the thumbnail's random seed and the id in the last 16 bytes of
   the header.

@@ -15,7 +15,7 @@ be edited and built again, and a new one can be written from nothing:
 Only info.txt is required, with at least a Title. Pictures get the nearest of
 the game's 14 colours; see-through pixels stay empty. music.txt is used when
 both music files are there. docs/mio_build.md describes the text files and
-examples/mio holds a whole game. The format itself is in docs/mio_format.md.
+examples/mio holds two whole games. The format itself is in docs/mio_format.md.
 """
 import datetime
 import glob
@@ -725,10 +725,24 @@ def read_art(folder):
     return art
 
 
+def place_frame(pool, data):
+    """The first block of a frame in pool, which grows by what is not there yet:
+    a frame may lie anywhere in it and start in the end of the one before."""
+    for at in range(0, len(pool) - len(data) + 1, 0x80):
+        if pool[at:at + len(data)] == data:
+            return at // 0x80
+    shared = next(n for n in range(min(len(pool), len(data)), -1, -0x80) if pool[len(pool) - n:] == data[:n])
+    at = len(pool) - shared
+    pool += data[shared:]
+    if len(pool) > MAX_BLOCKS * 0x80:
+        raise BuildError(f'too much art: more than {MAX_BLOCKS} blocks of 16x16')
+    return at // 0x80
+
+
 def put_art(d, rules, art):
     """Object records and art blocks. A frame is a run of 16x16 blocks; frames
-    that look the same share it. Returns the number of blocks used."""
-    blocks, used = {}, 0
+    share the blocks they have in common. Returns the number of blocks used."""
+    pool = bytearray()
     for o, entry in sorted(rules.objects.items()):
         rec, what = fmt.GAME_OBJECT_RECORDS + o * fmt.GAME_OBJECT_RECORD_SIZE, f'object {o + 1}'
         d[rec + 2:rec + 0x15] = encode(entry['name'], 19, f'the name of {what}')
@@ -745,16 +759,9 @@ def put_art(d, rules, art):
             d[at], d[at + 1] = speed, len(frames)
             d[at + 6:at + 0x18] = encode(name, 18, f'the name of art {a + 1} of {what}')
             for f, pixels in enumerate(frames):
-                data = to_tiles(pixels)
-                if data not in blocks:
-                    blocks[data] = used
-                    used += len(data) // 0x80
-                    if used > MAX_BLOCKS:
-                        raise BuildError(f'too much art: more than {MAX_BLOCKS} blocks of 16x16')
-                    start = fmt.GAME_ART_BLOCKS + blocks[data] * 0x80
-                    d[start:start + len(data)] = data
-                d[at + 2 + f] = blocks[data]
-    return used
+                d[at + 2 + f] = place_frame(pool, to_tiles(pixels))
+    d[fmt.GAME_ART_BLOCKS:fmt.GAME_ART_BLOCKS + len(pool)] = pool
+    return len(pool) // 0x80
 
 
 def put_rules(d, rules, art):

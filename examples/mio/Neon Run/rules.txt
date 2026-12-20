@@ -1,0 +1,167 @@
+# Written by make_art.py.
+
+Win when any group holds (every entry of the group):
+  group 1: "Shield" switch is ON
+
+Object 1: "Lane-1" (layer 9 from the front)
+  Start: set art to art 1 and loop, fastest
+  Start: locate at (24, 104)
+  AI 1: when "Lane-1" is tapped
+        - turn switch ON
+  AI 2: while "Lane-1" switch is ON
+        - turn switch OFF
+
+Object 2: "Lane-2" (layer 10 from the front)
+  Start: set art to art 1 and loop, fastest
+  Start: locate at (72, 104)
+  AI 1: when "Lane-2" is tapped
+        - turn switch ON
+  AI 2: while "Lane-2" switch is ON
+        - turn switch OFF
+
+Object 3: "Lane-3" (layer 11 from the front)
+  Start: set art to art 1 and loop, fastest
+  Start: locate at (120, 104)
+  AI 1: when "Lane-3" is tapped
+        - turn switch ON
+  AI 2: while "Lane-3" switch is ON
+        - turn switch OFF
+
+Object 4: "Lane-4" (layer 12 from the front)
+  Start: set art to art 1 and loop, fastest
+  Start: locate at (168, 104)
+  AI 1: when "Lane-4" is tapped
+        - turn switch ON
+  AI 2: while "Lane-4" switch is ON
+        - turn switch OFF
+
+Object 5: "Boss" (layer 13 from the front)
+  Start: set art to art 1 and loop, fast
+  Start: locate at (96, 40)
+  AI 1: when time 1-2 is hit
+        - roam (reflect) within area (0, 8)-(191, 71), anywhere, slow
+  AI 2: when "Boss" touches "Shot" & while "Boss" switch is OFF & while game is not yet won & while game is not yet lost
+        - turn switch ON
+        - change art to art 2 and play, normal
+        - play Struck sound effect
+  AI 3: when art finishes playing & while game is not yet won
+        - turn switch OFF
+        - change art to art 1 and loop, fast
+  AI 4: when game is won
+        - change art to art 3 and loop, fast
+        - go south, slowest
+        - play Explosion sound effect
+        - activate shake effect
+
+Object 6: "Ship" (layer 6 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (72, 102)
+  AI 1: when "Lane-1" switch turns ON & while game is not yet lost
+        - go to (24, 102), fast
+        - change art to art 2 and play, fast
+  AI 2: when "Lane-2" switch turns ON & while game is not yet lost
+        - go to (72, 102), fast
+        - change art to art 2 and play, fast
+  AI 3: when "Lane-3" switch turns ON & while game is not yet lost
+        - go to (120, 102), fast
+        - change art to art 3 and play, fast
+  AI 4: when "Lane-4" switch turns ON & while game is not yet lost
+        - go to (168, 102), fast
+        - change art to art 3 and play, fast
+  AI 5: when game is lost
+        - go south, slowest
+        - change art to art 4 and hold
+        - play Explosion sound effect
+        - activate shake effect
+
+Object 7: "Shadow" (layer 8 from the front)
+  Start: set art to art 1 and hold
+  Start: attach to "Ship" (+0, +18)
+
+Object 8: "Shot" (layer 7 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (96, -60)
+  AI 1: when time 1-2 is hit
+        - go north from "Ship" (+0, -12), fastest
+        - change art to art 1 and play, fastest
+  AI 2: when art finishes playing & while game is not yet won & while game is not yet lost
+        - go north from "Ship" (+0, -12), fastest
+        - change art to art 1 and play, fastest
+  AI 3: when "Boss" switch turns ON
+        - jump to (96, -60)
+
+Object 9: "Fire-1" (layer 2 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (24, -60)
+  AI 1: when a time from 2-1 to 3-4 is hit & while game is not yet won
+        - go from "Boss" to (24, 156), slow
+        - change art to art 1 and play, normal
+  AI 2: when a time from 8-1 to 9-4 is hit & while game is not yet won
+        - go from "Boss" to (24, 156), slow
+        - change art to art 1 and play, normal
+  AI 3: when "Fire-1" touches "Ship" & while game is not yet won
+        - end game in a loss
+        - jump to (96, 200)
+  AI 4: when game is won
+        - jump to (96, 200)
+
+Object 10: "Fire-2" (layer 3 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (72, -60)
+  AI 1: when a time from 4-1 to 5-4 is hit & while game is not yet won
+        - go from "Boss" to (72, 156), slow
+        - change art to art 1 and play, normal
+  AI 2: when a time from 10-1 to 11-4 is hit & while game is not yet won
+        - go from "Boss" to (72, 156), slow
+        - change art to art 1 and play, normal
+  AI 3: when "Fire-2" touches "Ship" & while game is not yet won
+        - end game in a loss
+        - jump to (96, 200)
+  AI 4: when game is won
+        - jump to (96, 200)
+
+Object 11: "Fire-3" (layer 4 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (120, -60)
+  AI 1: when a time from 6-1 to 7-4 is hit & while game is not yet won
+        - go from "Boss" to (120, 156), slow
+        - change art to art 1 and play, normal
+  AI 2: when a time from 12-1 to 13-4 is hit & while game is not yet won
+        - go from "Boss" to (120, 156), slow
+        - change art to art 1 and play, normal
+  AI 3: when "Fire-3" touches "Ship" & while game is not yet won
+        - end game in a loss
+        - jump to (96, 200)
+  AI 4: when game is won
+        - jump to (96, 200)
+
+Object 12: "Fire-4" (layer 5 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (168, -60)
+  AI 1: when a time from 3-1 to 4-4 is hit & while game is not yet won
+        - go from "Boss" to (168, 156), slow
+        - change art to art 1 and play, normal
+  AI 2: when a time from 9-1 to 10-4 is hit & while game is not yet won
+        - go from "Boss" to (168, 156), slow
+        - change art to art 1 and play, normal
+  AI 3: when "Fire-4" touches "Ship" & while game is not yet won
+        - end game in a loss
+        - jump to (96, 200)
+  AI 4: when game is won
+        - jump to (96, 200)
+
+Object 13: "Shield" (layer 1 from the front)
+  Start: set art to art 1 and hold
+  Start: locate at (180, 12)
+  AI 1: while art is set to "Shield" art 1 & when "Boss" switch turns ON
+        - change art to art 2 and hold
+  AI 2: while art is set to "Shield" art 2 & when "Boss" switch turns ON
+        - change art to art 3 and hold
+  AI 3: while art is set to "Shield" art 3 & when "Boss" switch turns ON
+        - change art to art 4 and hold
+  AI 4: while art is set to "Shield" art 4 & when "Boss" switch turns ON
+        - turn switch ON
+        - activate flash effect
+  AI 5: when game is won
+        - jump to (96, -60)
+        - activate confetti effect
