@@ -1,0 +1,42 @@
+#include "wwdiy/scene.h"
+typedef unsigned char u8;
+struct Direction {
+  signed char x, y;
+};
+#include "generated/prompt_char_canvas.h"
+extern "C" {
+// (image): the OBJ character number of the sprite image's first tile.
+int GetSpriteTileNumber(u8 *);
+// (canvas, characters, width, height, colour bits): a character canvas
+// over OBJ characters in 1D mapping.
+void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
+// NNS_G2dTextCanvasInit: (text canvas, character canvas, font, spacing x, y).
+void target_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
+Direction NNSi_G2dGetTextDirection(void *);
+// (canvas, x, y, colour, alignment flags, text, direction).
+void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
+}
+#define TEXT_COLOR_BITS 4
+// Text placement flags, probably NNS_G2D_VERTICALORIGIN_MIDDLE with
+// NNS_G2D_HORIZONTALORIGIN_CENTER (centred on x, y) or _LEFT (starting at
+// x), and NNS_G2D_HORIZONTALALIGN_CENTER.
+#define TEXT_CENTRED 0x212
+#define TEXT_FROM_LEFT 0x20a
+
+// DrawSpriteText_020375f0 with the text colour as a parameter.
+extern "C" void DrawSpriteText_020376c4(SceneSprite *sprite, const char *text,
+                                        int color) {
+  CharCanvas characters;
+  TextCanvas canvas;
+  int tile = GetSpriteTileNumber(sprite->image);
+  unsigned base = ((sprite->target & (GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE)) ==
+                   GRAPHICS_MAIN_ENGINE)
+                      ? SCENE_MAIN_OBJ_VRAM + tile * SCENE_OBJ_TILE_BYTES
+                      : SCENE_SUB_OBJ_VRAM + tile * SCENE_OBJ_TILE_BYTES;
+  NNS_G2dCharCanvasInitForOBJ1D(&characters, (u8 *)base, 8, 2, TEXT_COLOR_BITS);
+  characters.methods->clear(&characters, 0);
+  target_0203734c(&canvas, &characters, gFont, 0, 1);
+  if (text)
+    NNSi_G2dTextCanvasDrawText(&canvas, 32, 9, color, TEXT_CENTRED, text,
+                               NNSi_G2dGetTextDirection(canvas.font));
+}

@@ -1,0 +1,45 @@
+#include "wwdiy/microgame_play.h"
+#include "wwdiy/save.h"
+extern "C" {
+/* data_021a2b3c, the object InitLidCallbacks gets at start-up. */
+extern unsigned char gLid[];
+extern SaveManager gSaveManager;
+extern u8 gSaveMenuEntryState[BLENDER_STAGES];
+extern SaveManagerHigh gSaveManagerHigh;
+void ReturnToPreviousScene(void *), StopSoundEffect(unsigned char *, int),
+    WriteSaveAndWait(SaveManager *);
+}
+
+/* Byte 5 of data_021a2b3c, bit 6: cleared while the scene is paused and
+ * set again on resume and here (meaning unknown). */
+#define LID_STATE_BYTE 5
+#define LID_STATE_PLAYING 0x40
+/* SaveRecord.stageState of a cleared entry. */
+#define MENU_ENTRY_CLEARED 2
+
+/* Step PLAY_STEP_LEAVE (and PLAY_STEP_LEAVE_AFTER_FADE): leaves the scene.
+ * Flags the scene's manager (ReturnToPreviousScene), stops the two music
+ * players and the effect sounds, and in the set modes marks the menu entry
+ * gPlaySet cleared (state 2). In PLAY_MODE_SETS that marks the save dirty
+ * when it changes, and a dirty save is written (WriteSaveAndWait)
+ * in every mode but PLAY_MODE_SETS_TO_BOSS. */
+extern "C" void LeavePlayScene(MicrogamePlay *play) {
+  ReturnToPreviousScene(play->manager);
+  gLid[LID_STATE_BYTE] |= LID_STATE_PLAYING;
+  StopSoundEffect(play->music, 0);
+  StopSoundEffect(play->music2, 0);
+  StopSoundEffect(play->effectSounds, 0);
+  int mode = gPlayMode;
+  if (mode == PLAY_MODE_SETS) {
+    /* Through locals: indexing the global directly compiles differently. */
+    int index = gPlaySet;
+    u8 *state = gSaveMenuEntryState;
+    if (state[index] != MENU_ENTRY_CLEARED) {
+      state[index] = MENU_ENTRY_CLEARED;
+      gSaveManagerHigh.dirty = 1;
+    }
+  } else if (mode == PLAY_MODE_SETS_TO_BOSS)
+    gSaveMenuEntryState[gPlaySet] = MENU_ENTRY_CLEARED;
+  if (mode != PLAY_MODE_SETS_TO_BOSS && gSaveManagerHigh.dirty)
+    WriteSaveAndWait(&gSaveManager);
+}

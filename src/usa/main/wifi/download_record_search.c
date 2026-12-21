@@ -1,0 +1,55 @@
+#include "wwdiy/transfer_calls.h"
+
+#define FindRecordsById DWC_GdbGetRecordsAsync      /* DWC_GdbGetRecordsAsync */
+#define SearchRecords DWC_GdbSearchRecordsAsync        /* DWC_GdbSearchRecordsAsync */
+
+/* Storage command 9: downloads the file whose id is in a field of a
+ * record. First it reads that field (OnDownloadFileId takes the
+ * answer); UpdateStorageOperation then starts the download. */
+int StartDownloadOfRecord(TransferWorker *worker, const char *table, int recordId,
+                                        int fieldName, int buffer, int size)
+{
+    if (CanStartStorageRequest(worker) == 0) {
+        return 0;
+    }
+    worker->downloadRecordId = recordId;
+    worker->downloadFieldName = fieldName;
+    worker->downloadFound = 0;
+    worker->downloadBuffer = buffer;
+    worker->downloadSize = size;
+    worker->storageCall = TRANSFER_STORAGE_QUERY;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker,
+                              FindRecordsById(table, &worker->downloadRecordId, 1,
+                                              (const char **)&worker->downloadFieldName, 1,
+                                              OnDownloadFileId, worker));
+}
+
+/* Storage command 11: reads the named fields of the records with the given
+ * ids. */
+int StartGetRecords(TransferWorker *worker, const char *table, const int *recordIds,
+                             int recordCount, const char **fieldNames, int fieldCount,
+                             void *callback, void *argument)
+{
+    if (CanStartStorageRequest(worker) == 0) {
+        return 0;
+    }
+    worker->storageCall = TRANSFER_STORAGE_SINGLE;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker, FindRecordsById(table, recordIds, recordCount, fieldNames,
+                                                      fieldCount, callback, argument));
+}
+
+/* Storage command 12: searches a table and reads the named fields of the
+ * records found. */
+int StartSearchRecords(TransferWorker *worker, const char *table, const char **fieldNames,
+                             int count, const void *search, void *callback, void *argument)
+{
+    if (CanStartStorageRequest(worker) == 0) {
+        return 0;
+    }
+    worker->storageCall = TRANSFER_STORAGE_SINGLE;
+    worker->storageStartTime = worker->updatesSeen;
+    return FinishStorageStart(worker,
+                              SearchRecords(table, fieldNames, count, search, callback, argument));
+}

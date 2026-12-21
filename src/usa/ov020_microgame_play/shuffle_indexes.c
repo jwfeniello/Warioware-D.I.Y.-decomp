@@ -1,0 +1,29 @@
+#include "wwdiy/microgame_play.h"
+
+extern int NextMicrogameRandomValue();
+/* Unsigned division: the quotient in the low word, the remainder in the
+ * high word. */
+extern unsigned long long RuntimeU32Div();
+
+/* Fills order[0..count-1] with 0..count-1 and shuffles it with random
+ * (Fisher-Yates: each slot from the end swaps with a random one at or
+ * before it). */
+void ShuffleIndexes(RandomState *random, int *order, int count)
+{
+  int i;
+  int j;
+  unsigned int value;
+  int other;
+  int saved;
+
+  for (i = 0; i < count; ++i)
+    order[i] = i;
+  for (j = count - 1; j > 0; --j)
+  {
+    value = NextMicrogameRandomValue(random);
+    other = RuntimeU32Div(value, j + 1) >> 32;
+    saved = order[j];
+    order[j] = order[other];
+    order[other] = saved;
+  }
+}

@@ -1,0 +1,22 @@
+#include "wwdiy/save.h"
+
+// Adds item `item` (1-based) to the collection. Fails if it is already
+// owned, the collection is full, or ten items were already collected today
+// (unless `ignoreLimit`). Returns 1 when the item was added.
+extern "C" int AddCollectedItem(SaveRecord *save, int item, int ignoreLimit) {
+  if (item - 1 < 0)
+    return 0;
+  if (!ignoreLimit && save->itemsToday >= SAVE_ITEMS_PER_DAY)
+    return 0;
+  u8 count = save->threadCount;
+  if (count >= SAVE_COLLECTION)
+    return 0;
+  for (int i = 0; i < count; ++i)
+    if (save->threadOrder[i] == item - 1)
+      return 0;
+  save->threadStates[item - 1] = 1;
+  save->threadOrder[save->threadCount] = item - 1;
+  ++save->threadCount;
+  ++save->itemsToday;
+  return 1;
+}

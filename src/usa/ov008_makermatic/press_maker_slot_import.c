@@ -1,0 +1,15 @@
+#include "wwdiy/makermatic.h"
+
+extern unsigned char gSound[];   /* probably the menu music player */
+void StopMusic(void *player, int frames);
+void StartDisplayFade(SceneFade *fade, int mode, int frames, int a, int b);
+void ShowButtonStateAndPlaySound(MakerMatic *scene, MakerMaticSprite *button, int a, int b, int c);
+
+/* Press handler of the import button: fades out into the shop
+ * (MAKERMATIC_CB_OPEN_SHOP) and fades the music. */
+void PressMakerSlotImport(MakerMatic *scene, MakerMaticSprite *button) {
+    ShowButtonStateAndPlaySound(scene, button, 0, 1, 0);
+    StartDisplayFade(&scene->fade, SCENE_FADE_OUT, 16, 1, 1);
+    MAKERMATIC_SET_CALLBACK(scene->fade.done, MAKERMATIC_CB_OPEN_SHOP);
+    StopMusic(gSound, MAKERMATIC_MUSIC_FADE_FRAMES);
+}

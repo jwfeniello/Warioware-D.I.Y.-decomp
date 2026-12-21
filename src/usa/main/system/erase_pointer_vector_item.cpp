@@ -1,0 +1,27 @@
+struct Iter {
+  void **position;
+};
+struct Vector {                    /* PointerVector (wwdiy/system.h) */
+  void **data;
+  int size;
+};
+extern "C" {
+void MemClear(void *, unsigned);
+void *memmove(void *, const void *, unsigned);
+}
+
+/* std::vector<T *>::erase(position): moves the elements after `position`
+ * down by one, shrinks the vector and returns the position (now the next
+ * element) in `out`. The iterator is read through a volatile copy and a
+ * one-byte local is cleared as the retail code does (probably an inlined
+ * helper object of the library); the plain forms compile differently. */
+extern "C" void ErasePointerVectorItem(Iter *out, Vector *vector,
+                                       Iter position) {
+  void **erased = (*(volatile Iter *)&position).position;
+  char scratch;
+  MemClear(&scratch, 1);
+  int after = (int)((char *)(vector->data + vector->size) - (char *)erased) / 4 - 1;
+  memmove(erased, erased + 1, after * 4);
+  --vector->size;
+  out->position = erased;
+}

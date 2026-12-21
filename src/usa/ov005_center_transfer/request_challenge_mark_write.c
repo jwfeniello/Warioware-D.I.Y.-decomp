@@ -1,0 +1,47 @@
+#include "wwdiy/center.h"
+int * GetTransferHolder(void);
+extern const char gCenterFieldTheme[]; /* "m_no" */
+extern SceneCallback gCenterSteps[];
+extern const char gCenterContestTable[]; /* "contest_us" */
+extern CenterWork *gCenterWork;
+int Transfer_QueueWorkerCommand1(unsigned int *, const char *, void *, int, unsigned char *recordId);
+int Transfer_QueueWorkerCommand2(unsigned int *, const char *, int recordId, void *, int);
+unsigned int GetChallengeThemeNumber(CenterScene *);
+/* The mark's record in CenterStore: markExists, markRecordId, markTheme. */
+typedef struct Mark {
+    unsigned char exists;
+    int recordId;
+    unsigned int theme;
+} Mark;
+
+/* Request step: writes the mark that the player has entered this theme,
+ * over the one for an earlier theme when there is one. */
+void RequestChallengeMarkWrite(CenterScene *scene) {
+    int last;
+    volatile void *work;
+    int *worker;
+    Mark *mark;
+    CenterWork *fieldWork;
+
+    GetTransferHolder();
+    gCenterWork->store.contestEntry.exists = 1;
+    worker = GetTransferHolder();
+    work = gCenterWork;
+    mark = (Mark *)(((void *)work) + OFFSET_OF(CenterWork, store.markExists));
+    mark->theme = GetChallengeThemeNumber(scene);
+    gCenterWork->fields[0].name = gCenterFieldTheme;
+    gCenterWork->fields[0].type = CENTER_FIELD_BYTE;
+    fieldWork = gCenterWork;
+    fieldWork->fields[0].byte = (signed char) GetChallengeThemeNumber(scene);
+    if (*((unsigned char *)work + OFFSET_OF(CenterWork, store.markExists)) != 0) {
+        last = 1;
+        Transfer_QueueWorkerCommand2((unsigned int *) worker, gCenterContestTable, mark->recordId, gCenterWork->fields, last);
+    } else {
+        last = (int)&mark->recordId;
+        Transfer_QueueWorkerCommand1((unsigned int *) worker, gCenterContestTable, gCenterWork->fields, 1, (unsigned char *) last);
+    }
+    {
+        typedef struct { unsigned int x; unsigned int y; } Pair;
+        *(Pair *)&scene->requestStep = *(const Pair *)&gCenterSteps[CENTER_STEP_FINISH_CHALLENGE_REQUESTS];
+    }
+}

@@ -1,0 +1,25 @@
+typedef unsigned char u8;
+extern "C" {
+int GetObjectInOrder(u8 *, int), CountActiveMicrogameObjects(u8 *);
+}
+
+/* Returns 1 when `first` comes before `second` in the game's object order
+ * (GAME_OBJECT_ORDER, front first), so it is drawn in front of it; also 1
+ * when `first` is not among the first CountActiveMicrogameObjects entries
+ * of the order. Returns 0 when `second` comes first. */
+extern "C" int IsObjectInFrontOf(u8 *game, int first, int second) {
+  int found = 0;
+  for (int i = 0; i < CountActiveMicrogameObjects(game); i++) {
+    if (first == GetObjectInOrder(game, i))
+      found = 1;
+  }
+  if (!found)
+    return 1;
+  for (int i = 0; i < CountActiveMicrogameObjects(game); i++) {
+    if (first == GetObjectInOrder(game, i))
+      return 1;
+    if (second == GetObjectInOrder(game, i))
+      return 0;
+  }
+  return 0;
+}

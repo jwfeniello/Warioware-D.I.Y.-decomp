@@ -1,0 +1,35 @@
+#include "wwdiy/job_editor.h"
+typedef unsigned char u8;
+extern "C" {
+u8 *GetGameBackground(u8 *game), *Get4bppTiledPixelAddress(u8 *pixels, int x, int y, int widthTiles);
+void SetCanvasPixel(CanvasSurface *, int, int, u8);
+}
+/* The background is 192 x 128 pixels, 24 tiles wide, 4 bits a pixel. */
+#define BACKGROUND_WIDTH_TILES 24
+
+/* Copies an area of the game's background into `canvas`, taking every
+ * `step`-th pixel (1 full size, 2 half size), from the canvas's clip
+ * origin (clipLeft, clipTop) on. Does nothing for step 0 or a game
+ * without background. */
+extern "C" void CopyBackgroundArea(
+    JobEditor *editor, u8 *game, CanvasSurface *canvas, int x, int y, int width, int height, int step) {
+  if (!step)
+    return;
+  u8 *pixels = GetGameBackground(game);
+  if (!pixels)
+    return;
+  int left = canvas->clipLeft, top = canvas->clipTop;
+  int columns = width / step, rows = height / step;
+  for (int row = 0; row < rows; row++) {
+    for (int column = 0; column < columns; column++) {
+      int sourceX = column * step + x;
+      u8 color;
+      /* Two pixels a byte, the even one in the low nibble. */
+      if (sourceX & 1)
+        color = *Get4bppTiledPixelAddress(pixels, sourceX, y + row * step, BACKGROUND_WIDTH_TILES) >> 4;
+      else
+        color = *Get4bppTiledPixelAddress(pixels, sourceX, y + row * step, BACKGROUND_WIDTH_TILES) & 15;
+      SetCanvasPixel(canvas, left + column, top + row, color);
+    }
+  }
+}

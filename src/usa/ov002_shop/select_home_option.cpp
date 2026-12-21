@@ -1,0 +1,53 @@
+#include "generated/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
+extern "C" {
+extern MemberCallbackRecord gNoCallback;
+extern int gShopBooth, gShopEntryMode;
+void HideShopControls(ShopScene *), SetEntryAnimation(MenuSprite *, int, int),
+    ResetShopSpriteMotion(ShopScene *, MenuSprite *), ShowShopMessageText(ShopScene *, int),
+    SetControlVisibility(void *, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
+    MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int), SetMotionHop(u8 *, int);
+}
+extern "C" void SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord),
+    SetMotionReverse(MenuSprite *, int);
+
+/* Selects option `choice` of the home view, one per booth (homeSprites[5]-[8]):
+ * sets gShopBooth to it, shows its description (message 0x50000 + booth,
+ * only in entry mode 0) and moves the marker (homeSprites[4]) onto it, at
+ * once when `immediate` is set, otherwise sliding over 8 frames. A choice
+ * outside 0-3 hides the marker and stops actionButtons[1]. With
+ * `immediate` it first shows the home list and the paired sprites. */
+extern "C" void SelectHomeOption(ShopScene *scene, int choice, int immediate) {
+  if (immediate) {
+    HideShopControls(scene);
+    SetControlVisibility(&scene->homeList, 1);
+    SetExitButtonEnabled(scene, 1, gNoCallback);
+  }
+  for (int i = 0; i < SHOP_BOOTHS; i++) {
+    MenuSprite *option = &scene->homeSprites[SHOP_HOME_OPTIONS + i];
+    SetEntryAnimation(option, 0, 0);
+    ResetShopSpriteMotion(scene, option);
+  }
+  gShopBooth = choice;
+  if (choice >= 0 && choice < SHOP_BOOTHS) {
+    if (!gShopEntryMode) {
+      ShowShopMessageText(scene, choice + SHOP_MSG_HOME_OPTION);
+    }
+    SetControlVisibility(&scene->homeSprites[SHOP_HOME_MARKER], 1);
+    if (immediate) {
+      PlaceDisplayObjectAt(&scene->homeSprites[SHOP_HOME_MARKER], &scene->homeSprites[gShopBooth]);
+    } else {
+      MoveDisplayObjectToObject(&scene->homeSprites[SHOP_HOME_MARKER], &scene->homeSprites[gShopBooth], 8, 4);
+    }
+    SetEntryAnimation(&scene->homeSprites[SHOP_HOME_OPTIONS + gShopBooth], 0, 1);
+    /* Through a pointer to the array: scene->homeSprites[...].motion
+     * compiles differently (adds 0x24 to the base before the multiply). */
+    MenuSprite *sprites = scene->homeSprites;
+    SetMotionHop(sprites[SHOP_HOME_OPTIONS + gShopBooth].motion, 4);
+  } else {
+    SetControlVisibility(&scene->homeSprites[SHOP_HOME_MARKER], 0);
+    SetMotionReverse(&scene->actionButtons[1], 0);
+  }
+}

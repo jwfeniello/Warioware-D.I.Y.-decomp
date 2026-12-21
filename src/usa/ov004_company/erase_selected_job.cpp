@@ -1,0 +1,42 @@
+#include "wwdiy/company.h"
+#include "wwdiy/save.h"
+extern "C" {
+extern u8 gCompanyRoom;
+extern u8 gSaveManager[];
+void PlaySoundEffect(u8 *, int), SetJobSlotEntry(u8 *, int, int, int),
+    WriteSaveAndWait(u8 *), DrawJobListRows(CompanyScene *, int);
+short GetCompanyListSelection(CompanyScene *, int), GetCompanyListTop(CompanyScene *, int);
+}
+
+/* SaveManager.selection[0] (0x28B48) through gSaveManagerHigh. */
+struct HighSelection {
+  u8 pad[0x28b08 - SAVE_MANAGER_HIGH];
+  u8 dirty;                        /* SaveManagerHigh.dirty */
+  u8 pad1[0x28b48 - 0x28b09];
+  int selection;
+};
+/* SaveRecord.selectedEntry (0x2D72) through gSaveRecord2000
+ * (gSaveManager + 0x2000). */
+struct Record2000 {
+  u8 pad[0x2d72 - 0x2000];
+  u8 selectedEntry;
+};
+extern "C" HighSelection gSaveManagerHigh;
+extern "C" Record2000 target_021a4d24;
+
+/* The erase prompt's first button (COMPANY_CALLBACK_ERASE_JOB): erases the
+ * selected job's saved data (SetJobSlotEntry), marks it played, redraws
+ * the job list from its top row (func_ov004_021e4764), clears the save's
+ * selection and selected entry, and writes the save. */
+extern "C" void EraseSelectedJob(CompanyScene *s) {
+  short job = GetCompanyListSelection(s, gCompanyRoom);
+  PlaySoundEffect(s->base.sounds[0], COMPANY_SOUND_ERASED);
+  SetJobSlotEntry(gSaveManager, 0, job, 0);
+  s->jobStates[job] = COMPANY_ENTRY_PLAYED;
+  DrawJobListRows(s, GetCompanyListTop(s, gCompanyRoom));
+  gSaveManagerHigh.selection = 0;
+  target_021a4d24.selectedEntry = 0;
+  gSaveManagerHigh.dirty = 1;
+  if (gSaveManagerHigh.dirty)
+    WriteSaveAndWait(gSaveManager);
+}

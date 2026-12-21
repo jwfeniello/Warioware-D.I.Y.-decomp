@@ -1,0 +1,59 @@
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
+
+extern SceneCallback gNoCallback;
+extern s32 gMakerInfoItem;
+void SetControlVisibility(void *control, s32 visible);
+void PlaceDisplayObjectAt(void *control, void *target);
+void MoveDisplayObjectToObject(void *sprite, void *target, s32, s32);
+void SetEntryAnimation(void *control, s32 animation, s32 frame);
+void StartLengthPreview(MicrogameMaker *scene);
+
+/* Places the info tab's cursor on the item chosen (at once, or moving
+ * there), shows the game's length on the length item, and on the info
+ * tab's length item shows the short or long preview and starts its
+ * animation (StartLengthPreview); otherwise stops the length
+ * picker's callbacks and hides both previews. */
+void LayoutMakerInfoTab(MicrogameMaker *scene, s32 immediately) {
+    s32 isShort;
+    s32 isLong;
+    s32 lengthShown;
+
+    if (immediately != 0) {
+        PlaceDisplayObjectAt(&scene->infoWidgets[INFO_CURSOR], &scene->infoWidgets[gMakerInfoItem]);
+    } else {
+        MoveDisplayObjectToObject(&scene->infoWidgets[INFO_CURSOR], &scene->infoWidgets[gMakerInfoItem], 8, 4);
+    }
+    SetEntryAnimation(&scene->infoWidgets[INFO_CURSOR], gMakerInfoItem, 0);
+    SetEntryAnimation(&scene->infoWidgets[INFO_LENGTH], 0, scene->lengthChoice);
+    if ((scene->tabGroup.selected == MAKER_TAB_INFO) && (gMakerInfoItem == MAKER_INFO_LENGTH)) {
+        lengthShown = 1;
+    } else {
+        lengthShown = 0;
+    }
+    if (lengthShown != 0) {
+        if (scene->lengthChoice == MAKER_LENGTH_SHORT) {
+            isShort = 1;
+        } else {
+            isShort = 0;
+        }
+        SetControlVisibility(&scene->shortPreviewList, isShort);
+        if (scene->lengthChoice == MAKER_LENGTH_LONG) {
+            isLong = 1;
+        } else {
+            isLong = 0;
+        }
+        SetControlVisibility(&scene->longPreviewList, isLong);
+        /* Always false here; without the test the code differs. */
+        if (lengthShown == 0) {
+            return;
+        }
+        StartLengthPreview(scene);
+        return;
+    }
+    scene->lengthPicker.done = gNoCallback;
+    scene->lengthPicker.step = gNoCallback;
+    SetControlVisibility(&scene->shortPreviewList, 0);
+    SetControlVisibility(&scene->longPreviewList, 0);
+}

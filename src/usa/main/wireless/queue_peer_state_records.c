@@ -1,0 +1,46 @@
+#include "wwdiy/multiplayer.h"
+typedef unsigned int u32;
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+typedef signed char s8;
+
+extern s32 EnqueueChannelRecord();
+/* MpPeer.value of `aid`, 0 if not connected */
+s16 GetMpPeerValue();
+s32 GetMpPeerMask();
+void ClearMpRecord();
+
+/* Queues a peer-state record about `aid` (its state and its peer value):
+ * on the parent to every connected AID, on a child to the parent. */
+void QueuePeerStateRecords(MpSRMgr *manager, u8 aid, s8 state) {
+    MpRecord record;
+
+    s32 isParent;
+    s32 destinations;
+    u8 to;
+
+    ClearMpRecord(manager, &record);
+    record.kind = MP_RECORD_PEER_STATE;
+    record.u.peer.aid = aid;
+    record.u.peer.state = state;
+    record.u.peer.value = GetMpPeerValue(manager, aid);
+    if (manager->myAid == MP_PARENT_AID) {
+        isParent = 1;
+    } else {
+        isParent = 0;
+    }
+    if (isParent <= 0U) {
+        destinations = 1 << MP_PARENT_AID;
+    } else {
+        destinations = GetMpPeerMask(manager, 0);
+    }
+    to = 0;
+    do {
+        if (destinations & (1 << to)) {
+            record.aid = to;
+            EnqueueChannelRecord(manager, &record);
+        }
+        to += 1;
+    } while ((u32) to < MP_MAX_PEERS);
+}

@@ -1,0 +1,61 @@
+#include "wwdiy/ship_screen.h"
+
+/* The page tilemap names (data_ov016_021e41ec, 12 entries); entries 9 and
+ * 10 are ShipLock0.NSCR and ShipLock1.NSCR. */
+extern char *target_021e41ec[];
+#define SHIP_PAGE_TILEMAP_LOCK 9
+extern unsigned char str_Menu_Ship[];  /* "Menu/Ship" */
+extern unsigned char gMessageBank[];
+extern int gEditLock;
+extern int gShipKind;
+const char *GetMessageString(unsigned char *, int);
+unsigned int JumpObjectMotionToEnd(ShipSprite *);
+void SetRomDirectory(unsigned char *);
+void LoadScreenTilemap(BgLayer *, char *, int, int);
+void SetControlVisibility(ShipSprite *, int);
+void MoveDisplayObjectToObject(ShipSprite *, ShipSprite *, unsigned short, int);
+void DrawWrappedMessage(ShipScreen *, const char *);
+
+/* Selects import setting `lock` (SHIP_LOCK_FREE or SHIP_LOCK_LOCKED): shows
+ * its tilemap (ShipLock0/1) on main BG0, moves the cursor to its button
+ * (jumping there when the cursor was hidden), shows preview[5] for a lock
+ * and draws the setting's explanation (MesgShipB, by kind; lessons get the
+ * "anyone but Wario" texts). Out of range it hides colors' cursor, not the
+ * lock cursor. */
+void SelectShipLock(ShipScreen *ship, int lock) {
+    int locked;
+    int message;
+    int cursorShown;
+
+    SetRomDirectory(str_Menu_Ship);
+    ship->lock = lock;
+    if ((lock >= 0) && (lock < SHIP_LOCK_OPTIONS)) {
+        LoadScreenTilemap(gBgLayers, target_021e41ec[lock + SHIP_PAGE_TILEMAP_LOCK], 0, 0);
+        if (MENU_CONTROL_BITS(&ship->locks[SHIP_LOCK_CURSOR])->visible != 0) {
+            cursorShown = 1;
+        } else {
+            cursorShown = 0;
+        }
+        SetControlVisibility(&ship->locks[SHIP_LOCK_CURSOR], 1);
+        MoveDisplayObjectToObject(&ship->locks[SHIP_LOCK_CURSOR], &ship->locks[ship->lock], 8U, 4);
+        if (cursorShown == 0) {
+            JumpObjectMotionToEnd(&ship->locks[SHIP_LOCK_CURSOR]);
+        }
+        if (ship->lock == SHIP_LOCK_LOCKED) {
+            locked = 1;
+        } else {
+            locked = 0;
+        }
+        SetControlVisibility(&ship->preview[5], locked);
+        if (ship->lock == SHIP_LOCK_FREE) {
+            message = SHIP_MSG_UNLOCKED;
+        } else if (gEditLock == SHIP_EDIT_LESSON) {
+            message = SHIP_MSG_LOCK_LESSON;
+        } else {
+            message = SHIP_MSG_LOCK;
+        }
+        DrawWrappedMessage(ship, GetMessageString(gMessageBank, message + gShipKind));
+        return;
+    }
+    SetControlVisibility(&ship->colors[SHIP_COLOR_CURSOR], 0);
+}

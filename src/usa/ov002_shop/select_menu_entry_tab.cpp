@@ -1,0 +1,43 @@
+#include "generated/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
+extern "C" {
+extern MemberCallbackRecord gShopSteps[];
+extern int gShopShelfPage, gShopSlot;
+void PlayShopButtonSound(ShopScene *, MenuSprite *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
+    SetEntryAnimation(MenuSprite *, int, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
+    ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
+    RefreshRankingTabs(ShopScene *, int), DrawSalesRanking(ShopScene *);
+}
+
+/* Press callback of a tab sprite (tabSprites[3]-[5], ids 0-2): unless it is
+ * the selected tab (kept in data_021a2c7c), selects it with the first
+ * entry, moves the tab marker (tabSprites[6]) to it and shows the tab on
+ * it, moves the cursor (entrySprites[20]) to the first entry, slides the
+ * entry list in from 256 pixels right over 8 frames with step
+ * SetScrollOffsetFromWidget (gShopSteps[SHOP_STEP_SCROLL_FROM_WIDGET]), and redraws the tabs and the
+ * details. */
+extern "C" void SelectMenuEntryTab(ShopScene *scene, MenuSprite *tab) {
+  if (gShopShelfPage == tab->id)
+    return;
+  PlayShopButtonSound(scene, tab, 0);
+  gShopShelfPage = tab->id;
+  gShopSlot = 0;
+  MoveDisplayObjectToObject(&scene->tabSprites[6], tab, 8, 4);
+  SetEntryAnimation(&scene->tabSprites[6], 0, gShopShelfPage);
+  PlaceDisplayObjectAt(&scene->entrySprites[20], &scene->entrySprites[gShopSlot]);
+  /* entryList + 0x24 (its motion), as one byte address: from &scene->entryList
+   * it compiles differently. */
+  u8 *motion = (u8 *)scene + 0x9088;
+  *(short *)(motion + 20) = 0; /* the motion's x and y */
+  *(short *)(motion + 22) = 0;
+  ClearMotion(motion);
+  PushShownMotionKeyframe(motion, 0, -1, 256, 0, 4);
+  PushShownMotionKeyframe(motion, 8, -1, 0, 0, 0);
+  MemberCallbackRecord callback = gShopSteps[SHOP_STEP_SCROLL_FROM_WIDGET];
+  callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+  *(MemberCallbackRecord *)&scene->entryList.step = callback;
+  RefreshRankingTabs(scene, 0);
+  DrawSalesRanking(scene);
+}

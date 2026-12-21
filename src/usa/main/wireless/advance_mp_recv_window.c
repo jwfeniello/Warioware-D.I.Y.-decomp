@@ -1,0 +1,32 @@
+#include "wwdiy/multiplayer.h"
+
+int MpAssertFailed(int);
+extern int GetMpBytesLeft();
+
+/* Handles the sender's MP_RECORD_10 for `window` of `receiver`: with all
+ * bytes received the transfer is finished, otherwise the receiver moves
+ * to the next window (asserting the current one is full). Answers for
+ * another window, or before any byte arrived, are ignored. The repeated
+ * tests are kept as matched. */
+void AdvanceMpRecvWindow(MpSRMgr *manager, MpRecvHandle *receiver, unsigned window) {
+    if (window != receiver->base.window) {
+        return;
+    }
+    if ((receiver->base.progress != 0) && (GetMpBytesLeft(receiver) == 0)) {
+        if (receiver->base.progress == 0) {
+            return;
+        }
+        if (GetMpBytesLeft(receiver) == 0) {
+            receiver->base.finished = 1;
+        }
+        return;
+    }
+    if (receiver->base.progress == 0) {
+        return;
+    }
+    if (receiver->base.packetIndex != receiver->base.windowSize) {
+        MpAssertFailed(0x10e1U);
+    }
+    receiver->base.window = receiver->base.window + 1;
+    receiver->base.packetIndex = 0;
+}

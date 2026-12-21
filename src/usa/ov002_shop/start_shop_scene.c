@@ -1,0 +1,212 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+typedef signed char s8;
+#include "wwdiy/shop.h"
+#include "wwdiy/save.h"
+#define NULL 0
+
+extern SceneCallback gNoCallback;
+extern s32 gKeyInput;
+extern u8 target_021a4d24[];   /* gSaveRecord2000 (wwdiy/save.h) */
+#define SAVE_FLAGS (*(s32 *)(target_021a4d24 + 0xB2C))   /* SaveRecord.flags */
+extern SaveManagerHigh gSaveManagerHigh;
+extern s32 gShopEntryBooth;
+extern s32 gShopEntryMessage;  /* entry mode 2: message 0x50008 + it is shown */
+extern s32 gShopBooth;
+extern s32 gShopOption;
+extern s32 gShopKind;
+extern s32 gEditLock;
+extern s32 gShopEntryMode;
+extern s32 gShopShelfPage;
+extern s32 gShopEntryTab;
+extern s32 gShopSlot;
+/* SaveRecord.flags of gSaveManager (gSaveManager + 0x2B2C), loaded as a
+ * symbol of its own. */
+extern s32 gSaveFlags;
+extern s32 gSaveManager;
+extern s32 gTutorialScript;  /* the tutorial script state (StartTutorialFile) */
+extern u32 gShopView;
+extern u8 gShopFreshEntry;
+extern u8 target_021a2b67;
+s32 UpdateMedals(void *);
+s32 GiveMedalRewards(s32 *);
+s32 IsTutorialScriptDone(void *);
+s32 HasPendingNotice(ShopScene *);
+s32 IsMenuRecordValid(void *, ShopRankEntry *);
+s32 UpdateDailyRecords(void *);
+ShopRankEntry *GetRankingEntry(void *, s32, s32, s32);
+u32 JumpObjectMotionToEnd(void *);
+void StartDisplayFade(void *, s32, s32, s32, u8);
+void PrepareExtraShelfSlot(void *, s32);
+void WriteSaveAndWait(void *);
+void StartTutorialFile(void *, s32);
+void StartSceneBase(void *);
+void SetUpShopScene(ShopScene *);
+void SetViewDisplay(void *, u32, s32, s32);
+void LoadViewBackgrounds(void *, u32, s32, s32);
+void SetUpShopShelf(ShopScene *, s32, u8, s32);
+void LoadRackTilemap(ShopScene *, s32);
+void ShowHomeControls(ShopScene *);
+void SelectHomeOption(ShopScene *, s32, s32);
+void SelectBoothOption(ShopScene *, s32, s32);
+void SetUpShelfView(ShopScene *, s32, s32);
+void FinishListAnimations(void *, void *);
+void ShowBoothSigns(ShopScene *, s32, s32);
+void ShowShopMessageText(ShopScene *, s32);
+void RankShopSales(void *, void *, s32);
+
+/* Tutorials of the shop (StartTutorialFile), started on a fresh entry
+ * while their bit of SaveRecord.flags (0x021a4d24 + 0xB2C = gSaveManager +
+ * 0x2B2C) is clear. */
+#define SHOP_TUTORIAL_FIRST 0x18
+
+/* The shop's start (vtable slot 2). On a fresh entry (gShopFreshEntry) it
+ * resets the shop globals and, in entry mode 0, starts the first unseen
+ * shop tutorial. It sets the scene up, fades in, and enters the view that
+ * fits gShopEntryMode:
+ *
+ *   1  the shelf of booth gShopEntryBooth (view 4, rack 2);
+ *   2  on a fresh entry the booth gShopEntryBooth (view 2) or, with
+ *      gShopEntryHome set, the open home (view 1); otherwise the shelf;
+ *   0  on a fresh entry the daily records are updated, the unlocks
+ *      applied and saved, and the home shown (view 0 when
+ *      HasPendingNotice, else the open home); otherwise the shelf.
+ *
+ * Finally the scores are ranked unless that was done already. */
+void StartShopScene(ShopScene *scene) {
+    u8 fadeArg;
+    s32 ranked;
+
+    if (gShopFreshEntry != 0) {
+        gShopKind = 0;
+        gShopView = SHOP_VIEW_HOME_OPEN;
+        gShopBooth = 0;
+        gShopOption = 0;
+        gShopShelfPage = 0;
+        gShopSlot = 0;
+        gShopEntryTab = 0;
+        if (gShopEntryMode == 0) {
+            if (!(SAVE_FLAGS & 0x2000)) {
+                StartTutorialFile(&gTutorialScript, SHOP_TUTORIAL_FIRST);
+            } else if (!(SAVE_FLAGS & 0x4000)) {
+                StartTutorialFile(&gTutorialScript, SHOP_TUTORIAL_FIRST + 1);
+            } else if (!(SAVE_FLAGS & 0x8000)) {
+                StartTutorialFile(&gTutorialScript, SHOP_TUTORIAL_FIRST + 2);
+            }
+        }
+    }
+    StartSceneBase(scene);
+    SetUpShopScene(scene);
+    fadeArg = 1;
+    StartDisplayFade(&scene->fade, 1, 0x10, 1, fadeArg);
+    scene->fade.done = gNoCallback;
+    ranked = 0;
+    switch (gShopEntryMode) {
+    case 1:
+        PrepareExtraShelfSlot(&gSaveManager, gShopEntryBooth);
+        gShopKind = gShopEntryBooth;
+        gShopOption = 0;
+        gShopBooth = gShopEntryBooth;
+        gShopView = SHOP_VIEW_SHELF;
+        LoadRackTilemap(scene, 2);
+        SetViewDisplay(scene, gShopView, 1, 1);
+        LoadViewBackgrounds(scene, gShopView, 1, 1);
+        SetUpShopShelf(scene, 1, 1U, 0);
+        SetUpShelfView(scene, 1, 1);
+        FinishListAnimations(scene, &scene->secondaryActionList);
+        ShowShopMessageText(scene, gShopKind + 0x50031);
+        if (gEditLock == 3) {
+            ((s8 *)&gKeyInput)[0x78] = 0;
+        }
+        break;
+    case 2:
+        if (gShopFreshEntry != 0) {
+            gShopKind = gShopEntryBooth;
+            gShopBooth = gShopEntryBooth;
+            gShopOption = 0;
+            if (target_021a2b67 == 0) {
+                gShopView = SHOP_VIEW_BOOTH;
+                scene->view = SHOP_VIEW_BOOTH;
+                SetViewDisplay(scene, gShopView, 1, 1);
+                LoadViewBackgrounds(scene, gShopView, 1, 1);
+                ShowBoothSigns(scene, 1, 0);
+                SelectBoothOption(scene, gShopOption, 1);
+                FinishListAnimations(scene, &scene->actionList);
+                JumpObjectMotionToEnd(&scene->slideSprites[0]);
+            } else {
+                gShopView = SHOP_VIEW_HOME_OPEN;
+                SetViewDisplay(scene, 1U, 1, 1);
+                LoadViewBackgrounds(scene, gShopView, 1, 1);
+                SelectHomeOption(scene, 0, 1);
+                FinishListAnimations(scene, &scene->pairList);
+            }
+        } else {
+            gShopView = SHOP_VIEW_SHELF;
+            LoadRackTilemap(scene, gShopOption);
+            SetViewDisplay(scene, gShopView, 1, 1);
+            LoadViewBackgrounds(scene, gShopView, 1, 1);
+            ShowBoothSigns(scene, 1, 0);
+            SetUpShopShelf(scene, 0, 0U, 0);
+            SetUpShelfView(scene, 1, 1);
+            FinishListAnimations(scene, &scene->secondaryActionList);
+            JumpObjectMotionToEnd(&scene->slideSprites[0]);
+        }
+        ShowShopMessageText(scene, gShopEntryMessage + 0x50008);
+        break;
+    default:
+    case 0:
+        if (gShopFreshEntry != 0) {
+            scene->flags = (scene->flags & ~SHOP_FLAG_DAILY_CHANGED) | (UpdateDailyRecords(scene) & 1);
+            if (IsTutorialScriptDone(&gTutorialScript) != 0) {
+                if (UpdateMedals(&gSaveManager) != 0) {
+                    gSaveManagerHigh.dirty = 1U;
+                }
+                if (GiveMedalRewards((s32 *) &gSaveManager) != 0) {
+                    /* SaveRecord.flags |= 0x80, then mark the save dirty;
+                     * these statements are in the matched order. */
+                    u32 *flags = (u32 *)&gSaveFlags;
+                    u8 *slot = &gSaveManagerHigh.dirty;
+                    u8 pending = 1;
+                    *flags |= 0x80;
+                    *slot = pending;
+                }
+                if (gSaveManagerHigh.dirty != 0) {
+                    WriteSaveAndWait(&gSaveManager);
+                }
+                /* The shifts read bit 0 and write bit 1 of the flags; masks
+                 * compile differently. */
+                if (((u32) (scene->flags << 0x1F) >> 0x1F) != 0) {
+                    ranked = 1;
+                    RankShopSales(scene, NULL, 0);
+                    scene->flags = (scene->flags & ~SHOP_FLAG_RANK_VALID) | ((u32) (IsMenuRecordValid(scene, GetRankingEntry(scene, 0, 0, 0)) << 0x1F) >> 0x1E);
+                }
+            } else {
+                scene->flags &= ~SHOP_FLAG_DAILY_CHANGED;
+            }
+            if (HasPendingNotice(scene) != 0) {
+                gShopView = SHOP_VIEW_HOME;
+                SetViewDisplay(scene, 0U, 1, 1);
+                LoadViewBackgrounds(scene, gShopView, 1, 1);
+                ShowHomeControls(scene);
+            } else {
+                LoadViewBackgrounds(scene, gShopView, 1, 1);
+                SelectHomeOption(scene, 0, 1);
+                FinishListAnimations(scene, &scene->pairList);
+            }
+        } else {
+            gShopView = SHOP_VIEW_SHELF;
+            LoadRackTilemap(scene, gShopOption);
+            SetViewDisplay(scene, gShopView, 1, 1);
+            LoadViewBackgrounds(scene, gShopView, 1, 1);
+            SetUpShopShelf(scene, 0, 0U, 0);
+            SetUpShelfView(scene, 1, 1);
+            FinishListAnimations(scene, &scene->secondaryActionList);
+        }
+        break;
+    }
+    scene->view = gShopView;
+    if (ranked == 0) {
+        RankShopSales(scene, NULL, 0);
+    }
+}

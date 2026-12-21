@@ -1,0 +1,33 @@
+#include "wwdiy/widget.h"
+typedef unsigned short u16;
+
+u16 *GetTilemapCellAddress(Tilemap *map, unsigned x, int y);
+
+/* Writes `value` to cell (x, y): a byte for an affine map, a halfword for
+ * a text map. There is no bounds check. */
+void SetTilemapCell(Tilemap *map, u16 x, int y, int value)
+{
+  u16 *cell;
+  int cellBytes;
+  cell = GetTilemapCellAddress(map, x, y);
+  if (map->format == TILEMAP_AFFINE)
+  {
+    cellBytes = 1;
+  }
+  else
+  {
+    cellBytes = 2;
+  }
+  switch (cellBytes)
+  {
+    case 2:
+      *cell = (u16) value;
+      return;
+
+    case 1:
+      *((unsigned char *)(cell)) = value;
+      return;
+
+  }
+
+}

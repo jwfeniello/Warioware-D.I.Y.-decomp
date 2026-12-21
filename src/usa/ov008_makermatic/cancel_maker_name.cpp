@@ -1,0 +1,30 @@
+#include "wwdiy/makermatic.h"
+typedef unsigned char u8;
+extern "C" {
+void SetMotionReverse(MakerMaticSprite *, int), StartMotionDelay(Keyboard *, int);
+}
+
+/* The keyboard's cancel (MAKERMATIC_CB_NAME_CANCEL): after 8 frames the
+ * slot screen comes back (MAKERMATIC_CB_NAME_CANCELLED); greys out the
+ * keyboard's OK and random buttons, shows the chosen slot's label again
+ * and sets the bottom buttons back. */
+extern "C" void CancelMakerName(MakerMatic *scene) {
+  StartMotionDelay(&scene->keyboard, 8);
+  MAKERMATIC_SET_CALLBACK(scene->keyboard.list.done, MAKERMATIC_CB_NAME_CANCELLED);
+  SetMotionReverse((MakerMaticSprite *)&scene->keyboard.okButton, 0);
+  SetMotionReverse((MakerMaticSprite *)&scene->keyboard.randomButton, 0);
+  MAKERMATIC_WIDGET0_ACTIVE_BYTE(scene) &= ~MAKERMATIC_ACTIVE_BIT;
+  switch (gMakerMaticKind) {
+  case MAKERMATIC_KIND_GAME:
+    gMakerMaticLabel = gMakerMaticSlot + MAKERMATIC_LABEL_GAME;
+    break;
+  case MAKERMATIC_KIND_RECORD:
+    gMakerMaticLabel = gMakerMaticSlot + MAKERMATIC_LABEL_RECORD;
+    break;
+  case MAKERMATIC_KIND_COMIC:
+    gMakerMaticLabel = gMakerMaticSlot + MAKERMATIC_LABEL_COMIC;
+    break;
+  }
+  SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_IMPORT], 1);
+  SetMotionReverse(&scene->slotButtons[MAKERMATIC_SLOT_LABEL], 0);
+}

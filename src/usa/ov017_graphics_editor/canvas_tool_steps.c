@@ -1,0 +1,157 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
+void SetControlVisibility(GraphicsWidget *, s32);
+void DrawEditorGlyphWithSprite(GraphicsEditor *, s32);
+void ApplyGraphicsSelection(GraphicsEditor *);
+void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
+extern s32 gGraphicsEditFrame; /* frame being edited */
+
+/* The ITCM canvas tool steps: each draws one step into the canvas and
+ * returns nonzero when the operation is complete. */
+s32 StepCanvasBrushLine(GraphicsCanvas *);
+s32 StepCanvasBrushOutline(GraphicsCanvas *);
+s32 StepCanvasPatternLineRow(GraphicsCanvas *);
+s32 StepCanvasLineFillRow(GraphicsCanvas *);
+s32 StepBrushEllipse(GraphicsCanvas *);
+s32 StepInsetBrushEllipse(GraphicsCanvas *);
+s32 StepFilledPatternEllipse(GraphicsCanvas *);
+s32 FloodFillStep(GraphicsCanvas *);
+s32 StepCanvasSpinEffect(GraphicsCanvas *);
+s32 StepCanvasScatterEffect(GraphicsCanvas *);
+s32 UpdateBurstParticleTool(GraphicsCanvas *);
+
+/* The canvas being drawn on: canvas[frame][canvasBuffer]. */
+#define CURRENT_CANVAS(editor) (&(editor)->canvas[gGraphicsEditFrame][(editor)->canvasBuffer])
+
+/* Per-frame updates of a running tool step (toolStep). Each runs one ITCM
+ * step on the current canvas; when it reports done, the selection is
+ * applied, the step is finished and toolStep is cleared. */
+
+void ApplyCanvasToolStep_BrushLine(GraphicsEditor *editor) {
+    if (StepCanvasBrushLine(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with StepCanvasBrushOutline. */
+void ApplyCanvasBrushOutlineStep(GraphicsEditor *editor) {
+    if (StepCanvasBrushOutline(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with StepCanvasPatternLineRow. */
+void ApplyCanvasToolStep_PatternLine(GraphicsEditor *editor) {
+    if (StepCanvasPatternLineRow(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with StepCanvasLineFillRow. */
+void ApplyCanvasToolStep_LineFill(GraphicsEditor *editor) {
+    if (StepCanvasLineFillRow(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with StepBrushEllipse. */
+void ApplyCanvasBrushEllipseStep(GraphicsEditor *editor) {
+    if (StepBrushEllipse(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with StepInsetBrushEllipse. */
+void ApplyCanvasInsetEllipseStep(GraphicsEditor *editor) {
+    if (StepInsetBrushEllipse(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with StepFilledPatternEllipse. */
+void ApplyCanvasFilledEllipseStep(GraphicsEditor *editor) {
+    if (StepFilledPatternEllipse(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with FloodFillStep. */
+void ApplyCanvasFloodFillStep(GraphicsEditor *editor) {
+    if (FloodFillStep(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with StepCanvasSpinEffect. */
+void ApplyCanvasToolStep_ResizeBuffer(GraphicsEditor *editor) {
+    if (StepCanvasSpinEffect(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with StepCanvasScatterEffect. */
+void ApplyCanvasToolStep_FreeBuffer(GraphicsEditor *editor) {
+    if (StepCanvasScatterEffect(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Tool step with UpdateBurstParticleTool. */
+void ApplyCanvasToolStep_BurstParticle(GraphicsEditor *editor) {
+    if (UpdateBurstParticleTool(CURRENT_CANVAS(editor)) == 0) {
+        return;
+    }
+    ApplyGraphicsSelection(editor);
+    FinishGraphicsToolStep_021f4ea4(editor);
+    editor->toolStep = 0;
+}
+
+/* Hides the tool highlight, draws the glyph surface back to sprite VRAM,
+ * and shows widget 6 of toolPanel only for the stamp tool when no stamp
+ * drag (step 2) runs and the chosen stamp is at least 3 tiles wide. */
+void UpdateGraphicsEditorControlVisibility(GraphicsEditor *editor) {
+    s32 visible;
+
+    SetControlVisibility(&editor->toolCursors[TOOL_HIGHLIGHT], 0);
+    DrawEditorGlyphWithSprite(editor, GRAPHICS_SPRITE_VRAM);
+    if ((editor->toolGroup.selected == GRAPHICS_TOOL_STAMP) && (editor->toolStep != 2) && ((u32) editor->stampImage.widthTiles >= 3U)) {
+        visible = 1;
+    } else {
+        visible = 0;
+    }
+    SetControlVisibility(&editor->toolPanel[6], visible);
+}

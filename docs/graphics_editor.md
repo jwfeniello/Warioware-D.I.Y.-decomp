@@ -447,8 +447,8 @@ the this adjustment by 0x70. Paint screen (02202600), entries seen: 5
 `DrawGraphicsEditorHintText`, 132 `FinishAddCelPrompt`, 136
 `CancelFontColorPrompt`, 139 `OpenGraphicsEditorModeSubPanel`.
 
-Object screen (02205524, listed in the static table source
-mw_calls_static_ov017_02202228): entries 106-111 are vtable addresses.
+Object screen (02205524, listed in
+[ov017_graphics_editor/static_tables.cpp](../src/usa/ov017_graphics_editor/static_tables.cpp)): entries 106-111 are vtable addresses.
 
 | Entry | Function | Use |
 | --- | --- | --- |

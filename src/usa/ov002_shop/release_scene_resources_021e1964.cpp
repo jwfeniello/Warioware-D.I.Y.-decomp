@@ -1,0 +1,90 @@
+typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
+/* The virtual functions of the scene's members; slot 9 releases a widget
+ * list's controls, slot 20 clears a case. */
+struct MemberVirtuals {
+  virtual void slot0();
+  virtual void slot1();
+  virtual void slot2();
+  virtual void slot3();
+  virtual void slot4();
+  virtual void slot5();
+  virtual void slot6();
+  virtual void slot7();
+  virtual void slot8();
+  virtual void release();
+  virtual void slot10();
+  virtual void slot11();
+  virtual void slot12();
+  virtual void slot13();
+  virtual void slot14();
+  virtual void slot15();
+  virtual void slot16();
+  virtual void slot17();
+  virtual void slot18();
+  virtual void slot19();
+  virtual void clear();
+};
+extern "C" {
+extern u8 gMessageBank[];
+void DestroySceneWidgetResources(ShopScene *), ReleaseImageBuffer(CanvasSurface *), ReleaseTilemapCells(BgLayer *),
+    FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
+}
+
+extern "C" {
+void FreePalette(PaletteBuffer *), ReleaseShelf(Shelf *);
+}
+
+/* Frees what the scene loaded (SceneInit loads it again; the destructor
+ * calls this first): the canvases, tilemaps and palette, the cases' and
+ * the shelf's and keyboard's buffers, the control's widgets, the three
+ * sprite sets' files and message banks 5 and 6. */
+extern "C" void ReleaseSceneResources_021e1964(ShopScene *scene) {
+  DestroySceneWidgetResources(scene);
+  for (int i = 0; i < SHOP_BOOTHS; i++) {
+    ReleaseImageBuffer(&scene->boothTopImages[i]);
+    ReleaseImageBuffer(&scene->boothImages[i]);
+  }
+  ReleaseImageBuffer(&scene->homeImage);
+  ReleaseImageBuffer(&scene->logoImage);
+  ReleaseImageBuffer(&scene->image2688);
+  for (int i = 0; i < SHOP_BOOTHS; i++)
+    ReleaseTilemapCells(&scene->boothTilemaps[i]);
+  ReleaseTilemapCells(&scene->logoTilemap);
+  ReleaseTilemapCells(&scene->rackTilemap);
+  ReleaseTilemapCells(&scene->windowTilemap);
+  ReleaseTilemapCells(&scene->windowTilemap2);
+  FreePalette(&scene->logoPalette);
+  ((MemberVirtuals *)&scene->itemPanel)->clear();
+  ((MemberVirtuals *)&scene->stagePlate)->clear();
+  ReleaseShelf(&scene->shelf);
+  ReleaseKeyboardSprites(&scene->keyboard);
+  ((MemberVirtuals *)&scene->base.control)->release();
+  if (scene->spriteSets[0].files[0]) {
+    FreeHeapLocked(scene->spriteSets[0].files[0]);
+    scene->spriteSets[0].files[0] = 0;
+  }
+  if (scene->spriteSets[0].files[1]) {
+    FreeHeapLocked(scene->spriteSets[0].files[1]);
+    scene->spriteSets[0].files[1] = 0;
+  }
+  if (scene->spriteSets[1].files[0]) {
+    FreeHeapLocked(scene->spriteSets[1].files[0]);
+    scene->spriteSets[1].files[0] = 0;
+  }
+  if (scene->spriteSets[1].files[1]) {
+    FreeHeapLocked(scene->spriteSets[1].files[1]);
+    scene->spriteSets[1].files[1] = 0;
+  }
+  if (scene->spriteSets[2].files[0]) {
+    FreeHeapLocked(scene->spriteSets[2].files[0]);
+    scene->spriteSets[2].files[0] = 0;
+  }
+  if (scene->spriteSets[2].files[1]) {
+    FreeHeapLocked(scene->spriteSets[2].files[1]);
+    scene->spriteSets[2].files[1] = 0;
+  }
+  FreeMessageBank(gMessageBank, 5);
+  FreeMessageBank(gMessageBank, 6);
+}

@@ -1,0 +1,46 @@
+typedef unsigned int u32;
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
+
+void PlaySoundEffect(void *, int);
+void StopSoundPlayer(void *, int);
+void SwapEditorCoordinates(short *, short *);
+void StartEditorObjectMotionPreview(MicrogameEditor *);
+
+#define SOUND_AREA_MOVED 0x33
+#define SOUND_AREA_DRAWN 0x30
+
+/* Release handler of the stage where an area is drawn: when the touch was
+ * held and an area is placed, orders its corners so that left <= right and
+ * top <= bottom, restarts the motion preview (except in state 22), plays
+ * sound 0x33 after a move or 0x30 after drawing, clears areaMoving and
+ * stops the sound29E0 handle. */
+void FinishEditorRectSelection(MicrogameEditor *editor, EditorControl *stage)
+{
+  /* Bit 6 is CONTROL_HELD, read with shifts (a bit-field read). */
+  if ((((u32) (stage->touchState << 25)) >> 31) != 0 && editor->motionPreview != 0)
+  {
+    if (editor->areaLeft > editor->areaRight)
+    {
+      SwapEditorCoordinates(&editor->areaLeft, &editor->areaRight);
+    }
+    if (editor->areaTop > editor->areaBottom)
+    {
+      SwapEditorCoordinates(&editor->areaTop, &editor->areaBottom);
+    }
+    if (editor->state.current != EDITOR_CONTACT_AREA)
+    {
+      StartEditorObjectMotionPreview(editor);
+    }
+    if (editor->areaMoving != 0)
+    {
+      PlaySoundEffect(editor->soundEffects, SOUND_AREA_MOVED);
+    }
+    else
+    {
+      PlaySoundEffect(editor->soundEffects, SOUND_AREA_DRAWN);
+    }
+    editor->areaMoving = 0;
+    StopSoundPlayer(editor->sound29E0, 0);
+  }
+}

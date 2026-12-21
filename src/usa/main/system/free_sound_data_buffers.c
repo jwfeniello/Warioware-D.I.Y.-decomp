@@ -1,0 +1,41 @@
+#include "wwdiy/system.h"
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+
+/* Declared without its argument: the block's address is already in r0
+ * from the test before the call, as in the retail code. */
+void FreeHeapLocked(void);
+void NNS_SndHeapDestroy(s32 *);
+
+/* Destroys the two extra sound heaps (NNS_SndHeapDestroy, probably
+ * NNS_FndDestroyExpHeap) and frees their blocks. The fields are addressed
+ * by byte offsets as in the matched source; sound->heaps[i] and
+ * sound->blocks[i] compile with other registers. */
+void FreeSoundDataBuffers(SoundSystem *sound)
+{
+  s32 *heap;
+  s32 i;
+  void *base;
+  void *slot;
+  i = 0;
+  do
+  {
+    slot = ((void *) sound + (i * 4)) + 0xD5030;             /* heaps[i] - 4 */
+    heap = *((s32 **) (((u8 *) slot) + 4));
+    if (heap != 0)
+    {
+      NNS_SndHeapDestroy(heap);
+    }
+    base = sound;
+    base = base + (i * 4);
+    *((s32 **) (((u8 *) slot) + 4)) = 0;
+    if ((*((s32 *) (((u8 *) base) + 0xD4000))) != 0)          /* blocks[i] */
+    {
+      FreeHeapLocked();
+      *((s32 *) (((u8 *) base) + 0xD4000)) = 0;
+    }
+    i += 1;
+  }
+  while (i < 2);
+}

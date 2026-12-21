@@ -1,0 +1,33 @@
+typedef unsigned int u32;
+typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
+
+extern int gMakerObject;
+void PlaySoundEffect(void *sound, int effect);
+void SetMotionReverse(void *control, int active);
+void MoveDisplayObjectToObject(void *sprite, void *target, int, int);
+void LoadObjectPreviewFrames(MicrogameMaker *scene);
+void LayoutMakerAnimationPreviews(MicrogameMaker *scene, int object, int);
+void UpdateMakerImportObjectButton(MicrogameMaker *scene);
+
+/* Press handler of the object buttons of the import picker: when another
+ * object is pressed, plays the select sound, moves the cursor to it, makes
+ * it gMakerObject, loads its animation frames and lays out the previews
+ * (021e896c), restarts the name and cost animations and greys out the OK
+ * button if the object does not fit (UpdateMakerImportObjectButton). */
+void SelectMakerImportObject(MicrogameMaker *scene, MakerWidget *object)
+{
+  if (scene->importWidgets[IMPORT_CURSOR].id == object->id) {
+    return;
+  }
+  PlaySoundEffect(scene->sound, MAKER_SOUND_SELECT);
+  scene->importWidgets[IMPORT_CURSOR].id = object->id;
+  MoveDisplayObjectToObject(&scene->importWidgets[IMPORT_CURSOR], object, 8, 4);
+  gMakerObject = (u32)object->id;
+  LoadObjectPreviewFrames(scene);
+  LayoutMakerAnimationPreviews(scene, gMakerObject, 0);
+  SetMotionReverse(&scene->objectNameList, 0);
+  SetMotionReverse(&scene->costList, 0);
+  UpdateMakerImportObjectButton(scene);
+  return;
+}

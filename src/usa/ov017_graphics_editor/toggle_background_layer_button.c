@@ -1,0 +1,47 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
+void DrawSelectionFrame(GraphicsEditor *);
+void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, s32, s32, s32);
+void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, s32, s32);
+void ToggleFrameOverlayButton(GraphicsEditor *, GraphicsWidget *);
+void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *);
+void CopyBackgroundUnderObject(GraphicsEditor *);
+void target_021f311c(GraphicsEditor *); /* ShowEditedImageOnSubScreen */
+void UpdateGraphicsMenuObjects(GraphicsEditor *, s32);
+
+/* Press handler of the background button (frameWidgets[10]): turning the
+ * background on first turns the onion skin off (through its button).
+ * Toggles backgroundShown, draws the background tiles when it is now on,
+ * animates the button and shows the prompt for the new state, then
+ * redraws the canvas view, frame, border and the menu objects. */
+void ToggleBackgroundLayerButton(GraphicsEditor *editor, GraphicsWidget *button) {
+    s32 shown;
+    s32 off;
+
+    if ((editor->backgroundShown == 0) && (editor->onionSkinShown != 0)) {
+        ToggleFrameOverlayButton(editor, &editor->frameWidgets[FRAME_ONION_SKIN_BUTTON]);
+    }
+    if (editor->backgroundShown == 0) {
+        shown = 1;
+    } else {
+        shown = 0;
+    }
+    editor->backgroundShown = shown;
+    if (editor->backgroundShown) {
+        CopyBackgroundUnderObject(editor);
+    }
+    if (editor->backgroundShown == 0) {
+        off = 1;
+    } else {
+        off = 0;
+    }
+    ShowButtonStateAndPlaySound(editor, button, off, 1, 0);
+    ShowTimedButtonHint(editor, button, (s32) editor->backgroundShown, 0);
+    ClampCanvasScrollAndUpdateArrows(editor);
+    DrawSelectionFrame(editor);
+    target_021f311c(editor);
+    UpdateGraphicsMenuObjects(editor, 0);
+}

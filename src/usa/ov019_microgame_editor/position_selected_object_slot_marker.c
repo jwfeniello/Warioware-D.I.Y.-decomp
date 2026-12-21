@@ -1,0 +1,32 @@
+typedef int s32;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
+
+extern EditorCallback gNoCallback;   /* the empty callback */
+extern u8 gSaveManagerHigh[];
+s16 GetEditorToolbarOffset(MicrogameEditor *);
+s32 IsObjectSlotUsed(s32, s32);
+void PlaceDisplayObject(void *, s16, s16);
+void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
+void RefreshObjectAnimationSlotPreviews(MicrogameEditor *);
+
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
+ * The relocation names data_021cad24, so it is addressed from there. */
+#define EDITED_GAME (*(s32 *)((u8 *)gSaveManagerHigh + 0xB2C))
+
+/* When an object is chosen and its slot is in use, places the object info
+ * panel at x 256 and slides it to x 0 over 8 frames, clears its finish
+ * callback and refreshes the art slot previews. */
+void PositionSelectedObjectSlotMarker(MicrogameEditor *editor) {
+    s32 object;
+
+    object = editor->chosenObject;
+    if ((object != -1) && (IsObjectSlotUsed(EDITED_GAME, object) != 0)) {
+        PlaceDisplayObject(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor));
+        MoveDisplayObjectTo(&editor->objectInfoPanel, 0, (s32) GetEditorToolbarOffset(editor), 8U, 4U);
+        editor->objectInfoPanel.onFinish = gNoCallback;
+        RefreshObjectAnimationSlotPreviews(editor);
+    }
+}

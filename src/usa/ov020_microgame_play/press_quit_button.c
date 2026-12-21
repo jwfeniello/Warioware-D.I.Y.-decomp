@@ -1,0 +1,20 @@
+#include "wwdiy/microgame_play.h"
+
+/* Animation StartMotionDelay plays on a pressed button. */
+#define BUTTON_PRESSED_ANIMATION 8U
+
+extern int StartMotionDelay();
+extern int ShowButtonStateAndPlaySound();
+
+/* Step table entries PLAY_STEP_QUIT_BUTTON and PLAY_STEP_PAUSE_QUIT_BUTTON,
+ * the press handler of the quit buttons (scoreButtons[1],
+ * pauseMenuItems[2]): plays the button's press, clears its timer, locks
+ * input, restarts its pressed animation and makes its end run
+ * PLAY_STEP_QUIT. */
+void PressQuitButton(MicrogamePlay *play, PlayWidget *button) {
+    ShowButtonStateAndPlaySound((int) play, button, 0U, 1, 0);
+    button->timer = 0;
+    play->controlFlags |= PLAY_INPUT_LOCKED;
+    StartMotionDelay(button, BUTTON_PRESSED_ANIMATION);
+    PLAY_SET_CALLBACK(button->done, PLAY_STEP_QUIT);
+}

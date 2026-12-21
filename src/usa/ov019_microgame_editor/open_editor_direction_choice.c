@@ -1,0 +1,52 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned short u16;
+typedef short s16;
+typedef unsigned char u8;
+typedef signed char s8;
+#include "wwdiy/microgame_editor.h"
+
+/* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
+extern u8 gSaveManagerHigh[];
+extern s32 gMessageBank;
+u8 *GetMessageString(s32 *bank, s32 id);
+u32 ReadRuleBits(const void *bits, s32 start, s32 width);
+u32 ClampRuleValue(u32, u32, u32);
+void PlaceDisplayObjectAt(EditorControl *, EditorControl *);
+void SetDisplaySpriteStartArt(EditorSprite *, s32 game, s32 object);
+void DrawPromptTextLayer(MicrogameEditor *, u8 *image, s32 text);
+void RestoreEditorBackgroundLayers(void *);
+void ShowEditorQuestionButtons(MicrogameEditor *);
+void ShowSlidingEditorControl_022032e4(void *, EditorPanel *, s32 reverse, int horizontal);
+void ShowRulePreviewPage(MicrogameEditor *);
+
+#define EDITED_GAME (*(s32 *)(gSaveManagerHigh + 0xb2c))
+/* The direction of a move action (bit start, width): 0-7. */
+#define ACTION_DIRECTION 58, 4
+#define DIRECTION_CURSOR directionButtons[10]
+#define DIRECTION_TITLE 0x140067
+
+/* Opens the direction choice (directionPanel). `angle` starts at 0 for a
+ * new rule or changed action unless `refresh` is set; otherwise it is
+ * action bits 58-61 (0-7). Slides the panel in, shows the selected object
+ * on sprite1F860, puts the direction cursor on the button of `angle`,
+ * activates the preview panel and draws the title prompt 0x140067 on
+ * images[1]. */
+void OpenEditorDirectionChoice(MicrogameEditor *editor, s32 refresh) {
+    if (refresh == 0) {
+        if ((editor->newRule == 0) && (editor->actionChanged == 0)) {
+            goto read_from_action;
+        }
+        editor->angle = 0;
+    } else {
+read_from_action:
+        editor->angle = ClampRuleValue(ReadRuleBits(&editor->editingRule.actions[editor->actionIndex], ACTION_DIRECTION), 0U, 7U);
+    }
+    ShowSlidingEditorControl_022032e4(editor, &editor->directionPanel, refresh, 1);
+    SetDisplaySpriteStartArt(&editor->sprite1F860, EDITED_GAME, (s32) editor->object);
+    PlaceDisplayObjectAt(&editor->DIRECTION_CURSOR, &editor->directionButtons[editor->angle]);
+    ShowRulePreviewPage(editor);
+    DrawPromptTextLayer(editor, editor->images[1], (s32) GetMessageString(&gMessageBank, DIRECTION_TITLE));
+    ShowEditorQuestionButtons(editor);
+    RestoreEditorBackgroundLayers(editor);
+}

@@ -1,0 +1,9 @@
+
+/* ov020's sessionIntroDone (scene vtable slot 75): true from 240 ticks
+ * (20.12) on. Slot B subclasses override it. */
+int IsSessionIntroDone(void *play, int time) {
+    if (time >= 240 * 0x1000) {
+        return 1;
+    }
+    return 0;
+}

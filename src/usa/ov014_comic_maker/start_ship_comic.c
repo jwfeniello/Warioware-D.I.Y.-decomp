@@ -1,0 +1,21 @@
+#include "wwdiy/comic_home.h"
+typedef int s32;
+typedef unsigned char u8;
+
+/* A callback as two words: the function and the adjustment. */
+typedef struct Callback { s32 function, adjust; } Callback;
+extern int gSound;
+extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
+extern int StopMusic(), StartDisplayFade(), ShowButtonStateAndPlaySound();
+
+/* "Ship it?" answered yes (COMIC_CB_START_SHIP, proposed StartShipComic):
+ * fades out with the menu music, then goes to the ship screen
+ * (COMIC_CB_SHIP). */
+void ov014_021e001c_usa_point_sound(ComicHome *home) {
+    Callback onFaded;
+    StartDisplayFade(&home->fade, COMIC_FADE_OUT, COMIC_FADE_FRAMES, 1, 1);
+    onFaded.function = gComicHomeCallbacks[COMIC_CB_SHIP].function;
+    onFaded.adjust = gComicHomeCallbacks[COMIC_CB_SHIP].adjust - SCENE_CALLBACK_ADJUST;
+    *(Callback *)&home->fade.done = onFaded;
+    StopMusic(&gSound, COMIC_MUSIC_FADE_FRAMES);
+}

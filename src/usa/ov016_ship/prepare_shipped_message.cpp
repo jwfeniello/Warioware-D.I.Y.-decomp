@@ -1,0 +1,33 @@
+#include "wwdiy/ship_screen.h"
+extern "C" {
+extern SceneCallback gShipCallbacks[];
+int GetPaletteIndexForTarget(int);
+void ClearAllBgLayers(BgLayer *);
+void SetControlVisibility(ShipList *, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
+void HideShipLists(ShipScreen *);
+}
+
+/* The colours of gPalettes[index], computed in bytes: indexing the array
+ * makes the build relocate gPalettes + 4 instead of loading `colors` from
+ * the element's address. */
+#define PALETTE_COLORS(index)   (*(unsigned short **)(((index) * (int)sizeof(PaletteBuffer) + (unsigned char *)gPalettes) + 4))
+
+/* SHIP_CB_FINALE_END, the fade's `done` after the truck left: blacks out
+ * the backdrop of both screens' BG palettes, shows only OBJ on the sub
+ * screen and OBJ and BG1 (the prompt) on the main one, hides the conveyor
+ * and the truck, and fades in to the shipped message (SHIP_CB_SHOW_MESSAGE). */
+extern "C" void PrepareShippedMessage(ShipScreen *ship) {
+  int subBg = GetPaletteIndexForTarget(GRAPHICS_SUB_ENGINE | GRAPHICS_BG);
+  PALETTE_COLORS(subBg)[PALETTE_BACKDROP] = 0;
+  int mainBg = GetPaletteIndexForTarget(GRAPHICS_MAIN_ENGINE | GRAPHICS_BG);
+  PALETTE_COLORS(mainBg)[PALETTE_BACKDROP] = 0;
+  ClearAllBgLayers(gBgLayers);
+  gScreens[SCREEN_SUB].layers = SCREEN_LAYER_OBJ;
+  gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_OBJ | 2;
+  HideShipLists(ship);
+  SetControlVisibility(&ship->conveyorList, 0);
+  SetControlVisibility(&ship->truckList, 0);
+  StartDisplayFade(&ship->fade, SCENE_FADE_IN, SHIP_FADE_FRAMES, 1, 1);
+  SHIP_SET_CALLBACK(ship->fade.done, SHIP_CB_SHOW_MESSAGE);
+}

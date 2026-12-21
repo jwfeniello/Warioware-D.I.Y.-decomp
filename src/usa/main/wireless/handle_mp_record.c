@@ -1,0 +1,59 @@
+#include "wwdiy/multiplayer.h"
+
+typedef unsigned int uint;
+extern void SetMpPeer();
+extern void AddChannelEntry();
+extern void MarkChannelEntry();
+extern void QueueMpWindowReplyRecord();
+extern void CancelWindowRecords();
+extern void HandleResendRecord();
+extern void HandleWindowDoneRecord();
+extern void HandleWindowReplyRecord();
+extern void HandleClaimRecord();
+extern void HandleRejectRecord();
+
+/* Acts on a record received from `aid` (decoded by the record receivers).
+ * The callees are declared without prototypes, as in the matched source,
+ * so each argument is passed with the width written here. */
+void HandleMpRecord(MpSRMgr *manager, MpRecord *record, unsigned char aid)
+
+{
+  switch(record->kind) {
+  case MP_RECORD_NONE:
+    break;
+  case MP_RECORD_1:
+    if (manager->field1514 == record->u.bytes[0]) {
+      manager->field1514 = manager->field1514 + 1;
+    }
+    break;
+  case MP_RECORD_2:
+    manager->field151A = 1;
+    break;
+  case MP_RECORD_PEER_STATE:
+    SetMpPeer(manager,(uint)record->u.peer.aid,(unsigned char)record->u.peer.state,record->u.peer.value,0);
+    break;
+  case MP_RECORD_OPEN:
+    AddChannelEntry(manager,aid,record->u.port.port,MP_RECORD_TAG(record));
+    break;
+  case MP_RECORD_CLOSE:
+    MarkChannelEntry(manager,aid,MP_RECORD_TAG(record));
+    break;
+  case MP_RECORD_CLAIM:
+    HandleClaimRecord(manager,aid,MP_RECORD_TAG(record));
+    break;
+  case MP_RECORD_REJECT:
+    HandleRejectRecord(manager,aid,MP_RECORD_TAG(record));
+    break;
+  case MP_RECORD_8:
+    HandleResendRecord(manager,aid,record->u.port.tag,record->u.port.port,record->u.port.packet);
+    break;
+  case MP_RECORD_9:
+    QueueMpWindowReplyRecord(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
+    HandleWindowDoneRecord(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
+    break;
+  case MP_RECORD_10:
+    CancelWindowRecords(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
+    HandleWindowReplyRecord(manager,aid,record->u.window.tag,record->u.window.window,(uint)record->u.window.port);
+  }
+  return;
+}

@@ -1,0 +1,63 @@
+/* GameSpy gt2: handling of received messages. The functions return 0 if the
+ * connection was freed meanwhile. */
+#include "wwdiy/gamespy.h"
+
+int gti2SNDiff(unsigned short a, unsigned short b);
+int gti2SendPong(GTI2Connection *connection, const char *message, int length);
+extern unsigned short gti2UShortFromBuffer(const char *buffer, int position);
+extern int gti2ConnectionCommunicationError(GTI2Connection *connection);
+extern int gti2HandleESN(GTI2Connection *connection, unsigned short expectedSerialNumber);
+int ArrayLength(GSArray *array);
+int gti2ConnectedCallback(GTI2Connection *connection, int result, const char *message,
+                          int length);
+int gti2ReceivedCallback(GTI2Connection *connection, const char *message, int length,
+                         int isReliable);
+int gti2ReceiveFilterCallback(GTI2Connection *connection, int filterIndex,
+                              const char *message, int length, int isReliable);
+
+/* Hands an unreliable message to the first receive filter, or to the app if
+ * there are none. */
+int gti2HandleAppUnreliable(GTI2Connection *connection, const char *message, int length)
+{
+    if (connection->state != GTI2Connected && connection->state != GTI2Closing)
+        return 1;
+    if (ArrayLength(connection->receiveFilters) != 0)
+        return gti2ReceiveFilterCallback(connection, 0, message, length, 0) != 0 ? 1 : 0;
+    if (gti2ReceivedCallback(connection, message, length, 0) != 0)
+        return 1;
+    return 0;
+}
+
+/* The other side accepted: the connection stands. */
+int gti2HandleAccept(GTI2Connection *connection)
+{
+    if (connection->state != GTI2AwaitingAcceptance)
+        return gti2ConnectionCommunicationError(connection) != 0 ? 1 : 0;
+    connection->state = GTI2Connected;
+    if (gti2ConnectedCallback(connection, GT2Success, 0, 0) != 0)
+        return 1;
+    return 0;
+}
+
+/* Sorts the messages that arrived too early by their serial numbers. */
+int gti2IncomingBufferMessageCompare(const GTI2IncomingMessage *a,
+                                     const GTI2IncomingMessage *b)
+{
+    return gti2SNDiff(a->serialNumber, b->serialNumber);
+}
+
+/* An acknowledgement: only the number of the message expected next. */
+int gti2HandleAck(GTI2Connection *connection, const char *message, int length)
+{
+    if (length != 2)
+        return gti2ConnectionCommunicationError(connection) != 0 ? 1 : 0;
+    if (gti2HandleESN(connection, gti2UShortFromBuffer(message, 0)) != 0)
+        return 1;
+    return 0;
+}
+
+/* Sends a ping back as a pong. */
+int gti2HandlePing(GTI2Connection *connection, const char *message, int length)
+{
+    return gti2SendPong(connection, message, length);
+}

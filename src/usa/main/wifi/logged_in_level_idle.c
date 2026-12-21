@@ -1,0 +1,31 @@
+#include "wwdiy/transfer_worker.h"
+
+extern int PollErrorFlags();
+int QueueStateTransition();
+int AreNdAndStorageStopped();
+
+/* Idle action of level 2 (logged in; table 0x020b79b8): after a
+ * disconnecting error (errorState 2 or 4), once AreNdAndStorageStopped allows
+ * it, takes the error flags, queues the move down to level 1 and drops a
+ * session request. */
+void LoggedInLevelIdle(TransferWorker *worker) {
+    int state;
+    int disconnect;
+
+    state = worker->errorState;
+    if (!((state != TRANSFER_ERROR_DISCONNECT) && (state != TRANSFER_ERROR_LOCAL_DISCONNECT))) {
+        disconnect = TRANSFER_ERROR_LOCAL_DISCONNECT;
+    } else {
+        disconnect = TRANSFER_ERROR_NONE;
+    }
+    if (disconnect != TRANSFER_ERROR_LOCAL_DISCONNECT) {
+        return;
+    }
+    if (AreNdAndStorageStopped(worker) == 0) {
+        return;
+    }
+    PollErrorFlags(worker, 1, 0);
+    QueueStateTransition(worker, TRANSFER_LEVEL_INTERNET);
+    worker->sessionRequested = 0;
+    worker->sessionArg = 0;
+}

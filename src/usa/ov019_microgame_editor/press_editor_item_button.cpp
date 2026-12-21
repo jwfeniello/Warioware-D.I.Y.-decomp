@@ -1,0 +1,150 @@
+#include "generated/member_callback.h"
+typedef unsigned char u8;
+typedef int s32;
+#include "wwdiy/microgame_editor.h"
+/* The edited game, read from data_021cad24 + 0xB2C as the retail
+ * relocation does (the same word as CurrentGame, 021cb850). */
+#define EDITED_GAME (*(void **)((u8 *)&gSaveManagerHigh + 0xB2C))
+extern "C" {
+/* The empty callback and the editor's member callbacks. */
+extern MemberCallbackRecord gNoCallback, gMicrogameEditorCallbacks[];
+int StopSoundPlayer(void *, int);
+int FillTilemapRange(void *, int);
+int SetControlVisibility(void *, int);
+int SetMotionReverse(void *, int);
+int PlayMotionWithCallback(void *, int, MemberCallbackRecord);
+int MoveDisplayObjectTo(void *, int, int, int, int);
+int SetEntryAnimation(void *, int, int);
+int IsObjectRuleSlotUsed(void *, int, int);
+int ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int);
+int ReturnMessageBar(MicrogameEditor *);
+int ResetEditorIdleTimer(MicrogameEditor *);
+extern int gBgLayers;   /* main-screen tile layers */
+extern int target_021a0b0c;
+extern int gSaveManagerHigh;
+int InvalidateEditorListItems(MicrogameEditor *);
+int SetupSuspendPanelSlide(MicrogameEditor *, EditorPanel *);
+int SlideEditorControl_02202ecc(...);
+int GetEditorToolbarOffset(MicrogameEditor *);
+int PositionEditorPanel_0220421c(MicrogameEditor *, MemberCallbackRecord);
+int PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
+int SetEditorBgMode1(MicrogameEditor *);
+int SetEditorBlendMode1(MicrogameEditor *);
+}
+/* Callback `i` of the table as a member of the scene control at 0x38:
+ * the this adjustment is stored doubled, so 2 x 0x38 = 112. */
+static inline MemberCallbackRecord adjustedCallback(int i) {
+  MemberCallbackRecord c = gMicrogameEditorCallbacks[i];
+  c.encodedThisAdjustment -= 112;
+  return c;
+}
+
+/* The close button of the current view: animates it, starts a panel
+ * transition (CONTROL_BUSY on the scene control) and stops sound29E0.
+ * In the object view (EDITOR_TOP) it slides firstTabPanel to (0, 0) with
+ * callback 130 for its arrival, slides previewPanel off the bottom (y 192),
+ * deactivates most
+ * toolbar controls (2 only when the chosen object exists, 8 only when it
+ * does not), panels 55E8 and 63B0, hides firstTabPanel, objectPanel and
+ * toolbar controls 26 and 27, and clears both main-screen tile layers. In
+ * the rule list (EDITOR_OBJECT_RULE, EDITOR_WIN_GROUP) it slides rulePanel
+ * away (SetupSuspendPanelSlide), objectInfoPanel off the right edge and
+ * previewPanel to y 147, and deactivates toolbar controls 19-22, 2 and (for win
+ * groups or a rule other than 0) 3. In the rule items (EDITOR_RULE_ITEM,
+ * EDITOR_WIN_CONDITION) it saves the list scroll, slides ruleItemPanel
+ * and objectInfoPanel away, deactivates sceneControlC84 and toolbar
+ * controls 19-22, and marks the list items for redrawing. Always resets
+ * the idle timer. */
+extern "C" void PressEditorItemButton(MicrogameEditor *editor,
+                                           void *panel) {
+
+  s32 occupied;
+  s32 empty;
+
+  if (IsObjectRuleSlotUsed(EDITED_GAME,
+                      editor->chosenObject,
+                      0) == 0) {
+    empty = 1;
+  } else {
+    empty = 0;
+  }
+  switch (editor->state.current) {
+  case EDITOR_TOP:
+    ShowButtonStateAndPlaySound(editor, panel, 0, 1, 0);
+    editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
+    StopSoundPlayer(editor->sound29E0, 0);
+    MoveDisplayObjectTo(&editor->firstTabPanel, 0, 0, 8, 4);
+    *(MemberCallbackRecord *)&editor->firstTabPanel.onFinish = adjustedCallback(130);
+    PositionEditorPanel_02204278(editor, gNoCallback);
+    SetMotionReverse(&editor->controls2AC8[0], 0);
+    SetMotionReverse(&editor->controls2AC8[1], 0);
+    SetMotionReverse(&editor->controls2AC8[4], 0);
+    SetMotionReverse(&editor->controls2AC8[5], 0);
+    if (empty == 0) {
+      occupied = 1;
+    } else {
+      occupied = 0;
+    }
+    SetMotionReverse(&editor->controls2AC8[2], occupied);
+    SetMotionReverse(&editor->controls2AC8[8], empty);
+    SetMotionReverse(&editor->controls2AC8[13], 0);
+    SetMotionReverse(&editor->controls2AC8[19], 0);
+    SetMotionReverse(&editor->controls2AC8[20], 0);
+    SetMotionReverse(&editor->controls2AC8[21], 0);
+    SetMotionReverse(&editor->controls2AC8[22], 0);
+    SetMotionReverse(&editor->controls2AC8[23], 0);
+    SetMotionReverse(&editor->controls2AC8[24], 0);
+    SetMotionReverse(&editor->controls2AC8[25], 0);
+    SetMotionReverse(&editor->panel55E8, 0);
+    SetMotionReverse(&editor->panel63B0, 0);
+    SetEntryAnimation(&editor->controls2AC8[2], 0, 0);
+    ReturnMessageBar(editor);
+    SetControlVisibility(&editor->firstTabPanel, 0);
+    SetControlVisibility(&editor->objectPanel, 0);
+    SetControlVisibility(&editor->controls2AC8[26], 0);
+    SetControlVisibility(&editor->controls2AC8[27], 0);
+    FillTilemapRange(&gBgLayers, 0);
+    FillTilemapRange(&target_021a0b0c, 0);
+    break;
+  case EDITOR_WIN_GROUP:
+  case EDITOR_OBJECT_RULE:
+    ShowButtonStateAndPlaySound(editor, panel, 0, 1, 0);
+    editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
+    StopSoundPlayer(editor->sound29E0, 0);
+    SetEditorBgMode1(editor);
+    SetupSuspendPanelSlide(editor, &editor->rulePanel);
+    MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
+    PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
+    PositionEditorPanel_0220421c(editor, gNoCallback);
+    ReturnMessageBar(editor);
+    SetMotionReverse(&editor->controls2AC8[19], 0);
+    SetMotionReverse(&editor->controls2AC8[20], 0);
+    SetMotionReverse(&editor->controls2AC8[21], 0);
+    SetMotionReverse(&editor->controls2AC8[22], 0);
+    SetMotionReverse(&editor->controls2AC8[2], 0);
+    if ((editor->state.current == EDITOR_WIN_GROUP) ||
+        (editor->rule != 0)) {
+      SetMotionReverse(&editor->controls2AC8[3], 0);
+    }
+    break;
+  case EDITOR_WIN_CONDITION:
+  case EDITOR_RULE_ITEM:
+    ShowButtonStateAndPlaySound(editor, panel, 0, 1, 0);
+    editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
+    StopSoundPlayer(editor->sound29E0, 0);
+    editor->savedListScroll = (s32)editor->listScroll;
+    SetEditorBlendMode1(editor);
+    SlideEditorControl_02202ecc(editor, &editor->ruleItemPanel);
+    MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
+    PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
+    SetMotionReverse(&editor->sceneControlC84, 0);
+    ReturnMessageBar(editor);
+    SetMotionReverse(&editor->controls2AC8[19], 0);
+    SetMotionReverse(&editor->controls2AC8[20], 0);
+    SetMotionReverse(&editor->controls2AC8[21], 0);
+    SetMotionReverse(&editor->controls2AC8[22], 0);
+    InvalidateEditorListItems(editor);
+    break;
+  }
+  ResetEditorIdleTimer(editor);
+}

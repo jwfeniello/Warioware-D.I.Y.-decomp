@@ -1,0 +1,32 @@
+typedef unsigned char u8;
+#include "wwdiy/shop.h"
+#include "wwdiy/save.h"
+
+extern SceneCallback gNoCallback;
+extern u8 target_021a4d24[];      /* gSaveRecord2000 (wwdiy/save.h) */
+#define SAVE_STAGE_STATE (target_021a4d24 + 0xA82)   /* SaveRecord.stageState */
+extern SaveManagerHigh gSaveManagerHigh;
+extern SceneCallback gShopSteps[];
+void SetControlVisibility();
+void StartMotionDelay();
+void SetEntryAnimation();
+
+/* Unlocks stage 5 when its announcement ends (done callback of its tile):
+ * sets SaveRecord.stageState[5] to 1 and the save dirty, shows the tile
+ * and its mark, makes the stage available, and lets the text widget run 30
+ * frames more, then CloseUnlockAnnouncement
+ * (SHOP_STEP_FADE_AND_SET_CURSOR_C). */
+void UnlockStage5(ShopScene *scene, ShopControl *control) {
+    control->done = gNoCallback;
+    gSaveManagerHigh.dirty = 1;
+    SAVE_STAGE_STATE[5] = 1;
+    SetEntryAnimation(&scene->stageTiles[5], 1, 0);
+    SetControlVisibility(&scene->stageMarks[5], 1);
+    scene->stageAvailable[5] = 1;
+    StartMotionDelay(&scene->textWidget, 30);
+    {
+        SceneCallback step = gShopSteps[SHOP_STEP_FADE_AND_SET_CURSOR_C];
+        step.adjust -= SCENE_CALLBACK_ADJUST;
+        scene->textWidget.done = step;
+    }
+}

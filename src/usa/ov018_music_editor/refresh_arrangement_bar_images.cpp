@@ -1,0 +1,40 @@
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+extern "C" {
+extern MusicSong *gMusicSong;
+short GetArrangementBarY(ArrangementScene *, int);
+void SetSpriteAnimationIndex(u8 *, short),
+    MoveDisplayObjectTo(MusicWidget *, short, short, int, int),
+    SetArrangementButtonsEnabled(ArrangementScene *, int);
+int DrawPatternThumbnail(ArrangementScene *, MusicPattern *, u8 *, int);
+}
+extern "C" const short gArrangementLayoutX[]; /* layout x, see ArrangementLayout */
+
+#define ANIM_BAR 0x153       /* + slot */
+#define ANIM_BAR_BLANK 0x14F /* when the pattern image cannot be drawn */
+
+/* Redraws the image of every slot bar from its pattern
+ * (DrawPatternThumbnail, after setting animation 0x153 + slot), falling
+ * back to animation 0x14F when drawing fails. Then, if the song has
+ * patterns, moves the end marker after the bar of the last one; outside
+ * ARRANGE_PLAYING it also picks the panel layout (1, or 0 when
+ * pattern_count is 0). */
+extern "C" void RefreshArrangementBarImages(ArrangementScene *scene) {
+  for (int slot = (u8)gMusicSong->pattern_slots - 1; slot >= 0; --slot) {
+    MusicWidget *bar = &scene->widgets[slot + ARRANGE_SLOT_WIDGETS];
+    SetSpriteAnimationIndex(bar->image, (short)(slot + ANIM_BAR));
+    if (!DrawPatternThumbnail(scene, &gMusicSong->patterns[slot], bar->image, 1))
+      SetSpriteAnimationIndex(bar->image, ANIM_BAR_BLANK);
+  }
+  /* The (u8) casts match retail, which reads these song bytes unsigned. */
+  int count = (u8)gMusicSong->pattern_count;
+  if (count) {
+    /* x of the bar of slot count - 1 */
+    short x = gArrangementLayoutX[(count + ARRANGE_SLOT_WIDGETS - 1) * ARRANGE_LAYOUT_SHORTS] + 8;
+    short y = GetArrangementBarY(scene, count - 1); /* the bar's y */
+    MoveDisplayObjectTo(&scene->widgets[ARRANGE_END_MARKER], x, y - 9, 0, 4);
+    if (scene->mode != ARRANGE_PLAYING)
+      SetArrangementButtonsEnabled(scene, 1);
+  } else if (scene->mode != ARRANGE_PLAYING)
+    SetArrangementButtonsEnabled(scene, 0);
+}

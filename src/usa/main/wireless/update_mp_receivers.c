@@ -1,0 +1,35 @@
+#include "wwdiy/multiplayer.h"
+
+void CloseChannelSlotsForOwner(MpSRMgr *manager, MpRecvHandle *receiver);
+void QueueMpResendRecord(MpSRMgr *manager, MpRecvHandle *receiver);
+int TakeMpPacketSkipped(MpRecvHandle *receiver);
+
+/* Once a frame for the receivers: each one that skipped a packet asks its
+ * sender for a resend (an MP_RECORD_8). A registered receiver whose own
+ * AID is in its doneMask (its sender dropped it with an MP_RECORD_REJECT)
+ * is closed instead. */
+void UpdateMpReceivers(MpSRMgr *manager) {
+    int aid;
+    int slot;
+    MpRecvHandle *receiver;
+
+    aid = 0;
+    do {
+        if (TakeMpPacketSkipped(&manager->recordReceivers[aid].recv) != 0) {
+            QueueMpResendRecord(manager, &manager->recordReceivers[aid].recv);
+        }
+        aid += 1;
+    } while (aid < MP_MAX_PEERS);
+    slot = 0;
+    do {
+        receiver = manager->receivers[slot];
+        if (receiver != 0) {
+            if (receiver->base.doneMask & (1 << receiver->aid)) {
+                CloseChannelSlotsForOwner(manager, receiver);
+            } else if (TakeMpPacketSkipped(receiver) != 0) {
+                QueueMpResendRecord(manager, receiver);
+            }
+        }
+        slot += 1;
+    } while (slot < MP_MAX_HANDLES);
+}

@@ -1,0 +1,26 @@
+#include "wwdiy/record_home.h"
+
+void UpdateSavedCreationCopy(void *manager, void *buffer, int unknown);
+void CancelPromptWindow(void);
+void ReleaseSceneResources_021dffd4(void);
+void FadeOutRecordHome(RecordHome *home);
+extern unsigned char target_0219f010[];
+extern int gSaveManager;
+extern int target_021b5d24;
+
+/* Runs when the saving window of "Save?" before quitting is done
+ * (HOME_HANDLER_SAVED_LEAVE): hides the window, fades the screen out to
+ * leave it (FadeOutRecordHome), calls UpdateSavedCreationCopy with
+ * gWorkCreation and clears the busy flag. */
+void RestoreSaveDataAndExit(RecordHome *home) {
+    CancelPromptWindow();
+    FadeOutRecordHome(home);
+    UpdateSavedCreationCopy(&gSaveManager, &target_021b5d24, 1);
+    target_0219f010[HOME_SYSTEM_BUSY] = 0;
+}
+
+/* Calls ReleaseSceneResources_021dffd4; the declaration without the scene
+ * argument is kept, so the argument register passes through unchanged. */
+void CallReleaseSceneResources_021dffd4(void) {
+    ReleaseSceneResources_021dffd4();
+}

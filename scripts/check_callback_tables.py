@@ -9,6 +9,7 @@ from modules import ROOT, modules
 from verify import compile_c, address_functions, resolve_at
 from runtime_calls import bind_runtime
 from src_layout import find, nonmatching
+from src_layout import build_stem, link_source
 
 BASE = 0x02000000
 STACK = 0x03000000
@@ -52,7 +53,7 @@ def main():
     mods = {m.name: m for m in modules("usa")}
     sources = nonmatching("usa", "mw_calls_typed_size_ov*_usa_*_arm.cpp")
     for source in sources:
-        symbol = source.stem.removeprefix("mw_calls_typed_size_").removesuffix("_arm")
+        symbol = build_stem(source).removeprefix("mw_calls_typed_size_").removesuffix("_arm")
         if not symbol.endswith(
             (
                 "InitializeEventTables",

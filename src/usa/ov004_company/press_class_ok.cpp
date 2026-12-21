@@ -1,0 +1,72 @@
+typedef unsigned char u8;
+#include "wwdiy/company.h"
+/* The scene's member functions run on its control (SceneBase.control at
+ * 0x38). The callback table holds them as members of the scene; a
+ * static_cast to a member of the control base lowers the adjustment by
+ * SCENE_CALLBACK_ADJUST, as a stored copy needs. */
+struct Receiver {
+  u8 base[56];
+};
+struct Parent {
+  int entry;
+};
+struct Scene : Receiver, Parent {};
+typedef void (Scene::*Action)();
+typedef void (Parent::*Callback)();
+#define FADE_DONE(s) (*(Callback *)&(s)->fade.done)
+#define CALLBACK(index) static_cast<Callback>(gCompanyCallbacks[index])
+extern "C" {
+extern Action gCompanyCallbacks[];
+extern u8 gCompanyLessonKind, gSaveManager[], gMessageBank[];
+extern u8 gSound[];   /* probably the menu music player */
+extern Callback gNoCallback;
+void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
+void StartDisplayFade(SceneFade *, int, int, int, int);
+void StopMusic(u8 *, int);
+/* Non-zero when the shelf of creations of a kind (SaveKind) is full. */
+int IsShelfFull(u8 *, int);
+int GetMessageString(u8 *, int);
+void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
+                      int openSound, int closeSound, int buttonRise);
+/* Opens a window with one button and the callbacks after it closes. */
+void ShowPromptSingleA(CompanyScene *, Callback, Callback);
+}
+
+/* The class room's OK button (classSprites[18]) for the selected lesson
+ * kind: games fade out to the lessons room (COMPANY_CALLBACK_CLASS_TO_LESSONS);
+ * records and comics start their tutorial (SelectSceneLevelScript),
+ * unless the shelf for that kind is full, which a prompt says. */
+extern "C" void PressClassOk(CompanyScene *s, CompanySprite *button) {
+  ShowButtonStateAndPlaySound(s, button, 0, 1, 0);
+  switch (gCompanyLessonKind) {
+  case COMPANY_LESSON_GAMES:
+    StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+    s->nextRoom = COMPANY_ROOM_LESSONS;
+    FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_CLASS_TO_LESSONS);
+    break;
+  case COMPANY_LESSON_RECORDS:
+    if (IsShelfFull(gSaveManager, COMPANY_LESSON_RECORDS)) {
+      SizePromptToText(s, &s->windowTilemap2,
+                       GetMessageString(gMessageBank, COMPANY_MESSAGE(COMPANY_MSG_RECORDS_FULL)),
+                       COMPANY_PROMPT_ARGS);
+      ShowPromptSingleA(s, gNoCallback, gNoCallback);
+      return;
+    }
+    StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+    StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
+    FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_START_RECORD_LESSON);
+    break;
+  case COMPANY_LESSON_COMICS:
+    if (IsShelfFull(gSaveManager, COMPANY_LESSON_COMICS)) {
+      SizePromptToText(s, &s->windowTilemap2,
+                       GetMessageString(gMessageBank, COMPANY_MESSAGE(COMPANY_MSG_COMICS_FULL)),
+                       COMPANY_PROMPT_ARGS);
+      ShowPromptSingleA(s, gNoCallback, gNoCallback);
+      return;
+    }
+    StartDisplayFade(&s->fade, SCENE_FADE_OUT, COMPANY_FADE_FRAMES, 1, 1);
+    StopMusic(gSound, COMPANY_MUSIC_FADE_FRAMES);
+    FADE_DONE(s) = CALLBACK(COMPANY_CALLBACK_START_COMIC_LESSON);
+    break;
+  }
+}

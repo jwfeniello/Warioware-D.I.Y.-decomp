@@ -1,0 +1,24 @@
+typedef unsigned int u32;
+#include "wwdiy/shop.h"
+
+/* The scene's control's virtual functions; slot 8 is called here. */
+struct ControlVirtuals {
+    virtual void method_0();
+    virtual void method_1();
+    virtual void method_2();
+    virtual void method_3();
+    virtual void method_4();
+    virtual void method_5();
+    virtual void method_6();
+    virtual void method_7();
+    virtual int method_8(...);
+};
+
+/* Vtable slot 9 of the scene: calls virtual slot 8 of its control
+ * (SceneBase.control). */
+extern "C" void DrawSceneControls_021dff70(ShopScene *scene)
+
+{
+  ((ControlVirtuals *)&scene->base.control)->method_8();
+  return;
+}

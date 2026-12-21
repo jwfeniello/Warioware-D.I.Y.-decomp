@@ -1,0 +1,24 @@
+#include "generated/prompt_positions.h"
+#include "wwdiy/record_home.h"
+extern "C" {
+extern u8 gSound[];   /* probably the menu music player */
+extern u8 target_0219f010[];
+extern SceneCallback gRecordHomeHandlers[];
+void StopMusic(u8 *, int);
+void StartDisplayFade(void *, int, int, int, int);
+}
+
+/* The third menu button: fades the music and the screen out, then calls
+ * scene mode 25 (HOME_HANDLER_OPEN_SCENE_25), and clears the busy flag. */
+extern "C" void OnRecordScene25Button(RecordHome *home,
+                                                       RecordHomeSprite *button) {
+  ShowButtonStateAndPlaySound((u8 *)home, (u8 *)button, 0, 1, 0);
+  StopMusic(gSound, HOME_MUSIC_FADE_FRAMES);
+  StartDisplayFade(&home->fade, RECORD_HOME_FADE_OUT, RECORD_HOME_FADE_FRAMES, 1, 1);
+  {
+    SceneCallback callback = gRecordHomeHandlers[HOME_HANDLER_OPEN_SCENE_25];
+    callback.adjust -= SCENE_CALLBACK_ADJUST;
+    home->fade.done = callback;
+  }
+  target_0219f010[HOME_SYSTEM_BUSY] = 0;
+}

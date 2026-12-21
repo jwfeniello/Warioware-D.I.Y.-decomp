@@ -1,0 +1,127 @@
+typedef unsigned char u8;
+#include "wwdiy/microgame_play.h"
+
+extern "C" {
+extern u8 gPlayControlVtable[]; /* the control's vtable */
+void ConstructSceneBase(MicrogamePlay *, u8 *vtables);
+void __cxa_vec_ctor(void *, int count, int size, void (*construct)(void *),
+                            void (*destruct)(void *));
+void ConstructImageBuffer(CanvasSurface *), ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *),
+    ConstructSoundPlayer(void *), ConstructPalette(void *), ConstructTilemap(void *),
+    ConstructDisplayContainerB(void *), ConstructSpriteB(void *), ConstructDisplayFade(SceneFade *),
+    DestructSprite(void *), ConstructMicrogameDisplay(void *), ConstructShelfMedia(void *),
+    DestructShelfMedia(void *), ConstructPlayLabel(PlayLabel *),
+    ConstructPlayRoundList(PlayRoundList *);
+}
+
+/* thread's `state` (an OSThread's, at + 0x64): 2 is terminated. */
+#define PLAY_THREAD_STATE(play) (*(int *)((play)->thread + 0x64))
+#define THREAD_TERMINATED 2
+
+/* The base-object constructor of the play scene, run by a subclass's
+ * constructor with its table of vtables (DestructMicrogameRuntimeSceneBase is
+ * its counterpart): constructs the base class with the rest of the table,
+ * sets the scene's, the virtual base's (found through vtable[-3]) and the
+ * control's vtables, constructs every member in order and clears the
+ * session state. */
+extern "C" MicrogamePlay *ConstructMicrogamePlayBase(MicrogamePlay *play, u8 *vtables) {
+    ConstructSceneBase(play, vtables + 4);
+    *(int **)play = *(int **)vtables;
+    int *vtable = *(int **)play;
+    *(int *)((u8 *)play + vtable[-3]) = *(int *)(vtables + 28);
+    *(u8 **)play->control = gPlayControlVtable;
+    ConstructImageBuffer(&play->surfaces[0]);
+    ConstructImageBuffer(&play->surfaces[1]);
+    ConstructImageBuffer(&play->surfaces[2]);
+    ConstructImageBuffer(&play->surfaces[3]);
+    ConstructPalette(play->resources[0]);
+    ConstructPalette(play->resources[1]);
+    ConstructPalette(play->resources[2]);
+    ConstructPalette(play->resources[3]);
+    ConstructPalette(play->resources[4]);
+    ConstructPalette(play->resources[5]);
+    ConstructTilemap(play->bgResources[0]);
+    ConstructTilemap(play->bgResources[1]);
+    ConstructTilemap(play->bgResources[2]);
+    ConstructDisplayContainerB(&play->list262C);
+    ConstructDisplayContainerB(&play->stepList);
+    ConstructSpriteB(&play->widget27DC);
+    ConstructSpriteB(&play->countdown);
+    ConstructSpriteB(&play->commandText);
+    ConstructDisplayContainerB(&play->list2C2C);
+    __cxa_vec_ctor(play->widgets2D04, 40, sizeof(PlayWidget), ConstructSpriteB,
+                           DestructSprite);
+    ConstructDisplayContainerB(&play->pauseMenu);
+    __cxa_vec_ctor(play->pauseMenuItems, 3, sizeof(PlayWidget), ConstructSpriteB,
+                           DestructSprite);
+    ConstructDisplayContainerB(&play->gameOverPanel);
+    ConstructDisplayContainerB(&play->scorePanel);
+    __cxa_vec_ctor(play->scoreButtons, 2, sizeof(PlayWidget), ConstructSpriteB,
+                           DestructSprite);
+    ConstructDisplayContainerB(&play->openingList);
+    ConstructSpriteB(&play->openingPictures[0]);
+    ConstructSpriteB(&play->openingPictures[1]);
+    ConstructSpriteB(&play->openingPictures[2]);
+    ConstructSpriteB(&play->openingPictures[3]);
+    ConstructSpriteB(&play->openingPictures[4]);
+    __cxa_vec_ctor(play->cartridges, 48, sizeof(PlayButton), ConstructShelfMedia,
+                           DestructShelfMedia);
+    __cxa_vec_ctor(play->roundButtons, 8, sizeof(PlayButton), ConstructShelfMedia,
+                           DestructShelfMedia);
+    ConstructPlayLabel(&play->labels[0]);
+    ConstructPlayLabel(&play->labels[1]);
+    ConstructPlayLabel(&play->labels[2]);
+    ConstructPlayLabel(&play->labels[3]);
+    ConstructPlayLabel(&play->labels[4]);
+    ConstructPlayLabel(&play->labels[5]);
+    ConstructPlayLabel(&play->labels[6]);
+    ConstructPlayLabel(&play->labels[7]);
+    ConstructPlayLabel(&play->labels[8]);
+    ConstructPlayLabel(&play->labels[9]);
+    ConstructPlayLabel(&play->labels[10]);
+    ConstructPlayLabel(&play->labels[11]);
+    ConstructSpriteB(&play->pauseButton);
+    ConstructDisplayFade(&play->fade);
+    ConstructMicrogameRuntime_01ff9bc0(&play->runtime);
+    ConstructMicrogameDisplay(play->display);
+    ConstructPlayRoundList(&play->rounds);
+    ConstructSoundPlayer(play->effectSounds);
+    ConstructSoundPlayer(play->music);
+    ConstructSoundPlayer(play->music2);
+    /* Word by word, as the retail code does. */
+    play->sprites[0].files[0] = 0;
+    play->sprites[0].files[1] = 0;
+    play->sprites[0].cells = 0;
+    play->sprites[0].animations = 0;
+    play->sprites[1].files[0] = 0;
+    play->sprites[1].files[1] = 0;
+    play->sprites[1].cells = 0;
+    play->sprites[1].animations = 0;
+    play->sprites[2].files[0] = 0;
+    play->sprites[2].files[1] = 0;
+    play->sprites[2].cells = 0;
+    play->sprites[2].animations = 0;
+    play->sprites[3].files[0] = 0;
+    play->sprites[3].files[1] = 0;
+    play->sprites[3].cells = 0;
+    play->sprites[3].animations = 0;
+    play->paused = 0;
+    play->savedLayers[0] = 0;
+    play->savedLayers[1] = 0;
+    play->time = 0;
+    play->previousTime = 0;
+    play->loadTime = 0;
+    play->unknown411F0 = 0;
+    play->lives = 0;
+    play->gamesPlayed = 0;
+    play->level = 0;
+    play->playLength = 0;
+    play->paletteCycleTime = 0;
+    play->newHighScore = 0;
+    play->gamesInLevel = 0;
+    play->roundButtonCount = 0;
+    play->buffer41214 = 0;
+    play->buffer41220 = 0;
+    PLAY_THREAD_STATE(play) = THREAD_TERMINATED;
+    return play;
+}

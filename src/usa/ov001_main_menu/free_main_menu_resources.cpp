@@ -1,0 +1,54 @@
+#include "wwdiy/main_menu.h"
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+
+extern u32 gMessageBank;
+extern "C" void ReleaseImageBuffer(CanvasSurface *);
+/* Declared without parameters and called without arguments: the compiled
+ * code leaves the file block just tested in r0, which it takes. */
+extern "C" void FreeHeapLocked(void);
+extern "C" void ReleaseTilemapCells(MainMenuTilemap *);
+extern "C" void FreeMessageBank(s32 *, s32);
+
+/* The scene's control (SceneBase.control): slot 9 releases the controls
+ * attached to it. */
+struct CallTable9 {
+    virtual int method0();
+    virtual int method1();
+    virtual int method2();
+    virtual int method3();
+    virtual int method4();
+    virtual int method5();
+    virtual int method6();
+    virtual int method7();
+    virtual int method8();
+    virtual int releaseChildren();
+};
+
+/* Frees what the menu's set-up loaded: the controls attached to the scene,
+ * the sign's tilemap, the five pictures and their tilemaps, the prompt
+ * frame's tilemap, the sprite files and the two message banks. */
+extern "C" void FreeMainMenuResources(MainMenu *menu) {
+    s32 option;
+
+    ((CallTable9 *)&menu->base.control)->releaseChildren();
+    ReleaseTilemapCells(&menu->signTilemap);
+    option = 0;
+    do {
+        ReleaseImageBuffer(&menu->pictures[option]);
+        ReleaseTilemapCells(&menu->pictureTilemaps[option]);
+        option += 1;
+    } while (option < MAIN_MENU_OPTIONS);
+    ReleaseTilemapCells(&menu->windowTilemap);
+    if (menu->sprites.files[0] != 0) {
+        FreeHeapLocked();
+        menu->sprites.files[0] = 0;
+    }
+    if (menu->sprites.files[1] != 0) {
+        FreeHeapLocked();
+        menu->sprites.files[1] = 0;
+    }
+    FreeMessageBank((s32 *)&gMessageBank, MAIN_MENU_MESSAGE_BANK);
+    FreeMessageBank((s32 *)&gMessageBank, MAIN_MENU_MESSAGE_BANK_B);
+}

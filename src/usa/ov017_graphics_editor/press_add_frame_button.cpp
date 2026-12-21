@@ -1,0 +1,81 @@
+
+#include "generated/ov017_graphics_tool.h"
+#include "wwdiy/graphics_editor.h"
+
+/* An animation has at most this many frames. */
+#define MAX_FRAMES 4
+
+/* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
+ * hence the casts at their calls. */
+extern "C" {
+extern MemberCallbackRecord gNoCallback; /* the empty callback */
+extern u8 gMessageBank[], *gSaveWriteRecord; /* gSaveWriteRecord: the microgame being edited */
+extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
+unsigned GetObjectFrameTileCount(u8 *, int), GetFreeObjectTileCount(u8 *);
+void CommitCanvasRectFill(GraphicsEditor *),
+    ShowPromptSingleA(GraphicsEditor *, MemberCallbackRecord, MemberCallbackRecord);
+int GetObjectArtFrameCount(u8 *, int, int), GetMessageString(u8 *, int);
+void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int),
+    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+                    int, int, int, int, int, int),
+    ShowPromptChoice2(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord),
+    PrepareEditorPrompt(GraphicsEditor *);
+}
+
+/* Press handler of the add frame button: unless a tool step is still
+ * running, refuses (prompt 1, sound 3) when the animation already has
+ * MAX_FRAMES frames. When one more frame of the object needs more tiles
+ * than are free, plays sound 3 and shows message 0xE0001 with the
+ * callbacks RefreshGraphicsEditorState (entry 64) and SetEnabledTrue (113).
+ * Otherwise animates the button, commits a pending rectangle fill and asks
+ * with message 0xE0000; its actions are FinishAddCelPrompt (132),
+ * CancelAddCelPrompt (30), SetEnabledTrue (111) and
+ * AnimateGraphicsFrameCreation (50). */
+extern "C" void PressAddFrameButton(GraphicsEditor *editor,
+                                                                  GraphicsWidget *control) {
+  if (FinishGraphicsToolStep_021f4ea4((u8 *)editor))
+    return;
+  u8 **context = &gSaveWriteRecord;
+  if (GetObjectArtFrameCount(*context, gGraphicsEditObject, gGraphicsEditAnimation) == MAX_FRAMES) {
+    ShowTimedButtonHint((u8 *)editor, (u8 *)control, 1, 0);
+    PlaySoundEffect(&editor->soundEffects, 3);
+    return;
+  }
+  u8 *game = *context;
+  unsigned frameTiles = GetObjectFrameTileCount(game, gGraphicsEditObject);
+  unsigned freeTiles = GetFreeObjectTileCount(game);
+  int fits = frameTiles <= freeTiles;
+  if (!fits) {
+    PlaySoundEffect(&editor->soundEffects, 3);
+    SetPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, &editor->tilemaps[9],
+                    GetMessageString(gMessageBank, 0xE0001), 512, 0, 1, 2, 11,
+                    12);
+    MemberCallbackRecord refresh, enable;
+    enable = gPaintScreenCallbacks[113];
+    enable.encodedThisAdjustment -= 112;
+    refresh = gPaintScreenCallbacks[64];
+    refresh.encodedThisAdjustment -= 112;
+    ShowPromptSingleA(editor, refresh, enable);
+    PrepareEditorPrompt(editor);
+    return;
+  }
+  ShowButtonStateAndPlaySound((u8 *)editor, (u8 *)control, 0, 1, 0);
+  ShowButtonHint(editor, control, 0);
+  CommitCanvasRectFill(editor);
+  SetPromptLayout(editor, 2, 4, 28, 16, 3, 12, 26, 6, &editor->tilemaps[9],
+                  GetMessageString(gMessageBank, 0xE0000), 512, 0, 1, 2, 11,
+                  12);
+  MemberCallbackRecord prompt24, prompt23, enable, createFrame;
+  createFrame = gPaintScreenCallbacks[50];
+  createFrame.encodedThisAdjustment -= 112;
+  enable = gPaintScreenCallbacks[111];
+  enable.encodedThisAdjustment -= 112;
+  prompt23 = gPaintScreenCallbacks[30];
+  prompt23.encodedThisAdjustment -= 112;
+  prompt24 = gPaintScreenCallbacks[132];
+  prompt24.encodedThisAdjustment -= 112;
+  ShowPromptChoice2(editor, 0, prompt24, prompt23, enable, createFrame, gNoCallback);
+  PrepareEditorPrompt(editor);
+}

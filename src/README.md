@@ -52,15 +52,21 @@ The docs explain each area: [game_menus.md](../docs/game_menus.md),
 [microgame_engine.md](../docs/microgame_engine.md). Shared struct types are
 in [include/wwdiy](../include/wwdiy).
 
-**File names.** `mw_calls_typed_size_ov002_021e1234_usa_UpdateShopFrame_arm.cpp`:
-the module and address of the function, the region, a name, and the CPU
-mode. The words before the module record how the file was first matched
-(`ghidra`, `m2c`, `sweep`, `exact`, ...); they don't matter for reading.
+**File names.** A file is named after the function it holds, or after what
+its functions do when it holds several (`ov012_game_maker/open_maker_part_editor.cpp`,
+`itcm/canvas_vram_copy.c`). European files outside the readability pass are
+named by address (`func_021e3ccc.c`). The compiler and options each file is
+built with, and the address-based link names the verification tools need,
+are kept in [data/sources.tsv](../data/sources.tsv) and
+[data/link_names.tsv](../data/link_names.tsv) (see
+[scripts/src_layout.py](../scripts/src_layout.py)), so the source text only
+uses readable names. Rename or move files with git and then update the
+`source` column of both tables.
 
 **Which files to read.** Every file here is the current version: the build
 uses it. A `_nonmatching` folder holds drafts of functions that don't compile
-to the original code yet. `_older/` keeps superseded versions that no build
-uses.
+to the original code yet.
 
-New matches that tools write to other folders are moved into place with
-`python scripts/src_layout.py tidy`.
+New matches that tools write under their build name (anywhere in `src/`) are
+renamed, moved into place and registered with `python scripts/src_layout.py tidy`;
+`python scripts/src_layout.py check` confirms every file is registered.

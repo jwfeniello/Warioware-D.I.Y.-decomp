@@ -1,0 +1,33 @@
+#include "wwdiy/diy_studio.h"
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
+
+extern s32 gSound;
+extern s32 gStudioCallbacks[];
+void StopMusic(void *, s32);
+void StartDisplayFade(void *, s32, s32, s32, u8);
+void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
+
+/* The back button (STUDIO_CALLBACK_BACK): presses it, resets the menu
+ * sound (0x10), fades the screen out and then ends the scene
+ * (STUDIO_CALLBACK_LEAVE). */
+void PressStudioBack(DiyStudio *studio, s32 button) {
+    s32 outgoing_0;
+
+    outgoing_0 = 0;
+    ShowButtonStateAndPlaySound(studio, (void *) button, 0U, 1, outgoing_0);
+    StopMusic(&gSound, 0x10);
+    outgoing_0 = 1;
+    StartDisplayFade(&studio->fade, SCENE_FADE_OUT, 0x10, 1, (u8) outgoing_0);
+    {
+        struct Point { s32 x, y; } point;
+        point.x = VOLATILE(gStudioCallbacks[STUDIO_CALLBACK_LEAVE * 2]);
+        point.y = VOLATILE(gStudioCallbacks[STUDIO_CALLBACK_LEAVE * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&VOLATILE(studio->fade.done) = point;
+    }
+}

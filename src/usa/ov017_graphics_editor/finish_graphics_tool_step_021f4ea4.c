@@ -1,0 +1,46 @@
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
+extern GraphicsCallback gNoCallback; /* the empty callback */
+extern s32 gGraphicsEditFrame; /* frame being edited */
+void PlaySoundEffect(GraphicsSound *, s32);
+void StopSoundPlayer(GraphicsSound *, s32);
+void SetSpriteAnimationIndex(void *, s16);
+void SetEntryAnimation(GraphicsWidget *, s32, s32);
+void FreeCanvasEffectBuffers(GraphicsCanvas *);
+void ReturnMessageBar(GraphicsEditor *);
+void UpdateUndoButton(GraphicsEditor *);
+
+#define TOOL_ERASER 9 /* tool 9, probably the eraser */
+#define SWEEP_SPRITE 0x6A
+
+/* Ends a running canvas effect (effectRunning): frees the effect buffers
+ * of the current frame's canvas, clears the scene's per-frame callback,
+ * updates the undo button and turns it on, closes the tool 9 panel, resets
+ * buttons[12]-[15] and the sweep sprites, plays sound 6 and stops the tool
+ * and stroke sounds. Returns 1 if an effect was ended, else 0. */
+s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor) {
+    if (editor->effectRunning != 0) {
+        FreeCanvasEffectBuffers(&editor->canvas[gGraphicsEditFrame][editor->canvasBuffer]);
+        editor->effectRunning = 0U;
+        editor->updateCallback = gNoCallback;
+        UpdateUndoButton(editor);
+        editor->buttons[BUTTON_UNDO].active = 1;
+        if (editor->toolGroup.selected == TOOL_ERASER) {
+            ReturnMessageBar(editor);
+        }
+        SetEntryAnimation(&editor->buttons[12], 0, 0);
+        SetEntryAnimation(&editor->buttons[13], 0, 0);
+        SetEntryAnimation(&editor->buttons[14], 0, 0);
+        SetEntryAnimation(&editor->buttons[15], 0, 0);
+        SetSpriteAnimationIndex(editor->sweepWidgets[0].image, SWEEP_SPRITE);
+        SetSpriteAnimationIndex(editor->sweepWidgets[1].image, SWEEP_SPRITE);
+        PlaySoundEffect(&editor->soundEffects, 6);
+        StopSoundPlayer(&editor->toolSound, 0);
+        StopSoundPlayer(&editor->strokeSound, 0);
+        return 1;
+    }
+    return 0;
+}

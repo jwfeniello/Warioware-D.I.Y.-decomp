@@ -1,0 +1,61 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+typedef signed char s8;
+#include "wwdiy/transfer_worker.h"
+
+/* Declared without types as in the matched source. */
+ EndLevelStep();
+ PollErrorFlags();
+ ClearTransferError();
+ UpdateErrorReported();
+s32 StopNdAndStorage();
+s32 DWC_CleanupInetAsync();
+
+/* The step routine of the move from level 1 to level 0 (going offline),
+ * run every update. Polls the error flags; while an error is being
+ * cancelled it waits. Once StopNdAndStorage reports both operations
+ * stopped, it cleans the internet connection up (ov030 0x022162bc,
+ * probably the asynchronous DWC cleanup, returning 1 when finished) and
+ * clears a reported error if a session had been requested; when the
+ * connection is down it ends the move as done and clears the online and
+ * session flags. */
+void DisconnectInternetStep(TransferWorker *worker) {
+    s32 poll;
+    s32 cleanedUp;
+
+    poll = PollErrorFlags(worker, 1, 1);
+    switch (poll) {
+    case 2:
+        return;
+    default: case 3:
+    case 1:
+        if (StopNdAndStorage(worker) == 0) {
+            return;
+        }
+        if (worker->inetStarted != 0) {
+            if (DWC_CleanupInetAsync() == 1) {
+                cleanedUp = 1;
+            } else {
+                cleanedUp = 0;
+            }
+            if (cleanedUp != 0) {
+                worker->inetStarted = 0U;
+                if (worker->sessionRequested != 0) {
+                    if (worker->errorState != TRANSFER_ERROR_NONE) {
+                        ClearTransferError(worker);
+                    }
+                    worker->sessionRequested = 0U;
+                    return;
+                }
+            }
+            return;
+        }
+        EndLevelStep(worker, 0);
+        worker->shutdownRequested = 0;
+        worker->sessionRequested = 0U;
+        worker->sessionArg = 0;
+        UpdateErrorReported(worker);
+        return;
+    }
+}

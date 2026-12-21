@@ -1,0 +1,120 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
+
+extern u8 gSaveManagerHigh[];
+extern s32 gEditLock;   /* edit session; see EDIT_SESSION_LESSON */
+s32 CountRuleActions(s32);
+s32 RuleHasLessonEntries(s32, s32, s32);
+s32 IsLessonAction(s32, s32, s32, s32);
+s32 target_02206288(MicrogameEditor *, s32, s32);   /* IsObjectFollowChainClear itself */
+u32 ReadRuleBits(s32, s32, s32);
+u32 ClampRuleValue(u32, u32, u32);
+void PlaySoundEffect(void *, s32);
+void StopSoundPlayer(void *, s32);
+void InvalidateEditorListItems(MicrogameEditor *);
+void SlidePreviewPanelToMiddle(MicrogameEditor *);
+void SlidePreviewPanelDown(MicrogameEditor *);
+
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
+ * The relocation names data_021cad24, so it is addressed from there. */
+#define EDITED_GAME_WORD (*(s32 *)((u8 *)gSaveManagerHigh + 0xB2C))
+#define EDITED_GAME (*(u8 **)((u8 *)gSaveManagerHigh + 0xB2C))
+/* Game byte checked by the lock tests below; when it is nonzero every rule
+ * part is locked. */
+#define GAME_LOCKED 0xE615
+
+/* Starts the transition back from a panel: marks the scene busy, stops sound
+ * 0x29E0, re-enables the list, runs the short header motion in states 0-2
+ * and the long one otherwise, enables panel 0xECD8 and toolbar control 3,
+ * and plays sound effect 0xE0. */
+void BeginEditorPanelReturnTransition(MicrogameEditor *editor) {
+    s32 state;
+    s32 longMotion;
+
+    state = editor->state.current;
+    longMotion = 1;
+    if (state == EDITOR_TOP) {
+        longMotion = 0;
+    }
+    if (state == EDITOR_OBJECT_RULE) {
+        longMotion = 0;
+    }
+    if (state == EDITOR_LAYER_ORDER) {
+        longMotion = 0;
+    }
+    editor->control.flags = (u8) (editor->control.flags | CONTROL_BUSY);
+    StopSoundPlayer(editor->sound29E0, 0);
+    InvalidateEditorListItems(editor);
+    if (longMotion != 0) {
+        SlidePreviewPanelDown(editor);
+    } else {
+        SlidePreviewPanelToMiddle(editor);
+    }
+    editor->panelECD8.inputFlags = (u8) ((editor->panelECD8.inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
+    editor->controls2AC8[TOOLBAR_VIEW_BACK].inputFlags = (u8) ((editor->controls2AC8[TOOLBAR_VIEW_BACK].inputFlags & ~CONTROL_ENABLED) | CONTROL_ENABLED);
+    PlaySoundEffect(editor->soundEffects, 0xE0);
+}
+
+/* Returns 0 when making `follower` follow `object` would close a loop:
+ * follows the chain of objects through action 1 of rule 0 (bits 4-6 = 1,
+ * probably "attached"; bits 13-16 the object followed) and fails when it reaches
+ * `follower`. An object whose rule 0 has no actions returns 0; one that is
+ * not attached returns 1. Recurses through its own address. */
+s32 IsObjectFollowChainClear(MicrogameEditor *editor, s32 follower, s32 object) {
+    SavedRule *startRule;   /* rule 0 of `object` */
+    u32 followed;
+
+    startRule = &((SavedRules *)(EDITED_GAME_WORD + GAME_RULES))->objects[object].rules[0];
+    if (CountRuleActions((s32) startRule) == 0) {
+        return 0;
+    }
+    if (ClampRuleValue(ReadRuleBits((s32) &startRule->actions[1], 4, 3), 0U, 1U) != 1) {
+        return 1;
+    }
+    followed = ClampRuleValue(ReadRuleBits((s32) &startRule->actions[1], 13, 4), 0U, 14U);
+    if (followed == follower) {
+        return 0;
+    }
+    return target_02206288(editor, follower, (s32) followed);
+}
+
+/* Lock tests: they return 1 when a rule part may not be edited. Edit
+ * session 0 locks nothing and session 1 locks everything; a game with
+ * GAME_LOCKED set is locked; in a lesson a part is locked unless the
+ * lesson's rule bits mark it. */
+
+/* Whether rule `rule` of `object` is locked (RuleHasLessonEntries). */
+s32 IsRuleLocked(MicrogameEditor *editor, s32 object, s32 rule) {
+    if (gEditLock == 0) {
+        return 0;
+    }
+    if (gEditLock == 1) {
+        return 1;
+    }
+    if (EDITED_GAME[GAME_LOCKED] != 0) {
+        return 1;
+    }
+    if ((gEditLock == EDIT_SESSION_LESSON) && (RuleHasLessonEntries((s32) (EDITED_GAME + GAME_RULES), object, rule) == 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Whether action `action` of a rule is locked (IsLessonAction). */
+s32 IsRuleActionLocked(MicrogameEditor *editor, s32 object, s32 rule, s32 action) {
+    if (gEditLock == 0) {
+        return 0;
+    }
+    if (gEditLock == 1) {
+        return 1;
+    }
+    if (EDITED_GAME[GAME_LOCKED] != 0) {
+        return 1;
+    }
+    if ((gEditLock == EDIT_SESSION_LESSON) && (IsLessonAction((s32) (EDITED_GAME + GAME_RULES), object, rule, action) == 0)) {
+        return 1;
+    }
+    return 0;
+}

@@ -6,7 +6,8 @@ compiler) and define themselves under names such as `main_02037ebc_usa_ast`.
 The verification and port tools resolve those link names, so they stay in
 the compiled program.  This script puts the names from the symbol files
 (config/usa/arm9/**/symbols.txt) into the source text instead, and records
-the link name of each in one block at the top of the file:
+the link name of each in data/link_names.tsv (scripts/src_layout.py). The
+build tools see that as a block at the top of the file:
 
     /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
     #define DrawPromptWindowText main_02037ebc_usa_ast
@@ -15,7 +16,9 @@ the link name of each in one block at the top of the file:
 
 The preprocessor turns the names back into link names, so the compiled bytes
 do not change.  Tools that read source text instead of compiling it call
-`link_view()` to get the original text back.
+`link_view(src_layout.link_text(path))` to get the original text back. A file
+a matching tool writes still carries the block itself until
+`src_layout.py tidy` moves it into the table.
 
     python scripts/source_names.py apply [--module ov018] [--dry-run] [paths...]
     python scripts/source_names.py check [paths...]   # link_view round trip
@@ -140,13 +143,15 @@ def apply(text, table):
 
 
 def candidates(paths, module):
+    from src_layout import build_name
     if paths:
         return [Path(p) for p in paths]
     out = []
     for p in sorted((ROOT / "src").rglob("*")):
-        if p.suffix not in (".c", ".cpp") or "_usa_" not in p.name or p.name.startswith("mw_calls_asm_"):
+        name = build_name(p)
+        if p.suffix not in (".c", ".cpp") or "_usa_" not in name or name.startswith("mw_calls_asm_") or "_older" in p.parts:
             continue
-        if module and f"_{module}_" not in p.name:
+        if module and f"_{module}_" not in name:
             continue
         out.append(p)
     return out
@@ -169,17 +174,28 @@ def main():
                 bad += 1
         print(f"{len(files)} files checked, {bad} malformed")
         sys.exit(1 if bad else 0)
+    import src_layout
     table = load_symbols()
+    build, _, links = src_layout._tables()
+    links = {k: list(v) for k, v in links.items()}
     changed = total = 0
     for p in files:
-        raw = p.read_bytes()
-        text = raw.decode("utf-8", errors="surrogateescape").replace("\r\n", "\n")
+        text = src_layout.link_text(p).replace("\r\n", "\n")
         new, n = apply(text, table)
         if n and new != text:
             changed += 1
             total += n
-            if not args.dry_run:
+            if args.dry_run:
+                continue
+            rel = src_layout.relative(p)
+            if rel in build:   # registered: the block goes to data/link_names.tsv
+                body, names = src_layout.strip_block(new)
+                p.write_bytes(body.encode("utf-8", errors="surrogateescape"))
+                links[rel] = names
+            else:
                 p.write_bytes(new.encode("utf-8", errors="surrogateescape"))
+    if changed and not args.dry_run:
+        src_layout.write_tables(build, links)
     print(f"{changed} of {len(files)} files renamed, {total} names")
 
 

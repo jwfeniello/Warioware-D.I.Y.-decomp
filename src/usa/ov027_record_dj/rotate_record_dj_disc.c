@@ -1,0 +1,26 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned long long u64;
+#include "wwdiy/record_dj.h"
+/* The second word of a 64-bit result: r1. */
+#define SECOND_REG(value) ((u32)((u64)(value) >> 32))
+
+s32 UpdateSpriteImageMatrix();
+/* _s32_div_f declared as returning a 64-bit value, to read the remainder
+ * it returns in r1. */
+extern u64 target_020b3f68_pair();
+s32 _s32_div_f();
+
+/* Turns the disc to the playback position: one turn per pattern
+ * ((position % MUSIC_PATTERN_TIME) * 256 / MUSIC_PATTERN_TIME, in 256ths of
+ * a turn), and applies the rotation to its image. */
+void RotateRecordDjDisc(RecordDj *dj) {
+    s32 angle;
+
+    angle = _s32_div_f(SECOND_REG(target_020b3f68_pair(dj->timing.position, MUSIC_PATTERN_TIME)) << 8, MUSIC_PATTERN_TIME);
+    if (angle < 0) {
+        angle += 0x100;
+    }
+    dj->controls[RECORD_DJ_DISC].rotation = (angle << 8);
+    UpdateSpriteImageMatrix(dj->controls[RECORD_DJ_DISC].image);
+}

@@ -50,6 +50,10 @@ def backend_flags(filename):
     return next((flags for name,flags in BACKEND_PROFILES.items() if "_backend_"+name+"_" in filename),[])
 
 def compile_c(source, mode, output,quiet=False):
+    # A source in src/ is compiled under its build name, with its name block
+    # (scripts/src_layout.py); the name selects the compiler and options.
+    from src_layout import build_copy
+    source = build_copy(Path(source))
     if source.name.startswith("mw_"):
         cw = ROOT / "tools/cw/mwccarm"
         language = "c++" if source.suffix == ".cpp" else "c99"
@@ -268,8 +272,11 @@ def compile_catalog(out,include_transfers=True):
     functions = {}
     addressed = {}
     # src/_older holds superseded versions that no build uses.
-    paths = sorted(path for path in (ROOT / "src").rglob("*") if path.suffix in (".c", ".cpp")
-                   and "_older" not in path.relative_to(ROOT / "src").parts)
+    # Each source is compiled as the copy src_layout.build_copy writes under its
+    # build name, so the names below are build names.
+    from src_layout import build_copy
+    paths = [build_copy(path) for path in sorted(path for path in (ROOT / "src").rglob("*") if path.suffix in (".c", ".cpp")
+             and "_older" not in path.relative_to(ROOT / "src").parts)]
     assert len(paths)==len({p.stem for p in paths})
     # Generated CodeWarrior translation units are self-contained. Hash both
     # the build inputs and the resulting ELF before reusing a previous object.

@@ -1,0 +1,27 @@
+#include "wwdiy/display.h"
+
+void SetEntryAnimation(DisplaySpriteControl *sprite, int state, int offset);
+/* The typeinfo objects of CDisplayObject and CSprite (__dynamic_cast). */
+extern int gTypeInfoCDisplayObject;
+extern int gTypeInfoCSprite;
+extern DisplaySpriteControl *__dynamic_cast(DisplayObject *object, int *from, int *to, int hint);
+
+/* A touch callback (receiver, object): when the object is held and is a
+ * CSprite, shows the animation of layout state `id` (SetEntryAnimation
+ * offset 0), probably its normal look; the counterpart of
+ * EnableCastSpriteFlag. */
+void ShowHeldSpriteNormal(void *receiver, DisplayObject *object) {
+    DisplaySpriteControl *sprite;
+
+    if (!object->flags21.held) {
+        return;
+    }
+    sprite = (DisplaySpriteControl *) object;
+    if (object != 0) {
+        sprite = __dynamic_cast(object, &gTypeInfoCDisplayObject, &gTypeInfoCSprite, -1);
+    }
+    if (sprite == 0) {
+        return;
+    }
+    SetEntryAnimation(sprite, object->id, 0);
+}

@@ -1,0 +1,203 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+#include "wwdiy/music.h"
+
+#define F8(p, o) (*(u8 *)((u8 *)(p) + (o)))
+#define FS16(p, o) (*(s16 *)((u8 *)(p) + (o)))
+#define F32(p, o) (*(s32 *)((u8 *)(p) + (o)))
+
+struct Pt {
+    s32 x;
+    s32 y;
+};
+
+extern "C" void *GetMessageString(void *, s32);
+extern "C" void SetPromptLayout(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32,
+                                s32, s32, s32);
+extern "C" void ShowPromptPairAlt(void *, void *, Pt, Pt, Pt, Pt);
+extern "C" void ShowMessageBarText(void *, void *);
+extern "C" void ShowTimedBarText(void *, void *, s32);
+extern "C" void ResetInstrumentPickerSprites(void *);
+extern "C" void UploadDrumPreviewTiles(void *);
+extern "C" void MI_CpuCopy8(void *, void *, s32);
+extern "C" void SetSongTrackInstrument(void *, s32, s32);
+extern "C" void SetSongTrackVolume(void *, s32, s32);
+extern "C" void SetSongTrackPan(void *, s32, s32);
+extern "C" void SetSpriteAnimationIndex(void *, s32);
+extern "C" void SetSpriteAnimationIfChanged(void *, s32);
+extern "C" void SetControlVisibility(void *, s32);
+extern "C" void PlaceDisplayObject(void *, s32, s32);
+extern "C" void MoveDisplayObjectTo(void *, s32, s32, s32, s32);
+extern "C" void SlideHelpTextIn(void *);
+
+extern "C" u8 gMessageBank[];
+extern "C" u8 gArrangementCallbacks[];
+extern "C" MusicSong *gMusicSong;
+extern "C" u8 target_0220ae9e[];
+extern "C" u8 target_0220aea0[];
+extern "C" u8 target_0220b09e[];
+extern "C" u8 target_0220b0a0[];
+extern "C" u8 gSongSettingsLayout[];
+
+/* Track (0-3 melodic, 4 rhythm) whose setting is being changed. */
+#define TRACK F32(scene, 0x209ec)
+/* Which setting: 0 instrument (or drum kit), 1 volume, 2 pan. */
+#define SETTING_KIND F32(scene, 0x209f0)
+
+/* Point from the layout table gArrangementCallbacks, y shifted up by 0x70. */
+#define MKPT(p, off)                                    \
+    do {                                                \
+        (p).x = F32(gArrangementCallbacks, (off));            \
+        (p).y = F32(gArrangementCallbacks, (off) + 4) - 0x70; \
+    } while (0)
+
+/* Sets the flag at 0x1c5d0 and the sprite at 0xddbc: animation 0xb0 placed
+ * at the track's row when the byte at 0x1c5d2 is set, else 0xae. */
+#define TAIL()                                              \
+    do {                                                    \
+        F8(scene, 0x1c5d0) = 1;                             \
+        if (F8(scene, 0x1c5d2) != 0) {                      \
+            SetSpriteAnimationIndex(scene + 0xddbc, 0xb0);  \
+            FS16(scene, 0xdd0a) = TRACK * 0x14 + 0x46;      \
+        } else {                                            \
+            SetSpriteAnimationIndex(scene + 0xddbc, 0xae);  \
+            FS16(scene, 0xdd0a) = 0x6e;                     \
+        }                                                   \
+    } while (0)
+
+/* A track's setting in a pattern of gMusicSong, read as an unsigned byte:
+ * patterns[pattern].instrument/volume/pan[track]. Written byte-wise because
+ * the member form compiles differently. instrument[4] is the drum kit. */
+#define SETTING(pattern, track, offset) \
+    F8((u8 *)gMusicSong + (pattern) * sizeof(MusicPattern) + (track), MUSIC_SONG_PATTERNS_OFFSET + (offset))
+
+/* Copies one setting of the chosen track from every pattern slot to the
+ * scene's table at `dst`, then backs up the whole song to 0x20a64. */
+#define COPYLOOP(dst, field)                                   \
+    do {                                                       \
+        for (i = 0; i < (u8)gMusicSong->pattern_slots; i++)    \
+            F8(scene + i, dst) = SETTING(i, TRACK, field);     \
+        F8(scene, 0x2244b) = 1;                                \
+        MI_CpuCopy8(gMusicSong, scene + 0x20a64, sizeof(MusicSong)); \
+    } while (0)
+
+/* Opens the picker for one setting of a track (TRACK) in the pattern at
+ * the step after 0x1c5f0: instrument or drum kit, volume, or pan
+ * (SETTING_KIND 0, 1, 2). Lays out the selection prompt, shows the current
+ * value, copies that setting from every pattern slot to the scene's table
+ * (0x20a00, 0x20a18 or 0x20a30), backs up the song to 0x20a64, and passes
+ * the value on (SetSongTrackInstrument, SetSongTrackVolume or
+ * SetSongTrackPan). Finally moves the widgets at 0xabec and 0xb114. */
+extern "C" void OpenTrackSettingPicker(u8 *scene)
+{
+    /* pattern holding step 0x1c5f0 + 1 (0x1c5f0 counts steps across the song) */
+    s32 pattern = (F32(scene, 0x1c5f0) + 1) / MUSIC_STEPS;
+    s32 i, v, track, n;
+    void *message;
+    s16 x, y;
+    Pt p0, p1, p2, p3;
+
+    switch (SETTING_KIND) {
+    case 0:
+        track = TRACK;
+        message = GetMessageString(gMessageBank, track == 4 ? 0x160006 : 0x16000a);
+        n = track == 4 ? 6 : 4;
+        SetPromptLayout(scene, 1, 0, 0x1e, 0x15, 7, 1, 0x12, 2, scene + 0x2500, message, 0x220, n, 1, 2, 0xb, 0xc);
+        MKPT(p0, 0x150);
+        MKPT(p1, 0x148);
+        MKPT(p2, 0x2a8);
+        MKPT(p3, 0x2a0);
+        ShowPromptPairAlt(scene, scene + 0x25a8, p0, p1, p2, p3);
+        track = TRACK;
+        v = SETTING(pattern, track, MUSIC_PATTERN_INSTRUMENT_OFFSET);
+        ShowMessageBarText(scene, GetMessageString(gMessageBank, 0x130008 + v + (track == 4 ? 0x30 : 0)));
+        F32(scene, 0xa814) = pattern;
+        F32(scene, 0xa818) = TRACK;
+        F8(scene, 0xa81c) = v;
+        ResetInstrumentPickerSprites(scene + 0x25a8);
+        if (TRACK == 4)
+            UploadDrumPreviewTiles(scene + 0x25a8);
+        COPYLOOP(0x20a00, MUSIC_PATTERN_INSTRUMENT_OFFSET);
+        SetSongTrackInstrument(scene, (u8)TRACK, v);
+        TAIL();
+        if (F8(scene, 0x22459) == 0)
+            SlideHelpTextIn(scene);
+        break;
+    case 1:
+        message = GetMessageString(gMessageBank, 0x16000b);
+        SetPromptLayout(scene, 6, 4, 0x14, 0x10, 8, 6, 0x10, 2, scene + 0x2500, message, 0x220, 0, 1, 2, 0xb, 0xc);
+        MKPT(p0, 0x130);
+        MKPT(p1, 0x128);
+        MKPT(p2, 0x88);
+        MKPT(p3, 0x260);
+        ShowPromptPairAlt(scene, scene + 0x1a3d4, p0, p1, p2, p3);
+        F32(scene, 0x209f8) = SETTING(pattern, TRACK, MUSIC_PATTERN_VOLUME_OFFSET);
+        ShowTimedBarText(scene, GetMessageString(gMessageBank, F32(scene, 0x209f8) + 0x13004e), 0);
+        v = F32(scene, 0x209f8);
+        PlaceDisplayObject(scene + 0x1abdc, FS16(target_0220ae9e, v << 6), FS16(target_0220aea0, v << 6));
+        SetSpriteAnimationIndex(scene + 0x1ae14, (s16)(F32(scene, 0x209f8) + 0x6a));
+        v = F32(scene, 0x209f8);
+        if (v != 0) {
+            SetSpriteAnimationIndex(scene + 0x1af84, (s16)(v + 0x6e));
+            SetControlVisibility(scene + 0x1aebc, 1);
+        } else {
+            SetControlVisibility(scene + 0x1aebc, 0);
+        }
+        COPYLOOP(0x20a18, MUSIC_PATTERN_VOLUME_OFFSET);
+        SetSongTrackVolume(scene, (u8)TRACK, (u8)F32(scene, 0x209f8));
+        TAIL();
+        break;
+    case 2:
+        message = GetMessageString(gMessageBank, 0x160005);
+        SetPromptLayout(scene, 6, 4, 0x14, 0x10, 8, 6, 0x10, 2, scene + 0x2500, message, 0x220, 0, 1, 2, 0xb, 0xc);
+        MKPT(p0, 0x250);
+        MKPT(p1, 0x240);
+        MKPT(p2, 0x228);
+        MKPT(p3, 0x218);
+        ShowPromptPairAlt(scene, scene + 0x1b02c, p0, p1, p2, p3);
+        F32(scene, 0x209fc) = SETTING(pattern, TRACK, MUSIC_PATTERN_PAN_OFFSET);
+        ShowTimedBarText(scene, GetMessageString(gMessageBank, F32(scene, 0x209fc) + 0x130001), 0);
+        v = F32(scene, 0x209fc);
+        PlaceDisplayObject(scene + 0x1b834, FS16(target_0220b09e, v << 6), FS16(target_0220b0a0, v << 6));
+        FS16(scene, 0x1bb28) = FS16(scene + F32(scene, 0x209fc) * 0x170, 0x1b118);
+        v = FS16(scene, 0x1bc54);
+        if (F32(scene, 0x1c5cc) == 1) {
+            switch (v) {
+            case 0x62:
+            case 0x66:
+            case 0x68:
+                SetSpriteAnimationIfChanged(scene + 0x1bbdc, 0x64);
+                break;
+            case 0x63:
+            case 0x67:
+            case 0x69:
+                SetSpriteAnimationIfChanged(scene + 0x1bbdc, 0x65);
+                break;
+            }
+        } else {
+            switch (v) {
+            case 0x64:
+            case 0x66:
+            case 0x68:
+                SetSpriteAnimationIfChanged(scene + 0x1bbdc, 0x62);
+                break;
+            case 0x65:
+            case 0x67:
+            case 0x69:
+                SetSpriteAnimationIfChanged(scene + 0x1bbdc, 0x63);
+                break;
+            }
+        }
+        COPYLOOP(0x20a30, MUSIC_PATTERN_PAN_OFFSET);
+        SetSongTrackPan(scene, (u8)TRACK, (u8)F32(scene, 0x209fc));
+        TAIL();
+        break;
+    }
+    y = FS16(gSongSettingsLayout, 0x44);
+    x = FS16(gSongSettingsLayout, 0x42);
+    MoveDisplayObjectTo(scene + 0xabec, x, y, 8, 4);
+    MoveDisplayObjectTo(scene + 0xb114, x, (s16)(y + 0x20), 8, 4);
+    F8(scene, 0x1c5d1) = 0;
+}

@@ -1,0 +1,56 @@
+#include "wwdiy/title_screen.h"
+typedef int s32;
+
+/* Declared without prototypes, as in the matched code. */
+s32 ConstructTask();
+s32 ClearStepSequence();
+s32 ConstructDisplayObjectB();
+s32 ConstructDisplayContainerB();
+s32 ConstructDisplayFade();
+s32 ConstructSceneBase();
+s32 __cxa_vec_ctor();
+s32 ConstructTitleCaption();
+extern s32 ConstructImageBuffer;
+extern s32 DestructImageBuffer;
+extern s32 ConstructTilemap;
+extern s32 DestructTilemap;
+extern s32 ConstructSpriteB;
+extern s32 DestructSprite;
+/* The vtables: see DestructTitleScene. */
+extern s32 target_021e2a34;
+extern s32 vtable_CTitle_021e3200;
+extern s32 vtable_CTitle;
+extern s32 vtable_CTitle_021e32d0;
+
+/* The title scene's constructor (scene mode 1): builds the scene base and
+ * the members, clears the sequence and the file pointers. */
+void * ConstructTitleScene(TitleScreen *title) {
+    ConstructTask(&title->virtualBaseVtable);
+    ConstructSceneBase(title, &target_021e2a34);
+    *(s32 **)&title->base.vtable = &vtable_CTitle_021e3200;
+    *(s32 **)&title->virtualBaseVtable = &vtable_CTitle_021e32d0;
+    *(s32 **)&title->base.control.vtable = &vtable_CTitle;
+    __cxa_vec_ctor(title->images, TITLE_IMAGES, sizeof(CanvasSurface), &ConstructImageBuffer, &DestructImageBuffer);
+    __cxa_vec_ctor(title->tilemaps, TITLE_TILEMAPS, sizeof(TitleTilemap), &ConstructTilemap, &DestructTilemap);
+    ConstructDisplayContainerB(&title->actorList);
+    __cxa_vec_ctor(title->actors, TITLE_ACTORS, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&title->particleList);
+    __cxa_vec_ctor(title->particles, TITLE_PARTICLES, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayContainerB(&title->logoList);
+    __cxa_vec_ctor(title->logo, 1, sizeof(SceneSprite), &ConstructSpriteB, &DestructSprite);
+    ConstructDisplayObjectB(&title->widget);
+    ConstructDisplayFade(&title->fade);
+    ConstructTitleCaption(&title->captions[0]);
+    ConstructTitleCaption(&title->captions[1]);
+    ClearStepSequence(&title->sequence);
+    title->sprites[0].files[0] = 0;
+    title->sprites[0].files[1] = 0;
+    title->sprites[0].cells = 0;
+    title->sprites[0].animations = 0;
+    title->sprites[1].files[0] = 0;
+    title->sprites[1].files[1] = 0;
+    title->sprites[1].cells = 0;
+    title->sprites[1].animations = 0;
+    title->fontFile = 0;
+    return title;
+}

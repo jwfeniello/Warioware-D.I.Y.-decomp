@@ -20,6 +20,7 @@ from modules import ROOT, modules
 from verify import compile_c, address_functions, resolve_at
 from runtime_calls import bind_runtime
 from src_layout import find, nonmatching
+from src_layout import build_stem, link_source
 
 BASE = 0x1FF0000
 SCENE = 0x2400000
@@ -178,11 +179,11 @@ def check_paths(code, address, visited, jump_tables=None):
 
 
 def check(source, mods):
-    symbol = source.stem.removeprefix("mw_calls_typed_size_").removesuffix("_arm")
+    symbol = build_stem(source).removeprefix("mw_calls_typed_size_").removesuffix("_arm")
     overlay, addr, *_ = symbol.split("_")
     address = int(addr, 16)
     mod = mods[overlay]
-    text = source.read_text()
+    text = link_source(source)
     signature = re.search(
         r'extern "C"\s+([\w *]+?)\s*\b' + symbol + r"\s*\(([^)]*)\)", text
     )

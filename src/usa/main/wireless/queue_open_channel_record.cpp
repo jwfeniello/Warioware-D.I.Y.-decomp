@@ -1,0 +1,26 @@
+#include "wwdiy/multiplayer.h"
+extern "C" {
+void ClearMpRecord(MpSRMgr *, MpRecord *),
+    EnqueueChannelRecord(MpSRMgr *, MpRecord *),
+    /* sets MpRecvHandle.tag */
+    SetMpRecvTag(MpRecvHandle *, unsigned tag);
+}
+
+/* Gives `receiver` the next tag (never 0) and queues an OPEN record with
+ * the tag and the receiver's port to the receiver's peer. */
+extern "C" void QueueOpenChannelRecord(MpSRMgr *manager, MpRecvHandle *receiver) {
+  MpRecord record;
+  ClearMpRecord(manager, &record);
+  record.kind = MP_RECORD_OPEN;
+  record.aid = receiver->aid;
+  if (!manager->nextTag)
+    manager->nextTag = 1;
+  MP_RECORD_TAG(&record) = manager->nextTag;
+  record.u.bytes[4] = receiver->port;   /* the byte at 0x08 */
+  SetMpRecvTag(receiver, manager->nextTag);
+  if (manager->nextTag == ~0u)
+    manager->nextTag = 1;
+  else
+    ++manager->nextTag;
+  EnqueueChannelRecord(manager, &record);
+}

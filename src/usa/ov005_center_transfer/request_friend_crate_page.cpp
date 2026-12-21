@@ -1,0 +1,45 @@
+#include "wwdiy/center.h"
+#define CRATE_RECORD_FIELDS 10
+#define OWNERS_PER_REQUEST 5
+extern "C" {
+extern SceneCallback gCenterSteps[];
+extern CenterWork *gCenterWork;
+extern const char gCenterCrateTable[];         /* "box_us_eu" */
+extern const char *gCenterCrateFields[CRATE_RECORD_FIELDS]; /* all the fields of a crate record */
+extern const int gCenterOwnersPerRequest;            /* OWNERS_PER_REQUEST */
+extern const char target_022082b0[];         /* "" */
+extern const char str_ownerid[];         /* "ownerid" */
+extern u8 ReadFriendCrateRecords[];
+int GetTransferHolder(), Transfer_RequestOperationCEnabled(int, int);
+void Transfer_SetConnectionCommandParams(int, const char *table, const char **fields,
+                                         int fieldCount, CenterSearch *, void *callback,
+                                         CenterScene *);
+}
+/* Not called here, but the object file has it. */
+static int unavailable() { return Transfer_RequestOperationCEnabled(GetTransferHolder(), 1) == 0; }
+
+/* Request step: asks for the crate records of the next five friends
+ * (ReadFriendCrateRecords gets them); after the last ones it goes on with
+ * the headers of the player's shelves. */
+extern "C" void RequestFriendCratePage(CenterScene *scene) {
+    int worker = GetTransferHolder();
+    int first = gCenterWork->crates.requestPage * OWNERS_PER_REQUEST;
+    int remaining = gCenterWork->crates.count - first;
+    int count = *(remaining < OWNERS_PER_REQUEST ? &remaining : &gCenterOwnersPerRequest);
+    if (count > 0) {
+        gCenterWork->search.filter = target_022082b0;
+        gCenterWork->search.sort = str_ownerid;
+        gCenterWork->search.unknown8 = 0;
+        gCenterWork->search.unknownC = 1;
+        gCenterWork->search.unknown10 = 0;
+        gCenterWork->search.unknown14 = 0;
+        gCenterWork->search.ownerIds = gCenterWork->crates.ownerIds + first;
+        gCenterWork->search.ownerCount = count;
+        gCenterWork->search.unknown20 = 0;
+        Transfer_SetConnectionCommandParams(worker, gCenterCrateTable, gCenterCrateFields,
+                                            CRATE_RECORD_FIELDS, &gCenterWork->search,
+                                            ReadFriendCrateRecords, scene);
+        ++gCenterWork->crates.requestPage;
+    } else
+        scene->requestStep = gCenterSteps[CENTER_STEP_COPY_SHELF_HEADERS];
+}

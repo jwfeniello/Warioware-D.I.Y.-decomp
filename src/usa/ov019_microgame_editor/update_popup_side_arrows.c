@@ -1,0 +1,20 @@
+typedef int s32;
+#include "wwdiy/microgame_editor.h"
+
+void SetMotionReverse(void *, s32);
+
+/* Activates one pair of popup arrows and deactivates the other: toolbar
+ * controls 12 and 10 when sprite 0x1F310 is below y 96, else 11 and 9. */
+void UpdatePopupSideArrows(MicrogameEditor *editor) {
+    SetMotionReverse(&editor->controls2AC8[11], 0);
+    SetMotionReverse(&editor->controls2AC8[9], 0);
+    SetMotionReverse(&editor->controls2AC8[12], 0);
+    SetMotionReverse(&editor->controls2AC8[10], 0);
+    if ((s32) editor->positionSprite.y > 0x60) {
+        SetMotionReverse(&editor->controls2AC8[12], 1);
+        SetMotionReverse(&editor->controls2AC8[10], 1);
+        return;
+    }
+    SetMotionReverse(&editor->controls2AC8[11], 1);
+    SetMotionReverse(&editor->controls2AC8[9], 1);
+}

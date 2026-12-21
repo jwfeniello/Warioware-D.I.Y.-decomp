@@ -1,0 +1,21 @@
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern "C" SceneCallback gCenterStepTellWiiProductComes;
+#define kStopWiiShipping gCenterSteps[408]  /* 021e966c */
+#define kTellWiiProductComes gCenterStepTellWiiProductComes  /* 021e9b08 */
+#define kGuardWiiShipShelf gCenterSteps[406]  /* 021e9638 */
+
+/* Ships the product to the Wii: "Transmitting... Please wait.", and a
+ * carrier crosses the top screen. */
+extern "C" void ShipToWii(CenterScene *scene) {
+  StartDelivery(scene, CENTER_ROUTE_WII_OUT, 0, 0);
+  scene->deliveryTimed = 0;
+  WatchLink(scene, 1, 1, kStopWiiShipping);
+  StartLinkStep(scene, kTellWiiProductComes);
+  MenuSprite *carrier = ShowCarriers(scene, CENTER_CARRIER_WII_OUT);
+  ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x48)), carrier, &scene->baseWindow1);
+  SceneCallback onClose = kGuardWiiShipShelf;
+  onClose.adjust -= SCENE_CALLBACK_ADJUST;
+  ShowPromptPlain(scene, carrier, onClose);
+}

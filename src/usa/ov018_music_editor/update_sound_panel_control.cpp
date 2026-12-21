@@ -1,0 +1,33 @@
+#include "generated/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+/* motionFlags bit 0, read as a bitfield as in the matched translation. */
+struct Flag {
+  unsigned char active : 1;
+};
+extern "C" {
+extern MemberCallbackRecord gNoCallback; /* empty callback */
+extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[]; /* RTTI of the widget classes */
+MusicWidget *__dynamic_cast(void *, u8 *, u8 *, int);
+void ToggleSoundSubPanel(NoteEditor *, int);
+int IsAnimationFinished(void *);
+}
+
+/* Per-frame callback5C of a sound panel widget: while bit 0 of its
+ * motionFlags is set and its motion counter has run out, closes the sub
+ * panel (ToggleSoundSubPanel). While the bit is clear, once the motion has
+ * finished, the widget is hidden (bit 7 of flags cleared) and its callback
+ * cleared. */
+extern "C" void UpdateSoundPanelControl(NoteEditor *editor,
+                                        MusicWidget *control) {
+  if (control)
+    control = __dynamic_cast(control, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
+  if ((((Flag *)&control->motionFlags)->active) && ((MusicMotion *)control->motion)->time <= 0)
+    ToggleSoundSubPanel(editor, 0);
+  if (((Flag *)&control->motionFlags)->active)
+    return;
+  if (!IsAnimationFinished(control->motion))
+    return;
+  control->flags &= ~128;
+  *(MemberCallbackRecord *)&control->callback5C = gNoCallback;
+}

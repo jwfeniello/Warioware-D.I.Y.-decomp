@@ -1,0 +1,38 @@
+#include "wwdiy/message_board.h"
+extern "C" {
+void PlaySoundEffect(unsigned char *, int);
+extern unsigned char gTouchInput[];
+unsigned short *GetTouchPosition(unsigned char *);
+void StopSoundEffect(unsigned char *, int);
+}
+
+/* Step of the held scroll bar thumb (BOARD_HANDLER_DRAG): follows the
+ * touch with the thumb's top, within its travel, and sets the list scroll
+ * at once to the same fraction of the list (20.12 fixed point);
+ * PositionBoardScrollBar then places the thumb from the scroll. The drag sound stops
+ * while the scroll position stays the same and starts again when it
+ * changes. */
+extern "C" void UpdateScrollBarDrag(MessageBoard *board) {
+  int touchY = GetTouchPosition(gTouchInput)[1];
+  int y = board->dragStartThumbY + (touchY - board->dragStartY);
+  int top = board->thumbY[0];
+  int bottom = top + board->thumbTravel;
+  if (y < top)
+    y = top;
+  if (y > bottom)
+    y = bottom;
+  int last = board->scrollTarget;
+  int fraction = (y - top) * 4096 / board->thumbTravel;
+  int scroll = fraction * ((board->threadCount - BOARD_PAGE_ROWS) * BOARD_ROW_HEIGHT) / 4096;
+  board->scrollY = scroll;
+  board->scrollTarget = scroll;
+  if (!board->dragResting) {
+    if (last == board->scrollTarget) {
+      StopSoundEffect(board->base.sounds[0], BOARD_SOUND_STOP_REST);
+      board->dragResting = 1;
+    }
+  } else if (last != board->scrollTarget) {
+    PlaySoundEffect(board->base.sounds[0], BOARD_SOUND_DRAG);
+    board->dragResting = 0;
+  }
+}

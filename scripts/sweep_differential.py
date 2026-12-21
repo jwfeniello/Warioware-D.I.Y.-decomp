@@ -20,6 +20,7 @@ from pathlib import Path
 from modules import ROOT, modules
 import differential
 from src_layout import destination, nonmatching
+from src_layout import build_stem
 
 MANIFEST = ROOT / "data/differential_usa.tsv"
 FIELDS = ["module", "address", "size", "source", "cases", "pass", "partial", "skip", "coverage", "fill", "snapshot"]
@@ -36,7 +37,7 @@ def counted():
                 keys.add((row[1], int(row[2], 16)))
     for path in nonmatching("usa"):
         match = re.fullmatch(
-            r"mw_calls_typed_size_(main|itcm|ov\d+)_(\w{8})_usa_\w+_(?:arm|thumb)", path.stem
+            r"mw_calls_typed_size_(main|itcm|ov\d+)_(\w{8})_usa_\w+_(?:arm|thumb)", build_stem(path)
         )
         if match and path.suffix in (".c", ".cpp"):
             keys.add((match[1], int(match[2], 16)))
@@ -162,6 +163,8 @@ def main():
                 else:
                     print("none", job[0], hex(job[1]), job[2], flush=True)
         print(passed, "functions passed", flush=True)
+    import src_layout
+    src_layout.tidy()   # passing drafts get readable names; the manifest follows
 
 
 if __name__ == "__main__":

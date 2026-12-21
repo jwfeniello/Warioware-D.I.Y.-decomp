@@ -1,0 +1,85 @@
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
+#include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
+
+s32 IsRuleConditionLocked();
+s32 IsRuleActionLocked();
+extern u8 gSaveManagerHigh[];
+extern s32 gEditLock;   /* EDIT_SESSION_LESSON while a lesson runs */
+s32 CountRuleConditions();
+s32 CountRuleActions();
+s32 IsLessonConditionOpened();
+
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (the same
+ * address as CurrentGame, data_021cb850). The retail code addresses it from
+ * data_021cad24, so the relocation must name that symbol. */
+#define EDITED_GAME (*(u8 **)((u8 *)gSaveManagerHigh + 0xB2C))
+/* The saved rules of the selected object and rule. */
+#define SELECTED_SAVED_RULE(editor) \
+    (&((SavedRules *)(EDITED_GAME + GAME_RULES))->objects[(editor)->object].rules[(editor)->rule])
+
+/* Scrolls both main-screen layers to (12, 0) and sets words 0x14 and 0x4C
+ * of the layer settings to 2. */
+void SetEditorBlendMode2(void) {
+    gScreens[SCREEN_MAIN].bgScroll[0][0] = 0xC;
+    gScreens[SCREEN_MAIN].bgScroll[0][1] = 0;
+    gScreens[SCREEN_MAIN].bgScroll[3][0] = 0xC;
+    gScreens[SCREEN_MAIN].bgScroll[3][1] = 0;
+    gScreens[SCREEN_MAIN].unknown14 = 2;
+    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x4C) = 2;
+}
+
+/* As SetEditorBlendMode2, setting words 0x14 and 0x4C to 1. */
+void SetEditorBlendMode1(void) {
+    gScreens[SCREEN_MAIN].bgScroll[0][0] = 0xC;
+    gScreens[SCREEN_MAIN].bgScroll[0][1] = 0;
+    gScreens[SCREEN_MAIN].bgScroll[3][0] = 0xC;
+    gScreens[SCREEN_MAIN].bgScroll[3][1] = 0;
+    gScreens[SCREEN_MAIN].unknown14 = 1;
+    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x4C) = 1;
+}
+
+/* Returns 1 when rule item `item` is the first empty action slot of the
+ * selected rule (CountRuleActions counts its actions). */
+s32 IsFirstEmptyActionItem(MicrogameEditor *editor, s32 item) {
+    s32 actions;
+
+    actions = CountRuleActions(SELECTED_SAVED_RULE(editor));
+    if ((actions <= 6) && (item == (actions + EDITOR_FIRST_ACTION_ITEM))) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Returns 1 when rule item `item` is the first empty condition slot of the
+ * selected rule (CountRuleConditions counts its conditions). */
+s32 IsFirstEmptyConditionItem(MicrogameEditor *editor, s32 item) {
+    s32 conditions;
+
+    conditions = CountRuleConditions(SELECTED_SAVED_RULE(editor));
+    if ((conditions < 6) && (item == conditions)) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Returns 1 in a lesson when IsLessonConditionOpened holds for the rules of the
+ * edited game. */
+s32 IsEditorRuleValueTwo(void) {
+    if ((gEditLock == EDIT_SESSION_LESSON) && (IsLessonConditionOpened(EDITED_GAME + GAME_RULES) != 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Lesson check for one rule item: items 0-5 (conditions) go to
+ * IsRuleConditionLocked with the arguments unchanged,
+ * actions to IsRuleActionLocked with the action number. */
+void IsRuleItemLocked(MicrogameEditor *editor, s32 object, s32 rule, s32 item) {
+    if (item < EDITOR_FIRST_ACTION_ITEM) {
+        IsRuleConditionLocked();
+        return;
+    }
+    IsRuleActionLocked(editor, object, rule, item - EDITOR_FIRST_ACTION_ITEM);
+}

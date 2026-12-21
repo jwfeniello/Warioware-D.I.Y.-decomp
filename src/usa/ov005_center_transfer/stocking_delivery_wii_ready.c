@@ -1,0 +1,75 @@
+#include "wwdiy/center_calls.h"
+
+/* The entries of gCenterSteps used here, with the routine's address. */
+extern SceneCallback gCenterStepSendStockingResult;
+#define kSendStockingResult gCenterStepSendStockingResult  /* 021e8130 */
+#define kLeaveExchangeShelf gCenterSteps[459]  /* 021e62a4 */
+#define kWaitForReadySent gCenterSteps2[49]  /* 021e8a5c */
+#define kReadWiiAnswer gCenterSteps2[72]  /* 021e8a9c */
+#define kReceiveWiiSize gCenterSteps2[90]  /* 021e8b84 */
+#define kWaitForWiiHeader gCenterSteps2[98]  /* 021e8bec */
+int IsCommandOutIdle(CenterLink *link);
+void ReturnToExchangeShelf(CenterScene *scene);
+void SaveShelfThen(CenterScene *scene, int kind, SceneCallback done);
+
+/* Steps of the two exchanges, with another DS and with a Wii. */
+
+/* Receiver: the carrier has reached this side; the window closes. */
+void WaitForDelivery(CenterScene *scene) {
+    if (IsDeliveryPastEnd(scene) == 0) {
+        return;
+    }
+    scene->requestStep = gNoCallback;
+}
+
+/* Receiver: the product has its place; saves the shelf ("Saving") and then
+ * tells the sender. */
+void SaveStocking(CenterScene *scene) {
+    scene->root.flags &= ~SCENE_CONTROL_LOCKED;
+    scene->requestStep = gNoCallback;
+    SaveShelfThen(scene, scene->productKind, kSendStockingResult);
+}
+
+/* Receiver: the shelf has faded out after stocking; the exchange goes on. */
+void ReturnAfterStocking(CenterScene *scene) {
+    CloseDelivery(scene);
+    scene->footerCallbacks[CENTER_BUTTON_BACK] = kLeaveExchangeShelf;
+    SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 0);
+    SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 1);
+    ReturnToExchangeShelf(scene);
+}
+
+/* "Awaiting input from Wii.": tells the Wii that this DS wants to receive. */
+void TellWiiReady(CenterScene *scene) {
+    if (IsCommandOutIdle(scene->link) == 0) {
+        return;
+    }
+    SendLinkCommand(scene, CENTER_LINK_RECEIVE_WII);
+    scene->requestStep = kWaitForReadySent;
+}
+
+/* The Wii has it; now its answer. */
+void WaitForReadySent(CenterScene *scene) {
+    if (AreHandlesDoneB(scene, 1, 0, 1) == 0) {
+        return;
+    }
+    scene->requestStep = kReadWiiAnswer;
+}
+
+/* The Wii sends a product: first its kind. */
+void ReceiveWiiKind(CenterScene *scene) {
+    ReceiveFromPartner(scene, 0, &scene->productKind, 4);
+    scene->requestStep = kReceiveWiiSize;
+}
+
+/* Then how many bytes it takes. */
+void ReceiveWiiSize(CenterScene *scene) {
+    if (AreHandlesDoneB(scene, 0, 1, 0) == 0) {
+        return;
+    }
+    if (CheckProductKind(scene) == 0) {
+        return;
+    }
+    ReceiveFromPartner(scene, 0, &scene->productSpace, 4);
+    scene->requestStep = kWaitForWiiHeader;
+}

@@ -1,0 +1,28 @@
+#include "wwdiy/system.h"
+extern "C" {
+extern char gVectorLengthErrorText[];     /* the vector length error message */
+void printf(const char *), abort();
+}
+
+/* The capacity a pointer vector grows to when it needs `extra` more
+ * elements (MSL std::vector growth): the current capacity plus the larger
+ * of `extra` and 60% of (capacity + 1), or 50% once the capacity is a
+ * third of the maximum, and the maximum after that. Aborts when the
+ * result would pass POINTER_VECTOR_MAX. The larger value is picked through
+ * pointers, as the retail code does (std::max on references). */
+extern "C" int GetPointerVectorCapacity(PointerVector *vector, unsigned extra) {
+  unsigned capacity = vector->capacity;
+  if (extra > POINTER_VECTOR_MAX - capacity) {
+    printf(gVectorLengthErrorText);
+    abort();
+  }
+  if (capacity < POINTER_VECTOR_MAX / 3) {
+    unsigned part = 3 * (capacity + 1) / 5;
+    return capacity + *(part < extra ? &extra : &part);
+  }
+  if (capacity < 2 * (POINTER_VECTOR_MAX / 3)) {
+    unsigned part = (capacity + 1) / 2;
+    return capacity + *(extra > part ? &extra : &part);
+  }
+  return POINTER_VECTOR_MAX;
+}

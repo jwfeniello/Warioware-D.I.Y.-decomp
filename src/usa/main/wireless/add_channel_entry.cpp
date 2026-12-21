@@ -1,0 +1,28 @@
+#include "wwdiy/multiplayer.h"
+extern "C" {
+/* queues an MP_RECORD_REJECT record for `tag` to `aid` */
+void QueueMpRejectRecord(MpSRMgr *, unsigned aid, unsigned tag);
+void ClearMpRemotePort(MpSRMgr *, MpRemotePort *);
+}
+
+/* Records a receiver that peer `aid` has opened on `port` with `tag` (an
+ * MP_RECORD_OPEN record), unless it is already listed. When the list is
+ * full the open is answered with a reject record instead. */
+extern "C" void AddChannelEntry(MpSRMgr *manager, unsigned aid, unsigned port, unsigned tag) {
+  if (manager->remotePortCount >= MP_MAX_REMOTE_PORTS) {
+    QueueMpRejectRecord(manager, aid, tag);
+    return;
+  }
+  for (unsigned i = 0; i < manager->remotePortCount; ++i) {
+    MpRemotePort *entry = &manager->remotePorts[i];
+    if (entry->aid == aid && entry->tag == tag && entry->port == port)
+      return;
+  }
+  MpRemotePort *entry = &manager->remotePorts[manager->remotePortCount];
+  ClearMpRemotePort(manager, entry);
+  entry->tag = tag;
+  entry->aid = aid;
+  entry->port = port;
+  entry->ready = 0;
+  ++manager->remotePortCount;
+}

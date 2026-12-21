@@ -1,0 +1,37 @@
+#include "wwdiy/menu_ui.h"
+typedef unsigned int u32;
+
+/* The list's virtual methods up to slot 9, which releases the attached
+ * controls. */
+struct ListMethods {
+    virtual void method_0();
+    virtual void method_1();
+    virtual void method_2();
+    virtual void method_3();
+    virtual void method_4();
+    virtual void method_5();
+    virtual void method_6();
+    virtual void method_7();
+    virtual void method_8();
+    virtual int releaseChildren(...);
+};
+extern "C" void ReleaseImageBuffer(...);
+extern "C" void FreePalette(...);
+extern "C" void ReleaseTilemapCells(...);
+
+/* Release (CCase virtual slot 20): clears `loaded`, frees the palette, the
+ * four images and the two tilemaps, then releases the attached controls. */
+extern "C" void ReleaseCase(CreationCase *box)
+
+{
+  box->loaded = 0;
+  FreePalette(&box->palette);
+  ReleaseImageBuffer(&box->titleImage);
+  ReleaseImageBuffer(&box->image110);
+  ReleaseImageBuffer(&box->image138);
+  ReleaseImageBuffer(&box->chartBackground);
+  ReleaseTilemapCells(&box->tilemap);
+  ReleaseTilemapCells(&box->tilemap19C);
+  ((ListMethods *)(box))->releaseChildren();
+  return;
+}

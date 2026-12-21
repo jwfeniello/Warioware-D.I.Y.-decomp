@@ -1,0 +1,30 @@
+#include "generated/member_callback.h"
+#include "wwdiy/comic_home.h"
+typedef unsigned char u8;
+extern "C" {
+/* Declared volatile: the retail code reloads it where it is read. */
+extern volatile int gComicSelectedPanel;
+extern u8 gComicImporting, gComicImportSource[], gComicWork[],
+    gSaveManagerHigh[], gSound[];
+extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
+void CopyComicPanelFrom(ComicHome *, u8 *, int, int), StartMotionDelay(SceneList *, int),
+    StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(u8 *, int);
+}
+
+/* "Import this panel?" answered yes (COMIC_CB_IMPORT, proposed
+ * ImportComicPanel): copies the panel picked in the other comic into the
+ * chosen panel of the work comic, shows the work comic again and ends the
+ * import; then fades out with the menu music, and when the scene's
+ * control has run its 32 frames redraws the screen (COMIC_CB_SHOW_IMPORTED). */
+extern "C" void ov014_021e0ea8_usa_FinishSceneRecordSwitch(ComicHome *home) {
+  CopyComicPanelFrom(home, gComicImportSource, home->importSprites[COMIC_CURSOR].id, gComicSelectedPanel);
+  *(u8 *volatile *)(gSaveManagerHigh + SAVE_HIGH_WRITE_RECORD) = gComicWork;
+  gComicImporting = 0;
+  home->shownPanel = gComicSelectedPanel;
+  StartMotionDelay(&home->base.control, COMIC_CONTROL_FRAMES_LONG);
+  MemberCallbackRecord action = gComicHomeCallbacks[COMIC_CB_SHOW_IMPORTED];
+  action.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+  *(MemberCallbackRecord *)&home->base.control.done = action;
+  StartDisplayFade(&home->fade, COMIC_FADE_OUT, COMIC_FADE_FRAMES, 1, 1);
+  StopMusic(gSound, COMIC_MUSIC_FADE_FRAMES);
+}

@@ -4,6 +4,7 @@ import csv
 import re
 from modules import modules, ROOT
 from src_layout import find, nonmatching
+from src_layout import build_stem
 
 
 def main():
@@ -17,7 +18,7 @@ def main():
     fuzzy = []
     for path in nonmatching("usa", "*.c*"):
         match = re.fullmatch(
-            r"mw_calls_typed_size_(main|itcm|ov\d+)_(\w{8})_usa_(\w+)_(?:arm|thumb)", path.stem
+            r"mw_calls_typed_size_(main|itcm|ov\d+)_(\w{8})_usa_(\w+)_(?:arm|thumb)", build_stem(path)
         )
         if path.suffix not in (".c", ".cpp"):
             continue

@@ -1,0 +1,23 @@
+#include "wwdiy/staff_roll.h"
+
+void StartMotionDelay(void *, unsigned short);
+void ShowButtonStateAndPlaySound(StaffRoll *, MenuSprite *, unsigned char, int, int);
+
+/* STAFF_STEP_PRESS_CONTINUE, the pause menu's continue button: once,
+ * locks input, plays the press animation and sound, locks the scene's
+ * control and restarts the button's animation; when it ends
+ * STAFF_STEP_RESUME closes the menu. */
+void PressStaffContinue(StaffRoll *scene, MenuSprite *button) {
+    if (scene->inputLocked == 0) {
+        scene->inputLocked = 1;
+        ShowButtonStateAndPlaySound(scene, button, 0U, 1, 0);
+        scene->base.control.flags |= SCENE_CONTROL_LOCKED;
+        StartMotionDelay(button, 8U);
+        {
+            SceneCallback step;
+            step.function = gStaffSteps[STAFF_STEP_RESUME].function;
+            step.adjust = gStaffSteps[STAFF_STEP_RESUME].adjust - SCENE_CALLBACK_ADJUST;
+            button->done = step;
+        }
+    }
+}

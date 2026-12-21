@@ -1,0 +1,95 @@
+#include "wwdiy/microgame_play.h"
+
+/* The control's vtable (ov020 data). */
+#define gPlayControlVtable target_021e7cbc
+
+extern int ** DestructActiveMessage(void *);
+extern int ** DestructDisplayContainer(void *);
+extern int DestructMicrogameRuntime(MicrogameRuntime *);
+extern int DestructSoundPlayer(void *);
+extern int DestructMotion(void *);
+/* DestructSprite again under the plain link name: the array calls
+ * pass target_02012898 while the direct calls use DestructSprite, and
+ * same_code tells the two relocations apart. */
+extern int target_02012898();
+extern int DestructSprite(void *);
+extern int DestructShelfMedia();
+extern unsigned int * DestructImageBuffer(CanvasSurface *);
+extern unsigned int * DestructPalette(void *);
+extern unsigned int * DestructTilemap(void *);
+extern unsigned char * DestructMicrogameDisplay(void *);
+extern unsigned char gSound[];
+extern unsigned char gPlayControlVtable[];
+extern void * DestructSceneBase(void *, void *);
+extern void FreeSoundDataBuffers(void *);
+extern void __cxa_vec_cleanup(void *, int, int, void *);
+extern void ShutdownSceneThread(MicrogamePlay *);
+
+/* The scene's base-object destructor, run by a subclass's destructor with
+ * its table of vtables (`vtables`): takes the scene's vtable and the virtual
+ * base's from that table (the virtual base found through vtable[-3]), sets
+ * the control's, then destroys the members as DestructMicrogameRuntimeScene
+ * does and passes the rest of the table to the base class. */
+void * DestructMicrogameRuntimeSceneBase(MicrogamePlay *play, void **vtables)
+{
+  play->vtable = (void **)vtables[0];
+  *(void **)((unsigned char *)play + PLAY_VIRTUAL_BASE_OFFSET(play)) = vtables[7];
+  *(void **)play->control = gPlayControlVtable;
+  ShutdownSceneThread(play);
+  FreeSoundDataBuffers(gSound);
+  DestructSoundPlayer(play->music2);
+  DestructSoundPlayer(play->music);
+  DestructSoundPlayer(play->effectSounds);
+  DestructMicrogameDisplay(play->display);
+  DestructMicrogameRuntime(&play->runtime);
+  DestructSoundPlayer(play->fade.sound);
+  DestructMotion(play->fade.motion);
+  DestructSprite(&play->pauseButton);
+  DestructActiveMessage(&play->labels[11]);
+  DestructActiveMessage(&play->labels[10]);
+  DestructActiveMessage(&play->labels[9]);
+  DestructActiveMessage(&play->labels[8]);
+  DestructActiveMessage(&play->labels[7]);
+  DestructActiveMessage(&play->labels[6]);
+  DestructActiveMessage(&play->labels[5]);
+  DestructActiveMessage(&play->labels[4]);
+  DestructActiveMessage(&play->labels[3]);
+  DestructActiveMessage(&play->labels[2]);
+  DestructActiveMessage(&play->labels[1]);
+  DestructActiveMessage(&play->labels[0]);
+  __cxa_vec_cleanup(play->roundButtons, 8, PLAY_BUTTON_SIZE, DestructShelfMedia);
+  __cxa_vec_cleanup(play->cartridges, 48, PLAY_BUTTON_SIZE, DestructShelfMedia);
+  DestructSprite(&play->openingPictures[4]);
+  DestructSprite(&play->openingPictures[3]);
+  DestructSprite(&play->openingPictures[2]);
+  DestructSprite(&play->openingPictures[1]);
+  DestructSprite(&play->openingPictures[0]);
+  DestructDisplayContainer(&play->openingList);
+  __cxa_vec_cleanup(play->scoreButtons, 2, PLAY_WIDGET_SIZE, target_02012898);
+  DestructDisplayContainer(&play->scorePanel);
+  DestructDisplayContainer(&play->gameOverPanel);
+  __cxa_vec_cleanup(play->pauseMenuItems, 3, PLAY_WIDGET_SIZE, target_02012898);
+  DestructDisplayContainer(&play->pauseMenu);
+  __cxa_vec_cleanup(play->widgets2D04, 40, PLAY_WIDGET_SIZE, target_02012898);
+  DestructDisplayContainer(&play->list2C2C);
+  DestructSprite(&play->commandText);
+  DestructSprite(&play->countdown);
+  DestructSprite(&play->widget27DC);
+  DestructDisplayContainer(&play->stepList);
+  DestructDisplayContainer(&play->list262C);
+  DestructTilemap(play->bgResources[2]);
+  DestructTilemap(play->bgResources[1]);
+  DestructTilemap(play->bgResources[0]);
+  DestructPalette(play->resources[5]);
+  DestructPalette(play->resources[4]);
+  DestructPalette(play->resources[3]);
+  DestructPalette(play->resources[2]);
+  DestructPalette(play->resources[1]);
+  DestructPalette(play->resources[0]);
+  DestructImageBuffer(&play->surfaces[3]);
+  DestructImageBuffer(&play->surfaces[2]);
+  DestructImageBuffer(&play->surfaces[1]);
+  DestructImageBuffer(&play->surfaces[0]);
+  DestructSceneBase(play, vtables + 1);
+  return play;
+}

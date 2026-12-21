@@ -16,6 +16,7 @@ import capstone
 from modules import modules
 import differential
 from promote_exact import exact_bytes
+from src_layout import build_stem
 
 
 def disassemble(code, address, thumb):
@@ -36,7 +37,7 @@ def disassemble(code, address, thumb):
 def main():
     source = Path(sys.argv[1])
     full = "--full" in sys.argv
-    match = re.fullmatch(r"mw_calls_typed_size_(?:exact_)?(main|itcm|ov\d+)_([0-9a-f]{8})_usa_\w+_(arm|thumb)", source.stem)
+    match = re.fullmatch(r"mw_calls_typed_size_(?:exact_)?(main|itcm|ov\d+)_([0-9a-f]{8})_usa_\w+_(arm|thumb)", build_stem(source))
     if not match:
         raise SystemExit("bad file name")
     module, address, mode = match[1], int(match[2], 16), match[3]

@@ -1,0 +1,34 @@
+#include "wwdiy/center.h"
+void SetCreationHeaderChecksum();
+void SetCreationBodyChecksum();
+void PackCreation();
+extern SceneCallback gCenterSteps[];
+int GetTransferHolder();
+int Transfer_RequestOperationCEnabled();
+int GetSendBuffer();
+
+/* First request step of a challenge entry: sets the game's checksums and
+ * starts packing it into transferBuffer on a thread. */
+void PackChallengeGame(CenterScene *scene) {
+    struct {
+        int size;
+    } frame;
+
+    int game;
+    int unavailable;
+
+    if (Transfer_RequestOperationCEnabled(GetTransferHolder(), 1) == 0) {
+        unavailable = 1;
+    } else {
+        unavailable = 0;
+    }
+    if (unavailable != 0) {
+        return;
+    }
+    game = GetSendBuffer(scene, SAVE_KIND_GAME, 0);
+    SetCreationHeaderChecksum();
+    SetCreationBodyChecksum(game);
+    frame.size = 0;
+    PackCreation(scene, GetSendBuffer(scene, SAVE_KIND_GAME, &frame.size), frame.size);
+    scene->requestStep = gCenterSteps[CENTER_STEP_UPLOAD_CHALLENGE_GAME];
+}

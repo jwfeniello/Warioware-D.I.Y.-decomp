@@ -1,0 +1,53 @@
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/microgame_editor.h"
+
+extern u8 gSaveManagerHigh[];
+extern s32 HasObjectLessonEntries();
+extern s32 IsLessonCondition();
+extern s32 gEditLock;   /* edit session; see EDIT_SESSION_LESSON */
+
+/* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
+ * The relocation names data_021cad24, so it is addressed from there. */
+#define EDITED_GAME (*(u8 **)((u8 *)gSaveManagerHigh + 0xB2C))
+/* Game byte that locks every rule part when nonzero. */
+#define GAME_LOCKED 0xE615
+
+/* Lock tests: they return 1 when a rule part may not be edited. Edit
+ * session 0 locks nothing and session 1 locks everything; a game with
+ * GAME_LOCKED set is locked; in a lesson a part is locked unless the
+ * lesson's rule bits mark it. */
+
+/* Whether the rules of `object` are locked (HasObjectLessonEntries). */
+s32 IsObjectRulesLocked(MicrogameEditor *editor, s32 object) {
+    if (gEditLock == 0) {
+        return 0;
+    }
+    if (gEditLock == 1) {
+        return 1;
+    }
+    if (EDITED_GAME[GAME_LOCKED] != 0) {
+        return 1;
+    }
+    if ((gEditLock == EDIT_SESSION_LESSON) && (HasObjectLessonEntries((s32) (EDITED_GAME + GAME_RULES), object) == 0)) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Whether condition `condition` of a rule is locked (IsLessonCondition). */
+s32 IsRuleConditionLocked(MicrogameEditor *editor, s32 object, s32 rule, s32 condition) {
+    if (gEditLock == 0) {
+        return 0;
+    }
+    if (gEditLock == 1) {
+        return 1;
+    }
+    if (EDITED_GAME[GAME_LOCKED] != 0) {
+        return 1;
+    }
+    if ((gEditLock == EDIT_SESSION_LESSON) && (IsLessonCondition((s32) (EDITED_GAME + GAME_RULES), object, rule, condition) == 0)) {
+        return 1;
+    }
+    return 0;
+}

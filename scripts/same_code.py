@@ -5,7 +5,7 @@ function. This compiles each given source and compares every function's
 code and relocations with the object `scripts/verify.py` left in
 build/matching. Run verify.py afterwards for the full ROM check.
 
-    python scripts/same_code.py src/usa/main/script/mw_calls_..._arm.cpp [...]
+    python scripts/same_code.py src/usa/main/script/run_script_command.cpp [...]
 
 A file with no object there yet (new, renamed or split) is compared with the
 retail code instead: every function whose link name carries an address must
@@ -18,6 +18,7 @@ from pathlib import Path
 
 from modules import ROOT, modules
 from runtime_calls import bind_runtime
+from src_layout import build_name, build_stem
 from verify import address_functions, compile_c, functions_in_object, module_memory, resolve_at
 
 
@@ -29,7 +30,7 @@ def code_of(obj, name):
 
 def retail_differences(source, obj):
     """(functions checked, names that differ from the retail code at their address)."""
-    region = "eur" if "_eur_" in source.name else "usa"
+    region = "eur" if "_eur_" in build_name(source) else "usa"
     parts = {m.name: m for m in modules(region)}
     sizes = {(m.name, a): size for m in parts.values() for _, _, size, a in m.symbols}
     checked, wrong = 0, []
@@ -53,9 +54,10 @@ def main(paths):
     with tempfile.TemporaryDirectory() as tmp:
         for p in map(Path, paths):
             p = p.resolve()
-            old = ROOT / "build/matching" / (p.stem + ".o")
-            new = Path(tmp) / (p.stem + ".o")
-            mode = p.stem.rsplit("_", 1)[-1]
+            stem = build_stem(p)
+            old = ROOT / "build/matching" / (stem + ".o")
+            new = Path(tmp) / (stem + ".o")
+            mode = stem.rsplit("_", 1)[-1]
             try:
                 compile_c(p, mode, new, quiet=True)
             except Exception as e:
@@ -68,7 +70,7 @@ def main(paths):
                 print(f"{p.name}: same as retail ({count} function(s))" if count and not wrong else
                       f"{p.name}: DIFFERENT from retail: {' '.join(wrong) or 'no function found'}")
                 continue
-            before, after = code_of(old, p.name), code_of(new, p.name)
+            before, after = code_of(old, build_name(p)), code_of(new, build_name(p))
             if before == after:
                 print(f"{p.name}: same ({len(after)} function(s))")
             else:

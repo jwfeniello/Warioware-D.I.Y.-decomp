@@ -1,0 +1,28 @@
+#include "generated/prompt_positions.h"
+#include "wwdiy/microgame_maker.h"
+extern "C" {
+extern u8 gMakerCallbacks[];
+void MoveDisplayObjectTo(u8 *, short, int, unsigned short, u8);
+void StartMotionDelay(u8 *, int);
+}
+/* Callback table entry run when the scene's control animation ends
+ * (byte offset 0x1E8). */
+#define CALLBACK_AFTER_CLOSE (61 * 8)
+
+/* Press handler: locks input and plays the scene control's closing
+ * animation, with callback 61 at its end; clears bit 0 of the base's
+ * first widget and moves the art list back to x 0. */
+extern "C" void PressMakerCopyCancelButton(MicrogameMaker *scene,
+                                                       MakerWidget *control) {
+  ShowButtonStateAndPlaySound((u8 *)scene, (u8 *)control, 0, 1, 0);
+  StartMotionDelay((u8 *)&scene->base.control, MAKER_ANIMATION_CLOSE);
+  {
+    MemberCallbackRecord callback =
+        *(MemberCallbackRecord *)(gMakerCallbacks + CALLBACK_AFTER_CLOSE);
+    callback.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
+    *(MemberCallbackRecord *)&scene->base.control.done = callback;
+  }
+  scene->base.control.flags = (scene->base.control.flags | MAKER_LOCKED);
+  MAKER_BASE_WIDGET_FLAGS(scene) = (MAKER_BASE_WIDGET_FLAGS(scene) & ~MAKER_ACTIVE);
+  MoveDisplayObjectTo((u8 *)&scene->artList, 0, 0, 8, 4);
+}

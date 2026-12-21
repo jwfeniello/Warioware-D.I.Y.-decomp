@@ -1,0 +1,45 @@
+#include "wwdiy/factory_settings.h"
+
+int SetSoundOutputMode();
+int SetControlVisibility();
+int MoveDisplayObjectToObject();
+int SetEntryAnimation();
+int SetMessageWindowText();
+extern unsigned char gSound[];   /* the sound manager */
+extern unsigned char gMessageBank[];
+int GetMessageString();
+
+/* Selects sound mode `mode` (0 or 1) on the sound screen: locks and
+ * highlights its sprite and unlocks the other, applies the mode at once
+ * (SetSoundOutputMode), shows its help and moves the cursor
+ * (soundOptions[2]) onto it. The lock bit is written as (selected << 31) >> 24,
+ * the retail shape. */
+void SelectSoundMode(FactoryScene *scene, int mode) {
+    FactorySprite *option;
+    int locked;
+    int highlighted;
+    int i;
+
+    i = 0;
+    do {
+        option = &scene->soundOptions[i];
+        if (mode == i) {
+            locked = 1;
+        } else {
+            locked = 0;
+        }
+        option->flags = (option->flags & ~SCENE_CONTROL_LOCKED) | (((unsigned)locked << 31) >> 24);
+        if (mode == i) {
+            highlighted = 1;
+        } else {
+            highlighted = 0;
+        }
+        SetEntryAnimation(option, 0, highlighted);
+        i += 1;
+    } while (i <= 1);
+    scene->soundMode = mode;
+    SetSoundOutputMode(gSound, mode);
+    SetMessageWindowText(scene->base.messageWindow, GetMessageString(gMessageBank, scene->soundMode + FACTORY_MSG_SOUND_HELP));
+    SetControlVisibility(&scene->soundOptions[2], 1);
+    MoveDisplayObjectToObject(&scene->soundOptions[2], &scene->soundOptions[scene->soundMode], 8, 4);
+}

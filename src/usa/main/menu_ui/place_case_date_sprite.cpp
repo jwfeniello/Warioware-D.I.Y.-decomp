@@ -1,0 +1,14 @@
+#include "wwdiy/menu_ui.h"
+/* x and y of the date per kind, and each date sprite's x offset. */
+extern "C" const short PlaceCaseDateSprite_data_020b806e[], PlaceCaseDateSprite_data_020b808c[], PlaceCaseDateSprite_data_020b80d0[];
+
+/* Places date sprite `item` (caseDateDigits, DrawCaseDate; stored by
+ * SetCaseDateSprite) for the case's kind; nothing for no sprite or
+ * an item out of range. */
+extern "C" void PlaceCaseDateSprite(CreationCase *box, int item, MenuSprite *sprite) {
+  if (!sprite || item < 0 || item >= CASE_DATE_SPRITES)
+    return;
+  int kind = box->kind;
+  sprite->x = PlaceCaseDateSprite_data_020b806e[kind] + PlaceCaseDateSprite_data_020b80d0[item];
+  sprite->y = PlaceCaseDateSprite_data_020b808c[kind];
+}

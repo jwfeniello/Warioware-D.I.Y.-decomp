@@ -1,0 +1,81 @@
+#include "wwdiy/menu_ui.h"
+typedef unsigned int u32;
+typedef unsigned char u8;
+
+typedef unsigned int uint;
+typedef unsigned char byte;
+typedef unsigned short ushort;
+/* The balloon's callback table (data_020c210c): the speakers' ends of
+ * movement ([0], [2] left; [3], [4] right). */
+extern SceneCallback gBalloonCallbacks[];
+extern void PushShownMotionKeyframe();
+extern void ClearMotion();
+extern void SetMotionBob();
+extern void SetMotionOffset();
+extern void SetControlVisibility();
+extern void MoveDisplayObjectTo();
+extern void UploadSpriteFrame();
+
+/* Runs a BalloonSpeakerCommand on the left speaker: hide or show it
+ * (returns 1: done at once), slide it in from x 96 to
+ * BALLOON_SPEAKER_X or back out in BALLOON_SPEAKER_MOVE_FRAMES frames
+ * (`delay` covers the move), pick its frame pair, or start a hop or
+ * keyframes on its motion. Returns 0 for the commands that take time.
+ * The right speaker's version is AnimatePanelGuideSpriteRight. */
+int RunLeftSpeakerCommand(TutorialBalloon *balloon, int command, int unused3, int unused4)
+
+{
+  uint frame;
+  int done;
+
+  done = 0;
+  switch(command) {
+  case BALLOON_SPEAKER_HIDE:
+    SetControlVisibility(&balloon->leftSpeaker,0);
+    done = 1;
+    break;
+  case BALLOON_SPEAKER_SHOW:
+    SetControlVisibility(&balloon->leftSpeaker,1);
+    done = 1;
+    break;
+  case BALLOON_SPEAKER_ENTER:
+    balloon->delay = BALLOON_SPEAKER_MOVE_FRAMES;
+    SetControlVisibility(&balloon->leftSpeaker,1);
+    balloon->leftSpeaker.x = 0x60;
+    balloon->leftSpeaker.y = BALLOON_SPEAKER_Y;
+    SetMotionOffset(&balloon->leftSpeaker,0,0);
+    MoveDisplayObjectTo(&balloon->leftSpeaker,BALLOON_SPEAKER_X,BALLOON_SPEAKER_Y,(ushort)balloon->delay,
+                  '');
+    balloon->leftSpeaker.motionFlags = balloon->leftSpeaker.motionFlags & ~0x2u;
+    balloon->leftSpeaker.done = gBalloonCallbacks[0];
+    break;
+  case BALLOON_SPEAKER_LEAVE:
+    balloon->delay = BALLOON_SPEAKER_MOVE_FRAMES;
+    MoveDisplayObjectTo(&balloon->leftSpeaker,0x60,BALLOON_SPEAKER_Y,(ushort)balloon->delay,
+                  '');
+    balloon->leftSpeaker.motionFlags = balloon->leftSpeaker.motionFlags & ~0x2u;
+    balloon->leftSpeaker.done = gBalloonCallbacks[2];
+    break;
+  case BALLOON_SPEAKER_FACE_0:
+    frame = balloon->speakerFrames[0] & 1;
+    balloon->speakerFrames[0] = (char)frame;
+    UploadSpriteFrame(balloon,0,frame);
+    break;
+  case BALLOON_SPEAKER_FACE_2:
+{int value=(balloon->speakerFrames[0] & 1) + 2;balloon->speakerFrames[0]=value;
+    UploadSpriteFrame(balloon,0,balloon->speakerFrames[0]);
+}
+    break;
+  case BALLOON_SPEAKER_HOP:
+    balloon->delay = BALLOON_SPEAKER_MOVE_FRAMES;
+    ClearMotion(balloon->leftSpeaker.motion);
+    PushShownMotionKeyframe(balloon->leftSpeaker.motion,0,-1,0,balloon->leftSpeaker.motionY,'');
+    PushShownMotionKeyframe(balloon->leftSpeaker.motion,(ushort)balloon->delay,-1,0,0,'')
+    ;
+    balloon->leftSpeaker.motionFlags = balloon->leftSpeaker.motionFlags & ~2u;
+    break;
+  case BALLOON_SPEAKER_KEYFRAMES:
+    SetMotionBob(balloon->leftSpeaker.motion,2);
+  }
+  return done;
+}

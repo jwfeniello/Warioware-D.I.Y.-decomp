@@ -1,0 +1,39 @@
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+
+void ClearMotion(u8 *);
+void SetControlVisibility(void *, s32);
+extern MusicCallback gNoCallback; /* empty callback */
+extern s32 gArrangementSelectedSlot;           /* selected slot */
+extern MusicSong *gMusicSong;
+s32 IsPatternInUse(MusicSong *, s32);
+
+/* Ends a button's action: gives `button` the empty callback in callbackA4,
+ * resets its motion and clears bit 7 of flags58. Outside ARRANGE_PLAYING
+ * it then shows the pattern menu usedSlotMenu if the selected slot is in use
+ * (IsPatternInUse returns 1 for every non-blank pattern),
+ * else blankSlotMenu. */
+void ResetButtonAndUpdatePatternToggle(ArrangementScene *scene, MusicWidget *button)
+{
+  u8 *control;
+  button->callbackA4 = gNoCallback;
+  ClearMotion(button->motion);
+  scene->flags58 &= ~0x80;
+  if (scene->mode == ARRANGE_PLAYING)
+  {
+    return;
+  }
+  /* usedSlotMenu, assigned in two steps from a byte pointer as the retail
+   * register use needs; a single assignment compiles differently. */
+  control = (u8 *)scene;
+  control = control + 0xB844;
+  if (IsPatternInUse(gMusicSong, gArrangementSelectedSlot) != 0)
+  {
+    SetControlVisibility(control, 1);
+    SetControlVisibility(&scene->blankSlotMenu, 0);
+    return;
+  }
+  SetControlVisibility(control, 0);
+  SetControlVisibility(&scene->blankSlotMenu, 1);
+}

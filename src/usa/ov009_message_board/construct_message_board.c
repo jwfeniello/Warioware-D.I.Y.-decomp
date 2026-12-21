@@ -1,0 +1,74 @@
+#include "wwdiy/message_board.h"
+
+/* The vtables: the scene's base-class table (passed to ConstructSceneBase),
+ * then the scene's own three: at the start, at the virtual base and at the
+ * control (base.control, scene + 0x38). */
+extern int target_021e1cec;
+extern int vtable_CBrowser_021e1e80;
+extern int vtable_CBrowser;
+extern int vtable_CBrowser_021e1f50;
+int DestructSprite(void *);
+void * DestructImageBuffer(void *);
+void * ConstructDisplayContainerB(void *);
+void * ConstructSpriteB(void *);
+void * ConstructDisplayFade(void *);
+void * ConstructSceneBase(void *, void *);
+void ConstructImageBuffer(void *);
+void ConstructTask(void *);
+void ClearStepSequence(void *);
+void __cxa_vec_ctor(void *, int, int, void *, void *);
+
+/* The message board's constructor (scene mode 30): builds the scene base,
+ * the title images, the sprite lists, the fade and the step sequence, and
+ * clears the file handles, the scroll and drag state and the
+ * titleDrawn flags. */
+MessageBoard * ConstructMessageBoard(MessageBoard *board) {
+    int thread;
+
+    ConstructTask(&board->virtualBaseVtable);
+    ConstructSceneBase(board, &target_021e1cec);
+    board->base.vtable = &vtable_CBrowser_021e1e80;
+    board->virtualBaseVtable = &vtable_CBrowser_021e1f50;
+    board->base.control.vtable = &vtable_CBrowser;
+    __cxa_vec_ctor(board->titleImages, BOARD_THREADS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    ConstructDisplayContainerB(&board->backList);
+    __cxa_vec_ctor(&board->backButton, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&board->rowList);
+    __cxa_vec_ctor(board->rowSprites, 5 * BOARD_ROW_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&board->cursorList);
+    __cxa_vec_ctor(&board->cursor, 3, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&board->scrollBarList);
+    __cxa_vec_ctor(board->scrollBar, BOARD_BAR_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&board->detailList);
+    __cxa_vec_ctor(board->detail, BOARD_DETAIL_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&board->startList);
+    __cxa_vec_ctor(board->startSprites, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayFade(&board->fade);
+    ClearStepSequence(&board->sequence);
+    thread = 0;
+    board->sprites.files[0] = 0;
+    board->sprites.files[1] = 0;
+    board->sprites.cells = 0;
+    board->sprites.animations = 0;
+    board->detailSpriteFiles.files[0] = 0;
+    board->detailSpriteFiles.files[1] = 0;
+    board->detailSpriteFiles.cells = 0;
+    board->detailSpriteFiles.animations = 0;
+    board->selectedRow = 0;
+    board->selectedThread = 0;
+    board->dragStartX = 0;
+    board->dragStartY = 0;
+    board->scrollY = 0;
+    board->scrollTarget = 0;
+    board->scrollFrames = 0;
+    board->scrollFrom = board->scrollY;
+    board->repeatTimer = 0;
+    board->detailY = 0;
+    board->detailTo = 0;
+    board->detailFrames = 0;
+    do {
+        board->titleDrawn[thread] = 0;
+        ++thread;
+    } while (thread < BOARD_THREADS);
+    return board;
+}

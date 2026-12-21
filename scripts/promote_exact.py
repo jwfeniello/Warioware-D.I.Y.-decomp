@@ -20,6 +20,8 @@ from verify import compile_c, address_functions, resolve_at, module_memory
 from runtime_calls import bind_runtime
 import differential
 from src_layout import find, nonmatching
+from src_layout import build_stem, build_name, build_copy
+import src_layout
 
 FIELDS = ["region", "module", "symbol", "address", "mode", "size", "implementation"]
 EXACT = ROOT / "src/exact/usa"
@@ -48,7 +50,7 @@ def main():
     fuzzy = list(csv.DictReader(FUZZY.open(encoding="utf-8"), delimiter="\t"))
     for arg in sys.argv[1:]:
         source = Path(arg)
-        match = re.fullmatch(r"mw_calls_typed_size_(main|itcm|ov\d+)_([0-9a-f]{8})_usa_\w+_(arm|thumb)", source.stem)
+        match = re.fullmatch(r"mw_calls_typed_size_(main|itcm|ov\d+)_([0-9a-f]{8})_usa_\w+_(arm|thumb)", build_stem(source))
         if not match:
             print("skip, bad name:", source)
             continue
@@ -61,9 +63,10 @@ def main():
             continue
         implementation = result[0]
         EXACT.mkdir(parents=True, exist_ok=True)
-        destination = EXACT / source.name.replace("mw_calls_typed_size_", "mw_calls_typed_size_exact_", 1)
+        destination = EXACT / build_name(source).replace("mw_calls_typed_size_", "mw_calls_typed_size_exact_", 1)
         # The stem pattern for fuzzy sources no longer matches, so it is not counted twice.
-        shutil.copyfile(source, destination)
+        # The copy carries its build name and name block; tidy() below takes it in.
+        shutil.copyfile(build_copy(source), destination)
         rows.append(dict(region="usa", module=module, symbol=symbol, address=hex(address),
                          mode=symbol_mode, size=size, implementation=implementation))
         relative = source.resolve().relative_to(ROOT).as_posix() if source.resolve().is_relative_to(ROOT) else None
@@ -89,6 +92,7 @@ def main():
         writer = csv.DictWriter(stream, list(fuzzy[0].keys()), delimiter="\t")
         writer.writeheader()
         writer.writerows(fuzzy)
+    src_layout.tidy()
 
 
 if __name__ == "__main__":

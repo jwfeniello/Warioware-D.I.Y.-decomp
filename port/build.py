@@ -22,7 +22,13 @@ sys.path.append(str(ROOT / 'port'))
 _argv, sys.argv = sys.argv, sys.argv[:1]
 from modules import modules
 from source_names import link_view
-from src_layout import nonmatching as nonmatching_sources, is_asm
+from src_layout import nonmatching as nonmatching_sources, is_asm, build_name, link_bytes
+import locale
+
+
+def link_text(path):
+    # Decoded the way Path.read_text(errors='replace') reads a file here.
+    return link_bytes(path).decode(locale.getpreferredencoding(False), errors='replace')
 import importlib.util
 _spec = importlib.util.spec_from_file_location('player_build', ROOT / 'player/build.py')
 player_build = importlib.util.module_from_spec(_spec)
@@ -68,7 +74,7 @@ def gather():
     sdk = {k: v for k, v in json.loads((ROOT / 'data/sdk_sources.json').read_text()).items() if '_usa_' in k}
     nonmatching = {}
     for p in (q for q in nonmatching_sources('usa', '*_usa_*') if q.suffix in ('.c', '.cpp')):
-        m = re.search(r'_(main|itcm|ov\d{3})_([0-9a-f]{8})_usa_', p.name)
+        m = re.search(r'_(main|itcm|ov\d{3})_([0-9a-f]{8})_usa_', build_name(p))
         if m:
             nonmatching.setdefault((m.group(1), int(m.group(2), 16)), p)
     funcs = []
@@ -83,11 +89,11 @@ def gather():
                 f.kind, f.impl, f.path = 'function', row['implementation'], ROOT / row['source'].split('#')[0]
             elif (part.name, addr) in nonmatching:
                 p = nonmatching[(part.name, addr)]
-                m = re.search(rf'({part.name}_{addr:08x}_usa_\w+)\s*\(', link_view(p.read_text(errors='replace')))
+                m = re.search(rf'({part.name}_{addr:08x}_usa_\w+)\s*\(', link_view(link_text(p)))
                 if m:
                     f.kind, f.impl, f.path = 'function', m.group(1), p
             if f.kind == 'function' and (is_asm(f.path) or
-                                         re.search(r'\basm\s+\w[\w\s*]*\b' + re.escape(f.impl) + r'\s*\(', link_view(f.path.read_text(errors='replace')))):
+                                         re.search(r'\basm\s+\w[\w\s*]*\b' + re.escape(f.impl) + r'\s*\(', link_view(link_text(f.path)))):
                 f.kind = 'asm'
             if f.kind is None:
                 f.kind = 'missing'
@@ -601,7 +607,7 @@ def function_unit(f):
 
 
 def build_function_unit(f, between):
-    source = link_view(f.path.read_text(errors='replace'))
+    source = link_view(link_text(f.path))
     # (Some USA entries point at a source written for the European build; its
     # target_ addresses are European, so such a function is left to the
     # interpreter rather than compiled.)
@@ -759,7 +765,7 @@ def main():
     texts = {}
     for f in jobs:
         if f.path not in texts:
-            texts[f.path] = link_view(f.path.read_text(errors='replace'))
+            texts[f.path] = link_view(link_text(f.path))
         params = definition_params(texts[f.path], f.impl)
         if isinstance(params, list):
             ARITY.setdefault((f.module, f.addr), len(params))

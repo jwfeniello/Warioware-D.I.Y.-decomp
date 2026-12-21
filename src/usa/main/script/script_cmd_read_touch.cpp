@@ -1,0 +1,36 @@
+#include "wwdiy/script_commands.h"
+extern "C" {
+TouchPoint *GetTouchPosition(TouchInput *);
+}
+
+/* SCRIPT_OP_READ_TOUCH: puts the touch position and whether the pen is down into
+ * script variables. Operands: the variables for x, y and down. */
+extern "C" int ScriptCmdReadTouch(EventProc *proc) {
+  u8 *command = (u8 *)&gScriptCommand;
+  u8 xVariable = 0, yVariable = 0, downVariable = 0;
+  ReadScriptU8(proc, &xVariable, SCRIPT_OPERAND(command, 0));
+  ReadScriptU8(proc, &yVariable, SCRIPT_OPERAND(command, 1));
+  ReadScriptU8(proc, &downVariable, SCRIPT_OPERAND(command, 2));
+  if (xVariable < EVENT_SCRIPT_VARIABLES) {
+    EventScriptOperand *variable = GetScriptVariableSlot(&gTutorialScript, xVariable);
+    if (variable) {
+      variable->kind = EVENT_OPERAND_SHORT;
+      variable->data.half = GetTouchPosition(&gTouchInput)->x;
+    }
+  }
+  if (yVariable < EVENT_SCRIPT_VARIABLES) {
+    EventScriptOperand *variable = GetScriptVariableSlot(&gTutorialScript, yVariable);
+    if (variable) {
+      variable->kind = EVENT_OPERAND_SHORT;
+      variable->data.half = GetTouchPosition(&gTouchInput)->y;
+    }
+  }
+  if (downVariable < EVENT_SCRIPT_VARIABLES) {
+    EventScriptOperand *variable = GetScriptVariableSlot(&gTutorialScript, downVariable);
+    if (variable) {
+      variable->kind = EVENT_OPERAND_BYTE;
+      variable->data.unsignedByte = GetTouchPosition(&gTouchInput)->down != 0;
+    }
+  }
+  return 1;
+}

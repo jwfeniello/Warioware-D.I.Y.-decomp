@@ -1,0 +1,74 @@
+#include "wwdiy/factory_settings.h"
+typedef unsigned char u8;
+
+extern SceneCallback gNoCallback;
+extern u8 gMessageBank[];
+/* str_Menu_Factory_ov006 "Menu/Factory", 021e212c "FactIn.NSCR",
+ * 021e2138 "FactNam.NSCR". */
+extern u8 target_021e2064[];
+extern u8 str_FactIn_NSCR[];
+extern u8 str_FactNam_NSCR_ov006[];
+char *GetMessageString(u8 *, int);
+unsigned JumpObjectMotionToEnd(void *);
+void SetRomDirectory(u8 *);
+void LoadScreenTilemap(BgLayer *, u8 *, int, int);
+void SetSpriteAnimationIndex(void *, short);
+void JumpObjectMotionToForwardEnd(void *);
+void SetControlVisibility(void *, int);
+void StartDisplayFade(void *, int, int, int, unsigned char);
+void DrawPromptText(FactoryScene *, CanvasSurface *, char *);
+void MapTitleTextToMainBg2(FactoryScene *);
+void PickRandomMessageFromBank54(unsigned char *);
+void SetKeyboardText(Keyboard *, char *);
+void SetMessageWindowText(void *, int);
+void InitFactoryDisplay(FactoryScene *);
+void ShowFactoryMenu(FactoryScene *, SceneList *);
+void HideFactoryLists(FactoryScene *);
+void ShowFactoryKeyboard(FactoryScene *);
+void LoadFactorySettings(FactoryScene *);
+
+/* Byte 0x2C of a widget: bit 0 probably enables its animation
+ * (SetAnimationActive writes it). */
+#define WIDGET_ACTIVE(widget) (*((u8 *)(widget) + 0x2C))
+
+/* A scene virtual function that starts the screen with item 5 selected:
+ * loads the settings from the save, builds the display, shows the menu and
+ * fades in (InitFactoryDisplay moves the selection only off
+ * a hidden name item). The other start, 021dea74 (not matched), keeps item
+ * 0; this one is probably the return from scene mode 32. */
+void ResumeFactoryScene(FactoryScene *scene) {
+    scene->menuItem = FACTORY_ITEM_MODE_32;
+    LoadFactorySettings(scene);
+    InitFactoryDisplay(scene);
+    ShowFactoryMenu(scene, &scene->menuList);
+    StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
+    scene->fade.done = gNoCallback;
+}
+
+/* Opens the name screen (FACTORY_STEP_OPEN_NAME): its tilemaps and
+ * heading, the prompt text, the help in the message bar, and the keyboard
+ * on `name`, whose random button picks from message bank 54; then fades
+ * in. */
+void OpenNameEntry(FactoryScene *scene) {
+    SetRomDirectory(target_021e2064);
+    gScreens[SCREEN_SUB].layers = (gScreens[SCREEN_SUB].layers & ~FACTORY_LAYER_BG1) | (SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2);
+    gScreens[SCREEN_MAIN].layers = gScreens[SCREEN_MAIN].layers | SCREEN_LAYER_BG2;
+    LoadScreenTilemap(&gSubBg0, str_FactIn_NSCR, 0, 0);
+    LoadScreenTilemap(&gBgLayers[0], str_FactNam_NSCR_ov006, 0, 0);
+    HideFactoryLists(scene);
+    SetControlVisibility(&scene->titleList, 1);
+    SetControlVisibility(&scene->titleSprites[2], 1);
+    SetSpriteAnimationIndex(scene->titleSprites[2].image, FACTORY_TITLE_NAME);
+    DrawPromptText(scene, &scene->windowImage, GetMessageString(gMessageBank, FACTORY_MSG_NAME_TITLE));
+    SetControlVisibility(&scene->base.widgets[0], 1);
+    JumpObjectMotionToForwardEnd(&scene->base.widgets[0]);
+    WIDGET_ACTIVE(&scene->base.widgets[0]) = (WIDGET_ACTIVE(&scene->base.widgets[0]) & ~1) | 1;
+    MapTitleTextToMainBg2(scene);
+    JumpObjectMotionToEnd(&scene->base.widgets[0]);
+    SetMessageWindowText(scene->base.messageWindow, (int) GetMessageString(gMessageBank, FACTORY_MSG_NAME_HELP));
+    ShowFactoryKeyboard(scene);
+    SetKeyboardText(&scene->keyboard, scene->name);
+    scene->keyboard.randomText = PickRandomMessageFromBank54;
+    StartDisplayFade(&scene->fade, FACTORY_FADE_IN, FACTORY_FADE_COLOR, 1, 1U);
+    scene->fade.done = gNoCallback;
+}

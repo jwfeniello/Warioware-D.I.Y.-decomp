@@ -1,0 +1,40 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+#include "wwdiy/graphics_editor.h"
+
+extern s32 ApplyGraphicsListSelection();
+
+/* Page button: moves the option list of the current tool (stamp, text or
+ * any other) one page back, then redraws it. */
+void PreviousToolListPage(GraphicsEditor *editor, s32 button) {
+    switch (editor->toolGroup.selected) {
+    case GRAPHICS_TOOL_STAMP:
+        editor->stampPage--;
+        break;
+    case GRAPHICS_TOOL_TEXT:
+        editor->textPage--;
+        break;
+    default:
+        editor->optionPage--;
+        break;
+    }
+    ApplyGraphicsListSelection(editor, (void *) button);
+}
+
+/* The same one page forward. */
+void NextToolListPage(GraphicsEditor *editor, s32 button) {
+    switch (editor->toolGroup.selected) {
+    case GRAPHICS_TOOL_STAMP:
+        editor->stampPage++;
+        break;
+    case GRAPHICS_TOOL_TEXT:
+        editor->textPage++;
+        break;
+    default:
+        editor->optionPage++;
+        break;
+    }
+    ApplyGraphicsListSelection(editor, (void *) button);
+}

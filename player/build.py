@@ -17,6 +17,13 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 sys.argv = sys.argv[:1]  # small_function_context reads argv at import
 from modules import modules
 from small_function_context import calls
+from source_names import link_view
+from src_layout import find, nonmatching, link_text
+
+
+def source_text(path):
+    """A source with its link names (target_XXXXXXXX, ..._usa_...), as compiled."""
+    return link_view(link_text(path))
 
 OUT = ROOT / 'build/player'
 ZIG = ROOT / 'tools/python/ziglang/zig.exe'
@@ -35,11 +42,11 @@ HOST = {0x020b3f68, 0x020b4174, 0x0209561c, 0x020b68d0, 0x020a7c48, 0x0208f860, 
         0x02095568, 0x020a8c44,
         0x02005ba4}  # PlaySoundEffect: m2c lost its arguments; host.cpp has it
 # Our symbol names that differ from the NitroSystem API name.
-LIBRARY_NAMES = {'SndPlayerSetTrackPan': 'NNS_SndPlayerSetTrackPan'}
+LIBRARY_NAMES = {'NNS_SndPlayerSetTrackPan': 'NNS_SndPlayerSetTrackPan'}
 # Behaviour-checked (not byte-matching) sources for functions without an exact one.
 EXTRA = {
-    0x01ff90e4: 'src/nonmatching/usa/scene/branches/mw_calls_typed_size_itcm_01ff90e4_usa_ResetMicrogameObjectState_arm.cpp',
-    0x01ffc2e4: 'src/nonmatching/usa/differential/mw_calls_typed_size_itcm_01ffc2e4_usa_Function_arm.cpp',
+    0x01ff90e4: 'mw_calls_typed_size_itcm_01ff90e4_usa_ResetMicrogameObjectState_arm.cpp',
+    0x01ffc2e4: 'mw_calls_typed_size_itcm_01ffc2e4_usa_Function_arm.cpp',
 }
 # m2c sometimes drops arguments that ARM passes through unchanged in r0-r3;
 # the DS code is still right, but a native call needs them spelled out.
@@ -101,7 +108,7 @@ def main():
     parts = list(modules('usa'))
     names = {(m.name, a): n for m in parts for n, _, _, a in m.symbols}
     index = {(r['module'], int(r['address'], 16)): r
-             for r in csv.DictReader(open(ROOT / 'functions.tsv'), delimiter='\t') if r['region'] == 'usa'}
+             for r in csv.DictReader(open(ROOT / 'data/functions.tsv'), delimiter='\t') if r['region'] == 'usa'}
     funcs = closure(parts, names)
     impl_of, units = {}, []
     for mod, a in funcs:
@@ -110,18 +117,18 @@ def main():
             impl_of[a] = LIBRARY_NAMES.get(name, name)
             continue
         if a in EXTRA:
-            path = ROOT / EXTRA[a]
-            impl = re.search(r'((?:itcm|main)_[0-9a-f]{8}_usa_\w+)\s*\(', path.read_text()).group(1)
+            path = find(EXTRA[a])   # by build name
+            impl = re.search(r'((?:itcm|main)_[0-9a-f]{8}_usa_\w+)\s*\(', source_text(path)).group(1)
         elif index.get((mod, a), {}).get('implementation'):
             r = index[(mod, a)]
             impl, path = r['implementation'], ROOT / r['source'].split('#')[0]
         else:
             # Not byte-matching: use the behaviour-checked source.
-            hits = sorted((ROOT / 'src/nonmatching/usa').rglob(f'*_{mod}_{a:08x}_usa_*'))
+            hits = [h for h in nonmatching('usa', f'*_{mod}_{a:08x}_usa_*') if h.suffix in ('.c', '.cpp')]
             if not hits:
                 sys.exit(f'no source for {mod} {a:08x} {names[(mod, a)]}')
             path = hits[0]
-            impl = re.search(rf'({mod}_{a:08x}_usa_\w+)\s*\(', path.read_text()).group(1)
+            impl = re.search(rf'({mod}_{a:08x}_usa_\w+)\s*\(', source_text(path)).group(1)
         impl_of[a] = impl
         units.append((a, impl, path))
     defines = [f'-Dtarget_{a:08x}={impl}' for a, impl in impl_of.items()]
@@ -132,7 +139,7 @@ def main():
     data_refs = set()
     jobs = []
     for a, impl, path in units:
-        lines = path.read_text(errors='replace').splitlines()
+        lines = source_text(path).splitlines()
         prelude, body = function_text(lines, impl)
         text = '#include "fake_io.h"\n' + '\n'.join(prelude + body) + '\n'
         for old, new in PASSTHROUGH.get(impl, ()):

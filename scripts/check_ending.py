@@ -5,6 +5,7 @@ from check_scene_routines import SCENE, BASE, arities, execute, check_paths
 from check_microgame_actions import compile_routine
 from modules import ROOT, modules
 from src_layout import find, nonmatching
+from src_layout import build_stem, link_source
 
 
 def main():
@@ -12,9 +13,7 @@ def main():
     a = 0x021ECFD4
     symbol = "ov023_021ecfd4_usa_UpdateStageFinalScene"
     compiled = compile_routine(symbol, a, "nonmatching")
-    text = (
-        find("mw_calls_typed_size_" + symbol + "_arm.cpp")
-    ).read_text()
+    text = link_source(find("mw_calls_typed_size_" + symbol + "_arm.cpp"))
     calls = arities(text.split(symbol)[0])
     n = next(n for _, _, n, pc in mod.symbols if pc == a)
     retail = mod.data[a - mod.base : a - mod.base + n]
@@ -65,7 +64,7 @@ def main():
     source = (
         find("mw_calls_typed_size_" + symbol + "_arm.cpp")
     )
-    calls = arities(source.read_text().split(symbol)[0])
+    calls = arities(link_source(source).split(symbol)[0])
     size = next(n for _, _, n, pc in mod.symbols if pc == a)
     retail = mod.data[a - mod.base : a - mod.base + size]
     im = bytearray(0x480000)

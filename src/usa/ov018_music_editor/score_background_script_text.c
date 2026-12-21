@@ -1,0 +1,43 @@
+typedef unsigned int u32;
+typedef int s32;
+#include "wwdiy/music_editor.h"
+
+ CopyTilemapCells();
+ JumpObjectMotionToEnd();
+ SetControlVisibility();
+ NNS_SndPlayerSetTrackPan();
+extern s32 gBgLayers;
+extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
+
+/* Copies the upper score background into VRAM: images[3] for a melodic
+ * track, images[4] for the rhythm track. */
+void LoadUpperScoreBackground(NoteEditor *editor) {
+    if (gMusicEditTrack != MUSIC_RHYTHM_TRACK) {
+        CopyTilemapCells(&gBgLayers, 0, editor->images[3].data, 0, (s32) editor->images[3].size);
+        return;
+    }
+    CopyTilemapCells(&gBgLayers, 0, editor->images[4].data, 0, (s32) editor->images[4].size);
+}
+
+/* Calls SetControlVisibility on widgets44D4[3]. The visibility argument is
+ * whatever the caller left in r1: the call is written with one argument
+ * because the retail code passes r1 through unchanged. */
+void OpenScriptTextWindow(NoteEditor *editor) {
+    SetControlVisibility(&editor->widgets44D4[3]);
+}
+
+/* Calls NNS_SndPlayerSetTrackPan on the sound handle of `track` for all
+ * sequence tracks (mask 0xFFFF). Both branches give the same address; the
+ * retail code has the rhythm track as a separate case. */
+void ResetTrackPan(NoteEditor *editor, s32 track) {
+    if (track != MUSIC_RHYTHM_TRACK) {
+        NNS_SndPlayerSetTrackPan(&editor->trackSounds[track], 0xFFFF);
+        return;
+    }
+    NNS_SndPlayerSetTrackPan(&editor->trackSounds[MUSIC_RHYTHM_TRACK], 0xFFFF);
+}
+
+/* Seeks the animation of widgets314C[1] to its end. */
+void InitScriptSubobject32BC(NoteEditor *editor) {
+    JumpObjectMotionToEnd(&editor->widgets314C[1]);
+}

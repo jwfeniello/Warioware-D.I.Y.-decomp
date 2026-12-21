@@ -1,0 +1,14 @@
+#include "wwdiy/diy_data.h"
+
+extern unsigned char gMedalStates[];
+
+/* Returns 1 when medal `medal` is MEDAL_REWARDED_NEW or MEDAL_REWARDED:
+ * the details then show its reward icon. */
+int IsMedalRewarded(DiyData *data,int medal)
+
+{
+  if (*(unsigned char *)(medal + ((unsigned int)gMedalStates)) == MEDAL_REWARDED_NEW) {
+    return 1;
+  }
+  return (unsigned int)(*(unsigned char *)(medal + ((unsigned int)gMedalStates)) == MEDAL_REWARDED);
+}

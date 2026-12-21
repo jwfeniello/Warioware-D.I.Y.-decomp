@@ -1,0 +1,54 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+
+ MoveDisplayObjectTo();
+ SetEntryAnimation();
+ StartSceneBase();
+ InitNoteEditorScene();
+ ReleaseSoundEditorResources_021e47a4();
+extern s32 target_021a2be4; /* pattern to copy a track from, or -1 */
+extern s32 gMusicEditTrack;
+extern u8 gMusicEditorMode;
+
+/* Clamps *value to the range min..max. */
+void ClampInt_021de4e0(s32 *value, s32 min, s32 max) {
+    if (*value < min) {
+        *value = min;
+    }
+    if (*value > max) {
+        *value = max;
+    }
+}
+
+/* Slides the widget list at 0x529C back to (0, 0). */
+void SlideInList529C(NoteEditor *editor) {
+    MoveDisplayObjectTo(&editor->list529C, 0, 0, 8, 4);
+}
+
+/* Initializes the prompt controls, resets some editor globals (track 0,
+ * target_021a2be4 = -1, gMusicEditorMode = 1) and calls InitNoteEditorScene. */
+void ResetMusicSceneGlobalsAndInit(NoteEditor *editor) {
+    StartSceneBase();
+    gMusicEditTrack = 0;
+    target_021a2be4 = -1;
+    gMusicEditorMode = 1;
+    InitNoteEditorScene(editor);
+}
+
+/* Wrapper for ReleaseSoundEditorResources_021e47a4. */
+void CallReleaseSoundEditorResources_021e47a4(void) {
+    ReleaseSoundEditorResources_021e47a4();
+}
+
+/* Resets the entry animation of the first widget at 0x314C. */
+void ResetSpriteAt314C(NoteEditor *editor) {
+    SetEntryAnimation(&editor->widgets314C[0], 0, 0);
+}
+
+/* Slides the widget list at 0x529C up to (0, -32), off the top of the
+ * screen. */
+void SlideOutList529C(NoteEditor *editor) {
+    MoveDisplayObjectTo(&editor->list529C, 0, -32, 8, 4);
+}

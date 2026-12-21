@@ -1,0 +1,37 @@
+typedef unsigned int u32;
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+typedef signed char s8;
+#include "wwdiy/music_editor.h"
+
+extern s32 gMessageBank;
+extern s32 gMusicEditTrack;
+s8 *GetMessageString(s32 *, s32);
+void PlaySoundEffect(void *, s32);
+void StopSoundPlayer(void *, s32);
+void SetSpriteAnimationIndex(void *, s16);
+void ShowBarTextThenDefault(void *, s32);
+void MI_CpuCopy8(void *, u32, u32);
+void MarkNoteEditorEdited(void *);
+void ShowEditorPromptMessage(void *);
+void ClearScoreSelection(void *);
+
+/* Without a pending edit, just shows the editor prompt. Otherwise stops
+ * sound23484, plays sound 8, shows message 0x130065, copies backups[3] over
+ * backups[0], clears editPending and clears the selection. Then sets the
+ * edited track's icon (panelWidgets[4]). */
+void RevertPendingScoreEdit(NoteEditor *editor) {
+    if (editor->editPending == 0) {
+        ShowEditorPromptMessage(editor);
+    } else {
+        StopSoundPlayer(&editor->sound23484, 0);
+        PlaySoundEffect(&editor->soundEffects, 8);
+        ShowBarTextThenDefault(editor, (s32)GetMessageString(&gMessageBank, 0x130065));
+        MI_CpuCopy8(&editor->backups[3], (u32)&editor->backups[0], sizeof(MusicPattern));
+        editor->editPending = 0;
+        MarkNoteEditorEdited(editor);
+        ClearScoreSelection(editor);
+    }
+    SetSpriteAnimationIndex(editor->panelWidgets[4].image, (s16)((gMusicEditTrack * 3) + 0x114));
+}

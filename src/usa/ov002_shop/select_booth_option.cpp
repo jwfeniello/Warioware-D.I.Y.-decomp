@@ -1,0 +1,64 @@
+#include "generated/member_callback.h"
+typedef unsigned char u8;
+#include "wwdiy/shop.h"
+
+extern "C" {
+extern MemberCallbackRecord gNoCallback;
+extern ShopKindMessages gShopBoothOptionMessages;
+extern int gShopBooth, gShopOption, gShopEntryMode, gShopKind;
+void HideShopControls(ShopScene *), SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
+    LayOutBoothOptions(ShopScene *, int), SetMenuCategoryControlVisibility(ShopScene *),
+    SetEntryAnimation(MenuSprite *, int, int), ResetShopSpriteMotion(ShopScene *, MenuSprite *),
+    ShowShopMessageText(ShopScene *, int), SetControlVisibility(MenuSprite *, int),
+    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *), SlideInBoothOptionDisplay(ShopScene *),
+    MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int), StartSlotWidgetSlide(ShopScene *, int),
+    SetMotionHop(u8 *, int);
+}
+
+/* Selects option `choice` (0-2) of the booth view of booths 0-2
+ * (categorySprites[4]-[6]): sets gShopOption to it, shows its description
+ * (message gShopBoothOptionMessages[gShopKind] + option, only in entry
+ * mode 0), moves the marker (categorySprites[3]) onto categorySprites[option]
+ * at once or over 8 frames, and updates the slot display. The marker shows
+ * animation 1 for option 2 and 0 otherwise. A choice outside 0-2 hides the
+ * marker. With `immediate` it first sets the action buttons (set 2) and the
+ * booth's layout. */
+extern "C" void SelectBoothOption(ShopScene *scene, int choice, int immediate) {
+  if (immediate) {
+    HideShopControls(scene);
+    SetMenuActionButtons(scene, 1, 2, gNoCallback);
+    LayOutBoothOptions(scene, gShopBooth);
+    SetMenuCategoryControlVisibility(scene);
+  }
+  for (int i = 0; i < SHOP_BOOTH_OPTIONS; i++) {
+    MenuSprite *option = &scene->categorySprites[SHOP_CATEGORY_OPTIONS + i];
+    SetEntryAnimation(option, gShopBooth, 0);
+    ResetShopSpriteMotion(scene, option);
+  }
+  gShopOption = choice;
+  if (choice >= 0 && choice < SHOP_BOOTH_OPTIONS) {
+    if (!gShopEntryMode) {
+      /* A copy of the whole table (the retail code copies it to the stack). */
+      ShopKindMessages messages = gShopBoothOptionMessages;
+      ShowShopMessageText(scene, choice + messages.kind[gShopKind]);
+    }
+    SetControlVisibility(&scene->categorySprites[SHOP_CATEGORY_MARKER], 1);
+    if (immediate) {
+      PlaceDisplayObjectAt(&scene->categorySprites[SHOP_CATEGORY_MARKER], &scene->categorySprites[gShopOption]);
+      SlideInBoothOptionDisplay(scene);
+    } else {
+      MoveDisplayObjectToObject(&scene->categorySprites[SHOP_CATEGORY_MARKER], &scene->categorySprites[gShopOption], 8, 4);
+      StartSlotWidgetSlide(scene, 1);
+    }
+    if (gShopOption == 2)
+      SetEntryAnimation(&scene->categorySprites[SHOP_CATEGORY_MARKER], 1, gShopBooth);
+    else
+      SetEntryAnimation(&scene->categorySprites[SHOP_CATEGORY_MARKER], 0, 0);
+    SetEntryAnimation(&scene->categorySprites[SHOP_CATEGORY_OPTIONS + gShopOption], gShopBooth, 1);
+    /* Through a pointer to the array, as in SelectFourOptionMenuEntry: the
+     * member form compiles differently. */
+    MenuSprite *sprites = scene->categorySprites;
+    SetMotionHop(sprites[SHOP_CATEGORY_OPTIONS + gShopOption].motion, 4);
+  } else
+    SetControlVisibility(&scene->categorySprites[SHOP_CATEGORY_MARKER], 0);
+}

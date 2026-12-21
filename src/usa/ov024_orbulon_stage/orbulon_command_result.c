@@ -1,0 +1,110 @@
+#include "wwdiy/orbulon_stage.h"
+
+/* The smoke opens the screens to the microgame while the command shows: one
+ * picture a tick (GPObOB, GPObOT), in the first ones with the sky of this
+ * level; after the last the layer is hidden. */
+void OrbulonStage_UpdateCommand(OrbulonStage *stage, int time) {
+    int mainSky;
+    int subSky;
+    int step;
+
+    step = STAGE_TICKS(time);
+    if (step < ORBULON_MAIN_OPEN_STEPS) {
+        LoadCharacterGraphicsMemory(TARGET_MAIN_BG1, gOrbulonMainOpenCharacters[step], 0, 1);
+        mainSky = stage->sky;
+        if ((mainSky == ORBULON_SKY_BLUE) || (step >= ORBULON_MAIN_OPEN_SKY_STEPS)) {
+            CopyWholeTilemap(&gMainBg1, 0, &stage->mainOpen[step]);
+        } else {
+            switch (mainSky) {
+            case ORBULON_SKY_BLUE:
+                CopyWholeTilemap(&gMainBg1, 0, &stage->mainOpen[step]);
+                break;
+            case ORBULON_SKY_RED:
+                CopyWholeTilemap(&gMainBg1, 0, &stage->mainOpenRed[step]);
+                break;
+            default:
+                CopyWholeTilemap(&gMainBg1, 0, &stage->mainOpenViolet[step]);
+                break;
+            }
+        }
+    } else {
+        gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG1;
+    }
+    if (step < ORBULON_SUB_OPEN_STEPS) {
+        LoadCharacterGraphicsMemory(TARGET_SUB_BG1, gOrbulonSubOpenCharacters[step], 0, 1);
+        subSky = stage->sky;
+        if ((subSky == ORBULON_SKY_BLUE) || (step >= ORBULON_SUB_OPEN_SKY_STEPS)) {
+            CopyWholeTilemap(&gSubBg1, 0, &stage->subOpen[step]);
+        } else {
+            switch (subSky) {
+            case ORBULON_SKY_BLUE:
+                CopyWholeTilemap(&gSubBg1, 0, &stage->subOpen[step]);
+                break;
+            case ORBULON_SKY_RED:
+                CopyWholeTilemap(&gSubBg1, 0, &stage->subOpenRed[step]);
+                break;
+            default:
+                CopyWholeTilemap(&gSubBg1, 0, &stage->subOpenViolet[step]);
+                break;
+            }
+        }
+    } else {
+        gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
+    }
+    gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG2;
+    gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG2;
+}
+
+/* The result: the same pictures backwards, from tick 10 down to 0; the
+ * smoke closes over the microgame. */
+void OrbulonStage_UpdateResult(OrbulonStage *stage, int time) {
+    int mainSky;
+    int subSky;
+    int step;
+
+    step = PLAY_RESULT_TICKS - STAGE_TICKS(time);
+    if (step < ORBULON_MAIN_OPEN_STEPS) {
+        LoadCharacterGraphicsMemory(TARGET_MAIN_BG1, gOrbulonMainOpenCharacters[step], 0, 1);
+        mainSky = stage->sky;
+        if ((mainSky == ORBULON_SKY_BLUE) || (step >= ORBULON_MAIN_OPEN_SKY_STEPS)) {
+            CopyWholeTilemap(&gMainBg1, 0, &stage->mainOpen[step]);
+        } else {
+            switch (mainSky) {
+            case ORBULON_SKY_BLUE:
+                CopyWholeTilemap(&gMainBg1, 0, &stage->mainOpen[step]);
+                break;
+            case ORBULON_SKY_RED:
+                CopyWholeTilemap(&gMainBg1, 0, &stage->mainOpenRed[step]);
+                break;
+            default:
+                CopyWholeTilemap(&gMainBg1, 0, &stage->mainOpenViolet[step]);
+                break;
+            }
+        }
+        gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG1;
+    } else {
+        gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG1;
+    }
+    if (step < ORBULON_SUB_OPEN_STEPS) {
+        LoadCharacterGraphicsMemory(TARGET_SUB_BG1, gOrbulonSubOpenCharacters[step], 0, 1);
+        subSky = stage->sky;
+        if ((subSky == ORBULON_SKY_BLUE) || (step >= ORBULON_SUB_OPEN_SKY_STEPS)) {
+            CopyWholeTilemap(&gSubBg1, 0, &stage->subOpen[step]);
+        } else {
+            switch (subSky) {
+            case ORBULON_SKY_BLUE:
+                CopyWholeTilemap(&gSubBg1, 0, &stage->subOpen[step]);
+                break;
+            case ORBULON_SKY_RED:
+                CopyWholeTilemap(&gSubBg1, 0, &stage->subOpenRed[step]);
+                break;
+            default:
+                CopyWholeTilemap(&gSubBg1, 0, &stage->subOpenViolet[step]);
+                break;
+            }
+        }
+        gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG1;
+        return;
+    }
+    gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG1;
+}

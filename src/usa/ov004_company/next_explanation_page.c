@@ -1,0 +1,14 @@
+#include "wwdiy/company.h"
+typedef unsigned char u8;
+
+extern short gCompanyEntry;
+/* data_ov004_021ea6dc: the number of explanation pages per technique. */
+extern u8 gTechniquePageCounts[];
+
+/* Moves to the next explanation page unless on the last page of the
+ * technique gCompanyEntry. */
+void NextExplanationPage(CompanyScene *scene)
+{
+  if (scene->hintPage < gTechniquePageCounts[gCompanyEntry] - 1)
+    scene->hintPage++;
+}

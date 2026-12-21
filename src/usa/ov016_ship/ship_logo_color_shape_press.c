@@ -1,0 +1,63 @@
+#include "wwdiy/ship_screen.h"
+
+/* ShowButtonStateAndPlaySound (0x02037bd4) sets the sprite's animation
+ * (set, index) and plays the animation's sound plus the last argument. */
+void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int set, int animation, int soundOffset);
+void SelectShipColor(ShipScreen *, int);
+void SelectShipShape(ShipScreen *, int);
+void SelectShipLogoColor(ShipScreen *, int);
+int GetDisplayObjectY(void *);
+
+/* Press handler of a logo colour (the colour row on the logo page): selects
+ * colour `button->id` unless it is already selected, and shows the button
+ * pressed. */
+void PressShipLogoColor(ShipScreen *ship, ShipSprite *button) {
+    unsigned char choice;
+
+    choice = button->id;
+    if (ship->logoColor == choice) {
+        return;
+    }
+    SelectShipLogoColor(ship, choice);
+    ShowButtonStateAndPlaySound(ship, button, 0, 0, 0);
+}
+
+/* Press handler of a package shape: selects shape `button->id` unless it
+ * is already selected. */
+void PressShipShape(ShipScreen *ship, ShipSprite *button) {
+    unsigned char choice;
+
+    choice = button->id;
+    if (ship->shape == choice) {
+        return;
+    }
+    SelectShipShape(ship, choice);
+    ShowButtonStateAndPlaySound(ship, button, 0, 0, 0);
+}
+
+/* Press handler of a package colour: selects colour `button->id` unless it
+ * is already selected. */
+void PressShipColor(ShipScreen *ship, ShipSprite *button) {
+    unsigned char choice;
+
+    choice = button->id;
+    if (ship->color == choice) {
+        return;
+    }
+    SelectShipColor(ship, choice);
+    ShowButtonStateAndPlaySound(ship, button, 0, 0, 0);
+}
+
+/* Step of finaleList in the shipping animation (SHIP_CB_FINALE_SCROLL):
+ * turns on sub BG0 and main BG0/BG3 and scrolls them with the list, so the
+ * screens follow it as it moves (192 = one screen height). */
+void UpdateWidgetAbsoluteYAnimation(ShipScreen *ship, ShipList *list) {
+    gScreens[SCREEN_SUB].layers = gScreens[SCREEN_SUB].layers | SCREEN_LAYER_BG0;
+    gScreens[SCREEN_SUB].bgScroll[0][0] = 0;
+    gScreens[SCREEN_SUB].bgScroll[0][1] = 0 - (GetDisplayObjectY(list) - 192);
+    gScreens[SCREEN_MAIN].layers = gScreens[SCREEN_MAIN].layers | (SCREEN_LAYER_BG0 | SCREEN_LAYER_BG3);
+    gScreens[SCREEN_MAIN].bgScroll[0][0] = 0;
+    gScreens[SCREEN_MAIN].bgScroll[0][1] = 0 - (GetDisplayObjectY(list) - 192);
+    gScreens[SCREEN_MAIN].bgScroll[3][0] = 0;
+    gScreens[SCREEN_MAIN].bgScroll[3][1] = 0 - GetDisplayObjectY(list);
+}

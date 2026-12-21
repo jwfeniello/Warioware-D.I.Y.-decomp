@@ -1,0 +1,96 @@
+#include "wwdiy/comic_home.h"
+typedef int s32;
+typedef short s16;
+
+/* The constructors and destructors passed to __cxa_vec_ctor, and
+ * __cxa_vec_ctor(array, count, size, constructor, destructor)
+ * itself, are declared without prototypes and returning int: with
+ * prototypes the argument loads are scheduled differently. */
+int ConstructImageBuffer();
+int DestructImageBuffer();
+void ConstructTask(void *virtualBase);
+int ConstructTilemap();
+int DestructTilemap();
+void SetSpriteAnimationIndex(void *image, s16 animation);
+void ConstructDisplayContainerB(SceneList *list);
+int ConstructSpriteB();
+void ConstructRadioButtonContainer(ComicTabGroup *group);
+void ConstructDisplayFade(SceneFade *fade);
+int DestructSprite();
+void InitTileLayer(ComicPreviewView *view);
+void ConstructSceneBase(void *scene, void *vtables);
+void ConstructSavingWindow(MenuPromptSprite *window);
+void ConstructKeyboard(Keyboard *keyboard);
+void ConstructMask(void *text);
+void ConstructEventProc(ComicScript *script);
+int __cxa_vec_ctor();
+s32 ConstructDisplayButton();
+s32 DestructDisplayButton();
+/* The vtables: the table passed to the scene base, the scene's, its virtual
+ * base's and its control's. */
+extern s32 gComicHomeBaseVtables;
+extern s32 gComicHomeVtable;
+extern s32 gComicHomeControlVtable;
+extern s32 gComicHomeVirtualBaseVtable;
+extern s32 gComicGuidePose;
+
+/* The constructor: the virtual base first, then the scene base and the
+ * members in layout order. No panel is being copied (copySource -1). */
+ComicHome *ConstructComicHome(ComicHome *home) {
+    ConstructTask(&home->virtualBase);
+    ConstructSceneBase(home, &gComicHomeBaseVtables);
+    home->base.vtable = &gComicHomeVtable;
+    home->virtualBase = &gComicHomeVirtualBaseVtable;
+    home->base.control.vtable = &gComicHomeControlVtable;
+    ConstructImageBuffer(&home->windowImage);
+    ConstructImageBuffer(&home->preview);
+    __cxa_vec_ctor(home->thumbnails, COMIC_HOME_PANELS, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    ConstructTilemap(home->previewFrame);
+    __cxa_vec_ctor(home->tabBackgrounds, COMIC_HOME_TABS, sizeof(home->tabBackgrounds[0]), ConstructTilemap, DestructTilemap);
+    ConstructTilemap(home->windowFrame);
+    ConstructTilemap(home->windowFrameAlt);
+    ConstructRadioButtonContainer(&home->tabGroup);
+    __cxa_vec_ctor(home->tabs, COMIC_HOME_TABS, sizeof(ComicTab), ConstructDisplayButton, DestructDisplayButton);
+    ConstructDisplayContainerB(&home->menuList);
+    __cxa_vec_ctor(home->menuButtons, COMIC_MENU_BUTTONS, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->emptyList);
+    __cxa_vec_ctor(home->emptyButtons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->panelButtonList);
+    __cxa_vec_ctor(home->panelButtons, 3, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->copyList);
+    __cxa_vec_ctor(home->copyButtons, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->panelList);
+    __cxa_vec_ctor(home->panelSprites, COMIC_PANEL_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->titleList);
+    __cxa_vec_ctor(home->titleSprites, 2, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->importList);
+    __cxa_vec_ctor(home->importSprites, COMIC_IMPORT_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->headerList);
+    __cxa_vec_ctor(home->headerSprites, COMIC_HEADER_SPRITES, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructDisplayContainerB(&home->guideList);
+    __cxa_vec_ctor(&home->guide, 1, sizeof(MenuSprite), ConstructSpriteB, DestructSprite);
+    ConstructSavingWindow(&home->savingWindow);
+    ConstructDisplayFade(&home->fade);
+    ConstructSpriteB(&home->scriptSprite);
+    ConstructMask(&home->scriptText);
+    ConstructEventProc(&home->script);
+    InitTileLayer(&home->previewView);
+    ConstructKeyboard(&home->keyboard);
+    home->sprites.files[0] = 0;
+    home->sprites.files[1] = 0;
+    home->sprites.cells = 0;
+    home->sprites.animations = 0;
+    home->copySource = -1;
+    home->shownPanel = 0;
+    return home;
+}
+
+/* The guide's `done` after it slid in (COMIC_CB_GUIDE_ARRIVED): shows the
+ * tab's pose unless gComicGuidePose is 0, and starts the guide's animation
+ * (bit 0 of MenuSprite.motionFlags). */
+void ShowComicGuidePose(ComicHome *home) {
+    if (gComicGuidePose != 0) {
+        SetSpriteAnimationIndex(home->guide.image, (gComicGuidePose + COMIC_GUIDE_ANIMATION));
+    }
+    home->guide.motionFlags = (home->guide.motionFlags & ~1) | 1;
+}

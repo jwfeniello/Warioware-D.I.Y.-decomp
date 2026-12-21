@@ -1,0 +1,33 @@
+#include "wwdiy/scene_manager.h"
+extern "C" {
+int PowerOnLcdsAfterLid(LidState *);
+void StopAllSequences(SoundSystem *, int);
+void GX_DispOn(), PM_SetBackLight(int, int);
+}
+
+/* The lid is open. If the screens were only turned off, turns them back on:
+ * powers the LCDs on (lcdOff) or switches the displays and the saved
+ * backlights on (blankOnClose). Once that worked and the game was not
+ * awake, marks it awake for this frame (opened) and unmutes the sound. */
+extern "C" void HandleOpenLid(LidState *lid) {
+  int ready = 1;
+  if (lid->screensOff && lid->sleepDelay == LID_SHOW_SCREENS) {
+    if (lid->lcdOff)
+      ready = PowerOnLcdsAfterLid(lid);
+    else if (lid->blankOnClose) {
+      GX_DispOn();
+      *(volatile unsigned *)LID_SUB_DISPCNT |= LID_SUB_DISPLAY_ON;
+      if (lid->topBacklight)
+        PM_SetBackLight(LID_LCD_TOP, LID_BACKLIGHT_ON);
+      if (lid->bottomBacklight)
+        PM_SetBackLight(LID_LCD_BOTTOM, LID_BACKLIGHT_ON);
+    }
+  }
+  if (ready && !lid->awake) {
+    lid->screensOff = 0;
+    lid->opened = !lid->awake;
+    lid->awake = 1;
+    if (lid->muteSound)
+      StopAllSequences(&gSound, 0);
+  }
+}

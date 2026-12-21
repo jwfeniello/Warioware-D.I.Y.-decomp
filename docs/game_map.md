@@ -22,16 +22,18 @@ Corrections are welcome.
 Sources are grouped by game area: `src/usa/<area>/` (see
 [src/README.md](../src/README.md)). Each function's current source is the
 file named in the `source` column of [data/functions.tsv](../data/functions.tsv);
-the ROM build and the port use only those. Superseded versions are kept in
-`src/_older/`, which no build reads. A few multi-function `sweep` files hold
+the ROM build and the port use only those. A few multi-function files hold
 functions that were later matched in another file; each such copy is marked
 with a comment starting `/* Older version, not used by the build` that names
 the current file. Each area's `_nonmatching/` folder holds drafts of
 functions that are not matched yet; the port compiles them, but they do not
 produce the retail code.
 
-The C and C++ files use the names from the symbol files. Each file starts
-with a block that maps every readable name to the link name the build uses:
+The C and C++ files use the names from the symbol files. Behind each name is
+the link name the build uses, kept in
+[data/link_names.tsv](../data/link_names.tsv) (`source`, `name`, `link`).
+The build tools compile each file with those mappings as a block on top
+(`scripts/src_layout.py` `build_copy`), for example:
 
 ```c
 /* NAMES BEGIN: readable name -> link name (scripts/source_names.py) */
@@ -49,8 +51,8 @@ retail ROM.
 To rename a function:
 
 1. Edit its line in the symbol file.
-2. Run `python scripts/source_names.py apply`. It rewrites the names block and
-   every use in all sources.
+2. Run `python scripts/source_names.py apply`. It updates data/link_names.tsv
+   and every use in all sources.
 3. Run `scripts/verify.py`.
 
 Struct tags that were named after a callee's argument (`Data_func_0208b098_arg0`)
@@ -77,7 +79,7 @@ matched function still compiles to the same code:
 Some expressions have to stay in an unusual shape because the compiler
 produces different instructions for the obvious form. Keep those and say so in
 a comment, as in
-[RemoveDuplicateDrumNotes](../src/usa/ov018_music_editor/mw_calls_typed_size_exact_ov018_021eb550_usa_RemoveDuplicateDrumNotes_arm.cpp).
+[RemoveDuplicateDrumNotes](../src/usa/ov018_music_editor/remove_duplicate_drum_notes.cpp).
 
 `scripts/trim_prelude.py` removed the declarations each generated file did not
 use (types, macros and prototypes shared by every generated file), checking

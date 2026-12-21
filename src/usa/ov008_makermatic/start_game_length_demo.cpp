@@ -1,0 +1,51 @@
+#include "wwdiy/makermatic.h"
+typedef unsigned char u8;
+/* A sprite's virtual slot 3, called with 0x4000 (meaning unknown). */
+struct MakerMaticSpriteObject {
+  virtual void a();
+  virtual void b();
+  virtual void c();
+  virtual void set(int);
+};
+extern "C" {
+extern char str_Menu_Studio[];   /* "Menu/Studio" */
+extern char str_StudioCanvas1_NSCR[];   /* "StudioCanvas1.NSCR" */
+extern int target_021e37bc[];    /* gMakerMaticLengthFrames */
+void SetRomDirectory(char *), LoadScreenTilemap(BgLayer *, char *, int, int),
+    PlaceDisplayObject(void *, int, int), SetSpriteAnimationIndex(u8 *, int),
+    MoveDisplayObjectTo(SceneList *, int, int, int, int),
+    StartMotionDelay(SceneList *, unsigned short);
+}
+/* The scene seen as its second base class, at 0x38 (the receiver of its
+ * callbacks); static_cast keeps the null check of the retail code. */
+struct First {
+  u8 head[56];
+};
+struct Parent {
+  u8 value;
+};
+struct Scene : First, Parent {};
+
+#define RUNNER_START_X 80
+#define RUNNER_Y 104
+#define RUNNER_ANIM_START 120
+
+/* Starts the length demonstration (MAKERMATIC_CB_LENGTH_DEMO): draws the
+ * canvas frame on sub BG0, puts the runner at its start, sets both mark
+ * rows back and scrolls them (the short row 480 pixels in 240 frames, the
+ * long one 960 in 480), and runs the length list for the chosen length's
+ * frames minus 15; then MAKERMATIC_CB_LENGTH_DEMO_WAIT. */
+extern "C" void StartGameLengthDemo(MakerMatic *scene) {
+  SetRomDirectory(str_Menu_Studio);
+  LoadScreenTilemap(&gSubBg0, str_StudioCanvas1_NSCR, 0, 0);
+  PlaceDisplayObject(&scene->lengthSprites[MAKERMATIC_LENGTH_RUNNER], RUNNER_START_X, RUNNER_Y);
+  SetSpriteAnimationIndex(scene->lengthSprites[MAKERMATIC_LENGTH_RUNNER].image, RUNNER_ANIM_START);
+  ((MakerMaticSpriteObject *)&scene->lengthSprites[MAKERMATIC_LENGTH_RUNNER])->set(0x4000);
+  PlaceDisplayObject(&scene->shortList, 0, 0);
+  MoveDisplayObjectTo(&scene->shortList, MAKERMATIC_SHORT_SCROLL, 0, 240, 1);
+  PlaceDisplayObject(&scene->longList, 0, 0);
+  MoveDisplayObjectTo(&scene->longList, MAKERMATIC_LONG_SCROLL, 0, 480, 1);
+  scene->lengthList.receiver = (u8 *)static_cast<Parent *>((Scene *)scene);
+  StartMotionDelay(&scene->lengthList, target_021e37bc[scene->length] - 15);
+  MAKERMATIC_SET_CALLBACK(scene->lengthList.done, MAKERMATIC_CB_LENGTH_DEMO_WAIT);
+}

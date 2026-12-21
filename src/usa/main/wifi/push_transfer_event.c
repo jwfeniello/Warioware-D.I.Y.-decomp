@@ -1,0 +1,17 @@
+#include "wwdiy/transfer_calls.h"
+
+/* Queues an event of the connection dialogue for the game: its kind (enum
+ * TransferEvent) and value. A full queue is a fatal error of the worker. */
+void PushTransferEvent(TransferWorker *worker, int kind, int value)
+{
+  int i;
+
+  for (i = 0; i < TRANSFER_EVENT_SLOTS; ++i) {
+    if (worker->eventKind[i] == TRANSFER_EVENT_NONE) {
+      worker->eventKind[i] = kind;
+      worker->eventValue[i] = value;
+      return;
+    }
+  }
+  SetLocalTransferError(worker, TRANSFER_ERROR_LOCAL_FATAL, 4815);
+}

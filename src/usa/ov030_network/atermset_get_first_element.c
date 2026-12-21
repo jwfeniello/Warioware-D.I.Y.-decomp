@@ -1,0 +1,16 @@
+#include "wwdiy/dwc_core.h"
+
+void atermset_GetElementData();
+
+/* The first element of a command: they begin at 8, and the big-endian
+ * length at 0 says where they end. */
+void atermset_GetFirstElement(u16 *command, void *type, void *data) {
+    u32 position;
+    u16 length;
+    u32 elements;
+
+    elements = (u32) command + 8;
+    position = elements;
+    length = *command;
+    atermset_GetElementData(&position, elements + (u16) ((u8) ((s32) length >> 8) | (0xFF00 & (length << 8))), type, data);
+}

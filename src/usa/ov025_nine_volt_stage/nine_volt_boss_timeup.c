@@ -1,0 +1,45 @@
+#include "wwdiy/nine_volt_stage.h"
+
+extern int PlaySoundIfEnabled();
+extern int StopSoundEffect();
+extern int CopyWholeTilemap();
+extern int UpdateSpriteImageMatrix();
+extern int SetControlVisibility();
+int IsPlayedGameWon();
+
+/* updateBoss (slot 67): the sky turns red at tick 6; "BOSS STAGE" is shown
+ * from tick 21. */
+void NineVoltStage_UpdateBoss(NineVoltStage *stage, int time) {
+    int tick;
+
+    tick = time >> 12;
+    if (tick >= 6) {
+        CopyWholeTilemap(&gMainBg2, 0, &stage->bossSkyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->bossSkySub);
+    } else {
+        CopyWholeTilemap(&gMainBg2, 0, &stage->skyMain);
+        CopyWholeTilemap(&gSubBg2, 0, &stage->skySub);
+    }
+    if (tick < 21) {
+        return;
+    }
+    SetControlVisibility(&stage->message, 1);
+    UpdateSpriteImageMatrix(stage->message.image);
+}
+
+/* onTimeUp (slot 54): the jingle of the result, won or lost. */
+void NineVoltStage_OnTimeUp(NineVoltStage *stage) {
+    int sound;
+
+    if (IsPlayedGameWon() != 0) {
+        sound = NINE_VOLT_MUSIC_OK;
+    } else {
+        sound = NINE_VOLT_MUSIC_NG;
+    }
+    PlaySoundIfEnabled(stage->play.music, sound);
+}
+
+/* onPause (slot 76): stops the sound effect that is playing. */
+void NineVoltStage_OnPause(NineVoltStage *stage) {
+    StopSoundEffect(stage->sound, 0);
+}

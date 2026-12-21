@@ -1,0 +1,124 @@
+#include "generated/prompt_positions.h"
+#include "wwdiy/music.h"
+
+/* A 368-byte control; a callback record at +0xb4, a byte at +0xde (222). */
+struct ArrangementWidget {
+    u8 data[368];
+};
+
+extern "C" {
+extern MemberCallbackRecord gArrangementCallbacks[];
+extern short gArrangementLayoutX[];
+extern const u8 gArrangementLayout[];
+extern MusicSong *gMusicSong;
+extern int gEditLock;
+void ReturnMessageBar(u8 *), StopSoundEffect(void *, int),
+    PlaySoundEffect(void *, int), SetArrangementMode(u8 *, int),
+    SelectArrangementSlot(u8 *, int, int),
+    MoveDisplayObjectTo(void *, short, short, unsigned short, int);
+int IsArrangementHighlighting(u8 *), IsArrangementBarEditable(u8 *, int);
+short GetArrangementBarY(u8 *, int), GetDisplayObjectX(void *),
+    GetDisplayObjectY(void *);
+}
+
+#define FIELD(o) (*(int *)(scene + (o)))
+#define source FIELD(0x1c608)      /* slot the pattern was dragged from */
+#define destination FIELD(0x1c60c) /* slot it is dropped before, or -1 */
+#define WIDGETS 0xe66c
+/* Pattern widget of arrangement slot i (widgets 25-48). */
+#define WIDGET(i) (&((ArrangementWidget *)(scene + WIDGETS))[(i) + 25])
+#define CALLBACK(base, o) (*(MemberCallbackRecord *)((base) + (o)))
+
+// Finish dragging an arrangement pattern. A permitted drop slides the
+// dragged pattern and every pattern it passes; otherwise the pattern
+// returns to its slot, taking longer when it is farther away.
+extern "C" void DropArrangementPattern(u8 *scene, u8 *control) {
+    ReturnMessageBar(scene);
+    CALLBACK(control, 0x74) = gNoCallback;
+    CALLBACK(control, 0x5c) = gNoCallback;
+    StopSoundEffect(scene + 0x25a0, 1);
+    PlaySoundEffect(scene + 0x25a0, 51);
+    scene[0x12f2a] = 0;
+    scene[0xa9ea] = 0;
+    scene[0xab5a] = 0;
+    scene[0xcbba] = 0;
+    scene[0xcd2a] = 0;
+    for (int i = 0; i < (u8)gMusicSong->pattern_slots; ++i) {
+        (scene + (i + 25) * 368)[WIDGETS + 0xde] = 0;
+        (scene + i * 368)[WIDGETS + 0xde] = 0;
+    }
+    scene[0xc5ba] = 0;
+    scene[0x1309a] = 0;
+
+    int allow = 1;
+    if (gEditLock == 1)
+        allow = 0;
+    int to = destination;
+    if (to != -1 && source != to && source != to - 1) {
+        if (source < to) {
+            for (int i = source + 1; i < destination; ++i)
+                if (!IsArrangementBarEditable(scene, i))
+                    allow = 0;
+        } else
+            for (int i = to; i < source; ++i)
+                if (!IsArrangementBarEditable(scene, i))
+                    allow = 0;
+    }
+    if (!allow) {
+        SetArrangementMode(scene, 0);
+        return;
+    }
+    if (IsArrangementHighlighting(scene))
+        return;
+
+    to = destination;
+    if (to != -1 && source != to && source != to - 1) {
+        if (source < to) {
+            short x = gArrangementLayoutX[(to + 24) * 32];
+            short y = GetArrangementBarY(scene, to - 1);
+            MoveDisplayObjectTo(WIDGET(source), x, y, 6, 4);
+            for (int i = source + 1; i < destination; ++i) {
+                short y = GetArrangementBarY(scene, i - 1);
+                MoveDisplayObjectTo(WIDGET(i),
+                                *(const short *)(gArrangementLayout + i * 64 + 0x602),
+                                y, 6, 4);
+            }
+        } else {
+            short y = GetArrangementBarY(scene, to);
+            short x = gArrangementLayoutX[(to + 25) * 32];
+            MoveDisplayObjectTo(WIDGET(source), x, y, 6, 4);
+            for (int i = destination; i < source; ++i) {
+                short y = GetArrangementBarY(scene, i + 1);
+                MoveDisplayObjectTo(WIDGET(i),
+                                *(const short *)(gArrangementLayout + i * 64 + 0x682),
+                                y, 6, 4);
+            }
+        }
+        for (int i = 0; i < MUSIC_PATTERNS; ++i)
+            CALLBACK(scene + i * 368, WIDGETS + 25 * 368 + 0xb4) = gNoCallback;
+        MemberCallbackRecord cb = gArrangementCallbacks[107];
+        cb.encodedThisAdjustment -= 112;
+        CALLBACK(scene + (source + 25) * 368, WIDGETS + 0xb4) = cb;
+        scene[0x58] |= 128;
+        return;
+    }
+
+    short x = gArrangementLayoutX[(source + 25) * 32];
+    short y = GetArrangementBarY(scene, source);
+    short a = GetDisplayObjectX(WIDGET(source));
+    short b = GetDisplayObjectY(WIDGET(source));
+    int dx = x - a, dy = y - b;
+    int distance = dy * dy + dx * dx;
+    unsigned short time;
+    for (time = 2; time <= 8; ++time)
+        if (distance < (time * 32) * (time * 32))
+            break;
+    MoveDisplayObjectTo(WIDGET(source), x, y, time, 4);
+    for (int i = 0; i < MUSIC_PATTERNS; ++i)
+        CALLBACK(scene + i * 368, WIDGETS + 25 * 368 + 0xb4) = gNoCallback;
+    MemberCallbackRecord cb = gArrangementCallbacks[106];
+    cb.encodedThisAdjustment -= 112;
+    CALLBACK(scene + (source + 25) * 368, WIDGETS + 0xb4) = cb;
+    scene[0x58] |= 128;
+    SelectArrangementSlot(scene, source, 0);
+}

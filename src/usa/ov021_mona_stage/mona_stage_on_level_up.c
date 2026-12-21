@@ -1,0 +1,31 @@
+#include "wwdiy/mona_stage.h"
+
+extern int GetPaletteIndexForTarget();
+extern int LoadCharacterGraphicsMemory();
+extern int CopyWholeTilemap();
+extern MonaStageTables gMonaTables;
+extern unsigned int LoadPaletteFromMemory();
+extern void PlaySoundIfEnabled();
+extern void SetControlVisibility();
+
+/* Hook onLevelUp: starts the level-up screen in the plain corridor, with
+ * the logo outside the bottom screen on the right. */
+void MonaStage_OnLevelUp(MonaStage *stage)
+{
+  gStageDisplay.main.priority[0] = 0;
+  gStageDisplay.main.priority[1] = 1;
+  gStageDisplay.main.priority[2] = 2;
+  gStageDisplay.main.blend[STAGE_BLEND_BOTTOM_LAYERS] = STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
+  gStageDisplay.sub.blend[STAGE_BLEND_BOTTOM_LAYERS] = STAGE_LAYER_BG2 | STAGE_LAYER_OBJ;
+  LoadPaletteFromMemory(STAGE_PALETTE(STAGE_BOTTOM_BG), gMonaTables.wonBottomPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+  LoadPaletteFromMemory(STAGE_PALETTE(STAGE_TOP_BG), gMonaTables.wonTopPalettes[0], 0, 0, STAGE_PALETTE_BYTES);
+  LoadCharacterGraphicsMemory(STAGE_BOTTOM_BG | 2, gMonaTables.wonBottomChars[0], 0, 1);
+  CopyWholeTilemap(&gMainBg2, 0, &stage->wonBottom[0]);
+  LoadCharacterGraphicsMemory(STAGE_TOP_BG | 2, gMonaTables.wonTopChars[0], 0, 1);
+  CopyWholeTilemap(&gSubBg2, 0, &stage->wonTop[0]);
+  stage->logo.x = 304;
+  stage->logo.y = 130;
+  SetControlVisibility(&stage->logo, 1);
+  stage->levelUpStep = MONA_LEVEL_UP_LOGO;
+  PlaySoundIfEnabled(stage->play.music, MONA_MUSIC_LEVEL_UP);
+}

@@ -1,0 +1,24 @@
+typedef unsigned int uint;
+typedef unsigned char u8;
+#include "wwdiy/microgame_maker.h"
+
+extern int gEditLock;
+extern u8 gSaveManagerHigh[];
+
+/* Returns whether the AI (GAME_LOCKED) is locked: never with MAKER_EDIT_FREE or
+ * MAKER_EDIT_3, always with MAKER_EDIT_READ_ONLY, otherwise (2, lesson)
+ * when its lock byte in the game is set. */
+int IsMakerRulesLocked(MicrogameMaker *scene)
+
+{
+  if (gEditLock == MAKER_EDIT_FREE) {
+    return 0;
+  }
+  if (gEditLock == MAKER_EDIT_READ_ONLY) {
+    return 1;
+  }
+  if (gEditLock == MAKER_EDIT_3) {
+    return 0;
+  }
+  return (uint)(*(u8 *)((*(int *)(gSaveManagerHigh + MAKER_GAME_OFFSET)) + MAKER_LOCK_RULES) != 0);
+}

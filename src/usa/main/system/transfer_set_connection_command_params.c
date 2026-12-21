@@ -1,0 +1,13 @@
+#include "wwdiy/transfer_worker.h"
+
+extern unsigned int *QueueSearchRecords();
+
+/* Game-side wrapper of the Wi-Fi Connection worker: queues a command with six
+ * arguments (QueueSearchRecords) on the worker the holder keeps
+ * (TransferWorker.reqCommandArgs). */
+void Transfer_SetConnectionCommandParams(TransferWorker **holder, int commandArg0, int commandArg1, int commandArg2,
+                                int commandArg3, int commandArg4, int commandArg5)
+{
+  QueueSearchRecords(*holder, commandArg0, commandArg1, commandArg2, commandArg3, commandArg4, commandArg5);
+  return;
+}

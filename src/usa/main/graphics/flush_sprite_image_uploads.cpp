@@ -1,0 +1,39 @@
+#include "wwdiy/widget.h"
+typedef unsigned char u8;
+/* An NNSG2dImageProxy, opaque. */
+struct ImageProxy {
+  int words[9];
+};
+extern "C" {
+void NNS_G2dApplyOamManExToBaseModule(OamManagerEx *), NNS_G2dApplyOamManagerToHW(OamManager *),
+    NNS_G2dInitImageProxy(ImageProxy *),
+    NNS_G2dLoadImage1DMapping(const CharFileData *, int, int, ImageProxy *), FreeHeapLocked(void *);
+}
+
+/* Sends the queued character files to OBJ VRAM (1D mappings only) and
+ * frees them; the second half of ApplyOamAndFlushImageUploads. */
+extern "C" void FlushSpriteImageUploads(OamSystem *system) {
+  if (system->uploadCount) {
+    ImageProxy proxy;
+    NNS_G2dInitImageProxy(&proxy);
+    for (unsigned i = 0; i < system->uploadCount; i++) {
+      /* The upload is reached both through a pointer to its fields made by
+       * byte arithmetic and through uploads[i]; the retail code mixes the
+       * two address forms. */
+      OamSystem *shifted = (OamSystem *)((u8 *)system + i * sizeof(OamUpload));
+      const CharFileData **data = &shifted->uploads[0].data;
+      if ((*data)->mapping >= CHAR_MAPPING_1D_FIRST && (*data)->mapping <= CHAR_MAPPING_1D_LAST) {
+        unsigned *target = &shifted->uploads[0].target;
+        if (system->uploads[i].target & GRAPHICS_MAIN_ENGINE)
+          NNS_G2dLoadImage1DMapping(*data, system->uploads[i].offset, IMAGE_VRAM_MAIN, &proxy);
+        if (*target & GRAPHICS_SUB_ENGINE)
+          NNS_G2dLoadImage1DMapping(*data, system->uploads[i].offset, IMAGE_VRAM_SUB, &proxy);
+      }
+      if (system->uploads[i].file) {
+        FreeHeapLocked(system->uploads[i].file);
+        system->uploads[i].file = 0;
+      }
+    }
+    system->uploadCount = 0;
+  }
+}

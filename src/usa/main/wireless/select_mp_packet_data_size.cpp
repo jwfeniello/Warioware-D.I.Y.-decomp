@@ -1,0 +1,36 @@
+#include "wwdiy/multiplayer.h"
+extern "C" {
+/* Returns the configuration block, &session->ggid (asserting the WM
+ * buffers are not allocated yet); calling it for every access is the
+ * retail shape. */
+int *GetMpConfig(MpMgr *);
+unsigned GetMpParentPacketSize(void *), GetMpChildPacketSize(void *);
+int DoMpPacketsFit(unsigned, unsigned, unsigned);
+}
+/* Word indices in the configuration block. */
+enum { CONFIG_PARENT_DATA_SIZE = 3, CONFIG_CHILD_DATA_SIZE = 4 }; /* MpMgr.parentDataSize, childDataSize */
+
+/* Picks the largest even packet data size (2 to 512) for which both MP
+ * packet sizes fit DoMpPacketsFit for field24 AIDs, the parent
+ * packet stays within 508 bytes and the child packet within 510, and
+ * stores it as both parentDataSize and childDataSize. */
+extern "C" void SelectMpPacketDataSize(MpMgr *session) {
+  unsigned best;
+  unsigned children;
+  unsigned parentSize;
+  unsigned childSize;
+  unsigned n;
+  children = session->field24;
+  best = 0;
+  for (n = 2; n <= 512; n += 2) {
+    GetMpConfig(session)[CONFIG_PARENT_DATA_SIZE] = n;
+    GetMpConfig(session)[CONFIG_CHILD_DATA_SIZE] = n;
+    parentSize = (unsigned short)GetMpParentPacketSize(session->srMgr);
+    childSize = (unsigned short)GetMpChildPacketSize(session->srMgr);
+    if (!DoMpPacketsFit(parentSize, childSize, children) || parentSize > 508 || childSize > 510)
+      break;
+    best = n;
+  }
+  GetMpConfig(session)[CONFIG_PARENT_DATA_SIZE] = best;
+  GetMpConfig(session)[CONFIG_CHILD_DATA_SIZE] = best;
+}

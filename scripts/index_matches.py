@@ -2,30 +2,33 @@
 import csv
 import json
 import re
+from pathlib import Path
 from modules import ROOT
 from source_names import BLOCK, DEFINE
+from src_layout import build_name, link_names
 
 def index(records=None):
     locations = {}
     for path in (ROOT/"src").rglob("*"):
-        if path.suffix not in (".c",".cpp"):
+        if path.suffix not in (".c",".cpp") or "_older" in path.parts:
             continue
-        if path.name=="mw_calls_array_exception_handlers_arm.cpp":
+        name=build_name(path)
+        if name=="mw_calls_array_exception_handlers_arm.cpp":
             from exception_ranges import source_links
             locations.update(source_links(path))
             continue
-        if path.name=="mw_calls_imenu_destructors_arm.cpp":
+        if name=="mw_calls_imenu_destructors_arm.cpp":
             from adjusting_destructors import TARGETS
             line=next(i for i,s in enumerate(path.read_text().splitlines(),1) if "virtual ~IMenuBase();" in s)
             for name in TARGETS:locations[name]=path.relative_to(ROOT).as_posix()+"#L"+str(line)
             continue
-        if path.name.startswith("mw_calls_static_") and "_globalinit_" in path.name:
+        if name.startswith("mw_calls_static_") and "_globalinit_" in name:
             from static_tables import initializer_name
-            locations[initializer_name(path)]=path.relative_to(ROOT).as_posix()+"#L1"
+            locations[initializer_name(Path(name))]=path.relative_to(ROOT).as_posix()+"#L1"
             continue
         text=path.read_text(errors="replace")
         block=BLOCK.search(text)
-        names=dict(DEFINE.findall(block[1])) if block else {}
+        names=dict(DEFINE.findall(block[1])) if block else dict(link_names(path))
         for line_num,line in enumerate(text.splitlines(),1):
             if line.startswith("#define"):
                 continue

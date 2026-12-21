@@ -11,6 +11,7 @@ from modules import ROOT, modules
 from runtime_calls import HELPERS
 import differential
 from src_layout import find, nonmatching
+from src_layout import build_stem
 
 FIELDS = ["region", "module", "symbol", "address", "mode", "size", "implementation"]
 
@@ -25,7 +26,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     added = 0
     for path in sorted((ROOT / "build/asm_transcriptions").glob("*.cpp")):
-        match = re.fullmatch(r"mw_calls_typed_size_(\w+?)_([0-9a-f]{8})_usa_RoutineAsm_(arm|thumb)", path.stem)
+        match = re.fullmatch(r"mw_calls_typed_size_(\w+?)_([0-9a-f]{8})_usa_RoutineAsm_(arm|thumb)", build_stem(path))
         if not match:
             continue
         module, address, mode = match[1], int(match[2], 16), match[3]
@@ -52,6 +53,8 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     drop_fuzzy({(r["module"], int(r["address"], 16)) for r in rows})
+    import src_layout
+    src_layout.tidy()   # takes the new files in under readable names
     print(added, "added,", len(rows), "assembly matches in total")
 
 

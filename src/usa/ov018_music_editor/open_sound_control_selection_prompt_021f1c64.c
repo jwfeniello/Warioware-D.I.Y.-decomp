@@ -1,0 +1,40 @@
+typedef unsigned int u32;
+#include "wwdiy/music_editor.h"
+
+extern signed char * GetMessageString();
+extern void ShowButtonStateAndPlaySound();
+extern void SetPromptLayout();
+extern void RestoreSoundControlGrid();
+
+/* gMessageBank (021a2760), read through its absolute address as in the
+ * original translation; the extern global would add a relocation. */
+#define MESSAGE_BANK ((void *)0x21A2760u)
+
+/* Button handler: lays out a selection prompt with message 0x160009 over
+ * images[0] and restores the sound control grid. */
+void  OpenSoundControlSelectionPrompt_021f1c64(ArrangementScene *scene, int button)
+{
+  char *message;
+
+  ShowButtonStateAndPlaySound((int)scene, (void *)button, 0, 1, 0);
+  message = GetMessageString((int)MESSAGE_BANK, 0x160009);
+  SetPromptLayout(
+    scene,
+    1,
+    0,
+    0x1Eu,
+    0x15u,
+    9,
+    2,
+    0xCu,
+    2u,
+    (int)&scene->images[0],
+    (int)message,
+    0x220,
+    0,
+    1,
+    2,
+    11,
+    12);
+  RestoreSoundControlGrid(scene);
+}

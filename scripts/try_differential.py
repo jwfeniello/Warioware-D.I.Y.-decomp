@@ -1,8 +1,10 @@
 """Test one source file against retail and, when it passes, record it as a fuzzy source.
 
-usage: python scripts/try_differential.py path/to/mw_calls_typed_size_<module>_<address>_usa_<Name>_<arm|thumb>.cpp [--promote]
+usage: python scripts/try_differential.py <source> [--promote]
 
-The file name gives the module, address and mode. Without --promote it only
+The source's build name (data/sources.tsv, or the file name of a new
+mw_calls_typed_size_<module>_<address>_usa_<Name>_<arm|thumb>.cpp) gives the
+module, address and mode. Without --promote it only
 reports the result, with the first difference from retail when it fails.
 """
 
@@ -15,6 +17,7 @@ from modules import ROOT, modules
 import differential
 import src_layout
 from sweep_differential import MANIFEST, FIELDS, CASES, MIN_COVERAGE, counted
+from src_layout import build_stem
 
 
 def main():
@@ -27,7 +30,7 @@ def main():
                         help="accept coverage below the gate for this function; recorded in differential_exceptions_usa.tsv")
     args = parser.parse_args()
     match = re.fullmatch(
-        r"mw_calls_typed_size_(main|itcm|ov\d+)_([0-9a-f]{8})_usa_\w+_(arm|thumb)", args.source.stem
+        r"mw_calls_typed_size_(main|itcm|ov\d+)_([0-9a-f]{8})_usa_\w+_(arm|thumb)", build_stem(args.source)
     )
     if not match or args.source.suffix not in (".c", ".cpp"):
         raise SystemExit("name must be mw_calls_typed_size_<module>_<address>_usa_<Name>_<arm|thumb>.c[pp]")
@@ -51,9 +54,11 @@ def main():
         raise SystemExit("promoted sources must not include headers from build/; inline them first")
     if (module, address) in counted():
         raise SystemExit("already counted")
-    destination = src_layout.SRC / "usa" / src_layout.area(module, address) / "_nonmatching" / args.source.name
+    destination = src_layout.SRC / "usa" / src_layout.area(module, address) / "_nonmatching" / src_layout.build_name(args.source)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if args.source.resolve() != destination.resolve():
+    if src_layout.relative(args.source) in src_layout._tables()[0]:
+        destination = args.source   # already a registered source
+    elif args.source.resolve() != destination.resolve():
         shutil.copyfile(args.source, destination)
         setup = differential.setup_path(args.source)
         if setup.exists():
@@ -85,7 +90,8 @@ def main():
             if new:
                 stream.write("module\taddress\tcoverage\treason\n")
             stream.write(f"{module}\t0x{address:08x}\t{result['coverage']:.3f}\t{args.low_coverage_reason}\n")
-    print("promoted", destination.relative_to(ROOT).as_posix())
+    moved = src_layout.tidy()   # a copy under its build name gets a readable name
+    print("promoted", moved.get(destination.relative_to(ROOT).as_posix(), (destination.relative_to(ROOT).as_posix(),))[0])
 
 
 if __name__ == "__main__":

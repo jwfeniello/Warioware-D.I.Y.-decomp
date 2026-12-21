@@ -1,0 +1,48 @@
+#include "wwdiy/jimmy_t_stage.h"
+
+#define ConstructMicrogamePlayBase target_021de4e0
+
+void ConstructImageBuffer();
+void DestructImageBuffer();
+void ConstructTask();
+void ConstructSoundPlayer();
+void ConstructSpriteB();
+void DestructSprite();
+void __cxa_vec_ctor();
+void ConstructMicrogamePlayBase();
+void ConstructTilemap();
+void DestructTilemap();
+extern void *gJimmyTStageBaseVtables[];
+extern void *gJimmyTStageVtable[], *gJimmyTStageVirtualBaseVtable[], *gJimmyTStageControlVtable[];
+
+/* The constructor: the virtual base (at the end of the object), the play
+ * scene, then the stage's own members. */
+void *ConstructJimmyTStage(JimmyTStage *stage) {
+    ConstructTask(stage + 1);
+    ConstructMicrogamePlayBase(stage, gJimmyTStageBaseVtables);
+    *(void ***)stage = gJimmyTStageVtable;
+    *(void ***)(stage + 1) = gJimmyTStageVirtualBaseVtable;
+    *(void ***)stage->play.control = gJimmyTStageControlVtable;
+    __cxa_vec_ctor(stage->introImages, JIMMY_INTRO_PICTURES, sizeof(CanvasSurface), ConstructImageBuffer, DestructImageBuffer);
+    ConstructImageBuffer(&stage->blankImage);
+    __cxa_vec_ctor(stage->introTilemaps, JIMMY_INTRO_PICTURES, sizeof(Tilemap), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->frameTilemaps, JIMMY_FRAMES, sizeof(Tilemap), ConstructTilemap, DestructTilemap);
+    __cxa_vec_ctor(stage->scoreDigits, JIMMY_SCORE_DIGITS, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(stage->lifeNotes, JIMMY_NOTES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    __cxa_vec_ctor(stage->sparkles, JIMMY_SPARKLES, sizeof(StageSprite), ConstructSpriteB, DestructSprite);
+    ConstructSpriteB(&stage->hair);
+    ConstructSpriteB(&stage->banner);
+    ConstructSoundPlayer(stage->sound);
+    ConstructSpriteB(&stage->introHand);
+    ConstructSpriteB(&stage->introWords);
+    ConstructSpriteB(&stage->logo);
+    stage->bottomSprites.cellsFile = 0;
+    stage->bottomSprites.animationsFile = 0;
+    stage->bottomSprites.cells = 0;
+    stage->bottomSprites.animations = 0;
+    stage->topSprites.cellsFile = 0;
+    stage->topSprites.animationsFile = 0;
+    stage->topSprites.cells = 0;
+    stage->topSprites.animations = 0;
+    return stage;
+}

@@ -1,0 +1,31 @@
+typedef int s32;
+typedef unsigned char u8;
+#include "wwdiy/music_editor.h"
+
+void SetControlVisibility(void *, s32);
+
+#define PARTICLE_TOP (-32 << 12) /* y = -32 px in 20.12 fixed point */
+
+/* Hides each of the six particles that rose to y <= -32 px, above the top
+ * of the screen. */
+void HideOffscreenParticles(NoteEditor *editor)
+{
+  s32 row;
+  s32 i;
+  row = 0;
+  do
+  {
+    i = 0;
+    do
+    {
+      if (editor->particles[row][i].y <= PARTICLE_TOP)
+      {
+        SetControlVisibility(&editor->particles[row][i], 0);
+      }
+      i += 1;
+    }
+    while (i < 3);
+    row += 1;
+  }
+  while (row < 2);
+}

@@ -1,0 +1,33 @@
+#include "wwdiy/main_menu.h"
+typedef unsigned int u32;
+typedef int s32;
+typedef unsigned char u8;
+
+/* The accesses are volatile and the callback is copied as a two-word
+ * struct: the plain forms compile differently. */
+#define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
+
+extern s32 gSound;
+extern s32 gMainMenuCallbacks[];
+void StopMusic(void *, s32);
+void StartDisplayFade(void *, s32, s32, s32, u8);
+void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
+
+/* The back button (MAIN_MENU_CALLBACK_BACK): presses it, resets the menu
+ * sound (0x10), fades the screen out and then ends the scene
+ * (MAIN_MENU_CALLBACK_LEAVE). */
+void PressMainMenuBack(MainMenu *menu, SceneSprite *button) {
+    s32 outgoing_0;
+
+    outgoing_0 = 0;
+    ShowButtonStateAndPlaySound(menu, button, 0U, 1, outgoing_0);
+    StopMusic(&gSound, 0x10);
+    outgoing_0 = 1;
+    StartDisplayFade(&menu->fade, SCENE_FADE_OUT, 0x10, 1, (u8) outgoing_0);
+    {
+        struct Point { s32 x, y; } point;
+        point.x = VOLATILE(gMainMenuCallbacks[MAIN_MENU_CALLBACK_LEAVE * 2]);
+        point.y = VOLATILE(gMainMenuCallbacks[MAIN_MENU_CALLBACK_LEAVE * 2 + 1]) - SCENE_CALLBACK_ADJUST;
+        *(struct Point *)&VOLATILE(menu->fade.done) = point;
+    }
+}
