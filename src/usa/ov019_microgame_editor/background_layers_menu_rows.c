@@ -1,11 +1,10 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
+#include "wwdiy/decls/main_graphics.h"
 
 s32 SetRomDirectory();
-s32 FillTilemapRange();
 s32 LoadScreenTilemap();
-s32 FillTilemapSequence();
 /* gScreens (data_020c94f4): word 0x70 of the main screen has no field name
  * yet. data_021a0ad0 (gBgLayers)/021a0b0c: the main-screen tilemaps. */
 extern u8 gMicrogameEditorFolder[];  /* Menu/GTC */

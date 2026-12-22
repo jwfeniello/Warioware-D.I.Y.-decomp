@@ -1,9 +1,10 @@
 #include "wwdiy/diy_studio.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
 extern SceneCallback gStudioCallbacks[];
-void SetControlVisibility(void *, int), StartMaskTransition(MenuMask *, int, int, int);
+void StartMaskTransition(MenuMask *, int, int, int);
 }
 
 /* The bits of the message window's state byte, read with shifts as in the

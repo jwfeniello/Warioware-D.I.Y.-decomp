@@ -8,7 +8,8 @@
 #include "wwdiy/canvas.h"
 
 #define gDmaQueue target_020c88a4  /* queue of the DMA copy routines */
-extern int gDmaQueue;
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Addresses are passed as integers, as the copy routines take them. */
 void InitCanvasSurface(CanvasSurface *surface, int widthTiles, unsigned int heightTiles);
@@ -20,7 +21,6 @@ void target_01ff88b4(CanvasSurface *surface, int target, int offset, int vramOff
 void CpuCopyCanvasRangeToVram(CanvasSurface *surface, int target, int offset, int vramOffset, int size);
 void FlushAndDmaCopy(void *queue, int source, int dest, int size, int flush);
 void MIi_CpuCopyFast(int source, int dest, int size);
-int GetGraphicsTileBase(int target);
 
 /* Copies the whole surface to VRAM at `vramOffset` (FlushCopyCanvasToVram). */
 void CopyCanvasToVram(CanvasSurface *surface, int target, int vramOffset) {

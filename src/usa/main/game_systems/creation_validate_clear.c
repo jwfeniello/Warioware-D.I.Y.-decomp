@@ -1,8 +1,8 @@
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void WriteRuleBits();
 void ValidateLoadedCreation();
-void MIi_CpuClearFast();
 extern int gSaveManagerHigh;
 
 /* SaveManager.loadKind, reached through gSaveManagerHigh. */

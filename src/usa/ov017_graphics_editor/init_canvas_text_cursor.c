@@ -3,10 +3,10 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 
-s32 GetSpriteTileNumber(void *);
 void FillCanvas(void *, s32);
-void QueueCanvasToVram(void *, s32, s32);
 
 /* Sets up the text tool's glyph: a 16x16 selection, the glyph surface
  * cleared and then filled from the sprite tiles of widget 3 of 0xD8B8

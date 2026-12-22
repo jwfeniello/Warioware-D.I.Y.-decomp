@@ -3,6 +3,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *);
 extern GraphicsCallback gNoCallback; /* the empty callback */
@@ -13,10 +16,6 @@ extern GraphicsCallback gNoCallback; /* the empty callback */
 extern s32 gScreens;
 #define SCREEN_SETTINGS_SIZE 0x128
 #define SCREEN_LAYERS 0x10
-extern s32 gGraphicsEditFrame;     /* frame being edited */
-extern s32 gGraphicsEditTarget;     /* enum GraphicsEditTarget */
-void SetControlVisibility(void *, s32);
-void StartDisplayFade(void *, s32, s32, s32, s32);
 void UploadTileLayer(GraphicsTileLayer *);
 void RefreshGraphicsEditorState(GraphicsEditor *);
 void DrawEditedAnimationName(GraphicsEditor *);

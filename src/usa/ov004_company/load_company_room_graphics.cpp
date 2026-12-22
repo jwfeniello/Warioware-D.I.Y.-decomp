@@ -4,6 +4,7 @@ typedef int s32;
 typedef unsigned u32;
 typedef unsigned short u16;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/ov004_company.h"
 extern "C" {
 extern u8 gSound[];
 extern u8 gMessageBank[];
@@ -15,9 +16,7 @@ extern u8 str_CompanyBHomeT_NCGR_P[]; /* CompanyBHomeT.NCGR.P */
 extern u8 str_CompanyBHomeBEntrance1_NCGR_P[]; /* CompanyBHomeBEntrance1.NCGR.P */
 extern u8 str_CompanyBHomeBEntrance0_NCGR_P[]; /* CompanyBHomeBEntrance0.NCGR.P */
 extern u8 str_CompanyBTutT_NCLR[]; /* CompanyBTutT.NCLR */
-extern u8 str_CompanyBTutB_NCLR[]; /* CompanyBTutB.NCLR */
 extern u8 str_CompanyBTutT_NCGR_P[]; /* CompanyBTutT.NCGR.P */
-extern u8 str_CompanyBTutB_NCGR_P[]; /* CompanyBTutB.NCGR.P */
 extern u8 str_CompanyBBeitT_NCLR[]; /* CompanyBBeitT.NCLR */
 extern u8 str_CompanyBBeitB_NCLR[]; /* CompanyBBeitB.NCLR */
 extern u8 str_CompanyBBeitT_NCGR_P[]; /* CompanyBBeitT.NCGR.P */
@@ -30,7 +29,6 @@ extern u8 str_CompanyBDojoT_NCGR_P[]; /* CompanyBDojoT.NCGR.P */
 extern u8 str_CompanyBDojoB_NCGR_P[]; /* CompanyBDojoB.NCGR.P */
 extern u8 str_CompanyBDojoBStart_NCGR_P[]; /* CompanyBDojoBStart.NCGR.P */
 extern u8 str_CompanyBDojoTHint_NCGR_P[]; /* CompanyBDojoTHint.NCGR.P */
-extern u8 str_CompanyBDojoBResult0_NCGR_P[]; /* CompanyBDojoBResult0.NCGR.P */
 extern u8 str_CompanyBDojoBJudge_NCGR_P[]; /* CompanyBDojoBJudge.NCGR.P */
 extern u8 *LoadCompanyRoomGraphics_data_021ed2d8[];  /* room 9 characters, per technique */
 extern u8 *LoadCompanyRoomGraphics_data_021ed358[];  /* room 9 palette, per technique */

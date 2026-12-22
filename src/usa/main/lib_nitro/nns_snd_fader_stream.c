@@ -1,4 +1,5 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* A stream player of the sound archive. */
 typedef struct SndArcStreamPlayer {
@@ -39,11 +40,7 @@ extern BOOL NNS_SndCaptureStartEffect(void *buffer, u32 size, int format, int sa
                                       void (*callback)(), void *arg);
 extern void NNS_SndCaptureStopEffect(void);
 extern void sndarc_stream_ShutdownPlayer(SndArcStreamPlayer *player);
-extern void NNS_SndCaptureChangeOutputEffect(u32 type);
 extern void EffectCallback();
-extern void OS_LockMutex(OSMutex *mutex);
-extern void OS_UnlockMutex(OSMutex *mutex);
-extern void SNDi_SetSurroundDecay(int decay);
 
 /* Gives the channels of a stream player back once nobody uses them. */
 void sndarc_stream_FreeChannel(SndArcStreamPlayer *player) {

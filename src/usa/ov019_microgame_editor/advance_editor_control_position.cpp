@@ -1,6 +1,7 @@
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 /* An EditorPanel seen through its vtable; slot 3 is called with 0 when a
  * preview step restarts (meaning unknown). */
 class PanelObject {
@@ -13,7 +14,6 @@ public:
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 target_021a0b20[];  /* a tile layer, probably on the sub screen */
-void FillTileRect_02008ec0(u8 *, int, int, int, int, int);
 }
 
 /* Preview step run from panelF7E8's onUpdate: after 20 ticks (20.12) it

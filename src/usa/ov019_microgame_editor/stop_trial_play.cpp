@@ -1,5 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* The layout that gives the callback table its type: the scene's own
  * control (Parent) sits at 0x38 = 56, so casting a scene member function
@@ -15,7 +19,7 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Callback)();
 extern "C" {
 extern Action gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
-void SetControlVisibility(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
+void ResetEditorIdleTimer(MicrogameEditor *);
 }
 /* A palette resource: `colors` points at its 16-bit colours. */
 struct Palette {
@@ -25,11 +29,11 @@ struct Palette {
 };
 extern "C" {
 extern Palette gPalettes[];
-void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int),
-    SetEntryAnimation(EditorControl *, int, int), ToggleTrialPlay(MicrogameEditor *, void *),
-    ShowPassingButtonHint(MicrogameEditor *, void *, int), RestartMicrogameRuntime(MicrogameRuntime *),
-    PositionObjectSpriteOverlays(EditorSprite *), UpdatePreviewTimeDisplay(MicrogameEditor *),
-    StartMotionDelay(EditorPanel *, int), NNS_SndPlayerStopSeqByPlayerNo(int, int);
+void ToggleTrialPlay(MicrogameEditor *, void *),
+    ShowPassingButtonHint(MicrogameEditor *, void *, int),
+    RestartMicrogameRuntime(MicrogameRuntime *),
+    PositionObjectSpriteOverlays(EditorSprite *),
+    UpdatePreviewTimeDisplay(MicrogameEditor *);
 int GetPaletteIndexForTarget(int);
 }
 

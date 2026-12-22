@@ -1,8 +1,5 @@
 #include "wwdiy/microgame_play.h"
-extern "C" {
-void SetControlVisibility(PlayWidget *, int), UpdateSpriteImageMatrix(unsigned char *);
-int LinearInterpolate(int, int, int, int, int);
-}
+#include "wwdiy/decls/main_graphics.h"
 
 /* The command text starts at twice its size. */
 #define COMMAND_ZOOM_START_SCALE 0x2000

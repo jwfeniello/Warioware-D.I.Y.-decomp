@@ -1,10 +1,11 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kReadThemeText gCenterSteps[366]  /* 021eb3ec */
 extern "C" {
 extern unsigned char *gCenterWork;
-int GetTransferHolder(), MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
+int MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
     ParseNumberText(unsigned char *text);
 extern unsigned char str_CT000_txt[];            /* "CT000.txt" */
 void ClearThemeShelves(CenterScene *);

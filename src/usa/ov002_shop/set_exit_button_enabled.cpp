@@ -1,16 +1,16 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern int gShopEntryMode;
 /* data_ov002_021efff0 / data_ov002_021f01cc: the layout record of the exit
  * button in entry mode 2 and in the other modes. */
 extern u8 target_021efff0[], target_021f01cc[];
 extern MemberCallbackRecord gShopSteps[];
 void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *),
-    SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord),
-    SetControlVisibility(MenuSprite *, int), SetMotionReverse(MenuSprite *, int);
+    SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord);
 }
 
 /* Shows or hides the two sprites of the pair list. When `active`, the first

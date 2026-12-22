@@ -1,4 +1,5 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned U;
 extern "C" {
 extern MpMgr *gMpMgr;   /* the session object */
@@ -6,7 +7,7 @@ extern MpMgr *gMpMgr;   /* the session object */
  * (020c0924) are both 1, read through the table and directly */
 extern int gMpPacketConstants[], InitChannelBuffers_data_020c091c, InitChannelBuffers_data_020c0924;
 void ResetChannelManagerSlots(MpSRMgr *), AllocMpPacketRing(MpSRMgr *),
-    AllocMpPeers(MpSRMgr *), ClearMpPeers(MpSRMgr *), MpAssertFailed(int line);
+    AllocMpPeers(MpSRMgr *), ClearMpPeers(MpSRMgr *);
 U GetMpChildPacketSize(MpSRMgr *), GetMpParentPacketSize(MpSRMgr *);
 void *AllocMpBuffer(MpMgr *, U);
 }

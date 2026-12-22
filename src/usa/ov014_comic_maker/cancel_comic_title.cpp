@@ -1,9 +1,8 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-void SetMotionReverse(MenuSprite *, int);
-void StartMotionDelay(Keyboard *, int);
 }
 
 /* The keyboard's cancel (COMIC_CB_CANCEL_TITLE, proposed CancelComicTitle):

@@ -3,16 +3,13 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Entry 70 of the callback table: OpenCelImportPicker. */
 #define CALLBACK_OPEN_GRID_PANEL 70
 
 extern GraphicsCallback gPaintScreenCallbacks[]; /* the callback table */
-extern void SetControlVisibility(GraphicsWidget *, s32);
-extern void SetMotionReverse(void *, s32);
-extern void MoveDisplayObjectTo(GraphicsWidgetList *, s16, s32, u16, u8);
-extern void StartMotionDelay(void *, u16);
-extern void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
 
 /* Press handler of picker button [34] while a frame is picked: goes back
  * to picking an animation. Deactivates the control at 0xC84, sets

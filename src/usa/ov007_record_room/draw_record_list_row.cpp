@@ -1,9 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void SetSpriteAnimationIndex(u8 *, short), SetControlVisibility(void *, int),
-    CopyCanvasToVram(CanvasSurface *, int, int);
-int GetSpriteTileNumber(u8 *);
+void CopyCanvasToVram(CanvasSurface *, int, int);
 }
 
 /* Draws row widget `row` of the list: the bank icon (by source and page),

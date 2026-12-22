@@ -4,6 +4,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 extern s32 gSaveManagerHigh;
@@ -15,10 +17,7 @@ s32 CheckLessonWinFirstOffSecondOn(MicrogameEditor *);
 s32 CheckLessonWinTwoPatterns(MicrogameEditor *);
 u32 ReadRuleBits(s32, s32, s32);
 u32 ClampRuleValue(u32, u32, u32);
-void PauseMicrogame(void *);
-void ResumeMicrogame(void *);
 void UpdateMicrogameInputAndSimulation(void *);
-void NNS_SndPlayerStopSeqAll(s32);
 }
 
 /* The edited game, read from data_021cad24 + 0xB2C as the retail

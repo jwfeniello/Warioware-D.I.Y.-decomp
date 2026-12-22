@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern u8 gSaveManager[];
 void CopyTilemapRectangle(BgLayer *, int, int, int, int, CompanyTilemap *, int, int),
     StartSpriteSwing(CompanySwingSprite *, int, int);
 }

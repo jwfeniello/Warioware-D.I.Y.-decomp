@@ -1,4 +1,5 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_menu_ui.h"
 struct LidFlags {
     unsigned char pad[4];
     unsigned char busy;
@@ -20,7 +21,6 @@ struct Object_020ca010 {
 extern "C" {
 void UpdateServerClock(CenterScene *);
 void DimBehindWindow(CenterScene *);
-unsigned char UpdateMessageWindow(unsigned char *);
 void UpdateDelayedSound(CenterScene *);
 void WatchLinkErrors(CenterScene *);
 void UpdateSignalStrength(CenterScene *);

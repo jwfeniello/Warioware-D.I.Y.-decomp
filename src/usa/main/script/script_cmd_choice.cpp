@@ -1,5 +1,6 @@
 #include "wwdiy/music_editor.h"
 #include "wwdiy/script_commands.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern "C" {
 extern u8 gMessageBank[];
@@ -12,8 +13,7 @@ extern SceneCallback gScriptChoiceCallbacks[], ScriptCmdChoice_data_020c22b4, Sc
 #define CHOOSE_FIRST_OF_3 ScriptCmdChoice_data_020c22a4
 #define CHOOSE_SECOND_OF_3 gScriptChoiceCallbacks[3]
 #define CHOOSE_THIRD_OF_3 gScriptChoiceCallbacks[0]
-void LoadUpperScoreBackground(NoteEditor *), OpenScriptTextWindow(NoteEditor *, int show),
-    SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int), ConfigureScoreWindow(NoteEditor *);
+void LoadUpperScoreBackground(NoteEditor *), OpenScriptTextWindow(NoteEditor *, int show);
 const char *GetMessageString(u8 *banks, int message);
 /* (scene, tilemap, text, first character, margins and the area in tiles) */
 void SizePromptToText(SceneBase *, void *tiles, const char *text, int firstTile, int, int, int, int);

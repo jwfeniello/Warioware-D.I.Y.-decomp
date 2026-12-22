@@ -63,6 +63,14 @@ are kept in [data/sources.tsv](../data/sources.tsv) and
 uses readable names. Rename or move files with git and then update the
 `source` column of both tables.
 
+**Shared declarations.** A routine or global that several sources call is
+declared once, in [include/wwdiy/decls](../include/wwdiy/decls): one header
+for each `main/` folder and `itcm` (the routines defined there),
+`main_data.h` for the main binary's globals, and one for each overlay. A
+source includes the headers it needs; it keeps its own declaration only when
+it sees the routine or global through another type (a typed view of a
+struct, for example) or uses it alone.
+
 **Which files to read.** Every file here is the current version: the build
 uses it. A `_nonmatching` folder holds drafts of functions that don't compile
 to the original code yet.

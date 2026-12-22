@@ -1,13 +1,12 @@
 typedef unsigned short u16;
 typedef short s16;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_graphics.h"
 
 
 extern SceneCallback gMakerCallbacks[];
 /* Entry 3 of gMakerCallbacks, RestartControlSpriteAnimation. */
 #define MAKER_CB_RESTART_PREVIEW 3
-void SetSpriteAnimationIndex(void *, s16);
-void StartMotionDelay(void *, u16);
 
 #define PREVIEW_SPRITE_END 0xC8
 

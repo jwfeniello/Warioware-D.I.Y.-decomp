@@ -3,18 +3,15 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 extern MusicCallback gNoCallback; /* empty callback */
 extern u8 gInstrumentPickerVtable[];
-s32 DestructSoundPlayer(void *);
-s32 DestructSprite(void *);
-void * DestructImageBuffer(void *);
-void * ConstructSoundPlayer(void *);
 void * ConstructDisplayContainer(void);
 void * ConstructDisplayContainerB(void *);
-void * ConstructSpriteB(void *);
-void ConstructImageBuffer(void *);
-void __cxa_vec_ctor(void *, s32, s32, void *, void *);
 
 /* Constructor of the instrument picker panel. ConstructDisplayContainer is
  * called without an argument: `picker` is still in r0. */

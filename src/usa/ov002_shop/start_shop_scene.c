@@ -4,6 +4,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/ov002_shop.h"
 #define NULL 0
 
 extern SceneCallback gNoCallback;
@@ -51,7 +52,6 @@ void ShowHomeControls(ShopScene *);
 void SelectHomeOption(ShopScene *, s32, s32);
 void SelectBoothOption(ShopScene *, s32, s32);
 void SetUpShelfView(ShopScene *, s32, s32);
-void FinishListAnimations(void *, void *);
 void ShowBoothSigns(ShopScene *, s32, s32);
 void ShowShopMessageText(ShopScene *, s32);
 void RankShopSales(void *, void *, s32);

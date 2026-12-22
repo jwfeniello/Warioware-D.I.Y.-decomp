@@ -1,10 +1,10 @@
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
-void StopSoundPlayer(void *, int), PlaySoundEffect(void *, int),
-    StopSoundEffect(void *, int), StartDisplayFade(void *, int, int, int, int);
 }
 /* listControl's callback slot, at the offset of an EditorControl's onFinish. */
 #define LIST_CONTROL_ON_FINISH 0xb4

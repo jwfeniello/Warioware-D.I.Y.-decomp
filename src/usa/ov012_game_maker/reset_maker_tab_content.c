@@ -2,9 +2,11 @@ typedef int s32;
 typedef short s16;
 #include "wwdiy/microgame_maker.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-s32 QueueCanvasToVram();
-s32 PlaySoundEffect();
 s32 ClearGameBackground();
 s32 InitGameSongPatterns();
 s32 ClearAllObjectsRules();
@@ -22,9 +24,6 @@ s32 DrawSongOverviewNotes();
 s32 UpdateSongOverviewMarks();
 extern s32 *MAKER_GAME_SYMBOL;
 extern SaveManagerHigh gSaveManagerHigh;
-extern s32 gMakerAssemblyItem;
-extern s32 gMakerArtItem;
-s32 GetSpriteTileNumber();
 
 /* Resets the part of the game the tab shows, then redraws the screen:
  * art tab with the background chosen: ClearGameBackground and the

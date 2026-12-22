@@ -1,11 +1,13 @@
 #include "wwdiy/factory_settings.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_0219f010[], gSound[];   /* see OpenSceneActionPrompt_021e0b70; the sound manager */
 extern SaveManager gSaveManager;
-void CancelPromptWindow(FactoryScene *), UpdateSaveDayAndMacCheck(SaveManager *),
-    StartDisplayFade(void *, int, int, int, int), StopMusic(u8 *, int);
+void UpdateSaveDayAndMacCheck(SaveManager *);
 }
 #define UNKNOWN_0219F010_D3 0xD3
 

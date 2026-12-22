@@ -5,12 +5,12 @@
 #define NNS_G2dSetCellAnimationSequence_call target_02089b04
 #define InsertPrioList_call target_0208c8cc
 #define NewSection_call target_0208de44
+#include "wwdiy/decls/main_lib_network.h"
 
 extern void NNS_FndAppendListObject(NNSFndList *list, void *object);
 extern void NNS_FndInsertListObject(NNSFndList *list, void *before, void *object);
 extern void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 extern void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
-extern void NNS_FndDestroyFrmHeap(void *heap);
 extern void *NNS_FndAllocFromFrmHeapEx(void *heap, u32 size, int alignment);
 extern BOOL NNS_FndRecordStateForFrmHeap(void *heap, u32 tag);
 extern BOOL NNS_FndFreeByStateToFrmHeap(void *heap, u32 tag);

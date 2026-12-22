@@ -1,4 +1,5 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
 typedef int s32;
 typedef signed char s8;
 
@@ -10,7 +11,6 @@ typedef signed char s8;
 #define PAGE_FADE_C8 0x20
 
 extern s32 gCompanyCallbacks[];
-void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
 
 /* The page turn of the explanation pages (HandleMenuRecordNextPage and
  * HandleMenuRecordPrevPage): fades out with fade.engines PAGE_FADE_C8,

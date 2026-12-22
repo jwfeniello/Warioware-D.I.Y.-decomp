@@ -1,10 +1,10 @@
 #include "wwdiy/scene_globals.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
 
 void ReplaceSceneMode();
 void InitSceneGlobals();
 void InitSaveDataAndClear();
-extern int gSaveRecord2000;
 /* Declared as words: with the struct types the stores come out in another
  * order. */
 extern int gSceneGlobals, gSceneGlobalDefaults;

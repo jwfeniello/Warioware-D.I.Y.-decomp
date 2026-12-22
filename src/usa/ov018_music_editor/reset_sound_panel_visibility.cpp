@@ -1,6 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
-extern "C" void SetControlVisibility(void *, int);
+#include "wwdiy/decls/main_graphics.h"
 
 /* Clears flag24C4 and shows widgets314C[1] (shown while the flag is 0). */
 extern "C" void ResetSoundPanelVisibility(NoteEditor *editor) {

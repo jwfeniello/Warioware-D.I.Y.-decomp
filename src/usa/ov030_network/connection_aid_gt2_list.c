@@ -1,11 +1,11 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern int gpGetInfo();
 extern ConnectionInfo *target_0206c9f4();      /* gt2GetConnectionData */
 extern int qr2_send_statechanged();
 extern int MIi_CpuClear32();
 extern int DWCi_IsValidAID();
-extern int DWCi_SetState();
 extern int DWCi_CancelPreConnectedServerProcess();
 extern MatchControl *DWCi_GetMatchCnt();
 extern void DWCi_GPGetInfoCallback_RecvAuthMessage();

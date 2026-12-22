@@ -1,7 +1,7 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-void SetControlVisibility(StageSprite *sprite, int visible);
 void SetStageSpritePosition_ov026(StageSprite *sprite, short x, short y);
 }
 

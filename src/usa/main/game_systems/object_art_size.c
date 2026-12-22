@@ -1,7 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-int IsObjectSlotUsed(u8 *game, int object);
-int GetObjectArtFrameCount(u8 *game, int object, int art);
 
 #define GAME_OBJECT(game, object) (&((SavedObject *)((game) + GAME_OBJECT_RECORDS))[object])
 

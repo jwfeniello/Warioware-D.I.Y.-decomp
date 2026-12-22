@@ -1,4 +1,6 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef int s32;
 typedef signed char s8;
 
@@ -7,8 +9,6 @@ typedef signed char s8;
 #define VOLATILE(field) (*(volatile __typeof__(field) *)&(field))
 
 extern s32 gCompanyCallbacks[];
-void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
-void ShowButtonStateAndPlaySound(CompanyScene *scene, CompanySprite *button, s32 state, s32 animation, s32 sound);
 
 /* The lessons room's back button (lessonSprites[14]): fades out to the
  * class room (COMPANY_CALLBACK_LESSONS_TO_CLASS: SwitchMenuDisplayMode). */

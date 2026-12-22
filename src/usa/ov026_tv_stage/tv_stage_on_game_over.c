@@ -1,8 +1,8 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
-extern int PlaySoundIfEnabled();
-extern int SetControlVisibility();
-extern int IsSaveFlag2ClearOrEditLocked();
 extern int ShowTvSet();
 
 /* onGameOver (slot 70): the game over music; the set is shown once more for

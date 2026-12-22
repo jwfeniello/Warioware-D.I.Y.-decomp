@@ -1,13 +1,10 @@
 
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
-extern "C" {
-void SetControlVisibility(MusicWidget *, int), ClearMotion(u8 *),
-    PushShownMotionKeyframe(u8 *, int, int, int, int, int),
-    PushMotionKeyframe(u8 *, int, int, int, int, int, int), DrawInstrumentGroupIcons(MusicInstrumentPicker *),
-    PlaySoundEffect(MusicSound *, int);
-}
 
 #define SOUND_GROUP_CHANGE 97
 

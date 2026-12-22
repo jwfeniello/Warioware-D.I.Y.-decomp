@@ -1,14 +1,12 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern OSThreadInfo OSi_ThreadInfo;
 extern OSMutex gRegionMutexes[CRITICAL_REGIONS];
-extern s32 gRegionOwners[CRITICAL_REGIONS];
-extern s32 gRegionDepths[CRITICAL_REGIONS];
 extern float gFloatNan;
 
 extern BOOL OS_TryLockMutex(OSMutex *mutex);
-extern void OS_LockMutex(OSMutex *mutex);
-extern void OS_UnlockMutex(OSMutex *mutex);
 extern void MATHi_CRC8Update(const u8 *table, u8 *sum, const void *data, u32 size);
 extern void MATHi_CRC16UpdateRev(const u16 *table, u16 *sum, const void *data, u32 size);
 extern int __register_atexit(void (*function)(void));

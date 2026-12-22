@@ -1,11 +1,12 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 typedef void (CenterScene::*Page)(int show, unsigned char first, int prepare);
 extern "C" {
 extern Page gNoCallback;
-void SetSignalShown(CenterScene *, int, int), SetCenterStep(CenterScene *, int, Page),
-    HideWirelessMarks(CenterScene *), HideSelectionMarks(CenterScene *),
-    SetSpriteAnimationIndex(unsigned char *, short), SetControlVisibility(unsigned char *, int);
-int IsInWarehouse(CenterScene *), IsInStore(CenterScene *);
+void SetSignalShown(CenterScene *, int, int), HideWirelessMarks(CenterScene *),
+    HideSelectionMarks(CenterScene *);
+int IsInWarehouse(CenterScene *);
 }
 /* Animations of the top screen's sign and worker. */
 #define ANIM_SIGN_NONE 0               /* and the sign is hidden */

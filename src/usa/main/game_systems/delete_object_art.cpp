@@ -3,10 +3,7 @@
 // func_02031728: packs the frames of every art to the front of the art
 // blocks (proposed CompactObjectArtBlocks).
 #define CompactObjectArtBlocks target_02031728
-extern "C" {
-int IsObjectSlotUsed(u8 *, int), GetObjectArtFrameCount(u8 *, int, int);
-void CompactObjectArtBlocks(u8 *game);
-}
+#include "wwdiy/decls/main_game_systems.h"
 // Byte `field` of the record of `object`, at its offset within the game.
 #define OBJECT_BYTE(game, object, field) \
   ((game) + (object) * GAME_OBJECT_RECORD_SIZE)[GAME_OBJECT_RECORDS + OFFSET_OF(SavedObject, field)]

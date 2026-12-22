@@ -1,16 +1,20 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
 int GetObjectArtFrameCount(u8 *, int, int); /* frame count */
-void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, int, int), PlaySoundEffect(GraphicsSound *, int),
+void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, int, int),
     ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
     ClampCanvasScrollAndUpdateArrows(GraphicsEditor *),
-    DrawSelectionFrame(GraphicsEditor *), ShowEditedImageOnSubScreen(GraphicsEditor *), UpdatePlayButtonIcon(GraphicsEditor *, int),
-    UpdateGraphicsMenuObjects(GraphicsEditor *, int), SetZoomLevelIcon(GraphicsEditor *),
-    SetControlVisibility(GraphicsWidget *, int);
+    DrawSelectionFrame(GraphicsEditor *),
+    ShowEditedImageOnSubScreen(GraphicsEditor *),
+    UpdatePlayButtonIcon(GraphicsEditor *, int),
+    UpdateGraphicsMenuObjects(GraphicsEditor *, int),
+    SetZoomLevelIcon(GraphicsEditor *);
 }
 
 /* Press handler of what is probably the play button: refuses (prompt 2,

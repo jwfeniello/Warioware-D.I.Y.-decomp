@@ -1,9 +1,9 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
-void RetryCardOperation(BackupDevice *), AcquireDeviceLock(BackupDevice *),
-    OS_UnlockCard(u16), RetryCardCommandB5();
+void RetryCardOperation(BackupDevice *), AcquireDeviceLock(BackupDevice *), RetryCardCommandB5();
 int ReadCardWithRetry(void *, unsigned, unsigned, int), GetCardNandError();
 }
 

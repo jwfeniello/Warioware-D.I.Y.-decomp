@@ -1,10 +1,9 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 extern "C" {
-extern u8 gSaveManager[];
-extern int gShopKind, gShopEntryBooth, gShopShelfPage, gShopSlot;
 extern MemberCallbackRecord gShopSteps[];
 int IsCreationHeaderValid(u8 *), CanUseSelectedMenuEntry(ShopScene *);
 void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),

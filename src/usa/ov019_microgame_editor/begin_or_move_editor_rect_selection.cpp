@@ -1,12 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-/* key input: +0 keys held, +0x78 nonzero while keys are read */
-extern "C" u8 gKeyInput[];
-extern "C" short GetTouchXOnDisplayObject(EditorControl *);
-extern "C" short GetTouchYOnDisplayObject(EditorControl *);
-extern "C" void PlaySoundOnce(void *, int);
-extern "C" void SetControlVisibility(EditorSprite *, int);
 extern "C" void ResetEditorStageControls(MicrogameEditor *, int drawGraphic);
 extern "C" void RemoveEditorDrawnArea(MicrogameEditor *);
 

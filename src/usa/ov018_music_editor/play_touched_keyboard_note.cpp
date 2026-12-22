@@ -1,16 +1,15 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern "C" {
 extern u8 gTouchInput[];  /* touch state passed to GetTouchHistoryEntry */
-extern u8 gKeyboardKeyShapes[];  /* enum KeyShape per note slot */
 unsigned short *GetTouchHistoryEntry(u8 *, int);
 short GetTouchYInMusicWidget(MusicWidget *, int);
-void ClampInt_021de4e0(int *, int, int),
-    PlayMelodicTrackNote(NoteEditor *, int, int, int, int, int),
+void PlayMelodicTrackNote(NoteEditor *, int, int, int, int, int),
     PlayDrumTrackNote(NoteEditor *, int, int, int, int);
 }
-extern "C" int gMusicEditTrack;
 
 #define KEYBOARD_BOTTOM 76  /* touch y of the bottom of the keyboard */
 

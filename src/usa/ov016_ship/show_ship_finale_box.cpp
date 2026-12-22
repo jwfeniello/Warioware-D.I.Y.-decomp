@@ -1,9 +1,10 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
-void SetWidgetListVisibility(ShipList *, int), SetControlVisibility(void *, int),
-    CopyWholeTilemap(BgLayer *, int, BgLayer *);
+void CopyWholeTilemap(BgLayer *, int, BgLayer *);
 }
 extern "C" void SetShipLiftMotion(ShipScreen *, ShipList *);
 /* ShipSprite.attributes as bit fields: writing the priority this way

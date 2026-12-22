@@ -1,9 +1,10 @@
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern int gStagePlateVtable;        /* CShop::CStagePlate's vtable */
-extern int gShopBooth, gShopOption, gShopSlot;
 
 void ConstructImageBuffer(CanvasSurface *image);
 void DestructImageBuffer(CanvasSurface *image);
@@ -14,8 +15,6 @@ void FreePalette(PaletteBuffer *palette);
 void ConstructCase(ShopCase *item);
 void DestructCaseBase(ShopCase *item);
 void ReleaseCase(ShopCase *item);
-void OpenMessageWindow(void *window, int delay);
-void CloseMessageWindow(void *window, int delay);
 void PlaySoundEffect(void *player, short sound);
 void FillTilemapRange(BgLayer *layer, int cell);
 void PushShownMotionKeyframe(void *motion, int time, int animation, int x, int y, int curve);

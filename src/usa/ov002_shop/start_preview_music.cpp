@@ -1,11 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern "C" {
-extern int gShopKind;
-extern u8 gShopRecordSong[], gShopGameSong[];
-void InitTempoTiming(ShopMusicTiming *, int);
-}
 
 /* Starts the preview music of the chosen creation: sets musicPlaying,
  * starts the timing at step 0 and takes the swing and the tempo from the

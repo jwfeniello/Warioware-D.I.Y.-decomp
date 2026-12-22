@@ -2,15 +2,14 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern GraphicsCallback gNoCallback; /* the empty callback */
-extern s32 gGraphicsEditFrame; /* frame being edited */
-void PlaySoundEffect(GraphicsSound *, s32);
-void StopSoundPlayer(GraphicsSound *, s32);
-void SetSpriteAnimationIndex(void *, s16);
-void SetEntryAnimation(GraphicsWidget *, s32, s32);
 void FreeCanvasEffectBuffers(GraphicsCanvas *);
-void ReturnMessageBar(GraphicsEditor *);
 void UpdateUndoButton(GraphicsEditor *);
 
 #define TOOL_ERASER 9 /* tool 9, probably the eraser */

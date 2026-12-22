@@ -1,9 +1,9 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
-void SetControlVisibility(EditorControl *, int visible);
 void DrawEditorExampleCaption(MicrogameEditor *, int count);
 void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *, int);
 }

@@ -1,15 +1,16 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-extern int gShopShelfPage, gShopEntryTab, gShopSlot;
-void SetEntryAnimation(MenuSprite *, int, int), target_021e471c(ShopScene *, SceneList *),
+void target_021e471c(ShopScene *, SceneList *),
     SetMenuSecondaryActionButtons(ShopScene *, int, int, MemberCallbackRecord),
     HideCase(ShopCase *), StartStatRowsDelay(ShopScene *),
-    SetSelectedEntryPanelCallback(ShopScene *, int), SetMotionReverse(MenuSprite *, int),
-    SetControlVisibility(MenuSprite *, int);
+    SetSelectedEntryPanelCallback(ShopScene *, int);
 ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
 }
 

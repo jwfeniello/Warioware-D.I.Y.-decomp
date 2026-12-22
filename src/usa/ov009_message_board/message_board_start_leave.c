@@ -1,8 +1,7 @@
 #include "wwdiy/message_board.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_system.h"
 
-void ReturnToPreviousScene(void *manager);
-void StopStreamEffect(void *player);
 void CollectUnlockedItems(void *save);
 void WriteSaveAndWait(void *save);
 void StartSceneBase(MessageBoard *board);

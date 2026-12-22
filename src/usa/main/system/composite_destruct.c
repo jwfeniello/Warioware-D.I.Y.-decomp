@@ -9,8 +9,7 @@ typedef struct Composite {
 extern int gCompositeVtable;            /* IComposite's vtable */
 extern int gCompositeTaskVtable;            /* ... for its Task */
 void **DestroyVectorStorage_02001dd4(void **);
-void DeleteAllChildren(void *);          /* deletes the children and empties the list */
-void OperatorDelete_02002878(void *);
+#include "wwdiy/decls/main_system.h"
 
 /* The destructor: deletes the children and frees the
  * list. */

@@ -5,19 +5,18 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern EditorCallback gNoCallback;  /* the empty callback */
 extern s32 gMessageBank;
 s16 GetEditorToolbarOffset(MicrogameEditor *);
-s32 IsSaveFlag2ClearOrEditLocked(void);
 s8 *GetMessageString(s32 *bank, s32 id);
 u32 JumpObjectMotionToEnd(EditorControl *);
-void PlaySoundIfEnabled(u8 *sound, s32 id);
 void SetMotionReverse(EditorControl *, s32 active);
 void PlayMotionWithCallback(EditorPanel *, s32, EditorCallback);
 void PlaceDisplayObjectAt(EditorControl *, EditorControl *);
 void MoveDisplayObjectTo(EditorPanel *, s32 x, s32 y, u32, u8);
-void DrawPromptTextLayer(MicrogameEditor *, u8 *image, s32 text);
 /* Probably draw the rows of the rule-item list / the win-condition list. */
 s32 DrawEditedRuleText(MicrogameEditor *, s32, s32, s32);
 void DrawWinGroupText(MicrogameEditor *, s32, s32, s32);

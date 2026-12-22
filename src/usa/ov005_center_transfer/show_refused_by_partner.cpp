@@ -1,4 +1,7 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* Entries of the callback table, by number. */
 #define gStep38DoNothing ShowRefusedByPartner_data_022050d0
@@ -7,12 +10,8 @@ typedef void (Receiver::*Callback)();
 extern "C" {
 extern Callback gStep38DoNothing;
 extern SceneCallback gCenterSteps[], gNoCallback;
-extern unsigned char gMessageBank[];
-int GetMessageString(unsigned char *, int);
-void ExpandTextMarkers(MenuTextBuffer *, int);
 void SetMessageArg(MenuTextBuffer *, int, int);
 void StartLinkStep(CenterScene *, Callback);
-void ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *);
 void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost);
 void ShowPromptSingleA(CenterScene *, SceneCallback onOk, SceneCallback);
 }

@@ -1,7 +1,7 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern int gEditLock;
 extern MemberCallbackRecord gRecordHomeHandlers[];
 }
 

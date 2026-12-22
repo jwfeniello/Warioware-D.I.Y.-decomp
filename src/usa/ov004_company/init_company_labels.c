@@ -1,6 +1,6 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/itcm.h"
 
-void InitCanvasSurface(CanvasSurface *surface, int widthTiles, unsigned int heightTiles);
 void LoadCompanyLabelFont(CompanyLabels *labels);
 
 /* Prepares the label canvases: empties both text caches, loads the font,

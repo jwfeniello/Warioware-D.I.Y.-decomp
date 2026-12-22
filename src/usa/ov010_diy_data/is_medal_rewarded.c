@@ -1,6 +1,6 @@
 #include "wwdiy/diy_data.h"
+#include "wwdiy/decls/main_data.h"
 
-extern unsigned char gMedalStates[];
 
 /* Returns 1 when medal `medal` is MEDAL_REWARDED_NEW or MEDAL_REWARDED:
  * the details then show its reward icon. */

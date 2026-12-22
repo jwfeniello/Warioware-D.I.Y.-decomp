@@ -3,13 +3,12 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern EditorCallback gNoCallback;   /* the empty callback */
 extern u8 gSaveManagerHigh[];
 s16 GetEditorToolbarOffset(MicrogameEditor *);
 s32 IsObjectSlotUsed(s32, s32);
-void PlaceDisplayObject(void *, s16, s16);
-void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
 void RefreshObjectAnimationSlotPreviews(MicrogameEditor *);
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).

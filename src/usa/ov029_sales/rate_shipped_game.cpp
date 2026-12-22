@@ -1,11 +1,13 @@
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern u8 gRandom[], gSaveManager[];
+extern u8 gRandom[];
 int ComputeArtScore(ShopRatedGame *), ComputeMusicScore(ShopRatedGame *),
     ComputeRulesScore(ShopRatedGame *), GetStrongestRatingAspect(int, int, int),
-    RandomRangeInclusive_01ff80b4(u8 *, int, int), CountEarnedMedals(u8 *);
+    CountEarnedMedals(u8 *);
 void ClampS8_021f2a70(s8 *, int, int);
 }
 /* value * weight in 20.12, rounded. */

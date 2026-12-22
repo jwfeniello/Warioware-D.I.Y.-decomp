@@ -1,8 +1,7 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern void SetMotionReverse(MakerMaticSprite *control, int active);
-extern void StartMotionDelay(SceneList *control, int frames);
-extern void ShowButtonStateAndPlaySound(MakerMatic *scene, MakerMaticSprite *button, char a, int b, int c);
 
 /* Press handler of the copy button: greys out the back, edit and delete
  * buttons, shows the copy mode's two buttons, and locks the screen for 8

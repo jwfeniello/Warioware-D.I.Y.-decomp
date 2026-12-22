@@ -1,6 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 void DecodeStoreDate();
-void SetFooterButton();
 void SelectControl();
 void ShowCase();
 void PreviewCreation();

@@ -1,25 +1,18 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
-extern int gGraphicsSelectorObject;                  /* object of the animation selector */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-unsigned short GetFreeObjectTileCount(u8 *);
-int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation */
-int CountObjectArts(u8 *, int), CountArtBlocks(u8 *, int, int),
-    GetObjectSize(u8 *, int);
-void PlaySoundEffect(GraphicsSound *, int),
-    SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
-    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
-    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    StartMotionDelay(void *, int), SetMotionReverse(GraphicsWidget *, int),
-    PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
-    SetMotionOffset(GraphicsWidget *, int, int);
+void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
 /* Entries of the callback table. */

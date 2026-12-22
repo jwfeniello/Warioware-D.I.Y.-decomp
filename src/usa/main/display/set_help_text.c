@@ -1,6 +1,6 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_display.h"
 
-void RestartHelpText();
 
 /* Shows another text on the help line, from its start. The same text again
  * runs on. */

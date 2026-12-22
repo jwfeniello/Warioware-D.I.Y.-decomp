@@ -1,7 +1,7 @@
 typedef unsigned int u32;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void MI_CpuCopy8(const void *source, void *destination, u32 size);
 
 /* Style 5: copies preset accompaniment of rhythmPresets (drum kit, rhythm
  * volume and drum hits) into each generated pattern. */

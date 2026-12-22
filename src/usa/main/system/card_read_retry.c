@@ -1,11 +1,8 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 
-int CloseCardRead();
 int ReadCardSector();
 int CardReadStatusByte();
-int OpenCardReadIfClosed();
-int RestartCardRead();
-int CheckCardTransferArguments();
 
 /* CardNandState.error values set here. */
 #define ERROR_FAILED 5                 /* a call after a failed command */

@@ -4,12 +4,12 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern u8 gCompanyRoom;
 s16 GetCompanyListTop(void *, u8);
-void PlaySoundEffect(void *, s32);
-void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
 /* Sound played on base.sounds[0] for a list arrow. */
 #define SOUND_ARROW 7

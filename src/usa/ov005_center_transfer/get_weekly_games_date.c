@@ -1,6 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern CenterWork *gCenterWork;
-extern int ParseDateText(int *year, int *month, int *day, char *text);
 
 /* The month and day of the list of Weekly Games, from its file name (left
  * alone when there is no list). */

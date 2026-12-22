@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern u8 gCompanyRoom, gCompanyLesson;
 void PlaceDisplayObject(MenuWidget *, short, short), ShowJobDetails(CompanyScene *, int),
     ShowLessonDetails(CompanyScene *, int), ClearMotion(u8 *),
     PushShownMotionKeyframe(u8 *, int, int, int, int, int);

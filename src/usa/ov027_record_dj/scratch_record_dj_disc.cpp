@@ -1,9 +1,9 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned short u16;
 extern "C" {
 extern u8 gTouchInput[];
-u16 *GetTouchPosition(u8 *);
-u16 FX_Atan2Idx(int, int);
 int ConvertDiscAngleToTime(RecordDj *, int);
 }
 

@@ -1,16 +1,16 @@
 #include "generated/text_direction.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-int GetSpriteTileNumber(u8 *);
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
 void NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
 Direction NNSi_G2dGetTextDirection(void *);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 }
 
-extern "C" void CountUtf8Characters(const char *), ConstructImageBuffer(CanvasSurface *),
-    InitCanvasSurface(CanvasSurface *, int, int), DestructImageBuffer(CanvasSurface *),
-    MIi_CpuCopyFast(const u8 *, u8 *, int);
 /* A colour index map applied to every pixel when `remap` is set. */
 extern "C" u8 DrawRemappedSpriteText_data_020b7f0c[];
 

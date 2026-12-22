@@ -3,27 +3,19 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
  ReplaceSceneMode();
  RequestSceneMode();
  MarkRecordPatternEdited();
  SaveSongUndoSnapshot();
 extern u8 gSaveManagerHigh[];
-extern s32 gMusicEditTempo;
-extern s32 gShopEntryBooth;
-extern s32 gShopEntryMessage;
 extern s32 gMusicEditGame;
 extern s32 target_021a2c20;
-extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
-extern s32 gMusicEditOption;
 extern s32 target_021a2c4c;
-extern s32 gShopEntryMode;
-extern s8 gShopFreshEntry;
 extern s8 target_020c0b56;
-extern s8 gShopEntryHome;
 extern s8 target_021a2b68;
 extern u32 gMusicEditPatternIndex;
-extern u32 gArrangementSelectedSlot; /* selected slot; becomes gMusicEditPatternIndex */
 extern MusicSong *gMusicSong;
 extern MusicSong *gMusicEditSong;
 extern u8 target_021a2b60;

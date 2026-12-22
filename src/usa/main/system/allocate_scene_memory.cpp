@@ -1,9 +1,8 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneHeapGlobals gCompanyDoor; /* the bss block at 0x021a2b5c */
-int OS_DisableInterrupts();
-void OS_RestoreInterrupts(int);
 u8 *NNS_FndAllocFromExpHeapEx(SceneHeap *, unsigned, int);
 }
 

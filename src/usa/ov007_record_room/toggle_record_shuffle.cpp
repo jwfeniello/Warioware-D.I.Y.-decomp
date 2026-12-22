@@ -1,8 +1,9 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-void ShowButtonStateAndPlaySound(void *, void *, int, int, int),
-    BuildRecordPlayOrder(RecordPlayer *, unsigned char),
-    ScrollSelectedRecordIntoView(RecordPlayer *), PlaySoundEffect(void *, int);
+void BuildRecordPlayOrder(RecordPlayer *, unsigned char),
+    ScrollSelectedRecordIntoView(RecordPlayer *);
 }
 
 /* Press handler of the shuffle button: toggles shuffle, builds the play

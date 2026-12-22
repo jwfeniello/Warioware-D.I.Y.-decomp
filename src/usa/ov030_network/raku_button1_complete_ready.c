@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
-void OS_Sleep(int milliseconds);
-void scenesetrakubutton1_endScene(void);
 void target_022382d0(void); /* scenesetrakubutton1_procError1, below */
 void target_022383e0(void); /* DWCUtilTestDone_WaitFadeIn, below */
 void target_02238404(void); /* DWCUtilTestDone_Main, below */

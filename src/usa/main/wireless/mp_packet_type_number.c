@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-u16 ByteSwap16(u16 value);
+#include "wwdiy/decls/main_wireless.h"
 
 /* Bits 0-3 of a packet's header, always 0 in the packets this code
  * builds. With `reverseBytes` the header is byte-swapped. */

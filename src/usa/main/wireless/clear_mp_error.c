@@ -1,7 +1,7 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 
 extern int QueueMpStates();
-extern void MpAssertFailed();
 
 /* Clears the session's error, unless it is MP_ERROR_FATAL (returns 0
  * then). The session must be IDLE (assertion); with `shutDown` set the

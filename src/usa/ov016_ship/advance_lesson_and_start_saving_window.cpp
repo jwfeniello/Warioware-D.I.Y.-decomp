@@ -1,11 +1,11 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef unsigned char u8;
 /* data_021cc990: the lesson (tutorial) state of ov004; ints 56-58 are
  * probably the lesson's kind, its number within the kind and its stage. */
 extern "C" {
-extern int gTutorialScript[], gShipKind;
-extern u8 gSaveManager[];
-int GetLessonProgress(u8 *, int, int);
+extern int gTutorialScript[];
 void SetLessonProgress(u8 *, int, int, u8), StartSaveJob(MenuPromptSprite *, int);
 }
 #define LESSON_KIND 56

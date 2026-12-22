@@ -1,11 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
-extern "C" {
-extern u8 gCompanyDoor;
-/* A 20.12 fixed-point operation (main 0208f764), probably the reciprocal:
- * the zoomed-out scale is computed from 7.0. */
-int FX_Inv(int);
-}
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* Words of gScreens[0] (int-sized) the zoom sets: a 2 x 2 scale matrix
  * (37 and 40 the diagonal) and the centre (41, 42), as in

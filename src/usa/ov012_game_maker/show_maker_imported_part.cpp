@@ -2,6 +2,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern "C" {
 void RestoreMakerPanels(MicrogameMaker *scene);
@@ -18,31 +23,20 @@ void PositionAssemblyCursor(MicrogameMaker *scene, s32 immediately);
 void FreeHeapLocked();
 void SetRomDirectory(void *directory);
 s32 LoadFile(void *name, s32);
-void NNS_G2dFontInitAuto(void *font, s32 file);
 s32 GetGameCommand(void *game);
-void DrawRemappedSpriteText(void *sprite, void *font, s32 text, s32, s32, s32);
 void RefreshCreationModeScreen(MicrogameMaker *scene);
-void SetMotionReverse(void *control, s32 active);
-void PlaceDisplayObject(void *control, s32 x, s32 y);
 void MoveDisplayObjectSidewaysThen(void *control, s32 x, s32 frames, s32, SceneCallback done);
-void SetControlVisibility(void *control, s32 visible);
-void StartDisplayFade(void *control, s32 direction, s32 frames, s32, s32);
 void PlaySoundEffect(void *sound, s32 effect);
-s32 GetMessageString(void *bank, s32 message);
 void SizePromptToText(void *scene, void *tiles, s32 text, s32 firstTile, s32, s32 openSound, s32 closeSound, s32);
 void ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst);
 void LoadScreenSoundGroup(void *sound, s32 id);
-s32 IsSaveFlag2ClearOrEditLocked();
 void PlayMusicOnce(void *sound, s32 id);
 
 extern void *MAKER_GAME_SYMBOL;
-extern s32 gMakerArtItem;
 extern u8 str_Common_ov012[];        /* "Common" */
 extern u8 str_OrderFont16_NFTR_ov012[];        /* "OrderFont16.NFTR" */
 extern SceneCallback gMakerCallbacks[];
 extern SceneCallback gNoCallback;
-extern u8 gMakerImporting;
-extern u8 gMessageBank[];
 extern u8 gSound[];        /* the sound system, probably */
 
 /* Prompt text: first BG1 character (SizePromptToText). */

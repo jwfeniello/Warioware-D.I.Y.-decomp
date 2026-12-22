@@ -1,5 +1,10 @@
 #pragma always_inline on
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,11 +16,7 @@ extern "C" {
 void ReleaseSceneResources_021dffd4(RecordHome *home);
 void InitializeScenePromptControls(RecordHome *home);
 void LoadMessageBank(void *a, int b);
-void ResetScreenSettings(void *a);
-void ApplyDisplaySettings(void *a);
 void SetRomDirectory(void *a);
-int GetPaletteIndexForTarget(int a);
-void LoadPaletteFile(void *a, void *b, int c);
 void LoadCharacterGraphicsFile(int a, void *b, int c, int d);
 void LoadObjCharFile(int a, void *b, int c, int d);
 void ResetBackgroundLayers(void *a);
@@ -24,8 +25,6 @@ void FillTilemapRange(void *a, int b);
 void LoadScreenTilemap(void *a, void *b, int c, int d);
 int LoadCellBankFile(void *a, void *b, int c);
 int LoadAnimationBankFile(void *a, void *b, int c);
-void LoadCanvasCharFileWithFormat(void *a, void *b, int c, int d);
-void ClearVramTile(int a, int b);
 void AddRadioButtonArray(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
 void AttachSpriteWidgetToVector(void *a, void *b, void *c, int d, void *e, int f, int g, int h);
 /* A callback passed by value, as its two words. */
@@ -35,9 +34,7 @@ struct Vec2 { int x, y; };
 struct CallbackWords { u32 words[2]; };
 void SetRadioChangeHandler(void *a, void *b, Vec2 v);
 int AddDisplayChild(void *a, void *b);
-int ResumeTutorialScript(void *a);
 void SetUpSceneBalloon(RecordHome *home);
-void HideMask(void *a);
 void SetSpriteAnimParams(void *a, int b, int c, int d);
 void SetControlVisibility(void *a, int b);
 void SetUpEventProcSprite(void *a, int b, int c, int d, int e);
@@ -54,14 +51,8 @@ void DrawRecordTitle(RecordHome *home);
 void ShowRecordSongLength(RecordHome *home);
 void ShowRecordPlaybackTime(RecordHome *home);
 void ApplyRecordEditLock(RecordHome *home);
-void InitTempoTiming(void *a, int b);
-void LoadScreenSoundGroup(void *a, int b);
-int IsSaveFlag2ClearOrEditLocked(void);
-void PlayMusicOnce(void *a, int b);
 void StartDisplayFade(void *a, int b, int c, int d, int e);
 
-extern u8 gMessageBank[];
-extern s32 gEditLock;
 /* File names (Menu/RTH and Menu/Misc). */
 extern u8 gRecordHomeFolder[];   /* "Menu/RTH" */
 extern u8 str_RTHB_NCLR[];   /* "RTHB.NCLR" */

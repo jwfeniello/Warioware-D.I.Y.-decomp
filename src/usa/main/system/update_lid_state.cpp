@@ -1,6 +1,6 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern char gBackupDevice;
 int IsLidOrWorkerIdle(void *), PowerOnLcdsAfterLid(LidState *);
 void TurnScreensOffForLid(LidState *), EnterLidSleep(LidState *), HandleOpenLid(LidState *);
 }

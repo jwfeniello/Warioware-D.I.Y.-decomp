@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 target_021a0b0c[];  /* a tile layer (probably main screen) */
 /* Draws `message` on images2848[0] (24 x 6 tiles, main BG 3); `lower`
  * probably moves it down for a four-row choice. */
-void DrawSceneMessage_021f884c(MicrogameEditor *, int message, int lower),
-    FillTilemapSequence(u8 *layer, int x, int y, int firstTile, int width, int height);
+void DrawSceneMessage_021f884c(MicrogameEditor *, int message, int lower);
 }
 
 /* Where the help text box is shown on the layer, in tiles. */

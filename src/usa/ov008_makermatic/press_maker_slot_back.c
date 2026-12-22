@@ -1,9 +1,9 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern unsigned char gSound[];   /* probably the menu music player */
-void StopMusic(void *player, int frames);
-void StartDisplayFade(SceneFade *fade, int mode, int frames, int a, int b);
-void ShowButtonStateAndPlaySound(MakerMatic *scene, MakerMaticSprite *button, int a, int b, int c);
 
 /* Press handler of the slot screen's back button (probably): fades out in
  * 8 frames into the category screen (MAKERMATIC_CB_BACK_TO_CATEGORIES)

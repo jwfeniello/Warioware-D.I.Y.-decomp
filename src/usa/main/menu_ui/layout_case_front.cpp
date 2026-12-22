@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
@@ -23,16 +25,10 @@ extern const u8 LayoutCaseFront_data_020b8030[];
 extern const s16 target_020b805c[];
 extern const s16 target_020b8086[];
 void PlaceCaseTitle(CreationCase *, MenuSprite *);
-void ClearMotion(void *);
-void PushMotionKeyframe(void *, int, int, int, int, int, int);
 void RestartCaseSpriteAnimation(CreationCase *, MenuSprite *, int);
-int GetPaletteIndexForTarget(s32);
 void LoadPaletteData(void *, int, s32, int, int);
-int GetBackgroundLayerIndex(s32);
-void FillTilemapRange(void *, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
 void SetTilemapRectPalette(void *, int, int, int, int, int);
-void FillTilemapSequence(void *, int, int, int, int, int);
 void MapCaseImage(void *, int, int, int, int, int, int);
 void PlaceCase(void *);
 

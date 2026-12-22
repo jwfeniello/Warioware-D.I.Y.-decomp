@@ -1,8 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-extern u8 gSaveManager[];
-int GetJobStatus(u8 *, int, int), GetJobSlotEntry(u8 *, int, int);
+int GetJobSlotEntry(u8 *, int, int);
 }
 
 /* Reads the job states from the save: a job with a status

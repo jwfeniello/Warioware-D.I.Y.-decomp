@@ -23,11 +23,9 @@ typedef struct Mic {
     unsigned char sampling : 1;    /* 0x2C auto sampling started */
 } Mic;
 
-void DC_FlushRange(void *start, u32 size);
-void MIi_CpuClearFast(u32 value, void *destination, u32 size);
+#include "wwdiy/decls/main_lib_nitro.h"
 /* MIC_StartAutoSampling (see the renames). */
 int target_0209b210(void *param);
-int OS_IsRunOnEmulator(void);
 
 /* Clears the sample buffer, flushes it from the cache and starts the
  * microphone's auto sampling into it, unless it is running already.

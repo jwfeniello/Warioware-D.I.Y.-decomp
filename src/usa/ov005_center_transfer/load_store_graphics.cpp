@@ -1,4 +1,5 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_system.h"
 #define TOUCH_BG 20                /* GRAPHICS_MAIN_ENGINE | GRAPHICS_BG */
 #define TOUCH_OBJ 16               /* GRAPHICS_MAIN_ENGINE */
 #define TOUCH_OBJ_PALETTE 24       /* GRAPHICS_MAIN_ENGINE | GRAPHICS_OBJ */
@@ -9,10 +10,8 @@ extern char str_CenterB1_NCGR_P[], str_CenterB2_NCGR_P[]; /* "CenterB1.NCGR.P", 
 extern char str_CenterO0_NCLR[], str_CenterO1_NCLR[]; /* "CenterO0.NCLR", "CenterO1.NCLR" */
 extern char str_CenterOB0_NCGR_P[], str_CenterOB1_NCGR_P[]; /* "CenterOB0.NCGR.P", "CenterOB1.NCGR.P" */
 extern char str_CenterOB2_NCGR[];     /* "CenterOB2.NCGR" */
-void SetRomDirectory(char *), LoadPaletteFile(u8 *, char *, int),
-    LoadCharacterGraphicsFile(int, char *, int, int), LoadObjCharFile(int, char *, int, int),
-    UploadBigNameTiles(CenterScene *);
-int GetPaletteIndexForTarget(int);
+void SetRomDirectory(char *), LoadCharacterGraphicsFile(int, char *, int, int),
+    LoadObjCharFile(int, char *, int, int), UploadBigNameTiles(CenterScene *);
 }
 
 /* Switches the touch screen between the Center's graphics and the NinSoft

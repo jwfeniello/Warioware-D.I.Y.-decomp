@@ -1,14 +1,13 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern unsigned char gPlayerName[];
 extern unsigned char gSaveBrand[];
 
-void DestructImageBuffer(CanvasSurface *surface);
-void ReleaseImageBuffer(CanvasSurface *surface);
-void DestructSoundPlayer(void *sound);
 void DestructTilemap(BgLayer *map);
 void ReleaseTilemapCells(BgLayer *map);
 void FillTilemapSequence(BgLayer *map, u32 x, u32 y, u32 tile, u32 width, u32 height);

@@ -1,6 +1,8 @@
 
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Entry 124 of the callback table: ResetAnimationAndClearSceneFlag_021eec68. */
 #define CALLBACK_RESET_BUTTON 124
@@ -8,9 +10,8 @@
 /* ov017_graphics_tool.h declares ShowTimedButtonHint with u8 *
  * parameters, hence the casts. */
 extern "C" {
-extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
-void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *), QueueTileLayerUpload(GraphicsTileLayer *),
-    PlaySoundEffect(GraphicsSound *, int);
+void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
+    QueueTileLayerUpload(GraphicsTileLayer *);
 }
 
 /* Probably undo and redo: switches canvasBuffer, so every frame shows the

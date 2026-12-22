@@ -1,4 +1,5 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_display.h"
 
 /* data_021a0b0c: gBgLayers[3], main BG3. */
 extern BgLayer target_021a0b0c;
@@ -8,7 +9,6 @@ void FillTilemapSequence(BgLayer *, unsigned int, int, unsigned short, unsigned 
 void JumpObjectMotionToForwardEnd(void *);
 void SetControlVisibility(void *, int);
 void SetMotionReverse(void *, int);
-void SetWidgetListVisibility(void *, int);
 void DrawPromptText(ShipScreen *, CanvasSurface *, char *);
 void MapTitleTextToMainBg2(ShipScreen *);
 void HideShipLists(ShipScreen *);

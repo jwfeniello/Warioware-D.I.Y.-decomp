@@ -1,4 +1,5 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_network.h"
 typedef unsigned short u16;
 typedef unsigned char u8;
 
@@ -6,7 +7,6 @@ typedef unsigned char u8;
  * is at the length byte. */
 #define TAG(field) tag[(field) - TEXT_TAG_LENGTH]
 
-int NNSi_G2dFontGetTextWidth(void *font, int spacing, const u8 *text);
 
 /* Tag callback of the text drawing: moves past the tag; a colour tag
  * (group TEXT_GROUP_COLOR, ARG0 0) sets the drawing colour from colour

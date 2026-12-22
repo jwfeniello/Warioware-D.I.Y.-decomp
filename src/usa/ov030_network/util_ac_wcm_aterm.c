@@ -4,6 +4,8 @@
  * retail code needs it. */
 #define Call_UtilAcWcm_Disconnect target_0222614d
 #define Call_AtermApc_callback target_022263e1
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/ov030_network.h"
 
 void SOC_Cleanup();
 void OS_Sleep();
@@ -17,11 +19,9 @@ void Call_AtermApc_callback();
 extern void atermset_APCi_Notify();
 extern s32 Call_UtilAcWcm_Disconnect();
 extern s32 AtermApc_GetEvent();
-extern s32 gAtermEvents[4];
 extern AtermState gAterm;
 extern void (*gAtermWcmCallback)(s32, s32);
 s32 target_02084af0();         /* WCM_Init */
-s32 WCM_StartupAsync();
 s32 WCM_CleanupAsync();
 s32 WCM_ConnectAsync();
 s32 WCM_DisconnectAsync();

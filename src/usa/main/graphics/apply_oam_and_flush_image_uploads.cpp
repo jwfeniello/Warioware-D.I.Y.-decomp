@@ -1,13 +1,15 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 /* An NNSG2dImageProxy, opaque. */
 struct ImageProxy {
   int words[9];
 };
 extern "C" {
-void NNS_G2dApplyOamManExToBaseModule(OamManagerEx *), NNS_G2dApplyOamManagerToHW(OamManager *),
+void NNS_G2dApplyOamManExToBaseModule(OamManagerEx *),
+    NNS_G2dApplyOamManagerToHW(OamManager *),
     NNS_G2dInitImageProxy(ImageProxy *),
-    NNS_G2dLoadImage1DMapping(const CharFileData *, int, int, ImageProxy *), FreeHeapLocked(void *);
+    NNS_G2dLoadImage1DMapping(const CharFileData *, int, int, ImageProxy *);
 }
 
 /* Run after the VBlank: copies both engines' OAM managers to the hardware

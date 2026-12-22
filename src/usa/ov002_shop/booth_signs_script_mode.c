@@ -1,26 +1,19 @@
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 #define SHOP_MUSIC_FADE 16         /* frames */
 
-extern int gShopBooth, gShopView;
-extern unsigned char gSound[], gMessageBank[], gTutorialScript[];
+extern unsigned char gSound[], gTutorialScript[];
 extern SceneCallback gNoCallback;
 
-void DestructImageBuffer(CanvasSurface *image);
-void ReplaceSceneMode(void *manager, int mode);
-void RequestSceneMode(void *manager, int mode);
-void OperatorDelete_02002878(void *object);
-void StopMusic(void *sound, int frames);
-void DestructPalette(PaletteBuffer *palette);
-const char *GetMessageString(void *bank, int message);
-void JumpObjectMotionToEnd(void *control);
-void SetControlVisibility(void *control, int visible);
-void SetMotionReverse(void *control, int reverse);
-void SetEntryAnimation(MenuSprite *sprite, int state, int animation);
-int IsTutorialScriptDone(void *script);
 void DestructCaseBase(ShopCase *item);
-void SetMessageWindowText(void *window, const char *text);
-void NNS_SndPlayerStopSeqByPlayerNo(int player, int frames);
 void SetUpViewControls(ShopScene *scene, int view);
 void RankShopSales(ShopScene *scene, void *filter, void *save);
 

@@ -1,6 +1,6 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern int GetSpriteTileNumber(void *image);
 extern void DrawOrientedText(SceneTextCanvas *canvas, int x, int y, int a, int flags, const char *text);
 extern void NNS_G2dTextCanvasInit(SceneTextCanvas *text, SceneCharCanvas *canvas, void *font, int horizontalSpacing, int verticalSpacing);
 extern void NNS_G2dCharCanvasInitForOBJ1D(SceneCharCanvas *canvas, int characters, int width, int height, int colorMode);

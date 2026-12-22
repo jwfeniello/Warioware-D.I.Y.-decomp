@@ -1,13 +1,13 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gShopSteps[];
-extern int gShopShelfPage, gShopSlot;
-void PlayShopButtonSound(ShopScene *, MenuSprite *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
-    SetEntryAnimation(MenuSprite *, int, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
-    ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
+void PlayShopButtonSound(ShopScene *, MenuSprite *, int),
     RefreshRankingTabs(ShopScene *, int), DrawSalesRanking(ShopScene *);
 }
 

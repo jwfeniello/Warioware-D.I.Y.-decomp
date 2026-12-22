@@ -1,13 +1,10 @@
 
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* ov017_graphics_tool.h declares ShowButtonStateAndPlaySound with u8 *
  * parameters, hence the casts. */
-extern "C" {
-void SetMotionReverse(void *, int), MoveDisplayObjectTo(GraphicsWidgetList *, short, short, int, int),
-    SetControlVisibility(GraphicsWidget *, int), StartMotionDelay(void *, int);
-}
 
 /* Press handler of picker button [33] while an animation is picked: goes
  * on to picking a frame. Deactivates the control at 0xC84, slides pickerAnimationPanel

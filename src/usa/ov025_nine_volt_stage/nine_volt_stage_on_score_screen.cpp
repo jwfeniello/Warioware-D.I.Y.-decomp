@@ -1,13 +1,10 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-void SetSpriteAnimParams(StageSprite *sprite, int cells, int animations, int firstTile),
-    SetControlVisibility(StageSprite *sprite, int visible),
-    SetSpriteAnimationIndex(SpriteImage *image, short animation),
-    AddDisplayChild(PlayList *list, StageSprite *sprite),
-    CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
-                         int sourceX, int sourceY),
-    PlaySoundIfEnabled(unsigned char *player, int sound);
+void SetControlVisibility(StageSprite *sprite, int visible), SetSpriteAnimationIndex(SpriteImage *image, short animation), CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
+                         int sourceX, int sourceY);
 }
 
 /* onScoreScreen (slot 72): the street that leads back to the title board,

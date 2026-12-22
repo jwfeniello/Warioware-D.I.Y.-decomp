@@ -1,5 +1,6 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 void PlaceDisplayObjectAt();
 void FinishCreationLoad();
@@ -8,7 +9,6 @@ extern unsigned char gSaveWorkBuffer; /* SaveManager.workBuffers[0] */
 extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
 short GetShelfSlotEntry();
-int _s32_div_f();
 
 /* Shelf.unknown999C, compared as an unsigned number with table entries. */
 #define SHELF_ENTRY_999C(shelf) (*(unsigned short *)&(shelf)->unknown999C)

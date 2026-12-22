@@ -1,9 +1,9 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern "C" {
 extern FriendState gFriendState;
 int DWC_GetFriendDataType(DwcFriendData *);
-void *DWCi_GetUserData();
 void DWC_LoginIdToUserName(void *, DwcFriendData *, char *);
 int strcmp(char *, char *);
 void DWC_SetGsProfileId(DwcFriendData *, int);

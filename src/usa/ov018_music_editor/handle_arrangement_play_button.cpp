@@ -1,11 +1,11 @@
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
-    ShowBarTextThenDefault(ArrangementScene *, int), SetArrangementMode(ArrangementScene *, int);
-void SetSpriteAnimationIndex(u8 *, int);
+void SetArrangementMode(ArrangementScene *, int);
 }
 
 /* Probably the play button of the arrangement scene: shows message

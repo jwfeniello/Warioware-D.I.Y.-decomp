@@ -3,8 +3,8 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_display.h"
 
-extern void SetEntryAnimation(MenuSprite *, int, int);
 
 /* Points `sprite` at layout record `layout` (MenuLayout, wwdiy/menu_ui.h)
  * and takes its frame 0, its position (x at 2, y at 4) and its touch area

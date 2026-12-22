@@ -1,11 +1,11 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
 extern MemberCallbackRecord gArrangementCallbacks[];
 extern MusicSong *gMusicSong;
-extern int gArrangementSelectedSlot; /* selected slot */
-void ReturnMessageBar(ArrangementScene *), StartMotionDelay(void *, int),
-    DrawPromptTextLayer(ArrangementScene *, u8 *, int);
 int IsPatternInUse(MusicSong *, int);
 }
 

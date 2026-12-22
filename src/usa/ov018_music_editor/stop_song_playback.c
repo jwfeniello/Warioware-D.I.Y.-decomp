@@ -2,10 +2,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility(void *, s32);
-void SetEntryAnimation(void *, s32, s32);
-void InitTempoTiming(void *, s32);
 void UpdatePlayheadSprites(void *);
 void StopNoteEditorVoices(void *);
 

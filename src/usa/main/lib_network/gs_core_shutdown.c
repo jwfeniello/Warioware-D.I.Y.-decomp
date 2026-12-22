@@ -1,10 +1,9 @@
 /* GameSpy common: end of the task core. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 GSCore *gsiGetStaticCore(void);
 int gsiInterlockedDecrement(int *counter);
-void gsiEnterCriticalSection(void *lock);
-void gsiLeaveCriticalSection(void *lock);
 void gsiCoreCancelTask(GSTask *task);
 
 /* Gives the core up for one user. The last one cancels all tasks; gsCoreThink

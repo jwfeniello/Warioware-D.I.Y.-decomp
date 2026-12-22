@@ -2,12 +2,11 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern EditorCallback gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 extern u8 gTouchInput[];               /* touch input state */
-u16 *GetTouchPosition();
-void PlaySoundEffect();
-void ReturnMessageBar();
 void ResetEditorIdleTimer();
 void RefreshEditorObjectToolbar();
 void ShowObjectInfoPanel();

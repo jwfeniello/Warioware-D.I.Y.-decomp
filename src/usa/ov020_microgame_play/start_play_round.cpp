@@ -1,5 +1,8 @@
 
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 /* The virtual slots of a button that are called here. */
 struct PlayButtonClass {
   virtual void slot0();
@@ -8,11 +11,8 @@ struct PlayButtonClass {
   virtual void slot3(int);
 };
 extern "C" {
-void SetControlVisibility(void *, int), UpdateSpriteImageMatrix(unsigned char *),
-    PlaySoundIfEnabled(unsigned char *, int), SetPlayMusicTempo(MicrogamePlay *),
-    CopyShelfMediaLook(PlayButton *, PlayButton *);
+void SetPlayMusicTempo(MicrogamePlay *), CopyShelfMediaLook(PlayButton *, PlayButton *);
 int ShowsRoundButtons(MicrogamePlay *);
-unsigned NextMicrogameRandomValue(RandomState *);
 }
 
 /* PLAY_SET_MUSIC_CUES: each game of a 13-game level starts a music cue on

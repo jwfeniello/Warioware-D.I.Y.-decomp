@@ -2,6 +2,12 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 void ** DestructDisplayContainerBase(void *);
 void ** DestructDisplayContainer(void *);
@@ -11,19 +17,9 @@ void ** DestructMask(void *);
 void ** DestructEventProc(void *);
 void ** DestructSongGenerator(void *);
 extern u8 target_02207d8c[];
-extern u8 gNoteEditorVtable[];
-extern u8 vtable_CGTSEditor[];
-extern u8 vtable_CGTSEditor_0220803c[];
-s32 DestructSoundPlayer(void *);
-s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 s32 DestructSpriteEx2(void *);
-s32 DestructDisplayButton(void *);
-void * DestructTilemap(void *);
-void * DestructSceneBase(void *, void *);
 void * DestructInstrumentPicker(void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseSoundEditorResources_021e47a4(void *);
 
 /* Destructor of the note editor: sets the three vtables back, releases the

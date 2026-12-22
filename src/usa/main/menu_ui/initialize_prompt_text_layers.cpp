@@ -1,4 +1,7 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 /* The scene as a class with its control as second base: static_cast to
  * the base gives the receiver the widgets' callbacks run on. Writing
@@ -18,15 +21,10 @@ struct MotionFlags {
 };
 extern "C" {
 extern u8 str_Menu_Misc_020c1a88[], str_MBaseBBoard_NCGR[], gFont[];
-void SetRomDirectory(u8 *), InitCanvasSurface(CanvasSurface *, int, int),
-    LoadCharacterGraphicsFile(int, u8 *, int, int), FillTilemapRange(BgLayer *, int),
+void SetRomDirectory(u8 *),
     CopyTilemapRectangle(BgLayer *, int, int, int, int, u8 *, int, int),
-    FillTilemapSequence(BgLayer *, int, int, int, int, int),
     NNS_G2dCharCanvasInitForBG(SceneCharCanvas *, u8 *, int, int, int),
-    NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, u8 *, int, int),
-    QueueCanvasToVram(CanvasSurface *, int, int),
-    MoveDisplayObjectTo(SceneWidget *, int, int, int, int),
-    AddDisplayChild(SceneList *, SceneWidget *);
+    NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, u8 *, int, int);
 }
 
 #define BAR_SCREEN_SUB_BG1 5             /* gBgLayers index of sub BG1 */

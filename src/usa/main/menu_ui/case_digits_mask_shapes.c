@@ -1,12 +1,11 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned short u16;
 
-int LinearInterpolate(int x, int start, int end, int first, int last);
-void SetControlVisibility(void *control, int visible);
 void RestartSpriteImageAnimation(MenuSprite *sprite);
 void ClearMaskRows(MenuMask *mask);
 void SetMaskRowPair(MenuMask *mask, int distance, int x, int y, int halfWidth);
-int FX_Sqrt(int value);                    /* 20.12 */
 
 /* Places the three digits of a record's length on its sleeve: the minutes,
  * then, after a gap, the tens and ones of the seconds. */

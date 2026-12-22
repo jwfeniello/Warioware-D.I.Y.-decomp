@@ -1,9 +1,9 @@
 typedef unsigned short u16;
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern int gTouchInput;
-extern void ShowButtonStateAndPlaySound(), PlaySoundEffect();
-extern u16 *GetTouchPosition();
 
 /* Press handler of the effect knob (RECORD_DJ_CB_GRAB_EFFECT): the knob
  * follows the stylus up and down (RECORD_DJ_CB_DRAG_EFFECT) until it is

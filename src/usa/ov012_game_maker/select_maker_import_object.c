@@ -1,14 +1,12 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 
-extern int gMakerObject;
-void PlaySoundEffect(void *sound, int effect);
-void SetMotionReverse(void *control, int active);
-void MoveDisplayObjectToObject(void *sprite, void *target, int, int);
-void LoadObjectPreviewFrames(MicrogameMaker *scene);
 void LayoutMakerAnimationPreviews(MicrogameMaker *scene, int object, int);
-void UpdateMakerImportObjectButton(MicrogameMaker *scene);
 
 /* Press handler of the object buttons of the import picker: when another
  * object is pressed, plays the select sound, moves the cursor to it, makes

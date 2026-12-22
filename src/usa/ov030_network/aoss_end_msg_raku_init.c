@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern DwcUtilAossInfo *DWCi_AOSSlEnd_bss_022556c8;               /* gDwcUtilAoss.info */
 int AOSSi_EndLocal(void);
@@ -7,8 +8,6 @@ int ATERMi_ApConfigStart(int channels, int timeout, void (*callback)(), void (*a
 void rakuraku_cbConfig();
 void rakuraku_memAlloc();
 void rakuraku_memFree();
-void OS_Terminate(void);
-void OS_Sleep(int milliseconds);
 
 /* ---- AOSS setup (libaoss.c) ---- */
 

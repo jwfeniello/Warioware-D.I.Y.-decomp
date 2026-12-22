@@ -1,4 +1,8 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned short u16;
 typedef unsigned char u8;
 
@@ -15,15 +19,10 @@ TouchPosition *GetTouchPosition(u8 *);
 void SpawnStaffPenTrail(StaffRoll *, int, int);
 void PlaySoundEffect(u8 *, int);
 void StopSoundEffect(u8 *, int);
-void NNS_SndPlayerSetTrackPan(u8 *, int, int);
-void NNS_SndPlayerSetTrackPitch(u8 *, int, int);
 void UpdateFallingSceneParticles(StaffRoll *);
 void UpdateHangingFigure(StaffRoll *);
 void UpdateStaffBoard(StaffRoll *);
 void LowerHangingFigure(StaffRoll *);
-void SetControlVisibility(void *, int);
-void SetSpriteAnimationIfChanged(u8 *, int);
-void SetSpriteAnimationIndex(u8 *, int);
 void DisplayTwoLineSceneMessage(StaffRoll *, int);
 void RaiseHangingFigure(StaffRoll *);
 /* func_ov011_021e06b8 (not matched yet): sets section `section` up: draws
@@ -33,17 +32,13 @@ void SetupStaffSection(StaffRoll *, int section);
 void SendStaffTargetsAway(StaffRoll *);
 void UpdateStaffTarget(StaffRoll *, int);
 void LoadScreenTilemap(BgLayer *, u8 *, int, int);
-int InterpolateQuadraticOut(int, int, int, int, int);
-int LinearInterpolate(int, int, int, int, int);
 int GetPaletteIndexForTarget(int);
 void LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int);
 void StopMusic(u8 *, int);
-void StartDisplayFade(void *, int, int, int, int);
 void UpdateStaffBurstParticles(StaffRoll *);
 void UpdateStaffExplosions(StaffRoll *);
 
 extern u8 gTouchInput[];
-extern u8 gSaveRecord2000[];
 extern u8 gSaveManagerHigh[];
 /* str_StaffCopyRights_IS_NSCR "StaffCopyRights_IS.NSCR",
  * 021e635c "StaffCopyRights_Nintendo.NSCR", 021e637c "StaffrollB.NCLR". */

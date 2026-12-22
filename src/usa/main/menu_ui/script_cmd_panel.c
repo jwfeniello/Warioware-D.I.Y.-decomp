@@ -1,6 +1,6 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_graphics.h"
 
-int SetControlVisibility();
 int ClearBalloonText();
 int SlideBalloonSpeakers();
 int ReadScriptU8();

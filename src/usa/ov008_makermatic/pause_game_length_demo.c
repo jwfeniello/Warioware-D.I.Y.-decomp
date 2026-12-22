@@ -1,7 +1,6 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetSpriteAnimationIndex(void *image, short animation);
-void StartMotionDelay(void *control, unsigned short frames);
 
 #define RUNNER_ANIM_WAIT 0x79
 #define RUNNER_WAIT_FRAMES 15

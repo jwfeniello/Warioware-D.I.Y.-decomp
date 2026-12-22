@@ -1,11 +1,12 @@
 #include "generated/member_callback.h"
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern SceneCallback gNoCallback;
 /* gRecordDjControlLayout4 is entry RECORD_DJ_NEXT_LABEL of the table, which
  * the code loads through a symbol of its own. */
 extern const RecordLayout gRecordDjControlLayout[], gRecordDjControlLayout4[];
-void SetEntryAnimation(void *, int, int), MoveDisplayObjectTo(void *, int, int, int, int);
 }
 
 /* `done` of the incoming disc label (RECORD_DJ_CB_LABEL_DONE): once it has

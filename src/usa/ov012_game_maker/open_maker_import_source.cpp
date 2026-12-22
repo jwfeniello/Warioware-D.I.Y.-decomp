@@ -13,14 +13,15 @@ typedef unsigned char u8;
 #define gShopFlag2b67 target_021a2b67
 #define gShopFlag0b56 target_020c0b56
 #define gShopFlag2b68 target_021a2b68
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 #define SHOP_ENTRY_CREATION 2
 #define SHOP_IMPORT_BACKGROUND 1
 #define SHOP_IMPORT_OBJECT 2
 #define SHOP_IMPORT_PHRASE 3
 extern "C" {
-extern u8 target_0219f010[], gShopFreshEntry, gShopFlag0b56, gShopFlag2b67, gShopFlag2b68;
-extern int gShopEntryBooth, gShopImportMessage, gShopEntryMode, gMakerArtItem, gMakerTab;
-void RequestSceneMode(void *manager, int mode);
+extern u8 target_0219f010[], gShopFlag0b56, gShopFlag2b67, gShopFlag2b68;
+extern int gShopImportMessage;
 }
 
 /* Callback of the import button once the screen has faded out

@@ -2,10 +2,10 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
 
 extern u16 CountArtBlocks(void *game, s32 object, s32 animation);
 extern u16 GetFreeObjectTileCount(void *game);
-extern s32 gMakerObject;
 extern u8 gMakerWorkGame[];
 extern u8 gSaveManagerHigh[];
 extern void CopyTilemap(unsigned int layer, s32 x, s32 y, MakerTilemap *tiles);

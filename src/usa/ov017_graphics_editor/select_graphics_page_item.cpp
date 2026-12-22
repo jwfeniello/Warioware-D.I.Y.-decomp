@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern short SelectGraphicsPageItem_data_02200a7c[];   /* press sound per page item, every 32nd entry */
-extern int gGraphicsEditTarget;       /* enum GraphicsEditTarget */
 void BuildRotatedStampImage(GraphicsEditor *, int),
-    SetSpriteAnimationIndex(u8 *, int), PlaySoundEffect(GraphicsSound *, int),
     MoveGraphicsToolHighlight(GraphicsEditor *, GraphicsButton *),
-    PlaceStampMark(GraphicsEditor *), PlaceGlyphMark(GraphicsEditor *),
-    SetControlVisibility(GraphicsWidget *, int);
+    PlaceStampMark(GraphicsEditor *), PlaceGlyphMark(GraphicsEditor *);
 }
 extern "C" void BuildTextToolImage(GraphicsEditor *, int); /* text tool image builder */
 

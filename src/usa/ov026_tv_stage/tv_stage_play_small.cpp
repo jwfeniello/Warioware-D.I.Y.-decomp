@@ -1,9 +1,9 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 extern "C" {
 void QueueCanvasToVram(CanvasSurface *, int target, int offset);
 void FillTilemapRange(BgLayer *, int cell);
-int _s32_div_f(int, int);
 }
 
 #define MAIN_BG2_TARGET (GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2)

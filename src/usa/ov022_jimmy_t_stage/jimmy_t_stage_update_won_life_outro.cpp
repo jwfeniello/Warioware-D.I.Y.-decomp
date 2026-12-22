@@ -1,8 +1,8 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern JimmyTStep gJimmyTWonLifeSteps[];
-void SetSpriteAnimationIfChanged(SpriteImage *, int);
 }
 
 /* Hook updateWonLifeOutro: Jimmy is bald for a moment while the afro comes

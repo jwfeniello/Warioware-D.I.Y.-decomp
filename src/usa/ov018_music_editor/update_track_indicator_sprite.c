@@ -2,9 +2,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
-extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
-extern u8 gMusicEditorMode;  /* editor mode flag (ToggleSoundEditorMode) */
 void SetSpriteAnimationIndex(void *, s16);
 
 /* Sets the track indicator (overview[49]): while gMusicEditorMode is set

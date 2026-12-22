@@ -2,8 +2,8 @@
 
 /* CActiveMessage's vtable (gActiveMessageVtable). */
 #define gActiveMessageVtable target_020c07b4
-extern int gActiveMessageVtable;
-void ConstructDisplayContainer(TitleCaption *caption);
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Constructor of a caption (class CActiveMessage): the widget list base and
  * an empty field after it. */

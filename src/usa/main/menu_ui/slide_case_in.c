@@ -1,7 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 
-int PushShownMotionKeyframe();
-int ClearMotion();
 /* The case's callback table (data_020c1ff8): [0] ApplyLayerScrollAndClip,
  * [1] ApplyLayerScrollAndInvokeCallback. */
 extern SceneCallback gCaseCallbacks[];

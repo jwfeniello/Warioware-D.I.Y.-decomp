@@ -2,17 +2,16 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 extern u8 gSaveManagerHigh[];
-extern s32 gEditLock;   /* edit session; see EDIT_SESSION_LESSON */
 s32 CountRuleActions(s32);
 s32 RuleHasLessonEntries(s32, s32, s32);
 s32 IsLessonAction(s32, s32, s32, s32);
 s32 target_02206288(MicrogameEditor *, s32, s32);   /* IsObjectFollowChainClear itself */
 u32 ReadRuleBits(s32, s32, s32);
 u32 ClampRuleValue(u32, u32, u32);
-void PlaySoundEffect(void *, s32);
-void StopSoundPlayer(void *, s32);
 void InvalidateEditorListItems(MicrogameEditor *);
 void SlidePreviewPanelToMiddle(MicrogameEditor *);
 void SlidePreviewPanelDown(MicrogameEditor *);

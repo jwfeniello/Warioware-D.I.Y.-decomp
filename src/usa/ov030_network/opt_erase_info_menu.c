@@ -1,7 +1,6 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-void SVC_WaitByLoop(int loops);
-void PM_ForceToPowerOff(void);
 void target_0222f13c(void); /* sceneopterase_endScene, below */
 void sceneopterase_endScene1(void);
 void DWCUtilInfoMenu_LoadErasedGraphics(void);

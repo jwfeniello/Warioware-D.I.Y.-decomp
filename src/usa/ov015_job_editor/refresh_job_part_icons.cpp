@@ -1,8 +1,8 @@
 #include "wwdiy/job_editor.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
-extern int gJobSelectedPart;
 JobPart *GetJobPart(JobEditor *, int);
 int GetJobPartShape(JobEditor *, int), IsGamePartPainted(u8 *, int);
 void SetControlVisibility(SceneSprite *, int), SetSpriteAnimationIndex(u8 *, short),

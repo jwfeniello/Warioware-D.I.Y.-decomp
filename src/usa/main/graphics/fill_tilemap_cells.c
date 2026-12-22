@@ -1,8 +1,8 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_data.h"
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern int gDmaQueue;
 
 /* Fills `size` bytes of the map's cells from byte `offset` with `value`
  * by DMA, 16 bits at a time: for an affine map the low byte of `value` is

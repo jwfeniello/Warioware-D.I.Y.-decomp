@@ -1,8 +1,8 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern SceneCallback gRecordPlayerCallbacks[];
-void SetSpriteAnimationIndex(void *, int);
-void SetEntryAnimation(void *, int, int);
 }
 
 /* Stops playback: the play button shows and acts as the play button again

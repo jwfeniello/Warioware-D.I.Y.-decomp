@@ -1,7 +1,7 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gCenterSteps2[], gNoCallback;
-void StopSoundEffect(unsigned char *, int);
 /* The command received (enum CenterLinkCommand); with `again` set it waits for
  * another one. */
 unsigned char ReadPartnerCommand(CenterLink *, int again);

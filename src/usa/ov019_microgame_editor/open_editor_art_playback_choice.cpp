@@ -1,13 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
-extern u8 gSaveManagerHigh[], gMessageBank[];
-int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
-    GetMessageString(u8 *, int);
-void PlaceDisplayObjectAt(EditorControl *, EditorControl *),
-    ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
+extern u8 gSaveManagerHigh[];
+int ReadRuleBits(const void *bits, int start, int width);
+void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowEditorQuestionButtons(MicrogameEditor *);
 /* Byte 0x15 of the art's entry: its speed. */
 int GetObjectArtRate(u8 *game, int object, int art);

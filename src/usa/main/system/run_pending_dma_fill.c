@@ -1,11 +1,11 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
 extern u32 MI_HBlankDmaCopy32(u32, s32, s32, u32);
 extern u32 MI_HBlankDmaCopy16(u32, s32, s32, u32);
-extern void MI_StopDma(u32);
 
 #define FILL_DMA_CHANNEL 0
 

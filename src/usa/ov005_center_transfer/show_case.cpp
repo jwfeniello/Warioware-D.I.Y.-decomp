@@ -1,11 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-extern int gCenterCrateKind, gCenterCrateSlot;
 extern CenterWork *gCenterWork;
 extern SceneCallback gCenterSteps2[];
 int GetStoreCellGame(CenterScene *, int cell);    /* the game in a cell of the store's list */
-void CancelCaseLoad(CenterScene *), SlideCaseOut(CreationCase *), JumpObjectMotionToEnd(CreationCase *),
-    SetControlVisibility(CreationCase *, int);
+void CancelCaseLoad(CenterScene *), SlideCaseOut(CreationCase *);
 }
 
 /* Shows or hides the case on the top screen. Showing: `source` (enum

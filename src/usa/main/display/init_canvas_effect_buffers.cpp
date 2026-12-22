@@ -1,9 +1,8 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-void FreeHeapLocked(void *);
-void *AllocWithFlags(int size, int flags);
-void MIi_CpuCopyFast(const void *source, void *destination, int size);
 void *LoadFile(const void *file, int flags);
 }
 

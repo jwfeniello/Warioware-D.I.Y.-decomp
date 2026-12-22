@@ -1,4 +1,6 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_script.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Callbacks are copied as two words (assigning the union compiles to a call
  * in some files). */
@@ -7,9 +9,7 @@ typedef struct { unsigned int word[2]; } CallbackWords;
 extern int gNoCallback;
 extern int gTutorialScript;
 int IsTutorialScriptDone(void *);
-void ReturnToPreviousScene(void *manager);
 void EndTutorialScript(EventProc *);
-void ChangeEventObject(void *scene, int object, unsigned int animation, unsigned int effect);
 
 /* The tutorial stage's step while its script runs (EVENT_CB_STEP_SCRIPT):
  * once the script has ended, ends the processor's work and goes back to

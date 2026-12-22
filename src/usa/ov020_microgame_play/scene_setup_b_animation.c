@@ -1,6 +1,6 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetSpriteAnimationIndex(void *image, int animation);
 void StartPlaySession(MicrogamePlay *play);
 
 /* Scene vtable slot 74 (onSessionStart): StartPlaySession. */

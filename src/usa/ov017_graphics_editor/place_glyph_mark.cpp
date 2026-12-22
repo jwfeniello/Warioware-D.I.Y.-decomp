@@ -1,9 +1,9 @@
 
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-void SetControlVisibility(GraphicsWidget *, int);
 /* x and y in the layout table of the page item buttons, 0x40 bytes a button. */
 extern short target_02200a6a[], target_02200a6c[];
 }

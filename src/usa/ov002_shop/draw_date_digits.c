@@ -7,8 +7,8 @@ typedef unsigned long long u64;
  * the remainder in the high word. */
 extern u64 _s32_div_f(s32, s32);
 extern u64 RuntimeU32Div(u32, u32);
-extern void SetControlVisibility(void *, s32);
-extern void SetEntryAnimation(void *, s32, s32);
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 #define DIGIT_SPRITE_SIZE 0x170  /* sizeof(MenuSprite), wwdiy/menu_ui.h */
 #define DIGIT(i) ((void *) (((int) digits) + (i) * DIGIT_SPRITE_SIZE))

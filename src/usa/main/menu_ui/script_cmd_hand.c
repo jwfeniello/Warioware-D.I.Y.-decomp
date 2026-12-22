@@ -1,12 +1,9 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern unsigned int gScriptOperands;
 unsigned char ReadScriptU8(EventProc *, unsigned char *, unsigned int *);
-void PushAnimationChangeKeyframe(void *motion, int frame, int animation);
-void ClearMotion(void *motion);
-void SetControlVisibility(MenuSprite *, int);
-void MoveMotionIntoPosition(MenuSprite *);
-void SetEntryAnimation(MenuSprite *, int animation, int frame);
 void LoadScriptHandTiles(EventProc *, int hand);
 
 /* Word 0xF4 of the hand, cleared while it moves (EventProc.control120). */

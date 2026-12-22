@@ -1,4 +1,5 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 
 /* DmaQueue and DmaCommand (wwdiy/system.h) with the source word readable
  * both as a 28-bit address (a copy; the retail code masks it) and as the
@@ -21,8 +22,7 @@ void DC_FlushRange(unsigned, unsigned),
     MI_DmaCopy16(unsigned, unsigned, unsigned, unsigned),
     MI_DmaCopy32(unsigned, unsigned, unsigned, unsigned),
     MI_DmaFill16(unsigned, unsigned, unsigned short, unsigned),
-    MI_DmaFill32(unsigned, unsigned, unsigned, unsigned),
-    FreeHeapLocked(void *);
+    MI_DmaFill32(unsigned, unsigned, unsigned, unsigned);
 }
 
 /* Runs the queued DMA transfers (copies, or fills with the value) in

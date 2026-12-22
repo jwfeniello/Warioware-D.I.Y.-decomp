@@ -1,8 +1,5 @@
 #include "wwdiy/company.h"
-extern "C" {
-extern unsigned char gCompanyLesson;
-extern short gCompanyJob, gCompanyStep;
-}
+#include "wwdiy/decls/main_data.h"
 
 /* The selected row of the scrolling list in `room`: the job
  * (gCompanyJob) or, for the steps, gCompanyStep made relative to lesson

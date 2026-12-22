@@ -1,12 +1,11 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 typedef unsigned char u8;
 
-extern int gTypeInfoCDisplayObject;
-extern int gTypeInfoIMenuBase;
 extern int gTypeInfoCGTSEditor;
 extern unsigned int gScriptOperands; /* the command's operands */
-int __dynamic_cast(void *, void *, void *, int);
 u8 ReadScriptU8(EventProc *, u8 *, unsigned int *, int);
 void SetSoundPanelButtonState(int *editor, u8 state);
 void SetSoundEditorFlagAndControlVisibility(int *editor, signed char hidden);

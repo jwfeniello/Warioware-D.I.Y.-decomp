@@ -1,8 +1,9 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_display.h"
 
 extern int gSound;
 extern unsigned char gEventSceneCallbacks[];
-extern int StopMusic(), StartDisplayFade();
+extern int StopMusic();
 #define CALLBACK_WORD(index, word) (*(int *)(gEventSceneCallbacks + (index) * 8 + (word) * 4))
 
 /* EVENT_CB_FADE_AND_LEAVE: fades the tutorial stage and its music out in

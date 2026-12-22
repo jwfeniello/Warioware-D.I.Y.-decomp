@@ -1,11 +1,11 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned int u32;
 typedef int s32;
 
 extern s32 RetryCardCommandB5();
 extern s32 ReadCardNandStatusBits();
 extern void AcquireDeviceLock();
-extern void OS_UnlockCard();
 
 /* Checks the save chip (ReadCardNandStatusBits under the card lock) and,
  * while it reports a problem, tries a 0xB5 recovery (RetryCardCommandB5),

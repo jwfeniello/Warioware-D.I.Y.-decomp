@@ -3,11 +3,10 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 
-extern s32 gMakerArtItem;
-void SetControlVisibility(void *, s32);
-void DrawCreationModeBackgrounds(void *);
-void RefreshMakerPartButtons(void *);
 
 /* Shows the hub again after the keyboard: unlocks input, hides the
  * keyboard, redraws the backgrounds, shows the tabs and the art list,

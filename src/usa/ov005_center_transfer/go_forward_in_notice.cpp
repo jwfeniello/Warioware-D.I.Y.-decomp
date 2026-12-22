@@ -8,6 +8,7 @@ struct Control {
 };
 struct Scene : MenuBase, Control {};
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern "C" SceneCallback gCenterStepCloseWirelessNotice;
@@ -15,9 +16,6 @@ extern "C" SceneCallback gCenterStepCloseWirelessNotice;
 #define kCloseWirelessNotice gCenterStepCloseWirelessNotice  /* 021e44b0 */
 typedef void (Scene::*Action)();
 typedef void (Control::*Callback)();
-extern "C" {
-extern unsigned char gSaveRecord2000[], gSaveManager[];
-}
 #define SAVE_NOTICE_READ 0xb1f             /* in gSaveRecord2000: 2 once the notice was read */
 #define SAVE_DIRTY 0x28b08                 /* in gSaveManager */
 

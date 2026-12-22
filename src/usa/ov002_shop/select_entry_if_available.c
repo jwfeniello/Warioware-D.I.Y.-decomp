@@ -1,8 +1,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
-extern s32 gShopSlot;
 void PlayShopButtonSound(ShopScene *, MenuSprite *, s32);
 void SelectStage(ShopScene *, s32);
 

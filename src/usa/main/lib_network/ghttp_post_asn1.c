@@ -1,11 +1,11 @@
 /* GameSpy ghttp: the ends of a certificate's fields, and public functions
  * that only pass on to the internal ones. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 extern char *ghiProxyAddress;
 extern int ghiReferenceCount;
 
-void gsifree(void *memory);
 void ghiFreeLock(void);
 void ghiLock(void);
 void ghiUnlock(void);

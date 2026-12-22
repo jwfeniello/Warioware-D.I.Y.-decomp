@@ -1,14 +1,9 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
-/* data_021a2b3c, the object InitLidCallbacks gets at start-up. */
-extern unsigned char gLid[];
-extern "C" int OS_JoinThread(void *thread);
-extern "C" int OS_IsThreadTerminated(void *thread);
-extern "C" int OS_WakeupThreadDirect(void *thread);
-extern "C" void PlaySoundEffect(void *, int);
-extern "C" void StopSoundEffect(void *, int);
-extern "C" void SetControlVisibility(void *, int);
-extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int player, int frames);
 extern "C" void NNS_SndPlayerPause(void *, int);
 
 /* Byte 5 of data_021a2b3c, bit 6: cleared while paused (meaning unknown;

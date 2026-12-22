@@ -1,16 +1,16 @@
 #include "wwdiy/scene.h"
 #include "wwdiy/canvas.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void FlushAndDmaCopy();
 void ClearVramBytes();
 void QueueClearVramBytes();
-void MIi_CpuClear16();
-void __cxa_vec_ctor();
 void *DestructPalette();
 void ConstructPalette();
-int GetGraphicsTileBase();
-extern int gDmaQueue;
 
 #define PALETTE_BUFFERS 7
 #define TILE_BYTE_SHIFT 5          /* a 4-bit tile is 32 bytes */

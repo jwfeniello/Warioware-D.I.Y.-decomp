@@ -1,4 +1,5 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
 /* Member pointers of the scene converted to its control, the receiver. */
 struct Header {
     char prefix[0x38];
@@ -11,7 +12,7 @@ typedef void (Scene::*SceneAction)();
 typedef void (Base::*BaseAction)();
 typedef void (CenterScene::*Page)(int show, unsigned char first, int prepare);
 extern "C" SceneAction gCenterSteps2[];
-extern "C" void HighlightControl(CenterScene *, int control, int, int), StartMotionDelay(void *, int),
+extern "C" void HighlightControl(CenterScene *, int control, int, int),
     SlideBoardOut(CenterScene *);
 
 /* Changes to a page by sliding the old one out and the new one in: animates

@@ -1,8 +1,8 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern void NNS_SndUnlockChannel(u32 channels);
 extern void player_ShutdownPlayer(SndSeqPlayer *player);
-extern void NNSi_SndCaptureStop(void);
 extern void SND_StopSeq(int playerNo);
 extern void SND_SetPlayerVolume(int playerNo, int volume);
 

@@ -1,11 +1,9 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern PMWork PMi_Work;
-extern void SVC_WaitByLoop(u32 count);
 extern u32 PMi_SetLED(u32 pattern);
 extern u32 PMi_SetLEDAsync(u32 pattern, void (*callback)(u32, void *), void *arg);
-extern u32 PMi_SetAmp(int on);
-extern void OS_WaitVBlankIntr(void);
 
 #define PM_RETRY_WAIT 0xA3A47
 #define REG_POWCNT REG16(0x04000304)

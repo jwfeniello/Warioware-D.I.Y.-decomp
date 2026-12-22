@@ -1,8 +1,8 @@
 #include "generated/text_direction.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
 u8 *GetGraphicsTileBase(int), *GetBackgroundMapAddress(int);
-void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
-    NNS_G2dMapScrToCharText(u8 *, int, int, int, int, int, int, int);
+void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 extern u8 gFont[], gMessageBank[];
 /* gMainMenuSelection (data_021a2b88) and gMainMenuDescriptions

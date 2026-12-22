@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 
-extern "C" void MpAssertFailed(int line);
 
 /* payload views: words at 0x04/0x08/0x0C, bytes at 0x08 and 0x0C */
 #define WORD(r, i) ((r)->u.words[i])

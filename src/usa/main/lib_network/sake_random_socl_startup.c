@@ -1,8 +1,8 @@
 /* GameSpy sake: the answer with a random record; SOCL: start-up. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 int KeepVersionText();
-int gsifree();
 extern int sakeiReadOutputRecords();
 extern SoclConfig *gSoclConfigPtr;
 int SOCLi_StartupSOCL();

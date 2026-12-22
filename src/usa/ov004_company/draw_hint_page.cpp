@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov004_company.h"
 extern "C" {
-extern short gCompanyEntry;
-extern const u8 gTechniquePageCounts[];     /* hint pages per technique */
 void DrawCenteredTextPanel(CompanyLabels *, int, int, const char *, int, int, int, int, int, int, int,
                      int, int, int);
 void ShowNumberSprites(CompanyScene *, CompanySprite *, int, int, int);

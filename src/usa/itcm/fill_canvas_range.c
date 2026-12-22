@@ -1,10 +1,8 @@
 #include "wwdiy/canvas.h"
 
 #define gDmaQueue target_020c88a4  /* queue of the DMA routines */
-extern int gDmaQueue;
-/* DMA fill of `size` bytes at `dest` with a 32-bit value; flushes the cache
- * first when `flush` is set. */
-extern int FlushAndDmaFill32(int queue, int dest, int value, int size, signed char flush);
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Fills `size` bytes of the surface from byte `offset` with `color`,
  * repeated into every pixel of a 32-bit word (8 pixels at 4 bits, 4 at 8). */

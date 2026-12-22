@@ -1,7 +1,7 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-int LinearInterpolate(int time, int start, int end, int from, int to);
 void CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
                           int sourceX, int sourceY);
 }

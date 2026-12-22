@@ -1,11 +1,10 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void ClearMotion(u8 *);
-void SetControlVisibility(void *, s32);
 extern MusicCallback gNoCallback; /* empty callback */
-extern s32 gArrangementSelectedSlot;           /* selected slot */
 extern MusicSong *gMusicSong;
 s32 IsPatternInUse(MusicSong *, s32);
 

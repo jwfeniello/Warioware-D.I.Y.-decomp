@@ -1,9 +1,8 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 gMakerCallbacks[];
-void SetMotionReverse(u8 *, int);
-void StartMotionDelay(u8 *, int);
 }
 /* Callback table entry run when the scene's control animation ends
  * (byte offset 0x240). */

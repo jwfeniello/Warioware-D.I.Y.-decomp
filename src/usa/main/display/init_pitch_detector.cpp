@@ -14,10 +14,10 @@ struct PitchDetector {
 struct Trig {
   short sine, cosine;
 };
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
 extern Trig FX_SinCosTable_[];
 void MATH_MakeFFTSinTable(PitchDetector *, int log2Points);
-void MI_CpuFill8(void *, int, int);
 void ResetPitchDetector(PitchDetector *);
 }
 

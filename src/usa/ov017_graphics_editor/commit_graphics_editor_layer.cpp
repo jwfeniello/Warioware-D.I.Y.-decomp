@@ -1,11 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 u8 *GetDisplayChild(GraphicsButtonGroup *, int);
-void ShowDefaultButtonHint(GraphicsEditor *, u8 *, int), CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
-    FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int), QueueTileLayerUpload(GraphicsTileLayer *),
-    PlaySoundEffect(GraphicsSound *, int), ResetEditorIdleTimer(GraphicsEditor *);
+void ShowDefaultButtonHint(GraphicsEditor *, u8 *, int),
+    CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
+    FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int),
+    QueueTileLayerUpload(GraphicsTileLayer *),
+    ResetEditorIdleTimer(GraphicsEditor *);
 int GetCanvasClearColor(GraphicsEditor *); /* canvas clear colour */
 }
 

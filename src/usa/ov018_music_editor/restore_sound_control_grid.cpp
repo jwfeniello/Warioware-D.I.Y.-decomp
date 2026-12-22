@@ -1,11 +1,11 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 struct Flags {
   unsigned char padding : 3, active : 1, rest : 4;
 };
 extern "C" {
-extern u8 gMessageBank[];
 /* Layout records of songSettings (same format as the table at 0220b5dc). */
 extern ArrangementLayout gSongSettingsLayout[];
 int GetMessageString(u8 *, int);

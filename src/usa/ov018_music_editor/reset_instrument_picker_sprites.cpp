@@ -3,14 +3,10 @@ typedef unsigned int u32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
-extern "C" void SetSpriteAnimationIndex(void *, s16);
-extern "C" void ClearMotion(void *);
-extern "C" void SetMotionOffset(void *, s32, s32);
-extern "C" void SetControlVisibility(void *, s32);
-extern "C" void SetEntryAnimation(void *, s32, s32);
-extern "C" void CopySoundTrackIcon(void *, void *);
-extern "C" void DrawInstrumentGroupIcons(void *);
 
 /* SetControlVisibility (0200ea20) called as a member function of the widget
  * list, as in the matched translation: the call's relocation names the

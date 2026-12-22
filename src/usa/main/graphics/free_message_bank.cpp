@@ -1,5 +1,5 @@
 #include "wwdiy/widget.h"
-extern "C" void FreeHeapLocked(void *);
+#include "wwdiy/decls/main_system.h"
 
 /* Frees the file of message bank `bank` if it is loaded. The bank's other
  * pointers are left as they are. */

@@ -1,11 +1,9 @@
 
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
-extern "C" {
-void MoveDisplayObjectTo(MusicWidget *, short, short, int, int),
-    SetEntryAnimation(MusicWidget *, int, int), SetSpriteAnimationIndex(u8 *, int),
-    PlaySoundEffect(MusicSound *, int);
-}
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 #define SOUND_SELECT 14
 #define ANIM_MARKER_ON 176 /* widgetsCE94[10], as RestoreSoundControlGrid sets it */

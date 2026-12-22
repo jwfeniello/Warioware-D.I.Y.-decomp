@@ -1,4 +1,10 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 /* The Center's destructors and the constructor of its link. */
 
 void **DestructDisplayContainerBase(void *list);
@@ -11,20 +17,11 @@ extern int gCenterVtables;
 extern int gCenterVtable;
 extern int gCenterControlVtable;
 extern int gCenterTaskVtable;
-int DestructSoundPlayer(void *sound);
-int DestructMotion(void *motion);
 int DestructSprite(void *sprite);
-int DestructSavingWindow(void *window);
-int DestructShelfMedia(void *item);
 void *DestructImageBuffer(void *canvas);
-void *DestructTilemap(void *tilemap);
 void *FreeTextStringBuffer(void *buffer);
-void *DestructSceneBase(void *scene, void *vtables);
 void *ConstructCenterSender(void *sendHandle);
 void *ConstructCenterReceiver(void *receiveHandle);
-void *DestructCenterLink(void *link);
-void OperatorDelete_02002878(void *block);
-void __cxa_vec_cleanup(void *array, int count, int size, void *destructor);
 void ShutDownCenterScene(void *scene);
 
 #define COUNT(array, type) (sizeof(array) / sizeof(type))

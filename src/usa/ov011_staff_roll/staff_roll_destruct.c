@@ -1,19 +1,16 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 void *DestructActiveMessage(void *);
-void *DestructDisplayContainer(void *);
 /* The vtables (see the constructor, ConstructRecordListScene). */
 extern int target_021e5bd4;
 extern int vtable_CStaff_021e5e98;
 extern int vtable_CStaff;
 extern int vtable_CStaff_021e5f68;
-int DestructSoundPlayer(void *);
-int DestructMotion(void *);
-int DestructSprite(void *);
-void *DestructTilemap(void *);
-void *DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, int, int, void *);
 void FreeStaffRollResources(StaffRoll *);
 
 #define TILEMAP_SIZE 0x14

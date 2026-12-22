@@ -1,7 +1,7 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 extern "C" {
 const char *GetMessageString(MessageBank *, int);
-char *strncpy(char *, const char *, unsigned);
 }
 
 /* Second bytes of the UTF-8 letters U+00C0-U+00FF (lead byte 0xC3) and

@@ -1,10 +1,8 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef unsigned int u32;
 typedef int s32;
 
-/* The art's rate (SavedArt.rate) and frame count. */
-extern s32 GetObjectArtRate(u8 *game, s32 object, s32 art);
-extern s32 GetObjectArtFrameCount(u8 *game, s32 object, s32 art);
 /* data_020b7d60 (proposed gDisplayFrameTimes): time per frame by rate. */
 extern u32 target_020b7d60[];
 

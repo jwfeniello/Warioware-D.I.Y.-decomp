@@ -1,9 +1,9 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 int target_02218f98();             /* probably DWC_CanChangeFriendList */
 int GetFriendRecordFlags(TransferFriend *);
-void MI_CpuCopy8(void *, void *, unsigned), MI_CpuFill8(void *, int, unsigned);
 }
 
 /* Moves the valid friend records (GetFriendRecordFlags bit 0) to the front

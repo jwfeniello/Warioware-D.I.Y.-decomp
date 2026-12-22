@@ -1,5 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 /* DrawStagePlate_data_021ed4c4: the palette row of each stage's picture. */
 struct StagePalettes {
@@ -13,17 +17,16 @@ enum StageKind {
 };
 extern "C" {
 extern const StagePalettes target_021ed4c4;
-extern u8 str_ShopBStage_NCLR[], /* "ShopBStage.NCLR" */
-    gMessageBank[];
-int IsValidSlotIndex(int), GetPaletteIndexForTarget(int), GetBackgroundLayerIndex(int);
+extern u8 str_ShopBStage_NCLR[];
+int GetBackgroundLayerIndex(int);
 void LoadPaletteData(PaletteBuffer *, int, unsigned short *, int, int),
-    LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int), FillTilemapRange(BgLayer *, int),
+    LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int),
+    FillTilemapRange(BgLayer *, int),
     CopyTilemapRectangle(BgLayer *, int, int, int, int, BgLayer *, int, int),
     SetTilemapRectPalette(BgLayer *, int, int, int, int, int),
     MapCasePicture(ShopStagePlate *, int, int, int, int, int),
     MapCaseTitle(ShopStagePlate *, int, int, int, int, int),
     DrawAlignedSpriteLabel(ShopStagePlate *, u8 *, u8 *, int, int, int, int, int, int, int),
-    SetEntryAnimation(u8 *, int, int),
     DrawCaseTitleImage(ShopStagePlate *, u8 *, int, int, int, int, int, int, int),
     UploadSpriteTilesToVram(int, u8 *, u8 *, int, int);
 u8 *GetMessageString(u8 *, int), *GetCasePictureOffset(ShopStagePlate *);

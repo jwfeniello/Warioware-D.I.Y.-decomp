@@ -1,12 +1,12 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef int s32;
 typedef unsigned char u8;
 
 /* A callback as two words: the function and the adjustment. */
 typedef struct Callback { s32 function, adjust; } Callback;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-extern s32 StartMotionDelay();
-extern s32 ShowButtonStateAndPlaySound();
 
 /* The copy buttons' Cancel (COMIC_CB_PRESS_CANCEL_COPY, proposed
  * PressCancelCopy): locks the scene's control and ends copying when its

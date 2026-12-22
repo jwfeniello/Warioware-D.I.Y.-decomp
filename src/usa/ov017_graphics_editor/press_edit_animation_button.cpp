@@ -1,16 +1,16 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
 
 extern "C" {
-extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 /* Returns 1 when the animation may not be edited (edit lock 021a2c24). */
 int IsObjectAnimationEditLocked(GraphicsObjectMenu *, int, int);
 void ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
-    StartDisplayFade(void *, int, int, int, int);
+    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord);
 }
 
 #define CALLBACK_ENTER_PAINT_SCREEN 82 /* EnterGraphicsSceneMode */

@@ -1,4 +1,7 @@
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Own patterns are 16 x 16 pixels at 4 bpp, own stamps 64 x 64; both files
  * start with a word before the first picture. */
@@ -6,12 +9,6 @@
 #define STAMP_BYTES 0x800
 #define PIECE_FILE_HEADER 4
 
-extern int gGraphicsObjectExisted;
-void PlaySoundEffect(GraphicsSound *player, int sound);
-void SetSpriteAnimationIndex(unsigned char *image, int animation);
-void JumpObjectMotionToEnd(GraphicsWidget *widget);
-void SetControlVisibility(void *control, int visible);
-void SetMotionReverse(void *control, int reverse);
 void RefreshGraphicsCanvasControls(GraphicsEditor *editor);
 void ShowGraphicsMainModeControls(GraphicsEditor *editor);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *editor);

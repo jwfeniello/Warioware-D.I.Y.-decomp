@@ -1,7 +1,7 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern int gShipPlaced;
-unsigned int JumpObjectMotionToEnd(void *);
 void StartShipIntro(ShipScreen *);
 void StartShippingAnimation(ShipScreen *);
 void SelectShipColor(ShipScreen *, int);

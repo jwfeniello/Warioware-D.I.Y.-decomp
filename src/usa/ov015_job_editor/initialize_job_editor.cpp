@@ -1,5 +1,6 @@
 #include "wwdiy/job_editor.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern short gGraphicsLastTool, gGraphicsEditColor;
 extern int gGraphicsColorPage, gJobEditorTab, gJobSelectedPart;
@@ -9,10 +10,12 @@ extern int target_021cb86c;
 extern u8 gWorkCreation[];
 extern SaveManager gSaveManager;
 extern SaveManagerHigh gSaveManagerHigh;
-void FreeSavedCreationCopy(SaveManager *), KeepSavedCreationCopy(SaveManager *, u8 *, int),
-    LoadWholeCreation(SaveManager *, u8 *, int, int, int), StartSceneBase(JobEditor *),
-    SetJobStatus(SaveManager *, int, int, int), WriteSaveAndWait(SaveManager *),
-    SetUpJobEditorScreens(JobEditor *), ShowJobEditorTab(JobEditor *), JumpObjectMotionToStart(SceneSprite *);
+void FreeSavedCreationCopy(SaveManager *),
+    KeepSavedCreationCopy(SaveManager *, u8 *, int),
+    LoadWholeCreation(SaveManager *, u8 *, int, int, int),
+    StartSceneBase(JobEditor *), SetJobStatus(SaveManager *, int, int, int),
+    WriteSaveAndWait(SaveManager *), SetUpJobEditorScreens(JobEditor *),
+    ShowJobEditorTab(JobEditor *);
 unsigned GetJobStatus(SaveManager *, int, int);
 int IsCreationHeaderValid(u8 *);
 }

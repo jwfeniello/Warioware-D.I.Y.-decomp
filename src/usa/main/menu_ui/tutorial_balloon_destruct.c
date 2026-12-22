@@ -1,12 +1,12 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 void DestructImageBuffer();
-void OperatorDelete_02002878();
 void FreeTextStringBuffer();
 void DestructDisplayContainerBase();
 void DestructSprite();
 void DestructDisplayContainer();
-void ReleaseTutorialBalloon();
 void __cxa_vec_cleanup();
 extern int gTutorialBalloonVtable;        /* CTutorialBalloon's vtable */
 

@@ -2,6 +2,8 @@
 
 /* Entries of the callback table, by number. */
 #define gStep203UnselectPartners target_022055f8
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned char u8;
 typedef int s32;
 struct Sprite {
@@ -22,14 +24,12 @@ int GetMpError(MpMgr *);       /* MpMgr.error */
 void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost);
 void ClearLinkError(CenterScene *);
 int GetLinkKey(CenterScene *);
-void StartMpChildSearch(MpMgr *, int key);
 u8 *GetMpParentGameData(MpMgr *, int);      /* the beacon data of a host found, 0 none */
 int IsMpSessionBusy(MpMgr *);
 void MemClear(void *, int);
 u8 *GetMessageString(void *, int);
 void SetSpriteAnimationIndex(void *, int);
 void DrawBoardText(CenterScene *, void *, int x, int y, int flags, int color);
-void QueueCanvasToVram(void *, int, int);
 void SetSignalShown(CenterScene *, int, int);
 void SelectControl(CenterScene *, u8 *, SceneCallback);
 }

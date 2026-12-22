@@ -1,12 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-void SetEntryAnimation(EditorControl *, int, int),
-    UpdateEditorTimelineCounter(MicrogameEditor *, EditorControl *cursor, EditorPanel *counter, int time);
-int abs(int);
-/* data_021a2d24 + 0x28B2C is CurrentGame (021cb850), the game being
- * edited; the relocation names 021a2d24. */
-extern u8 gSaveManager[];
+void UpdateEditorTimelineCounter(MicrogameEditor *, EditorControl *cursor, EditorPanel *counter, int time);
 }
 
 #define EDITED_GAME (*(u8 **)(gSaveManager + 0x28b2c))

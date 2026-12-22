@@ -1,9 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 extern "C" {
-extern u8 gSaveManager[];
-void IsRankableItem(), GetGameSalesYesterday(), CompareScoreRecords();
+void GetGameSalesYesterday();
 ShopRankEntry *AllocWithFlags(int, int);
 unsigned CollectScoredMenuEntries(ShopScene *, u8 *, ShopRankEntry *, int, void (*)(), void (*)());
 void qsort(ShopRankEntry *, unsigned, int, void (*)()),

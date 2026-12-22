@@ -2,11 +2,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
  RequestSceneMode();
  ReturnToPreviousScene();
  ShowTimedButtonHint();
-extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 extern s8 target_021a2b75;
 
 /* Animates the prompt text for `widget`, with entry 1 of the table for the

@@ -1,4 +1,6 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 
 /* The scene's virtual base (resourceVtable's class) lies at the offset in
@@ -10,8 +12,6 @@ typedef unsigned char u8;
 #define BOARD_CLOSE_FRAMES 18
 
 extern u8 gSound[];   /* probably the menu music player */
-extern void StopMusic();
-extern void ShowButtonStateAndPlaySound();
 
 /* The problem room's Start button (problemSprites[4]), once: notes the
  * time (pageStartTime) and starts the board animation; at 20 and 80

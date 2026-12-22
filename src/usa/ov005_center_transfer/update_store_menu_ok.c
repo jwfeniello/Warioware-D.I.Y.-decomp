@@ -1,5 +1,5 @@
 #include "wwdiy/center.h"
-void SetFooterButton();
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern CenterWork *gCenterWork;
 int IsStoreClosed();
 

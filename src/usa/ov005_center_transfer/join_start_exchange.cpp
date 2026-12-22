@@ -1,4 +1,8 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 /* Member pointers of the scene converted to its control, the receiver. */
 struct Header {
   char prefix[0x38];
@@ -10,11 +14,8 @@ struct Scene : Header, Base {};
 typedef void (Scene::*SceneAction)();
 typedef void (Base::*BaseAction)();
 extern "C" SceneAction gCenterSteps[];
-extern "C" unsigned char gMessageBank[];
 extern "C" void WatchLink(void *, int watch, int needPartner, SceneAction onLost),
-    ShowWindowText(void *, int text, void *, void *), ShowPromptPlain(void *, void *, BaseAction onClose),
-    PlaySoundEffect(void *, int);
-extern "C" int IsInStore(void *), GetMessageString(void *, int);
+    ShowPromptPlain(void *, void *, BaseAction onClose);
 
 /* Both accepted: opens the exchange's window (startText), which runs
  * onExchanged when it closes, and calls onPartner to start the exchange. */

@@ -1,4 +1,6 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 typedef int s32;
 typedef signed char s8;
 
@@ -7,8 +9,6 @@ typedef signed char s8;
 
 extern unsigned char gSound[];   /* probably the menu music player */
 extern s32 gCompanyCallbacks[];
-void StopMusic(unsigned char *player, s32 frames);
-void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
 
 /* "Try again?" yes (a prompt button of AdvanceTimedMenuSequence,
  * COMPANY_CALLBACK_RETRY_YES): fades out to the technique's problem room

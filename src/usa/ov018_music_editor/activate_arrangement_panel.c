@@ -1,10 +1,10 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern MusicCallback gArrangementCallbacks[]; /* the scene's callback table */
-void StartMotionDelay(void *, s32);
-void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, s32, s32, s32);
 void UpdateSoundPatternHighlights(ArrangementScene *);
 
 /* Button handler: as StartTransitionAndSetCursor_021ef888 with table

@@ -1,7 +1,7 @@
 #include "wwdiy/save.h"
 
 #define gBackupDevice target_0219f920  /* cartridge backup (save) device */
-extern int gBackupDevice;
+#include "wwdiy/decls/main_data.h"
 void WaitForDeviceWorkerThunk(int *device);
 void FS_CancelFile(u8 *file);
 

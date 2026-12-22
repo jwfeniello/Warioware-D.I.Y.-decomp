@@ -4,17 +4,13 @@
 extern void *vtable_CGPAs_021f00e8, *vtable_CGPAs, *vtable_CGPAs_021f0248;
 extern void *target_021eee60;  /* the table for the base class part (VTT) */
 #define ConstructPlayScene target_021de4e0
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
-int DestructSprite(void *);
-void *DestructImageBuffer(void *);
-void *ConstructSoundPlayer(void *);
-void *DestructTilemap(void *);
-void *ConstructSpriteB(void *);
 void *ConstructPlayScene(void *, void *);
-void ConstructImageBuffer(void *);
-void ConstructTask(void *);
-void ConstructTilemap(void *);
-void __cxa_vec_ctor(void *, int count, int size, void *construct, void *destruct);
 
 /* Ashley's stage: the constructor. Constructs the play scene and the
  * members; nothing is loaded yet (AshleyStage_SetUp does). */

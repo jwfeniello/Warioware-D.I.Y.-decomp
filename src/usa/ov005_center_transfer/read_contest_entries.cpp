@@ -1,8 +1,9 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern unsigned char *gCenterWork;
 /* The field names "m_no", "recordid" and "m_file_id". */
-extern const char gCenterFieldTheme[], gCenterFieldRecordId[], gCenterFieldFileId[];
+extern const char gCenterFieldTheme[], gCenterFieldFileId[];
 int strcmp(const char *, const char *);
 }
 #define FIELDS 3

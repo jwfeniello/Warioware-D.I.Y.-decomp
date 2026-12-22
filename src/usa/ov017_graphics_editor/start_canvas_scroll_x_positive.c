@@ -2,11 +2,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
-s32 _s32_div_f(s32, s32);
 void PlaySoundOnce(GraphicsSound *, s32);
 void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
-void ClampInt_021e4664(s32 *, s32, s32);
 
 /* Press handler of a canvas scroll button (X 1, right): while the
  * button is held, sets scrollDirX, turns the canvas touch off, animates

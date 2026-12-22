@@ -1,13 +1,13 @@
 #include "wwdiy/microgame_play.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 /* data_021a2b3c, the object InitLidCallbacks gets at start-up. */
 extern unsigned char gLid[];
 extern SaveManager gSaveManager;
 extern u8 gSaveMenuEntryState[BLENDER_STAGES];
 extern SaveManagerHigh gSaveManagerHigh;
-void ReturnToPreviousScene(void *), StopSoundEffect(unsigned char *, int),
-    WriteSaveAndWait(SaveManager *);
+void WriteSaveAndWait(SaveManager *);
 }
 
 /* Byte 5 of data_021a2b3c, bit 6: cleared while the scene is paused and

@@ -1,6 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
 
-extern int gPlayerName;        /* gSaveManager.record.playerName */
 signed char *ExpandTextMarkers(MenuTextBuffer *, signed char *text);
 void *CenterSingleBalloonLine(TutorialBalloon *);
 void SetMessageArg(void *, int tag, int text);

@@ -1,9 +1,9 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
-extern int IsSaveFlag2ClearOrEditLocked();
 extern unsigned short gComicStartJingles[COMIC_JINGLES];
-extern void PlaySoundIfEnabled();
-extern void SetMotionReverse();
 extern void DrawComicPanel();
 
 /* Starts the comic again from the title page (the replay button):

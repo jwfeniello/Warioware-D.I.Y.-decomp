@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 typedef struct TestPage {      /* gDwcUtilTestPage */
   u8 connected;
@@ -7,7 +8,6 @@ typedef struct TestPage {      /* gDwcUtilTestPage */
 
 extern int DWC_AC_Process();
 extern int DWC_AC_GetStatus();
-extern int DWC_Free();
 extern SendPool gSendPool;
 extern TestPage gDwcUtilTestPage;
 extern void DWCi_ICONlEnd();

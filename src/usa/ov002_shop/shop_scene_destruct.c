@@ -1,10 +1,14 @@
 typedef int s32;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 /* Destroys every element of a member array. */
 #define DESTROY_ARRAY(array, destroy) __cxa_vec_cleanup(array, SHOP_COUNT(array), sizeof((array)[0]), destroy)
 
-void *DestructPalette(void *);
-void *DestructDisplayContainer(void *);
 void *DestructKeyboard(void *);
 void *DestructShelf(void *);
 void *DestructCase(void *);
@@ -17,16 +21,8 @@ extern s32 target_021efd8c;
 extern s32 vtable_CShop_021f0420;
 extern s32 vtable_CShop;
 extern s32 vtable_CShop_021f04f0;
-s32 DestructSoundPlayer(void *);
-s32 DestructMotion(void *);
-s32 DestructSprite(void *);
 s32 DestructSavingWindow(void *);
-void * DestructImageBuffer(void *);
-void * DestructTilemap(void *);
-void * DestructSceneBase(void *, void *);
 void * DestructStagePlate(void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseSceneResources_021e1964(void *);
 
 /* The scene's destructor (vtable slot 0): frees the resources, then destroys

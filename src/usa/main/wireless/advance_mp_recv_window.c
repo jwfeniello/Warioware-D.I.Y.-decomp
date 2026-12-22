@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 
-int MpAssertFailed(int);
 extern int GetMpBytesLeft();
 
 /* Handles the sender's MP_RECORD_10 for `window` of `receiver`: with all

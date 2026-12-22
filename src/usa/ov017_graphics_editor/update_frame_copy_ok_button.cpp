@@ -1,15 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern int gGraphicsSelectorObject;                  /* object copied from */
-extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* destination object and animation */
-/* The frame count of animation (object, animation). */
-int GetObjectArtFrameCount(u8 *, int, int);
-int CountObjectArts(u8 *, int), CountArtBlocks(u8 *, int, int);
-unsigned short GetFreeObjectTileCount(u8 *);
-void SetEntryAnimation(GraphicsWidget *, int, int);
 }
 
 /* Greys out the OK button (animation 2) of the frame copy grid when the

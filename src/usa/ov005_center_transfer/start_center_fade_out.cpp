@@ -1,5 +1,5 @@
 #include "wwdiy/center_exchange.h"
-extern "C" void StartDisplayFade(SceneFade *, int mode, int frames, int, int);
+#include "wwdiy/decls/main_display.h"
 
 /* Fades out the sub screen and/or the main (touch) screen; `done` runs when
  * they are dark. `slow` starts it 8 frames later, probably. */

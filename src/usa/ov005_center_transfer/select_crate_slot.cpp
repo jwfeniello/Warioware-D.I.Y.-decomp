@@ -1,7 +1,8 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern int gCenterCrateKind, gCenterCrateSlot;
-void QueueCanvasToVram(void *, int, int), FocusCrateSlot(CenterScene *, MenuSprite *);
+void FocusCrateSlot(CenterScene *, MenuSprite *);
 }
 
 /* A door of the open crate was pressed: finds which of the kind's two slots

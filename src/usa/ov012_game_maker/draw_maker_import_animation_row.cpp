@@ -1,13 +1,13 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-int CountArtBlocks(u8 *game, int object, int animation);
 /* The runtime division helper: the quotient in the low word (r0), the
  * remainder in the high word (r1). Plain / and % compile differently. */
 long long _s32_div_f(int dividend, int divisor);
-void SetEntryAnimation(void *control, int animation, int frame), SetControlVisibility(void *control, int visible),
-    SetMotionOffset(void *control, short x, short y);
 }
 
 /* Redraws row `animation` of the animation chooser: a row marked "Gimme"

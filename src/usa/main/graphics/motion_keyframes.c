@@ -1,6 +1,6 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_system.h"
 
-void OperatorDelete_02002878();
 void SeekKeyframeToEnd();                  /* to the end the motion runs to */
 void RewindMotion();
 void MemClear();                           /* on a byte of the stack: left by inlined library helpers */

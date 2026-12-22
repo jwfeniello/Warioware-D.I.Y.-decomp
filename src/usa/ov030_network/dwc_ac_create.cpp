@@ -1,7 +1,8 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" AcBlocks gAcBlocks;
-extern "C" void MIi_CpuClear32(int value, void *out, int size), DWCi_BM_GetApInfo(), DWCi_AC_FreeAll();
+extern "C" void DWCi_BM_GetApInfo(), DWCi_AC_FreeAll();
 extern "C" void *DWCi_AC_Alloc(int block, int size);
 extern "C" int WCM_Init(void *work, int size);
 

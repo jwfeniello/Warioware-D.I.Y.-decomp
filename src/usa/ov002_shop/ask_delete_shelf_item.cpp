@@ -1,15 +1,12 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
-extern int gShopKind;
-/* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0], where
- * the chosen item is loaded. */
-extern u8 gSaveWorkBuffer[];
-extern u8 gMessageBank[];
-int IsCreationHeaderValid(u8 *), GetMessageString(u8 *, int);
+int IsCreationHeaderValid(u8 *);
 void FinishShelfItemMoves(Shelf *),
     ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
     SizePromptToText(ShopScene *, BgLayer *, int, int, int, int, int, int),

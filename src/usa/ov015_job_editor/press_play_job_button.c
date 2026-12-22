@@ -1,6 +1,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* A callback as two words (function, adjustment). */
 typedef struct CallbackWords { s32 function, adjust; } CallbackWords;
@@ -8,8 +10,6 @@ typedef struct CallbackWords { s32 function, adjust; } CallbackWords;
 extern s32 gSound;
 extern CallbackWords gJobEditorCallbacks[];
 void StopMusic(void *, s32);
-void StartDisplayFade(void *, s32, s32, s32, u8);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
 /* The play button (JOB_BUTTON_PLAY): fades the screen out and then plays
  * the job's game (JOB_CB_PLAY). */

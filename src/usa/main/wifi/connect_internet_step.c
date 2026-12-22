@@ -5,6 +5,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef s32 M2C_UNK;
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 #define DWC_POWER_MODE 1               /* DWC_InitInetEx's powerMode argument */
 
@@ -17,7 +18,6 @@ extern s32 PollErrorFlags();
 s32 DWC_CheckInet();
 s32 DWC_GetInetStatus();
 s32 DWC_CleanupInetAsync();
-void ClearTransferError();
 
 /* The step routine of the move from level 0 to level 1 (connecting to the
  * internet), run every update. The ov030 routines are probably DWC's

@@ -1,26 +1,25 @@
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
-extern u8 gMessageBank[];
 extern MemberCallbackRecord gNoCallback;  /* the empty callback */
-int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
-    ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int),
-    /* Probably IsRuleItemLocked (renames file): 1 when the item may not be edited. */
+int ReadRuleBits(const void *bits, int start, int width),
+    ClampRuleValue(int, int, int),
+    ReadSignedRuleBits(const void *bits, int start, int width),
     target_02206510(MicrogameEditor *, int object, int rule, int item);
-void SetControlVisibility(void *, int),
-    ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
+void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowEditorQuestionButtons(MicrogameEditor *);
 void RestartMicrogameRuntime(MicrogameRuntime *), ShowSetupStagePreview(MicrogameEditor *),
     QueueTileLayerUpload(u8 *tileGraphic),
     LoadEditorRegionTilemap_021f81ac(MicrogameEditor *, int);
 void SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
     SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
-    SetEntryAnimation(EditorControl *, int, int),
-    SetEditorObjectPositionClamped(MicrogameEditor *, int x, int y, int sound),
-    JumpMotionToEnd(u8 *animation);
+    SetEditorObjectPositionClamped(MicrogameEditor *, int x, int y, int sound);
 /* GetObjectSize: the object's size n, (n + 1) * 16 pixels. */
 int IsObjectInFrontOf(u8 *game, int object, int other), GetObjectSize(u8 *game, int object);
 }

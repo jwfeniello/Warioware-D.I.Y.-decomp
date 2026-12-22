@@ -1,14 +1,13 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
-int WasTouchReleased();        /* the pen was just lifted */
 void StartTutorialFile();
 void StopTutorialScript();
 void CallTutorialFile();
-void ReturnFromTutorialFile();
 void ReleaseScriptSlot();
 void ReadScriptS32();
 extern int gTouchInput;
-extern int GetTouchPosition();
 extern EventScriptState gTutorialScript;
 extern unsigned int gScriptOperands;
 

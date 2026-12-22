@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned char u8; typedef unsigned int u32;
-extern "C" void MpAssertFailed(int);
 extern "C" void *AllocMpBuffer(MpMgr *, u32);
 extern "C" u32 GetMpParentPacketSize(MpSRMgr *);
 extern "C" u32 GetMpChildPacketSize(MpSRMgr *);

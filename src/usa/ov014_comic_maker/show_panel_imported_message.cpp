@@ -1,5 +1,6 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 }
@@ -11,7 +12,6 @@ extern u8 gSound[];
 void PlaySoundEffect(unsigned char *, int);
 void PlayMusicOnce(u8 *, int);
 int LoadScreenSoundGroup(u8 *, int);
-int IsSaveFlag2ClearOrEditLocked();
 }
 
 /* The menu music (on data_020ca010): its sound archive group and

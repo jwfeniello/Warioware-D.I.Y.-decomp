@@ -2,17 +2,14 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern s32 gMessageBank;
 extern s32 gMusicEditPatternIndex;
 extern s32 gMusicEditTrack;
 extern MusicSong *gMusicEditSong;
 s8 *GetMessageString(s32 *, s32);
-void ShowBarTextThenDefault(void *, s32);
-void CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *);
-void UploadDrumPreviewTiles(MusicInstrumentPicker *);
-void SetSoundEditorPanelFlags_021e6f48(void *, s32);
-void ConfigureScoreWindow(void *);
 
 /* Stores the instrument chosen in the editor (pickerValue) as the edited
  * track's instrument in the edited pattern (for the rhythm track this is the

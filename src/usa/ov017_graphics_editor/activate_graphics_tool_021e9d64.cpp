@@ -1,10 +1,10 @@
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 /* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
  * hence the casts at their calls. */
 extern "C" {
-extern int gGraphicsEditFrame; /* frame being edited */
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
 extern u8 str_Menu_GTG_ov017[], str_GTGEditor_Whirl_B[]; /* resource list and effect table, as passed */
 void SetRomDirectory(u8 *), InitCanvasEffectBuffers(GraphicsCanvas *, int, u8 *);

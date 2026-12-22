@@ -1,9 +1,8 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
 int CountRuleActions(const u8 *);  // actions of a packed rule
-unsigned ReadRuleBits(const u8 *, int, int),
-    ClampRuleField(unsigned, unsigned, unsigned);
 }
 // A packed bit field clamped to 0..maximum, as the decoder reads it.
 static inline unsigned ReadPackedField(const u8 *entry, int offset, int width,

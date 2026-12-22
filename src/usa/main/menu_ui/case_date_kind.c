@@ -1,13 +1,13 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The remainder of the runtime's division, its high word. */
 #define SECOND_REG(value) ((unsigned int)((unsigned long long)(value) >> 32))
 extern unsigned long long target_020b3f68_pair(); /* _s32_div_f, both results */
 #define REMAINDER(value, divisor) SECOND_REG(target_020b3f68_pair(value, divisor))
 
-int _s32_div_f(int, int);
 int RuntimeU32Div(int, int);
-void GetDateTimeFields(int day, int *year, int *month, int *dayOfMonth, int *weekday);
 void SetControlVisibility(MenuSprite *, int);
 void SetEntryAnimation(MenuSprite *, int animation, int frame);
 void LoadCaseTilemap(CreationCase *);

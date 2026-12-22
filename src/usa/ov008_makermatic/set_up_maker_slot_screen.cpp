@@ -1,4 +1,8 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov008_makermatic.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
@@ -10,7 +14,6 @@ extern char str_StudioB1_NCGR_P[];      /* "StudioB1.NCGR.P" */
 extern char *target_021e56f4[];
 extern char *SetUpMakerSlotScreen_data_021e56d0[];
 extern u8 target_0219f010[];        /* a main binary block (layout unknown) */
-extern char str_Menu_Studio[];      /* "Menu/Studio" */
 extern char target_021e5da6[];      /* gMakerMaticCategoryX */
 extern char target_021e5da8[];      /* gMakerMaticCategoryY */
 extern BgLayer gSubBg3;     /* gBgLayers[7], sub BG3 */
@@ -19,9 +22,7 @@ extern u8 gMessageBank[];
 extern u8 gWorkCreation[];
 extern char str_StudioB1_NCLR[];      /* "StudioB1.NCLR" */
 extern SceneCallback gNoCallback;
-void SetEntryAnimation(MakerMaticSprite *, int, int);
 void PlaceDisplayObject(MakerMaticSprite *, int, int);
-int IsCreationHeaderValid(u8 *);
 void LoadCharacterGraphicsFile(int, char *, int, int);
 void DrawMakerSlotContents(MakerMatic *);
 void SetRomDirectory(char *);
@@ -31,21 +32,15 @@ void StartSceneHelpText(MakerMatic *, u8 *);
 void DrawPromptTextLayer(MakerMatic *, CanvasSurface *, u8 *);
 void LoadScreenTilemap(BgLayer *, char *, int, int);
 void SetMotionReverse(MakerMaticSprite *, int);
-void StartDisplayFade(SceneFade *, int, int, int, int);
 void DrawMakerGameThumbnails(MakerMatic *);
 void UpdateMakerSlotButtons(MakerMatic *);
 u8 *GetMessageString(u8 *, int);
 void SetMotionHop(u8 *, int);
 void ClearMotion(u8 *);
-void ClearVramTile(int, int);
-void LoadPaletteFile(u8 *, char *, int);
 void JumpObjectMotionToForwardEnd(MakerMaticSprite *);
 void SetSpriteAnimationIndex(u8 *, int);
-int GetPaletteIndexForTarget(int);
-void ApplyDisplaySettings(ScreenSettings *);
 void SetMotionOffset(MakerMaticSprite *, int, int);
 void ShowMakerGameThumbnail(MakerMatic *);
-void ResetScreenSettings(ScreenSettings *);
 }
 
 /* SaveManagerHigh.writeRecord (wwdiy/save.h), from gSaveManagerHigh. */

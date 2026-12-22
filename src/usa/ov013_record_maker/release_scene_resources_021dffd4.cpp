@@ -1,4 +1,7 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 
 /* The scene's control (SceneBase.control): virtual slot 9 releases the
@@ -16,9 +19,8 @@ struct RecordHomeControl {
   virtual void release();
 };
 extern "C" {
-extern u8 gMessageBank[];
-void DestroySceneWidgetResources(RecordHome *), ReleaseImageBuffer(CanvasSurface *), ReleaseTilemapCells(u8 *),
-    FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
+void DestroySceneWidgetResources(RecordHome *), ReleaseTilemapCells(u8 *),
+    ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
 }
 
 /* Frees what InitPreviewSceneDisplay loaded: the scene base's resources,

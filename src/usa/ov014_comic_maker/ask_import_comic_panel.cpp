@@ -1,15 +1,12 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 }
 /* prompt_positions.h declares the scene and controls of these calls as
  * u8 pointers. */
 #define SCENE(home) ((u8 *)(home))
-extern "C" {
-void FillTilemapRange(BgLayer *, unsigned short);
-void SetControlVisibility(SceneList *, int);
-}
 
 /* After the OK's animation (COMIC_CB_ASK_IMPORT, proposed
  * AskImportComicPanel): unlocks the scene's control, clears main BG0,

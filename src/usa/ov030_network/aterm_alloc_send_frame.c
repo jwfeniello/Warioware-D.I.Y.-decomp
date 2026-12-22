@@ -1,12 +1,9 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
-void OS_LockMutex();
-void OS_UnlockMutex();
-void OS_RestoreInterrupts();
 void atermset_SendBroadcast();
 extern u8 gAtermMutex[];
-extern s32 OS_DisableInterrupts();
-extern s32 gAtermEvents[4];
 extern AtermState gAterm;
 
 /* The socket library's allocator: the caller's, behind a mutex. */

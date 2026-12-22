@@ -1,15 +1,10 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
 extern u8 gRecordDjVolumeValues[], target_0219f010[];
 extern signed char gRecordDjPanValues[];
-void SetEntryAnimation(void *, int, int),
-    NNS_SndArcPlayerStartSeqArcEx(void *, int, int, int, int, int), NNS_SndPlayerSetVolume(void *, int),
-    NNS_SndPlayerSetTrackPan(void *, int, int), NNS_SndPlayerSetTempoRatio(void *, int),
-    NNS_SndPlayerSetTrackPitch(void *, int, int);
-/* GetTrackPitchForPitch(bpm, pitch) returns pitch << 6, the track pitch of `pitch`
- * semitones; GetTempoRatioForPitch(bpm, pitch) the tempo ratio (256 for
- * 120 BPM) of the BPM raised by `pitch` (GetTempoForPitch). */
-int GetTrackPitchForPitch(int, int), GetTempoRatioForPitch(int, int);
 }
 
 /* Plays a note of melodic track `track` of pattern `pattern` of the record

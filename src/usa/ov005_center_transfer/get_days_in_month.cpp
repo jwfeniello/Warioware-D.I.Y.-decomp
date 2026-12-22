@@ -3,7 +3,7 @@ struct MonthLengths {
 };
 extern "C" {
 extern const MonthLengths gCenterMonthLengths; /* 31, 28, 31 ... */
-int IsLeapYear(int year);
+#include "wwdiy/decls/ov005_center_transfer.h"
 }
 
 /* The number of days of a month (1-12) of a year; 0 for any other month. */

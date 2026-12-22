@@ -1,4 +1,9 @@
 #include "generated/prompt_positions.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 /* ov002 strings: "Menu/Factory", "FactB.NCLR", "FactBB.NCGR", "FactNam.NSCR"
  * (the name screen's graphics are the factory's). */
@@ -7,14 +12,10 @@ extern u8 gPalettes[], gBgLayers[], str_Menu_Factory_ov002[],
 /* gShopSteps (wwdiy/shop.h, which this file does not include: its
  * declarations of gPalettes and SceneCallback differ from these). */
 extern MemberCallbackRecord target_021ef7c0[];
-void PickRandomMessageFromBank54(), SetRomDirectory(u8 *),
-    LoadPaletteFileForTarget(u8 *, int, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    LoadScreenTilemap(u8 *, u8 *, int, int), HideShopControls(u8 *),
-    SetWidgetListVisibility(u8 *, int), MIi_CpuClearFast(int, u8 *, int),
-    LoadKeyboard(u8 *, int, int, int, int), ShowKeyboardRandomButton(u8 *, int),
-    SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(u8 *, int),
-    SetKeyboardPage(u8 *, int), ResetKeyboardResult(u8 *),
-    SetKeyboardText(u8 *, u8 *), StartDisplayFade(u8 *, int, int, int, int);
+void SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
+    HideShopControls(u8 *), LoadKeyboard(u8 *, int, int, int, int),
+    ShowKeyboardRandomButton(u8 *, int), SetKeyboardPage(u8 *, int),
+    ResetKeyboardResult(u8 *), SetKeyboardText(u8 *, u8 *);
 }
 
 /* The scene as its two bases: the scene control (SceneBase.control at

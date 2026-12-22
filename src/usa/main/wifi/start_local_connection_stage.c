@@ -1,9 +1,9 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 extern int DWC_ClearBuddyFlagFriendData();
 extern int target_02245458();
 extern int DWC_ReportUserData();
-extern void TransferAssertFailed();
 extern void MarkUserDataDirty();
 
 /* Rebuilds the player's user data: ov030 0x02245458(userData, gameCode)

@@ -1,7 +1,7 @@
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/ov024_orbulon_stage.h"
 
 /* The vtables: the stage's, its control's and its virtual base's. */
-extern unsigned char vtable_CGPOb_021f149c[], vtable_CGPOb[], vtable_CGPOb_021f15fc[];
 extern unsigned char target_021f05ac[];  /* the table for the base class part (VTT) */
 
 int DestructSprite();

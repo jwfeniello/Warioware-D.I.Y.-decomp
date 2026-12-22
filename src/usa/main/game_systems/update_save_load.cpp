@@ -1,12 +1,12 @@
 #include "wwdiy/save.h"
 
 #define gBackupDevice target_0219f920  // cartridge backup (save) device
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
 extern u8 gBackupDevice[];
-void ValidateLastLoadedCreation(void *), FS_WaitAsync(void *), FS_CloseFile(void *),
-    OS_CreateThread(void *, void (*)(void *), void *, void *, int, int),
-    OS_WakeupThreadDirect(void *);
-int IsLidOrWorkerIdle(void *), OS_IsThreadTerminated(void *);
+void ValidateLastLoadedCreation(void *),
+    OS_CreateThread(void *, void (*)(void *), void *, void *, int, int);
+int IsLidOrWorkerIdle(void *);
 }
 
 // FSFile.stat and its busy bit (NitroSDK FS_FILE_STATUS_BUSY).

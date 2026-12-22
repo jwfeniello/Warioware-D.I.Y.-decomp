@@ -1,22 +1,21 @@
 
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
  * hence the casts at their calls. */
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* the empty callback */
-extern u8 gMessageBank[];
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
-int GetObjectArtFrameCount(u8 *, int, int), GetMessageString(u8 *, int);
-void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int),
-    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
-                    int, int, int, int, int, int),
-    ShowPromptChoice2(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
+int GetObjectArtFrameCount(u8 *, int, int);
+void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int), SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+                    int, int, int, int, int, int), ShowPromptChoice2(GraphicsEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
-                    MemberCallbackRecord),
-    PrepareEditorPrompt(GraphicsEditor *);
+                    MemberCallbackRecord), PrepareEditorPrompt(GraphicsEditor *);
 }
 
 /* Press handler of a frame button that needs two or more frames (probably

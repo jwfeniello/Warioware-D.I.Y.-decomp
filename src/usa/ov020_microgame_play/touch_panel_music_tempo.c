@@ -1,4 +1,6 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* The touch panel state (data_020c97d8, the touch history of the graphics
  * editor): the latest sample at +0x808 and, at +0x814, 1 when samples are
@@ -19,9 +21,6 @@ typedef struct TouchPanel {
 #define PITCH_RANGE (6 * PITCH_SEMITONE)   /* half an octave per doubling of the tempo */
 #define ALL_TRACKS 0xFFFF
 
-void NNS_SndPlayerSetTrackPitch();
-void NNS_SndPlayerSetTempoRatio();
-int _s32_div_f();
 TouchSample *GetTouchHistoryEntry();
 
 /* True when the stylus is down: the latest sample's `touching`, or that of

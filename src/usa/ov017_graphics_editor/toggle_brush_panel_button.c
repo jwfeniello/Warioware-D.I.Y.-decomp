@@ -1,9 +1,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
-void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
 
 /* Press handler of the brush panel button: flips brushPanelSetting and

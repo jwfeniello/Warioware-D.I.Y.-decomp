@@ -1,10 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-int HasBackgroundPixels(u8 *game), IsObjectSlotUsed(u8 *game, int object),
-    IsMakerObjectLocked(MicrogameMaker *scene, int object), IsObjectRuleSlotUsed(u8 *game, int object, int);
-void SetEntryAnimation(void *button, int animation, int frame), SetControlVisibility(void *control, int visible);
+int HasBackgroundPixels(u8 *game), IsMakerObjectLocked(MicrogameMaker *scene, int object);
 }
 
 /* Redraws the art buttons: the background button shows whether the

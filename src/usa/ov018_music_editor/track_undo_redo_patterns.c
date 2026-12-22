@@ -3,21 +3,16 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern s32 gMusicEditPatternIndex;
 extern MusicSong *gMusicEditSong;
-void SetControlVisibility(void *, s32);
 void InitBlankMusicPattern(void *);
-void InitTempoTiming(void *, s32);
-void ReturnMessageBar(void *);
 void MI_CpuCopy8(void *, u32, u32);
-void CopySoundTrackIcon(void *, void *);
-void UploadDrumPreviewTiles(void *);
-void SetSoundEditorPanelFlags_021e6f48(void *, s32);
-void ConfigureScoreWindow(void *);
 void RefreshScoreNoteSprites(void *);
-void RefreshPatternOverview(void *);
-void UpdateTrackSelectorSprite(void *);
 void SetMusicSettingSpriteFrame107(void *, s32);
 void SetMusicSettingSpriteFrame10C(void *, s32);
 void UpdateTrackIndicatorSprite(void *);

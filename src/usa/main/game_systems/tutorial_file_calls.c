@@ -1,11 +1,11 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/key_input.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern KeyInput gKeyInput;
 int *CopyTutorialCommand(int *, int *);    /* (to, from) */
 void LoadTutorialFile(void *);             /* loads script->file and counts its commands */
 void LoadTutorialMessageBanks(void *);
-void ReturnFromTutorialFile(void *);
 
 #define SCRIPT_CALL_DEPTH 8
 

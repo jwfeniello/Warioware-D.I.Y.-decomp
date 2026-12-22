@@ -1,4 +1,6 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 /* NitroSystem character data (NNSG2dCharacterData), found in a loaded NCGR
  * file by the FindBlockCHAR routines. */
@@ -13,12 +15,9 @@ typedef struct CharacterData {
 } CharacterData;
 CANVAS_FIELD(CharacterData, size, 0x10);
 
-void FreeHeapLocked(unsigned int *block);
 void NNS_G2dGetUnpackedCharacterData(unsigned int *file, CharacterData **data);
 void NNS_G2dGetUnpackedBGCharacterData(unsigned int *file, CharacterData **data);
-void MI_UncompressLZ8(unsigned int *compressed, unsigned int *dest);
 unsigned int *LoadFile(const char *path, int flags);
-unsigned int *AllocWithFlags(unsigned int size, int flags);
 void InitCanvasSurface(CanvasSurface *surface, int widthTiles, unsigned int heightTiles);
 void CopyClampedBufferRange(CanvasSurface *surface, int offset, int source, int sourceOffset, int size);
 

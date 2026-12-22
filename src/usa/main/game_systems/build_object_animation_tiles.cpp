@@ -1,15 +1,10 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-void MIi_CpuClearFast(unsigned value, void *destination, unsigned size),
-    MIi_CpuCopyFast(const void *source, void *destination, unsigned size);
 // GetObjectSize: the art size n; GetObjectFrameTileCount: the art
 // blocks of one frame, (n + 1)^2; GetObjectArtFrameCount: an art's frame
 // count; GetObjectFrameTile: a frame's first art block;
-// GetObjectFrameTiles_02031498: that block's pixels in the game.
-int IsObjectSlotUsed(u8 *, int), GetObjectSize(u8 *, int),
-    GetObjectFrameTileCount(u8 *, int), GetObjectArtFrameCount(u8 *, int, int),
-    GetObjectFrameTile(u8 *, int, int, int);
-u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
 }
 
 // A 48 x 48 frame in the game is 6 x 6 8x8 tiles, row by row (0xc0 bytes a

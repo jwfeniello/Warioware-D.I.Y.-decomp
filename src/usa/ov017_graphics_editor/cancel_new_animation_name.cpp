@@ -1,6 +1,7 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
@@ -8,8 +9,8 @@ extern int gGraphicsObjectExisted; /* 1: the object existed before, 0: created o
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void DeleteObjectAnimation(u8 *, int, int), StartMotionDelay(GraphicsTextEditor *, int),
-    SetMotionReverse(GraphicsWidget *, int), JumpObjectMotionToMiddle(GraphicsWidget *),
+void DeleteObjectAnimation(u8 *, int, int),
+    JumpObjectMotionToMiddle(GraphicsWidget *),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 

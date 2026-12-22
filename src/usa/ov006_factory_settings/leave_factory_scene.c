@@ -1,7 +1,8 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern unsigned char gSound[];   /* the sound manager */
-extern int StopMusic(), StartDisplayFade();
 
 /* Leaves the screen (after the menu's back button, OpenSceneAndActivate):
  * fades out, then FACTORY_STEP_END ends the scene. */

@@ -1,5 +1,8 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -10,13 +13,9 @@ extern u16 GetCaseShippedDay(void *, void *);
 extern unsigned long long _s32_div_f(int, int);
 /* A value per kind passed to DrawPackageNumber. */
 extern signed char target_020b8038[];
-extern void SetControlVisibility(void *, int);
-extern void SetEntryAnimation(void *, int, int);
-extern void DrawCaseCommonParts(void *, void *, int);
 extern void DrawAlignedSpriteLabel(void *, int *, int *, int, int, u8, u8, u8, u8, u8);
 extern void DrawPackageNumber(void *, unsigned int, signed char, void *);
 extern void DrawCaseDate(void *, void *, int, u8, u8);
-extern void SetCaseKind(void *, int);
 
 /* Draws a record's header on the case: switches the case to the record
  * layout if needed, draws what all kinds have (DrawCaseCommonParts), the

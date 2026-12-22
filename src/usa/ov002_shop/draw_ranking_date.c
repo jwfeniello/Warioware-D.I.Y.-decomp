@@ -2,9 +2,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_system.h"
 #define NULL 0
 
-s32 GetDateTimeFields();
 void DrawDateDigits();
 
 /* Draws the date of day number `date` (GetDateTimeFields) on the sales

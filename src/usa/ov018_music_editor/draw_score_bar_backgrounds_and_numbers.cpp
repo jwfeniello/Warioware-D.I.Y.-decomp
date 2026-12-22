@@ -1,10 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 /* Background layer settings (docs/microgame_editor.md). */
 extern u8 gScreens[];
-void SetSpriteAnimationIndex(void *, short);
 }
 
 /* The tilemap drawn into. method_0200906c is CopyTilemapRectangle(tilemap,

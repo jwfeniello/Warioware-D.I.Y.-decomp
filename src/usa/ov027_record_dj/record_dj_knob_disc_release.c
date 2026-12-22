@@ -1,9 +1,9 @@
 typedef int s32;
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern SceneCallback gNoCallback;
-void PlaySoundEffect(void *, s32);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
 /* Release handler of the volume knob (RECORD_DJ_CB_RELEASE_VOLUME): ends
  * the drag. */

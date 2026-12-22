@@ -1,10 +1,10 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_wifi.h"
 extern "C" {
 extern unsigned char gCenterFriendsChanged, gCenterUserDataChanged;
 extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
 void CopyWifiDataToSave(CenterScene *), WriteSaveAndWait(SaveManager *);
-int GetTransferHolder(), Transfer_IsUserDataDirty(int worker);
 }
 
 /* Writes the friend roster and the Wi-Fi user data to the card if anything

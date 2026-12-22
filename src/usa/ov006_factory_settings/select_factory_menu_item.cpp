@@ -1,12 +1,10 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
-extern "C" {
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
-void SetEntryAnimation(FactorySprite *, int, int), SetMessageWindowText(void *, int),
-    SetControlVisibility(void *, int), MoveDisplayObjectToObject(FactorySprite *, FactorySprite *, int, int);
-}
 /* The lock bit of a sprite's flags as a bit-field: the retail code stores
  * it with a bit-field insert, which FactorySprite.flags |= ... does not
  * produce. */

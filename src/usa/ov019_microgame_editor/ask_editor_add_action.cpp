@@ -1,17 +1,16 @@
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
 void SizePromptToText(MicrogameEditor *, u8 *tilemap, int text, int, int, int, int, int),
     ShowPromptChoice2(MicrogameEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
-void ShowRuleTextPage(MicrogameEditor *), JumpObjectMotionToEnd(EditorControl *),
-    SetEditorPanelInputDisabled(MicrogameEditor *, int);
+void ShowRuleTextPage(MicrogameEditor *), SetEditorPanelInputDisabled(MicrogameEditor *, int);
 }
 /* Callback `index` of the editor's table, made a member of the scene
  * control at 0x38 (this adjustment stored doubled: 112 = 2 x 0x38). */

@@ -1,4 +1,5 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
@@ -8,7 +9,6 @@ typedef unsigned long long u64;
  * multiply instead of the call. */
 #define REMAINDER(pair) ((u32)((u64)(pair) >> 32))
 extern u64 target_020b3f68_pair(int, int);
-int _s32_div_f(int, int);
 void SetSpriteAnimationIndex(void *, short);
 
 /* Shows the score on the three digit sprites: hundreds, tens, ones. */

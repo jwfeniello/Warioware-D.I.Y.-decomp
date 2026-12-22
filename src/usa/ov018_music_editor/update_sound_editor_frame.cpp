@@ -1,6 +1,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 /* The widget list object at 0x38 (vtable38); slot 3 of its vtable takes the
  * frame time. */
@@ -10,8 +11,6 @@ struct VirtualInterface0 {
     virtual void method_2();
     virtual void invoke(u32);
 };
-extern "C" void DrawNextMessageGlyph(...);
-extern "C" void IncrementCounter(...);
 extern "C" void DrawScoreBarBackgroundsAndNumbers(...);
 extern "C" void UpdateArrangementPlayhead(...);
 

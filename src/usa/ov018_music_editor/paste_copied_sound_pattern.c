@@ -1,10 +1,10 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(MusicSound *, s32);
-void SetControlVisibility(void *, s32);
-void InitTempoTiming(MusicTiming *, s32);
 void RefreshArrangementBarImages(ArrangementScene *);
 void UpdatePlaybackTimeDigits(ArrangementScene *);
 void UpdateSongLengthTimeDigits(ArrangementScene *);

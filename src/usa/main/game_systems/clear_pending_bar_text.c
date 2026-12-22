@@ -1,6 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
 
-void QueueCanvasToVram();
 
 #define CANVAS_VRAM 0x200                  /* byte offset of the bar's tiles in sub BG2 */
 #define BAR_BACKGROUND 1

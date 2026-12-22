@@ -1,10 +1,11 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 gComicImporting;
-extern int gComicSelectedPanel;
-void SetEntryAnimation(MenuSprite *, int, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
-    DrawComicPanelPreview(ComicHome *), RefreshComicPanelButtons(ComicHome *), UpdateComicGuidePose(ComicHome *);
+void DrawComicPanelPreview(ComicHome *), RefreshComicPanelButtons(ComicHome *),
+    UpdateComicGuidePose(ComicHome *);
 }
 
 /* Chooses `panel` (proposed ChooseComicPanel): it is shown large; its mark

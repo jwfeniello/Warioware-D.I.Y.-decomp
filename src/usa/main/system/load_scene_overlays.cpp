@@ -1,8 +1,6 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern "C" {
-void FS_LoadOverlay(int, unsigned);
-}
 
 /* Factory helper for CreateScene: loads the overlays of a scene mode into
  * the overlay slots (the table is in wwdiy/scene_manager.h). Modes 0, 8 and

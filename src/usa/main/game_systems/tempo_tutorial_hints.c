@@ -3,18 +3,17 @@
 #include "wwdiy/widget.h"
 
 #define gMessageBank target_021a2760
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 extern MessageBank gMessageBank;
 extern void *const gTutorialScriptVtable[];      /* CEventManager's vtable (RTTI name) */
 
-void FreeHeapLocked(void *block);
-void OperatorDelete_02002878(void *object);
 void LoadMessageBank(MessageBank *messages, unsigned int bank);
 const char *GetMessageString(MessageBank *messages, int message);
 int GetTempoForPitch(int bpm, int pitch);
 void target_020346e8(MicrogameTiming *timing, int step);   /* InitTempoTiming, below */
 void ShowMessageBarText(SceneBase *scene, const char *text);
 void ShowTimedBarText(SceneBase *scene, const char *text, int hold);
-int _s32_div_f(int numerator, int denominator);
 
 /* IPetitImp's vtable slots 7 (the tempo) and 0 (the destructor), gDisplayInterfaceVtable:
  * nothing to do for a display that does not override them. */

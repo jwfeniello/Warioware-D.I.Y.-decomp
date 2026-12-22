@@ -1,6 +1,6 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(void *, int);
 
 /* Step of the held down arrow (BOARD_HANDLER_DOWN_REPEAT): every
  * BOARD_SCROLL_FRAMES frames scrolls the list one row further down, at

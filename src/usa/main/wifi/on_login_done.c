@@ -1,6 +1,6 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
-extern void TransferAssertFailed();
 
 /* DWC_LoginAsync's callback (DWCLoginCallback: error, profileID, param):
  * asserts that the login call is in flight and not yet answered, then

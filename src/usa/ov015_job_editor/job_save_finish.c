@@ -1,14 +1,12 @@
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
-void UpdateSavedCreationCopy(void *manager, void *buffer, int index);
-void CancelPromptWindow(void *scene);
 void target_021e0a70(void *editor);
 /* Byte 0xD3 is set while the job is being saved (SaveJob) and cleared
  * here; meaning unknown. */
 extern unsigned char target_0219f010[];
-extern unsigned char gSaveManager[];
-/* gSaveManager.workBuffers[1]: the game being worked on. */
-extern unsigned char gWorkCreation[];
 
 /* JOB_CB_SAVE_DONE, run when the saving animation of SaveJob ends: hides
  * the prompt and copies the work buffer back (UpdateSavedCreationCopy). */

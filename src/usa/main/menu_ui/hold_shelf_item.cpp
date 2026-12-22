@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -6,9 +7,6 @@ typedef int s32;
 extern "C" {
 extern u8 gTouchInput[];
 s16 *GetTouchHistoryEntry(u8 *touch, s32 index);
-void ClearMotion(u8 *motion);
-/* Adds a keyframe at `time` to a motion: position (x, y), curve `mode`. */
-void PushShownMotionKeyframe(u8 *motion, s32 time, s32 a, s32 x, s32 y, s32 mode);
 }
 
 /* The sprite class's virtual methods up to slot 11, which tells whether

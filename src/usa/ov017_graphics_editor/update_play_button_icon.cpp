@@ -1,6 +1,8 @@
 
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
@@ -8,12 +10,10 @@ extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation 
 extern struct GameRef {
   u8 *game;
 } gSaveWriteRecord;
-int GetObjectArtFrameCount(u8 *, int, int);
 /* Icons of the play button: [state][speed], state 0 playing, 1 playing
  * and pressed, 2 stopped. */
 extern short UpdatePlayButtonIcon_data_021ff914[][5];
-int IsGraphicsEditLocked(GraphicsEditor *), GetObjectArtRate(u8 *, int, int);
-void SetSpriteAnimationIndex(u8 *, short);
+int IsGraphicsEditLocked(GraphicsEditor *);
 }
 
 #define PLAY_ICON_STOPPED 2

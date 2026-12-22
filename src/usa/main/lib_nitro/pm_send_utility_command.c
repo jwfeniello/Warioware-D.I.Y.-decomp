@@ -1,6 +1,6 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void PMi_DummyCallback(u32 result, void *arg);
 extern u32 PM_SendUtilityCommandAsync(u32 request, u32 parameter, u16 *reply, void (*callback)(u32, void *),
                                       void *arg);
 extern void (*gPMWaitBusy)(void);

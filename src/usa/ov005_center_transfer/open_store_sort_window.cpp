@@ -1,12 +1,10 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern SceneCallback gNoCallback, gCenterSteps[];
-extern u8 gMessageBank[];
-int GetMessageString(void *, int);
-void SetControlVisibility(void *, int),
-    ShowPromptPair(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
-                   SceneCallback, SceneCallback),
-    SetPromptLayout(CenterScene *, int x, int y, int width, int height, int textX, int textY,
+void ShowPromptPair(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
+                   SceneCallback, SceneCallback), SetPromptLayout(CenterScene *, int x, int y, int width, int height, int textX, int textY,
                     int textWidth, int textHeight, void *frame, int message, int firstTile, int,
                     int, int, int openSound, int closeSound);
 }

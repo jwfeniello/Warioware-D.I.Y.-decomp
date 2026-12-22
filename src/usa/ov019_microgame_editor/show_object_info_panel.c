@@ -4,12 +4,11 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* The editor's member callbacks (8 bytes each). */
 extern EditorCallback gMicrogameEditorCallbacks[];
 s16 GetEditorToolbarOffset(MicrogameEditor *);
-void SetControlVisibility(void *, s32);
-void MoveDisplayObjectTo(void *, s16 x, s32 y, u16, u8);
 
 #define INFO_PANEL_FINISH_CALLBACK 40
 /* A callback taken from the table is made a member of the scene control

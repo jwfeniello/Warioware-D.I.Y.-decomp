@@ -1,7 +1,7 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_data.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 gSaveManager[];
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(u8 *, short),
     QueueCanvasToVram(CanvasSurface *, int, int), SetEntryAnimation(MenuSprite *, int, int);
 int GetSpriteTileNumber(u8 *);

@@ -1,4 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 struct Direction {
     signed char x, y;
 };
@@ -7,8 +9,7 @@ extern u8 gMessageBank[];
 extern CenterWork *gCenterWork;
 Direction NNSi_G2dGetTextDirection(const void *);
 void NNSi_G2dTextCanvasDrawString(SceneTextCanvas *, int x, int y, int color, const char *, int, Direction);
-void QueueCanvasToVram(void *, int, int);
-const char *GetMessageString(u8 *, int), *FindTextLine(char *, int length, int line);
+const char *GetMessageString(u8 *, int);
 }
 
 /* Draws the chosen theme's text (the third line of its text file) over the

@@ -1,14 +1,16 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 class Receiver;
 typedef void (Receiver::*Callback)();
 extern "C" {
-extern int gGraphicsEditFrame; /* frame being edited */
 extern Callback gNoCallback; /* the empty callback */
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
-void DrawCanvasLine(GraphicsCanvas *, int, int, int, int, int), ApplyGraphicsSelection(GraphicsEditor *),
-    FinishGraphicsToolStep_021f4ea4(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int);
+void DrawCanvasLine(GraphicsCanvas *, int, int, int, int, int),
+    ApplyGraphicsSelection(GraphicsEditor *),
+    FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
 }
 
 /* Per-frame step of the sweeping canvas clear (the scene's callback, set by

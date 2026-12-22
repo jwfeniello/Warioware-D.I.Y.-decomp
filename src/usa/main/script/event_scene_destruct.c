@@ -1,23 +1,15 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_script.h"
+#include "wwdiy/decls/main_system.h"
 
-/* Types of the destructors as the retail compiler saw them. */
-int *DestructDisplayContainer(void *);
-int *DestructMask(void *);
-int *DestructEventProc(void *);
 extern int target_020c295c;        /* the vtables of CEvent's base classes */
-extern int vtable_CEvent_020c2afc;        /* CEvent's vtables: the scene, */
-extern int vtable_CEvent;        /* its control (base class at 0x38) */
-extern int vtable_CEvent_020c2bcc;        /* and its virtual base Task */
-int DestructSoundPlayer(void *);
-int DestructMotion(void *);
-int DestructSprite(void *);
-int DestructSavingWindow(void *);
-void *DestructTilemap(void *);
-void *DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void DestructEventObject(void);     /* CEventObj's destructor */
 void UnloadEventScene(EventScene *);
-void __cxa_vec_cleanup(void *, int count, int size, void *destructor);
 
 /* Destroys the tutorial stage (CEvent): frees what it loaded, then its
  * members in reverse order of construction and the scene base. */

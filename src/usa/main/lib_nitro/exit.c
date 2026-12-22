@@ -1,9 +1,9 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern int fflush(void *file);
 extern BOOL OS_TryLockMutex(OSMutex *mutex);
-extern void OS_LockMutex(OSMutex *mutex);
-extern void OS_UnlockMutex(OSMutex *mutex);
 extern void _ExitProcess(void);
 
 extern ExitWork gExitWork;
@@ -11,8 +11,6 @@ extern OSThreadInfo OSi_ThreadInfo;
 extern OSMutex gRegionMutexes[CRITICAL_REGIONS];
 /* gExitWork's table; volatile, as it has to be read before the count is written */
 extern void (*volatile gAtExitFunctions[])(void);
-extern u32 gRegionOwners[CRITICAL_REGIONS];
-extern u32 gRegionDepths[CRITICAL_REGIONS];
 
 /* The id has to be read before the other variables are written. */
 #define CURRENT_THREAD_ID (((volatile OSThread *)OSi_ThreadInfo.current)->id)

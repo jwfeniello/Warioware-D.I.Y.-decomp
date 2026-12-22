@@ -1,14 +1,13 @@
 #include "wwdiy/microgame_play.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 void SetSpriteAnimationIndex(void *image, int animation);
 void ClearMotion(void *motion);
 void TogglePlayPause(MicrogamePlay *play);
 int IsSceneVariantSoundEnabled(MicrogamePlay *play);
-int _s32_div_f(int, int);
-void NNS_SndPlayerSetTempoRatio(void *sound, int ratio);
-void NNS_SndPlayerSetTrackPitch(void *sound, int tracks, int pitch);
 }
 
 #define PAUSE_BUTTON_PRESSED 14  /* sprite animation */

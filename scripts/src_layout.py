@@ -132,6 +132,43 @@ def link_names(path):
     return _tables()[2].get(relative(path), [])
 
 
+SHARED_INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"wwdiy/decls/(\w+)\.h"[^\n]*$', re.M)
+SHARED_LINE = re.compile(r'^(.*?;) /\* 0x[0-9a-f]{8} \*/', re.M)
+
+
+@lru_cache(maxsize=None)
+def shared_declarations(header):
+    """{name: declaration} of include/wwdiy/decls/<header>.h."""
+    text = (ROOT / "include/wwdiy/decls" / (header + ".h")).read_text(encoding="utf-8")
+    found = {}
+    for m in SHARED_LINE.finditer(text):
+        decl = m.group(1)
+        name = re.search(r"(\w+)\s*\(", decl) if "(" in decl else re.search(r"(\w+)\s*(?:\[[^\]]*\])*\s*;$", decl)
+        if name:
+            found[name.group(1)] = decl
+    return found
+
+
+def expand_shared(text, path):
+    """`text` with each include of include/wwdiy/decls/ replaced by the
+    declarations of it that the source uses, for tools that rewrite a
+    source's own declarations (port/build.py)."""
+    words = set(re.findall(r"\w+", text))
+    cpp = Path(path).suffix == ".cpp"
+
+    def expand(m):
+        lines = [d for n, d in shared_declarations(m.group(1)).items() if n in words]
+        if not lines:
+            return ""
+        if cpp:
+            lines = ['extern "C" ' + (d[len("extern "):] if d.startswith("extern ") else d) for d in lines]
+        else:  # C before C23 has no f(...): unprototyped is the same call
+            lines = [d.replace("(...)", "()") for d in lines]
+        return '#include "wwdiy/types.h"\n' + "\n".join(lines)
+
+    return SHARED_INCLUDE.sub(expand, text)
+
+
 def is_asm(path):
     """Sources that hold a function as inline assembly (install_asm_matches.py)."""
     return build_name(path).startswith("mw_calls_asm_")
@@ -172,9 +209,11 @@ def link_bytes(path):
 
 def link_source(path):
     """Source text with every readable name replaced by its link name (no block),
-    the form tools that parse function definitions and calls expect."""
+    the form tools that parse function definitions and calls expect. The
+    shared declarations it includes (include/wwdiy/decls) are written out as
+    its own."""
     from source_names import link_view
-    return link_view(link_text(path))
+    return link_view(expand_shared(link_text(path), path))
 
 
 def build_copy(path):

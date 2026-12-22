@@ -1,9 +1,9 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern MusicCallback gNoCallback; /* empty callback */
-void ClearMotion(void *);
 
 /* Updates the motion timer of `widget`, clears its callbackA4 and clears
  * bit 7 of the editor's flags58. */

@@ -1,7 +1,7 @@
 #include "wwdiy/center_exchange.h"
 /* gSaveManager.record.playerName */
 #define gPlayerName target_021a2d5f
-extern unsigned char gPlayerName[];
+#include "wwdiy/decls/main_data.h"
 extern unsigned char gCenterSteps[];
 extern void SendToPartner();
 extern void ReceiveFromPartner();

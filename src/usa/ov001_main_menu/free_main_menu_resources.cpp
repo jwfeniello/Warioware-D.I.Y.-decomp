@@ -1,10 +1,10 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/itcm.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
 extern u32 gMessageBank;
-extern "C" void ReleaseImageBuffer(CanvasSurface *);
 /* Declared without parameters and called without arguments: the compiled
  * code leaves the file block just tested in r0, which it takes. */
 extern "C" void FreeHeapLocked(void);

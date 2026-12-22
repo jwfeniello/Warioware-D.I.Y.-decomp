@@ -1,4 +1,6 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,8 +8,6 @@ typedef unsigned char u8;
 
 extern SceneCallback gNoCallback;
 extern SceneCallback gMainMenuCallbacks[];
-extern s32 gMainMenuSelection;
-void QueueCanvasToVram();
 void CopyWholeTilemap();
 void PlayMotionWithCallback();
 

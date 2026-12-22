@@ -1,4 +1,6 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -16,8 +18,6 @@ struct SceneFactory {
 #define SCENE_DELETE 1
 #define FACTORY_LEFT 1
 #define FACTORY_RESUMED 3
-extern u8 gSceneManagerVtable[];       /* the scene manager's vtable */
-extern void OperatorDelete_02002878();
 
 /* The scene manager's deleting destructor: deletes the active scene and
  * tells the factory it left, then, from the top of the stack down, tells

@@ -3,18 +3,14 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 void SetRomDirectory();
-void DestructSoundPlayer();
-void DestructSpriteImage();
-void SetSpriteAnimationIndex();
 void QueueObjCharFile();
-void DestructMotion();
-void ConstructSpriteB();
-void SetSpriteAnimParams();
 extern u8 gOamSystem[];
 extern u8 str_Menu_GTG_ov017[];  /* Menu/GTG */
-s32 GetSpriteTileNumber();
 
 /* Loads image resource `resource` into the sprite tiles of sprite
  * animation 0x47, through a temporary widget on the stack. Does nothing for

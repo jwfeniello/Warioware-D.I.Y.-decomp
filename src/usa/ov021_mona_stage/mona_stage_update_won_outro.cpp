@@ -1,8 +1,8 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern int gMonaWonBottomPalettes[], gMonaWonTopChars[], gMonaWonTopPalettes[], gMonaWonBottomChars[];
-int GetPaletteIndexForTarget(int);
 void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int),
     LoadCharacterGraphicsMemory(int, int, int, int),
     CopyWholeTilemap(BgLayer *, int, Tilemap *);

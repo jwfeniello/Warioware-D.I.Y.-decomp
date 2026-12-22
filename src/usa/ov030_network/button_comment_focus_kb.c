@@ -1,4 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
 typedef struct DwcUtilKeyboard {
     u8 unused_000[0x114];
@@ -17,7 +19,6 @@ typedef struct DwcUtilParam {
 } DwcUtilParam;
 
 extern int GX_LoadBG1Scr();
-extern int DC_FlushRange();
 extern int DWCi_CMNlFontFlag();
 extern int DWCi_FOCUSlDelete();
 extern int DWCi_HLlLoad();
@@ -39,10 +40,7 @@ extern int DWCi_TSKlChangeFunc();
 extern int DWCi_TSKlDelete();
 extern void keyboard_taskEnd0();
 extern DwcUtilButton *volatile gDwcUtilButton;
-extern volatile u8 gDwcUtilCommentShown;
-extern void *gDwcUtilMessageFile;
 extern void *gDwcUtilFocusCells;
-extern void *gDwcUtilHeadline;
 extern DwcUtilKeyboard *volatile gDwcUtilKeyboard;
 
 /* The button pushed, -1 for none. */

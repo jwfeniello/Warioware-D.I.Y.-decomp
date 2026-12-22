@@ -1,7 +1,6 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void MI_CpuFill8(void *destination, int value, u32 size);
-extern void MI_CpuCopy8(const void *source, void *destination, u32 size);
 extern void FS_NotifyArchiveAsyncEnd(struct FSArchive *archive, int result);
 extern BOOL FS_EndOverlay(void *overlay);
 extern BOOL CARD_IsPulledOut(void);

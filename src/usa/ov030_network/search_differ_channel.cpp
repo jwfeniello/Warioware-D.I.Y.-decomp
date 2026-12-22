@@ -1,8 +1,8 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern "C" u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
 extern "C" int NextSearchCheck(AcSearchWork *, int);
-extern "C" void SearchChannelAsync(void *bssid, void *ssid, int channel, int options);
 
 /* Asks each candidate that was heard on a channel not its own on its own
  * one, 150 ms each. */

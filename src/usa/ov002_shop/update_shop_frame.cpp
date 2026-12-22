@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 /* Bits of the message window's byte at +0xCC (SceneBase.messageWindow;
  * 0x24B4 in the scene). */
@@ -15,10 +18,10 @@ struct ControlVirtuals {
 };
 extern "C" {
 extern u8 gTutorialScript[];  /* the tutorial script state */
-int IsTutorialScriptDone(u8 *);
-void UpdateHelpTextAhead(ShopScene *), UpdatePreviewMusic(ShopScene *), UpdateMessageWindow(u8 *),
-    UpdatePromptPaletteCycle(ShopScene *, int, int), ScrollHelpTextWithShoulderKeys(ShopScene *),
-    SetControlVisibility(MenuSprite *, int), SetMenuZoomScale(ShopScene *), HideLayerForZoom(ShopScene *);
+void UpdateHelpTextAhead(ShopScene *), UpdatePreviewMusic(ShopScene *),
+    UpdatePromptPaletteCycle(ShopScene *, int, int),
+    ScrollHelpTextWithShoulderKeys(ShopScene *), SetMenuZoomScale(ShopScene *),
+    HideLayerForZoom(ShopScene *);
 }
 /* Bit 0 of the byte at +0x2C of a sprite (inside its motion). */
 struct MotionState {

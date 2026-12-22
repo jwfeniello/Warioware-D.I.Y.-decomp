@@ -1,4 +1,5 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* A picture of the stage (data_020b86c0): its files, and its palette or -1
  * when the caller chooses one for the whole screen. */
@@ -18,7 +19,6 @@ extern int ShowEventPicture_data_020b86c8;        /* StagePicture.palette of pic
 extern int str_Menu_EP;        /* "Menu/EP" */
 #define STAGE_FILE(i) (*(int *)((unsigned char *)&gEventStageFiles + (i) * 4))
 void SetRomDirectory(int *);
-void FillTilemapRange(BgLayer *, unsigned short);
 void LoadScreenTilemap(BgLayer *, int, int, int);
 void SetTilemapPalette(BgLayer *, int palette);
 

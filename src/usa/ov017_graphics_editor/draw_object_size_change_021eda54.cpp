@@ -1,13 +1,12 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern u8 *gSaveWriteRecord; /* the microgame being edited */
 extern int gGraphicsEditObject; /* object being edited */
 extern u8 gMainBg1[]; /* the BG layer the panel is drawn on */
-int GetFreeObjectTileCount(u8 *), GetObjectFrameTileCount(u8 *, int);
-void CopyTilemap(u8 *, int, int, GraphicsImageC *),
-    DrawNumber(u8 *, int, int, int, int, int);
 }
 
 /* Draws the tile cost panel of adding (subtract set) or removing a frame:

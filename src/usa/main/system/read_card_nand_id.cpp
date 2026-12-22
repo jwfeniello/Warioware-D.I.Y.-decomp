@@ -1,7 +1,7 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-extern "C" int WriteCardCommand(u32, u32);
 
 /* Sends card command 0x94 and reads its 128-word reply, keeping words 6-9
  * in `out` (CardNandState.id). Returns 0 when the command cannot be sent,

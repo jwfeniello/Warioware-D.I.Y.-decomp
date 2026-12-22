@@ -1,14 +1,13 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 #define CRATE_RECORD_FIELDS 10
 extern "C" {
 extern SceneCallback gCenterSteps[];
-extern int gCenterCrateOwner;
 extern CenterWork *gCenterWork;
-extern const char gCenterCrateTable[];         /* "box_us_eu" */
-extern const char *gCenterCrateFields[CRATE_RECORD_FIELDS]; /* all the fields of a crate record */
 extern u8 ReadOwnCrateRecords[];
-int GetTransferHolder(), Transfer_RequestOperationCEnabled(int, int),
-    Transfer_IsFriendRegistered(int, unsigned), Transfer_GetFriendProfileId(int, unsigned);
+int Transfer_GetFriendProfileId(int, unsigned);
 void MI_CpuFill8(void *, int, int),
     Transfer_SetWorkerCommand5(int, const char *table, const char **fields, int fieldCount,
                                void *callback, CenterScene *);

@@ -3,10 +3,10 @@ typedef signed short s16;
 typedef int s32;
 typedef long long s64;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *editor);
-s32 FX_Inv(s32 v);
 void ClampInt_021f17f0(s32 *value, s32 low, s32 high);
 void DrawSelectionFrame(GraphicsEditor *editor);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);

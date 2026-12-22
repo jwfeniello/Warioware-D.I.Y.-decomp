@@ -1,8 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 gTouchInput[];
-void PlaySoundEffect(u8 *, int), ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 /* The touch's y (from gTouchInput). */
 short GetCurrentTouchY(u8 *);
 }

@@ -3,10 +3,8 @@ typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
+#include "wwdiy/decls/main_graphics.h"
 
-/* gScreens[SCREEN_MAIN].bgScroll[0] and [3]: the x/y scroll of main BG0 and BG3. */
-s16 GetDisplayObjectX();
-s16 GetDisplayObjectY();
 
 /* Scrolls the two main-screen layers so that `anchor` sits at the origin,
  * and moves both list panels to the anchor's x (y 0). */

@@ -1,8 +1,8 @@
 /* GameSpy natneg: the end of a negotiation. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 int SendReportPacket();
-u32 current_time();
 void NNCancel();
 
 #define REPORT_RETRY_TIME 1000

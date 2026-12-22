@@ -1,17 +1,18 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-extern int gMakerArtItem;
-extern u8 gSaveManagerHigh[], gSound[], gMakerImporting;
+extern u8 gSaveManagerHigh[], gSound[];
 extern MemberCallbackRecord gMakerCallbacks[];
 unsigned GetFreeObjectTileCount(int);
 
-void PlaySoundEffect(u8 *, int), SetLargePromptLayoutMessage(u8 *, int, u8 *, int),
-    ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
+void ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
     ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int),
-    StartDisplayFade(u8 *, int, int, int, int), StopMusic(u8 *, int),
     PlayMotionWithCallback(u8 *, int, MemberCallbackRecord);
 }
 /* Callback table entries: run when the error prompt closes, and when the

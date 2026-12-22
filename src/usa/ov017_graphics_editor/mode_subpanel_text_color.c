@@ -5,17 +5,16 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 /* VRAM target of both engines' sprites (GRAPHICS_MAIN_ENGINE |
  * GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ in wwdiy/canvas.h), passed to the
  * tool image builders. */
 #define BOTH_ENGINES_OBJ 0x38
 
-extern u8 gMessageBank[];
-s8 *GetMessageString(u8 *, s32);
-void PlaySoundEffect(GraphicsSound *, s32);
-void MoveDisplayObjectTo(GraphicsWidget *, s16, s32, u16, u8);
-void ShowBarTextThenDefault(GraphicsEditor *, s32);
 void RefreshGraphicsEditorState(GraphicsEditor *);
 void DrawPatternToolIcon(GraphicsEditor *, s32); /* tool image builder for tools other than 6 and 7 */
 void BuildRotatedStampImage(GraphicsEditor *, s32);

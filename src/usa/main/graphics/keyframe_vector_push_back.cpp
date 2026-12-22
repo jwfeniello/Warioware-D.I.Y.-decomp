@@ -1,4 +1,6 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 /* A MotionKeyframe seen as six halfwords: copying a MotionKeyframe
@@ -32,14 +34,12 @@ extern "C" {
 void MemClear(void *mark, int n);
 void CopyMotionKeyframe(Elem *dst, const Elem *src);
 u32 GetKeyframeVectorCapacity(Vec *vec, u32 extra);
-void printf(const char *msg);
 void abort(void);
 Elem *OperatorNew(u32 size);
 void SwapVectorSizes(void *a, void *b);
 void InitVectorNode_0200dc38(void *buffer);
 /* The messages printed before aborting: too many elements, and out of
  * memory. */
-extern char str_vector_length_error_020c04f0[];
 extern char str_Memory_allocation_failure[];
 }
 

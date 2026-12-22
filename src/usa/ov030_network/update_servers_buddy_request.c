@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 void NNFreeNegotiateList();
-void DWC_Free();
 void DWCi_HandleFriendGPError();
 void DWCi_ClearGameMatchKeys();
 void DWCi_SetMatchCnt();

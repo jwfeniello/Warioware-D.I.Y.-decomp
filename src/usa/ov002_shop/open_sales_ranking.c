@@ -2,28 +2,19 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 extern u8 gTutorialScript[];
-extern u8 gMessageBank[];
-extern s32 gShopShelfPage;
-extern s32 gShopEntryTab;
-extern s32 gShopSlot;
-s32 IsTutorialScriptDone(void *);
 s32 LoadRankingNames(ShopScene *);
-s8 *GetMessageString(u8 *, s32);
-void JumpObjectMotionToEnd(void *);
-void ClearMotion(void *);
-void SetControlVisibility(void *, s32);
-void SetMotionReverse(void *, s32);
-void PlaceDisplayObjectAt(void *, void *);
-void SetEntryAnimation(void *, s32, s32);
 void LoadCaseCharacters(void *);
-void SetCaseKind(void *, s32);
-void SetMessageWindowText(void *, s32);
 void HideShopControls(ShopScene *);
 void RefreshRankingTabs(ShopScene *, s32);
 void DrawSalesRanking(ShopScene *);
-void FinishListAnimations(ShopScene *, void *);
 void RankShopSales(ShopScene *, void *, s32);
 
 /* Opens the sales ranking (booth 3): selects list `list` (gShopShelfPage,

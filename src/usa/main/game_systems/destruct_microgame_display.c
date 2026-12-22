@@ -1,7 +1,7 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_display.h"
 
 extern int **DestructPalette();   /* destroys a palette resource */
-extern int **DestructBitmapData();
 extern int DestructSoundPlayer();
 extern int DestructDisplaySprite();
 extern int gMicrogameDisplayVtable;  /* the display's vtable */

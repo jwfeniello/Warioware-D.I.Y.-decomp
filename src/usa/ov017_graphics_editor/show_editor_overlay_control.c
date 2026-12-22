@@ -3,10 +3,10 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 #define NULL 0
 
 extern GraphicsCallback gNoCallback; /* the empty callback */
-void SetMotionReverse(void *, s32);
 void MoveLeftThen(GraphicsWidget *, s32, u32, void *, GraphicsCallback);
 
 /* Vtable slot 16: slides modeIcon off the screen, 72 pixels to the left of its

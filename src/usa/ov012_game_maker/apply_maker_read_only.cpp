@@ -1,9 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
-extern "C" {
-extern int gEditLock, gMakerAssemblyItem;
-void SetControlVisibility(void *control, int visible);
-}
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Read only (MAKER_EDIT_READ_ONLY): hides the save, test play and ship
  * buttons and every editing button but the edit (view) button of the

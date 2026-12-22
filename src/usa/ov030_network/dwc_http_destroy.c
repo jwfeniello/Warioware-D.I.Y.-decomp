@@ -1,8 +1,8 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern char str_FREE_http_lowrecvbuf[];
 extern char str_FREE_http_lowsendbuf[];
-extern void MI_CpuFill8();
 extern void DWCi_Http_FreeBuffer();
 extern void DWCi_Http_DestroyResult();
 

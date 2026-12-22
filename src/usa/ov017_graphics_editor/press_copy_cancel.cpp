@@ -1,15 +1,14 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern int gGraphicsMenuAnimation; /* animation chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
-    StartMotionDelay(void *, int), SetMotionReverse(GraphicsWidget *, int),
+void PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     UpdateObjectMenuButtons(GraphicsObjectMenu *);
 }
 

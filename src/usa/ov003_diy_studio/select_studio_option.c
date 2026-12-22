@@ -1,12 +1,12 @@
 #include "wwdiy/diy_studio.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-void PlaySoundEffect(void *sound, int effect);
-void MoveDisplayObjectTo(SceneSprite *sprite, int x, int y, int a, int b);
-void SetEntryAnimation(SceneSprite *sprite, int a, int b);
-extern s32 gStudioSelection;
 void ShowStudioOptionMessage(DiyStudio *studio);
 
 /* A touched object (STUDIO_CALLBACK_SELECT): unless it is already

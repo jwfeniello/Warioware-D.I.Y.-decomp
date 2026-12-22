@@ -1,9 +1,9 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern unsigned char gRandom[];
-int RandomRangeInclusive_01ff80b4(unsigned char *, int, int);
-void SetSpriteAnimationIndex(unsigned char *, short), SetStaffSpritePosition(MenuSprite *, short, short),
-    SetControlVisibility(MenuSprite *, int);
+void SetStaffSpritePosition(MenuSprite *, short, short);
 }
 
 /* Particle i, addressed from the scene as the retail code does. */

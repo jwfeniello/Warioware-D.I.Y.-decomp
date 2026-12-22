@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 
-extern void MpAssertFailed(int line);
 
 /* Registers a handle (IDLE -> REGISTERED) or unregisters it: REGISTERED
  * goes back to IDLE, ACTIVE ends as DONE or FAILED by its succeeded flag.

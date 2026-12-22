@@ -1,16 +1,16 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
-void LoadViewBackgrounds(ShopScene *, int, int, int), StartMenuZoom(ShopScene *, int, int, int),
-    SetWidgetListVisibility(SceneList *, int), SetControlVisibility(SceneList *, int),
-    SetMotionReverse(MenuSprite *, int),
+void LoadViewBackgrounds(ShopScene *, int, int, int),
+    StartMenuZoom(ShopScene *, int, int, int),
     SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord),
     ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
-    ShowBoothSigns(ShopScene *, int, int), ChangeView(ShopScene *, int, int),
-    StartMotionDelay(SceneList *, int);
+    ShowBoothSigns(ShopScene *, int, int), ChangeView(ShopScene *, int, int);
 }
 
 /* Press callback of a booth's back button (steps 43 and 127): goes back to

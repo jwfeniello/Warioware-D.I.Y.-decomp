@@ -1,4 +1,6 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 typedef unsigned U;
 /* CenterWork.date and time, with the types this code has. */
 struct Date {
@@ -16,9 +18,7 @@ struct Clock {
 #define STORE_TIME_ZONE (-8)           /* Pacific Standard Time */
 extern "C" {
 extern Clock *gClock;
-int GetTransferHolder(), Transfer_IsOnline(int worker), /* online */
-    target_02216590(Date *, Time *),   /* ov030, probably DWC_GetDateTime: the server's clock, UTC */
-    GetDaysInMonth(int year, int month);
+int Transfer_IsOnline(int worker), target_02216590(Date *, Time *);
 }
 
 /* Every frame while online: takes the date and time from the server and turns

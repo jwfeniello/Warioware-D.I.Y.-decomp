@@ -1,13 +1,12 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* empty callback */
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
-    SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int),
-    ShowPromptChoice2(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
+void SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int), ShowPromptChoice2(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
 }

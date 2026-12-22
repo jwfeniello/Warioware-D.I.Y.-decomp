@@ -1,6 +1,7 @@
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 /* Declared without prototypes, as the matched code was compiled. */
 s32 ShowButtonStateAndPlaySound();
@@ -9,9 +10,6 @@ s32 StartStagePlateAnimation();
 s32 ChangeView();
 s32 RefreshShelfButtons();
 s32 RankShopSales();
-extern s32 gSaveManager;
-extern s32 gSaveWorkBuffer;
-extern s32 gShopKind;
 s32 UpdateSaveLoad();
 
 /* Step that waits for the save manager to finish loading, then activates

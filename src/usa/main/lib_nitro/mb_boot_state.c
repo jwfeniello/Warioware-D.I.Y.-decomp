@@ -5,11 +5,8 @@
 #define MBi_OnInitializeDone_call target_020a3554
 #define MBi_CallReset_call target_020a4d0c
 #define MBi_SetMaxScanTime_call target_020a4fac
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 state);
-extern void OS_Terminate(void);
-extern void MI_CpuFill8(void *destination, int value, u32 size);
 extern int WM_SetIndCallback(void (*callback)());
 extern int WM_SetLifeTime(void (*callback)(), int tables, int camEntries, int frames, int mp);
 extern int WM_Initialize(void *buffer, void (*callback)(), u16 dmaChannel);
@@ -17,7 +14,6 @@ extern s16 WM_Reset(void (*callback)());
 extern void MBi_ParentCallback();
 extern void MBi_ClearSendStatus(void);
 extern void MBi_CommEnd(void);
-extern void MBi_CheckWmErrcode(int api, int result);
 extern MBWork gMBWork;
 
 /* gMBBeaconWork: what the beacon of a download session says. One beacon is

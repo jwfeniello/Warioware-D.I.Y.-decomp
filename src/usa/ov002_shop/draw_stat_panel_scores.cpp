@@ -1,16 +1,18 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
 
 extern "C" {
-extern u8 gSaveManager[];
 /* gSaveManager + 0x28000 (wwdiy/save.h); + 0xB10 is SaveManager.loadSource,
  * which SaveManagerHigh does not name. */
 extern u8 gSaveManagerHigh[];
 /* data_ov002_021ed268: the y of the three rows, {55, 71, 87}. */
 extern short gShopStatRowY[];
 int GetSlotBestScore(u8 *, int, int, int), GetBuiltinBestScore(u8 *, int, int, int);
-void ClampInt_021eaaec(int *, int, int), MoveShopSprite(MenuSprite *, short, short),
-    DisplayMenuNumber(ShopScene *, MenuSprite *, int, int), SetEntryAnimation(MenuSprite *, int, int);
+void ClampInt_021eaaec(int *, int, int),
+    MoveShopSprite(MenuSprite *, short, short),
+    DisplayMenuNumber(ShopScene *, MenuSprite *, int, int);
 }
 
 #define STAT_ROWS 3

@@ -1,8 +1,8 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern int MI_CpuCopy8();
 extern unsigned int gMusicEditPatternIndex;
 extern MusicSong *gMusicEditSong;
 

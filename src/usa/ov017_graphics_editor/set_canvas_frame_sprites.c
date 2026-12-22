@@ -2,8 +2,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern void SetSpriteAnimationIndex();
 
 /* The edit target global 021a2c94 (enum GraphicsEditTarget), read through
  * its plain address: the code loads it without a relocation. */

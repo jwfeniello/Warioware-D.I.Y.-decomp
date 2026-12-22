@@ -1,14 +1,12 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int row, int rows);
 void LoadEditorPanelTilemap_021f7c94(MicrogameEditor *);
 void MovePositionIntoMotion(EditorPanel *);
-/* Adds a key frame to a motion record: at frame `time` the control is at
- * (x, y). The last argument is probably the easing. */
-void PushShownMotionKeyframe(unsigned char *motion, int time, int, int x, int y, int);
 }
 /* A callback taken from the table is made a member of the scene control
  * at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */

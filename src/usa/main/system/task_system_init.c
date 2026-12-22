@@ -1,4 +1,5 @@
 #include "wwdiy/system_small.h"
+#include "wwdiy/decls/main_data.h"
 
 void OS_Init(void);
 void InitMainHeap(int *heap);
@@ -6,7 +7,6 @@ void *ReadFileIntoBuffer(const char *path, void *data, int *length);
 void FS_ChangeDir(const char *path);
 void DestroyVectorStorage_02001dd4(PointerVector *vector);
 void OperatorDelete_02002878(void *block);
-extern int gMainHeap;        /* the main heap: the handle InitMainHeap makes */
 extern const char gRootDirectory[]; /* "/" */
 extern void *gTaskVtable[];    /* Task's vtable */
 

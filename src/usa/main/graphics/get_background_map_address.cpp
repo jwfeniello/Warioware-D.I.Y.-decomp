@@ -1,13 +1,8 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-void *G2_GetBG0ScrPtr();
-void *G2_GetBG1ScrPtr();
-void *G2_GetBG2ScrPtr();
-void *G2_GetBG3ScrPtr();
 void *G2S_GetBG0ScrPtr();
 void *G2S_GetBG1ScrPtr();
-void *G2S_GetBG2ScrPtr();
-void *G2S_GetBG3ScrPtr();
 }
 
 /* Returns the screen (map) base address of a BG target from the SDK's

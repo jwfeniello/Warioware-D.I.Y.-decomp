@@ -1,20 +1,18 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern "C" {
 extern FriendState gFriendState;
 extern char DWCi_GetReverseBuddiesCallback[];
-int DWCi_IsError();
 int DWCi_GPProcess();
 int DWCi_GetPersCallbackLevel();
 int IsStatsConnected();         /* whether the statistics connection is open */
 void PersistThink();
-void CloseStatsConnection();        /* closes it */
 void DWCi_UpdateFriendReq(DwcFriendData *, int);
 int DWC_GetFriendDataType(DwcFriendData *);
-void DWCi_EndUpdateServers();
 int *DWC_Alloc(int, int);
 void DWCi_StopFriendProcess(int, int);
-void *DWCi_GetUserData();
 int DWC_GetGsProfileId(void *, DwcFriendData *);
 int gpGetReverseBuddiesList(void **, int *, int, int, char *, int);
 int DWCi_HandleFriendGPError(int);

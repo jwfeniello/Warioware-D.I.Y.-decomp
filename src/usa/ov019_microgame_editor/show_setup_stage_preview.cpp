@@ -1,14 +1,14 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
 void SetMicrogameObjectsPalette(EditorDisplay *, int), StartEditorObjectMotionPreview(MicrogameEditor *),
     QueueTileLayerUpload(unsigned char *tileGraphic),
     LoadEditorCursorTilemap_021f7950(MicrogameEditor *, int);
-void SetControlVisibility(void *control, int visible),
-    SetMicrogameObjectsVisible(EditorDisplay *, int visible),
+void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
     PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
 }
 #define STAGE_STEP_CALLBACK 88

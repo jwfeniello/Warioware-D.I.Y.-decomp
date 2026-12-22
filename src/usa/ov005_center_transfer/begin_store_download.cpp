@@ -1,4 +1,5 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern "C" SceneCallback gCenterStepRequestContestEntries;
@@ -7,9 +8,9 @@ extern "C" SceneCallback gCenterStepRequestContestEntries;
 extern "C" {
 extern unsigned char *gCenterWork;
 int IsInStore(CenterScene *);
-void ResetCenterStore(unsigned char *store), SetWeeklyGameCount(CenterScene *, int),
-    SetBigNameGameCount(CenterScene *, int), ClearThemeShelves(CenterScene *),
-    MI_CpuFill8(unsigned char *, int, int);
+void ResetCenterStore(unsigned char *store),
+    SetWeeklyGameCount(CenterScene *, int),
+    SetBigNameGameCount(CenterScene *, int), ClearThemeShelves(CenterScene *);
 }
 /* CenterWork as bytes; the fields are those of CenterStore at 0xF64. */
 #define WORK(offset) (gCenterWork + (offset))

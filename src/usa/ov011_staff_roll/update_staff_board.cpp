@@ -1,7 +1,8 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned u32;
 extern "C" {
-void CopyWholeTilemap(...), CopyTilemapRectangle(...), SetControlVisibility(...);
+void CopyWholeTilemap(...), CopyTilemapRectangle(...);
 extern MenuLayout gStaffBoardObjectLayout[8];
 }
 

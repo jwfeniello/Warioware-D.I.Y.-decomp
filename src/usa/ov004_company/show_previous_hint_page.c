@@ -4,13 +4,12 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov004_company.h"
 
-extern s16 gCompanyEntry;
-void SetControlVisibility(void *, s32);
-void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void DrawHintPage(CompanyScene *, s16, u32);
-void FadeToNextExplanationPicture(void *);
 void PreviousExplanationPage(CompanyScene *);
 
 /* The hint pages are side by side, HINT_PAGE_WIDTH pixels apart;

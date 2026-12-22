@@ -3,22 +3,19 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
-extern "C" u8 gCompanyRoom;
-extern "C" u8 gCompanyLesson;
 extern "C" u8 gTouchInput[];
 /* data_ov004_021ea6c4: the step counts of the three game lessons, twice
  * (6, 8, 8, 6, 8, 8); the second copy is read here. */
 extern "C" u8 gLessonStepCounts[];
 extern "C" s32 GetCurrentTouchY(void *a);
 /* Fixed-point division: (a << 12) / b, probably. */
-extern "C" s32 FX_Div(s32 a, s32 b);
 extern "C" s32 GetCompanyListTop(void *p, s32 mode);
 extern "C" void FinishListScroll(void *p, void *obj);
-extern "C" void PlaySoundOnce(void *a, s32 b);
-extern "C" void StopSoundPlayer(void *a, s32 b);
-extern "C" void InvokeWidgetCallback(void *obj);
-extern "C" s32 GetDisplayObjectY(void *obj);
 extern "C" void ShowNumberSprites(void *p, void *obj, s32 a, s32 b, s32 c);
 extern "C" void DrawCachedRowLabel(void *a, s32 b, s32 c, const char *d, s32 e, s32 f, s32 g, s32 h);
 

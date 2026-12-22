@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
-u8 DWCi_AC_MakeSearchList(s32);
 
 /* Begins the search again, now on the channels that the first round left. */
 u8 SearchAround2ndLap(AcSearchWork *search) {

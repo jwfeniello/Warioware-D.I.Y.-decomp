@@ -1,21 +1,17 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov016_ship.h"
 #define NULL 0
 
-/* data_ov016_021e419c, the screen's file name table; byte 0x1C holds the
- * name ShipB1.NCGR. */
-extern unsigned char gShipFiles[];
 #define SHIP_FILE_SHIPB1 0x1C
 extern SceneCallback gShipCallbacks[];
 /* The C++ type descriptors __dynamic_cast converts between (gTypeInfoCDisplayObject and
  * typeinfo_CDisplayObjectFade, probably the fade's class). */
 extern int target_020c0544;
 extern int target_020c0570;
-extern unsigned char str_Menu_Ship[];  /* "Menu/Ship" */
 SceneFade *__dynamic_cast(SceneFade *, int *, int *, int);
-unsigned int JumpObjectMotionToEnd(void *);
 void SetRomDirectory(unsigned char *);
-void LoadCharacterGraphicsFile(int, char *, int, int);
-void StartDisplayFade(SceneFade *, int, int, int, unsigned char);
 void OpenShipPackagePage(ShipScreen *);
 void OpenShipLogoPage(ShipScreen *);
 void OpenShipLockPage(ShipScreen *);

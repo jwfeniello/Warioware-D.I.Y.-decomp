@@ -1,9 +1,6 @@
 #include "wwdiy/script_commands.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern "C" {
-void MoveDisplayObjectTo(void *control, int x, int y, int frames, int curve);
-void PlaceDisplayObject(void *control, int x, int y);
-}
 
 /* Starts the move of a control by the current command's operands x, y, frames,
  * curve. Returns 1 while it has to be waited for, 0 when it was put there at

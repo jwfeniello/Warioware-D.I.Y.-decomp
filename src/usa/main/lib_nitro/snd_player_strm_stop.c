@@ -1,10 +1,10 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern void InitPlayer(SndSeqPlayer *player);
 extern void stream_ForceStopStrm(void *stream);
 extern void SND_PrepareSeq(int playerNo, void *sequence, u32 offset, void *bank);
 extern void SND_SetTrackAllocatableChannel(int playerNo, u32 trackMask, u32 channels);
-extern u32 SND_GetCurrentCommandTag(void);
 
 /* Hands a sequence to the ARM7, limited to the channels its player may use. */
 void NNSi_SndPlayerStartSeq(SndSeqPlayer *sequence, void *data, u32 offset, void *bank) {

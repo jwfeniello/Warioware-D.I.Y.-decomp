@@ -1,7 +1,7 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/main_display.h"
 
 extern SceneCallback gNoCallback;
-void StartDisplayFade(void *, int, int, int, unsigned char);
 void StartSceneBase(void);
 void SetUpComicPlayer(ComicPlayer *);   /* func_ov028_021de9d8, the display setup */
 

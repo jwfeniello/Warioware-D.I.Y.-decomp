@@ -2,11 +2,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 extern u8 gTouchInput[];
-s32 _s32_div_f(s32, s32);
-u16 * GetTouchPosition(u8 *);
-void PlaySoundEffect(void *, s32);
 
 /* Step callback of the volume knob while it is held (RECORD_DJ_CB_DRAG_VOLUME):
  * the knob follows the stylus left and right between x 178 and 238, which

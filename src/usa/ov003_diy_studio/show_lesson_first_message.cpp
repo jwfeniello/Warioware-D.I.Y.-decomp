@@ -1,11 +1,11 @@
 #include "wwdiy/diy_studio.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
 extern SceneCallback gStudioCallbacks[];
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void SetMessageWindowText(u8 *, int);
 }
 
 /* Runs once the speech window is open (STUDIO_CALLBACK_LESSON_MESSAGE):

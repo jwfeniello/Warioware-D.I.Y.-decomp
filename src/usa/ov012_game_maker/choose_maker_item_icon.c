@@ -3,10 +3,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
 
-extern s32 gMakerInfoItem;
-extern s32 gMakerAssemblyItem;
-extern s32 gMakerArtItem;
 void SetMakerItemIcon(void *, s32);
 
 /* Picks the item icon for the tab and item shown (gMakerItemIcon): the

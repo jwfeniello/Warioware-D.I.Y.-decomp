@@ -2,20 +2,17 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 extern SceneCallback gNoCallback;
-extern s32 gShopBooth;
-extern s32 gShopKind;
-u32 JumpObjectMotionToEnd(void *);
-void SetControlVisibility(void *, s32);
-void SetMotionReverse(void *, s32);
 void RestoreMaskDisplay(void *);
 void ShowStagePlate(ShopScene *);
 void SetViewDisplay(ShopScene *, u32, s32, s32);
 void LoadViewBackgrounds(ShopScene *, u32, s32, s32);
 void SelectHomeOption(ShopScene *, s32, s32);
 void SelectBoothOption(ShopScene *, s32, s32);
-void SelectRankingBoothOption(ShopScene *, s32, s32);
 void ShowStageScorePanel(ShopScene *, s32);
 
 /* Step run when `control` is done: clears bit 0 of gScreens word 0x114,

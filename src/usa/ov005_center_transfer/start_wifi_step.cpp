@@ -1,7 +1,7 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[];
-void SetCenterStep(CenterScene *, int, SceneCallback);
 }
 
 /* Starts a step of Nintendo WFC: `action` becomes requestStep and runs every

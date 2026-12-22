@@ -1,6 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
-extern "C" void SetEntryAnimation(void *, int, int);
+#include "wwdiy/decls/main_display.h"
 
 /* Stores `state` in flag2B778 and shows it as the animation of
  * widgets314C[1]. ShowSoundEditorPromptWindow opens its prompt only while

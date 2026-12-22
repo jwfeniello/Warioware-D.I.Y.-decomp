@@ -1,11 +1,10 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern CreationHeader gSaveWorkBuffer;
 int IsCreationFromThisSave(SaveRecord *, CreationHeader *, int);
 int IsCreationHeaderValid(CreationHeader *);
 int GetShelfItemBit0(int shelf, int slot);
-int IsInStore(CenterScene *);
 int IsInWarehouse(CenterScene *);
-void SetFooterButton(void *, int button, int shown, int atOnce);
 
 /* The buttons under the shelf for the product selected. Between two systems
  * (Wii or DS): Send over the own shelf, Request over the partner's catalog.

@@ -1,10 +1,11 @@
 typedef unsigned char u8;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-extern int gEditLock;   /* edit permission (EDIT_SESSION_LESSON in a lesson) */
-void SetEntryAnimation(EditorControl *, int, int), SetMotionReverse(EditorControl *, int);
 /* Probably CountRuleConditions / CountRuleActions (renames file). */
 int target_0202dde8(u8 *rule), target_0202de40(u8 *rule);
 /* Nonzero when the item is probably the first empty condition / action. */

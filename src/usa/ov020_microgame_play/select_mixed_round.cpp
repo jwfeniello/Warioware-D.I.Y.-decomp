@@ -1,12 +1,12 @@
 
 #include "wwdiy/microgame_play.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/ov020_microgame_play.h"
 extern "C" {
 extern SaveManager gSaveManager;
 void ShuffleIndexes(RandomState *, int *order, int count);
 /* SaveRecord.groupSlots[kind][slot]: nonzero when the slot holds a creation. */
 int GetShelfSlotEntry(SaveManager *, int kind, int slot);
-void ClampInt(int *value, int min, int max);
 }
 
 /* 13 games per cycle; the last is the boss game. */

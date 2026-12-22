@@ -1,11 +1,11 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gCenterSteps[];
 extern CenterWork *gCenterWork;
 extern u8 gTouchInput[];
-void PlaySoundEffect(void *, int), SetEntryAnimation(void *, int, int pressed),
-    SelectStoreCell(CenterScene *, int);
-unsigned short *GetTouchPosition(void *);
+void SelectStoreCell(CenterScene *, int);
 }
 
 /* The thumb of the store's scroll bar was touched: it follows the touch

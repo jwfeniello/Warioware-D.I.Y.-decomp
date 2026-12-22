@@ -1,11 +1,11 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
-u8 *G2_GetBG1CharPtr();
 // (top, width, height, message, characters, font, background): draws a
-// message into BG1 characters.
-void DrawPromptWindowText(int, int, int, int, u8 *, u8 *, int);
-void SetControlVisibility(void *, int), PlaySoundEffect(void *, int);
 }
 
 // Opens a choice window (buttons 2-4) with the given opening step: stores

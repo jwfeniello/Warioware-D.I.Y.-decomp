@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 extern "C" {
 extern char str_GPCM_02250824[], RecvBuddyMessage_data_0225082c[];     /* "GPCM", "MAT" */
@@ -6,7 +7,6 @@ extern DwcControl *gDwcControl;
 unsigned strlen(const char *);
 int memcmp(const char *, const char *, unsigned);
 char *strchr(char *, int);
-char *strncpy(char *, const char *, unsigned);
 long strtoul(char *, char **, int);
 void DWCi_MatchGPRecvBuddyMsgCallback(void *, int, char *);
 }

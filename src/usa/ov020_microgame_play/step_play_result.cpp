@@ -1,7 +1,8 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void QueueCanvasToVram(CanvasSurface *, int, int), SetControlVisibility(void *, int),
-    CopyTilemapCellRange(BgLayer *, int, void *, int, int);
+void CopyTilemapCellRange(BgLayer *, int, void *, int, int);
 }
 
 /* Step PLAY_STEP_RESULT: waits until PLAY_RESULT_START_TICKS after the

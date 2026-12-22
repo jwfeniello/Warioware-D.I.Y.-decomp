@@ -1,21 +1,24 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
 
 /* The scene constructors at the start of the overlays (0x021de4e0,
  * 0x021de508 and slot B's 0x021e8080) have the same address in several
  * overlays, so they keep their target_ names. */
 extern "C" {
-extern char gBackupDevice, gBgLayers, gPalettes, gSaveManager;
+extern char gBgLayers, gPalettes;
 /* ov005's vtables of the mode 8 object: the table 0x0220644c (virtual
  * table group: [0] the class, [1] the VTT passed to the base constructor,
  * [3] the Task part) and the final vtables 0x02206b34 and 0x02206b90. */
 extern char target_02206b34, target_02206b90;
 extern void *target_0220644c[];
-void RetryCardOperation(void *), LoadSceneOverlays(struct SceneFactory *, unsigned),
-    ReleaseBackgroundLayers(void *), ResetBackgroundLayers(void *), FreePalettes(void *),
-    InitPalettes(void *), FreeSavedCreationCopyB(void *),
-    FS_LoadOverlay(int, unsigned), CreateCenterNetwork(), ConstructTask(void *),
-    ConstructCompositeInPlace(void *, void *);
+void RetryCardOperation(void *),
+    LoadSceneOverlays(struct SceneFactory *, unsigned),
+    ReleaseBackgroundLayers(void *), FreePalettes(void *), InitPalettes(void *),
+    FreeSavedCreationCopyB(void *), CreateCenterNetwork(),
+    ConstructTask(void *), ConstructCompositeInPlace(void *, void *);
 int IsReturningToCenter();
 u8 *OperatorNew(unsigned);
 u8 *ConstructBootScene(u8 *);

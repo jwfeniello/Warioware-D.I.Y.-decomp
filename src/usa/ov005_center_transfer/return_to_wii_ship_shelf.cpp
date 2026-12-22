@@ -1,9 +1,9 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" int CancelPromptWindow(...);
 extern "C" int SetTopScreen(...);
-extern "C" int SetCenterStep(...);
 extern "C" int OpenShelf(...);
 
 /* The carrier is home from the Wii: closes "Transmitting...", shows the

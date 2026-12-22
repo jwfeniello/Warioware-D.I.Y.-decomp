@@ -1,5 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 /* EditorControl.flags as bit fields: bit 3 is CONTROL_VISIBLE. */
 struct Flags {
   unsigned char low : 3, shown : 1, high : 4;
@@ -10,10 +12,10 @@ extern EditorCallback gMicrogameEditorCallbacks[];  /* the editor's member callb
  * the retail call. */
 int IsWinConditionsLocked(MicrogameEditor *, EditorControl *),
     IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
-void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
-    ShowEditorActionChoiceHelp(MicrogameEditor *, int), StopEditorExample(MicrogameEditor *),
-    StartEditorSwitchPreview(MicrogameEditor *), SetControlVisibility(EditorPanel *, int),
-    PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
+void ShowEditorActionChoiceHelp(MicrogameEditor *, int),
+    StopEditorExample(MicrogameEditor *),
+    StartEditorSwitchPreview(MicrogameEditor *),
+    ResetEditorIdleTimer(MicrogameEditor *);
 }
 
 /* The row panel at 0x17868: rowButtons[0]-[3] are rows, [4] the cursor. */

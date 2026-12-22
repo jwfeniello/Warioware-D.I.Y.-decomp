@@ -3,9 +3,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern GraphicsCallback gNoCallback; /* the empty callback */
-void ClearMotion(void *);
 void DrawPatternToolIcon(GraphicsEditor *, s32);
 void BuildRotatedStampImage(GraphicsEditor *, s32);
 void BuildTextToolImage(GraphicsEditor *, s32);

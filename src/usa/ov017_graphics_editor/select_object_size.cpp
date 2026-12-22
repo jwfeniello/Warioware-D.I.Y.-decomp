@@ -1,9 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-void SetEntryAnimation(GraphicsWidget *, int, int), PlaySoundEffect(GraphicsSound *, int);
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
 unsigned GetArtBlocksPerFrame(unsigned);
 unsigned GetFreeObjectTileCount(u8 *);

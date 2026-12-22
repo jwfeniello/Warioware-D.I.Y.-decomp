@@ -1,10 +1,9 @@
 typedef int s32;
 #include "wwdiy/microgame_maker.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_graphics.h"
 
 s32 JumpObjectMotionToMiddle();
-s32 JumpObjectMotionToForwardEnd();
-s32 SetMotionReverse();
 s32 OpenMakerImportObjectPicker();
 s32 OpenMakerImportAnimationChooser();
 extern SaveManagerHigh gSaveManagerHigh;

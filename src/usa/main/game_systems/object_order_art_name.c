@@ -1,6 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-int IsObjectSlotUsed(u8 *game, int object);
 int IsSpritePixelOpaque(DisplaySprite *sprite, int x, int y);
 
 /* Copies the object order (who is in front of whom) of another game. */

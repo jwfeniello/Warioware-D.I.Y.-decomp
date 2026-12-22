@@ -1,8 +1,7 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-void PlaySoundEffect(unsigned char *, int);
 extern unsigned char gTouchInput[];
-unsigned short *GetTouchPosition(unsigned char *);
 }
 
 /* Step of the held scroll bar track (BOARD_HANDLER_PAGE_REPEAT): every

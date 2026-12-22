@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The virtual functions of the scene's members; slot 9 releases a widget
  * list's controls, slot 20 clears a case. */
@@ -27,13 +30,12 @@ struct MemberVirtuals {
   virtual void clear();
 };
 extern "C" {
-extern u8 gMessageBank[];
-void DestroySceneWidgetResources(ShopScene *), ReleaseImageBuffer(CanvasSurface *), ReleaseTilemapCells(BgLayer *),
-    FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
+void DestroySceneWidgetResources(ShopScene *), ReleaseTilemapCells(BgLayer *),
+    ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
 }
 
 extern "C" {
-void FreePalette(PaletteBuffer *), ReleaseShelf(Shelf *);
+void ReleaseShelf(Shelf *);
 }
 
 /* Frees what the scene loaded (SceneInit loads it again; the destructor

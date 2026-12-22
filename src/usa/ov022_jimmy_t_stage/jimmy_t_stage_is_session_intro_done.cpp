@@ -1,8 +1,8 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern JimmyTStep gJimmyTSessionIntroSteps[];
-void SetSpriteAnimationIfChanged(SpriteImage *, int), SetControlVisibility(StageSprite *, int);
 }
 
 /* Hook sessionIntroDone: the intro of a session without the opening film

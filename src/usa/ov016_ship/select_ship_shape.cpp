@@ -1,10 +1,10 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 void SetControlVisibility(ShipSprite *, int), MoveDisplayObjectToObject(ShipSprite *, ShipSprite *, int, int),
     JumpObjectMotionToEnd(ShipSprite *);
 /* Sets a sprite's animation (set, index) and plays its sound. */
 void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int set, int animation, int soundOffset);
-extern int gShipKind;
 }
 
 /* Selects package shape `selection` (comics always 0; out of range hides

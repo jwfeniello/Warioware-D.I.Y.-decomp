@@ -1,7 +1,7 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/itcm.h"
 
-void QueueCanvasToVram(CanvasSurface *, int target, int);
 void CopyWholeTilemap(BgLayer *, int, BgLayer *);
 
 /* volatile: the original reads and writes the layers one after the other */

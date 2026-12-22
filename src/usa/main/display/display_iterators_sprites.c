@@ -1,5 +1,6 @@
 #include "wwdiy/canvas.h"
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern const DisplayMethods gSpriteVtable;   /* CSprite's vtable */
 extern const DisplayMethods gDisplayButtonVtable;   /* CDisplayButton's vtable */
@@ -16,7 +17,6 @@ void ConstructDisplayObject(DisplayObject *object);
 void SetControlVisibility(DisplayObject *object, int visible);
 void target_02011718(DisplaySpriteControl *sprite);   /* ConstructSprite, below */
 void DestructDisplayContainerBase(DisplayRadioGroup *group);
-int labs(int value);
 
 /* it++ of the child vector's reverse iterator: copies the iterator to
  * `previous` and moves it one child back. (Callers pass a third argument, the

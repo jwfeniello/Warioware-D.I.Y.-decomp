@@ -1,9 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern "C" {
-int IsObjectRuleSlotUsed(u8 *, int, int), CountActiveMicrogameObjects(u8 *);
-void WriteRuleBits(u8 *, int, int, int);
-}
 
 // Empties rule `rule` of object `obj`: every condition and action kind is
 // set to 0. Clearing the start rule (rule 0) also takes the object out of

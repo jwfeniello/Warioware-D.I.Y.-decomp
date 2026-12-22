@@ -1,15 +1,16 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern int gShopEntryMode;
-extern u8 gSaveManager[];
 extern MemberCallbackRecord gShopSteps[];
-void SetUpShelfView(ShopScene *, int, int), SetEntryAnimation(MenuSprite *, int, int),
-    StopPreviewMusic(ShopScene *, int), StartMotionDelay(SceneList *, int),
-    HideCase(ShopCase *), SetControlVisibility(SceneList *, int);
-int IsShelfEntryInSlot(Shelf *, int), IsCreationHeaderValid(u8 *);
+void SetUpShelfView(ShopScene *, int, int), StopPreviewMusic(ShopScene *, int),
+    HideCase(ShopCase *);
+int IsShelfEntryInSlot(Shelf *, int);
 }
 /* The shelf's control flags: bit 7 SHOP_SHELF_SAVING. */
 struct ShelfFlags {

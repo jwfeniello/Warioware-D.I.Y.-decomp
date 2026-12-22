@@ -1,12 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 }
-/* Copies `size` bytes from `source` to `destination`. */
-extern "C" void MI_CpuCopy8(void *source, void *destination, unsigned size);
 
 /* The 8 rows of 32 steps (4 melodic tracks, then 4 drum rows) of the pattern
  * being edited. The retail code adds the 7-byte song header after the pattern

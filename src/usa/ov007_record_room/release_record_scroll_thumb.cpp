@@ -1,8 +1,8 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gNoCallback;
-void SetEntryAnimation(void *, int, int), StopSoundEffect(void *, int),
-    PlaySoundEffect(void *, int);
 }
 
 /* Release handler of the scroll thumb: ends the drag, scrolls to the

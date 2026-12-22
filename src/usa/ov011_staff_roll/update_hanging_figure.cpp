@@ -1,7 +1,7 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void RaiseHangingFigure(StaffRoll *), SetSpriteAnimationIndex(unsigned char *, int),
-    SetControlVisibility(MenuSprite *, int);
+void RaiseHangingFigure(StaffRoll *);
 }
 
 #define HANGER_SUB scene->stageSprites[STAFF_STAGE_HANGER_SUB]

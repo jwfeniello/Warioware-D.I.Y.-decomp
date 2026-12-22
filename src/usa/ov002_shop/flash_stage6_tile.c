@@ -1,11 +1,10 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gNoCallback;
 extern SceneCallback gShopSteps[];
-void PushAnimationChangeKeyframe(void *, s32, s32);
-void ClearMotion(void *);
 
 /* Unlock announcement of stage 6 (ShopScene.announcedStage 6; called
  * by RunUnlockAnnouncement): stops `control`'s done callback and makes

@@ -3,6 +3,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 #define BUTTON_COLOR_PAGE 5     /* buttons[5]: probably the next colour page */
 #define TOOL_BUTTON_COUNT 10
@@ -10,11 +12,9 @@ typedef unsigned char u8;
 extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern u32 gGraphicsColorPage; /* colour page */
 s32 IsGraphicsEditTargetPart(GraphicsEditor *);
-s32 _s32_div_f(s32, s32);
 void SetSpriteAnimationIndex(void *, s16);
 void JumpObjectMotionToForwardEnd(void *);
 void SetControlVisibility(void *, s32);
-void SetEntryAnimation(void *, s32, s32);
 void PlaceColorMark(GraphicsEditor *);
 void UpdateGraphicsMenuObjects(GraphicsEditor *, s32);
 

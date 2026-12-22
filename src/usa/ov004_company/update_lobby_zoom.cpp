@@ -1,9 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-extern u8 gSaveRecord2000[];       /* gSaveManager + 0x2000 */
-void SetWidgetListVisibility(SceneList *, int), SetControlVisibility(void *, int);
-int FX_Inv(int);
 void StartLobbyZoom(CompanyScene *, int, short);
 }
 

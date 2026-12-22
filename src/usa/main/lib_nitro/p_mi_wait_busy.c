@@ -1,8 +1,7 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern PMWork PMi_Work;
-extern int OS_GetProcMode(void);
-extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
 #define PROC_MODE_IRQ 0x12
 

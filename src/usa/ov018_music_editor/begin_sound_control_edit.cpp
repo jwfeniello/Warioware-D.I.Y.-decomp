@@ -1,13 +1,16 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-extern u8 gMessageBank[], gTouchInput[], *gMusicSong;
-int IsSoundOptionFlag4Clear(ArrangementScene *, MusicWidget *), GetMessageString(u8 *, int),
-    GetDisplayObjectX(MusicWidget *), GetShownSongTempo(ArrangementScene *);
-unsigned short *GetTouchPosition(u8 *);
-void SetEntryAnimation(MusicWidget *, int, int), ShowBarTextThenDefault(ArrangementScene *, int),
-    MI_CpuCopy8(u8 *, u8 *, int), PlaySoundEffect(MusicSound *, int);
+extern u8 gTouchInput[], *gMusicSong;
+int IsSoundOptionFlag4Clear(ArrangementScene *, MusicWidget *),
+    GetShownSongTempo(ArrangementScene *);
 }
 
 #define SOUND_GRAB 56

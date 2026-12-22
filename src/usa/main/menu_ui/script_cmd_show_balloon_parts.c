@@ -1,4 +1,5 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_graphics.h"
 
 typedef unsigned char u8;
 
@@ -8,7 +9,6 @@ extern int gScriptCommand;
 #define OPERAND(command, i) ((command) + 4 + 8 * (i))
 u8 ReadScriptBoolean(EventProc *, u8 *, u8 *);
 u8 ReadScriptU8(EventProc *, u8 *, u8 *);
-void SetControlVisibility(void *, int);
 void ShowBalloonPointerAt(TutorialBalloon *, short, short);
 
 /* Script command 6 (SCRIPT_OP_BALLOON_PARTS): shows or hides (operand 0) parts of the tutorial

@@ -1,10 +1,11 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-void SetRomDirectory(char *folder), LoadPaletteFile(PaletteBuffer *, char *file, int),
-    ShowTvSet(TvStage *stage), SetControlVisibility(StageSprite *, int visible),
-    SetSpriteAnimationIndex(SpriteImage *, short), SetSpriteAnimationIfChanged(SpriteImage *, short);
-int GetPaletteIndexForTarget(int target);
+void SetRomDirectory(char *folder), ShowTvSet(TvStage *stage),
+    SetControlVisibility(StageSprite *, int visible),
+    SetSpriteAnimationIndex(SpriteImage *, short),
+    SetSpriteAnimationIfChanged(SpriteImage *, short);
 }
 
 /* onWonLife (slot 60): a boss game won that gives a life back. The set is

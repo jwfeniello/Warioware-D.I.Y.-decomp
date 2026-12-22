@@ -1,6 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(void *, int);
 
 #define NO_SOUND (-1)
 

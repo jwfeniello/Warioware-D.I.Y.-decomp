@@ -5,17 +5,16 @@
 // background and the objects of a running microgame into a canvas, shrunk by
 // `scale` (proposed DrawMicrogameThumbnail).
 #define DrawMicrogameThumbnail target_0202c934
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
 MicrogameRuntime *OperatorNew(unsigned),
     *ConstructMicrogameRuntime_01ff9bc0(MicrogameRuntime *);
 void ResetMicrogameRuntime(MicrogameRuntime *, int seed),
     DecodeMicrogameRulesAndInitializeObjects(MicrogameRuntime *),
-    ConstructImageBuffer(CanvasSurface *),
-    InitCanvasSurface(CanvasSurface *, int widthTiles, int heightTiles),
     DrawMicrogameThumbnail(MicrogameRuntime *, CanvasSurface *, int, int, int),
-    MIi_CpuCopyFast(const void *source, void *destination, unsigned size),
-    DestructMicrogameRuntime(MicrogameRuntime *),  // the destructor (renames file)
-    OperatorDelete_02002878(MicrogameRuntime *), DestructImageBuffer(CanvasSurface *);
+    DestructMicrogameRuntime(MicrogameRuntime *),
+    OperatorDelete_02002878(MicrogameRuntime *);
 }
 
 // Makes the game's thumbnail (GAME_PREVIEW): runs the game's start state in a

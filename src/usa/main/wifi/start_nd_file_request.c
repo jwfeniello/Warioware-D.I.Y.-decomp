@@ -1,8 +1,8 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 extern int CanStartNdRequest();
 extern int target_02216c28();      /* probably DWC_NdGetFileAsync(info, buffer, size) */
-extern void TransferAssertFailed();
 extern void BeginNdCall();
 extern void FailNdCall();
 

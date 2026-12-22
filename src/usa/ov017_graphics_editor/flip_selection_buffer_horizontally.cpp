@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 u8 *AllocWithFlags(int size, int flags);
-void MIi_CpuCopy32(const void *source, void *destination, unsigned size);
 void FreeHeapLocked(void *block);
 }
 

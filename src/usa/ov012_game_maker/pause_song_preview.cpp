@@ -1,10 +1,11 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern MemberCallbackRecord gMakerCallbacks[];
 extern u8 target_0219f010[];  /* byte 0xD3: the song preview plays */
-void ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int), StopMakerSongPreview(u8 *, int);
+void StopMakerSongPreview(u8 *, int);
 }
 /* The play button's handler while paused (callback table entry 69). */
 #define CALLBACK_PAUSED 69

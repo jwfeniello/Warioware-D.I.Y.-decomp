@@ -2,10 +2,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" u32 JumpObjectMotionToEnd(void *);
 extern "C" void OpenObjectFrameEditor(GraphicsObjectMenu *);
 
 /* Fade callback (table entry 66) set by the cancel button of the copy

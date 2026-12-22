@@ -1,6 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern const char *gCenterFileTimeField[]; /* "m_file_id.create_time" */
-extern const char gCenterCrateTable[];  /* "box_us_eu" */
 extern SceneCallback gCenterSteps2[];
 extern int GetTransferHolder();
 extern int Transfer_SetCommandParams();

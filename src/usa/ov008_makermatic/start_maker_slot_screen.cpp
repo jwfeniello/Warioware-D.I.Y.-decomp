@@ -1,9 +1,11 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
-void StartMotionDelay(SceneList *, int), StartDisplayFade(SceneFade *, int, int, int, int),
-    StopSoundEffect(u8 *, int), PlaceDisplayObjectAt(MakerMaticSprite *, MakerMaticSprite *),
+void StartMotionDelay(SceneList *, int),
+    StartDisplayFade(SceneFade *, int, int, int, int),
+    PlaceDisplayObjectAt(MakerMaticSprite *, MakerMaticSprite *),
     ClearMotion(u8 *), SetMotionOffset(MakerMaticSprite *, int, int),
     SetMotionHop(u8 *, int), SetSpriteAnimationIndex(u8 *, short);
 }

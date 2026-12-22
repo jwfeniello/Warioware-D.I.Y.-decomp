@@ -1,4 +1,5 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The scene's control (base.control) seen as a C++ object: only its
  * virtual slot 9 is called here (releases the attached controls,
@@ -15,7 +16,6 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" unsigned char gMessageBank[];
 /* Declared without parameters, as in the matched source, and called with
  * none: in the retail code r0 still holds the scene for
  * DestroySceneWidgetResources and the file just tested for FreeHeapLocked,

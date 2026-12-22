@@ -1,7 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 
-short GetDisplayObjectX(MenuList *);
-void SetControlVisibility(MenuSprite *, int);
 
 /* Shows the shelf's previous and next arrows while there is a page on that
  * side of the strip. */

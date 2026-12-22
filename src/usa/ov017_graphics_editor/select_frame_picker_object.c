@@ -4,13 +4,12 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */
 s32 GetObjectArtFrameCount(u8 *game, s32 object, s32 animation);
-void PlaySoundEffect(void *, s32);
-void SetMotionReverse(GraphicsWidget *, s32);
-void MoveDisplayObjectToObject(GraphicsWidget *, GraphicsWidget *, u16, s32);
 void RefreshGraphicsFramePreviews(GraphicsEditor *, s32);
 
 /* Frame picker, animation button pressed: picks animation id - 0x14 when it

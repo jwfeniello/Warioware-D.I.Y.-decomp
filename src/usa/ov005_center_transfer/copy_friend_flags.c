@@ -1,8 +1,6 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_wifi.h"
 extern unsigned char *gCenterWork;
-int GetTransferHolder();
-int Transfer_IsUserDataDirty();
-signed char Transfer_IsFriendRegistered();
 signed char Transfer_IsFriendMutual();
 signed char Transfer_IsFriendRecordValid();
 void CopyWifiDataToSave();

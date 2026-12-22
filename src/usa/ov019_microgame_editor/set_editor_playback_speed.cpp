@@ -1,5 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 /* EditorControl.touchState as bit fields: bit 6 is CONTROL_HELD. */
 struct TouchFlags {
   unsigned char unused : 6, held : 1, rest : 1;
@@ -22,9 +26,8 @@ extern u8 gTouchInput[];   /* touch input state */
 extern u8 target_0220cd30[];   /* probably the editor's control layout; +0xC2 is the x of the speed slider */
 extern int target_022089c4[];  /* preview speed per playbackSpeed */
 unsigned short *GetTouchHistoryEntry(u8 *, int);
-void ClampInt_021e93b8(int *, int, int), ShowTimedButtonHint(MicrogameEditor *, EditorControl *, int, int),
-    PlaySoundEffect(void *, int), SetEditorPlaybackSpeedWidget(MicrogameEditor *, int),
-    SetEntryAnimation(EditorControl *, int, int), SetTrialPlayTempo(MicrogameRuntime *, int),
+void SetEditorPlaybackSpeedWidget(MicrogameEditor *, int),
+    SetTrialPlayTempo(MicrogameRuntime *, int),
     ResetEditorIdleTimer(MicrogameEditor *);
 }
 

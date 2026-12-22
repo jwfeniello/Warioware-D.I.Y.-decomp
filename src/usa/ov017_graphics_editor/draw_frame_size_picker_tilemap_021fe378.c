@@ -2,9 +2,9 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 void SetRomDirectory();
-void FillTilemapRange();
 void LoadScreenTilemap();
 void DrawNumber();
 void MapTitleTextToMainBg2();

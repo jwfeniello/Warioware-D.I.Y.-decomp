@@ -1,6 +1,6 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void PushCommand_impl(int command, u32 value0, u32 value1, u32 value2, u32 value3);
 
 /* Pauses a sequence or lets it run on. */
 void SND_PauseSeq(int playerNo, BOOL pause) {

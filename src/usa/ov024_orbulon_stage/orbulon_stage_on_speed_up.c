@@ -1,11 +1,8 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-int PlaySoundIfEnabled();
-int PlaySoundEffect();
-int SetSpriteAnimationIndex();
-int SetSpriteAnimationIfChanged();
-int SetControlVisibility();
 short GetOrbulonRocketAnimation();
 
 /* "SpeedUp": puts the flames under the rocket and the caption to the right

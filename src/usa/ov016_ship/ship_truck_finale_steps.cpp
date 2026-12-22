@@ -1,10 +1,10 @@
 #include "wwdiy/ship_screen.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern unsigned char gTouchInput[];
 void CopyWholeTilemap(BgLayer *, int, BgLayer *);
-int WasTouchPressed(void *);
 void CloseShippedMessage(ShipScreen *ship, ShipWidget *timer);
 void ClearMotion(WidgetMotion *motion);
 void PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, short animation, short x,

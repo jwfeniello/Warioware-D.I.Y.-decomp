@@ -2,9 +2,9 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_system.h"
 
 s32 SetRomDirectory();
-s32 LoadPaletteFileForTarget();
 s32 LoadMicrogameDisplayPalettes();
 extern u8 gPalettes[];
 extern u8 gMicrogameEditorFolder[];  /* Menu/GTC */

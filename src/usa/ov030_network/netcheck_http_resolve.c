@@ -1,8 +1,7 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void CPS_Resolve();
-void OS_LockMutex();
-void OS_UnlockMutex();
 extern Netcheck gNetcheck;
 
 void DWCi_Netcheck_SetError(s32 error) {

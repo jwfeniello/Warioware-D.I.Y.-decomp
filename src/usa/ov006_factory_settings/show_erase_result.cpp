@@ -1,9 +1,9 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
 void SizePromptToText(FactoryScene *, void *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise),
     ShowPromptSingleA(FactoryScene *, SceneCallback, SceneCallback),

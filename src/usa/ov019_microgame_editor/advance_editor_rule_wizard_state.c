@@ -5,14 +5,14 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 
 extern s32 gNoCallback;             /* the empty callback (two words) */
 extern s32 gScreens;             /* background layer settings */
 extern s32 gSaveManagerHigh;
 s32 GetObjectArtFrameCount(s32, s32, s32);
-s32 IsSaveFlag2ClearOrEditLocked(void);
 u32 ReadRuleBits(s32, s32, s32);
-u32 ClampRuleValue(u32, u32, u32);
 void AdvanceStepSequence(EditorStateMachine *, s32);
 void PlaySoundIfEnabled(void *, s32);
 void StopSoundEffect(void *, s32);

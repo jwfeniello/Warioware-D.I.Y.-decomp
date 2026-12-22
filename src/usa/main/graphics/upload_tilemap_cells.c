@@ -1,7 +1,7 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_data.h"
 typedef unsigned short u16;
 
-extern int gDmaQueue;
 
 /* Copies the map's cells to `screen` (a BG screen base,
  * GetBackgroundMapAddress) by DMA when the map's `visible` flag is set and

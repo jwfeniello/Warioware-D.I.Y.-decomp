@@ -1,15 +1,14 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 typedef struct CallbackWords { s32 function, adjust; } CallbackWords;
-extern s32 gJobSelectedPart;
 extern u8 gSound[];
-extern s32 gJobEditorTab;
 extern CallbackWords gJobEditorCallbacks[];
-extern void StopMusic(u8 *, s32);
-extern void StartMotionDelay(SceneList *, unsigned short);
-extern void StartDisplayFade(SceneFade *, s32, s32, s32, u8);
 extern void ShowButtonStateAndPlaySound(s32, void *, u8, s32, s32);
 
 /* The paint button (JOB_BUTTON_PAINT). On the title tab it locks the

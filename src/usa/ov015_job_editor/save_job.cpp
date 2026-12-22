@@ -1,22 +1,21 @@
 #include "generated/member_callback.h"
 #include "wwdiy/job_editor.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
 extern MemberCallbackRecord gJobEditorCallbacks[];
-extern u8 gMessageBank[];
-int GetMessageString(u8 *bank, int message);
 void SizePromptToText(JobEditor *, u8 *frame, int message, int, int, int, int, int);
 /* Byte 0xD3 is set while the job is being saved; meaning unknown. */
 extern u8 target_0219f010[];
 /* gSaveManager + 0x2000: byte 0xD72 is SaveRecord byte 0x2D72, which gets
  * the job's index (probably the last job saved). */
-extern u8 gSaveRecord2000[];
 extern SaveManagerHigh gSaveManagerHigh;
 int PickJobSavingMessage(JobEditor *);
 void ShowPromptPlain(JobEditor *, MenuPromptSprite *, MemberCallbackRecord),
-    SetSpriteAnimationIndex(u8 *, int), StartSaveJob(MenuPromptSprite *, int),
-    PlaySoundEffect(u8 *, int);
+    StartSaveJob(MenuPromptSprite *, int);
 }
 
 /* The saving animation of the saving sprite. */

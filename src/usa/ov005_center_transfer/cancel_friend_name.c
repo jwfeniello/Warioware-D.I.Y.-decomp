@@ -1,4 +1,5 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* Entries of the callback table, by number. */
 #define gStep137RunFriendListPage CancelFriendName_data_022053e8
@@ -6,7 +7,6 @@ extern SceneCallback gStep137RunFriendListPage[];
 extern void SetOkFollowsKeyboard(CenterScene *, int);
 extern void UseKeyboardButtons(CenterScene *, int);
 extern void SlideToPage(CenterScene *, int, SceneCallback page, int first);
-extern void SetFooterButton(CenterScene *, int, int, int);
 extern void HighlightControl(CenterScene *, void *, int, int);
 
 /* Back (or the keyboard's Cancel) on the friend's name: returns to the

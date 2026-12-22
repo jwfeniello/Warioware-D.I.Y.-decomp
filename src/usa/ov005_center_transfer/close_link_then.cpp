@@ -1,10 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
 extern Callback gNoCallback;
 void StopWatchingLink(CenterScene *), CloseLinkNow(CenterScene *),
-    RunAfterDisconnect(CenterScene *), SetCenterStep(CenterScene *, int, Callback);
+    RunAfterDisconnect(CenterScene *);
 }
 
 /* Stops watching the link, closes it and runs `next`. */

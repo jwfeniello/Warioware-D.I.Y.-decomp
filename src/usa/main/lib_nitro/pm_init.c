@@ -1,11 +1,10 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 extern PMWork PMi_Work;
 extern BOOL PXI_IsCallbackReady(int tag, int processor);
-extern void PXI_Init(void);
-extern void PXI_SetFifoRecvCallback(int tag, void *callback);
 extern void PMi_CommonCallback();
-extern void WaitByLoop(u32 cycles);
 
 #define PXI_POWER_MANAGEMENT 8
 #define PXI_ARM7 1

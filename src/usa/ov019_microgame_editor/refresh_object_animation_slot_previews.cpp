@@ -1,16 +1,18 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 /* gSaveWriteRecord is CurrentGame; data_021cad24 + 0xB2C is the same word. */
 extern u8 *gSaveWriteRecord, gSaveManagerHigh[];
-int HasObjectAnimationFrames(u8 *game, int object, int art);
 void SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
     JumpMotionToStart(void *animation),
-    PlaceDisplayObjectAt(EditorControl *, EditorControl *), SetControlVisibility(EditorControl *, int),
-    DrawAnimationSlotObjectName(MicrogameEditor *), DrawObjectAnimationName(MicrogameEditor *, int, int),
-    SetEntryAnimation(EditorControl *, int, int), ConstructImageBuffer(int *),
-    InitCanvasSurface(int *, int, int), FillCanvas(int *, int),
-    DrawObjectSlotPreview(MicrogameEditor *, int *, int, int, EditorControl *), DestructImageBuffer(int *);
+    DrawAnimationSlotObjectName(MicrogameEditor *),
+    DrawObjectAnimationName(MicrogameEditor *, int, int),
+    FillCanvas(int *, int),
+    DrawObjectSlotPreview(MicrogameEditor *, int *, int, int, EditorControl *);
 }
 /* The game being edited, addressed from 021cad24 in the second loop. */
 #define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))

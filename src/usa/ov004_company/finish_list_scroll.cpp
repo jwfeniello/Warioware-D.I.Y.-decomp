@@ -1,13 +1,12 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-extern u8 gCompanyRoom;
 short GetCompanyListTop(CompanyScene *, int);
 void DrawJobListRows(CompanyScene *, int);
-void ScrollCompanyListDown(CompanyScene *, int), ScrollCompanyListUp(CompanyScene *, int),
-    PlaceDisplayObject(MenuWidget *, short, short),
-    MoveDisplayObjectTo(MenuWidget *, short, short, int, int),
-    DrawStepRows(CompanyScene *, int);
+void ScrollCompanyListDown(CompanyScene *, int),
+    ScrollCompanyListUp(CompanyScene *, int), DrawStepRows(CompanyScene *, int);
 }
 
 /* CompanyScene.scrollState. */

@@ -1,7 +1,6 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-unsigned OS_DisableInterrupts();
-void OS_RestoreInterrupts(unsigned);
 void ResetPacketRing(MpSRMgr *);
 void ClearMpRemotePorts(MpSRMgr *);
 void UnregisterMpSender(MpSRMgr *, unsigned index, int);

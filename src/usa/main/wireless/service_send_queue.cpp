@@ -1,4 +1,5 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -7,12 +8,9 @@ typedef unsigned char u8;
 extern "C" int IsMpSenderListed(MpSRMgr *manager, MpSysSendHandle *sender);
 /* removes a record from the queue (and queues it again if it repeats) */
 extern "C" void RemoveQueuedRecord(MpSRMgr *manager, MpRecord *record);
-extern "C" void ResetMpHandle(MpSysSendHandle *sender);
-extern "C" void MpAssertFailed(int line);
 /* sets the record to send and the size of its encoding */
 extern "C" void SetMpRecordToSend(MpSysSendHandle *sender, MpRecord *record);
 extern "C" u32 GetMpPeerMask(MpSRMgr *manager, int includeSelf);
-extern "C" void AssertMpHandleBusy(MpSysSendHandle *sender, int busy);
 extern "C" void RegisterChannelItem(MpSRMgr *manager, MpSysSendHandle *sender);
 /* advances *sequence: 1-255, then back to 1 */
 extern "C" void NextMpSequence(MpSRMgr *manager, u32 *sequence);

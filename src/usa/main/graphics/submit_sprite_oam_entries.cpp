@@ -1,6 +1,6 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
-extern "C" void NNS_G2dEntryOamManExOam(OamManagerEx *, SpriteOam *, int);
 
 /* Enters `count` OAM entries of a sprite image (BuildSpriteOamEntries'
  * output) in the extended OAM manager of the engine in `target`, last

@@ -1,6 +1,6 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 
-int WriteCardCommand(unsigned char command, unsigned char address);
 
 #define CONTROL_START_READ_WORD 0xA7000001   /* start, one word of data */
 

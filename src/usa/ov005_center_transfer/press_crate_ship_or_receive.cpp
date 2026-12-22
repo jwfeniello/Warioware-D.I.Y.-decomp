@@ -1,17 +1,15 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gNoCallback, gCenterSteps[], gCenterStepOpenCrateShipShelf;
-extern int gCenterCrateKind, gCenterCrateSlot;
-extern u8 gMessageBank[];
-int GetMessageString(void *, int);
 CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
 int GetCrateItemTitle(CenterScene *);
-void SetMessageArg(void *, int, int), ExpandTextMarkers(void *, int),
-    ShowWindowText(CenterScene *, int text, void *window, void *frame),
-    ShowPromptChoice2(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
-                      SceneCallback, SceneCallback, SceneCallback),
-    StartCenterFadeOut(CenterScene *, SceneCallback done, int fast, int top, int bottom),
-    SetCenterStep(CenterScene *, int, SceneCallback);
+void SetMessageArg(void *, int, int), ShowPromptChoice2(CenterScene *, void *window, SceneCallback onFirst, SceneCallback onSecond,
+                      SceneCallback, SceneCallback,
+                          SceneCallback), StartCenterFadeOut(CenterScene *,
+                          SceneCallback done, int fast, int top, int bottom);
 }
 
 /* The buttons "Ship" and "Receive" of an open crate. On a product it asks

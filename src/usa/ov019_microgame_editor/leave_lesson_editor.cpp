@@ -1,7 +1,8 @@
 #include "generated/ov019_editor_panel.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-void ShowButtonStateAndPlaySound(u8 *, int, int, int, int),
-    StartDisplayFade(u8 *, int, int, int, int), StopSoundEffect(u8 *, int);
+void ShowButtonStateAndPlaySound(u8 *, int, int, int, int);
 }
 /* This file uses ov019_editor_panel.h, whose EditorControl class clashes
  * with wwdiy/microgame_editor.h, so the scene is a byte pointer here.

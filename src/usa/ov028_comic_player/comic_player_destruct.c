@@ -1,21 +1,16 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov028_comic_player.h"
 
-void *DestructPalette(void *);
 void *DestructActiveMessage(ComicText *);
 void *DestructDisplayContainer(SceneList *);
 /* The vtables, as in SceneConstructor_021de508. */
 extern int target_021dfaac;
-extern int vtable_CMPlay_021dfcb4;
-extern int vtable_CMPlay;
-extern int vtable_CMPlay_021dfd84;
-int DestructSoundPlayer(void *);
-int DestructMotion(void *);
 int DestructSprite(void *);
-void *DestructImageBuffer(void *);
-void *DestructTilemap(void *);
-void *DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseComicPlayerResources(ComicPlayer *);
 
 /* The scene destructor: releases the buffers, then destroys the members

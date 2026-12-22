@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 
-extern "C" int gGraphicsEditFrame; /* frame being edited */
 
 /* Returns 0 if some byte of the current frame's surface is nonzero where
  * the other (undo) buffer's is zero, i.e. the last action drew on a blank

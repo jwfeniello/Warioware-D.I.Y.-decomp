@@ -3,11 +3,10 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(void *, s32);
-void SetSpriteAnimationIndex(void *, s16);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void ShowTimedButtonHint(void *, MusicWidget *, s32, s32);
 
 /* Toggles gridFlags[2] from `button`. Turning it off shows sprite 0xAE on
  * widgetsCE94[10], moves that widget to y = 110 and plays sound 0x4B;

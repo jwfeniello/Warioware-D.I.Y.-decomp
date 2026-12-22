@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-extern u8 gCompanyRoom;
-void SetControlVisibility(CompanySprite *, int);
 short GetCompanyListTop(CompanyScene *, int);
 void PlaceNewStepMark(CompanyScene *, int);
 }

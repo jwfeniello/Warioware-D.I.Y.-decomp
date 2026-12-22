@@ -1,13 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[];
-extern unsigned char gMessageBank[];
-int GetMessageString(unsigned char *, int);
-int IsInStore(CenterScene *);
-void ShowWindowText(CenterScene *, int text, MenuSprite *, BgLayer *),
-    ShowPromptPlain(CenterScene *, MenuSprite *, SceneCallback onClose),
-    CloseLink(CenterScene *, int),
-    SetCenterStep(CenterScene *, int, SceneCallback);
+void ShowPromptPlain(CenterScene *, MenuSprite *, SceneCallback onClose),
+    CloseLink(CenterScene *, int);
 }
 
 /* After registering wirelessly: closes the link behind "Now disconnecting...

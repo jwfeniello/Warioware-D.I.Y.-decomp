@@ -6,6 +6,7 @@
 #define Call_DWCi_AC_SetError target_0220ca8c
 #define Call_DWCi_AC_GetResult target_0220d918
 #define Call_GetIrregularError target_0220d9ac
+#include "wwdiy/decls/ov030_network.h"
 
 typedef struct WcmNotice {     /* what the wireless manager tells */
     s16 kind;
@@ -21,8 +22,6 @@ extern int DGT_Hash1Reset();
 extern int MATH_MD5Update();
 extern int DGT_Hash1GetDigest_R();
 extern int memcmp();
-extern void *DWCi_AC_GetMemPtr();
-extern int DWCi_AC_GetPhase();
 extern int Call_DWCi_AC_SetError();
 extern int DWCi_AC_GetError();
 extern int DWCi_AC_SetApType();

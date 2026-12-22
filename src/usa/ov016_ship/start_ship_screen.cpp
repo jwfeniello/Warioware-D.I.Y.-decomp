@@ -1,4 +1,6 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
@@ -7,11 +9,12 @@ extern u8 gRandom[], gSaveManager[], gSaveManagerHigh[], gShipShowIntro[];
 extern u8 *gSaveWriteRecord;
 extern int gEditLock, gShipKind;
 void StartSceneBase(ShipScreen *), RateShippedGame(u8 *),
-    StampShippedGame(u8 *, int, int, int), StampShippedRecord(u8 *, int, int, int),
+    StampShippedGame(u8 *, int, int, int),
+    StampShippedRecord(u8 *, int, int, int),
     StampShippedComic(u8 *, int, int, int), LoadShipSettings(ShipScreen *),
     SetUpShipScreen(ShipScreen *), EnterShipScreenState(ShipScreen *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), GoToShopForShipping(ShipScreen *, int);
-int NextMicrogameRandomValue(u8 *), GetLatestDate();
+    GoToShopForShipping(ShipScreen *, int);
+int GetLatestDate();
 }
 
 /* SaveRecord.creationsShipped (0x6BC) and jobsShipped (0x6C8), one int per

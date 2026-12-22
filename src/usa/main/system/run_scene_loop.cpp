@@ -1,4 +1,7 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/main_wifi.h"
 typedef unsigned char u8;
 
 /* CGameApp (GameApp) with the virtual slots the loop calls. */
@@ -24,10 +27,7 @@ extern LidHolder target_021a2b3c;  /* gLid */
 extern u8 gScreens[], gKeyInput[], gBackupDevice[],
     gDmaQueue[], gPalettes[], gBgLayers[], gOamSystem[];
 extern void *gMpMgr;      /* the wireless session object CMpMgr (wwdiy/multiplayer.h) */
-void OS_WaitVBlankIntr(), MI_StopDma(int), ApplyDisplaySettings(void *),
-    IsLidOrWorkerIdle(void *), ShutdownGameSystems(App *),
-    InitGameSystems(App *, int);
-void *GetTransferWorkerHolder();
+void IsLidOrWorkerIdle(void *), ShutdownGameSystems(App *), InitGameSystems(App *, int);
 void Transfer_Update(void *), RunPendingDmaFill(void *), ProcessDmaQueue(void *),
     CopyPalettesToVram(void *), UploadBgLayers(void *), ApplyOamAndFlushImageUploads(void *),
     FlushSpriteImageUploads(void *), ResetOamManagers(void *), UpdateKeyInput(void *),

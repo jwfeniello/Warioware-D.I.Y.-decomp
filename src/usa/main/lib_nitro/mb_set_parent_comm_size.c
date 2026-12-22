@@ -1,7 +1,6 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 state);
 extern BOOL MBi_IsCommSizeValid(int sendSize, int receiveSize, int children);
 extern MBWork gMBWork;
 

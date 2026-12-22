@@ -1,11 +1,11 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-void UpdateSavedCreationCopy(void *manager, void *buffer, int unknown);
 void CancelPromptWindow(void);
 void ReleaseSceneResources_021dffd4(void);
 void FadeOutRecordHome(RecordHome *home);
 extern unsigned char target_0219f010[];
-extern int gSaveManager;
 extern int target_021b5d24;
 
 /* Runs when the saving window of "Save?" before quitting is done

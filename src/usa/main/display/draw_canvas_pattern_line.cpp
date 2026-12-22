@@ -1,6 +1,6 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern "C" int labs(int);
 extern "C" void DrawPatternPixel(CanvasBitmap *, int x, int y);
 
 /* Draws a one-pixel line from (x, y) to (endX, endY) like DrawCanvasLine,

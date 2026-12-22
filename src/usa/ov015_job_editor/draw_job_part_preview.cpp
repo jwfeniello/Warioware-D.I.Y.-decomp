@@ -1,13 +1,13 @@
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 typedef signed short s16;
 typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-void FillTilemapRange(BgLayer *layer, int value);
 JobPart *GetSelectedJobPart(JobEditor *editor);
-void InitCanvasSurface(CanvasSurface *canvas, int widthTiles, int heightTiles);
 void FillCanvas(CanvasSurface *canvas, int color);
 int IsGamePartPainted(u32 game, u32 part);
 void QueueTileLayerUpload(CanvasSurface **view);

@@ -1,13 +1,12 @@
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 typedef int s32;
 #define NULL 0
 #define FIELD(base, pointer_type, offset) (*(pointer_type)((u8 *)(base) + (offset)))
 
-s32 FreeHeapLocked();
-s32 MI_CpuCopy8();       /* (source, destination, size) */
 s32 ByteChecksum();     /* (data, size) */
-void *AllocWithFlags();
 
 /* Checks the header checksum of a creation: copies the 0x100-byte header to
  * `scratch` (or a temporary heap block), zeroes the fields the checksum

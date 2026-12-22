@@ -1,7 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
 extern SceneCallback gCenterSteps2[];
-extern int gCenterCrateKind;
-extern int gCenterCrateSlot;
 extern CenterCrateSlot *GetOpenCrateSlot();
 extern int GetReceiveBody();
 extern int UnpackCreation();

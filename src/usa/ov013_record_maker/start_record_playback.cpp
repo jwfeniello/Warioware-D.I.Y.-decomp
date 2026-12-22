@@ -1,11 +1,10 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 target_0219f010[];
 extern SaveManagerHigh gSaveManagerHigh;
 extern SceneCallback gRecordHomeHandlers[];
-void SetSpriteAnimationIndex(u8 *, int);
-void ClearMotion(u8 *);
 }
 
 /* The play button: its next press pauses (HOME_HANDLER_PAUSE); sets the

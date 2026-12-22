@@ -1,4 +1,5 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 typedef int s32;
 typedef short s16;
@@ -7,7 +8,6 @@ extern "C" CenterDelivery gCenterDeliveries[];
 extern "C" s32 IsDeliveryPastEnd(void *p);
 extern "C" void ClampShort(s16 *v, s32 lo, s32 hi);
 extern "C" s32 RuntimeU32Div(s32 a, s32 b);
-extern "C" void SetControlVisibility(void *p, s32 a);
 extern "C" void StopSoundEffect(void *p, s32 a);
 
 /* Sub BG3's scroll, the street. */

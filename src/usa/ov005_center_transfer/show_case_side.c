@@ -1,15 +1,15 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef int s32;
 /* Fields that retail reads again each time. */
 #define VOL_FIELD(base, ptr, offset) (*(volatile ptr)((unsigned char *)(base) + (offset)))
 #define SHELF_RECORD 0x22BD4           /* scene->shelf.record */
 #define SHELF_SELECTED 0x22B84         /* scene->shelf.selected */
 extern SceneCallback gCenterSteps;
-extern CreationHeader gSaveWorkBuffer;
 void DrawCaseBack(void *, void *, void *, s32 slot);
 void LayoutCaseView(void *, unsigned int back);
 void SlideCaseIn(void *);
-void SetCaseChartMark(void *, void *);      /* CreationCase.backSprite2AC */
 void ShowCase(void *, s32, s32, unsigned int);
 
 /* Draws the side of the case that caseTurned asks for: the back of the product

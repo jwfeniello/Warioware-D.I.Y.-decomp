@@ -1,5 +1,5 @@
 #include "wwdiy/center_exchange.h"
-void CancelPromptWindow();
+#include "wwdiy/decls/main_menu_ui.h"
 extern SceneCallback gNoCallback;
 int CanRunStep();
 

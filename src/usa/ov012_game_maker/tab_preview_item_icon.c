@@ -4,20 +4,13 @@ typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 
-s32 SetSpriteAnimationIndex();
-s32 SetControlVisibility();
-s32 SetMotionReverse();
-s32 PlaceDisplayObject();
-s32 MoveDisplayObjectTo();
-s32 SetEntryAnimation();
-s32 SetTileLayer();
 s32 QueueTileLayerUpload();
-s32 LoadObjectPreviewFrames();
-s32 ShowArtCapacityDigits();
 extern SaveManagerHigh gSaveManagerHigh;
-extern s32 gMakerArtItem;
-extern s32 gMakerItemIcon;
 s32 HasBackgroundPixels();
 u32 GetFreeObjectTileCount();
 

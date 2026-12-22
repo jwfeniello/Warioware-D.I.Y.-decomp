@@ -1,16 +1,17 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 extern "C" {
-extern u8 gSaveManager[];
 /* gSaveManager + 0x28000 (wwdiy/save.h); `mode` is SaveManager.loadSource. */
 struct SaveManagerLoadSource { u8 pad[0xb10]; int mode; };
 extern SaveManagerLoadSource gSaveManagerHigh;
-extern int gShopKind;
 int GetSlotSalesToday(u8 *, int, int), GetSlotTotalSales(u8 *, int, int),
     GetBuiltinSalesToday(u8 *, int, int), GetBuiltinTotalSales(u8 *, int, int);
-void ClampInt_021eaaec(int *, int, int), MoveShopSprite(u8 *, short, short),
-    DisplayMenuNumber(u8 *, u8 *, int, int), SetEntryAnimation(u8 *, int, int),
+void MoveShopSprite(u8 *, short, short),
+    DisplayMenuNumber(u8 *, u8 *, int, int),
     PositionNumberDisplayByDigits(u8 *, u8 *, int);
 }
 

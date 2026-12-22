@@ -1,12 +1,11 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int InterpolateQuadraticOut(int time, int start, int end, int from, int to);
-void PlaySoundEffect(unsigned char *handle, int sound);
 void SetSoundPlayTempo(NineVoltStage *stage, unsigned char *handle),
     ScrollNineVoltStreet(NineVoltStage *stage, int scroll),
     PushNineVoltBlock(NineVoltStage *stage);
-int GetDisplayObjectY(StageSprite *sprite);
 }
 
 /* The height at which 9-Volt's head touches the block. */

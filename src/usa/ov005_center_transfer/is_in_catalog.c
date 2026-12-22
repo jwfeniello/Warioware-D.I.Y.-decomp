@@ -1,5 +1,5 @@
 #include "wwdiy/center_exchange.h"
-int IsCreationHeaderValid(void *);
+#include "wwdiy/decls/main_game_systems.h"
 int IsSameCreation(void *, void *);
 
 /* Looks for a creation (by its header) in catalogs[kind]: whether it is there,

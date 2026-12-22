@@ -1,4 +1,6 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The scene's layers: both screens show BG0, BG1 and the sprites, the main
  * screen BG3 too. */
@@ -17,20 +19,12 @@ extern int str_Event_NCER, str_Event_NANR, str_Menu_Misc_020c2d40, str_MBaseWind
 int LoadCellBankFile(void *, void *, int);
 int LoadAnimationBankFile(void *, void *, int);
 void SetRomDirectory(void *);
-void ResetScreenSettings(void *);
-void ApplyDisplaySettings(void *);
-void LoadPaletteFileForTarget(void *, int, void *, int);
-void ClearVramTile(int, int);
 void LoadCharacterGraphicsFile(int, void *, int, int);
 void FillTilemapRange(BgLayer *, unsigned short);
 void LoadScreenTilemap(BgLayer *, int, int, int);
 void ResetBackgroundLayers(void *);
 void LoadObjCharFile(int, void *, int, int);
 void SetControlVisibility(void *, int);
-void AddDisplayChild(void *, void *);
-void AttachSpriteWidgetToVector(void *, void *, const void *, int, void *, int, int, int);
-void SetWidgetListVisibility(void *, int);
-void SetSpriteAnimParams(void *, int, int, int);
 void InitializeScenePromptControls(EventScene *);
 void UnloadEventScene(EventScene *);
 void StartEventScript(EventScene *);

@@ -1,13 +1,12 @@
 typedef int s32;
 typedef unsigned short u16;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_graphics.h"
 
 
 extern SceneCallback gMakerCallbacks[];
 /* Entry 65 of gMakerCallbacks, StartLengthPreview. */
 #define MAKER_CB_START_PREVIEW 65
-void CopyTilemap(void *, s32, s32, void *);
-void StartMotionDelay(void *, u16);
 
 
 /* Copies tilemap276C to sub BG0 and runs the length picker's animation

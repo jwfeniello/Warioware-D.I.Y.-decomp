@@ -1,15 +1,13 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[], gCenterSteps2[];
-extern int gCenterCrateKind, gCenterCrateSlot, gCenterCrateOwner, gCenterFriendRow, gCenterFriendPage;
 extern CenterWork *gCenterWork;
-extern u8 *gCenterCrateHeaders, gMessageBank[];
-int GetMessageString(void *, int);
 CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
 int IsInCatalog(CenterScene *, int kind, u8 *header, int *);
-void SetFooterButton(CenterScene *, int button, int enabled, int atOnce),
-    SetMessageArg(void *, int, void *), ExpandTextMarkers(void *, int),
-    ShowHint(CenterScene *, int text, int);
+void SetMessageArg(void *, int, void *), ShowHint(CenterScene *, int text, int);
 }
 
 /* Sets up the buttons of the open crate for the selected slot: "Ship" on an

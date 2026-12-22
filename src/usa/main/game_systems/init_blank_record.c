@@ -1,5 +1,6 @@
 #include "wwdiy/save.h"
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* A record (a song creation, SAVE_KIND_RECORD) is 0x2000 bytes
  * (GetCreationSize): the CreationHeader, then a MusicSong. */
@@ -7,7 +8,6 @@
 #define RECORD_SONG(record) ((MusicSong *)((u8 *)(record) + SAVE_HEADER_SIZE))
 
 void InitBlankMusicPattern(MusicPattern *pattern);
-void MIi_CpuClearFast(int value, void *destination, unsigned size);
 
 /* Makes an empty record: clears all of it, blanks the 24 patterns and sets
  * the song header to option 0, tempo 6 (120 bpm), 24 patterns played and

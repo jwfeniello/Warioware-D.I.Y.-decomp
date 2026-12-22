@@ -1,6 +1,7 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 }
@@ -12,8 +13,6 @@ struct BackgroundSettings {
 };
 extern "C" {
 extern BackgroundSettings gScreens;
-void PlaceDisplayObject(EditorPanel *, short x, short y),
-    MoveDisplayObjectTo(EditorPanel *, short x, short y, int, int);
 }
 /* Each callback taken from the table is made a member of the scene
  * control at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */

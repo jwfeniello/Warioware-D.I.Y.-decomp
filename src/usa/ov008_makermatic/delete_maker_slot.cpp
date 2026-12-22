@@ -1,11 +1,13 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 gSaveManagerHigh[], gSaveManager[];
-void ClearGameB(u8 *), ClearRecord(u8 *), ClearComicB(u8 *),
-    SetMakerSlotEntry(u8 *, int, int, int), WriteSaveAndWait(u8 *),
-    ShowMakerGameThumbnail(MakerMatic *), UpdateMakerSlotButtons(MakerMatic *),
-    FocusMakerSlot(MakerMatic *), DrawMakerSlotContents(MakerMatic *), PlaySoundEffect(u8 *, int);
+extern u8 gSaveManagerHigh[];
+void ClearGameB(u8 *), ClearRecord(u8 *), ShowMakerGameThumbnail(MakerMatic *),
+    UpdateMakerSlotButtons(MakerMatic *), FocusMakerSlot(MakerMatic *),
+    DrawMakerSlotContents(MakerMatic *);
 }
 #define HIGH_DIRTY 0xb08               /* SaveManagerHigh.dirty (wwdiy/save.h) */
 #define SLOT_EMPTY 0                   /* a slot entry with no creation */

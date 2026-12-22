@@ -1,6 +1,7 @@
 typedef unsigned char u8;
 #include "generated/prompt_char_canvas.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
 struct Direction {
   signed char x, y;
 };
@@ -8,7 +9,6 @@ extern "C" {
 extern u8 gFont[];  /* probably the font */
 Direction NNSi_G2dGetTextDirection(void *);
 void NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
-void QueueCanvasToVram(u8 *, int, int);
 }
 /* A text string buffer (InitTextStringBuffer); text is the built string. */
 struct Message {
@@ -19,7 +19,7 @@ struct Message {
 extern "C" {
 void InitTextStringBuffer(Message *), FreeTextStringBuffer(Message *),
     BuildTextPrefix(Message *, const char *, int);
-void InitCanvasSurface(u8 *, int, int), FillCanvas(u8 *, int);
+void FillCanvas(u8 *, int);
 void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int);
 extern u8 HandleHelpTextColorTag[], gMessageBank[];
 const char *GetMessageString(u8 *, int);

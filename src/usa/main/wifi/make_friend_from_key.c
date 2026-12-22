@@ -1,8 +1,8 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 extern int IsFriendKeyValid();
 extern int target_022456c8();      /* probably DWC_CreateFriendKeyToken(friend, u64 key) */
-extern void TransferAssertFailed();
 
 typedef struct FriendKey {
   unsigned int low;

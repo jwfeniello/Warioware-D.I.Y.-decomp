@@ -1,11 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
 typedef int s32;
 
  NNSi_G2dFontGetTextRect();
  ReleaseStoreScrollArrow();
  PressFriendRegisterWireless();
  TryProduct();
-extern s32 gCenterEntry;
 
 /* "Register wirelessly": opens the page that looks for the friend's DS. */
 void PressRegisterWireless(void) {

@@ -1,5 +1,6 @@
 #include "generated/script_command.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 struct Receiver;
 typedef void (Receiver::*ScriptCallback)(EventProc *);
 /* Bit 0 of a byte (EventProcSlot.flags, EventProcBits, flags21). */
@@ -9,8 +10,7 @@ struct StateFlags {
 extern "C" {
 /* The RTTI of the scene class the processor's parent is cast to. */
 extern u8 gTypeInfoCEvent[], gTouchInput[];
-void FreeHeapLocked(void *), StopTouchPlayback(u8 *), SetEventNextLesson(u8 *, int),
-    StopTutorialScript(u8 *);
+void StopTouchPlayback(u8 *), SetEventNextLesson(u8 *, int), StopTutorialScript(u8 *);
 int GetNextLessonFile(EventProc *);
 }
 

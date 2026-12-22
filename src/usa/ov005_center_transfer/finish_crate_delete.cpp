@@ -1,14 +1,12 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
-extern int gCenterCrateKind;
-extern int gCenterCrateSlot;
 extern SceneCallback gNoCallback, gCenterSteps[];
 extern SceneCallback gCenterStepLeaveCrateOffline_2;
-extern u8 gMessageBank[];
-int GetMessageString(void *, int);
 CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
 int StopStepAndLock(CenterScene *);
-void ShowWindowText(CenterScene *, int text, void *window, void *frame);
 int ShowPendingWifiError(CenterScene *, SceneCallback offline, SceneCallback retry);
 void ShowPromptSingleA(CenterScene *, SceneCallback, SceneCallback);
 }

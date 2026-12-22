@@ -1,11 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-extern unsigned char *gMpMgr;
 extern SceneCallback gCenterSteps[], gNoCallback;
 int AreHandlesDone(CenterScene *, int commands, int send, int receive),
     IsPartnerGone(CenterScene *);             /* the partner has gone */
-void StopSoundEffect(unsigned char *, int), TerminatePartnerName(CenterScene *),
-    OpenMpEntry(unsigned char *session),   /* accepts children again, probably */
+void TerminatePartnerName(CenterScene *), OpenMpEntry(unsigned char *session),
     StopLinkTransfers(CenterScene *);
 }
 

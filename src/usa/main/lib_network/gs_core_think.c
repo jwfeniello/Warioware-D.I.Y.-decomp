@@ -1,12 +1,10 @@
 /* GameSpy common: the task loop of the core. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-void gsiEnterCriticalSection(void *lock);
-void gsiLeaveCriticalSection(void *lock);
 void ghttpCleanup(void);
 GSCore *gsiGetStaticCore(void);
 int gsCoreTaskThink(GSTask *task);
-unsigned int current_time(void);
 
 /* Runs the tasks for up to maxTime milliseconds (0 = each once). When a
  * shutdown is pending and no task is left, it stops ghttp and is finished. */

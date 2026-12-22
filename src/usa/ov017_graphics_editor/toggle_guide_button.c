@@ -1,9 +1,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
-void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, s32, s32);
 
 /* Press handler of the canvas overlay button (probably a grid): toggles
  * guideShown, animates the button (last argument -1 when it is now

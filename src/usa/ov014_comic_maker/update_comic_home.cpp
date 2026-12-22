@@ -1,4 +1,5 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 
 /* The scene's control (SceneBase.control) seen through its vtable: slot 3
@@ -11,8 +12,6 @@ struct ControlTable {
 };
 extern "C" void UpdateHelpTextAhead(ComicHome *home);
 extern "C" void ScrollHelpTextWithShoulderKeys(ComicHome *home);
-extern "C" void SlideBarTextLayer(ComicHome *home);
-extern "C" void IncrementCounter(ComicHome *home, int kind);
 
 /* Virtual slot 5 of the scene, its frame update (proposed UpdateComicHome):
  * scrolls the layers, updates the scene's control and, while the saving

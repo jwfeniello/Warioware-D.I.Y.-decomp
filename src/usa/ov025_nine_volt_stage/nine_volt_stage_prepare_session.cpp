@@ -1,7 +1,7 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int GetPaletteIndexForTarget(int target);
 void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
 void SetTilemapFormatAndSize(BgLayer *layer, int tilemapSize, int);
 void UpdateSpriteImageMatrix(SpriteImage *image);

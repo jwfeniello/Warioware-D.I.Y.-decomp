@@ -1,9 +1,9 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern unsigned char gSound[];   /* probably the menu music player */
-void StopMusic(void *player, int frames);
-void StartDisplayFade(SceneFade *fade, int mode, int frames, int a, int b);
-void ShowButtonStateAndPlaySound(MakerMatic *scene, MakerMaticSprite *button, int a, int b, int c);
 
 /* Press handler of the import button: fades out into the shop
  * (MAKERMATIC_CB_OPEN_SHOP) and fades the music. */

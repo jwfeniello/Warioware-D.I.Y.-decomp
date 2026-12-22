@@ -1,11 +1,11 @@
 #include "generated/message_command.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 int ReadMessageGlyph(const char *, char *, u8 *, MessageCommand *, TagCallback);
 void ParseMessage(unsigned short, TagCallbackInfo *);
 extern u8 gFont[];
-int MeasureTextLine(const void *, int, const char *, const char **);
 }
 
 /* The width in pixels of the widest line of a message (gFont, 2 pixels

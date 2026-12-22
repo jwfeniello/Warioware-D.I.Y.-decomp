@@ -1,13 +1,10 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-/* data_021a5d24: gSaveManager + 0x3000, work buffer 0 (wwdiy/save.h), where
- * the chosen creation is loaded. */
-extern u8 gSaveWorkBuffer[];
-extern int gShopKind, gShopOption, gShopEntryMode;
 int IsCreationHeaderValid(u8 *);
 void ShowBoothSigns(ShopScene *, int, int), HideShopControls(ShopScene *),
     SetControlVisibility(void *, int), SetWidgetListVisibility(SceneList *, int),

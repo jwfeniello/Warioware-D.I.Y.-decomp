@@ -1,11 +1,8 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 typedef unsigned char u8;
-int GetObjectSize(u8 *game, int object);
-u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame);
-CanvasSurface *DestructImageBuffer(CanvasSurface *canvas);
-void ConstructImageBuffer(CanvasSurface *canvas);
-void InitCanvasSurface(CanvasSurface *canvas, int widthTiles, int heightTiles);
 void DrawScaledObjectFrame(u8 *game, CanvasSurface *canvas, int object, int art, int frame,
                            int left, int top, int width, int height, int scale);
 

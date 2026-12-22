@@ -1,12 +1,12 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord gShopSteps[];
-void SetControlVisibility(void *, int), StartMaskTransition(MenuMask *, int, int, int),
-    ShowPendingNotice(ShopScene *);
+void StartMaskTransition(MenuMask *, int, int, int), ShowPendingNotice(ShopScene *);
 }
 
 /* Shows the home view's controls (the start routine, 0x021df79c): marks

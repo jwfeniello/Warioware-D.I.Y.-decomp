@@ -1,9 +1,10 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
-extern "C" void *DWCi_AC_GetMemPtr(int);
 extern "C" void DWCi_AC_SetStealthChannel(int), SortList(int, AcSearchWork *);
-extern "C" int DWCi_AC_GetPhase(), CompareList(AcBeacon *, int, AcTarget *),
-    CompareListDiff(AcBeacon *, AcSearchWork *), dwc_ac_wcm_AddList(int, AcBeacon *, int, AcSearchWork *);
+extern "C" int CompareList(AcBeacon *, int, AcTarget *),
+    CompareListDiff(AcBeacon *, AcSearchWork *),
+    dwc_ac_wcm_AddList(int, AcBeacon *, int, AcSearchWork *);
 
 /* Takes a beacon heard while searching: if it belongs to one of the access
  * points looked for, it joins the candidates, sorted by signal. */

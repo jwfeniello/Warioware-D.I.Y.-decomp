@@ -1,17 +1,17 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_wireless.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 struct Screen;
 typedef void (Screen::*Action)();
 extern "C" {
 extern Action gNoCallback;
 extern SceneCallback gCenterSteps[];
-extern unsigned char *gMpMgr;
-int IsMpSessionOff(unsigned char *), AreMpBuffersAllocated(unsigned char *),
-    IsScreenShown(CenterScene *),       /* the screen is shown, no fade */
-    IsWindowOpen(CenterScene *),        /* the window is open */
-    IsWindowClosed(CenterScene *),      /* the window is closed */
-    IsMpSessionBusy(unsigned char *), GetLinkErrorMessage(CenterScene *);
-void ShutDownMpSession(unsigned char *), SetCenterStep(CenterScene *, int, Action),
-    CancelPromptWindow(CenterScene *), ShowLinkError(CenterScene *);
+int IsScreenShown(CenterScene *), IsWindowOpen(CenterScene *),
+    IsWindowClosed(CenterScene *), IsMpSessionBusy(unsigned char *),
+    GetLinkErrorMessage(CenterScene *);
+void ShowLinkError(CenterScene *);
 }
 
 /* Every frame: frees the wireless session once it is off and not wanted, and,

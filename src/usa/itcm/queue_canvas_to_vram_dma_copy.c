@@ -1,10 +1,10 @@
 #include "wwdiy/canvas.h"
 
 #define gDmaQueue target_020c88a4  /* queue that QueueDmaCopy adds requests to */
-extern int gDmaQueue;
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 /* Addresses are passed as integers, as the DMA routines take them. */
 void QueueDmaCopy(void *queue, int source, int dest, int size, int width, int owned);
-int GetGraphicsTileBase(int target);
 
 /* Queues DMA copies of `size` bytes from byte `offset` of the surface's
  * pixels to byte `vramOffset` of the tile base that `target` names, once for

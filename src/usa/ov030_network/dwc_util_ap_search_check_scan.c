@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/ov030_network.h"
 
-void DWCUtilApSearch_DisableButtons(void);
 void scenesetsearch_procError(void);
 
 /* Searches for 300 frames, then looks at what was found: shows the list, or

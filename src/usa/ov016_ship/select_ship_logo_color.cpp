@@ -1,4 +1,5 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
 /* ShipSprite.attributes as bit fields. */
 struct Attr {
   unsigned short low : 12, palette : 4;
@@ -9,7 +10,6 @@ void SetControlVisibility(ShipSprite *, int), MoveDisplayObjectToObject(ShipSpri
     ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int, int, int);
 unsigned short GetShipLogoPalette(ShipScreen *);
 int GetShipLogoAnimation(ShipScreen *);
-extern int gShipKind;
 }
 
 /* Selects logo colour `selection` (out of range hides the cursor): moves

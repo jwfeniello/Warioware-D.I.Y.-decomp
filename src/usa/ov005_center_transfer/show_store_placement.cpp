@@ -1,9 +1,8 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern SceneCallback gCenterSteps[], gNoCallback;
-extern int gCenterCrateKind;
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
 void SetSignalShown(CenterScene *, int, int), ShowHint(CenterScene *, int text, int),
     RunShelfPage(CenterScene *, int picking, int show, int first, int prepare,
                                        SceneCallback placed, SceneCallback, SceneCallback,

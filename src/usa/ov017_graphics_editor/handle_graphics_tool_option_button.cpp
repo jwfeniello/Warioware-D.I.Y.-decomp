@@ -2,6 +2,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 extern "C" {
 int FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
@@ -14,7 +15,6 @@ void PushMotionKeyframe(u8 *w, u16 x, int id, int a3, int s0, int s1, int s2);
 void ShowTimedButtonHint(GraphicsEditor *editor, u8 *obj, int a, int b);
 void PlaySoundEffect(GraphicsSound *p, int v);
 
-extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for __dynamic_cast */
 extern u8 gTypeInfoCSprite[];
 extern u8 gPaintScreenCallbacks[]; /* member function pointer table */
 }

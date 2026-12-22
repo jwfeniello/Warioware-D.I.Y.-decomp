@@ -2,16 +2,14 @@
 #include "wwdiy/save.h"
 
 #define gBackupDevice target_0219f920      /* cartridge backup (save) device */
-extern int gBackupDevice;
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
-void StartBackupWrite(int *device, int offset, const void *data, int size);
 int target_0202d3e8(const void *data, unsigned int size);   /* ByteChecksum, below */
-int ReadRuleBits(const u8 *data, int bit, int width);
-int ClampRuleField(unsigned int value, unsigned int min, unsigned int max);
 int RuleHasLessonEntries(const u8 *rules, int object, int rule);
 int IsGamePartPainted();
-void DC_FlushRange(void *start, unsigned int size);
-void OS_GetMacAddress(u8 *address);
 
 #define MAC_BYTES 6
 

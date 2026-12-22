@@ -1,6 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
-void DestructSoundPlayer();
 void DestructSpriteImage();
 void DestructMotion();
 void SetControlVisibility();

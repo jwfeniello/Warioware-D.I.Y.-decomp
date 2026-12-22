@@ -1,8 +1,8 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
-unsigned OS_DisableInterrupts();
-void OS_RestoreInterrupts(unsigned);
-void MpAssertFailed(int), RaiseMpError(MpMgr *, int);
+void RaiseMpError(MpMgr *, int);
 int QueueMpStates(MpMgr *, int),
     memcmp(const void *, const void *, unsigned);
 }

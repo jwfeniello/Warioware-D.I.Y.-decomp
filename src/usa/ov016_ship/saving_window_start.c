@@ -1,12 +1,11 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
 
 void SetJobStatus(void *, int, int, int);
 /* Starts the saving window's animation; the second argument picks the
  * variant (SHIP_SAVING_*). */
 void StartSaveJob(MenuPromptSprite *, int);
-extern unsigned char gSaveManager[];
 extern unsigned char gSaveManagerHigh[];
-extern int gShipKind;
 
 /* For the player's own creation: starts the saving window with the
  * variant of the kind shipped. */

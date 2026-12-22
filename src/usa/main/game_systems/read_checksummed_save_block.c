@@ -1,8 +1,8 @@
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void ReadBackupData();
-void MIi_CpuClearFast();
-extern int gBackupDevice;
 int ByteChecksum();
 
 #define DOUBLE_BLOCKS 0x20000              /* SaveRecord.blockBank: 0x10000 bytes per block and bank */

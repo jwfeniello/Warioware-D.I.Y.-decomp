@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
-extern int gMusicEditTrack;
 extern MusicCallback gNoteEditorCallbacks[]; /* member-function table */
-void ToggleSoundSubPanel(NoteEditor *, MusicWidget *), UpdateTrackSelectorSprite(NoteEditor *),
-    ClearMotion(void *),
-    PushShownMotionKeyframe(void *, unsigned short, int, int, int, int);
+void ToggleSoundSubPanel(NoteEditor *, MusicWidget *);
 }
 /* MusicWidget.motionFlags as bits: bit 0 is tested as a bitfield, since
  * `(motionFlags & 1) == 0` compiles differently. */

@@ -1,9 +1,9 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern "C" u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
 extern "C" Transport *gTransport;
-extern "C" int DWC_GetAIDList(u8 **), DWC_IsValidAID(int), DWC_GetMyAID(),
-    DWCs_GetSendState(int), DWCs_GetOutgoingBufferFreeSize(int);
+extern "C" int DWC_GetAIDList(u8 **), DWC_IsValidAID(int), DWC_GetMyAID();
 extern "C" void DWCs_FlushSendPool(), DWCs_Send(int, const void *, int, int);
 extern "C" TransportConnection *DWCs_GetTransConnection(int);
 

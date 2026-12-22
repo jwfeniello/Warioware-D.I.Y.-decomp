@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The application state at data_021cad24; the word at 0xB2C points at the
  * game being edited (CurrentGame). */
@@ -12,7 +13,6 @@ extern "C" {
  * gWorkCreation: the game data the editor works on. */
 extern u8 target_021a2b70, target_021b5d24[];
 extern Scene gSaveManagerHigh;
-extern int gEditLock;   /* edit permission (EDIT_SESSION_LESSON) */
 void InitMicrogameEditorScene(MicrogameEditor *);
 }
 

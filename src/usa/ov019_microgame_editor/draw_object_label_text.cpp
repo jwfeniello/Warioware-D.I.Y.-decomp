@@ -1,6 +1,8 @@
 typedef unsigned char u8;
 #include "generated/prompt_char_canvas.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 #define SCENE_OFFSET(member) ((int)&((MicrogameEditor *)0)->member)
 struct Direction {
   signed char x, y;
@@ -10,10 +12,8 @@ extern u8 gFont[];  /* probably the font */
 Direction NNSi_G2dGetTextDirection(void *);
 /* Probably NNS_G2dTextCanvasInit(canvas, chars, font, hSpace, vSpace). */
 void target_0203734c(TextCanvas *, CharCanvas *, void *, int, int);
-void QueueCanvasToVram(u8 *, int, int);
 }
 extern "C" {
-int GetSpriteTileNumber(u8 *);
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 }

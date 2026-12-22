@@ -3,13 +3,13 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
 
 
 extern SceneCallback gShopSteps[];
-extern u32 gShopView;
 /* CancelShelfLoad: called with the shelf before a view change. */
 s32 target_0204020c(Shelf *);
-void StartDisplayFade(SceneFade *, s32, s32, s32, u8);
 
 /* Changes the view: keeps `view` in ShopScene.view, picks the screens the
  * fade covers by the current view (gShopView: from 1, and from 2-3 to a

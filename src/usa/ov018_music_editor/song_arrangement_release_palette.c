@@ -2,12 +2,12 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
  CopyTilemapCells();
  ReleaseSongArrangementResources();
 extern s32 gBgLayers;
 extern s32 gMusicEditPatternIndex;
-extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
 extern MusicSong *gMusicEditSong;
 
 /* Wrapper for ReleaseSongArrangementResources. */

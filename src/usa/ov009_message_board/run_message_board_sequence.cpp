@@ -2,6 +2,7 @@ typedef short s16;
 typedef int s32;
 #include "wwdiy/message_board.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern SaveManager gSaveManager;
@@ -10,11 +11,6 @@ extern u8 gBoardThreadStates[];
 extern SaveManagerHigh gSaveManagerHigh;
 void AdvanceStepSequence(void *, int);
 void DrawThreadTitle(MessageBoard *, int);
-void SetControlVisibility(void *, int);
-void UpdateSpriteImageMatrix(void *);
-void MoveDisplayObjectTo(void *, int, int, int, int);
-int InterpolateQuadratic(int, int, int, int, int);
-int InterpolateQuadraticOut(int, int, int, int, int);
 void DrawThreadPosts(MessageBoard *, int);
 }
 

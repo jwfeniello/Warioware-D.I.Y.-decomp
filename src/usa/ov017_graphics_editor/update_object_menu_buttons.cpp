@@ -1,18 +1,17 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
-extern int gGraphicsSelectorObject; /* object shown in the animation selector */
 /* The frame count of animation (object, animation). */
-int GetObjectArtFrameCount(u8 *, int, int);
-int CountObjectArts(u8 *, int), ObjectRulesUseArt(u8 *, int, int);
+int ObjectRulesUseArt(u8 *, int, int);
 /* Returns whether the edit lock (021a2c24) is 2 or 4; the argument is not used. */
 int IsEditLock2Or4(GraphicsObjectMenu *);
-unsigned CountArtBlocks(u8 *, int, int), GetFreeObjectTileCount(u8 *),
-    GetObjectFrameTileCount(u8 *, int);
-void SetEntryAnimation(GraphicsWidget *, int, int), SetControlVisibility(GraphicsWidget *, int),
-    HideLockedArtButtons(GraphicsObjectMenu *);
+void HideLockedArtButtons(GraphicsObjectMenu *);
 }
 
 #define MAX_ANIMATIONS 4

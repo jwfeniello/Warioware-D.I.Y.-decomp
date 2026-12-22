@@ -1,17 +1,13 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 void SetSpriteAnimationIndex(SpriteImage *image, short animation);
 void SetControlVisibility(StageSprite *sprite, int visible);
-void StopSoundEffect(unsigned char *player, int fadeFrames);
-void PlaySoundIfEnabled(unsigned char *player, int sound);
-void PlaySoundEffect(unsigned char *handle, int sound);
-int IsSaveFlag2ClearOrEditLocked(void);
 void SetRomDirectory(char *folder);
-void LoadPaletteFile(PaletteBuffer *palette, char *file, int);
-int GetPaletteIndexForTarget(int target);
 void SetUpTvSprites(TvStage *stage);
-void AddDisplayChild(PlayList *list, StageSprite *sprite);
 void ShowTvSet(TvStage *stage);
 }
 

@@ -1,14 +1,16 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern char gMonaDirectory[], gMonaFilmPaletteFile[];
-int GetPaletteIndexForTarget(int);
 void SetRomDirectory(char *), SetSpriteAnimationIndex(SpriteImage *, int),
-    LoadPaletteFile(PaletteBuffer *, char *, int), MonaStage_SlideBannerOut(MonaStage *),
-    MonaStage_SetDarkness(MonaStage *, int), MonaStage_SetBrightness(MonaStage *, int),
-    SetControlVisibility(void *, int), QueueCanvasToVram(CanvasSurface *, int, int),
+    MonaStage_SlideBannerOut(MonaStage *),
+    MonaStage_SetDarkness(MonaStage *, int),
+    MonaStage_SetBrightness(MonaStage *, int),
+    SetControlVisibility(void *, int),
     CopyTilemapRectangle(BgLayer *, int, int, int, int, Tilemap *, int, int);
-int _s32_div_f(int, int);
 }
 
 #define BANNER_TICKS 24            /* MonaStage_SlideBannerOut */

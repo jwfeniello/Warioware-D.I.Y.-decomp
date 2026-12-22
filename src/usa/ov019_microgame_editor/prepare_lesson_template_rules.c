@@ -1,8 +1,8 @@
 #include "wwdiy/microgame.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 #define AppState gSaveManagerHigh
 extern int AppState;
-void WriteRuleBits(u8 *record, int bit, int width, unsigned value);
 
 #define LESSON_NUMBER (*(int *)((u8 *)&AppState + 0xb54))  // 0-based
 #define EDITED_GAME (*(u8 **)((u8 *)&AppState + 0xb2c))

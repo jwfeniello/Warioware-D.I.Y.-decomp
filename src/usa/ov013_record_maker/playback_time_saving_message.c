@@ -1,4 +1,8 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 typedef unsigned int u32;
 typedef unsigned long long u64;
@@ -6,18 +10,14 @@ typedef unsigned long long u64;
  * division returns, the remainder. */
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 
-int SetSpriteAnimationIndex();
 extern int gRandom;
 /* A play time counter (frames) at +0x18; layout unknown. */
-extern int gGameApp;
 extern SaveManagerHigh gSaveManagerHigh;
 /* _s32_div_f and RuntimeU32Div (0x020b4174) declared to return both
  * registers: quotient and remainder. */
 extern u64 target_020b3f68_pair();
 extern u64 target_020b4174_pair();
-int NextMicrogameRandomValue();
 int GetRecordPreviewSeconds();
-unsigned short _s32_div_f();
 
 /* Shows the time played (GetRecordPreviewSeconds, in seconds) as minutes,
  * tens and seconds on timeDigits[0-2]; an empty song (pattern_count 0)

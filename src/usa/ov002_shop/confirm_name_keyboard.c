@@ -2,10 +2,10 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_display.h"
 #define NULL 0
 
 extern SceneCallback gShopSteps[];
-extern s32 StartDisplayFade();
 extern s32 GetKeyboardResult();
 /* gPlayerName: gSaveManager.record.playerName. */
 extern u8 target_021a2d5f;

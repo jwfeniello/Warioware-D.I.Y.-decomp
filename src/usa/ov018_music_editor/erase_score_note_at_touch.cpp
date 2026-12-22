@@ -5,18 +5,16 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern "C" s32 IsEditedPatternLocked(NoteEditor *);
 extern "C" u16 *GetTouchHistoryEntry(void *, s32);
 extern "C" s32 GetTouchYInMusicWidget(MusicWidget *, s32);
-extern "C" void PlaySoundOnce(MusicSound *, s32);
-extern "C" void PlaySoundEffect(MusicSound *, s32);
-extern "C" s32 _s32_div_f(s32, s32);
-extern "C" void ClampInt_021de4e0(s32 *, s32, s32);
 extern "C" void SaveUndoPattern(NoteEditor *);
 extern "C" void RemoveDuplicateDrumNotes(NoteEditor *, s32);
 extern "C" void RefreshScoreNoteSprites(NoteEditor *);
-extern "C" void RefreshPatternOverview(NoteEditor *);
 extern "C" void DragScoreNoteOrSelection(NoteEditor *, MusicWidget *);
 extern "C" u8 gTouchInput[]; /* touch state passed to GetTouchHistoryEntry */
 extern "C" s32 gMusicEditTrack;

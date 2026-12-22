@@ -1,16 +1,15 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 int GetOrbulonRocketAnimation(OrbulonStage *, int lives, int pose);
-void SetControlVisibility(void *, int), SetOrbulonLoosePartY(OrbulonStage *, int),
-    SetSpriteAnimationIfChanged(void *, int), SetOrbulonMainBg1(OrbulonStage *, int),
-    SetOrbulonMainBg2(OrbulonStage *, int), SetOrbulonSubBg1(OrbulonStage *, int),
+void SetOrbulonLoosePartY(OrbulonStage *, int),
+    SetOrbulonMainBg1(OrbulonStage *, int),
+    SetOrbulonMainBg2(OrbulonStage *, int),
+    SetOrbulonSubBg1(OrbulonStage *, int),
     SetOrbulonSubBg2(OrbulonStage *, int),
     ScrollOrbulonSky(OrbulonStage *, int);
-int InterpolateQuadratic(int, int, int, int, int),
-    InterpolateQuadraticOut(int, int, int, int, int),
-    LinearInterpolate(int, int, int, int, int);
 }
 // The other columns of gOrbulonWonLifeScenery: the original has the address
 // of each one, which the build links as symbols of their own.

@@ -1,8 +1,8 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern CenterWork *gCenterWork;
 extern SceneCallback gCenterSteps[];
-void SetCenterStep(CenterScene *, int, SceneCallback);
 }
 
 /* Starts the dialogue that connects to Nintendo WFC or disconnects from it

@@ -1,11 +1,11 @@
 #include "wwdiy/job_editor.h"
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Byte 0xD3 is set while the job is being saved (SaveJob); meaning
  * unknown. Declared as a word: as a byte array the retail register use
  * changes. */
 extern int target_0219f010;
-void RequestSceneMode(void *manager, int mode);
 
 /* JOB_CB_PLAY, run when the screen has faded out after the play button:
  * requests the microgame play scene (JOB_MODE_PLAY) with play mode 3 at

@@ -1,26 +1,19 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
-void *DestructPalette(void *);
 void *ConstructDisplayObjectB(void *);
-void *DestructDisplayContainerBase(void *);
-void *DestructDisplayContainer(void *);
-void *DestructKeyboard(void *);
-void *DestructMask(void *);
 void *ConstructSwingSpriteList(void *);
 extern int target_021eba04;        /* passed to the base's constructor and destructor (probably a VTT) */
 extern int vtable_CCompany_021ed46c;        /* vtable of CompanyScene */
 extern int vtable_CCompany;        /* vtable of its control (SceneBase.control) */
 extern int vtable_CCompany_021ed53c;        /* vtable of the second base at resourceVtable */
 extern int gSaveManager;
-int DestructSoundPlayer(void *);
-int DestructMotion(void *);
-int DestructSprite(void *);
-int DestructSavingWindow(void *);
 unsigned char GetLessonProgress(void *save, int kind, int lesson);
-void *DestructImageBuffer(void *);
-void *DestructTilemap(void *);
-void *ConstructDisplayContainerB(void *);
-void *ConstructSpriteB(void *);
 void *ConstructDisplayFade(void *);
 void *ConstructSceneBase(void *, void *);
 void *DestructSceneBase(void *, void *);
@@ -31,13 +24,7 @@ void *ConstructCompanyLabels(void *);
 void *DestructCompanyLabels(void *);
 void *ConstructSwingSprite(void *);
 void *DestructSwingSprite(void *);
-void ConstructImageBuffer(void *);
-void ConstructTask(void *);
-void OperatorDelete_02002878(void *);
 void ConstructPalette(void *);
-void ConstructTilemap(void *);
-void __cxa_vec_ctor(void *, int, int, void *, void *);
-void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseCompanySceneResources(void *);
 
 #define SPRITE_SIZE sizeof(CompanySprite)

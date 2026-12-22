@@ -3,13 +3,13 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
 void CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *);
 void QueueTileLayerUpload(GraphicsTileLayer *);
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count of an animation */
 void ShowButtonStateAndPlaySound(GraphicsEditor *, void *, s32, s32, s32);
 void ShowTimedButtonHint(GraphicsEditor *, void *, u32, s32);
-void WrapValueToRange(s32 *, s32, s32);
 void CommitCanvasRectFill(GraphicsEditor *);
 void RenderPreviousFrameOnionSkin(GraphicsEditor *);
 void UpdateFrameIndicator(GraphicsEditor *);

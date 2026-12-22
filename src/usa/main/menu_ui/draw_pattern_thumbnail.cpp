@@ -1,14 +1,12 @@
 #include "wwdiy/music.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
 typedef unsigned char u8;
 typedef signed char s8;
 
 extern "C" {
 /* The colours of the four melodic tracks' marks. */
 extern int DrawPatternThumbnail_data_020b7ef8[MUSIC_MELODIC_TRACKS];
-void ConstructImageBuffer(CanvasSurface *);
-void DestructImageBuffer(CanvasSurface *);
-void InitCanvasSurface(CanvasSurface *, int, int);
 void FillCanvas(CanvasSurface *, int);
 void SetCanvasPixel(CanvasSurface *, int, int, int);
 void CopyCanvasToVram(CanvasSurface *, int, int);

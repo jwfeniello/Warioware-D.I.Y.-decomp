@@ -4,6 +4,8 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern "C" void ReleaseSongArrangementResources(...);
 extern "C" void InitializeScenePromptControls(...);
@@ -40,7 +42,6 @@ extern "C" s32 _s32_div_f(...);
 extern "C" void SetEntryAnimation(...);
 extern "C" void DrawSpriteText_0203753c(...);
 extern "C" s32 GetShownSongOption(...);
-extern "C" s32 IsSoundOptionFlag3Clear(...);
 extern "C" void SetSpriteAnimationIndex(...);
 extern "C" s32 IsPatternInUse(...);
 extern "C" s32 HasBlankPatternSlot(...);
@@ -57,7 +58,6 @@ extern "C" void StartDisplayFade(...);
 
 /* Graphics state and resource names (file name strings in 0220c2dc and
  * after). */
-extern "C" u8 gMessageBank[];
 extern "C" u8 gScreens[];   /* display settings */
 extern "C" u8 target_021a0af8[];
 extern "C" u8 str_Menu_RTE[];
@@ -67,7 +67,6 @@ extern "C" u8 str_RTEO_NCLR[];
 extern "C" u8 str_RTEB_NCGR_P[];
 extern "C" u8 str_RTEO_NCGR_P[];
 extern "C" u8 gBgLayers[];
-extern "C" u8 gSubBg3[];
 extern "C" u8 gMainBg1[];
 extern "C" u8 target_021a0b0c[];
 extern "C" u8 target_021a0b20[];
@@ -107,8 +106,6 @@ extern "C" u8 InitSongArrangementScene_data_021fefec[];
 extern "C" u8 *target_021a2c20;    /* record whose song is shown; its title is at +0x1C */
 extern "C" u8 target_021a2b6b;
 extern "C" u8 target_021a2b75;
-extern "C" s32 gArrangementSelectedSlot;    /* selected slot */
-extern "C" s32 gEditLock;    /* edit lock, MUSIC_EDIT_* */
 extern "C" MusicCallback gNoCallback; /* empty callback */
 extern "C" u8 gSound[];
 

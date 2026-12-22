@@ -7,6 +7,8 @@
 #define gLessonWork gWorkCreation
 #define gLessonWorkAuthor gWorkCreationAuthor          /* CreationHeader.author */
 #define gLessonWorkE000 target_021c3d24            /* + 0xE000 */
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 #define LESSON_GAME_LENGTH gLessonWorkE000[GAME_LENGTH_SETTING - 0xE000]
 #define SAVE_RECORD(save) ((SaveRecord *)(save))
 /* Where LoadWholeCreation takes a creation from (enum LoadSource of
@@ -15,24 +17,17 @@
 #define LOAD_BUILTIN_T 4                           /* the lesson's own, G/T/... */
 #define LOAD_BUILTIN_B 7                           /* G/B/Bnn.GP */
 extern "C" {
-extern u8 gLessonWork[], gLessonWorkAuthor[], gLessonWorkE000[], gSaveManager[];
+extern u8 gLessonWork[], gLessonWorkAuthor[], gLessonWorkE000[];
 extern int ScriptCmdPrepareWork_bss_021cb860[SAVE_KINDS];            /* SaveManager.unknown28b3c: the number loaded */
 extern u8 *gSaveWriteRecord;                       /* SaveManager.writeRecord */
 /* The work game's editing routines: (game, object, rule or animation, ...). */
-void LoadWholeCreation(u8 *, u8 *, int, int, int), FreeSavedCreationCopy(u8 *),
-    KeepSavedCreationCopy(u8 *, u8 *, int);
-int IsCreationHeaderValid(u8 *);
-void ClearGameBackground(u8 *);
+void FreeSavedCreationCopy(u8 *), KeepSavedCreationCopy(u8 *, u8 *, int);
 void StartGameBackground(u8 *);
-void DeleteObjectAnimation(u8 *, int, int);
 void AppendAnimationFrame(u8 *, int, int);
-void InitGameSongPatterns(u8 *);
-void ClearObjectRule(u8 *, int, int);
 void ClearAllWinConditions(u8 *);
 void RemoveRuleActionChecked(u8 *, int, int, int);
 void RemoveObjectAnimationFrame(u8 *, int, int, int);
 void ClearAllObjectsRules(u8 *);
-void ClearAllObjectRules(u8 *, int);
 void ClearAllGameObjects(u8 *);
 void ClearGameRules(u8 *);
 void DeleteObjectArt(u8 *, int);

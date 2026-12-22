@@ -1,11 +1,12 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 #define ROW_HEIGHT 40
 #define SCROLL_FRAMES 5            /* UpdateStoreShelf's, for one row */
 extern "C" {
 extern SceneCallback gNoCallback;
 extern CenterWork *gCenterWork;
 int IsStoreListScrolling(CenterScene *);
-void SetEntryAnimation(void *, int, int pressed), PlaySoundEffect(void *, int), StopSoundEffect(void *, int);
 }
 
 /* The thumb was let go: a half shown row scrolls on to the next one. */

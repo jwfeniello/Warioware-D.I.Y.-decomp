@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
-void dwc_main_DWCi_HandleGPError();
 
 typedef struct GpErrorNotice {
     s32 result;

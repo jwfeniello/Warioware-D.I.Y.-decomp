@@ -4,6 +4,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* x (+2) and y (+4) of a layout table of 0x40-byte EditorButtonLayout
  * entries at data_02208d3c, probably the one of controlsEDB0. Declared one
@@ -12,9 +13,6 @@ extern u8 AnimateEditorSlotControlMove_data_02208d3e[];
 extern u8 AnimateEditorSlotControlMove_data_02208d40[];
 #define LAYOUT_X(i) (*(short *)(AnimateEditorSlotControlMove_data_02208d3e + (i) * sizeof(EditorButtonLayout)))
 #define LAYOUT_Y(i) (*(short *)(AnimateEditorSlotControlMove_data_02208d40 + (i) * sizeof(EditorButtonLayout)))
-extern void PushMotionKeyframe(void *animation, u16 track, s16, s16 distance, s16, u8, u8);
-extern void ClearMotion(void *animation);
-extern void PlaceDisplayObject(EditorControl *, s16 x, s16 y);
 
 /* Puts controlsEDB0[from] at the layout position of entry `from` and
  * starts its motions (tracks 0, 7 and 8) over the x distance from there

@@ -1,6 +1,6 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void DC_StoreRange(void *start, u32 size);
 extern void SNDi_LockMutex(void);
 extern void SNDi_UnlockMutex(void);
 extern void PXI_InitFifo(void);

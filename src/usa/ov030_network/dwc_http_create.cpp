@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" char str_ALLOC_http_lowrecvbuf[], str_ALLOC_http_lowsendbuf[];
-extern "C" void MI_CpuFill8(void *, int, unsigned);
 extern "C" int DWCi_Http_AllocBuffer(HttpWork *, HttpBuffer *, int),
     DWCi_Http_SetHostinfo(HttpWork *, const char *), DWCi_Http_WriteBasicHeader(HttpWork *);
 

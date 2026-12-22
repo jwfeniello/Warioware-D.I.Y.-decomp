@@ -1,7 +1,7 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void NNS_G2dSetCellAnimationSequence();
-unsigned short *NNS_G2dGetAnimSequenceByIdx();       /* sequence `n` of an animation bank */
 
 /* Starts cell animation `sequence` of the image's bank; a negative number
  * hides the image. */

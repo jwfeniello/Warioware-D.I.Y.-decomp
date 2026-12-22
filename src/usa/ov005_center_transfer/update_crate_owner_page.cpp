@@ -1,4 +1,5 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern "C" SceneCallback gCenterStepLeaveCrateOwnerOffline_2;
@@ -6,8 +7,6 @@ extern "C" SceneCallback gCenterStepLeaveCrateOwnerOffline_2;
 extern "C" {
 /* 1 when a lost connection or an error opened its message. */
 int ShowWifiErrorWhenClosed(CenterScene *, SceneCallback onDisconnected, SceneCallback onFailed);
-int GetTransferHolder();                 /* the Wi-Fi worker */
-void Transfer_RequestOperationCEnabled(int worker, int enabled);
 }
 
 /* Step of the Warehouse's menu: an error ends with the Wi-Fi menu; while

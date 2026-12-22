@@ -1,8 +1,8 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern u8 gSceneManagerVtable[];       /* the scene manager's vtable */
 extern "C" void ConstructTask(...);
 extern "C" void CreateSceneForMode(...);
 

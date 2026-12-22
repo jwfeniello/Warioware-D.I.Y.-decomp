@@ -1,8 +1,8 @@
 /* GameSpy sake: writing the requests; SOCL: start-up of the socket layer. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-int gsXmlWriteStringElement();
-int gsXmlWriteIntElement();
 int sakeiStartRequest();
 int sakeiFillSoapRequestFieldValues();
 int sakeiFillSoapRequestFieldNames();
@@ -12,21 +12,13 @@ extern SakeRequestInfo gSakeDeleteRecordInfo;
 extern SakeRequestInfo gSakeGetSpecificRecordsInfo;
 extern SakeRequestInfo gSakeGetMyRecordsInfo;
 extern SakeRequestInfo gSakeSearchForRecordsInfo;
-extern const char str_ns1_020c7470[];
-extern const char str_tableid_020c7524[];
-extern const char str_recordid_020c752c[];
-extern const char str_ns1_020c77c0[];
-extern const char str_tableid_020c78b8[];
 extern u8 gSoclParamUdpSend[];
 extern SoclGlobals gSoclGlobals;
-extern int gCpsDnsIp[2];
 extern int gCpsNetMask;
 extern int gCpsGatewayIp;
-extern int gCpsMyIp;
 extern SoclConfig *gSoclConfigPtr;
 int SOCLi_StartupCommandPacketQueue();
 int SOCL_CreateSocket();
-u8 *WCM_GetApMacAddress();
 
 /* The "start" functions choose the kind of request; the "fill" functions
  * write its input into the XML that is sent. */

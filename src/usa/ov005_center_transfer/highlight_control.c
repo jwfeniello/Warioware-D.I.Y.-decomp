@@ -1,11 +1,11 @@
 #include "wwdiy/center_exchange.h"
 typedef int s32;
 #define gTypeInfoCSprite target_020c0588    /* the type cast to, probably CSprite's */
-extern s32 gTypeInfoCDisplayObject;
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 extern s32 gTypeInfoCSprite;
-s32 __dynamic_cast(s32 *, s32 *, s32 *, s32);
 s32 IsScreenShown(CenterScene *);       /* the screen is shown, no fade */
-void SetEntryAnimation(void *, s32 frame, s32);
 
 /* Shows a control plain (0), chosen (1) or grey (2): with the press animation
  * and its sound if `animated` is set and the screen is shown, else at once. */

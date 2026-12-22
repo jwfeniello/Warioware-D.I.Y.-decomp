@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 extern "C" {
 extern MusicCallback gNoteEditorCallbacks[]; /* the note editor's callback table */
-void SetEntryAnimation(MusicWidget *, int, int);
 }
 
 /* The page button (widgets314C[8]) of the score: on the first page

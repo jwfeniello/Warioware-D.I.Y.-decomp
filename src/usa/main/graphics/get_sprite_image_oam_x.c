@@ -1,7 +1,7 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 int NNS_G2dMakeCellToOams(SpriteOam *, int, int, int *, int *, int, unsigned int);
-const void *NNS_G2dGetCellDataByIdx(const void *, unsigned int);  /* cell `n` of a cell bank */
 
 /* The x coordinate of the first OAM entry of the cell the image shows, as the
  * hardware stores it (9 bits); 0 when the cell has no entry. */

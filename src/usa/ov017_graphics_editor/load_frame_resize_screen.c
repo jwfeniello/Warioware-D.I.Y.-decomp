@@ -1,6 +1,7 @@
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern u8 gBgLayers[];
 extern u8 target_021a0b0c[];
@@ -8,7 +9,6 @@ extern u8 target_021a0b0c[];
 extern u8 *LoadFrameResizeScreen_data_02205874[];
 extern u8 gObjectMenuDirectory[];
 extern void SetRomDirectory(u8 *);
-extern void FillTilemapRange(void *, u16);
 extern void LoadScreenTilemap(void *, u8 *, int, int);
 extern void MapTitleTextToMainBg2(GraphicsObjectMenu *);
 /* MapTitleTextToMainBg2 under its plain link name. Not used here: the

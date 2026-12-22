@@ -1,7 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-void OS_LockMutex();
-void OS_UnlockMutex();
 extern DwcAuth gDwcAuth;
 
 void DWCi_Auth_SetError(s32 error) {

@@ -9,9 +9,8 @@ typedef struct SpriteSetPlace {
     s16 target;
 } SpriteSetPlace;
 #define gSpriteSetPlaces target_02203aac
+#include "wwdiy/decls/main_display.h"
 extern SpriteSetPlace gSpriteSetPlaces[];
-void AddDisplayChild(void *list, void *child);
-void SetSpriteAnimParams(void *, int cells, int animations, int firstTile);
 
 /* Gives a sprite the graphics of one of the six sprite sets (enum
  * CenterSpriteSetIndex) and attaches it to `list`, if one is given. */

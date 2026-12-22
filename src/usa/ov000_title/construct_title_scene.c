@@ -1,4 +1,5 @@
 #include "wwdiy/title_screen.h"
+#include "wwdiy/decls/ov000_title.h"
 typedef int s32;
 
 /* Declared without prototypes, as in the matched code. */
@@ -19,8 +20,6 @@ extern s32 DestructSprite;
 /* The vtables: see DestructTitleScene. */
 extern s32 target_021e2a34;
 extern s32 vtable_CTitle_021e3200;
-extern s32 vtable_CTitle;
-extern s32 vtable_CTitle_021e32d0;
 
 /* The title scene's constructor (scene mode 1): builds the scene base and
  * the members, clears the sequence and the file pointers. */

@@ -1,4 +1,10 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 
 class Receiver;
@@ -7,20 +13,11 @@ typedef void (Receiver::*Callback)(void *);
 extern "C" {
 /* RTTI of CSprite (020c0544) and of the control class the handlers get
  * (020c0588), for __dynamic_cast. */
-extern u8 gTypeInfoCDisplayObject[];
 extern u8 gTypeInfoCSprite[];
 extern const char PressKeyboardBackspace_data_020c1bf0[];   /* " ", the string the cell is drawn from */
 extern u8 gFont[];
-u8 *__dynamic_cast(void *, void *, void *, int);
-void SetSpriteAnimationIndex(void *, int);
-void PlaySoundEffect(void *, int);
 int IsBlankChar(void *, void *);
 void MoveKeyboardCursor(void *, int);
-void InitCanvasSurface(void *, int, int);
-/* (keyboard, sprite, clear, pressed face, image, font, &text, queue): draws
- * the next character of `text` into the sprite's characters. */
-void DrawKeyboardGlyph(void *, void *, int, int, void *, void *, void *, int);
-void UpdateKeyboardOkButton(void *);
 }
 
 #pragma always_inline on

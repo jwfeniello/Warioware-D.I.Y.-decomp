@@ -3,11 +3,11 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern EditorCallback gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 extern u8 target_021a0b20[];               /* a tile layer, probably on the sub screen */
 void CopyTilemapRectangle(u8 *, s32, s32, u32, u32, void *, s32, s32);
-void SetControlVisibility(EditorPanel *, s32);
 
 /* Preview step run from panelF7E8's onUpdate: after 120 ticks (20.12)
  * shows tilemaps[3] in the 24 x 16 tile area at (4, 7) of the layer,

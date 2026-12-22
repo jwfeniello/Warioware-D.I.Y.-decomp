@@ -1,12 +1,13 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern "C" {
 extern MemberCallbackRecord gPaintScreenCallbacks[];
 extern u8 target_021a0af8[]; /* a tilemap, cleared here */
-void SetControlVisibility(void *, int), SetEntryAnimation(GraphicsWidget *, int, int),
-    PlaceDisplayObject(GraphicsWidgetList *, int, int), FillTilemapRange(u8 *, int),
-    DrawPromptTextLayer(GraphicsEditor *, GraphicsSurface *, int), RefreshGraphicsSelectionPreviews(GraphicsEditor *),
+void RefreshGraphicsSelectionPreviews(GraphicsEditor *),
     RefreshGraphicsFramePreviews(GraphicsEditor *, int);
 }
 

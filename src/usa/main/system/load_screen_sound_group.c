@@ -1,9 +1,9 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern BackupDevice gBackupDevice;
 int RetryCardOperation(BackupDevice *);
 int NNS_SndHeapSaveState(void *heap);             /* saves the heap's state, for a later load */
-int NNS_SndArcLoadGroup(int group, int heap);               /* loads a group of the sound archive into a heap */
 void NNS_SndHeapLoadState(void *heap, int level);
 
 /* The state of the main sound heap that holds only the sounds every screen

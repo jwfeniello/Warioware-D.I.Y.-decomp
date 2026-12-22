@@ -1,8 +1,6 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern int PushShownMotionKeyframe();
-extern int PushMotionKeyframe();
-extern int ClearMotion();
 
 /* Slides a list in from x -255 over 12 frames (`in` set) or out from its
  * x to -255 over 8 frames (the last keyframe with value 254), and clears

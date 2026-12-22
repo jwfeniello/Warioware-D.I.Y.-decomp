@@ -1,13 +1,12 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern u8 gScreens[];   /* background layer settings */
 extern u8 gBgLayers[];   /* main-screen tile layer */
 extern u8 target_021a0b0c[];   /* second main-screen tile layer */
-extern void FillTilemapRange();
 extern void CopyWholeTilemap();
-extern void FillTilemapSequence();
 extern void ClearOptionButtonTiles();
 extern void CopyOptionButtonTiles();
 

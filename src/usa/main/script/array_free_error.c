@@ -11,7 +11,7 @@ typedef struct DynamicArray {
 
 void ArrayFreeElement();     /* frees element i */
 void ArraySetElement();              /* copies a value to element i */
-void gsifree();
+#include "wwdiy/decls/main_lib_network.h"
 /* The last library error: [1] the code RecordErrorCode keeps. */
 extern int gNonport[];
 

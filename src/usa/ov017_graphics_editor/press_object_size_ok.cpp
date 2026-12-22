@@ -1,22 +1,18 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern int gGraphicsMenuObject;   /* object chosen on the object screen */
 extern u8 *gSaveWriteRecord;   /* the current game: GraphicsAppState.game of 021cad24 */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void PlaySoundEffect(GraphicsSound *, int),
-    SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
-    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
-    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    CreateObjectAnimation(u8 *, int, int);
+void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord);
 /* Writes the size index (byte 0 of the object record). */
 void SetObjectSize(u8 *, int, int);
-/* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
-unsigned GetArtBlocksPerFrame(unsigned);
-unsigned GetFreeObjectTileCount(u8 *);
 }
 
 /* Entries of the callback table. */

@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 /* CCase's virtual methods up to slot 20, Release (ReleaseCase). */
 struct CaseMethods {
@@ -33,7 +34,6 @@ extern "C" int LoadScreenTilemap(...);
 extern "C" int gCaseFiles[];
 /* The folder of these files, Menu/Shop. */
 extern "C" int str_Menu_Shop_020c20f0;
-extern "C" void LoadCasePalette(...);
 extern "C" void LoadCaseTilemap(...);
 
 /* Load (CCase virtual slot 19): releases what was loaded, makes the case

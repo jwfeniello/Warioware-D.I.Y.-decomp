@@ -1,13 +1,11 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
-int SetSoundOutputMode();
-int SetControlVisibility();
-int MoveDisplayObjectToObject();
-int SetEntryAnimation();
-int SetMessageWindowText();
 extern unsigned char gSound[];   /* the sound manager */
-extern unsigned char gMessageBank[];
-int GetMessageString();
 
 /* Selects sound mode `mode` (0 or 1) on the sound screen: locks and
  * highlights its sprite and unlocks the other, applies the mode at once

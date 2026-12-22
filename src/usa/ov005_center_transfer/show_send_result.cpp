@@ -1,10 +1,11 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kContinueAfterSend gCenterSteps[499]  /* 021e7140 */
 extern "C" {
 extern unsigned ShowSendResult_bss_021a59f0;           /* SaveRecord.productsSentToFriends of the current save */
-extern unsigned char gSaveManagerHigh[], gSaveManager[];
+extern unsigned char gSaveManagerHigh[];
 }
 
 /* "The product reached its destination!", counted in the save (up to 9999),

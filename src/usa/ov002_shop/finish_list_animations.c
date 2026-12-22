@@ -1,8 +1,8 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern unsigned int JumpObjectMotionToEnd();
 extern void * GetDisplayChild();
 
 /* Ends the animation of widget list `list` and of every control attached

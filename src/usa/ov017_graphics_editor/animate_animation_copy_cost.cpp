@@ -1,17 +1,13 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* destination object and animation of the copy */
-extern int gGraphicsSelectorObject;                  /* object copied from */
 extern u8 *gSaveWriteRecord;  /* the current game: GraphicsAppState.game of 021cad24 */
 extern u8 gMainBg1[]; /* the tilemap the cost summary is drawn into */
-int GetFreeObjectTileCount(u8 *), CountObjectArts(u8 *, int),
-    CountArtBlocks(u8 *, int, int);
-/* Returns the frame count of animation (object, animation). */
-int GetObjectArtFrameCount(u8 *, int, int);
-void CopyTilemap(u8 *, int, int, GraphicsImageC *), DrawNumber(u8 *, int, int, int, int, int),
-    DrawNumberAlt(u8 *, int, int, int, int, int), PlaySoundEffect(GraphicsSound *, int);
 }
 
 #define SOUND_COUNT 39

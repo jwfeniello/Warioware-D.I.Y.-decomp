@@ -4,18 +4,14 @@
 extern void *vtable_CGPOb_021f149c, *vtable_CGPOb, *vtable_CGPOb_021f15fc;
 extern void *target_021f05ac;  /* the table for the base class part (VTT) */
 #define ConstructPlayScene target_021de4e0
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
-int DestructSprite(void *);
-void *DestructImageBuffer(void *);
-void *ConstructSoundPlayer(void *);
-void *DestructTilemap(void *);
-void *ConstructSpriteB(void *);
 void *ConstructPlayScene(void *, void *);
 void *ConstructOrbulonLabel(void *);  /* in fact a CActiveMessage, a text label */
-void ConstructImageBuffer(void *);
-void ConstructTask(void *);
-void ConstructTilemap(void *);
-void __cxa_vec_ctor(void *, int count, int size, void *construct, void *destruct);
 
 /* Orbulon's stage: the constructor. Constructs the play scene and the
  * members; nothing is loaded yet (OrbulonStage_SetUp does). */

@@ -1,4 +1,5 @@
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_display.h"
 typedef unsigned char u8;
 /* The scene as C++ classes, for the pointer-to-member conversion: the
  * scene's control at 0x38 is a second base class (Parent). */
@@ -16,8 +17,8 @@ extern Action gJobEditorCallbacks[];
 extern int gJobEditorTab;
 extern u8 gMessageBank[];
 void CopyWholeTilemap(BgLayer *, int, u8 *), SetControlVisibility(void *, int),
-    UpdateJobDeleteButton(JobEditor *), PlayMotionWithCallback(SceneSprite *, int, Binding),
-    RestartHelpText(u8 *);
+    UpdateJobDeleteButton(JobEditor *),
+    PlayMotionWithCallback(SceneSprite *, int, Binding);
 u8 *GetMessageString(u8 *, int);
 }
 

@@ -1,15 +1,18 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 /* EditorControl.flags as bit fields: bit 3 is CONTROL_VISIBLE. */
 struct Flags {
   unsigned char low : 3, shown : 1, high : 4;
 };
 extern "C" {
 int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
-    ReadRuleBits(void *bits, int first, int count), ClampRuleValue(int, int, int);
-void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
-    DrawEditorOptionCaption(MicrogameEditor *, int), StopEditorExample(MicrogameEditor *),
-    PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
+    ReadRuleBits(void *bits, int first, int count);
+void DrawEditorOptionCaption(MicrogameEditor *, int),
+    StopEditorExample(MicrogameEditor *),
+    ResetEditorIdleTimer(MicrogameEditor *);
 }
 
 /* The option panel at 0x167C0: optionButtons[0]-[9] are option buttons,

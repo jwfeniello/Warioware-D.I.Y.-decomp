@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 extern u8 gRandom[]; /* random number state */
-unsigned NextMicrogameRandomValue(void *);
 }
 
 /* GeneratorRhythm.flags bits of the styles. */

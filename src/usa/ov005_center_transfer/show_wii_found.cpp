@@ -1,4 +1,5 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern "C" SceneCallback gCenterStepDoNothing;
@@ -7,7 +8,7 @@ extern "C" SceneCallback gCenterStepDoNothing;
 #define kOpenWiiMenu gCenterSteps2[39]  /* 021e51f0 */
 extern "C" {
 extern unsigned ShowWiiFound_bss_021a59e8;           /* SaveRecord.wiiConnections of the current save */
-extern unsigned char gSaveManagerHigh[], gSaveManager[];
+extern unsigned char gSaveManagerHigh[];
 }
 
 /* "Found a Wii!" The save counts it (up to 9999); "OK" opens the Wii menu. */

@@ -1,10 +1,9 @@
 #include "wwdiy/save.h"
 
 #define gBackupDevice target_0219f920  /* cartridge backup (save) device */
-extern int gBackupDevice;
-int RetryCardOperation(int *device);
-int FS_OpenFile(u8 *file, const char *path);
-int FS_CloseFile(u8 *file);
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 int FS_SeekFile(u8 *file, int offset, int whence);
 void FS_ReadFileAsync(u8 *file, void *dest, int size);
 void FS_ReadFile(u8 *file, void *dest, int size);

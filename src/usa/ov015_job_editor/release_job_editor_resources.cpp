@@ -1,10 +1,10 @@
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/itcm.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
 extern u32 gMessageBank;
-extern "C" void ReleaseImageBuffer(CanvasSurface *);
 extern "C" void FreeHeapLocked(void);
 extern "C" void ReleaseTilemapCells(u8 *);
 extern "C" void FreeMessageBank(s32 *, s32);

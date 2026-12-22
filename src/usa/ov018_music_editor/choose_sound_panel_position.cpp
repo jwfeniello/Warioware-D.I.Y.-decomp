@@ -1,13 +1,13 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern u8 target_021a2b75; /* probably the track copy mode */
 extern u8 target_021a2b6b;
 extern int target_021a2be4; /* pattern to copy a track from, or -1 */
-void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
-    StartDisplayFade(u8 *, int, int, int, int),
-    FadeArrangementVoices(ArrangementScene *, int);
+void FadeArrangementVoices(ArrangementScene *, int);
 }
 
 /* Callback of the scene's list control, set from entry `index` of the

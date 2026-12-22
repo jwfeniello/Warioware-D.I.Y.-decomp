@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-extern u8 gCompanyLesson;
-void SetControlVisibility(CompanySprite *, int);
 void ShowNumberSprites(CompanyScene *, CompanySprite *, int, int, int);
 void CopyTilemapRectangle(BgLayer *, int, int, int, int, CompanyTilemap *, int, int),
     DrawCachedRowLabel(CompanyLabels *, int, int, const char *, int, int, int, int);

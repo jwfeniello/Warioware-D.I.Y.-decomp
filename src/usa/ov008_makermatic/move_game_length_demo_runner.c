@@ -1,8 +1,6 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetSpriteAnimationIndex(void *image, short animation);
-void MoveDisplayObjectTo(void *control, short x, int y, unsigned short frames, unsigned char mode);
-void StartMotionDelay(void *control, unsigned short frames);
 
 #define RUNNER_ANIM_MOVE 0x7B
 #define RUNNER_END_X 0xC8

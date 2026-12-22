@@ -1,6 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility();
 
 /* Gives all object sprites of a display the OBJ palette row `palette`. */
 void SetMicrogameObjectsPalette(MicrogameDisplay *display, u16 palette) {

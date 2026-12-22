@@ -1,6 +1,8 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Bits of the message window's byte at +0xCC (0x24B4 in the scene). */
 struct MessageWindowFlags {
@@ -8,9 +10,7 @@ struct MessageWindowFlags {
 };
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
-void SetMotionReverse(void *, int), SetControlVisibility(void *, int),
-    PlaySoundEffect(void *, int), ShowNoticeThenRunCursor(ShopScene *, u8 *),
-    StartMaskTransition(void *, int, int, int);
+void ShowNoticeThenRunCursor(ShopScene *, u8 *), StartMaskTransition(void *, int, int, int);
 int HasPendingNotice(ShopScene *);
 }
 

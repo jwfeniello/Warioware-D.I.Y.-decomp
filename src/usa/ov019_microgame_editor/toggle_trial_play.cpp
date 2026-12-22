@@ -3,22 +3,18 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned u32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 /* The edited game, read from data_021cad24 + 0xB2C as the retail
  * relocation does (the same word as CurrentGame, 021cb850). */
 #define EDITED_GAME (*(u8 **)((u8 *)&gSaveManagerHigh + 0xB2C))
 extern "C" {
 extern u32 target_022089c4[];   /* preview speeds, indexed by playbackSpeed */
-/* PauseMicrogame sets runtime.paused and ResumeMicrogame clears
- * it: the two names look swapped (docs/microgame_engine.md). */
-int PauseMicrogame(MicrogameRuntime *);
-int ResumeMicrogame(MicrogameRuntime *);
-int SetControlVisibility(void *, int);
-int SetMotionReverse(void *, int);
 int CountActiveMicrogameObjects(int);
 int ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int);
 int ShowPassingButtonHint(MicrogameEditor *, void *, int);
 int ResetEditorIdleTimer(MicrogameEditor *);
-int NNS_SndPlayerStopSeqByPlayerNo(int, int);
 extern int target_020c94f4;   /* background layer settings */
 extern int gSaveManagerHigh;
 extern int gSaveWriteRecord;   /* CurrentGame */

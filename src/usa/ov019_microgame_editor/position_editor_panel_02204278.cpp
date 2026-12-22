@@ -1,7 +1,7 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
-extern "C" void MoveDisplayObjectTo(EditorPanel *, short x, short y, int, int);
+#include "wwdiy/decls/main_graphics.h"
 
 /* Slides previewPanel to (0, 192), off the bottom edge, stops it taking
  * touches (CONTROL_ENABLED) and makes `onFinish` its onFinish step. */

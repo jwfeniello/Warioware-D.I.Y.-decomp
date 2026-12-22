@@ -1,6 +1,7 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 /* 021a2c68: 1 when the object screen edits an object that already
@@ -11,9 +12,9 @@ extern GraphicsAppState gSaveManagerHigh;
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
 /* Returns the name of animation (object, animation). */
 u8 *GetObjectArtName(u8 *, int, int);
-void ResetKeyboardResult(GraphicsTextEditor *), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
-    JumpObjectMotionToForwardEnd(GraphicsWidget *), SetMotionReverse(GraphicsWidget *, int),
-    JumpObjectMotionToStart(GraphicsWidget *), SetKeyboardOriginalText(GraphicsTextEditor *, u8 *),
+void ResetKeyboardResult(GraphicsTextEditor *),
+    SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
+    SetKeyboardOriginalText(GraphicsTextEditor *, u8 *),
     ShowArtNameScreen(GraphicsObjectMenu *, int);
 }
 

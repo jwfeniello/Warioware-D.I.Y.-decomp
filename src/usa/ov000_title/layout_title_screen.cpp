@@ -1,4 +1,8 @@
 #include "wwdiy/title_screen.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov000_title.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -7,16 +11,9 @@ typedef unsigned char u8;
 
 /* data_ov000_021e2f9c: the palette files. */
 extern s32 *target_021e2f9c[];
-extern "C" s32 GetPaletteIndexForTarget(s32);
 extern "C" u32 LoadPaletteFileToBuffer(void *, s32 *, s32, s32, u32);
-extern "C" void QueueCanvasToVram(void *, s32, s32);
-extern "C" void SetTilemapFormatAndSize(void *, s16, s32);
-extern "C" void FillTilemapRange(void *, u16);
 extern "C" void CopyTilemapRectangle(void *, s32, s32, u32, u32, void *, s32, s32);
-extern "C" void SetControlVisibility(void *, s32);
-extern "C" void SetTitleBrightnessDark(void *, s32, s32);
 extern "C" void ScrollIntroBackgroundRows(void *);
-extern "C" void LoadTitlePalette(void *, s32, s32);
 
 /* A sprite's virtual slot 4 (meaning unknown; LayoutTitleScreen passes
  * 0x78000, 120 in 20.12). */

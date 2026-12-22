@@ -1,6 +1,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 /* Demo phrase played when an instrument is picked: a volume index and 16 notes. */
 struct InstrumentDemo {
@@ -15,8 +16,8 @@ extern "C" {
 extern InstrumentDemo AdvanceInstrumentDemoPlayback_021dfc94_data_021fbcf8[]; /* per instrument */
 extern DrumDemo AdvanceInstrumentDemoPlayback_021dfc94_data_021fb858[];       /* per drum kit */
 extern u8 target_0219f010[], target_021fb128[]; /* target_021fb128: volume index -> volume */
-void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, int, int, int, int, int), NNS_SndPlayerSetVolume(MusicSound *, int),
-    SetEntryAnimation(MusicWidget *, int, int);
+void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, int, int, int, int, int),
+    NNS_SndPlayerSetVolume(MusicSound *, int);
 }
 
 #define DEMO_PLAYER 11       /* player number of the melodic demo notes */

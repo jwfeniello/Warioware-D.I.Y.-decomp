@@ -5,33 +5,29 @@ typedef short s16;
 typedef int s32;
 typedef unsigned u32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gMicrogameEditorCallbacks[];
 int AdvanceStepSequence(u8 *, int);
-int PlaySoundIfEnabled(u8 *, int);
-int StopSoundPlayer(u8 *, int);
 int ExpandTextMarkers(u8 *, int);
 int SetMessageArg(u8 *, int, int);
 int GetMessageString(void *, int);
 int JumpObjectMotionToForwardEnd(u8 *);
 int SetControlVisibility(u8 *, int);
 int PlaceDisplayObjectAt(u8 *, u8 *);
-int WriteRuleBits(u8 *, int, int, int);
-int ReadRuleBits(u8 *, int, int);
-int ReadSignedRuleBits(u8 *, int, int);
 int CountWinConditions(u8 *);
-int IsObjectRuleSlotUsed(u8 *, int, int);
 int IsWinConditionGroupUsed(u8 *, int);
 int GetObjectName(u8 *, int);
 void ShowPromptChoice2(u8 *, int, MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord, MemberCallbackRecord,
                      MemberCallbackRecord);
 int SizePromptToText(u8 *, u8 *, int, int, int, int, int, int);
-int IsSaveFlag2ClearOrEditLocked();
 extern int gMessageBank;
 extern int gEditLock;
 extern u8 *gSaveWriteRecord;
-int ClampRuleValue(int, int, int);
 int DrawObjectRuleList(u8 *);
 int LoadRuleCornerIcon(u8 *);
 int LoadEditorPanelTiles1180(u8 *);

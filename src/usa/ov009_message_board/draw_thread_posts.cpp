@@ -5,6 +5,7 @@ typedef int s32;
 typedef unsigned int u32;
 #include "generated/prompt_char_canvas.h"
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_display.h"
 
 extern "C" {
 extern u8 gFont[];
@@ -15,7 +16,6 @@ void NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
 s8 *GetMessageString(void *, int);
 void HandleTextColorWidthTag(void);
 void DrawOrientedTaggedText(TextCanvas *, int, int, int, s8 *, void (*)(void), void *);
-void SetEntryAnimation(void *, int, int);
 void SetControlVisibility(void *, int);
 void MemClear(void *, int);
 }

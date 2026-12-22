@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern int gEditLock;
 extern u8 gTouchInput[];
 /* Counters of something the menus count (ov012 and ov013 call this; ov012
  * with index 0); meaning unknown. */

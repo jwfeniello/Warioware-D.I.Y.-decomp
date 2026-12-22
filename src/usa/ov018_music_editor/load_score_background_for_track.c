@@ -3,11 +3,11 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 s32 CopyTilemapCells();
 extern u8 gBgLayers[];
 extern u8 target_021a0af8[];
-extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 
 /* Copies the score background for the edited track into VRAM: images[3] and
  * [6] for a melodic track, [4] and [7] for the rhythm track. */

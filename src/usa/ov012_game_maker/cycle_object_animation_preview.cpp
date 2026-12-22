@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
 /* RTTI descriptors: the control's class and the sprite class it is cast
  * to. */
-extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
-extern int gMakerObject;
+extern u8 gTypeInfoCSprite[];
 u8 *__dynamic_cast(u8 *object, u8 *fromType, u8 *toType, int);
-u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int animation, int frame);
-int GetObjectArtFrameCount(u8 *game, int object, int animation), GetSpriteTileNumber(u8 *image);
+int GetSpriteTileNumber(u8 *image);
 void WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles),
     UploadSpriteTilesToVram(int target, u8 *pixels, int offset, int size, int),
     SetSpriteAnimationIndex(u8 *image, short animation);

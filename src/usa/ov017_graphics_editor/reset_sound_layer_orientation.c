@@ -3,14 +3,13 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
-void ShowBarTextThenDefault();
 void ResetButtonAndStopSound();
 void RefreshGraphicsEditorState();
 void StartGraphicsEditorExit();
-extern u8 gMessageBank[];
-extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
-s32 GetMessageString();
 
 /* Calls ResetButtonAndStopSound with the arguments this callback received
  * (they stay in r0 and r1). */

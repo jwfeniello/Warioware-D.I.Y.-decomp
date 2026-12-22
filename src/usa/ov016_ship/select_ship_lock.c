@@ -1,10 +1,10 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/ov016_ship.h"
 
 /* The page tilemap names (data_ov016_021e41ec, 12 entries); entries 9 and
  * 10 are ShipLock0.NSCR and ShipLock1.NSCR. */
 extern char *target_021e41ec[];
 #define SHIP_PAGE_TILEMAP_LOCK 9
-extern unsigned char str_Menu_Ship[];  /* "Menu/Ship" */
 extern unsigned char gMessageBank[];
 extern int gEditLock;
 extern int gShipKind;

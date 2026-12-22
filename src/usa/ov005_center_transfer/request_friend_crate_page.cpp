@@ -1,16 +1,15 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 #define CRATE_RECORD_FIELDS 10
 #define OWNERS_PER_REQUEST 5
 extern "C" {
 extern SceneCallback gCenterSteps[];
 extern CenterWork *gCenterWork;
-extern const char gCenterCrateTable[];         /* "box_us_eu" */
-extern const char *gCenterCrateFields[CRATE_RECORD_FIELDS]; /* all the fields of a crate record */
 extern const int gCenterOwnersPerRequest;            /* OWNERS_PER_REQUEST */
 extern const char target_022082b0[];         /* "" */
 extern const char str_ownerid[];         /* "ownerid" */
 extern u8 ReadFriendCrateRecords[];
-int GetTransferHolder(), Transfer_RequestOperationCEnabled(int, int);
 void Transfer_SetConnectionCommandParams(int, const char *table, const char **fields,
                                          int fieldCount, CenterSearch *, void *callback,
                                          CenterScene *);

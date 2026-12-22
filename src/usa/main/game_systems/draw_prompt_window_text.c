@@ -1,10 +1,9 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* (canvas, centre x, y, colour, message, tag callback, its argument): draws
  * a message centred on x; returns its left edge. */
 extern int DrawCenteredTaggedText(SceneTextCanvas *, int, int, int, int, void *, int);
-/* The tag callback of the message drawing. */
-extern void HandleTextColorModeTag();
 /* NNS_G2dTextCanvasInit: (text canvas, character canvas, font, spacing x, y). */
 extern void target_0203734c_a5(SceneTextCanvas *, SceneCharCanvas *, void *, int, int);
 /* NNS_G2dCharCanvasInitForBG: (canvas, characters, width, height, colour

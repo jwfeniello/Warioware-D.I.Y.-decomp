@@ -1,17 +1,17 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 /* data_021cb86c = gSaveManagerHigh + 0xB48: SaveManager.selection[kind];
  * for a job, its number - 1. str_02d_ov016 is "%02d". */
 extern "C" {
-extern int gEditLock, gShipKind, target_021cb86c[];
-extern u8 gMessageBank[], target_021e61a4[];
+extern int target_021cb86c[];
+extern u8 target_021e61a4[];
 extern SceneCallback gShipCallbacks[], gNoCallback;
 void InitTextStringBuffer(u8 *), FreeTextStringBuffer(u8 *),
-    ExpandTextMarkers(u8 *, const u8 *), SetMessageArg(u8 *, int, u8 *),
+    SetMessageArg(u8 *, int, u8 *),
     SizePromptToText(ShipScreen *, BgLayer *, u8 *, int, int, int, int, int),
-    ShowPromptPlain(ShipScreen *, int, SceneCallback),
-    SetControlVisibility(ShipWidget *, int), StartMotionDelay(ShipWidget *, int);
-const u8 *GetMessageString(u8 *, int);
+    ShowPromptPlain(ShipScreen *, int, SceneCallback);
 int sprintf(u8 *, const u8 *, ...);
 }
 /* The text string buffer (InitTextStringBuffer); +4 points to the text. */

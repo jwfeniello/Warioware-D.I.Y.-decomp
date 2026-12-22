@@ -1,11 +1,10 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef int s32;
 
-void SetControlVisibility(void *control, s32 visible);
-void MoveDisplayObjectToObject(MenuSprite *sprite, MenuSprite *target, s32 frames, s32 easing);
 void ShowComicHomeTab(ComicHome *home);
 void ChooseComicPanel(ComicHome *home, s32 panel);
-extern s32 gComicSelectedPanel;
 
 /* Ends copying (COMIC_CB_END_COPY, after Paste or Cancel; proposed
  * EndComicPanelCopy): puts the thumbnails back to palette 0 and unlocks

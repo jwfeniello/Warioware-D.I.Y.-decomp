@@ -1,6 +1,6 @@
 #include "wwdiy/diy_studio.h"
+#include "wwdiy/decls/main_data.h"
 
-extern int gStudioSelection;
 void StartSceneBase(DiyStudio *studio);
 void SetUpStudioScene(DiyStudio *studio);
 

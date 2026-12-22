@@ -1,5 +1,5 @@
 #include "wwdiy/record_dj.h"
-extern "C" void SetControlVisibility(void *, int);
+#include "wwdiy/decls/main_graphics.h"
 
 /* Shows the pitch on the lamps above the pitch knob: the lamp for 0 is
  * always lit, and for a pitch of n semitones the n lamps on its side. */

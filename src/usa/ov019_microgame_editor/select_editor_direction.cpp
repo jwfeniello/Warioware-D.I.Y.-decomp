@@ -1,11 +1,12 @@
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
-void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int), PlaySoundEffect(void *, int),
-    ResetEditorIdleTimer(MicrogameEditor *), SetControlVisibility(EditorPanel *, int);
+void ResetEditorIdleTimer(MicrogameEditor *);
 }
 
 /* Probably the direction panel (the ids become `angle`): directionButtons[10]

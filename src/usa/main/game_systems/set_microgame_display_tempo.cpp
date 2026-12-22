@@ -1,4 +1,5 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_data.h"
 
 // The widget list's entry count (+0xcc) and a particle widget's step per
 // frame (+0x30, 20.12).
@@ -6,7 +7,7 @@
 #define PARTICLE_STEP 0x30
 extern "C" {
 // RTTI of the list entry type and of the particle widget type.
-extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
+extern u8 gTypeInfoCSprite[];
 u8 *GetDisplayChild(u8 *, unsigned),
     *__dynamic_cast(u8 *, const void *, const void *, int);
 }

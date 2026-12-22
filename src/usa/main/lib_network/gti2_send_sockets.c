@@ -1,18 +1,15 @@
 /* GameSpy gt2: the short reliable messages of a connection, and the socket
  * that owns the connections. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 int ArrayFree();
 int TableFree();
-int nonport_closesocket();
 int SocketShutDown();
-int gsimalloc();
-int gsifree();
 int gti2ConnectionCleanup();
 int gti2SendClosedOnSocket();
 int NATify_Think();
 int TableMapSafe2();
-int current_time();
 int gti2BeginReliableMessage();
 int gti2EndReliableMessage();
 int gti2SocketConnectionsThinkMap();

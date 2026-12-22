@@ -1,10 +1,8 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern PMWork PMi_Work;
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
 extern BOOL PMi_Lock(void);
-extern void PMi_SendPxiData(u32 data);
 
 #define PM_REQUEST_WORD 0x02006100 /* first word, message 0x61 */
 #define PM_PARAMETER_WORD 0x01010000 /* last word */

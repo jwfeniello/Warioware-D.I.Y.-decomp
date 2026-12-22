@@ -4,22 +4,22 @@ typedef signed short s16;
 typedef int s32;
 typedef unsigned int u32;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 int GetDisplayChild(void *a, int b);
 void StartWidgetMotionPath(void *a, int b, int c, int d, int e, int f);
-void SetEntryAnimation(void *a, int b, int c);
-void PlaySoundEffect(void *a, int b);
 void ShowGraphicsShapeModeControls(GraphicsEditor *editor);
 void ShowGraphicsStampModeControls(GraphicsEditor *editor);
 void ShowGraphicsTextModeControls(GraphicsEditor *editor);
 void HideGraphicsEditorPanels(GraphicsEditor *editor);
 void ShowGraphicsModeControls_NoCursor(GraphicsEditor *editor);
 void RefreshEditorControls(GraphicsEditor *editor);
-int IsSaveFlag2ClearOrEditLocked(void);
-void StopMusic(void *a, int b);
-void PlayMusicOnce(void *a, int b);
-int GetMessageString(void *a, int b);
 void SetDefaultMessageBarText(GraphicsEditor *editor, int v);
 void ShowDefaultButtonHint(GraphicsEditor *editor, int a, int b);
 void SetDefaultBarTextFromButton(GraphicsEditor *editor, int a, int b);
@@ -31,11 +31,7 @@ void UpdateStampToolIcon(GraphicsEditor *editor);
 void UpdateTextToolIcon(GraphicsEditor *editor);
 void LoadStampSheetAndRenderIcons(GraphicsEditor *editor);
 void RenderTextStampGlyphs(GraphicsEditor *editor);
-void ReleaseImageBuffer(void *a);
 void LoadCanvasCharFile(void *a, u32 b, int c, int d);
-void SelectRadioButton(void *a, int b);
-void SetSpriteAnimationIndex(void *a, int b);
-void SetMotionReverse(void *a, int b);
 void BuildRotatedStampImage(GraphicsEditor *editor, int b);
 void BuildTextToolImage(GraphicsEditor *editor, int b);
 void InitCanvasTextCursor(GraphicsEditor *editor);
@@ -44,8 +40,6 @@ void ResetEditorIdleTimer(GraphicsEditor *editor);
 
 extern u8 target_022007e8[]; /* 64 bytes per tool */
 extern u8 gSound[];
-extern s32 gGraphicsEditTarget;
-extern u8 gMessageBank[];
 extern u8 str_Menu_GTG_ov017[];
 extern u8 target_021ffa28[];
 extern u8 target_021ffb28[];

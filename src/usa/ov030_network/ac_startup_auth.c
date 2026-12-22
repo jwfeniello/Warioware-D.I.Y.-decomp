@@ -1,14 +1,10 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern int OS_JoinThread();
 extern int WDS_GetWorkAreaSize();
 extern WdsScan gWdsScan;
 extern DwcAuth gDwcAuth;
 extern void *DWC_Alloc();
-extern void OS_LockMutex();
-extern void OS_UnlockMutex();
-extern void MI_CpuFill8();
-extern void MI_CpuCopy8();
 
 /* Prepares the search for a Nintendo hotspot whose beacon carries its data;
  * DWC_AC_ProcessGetWDSInfo runs it and fills in the result. */

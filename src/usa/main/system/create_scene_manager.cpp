@@ -1,7 +1,7 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
-void *OperatorNew(unsigned);
 extern char vtable_CGameSceneFactory;       /* CGameSceneFactory's vtable */
 void *target_020021d4(void *, struct SceneFactory *, int);
 void *AttachChildToVector_0200189c(void *, void *);

@@ -1,7 +1,7 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gNoCallback;
-void SetSpriteAnimationIndex();
 void PlayMotionWithCallback();
 
 /* Runs when the header sprite has slid in (HOME_HANDLER_HEADER_SHOWN):

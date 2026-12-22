@@ -2,17 +2,14 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void CopyWholeTilemap(u8 *, int, u8 *), CopyTilemap(u8 *, int, int, u8 *),
-    SetControlVisibility(u8 *, int), PlaceDisplayObject(u8 *, int, int),
-    SetSpriteAnimationIndex(u8 *, int), MoveDisplayObjectTo(u8 *, int, int, int, int),
-    StartMotionDelay(u8 *, u16);
+void CopyWholeTilemap(u8 *, int, u8 *);
 }
 extern "C" {
-extern int gMakerArtItem, gMakerObject;
-int IsObjectSlotUsed(u8 *, int);
-void MoveDisplayObjectToObject(u8 *, u8 *, int, int), LayoutMakerAnimationPreviews(u8 *, int, int),
-    SetMotionReverse(u8 *, int);
+void LayoutMakerAnimationPreviews(u8 *, int, int);
 }
 extern "C" u8 gSaveManagerHigh[];
 

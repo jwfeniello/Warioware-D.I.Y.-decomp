@@ -1,11 +1,12 @@
 #include "generated/member_callback.h"
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned short u16;
 extern "C" {
 extern u8 gTouchInput[];
-u16 *GetTouchPosition(u8 *);
-u16 FX_Atan2Idx(int, int);
-void SetEntryAnimation(void *, int, int), InitTempoTiming(MusicTiming *, int);
 }
 
 /* Press handler of the disc (RECORD_DJ_CB_PRESS_DISC). A touch on its

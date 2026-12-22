@@ -1,8 +1,8 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern JimmyTStep gJimmyTScoreScreenSteps[];
-void PlaySoundIfEnabled(u8 *, int);
 }
 
 /* Hook updateScoreScreen: Jimmy stands in the dark behind the score panel,

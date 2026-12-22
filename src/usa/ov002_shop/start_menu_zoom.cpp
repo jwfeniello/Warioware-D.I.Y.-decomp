@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The main screen's ScreenSettings (wwdiy/scene.h) with the two words that
  * type does not name: 0xA4 and 0xA8, probably the centre of the BG zoom. */
@@ -10,7 +11,6 @@ struct ZoomScreen {
   int centerX, centerY;                  /* 0xA4, 0xA8 */
 };
 extern "C" {
-extern int gShopBooth, gShopOption;
 /* ov002 data: the zoom centres. data_ov002_021ed36c / 021ed37c: x and y
  * of each booth seen from the home view, {20, 236, 19, 236} and
  * {20, 20, 156, 156}; StartMenuZoom_data_021ed2b8 / 021ed2c4: x and y of each

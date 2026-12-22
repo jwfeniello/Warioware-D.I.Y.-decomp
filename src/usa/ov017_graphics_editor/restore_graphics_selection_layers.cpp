@@ -1,12 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern u8 gMessageBank[];
-u8 *GetMessageString(u8 *, int);
-void ShowBarTextThenDefault(GraphicsEditor *, u8 *), PlaySoundEffect(GraphicsSound *, int),
-    CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source),
-    QueueTileLayerUpload(GraphicsTileLayer *), UpdateFrameIndicator(GraphicsEditor *),
+void CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source),
+    QueueTileLayerUpload(GraphicsTileLayer *),
+    UpdateFrameIndicator(GraphicsEditor *),
     UpdateGraphicsMenuObjects(GraphicsEditor *, int);
 }
 

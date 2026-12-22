@@ -4,6 +4,9 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 #define NULL 0
 
 extern MusicCallback gNoCallback; /* empty callback */
@@ -11,12 +14,8 @@ extern s32 gMusicEditPatternIndex;
 extern MusicSong *gMusicEditSong;
 extern void *target_021a2c4c;
 s32 IsEditedPatternLocked(void);
-void SetControlVisibility(void *, s32);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void ShowTimedButtonHint(void *, void *, s32, s32);
 void MI_CpuCopy8(void *, u32, u32);
 void HandleNoteEditorStopButton(void *, void *);
-void SetSoundEditorPanelFlags_021e6f48(void *, s32);
 void LoadUpperScoreBackground(void *);
 void SetPromptMessageAndShow(void *, void *, s16, s32);
 

@@ -1,6 +1,7 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 extern "C" {
 extern int gGraphicsSelectorObject; /* object of the animation selector */
@@ -10,15 +11,20 @@ extern u8 gMessageBank[];
 extern int gScreens[]; /* main screen settings (ScreenSettings in wwdiy/microgame_play.h) */
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
 int IsObjectSlotUsed(u8 *, int), GetMessageString(u8 *, int);
-void ShowAnimationSourcePrompt(GraphicsObjectMenu *), RefreshObjectSlotIcons(GraphicsObjectMenu *),
-    ShowSourceObjectNameLabel(GraphicsObjectMenu *), RefreshObjectAnimationPreviews(GraphicsObjectMenu *),
-    LoadImportObjectScreen(GraphicsObjectMenu *), RefreshSourceObjectButtons(GraphicsObjectMenu *),
-    SlideInImportSourceName(GraphicsObjectMenu *), ArrangeEditorFramePreviews(GraphicsObjectMenu *),
-    JumpObjectMotionToEnd(void *), SetControlVisibility(void *, int), JumpObjectMotionToForwardEnd(void *),
-    JumpObjectMotionToStart(GraphicsWidget *), SetMotionReverse(GraphicsWidget *, int),
+void ShowAnimationSourcePrompt(GraphicsObjectMenu *),
+    RefreshObjectSlotIcons(GraphicsObjectMenu *),
+    ShowSourceObjectNameLabel(GraphicsObjectMenu *),
+    RefreshObjectAnimationPreviews(GraphicsObjectMenu *),
+    LoadImportObjectScreen(GraphicsObjectMenu *),
+    RefreshSourceObjectButtons(GraphicsObjectMenu *),
+    SlideInImportSourceName(GraphicsObjectMenu *),
+    ArrangeEditorFramePreviews(GraphicsObjectMenu *),
+    JumpObjectMotionToEnd(void *), SetControlVisibility(void *, int),
+    JumpObjectMotionToForwardEnd(void *),
+    JumpObjectMotionToStart(GraphicsWidget *),
+    SetMotionReverse(GraphicsWidget *, int),
     MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
-    SetHelpText(void *, int), SetEntryAnimation(GraphicsWidget *, int, int),
-    StartDisplayFade(void *, int, int, int, int);
+    SetHelpText(void *, int);
 }
 
 /* Entries of the callback table. */

@@ -1,21 +1,19 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
-extern u8 gMessageBank[];
 /* SaveManagerHigh.writeRecord (wwdiy/save.h). */
 extern u8 *gSaveWriteRecord;
-/* SaveRecord.brand and playerName: see HandleNameEntrySaveAction. */
-extern u8 gSaveBrand[], gPlayerName[];
 /* gSaveManager.workBuffers[1] and its title (+0x1C). */
-extern u8 gWorkCreation[], target_021b5d40[];
-int GetMessageString(u8 *, int);
+extern u8 target_021b5d40[];
 void SizePromptToText(MakerMatic *, BgLayer *, int, int, int, int, int, int);
 void ShowPromptSingleA(MakerMatic *, SceneCallback, SceneCallback);
 int IsKeyboardTextBlank(Keyboard *);
-void GetKeyboardResult(Keyboard *, u8 *, int), ResetKeyboardResult(Keyboard *),
-    StartMotionDelay(void *, int), SetMotionReverse(void *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), MI_CpuCopy8(u8 *, u8 *, int);
+void GetKeyboardResult(Keyboard *, u8 *, int), ResetKeyboardResult(Keyboard *);
 }
 #define CREATION_TITLE_END 0x34
 #define HEADER_TEXT35 0x35

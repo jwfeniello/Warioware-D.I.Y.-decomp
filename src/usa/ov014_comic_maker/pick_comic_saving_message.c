@@ -1,4 +1,5 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/itcm.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -13,7 +14,6 @@ extern s32 target_021a2cd4;
 #define EDIT_FRAMES_OFFSET 0x18
 /* RuntimeU32Div: the quotient and, in the second register, the remainder. */
 extern u64 target_020b4174_pair();
-s32 NextMicrogameRandomValue();
 
 /* Picks the saving window's message: "Saving comic!", or after
  * COMIC_BREAK_FRAMES of editing a random one of the three break reminders. */

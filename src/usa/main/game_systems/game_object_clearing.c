@@ -1,5 +1,6 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void DeleteObjectArt(u8 *game, int object);
 void InitGameSongPatterns(u8 *game);
@@ -11,8 +12,6 @@ int GetObjectFrameTile(u8 *game, int object, int art, int frame);
 int FirstObjectFrameTile(u8 *game, int object);
 int GetObjectArtFrameCount(u8 *game, int object, int art);
 void CompactObjectArtBlocks(u8 *game);
-void MIi_CpuClearFast(unsigned int value, void *destination, unsigned int size);
-void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
 
 #define GAME_OBJECT(game, object) (&((SavedObject *)((game) + GAME_OBJECT_RECORDS))[object])
 #define GAME_PATTERN(game, pattern) (&((MusicSong *)((game) + GAME_SONG))->patterns[pattern])

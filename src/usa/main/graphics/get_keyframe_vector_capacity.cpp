@@ -1,4 +1,6 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 /* A motion's keyframe vector (WidgetMotion.keyframes and the two counts
  * after it). */
 struct Vector {
@@ -7,8 +9,7 @@ struct Vector {
 };
 extern "C" {
 /* The message printed when the vector would grow too large. */
-extern char str_vector_length_error_020c04f0[];
-void printf(const char *), abort();
+void abort();
 }
 
 /* The MSL vector growth rule for the keyframe vector: the capacity needed

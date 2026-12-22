@@ -1,20 +1,19 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 /* Entry 108 of the callback table: ApplyCanvasToolStep_LineFill. */
 #define CALLBACK_LINE_FILL_STEP 108
 
 extern "C" {
-extern u8 gMessageBank[];
-extern int gGraphicsEditFrame; /* frame being edited */
 extern MemberCallbackRecord gPaintScreenCallbacks[]; /* the callback table */
 int GetCanvasClearColor(GraphicsEditor *);
-u8 *GetMessageString(u8 *, int);
 void SaveCanvasUndoSnapshot(GraphicsEditor *),
     CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source),
-    InitCanvasColorRectangle(GraphicsCanvas *, int, int, int, int, int),
-    ShowBarTextThenDefault(GraphicsEditor *, u8 *);
+    InitCanvasColorRectangle(GraphicsCanvas *, int, int, int, int, int);
 }
 
 /* While a selection is made (tool step 5): puts every frame back as it was

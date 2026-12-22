@@ -1,19 +1,17 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Callbacks are copied as two words. */
 typedef struct { unsigned int word[2]; } CallbackWords;
 #define CLEAR_CALLBACK(callback) (*(CallbackWords *)&(callback) = *(const CallbackWords *)&gNoCallback)
 extern int gNoCallback;
-extern int gKeyboardVtable;        /* CKeyboard's vtable */
-int DestructSprite(void *);
-void *DestructImageBuffer(void *);
-void *ConstructSoundPlayer(void *);
 void *ConstructDisplayContainer(void);
-void *ConstructSpriteB(void *);
-void ConstructImageBuffer(void *);
 void SetControlVisibility(void *, int);
 void ClearKeyboardText(Keyboard *);
-void __cxa_vec_ctor(void *, int count, int size, void *constructor, void *destructor);
 
 /* Builds a keyboard (C++ class CKeyboard): the full layout, no text, the
  * random button hidden, no callbacks. */

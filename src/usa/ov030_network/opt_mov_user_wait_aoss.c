@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/ov030_network.h"
 
 void sceneoptmovfailure_endScene1(void);
 void target_022311b0(void); /* sceneoptmovuser_procInit1, below */
@@ -14,8 +15,6 @@ void DWCUtilPageMulti5_DisableButtons(void);
 int scenesetaossbutton_isFold(void);
 void scenesetaossbutton_procInit1(void);
 void target_02231ad0(void); /* scenesetaossbutton_input, below */
-void scenesetaossbutton_button(void);
-void scenesetaossbutton_endScene(void);
 void target_02231d1c(void); /* scenesetaossbutton_procError1, below */
 void target_02231e94(void); /* DWCUtilPageMulti4_WaitFadeIn, below */
 void target_02231eb8(void); /* scenesetaosscomplete_procScene, below */

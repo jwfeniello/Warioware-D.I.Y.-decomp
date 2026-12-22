@@ -1,7 +1,7 @@
 /* GameSpy sake: freeing records. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-void gsifree(void *);
 
 /* Frees records: first the values that own memory, then each record's field
  * array, then the array of records. */

@@ -1,7 +1,7 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 void ShowHint();
-extern unsigned char gMessageBank[];
-extern int GetMessageString();
 extern int IsStoreClosed();
 extern int HasEnteredChallenge();
 extern int IsChallengeOver();

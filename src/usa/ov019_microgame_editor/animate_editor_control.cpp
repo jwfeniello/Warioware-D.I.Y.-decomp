@@ -1,14 +1,10 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
-void SetControlVisibility(EditorPanel *, int visible);
 void MovePositionIntoMotion(EditorPanel *);
-void ClearMotion(unsigned char *motion);
-/* As StartWidgetMotionDefault (a key frame: at frame `time` the control is
- * at (x, y)) with one more argument. */
-void PushMotionKeyframe(unsigned char *motion, int time, int, int x, int y, int, int);
 }
 /* A callback taken from the table is made a member of the scene control
  * at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */

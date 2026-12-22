@@ -1,6 +1,6 @@
 #include "wwdiy/ashley_stage.h"
+#include "wwdiy/decls/itcm.h"
 
-extern "C" void QueueCanvasToVram(CanvasSurface *, int target, int);
 
 // The film scratches of the intro, on BG1 of both screens: shows the step
 // of `steps` that `ticks` falls in. Unlike the pictures of the session

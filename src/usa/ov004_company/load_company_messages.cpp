@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/ov004_company.h"
 extern "C" {
 extern u8 gMessageBank[];
-extern const u8 gTechniquePageCounts[];     /* hint pages per technique */
 u8 *GetMessageString(u8 *, int);
 }
 

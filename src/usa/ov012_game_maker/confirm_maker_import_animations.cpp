@@ -1,18 +1,16 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gMakerCallbacks[], gNoCallback;
 extern u8 gSaveManagerHigh[], gMakerWorkGame[];
-extern int gMakerObject;
 unsigned short GetFreeObjectTileCount(u8 *game);
 int CountArtBlocks(u8 *game, int object, int animation);
-void PlaySoundEffect(void *sound, int effect),
-    SetLargePromptLayoutMessage(void *scene, int message, void *tiles, int firstTile),
-    ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst),
-    ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int),
-    StartMotionDelay(void *control, int animation),
-    MoveDisplayObjectTo(void *control, int x, int y, int, int),
-    SetMotionReverse(void *control, int active);
+void ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst),
+    ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int);
 }
 
 /* Prompt text: first BG1 character (SetLargePromptLayoutMessage). */

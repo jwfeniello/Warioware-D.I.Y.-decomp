@@ -1,4 +1,6 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wireless.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern SceneCallback gCenterStepShowWiiStockingShelf;
@@ -16,8 +18,6 @@ extern SceneCallback gCenterStepShowConnectMenu_2;
 #define kShowConnectMenu_2 gCenterStepShowConnectMenu_2  /* 021e4690 */
  OpenWiiShipShelf();
  WaitForWiiProduct();
-extern int gMpMgr;
-int IsMpSessionOff();
 
 /* Page changes of the exchange with a Wii, behind a dark screen. */
 

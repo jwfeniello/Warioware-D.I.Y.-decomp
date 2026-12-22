@@ -1,10 +1,10 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int);
 void ShowPromptChoice2(MakerMatic *, int, SceneCallback, SceneCallback,
                                      SceneCallback, SceneCallback, SceneCallback);
 void SizePromptToText(MakerMatic *, BgLayer *, int, int, int, int, int, int);

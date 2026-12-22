@@ -1,24 +1,18 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_script.h"
+#include "wwdiy/decls/main_system.h"
 
-/* Declared without prototypes: with them the compiler orders the address
- * loads differently. */
-void ConstructTask();
-void ConstructTilemap();
-void ConstructDisplayContainerB();
-int ConstructSpriteB();
 void ConstructDisplayFade();
 void ConstructSceneBase();
 void ConstructSavingWindow();
 void ConstructMask();
 void ConstructEventProc();
-void __cxa_vec_ctor();
 int ConstructEventObject();       /* CEventObj's constructor */
 extern int target_020c295c;        /* the vtables of CEvent's base classes */
-extern int vtable_CEvent_020c2afc;        /* CEvent's vtables: the scene, */
-extern int vtable_CEvent;        /* its control (base class at 0x38) */
-extern int vtable_CEvent_020c2bcc;        /* and its virtual base Task */
-void DestructSprite();
-void DestructEventObject();
 
 /* Builds the tutorial stage (C++ class CEvent, SCENE_MODE_TUTORIAL). */
 EventScene *ConstructEventScene(EventScene *scene) {

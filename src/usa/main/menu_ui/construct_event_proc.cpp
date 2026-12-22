@@ -1,15 +1,17 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 /* Bits of EventProc.flags (as EventProcBits) and of a slot's flags. */
 struct TextFlags {
   u8 a : 1, b : 1, c : 1, d : 1, e : 1, reserved : 3;
 };
-extern "C" void ConstructImageBuffer(CanvasSurface *), ConstructSoundPlayer(u8 *);
 extern "C" {
 /* CEventProc's vtable. */
 extern u8 gEventProcVtable[];
 extern SceneCallback gNoCallback;
-void ConstructDisplayContainer(EventProc *), ConstructSavingWindow(MenuPromptSprite *);
+void ConstructSavingWindow(MenuPromptSprite *);
 }
 
 /* Constructs the event processor (CEventProc): a 128 x 96 list at

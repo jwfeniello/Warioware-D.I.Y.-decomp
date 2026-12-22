@@ -1,7 +1,7 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 void ConstructDisplayObject();
-void SetControlVisibility();
 extern int gDisplayFadeVtable;                /* CDisplayObjectFade's vtable */
 
 #define DEFAULT_FADE_FRAMES 16

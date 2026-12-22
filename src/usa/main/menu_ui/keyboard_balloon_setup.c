@@ -1,14 +1,13 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
-extern int gKeyboardVtable;                /* vtable of Keyboard */
 
-void DestructDisplayContainerBase(SceneList *list);
-void DestructSoundPlayer(void *sound);
-void DestructSprite(MenuSprite *sprite);
-void DestructImageBuffer(CanvasSurface *surface);
 void ReleaseKeyboardSprites(Keyboard *keyboard);
 void SetUpTutorialBalloon(void *balloon, int cells, int animations, int firstTile);
-void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)());
 
 /* CKeyboard's destructor: frees what LoadKeyboard loaded, then destroys the
  * members, last to first. */

@@ -1,4 +1,5 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gNoCallback;
 extern int gCenterFriendRow, gCenterFriendPage;
@@ -8,7 +9,6 @@ int GetMessageString(void *, int);
 void SetMessageArg(void *, int, void *), ExpandTextMarkers(void *, int),
     HighlightControl(CenterScene *, void *, int pressed, int),
     SelectControl(CenterScene *, void *, SceneCallback),
-    ShowWindowText(CenterScene *, int text, void *window, void *frame),
     ShowPromptSingleA(CenterScene *, SceneCallback, SceneCallback);
 }
 

@@ -1,12 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 extern int target_022010b8[]; /* timer units per frame for each animation speed */
-/* The frame count and the speed of animation (object, animation). */
-int GetObjectArtFrameCount(u8 *, int, int), GetObjectArtRate(u8 *, int, int);
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(u8 *, short);
 }
 
 /* Icons of previewFrameNumbers[i]. */

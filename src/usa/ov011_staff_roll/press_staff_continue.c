@@ -1,7 +1,7 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void StartMotionDelay(void *, unsigned short);
-void ShowButtonStateAndPlaySound(StaffRoll *, MenuSprite *, unsigned char, int, int);
 
 /* STAFF_STEP_PRESS_CONTINUE, the pause menu's continue button: once,
  * locks input, plays the press animation and sound, locks the scene's

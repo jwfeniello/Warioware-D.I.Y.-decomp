@@ -1,9 +1,10 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 /* data_020ca010, probably the sound manager. */
 extern u8 gSound[];
-void SetEntryAnimation(void *, int, int), StopStreamEffect(u8 *),
-    SetStreamEffect(u8 *, int);
+void SetStreamEffect(u8 *, int);
 }
 
 /* Press handler of the four effect buttons: selects the button pressed

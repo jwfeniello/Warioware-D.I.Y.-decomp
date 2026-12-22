@@ -1,9 +1,8 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(void *, int);
-void StopSoundPlayer(void *, int);
 void SwapEditorCoordinates(short *, short *);
 void StartEditorObjectMotionPreview(MicrogameEditor *);
 

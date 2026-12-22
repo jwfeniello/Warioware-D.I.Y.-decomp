@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 extern u8 gRandom[]; /* random number state */
-unsigned NextMicrogameRandomValue(void *);
 }
 
 /* Returns a random chord of the style's seven whose bit is in `allowed`

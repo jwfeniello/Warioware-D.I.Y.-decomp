@@ -1,7 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
-s8 DWCi_AC_GetStealthChannel(u8);
-u8 DWCi_AC_MakeSearchList(s32);
 u8 SearchAround2ndLap(AcSearchWork *);
 
 /* Begins the search for hidden access points if there are any; else the

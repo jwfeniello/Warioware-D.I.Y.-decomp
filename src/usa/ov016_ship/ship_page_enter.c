@@ -1,9 +1,7 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gNoCallback;
-unsigned int JumpObjectMotionToEnd(ShipSprite *);
-void SetControlVisibility(ShipSprite *, int);
-void SetMotionReverse(ShipSprite *, int);
 void OpenShipPackagePage(ShipScreen *);
 void OpenShipLogoPage(ShipScreen *);
 void OpenShipLockPage(ShipScreen *);

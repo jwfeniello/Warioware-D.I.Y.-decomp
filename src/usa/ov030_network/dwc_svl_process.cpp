@@ -1,11 +1,11 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern "C" {
 extern SvlWork *gSvlWork;
-int OS_IsThreadTerminated(u8 *);
 int DWCi_Svl_ParseHttp();
 void DWC_Http_Destroy(HttpWork *);
-void DWCi_SetError(int, int);
 }
 
 /* The state of the token request, SVL_STATE_*; reads the answer when the

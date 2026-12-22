@@ -4,6 +4,9 @@ typedef short s16;
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 
 extern "C" {
 /* The SDK's sine/cosine table (probably FX_SinCosTable_): 4096 pairs of
@@ -11,9 +14,6 @@ extern "C" {
 extern const s16 target_020ba9c0[];
 extern s32 gPreviewMoveSteps[];  /* preview step per chosenSpeed, 20.12 */
 void ClampInt_021ea514(s32 *p, s32 lo, s32 hi);
-void SetMotionOffset(EditorSprite *p, s16 x, s16 y);
-u32 ReadRuleBits(u8 *p, int a, int b);
-int ClampRuleValue(u32 v, int a, int b);
 /* probably UpdateMicrogameObjectMotion (steers the object by its motion) */
 void target_01ffc2e4(MicrogameRuntime *p, s32 v);
 void ApplyMicrogameObjectVelocity(MicrogameRuntime *p, s32 v);

@@ -1,16 +1,17 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
-extern u8 gMessageBank[];
 extern int target_021a2be4; /* pattern to copy a track from, or -1 */
 extern MemberCallbackRecord gNoteEditorCallbacks[], gNoCallback;
 void InitNoteEditorScene(NoteEditor *),
     SizePromptToText(NoteEditor *, MusicImage *, int, int, int, int, int, int),
     ShowPromptSingleA(NoteEditor *, MemberCallbackRecord, MemberCallbackRecord),
-    SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int), SetControlVisibility(MusicWidget *, int),
-    PlaySoundEffect(MusicSound *, int), MarkNoteEditorEdited(NoteEditor *);
-int GetMessageString(u8 *, int);
+    MarkNoteEditorEdited(NoteEditor *);
 }
 
 /* Calls InitNoteEditorScene, then, if a pattern to copy a track from is set

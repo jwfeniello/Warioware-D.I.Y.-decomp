@@ -1,4 +1,6 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The scene's control (the base class at +0x38); slot 9 is
  * UpdateWidgetAndChildren in ov020's vtable. */
@@ -14,10 +16,6 @@ struct SceneControl {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" int FreeHeapLocked(...);
-extern "C" int OS_JoinThread(...);
-extern "C" int OS_IsThreadTerminated(...);
-extern "C" int OS_WakeupThreadDirect(...);
 
 /* Frees `buffer` if it is set and clears it. */
 #define FREE_BUFFER(buffer) \

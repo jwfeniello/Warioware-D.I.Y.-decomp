@@ -1,5 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 str_Menu_Factory_ov004[];   /* "Menu/Factory" */
 extern u8 str_FactB_NCLR_ov004[];   /* "FactB.NCLR" */
@@ -7,14 +12,10 @@ extern u8 str_FactBB_NCGR_P_ov004[];   /* "FactBB.NCGR.P" */
 extern u8 str_FactBrd_NSCR_ov004[];   /* "FactBrd.NSCR", the brand screen's background */
 extern SceneCallback gCompanyCallbacks[];
 extern SceneCallback gNoCallback;
-void PickRandomMessageFromBank55(), SetRomDirectory(u8 *),
-    LoadPaletteFileForTarget(PaletteBuffer *, int, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    LoadScreenTilemap(BgLayer *, u8 *, int, int), SetWidgetListVisibility(SceneList *, int),
-    MIi_CpuClearFast(int, u8 *, int), LoadKeyboard(Keyboard *, int, int, int, int),
-    ShowKeyboardRandomButton(Keyboard *, int), SetSpriteAnimationIndex(u8 *, int),
-    SetControlVisibility(void *, int), SetKeyboardPage(Keyboard *, int),
-    ResetKeyboardResult(Keyboard *), SetKeyboardText(Keyboard *, u8 *),
-    StartDisplayFade(SceneFade *, int, int, int, int);
+void SetRomDirectory(u8 *), LoadScreenTilemap(BgLayer *, u8 *, int, int),
+    LoadKeyboard(Keyboard *, int, int, int, int),
+    ShowKeyboardRandomButton(Keyboard *, int), SetKeyboardPage(Keyboard *, int),
+    ResetKeyboardResult(Keyboard *), SetKeyboardText(Keyboard *, u8 *);
 }
 
 /* The scene seen as its control (SceneBase.control at 0x38): the

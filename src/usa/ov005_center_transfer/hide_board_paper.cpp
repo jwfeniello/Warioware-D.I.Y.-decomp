@@ -1,7 +1,7 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" int SetControlVisibility(...);
 
 /* Takes a paper off the board: hides the list and drops its step and the
  * callback at 0xAC, which scroll the board's screens with it. */

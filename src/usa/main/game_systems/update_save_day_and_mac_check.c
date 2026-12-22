@@ -1,7 +1,7 @@
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 int SaveMatchesMacAddress();
-unsigned int GetCurrentDayNumber();
 
 /* Resets what the save manager remembers outside the record: nothing to
  * write, no creation selected, and whether the clock of the DS went back

@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MusicSong *gMusicSong;
 extern const ArrangementLayout gArrangementLayout[];
 int IsArrangementHighlighting(ArrangementScene *), IsArrangementModeAtMost2(ArrangementScene *);
 short GetArrangementBarY(ArrangementScene *, int);
-void SetControlVisibility(void *, int),
-    PlaceArrangementBar(ArrangementScene *, int, short, short);
+void PlaceArrangementBar(ArrangementScene *, int, short, short);
 }
 
 /* Hides songSettingsList, listA834 and (outside modes 0-2) the time digits in

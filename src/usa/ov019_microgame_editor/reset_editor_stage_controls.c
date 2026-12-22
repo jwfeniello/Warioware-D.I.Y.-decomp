@@ -2,8 +2,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern void SetMotionReverse();
 extern void LoadEditorBufferedTilemap();
 
 /* Deactivates sceneControlC84, clears CONTROL_ENABLED on toolbar controls

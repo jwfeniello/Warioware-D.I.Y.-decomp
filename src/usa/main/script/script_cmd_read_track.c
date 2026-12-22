@@ -1,6 +1,6 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_data.h"
 
-extern int gMusicEditTrack;        /* the track being edited, 0-3, 4 rhythm */
 extern EventScriptState gTutorialScript;
 extern unsigned int gScriptOperands;
 unsigned char ReadScriptU8(EventProc *, unsigned char *, unsigned int *);

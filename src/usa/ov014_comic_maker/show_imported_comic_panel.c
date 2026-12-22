@@ -1,13 +1,13 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef int s32;
 typedef unsigned char u8;
 
 /* A callback as two words: the function and the adjustment. */
 typedef struct Callback { s32 function, adjust; } Callback;
-extern s32 gComicSelectedPanel;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-extern void SetControlVisibility(void *, s32);
-extern void StartDisplayFade(SceneFade *, s32, s32, s32, u8);
 extern void ShowComicHomeTab(ComicHome *);
 extern void ChooseComicPanel(ComicHome *, s32);
 extern void DrawComicTitle(ComicHome *);

@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 /* The fields of the optionButtons layout table (EditorButtonLayout at
  * data_0220d0f0, 0x40 bytes an entry), declared one symbol per field as
@@ -9,8 +10,7 @@ extern u8 target_0220d0f6[], target_0220d0f7[];
 extern short target_0220d0f2[], target_0220d0f4[];
 extern u8 gBgLayers[];  /* probably a main-screen tile layer */
 int GetTilemapCell(u8 *, int, int);
-void FillTileRect_02008ec0(u8 *, int, int, int, int, int),
-    CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int);
+void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int);
 }
 
 /* Covers the tiles under option button i (its layout rectangle, in whole

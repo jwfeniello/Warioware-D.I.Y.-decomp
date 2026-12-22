@@ -1,8 +1,8 @@
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* empty callback */
-void SetSpriteAnimationIndex(u8 *, int);
 }
 
 /* Enables or disables the two buttons widgetsA90C[0] and [1]: enabled

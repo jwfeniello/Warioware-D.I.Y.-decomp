@@ -3,18 +3,17 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
-void InitCanvasSurface(GraphicsSurface *, u32, u32);
 void FillCanvas(GraphicsSurface *, s32);
 void WritePackedTileRegion(GraphicsSurface *, s32);
-void SetSpriteAnimationIndex(void *, s32);
-void SetControlVisibility(void *, s32);
-void PlaceDisplayObject(GraphicsWidget *, s16, s16);
 void SetSlideOutRight(GraphicsWidget *, s32);
-void SetTileLayer(GraphicsTileLayer *, GraphicsCanvas *, s32, s32);
 void UploadTileLayer(GraphicsTileLayer *);
 void InitObjectFrameCanvas(GraphicsSurface *, s32);
-void WrapValueToRange(s32 *, s32, s32);
 void RefreshEditorControls();
 void PlaceColorMark(GraphicsEditor *);
 void PlaceStampMark(GraphicsEditor *);
@@ -22,9 +21,7 @@ void PlaceGlyphMark(GraphicsEditor *);
 extern GraphicsAppState gSaveManagerHigh;
 extern u8 PositionScrollWidget_021f34d0_data_02204784[]; /* layout table; s16 x, y of buttons[25] at 0x42 */
 extern s32 gGraphicsEditObject; /* object being edited */
-extern s32 gGraphicsEditFrame; /* frame being edited */
 extern s32 gGraphicsEditAnimation; /* animation being edited */
-extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count of an animation */
 s32 GetGraphicsEditTargetData(GraphicsEditor *, s32, s32);
 

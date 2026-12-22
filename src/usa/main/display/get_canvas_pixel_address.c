@@ -1,6 +1,6 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_display.h"
 
-unsigned char *Get8bppTiledPixelAddress(unsigned char *pixels, int x, int y, int widthTiles);
 
 /* The address of the byte holding pixel (x, y) of a surface, which must be
  * inside it. 4-bit surfaces are computed here: 32 bytes a tile, 4 a row,

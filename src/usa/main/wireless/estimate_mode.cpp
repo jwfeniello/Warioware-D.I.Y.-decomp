@@ -21,9 +21,8 @@ struct PitchSmoother {
 #define MAX_SAMPLES 32
 #define MAX_PITCH 0x100
 
-extern "C" u8 *GetRingBufferEntry(PitchRing *ring, u32 back);
-extern "C" int abs(int v);
-extern "C" int FX_Div(int a, int b);
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wireless.h"
 
 /* Returns the most frequent of the last `n` raw pitch values (0 = no pitch),
  * or 0 when there are fewer than n values, at most 4 nonzero ones, or 3 or

@@ -2,11 +2,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */
 s32 GetObjectArtName(unsigned char *game, s32 object, s32 animation);
-void SetMotionReverse(void *, s32);
 void DrawSpriteText_020376c4(void *, void *, s32);
 
 /* Draws the name of the animation chosen in the frame picker and sets the

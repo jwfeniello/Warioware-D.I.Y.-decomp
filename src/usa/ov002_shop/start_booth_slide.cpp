@@ -19,7 +19,7 @@ struct MainScreenAffine {
  * compiles differently, so the main screen is declared with this view. */
 extern "C" {
 extern MainScreenAffine gScreens;
-short GetDisplayObjectX(u8 *), GetDisplayObjectY(u8 *);
+#include "wwdiy/decls/main_graphics.h"
 }
 
 /* Callback of a booth's arrows (step 13): turns on main BG2 and BG3, sets

@@ -1,7 +1,8 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
-int SendCardCommand8B(int), WaitCardReady(int);
+int SendCardCommand8B(int);
 }
 
 /* Ends the open read of the save chip, if there is one (card command 0x8B)

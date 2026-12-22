@@ -1,11 +1,10 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern unsigned char gSound[];
-void NNS_SndPlayerStopSeqByPlayerNo(int player, int fadeFrames);
 void target_021e0fd8(RecordDj *);
-void StopStreamEffect(void *player);
-void ReturnToPreviousScene(void *manager);
 }
 
 #define FIRST_TRACK_PLAYER 11  /* sequence player of the record's track 0 */

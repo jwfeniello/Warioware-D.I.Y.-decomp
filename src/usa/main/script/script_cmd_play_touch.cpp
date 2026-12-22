@@ -1,4 +1,5 @@
 #include "wwdiy/script_commands.h"
+#include "wwdiy/decls/main_system.h"
 
 /* A pen recording of the tutorials (a .TP file of TouchPoints). */
 struct TouchRecording {
@@ -10,11 +11,9 @@ extern "C" {
 extern TouchRecording gTouchRecordings[TOUCH_RECORDINGS];
 extern const char gTouchRecordingDirectory[]; /* "Menu/EP" */
 void SetRomDirectory(const char *directory);
-void *ReadFileIntoBuffer(const char *file, void *data, unsigned *length);
 void StartTouchPlayback(TouchInput *, void *samples, unsigned count, int samplesPerFrame, int dx, int dy);
 void StopTouchPlayback(TouchInput *);
 void MoveHandToNextTouch(EventProc *);
-void FreeHeapLocked(void *);
 }
 
 /* SCRIPT_OP_PLAY_TOUCH: plays one of the 71 pen recordings (gTouchRecordings) as

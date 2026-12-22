@@ -1,10 +1,9 @@
 /* GameSpy common: the XML reader. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 void ArrayFree(GSArray *array);
 GSArray *ArrayNew(int elementSize, int count, void (*freeElement)(void *));
-void *gsimalloc(unsigned int size);
-void gsifree(void *memory);
 void gsXmlMoveToStart(GSXmlReader *reader);
 void gsiXmlUtilElementFree(void *element);
 void gsiXmlUtilAttributeFree(void *attribute);

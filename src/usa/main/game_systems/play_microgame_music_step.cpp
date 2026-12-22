@@ -1,5 +1,7 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
 // data_0219f010: byte 0xd0 is set while sound is on (PlaySoundIfEnabled).
 extern u8 target_0219f010[];
@@ -10,14 +12,7 @@ extern signed char gMusicPanLevels[];
 // The note of a melodic track and the drum of a rhythm row at a step of
 // pattern 0 of the game's song (MUSIC_NO_NOTE for none), and the track's
 // volume index, pan index and instrument (track 4: the drum kit).
-int GetGameSongNote(u8 *game, int track, int step),
-    GetGameSongDrum(u8 *game, int row, int step),
-    GetGameSongInstrument(u8 *game, int track), GetGameSongVolume(u8 *game, int track);
-u8 GetGameSongPan(u8 *game, int track);
-// (handle, player, bank, priority, sequence archive, index in the archive)
-void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
-    NNS_SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
-    NNS_SndPlayerSetTrackPitch(u8 *, int, int);
+int GetGameSongNote(u8 *game, int track, int step), GetGameSongDrum(u8 *game, int row, int step);
 }
 
 #define SOUND_ON 0xd0

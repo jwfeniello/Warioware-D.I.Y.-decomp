@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern u32 gTestAccessPointConfig[3];
-void MIi_CpuCopy32(const void *source, void *target, int size);
 int DWC_AC_Create(void *config);
 void DWCi_AC_InsertApInfo(int connection, DwcUtilSettingsEdit *settings);   /* gives the connection these settings */
 void scenesettest_taskAc();

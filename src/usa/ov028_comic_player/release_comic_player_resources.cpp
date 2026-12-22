@@ -1,4 +1,6 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The scene control's virtual functions; slot 9 releases its children. */
 struct SceneControlMethods {
@@ -13,9 +15,6 @@ struct SceneControlMethods {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void ReleaseImageBuffer(...);
-extern "C" void FreeHeapLocked(...);
-extern "C" void FreePalette(...);
 extern "C" void ReleaseTilemapCells(...);
 extern "C" void DestroySceneWidgetResources(...);
 

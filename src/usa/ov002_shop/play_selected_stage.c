@@ -1,10 +1,10 @@
 typedef int s32;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 s32 ShowButtonStateAndPlaySound();
 s32 StartClosingFade();
 extern SceneCallback gShopSteps[];
-extern s32 gShopSlot;
 
 /* Press callback of the stage view's play button (step 31): when gShopSlot
  * is a stage (0-21), presses the button and starts the closing transition

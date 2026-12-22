@@ -25,10 +25,10 @@ struct Message {
     u8 buffer[0x44];
 };
 
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 extern "C" {
-extern u8 gMessageBank[];
 extern u8 gSaveManagerHigh[];
-extern u8 gEditorSpaceText[];  /* the string " " */
 extern u8 target_021a0a50[];  /* probably a font (MeasureTextLine) */
 void HandleTextColorTag(void);
 void MemClear(void *buf, s32 size);

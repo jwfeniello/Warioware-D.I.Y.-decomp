@@ -1,8 +1,8 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern CenterWork *gCenterWork;
 int GetStoreCellGame(CenterScene *, int), IsStoreGameOwned(CenterScene *, int);
-void SetFooterButton(CenterScene *, int button, int enabled, int atOnce);
 }
 
 /* Turns the buttons of the store's shelves on or off around a window:

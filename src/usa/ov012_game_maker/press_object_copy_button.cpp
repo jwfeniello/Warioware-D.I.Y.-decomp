@@ -1,20 +1,18 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern MemberCallbackRecord gMakerCallbacks[], gNoCallback;
-extern u8 *MAKER_GAME_SYMBOL, gSaveManagerHigh[], gWorkCreation[],
-    gMessageBank[];
-extern int gMakerArtItem, gMakerObject;
+extern u8 *MAKER_GAME_SYMBOL, gSaveManagerHigh[];
 unsigned short CountObjectArtBlocks(u8 *, int), GetFreeObjectTileCount(u8 *);
-int CountArtBlocks(u8 *, int, int), GetMessageString(u8 *, int),
-    HasExtendedRuleTime(u8 *);
-void PlaySoundEffect(u8 *, int), SetLargePromptLayoutMessage(u8 *, int, u8 *, int),
-    ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
-    ShowButtonStateAndPlaySound(u8 *, int, int, int, int), StartMotionDelay(u8 *, int),
-    DrawPromptTextLayer(u8 *, u8 *, int), SetControlVisibility(u8 *, int),
-    MoveDisplayObjectTo(u8 *, int, int, int, int), SetMotionReverse(u8 *, int),
-    RestoreMakerPanels(u8 *), FillTilemapRange(u8 *, int),
+int CountArtBlocks(u8 *, int, int), HasExtendedRuleTime(u8 *);
+void ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord),
+    ShowButtonStateAndPlaySound(u8 *, int, int, int, int),
+    RestoreMakerPanels(u8 *),
     SizePromptToText(u8 *, u8 *, int, int, int, int, int, int);
 }
 

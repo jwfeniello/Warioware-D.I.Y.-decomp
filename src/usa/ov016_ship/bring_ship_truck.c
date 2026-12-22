@@ -1,9 +1,8 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gNoCallback;
 extern SceneCallback gShipCallbacks[];
-void SetControlVisibility(void *, int);
-void StartMotionDelay(ShipSprite *, unsigned short);
 
 /* SHIP_CB_TRUCK_ARRIVE, the `done` of the conveyor pair after the save
  * ended: hides the dropped package and the conveyor, shows truck[0] for 30

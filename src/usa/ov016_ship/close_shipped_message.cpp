@@ -1,10 +1,10 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
 extern unsigned char gSound[];  /* the menu music (StopMusic) */
-void StopMusic(unsigned char *, int);
-void StartDisplayFade(SceneFade *, int, int, int, int);
-void CancelPromptWindow(ShipScreen *);
 }
 
 /* SHIP_CB_MESSAGE_DONE, the timer's `done` after the shipped message:

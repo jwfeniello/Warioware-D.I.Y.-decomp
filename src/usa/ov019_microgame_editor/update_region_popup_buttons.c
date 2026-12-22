@@ -3,8 +3,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetMotionReverse(void *control, s32 active);
 
 /* Picks which toolbar buttons the area popup shows: deactivates controls
  * 9-14, then, when sceneControlC84 is not active and the area's top +

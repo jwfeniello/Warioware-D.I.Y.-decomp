@@ -1,9 +1,9 @@
 #include "wwdiy/company.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_system.h"
 
 extern SaveManager gSaveManager;
-void ReleaseImageBuffer(CanvasSurface *image);
-void FreeHeapLocked(void *block);
 int GetTechniqueStatus(SaveManager *save, int kind, int technique);
 
 /* Frees the label canvases and their font file. */

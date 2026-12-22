@@ -1,11 +1,11 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 gSound[];   /* probably the menu music player */
 extern u8 target_0219f010[];
 extern SceneCallback gRecordHomeHandlers[];
-void StopMusic(u8 *, int);
-void StartDisplayFade(void *, int, int, int, int);
 }
 
 /* The third menu button: fades the music and the screen out, then calls

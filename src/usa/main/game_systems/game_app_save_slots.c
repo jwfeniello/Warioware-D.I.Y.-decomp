@@ -1,11 +1,10 @@
 #include "wwdiy/save.h"
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
-extern void *const gGameAppConstructionVtables[];      /* the vtables CGameApp's base class is destroyed with */
 extern void *const gBootSceneBaseVtables[];      /* the same for CBoot */
 
-void DestructCompositeInPlace(void *object, void *const *baseVtables);
-void OperatorDelete_02002878(void *object);
 void InitializeSaveData(SaveRecord *save);
 
 /* CGameApp's vtable slots 5 (the frame's work) and 9 (the draw): the app does

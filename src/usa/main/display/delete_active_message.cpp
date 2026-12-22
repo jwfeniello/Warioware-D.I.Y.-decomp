@@ -1,7 +1,7 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
-extern "C" void DestructDisplayContainerBase(DisplayContainer *container);
-extern "C" void OperatorDelete_02002878(void *object);
 
 /* CActiveMessage's vtable (gActiveMessageVtable). */
 #define gActiveMessageVtable target_020c07b4

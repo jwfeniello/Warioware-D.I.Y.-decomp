@@ -1,4 +1,6 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 
@@ -6,9 +8,7 @@ typedef void (Receiver::*Callback)(void *);
 #define gDisplayObjectTypeInfo gTypeInfoCDisplayObject
 #define gDisplayButtonTypeInfo typeinfo_CDisplayButton
 extern "C" unsigned char gDisplayObjectTypeInfo[], gDisplayButtonTypeInfo[];
-extern "C" void *__dynamic_cast(void *object, void *fromType, void *toType, int flags);
 extern "C" void *GetDisplayChild(void *group, unsigned index);
-extern "C" void SelectRadioButton(void *group, short index);
 
 #define BUTTON(object) __dynamic_cast(object, gDisplayObjectTypeInfo, gDisplayButtonTypeInfo, -1)
 

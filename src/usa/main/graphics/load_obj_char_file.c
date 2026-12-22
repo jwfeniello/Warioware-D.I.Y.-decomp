@@ -1,13 +1,12 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 
-void FreeHeapLocked();
 void NNS_G2dGetUnpackedCharacterData();
 void NNS_G2dInitImageProxy();
 void NNS_G2dLoadImage1DMapping();
-void MI_UncompressLZ8();
 u32 *LoadFile();
-u32 *AllocWithFlags();
 
 /* Loads an NCGR file (LZ-compressed when `compressed` is set) and sends
  * its characters to byte `offset` of OBJ VRAM of each engine in `target`

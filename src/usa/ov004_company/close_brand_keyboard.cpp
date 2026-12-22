@@ -1,5 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov004_company.h"
 /* The scene's member functions run on its control (SceneBase.control at
  * 0x38). The callback table holds them as members of the scene; a
  * static_cast to a member of the control base lowers the adjustment by
@@ -17,16 +22,10 @@ typedef void (Parent::*Callback)();
 #define CALLBACK(index) static_cast<Callback>(gCompanyCallbacks[index])
 extern "C" {
 extern Action gCompanyCallbacks[];
-extern u8 gCompanyLessonKind;
 extern u8 str_Menu_Company[];   /* "Menu/Company" */
-extern u8 str_CompanyBTutB_NCLR[];   /* "CompanyBTutB.NCLR" */
-extern u8 str_CompanyBTutB_NCGR_P[];   /* "CompanyBTutB.NCGR.P" */
 void SetRomDirectory(u8 *), ReleaseKeyboardSprites(Keyboard *),
-    LoadPaletteFile(PaletteBuffer *, u8 *, int), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    CopyWholeTilemap(BgLayer *, int, CompanyTilemap *), SetWidgetListVisibility(SceneList *, int),
-    SetControlVisibility(CompanySprite *, int), SetUpClassRoomKinds(CompanyScene *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int);
-int GetPaletteIndexForTarget(int);
+    CopyWholeTilemap(BgLayer *, int, CompanyTilemap *),
+    SetUpClassRoomKinds(CompanyScene *, int);
 }
 
 #define TARGET_MAIN_BG (GRAPHICS_MAIN_ENGINE | GRAPHICS_BG)

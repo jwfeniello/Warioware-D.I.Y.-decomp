@@ -1,19 +1,21 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
-extern u8 gMessageBank[];
 extern u8 target_02208450[], target_022082b0[];     /* a number format and "" */
-int GetMessageString(u8 *, int);
-int GetTransferHolder(), Transfer_GetErrorCode(int worker), /* statusErrorCode */
-    Transfer_GetErrorState(int worker),                                /* statusErrorState */
-    Transfer_GetErrorClass(int worker), IsFatalWifiError(int);     /* statusErrorClass */
-void SetCenterStep(CenterScene *, int, SceneCallback), InitTextStringBuffer(MenuTextBuffer *),
-    FreeTextStringBuffer(MenuTextBuffer *), SetMessageArg(MenuTextBuffer *, int, const u8 *),
-    ExpandTextMarkers(MenuTextBuffer *, int), snprintf(u8 *, int, u8 *, ...),
-    StopDelivery(CenterScene *), ClearWifiErrors(CenterScene *), StopSoundEffect(u8 *, int),
-    ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *),
-    ShowPromptPlain(CenterScene *, MenuWidget *, SceneCallback), ShowPromptSingleA(CenterScene *, SceneCallback onOk, SceneCallback);
+int Transfer_GetErrorCode(int worker), Transfer_GetErrorClass(int worker);     /* statusErrorClass */
+void InitTextStringBuffer(MenuTextBuffer *),
+    FreeTextStringBuffer(MenuTextBuffer *),
+    SetMessageArg(MenuTextBuffer *, int, const u8 *),
+    snprintf(u8 *, int, u8 *, ...), StopDelivery(CenterScene *),
+    ClearWifiErrors(CenterScene *),
+    ShowPromptPlain(CenterScene *, MenuWidget *, SceneCallback),
+    ShowPromptSingleA(CenterScene *, SceneCallback onOk, SceneCallback);
 }
 
 /* Shows the error of Nintendo WFC: the message of its class ("Unable to

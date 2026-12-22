@@ -1,15 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
 /* data_0219f010: a main-binary global of unknown layout; byte 0xD0 gates
  * the preview music (probably sound output enabled). */
 extern u8 target_0219f010[];
-extern u8 gSaveManager[], gShopRecordSong[], gShopGameSong[];
-extern int gShopKind;
-int IsCreationHeaderValid(u8 *);
-void InitTempoTiming(ShopMusicTiming *, int), SeekTempoTiming(ShopMusicTiming *, int),
+void SeekTempoTiming(ShopMusicTiming *, int),
     PlayPreviewNote(ShopScene *, u8 *, u8 *, int, int, int),
     PlayPreviewDrum(ShopScene *, u8 *, u8 *, int, int);
 }

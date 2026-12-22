@@ -1,7 +1,5 @@
 #include "wwdiy/center_exchange.h"
-extern "C" {
-void StartDisplayFade(SceneFade *, int mode, int frames, int, int);
-}
+#include "wwdiy/decls/main_display.h"
 
 /* Fades in the screens that were faded out, with the controls unlocked; `done`
  * runs at the end. */

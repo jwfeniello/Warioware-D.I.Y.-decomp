@@ -1,11 +1,11 @@
 #include "generated/message_command.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 int ReadMessageGlyph(const char *, char *, u8 *, MessageCommand *, TagCallback);
 void ParseMessage(unsigned short, TagCallbackInfo *);
 extern u8 gFont[];
-int MeasureTextLine(const void *, int, const char *, const char **);
 }
 
 /* The number of non-empty lines of a message up to its end, a clear

@@ -1,18 +1,18 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int _s32_div_f(int num, int den);
 void SetControlVisibility(StageSprite *, int);
 void SetSpriteAnimationIndex(SpriteImage *, int);
-void QueueCanvasToVram(CanvasSurface *, int, int);
 void CopyWholeTilemap(BgLayer *, int, Tilemap *);
 void CopyTilemapRectangle(BgLayer *, int, int, int, int, Tilemap *, int, int);
-void PlaySoundIfEnabled(u8 *, int);
 void MonaStage_ShowCorridor(MonaStage *);
 void MonaStage_WalkToTemple(MonaStage *, StageSprite *, int);
 void MonaStage_SetDarkness(MonaStage *, int);
 void MonaStage_OpenLight(MonaStage *, int);
-int FX_Inv(int);
 extern int gMonaFilmStepEnds[];
 extern short FX_SinCosTable_[];            /* sine, cosine; 4096 angles */
 }

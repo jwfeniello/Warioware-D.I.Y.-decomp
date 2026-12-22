@@ -1,10 +1,8 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern int gShipKind;
 int GetShipLogoAnimation(ShipScreen *);
-unsigned int JumpObjectMotionToEnd(ShipSprite *);
-void SetControlVisibility(ShipSprite *, int);
-void MoveDisplayObjectToObject(ShipSprite *, ShipSprite *, unsigned short, int);
 
 /* Selects logo style `style` (0-8; out of range hides the cursor): moves
  * the logo cursor to its button (jumping there when it was hidden) and

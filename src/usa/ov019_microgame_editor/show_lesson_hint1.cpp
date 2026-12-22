@@ -1,11 +1,12 @@
 
 #include "generated/ov019_editor_panel.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 void ShowButtonStateAndPlaySound(u8 *, int, int, int, int),
     SizePromptToText(u8 *, u8 *, int, int, int, int, int, int),
     ShowPromptSingleA(u8 *, MemberCallbackRecord, MemberCallbackRecord);
-int GetMessageString(u8 *, int);
-extern u8 gMessageBank[], gSaveManagerHigh[];
+extern u8 gSaveManagerHigh[];
 }
 /* This file uses ov019_editor_panel.h, whose EditorControl class clashes
  * with wwdiy/microgame_editor.h, so the scene is a byte pointer here.

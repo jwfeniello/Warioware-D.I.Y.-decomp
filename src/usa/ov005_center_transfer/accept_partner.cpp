@@ -1,4 +1,8 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* Entries of the callback table, by number. */
 #define gStep50RunOnPartnerWhenAccepted AcceptPartner_data_02205130
@@ -13,14 +17,11 @@ struct Scene : Header, Base {};
 typedef void (Scene::*SceneAction)();
 typedef void (Base::*BaseAction)();
 extern "C" SceneAction gCenterSteps[];
-extern "C" unsigned char gMessageBank[];
 extern "C" void WatchLink(void *, int watch, int needPartner, SceneAction onLost),
-    ShowWindowText(void *, int text, void *, void *),
-    ShowPromptPlain(void *, void *, BaseAction onClose), PlaySoundEffect(void *, int);
-extern "C" int IsInStore(void *), GetMessageString(void *, int);
+    ShowPromptPlain(void *, void *, BaseAction onClose);
 extern "C" {
 extern SceneAction gStep50RunOnPartnerWhenAccepted;
-void StartLinkStep(void *, SceneAction), SendLinkCommand(void *, int command);
+void StartLinkStep(void *, SceneAction);
 }
 
 /* Yes to the question about the partner: sends the answer and opens the

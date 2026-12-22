@@ -3,6 +3,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
 /* Constructors of the member types; __cxa_vec_ctor(array, count,
  * size, constructor, destructor) runs one over an array. Declared without
@@ -25,10 +27,6 @@ int ConstructMask();
 int ConstructEventProc();
 int __cxa_vec_ctor();
 extern u8 target_02205888[]; /* passed to ConstructSceneBase */
-extern u8 vtable_CGTOEditor_022059f8[]; /* vtable at 0 */
-extern u8 vtable_CGTOEditor[]; /* vtable of the scene's control at 0x38 */
-extern u8 vtable_CGTOEditor_02205ac8[]; /* vtable at 0x1B230 */
-extern s32 gGraphicsSelectorObject; /* object whose animations the object screen lists */
 
 /* Constructor of the object screen: builds the scene base, installs the
  * three vtables, constructs every member in layout order (surfaces, images,

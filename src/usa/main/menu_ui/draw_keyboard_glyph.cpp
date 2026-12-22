@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -24,13 +26,11 @@ extern "C" {
 int NNS_G2dFontFindGlyphIndex(Font *, int);
 /* Returns the glyph's NNSG2dCharWidths: left, glyph width, char width. */
 u8 *NNS_G2dFontGetCharWidthsFromIndex(Font *, int);
-int GetSpriteTileNumber(void *);
 void FillCanvas(CanvasSurface *, int);
 /* (image, ?, source pixels, ?, bytes): copies pixels into the image. */
 void CopyClampedBufferRange(CanvasSurface *, int, u8 *, int, int);
 void SetCanvasPixel(CanvasSurface *, int, int, int);
 void CopyCanvasToVram(CanvasSurface *, int, int);
-void QueueCanvasToVram(CanvasSurface *, int, int);
 }
 
 /* Draws the next character of `*text` (after any line breaks, which are

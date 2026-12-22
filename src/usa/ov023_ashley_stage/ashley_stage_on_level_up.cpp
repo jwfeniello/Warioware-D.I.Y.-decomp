@@ -1,11 +1,9 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/ashley_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern "C" {
-unsigned NextMicrogameRandomValue(void *);
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
-    PlaySoundIfEnabled(void *, int);
-}
 
 // The level is done: prepares the visit to the mask boutique
 // (AshleyStage_UpdateLevelUp). Draws how many masks Ashley will try on (one

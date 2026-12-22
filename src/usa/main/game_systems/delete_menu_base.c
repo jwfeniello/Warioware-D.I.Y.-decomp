@@ -1,22 +1,17 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 /* vtable_IMenuBase_020c1998, vtable_IMenuBase_020c19f8, vtable_IMenuBase_020c1a68: the vtables of a complete
  * scene base object: the scene, its control, and the virtual base at its
  * end (0x24C8). data_020c1628: the VTT of the stream base. */
 extern unsigned char target_020c1998[], target_020c19f8[], target_020c1a68[];
 extern void *target_020c1628;
-void DestructImageBuffer(CanvasSurface *);
-void DestructCompositeInPlace(void *, void *);
-void DestructSoundPlayer(void *);
-void DestructTilemap(void *);
-void DestructMotion(void *);
-void DestructDisplayContainerBase(SceneList *);
-void DestructSprite(SceneSprite *);
-void DestructDisplayContainer(SceneList *);
 void DestroySceneWidgetResources(SceneBase *);
-void DestructMessageWindow(void *);
 void DestructTutorialBalloon(void *);
-void OperatorDelete_02002878(void *);
 
 /* The deleting destructor of a complete SceneBase: restores the three
  * vtables, frees the loaded resources (DestroySceneWidgetResources), runs

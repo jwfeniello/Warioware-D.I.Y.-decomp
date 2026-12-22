@@ -1,6 +1,6 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 
-int CloseCardRead();
 int StartCardRead();
 
 #define ERROR_ALREADY_OPEN 0x82

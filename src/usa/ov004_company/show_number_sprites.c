@@ -9,7 +9,7 @@ typedef unsigned long long u64;
 /* Two consecutive 0x170-byte sprites: the tens and the units digit. */
 struct DigitSprites { u32 tens; u8 padding[0x16c]; u32 units; };
 extern u64 target_020b3f68_pair(s32, s32);   /* _s32_div_f seen as returning both registers */
-extern s32 _s32_div_f(s32, s32);
+#include "wwdiy/decls/main_lib_c_runtime.h"
 extern void ShowButtonStateAndPlaySound(void *, u32 *, u8, s32, s32);
 
 #define DIGIT_SET_B 0xA            /* animations 10-19: the second digit set */

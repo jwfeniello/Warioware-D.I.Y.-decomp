@@ -1,12 +1,14 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
-extern int gMainMenuSelection, gMainMenuOpenFlag[];
+extern int gMainMenuOpenFlag[];
 extern u8 gBuildingOpen[], gSound[];
 extern SceneCallback gMainMenuCallbacks[], gNoCallback;
-void StopMusic(u8 *, int), ShowButtonStateAndPlaySound(MainMenu *, SceneSprite *, int, int, int),
-    StartDisplayFade(SceneFade *, int, int, int, int),
-    PlayMotionWithCallback(SceneSprite *, int, SceneCallback);
+void PlayMotionWithCallback(SceneSprite *, int, SceneCallback);
 }
 
 /* The open button (MAIN_MENU_CALLBACK_OPEN): if the selected building is

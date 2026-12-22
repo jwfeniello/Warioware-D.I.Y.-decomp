@@ -1,6 +1,6 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
-void SetCenterStep(CenterScene *, int, SceneCallback);
 int CanRunStep(CenterScene *);
 }
 

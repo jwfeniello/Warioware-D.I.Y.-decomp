@@ -2,6 +2,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* IsWinConditionGroupUsed(game, group): the win-condition group is used. */
 extern "C" s32 IsWinConditionGroupUsed(s32 game, s32 group);
@@ -11,9 +13,6 @@ extern "C" s32 IsWinConditionGroupUsed(s32 game, s32 group);
 extern "C" s32 IsNewRuleLocked(MicrogameEditor *);
 extern "C" s32 IsWinConditionsLocked(MicrogameEditor *);
 extern "C" s32 gSaveWriteRecord;  /* CurrentGame: the game being edited */
-extern "C" void SetMotionReverse(EditorControl *, s32);
-extern "C" void PlaceDisplayObjectAt(EditorControl *, EditorControl *);
-extern "C" void SetEntryAnimation(EditorControl *, s32, s32);
 
 /* SetControlVisibility (0200ea20), called as a member function. The code
  * is the same as a free call, but the relocation names this mangled member

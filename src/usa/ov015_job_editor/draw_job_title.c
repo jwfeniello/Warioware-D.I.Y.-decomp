@@ -2,11 +2,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* GraphicsAppState.game: the game being worked on. */
 extern u8 gSaveWriteRecord[];
 extern void DrawSpriteText_0203753c(SceneSprite *, void *);
-extern void DrawSpriteText_0203779c(SceneSprite *, void *, void *, s32, s32, s32);
 
 /* Draws the game's title (cut to 24 bytes) on the title tab and on the
  * title widget shown above both tabs. The game's address is read as an

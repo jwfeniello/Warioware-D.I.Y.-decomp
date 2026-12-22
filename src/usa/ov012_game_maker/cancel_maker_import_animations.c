@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern char *GetMessageString(void *bank, int message);
 extern u8 gMessageBank[];
@@ -7,7 +8,6 @@ extern SceneCallback gMakerCallbacks[];
 extern void SetMotionReverse(void *control, int active);
 extern void MoveDisplayObjectTo(void *control, int x, int y, int, int);
 extern void StartMotionDelay(void *control, int animation);
-extern void ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int);
 extern void DrawPromptTextLayer(void *scene, void *image, char *text);
 
 /* The animation chooser's back button: moves the capacity display back,

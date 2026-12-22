@@ -1,12 +1,12 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned short u16;
 extern "C" {
 extern u8 gTouchInput[];
-u16 *GetTouchPosition(u8 *);
 /* The BPM raised by `pitch` semitones: bpm + bpm * pitch / 12 up,
  * bpm + bpm * pitch / 24 down. */
-int GetTempoForPitch(int bpm, int pitch);
-void ShowRecordDjPitch(RecordDj *), PlaySoundEffect(void *, int);
+void ShowRecordDjPitch(RecordDj *);
 }
 
 /* Step callback of the pitch knob while it is held (RECORD_DJ_CB_DRAG_PITCH):

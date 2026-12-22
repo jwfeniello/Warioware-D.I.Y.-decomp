@@ -2,6 +2,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern GraphicsCallback gNoCallback; /* the empty callback */
 extern u8 gScreens[];
@@ -11,8 +13,6 @@ extern u8 gScreens[];
 #define SCREEN_SETTINGS_WORD(offset) (*(s32 *)((u8 *)gScreens + (offset)))
 #define SCREEN_SETTINGS_SIZE 0x128
 #define SCREEN_LAYERS 0x10
-u32 JumpObjectMotionToEnd(void *);
-void StartDisplayFade(void *, s32, s32, s32, u8);
 void OpenEditorGridPanel(GraphicsEditor *);
 void DrawPickerAnimationName(GraphicsEditor *);
 void WriteCanvasToEditTarget(GraphicsEditor *);

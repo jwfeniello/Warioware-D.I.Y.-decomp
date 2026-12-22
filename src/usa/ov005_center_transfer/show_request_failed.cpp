@@ -1,11 +1,12 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gNoCallback;
-extern unsigned char gMessageBank[];
-int GetMessageString(unsigned char *, int);
-void ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *),
-    ShowPromptSingleA(CenterScene *, SceneCallback onOk, SceneCallback),
-    ClearWifiErrors(CenterScene *), StopSoundEffect(unsigned char *, int);
+void ShowPromptSingleA(CenterScene *, SceneCallback onOk, SceneCallback),
+    ClearWifiErrors(CenterScene *);
 }
 
 /* A request to Nintendo WFC failed without an error of the connection: "A

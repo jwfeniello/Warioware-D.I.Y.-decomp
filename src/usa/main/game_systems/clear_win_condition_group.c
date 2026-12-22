@@ -1,8 +1,8 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 typedef signed int s32;
 
-void WriteRuleBits(u8 *data, s32 bitOffset, s32 bitCount, s32 value);
 
 /* A saved game up to its win conditions. */
 struct GameWinConditions {

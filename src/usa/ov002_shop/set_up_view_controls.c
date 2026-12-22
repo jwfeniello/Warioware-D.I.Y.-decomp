@@ -1,6 +1,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 extern u8 target_021a2bdc[];   /* gShopBooth */
 extern u8 target_021a2be0[];   /* gShopOption */
@@ -10,12 +11,8 @@ extern u8 target_021a2cc4[];   /* gShopSlot */
 extern void SetUpShopShelf();
 extern void SelectHomeOption();
 extern void SelectBoothOption();
-extern void SelectRankingBoothOption();
-extern void OpenSalesRanking();
 extern void SetSceneTransitionMode();
-extern void OpenStageMenu();
 extern void SetUpShelfView();
-extern void FinishListAnimations();
 extern void ShowBoothSigns();
 
 /* Sets up the controls of view `view` (enum ShopView) from the kept

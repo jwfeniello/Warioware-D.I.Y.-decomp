@@ -1,4 +1,10 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov001_main_menu.h"
 
 /* The declarations are those of the matched code: with typed prototypes
  * the last call's arguments are loaded in a different order. */
@@ -9,16 +15,7 @@ int ** DestructEventProc(int **);
  * scene base takes. */
 extern int target_021e0690;
 extern int target_021e0aa8;
-extern int vtable_CMainMenu;
-extern int vtable_CMainMenu_021e0b78;
-int DestructSoundPlayer(void *);
-int DestructMotion(void *);
 int DestructSprite(void *);
-void * DestructImageBuffer(void *);
-void * DestructTilemap(void *);
-void * DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, int, int, void *);
 void FreeMainMenuResources(void *);
 
 /* The main menu scene's destructor: frees what the menu loaded, then its

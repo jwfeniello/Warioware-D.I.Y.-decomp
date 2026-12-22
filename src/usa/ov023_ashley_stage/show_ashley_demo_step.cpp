@@ -4,10 +4,10 @@
 // directly, so they are symbols of their own.
 #define gAshleyMainDemoCharacters target_021ee7a8
 #define gAshleySubDemoCharacters target_021ee43c
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 extern int gAshleyMainDemoCharacters[][2], gAshleySubDemoCharacters[][2];
-void QueueCanvasToVram(CanvasSurface *, int target, int),
-    CopyTilemapRectangle(BgLayer *, int x, int y, int width, int height, BgLayer *source,
+void CopyTilemapRectangle(BgLayer *, int x, int y, int width, int height, BgLayer *source,
                          int sourceX, int sourceY);
 }
 

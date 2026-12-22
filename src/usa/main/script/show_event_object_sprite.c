@@ -1,6 +1,6 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_graphics.h"
 
-int SetControlVisibility();
 
 /* Shows or hides sprite `which` (enum EventObjectSprite) of an object, if
  * it has that one. The sprites are addressed as the object plus i * 4. */

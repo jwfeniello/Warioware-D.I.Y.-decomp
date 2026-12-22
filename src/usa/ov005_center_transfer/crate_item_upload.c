@@ -1,4 +1,5 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_system.h"
 int * GetTransferHolder(void);
 extern const char gCenterFieldEnable[]; /* "m_enable" */
 extern const char gCenterFieldHeader[]; /* "m_header" */
@@ -11,9 +12,6 @@ extern const char gCenterCrateTable[]; /* "box_us_eu" */
 extern const char gCenterFieldType[]; /* "m_type" */
 extern const char gCenterFieldIndex[]; /* "m_index" */
 extern CenterWork *gCenterWork;
-int Transfer_QueueWorkerCommand1(int, const char *, void *, int, int *recordId);
-int Transfer_QueueWorkerCommand2(int, const char *, int recordId, void *, int);
-int Transfer_QueueWorkerCommand8(int, void *, int, int, int *fileId);
 CenterCrateSlot * GetOpenCrateSlot(CenterScene *, int, int);
 void * GetSendBuffer(CenterScene *, void **, int *);
 

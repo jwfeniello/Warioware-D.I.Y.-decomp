@@ -1,8 +1,8 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
-extern int gEditLock;
 void ResetPreviewPlayback(RecordHome *, int);
 /* A pointer to another copy of the record, probably as it was when the
  * screen opened (docs/microgame_editor.md says the same of the game). */

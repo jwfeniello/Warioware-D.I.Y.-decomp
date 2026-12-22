@@ -1,6 +1,6 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void ClearMotion(void *);
 void SetStaffRollPaused(StaffRoll *, unsigned char);
 
 /* STAFF_STEP_RESUME, when the continue button's animation ends: unlocks

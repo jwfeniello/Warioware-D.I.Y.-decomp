@@ -1,6 +1,6 @@
 #include "wwdiy/center_exchange.h"
-void SetSpriteAnimationIndex(void *, short);
-void SetEntryAnimation(MenuSprite *, int, int);
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 void SetKeyboardOkAnimation(Keyboard *, short);               /* okAnimation */
 void SetKeyboardCancelAnimation(Keyboard *, short);   /* cancelAnimation */
 #define ANIM_CANCEL 0x37

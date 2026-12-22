@@ -1,5 +1,6 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 void SetControlVisibility(void *, int);
@@ -8,10 +9,7 @@ void PushShownMotionKeyframe(void *, int frame, int animation, int x, int y, int
 void PushMotionKeyframe(void *, int frame, int animation, int x, int y, int curve, int flags);
 void PushAnimationKeyframe(void *, int frame, int animation, int x, int y, int curve, int flags,
                            int sound);
-void PlaySoundEffect(void *, int);
-void PlaySoundIfEnabled(void *, int);
 void QueueObjCharData(void *, int engine, void *, int, int);
-int GetPaletteIndexForTarget(int target);
 void LoadPaletteFromBuffer(void *, const void *, int);
 void CopyTilemapRectangle(void *, int x, int y, int width, int height, void *source, int sourceX,
                           int sourceY);

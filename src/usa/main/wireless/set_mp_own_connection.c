@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer_calls.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-int OS_GetMacAddress(unsigned char *macAddress);
 void SetMpConnection(MpMgr *session, signed char connected, unsigned aid,
                      const unsigned char *ssid, const unsigned char *macAddress);
 

@@ -1,10 +1,7 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-extern "C" {
-void OS_Sleep(int);
-int OS_IsThreadTerminated(void *);
-}
 
 /* If the device is ready and a worker request runs, sleeps in 5 ms steps
  * until the request is done and the worker thread, if it was created, has

@@ -1,13 +1,9 @@
 #include "wwdiy/comic_player.h"
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern "C" {
-extern void *gActiveMessageVtable[];
-void ConstructDisplayContainer(void *);
-void SetControlVisibility(void *, int);
-void JumpObjectMotionToForwardEnd(MenuSprite *);
-void PlaySoundEffect(void *, int);
-}
 
 /* Constructor of the text control of the title and the subtitle
  * (ComicText, seen here as StaffCaption, which has the same layout). */

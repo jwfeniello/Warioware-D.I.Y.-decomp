@@ -1,10 +1,10 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
 /* A kind's two slots; the code steps over them as a pair. */
 struct Pair {
     CenterCrateSlot record[CENTER_CRATE_SLOTS];
 };
 extern "C" {
-extern int gCenterCrateOwner;
 extern CenterWork *gCenterWork;
 }
 

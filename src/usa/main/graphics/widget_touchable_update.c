@@ -1,7 +1,7 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 int UpdateWidgetTouchButtonState(void *, int, int);
-void InvokeWidgetCallback(void *);         /* the `step` callback */
 void RunMotionCallbacks(void *);
 
 /* The fields are read through volatile and their bits with shifts, which

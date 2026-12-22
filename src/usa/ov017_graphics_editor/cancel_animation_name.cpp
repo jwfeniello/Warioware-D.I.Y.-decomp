@@ -1,12 +1,12 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void StartMotionDelay(void *, int), SetMotionReverse(GraphicsWidget *, int),
-    PlayMotionWithCallback(void *, int, MemberCallbackRecord);
+void PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
 #define CALLBACK_CLOSE_NAME_EDITOR 42 /* OpenObjectAnimationSelector_021fbcb0 */

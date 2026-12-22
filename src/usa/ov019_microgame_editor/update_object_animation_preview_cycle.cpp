@@ -5,9 +5,10 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 
-extern "C" s32 GetSpriteTileNumber(void *);
-extern "C" s32 InterpolateQuadratic(s32, s32, s32, s32, s32);
 extern "C" s32 HasObjectAnimationFrames(s32, u32, s32);
 extern "C" s32 FindFirstObjectArt(s32, u32);
 extern "C" s32 CountObjectArts(s32, u32);
@@ -18,9 +19,6 @@ extern "C" s32 HasObjectAnimationPlayedOnce(EditorSprite *);
 extern "C" s32 gSaveWriteRecord;  /* the game being edited (CurrentGame) */
 extern "C" void FillCanvas(void *, s32);
 extern "C" void FillCanvasRect(void *, s32, s32, s32, s32, s32);
-extern "C" void QueueCanvasToVram(void *, s32, s32);
-extern "C" void MoveDisplayObjectToObject(void *, void *, s32, s32);
-extern "C" void ClampInt_021e93b8(s32 *, s32, s32);
 
 /* A control, to call SetControlVisibility (0x0200ea20) as a member
  * function; the class name is part of the link name. */

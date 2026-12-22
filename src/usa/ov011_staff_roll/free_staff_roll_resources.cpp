@@ -1,4 +1,6 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The scene's control (SceneBase.control), a widget list: its virtual
  * slot 9 releases the attached controls. */
@@ -14,8 +16,6 @@ struct StaffControl {
   virtual void method_8();
   virtual void ReleaseControls();
 };
-extern "C" unsigned char gMessageBank[];
-extern "C" void FreeHeapLocked(void *);
 extern "C" void FreeMessageBank(unsigned char *, int);
 extern "C" void DestroySceneWidgetResources(StaffRoll *);
 

@@ -1,12 +1,12 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern u8 gJimmyTPalette[], gJimmyTSpritePalette[];
-int GetPaletteIndexForTarget(int);
-void LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int), PlaySoundIfEnabled(u8 *, int),
-    SetSpriteAnimParams(StageSprite *, int, int, int), SetSpriteAnimationIndex(SpriteImage *, int),
-    SetControlVisibility(StageSprite *, int), AddDisplayChild(PlayList *, StageSprite *),
-    StopSoundEffect(u8 *, int);
+void LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int),
+    SetSpriteAnimationIndex(SpriteImage *, int),
+    SetControlVisibility(StageSprite *, int);
 }
 
 /* Hook onSessionStart: loads the palettes and puts the four life notes,

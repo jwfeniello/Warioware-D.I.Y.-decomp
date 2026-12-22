@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 /* The sprite ConstructSavingWindow (0x02039e10) builds (vtable 020c1844,
  * update UpdateSavingWindow): a MenuSprite followed by its state,
@@ -9,9 +11,6 @@ struct PromptSprite {
 };
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
-extern "C" void PlaySoundEffect(void *, int);
-/* A main-binary global; this sets bit 2 of its byte 5. Meaning unknown. */
-extern "C" u8 gLid[];
 #define PROMPT_SPRITE_SOUND 89
 
 /* Ends the sprite's current state: sets it to 0, calls its `done`

@@ -1,5 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 /* The shelf's control flags: bit 7 SHOP_SHELF_SAVING. */
 struct ShelfFlags {
   u8 rest : 7, saving : 1;
@@ -11,11 +15,8 @@ struct Messages {
 };
 extern "C" {
 extern Messages target_021ed410;
-extern int gShopEntryMode, gShopKind, gShopOption;
-extern u8 gTutorialScript[], gMessageBank[];
-int HasItemInRow(ShopScene *, int, int, int, int), IsTutorialScriptDone(u8 *),
-    GetMessageString(u8 *, int);
-void SetMessageWindowText(u8 *, int);
+extern u8 gTutorialScript[];
+int HasItemInRow(ShopScene *, int, int, int, int);
 }
 
 /* Shelf callback (Shelf.onPageChange, SHOP_STEP_SELECTED_MESSAGE): in

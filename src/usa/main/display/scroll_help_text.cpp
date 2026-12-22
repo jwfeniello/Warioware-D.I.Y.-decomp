@@ -1,9 +1,9 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_display.h"
 
 typedef unsigned int u32;
 typedef int s32;
 
-extern "C" void RestartHelpText(SceneHelpText *help);
 
 /* `scroll` wraps at the BG width (20.12). */
 #define HELP_SCROLL_MASK ((HELP_TEXT_WIDTH << 12) - 1)

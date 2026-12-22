@@ -1,9 +1,9 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 extern GraphicsAppState gSaveManagerHigh;
-extern s32 gEditLock; /* edit lock: 0 none, 1 everything, else per item */
 
 /* Lock bytes in the microgame data: one per object, then one per object
  * animation (object * 4 + animation). */

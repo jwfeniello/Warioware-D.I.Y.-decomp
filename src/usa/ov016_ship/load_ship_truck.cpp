@@ -1,12 +1,13 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
-extern int gEditLock;
 extern unsigned char target_0219f010[];
 extern unsigned char gSound[];  /* the menu music (StopMusic) */
-void ShakeShipTruckPart(ShipScreen *, ShipSprite *), StartMotionDelay(void *, int),
-    MoveDisplayObjectBy(ShipList *, int, int, int, int), PlaySoundEffect(unsigned char *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(unsigned char *, int);
+void ShakeShipTruckPart(ShipScreen *, ShipSprite *);
 }
 
 /* SHIP_CB_TRUCK_LOAD, truck[0]'s `done`: starts the pulse animation of

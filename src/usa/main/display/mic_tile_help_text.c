@@ -1,5 +1,7 @@
 #include "wwdiy/canvas.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -36,15 +38,9 @@ typedef struct ByteRing {
 
 extern void *const gMicVtable[];      /* CMic's vtable */
 
-void FreeHeapLocked(void *block);
-void OperatorDelete_02002878(void *object);
 void target_02017330(SceneHelpText *help);     /* RestartHelpText, below */
 void target_02017828();                        /* FreeMicSampling, below */
 void StopMicSampling();
-int OS_IsRunOnEmulator(void);
-void DC_InvalidateRange(void *start, u32 size);
-void MIi_CpuCopy32(const void *source, void *destination, u32 size);
-void MI_CpuFill8(void *destination, int value, u32 size);
 void PM_SetAmpGain(int amp);
 
 /* Frees the buffers of a canvas effect (InitCanvasEffectBuffers and the like)

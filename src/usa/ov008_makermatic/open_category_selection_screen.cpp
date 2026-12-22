@@ -1,4 +1,9 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov008_makermatic.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
@@ -13,35 +18,20 @@ extern u8 gSaveManager[];
 extern char str_Studio0_NSCR[];   /* "Studio0.NSCR" */
 extern char str_Studio2_NSCR[];   /* "Studio2.NSCR" */
 extern SceneCallback gNoCallback;
-extern char str_Menu_Studio[];   /* "Menu/Studio" */
 extern char str_Studio1_NSCR[];   /* "Studio1.NSCR" */
-extern char str_StudioB0_NCLR[];   /* "StudioB0.NCLR" */
 /* data_0219f010: a main binary block (layout unknown; HOME_SYSTEM_BUSY of
  * wwdiy/record_home.h is its byte 0xD3). */
 extern u8 target_0219f010[];
-void ResetScreenSettings(ScreenSettings *);
 void LoadScreenTilemap(BgLayer *, char *, int, int);
 void SetMotionReverse(MakerMaticSprite *, int);
-void LoadScreenSoundGroup(u8 *, int);
-void PlayMusicOnce(u8 *, int);
 void PlaceDisplayObject(MakerMaticSprite *, int, int);
 void SetControlVisibility(void *, int);
-int GetPaletteIndexForTarget(int);
-void SetEntryAnimation(MakerMaticSprite *, int, int);
-void WriteSaveAndWait(u8 *);
-void StartDisplayFade(SceneFade *, int, int, int, int);
 void SetRomDirectory(char *);
-void StopMusic(u8 *, int);
-void PlaySoundEffect(u8 *, int);
-int IsSaveFlag2Clear();
 void StartSceneHelpText(MakerMatic *, u8 *);
-void LoadPaletteFile(u8 *, char *, int);
 void LoadCharacterGraphicsFile(int, char *, int, int);
-void ApplyDisplaySettings(ScreenSettings *);
 void JumpObjectMotionToStart(MakerMaticSprite *);
 u8 *GetMessageString(u8 *, int);
 void FillTilemapRange(BgLayer *, int);
-void ClearVramTile(int, int);
 }
 
 /* SaveManagerHigh.dirty and SaveRecord.gameMakerOpen (wwdiy/save.h), as byte

@@ -1,13 +1,12 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-extern int gEditLock; /* edit lock, MUSIC_EDIT_* */
-extern u8 gMessageBank[];
 extern MemberCallbackRecord gNoCallback; /* empty callback */
-int GetMessageString(u8 *, int);
-void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int), SetupSoundPanel(ArrangementScene *),
-    ShowSizedPromptChoice2(ArrangementScene *, MusicImage *, int, int, MemberCallbackRecord,
+void SetupSoundPanel(ArrangementScene *), ShowSizedPromptChoice2(ArrangementScene *, MusicImage *, int, int, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord);
 }
 

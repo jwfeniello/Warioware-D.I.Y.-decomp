@@ -1,9 +1,10 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gTouchInput[];
-unsigned short *GetTouchPosition(void *);
-void InitTempoTiming(MusicTiming *, int), SeekTempoTiming(MusicTiming *, int);
+void SeekTempoTiming(MusicTiming *, int);
 }
 
 /* Press handler of the position bar: moves playback to the place touched.

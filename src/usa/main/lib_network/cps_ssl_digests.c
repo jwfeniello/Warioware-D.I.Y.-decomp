@@ -1,5 +1,6 @@
 /* SSL: reading records, ends of the hashes. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 int CPSi_SocConsumeRaw();
 int try_fill_record();
@@ -7,8 +8,6 @@ int md5_char_from_long();
 int CPSi_md5_calc();
 int char_from_long();
 int CPSi_sha1_calc();
-int MI_CpuFill8();
-int MI_CpuCopy8();
 extern int parse_record();
 extern u8 gMd5Padding[];
 extern u8 gSha1Padding[];

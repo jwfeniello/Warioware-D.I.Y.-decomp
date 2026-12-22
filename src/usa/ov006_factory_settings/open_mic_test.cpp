@@ -1,19 +1,20 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 /* str_Menu_Factory_ov006 "Menu/Factory", data_020ca010 the sound manager,
  * str_FactIn_NSCR "FactIn.NSCR", 021e217c "FactMic.NSCR",
  * 021e2158 "FactSndBack.NSCR", 021e218c "FactMicEx.NSCR". */
-extern u8 target_021e2064[], gSound[], target_021e212c[],
-    str_FactMic_NSCR[], str_FactSndBack_NSCR[], str_FactMicEx_NSCR[], gMessageBank[];
+extern u8 target_021e2064[], gSound[], target_021e212c[], str_FactMic_NSCR[],
+    str_FactSndBack_NSCR[], str_FactMicEx_NSCR[];
 extern SceneCallback gNoCallback;
-void SetRomDirectory(u8 *), SetMasterVolume(u8 *, int, int),
-    LoadScreenTilemap(BgLayer *, u8 *, int, int), HideFactoryLists(FactoryScene *),
-    SetControlVisibility(void *, int), StartDisplayFade(void *, int, int, int, int),
-    SetSpriteAnimationIndex(void *, int), SetMessageWindowText(void *, u8 *),
-    StartMicInputSampling(FactoryMicInput *),
-    ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
-u8 *GetMessageString(u8 *, int);
+void SetRomDirectory(u8 *), LoadScreenTilemap(BgLayer *, u8 *, int, int),
+    HideFactoryLists(FactoryScene *), StartMicInputSampling(FactoryMicInput *);
 }
 
 /* Opens the microphone test (FACTORY_STEP_OPEN_MIC_TEST): turns the volume

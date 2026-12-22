@@ -4,6 +4,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 s32 ConstructTask();
 s32 SetKeyRepeat();
@@ -31,9 +32,6 @@ s32 ConstructEventProc();
 s32 InitializeSongGenerator();
 extern u8 gKeyInput[];
 extern u8 target_02207d8c[];
-extern u8 gNoteEditorVtable[]; /* vtable at 0 */
-extern u8 vtable_CGTSEditor[]; /* vtable at 0x38 */
-extern u8 vtable_CGTSEditor_0220803c[]; /* vtable at 0x30548 */
 extern s32 ConstructSoundMenuControl_021de6f0();
 typedef s32 Function();
 void __cxa_vec_ctor(void *, unsigned, unsigned, Function *, Function *);

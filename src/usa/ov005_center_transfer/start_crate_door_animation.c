@@ -1,7 +1,7 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern SceneCallback gCenterSteps[];
-extern int gCenterCrateOwner;
-void SetSpriteAnimationIndex(void *, short);
 
 /* The crate's doors open: starts their animation (your crates and a friend's
  * look different) and waits for its end with the screen locked. */

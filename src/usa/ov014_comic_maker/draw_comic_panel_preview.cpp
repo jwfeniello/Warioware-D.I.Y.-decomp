@@ -2,12 +2,14 @@
 typedef unsigned char u8;
 /* gBgLayers[7], sub BG3 (gSubBg3). */
 #define gSubBg3 target_021a0b5c
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern BgLayer gSubBg3;
 extern u8 *gSaveWriteRecord;
-void FillTilemapRange(BgLayer *, int), FillCanvas(CanvasSurface *, int),
+void FillCanvas(CanvasSurface *, int),
     DrawScaledTileMask(CanvasSurface *, u8 *, int, int, int),
-    SetTileLayer(ComicPreviewView *, CanvasSurface *, int, int), QueueTileLayerUpload(ComicPreviewView *),
+    QueueTileLayerUpload(ComicPreviewView *),
     MapTileLayerToBg(ComicPreviewView *, int, int, int, int, int, int),
     DrawTiledWindow(BgLayer *, int, int, int, int, u8 *);
 u8 *GetComicPanel(u8 *, int);

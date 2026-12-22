@@ -1,10 +1,7 @@
 #include "wwdiy/diy_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern void PlaySoundEffect();
-extern void SetSpriteAnimationIndex(unsigned char *, short);
-extern void PushShownMotionKeyframe(void *, unsigned short, short, short, short, unsigned char);
-extern void ClearMotion(void *);
-extern void SetControlVisibility(MenuSprite *, int);
 
 /* The previous-page arrow (DIY_DATA_HANDLER_PREVIOUS_PAGE): plays the
  * arrow's pressed motion, moves to the previous page (hiding the arrow on

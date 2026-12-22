@@ -1,4 +1,5 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern "C" SceneCallback gCenterStepOpenWfcService;
@@ -11,7 +12,6 @@ extern "C" {
  * (1, 2) with Nintendo WFC, then runs `done`, or `failed`. */
 void StartWifiDialogue(CenterScene *, SceneCallback done, SceneCallback failed, int mode);
 extern unsigned char gSound[];
-void StopMusic(unsigned char *sound, int frames);
 }
 
 /* "OK" in the Wi-Fi menu: the Warehouse and the NinSoft Store connect

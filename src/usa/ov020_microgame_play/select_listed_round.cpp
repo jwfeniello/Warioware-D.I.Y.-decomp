@@ -1,7 +1,7 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/ov020_microgame_play.h"
 extern "C" {
 void ShuffleIndexes(RandomState *, int *order, int count);
-void ClampInt(int *value, int min, int max);
 }
 
 #define START_TEMPO 160

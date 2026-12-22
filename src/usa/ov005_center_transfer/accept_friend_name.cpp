@@ -1,17 +1,18 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* Entries of the callback table, by number. */
 #define gStep136RunFriendListPage AcceptFriendName_data_022053e0
 #define gStep135RunFriendCodePage AcceptFriendName_data_022053d8
 extern "C" {
-extern int gCenterFriendPage, gCenterFriendRow;
 extern CenterWork *gCenterWork;
-extern unsigned char gCenterFriendsChanged;
 extern SceneCallback gStep136RunFriendListPage, gStep135RunFriendCodePage;
 void UseKeyboardButtons(CenterScene *, int),
     HighlightControl(CenterScene *, void *, int, int),
-    SetOkFollowsKeyboard(CenterScene *, int), GetKeyboardResult(Keyboard *, unsigned char *, int),
-    GetTransferHolder(), MI_CpuCopy8(unsigned char *, unsigned char *, int),
+    SetOkFollowsKeyboard(CenterScene *, int),
+    GetKeyboardResult(Keyboard *, unsigned char *, int),
     SlideToPage(CenterScene *, int, SceneCallback page, int first);
 int strcmp(unsigned char *, unsigned char *);
 }

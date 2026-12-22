@@ -1,11 +1,9 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
-void ReturnToPreviousScene(void *);
-void StopSoundEffect(unsigned char *, int);
-void StopStreamEffect(unsigned char *);
-void WriteSaveAndWait(unsigned char *);
 extern unsigned char gSound[]; /* data_020ca010, the sound manager */
-extern unsigned char gSaveManager[];
 extern unsigned char gSaveManagerHigh[];
 
 /* STAFF_STEP_EXIT (and _EXIT_3, _EXIT_AFTER_QUIT), when the closing fade

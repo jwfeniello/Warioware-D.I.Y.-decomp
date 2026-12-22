@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 typedef struct WllaSsid {
     s32 length;
@@ -10,8 +11,6 @@ typedef struct WllaLinkStatus {
     u8 bss[4];                 /* 0x04 Set_WLLA_BSS_INFO's */
 } WllaLinkStatus;
 
-void MIi_CpuClear16();
-void MI_CpuCopy8();
 void Set_WLLA_BSS_INFO();
 
 /* Puts an SSID in an access point's description. */

@@ -1,4 +1,9 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 /* SaveRecord.gameMakerOpen (wwdiy/save.h): per kind, nonzero once the save
@@ -6,11 +11,6 @@ extern "C" {
 extern u8 target_021a33da[];
 extern u8 gSound[];   /* probably the menu music player */
 extern u8 target_0219f010[];   /* a main binary block (layout unknown) */
-extern int gGraphicsColorPage;
-extern short gGraphicsLastTool, gGraphicsEditColor;
-void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int), StopMusic(u8 *, int),
-    StopSoundEffect(u8 *, int), MoveDisplayObjectTo(MakerMaticSprite *, int, int, int, int),
-    StartDisplayFade(SceneFade *, int, int, int, int);
 }
 /* Sound played on sounds[1] when a kind is chosen (StopSoundEffect). */
 #define MAKERMATIC_SOUND_LEAVE_CATEGORY 16

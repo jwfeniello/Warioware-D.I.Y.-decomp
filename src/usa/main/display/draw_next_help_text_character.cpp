@@ -1,4 +1,5 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_graphics.h"
 
 typedef unsigned int u32;
 typedef int s32;
@@ -28,7 +29,6 @@ extern "C" int GetUtf8SequenceLength(const u8 *s);
 extern "C" void memcpy(void *dst, const void *src, int n);
 extern "C" void DrawOrientedText(SceneTextCanvas *canvas, int x, int y, int color, int flags,
                                  char *s);
-extern "C" int GetTextMaxLineWidth(u32 font, int a, char *s);
 
 /* Message control code: the next byte is skipped and the code is passed
  * to HandleHelpTextColorTag, which probably changes the colour. */

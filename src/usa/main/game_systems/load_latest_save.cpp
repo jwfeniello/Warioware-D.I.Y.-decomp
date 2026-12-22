@@ -12,6 +12,8 @@
 #define SaveMatchesMacAddress target_02028870
 #define GetCurrentDayNumber target_0202d37c
 #define gBackupDevice target_0219f920  // cartridge backup (save) device
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 #define SoundSettings gSound
 #define MenuEntryCounts gMenuEntryCounts
 extern "C" {
@@ -19,11 +21,10 @@ extern u8 gBackupDevice[], SoundSettings[];
 extern int MenuEntryCounts[];
 void FreeSavedCreationCopy(SaveManager *), FS_InitFile(void *),
     ReadDeviceDataWithRetry(void *, unsigned, void *, unsigned),
-    ResetSaveData(SaveManager *), MIi_CpuClearFast(unsigned, void *, unsigned),
-    FreeHeapLocked(void *), SetSoundOutputMode(void *, int);
+    ResetSaveData(SaveManager *), FreeHeapLocked(void *),
+    SetSoundOutputMode(void *, int);
 u8 *AllocWithFlags(unsigned, int);
 int VerifySaveRecordChecksum(SaveManager *, SaveRecord *), SaveMatchesMacAddress(SaveManager *);
-u16 GetCurrentDayNumber();
 }
 template <class T, int N> struct ArrayBlock {
   T items[N];

@@ -1,7 +1,7 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_system.h"
 
 extern unsigned long long _s32_div_f(int, int);
-extern void PlaySoundIfEnabled(unsigned char *player, int sound);
 extern int PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, short animation,
                                    short x, short y, unsigned char curve);
 extern void ClearMotion(WidgetMotion *motion);

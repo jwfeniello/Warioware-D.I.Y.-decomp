@@ -1,8 +1,8 @@
 
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 
-extern "C" int gGraphicsEditFrame; /* frame being edited */
 
 /* Returns 1 when no byte of the current frame's surface is 0, else 0. */
 extern "C" int CheckGraphicsSelectionBytes(GraphicsEditor *editor) {

@@ -1,8 +1,7 @@
 #include "generated/member_callback.h"
 #include "wwdiy/record_dj.h"
-extern "C" {
-void ClearMotion(void *), SetEntryAnimation(void *, int, int);
-}
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Highlights the button of the pattern playing (animation 1) and shows the
  * other pattern buttons of the song normal (animation 0), restarting each

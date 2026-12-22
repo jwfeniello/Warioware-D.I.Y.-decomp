@@ -1,12 +1,12 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 
 extern int IsBlankChar(void *, u8 *);
-extern void InitCanvasSurface(CanvasSurface *, int, unsigned int);
 extern void FillCanvas(CanvasSurface *, int);
 /* (keyboard, sprite, clear, pressed face, image, font, &text, queue): draws
  * the next character of `text` into the sprite's characters. */
-extern void DrawKeyboardGlyph(Keyboard *, MenuSprite *, int, int, CanvasSurface *, int *, u8 **, u8);
 extern void MoveKeyboardCursor(Keyboard *, int);
 
 /* Redraws every cell of the text with `font` (queued to VRAM), puts the

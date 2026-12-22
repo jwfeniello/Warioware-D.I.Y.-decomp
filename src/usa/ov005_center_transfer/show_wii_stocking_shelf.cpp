@@ -1,10 +1,10 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kReturnToWiiMenu gCenterSteps2[139]  /* 021e9364 */
 #define kReportWiiStockingStep gCenterSteps2[140]  /* 021e9054 */
 extern "C" {
-extern int gCenterCrateKind;
 /* OpenShelfPage (0x021f9d50), probably: a shelf page for choosing (0: for
  * stocking) a product, with the page's show, enter and moving and the
  * callbacks onShelfBack-4: 0 when it has closed, 1 after the product is

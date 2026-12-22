@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_display.h"
 typedef unsigned char u8;
 
 /* CreationHeader fields (not yet named in wwdiy/save.h). */
@@ -12,10 +13,11 @@ typedef unsigned char u8;
 extern "C" {
 /* A value per kind passed to DrawPackageNumber. */
 extern signed char target_020b8038[];
-void LayoutCaseFront(CreationCase *), DrawPackageNumber(CreationCase *, int, int, u8 *),
+void LayoutCaseFront(CreationCase *),
+    DrawPackageNumber(CreationCase *, int, int, u8 *),
     DrawCaseDate(CreationCase *, void *, int, int, int),
     DrawAlignedSpriteLabel(CreationCase *, void *, u8 *, int, int, int, int, int, int, int),
-    SetControlVisibility(void *, int), SetEntryAnimation(void *, int, int),
+    SetControlVisibility(void *, int),
     PlaceCaseTitleMark(CreationCase *, void *, int);
 int GetCaseShippedDay(CreationCase *, u8 *), GetCaseTextColor(int),
     GetTextMaxLineWidth(u8 *, int, u8 *);

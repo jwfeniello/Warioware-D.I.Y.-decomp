@@ -1,13 +1,14 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gNoCallback;
 int CanRunStep(CenterScene *), IsPackStepBlocked(CenterScene *),
     Transfer_IsLevelBusy(unsigned char *worker),      /* statusLevelBusy */
     IsWifiStepBlocked(CenterScene *), IsWindowOpen(CenterScene *);
 unsigned char *GetTransferHolder();
-void RunStepAction(CenterScene *), CancelPromptWindow(CenterScene *),
-    SetCenterStep(CenterScene *, int, SceneCallback),
-    StopSoundEffect(unsigned char *, int);
+void RunStepAction(CenterScene *);
 }
 
 /* The step of StartWifiStep. Unlike the others it ends only while the window

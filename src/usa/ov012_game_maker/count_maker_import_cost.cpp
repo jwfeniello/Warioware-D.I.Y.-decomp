@@ -1,13 +1,14 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 gMakerWorkGame[], gSaveManagerHigh[];
-extern int gMakerObject;
 u16 GetFreeObjectTileCount(u8 *game);
 int CountArtBlocks(u8 *game, int object, int animation);
-void PlaySoundEffect(void *sound, int effect), CopyTilemap(void *layer, int x, int y, MakerTilemap *tiles),
-    DrawNumberAlt(void *layer, int x, int y, int value, int digits, int palette),
+void DrawNumberAlt(void *layer, int x, int y, int value, int digits, int palette),
     DrawNumber(void *layer, int x, int y, int value, int digits, int palette);
 }
 

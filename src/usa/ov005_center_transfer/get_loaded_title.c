@@ -1,8 +1,8 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
 /* The creation loaded, seen from its header, and its title. */
 #define gLoadedTitle gSaveWorkBufferTitle
 #define TITLE_END 0x34                 /* the last byte of CreationHeader.title */
-extern int gSaveWorkBuffer;
 extern int gLoadedTitle;
 
 /* The title of the creation in the save's work buffer, made sure to end; the

@@ -1,10 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
 extern "C" {
 extern u8 gScreens[];  /* background layer settings */
-void SetTileLayer(void *, void *, int, int), DrawEditorRegionPreviewBox(MicrogameEditor *),
-    /* probably UpdateMicrogameObjectMotion (steers the object by its motion) */
-    target_01ffc2e4(MicrogameRuntime *, int), ApplyMicrogameObjectVelocity(MicrogameRuntime *, int),
+void DrawEditorRegionPreviewBox(MicrogameEditor *),
+    target_01ffc2e4(MicrogameRuntime *, int),
+    ApplyMicrogameObjectVelocity(MicrogameRuntime *, int),
     SubmitMicrogameObjectPosition(MicrogameRuntime *, int object, int art, int frame),
     StartEditorObjectMotionPreview(MicrogameEditor *);
 }

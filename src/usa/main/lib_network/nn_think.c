@@ -1,8 +1,8 @@
 /* GameSpy natneg: the per-frame work. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_data.h"
 
 int NegotiateThink();
-extern void *gNegotiateList;
 int ArrayLength();
 int ArrayNth();
 

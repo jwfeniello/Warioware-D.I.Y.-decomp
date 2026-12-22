@@ -1,8 +1,6 @@
 typedef unsigned char u8;
-extern "C" {
-int GetObjectInOrder(u8 *, int), CountActiveMicrogameObjects(u8 *);
-}
 
+#include "wwdiy/decls/main_game_systems.h"
 /* Returns 1 when `first` comes before `second` in the game's object order
  * (GAME_OBJECT_ORDER, front first), so it is drawn in front of it; also 1
  * when `first` is not among the first CountActiveMicrogameObjects entries

@@ -3,6 +3,8 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 FillCanvas();
 PlaySoundEffect();
@@ -18,10 +20,7 @@ SetMusicSettingSpriteFrame107();
 SetMusicSettingSpriteFrame10C();
 UpdateNoteSelectionHighlight_021eaf3c();
 UpdateScoreBlendStep();
-extern u8 gMessageBank[];
-extern s32 gMusicEditTrack;
 s32 GetMessageString();
-s32 _s32_div_f();
 s32 IsEditedPatternLocked();
 
 /* Plays sound 6, shows message 0x130063 ("Changes to the selected

@@ -1,16 +1,14 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern "C" SceneCallback gCenterStepShowConnectMenu_5;
 #define kShowConnectMenu gCenterStepShowConnectMenu_5  /* 021e4690 */
 extern "C" {
-extern int gCenterEntry, gCenterCrateKind, gCenterCrateSlot, gCenterFriendRow, gCenterFriendPage;
-extern unsigned char gGameApp[], gCenterFriendsChanged, gCenterUserDataChanged;
 extern CenterWork *gCenterWork;
 /* the friend data in the save: the player's own record, the friends, their
  * names */
-extern unsigned char target_021a2d80[], target_021a2dc0[], target_021a2dcc[], target_021a3024[],
-    gSaveRecord2000[];
+extern unsigned char target_021a2d80[], target_021a2dc0[], target_021a2dcc[], target_021a3024[];
 void MI_CpuCopy8(void *source, void *destination, unsigned size), LoadCenterScreen(CenterScene *),
     ShowWirelessNotice(CenterScene *scene, int onEntry);
 }

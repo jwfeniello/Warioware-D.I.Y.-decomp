@@ -3,10 +3,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(void *, s32);
-void StopSoundPlayer(void *, s32);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void SnapListScroll(void *);
 
 /* Sound played on base.sounds[0] when the scroll handle is let go. */

@@ -1,16 +1,15 @@
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern unsigned char gTouchInput[];
-void ReturnMessageBar(MicrogameEditor *editor);
-void PlaySoundEffect(void *, int);
-void PlaySoundIfEnabled(void *, int);
-int IsSaveFlag2ClearOrEditLocked(void);
 void RefreshEditorObjectToolbar(MicrogameEditor *editor, int, int, int);
 void ResetEditorIdleTimer(MicrogameEditor *editor);
 int IsRuleItemLocked(MicrogameEditor *editor, int object, int rule, int item);
-void MoveDisplayObjectToObject(void *, void *, int, int);
 void RefreshEditorFrameButtons(MicrogameEditor *editor, int);
 void LoadEditorOptionTilemap_021f80f8(MicrogameEditor *editor);
 void RefreshArtSpeedButtons(MicrogameEditor *editor);
@@ -22,9 +21,7 @@ void OpenEditorArtChoice(MicrogameEditor *editor, int);
 void ShowEditorModeButtons(MicrogameEditor *editor);
 void JumpObjectMotionToMiddle(EditorControl *);
 void RefreshAnimationFrameControls(MicrogameEditor *editor);
-void SetControlVisibility(void *, int);
 unsigned short *GetTouchHistoryEntry(void *touch, int index);
-void SetEntryAnimation(EditorControl *, int, int);
 int target_021f0d64(MicrogameEditor *editor);
 }
 

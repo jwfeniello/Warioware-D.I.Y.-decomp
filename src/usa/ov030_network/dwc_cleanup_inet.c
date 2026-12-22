@@ -1,10 +1,10 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
 void DWCi_WdsScan_Stop();
 void DWC_AC_CleanupGetWDSInfo();
 extern InetState gInet;
-extern s32 OS_Sleep();
-extern s32 DWC_AC_Destroy();
 u32 DWC_AC_ProcessGetWDSInfo();
 
 /* Ends the connection and frees its memory, waiting until that is done. */

@@ -1,4 +1,6 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 
 extern SceneCallback gNoCallback;
@@ -15,12 +17,9 @@ void LoadScreenTilemap(BgLayer *, u8 *, int, int);
 void SetSpriteAnimationIndex(void *, short);
 void JumpObjectMotionToForwardEnd(void *);
 void SetControlVisibility(void *, int);
-void StartDisplayFade(void *, int, int, int, unsigned char);
 void DrawPromptText(FactoryScene *, CanvasSurface *, char *);
 void MapTitleTextToMainBg2(FactoryScene *);
-void PickRandomMessageFromBank54(unsigned char *);
 void SetKeyboardText(Keyboard *, char *);
-void SetMessageWindowText(void *, int);
 void InitFactoryDisplay(FactoryScene *);
 void ShowFactoryMenu(FactoryScene *, SceneList *);
 void HideFactoryLists(FactoryScene *);

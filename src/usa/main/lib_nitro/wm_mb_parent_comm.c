@@ -3,12 +3,8 @@
 /* The build links calls inside this file by address, so they need a name of
  * their own. */
 #define IsChildAidValid_call target_020a1eac
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void MI_CpuFill8(void *destination, int value, u32 size);
-extern void MI_CpuCopy8(const void *source, void *destination, u32 size);
-extern void WMi_SetCallbackTable(int api, void (*callback)());
-extern int WMi_SendCommand(int api, int argumentCount, ...);
-extern int WMi_CheckIdle(void);
 extern int WM_EndDataSharing(void *info);
 extern void MBi_CommChangeParentStateCallbackOnly(u16 child, int state, void *arg);
 extern MBParentWork *gMBParentWork;

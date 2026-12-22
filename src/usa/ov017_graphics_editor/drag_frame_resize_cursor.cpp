@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
 /* Key input (data_020c975c, see docs/microgame_editor.md). */
 typedef struct KeyInput {
@@ -30,10 +33,8 @@ extern KeyInput gKeyInput;
 extern u8 gTouchInput[];
 extern int gGraphicsMenuObject; /* object chosen on the object screen (the copy destination) */
 extern int gGraphicsSelectorObject; /* object of the animation selector (the copy source) */
-u8 GetObjectSize(u8 *, int); /* object size 0-3 */
 volatile Point *GetTouchHistoryEntry(u8 *, int);
-void ClampShort_021faa54(short *, short, short);
-void RenderResizedFramePreview(GraphicsObjectMenu *, int), PlaySoundOnce(GraphicsSound *, int);
+void RenderResizedFramePreview(GraphicsObjectMenu *, int);
 }
 
 #define SOUND_DRAG 47

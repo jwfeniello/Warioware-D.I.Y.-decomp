@@ -1,13 +1,12 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
-void DestructImageBuffer();
 void AdvanceStepSequence();
-void OperatorDelete_02002878();
-void DestructSoundPlayer();
 void TickDisplayObject();
-void DestructDisplayContainerBase();
-void DestructSprite();
 void SetMakerSlotEntry();
 void SetJobSlotEntry();
 void SetSmallSlotEntry();
@@ -21,7 +20,6 @@ void WriteCreationToJobSlot();
 void FinishSavingWindow();
 void ReleaseKeyboardSprites();
 void SetUpTutorialBalloon();
-void __cxa_vec_cleanup();
 extern int gKeyboardVtable;        /* CKeyboard's vtable */
 extern int gBackupDevice;
 extern SaveManager gSaveManager;

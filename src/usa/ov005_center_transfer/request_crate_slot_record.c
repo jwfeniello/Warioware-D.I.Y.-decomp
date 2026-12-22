@@ -1,12 +1,10 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 void Transfer_SetWorkerCommand5();
 extern const char *gCenterCrateSlotFields[]; /* "m_type", "m_index", "recordid" */
-extern const char gCenterCrateTable[];  /* "box_us_eu" */
 extern SceneCallback gCenterSteps2[];
-extern int gCenterCrateKind;
-extern int gCenterCrateSlot;
-int GetTransferHolder();
-int Transfer_RequestOperationCEnabled();
 CenterCrateSlot * GetOpenCrateSlot();
 void FindCrateSlotRecord();
 

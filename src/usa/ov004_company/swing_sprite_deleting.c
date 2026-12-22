@@ -1,10 +1,8 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void OperatorDelete_02002878(void *object);
-void DestructSoundPlayer(void *player);
-void DestructSpriteImage(void *image);
-void DestructMotion(void *motion);
-void DestructDisplayContainerBase(SceneList *list);
 
 /* The deleting destructors of the swinging sprite (CSpriteAffine) and of the
  * list that holds the two of them (CSpriteAffineContainer). */

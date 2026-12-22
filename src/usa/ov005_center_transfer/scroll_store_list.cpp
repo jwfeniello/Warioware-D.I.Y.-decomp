@@ -1,8 +1,9 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern CenterWork *gCenterWork;
-void ClampStoreValue(int *, int, int), HighlightControl(CenterScene *, void *, int, int),
-    PlaySoundEffect(void *, int), SelectStoreCell(CenterScene *, int);
+void HighlightControl(CenterScene *, void *, int, int), SelectStoreCell(CenterScene *, int);
 }
 
 /* Starts scrolling the store's list to `row`; `button` is the arrow

@@ -4,10 +4,10 @@
 #define IsObjectSlotUsed target_02030964
 #define RandomRange RandomRangeInclusive_01ff80b4
 #define TestMicrogameObjectOverlap target_01ff97f0
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-int GetObjectAnimationByte(u8 *game, int object),  // size: (n + 1) * 16 px
-    IsObjectSlotUsed(u8 *game, int object),
-    RandomRange(RandomState *, int low, int high),  // inclusive
+int GetObjectAnimationByte(u8 *game, int object),
+    RandomRange(RandomState *, int low, int high),
     TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, int);
 }
 

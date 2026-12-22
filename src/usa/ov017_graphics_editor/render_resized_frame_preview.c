@@ -3,10 +3,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-/* Returns the size index of an object. */
-extern s32 GetObjectSize(u8 *, u32);
-extern s32 gGraphicsSelectorObject; /* object copied from */
 extern GraphicsAppState gSaveManagerHigh;
 extern void RenderResizedAnimationFrames(GraphicsObjectMenu *, s32, s32, s32);
 

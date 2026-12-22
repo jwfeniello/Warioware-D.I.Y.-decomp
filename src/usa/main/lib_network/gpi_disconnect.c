@@ -1,5 +1,6 @@
 /* GameSpy GP: end of the connection. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 #define NULL 0
 
@@ -17,9 +18,7 @@ int gpiDisconnectCleanupProfile(GPIConnection **connection, GPIProfile *profile)
 int gpiProfileMap(GPIConnection **connection,
                   int (*function)(GPIConnection **, GPIProfile *), int data);
 void gpiDestroyPeer(GPIConnection **connection, GPIPeer *peer);
-void nonport_closesocket(int socket);
 void nonport_shutdown(int socket, int how);
-void gsifree(void *memory);
 void gpiAppendStringToBuffer(GPIConnection **connection, GPIBuffer *buffer, const char *text);
 void gpiAppendIntToBuffer(GPIConnection **connection, GPIBuffer *buffer, int value);
 void gpiRemoveOperation(GPIConnection **connection, GPIOperation *operation);

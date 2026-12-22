@@ -1,9 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
-int OS_DisableInterrupts();
-void OS_RestoreInterrupts(int), MpAssertFailed(int), TransferAssertFailed(int),
-    ExchangeTransferRequests(TransferWorker *), OS_WakeupThreadDirect(void *);
+void ExchangeTransferRequests(TransferWorker *);
 }
 /* Interrupts are off while one of these exists. */
 struct InterruptGuard {

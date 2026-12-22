@@ -1,9 +1,9 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/ov020_microgame_play.h"
 
 #define MIN_TEMPO 120
 #define MAX_TEMPO 240
 
-void ClampInt(int *value, int min, int max);
 
 /* Tempo rule of a round set (the selectors call it with the round number
  * gamesPlayed, the set size, the index in the set and the cycle = round /

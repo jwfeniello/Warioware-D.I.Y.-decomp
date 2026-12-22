@@ -4,12 +4,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern s32 gShopBooth;
-extern s32 gShopEntryMode;
 extern u8 target_021a2b67;
-void SetControlVisibility(void *, s32);
-void SetEntryAnimation(void *, s32, s32);
 
 /* Shows the arrows of the booth view that lead to another booth: up from
  * the bottom row, down from the top row, left from the right column and

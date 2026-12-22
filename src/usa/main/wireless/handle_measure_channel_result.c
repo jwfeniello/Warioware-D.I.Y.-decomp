@@ -1,4 +1,5 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -19,7 +20,6 @@ struct ParentParamChannel {
     u16 channel;
 };
 s32 MeasureNextChannel(MpMgr *, u16 *);
-void MpAssertFailed(s32);
 /* CompleteMpStep (0x0201eef0) ends the step in flight to `state`
  * (stepDone); FailMpStep (0x0201ef1c) also marks it failed. */
 void CompleteMpStep(MpMgr *, s32 state);

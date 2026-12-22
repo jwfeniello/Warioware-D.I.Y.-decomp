@@ -1,7 +1,7 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect();
-void ShowButtonStateAndPlaySound();
 
 /* Press handler of the five track buttons: mutes the button's track
  * (trackOn[id] = 0, animation 2) or turns it on again (animation 1). */

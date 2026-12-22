@@ -1,8 +1,8 @@
 /* GameSpy GP: small helpers of the presence client. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 extern void ArrayFree(GSArray *array);
-extern void gsifree(void *memory);
 extern int gpiAppendStringToBufferLen(GPIConnection **connection, GPIBuffer *buffer,
                                       const char *text, int length);
 extern int target_02060b9c(GPIConnection **connection, GPIBuffer *buffer,

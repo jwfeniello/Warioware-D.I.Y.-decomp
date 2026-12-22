@@ -1,9 +1,8 @@
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void ReadBackupChipId();
 void MakeBrandCode();
-void MIi_CpuClearFast();
-void MI_CpuCopy8();
 extern u8 gCreationMagic[];
 extern int gBackupDevice;
 extern SaveManager gSaveManager;

@@ -1,9 +1,8 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Callbacks are copied as two words. */
 typedef struct { unsigned int word[2]; } CallbackWords;
-int PushShownMotionKeyframe();
-int ClearMotion();
 extern unsigned char gCaseCallbacks[];
 #define CASE_CALLBACK(i) (*(const CallbackWords *)(gCaseCallbacks + (i) * 8))
 #define CASE_CB_SCROLL 2           /* gCaseCallbacks: the step of a slide */

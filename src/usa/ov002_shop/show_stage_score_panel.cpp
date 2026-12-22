@@ -2,6 +2,8 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 /* Three digit-sprite indexes. */
 struct Slots {
@@ -14,8 +16,8 @@ extern MemberCallbackRecord gNoCallback;
 extern Slots gShopScoreDigitSlots;
 extern int gShopEntryMode, gShopSlot;
 extern SaveRecord gSaveManager;
-void SetControlVisibility(SceneList *, int), SlideNumberRows(ShopScene *, SceneList *, int),
-    ClampInt_021eaaec(int *, int, int), DisplayMenuNumber(ShopScene *, MenuSprite *, int, int);
+void SlideNumberRows(ShopScene *, SceneList *, int),
+    DisplayMenuNumber(ShopScene *, MenuSprite *, int, int);
 }
 
 /* Shows (`show`) or hides the score panel of the stage menu: clears the

@@ -1,5 +1,7 @@
 #include "wwdiy/widget.h"
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 
 /* Tag callback of the text drawing: gets the tag's first byte and its info. */
@@ -8,12 +10,7 @@ typedef void (*TagCallback)(unsigned short tag, TextTagInfo *info);
 extern unsigned char gTouchInput[];
 
 u32 *LoadFile(const char *path, int flags);
-u32 *AllocWithFlags(unsigned int size, int flags);
-void FreeHeapLocked(void *block);
-void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
-void MI_UncompressLZ8(const void *source, void *destination);
 void NNS_G2dGetUnpackedAnimBank(void *file, const void **animations);
-unsigned short *GetTouchPosition(void *input); /* x, y */
 int GetTextMaxLineWidth(const void *font, int horizontalSpacing, const char *text);
 void DrawOrientedTaggedText(SceneTextCanvas *canvas, int x, int y, int color, const char *text,
                             TagCallback callback, void *param);

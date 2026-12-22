@@ -2,27 +2,18 @@ typedef unsigned int u32;
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 
-s32 ** DestructDisplayContainer(s32 **);
-s32 ** DestructKeyboard(s32 **);
-s32 ** DestructMask(s32 **);
-s32 ** DestructEventProc(s32 **);
 /* The vtables (see ConstructMicrogameMaker). */
 extern s32 target_021ed184;
-extern s32 vtable_CGTHome_021ed6e0;
-extern s32 vtable_CGTHome;
-extern s32 vtable_CGTHome_021ed7b0;
-s32 DestructSoundPlayer(void *);
-s32 DestructMotion(void *);
-s32 DestructSprite(void *);
-s32 DestructDisplayButton(void *);
-s32 DestructRadioButtonContainer(void *);
-s32 DestructSavingWindow(void *);
-void * DestructImageBuffer(void *);
-void * DestructTilemap(void *);
-void * DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseMakerResources(void *);
 
 /* Frees a widget array and then the list in front of it. */

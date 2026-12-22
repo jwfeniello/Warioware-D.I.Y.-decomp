@@ -1,11 +1,12 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_script.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
-extern int gShipKind;
 extern SceneCallback gShipCallbacks[];
-void SetControlVisibility(ShipSprite *, int), StartMotionDelay(ShipSprite *, unsigned short);
-int GetAnimationFrameCount(int), NNS_G2dGetAnimSequenceByIdx(void *, unsigned short);
 }
 
 /* SHIP_CB_INTRO_SECOND, preview[0]'s `done`: shows preview[1] and [2] and

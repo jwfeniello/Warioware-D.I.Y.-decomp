@@ -1,4 +1,8 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern char gRecordHomeFolder[];  /* "Menu/RTH" */
@@ -6,15 +10,11 @@ extern char gRecordHomeScreenFile[];  /* "RTHB0.NSCR" */
 void InitPreviewSceneDisplay(RecordHome *home);
 void SelectPreviewScenePage(RecordHome *home);
 void SelectPreviewPageAndAnimate(RecordHome *home);
-void PlaySoundEffect(void *, int);
-void SetControlVisibility(void *, int);
 void SetRomDirectory(const char *directory);
 void LoadScreenTilemap(BgLayer *, const char *file, int, int);
 void CopyWholeTilemap(BgLayer *, int, void *);
 void ApplyRecordEditLock(RecordHome *home);
-void NNS_SndPlayerStopSeqByPlayerNo(int player, int fadeFrames);
 int GetSpeedScaledValue(RecordHome *home);
-int _s32_div_f(int, int);
 }
 
 #define TAB_SOUND 13

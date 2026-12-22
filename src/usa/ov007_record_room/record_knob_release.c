@@ -2,10 +2,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern SceneCallback gNoCallback;
-void PlaySoundEffect(void *, s32);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
 /* Release handler of the volume knob: ends its drag. */
 void ReleaseRecordVolumeKnob(RecordPlayer *player, RecordSprite *knob) {

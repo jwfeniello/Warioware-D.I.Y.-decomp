@@ -1,10 +1,10 @@
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 /* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
  * hence the casts at their calls. */
 extern "C" {
-extern int gGraphicsEditFrame; /* frame being edited */
 void FillCanvas(GraphicsCanvas *, int), UpdateUndoButton(GraphicsEditor *);
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
 }

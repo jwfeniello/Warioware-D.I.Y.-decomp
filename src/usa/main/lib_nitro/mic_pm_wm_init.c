@@ -1,6 +1,6 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern int PMi_SetAmp(int on);
 extern int WmInitCore(void *buffer, int dmaChannel, u32 size);
 
 typedef struct MicWork {

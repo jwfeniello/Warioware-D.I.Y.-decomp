@@ -2,19 +2,9 @@ typedef unsigned char u8;
 typedef int s32;
 typedef short s16;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
-extern "C" {
-void MoveDisplayObjectTo(void *p, int x, int y, int c, int d);
-void PlaceDisplayObject(void *p, int x, int y);
-void SetControlVisibility(void *p, int on);
-void SetSpriteAnimationIndex(void *p, s16 v);
-void CopySoundTrackIcon(void *self, void *p);
-void ClearMotion(void *p);
-void PushShownMotionKeyframe(void *p, int a, int b, int c, int d, int e);
-void PushAnimationKeyframe(void *p, int a, int b, int c, int d, int e, int f, int g);
-void PushAnimationChangeKeyframe(void *p, int a, int b);
-void UploadDrumPreviewTiles(void *self);
-}
 
 /* The widget's virtual function table; slot 3 is called with 0x1000 (1.0
  * in 20.12 fixed point). */

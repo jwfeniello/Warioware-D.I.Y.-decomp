@@ -1,15 +1,17 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern short gGraphicsEditColor;     /* the drawing colour */
 extern short SelectGraphicsColor_data_02200d3c[];   /* press sound per colour, every 32nd entry */
-extern unsigned gGraphicsColorPage;  /* optionPage when the colour was chosen */
-extern int gGraphicsEditTarget;       /* enum GraphicsEditTarget */
-void ApplyGraphicsSelection(GraphicsEditor *), FinishGraphicsToolStep_021f4ea4(GraphicsEditor *),
-    DrawPatternToolIcon(GraphicsEditor *, int), SetEntryAnimation(GraphicsWidget *, int, int),
-    SetSpriteAnimationIndex(u8 *, int), PlaceColorMark(GraphicsEditor *),
-    PlaySoundEffect(GraphicsSound *, int), MoveGraphicsToolHighlight(GraphicsEditor *, GraphicsButton *);
+void ApplyGraphicsSelection(GraphicsEditor *),
+    FinishGraphicsToolStep_021f4ea4(GraphicsEditor *),
+    DrawPatternToolIcon(GraphicsEditor *, int),
+    PlaceColorMark(GraphicsEditor *),
+    MoveGraphicsToolHighlight(GraphicsEditor *, GraphicsButton *);
 }
 
 /* Press handler of the colour buttons: finishes the running step, stores

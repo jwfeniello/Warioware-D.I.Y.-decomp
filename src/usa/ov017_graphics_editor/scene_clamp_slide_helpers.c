@@ -2,12 +2,12 @@ typedef unsigned int u32;
 typedef int s32;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void MoveDisplayObjectTo();
-void SetEntryAnimation();
 void DestroySceneWidgetResources();
-void ShowButtonStateAndPlaySound();
-extern u32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 
 void CallDestroySceneWidgetResources(void) {
     DestroySceneWidgetResources();

@@ -1,5 +1,6 @@
 #include "wwdiy/event_script.h"
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_display.h"
 
 void ReplaceSceneMode(void *manager, int mode);
 void RequestSceneMode(void *manager, int mode);
@@ -7,7 +8,6 @@ void ReturnToPreviousScene(void *manager);
 void PlayMusicOnce(SoundSystem *, int music);
 void StopMusic(SoundSystem *, int frames);
 void LoadScreenSoundGroup(SoundSystem *, int group);
-void SetEntryAnimation(MenuSprite *, int animation, int frame);
 void CancelPromptWindow();
 void LoadEventScene();
 void UnloadEventScene();

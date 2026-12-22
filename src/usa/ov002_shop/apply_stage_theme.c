@@ -2,11 +2,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
 
 extern s32 GetThemeStageIndex();
-extern s32 gShopSlot;
-extern u8 gSaveStageThemes[];
-extern void SetEntryAnimation();
 
 /* First button of the "Change Design" window (step 91): takes the theme
  * the marker dialogSprites[5] was left on (its id), shows it on

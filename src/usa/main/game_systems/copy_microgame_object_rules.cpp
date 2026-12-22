@@ -1,12 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern "C" {
-int IsObjectRuleSlotUsed(u8 *, int, int), CountActiveMicrogameObjects(u8 *);
-void CopyRuleEntries(u8 *, const u8 *),
-    WriteRuleBits(u8 *, unsigned, unsigned, unsigned);
-unsigned ReadRuleBits(const u8 *, int, int),
-    ClampRuleField(unsigned, unsigned, unsigned);
-}
 // A packed bit field clamped to 0..maximum, as the decoder reads it.
 static inline unsigned ReadPackedField(const u8 *entry, int offset, int width,
                                        unsigned maximum) {

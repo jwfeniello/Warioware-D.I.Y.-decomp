@@ -2,13 +2,13 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* Entry 34 of the callback table: ShowGraphicsEditorMainControls. */
 #define CALLBACK_SHOW_MAIN_CONTROLS 34
 
 extern GraphicsCallback gPaintScreenCallbacks[]; /* the callback table */
-void StartDisplayFade(void *, s32, s32, s32, s8);
-void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, u8, s32, s32);
 
 /* Press handler of picker button [34] while an animation is picked: closes
  * the frame picker. Starts the grid control animation with

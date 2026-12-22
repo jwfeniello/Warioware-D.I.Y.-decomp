@@ -1,15 +1,14 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[], gNoCallback;
 extern unsigned char gMessageBank[];
 extern MpMgr *gMpMgr;
-int GetMessageString(unsigned char *, int);
-int IsInStore(CenterScene *);
-void PlaySoundEffect(unsigned char *, int), SetSignalShown(CenterScene *, int, int),
-    EndMpChildSession(MpMgr *),                 /* stops searching */
+void SetSignalShown(CenterScene *, int, int), EndMpChildSession(MpMgr *),
     ConnectToChosenParent(MpMgr *), StopWatchingLink(CenterScene *),
     WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
-    ShowWindowText(CenterScene *, int text, void *, BgLayer *),
     ShowPromptSingleB(CenterScene *, SceneCallback onCancel, SceneCallback),
     ShowPromptPlain(CenterScene *, MenuSprite *, SceneCallback onClose);
 }

@@ -1,20 +1,21 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex;
 }
 extern "C" {
-extern int gMusicEditTempo; /* tempo index, or -1 for 120 BPM */
 /* Volume levels (0, 32, 64, 96, 127), pan offsets (-64 .. +64) and the
  * enum KeyShape of each note slot. */
-extern const u8 target_021fb128[], gKeyboardKeyShapes[];
+extern const u8 target_021fb128[];
 extern const signed char target_021fb120[];
 void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, int, int, int, int, int), NNS_SndPlayerSetVolume(MusicSound *, int),
     NNS_SndPlayerSetTrackPan(MusicSound *, int, int), NNS_SndPlayerSetTempoRatio(MusicSound *, unsigned short),
     SetSpriteAnimationIndex(u8 *, short);
 }
-extern "C" int _s32_div_f(int, int);
 
 #define EDIT_PATTERN (gMusicEditSong->patterns[gMusicEditPatternIndex])
 #define TRACK_HANDLE(track) (&editor->trackSounds[track])

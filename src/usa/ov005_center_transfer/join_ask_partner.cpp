@@ -1,18 +1,14 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* Entries of the callback table, by number. */
 #define gStep536WatchPartnerRefusal JoinAskPartner_data_02206060
 extern "C" {
 extern SceneCallback gCenterSteps2[], gStep536WatchPartnerRefusal, gNoCallback;
-extern unsigned char gMessageBank[];
-int GetMessageString(unsigned char *, int);
-void StartLinkStep(CenterScene *, SceneCallback),
-    WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
-    ShowHint(CenterScene *, int, int), SetMessageArg(MenuTextBuffer *, int, int),
-    ExpandTextMarkers(MenuTextBuffer *, int), ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *),
-    ShowPromptChoice2(CenterScene *, MenuWidget *, SceneCallback first, SceneCallback second, SceneCallback,
-                      SceneCallback, SceneCallback),
-    ListenForCommand(CenterLink *);
+void StartLinkStep(CenterScene *, SceneCallback), WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost), ShowHint(CenterScene *, int, int), SetMessageArg(MenuTextBuffer *, int, int), ShowPromptChoice2(CenterScene *, MenuWidget *, SceneCallback first, SceneCallback second, SceneCallback,
+                      SceneCallback, SceneCallback), ListenForCommand(CenterLink *);
 }
 
 /* The same question for the player who joined (childAsks): a copy of the

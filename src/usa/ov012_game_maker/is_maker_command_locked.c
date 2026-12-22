@@ -1,8 +1,8 @@
 typedef unsigned int uint;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
 
-extern int gEditLock;
 extern u8 gSaveManagerHigh[];
 
 /* Returns whether the command text is locked: never with MAKER_EDIT_FREE or

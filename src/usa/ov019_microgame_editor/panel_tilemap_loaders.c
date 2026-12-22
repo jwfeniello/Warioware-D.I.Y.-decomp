@@ -2,13 +2,12 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
+#include "wwdiy/decls/main_graphics.h"
 
 s32 SetRomDirectory();
-s32 FillTilemapRange();
 s32 CopyWholeTilemap();
 s32 CopyTilemapRectangle();
 s32 LoadScreenTilemap();
-s32 FillTilemapSequence();
 s32 MapTileLayerToBg();
 /* The loaders below set gScreens (data_020c94f4, the settings of both
  * screens; words 0x70 and 0x198 have no field name yet) and the BG

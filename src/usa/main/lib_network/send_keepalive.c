@@ -1,9 +1,8 @@
 /* GameSpy qr2: keeps the connection to the master server open. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-int nonport_sendto();
 extern int qr_add_packet_header();
-u32 current_time();
 
 #define QR2_PACKET_KEEP_ALIVE 8
 

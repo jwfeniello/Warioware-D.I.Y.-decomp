@@ -1,10 +1,10 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
 extern SceneCallback gShipCallbacks[];
-void SetControlVisibility(ShipSprite *, int);
-void StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
 /* SHIP_CB_INTRO_END, preview[2]'s `done`: hides the intro's sprites

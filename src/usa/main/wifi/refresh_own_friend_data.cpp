@@ -1,11 +1,11 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* ov030, probably NitroDWC's account calls: 0x02245694
  * DWC_CreateFriendKey(userData), 0x022456c8 DWC_CreateFriendKeyToken,
  * 0x02245704 DWC_CreateExchangeToken. */
 extern "C" {
-void TransferAssertFailed(int);
-void MI_CpuCopy8(void *, void *, unsigned);
 unsigned long long target_02245694(TransferUserData *);
 void target_022456c8(TransferFriend *, unsigned long long),
     target_02245704(TransferUserData *, TransferFriend *);

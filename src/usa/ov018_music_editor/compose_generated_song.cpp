@@ -1,6 +1,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 extern u8 gRandom[]; /* random number state */
 extern GeneratorChord ComposeGeneratedSong_data_02200bf0[GENERATOR_STYLES][7]; /* 7 chords per style */
@@ -12,7 +13,6 @@ extern GeneratorRhythm *ComposeGeneratedSong_data_022004d0[], *ComposeGeneratedS
 extern GeneratorDrumPattern *ComposeGeneratedSong_data_022004a0[];
 extern GeneratorPreset *ComposeGeneratedSong_data_0220c4fc[], *ComposeGeneratedSong_data_0220c4f0[];
 extern GeneratorRhythmPreset *ComposeGeneratedSong_data_0220c4e4[];
-unsigned NextMicrogameRandomValue(void *);
 void GenerateChordSequence_021f9a60(SongGeneratorPanel *),
     ChooseGeneratedRhythmPatterns(SongGeneratorPanel *),
     GenerateSongMelody(SongGeneratorPanel *, MusicPattern *),

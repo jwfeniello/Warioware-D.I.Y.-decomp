@@ -1,9 +1,8 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void OS_Terminate(void);
 extern void SNDi_SetPlayerParam(int playerNo, u32 offset, int value, int size);
 extern void SNDi_SetTrackParam(int playerNo, u32 trackMask, u32 offset, int value, int size);
-extern void PushCommand_impl(int command, u32 value0, u32 value1, u32 value2, u32 value3);
 
 /* Offsets in the ARM7 driver's records. */
 #define PLAYER_PARAM_PRIORITY 4

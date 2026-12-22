@@ -2,9 +2,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-/* Declared without parameters, as the matched code was built. */
-s32 ShowButtonStateAndPlaySound();
 
 /* Animations of the technique buttons and their marks. */
 #define BUTTON_LOCKED 9

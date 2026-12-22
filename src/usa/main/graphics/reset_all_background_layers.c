@@ -1,6 +1,6 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern void FillTilemapCells();
 
 /* Clears the cells of all eight BG layers to 0 and marks each `visible`,
  * so its cells are sent to VRAM every frame. `layers` is not used; the

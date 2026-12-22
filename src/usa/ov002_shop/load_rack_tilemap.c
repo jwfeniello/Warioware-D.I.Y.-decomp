@@ -2,11 +2,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 /* LoadRackTilemap_data_021ed34c: the rack tilemaps, ShopRackO0, ShopRackD, ShopRackO1
  * and ShopRackM.NSCR; str_Menu_Shop_ov002: "Menu/Shop". */
 extern s32 LoadRackTilemap_data_021ed34c;
-extern s32 gShopKind;
 extern s32 str_Menu_Shop_ov002;
 void SetRomDirectory(s32 *);
 void ReleaseTilemapCells(void *);

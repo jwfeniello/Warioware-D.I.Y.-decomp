@@ -1,15 +1,18 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
 extern u8 gRecordHomeFolder[];   /* "Menu/RTH" */
 extern u8 str_RTHBName_NSCR[];   /* "RTHBName.NSCR" */
 extern SceneCallback gRecordHomeHandlers[];
-void PickRandomMessageFromBank30(unsigned char *), ResetKeyboardResult(Keyboard *),
-    LoadKeyboard(Keyboard *, int, int, int, int), ShowKeyboardRandomButton(Keyboard *, int),
-    SetKeyboardText(Keyboard *, char *), SetControlVisibility(void *, int),
-    JumpObjectMotionToForwardEnd(MenuSprite *), SetMotionReverse(MenuSprite *, int), SetRomDirectory(u8 *),
-    LoadScreenTilemap(BgLayer *, u8 *, int, int), DrawPromptTextLayer(u8 *, CanvasSurface *, int);
+void PickRandomMessageFromBank30(unsigned char *),
+    ResetKeyboardResult(Keyboard *),
+    LoadKeyboard(Keyboard *, int, int, int, int),
+    ShowKeyboardRandomButton(Keyboard *, int),
+    SetKeyboardText(Keyboard *, char *), SetRomDirectory(u8 *),
+    LoadScreenTilemap(BgLayer *, u8 *, int, int);
 }
 
 /* The title's last byte: the title is at most 24 bytes. */

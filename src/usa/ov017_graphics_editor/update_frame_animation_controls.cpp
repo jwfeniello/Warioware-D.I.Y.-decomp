@@ -2,6 +2,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
@@ -9,9 +11,6 @@ extern "C" GraphicsAppState gSaveManagerHigh;
 extern "C" s32 GetObjectArtFrameCount(u8 *, s32, s32);
 extern "C" s32 gGraphicsEditObject; /* object being edited */
 extern "C" s32 gGraphicsEditAnimation; /* animation being edited */
-extern "C" void SetSpriteAnimationIndex(void *, s16);
-extern "C" void SetControlVisibility(void *, s32);
-extern "C" void SetEntryAnimation(void *, s32, s32);
 
 #define PLAYBACK_BUTTON 8     /* frameWidgets[8]: shows animationPlaying */
 #define PLAYBACK_DISABLED_ICON 0x178

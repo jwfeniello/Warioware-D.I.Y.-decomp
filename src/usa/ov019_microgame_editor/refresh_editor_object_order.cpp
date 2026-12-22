@@ -1,13 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 /* EditorControl.touchState as bit fields: bit 6 is CONTROL_HELD. */
 struct ButtonFlags {
   unsigned char unused : 6, held : 1, remaining : 1;
 };
 extern "C" {
 extern u8 gSaveManagerHigh[];
-int CountActiveMicrogameObjects(u8 *);
-void MoveDisplayObjectTo(EditorControl *, int, int, int, int), PlaySoundEffect(void *, int);
 }
 /* The game being edited; addressed from 021cad24 like the retail code. */
 #define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))

@@ -1,9 +1,6 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_system.h"
 
-/* Declared returning int, as the matched source had them (implicit int). */
-int ReplaceSceneMode();
-int RequestSceneMode();
-int ReturnToPreviousScene();
 int UpdateSavedCreationCopy();
 int WriteSaveAndWait();
 int InitBlankRecord();

@@ -1,6 +1,6 @@
 #include "wwdiy/center.h"
-void SetFooterButton();
-extern int gCenterFriendRow;
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 int SelectFriendPage();
 
 /* A page tab of the friends' crates (1, 6, 11 ... 46) was pressed: OK waits

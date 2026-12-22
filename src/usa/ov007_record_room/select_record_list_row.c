@@ -4,9 +4,9 @@ typedef int s32;
 typedef unsigned int uint;
 typedef unsigned char byte;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern s32 LoadPlaylistRecord();
-extern void PlaySoundEffect();
-extern void InitTempoTiming();
 extern void StartRecordRowDrag();
 extern void StopRecordVoices();
 extern void DrawRecordCardLabels();

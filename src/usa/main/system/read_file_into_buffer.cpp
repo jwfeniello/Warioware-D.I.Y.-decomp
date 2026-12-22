@@ -1,4 +1,6 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 /* An FSFile (NitroSDK), 0x48 bytes: only the file's extent in the ROM is
  * read here. */
@@ -9,13 +11,9 @@ struct File {
   unsigned tail[7];
 };
 extern "C" {
-extern BackupDevice gBackupDevice;
-void FS_InitFile(File *), RetryCardOperation(BackupDevice *),
-    DC_FlushRange(void *, unsigned), FreeHeapLocked(void *),
-    FS_CloseFile(File *);
+void FS_InitFile(File *), DC_FlushRange(void *, unsigned), FS_CloseFile(File *);
 int FS_OpenFile(File *, const char *),
     FS_ReadFile(File *, void *, unsigned);
-void *AllocWithFlags(unsigned, int);
 }
 
 /* Reads the file at `path` into `data`, or into a new heap block when

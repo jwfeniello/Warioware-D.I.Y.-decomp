@@ -1,4 +1,6 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wireless.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern SceneCallback gCenterStepShowConnectMenu;
@@ -11,10 +13,7 @@ extern SceneCallback gCenterStepShowBoxChoice;
 #define kShowConnectMenu_2 gCenterStepShowConnectMenu_4  /* 021e4690 */
 #define kShowExchangeShelf gCenterStepShowExchangeShelf  /* 021e5ddc */
 #define kShowBoxChoice_1 gCenterStepShowBoxChoice  /* 021e5630 */
-extern int gSaveManager;
 extern int target_021e5c74();              /* ReturnAfterConnectionEnd, below */
-extern void *gMpMgr;
-int IsMpSessionOff();
 
 /* Slides back to the first menu. */
 void ReturnToConnectMenu(CenterScene *scene) {

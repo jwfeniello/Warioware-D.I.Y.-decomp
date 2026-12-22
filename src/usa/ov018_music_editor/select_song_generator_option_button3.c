@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern void PlaySoundEffect(void *, int);
-extern void MoveDisplayObjectToObject(MusicWidget *, MusicWidget *, unsigned short, int);
-extern void SetEntryAnimation(MusicWidget *, int, int);
 
 /* Option button handler of the song generator's third option prompt (the style): if
  * `button` is not the chosen option, gives the old option its normal

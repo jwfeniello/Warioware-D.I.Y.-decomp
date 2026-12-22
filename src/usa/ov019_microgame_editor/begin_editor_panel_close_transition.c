@@ -4,16 +4,13 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern EditorCallback gNoCallback;  /* the empty callback */
 s16 GetEditorToolbarOffset(MicrogameEditor *);
-void PlaySoundEffect(unsigned char *player, s32 sound);
-void StopSoundPlayer(unsigned char *handle, s32);
-void SetControlVisibility(void *control, s32 visible);
-void SetMotionReverse(void *control, s32 active);
 void PlayMotionWithCallback(EditorPanel *, s32 slot, EditorCallback callback);
-void MoveDisplayObjectTo(EditorPanel *, s16 x, s32 y, u16, u8);
-void ReturnMessageBar(MicrogameEditor *);
 void PlaceEditorListPanels(MicrogameEditor *, s32, s32 closingSetup);
 void SetEditorBgMode2(MicrogameEditor *);
 void AnimateEditorPanel(MicrogameEditor *);

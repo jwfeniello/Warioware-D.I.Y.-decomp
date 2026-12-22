@@ -1,4 +1,5 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* The 12-byte record StartUpdateRecord takes (rankNextRecord). */
 struct RankRecord {
@@ -22,11 +23,10 @@ struct RankRecord {
  * 0x0224a99c DWC_RnkShutdown, 0x0224a894 DWC_RnkInitialize(initdata,
  * userData). */
 extern "C" {
-void DWC_GdbProcess(), TransferAssertFailed(int);
+void DWC_GdbProcess();
 int DWC_GdbGetState(), DWC_GdbGetAsyncResult(), DWC_GdbShutdown(),
     DWC_GdbInitialize(const char *, TransferUserData *);
-void StartUpdateRecord(TransferWorker *, int, int, RankRecord *, int),
-    StartDownload(TransferWorker *, int, int, int), SetLocalTransferError(TransferWorker *, int, int);
+void SetLocalTransferError(TransferWorker *, int, int);
 void BeginOperationFinish(TransferOperation *), EndTransferOperation(TransferOperation *),
     BeginTransferOperation(TransferOperation *), SetOperationRunning(TransferOperation *);
 }

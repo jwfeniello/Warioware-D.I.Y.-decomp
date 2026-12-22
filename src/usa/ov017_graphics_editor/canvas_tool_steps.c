@@ -3,12 +3,12 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility(GraphicsWidget *, s32);
 void DrawEditorGlyphWithSprite(GraphicsEditor *, s32);
 void ApplyGraphicsSelection(GraphicsEditor *);
 void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
-extern s32 gGraphicsEditFrame; /* frame being edited */
 
 /* The ITCM canvas tool steps: each draws one step into the canvas and
  * returns nonzero when the operation is complete. */

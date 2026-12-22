@@ -1,14 +1,12 @@
 #include "wwdiy/center.h"
-void Transfer_QueueWorkerCommand2();
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/main_wifi.h"
 extern const char gCenterFieldEnable[]; /* "m_enable" */
 extern const char gCenterCrateTable[]; /* "box_us_eu" */
 extern const char gCenterFieldFileId[]; /* "m_file_id" */
 extern SceneCallback gCenterSteps2[];
-extern int gCenterCrateKind;
-extern int gCenterCrateSlot;
 extern CenterWork *gCenterWork;
-int GetTransferHolder();
-int Transfer_RequestOperationCEnabled();
 CenterCrateSlot * GetOpenCrateSlot();
 
 /* Request step: empties the selected slot's record on the server (m_enable

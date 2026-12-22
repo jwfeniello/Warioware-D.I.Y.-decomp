@@ -1,21 +1,23 @@
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
-extern u8 gSaveManagerHigh[], gMessageBank[];
+extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord gNoCallback;  /* the empty callback */
-int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
-    CountActiveMicrogameObjects(u8 *game), GetMessageString(u8 *, int),
+int ReadRuleBits(const void *bits, int start, int width),
+    CountActiveMicrogameObjects(u8 *game),
     GetEditorToolbarOffset(MicrogameEditor *);
-void SetControlVisibility(EditorControl *, int), PlaceDisplayObjectAt(EditorControl *, EditorControl *),
-    ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
+void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowRuleTextPage(MicrogameEditor *), ShowExamplePage(MicrogameEditor *),
-    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ShowEditorQuestionButtons(MicrogameEditor *),
-    MoveDisplayObjectTo(EditorPanel *, int x, int y, int, int),
-    PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord), RedrawEditorOptionButtons(MicrogameEditor *),
-    NNS_SndPlayerSetVolume(u8 *sound, int volume);
+    PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord),
+    RedrawEditorOptionButtons(MicrogameEditor *);
 }
 /* EditorControl.flags bit 7 (CONTROL_BUSY, probably "disabled") as a
  * bit-field, as the retail code writes it. */

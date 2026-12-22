@@ -1,4 +1,7 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
@@ -16,11 +19,8 @@ typedef unsigned char u8;
 #define SCROLL_FRAMES 3
 
 extern s32 gTouchInput;
-extern u8 gCompanyRoom;
 s16 GetCompanyListTop(CompanyScene *, u8);
 u16 GetCurrentTouchY(s32 *touch);
-void PlaySoundEffect(void *, s32);
-void MoveDisplayObjectTo(MenuWidget *, s16, s32, u16, u8);
 
 /* The list's bar tapped (listSprites[0]): below the handle it scrolls a
  * page down, above it a page up (scrollPending), starting with one row

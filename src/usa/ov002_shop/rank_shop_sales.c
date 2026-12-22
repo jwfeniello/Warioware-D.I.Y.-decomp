@@ -3,6 +3,7 @@ typedef int s32;
 typedef short s16;
 typedef signed char s8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/ov002_shop.h"
 #define NULL 0
 
 /* Declared without prototypes, as the matched code was compiled. */
@@ -10,11 +11,9 @@ s32 FreeHeapLocked();
 s32 MI_CpuFill8();
 s32 qsort();
 extern s32 gSaveManager;
-s16 IsRankableItem();
 s32 GetGameSalesToday();
 s32 GetGameSalesLastWeek();
 s32 GetGameTotalSales();
-s32 CompareScoreRecords();
 u32 AllocWithFlags();
 u32 CollectScoredMenuEntries();
 void SplitRankingByGroup();

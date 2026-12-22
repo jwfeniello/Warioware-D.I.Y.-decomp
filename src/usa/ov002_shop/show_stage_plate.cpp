@@ -1,14 +1,14 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern int gShopSlot;
 extern MemberCallbackRecord gShopSteps[];
-extern u8 gSaveStageThemes[];
 void LoadViewBackgrounds(ShopScene *, int, int, int),
-    DrawStagePlate(ShopStagePlate *, int), SetControlVisibility(void *, int),
-    SlideCaseIn(ShopStagePlate *), SetEntryAnimation(MenuSprite *, int, int),
+    DrawStagePlate(ShopStagePlate *, int), SlideCaseIn(ShopStagePlate *),
     ShowStageScorePanel(ShopScene *, int);
 int GetThemeStageIndex(ShopScene *, int);
 }

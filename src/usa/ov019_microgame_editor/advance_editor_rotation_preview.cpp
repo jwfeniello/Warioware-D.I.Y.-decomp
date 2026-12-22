@@ -4,6 +4,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned u32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 
 /* The layout that gives the callback table its type: the scene's own
  * control (Parent) sits at 0x38 = 56, so casting a scene member function
@@ -28,8 +31,6 @@ struct PanelObject {
 extern "C" {
 extern Action gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 gRandom[];      /* probably a random generator (RandomState) */
-int ClampRuleValue(int, int, int), ReadRuleBits(u8 *, int, int),
-    RandomRangeInclusive_01ff80b4(u8 *, int, int);
 }
 
 /* Bits of the action being edited read here: a 2-bit direction mode at

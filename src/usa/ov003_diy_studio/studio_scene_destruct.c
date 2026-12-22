@@ -1,4 +1,7 @@
 #include "wwdiy/diy_studio.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/ov003_diy_studio.h"
 
 void DestructDisplayContainer(SceneList *list);
 void DestructMask(MenuMask *window);
@@ -7,14 +10,10 @@ void DestructMask(MenuMask *window);
  * the scene base takes. */
 extern int target_021dfa6c;
 extern int target_021dfbbc;
-extern int vtable_CHouse;
-extern int vtable_CHouse_021dfc8c;
 void DestructSoundPlayer(void *sound);
 void DestructMotion(void *motion);
 void DestructSprite(void *sprite);
-void *DestructSceneBase(void *scene, void *vtables);
 void OperatorDelete_02002878(void *block);
-void __cxa_vec_cleanup(void *array, int count, int size, void *destructor);
 void ShutdownStudioScene(DiyStudio *studio);
 
 /* The studio scene's destructor: frees what the scene loaded, then its

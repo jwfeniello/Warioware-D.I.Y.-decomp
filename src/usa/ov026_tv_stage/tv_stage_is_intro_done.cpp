@@ -1,10 +1,9 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 void SetTvPicture(TvStage *stage, int picture);
 int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int count, int loopFrom);
-void SetSpriteAnimationIfChanged(SpriteImage *image, short animation);
-void SetControlVisibility(StageSprite *sprite, int visible);
 }
 
 /* introDone (slot 45): a tick of the intro. The television is switched on

@@ -1,4 +1,6 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kStopStorageService gCenterSteps[380]  /* 021eaaa0 */
@@ -11,9 +13,6 @@ extern int ReadWeeklyEnd_data_02203adc;                /* "c" */
 extern int str_head;                /* "head" */
 extern int gCenterContestTable;                /* the table "contest_us" */
 extern CenterWork *gCenterWork;
-int GetTransferHolder();         /* the Wi-Fi worker */
-int Transfer_GetFileCount();                /* files that fit the last question */
-int Transfer_RequestOperationCEnabled();
 int IsChallengeOver();
 int HasDatePairFormat();
 void ReadContestEntries();

@@ -1,10 +1,9 @@
 typedef int s32;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern SceneCallback gNoCallback;
-void SetMotionReverse(void *, s32);
-void LoadShopkeeperPicture(void *, s32);
-void OpenMessageWindow(void *, s32);
 
 /* Step: redraws the text field sprite (sprites17900[0]) with the tiles
  * of its id, stops its animation and callback, and sets the message

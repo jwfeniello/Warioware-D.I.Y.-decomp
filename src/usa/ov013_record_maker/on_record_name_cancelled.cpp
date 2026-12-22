@@ -1,9 +1,8 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern SceneCallback gRecordHomeHandlers[];
-void SetMotionReverse(MenuSprite *, int);
-void StartMotionDelay(Keyboard *, int);
 }
 
 /* The keyboard's cancel (HOME_HANDLER_NAME_CANCELLED): closes the keyboard

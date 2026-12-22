@@ -1,13 +1,11 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Declared without a prototype, as the generated source had it. */
  ShowNextComicPage();
-/* gKeyInput (data_020c975c): +4 holds the keys newly pressed this frame,
- * probably; bit 0 is A. */
-extern unsigned char gKeyInput[];
 #define KEY_INPUT_PRESSED 4
 #define KEY_A 1
-extern int GetDisplayObjectY();
 
 /* COMIC_STEP_SCROLL, a control's step: scrolls BG2 of both screens with the
  * control's y, the sub screen to -y and the main screen 192 lines below

@@ -1,16 +1,18 @@
 
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
-extern short gArrangementLayoutX[]; /* x of the arrangement layout records */
 /* Background layer settings, as words: [125] (+0x1F4) is the sub screen's
  * x scroll (docs/microgame_editor.md). */
 extern int gScreens[];
 extern int target_021a2c0c; /* track copied in the track copy mode */
 extern u8 target_021a2b75;  /* probably the track copy mode */
 short GetArrangementBarY(ArrangementScene *, int);
-void InitTempoTiming(MusicTiming *, int), UpdatePlaybackTimeDigits(ArrangementScene *),
-    SetControlVisibility(void *, int), NotifyArrangementPattern(ArrangementScene *, int),
+void InitTempoTiming(MusicTiming *, int),
+    UpdatePlaybackTimeDigits(ArrangementScene *),
+    NotifyArrangementPattern(ArrangementScene *, int),
     UpdateSoundPatternMarker(ArrangementScene *);
 }
 

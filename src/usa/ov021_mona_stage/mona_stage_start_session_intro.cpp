@@ -1,13 +1,12 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern char gMonaDirectory[], gMonaFilmPaletteFile[];
 extern u8 gMonaSpritePalette[];
-int GetPaletteIndexForTarget(int);
-void SetRomDirectory(char *), StopSoundEffect(u8 *, int),
-    PlaySoundIfEnabled(u8 *, int), SetSpriteAnimParams(StageSprite *, int, int, int),
-    SetSpriteAnimationIndex(SpriteImage *, int), AddDisplayChild(PlayList *, StageSprite *),
-    LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int), LoadPaletteFile(PaletteBuffer *, char *, int);
+void SetRomDirectory(char *), SetSpriteAnimationIndex(SpriteImage *, int),
+    LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int);
 }
 
 /* Hook onSessionStart: a retry starts outside the temple again (where the

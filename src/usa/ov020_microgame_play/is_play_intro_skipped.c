@@ -1,5 +1,6 @@
 #include "wwdiy/microgame_play.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_system.h"
 
 /* data_020c97d8, the touch panel state (IsTouchPanelTouched reads it). */
 extern u8 gTouchInput[];
@@ -13,7 +14,6 @@ typedef struct ButtonState {
 } ButtonState;
 extern ButtonState gKeyInput;
 extern u8 gSaveMenuEntryState[BLENDER_STAGES];
-extern u8 WasTouchPressed(u8 *touch);
 
 #define BUTTON_A 1
 /* SaveRecord.stageState of a cleared entry. */

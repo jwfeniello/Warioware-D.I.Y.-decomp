@@ -1,6 +1,8 @@
 
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 #define MAX_FRAMES 4
 
@@ -11,9 +13,6 @@ extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation 
 extern struct GameRef {
   u8 *game;
 } gSaveWriteRecord;
-int GetObjectArtFrameCount(u8 *, int, int);
-int GetObjectFrameTileCount(u8 *, int), GetFreeObjectTileCount(u8 *);
-void SetEntryAnimation(GraphicsWidget *, int, int);
 }
 
 /* Greys out (animation 1, probably) the add frame button when the

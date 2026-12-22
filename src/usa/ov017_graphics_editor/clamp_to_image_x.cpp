@@ -1,8 +1,8 @@
 
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
-extern "C" void ClampInt_021e4664(int *, int, int);
 
 /* Clamps a canvas x to the columns of the image, which is centred in the
  * canvas surface. */

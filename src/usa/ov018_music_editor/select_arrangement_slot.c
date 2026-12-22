@@ -2,12 +2,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
-s32 SetSpriteAnimationIfChanged();
-s32 SetEntryAnimation();
 s32 PositionSoundPatternCursor();
-extern u32 gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
-extern u32 gArrangementSelectedSlot; /* selected slot */
 s32 IsArrangementHighlighting();
 s32 IsArrangementPlaying();
 

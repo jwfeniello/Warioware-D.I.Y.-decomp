@@ -1,10 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-extern int gMakerObject;
-void SetControlVisibility(void *control, int visible), PlaceDisplayObjectAt(void *control, void *target),
-    SetMotionReverse(void *control, int active), OpenMakerImportObjectPicker(MicrogameMaker *scene),
-    JumpObjectMotionToEnd(void *control);
+void OpenMakerImportObjectPicker(MicrogameMaker *scene);
 }
 
 /* Starts an object import, once the other game is shown: the cursor goes

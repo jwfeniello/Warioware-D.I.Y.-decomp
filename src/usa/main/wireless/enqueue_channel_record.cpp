@@ -1,7 +1,7 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
 void CopyChannelRecord(MpRecord *destination, MpRecord *source);
-void MpAssertFailed(int line);
 }
 
 /* Queues a copy of `record` for sending, if its AID is a connected peer:

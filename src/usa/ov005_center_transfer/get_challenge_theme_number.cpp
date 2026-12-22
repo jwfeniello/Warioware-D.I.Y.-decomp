@@ -1,7 +1,7 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern CenterWork *gCenterWork;
-unsigned ParseNumberText(char *);
 }
 
 /* The theme number of the open design challenge, at most 99; 0 when there is

@@ -1,12 +1,13 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern int gShopBooth, gShopOption;
 extern MemberCallbackRecord gShopSteps[];
-void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
-    QueueCanvasToVram(CanvasSurface *, int, int), ShowBoothOptionLogo(ShopScene *, int, int);
+void ShowBoothOptionLogo(ShopScene *, int, int);
 }
 
 /* Starts the slot widget's slide (FocusSelectedMenuSlot, SelectMenuCategory

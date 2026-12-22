@@ -1,6 +1,7 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void SetControlVisibility(ShipSprite *, int), DropShipSprite(ShipScreen *, ShipSprite *);
+void DropShipSprite(ShipScreen *, ShipSprite *);
 }
 
 /* SHIP_CB_NEXT_PAIR, conveyorList's keyframe callback: shows conveyor pair

@@ -1,10 +1,10 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 extern GraphicsCallback target_02205524[]; /* the object screen's callback table */
 void PlayMotionWithCallback();
-void StartDisplayFade();
 
 #define CALLBACK_ENTER_PAINT_SCREEN 15 /* EnterGraphicsSceneMode */
 

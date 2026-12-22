@@ -1,8 +1,8 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void gpAuthBuddyRequest();
 void gpDenyBuddyRequest();
-void OS_SNPrintf();
 void DWCi_Acc_SetBuddyFlag();
 void DWCi_Acc_SetFlag4();
 void DWC_SetGsProfileId();

@@ -1,15 +1,16 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov004_company.h"
 extern "C" {
-extern u8 gCompanyDojoResult;
 extern u8 str_Menu_Company[];   /* "Menu/Company" */
-extern u8 str_CompanyBDojoBResult0_NCGR_P[];   /* "CompanyBDojoBResult0.NCGR.P" */
 extern u8 str_CompanyBDojoBResult1_NCGR_P[];   /* "CompanyBDojoBResult1.NCGR.P" */
 extern u8 gSound[];   /* probably the menu music player */
 extern SceneCallback gNoCallback;
-void SetRomDirectory(u8 *), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    CopyWholeTilemap(BgLayer *, int, CompanyTilemap *),
-    StartDisplayFade(SceneFade *, int, int, int, int), PlayMusicOnce(u8 *, int);
+void SetRomDirectory(u8 *), CopyWholeTilemap(BgLayer *, int, CompanyTilemap *);
 }
 
 #define TARGET_MAIN_BG2 (GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2)

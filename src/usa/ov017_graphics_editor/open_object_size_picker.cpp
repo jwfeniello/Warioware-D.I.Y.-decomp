@@ -1,20 +1,21 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern u8 gMessageBank[];
 extern u8 target_021a0b20[]; /* the tilemap the background's window frame is drawn into */
-unsigned short GetFreeObjectTileCount(u8 *);
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
-unsigned GetArtBlocksPerFrame(int);
 u8 *GetMessageString(u8 *, int);
-void SetEntryAnimation(void *, int, int), DrawPromptTextLayer(GraphicsObjectMenu *, GraphicsSurface *, u8 *),
-    DrawFrameSizePickerTilemap_021fe378(GraphicsObjectMenu *), QueueTileLayerUpload(GraphicsTileLayer *),
+void DrawPromptTextLayer(GraphicsObjectMenu *, GraphicsSurface *, u8 *),
+    DrawFrameSizePickerTilemap_021fe378(GraphicsObjectMenu *),
+    QueueTileLayerUpload(GraphicsTileLayer *),
     MapTileLayerToBg(GraphicsTileLayer *, int, int, int, int, int, int),
     DrawTiledWindow(u8 *, int, int, int, int, GraphicsImageC *),
-    PlaceDisplayObjectAt(GraphicsWidget *, void *), SetControlVisibility(void *, int),
-    SetHelpText(u8 *, u8 *);
+    PlaceDisplayObjectAt(GraphicsWidget *, void *),
+    SetControlVisibility(void *, int), SetHelpText(u8 *, u8 *);
 }
 
 #define GAME_NO_BACKGROUND 0x3101      /* as in wwdiy/microgame.h */

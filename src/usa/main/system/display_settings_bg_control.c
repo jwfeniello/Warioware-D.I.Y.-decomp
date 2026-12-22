@@ -1,5 +1,6 @@
 #include "wwdiy/key_input.h"
 #include "wwdiy/system_small.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void ResetScreenSettings(DisplaySettings *settings);
 void ConstructKeyInput(KeyInput *input);
@@ -147,7 +148,6 @@ void SetDefaultKeyRepeat(KeyInput *input)
 /* ---- The touch screen ---- */
 
 /* The SDK's touch panel library (the last one takes the request's flag). */
-void TP_Init(void);
 void TP_GetUserInfo(void *calibration);
 void TP_SetCalibrateParam(void *calibration);
 void TP_RequestAutoSamplingStartAsync(int firstLine, int perFrame, TouchSample *buffer, int length);

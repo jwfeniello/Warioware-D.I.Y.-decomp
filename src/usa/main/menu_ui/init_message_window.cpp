@@ -1,7 +1,9 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
-extern "C" void ConstructImageBuffer(CanvasSurface *), ConstructTilemap(BgLayer *),
-    InitTextStringBuffer(MenuTextBuffer *), ConstructSoundPlayer(u8 *);
+extern "C" void InitTextStringBuffer(MenuTextBuffer *);
 
 /* Constructs the scene base's message window: its canvas, frame tilemap,
  * text buffer and sound; no text, the pen at (0, 0), open and not

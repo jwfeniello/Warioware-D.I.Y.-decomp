@@ -1,15 +1,16 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern char gJimmyTDirectory[], gJimmyTIntroPaletteFile[];
 extern u8 gJimmyTSpritePalette[], gJimmyTBottomSpriteChars[], gJimmyTTopSpriteChars[];
-int GetPaletteIndexForTarget(int);
 int SetRomDirectory(char *), QueueObjCharData(OamSystem *, int, u8 *, int, int),
-    LoadPaletteFile(PaletteBuffer *, char *, int), LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int),
-    QueueCanvasToVram(CanvasSurface *, int, int), CopyWholeTilemap(BgLayer *, int, Tilemap *),
-    SetSpriteAnimParams(StageSprite *, int, int, int), SetSpriteAnimationIndex(SpriteImage *, int),
-    SetControlVisibility(StageSprite *, int), AddDisplayChild(PlayList *, StageSprite *),
-    PlaySoundIfEnabled(u8 *, int);
+    LoadPaletteFromBuffer(PaletteBuffer *, u8 *, int),
+    CopyWholeTilemap(BgLayer *, int, Tilemap *),
+    SetSpriteAnimationIndex(SpriteImage *, int),
+    SetControlVisibility(StageSprite *, int);
 }
 
 /* Hook startIntro: the first picture of the opening film, Jimmy's face in

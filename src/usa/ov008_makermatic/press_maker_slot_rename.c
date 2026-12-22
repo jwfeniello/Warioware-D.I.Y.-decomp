@@ -1,7 +1,7 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void StartMotionDelay(SceneList *control, unsigned int frames);
-void ShowButtonStateAndPlaySound(MakerMatic *scene, MakerMaticSprite *button, unsigned int a, int b, int c);
 
 /* Press handler that renames the chosen slot's creation (probably the
  * slot's title): locks the screen for 8 frames, then

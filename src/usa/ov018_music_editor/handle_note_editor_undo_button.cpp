@@ -1,16 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
 extern MusicCallback gNoteEditorCallbacks[]; /* the note editor's callback table */
-void PlaySoundEffect(MusicSound *, int);
-void ShowTimedButtonHint(NoteEditor *, MusicWidget *, int, int);
-void CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *);
-void UploadDrumPreviewTiles(MusicInstrumentPicker *);
 void RestoreUndoPattern(NoteEditor *);
 void SaveRedoPattern(NoteEditor *);
 void RestoreRedoPattern(NoteEditor *);
 void RefreshScoreNoteSprites(NoteEditor *);
-void RefreshPatternOverview(NoteEditor *);
 void SetMusicSettingSpriteFrame107(NoteEditor *, int);
 void SetMusicSettingSpriteFrame10C(NoteEditor *, int);
 }

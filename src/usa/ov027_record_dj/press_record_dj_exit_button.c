@@ -1,9 +1,9 @@
 typedef int s32;
 typedef signed char s8;
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern s32 StartDisplayFade();
-extern s32 ShowButtonStateAndPlaySound();
 
 /* Press handler of the exit button (RECORD_DJ_CB_PRESS_EXIT): fades the
  * screen out; when the fade ends it runs ShutdownSceneAndExit_021e100c

@@ -1,11 +1,11 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
 extern SceneCallback gRecordHomeHandlers[];
-void GetKeyboardResult(Keyboard *, char *, int), DrawRecordTitle(RecordHome *),
-    StartMotionDelay(Keyboard *, int), SetMotionReverse(MenuSprite *, int),
-    PlaySoundEffect(u8 *, int);
+void GetKeyboardResult(Keyboard *, char *, int), DrawRecordTitle(RecordHome *);
 }
 
 /* The title's last byte: the title is at most 24 bytes. */

@@ -1,10 +1,9 @@
 #include "generated/member_callback.h"
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gJobEditorCallbacks[];
-void SetMotionReverse(SceneSprite *, int);
-void StartMotionDelay(JobTitleEditor *, int);
 }
 
 /* JOB_CB_CANCEL_TITLE, the title editor's cancel: closes the editor

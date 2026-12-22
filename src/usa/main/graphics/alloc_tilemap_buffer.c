@@ -1,7 +1,7 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned short u16;
 
-void *AllocWithFlags(unsigned int size, int flags);
 void ReleaseTilemapCells(Tilemap *map);
 
 /* Frees the map's cells and allocates new ones for width x height cells

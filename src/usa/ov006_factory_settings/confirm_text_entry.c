@@ -1,6 +1,6 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_display.h"
 
-extern int StartDisplayFade();
 extern int GetKeyboardResult();
 extern int DrawBrandLabels();
 

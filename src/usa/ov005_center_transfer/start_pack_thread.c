@@ -1,11 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 /* Offsets in CenterScene: the OSThread and the end of its stack of 0x800
  * bytes. */
 #define PACK_THREAD 0x4B1BC
 #define PACK_STACK 0x4B27C
 #define PACK_THREAD_PRIORITY 0x1E
 int OS_CreateThread(void *thread, int *entry, int argument, void *stackTop, int stackSize, int priority);
-int OS_WakeupThreadDirect(void *thread);
 int IsPacking(CenterScene *);
 void PackThreadMain(void *);
 void StopPackThread(CenterScene *);

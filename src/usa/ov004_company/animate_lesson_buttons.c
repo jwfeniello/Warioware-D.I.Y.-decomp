@@ -1,11 +1,8 @@
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_graphics.h"
 
-/* Declared without parameters, as the matched code was built. */
-void ClearMotion();
-void SetMotionHop();
-void SetMotionOffset();
 
 /* Animates the selected game lesson's button (keyframe 3) and stops the
  * other two, putting them back at their rest position. */

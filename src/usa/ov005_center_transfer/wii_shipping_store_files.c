@@ -1,4 +1,5 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kWaitForShippingEnd gCenterSteps[394]  /* 021ea154 */
@@ -6,7 +7,6 @@
 #define kRequestContestText gCenterSteps[374]  /* 021eae08 */
 #define kSortListFiles gCenterSteps[147]  /* 021eb00c */
 int *GetTransferHolder(void);            /* the Wi-Fi worker */
-int Transfer_GetFileCount(void);                    /* files that fit the last question */
 /* Asks for `count` entries of the file list from `first` on. */
 void Transfer_RequestFileList(void *worker, CenterNdFile *files, int first, int count);
 void ReadContestText(CenterScene *scene);

@@ -1,5 +1,5 @@
 #include "wwdiy/multiplayer.h"
-extern "C" void MpAssertFailed(int line);
+#include "wwdiy/decls/main_wireless.h"
 
 /* Bytes EncodeRecordBlock produces for a record of this kind: the kind
  * byte plus the fields of the kind. */

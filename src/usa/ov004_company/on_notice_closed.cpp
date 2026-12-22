@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 /* The scene's member functions run on its control (SceneBase.control at
  * 0x38). The callback table holds them as members of the scene; a
  * static_cast to a member of the control base lowers the adjustment by
@@ -17,10 +20,8 @@ typedef void (Parent::*Callback)();
 #define CALLBACK(index) static_cast<Callback>(gCompanyCallbacks[index])
 extern "C" {
 extern Action gCompanyCallbacks[];
-extern u8 gCompanyRoom, gSaveManager[], gSaveManagerHigh[];
-void StartDisplayFade(SceneFade *, int, int, int, int), WriteSaveAndWait(u8 *),
-    ShowCompanyRoomMessage(CompanyScene *, int);
-int GetLessonProgress(u8 *, int, int);
+extern u8 gSaveManagerHigh[];
+void ShowCompanyRoomMessage(CompanyScene *, int);
 }
 
 /* SaveManagerHigh.dirty (wwdiy/save.h) as a byte offset. */

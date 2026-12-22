@@ -1,5 +1,8 @@
 #include "wwdiy/save.h"
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" SaveManager gSaveManager;
 extern "C" {
 extern SceneCallback gMakerCallbacks[];
@@ -7,10 +10,7 @@ extern SceneCallback gNoCallback;
 extern u8 gMakerImporting, gSound[];
 extern int gMakerArtItem, gMakerObject;
 void ImportObjectAnimations(u8 *game, u8 *source, int sourceObject, int object, u8 *animations),
-    PlayMotionWithCallback(void *control, int, SceneCallback callback),
-    StartMotionDelay(void *control, int animation),
-    StartDisplayFade(void *control, int direction, int frames, int, int),
-    StopMusic(u8 *sound, int frames);
+    PlayMotionWithCallback(void *control, int, SceneCallback callback);
 }
 
 /* The animation the scene's control plays before an imported part is

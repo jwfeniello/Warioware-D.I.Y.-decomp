@@ -1,15 +1,13 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern u8 gJimmyTPalette[], gJimmyTSpritePalette[];
 extern u8 gJimmyTBottomSpriteChars[], gJimmyTTopSpriteChars[];
-int GetPaletteIndexForTarget(...);
 void LoadPaletteFromBuffer(...);
-void StopSoundEffect(...);
 void SetSpriteAnimationIndex(...);
 void SetControlVisibility(...);
-void AddDisplayChild(...);
-void SetSpriteAnimParams(...);
 void JimmyTStage_ReleaseIntroPictures(...);
 }
 /* The OAM system as a class: here the upload is called as a member, with

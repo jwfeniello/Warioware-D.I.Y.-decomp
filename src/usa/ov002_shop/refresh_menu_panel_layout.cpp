@@ -1,11 +1,10 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 extern "C" {
 extern MemberCallbackRecord gShopSteps[];
-extern int gShopView;
-extern u8 gSaveManager[];
 void ShowShopItemPanel(ShopScene *),
     DrawCaseBack(ShopCase *, u8 *, void *, int), LayoutCaseView(ShopCase *, int),
     SlideCaseIn(ShopCase *), ShowStatPanel(ShopScene *, int);

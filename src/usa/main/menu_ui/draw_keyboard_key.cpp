@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 
 /* NitroSystem's font (NNSG2dFont): its resource and the function that
@@ -8,15 +10,6 @@ struct Font {
     int (*nextCharacter)(u8 **);
 };
 
-extern "C" {
-u8 *GetKeyboardKeyString(void *);
-void ConstructImageBuffer(CanvasSurface *);
-void DestructImageBuffer(CanvasSurface *);
-void InitCanvasSurface(CanvasSurface *, int, int);
-/* (keyboard, sprite, clear, pressed face, image, font, &text, queue): draws
- * the next character of `text` into the sprite's characters. */
-void DrawKeyboardGlyph(void *, void *, int, int, void *, void *, void *, int);
-}
 
 /* Redraws key `index` of the current page, on the pressed face if
  * `pressed` (the key's press and release handlers). */

@@ -1,5 +1,6 @@
 typedef int s32;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
 
 /* The sprite's virtual methods; slot 14 takes the sprite's layout record
  * (64 bytes, 16 words) and the object its callbacks run on. */
@@ -20,8 +21,6 @@ struct SpriteMethods {
     virtual void method_13();
     virtual int setLayout(...);
 };
-extern "C" void AddDisplayChild(void *, void *);
-extern "C" void SetSpriteAnimParams(void *, s32, s32, s32);
 
 #define LAYOUT_WORDS 16                /* one 64-byte layout record */
 

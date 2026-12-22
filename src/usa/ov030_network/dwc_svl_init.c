@@ -1,9 +1,9 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
-extern s32 DWCi_SetError();
 extern char str_ALLOC_intwork[];
 extern SvlWork *gSvlWork;
-extern void MI_CpuFill8();
 
 /* Allocates the service locator's work; 0 and error -24100 without memory. */
 int DWC_Svl_Init(DwcAlloc alloc,DwcFree release)

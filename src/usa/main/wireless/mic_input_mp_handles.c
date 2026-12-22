@@ -1,10 +1,10 @@
 #include "wwdiy/mic_input.h"
 #include "wwdiy/multiplayer_calls.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* ---- Microphone (CMic with pitch detection, MicInput) ---- */
 
 void StopMicInputSampling(MicInput *mic);
-int OS_IsRunOnEmulator(void);         /* always 0; probably "runs on a DSi" */
 void PM_SetAmp(int on);                /* power of the microphone's amplifier */
 void MIC_Init(void);
 void InitMicSampling(MicInput *mic, int rate, int bufferCount, int arg3, int arg4);

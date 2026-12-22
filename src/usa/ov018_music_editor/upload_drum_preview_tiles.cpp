@@ -1,8 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-int GetSpriteTileNumber(u8 *);
-void SetCanvasPixel(u8 *, int, int, u8), QueueCanvasToVram(u8 *, int, int);
+void SetCanvasPixel(u8 *, int, int, u8);
 u8 GetCanvasPixel(u8 *, int, int);
 }
 

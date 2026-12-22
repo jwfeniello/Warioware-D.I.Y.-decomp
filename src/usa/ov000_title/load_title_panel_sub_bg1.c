@@ -1,4 +1,6 @@
 #include "wwdiy/title_screen.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/ov000_title.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -8,8 +10,6 @@ extern s32 CopyWholeTilemap(s32, s32, s32);
  * (data_ov000_021e1f84) it uses; the tilemap is the panel's own. */
 extern u8 target_021e1ee8[];
 extern u8 target_021e1f84[];
-extern void QueueCanvasToVram(void *, s32, s32);
-extern void LoadTitlePalette(void *, s32, s32);
 
 /* Shows title panel `panel` on sub BG1: loads its palette
  * (GRAPHICS_SUB_ENGINE | GRAPHICS_BG), queues its image to sub BG1's characters

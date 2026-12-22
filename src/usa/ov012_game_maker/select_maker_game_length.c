@@ -3,11 +3,10 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern SceneCallback gMakerCallbacks[];
-void PlaySoundEffect(void *, s32);
-void SetControlVisibility(void *, s32);
-void MoveDisplayObjectToObject(void *, void *, u16, s32);
 
 
 /* Length option press handler: when another length is chosen, plays the

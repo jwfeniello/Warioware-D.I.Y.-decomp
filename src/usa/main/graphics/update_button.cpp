@@ -1,4 +1,5 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 typedef signed short s16;
 
@@ -9,10 +10,6 @@ public:
 
 typedef void (Listener::*Handler)(DisplayObject *);
 
-extern "C" {
-s16 GetTouchXOnDisplayObject(DisplayObject *object);
-s16 GetTouchYOnDisplayObject(DisplayObject *object);
-}
 
 /* Calls callback `slot` on the receiver, with the object. */
 #define CALL(slot) ((((Listener *)o->receiver)->*(*(Handler *)&o->slot))(o))

@@ -1,24 +1,16 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int GetFreeObjectTileCount(void *game);
-int GetObjectArtFrameCount(void *game, int object, int animation);
-int CountArtBlocks(void *game, int object, int animation);
-void SetEntryAnimation(void *control, int animation, int frame);
-void JumpObjectMotionToStart(void *button);
-void JumpObjectMotionToForwardEnd(void *button);
-int CountObjectArts(void *game, int object);
-void ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int);
-void SetMotionReverse(void *control, int active);
-void MoveDisplayObjectTo(void *control, int x, int y, int, int);
-void StartMotionDelay(void *control, int animation);
-void PlaySoundEffect(void *sound, int effect);
-void SetLargePromptLayoutMessage(void *scene, int message, void *tiles, int firstTile);
 void ShowPromptSingleA(void *scene, SceneCallback onClose, SceneCallback onFirst);
 
 extern u8 *MAKER_GAME_SYMBOL;
-extern int gMakerObject;
 extern u8 gMakerWorkGame[];
 extern SceneCallback gMakerCallbacks[];
 extern SceneCallback gNoCallback;

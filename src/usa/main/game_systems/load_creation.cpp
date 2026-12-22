@@ -9,6 +9,7 @@ typedef unsigned int u32;
 typedef int s32;
 
 #define gBackupDevice target_0219f920  // cartridge backup (save) device
+#include "wwdiy/decls/main_lib_nitro.h"
 #define gLoadResources LoadCreation_data_020c0e00 // passed to SetRomDirectory first
 extern "C" {
 extern u8 gLoadResources[];
@@ -22,7 +23,6 @@ const char *GetBuiltinGameBPath(u32 kind, u32 index);         // G/B/Bnn.GP, kin
 const char *GetBuiltinGameDPath(u32 kind, u32 index);         // G/D/Dnn.GP, kind 0 only
 void ReadBuiltinCreationFile(SaveManager *manager, u8 *buffer, u32 kind, const char *path,
                            u32 withHeader, u32 size, u32 async);
-void MIi_CpuCopyFast(const void *source, void *dest, u32 size);
 u32 GetSaveBlockOffset(u32 kind, u32 id);
 void StartBackupRead(void *device, u32 offset, void *dest, u32 size);
 void ReadBackupData(void *device, u32 offset, void *dest, u32 size);

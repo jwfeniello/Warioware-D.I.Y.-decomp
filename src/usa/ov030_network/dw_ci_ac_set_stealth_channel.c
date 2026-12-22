@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
-extern AcSearchWork *DWCi_AC_GetMemPtr(u32);
 
 /* Notes that an access point without a name was heard on a channel (1-13). */
 void DWCi_AC_SetStealthChannel(u32 channel) {

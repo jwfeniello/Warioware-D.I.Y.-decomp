@@ -1,5 +1,5 @@
 #include "wwdiy/system.h"
-extern void WaitByLoop(unsigned int count);
+#include "wwdiy/decls/main_system.h"
 extern int SendCardCommandWaitReady(unsigned int command, unsigned int flags);
 
 #define STATUS_DELAY 0x154         /* BIOS WaitByLoop iterations before the command */

@@ -4,14 +4,10 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(GraphicsSound *, s32);
-void StopSoundPlayer(GraphicsSound *, s32);
-void SetSpriteAnimationIndex(void *, s32);
-void SetControlVisibility(void *, s32);
-void SetMotionReverse(void *, s32);
-void PlaceDisplayObject(void *, s16, s16);
-void MoveDisplayObjectTo(void *, s16, s16, s32, s32);
 void *GetDisplayChild(GraphicsButtonGroup *, s32);
 void ShowDefaultButtonHint(GraphicsEditor *, void *, s32);
 void ResetEditorIdleTimer(GraphicsEditor *);
@@ -20,7 +16,6 @@ void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
 extern const u8 target_021ffa28[]; /* brush masks, see GraphicsEditor.brushMask */
 extern const u8 target_021ffb28[];
 extern const u8 target_021ffc28[];
-extern u32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 
 /* Sets editorPanelOpen, hides main button 1 and deactivates button 0; for
  * the shape, stamp and text tools (5-7) button 2 is activated. */

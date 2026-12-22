@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 extern "C" {
-int WCM_GetPhase();
 int GetPowerMode(AcSearchWork *);
 int GetAuthMode(AcSearchWork *);
 void WCM_ConnectAsync(u8 *beacon, AcWepKey *, int);

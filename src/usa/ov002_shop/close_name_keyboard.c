@@ -7,7 +7,7 @@ typedef unsigned int undefined4;
 
 extern u8 target_020c0b64[];   /* gShopView (wwdiy/shop.h) */
 extern u8 target_021ef7c0[];   /* gShopSteps */
-extern void StartDisplayFade();
+#include "wwdiy/decls/main_display.h"
 extern void ReleaseKeyboardSprites();
 extern void SetViewDisplay();
 extern void LoadViewBackgrounds();

@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
 void DrawCenteredTextPanel(CompanyLabels *, int, int, const char *, int, int, int, int, int, int, int,
                      int, int, int),
     DrawCachedSpriteLabel(CompanyLabels *, int, CompanySprite *, const char *, int, int);

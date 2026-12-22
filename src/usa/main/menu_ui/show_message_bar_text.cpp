@@ -1,15 +1,12 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-void QueueCanvasToVram(void *, int, int);
-void MoveMotionIntoPosition(void *);
-void ClearMotion(void *);
 /* (motion, frame, x, ?, y, ?): adds a keyframe; -1 keeps x. */
-void PushShownMotionKeyframe(void *, int, int, int, int, int);
 void CopyTilemapRectangle(void *, int, int, int, int, void *, int, int);
-void FillTilemapSequence(void *, int, int, int, int, int);
 }
 
 /* VRAM target of barImages[0]: sub engine, BG, BG2 (canvas.h). */

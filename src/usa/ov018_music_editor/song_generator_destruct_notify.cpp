@@ -1,4 +1,5 @@
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern void *gSongGeneratorVtable[];  /* the song generator panel's vtable */
@@ -8,7 +9,6 @@ void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)(void *
 void DestructDisplayContainer(void *);
 void DestructDisplayContainerBase(void *);
 void DestructTilemap(void *);
-void OperatorDelete_02002878(void *);
 void SetControlVisibility(void *, int);
 }
 

@@ -1,11 +1,11 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[], gNoCallback;
 extern u8 target_0219f010[];
-void SetWidgetListVisibility(ShipList *, int), SetControlVisibility(void *, int),
-    ClearMotion(u8 *), PushMotionKeyframe(u8 *, unsigned short, int, int, int, int, int),
-    StartMotionDelay(void *, int), PlaySoundEffect(u8 *, int);
 }
 extern "C" {
 void DropShipSprite(ShipScreen *, ShipSprite *), DropNextShipPair(ShipScreen *, ShipList *);

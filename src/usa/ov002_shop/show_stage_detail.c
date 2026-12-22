@@ -3,11 +3,10 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern u8 gShopSteps[];
-extern s32 gShopSlot;
-void SetControlVisibility(void *, s32);
-void StartMotionDelay(void *, u16);
 void HideCase(void *);
 void StartStagePlateAnimation(ShopScene *, s32);
 void StartStageScoresDelay(ShopScene *);

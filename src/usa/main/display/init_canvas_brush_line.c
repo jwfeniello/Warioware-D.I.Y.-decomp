@@ -1,6 +1,6 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-int labs();
 
 /* Sets up a line from (x, y) to (endX, endY) for StepCanvasBrushLine, which
  * draws it with the brush a little each frame. With `shrink`

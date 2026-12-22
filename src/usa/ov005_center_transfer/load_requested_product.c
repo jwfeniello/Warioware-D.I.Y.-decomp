@@ -1,9 +1,8 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kWaitForRequestedProduct gCenterSteps[492]  /* 021e7684 */
-extern int gSaveManager;
-extern int gSaveWorkBuffer;
 int GetKindIndex();
 int StartCreationLoadFrom();
 

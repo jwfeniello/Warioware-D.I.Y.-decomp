@@ -1,10 +1,9 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern "C" u32 OS_DisableInterrupts(void);
-extern "C" void OS_RestoreInterrupts(u32 state);
-extern "C" void MpAssertFailed(int line);
 extern "C" int IsSendSlotComplete(MpSendHandle *sender, u32 packet, u32 failed);
 extern "C" MpSysSendHandle *GetMpRecordSender(MpSRMgr *manager, u32 port);
 extern "C" void AckMpSendWindow(MpSRMgr *manager, MpSendHandle *sender, int aidMask, u32 window);

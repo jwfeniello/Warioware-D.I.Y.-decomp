@@ -3,8 +3,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void MoveDisplayObjectTo();
 void StartSceneBase();
 void SetUpObjectMenuScene();
 void ReleaseObjectMenuResources();

@@ -1,6 +1,8 @@
 #include "generated/member_callback.h"
 #include "generated/text_direction.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* Entry 115 of the callback table: UpdateZoomIndicatorScale. */
 #define CALLBACK_HINT_ICON 115
@@ -10,8 +12,7 @@ extern MemberCallbackRecord gPaintScreenCallbacks[];
 void strcpy(char *, const char *),
     NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
     NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
-int GetUtf8SequenceLength(const char *), NNSi_G2dFontGetTextWidth(void *, int, const char *);
-u8 *G2_GetBG1CharPtr();
+int GetUtf8SequenceLength(const char *);
 }
 /* Read from the hint text widget's motion (+0x24): the short at its +0x14
  * (widget +0x38) is compared with hintTextX as the width of the text. */

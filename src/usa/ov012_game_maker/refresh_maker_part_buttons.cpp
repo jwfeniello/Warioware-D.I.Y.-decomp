@@ -4,6 +4,8 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 s32 HasBackgroundPixels(void *);
@@ -23,8 +25,6 @@ s32 IsMakerRulesLocked(MicrogameMaker *);
 s32 IsMakerCommandLocked(MicrogameMaker *);
 s32 IsMakerTitleLocked(MicrogameMaker *);
 s32 IsMakerLengthLocked(MicrogameMaker *);
-void SetControlVisibility(void *, s32);
-void SetEntryAnimation(void *, s32, s32);
 void ApplyMakerReadOnly(MicrogameMaker *);
 extern s32 gMakerInfoItem;
 extern s32 gEditLock;

@@ -2,13 +2,10 @@
 #include "wwdiy/save.h"
 
 #define gBackupDevice target_0219f920      /* cartridge backup (save) device */
-extern int gBackupDevice;
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
-void *AllocWithFlags(unsigned int size, int flags);
-void FreeHeapLocked(void *block);
 void StartBackupClear(int *device, int offset, int size);
-void WaitForDeviceWorker(int *device);
-void RetryCardOperation(int *device);
 int GetSaveBlockOffset(int kind, int id);
 void target_0202b2c0();                    /* FreeSavedCreationCopy, below */
 int StartCreationLoadFrom(SaveManager *manager, CreationHeader *creation, int kind, int source, int index,

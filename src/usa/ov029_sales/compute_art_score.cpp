@@ -1,7 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-int CountFramesOfObjectSize(ShopRatedGame *, int), FX_Div(int, int);
+int CountFramesOfObjectSize(ShopRatedGame *, int);
 }
 
 /* The art score of `game`, 20.12 (0-1.0): the objects' animation counts of

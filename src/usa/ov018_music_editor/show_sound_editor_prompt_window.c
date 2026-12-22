@@ -3,6 +3,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern MusicCallback gNoCallback; /* empty callback */
 extern MusicCallback gNoteEditorCallbacks[]; /* member-function table */
@@ -12,9 +14,7 @@ extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
  * and r3 as well (GetMessageString in the names block). */
 s8 *  GetMessageString(s32 *, s32, s32, s32);
 void SetControlVisibility();
-void ShowButtonStateAndPlaySound();
 void ShowSizedPromptChoice2();
-void SetSoundEditorPanelFlags_021e6f48();
 void StopPlaybackAndShowControl();
 void LoadUpperScoreBackground();
 

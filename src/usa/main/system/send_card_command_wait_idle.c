@@ -4,7 +4,7 @@
 #define CONTROL_START 0xA0800000           /* start, no data to move */
 #define CONTROL_BUSY 0x80000000
 
-int WriteCardCommand(unsigned char, unsigned char);
+#include "wwdiy/decls/main_system.h"
 
 /* Sends a card command that moves no data and waits for its end; `flags` is
  * or-ed into the control register. Returns 0 when the command could not be

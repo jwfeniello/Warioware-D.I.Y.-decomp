@@ -1,6 +1,6 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-int InterpolateQuadraticOut(int, int, int, int, int);
 void RunMessageBoardSequence(MessageBoard *), PositionBoardScrollBar(MessageBoard *),
     RefreshThreadRows(MessageBoard *);
 }

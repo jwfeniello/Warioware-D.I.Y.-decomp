@@ -2,22 +2,19 @@
 typedef unsigned char u8;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 /* The edited game, read from data_021cad24 + 0xB2C as the retail
  * relocation does (the same word as CurrentGame, 021cb850). */
 #define EDITED_GAME (*(void **)((u8 *)&gSaveManagerHigh + 0xB2C))
 extern "C" {
 /* The empty callback and the editor's member callbacks. */
 extern MemberCallbackRecord gNoCallback, gMicrogameEditorCallbacks[];
-int StopSoundPlayer(void *, int);
-int FillTilemapRange(void *, int);
-int SetControlVisibility(void *, int);
-int SetMotionReverse(void *, int);
 int PlayMotionWithCallback(void *, int, MemberCallbackRecord);
-int MoveDisplayObjectTo(void *, int, int, int, int);
-int SetEntryAnimation(void *, int, int);
 int IsObjectRuleSlotUsed(void *, int, int);
 int ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int);
-int ReturnMessageBar(MicrogameEditor *);
 int ResetEditorIdleTimer(MicrogameEditor *);
 extern int gBgLayers;   /* main-screen tile layers */
 extern int target_021a0b0c;

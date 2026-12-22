@@ -1,7 +1,6 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundIfEnabled();
-void StopSoundEffect();
 void MonaStage_StartFilm();
 void MonaStage_UpdateFilm();
 int IsPlayedGameWon();

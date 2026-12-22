@@ -1,10 +1,9 @@
 typedef unsigned int u32;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern int IsEditedPatternLocked();
-extern void SetSpriteAnimationIndex();
-extern void SetControlVisibility();
-extern void SetEntryAnimation();
 extern void SetMusicSettingSpriteFrame107();
 extern void SetMusicSettingSpriteFrame10C();
 

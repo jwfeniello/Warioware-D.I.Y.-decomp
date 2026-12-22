@@ -1,15 +1,14 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
-void SetControlVisibility(EditorPanel *, int visible),
-    SetMicrogameObjectsVisible(EditorDisplay *, int visible),
+void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
     PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
-void InitCanvasSurface(CanvasSurface *, int widthTiles, int heightTiles);
 void FillCanvas(CanvasSurface *, int);
-void QueueCanvasToVram(CanvasSurface *, int target, int offset);
 void DrawEditorExampleCaption(MicrogameEditor *, int count);
 void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *, int);
 void StartEditorExample(MicrogameEditor *);

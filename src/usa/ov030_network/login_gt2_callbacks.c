@@ -3,6 +3,8 @@
 /* Functions of this file are called by address: the check against the
  * retail code needs it. */
 #define Call_DWCi_RemoteAuthCallback target_022187cc
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
 typedef struct LoginState {    /* statics of dwc_login */
     u32 unused_00;
@@ -11,8 +13,6 @@ typedef struct LoginState {    /* statics of dwc_login */
 
 void gpGetInfo();
 void target_0206c9dc();        /* gt2GetSocketSOCKET */
-void MI_CpuFill8();
-void DWCi_SetError();
 void DWCi_GPConnectCallback();
 void DWCi_GPConnect();
 void DWCi_RemoteLogin();
@@ -21,7 +21,6 @@ void DWCi_PingCallback();
 extern LoginState gLoginState;
 extern FriendState gFriendState;
 extern DwcMainState gDwcControl;
-extern s32 DWCi_GetUserData();
 extern s32 DWCi_CheckLogin();
 s32 target_020501f4();         /* GOAGetLastError */
 s32 gpGetLoginTicket();

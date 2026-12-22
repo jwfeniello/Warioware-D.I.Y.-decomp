@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern char str_Common_ov017[]; /* passed to SetRomDirectory */
 extern const char *LoadGraphicsEditorResourceSet_data_0220313c[][3]; /* font file names per font set */
-void SetRomDirectory(const char *), FreeHeapLocked(void *),
-    NNS_G2dFontInitAuto(GraphicsFont *, void *);
+void SetRomDirectory(const char *), NNS_G2dFontInitAuto(GraphicsFont *, void *);
 void *LoadFile(const char *, int);
 }
 

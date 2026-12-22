@@ -1,11 +1,12 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 /* The shop's state (main binary bss, ov002), set up for an import: the
  * kind, and values whose meaning is not known here. */
-extern int gShopEntryBooth, gShopEntryMode, target_021a2b98;
-extern u8 gShopFreshEntry, gShopEntryHome, target_020c0b56, target_021a2b68;
-void RequestSceneMode(void *, int);
+extern int target_021a2b98;
+extern u8 target_020c0b56, target_021a2b68;
 }
 
 /* Opens the shop to import a creation (MAKERMATIC_CB_OPEN_SHOP, after the

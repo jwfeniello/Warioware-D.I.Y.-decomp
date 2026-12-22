@@ -1,8 +1,9 @@
 /* GameSpy: string copy and error of GP, buckets of gstats, and the public and
  * some internal functions of gt2. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-extern unsigned int current_time(void);
 extern char *target_02069ec4(char *destination, const char *source, int size);  /* strzcpy */
 extern int DoSet(GSBucket *bucket, const void *value);
 extern GSBucket *DoFind(void *buckets, const char *name);
@@ -17,7 +18,6 @@ extern int gti2SocketSend(GTI2Socket *socket, unsigned int ip, unsigned short po
                           const char *data, int length);
 extern int gti2SocketConnectionsThink(GTI2Socket *socket);
 extern void gti2FreeClosedConnections(GTI2Socket *socket);
-extern char *strncpy(char *destination, const char *source, unsigned int size);
 
 /* Copies a text that always ends within size bytes; returns the end of the
  * destination. */

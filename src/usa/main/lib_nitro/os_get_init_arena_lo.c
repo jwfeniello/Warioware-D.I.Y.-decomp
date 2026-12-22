@@ -1,7 +1,7 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern OSArenaWork gOSArenaWork;
-extern s32 OS_GetConsoleType(void);
 
 /* Where each memory area starts when nothing is allocated yet. */
 u32 OS_GetInitArenaLo(u32 arena) {

@@ -1,8 +1,8 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* TransferWorker.levelStep as a member function pointer. */
 typedef int (TransferWorker::*TransferStep)();
-extern "C" void TransferAssertFailed(int);
 
 /* Installs the step routine the worker runs every update until the move
  * to the next level ends (the move start routines call it). Stops

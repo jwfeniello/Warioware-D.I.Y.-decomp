@@ -1,13 +1,13 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[];
-extern int gCenterCrateKind;
-int IsInStore(CenterScene *);
-void SetSignalShown(CenterScene *, int shown, int wifi), HideFooterButtons(CenterScene *),
-    SetFooterButton(CenterScene *, int button, int shown, int atOnce),
+void SetSignalShown(CenterScene *, int shown, int wifi),
+    HideFooterButtons(CenterScene *),
     SelectKindTab(CenterScene *, int kind, int, int locked),
-    target_021fcbf4(CenterScene *, int stocking, int own, int kind, int slot), /* OpenShelf */
-    SetControlVisibility(void *, int),
+    target_021fcbf4(CenterScene *, int stocking, int own, int kind, int slot),
     SetTopScreen(CenterScene *, int), ShowCase(CenterScene *, int, int, int),
     ShowCaseTurnButton(CenterScene *, int, int);
 }

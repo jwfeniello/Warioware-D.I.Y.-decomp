@@ -1,11 +1,10 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gTouchInput[];
 extern SceneCallback gRecordPlayerCallbacks[];
-void ShowButtonStateAndPlaySound(void *, void *, int, int, int);
-unsigned short *GetTouchPosition(void *);
-void PlaySoundEffect(void *, int);
 void StopRecordVoices(RecordPlayer *);
 }
 

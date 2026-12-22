@@ -4,22 +4,20 @@ typedef short s16;
 typedef signed char s8;
 typedef int s32;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern "C" int IsEditedPatternLocked(NoteEditor *);
 extern "C" void SaveUndoPattern(NoteEditor *);
 extern "C" u16 *GetTouchHistoryEntry(void *, int);
 extern "C" int GetTouchYInMusicWidget(MusicWidget *, int);
-extern "C" int _s32_div_f(int, int);
-extern "C" void ClampInt_021de4e0(int *, int, int);
 extern "C" void DrawScoreGridTiles(NoteEditor *);
 extern "C" void UpdateScoreBlendStep(NoteEditor *);
 extern "C" void ClearMotion(void *);
 extern "C" void PushShownMotionKeyframe(void *, int, int, int, int, int);
 extern "C" void ShowDrawnNoteLabel(NoteEditor *, int);
 extern "C" void PlayMelodicTrackNote(NoteEditor *, int, int, int, int, int);
-extern "C" void PlaySoundEffect(MusicSound *, int);
-extern "C" void PlaySoundOnce(MusicSound *, int);
-extern "C" void StopSoundPlayer(MusicSound *, int);
 extern "C" int FindAvailableSoundNoteRow(NoteEditor *, int, int);
 extern "C" void SwapNotes(u8 *, u8 *);
 extern "C" void PlayDrumTrackNote(NoteEditor *, int, int, int, int);
@@ -29,7 +27,6 @@ extern "C" void StartPanelScrollTracks(NoteEditor *);
 extern "C" void PositionScrollWidget_021e9894(NoteEditor *);
 extern "C" void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *);
 extern "C" void RefreshScoreNoteSprites(NoteEditor *);
-extern "C" void RefreshPatternOverview(NoteEditor *);
 extern "C" u8 gTouchInput[]; /* touch state passed to GetTouchHistoryEntry */
 extern "C" int gMusicEditTrack;
 /* gMusicEditSong seen as an array of pattern-sized records that start at the

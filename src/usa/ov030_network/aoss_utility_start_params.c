@@ -1,9 +1,9 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern const char str_https_nas_nintendowifi_net_ac_02250ef0[];
 int AOSSi_Init(DwcUtilAossInfo *info);
 int ATERMi_ApConfigEnd(void);
-void OS_Terminate(void);
 int main_checkParam(int language, u32 parameter);
 void main_initGame(void);
 void main_initGraph(void);
@@ -11,7 +11,6 @@ void main_procEnd(void);
 void DWCi_SNDlInit(void);
 void DWCi_IPTlCheckFold(void);
 void DWCi_SetLedWireless(void);
-void OS_WaitVBlankIntr(void);
 const char *DWCi_Auth_GetCustomNas(void);                     /* returns the address of the login server */
 void DWC_Auth_SetCustomNas(const char *url);                 /* sets it */
 void DWCi_MOVStartDownloadandBootChild(void);

@@ -1,5 +1,7 @@
 #include "generated/member_callback.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 extern "C" {
 /* gComicWork as bytes and its title (gComicWorkTitle); "Menu/MTH" and
@@ -7,12 +9,12 @@ extern "C" {
 extern u8 gComicWork[], gComicWorkTitle[], str_Menu_MTH[], str_MTHName_NSCR[];
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 void HideComicHomeControls(ComicHome *), SetRomDirectory(u8 *),
-    LoadScreenTilemap(BgLayer *, u8 *, int, int), ResetKeyboardResult(Keyboard *),
-    LoadKeyboard(Keyboard *, int, int, int, int), ShowKeyboardRandomButton(Keyboard *, int),
-    PickRandomComicTitle(unsigned char *), SetKeyboardText(Keyboard *, u8 *),
-    SetControlVisibility(Keyboard *, int), JumpObjectMotionToForwardEnd(MenuSprite *),
-    SetMotionReverse(MenuSprite *, int), GetKeyboardResult(Keyboard *, u8 *, int),
-    DrawComicTitle(ComicHome *), StartMotionDelay(Keyboard *, int);
+    LoadScreenTilemap(BgLayer *, u8 *, int, int),
+    ResetKeyboardResult(Keyboard *),
+    LoadKeyboard(Keyboard *, int, int, int, int),
+    ShowKeyboardRandomButton(Keyboard *, int),
+    SetKeyboardText(Keyboard *, u8 *), GetKeyboardResult(Keyboard *, u8 *, int),
+    DrawComicTitle(ComicHome *);
 }
 
 /* After the title Edit button's animation (COMIC_CB_EDIT_TITLE, proposed

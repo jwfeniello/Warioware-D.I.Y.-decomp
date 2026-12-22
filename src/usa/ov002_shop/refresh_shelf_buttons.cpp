@@ -1,13 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern SaveManager gSaveManager;
 extern int gShopOption, gShopEntryMode;
-int IsCreationHeaderValid(u8 *), CanUseSelectedMenuEntry(ShopScene *), IsCurrentEntryFlagSet(ShopScene *),
+int CanUseSelectedMenuEntry(ShopScene *), IsCurrentEntryFlagSet(ShopScene *),
     IsShelfEntryInExtraSlot(Shelf *);
-void SetMotionReverse(MenuSprite *, int);
 }
 
 /* Enables the shelf's buttons for the creation in work buffer 0 (each

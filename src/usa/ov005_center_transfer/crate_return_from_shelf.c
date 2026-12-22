@@ -1,4 +1,5 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
 void SetPage();
 void StartCenterFadeIn();
 void LoadCatalog();
@@ -6,7 +7,6 @@ extern SceneCallback gCenterStepShowCratePage;
 extern SceneCallback gCenterStepStartCrateDoorAnimation;
 extern SceneCallback gCenterStepShowCratePage_2;
 extern SceneCallback gCenterStepStartCrateDoorAnimation_2;
-extern int gCenterCrateKind;
 
 /* Behind the dark screen: from the shelf back to the open crate, whose
  * doors open after the fade. */

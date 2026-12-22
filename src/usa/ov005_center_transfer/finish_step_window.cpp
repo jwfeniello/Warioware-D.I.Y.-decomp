@@ -1,9 +1,9 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" int StopSoundEffect(...);
 extern "C" int CancelPromptWindow(...);
-extern "C" int SetCenterStep(...);
 extern "C" int IsWindowOpen(...);       /* the window is open */
 extern "C" int IsWindowClosed(...);     /* the window is closed */
 

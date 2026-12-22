@@ -1,11 +1,11 @@
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 /* Layout records (ArrangementLayout format) of the picker panel's track
  * selector (trackPicker), its widget 12, the volume picker and the pan
  * picker. */
 extern const ArrangementLayout gTrackPickerLayout[], ResetArrangementPickerCursors_data_0220b39c[], gVolumePickerLayout[],
     gPanPickerLayout[];
-void MoveDisplayObjectTo(MusicWidget *, short, short, int, int);
 }
 
 /* Resets the picker panel: pickerTrack 0, pickerKind PICKER_INSTRUMENT,

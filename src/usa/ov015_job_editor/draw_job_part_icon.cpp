@@ -1,13 +1,13 @@
 #include "wwdiy/job_editor.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
-void ConstructImageBuffer(CanvasSurface *), DestructImageBuffer(CanvasSurface *),
-    InitCanvasSurface(CanvasSurface *, int, int), FillCanvas(CanvasSurface *, int),
+void FillCanvas(CanvasSurface *, int),
     DrawScaledObjectFrame(u8 *, CanvasSurface *, int, int, int, int, int, int, int, int),
     CopyBackgroundArea(JobEditor *, u8 *, CanvasSurface *, int, int, int, int, int),
     CopyCanvasToVram(CanvasSurface *, int, int);
-int GetSpriteTileNumber(u8 *);
 }
 
 /* The icon: a 32 x 32 OBJ (4 x 4 tiles) showing the part at half size,

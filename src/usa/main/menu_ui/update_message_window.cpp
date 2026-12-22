@@ -1,13 +1,13 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 
 extern "C" {
 extern u8 gTouchInput[];
-extern u8 gKeyInput[];
-int WasTouchPressed(void *);
-void PlaySoundEffect(void *, int);
 /* Redraws the window's frame `width` columns wide (-1: closed). */
 void DrawMessageWindowFrame(MessageWindow *, int width);
 void ClampByteMax(u8 *, int);
@@ -17,7 +17,6 @@ void ClearMessageWindow(MessageWindow *);
 void MessageWindowNewLine(MessageWindow *);
 void DrawOrientedTaggedText(SceneTextCanvas *, int, int, int, s8 *, void *, int);
 int MeasureTextLine(void *, int, s8 *, int);
-void QueueCanvasToVram(CanvasSurface *, int, int);
 
 /* The message window's update. After `delay` frames it grows (open) or
  * shrinks MESSAGE_WINDOW_OPEN_STEP columns a frame; once fully open it

@@ -4,11 +4,11 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern SceneCallback gRecordPlayerCallbacks[];
 extern int gTouchInput;
-extern void ShowButtonStateAndPlaySound(), PlaySoundEffect();
-extern u16 *GetTouchPosition();
 
 /* Press handler of the volume knob: starts dragging it
  * (RECORD_CB_DRAG_VOLUME every frame, RECORD_CB_RELEASE_VOLUME on release)

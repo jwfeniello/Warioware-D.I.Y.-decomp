@@ -1,10 +1,10 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern int gGraphicsSelectorObject; /* object copied from */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 /* The size of an object and the frame count of animation (object, animation). */

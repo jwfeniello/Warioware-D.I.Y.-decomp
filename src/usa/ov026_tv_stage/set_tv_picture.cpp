@@ -1,7 +1,7 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern "C" void LoadCharacterGraphicsMemory(int target, const void *chars, int, int),
-    CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
+extern "C" void CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 
 /* Shows a picture on the television: main BG1, behind the set (BG2). */
 extern "C" void SetTvPicture(TvStage *stage, int picture) {

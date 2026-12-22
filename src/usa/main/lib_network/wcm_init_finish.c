@@ -1,15 +1,12 @@
 /* WCM: start and end of the library. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 int WcmInitOption();
 int WCMi_InitCpsif();
 int OS_InitTick();
 int OS_InitAlarm();
 int OS_CreateAlarm();
-int OS_RestoreInterrupts();
-extern int OS_IsTickAvailable();
-extern int OS_IsAlarmAvailable();
-extern int OS_DisableInterrupts();
 extern WcmWork *gWcmWork;
 
 /* Forgets the work area; fails unless the library is idle. */

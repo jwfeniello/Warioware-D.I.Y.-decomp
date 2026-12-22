@@ -1,21 +1,18 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
-extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
-extern int gGraphicsSelectorObject;                  /* object of the animation selector */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-int GetFreeObjectTileCount(u8 *), CountArtBlocks(u8 *, int, int);
-void PlaySoundEffect(GraphicsSound *, int), SetFrameCopySprite_021ff414(GraphicsObjectMenu *, int),
-    /* (game, source object, destination object, source animation,
-     *  destination animation, 1, x offset, y offset) */
-    CopyObjectAnimation(u8 *, int, int, int, int, int, int, int),
+void SetFrameCopySprite_021ff414(GraphicsObjectMenu *, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    MoveDisplayObjectTo(GraphicsWidgetList *, int, int, int, int),
-    UpdateObjectMenuButtons(GraphicsObjectMenu *), StartMotionDelay(void *, int);
+    UpdateObjectMenuButtons(GraphicsObjectMenu *);
 }
 
 #define CALLBACK_OPEN_OBJECT_SCREEN 96 /* OpenObjectFrameEditor */

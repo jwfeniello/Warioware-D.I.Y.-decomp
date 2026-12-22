@@ -5,6 +5,7 @@
 #define FreeCommandBuffer_call target_0208efcc
 #define NNSi_SndFaderGet_call target_0208f61c
 #define FX_DivAsync_call target_0208f7c0
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern void NNS_FndAppendListObject(NNSFndList *list, void *object);
 extern void NNS_FndRemoveListObject(NNSFndList *list, void *object);
@@ -15,14 +16,10 @@ extern BOOL StartSeq(SndHandle *handle, int playerNo, int bankNo, int priority,
                      struct SndArcSeqInfo *info, int seqNo);
 extern s32 FX_GetDivResult(void);
 extern void FX_InvAsync(s32 value);
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 state);
 extern void SND_InvalidateSeqData(void *start, void *end);
 extern void SND_InvalidateBankData(void *start, void *end);
 extern void SND_InvalidateWaveData(void *start, void *end);
 extern BOOL SND_FlushCommand(u32 flags);
-extern void SND_WaitForCommandProc(u32 tag);
-extern u32 SND_GetCurrentCommandTag(void);
 extern void SND_DestroyBank(void *bank);
 extern void SND_DestroyWaveArc(void *waveArc);
 extern void SND_SetWaveDataAddress(void *waveArc, int waveNo, void *address);

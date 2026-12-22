@@ -2,11 +2,10 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern SceneCallback gShopSteps[];
-extern s32 SetMotionReverse();
-extern s32 LoadShopkeeperPicture();
-extern s32 CloseMessageWindow();
 
 /* Entry 134 of gShopSteps, FinishShopkeeperChange: loads the new picture and
  * opens the message window again. */

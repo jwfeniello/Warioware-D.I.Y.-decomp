@@ -1,10 +1,9 @@
 /* WCM: the list of access points found. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern WcmWork *WCMi_GetSystemWork();
 extern WcmAccessPoint *WcmSearchIndexedApList();
-extern int OS_DisableInterrupts();
-extern int OS_RestoreInterrupts();
 
 /* Description of access point number `index`, NULL if there is none. */
 u8 *WCM_PointApList(int index)

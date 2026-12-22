@@ -1,4 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" CenterWork *gCenterWork;
 extern "C" char target_022082b0[]; /* "" */
 extern "C" char gCenterWeeklyPrefix[]; /* "WB" */
@@ -16,10 +18,7 @@ extern "C" void DecodeStoreDate(CenterScene *, int *year, int *month, int *day, 
 extern "C" unsigned int GetStoreThemeNumber(CenterScene *, int theme);
 extern "C" unsigned int *GetThemeFileSize(CenterScene *, int theme, int item);
 extern "C" u8 *GetThemeFileNumber(CenterScene *, int theme, int item);
-extern "C" void ParseDateText(int *year, int *month, int *day, void *text);
-extern "C" int CompareDates(int, int, int, int, int, int);
 extern "C" void MarkStoreGameOutOfStock(CenterScene *);
-extern "C" void MI_CpuFill8(void *, int, unsigned int);
 extern "C" void strcpy(char *, const char *);
 extern "C" void sprintf(char *, const char *, unsigned int);
 extern "C" void strcat(char *, const char *);

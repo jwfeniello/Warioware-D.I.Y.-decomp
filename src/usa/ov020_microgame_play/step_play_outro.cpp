@@ -1,14 +1,16 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov020_microgame_play.h"
 extern "C" {
 extern unsigned char gTouchInput[]; /* the touch panel state */
 int IsTouchPanelTouched(unsigned char *), IsPlaySessionOver(PlayRoundList *),
     HasLevelUps(MicrogamePlay *);
-void SelectNextRoundEntry(PlayRoundList *), SetRuntimeTempo(MicrogameRuntime *, int),
-    StartPlayLevelUp(MicrogamePlay *), SetPlayMusicTempo(MicrogamePlay *),
-    StartPlayRound(MicrogamePlay *), PlaySoundIfEnabled(void *, int),
-    NNS_SndPlayerStopSeq(void *, int), StartDisplayFade(void *, int, int, int, int),
-    InsertPlayHighScore(MicrogamePlay *), SetControlVisibility(void *, int),
-    PlaySoundEffect(void *, int);
+void SelectNextRoundEntry(PlayRoundList *),
+    SetRuntimeTempo(MicrogameRuntime *, int), StartPlayLevelUp(MicrogamePlay *),
+    SetPlayMusicTempo(MicrogamePlay *), InsertPlayHighScore(MicrogamePlay *);
 }
 
 /* Music cue after the last of the 13 cues of PLAY_SET_MUSIC_CUES, for the

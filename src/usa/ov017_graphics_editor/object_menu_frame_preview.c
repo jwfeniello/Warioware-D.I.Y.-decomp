@@ -3,12 +3,10 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 void WritePackedTileRegion();
-void RequestSceneMode();
-void ReturnToPreviousScene();
-void PlaySoundEffect();
-void UploadSpriteTilesToVram();
 void DrawObjectTileCostSummary();
 void OpenObjectSizePicker();
 extern GraphicsAppState gSaveManagerHigh;
@@ -19,7 +17,6 @@ extern s32 gGraphicsEditFrame; /* frame the paint screen edits */
 extern s32 gGraphicsEditAnimation; /* animation the paint screen edits */
 extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 s32 GetObjectFrameTiles_02031498();
-u16 GetSpriteTileNumber();
 u32 CountArtBlocks();
 
 /* Plays sound effect 0x24. */

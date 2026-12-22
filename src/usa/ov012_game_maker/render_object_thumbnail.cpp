@@ -1,9 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-int IsObjectSlotUsed(u8 *game, int object), GetObjectSize(u8 *game, int object),
-    GetTiledPixel4bpp(u8 *tiles, int x, int y, int widthTiles);
-u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int animation, int frame);
 void FillCanvas(u8 *canvas, int color), SetCanvasPixel(u8 *canvas, int x, int y, int color);
 }
 

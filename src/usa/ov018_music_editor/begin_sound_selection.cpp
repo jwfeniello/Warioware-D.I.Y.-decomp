@@ -1,8 +1,8 @@
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
-    StartDisplayFade(u8 *, int, int, int, int);
 extern MusicSong *gMusicSong, *gArrangementOwnSong;
 extern u8 target_021a2b6b, target_021a2b60, target_021a2b6a;
 extern int target_021a2c20, target_021a2c08;

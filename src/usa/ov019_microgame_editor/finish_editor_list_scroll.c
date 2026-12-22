@@ -3,10 +3,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 /* The editor's member callbacks (8 bytes each). */
 extern EditorCallback gMicrogameEditorCallbacks[];
-void SetEntryAnimation(EditorControl *, s32, s32 animation);
 
 #define SCROLL_ARROW_ACTIVE 0
 #define SCROLL_ARROW_INACTIVE 2

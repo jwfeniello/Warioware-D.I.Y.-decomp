@@ -1,7 +1,8 @@
 #include "generated/script_command.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
-int ScriptMoveControl(EventProc *, MenuSprite *), IsAnimationFinished(u8 *motion);
+int ScriptMoveControl(EventProc *, MenuSprite *);
 }
 /* Word 0xF4 of the control (in MenuSprite.image): cleared while the script
  * moves it, set again after. */

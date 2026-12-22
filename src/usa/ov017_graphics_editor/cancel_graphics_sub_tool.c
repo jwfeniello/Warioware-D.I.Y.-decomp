@@ -3,19 +3,17 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern s32 str_Menu_GTG_ov017;
 extern s32 str_GTGEODir0_NCGR;
 extern u8 gSound[]; /* sound system state, probably */
-s32 IsSaveFlag2ClearOrEditLocked(void);
 s32 FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
 void SetRomDirectory(void *);
-void PlayMusicOnce(void *, s32);
-void StopMusic(void *, s32);
-void SetSpriteAnimationIndex(void *, s16);
-void SetMotionReverse(GraphicsWidget *, s32);
-void SelectRadioButton(GraphicsButtonGroup *, s16);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void ApplyGraphicsEditorToolMode(GraphicsEditor *);
 void RefreshEditorControls(GraphicsEditor *);
 void ApplyGraphicsSelection(GraphicsEditor *);

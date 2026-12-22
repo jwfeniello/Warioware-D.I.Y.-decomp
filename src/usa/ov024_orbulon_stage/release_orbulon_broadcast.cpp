@@ -1,8 +1,8 @@
 #include "wwdiy/orbulon_stage.h"
 #include "wwdiy/display.h"
+#include "wwdiy/decls/itcm.h"
 
-extern "C" void FreeMessageBank(MessageBank *, int bank), ReleaseImageBuffer(CanvasSurface *),
-    ReleaseTilemapCells(BgLayer *);
+extern "C" void FreeMessageBank(MessageBank *, int bank), ReleaseTilemapCells(BgLayer *);
 extern "C" MessageBank gMessageBank;
 
 #define REMOVE_SPRITE(sprite) \

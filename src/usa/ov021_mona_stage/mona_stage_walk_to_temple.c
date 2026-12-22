@@ -1,6 +1,6 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility(StageSprite *, int);
 void MonaStage_SetBrightness(MonaStage *, int);
 
 #define GATE_Y 77                  /* the gate of the temple */

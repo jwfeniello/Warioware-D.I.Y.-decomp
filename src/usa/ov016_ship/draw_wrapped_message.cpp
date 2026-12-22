@@ -1,13 +1,13 @@
 #include "generated/message_command.h"
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
-    QueueCanvasToVram(CanvasSurface *, int, int);
+void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int);
 extern u8 gFont[];
 void HandleHelpTextColorTag(unsigned short, TagCallbackInfo *);
-int GetUtf8SequenceLength(const char *),
-    MeasureTextLine(void *, int, const char *, int);
+int GetUtf8SequenceLength(const char *);
 void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *, TagCallback,
                      void *, Direction);
 }

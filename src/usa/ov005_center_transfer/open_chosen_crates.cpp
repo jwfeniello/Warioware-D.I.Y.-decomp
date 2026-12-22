@@ -1,14 +1,12 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[], gCenterStepRefreshCrateFriends;
-extern int gCenterCrateOwner, gCenterCrateKind, gCenterCrateSlot;
 extern CenterWork *gCenterWork;
-extern u8 gMessageBank[];
-int GetMessageString(void *, int);
-int IsInStore(CenterScene *);
-void ShowWindowText(CenterScene *, int text, void *window, void *frame),
-    ShowPromptPlain(CenterScene *, void *window, SceneCallback),
-    PlaySoundEffect(void *, int),
+void ShowPromptPlain(CenterScene *, void *window, SceneCallback),
     CopyFriendFlags(CenterScene *), FinishCrateCheck(CenterScene *),
     StartWifiStep(CenterScene *, SceneCallback);
 }

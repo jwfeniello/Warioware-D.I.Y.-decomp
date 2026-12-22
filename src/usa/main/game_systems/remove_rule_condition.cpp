@@ -1,8 +1,7 @@
 #include "wwdiy/microgame.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
-int ReadRuleBits(const u8 *, int, int), ClampRuleField(int, int, int);
-void WriteRuleBits(u8 *, int, int, unsigned);
 void target_0209561c(u8 *destination, int value, int size);  // probably MI_CpuFill8
 }
 

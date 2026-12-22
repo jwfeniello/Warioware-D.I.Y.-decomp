@@ -1,5 +1,6 @@
 typedef int s32;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 /* Declared without prototypes, as the matched code was compiled. */
  PlaceDisplayObjectAt();
@@ -7,8 +8,6 @@ typedef int s32;
  PlayShopButtonSound();
  RefreshRankingTabs();
  DrawSalesRanking();
-extern s32 gShopEntryTab;
-extern s32 gShopSlot;
 
 /* Callback of a tab sprite of the entry list: switches to its tab, moves the
  * tab marker (tabSprites[7]) to it and the cursor (entrySprites[20]) to the

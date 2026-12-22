@@ -1,7 +1,7 @@
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetMotionReverse(void *, s32);
 
 /* Activates one pair of popup arrows and deactivates the other: toolbar
  * controls 12 and 10 when sprite 0x1F310 is below y 96, else 11 and 9. */

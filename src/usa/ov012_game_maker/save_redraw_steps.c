@@ -1,15 +1,13 @@
 typedef int s32;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
-s32 UpdateSavedCreationCopy();
-s32 CancelPromptWindow();
 s32 QuitMaker();
 s32 DrawSelectedObjectName_021e7484();
 s32 ShowMakerObjectCost();
 extern signed char target_0219f010[];   /* [0xD3]: probably "busy", set while a song preview or the saving window runs */
-extern s32 gSaveManager;
-extern s32 gWorkCreation;  /* gSaveManager.workBuffers[1] */
-extern s32 gMakerArtItem;
 
 /* Animation callback: for an object, redraws its name, then turns the
  * control's animation back on. */

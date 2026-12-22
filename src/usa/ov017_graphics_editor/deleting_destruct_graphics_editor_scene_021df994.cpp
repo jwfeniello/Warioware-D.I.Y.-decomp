@@ -2,32 +2,24 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
 /* Member destructors. Those passed to __cxa_vec_cleanup(array, count, size,
  * destructor) are declared a second time under their plain link name. */
 extern "C" void *target_02012908(...);        /* DestructDisplayContainer */
-extern "C" void *DestructDisplayContainer(GraphicsWidgetList *);
-extern "C" s32 FreeHeapLocked(void *);
-extern "C" s32 DestructSoundPlayer(GraphicsSound *);
-extern "C" s32 DestructMotion(void *);
-extern "C" s32 DestructSprite(...);
 extern "C" s32 target_02012898_a1(GraphicsWidget *); /* DestructSprite */
 extern "C" s32 DestructDisplayButton(...);
 extern "C" u32 *target_01ff81fc(...);          /* DestructImageBuffer */
-extern "C" u32 *DestructImageBuffer(GraphicsSurface *);
-extern "C" u32 *DestructTilemap(GraphicsImageC *);
-extern "C" u32 *DestructRadioButtonContainer(GraphicsButtonGroup *);
-extern "C" u32 *DestructBitmapData(...);
 extern "C" u32 *target_02012b0c_a1(GraphicsCanvas *); /* DestructBitmapData */
-extern "C" u32 *DestructEventProc(void *);
 extern "C" s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern "C" u8 target_02202c28[]; /* passed to DestructSceneBase */
-extern "C" u8 vtable_CGTGEditor_02203358[]; /* vtable at 0 */
-extern "C" u8 vtable_CGTGEditor[]; /* vtable of the scene's control at 0x38 */
-extern "C" u8 vtable_CGTGEditor_02203428[]; /* vtable at 0x23E5C */
-extern "C" void *DestructSceneBase(void *, void *);
-extern "C" void **DestructMask(void *);
-extern "C" void __cxa_vec_cleanup(void *, s32, s32, void *);
 /* The same functions under their plain link names. Not used here: the
  * native port build turns each alias (target_..._aN) into its plain name
  * and drops the alias declarations, so the calls need these. */
@@ -43,7 +35,6 @@ extern "C" u32 *target_02046c20(void *); /* DestructEventProc */
 extern "C" void **target_02045da8(void *); /* DestructMask */
 extern "C" void target_021f61d4(GraphicsEditor *); /* SaveOwnPatternsAndStamps */
 extern "C" void SaveOwnPatternsAndStamps(GraphicsEditor *);
-extern "C" void OperatorDelete_02002878(void *);
 
 /* The message bank object (021a2760); method_0200c390 unloads a bank. */
 struct Object_021a2760 {

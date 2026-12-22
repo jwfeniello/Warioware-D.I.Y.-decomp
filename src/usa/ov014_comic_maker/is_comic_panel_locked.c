@@ -1,9 +1,9 @@
 #include "wwdiy/comic_home.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
 typedef int s32;
 
 extern SaveManagerHigh gSaveManagerHigh;
-extern s32 gEditLock;
 
 /* Whether `panel` of the shown comic can't be edited: never while
  * nothing is locked, always while read-only, otherwise when the panel's

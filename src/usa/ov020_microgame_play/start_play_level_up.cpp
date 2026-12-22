@@ -1,5 +1,5 @@
 #include "wwdiy/microgame_play.h"
-extern "C" void SetControlVisibility(void *, int);
+#include "wwdiy/decls/main_graphics.h"
 
 /* Starts the level-up screen after a boss game (FinishTimedSceneRound, in
  * sessions where IsSpecialRoundMode holds): time 0, one more level,

@@ -1,18 +1,16 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback, target_0220c3dc[], OpenSoundOptions_data_0220c434;
-extern u8 gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[], gMessageBank[];
-u8 *__dynamic_cast(void *, u8 *, u8 *, int);
-int GetMessageString(u8 *, int);
-void HideSongGeneratorPages(SongGeneratorPanel *),
-    SetPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
-                    int, int, int, int, int, int),
-    ShowPromptChoice2(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
+void HideSongGeneratorPages(SongGeneratorPanel *), SetPromptLayout(u8 *, int, int, int, int, int, int, int, int, u8 *, int,
+                    int, int, int, int, int, int), ShowPromptChoice2(u8 *, u8 *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
-                    MemberCallbackRecord),
-    SetControlVisibility(void *, int), SetEntryAnimation(MusicWidget *, int, int);
+                    MemberCallbackRecord);
 }
 
 /* Shows the generator's summary prompt (message messageBase + 4): hides

@@ -1,15 +1,16 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern int gGraphicsMenuObject; /* object chosen on the object screen */
 /* The game pointer is read as 021a2d24 + 0x28B2C, the same address as
  * GraphicsAppState.game (021cb850). */
-extern unsigned char gSaveManager[];
-void ConstructImageBuffer(GraphicsSurface *), DestructImageBuffer(GraphicsSurface *),
-    InitCanvasSurface(GraphicsSurface *, int, int), FillCanvas(GraphicsSurface *, int),
-    DrawObjectArtIcon(u8 *, GraphicsSurface *, int, int), CopyCanvasToVram(GraphicsSurface *, int, int);
-int IsObjectSlotUsed(u8 *, int), FindFirstObjectArt(u8 *, int), GetSpriteTileNumber(void *);
+void FillCanvas(GraphicsSurface *, int),
+    DrawObjectArtIcon(u8 *, GraphicsSurface *, int, int),
+    CopyCanvasToVram(GraphicsSurface *, int, int);
 }
 
 #define GAME_POINTER_OFFSET 0x28b2c

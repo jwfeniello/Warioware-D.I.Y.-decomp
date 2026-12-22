@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 extern "C" {
 int GetLastConnectionState(TransferWorker *);
-void TransferAssertFailed(int);
 }
 
 /* Whether the worker sits at the level its mode aims for (internet for

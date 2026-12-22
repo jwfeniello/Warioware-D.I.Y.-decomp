@@ -2,11 +2,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov004_company.h"
 
-void SetControlVisibility(void *, s32);
-void PlaceDisplayObjectAt(void *, void *);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void AnimateLessonButtons(void *, s32);
 
 #define LESSON_SPRITE(scene, index) (&(scene)->lessonSprites[index])
 

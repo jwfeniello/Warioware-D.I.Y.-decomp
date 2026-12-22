@@ -10,7 +10,7 @@ typedef struct DynamicArray {
 } DynamicArray;
 
 void *ArrayNth(DynamicArray *array, int index);
-int RecordErrorCode(int result, int failure);
+#include "wwdiy/decls/main_script.h"
 /* The DS socket library's getsockname: fills `address`. */
 int SOC_GetSockName(int socket, unsigned char *address);
 

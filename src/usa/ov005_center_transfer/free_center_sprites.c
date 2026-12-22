@@ -1,5 +1,5 @@
 #include "wwdiy/center.h"
-extern void FreeHeapLocked(void *);
+#include "wwdiy/decls/main_system.h"
 
 /* Frees the cell and animation files of the six sprite sets. */
 void FreeCenterSprites(CenterScene *arg) {

@@ -1,7 +1,7 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-void SetSpriteAnimationIfChanged(SpriteImage *image, short animation);
 int IsSceneVariantSoundEnabled();
 void SetTvPicture(TvStage *stage, int picture);
 void UpdateTvSignalIcon(TvStage *stage);

@@ -1,14 +1,11 @@
 /* GameSpy common: one step of a core task. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 extern "C" {
 GSCore *gsiGetStaticCore(void);
-unsigned int current_time(void);
 void gsiCoreCancelTask(GSTask *task);
 void gsiCoreTaskDispatchCallback(GSTask *task, int result);
-void gsiEnterCriticalSection(void *lock);
-void gsiLeaveCriticalSection(void *lock);
-void gsifree(GSTask *task);
 }
 
 /* Lets a task work on. One that takes longer than its timeout is canceled and

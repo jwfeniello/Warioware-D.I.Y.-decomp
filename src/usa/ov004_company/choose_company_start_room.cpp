@@ -1,8 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-extern u8 gSaveManager[], gCompanyRoom, gCompanyDojoResult, target_021a2cd4[];
-int CanOpenMakerMatic(u8 *, int), CanOpenDojo(u8 *);
+extern u8 target_021a2cd4[];
 void SetUpCompanyScene(CompanyScene *);
 }
 

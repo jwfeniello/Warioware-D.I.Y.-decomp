@@ -1,8 +1,8 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 typedef signed char s8;
 typedef int s32;
 extern "C" {
-int _s32_div_f(int, int);
 void SeekTempoTiming(MusicTiming *, int), InitTempoTiming(MusicTiming *, int),
     SlideRecordDjDiscLabel(RecordDj *, int), HighlightRecordDjPattern(RecordDj *),
     PlayRecordDjNote(RecordDj *, int, int, int, int),

@@ -1,5 +1,5 @@
 #include "wwdiy/message_board.h"
-extern "C" void SetControlVisibility(void *, int);
+#include "wwdiy/decls/main_graphics.h"
 
 /* Sizes the scroll bar thumb for the number of threads (called by the
  * setup): with fewer than eight threads the bar is hidden. Otherwise the

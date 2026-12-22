@@ -3,17 +3,16 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* A callback passed by value (two words). */
 typedef struct { u32 word[2]; } Copy2;
 extern const Copy2 gJobEditorCallbacks[];
-extern s32 gJobSelectedPart;
 /* Old-style declarations, kept as the generated source had them. */
 u32 GetJobPartShape();
-void PlaySoundEffect();
-void SetSpriteAnimationIndex();
 void PlayMotionWithCallback();
-void MoveDisplayObjectTo();
 void DrawJobPartPreview();
 void UpdateJobDeleteButton();
 

@@ -1,4 +1,4 @@
-extern "C" int InterpolateQuadratic(int, int, int, int, int);
+#include "wwdiy/decls/main_graphics.h"
 
 /* Motion curve 11 (MOTION_CURVE_EASE_IN_OUT): quadratic ease-in to the
  * middle value over the first half, then the same mirrored over the

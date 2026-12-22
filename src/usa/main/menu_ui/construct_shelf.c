@@ -1,18 +1,17 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Callbacks are copied as two words. */
 typedef struct { unsigned int word[2]; } CallbackWords;
 #define CLEAR_CALLBACK(callback) (*(CallbackWords *)&(callback) = *(const CallbackWords *)&gNoCallback)
 extern int gNoCallback;
 extern int gShelfVtable;        /* CShelf's vtable */
-int DestructSprite(void *);
-int DestructShelfMedia(void *);
-void *ConstructSoundPlayer(void *);
 void *ConstructDisplayContainer(void);
 void *ConstructDisplayContainerB(void *);
-void *ConstructSpriteB(void *);
 void *ConstructShelfMedia(void *);
-void __cxa_vec_ctor(void *, int count, int size, void *constructor, void *destructor);
 
 /* Builds a shelf (C++ class CShelf): nothing selected, dragging allowed,
  * the extra slot off. LoadShelf and SetUpShelf do the rest. */

@@ -1,4 +1,8 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov004_company.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -10,14 +14,7 @@ typedef unsigned char u8;
 #define PAGE_WIDTH 0x100
 #define PAGE_FRAMES 0x14
 
-/* data_ov004_021ea6dc: the number of explanation pages per technique. */
-extern u8 gTechniquePageCounts[];
-extern s16 gCompanyEntry;
-void SetControlVisibility(CompanySprite *, s32);
-void MoveDisplayObjectTo(MenuWidget *, s16, s32, u16, u8);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void DrawHintPage(CompanyScene *, s16, u32);
-void FadeToNextExplanationPicture(void *);
 void NextExplanationPage(CompanyScene *);
 
 /* The explanation pages' next button (hintSprites[5]): unless on the last

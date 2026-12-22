@@ -1,8 +1,8 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Declared without parameters, as the matched code was built. */
 int SetRomDirectory();
-int LoadPaletteFile();
 int LoadScreenTilemap();
 /* File name tables (.NSCR names in Menu/Company), one per tilemap array. */
 extern const char *LoadCompanyTilemaps_data_021eb760[];  /* hintTilemaps */

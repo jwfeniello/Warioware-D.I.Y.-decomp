@@ -1,9 +1,9 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef int s32;
 
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" s32 MoveMotionIntoPosition(...);
 
 /* The end of a tutorial balloon control's move (every entry of the
  * balloon's callback table data_020c210c is this function): keeps the

@@ -5,11 +5,15 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
 extern "C" {
-extern s32 gGraphicsEditFrame; /* frame being edited */
 extern u8 gTouchInput[]; /* touch history */
-extern u8 gKeyInput[]; /* pad state: u32 keys at 0, valid flag at 0x78 */
 extern u8 gPaintScreenCallbacks[]; /* member function pointer table */
 
 s32 IsGraphicsEditLocked(GraphicsEditor *editor);
@@ -21,17 +25,11 @@ s32 GetClampedCanvasY(GraphicsEditor *editor, s32 v);
 s32 GetCanvasTouchY(GraphicsCanvasControl *control, s32 idx);
 s32 ClampToImageX(GraphicsEditor *editor, s32 v);
 s32 ClampToImageY(GraphicsEditor *editor, s32 v);
-void DrawCanvasBrushLine(void *p, s32 a, s32 b, s32 c, s32 d, s32 e);
 void InitCanvasFloodFill(void *p, s32 a, s32 b, s32 c, s32 d);
 s32 GetCanvasPixel(void *p, s32 a, s32 b);
-void PlaySoundOnce(GraphicsSound *p, s32 v);
-void PlaySoundEffect(GraphicsSound *p, s32 v);
 s32 GetCanvasClearColor(GraphicsEditor *editor);
 void UpdateUndoButton(GraphicsEditor *editor);
 s32 IsCanvasPixelDifferentFromColor(GraphicsEditor *editor, s32 x, s32 y);
-void SetControlVisibility(void *p, s32 v);
-s32 _s32_div_f(s32 a, s32 b);
-void ClampInt_021e4664(s32 *p, s32 lo, s32 hi);
 void CommitCanvasRectFill(GraphicsEditor *editor);
 void ApplyGraphicsSelection(GraphicsEditor *editor);
 void PositionScrollWidget_021f34d0(GraphicsEditor *editor);

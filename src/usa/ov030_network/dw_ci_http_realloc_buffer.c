@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
-void MI_CpuCopy8();
-extern char str_FREE_buf_buffer[];
 extern char str_ALLOC_newptr[];
 
 /* Makes a buffer `more` bytes larger; returns 0 without memory. */

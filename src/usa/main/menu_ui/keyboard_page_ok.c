@@ -1,9 +1,9 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 int IsKeyboardTextFull(Keyboard *);
 int IsKeyboardTextBlank(Keyboard *);
-void PlaySoundEffect(void *sound, int);
-void SetMotionReverse(MenuSprite *, int);
 void SetKeyboardPage(Keyboard *, int);
 
 /* KEYBOARD_HANDLER_PAGE: shows the page of the tab pressed. */

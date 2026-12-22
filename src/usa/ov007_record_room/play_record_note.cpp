@@ -1,4 +1,6 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
 extern "C" {
 /* data_0219f010[208]: playback is skipped while it is 0; probably the
@@ -6,9 +8,6 @@ extern "C" {
 extern u8 target_0219f010[];
 extern u8 gRecordVolumeValues[];
 extern signed char gRecordPanValues[];
-void SetEntryAnimation(void *, int, int),
-    NNS_SndArcPlayerStartSeqArcEx(void *, int, int, int, int, int), NNS_SndPlayerSetVolume(void *, int),
-    NNS_SndPlayerSetTrackPan(void *, int, int), NNS_SndPlayerSetTempoRatio(void *, int);
 }
 
 /* Plays a note of melodic track `track` of pattern `pattern` of the loaded

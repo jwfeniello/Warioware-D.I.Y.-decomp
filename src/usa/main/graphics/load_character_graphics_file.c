@@ -1,12 +1,10 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 
-void FreeHeapLocked(void *block);
-void CopyToVram(int target, void *pixels, int offset, unsigned int size);
 void NNS_G2dGetUnpackedCharacterData(void *file, CharFileData **data);
-void MI_UncompressLZ8(void *source, void *destination);
 u32 *LoadFile(int path, int flags);
-u32 *AllocWithFlags(unsigned int size, int flags);
 
 /* Loads an NCGR file (LZ-compressed when `compressed` is set), copies its
  * characters to byte `offset` of the character base of each target in

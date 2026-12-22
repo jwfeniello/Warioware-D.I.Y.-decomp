@@ -1,8 +1,9 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" DwcAuth gDwcAuth;
 extern "C" char str_ALLOC_DWCauth[];
-extern "C" void MI_CpuFill8(void *, int, int), DWCi_Auth_StartThread();
+extern "C" void DWCi_Auth_StartThread();
 extern "C" int DWCi_Auth_Start(int);
 
 struct ParamWords {            /* copied as words */

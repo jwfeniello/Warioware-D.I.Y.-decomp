@@ -1,6 +1,8 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Microgame data: 0x88-byte object records at game + 0xB104. Bytes 0x85 and
  * 0x86 of a record are signed and used as the sweep's x and y offset over
@@ -12,9 +14,8 @@ typedef unsigned char u8;
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern int gGraphicsEditObject, gGraphicsEditTarget; /* object being edited, enum GraphicsEditTarget */
+extern int gGraphicsEditObject; /* object being edited, enum GraphicsEditTarget */
 extern MemberCallbackRecord gNoCallback; /* the empty callback */
-void SetControlVisibility(GraphicsWidget *, int);
 }
 
 /* Per-frame callback of sweepWidgets[1] during the sweeping canvas clear

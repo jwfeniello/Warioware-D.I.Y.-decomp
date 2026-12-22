@@ -1,11 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 s32 SetRandomSequence();
-s32 MoveDisplayObjectTo();
-s32 SetTechniqueStatus();
-s32 WriteSaveAndWait();
 s32 CopyGameWinConditions();
 s32 CopyGameObjectOrder();
 s32 StartSceneBase();
@@ -23,13 +23,10 @@ s32 RefreshEditorRecordButtons();
 s32 RefreshWinGroupToolbar();
 s32 RefreshEditorListEntryButtons();
 s32 PrepareLessonTemplateRules();
-extern u8 gSaveManager[];
 extern u8 target_021b5d24[];
 extern u8 gSaveManagerHigh[];
-extern s32 gEditLock;   /* EDIT_SESSION_LESSON while a lesson runs */
 extern s32 target_021c5d24;
 extern u8 target_021a2b70;
-s32 GetTechniqueStatus();
 
 /* Redraws the panel of the current state: the rule list (EDITOR_OBJECT_RULE),
  * the rule items (EDITOR_RULE_ITEM), the win-condition groups

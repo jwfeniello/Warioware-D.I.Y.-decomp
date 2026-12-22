@@ -1,8 +1,6 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
-extern "C" {
-void SetMotionReverse(MakerMaticSprite *, int), StartMotionDelay(Keyboard *, int);
-}
 
 /* The keyboard's cancel (MAKERMATIC_CB_NAME_CANCEL): after 8 frames the
  * slot screen comes back (MAKERMATIC_CB_NAME_CANCELLED); greys out the

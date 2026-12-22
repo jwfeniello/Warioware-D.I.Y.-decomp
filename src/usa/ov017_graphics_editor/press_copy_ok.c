@@ -1,11 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* The object screen's callback table: pairs of words, a pointer to member
  * function each. */
 extern GraphicsCallback target_02205524[];
-extern s32 ShowButtonStateAndPlaySound();
 
 #define CALLBACK_COMPLETE_COPY 101 /* CompleteObjectAnimationCopy */
 

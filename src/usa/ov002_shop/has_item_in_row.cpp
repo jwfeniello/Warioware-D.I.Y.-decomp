@@ -1,10 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern "C" {
-extern u8 gSaveManager[];
-int GetItemStatus(u8 *, int, int);
-}
 
 /* Whether any built-in item of row `row` (18 items) of kind `kind` in
  * `save` (gSaveManager when null) has a nonzero status; 1 when `check` is

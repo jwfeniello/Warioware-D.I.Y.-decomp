@@ -1,9 +1,9 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kConnectToWii gCenterSteps[180]  /* 021e4d00 */
 #define kSwapGameCatalogsWithWii gCenterSteps2[47]  /* 021e4ed4 */
-extern void *gMpMgr;
 int GetMpError(void *manager);
 int IsMpConnected(void *manager);
 void ExchangeNames(CenterScene *scene);

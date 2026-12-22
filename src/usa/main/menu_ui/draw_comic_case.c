@@ -1,7 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
-extern int DrawCaseCommonParts();
-void SetCaseKind();
 #define CASE_KIND_COMIC 2          /* SAVE_KIND_COMIC */
 
 /* Draws a comic's cover on the case: switches the case to the comic layout

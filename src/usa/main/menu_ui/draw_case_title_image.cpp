@@ -1,12 +1,12 @@
 #include "wwdiy/menu_ui.h"
 #include "generated/text_direction.h"
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 /* The text direction per kind (DrawOrientedText). */
 extern u8 DrawCaseTitleImage_data_020b8034[];
 void NNS_G2dCharCanvasInitForBG(CharCanvas *, u8 *, int, int, int),
     NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int),
-    DrawOrientedText(TextCanvas *, int, int, int, int, const char *),
-    QueueCanvasToVram(CanvasSurface *, int, int);
+    DrawOrientedText(TextCanvas *, int, int, int, int, const char *);
 }
 
 /* BG character the case's title image is queued to. */

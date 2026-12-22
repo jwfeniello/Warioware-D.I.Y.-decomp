@@ -1,27 +1,15 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov014_comic_maker.h"
 typedef int s32;
 
-/* The vtables: of the scene, of its virtual base, of its control, and the
- * table passed to the scene base. */
-extern s32 gComicHomeVtable;
-extern s32 gComicHomeVirtualBaseVtable;
-extern s32 gComicHomeControlVtable;
-extern s32 gComicHomeBaseVtables;
-void *DestructDisplayContainer(void *list);
-void *DestructKeyboard(Keyboard *keyboard);
-void *DestructMask(void *text);
-void *DestructEventProc(ComicScript *script);
-s32 DestructSoundPlayer(void *sound);
-s32 DestructMotion(void *motion);
-s32 DestructSprite(void *sprite);
-s32 DestructDisplayButton(void *tab);
-s32 DestructRadioButtonContainer(void *group);
-s32 DestructSavingWindow(void *window);
-void *DestructImageBuffer(void *image);
-void *DestructTilemap(void *tilemap);
-void *DestructSceneBase(void *scene, void *vtables);
-void OperatorDelete_02002878(void *block);
-void __cxa_vec_cleanup(void *array, s32 count, s32 size, void *destructor);
 void ReleaseComicHomeResources(ComicHome *home);
 
 /* The destructor: releases the screen's resources and destroys the members

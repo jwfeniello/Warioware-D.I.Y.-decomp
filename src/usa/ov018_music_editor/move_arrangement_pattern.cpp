@@ -1,8 +1,8 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 extern MusicSong *gMusicSong;
-extern int gArrangementSelectedSlot; /* selected slot */
 extern const ArrangementLayout gArrangementLayout[];
 void SetArrangementMode(ArrangementScene *, int), SaveSongUndoSnapshot(ArrangementScene *),
     MoveSongPattern(ArrangementScene *, int, int), MoveArrangementPlaybackToSlot(ArrangementScene *, int),

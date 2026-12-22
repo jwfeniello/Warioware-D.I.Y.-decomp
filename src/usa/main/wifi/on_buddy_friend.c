@@ -1,6 +1,6 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
-extern void TransferAssertFailed();
 
 /* DWC_SetBuddyFriendCallback's callback (index, param): a friend became a
  * mutual friend; raises the notice for the game. */

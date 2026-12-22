@@ -1,6 +1,11 @@
 #include "wwdiy/graphics_editor.h"
 #include "wwdiy/scene.h"
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The editor's spoken lines, message bank 0xF. */
 #define EDITOR_LINE(index) (0xF0000 + (index))
@@ -24,27 +29,13 @@
 #define EDITOR_SCENE(editor) ((SceneBase *)(editor))
 
 extern TouchInput gTouchInput;
-extern unsigned char gMessageBank[];
 TouchSample *GetTouchHistoryEntry(TouchInput *input, int index);
-void PlaySoundEffect(GraphicsSound *player, int sound);
-void StopSoundPlayer(GraphicsSound *player, int frames);
-void CopyTilemap(BgLayer *map, int x, int y, GraphicsImageC *source);
-const char *GetMessageString(void *bank, int message);
 void JumpObjectMotionToMiddle(GraphicsWidget *widget);
-void JumpObjectMotionToForwardEnd(GraphicsWidget *widget);
-void SetControlVisibility(GraphicsWidget *widget, int visible);
-void SetMotionReverse(GraphicsWidget *widget, int reverse);
 GraphicsWidget *GetDisplayChild(GraphicsButtonGroup *group, int index);
-void SetEntryAnimation(GraphicsWidget *widget, int state, int animation);
-void SelectRadioButton(GraphicsButtonGroup *group, short index);
 void InitializeScenePromptControls(GraphicsEditor *editor);
 void DestroySceneWidgetResources(GraphicsEditor *editor);
 void ShowDefaultButtonHint(GraphicsEditor *editor, GraphicsWidget *button, int index);
 void ShowDefaultBarText(GraphicsEditor *editor);
-void ShowBarTextThenDefault(GraphicsEditor *editor, const char *text);
-void SlideHelpTextIn(GraphicsEditor *editor);
-void SlideHelpTextOut(GraphicsEditor *editor);
-void ReturnMessageBar(GraphicsEditor *editor);
 void ResetEditorIdleTimer(GraphicsEditor *editor);
 void LoadGraphicsEditorResourceSet(GraphicsEditor *editor);
 void target_021eb6fc(GraphicsEditor *editor, GraphicsWidget *button);

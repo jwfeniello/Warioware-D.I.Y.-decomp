@@ -1,4 +1,10 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -8,10 +14,7 @@ struct Tag {};
 struct Pos { int x, y; Pos(int x_, int y_) : x(x_), y(y_) {} };
 
 extern "C" {
-int GetTransferHolder(void);
-int GetMessageString(void *, int);
 void ShowHint(void *, int, int);
-void SetFooterButton(void *, int button, int shown, int atOnce);
 // Copies a SAVE_NAME_BYTES record; the size and index are still in r2/r3.
 void MI_CpuCopy8(void *, void *, int, int);
 void MI_CpuFill8(void *, int, int);
@@ -20,22 +23,16 @@ void SetBoardScreen(void *, int);
 void LayoutKeyboard(Keyboard *, int layout, int cells, int x, int y);
 void OpenCenterKeyboard(void *, u8 *text, Pos onOk, Pos onCancel, int okShown, int okHidden);
 void SetOkFollowsKeyboard(void *, int);
-void SetControlVisibility(void *, int);
 void ClearThreeWords(void *);
 void StringReserve(void *, int);
-void CallAndReturnNonZero(void *, u32, u32);
 int GetStringLength(void *);
 int strlen(const char *);
 void StringReplaceRange(void *, int, int, const char *, const char *, Tag);
 void *GetStringText(void *);
 void DrawBoardText(void *, void *, int x, int y, int flags, int color);
 void StringDestruct(void *);
-void QueueCanvasToVram(void *, int, int);
-extern u8 gMessageBank[];
 extern SceneCallback gCenterSteps[];
 extern char RunFriendNamePage_data_022084d8[];   /* the separator between groups of four digits */
-extern int gCenterFriendPage;
-extern int gCenterFriendRow;
 extern CenterWork *gCenterWork;
 }
 

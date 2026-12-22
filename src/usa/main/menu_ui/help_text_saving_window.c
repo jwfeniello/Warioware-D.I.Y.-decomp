@@ -1,19 +1,18 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-extern unsigned char gMessageBank[];
 extern int gSavingWindowVtable;                /* vtable of MenuPromptSprite */
 
 void ClearStepSequence(int *sequence);
-void FillTilemapSequence(BgLayer *map, u32 x, u32 y, u32 tile, u32 width, u32 height);
-int GetMessageString(void *banks, int message);
 void ConstructSprite(MenuSprite *sprite);
 void SetupHelpTextLayer(SceneHelpText *help, int target, int firstTile, const void *font,
                         int heightTiles, int topRow);
 void ScrollHelpText(SceneHelpText *help, int steps);
-void RestartHelpText(SceneHelpText *help);
 void SetPromptLayout(SceneBase *scene, int x, int y, int width, int height, int textX, int textY,
                      int textWidth, int textHeight, void *tiles, int text, int textFirstTile,
                      int textTop, int unknown198, int textBackground, int openSound, int closeSound);

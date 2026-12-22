@@ -1,5 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 /* Main BG3 and sub BG3 (gBgLayers[3] and [7]), linked as symbols of
  * their own. */
@@ -10,13 +12,12 @@ extern u8 str_GTHCanvas1_NSCR[];  /* "GTHCanvas1.NSCR": the length's frame */
 extern u8 str_GTHBack0_NSCR[];  /* "GTHBack0.NSCR" */
 extern u8 gSaveManagerHigh[];
 extern int gMakerArtItem, gMakerAssemblyItem, gMakerInfoItem;
-int HasBackgroundPixels(u8 *game), IsGameSongPatternUsed(u8 *game, int pattern);
-void FillTilemapRange(BgLayer *layer, int), CopyWholeTilemap(BgLayer *layer, int, MakerTilemap *tiles),
+int HasBackgroundPixels(u8 *game);
+void CopyWholeTilemap(BgLayer *layer, int, MakerTilemap *tiles),
     SetRomDirectory(u8 *directory),
     MapTileLayerToBg(MakerTileLayer *picture, int x, int y, int which, int, int, int),
     DrawTiledWindow(BgLayer *layer, int x, int y, int width, int height, MakerTilemap *tiles),
-    LoadScreenTilemap(void *tiles, u8 *name, int, int), ConstructTilemap(MakerTilemap *tiles),
-    CopyTilemap(BgLayer *layer, int x, int y, MakerTilemap *tiles), DestructTilemap(MakerTilemap *tiles);
+    LoadScreenTilemap(void *tiles, u8 *name, int, int);
 }
 
 /* The picture frame on sub BG0: tiles (3, 3) to (29, 21). */

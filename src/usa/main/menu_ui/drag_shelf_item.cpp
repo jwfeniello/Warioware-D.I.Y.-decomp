@@ -1,14 +1,13 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
 extern "C" {
-s32 GetDisplayObjectX(void *control);
-s32 GetDisplayObjectY(void *control);
 /* The slot under a control's position, or SHELF_NO_SLOT. */
 s32 FindShelfSlotAt(Shelf *shelf, MenuSprite *item);
-void PlaySoundEffect(u8 *sound, s32 id);
 void MoveShelfSlotCursor(Shelf *shelf, s32 slot);
 }
 

@@ -1,4 +1,5 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_display.h"
 typedef unsigned char u8;
 extern "C" {
 /* The overlay's file names: "Menu/MTH" and "MTH2.NSCR", the import
@@ -6,10 +7,11 @@ extern "C" {
 extern u8 gMessageBank[], str_Menu_MTH[], str_MTH2_NSCR[];
 u8 *GetMessageString(u8 *, int);
 void HideComicHomeControls(ComicHome *, int), SetControlVisibility(void *, int),
-    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *), DrawPromptTextLayer(ComicHome *, CanvasSurface *, u8 *),
+    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
+    DrawPromptTextLayer(ComicHome *, CanvasSurface *, u8 *),
     DrawComicPanelThumbnails(ComicHome *), ChooseComicPanel(ComicHome *, int),
-    SetEntryAnimation(MenuSprite *, int, int), SetRomDirectory(u8 *),
-    LoadScreenTilemap(void *, u8 *, int, int), SetHelpText(void *, u8 *);
+    SetRomDirectory(u8 *), LoadScreenTilemap(void *, u8 *, int, int),
+    SetHelpText(void *, u8 *);
 }
 
 /* Opens the import picker on the comic chosen in the shop

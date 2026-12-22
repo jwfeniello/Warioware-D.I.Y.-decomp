@@ -1,4 +1,5 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
 
 /* Entries of the callback table, by number. */
 #define gStep153UnselectFriendRows SelectFriendRow_data_02205468
@@ -6,7 +7,6 @@ struct Screen;
 typedef void (Screen::*Callback)();
 extern "C" {
 extern Callback gStep153UnselectFriendRows;
-extern int gCenterFriendRow;
 void SelectControl(CenterScene *, MenuSprite *, Callback),
     ShowFriendButtons(CenterScene *), ShowFriendHint(CenterScene *);
 }

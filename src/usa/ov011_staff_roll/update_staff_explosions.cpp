@@ -1,8 +1,8 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 extern unsigned char gRandom[];
 void SpawnStaffSpark(StaffRoll *, short, short, int);
-int RandomRangeInclusive_01ff80b4(unsigned char *, int, int);
 }
 
 /* Runs the explosions: every STAFF_EXPLOSION_PERIOD frames an active one

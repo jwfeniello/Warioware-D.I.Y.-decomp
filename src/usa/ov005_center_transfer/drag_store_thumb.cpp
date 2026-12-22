@@ -1,13 +1,12 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 #define ROW_HEIGHT 40
 #define DRAG_SOUND 46
 extern "C" {
 extern CenterWork *gCenterWork;
 extern u8 gTouchInput[];
 void PlaceStoreScrollThumb(CenterScene *);
-unsigned short *GetTouchPosition(void *);
-void ClampStoreValue(int *, int, int), PlaySoundEffect(void *, int),
-    StopSoundEffect(void *, int);
 }
 
 /* Step of the thumb while it is dragged: scrolls the list with it, and

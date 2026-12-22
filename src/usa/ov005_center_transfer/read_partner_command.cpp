@@ -1,6 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern unsigned char *gMpMgr;
 unsigned char *GetMpSRMgr(unsigned char *manager);
 void ResetMpHandle(void *handle), AssertMpHandleBusy(void *handle, int busy),
     SetMpRecvBuffer(void *handle, unsigned char *data, int size),

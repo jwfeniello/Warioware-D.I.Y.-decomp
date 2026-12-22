@@ -1,14 +1,14 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 void SetRomDirectory();
 void LoadPaletteFileToTarget();
 void LoadCharacterDataFile();
-int GetSpriteTileNumber();
 void ScrollHelpText();
 extern int str_Menu_Misc_020c1a88;        /* Menu/Misc */
 extern int str_Conductor_NCGR_P;        /* Conductor.NCGR.P */
 extern int str_Conductor_NCLR;        /* Conductor.NCLR */
-extern unsigned char gKeyInput[];
 int GetSpriteImagePalette();
 
 /* Word 0x1C of the scene's virtual base (Task.frameTime, wwdiy/system.h);

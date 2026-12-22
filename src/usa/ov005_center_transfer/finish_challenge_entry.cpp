@@ -1,4 +1,8 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 /* SaveRecord.unknown2d7f: the theme number of the last challenge entered. */
 #define SAVE_CHALLENGE_THEME (0x2D7F - SAVE_RECORD_2000)
 #define SAVE_DIRTY OFFSET_OF(SaveManagerHigh, dirty)
@@ -6,12 +10,10 @@ extern "C" {
 extern SceneCallback gNoCallback, gCenterSteps[], gCenterStepLeaveShelfOffline;
 /* gSaveManager.record.challengesEntered (0x2CC8) */
 extern unsigned FinishChallengeEntry_bss_021a59ec;
-extern u8 gSaveRecord2000[], gSaveManagerHigh[], gSaveManager[], gMessageBank[];
-int GetMessageString(void *, int);
+extern u8 gSaveManagerHigh[];
 int StopStepAndLock(CenterScene *),
     ShowPendingWifiError(CenterScene *, SceneCallback offline, SceneCallback retry);
-void FinishDeliveryProgress(CenterScene *), WriteSaveAndWait(u8 *),
-    ShowWindowText(CenterScene *, int text, void *window, void *frame),
+void FinishDeliveryProgress(CenterScene *),
     ShowPromptSingleA(CenterScene *, SceneCallback, SceneCallback);
 int GetChallengeThemeNumber(CenterScene *);
 }

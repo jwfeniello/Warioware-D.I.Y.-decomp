@@ -1,5 +1,6 @@
 #include "wwdiy/factory_settings.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gSound[];   /* the sound manager */
@@ -12,7 +13,6 @@ struct SaveRecord2000 {
 };
 extern SaveRecord2000 gSaveRecord2000;
 void WriteSaveAndWait(SaveManager *);
-void RequestSceneMode(void *manager, int mode), StopMusic(u8 *, int);
 }
 #define SCENE_MODE_32 32
 

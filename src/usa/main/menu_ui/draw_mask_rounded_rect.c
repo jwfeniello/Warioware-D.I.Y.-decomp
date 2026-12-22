@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,7 +7,6 @@ typedef unsigned short u16;
 typedef unsigned int uint;
 typedef unsigned short ushort;
 extern s32 DrawMaskRect(MenuMask *, s32, s32, s32, u16);
-extern s32 FX_Sqrt(s32);
 extern void ClearMaskRows(MenuMask *);
 extern void SetMaskRowPair(MenuMask *, s32, s32, s32, u16);
 

@@ -1,5 +1,7 @@
 #include "wwdiy/canvas.h"
 #include "wwdiy/script_commands.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 #define MESSAGE_SAVING 3           /* "Saving!" */
 #define SAVING_FIRST_TILE 0x300
@@ -16,11 +18,9 @@ const char *GetMessageString(u8 *banks, int message);
 /* (scene, tilemap, text, first character, margins and the area in tiles) */
 void SizePromptToText(EventScene *, void *tiles, const char *text, int firstTile, int, int, int, int);
 void ShowPromptPlain(EventScene *, MenuPromptSprite *control, SceneCallback onClose);
-int GetLessonProgress(u8 *save, int kind, int series);
 void SetLessonProgress(u8 *save, int kind, int series, int progress);
 void SetSpriteAnimationIndex(u8 *image, int animation);
 void StartSaveJob(MenuPromptSprite *sprite, int job);
-void PlaySoundEffect(u8 *player, int sound);
 }
 
 /* EVENT_CB_SAVE_PROGRESS: the lesson ended and another follows. Opens the window

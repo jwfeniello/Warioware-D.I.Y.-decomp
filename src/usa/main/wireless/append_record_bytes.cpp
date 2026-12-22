@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned char u8;
-extern "C" void MpAssertFailed(int);
 
 /* Copies `size` bytes to an encoded record at `pos` and returns the new
  * position; stops (with an assertion) at the end of the 24-byte record.

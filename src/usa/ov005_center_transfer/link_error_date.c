@@ -1,10 +1,10 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
  GetTransferHolder();
 extern int Transfer_HasError();    /* the worker reports an error */
-extern int Transfer_HasDownloadFailed();     /* statusNdFailed */
 extern int Transfer_HasStorageFailed();     /* statusStorageFailed */
-extern int CompareDates();             /* year, month, day, year, month, day: 1 if the first is earlier, 0, -1 */
 extern int GetLinkErrorMessage();
 extern unsigned char *gCenterWork;
 

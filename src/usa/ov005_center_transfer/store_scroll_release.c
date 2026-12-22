@@ -1,10 +1,10 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 extern SceneCallback gNoCallback;
-extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCSprite;        /* the type info of MenuSprite's class, probably */
-int __dynamic_cast(int *, void *, void *, int);
 int IsStoreListScrolling(CenterScene *);
-void SetEntryAnimation(void *, int pressed, int);
 
 /* An arrow of the store's scroll bar was let go: draws it unpressed and
  * ends its repeat. The screen stays locked while the list still moves. */

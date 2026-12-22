@@ -3,17 +3,10 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
 
-extern s32 gGraphicsPartY; /* part y, in tiles */
-extern s32 gGraphicsPartHeight; /* part height */
-extern s32 gGraphicsPartX; /* part x */
-extern s32 gGraphicsPartWidth; /* part width */
-extern s32 gGraphicsEditFrame; /* frame being edited (record slot for targets 2 and 5) */
-extern u32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 s32 GetGraphicsEditTargetData(GraphicsEditor *, u32, s32);
-void * DestructImageBuffer(GraphicsSurface *);
-void ConstructImageBuffer(GraphicsSurface *);
-void InitCanvasSurface(GraphicsSurface *, s32, u32);
 void CopySurfacePixelRegion(GraphicsSurface *, s32, s32, u32, u32, GraphicsCanvas *, s32, s32);
 void ReadPackedTileRegion(void *, u8 *);
 void WritePackedTileRegion(GraphicsSurface *, u8 *);

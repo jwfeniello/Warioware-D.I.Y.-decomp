@@ -1,12 +1,9 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void OS_InitMutex(OSMutex *mutex);
-extern void OS_LockMutex(OSMutex *mutex);
-extern void OS_UnlockMutex(OSMutex *mutex);
 extern void SND_CommandInit(void);
 extern void SND_AlarmInit(void);
 extern int SNDi_SetAlarmHandler(int alarm, void *handler, void *arg);
-extern void PushCommand_impl(int command, u32 value0, u32 value1, u32 value2, u32 value3);
 extern BOOL gSndInitialized;
 extern OSMutex gSndMutex;          /* guards the wave and bank tables */
 

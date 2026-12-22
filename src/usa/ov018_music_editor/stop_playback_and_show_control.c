@@ -1,12 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 extern MusicCallback gNoteEditorCallbacks[]; /* the note editor's callback table */
-void PlaySoundEffect(MusicSound *, s32);
-void StopSoundPlayer(MusicSound *, s32);
-void StartDisplayFade(MusicListControl *, s32, s32, s32, u8);
-void NNS_SndPlayerStopSeqByPlayerNo(s32, s32);
 
 #define FIRST_TRACK_PLAYER 11  /* sequence players 11-15: probably the five tracks */
 #define LOCK_CONTROL(editor) ((MusicListControl *)(editor)->listControl22B34)

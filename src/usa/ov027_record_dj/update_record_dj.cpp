@@ -1,4 +1,5 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef int s32;
 typedef short s16;
 
@@ -7,7 +8,6 @@ extern "C" void *GetTransferHolder(void);
 /* The key input: the pressed keys at +4, read while byte +0x78 is set. */
 extern "C" u8 gKeyInput[];
 extern "C" s32 Transfer_GetLinkLevel(void *transfer);
-extern "C" void SetSpriteAnimationIndex(void *, s16);
 extern "C" void PlayRecordDjPad(RecordDj *, RecordDjSprite *);
 extern "C" void UpdateRecordDjPlayback(RecordDj *);
 extern "C" void UpdateRecordDjLevelMeters(RecordDj *);

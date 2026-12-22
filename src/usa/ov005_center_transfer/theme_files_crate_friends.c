@@ -1,4 +1,6 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kRequestThemeText gCenterSteps[368]  /* 021eb2c8 */
@@ -6,9 +8,7 @@
 #define kClearStoreStep gCenterSteps[363]  /* 021eb4d4 */
 #define kEnumerateTransferEntries gCenterSteps[345]  /* 021ebdc4 */
 int *GetTransferHolder(void);            /* the Wi-Fi worker */
-extern int gCenterCrateKind;
 extern CenterWork *gCenterWork;
-int Transfer_GetFileCount(void);                    /* files that fit the last question */
 /* Asks for `count` entries of the file list from `first` on. */
 void Transfer_RequestFileList(void *worker, CenterNdFile *files, int first, int count);
 void ClearThemeShelves(CenterScene *scene);

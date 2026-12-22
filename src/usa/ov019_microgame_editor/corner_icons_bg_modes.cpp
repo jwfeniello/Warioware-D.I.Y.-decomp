@@ -1,14 +1,11 @@
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int GetSpriteTileNumber(void *image);
 void QueueCanvasToVramDmaCopy(CanvasSurface *canvas, int vramTarget, int source, int destination, int size);
-void JumpObjectMotionToForwardEnd(EditorControl *);
-void SetMotionReverse(EditorControl *, int);
 void UpdateRegionPopupButtons(MicrogameEditor *editor);
-void SetControlVisibility(void *, int);
-void PlaySoundEffect(void *, int);
 }
 
 /* The sprite tiles of both engines, as QueueCanvasToVramDmaCopy takes

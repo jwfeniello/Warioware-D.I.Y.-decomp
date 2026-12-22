@@ -1,12 +1,8 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/main_menu.h"
 #include "wwdiy/save.h"
-extern "C" {
-extern u8 gSaveManager[];
-/* gSaveManager + 0x2B2C, SaveRecord.flags, a symbol of its own. */
-extern u8 gSaveFlags[];
-void WriteSaveAndWait(u8 *);
-}
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 /* After the player confirmed the date and time on the first start
  * (MAIN_MENU_CALLBACK_DATE_WARNING): shows the warning about changing the
  * system date in a window with no buttons, marks the save as started

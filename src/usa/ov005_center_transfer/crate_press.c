@@ -1,9 +1,8 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
 void SelectCrateSlot();
 void LeaveCratePage();
 void TryProduct();
-extern int gCenterEntry;        /* enum CenterEntry */
-extern int gCenterCrateKind;
 
 /* The back button of an open crate. */
 void PressCrateBack(void) {

@@ -1,6 +1,5 @@
 #include "wwdiy/center.h"
-extern int gCenterCrateKind;
-extern int gCenterCrateSlot;
+#include "wwdiy/decls/main_data.h"
 extern CenterCrateSlot * GetOpenCrateSlot();
 
 /* Callback of the storage service: the time the server gave the file just

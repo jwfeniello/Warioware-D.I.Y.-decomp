@@ -1,8 +1,9 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 extern "C" {
-int _s32_div_f(int, int), GetOrbulonRocketAnimation(OrbulonStage *, int lives, int pose);
+int GetOrbulonRocketAnimation(OrbulonStage *, int lives, int pose);
 void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
     ShowOrbulonOverlay(OrbulonStage *, int), SetOrbulonLoosePartY(OrbulonStage *, int);
 }

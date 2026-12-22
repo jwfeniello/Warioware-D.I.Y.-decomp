@@ -1,10 +1,9 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_wifi.h"
 void SetCreationHeaderChecksum();
 void SetCreationBodyChecksum();
 void PackCreation();
 extern SceneCallback gCenterSteps[];
-int GetTransferHolder();
-int Transfer_RequestOperationCEnabled();
 int GetSendBuffer();
 
 /* First request step of a challenge entry: sets the game's checksums and

@@ -1,15 +1,15 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern int str_Menu_Misc_020c21b0;        /* Menu/Misc */
 extern int str_Teacher_NCGR;        /* Teacher.NCGR: Penny */
 extern int str_TeacherW_NCGR;        /* TeacherW.NCGR: Wario */
 int LoadCanvasCharFile(CanvasSurface *, int *file, int, int);
-int GetSpriteTileNumber(void *image);
-void InitCanvasSurface(CanvasSurface *, int width, unsigned int height);
 void FillCanvas(CanvasSurface *, int color);
 void CopyClampedBufferRange(CanvasSurface *, int, int source, int, int size);
 void SetRomDirectory(int *);
-void AddDisplayChild(void *list, void *control);
 void NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, void *font, int, int);
 void NNS_G2dCharCanvasInitForOBJ1D(SceneCharCanvas *, int characters, int, int, int);
 

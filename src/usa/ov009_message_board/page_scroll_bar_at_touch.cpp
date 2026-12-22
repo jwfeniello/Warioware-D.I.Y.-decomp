@@ -1,9 +1,8 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gBoardHandlers[];
-void PlaySoundEffect(unsigned char *, int);
 extern unsigned char gTouchInput[];
-unsigned short *GetTouchPosition(unsigned char *);
 }
 
 /* The scroll bar track is touched (BOARD_HANDLER_PAGE): sets the track's

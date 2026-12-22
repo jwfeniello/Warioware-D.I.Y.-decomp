@@ -1,4 +1,5 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -10,7 +11,6 @@ s32 target_0209eabc(void);
 s32 WM_StartScan(void (*callback)(void *), MpScanParam *);
 u16 WM_GetDispersionScanPeriod(void);
 u8 IsMpScanning(MpMgr *);
-void MpAssertFailed(s32);
 void RaiseMpError(MpMgr *, s32);
 void Wireless_OnScan(void *);
 

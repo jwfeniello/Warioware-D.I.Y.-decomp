@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
-extern int DWC_AC_Destroy();
 extern int DWC_AC_ProcessGetWDSInfo();
 extern InetState gInet;
 extern void DWCi_WdsScan_Stop();

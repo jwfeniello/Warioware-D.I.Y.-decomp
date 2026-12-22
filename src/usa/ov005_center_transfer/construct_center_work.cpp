@@ -1,7 +1,7 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" void MI_CpuFill8(void *destination, int value, unsigned size);
 
 /* The start of CenterWork whose callbacks have their C++ type: clearing
  * one compiles to a copy of the null member pointer. */

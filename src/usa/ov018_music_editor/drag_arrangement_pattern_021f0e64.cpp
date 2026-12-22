@@ -1,11 +1,11 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
-extern short gArrangementLayoutX[]; /* layout x, see ArrangementLayout */
 extern const ArrangementLayout gArrangementLayout[];
 extern MusicSong *gMusicSong;
 extern u8 gTouchInput[];
-extern int gArrangementSelectedSlot; /* selected slot */
 void MoveDisplayObjectTo(MusicWidget *, short, short, unsigned short, int),
     SetEntryAnimation(MusicWidget *, int, int), SetControlVisibility(MusicWidget *, int),
     PlaceDisplayObject(MusicWidget *, short, short);

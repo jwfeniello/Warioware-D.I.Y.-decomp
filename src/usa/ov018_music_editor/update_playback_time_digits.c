@@ -4,13 +4,13 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 
 /* _s32_div_f returns the quotient in r0 and the remainder in r1. */
 extern u64 target_020b3f68_pair();
 extern MusicSong *gMusicSong;
 s32  target_020b3f68_a3(s32, s32, s32);
-s32 _s32_div_f(s32, s32);
 /* GetSongLengthSeconds (02031e90) returns the song length in seconds,
  * pattern_count * 480 / BPM, truncated to a byte. It and
  * GetShownSongTempo (021f78a0, the tempo index) are each

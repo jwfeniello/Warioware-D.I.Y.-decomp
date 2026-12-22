@@ -1,10 +1,9 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int IsSaveFlag2ClearOrEditLocked(TvStage *), GetPaletteIndexForTarget(int target);
-void LoadPaletteFile(PaletteBuffer *palette, char *file, int),
-    SetRomDirectory(char *folder), ShowTvGameOverSet(TvStage *stage),
-    PlaySoundIfEnabled(unsigned char *player, int sound);
+int IsSaveFlag2ClearOrEditLocked(TvStage *);
+void SetRomDirectory(char *folder), ShowTvGameOverSet(TvStage *stage);
 }
 
 /* onScoreScreen (slot 72): behind the score panel stands the television

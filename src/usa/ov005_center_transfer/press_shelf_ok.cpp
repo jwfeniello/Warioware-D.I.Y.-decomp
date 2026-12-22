@@ -1,12 +1,12 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 /* Medal 105, seen from the shelf's save record. */
 #define MEDAL_OFFSET (0x2c31 + 105)
 extern "C" {
 extern SceneCallback gCenterSteps[], gNoCallback;
-extern unsigned char gMessageBank[];
-int GetMessageString(unsigned char *, int);
 int IsShelfEntryInExtraSlot(Shelf *), HasShelfExtraItem(Shelf *);
-void ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *);
 void ShowPromptChoice2(CenterScene *, int, SceneCallback first, SceneCallback second,
                        SceneCallback, SceneCallback, SceneCallback);
 int IsInWarehouse(CenterScene *);

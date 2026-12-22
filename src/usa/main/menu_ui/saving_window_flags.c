@@ -1,8 +1,7 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void DestructSoundPlayer();
-void DestructSpriteImage();
-void DestructMotion();
 extern unsigned char gLid[];
 #define LID_FLAGS 5                /* byte 5 of gLid; bit 2 has an unknown meaning */
 /* gSaveManager.record + 0x2000; word 0xB2C there is SaveRecord.flags. */

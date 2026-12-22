@@ -1,9 +1,8 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void OperatorDelete_02002878();
-void DestructSoundPlayer();
-void DestructMotion();
-extern int vtable_CMask;        /* CMask's vtable */
 
 /* Destroys a mask (CMask): stops the per-line transfer of its rows. */
 MenuMask *DestructMask(MenuMask *mask) {

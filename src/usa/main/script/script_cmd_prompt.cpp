@@ -1,10 +1,10 @@
 #include "wwdiy/music_editor.h"
 #include "wwdiy/script_commands.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern "C" {
 extern u8 gMessageBank[];
-void LoadUpperScoreBackground(NoteEditor *), OpenScriptTextWindow(NoteEditor *, int show),
-    SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int), ConfigureScoreWindow(NoteEditor *);
+void LoadUpperScoreBackground(NoteEditor *), OpenScriptTextWindow(NoteEditor *, int show);
 const char *GetMessageString(u8 *banks, int message);
 /* (scene, tilemap, text, first character, margins and the area in tiles) */
 void SizePromptToText(SceneBase *, void *tiles, const char *text, int firstTile, int, int, int, int);

@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -41,15 +42,11 @@ struct Owner {
 
 extern "C" {
 void TickDisplayObject(void *);
-int LinearInterpolate(s32, int, int, int, int);
 void SetMaskBrightness(MenuMask *, int);
-int GetDisplayObjectX(void *);
-int GetDisplayObjectY(void *);
 void DrawMaskRoundedRect(MenuMask *, int, int, u32, u32, u32);
 void DrawMaskCircle(MenuMask *, int, int, u32);
 void DrawMaskDiamond(MenuMask *, int, int, u32, u32);
 void DrawMaskRect(MenuMask *, int, int, u32, u32);
-void SetControlVisibility(void *, int);
 void DrawMaskShape(MenuMask *);
 void GetScanlineWindowBounds(MenuMask *, s32 *, s32 *, s32 *, s32 *);
 

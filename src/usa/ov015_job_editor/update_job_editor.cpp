@@ -1,8 +1,8 @@
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 extern "C" {
-void UpdateHelpTextAhead(JobEditor *), ScrollHelpTextWithShoulderKeys(JobEditor *),
-    IncrementCounter(JobEditor *, int);
+void UpdateHelpTextAhead(JobEditor *), ScrollHelpTextWithShoulderKeys(JobEditor *);
 }
 /* The scene's control (SceneBase.control) seen through its vtable: slot 3
  * updates it with the frame time. */

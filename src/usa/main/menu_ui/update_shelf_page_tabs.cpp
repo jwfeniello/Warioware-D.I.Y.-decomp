@@ -1,4 +1,7 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 typedef int s32;
 
@@ -6,10 +9,6 @@ typedef int s32;
 #define SAVE_MENU_ENTRY_STATE_OFFSET 0x2a82
 
 extern "C" {
-extern u8 gSaveManager[];
-/* Shows the animation of the sprite's layout record for `state`. */
-void SetEntryAnimation(MenuSprite *sprite, s32 state, s32 b);
-void SetSpriteAnimationIndex(u8 *image, s32 animation);
 /* Nonzero when every item of row `row` of kind `kind` is obtained. */
 s32 IsItemRowObtained(u8 *manager, s32 kind, s32 row);
 }

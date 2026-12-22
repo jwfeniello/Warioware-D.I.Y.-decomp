@@ -1,8 +1,8 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int InterpolateQuadraticOut(int time, int start, int end, int from, int to);
-void PlaySoundEffect(unsigned char *handle, int sound);
 void CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
                           int sourceX, int sourceY);
 }

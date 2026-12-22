@@ -1,4 +1,6 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 typedef unsigned U;
 struct Tree;
 /* An object that can be attached to a tree's child list. */
@@ -31,10 +33,8 @@ void MemClear(char *, int);
 U GetPointerVectorCapacity(Vec *, U);
 Child **AllocPointerArrayOrPanic(U *, U, int);
 void InitVectorNode_02001e58(Temp *), SwapVectorSizes(U *, U *),
-    SwapVectorData(Child ***, Child ***), printf(char *),
-    abort(), memset(void *, int, U),
+    SwapVectorData(Child ***, Child ***), abort(), memset(void *, int, U),
     memcpy(void *, void *, U);
-extern char gVectorLengthErrorText[];     /* the vector length error message */
 }
 
 /* Appends `child` to the tree's child list (std::vector push_back: when

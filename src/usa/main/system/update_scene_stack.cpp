@@ -1,5 +1,6 @@
 #pragma always_inline on
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 
 /* A scene (SceneBase in wwdiy/scene.h) as the manager sees it. */
@@ -30,7 +31,6 @@ struct SceneFactory {
   virtual void suspended(int mode);
   virtual void resumed(int mode);
 };
-extern "C" void CreateSceneForMode(SceneManager *, int);
 
 /* The active scene goes away for a request: on a push it is suspended and
  * either kept on the stack or deleted (`keep`), and its mode is pushed; on

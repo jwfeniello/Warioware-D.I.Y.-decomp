@@ -1,9 +1,9 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 extern s32 gMusicEditPatternIndex;
-extern s32 gMusicEditTrack;
 extern MusicSong *gMusicEditSong;
 void SetEntryAnimation(void *, s32, s32, s32);
 

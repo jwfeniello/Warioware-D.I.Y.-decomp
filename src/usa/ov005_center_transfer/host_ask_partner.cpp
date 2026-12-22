@@ -1,18 +1,14 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* Entries of the callback table, by number. */
 #define gStep212WatchPartnerRefusal HostAskPartner_data_02205640
 extern "C" {
 extern SceneCallback gCenterSteps[], gStep212WatchPartnerRefusal, gNoCallback;
-extern unsigned char gMessageBank[];
-int GetMessageString(unsigned char *, int);
-void StartLinkStep(CenterScene *, SceneCallback),
-    WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
-    ShowHint(CenterScene *, int, int), SetMessageArg(MenuTextBuffer *, int, int),
-    ExpandTextMarkers(MenuTextBuffer *, int), ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *),
-    ShowPromptChoice2(CenterScene *, MenuWidget *, SceneCallback first, SceneCallback second, SceneCallback,
-                      SceneCallback, SceneCallback),
-    ListenForCommand(CenterLink *);     /* waits for the partner's command */
+void StartLinkStep(CenterScene *, SceneCallback), WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost), ShowHint(CenterScene *, int, int), SetMessageArg(MenuTextBuffer *, int, int), ShowPromptChoice2(CenterScene *, MenuWidget *, SceneCallback first, SceneCallback second, SceneCallback,
+                      SceneCallback, SceneCallback), ListenForCommand(CenterLink *);     /* waits for the partner's command */
 }
 
 /* Host: a player has joined. "Great! Looks like you've got a partner!" and

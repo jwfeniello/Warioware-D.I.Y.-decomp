@@ -1,4 +1,6 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef int s32;
 typedef signed char s8;
 
@@ -12,8 +14,6 @@ typedef signed char s8;
 
 extern s8 target_0219f010[];
 extern s32 gCompanyCallbacks[];
-void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
-void CancelPromptWindow(CompanyScene *scene);
 
 /* Closes the prompt, clears the busy byte and fades out to fade.nextRoom
  * (COMPANY_CALLBACK_SAVED_SWITCH_ROOM: SwitchMenuDisplayMode). Probably the

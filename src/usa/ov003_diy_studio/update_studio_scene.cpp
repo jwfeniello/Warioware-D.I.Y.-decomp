@@ -1,4 +1,5 @@
 #include "wwdiy/diy_studio.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -10,7 +11,6 @@ struct StudioControl {
     virtual void method_2();
     virtual int update(...);
 };
-extern "C" u8 UpdateMessageWindow(void *window);
 
 /* The studio's frame update: scrolls the message window's text, then
  * updates the control with the virtual base's field +0x1C (probably the

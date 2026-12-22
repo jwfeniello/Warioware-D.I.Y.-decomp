@@ -2,9 +2,8 @@ typedef unsigned int u32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
 
-extern s16 gCompanyStepTop;
-extern s16 gCompanyJobTop;
 /* Declared without parameters: the call below passes nothing and relies
  * on the scene and room still being in r0 and r1. */
 s16 GetCompanyListTop();

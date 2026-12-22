@@ -1,11 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern SceneCallback gShopSteps[];
-void PlaySoundEffect(void *, s32);
-void StartDisplayFade(void *, s32, s32, s32, u8);
-void SaveShelf(void *);
 
 /* Places the item and leaves the shop (step 35; FinishPlacingItem
  * calls it directly when no item rests on the hand): plays sound 9, locks

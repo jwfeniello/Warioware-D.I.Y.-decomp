@@ -1,9 +1,9 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* ov030, probably NitroDWC: 0x022457a4 DWC_IsEqualFriendData, 0x0224560c
  * DWC_GetFriendKey, 0x02245634 DWC_GetGsProfileId(userData, friend). */
 extern "C" {
-void TransferAssertFailed(int);
 int target_022457a4(TransferFriend *, TransferFriend *);
 unsigned long long target_0224560c(TransferFriend *);
 int target_02245634(TransferUserData *, TransferFriend *);

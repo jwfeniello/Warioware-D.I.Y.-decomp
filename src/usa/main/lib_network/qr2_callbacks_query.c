@@ -1,6 +1,7 @@
 /* GameSpy: the rest of gt2's small functions, an empty one of natneg, and
  * qr2, which announces a game server and answers queries about it. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 #define QR2_MAX_DATA_SIZE 1400
 #define QR2_MAX_KEYS 254
@@ -39,7 +40,6 @@ enum { key_server, key_player, key_team };
 
 extern QR2 *gCurrentQr2;
 
-extern unsigned int current_time(void);
 extern int gti2SocketErrorCallback(GTI2Socket *socket);
 extern void gt2CloseAllConnectionsHard(GTI2Socket *socket);
 extern void gti2CloseSocket(GTI2Socket *socket);

@@ -1,9 +1,8 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov004_company.h"
 typedef unsigned char u8;
 
-extern short gCompanyEntry;
-/* data_ov004_021ea6dc: the number of explanation pages per technique. */
-extern u8 gTechniquePageCounts[];
 
 /* Moves to the next explanation page unless on the last page of the
  * technique gCompanyEntry. */

@@ -1,11 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern MusicCallback gArrangementCallbacks[]; /* the scene's callback table */
-extern s32 gArrangementSelectedSlot;             /* selected slot */
-void StartDisplayFade(void *, s32, s32, s32, s32);
-void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, s32, s32, s32);
 s32 IsArrangementBarEditable(ArrangementScene *, s32);
 
 /* Button handler: presses `button` (state 1, or 3 when the selected slot's

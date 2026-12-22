@@ -1,7 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void PushMotionKeyframe();
-void ClearMotion();
 
 /* Restarts the animation of one of the case's sprites with a motion of a
  * single keyframe, whose last value is `animation`: probably the NANR

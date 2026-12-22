@@ -1,6 +1,6 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_menu_ui.h"
 void StopSoundEffect();
-void CancelPromptWindow();
 extern SceneCallback gNoCallback;
 extern unsigned char *gCenterWork;
 int GetTransferHolder();

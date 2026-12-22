@@ -1,6 +1,6 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_system.h"
 
-extern "C" void PlaySoundEffect(void *, int);
 
 /* While the scroll bar's up arrow is held: once the repeat timer runs out,
  * scrolls the thread list up one row and starts the timer again. */

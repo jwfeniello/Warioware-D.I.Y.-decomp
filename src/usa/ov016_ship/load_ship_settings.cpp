@@ -1,10 +1,10 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
 typedef unsigned char u8;
 /* data_021a2d4c and gPlayerName: SaveRecord 0x0028 and 0x003B in
  * gSaveManager, the brand name and the player's name. */
 extern "C" {
-extern u8 gSaveManagerHigh[], target_021a2d5f[], gSaveBrand[];
-extern int gShipKind;
+extern u8 gSaveManagerHigh[], target_021a2d5f[];
 void MakeShipCode(ShipScreen *, char *, const u8 *);
 }
 #pragma always_inline on

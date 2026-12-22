@@ -1,14 +1,10 @@
 #define STAGE_OWN_PROTOTYPES  /* here SetSpriteAnimationIfChanged takes an int */
 #include "wwdiy/orbulon_stage.h"
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern "C" {
-extern void *gActiveMessageVtable[];
-void ConstructDisplayContainer(void *);
-void QueueCanvasToVram(CanvasSurface *, int target, int offset);
-void FillTilemapRange(BgLayer *, int cell);
-void SetSpriteAnimationIfChanged(void *image, int animation);
-}
 
 /* Constructor of a text label (class CActiveMessage; StaffCaption has its
  * layout). */

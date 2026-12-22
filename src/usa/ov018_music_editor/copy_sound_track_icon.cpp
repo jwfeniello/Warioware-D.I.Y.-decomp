@@ -1,8 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-int GetSpriteTileNumber(u8 *), GetCanvasPixel(u8 *, int, int);
-void SetCanvasPixel(u8 *, int, int, int), QueueCanvasToVram(u8 *, int, int);
+int GetCanvasPixel(u8 *, int, int);
+void SetCanvasPixel(u8 *, int, int, int);
 }
 
 /* Draws the icon of the track's instrument in the shown pattern (for the

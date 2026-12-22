@@ -1,7 +1,5 @@
 #include "wwdiy/microgame_engine.h"
-extern "C" {
-int GetObjectInOrder(u8 *, int), CountActiveMicrogameObjects(u8 *);
-}
+#include "wwdiy/decls/main_game_systems.h"
 
 // Sets the game the display shows and its VRAM target (DISPLAY_TARGET_MAIN
 // or DISPLAY_TARGET_SUB), and gives each sprite its draw order: its

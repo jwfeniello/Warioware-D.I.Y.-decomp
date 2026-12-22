@@ -1,6 +1,6 @@
 #include "wwdiy/center_exchange.h"
-extern void *gMpMgr;
-int AreMpBuffersAllocated();              /* MpMgr.wmBuffer: the session is set up */
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wireless.h"
 int IsMpSessionBusy();            /* resetting after an error */
 int GetMpError();          /* MpMgr.error */
 unsigned int CountMpConnections();

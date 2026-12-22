@@ -5,11 +5,11 @@
 #define MemClear target_020b68d0
 #define NextMicrogameRandomValue target_01ff8024
 #define GetLatestDate target_0202d3c4
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 extern signed char RecordRowOfMedal[];
 extern u8 SaveRandom[];
 void MemClear(void *, unsigned);
-unsigned NextMicrogameRandomValue(void *);
 u16 GetLatestDate();
 }
 

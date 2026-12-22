@@ -1,15 +1,12 @@
 /* GameSpy common: socket options, the lock functions and the random seed. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_script.h"
 
 extern GSNonportState gNonport;
-extern unsigned int gNonportRandom;
 
-int RecordErrorCode(int result, int error);
-void gsifree(void *memory);
-void OS_Sleep(int milliseconds);
-void OS_InitMutex(void *mutex);
-void OS_LockMutex(void *mutex);
-void OS_UnlockMutex(void *mutex);
 int SOC_Fcntl(int socket, int command, int flags);
 int SOC_InetAtoN(const char *text, unsigned int *address);
 

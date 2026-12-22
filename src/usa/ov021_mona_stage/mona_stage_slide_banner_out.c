@@ -1,6 +1,6 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
-int _s32_div_f(int, int);
 void MoveDisplayObjectTo(StageSprite *, short, int, unsigned short, u8);
 
 /* Slides the banner out to the left, in 24 ticks at the current tempo. */

@@ -1,9 +1,8 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gTouchInput[];
-unsigned short *GetTouchPosition(void *);
-void PlaySoundEffect(void *, int);
 }
 
 /* Called every frame while the scroll bar's track is held: every

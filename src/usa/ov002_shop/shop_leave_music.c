@@ -1,9 +1,7 @@
 typedef int s32;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_system.h"
 
-/* Declared without prototypes, as the matched code was compiled. */
-s32 ReplaceSceneMode();
-s32 ReturnToPreviousScene();
 s32 FinishCreationLoad();
 s32 EndPanelSlide();
 extern s32 gSaveManager;

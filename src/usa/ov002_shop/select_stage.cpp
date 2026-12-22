@@ -1,14 +1,17 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 extern "C" {
 extern int gShopSlot;
 extern u8 gMessageBank[];
-void SetControlVisibility(MenuSprite *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
-    SetEntryAnimation(MenuSprite *, int, int), SetMotionReverse(MenuSprite *, int),
-    SetHelpTextAndRestart(u8 *, int), ShowStageDetail(ShopScene *);
-int HasStageScore(ShopScene *, int), IsValidSlotIndex(int),
-    GetThemeStageIndex(ShopScene *, int), GetMessageString(u8 *, int);
+void SetControlVisibility(MenuSprite *, int),
+    MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
+    SetMotionReverse(MenuSprite *, int), SetHelpTextAndRestart(u8 *, int),
+    ShowStageDetail(ShopScene *);
+int HasStageScore(ShopScene *, int), GetThemeStageIndex(ShopScene *, int),
+    GetMessageString(u8 *, int);
 }
 
 /* Selects stage `stage` of the stage menu (gShopSlot). For 0-21: slides

@@ -1,10 +1,9 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-void SetRomDirectory(char *folder), LoadPaletteFile(PaletteBuffer *, char *file, int),
-    LoadCharacterGraphicsMemory(int target, const void *chars, int, int),
-    CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
-int GetPaletteIndexForTarget(int target);
+void SetRomDirectory(char *folder), CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 }
 
 /* onCommand (slot 50): the microgame opens. Both screens get the first

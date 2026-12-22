@@ -1,8 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
-extern "C" {
-void ResetScreenSettings(int *), ApplyDisplaySettings(int *);
-}
+#include "wwdiy/decls/main_system.h"
 
 /* gScreens as words: [i] a word of the main screen's settings, [i + 74]
  * (SUB_WORD) the same word of the sub screen's (sizeof(ScreenSettings) is

@@ -1,12 +1,12 @@
 typedef int s32;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 /* Entry 117 of the callback table: OpenEditorObjectGridPanel_021ebf90. */
 #define CALLBACK_OPEN_OBJECT_GRID 117
 
 extern GraphicsCallback gPaintScreenCallbacks[]; /* the callback table */
-void StartDisplayFade(void *, s32, s32, s32, s8);
 
 /* Starts the grid control animation with OpenEditorObjectGridPanel_021ebf90
  * (which opens the frame picker through OpenEditorGridPanel) as its end

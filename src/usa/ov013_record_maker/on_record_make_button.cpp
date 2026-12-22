@@ -1,12 +1,13 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 target_0219f010[], gSound[];
-extern int gEditLock;
 extern SceneCallback gRecordHomeHandlers[];
-void StopRecordPreviewVoices(RecordHome *),
-    StartMotionDelay(SceneList *, int), StopMusic(u8 *, int),
-    StartDisplayFade(void *, int, int, int, int);
+void StopRecordPreviewVoices(RecordHome *);
 }
 
 /* The page button of both pages. On the title page it locks the scene's

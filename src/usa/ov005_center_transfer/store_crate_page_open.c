@@ -1,4 +1,5 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern SceneCallback gCenterStepShowStoreMenu_5;
@@ -13,8 +14,6 @@ extern SceneCallback gCenterStepShowWfcMenu_6;
 #define kShowWfcMenu_2 gCenterStepShowWfcMenu_7  /* 021ea2b8 */
 #define kShowCrateOwnerPage gCenterStepShowCrateOwnerPage_2  /* 021eb764 */
 #define kShowWfcMenu_1 gCenterStepShowWfcMenu_6  /* 021ea2b8 */
-extern int gSaveManager;
-extern int gSaveRecord2000;
 extern int gSaveManagerHigh;
 
 /* Page changes of the Wi-Fi part, behind a dark screen or by sliding. */

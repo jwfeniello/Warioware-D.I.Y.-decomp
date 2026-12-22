@@ -1,10 +1,10 @@
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern EditorCallback gNoCallback;   /* the empty callback */
-void StopSoundPlayer();
-void ShowButtonStateAndPlaySound();
 void ResetEditorIdleTimer();
 void InvalidateEditorListItems();
 void AnimateEditorSlotControlMove();

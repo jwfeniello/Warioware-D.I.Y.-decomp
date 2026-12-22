@@ -1,12 +1,13 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 gTouchInput[];
 extern MusicSong *gMusicSong;
-unsigned short *GetTouchPosition(u8 *);
 int GetShownSongTempo(ArrangementScene *);
-void PlaySoundEffect(MusicSound *, int), SetEntryAnimation(MusicWidget *, int, int),
-    UpdateSongLengthTimeDigits(ArrangementScene *), UpdatePlaybackTimeDigits(ArrangementScene *),
+void UpdateSongLengthTimeDigits(ArrangementScene *),
+    UpdatePlaybackTimeDigits(ArrangementScene *),
     UpdateTempoIndexDigits(ArrangementScene *);
 }
 

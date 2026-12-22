@@ -8,11 +8,11 @@
 #define Atan2 FX_Atan2
 #define _s32_div_f target_020b3f68
 #define NextMicrogameRandomValue target_01ff8024
+#include "wwdiy/decls/main_lib_c_runtime.h"
 #define SpeedTable gMicrogameSpeeds   // 20.12 pixels per tick, by speed setting
 #define SinCosTable FX_SinCosTable_  // (sin, cos) pairs, 4096 = 1.0
 extern "C" {
-int GetObjectAnimationByte(u8 *game, int object), Atan2(int y, int x),
-    _s32_div_f(int, int);
+int GetObjectAnimationByte(u8 *game, int object), Atan2(int y, int x);
 unsigned NextMicrogameRandomValue(u8 *random);
 extern const int SpeedTable[];
 extern const short SinCosTable[];

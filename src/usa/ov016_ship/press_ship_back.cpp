@@ -1,10 +1,11 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[];
-void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int, int, int), SetMotionReverse(void *, int),
-    StartMotionDelay(SceneList *, int), SlideCaseOut(ShipCase *),
-    StartDisplayFade(SceneFade *, int, int, int, int);
+void SlideCaseOut(ShipCase *);
 }
 
 /* The back button and the keyboard's cancel (SHIP_CB_KEYBOARD_CANCEL):

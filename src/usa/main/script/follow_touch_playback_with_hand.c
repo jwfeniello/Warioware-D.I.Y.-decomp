@@ -1,15 +1,12 @@
 #include "wwdiy/event_script.h"
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The touch record: x, y, pen down. The second declaration passes the hand
  * along, which the retail code does too. */
 unsigned short *target_020059b4_a2(void *, int);
-unsigned short *GetTouchPosition(void *);
-unsigned char WasTouchPressed(void *); /* the pen just touched */
-unsigned char WasTouchReleased(void *); /* the pen was just lifted */
-void ClearMotion(void *);
-void MoveMotionIntoPosition(void *);
-void SetEntryAnimation(void *, int animation, int frame);
 void MoveHandToNextTouch(void *);
 
 #define SUB_SCREEN_Y 192               /* the touch screen starts at y 192 for the hand */

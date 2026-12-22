@@ -1,14 +1,13 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 /* The two patterns after the song header. */
 struct PatternPair {
   u8 patterns[2 * MUSIC_PATTERN_SIZE];
 };
 extern "C" {
 u8 *AllocWithFlags(int, int);
-void ClearGame(u8 *), LoadFile(int, u8 *),
-    ValidateLoadedCreation(u8 *, int, int), FreeHeapLocked(u8 *),
-    RefreshReferenceNoteSprites(NoteEditor *);
+void LoadFile(int, u8 *), FreeHeapLocked(u8 *), RefreshReferenceNoteSprites(NoteEditor *);
 }
 
 #define RECORD_BUFFER_SIZE 65536

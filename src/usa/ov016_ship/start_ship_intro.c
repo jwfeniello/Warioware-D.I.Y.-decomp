@@ -1,9 +1,8 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gShipCallbacks[];
-void SetControlVisibility(void *, int);
-void StartMotionDelay(void *, unsigned short);
-void SetWidgetListVisibility(void *, int);
 void SetShipPageWindow(ShipScreen *, unsigned int);
 
 /* Starts the intro (gShipShowIntro): sub BG3 instead of BG0, the window

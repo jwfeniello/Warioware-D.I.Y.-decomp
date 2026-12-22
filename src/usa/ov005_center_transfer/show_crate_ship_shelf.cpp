@@ -1,9 +1,8 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern SceneCallback gNoCallback, gCenterSteps[], gCenterSteps2[];
-extern int gCenterCrateKind;
-extern u8 *gCenterCrateHeaders, gMessageBank[];
-int GetMessageString(void *, int);
 CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
 void ShowHint(CenterScene *, int text, int),
     RunShelfPage(CenterScene *, int picking, int show, int first, int prepare,

@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
-extern char str_FREE_buf_buffer[];
-extern void MI_CpuFill8();
 
 void DWCi_Http_FreeBuffer(HttpWork *http, HttpBuffer *buffer)
 {

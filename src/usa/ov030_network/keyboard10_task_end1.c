@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/ov030_network.h"
 
-void keyboard10_disp(int row, int y);
 void keyboard10_taskEnd2(DwcUtilTask *task);
 
 /* Where a sprite is. */

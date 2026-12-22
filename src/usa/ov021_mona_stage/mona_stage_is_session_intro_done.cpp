@@ -1,9 +1,11 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern int gMonaFilmStepEnds[];
-void SetControlVisibility(StageSprite *, int), MonaStage_ShowCorridor(MonaStage *),
-    MonaStage_WalkToTemple(MonaStage *, StageSprite *, int), MonaStage_SetDarkness(MonaStage *, int),
+void MonaStage_ShowCorridor(MonaStage *),
+    MonaStage_WalkToTemple(MonaStage *, StageSprite *, int),
+    MonaStage_SetDarkness(MonaStage *, int),
     MonaStage_OpenLight(MonaStage *, int);
 }
 

@@ -1,8 +1,7 @@
 typedef long long s64;
 typedef unsigned short Angle;      /* 0x10000 a full turn */
-/* The SDK's sine/cosine table: {sin, cos} pairs, 4096 steps a turn. */
-extern "C" const short FX_SinCosTable_[];
 
+#include "wwdiy/decls/main_data.h"
 /* Motion curve 7 (MOTION_CURVE_WOBBLE_FAST): as curve 6
  * (InterpolateCosineEnvelope) with the phase growing with the square of
  * the progress, so the swings get faster. */

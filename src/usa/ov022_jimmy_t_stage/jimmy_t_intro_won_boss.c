@@ -1,9 +1,9 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void ReleaseImageBuffer();
-void PlaySoundIfEnabled();
 void ReleaseTilemapCells();
-void SetControlVisibility();
 void JimmyTStage_SlideBanner();
 
 /* Frees the intro's pictures and tilemaps (PrepareSession: the session

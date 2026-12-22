@@ -1,7 +1,7 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void SetControlVisibility(void *, int), SetKeyboardPage(Keyboard *, int),
-    ResetKeyboardResult(Keyboard *);
+void SetKeyboardPage(Keyboard *, int), ResetKeyboardResult(Keyboard *);
 }
 
 /* Shows the keyboard for the name or brand screen: page 0, with this

@@ -4,11 +4,9 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern u8 gMakerCallbacks[];
-extern void SetSpriteAnimationIndex(void *, s16);
-extern void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
-extern void StartMotionDelay(void *, u16);
 
 #define PREVIEW_SPRITE_MOVING 0xCA
 /* Callback table entry 66 (byte offset 0x210). */

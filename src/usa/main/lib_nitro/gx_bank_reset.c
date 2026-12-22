@@ -3,6 +3,7 @@
 /* The build links calls inside this file by address, so they need a name of
  * their own. */
 #define resetBankForX__call target_02090bf0
+#include "wwdiy/decls/main_data.h"
 
 #define REG_DISPCNT REG32(0x04000000)
 #define REG_DISPCNT_SUB REG32(0x04001000)
@@ -12,11 +13,6 @@
 extern u16 gGXDispOn;
 extern u16 gGXDispMode;
 extern GXState gGXState;
-/* Its fields under their own names, as the code addresses them. */
-extern u16 gGXBanksTexture;
-extern u16 gGXBanksBgExtPalette;
-extern u16 gGXBanksObjExtPalette;
-extern u16 gGXBanksSubBgExtPalette;
 
 extern void GX_VRAMCNT_SetLCDC_(u32 banks);
 u16 resetBankForX__call(u16 *banks);

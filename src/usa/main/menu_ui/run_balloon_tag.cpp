@@ -1,4 +1,7 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed short s16;
@@ -26,8 +29,6 @@ extern u8 target_0219f010[];
 void SetRomDirectory(void *);
 void StartBalloonTextScroll(TutorialBalloon *);
 void CenterSingleBalloonLine(TutorialBalloon *);
-void SetControlVisibility(void *, int);
-u32 MeasureMessageWidth(const char *, int);
 void ResetBalloonPen(TutorialBalloon *);
 int RunLeftSpeakerCommand(TutorialBalloon *, int);
 int RunRightSpeakerCommand(TutorialBalloon *, int);
@@ -35,9 +36,6 @@ int RunBalloonCommand(TutorialBalloon *, int);
 void RunBalloonMoveTag(TutorialBalloon *, void *, MenuMessageCommand *, int, int);
 void UploadSpriteFrame(TutorialBalloon *, int, int);
 void LoadPaletteFileToBuffer(void *, void *, int, int, int);
-int GetDisplayObjectY(void *);
-int LinearInterpolate(int, int, int, int, int);
-void PlaySoundEffect(void *, int);
 
 /* Runs one message tag in the tutorial balloon (enum BalloonTag). The
  * speaker commands that finish at once set command->more so that reading

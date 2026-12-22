@@ -1,4 +1,5 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -7,7 +8,6 @@ typedef unsigned int u32;
  * destination, one word a request. */
 #define DMA_TO_CARD 0xAE400001u
 #define PAGE_PARTS 4               /* 512-byte parts of a 2 KB page */
-extern "C" int WriteCardCommand(u32, u32);
 
 /* Sends the 2 KB at `src` to the card for the page at `address` (command
  * 0x81, the address in 256-byte units, 8-aligned), as four 512-byte

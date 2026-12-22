@@ -7,6 +7,10 @@ typedef int s32;
  * relocation does (the same word as CurrentGame, 021cb850). */
 #define EDITED_GAME (*(s32 *)((u8 *)&gSaveManagerHigh + 0xB2C))
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 #define SCENE ((MicrogameEditor *)editor)
 /* Byte offset of a MicrogameEditor member. objectInfoPanel is addressed as
  * editor + offset in each call; &SCENE->objectInfoPanel compiles
@@ -14,19 +18,14 @@ typedef int s32;
 #define SCENE_OFFSET(member) ((int)&((MicrogameEditor *)0)->member)
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-int StopSoundPlayer(u8 *, int);
-int SetMotionReverse(u8 *, int);
 int PlayMotionWithCallback(u8 *, int, MemberCallbackRecord);
-int MoveDisplayObjectTo(u8 *, int, int, int, int);
 void WriteRuleBits(void *, int, int, int);
 int WriteRuleBitsB(void *, int, int, int);
 int ReadRuleBits(void *, int, int);
 int GetObjectArtFrameCount(int, int, int);
 int ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int);
 int ResetEditorIdleTimer(u8 *);
-int NNS_SndPlayerStopSeq(u8 *, int);
 extern int gSaveManagerHigh;
-int ClampRuleValue(int, int, int);
 int PressEditorItemButton(u8 *, u8 *);
 int InvalidateEditorListItems(u8 *);
 int AnimateEditorSlotControlMove(u8 *, int, int);

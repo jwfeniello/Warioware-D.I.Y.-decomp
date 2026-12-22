@@ -1,8 +1,9 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef void (CenterScene::*Action)();
 extern "C" SceneCallback gNoCallback;
-extern "C" void SetControlVisibility(void *, int), StartCenterFadeIn(CenterScene *, SceneCallback),
-    SetTopScreen(CenterScene *, int), StopSoundEffect(void *, int);
+extern "C" void StartCenterFadeIn(CenterScene *, SceneCallback), SetTopScreen(CenterScene *, int);
 
 /* Takes the delivery off the top screen behind the dark screen and puts the
  * Center's sprites and the hall back; then fades in and runs afterDelivery if

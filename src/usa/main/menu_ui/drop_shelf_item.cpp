@@ -1,6 +1,8 @@
 /* The helpers are inlined into the handler (and also emitted on their own). */
 #pragma always_inline on
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
@@ -18,16 +20,10 @@ void SetDisplayObjectParent(MenuSprite *control, void *parent);
 /* The position of slot `column` of `page`: x and y (see menu_ui.h). */
 s32 GetShelfSlotX(Shelf *shelf, s32 column, s32 page);
 s32 GetShelfSlotY(Shelf *shelf, s32 column, s32 page);
-/* Slides the control to (x, y) in `frames` frames (the last argument
- * probably the motion's curve). */
-void MoveDisplayObjectTo(MenuSprite *control, s32 x, s32 y, s32 frames, s32 curve);
 /* Swaps two slots of kind `kind` in a save record. */
 void SwapGroupSlots(struct SaveRecord *record, u32 kind, s32 from, s32 to);
 void MoveShelfSlotCursor(Shelf *shelf, s32 slot);
-void SetControlVisibility(void *control, s32 visible);
 s32 GetShelfSlotEntry(struct SaveRecord *record, u32 kind, s32 slot);
-void StopSoundPlayer(u8 *sound, s32 frames);
-void PlaySoundEffect(u8 *sound, s32 id);
 }
 
 /* The helpers below keep the names and the parameter type (`Scene`) the

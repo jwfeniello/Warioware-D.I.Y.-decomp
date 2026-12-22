@@ -1,18 +1,19 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
-int IsObjectRuleSlotUsed(u8 *game, int object, int rule);
 int CountRuleConditions(SavedRule *);  /* the rule's conditions */
-void LoadRuleCornerIcon(MicrogameEditor *), DrawEditedRuleText(MicrogameEditor *, int, int rows, int),
-    ClampInt_021e93b8(int *, int min, int max);
+void LoadRuleCornerIcon(MicrogameEditor *),
+    DrawEditedRuleText(MicrogameEditor *, int, int rows, int);
 void LoadEditorPanelTiles_Surface25C8(MicrogameEditor *, int, int, int row, int rows),
     LoadEditorListTilemap_021f7bf8(MicrogameEditor *);
 void SetMicrogameObjectsVisible(EditorDisplay *, int visible),
-    SetControlVisibility(EditorPanel *, int visible),
     PositionEditorPanel_02204164(MicrogameEditor *, MemberCallbackRecord onFinish);
 }
 /* The edited game, read from data_021cad24 + 0xB2C as the retail

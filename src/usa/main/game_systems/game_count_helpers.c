@@ -1,11 +1,9 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 int CountRuleConditions();
 int CountRuleActions();
 int GetSavedArtFrameCount();
-int IsObjectSlotUsed();
-int IsObjectRuleSlotUsed();
-int GetObjectSize();
 
 #define SAVED_RULES(game) ((SavedRules *)((game) + GAME_RULES))
 

@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
 /* EditorControl.touchState as bit fields: bit 6 is CONTROL_HELD. */
 struct Flags {
   unsigned char low : 6, held : 1, high : 1;
@@ -7,7 +8,6 @@ struct Flags {
 extern "C" {
 extern u8 gTouchInput[];   /* touch input state */
 /* key input: +0 keys held, +0x78 nonzero while keys are read */
-extern u8 gKeyInput[];
 unsigned short *GetTouchHistoryEntry(u8 *, int);
 void ResetEditorIdleTimer(MicrogameEditor *);
 }

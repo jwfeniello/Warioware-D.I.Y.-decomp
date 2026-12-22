@@ -1,12 +1,13 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[], gNoCallback;
 extern CenterWork *gCenterWork;
-int CanRunStep(CenterScene *), GetTransferHolder(),
-    CloseWindowOnWifiError(CenterScene *, int, int),
+int CanRunStep(CenterScene *), CloseWindowOnWifiError(CenterScene *, int, int),
     Transfer_AnswerEvent(int worker, int answer), IsWindowOpen(CenterScene *);
-void CancelPromptWindow(CenterScene *), StopSoundEffect(unsigned char *, int),
-    SetCenterStep(CenterScene *, int, SceneCallback);
 }
 
 /* Step behind a progress window of the Wi-Fi dialogue: after a second it

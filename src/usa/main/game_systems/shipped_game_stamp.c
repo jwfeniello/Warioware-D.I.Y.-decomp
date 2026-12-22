@@ -1,10 +1,10 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void ReadBackupChipId();
 void MakeBrandCode();
 void BuildGamePreviewTiles();
-void MI_CpuCopy8();
 extern int gBackupDevice;
 extern SaveManager gSaveManager;
 extern u8 gSaveOwnerMac[6];              /* gSaveManager.record.ownerMac */

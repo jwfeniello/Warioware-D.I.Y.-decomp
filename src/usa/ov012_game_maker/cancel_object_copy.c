@@ -3,14 +3,13 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
 
  SetControlVisibility();
  SetMotionReverse();
  MoveDisplayObjectToObject();
  DrawCreationModeBackgrounds();
  LayoutMakerAnimationPreviews();
-extern s32 gMakerObject;
-extern s32 gMakerArtItem;
 
 /* Ends the choice of a copy target: unlocks and recolours the object
  * buttons, returns to the art item the copy started from

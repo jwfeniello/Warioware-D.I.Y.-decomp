@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-extern int WCM_GetPhase();
 extern int DWC_AC_Process();
 extern int DWC_AC_ProcessGetWDSInfo();
 extern InetState gInet;

@@ -3,14 +3,13 @@ typedef int s32;
 typedef short s16;
 typedef unsigned long long u64;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* target_020b3f68 is _s32_div_f, which returns the quotient in r0 and the
  * remainder in r1; this takes the remainder with the same call. */
 #define REMAINDER(value, divisor) ((u32)((u64)target_020b3f68_pair((value), (divisor)) >> 32))
 
-void SetSpriteAnimationIndex();
 extern u64 target_020b3f68_pair();
-s32 SetControlVisibility();
 
 /* Shows the note label noteLabel over the sprite being drawn, with
  * animation 0x124 + (note + 7) % 12, which is probably the note's name

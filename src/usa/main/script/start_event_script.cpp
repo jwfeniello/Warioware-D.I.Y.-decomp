@@ -1,16 +1,14 @@
 #include "wwdiy/script_commands.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 /* The picture of the event processor's prompt sprite. */
 #define PROMPT_SPRITE_CELL 38
 extern "C" {
 extern SceneCallback gEventSceneCallbacks[];
 extern u8 gEventHandLayout[];
-void AddDisplayChild(SceneList *list, EventProc *child);
 void SetUpSceneBalloon(EventScene *);
-void HideMask(MenuMask *);
-void SetSpriteAnimParams(MenuSprite *, int cells, int animations, int);
 void SetUpEventProcSprite(EventProc *, int cells, int animations, int, int cell);
-int ResumeTutorialScript(EventProc *); /* whether a script is loaded */
 }
 
 /* The scene seen as a class whose second base, at 0x38, is its control; the

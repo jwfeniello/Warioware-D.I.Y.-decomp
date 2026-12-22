@@ -1,4 +1,5 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern SceneCallback gNoCallback;
 extern int gCenterCrateKind;
 extern int gCenterCrateHeaders;
@@ -6,7 +7,6 @@ extern int gCenterCrateSlot;
 extern CenterWork *gCenterWork;
 int IsReceivedCreationValid();
 void *  GetReceiveBuffer(void *, void **, int *, int);
-void MI_CpuCopy8();
 
 /* Last request step of receiving: puts the crate's header on the product
  * (its own has the maker's counts) and checks the checksums; a bad product

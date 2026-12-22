@@ -1,4 +1,5 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_graphics.h"
 
 // OAM attr2 as bits: the priority is bits 10-11.
 struct OAM {
@@ -12,7 +13,6 @@ struct OAM {
 #define WIDGET_ID 0xbc
 #define WIDGET_IMAGE 0xc8
 #define WIDGET_ATTRIBUTES 0x164
-extern "C" void SetSpriteAnimationIndex(u8 *, short);
 
 // Moves the sprite's two extra widgets with it. The corner widget goes to
 // the art's top-right corner and shows animation id + switchOn; it gets

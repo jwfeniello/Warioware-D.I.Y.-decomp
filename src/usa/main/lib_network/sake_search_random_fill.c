@@ -1,8 +1,8 @@
 /* GameSpy sake: the XML of the two kinds of search. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-extern const char str_ns1_020c77c0[];
-extern const char str_tableid_020c78b8[];
 extern const char str_filter[];
 extern const char str_sort[];
 extern const char str_offset[];
@@ -10,8 +10,6 @@ extern const char str_max[];
 extern const char str_targetfilter[];
 extern const char str_surrounding[];
 extern const char str_cacheFlag[];
-int gsXmlWriteStringElement(void *, const char *, const char *, char *);
-int gsXmlWriteIntElement(void *, const char *, const char *, int);
 void sakeiFillSoapRequestFieldNames(SakeRequest *, char **, int);
 void sakeiFillSoapRequestOwnerIds(SakeRequest *, int *, int);
 

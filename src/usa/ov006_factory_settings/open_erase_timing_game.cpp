@@ -1,18 +1,17 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 /* Probably the window (x, y, width, height) and text area in tiles, then
  * the frame, the message and its first tile, three button settings and
  * the open and close sounds. */
 void SetPromptLayout(FactoryScene *, int x, int y, int width, int height, int textX,
                      int textY, int textWidth, int textHeight, void *frame, int message,
-                     int firstTile, int, int, int, int openSound, int closeSound),
-    ShowPromptPlain(FactoryScene *, SceneList *, SceneCallback),
-    ClearMotion(void *motion),
-    PushShownMotionKeyframe(void *motion, int time, int, int x, int y, int);
+                     int firstTile, int, int, int, int openSound,
+                         int closeSound), ShowPromptPlain(FactoryScene *,
+                         SceneList *, SceneCallback);
 }
 
 /* FACTORY_STEP_OPEN_ERASE_GAME: opens a prompt window that holds eraseList,

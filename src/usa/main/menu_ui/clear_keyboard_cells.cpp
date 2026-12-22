@@ -1,10 +1,8 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-int GetSpriteTileNumber(void *);
-void ConstructImageBuffer(CanvasSurface *);
-void DestructImageBuffer(CanvasSurface *);
-void InitCanvasSurface(CanvasSurface *, int, int);
 void FillCanvas(CanvasSurface *, int);
 void CopyCanvasToVram(CanvasSurface *, int, int);
 }

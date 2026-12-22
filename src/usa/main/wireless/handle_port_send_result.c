@@ -1,4 +1,5 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 
@@ -19,7 +20,6 @@ struct PortSendResult {
 #define WM_ERRCODE_SEND_FAILED 15
 #define WM_STATECODE_PORT_SEND 20
 
-extern void MpAssertFailed();
 extern void CompleteMpSendRequest();
 
 /* WM_SetMPDataToPortEx callback (through

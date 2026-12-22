@@ -3,6 +3,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
 
 /* Declared without parameters, as the matched code was built: several
  * calls below pass nothing and rely on the scene and room still being in
@@ -10,7 +11,6 @@ typedef unsigned char u8;
 void SetCompanyListTop();
 void SetCompanyListSelection();
 extern unsigned char gSaveManagerHigh[];  /* gSaveManager + 0x28000 */
-extern u8 gCompanyLesson;
 s16 GetCompanyListTop();
 s16 GetCompanyListSelection();
 

@@ -2,13 +2,12 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern u8 gSound[];
-extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern GraphicsCallback gPaintScreenCallbacks[]; /* the callback table */
-extern void StopSoundPlayer(GraphicsSound *, s32);
-extern void StopMusic(void *, s32);
-extern void StartDisplayFade(void *, s32, s32, s32, u8);
 extern void WriteCanvasToEditTarget(GraphicsEditor *);
 
 /* Entry 20 of the callback table: SaveSelectionAndExitScene. */

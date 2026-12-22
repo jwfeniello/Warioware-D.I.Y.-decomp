@@ -1,12 +1,13 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern u8 gSaveManagerHigh[], gSaveManager[];
-extern int gShopSlot;
-void ClearBlenderStageScores(u8 *, int), WriteSaveAndWait(u8 *),
-    ShowStageScorePanel(ShopScene *, int), SetMotionReverse(MenuSprite *, int),
-    PlaySoundEffect(u8 *, int);
+extern u8 gSaveManagerHigh[];
+void ClearBlenderStageScores(u8 *, int), ShowStageScorePanel(ShopScene *, int);
 }
 
 /* First button of the "Delete high scores?" window (step 92): clears the

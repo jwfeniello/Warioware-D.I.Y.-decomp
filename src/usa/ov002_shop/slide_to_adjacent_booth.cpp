@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_display.h"
 /* The scene as C++ classes, for the callback table's member pointers: the
  * base up to the control and the control as the second base. A step
  * stored on a control is the table entry cast to the control's class
@@ -16,11 +17,11 @@ typedef void (Parent::*Binding)();
 extern "C" {
 extern int gShopBooth, gShopKind, gShopView;
 extern Action gShopSteps[];
-void SetControlVisibility(void *, int),
-    ShowBoothSigns(ShopScene *, int, int), QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
+void SetControlVisibility(void *, int), ShowBoothSigns(ShopScene *, int, int),
+    QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
     CopyWholeTilemap(u8 *, int, BgLayer *), ClearMotion(u8 *),
     PushShownMotionKeyframe(u8 *, int, int, short, short, int),
-    SetWidgetListVisibility(void *, int), ShowButtonStateAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
+    ShowButtonStateAndPlaySound(ShopScene *, MenuSprite *, int, int, int),
     ChangeView(ShopScene *, int, int);
 }
 

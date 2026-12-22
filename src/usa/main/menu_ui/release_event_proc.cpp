@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The widget list's virtual slot 9: releases the attached controls. */
 struct DispatchSlot9 {
@@ -13,8 +15,6 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void ReleaseImageBuffer(...);
-extern "C" void FreeHeapLocked(...);
 
 /* Releases the event processor's resources: its image, its controls and
  * its heap block. */

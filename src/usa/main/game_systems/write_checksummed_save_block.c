@@ -1,8 +1,8 @@
 #include "wwdiy/save.h"
 
 #define gBackupDevice target_0219f920      /* cartridge backup (save) device */
-extern int gBackupDevice;
-void WriteBackupData(int *device, int offset, const void *data, unsigned int size);
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 int ByteChecksum(const void *data, unsigned int size);
 void ToggleSaveBlockBank(SaveRecord *save, int block);
 

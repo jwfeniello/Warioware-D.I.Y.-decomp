@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditObject; /* object being edited */
 void FillCanvas(GraphicsCanvas *, int);
-u8 *Get4bppTiledPixelAddress(u8 *pixels, int x, int y, int widthTiles);
 }
 
 /* Microgame data (game = gSaveManagerHigh.game). */

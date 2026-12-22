@@ -3,14 +3,13 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Background layer settings; +0xB4 is the main-screen scroll x. */
 extern int gScreens;
 #define MAIN_SCROLL_X (*(s32 *)((u8 *)&gScreens + 0xb4))
 /* The editor's member callbacks (8 bytes each). */
 extern EditorCallback gMicrogameEditorCallbacks[];
-extern void PlaceDisplayObject(EditorPanel *, s16 x, s16 y),
-    MoveDisplayObjectTo(EditorPanel *, s16 x, s16 y, int, int);
 /* A callback taken from the table is made a member of the scene control
  * at 0x38: its this adjustment is stored doubled (112 = 2 x 0x38). */
 #define THIS_ADJUSTMENT 0x70

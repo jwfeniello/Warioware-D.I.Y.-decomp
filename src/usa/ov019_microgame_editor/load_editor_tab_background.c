@@ -3,6 +3,7 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern u8 gScreens[];   /* background layer settings */
 extern u8 gBgLayers[];   /* probably a main-screen tile layer */
@@ -12,9 +13,6 @@ extern char str_GTCE0_NSCR[]; /* "GTCE0.NSCR" */
 extern char str_GTCE1_NSCR[]; /* "GTCE1.NSCR" */
 extern char str_GTCE2_NSCR[]; /* "GTCE2.NSCR" */
 extern s32 SetRomDirectory();
-extern s32 ConstructTilemap();
-extern s32 DestructTilemap();
-extern s32 FillTilemapRange();
 extern s32 CopyTilemapRectangle();
 extern s32 LoadScreenTilemap();
 extern s32 MapTileLayerToBg();

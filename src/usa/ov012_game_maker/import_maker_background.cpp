@@ -1,13 +1,13 @@
 #include "wwdiy/save.h"
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
 extern SceneCallback gMakerCallbacks[];
-extern u8 gSaveManager[], gMakerImportSource[], gMakerImporting, gSound[];
-extern int gMakerArtItem, gMakerObject;
-void StartMotionDelay(void *control, int animation),
-    StartDisplayFade(void *control, int direction, int frames, int, int),
-    StopMusic(u8 *sound, int frames);
+extern u8 gMakerImportSource[], gSound[];
 /* Copies the background (0x3000 bytes at + 0x100) from `source` into
  * `game` and clears game byte 0x3101 (main 0x0202efe4). */
 void CopyGameBackground(u8 *game, u8 *source);

@@ -1,5 +1,5 @@
 #include "wwdiy/center_exchange.h"
-void PlaySoundEffect(void *, int);
+#include "wwdiy/decls/main_system.h"
 
 /* Plays a sound, now or in `delay` frames; with `needsWindow` the frames count
  * only while a window is open. */

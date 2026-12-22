@@ -1,8 +1,8 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-void StopMusic(unsigned char *, int);
-void StartDisplayFade(void *, int, int, int, int);
-void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 extern unsigned char gSound[];   /* the sound manager */
 void AskEraseAllData(FactoryScene *, FactorySprite *);
 }

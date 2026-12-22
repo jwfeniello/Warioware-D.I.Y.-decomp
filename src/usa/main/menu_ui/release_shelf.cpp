@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -16,11 +18,6 @@ struct ShelfMethods {
     virtual void method_8();
     virtual int releaseChildren(...);
 };
-extern "C" u8 gSaveManager[];
-/* gSaveManager + 0x3000: SaveManager.workBuffers[0], where the shelf loads
- * the selected creation. */
-extern "C" u8 gSaveWorkBuffer[];
-extern "C" void FreeHeapLocked(...);
 extern "C" void FinishCreationLoad(...);
 
 /* Releases a shelf: waits for the save manager's load into the work buffer

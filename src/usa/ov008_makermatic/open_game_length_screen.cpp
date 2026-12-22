@@ -1,4 +1,5 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned int u32;
 typedef int s32;
 
@@ -15,7 +16,6 @@ extern "C" void LoadScreenTilemap(void *, s32 *, s32, s32);
 extern "C" void JumpObjectMotionToStart(void *);
 extern "C" void SetMotionReverse(void *, s32);
 extern "C" void PlaceDisplayObjectAt(void *, void *);
-extern "C" void DrawPromptTextLayer(void *, void *, s32);
 extern "C" void StartGameLengthDemo(void *);
 
 /* SetControlVisibility (0x0200ea20), called as a member function of the

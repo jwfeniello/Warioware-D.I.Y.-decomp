@@ -1,17 +1,17 @@
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16;
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Two dates as GetDateTimeFields fills them; the field order is the
  * order of the retail stack frame. */
 struct ShopDateRange { int weekday1, day1, month1, year1, weekday0, day0, month0, year0; };
 extern "C" {
 ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
-void SetControlVisibility(void *, int);
-void SetEntryAnimation(void *, int, int);
 void DrawRankingDate(ShopScene *, u16, MenuSprite *, const short *);
 void DrawDateDigits(ShopScene *, int, int, int, MenuSprite *, const short *);
-void GetDateTimeFields(u16, int *, int *, int *, int *);
 void DrawRankingNames(ShopScene *);
 extern int gShopShelfPage;
 extern int gShopEntryTab;

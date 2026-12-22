@@ -1,17 +1,12 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 
 extern SceneCallback gNoCallback;
-extern s32 gMakerInfoItem;
-extern s32 gMakerAssemblyItem;
-extern s32 gMakerArtItem;
-extern s32 gMakerTab;
-extern s32 gMakerItemIcon;
-extern u8 gMakerImporting;
-void CopyTilemap(void *, s32, s32, void *);
-void StartDisplayFade(void *, s32, s32, s32, u8);
-void SetUpMicrogameMaker(void *);
 void StartLengthPreview(void *);
 
 /* The scene mode the manager reports (manager + 0x74) when the hub is

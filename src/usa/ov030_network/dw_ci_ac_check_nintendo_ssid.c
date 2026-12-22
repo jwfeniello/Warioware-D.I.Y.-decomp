@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
-extern AcSearchWork *DWCi_AC_GetMemPtr(u32);
 extern u32 DWCi_AC_CheckNintendoShopAP(u8 *);
 extern u32 DWCi_AC_CheckNintendoUsbAP(u8 *);
 

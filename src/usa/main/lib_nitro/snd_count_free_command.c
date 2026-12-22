@@ -1,8 +1,7 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern SndCommandWork gSndCommandWork;
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 state);
 
 /* Number of command blocks that are not in use. */
 int SND_CountFreeCommand(void) {

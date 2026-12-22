@@ -1,6 +1,6 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
-int _s32_div_f(int, int);
 void MoveDisplayObjectTo(StageSprite *, short x, int y, unsigned short frames,
                                      unsigned char curve);
 

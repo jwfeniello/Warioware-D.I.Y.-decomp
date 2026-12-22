@@ -1,4 +1,6 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 typedef unsigned char u8;
 struct Widget {
     u8 body[368];
@@ -16,9 +18,7 @@ struct Flags {
 };
 extern "C" {
 extern SceneCallback gCenterSteps[], gCenterSteps2[];
-int IsAnimationFinished(u8 *motion);
-void SetControlVisibility(u8 *, int), SetSpriteAnimationIndex(u8 *, short),
-    SplitNumberIntoDigits(unsigned *digits, unsigned count, unsigned number);  /* ones first */
+void SetControlVisibility(u8 *, int), SetSpriteAnimationIndex(u8 *, short);  /* ones first */
 }
 /* The note's parts; the scene comes in as bytes. */
 #define NOTE 0x3714                    /* shelfInfoList */

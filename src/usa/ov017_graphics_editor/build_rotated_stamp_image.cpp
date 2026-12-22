@@ -4,6 +4,11 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The 0xA4-byte sprite object of a widget (GraphicsWidget.image), used on
  * its own to read the size and tiles of one stamp of the sheet. */
@@ -29,24 +34,15 @@ extern "C" void *LoadCellBankFile(u32 *, u32, s32);
 extern "C" void InitSpriteImage(void *);
 extern "C" s32 GetSpriteImageOamX(void *);
 extern "C" s32 GetSpriteTileNumber(void *);
-extern "C" void FreeHeapLocked(void *);
 extern "C" void DestructSpriteImage(void *);
-extern "C" void ConstructImageBuffer(GraphicsSurface *);
-extern "C" void DestructImageBuffer(GraphicsSurface *);
-extern "C" void InitCanvasSurface(GraphicsSurface *, s32, s32);
 extern "C" void CopyClampedBufferRange(GraphicsSurface *, s32, const void *, s32, s32);
 extern "C" void FillCanvas(GraphicsSurface *, s32);
 extern "C" void CopyCanvasSurface(GraphicsSurface *, GraphicsSurface *);
-extern "C" void MIi_CpuCopyFast(const void *source, void *destination, s32 size);
-extern "C" void ReleaseImageBuffer(GraphicsSurface *);
 extern "C" s32 GetCanvasPixel(GraphicsSurface *, s32, s32);
 extern "C" void SetCanvasPixel(GraphicsSurface *, s32, s32, s32);
-extern "C" void SetEntryAnimation(GraphicsWidget *, s32, s32);
-extern "C" void QueueCanvasToVram(GraphicsSurface *, s32, s32);
 extern "C" void SetControlVisibility(GraphicsWidget *, s32);
 
 extern "C" u8 str_Menu_GTG_ov017[];
-extern "C" s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern "C" u32 BuildRotatedStampImage_data_02202c94[][5]; /* stamp sheet files: [record slot][category] */
 
 /* Builds the image of the chosen stamp (stampItemPage * 11 + stampItem of

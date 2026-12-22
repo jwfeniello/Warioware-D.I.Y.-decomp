@@ -11,7 +11,7 @@ extern s32 GetTrackPitchForPitch();
 extern s32 NNS_SndArcPlayerStartSeqArcEx();
 extern u16 GetTempoRatioForPitch();
 extern u8 gShopPanByIndex[];   /* pan by index, {-64, -32, 0, 32, 64} */
-extern u8 gShopVolumeByIndex[];   /* volume by index, {0, 32, 64, 96, 127} */
+#include "wwdiy/decls/ov002_shop.h"
 extern void NNS_SndPlayerSetVolume();
 extern void NNS_SndPlayerSetTrackPitch();
 extern void NNS_SndPlayerSetTrackPan();

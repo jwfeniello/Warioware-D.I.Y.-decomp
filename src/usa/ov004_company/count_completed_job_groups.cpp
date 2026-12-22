@@ -1,9 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
-extern "C" {
-extern u8 gSaveManager[];
-int GetJobStatus(u8 *, int, int);
-}
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 #define JOBS_PER_GROUP 4
 

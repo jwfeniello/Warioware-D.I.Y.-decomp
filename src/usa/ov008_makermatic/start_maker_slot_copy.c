@@ -1,11 +1,9 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
-extern unsigned char gMessageBank[];
-const char *GetMessageString(void *bank, int message);
-void JumpObjectMotionToForwardEnd(void *control);
-void SetControlVisibility(void *control, int visible);
-void SetEntryAnimation(void *sprite, int a, int animation);
-void DrawPromptTextLayer(MakerMatic *scene, CanvasSurface *image, const char *text);
 void ShowMakerGameThumbnail(MakerMatic *scene);
 void FocusMakerSlot(MakerMatic *scene);
 void DrawMakerSlotContents(MakerMatic *scene);

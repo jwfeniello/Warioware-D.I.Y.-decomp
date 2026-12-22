@@ -1,4 +1,5 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,7 +7,6 @@ typedef unsigned char u8;
 
 s32 WM_Init(void *, u8);
 s32 WM_SetPortCallback(u16, void *, s32);
-void MpAssertFailed(s32);
 void RaiseMpError(MpMgr *, s32);
 void Wireless_OnPortRecv(void *);
 

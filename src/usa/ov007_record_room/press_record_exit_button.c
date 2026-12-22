@@ -1,10 +1,10 @@
 typedef int s32;
 typedef signed char s8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern SceneCallback gRecordPlayerCallbacks[];
-extern s32 StartDisplayFade();
-extern s32 ShowButtonStateAndPlaySound();
 
 /* Press handler of the exit button: starts the screen fade, whose `done`
  * callback (RECORD_CB_EXIT, ShutdownSceneAndExit) leaves the screen. */

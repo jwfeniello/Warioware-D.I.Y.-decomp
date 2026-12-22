@@ -1,15 +1,17 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern void *gSaveWriteRecord; /* the microgame being edited */
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
 int GetObjectArtRate(void *, int, int); /* animation speed */
-void SetObjectArtRate(void *, int, int, int), PlaySoundEffect(GraphicsSound *, int),
-    StopSoundPlayer(GraphicsSound *, int), PlaySoundOnce(GraphicsSound *, int),
+void SetObjectArtRate(void *, int, int, int),
     ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int),
-    MoveDisplayObjectTo(GraphicsWidget *, int, int, int, int), UpdateGraphicsMenuObjects(GraphicsEditor *, int),
-    ResetAnimationTimer(GraphicsEditor *), SetAnimationSpeedIcon(GraphicsEditor *);
+    UpdateGraphicsMenuObjects(GraphicsEditor *, int),
+    ResetAnimationTimer(GraphicsEditor *),
+    SetAnimationSpeedIcon(GraphicsEditor *);
 }
 
 /* Press handler of the speed buttons (speedWidgets[0]-[4]): unless the

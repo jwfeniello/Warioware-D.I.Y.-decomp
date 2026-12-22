@@ -1,8 +1,8 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 extern unsigned char gRandom[];
 extern const short FX_SinCosTable_[];
-int RandomRangeInclusive_01ff80b4(unsigned char *, int, int);
 }
 
 /* Starts the lone target i moving once it has come in: still in the first

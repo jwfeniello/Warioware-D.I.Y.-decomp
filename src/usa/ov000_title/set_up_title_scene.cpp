@@ -1,42 +1,27 @@
 #include "wwdiy/title_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov000_title.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef short s16; typedef unsigned int u32;
 /* A callback as two words, copied whole. */
 struct Pt { u32 v[2]; };
 extern "C" {
-void FreeTitleSceneResources(void *);
 void InitializeScenePromptControls(void *);
 void SetRomDirectory(void *);
 u32 LoadFile(void *, int);
-void NNS_G2dFontInitAuto(void *, u32);
-void LoadMessageBank(void *, int);
 void LoadCanvasCharFileWithFormat(void *, u32, int, int);
 void LoadScreenTilemap(void *, u32, int, int);
-u32 LoadCellBankFile(void *, void *, int);
-u32 LoadAnimationBankFile(void *, void *, int);
-void ResetScreenSettings(void *);
-void ApplyDisplaySettings(void *);
-int GetPaletteIndexForTarget(int);
-void LoadPaletteFile(void *, void *, int);
-void LoadTitlePalette(void *, int, int);
 void QueueCanvasToVram(void *, int, int);
-void LoadObjCharFile(int, void *, int, int);
-void ResetBackgroundLayers(void *);
-void ClearAllBgLayers(void *);
-void SetTilemapFormatAndSize(void *, int, int);
 void CopyWholeTilemap(void *, int, void *);
-void AttachSpriteWidgetToVector(void *, void *, void *, int, void *, u32, u32, int);
-void SetSpriteAnimParams(void *, u32, u32, int);
-void SetSpriteAnimationIndex(void *, s16);
-void UpdateSpriteImageMatrix(void *);
-void AddDisplayChild(void *, void *);
-void SetControlVisibility(void *, int);
-void LoadScreenSoundGroup(void *, int);
 /* The files: str_Common_ov000 "Common" and 021e3424 "Menu/Title" (the
  * folders SetRomDirectory opens), 021e3410 OrderFont16.NFTR, 021e3430
  * and 021e3438 Op.NCER/.NANR, 021e3440 and 021e344c Title.NCER/.NANR,
  * 021e3458 OpO.NCLR, 021e3464 OpO.NCGR.P; 021e2fec the images' character
  * files, 021e3158 the tilemaps. */
-extern u8 target_021e3408[], str_OrderFont16_NFTR_ov000[], gMessageBank[], str_Menu_Title[];
+extern u8 target_021e3408[], str_OrderFont16_NFTR_ov000[], str_Menu_Title[];
 extern u32 SetUpTitleScene_data_021e2fec[], SetUpTitleScene_data_021e3158[];
 extern u8 str_Op_NCER[], str_Op_NANR[], str_Title_NCER[], str_Title_NANR[];
 extern u8 str_OpO_NCLR[], str_OpO_NCGR_P[];

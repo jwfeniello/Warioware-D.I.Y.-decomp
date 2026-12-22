@@ -1,7 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern SceneCallback gNoCallback;
-void SetEntryAnimation(void *, int, int), StopSoundEffect(void *, int);
 
 /* Scrolls the list so that the current record's row is one of the five
  * visible rows, if it is not already. A thumb drag in progress is ended

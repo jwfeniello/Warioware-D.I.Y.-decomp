@@ -1,4 +1,5 @@
 #include "generated/member_callback.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 /* This source does not include wwdiy/shop.h: with scene.h's ScreenSettings
  * type for gScreens the store to word 0x114 compiles with other registers,
@@ -20,8 +21,7 @@ typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gNoCallback, target_021ef7c0[]; /* gShopSteps */
 extern int gScreens[];
-void SetControlVisibility(u8 *, int), SelectMaskWindow(u8 *, int, int),
-    PlaceDisplayObjectAt(u8 *, u8 *), StartMaskTransition(u8 *, int, int, int),
+void SelectMaskWindow(u8 *, int, int), StartMaskTransition(u8 *, int, int, int),
     UnlockFinalMenuEntries(u8 *, u8 *);
 }
 

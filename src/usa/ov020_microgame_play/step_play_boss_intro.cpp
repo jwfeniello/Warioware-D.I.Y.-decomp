@@ -1,5 +1,5 @@
 #include "wwdiy/microgame_play.h"
-extern "C" void StartPlayRound(void *);
+#include "wwdiy/decls/ov020_microgame_play.h"
 
 /* Step PLAY_STEP_BOSS_INTRO: the screen before the boss game. Runs
  * updateBoss with the scene time for PLAY_BOSS_TICKS, then starts the

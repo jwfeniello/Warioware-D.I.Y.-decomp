@@ -1,5 +1,5 @@
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
-int IsLeapYear(int year), GetDaysInMonth(int year, int month);
 void SwapDateParts(int *a, int *b);
 }
 

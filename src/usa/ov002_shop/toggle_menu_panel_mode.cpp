@@ -1,13 +1,13 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern int gShopKind;
 extern MemberCallbackRecord gShopSteps[];
 void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int);
-void ShowStatPanel(ShopScene *, int), StartMotionDelay(SceneList *, int),
-    HideCase(ShopCase *);
+void ShowStatPanel(ShopScene *, int), HideCase(ShopCase *);
 }
 
 /* Press callback of the panel's page button: presses it (animation 3 when

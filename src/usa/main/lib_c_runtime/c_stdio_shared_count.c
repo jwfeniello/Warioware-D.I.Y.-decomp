@@ -1,6 +1,7 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
-extern void OperatorDelete_02002878(void *memory);
 extern void OperatorDeleteArray(void *memory);
 extern u32 fwrite(const void *data, u32 size, u32 count, StdioFile *file);
 extern int fseek(StdioFile *file, int offset, int origin);
@@ -53,7 +54,6 @@ int __StringWrite(StringTarget *target, const char *text, u32 length) {
     return TRUE;
 }
 
-extern u32 gRandSeed;
 
 void srand(u32 seed) {
     gRandSeed = seed;

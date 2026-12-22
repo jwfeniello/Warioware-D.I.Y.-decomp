@@ -1,4 +1,6 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
 typedef unsigned char u8;
 
 /* The scene control's virtual functions; slot 9 releases its children. */
@@ -14,8 +16,6 @@ struct SceneControlMethods {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" u8 gMessageBank[];
-extern "C" void ReleaseImageBuffer(...);
 extern "C" void FreeHeapLocked(...);
 extern "C" void ReleaseTilemapCells(...);
 extern "C" void FreeMessageBank(...);

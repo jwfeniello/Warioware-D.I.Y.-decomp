@@ -4,18 +4,12 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern s32 gPlayTempo;
 extern s32 gPlayList;
-extern s32 gPlayMode;
-extern s32 gPlayMaxLives;
 extern s32 gPlayGame;
 extern s32 gPlayHighScores;
-extern s32 gPlayHighScoreCount;
-extern s32 gPlaySet;
-extern s32 gPlayRoundRule;
-extern s32 gPlayListLength;
-s32 FX_Inv();
 
 /* The value of entry `rank` of the second rank table of `kind`, or -1 when
  * the entry is empty. */

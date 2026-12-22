@@ -1,19 +1,24 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
-int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
-    ReadSignedRuleBits(const void *bits, int start, int width), GetDisplayObjectX(EditorPanel *),
-    IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsSaveFlag2ClearOrEditLocked();
-void SetEditorBgMode1(MicrogameEditor *), SetControlVisibility(EditorControl *, int),
-    PlaceDisplayObjectAt(EditorControl *, EditorControl *),
+int ReadRuleBits(const void *bits, int start, int width),
+    ClampRuleValue(int, int, int),
+    ReadSignedRuleBits(const void *bits, int start, int width),
+    IsObjectRuleSlotUsed(u8 *game, int object, int rule);
+void SetEditorBgMode1(MicrogameEditor *),
     ShowSlidingEditorControl_02203498(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    ShowObjectInfoPanel(MicrogameEditor *), SetMotionReverse(EditorControl *, int),
-    JumpObjectMotionToEnd(EditorControl *), LoadEditorBackgrounds(MicrogameEditor *, int),
-    PlaySoundIfEnabled(u8 *sound, int),
-    DrawObjectRuleList(MicrogameEditor *), LoadObjectViewCornerIcon(MicrogameEditor *),
-    LoadRuleCornerIcon(MicrogameEditor *), LoadEditorModePanelTilemapA(MicrogameEditor *),
-    RefreshObjectSlotEditButtons(MicrogameEditor *), RefreshObjectAnimationSlotPreviews(MicrogameEditor *);
+    ShowObjectInfoPanel(MicrogameEditor *),
+    LoadEditorBackgrounds(MicrogameEditor *, int),
+    DrawObjectRuleList(MicrogameEditor *),
+    LoadObjectViewCornerIcon(MicrogameEditor *),
+    LoadRuleCornerIcon(MicrogameEditor *),
+    LoadEditorModePanelTilemapA(MicrogameEditor *),
+    RefreshObjectSlotEditButtons(MicrogameEditor *),
+    RefreshObjectAnimationSlotPreviews(MicrogameEditor *);
 }
 
 /* Fields of rule 0 read here (bit start, width). */

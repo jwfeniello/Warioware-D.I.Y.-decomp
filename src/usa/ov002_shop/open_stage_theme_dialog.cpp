@@ -1,5 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* The scene as C++ sees it for its callbacks: the control (a second base
  * at 0x38) is what they run on, so converting a scene callback to a
@@ -13,15 +15,10 @@ typedef void (ShopSceneControl::*ControlCallback)();
 extern "C" {
 extern ShopStepFn gShopSteps[];
 extern ControlCallback gNoCallback;
-extern int gShopSlot;
-extern u8 gMessageBank[], gSaveStageThemes[];
-int GetThemeStageIndex(ShopScene *, int), GetMessageString(u8 *, int);
-void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
-    SetPromptLayout(ShopScene *, int, int, int, int, int, int, int, int, BgLayer *, int,
-                             int, int, int, int, int, int),
-    ShowPromptPair(ShopScene *, SceneList *, ControlCallback, ControlCallback,
-                                   ControlCallback, ControlCallback),
-    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *);
+int GetThemeStageIndex(ShopScene *, int);
+void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int), SetPromptLayout(ShopScene *, int, int, int, int, int, int, int, int, BgLayer *, int,
+                             int, int, int, int, int, int), ShowPromptPair(ShopScene *, SceneList *, ControlCallback, ControlCallback,
+                                   ControlCallback, ControlCallback);
 }
 
 /* Press callback of the stage plate's "Change Design" button (steps 80 and

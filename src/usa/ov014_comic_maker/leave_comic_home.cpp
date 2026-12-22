@@ -1,11 +1,12 @@
 #include "generated/member_callback.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-extern int gEditLock;
 extern u8 gSound[];
-void StopMusic(u8 *, int), StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
 /* Leaves the screen (COMIC_CB_LEAVE, proposed LeaveComicHome): fades out,

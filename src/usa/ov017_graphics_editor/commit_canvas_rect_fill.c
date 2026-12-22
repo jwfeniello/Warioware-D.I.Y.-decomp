@@ -1,8 +1,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 
-extern s32 gGraphicsEditFrame; /* frame being edited */
 s32 GetCanvasClearColor(GraphicsEditor *);
 void FillCanvasRectangle(GraphicsCanvas *, s32, s32, s32, s32, s32);
 

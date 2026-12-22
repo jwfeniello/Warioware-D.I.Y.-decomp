@@ -3,6 +3,8 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* One extern "C" block: the port build drops extern declarations of the
  * arity aliases (target_..._aN) up to their first parenthesis, so the
@@ -12,10 +14,6 @@ extern u8 gSaveWriteRecord[];  /* CurrentGame: pointer to the game being edited 
 s32 IsObjectSlotUsed(s32 game, s32 object);
 s32 IsObjectRuleSlotUsed(void *game, s32 object, s32 rule);
 s32 IsObjectFollowChainClear(void *editor, s32 object, s32 other);
-void SetControlVisibility(void *, s32);
-void PlaceDisplayObjectAt(void *, void *);
-void MoveDisplayObjectToObject(void *, void *, u16, s32);
-void SetEntryAnimation(void *, s32, s32);
 }
 
 /* EditorControl.flags (bit 7) and attr164 (bits 12-15) as bit fields. */

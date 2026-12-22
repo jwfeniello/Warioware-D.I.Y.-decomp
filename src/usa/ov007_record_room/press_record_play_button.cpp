@@ -1,9 +1,9 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern SceneCallback gRecordPlayerCallbacks[];
-void ShowButtonStateAndPlaySound(void *, void *, int, int, int);
-void SetSpriteAnimationIndex(void *, int);
-void SetEntryAnimation(void *, int, int);
 void ScrollSelectedRecordIntoView(RecordPlayer *);
 }
 

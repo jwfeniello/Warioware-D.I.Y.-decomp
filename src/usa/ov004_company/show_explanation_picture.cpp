@@ -1,4 +1,5 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_system.h"
 typedef int s32;
 typedef unsigned char u8;
 
@@ -11,7 +12,6 @@ typedef unsigned char u8;
 
 extern "C" s32 SetRomDirectory(s32);
 extern "C" s32 CopyPaletteRange(s32, s32, s32, s32, s32);
-extern "C" s32 GetPaletteIndexForTarget(s32);
 extern "C" u8 str_Menu_Company[];       /* "Menu/Company" */
 /* data_ov004_021ee398: per technique, COMPANY_HINT_PAGES tilemap files
  * of the pages' pictures (null past the technique's last page). */

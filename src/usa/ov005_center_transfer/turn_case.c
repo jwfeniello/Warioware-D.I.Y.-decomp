@@ -1,6 +1,6 @@
 #include "wwdiy/center_exchange.h"
-int GetKindIndex(int kind);
-void ShowButtonStateAndPlaySound(void *, void *button, unsigned char, int animation, int);
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 void ShowCaseSide(CenterScene *, int);
 
 /* The button beside the shelf's title (titleSprites[1] and [2]): turns the

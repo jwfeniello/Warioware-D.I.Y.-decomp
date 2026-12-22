@@ -1,13 +1,12 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 typedef unsigned char u8;
 
-int ReturnFromTutorialFile();
 int ScriptCmdCall();
 int ScriptCmdRunFile();
 /* The tutorial script interpreter's state. */
 extern int gTutorialScript;
-int IsTutorialScriptDone();
 u8 ScriptCmdFade();
 u8 ScriptCmdWait();
 u8 ScriptCmdPanel();

@@ -1,6 +1,6 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern "C" int labs(int);
 extern "C" void SetCanvasPixel(CanvasBitmap *, int x, int y, int color);
 
 /* Bit of the dash counter that picks the colour: dashes of 4 pixels. */

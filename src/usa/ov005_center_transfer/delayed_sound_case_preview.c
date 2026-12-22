@@ -1,10 +1,9 @@
 #include "wwdiy/center_exchange.h"
-extern int gSaveManager;
-extern int gSaveWorkBuffer;
-int UpdateSaveLoad(int *, int *);              /* 1 once the creation is loaded */
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 int IsShelfEntryInSlot(Shelf *, int slot);
 int IsWindowOpen(CenterScene *);     /* the window is open */
-void PlaySoundEffect(void *, int);
 void ShowCasePreview(CreationCase *, int *); /* draws the game's title screen on the case */
 void ShowCaseTurnButton(CenterScene *, int shown, int atOnce);
 void DrawCase(CenterScene *);

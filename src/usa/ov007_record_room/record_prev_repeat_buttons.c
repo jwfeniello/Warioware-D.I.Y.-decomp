@@ -2,10 +2,9 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(void *, s32);
-void InitTempoTiming(MusicTiming *, s32);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 void StopRecordVoices(void *);
 void PlayPreviousRecord(RecordPlayer *);
 

@@ -1,15 +1,13 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern u8 gSaveManager[];
-extern int gShopKind;
 extern MemberCallbackRecord gNoCallback;
 extern u8 target_021a2b68;
-extern int gShopEntryMode;
-void StartPreviewMusic(ShopScene *), ShowCasePreview(ShopCase *, u8 *),
-    SetMotionReverse(MenuSprite *, int);
+void StartPreviewMusic(ShopScene *), ShowCasePreview(ShopCase *, u8 *);
 int IsShelfEntryInSlot(Shelf *, int);
 }
 

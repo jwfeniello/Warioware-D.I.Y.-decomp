@@ -1,4 +1,5 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 typedef void (*Callback)();
 /* TransferWorker.ndCall: the ND call whose callback is awaited. */
@@ -15,7 +16,7 @@ enum NdCall {
  * 0x02216a24 DWC_NdInitAsync(callback, gamecd, passwd), 0x02216b3c
  * DWC_NdCleanupAsync(callback). */
 extern "C" {
-void TransferAssertFailed(int), EndTransferOperation(TransferOperation *),
+void EndTransferOperation(TransferOperation *),
     BeginNdCleanup(TransferWorker *), BeginOperationFinish(TransferOperation *),
     EndNdCleanup(TransferWorker *), SetOperationRunning(TransferOperation *),
     RequestNdStop(TransferWorker *), BeginNdCall(TransferWorker *),

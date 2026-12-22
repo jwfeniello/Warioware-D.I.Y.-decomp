@@ -1,4 +1,7 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 /* Member pointers of the scene converted to its control, the receiver. */
 struct Receiver {
   unsigned char base[56];
@@ -12,21 +15,19 @@ typedef void (Parent::*Binding)();
 extern "C" {
 extern Binding gNoCallback;
 extern Action gCenterSteps[];
-extern unsigned char gMessageBank[], gCenterFriendsChanged;
 extern CenterWork *gCenterWork;
-extern int gCenterFriendRow, gCenterFriendPage;
 unsigned char *GetTransferHolder();
 int Transfer_FindFriendIndex(unsigned char *worker, TransferFriend *),
     Transfer_AddFriendRecord(unsigned char *worker, TransferFriend *, int *outIndex, int friendIndex, int probe),
     Transfer_IsFriendMutual(unsigned char *worker, int friendIndex);
 void Transfer_SetFriendAt(unsigned char *worker, TransferFriend *, int friendIndex),
-    Transfer_DeleteFriend(unsigned char *worker, int friendIndex), /* deletes the friend */
-    MI_CpuCopy8(unsigned char *, unsigned char *, int), CountRegisteredFriend(CenterScene *),
-    SaveFriendRoster(CenterScene *), MemClear(unsigned char *, int),
-    SetMessageArg(MenuTextBuffer *, int, unsigned char *), ExpandTextMarkers(MenuTextBuffer *, unsigned char *),
+    Transfer_DeleteFriend(unsigned char *worker, int friendIndex),
+    CountRegisteredFriend(CenterScene *), SaveFriendRoster(CenterScene *),
+    MemClear(unsigned char *, int),
+    SetMessageArg(MenuTextBuffer *, int, unsigned char *),
     ShowWindowText(CenterScene *, unsigned char *, MenuWidget *, BgLayer *),
-    ShowPromptSingleA(CenterScene *, Binding, Binding), StopWatchingLink(CenterScene *);
-unsigned char *GetMessageString(unsigned char *, int);
+    ShowPromptSingleA(CenterScene *, Binding, Binding),
+    StopWatchingLink(CenterScene *);
 }
 
 /* Registering wirelessly succeeded: puts the partner in the roster and saves

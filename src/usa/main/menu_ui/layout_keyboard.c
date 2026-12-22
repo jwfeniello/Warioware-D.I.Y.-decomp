@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern void DrawKeyboardKeys(Keyboard *);
 extern void UpdateKeyboardPageTabs(Keyboard *);
@@ -6,7 +7,6 @@ extern void UpdateKeyboardPageTabs(Keyboard *);
 extern void PlaceKeyboardCells(Keyboard *, int, int);
 extern void MoveKeyboardCursor(Keyboard *, int);
 extern void PlaceKeyboardBackspace(Keyboard *);
-extern void UpdateKeyboardOkButton(Keyboard *);
 
 /* Sets the keyboard's layout and text length (at most KEYBOARD_CELLS),
  * draws the keys, places the text cells from (x, y), moves the cursor

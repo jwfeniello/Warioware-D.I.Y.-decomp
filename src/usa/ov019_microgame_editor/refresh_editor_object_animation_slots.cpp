@@ -1,5 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (the same word as
  * CurrentGame, 021cb850); the relocation names 021cad24. */
@@ -12,9 +14,7 @@ extern EditorGlobals gSaveManagerHigh;
 int GetObjectArtFrameCount(u8 *game, int object, int art);
 /* The object's size n: its art is (n + 1) * 16 pixels square. */
 u8 GetObjectSize(u8 *game, int object);
-void SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
-    SetControlVisibility(void *, int), SetEntryAnimation(EditorControl *, int, int),
-    PlaceDisplayObjectAt(EditorControl *, EditorControl *);
+void SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int);
 }
 
 #define ARTS_PER_OBJECT 4

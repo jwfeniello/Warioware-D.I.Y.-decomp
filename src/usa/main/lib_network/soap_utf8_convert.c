@@ -1,10 +1,9 @@
 /* GameSpy common: start of a SOAP request, and UTF-8 to 16 bit text. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 #define NULL 0
 
-void *gsimalloc(unsigned int size);
-void gsifree(void *memory);
 GSTask *gsiCoreCreateTask(void);
 void gsiCoreExecuteTask(GSTask *task, unsigned int timeout);
 void gsiSoapTaskExecute(void *soap);

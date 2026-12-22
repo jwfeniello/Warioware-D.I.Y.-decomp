@@ -1,12 +1,12 @@
 #include "generated/member_callback.h"
 #include "wwdiy/job_editor.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
 extern MemberCallbackRecord gJobEditorCallbacks[];
-void GetKeyboardResult(JobTitleEditor *, u8 *, int), DrawJobTitle(JobEditor *),
-    StartMotionDelay(JobTitleEditor *, int), SetMotionReverse(SceneSprite *, int),
-    PlaySoundEffect(u8 *, int);
+void GetKeyboardResult(JobTitleEditor *, u8 *, int), DrawJobTitle(JobEditor *);
 }
 
 /* JOB_CB_COMMIT_TITLE, the title editor's confirm: writes the entered text

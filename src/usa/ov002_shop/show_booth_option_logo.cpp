@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 /* data_ov002_021ed3ac {0, 3, 6, 8}: the first logo of each booth in
@@ -8,7 +9,6 @@ extern const int gShopBoothFirstLogo[];
 void CopyTilemapRectangle(BgLayer *, int, int, int, int, BgLayer *, int, int),
     AddTilemapPalette(BgLayer *, int),
     LoadPaletteData(PaletteBuffer *, int, unsigned short *, int, int);
-int GetPaletteIndexForTarget(int);
 }
 
 /* Shows the logo of a booth's option on sub BG1 (AnimateMenuSlotTransition

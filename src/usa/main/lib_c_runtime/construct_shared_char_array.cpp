@@ -1,9 +1,9 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern u8 gSharedCountVtable[];
 extern u8 gSharedCharArrayCountVtable[];
-void *OperatorNew(u32 size);
 void DestructOwnedCharArray(void *owned);
 }
 

@@ -1,4 +1,5 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -6,7 +7,6 @@ typedef unsigned char u8;
 extern s32 NNS_SndArcPlayerStartSeq(void *, s32);
 /* A settings object; its byte at 0xD0 is probably the music option. */
 extern u8 target_0219f010[];
-extern void NNS_SndPlayerSetVolume(void *, s32);
 
 #define SETTINGS_MUSIC_ON 0xD0
 

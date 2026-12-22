@@ -1,9 +1,8 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern SceneCallback gNoCallback;
-void PlaySoundEffect(void *, int);
-void StopSoundEffect(void *, int);
-void SetEntryAnimation(void *, int, int);
 
 /* The scroll bar thumb is let go (BOARD_HANDLER_DROP, the release callback
  * BeginScrollBarDrag stores): clears the thumb's release and step

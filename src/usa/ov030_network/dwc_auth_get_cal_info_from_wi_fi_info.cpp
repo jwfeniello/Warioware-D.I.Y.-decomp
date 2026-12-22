@@ -1,22 +1,13 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 extern char str_013llu[], str_03u[], str_02x_ov030[], str_02x_02x[],
     str_02d_02d_02d_02d_02d_02d[], str_02d_0000000_00[];
-void MI_CpuFill8(void *, int, int);
-int OS_SNPrintf(void *, int, char *, ...);
-void OS_Terminate();
-void MI_CpuCopy8(const void *, void *, int);
-void OS_GetMacAddress(u8 *);
-int OS_SPrintf(void *, char *, ...);
 void OS_GetOwnerInfo(void *);
 int RTC_GetDateTime(int *date, int *time);
-int OS_DisableInterrupts();
-u8 *WCM_GetApMacAddress();
-void DC_InvalidateRange(const void *, int);
-void OS_RestoreInterrupts(int);
 unsigned DWC_AC_GetApType();
-u8 *WCM_GetApEssid(u16 *);
 void DWC_AC_GetApSpotInfo(void *);
 }
 

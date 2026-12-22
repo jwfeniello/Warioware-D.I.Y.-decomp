@@ -1,4 +1,5 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned int u32;
@@ -6,7 +7,6 @@ typedef int s32;
 
 extern "C" {
 u32 RuntimeU32Div(u32 num, u32 den);
-s32 _s32_div_f(s32 num, s32 den);
 }
 
 /* Stream effect 2 (SOUND_EFFECT_PULSE), called for each block of the left

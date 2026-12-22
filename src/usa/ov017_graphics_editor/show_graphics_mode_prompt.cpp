@@ -1,21 +1,18 @@
 
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* ov017_graphics_tool.h declares the tool helpers (ApplyGraphicsSelection,
  * FinishGraphicsToolStep_021f4ea4, ShowButtonStateAndPlaySound, ...) with
  * u8 * parameters, hence the casts at their calls. */
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* the empty callback */
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int),
-    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
-                    int, int, int, int, int, int),
-    ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
-                    MemberCallbackRecord, MemberCallbackRecord),
-    ClearMotion(unsigned char *), SetSpriteAnimationIndex(unsigned char *, short),
-    PrepareEditorPrompt(GraphicsEditor *);
+void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int), SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+                    int, int, int, int, int, int), ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord,
+                        MemberCallbackRecord), PrepareEditorPrompt(GraphicsEditor *);
 }
 
 /* Press handler of the sub-panel button: finishes the running tool step,

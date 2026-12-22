@@ -1,10 +1,8 @@
 /* GameSpy common: start of a core task. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 GSCore *gsiGetStaticCore(void);
-unsigned int current_time(void);
-void gsiEnterCriticalSection(void *lock);
-void gsiLeaveCriticalSection(void *lock);
 
 /* Starts a task with a timeout in milliseconds (0 = none) and puts it in a
  * free place of the list that gsCoreThink goes through. */

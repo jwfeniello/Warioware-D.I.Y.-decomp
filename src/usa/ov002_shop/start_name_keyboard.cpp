@@ -1,9 +1,9 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_display.h"
 extern "C" {
 extern MemberCallbackRecord gShopSteps[];
-void StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
 /* Starts the name keyboard: fades the screen out over 16 frames

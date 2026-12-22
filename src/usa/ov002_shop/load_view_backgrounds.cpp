@@ -34,6 +34,7 @@ struct Flags {
 #define gShopBoothBackTilemaps target_021ed32c
 #define gShopBoothTopTilemaps target_021ed35c
 #define gShopBooth target_021a2bdc               /* as in wwdiy/shop.h */
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
 extern int gShopBooth;
 extern unsigned target_021ed24c[];
@@ -61,7 +62,6 @@ void SetupHelpTextLayer(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);
 void SetHelpTextAndRestart(unsigned, unsigned);
 void LoadCaseCharacters(unsigned);
-void LoadCasePalette(unsigned);
 }
 
 /* Loads the backgrounds of `view` (enum ShopView; 5-6 the sales boards,

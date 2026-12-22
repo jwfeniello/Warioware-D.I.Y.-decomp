@@ -1,9 +1,9 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
-extern unsigned char *gMpMgr;
-void *GetMpSRMgr(unsigned char *);
-void ResetMpHandle(unsigned char *), AssertMpHandleBusy(unsigned char *, int),
-    SetMpRecvBuffer(unsigned char *, int buffer, int size), RegisterPendingChannelItem(void *, unsigned char *);
+void SetMpRecvBuffer(unsigned char *, int buffer, int size),
+    RegisterPendingChannelItem(void *, unsigned char *);
 }
 #define PARENT_MODE 0x23c3             /* MpMgr.parentMode */
 /* In CenterLink: dataIn, and its port and partner's AID. */

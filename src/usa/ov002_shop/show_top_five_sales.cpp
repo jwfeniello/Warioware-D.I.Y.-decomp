@@ -1,19 +1,18 @@
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void SetControlVisibility(void *, int);
-void SetMotionReverse(void *, int);
 int LoadRankingNames(void *);
 void RankShopSales(void *, int, int);
 void BuildTopFiveMenuEntries(void *, int, int);
 u8 *GetRankingEntry(void *, int, int, int);
 int IsMenuRecordValid(void *, void *);
-void SetEntryAnimation(void *, int, int);
 void NNS_G2dCharCanvasInitForBG(SceneCharCanvas *, u32, int, int, int);
 void NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, void *, int, int);
 /* func_ov002_021e8dd8: draws ranked entry `rank` as a line of text. */
 void DrawRankingLine(void *, SceneTextCanvas *, void *, int);
-void QueueCanvasToVram(void *, int, int);
 extern u8 gShopSteps[];
 }
 /* A callback copied as two words. */

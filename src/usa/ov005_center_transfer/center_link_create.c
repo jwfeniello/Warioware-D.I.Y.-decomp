@@ -1,4 +1,7 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 #define NETWORK_HEAP_BYTES 0x4B000
 #define CENTER_WORK_BYTES 0x15DCC
 extern int OperatorDelete_02002878();
@@ -9,11 +12,8 @@ extern int target_021a2b9c;                /* the network heap's handle (Allocat
 extern int gCenterNetworkHeapMemory;                /* its memory */
 extern int ReleaseScreenTilemaps();
 extern int ConstructCenterWork();
-extern int DestructCenterLink();
 extern void *gCenterWork;
-extern void *gCenterCrateHeaders;
 int AllocWithFlags();
-int NNS_FndCreateExpHeapEx();
 void *OperatorNew();
 
 /* Stores a CenterLink in its holder and deletes the one before. */

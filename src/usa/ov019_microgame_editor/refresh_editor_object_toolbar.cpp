@@ -1,6 +1,10 @@
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern MemberCallbackRecord gNoCallback;    /* the empty callback */
@@ -15,26 +19,25 @@ static inline MemberCallbackRecord cursorCallback(int i) {
 extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[];
-extern int gEditLock;  /* edit permission (EDIT_SESSION_LESSON in a lesson) */
-void SetEditorBgMode1(MicrogameEditor *), RebuildEditorObjectDrawList(MicrogameEditor *),
+void SetEditorBgMode1(MicrogameEditor *),
+    RebuildEditorObjectDrawList(MicrogameEditor *),
     ShowObjectInfoPanel(MicrogameEditor *),
-    MoveDisplayObjectTo(EditorPanel *, int x, int y, int, int),
     PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord onFinish),
-    JumpObjectMotionToForwardEnd(void *), SetControlVisibility(void *, int),
-    SetMotionReverse(void *, int), SetEntryAnimation(EditorControl *, int, int),
     QueueTileLayerUpload(u8 *tileGraphic),
-    LoadEditorTabBackground(MicrogameEditor *, int), InitStageDisplaySprites(MicrogameEditor *),
+    LoadEditorTabBackground(MicrogameEditor *, int),
+    InitStageDisplaySprites(MicrogameEditor *),
     UpdateChosenObjectMarker(MicrogameEditor *),
     UpdateObjectSelectorButtons(MicrogameEditor *, int, int, int, int, int, int),
     LoadEditorBackgrounds(MicrogameEditor *, int);
 /* IsEditedGameComplete: probably "the game is complete" (renames file). The
  * lock tests return 1 when the part may NOT be edited. */
-int GetEditorToolbarOffset(MicrogameEditor *), IsEditedGameComplete(MicrogameEditor *),
-    IsObjectRuleSlotUsed(u8 *game, int object, int rule), CountActiveMicrogameObjects(u8 *game),
+int GetEditorToolbarOffset(MicrogameEditor *),
+    IsEditedGameComplete(MicrogameEditor *),
     IsObjectRulesLocked(MicrogameEditor *, int object),
     IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
-    IsNewRuleLocked(MicrogameEditor *), IsMicrogameObjectInUse(u8 *game, int object);
+    IsNewRuleLocked(MicrogameEditor *),
+    IsMicrogameObjectInUse(u8 *game, int object);
 }
 
 #define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))

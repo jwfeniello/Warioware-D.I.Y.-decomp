@@ -2,16 +2,12 @@ typedef int s32;
 typedef short s16;
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
-/* Declared without prototypes, as the matched code was compiled. */
-s32 SetControlVisibility();
-s32 SetEntryAnimation();
 s32 DrawCreationCase();
-extern s32 gSaveWorkBuffer;
 extern SaveManagerHigh gSaveManagerHigh;
-extern s32 gShopBooth;
-extern s32 gShopKind;
-extern s32 gShopSlot;
 
 /* Shows the item panel and fills it for gShopKind. In the fourth booth,
  * itemSprites[36] shows animation `value - 0xCA` when that is 0-2 (value:

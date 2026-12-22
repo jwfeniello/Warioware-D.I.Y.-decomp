@@ -1,10 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-/* data_021a5d24 is gSaveManager + 0x3000, SaveManager.workBuffers[0]
- * (wwdiy/save.h). */
-extern u8 gSaveManager[], gSaveWorkBuffer[];
-int StartCreationLoad(void *, void *, int, int, int);
 void FinishCreationLoad(void *, void *);
 }
 

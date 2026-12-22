@@ -1,11 +1,13 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 /* RTTI of CSprite and of the control class the handlers get. */
-extern "C" u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
-extern "C" u8 *__dynamic_cast(void *, void *, void *, int);
-extern "C" void SetSpriteAnimationIndex(void *, short), PlaySoundEffect(void *, int);
+extern "C" u8 gTypeInfoCSprite[];
 
 /* The cancel button's press handler: shows the button pressed, sets
  * `cancelled`, locks the keyboard, calls onCancel and plays

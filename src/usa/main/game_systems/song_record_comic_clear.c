@@ -1,8 +1,8 @@
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void CopyMusicPattern();                   /* (to, from) */
 void InitBlankRecord();
-void MIi_CpuClearFast();
 
 #define COMIC_SIZE 0x3800                  /* GetCreationSize(SAVE_KIND_COMIC) */
 #define SONG_PATTERN(song, i) (&((MusicSong *)(song))->patterns[i])

@@ -4,12 +4,10 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(MusicSound *, s32);
-void SetSpriteAnimationIndex(u8 *, s16);
-void SetControlVisibility(MusicWidget *, s32);
-void MoveDisplayObjectTo(MusicWidget *, s16, s32, u16, u8);
-void ShowTimedButtonHint(ArrangementScene *, MusicWidget *, s32, s32);
 void SetSongTrackVolume(ArrangementScene *, u8, u8);
 
 #define ANIM_VOLUME 0x6A     /* volumePicker[6]: + volume index */

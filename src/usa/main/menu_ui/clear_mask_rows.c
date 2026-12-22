@@ -1,6 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-void MIi_CpuClearFast(int value, void *, unsigned int size);
 
 #define MASK_ROW_BYTES (MASK_ROWS * 2)
 

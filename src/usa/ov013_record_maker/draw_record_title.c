@@ -1,4 +1,5 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* The title's last byte: the title is at most 24 bytes. */
 #define TITLE_END 24
@@ -8,7 +9,6 @@
  * it is loaded twice. */
 extern RecordFile *gSaveWriteRecord[];
 extern void DrawSpriteText_0203753c(void *, void *);
-extern void DrawSpriteText_0203779c(void *, void *, void *, int, int, int);
 
 /* Draws the record's title (cut to 24 bytes) on the title page
  * (titleSprites[0], with gFont) and on topSprites[HOME_TOP_TITLE]. */

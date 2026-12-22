@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -9,10 +11,6 @@ extern s32 SetRomDirectory();
  * its image. */
 extern u8 str_Menu_Misc_020c28ac[];
 extern u8 str_Hand_NCGR[];
-extern void SetSpriteAnimationIndex();
-extern void SetControlVisibility();
-extern void AddDisplayChild();
-extern void SetSpriteAnimParams();
 
 /* Sets up the event processor's sprite, when sprite files are given: it
  * shows `animation`, hidden, at screen point (EVENT_PROC_SPRITE_X, _Y)

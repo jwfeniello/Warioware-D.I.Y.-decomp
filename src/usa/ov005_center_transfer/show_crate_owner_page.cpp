@@ -1,13 +1,14 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kStartCrateOwnerPageStep gCenterSteps[355]  /* 021eb990 */
 #define kPressCrateOwnerBack gCenterSteps[354]  /* 021eba48 */
 #define kOpenChosenCrates gCenterSteps[353]  /* 021ebba0 */
 extern "C" {
-extern int gCenterCrateOwner;
 extern CenterWork *gCenterWork;
-void QueueCanvasToVram(void *canvas, int target, int vram), ResetCrateOwnerCards(CenterScene *),
+void ResetCrateOwnerCards(CenterScene *),
     HighlightCrateOwnerCard(CenterScene *, unsigned char *card);
 }
 typedef void (*ClearMethod)(void *canvas, int color);

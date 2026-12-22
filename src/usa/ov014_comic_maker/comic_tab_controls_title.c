@@ -1,12 +1,10 @@
 #include "wwdiy/comic_home.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef int s32;
 
-void SetControlVisibility(void *control, s32 visible);
-void SetMotionReverse(void *sprite, s32 active);
-void PlaceDisplayObjectAt(MenuSprite *sprite, MenuSprite *target);
 void DrawSpriteText_0203753c(MenuSprite *sprite, unsigned char *text);
-void DrawSpriteText_0203779c(MenuSprite *sprite, unsigned char *text, unsigned char *font, s32, s32, s32);
 /* RefreshComicPanelButtons below, called by its retail address (this file's
  * copy has a link name of its own). */
 void target_021e1b2c(ComicHome *home);

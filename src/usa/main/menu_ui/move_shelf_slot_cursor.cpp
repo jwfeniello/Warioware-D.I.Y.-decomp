@@ -3,13 +3,11 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void SetControlVisibility(void *control, s32 visible);
 /* The position of slot `column` of `page`: x and y (see menu_ui.h). */
 s32 GetShelfSlotX(Shelf *shelf, s32 column, s32 page);
 s32 GetShelfSlotY(Shelf *shelf, s32 column, s32 page);
-void MoveDisplayObjectTo(void *control, s32 x, s32 y, s32 frames, s32 curve);
-void PlaceDisplayObject(void *control, s32 x, s32 y);
 }
 
 /* Moves the slot cursor to `slot`: hidden (with the slot mark) for no slot

@@ -1,6 +1,9 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 typedef int s32;
 typedef unsigned u32;
 /* One-bit views of a control's flag bytes: the mask forms compile
@@ -17,18 +20,12 @@ extern u8 gMicrogameEditorFolder;   /* the Menu/GTC background archive */
 extern u8 gLayerOrderScreenFile;   /* Menu/GTC tilemaps of the object-order view */
 extern u8 str_GTCEPri1_NSCR;
 extern u8 str_GTCEObject_NSCR;   /* Menu/GTC tilemap of the object choice */
-void SetControlVisibility(void *, int visible);
 int SetRomDirectory(void *);
-int FillTilemapRange(void *, int);
 int LoadScreenTilemap(void *, void *, int, int);
-int FillTilemapSequence(void *, int, int, int, int, int);
-int SetMotionReverse(void *, int);
 int SetSlideOutRight(void *, int);
-int SetEntryAnimation(void *, int, int);
 int QueueTileLayerUpload(void *);
 int ReadRuleBits(void *, int, int);
 int IsObjectRuleSlotUsed(int, int, int);
-int ClampRuleValue(int, int, int);
 int HideInactiveEditorPanel(void *);
 int DrawObjectRuleList(void *);
 int RefreshEditorArtNames(void *);

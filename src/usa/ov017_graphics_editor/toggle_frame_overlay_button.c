@@ -1,12 +1,12 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_system.h"
 
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */
 extern s32 gGraphicsEditAnimation; /* animation being edited */
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count */
-void PlaySoundEffect(GraphicsSound *, s32);
 void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, s32, s32);
 void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, s32, s32);
 void ToggleBackgroundLayerButton(GraphicsEditor *, GraphicsWidget *);

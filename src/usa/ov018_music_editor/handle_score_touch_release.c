@@ -2,9 +2,9 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
-extern s32 gMusicEditTrack;
-s32 _s32_div_f(s32, s32);
 s32 IsEditedPatternLocked(NoteEditor *);
 void PlaySoundEffect(MusicSound *, s32);
 void StopSoundPlayer(MusicSound *, s32);

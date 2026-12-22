@@ -1,4 +1,6 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 // The confirm callbacks are C++ pointers to members of the receiver that
 // take the prompt list and return whether to go on.
@@ -6,7 +8,6 @@ struct Receiver {};
 typedef int (Receiver::*ConfirmCallback)(void *);
 #define CONFIRM_CALLBACK(field) (*(ConfirmCallback *)&(field))
 #define CONFIRM_RECEIVER(scene) ((Receiver *)(scene)->receiver)
-extern "C" void SetControlVisibility(void *, int), PlaySoundEffect(void *, int);
 // The scene as a C++ class with its control at 0x38 as second base: the
 // static_cast below turns a step of the scene into a step of the control,
 // lowering the stored adjustment by SCENE_CALLBACK_ADJUST.

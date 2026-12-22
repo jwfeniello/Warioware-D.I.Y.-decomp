@@ -1,11 +1,10 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern "C" u8 *Get8bppTiledPixelAddress(void *pixels, int x, int y, int widthTiles);
-extern "C" void MIi_CpuCopyFast(void *source, void *destination, int size);
-extern "C" void MIi_CpuClearFast(u32 value, void *destination, int size);
 
 /* 20.12 fixed-point multiply, rounded. */
 static inline int FX_MUL(int a, int b) {

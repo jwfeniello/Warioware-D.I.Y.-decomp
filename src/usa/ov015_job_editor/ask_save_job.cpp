@@ -1,12 +1,12 @@
 #include "generated/member_callback.h"
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
 extern MemberCallbackRecord gJobEditorCallbacks[];
 extern u8 gMessageBank[];
 int GetMessageString(u8 *bank, int message);
-void ShowButtonStateAndPlaySound(JobEditor *, SceneSprite *button, int, int, int);
 /* Opens the prompt window with `message` in the frame tilemap `frame`
  * (JOB_PROMPT_ARGS: the same layout for every prompt here). */
 void SizePromptToText(JobEditor *, u8 *frame, int message, int, int, int, int, int);

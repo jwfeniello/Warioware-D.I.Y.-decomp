@@ -1,5 +1,7 @@
 #pragma optimize_for_size off
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 typedef void (*SignalHandler)(int signal);
 #define SIGNAL_DEFAULT ((SignalHandler)0)
@@ -9,14 +11,9 @@ typedef void (*SignalHandler)(int signal);
 
 extern "C" {
 extern OSMutex gSignalRegionMutex; /* gRegionMutexes[REGION_SIGNAL] */
-extern int gRegionOwners[CRITICAL_REGIONS];
-extern int gRegionDepths[CRITICAL_REGIONS];
 extern u8 OSi_ThreadInfo[];
 extern SignalHandler gSignalHandlers[SIGNALS];
 int OS_TryLockMutex(OSMutex *mutex);
-void OS_LockMutex(OSMutex *mutex);
-void OS_UnlockMutex(OSMutex *mutex);
-void exit(int status);
 }
 
 #pragma always_inline on

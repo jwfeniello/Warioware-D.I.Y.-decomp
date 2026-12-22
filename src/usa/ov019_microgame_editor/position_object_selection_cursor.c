@@ -3,12 +3,12 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 extern u8 gSaveManagerHigh[];
 /* CountActiveMicrogameObjects takes only the game; the second argument is
  * passed as in the retail call (it leaves data_021cad24 in r1). */
 s32  CountActiveMicrogameObjects(s32, s32);
-void SetEntryAnimation(void *, s32, s32);
 
 /* The game being edited (data_021cad24 + 0xB2C, CurrentGame). */
 #define EDITED_GAME (*(s32 *)(gSaveManagerHigh + 0xB2C))

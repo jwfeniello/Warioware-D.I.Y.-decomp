@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 typedef short s16;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 extern "C" {
-int _s32_div_f(int, int);
 int IsArrangementPlaying(ArrangementScene *);
 void SetSpriteAnimationIndex(void *, int);
 void SetControlVisibility(void *, int);

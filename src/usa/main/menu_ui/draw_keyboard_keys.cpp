@@ -1,16 +1,11 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 
 extern "C" {
 extern u8 gFont[];
-u8 *GetKeyboardKeyString(void *);
-void SetControlVisibility(void *, int);
-void ConstructImageBuffer(CanvasSurface *);
-void DestructImageBuffer(CanvasSurface *);
-void InitCanvasSurface(CanvasSurface *, int, int);
-/* (keyboard, sprite, clear, pressed face, image, font, &text, queue): draws
- * the next character of `text` into the sprite's characters. */
-void DrawKeyboardGlyph(void *, void *, int, int, void *, void *, void *, int);
 }
 
 /* Key grid origins by layout (pixels). */

@@ -1,9 +1,9 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern int gEditLock;
 extern SaveManagerHigh gSaveManagerHigh;
-extern void SetControlVisibility();
-extern void SetEntryAnimation();
 
 /* Applies the edit lock to the buttons. A read-only record: the song page
  * shows the Make/Delete list in place of the lone Make button, Save, the

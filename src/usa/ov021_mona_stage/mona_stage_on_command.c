@@ -1,6 +1,6 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility();
 
 /* Hook onCommand: the microgame opens. Turns the light layer off and hides
  * the dark end of the corridor, the score and the torches. */

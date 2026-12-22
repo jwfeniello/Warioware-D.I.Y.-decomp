@@ -1,17 +1,14 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 }
 /* prompt_positions.h declares the scene and controls of these calls as
  * u8 pointers. */
 #define SCENE(home) ((u8 *)(home))
-extern "C" {
-extern int gComicSelectedPanel;
-void SetControlVisibility(SceneWidget *, int);
-void StartMotionDelay(SceneList *, int);
-void DrawPromptTextLayer(u8 *, CanvasSurface *, int);
-}
 
 /* The Copy button (COMIC_CB_PRESS_COPY, proposed PressCopyPanel): the
  * chosen panel becomes the one copied (copySource); locks the scene's

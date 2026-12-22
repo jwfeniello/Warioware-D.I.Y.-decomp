@@ -3,10 +3,9 @@ typedef short s16;
 typedef signed char s8;
 #include "wwdiy/microgame_maker.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_system.h"
 
 s32 SetRomDirectory();
-s32 ReplaceSceneMode();
-s32 ReturnToPreviousScene();
 s32 FillTilemapRange();
 s32 LoadScreenTilemap();
 s32 ClearGame();

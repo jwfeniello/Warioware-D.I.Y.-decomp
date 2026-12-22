@@ -1,4 +1,6 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef int s32;
 typedef unsigned char u8;
 
@@ -6,7 +8,7 @@ typedef unsigned char u8;
 typedef struct Callback { s32 function, adjust; } Callback;
 extern int gSound;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-extern int StopMusic(), StartDisplayFade(), ShowButtonStateAndPlaySound();
+extern int StopMusic();
 
 /* "Ship it?" answered yes (COMIC_CB_START_SHIP, proposed StartShipComic):
  * fades out with the menu music, then goes to the ship screen

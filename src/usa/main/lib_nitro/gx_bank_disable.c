@@ -1,4 +1,5 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_data.h"
 
 #define REG_DISPCNT REG32(0x04000000)
 #define REG_DISPCNT_SUB REG32(0x04001000)
@@ -10,14 +11,10 @@ extern GXState gGXState;
 extern u16 gGXBanksBg;
 extern u16 gGXBanksObj;
 extern u16 gGXBanksArm7;
-extern u16 gGXBanksTexture;
 extern u16 gGXBanksTexturePalette;
 extern u16 gGXBanksClearImage;
-extern u16 gGXBanksBgExtPalette;
-extern u16 gGXBanksObjExtPalette;
 extern u16 gGXBanksSubBg;
 extern u16 gGXBanksSubObj;
-extern u16 gGXBanksSubBgExtPalette;
 extern u16 gGXBanksSubObjExtPalette;
 
 extern u16 resetBankForX_(u16 *banks);

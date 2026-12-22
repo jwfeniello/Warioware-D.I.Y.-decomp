@@ -1,5 +1,6 @@
 #include "wwdiy/graphics_editor.h"
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_display.h"
 
 /* Help texts of the object screen, message bank 0x11. */
 #define HELP_NAME_ART 0x110005  /* "All art needs to be named as well. ..." */
@@ -22,7 +23,6 @@ void SetControlVisibility(void *control, int visible);
 void SetMotionReverse(void *control, int reverse);
 void PlaceDisplayObject(void *control, int x, int y);
 void MoveDisplayObjectTo(void *control, int x, int y, int frames, int curve);
-void SetEntryAnimation(GraphicsWidget *widget, int state, int animation);
 void SetHelpText(void *helpText, const char *text);
 void MapTitleTextToMainBg2(GraphicsObjectMenu *menu);
 void SetUpObjectNameEditor(GraphicsObjectMenu *menu);

@@ -1,16 +1,16 @@
 #include "wwdiy/canvas.h"
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 /* ---- Tutorial scripts ---- */
 
 extern EventScriptState gTutorialScript;
 extern EventScriptOperand gScriptOperands[EVENT_SCRIPT_OPERANDS];
 extern EventScriptOperand gScriptVariables[EVENT_SCRIPT_VARIABLES];
-void OperatorDelete_02002878(void *block);
-void UploadSpriteTilesToVram(int target, const void *source, int offset, int size, void *owned);
-int GetSpriteTileNumber(void *image);
 void StartTutorial(EventScriptState *script, int kind, int series, int level);
-int ResumeTutorialScript(EventProc *proc);
 unsigned char ReadScriptU8(EventProc *proc, unsigned char *value, const EventScriptOperand *operand);
 void RestartEventScript(EventScene *scene, MenuSprite *control);
 
@@ -89,7 +89,6 @@ typedef struct DynamicArray {
 typedef int (*CompareFunction)(const void *a, const void *b);
 typedef int (*HashFunction)(const void *element, int buckets);
 
-void *gsimalloc(int size);
 void *memcpy(void *dest, const void *source, int size);
 void *memmove(void *dest, const void *source, int size);
 void *ArrayNth(DynamicArray *array, int index);

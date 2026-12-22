@@ -1,6 +1,6 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility(MenuSprite *control, int visible);
 unsigned char ReadScriptBoolean(EventProc *proc, unsigned char *value, const EventScriptOperand *operand);
 extern EventScriptOperand gScriptOperands[EVENT_SCRIPT_OPERANDS];
 

@@ -4,16 +4,14 @@
  * retail code needs it. */
 #define Call_DWCi_AC_FreeDisused target_0220cb7c
 #define Call_DWCi_AC_ConnectAP target_0220d25c
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern AcBlocks gAcBlocks;
-void OS_RestoreInterrupts();
 void DWCi_AC_Free();
-void *DWCi_AC_GetMemPtr();
 void DWCi_AC_SetPhase();
 void Call_DWCi_AC_FreeDisused();
-s32 OS_DisableInterrupts();
 s32 CheckDuplicate();
-u32 DWCi_AC_GetPhase();
 u32 Call_DWCi_AC_ConnectAP();
 u32 ConnectStart();
 u32 ConnectAP();

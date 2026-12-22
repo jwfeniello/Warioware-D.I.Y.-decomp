@@ -1,11 +1,11 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kWaitForCatalogSent gCenterSteps[464]  /* 021e82e8 */
-extern int gSaveManager;
 extern unsigned char target_021c5d28[];    /* the headers LoadShelfHeaders collects */
 int LoadShelfHeaders();
-int GetKindIndex();
 
 /* Step, receiver: the answer has gone; sends the headers of the kind that
  * has changed. The carrier takes the box back when it was returned. */

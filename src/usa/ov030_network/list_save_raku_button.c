@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-void OS_Sleep(int milliseconds);
 void DWCUtilAddressSettings_Main(void);
 void scenesetlistsave_initGraphics(void);
 void target_0223791c(void); /* scenesetlistsave_procInit, below */

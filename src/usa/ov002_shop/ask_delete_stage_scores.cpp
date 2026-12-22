@@ -1,13 +1,13 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
-extern int gShopSlot;
-extern u8 gMessageBank[];
-int HasStageScore(ShopScene *, int), IsValidSlotIndex(int),
-    GetMessageString(u8 *, int);
+int HasStageScore(ShopScene *, int);
 void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
     SizePromptToText(ShopScene *, BgLayer *, int, int, int, int, int, int),
     ShowPromptChoice2(ShopScene *, u8 *, MemberCallbackRecord, MemberCallbackRecord,

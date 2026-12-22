@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 struct ReverseBuddy {
   int profileId;
@@ -12,10 +13,7 @@ struct ReverseBuddies {
 
 extern "C" {
 extern FriendState gFriendState;
-void DWC_Free(int, void *, int);
-void DWCi_EndUpdateServers();
 int DWC_GetFriendDataType(DwcFriendData *);
-void *DWCi_GetUserData();
 int DWC_GetGsProfileId(void *, DwcFriendData *);
 int DWCi_Acc_IsBuddyFlag(DwcFriendData *);
 void DWCi_Acc_SetBuddyFlag(DwcFriendData *, int);

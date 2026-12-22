@@ -1,9 +1,6 @@
 #include "wwdiy/multiplayer.h"
-extern "C" {
-unsigned OS_DisableInterrupts();
-void OS_RestoreInterrupts(unsigned);
-void MpAssertFailed(int);
-}
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wireless.h"
 
 // Empty scope object; it reserves the frame slot seen in retail.
 struct ScopeTag { ScopeTag() {} ~ScopeTag() {} };

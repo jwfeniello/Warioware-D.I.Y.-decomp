@@ -1,8 +1,7 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void PushShownMotionKeyframe(unsigned char *motion, unsigned char time, int, int x, int y, int);
-void ClearMotion(unsigned char *motion);
-void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, unsigned char, int, int);
 
 /* Press handler of the erase game's button (FACTORY_STEP_DROP_ERASE_PIECE):
  * locks the button and launches the piece, which moves

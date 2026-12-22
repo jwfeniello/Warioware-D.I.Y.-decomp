@@ -1,6 +1,9 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
 typedef MemberCallbackRecord CB;
 /* A message being built: InitTextStringBuffer allocates `buffer`,
@@ -14,25 +17,21 @@ extern "C" {
 /* The object screen's callback table and the empty callback. */
 extern CB target_02205524[], gNoCallback;
 extern GraphicsAppState gSaveManagerHigh;
-extern u8 gObjectMenuDirectory[], str_GTOE1_NSCR[]; /* resources of the prompt screen */
+extern u8 gObjectMenuDirectory[]; /* resources of the prompt screen */
 extern u8 gBgLayers[], target_021a0b0c[]; /* BG layer records */
 extern u8 gMessageBank[];
 extern int gGraphicsMenuObject; /* object chosen on the object screen (the copy destination) */
 extern int gGraphicsSelectorObject; /* object of the animation selector (the copy source) */
-u8 GetObjectSize(u8 *, int); /* object size 0-3 */
 void RenderResizedFramePreview(GraphicsObjectMenu *, int),
-    SetUpAnimationPlayer(GraphicsObjectMenu *, int),
-    SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int),
-    FillTilemapRange(u8 *, int), SetControlVisibility(GraphicsWidgetList *, int),
-    JumpObjectMotionToForwardEnd(GraphicsWidget *), InitTextStringBuffer(Text *),
-    SetMessageArg(Text *, int, u8 *), ExpandTextMarkers(Text *, u8 *),
+    SetUpAnimationPlayer(GraphicsObjectMenu *, int), SetRomDirectory(u8 *),
+    LoadScreenTilemap(u8 *, u8 *, int, int), InitTextStringBuffer(Text *),
+    SetMessageArg(Text *, int, u8 *),
     SetLargePromptLayoutText(GraphicsObjectMenu *, u8 *, GraphicsImageC *, int),
     FreeTextStringBuffer(Text *),
     ShowPromptChoice2(GraphicsObjectMenu *, int, CB, CB, CB, CB, CB);
 /* GetObjectName returns the object's name (and terminates it);
  * GetObjectArtName the name of one of its animations. */
-u8 *GetObjectName(u8 *, int), *GetObjectArtName(u8 *, int, int),
-    *GetMessageString(u8 *, int);
+u8 *GetObjectName(u8 *, int);
 }
 
 /* Entries of the callback table. */

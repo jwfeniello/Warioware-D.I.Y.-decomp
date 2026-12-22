@@ -1,15 +1,15 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern s32 gBackupDevice;
-s32 RetryCardOperation(s32 *);
 s32 NNS_SndHeapSaveState(s32 *);
 s32 IsIdle(s32, s32);
 s32 NNS_SndArcPlayerSetup(s32);
-u32 NNS_SndHeapCreate(void *, s32);
 void  NNS_SndSetMasterVolume(s32, s32, s32);
 void  NNS_SndArcInit(void *, s32 *, s32, s32);
 void NNS_SndInit(void);

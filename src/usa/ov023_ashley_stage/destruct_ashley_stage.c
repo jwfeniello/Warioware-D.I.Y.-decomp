@@ -1,15 +1,15 @@
 #include "wwdiy/ashley_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/ov023_ashley_stage.h"
 
 /* The vtables: the stage's, its control's and its virtual base's. */
-extern unsigned char vtable_CGPAs_021f00e8[], vtable_CGPAs[], vtable_CGPAs_021f0248[];
 extern unsigned char target_021eee60[];  /* the table for the base class part (VTT) */
 
-int DestructSprite();
 int DestructSoundPlayer();
 int DestructMicrogameRuntimeSceneBase();
-void *DestructImageBuffer();
-void *DestructTilemap();
-void __cxa_vec_cleanup();
 /* Called with the pointer already in r0, from the test before. */
 void FreeHeapLocked();
 

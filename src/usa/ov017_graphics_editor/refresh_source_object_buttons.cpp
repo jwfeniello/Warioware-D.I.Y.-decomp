@@ -1,13 +1,12 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern int gGraphicsSelectorObject; /* object to copy from */
-extern int gGraphicsMenuObject; /* object chosen on the object screen */
 int IsObjectSlotUsed(u8 *, int);
-void SetEntryAnimation(GraphicsWidget *, int, int), SetControlVisibility(GraphicsWidget *, int),
-    PlaceDisplayObjectAt(GraphicsWidget *, GraphicsWidget *);
 }
 
 #define MICROGAME_OBJECTS 15

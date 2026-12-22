@@ -1,7 +1,7 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/key_input.h"
+#include "wwdiy/decls/itcm.h"
 
-void InitCanvasSurface();
 void FillCanvas();
 void FreeHeapLocked();
 void FreeMessageBank();

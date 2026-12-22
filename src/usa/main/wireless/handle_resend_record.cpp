@@ -1,8 +1,8 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
 MpSysSendHandle *GetMpRecordSender(MpSRMgr *, unsigned);
 int IsMpSenderListed(MpSRMgr *, MpSysSendHandle *);
-void MpAssertFailed(int);
 void RewindMpSendHandle(MpSendHandle *, unsigned);
 }
 

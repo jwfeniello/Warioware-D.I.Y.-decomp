@@ -1,11 +1,11 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern BOOL OS_ReceiveMessage(void *queue, void *message, u32 flags);
 extern BOOL OS_JamMessage(void *queue, void *message, u32 flags);
 extern u32 PM_SendUtilityCommand(u32 request, u16 parameter, u16 *reply);
 extern BOOL CTRDGi_IsAgbCartridgeAtInit(void);
 extern BOOL CTRDG_IsExisting(void);
-extern void DC_InvalidateRange(void *start, u32 size);
 
 extern u16 gWmWork;                /* its first field: initialized */
 extern u8 gWmCommandQueue[];

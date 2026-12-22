@@ -1,15 +1,14 @@
 /* GameSpy natneg: list clean-up and packet check; qr2: when to send the
  * heartbeat of a hosted game. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_data.h"
 
 int ArrayFree();
 u32 current_time();
 int send_keepalive();
 int send_heartbeat();
 int memcmp();
-extern u8 gNatNegMagic[];
 extern const char str_No_challenge_value_was_received_from_the_master[];
-extern void *gNegotiateList;
 
 #define NATNEG_MAGIC_SIZE 6
 

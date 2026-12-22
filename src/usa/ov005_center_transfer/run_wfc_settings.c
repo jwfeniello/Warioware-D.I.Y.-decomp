@@ -1,13 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef int s32;
 typedef unsigned short u16;
 s32 * GetTransferHolder();
 extern s32 gTouchInput;
 extern s32 gSound;
-extern s32 gMainHeap;
-s32 GX_VBlankIntr();
-s32 OS_EnableInterrupts();
-s32 OS_WaitVBlankIntr();
 s32 PM_SetLCDPower();
 u16 EnableInterrupts_021ea1ec();
 void  ReturnToPreviousScene();
@@ -19,7 +17,6 @@ void StartTouchSampling();
 void StopTouchSampling();
 void InitSoundStreamHeapAndThread();
 void ShutdownSound();
-void GX_DispOn();
 void InitCenterTransferConfig();
 #define MAIN_BRIGHTNESS 0xC            /* in gScreens, and the same for the sub screen */
 #define SUB_BRIGHTNESS 0x134

@@ -1,6 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_system.h"
 extern SceneCallback gCenterSteps[];
-void PlaySoundEffect(void *, int);
 void UpdateCrateButtons(CenterScene *);
 void target_021eda80(CenterScene *, int, int); /* DrawCrateItems */
 void ShowCase(CenterScene *, int, int, unsigned int);

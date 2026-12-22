@@ -1,11 +1,11 @@
 #include "generated/text_direction.h"
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
 extern "C" void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *,
                                 Direction);
 /* data_021a0a30: the font the labels are drawn with (not gFont, 021a0a38). */
 extern "C" u8 target_021a0a30[];
-extern "C" int GetSpriteTileNumber(u8 *);
 
 /* The label: an 8 x 4-character canvas on the sprite's tiles in sub OBJ
  * VRAM, the text drawn at (32, 17) in colour 14. */

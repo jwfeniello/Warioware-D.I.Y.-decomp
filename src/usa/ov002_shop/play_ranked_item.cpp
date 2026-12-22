@@ -1,10 +1,10 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 extern "C" {
-extern int gShopShelfPage, gShopEntryTab, gShopSlot, gShopKind;
-extern u8 gSaveManager[], gSaveManagerHigh[];
+extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord gShopSteps[];
 void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
     StartClosingFade(ShopScene *, MemberCallbackRecord, int),

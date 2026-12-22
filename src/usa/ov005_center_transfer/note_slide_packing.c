@@ -1,9 +1,9 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
  SetControlVisibility();
  UpdateNote();
-int IsAnimationFinished();
-int OS_IsThreadTerminated();
 
 /* The note beside the case has slid in or out. Out with a new text waiting: it
  * slides in again with it; out otherwise: it is hidden. */

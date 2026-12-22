@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
 
 /* The widget list's virtual slot 9: releases the attached controls. */
 struct DispatchSlot9 {
@@ -13,7 +14,6 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void ReleaseImageBuffer(...);
 
 /* Releases the tutorial balloon's resources: its four canvases and its
  * controls; forgets the body's VRAM addresses. */

@@ -3,6 +3,7 @@
  * cast, some read the register twice). */
 #pragma always_inline on
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -17,8 +18,6 @@ static inline DisplayControl ReadDisplayControl(unsigned address) {
   return *(volatile DisplayControl *)address;
 }
 extern "C" {
-void GX_SetGraphicsMode(unsigned, unsigned, unsigned);
-void GXS_SetGraphicsMode(unsigned);
 void GXx_SetMasterBrightness_(unsigned, unsigned);
 void SetBg0Control(unsigned, unsigned, unsigned, unsigned, unsigned);
 void SetBg1Control(unsigned, unsigned, unsigned, unsigned, unsigned);
@@ -32,8 +31,6 @@ void SetSubBg2ControlText(unsigned, unsigned, unsigned, unsigned);
 void SetSubBg3ControlAffine(unsigned, unsigned, unsigned, unsigned);
 void SetSubBg2ControlAffine(unsigned, unsigned, unsigned, unsigned);
 void SetSubBg3ControlExtended(unsigned, unsigned, unsigned, unsigned);
-void G2x_SetBGyAffine_(unsigned, unsigned, unsigned, unsigned, unsigned,
-                     unsigned);
 void G2x_SetBlendAlpha_(unsigned, unsigned, unsigned, unsigned, unsigned);
 void G2x_SetBlendBrightnessExt_(unsigned, unsigned, unsigned, unsigned, unsigned,
                      unsigned);

@@ -1,5 +1,5 @@
 #include "wwdiy/center_exchange.h"
-extern void *gMpMgr;
+#include "wwdiy/decls/main_data.h"
 int GetMpError();          /* MpMgr.error */
 unsigned int CountMpConnections();    /* systems in the session, this one too */
 

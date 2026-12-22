@@ -1,8 +1,8 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern DwcUtilSettingsList *DWCUtilAddressSettings_WaitFadeOut_bss_02255754;           /* gDwcUtilSettingsList.list */
 s8 DWCi_BACKUPlConvMaskCidr(const u8 *netMask);
-void MI_CpuFill8(void *data, int value, u32 size);
 
 extern const char str_char_ybObjMain_ncl_l_0225144c[];
 

@@ -1,6 +1,8 @@
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 extern "C" {
 extern u8 target_0219f010[];
 extern MusicSong *gMusicSong;
@@ -9,9 +11,7 @@ extern s8 target_021fef78[]; /* pan per index: -64, -32, 0, +32, +64 */
 void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, int, int, int, int, int),
     NNS_SndPlayerSetVolume(MusicSound *, int), NNS_SndPlayerSetTrackPan(MusicSound *, int, int),
     NNS_SndPlayerSetTempoRatio(MusicSound *, unsigned short);
-int _s32_div_f(int, int);
 int GetShownSongTempo(ArrangementScene *);
-void SetControlVisibility(MusicWidget *, int), SetSpriteAnimationIndex(u8 *, int);
 }
 
 #define NOTES_PER_INSTRUMENT 25 /* sequences per instrument: one per note slot */

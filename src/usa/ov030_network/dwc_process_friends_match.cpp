@@ -1,12 +1,13 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern "C" DwcControl *gDwcControl;
-extern "C" int DWC_UpdateConnection(), DWCi_IsError(), GSIAvailableCheckThink(),
-    dwc_main_DWCi_HandleGPError(int), target_0205d470(void *, int, int, int),  /* gpInitialize */
-    gpSetCallback(void *, int, void *, int);
-extern "C" void DWCs_ForceShutdown(), DWCi_SetState(int), DWCi_LoginAsync(),
-    DWCi_StopLogin(int, int), DWCi_LoginProcess(), DWCi_FriendProcess(),
-    DWCi_MatchProcess(int), DWCi_TransportProcess(), qr2_shutdown(void *);
+extern "C" int DWC_UpdateConnection(), GSIAvailableCheckThink(),
+    target_0205d470(void *, int, int, int);
+extern "C" void DWCs_ForceShutdown(), DWCi_LoginAsync(), DWCi_LoginProcess(),
+    DWCi_FriendProcess(), DWCi_MatchProcess(int), DWCi_TransportProcess(),
+    qr2_shutdown(void *);
 extern "C" u8 DWCi_GPErrorCallback[], DWCi_GPRecvBuddyMessageCallback[], DWCi_GPRecvBuddyAuthCallback[],
     DWCi_GPRecvBuddyRequestCallback[], DWCi_GPRecvBuddyStatusCallback[];
 

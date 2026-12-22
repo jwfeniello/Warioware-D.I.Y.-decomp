@@ -4,8 +4,8 @@
  * their own. */
 #define DestructTypeInfo_call target_020b607c
 #define DestructClassTypeInfoBase_call target_020b60e0
+#include "wwdiy/decls/main_system.h"
 
-extern void OperatorDelete_02002878(void *memory);
 
 /* The end of the float addition: 0x7FFFFFFF is "not a number". */
 u32 ReturnFloatNan(void) {

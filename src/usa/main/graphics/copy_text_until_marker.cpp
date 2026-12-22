@@ -1,8 +1,8 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 typedef unsigned char u8;
 extern "C" {
 int GetUtf8SequenceLength(const u8 *);
-void *strncpy(void *, const void *, unsigned);
 }
 
 /* Copies tagged text from `text` to `out` up to the marker tag numbered

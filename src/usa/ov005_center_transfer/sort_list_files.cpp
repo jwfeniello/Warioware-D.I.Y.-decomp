@@ -1,15 +1,19 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern unsigned char *gCenterWork;
 /* "WH000_000_0000-00-00", "FH000_000_0000-00-00" and
  * "TH000_000_0000-00-00_0000-00-00" */
 extern unsigned char str_WH000_000_0000_00_00[], str_FH000_000_0000_00_00[], str_TH000_000_0000_00_00_0000_00_00[];
-int GetTransferHolder(), MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
-    ParseNumberText(char *text), IsFileStartReached(CenterScene *, CenterNdFile *),
+int MatchesFilePattern(CenterNdFile *, unsigned char *pattern),
+    IsFileStartReached(CenterScene *, CenterNdFile *),
     IsFileEndNotPassed(CenterScene *, CenterNdFile *);
-void MI_CpuCopy8(CenterNdFile *source, CenterNdFile *destination, int size),
-    SetWeeklyGameCount(CenterScene *, int games), SetBigNameGameCount(CenterScene *, int games),
-    SetThemeGameCount(CenterScene *, int theme, int games), RequestThemeCount(CenterScene *);
+void SetWeeklyGameCount(CenterScene *, int games),
+    SetBigNameGameCount(CenterScene *, int games),
+    SetThemeGameCount(CenterScene *, int theme, int games),
+    RequestThemeCount(CenterScene *);
 }
 /* CenterStore's files, as offsets of CenterWork: the list files, the Weekly
  * Games' and the Big Name Games' list, the lists of two themes. */

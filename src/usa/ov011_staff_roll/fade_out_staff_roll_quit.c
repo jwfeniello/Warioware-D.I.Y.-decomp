@@ -1,9 +1,9 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern unsigned char gSound[]; /* data_020ca010, the sound manager */
-void StopMusic(void *, int);
-void ClearMotion(void *);
-void StartDisplayFade(void *, int, int, int, unsigned char);
 
 /* STAFF_STEP_FADE_OUT_QUIT, when the quit button's animation ends: resets
  * the button's animation, fades the music out (16) and the screens to

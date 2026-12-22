@@ -1,6 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/transfer_worker.h"
-extern "C" void ClearTransferError(TransferWorker *, int);
+#include "wwdiy/decls/main_wifi.h"
 
 /* Results of PollErrorFlags. */
 enum {

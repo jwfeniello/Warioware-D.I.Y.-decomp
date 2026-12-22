@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 /* A callback of the scene's control, as a C++ pointer to member. */
 struct ShopSceneControl { int vtable; };
@@ -7,7 +8,6 @@ typedef void (ShopSceneControl::*ControlCallback)();
 
 extern "C" {
 extern ControlCallback gNoCallback;
-extern u8 gSaveManager[];
 int IsCreationHeaderValid(u8 *);
 u8 UpdateSaveLoad(u8 *, u8 *);
 void SetMotionReverse(MenuSprite *, int);

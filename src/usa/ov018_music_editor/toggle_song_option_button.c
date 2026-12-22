@@ -1,6 +1,7 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 SetControlVisibility();
 MoveDisplayObjectTo();
@@ -9,7 +10,6 @@ ShowTimedButtonHint();
 SaveSongUndoSnapshot();
 extern MusicSong *gMusicSong;
 s32 GetShownSongOption();
-s32 IsSoundOptionFlag3Clear();
 
 /* Unless IsSoundOptionFlag3Clear returns 0: saves an undo snapshot and flips
  * the song's option flag, based on GetShownSongOption (nonzero

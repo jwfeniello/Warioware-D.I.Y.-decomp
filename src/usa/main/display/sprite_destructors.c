@@ -1,12 +1,11 @@
 #include "wwdiy/display.h"
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void InitCanvasSurface();
 void CopyClampedBufferRange();             /* (surface, offset, pixels, 0, size) */
 void FreeHeapLocked();
 void DestructSoundPlayer();
-void DestructSpriteImage();                 /* the sprite image's destructor, empty */
-void DestructMotion();                  /* the motion's destructor */
 
 /* CSprite's destructor. CDisplayButton and CSpriteEx2 have a copy each, below,
  * since their own members need no destroying. */

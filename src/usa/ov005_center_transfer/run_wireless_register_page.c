@@ -1,11 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern SceneCallback gCenterSteps[];
-void SetControlVisibility();
 void SaveFriendRoster();
 void SetBoardScreen();
 void OpenPartnerSearch();
 void CloseLink();
-void SetFooterButton();
 
 /* Page: registering a friend wirelessly. It is a partner search
  * (OpenPartnerSearch) with these texts: "Select who to connect with.", "Be the

@@ -4,6 +4,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef s32 M2C_UNK;
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 #define DWC_INIT_RESULT_NOERROR 0
 #define DWC_INIT_RESULT_DESTROY_OTHER_SETTING 3  /* the DS's Wi-Fi settings were erased */
@@ -15,7 +16,6 @@ s32 OS_CreateThread(struct Data_OS_CreateThread_arg0 *, M2C_UNK *, s32, void *,
                     s32, s32);
 s32 DWC_SetMemFunc(M2C_UNK *, M2C_UNK *);
 s32 target_02244cb0(void *);
-void TransferAssertFailed(s32);
 void CopyTransferConfig(TransferConfig *, const TransferConfig *);
 void ExchangeTransferRequests(TransferWorker *);
 void ResetTransferConnectionState(TransferWorker *);

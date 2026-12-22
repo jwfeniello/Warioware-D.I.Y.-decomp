@@ -1,4 +1,10 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov008_makermatic.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -8,45 +14,29 @@ extern "C" {
 void ReleaseSceneResources_021dfc30(MakerMatic *);
 void InitializeScenePromptControls(MakerMatic *);
 void LoadMessageBank(u8 *, s32);
-void ResetScreenSettings(ScreenSettings *);
-void ApplyDisplaySettings(ScreenSettings *);
 void SetRomDirectory(char *);
-void LoadPaletteFileForTarget(PaletteBuffer *, s32, char *, s32);
 void LoadCharacterGraphicsFile(s32, char *, s32, s32);
 void LoadObjCharFile(s32, char *, s32, s32);
 void ResetBackgroundLayers(BgLayer *);
 void AllocateTilemapCells(BgLayer *, s32);
 void ClearAllBgLayers(BgLayer *);
 void LoadScreenTilemap(BgLayer *, char *, s32, s32);
-void FreeHeapLocked(void *);
 void *LoadCellBankFile(s32 *, char *, s32);
 void *LoadAnimationBankFile(s32 *, char *, s32);
-void LoadCanvasCharFileWithFormat(CanvasSurface *, char *, s32, s32);
-void AttachSpriteWidgetToVector(SceneList *, MakerMaticSprite *, u8 *, s32, u8 *, s32, s32, s32);
 void SetSlideInFromBottomLeft(MakerMaticSprite *, s32);
 void SetSlideInFromRight(MakerMaticSprite *, s32);
 void SetSlideInFromLeft(MakerMaticSprite *, s32);
 void SetSlideInFromBottom(MakerMaticSprite *, s32);
 void PlaceDisplayObjectAt(MakerMaticSprite *, MakerMaticSprite *);
-s32 IsSaveFlag2Clear(void);
-void SetEntryAnimation(MakerMaticSprite *, s32, s32);
 void MoveLeftThen(MakerMaticSprite *, s32, s32, u8 *, unsigned long long);
-void SetSpriteAnimParams(MenuPromptSprite *, s32, s32, s32);
 void SetControlVisibility(void *, s32);
-void AddDisplayChild(SceneList *, void *);
-void StartDisplayFade(SceneFade *, s32, s32, s32, s32);
 void LoadKeyboard(Keyboard *, s32, s32, s32, s32);
 s32 GetMessageString(u8 *, s32);
 void DrawMakerLabelText(MakerMatic *, MakerMaticSprite *, s32);
 void PushShownMotionKeyframe(u8 *, s32, s32, s32, s32, s32);
 void PushAnimationChangeKeyframe(u8 *, s32, s32);
-void InitCanvasSurface(CanvasSurface *, s32, s32);
 void OpenCategorySelectionScreen(MakerMatic *);
 
-extern u8 gMessageBank[];
-/* File names (Menu/Studio unless noted). */
-extern char str_Menu_Studio[];   /* "Menu/Studio" */
-extern char str_StudioB0_NCLR[];   /* "StudioB0.NCLR" */
 extern char str_StudioO_NCLR[];   /* "StudioO.NCLR" */
 extern char str_StudioB0_NCGR_P[];   /* "StudioB0.NCGR.P" */
 extern char str_StudioO_NCGR_P[];   /* "StudioO.NCGR.P" */
@@ -75,7 +65,6 @@ extern SceneCallback gNoCallback;
 /* gSaveManager.record (wwdiy/save.h): the three bytes from 0x6B6, one per
  * kind, that allow making it (SaveRecord.gameMakerOpen-06b8). */
 struct MakerMaticSaveFlags { u8 pad[0x6b6]; u8 canMake[MAKERMATIC_KINDS]; };
-extern MakerMaticSaveFlags gSaveManager;
 }
 
 /* The scene's control as the receiver of its callbacks: the scene seen as

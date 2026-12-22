@@ -1,9 +1,9 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/ov020_microgame_play.h"
 
 #define MIN_TEMPO 120
 #define MAX_TEMPO 300
 
-void ClampInt(int *value, int min, int max);
 void SelectSet0Round(PlayRoundList *);
 void SelectSet1Round(PlayRoundList *);
 void SelectSet2Round(PlayRoundList *);

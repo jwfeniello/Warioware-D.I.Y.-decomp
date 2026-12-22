@@ -1,9 +1,9 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void DWCUtilAddressSettings_ChooseItem(int item);
 int DWCUtilAddressSettings_HandleTouch(void);
 void scenesetlist_moveFocus(int direction);
-u32 FX_DivS32(int dividend, int divisor);
 
 extern const char str_char_jbBgStep3_ncg_l_02251474[];
 extern const char str_char_ybBgStep3_ncl_l_0225148c[];

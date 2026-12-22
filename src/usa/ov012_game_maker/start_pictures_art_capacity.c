@@ -5,20 +5,18 @@ typedef unsigned long long u64;
 #define NULL 0
 #include "wwdiy/microgame_maker.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
-s32 InitCanvasSurface();
 s32 DestructMicrogameRuntime();
 s32 ResetMicrogameRuntime();
 s32 DecodeMicrogameRulesAndInitializeObjects();
-s32 OperatorDelete_02002878();
-s32 SetSpriteAnimationIndex();
-s32 SetControlVisibility();
 s32 DrawMicrogameThumbnail();
 extern s32 gRandom;
 extern SaveManagerHigh gSaveManagerHigh;
 s32 * ConstructMicrogameRuntime_01ff9bc0();
-s32 * OperatorNew();
-s32 NextMicrogameRandomValue();
 
 #define RUNTIME_SIZE 0x321E4       /* sizeof(MicrogameRuntime), wwdiy/microgame.h */
 
@@ -58,7 +56,6 @@ void DrawGameStartPictures(MicrogameMaker *scene) {
  * Plain / and % compile to other code here. */
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 extern u64 target_020b3f68_pair();
-s32 _s32_div_f();
 #define REMAINDER(a, b) SECOND_REG(target_020b3f68_pair((a), (b)))
 
 /* Shows a number of up to three digits on capacityDigits, each digit as

@@ -1,5 +1,5 @@
 #include "wwdiy/center_exchange.h"
-extern "C" unsigned char gSaveManager[];
+#include "wwdiy/decls/main_data.h"
 #define RECEIVE_BUFFER 0x13000         /* SaveManager.workBuffers[1] */
 
 /* The buffer a creation is received in, and its size for the kind. */

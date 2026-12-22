@@ -1,16 +1,15 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern "C" s32 GetSpriteTileNumber(void *);
-extern "C" s32 IsCreationHeaderValid(void *);
 extern "C" s32 IsRecordSongPatternUsed(void *, int);
 extern "C" u8 *GetComicPanel(void *, int);
 extern "C" s32 DrawPatternThumbnail(void *, void *, void *, int);
-extern "C" void SetControlVisibility(void *, int);
-extern "C" void SetEntryAnimation(void *, int, int);
 
 /* The sprite view this function uses: the palette is a bit field of the
  * OAM attribute (MakerMaticSprite.attributes bits 12-15). */

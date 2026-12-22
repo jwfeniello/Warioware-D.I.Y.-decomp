@@ -1,8 +1,9 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern int gMonaWalkBottomPalettes[], gMonaWalkBottomChars[], gMonaWalkTopChars[], gMonaWalkTopPalettes[];
-int GetPaletteIndexForTarget(int), _s32_div_f(int, int);
 void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int),
     LoadCharacterGraphicsMemory(int, int, int, int),
     CopyWholeTilemap(BgLayer *, int, Tilemap *), SetControlVisibility(StageSprite *, int);

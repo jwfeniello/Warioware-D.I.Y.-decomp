@@ -1,9 +1,9 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 extern "C" {
 void QueueCanvasToVram(CanvasSurface *, int target, int offset);
 void FillTilemapRange(BgLayer *, int cell);
-int _s32_div_f(int, int);
 void MonaStage_SlideBannerOut(MonaStage *stage);
 }
 

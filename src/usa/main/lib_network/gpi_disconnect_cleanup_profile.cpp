@@ -1,10 +1,10 @@
 /* GameSpy GP: what is left of a profile after a disconnect. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 #define NULL 0
 
 extern "C" void ArrayFree(GSArray *array);
-extern "C" void gsifree(void *memory);
 extern "C" void gpiRemoveProfile(GPIConnection **connection, GPIProfile *profile);
 
 /* Frees the buddy status and the signatures of a profile and removes it

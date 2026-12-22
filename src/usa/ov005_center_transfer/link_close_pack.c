@@ -1,14 +1,13 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 extern MpMgr *gMpMgr;
 extern CenterWork *gCenterWork;
 extern int gWifiUtilityBaseVtables;       /* CWifiUtility's vtables for its base */
 
-void DestructCompositeInPlace(void *object, void *baseVtables);
-void OperatorDelete_02002878(void *object);
-void SetSpriteAnimationIndex(unsigned char *image, int animation);
-void SeekKeyframeToEnd(unsigned char *motion);
-void DestructDisplayContainerBase(MenuList *list);
 void ReleaseChannelSlotByPointer(MpSRMgr *channel, void *handle);
 void CloseChannelSlotsForOwner(MpSRMgr *channel, void *handle);
 MpSRMgr *GetMpSRMgr(MpMgr *manager);
@@ -18,14 +17,10 @@ void ClearMpError(MpMgr *manager, int error);
 void *GetTransferHolder(void);
 void Transfer_DismissError(void *transfer);
 int Transfer_IsNdRequestPending(void *transfer);
-int Transfer_HasDownloadFailed(void *transfer);
 void Transfer_ClearDownloadFailed(void *transfer);
 int Transfer_IsStorageRequestPending(void *transfer);
 int Transfer_HasStorageFailed(void *transfer);
 void Transfer_ClearStorageFailed(void *transfer);
-void OS_JoinThread(void *thread);
-int OS_IsThreadTerminated(void *thread);
-void OS_WakeupThreadDirect(void *thread);
 void ResetLinkHandles(CenterLink *link);
 void target_021ff934(CenterScene *scene);
 void StartPackThread(CenterScene *scene);

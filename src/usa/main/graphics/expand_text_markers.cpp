@@ -1,4 +1,5 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 typedef unsigned char u8;
 extern "C" {
 u8 *AllocWithFlags(unsigned, int);
@@ -8,7 +9,6 @@ int GetUtf8SequenceLength(const u8 *);
 extern "C" {
 unsigned strlen(const u8 *);
 u8 *strcpy(u8 *, const u8 *);
-void *strncpy(void *, const void *, unsigned);
 }
 
 /* Copies `text` into a new buffer of `message` (freeing the old one), with

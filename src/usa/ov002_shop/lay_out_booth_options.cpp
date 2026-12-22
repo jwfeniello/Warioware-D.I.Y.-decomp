@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* A member callback as two words. */
 struct Pair {
@@ -17,9 +20,7 @@ extern "C" {
 /* data_ov002_021f0acc: [booth][option] the option sprites (categorySprites
  * [0]-[2]); data_ov002_021ed9dc: [booth][option] the option marks ([4]-[6]). */
 extern OptionLayout gShopBoothOptionLayouts[][3], gShopBoothOptionMarkLayouts[][3];
-extern int gShopEntryMode;
-void SetControlVisibility(void *, int), SetWidgetListVisibility(SceneList *, int),
-    MoveShopSprite(MenuSprite *, int, int), SetShopSpriteTouchArea(MenuSprite *, int, int);
+void MoveShopSprite(MenuSprite *, int, int), SetShopSpriteTouchArea(MenuSprite *, int, int);
 }
 
 /* Lays out the option sprites of booth `booth`: shows the category list,

@@ -1,14 +1,12 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
 extern "C" void ShowBoardPaper(void *, int);
-extern "C" void FillTilemapRange(void *, int);
-extern "C" void FillTilemapSequence(void *, int x, int y, u16 firstTile, int width, int height);
-extern "C" void CopyScreenToLayer(void *, int layer, u8 *screen);
-extern "C" void DrawBoardHeading(void *);
-extern "C" int gCenterCrateOwner;
 
 /* The touch screen's settings, as offsets from gScreens (ScreenSettings):
  * the priorities of the layers (0 in front) and where their screens and

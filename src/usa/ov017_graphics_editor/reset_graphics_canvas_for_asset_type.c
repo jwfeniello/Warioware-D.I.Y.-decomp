@@ -3,17 +3,15 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* VRAM targets of SetTileLayer (bits in wwdiy/canvas.h). */
 #define MAIN_BG3 0x17                  /* GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 3 */
 #define SUB_BG3 0x27                   /* GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 3 */
 #define SUB_OBJ 0x28                   /* GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ */
 
-extern s32 gGraphicsPartHeight; /* part edits: height in tiles */
-extern s32 gGraphicsPartWidth; /* part edits: width in tiles */
-extern u32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
-s32 GetSpriteTileNumber(void *);
-void SetTileLayer(GraphicsTileLayer *, GraphicsCanvas *, s32, u16);
 void SetupGraphicsCanvasView(GraphicsEditor *, s32, u32, u32, s32, s32, s32, s32);
 
 /* Sets up the canvas of `frame` for what is edited, then calls

@@ -1,4 +1,7 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 /* The scene's control (SceneBase.control) seen through its vtable: slot 9
  * releases the controls attached to it. */
@@ -15,10 +18,8 @@ struct ControlTable {
   virtual void release();
 };
 extern "C" {
-extern u8 gMessageBank[];
-void DestroySceneWidgetResources(ComicHome *), ReleaseImageBuffer(CanvasSurface *),
-    ReleaseTilemapCells(u8 *), FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *),
-    FreeMessageBank(u8 *, int);
+void DestroySceneWidgetResources(ComicHome *), ReleaseTilemapCells(u8 *),
+    ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
 }
 
 /* Releases what the setup loaded (proposed ReleaseComicHomeResources): the

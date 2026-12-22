@@ -1,17 +1,17 @@
 
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 #define RECORD_BYTES 0x10000
 
 extern "C" {
 extern u8 target_02205520[];
-void SetRomDirectory(u8 *), FreeHeapLocked(u8 *), ClearGame(u8 *),
-    LoadFile(u8 *, u8 *), ValidateLoadedCreation(u8 *, int, int),
+void SetRomDirectory(u8 *), FreeHeapLocked(u8 *), LoadFile(u8 *, u8 *),
     WritePackedTileRegion(GraphicsCanvas *, u8 *);
-u8 *AllocWithFlags(int, int), *GetObjectFrameTiles_02031498(u8 *, int, int, int);
-int GetObjectArtFrameCount(u8 *, int, int);
-void ReleaseImageBuffer(GraphicsCanvas *), CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source);
+u8 *AllocWithFlags(int, int);
+void CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source);
 }
 
 /* Reads the record file `source` into loadedRecord and puts every frame of

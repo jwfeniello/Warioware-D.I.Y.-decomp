@@ -1,5 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* The widgets' virtual methods; slot 2 resets one. */
 struct Control {
@@ -9,13 +11,7 @@ struct Control {
 };
 extern "C" {
 extern SceneCallback gNoCallback;
-extern u8 gSaveManager[];
 extern u8 gSaveManagerHigh[];      /* gSaveManager + 0x28000 */
-extern short gCompanyEntry;
-extern u8 gCompanyDojoResult;
-int GetTechniqueStatus(u8 *, int, int);
-void SetTechniqueStatus(u8 *, int, int, int);
-void WriteSaveAndWait(u8 *);
 }
 
 /* SaveManager + 0x28B08: set when the save has changes to write

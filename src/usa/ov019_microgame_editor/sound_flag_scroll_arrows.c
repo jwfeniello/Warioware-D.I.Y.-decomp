@@ -1,12 +1,11 @@
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 
 s32 GetEditorMaxScroll(MicrogameEditor *);
-void PlaySoundEffect(void *, s32);
-void StopSoundPlayer(void *, s32);
-void SetEntryAnimation(void *, s32, s32);
-void UpdatePopupSideArrows(MicrogameEditor *);
 
 /* When `control` is held: updates the popup side arrows, stops sound
  * 0x29E0 and plays sound effect 0x30. */

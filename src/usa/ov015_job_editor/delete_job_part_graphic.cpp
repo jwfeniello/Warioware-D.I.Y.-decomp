@@ -1,13 +1,14 @@
 #include "wwdiy/job_editor.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
-extern int gJobSelectedPart;
 JobPart *GetJobPart(JobEditor *, int);
 void CopyObjectFrameTiles(u8 *game, u8 *source, int object, int animation, int frame),
     target_020307e8(u8 *game, int part), RefreshJobPartIcons(JobEditor *),
     DrawJobPartPreview(JobEditor *), UpdateJobDeleteButton(JobEditor *),
-    DrawJobPartWithLayers(JobEditor *, int), PlaySoundEffect(u8 *, int);
+    DrawJobPartWithLayers(JobEditor *, int);
 }
 
 /* JOB_CB_DELETE_PART, the yes of "Delete this job graphic?": copies the

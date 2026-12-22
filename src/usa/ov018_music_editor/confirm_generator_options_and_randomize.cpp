@@ -1,5 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 /* The receiver of the panel's callbacks; a MusicCallback holds a member
  * function pointer of this shape. */
 struct Receiver {};
@@ -11,12 +16,9 @@ typedef void (Receiver::*Callback)(void *);
     if (obj && (*(Callback *)&(panel)->field))                                 \
       (obj->*(*(Callback *)&(panel)->field))(panel);                           \
   }
-extern "C" u8 gRandom[], gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[], target_0220c3dc[];
-extern "C" unsigned NextMicrogameRandomValue(void *);
+extern "C" u8 gRandom[], target_0220c3dc[];
 /* Quotient in the low word, remainder in the high word (r1). */
 extern "C" unsigned long long RuntimeU32Div(unsigned, unsigned);
-extern "C" u8 *__dynamic_cast(void *, void *, void *, int);
-extern "C" void PlaySoundEffect(void *, int), CancelPromptWindow(void *);
 #define RANDOM_BELOW(n) (RuntimeU32Div(NextMicrogameRandomValue(gRandom), (n)) >> 32)
 
 /* Confirms the generator options: plays sound 7, calls onStep on the

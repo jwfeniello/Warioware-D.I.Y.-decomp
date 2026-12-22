@@ -1,15 +1,10 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[];
 extern CenterWork *gCenterWork;
-void SetSignalShown(CenterScene *, int, int),
-    SetFooterButton(CenterScene *, int button, int enabled, int atOnce),
-    HideNote(CenterScene *), ShowCase(CenterScene *, int, int, int),
-    SetControlVisibility(void *, int), SetCenterStep(CenterScene *, int, SceneCallback),
-    SetTopScreen(CenterScene *, int), HideFooterButtons(CenterScene *),
-    HideStoreSprites(CenterScene *),
-    target_021f478c(CenterScene *, int, int),      /* DrawStoreRows */
-    target_021f3d1c(CenterScene *, int, int, int); /* SelectStoreTab */
+void SetSignalShown(CenterScene *, int, int), HideNote(CenterScene *), ShowCase(CenterScene *, int, int, int), SetTopScreen(CenterScene *, int), HideFooterButtons(CenterScene *), HideStoreSprites(CenterScene *), target_021f478c(CenterScene *, int, int), target_021f3d1c(CenterScene *, int, int, int); /* SelectStoreTab */
 }
 
 /* Page function: the store's shelves with their three tabs. Entered from

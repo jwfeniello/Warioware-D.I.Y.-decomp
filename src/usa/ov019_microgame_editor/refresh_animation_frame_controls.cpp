@@ -1,17 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void SetControlVisibility(EditorSprite *, int), SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
-    SetEntryAnimation(EditorControl *, int, int), RefreshArtSpeedButtons(MicrogameEditor *);
-/* Byte 0x16 of the art entry: its frame count. */
-int GetObjectArtFrameCount(u8 *game, int object, int art);
+void SetDisplaySpriteFrame(EditorSprite *, u8 *game, int object, int art, int),
+    RefreshArtSpeedButtons(MicrogameEditor *);
 }
 
-extern "C" {
-/* data_021a2d24 + 0x28B2C is CurrentGame (0x021CB850), the game being
- * edited; the relocation names 021a2d24, so it is addressed from there. */
-extern u8 gSaveManager[];
-}
 #define EDITED_GAME (*(u8 **)(gSaveManager + 0x28b2c))
 /* controlsFF00[FRAME_BUTTONS + frame] are the four frame buttons. */
 #define FRAME_BUTTONS 6

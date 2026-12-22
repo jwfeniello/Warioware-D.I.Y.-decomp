@@ -1,9 +1,9 @@
 typedef unsigned char uchar;
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-int ShutDownTransferWorker(TransferWorker *), OS_IsThreadTerminated(void *), OS_DisableInterrupts();
-void RequestWorkerUpdate(TransferWorker *), OS_Sleep(int), OS_RestoreInterrupts(int),
-    OS_WakeupThreadDirect(void *), ClearTransferEvents(TransferWorker *);
+int ShutDownTransferWorker(TransferWorker *);
+void RequestWorkerUpdate(TransferWorker *), ClearTransferEvents(TransferWorker *);
 /* Each frees the buffer in *slot, if any, and clears the slot. */
 void FreeWorkerBufferD(TransferWorker *, TransferFriend **),
     FreeWorkerBufferC(TransferWorker *, uchar **),

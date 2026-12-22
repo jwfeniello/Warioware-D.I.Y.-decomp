@@ -2,9 +2,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 extern u8 target_0220cd30[];   /* probably the editor's control layout; +0xC2 is the x of the speed slider */
-void SetEntryAnimation(EditorControl *, s32, s32);
 
 #define SPEED_SLIDER_X (*(s16 *)(target_0220cd30 + 0xC2))
 /* Pixels between two speed marks. */

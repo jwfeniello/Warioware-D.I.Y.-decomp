@@ -5,22 +5,18 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 typedef void (*VFn2)(void *, void *, u8 *);
 
 extern "C" {
 void ReleaseSceneResources_021e1964(ShopScene *);
 void InitializeScenePromptControls(ShopScene *);
 void LoadMessageBank(void *, s32);
-void ResetScreenSettings(void *);
-void ApplyDisplaySettings(void *);
 void SetRomDirectory(void *);
-void LoadPaletteFileForTarget(void *, s32, void *, s32);
-void AllocPalette(void *, s32);
-void LoadPaletteFile(void *, void *, s32);
 void LoadCharacterGraphicsFile(s32, void *, s32, s32);
 void LoadObjCharFile(s32, void *, s32, s32);
-void LoadCanvasCharFileWithFormat(void *, void *, s32, s32);
-void InitCanvasSurface(void *, s32, s32);
 void ResetBackgroundLayers(void *);
 void AllocateTilemapCells(void *, s32);
 void SetTilemapFormatAndSize(void *, s32, s32);
@@ -29,7 +25,6 @@ void LoadScreenTilemap(void *, void *, s32, s32);
 void LoadRackTilemap(ShopScene *, u32);
 u32 LoadCellBankFile(void *, void *, s32);
 u32 LoadAnimationBankFile(void *, void *, s32);
-void ClearVramTile(s32, s32);
 void AttachSpriteWidgetToVector(void *, void *, void *, s32, u8 *, u32, u32, s32);
 void MoveDisplayObjectBy(void *, s32, s32, s32, s32);
 void JumpObjectMotionToEnd(void *);
@@ -44,9 +39,7 @@ void SetCaseLengthDigits(void *, void *, void *, void *);
 void SetCaseSprite234(void *, s32, void *);
 void SetCaseDateSprite(void *, s32, void *);
 void SetCaseBackDigit(void *, s32, void *);
-void SetCaseChartMark(void *, void *);
 void SetControlVisibility(void *, s32);
-void StartWidgetHop(void *);
 void SetSlideInFromTop(void *, s32);
 void SetSpriteAnimParams(void *, u32, u32, s32);
 void SetSpriteAnimationIndex(void *, s32);
@@ -57,18 +50,12 @@ void SetSlideOutUp(void *, s32);
 void SetSlideInFromRight(void *, s32);
 void SetSlideInFromBottom(void *, s32);
 void HideShopControls(ShopScene *);
-void LoadMessageWindowThunk(void *);
-void OpenMessageWindow(void *, s32);
 void FillTilemapRange(void *, s32);
 void SetupHelpTextLayer(void *, s32, s32, void *, s32, s32);
 void SetHelpTextAndRestart(void *, s32);
-void HideMask(void *);
-s32 ResumeTutorialScript(void *);
 void SetUpSceneBalloon(ShopScene *);
 void SetUpEventProcSprite(void *, u32, u32, s32, s32);
 void StartMenuZoom(ShopScene *, s32, s32, s32);
-void LoadScreenSoundGroup(void *, s32);
-void PlayMusicOnce(void *, s32);
 
 extern u8 gMessageBank[];
 /* File names: Menu/Shop and the shop's palettes (NCLR), characters (NCGR),

@@ -1,10 +1,11 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
-void SetScrollValueBottom_021fb984(GraphicsTextEditor *, int), JumpObjectMotionToStart(GraphicsWidget *),
+void SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
     ShowObjectNameScreen(GraphicsObjectMenu *),
     SlideObjectNameLabel(GraphicsObjectMenu *, int);
 }

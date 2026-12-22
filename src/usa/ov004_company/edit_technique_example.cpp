@@ -1,10 +1,10 @@
 #include "wwdiy/company.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-extern u8 gSaveManager[];
-extern int gEditLock;
 extern SaveManagerHigh gSaveManagerHigh;
-void RequestSceneMode(void *, int), LoadWholeCreation(u8 *, u8 *, int, int, int);
 }
 
 /* Room 7's button (COMPANY_CALLBACK_EDIT_EXAMPLE): requests the microgame

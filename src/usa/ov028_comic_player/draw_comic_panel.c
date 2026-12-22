@@ -1,14 +1,13 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 int GetComicPanel(unsigned char *comic, int panel);
 void  QueueTileLayerUpload(void *, int);
 void  MapTileLayerToBg(void *, int, int, int, unsigned char, int, int);
 void FillCanvas(CanvasSurface *, int);
 void DrawScaledTileMask(CanvasSurface *, int, int, int, int);
-void FillTilemapRange(BgLayer *, unsigned short);
 void DrawTiledWindow(BgLayer *, unsigned, unsigned, int, int, void *);
-void SetEntryAnimation(void *, int, int);
-void SetTileLayer(void *, CanvasSurface *, int, short);
 
 /* Draws the current panel (page 1-4; the title page draws nothing): clears
  * main BG3 and BG0, shows the page number, clears the canvas and draws the

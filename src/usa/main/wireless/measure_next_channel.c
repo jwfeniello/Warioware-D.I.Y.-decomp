@@ -1,4 +1,5 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 
 /* target_0209eabc (0x0209eabc) is WM_GetAllowedChannel: a bit mask of
  * the allowed channels (bit n = channel n + 1), 0x8000 before WM_Init.
@@ -6,7 +7,6 @@
  * ccaMode, edThreshold, channel, measureTime). Renames are proposed. */
 extern int target_0209eabc();
 extern int target_020a0a8c();
-extern void MpAssertFailed();
 extern void RaiseMpError();
 
 #define WM_GET_ALLOWED_CHANNEL_BEFORE_INIT 0x8000

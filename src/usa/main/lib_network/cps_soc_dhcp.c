@@ -1,12 +1,10 @@
 /* CPS: the socket of a thread, closing TCP, and the DHCP client. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 int tcp_send_ack();
 int tcp_send_finack();
 int CPS_SocDatagramMode();
-int CPS_SocBind();
-int CPS_SocUse();
-int CPS_SocRelease();
 int tcp_write_do();
 int OS_YieldThread();
 extern NetThreadInfo OSi_ThreadInfo;

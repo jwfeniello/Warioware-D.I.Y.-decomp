@@ -1,15 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gNoCallback;
 extern u8 target_021a4d24[];      /* gSaveRecord2000 (wwdiy/save.h) */
 #define SAVE_STAGE_STATE (target_021a4d24 + 0xA82)   /* SaveRecord.stageState */
 extern SaveManagerHigh gSaveManagerHigh;
 extern SceneCallback gShopSteps[];
-void SetControlVisibility();
-void StartMotionDelay();
-void SetEntryAnimation();
 
 /* Unlocks stage 5 when its announcement ends (done callback of its tile):
  * sets SaveRecord.stageState[5] to 1 and the save dirty, shows the tile

@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
-int FX_DivS32(int dividend, int divisor);
 void scenesetaplist_drawAp(int entry, int row);
 void scenesetaplist_drapApObj(int entry, int row);
 void scenesetaplist_setOffset();

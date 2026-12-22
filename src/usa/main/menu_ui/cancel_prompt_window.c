@@ -1,6 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern void SetControlVisibility(void *, int);
 
 /* Closes the prompt window without a button choice: hides promptControl
  * and buttons 2, 3, 5, 0, 1 and 6 (not button 4) and starts

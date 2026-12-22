@@ -1,9 +1,7 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
-extern "C" {
-void MoveDisplayObjectToObject(MakerMaticSprite *, MakerMaticSprite *, int, int), SetControlVisibility(SceneList *, int),
-    PlaySoundEffect(u8 *, int);
-}
 
 /* Press handler of the two length options: chooses the pressed option
  * (unless chosen already), moves the cursor to it, shows its

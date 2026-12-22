@@ -14,10 +14,10 @@ struct Mic {
   void *fullCallback;    /* 0x24 */
   void *fullArgument;    /* 0x28 */
 };
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 void FreeMicSampling(Mic *);
-void *AllocWithFlags(unsigned, int);
-void DC_FlushRange(void *, unsigned);
 void SetMicAmpSetting(Mic *, void *amp);
 }
 

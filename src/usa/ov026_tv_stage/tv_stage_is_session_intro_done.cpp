@@ -1,4 +1,5 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 extern "C" {
 void UpdateTvSignalIcon(TvStage *stage);
@@ -7,7 +8,6 @@ void SetTvPicture(TvStage *stage, int picture);
 void SetSpriteAnimationIfChanged(SpriteImage *image, int animation);
 void FinishSpriteImageAnimation(SpriteImage *image);
 void SetControlVisibility(StageSprite *sprite, int visible);
-int _s32_div_f(int, int);
 }
 
 /* sessionIntroDone (slot 75): the intro of TvStage_StartSessionIntro. The

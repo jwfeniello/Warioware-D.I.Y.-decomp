@@ -1,11 +1,9 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned char u8;
 extern "C" {
-unsigned OS_DisableInterrupts();
-void OS_RestoreInterrupts(unsigned);
-void MpAssertFailed(int);
 int HasPendingMpError(MpMgr *), IsMpConnected(MpMgr *), QueueMpStates(MpMgr *, int);
-void MI_CpuCopy8(void *, void *, unsigned);
 void UpdateMpBusyFlag(MpMgr *), ResetMpToIdle(MpMgr *), EndMpModes(MpMgr *, int),
     LatchChannelFlag(MpMgr *), UpdateMpConnections(MpMgr *), FinishMpStep(MpMgr *),
     WirelessUpdate(MpSRMgr *), EndMpChildSession(MpMgr *), RaiseMpError(MpMgr *, int),

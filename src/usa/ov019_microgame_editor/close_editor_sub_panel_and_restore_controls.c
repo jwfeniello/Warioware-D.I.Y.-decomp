@@ -2,13 +2,13 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 #define NULL 0
 
 extern EditorCallback gNoCallback;     /* the empty callback */
 extern EditorCallback gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 u32 ClearEditorActionHighlights();
 EditorPanel *GetEditorModePanel();
-void SetMotionReverse();
 void SetEditorPanelInputDisabled();
 void InvalidateEditorListItems();
 void LoadEditingRule();

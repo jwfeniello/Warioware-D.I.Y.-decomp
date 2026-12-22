@@ -2,9 +2,9 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gNoCallback;
-void SetControlVisibility(void *, s32);
 
 /* Animation end callback: shows art buttons 0 and 33 again, unlocks the
  * scene's input and clears the control's callback. */

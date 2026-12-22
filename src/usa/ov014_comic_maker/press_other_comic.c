@@ -1,11 +1,11 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef int s32;
 
 /* A callback as two words: the function and the adjustment. */
 typedef struct Callback { s32 function, adjust; } Callback;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-extern s32 StartDisplayFade();
-extern s32 ShowButtonStateAndPlaySound();
 
 /* The import picker's other-comic button (COMIC_CB_PRESS_OTHER_COMIC,
  * proposed PressOtherComic): fades out, then returns to the shop to choose

@@ -1,17 +1,18 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
 void SizePromptToText(NoteEditor *, MusicImage *, int, int, int, int, int, int),
     ShowPromptChoice2(NoteEditor *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord);
 extern MemberCallbackRecord gNoteEditorCallbacks[];
-void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int), LoadUpperScoreBackground(NoteEditor *),
-    SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int), SetControlVisibility(MusicWidget *, int);
+void LoadUpperScoreBackground(NoteEditor *);
 }
 /* Table entry `index` as a handler of the base class at 0x38. */
 static inline MemberCallbackRecord panelCallback(int index) {

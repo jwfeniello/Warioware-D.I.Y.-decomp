@@ -1,10 +1,10 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 CopyTilemapRectangle();
 extern s32 gMainBg1;
-extern s32 gMusicEditTrack;
 
 /* Copies the score background (images[9] for a melodic track, images[10]
  * for the rhythm track) into the tilemap gMainBg1, then clears bit 0

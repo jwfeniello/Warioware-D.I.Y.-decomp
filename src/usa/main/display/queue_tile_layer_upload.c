@@ -1,8 +1,7 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_display.h"
 
 int GetTileLayerVramOffset(const void *);
-int GetTileLayerMainVramOffset(const void *);
-int GetTileLayerSubVramOffset(const void *);
 void UploadSpriteTilesToVram(int, int, int, int, unsigned int *);
 
 /* Queues the pixels of the canvas a tile layer shows for the VRAM of its

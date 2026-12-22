@@ -1,23 +1,20 @@
 #include "wwdiy/center.h"
 #include "wwdiy/center_exchange.h"
-void SetSpriteAnimationIndex();
-void SetControlVisibility();
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 void DrawChallengeTheme();
 void HideStoreSprites();
 void SetTopScreen();
 void SetBoardScreen();
-void SetCenterStep();
 void ShowHint();
-void SetFooterButton();
 void HideFooterButtons();
 void SetSignalShown();
 void ShowCase();
-extern unsigned char gMessageBank[];
 extern SceneCallback gCenterSteps[];
 extern int CanEnterChallenge();
 extern int GetChallengeThemeNumber();
 extern int GetChallengeText();
-int GetMessageString();
 int HasEnteredChallenge();
 
 /* Page function: the design challenge ("This time around, we're looking for

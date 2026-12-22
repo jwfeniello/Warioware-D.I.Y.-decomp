@@ -1,6 +1,8 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Bits of the message window's byte at +0xCC (0x24B4 in the scene); the
  * same layout serves for a control's flags (bit 3 MENU_CONTROL_VISIBLE). */
@@ -8,8 +10,6 @@ struct Flags {
   u8 low : 2, selected : 1, enabled : 1, other : 4;
 };
 extern "C" {
-extern u8 gKeyInput[];
-void SetControlVisibility(void *, int);
 void ActivateMenuCursorSelection(ShopScene *, u8 *);
 }
 

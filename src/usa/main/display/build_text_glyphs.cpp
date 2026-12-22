@@ -1,5 +1,11 @@
 #include "wwdiy/display.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef short s16;
@@ -22,23 +28,14 @@ typedef u8 *Font;
 /* The direction the font draws in, passed by value. */
 struct TextDirection { s8 x, y; };
 
-extern "C" void ConstructImageBuffer(CanvasSurface *);
-extern "C" void InitCanvasSurface(CanvasSurface *, int widthTiles, int heightTiles);
 extern "C" int GetUtf8SequenceLength(const char *);
-extern "C" void strncpy(char *, const char *, int);
 extern "C" u32 NNS_G2dFontFindGlyphIndex(Font *font, int c);
 extern "C" u8 *NNS_G2dFontGetCharWidthsFromIndex(Font *font, u32 c);
-extern "C" u8 *OperatorNew(u32 size); /* callee ignores r1; the comparator sees its conditional mov as a read */
-extern "C" u8 *ConstructSpriteB(u8 *);
 extern "C" void NNS_G2dCharCanvasInitForOBJ1D(SceneCharCanvas *, u8 *characters, int widthTiles, int heightTiles, int colorMode);
 extern "C" void *MemClear(void *, u32);
 extern "C" void NNSi_G2dTextCanvasDrawText(SceneTextCanvas *, int x, int y, int color, int flags, char *text, TextDirection);
-extern "C" void AddDisplayChild(u8 *message, u8 *child);
-extern "C" int GetSpriteTileNumber(u8 *image);
 extern "C" void CpuCopyCanvasToVram(CanvasSurface *, int target, int offset);
-extern "C" int NNSi_G2dFontGetTextWidth(Font *font, u32 hSpace, char *s);
 extern "C" u8 *GetDisplayChild(u8 *message, u32 i);
-extern "C" void DestructImageBuffer(CanvasSurface *);
 
 /* The stack frame of the retail code, in its order. */
 struct TextFrame { TextDirection direction; u8 pad46[2]; SceneTextCanvas text; SceneCharCanvas canvas; };

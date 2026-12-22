@@ -1,4 +1,5 @@
 #include "wwdiy/diy_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 /* The scene's control (base.control); its virtual slot 3 updates it with
  * the frame time. */
@@ -8,10 +9,6 @@ struct View {
   virtual void f2();
   virtual void update(int);
 };
-extern "C" {
-void SetControlVisibility(void *, int);
-int InterpolateQuadraticOut(int, int, int, int, int);
-}
 
 /* The screen's per-frame update (Thunk_UpdateDiyData): while a page
  * slides, moves the medals' background (main BG0) and the medal list one

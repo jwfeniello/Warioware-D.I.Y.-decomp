@@ -1,7 +1,7 @@
 
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-int GetPaletteIndexForTarget(int flags);
 int SetTilemapFormatAndSize(BgLayer *, int, int);
 void QueueCanvasToVram(CanvasSurface *, int, int), FillTilemapRange(BgLayer *, int),
     CopyTilemapCellRange(BgLayer *, int, void *, int, int), StartPlayIntro(MicrogamePlay *);

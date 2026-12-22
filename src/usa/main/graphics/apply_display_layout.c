@@ -1,6 +1,6 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetMotionOffset(DisplayObject *object, short x, short y);
 
 /* CDisplayObject's APPLY_LAYOUT (vtable slot 14): takes position, touch
  * size and five callbacks from a layout record, with `receiver` as the

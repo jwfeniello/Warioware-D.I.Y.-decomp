@@ -1,17 +1,17 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-extern int gShopBooth, gShopEntryMode;
-void HideShopControls(ShopScene *), SetEntryAnimation(MenuSprite *, int, int),
-    ResetShopSpriteMotion(ShopScene *, MenuSprite *), ShowShopMessageText(ShopScene *, int),
-    SetControlVisibility(void *, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
-    MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int), SetMotionHop(u8 *, int);
+void HideShopControls(ShopScene *),
+    ResetShopSpriteMotion(ShopScene *, MenuSprite *),
+    ShowShopMessageText(ShopScene *, int);
 }
-extern "C" void SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord),
-    SetMotionReverse(MenuSprite *, int);
+extern "C" void SetExitButtonEnabled(ShopScene *, int, MemberCallbackRecord);
 
 /* Selects option `choice` of the home view, one per booth (homeSprites[5]-[8]):
  * sets gShopBooth to it, shows its description (message 0x50000 + booth,

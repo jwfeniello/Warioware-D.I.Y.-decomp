@@ -1,10 +1,10 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
 extern Callback gNoCallback;
 void HideNote(CenterScene *), HideFooterButtons(CenterScene *),
-    SetFooterButton(CenterScene *, int button, int enabled, int atOnce),
     SetPage(CenterScene *, Callback page, int first),
     StartCenterFadeIn(CenterScene *, Callback done);
 }

@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
-void MpAssertFailed(int line);
 /* AIDs of the connected peers; without includeSelf, not the local AID */
 unsigned GetMpPeerMask(MpSRMgr *, int includeSelf);
 void SetMpHandleRegistered(MpRecvHandle *, int registered);

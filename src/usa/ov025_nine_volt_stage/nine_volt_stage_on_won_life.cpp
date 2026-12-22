@@ -1,13 +1,13 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 void SetControlVisibility(StageSprite *sprite, int visible);
-int _s32_div_f(int, int);
 void ClearMotion(WidgetMotion *motion);
 void PushShownMotionKeyframe(WidgetMotion *motion, unsigned short time, int animation, int x, int y,
                              int curve);
 void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
-int GetPaletteIndexForTarget(int target);
 void ShowNineVoltStreet(NineVoltStage *stage);
 void SetSpriteAnimationIfChanged(SpriteImage *image, int animation);
 }

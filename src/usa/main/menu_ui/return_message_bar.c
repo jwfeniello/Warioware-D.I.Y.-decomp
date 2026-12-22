@@ -1,10 +1,8 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned short u16;
 typedef short s16;
 
-extern void PushShownMotionKeyframe(void *, int, int, int, int, int);
-extern void ClearMotion(void *);
-extern void MoveMotionIntoPosition(void *);
 
 /* Moves the message bar's widget from its y back to MENU_BAR_REST_Y over
  * (32 - y) / 2 frames, and runs UpdateMessageBar when it arrives

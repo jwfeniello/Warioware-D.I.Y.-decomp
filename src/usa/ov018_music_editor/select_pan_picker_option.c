@@ -3,10 +3,10 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect();
-void MoveDisplayObjectTo();
-void ShowTimedButtonHint();
 void SetSongTrackPan();
 
 /* Pan picker option handler: when `option` holds a pan other than the one

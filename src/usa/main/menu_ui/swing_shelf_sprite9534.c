@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;
@@ -6,11 +7,6 @@ typedef unsigned char u8;
 
 extern SceneCallback gNoCallback;
 u16 GetShelfSlotEntry(struct SaveRecord *record, s32 kind, s32 slot);
-/* Adds a keyframe at `time` to a motion: position (x, y), curve `mode`. */
-void PushShownMotionKeyframe(u8 *motion, u8 time, s32 a, s32 x, s32 y, s32 mode);
-void ClearMotion(u8 *motion);
-void SetControlVisibility(void *control, s32 visible);
-void MoveMotionIntoPosition(MenuSprite *sprite);
 
 /* Shelf handler 3: sets sprite9534 swinging (x 0, -2, 0 at frames 0, 16
  * and 32, looping), clears its done callback and shows the extra slot's button if

@@ -1,16 +1,17 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsMenuObject; /* object chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-void ResetKeyboardResult(GraphicsTextEditor *), SetKeyboardText(GraphicsTextEditor *, u8 *),
-    SetMotionReverse(GraphicsWidget *, int),
-    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    StartMotionDelay(void *, int), PlayMotionWithCallback(void *, int, MemberCallbackRecord),
+void ResetKeyboardResult(GraphicsTextEditor *),
+    SetKeyboardText(GraphicsTextEditor *, u8 *),
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     SlideObjectNameLabel(GraphicsObjectMenu *, int);
 /* Returns the object's name (and terminates it). */
 u8 *GetObjectName(u8 *, int);

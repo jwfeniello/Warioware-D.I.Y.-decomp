@@ -1,18 +1,18 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 typedef unsigned int u32;
 typedef unsigned short u16;
 
 #define PALETTE_BUFFERS 7                  /* gPalettes and the three buffers after it */
 #define BG_LAYERS 8                        /* BG0-BG3 of both engines */
 
-extern int gCanvasSurfaceVtable;                /* vtable of CanvasSurface */
 extern int gTilemapVtable;                /* vtable of Tilemap */
 
 u32 *LoadFile(const char *path, int flags);
 u32 *AllocWithFlags(unsigned int size, int flags);
 void FreeHeapLocked(void *block);
 void OperatorDelete_02002878(void *object);
-void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)(void *));
 void DestructPalette(void *palette);
 void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
 void MI_UncompressLZ8(const void *source, void *destination);

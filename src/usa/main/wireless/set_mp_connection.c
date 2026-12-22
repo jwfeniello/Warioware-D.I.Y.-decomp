@@ -1,9 +1,9 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned int u32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-void MpAssertFailed();
 
 /* Records that `aid` connected (`connected` set) or disconnected, raising
  * the matching event flag. On connection also stores the AID, the 24

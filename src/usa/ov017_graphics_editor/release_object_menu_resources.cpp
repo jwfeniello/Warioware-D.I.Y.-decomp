@@ -1,10 +1,10 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
-extern u8 gMessageBank[];
-extern "C" void ReleaseImageBuffer(GraphicsSurface *);
-extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTilemapCells(GraphicsImageC *);
 extern "C" void FreeMessageBank(u8 *, s32);
 extern "C" void DestroySceneWidgetResources(void);

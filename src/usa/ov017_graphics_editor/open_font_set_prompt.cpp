@@ -1,19 +1,15 @@
 
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
  * hence the casts at their calls. */
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* the empty callback */
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void PrepareEditorPrompt(GraphicsEditor *), SetControlVisibility(GraphicsWidget *, int),
-    ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int),
-    PlaceDisplayObject(GraphicsWidget *, short, short),
-    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
-                    int, int, int, int, int, int),
-    ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
+void PrepareEditorPrompt(GraphicsEditor *), ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int), SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+                    int, int, int, int, int, int), ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord);
 }
 /* Entry index of the callback table at 02202600, with the this adjustment

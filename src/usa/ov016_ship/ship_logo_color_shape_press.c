@@ -1,12 +1,12 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* ShowButtonStateAndPlaySound (0x02037bd4) sets the sprite's animation
  * (set, index) and plays the animation's sound plus the last argument. */
-void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, int set, int animation, int soundOffset);
 void SelectShipColor(ShipScreen *, int);
 void SelectShipShape(ShipScreen *, int);
 void SelectShipLogoColor(ShipScreen *, int);
-int GetDisplayObjectY(void *);
 
 /* Press handler of a logo colour (the colour row on the logo page): selects
  * colour `button->id` unless it is already selected, and shows the button

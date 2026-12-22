@@ -1,8 +1,5 @@
 #include "wwdiy/company.h"
-extern "C" {
-extern unsigned char gCompanyLesson;
-extern short gCompanyJobTop, gCompanyStepTop;
-}
+#include "wwdiy/decls/main_data.h"
 
 /* The top row of the scrolling list in `room`: the job list's
  * (gCompanyJobTop) or, for the steps, gCompanyStepTop made relative to

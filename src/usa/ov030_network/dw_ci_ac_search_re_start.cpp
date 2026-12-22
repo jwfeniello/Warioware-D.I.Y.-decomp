@@ -1,9 +1,9 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_data.h"
 
 extern "C" u64 OS_GetTick();
 extern "C" void SearchChannelAsync(void *bssid, void *ssid, int channel, int options);
 extern "C" AcSearchWork *DWCi_AC_GetMemPtr(int);
-extern "C" u8 gAnyBssid[], gAnySsid[];
 
 /* Goes on with one of the three searches after a connection that failed. */
 extern "C" void DWCi_AC_SearchReStart(int phase) {

@@ -1,5 +1,5 @@
 #include "wwdiy/center.h"
-void ParseDateText();
+#include "wwdiy/decls/ov005_center_transfer.h"
 void ShowWfcMenuAfterCrate();
 void ReturnToCrateOwnerPage();
 void IsWithinLastWeek();

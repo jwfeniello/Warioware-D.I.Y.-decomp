@@ -1,12 +1,8 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern PMWork PMi_Work;
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
 extern BOOL PMi_Lock(void);
-extern void PMi_SendPxiData(u32 data);
-extern void PMi_DummyCallback(u32 result, void *arg);
-extern void SVC_WaitByLoop(u32 count);
 
 #define PM_RESULT_PENDING (-0x10000)
 #define PM_RETRY_WAIT 0xA3A47

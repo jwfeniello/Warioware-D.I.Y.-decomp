@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 *MAKER_GAME_SYMBOL;
-extern int gMakerArtItem;
 int GetFreeObjectTileCount(u8 *game), CountObjectArtBlocks(u8 *game, int object);
-void CopyTilemap(void *layer, int x, int y, MakerTilemap *tiles),
-    DrawNumber(void *layer, int x, int y, int value, int digits, int palette);
+void DrawNumber(void *layer, int x, int y, int value, int digits, int palette);
 }
 
 /* Draws the count window of the object gMakerArtItem - 1: the free art

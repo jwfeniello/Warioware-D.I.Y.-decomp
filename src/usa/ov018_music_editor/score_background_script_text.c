@@ -1,13 +1,13 @@
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
  CopyTilemapCells();
  JumpObjectMotionToEnd();
  SetControlVisibility();
  NNS_SndPlayerSetTrackPan();
 extern s32 gBgLayers;
-extern s32 gMusicEditTrack; /* 0-3 melodic, 4 rhythm */
 
 /* Copies the upper score background into VRAM: images[3] for a melodic
  * track, images[4] for the rhythm track. */

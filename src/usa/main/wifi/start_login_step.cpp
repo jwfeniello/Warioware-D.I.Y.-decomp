@@ -1,9 +1,9 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 extern "C" {
 /* 0x020c0b28: the callback record holding UpdateConnectionStages. */
 extern TransferCallback gLoginStep;
-void TransferAssertFailed(int);
 void SetLevelStep(TransferWorker *, TransferCallback);
 }
 

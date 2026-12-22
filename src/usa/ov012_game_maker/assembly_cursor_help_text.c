@@ -1,12 +1,11 @@
 typedef int s32;
 typedef short s16;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
 
 s32 SetControlVisibility();
 s32 PlaceDisplayObjectAt();
 s32 MoveDisplayObjectToObject();
-s32 SetEntryAnimation();
-s32 RestartHelpText();
 extern s32 gMessageBank;
 extern s32 gMakerInfoItem;
 extern s32 gMakerAssemblyItem;

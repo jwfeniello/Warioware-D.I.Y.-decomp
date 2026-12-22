@@ -1,9 +1,9 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
 
 extern SceneCallback gMakerCallbacks[];
-void StartDisplayFade(void *control, s32 direction, s32 frames, s32, s32);
 
 /* Second button of "Import the background from <game>?": fades the screen
  * out, then MAKER_CB_PICK_OTHER_SOURCE opens scene 4 again to choose

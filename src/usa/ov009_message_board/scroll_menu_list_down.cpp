@@ -1,8 +1,8 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gBoardHandlers[];
-void PlaySoundEffect(unsigned char *, int);
-void ShowButtonStateAndPlaySound(MessageBoard *, MenuSprite *, int, int, int);
 }
 
 /* The down arrow is touched (BOARD_HANDLER_DOWN): presses the button, sets

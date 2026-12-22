@@ -1,8 +1,8 @@
 typedef int s32;
 #include "wwdiy/job_editor.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility(void *control, s32 visible);
 extern SaveManagerHigh gSaveManagerHigh;
 extern s32 gJobSelectedPart;
 extern s32 gJobEditorTab;

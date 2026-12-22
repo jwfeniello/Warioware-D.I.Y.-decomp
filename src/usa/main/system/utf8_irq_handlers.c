@@ -2,7 +2,7 @@ typedef unsigned char u8;
 
 void ClearGameAppFrameReady();
 extern int target_027e0000;            /* the start of DTCM */
-extern void *gGameApp;          /* the application object (GameApp) */
+#include "wwdiy/decls/main_data.h"
 
 /* The interrupts that have happened, for the system's wait functions. */
 #define IRQ_CHECK_FLAGS (*(int *)((u8 *)&target_027e0000 + 0x3FF8))

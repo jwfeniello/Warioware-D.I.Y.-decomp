@@ -1,15 +1,16 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gNoCallback;
-extern u8 gMessageBank[];
 extern u8 gSaveManagerHigh[];
-int GetMessageString(u8 *, int);
-void LoadMakerNameEntryBackgrounds(MakerMatic *), SetControlVisibility(void *, int),
-    JumpObjectMotionToForwardEnd(void *), SetMotionReverse(void *, int), ResetKeyboardResult(Keyboard *),
-    SetKeyboardPage(Keyboard *, int), SetKeyboardOriginalText(Keyboard *, u8 *),
-    ShowKeyboardRandomButton(Keyboard *, int), PickRandomMessageFromBank29(), PickRandomMessageFromBank30(),
-    PickRandomComicTitle(), DrawPromptTextLayer(MakerMatic *, CanvasSurface *, int);
+void LoadMakerNameEntryBackgrounds(MakerMatic *),
+    ResetKeyboardResult(Keyboard *), SetKeyboardPage(Keyboard *, int),
+    SetKeyboardOriginalText(Keyboard *, u8 *),
+    ShowKeyboardRandomButton(Keyboard *, int), PickRandomMessageFromBank29(),
+    PickRandomMessageFromBank30(), PickRandomComicTitle(),
+    DrawPromptTextLayer(MakerMatic *, CanvasSurface *, int);
 }
 #define HIGH_WRITE_RECORD 0xb2c   /* SaveManagerHigh.writeRecord (wwdiy/save.h) */
 /* The creation's title (RecordFile.title of wwdiy/record_player.h): 24

@@ -1,5 +1,7 @@
 #include "generated/text_direction.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 gFont[];
 Direction NNSi_G2dGetTextDirection(void *);
@@ -27,12 +29,10 @@ struct MessageScene {
   int x, y;                       /* 0x23DC the pen position in pixels */
   u8 color;                       /* 0x23E4 set by colour tags */
 };
-extern "C" void HandleHelpTextColorTag(unsigned short, TagState *),
-    QueueCanvasToVram(CanvasSurface *, int, int);
+extern "C" void HandleHelpTextColorTag(unsigned short, TagState *);
 extern "C" void NNSi_G2dTextCanvasDrawTaggedText(TextCanvas *, int, int, int, const char *,
                                 void (*)(unsigned short, TagState *), void *,
                                 Direction);
-extern "C" int MeasureTextLine(void *, int, const char *, int);
 
 #define MESSAGE_TAG_START 0x1A         /* starts a tag (NNS text tags) */
 #define MESSAGE_LINE_HEIGHT 11

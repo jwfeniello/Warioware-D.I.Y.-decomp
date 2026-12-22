@@ -1,13 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern int gGraphicsMenuObject; /* object chosen on the object screen */
 extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
-int IsObjectSlotUsed(u8 *, int);
 /* Returns the object's name (and terminates it). */
 u8 *GetObjectName(u8 *, int);
-void DrawSpriteText_020375f0(GraphicsWidget *, u8 *), SetControlVisibility(GraphicsWidget *, int);
+void DrawSpriteText_020375f0(GraphicsWidget *, u8 *);
 }
 
 /* Shows the chosen object's name in slideWidgets[2] (and shows [1]

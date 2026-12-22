@@ -1,9 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern MusicSong *gMusicSong;
-void SetArrangementMode(ArrangementScene *, int), SelectArrangementSlot(ArrangementScene *, int, int),
-    MoveArrangementPlaybackToSlot(ArrangementScene *, int), InitTempoTiming(MusicTiming *, int);
+void SetArrangementMode(ArrangementScene *, int),
+    SelectArrangementSlot(ArrangementScene *, int, int),
+    MoveArrangementPlaybackToSlot(ArrangementScene *, int);
 int IsPatternInUse(MusicSong *, int);
 }
 

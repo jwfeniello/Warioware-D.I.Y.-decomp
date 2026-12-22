@@ -1,10 +1,11 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern int vtable_IMenuBase_020c1998;                /* IMenuBase's vtables: the scene, */
-extern int vtable_IMenuBase_020c19f8;                /* its control */
 extern int vtable_IMenuBase_020c1a68;                /* and its Task (virtual base) */
 extern int target_020c1628;                /* the vtables of its base class */
-extern int DestructImageBuffer();
 extern int DestructCompositeInPlace();  /* a base class's destructor */
 extern int DestructSoundPlayer();
 extern int DestructTilemap();
@@ -13,7 +14,6 @@ extern int DestructDisplayContainerBase();
 extern int DestructSprite();      /* CSprite's destructor */
 extern int DestructDisplayContainer();
 extern int DestroySceneWidgetResources();
-extern int DestructMessageWindow();
 extern int DestructTutorialBalloon();
 
 /* The members of widgets[i] that need destroying: its motion and its sound

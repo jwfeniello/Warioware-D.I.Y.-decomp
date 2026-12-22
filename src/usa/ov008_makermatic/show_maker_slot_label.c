@@ -1,6 +1,6 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetSpriteAnimationIndex(void *image, short animation);
 
 /* Shows the slot label once the label sprite has slid in
  * (MAKERMATIC_CB_SHOW_LABEL): its animation becomes the label's and the

@@ -1,5 +1,6 @@
 #include "wwdiy/makermatic.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/ov008_makermatic.h"
 
 /* The constructors are declared without prototypes: with prototypes the
  * calls of ConstructMakerMaticScene compile with other instruction scheduling. */
@@ -52,7 +53,6 @@ extern unsigned char target_021e5710[];
 extern unsigned char vtable_CStudio_021e5978[];
 extern unsigned char vtable_CStudio[];
 extern unsigned char vtable_CStudio_021e5a48[];
-extern char str_Menu_Studio[];  /* "Menu/Studio" */
 extern char str_StudioG0_NSCR_021e64e4[];  /* "StudioG0.NSCR" */
 extern char str_StudioR0_NSCR_021e64f4[];  /* "StudioR0.NSCR" */
 extern char str_StudioM_NSCR_021e6504[];  /* "StudioM.NSCR" */

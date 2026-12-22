@@ -1,10 +1,10 @@
 #include "generated/member_callback.h"
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-void ShowButtonStateAndPlaySound(void *, void *, int, int, int),
-    SetEntryAnimation(void *, int, int), InitTempoTiming(MusicTiming *, int),
-    SlideRecordDjDiscLabel(RecordDj *, int), HighlightRecordDjPattern(RecordDj *),
-    StopRecordDjVoices(RecordDj *);
+void SlideRecordDjDiscLabel(RecordDj *, int),
+    HighlightRecordDjPattern(RecordDj *), StopRecordDjVoices(RecordDj *);
 }
 
 /* Reads an int member through a byte offset from the scene. */

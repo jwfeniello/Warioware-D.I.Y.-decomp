@@ -1,10 +1,10 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern int gCenterListVtable;       /* vtable of CCenter::MyDisplayObjectContainer */
 extern const MpHandleVtable gMpSimpleSendHandleVtable;   /* vtable of CMpSimpleSendHandle */
 extern const MpHandleVtable gMpSimpleRecvHandleVtable;   /* vtable of CMpSimpleRecvHandle */
-void ConstructDisplayContainer(MenuList *list);
-void DestructDisplayContainerBase(MenuList *list);
 void ConstructMpSendHandle(MpSimpleSendHandle *handle);
 void ConstructMpRecvHandle(MpSimpleRecvHandle *handle);
 void DestructMpSRHandleBase(void *handle);

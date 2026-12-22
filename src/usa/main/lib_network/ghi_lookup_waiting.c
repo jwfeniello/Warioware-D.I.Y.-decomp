@@ -1,5 +1,6 @@
 /* GameSpy ghttp: the type of a post, and two states of a request. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 #define NULL 0
 
@@ -11,7 +12,6 @@ extern char str_application_x_www_form_urlencoded[];
 
 void ghiCallProgressCallback(GHIConnection *connection, const char *data, int length);
 int GOAGetLastError(int socket);
-int GSISocketSelect(int socket, int *canRead, int *canWrite, int *hasError);
 int gsiGetResolvedIP(GSResolveHandle *handle);
 
 /* Text of a request's Content-Type header. */

@@ -1,8 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
-extern "C" {
-void SetControlVisibility(EditorControl *, int), SetEntryAnimation(EditorControl *, int, int);
-}
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* artPlaybackButtons[SPEED_BUTTONS + i] are probably the five art speed
  * buttons; artPlaybackButtons[9] and controlsFF00[10] change with them. */

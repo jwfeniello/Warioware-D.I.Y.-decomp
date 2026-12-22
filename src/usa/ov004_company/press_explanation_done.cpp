@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 gSound[];   /* probably the menu music player */
 extern SceneCallback gCompanyCallbacks[];
-void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
-void StopMusic(u8 *, int);
-void StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
 /* fade.engines as constructed; the page turns lower it (0x20). */

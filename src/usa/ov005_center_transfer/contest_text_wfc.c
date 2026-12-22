@@ -1,7 +1,7 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
  RequestSceneMode();
  ReadContestText();
-extern int gCenterEntry;
 #define SCENE_MODE_WFC_SETTINGS 8
 
 /* ReadContestText as a step. */

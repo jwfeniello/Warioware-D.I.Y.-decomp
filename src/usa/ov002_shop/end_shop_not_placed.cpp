@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 /* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. The
@@ -11,7 +12,7 @@ extern u8 gSaveManager[], gSaveWorkBuffer[], gShipShowIntro;
 struct KeyInput { u8 pad[0x78]; u8 flag78; };
 extern KeyInput gKeyInput;
 extern int gEditLock, gShopKind, gShipKind, gShipPlaced;
-void FinishCreationLoad(u8 *, u8 *), ReturnToPreviousScene(void *);
+void FinishCreationLoad(u8 *, u8 *);
 }
 
 /* Done callback of the fade after leaving without placing the item (step

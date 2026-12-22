@@ -1,15 +1,15 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 
 extern "C" {
 void SeedMicrogameRandomState(RandomState *random, u32 seed);
 void ResetMicrogameObjectState(MicrogameObject *object);
-void FreeHeapLocked(void *block);
 int GetGraphicsTileBase(int target);
 void MIi_CpuCopyFast(int source, int dest, int size);
-void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)(MicrogameObject *));
 void target_01ff90e0(MicrogameObject *object);   /* DestructMicrogameObject, below */
-extern void *gCanvasSurfaceVtable[];                  /* the vtable of the canvas surfaces */
 
 /* Constructor of the random generator of a microgame: seeded, with no fixed
  * sequence. */

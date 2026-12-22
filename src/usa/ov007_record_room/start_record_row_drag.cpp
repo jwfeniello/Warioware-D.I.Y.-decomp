@@ -4,15 +4,13 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-u16 *GetTouchPosition(u8 *);
-void PlaySoundEffect(void *, s32);
-s32 GetSpriteTileNumber(void *);
 void NNS_G2dCharCanvasInitForOBJ1D(u8 *, u32, s32, s32, s32);
 void NNS_G2dTextCanvasInit(u8 *, u8 *, u8 *, s32, s32);
 void DrawOrientedText(u8 *, s32, s32, s32, s32, char *);
-void SetControlVisibility(void *, s32);
 extern u8 gTouchInput[];
 extern u8 gFont[];
 extern SceneCallback gRecordPlayerCallbacks[];

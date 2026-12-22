@@ -1,17 +1,19 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov008_makermatic.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 gSaveManager[];
-extern char str_Menu_Studio[];  /* "Menu/Studio" */
 /* Per kind, the slot screen's backgrounds: main BG0 (StudioG/R/M...) and
  * sub BG0. */
 extern char *OpenMakerSlotScreen_data_021e5700[], *OpenMakerSlotScreen_data_021e56dc[];
 extern SceneCallback gNoCallback;
-void LoadWholeCreation(u8 *, u8 *, int, int, int), AdoptMakerSlotCreations(MakerMatic *),
-    SetRomDirectory(char *), LoadScreenTilemap(BgLayer *, char *, int, int),
-    SetControlVisibility(void *, int), StartDisplayFade(SceneFade *, int, int, int, int),
-    PlaySoundIfEnabled(u8 *, int), StartMotionDelay(SceneList *, int);
-int IsSaveFlag2Clear();
+void AdoptMakerSlotCreations(MakerMatic *), SetRomDirectory(char *),
+    LoadScreenTilemap(BgLayer *, char *, int, int);
 }
 #define MAKERMATIC_SOUND_SLOTS_OPEN 200    /* PlaySoundIfEnabled on sounds[0] */
 #define MAKERMATIC_SLOTS_OPEN_FRAMES 60

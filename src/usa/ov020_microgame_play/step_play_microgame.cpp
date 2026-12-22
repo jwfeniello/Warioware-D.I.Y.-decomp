@@ -1,11 +1,10 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 int IsMicrogameCountdown3Due(MicrogameRuntime *), IsMicrogameCountdown2Due(MicrogameRuntime *),
     IsMicrogameCountdown1Due(MicrogameRuntime *), IsMicrogameTimeUp(MicrogameRuntime *);
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, int),
-    PlaySoundEffect(void *, int), UpdateSpriteImageMatrix(void *),
-    UpdateMicrogameInputAndSimulation(MicrogameRuntime *), PlaySoundIfEnabled(void *, int),
-    SetPlayMusicTempo(MicrogamePlay *);
+void UpdateMicrogameInputAndSimulation(MicrogameRuntime *), SetPlayMusicTempo(MicrogamePlay *);
 }
 
 /* Music cues of the PLAY_SET_MUSIC_CUES set: games cycle through 13 cues of

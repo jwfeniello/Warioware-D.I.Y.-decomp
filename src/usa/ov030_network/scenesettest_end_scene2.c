@@ -1,8 +1,8 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
-int DWC_AC_Destroy(void);
 const void *DWCi_BACKUPlGetWifi(void);                     /* the Wi-Fi ID of the console */
-void MI_CpuCopy8(const void *source, void *target, u32 size);
 
 /* Once the connection is closed: notes the console's Wi-Fi ID in both
  * places, and tells the result. */

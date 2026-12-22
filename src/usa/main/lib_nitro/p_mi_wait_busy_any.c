@@ -1,9 +1,7 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern PMWork PMi_Work;
-extern u32 OS_GetCpsrIrq(void);
-extern int OS_GetProcMode(void);
-extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
 #define REG_IME REG16(0x04000208)
 #define CPSR_IRQ_DISABLED 0x80

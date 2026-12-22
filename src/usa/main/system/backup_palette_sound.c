@@ -1,10 +1,10 @@
 #include "wwdiy/scene.h"
 #include "wwdiy/system_small.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void BeginBackupRequest(BackupDevice *device);
 void OS_CreateThread(void *thread, void (*entry)(), void *argument, void *stackTop, int stackSize,
                      int priority);
-void OS_WakeupThreadDirect(void *thread);
 void AllocPalette(PaletteBuffer *palette, int colors);
 void FreePalette(PaletteBuffer *palette);
 void FillPaletteBuffer(PaletteBuffer *palette, int color);
@@ -13,7 +13,6 @@ void StopStreamEffect(SoundSystem *sound);
 void NNS_SndStopSoundAll(void);
 void NNS_SndCaptureStopOutputEffect(void);
 void NNS_SndHeapDestroy(void *heap);       /* probably NNS_SndHeapDestroy */
-void NNS_SndHeapClear(void *heap);
 extern void RunBackupWrite();
 extern void RunBackupRead();
 extern void RunBackupClear();

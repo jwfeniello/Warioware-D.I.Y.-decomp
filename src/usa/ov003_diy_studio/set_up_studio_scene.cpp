@@ -1,42 +1,26 @@
 #include "wwdiy/diy_studio.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef signed short s16;
 typedef unsigned int u32;
 
 extern "C" {
 void ShutdownStudioScene(DiyStudio *studio);
 void InitializeScenePromptControls(DiyStudio *studio);
-void LoadMessageBank(u8 *bank, int index);
 void ResetScreenSettings(ScreenSettings *screens);
 void ApplyDisplaySettings(ScreenSettings *screens);
 void SetRomDirectory(u8 *resources);
 int GetPaletteIndexForTarget(int target);
 void LoadPaletteFile(PaletteBuffer *palette, u8 *file, int v);
-void LoadCharacterGraphicsFile(int target, u8 *file, int b, int c);
-void LoadObjCharFile(int target, u8 *file, int b, int c);
-void ResetBackgroundLayers(BgLayer *layers);
-void ClearAllBgLayers(BgLayer *layers);
 void LoadScreenTilemap(BgLayer *layer, u8 *file, int a, int b);
-void FillTilemapRange(BgLayer *layer, int v);
 void FreeHeapLocked(void *block);
-void *LoadCellBankFile(int *palette, u8 *file, int v);
-void *LoadAnimationBankFile(int *characters, u8 *file, int v);
-void AttachSpriteWidgetToVector(SceneList *list, SceneSprite *sprites, u8 *layout, int count,
-                                u8 *receiver, u32 palette, u32 characters, int z);
-void StartWidgetHop(SceneSprite *sprite);
-void SetControlVisibility(void *control, int visible);
-void AddDisplayChild(SceneList *parent, void *child);
-void HideMask(MenuMask *window);
-void StartDisplayFade(SceneFade *fade, int mode, int frames, int c, int d);
-void LoadMessageWindowThunk(u8 *window);
-void OpenMessageWindow(u8 *window, int v);
-void SetEntryAnimation(SceneSprite *sprite, int a, int b);
 void OpenLessonFirstMessage(DiyStudio *studio);
 void ShowStudioOptionMessage(DiyStudio *studio);
 void WriteSaveAndWait(SaveManager *save);
 int GetLatestDate(void);
 void GetDateTimeFields(int day, u32 *year, u32 *month, u32 *mday, u32 *wday);
-void SetSpriteAnimationIndex(u8 *image, s16 animation);
 void LoadScreenSoundGroup(u8 *sound, int v);
 void PlayMusicOnce(u8 *sound, int v);
 

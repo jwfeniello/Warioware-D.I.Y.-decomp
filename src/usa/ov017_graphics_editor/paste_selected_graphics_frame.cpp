@@ -1,17 +1,22 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern int gGraphicsEditAnimation, gGraphicsEditFrame, gGraphicsEditObject; /* animation, frame, object being edited */
+extern int gGraphicsEditAnimation, gGraphicsEditObject; /* animation, frame, object being edited */
 extern MemberCallbackRecord gPaintScreenCallbacks[];
 u8 *GetObjectFrameTiles_02031498(u8 *, int, int, int);
 int GetCanvasClearColor(GraphicsEditor *); /* the blank colour of the canvas */
-void PlaySoundEffect(GraphicsSound *, int), ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
-    StartDisplayFade(void *, int, int, int, int), CommitCanvasRectFill(GraphicsEditor *),
-    SaveCanvasUndoSnapshot(GraphicsEditor *), WritePackedTileRegion(GraphicsCanvas *, u8 *),
-    CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *), FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int),
+void ShowButtonStateAndPlaySound(GraphicsEditor *, GraphicsWidget *, int, int, int),
+    CommitCanvasRectFill(GraphicsEditor *),
+    SaveCanvasUndoSnapshot(GraphicsEditor *),
+    WritePackedTileRegion(GraphicsCanvas *, u8 *),
+    CopyCanvasLayerBuffer(GraphicsCanvas *, GraphicsCanvas *),
+    FillCanvasRectangle(GraphicsCanvas *, int, int, int, int, int),
     UpdateUndoButton(GraphicsEditor *);
 }
 

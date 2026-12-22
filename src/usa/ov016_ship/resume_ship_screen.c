@@ -1,11 +1,10 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
 
-void StartDisplayFade(SceneFade *, int, int, int, int);
 void ReturnToCreationEditor(ShipScreen *, int);
 void EnterShipScreenState(ShipScreen *, unsigned char);
 extern SceneCallback gNoCallback;
-extern int gEditLock;
-extern int gShipPlaced;
 void SetUpShipScreen(ShipScreen *);
 void LoadShipSettings();
 

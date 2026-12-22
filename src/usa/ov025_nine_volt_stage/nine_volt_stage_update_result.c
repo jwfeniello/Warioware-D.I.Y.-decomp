@@ -1,6 +1,6 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void LoadCharacterGraphicsMemory(int target, const void *chars, int, int);
 void CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 
 /* updateResult (slot 57): the zoom of NineVoltStage_UpdateCommand backwards,

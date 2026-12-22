@@ -4,18 +4,16 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern s16 GetArrangementBarY(ArrangementScene *, s32);
 extern s32 IsPatternInUse(MusicSong *, s32);
 extern s32 HasBlankPatternSlot(ArrangementScene *);
-extern s32 gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
-extern s32 gArrangementSelectedSlot; /* selected slot */
 extern MusicSong *gMusicSong;
 extern u8 gSongSettingsLayout[]; /* layout records of songSettings */
-extern s16 gArrangementLayoutX[]; /* x of the arrangement layout records */
-extern void SetControlVisibility(void *, s32);
-extern void MoveDisplayObjectTo(void *, s16, s32, u16, int);
-extern void SetEntryAnimation(void *, s32, s32);
 extern void RefreshArrangementBarControls_021f3af0(ArrangementScene *);
 extern void RefreshArrangementStripPositions(ArrangementScene *);
 extern void MoveArrangementPlaybackToSlot(ArrangementScene *, u32);

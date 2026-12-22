@@ -1,11 +1,10 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/ashley_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 
-int SetSpriteAnimationIndex();
-int SetControlVisibility();
 void ShowAshleyFigureStep();
 void ShowAshleySceneryStep();
-int NextMicrogameRandomValue();
 /* The runtime's unsigned division, declared to return both its results:
  * the quotient in the low word, the remainder in the high one. */
 extern unsigned long long target_020b4174_pair();

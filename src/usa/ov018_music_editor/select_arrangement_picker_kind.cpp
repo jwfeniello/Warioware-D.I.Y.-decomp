@@ -1,9 +1,7 @@
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern "C" {
-void MoveDisplayObjectTo(MusicWidget *, int x, int y, int, int);
-void PlaySoundEffect(MusicSound *, int);
-}
 
 #define FIRST_KIND_OPTION 6  /* trackPicker[6 + kind] chooses instrument, volume or pan */
 #define SOUND_SELECT 14

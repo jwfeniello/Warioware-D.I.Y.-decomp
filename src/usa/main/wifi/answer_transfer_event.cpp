@@ -1,9 +1,9 @@
 typedef unsigned char u8; typedef unsigned int u32;
 #include "wwdiy/transfer_worker.h"
-extern "C" void TransferAssertFailed(int);
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wifi.h"
 extern "C" void PushTransferEvent(TransferWorker *, int, int);
 extern "C" void PopTransferEvent(TransferWorker *, int);
-extern "C" void MI_CpuFill8(void *, int, u32);
 extern "C" void PrepareUserData(TransferWorker *);
 
 /* Steps the worker's link state machine (TransferWorker.linkState, 0-10)

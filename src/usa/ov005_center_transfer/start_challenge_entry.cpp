@@ -1,13 +1,13 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gNoCallback, gCenterSteps[], gCenterStepPackChallengeGame;
-extern u8 gMessageBank[];
-int GetMessageString(void *, int);
 int CanEnterChallenge(CenterScene *), GetLoadedTitle(CenterScene *, int kind);
 void *ShowCarriers(CenterScene *, int);
 void StartWifiStep(CenterScene *, SceneCallback request),
-    SetMessageArg(void *, int, int), ExpandTextMarkers(void *, int),
-    ShowWindowText(CenterScene *, int text, void *window, void *frame),
+    SetMessageArg(void *, int, int),
     ShowPromptPlain(CenterScene *, void *window, SceneCallback onOpen),
     ShowPromptSingleA(CenterScene *, SceneCallback, SceneCallback),
     StartDelivery(CenterScene *, int route, int, int);

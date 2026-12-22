@@ -3,11 +3,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void ClearMotion(void *);
-void SetMotionHop(void *, s32);
-void SetMotionOffset(void *, s16, s16);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
 #define KIND_BUTTON(scene, kind) (&(scene)->classSprites[COMPANY_CLASS_BUTTON + (kind)])
 

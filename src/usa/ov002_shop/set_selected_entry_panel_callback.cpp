@@ -1,12 +1,12 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gShopSteps[];
 extern MemberCallbackRecord gNoCallback;
-void SetControlVisibility(ShopCase *, int), SlideCaseOut(ShopCase *),
-    ShowStatPanel(ShopScene *, int);
+void SlideCaseOut(ShopCase *), ShowStatPanel(ShopScene *, int);
 }
 
 /* Starts the item panel's SlideCaseOut (called by

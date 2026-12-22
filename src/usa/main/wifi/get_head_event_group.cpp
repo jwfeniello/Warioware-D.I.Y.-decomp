@@ -1,4 +1,5 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 #define EVENT_CODE_COUNT 12
 /* 0x020b7a0c: the group of each kind-1 event code 1-12:
@@ -8,7 +9,6 @@ struct EventCodeGroups {
 };
 extern "C" {
 extern EventCodeGroups gTransferEventGroups;
-void TransferAssertFailed(int);
 }
 
 /* The group (0-2) of the event at the head of the event queue: kind 1 by

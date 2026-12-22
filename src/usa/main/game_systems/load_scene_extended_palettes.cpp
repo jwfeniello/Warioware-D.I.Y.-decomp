@@ -14,7 +14,7 @@ extern "C" void GXS_EndLoadBGExtPltt(void);
 extern "C" void GXS_BeginLoadOBJExtPltt(void);
 extern "C" void GXS_LoadOBJExtPltt(void *, u32, u32);
 extern "C" void GXS_EndLoadOBJExtPltt(void);
-extern "C" void DC_FlushRange(void *, u32);
+#include "wwdiy/decls/main_lib_nitro.h"
 
 // The struct and method names below are part of the link names of the
 // calls (C++ mangling), so they stay as generated.

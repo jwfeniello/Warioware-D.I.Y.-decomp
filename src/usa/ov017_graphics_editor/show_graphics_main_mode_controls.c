@@ -3,11 +3,10 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern s16 gGraphicsEditColor; /* colour, probably */
-void SetControlVisibility(void *, s32);
-void SetEntryAnimation(void *, s32, s32);
-void SelectRadioButton(void *, s16);
 void RefreshGraphicsCanvasControls(void *);
 
 /* Controls of the main tools: runs the common control refresh, then sets

@@ -1,4 +1,5 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 #define SCROLL_FRAMES 5            /* for one row; twice that for a page */
 #define ROW_HEIGHT 40
 enum { SCROLL_UP = 1, SCROLL_DOWN = 2 }; /* GetStoreScrollDirection */
@@ -6,8 +7,8 @@ extern "C" {
 extern CenterWork *gCenterWork;
 extern SceneCallback gCenterSteps[], gCenterStepLeaveStoreShelfOffline;
 int CanRunStep(CenterScene *), IsStoreListScrolling(CenterScene *),
-    abs(int), GetStoreScrollDirection(CenterScene *),
-    target_021f478c(CenterScene *, int draw, int), /* DrawStoreRows */
+    GetStoreScrollDirection(CenterScene *),
+    target_021f478c(CenterScene *, int draw, int),
     ShowWifiErrorWhenClosed(CenterScene *, SceneCallback offline, SceneCallback retry);
 void PlaceStoreScrollThumb(CenterScene *), DrawThemeFlagNumbers(CenterScene *),
     target_021f2db0(CenterScene *, int);           /* StepStoreDownload */

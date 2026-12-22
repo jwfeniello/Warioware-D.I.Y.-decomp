@@ -1,7 +1,7 @@
 /* GameSpy qr2: address checks of query senders. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-u32 current_time();
 
 #define IP_VERIFY_TIME 4000
 

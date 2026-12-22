@@ -1,7 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_system.h"
 struct Owner {};
-extern "C" void PlaySoundEffect(void *, int), ShowInstrumentGroup(void *, void *);
+extern "C" void ShowInstrumentGroup(void *, void *);
 typedef void (Owner::*GroupCallback)(void *);
 
 #define SOUND_GROUP_TAB 7

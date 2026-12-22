@@ -1,8 +1,8 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
-extern "C" unsigned char gMessageBank[];
-extern "C" void ReleaseImageBuffer(CanvasSurface *);
-extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTilemapCells(BgLayer *);
 extern "C" void FreeMessageBank(unsigned char *, int);
 extern "C" void DestroySceneWidgetResources(ShipScreen *);

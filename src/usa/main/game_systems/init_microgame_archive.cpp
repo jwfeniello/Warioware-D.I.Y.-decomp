@@ -3,13 +3,9 @@
 #include "wwdiy/music.h"
 
 #define gCreationMagic target_020b7d00
-extern "C" {
-extern u8 gCreationMagic[];  // "DSMIO_S"
-int IsCreationHeaderValid(u8 *);
-void MIi_CpuClearFast(int value, void *destination, int size), InitGameSongPatterns(u8 *),
-    MI_CpuCopy8(const void *source, void *destination, int size),
-    ClearGameBackground(u8 *);
-}
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 #define HEADER ((CreationHeader *)game)
 #define SONG ((MusicSong *)(game + GAME_SONG))

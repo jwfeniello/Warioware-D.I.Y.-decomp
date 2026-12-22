@@ -1,16 +1,13 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/ov013_record_maker.h"
 typedef unsigned char u8;
 typedef signed char s8;
 extern "C" {
 extern u8 target_0219f010[];
 extern RecordFile *gSaveWriteRecord;
-/* Player volume of each volume index (0, 32, 64, 96, 127) and pan of each
- * pan index (-64, -32, 0, 32, 64); see MusicPattern. */
-extern u8 gRecordVolumeLevels[];
-extern s8 gRecordPanLevels[];
 void NNS_SndArcPlayerStartSeqArcEx(MusicSound *, int, int, int, int, int), NNS_SndPlayerSetVolume(MusicSound *, int),
     NNS_SndPlayerSetTrackPan(MusicSound *, int, int), NNS_SndPlayerSetTempoRatio(MusicSound *, unsigned short);
-int _s32_div_f(int, int);
 }
 
 /* All tracks of a player (NNS_SndPlayerSetTrackPan's track mask). */

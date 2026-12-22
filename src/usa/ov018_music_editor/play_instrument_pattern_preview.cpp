@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 extern "C" {
 extern u8 target_021fb128[]; /* volume index -> volume {0, 32, 64, 96, 127} */
 extern s8 target_021fb120[]; /* pan index -> pan */
 void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
     NNS_SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, unsigned short);
-int _s32_div_f(int, int);
 }
 
 #define FULL_VOLUME 127

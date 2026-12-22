@@ -1,5 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_menu_ui.h"
 /* The receiver of the panel's callbacks; a MusicCallback holds a member
  * function pointer of this shape. */
 struct Receiver {};
@@ -11,9 +13,7 @@ typedef void (Receiver::*Callback)(void *);
     if (obj && (*(Callback *)&(panel)->field))                                 \
       (obj->*(*(Callback *)&(panel)->field))(panel);                           \
   }
-extern "C" u8 gTypeInfoCDisplayObject[], gTypeInfoIMenuBase[];
 extern "C" void *__dynamic_cast(void *, void *, void *, int);
-extern "C" void CancelPromptWindow(void *);
 
 /* Calls callback34F4 on the parent, then hides the parent's prompt
  * controls if it is of class 020c165c. */

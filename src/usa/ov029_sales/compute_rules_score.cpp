@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-int CountGameConditions(ShopRatedGame *), CountGameActions(ShopRatedGame *),
-    FX_Div(int, int);
+int CountGameConditions(ShopRatedGame *), CountGameActions(ShopRatedGame *);
 }
 
 /* The rules score of `game`, 20.12 (0-1.0): the preview plays (capped at

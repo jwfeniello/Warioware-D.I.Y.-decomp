@@ -1,4 +1,5 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 typedef struct SndOutputEffect {
     u32 type;                      /* 0x00 */
@@ -8,8 +9,6 @@ typedef struct SndOutputEffect {
 } SndOutputEffect;
 extern SndOutputEffect gSndOutputEffect;
 
-extern u32 OS_DisableInterrupts(void);
-extern u32 OS_RestoreInterrupts(u32 state);
 
 /* Sets the function that gets the captured sound before the output effect is
  * applied to it. */

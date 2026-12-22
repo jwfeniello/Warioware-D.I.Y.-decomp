@@ -1,4 +1,5 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
 
  GetTransferHolder();
  Transfer_DeleteFriend();
@@ -9,9 +10,6 @@
  UseKeyboardButtons();
  target_021fee74();                     /* DrawFriendList */
  CopyFriendFlags();
-extern int gCenterFriendRow;
-extern int gCenterFriendPage;
-extern signed char gCenterFriendsChanged;
 
 /* Once the friend's name page has slid in, the keyboard's own OK and Cancel
  * take over from the footer's buttons. */

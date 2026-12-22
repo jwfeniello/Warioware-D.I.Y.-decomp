@@ -1,12 +1,12 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 /* Declared without prototypes, as the matched code was compiled. */
 MoveDisplayObjectTo();
 PlayShopButtonSound();
 SelectRankingBoothOption();
-extern s32 gShopOption;
 
 /* Moves the slide list up by 32 pixels over 8 frames (vtable slot 14). */
 void ScrollPanelUp(ShopScene *scene) {

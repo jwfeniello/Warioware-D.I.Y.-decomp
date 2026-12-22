@@ -1,14 +1,13 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* The object screen's callback table: pairs of words, a pointer to member
  * function each. */
 extern GraphicsCallback target_02205524[];
-extern s32 MoveDisplayObjectTo();
-extern s32 StartMotionDelay();
-extern s32 ShowButtonStateAndPlaySound();
-extern s32 gGraphicsMenuAnimation; /* animation chosen on the object screen */
 
 #define CALLBACK_OPEN_ANIMATION_NAME 71 /* RestoreGraphicsSelectionPanel */
 

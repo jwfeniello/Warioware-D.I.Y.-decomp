@@ -2,10 +2,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 IsCreationFromThisSave(void *, void *, s32);
-/* data_021a5d24: gSaveManager + 0x3000, work buffer 0 (wwdiy/save.h),
- * holding the chosen creation (CreationHeader first). */
-extern u8 gSaveWorkBuffer[];
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* Whether the creation in work buffer 0 may be used (probably: edited):
  * 0 without a buffer; 1 when IsCreationFromThisSave(the save the shelf

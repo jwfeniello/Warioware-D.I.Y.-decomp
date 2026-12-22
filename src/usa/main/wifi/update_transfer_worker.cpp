@@ -1,14 +1,16 @@
 typedef unsigned char u8;
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 /* The step routine (TransferWorker.levelStep) as a member function pointer. */
 typedef void (TransferWorker::*TransferAction)();
 extern "C" {
-void target_02215f40(), DWC_ProcessFriendsMatch(), CheckForTransferError(TransferWorker *),
-    UpdateNdOperation(TransferWorker *), UpdateStorageOperation(TransferWorker *),
-    UpdateLevelBusy(TransferWorker *), TransferAssertFailed(int),
-    ClearTransferError(TransferWorker *), QueueStateTransition(TransferWorker *, int),
+void target_02215f40(), DWC_ProcessFriendsMatch(),
+    CheckForTransferError(TransferWorker *),
+    UpdateNdOperation(TransferWorker *),
+    UpdateStorageOperation(TransferWorker *), UpdateLevelBusy(TransferWorker *),
+    QueueStateTransition(TransferWorker *, int),
     RunQueuedStateTransitions(TransferWorker *);
-int target_022163ac(), IsTransferIdleState(TransferWorker *), GetLastConnectionState(TransferWorker *);
+int target_022163ac(), GetLastConnectionState(TransferWorker *);
 }
 
 /* One update of the worker. Runs the DWC processing that is active

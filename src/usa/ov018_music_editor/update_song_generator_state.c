@@ -3,6 +3,7 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned long long u64;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
 
 /* target_020b4174 is RuntimeU32Div, which returns the quotient in r0 and the
  * remainder in r1. Declaring it as returning both and taking the high word
@@ -12,7 +13,6 @@ extern u64 target_020b4174_pair();
 #define REMAINDER(value, divisor) ((u32)((u64)target_020b4174_pair((value), (divisor)) >> 32))
 
 extern s32 gRandom; /* random number state */
-s32 NextMicrogameRandomValue(void *);
 void LinkCastChildToSelfAndResetPos(SongGeneratorPanel *);
 void ShowSongGeneratorMoodQuestion(SongGeneratorPanel *);
 void ShowSongGeneratorWorkPage(SongGeneratorPanel *);

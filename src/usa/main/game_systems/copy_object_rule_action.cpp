@@ -1,8 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern "C" {
-int IsObjectSlotUsed(u8 *, int), IsObjectRuleSlotUsed(u8 *, int, int);
-}
 // A saved game up to its packed rules.
 struct GameRules {
   u8 bytes[GAME_RULES];

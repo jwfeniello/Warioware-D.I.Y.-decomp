@@ -1,12 +1,11 @@
 #include "wwdiy/diy_data.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gDiyDataHandlers[];
-extern u8 gMedalStates[];
 extern SaveManagerHigh gSaveManagerHigh;
-void PlaySoundEffect(u8 *, int), MoveDisplayObjectTo(MenuSprite *, short, short, int, int),
-    SetControlVisibility(MenuSprite *, int), ClearMotion(u8 *),
-    PushShownMotionKeyframe(u8 *, unsigned short, short, short, short, int);
 int IsMedalNew(DiyData *, int);
 }
 

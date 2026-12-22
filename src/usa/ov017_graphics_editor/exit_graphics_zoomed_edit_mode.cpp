@@ -5,6 +5,12 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 void ShowButtonStateAndPlaySound(GraphicsEditor *editor, int a, int b, int c, int d);
@@ -12,8 +18,6 @@ void ApplyGraphicsSelection(GraphicsEditor *editor);
 void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *editor);
 int GetOwnPiecePixels(GraphicsEditor *editor, s32 v);
 void ReadPackedTileRegion(GraphicsCanvas *c, int v);
-int _s32_div_f(int num, int den);
-void SelectRadioButton(void *a, s16 b);
 void RenderColorButtonIcons(GraphicsEditor *editor);
 void LoadStampSheetAndRenderIcons(GraphicsEditor *editor);
 int GetGraphicsEditTargetData(GraphicsEditor *editor, s32 a, s32 b);
@@ -21,9 +25,6 @@ void ResetGraphicsCanvasForAssetType(GraphicsEditor *editor, s32 a, int b);
 void PlaceColorMark(GraphicsEditor *editor);
 void ApplyGraphicsEditorToolMode(GraphicsEditor *editor);
 void ShowMessageBarText(GraphicsEditor *editor, int b);
-int GetMessageString(void *a, int b);
-void ShowBarTextThenDefault(GraphicsEditor *editor, int v);
-void MoveMotionIntoPosition(void *a);
 /* The scene as a class whose second base is its control at 0x38. */
 struct Pad38 { u8 pad[0x38]; };
 struct Base38 { u8 x; };
@@ -34,18 +35,7 @@ void ClearEditorUndo(GraphicsEditor *editor);
 void SetCanvasFrameSprites(GraphicsEditor *editor);
 int IsGraphicsEditTargetPart(GraphicsEditor *editor);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *editor);
-void FillTilemapRange(void *a, int b);
-int IsSaveFlag2ClearOrEditLocked(void);
-void StopMusic(void *a, int b);
-void PlayMusicOnce(void *a, int b);
-void SetControlVisibility(void *a, int b);
 
-extern s32 gGraphicsEditFrame;
-extern s32 gGraphicsEditTarget;
-extern s32 gGraphicsColorPage;
-extern s16 gGraphicsEditColor;
-extern s16 gGraphicsLastTool;
-extern u8 gMessageBank[];
 extern u32 gNoCallback[];
 extern u8 gMainBg1[];
 /* The screen settings (ScreenSettings in wwdiy/microgame_play.h), 0x128

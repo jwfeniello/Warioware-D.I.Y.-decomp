@@ -1,9 +1,8 @@
 #include "wwdiy/center.h"
-void StopMusic();
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 void CloseDelivery();
 void SetPage();
-void SetCenterStep();
-void SetFooterButton();
 void HideFooterButtons();
 void StartCenterFadeOut();
 void StartCenterFadeIn();

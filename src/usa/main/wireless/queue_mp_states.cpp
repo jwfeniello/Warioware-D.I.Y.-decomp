@@ -1,4 +1,5 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 class CMpMgr;
 typedef void (CMpMgr::*StepHandler)();
 /* The route table at 020b781c, 0x44 bytes per entry: from-state,
@@ -14,8 +15,6 @@ struct RouteDestination {
 };
 #define MP_ROUTES 6
 extern "C" {
-unsigned OS_DisableInterrupts();
-void OS_RestoreInterrupts(unsigned);
 int GetMpTargetState(MpMgr *);
 void AppendMpState(MpMgr *, int), UpdateMpBusyFlag(MpMgr *);
 StepHandler LookupMpStepHandler(int, int);

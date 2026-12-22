@@ -1,7 +1,7 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_graphics.h"
 /* Small helpers of LoadCenterScreen. */
 
-void SetSpriteAnimationIndex(void *image, int animation);
 
 /* The picture of the keyboard's OK button. */
 void SetKeyboardOkAnimation(Keyboard *keyboard, short animation) {

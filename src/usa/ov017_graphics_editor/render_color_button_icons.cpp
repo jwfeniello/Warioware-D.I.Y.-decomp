@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 void InitCanvasSurface(GraphicsSurface *surface, int widthTiles, int heightTiles);
 int GetCanvasPixel(GraphicsSurface *surface, int x, int y);
 void SetCanvasPixel(GraphicsSurface *surface, int x, int y, int value);
 void QueueCanvasToVram(GraphicsSurface *surface, int vramTarget, int offset);
-int GetSpriteTileNumber(u8 *sprite);
-int GetTiledPixel4bpp(u8 *pixels, int x, int y, int widthTiles);
 
-extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
 }
 
 #define COLOR_COUNT 14

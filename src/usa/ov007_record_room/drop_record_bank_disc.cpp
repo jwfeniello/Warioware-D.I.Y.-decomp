@@ -1,11 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gNoCallback;
 extern const short *const gRecordBankX[];
 extern const RecordLayout gRecordBankLayout[];
-void StopSoundEffect(void *, int), PlaySoundEffect(void *, int),
-    MoveDisplayObjectTo(void *, short, short, int, int);
 }
 
 /* Release handler of a dragged bank disc: ends the drag, moves the disc and

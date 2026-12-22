@@ -1,7 +1,6 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_data.h"
 
-extern int gErrno;
-extern u32 gRandSeed;
 
 /* The signed byte is needed for the same code. */
 int strlen(const u8 *text) {

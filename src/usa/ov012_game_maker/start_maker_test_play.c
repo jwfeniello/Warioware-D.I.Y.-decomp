@@ -1,6 +1,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Declared here and in this order (wwdiy/microgame_play.h declares the
  * play globals): the order of the declarations decides the order of the
@@ -8,17 +10,9 @@ typedef unsigned char u8;
  * its byte written through a cast; as a byte array its address is loaded
  * earlier and the code differs. */
 extern s32 target_0219f010;
-extern s32 gPlayTempo;
 extern s32 gPlayList;
-extern s32 gPlayMode;
-extern s32 gPlayMaxLives;
 extern s32 gPlayGame;
 extern s32 gPlayHighScores;
-extern s32 gPlayHighScoreCount;
-extern s32 gPlaySet;
-extern s32 gPlayRoundRule;
-extern s32 gPlayListLength;
-void RequestSceneMode(void *manager, s32 mode);
 
 /* The tempo a session starts at, and PlayMode 3 (three games, tempo + 60
  * after each), from wwdiy/microgame_play.h. */

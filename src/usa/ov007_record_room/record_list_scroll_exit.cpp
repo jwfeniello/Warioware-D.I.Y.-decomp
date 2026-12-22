@@ -1,11 +1,9 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern unsigned char gSound[];
-void PlaySoundEffect(void *, int);
-void StopStreamEffect(void *player);
-void ReturnToPreviousScene(void *manager);
-void NNS_SndPlayerStopSeqByPlayerNo(int player, int fadeFrames);
 void target_021e2bb4(RecordPlayer *);
 }
 

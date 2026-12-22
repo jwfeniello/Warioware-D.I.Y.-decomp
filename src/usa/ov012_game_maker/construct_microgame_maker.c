@@ -1,6 +1,7 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 
 typedef s32 ArrayElement();
 extern ArrayElement ConstructImageBuffer;
@@ -18,9 +19,6 @@ extern ArrayElement DestructDisplayButton;
 /* The vtables: the scene base's construction table, the scene, its
  * control (0x38) and its virtual base (0x29EAC). */
 extern u8 target_021ed184[];
-extern u8 vtable_CGTHome_021ed6e0[];
-extern u8 vtable_CGTHome[];
-extern u8 vtable_CGTHome_021ed7b0[];
 extern void * ConstructRadioButtonContainer();
 extern void * ConstructDisplayFade();
 extern void * ConstructTempoTiming();

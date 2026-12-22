@@ -1,9 +1,7 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern u32 PMi_ForceToPowerOff(void);
-extern u32 OS_DisableInterrupts(void);
-extern void SVC_WaitByLoop(u32 count);
-extern void OS_Halt(void);
 extern void MI_StopAllDma(void);
 
 /* Switches the DS off and stops here until it is. */

@@ -1,14 +1,12 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 
-/* gKeyInput: word 0 probably the held buttons; valid while byte 0x78 is set. */
-extern "C" u8 gKeyInput[];
-extern "C" void ClampInt_0203e654(int *value, int low, int high),
-    PlaySoundEffect(void *sound, short id),
-    MoveDisplayObjectToObject(void *sprite, void *target, int frames, int curve),
-    MoveDisplayObjectTo(void *control, short x, short y, int frames, int curve);
 
 #define HELD_BUTTONS() (gKeyInput[0x78] ? *(int *)gKeyInput : 0)
 

@@ -1,14 +1,16 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsSelectorObject; /* object of the animation selector */
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
-void SetKeyboardPage(GraphicsTextEditor *, int), ResetKeyboardResult(GraphicsTextEditor *),
-    SetKeyboardText(GraphicsTextEditor *, u8 *), JumpObjectMotionToForwardEnd(GraphicsWidget *),
-    SetMotionReverse(GraphicsWidget *, int), SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
+void SetKeyboardPage(GraphicsTextEditor *, int),
+    ResetKeyboardResult(GraphicsTextEditor *),
+    SetKeyboardText(GraphicsTextEditor *, u8 *),
+    SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
     ShowArtNameScreen(GraphicsObjectMenu *, int);
 u8 *GetObjectArtName(u8 *, int, int); /* the name of an animation */
 }

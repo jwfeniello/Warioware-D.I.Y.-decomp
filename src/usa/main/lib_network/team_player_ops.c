@@ -1,10 +1,10 @@
 /* GameSpy gstats: statistics of a team ("name_t1") or a player ("name_1") are
  * statistics of the game under a name with the number. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 typedef void *(*BucketFunction)(void *buckets, const char *name, void *value);
 
-void OS_SPrintf(char *destination, const char *format, ...);
 extern char str_s_t_d[];
 extern char str_s_d_020c5af0[];
 extern int GetTeamIndex(void *game, int team);

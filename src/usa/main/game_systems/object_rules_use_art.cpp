@@ -1,9 +1,8 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
-int IsObjectSlotUsed(u8 *, int), CountRuleActions(u8 *),
-    ReadRuleBits(u8 *, int, int), ClampRuleField(int, int, int),
-    ReadSignedRuleBits(u8 *, int, int);
+int CountRuleActions(u8 *);
 }
 // Bits 4-11 and 12-19 of an animation condition or action: the mode
 // (ANIMATION_IS_ART / play) and the art.

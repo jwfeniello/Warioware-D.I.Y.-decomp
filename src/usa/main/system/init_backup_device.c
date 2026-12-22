@@ -1,4 +1,5 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -6,8 +7,6 @@ extern int RetryCardOperation();
 extern int OS_GetLockID();
 extern int ReadCardHeaderMemoryInfo();
 extern void AcquireDeviceLock();
-extern void OS_UnlockCard();
-extern void OS_InitMutex();
 
 #define OS_LOCK_ID_ERROR (-3)
 

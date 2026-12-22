@@ -1,9 +1,9 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern SceneCallback gNoCallback;
-void StartDisplayFade(void *, int, int, int, int), StopMicInputSampling(FactoryMicInput *),
-    CallResetPitchDetector(void *),
-    ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
+void StopMicInputSampling(FactoryMicInput *), CallResetPitchDetector(void *);
 }
 
 /* Press handler of the microphone test's back button (FACTORY_STEP_CLOSE_MIC):

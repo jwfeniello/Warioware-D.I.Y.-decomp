@@ -1,22 +1,12 @@
 #include "wwdiy/orbulon_stage.h"
 
 #define gSubBg3 target_021a0b5c  /* gBgLayers[7] */
-extern BgLayer gSubBg3;
-int LoadCanvasCharFileWithFormat(CanvasSurface *, const char *file, int, int);
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 int SetRomDirectory(unsigned int folder);
-int FreeHeapLocked(void *);
-int LoadScreenSoundGroup(SoundSystem *sound, int group);
-/* These four fill the last word of a PlaySpriteSet with a cell bank
- * ("Palette", .NCER) or an animation bank ("Texture", .NANR), from a file
- * by name or from one in memory, and return the heap block. */
-void *LoadCellBankFile(int *cells, char *file, int);
-void *LoadAnimationBankFile(int *animations, char *file, int);
-void *LoadCellBankFromMemory(int *cells, unsigned char *file, int);
-void *LoadAnimationBankFromMemory(int *animations, unsigned char *file, int);
-void InitCanvasSurface(CanvasSurface *, int widthTiles, unsigned int heightTiles);
 void FillCanvas(CanvasSurface *, int color);
-void QueueCanvasToVram(CanvasSurface *, int target, int);
-void FillTilemapRange(BgLayer *, unsigned short cell);
 void LoadScreenTilemap(BgLayer *, const char *file, int, int);
 
 #define FREE_FILE(file) \

@@ -4,12 +4,12 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned long long u64;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 /* _s32_div_f returns the remainder in r1; this view of it returns the
  * quotient/remainder pair so the remainder is its high word. */
 extern u64 target_020b3f68_pair();
 #define REMAINDER(a, b) ((u32)(((u64)target_020b3f68_pair(a, b)) >> 32))
-s32 _s32_div_f(s32, s32);
 s32 IsArrangementModeAtMost2(ArrangementScene *);
 u8 GetShownSongTempo(ArrangementScene *);
 void SetSpriteAnimationIndex(u8 *, s16);

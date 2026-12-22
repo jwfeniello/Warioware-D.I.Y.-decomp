@@ -1,16 +1,12 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern int SetRomDirectory(char *folder);
-extern int FreeHeapLocked(void *block);
-extern int LoadScreenSoundGroup(unsigned char *player, int soundGroup);
-extern void *LoadCellBankFromMemory(int *bank, unsigned char *file, int);
-extern void *LoadAnimationBankFromMemory(int *bank, unsigned char *file, int);
 extern unsigned char gSound[];
-extern BgLayer gSubBg3; /* sub BG3 */
-extern void InitCanvasSurface(CanvasSurface *, int widthTiles, unsigned int heightTiles);
 extern void FillCanvas(CanvasSurface *, int color);
-extern void QueueCanvasToVram(CanvasSurface *, int target, int);
-extern void FillTilemapRange(BgLayer *, unsigned short cell);
 extern void LoadScreenTilemap(BgLayer *tilemap, const char *file, int, int);
 
 #define NINE_VOLT_SOUND_GROUP 0x37

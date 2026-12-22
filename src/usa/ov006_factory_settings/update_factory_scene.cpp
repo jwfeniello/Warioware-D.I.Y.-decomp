@@ -1,10 +1,8 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 
-/* data_021a2b3c: probably input state; bit 1 of byte 5 restarts the
- * microphone test's settle time. */
-extern "C" u8 gLid[];
-extern "C" u8 UpdateMessageWindow(void *);
 extern "C" void UpdateMicPitchLevel(FactoryMicInput *);
 
 /* The scene control's virtual functions; slot 3 is its per-frame update. */

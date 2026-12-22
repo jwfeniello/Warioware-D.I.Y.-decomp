@@ -1,15 +1,15 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern "C" {
 extern SvlWork *gSvlWork;
-extern int gErrno;    /* errno; 34: out of range */
 extern char str_Date_0224f99c[], str_httpresult_0224f9a4[], str_returncd_0224f9b0[],
     str_svchost[], str_servicetoken[], str_statusdata[];
 int DWC_Http_ParseResult(HttpWork *, int);
 char *DWC_Http_GetResult(HttpWork *, char *);
 void DWC_Auth_SetNasTimeDiff(char *);
 int atoi(char *);
-void DWCi_SetError(int, int);
 int DWC_Http_GetBase64DecodedResult(HttpWork *, char *, void *, int);
 }
 

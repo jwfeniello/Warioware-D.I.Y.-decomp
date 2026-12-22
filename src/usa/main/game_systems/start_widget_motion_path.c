@@ -1,6 +1,6 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern int abs(int);
 /* The run-time library's signed division: the quotient in the low word.
  * Written as `/ 10`, the call compiles differently. */
 extern unsigned long long _s32_div_f(int, int);

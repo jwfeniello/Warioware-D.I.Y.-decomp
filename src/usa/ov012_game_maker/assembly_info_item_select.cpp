@@ -1,21 +1,17 @@
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 
 extern "C" {
-extern int gMakerAssemblyItem;
-extern int gMakerInfoItem;
-extern int gMakerItemIcon;
-void PlaySoundEffect(void *sound, int effect);
-void DrawCreationModeBackgrounds(MicrogameMaker *scene);
-void RefreshMakerPartButtons(MicrogameMaker *scene);
 void PositionAssemblyCursor(MicrogameMaker *scene, int immediately);
 void LayoutMakerInfoTab(MicrogameMaker *scene, int immediately);
 void ChooseMakerItemIcon(MicrogameMaker *scene);
 void UpdateMakerHelpText(MicrogameMaker *scene);
-void SetControlVisibility(void *, int);
 void OpenMakerImportObjectPicker(MicrogameMaker *scene);
-void SetMotionReverse(void *control, int reverse);
 void ShowMakerItemIcon(MicrogameMaker *scene);
-void NNS_SndPlayerStopSeqByPlayerNo(int player, int fadeFrames);
 }
 
 #define FIRST_TRACK_PLAYER 11  /* sequence player of the song's track 0 */

@@ -1,6 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/transfer_worker.h"
-extern "C" void MI_CpuCopy8(const void *, void *, unsigned);
+#include "wwdiy/decls/main_lib_nitro.h"
 /* std::min as the matched code has it (a reference to the smaller one). */
 static inline const unsigned &Lesser(const unsigned &a, const unsigned &b) {
   return a < b ? a : b;

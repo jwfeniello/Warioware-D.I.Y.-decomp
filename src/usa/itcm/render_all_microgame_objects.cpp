@@ -1,4 +1,5 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 // The display's vtable up to DISPLAY_SLOT_SET_LAYER, which Display in
 // wwdiy/microgame.h leaves unnamed.
@@ -16,8 +17,6 @@ struct LayerDisplay {
     virtual void slot10();
     virtual void setObjectLayer(int object, int layer);  // slot 11
 };
-extern "C" int CountActiveMicrogameObjects(u8 *game);
-extern "C" signed char GetObjectInOrder(u8 *game, int position);
 extern "C" void DrawMicrogameObjectFrame(MicrogameRuntime *runtime, int object);
 
 // Draws every object, then gives the display the drawing order: layer 0 for

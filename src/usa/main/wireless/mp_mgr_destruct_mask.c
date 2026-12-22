@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer_calls.h"
+#include "wwdiy/decls/main_system.h"
 
-void OperatorDelete_02002878(void *memory);
 void DestructMpParentParam(void *parentParamSpace);
 void DestructMpScanParam(void *scanParamSpace);
 void *target_0201d6b4(unsigned char *scanBuffers);  /* DestructMpScanBuffers, below */

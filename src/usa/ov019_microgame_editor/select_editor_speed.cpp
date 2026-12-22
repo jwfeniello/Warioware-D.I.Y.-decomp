@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The layout that gives the callback table its type: the scene's own
  * control (Parent) sits at 0x38 = 56, so casting a scene member function
@@ -16,11 +19,8 @@ typedef void (Parent::*Callback)();
 extern "C" {
 extern Action gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
 extern u8 gRandom[];      /* probably a random generator (RandomState) */
-int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
-    NextMicrogameRandomValue(u8 *);
-void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
-    SetControlVisibility(EditorPanel *, int), StartEditorObjectMotionPreview(MicrogameEditor *),
-    PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
+int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
+void StartEditorObjectMotionPreview(MicrogameEditor *), ResetEditorIdleTimer(MicrogameEditor *);
 }
 
 /* The speed panel at 0x20948: speedButtons[5] is its cursor. */

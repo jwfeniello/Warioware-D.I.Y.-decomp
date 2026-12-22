@@ -1,13 +1,10 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern int gRecordDjPadSounds[RECORD_DJ_BANKS][RECORD_DJ_PAD_COUNT];
-void ShowButtonStateAndPlaySound(void *, void *, int, int, int),
-    SetEntryAnimation(void *, int, int), PlaySoundEffect(void *, int),
-    NNS_SndPlayerSetVolume(void *, int), NNS_SndPlayerSetTempoRatio(void *, int),
-    NNS_SndPlayerSetTrackPitch(void *, int, int);
-/* See PlaySceneInstrumentVoice: the track pitch and the tempo ratio of a
- * BPM raised by `pitch` semitones. */
-int GetTrackPitchForPitch(int, int), GetTempoRatioForPitch(int, int);
 }
 
 /* Press handler of the four sample pads (also called by the scene update

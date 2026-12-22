@@ -1,7 +1,5 @@
 #include "wwdiy/factory_settings.h"
-extern "C" {
-void ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
-}
+#include "wwdiy/decls/main_game_systems.h"
 
 /* Offset of FactoryScene.micHistory. */
 #define MIC_HISTORY 0x11BC0

@@ -1,8 +1,7 @@
 #include "wwdiy/makermatic.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_system.h"
 
-void RequestSceneMode(void *manager, int mode);
-void ReturnToPreviousScene(void *manager);
 void WriteSaveAndWait(SaveManager *manager);
 
 /* gGameApp: a main binary state block (layout unknown). The byte at

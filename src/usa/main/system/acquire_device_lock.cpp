@@ -1,4 +1,5 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern "C" {
@@ -6,7 +7,6 @@ extern "C" {
  * +0x70, its priority (OS_GetThreadPriority). */
 extern int OSi_ThreadInfo[];
 unsigned OS_GetThreadPriority(int);
-void OS_Sleep(int), OS_LockCard(u16);
 int OS_TryLockCard(u16);
 }
 

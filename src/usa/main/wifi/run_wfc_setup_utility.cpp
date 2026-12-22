@@ -1,5 +1,6 @@
 typedef unsigned char u8; typedef unsigned int u32;
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 #define DWC_LANGUAGE_COUNT 7           /* DWC_LANGUAGE_JAPANESE..DWC_LANGUAGE_HANGUL */
 #define UTILITY_REGION_COUNT 4         /* USA, EUR, JPN, common */
@@ -13,7 +14,6 @@ struct UtilityLanguages { int v[DWC_LANGUAGE_COUNT]; };
 struct UtilityParams { int v[UTILITY_REGION_COUNT][2]; };
 extern "C" const UtilityLanguages gWfcUtilityLanguages;
 extern "C" const UtilityParams gWfcUtilityParams;
-extern "C" void TransferAssertFailed(int);
 extern "C" void CopyTransferConfig(TransferConfig *, const TransferConfig *);
 extern "C" void *AllocWorkerBuffer(TransferWorker *, u32);
 extern "C" void FreeWorkerBuffer(TransferWorker *, void *);

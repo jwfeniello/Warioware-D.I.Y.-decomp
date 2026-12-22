@@ -3,13 +3,13 @@ typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/job_editor.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_display.h"
 
 typedef struct CallbackWords { s32 function, adjust; } CallbackWords;
 extern s32 gSound;
 extern SaveManagerHigh gSaveManagerHigh;
 extern CallbackWords gJobEditorCallbacks[];
 void StopMusic(void *, s32);
-void StartDisplayFade(void *, s32, s32, s32, u8);
 
 /* JOB_CB_SHIP, the yes of "Ship it?": marks the game shipped
  * (CreationHeader.origin = CREATION_JOB), fades the

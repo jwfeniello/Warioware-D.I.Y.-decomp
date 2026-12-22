@@ -1,15 +1,11 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void InitCanvasSurface();
 void FillCanvas();
-void LoadCanvasCharFileWithFormat();
-void QueueCanvasToVram();
 void SetRomDirectory();
-void LoadScreenSoundGroup();
-void FillTilemapRange();
 void LoadScreenTilemap();
-int LoadCellBankFromMemory();
-int LoadAnimationBankFromMemory();
 extern char gJimmyTDirectory[];
 extern char *gJimmyTIntroImageFiles[], *gJimmyTIntroTilemapFiles[], *gJimmyTFrameTilemapFiles[];
 extern u8 gJimmyTBottomSpriteCells[], gJimmyTBottomSpriteAnimations[];

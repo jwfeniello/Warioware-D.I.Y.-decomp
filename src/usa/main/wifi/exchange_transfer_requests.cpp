@@ -1,14 +1,13 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wifi.h"
 
 extern "C" {
 void GoOnline(...);
 void RequestDisconnect(...);
-void ClearTransferError(...);
 u32 AddFriend(...);
-u32 SetFriendAt(...);
-void DeleteFriendAt(...);
 void CompactFriendList(...);
 void EnableNd(...);
 void CancelNdCall(...);
@@ -18,7 +17,6 @@ void StartNdFileListRequest(...);
 void StartNdFileRequest(...);
 void EnableStorage(...);
 void StartCreateRecord(...);
-void StartUpdateRecord(...);
 void StartDeleteRecord(...);
 void StartStorageCheck(...);
 void StartMyRecords(...);
@@ -26,15 +24,12 @@ void StartMyRecordIds(...);
 void StartUploadToRecord(...);
 void StartUpload(...);
 void StartDownloadOfRecord(...);
-void StartDownload(...);
 void StartGetRecords(...);
 void StartSearchRecords(...);
 u8 IsAtTargetLevel(...);
-u8 IsTransferIdleState(...);
 u32 GetReportedErrorState(...);
 u32 GetReportedErrorCode(...);
 u32 ClassifyConnectionError(...);
-void MI_CpuCopy8(...);
 u32 GetUserDataFlags(...);
 u32 DWC_GetGsProfileId(...);
 void PublishFriendList(...);

@@ -1,8 +1,8 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 
 void SendCardCommandWaitIdle();
 void CheckCardNandLayout();
-int CloseCardRead();
 int StartCardRead();
 
 /* The game card's header, which the system keeps in shared memory. */

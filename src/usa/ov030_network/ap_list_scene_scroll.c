@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-int FX_ModS32(int dividend, int divisor);
 
 extern const char str_char_ybObjKb_ncl_l_022512f4[];
 extern const char str_char_jbBgStep3_ncg_l_02251308[];

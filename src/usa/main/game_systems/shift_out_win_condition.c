@@ -1,6 +1,6 @@
 #include "wwdiy/microgame.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern int WriteRuleBits();
 extern int target_0209561c();  /* (destination, value, size); probably MI_CpuFill8 */
 
 /* Removes win condition `index` of a group of six one-byte entries: the

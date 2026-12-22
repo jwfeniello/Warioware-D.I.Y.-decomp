@@ -1,4 +1,5 @@
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/ov015_job_editor.h"
 
 
 /* Old-style declarations (no prototypes), kept as the generated source had
@@ -23,9 +24,6 @@ int DestructSprite();
 int DestructDisplayButton();
 /* The vtables, as in DestructJobEditor. */
 extern int target_021e316c;
-extern int vtable_CGTBeit_021e3398;
-extern int vtable_CGTBeit;
-extern int vtable_CGTBeit_021e3468;
 
 /* The constructor of the job editor (JobEditor): builds the scene base and
  * every member in layout order and clears the sprite files, the job and

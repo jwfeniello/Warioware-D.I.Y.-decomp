@@ -1,9 +1,8 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern "C" void DestructSoundPlayer(void *sound);
-extern "C" void DestructMotion(void *motion);
 extern "C" void DestroyVectorStorage_02001dd4(DisplayChildVector *children);
-extern "C" void OperatorDelete_02002878(void *object);
 
 /* CDisplayObjectContainer's vtable (gDisplayContainerVtable). */
 #define gDisplayContainerVtable target_020c085c

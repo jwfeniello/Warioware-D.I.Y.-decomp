@@ -1,6 +1,6 @@
 #include "wwdiy/diy_data.h"
+#include "wwdiy/decls/main_data.h"
 
-extern unsigned char gMedalStates[];
 
 /* Returns 1 when medal `medal` is MEDAL_LOCKED (not earned yet). */
 int IsMedalLocked(DiyData *data, int medal) {

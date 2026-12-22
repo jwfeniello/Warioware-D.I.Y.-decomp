@@ -1,12 +1,12 @@
 #include "generated/member_callback.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef unsigned char u8;
 extern "C" {
 /* Declared volatile: the retail code reloads it where it is read. */
 extern volatile int gComicSelectedPanel;
 extern u8 gComicImporting, gComicImportSource[], gComicWork[], gSaveManagerHigh[];
 extern MemberCallbackRecord gNoCallback;
-int IsCreationHeaderValid(u8 *);
 void StartDisplayFade(SceneFade *, int, int, int, int),
     target_021defd8(ComicHome *), OpenImportPanelPicker(ComicHome *, int);
 }

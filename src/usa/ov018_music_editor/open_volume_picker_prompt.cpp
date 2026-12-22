@@ -1,6 +1,9 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gNoteEditorCallbacks[];
 extern u8 gMessageBank[];
@@ -9,15 +12,11 @@ extern int gMusicEditPatternIndex, gMusicEditTrack;
 /* x and y of the volume option widgets in a 64-byte-per-widget layout
  * table. */
 extern short OpenVolumePickerPrompt_data_0220839a[], OpenVolumePickerPrompt_data_0220839c[];
-int IsEditedPatternLocked(NoteEditor *), GetMessageString(u8 *, int);
-void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int), SetMusicSettingSpriteFrame107(NoteEditor *, int),
-    ShowButtonHint(NoteEditor *, MusicWidget *, int),
-    SetPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
-                    int, int, int, int, int, int),
-    ShowPromptPair(NoteEditor *, MusicWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
-                    MemberCallbackRecord, MemberCallbackRecord),
-    LoadUpperScoreBackground(NoteEditor *), SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int),
-    PlaceDisplayObject(MusicWidget *, short, short);
+int IsEditedPatternLocked(NoteEditor *);
+void SetMusicSettingSpriteFrame107(NoteEditor *, int), ShowButtonHint(NoteEditor *, MusicWidget *, int), SetPromptLayout(NoteEditor *, int, int, int, int, int, int, int, int, MusicImage *, int,
+                    int, int, int, int, int, int), ShowPromptPair(NoteEditor *, MusicWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord,
+                        MemberCallbackRecord), LoadUpperScoreBackground(NoteEditor *);
 void RefreshTrackVolumeSprite(NoteEditor *);
 }
 

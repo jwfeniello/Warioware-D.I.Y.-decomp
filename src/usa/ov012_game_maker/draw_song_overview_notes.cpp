@@ -1,11 +1,13 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-int IsGameSongPatternUsed(u8 *game, int pattern), GetSpriteTileNumber(u8 *image);
-void SetEntryAnimation(void *control, int animation, int frame), SetControlVisibility(void *control, int visible),
-    CopyCanvasSurface(CanvasSurface *to, CanvasSurface *from), SetCanvasPixel(CanvasSurface *canvas, int x, int y, int color),
+void CopyCanvasSurface(CanvasSurface *to, CanvasSurface *from),
+    SetCanvasPixel(CanvasSurface *canvas, int x, int y, int color),
     CopyCanvasToVram(CanvasSurface *canvas, int target, int offset);
 }
 

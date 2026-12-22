@@ -4,15 +4,15 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern MusicCallback gNoCallback; /* empty callback */
 extern u8 gBgLayers[];
 u8 GetShownSongTempo(void *);
-void PlaySoundEffect(void *, s32);
 void CopyTilemapCells(void *, s32, void *, s32, u32);
-void SetControlVisibility(void *, s32);
-void SetEntryAnimation(void *, s32, s32);
-void ReturnMessageBar(void *);
 void SaveSongUndoSnapshotFromSource(void *);
 
 /* Note editor callback: copies the melodic score background (images[3])

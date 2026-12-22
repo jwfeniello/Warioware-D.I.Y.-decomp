@@ -1,9 +1,10 @@
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
-void SetControlVisibility(EditorControl *, int), DrawEditorExampleCaption(MicrogameEditor *, int);
+void DrawEditorExampleCaption(MicrogameEditor *, int);
 /* Per example: the tick its caption starts, and the tick it ends. */
 extern const u8 gExampleCaptionStartTicks[];
 extern const unsigned short gExampleEndTicks[];

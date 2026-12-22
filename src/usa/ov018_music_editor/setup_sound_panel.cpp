@@ -1,8 +1,8 @@
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
 extern "C" {
-void StartDisplayFade(u8 *, int, int, int, int),
-    FadeArrangementVoices(ArrangementScene *, int);
+void FadeArrangementVoices(ArrangementScene *, int);
 }
 
 /* Shows the list control with table handler 65, clears bit 7 of

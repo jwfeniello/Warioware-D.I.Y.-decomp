@@ -1,11 +1,11 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
 
-void SetControlVisibility(void *, s32);
-void SetWidgetListVisibility(void *, s32);
 void LoadMicrogameDisplayPalettes(MicrogameDisplay *);
 
 /* Bits of the particle list's widget flags (+0x20). */

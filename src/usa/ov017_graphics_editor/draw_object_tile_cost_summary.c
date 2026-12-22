@@ -1,10 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern u8 gMainBg1[]; /* the tilemap the summary is drawn into */
 extern GraphicsAppState gSaveManagerHigh;
 extern unsigned short GetFreeObjectTileCount();
-extern void CopyTilemap();
 extern void DrawNumber();
 
 /* Draws the tile cost summary: tilemaps[3] when `spend` is set, else

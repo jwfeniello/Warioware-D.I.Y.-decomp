@@ -1,10 +1,9 @@
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SaveManager gSaveManager;
-void PushShownMotionKeyframe(void *motion, int time, int animation, int x, int y, int curve);
-void ClearMotion(void *motion);
 
 /* Slides a panel's number rows (statList or scoreList) over 8 frames: with
  * `show` in from 64 pixels to the left, otherwise from where they are out

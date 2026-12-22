@@ -1,12 +1,12 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 gSaveManager[], gSaveManagerHigh[];
-void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int),
-    MIi_CpuCopyFast(u8 *, u8 *, unsigned), SetMakerSlotEntry(u8 *, int, int, int),
-    SetMotionReverse(MakerMaticSprite *, int), StartMotionDelay(SceneList *, int),
-    PlaySoundEffect(u8 *, int);
-unsigned GetCreationSize(int);
+extern u8 gSaveManagerHigh[];
 short GetMakerSlotEntry(u8 *, int, int);
 }
 #define HIGH_DIRTY 0xb08               /* SaveManagerHigh.dirty (wwdiy/save.h) */

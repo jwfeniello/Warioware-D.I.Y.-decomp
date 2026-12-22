@@ -1,6 +1,6 @@
 #include "wwdiy/microgame.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern "C" int ReadRuleBits(const u8 *, int, int);
 
 // Counts the win conditions of a group (six one-byte entries), up to the
 // first empty one.

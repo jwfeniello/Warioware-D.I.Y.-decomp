@@ -1,11 +1,11 @@
 #include "wwdiy/main_menu.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
 
  ReturnToPreviousScene();
  WriteSaveAndWait();
  PM_ForceToPowerOff();
  FreeMainMenuResources();
-extern SaveManager gSaveManager;
 
 /* Ends the main menu scene (MAIN_MENU_CALLBACK_LEAVE, after the back
  * button's fade-out); probably back to the title screen. */

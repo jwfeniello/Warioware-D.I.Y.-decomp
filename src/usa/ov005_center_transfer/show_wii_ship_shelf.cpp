@@ -1,10 +1,10 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kLeaveWiiShipShelf gCenterSteps[419]  /* 021e9730 */
 #define kAskShipToWii gCenterSteps[418]  /* 021e9930 */
 #define kStopWiiShipping gCenterSteps[417]  /* 021e966c */
-extern "C" int gCenterCrateKind;
 
 /* Page: the own shelf for shipping to the Wii. "Select the product you'd
  * like to ship.", buttons "Back" and "Send". */

@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
 /* The classes at 020c0544 and 020c0588 (RTTI): the key arrives as the
  * first and is cast to the second for SetEntryAnimation. */
 class Rtti_020c0544 { public: virtual ~Rtti_020c0544(); };
@@ -17,7 +18,6 @@ struct Key {
     u8 rest[368 - 189];
 };
 extern "C" {
-void SetEntryAnimation(Rtti_020c0588 *, int, int);
 void PlayInstrumentPatternPreview(MusicSong *, int, int, int, int, MusicSound *, int, int, int);
 void PlayDrumPatternPreview(MusicSong *, int, int, int, MusicSound *, int, int);
 }

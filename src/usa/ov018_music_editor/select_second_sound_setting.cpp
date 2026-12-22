@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 }
 extern "C" {
-void ShowButtonHint(NoteEditor *, MusicWidget *, int),
-    MoveDisplayObjectTo(MusicWidget *, int, int, int, int), PlaySoundEffect(MusicSound *, int),
-    ApplyTrackVolumeToChannel(NoteEditor *, int);
+void ShowButtonHint(NoteEditor *, MusicWidget *, int), ApplyTrackVolumeToChannel(NoteEditor *, int);
 }
 
 #define SOUND_OPTION 14

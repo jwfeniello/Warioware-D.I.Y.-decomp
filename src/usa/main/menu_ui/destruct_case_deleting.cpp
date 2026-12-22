@@ -1,4 +1,9 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -29,12 +34,6 @@ struct CaseMethods {
     virtual void load();
     virtual int release(...);
 };
-extern "C" void DestructPalette(...);
-extern "C" void DestructDisplayContainerBase(...);
-extern "C" u8 vtable_CCase[];      /* the vtable of CCase */
-extern "C" void DestructImageBuffer(...);
-extern "C" void DestructTilemap(...);
-extern "C" void OperatorDelete_02002878(...);
 
 /* Deleting destructor of a case (CCase, vtable slot 1): releases its resources (slot 20), then destroys the members in
  * reverse order and the base list, and frees it. */

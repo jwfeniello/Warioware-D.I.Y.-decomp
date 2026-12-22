@@ -1,4 +1,8 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern int gMainMenuSelection;
@@ -7,14 +11,9 @@ extern int gMainMenuSelection;
  * characters, tilemap and palette for the sub screen's affine BGs. */
 extern u8 target_021e0f54[], *target_021e0650[], *target_021e0664[], *target_021e0678[];
 extern SceneCallback gMainMenuCallbacks[];
-void ShowButtonStateAndPlaySound(MainMenu *, SceneSprite *, int, int, int),
-    SetEntryAnimation(SceneSprite *, int, int),
-    MoveDisplayObjectTo(SceneSprite *, int, int, int, int),
-    SetRomDirectory(u8 *), LoadCharacterGraphicsFile(int, u8 *, int, int),
-    LoadScreenTilemap(BgLayer *, u8 *, int, int),
+void SetRomDirectory(u8 *), LoadScreenTilemap(BgLayer *, u8 *, int, int),
     LoadPaletteFileToBuffer(PaletteBuffer *, u8 *, int, int, int),
     PlayMotionWithCallback(SceneSprite *, int, SceneCallback);
-int GetPaletteIndexForTarget(int);
 }
 
 /* The sub screen's BG1 x scroll, which the picture scroll advances. */

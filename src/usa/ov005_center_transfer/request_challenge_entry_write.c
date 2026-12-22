@@ -1,11 +1,11 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_system.h"
 int * GetTransferHolder(void);
 extern const char gCenterFieldTheme[]; /* "m_no" */
 extern const char gCenterFieldFileId[]; /* "m_file_id" */
 extern SceneCallback gCenterSteps[];
 extern const char gCenterContestTable[]; /* "contest_us" */
 extern CenterWork *gCenterWork;
-int Transfer_QueueWorkerCommand1(int, const char *, void *, int, int *recordId);
 unsigned int GetChallengeThemeNumber(CenterScene *);
 /* A sent game's m_no is its theme number plus this; a mark has the number
  * alone (RequestChallengeMarkWrite). */

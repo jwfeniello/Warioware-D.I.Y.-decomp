@@ -2,6 +2,9 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 /* EditorControl.inputFlags bit 0 (CONTROL_ENABLED) as a bit-field. */
 struct Flag {
   unsigned char enabled : 1;
@@ -15,12 +18,9 @@ extern u8 OpenEditorSetupConfirmation_data_0220ddb0;
 extern int gEditLock;  /* edit permission: 1 nothing may be edited */
 int GetMessageString(u8 *, int);
 int SetControlVisibility(EditorControl *, int);
-int SetEntryAnimation(EditorControl *, int, int);
 int QueueTileLayerUpload(u8 *tileGraphic);
 /* Probably CountRuleConditions (renames file). */
 int target_0202dde8(SavedRule *);
-int DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text);
-int ClampInt_021e93b8(int *value, int low, int high);
 /* Probably draw the rows of the rule-item list / the win-condition list. */
 int DrawEditedRuleText(MicrogameEditor *, int, int rows, int);
 int DrawWinGroupText(MicrogameEditor *, int, int rows, int);

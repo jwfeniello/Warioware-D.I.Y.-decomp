@@ -2,16 +2,16 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 void SetObjectArtRate();
-void ShowBarTextThenDefault();
 void RefreshGraphicsEditorState();
 void DrawObjectSizeChange_021eda54();
-extern u8 gMessageBank[];
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */
 extern s32 gGraphicsEditAnimation; /* its animation */
-s32 GetMessageString();
 
 /* Writes subPanelToggle into a byte of the edited animation
  * (SetObjectArtRate), shows prompt 0xF002C ("You didn't change the

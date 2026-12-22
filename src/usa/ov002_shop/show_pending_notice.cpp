@@ -1,15 +1,15 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern "C" {
 /* data_021cc990: the tutorial script control; gSaveRecord2000 =
  * gSaveManager + 0x2000 (+ 0xB2C is SaveRecord.flags). */
-extern u8 gTutorialScript[], gMessageBank[], target_021a4d24[],
-    gSaveManager[], gSaveMenuEntryState[];
-void ShowTopFiveSales(ShopScene *), SetMessageWindowText(u8 *, u8 *),
-    SetSaveFlag(u8 *, int, int);
-int IsTutorialScriptDone(u8 *);
-u8 *GetMessageString(u8 *, int);
+extern u8 gTutorialScript[], target_021a4d24[];
+void ShowTopFiveSales(ShopScene *), SetSaveFlag(u8 *, int, int);
 }
 
 /* Shows one pending notice in the message window (SceneBase.messageWindow,

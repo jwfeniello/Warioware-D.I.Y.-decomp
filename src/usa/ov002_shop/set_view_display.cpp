@@ -1,6 +1,6 @@
 ﻿typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-void ApplyDisplaySettings(void *);
 void StartMenuZoom(void *, int, u32, int);
 /* gScreens (ScreenSettings[2] in wwdiy/scene.h: main at 0, sub at 0x128)
  * as one structure with the words this code sets; each is named after its

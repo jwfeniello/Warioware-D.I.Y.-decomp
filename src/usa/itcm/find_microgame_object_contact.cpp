@@ -2,9 +2,9 @@
 
 #define IsObjectSlotUsed target_02030964
 #define TestMicrogameObjectOverlap target_01ff97f0
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-int IsObjectSlotUsed(u8 *game, int object),
-    TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, int);
+int TestMicrogameObjectOverlap(MicrogameObject *, u8 *game, MicrogameObject *, int);
 }
 
 // Finds an object touching `object`, skipping `object` itself, the objects

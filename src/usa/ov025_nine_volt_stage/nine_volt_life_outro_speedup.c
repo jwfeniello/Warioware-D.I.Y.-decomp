@@ -1,10 +1,8 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(unsigned char *handle, int sound);
 void CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
-void UpdateSpriteImageMatrix(SpriteImage *image);
-void SetSpriteAnimationIfChanged(SpriteImage *image, int animation);
-void SetControlVisibility(StageSprite *sprite, int visible);
 void SetSoundPlayTempo(NineVoltStage *stage, unsigned char *handle);
 void PushNineVoltBlock(NineVoltStage *stage);
 

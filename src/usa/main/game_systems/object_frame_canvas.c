@@ -1,8 +1,6 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/itcm.h"
 
-void ConstructImageBuffer();
-void DestructImageBuffer();
-void InitCanvasSurface();
 void FillCanvasRect();
 void CopySurfacePixelRegion();
 void ReadPackedTileRegion();               /* surface -> packed tiles */

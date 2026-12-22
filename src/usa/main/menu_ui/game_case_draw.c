@@ -1,12 +1,11 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 int FillCanvasRange();
-int QueueCanvasToVram();
-int SetControlVisibility();
-extern int DrawCaseCommonParts();
 void DrawAlignedSpriteLabel();
-void SetCaseKind();
 
 /* Draws a game's package on the case: switches the case to the game layout
  * if needed, draws what all kinds have (DrawCaseCommonParts) and the

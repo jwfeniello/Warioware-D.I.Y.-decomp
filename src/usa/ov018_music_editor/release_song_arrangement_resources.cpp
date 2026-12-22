@@ -1,9 +1,9 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
 
 extern u8 gMessageBank[];
-extern "C" void ReleaseImageBuffer(...);
 extern "C" void FreeHeapLocked(...);
 extern "C" void ReleaseTilemapCells(...);
 extern "C" void FreeMessageBank(...);

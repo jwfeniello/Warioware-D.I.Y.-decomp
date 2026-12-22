@@ -1,7 +1,7 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class Owner;
 typedef void (Owner::*Callback)();
-extern "C" int IsInStore(CenterScene *);
 extern "C" void StartSaveJob(void *, int job);
 
 /* Starts the saving window's animation and the job that writes the shelf of

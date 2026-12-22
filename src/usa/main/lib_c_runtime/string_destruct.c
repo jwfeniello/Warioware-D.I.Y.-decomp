@@ -1,6 +1,6 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_system.h"
 
-extern void OperatorDelete_02002878(void *memory);
 
 /* basic_string<char>: up to 10 characters are in the object itself. */
 typedef struct LongString {

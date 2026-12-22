@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
-void TransferAssertFailed(int line);
 int DWCi_Acc_IsFlag4Only(const TransferFriend *entry);
 
 /* Whether friend `index` of the status snapshot is a valid record (ov030

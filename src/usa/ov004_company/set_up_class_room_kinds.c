@@ -1,11 +1,9 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov004_company.h"
 
-/* Declared without parameters, as the matched code was built. */
-void SetControlVisibility();
-void PlaceDisplayObjectAt();
-void AnimateClassKindButtons();
 
 /* Sets up the class room's sprites for lesson kind `kind`: hides the
  * records and comics kinds while their lessons have no progress (and their

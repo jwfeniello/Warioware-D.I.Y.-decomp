@@ -1,4 +1,5 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* A move start routine: 0 the move is done, 1 wait (a step routine was
  * installed and will end it), 2 the move failed. */
@@ -15,8 +16,9 @@ struct LevelIdleActions {
 extern "C" {
 extern LevelIdleActions gTransferLevelIdleActions;
 TransferStep LookupLevelMoveStart(TransferWorker *, int, int);
-void TransferAssertFailed(int), MarkLevelCommit(TransferWorker *, int, int),
-    CommitQueuedStateTransitions(TransferWorker *), UpdateLevelBusy(TransferWorker *);
+void MarkLevelCommit(TransferWorker *, int, int),
+    CommitQueuedStateTransitions(TransferWorker *),
+    UpdateLevelBusy(TransferWorker *);
 }
 
 /* The head of the level queue, read as volatile: a plain read compiles

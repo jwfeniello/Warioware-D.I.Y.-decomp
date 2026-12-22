@@ -4,6 +4,8 @@
 #include "wwdiy/music.h"
 #include "wwdiy/save.h"
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern u8 target_020b7d00[];               /* gCreationMagic, "DSMIO_S" */
 
@@ -28,9 +30,6 @@ void InitBlankRecord(CreationHeader *record);
 void target_02033140(DisplaySprite *sprite);   /* UpdateDisplaySpriteFrame, below */
 void LoadMicrogameDisplayBackground(MicrogameDisplay *display);
 void BuildObjectAnimationTiles(MicrogameDisplay *display);
-void NNS_SndPlayerStopSeqByPlayerNo(int player, int fadeFrames);
-void MI_CpuCopy8(const void *source, void *destination, unsigned int size);
-int _s32_div_f(int numerator, int denominator);
 
 /* The command the player sees when a game starts ("Dodge!"), with its end made
  * sure of. */

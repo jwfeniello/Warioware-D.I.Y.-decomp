@@ -1,5 +1,9 @@
 // NAME: mw_calls_typed_size_ov013_021ded40_usa_Function_arm
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -34,14 +38,7 @@ void PositionArrangementTimelineMarkers(...);
 void ShowRecordPlaybackTime(...);
 void PlayRecordMelodyNote(...);
 void PlayRecordDrumNote(...);
-void SetEntryAnimation(...);
-void ClearMotion(...);
-void PushAnimationChangeKeyframe(...);
-void InitTempoTiming(...);
-void SetSpriteAnimationIndex(...);
 void ScrollHelpTextWithShoulderKeys(...);
-void SlideBarTextLayer(...);
-void IncrementCounter(...);
 
 extern RecordFile *gSaveWriteRecord;
 

@@ -1,15 +1,12 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 typedef unsigned char u8;
 
 struct W {
     u8 b[0x170];
 };
 
-extern "C" {
-void FillTilemapRange(void *, int);
-void SetControlVisibility(u8 *, int);
-void CopyScreenToLayer(u8 *scene, int layer, u8 *screen);
-}
 /* ScreenSettings fields of the sub screen, as offsets from gScreens. */
 #define SUB_INT(offset) (*(int *)(display + (offset)))
 #define SUB_LAYERS 0x138

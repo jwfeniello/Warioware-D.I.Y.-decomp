@@ -1,16 +1,18 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern int gShopOption, gShopBooth, gShopSlot, gShopShelfPage;
 /* data_021a2b68: set by the screens that enter the shop (see gShopEntryMode);
  * data_0219f010 + 0xD3 is a flag of main that StartClosingFade clears. */
 extern u8 target_021a2b68, target_0219f010[];
 extern MemberCallbackRecord gShopSteps[];
-void LoadRackTilemap(ShopScene *, int), SetEntryAnimation(MenuSprite *, int, int),
-    SetControlVisibility(SceneList *, int), StartSlotWidgetSlide(ShopScene *, int),
-    SetUpShopShelf(ShopScene *, int, int, int), ChangeView(ShopScene *, int, int),
+void LoadRackTilemap(ShopScene *, int), StartSlotWidgetSlide(ShopScene *, int),
+    SetUpShopShelf(ShopScene *, int, int, int),
+    ChangeView(ShopScene *, int, int),
     StartMenuZoom(ShopScene *, int, int, int),
     StartClosingFade(ShopScene *, MemberCallbackRecord, int),
     ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int);

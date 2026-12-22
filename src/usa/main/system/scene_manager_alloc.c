@@ -1,13 +1,15 @@
 #include "wwdiy/microgame.h"
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-void printf(const char *format);
 void abort(void);
 void *OperatorNew(unsigned int size);
 void OperatorDelete_02002878(void *block);
 void DestructPointerVector(PointerVector *vector);
 void SeedMicrogameRandomState(RandomState *random, unsigned int seed);
-extern const char gVectorLengthErrorText[]; /* "vector length error" */
 extern const char gAllocationErrorText[]; /* "Memory allocation failure" */
 
 /* Functions of this file under the link names the calls use. */
@@ -146,10 +148,8 @@ Composite *DestructScene(Composite *scene)
 
 /* ---- The main heap ---- */
 
-extern int gMainHeap;        /* the NitroSystem expanded heap's handle */
 void *AllocFromHeapAndClear(int *heap, unsigned int size, int fromTop, int clear);
 void NNS_FndFreeToExpHeap(int heap, void *block);
-int NNS_FndCreateExpHeapEx(unsigned int start, unsigned int size, int options);
 #define REG_IME (*(volatile unsigned short *)0x04000208) /* the interrupt master switch */
 
 /* Allocates from the main heap with interrupts off; everything the game
@@ -199,11 +199,9 @@ void ConstructMainHeap(void)
 {
 }
 
-void OS_InitArena(void);
 unsigned int OS_GetArenaHi(int arena); /* OS_GetArenaHi */
 unsigned int OS_GetArenaLo(int arena); /* OS_GetArenaLo */
 unsigned int OS_InitAlloc(int arena, unsigned int start, unsigned int end, int maxHeaps);
-void OS_SetArenaLo(int arena, unsigned int start);
 #define OS_ARENA_MAIN 0            /* the main memory the program does not use */
 
 /* Makes the main heap out of all the free main memory, less the bookkeeping

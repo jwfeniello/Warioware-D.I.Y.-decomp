@@ -1,8 +1,7 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned short u16;
 
-short GetDisplayObjectX(MenuMask *mask);
-short GetDisplayObjectY(MenuMask *mask);
 void DrawMaskRoundedRect(MenuMask *mask, int x, int y, u16 halfWidth, u16 halfHeight, u16 radius);
 void DrawMaskCircle(MenuMask *mask, int x, int y, int radius);
 void DrawMaskDiamond(MenuMask *mask, int x, int y, int halfWidth, u16 halfHeight);

@@ -1,4 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 void LoadStoreGraphics();
 void RunShelfPage();
 void SetPage();
@@ -6,7 +8,6 @@ void ShowHint();
 void HideFooterButtons();
 void StartCenterFadeIn();
 extern SceneCallback gNoCallback;
-extern unsigned char gMessageBank[];
 extern SceneCallback gCenterSteps[];
 extern SceneCallback gCenterStepShowWfcMenu_3;
 extern SceneCallback gCenterStepShowChallengePage;
@@ -14,8 +15,6 @@ extern SceneCallback gCenterStepShowChallengePage_2;
 extern SceneCallback gCenterStepShowStoreMenu;
 extern SceneCallback gCenterStepShowStoreMenu_2;
 extern SceneCallback gCenterStepShowWfcMenu_4;
-extern int gCenterCrateKind;
-int GetMessageString();
 
 /* Behind the dark screen: from the challenge's page to the store's menu. */
 void ReturnToStoreMenuFromChallenge(CenterScene *scene) {

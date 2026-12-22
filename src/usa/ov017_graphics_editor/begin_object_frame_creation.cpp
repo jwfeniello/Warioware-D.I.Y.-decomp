@@ -1,19 +1,16 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-unsigned short GetFreeObjectTileCount(u8 *), GetObjectFrameTileCount(u8 *, int);
-int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 when empty */
-void PlaySoundEffect(GraphicsSound *, int),
-    SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
-    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
-    CreateObjectAnimation(u8 *, int, int),
-    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int);
+void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord);
 }
 
 /* Entries of the callback table. */

@@ -1,7 +1,7 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_wifi.h"
 extern SceneCallback gCenterSteps[];
 extern int StopStepAndLock(void);
-extern void *GetTransferHolder(void);
 extern void ClearWifiErrors(CenterScene *);
 
 /* OK after an error in the Wi-Fi dialogue: clears the error and goes on. */

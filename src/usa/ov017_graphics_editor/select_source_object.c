@@ -2,13 +2,13 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The object screen's callback table: pairs of words, a pointer to member
  * function each. */
 extern GraphicsCallback target_02205524[];
-extern s32 gGraphicsSelectorObject; /* object of the animation selector */
-void PlaySoundEffect(GraphicsSound *, s32);
-void MoveDisplayObjectToObject(GraphicsWidget *, GraphicsWidget *, u16, s32);
 void RefreshObjectAnimationPreviews(GraphicsObjectMenu *);
 void ArrangeEditorFramePreviews(GraphicsObjectMenu *);
 void PlayMotionWithCallback(GraphicsWidgetList *, s32, GraphicsCallback);

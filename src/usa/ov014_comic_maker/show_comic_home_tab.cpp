@@ -1,10 +1,10 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
-extern int gComicHomeTab;
-extern u8 gMessageBank[];
-u8 *GetMessageString(u8 *, int);
-void RestartHelpText(void *), LoadComicHomeTabBackground(ComicHome *), ShowComicTabControls(ComicHome *),
+void LoadComicHomeTabBackground(ComicHome *), ShowComicTabControls(ComicHome *),
     UpdateComicGuidePose(ComicHome *);
 }
 

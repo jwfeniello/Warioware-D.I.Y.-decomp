@@ -4,9 +4,9 @@ struct Direction {
   signed char x, y;
 };
 #include "generated/prompt_char_canvas.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_network.h"
 extern "C" {
-// (image): the OBJ character number of the sprite image's first tile.
-int GetSpriteTileNumber(u8 *);
 // (canvas, characters, width, height, colour bits): a character canvas
 // over OBJ characters in 1D mapping.
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);
@@ -17,8 +17,6 @@ Direction NNSi_G2dGetTextDirection(void *);
 void NNSi_G2dTextCanvasDrawText(TextCanvas *, int, int, int, int, const char *, Direction);
 // The bytes of the UTF-8 character `text` starts with.
 int GetUtf8SequenceLength(const char *);
-// (font, spacing, text): the width of the text in pixels.
-int NNSi_G2dFontGetTextWidth(void *, int, const char *);
 }
 #define TEXT_COLOR_BITS 4
 // Text placement flags, probably NNS_G2D_VERTICALORIGIN_MIDDLE with

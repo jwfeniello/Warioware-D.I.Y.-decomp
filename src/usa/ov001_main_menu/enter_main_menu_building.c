@@ -1,22 +1,14 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
 extern SceneCallback gNoCallback;
-extern s32 gMainMenuSelection;
-/* Globals of the Shop (ov002) cleared when it is opened; their meaning is
- * not known here. */
-extern s32 gShopEntryBooth;
-extern s32 gShopEntryMessage;
-extern s32 gShopEntryMode;
-extern s8 gShopFreshEntry;
 extern s8 target_020c0b56;
-extern s8 gShopEntryHome;
 extern s8 target_021a2b68;
-void RequestSceneMode();
-void ReturnToPreviousScene();
 
 /* Opens the selected building once the zoom and fade-out have ended
  * (MAIN_MENU_CALLBACK_ENTER_OPTION): stops the zoom and requests the

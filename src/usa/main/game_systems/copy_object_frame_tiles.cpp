@@ -1,14 +1,10 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 typedef unsigned int u32;
 typedef int s32;
 
-extern "C" {
-s32 GetObjectArtFrameCount(u8 *game, s32 object, s32 art);  // frame count
-s32 GetObjectSize(u8 *game, s32 object);             // art size n
-s32 GetObjectFrameTileCount(u8 *game, s32 object);            // (n + 1)^2 blocks
-void MIi_CpuCopyFast(void *src, void *dst, u32 size);
-}
 // SavedArt.frameTiles[frame] of art `art` of object `object`, read as a byte
 // of the game at the combined offset, as generated.
 #define FRAME_TILE(game, object, art, frame)                                    \

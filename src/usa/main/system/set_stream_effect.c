@@ -1,9 +1,9 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 int *LoadFile();
 int *AllocWithFlags();
 void NNS_SndCaptureSetOutputEffectCallback();
-void MIi_CpuClearFast();
 void StopStreamEffect();
 extern unsigned int gStreamEffects[SOUND_EFFECT_COUNT];  /* the effect callbacks, enum SoundEffect */
 extern char str_Sound_NoiseData1_32k_bin[];     /* "/Sound/NoiseData1_32k.bin" */

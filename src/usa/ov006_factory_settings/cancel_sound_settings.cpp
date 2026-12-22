@@ -1,9 +1,10 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gSound[];   /* the sound manager */
-void StartDisplayFade(void *, int, int, int, int), SetSoundOutputMode(u8 *, int),
-    ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
 }
 
 /* Press handler of the sound screen's cancel button

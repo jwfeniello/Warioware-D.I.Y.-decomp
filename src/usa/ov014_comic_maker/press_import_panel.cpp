@@ -1,5 +1,8 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 }
@@ -8,9 +11,6 @@ extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 #define SCENE(home) ((u8 *)(home))
 extern "C" {
 extern u8 gSound[];
-extern u8 gComicImporting;
-void StopMusic(u8 *, int);
-void StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
 /* The Import button of an unused panel (COMIC_CB_PRESS_IMPORT, proposed

@@ -1,11 +1,9 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef int s32;
 
-s32 SetControlVisibility();
-s32 SetEntryAnimation();
-extern s32 gComicHomeTab;
-extern s32 gEditLock;
-extern s32 gComicSelectedPanel;
 s32 IsRecordTabAvailable();
 s32 IsSceneModeFlagSet_021e2648();
 

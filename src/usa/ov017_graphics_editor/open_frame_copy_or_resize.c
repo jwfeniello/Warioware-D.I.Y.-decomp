@@ -2,11 +2,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern s32 GetObjectSize(u8 *, s32); /* object size 0-3 */
 extern u8 gSaveWriteRecord[]; /* the current game: GraphicsAppState.game of 021cad24 */
-extern s32 gGraphicsMenuObject; /* object chosen on the object screen (the copy destination) */
-extern s32 gGraphicsSelectorObject; /* object of the animation selector (the copy source) */
 extern void OpenFrameCopyGrid(GraphicsObjectMenu *);
 extern void OpenFrameResizeScreen(GraphicsObjectMenu *);
 

@@ -1,4 +1,5 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -11,11 +12,6 @@ void StartLoneTargetMotion(StaffRoll *, int);
 void MoveLoneTarget(StaffRoll *, int);
 void GlideLoneTargetToCenter(StaffRoll *, int);
 void PositionStaffTargetSprites(StaffRoll *, int, int, int);
-/* Nonzero on the frame the screen is touched, probably. */
-int WasTouchPressed(void *);
-/* The touch position: x, y. */
-u16 *GetTouchPosition(void *);
-void PlaySoundEffect(u8 *, int);
 /* Declared with one parameter: the retail call passes only the sprite and
  * leaves r1 as it is. */
 void SetControlVisibility(MenuSprite *);

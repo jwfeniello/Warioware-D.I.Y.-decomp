@@ -1,4 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 #define FIELD(p, n) (*(int *)((p) + (n)))
 
@@ -37,8 +39,6 @@ struct Obj { u8 b[OBJECT_SIZE]; };
 #define CONDITION_HIGH      OFFSET_OF(MicrogameRuntime, conditions[0][0][0].args[2])
 
 extern "C" {
-int IsObjectSlotUsed(u8 *, int), IsObjectRuleSlotUsed(u8 *, int, int),
-    RandomRangeInclusive_01ff80b4(u8 *, int, int);
 void target_01ffd420(u8 *, int, int),
     target_01ffd5a8(u8 *, int, int, int, int, int, int, int);
 }

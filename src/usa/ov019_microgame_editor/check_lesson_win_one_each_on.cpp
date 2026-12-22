@@ -1,9 +1,9 @@
 #include "wwdiy/microgame.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 #define AppState gSaveManagerHigh
 extern "C" {
 extern u8 AppState[];
-unsigned ReadRuleBits(u8 *record, int bit, int width);
 }
 // The microgame being edited.
 #define EDITED_GAME (*(u8 **)(AppState + 0xb2c))

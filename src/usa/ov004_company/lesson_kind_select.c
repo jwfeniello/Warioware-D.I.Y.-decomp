@@ -4,15 +4,15 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov004_company.h"
 
 extern s32 gMessageBank;
 extern u8 gCompanyLessonKind;
 s8 * GetMessageString(void *, s32);
-void PlaySoundEffect(void *, s32);
 void MoveDisplayObjectToObject(void *, void *, u16, s32);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void SetMessageWindowText(void *, s32);
-void AnimateClassKindButtons(void *, u8);
 
 /* Sound played on base.sounds[0] when a kind is chosen. */
 #define SOUND_KIND 0xE

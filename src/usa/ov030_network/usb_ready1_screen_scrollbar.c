@@ -1,18 +1,13 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern const char str_3d_3d_3d_3d[];                   /* the format of an address */
 void target_0223b90c(void);                            /* task, below */
 void window_taskEnd(void);
-void MIi_CpuCopyFast(const void *source, void *target, int size);
-void MIi_CpuCopy16(const void *source, void *target, int size);
-void MI_CpuCopy8(const void *source, void *target, int size);
-void MI_CpuFill8(void *data, int value, int size);
-void DC_FlushRange(const void *data, int size);
 void GXS_LoadBG1Scr(const void *data, int offset, int size);
-int OS_SPrintf(char *target, const char *format, ...);
 int setting_write(int connection);
 
-void scenesetusbready1_endScene(void);
 void target_0223b72c(void); /* scenesetusbready1_procNotFound1, below */
 
 /* ---- Looking for the USB Connector (scenesetusbready1.c) ---- */

@@ -1,16 +1,16 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 extern "C" {
 /* data_ov002_021ed43c {0, 32, 64, 96, 127}: volume by index;
  * data_ov002_021ed434 {-64, -32, 0, 32, 64}: pan by index. */
-extern u8 gShopVolumeByIndex[];
 extern signed char gShopPanByIndex[];
 void NNS_SndArcPlayerStartSeqArcEx(u8 *, int, int, int, int, int), NNS_SndPlayerSetVolume(u8 *, int),
     NNS_SndPlayerSetTrackPan(u8 *, int, int), NNS_SndPlayerSetTempoRatio(u8 *, int),
     NNS_SndPlayerSetTrackPitch(u8 *, int, int);
-int GetTrackPitchForPitch(int, int), GetTempoRatioForPitch(int, int);
 }
 
 #define ALL_TRACKS 0xFFFF                /* track mask of the sound calls */

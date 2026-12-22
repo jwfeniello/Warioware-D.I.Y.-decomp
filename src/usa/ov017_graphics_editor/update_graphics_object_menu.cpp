@@ -1,16 +1,15 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern "C" {
 void UpdateHelpTextAhead(void);
 void UpdateSceneHelpText(GraphicsObjectMenu *);
 void ScrollHelpTextWithShoulderKeys(GraphicsObjectMenu *);
-void SlideBarTextLayer(GraphicsObjectMenu *);
 void UpdatePromptPaletteCycle(GraphicsObjectMenu *, int, int);
-int GetSpriteTileNumber(void *);
 void QueueCanvasToVramDmaCopy(GraphicsSurface *, int, int, int, int);
-void IncrementCounter(GraphicsObjectMenu *, int);
 }
 
 /* The scene's control at 0x38; slot 3 advances it. */

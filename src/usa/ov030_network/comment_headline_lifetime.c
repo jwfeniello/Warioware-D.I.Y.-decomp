@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 void GX_LoadBG1Scr();
 void DWCi_CMNlLoadResource();
@@ -11,9 +12,6 @@ void GX_LoadBG1Char();
 extern char str_char_jtNull_nsc_l[];
 extern char str_char_jbBgHl_ncg_l[];
 extern char *target_02250ca8[2];       /* the headline's screen data for each way in */
-extern void *gDwcUtilMessageFile;
-extern u8 gDwcUtilCommentShown;
-extern void *gDwcUtilHeadline;
 s32 DWCi_CMNlFontFlag();
 s32 DWCi_Entry();
 s32 DWCi_FNTlFormBgEx();

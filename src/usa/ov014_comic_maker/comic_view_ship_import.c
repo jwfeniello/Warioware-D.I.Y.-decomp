@@ -8,6 +8,7 @@ typedef signed char s8;
 #define gShopEntryMode target_021a2c60
 #define gShopEntryBooth target_021a2b94
 #define gShopFreshEntry target_020c0b55
+#include "wwdiy/decls/main_system.h"
 /* The shop's entry mode, booth (the comic booth: SAVE_KIND_COMIC) and
  * message (gShopEntryMessage, 0x50008 + it) for an import. */
 #define IMPORT_SHOP_ENTRY_MODE 2
@@ -17,9 +18,6 @@ typedef signed char s8;
  * clears it) before the ship screen. */
 #define SHIP_KIND_COMIC 2
 
-void ReplaceSceneMode(void *manager, s32 mode);
-void RequestSceneMode(void *manager, s32 mode);
-void ReturnToPreviousScene(void *manager);
 void UpdateSavedCreationCopy(s32 *manager, s32 *buffer, s32 kind);
 void WriteSaveAndWait(s32 *manager);
 void ClearComic(s32 *comic);

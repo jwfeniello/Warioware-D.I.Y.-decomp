@@ -1,12 +1,9 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 #define SLOT_FIELDS 3
 extern "C" {
-/* Field names of "box_us_eu" */
-extern const char gCenterFieldType[]; /* "m_type" */
-extern const char gCenterFieldIndex[]; /* "m_index" */
-extern const char gCenterFieldRecordId[]; /* "recordid" */
 int strcmp(const char *, const char *);
-extern int gCenterCrateKind, gCenterCrateSlot;
 CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int, int);
 }
 

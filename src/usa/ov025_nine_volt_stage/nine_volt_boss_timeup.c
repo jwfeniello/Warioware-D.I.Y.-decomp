@@ -1,10 +1,8 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern int PlaySoundIfEnabled();
-extern int StopSoundEffect();
 extern int CopyWholeTilemap();
-extern int UpdateSpriteImageMatrix();
-extern int SetControlVisibility();
 int IsPlayedGameWon();
 
 /* updateBoss (slot 67): the sky turns red at tick 6; "BOSS STAGE" is shown

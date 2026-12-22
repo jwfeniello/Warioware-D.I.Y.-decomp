@@ -1,16 +1,17 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 /* ShowDateTimeQuestion_data_021e10ac "%d" and 021e10b0 "%02d" (sprintf formats). */
-extern u8 gMessageBank[], target_021e10ac[], str_02d_ov001[];
-void MemClear(u8 *, int),
-    GetDateTimeFields(int, int *, int *, int *, int *), InitTextStringBuffer(u8 *),
-    SetMessageArg(u8 *, int, u8 *), ExpandTextMarkers(u8 *, u8 *),
+extern u8 target_021e10ac[], str_02d_ov001[];
+void MemClear(u8 *, int), InitTextStringBuffer(u8 *),
+    SetMessageArg(u8 *, int, u8 *),
     SizePromptToText(MainMenu *, MainMenuTilemap *, u8 *, int, int, int, int, int),
     FreeTextStringBuffer(u8 *);
 int GetLatestDate(), RTC_GetTime(int *),
     sprintf(u8 *, const u8 *, ...);
-u8 *GetMessageString(u8 *, int);
 }
 
 /* Puts "Is the current date/time of <year>/<month>/<day>, <hour>:<minute>

@@ -1,8 +1,7 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern FriendState gFriendState;
-s32 DWCi_SetError(s32, s32);
-s32 DWC_Free(s32, void *, s32);
 void DWCi_CloseFriendProcess(void);
 
 /* Ends the friend service with an error; a running update is told of it. */

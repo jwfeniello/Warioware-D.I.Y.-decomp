@@ -1,4 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
 typedef struct GpConnection {  /* GameSpy's GPIConnection */
     u8 unused_000[0x23c];
@@ -11,9 +13,7 @@ typedef struct GpConnection {  /* GameSpy's GPIConnection */
 #define GP_CONNECTION ((GpConnection **) gFriendState.control->gpConnection)
 
 void gpDeleteBuddy();
-void MI_CpuFill8();
 extern FriendState gFriendState;
-extern s32 DWCi_GetUserData();
 extern s32 DWCi_CheckLogin();
 s32 gpIsBuddy();
 s32 gpSetStatusA();

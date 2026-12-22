@@ -1,6 +1,7 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 
 s32 ConstructImageBuffer();
 s32 DestructImageBuffer();
@@ -27,11 +28,6 @@ s32 ConstructEventProc();
 s32 MI_CpuFill8();
 s32 __cxa_vec_ctor();
 extern u8 target_0220be54[];
-/* The editor's three vtables: the scene, its resource base (0x5FEDC) and
- * its control (0x38). */
-extern u8 gMicrogameEditorVtable[];
-extern u8 vtable_CGTCEditor[];
-extern u8 vtable_CGTCEditor_0220c1d4[];
 
 /* Constructs the editor scene: every panel (0xD8 bytes) followed by its
  * array of 0x170-byte controls, the sprites, the preview runtime and its two

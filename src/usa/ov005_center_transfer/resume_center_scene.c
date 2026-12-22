@@ -1,6 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
 extern SceneCallback gNoCallback;
-extern int gCenterEntry;
 void LoadCenterScreen(CenterScene *);
 void OpenWfcMenuAfterSettings(CenterScene *);
 void LoadStoreGraphics(void *scene, int show, int load);

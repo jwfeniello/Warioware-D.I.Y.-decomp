@@ -1,7 +1,8 @@
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
-u8 *GetGameBackground(u8 *game), *Get4bppTiledPixelAddress(u8 *pixels, int x, int y, int widthTiles);
+u8 *GetGameBackground(u8 *game);
 void SetCanvasPixel(CanvasSurface *, int, int, u8);
 }
 /* The background is 192 x 128 pixels, 24 tiles wide, 4 bits a pixel. */

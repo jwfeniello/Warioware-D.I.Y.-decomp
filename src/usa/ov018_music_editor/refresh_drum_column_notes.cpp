@@ -1,8 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 extern MusicSong *gMusicEditSong;
-extern int gMusicEditPatternIndex, gMusicEditTrack;
+extern int gMusicEditPatternIndex;
 }
 extern "C" {
 void SetSpriteAnimationIndex(u8 *, short), SetControlVisibility(MusicWidget *, int);

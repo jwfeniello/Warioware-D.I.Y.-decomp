@@ -1,8 +1,8 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 void LoadPaletteFromBuffer(PaletteBuffer *palette, unsigned char *data, int);
-int GetPaletteIndexForTarget(int target);
-void LoadCharacterGraphicsMemory(int target, const void *chars, int, int);
 void CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 void CopyTilemapRectangle(BgLayer *target, int x, int y, int width, int height, BgLayer *source,
                           int sourceX, int sourceY);

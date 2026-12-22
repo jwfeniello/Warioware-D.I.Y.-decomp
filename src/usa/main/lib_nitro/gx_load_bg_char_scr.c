@@ -1,4 +1,5 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_data.h"
 
 extern void MI_DmaCopy32(int channel, const void *source, u32 destination, u32 size);
 extern void MI_DmaCopy16(int channel, const void *source, u32 destination, u32 size);
@@ -19,7 +20,6 @@ extern u32 G2S_GetBG1CharPtr(void);
 extern u32 G2_GetBG2CharPtr(void);
 extern u32 G2_GetBG3CharPtr(void);
 
-extern int gGXDefaultDma;          /* DMA channel of these functions, -1 for none */
 
 /* Up to these sizes the CPU copies. */
 #define DMA32_MINIMUM 0x30

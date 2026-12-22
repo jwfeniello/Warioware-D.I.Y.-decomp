@@ -1,15 +1,17 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov002_shop.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-extern u8 gTutorialScript[], gMessageBank[];
-extern int gShopShelfPage;
+extern u8 gTutorialScript[];
 void HideShopControls(ShopScene *),
-    SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
-    FinishListAnimations(ShopScene *, SceneList *), SetMessageWindowText(u8 *, int);
-int IsTutorialScriptDone(u8 *), GetMessageString(u8 *, int);
+    SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord);
 }
 
 /* Sets up view 6, the second board of booth 3 (ShopFrame.NSCR on the

@@ -1,13 +1,11 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
-extern "C" {
-void StopSoundEffect(u8 *, int);
-void StartDisplayFade(u8 *, int, int, int, int);
-}
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern u8 gMakerCallbacks[], gSound[], gSaveManagerHigh[];
-void StopSongPreview(u8 *, int), StopMusic(void *, int);
+void StopSongPreview(u8 *, int);
 }
 /* The game's editing statistics (GAME_EDIT_STATS, 0xEA6C in
  * wwdiy/microgame.h): `plays` counts test plays, at most 800. */

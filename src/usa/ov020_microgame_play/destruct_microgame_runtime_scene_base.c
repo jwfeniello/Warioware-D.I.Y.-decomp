@@ -2,27 +2,22 @@
 
 /* The control's vtable (ov020 data). */
 #define gPlayControlVtable target_021e7cbc
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern int ** DestructActiveMessage(void *);
-extern int ** DestructDisplayContainer(void *);
 extern int DestructMicrogameRuntime(MicrogameRuntime *);
-extern int DestructSoundPlayer(void *);
-extern int DestructMotion(void *);
 /* DestructSprite again under the plain link name: the array calls
  * pass target_02012898 while the direct calls use DestructSprite, and
  * same_code tells the two relocations apart. */
 extern int target_02012898();
-extern int DestructSprite(void *);
-extern int DestructShelfMedia();
-extern unsigned int * DestructImageBuffer(CanvasSurface *);
-extern unsigned int * DestructPalette(void *);
-extern unsigned int * DestructTilemap(void *);
-extern unsigned char * DestructMicrogameDisplay(void *);
 extern unsigned char gSound[];
 extern unsigned char gPlayControlVtable[];
-extern void * DestructSceneBase(void *, void *);
-extern void FreeSoundDataBuffers(void *);
-extern void __cxa_vec_cleanup(void *, int, int, void *);
 extern void ShutdownSceneThread(MicrogamePlay *);
 
 /* The scene's base-object destructor, run by a subclass's destructor with

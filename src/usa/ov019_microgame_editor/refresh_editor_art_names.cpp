@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern u8 gMessageBank[];
-u8 *GetMessageString(u8 *, int), *GetObjectArtName(u8 *game, int object, int art);
-int HasObjectAnimationFrames(u8 *game, int object, int art);
+u8 *GetMessageString(u8 *, int);
 void DrawSpriteText_020376c4(EditorControl *, u8 *, int);
 }
 

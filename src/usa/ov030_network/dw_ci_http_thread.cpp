@@ -1,18 +1,15 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 extern u8 DWCi_Http_CPSCallback[], DWCi_Http_Thread_data_0224f488[];
-extern int gCpsMyIp;    /* of the socket library; 0: closed by the other side */
 void DWCi_Http_InitCpsSocket(HttpWork *);
 int DWCi_Http_Resolve(HttpWork *);
-void CPS_SocUse();
-void MI_CpuFill8(u8 *, int, int);
 void CPS_SetRootCa(u8 *, int);
 void CPS_SetSsl(int);
-void CPS_SocBind(int, int, int);
 int CPS_TcpConnect();
-void CPS_SocRelease();
-void CPS_SocUnRegister();        /* ends the socket's use by this thread */
 int strlen(char *);
 int CPS_SocWrite(char *, int);   /* sends text */
 void CPS_SocFlush();        /* sends what is left in the buffer */
@@ -20,14 +17,8 @@ int DWCi_Http_Yield(HttpWork *);
 u64 OS_GetTick();
 int CPS_SocGetLength();         /* bytes received, negative: end */
 char *CPS_SocRead(int *);
-void MI_CpuCopy8(char *, char *, int);
-void OS_LockMutex(u8 *);
-void OS_UnlockMutex(u8 *);
 int DWCi_Http_CheckHeaderReceived(HttpWork *);
-void CPS_SocConsume(unsigned);
 u64 UnsignedLongLongDivide(u64, u64);
-void CPS_TcpShutdown();
-void CPS_TcpClose();
 }
 
 /* Fields of the socket library's structures that DWC sets. */

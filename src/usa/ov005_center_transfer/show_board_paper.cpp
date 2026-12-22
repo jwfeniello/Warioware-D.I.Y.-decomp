@@ -1,4 +1,5 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
 struct Receiver {
   unsigned char base[56];
 };
@@ -10,7 +11,7 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
 extern Action gCenterSteps[], gCenterSteps2[];
-void HideBoardPaper(CenterScene *, MenuList *), SetControlVisibility(MenuList *, int);
+void HideBoardPaper(CenterScene *, MenuList *);
 }
 
 /* Chooses what lies on the board: the paper (0) or the Storage Crate (1). The

@@ -1,18 +1,19 @@
 #include "generated/member_callback.h"
 #include "wwdiy/job_editor.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
 extern SaveManagerHigh gSaveManagerHigh;
-extern u8 gMessageBank[];
 /* File names. */
 extern u8 gJobEditorFolder[], str_GTBNameG_NSCR[];
 extern MemberCallbackRecord gJobEditorCallbacks[];
-int GetMessageString(u8 *bank, int message);
-void PickRandomMessageFromBank29(), ResetKeyboardResult(JobTitleEditor *),
-    LoadKeyboard(JobTitleEditor *, int, int, int, int), ShowKeyboardRandomButton(JobTitleEditor *, int),
-    SetKeyboardText(JobTitleEditor *, u8 *), SetControlVisibility(void *, int),
-    JumpObjectMotionToForwardEnd(SceneSprite *), SetMotionReverse(SceneSprite *, int), SetRomDirectory(u8 *),
-    LoadScreenTilemap(BgLayer *, u8 *, int, int), DrawPromptTextLayer(JobEditor *, CanvasSurface *, int);
+void ResetKeyboardResult(JobTitleEditor *),
+    LoadKeyboard(JobTitleEditor *, int, int, int, int),
+    ShowKeyboardRandomButton(JobTitleEditor *, int),
+    SetKeyboardText(JobTitleEditor *, u8 *), SetRomDirectory(u8 *),
+    LoadScreenTilemap(BgLayer *, u8 *, int, int);
 }
 
 /* JOB_CB_EDIT_TITLE, run from the paint button on the title tab: unlocks

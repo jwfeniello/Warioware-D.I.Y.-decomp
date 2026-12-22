@@ -1,8 +1,8 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 // GetPaletteIndexForTarget turns VRAM target flags into a gPalettes index.
-int GetPaletteIndexForTarget(int);
 void CopyPalette(PaletteBuffer *, int, u8 *),
     // (palette, first colour, count, source palette resource, amount)
     LightenPaletteColors(PaletteBuffer *, int, int, u8 *, int),

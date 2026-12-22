@@ -1,12 +1,12 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* the game being edited (CurrentGame) */
-int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item),
-    GetObjectArtFrameCount(u8 *game, int object, int art), GetObjectArtRate(u8 *game, int object, int art);
-void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
-    RefreshEditorFrameButtons(MicrogameEditor *, int), PlaySoundEffect(void *, int),
-    ResetEditorIdleTimer(MicrogameEditor *);
+int IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
+void RefreshEditorFrameButtons(MicrogameEditor *, int), ResetEditorIdleTimer(MicrogameEditor *);
 }
 
 /* Art buttons have ids 20 + art (artButtons[20 + art]); [32] is the cursor. */

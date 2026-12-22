@@ -1,5 +1,10 @@
 #include "wwdiy/factory_settings.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 
 /* The display settings of both screens as this function sets them up:
@@ -61,36 +66,13 @@ extern FactoryLayout target_021e1a2c[];    /* soundOptions */
 extern FactoryLayout target_021e1aec[];    /* eraseSprites */
 extern FactoryLayout target_021e1da4[];    /* buttons */
 extern FactoryLayout target_021e1ea4[];    /* menuItems */
-int LoadCanvasCharFileWithFormat(CanvasSurface *, u8 *, int, int);
-int LoadScreenSoundGroup(u8 *, int);
-void *LoadCellBankFile(int *, u8 *, int);
-void *LoadAnimationBankFile(int *, u8 *, int);
 void SetRomDirectory(u8 *);
-void ResetScreenSettings(ScreenSettings *);
-void ApplyDisplaySettings(ScreenSettings *);
-void PlayMusicOnce(u8 *, int);
-void LoadPaletteFileForTarget(PaletteBuffer *, int, u8 *, int);
-void LoadCharacterGraphicsFile(int, u8 *, int, int);
 void AllocateTilemapCells(BgLayer *, unsigned);
-void FillTilemapRange(BgLayer *, unsigned short);
 void LoadScreenTilemap(void *, u8 *, int, int);
-void ResetBackgroundLayers(BgLayer *);
-void ClearAllBgLayers(BgLayer *);
-void SetSpriteAnimationIndex(void *, short);
-void LoadObjCharFile(int, u8 *, int, int);
-void LoadMessageBank(u8 *, int);
-void SetControlVisibility(void *, int);
-void AddDisplayChild(SceneList *, void *);
-void AttachSpriteWidgetToVector(SceneList *, FactorySprite *, FactoryLayout *, int, void *receiver,
-                                int palette, int characters, int);
-void SetSpriteAnimParams(MenuPromptSprite *, int, int, int);
 void StartMicInput(FactoryMicInput *);
 void InitializeScenePromptControls(FactoryScene *);
-void StartWidgetHop(FactorySprite *);
 void LoadKeyboard(Keyboard *, int, int, int, int);
 void ShowKeyboardRandomButton(Keyboard *, int);
-void LoadMessageWindowThunk(void *);
-void OpenMessageWindow(void *, int);
 void ReleaseFactoryResources(FactoryScene *);
 
 /* The scene's control, the receiver of every callback, from the scene: a

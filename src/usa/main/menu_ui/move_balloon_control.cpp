@@ -1,11 +1,10 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 /* The balloon's callback table: [1] the balloon list's end of movement,
  * [5] a moved object's. */
 extern SceneCallback gBalloonCallbacks[];
-int GetDisplayObjectY(void *), LinearInterpolate(int, int, int, int, int);
-void MoveDisplayObjectTo(void *, int, int, int, int), PlaceDisplayObject(void *, int, int);
 }
 
 /* MoveDisplayObjectTo for the balloon list. The arguments

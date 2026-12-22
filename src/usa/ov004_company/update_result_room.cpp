@@ -1,5 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 /* The scene's member functions run on its control (SceneBase.control at
  * 0x38). The callback table holds them as members of the scene; a
  * static_cast to a member of the control base lowers the adjustment by
@@ -17,12 +21,9 @@ typedef void (Parent::*Callback)();
 #define CALLBACK(index) static_cast<Callback>(gCompanyCallbacks[index])
 extern "C" {
 extern Action gCompanyCallbacks[];
-extern u8 gCompanyDojoResult, gMessageBank[];
 extern u8 gSound[];   /* probably the menu music player */
 extern Callback gNoCallback;
-int GetMessageString(u8 *, int);
-void CopyWholeTilemap(BgLayer *, int, CompanyTilemap *), StartDisplayFade(SceneFade *, int, int, int, int),
-    StopMusic(u8 *, int), PlayMusicOnce(u8 *, int);
+void CopyWholeTilemap(BgLayer *, int, CompanyTilemap *);
 void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise);
 void ShowPromptChoice2(CompanyScene *, int, Callback, Callback, Callback, Callback,

@@ -1,11 +1,12 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern u8 gSaveManager[], gSaveManagerHigh[];
-extern int gShopKind, gEditLock;
-void FinishCreationLoad(u8 *, u8 *), WriteSaveAndWait(u8 *),
-    RequestSceneMode(void *, int);
+extern u8 gSaveManagerHigh[];
+void FinishCreationLoad(u8 *, u8 *);
 }
 
 /* Done callback of the closing transition after a shelf item's edit

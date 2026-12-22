@@ -1,20 +1,19 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 int * GetTransferHolder();
 extern SceneCallback gNoCallback;
 extern SceneCallback gCenterSteps[];
 extern SceneCallback gCenterStepShowChallengeShelf;
 extern int gMessageBank;
 extern CenterWork *gCenterWork;
-int Transfer_QueueWorkerCommand8();
 char * GetMessageString();
 void SetControlVisibility();
 void DrawNoticePage();
 void LoadStoreGraphics();
 void ChangePageFromStore();
 void ShowChallengePage();
-void SetCenterStep();
 void ShowHint();
-void SetFooterButton();
 void HideFooterButtons();
 void StartCenterFadeIn();
 void ShowTopNotice();

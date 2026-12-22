@@ -1,22 +1,20 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern int gGraphicsMenuObject; /* object chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-unsigned short GetObjectFrameTileCount(u8 *, int);
-int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 when empty */
-int GetObjectSize(u8 *, int);         /* object size 0-3 */
-void PlaySoundEffect(GraphicsSound *, int), SetMotionReverse(GraphicsWidgetList *, int),
-    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
+void PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
     ShowObjectArtScreen(GraphicsObjectMenu *),
     UpdateObjectMenuButtons(GraphicsObjectMenu *),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
-    SetUpAnimationPlayer(GraphicsObjectMenu *, int),
-    MoveDisplayObjectToObject(GraphicsWidget *, GraphicsWidget *, int, int);
+    SetUpAnimationPlayer(GraphicsObjectMenu *, int);
 }
 
 /* Entries of the callback table. */

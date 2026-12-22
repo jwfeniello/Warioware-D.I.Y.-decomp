@@ -1,14 +1,9 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
-void GX_DispOff();
-int OS_IsTickAvailable();
-int OS_IsAlarmAvailable();                           /* probably OS_IsAlarmAvailable */
-void OS_Terminate();
-void GX_VBlankIntr(int enabled);
 void FX_Init();                             /* probably FX_Init */
 void FS_Init(int dma);
-void TP_Init();
 void RTC_Init();
 void DWCi_ClearVram();
 void DWCi_HEAPlInit(void *memory);

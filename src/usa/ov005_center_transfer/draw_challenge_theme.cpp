@@ -1,18 +1,18 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 struct Direction {
     signed char x, y;
 };
 /* Fields of ReadChallengeDate */
 enum { ENTRY_START = 0, ENTRY_END = 1, RESULT_DATE = 2 };
 extern "C" {
-void SplitNumberIntoDigits(unsigned *, unsigned count, unsigned number), CopyWideSpace(char *),
-    CopyWideDigit(char *, unsigned digit),
-    DrawBoardText(CenterScene *, const char *, int x, int y, int align, int color),
-    NNSi_G2dTextCanvasDrawString(SceneTextCanvas *, int x, int y, int color, const char *,
-                                 const char **rest, Direction),
-    ReadChallengeDate(CenterScene *, int field, int *year, int *month, int *day, const char *),
-    DrawChallengeTimeLeft(CenterScene *, const char *), QueueCanvasToVram(void *, int, int);
-const char *FindTextLine(const char *, int, int);
+void DrawBoardText(CenterScene *, const char *, int x, int y, int align, int color), NNSi_G2dTextCanvasDrawString(SceneTextCanvas *, int x, int y, int color, const char *,
+                                 const char **rest,
+                                     Direction), ReadChallengeDate(CenterScene *,
+                                     int field, int *year, int *month, int *day,
+                                     const char *), DrawChallengeTimeLeft(CenterScene *,
+                                     const char *);
 Direction NNSi_G2dGetTextDirection(const void *);
 }
 

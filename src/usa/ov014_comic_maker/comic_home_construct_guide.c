@@ -1,4 +1,6 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov014_comic_maker.h"
 typedef int s32;
 typedef short s16;
 
@@ -8,7 +10,6 @@ typedef short s16;
  * prototypes the argument loads are scheduled differently. */
 int ConstructImageBuffer();
 int DestructImageBuffer();
-void ConstructTask(void *virtualBase);
 int ConstructTilemap();
 int DestructTilemap();
 void SetSpriteAnimationIndex(void *image, s16 animation);
@@ -26,12 +27,6 @@ void ConstructEventProc(ComicScript *script);
 int __cxa_vec_ctor();
 s32 ConstructDisplayButton();
 s32 DestructDisplayButton();
-/* The vtables: the table passed to the scene base, the scene's, its virtual
- * base's and its control's. */
-extern s32 gComicHomeBaseVtables;
-extern s32 gComicHomeVtable;
-extern s32 gComicHomeControlVtable;
-extern s32 gComicHomeVirtualBaseVtable;
 extern s32 gComicGuidePose;
 
 /* The constructor: the virtual base first, then the scene base and the

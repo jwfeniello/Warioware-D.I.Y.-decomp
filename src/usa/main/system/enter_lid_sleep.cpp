@@ -1,8 +1,8 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-extern char gBackupDevice;
-void RetryCardOperation(void *), StopAllSequences(SoundSystem *, int),
-    PM_GoSleepMode(int, int, int);
+void StopAllSequences(SoundSystem *, int), PM_GoSleepMode(int, int, int);
 unsigned long long OS_GetTick();
 }
 

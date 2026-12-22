@@ -1,9 +1,6 @@
 #include "wwdiy/system.h"
-extern "C" {
-void FreeSoundDataBuffers(SoundSystem *);
-void *AllocWithFlags(unsigned, int);
-void *NNS_SndHeapCreate(void *, unsigned);
-}
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Makes sure the sound system has its two extra sound heaps: if either is
  * missing, frees both and allocates two 100 KB blocks with a heap on each.

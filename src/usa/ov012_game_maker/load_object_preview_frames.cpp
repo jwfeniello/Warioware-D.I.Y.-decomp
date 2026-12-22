@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 u8 GetObjectSize(u8 *game, int object);
 extern u8 gSaveManagerHigh[];
-extern int gMakerObject;
 int IsObjectSlotUsed(u8 *game, int object), GetObjectArtFrameCount(u8 *game, int object, int animation);
 u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int animation, int frame);
-int GetSpriteTileNumber(u8 *image);
-void InitObjectFrameCanvas(CanvasSurface *canvas, int size), WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles),
-    UploadSpriteTilesToVram(int target, u8 *pixels, int offset, int size, int);
+void InitObjectFrameCanvas(CanvasSurface *canvas, int size),
+    WritePackedTileRegion(CanvasSurface *canvas, u8 *tiles);
 }
 
 /* The image of a sprite, added after the sprite's address: `->image`

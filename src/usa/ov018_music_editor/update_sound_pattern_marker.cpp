@@ -1,11 +1,11 @@
 
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MusicSong *gMusicSong;
-extern int gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
 int IsArrangementHighlighting(ArrangementScene *);
-void SetControlVisibility(MusicWidget *, int);
 }
 
 #define PATTERN_STRIP_WIDTH 192 /* pixels per pattern in the scrolling strip */

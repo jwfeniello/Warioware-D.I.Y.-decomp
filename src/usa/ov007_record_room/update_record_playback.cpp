@@ -3,6 +3,8 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* The frame time: field RECORD_PLAYER_FRAME_TIME_OFFSET of the virtual base,
  * whose offset is in vtable[-3]. */
@@ -10,12 +12,10 @@ typedef int s32;
     (*(s32 *)((u8 *)(player) + (*(s32 **)(player))[-3] + RECORD_PLAYER_FRAME_TIME_OFFSET))
 
 extern "C" {
-void SetEntryAnimation(void *, s32, s32);
 void SeekTempoTiming(MusicTiming *, s32);
 void PlayNextRecord(RecordPlayer *);
 void PlayRecordNote(RecordPlayer *, s32, s32, s32, s32);
 void PlayRecordDrum(RecordPlayer *, s32, s32, s32);
-void SetSpriteAnimationIndex(u8 *, s32);
 }
 
 /* Plays the loaded record, every frame. While playing (and the position

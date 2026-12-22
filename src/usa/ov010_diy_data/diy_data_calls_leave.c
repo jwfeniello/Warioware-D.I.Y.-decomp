@@ -1,8 +1,7 @@
 #include "wwdiy/diy_data.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_system.h"
 
-void ReturnToPreviousScene(void *manager);
-void StopStreamEffect(void *player);
 void WriteSaveAndWait(void *save);
 void SetUpDiyData(DiyData *data);
 void ReleaseDiyDataResources(DiyData *data);

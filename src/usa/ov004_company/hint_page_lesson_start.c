@@ -4,6 +4,9 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern SceneCallback gNoCallback;
 extern int gSound;
@@ -15,12 +18,8 @@ extern u8 gCompanyLesson;
 extern u8 gCompanyLessonKind;
 s16 GetCompanyListSelection(void *, u8);
 s8 * GetMessageString(void *, s32);
-void RequestSceneMode(void *, s32);
-void PlayMusicOnce(void *, s32);
 void CopyWholeTilemap(void *, s32, void *);
-void StartDisplayFade(void *, s32, s32, s32, u8);
 void StartTutorial(void *, s32, s32, s32);
-void SetMessageWindowText(void *, s32);
 void CheckCompanyNotice(void *, u32);
 void ShowExplanationPicture(void *, s16, u8);
 

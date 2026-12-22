@@ -1,9 +1,8 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern AcBlocks gAcBlocks;
-void MI_CpuCopy8();
-void *DWCi_AC_GetMemPtr();
-u32 DWCi_AC_GetPhase();
 u8 DWCi_ConvConnectAPType();
 
 /* Copies the id of the hotspot connected to (10 bytes); 0 if it is none

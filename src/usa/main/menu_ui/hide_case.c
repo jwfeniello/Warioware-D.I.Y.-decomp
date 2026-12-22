@@ -1,10 +1,10 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Callbacks are copied as two words. */
 typedef struct { unsigned int word[2]; } CallbackWords;
 #define CLEAR_CALLBACK(callback) (*(CallbackWords *)&(callback) = *(const CallbackWords *)&gNoCallback)
 extern int gNoCallback;
-void ClearMotion(void *motion);
 void ScrollCase(CreationCase *, CreationCase *);
 
 /* The motion's x and y inside MenuList.motion (MenuSprite.motionX). */

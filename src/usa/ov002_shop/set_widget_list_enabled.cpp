@@ -1,6 +1,7 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Bit 7 of the control flags (SCENE_CONTROL_LOCKED) as a bit field. */
 struct LockBits {
@@ -8,7 +9,6 @@ struct LockBits {
 };
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-void SetControlVisibility(ShopControl *, int);
 void PlayMotionWithCallback(ShopControl *, int, MemberCallbackRecord);
 }
 

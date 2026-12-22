@@ -3,19 +3,15 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 #define NULL 0
 
 extern EditorCallback gNoCallback;   /* the empty callback */
 extern u8 gSaveManagerHigh[];
-s32 IsObjectRuleSlotUsed(void *, s32, s32);
-s32 IsSaveFlag2ClearOrEditLocked(void);
-u32 JumpObjectMotionToEnd(void *);
 void AdvanceStepSequence(EditorStateMachine *, s32);
-void PlaySoundIfEnabled(void *, s32);
-void StopSoundPlayer(void *, s32);
-void ClearMotion(void *);
-void SetControlVisibility(void *, s32);
-void PlaceDisplayObject(void *, s16, s16);
 void SelectEditorStageTab(MicrogameEditor *, void *);
 void RefreshEditorObjectToolbar(MicrogameEditor *, s32, s32, s32);
 void LoadEditorRecordControls(MicrogameEditor *, s32);

@@ -1,12 +1,13 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[];
-extern int gEditLock, gShipKind;
-extern u8 gSaveManager[];
-void SetControlVisibility(ShipList *, int), CountShippedCreation(u8 *, int),
-    CountShippedJobOrLesson(u8 *, int), CountShippedJobGame(u8 *), SetCreationHeaderChecksum(ShipHeader *),
-    SetCreationBodyChecksum(ShipHeader *), StartOwnSavingWindow(ShipScreen *), AdvanceLessonAndStartSavingWindow(ShipScreen *),
+void CountShippedCreation(u8 *, int), CountShippedJobOrLesson(u8 *, int),
+    CountShippedJobGame(u8 *), StartOwnSavingWindow(ShipScreen *),
+    AdvanceLessonAndStartSavingWindow(ShipScreen *),
     FinishJobAndStartSavingWindow(ShipScreen *);
 }
 

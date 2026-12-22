@@ -1,9 +1,9 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern "C" void UpdatePromptPaletteCycle(MakerMatic *scene, int a, int frameTime);
 extern "C" void UpdateHelpTextAhead(void);
 extern "C" void ScrollHelpTextWithShoulderKeys(MakerMatic *scene);
-extern "C" void IncrementCounter(MakerMatic *scene, int kind);
 
 /* The scene's control (SceneBase.control); slot 3 of its vtable is its
  * update, called with the frame time. */

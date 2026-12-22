@@ -1,4 +1,6 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* NNSG2dCharCanvas's methods (SceneCharCanvas.methods). */
 typedef struct CharCanvasMethods {
@@ -8,12 +10,6 @@ typedef struct CharCanvasMethods {
 
 void NNS_G2dCharCanvasInitForBG(SceneCharCanvas *canvas, void *characters, int width,
                                 int height, int colorMode);
-void NNS_G2dMapScrToCharText(void *screen, int width, int height, int left, int top,
-                             int screenWidth, int firstCharacter, int palette);
-void MIi_CpuClearFast(unsigned int value, void *destination, int size);
-int GetGraphicsTileBase(unsigned int target);
-int GetBackgroundLayerIndex(unsigned int target);
-void *GetBackgroundMapAddress(unsigned int target);
 
 /* A function-local static of the retail code, with its guard bit: the
  * first call's `topRow` is kept for every later call. */

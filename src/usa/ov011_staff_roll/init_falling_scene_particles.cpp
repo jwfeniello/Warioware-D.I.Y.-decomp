@@ -1,7 +1,7 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 extern unsigned char gRandom[];
-int RandomRangeInclusive_01ff80b4(unsigned char *, int, int);
 void SetSpriteAnimationIndex(unsigned char *, short);
 }
 

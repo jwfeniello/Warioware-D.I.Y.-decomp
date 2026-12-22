@@ -1,5 +1,6 @@
 #include "wwdiy/company.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef int s32;
 
@@ -13,7 +14,6 @@ extern SaveManager gSaveManager;
 /* gWorkCreation: SaveManager.workBuffers[1], holding the job. */
 extern u8 target_021b5d24[];
 extern SaveManagerHigh gSaveManagerHigh;
-extern void RequestSceneMode(void *, u32);
 
 /* Opens the job editor on the job in work buffer 1 (COMPANY_CALLBACK_START_JOB
  * and _START_SAVED_JOB): makes it the creation to write, requests scene

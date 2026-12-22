@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern SceneCallback gCompanyCallbacks[];
-void ShowButtonStateAndPlaySound(CompanyScene *, CompanySprite *, int, int, int);
-void StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
 /* The steps room's back button (sprites19BC0[6]): fades out to the

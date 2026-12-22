@@ -1,13 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 extern "C" {
-extern u8 gMessageBank[];
-int ReadRuleBits(const void *bits, int start, int width), ClampRuleValue(int, int, int),
-    ReadSignedRuleBits(const void *bits, int start, int width), GetMessageString(u8 *, int),
-    /* Probably IsRuleItemLocked (renames file): 1 when the item may not be edited. */
+int ReadRuleBits(const void *bits, int start, int width),
+    ReadSignedRuleBits(const void *bits, int start, int width),
     target_02206510(MicrogameEditor *, int object, int rule, int item);
 void ShowSlidingEditorControl_022032e4(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
-    DrawPromptTextLayer(MicrogameEditor *, u8 *image, int text),
     ShowEditorQuestionButtons(MicrogameEditor *);
 void RestartMicrogameRuntime(MicrogameRuntime *), StartEditorObjectMotionPreview(MicrogameEditor *),
     ShowSetupStagePreview(MicrogameEditor *), UpdateRegionPopupButtons(MicrogameEditor *),

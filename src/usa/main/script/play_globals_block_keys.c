@@ -1,19 +1,11 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_data.h"
 
 int ReadScriptBoolean();
-/* The buttons; byte 0x78 lets the game see them. */
-extern unsigned char gKeyInput[];
 #define KEY_INPUT_ENABLED 0x78
-extern int gPlayTempo;
 extern int gPlayList;
-extern int gPlayMode;
-extern int gPlayMaxLives;
 extern int gPlayGame;
 extern int gPlayHighScores;
-extern int gPlayHighScoreCount;
-extern int gPlaySet;
-extern int gPlayRoundRule;
-extern int gPlayListLength;
 extern unsigned int gScriptOperands;
 #define PLAY_TEMPO_NORMAL 120
 

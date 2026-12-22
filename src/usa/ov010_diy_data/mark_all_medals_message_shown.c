@@ -1,8 +1,8 @@
 #include "wwdiy/diy_data.h"
+#include "wwdiy/decls/main_data.h"
 
 /* SaveRecord.flags, declared as bytes and written through a cast: an
  * unsigned int variable compiles with other registers. */
-extern unsigned char gSaveFlags[];
 extern unsigned char gSaveManagerHigh[];
 /* SaveManagerHigh.dirty (wwdiy/save.h) as an offset. */
 #define DIY_DATA_SAVE_DIRTY 0xb08

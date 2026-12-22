@@ -1,24 +1,18 @@
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern unsigned char gMessageBank[];
 extern unsigned char gSound[];
 extern char gMicrogameEditorFolder[];  /* "Menu/GTC" */
 extern char gLayerOrderScreenFile[];  /* "GTCEPri0.NSCR" */
 void AdvanceStepSequence(EditorStateMachine *state, int);
-void SetControlVisibility(void *, int);
 int IsNewRuleLocked(MicrogameEditor *editor);
-const char *GetMessageString(unsigned char *, int);
-void DrawPromptTextLayer(MicrogameEditor *editor, unsigned char *image, const char *text);
-void SetMotionReverse(void *, int);
-void JumpObjectMotionToForwardEnd(EditorControl *);
 void SetRomDirectory(const char *directory);
 void LoadScreenTilemap(BgLayer *, const char *file, int, int);
-void FillTilemapSequence(BgLayer *, int x, int y, int firstCell, int width, int height);
-void LoadScreenSoundGroup(unsigned char *player, int group);
-int IsSaveFlag2ClearOrEditLocked(void);
-void PlaySoundIfEnabled(void *, int);
 }
 
 #define MUSIC_LAYER_ORDER 0x16E     /* on sound29E8 */

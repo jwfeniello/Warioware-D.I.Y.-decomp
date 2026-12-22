@@ -1,17 +1,16 @@
 /* GameSpy GP: deleting a buddy. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 #define NULL 0
 
 void ArrayFree();
-void gsifree(void *memory);
 void gpiRemoveProfile(GPIConnection **connection, GPIProfile *profile);
 void gpiProfileMap(GPIConnection **connection,
                    int (*function)(GPIConnection **, GPIProfile *, void *), int data);
 void gpiSetErrorString(GPIConnection **connection, const char *text);
 extern char str_Invalid_profile[];
-extern char str_sesskey_020c4a08[];
-extern char str_final_020c4a2c[];
 extern char str_delbuddy[];
 extern char str_delprofileid[];
 int gpiFixBuddyIndices(GPIConnection **connection, GPIProfile *profile, void *data);

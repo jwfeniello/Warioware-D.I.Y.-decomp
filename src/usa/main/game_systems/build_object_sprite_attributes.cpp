@@ -1,4 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
@@ -10,10 +12,8 @@ extern u8 gOamManagers[];
 // BuildObjectSpriteAttributes_bss_021a1b70: `count` (+0xb98) counts the OAM entries added this frame.
 struct OamCount { u8 pad[0xb98]; u32 count; };
 extern OamCount target_021a1b70;
-u32 GetObjectFrameTile(u8 *game, u32 object, u32 art, u32 frame);
 void SetSpriteAttributes(void *out, s32 x, s32 y, u32 priority, u32 mode, u32 mosaic, u32 flags, u32 shape,
                          u32 depth, u32 tile, u32 palette, u32 affine);
-void NNS_G2dEntryOamManExOam(void *manager, void *oam, u32 order);
 }
 
 #define OAM_MANAGER_SIZE 0x30

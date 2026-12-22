@@ -1,6 +1,6 @@
 typedef int s32;
 
-extern s32 gSaveManager;
+#include "wwdiy/decls/main_data.h"
 s32 IsItemRowObtained(void *, s32, s32);
 
 /* For stages 0-4, whether every built-in game of item row `stage` is

@@ -1,6 +1,7 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
@@ -8,9 +9,6 @@ extern u8 gMessageBank[];
 extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
 extern int gGraphicsSelectorObject;                  /* object of the animation selector */
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
-int GetObjectSize(u8 *, int), GetFreeObjectTileCount(u8 *);
-int CountObjectArts(u8 *, int), CountArtBlocks(u8 *, int, int),
-    GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation */
 u8 *GetMessageString(u8 *, int);
 void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),

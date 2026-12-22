@@ -1,20 +1,12 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 #define CRATE_RECORD_FIELDS 10
 extern "C" {
 extern CenterWork *gCenterWork;
-/* Field names of "box_us_eu" */
-extern const char gCenterFieldType[]; /* "m_type" */
-extern const char gCenterFieldIndex[]; /* "m_index" */
 extern const char gCenterFieldOwnerId[]; /* "ownerid" */
-extern const char gCenterFieldRecordId[]; /* "recordid" */
-extern const char gCenterFieldEnable[]; /* "m_enable" */
 extern const char gCenterFieldFileId[]; /* "m_file_id" */
-extern const char gCenterFieldHeader[]; /* "m_header" */
-extern const char gCenterFieldFileSize[]; /* "m_file_id.size" */
-extern const char gCenterFieldFileTime[]; /* "m_file_id.create_time" */
-extern const char gCenterFieldFileDownloads[]; /* "m_file_id.downloads" */
-int strcmp(const char *, const char *), IsCreationHeaderValid(u8 *),
-    IsCreationHeaderChecksumValid(u8 *, u8 *);
+int strcmp(const char *, const char *), IsCreationHeaderChecksumValid(u8 *, u8 *);
 void MI_CpuCopy8(void *, void *, int);
 }
 

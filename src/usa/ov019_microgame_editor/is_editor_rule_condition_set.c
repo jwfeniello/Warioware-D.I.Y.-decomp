@@ -1,9 +1,9 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 extern u8 gSaveManagerHigh[];
-extern s32 gEditLock;   /* EDIT_SESSION_LESSON while a lesson runs */
 s32 IsLessonActionOpened();
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).

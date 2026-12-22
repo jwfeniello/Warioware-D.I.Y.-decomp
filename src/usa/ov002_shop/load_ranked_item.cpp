@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* The group of a ranked entry as StartCreationLoad takes it: 0 the player's
  * own items, 1 the built-in ones. */
@@ -10,13 +13,9 @@ struct Point {
 };
 extern "C" {
 extern Point gNoCallback, gShopSteps[];
-extern int gShopShelfPage, gShopEntryTab, gShopSlot, gShopKind;
 /* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. */
-extern u8 gSaveManager[], gSaveWorkBuffer[];
 ShopRankEntry *GetRankingEntry(ShopScene *, int, int, int);
-int StartCreationLoad(u8 *, u8 *, int, int, int);
-void StartMotionDelay(SceneList *, int), SetSelectedEntryPanelCallback(ShopScene *, int),
-    SetMotionReverse(MenuSprite *, int), SetControlVisibility(MenuSprite *, int);
+void SetSelectedEntryPanelCallback(ShopScene *, int);
 }
 
 /* The save group a ranked item is loaded from: the player's shelves for

@@ -3,6 +3,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* A canvas as the parameter type of CopyCanvasLayerBuffer (02012c1c), which
  * is called here as a C++ method. The names Obj and Object_02012c1c are part
@@ -44,20 +47,11 @@ extern "C" {
 s32 GetCanvasClearColor(GraphicsEditor *editor); /* canvas clear colour */
 void DrawSelectionFrame(GraphicsEditor *editor);
 extern u8 target_021a2b63;  /* when set, a part edit starts empty */
-extern s32 gGraphicsPartY; /* part edits: source y in tiles */
-extern s32 gGraphicsPartHeight; /* part edits: height in tiles */
-extern s32 gGraphicsPartX; /* part edits: source x in tiles */
-extern s32 gGraphicsPartWidth; /* part edits: width in tiles */
-extern s32 gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern u8 gPaintScreenCallbacks[]; /* member function pointer table */
-void DestructImageBuffer(void *p);
-void ConstructImageBuffer(void *p);
-void InitCanvasSurface(void *p, s32 w, s32 h);
 void FillCanvas(void *p, s32 v);
 void CopySurfacePixelRegion(void *p, s32 a, s32 b, s32 c, s32 d, void *e, s32 f, s32 g);
 void WritePackedTileRegion(void *p, s32 v);
 void DrawScaledTileMask(void *p, s32 a, s32 b, s32 c, s32 d);
-void SetSpriteAnimationIndex(void *p, s16 v);
 void MapTileLayerToBg(void *p, s32 x, s32 y, s32 a, s32 b, s32 c, s32 d);
 void ClampCanvasScrollAndUpdateArrows(GraphicsEditor *editor);
 void target_021f311c(GraphicsEditor *editor); /* ShowEditedImageOnSubScreen in the differential sources */

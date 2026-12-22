@@ -1,11 +1,12 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
-extern BgLayer gSubBg3;     /* gBgLayers[7], sub BG3 */
-int IsCreationHeaderValid(u8 *);
-void SetTileLayer(MakerMaticPreview *, u8 *, int, int),
-    MapTileLayerToBg(MakerMaticPreview *, int, int, int, int, int, int),
-    DrawTiledWindow(BgLayer *, int, int, int, int, BgLayer *), FillTilemapRange(BgLayer *, int);
+void MapTileLayerToBg(MakerMaticPreview *, int, int, int, int, int, int),
+    DrawTiledWindow(BgLayer *, int, int, int, int, BgLayer *);
 }
 /* The thumbnail's place on the sub screen, in tiles, and its frame. */
 #define THUMBNAIL_X 4

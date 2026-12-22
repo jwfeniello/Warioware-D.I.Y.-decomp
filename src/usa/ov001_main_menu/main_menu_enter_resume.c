@@ -1,4 +1,6 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The sound group the menu screens share and the menu's music, a sequence
  * number (PlayMusicOnce starts it unless it plays already, probably). */
@@ -6,14 +8,10 @@
 #define MAIN_MENU_MUSIC 0x14F
 #define MAIN_MENU_MUSIC_FADE 16    /* frames */
 
-extern int gMainMenuSelection;
 extern unsigned char gSound[];
 void StartSceneBase(MainMenu *menu);
 void SetUpMainMenu(MainMenu *menu);
-void LoadScreenSoundGroup(void *sound, int group);
 void target_02005f30(void *sound, int sequence);
-void StopMusic(void *sound, int frames);
-void RequestSceneMode(void *manager, int mode);
 
 /* Vtable slot 2: opens the main menu with the first building selected, and
  * starts its music. */

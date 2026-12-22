@@ -1,14 +1,14 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 extern int GetObjectArtRate();
-extern int _s32_div_f();
 extern u32 gGraphicsEditObject; /* object being edited */
 extern u32 gGraphicsEditAnimation; /* animation being edited */
 extern GraphicsAppState gSaveManagerHigh;
 extern u8 target_021ff900[]; /* u32 per speed setting; the frame time is 0xF000000 / entry */
-extern void SetEntryAnimation();
 
 /* Shows the speed setting of the edited animation (GetObjectArtRate)
  * on speedWidgets[6] (animation 0 for speeds 0-1, 1 for 2, 2 for 3-4) and

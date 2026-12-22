@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 extern "C" {
 void SetControlVisibility(u8 *, int), SetEntryAnimation(u8 *, int, int);
-int _s32_div_f(int, int);
+#include "wwdiy/decls/main_lib_c_runtime.h"
 }
 
 #define DIGIT_SPRITE_SIZE 368            /* sizeof(MenuSprite), wwdiy/menu_ui.h */

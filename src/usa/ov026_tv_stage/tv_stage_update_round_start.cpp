@@ -1,10 +1,10 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 void UpdateTvSignalIcon(TvStage *stage);
 int GetTvTimelinePicture(TvStage *stage, int tick, TvTimelineStep *steps, int count, int loopFrom);
 void SetTvPicture(TvStage *stage, int picture);
-void SetSpriteAnimationIfChanged(SpriteImage *image, short animation);
 }
 
 /* updateRoundStart (slot 48), every frame: the picture flickers (two frames

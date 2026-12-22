@@ -1,7 +1,7 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gCenterSteps[], gNoCallback;
-void StopSoundEffect(unsigned char *, int);
 int HasPartnerAccepted(CenterScene *, int, int, int);
 }
 

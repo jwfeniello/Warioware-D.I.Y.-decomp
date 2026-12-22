@@ -2,8 +2,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_system.h"
 
-s32 GetPaletteIndexForTarget(s32);
 void CopyPaletteRange(void *, s32, void *, s32, s32);
 
 /* Palette buffer indexes by VRAM target (GetPaletteIndexForTarget): sub

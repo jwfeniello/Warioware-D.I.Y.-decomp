@@ -1,10 +1,10 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 int SaveFrameBuffersToBackup();
 int RestoreFrameBuffersFromBackup();
-extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCGTGEditor;
-void *__dynamic_cast();
 
 /* The interpreter's variable `index`, null if there is none. */
 EventScriptOperand *GetScriptVariableSlot(EventScriptState *script, unsigned int index) {

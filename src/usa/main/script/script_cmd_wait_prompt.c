@@ -1,8 +1,8 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
-extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCGTSEditor;
-void *__dynamic_cast();
 
 /* ov018 NoteEditor.baseControl: a control at 0x234B4 (wwdiy/music_editor.h). */
 #define NOTE_EDITOR_CONTROL(editor) ((MenuSprite *)((unsigned char *)(editor) + 0x234B4))

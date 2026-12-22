@@ -1,8 +1,8 @@
 #include "wwdiy/center_exchange.h"
 /* gSaveManager.record.playerName */
 #define gPlayerName target_021a2d5f
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern unsigned char gPlayerName[];
 void SetControlVisibility(MenuSprite *, int), SetSpriteAnimationIndex(unsigned char *, short),
     DrawCatalogOwner(CenterScene *, const char *);
 }

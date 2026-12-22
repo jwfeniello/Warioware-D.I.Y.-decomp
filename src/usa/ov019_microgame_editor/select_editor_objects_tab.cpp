@@ -1,9 +1,12 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-void ShowTimedButtonHint(MicrogameEditor *, void *, int, int), SetEntryAnimation(EditorControl *, int, int),
-    FinishSpriteImageAnimation(void *), RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int),
-    PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
+void RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int),
+    ResetEditorIdleTimer(MicrogameEditor *);
 }
 
 /* Switches to tab 1 unless it is already shown: the counterpart of

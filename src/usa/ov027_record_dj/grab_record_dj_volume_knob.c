@@ -1,9 +1,9 @@
 typedef unsigned short u16;
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern int gTouchInput;
-extern void ShowButtonStateAndPlaySound(), PlaySoundEffect();
-extern u16 *GetTouchPosition();
 
 /* Press handler of the volume knob (RECORD_DJ_CB_GRAB_VOLUME): the knob
  * follows the stylus (RECORD_DJ_CB_DRAG_VOLUME) until it is lifted

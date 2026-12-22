@@ -1,21 +1,19 @@
 
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 #define RECORD_BYTES 0x10000
 #define RECORD_BACKGROUND 0x100 /* 192x128 background, 24 x 16 tiles, packed */
 
 extern "C" {
-extern int gGraphicsEditFrame; /* frame being edited */
-extern int gGraphicsPartHeight, gGraphicsPartX, gGraphicsPartY, gGraphicsPartWidth; /* part height, x, y, width (tiles) */
 extern u8 target_02205520[];
-void SetRomDirectory(u8 *), FreeHeapLocked(u8 *), ClearGame(u8 *),
-    LoadFile(u8 *, u8 *), ValidateLoadedCreation(u8 *, int, int),
-    ReleaseImageBuffer(GraphicsCanvas *), ConstructImageBuffer(GraphicsSurface *),
-    InitCanvasSurface(GraphicsSurface *, int, int), WritePackedTileRegion(GraphicsSurface *, u8 *),
+void SetRomDirectory(u8 *), FreeHeapLocked(u8 *), LoadFile(u8 *, u8 *),
+    WritePackedTileRegion(GraphicsSurface *, u8 *),
     CopyCanvasLayerBuffer(GraphicsCanvas *destination, GraphicsCanvas *source),
-    CopySurfacePixelRegion(GraphicsCanvas *, int, int, int, int, GraphicsSurface *, int, int),
-    DestructImageBuffer(GraphicsSurface *);
+    CopySurfacePixelRegion(GraphicsCanvas *, int, int, int, int, GraphicsSurface *, int, int);
 u8 *AllocWithFlags(int, int);
 }
 

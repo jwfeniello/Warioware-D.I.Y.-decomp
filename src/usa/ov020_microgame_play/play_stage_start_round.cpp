@@ -1,8 +1,8 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern void *gActiveMessageVtable[];
-void ConstructDisplayContainer(void *);
 void StartSceneBase(MicrogamePlay *play);
 void InitPlayScene(MicrogamePlay *play);
 }

@@ -1,10 +1,9 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gShipCallbacks[];
-int GetPaletteIndexForTarget(int);
-void ClearAllBgLayers(BgLayer *);
-void SetControlVisibility(ShipList *, int);
-void StartDisplayFade(SceneFade *, int, int, int, int);
 void HideShipLists(ShipScreen *);
 }
 

@@ -1,5 +1,6 @@
 typedef int s32;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gNoCallback;
 extern s32 gShopView;
@@ -7,7 +8,6 @@ extern s32 gShopKind;
 extern s32 gShopEntryMode;
 extern s32 gSaveManager;
 void SlideNumberRows(void *, s32, s32);
-void SetControlVisibility(void *, s32);
 void DrawStatPanelScores(void *, s32 *);
 void DrawStatPanelSales(void *, s32 *);
 

@@ -1,22 +1,20 @@
 #include "generated/member_callback.h"
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
 extern MemberCallbackRecord gJobEditorCallbacks[];
-extern u8 gMessageBank[];
-int GetMessageString(u8 *bank, int message);
 void SizePromptToText(JobEditor *, u8 *frame, int message, int, int, int, int, int);
 void ShowPromptChoice2(JobEditor *, u8 *, MemberCallbackRecord first,
     MemberCallbackRecord second, MemberCallbackRecord, MemberCallbackRecord,
     MemberCallbackRecord);
-/* gSaveManager.workBuffers[1]: the game being worked on. */
-extern u8 gWorkCreation[];
 /* The word at gSaveManager + 0x23000 (SaveManager.savedCopy in
  * wwdiy/save.h) holds a pointer to a game here; ov012 compares the edited
  * game with it the same way, so it is probably the game as last saved. */
 extern u8 target_021c5d24[];
-int AreGamesEqual(u8 *, u8 *);
 void LeaveJobEditor(JobEditor *);
 }
 

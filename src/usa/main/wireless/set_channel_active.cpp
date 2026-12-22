@@ -1,15 +1,14 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
 /* sets peer `aid`: connected, value, data */
 void SetMpPeer(MpSRMgr *, int aid, int connected, int value, int data),
     QueueMpGreetingRecords(MpSRMgr *, unsigned char aid),
-    /* queues peer-state records about `aid` */
     QueuePeerStateRecords(MpSRMgr *, int aid, int state),
     MarkChannelEntries(MpSRMgr *, int aid),
-    DropQueuedRecordsForAid(MpSRMgr *, int aid), ResetMpHandle(MpSysRecvHandle *),
+    DropQueuedRecordsForAid(MpSRMgr *, int aid),
     MarkMpReceiversDone(MpSRMgr *, int aid);
-unsigned OS_DisableInterrupts();
-void OS_RestoreInterrupts(unsigned);
 }
 
 /* On the parent, records that child `aid` connected or disconnected. A

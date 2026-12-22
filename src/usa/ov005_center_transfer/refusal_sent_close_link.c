@@ -1,8 +1,8 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wireless.h"
 extern SceneCallback gNoCallback;
 extern SceneCallback gCenterSteps[];
-extern void *gMpMgr;
-int IsMpSessionOff(void *);
 int AreHandlesDone(CenterScene *, int commands, int send, int receive);
 void CloseLink(CenterScene *, int);
 void StopLinkTransfers(CenterScene *);

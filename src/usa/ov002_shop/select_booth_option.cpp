@@ -1,18 +1,21 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
 extern ShopKindMessages gShopBoothOptionMessages;
-extern int gShopBooth, gShopOption, gShopEntryMode, gShopKind;
-void HideShopControls(ShopScene *), SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
-    LayOutBoothOptions(ShopScene *, int), SetMenuCategoryControlVisibility(ShopScene *),
-    SetEntryAnimation(MenuSprite *, int, int), ResetShopSpriteMotion(ShopScene *, MenuSprite *),
-    ShowShopMessageText(ShopScene *, int), SetControlVisibility(MenuSprite *, int),
-    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *), SlideInBoothOptionDisplay(ShopScene *),
-    MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int), StartSlotWidgetSlide(ShopScene *, int),
-    SetMotionHop(u8 *, int);
+void HideShopControls(ShopScene *),
+    SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
+    LayOutBoothOptions(ShopScene *, int),
+    SetMenuCategoryControlVisibility(ShopScene *),
+    ResetShopSpriteMotion(ShopScene *, MenuSprite *),
+    ShowShopMessageText(ShopScene *, int),
+    SlideInBoothOptionDisplay(ShopScene *),
+    StartSlotWidgetSlide(ShopScene *, int);
 }
 
 /* Selects option `choice` (0-2) of the booth view of booths 0-2

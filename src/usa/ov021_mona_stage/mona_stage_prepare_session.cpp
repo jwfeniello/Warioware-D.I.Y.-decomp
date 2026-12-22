@@ -1,4 +1,6 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The widget list as a C++ class: slot 16 takes a control off the list. */
 struct SpriteList {
@@ -23,10 +25,10 @@ struct SpriteList {
 #define SetUpMonaSession MonaStage_SetUpSession
 extern "C" {
 extern MonaStageTables gMonaTables;
-int GetPaletteIndexForTarget(int);
-void ReleaseImageBuffer(CanvasSurface *), ReleaseTilemapCells(Tilemap *), SetUpMonaSession(MonaStage *),
+void ReleaseTilemapCells(Tilemap *), SetUpMonaSession(MonaStage *),
     LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int),
-    LoadCharacterGraphicsMemory(int, int, int, int), CopyWholeTilemap(BgLayer *, int, Tilemap *);
+    LoadCharacterGraphicsMemory(int, int, int, int),
+    CopyWholeTilemap(BgLayer *, int, Tilemap *);
 }
 
 /* Hook prepareSession: takes the film's sprites off the screen, frees the

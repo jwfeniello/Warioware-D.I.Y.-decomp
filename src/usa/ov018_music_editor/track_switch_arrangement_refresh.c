@@ -1,6 +1,7 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 PlaySoundEffect();
 SetControlVisibility();
@@ -18,8 +19,6 @@ NotifyArrangementPattern();
 SetArrangementMode();
 SelectArrangementSlot();
 BuildSoundPatternBeatMasks();
-extern u8 gMessageBank[];
-extern s32 gArrangementSelectedSlot; /* selected arrangement slot */
 extern MusicSong *gMusicSong;
 s32 GetMessageString();
 

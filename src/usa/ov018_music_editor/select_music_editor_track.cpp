@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-extern int gMusicEditTrack;
-extern u8 gMessageBank[];
 void SetMusicSettingSpriteFrame107(NoteEditor *, int), SetMusicSettingSpriteFrame10C(NoteEditor *, int);
 int GetMessageString(u8 *, int);
 }
@@ -12,18 +12,21 @@ struct F {
   u8 low : 1, middle : 6, high : 1;
 };
 extern "C" {
-extern u8 gMusicEditorMode;          /* editor mode flag (ToggleSoundEditorMode) */
 extern const u8 gKeyboardKeyShapes[];  /* enum KeyShape per note slot */
-void UpdateTrackSelectorSprite(NoteEditor *), ShowTrackSelectionControls(NoteEditor *),
-    LoadScoreBackgroundForTrack(NoteEditor *), DrawScoreGridTiles(NoteEditor *), PasteSelectedNotes(NoteEditor *),
-    RefreshScoreNoteSprites(NoteEditor *), RefreshReferenceNoteSprites(NoteEditor *), RefreshPatternOverview(NoteEditor *),
-    PositionOverviewFrame(NoteEditor *), UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *),
-    UpdateTrackIndicatorSprite(NoteEditor *), HideScoreControlsWhileBusy(NoteEditor *),
-    NNS_SndPlayerStopSeqByPlayerNo(int, int), SetControlVisibility(void *, int),
-    ShowTimedBarText(NoteEditor *, int, int), SetSpriteAnimationIndex(u8 *, short),
-    ClearMotion(u8 *),
+void UpdateTrackSelectorSprite(NoteEditor *),
+    ShowTrackSelectionControls(NoteEditor *),
+    LoadScoreBackgroundForTrack(NoteEditor *), DrawScoreGridTiles(NoteEditor *),
+    PasteSelectedNotes(NoteEditor *), RefreshScoreNoteSprites(NoteEditor *),
+    RefreshReferenceNoteSprites(NoteEditor *),
+    RefreshPatternOverview(NoteEditor *), PositionOverviewFrame(NoteEditor *),
+    UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *),
+    UpdateTrackIndicatorSprite(NoteEditor *),
+    HideScoreControlsWhileBusy(NoteEditor *), SetControlVisibility(void *, int),
+    ShowTimedBarText(NoteEditor *, int, int),
+    SetSpriteAnimationIndex(u8 *, short), ClearMotion(u8 *),
     PushShownMotionKeyframe(u8 *, unsigned short, short, short, short, int),
-    CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *), PlaySoundEffect(MusicSound *, int);
+    CopySoundTrackIcon(MusicInstrumentPicker *, MusicWidget *),
+    PlaySoundEffect(MusicSound *, int);
 }
 
 #define FIRST_TRACK_PLAYER 11  /* sequence player of track 0 */

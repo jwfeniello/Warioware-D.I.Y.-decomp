@@ -1,15 +1,14 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-int GetSpriteTileNumber(void *image);
 void NNS_G2dCharCanvasInitForOBJ1D(SceneCharCanvas *canvas, void *characters, int width, int height, int colorMode);
 void NNS_G2dTextCanvasInit(SceneTextCanvas *text, SceneCharCanvas *canvas, const void *font, int hSpace, int vSpace);
 int NNSi_G2dFontGetTextWidth(const void *font, int hSpace, const char *string);
 int NNSi_G2dFontGetTextHeight(const void *font, int vSpace, const char *string);
-void HandleTextColorModeTag(unsigned short tag, void *info);
 void DrawOrientedTaggedText(SceneTextCanvas *text, int x, int y, int color, const char *string,
                             void (*tagHandler)(unsigned short, void *), void *context);
-void QueueCanvasToVram(CanvasSurface *surface, int target, int offset);
 }
 
 /* A sprite label: 10 x 2 OBJ tiles, 80 x 17 pixels of text area. */

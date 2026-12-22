@@ -1,14 +1,14 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef unsigned char u8;
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
 /* gSaveWorkBuffer: gSaveManager + 0x3000, SaveManager.workBuffers[0]. */
-extern "C" u8 gSaveWorkBuffer[], gSaveManager[];
 extern "C" SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
 extern "C" SceneCallback gNoCallback;
 /* UpdateSaveLoad: nonzero when the save manager is idle. */
-extern "C" int UpdateSaveLoad(void *manager, void *buffer),
-    StartCreationLoadFrom(void *manager, void *buffer, int kind, int source, int slot, struct SaveRecord *record);
+extern "C" int StartCreationLoadFrom(void *manager, void *buffer, int kind, int source, int slot, struct SaveRecord *record);
 
 /* Shelf loading step (SHELF_HANDLER_LOAD, on the button list): once the
  * save manager is idle, starts loading the selected slot's creation into

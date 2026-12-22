@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
@@ -6,7 +7,6 @@ typedef unsigned char u8;
 /* gTouchInput; GetTouchPosition returns the current touch x and y. */
 struct TouchInput { u8 padding_0[2068]; unsigned field_814; };
 extern "C" TouchInput gTouchInput;
-extern "C" u16 *GetTouchPosition(TouchInput *);
 
 /* The sprite class's virtual methods up to slot 10, which moves the
  * sprite to (x, y), probably. */

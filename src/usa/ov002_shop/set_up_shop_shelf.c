@@ -3,6 +3,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* func_0203f134: sets the shelf up (copies the save record into its copy,
  * sets its source, selected slot and page, ...). */
@@ -10,12 +12,6 @@ s32 SetUpShelf();
 /* Read at byte offsets 0x4C and 0x50: the pair {0, SHELF_SOURCE_ITEMS} at
  * data_ov002_021ed298, the shelf source of options 0 and 1. */
 extern s32 target_021ed24c;
-extern s32 gShopOption;
-extern s32 gShopKind;
-extern s32 gShopEntryMode;
-extern s32 gShopShelfPage;
-extern s32 gShopSlot;
-u32 SetControlVisibility();
 
 /* Sets the shelf up for the booth's option (OpenBoothOption, the
  * start routine): option 0 shows the player's own items, 1 the built-in

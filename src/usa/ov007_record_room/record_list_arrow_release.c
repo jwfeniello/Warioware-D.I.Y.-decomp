@@ -2,9 +2,9 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern SceneCallback gNoCallback;
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
 /* Release (and slide-off) handler of the list's up arrow: ends the repeated
  * scrolling by clearing the arrow's release, leave and step callbacks. */

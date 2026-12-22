@@ -1,6 +1,6 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void exit(int status);
 extern int raise(int signal);
 extern ExitWork gExitWork;
 

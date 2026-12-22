@@ -5,15 +5,15 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern s32 gMessageBank;
 extern u8 gCompanyDoor;
 s8 * GetMessageString(void *, s32);
-void PlaySoundEffect(void *, s32);
 void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
 void MoveDisplayObjectToObject(void *, void *, u16, s32);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void SetMessageWindowText(void *, s32);
 void DrawLobbyDoors(void *, u8);
 
 /* A halfword at +0x12 of widgets[0], probably its current y (the snap

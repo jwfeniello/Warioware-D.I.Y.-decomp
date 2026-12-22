@@ -1,11 +1,11 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gComicWork[];
-extern int gComicSelectedPanel;
 int IsComicPanelUsed(ComicHome *, u8 *, int);
-void ChooseComicPanel(ComicHome *, int), MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int),
-    SetControlVisibility(SceneList *, int);
+void ChooseComicPanel(ComicHome *, int);
 }
 #define ATTRIBUTES(sprite) ((ComicSpriteAttributes *)&(sprite)->attributes)
 

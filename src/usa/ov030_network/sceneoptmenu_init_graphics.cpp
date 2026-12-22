@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 struct Path22 {
     char text[22];
@@ -11,8 +12,6 @@ extern Path22 str_char_ybBgOption_ncl_l;
 extern Path23 str_char_ybBgOption1_ncl_l;
 extern const char str_char_jbBgOption_ncg_l[], str_char_jb5OptMenu_nsc_l[];
 void DWCi_BM_GetWiFiInfo(void *info);
-void MI_CpuCopy8(const void *source, void *target, int size);
-void DC_FlushRange(const void *data, int size);
 }
 
 /* Loads the background. Until the console has a Wi-Fi ID, the palettes of

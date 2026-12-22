@@ -2,6 +2,8 @@ typedef unsigned char u8;
 typedef int s32;
 typedef short s16;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern s32 *gSaveWriteRecord;  /* the current game: GraphicsAppState.game of 021cad24 */
@@ -10,12 +12,6 @@ extern GraphicsCallback gNoCallback; /* the empty callback */
 /* The tiles and the frame count of animation (object, animation). */
 s32 CountArtBlocks(s32 *game, s32 *object, s32 animation);
 s32 GetObjectArtFrameCount(s32 *game, s32 *object, s32 animation);
-void SetEntryAnimation(void *widget, int frame, int animation);
-void SetControlVisibility(void *widget, int on);
-void SetSpriteAnimationIndex(void *image, s16 animation);
-void PlaceDisplayObject(void *list, int x, int y);
-void MoveDisplayObjectTo(void *list, int x, int y, int a, int b);
-void JumpObjectMotionToEnd(void *list);
 void PlayMotionWithCallback(void *list, int slot, GraphicsCallback callback);
 }
 

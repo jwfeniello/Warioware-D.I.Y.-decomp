@@ -1,10 +1,9 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-void LoadCharacterGraphicsMemory(int target, const void *chars, int, int),
-    CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
+void CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 void UpdateTvSignalIcon(TvStage *stage);
-void SetControlVisibility(StageSprite *sprite, int visible);
 }
 
 /* updateCommand (slot 51): the zoom into the television, a picture per tick:

@@ -9,17 +9,13 @@ typedef unsigned char u8;
 #define CloseCardRead target_02003314
 #define CloseCardReadArg1 target_02003314_a1
 #define CloseCardReadArgs2 target_02003314_a2
+#include "wwdiy/decls/main_system.h"
 s32 CloseCardReadArg1(s32);
 s32 CloseCardReadArgs2(s32, s32);
-s32 OpenCardReadIfClosed(s32);
 s32 WriteCardPages(u32, s32 *, s32, s32);
 s32 SendCardCommand82(s32);
 s32 SendCardCommand85(s32, s32);
 s32 SendCardCommand84(s32);
-s32 WaitCardReady(s32);
-s32 CloseCardRead(void);
-s32 RestartCardRead(u32);
-s32 CheckCardTransferArguments(s32, s32, s32, s32);
 
 #define CARD_BLOCK_SIZE 0x20000    /* 128 KB */
 #define PAGE_TRIES 3

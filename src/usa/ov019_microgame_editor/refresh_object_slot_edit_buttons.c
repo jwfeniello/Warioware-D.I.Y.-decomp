@@ -2,16 +2,15 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern u8 gSaveManagerHigh[];
-extern s32 gEditLock;   /* edit permission (EDIT_SESSION_LESSON in a lesson) */
-s32 IsObjectRuleSlotUsed(void *game, s32 object, s32 rule);
 /* The lock tests return 1 when the part may NOT be edited. */
 s32 IsNewRuleLocked(MicrogameEditor *);
 s32 IsRuleLocked(MicrogameEditor *, s32 object, s32 rule);
-void JumpObjectMotionToForwardEnd(EditorControl *);
-void SetMotionReverse(EditorControl *, s32);
-void SetEntryAnimation(EditorControl *, s32, s32);
 
 /* The game being edited; addressed from 021cad24 like the retail code. */
 #define EDITED_GAME (*(void **)(gSaveManagerHigh + 0xB2C))

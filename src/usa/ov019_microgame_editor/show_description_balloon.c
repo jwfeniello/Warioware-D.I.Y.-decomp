@@ -1,11 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* Width of the balloon of each kind, in pixels (20, 36, 180). */
 extern int gDescriptionBalloonWidths[];
-extern void SetControlVisibility(EditorControl *, s32);
-extern void SetEntryAnimation(EditorControl *, s32, s32);
 
 #define BALLOON_WIDTH(kind) gDescriptionBalloonWidths[kind]
 #define SCREEN_HEIGHT 192

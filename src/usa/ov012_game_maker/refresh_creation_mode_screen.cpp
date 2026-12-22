@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 /* OAM attribute 2 of a tab button as bit fields: bits 10-11 the priority
  * (SCENE_SPRITE_PRIORITY_MASK); written through the bit field the code
  * matches. */
@@ -16,9 +19,6 @@ struct TabButtonView {
 };
 extern "C" {
 extern struct { u8 pad[MAKER_GAME_OFFSET]; u8 *game; } gSaveManagerHigh;
-extern int gMakerTab, gMakerAssemblyItem;
-void SetControlVisibility(void *control, int visible), QueueCanvasToVram(CanvasSurface *canvas, int target, int offset);
-int GetSpriteTileNumber(u8 *image);
 void UpdateMakerHelpText(MicrogameMaker *scene);
 void ShowMakerTabPreview(MicrogameMaker *scene);
 void DrawCommandText(MicrogameMaker *scene);

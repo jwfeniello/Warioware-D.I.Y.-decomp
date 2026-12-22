@@ -1,12 +1,11 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[];
-extern u8 gMessageBank[];
-int GetMessageString(void *, int);
-int IsInStore(CenterScene *);
-void ShowWindowText(CenterScene *, int text, void *window, void *frame),
-    ShowPromptPlain(CenterScene *, void *window, SceneCallback done), PlaySoundEffect(void *, int),
-    SetCenterStep(CenterScene *, int, SceneCallback);
+void ShowPromptPlain(CenterScene *, void *window, SceneCallback done);
 }
 
 /* Leaves the store's shelves: "Please wait!" (0x07007e) until the running

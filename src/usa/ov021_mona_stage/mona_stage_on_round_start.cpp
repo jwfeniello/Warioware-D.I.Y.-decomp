@@ -1,9 +1,10 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int _s32_div_f(int, int);
-void SetControlVisibility(StageSprite *, int), SetSpriteAnimationIndex(SpriteImage *, int),
-    StopSoundEffect(u8 *, int), PlaySoundIfEnabled(u8 *, int),
+void SetControlVisibility(StageSprite *, int),
+    SetSpriteAnimationIndex(SpriteImage *, int),
     MonaStage_SetScoreDigits(MonaStage *, int);
 }
 

@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-void OS_JoinThread();
 void DWC_Auth_Abort();
 extern s32 DWC_Http_Abort();
 extern Netcheck gNetcheck;

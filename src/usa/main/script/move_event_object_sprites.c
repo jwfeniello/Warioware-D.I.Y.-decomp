@@ -1,7 +1,6 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void PlaceDisplayObject(MenuSprite *, int x, int y);
-void MoveDisplayObjectTo(MenuSprite *, int x, int y, int frames, int curve);
 
 /* Moves an object's sprites to (x, y), at once or in `frames` frames. The
  * sprites are addressed as the object plus i * 4, as in the retail code. */

@@ -1,4 +1,5 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* Addresses and sizes the linker puts in. */
 extern char gLinkerDtcm[];
@@ -10,7 +11,6 @@ extern char gLinkerSharedAreaEnd[];
 extern char gLinkerArm9WorkRamEnd[];
 
 extern OSArenaWork gOSArenaWork;
-extern u32 OS_GetConsoleType(void);
 
 #define IRQ_STACK_END ((u32)gLinkerDtcm + 0x3F80)
 

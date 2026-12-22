@@ -1,6 +1,6 @@
 extern "C" {
 int GetUtf8SequenceLength(const unsigned char *);
-void *strncpy(void *, const void *, unsigned);
+#include "wwdiy/decls/main_lib_c_runtime.h"
 }
 
 #define LINE_CHARS 18  // characters per line of `text`

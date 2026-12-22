@@ -1,10 +1,10 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
 
  GetTransferHolder();
  WriteSaveAndWait();
  CopyFriendFlags();
  CopyWifiDataToSave();
-extern int gSaveManager;
 extern int gSaveManagerHigh;
 int Transfer_IsUserDataDirty();            /* statusUserDataDirty */
 

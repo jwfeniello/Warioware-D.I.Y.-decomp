@@ -1,15 +1,12 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 }
 /* prompt_positions.h declares the scene and controls of these calls as
  * u8 pointers. */
 #define SCENE(home) ((u8 *)(home))
-extern "C" {
-void SetMotionReverse(MenuSprite *, int);
-void StartMotionDelay(SceneList *, int);
-}
 
 /* The import picker's OK (COMIC_CB_PRESS_IMPORT_OK, proposed
  * PressImportPanelOk): switches off the prompt background's widget and

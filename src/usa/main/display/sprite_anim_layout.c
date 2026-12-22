@@ -1,10 +1,9 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 void SwapVectorSizes();
 void SwapVectorData();
 void InitSpriteImageAnimation();
-void SetSpriteAnimationIndex();            /* (image, sequence) */
-void SetSpriteAnimationIfChanged();              /* the same, unless it already plays */
 void ApplyDisplayLayout();
 
 /* Older version, not used by the build (the current one is in

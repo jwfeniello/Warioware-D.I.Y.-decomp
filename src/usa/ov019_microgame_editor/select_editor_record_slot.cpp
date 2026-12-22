@@ -1,16 +1,21 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord gMicrogameEditorCallbacks[], gNoCallback;
-int IsObjectRuleSlotUsed(u8 *game, int object, int rule), IsWinConditionGroupUsed(u8 *game, int group),
-    IsNewRuleLocked(MicrogameEditor *), IsWinConditionsLocked(MicrogameEditor *);
-void LoadEditingRule(MicrogameEditor *), ReturnMessageBar(MicrogameEditor *),
-    SetControlVisibility(EditorControl *, int), MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int),
+int IsWinConditionGroupUsed(u8 *game, int group),
+    IsNewRuleLocked(MicrogameEditor *),
+    IsWinConditionsLocked(MicrogameEditor *);
+void LoadEditingRule(MicrogameEditor *),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord),
-    RefreshObjectSlotEditButtons(MicrogameEditor *), RefreshWinGroupToolbar(MicrogameEditor *),
-    PlaySoundEffect(void *, int), ResetEditorIdleTimer(MicrogameEditor *);
+    RefreshObjectSlotEditButtons(MicrogameEditor *),
+    RefreshWinGroupToolbar(MicrogameEditor *),
+    ResetEditorIdleTimer(MicrogameEditor *);
 }
 
 /* The game being edited (data_021cad24 + 0xB2C, CurrentGame); addressed

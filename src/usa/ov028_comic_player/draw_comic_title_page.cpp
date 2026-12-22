@@ -1,7 +1,7 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
-int GetPaletteIndexForTarget(int);
 void BuildTextGlyphs(ComicText *, int, int, int, int, int, int, int, int, u8 *, int,
                      u8 *, int, int, int),
     LoadPaletteData(PaletteBuffer *, int, u8 *, int, int);

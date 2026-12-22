@@ -2,29 +2,25 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern "C" {
 extern u8 target_0219f010[];
-extern u8 gMessageBank[];
 extern u8 gSaveManagerHigh[];
 void AdvanceStepSequence(EditorStateMachine *p, u32 v);
-void ReleaseImageBuffer(void *p);
 void UpdateMicrogameInputAndSimulation(MicrogameRuntime *p);
-void SetControlVisibility(EditorControl *p, int v);
 void SetEntryAnimationIfChanged(EditorControl *p, int a, int b);
 int IsMicrogameEndDelayElapsed(MicrogameRuntime *p);
 int IsMicrogameTimeUp(MicrogameRuntime *p);
 void StopTrialPlay(MicrogameEditor *o, EditorControl *p);
 int IsNewRuleLocked(MicrogameEditor *o);
-u32 GetMessageString(u8 *p, u32 id);
-void ShowBarTextThenDefault(MicrogameEditor *o, u32 v);
 void UpdatePreviewTimeDisplay(MicrogameEditor *o);
-void DrawNextMessageGlyph(MicrogameEditor *o);
-void NNS_SndPlayerSetVolume(void *p, s32 v);
-int GetSpriteTileNumber(void *p);
 void QueueCanvasToVramDmaCopy(void *p, int a, int b, int c, int d);
 int CountDownIdleTimer(MicrogameEditor *o);
-void IncrementCounter(MicrogameEditor *o, int v);
 }
 
 /* The scene control's vtable; slot 3 is its per-frame update. */

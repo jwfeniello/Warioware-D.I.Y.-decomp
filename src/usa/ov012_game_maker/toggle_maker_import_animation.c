@@ -2,10 +2,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern s32 gMakerObject;
-void PlaySoundEffect(void *sound, s32 effect);
-void SetMotionReverse(void *control, s32 active);
 void LayoutMakerAnimationPreviews(MicrogameMaker *scene, s32 object, s32 onlyMarked);
 void UpdateMakerImportAnimationsButton(MicrogameMaker *scene);
 void DrawMakerImportAnimationRow(MicrogameMaker *scene, s32 animation);

@@ -1,4 +1,5 @@
 #include "generated/script_command.h"
+#include "wwdiy/decls/main_script.h"
 /* This file does not include wwdiy/menu_ui.h: through it gScreens is
  * declared as scene.h's ScreenSettings array, and reaching the window
  * enable words through a cast of it compiles to different registers. It
@@ -41,7 +42,6 @@ extern DisplayMasks gScreens;
  * called). */
 extern u8 gTypeInfoCGTSEditor[], gTypeInfoCRTEditor[];
 void LoadUpperScoreBackground(u8 *), OpenScriptTextWindow(u8 *, int);
-short ReadScriptS16(u8 *, short *, const void *);
 void StartMaskTransition(Mask *, int, int, int), RestoreMaskDisplay(Mask *);
 }
 /* Operand i of the current command (ScriptCommand.operands[i]), from the

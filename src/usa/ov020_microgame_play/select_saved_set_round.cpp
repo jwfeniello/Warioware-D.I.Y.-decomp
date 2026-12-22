@@ -1,11 +1,11 @@
 #include "wwdiy/microgame_play.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/ov020_microgame_play.h"
 extern "C" {
 extern SaveManager gSaveManager;
 void ShuffleIndexes(RandomState *, int *order, int count);
 /* SaveRecord.groupSlots[kind][slot]: nonzero when the slot holds a creation. */
 int GetShelfSlotEntry(SaveManager *, int kind, int slot);
-void ClampInt(int *value, int min, int max);
 void ApplyTempoRule47(PlayRoundList *, int round, int size, int index, int cycle);
 void ApplyTempoRulePerCycle(PlayRoundList *, int round, int size, int index, int cycle);
 void ApplyTempoRule48A(PlayRoundList *, int round, int size, int index, int cycle);

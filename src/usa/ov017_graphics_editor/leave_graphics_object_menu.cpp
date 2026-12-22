@@ -1,13 +1,15 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 extern u8 gSound[]; /* passed to StopMusic */
-void PlayMotionWithCallback(void *, int, MemberCallbackRecord), SlideObjectNameLabel(GraphicsObjectMenu *, int),
-    StartDisplayFade(void *, int, int, int, int), StopMusic(u8 *, int);
+void PlayMotionWithCallback(void *, int, MemberCallbackRecord),
+    SlideObjectNameLabel(GraphicsObjectMenu *, int);
 }
 
 #define CALLBACK_LEAVE_SCENE 59 /* MarkField10Dirty_021fd0d4: SetSceneDirtyFlag */

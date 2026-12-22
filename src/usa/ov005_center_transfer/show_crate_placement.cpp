@@ -1,4 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 struct Parent {
     int entry;
 };
@@ -8,8 +10,6 @@ struct Derived : Parent {};
 typedef void (Derived::*DerivedCallback)();
 extern "C" {
 extern Callback gNoCallback, gCenterSteps2[];
-extern u8 gMessageBank[];
-int GetMessageString(void *, int);
 void SetSignalShown(CenterScene *, int, int),
     RunShelfPage(CenterScene *, int picking, int show, int first, int prepare,
                                        Callback placed, Callback, Callback, Callback, DerivedCallback),

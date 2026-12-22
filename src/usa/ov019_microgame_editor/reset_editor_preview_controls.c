@@ -1,9 +1,9 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 void RestartMicrogameRuntime();
-void SetControlVisibility();
 void PositionObjectSpriteOverlays();
 extern EditorCallback gNoCallback;   /* the empty callback */
 

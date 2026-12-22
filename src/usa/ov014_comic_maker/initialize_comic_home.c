@@ -1,15 +1,12 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
 typedef struct { u32 word[2]; } Copy2;
 extern Copy2 gNoCallback;
-extern s32 gComicHomeTab;
-extern s32 gComicGuidePose;
-extern s32 gComicSelectedPanel;
-extern u8 gComicImporting;
-void StartDisplayFade(void *control, s32 mode, s32 frames, s32, u8);
 /* func_ov014_021defd8 (not matched): loads the screen's files and builds
  * its controls (SetUpComicHome). */
 void target_021defd8(ComicHome *home);

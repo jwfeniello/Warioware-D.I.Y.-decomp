@@ -1,10 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-extern int gPlayTempo, gPlayMode, gPlayMaxLives, gPlayGame,
-    gPlayHighScores, gPlayHighScoreCount, gPlaySet, gPlayRoundRule,
-    gPlayList, gPlayListLength, gEditLock;
-void RequestSceneMode(void *, int);
+extern int gPlayGame, gPlayHighScores, gPlayList;
 }
 
 #define PLAY_TEMPO 120

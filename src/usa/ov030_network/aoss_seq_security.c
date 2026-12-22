@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 typedef struct AossSequenceId {        /* who, and which message */
     u8 mac[6];
@@ -9,7 +10,6 @@ void aoss_CryptSeqNo();
 void AOSS_Memcpy();
 u32 AOSS_Ntohs();
 extern char str_MELCO[];
-extern u8 gAossPeerMac[8];
 s32 SOC_Cleanup();
 s32 AOSS_Memcmp();
 s32 AOSS_Strlen();

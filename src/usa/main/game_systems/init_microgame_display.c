@@ -1,12 +1,10 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 
-extern int InitCanvasSurface();
 extern int SetRomDirectory();
-extern int AllocWithFlags();
-extern int FreeHeapLocked();
-extern int LoadPaletteFile();
-extern int SetTileLayer();
 
 extern const char str_Menu_Misc_020c0f50[]; /* Menu/Misc */
 

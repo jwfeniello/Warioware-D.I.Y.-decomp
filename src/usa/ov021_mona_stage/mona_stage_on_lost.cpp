@@ -1,14 +1,14 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int _s32_div_f(int num, int den);
 u64 RuntimeU32Div(unsigned int num, unsigned int den);   /* the remainder is the high word */
 unsigned int NextMicrogameRandomValue(RandomState *);
 int RandomRangeInclusive_01ff80b4(RandomState *, int low, int high);
 void SetControlVisibility(StageSprite *, int);
 void SetSpriteAnimationIndex(SpriteImage *, int);
 void UpdateSpriteImageMatrix(SpriteImage *);
-void PlaySoundEffect(u8 *, int);
 void SetSoundPlayTempo(MonaStage *, u8 *sound);
 extern short FX_SinCosTable_[];            /* sine, cosine; 4096 angles */
 }

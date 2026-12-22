@@ -1,7 +1,7 @@
 #include "wwdiy/multiplayer_calls.h"
 
 #define CheckFailed target_0201856c      /* MpAssertFailed, below */
-void OperatorDelete_02002878(void *memory);
+#include "wwdiy/decls/main_system.h"
 unsigned target_020189dc(MpSRHandle *handle, unsigned packet); /* GetSimpleSendOffset, below */
 unsigned target_02018dc0(MpSRHandle *handle, unsigned packet); /* GetRecordSendOffset, below */
 extern const MpHandleVtable target_020c0a28;

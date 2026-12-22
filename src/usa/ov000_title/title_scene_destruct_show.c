@@ -1,35 +1,29 @@
 #include "wwdiy/title_screen.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/ov000_title.h"
 typedef int s32;
 typedef unsigned char u8;
 
 /* The declarations are those of the matched code (typed prototypes can
  * change the order arguments are loaded in). */
 s32 ** DestructActiveMessage(s32 **);
-s32 ** DestructDisplayContainer(s32 **);
 extern s32 gSound;
 /* The vtables: vtable_CTitle_021e3200 (the scene), 021e3260 (its control at
  * 0x38), 021e32d0 (the virtual base at 0x983C); 021e2a34 is the table the
  * scene base takes. */
 extern s32 target_021e2a34;
 extern s32 target_021e3200;
-extern s32 vtable_CTitle;
-extern s32 vtable_CTitle_021e32d0;
 s32 DestructSoundPlayer(void *);
-s32 DestructMotion(void *);
-s32 DestructSprite(void *);
-void * DestructImageBuffer(void *);
-void * DestructTilemap(void *);
-void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
 void PlayMusicOnce(void *, s32);
 void StopMusic(void *, s32);
-void SetControlVisibility(void *, s32);
-void __cxa_vec_cleanup(void *, s32, s32, void *);
-void FreeTitleSceneResources(void *);
 void LoadTitlePanelMainBg0(void *, s32);
 void LoadTitlePanelSubBg0(void *, s32);
 void LoadTitlePanelMainBg1(void *, s32);
-void SetTitleBrightnessDark(void *, s32, s32);
 
 /* gScreens[SCREEN_MAIN] + 0x68, a word wwdiy/scene.h pads (2 in the
  * opening, 0 at the title). */

@@ -4,15 +4,13 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
-/* Declared without parameters, as in the matched source. */
-int PlaySoundOnce();
-int DrawCanvasBrushLine();
 int ResetEditorIdleTimer();
 int UpdateCanvasEdgeScroll(); /* drag edge scrolling and the rectangle steps */
-extern u8 gKeyInput[]; /* pad state: u32 keys at 0, valid flag at 0x78 */
 extern u8 gTouchInput[]; /* touch history */
-extern s32 gGraphicsEditFrame;  /* frame being edited */
 s16 GetCanvasTouchY();
 s32 GetClampedCanvasX();
 s32 GetClampedCanvasY();

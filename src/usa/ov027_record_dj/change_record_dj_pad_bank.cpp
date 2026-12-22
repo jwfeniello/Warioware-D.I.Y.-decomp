@@ -1,10 +1,8 @@
 #include "generated/member_callback.h"
 #include "wwdiy/record_dj.h"
-extern "C" {
-void ShowButtonStateAndPlaySound(void *, void *, int, int, int),
-    MoveDisplayObjectBy(void *, int, int, int, int), PlaySoundEffect(void *, int),
-    SetControlVisibility(void *, int);
-}
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Press handler of the two bank arrows: the five bank labels move one
  * place down (up arrow, next bank) or up (previous bank), the bank number

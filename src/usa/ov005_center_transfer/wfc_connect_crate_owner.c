@@ -1,12 +1,11 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern SceneCallback gCenterStepShowConnectMenu;
 extern SceneCallback gCenterStepShowCrateOwnerPage_4;
 #define kShowConnectMenu gCenterStepShowConnectMenu  /* 021e4690 */
 #define kShowCrateOwnerPage gCenterStepShowCrateOwnerPage_4  /* 021eb764 */
-extern int gSaveManager;
-extern int gSaveRecord2000;
 extern int gSaveManagerHigh;
 
 /* "Back" in the Wi-Fi menu: slides to the first menu. */

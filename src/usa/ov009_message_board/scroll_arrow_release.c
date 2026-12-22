@@ -1,7 +1,7 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern SceneCallback gNoCallback;
-void ShowButtonStateAndPlaySound(void *, void *, unsigned char, int, int);
 
 /* The up arrow is let go (BOARD_HANDLER_UP_RELEASE): releases the button
  * and clears the callbacks ScrollMenuListUp set, which stops the repeat. */

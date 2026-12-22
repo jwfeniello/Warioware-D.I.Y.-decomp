@@ -1,10 +1,9 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char uchar;
 
 extern int QueueMpStates();
 extern int GetMpTargetState();
-extern int OS_DisableInterrupts();
-extern int OS_RestoreInterrupts();
 
 /* Starts looking for parents as a child: from an idle session queues the
  * step to MP_STATE_SCANNING; once that is queued, sets child mode and

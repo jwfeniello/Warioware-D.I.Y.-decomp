@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 /* An EditorControl with its flags as bit fields: bit 3 is CONTROL_VISIBLE,
  * bit 7 CONTROL_BUSY. Taking the address of the bit-field byte inside
  * EditorControl compiles differently. */
@@ -8,7 +9,6 @@ struct FlagControl {
   unsigned char b0 : 3, shown : 1, b1 : 3, busy : 1;
   u8 rest[335];
 };
-extern "C" void SetMotionReverse(EditorControl *, int);
 
 /* Deactivates toolbar control 9 when none of the 15 object buttons
  * (objectButtons[1 + object]) is shown and free of CONTROL_BUSY. */

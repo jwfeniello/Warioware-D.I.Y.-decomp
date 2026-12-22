@@ -2,6 +2,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/itcm.h"
 
 /* The control's virtual methods; slot 9 releases its children. */
 struct ControlMethods {
@@ -16,7 +17,6 @@ struct ControlMethods {
     virtual void reserved_8();
     virtual s32 releaseChildren(...);
 };
-extern "C" s32 ReleaseImageBuffer(...);
 extern "C" s32 FreeHeapLocked(...);
 extern "C" s32 FreePalette(...);
 extern "C" s32 ReleaseTilemapCells(...);

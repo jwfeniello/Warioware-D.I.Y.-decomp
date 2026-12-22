@@ -1,11 +1,11 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_display.h"
 
 extern "C" {
 void SetStageSpritePosition_ov026(StageSprite *sprite, short x, short y);
 void UpdateSpriteImageMatrix(SpriteImage *image);
 void SetSpriteAnimationIndex(SpriteImage *image, short animation);
 void SetControlVisibility(StageSprite *sprite, int visible);
-void SetSpriteAnimParams(StageSprite *sprite, int cells, int animations, int firstTile);
 }
 
 /* OBJ drawing priorities (SpriteImage.priority). */

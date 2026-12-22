@@ -1,8 +1,8 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 CreationHeader *GetReceiveBuffer(CenterScene *, int kind, int);
 int GetLatestDate();
-void SetCreationHeaderChecksum(CreationHeader *), SetCreationBodyChecksum(CreationHeader *);
 }
 #define MAX_COPIES 999
 

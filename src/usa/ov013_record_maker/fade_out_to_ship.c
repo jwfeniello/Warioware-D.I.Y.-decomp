@@ -1,10 +1,11 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_display.h"
 
 typedef int s32;
 
 extern int gSound;  /* probably the menu music player */
 extern SceneCallback gRecordHomeHandlers[];
-extern int StopMusic(), StartDisplayFade();
+extern int StopMusic();
 
 /* "Ship it?", yes (HOME_HANDLER_SHIP_CONFIRMED): fades the screen out,
  * then goes to the ship scene (HOME_HANDLER_GO_SHIP), and fades the menu

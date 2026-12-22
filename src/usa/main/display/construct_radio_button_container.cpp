@@ -3,11 +3,11 @@ class Receiver;
 typedef void (Receiver::*Callback)(void *);
 /* The radio callback table (enum DisplayRadioHandler) and its vtable. */
 #define gRadioButtonHandlers target_020c050c
+#include "wwdiy/decls/main_graphics.h"
 #define gRadioGroupVtable vtable_CRadioButtonContainer
 extern "C" {
 extern Callback gRadioButtonHandlers[], gNoCallback;
 extern const DisplayMethods gRadioGroupVtable[];
-void ConstructDisplayContainer(DisplayRadioGroup *group);
 }
 
 #define CALLBACK(field) (*(Callback *)&(field))

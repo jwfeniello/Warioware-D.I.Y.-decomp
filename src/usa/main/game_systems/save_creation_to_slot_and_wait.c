@@ -1,9 +1,9 @@
 #include "wwdiy/save.h"
 
 #define gBackupDevice target_0219f920  /* cartridge backup (save) device */
-extern int gBackupDevice;
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 int FindFreeCreationBlock(SaveManager *manager, int kind);
-void WaitForDeviceWorker(int *device);
 
 /* Stores the creation being written (SaveManager.writeRecord) in a free
  * cartridge block of kind `kind` and puts it in slot `slot`, waiting for the

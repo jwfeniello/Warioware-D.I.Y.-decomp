@@ -1,16 +1,15 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 int IsArrangementHighlighting(ArrangementScene *);
-void InitTempoTiming(MusicTiming *, int);
 int GetShownSongOption(ArrangementScene *);
 int GetShownSongTempo(ArrangementScene *);
 void UpdatePlaybackTimeDigits(ArrangementScene *);
 int GetArrangementBarY(ArrangementScene *, int);
 void BuildSoundPatternBeatMasks(ArrangementScene *);
-void SetSpriteAnimationIndex(void *, int);
-void SetControlVisibility(void *, int);
 void NotifyArrangementPattern(ArrangementScene *, int);
 
 /* Background layer settings; +0x1F4 is the sub screen's x scroll

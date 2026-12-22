@@ -2,11 +2,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 #define NULL 0
 
 void PlaySoundOnce();
 void SetEntryAnimation();
-extern u8 gTypeInfoCDisplayObject[]; /* RTTI descriptors for __dynamic_cast */
 extern u8 gTypeInfoCSprite[];
 u32 PlaySoundEffect();
 void * __dynamic_cast();

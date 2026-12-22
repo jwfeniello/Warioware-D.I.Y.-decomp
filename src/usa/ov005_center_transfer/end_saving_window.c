@@ -1,6 +1,6 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern unsigned char target_0219f010[];
-extern void CancelPromptWindow();
 #define SAVE_IN_PROGRESS 0xd3
 
 /* The saving window's animation has finished: closes the window. */

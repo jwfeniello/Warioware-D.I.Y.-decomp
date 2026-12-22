@@ -2,11 +2,11 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-/* Declared without prototypes, as the matched code was compiled. */
-s32 PlaySoundEffect();
-s32 SetControlVisibility();
-s32 SetEntryAnimation();
 s32 ClearShelfSlot();
 s32 ShowButtonStateAndPlaySound();
 s32 WriteShelfRecord();
@@ -19,10 +19,6 @@ s32 StartMenuZoom();
 s32 StopPreviewMusic();
 extern signed char target_0219f010[];   /* [0xD3]: probably "busy", set while a song preview or the saving window runs */
 extern SaveManagerHigh gSaveManagerHigh;
-extern s32 gShopOption;
-extern s32 gShopKind;
-extern s32 gShopShelfPage;
-extern s32 gShopSlot;
 extern u8 target_021a2b68;
 
 /* Button step (OpenBoothOptionView): hides the category and option

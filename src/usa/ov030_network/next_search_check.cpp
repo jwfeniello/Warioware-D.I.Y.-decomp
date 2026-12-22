@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern "C" {
-s32 DWCi_AC_MakeSearchList(s32);
 s32 CheckStartStealthSearch(AcSearchWork *);
 s32 SearchAround2ndLap(AcSearchWork *);
 void DWCi_AC_SearchReStart(s32);

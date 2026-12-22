@@ -4,13 +4,14 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
-void RestartSpriteImageAnimation(EditorControl *), SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
-    SetMotionOffset(EditorSprite *, short, short), SetControlVisibility(EditorSprite *, int);
-int IsObjectInFrontOf(u8 *game, int object, int other), ClampRuleValue(int, int, int),
-    ReadRuleBits(SavedAction *, int, int);
+void RestartSpriteImageAnimation(EditorControl *),
+    SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object);
+int IsObjectInFrontOf(u8 *game, int object, int other), ReadRuleBits(SavedAction *, int, int);
 }
 /* Editor callback `n` with its this adjustment reduced by 112, for a
  * control callback slot. */

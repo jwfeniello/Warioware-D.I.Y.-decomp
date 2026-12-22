@@ -1,4 +1,8 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* Entries of the callback table, by number. */
 #define gStep21RunFriendListPage AcceptFriendCode_data_02205048
@@ -7,21 +11,18 @@ typedef unsigned long long U64;
 #define DIGIT_BYTE(text, cell) (text)[KEYBOARD_CELL_BYTES * (cell) + 2]
 extern "C" {
 extern CenterWork *gCenterWork;
-extern int gCenterFriendPage, gCenterFriendRow;
 extern SceneCallback gCenterSteps[], gStep21RunFriendListPage, gNoCallback;
-extern unsigned char gMessageBank[];
-int GetMessageString(unsigned char *, int);
 unsigned char *GetTransferHolder();
 U64 Transfer_GetFriendCode(unsigned char *worker, int friendIndex);
 int Transfer_SetFriendByCode(unsigned char *worker, U64 code, int friendIndex),
     Transfer_AddFriendCode(unsigned char *worker, U64 code, int, int friendIndex, int);
 int strcmp(unsigned char *, unsigned char *);
 void GetKeyboardResult(Keyboard *, signed char *, int),
-    MI_CpuCopy8(unsigned char *, unsigned char *, int), CountRegisteredFriend(CenterScene *),
-    ShowWindowText(CenterScene *, int text, MenuWidget *, BgLayer *),
+    CountRegisteredFriend(CenterScene *),
     ShowPromptSingleA(CenterScene *, SceneCallback onOk, SceneCallback),
     UseKeyboardButtons(CenterScene *, int),
-    HighlightControl(CenterScene *, void *, int, int), SetOkFollowsKeyboard(CenterScene *, int),
+    HighlightControl(CenterScene *, void *, int, int),
+    SetOkFollowsKeyboard(CenterScene *, int),
     SlideToPage(CenterScene *, int, SceneCallback page, int first);
 }
 

@@ -1,7 +1,7 @@
 /* GameSpy ghttp: end of a SSL session. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-extern void gsifree(void *memory);
 
 int ghiEncryptorSslCleanupFunc(GHIConnection *connection, GHIEncryptor *encryptor)
 {

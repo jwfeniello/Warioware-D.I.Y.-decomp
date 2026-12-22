@@ -1,5 +1,6 @@
 #include "wwdiy/display.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_graphics.h"
 
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
@@ -7,7 +8,6 @@ typedef void (CallbackOwner::*Callback)();
 #define CLEAR_CALLBACK(object, slot) (*(Callback *)&(object)->slot = 0)
 
 extern "C" void InitAnimationTrack(...);
-extern "C" void SetControlVisibility(...);
 
 /* CDisplayObject's RESET (vtable slot 2; the constructor calls it): no
  * layout record or parent, position, order and touch area 0, a

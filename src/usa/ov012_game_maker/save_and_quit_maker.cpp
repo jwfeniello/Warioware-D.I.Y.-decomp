@@ -1,15 +1,16 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern MemberCallbackRecord gMakerCallbacks[];
-extern int gEditLock;
 extern u8 target_0219f010[];
 /* "Saving game!" (message 0 of bank 0, MesgCommonW.bmg), or after 30
  * minutes of play one of the break reminders 5-7. */
 int PickMakerSavingMessage(MicrogameMaker *scene);
 void ShowPromptPlain(u8 *scene, u8 *sprite, MemberCallbackRecord callback),
-    SetSpriteAnimationIndex(u8 *image, int animation), StartSaveJob(u8 *sprite, int style),
-    PlaySoundEffect(u8 *sound, int effect);
+    StartSaveJob(u8 *sprite, int style);
 }
 /* Prompt text: first BG1 character (SizePromptToText). */
 #define PROMPT_TEXT_TILE 0x260

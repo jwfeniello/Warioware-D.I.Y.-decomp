@@ -1,10 +1,6 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
-extern "C" {
-void MoveDisplayObjectToObject(MakerMaticSprite *, MakerMaticSprite *, int, int), ClearMotion(u8 *),
-    SetMotionOffset(MakerMaticSprite *, int, int), SetMotionHop(u8 *, int),
-    SetMotionReverse(MakerMaticSprite *, int);
-}
 
 /* Moves the slot cursor to the chosen slot, makes the chosen slot's title
  * bounce (the other's at rest), sets the slot label and greys out the

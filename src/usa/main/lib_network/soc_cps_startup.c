@@ -4,6 +4,7 @@
 /* The build resolves calls by address, so a call to a function of this very
  * file goes through these names. */
 #define Callip_islocal target_0207b4c4
+#include "wwdiy/decls/main_data.h"
 
 int SOCL_Startup();
 int SOCL_Shutdown();
@@ -17,8 +18,6 @@ int MI_CpuCopy8();
 extern u8 gLlcSnapHeader[];
 extern SocWork gSocWork;
 extern SoclConfig gSoclConfig;
-extern u8 gCpsScavengerThread[];
-extern u8 gCpsTcpipThread[];
 extern int Callip_islocal();
 extern int gCpsThreadPriority;
 extern CpsWork gCpsWork;

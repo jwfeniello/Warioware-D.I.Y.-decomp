@@ -1,8 +1,5 @@
 #include "wwdiy/multiplayer.h"
-extern "C" {
-unsigned OS_DisableInterrupts();
-void OS_RestoreInterrupts(unsigned);
-}
+#include "wwdiy/decls/main_lib_nitro.h"
 /* Disables interrupts for its lifetime. */
 struct InterruptGuard {
   unsigned previous;

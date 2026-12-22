@@ -2,12 +2,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
-extern s32 ShowBarTextThenDefault();
-extern u8 *GetMessageString();
-extern u8 gMessageBank[];
 extern s32 gMusicEditPatternIndex;
-extern s32 gMusicEditTrack;
 extern u8 *gMusicEditSong;
 extern void SetSoundEditorPanelFlags_021e6f48();
 extern void ConfigureScoreWindow();

@@ -7,7 +7,7 @@ extern int GetUtf8SequenceLength();
 extern unsigned long long RuntimeU32Div(); /* the remainder in the high word */
 extern signed char * GetMessageString();
 extern u8 gRandom[];
-extern u8 gMessageBank[];
+#include "wwdiy/decls/main_data.h"
 extern void LoadMessageBank();
 extern void FreeMessageBank();
 extern void memcpy();

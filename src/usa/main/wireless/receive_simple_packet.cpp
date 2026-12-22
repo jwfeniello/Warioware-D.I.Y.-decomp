@@ -1,14 +1,14 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned U;
 typedef unsigned char u8;
 extern "C" {
-void MpAssertFailed(int line);
 U GetMpHandlePacketNumber(MpSimpleRecvHandle *);
 /* byte offset of a packet: packet * packetSize, clamped to size */
 U GetSimpleRecvOffset(MpSimpleRecvHandle *, U packet);
 void SetMpHandleProgress(MpSimpleRecvHandle *, U progress);
 int IsExpectedPacket(MpSimpleRecvHandle *, U packet);
-void MI_CpuCopy8(const void *source, void *destination, U size);
 }
 /* std::min, as a reference like the matched code has it. */
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }

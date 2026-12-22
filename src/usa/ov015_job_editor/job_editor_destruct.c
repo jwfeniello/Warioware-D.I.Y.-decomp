@@ -1,28 +1,20 @@
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov015_job_editor.h"
 
 typedef int s32;
 
-s32 ** DestructDisplayContainer(void *);
-s32 ** DestructKeyboard(void *);
-s32 ** DestructEventProc(void *);
 /* The vtables of the scene: the base-class table passed to the scene base,
  * and the scene's own tables for offset 0, its control (0x38) and its
  * second base class (0x21AA8). */
 extern s32 target_021e316c;
-extern s32 vtable_CGTBeit_021e3398;
-extern s32 vtable_CGTBeit;
-extern s32 vtable_CGTBeit_021e3468;
-s32 DestructSoundPlayer(void *);
-s32 DestructMotion(void *);
-s32 DestructSprite(void *);
-s32 DestructDisplayButton(void *);
-s32 DestructRadioButtonContainer(void *);
-s32 DestructSavingWindow(void *);
-void * DestructImageBuffer(void *);
-void * DestructTilemap(void *);
-void * DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseJobEditorResources(void *);
 
 /* The destructor of the job editor: releases the screen's resources, then

@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The layout that gives the callback table its type: the scene's own
  * control (Parent) sits at 0x38 = 56, so casting a scene member function
@@ -21,10 +24,9 @@ extern "C" {
 extern Action gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 int IsWinConditionsLocked(MicrogameEditor *),
     IsRuleItemLocked(MicrogameEditor *, int object, int rule, int item);
-void MoveDisplayObjectToObject(EditorControl *, EditorControl *, int, int), SetControlVisibility(EditorControl *, int),
-    PlaceDisplayObjectAt(EditorControl *, EditorControl *), ReturnMessageBar(MicrogameEditor *),
-    ShowObjectInfoPanel(MicrogameEditor *), PositionEditorPanel_02204278(MicrogameEditor *, Callback),
-    RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int), PlaySoundEffect(void *, int),
+void ShowObjectInfoPanel(MicrogameEditor *),
+    PositionEditorPanel_02204278(MicrogameEditor *, Callback),
+    RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int),
     ResetEditorIdleTimer(MicrogameEditor *);
 }
 

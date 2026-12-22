@@ -1,8 +1,8 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned int u32;
 
 int NNS_G2dMakeCellToOams(int *, int, const void *, int *, int *, int, u32);
-const void *NNS_G2dGetCellDataByIdx(const void *, u32);
 
 /* Returns the OBJ palette number of the image's first OAM entry: the
  * palette of the current cell's first entry plus the image's palette

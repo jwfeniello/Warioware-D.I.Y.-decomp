@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern struct { u8 pad[MAKER_GAME_OFFSET]; u8 *game; } gSaveManagerHigh;
 /* OpenMakerPartEditor_bss_0219f0e3: data_0219f010[MAKER_SYSTEM_BUSY], linked as a symbol of
@@ -9,13 +12,11 @@ extern u8 *MAKER_GAME_SYMBOL, *gMusicEditSong;
 /* The music editor's session (ov018): the game whose song is edited, its
  * edit statistics (GAME_EDIT_STATS), and two values set to 0 and -1. */
 extern u8 *gMusicEditGame, *target_021a2c4c;
-extern int gMakerArtItem, gGraphicsEditTarget, gGraphicsObjectExisted, gGraphicsMenuObject, gEditLock,
-    gGraphicsMenuAnimation, gMusicEditPatternIndex, gMusicEditOption, gMusicEditTempo;
-void RequestSceneMode(void *manager, int mode), StartGameBackground(u8 *game),
-    CreateMicrogameObject(u8 *game, int object, int), StopSongPreview(MicrogameMaker *scene, MakerWidget *button),
+extern int gMusicEditPatternIndex;
+void StartGameBackground(u8 *game),
+    CreateMicrogameObject(u8 *game, int object, int),
+    StopSongPreview(MicrogameMaker *scene, MakerWidget *button),
     MarkGamePatternEdited(u8 *game, int);
-int IsObjectSlotUsed(u8 *game, int object);
-unsigned short GetFreeObjectTileCount(u8 *game);
 }
 
 /* GAME_EDIT_STATS of wwdiy/microgame.h. */

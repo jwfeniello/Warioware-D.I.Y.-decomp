@@ -1,10 +1,9 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kShowRequestedProduct gCenterSteps[491]  /* 021e76d0 */
-extern int gSaveManager;
-extern int gSaveWorkBuffer;
-int UpdateSaveLoad(void *manager, int *buffer);
 void ResumeExchangeShelf(CenterScene *scene);
 
 /* The other tab is shown; with a DS partner his commands are watched

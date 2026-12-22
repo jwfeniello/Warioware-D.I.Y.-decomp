@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern u8 gCompanyRoom, gCompanyLesson;
 void SetControlVisibility(CompanySprite *, int);
 void PlaceDisplayObject(CompanySprite *, short, short);
 }

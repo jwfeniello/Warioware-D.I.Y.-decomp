@@ -11,7 +11,7 @@ typedef struct Mic {
 } Mic;
 
 int MIC_StopAutoSampling(void);
-int OS_IsRunOnEmulator(void);
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* Stops the microphone's auto sampling if this sampler started it
  * (FreeMicSampling calls it first). */

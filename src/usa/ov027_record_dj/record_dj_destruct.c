@@ -1,7 +1,10 @@
 typedef int s32;
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
-s32 ** DestructDisplayContainer(void *);
 /* The scene's vtables: the construction table passed to the scene base
  * (021e236c), the class's own (021e24fc), the virtual base's (021e25cc)
  * and the control's (021e255c). */
@@ -10,11 +13,7 @@ extern s32 vtable_CRPlay_021e24fc;
 extern s32 vtable_CRPlay;
 extern s32 vtable_CRPlay_021e25cc;
 s32 DestructSoundPlayer(void *);
-s32 DestructMotion(void *);
-s32 DestructSprite(void *);
-void * DestructSceneBase(void *, void *);
 void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, s32, s32, void *);
 void DestroySceneBuffers(RecordDj *);
 
 #define VTABLE_AT(dj, offset) (*(s32 **)((u8 *)(dj) + (offset)))

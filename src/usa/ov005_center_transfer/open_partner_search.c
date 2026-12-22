@@ -2,11 +2,11 @@
 
 /* Entries of the callback table, by number. */
 #define gStep203UnselectPartners target_022055f8
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern int ResetLinkHandles(CenterLink *);
 extern int SetSelectionMarkShape(CenterScene *, int shape);
 extern SceneCallback gStep203UnselectPartners[];
-extern void SetControlVisibility(void *, int);
-extern void DrawBoardHeading(void *);
 extern void StartPartnerSearch(void *);
 extern void UnselectPartners(void *);
 extern void SelectControl(void *, void *, SceneCallback);

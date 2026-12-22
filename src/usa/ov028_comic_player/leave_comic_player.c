@@ -1,6 +1,6 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/main_display.h"
 
-extern int StartDisplayFade();
 
 /* Leaves the player (after the back button): fades out, then COMIC_STEP_END
  * ends the scene. */

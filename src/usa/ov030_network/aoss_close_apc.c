@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 void target_0207a5f4();        /* SOC_Socket */
 void SOC_Close();
@@ -10,7 +11,6 @@ extern u8 gAossLinkQueue[];
 extern WcmWrapper gApc;
 extern s32 apc_APCi_MoveIdleState();
 s32 target_02084af0();         /* WCM_Init */
-s32 WCM_StartupAsync();
 s32 WCM_CleanupAsync();
 s32 WCM_DisconnectAsync();
 void apc_APCi_Notify();

@@ -1,10 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 /* Layout records of songSettings (same format as the table at 0220b5dc). */
 extern const ArrangementLayout gSongSettingsLayout[];
-void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(MusicWidget *, int),
-    MoveDisplayObjectTo(MusicWidget *, int, int, int, int);
 }
 
 #define ANIM_MARKER_OFF 0xAE /* widgetsCE94[10] */

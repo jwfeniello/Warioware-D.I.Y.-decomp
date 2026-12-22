@@ -2,8 +2,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_system.h"
 
-s32 RequestSceneMode();
 s32 FinishCreationLoad();
 s32 ResetPlaySettings();
 extern s32 gSaveManager;

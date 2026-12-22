@@ -1,12 +1,11 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 /* The length picker's background, loaded with the resources at
  * str_Menu_GTH into main BG0. */
 extern u8 gSaveManagerHigh[], str_Menu_GTH[], str_GTHTime_NSCR[];
-void SetControlVisibility(u8 *, int), JumpObjectMotionToForwardEnd(u8 *),
-    SetMotionReverse(u8 *, int), PlaceDisplayObjectAt(u8 *, u8 *),
-    SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int);
+void SetRomDirectory(u8 *), LoadScreenTilemap(u8 *, u8 *, int, int);
 }
 /* lengthWidgets[4] and [5]: probably the OK and back buttons. */
 #define LENGTH_BUTTON_A 4

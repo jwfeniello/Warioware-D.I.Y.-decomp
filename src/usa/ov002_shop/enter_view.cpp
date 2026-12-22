@@ -1,25 +1,21 @@
 #pragma always_inline on
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov002_shop.h"
 extern "C" {
 void *__dynamic_cast(void *, void *, void *, int);
 void AbortShelfLoad(void *);
 void SetViewDisplay(void *, int, int, int);
 void LoadViewBackgrounds(void *, int, int, int);
-void SetControlVisibility(void *, int);
 void SlideInBoothOptionDisplay(void *);
 void ShowBoothSigns(void *, int, int);
 void HideShopControls(void *);
 void SelectBoothOption(void *, int, int);
-void SelectRankingBoothOption(void *, int, int);
-void FinishListAnimations(void *, void *);
-void ClearCreationHeader(void *);
-void WriteSaveAndWait(void *);
 void SetUpShelfView(void *, int, int);
-void OpenStageMenu(void *, int);
-void OpenSalesRanking(void *, int, int, int);
 void SetSceneTransitionMode(void *, int);
-void StartDisplayFade(void *, int, int, int, int);
 /* RTTI descriptors for __dynamic_cast: the control base class and the fade's
  * class. */
 extern u8 gTypeInfoCDisplayObject[], typeinfo_CDisplayObjectFade[];

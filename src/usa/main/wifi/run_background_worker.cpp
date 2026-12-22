@@ -1,8 +1,7 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
-unsigned OS_DisableInterrupts();
-void OS_RestoreInterrupts(unsigned);
 void UpdateTransferWorker(TransferWorker *);
 void OS_SleepThread(int);
 }

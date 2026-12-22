@@ -2,14 +2,14 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 #define NULL 0
 
-void SetEntryAnimation();
 /* Type descriptors for __dynamic_cast(object, from type, to type, -1). */
-extern u8 gTypeInfoCDisplayObject[];
 extern u8 gTypeInfoCSprite[];
 u32 PlaySoundEffect();
-void * __dynamic_cast();
 
 #define SOUND_BUTTON_PRESS 0xD9
 #define SOUND_BUTTON_RELEASE 0xDA

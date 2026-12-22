@@ -1,6 +1,7 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void SetStaffSpritePosition(MenuSprite *, short, short), SetControlVisibility(void *, int);
+void SetStaffSpritePosition(MenuSprite *, short, short);
 }
 
 /* Particle i, addressed from the scene each time as the retail code does. */

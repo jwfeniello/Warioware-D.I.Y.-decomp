@@ -2,10 +2,10 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 typedef struct CallbackWords { s32 function, adjust; } CallbackWords;
 extern CallbackWords gJobEditorCallbacks[];
-extern s32 StartDisplayFade();
 
 /* JOB_CB_LEAVE: fades the screen out and then closes the job editor
  * (JOB_CB_CLOSE). */

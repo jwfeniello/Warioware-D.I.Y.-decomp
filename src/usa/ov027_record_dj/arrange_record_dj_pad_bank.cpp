@@ -1,10 +1,10 @@
 #include "generated/member_callback.h"
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 gRecordDjPadLayout[];
 extern SceneCallback gNoCallback;
-void SetControlVisibility(void *, int), MoveDisplayObjectTo(void *, int, int, int, int),
-    SetEntryAnimation(void *, int, int);
 }
 
 /* `done` of the first bank label (RECORD_DJ_CB_BANK_ARRANGED), when the

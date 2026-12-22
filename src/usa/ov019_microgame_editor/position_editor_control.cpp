@@ -1,9 +1,10 @@
 typedef unsigned char u8;
 #include "generated/member_callback.h"
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
-void ResetEditorStageControls(MicrogameEditor *, int drawGraphic), PlaySoundOnce(void *, int);
+void ResetEditorStageControls(MicrogameEditor *, int drawGraphic);
 }
 
 /* Sets the control's callback74 to editor callback 79 (this adjustment

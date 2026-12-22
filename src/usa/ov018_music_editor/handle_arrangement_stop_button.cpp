@@ -1,12 +1,14 @@
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 extern "C" {
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
-void ShowButtonStateAndPlaySound(ArrangementScene *, MusicWidget *, int, int, int),
-    ShowBarTextThenDefault(ArrangementScene *, int), SetEntryAnimation(MusicWidget *, int, int),
-    ResetArrangementPlaybackView(ArrangementScene *), SelectArrangementSlot(ArrangementScene *, int, int),
-    SetArrangementMode(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int),
+void ResetArrangementPlaybackView(ArrangementScene *),
+    SelectArrangementSlot(ArrangementScene *, int, int),
+    SetArrangementMode(ArrangementScene *, int),
     StopArrangementVoices(ArrangementScene *);
 }
 

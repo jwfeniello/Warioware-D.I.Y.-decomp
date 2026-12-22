@@ -1,4 +1,5 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/ov016_ship.h"
 typedef int s32;
 
 s32 ** ConstructDisplayObjectB();
@@ -7,8 +8,6 @@ s32 ** ConstructDisplayObjectB();
  * the scene base's constructor and destructor. */
 extern s32 target_021e55fc;
 extern s32 target_021e5a5c;
-extern s32 vtable_CShip;
-extern s32 vtable_CShip_021e5b2c;
 s32 DestructSprite();
 void * DestructTilemap();
 void * ConstructDisplayContainerB();

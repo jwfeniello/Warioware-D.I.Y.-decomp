@@ -1,4 +1,5 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
@@ -7,8 +8,7 @@ int CanRunStep(CenterScene *), GetChallengeText(CenterScene *),
     IsWindowClosed(CenterScene *),
     ShowWifiErrorWhenClosed(CenterScene *, Callback offline, Callback retry);
 void GetChallengeTimeLeft(CenterScene *, int *days, int *hours, int *minutes, int text),
-    DrawChallengeTimeLeft(CenterScene *, int text),
-    SetFooterButton(CenterScene *, int button, int enabled, int atOnce);
+    DrawChallengeTimeLeft(CenterScene *, int text);
 }
 
 /* Step of the challenge's page: keeps the time left up to date, turns

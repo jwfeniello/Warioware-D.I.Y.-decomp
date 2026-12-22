@@ -1,7 +1,7 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-u16 ByteSwap16(u16 value);
+#include "wwdiy/decls/main_wireless.h"
 
 /* Stores the low 4 bits of *source in bits 4-7 of the packet header word
  * *destination; with reverseBytes the header is byte-swapped, so they go

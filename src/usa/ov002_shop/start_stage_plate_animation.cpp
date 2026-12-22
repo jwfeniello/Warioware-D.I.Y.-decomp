@@ -1,11 +1,11 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
-void ShowStageScorePanel(ShopScene *, int), SetControlVisibility(ShopStagePlate *, int),
-    SlideCaseOut(ShopStagePlate *);
+void ShowStageScorePanel(ShopScene *, int), SlideCaseOut(ShopStagePlate *);
 }
 
 /* Starts or retargets the stage plate's SlideCaseOut

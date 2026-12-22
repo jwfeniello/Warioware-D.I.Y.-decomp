@@ -1,16 +1,19 @@
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 #define TOOL_SELECTION 8 /* toolButtons[8]: the selection tool */
 
 extern "C" {
-extern u8 gMessageBank[];
-extern int gGraphicsEditFrame; /* frame being edited */
-u8 *GetMessageString(u8 *, int);
-void ShowBarTextThenDefault(GraphicsEditor *, u8 *), ShowDefaultButtonHint(GraphicsEditor *, GraphicsButton *, int),
-    UpdateUndoButton(GraphicsEditor *), RestoreGraphicsSelectionLayers(GraphicsEditor *),
-    SwapGraphicsEditorBuffers(GraphicsEditor *), BlitCanvasBrush(GraphicsCanvas *, int, int),
-    SetSlideInFromRight(GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int);
+void ShowDefaultButtonHint(GraphicsEditor *, GraphicsButton *, int),
+    UpdateUndoButton(GraphicsEditor *),
+    RestoreGraphicsSelectionLayers(GraphicsEditor *),
+    SwapGraphicsEditorBuffers(GraphicsEditor *),
+    BlitCanvasBrush(GraphicsCanvas *, int, int),
+    SetSlideInFromRight(GraphicsWidget *, int);
 }
 /* The smaller of two coordinates. */
 static inline int minCoordinate(int a, int b) { return a <= b ? a : b; }

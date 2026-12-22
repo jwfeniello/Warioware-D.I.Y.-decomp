@@ -4,9 +4,9 @@
  SendToPartner();        /* SendToPartner */
  ReceiveFromPartner();           /* ReceiveFromPartner */
 #define gShelfHeaders target_021c5d28  /* gSaveManager.headers */
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern int gShelfHeaders;
-extern int gSaveManager;
-extern int GetKindIndex();
 
 /* Exchanges the catalogs of one kind with the partner: the headers of all 91
  * slots of the shelf go out (`send`, read from the card first with `load`) and

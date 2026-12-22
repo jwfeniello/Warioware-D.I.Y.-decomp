@@ -1,20 +1,21 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
 extern MemberCallbackRecord gNoCallback; /* empty callback */
-extern int gArrangementSelectedSlot;                  /* selected slot */
-void SetArrangementMode(ArrangementScene *, int), InitSongArrangementScene(ArrangementScene *),
-    ResetArrangementPlaybackView(ArrangementScene *), MoveArrangementPlaybackToSlot(ArrangementScene *, int),
+void SetArrangementMode(ArrangementScene *, int),
+    InitSongArrangementScene(ArrangementScene *),
+    ResetArrangementPlaybackView(ArrangementScene *),
+    MoveArrangementPlaybackToSlot(ArrangementScene *, int),
     SelectArrangementSlot(ArrangementScene *, int, int),
-    UpdateSongLengthTimeDigits(ArrangementScene *), UpdateTempoIndexDigits(ArrangementScene *),
-    StartDisplayFade(u8 *, int, int, int, int),
+    UpdateSongLengthTimeDigits(ArrangementScene *),
+    UpdateTempoIndexDigits(ArrangementScene *),
     SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int),
-    ShowPromptSingleA(ArrangementScene *, MemberCallbackRecord, MemberCallbackRecord),
-    PlaySoundEffect(MusicSound *, int), ClearMotion(u8 *),
-    SetSpriteAnimationIndex(u8 *, int);
+    ShowPromptSingleA(ArrangementScene *, MemberCallbackRecord, MemberCallbackRecord);
 }
 
 #define SOUND_PASTE 35

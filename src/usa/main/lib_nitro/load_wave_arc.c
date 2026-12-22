@@ -1,8 +1,7 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern SndArc *NNS_SndArcGetCurrent(void);
-extern void *NNS_SndArcGetFileAddress(u32 fileId);
-extern void NNS_SndArcSetFileAddress(u32 fileId, void *address);
 extern void *NNSi_SndArcLoadFile(u32 fileId, void *disposeCallback, void *callbackArg1, u32 callbackArg2,
                                  SndHeap *heap);
 extern void WaveArcDisposeCallback();

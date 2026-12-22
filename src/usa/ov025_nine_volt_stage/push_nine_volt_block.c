@@ -1,6 +1,6 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
-short GetDisplayObjectY(StageSprite *sprite);
 
 /* Keeps the block on 9-Volt's head: it hangs at y 64 until a jump brings him
  * up to y 104, then it is pushed up with him, 40 pixels above. */

@@ -1,7 +1,8 @@
 /* GameSpy sake: the lists inside a request's XML. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-extern const char str_ns1_020c77c0[];
 extern const char str_fields[];
 extern const char str_string[];
 extern const char str_recordids[];
@@ -9,8 +10,6 @@ extern const char str_int[];
 extern const char str_ownerids[];
 int gsXmlWriteOpenTag();
 int gsXmlWriteCloseTag();
-int gsXmlWriteStringElement();
-int gsXmlWriteIntElement();
 
 /* Each writes one list: the names of the fields wanted, the records wanted,
  * or the profiles whose records are wanted. */

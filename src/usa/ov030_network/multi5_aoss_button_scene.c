@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern const char str_char_jbBgStep3_ncg_l_02251284[];
 extern const char str_char_ybBgStep3_ncl_l_0225129c[];
@@ -14,8 +15,6 @@ void target_022319b4(void); /* scenesetaossbutton_procInit2, below */
 void scenesetaossbutton_procScene(void);
 void scenesetaossbutton_input(void);
 void scenesetaossbutton_draw(void);
-void scenesetaossbutton_button(void);
-void scenesetaossbutton_endScene(void);
 void target_02231bf8(void); /* scenesetaossbutton_endScene2, below */
 void scenesetaossbutton_taskVBlank(void);
 void target_02231df4(void); /* scenesetaosscomplete_initGraphics, below */

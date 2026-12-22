@@ -1,8 +1,8 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int IsSaveFlag2ClearOrEditLocked();
-void PlaySoundIfEnabled(unsigned char *player, int sound);
 void ShowTvSet(TvStage *stage);
 void SetSpriteAnimationIndex(SpriteImage *image, short animation);
 }

@@ -1,4 +1,8 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef short s16;
 
@@ -7,15 +11,11 @@ typedef void (Receiver::*Callback)(Keyboard *);
 #define KEYBOARD_CALLBACK(field) (*(Callback *)&(field))
 #define KEYBOARD_RECEIVER(keyboard) ((Receiver *)(keyboard)->list.receiver)
 
-extern "C" u8 *__dynamic_cast(u8 *, void *, void *, int);
-extern "C" void SetSpriteAnimationIndex(u8 *, int);
 extern "C" int IsKeyboardTextBlank(Keyboard *);
 extern "C" int IsKeyboardOriginalBlank(Keyboard *);
 extern "C" void DrawKeyboardText(Keyboard *, u8 *);
-extern "C" void PlaySoundEffect(u8 *, int);
 extern "C" int IsBlankChar(Keyboard *, u8 *);
 /* RTTI of CSprite and of the control class the handlers get. */
-extern "C" u8 gTypeInfoCDisplayObject[];
 extern "C" u8 gTypeInfoCSprite[];
 extern "C" u8 gFont[];
 

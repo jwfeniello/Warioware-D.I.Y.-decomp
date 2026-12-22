@@ -1,4 +1,4 @@
-extern int GetPaletteIndexForTarget();
+#include "wwdiy/decls/main_system.h"
 extern unsigned int LoadPaletteFromBuffer();
 
 /* Addresses as numbers, as the generated source had them: with symbols the

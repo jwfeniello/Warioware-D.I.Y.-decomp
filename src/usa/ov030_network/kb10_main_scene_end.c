@@ -1,11 +1,11 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void keyboard10_taskEnd0(DwcUtilTask *task);
 void keyboard10_touchTriger(void);
 void keyboard10_touchRelease(void);
 void keyboard10_touch(void);
 void keyboard10_key(void);
-void GX_DispOff(void);
 void PM_SetLCDPower(int on);
 void DWCi_SetLedNormal(void);
 void DWCi_IPTlEnd(void);

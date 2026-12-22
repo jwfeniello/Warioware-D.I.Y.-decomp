@@ -23,7 +23,7 @@ struct PitchDetector {
 extern "C" void ResetPitchDetector(PitchDetector *, short *);
 /* MATH_FFT(data, log2 of the points, sine table). */
 extern "C" void MATH_FFT(int (*)[2], int, PitchDetector *);
-extern "C" int FX_Sqrt(int);
+#include "wwdiy/decls/main_lib_nitro.h"
 /* The frequency in Hz of each MIDI note 0-127, rounded (8, 8, 9, ...). */
 extern "C" u16 gMidiNoteFrequencies[];
 

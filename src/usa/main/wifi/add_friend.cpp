@@ -1,4 +1,6 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* Results of the friend list edits (AddFriend, SetUniqueEntry),
  * reported to the game as statusFriendResult. */
@@ -12,11 +14,9 @@ enum FriendEditResult {
 };
 
 extern "C" {
-void TransferAssertFailed(int);
 int target_02218f98();             /* probably DWC_CanChangeFriendList */
 int GetFriendRecordFlags(TransferFriend *);
 int IsSameFriend(TransferUserData *, TransferFriend *, TransferFriend *);
-void MI_CpuCopy8(void *, void *, unsigned);
 }
 
 /* Adds a friend record to the friend list: refused while the list cannot

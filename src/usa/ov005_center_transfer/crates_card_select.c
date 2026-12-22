@@ -1,9 +1,9 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern SceneCallback gCenterStepResetCrateOwnerCards;
 #define kResetCrateOwnerCards gCenterStepResetCrateOwnerCards  /* 021ebcf4 */
-extern int gCenterCrateOwner;
 
 /* The cards of the Warehouse's menu (gCenterCrateOwner): "These are your
  * Crates. Do you want to store some products?" and "These are your friends'

@@ -1,4 +1,5 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/ov008_makermatic.h"
 typedef unsigned char u8;
 /* A sprite's virtual slot 3, called with 0x4000 (meaning unknown). */
 struct MakerMaticSpriteObject {
@@ -8,7 +9,6 @@ struct MakerMaticSpriteObject {
   virtual void set(int);
 };
 extern "C" {
-extern char str_Menu_Studio[];   /* "Menu/Studio" */
 extern char str_StudioCanvas1_NSCR[];   /* "StudioCanvas1.NSCR" */
 extern int target_021e37bc[];    /* gMakerMaticLengthFrames */
 void SetRomDirectory(char *), LoadScreenTilemap(BgLayer *, char *, int, int),

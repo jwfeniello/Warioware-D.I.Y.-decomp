@@ -1,12 +1,12 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundIfEnabled();
 void SetSpriteAnimationIndex();
 void SetControlVisibility();
 void PlaceDisplayObject();
 void MoveDisplayObjectTo();
 void target_021ecd9c(); /* MonaStage_SlideBannerIn below */
-int _s32_div_f();
 
 /* Hook onSpeedUp: slides the "SPEED UP!" banner in. The dark end of the
  * corridor goes behind the light layer. */

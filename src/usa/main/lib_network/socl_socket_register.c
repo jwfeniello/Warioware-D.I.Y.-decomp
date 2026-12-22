@@ -7,6 +7,8 @@
 #define CallSOCLi_SocketUnregister target_0207a524
 #define CallSOCL_IsClosed target_02079ce8
 #define CallSOCL_GetHostID target_0207a358
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 int SOCLi_SendCommandPacket();
 int SOCL_Bind();
@@ -17,29 +19,22 @@ int SOCLi_SocketRegisterList();
 int CallSOCLi_SocketRegisterTrash();
 int CallSOCLi_SocketUnregister();
 int SOCLi_SocketUnregisterList();
-int CPS_SocUnRegister();
-int CPS_SocRelease();
-int CPS_TcpShutdown();
-int CPS_TcpClose();
 int WCM_SetRecvDCFCallback();
 int OS_JoinThread();
 int OS_Sleep();
 int OS_DisableInterrupts();
 int OS_RestoreInterrupts();
 int MI_CpuCopy8();
-extern int gCpsDnsIp[2];
 extern int CallSOCL_IsClosed();
 extern int SOCL_CloseAll();
 extern int gSoclHostIp;
 extern int gSoclDhcpState;
 extern int gSoclUdpSendSocket;
-extern int gCpsMyIp;
 extern SoclSocket *gSoclSocketList;
 extern SoclSocket *gSoclSocketTrash;
 int CallSOCL_GetHostID();
 int SOCL_SocketIsInvalid();
 int SOCL_SocketIsInTrash();
-int CPS_CalmDown();
 int CPS_Resolve();
 int OS_GetProcMode();
 

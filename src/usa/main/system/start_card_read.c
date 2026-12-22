@@ -1,9 +1,9 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef int s32;
 
 extern s32 SendCardReadCommand();
-extern s32 WaitCardReady();
 
 /* Opens a read of the save chip at `address` (SendCardReadCommand) and
  * waits for the chip; does nothing and returns 1 when a read is already

@@ -1,4 +1,9 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
@@ -29,11 +34,6 @@ struct CaseMethods {
     virtual void load();
     virtual int release(...);
 };
-extern "C" void DestructPalette(...);
-extern "C" void DestructDisplayContainerBase(...);
-extern "C" u8 vtable_CCase[];      /* the vtable of CCase */
-extern "C" void DestructImageBuffer(...);
-extern "C" void DestructTilemap(...);
 
 /* A second destructor of a case (CCase) with the code of 0x0204094c, probably the base-object one: releases its resources (slot 20), then destroys the members in
  * reverse order and the base list. */

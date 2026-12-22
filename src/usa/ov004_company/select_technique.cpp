@@ -1,9 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-extern short gCompanyEntry;
-void PlaySoundEffect(u8 *, int), MoveDisplayObjectToObject(CompanySprite *, CompanySprite *, int, int),
-    SetTechniqueGroupColors(CompanyScene *, int, short);
+void SetTechniqueGroupColors(CompanyScene *, int, short);
 }
 
 /* dojoSprites[32]: the cursor on the selected technique; [73] the

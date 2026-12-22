@@ -1,10 +1,9 @@
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gBoardHandlers[];
-void PlaySoundEffect(unsigned char *, int);
 extern unsigned char gTouchInput[];
-unsigned short *GetTouchPosition(unsigned char *);
-void SetEntryAnimation(MenuSprite *, int, int);
 }
 
 /* The scroll bar thumb is touched (BOARD_HANDLER_DRAG_THUMB): sets the

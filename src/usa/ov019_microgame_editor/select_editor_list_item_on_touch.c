@@ -4,6 +4,8 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 typedef struct TouchPoint {
     u16 x;
@@ -13,8 +15,6 @@ typedef struct TouchPoint {
 extern u8 gTouchInput;   /* touch input state */
 TouchPoint *GetTouchPosition(void *);
 void PlaySoundEffect(void *, s32);
-void MoveDisplayObjectToObject(void *, void *, u16, s32);
-void ReturnMessageBar(MicrogameEditor *);
 void ResetEditorIdleTimer(MicrogameEditor *);
 void RefreshEditorRecordButtons(MicrogameEditor *);
 void RefreshEditorListEntryButtons(MicrogameEditor *);

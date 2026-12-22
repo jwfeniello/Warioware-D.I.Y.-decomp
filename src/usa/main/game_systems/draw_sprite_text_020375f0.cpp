@@ -4,9 +4,8 @@ struct Direction {
   signed char x, y;
 };
 #include "generated/prompt_char_canvas.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-// (image): the OBJ character number of the sprite image's first tile.
-int GetSpriteTileNumber(u8 *);
 // (canvas, characters, width, height, colour bits): a character canvas
 // over OBJ characters in 1D mapping.
 void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int);

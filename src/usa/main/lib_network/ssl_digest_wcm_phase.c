@@ -6,11 +6,9 @@
  * file goes through these names. */
 #define CallCPSi_md5_init target_02083160
 #define CallCPSi_sha1_init target_02083a20
+#include "wwdiy/decls/main_lib_network.h"
 
 extern int CPS_SocDatagramMode();
-extern int CPS_SocBind();
-extern int CPS_SocUse();
-extern int CPS_SocRelease();
 extern int CPSi_TcpConnectRaw();
 extern int resolve_common();
 extern int ssl_connect_try();

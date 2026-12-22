@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 typedef struct AossState {     /* statics of aoss */
     u8 unused_00[0x10];
@@ -29,7 +30,6 @@ void AOSS_Memset();
 extern AossState gAossState;
 extern AossStateEnd target_022531c8;
 extern s32 aoss_aoss_data_init_bss_022531cc;   /* from 0x24 on */
-extern u8 gAossPeerMac[8];
 
 /* Prepares an AOSS run from the caller's options. Until the access point
  * gives another one, its address is 192.168.11.1. */

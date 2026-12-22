@@ -1,9 +1,9 @@
 /* GameSpy gt2: upkeep and end of connections. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 void ArrayFree(GSArray *array);
 void TableMapSafe(GSHashTable *table, void (*function)(GTI2Connection **, void *), void *data);
-void gsifree(void *memory);
 int gti2AcceptConnection(GTI2Connection *connection, const void *callbacks);
 void gti2RejectConnection(GTI2Connection *connection, const char *message, int length);
 void gti2CloseConnection(GTI2Connection *connection, int isHard);

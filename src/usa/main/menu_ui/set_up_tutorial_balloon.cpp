@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 /* The sprite's virtual slot 14: takes its layout record and receiver
  * (probably AttachSpriteWidgetToVector's per-sprite setup). */
@@ -24,9 +26,7 @@ extern "C" {
  * pointer's sprites and spritesF18. */
 extern const MenuLayout SetUpTutorialBalloon_data_020b8118[], SetUpTutorialBalloon_data_020b8158[], SetUpTutorialBalloon_data_020b8198[],
     SetUpTutorialBalloon_data_020b81d8[], SetUpTutorialBalloon_data_020b8218[], SetUpTutorialBalloon_data_020b8258[], SetUpTutorialBalloon_data_020b82d8[];
-void SetControlVisibility(void *, int), SetSpriteAnimParams(MenuSprite *, int, int, int),
-    InitTutorialBalloonCanvases(TutorialBalloon *);
-int LinearInterpolate(int, int, int, int, int);
+void InitTutorialBalloonCanvases(TutorialBalloon *);
 }
 
 /* Sets up the tutorial balloon's sprites from the sprite files (palette,

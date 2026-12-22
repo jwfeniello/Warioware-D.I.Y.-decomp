@@ -1,5 +1,6 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/ashley_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 extern "C" {
 void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
@@ -7,7 +8,6 @@ void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, short),
     SetSoundPlayTempo(void *, void *), ClearMotion(void *),
     // x and y are short here
     PushShownMotionKeyframe(void *, unsigned short frame, short animation, short x, short y, int curve);
-int _s32_div_f(int, int);
 }
 
 // "SPEED UP": three dogs run across the screen, then the caption flies in

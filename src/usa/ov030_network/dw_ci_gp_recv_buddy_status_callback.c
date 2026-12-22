@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
 typedef struct GpStatusNotice {
     s32 profileId;
@@ -8,7 +9,6 @@ typedef struct GpStatusNotice {
 
 extern FriendState gFriendState;
 s32 gpGetBuddyStatus(void *, s32, GpBuddyStatus *);
-s32 DWCi_GetFriendListIndex(s32);
 
 /* A friend's status changed: tells the game, with his place in the list. */
 void DWCi_GPRecvBuddyStatusCallback(void *connection, GpStatusNotice *notice) {

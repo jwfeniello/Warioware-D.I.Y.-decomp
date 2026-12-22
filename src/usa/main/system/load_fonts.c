@@ -1,5 +1,5 @@
 void SetRomDirectory();
-void NNS_G2dFontInitAuto();
+#include "wwdiy/decls/main_lib_network.h"
 int LoadFile();
 
 extern char str_Common[];         /* "Common", the folder */

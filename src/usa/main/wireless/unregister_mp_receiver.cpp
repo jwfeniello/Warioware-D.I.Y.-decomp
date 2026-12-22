@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned int u32;
-extern "C" void MpAssertFailed(int);
 extern "C" void QueueCloseChannelRecord(MpSRMgr *, MpRecvHandle *);
 extern "C" void SetMpHandleRegistered(MpRecvHandle *, int);
 

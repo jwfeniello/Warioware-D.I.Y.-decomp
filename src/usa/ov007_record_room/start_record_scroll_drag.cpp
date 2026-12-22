@@ -1,10 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gRecordPlayerCallbacks[];
 extern u8 gTouchInput[];
-void PlaySoundEffect(void *, int), SetEntryAnimation(void *, int, int);
-unsigned short *GetTouchPosition(void *);
 }
 
 /* Press handler of the scroll thumb: starts dragging it

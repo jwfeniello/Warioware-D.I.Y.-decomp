@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-extern int gMakerObject;
-int CountObjectArtBlocks(u8 *game, int object);
-int CountArtBlocks(u8 *game, int object, int animation);
 /* The runtime division helper: the quotient in the low word (r0), the
  * remainder in the high word (r1). */
 long long _s32_div_f(int dividend, int divisor);
-void SetEntryAnimation(void *control, int animation, int frame), SetControlVisibility(void *control, int visible),
+void SetControlVisibility(void *control, int visible),
     SetSpriteAnimationIndex(u8 *image, short animation);
 }
 

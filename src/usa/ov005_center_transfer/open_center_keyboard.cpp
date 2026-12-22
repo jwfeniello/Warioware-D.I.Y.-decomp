@@ -1,10 +1,10 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 void ResetKeyboardResult(Keyboard *), SetKeyboardPage(Keyboard *, int),
-    SetControlVisibility(void *, int), JumpObjectMotionToStart(MenuSprite *), JumpObjectMotionToForwardEnd(MenuSprite *),
-    SetFooterButton(CenterScene *, int button, int shown, int atOnce), SetMotionReverse(MenuSprite *, int),
-    SetKeyboardCancelAnimation(Keyboard *, int),   /* cancelAnimation */
-    SetKeyboardOkAnimation(Keyboard *, int),               /* okAnimation */
+    SetKeyboardCancelAnimation(Keyboard *, int),
+    SetKeyboardOkAnimation(Keyboard *, int),
     SetKeyboardText(Keyboard *, unsigned char *);
 }
 #define ANIM_BLANK 170

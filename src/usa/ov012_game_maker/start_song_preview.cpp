@@ -1,9 +1,9 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 target_0219f010[];  /* byte 0xD3: the song preview plays */
 extern MemberCallbackRecord gMakerCallbacks[];
-void SetSpriteAnimationIndex(u8 *, int);
 }
 /* The play button's handler while the song plays (callback table entry 29). */
 #define CALLBACK_PLAYING 29

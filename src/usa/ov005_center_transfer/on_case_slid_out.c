@@ -1,6 +1,6 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
 extern SceneCallback gNoCallback;
-void SetControlVisibility(void *, int);
 
 /* The case has slid out: hides it. */
 void OnCaseSlidOut(CenterScene *scene) {

@@ -1,7 +1,7 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" int GetConnectType(AcSearchWork *), GetWepKey(AcSearchWork *, int, AcWepKey *);
-extern "C" void MI_CpuFill8(void *, int, int);
 
 /* Finds the setting and the WEP key for the chosen candidate. One with a
  * key where it asks for none, or the other way round, is given up. */

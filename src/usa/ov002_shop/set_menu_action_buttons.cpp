@@ -1,17 +1,19 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gShopSteps[];
-extern int gShopEntryMode, gShopOption;
 /* gShopEntryHome: set by the screen that requests the shop (entry mode 2). */
 extern u8 target_021a2b67;
 /* Layout records (MenuLayout) of the action buttons, ov002 data. */
 extern u8 target_021efff0[], target_021ed51c[], SetMenuActionButtons_data_021ed55c[], target_021f0030[];
-void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *), SetSlideInFromLeft(MenuSprite *, int),
-    SetSlideInFromRight(MenuSprite *, int), SetSlideInFromBottom(MenuSprite *, int),
-    SetControlVisibility(MenuSprite *, int), SetMotionReverse(MenuSprite *, int),
+void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *),
+    SetSlideInFromLeft(MenuSprite *, int),
+    SetSlideInFromRight(MenuSprite *, int),
+    SetSlideInFromBottom(MenuSprite *, int),
     SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord);
 }
 

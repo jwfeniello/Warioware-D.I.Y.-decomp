@@ -1,8 +1,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility(void *, s32);
 
 #define PARTICLE_TOP (-32 << 12) /* y = -32 px in 20.12 fixed point */
 

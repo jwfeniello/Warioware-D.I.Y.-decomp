@@ -1,4 +1,7 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
 // The prompt callbacks are C++ pointers to members of the receiver that
 // take the prompt list; SceneCallback keeps them as plain words.
@@ -11,11 +14,7 @@ extern PromptCallback gSceneNoCallback;
 // (scene, size, x, y, width, height, layer, tiles): draws the window into
 // `layer` at `size` steps of its opening; nonzero once it is fully open.
 int SetCircleWindow(SceneBase *, int, int, int, int, int, BgLayer *, void *);
-void SetControlVisibility(void *, int);
 // (screen, width, height, left, top, screen width, first character,
-// palette): maps the text's characters into a BG screen.
-void NNS_G2dMapScrToCharText(void *, int, int, int, int, int, int, int);
-void SetEntryAnimation(SceneSprite *, int, int);
 }
 
 // Opens the prompt window one step a frame (SetCircleWindow with the prompt

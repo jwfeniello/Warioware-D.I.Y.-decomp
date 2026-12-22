@@ -3,6 +3,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 SetSpriteAnimationIndex();
 StartWidgetMotionAnimated();
@@ -19,7 +20,6 @@ ShowEditorPromptMessage();
 ClearScoreSelection();
 RefreshScoreNoteSprites();
 RefreshPatternOverview();
-extern s32 gMusicEditTrack;
 
 /* Button handler: saves the edited pattern to backups[0]
  * (SaveUndoPattern), drops the moved selection into the pattern,

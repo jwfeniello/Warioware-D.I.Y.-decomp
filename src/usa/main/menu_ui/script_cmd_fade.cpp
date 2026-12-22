@@ -1,8 +1,6 @@
 #include "generated/script_command.h"
 #include "wwdiy/menu_ui.h"
-extern "C" {
-void StartDisplayFade(MenuSprite *, int, int, int, int);
-}
+#include "wwdiy/decls/main_display.h"
 /* Word 0xCC of a sprite (its image + 4): nonzero while its animation
  * plays. */
 #define SPRITE_PLAYING(sprite) (*(int *)((u8 *)(sprite) + 0xcc))

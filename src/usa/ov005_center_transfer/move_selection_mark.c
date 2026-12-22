@@ -1,7 +1,5 @@
 #include "wwdiy/center_exchange.h"
-void SetControlVisibility();
-void PlaceDisplayObject();
-void MoveDisplayObjectTo();
+#include "wwdiy/decls/main_graphics.h"
 #define SELECTION_MARKS 0x27EC0        /* CenterScene.selectionMarks */
 
 /* Moves one copy of the red frame to a control: in 8 frames, or at once if it

@@ -1,12 +1,11 @@
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned long long u64;
 
-void FreeHeapLocked();
-void MI_CpuCopy8();
 extern u64 target_020b3f68_pair();         /* _s32_div_f: the quotient, and the remainder in the second register */
 int ByteChecksum();
-int GetCreationSize();
-void *AllocWithFlags();
 
 #define REMAINDER(value) ((unsigned)((u64)(value) >> 32))
 #define LETTERS 26

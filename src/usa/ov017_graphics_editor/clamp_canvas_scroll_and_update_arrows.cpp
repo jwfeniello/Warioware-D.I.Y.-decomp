@@ -1,10 +1,10 @@
 typedef unsigned char u8;
 typedef int s32;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
 extern "C" {
-s32 _s32_div_f(s32 num, s32 den);
-void ClampInt_021e4664(s32 *value, s32 low, s32 high);
 void SetControlVisibility(GraphicsWidget *widget, int visible);
 }
 

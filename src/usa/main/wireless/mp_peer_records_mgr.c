@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer_calls.h"
+#include "wwdiy/decls/main_system.h"
 
-void *OperatorNew(unsigned size);
 unsigned short ByteSwap16(int value);
 int IsMpAidConnected(MpMgr *session, unsigned aid);
 MpConfig *GetMpConfig(MpMgr *session);

@@ -1,14 +1,12 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern void *gActiveMessageVtable[];
-void ConstructDisplayContainer(void *);
 void StartSceneBase(StaffRoll *);
 void SetupStaffRoll(StaffRoll *);
-void SetControlVisibility(void *, int);
-void SetSpriteAnimationIndex(unsigned char *, int);
-void PlaySoundEffect(unsigned char *, int);
-void NNS_SndPlayerSetTrackPan(unsigned char *, int, int);
 }
 
 #define HANGER_SUB scene->stageSprites[STAFF_STAGE_HANGER_SUB]

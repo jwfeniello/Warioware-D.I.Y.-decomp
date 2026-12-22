@@ -1,6 +1,7 @@
 /* GameSpy: growth of the XML writer's text, one XML read function, and
  * sending a HTTP request's buffered data. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 int ghiAppendDataToBuffer(GHIBuffer *buffer, const char *data, int length);
 char *strncpy(char *destination, const char *source, unsigned int size);
@@ -9,7 +10,6 @@ extern char str_header_crlf[];
 int gsXmlReadChildAsString(GSXmlReader *reader, const char *tag, const char **text,
                            int *length);
 int GOAGetLastError(int socket);
-int GSISocketSelect(int socket, int *canRead, int *canWrite, int *hasError);
 void *gsirealloc(void *memory, unsigned int size);
 int ghiDoSend(GHIConnection *connection, const char *data, int length);
 

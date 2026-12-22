@@ -1,8 +1,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_graphics.h"
 
-s32 SetControlVisibility();
 
 /* Shows the level meters: bar b of a track shows while the track's level
  * (levels >> 12) is at least b. Each level then falls by a quarter.

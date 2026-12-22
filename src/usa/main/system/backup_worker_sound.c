@@ -1,4 +1,5 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
 
 void GetCardNandId();
 int GetSoundHeap();
@@ -10,7 +11,6 @@ void RetryCardOperation();
 void NNS_SndSetMasterVolume();
 void NNS_SndHeapClear();
 int NNS_SndArcLoadGroup();                          /* loads a group of the sound archive into a heap */
-extern BackupDevice gBackupDevice;
 
 /* gBackupDevice + 0x1000, where the fields after the worker's stack are; the
  * worker functions load this address itself. */

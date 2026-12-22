@@ -1,19 +1,18 @@
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MusicSong *gMusicSong;
 extern u8 target_021a2b75;  /* probably the track copy mode */
-extern int gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
-extern int gArrangementSelectedSlot; /* selected slot */
 extern int target_021a2c0c; /* track copied in that mode */
 int IsArrangementHighlighting(ArrangementScene *), GetShownSongTempo(ArrangementScene *);
-void SeekTempoTiming(MusicTiming *, int), InitTempoTiming(MusicTiming *, int),
+void SeekTempoTiming(MusicTiming *, int),
     SelectArrangementSlot(ArrangementScene *, int, int),
     PlayArrangementDrumPreview(ArrangementScene *, int, int, int),
-    PlayChannelPatternPreview_021f41a4(ArrangementScene *, int, int, int, int),
-    SetSpriteAnimationIndex(u8 *, short), ClearMotion(u8 *),
-    PushAnimationChangeKeyframe(u8 *, int, int);
+    PlayChannelPatternPreview_021f41a4(ArrangementScene *, int, int, int, int);
 }
 /* BPM of the song (60 + 10 * tempo index), 120 when the index is -1. */
 static inline int bpm(ArrangementScene *scene) {

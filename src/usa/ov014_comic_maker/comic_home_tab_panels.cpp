@@ -1,15 +1,14 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern int gComicHomeTab;
-extern int gComicSelectedPanel;
 extern unsigned char gComicWork[];
-void PlaySoundEffect(unsigned char *, int);
 void ShowComicHomeTab(ComicHome *home);
 void DeleteComicPanel(ComicHome *home, int panel);
 void DrawComicPanelThumbnails(ComicHome *home);
 void ChooseComicPanel(ComicHome *home, int panel);
-void SetControlVisibility(void *, int);
 void LoadComicHomeTabBackground(ComicHome *home);
 void ShowComicTabControls(ComicHome *home);
 int IsComicPanelLocked(ComicHome *home, int panel);

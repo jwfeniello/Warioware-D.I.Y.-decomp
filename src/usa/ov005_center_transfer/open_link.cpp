@@ -9,13 +9,12 @@ struct SessionSettings {
 };
 /* gSaveManager.record.playerName */
 #define gPlayerName target_021a2d5f
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
-extern u8 *gMpMgr;
-extern u8 gPlayerName[];
-int IsMpSessionOff(u8 *);
 SessionSettings *GetMpConfig(u8 *);
-void AllocateSceneMemory(), FreeSceneMemory(), ShutDownMpSession(u8 *),
-    InitMpConfig(u8 *), SelectMpPacketDataSize(u8 *),
+void AllocateSceneMemory(), FreeSceneMemory(), InitMpConfig(u8 *),
+    SelectMpPacketDataSize(u8 *),
     SetMpMemoryFunctions(u8 *, void (*)(), void (*)()), AllocMpWmBuffers(u8 *),
     StartMpSession(u8 *);
 }

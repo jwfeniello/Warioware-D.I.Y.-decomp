@@ -1,10 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern u8 gMakerWorkGame[], gMakerImportSource[];
-int GetFreeObjectTileCount(u8 *game), CountObjectArtBlocks(u8 *game, int object),
-    CountObjectArts(u8 *game, int object);
-void SetEntryAnimation(void *control, int animation, int frame);
 }
 
 /* Greys out the import picker's OK button when the object chosen in the

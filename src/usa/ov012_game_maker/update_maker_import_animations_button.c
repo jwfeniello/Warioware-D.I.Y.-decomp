@@ -1,14 +1,13 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetMotionReverse(void *control, s32 active);
-void SetEntryAnimation(void *control, s32 animation, s32 frame);
 extern u8 gMakerWorkGame[];
 extern u8 gSaveManagerHigh[];
-extern s32 gMakerObject;
-s32 CountArtBlocks(void *game, s32 object, s32 animation);
-s32 GetFreeObjectTileCount(void *game);
 
 /* Updates the animation chooser's OK button: animated only while some
  * animation is marked "Gimme", greyed out when the marked animations do

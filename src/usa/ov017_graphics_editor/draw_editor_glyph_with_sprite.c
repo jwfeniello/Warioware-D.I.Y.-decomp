@@ -3,15 +3,11 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 void CopyCanvasToVram();
-void DestructSoundPlayer();
-void DestructSpriteImage();
-void SetSpriteAnimationIndex();
-void DestructMotion();
-void ConstructSpriteB();
-void SetSpriteAnimParams();
-s32 GetSpriteTileNumber();
 
 /* Copies the text tool's glyph surface to VRAM target vramTarget, at the
  * sprite tiles of sprite animation 0x47 (found through a temporary widget

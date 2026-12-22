@@ -1,6 +1,6 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility(void *, int);
 
 /* SHIP_CB_SAVED, the saving window's `done`: the creation is saved, so the
  * conveyor may finish (saveDone), and savedList is hidden. */

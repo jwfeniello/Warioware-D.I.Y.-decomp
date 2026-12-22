@@ -4,8 +4,9 @@
  * retail code needs it. */
 #define Call_DWCs_HasSendPoolSpace target_02221bc4
 #define Call_DWCi_GetMatchCnt target_02221b20
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
-void MI_CpuFill8();
 void DWCi_StopMatching();
 void DWCi_HandleQR2Error();
 void DWCs_InitSendPool();
@@ -15,12 +16,9 @@ extern s32 Call_DWCs_HasSendPoolSpace();
 extern MatchState gMatchState;
 extern Transport *gTransport;
 s32 gt2Send();
-s32 DWCi_IsError();
 s32 DWC_IsValidAID();
 s32 DWCi_IsValidAID();
 s32 DWCs_GetRequiredHeaderSize();
-s32 DWCs_GetSendState();
-s32 DWCs_GetOutgoingBufferFreeSize();
 MatchControl *Call_DWCi_GetMatchCnt();
 
 void DWCi_SetMatchCnt(MatchControl *control) {

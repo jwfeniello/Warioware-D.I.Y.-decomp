@@ -1,8 +1,8 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility(MenuSprite *, int);
-void SetEntryAnimation(MenuSprite *, int animation, int frame);
 void DrawCaseHeader(CreationCase *, CreationHeader *);
 void DrawAlignedSpriteLabel(CreationCase *, MenuSprite *, void *text, int, int, u8, u8, u8, u8, u8);
 void DrawCaseText(CreationCase *, void *text, int);

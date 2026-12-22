@@ -1,6 +1,6 @@
 #include "wwdiy/diy_data.h"
+#include "wwdiy/decls/main_data.h"
 
-extern unsigned char gMedalStates[];
 
 /* Returns 1 when medal `medal` is new (MEDAL_EARNED_NEW,
  * MEDAL_CHECKED_NEW or MEDAL_REWARDED_NEW): earned but not looked at. The

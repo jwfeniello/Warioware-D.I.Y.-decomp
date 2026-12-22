@@ -1,12 +1,14 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsMenuObject;                /* object chosen on the object screen */
 extern GraphicsCallback target_02205524[]; /* the object screen's callback table */
 extern u8 gSound[];               /* passed to StopMusic */
-extern int StopMusic(), StartDisplayFade(), DeleteObjectArt();
+extern int DeleteObjectArt();
 
 #define CALLBACK_LEAVE_SCENE 38 /* MarkField10Dirty_021fd0d4: SetSceneDirtyFlag */
 

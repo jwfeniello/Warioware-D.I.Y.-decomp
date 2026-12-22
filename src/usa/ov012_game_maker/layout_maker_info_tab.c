@@ -1,13 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gNoCallback;
-extern s32 gMakerInfoItem;
-void SetControlVisibility(void *control, s32 visible);
-void PlaceDisplayObjectAt(void *control, void *target);
-void MoveDisplayObjectToObject(void *sprite, void *target, s32, s32);
-void SetEntryAnimation(void *control, s32 animation, s32 frame);
 void StartLengthPreview(MicrogameMaker *scene);
 
 /* Places the info tab's cursor on the item chosen (at once, or moving

@@ -1,13 +1,12 @@
 typedef int s32;
 #include "wwdiy/microgame_maker.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_data.h"
 
 s32 CopyGameSong();
 s32 CopyGameRules();
 s32 CopyGameWinConditions();
-extern s32 gWorkCreation; /* gSaveManager.workBuffers[1] (wwdiy/save.h) */
 extern SaveManagerHigh gSaveManagerHigh;
-extern s32 gEditLock;
 /* data_021c5d24, gSaveManager + 0x23000 (SaveManager.savedCopy in
  * wwdiy/save.h); passed by value as the other creation. */
 extern s32 target_021c5d24;

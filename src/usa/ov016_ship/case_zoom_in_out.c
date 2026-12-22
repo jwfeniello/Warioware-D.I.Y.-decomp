@@ -1,7 +1,7 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gNoCallback;
-void SetControlVisibility(void *, int);
 void StartShipZoom(ShipScreen *, int target, int start);
 
 /* SHIP_CB_ZOOM_IN, the `done` of previewList after it slid away on the way

@@ -15,21 +15,17 @@ typedef unsigned char u8;
 #define gShopFlag2b67 target_021a2b67
 #define gShopFlag0b56 target_020c0b56
 #define gShopFlag2b68 target_021a2b68
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 #define SHOP_ENTRY_CREATION 2
 #define SHOP_IMPORT_BACKGROUND 1
 #define SHOP_IMPORT_OBJECT 2
 #define SHOP_IMPORT_PHRASE 3
 extern u8 target_0219f010[];
-extern s32 gShopEntryBooth;
 extern s32 gShopImportMessage;
-extern s32 gShopEntryMode;
-extern s32 gMakerArtItem;
-extern s32 gMakerTab;
-extern s8 gShopFreshEntry;
 extern s8 gShopFlag0b56;
 extern s8 gShopFlag2b67;
 extern s8 gShopFlag2b68;
-void RequestSceneMode(void *manager, s32 mode);
 
 /* Opens scene 4 again to choose another game to import from (the back
  * button of the object picker, the second button of "Import the background

@@ -1,6 +1,6 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-void ShowButtonStateAndPlaySound(StaffRoll *, MenuSprite *, int, int, int);
 void SetStaffRollPaused(StaffRoll *, int);
 }
 

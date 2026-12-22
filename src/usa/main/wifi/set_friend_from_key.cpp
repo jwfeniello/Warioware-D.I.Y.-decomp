@@ -1,4 +1,5 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 /* A friend key as two words (u64), passed by value. */
 struct FriendKey {
@@ -6,7 +7,6 @@ struct FriendKey {
 };
 extern "C" {
 int MakeFriendFromKey(TransferWorker *, TransferFriend *, FriendKey *);
-int SetFriendAt(TransferWorker *, TransferFriend *, int);
 }
 
 /* Puts the friend of a friend key into entry `index` of the friend list:

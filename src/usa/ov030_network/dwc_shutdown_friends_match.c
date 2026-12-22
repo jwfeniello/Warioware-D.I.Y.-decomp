@@ -1,9 +1,8 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 void gpDestroy();
 void gpProcess();
-void gpSetCallback();
-void CloseStatsConnection();        /* closes the statistics connection */
 void gt2CloseSocket();        /* closes the GT2 socket */
 void qr2_shutdown();
 void ServerBrowserFree();        /* frees the server browser */

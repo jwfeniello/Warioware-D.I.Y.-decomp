@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
-extern void *DWCi_AC_GetMemPtr(u32);
 
 /* The index-th channel (from 0) with a nameless access point, or -1. */
 signed char DWCi_AC_GetStealthChannel(unsigned char index)

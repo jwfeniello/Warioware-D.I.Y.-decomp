@@ -1,8 +1,7 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_graphics.h"
 
 void ReleaseTilemapCells(BgLayer *layer);
-void ResetBackgroundLayers(BgLayer *layers);
-void SetControlVisibility(void *control, int visible);
 void SizePromptToText(CenterScene *scene, BgLayer *frame, const char *text, int firstTile, int unknown,
                      int openSound, int closeSound, int buttonRise);
 void PlaceWindowFigure(CenterScene *scene, MenuSprite *sprite);

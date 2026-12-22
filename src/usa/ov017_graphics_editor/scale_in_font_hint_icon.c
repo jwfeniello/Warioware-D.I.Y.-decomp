@@ -1,9 +1,7 @@
 typedef unsigned int u32;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern int LinearInterpolate();
-extern void UpdateSpriteImageMatrix();
-extern void SetControlVisibility();
 
 /* Per-frame callback of the hint icon (fontWidgets[FONT_HINT_ICON]), set
  * by DrawGraphicsEditorHintText when the hint text ends: the icon is shown

@@ -1,10 +1,10 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
 typedef int bool;
 typedef unsigned char undefined;
-extern void MoveDisplayObjectToObject();
 extern void PlayShopButtonSound();
 
 /* Press callback of a dialog option: unless it is the chosen one, keeps

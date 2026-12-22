@@ -1,17 +1,18 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 typedef void (*Clear)(u8 *, int);
 extern "C" {
 /* data_021a0a30: a second font, used for card[RECORD_CARD_TEXT35]. */
 extern u8 gFont[], target_021a0a30[];
-void DrawSpriteText_0203753c(void *, char *), NNS_G2dCharCanvasInitForOBJ1D(u8 *, u8 *, int, int, int),
+void DrawSpriteText_0203753c(void *, char *),
+    NNS_G2dCharCanvasInitForOBJ1D(u8 *, u8 *, int, int, int),
     NNS_G2dTextCanvasInit(u8 *, u8 *, u8 *, int, int),
     DrawOrientedText(u8 *, int, int, int, int, char *),
-    SetSpriteAnimationIndex(void *, short), SetControlVisibility(void *, int),
-    SetEntryAnimation(void *, int, int), ConstructImageBuffer(CanvasSurface *),
-    InitCanvasSurface(CanvasSurface *, int, int), FormatCaseBrand(u8 *, char *, int),
-    CopyCanvasToVram(CanvasSurface *, int, int), DestructImageBuffer(CanvasSurface *);
-int GetSpriteTileNumber(void *);
+    FormatCaseBrand(u8 *, char *, int),
+    CopyCanvasToVram(CanvasSurface *, int, int);
 }
 
 /* Fills the card of the loaded record (sub engine): its title, text48,

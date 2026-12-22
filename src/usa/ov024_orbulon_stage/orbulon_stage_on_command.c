@@ -1,9 +1,8 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
-int LoadCharacterGraphicsMemory();
 int CopyWholeTilemap();
-int SetControlVisibility();
 int ShowOrbulonOverlay();
 
 /* gOrbulonMainOpenCharacters[0] and gOrbulonSubOpenCharacters[0]: the

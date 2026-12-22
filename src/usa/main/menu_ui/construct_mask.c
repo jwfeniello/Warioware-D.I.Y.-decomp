@@ -1,11 +1,10 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned short u16;
 typedef signed char s8;
 
 void ConstructDisplayObject(MenuMask *);
-/* CMask's vtable. */
-extern int vtable_CMask;
-void SetControlVisibility(MenuMask *, int);
 void ClearMaskRows(MenuMask *);
 
 /* Constructs a mask (CMask) on the CDisplayObject base: no shape, idle,

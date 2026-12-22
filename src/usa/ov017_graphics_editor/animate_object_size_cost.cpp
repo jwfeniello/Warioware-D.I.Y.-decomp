@@ -1,9 +1,11 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-extern int gGraphicsMenuAnimation; /* animation chosen on the object screen */
 extern GraphicsAppState gSaveManagerHigh;
 extern u8 gBgLayers[]; /* the tilemap DrawNumberAlt writes into */
 /* The object screen's callback table and the empty callback. */
@@ -11,9 +13,8 @@ extern MemberCallbackRecord target_02205524[], gNoCallback;
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
 int GetArtBlocksPerFrame(int);
 int GetFreeObjectTileCount(u8 *);
-void PlaySoundEffect(GraphicsSound *, int), DrawNumberAlt(u8 *, int, int, int, int, int),
-    PlayMotionWithCallback(void *, int, MemberCallbackRecord),
-    SetMotionReverse(GraphicsWidget *, int), StartMotionDelay(void *, int);
+void DrawNumberAlt(u8 *, int, int, int, int, int),
+    PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
 #define CALLBACK_OPEN_ANIMATION_NAME 28 /* OpenObjectNameEditor */

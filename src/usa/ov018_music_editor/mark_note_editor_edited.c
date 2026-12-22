@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern void SetSpriteAnimationIndex();
 
 #define ANIM_UNDO_ENABLED 0xAF
 #define ANIM_UNDO_READY 0xB0

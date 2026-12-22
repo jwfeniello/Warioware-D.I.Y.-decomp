@@ -1,7 +1,7 @@
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 extern void NNS_FndInitList(void *list, u32 linkOffset);
-extern void NNS_FndDestroyFrmHeap(void *heap);
 extern void *NNS_FndCreateFrmHeapEx(u32 start, u32 size, u32 flags);
 extern BOOL InitHeap(u32 heap, void *frameHeap);
 extern int NNSi_SndArcLoadGroup(int groupNo, SndHeap *heap);

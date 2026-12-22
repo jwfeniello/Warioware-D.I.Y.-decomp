@@ -1,11 +1,11 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
-extern int gTypeInfoCDisplayObject;
 extern int gTypeInfoCGTGEditor;
 extern unsigned int gScriptOperands;
-int __dynamic_cast(void *, void *, void *, int);
 unsigned char ReadScriptBoolean(EventProc *, unsigned char *, unsigned int *);
-void SetControlVisibility(void *, int);
 
 /* A control of ov017's GraphicsEditor. */
 #define GRAPHICS_EDITOR_CONTROL_9208(editor) ((unsigned char *)(editor) + 0x9208)

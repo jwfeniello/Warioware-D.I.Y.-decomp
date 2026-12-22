@@ -1,15 +1,15 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern MemberCallbackRecord gArrangementCallbacks[];
 extern MusicSong *gMusicSong;
 extern u8 gTouchInput[];
-void PlaySoundEffect(MusicSound *, int), SetArrangementMode(ArrangementScene *, int),
-    ShowBarTextThenDefault(ArrangementScene *, int), SetSpriteAnimationIndex(u8 *, int);
+void SetArrangementMode(ArrangementScene *, int);
 int IsArrangementHighlighting(ArrangementScene *), IsSoundOptionFlag5Clear(ArrangementScene *),
     IsArrangementPlaying(ArrangementScene *), IsArrangementModeAtMost2(ArrangementScene *);
-short GetDisplayObjectX(MusicWidget *), GetDisplayObjectY(MusicWidget *);
-unsigned short *GetTouchPosition(u8 *);
 }
 
 #define SOUND_SELECT 14

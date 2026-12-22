@@ -1,11 +1,7 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern "C" {
-void QueueCanvasToVram(CanvasSurface *, int target, int offset);
-void FillTilemapRange(BgLayer *, int cell);
-void SetControlVisibility(StageSprite *sprite, int visible);
-void UpdateSpriteImageMatrix(SpriteImage *image);
-}
 
 #define MAIN_BG2_TARGET (GRAPHICS_MAIN_ENGINE | GRAPHICS_BG | 2)
 #define SUB_BG2_TARGET (GRAPHICS_SUB_ENGINE | GRAPHICS_BG | 2)

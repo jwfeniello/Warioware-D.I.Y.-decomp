@@ -1,12 +1,11 @@
 /* CPS: end of the stack. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern u8 gCpsScavengerThread[];
-extern u8 gCpsTcpipThread[];
 extern CpsWork gCpsWork;
-int CPS_CalmDown(void);
 int OS_DestroyThread(void *);
-int OS_JoinThread(void *);
 void reset_network_vars(int);
 
 /* Ends both threads and forgets the addresses and the receive buffer.

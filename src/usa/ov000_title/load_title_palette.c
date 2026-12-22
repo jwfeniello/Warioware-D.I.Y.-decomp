@@ -1,9 +1,9 @@
 #include "wwdiy/title_screen.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 GetPaletteIndexForTarget();
 extern u32 LoadPaletteFileToBuffer();
 /* LoadTitlePalette_data_021e2020: per palette file three words, in 16-colour
  * palettes (32 bytes): probably the destination, the source and the

@@ -1,5 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 /* The scene as C++ sees its callbacks: the table holds member functions
  * of the scene, whose control (a base class at 0x38) runs them; the
  * static_cast from a scene member pointer to a control member pointer
@@ -16,19 +21,12 @@ typedef void (SceneControl::*Callback)();
 extern "C" {
 extern Action gMakerCallbacks[];
 extern Callback gNoCallback;
-extern u8 gSaveManager[], gWorkCreation[], gSaveWorkBuffer[],
-    gSaveManagerHigh[], gMakerImporting, gSound[];
-extern int gMakerArtItem, gMakerObject;
-void ImportObjectAnimations(u8 *, u8 *, int, int, u8 *),
-    PlayMotionWithCallback(u8 *, int, Callback), StartMotionDelay(u8 *, int),
-    StartDisplayFade(u8 *, int, int, int, int), StopMusic(u8 *, int);
+extern u8 gSaveManagerHigh[], gSound[];
+void PlayMotionWithCallback(u8 *, int, Callback);
 }
 extern "C" {
-void CopyGameBackground(u8 *, u8 *, int, int),
-    ShowButtonStateAndPlaySound(u8 *, u8 *, int, int, int), SetEntryAnimation(u8 *, int, int),
-    InitTempoTiming(u8 *, int), SetSpriteAnimationIndex(u8 *, int),
-    PositionSongPreviewCursor(u8 *), StopMakerSongPreview(u8 *, int),
-    SetControlVisibility(u8 *, int);
+void CopyGameBackground(u8 *, u8 *, int, int), PositionSongPreviewCursor(u8 *),
+    StopMakerSongPreview(u8 *, int);
 /* data_0219f010: byte 0xD3 is set while the song preview plays. */
 extern u8 target_0219f010[];
 }

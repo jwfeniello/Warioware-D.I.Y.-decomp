@@ -1,9 +1,9 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 extern "C" {
 extern u8 gMakerCallbacks[];
-void StartMotionDelay(u8 *, int), SetMotionReverse(u8 *, int),
-    DrawCommandText(u8 *);
 }
 /* Callback table entry run when the keyboard has closed (byte offset 0x1A8). */
 #define CALLBACK_KEYBOARD_CLOSED (53 * 8)

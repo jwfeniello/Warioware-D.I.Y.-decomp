@@ -3,6 +3,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 extern s32 gMessageBank;
 extern s32 gGraphicsEditObject; /* object being edited */
@@ -15,8 +17,6 @@ u8 GetObjectSize(s32, s32);
 void SetControlVisibility(GraphicsWidget *, s32);
 void SetMotionReverse(GraphicsWidget *, s32);
 void PlaceDisplayObjectAt(GraphicsWidget *, GraphicsWidgetList *);
-void SetEntryAnimation(GraphicsWidget *, s32, s32);
-void DrawPromptTextLayer(GraphicsEditor *, GraphicsSurface *, s32);
 void RefreshGraphicsFramePreviews(GraphicsEditor *, s32);
 
 /* End callback of the slide to the frame stage of the frame picker (entry

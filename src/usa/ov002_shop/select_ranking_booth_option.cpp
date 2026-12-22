@@ -1,17 +1,20 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-extern int gShopOption;
-void HideShopControls(ShopScene *), SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
-    LayOutBoothOptions(ShopScene *, int), SetMenuCategoryControlVisibility(ShopScene *),
-    SetEntryAnimation(MenuSprite *, int, int), ResetShopSpriteMotion(ShopScene *, MenuSprite *),
-    ShowShopMessageText(ShopScene *, int), SetControlVisibility(void *, int),
-    PlaceDisplayObjectAt(MenuSprite *, MenuSprite *), SlideInBoothOptionDisplay(ShopScene *),
-    MoveDisplayObjectToObject(MenuSprite *, MenuSprite *, int, int), StartSlotWidgetSlide(ShopScene *, int),
-    SetMotionHop(u8 *, int);
+void HideShopControls(ShopScene *),
+    SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
+    LayOutBoothOptions(ShopScene *, int),
+    SetMenuCategoryControlVisibility(ShopScene *),
+    ResetShopSpriteMotion(ShopScene *, MenuSprite *),
+    ShowShopMessageText(ShopScene *, int),
+    SlideInBoothOptionDisplay(ShopScene *),
+    StartSlotWidgetSlide(ShopScene *, int);
 }
 
 /* Selects the one option of booth 3, the sales rankings (optionSprites[2]):

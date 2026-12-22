@@ -1,7 +1,7 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern unsigned char gSaveManagerHigh[];
-extern void JumpObjectMotionToStart();
 extern void SetKeyboardText();
 extern void OpenMakerNameEntry();
 

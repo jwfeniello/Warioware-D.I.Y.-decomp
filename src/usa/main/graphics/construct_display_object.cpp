@@ -1,10 +1,10 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
 /* CDisplayObject's vtable (gDisplayObjectVtable). */
 extern "C" u8 target_020c06dc[];
-extern "C" void * ConstructSoundPlayer(...);
 extern "C" void * ConstructMotion(...);
 
 /* CDisplayObject's constructor (one of two identical copies): sets the

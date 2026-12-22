@@ -5,6 +5,8 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 
 extern s32 gWorkCreation; /* gSaveManager.workBuffers[1] (wwdiy/save.h) */
 extern s32 gMessageBank;
@@ -19,12 +21,7 @@ void SetControlVisibility(void *, s32);
 void SetMotionReverse(void *, s32);
 void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
 void SetHelpText(void *, s32);
-void DrawPromptTextLayer(void *, void *, s32);
-void LoadObjectPreviewFrames(void *);
-void DrawMakerObjectIcons(void *);
-void ShowArtCapacityDigits(void *, u32);
 void LayoutMakerAnimationPreviews(void *, s32, s32);
-void UpdateMakerImportObjectButton(void *);
 
 /* Opens the object picker (importList): draws the "pick an object" prompt
  * background, loads its tilemap into main BG0, shows the free capacity of

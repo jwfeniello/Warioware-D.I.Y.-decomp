@@ -1,6 +1,6 @@
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern int gEditLock;  /* the edit permission (EDIT_SESSION_*) */
 extern u8 gSaveManagerHigh[];
 }
 /* The edited game, read from data_021cad24 + 0xB2C as the retail

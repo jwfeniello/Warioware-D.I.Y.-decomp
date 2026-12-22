@@ -1,7 +1,8 @@
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov020_microgame_play.h"
 extern "C" {
-void SetControlVisibility(void *, int), SetPlayMusicTempo(MicrogamePlay *),
-    StartPlayRound(MicrogamePlay *);
+void SetPlayMusicTempo(MicrogamePlay *);
 }
 
 /* Step PLAY_STEP_LEVEL_UP: the level-up screen. Runs updateLevelUp for

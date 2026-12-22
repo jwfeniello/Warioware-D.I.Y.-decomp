@@ -1,22 +1,17 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov006_factory_settings.h"
 
-void *DestructDisplayContainer(void *);
 void *DestructMicInput(FactoryMicInput *);
 void *DestructKeyboard(Keyboard *);
 /* The vtables, as in ConstructOverlay06Scene. */
 extern int target_021e18e4;
-extern int vtable_CFactory_021e1bb8;
-extern int vtable_CFactory;
-extern int vtable_CFactory_021e1c88;
-int DestructSoundPlayer(void *);
-int DestructMotion(void *);
-int DestructSprite(void *);
 int DestructSavingWindow(void *);
-void *DestructImageBuffer(void *);
-void *DestructTilemap(void *);
-void *DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseFactoryResources(FactoryScene *);
 
 /* The scene destructor: releases the resources, then destroys the members

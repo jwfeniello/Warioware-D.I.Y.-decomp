@@ -1,5 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 /* Class shapes for the callback table: the table holds member functions of
  * the scene class, and a static_cast to a member of the base at 0x38
  * (SceneBase38) gives the -112 adjustment that other handlers subtract by
@@ -19,14 +23,10 @@ extern u8 target_021a2b75; /* probably the track copy mode */
 extern u8 target_021a2b6b;
 extern MusicSong *gArrangementOwnSong; /* own song, saved by BeginSoundSelection */
 extern MusicSong *gMusicSong;
-extern u8 gSaveWorkBuffer[];
 extern int target_021a2be4; /* pattern to copy a track from, or -1 */
-extern int gArrangementHighlightedSlot; /* highlighted slot in ARRANGE_HIGHLIGHTING */
-extern int gMusicImportPattern, gArrangementSelectedSlot /* selected slot */, target_021a2c20, target_021a2c08;
-void StartDisplayFade(u8 *, int, int, int, int),
-    FadeArrangementVoices(ArrangementScene *, int),
-    MI_CpuCopy8(MusicSong *, u8 *, int), CopySongPattern(MusicSong *, MusicSong *, int, int),
-    InitBlankRecord(u8 *), StartMotionDelay(void *, int);
+extern int gMusicImportPattern, target_021a2c20, target_021a2c08;
+void FadeArrangementVoices(ArrangementScene *, int),
+    CopySongPattern(MusicSong *, MusicSong *, int, int), InitBlankRecord(u8 *);
 }
 
 /* Confirms the slot highlighted (gArrangementHighlightedSlot) in ARRANGE_HIGHLIGHTING.

@@ -1,11 +1,12 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-extern unsigned char *gMpMgr;
 extern SceneCallback gCenterSteps[], gNoCallback;
 int GetMpError(unsigned char *session),   /* MpMgr.error */
     IsMpConnected(unsigned char *session);   /* connected to the host */
 void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
-    StopSoundEffect(unsigned char *, int), ExchangeNames(CenterScene *);
+    ExchangeNames(CenterScene *);
 }
 
 /* Joining a host: once connected, exchanges the names. If the host has gone or

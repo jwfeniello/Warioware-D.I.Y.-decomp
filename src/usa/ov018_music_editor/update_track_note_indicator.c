@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetControlVisibility(void *, int);
 extern int target_021a2c0c; /* track copied in the track copy mode */
 extern u8 target_021a2b75;  /* probably the track copy mode */
 

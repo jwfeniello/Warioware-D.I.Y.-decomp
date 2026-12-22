@@ -1,11 +1,11 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int _s32_div_f(int num, int den);
 void SetControlVisibility(StageSprite *, int);
 void UpdateSpriteImageMatrix(SpriteImage *);
 void SetStageSpritePosition_ov021(StageSprite *, int x, int y);
-int GetPaletteIndexForTarget(int);
 void LoadPaletteFromMemory(PaletteBuffer *, int, int, int, int);
 void LoadCharacterGraphicsMemory(int, int, int, int);
 void CopyWholeTilemap(BgLayer *, int, Tilemap *);

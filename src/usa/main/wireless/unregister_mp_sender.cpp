@@ -1,9 +1,10 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
-unsigned OS_DisableInterrupts();
-void OS_RestoreInterrupts(unsigned), MpAssertFailed(int),
-    RemoveOwnedChannelEntries(MpSRMgr *, MpSendHandle *, int),
-    ClearMpSendRequest(MpSRMgr *, MpSendRequest *), SetMpHandleRegistered(MpSendHandle *, int);
+void RemoveOwnedChannelEntries(MpSRMgr *, MpSendHandle *, int),
+    ClearMpSendRequest(MpSRMgr *, MpSendRequest *),
+    SetMpHandleRegistered(MpSendHandle *, int);
 }
 /* Holds the interrupt state; the empty constructor and destructor keep
  * the frame layout of the retail code. */

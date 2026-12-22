@@ -1,4 +1,5 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/ov006_factory_settings.h"
 
 /* Declared without prototypes, as the generated source had them. */
  ConstructImageBuffer();
@@ -18,9 +19,6 @@ extern int DestructSprite;
  * destructor get (a table of seven); 021e1bb8 the scene's vtable,
  * 021e1c18 the control's (at 0x38), 021e1c88 the resource handle's. */
 extern int target_021e18e4;
-extern int vtable_CFactory_021e1bb8;
-extern int vtable_CFactory;
-extern int vtable_CFactory_021e1c88;
 
 /* The scene constructor: builds the scene base, sets the three vtables,
  * builds every member (sprite lists with their sprite arrays, the

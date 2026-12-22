@@ -1,14 +1,9 @@
 #include "wwdiy/job_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
-/* Scene manager calls (main). */
-void ReplaceSceneMode(void *manager, int mode);
-void RequestSceneMode(void *manager, int mode);
-void ReturnToPreviousScene(void *manager);
 /* Declared without parameters, see CallReleaseJobEditorResources. */
 void target_021dfa90();
-extern int gShipKind;
-extern int gShipPlaced;
-extern signed char gShipShowIntro;
 
 /* JOB_CB_SHIPPED, run when the screen has faded out after "Ship it?":
  * passes JOB_MODE_28 to the scene manager and resets three globals

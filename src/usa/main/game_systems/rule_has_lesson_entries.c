@@ -1,7 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern unsigned int ReadRuleBits();
-extern unsigned int ClampRuleField();
 
 /* Returns 1 when a condition or action of rule `ruleIndex` of `object` has a
  * lesson state (RULE_LOCK_DISABLED or RULE_LOCK_OPEN), looking at the

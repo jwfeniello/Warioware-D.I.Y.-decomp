@@ -1,9 +1,11 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned short u16;
 extern "C" {
-void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
-void FreeHeapLocked(void *), MI_UncompressLZ8(void *, void *),
-    NNS_G2dGetUnpackedScreenData(void *, ScreenFileData **), AllocTilemapBuffer(Tilemap *, u16, u16),
+void *LoadFile(const char *, int);
+void NNS_G2dGetUnpackedScreenData(void *, ScreenFileData **),
+    AllocTilemapBuffer(Tilemap *, u16, u16),
     CopyTilemapCells(Tilemap *, int, void *, int, unsigned);
 }
 

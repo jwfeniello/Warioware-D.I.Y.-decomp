@@ -1,10 +1,10 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/itcm.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gRandom[];
 void BuildRecordBankPlaylist(RecordPlayer *, int),
     CopyRecordEntry(RecordEntry *, RecordEntry *);
-int RandomRangeInclusive_01ff80b4(void *, int, int);
 }
 
 /* Builds the play order: the identity, over a fresh playlist of the selected

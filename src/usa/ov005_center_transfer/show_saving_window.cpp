@@ -1,12 +1,12 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps2[];
-extern unsigned char gMessageBank[];
 extern unsigned char target_0219f010[];     /* system state; 0xD3: the power button waits, probably */
-int GetMessageString(unsigned char *, int);
-void ShowWindowText(CenterScene *, int text, MenuPromptSprite *, BgLayer *),
-    ShowPromptPlain(CenterScene *, MenuPromptSprite *, SceneCallback onClose), PlaySoundEffect(unsigned char *, int);
-int IsInStore(CenterScene *);
+void ShowPromptPlain(CenterScene *, MenuPromptSprite *, SceneCallback onClose);
 }
 #define SAVE_IN_PROGRESS 0xd3
 

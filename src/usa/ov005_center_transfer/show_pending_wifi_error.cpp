@@ -1,15 +1,16 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
 extern CenterWork *gCenterWork;
 extern Callback gNoCallback;
-int GetTransferHolder(), Transfer_HasReportedError(int worker), Transfer_GetErrorState(int worker),
-    IsFatalWifiError(int), Transfer_HasError(int worker), Transfer_HasStorageFailed(int worker),
-    Transfer_HasDownloadFailed(int worker);
-void ShowWifiError(CenterScene *, Callback), Transfer_Release(int worker), /* ReleaseWorkerResources */
-    Transfer_ClearStorageFailed(int worker), Transfer_ClearDownloadFailed(int worker), ShowRequestFailed(CenterScene *, Callback),
-    SetCenterStep(CenterScene *, int, Callback), ClearWifiErrors(CenterScene *);
+int Transfer_HasStorageFailed(int worker), Transfer_HasDownloadFailed(int worker);
+void ShowWifiError(CenterScene *, Callback), Transfer_Release(int worker),
+    Transfer_ClearStorageFailed(int worker),
+    Transfer_ClearDownloadFailed(int worker),
+    ShowRequestFailed(CenterScene *, Callback), ClearWifiErrors(CenterScene *);
 }
 
 /* Shows the error of Nintendo WFC that is pending, if any, and returns whether

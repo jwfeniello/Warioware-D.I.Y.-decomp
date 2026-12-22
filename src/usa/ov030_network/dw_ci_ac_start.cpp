@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_network.h"
 
-extern "C" int WCM_GetPhase(), WCM_StartupAsync(void *, void *);
 extern "C" AcSearchWork *DWCi_AC_GetMemPtr(int);
 extern "C" void DWCi_AC_SetError(int), DWCi_AC_MakeSearchList();
 extern "C" u8 DWCi_AC_CallBackWCM[];

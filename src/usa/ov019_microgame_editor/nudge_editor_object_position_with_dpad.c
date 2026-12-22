@@ -3,10 +3,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 
-/* The key input state: +0 keys held, +8 keys repeating, +0x78 nonzero
- * while key input is read. */
-extern u8 gKeyInput[];
 #define KEYS_ENABLED (*(u8 *)(gKeyInput + 0x78))
 #define KEYS_HELD (*(s32 *)(gKeyInput + 0))
 #define KEYS_REPEAT (*(s32 *)(gKeyInput + 8))
@@ -27,7 +26,6 @@ extern u8 gKeyInput[];
 
 void ClampS16_021eb858(s16 *, s32, s16);
 void SetEditorObjectPositionClamped(MicrogameEditor *, s16 x, s16 y, s32);
-void UpdatePopupSideArrows(void *);
 void ResetEditorStageControls(MicrogameEditor *, s32);
 
 /* pad2B854, read unsigned: the signed field compiles to ldrsb. */

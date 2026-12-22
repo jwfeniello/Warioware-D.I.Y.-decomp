@@ -1,9 +1,9 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_graphics.h"
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
-extern "C" int LinearInterpolate(int time, int start, int end, int from, int to);
-extern "C" void TickDisplayObject(DisplayFade *fade, int delta), ClampInt_0201217c(int *value, int min, int max),
-    SetControlVisibility(DisplayFade *fade, int visible);
+extern "C" void TickDisplayObject(DisplayFade *fade, int delta),
+    ClampInt_0201217c(int *value, int min, int max);
 
 /* CDisplayObjectFade's TICK (vtable slot 4): advances the timer and, while
  * a fade runs, sets the master brightness of the chosen screens: from

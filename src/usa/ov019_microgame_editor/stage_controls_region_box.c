@@ -3,8 +3,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-s32 SetMotionReverse();
 s32 CopyCanvasLayerBuffer();
 s32 DrawDashedCanvasRectangle();
 s32 QueueTileLayerUpload();

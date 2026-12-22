@@ -1,9 +1,9 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern int InitLidState();
 extern void OnBeforeLidSleep(void *);
 extern void OnAfterLidSleep(void *);
-extern int PM_Init();
 extern int target_0209c3a8();
 extern int target_0209c3d8();
 

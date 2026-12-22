@@ -1,23 +1,21 @@
 
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
  * hence the casts at their calls. */
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* the empty callback */
-extern u8 gMessageBank[];
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsEditObject, gGraphicsEditAnimation; /* object and animation being edited */
-int GetObjectArtRate(u8 *, int, int), GetMessageString(u8 *, int);
-void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int), PlaySoundEffect(GraphicsSound *, int),
-    SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
-                    int, int, int, int, int, int),
-    ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
-                    MemberCallbackRecord, MemberCallbackRecord),
-    PlaceDisplayObject(GraphicsWidget *, short, short), SetAnimationSpeedIcon(GraphicsEditor *),
-    StopSoundPlayer(GraphicsSound *, int), PlaySoundOnce(GraphicsSound *, short),
-    PrepareEditorPrompt(GraphicsEditor *);
+int GetObjectArtRate(u8 *, int, int);
+void ShowButtonHint(GraphicsEditor *, GraphicsWidget *, int), SetPromptLayout(GraphicsEditor *, int, int, int, int, int, int, int, int, GraphicsImageC *, int,
+                    int, int, int, int, int, int), ShowPromptPair(GraphicsEditor *, GraphicsWidgetList *, MemberCallbackRecord, MemberCallbackRecord,
+                    MemberCallbackRecord,
+                        MemberCallbackRecord), SetAnimationSpeedIcon(GraphicsEditor *), PrepareEditorPrompt(GraphicsEditor *);
 }
 
 /* Press handler of the animation speed button: refuses while

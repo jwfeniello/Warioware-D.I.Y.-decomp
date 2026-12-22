@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 /* Layout records of songSettings (same format as the table at 0220b5dc). */
 extern const ArrangementLayout gSongSettingsLayout[];
@@ -9,7 +10,6 @@ void SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(MusicWidget *, int
 
 extern "C" {
 extern MusicSong *gMusicSong;
-extern u8 gMessageBank[];
 int GetMessageString(u8 *, int);
 void ShowBarTextThenDefault(ArrangementScene *, int),
     SaveSongUndoSnapshotFromSource(ArrangementScene *);

@@ -1,14 +1,12 @@
 
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
-extern short gArrangementLayoutX[]; /* layout x, see ArrangementLayout */
-extern int gArrangementHighlightedSlot;     /* highlighted slot in ARRANGE_HIGHLIGHTING */
-extern int gArrangementSelectedSlot;     /* selected slot */
 int IsArrangementHighlighting(ArrangementScene *);
 short GetArrangementBarY(ArrangementScene *, int);
-void ClearMotion(u8 *), SetMotionOffset(MusicWidget *, short, short),
-    MoveDisplayObjectTo(MusicWidget *, short, short, int, int);
 }
 
 /* Moves the slot cursor (widgets[ARRANGE_SLOT_CURSOR]) to the bar of the

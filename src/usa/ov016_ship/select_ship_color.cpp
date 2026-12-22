@@ -1,4 +1,6 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 /* PaletteBuffer (wwdiy/scene.h) with `colors` read as volatile, which
@@ -9,9 +11,6 @@ struct Palette {
   int flags;
 };
 extern "C" {
-void SetControlVisibility(ShipSprite *, int), MoveDisplayObjectToObject(ShipSprite *, ShipSprite *, int, int),
-    JumpObjectMotionToEnd(ShipSprite *);
-int GetPaletteIndexForTarget(int);
 /* SelectShipColor_data_021e421c: per package colour, the palette entry the backdrop
  * takes (0x3F + 16 * colour). */
 extern const u8 target_021e421c[];

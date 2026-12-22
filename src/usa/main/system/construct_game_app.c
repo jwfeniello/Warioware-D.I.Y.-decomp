@@ -1,9 +1,9 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
-extern unsigned char gGameAppConstructionVtables[];  /* the base class's vtables during construction */
 extern unsigned char gGameAppVtable[];  /* CGameApp's vtable */
 extern unsigned char gGameAppTaskVtable[];  /* ... for its Task */
-void ConstructTask(Task *task);
 void ConstructCompositeInPlace(GameApp *app, void *vtables);
 
 /* The constructor of gGameApp, the application object: no scene manager yet,

@@ -1,5 +1,5 @@
 #include "wwdiy/center.h"
-void SetControlVisibility();
+#include "wwdiy/decls/main_graphics.h"
 
 /* Shows or hides the digits on the theme flags. */
 void ShowThemeFlagNumbers(CenterScene *scene, int show) {

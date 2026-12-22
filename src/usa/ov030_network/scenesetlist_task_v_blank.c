@@ -1,8 +1,7 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern u8 scenesetlist_taskVBlank_data_0224ec94[];     /* extra height above each row */
-int FX_DivS32(int dividend, int divisor);
-int FX_ModS32(int dividend, int divisor);
 
 /* Task of the vertical blank: scrolls the two backgrounds with the list. */
 void scenesetlist_taskVBlank(void) {

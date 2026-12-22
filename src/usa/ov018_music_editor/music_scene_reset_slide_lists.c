@@ -2,6 +2,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
  MoveDisplayObjectTo();
  SetEntryAnimation();
@@ -9,8 +10,6 @@ typedef unsigned char u8;
  InitNoteEditorScene();
  ReleaseSoundEditorResources_021e47a4();
 extern s32 target_021a2be4; /* pattern to copy a track from, or -1 */
-extern s32 gMusicEditTrack;
-extern u8 gMusicEditorMode;
 
 /* Clamps *value to the range min..max. */
 void ClampInt_021de4e0(s32 *value, s32 min, s32 max) {

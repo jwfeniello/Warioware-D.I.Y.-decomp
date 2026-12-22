@@ -1,11 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern u8 gSound[];       /* the sound system, probably */
 extern SceneCallback gMakerCallbacks[];
-extern void StopMusic(void *sound, s32 frames);
-extern void StartDisplayFade(void *control, s32 direction, s32 frames, s32, s32);
 /* The scene a hub was opened from, probably: entry `depth` of the scene
  * stack, counted from the top. */
 extern s32 GetStackEntryFromTop(MicrogameMaker *scene, s32 depth);

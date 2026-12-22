@@ -1,4 +1,7 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov016_ship.h"
 typedef unsigned char u8;
 /* SceneWidget's byte 0x2C as a bit field (ShipWidget.motionFlags): the
  * bit-field write compiles to the retail code. widgets[0]'s byte is
@@ -11,15 +14,14 @@ struct Flags {
 extern "C" {
 /* data_ov016_021e419c, the file name table; byte 0x7C holds the name
  * ShipHelp.NSCR (page tilemap 11). str_Menu_Ship is "Menu/Ship". */
-extern u8 target_021e6108[], gShipFiles[];
-extern unsigned char gMessageBank[];
+extern u8 target_021e6108[];
 extern SceneCallback gShipCallbacks[];
-int GetMessageString(unsigned char *, int);
 void SetRomDirectory(u8 *), LoadScreenTilemap(BgLayer *, u8 *, int, int),
-    HideShipLists(ShipScreen *), DrawPromptText(ShipScreen *, CanvasSurface *, int),
-    JumpObjectMotionToForwardEnd(SceneWidget *), MapTitleTextToMainBg2(ShipScreen *), SetControlVisibility(void *, int),
-    ResetKeyboardResult(Keyboard *), SetKeyboardText(Keyboard *, char *),
-    DrawCaseText(ShipCase *, char *, int), DrawCaseHeader(ShipCase *, ShipHeader *),
+    HideShipLists(ShipScreen *),
+    DrawPromptText(ShipScreen *, CanvasSurface *, int),
+    MapTitleTextToMainBg2(ShipScreen *), ResetKeyboardResult(Keyboard *),
+    SetKeyboardText(Keyboard *, char *), DrawCaseText(ShipCase *, char *, int),
+    DrawCaseHeader(ShipCase *, ShipHeader *),
     SetEntryPointFromTableB(ShipCase *), SlideCaseIn(ShipCase *);
 }
 #define SHIP_FILE_HELP 0x7c

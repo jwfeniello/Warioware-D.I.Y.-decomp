@@ -1,17 +1,17 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/microgame_play.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-// GetPaletteIndexForTarget turns VRAM target flags into a gPalettes index.
-int GetPaletteIndexForTarget(int);
 // (palette, byte offset, palette resource)
 void CopyPalette(PaletteBuffer *, int, u8 *);
 }
 extern "C" {
 // RTTI of the list entry type and of the particle widget type.
-extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
-void SetControlVisibility(u8 *, int);
-u8 *GetDisplayChild(u8 *, unsigned),
-    *__dynamic_cast(u8 *, const void *, const void *, int);
+extern u8 gTypeInfoCSprite[];
+u8 *GetDisplayChild(u8 *, unsigned);
 }
 
 // The widget list's entry count (+0xcc); a particle widget's step per

@@ -1,11 +1,9 @@
 #include "generated/ov017_graphics_tool.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* ov017_graphics_tool.h declares the tool helpers with u8 * parameters,
  * hence the casts at their calls. */
-extern "C" {
-void SetControlVisibility(GraphicsWidget *, int), SetSpriteAnimationIndex(unsigned char *, int);
-}
 
 /* Entries of the callback table at 02202600 used here. */
 #define CALLBACK_SWEEP_ROW 14       /* UpdateEditorHorizontalGuide */

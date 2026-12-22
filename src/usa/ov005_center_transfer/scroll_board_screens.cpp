@@ -1,7 +1,5 @@
 #include "wwdiy/center_exchange.h"
-extern "C" {
-void ClampStoreValue(int *, int, int);
-}
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* Step of the paper on the board: scrolls main BG2 and BG3, the page's text
  * and picture, along with the list as it slides. The NinSoft Store scrolls

@@ -1,10 +1,11 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
-void *LoadFile(const char *, int), *AllocWithFlags(unsigned, int);
-void FreeHeapLocked(void *), MI_UncompressLZ8(const void *, void *),
-    MIi_CpuCopyFast(const void *, void *, unsigned),
-    NNS_G2dGetUnpackedCharacterData(void *, CharFileData **), CopyOamUpload(OamUpload *, const OamUpload *);
+void *LoadFile(const char *, int);
+void NNS_G2dGetUnpackedCharacterData(void *, CharFileData **),
+    CopyOamUpload(OamUpload *, const OamUpload *);
 }
 
 /* LoadSceneResourceFile for character data already in memory: unpacks

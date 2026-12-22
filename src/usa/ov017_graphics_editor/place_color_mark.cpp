@@ -1,13 +1,12 @@
 
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-void SetControlVisibility(GraphicsWidget *, int);
 /* x and y in the layout table of the colour buttons, 0x40 bytes a button. */
 extern short PlaceColorMark_data_02200d2a[], PlaceColorMark_data_02200d2c[];
-extern short gGraphicsEditColor; /* the drawing colour, probably */
-extern int gGraphicsColorPage;   /* its colour page */
 }
 struct XY {
   short x, y;

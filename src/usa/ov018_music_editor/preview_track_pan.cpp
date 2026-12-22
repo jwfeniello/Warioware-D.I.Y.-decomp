@@ -1,13 +1,15 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 extern "C" {
 extern MusicSong *gMusicEditSong;
 extern int gMusicEditPatternIndex, gMusicEditTrack;
 extern u8 gMessageBank[];
-void ConfigureScoreWindow(NoteEditor *), SetMusicSettingSpriteFrame107(NoteEditor *, int),
-    SetMusicSettingSpriteFrame10C(NoteEditor *, int), ShowBarTextThenDefault(NoteEditor *, int),
-    SetSoundEditorPanelFlags_021e6f48(NoteEditor *, int), SaveUndoPattern(NoteEditor *), MarkNoteEditorEdited(NoteEditor *);
-int GetMessageString(u8 *, int);
+void SetMusicSettingSpriteFrame107(NoteEditor *, int),
+    SetMusicSettingSpriteFrame10C(NoteEditor *, int),
+    SaveUndoPattern(NoteEditor *), MarkNoteEditorEdited(NoteEditor *);
 }
 
 /* Sets up the prompt for choosing the edited track's pan (message 0x130007),

@@ -1,6 +1,7 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
-void NNS_SndMain(), NNS_SndPlayerSetVolume(void *, int);
+void NNS_SndMain();
 }
 
 /* The sound system's frame (RunSceneLoop calls it): runs the sound

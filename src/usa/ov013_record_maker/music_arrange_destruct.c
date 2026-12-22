@@ -1,26 +1,15 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov013_record_maker.h"
 
-/* The vtables of the scene, its virtual base and its control, and the
- * table of vtables (VTT) passed to the SceneBase destructor. */
-extern int vtable_CRTHome_021e3878;
-extern int vtable_CRTHome_021e3948;
-extern int vtable_CRTHome;
 extern int target_021e358c;
-void *DestructDisplayContainer(void *);
-void *DestructKeyboard(void *);
-void *DestructMask(void *);
-void *DestructEventProc(void *);
-int DestructSoundPlayer(void *);
-int DestructMotion(void *);
-int DestructSprite(void *);
-int DestructDisplayButton(void *);
-int DestructRadioButtonContainer(void *);
-int DestructSavingWindow(void *);
-void *DestructImageBuffer(void *);
-void *DestructTilemap(void *);
-void *DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, int, int, void *);
 void ReleaseSceneResources_021dffd4(void *);
 
 /* The members in reverse order of construction, then the scene base. */

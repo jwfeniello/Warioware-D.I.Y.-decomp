@@ -1,5 +1,6 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 }
@@ -7,7 +8,7 @@ extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
  * u8 pointers. */
 #define SCENE(home) ((u8 *)(home))
 extern "C" {
-extern int gEditLock, gComicSaved;
+extern int gComicSaved;
 extern u8 gSaveManagerHigh[];
 int AreComicsEqual(u8 *, int);
 }

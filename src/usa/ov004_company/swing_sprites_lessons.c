@@ -1,25 +1,17 @@
 #include "wwdiy/company.h"
 #include "wwdiy/system.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov004_company.h"
 
 extern int gSwingSpriteListVtable;        /* the vtable of CSpriteAffineContainer */
-extern unsigned char target_021a2b5d, gCompanyLesson, gMessageBank[];
+extern unsigned char target_021a2b5d;
 
 TouchSample *GetTouchHistoryEntry(TouchInput *input, int age);
-void InitCanvasSurface(CanvasSurface *image, int width, int height);
-void DestructSoundPlayer(void *player);
-void PlaySoundEffect(void *player, int sound);
-void AllocPalette(void *palette, int colors);
-void DestructSpriteImage(void *image);
-void LoadMessageBank(void *bank, int number);
-void DestructMotion(void *motion);
-void PushShownMotionKeyframe(void *motion, int time, int animation, int x, int y, int curve);
-void SetControlVisibility(void *control, int visible);
-void PlaceDisplayObject(CompanySprite *sprite, int x, int y);
-void MoveDisplayObjectToObject(CompanySprite *sprite, CompanySprite *target, int frames, int curve);
-void ConstructDisplayContainer(SceneList *list);
-void SetWidgetListVisibility(SceneList *list, int visible);
-void DestructDisplayContainerBase(SceneList *list);
 void InitializeScenePromptControls(CompanyScene *scene);
 void InitCompanyLabels(CompanyLabels *labels);
 void LoadCompanyRoomGraphics(CompanyScene *scene, int room);
@@ -32,7 +24,6 @@ void LoadCompanyTilemaps(CompanyScene *scene);
 void LoadCompanyMessages(CompanyScene *scene);
 void ReadJobStates(CompanyScene *scene);
 void ReleaseCompanySceneResources(CompanyScene *scene);
-void AnimateLessonButtons(CompanyScene *scene, int lesson);
 void StartLobbyZoom(CompanyScene *scene, int direction, int frames);
 
 /* ---- The swinging sprites (classes CCompany::CSpriteAffine and

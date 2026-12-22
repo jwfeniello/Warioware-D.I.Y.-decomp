@@ -1,17 +1,15 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* Entries of the callback table, by number. */
 #define gStep48WaitRefusalSent RefusePartner_data_02205120
 extern "C" {
 extern SceneCallback gCenterSteps[], gStep48WaitRefusalSent;
-extern unsigned char gMessageBank[];
-int GetMessageString(unsigned char *, int);
 void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
     StartLinkStep(CenterScene *, SceneCallback),
-    ShowWindowText(CenterScene *, int text, MenuSprite *, BgLayer *),
-    ShowPromptPlain(CenterScene *, MenuSprite *, SceneCallback onClose),
-    SendLinkCommand(CenterScene *, unsigned char command);
-int IsInStore(CenterScene *);
+    ShowPromptPlain(CenterScene *, MenuSprite *, SceneCallback onClose);
 }
 
 /* No to the question about the partner: tells the partner, behind "Please

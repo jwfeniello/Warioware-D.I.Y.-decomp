@@ -1,10 +1,11 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 vtable_CCase[];          /* the vtable of CCase */
 extern SceneCallback gNoCallback;
-void ConstructDisplayContainer(void *list), ConstructPalette(PaletteBuffer *),
-    ConstructImageBuffer(CanvasSurface *), ConstructTilemap(BgLayer *);
+void ConstructPalette(PaletteBuffer *);
 }
 
 /* Constructor of a case (CCase); InitSceneControl (0x020406dc) has the same

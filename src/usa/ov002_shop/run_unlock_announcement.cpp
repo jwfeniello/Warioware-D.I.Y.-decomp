@@ -1,11 +1,12 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
 void FlashStage5Tile(ShopScene *, u8 *), FlashStage6Tile(ShopScene *, u8 *),
-    UnlockFinalMenuEntries(ShopScene *, u8 *), StartMotionDelay(MenuMask *, int);
+    UnlockFinalMenuEntries(ShopScene *, u8 *);
 }
 
 /* Runs when the unlock announcement window is open: flashes stage 5's or

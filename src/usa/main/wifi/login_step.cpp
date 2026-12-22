@@ -1,4 +1,5 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 typedef void (*Callback)();
 /* The two asynchronous calls of the login step, slots[0] and slots[1]. */
@@ -10,9 +11,9 @@ typedef void (*Callback)();
  * DWC_UpdateServersAsync, 0x02219060 DWC_SetBuddyFriendCallback, 0x02215a14
  * the DWC error check. */
 extern "C" {
-void TransferAssertFailed(int), target_022171ec(),
-    SetLocalTransferError(TransferWorker *, int, int), MarkUserDataDirty(TransferWorker *),
-    RefreshOwnFriendData(TransferWorker *), EndLevelStep(TransferWorker *, int);
+void target_022171ec(), SetLocalTransferError(TransferWorker *, int, int),
+    MarkUserDataDirty(TransferWorker *), RefreshOwnFriendData(TransferWorker *),
+    EndLevelStep(TransferWorker *, int);
 int DWC_GetLastError(int), PollErrorFlags(TransferWorker *, int, int);
 void target_02216f68(void *, TransferUserData *, int, const void *, const void *, int, int,
                      TransferFriend *, unsigned);

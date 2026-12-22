@@ -1,4 +1,6 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 typedef unsigned int u32;
 
@@ -7,8 +9,6 @@ extern MusicSong *gMusicSong;
 /* The record the music editor edits (docs/music_editor.md). */
 extern RecordFile *target_021a2c20;
 extern SaveManagerHigh gSaveManagerHigh;
-extern void RequestSceneMode();
-extern void InitTempoTiming();
 
 /* The Make button after the fade (HOME_HANDLER_OPEN_EDITOR): rewinds the
  * timing and calls the music editor (scene mode 17) on the record's song,

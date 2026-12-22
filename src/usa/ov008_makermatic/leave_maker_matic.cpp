@@ -1,10 +1,10 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 target_0219f010[];   /* a main binary block (layout unknown) */
-void StopSoundEffect(u8 *, int);
-void StartDisplayFade(SceneFade *, int, int, int, int);
-void ShowButtonStateAndPlaySound(MakerMatic *, MakerMaticSprite *, int, int, int);
 }
 
 /* Press handler that leaves the screen (probably the category screen's

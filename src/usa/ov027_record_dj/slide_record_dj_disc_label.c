@@ -3,10 +3,10 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern RecordLayout gRecordDjControlLayout[];
-void MoveDisplayObjectTo(void *, s16, s32, u16, u8);
-void SetEntryAnimation(void *, s32, s32);
 
 /* Shows that the playback moved to `pattern`: the disc label slides out to
  * the left while the second label, showing the new number, slides onto

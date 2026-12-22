@@ -1,8 +1,8 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_system.h"
 typedef int s32;
 typedef signed char s8;
 
-s32 PlaySoundEffect();
 s32 SetSpriteAnimationIndex();
 s32 ShowPromptPlain();
 s32 SizePromptToText();

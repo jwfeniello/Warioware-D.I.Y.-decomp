@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/ov030_network.h"
 
-void DWCi_StopLogin();
 extern FriendState gFriendState;
 
 /* Ends the login if GameSpy's result is an error (codes -61001 and on). */

@@ -1,8 +1,7 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
-void FreeHeapLocked(void *block);
-void MIi_CpuClearFast(unsigned int value, void *destination, int size);
-void *AllocWithFlags(int size, int flags);
 
 /* Entries of the two tables per 16 pixels of width (at least one group). */
 #define BURST_ENTRIES_PER_16_PIXELS 8

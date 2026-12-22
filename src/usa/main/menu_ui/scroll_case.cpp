@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 /* The window rectangles after ScreenSettings.bgScroll (0xD4; not named in
  * wwdiy/scene.h). */
@@ -9,9 +10,6 @@ struct ScreenWindows {
   Rectangle clip[2];
 };
 #define SUB_WINDOWS ((ScreenWindows *)((u8 *)&screens[SCREEN_SUB] + 0xD4))
-extern "C" {
-int GetDisplayObjectX(void *), GetDisplayObjectY(void *);
-}
 
 /* For a case on the sub engine, makes its BG (layer bits 0-1) visible and
  * scrolls it to the control's position, then

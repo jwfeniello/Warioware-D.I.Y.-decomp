@@ -1,16 +1,15 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* data_0219f0f0: the music's sound handle, probably; target_0208c2dc
  * (0x0208c2dc) has the shape of NNS_SndPlayerPause(handle, pause).
  * data_021a2b3c: input state; bit 6 of byte 5 is cleared while paused
  * (meaning unknown). */
 extern unsigned char gMusicHandle[];
-extern unsigned char gLid[];
 #define INPUT_FLAGS_5 5
 #define INPUT_FLAG_5_BIT6 0x40
-extern void PlaySoundEffect();
-extern void StopSoundEffect();
-extern void SetControlVisibility();
 extern void target_0208c2dc();
 
 #define BACKDROP_BLACK 0

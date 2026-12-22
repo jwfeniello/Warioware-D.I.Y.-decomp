@@ -1,5 +1,5 @@
 #include "wwdiy/microgame_play.h"
-extern "C" void StartPlayRound(void *);
+#include "wwdiy/decls/ov020_microgame_play.h"
 
 /* Step PLAY_STEP_SPEED_UP: the speed-up screen. Runs updateSpeedUp with the
  * scene time for PLAY_SPEED_UP_TICKS, then starts the next round. */

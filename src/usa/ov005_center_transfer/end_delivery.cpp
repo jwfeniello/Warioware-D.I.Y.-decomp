@@ -1,11 +1,12 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 
 /* Entries of the callback table, by number. */
 #define gStep622CloseDelivery EndDelivery_data_02206310
 typedef void (CenterScene::*Callback)();
 extern "C" SceneCallback gStep622CloseDelivery, gNoCallback;
-extern "C" void StartCenterFadeOut(CenterScene *, SceneCallback, int, int, int),
-    SetCenterStep(CenterScene *, int, SceneCallback), StopSoundEffect(void *, int);
+extern "C" void StartCenterFadeOut(CenterScene *, SceneCallback, int, int, int);
 
 /* Ends the delivery on the top screen: fades it out, and `handler` runs when
  * the picture is gone (at once if there was none). */

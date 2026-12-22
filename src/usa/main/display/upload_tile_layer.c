@@ -1,12 +1,10 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Unprototyped: GetTileLayerVramOffset is passed two extra arguments, as in
  * the retail code (they are not used). */
 extern int GetTileLayerVramOffset();
-extern int GetTileLayerMainVramOffset(const CanvasTileLayer *layer);
-extern int GetTileLayerSubVramOffset(const CanvasTileLayer *layer);
-extern void CopyToVram(unsigned int target, const void *source, int offset,
-                                   unsigned int size);
 
 /* Copies a tile layer's surface to its tiles in VRAM (CopyToVram
  * to the byte offset of `tile`). A layer on both engines is copied to each,

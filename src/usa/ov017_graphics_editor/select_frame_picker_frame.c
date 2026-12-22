@@ -3,12 +3,12 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-extern s32 gGraphicsEditFrame; /* frame being edited */
 extern s32 gGraphicsEditAnimation; /* animation being edited */
-void PlaySoundEffect(void *, s32);
-void MoveDisplayObjectToObject(void *, void *, u16, s32);
-void SetEntryAnimation(GraphicsWidget *, s32, s32);
 
 /* Frame picker, frame button pressed: picks frame `id` when it differs from
  * the picked one and its button is visible, moves the picker cursor onto

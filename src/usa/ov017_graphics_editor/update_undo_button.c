@@ -1,8 +1,8 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern void SetSpriteAnimationIndex();
 
 #define UNDO_ICON 0xd4 /* shown on the first change */
 #define UNDO_ICON_AGAIN 0xd5 /* shown when a change follows an undo */

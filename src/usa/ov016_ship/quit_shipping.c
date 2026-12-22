@@ -1,13 +1,12 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
 extern unsigned char gSound[];  /* the menu music (StopMusic) */
 /* data_021a5d24: gSaveManager + 0x3000, the first work buffer. */
-extern unsigned char gSaveWorkBuffer[];
 extern SceneCallback gShipCallbacks[];
-extern void StopMusic(unsigned char *, int);
-extern void StartDisplayFade(SceneFade *, int, int, int, unsigned char);
-extern void ClearCreationHeader(void *);
-extern void ShowButtonStateAndPlaySound(ShipScreen *, ShipSprite *, unsigned char, int, int);
 
 /* Press handler that leaves without shipping (probably the quit button,
  * navButtons[SHIP_NAV_QUIT]): shows the button pressed, clears the first

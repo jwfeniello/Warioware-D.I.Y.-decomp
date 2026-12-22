@@ -1,7 +1,7 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern void *GetDisplayChild();
-extern void SetMotionReverse();
 
 /* Calls SetMotionReverse(entry, active) on every entry of buttonList. */
 void SetComicButtonsActive(ComicPlayer *scene, int active)

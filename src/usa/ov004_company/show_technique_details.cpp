@@ -1,7 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-void SetControlVisibility(CompanySprite *, int);
 void DrawCenteredTextPanel(CompanyLabels *, int, int, const char *, int, int, int, int, int, int, int,
                      int, int, int),
     DrawCenteredLabel(CompanyLabels *, int, const char *);

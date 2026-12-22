@@ -2,6 +2,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 #define NULL 0
 
 s32 ConstructImageBuffer();
@@ -21,9 +22,6 @@ s32 __cxa_vec_ctor();
 s32 ConstructSoundMenuControl_021de6f0();
 extern void *target_021a2c20;
 extern u8 target_0220a600[];
-extern u8 vtable_CRTEditor_0220aa30[];
-extern u8 vtable_CRTEditor[];
-extern u8 vtable_CRTEditor_0220ab00[];
 extern MusicSong *gMusicSong;
 
 /* Constructor of the song arrangement scene: builds its base controls,

@@ -1,4 +1,5 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/ov001_main_menu.h"
 
 /* All declared without prototypes, as in the matched code: with
  * prototypes the arguments of the last __cxa_vec_ctor call are
@@ -19,8 +20,6 @@ int DestructSprite();
 /* The vtables: see SceneDestructor_021de6d8. */
 extern int target_021e0690;
 extern int vtable_CMainMenu_021e0aa8;
-extern int vtable_CMainMenu;
-extern int vtable_CMainMenu_021e0b78;
 
 /* The main menu scene's constructor (scene mode 2): builds the scene base
  * and the members, and sets the picture scroll and zoom to their starting

@@ -1,7 +1,5 @@
 #include "wwdiy/staff_roll.h"
-extern "C" {
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(unsigned char *, int);
-}
+#include "wwdiy/decls/main_graphics.h"
 
 /* Shows the next pen trail sprite (STAFF_TRAILS, used in turn) at (x, y),
  * where the touch pen is. */

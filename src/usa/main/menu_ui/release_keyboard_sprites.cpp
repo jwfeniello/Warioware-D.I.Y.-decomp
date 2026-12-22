@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 /* The keyboard's vtable (020c1b7c) as far as this uses it: slot 18 is
  * func_02011360, inherited from the widget list. */
 struct KeyboardClass {
@@ -22,7 +23,6 @@ struct KeyboardClass {
     virtual void method_17();
     virtual int method_18(...);
 };
-extern "C" void FreeHeapLocked(void *);
 
 /* Calls the keyboard's virtual slot 18 (inherited; probably releases its
  * children) and frees the two sprite files (KB.NCER, KB.NANR) if loaded.

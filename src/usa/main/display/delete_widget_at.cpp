@@ -1,9 +1,9 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 DisplayObject *GetDisplayChild(DisplayContainer *container, unsigned index);
 void IteratorAdd(DisplayIterator *out, const DisplayIterator *it, unsigned count),
     EraseWidgetVectorItem(DisplayIterator *next, DisplayChildVector *children, DisplayIterator position);
-void FreeHeapLocked(void *block);
 }
 
 /* CActiveMessage's REMOVE_CHILD_AT (vtable slot 17): takes child `index`

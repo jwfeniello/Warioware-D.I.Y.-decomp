@@ -1,11 +1,10 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
  ReturnToPreviousScene();
  ShutDownMpSession();
  ShowWirelessNotice();
  SelectConnectCard();
-extern int gSaveManager;
 extern int gSaveManagerHigh;
-extern void *gMpMgr;
 
 /* The screens are dark: ends the local wireless, returns to the scene the
  * Center was opened from and saves what changed (the counters and flags

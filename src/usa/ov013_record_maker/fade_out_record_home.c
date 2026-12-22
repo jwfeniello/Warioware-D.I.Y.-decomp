@@ -1,12 +1,12 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 typedef int s32;
 
 extern unsigned char gSound[];  /* probably the menu music player */
 extern unsigned char target_0219f010[];
 extern SceneCallback gRecordHomeHandlers[];
-void StopMusic(void *, s32);
-void StartDisplayFade(void *, s32, s32, s32, unsigned char);
 
 /* The scene mode below this screen that keeps the menu music playing. */
 #define MUSIC_KEEPING_MODE 3

@@ -1,20 +1,20 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 extern "C" {
-extern int gMakerArtItem;
 extern u8 gSaveManagerHigh[];
 extern MemberCallbackRecord gMakerCallbacks[];
-int IsMicrogameObjectNameTaken(u8 *, u8 *, int);
 u8 *GetObjectName(u8 *, int), *GetGameCommand(u8 *);
-void GetKeyboardResult(u8 *, u8 *, int), DrawCommandText(u8 *),
-    DrawWorkCreationTitle(u8 *), DrawMakerGameTitle(u8 *), StartMotionDelay(u8 *, int),
-    SetMotionReverse(u8 *, int), PlaySoundEffect(u8 *, int),
-    ResetKeyboardResult(u8 *);
+void GetKeyboardResult(u8 *, u8 *, int), ResetKeyboardResult(u8 *);
 }
 extern "C" {
-void LoadKeyboard(u8 *, int, int, int, int), ShowKeyboardRandomButton(u8 *, int),
-    SetKeyboardText(u8 *, u8 *), DrawPromptTextLayer(u8 *, u8 *, int),
-    SetControlVisibility(u8 *, int), PickRandomMessageFromBank29(), JumpObjectMotionToForwardEnd(u8 *),
+void LoadKeyboard(u8 *, int, int, int, int),
+    ShowKeyboardRandomButton(u8 *, int), SetKeyboardText(u8 *, u8 *),
     LoadEditorTextFieldTilemap(u8 *);
 }
 

@@ -1,4 +1,6 @@
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
@@ -14,8 +16,6 @@ typedef signed char s8;
 #define BRAND_FADE_FRAMES 8
 
 extern s32 gCompanyCallbacks[];
-extern u8 gSaveBrand;
-void StartDisplayFade(SceneFade *fade, s32 mode, s32 frames, s32 v, s8 w);
 void GetKeyboardResult(Keyboard *keyboard, u8 *text, s32 v);
 
 /* The keyboard's onConfirm once the brand is typed

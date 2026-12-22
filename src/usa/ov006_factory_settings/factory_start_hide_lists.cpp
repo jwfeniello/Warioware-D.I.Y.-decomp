@@ -1,11 +1,11 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 void StartSceneBase(FactoryScene *);
 void LoadFactorySettings(FactoryScene *);
 void InitFactoryDisplay(FactoryScene *);
 void ShowFactoryMenu(FactoryScene *, SceneList *);
-void SetControlVisibility(void *, int);
 }
 
 /* The scene's start: reads the saved name, brand and sound mode, builds

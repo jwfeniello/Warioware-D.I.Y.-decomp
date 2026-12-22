@@ -1,8 +1,7 @@
 #include "wwdiy/staff_roll.h"
-extern "C" {
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(unsigned char *, int);
-void PlaySoundEffect(unsigned char *, int), NNS_SndPlayerSetTrackPan(unsigned char *, int, int);
-}
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Shows the next spark sprite (STAFF_SPARKS, used in turn) at (x, y) and
  * plays its sound, panned by x: STAFF_SOUND_GUARDED_SPARK once a guarded

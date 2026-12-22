@@ -1,22 +1,14 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-int GetPaletteIndexForTarget(int target);
 unsigned int LoadPaletteFromBuffer(void *, const void *, int);
 void SetRomDirectory(char *folder);
-void PlaySoundIfEnabled(void *, int);
-void LoadPaletteFile(PaletteBuffer *, char *file, int);
-void LoadCharacterGraphicsFile(int target, char *file, int, int);
-void SetTilemapFormatAndSize(BgLayer *, short size, int format);
-void FillTilemapRange(BgLayer *, unsigned short cell);
 void LoadScreenTilemap(BgLayer *, char *file, int, int);
-void SetSpriteAnimationIndex(void *, short);
 void QueueObjCharFile(OamSystem *, int engine, char *file, int, unsigned char);
-void LoadMessageBank(MessageBank *, int bank);
-void SetControlVisibility(void *, int);
-void AddDisplayChild(void *, void *);
-void SetSpriteAnimParams(void *, int, int, int);
-extern MessageBank gMessageBank;
 
 /* Starts the broadcast before the session (StartPlayIntro): the launch pad
  * with mountains behind it, the clouds on the top screen and, hidden until

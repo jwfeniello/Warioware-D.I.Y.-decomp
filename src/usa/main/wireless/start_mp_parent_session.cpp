@@ -1,11 +1,9 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8; typedef unsigned int u32;
 extern "C" int GetMpTargetState(MpMgr *);
 extern "C" int IsMpStepPending(MpMgr *);
 extern "C" void QueueMpStates(MpMgr *, int);
-extern "C" u32 OS_DisableInterrupts(void);
-extern "C" void OS_RestoreInterrupts(u32);
-extern "C" void MI_CpuCopy8(const void *, void *, u32);
 
 /* Starts a parent session: from an idle session with no step in progress,
  * queues the steps to MP_STATE_PARENT_MP. When they were queued, sets

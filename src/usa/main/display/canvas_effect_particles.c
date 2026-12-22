@@ -1,7 +1,7 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_system.h"
 
 void FillCanvas();
-void FreeHeapLocked();
 void DrawDashedCanvasLine();
 int DrawCanvasScatterBand();
 int UpdateBurstParticles();

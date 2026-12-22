@@ -1,8 +1,9 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov030_network.h"
 
 #define PALETTE_RAM ((u8 *)0x05000000)
 #define PALETTE_SIZE 0x20
-void MIi_CpuCopy16(const void *source, void *target, int size);
 void scrollbar_setPos(int position);
 void scenesetusbready1_cbUsb();
 void target_0223b99c(DwcUtilTask *task); /* task, below */
@@ -15,7 +16,6 @@ extern const char str_char_jb4Usb_nsc_l[];
 void scenesetusbready_endScene2(void);
 void scenesetusbready1_procInit2(void);
 void scenesetusbready1_procScene(void);
-void scenesetusbready1_endScene(void);
 void target_0223b520(void); /* scenesetusbready1_endScene2, below */
 
 /* ---- "Insert the Nintendo Wi-Fi USB Connector" (scenesetusbready.c) ---- */

@@ -1,18 +1,13 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
-int SetSpriteAnimationIndex();
-int SetSpriteAnimationIfChanged();
-int SetControlVisibility();
 int SetOrbulonSubBg1();
 int SetOrbulonMainBg2();
 int SetOrbulonSubBg2();
 int ScrollOrbulonSky();
 void SetOrbulonMainBg1();
 short GetOrbulonRocketAnimation();
-int LinearInterpolate();
-int InterpolateQuadratic();
-int InterpolateQuadraticOut();
 
 /* The other columns of gOrbulonSmokeSinks: the original has the
  * address of each one, which the build links as symbols of their

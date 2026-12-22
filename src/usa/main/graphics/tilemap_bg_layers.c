@@ -1,7 +1,7 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 void FillTilemapCells();
-void __cxa_vec_ctor();
 void *DestructTilemap();
 void ConstructTilemap();
 

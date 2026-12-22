@@ -1,19 +1,19 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gShopSteps[];
-extern int gShopEntryMode, gShopOption, gShopKind;
 /* Layout records (MenuLayout) of the secondary action buttons, ov002 data. */
 extern u8 SetMenuSecondaryActionButtons_data_021f064c[], SetMenuSecondaryActionButtons_data_021f068c[], target_021f0070[], target_021f00b0[];
 /* data_021a5d24: gSaveManager + 0x3000, work buffer 0 (wwdiy/save.h). */
-extern u8 gSaveWorkBuffer[];
-void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *), SetControlVisibility(MenuSprite *, int),
+void InitMenuButtonFromLayout(ShopScene *, MenuSprite *, u8 *),
     SetWidgetListEnabled(ShopScene *, SceneList *, int, MemberCallbackRecord);
-int IsCurrentEntryFlagSet(ShopScene *), IsCreationHeaderValid(u8 *);
-void SetEntryAnimation(MenuSprite *, int, int), JumpObjectMotionToStart(MenuSprite *),
-    JumpObjectMotionToForwardEnd(MenuSprite *);
+int IsCurrentEntryFlagSet(ShopScene *);
 }
 
 /* Sets the press callback of `sprite` to gShopSteps[step] with the stored

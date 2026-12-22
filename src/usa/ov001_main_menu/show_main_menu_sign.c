@@ -1,13 +1,13 @@
 #include "wwdiy/main_menu.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-void SetSpriteAnimationIndex();
 void PlayMotionWithCallback();
 extern SceneCallback gNoCallback;
 extern short gMainMenuSignAnimations[];
-extern s32 gMainMenuSelection;
 void DrawMainMenuDescription();
 
 /* Runs when the sign has slid in (MAIN_MENU_CALLBACK_SHOW_SIGN): shows the

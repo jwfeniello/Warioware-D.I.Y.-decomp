@@ -1,20 +1,20 @@
 #include "generated/member_callback.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 /* SceneBase.widgets[0] byte COMIC_WIDGET_ACTIVE_BYTE as a bit field. */
 struct Flags {
   u8 enabled : 1, other : 7;
 };
 extern "C" {
-extern int gComicHomeTab, gComicSelectedPanel;
-extern u8 gSound[], gMessageBank[];
+extern u8 gSound[];
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
 int IsComicPanelLocked(ComicHome *, int), IsComicTitleLocked(ComicHome *);
-void ShowButtonStateAndPlaySound(ComicHome *, MenuSprite *, int, int, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(u8 *, int),
-    StartMotionDelay(SceneList *, int), SetControlVisibility(SceneWidget *, int),
-    DrawPromptTextLayer(ComicHome *, CanvasSurface *, u8 *);
-u8 *GetMessageString(u8 *, int);
 }
 
 /* The press style ShowButtonStateAndPlaySound gets: 3 when the panel or

@@ -1,9 +1,9 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_system.h"
 #define REPEAT_FRAMES 16
 extern "C" {
 extern CenterWork *gCenterWork;
 extern u8 gTouchInput[];
-unsigned short *GetTouchPosition(void *);
 extern SceneCallback gCenterSteps[];
 extern signed char gCenterStoreRows[]; /* rows of a shelf shown: {3, 3, 2} */
 int ScrollStoreList(CenterScene *, void *button, int row);

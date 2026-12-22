@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-void MI_CpuCopy8();
 void DWCi_AC_GetNintendoShopWepKey();
 void DWCi_AC_GetNintendoUSBWepKey();
 

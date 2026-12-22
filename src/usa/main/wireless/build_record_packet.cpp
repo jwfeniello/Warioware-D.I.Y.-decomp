@@ -1,14 +1,15 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_wireless.h"
 typedef unsigned char u8;
 typedef unsigned U;
 extern "C" {
-void MpAssertFailed(int line);
 U GetMpHandlePacketNumber(MpSysSendHandle *);
 /* byte offset of a packet: packet * (packetSize - 2), clamped to size */
 U GetRecordSendOffset(MpSysSendHandle *, U packet);
 /* appends `size` bytes from `field` to `out` at `pos`; returns the new pos */
 U AppendRecordBytes(MpSRMgr *manager, u8 *out, U pos, const void *field, U size);
-void SetMpHandleProgress(MpSysSendHandle *, U progress), MI_CpuCopy8(const void *source, void *destination, U size);
+void SetMpHandleProgress(MpSysSendHandle *, U progress);
 }
 /* std::min and std::max, as references like the matched code has them. */
 static inline const U &smaller(const U &a, const U &b) { return a < b ? a : b; }

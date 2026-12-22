@@ -1,8 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 extern u8 gScreens[];  /* background layer settings */
-extern u8 gSubBg3[];  /* a tile layer */
 void CopyTilemapRectangle(u8 *, int, int, int, int, u8 *, int, int),
     LoadEditorPromptTilemap_021f7b18(MicrogameEditor *, int),
     /* probably starts the example animation (021f9724, nonmatching) */

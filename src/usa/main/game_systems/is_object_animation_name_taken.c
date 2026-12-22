@@ -1,6 +1,6 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-int HasObjectAnimationFrames(u8 *game, int object, int art);
 int strcmp(const char *a, const char *b);
 
 /* SavedArt.name of art `art` of `object`, addressed in the retail order:

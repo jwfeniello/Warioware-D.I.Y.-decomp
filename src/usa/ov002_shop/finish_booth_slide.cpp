@@ -1,6 +1,7 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
 
 /* A callback of the scene's control, as a C++ pointer to member; storing
  * the null pointer clears both words. */
@@ -10,7 +11,6 @@ typedef void (CallbackOwner::*Callback)();
 extern "C" BgLayer target_021a0b0c;
 extern "C" s32 QueueCanvasToVramDmaCopy(...);
 extern "C" s32 CopyWholeTilemap(...);
-extern "C" s32 gShopBooth;
 extern "C" s32 StartBoothSlide(...);
 extern "C" s32 SlideInBoothOptionDisplay(...);
 extern "C" s32 SelectBoothOption(...);

@@ -2,16 +2,15 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 s32 SetRomDirectory();
-s32 FillTilemapRange();
 s32 CopyWholeTilemap();
 s32 LoadScreenTilemap();
-s32 FillTilemapSequence();
 s32 MapTileLayerToBg();
 /* data_021a0ad0 (gBgLayers)/021a0b0c: main-screen tilemaps; data_021a0b20/021a0b5c:
  * sub-screen tilemaps. */
-extern u8 gSubBg3[];
 extern u8 str_GTCEPlace1_NSCR[];  /* GTCEPlace1.NSCR */
 extern u8 str_GTCEFill_NSCR[];  /* GTCEFill.NSCR */
 extern u8 str_GTCEExpl0_NSCR[];  /* GTCEExpl0.NSCR */

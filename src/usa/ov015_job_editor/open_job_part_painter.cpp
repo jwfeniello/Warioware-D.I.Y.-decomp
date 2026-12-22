@@ -1,9 +1,10 @@
 #include "wwdiy/job_editor.h"
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-extern int gGraphicsEditTarget, gGraphicsPartX, gGraphicsPartY, gGraphicsPartWidth,
-    gGraphicsPartHeight, gGraphicsEditObject, gGraphicsEditAnimation, gGraphicsEditFrame,
-    gJobSelectedPart;
+extern int gGraphicsEditObject, gGraphicsEditAnimation;
 /* The message the graphics editor shows for the part (its label). */
 extern int target_021a2bbc;
 /* GetBuiltinGameBPath(0, job), kept for the graphics editor. */
@@ -14,10 +15,9 @@ extern unsigned char target_021a2b63;
 /* GraphicsAppState.game: the game being worked on. */
 extern unsigned char *gSaveWriteRecord;
 JobPart *GetSelectedJobPart(JobEditor *);
-void RequestSceneMode(void *, int),
-    EraseObjectFrameRect(unsigned char *, int, int, int, int, int, int, int),
+void EraseObjectFrameRect(unsigned char *, int, int, int, int, int, int, int),
     MarkGamePartPainted(unsigned char *, int);
-int GetBuiltinGameBPath(int, int), IsGamePartPainted(unsigned char *, int);
+int IsGamePartPainted(unsigned char *, int);
 }
 
 /* JOB_CB_PAINT_PART, run when the screen has faded out after the paint

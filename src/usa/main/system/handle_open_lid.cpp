@@ -1,8 +1,8 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
 int PowerOnLcdsAfterLid(LidState *);
 void StopAllSequences(SoundSystem *, int);
-void GX_DispOn(), PM_SetBackLight(int, int);
 }
 
 /* The lid is open. If the screens were only turned off, turns them back on:

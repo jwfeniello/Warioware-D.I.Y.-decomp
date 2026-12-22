@@ -1,4 +1,4 @@
-void NNS_SndCaptureChangeOutputEffect();
+#include "wwdiy/decls/main_lib_nitro.h"
 
 #define SETTING_SPEAKERS 0
 #define SETTING_HEADPHONES 1

@@ -1,6 +1,6 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
 extern int gSaveManagerHigh;
-extern int gSaveManager;
 void ShowConnectMenu(CenterScene *scene, int show, int enter, int moving);
 
 /* The notice has faded out: the first menu again; saves that it was read. */

@@ -1,8 +1,6 @@
 #include "wwdiy/factory_settings.h"
-extern "C" {
-void StartDisplayFade(void *, int, int, int, int),
-    ShowButtonStateAndPlaySound(FactoryScene *, FactorySprite *, int, int, int);
-}
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* Press handler of the sound screen's OK button (FACTORY_STEP_CONFIRM_SOUND):
  * fades back to the menu and keeps the chosen sound mode. */

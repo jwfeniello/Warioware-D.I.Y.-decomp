@@ -5,28 +5,22 @@
  * ov020's own objects (MicrogamePlay). */
 #define gPlaySceneVtable gMicrogamePlayVtable
 #define gPlayControlVtable target_021e7cbc
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 #define gPlayVirtualBaseVtable vtable_CGPBase_ov020
 
-int ** DestructPalette(void *);
 int ** DestructActiveMessage(void *);
-int ** DestructDisplayContainer(void *);
 extern void *gSound;
 extern void *target_021e78cc;
 extern void *gPlaySceneVtable;
 extern void *gPlayControlVtable;
 extern void *gPlayVirtualBaseVtable;
 int DestructMicrogameRuntime(MicrogameRuntime *);
-int DestructSoundPlayer(void *);
-int DestructMotion(void *);
-int DestructSprite(void *);
-int DestructShelfMedia(void *);
-void * DestructImageBuffer(CanvasSurface *);
-void * DestructTilemap(void *);
-void * DestructMicrogameDisplay(void *);
-void * DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void FreeSoundDataBuffers(void *);
-void __cxa_vec_cleanup(void *, int, int, void *);
 void ShutdownSceneThread(MicrogamePlay *);
 
 /* The scene's destructor (vtable slot 0): restores the class's vtables,

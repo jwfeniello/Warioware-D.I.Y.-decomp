@@ -1,6 +1,6 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern CenterWork *gCenterWork;
-void ParseNumberText(char *);
 
 /* The number of store theme `index` (0 or 1), from its file name. Declared
  * void, but the value ParseNumberText returns is the result. */

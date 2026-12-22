@@ -3,6 +3,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 #define NULL 0
 
 extern s32 gTypeInfoCDisplayObject; /* RTTI descriptors for __dynamic_cast */
@@ -15,7 +16,6 @@ void SetSpriteAnimationIndex(void *, s16);
 void PushAnimationChangeKeyframe(void *, s32, s32);
 void ClearMotion(void *);
 void ShowTimedButtonHint(GraphicsEditor *, void *, s32, s32);
-void ClampInt_021e4664(s32 *, s32, s32);
 void DrawGraphicsEditorBrushPanel_021f33b0(GraphicsEditor *);
 void SetZoomLevelIcon(GraphicsEditor *);
 

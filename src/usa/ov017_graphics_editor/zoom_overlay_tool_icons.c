@@ -3,11 +3,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetSpriteAnimationIndex(void *, s16);
-void ClearMotion(void *);
-void SetControlVisibility(GraphicsWidget *, s32);
-void SetEntryAnimation(GraphicsWidget *, u32, u32);
 s32 GetObjectArtFrameCount(u8 *, s32, s32); /* frame count of an animation */
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */

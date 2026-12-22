@@ -3,9 +3,9 @@ class Receiver;
 typedef void (Receiver::*Callback)(void *);
 /* The radio callback table (enum DisplayRadioHandler). */
 #define gRadioButtonHandlers target_020c050c
+#include "wwdiy/decls/main_display.h"
 extern "C" {
 extern Callback gRadioButtonHandlers[];
-void AddDisplayChild(DisplayRadioGroup *group, DisplayObject *button);
 }
 
 #define CALLBACK(field) (*(Callback *)&(field))

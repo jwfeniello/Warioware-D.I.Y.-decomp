@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* The layout that gives the callback table its type: the scene's own
  * control (Parent) sits at 0x38 = 56, so casting a scene member function
@@ -16,10 +19,7 @@ typedef void (Parent::*Callback)();
 extern "C" {
 extern Action gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 extern u8 gBgLayers[], target_021a0b0c[];  /* main-screen tile layers */
-void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int), ReleaseImageBuffer(void *),
-    RebuildEditorObjectDrawList(MicrogameEditor *), SetControlVisibility(void *, int),
-    MoveDisplayObjectTo(void *, int, int, int, int), SetMotionReverse(void *, int),
-    FillTilemapRange(u8 *, int);
+void RebuildEditorObjectDrawList(MicrogameEditor *);
 }
 
 /* Button handler that probably leaves the object-order view (the last step of

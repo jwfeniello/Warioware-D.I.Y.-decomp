@@ -1,12 +1,12 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
 extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
-int _s32_div_f();
 unsigned short GetCaseDay();
 void CopyClampedBufferRange();
-void SetControlVisibility();
 void DrawCaseDate();
 void LayoutCaseBack();
 void DrawBarChart();

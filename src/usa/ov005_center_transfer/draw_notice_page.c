@@ -1,9 +1,9 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/itcm.h"
 extern const char DrawNoticePage_data_02208454[];       /* "2" */
 extern const char target_02208450[];       /* "%d" */
 void *FreeTextStringBuffer(MenuTextBuffer *buffer);
 void InitTextStringBuffer(MenuTextBuffer *buffer);
-void QueueCanvasToVram(void *canvas, int target, int vram);
 void snprintf(char *text, unsigned int size, const char *format, int number);
 /* Text flags (NNSi_G2dTextCanvasDrawText): centred, left and, for the page
  * number, centred at the bottom, probably. */

@@ -1,10 +1,11 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
-int IsCreationHeaderValid(u8 *);
 void SetMotionReverse(MakerMaticSprite *, int);
-void DrawMakerSlotTitle(MakerMatic *, MakerMaticSprite *, u8 *), SetEntryAnimation(MakerMaticSprite *, int, int),
+void DrawMakerSlotTitle(MakerMatic *, MakerMaticSprite *, u8 *),
     SetControlVisibility(MakerMaticSprite *, int);
 u8 *GetMessageString(u8 *, int);
 }

@@ -1,16 +1,17 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern int gShopBooth;
 extern MemberCallbackRecord gNoCallback, gShopSteps[];
 void QueueCanvasToVramDmaCopy(CanvasSurface *, int, int, int, int),
-    CopyWholeTilemap(BgLayer *, int, BgLayer *), StartMenuZoom(ShopScene *, int, int, int),
-    SetControlVisibility(SceneList *, int), SetMotionReverse(MenuSprite *, int),
+    CopyWholeTilemap(BgLayer *, int, BgLayer *),
+    StartMenuZoom(ShopScene *, int, int, int),
     SetMenuActionButtons(ShopScene *, int, int, MemberCallbackRecord),
-    ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int), ChangeView(ShopScene *, int, int),
-    StartMotionDelay(SceneList *, int);
+    ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int),
+    ChangeView(ShopScene *, int, int);
 }
 
 /* Press callback that enters booth gShopBooth from the home view: sends

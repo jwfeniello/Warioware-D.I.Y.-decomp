@@ -1,8 +1,8 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_graphics.h"
 extern SceneCallback gNoCallback;
 extern SceneCallback gCenterSteps[];
 extern SceneCallback gCenterStepOpenChallengeShelf;
-void StartMotionDelay(void *, unsigned short frames);
 void SetFooterButton(CenterScene *, int, int, int);
 void ShowTopNotice(CenterScene *, int show, int);
 

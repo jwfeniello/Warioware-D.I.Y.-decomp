@@ -1,12 +1,14 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 /* Entries of the callback table, by number. */
 #define gStep146StartShelfSave SaveShelfThen_data_02205430
 typedef void (CenterScene::*Callback)();
 extern "C" Callback gStep146StartShelfSave;
 extern "C" SaveManager gSaveManager;
-extern "C" void SaveShelf(Shelf *), StartLinkStep(CenterScene *, Callback),
-    ShowSavingWindow(CenterScene *, Callback), SetShelfSlotEntry(SaveManager *, int kind, int slot, int entry);
+extern "C" void StartLinkStep(CenterScene *, Callback),
+    ShowSavingWindow(CenterScene *, Callback),
+    SetShelfSlotEntry(SaveManager *, int kind, int slot, int entry);
 extern "C" int IsSaveDirty(Shelf *);
 
 /* Writes the shelf back to the save record. If that changed it, the card is

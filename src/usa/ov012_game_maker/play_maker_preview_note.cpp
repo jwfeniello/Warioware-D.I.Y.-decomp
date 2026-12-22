@@ -1,15 +1,13 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
 /* data_ov012_021ea1d0 / 021ea1c8: the player volume and the track pan of
  * a song's volume and pan indexes (0-4). */
 extern u8 target_021ea1d0[];
 extern signed char target_021ea1c8[];
-int GetGameSongInstrument(u8 *game, int track), GetGameSongVolume(u8 *game, int track),
-    GetGameSongPan(u8 *game, int track);
-void NNS_SndArcPlayerStartSeqArcEx(u8 *handle, int player, int bank, int priority, int seqArc, int index),
-    NNS_SndPlayerSetVolume(u8 *handle, int volume), NNS_SndPlayerSetTrackPan(u8 *handle, int tracks, int pan);
 }
 
 /* Sequences per instrument in a sequence archive: an instrument's notes

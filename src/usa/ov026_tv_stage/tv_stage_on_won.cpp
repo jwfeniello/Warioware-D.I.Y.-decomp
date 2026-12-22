@@ -1,10 +1,9 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 void SetSpriteAnimationIndex(SpriteImage *image, short animation);
 void SetControlVisibility(StageSprite *sprite, int visible);
-void LoadPaletteFile(PaletteBuffer *palette, char *file, int);
-int GetPaletteIndexForTarget(int target);
 int IsSceneVariantSoundEnabled(TvStage *stage);
 void SetTvSpriteTempo(TvStage *stage, SpriteImage *image);
 void ShowTvSet(TvStage *stage);

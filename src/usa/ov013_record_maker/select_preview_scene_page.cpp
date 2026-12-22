@@ -1,9 +1,10 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_display.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gMessageBank[];
-void CopyWholeTilemap(BgLayer *, int, void *), SetControlVisibility(void *, int),
-    RestartHelpText(void *), ApplyRecordEditLock(RecordHome *);
+void CopyWholeTilemap(BgLayer *, int, void *),
+    SetControlVisibility(void *, int), ApplyRecordEditLock(RecordHome *);
 int IsRecordSongBlank(RecordHome *);
 const char *GetMessageString(u8 *, int);
 }

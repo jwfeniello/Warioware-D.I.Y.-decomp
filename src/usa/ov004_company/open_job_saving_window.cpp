@@ -1,18 +1,18 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 /* data_0219f010: byte 0xD3 is set while the saving window is open (also
  * set by ov002, ov006 and main 02044e04); meaning unknown. */
 extern u8 target_0219f010[];
 extern SceneCallback gNoCallback;
 extern SceneCallback gCompanyCallbacks[];
-extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
 void SizePromptToText(CompanyScene *, CompanyTilemap *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise);
 void ShowPromptPlain(CompanyScene *, MenuPromptSprite *, SceneCallback),
-    SetSpriteAnimationIndex(void *, int), StartSaveJob(MenuPromptSprite *, int),
-    PlaySoundEffect(void *sound, int);
+    StartSaveJob(MenuPromptSprite *, int);
 }
 #define UNKNOWN_0219F010_D3 0xD3
 /* CompanyScene.promptSprite as its type. A local pointer to it compiles

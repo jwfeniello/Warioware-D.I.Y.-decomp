@@ -1,18 +1,18 @@
 #include "wwdiy/center.h"
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[];
 extern int gCenterCrateKind, gCenterCrateSlot, gCenterCrateOwner;
 extern CenterWork *gCenterWork;
 extern u8 *gCenterCrateHeaders;
 void SetSignalShown(CenterScene *, int, int),
-    SetFooterButton(CenterScene *, int button, int enabled, int atOnce),
-    SetSelectionMarkShape(CenterScene *, int), SetBoardScreen(CenterScene *, int),
-    HideNote(CenterScene *), ShowCase(CenterScene *, int, int, int),
-    MI_CpuCopy8(void *, void *, int), SetControlVisibility(void *, int),
-    FocusCrateSlot(CenterScene *, void *), JumpObjectMotionToEnd(void *),
-    target_021eda80(CenterScene *, int, int) /* DrawCrateItems */,
-    SetSpriteAnimationIndex(void *, int), HideSelectionMarks(CenterScene *);
+    SetSelectionMarkShape(CenterScene *, int),
+    SetBoardScreen(CenterScene *, int), HideNote(CenterScene *),
+    ShowCase(CenterScene *, int, int, int), MI_CpuCopy8(void *, void *, int),
+    FocusCrateSlot(CenterScene *, void *),
+    target_021eda80(CenterScene *, int, int), HideSelectionMarks(CenterScene *);
 }
 
 /* Page function: an open Storage Crate, the player's own or a friend's, with

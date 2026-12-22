@@ -1,12 +1,12 @@
 /* GameSpy common: SHA-1 start, the callbacks of a SOAP task, text helpers and
  * the XML stream objects. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 extern GSUdpEngine gUdpEngine;
 extern char str_SOAP_ENV_Body_SOAP_ENV_Envelope[];
 
 extern void ArrayFree(GSArray *array);
-extern void gsifree(void *memory);
 extern int UTF8ToUCS2StringLen(const char *text, unsigned short *wide, int length);
 extern GSUdpEngine *target_02053db0(void);  /* gsUdpEngineGetEngine */
 extern void target_020551a4(GSXmlReader *reader);  /* gsXmlFreeReader */

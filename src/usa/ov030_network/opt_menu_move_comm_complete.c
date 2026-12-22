@@ -1,7 +1,6 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-void SVC_WaitByLoop(int loops);
-void PM_ForceToPowerOff(void);
 void target_0222fce0(void); /* sceneoptmenu_procScene, below */
 void sceneoptmenu_input(void);
 void target_0222fde8(void); /* sceneoptmenu_draw, below */

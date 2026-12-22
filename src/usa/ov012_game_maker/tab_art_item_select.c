@@ -3,6 +3,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
 
  PlaySoundEffect();
  ShowMakerTabPreview();
@@ -14,9 +15,6 @@ typedef unsigned char u8;
  LayoutMakerAnimationPreviews();
  RefreshCreationModeScreen();
  UpdateMakerHelpText();
-extern s32 gMakerObject;
-extern s32 gMakerArtItem;
-extern s32 gMakerTab;
 
 /* Tab group callback: plays the tab sound and, when another tab was
  * chosen, makes it gMakerTab and redraws the screen for it. */

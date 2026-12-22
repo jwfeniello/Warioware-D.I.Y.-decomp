@@ -2,12 +2,16 @@ typedef unsigned char u8;
 typedef int s32;
 typedef short s16;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 struct Parent;
 typedef void (Parent::*Callback)();
 extern "C" {
 extern Callback gNoCallback;  /* the empty callback */
 extern u8 gSaveManagerHigh[];
-void PlaySoundEffect(void *, int), PositionEditorPanel_02204278(MicrogameEditor *, Callback);
+void PositionEditorPanel_02204278(MicrogameEditor *, Callback);
 void LoadEditingRule(MicrogameEditor *);
 void DrawObjectRuleList(MicrogameEditor *);
 void LoadEditorModePanelTilemapA(MicrogameEditor *);
@@ -18,20 +22,15 @@ void LoadEditorMenuRowsTilemap(MicrogameEditor *);
 void RefreshWinGroupToolbar(MicrogameEditor *);
 void RefreshEditorListEntryButtons(MicrogameEditor *);
 void SetEditorPanelInputDisabled(MicrogameEditor *, int);
-void ClearAllObjectRules(u8 *game, int object);
-void SetMotionReverse(EditorControl *, int);
 void RemoveRuleCondition(u8 *rule, int condition);
 void RemoveRuleAction(u8 *rule, int action);
 void ClearWinConditionGroup(u8 *game, int group);
-void ClearObjectRule(u8 *game, int object, int rule);
-void ClampInt_021e93b8(int *, int, int);
 void PlaceEditorListPanels(MicrogameEditor *, int, int);
 void RemoveWinCondition(u8 *game, int group, int condition);
 void RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int);
 void DrawEditedRuleText(MicrogameEditor *, int, int, int);  /* probably draws the rule-item list */
 void DrawWinGroupText(MicrogameEditor *, int, int, int);  /* probably draws the win-condition list */
 void LoadEditorPanelTiles_Surface25A0(MicrogameEditor *, int, int, int, int);
-void PlaceDisplayObjectAt(EditorControl *, EditorControl *);
 }
 
 /* The game being edited (data_021cad24 + 0xB2C, CurrentGame); addressed

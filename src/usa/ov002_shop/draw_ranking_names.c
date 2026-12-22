@@ -1,12 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
 
 extern u8 gFont[];
-extern s32 gShopShelfPage;
-extern s32 gShopEntryTab;
 ShopRankEntry *GetRankingEntry(void *, s32, s32, s32);
-void QueueCanvasToVram(CanvasSurface *, s32, s32);
 void NNS_G2dTextCanvasInit(SceneTextCanvas *, SceneCharCanvas *, void *, s32, s32);
 void NNS_G2dCharCanvasInitForBG(SceneCharCanvas *, void *, s32, s32, s32);
 void DrawRankingLine(ShopScene *, SceneTextCanvas *, ShopRankEntry *, int);

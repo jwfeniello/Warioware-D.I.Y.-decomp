@@ -1,17 +1,15 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 /* data_ov002_021f1d4c: a layout table (MenuLayout records) of the stage
  * view, indexed by stage tile; x and y are where each tile moves here. */
 extern MenuLayout gShopStageTileLayout[];
 extern MemberCallbackRecord gShopSteps[];
-extern int gShopSlot;
-void ClearMotion(u8 *), PushShownMotionKeyframe(u8 *, int, int, int, int, int),
-    PushMotionKeyframe(u8 *, int, int, int, int, int, int),
-    MoveDisplayObjectTo(MenuSprite *, int, int, int, int),
-    DropStageTile(ShopScene *, MenuSprite *), SetControlVisibility(MenuSprite *, int);
+void DropStageTile(ShopScene *, MenuSprite *);
 }
 
 /* Lays the stage tiles out again when stages 18-21 appear (called by

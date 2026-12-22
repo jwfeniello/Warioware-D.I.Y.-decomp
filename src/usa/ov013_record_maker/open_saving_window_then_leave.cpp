@@ -1,15 +1,16 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern u8 target_0219f010[];
 extern SceneCallback gRecordHomeHandlers[];
 int PickSavingMessage(RecordHome *);
 void ShowPromptPlain(u8 *, MenuPromptSprite *, MemberCallbackRecord),
-    SetSpriteAnimationIndex(u8 *, int), StartSaveJob(MenuPromptSprite *, int),
-    PlaySoundEffect(MusicSound *, int);
+    StartSaveJob(MenuPromptSprite *, int);
 }
 
-extern "C" int gEditLock;
 
 /* The saving window's style, passed to StartSaveJob (meaning not
  * known; RECORD_HOME_EDIT_2 uses the second). */

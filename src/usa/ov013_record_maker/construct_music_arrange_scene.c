@@ -1,33 +1,24 @@
 #include "wwdiy/record_home.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov013_record_maker.h"
 
-/* Old-style declarations returning int, as the matched source had them
- * (implicit int): declared void, the calls are scheduled differently. */
-int ConstructImageBuffer();
-int ConstructTask();
-int ConstructSoundPlayer();
-int DestructSoundPlayer();
-int ConstructTilemap();
-int DestructTilemap();
-int ConstructDisplayContainerB();
-int ConstructSpriteB();
 int ConstructRadioButtonContainer();
 int ConstructDisplayFade();
-int DestructSprite();
 int ConstructTempoTiming();
 int ConstructSceneBase();
 int ConstructSavingWindow();
 int ConstructKeyboard();
 int ConstructMask();
 int ConstructEventProc();
-int __cxa_vec_ctor();
 int ConstructDisplayButton();
-int DestructDisplayButton();
 /* The vtables of the scene, its virtual base and its control, and the
  * table of vtables (VTT) passed to the SceneBase constructor. */
 extern int target_021e358c;
-extern int vtable_CRTHome_021e3878;
-extern int vtable_CRTHome;
-extern int vtable_CRTHome_021e3948;
 
 /* The scene's constructor (class CRTHome): the virtual base first, then
  * the scene base, the vtables, and the members in layout order; clears

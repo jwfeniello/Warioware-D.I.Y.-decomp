@@ -1,9 +1,8 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned U;
 extern "C" {
-void *AllocWithFlags(int, int);
-void FreeHeapLocked(void *), MI_CpuCopy8(const void *, void *, U),
-    MI_UncompressLZ8(const void *, void *);
 U MI_CompressLZFastImpl(const void *source, U size, void *target, void *work, int);
 }
 #define LZ_WORK_SIZE 0x2400

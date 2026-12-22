@@ -1,13 +1,10 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
-extern "C" s32 RetryDeviceTransfer(...);
-extern "C" void OS_LockMutex(...);
-extern "C" void OS_UnlockMutex(...);
-extern "C" void DC_InvalidateRange(...);
-extern "C" void MIi_CpuCopy32(...);
 
 /* gCardSectorBuffer (data_0219f120). Calls that take it as their first
  * argument are written as member calls, which link under these names:

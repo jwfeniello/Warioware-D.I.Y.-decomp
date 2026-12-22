@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/ov030_network.h"
 
 extern const char str_char_xb4Multi_nsc_l_022514b8[];
 extern const char str_char_xb4Multi_nsc_l_022514cc[];
@@ -13,7 +14,6 @@ void DWCUtilTestProgress_WaitDialog(void);
 void target_02237efc(void); /* scenesetrakubutton1_initGraphics, below */
 void scenesetrakubutton1_procInit(void);
 void scenesetrakubutton1_procInit2(void);
-void scenesetrakubutton1_endScene(void);
 void target_02238110(void); /* scenesetrakubutton1_endScene2, below */
 void scenesetrakubutton1_procError(void);
 void scenesetrakucomplete_initGraphics(void);

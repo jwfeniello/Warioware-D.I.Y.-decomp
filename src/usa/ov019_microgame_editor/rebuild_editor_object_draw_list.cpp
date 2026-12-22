@@ -3,6 +3,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* The panel's vtable; slot 18 probably detaches its children before
  * they are attached again in drawing order. */
@@ -22,16 +25,7 @@ struct PanelObject {
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 void RestartMicrogameRuntime(MicrogameRuntime *);
-void SetControlVisibility(void *control, s32 visible);
 void UpdatePreviewTimeDisplay(MicrogameEditor *);
-void AddDisplayChild(EditorPanel *panel, void *child);
-s32 IsObjectRuleSlotUsed(u8 *game, s32 object, s32 rule);
-s32 CountActiveMicrogameObjects(u8 *game);
-/* The object at place `place` of the object order (0 = front). */
-s32 GetObjectInOrder(u8 *game, s32 place);
-/* The object's size n: its art is (n + 1) * 16 pixels square. */
-s32 GetObjectSize(u8 *game, s32 object);
-void SetSpriteAnimationIndex(u8 *image, s32 animation);
 void PositionObjectSpriteOverlays(EditorSprite *);
 
 }

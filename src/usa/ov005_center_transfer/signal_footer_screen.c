@@ -1,11 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
 typedef unsigned char u8;
 
  SetSpriteAnimationIndex();
  SeekKeyframeToEnd();
  SetControlVisibility();
  CancelPendingSaveOperation();
-extern int gSaveManager;
 
 /* Slides the signal strength on the top screen in or out, for Nintendo WFC
  * (`wifi`) or the wireless link. */

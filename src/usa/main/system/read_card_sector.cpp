@@ -1,4 +1,5 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -6,7 +7,6 @@ typedef unsigned int u32;
 /* DMA control: enabled, started by the card, 32-bit units, fixed source,
  * one word a request. */
 #define DMA_FROM_CARD 0xAF000001u
-extern "C" int WriteCardCommand(u32, u32);
 #pragma always_inline on
 
 /* Reads the 128 words of a sector from the card data port into `dst`, by

@@ -1,17 +1,15 @@
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 #define NULL 0
 
 extern MusicCallback gNoCallback; /* empty callback */
 extern MusicCallback target_0220c3dc[]; /* callback table of the panel */
-extern s32 gTypeInfoCDisplayObject;
-extern s32 gTypeInfoIMenuBase;
-s32 __dynamic_cast(s32 *, void *, void *, s32);
-void JumpObjectMotionToStart(void *);
-void SetMotionReverse(void *, s32);
 void RestartSpriteImageAnimation(void *);
-void SetEntryAnimation(void *, s32, s32);
 
 /* When the parent is of the class at 020c165c, stores the parent pointer
  * at +0x154 of it and the empty callback at +0x158. */

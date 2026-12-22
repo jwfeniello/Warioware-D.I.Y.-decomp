@@ -1,5 +1,5 @@
 #include "wwdiy/center.h"
-extern unsigned char gSaveRecord2000[];
+#include "wwdiy/decls/main_data.h"
 extern CenterWork *gCenterWork;
 unsigned int GetChallengeThemeNumber(CenterScene *);
 /* SaveRecord.unknown2d7f: the theme number of the last challenge entered. */

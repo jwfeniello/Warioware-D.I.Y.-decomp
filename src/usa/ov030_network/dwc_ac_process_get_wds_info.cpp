@@ -1,4 +1,5 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 extern WdsScan gWdsScan;
@@ -8,7 +9,6 @@ int WDS_Initialize(void *, char *, int, int), WDS_StartScan(char *),
     WDS_EndScan(char *), WDS_GetApInfoAll(void *), WDS_IsValidSpotInfo(void *),
     WDS_End(char *);
 u64 OS_GetTick(), UnsignedLongLongDivide(u64, u64);
-void MI_CpuCopy8(void *, void *, int);
 }
 
 /* Offsets from the work, as the code adds them; with the index after them. */

@@ -1,5 +1,5 @@
 #include "wwdiy/center_exchange.h"
-extern int CompareDates();             /* year, month, day, year, month, day: 1 if the first is earlier, 0, -1 */
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern unsigned char *gCenterWork;
 
 /* Whether the last day given is today or still to come, by the server's clock.

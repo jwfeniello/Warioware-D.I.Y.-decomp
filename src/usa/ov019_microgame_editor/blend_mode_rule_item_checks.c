@@ -2,11 +2,11 @@ typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/microgame_play.h"  /* gScreens (data_020c94f4) */
+#include "wwdiy/decls/main_data.h"
 
 s32 IsRuleConditionLocked();
 s32 IsRuleActionLocked();
 extern u8 gSaveManagerHigh[];
-extern s32 gEditLock;   /* EDIT_SESSION_LESSON while a lesson runs */
 s32 CountRuleConditions();
 s32 CountRuleActions();
 s32 IsLessonConditionOpened();

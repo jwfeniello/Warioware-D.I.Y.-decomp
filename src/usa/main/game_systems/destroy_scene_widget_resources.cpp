@@ -1,4 +1,7 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 // A widget list's virtual slot 9 releases the controls attached to it.
 struct ListMethods {
     virtual void method_0();
@@ -12,11 +15,8 @@ struct ListMethods {
     virtual void method_8();
     virtual int release(...);
 };
-extern "C" void ReleaseImageBuffer(...);
-extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTilemapCells(...);
 extern "C" void ReleaseMessageWindow(...);
-extern "C" void ReleaseTutorialBalloon(...);
 
 // Frees what the scene base loaded: the message bar's canvases and
 // tilemap, the prompt list's controls, the message window, the panel, and

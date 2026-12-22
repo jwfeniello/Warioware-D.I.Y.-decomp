@@ -2,12 +2,12 @@
 
 /* Entries of the callback table, by number. */
 #define gStep203UnselectPartners target_022055f8
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wireless.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
-extern unsigned char *gMpMgr;
 extern Callback gStep203UnselectPartners;
-int ChooseMpParent(unsigned char *session, int host); /* sets MpMgr.chosenParent */
 void SelectControl(CenterScene *, MenuSprite *, Callback);
 }
 

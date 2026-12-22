@@ -1,7 +1,7 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 extern int target_02245088();      /* probably DWC_CheckFriendKey(userData, u64 key) */
-extern void TransferAssertFailed();
 
 /* A friend key as two words (u64). */
 typedef struct FriendKey {

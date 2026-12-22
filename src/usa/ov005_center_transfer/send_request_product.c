@@ -1,4 +1,5 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kWaitForProductSent gCenterSteps[210]  /* 021e6e64 */
@@ -7,8 +8,6 @@
 #define kLoadRequestedProduct gCenterSteps[493]  /* 021e75dc */
 int CheckProductSlot(CenterScene *scene);
 void *GetSendBuffer(CenterScene *scene, int kind, int *size);
-void SetCreationHeaderChecksum(void *product);
-void SetCreationBodyChecksum(void *product);
 
 /* Step, sender: the kind is there; stamps the checksums of the product the
  * loader has read and sends it whole. The answer, whether it was kept,

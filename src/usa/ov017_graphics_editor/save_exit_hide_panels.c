@@ -3,12 +3,12 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
-void ReturnToPreviousScene();
 void DrawSpriteText_020376c4();
 void RefreshEditorControls();
 extern GraphicsAppState gSaveManagerHigh;
-extern s16 gGraphicsLastTool; /* tool to start with next time */
 extern s32 gGraphicsEditObject; /* object being edited */
 extern s32 gGraphicsEditAnimation; /* its animation */
 s32 GetObjectArtName();

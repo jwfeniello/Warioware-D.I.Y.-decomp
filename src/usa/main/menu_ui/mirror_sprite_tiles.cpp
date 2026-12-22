@@ -1,7 +1,6 @@
 
 typedef unsigned char u8;
-extern "C" void MIi_CpuCopyFast(const u8 *, u8 *, unsigned);
-extern "C" void MIi_CpuClearFast(int, u8 *, unsigned);
+#include "wwdiy/decls/main_lib_nitro.h"
 /* One tile row of the tutorial balloon at `width` tiles for the right
  * speaker, the mirror image of CopyTileRowsAndClearPadding
  * (FillScenePanelCanvasRows): the balloon's right end tile (src +

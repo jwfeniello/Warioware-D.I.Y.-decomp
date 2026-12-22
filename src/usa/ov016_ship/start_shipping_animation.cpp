@@ -1,9 +1,9 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern SceneCallback gShipCallbacks[];
-void CopyWholeTilemap(BgLayer *, int, BgLayer *), SetControlVisibility(void *, int),
-    StartMotionDelay(ShipWidget *, int), ShipCreation(ShipScreen *);
+void CopyWholeTilemap(BgLayer *, int, BgLayer *), ShipCreation(ShipScreen *);
 }
 
 /* Starts the shipping animation (page SHIP_PAGE_SHIPPING): loads ShipTCT0

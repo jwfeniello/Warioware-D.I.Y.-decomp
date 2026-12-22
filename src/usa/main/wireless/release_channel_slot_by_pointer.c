@@ -1,6 +1,6 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 
-extern void MpAssertFailed(int line);
 /* removes entry `index` of the sender list */
 extern void UnregisterMpSender(MpSRMgr *, unsigned index, int);
 

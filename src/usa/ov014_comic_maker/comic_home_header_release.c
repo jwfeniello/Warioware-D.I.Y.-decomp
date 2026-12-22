@@ -1,9 +1,9 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned int u32;
 typedef int s32;
 
-void MoveDisplayObjectTo(SceneList *list, s32 x, s32 y, s32 frames, s32 easing);
-void ShowButtonStateAndPlaySound(ComicHome *home, MenuSprite *button, s32, s32, s32);
 void ReleaseComicHomeResources(ComicHome *home);
 /* It takes only the scene; the retail call passes the button too. */
 void target_021e0084(ComicHome *home, MenuSprite *button);

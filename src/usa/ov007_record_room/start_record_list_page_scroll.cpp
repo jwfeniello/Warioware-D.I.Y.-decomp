@@ -1,10 +1,9 @@
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gTouchInput[];
 extern SceneCallback gRecordPlayerCallbacks[];
-unsigned short *GetTouchPosition(void *);
-void PlaySoundEffect(void *, int);
 }
 
 /* Press handler of the scroll bar's track: scrolls the list a page (five

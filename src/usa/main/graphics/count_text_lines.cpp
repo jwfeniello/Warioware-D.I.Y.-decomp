@@ -1,4 +1,4 @@
-extern "C" int MeasureTextLine(const void *, int, const char *, const char **);
+#include "wwdiy/decls/main_graphics.h"
 
 /* Returns the number of lines in `text`, measuring each with
  * MeasureTextLine to find the next. */

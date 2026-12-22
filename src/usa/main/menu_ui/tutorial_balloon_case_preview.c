@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern unsigned char gTutorialBalloonVtable[];
 
@@ -9,7 +10,6 @@ void DestructImageBuffer(CanvasSurface *surface);
 void FreeTextStringBuffer(MenuTextBuffer *text);
 void ReleaseTutorialBalloon(TutorialBalloon *balloon);
 void __cxa_vec_cleanup(void *array, int count, int size, void (*destruct)());
-int IsCreationHeaderValid(const void *header);
 int GetGamePreview(const void *game);
 void CopyClampedBufferRange(CanvasSurface *surface, int offset, int source, int sourceOffset, int size);
 void QueueCanvasToVram(CanvasSurface *surface, int target, int offset);

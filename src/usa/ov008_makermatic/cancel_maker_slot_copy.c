@@ -1,8 +1,7 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern void SetMotionReverse(MakerMaticSprite *control, int active);
-extern void StartMotionDelay(SceneList *control, unsigned int frames);
-extern void ShowButtonStateAndPlaySound(MakerMatic *scene, MakerMaticSprite *button, unsigned int a, int b, int c);
 
 /* Press handler of the copy mode's cancel button: chooses the copy source
  * slot again and, after 9 frames, ends copy mode (MAKERMATIC_CB_COPY_END). */

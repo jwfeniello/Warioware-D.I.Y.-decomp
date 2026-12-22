@@ -1,24 +1,17 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
-extern int gGraphicsMenuObject; /* object chosen on the object screen */
-extern u8 gMessageBank[];
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-int GetObjectArtFrameCount(u8 *, int, int); /* frame count of an animation, 0 when empty */
-int CountObjectArts(u8 *, int);
-unsigned GetObjectFrameTileCount(u8 *, int), GetFreeObjectTileCount(u8 *);
-int GetMessageString(u8 *, int);
-void PlaySoundEffect(GraphicsSound *, int),
-    SetLargePromptLayoutMessage(GraphicsObjectMenu *, int, GraphicsImageC *, int),
-    StartAnimationSourceSelector(GraphicsObjectMenu *),
-    ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
-    ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
-    SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, int, int, int, int, int, int),
-    ShowPromptChoice2(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
+void StartAnimationSourceSelector(GraphicsObjectMenu *), ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord), SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, int, int, int, int, int, int), ShowPromptChoice2(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord);
 }

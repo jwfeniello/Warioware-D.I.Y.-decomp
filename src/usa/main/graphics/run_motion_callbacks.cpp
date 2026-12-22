@@ -1,5 +1,7 @@
 #include "wwdiy/display.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 struct Receiver {};
 typedef void (Receiver::*Callback)(void *);
@@ -8,7 +10,6 @@ typedef void (Receiver::*Callback)(void *);
   (((Receiver *)(object)->receiver)->*(*(Callback *)&(object)->slot))(object)
 #define IS_SET(object, slot) (*(Callback *)&(object)->slot)
 
-extern "C" void SeekKeyframeToEnd(WidgetMotion *), PlaySoundEffect(void *, short);
 
 /* Runs the callbacks of what the object's motion passed in its last step
  * (as JumpObjectMotionToEnd, without moving it), then plays the sound

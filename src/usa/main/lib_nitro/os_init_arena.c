@@ -3,18 +3,16 @@
 /* The build links calls inside this file by address, so they need a name of
  * their own. */
 #define OS_InitArenaEx_call target_02093fec
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern void OS_InitIrqTable(void);
 extern void OS_SetIrqStackChecker(void);
 extern void OS_InitLock(void);
 extern void OS_InitThread(void);
 extern void OSi_WaitVCount0(void);
-extern void OS_InitArena(void);
 extern void OS_SetArenaHi(int arena, u32 address);
-extern void OS_SetArenaLo(int arena, u32 address);
 extern u32 OS_GetInitArenaHi(int arena);
 extern u32 OS_GetInitArenaLo(int arena);
-extern s32 OS_GetConsoleType(void);
 extern void OS_SetProtectionRegion1(u32 region);
 extern void OS_SetProtectionRegion2(u32 region);
 extern void OSi_InstallExceptionVector(void);
@@ -22,8 +20,6 @@ extern void OS_InitVAlarm(void);
 extern void OS_InitReset(void);
 extern void OSi_InitVramExclusive(void);
 extern void MI_Init(void);
-extern void PXI_Init(void);
-extern void PM_Init(void);
 extern void CARD_Init(void);
 extern void CTRDG_Init(void);
 void OS_InitArenaEx_call(void);

@@ -1,6 +1,10 @@
 typedef unsigned char u8;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 #define I32(p, o) (*(s32 *)((u8 *)(p) + (o)))
 
@@ -14,22 +18,16 @@ typedef void (Parent::*Callback)();
 
 extern "C" void InitTextStringBuffer(void *);
 extern "C" void FreeTextStringBuffer(void *);
-extern "C" void ExpandTextMarkers(void *, int);
 extern "C" void SetMessageArg(void *, int, int);
-extern "C" int GetMessageString(void *, int);
 extern "C" int GetObjectName(int, int);
 extern "C" int IsObjectUsedInRules(int, int);
 extern "C" int IsObjectInWinConditions(int, int);
 extern "C" void SetEditorPanelInputDisabled(void *, int);
-extern "C" void StopSoundPlayer(void *, int);
-extern "C" void PlaySoundEffect(void *, int);
 extern "C" void SizePromptToText(void *, void *, int, int, int, int, int, int);
 extern "C" void ShowPromptSingleA(void *, Callback, Callback);
 extern "C" void ShowButtonStateAndPlaySound(void *, int, int, int, int);
 extern "C" void ShowPromptChoice2(void *, int, Callback, Callback, Callback, Callback, Callback);
-extern "C" void ReturnMessageBar(void *);
 extern "C" int gSaveWriteRecord;   /* CurrentGame */
-extern "C" u8 gMessageBank[];
 extern "C" u8 gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
 extern "C" Callback gNoCallback;   /* the empty callback */
 /* Callback `index` of the table, converted to a member of the control. */

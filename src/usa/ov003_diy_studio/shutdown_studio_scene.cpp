@@ -1,4 +1,5 @@
 #include "wwdiy/diy_studio.h"
+#include "wwdiy/decls/main_data.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -16,7 +17,6 @@ struct StudioControl {
     virtual void method_8();
     virtual int releaseChildren(...);
 };
-extern "C" u8 gMessageBank[];
 /* Declared without parameters and called without arguments: the compiled
  * code leaves what they take in r0 (the scene for
  * DestroySceneWidgetResources, the file block just tested for

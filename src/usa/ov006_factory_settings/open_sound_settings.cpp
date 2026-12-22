@@ -1,4 +1,5 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_display.h"
 typedef unsigned char u8;
 extern "C" {
 void SetRomDirectory(u8 *);
@@ -7,7 +8,6 @@ void SetSpriteAnimationIndex(void *, short);
 void JumpObjectMotionToEnd(void *);
 int SetControlVisibility(void *, int);
 void SetSlideOutDown(void *, int);
-void StartDisplayFade(void *, int, int, int, int);
 extern SceneCallback gNoCallback;
 void HideFactoryLists(FactoryScene *);
 void SelectSoundMode(FactoryScene *, int);

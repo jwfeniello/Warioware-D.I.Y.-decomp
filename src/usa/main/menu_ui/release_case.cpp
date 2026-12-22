@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 
 /* The list's virtual methods up to slot 9, which releases the attached
@@ -15,8 +17,6 @@ struct ListMethods {
     virtual void method_8();
     virtual int releaseChildren(...);
 };
-extern "C" void ReleaseImageBuffer(...);
-extern "C" void FreePalette(...);
 extern "C" void ReleaseTilemapCells(...);
 
 /* Release (CCase virtual slot 20): clears `loaded`, frees the palette, the

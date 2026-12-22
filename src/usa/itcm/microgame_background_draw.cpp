@@ -1,13 +1,12 @@
 #include "wwdiy/microgame_engine.h"
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern "C" {
 void UpdateMicrogameObjectMotion(MicrogameRuntime *runtime, int object);
 void ApplyMicrogameObjectVelocity(MicrogameRuntime *runtime, int object);
 void UpdateAttachedObjectPositions(MicrogameRuntime *runtime, int parent, unsigned char *visited);
 void DrawMicrogameObjectFrame(MicrogameRuntime *runtime, int object);
-int OS_DisableInterrupts(void);
-void OS_RestoreInterrupts(int state);
 
 /* Puts the microgame's background on the screen: the display's slot 9 gives
  * it to its BG (MicrogameDisplay.backgroundLayer). */

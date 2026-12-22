@@ -1,5 +1,6 @@
 #include "generated/text_direction.h"
 #include "wwdiy/message_board.h"
+#include "wwdiy/decls/itcm.h"
 /* The state DrawOrientedTaggedText fills while it draws: `tag` holds the
  * value of the text's [[2:...]] tag. */
 struct LabelTagState {
@@ -7,8 +8,7 @@ struct LabelTagState {
   u8 remaining[32];
 };
 extern "C" {
-void InitCanvasSurface(CanvasSurface *, int, int),
-    NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int),
+void NNS_G2dCharCanvasInitForOBJ1D(CharCanvas *, u8 *, int, int, int),
     NNS_G2dTextCanvasInit(TextCanvas *, CharCanvas *, void *, int, int);
 extern u8 gFont[], gMessageBank[], gBoardThreadStates[];
 const char *GetMessageString(u8 *, int);

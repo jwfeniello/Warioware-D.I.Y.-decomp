@@ -1,6 +1,6 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_display.h"
 
-extern int StartDisplayFade();
 
 /* The keyboard's onCancel (FACTORY_STEP_CANCEL_TEXT): fades back to the
  * menu without keeping the text. */

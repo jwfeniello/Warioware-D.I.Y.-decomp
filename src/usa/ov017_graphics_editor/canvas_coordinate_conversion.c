@@ -3,21 +3,20 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 
-void StopSoundPlayer();
-void SetControlVisibility();
-void MoveDisplayObjectTo();
-void SetEntryAnimation();
 s32 GetObjectArtFrameCount();
-s32 _s32_div_f();
-void ClampInt_021e4664();
 void HandleGraphicsToolOptionButton();
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsEditObject; /* object being edited */
 extern s32 gGraphicsEditAnimation; /* its animation */
 extern s32 target_021f5c98();
 extern s32 target_021f5cb8();
-extern u32 gGraphicsEditFrame; /* frame being edited */
 
 /* Runs the tool option handler for main control 25. */
 void ProcessFieldB318(GraphicsEditor *editor) {

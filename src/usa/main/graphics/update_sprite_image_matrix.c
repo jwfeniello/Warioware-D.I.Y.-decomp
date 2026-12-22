@@ -1,9 +1,9 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 typedef unsigned int u32;
 
-extern int _s32_div_f();
 /* Sine and cosine pairs (fx16), 4096 entries for a full turn. */
-extern short FX_SinCosTable_[];
 extern void MTX_ScaleApply22();
 
 #define SIN(angle) FX_SinCosTable_[2 * ((int)(angle) >> 4)]

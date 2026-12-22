@@ -1,4 +1,5 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* REG_DISPCNT_SUB (LID_SUB_DISPCNT): the retail code's literal is
  * relocated against a symbol at that address, so it is declared as one. */
@@ -7,7 +8,6 @@ extern unsigned char target_04001000[];
 
 extern int target_0209bb10_a2(int, int);
 extern int PM_SetLCDPower(int);
-extern void GX_DispOn(void);
 
 /* Powers the LCDs back on after powerOffOnClose turned them off. On
  * success it clears lcdOff, turns the displays on and restores the saved

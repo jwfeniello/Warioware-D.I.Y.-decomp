@@ -1,4 +1,6 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wireless.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 extern "C" SceneCallback gCenterStepReceiveRequestedKind;
@@ -10,8 +12,7 @@ extern "C" SceneCallback gCenterStepSendRequestedKind;
 #define kSendProductKind gCenterStepSendProductKind_2  /* 021e6d28 */
 #define kSendRequestedKind gCenterStepSendRequestedKind  /* 021e7354 */
 extern "C" {
-extern int gMpMgr;
-void GetMpSRMgr(int manager), BeginReceiving(CenterScene *), ResetMpHandle(void *handle);
+void BeginReceiving(CenterScene *);
 }
 
 /* Takes the partner's command, if one is there:

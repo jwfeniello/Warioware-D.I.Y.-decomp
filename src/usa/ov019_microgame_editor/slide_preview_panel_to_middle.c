@@ -3,13 +3,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* The editor's member callbacks (8 bytes each). */
 extern EditorCallback gMicrogameEditorCallbacks[];
-/* Adds a key frame to a motion record: at frame `time` the control is at
- * (x, y). The last argument is probably the easing. */
-void PushShownMotionKeyframe(unsigned char *motion, u8 time, s32, s32 x, s32 y, s32);
-void ClearMotion(unsigned char *motion);
 
 #define PANEL_LOWERED_CALLBACK 24
 /* A callback taken from the table is made a member of the scene control

@@ -1,8 +1,8 @@
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-void ShowButtonStateAndPlaySound();
 void LeaveGraphicsObjectMenu();
 
 /* Button press on the object screen: activates the button, then restores

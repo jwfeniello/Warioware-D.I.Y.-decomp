@@ -3,13 +3,12 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned long long u64;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/ov017_graphics_editor.h"
 #define SECOND_REG(value) ((u32)((u64)(value) >> 32))
 #define REMAINDER(a, b) SECOND_REG(target_020b3f68_pair((a), (b)))
 
 extern u64 target_020b3f68_pair();
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
-void ShowTimedButtonHint(void *, void *, s32, s32);
-void WrapValueToRange(s32 *, s32, s32);
 void BuildTextToolImage(void *, s32);
 
 /* Text tool button: steps textCharSet through 0-2, rebuilds the text tool

@@ -1,13 +1,12 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wireless.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kWaitForWiiLink gCenterSteps[241]  /* 021e4db0 */
-extern unsigned char *gMpMgr;              /* wwdiy/multiplayer.h */
 int IsMpParentFound(void *manager, unsigned int parent);
-int ChooseMpParent(void *manager, unsigned int parent);
 int ConnectToChosenParent(void *manager);
 int GetLinkKey(CenterScene *scene);
-unsigned char StartMpChildSearch(void *manager, int kind);
 void ExchangeNames(CenterScene *scene);
 
 /* Step: searches as a child; the first of three parents that has been seen

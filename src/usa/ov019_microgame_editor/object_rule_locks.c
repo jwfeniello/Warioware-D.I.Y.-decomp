@@ -1,11 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 extern u8 gSaveManagerHigh[];
 extern s32 HasObjectLessonEntries();
 extern s32 IsLessonCondition();
-extern s32 gEditLock;   /* edit session; see EDIT_SESSION_LESSON */
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
  * The relocation names data_021cad24, so it is addressed from there. */

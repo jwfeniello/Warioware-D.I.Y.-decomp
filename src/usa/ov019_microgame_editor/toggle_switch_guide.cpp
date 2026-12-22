@@ -1,5 +1,7 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 /* EditorControl.flags as bit fields: bit 3 is CONTROL_VISIBLE. */
 struct Flags {
@@ -7,10 +9,7 @@ struct Flags {
 };
 extern "C" {
 extern u8 gSaveManagerHigh[];
-void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int),
-    ShowTimedButtonHint(MicrogameEditor *, void *, int, int), SetControlVisibility(EditorControl *, int),
-    ResetEditorIdleTimer(MicrogameEditor *);
-int IsObjectRuleSlotUsed(u8 *, int, int);
+void ResetEditorIdleTimer(MicrogameEditor *);
 }
 
 /* switchGuide, read unsigned: the signed field compiles differently. */

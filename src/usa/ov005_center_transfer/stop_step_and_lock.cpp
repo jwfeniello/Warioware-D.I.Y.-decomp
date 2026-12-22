@@ -1,7 +1,7 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
-extern "C" int SetCenterStep(...);
 extern "C" int CanRunStep(...);
 
 /* Clears the step and locks the controls, before another step takes over.

@@ -1,10 +1,10 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern SceneCallback gMakerCallbacks[];
-void StartDisplayFade(void *control, s32 direction, s32 frames, s32, s32);
-void ShowButtonStateAndPlaySound(void *scene, void *button, s32, s32, s32);
 
 /* The import picker's back button: fades the screen out, then
  * MAKER_CB_PICK_OTHER_SOURCE_B opens scene 4 again to choose another game. */

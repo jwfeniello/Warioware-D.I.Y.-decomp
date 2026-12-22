@@ -1,23 +1,21 @@
 #include "wwdiy/center.h"
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 /* A SceneCallback built from two words. */
 struct Step { int function, adjust; Step(int f, int a) : function(f), adjust(a) {} };
 
 extern "C" {
-extern u8 gMessageBank[];
 extern SceneCallback gCenterSteps[];
 extern Callback gCenterStepResetStoreMenuChoice;
 extern SceneCallback gCenterSteps2[];
 extern CenterWork *gCenterWork;
-void QueueCanvasToVram(void *, int, int);
-void SetSpriteAnimationIndex(void *, int);
-void ExpandTextMarkers(void *, void *);
 void SetMessageArg(void *, int, char *);
-void *GetMessageString(void *, int);
-void SetControlVisibility(void *, int);
-void MI_CpuFill8(void *, int, int);
 void FormatNumberText(char *, int, int, int, int, int);
 void LoadStoreGraphics(CenterScene *, int, int);
 int IsStoreClosed(CenterScene *);
@@ -34,8 +32,6 @@ void ShowStoreMenuHelp(CenterScene *);
 void HideStoreSprites(CenterScene *);
 void SetTopScreen(CenterScene *, int);
 void SetBoardScreen(CenterScene *, int);
-void SetCenterStep(CenterScene *, int, Step);
-void SetFooterButton(CenterScene *, int, int, int);
 void HideFooterButtons(CenterScene *);
 void DrawBoardText(CenterScene *, const void *, int, int, int, int);
 void SelectControl(CenterScene *, void *, Callback);

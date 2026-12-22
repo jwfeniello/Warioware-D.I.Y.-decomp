@@ -1,8 +1,8 @@
 #include "wwdiy/staff_roll.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 extern unsigned char gRandom[];
-extern short FX_SinCosTable_[];
-int RandomRangeInclusive_01ff80b4(unsigned char *, int, int);
 }
 
 #define FULL_TURN 0x10000

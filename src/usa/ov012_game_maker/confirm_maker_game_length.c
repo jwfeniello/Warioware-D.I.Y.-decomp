@@ -1,12 +1,11 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern SceneCallback gMakerCallbacks[];
-void SetMotionReverse(void *control, s32 active);
-void StartMotionDelay(void *control, s32 animation);
-void SetEntryAnimation(void *control, s32 animation, s32 frame);
-void ShowButtonStateAndPlaySound(void *scene, void *button, s32, s32, s32);
 
 /* The length picker's OK button (lengthWidgets[LENGTH_BUTTON_OK]): the
  * info tab's length item shows the length chosen, the cancel button's

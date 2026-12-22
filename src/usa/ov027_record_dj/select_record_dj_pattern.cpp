@@ -1,7 +1,8 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
-void SetEntryAnimation(void *, int, int), InitTempoTiming(MusicTiming *, int),
-    SlideRecordDjDiscLabel(RecordDj *, int), HighlightRecordDjPattern(RecordDj *);
+void SlideRecordDjDiscLabel(RecordDj *, int), HighlightRecordDjPattern(RecordDj *);
 }
 
 /* Press handler of the pattern buttons: the playback jumps to the start of

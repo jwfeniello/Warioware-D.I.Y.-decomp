@@ -9,6 +9,8 @@
 #define gMusicEditGame target_021a2be8
 #define gMusicEditOption target_021a2c40
 #define gMusicEditTempo target_020c0b60
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 /* gEditLock as the makers test it (docs/game_menus.md, "The edit lock"). */
 #define EDIT_LOCK_JOB 2
 #define EDIT_LOCK_LESSON 3
@@ -18,45 +20,21 @@
 enum ScriptSong { SONG_NONE = 0, SONG_OF_WORK = 1 };
 enum ScriptPlay { PLAY_LESSON_GAME = 0, PLAY_WORK_GAME = 1 };
 extern "C" {
-extern u8 gLessonWork[], gLessonWorkSong[], gSaveManager[];
+extern u8 gLessonWork[], gLessonWorkSong[];
 extern void *gSaveWriteRecord;
-int GetBuiltinGameBPath(int, int);
 void EraseObjectFrameRect(void *, int, int, int, int, int, int, int),
-    MarkGamePartPainted(void *, int), ResetPlayGlobals(),
-    LoadWholeCreation(u8 *, u8 *, int, int, int);
+    MarkGamePartPainted(void *, int), ResetPlayGlobals();
 extern u8 target_021a2b63;
-extern u8 gShopEntryHome;
 extern u8 target_021a2b68;
 extern u8 target_021a2b75;
-extern short gGraphicsEditColor;
-extern int gGraphicsPartY;
-extern int gShopEntryBooth;
-extern int gShopEntryMessage;
-extern int gGraphicsMenuAnimation;
 extern int gMusicEditPatternIndex;
-extern int gGraphicsColorPage;
 extern int target_021a2bbc;
-extern int gGraphicsPartHeight;
-extern int gGraphicsPartX;
 extern int gGraphicsEditObject;
 extern u8 *target_021a2be8;
-extern int gEditLock;
-extern int gPlayMode;
 extern int target_021a2c40;
 extern u8 *gMusicEditSong;
-extern int gShopEntryMode;
-extern int gGraphicsMenuObject;
-extern int gGraphicsObjectExisted;
-extern int gGraphicsPartWidth;
-extern int gGraphicsEditFrame;
 extern int gGraphicsEditAnimation;
-extern int gShipKind;
-extern int gGraphicsEditTarget;
-extern int gShipPlaced;
-extern u8 gShipShowIntro;
-extern u8 gShopFreshEntry;
 extern u8 target_020c0b56;
-extern short gGraphicsLastTool;
 extern int target_020c0b60;
 extern int target_020c0b6c;
 }

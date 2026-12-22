@@ -1,5 +1,8 @@
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_menu_ui.h"
 struct Receiver {
   u8 base[56];
 };
@@ -10,14 +13,12 @@ struct Parent {
 };
 struct Scene : Receiver, Parent {};
 extern "C" {
-extern u8 gSaveManager[];
 extern SceneCallback gNoCallback;
-extern short gCompanyJob, gCompanyJobTop;
-int GetLessonProgress(u8 *, int, int);
-int CanOpenMakerMatic(u8 *, int), CanOpenDojo(u8 *), UnlockNextJobRow(u8 *),
-    CountCompletedJobGroups(CompanyScene *), UnlockNextTechniqueRow(u8 *), AreAllTechniquesComplete(u8 *);
-void ReadJobStates(CompanyScene *), AreAllJobsComplete(u8 *), ReadTechniqueStates(CompanyScene *),
-    HideMask(MenuMask *), StartMaskTransition(MenuMask *, int, int, int);
+int UnlockNextJobRow(u8 *), CountCompletedJobGroups(CompanyScene *),
+    UnlockNextTechniqueRow(u8 *), AreAllTechniquesComplete(u8 *);
+void ReadJobStates(CompanyScene *), AreAllJobsComplete(u8 *),
+    ReadTechniqueStates(CompanyScene *),
+    StartMaskTransition(MenuMask *, int, int, int);
 }
 /* SaveRecord.flags (0x2B2C) and the bits read here. */
 #define SAVE_FLAGS(save) (*(int *)((save) + 0x2b2c))

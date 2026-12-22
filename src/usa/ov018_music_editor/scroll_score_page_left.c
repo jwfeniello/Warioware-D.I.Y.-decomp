@@ -1,17 +1,16 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern MusicCallback gNoCallback; /* empty callback */
 s32 RefreshReferenceNoteSprites(NoteEditor *);
 void DragScoreNoteOrSelection(NoteEditor *, u8 *);
-void SetControlVisibility(MusicWidget *, s32);
-void ClampInt_021de4e0(s32 *, s32, s32);
 void PasteSelectedNotes(NoteEditor *);
 void ShowTrackSelectionControls(NoteEditor *);
 void DrawScoreGridTiles(NoteEditor *);
 void RefreshScoreNoteSprites(NoteEditor *);
-void RefreshPatternOverview(NoteEditor *);
 void PositionOverviewFrame(NoteEditor *);
 void UpdateNoteSelectionHighlight_021eaf3c(NoteEditor *);
 void UpdatePlayheadSprites(NoteEditor *);

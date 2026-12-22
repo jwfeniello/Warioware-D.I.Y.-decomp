@@ -1,18 +1,16 @@
 #pragma optimize_for_size off
 #include "wwdiy/nitro_libs.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 typedef char *va_list;
 
 extern "C" {
 extern StdioFile gStdout;
 extern OSMutex gFilesRegionMutex;  /* gRegionMutexes[REGION_FILES] */
-extern u32 gRegionOwners[CRITICAL_REGIONS];
-extern u32 gRegionDepths[CRITICAL_REGIONS];
 extern OSThreadInfo OSi_ThreadInfo;
 int fwide(StdioFile *file, int orientation);
 int OS_TryLockMutex(OSMutex *mutex);
-void OS_LockMutex(OSMutex *mutex);
-void OS_UnlockMutex(OSMutex *mutex);
 int __pformatter(void *write, void *target, const char *format, va_list arguments);
 void __FileWrite(void);
 }

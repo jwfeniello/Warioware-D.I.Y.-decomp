@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
@@ -10,7 +11,6 @@ typedef unsigned int u32;
 extern "C" {
 extern u32 gSaveManager[];
 extern u8 gSaveManagerHigh[];
-void MIi_CpuCopyFast(const void *src, void *dst, u32 size);
 }
 
 /* Copies the shelf's record copy back to the save record in gSaveManager,

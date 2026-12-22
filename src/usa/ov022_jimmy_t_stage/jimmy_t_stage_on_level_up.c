@@ -1,6 +1,6 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundIfEnabled();
 void PushShownMotionKeyframe();
 void ClearMotion();
 void SetControlVisibility();

@@ -1,8 +1,8 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
 extern CenterWork *gCenterWork;
 extern SceneCallback gCenterSteps[];
-extern int gCenterFriendPage, gCenterFriendRow;
 int AreHandlesDone(CenterScene *, int, int, int),
     Transfer_FindFriendIndex(unsigned char *worker, TransferFriend *),
     Transfer_AddFriendRecord(unsigned char *worker, TransferFriend *, int, int friendIndex, int probe);

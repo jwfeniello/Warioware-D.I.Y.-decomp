@@ -3,6 +3,10 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Keys held (data_020c975c + 0; +0x78 is nonzero while keys are read). */
 #define KEYS_HELD() (gKeyInput[0x78] ? *(u32 *)gKeyInput : 0u)
@@ -19,16 +23,10 @@ typedef unsigned char u8;
 #define AREA_CENTRE_Y 0x40
 
 extern "C" {
-extern u8 gKeyInput[];
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[];
 /* The object's size n: its art is (n + 1) * 16 pixels square. */
-s32 GetObjectSize(u8 *game, s32 object);
 void ClampS16_021eb858(s16 *value, s32 low, s32 high);
-void PlaySoundOnce(u8 *sound, s32 id);
-void PlaySoundEffect(u8 *player, s32 id);
-void StopSoundPlayer(u8 *sound, s32);
-void PlaceDisplayObjectAt(void *control, void *target);
 void SetMicrogameObjectPosAndUpdateOthers(MicrogameRuntime *, s32 object, s32 x, s32 y);
 void SubmitMicrogameObjectPosition(MicrogameRuntime *, s32 object, s32 art, s32);
 

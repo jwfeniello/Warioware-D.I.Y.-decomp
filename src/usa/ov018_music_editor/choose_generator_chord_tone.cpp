@@ -1,11 +1,11 @@
 typedef signed char s8;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 /* Semitones of the 7 scale degrees per style; -1 for a degree not used. */
 extern const s8 target_02200504[][7];
 extern u8 gRandom[]; /* random number state */
-unsigned NextMicrogameRandomValue(void *);
 int GetScaleDegreeForPitch(SongGeneratorPanel *, int);
 s8 GetScaleNotePitch(SongGeneratorPanel *, int, int),
     FitPitchToEditorRange(SongGeneratorPanel *, int, int, int);

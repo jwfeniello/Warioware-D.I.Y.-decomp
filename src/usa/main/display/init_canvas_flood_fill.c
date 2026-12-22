@@ -1,7 +1,7 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 void FreeHeapLocked();
-void MIi_CpuClearFast();
 signed char GetCanvasPixel();
 void *AllocWithFlags();
 

@@ -1,9 +1,8 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
-int IsObjectSlotUsed(u8 *, int), CountRuleActions(u8 *),
-    ReadRuleBits(u8 *, int, int), ClampRuleField(int, int, int),
-    ReadSignedRuleBits(u8 *, int, int);
+int CountRuleActions(u8 *);
 }
 // Time condition fields: bits 4-11 the mode (enum TimeTest), and signed
 // 8-bit steps at bits 12 (the step, or the low end of a random range) and

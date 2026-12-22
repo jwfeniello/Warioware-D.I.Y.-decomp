@@ -1,4 +1,5 @@
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The scene's control (SceneBase.control) as a class: virtual slot 9
  * releases the controls attached to it. */
@@ -14,7 +15,6 @@ struct DispatchSlot9 {
     virtual void method_8();
     virtual int method_9(...);
 };
-extern "C" void FreeHeapLocked(void *block);
 extern "C" void DestroySceneWidgetResources(RecordDj *dj);
 
 /* Frees the screen's resources: the scene base's widget resources, the

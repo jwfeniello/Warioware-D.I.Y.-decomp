@@ -1,5 +1,7 @@
 #include "wwdiy/factory_settings.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 /* data_0219f010: byte 0xD3 is also set by ov002 and main 02044e04;
@@ -8,13 +10,11 @@ extern u8 target_0219f010[];
 extern SaveManager gSaveManager;
 extern SceneCallback gNoCallback;
 extern u8 gMessageBank[];
-int GetMessageString(u8 *, int);
 void SizePromptToText(FactoryScene *, void *frame, int message, int firstTile, int unknown,
                       int openSound, int closeSound, int buttonRise);
 void ResetSaveData(SaveManager *),
     ShowPromptPlain(FactoryScene *, MenuPromptSprite *, SceneCallback),
-    SetSpriteAnimationIndex(void *, int), StartSaveJob(MenuPromptSprite *, int),
-    PlaySoundEffect(void *sound, int);
+    StartSaveJob(MenuPromptSprite *, int);
 }
 #define UNKNOWN_0219F010_D3 0xD3
 

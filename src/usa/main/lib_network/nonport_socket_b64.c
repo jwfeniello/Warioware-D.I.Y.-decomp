@@ -1,9 +1,9 @@
 /* GameSpy common: the socket, thread, timer and number helpers every other
  * part of the SDK is built on. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_data.h"
 
 extern GSCore gStaticCore;
-extern unsigned int gNonportRandom;
 
 extern int RecordErrorCode(int result, int error);
 extern unsigned int nextlongrand(unsigned int seed);

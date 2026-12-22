@@ -1,4 +1,7 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 
 /* The scene's control (SceneBase.control); slot 9 of its vtable releases
@@ -16,10 +19,8 @@ struct MakerMaticControl {
   virtual void release();
 };
 extern "C" {
-extern u8 gMessageBank[];
-void DestroySceneWidgetResources(MakerMatic *), ReleaseImageBuffer(CanvasSurface *),
-    ReleaseTilemapCells(BgLayer *), FreeHeapLocked(void *), ReleaseKeyboardSprites(Keyboard *),
-    FreeMessageBank(u8 *, int);
+void DestroySceneWidgetResources(MakerMatic *), ReleaseTilemapCells(BgLayer *),
+    ReleaseKeyboardSprites(Keyboard *), FreeMessageBank(u8 *, int);
 }
 
 /* Frees what InitNameEntryScene loaded: the base's resources, the images,

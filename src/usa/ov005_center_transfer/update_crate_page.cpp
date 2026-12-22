@@ -1,5 +1,6 @@
 #include "wwdiy/center.h"
 #include "wwdiy/key_input.h"
+#include "wwdiy/decls/itcm.h"
 /* SELECT + Down + R + L + X (PAD_BUTTON_* bits) */
 #define RECORD_NUMBER_KEYS 0x784
 extern "C" {
@@ -11,8 +12,7 @@ int CanRunStep(CenterScene *), IsWindowClosed(CenterScene *),
     ShowWifiErrorWhenClosed(CenterScene *, SceneCallback offline, SceneCallback retry);
 CenterCrateSlot *GetOpenCrateSlot(CenterScene *, int kind, int slot);
 void MemClear(void *, int), snprintf(char *, int, const char *, ...),
-    DrawBoardText(CenterScene *, char *, int x, int y, int align, int color),
-    QueueCanvasToVram(void *, int target, int offset);
+    DrawBoardText(CenterScene *, char *, int x, int y, int align, int color);
 }
 
 /* Step of an open crate: watches the connection. In a friend's crate,

@@ -1,13 +1,11 @@
 
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-void FreeHeapLocked(void *), ReadChecksummedSaveBlock(u8 *, int, void *, int);
-void *AllocWithFlags(int, int);
-extern u8 gSaveManager[];
-extern int gEditLock; /* edit lock */
-extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
+void ReadChecksummedSaveBlock(u8 *, int, void *, int);
 }
 
 #define BLOCK_BYTES 0x10000

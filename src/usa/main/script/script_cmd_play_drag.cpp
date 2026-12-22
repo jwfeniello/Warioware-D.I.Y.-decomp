@@ -1,15 +1,14 @@
 #include "wwdiy/script_commands.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 #define WAIT_SAMPLES 30            /* before the pen goes down and after it is lifted */
 #define EMPTY_SAMPLES 8
 #define PEN_UP 3                   /* TouchPoint.invalid of a sample without a touch */
 extern "C" {
-void *AllocWithFlags(unsigned size, int clear);
-int LinearInterpolate(int t, int t0, int t1, int from, int to);
 void StartTouchPlayback(TouchInput *, void *samples, unsigned count, int samplesPerFrame, int dx, int dy);
 void StopTouchPlayback(TouchInput *);
 void MoveHandToNextTouch(EventProc *);
-void FreeHeapLocked(void *);
 }
 
 /* SCRIPT_OP_PLAY_DRAG: the same as ScriptCmdPlayTouch with a recording made on the

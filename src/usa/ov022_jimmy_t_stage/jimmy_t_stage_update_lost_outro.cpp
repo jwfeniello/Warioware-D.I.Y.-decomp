@@ -1,8 +1,8 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern JimmyTStep gJimmyTLostSteps[];
-void SetControlVisibility(StageSprite *, int);
 }
 
 /* Hook updateLostOutro: the lights go out, Jimmy bends down until he looks

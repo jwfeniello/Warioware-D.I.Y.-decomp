@@ -1,5 +1,6 @@
 #include "generated/member_callback.h"
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 /* Declared volatile: the retail code reloads it where it is read. */
@@ -7,8 +8,9 @@ extern volatile int gComicSelectedPanel;
 extern u8 gComicImporting, gComicImportSource[], gComicWork[],
     gSaveManagerHigh[], gSound[];
 extern MemberCallbackRecord gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-void CopyComicPanelFrom(ComicHome *, u8 *, int, int), StartMotionDelay(SceneList *, int),
-    StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(u8 *, int);
+void CopyComicPanelFrom(ComicHome *, u8 *, int, int),
+    StartMotionDelay(SceneList *, int),
+    StartDisplayFade(SceneFade *, int, int, int, int);
 }
 
 /* "Import this panel?" answered yes (COMIC_CB_IMPORT, proposed

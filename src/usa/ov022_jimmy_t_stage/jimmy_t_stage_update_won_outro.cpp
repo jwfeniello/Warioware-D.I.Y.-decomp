@@ -1,8 +1,8 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern JimmyTStep gJimmyTWonSteps[];
-void SetControlVisibility(StageSprite *, int);
 }
 
 /* Hook updateWonOutro: Jimmy swings a leg out and back, with sparkles on

@@ -1,11 +1,8 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/ashley_stage.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void SetSpriteAnimationIndex();
-void ClearMotion();
-void SetControlVisibility();
-void AddDisplayChild();
-void SetSpriteAnimParams();
 
 /* Before a session (StartPlaySessionIntro): places the film crew, ghosts
  * with pumpkin heads and the "THE END" clapperboard, where the game over

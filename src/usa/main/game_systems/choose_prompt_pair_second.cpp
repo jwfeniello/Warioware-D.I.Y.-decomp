@@ -1,4 +1,6 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 // The prompt callbacks are C++ pointers to members of the receiver that
 // take the prompt list; SceneCallback keeps them as plain words.
@@ -11,9 +13,7 @@ extern PromptCallback gSceneNoCallback;
 // (scene, size, x, y, width, height, layer, tiles): draws the window into
 // `layer` at `size` steps of its opening; nonzero once it is fully open.
 int SetCircleWindow(SceneBase *, int, int, int, int, int, BgLayer *, void *);
-void SetControlVisibility(void *, int);
-void PlaySoundEffect(u8 *, int), FillTilemapRange(BgLayer *, int),
-    DrawTiledWindow(BgLayer *, int, int, int, int, void *);
+void DrawTiledWindow(BgLayer *, int, int, int, int, void *);
 }
 
 // Probably the press handler of the pair window's second button: hides both

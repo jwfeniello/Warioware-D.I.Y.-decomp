@@ -4,6 +4,8 @@ typedef unsigned short u16;
 typedef short s16;
 typedef signed char s8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 #define NULL 0
 
 extern MusicCallback gNoCallback; /* empty callback */
@@ -14,14 +16,11 @@ extern MusicCallback ShowSongGeneratorMoodQuestion_data_0220c4cc;
 extern s32 gTypeInfoCDisplayObject;
 extern s32 gTypeInfoIMenuBase;
 extern s32 gMessageBank;
-s32 __dynamic_cast();
 s8 * GetMessageString();
 void JumpObjectMotionToStart();
 void SetControlVisibility();
 void StartMotionDelay();
-void SetWidgetListVisibility();
 void RestartSpriteImageAnimation();
-void SetEntryAnimation();
 void ShowPromptPairAlt();
 void ShowPromptPlain();
 void SetPromptLayout();

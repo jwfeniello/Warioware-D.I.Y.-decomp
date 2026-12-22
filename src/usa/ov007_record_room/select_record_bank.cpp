@@ -3,14 +3,12 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 #pragma always_inline on
 
-extern "C" void PlaySoundEffect(void *, int);
-extern "C" void SetEntryAnimation(void *, int, int);
-extern "C" int GetDisplayObjectX(RecordSprite *);
-extern "C" int GetDisplayObjectY(RecordSprite *);
-extern "C" void MoveDisplayObjectTo(void *, int, int, int, int);
-extern "C" void InitTempoTiming(MusicTiming *, int);
 extern "C" void StopRecordPlayback(RecordPlayer *);
 extern "C" void StopRecordVoices(RecordPlayer *);
 extern "C" void BuildRecordBankPlaylist(RecordPlayer *, int);
@@ -18,8 +16,6 @@ extern "C" void BuildRecordPlayOrder(RecordPlayer *, int);
 extern "C" int LoadPlaylistRecord(RecordPlayer *, int);
 extern "C" void DrawRecordCardLabels(RecordPlayer *);
 extern "C" void SetRecordBeatSpeed(RecordPlayer *);
-extern "C" void PlaceDisplayObject(void *, int, s16);
-extern "C" u16 *GetTouchPosition(void *);
 extern "C" SceneCallback gRecordPlayerCallbacks[];
 extern "C" u8 gTouchInput[];
 

@@ -1,10 +1,8 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_wifi.h"
 void Transfer_SetPendingCommand10();
 extern SceneCallback gCenterSteps2[];
-extern int gCenterCrateKind;
-extern int gCenterCrateSlot;
-int GetTransferHolder();
-int Transfer_RequestOperationCEnabled();
 CenterCrateSlot * GetOpenCrateSlot();
 
 /* Request step: downloads the selected slot's file to transferBuffer (at

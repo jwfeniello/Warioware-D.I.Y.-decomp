@@ -2,12 +2,12 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 #define NULL 0
 
 extern SceneCallback gNoCallback;
-extern u32 gShopView;
-void SetControlVisibility(void *, s32);
-void StartDisplayFade(void *, s32, s32, s32, u8);
 void SetUpShopScene(ShopScene *);
 void SetViewDisplay(ShopScene *, u32, s32, s32);
 void LoadViewBackgrounds(ShopScene *, u32, s32, s32);

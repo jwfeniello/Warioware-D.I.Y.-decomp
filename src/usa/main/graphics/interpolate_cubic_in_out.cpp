@@ -1,4 +1,4 @@
-extern "C" int CubicInterpolate(int, int, int, int, int);
+#include "wwdiy/decls/main_graphics.h"
 
 /* Motion curve 12 (MOTION_CURVE_EASE_IN_OUT_CUBIC): as curve 11 with the
  * cubic ease-in (CubicInterpolate); also only right for start = 0. */

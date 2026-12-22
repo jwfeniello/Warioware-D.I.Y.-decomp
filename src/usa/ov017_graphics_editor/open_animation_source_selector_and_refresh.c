@@ -2,9 +2,9 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern GraphicsCallback gNoCallback; /* the empty callback */
-u32 JumpObjectMotionToEnd(void *);
 void OpenAnimationSourceSelector(GraphicsObjectMenu *);
 
 /* Callback: clears the fade callback, opens the animation

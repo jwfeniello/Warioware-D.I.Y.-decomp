@@ -1,18 +1,14 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/ashley_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-void PlaySoundIfEnabled(void *, int), SetSpriteAnimationIfChanged(void *, int),
-    SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
-    LoadPaletteFromBuffer(PaletteBuffer *, void *, int),
-    QueueObjCharData(OamSystem *, int, void *, int, int),
+void LoadPaletteFromBuffer(PaletteBuffer *, void *, int),
     ShowAshleyDemoStep(AshleyStage *, int, AshleyStep *, int),
     ShowAshleyFilmNoiseStep(AshleyStage *, int, AshleyStep *, int),
     ShowAshleySceneryStep(AshleyStage *, int, AshleyStep *, int),
     ShowAshleyFigureStep(AshleyStage *, int, AshleyStep *, int);
-int GetPaletteIndexForTarget(int), LinearInterpolate(int, int, int, int, int),
-    InterpolateQuadratic(int, int, int, int, int),
-    InterpolateQuadraticOut(int, int, int, int, int);
 }
 
 // Ticks at which the phases of the intro end.

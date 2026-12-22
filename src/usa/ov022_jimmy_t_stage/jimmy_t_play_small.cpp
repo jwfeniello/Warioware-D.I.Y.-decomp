@@ -1,10 +1,9 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-void QueueCanvasToVram(CanvasSurface *, int target, int offset);
-void FillTilemapRange(BgLayer *, int cell);
-void SetControlVisibility(void *, int);
-void PlaySoundIfEnabled(unsigned char *music, int id);
 void JimmyTStage_SlideBanner(JimmyTStage *stage, int sequence);
 }
 

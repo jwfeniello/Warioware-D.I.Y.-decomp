@@ -1,12 +1,11 @@
 typedef int s32;
 typedef signed char s8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
 
  RequestSceneMode();
  ReturnToPreviousScene();
  SetEditorPlaybackSpeedWidget();
-extern s32 gEditLock;   /* EDIT_SESSION_LESSON while a lesson runs */
-extern s8 gCompanyDojoResult;
 extern s8 target_021a2b70;
 extern s8 target_021a2b72;
 s32 IsEditedGameComplete();

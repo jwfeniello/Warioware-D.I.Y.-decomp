@@ -1,14 +1,14 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 /* The shelf's control flags: bit 7 SHOP_SHELF_SAVING. */
 struct ShelfFlags {
   u8 other : 7, saving : 1;
 };
 extern "C" {
-extern u8 gSaveManager[], gSaveWorkBuffer[];
-extern int gShopOption, gShopEntryMode;
-int IsCreationHeaderValid(u8 *);
-void SetMotionReverse(MenuSprite *, int), RefreshShelfButtons(ShopScene *);
+void RefreshShelfButtons(ShopScene *);
 }
 
 /* Shelf callback (Shelf.onLoaded, SHOP_STEP_AVAILABLE_CONTROLS),

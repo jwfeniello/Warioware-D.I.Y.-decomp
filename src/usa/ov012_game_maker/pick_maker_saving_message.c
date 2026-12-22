@@ -7,7 +7,7 @@ typedef unsigned long long u64;
 extern s32 gRandom;
 extern s32 target_021a2cd4;
 extern u64 target_020b4174_pair();
-s32 NextMicrogameRandomValue();
+#include "wwdiy/decls/itcm.h"
 
 /* gGameApp: a main-binary block; its word at +0x18 counts frames
  * (compared with 30 minutes here). */

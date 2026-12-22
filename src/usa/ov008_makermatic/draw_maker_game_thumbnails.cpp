@@ -1,13 +1,15 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 typedef unsigned char u8;
 extern "C" {
 extern u8 gRandom[];
-int IsCreationHeaderValid(u8 *), NextMicrogameRandomValue(u8 *);
 u8 *OperatorNew(unsigned), *ConstructMicrogameRuntime_01ff9bc0(u8 *);
-void ResetMicrogameRuntime(u8 *, int), DecodeMicrogameRulesAndInitializeObjects(u8 *),
-    InitCanvasSurface(CanvasSurface *, int, int),
-    DrawMicrogameThumbnail(u8 *, CanvasSurface *, int, int, int), DestructMicrogameRuntime(u8 *),
-    OperatorDelete_02002878(u8 *), SetTileLayer(MakerMaticPreview *, CanvasSurface *, int, int),
+void ResetMicrogameRuntime(u8 *, int),
+    DecodeMicrogameRulesAndInitializeObjects(u8 *),
+    DrawMicrogameThumbnail(u8 *, CanvasSurface *, int, int, int),
+    DestructMicrogameRuntime(u8 *), OperatorDelete_02002878(u8 *),
     QueueTileLayerUpload(MakerMaticPreview *);
 }
 /* The microgame runtime object (wwdiy/microgame.h); its first word is the

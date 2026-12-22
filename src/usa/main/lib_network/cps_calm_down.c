@@ -1,12 +1,9 @@
 /* CPS: asking the stack to stop. */
 #include "wwdiy/net_stack.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-int OS_WakeupThreadDirect();
-int OS_RestoreInterrupts();
-extern u8 gCpsScavengerThread[];
 extern CpsWork gCpsWork;
-int OS_IsThreadTerminated();
-int OS_DisableInterrupts();
 
 /* Asks the scavenger thread to end (once) and returns 1 when it has. */
 int CPS_CalmDown(void) {

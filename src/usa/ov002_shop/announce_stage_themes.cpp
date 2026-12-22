@@ -1,15 +1,13 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 extern MemberCallbackRecord gNoCallback;
-extern int gShopSlot;
-extern u8 gMessageBank[];
-void SetControlVisibility(MenuSprite *, int), PlaceDisplayObjectAt(MenuSprite *, MenuSprite *),
-    SizePromptToText(ShopScene *, BgLayer *, int, int, int, int, int, int),
+void SizePromptToText(ShopScene *, BgLayer *, int, int, int, int, int, int),
     ShowPromptSingleA(ShopScene *, MemberCallbackRecord, MemberCallbackRecord);
-int GetMessageString(u8 *, int);
 }
 
 /* Done callback of the page widget after AnimateMenuTileExit (step 138):

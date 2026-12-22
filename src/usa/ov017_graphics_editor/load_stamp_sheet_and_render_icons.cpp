@@ -3,6 +3,7 @@ typedef signed short s16;
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
 
 extern "C" {
 void SetRomDirectory(void *p);
@@ -18,7 +19,6 @@ void QueueCanvasToVram(GraphicsSurface *surface, int vramTarget, int offset);
 void SetControlVisibility(void *control, int visible);
 int GetSpriteTileNumber(u8 *sprite);
 
-extern int gGraphicsEditTarget; /* enum GraphicsEditTarget */
 extern u8 str_Menu_GTG_ov017[];
 extern u8 LoadStampSheetAndRenderIcons_data_02202c44[]; /* stamp icon sheet files: [record slot][category] */
 }

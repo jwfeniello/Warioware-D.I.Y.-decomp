@@ -1,13 +1,13 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern u8 gSaveManagerHigh[];
 s32 CountWinConditions(s32);
 s32 IsNewRuleLocked(MicrogameEditor *);
 s32 IsWinConditionsLocked(MicrogameEditor *);
-void SetMotionReverse(void *, s32);
-void SetEntryAnimation(void *, s32, s32);
 
 /* The game being edited: the pointer at data_021cad24 + 0xB2C (CurrentGame).
  * The relocation names data_021cad24, so it is addressed from there. */

@@ -1,7 +1,6 @@
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
-int InterpolateQuadratic(int, int, int, int, int);
-int CubicInterpolate(int, int, int, int, int);
 int InterpolateCosineEnvelope(int, int, int, int, int);
 int InterpolateSquaredPhaseEnvelope(int, int, int, int, int);
 int EvaluateCubicCurve(int, int, int, int, int);

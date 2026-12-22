@@ -1,6 +1,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 typedef unsigned int uint;
 typedef unsigned char undefined;
@@ -12,7 +13,6 @@ struct ControlMethods {
     virtual void method_2();
     virtual int update(...);
 };
-extern "C" u8 UpdateMessageWindow(...);
 extern "C" u8 target_021a2b5d[];       /* gCompanyRoom */
 extern "C" void UpdateCompanyRoomSprites(...);
 extern "C" void UpdateLobbyZoom(...);

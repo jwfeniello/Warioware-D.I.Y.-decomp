@@ -1,15 +1,14 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern s32 IsPatternInUse(MusicSong *, s32);
 extern s32 IsSoundOptionFlag4Clear(ArrangementScene *);
 extern s32 IsArrangementBarEditable(ArrangementScene *, s32);
-extern s32 gArrangementSelectedSlot; /* selected slot */
 extern MusicSong *gMusicSong;
-extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
-extern void SetControlVisibility(void *, s32);
-extern void SetEntryAnimation(MusicWidget *, s32, s32);
 
 #define ANIM_ENABLED 0
 #define ANIM_DISABLED 2 /* probably the greyed-out frame */

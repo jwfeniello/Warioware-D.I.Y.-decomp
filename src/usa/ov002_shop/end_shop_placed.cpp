@@ -1,14 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-/* data_021a5d24 = gSaveManager + 0x3000: SaveManager.workBuffers[0]. The
- * three results the shop leaves for the screen that opened it: the kind
- * (data_021a2c90) and probably whether the item was placed (data_021a2ca0 and the
- * byte data_020c0b54). */
-extern u8 gSaveManager[], gSaveWorkBuffer[], gKeyInput[], gShipShowIntro;
-extern int gEditLock, gShopKind, gShipKind, gShipPlaced;
-void FinishCreationLoad(u8 *, u8 *), ReturnToPreviousScene(void *);
+void FinishCreationLoad(u8 *, u8 *);
 }
 
 /* Done callback of the fade after the item was placed (step 85, from

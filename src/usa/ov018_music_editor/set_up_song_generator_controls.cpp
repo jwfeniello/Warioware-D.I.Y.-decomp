@@ -1,5 +1,6 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_display.h"
 extern "C" {
 extern MemberCallbackRecord target_0220c3dc[]; /* the panel's callback table */
 /* Layout records of the six widget arrays. */
@@ -7,11 +8,9 @@ extern u8 str_Menu_GTS[], str_GTSEMaestro_NSCR[], target_0220c634[],
     target_0220c774[], target_0220c8f4[], SetUpSongGeneratorControls_data_022007c4[], target_0220c574[],
     SetUpSongGeneratorControls_data_02200d18[];
 void SetRomDirectory(void *), LoadScreenTilemap(void *, void *, int, int),
-    AttachSpriteWidgetToVector(void *, void *, void *, int, void *, int, int, int),
-    SetEntryAnimation(void *, int, int), SetControlVisibility(void *, int),
-    ClearMotion(void *),
+    SetControlVisibility(void *, int), ClearMotion(void *),
     PushMotionKeyframe(void *, unsigned short, int, int, int, int, int),
-    JumpObjectMotionToStart(void *), AddDisplayChild(void *, void *);
+    JumpObjectMotionToStart(void *);
 u8 *NNS_G2dGetAnimSequenceByIdx(int, int);
 }
 

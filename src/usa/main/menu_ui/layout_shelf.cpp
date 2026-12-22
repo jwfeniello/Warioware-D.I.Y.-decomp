@@ -1,13 +1,11 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 extern MenuLayout gShelfButtonLayouts[];      /* the layout table of Shelf.buttons */
 extern SceneCallback gShelfHandlers[];   /* the shelf's callback table, enum ShelfHandler */
 void ReleaseShelf(Shelf *), AllocateTilemapCells(BgLayer *, int),
-    PlaceDisplayObject(void *, int, int), SetSpriteAnimParams(MenuSprite *, int, int, int),
-    SetSpriteAnimationIndex(u8 *, int), SetControlVisibility(void *, int),
-    AddDisplayChild(void *, void *),
-    AttachSpriteWidgetToVector(MenuList *, MenuSprite *, MenuLayout *, int, Shelf *, int, int, int),
     UpdateShelfPageArrows(Shelf *), MoveShelfSlotCursor(Shelf *, int);
 }
 

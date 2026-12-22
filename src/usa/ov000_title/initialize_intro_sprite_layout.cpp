@@ -1,4 +1,5 @@
 #include "wwdiy/title_screen.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 /* A sprite's layout record (data_ov000_021e2110, 64 bytes each). */
 struct Layout {
@@ -11,9 +12,7 @@ struct ObjAttr {
 };
 extern "C" {
 extern const Layout target_021e2110[];
-void SetControlVisibility(void *, int), ClearMotion(u8 *),
-    MoveTitleSprite(SceneSprite *, short, short),
-    SetSpriteAnimationIndex(u8 *, int);
+void MoveTitleSprite(SceneSprite *, short, short);
 }
 /* A control's position (x and y at 0x14 and 0x16), which SceneList pads. */
 #define LIST_X(list) (*(short *)((u8 *)&(list) + 0x14))

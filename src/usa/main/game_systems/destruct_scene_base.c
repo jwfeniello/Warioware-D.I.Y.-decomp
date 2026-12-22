@@ -1,4 +1,9 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 
 /* The table of vtables (VTT) a derived class passes to its base destructor:
  * [0] the scene's vtable, [2..] the stream base's VTT, [5] the vtable of the
@@ -10,17 +15,9 @@ typedef struct SceneVtt {
     int virtualBase;               /* 0x14 */
 } SceneVtt;
 
-extern unsigned char vtable_IMenuBase_020c19f8[]; /* the scene control's vtable */
 void DestructCompositeInPlace(void *, void *);
-void DestructDisplayContainerBase(SceneList *);
-void DestructDisplayContainer(SceneList *);
 void DestructTutorialBalloon(void *);
 void DestructSoundPlayer(void *);
-void DestructMotion(void *);
-void DestructSprite(SceneSprite *);
-void DestructImageBuffer(CanvasSurface *);
-void DestructTilemap(void *);
-void DestructMessageWindow(void *);
 void DestroySceneWidgetResources(SceneBase *);
 
 /* The base-object destructor of SceneBase, called by a derived scene's

@@ -1,14 +1,14 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
-extern int gEditLock;
 void StopSongPreview(MicrogameMaker *scene, int button);
 /* data_021c5d24 (gSaveManager + 0x23000): a pointer to a game, probably
  * the copy as it was saved (save.h calls the word savedCopy). */
 extern u8 target_021c5d24[];
 extern MemberCallbackRecord gMakerCallbacks[];
-int AreGamesEqual(u8 *game, u8 *other);
 void QuitMaker(MicrogameMaker *scene);
 }
 /* Prompt text: first BG1 character (SizePromptToText). */

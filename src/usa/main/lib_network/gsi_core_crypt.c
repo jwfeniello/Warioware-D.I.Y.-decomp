@@ -1,15 +1,13 @@
 /* GameSpy common: memory callbacks, the availability check's question, and
  * two one line wrappers. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 extern GSNonportState gNonport;
 extern GSAvailableCheck gAvailableCheck;
 extern unsigned char gAvailableCheckPacket[];
 extern unsigned char gAvailableCheckAddress[];
 
-int nonport_sendto(int socket, const void *data, int length, int flags,
-                   const void *address, int addressLength);
-unsigned int current_time(void);
 int gsCryptRSAPKCS1EncryptBuffer(const void *key, const unsigned char *text,
                                  unsigned int length, unsigned char *encrypted);
 GSCore *gsiGetStaticCore(void);

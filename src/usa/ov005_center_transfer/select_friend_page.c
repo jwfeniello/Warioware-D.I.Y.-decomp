@@ -1,7 +1,6 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
 typedef int s32;
-extern s32 gCenterFriendRow;
-extern s32 gCenterFriendPage;
 void UnselectFriendPages(CenterScene *);
 void target_021fee74(CenterScene *, s32 roster);       /* DrawFriendList */
 void HighlightControl(CenterScene *, void *, s32, s32);

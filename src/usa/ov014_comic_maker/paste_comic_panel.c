@@ -1,15 +1,15 @@
 #include "wwdiy/comic_home.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef int s32;
 typedef unsigned char u8;
 
 /* A callback as two words: the function and the adjustment. */
 typedef struct Callback { s32 function, adjust; } Callback;
 extern s32 CopyComicPanel();
-extern s32 gComicSelectedPanel;
 extern Callback gComicHomeCallbacks[COMIC_HOME_CALLBACKS];
-extern void PlaySoundEffect();
-extern void StartMotionDelay();
-extern void ShowButtonStateAndPlaySound();
 /* func_ov014_021e1f4c (not matched): draws the panels' thumbnails. */
 extern void DrawComicPanelThumbnails();
 

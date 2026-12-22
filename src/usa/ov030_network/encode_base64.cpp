@@ -1,11 +1,10 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 #pragma optimize_for_size off
 
 extern "C" {
 extern s8 *EncodeBase64_data_0224f9e0;     /* the 64 characters */
-void MI_CpuFill8(void *, int, unsigned);
-void MI_CpuCopy8(const void *, void *, unsigned);
 }
 
 /* Base64 with '*' instead of '=' at the end; returns the length, -1 if it

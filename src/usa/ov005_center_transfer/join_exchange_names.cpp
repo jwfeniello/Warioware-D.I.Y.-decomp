@@ -1,13 +1,14 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
-extern unsigned char *gMpMgr;
 extern SceneCallback gCenterSteps[], gNoCallback;
 int AreHandlesDone(CenterScene *, int commands, int send, int receive),
     IsPartnerGone(CenterScene *),             /* the partner has gone */
     HasMpError(unsigned char *session); /* MpMgr.error is set */
 void WatchLink(CenterScene *, int watch, int needPartner, SceneCallback onLost),
-    StopSoundEffect(unsigned char *, int), TerminatePartnerName(CenterScene *),
-    ListenForCommand(CenterLink *), SendLinkCommand(CenterScene *, int command);
+    TerminatePartnerName(CenterScene *), ListenForCommand(CenterLink *);
 }
 
 /* The player who joined, waiting for the two names to cross. With `childAsks`

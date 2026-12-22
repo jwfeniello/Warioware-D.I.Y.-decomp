@@ -1,7 +1,7 @@
 #include "generated/prompt_positions.h"
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_data.h"
 extern "C" {
-extern int gEditLock;
 extern MemberCallbackRecord gMakerCallbacks[];
 }
 /* Prompt text: first BG1 character (SizePromptToText). */

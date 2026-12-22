@@ -1,8 +1,9 @@
 #include "wwdiy/event_script.h"
+#include "wwdiy/decls/main_display.h"
 
 extern int gSound, gMessageBank;
 extern unsigned char gEventSceneCallbacks[];
-extern int StopMusic(), StartDisplayFade(), FreeMessageBank();
+extern int StopMusic(), FreeMessageBank();
 #define EVENT_MESSAGE_BANK 0x19
 #define CALLBACK_WORD(index, word) (*(int *)(gEventSceneCallbacks + (index) * 8 + (word) * 4))
 

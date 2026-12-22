@@ -1,13 +1,12 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* CurrentGame, the game being edited. Its address goes through an
  * integer cast: read directly, the address is loaded twice. */
 extern u8 gSaveWriteRecord[];
 #define CURRENT_GAME (*(u8 **)(u32)gSaveWriteRecord)
-/* (source, destination, size). */
-extern void MI_CpuCopy8(const void *, void *, u32);
 
 /* Copies the selected rule (`rule` of `object`) from the game into
  * editingRule, and win-condition group `rule` into editingWinGroup. */

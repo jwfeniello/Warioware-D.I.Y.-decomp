@@ -1,11 +1,10 @@
 #define STAGE_OWN_PROTOTYPES
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
 int GetOrbulonRocketAnimation(OrbulonStage *, int lives, int pose);
-void SetSpriteAnimationIndex(void *, int), SetControlVisibility(void *, int),
-    SetOrbulonLoosePartY(OrbulonStage *, int), SetSpriteAnimationIfChanged(void *, int),
-    ShowOrbulonOverlay(OrbulonStage *, int);
+void SetOrbulonLoosePartY(OrbulonStage *, int), ShowOrbulonOverlay(OrbulonStage *, int);
 }
 
 // A lost game: the rocket still stands with all its stages (`lives` already

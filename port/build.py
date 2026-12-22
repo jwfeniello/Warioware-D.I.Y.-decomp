@@ -22,13 +22,15 @@ sys.path.append(str(ROOT / 'port'))
 _argv, sys.argv = sys.argv, sys.argv[:1]
 from modules import modules
 from source_names import link_view
-from src_layout import nonmatching as nonmatching_sources, is_asm, build_name, link_bytes
+from src_layout import nonmatching as nonmatching_sources, is_asm, build_name, link_bytes, expand_shared
 import locale
 
 
 def link_text(path):
-    # Decoded the way Path.read_text(errors='replace') reads a file here.
-    return link_bytes(path).decode(locale.getpreferredencoding(False), errors='replace')
+    # Decoded the way Path.read_text(errors='replace') reads a file here. The
+    # shared declarations (include/wwdiy/decls) come in as the source's own,
+    # so that the rewrites of its declarations below reach them.
+    return expand_shared(link_bytes(path).decode(locale.getpreferredencoding(False), errors='replace'), path)
 import importlib.util
 _spec = importlib.util.spec_from_file_location('player_build', ROOT / 'player/build.py')
 player_build = importlib.util.module_from_spec(_spec)

@@ -1,7 +1,8 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern SceneCallback gCenterSteps[];
-void HighlightControl(CenterScene *, void *, int pressed, int), SetControlVisibility(void *, int),
+void HighlightControl(CenterScene *, void *, int pressed, int),
     SetStoreShelfButtons(CenterScene *, int);
 /* The size of the window and of its text in tiles, the frame, the message,
  * the first tile, where the text starts, the sounds. */

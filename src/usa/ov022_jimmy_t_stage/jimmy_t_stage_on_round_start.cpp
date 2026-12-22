@@ -1,7 +1,8 @@
 #include "wwdiy/jimmy_t_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-void SetControlVisibility(StageSprite *, int), SetPlayMusicTempo(JimmyTStage *);
+void SetPlayMusicTempo(JimmyTStage *);
 }
 
 /* Hook onRoundStart: shows the score and the life notes, hides the

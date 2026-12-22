@@ -1,13 +1,13 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 /* data_020ca010: the sound system StopMusic works on. */
 extern u8 gSound[];
 extern u8 gEditLock[];
 extern u8 gShopSteps[];
-void StopMusic(u8 *, int);
 void StartDisplayFade(SceneFade *, int, int, int, int);
 void ShowButtonStateAndPlaySound(ShopScene *, int, int, int, int);
 }

@@ -1,4 +1,10 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov016_ship.h"
 typedef int s32;
 
 s32 ** DestructDisplayContainer(void *);
@@ -10,17 +16,8 @@ s32 ** DestructEventProc(void *);
  * the scene base's constructor and destructor. */
 extern s32 target_021e55fc;
 extern s32 target_021e5a5c;
-extern s32 vtable_CShip;
-extern s32 vtable_CShip_021e5b2c;
-s32 DestructSoundPlayer(void *);
-s32 DestructMotion(void *);
 s32 DestructSprite(void *);
 s32 DestructSavingWindow(void *);
-void * DestructImageBuffer(void *);
-void * DestructTilemap(void *);
-void * DestructSceneBase(void *, void *);
-void OperatorDelete_02002878(void *);
-void __cxa_vec_cleanup(void *, s32, s32, void *);
 void ReleaseShipScreenResources(void *);
 
 /* The ship screen's destructor (vtable slot 0): restores the vtables,

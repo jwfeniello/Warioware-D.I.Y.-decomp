@@ -1,17 +1,16 @@
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/save.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 
 typedef unsigned char u8;
 
 /* gSaveManager + 0x3000: SaveManager.workBuffers[0], where the shelf loads
  * creations. */
 extern int gSaveWorkBuffer;
-void SetSpriteAnimationIndex(void *image, short animation);
-void SetControlVisibility(void *control, int visible);
 /* Reset the work buffer for a game, a record and a comic. */
 void ClearGameB(int);
 void ClearRecord(int *);
-void ClearComicB(void *);
 void WriteShelfRecord(Shelf *shelf);
 
 /* Writes the shelf's record copy to the save (WriteShelfRecord), hides the item in

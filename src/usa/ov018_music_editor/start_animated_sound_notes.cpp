@@ -1,5 +1,6 @@
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
 extern "C" {
 extern MusicCallback gNoteEditorCallbacks[]; /* the note editor's callback table */
 extern u8 gBgLayers[];            /* VRAM destination passed to CopyTilemapCells */
@@ -7,7 +8,7 @@ extern u8 gRandom[];            /* random number state */
 /* Final y of each of the ten sprites: 150, 138, 120, 108, 90, 78, 66, 48,
  * 36, 18. */
 extern const short StartAnimatedSoundNotes_data_021fb10a[];
-int RandomRangeInclusive_01ff80b4(u8 *, int, int), AverageMicrogameRandomRange(u8 *, int, int, int);
+int AverageMicrogameRandomRange(u8 *, int, int, int);
 void CopyTilemapCells(u8 *, int, void *, int, int), StartMotionDelay(void *, int),
     SetControlVisibility(void *, int), SetSpriteAnimationIndex(u8 *, short),
     ClearMotion(u8 *),

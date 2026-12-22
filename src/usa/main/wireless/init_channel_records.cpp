@@ -1,9 +1,7 @@
 #include "wwdiy/multiplayer.h"
+#include "wwdiy/decls/main_wireless.h"
 extern "C" {
 void ClearMpRecord(MpSRMgr *, MpRecord *);
-void ResetMpHandle(void *handle);
-/* asserts that the handle's busy state (REGISTERED or ACTIVE) is `busy` */
-void AssertMpHandleBusy(void *handle, int busy);
 }
 
 /* Clears the record queue and sets up the manager's record handles: the

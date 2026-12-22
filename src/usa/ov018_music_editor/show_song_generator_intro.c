@@ -2,15 +2,13 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 #define NULL 0
 
 void SetControlVisibility();
 void ShowPromptPair();
 void SetPromptLayout();
 extern MusicCallback gNoCallback; /* empty callback */
-extern u8 gTypeInfoCDisplayObject[];
-extern u8 gTypeInfoIMenuBase[];
-extern u8 gMessageBank[];
 extern MusicCallback target_0220c3dc[]; /* callback table of the panel */
 extern MusicCallback ShowSongGeneratorIntro_data_0220c4b4;
 s32 GetMessageString();

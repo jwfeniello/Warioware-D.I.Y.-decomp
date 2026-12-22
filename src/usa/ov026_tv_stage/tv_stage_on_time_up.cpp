@@ -1,9 +1,9 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
-int IsSaveFlag2ClearOrEditLocked(), IsPlayedGameWon(TvStage *stage),
-    IsSceneVariantSoundEnabled(TvStage *stage);
-void PlaySoundIfEnabled(unsigned char *player, int sound);
+int IsPlayedGameWon(TvStage *stage), IsSceneVariantSoundEnabled(TvStage *stage);
 }
 
 /* onTimeUp (slot 54): the jingle of the result, won or lost, of the series'

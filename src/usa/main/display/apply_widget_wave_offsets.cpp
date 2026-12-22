@@ -1,7 +1,7 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 void TickDisplayContainer(DisplayMessage *message, int delta);
-void SetMotionOffset(DisplayObject *object, int x, int y);
 void ChildVectorRBegin(DisplayReverseIterator *it, DisplayChildVector *children);
 void GetChildrenREnd(DisplayReverseIterator *it, DisplayChildVector *children);
 int IteratorNotEqual_0200ffa0(DisplayReverseIterator *a, DisplayReverseIterator *b);

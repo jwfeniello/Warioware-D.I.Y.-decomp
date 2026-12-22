@@ -5,6 +5,10 @@ typedef unsigned int u32;
 typedef signed int s32;
 #include "wwdiy/microgame_maker.h"
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 /* The scene control's virtual functions; slot 3 runs one frame. */
 struct VObj { virtual void v0(); virtual void v1(); virtual void v2(s32); virtual void v3(s32); };
 
@@ -12,21 +16,12 @@ extern "C" {
 void UpdateHelpTextAhead(void *);
 void SeekTempoTiming(void *, s32);
 void PositionSongPreviewCursor(void *);
-void InitTempoTiming(void *, int);
 void StopSongPreview(void *, int);
-void SetEntryAnimation(void *, int, int);
-void SetControlVisibility(void *, int);
 void PlayMakerPreviewNote(void *, int, int, int);
 void PlayMakerPreviewDrum(void *, int, int);
-void SetSpriteAnimationIndex(void *, int);
-void ClearMotion(void *);
-void PushAnimationChangeKeyframe(void *, int, int);
 void ScrollHelpTextWithShoulderKeys(void *);
-void SlideBarTextLayer(void *);
 void UpdatePromptPaletteCycle(void *, int, s32);
-int GetSpriteTileNumber(void *);
 void QueueCanvasToVramDmaCopy(void *, int, u32, int, int);
-void IncrementCounter(void *, int);
 
 extern u8 *MAKER_GAME_SYMBOL;
 }

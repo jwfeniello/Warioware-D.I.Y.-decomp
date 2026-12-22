@@ -3,6 +3,12 @@ typedef signed char s8;
 typedef int s32;
 typedef short s16;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/main_wireless.h"
 /* The note editor as C++ sees it: 0x38 bytes, then the base class whose
  * vtable is vtable38. Handlers in the table at 02207820 are member
  * functions of the scene; static_cast to the base's member pointer type
@@ -18,14 +24,9 @@ typedef void (Scene::*Action)();
 typedef void (Parent::*Binding)();
 extern "C" {
 extern Action gNoteEditorCallbacks[];
-extern int gMusicEditOption;
-extern u8 gBgLayers[], gSound[], gLid[];
-void ShowButtonStateAndPlaySound(NoteEditor *, MusicWidget *, int, int, int),
-    ShowTimedButtonHint(NoteEditor *, MusicWidget *, int, int), SetEntryAnimation(void *, int, int),
-    InitTempoTiming(MusicTiming *, int),
-    CopyTilemapRectangle(u8 *, int, int, int, int, MusicImage *, int, int),
-    SetControlVisibility(void *, int), UpdatePlayheadSprites(NoteEditor *), StopNoteEditorVoices(NoteEditor *),
-    StopMicInputSampling(u8 *), SetMasterVolume(u8 *, int, int);
+extern u8 gBgLayers[], gSound[];
+void CopyTilemapRectangle(u8 *, int, int, int, int, MusicImage *, int, int),
+    UpdatePlayheadSprites(NoteEditor *), StopNoteEditorVoices(NoteEditor *);
 }
 
 #define COUNT_IN_STEPS (-20) /* timing starts this far before step 0 with the microphone tool */

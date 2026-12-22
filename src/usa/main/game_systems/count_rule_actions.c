@@ -1,7 +1,6 @@
 #include "wwdiy/microgame.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-extern unsigned int ReadRuleBits();
-extern unsigned int ClampRuleField();
 
 /* Counts the actions of a packed rule, up to the first empty one. Called on
  * an object's rules (rule 0), it tells whether the object has a start rule

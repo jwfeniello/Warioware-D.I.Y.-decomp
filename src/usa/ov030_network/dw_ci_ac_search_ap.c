@@ -1,13 +1,12 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/ov030_network.h"
 
-extern s32 WCM_GetPhase();
-extern u32 DWCi_AC_GetPhase();
 extern u8 SearchStart();
 extern u8 SearchAround();
 extern u8 SearchDifferChannel();
 extern u8 SearchStealth();
 extern u8 SearchEndCheck();
-extern void *DWCi_AC_GetMemPtr();
 
 /* The phases that search. Returns the next phase: 7 once there is an access
  * point to connect to. */

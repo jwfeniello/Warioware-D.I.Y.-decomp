@@ -1,4 +1,5 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 
@@ -8,12 +9,7 @@ typedef unsigned short ushort;
 /* The balloon's callback table (data_020c210c): the speakers' ends of
  * movement ([0], [2] left; [3], [4] right). */
 extern SceneCallback gBalloonCallbacks[];
-extern void PushShownMotionKeyframe();
-extern void ClearMotion();
 extern void SetMotionBob();
-extern void SetMotionOffset();
-extern void SetControlVisibility();
-extern void MoveDisplayObjectTo();
 extern void UploadSpriteFrame();
 
 /* Runs a BalloonSpeakerCommand on the left speaker: hide or show it

@@ -10,9 +10,8 @@ struct NoteTracker {
   char modes[32];                   /* 0x34 the ring of modes */
   unsigned modeCount;               /* 0x54 its entries */
 };
-/* The entry `age` steps back from the newest of a ring (0 the newest). */
-extern "C" u8 *GetRingBufferEntry(void *ring, unsigned age);
 
+#include "wwdiy/decls/main_wireless.h"
 /* Reads the note of a note tracker after `count` frames: clears the
  * frame count and the flags, then looks at the newest `count` modes. The
  * note is the newest mode; if that is 0 but a note was pushed while

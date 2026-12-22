@@ -1,11 +1,11 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 class Listener;
 typedef void (Listener::*Callback)();
 extern "C" {
 extern Callback gCenterSteps[], gCenterStepLeaveStoreShelfOffline_3, gCenterStepEnterBioPage, gNoCallback;
 int StopStepAndLock(CenterScene *), ShowPendingWifiError(CenterScene *, Callback offline, Callback retry);
-void StartCenterFadeOut(CenterScene *, Callback done, int fast, int top, int bottom),
-    SetCenterStep(CenterScene *, int, Callback);
+void StartCenterFadeOut(CenterScene *, Callback done, int fast, int top, int bottom);
 }
 
 /* The bio is downloaded: opens its page with a fade. */

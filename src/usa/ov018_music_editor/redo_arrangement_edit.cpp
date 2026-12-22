@@ -1,13 +1,15 @@
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
-void SaveSongUndoSnapshotNoAnim(ArrangementScene *, MusicWidget *), MI_CpuCopy8(u8 *, MusicSong *, int),
-    RefreshSoundPatternView_021f4af8(ArrangementScene *, int, int),
-    SetControlVisibility(MusicWidget *, int), PlaySoundEffect(MusicSound *, int);
+void SaveSongUndoSnapshotNoAnim(ArrangementScene *, MusicWidget *),
+    RefreshSoundPatternView_021f4af8(ArrangementScene *, int, int);
 int GetShownSongOption(ArrangementScene *), GetShownSongTempo(ArrangementScene *),
     IsPatternInUse(MusicSong *, int), HasBlankPatternSlot(ArrangementScene *);
 extern MusicSong *gMusicSong;
-extern int gArrangementSelectedSlot; /* selected slot */
 }
 
 #define SOUND_REDO 16

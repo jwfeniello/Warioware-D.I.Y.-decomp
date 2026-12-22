@@ -1,22 +1,11 @@
 #include "wwdiy/ship_screen.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
-/* ReplaceSceneMode (0x02002288) is a scene manager call: it replaces
- * the current scene with the mode given (manager + 0x70, flag 0xA0);
- * RequestSceneMode (flag 0xA1) calls a scene on top, ReturnToPreviousScene
- * (flag 0xA2) returns to the scene below. */
-void ReplaceSceneMode(void *manager, int mode);
-void RequestSceneMode(void *manager, int mode);
-void ReturnToPreviousScene(void *manager);
-extern int gShopEntryBooth;              /* the shop's kind on return (shop.h) */
-extern int gShopEntryMessage;
-extern int gEditLock;
 extern int target_021a2c60;              /* gShopEntryMode (shop.h) */
-extern int gShipKind;
-extern signed char gShopFreshEntry;
 extern signed char target_020c0b56;
-extern signed char gShopEntryHome;
 extern signed char target_021a2b68;
-int FX_Inv(int);
 
 /* SHIP_CB_GO_TO_SHOP, after the description page: calls the shop (scene
  * mode 4) on top of this scene, to come back into its shelf

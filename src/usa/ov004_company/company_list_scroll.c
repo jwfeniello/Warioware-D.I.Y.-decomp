@@ -3,13 +3,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
 
-extern s16 gCompanyJob;
-extern s16 gCompanyStep;
-extern s16 gCompanyStepTop;
-extern s16 gCompanyJobTop;
 extern s32 GetCompanyListTop();
-extern u8 gCompanyLesson;
 
 /* Moves the list of `room` up one row unless its top row is 0. */
 void ScrollCompanyListUp(CompanyScene *scene, s32 room) {

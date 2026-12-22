@@ -1,8 +1,8 @@
 #include "wwdiy/transfer_worker.h"
+#include "wwdiy/decls/main_wifi.h"
 
 extern int IsWorkerFriendRegistered();
 extern int target_02218e64();      /* probably DWC_GetFriendStatus */
-extern void TransferAssertFailed(int);
 
 /* DWC_UpdateServersAsync's update callback (error, isChanged, param): if
  * the server update is in flight, marks it answered with the error; a

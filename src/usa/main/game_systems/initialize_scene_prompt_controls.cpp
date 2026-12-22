@@ -1,4 +1,7 @@
 #include "wwdiy/scene.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 // OAM attribute 2 of a sprite widget (SceneSprite.attributes).
 struct SpriteAttributes {
@@ -34,17 +37,8 @@ extern u8 target_020c1a88[], target_020c1a94[], target_020c1aa4[],
     gPromptButton5Layout[], target_020c16fc[];
 extern SceneCallback gSceneNoCallback;
 void DestroySceneWidgetResources(SceneBase *), SetRomDirectory(u8 *),
-    ResetScreenSettings(ScreenSettings *), ApplyDisplaySettings(ScreenSettings *),
-    LoadObjCharFile(int, u8 *, int, int),
     LoadScreenTilemap(u8 *, u8 *, int, int),
-    SetSpriteAnimParams(SceneSprite *, int, int, int),
-    SetControlVisibility(void *, int),
-    PlaceDisplayObject(SceneWidget *, int, int),
-    MoveUpThen(SceneWidget *, int, int, u8 *, SceneCallback),
-    JumpMotionToEnd(u8 *),
-    AddDisplayChild(SceneList *, SceneSprite *);
-void *LoadCellBankFile(int *, u8 *, int),
-    *LoadAnimationBankFile(int *, u8 *, int);
+    MoveUpThen(SceneWidget *, int, int, u8 *, SceneCallback);
 }
 // The scene as a C++ class: the control at 0x38 is its second base, so a
 // static_cast to it gives the receiver (null stays null), as the retail

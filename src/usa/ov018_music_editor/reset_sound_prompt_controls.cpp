@@ -1,18 +1,15 @@
 
 #include "generated/ov018_sound_panel.h"
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern MemberCallbackRecord gNoCallback; /* empty callback */
-extern u8 gMessageBank[];
 extern u8 target_021a2b75; /* probably the track copy mode */
 extern u8 gScreens[]; /* display settings */
-int GetMessageString(u8 *, int);
-void SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int),
-    ShowPromptChoice2(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
+void SizePromptToText(ArrangementScene *, MusicImage *, int, int, int, int, int, int), ShowPromptChoice2(ArrangementScene *, int, MemberCallbackRecord, MemberCallbackRecord,
                     MemberCallbackRecord, MemberCallbackRecord,
-                    MemberCallbackRecord),
-    SetControlVisibility(void *, int), SetMotionReverse(void *, int),
-    SetSlideInFromLeft(MusicWidget *, int), JumpObjectMotionToStart(MusicWidget *);
+                    MemberCallbackRecord), SetSlideInFromLeft(MusicWidget *, int);
 }
 
 /* Clears bit 7 of flags58 and opens a two-action prompt in the window

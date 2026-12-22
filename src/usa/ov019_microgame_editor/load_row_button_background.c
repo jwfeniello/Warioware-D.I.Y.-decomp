@@ -1,6 +1,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern int SetRomDirectory();
 extern u8 gScreens[];   /* background layer settings */
@@ -9,9 +10,7 @@ extern u8 target_021a0b0c[];   /* the layer the label canvas is shown on */
 extern u8 gMicrogameEditorFolder[];   /* "Menu/GTC" */
 extern u8 str_GTCESel5_NSCR[];   /* "GTCESel5.NSCR" */
 extern u8 str_GTCESel4_NSCR[];   /* "GTCESel4.NSCR" */
-extern void FillTilemapRange();
 extern void LoadScreenTilemap();
-extern void FillTilemapSequence();
 extern void ClearRowButtonTiles();
 extern void CopyRowButtonTiles();
 

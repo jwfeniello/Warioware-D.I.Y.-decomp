@@ -1,5 +1,7 @@
 #include "wwdiy/job_editor.h"
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern char gJobEditorFolder[];  /* "Menu/GTB" */
@@ -7,14 +9,11 @@ extern char gJobEditorScreenFile[];  /* "GTBG0.NSCR" */
 extern int gJobEditorTab;
 void SetUpJobEditorScreens(JobEditor *editor);
 void ShowJobEditorTab(JobEditor *editor);
-void JumpObjectMotionToStart(SceneSprite *);
 void RestoreJobPartIfEmpty(JobEditor *editor, int part);
 void RefreshJobPartIcons(JobEditor *editor);
 void DrawJobPartPreview(JobEditor *editor);
 void UpdateJobDeleteButton(JobEditor *editor);
 void DrawJobPartWithLayers(JobEditor *editor, int part);
-void PlaySoundEffect(unsigned char *, int);
-void SetControlVisibility(void *, int);
 void SetRomDirectory(const char *directory);
 void LoadScreenTilemap(BgLayer *, const char *file, int, int);
 void CopyWholeTilemap(BgLayer *, int, void *);

@@ -1,10 +1,12 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_menu_ui.h"
 typedef unsigned char u8;
 extern "C" {
-void SetControlVisibility(void *, int), ResetBalloonText(TutorialBalloon *),
-    ResetBalloonPen(TutorialBalloon *), CenterSingleBalloonLine(TutorialBalloon *),
-    DrawBalloonAtWidth(TutorialBalloon *, int, int), SetMotionShake(u8 *, int, int);
-unsigned MeasureMessageWidth(const char *, int);
+void ResetBalloonText(TutorialBalloon *), ResetBalloonPen(TutorialBalloon *),
+    CenterSingleBalloonLine(TutorialBalloon *),
+    DrawBalloonAtWidth(TutorialBalloon *, int, int),
+    SetMotionShake(u8 *, int, int);
 }
 
 /* Runs a BalloonCommand on the tutorial balloon. BALLOON_OPEN sizes the

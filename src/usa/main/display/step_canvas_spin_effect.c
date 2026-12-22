@@ -1,12 +1,12 @@
 #include "wwdiy/canvas.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
 
 /* Draws one frame of the effect (0x0201567c, not matched yet): probably
  * the pixels turned by `angle` and scaled by `scale` into buffers[3];
  * returns nonzero when the frame is complete. */
 int DrawCanvasSpinEffectBand(CanvasBitmap *canvas, int angle, int scale);
 void FillCanvas(CanvasBitmap *canvas, int color);
-void FreeHeapLocked(void *block);
-void MIi_CpuCopyFast(const void *source, void *destination, unsigned int size);
 
 /* Step function of the canvas clear effect that InitCanvasEffectBuffers
  * sets up (graphics editor tool step 59, ApplyCanvasToolStep_ResizeBuffer);

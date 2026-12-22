@@ -1,11 +1,11 @@
 #include "wwdiy/center.h"
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 void LoadStoreGraphics();
 void UpdateOwnedStoreGames();
 void SetBoardScreen();
 void SetPage();
 void SlideToPage();
-void SetFooterButton();
 void StartCenterFadeIn();
 void LoadCatalog();
 extern SceneCallback gNoCallback;

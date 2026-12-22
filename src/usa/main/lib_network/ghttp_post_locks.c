@@ -1,13 +1,14 @@
 /* GameSpy: XML reader position, and small parts of ghttp: buffers, the post
  * callback, the (empty) locks and the posts. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
 extern char str_decimal_020c43f4[];
 
 extern void ArrayFree(GSArray *array);
 extern int ArrayLength(GSArray *array);
 extern void ArrayAppend(GSArray *array, const void *element);
-extern void gsifree(void *memory);
 extern int ghiAppendDataToBuffer(GHIBuffer *buffer, const char *data, int length);
 extern int ghttpPostExA(const char *url, const char *headers, GHIPost *post,
                         int throttle, int blocking, void *progressCallback,
@@ -16,7 +17,6 @@ extern void target_0205a610(GHIPost *post, int autoFree);  /* ghiPostSetAutoFree
 extern void target_0205a620(GHIPost *post);  /* ghiFreePost */
 extern int ghiPostGetNoFilesContentLength(GHIConnection *connection);
 extern int ghiPostGetHasFilesContentLength(GHIConnection *connection);
-extern int OS_SPrintf(char *destination, const char *format, ...);
 
 /* Puts the reader in front of the first element. */
 int gsXmlMoveToStart(GSXmlReader *reader)

@@ -4,15 +4,11 @@
  * their own. */
 #define RtcGetResultCallback_call target_0209cce0
 #define RtcSendPxiCommand_call target_0209cd48
+#include "wwdiy/decls/main_lib_nitro.h"
 
-extern void SVC_WaitByLoop(u32 count);
 extern void RtcWaitBusy(void);
-extern u32 PM_SetBackLight(u32 screens, u32 on);
 extern BOOL PM_SetLCDPower(BOOL on);
 extern BOOL PM_GetLCDPower(void);
-extern void OS_Terminate(void);
-extern void PXI_Init(void);
-extern void PXI_SetFifoRecvCallback(int tag, void *callback);
 extern BOOL PXI_IsCallbackReady(int tag, int processor);
 extern int PXI_SendWordByFifo(int tag, u32 data, BOOL error);
 extern int RTC_GetDateAsync(void *date, void (*callback)(int, void *), void *arg);

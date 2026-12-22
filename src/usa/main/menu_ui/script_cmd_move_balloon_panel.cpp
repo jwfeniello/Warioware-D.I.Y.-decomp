@@ -1,11 +1,12 @@
 #include "generated/script_command.h"
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_menu_ui.h"
+#include "wwdiy/decls/main_script.h"
 extern "C" {
-short ReadScriptS16(u8 *, short *, const void *);
 unsigned short ReadScriptU16(u8 *, unsigned short *, const void *);
 }
 extern "C" {
-int MoveBalloonPanel(TutorialBalloon *, int, int, int, int), IsAnimationFinished(u8 *motion);
+int MoveBalloonPanel(TutorialBalloon *, int, int, int, int);
 }
 /* Operand i of the current command (ScriptCommand.operands[i]), from the
  * command's address held in a register. */

@@ -1,4 +1,6 @@
 #include "wwdiy/comic_player.h"
+#include "wwdiy/decls/main_wifi.h"
+#include "wwdiy/decls/ov028_comic_player.h"
 
 /* Declared without prototypes, as the generated source had them. */
  ConstructImageBuffer();
@@ -25,10 +27,6 @@
  * 021dfcb4 the scene's vtable, 021dfd14 the control's (at 0x38), 021dfd84
  * the resource handle's. */
 extern int target_021dfaac;
-extern int vtable_CMPlay_021dfcb4;
-extern int vtable_CMPlay;
-extern int vtable_CMPlay_021dfd84;
-int GetTransferWorkerHolder();
 int Transfer_GetLinkLevel();
 
 /* The scene constructor: builds the scene base, sets the three vtables,

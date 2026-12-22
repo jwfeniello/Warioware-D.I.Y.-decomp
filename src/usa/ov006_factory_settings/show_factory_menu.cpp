@@ -1,15 +1,17 @@
 #include "wwdiy/factory_settings.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 extern "C" {
 /* str_Menu_Factory_ov006 "Menu/Factory"; data_020ca010 the sound manager;
  * str_FactIn_NSCR "FactIn.NSCR", str_FactMenuB_NSCR "FactMenuB.NSCR". */
 extern u8 target_021e2064[], gSound[], target_021e212c[], target_021e20bc[];
 extern SceneCallback gNoCallback;
-void SetRomDirectory(u8 *), SetMasterVolume(u8 *, int, int),
-    LoadScreenTilemap(BgLayer *, u8 *, int, int), HideFactoryLists(FactoryScene *),
-    SetControlVisibility(void *, int), SelectFactoryMenuItem(FactoryScene *, int),
-    JumpObjectMotionToEnd(void *), SetSlideOutDown(void *, int),
-    SaveFactorySettings(FactoryScene *, u8 *), StartDisplayFade(void *, int, int, int, int);
+void SetRomDirectory(u8 *), LoadScreenTilemap(BgLayer *, u8 *, int, int),
+    HideFactoryLists(FactoryScene *),
+    SelectFactoryMenuItem(FactoryScene *, int), SetSlideOutDown(void *, int),
+    SaveFactorySettings(FactoryScene *, u8 *);
 }
 
 /* Shows the menu: the step at the end of each sub-screen's fade

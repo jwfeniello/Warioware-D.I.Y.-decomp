@@ -3,6 +3,12 @@ typedef unsigned int u32;
 typedef signed int s32;
 #include "wwdiy/microgame_maker.h"
 #include "wwdiy/music.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_nitro.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov012_game_maker.h"
 
 union Pair {
   struct {
@@ -13,20 +19,11 @@ union Pair {
 };
 
 extern "C" {
-int IsCreationHeaderValid(void *);
-void SetUpMicrogameMaker(void *);
 void AskImportMakerBackground(void *);
 void StartMakerObjectImport(void *);
-void MI_CpuCopy8(void *, void *, int);
 void DrawSongOverviewNotes(void *);
-void UpdateSongOverviewMarks(void *);
-void DrawCreationModeBackgrounds(void *);
-void RefreshMakerPartButtons(void *);
-int GetMessageString(void *, int);
 void SizePromptToText(void *, void *, int, int, int, int, int, int);
 void ShowPromptSingleA(void *, Pair, Pair);
-void PlaySoundEffect(void *, int);
-void StartDisplayFade(void *, int, int, int, int);
 
 extern u8 gMakerImporting[];
 /* gSaveManager.workBuffers[0] (wwdiy/save.h): the copy an editor hands

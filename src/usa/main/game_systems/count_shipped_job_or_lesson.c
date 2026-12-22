@@ -4,13 +4,12 @@
  * inside it, which the build links as symbols of their own. */
 #define gSaveCounters06c8 CountShippedJobOrLesson_bss_021a33ec  /* gSaveManager.record.jobsShipped (0x6c8) */
 #define gSaveManagerHigh target_021cad24  /* gSaveManager + 0x28000 */
+#include "wwdiy/decls/main_game_systems.h"
 #define SAVE_MANAGER_HIGH 0x28000
 extern unsigned gSaveCounters06c8[SAVE_KINDS];
 extern u8 gSaveManagerHigh[];
 #define gWriteRecord (*(u8 **)(gSaveManagerHigh + OFFSET_OF(SaveManager, writeRecord) - SAVE_MANAGER_HIGH))
 
-extern void ResetWorkGame(u8 *game);
-extern void ResetWorkRecord(u8 *record);
 extern void ResetWorkComic(u8 *comic);
 
 /* Adds 1 to SaveRecord.jobsShipped[kind] and resets the creation being

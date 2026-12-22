@@ -1,17 +1,16 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 void SetRomDirectory(char *folder);
 void sprintf(char *, const char *, ...);
 void LoadScreenTilemap(BgLayer *tilemap, const char *file, int, int);
-void InitCanvasSurface(CanvasSurface *, int widthTiles, int heightTiles);
 void FillCanvas(CanvasSurface *, int color);
-void QueueCanvasToVram(CanvasSurface *, int target, int);
 void FillTilemapRange(BgLayer *, int cell);
 int LoadCellBankFile(int *bank, const char *file, int);
 int LoadAnimationBankFile(int *bank, const char *file, int);
-void LoadScreenSoundGroup(unsigned char *player, int soundGroup);
-void AddDisplayChild(unsigned char *list, StageSprite *sprite);
 extern BgLayer gSubBg3; /* sub BG3 */
 extern unsigned char gSound[];
 }

@@ -1,6 +1,6 @@
 #include "wwdiy/display.h"
+#include "wwdiy/decls/main_display.h"
 
-extern "C" void DestructDisplayContainerBase(DisplayContainer *container);
 
 /* CActiveMessage's vtable (gActiveMessageVtable). */
 #define gActiveMessageVtable target_020c07b4

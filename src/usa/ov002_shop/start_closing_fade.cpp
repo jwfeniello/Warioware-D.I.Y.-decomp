@@ -2,13 +2,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 #include "generated/member_callback.h"
 #include "wwdiy/shop.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 /* data_020c0b56: set by ExitShop (see gShopEntryMode); data_020ca010: the
  * sound system StopMusic works on; data_0219f010 + 0xD3: a flag
  * of main (FocusSelectedMenuSlot sets it). */
 extern u8 target_020c0b56, gSound[], target_0219f010[];
-void StartDisplayFade(SceneFade *, int, int, int, int), StopMusic(u8 *, int);
 }
 
 /* The shop's closing transition: locks the scene control (flag21 bit 0

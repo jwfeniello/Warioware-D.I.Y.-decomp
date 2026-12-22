@@ -1,4 +1,5 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gNoCallback, gCenterSteps[];
 extern SceneCallback gCenterStepLeaveCrateOwnerOffline;
@@ -8,8 +9,7 @@ extern int gCenterCrateOwner;
 extern u8 *gCenterCrateHeaders;
 int StopStepAndLock(CenterScene *),
     ShowPendingWifiError(CenterScene *, SceneCallback offline, SceneCallback retry);
-void StartCenterFadeOut(CenterScene *, SceneCallback done, int fast, int top, int bottom),
-    SetCenterStep(CenterScene *, int, SceneCallback);
+void StartCenterFadeOut(CenterScene *, SceneCallback done, int fast, int top, int bottom);
 void MI_CpuCopy8(void *, void *, int), DoNothing_02027bb4(),
     SlideToPage(CenterScene *, int button, SceneCallback page, int first);
 }

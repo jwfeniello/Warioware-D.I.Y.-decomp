@@ -1,6 +1,6 @@
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/itcm.h"
 
-extern "C" void QueueCanvasToVram(CanvasSurface *, int target, int);
 
 // volatile: the original reads and writes the layers one after the other
 #define SUB_LAYERS (*(volatile unsigned *)&gScreens[SCREEN_SUB].layers)

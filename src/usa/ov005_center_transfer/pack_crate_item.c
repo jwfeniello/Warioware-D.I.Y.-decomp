@@ -1,9 +1,9 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
 void SetCreationHeaderChecksum();
 void SetCreationBodyChecksum();
 void PackCreation();
 extern SceneCallback gCenterSteps2[];
-extern int gCenterCrateKind;
 int GetSendBuffer();
 int GetSendBody();
 

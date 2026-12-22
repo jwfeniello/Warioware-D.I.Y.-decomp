@@ -2,15 +2,19 @@
 typedef unsigned char u8;
 typedef int s32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_menu_ui.h"
 /* The edited game, read from data_021cad24 + 0xB2C as the retail
  * relocation does (the same word as CurrentGame, 021cb850). */
 #define EDITED_GAME (*(u8 **)((u8 *)&gSaveManagerHigh + 0xb2c))
 extern "C" {
-extern int gSaveManagerHigh, gMessageBank;
+extern int gSaveManagerHigh;
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];   /* the editor's member callbacks */
-void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int), StartMotionDelay(EditorPanel *, int),
-    ShowBarTextThenDefault(MicrogameEditor *, int), MoveDisplayObjectToObject(EditorControl *, void *, int, int),
-    SetEntryAnimation(EditorControl *, int, int), CopyRuleEntries(u8 *, u8 *, int),
+void ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int),
+    StartMotionDelay(EditorPanel *, int),
+    MoveDisplayObjectToObject(EditorControl *, void *, int, int),
+    CopyRuleEntries(u8 *, u8 *, int),
     PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
 int GetMessageString(void *, int);
 }

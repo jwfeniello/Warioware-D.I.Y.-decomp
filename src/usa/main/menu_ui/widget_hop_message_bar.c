@@ -1,7 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void PushShownMotionKeyframe();
-void PlaceDisplayObject();
 void ShowMessageBarText();
 
 /* Puts a widget at (30, 192) and gives it a three-keyframe motion: 88 pixels

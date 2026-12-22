@@ -2,8 +2,8 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
 
-extern s32 gEditLock; /* edit lock, MUSIC_EDIT_* */
 extern MusicSong *gMusicSong;
 
 /* Returns 1 if the edit lock is MUSIC_EDIT_UNLOCKED, 0 if it is

@@ -1,6 +1,7 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_display.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
@@ -9,8 +10,7 @@ extern int gGraphicsSelectorObject;                  /* object of the animation 
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
 int GetObjectFrameTileCount(u8 *, int);
-void PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
-    StartDisplayFade(void *, int, int, int, int);
+void PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord);
 }
 
 #define CALLBACK_OPEN_SOURCE_SELECTOR 79 /* OpenAnimationSourceSelectorAndRefresh */

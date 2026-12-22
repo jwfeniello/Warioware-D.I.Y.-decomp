@@ -1,4 +1,6 @@
 #include "wwdiy/menu_ui.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -10,8 +12,6 @@ typedef int s32;
 
 extern "C" void TickDisplayContainer(TutorialBalloon *);
 extern "C" void DrawBalloonAtWidth(TutorialBalloon *, int, int);
-extern "C" int WasTouchPressed(void *);
-extern "C" void PlaySoundEffect(void *, int);
 extern "C" void SetControlVisibility(void *, int);
 extern "C" int IsBalloonMoving(TutorialBalloon *);
 extern "C" int GetBalloonLeft(TutorialBalloon *);
@@ -26,7 +26,6 @@ extern "C" int MeasureTextLine(void *, int, s8 *, int);
 extern "C" void ShowBalloonMessage(TutorialBalloon *, int);
 extern "C" void UploadSpriteFrame(TutorialBalloon *, int, int);
 extern "C" u8 gTouchInput[];
-extern "C" u8 gKeyInput[];
 /* The talking blip of each speaker. */
 extern "C" s16 UpdateTutorialBalloon_data_020b80f0[];
 

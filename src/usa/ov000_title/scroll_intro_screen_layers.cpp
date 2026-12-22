@@ -1,8 +1,8 @@
 #include "wwdiy/title_screen.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
 void CopyTilemapRectangle(BgLayer *, int, int, int, int, TitleTilemap *, int, int);
-void FillTilemapRange(BgLayer *, int);
 }
 
 /* The tilemap the opening scrolls through BG1 of both screens. */

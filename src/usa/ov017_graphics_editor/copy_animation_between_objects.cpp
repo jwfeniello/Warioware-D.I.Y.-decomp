@@ -1,20 +1,15 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
-extern int gGraphicsSelectorObject;                  /* object of the animation selector */
 /* The object screen's callback table and the empty callback. */
 extern MemberCallbackRecord target_02205524[], gNoCallback;
-int GetObjectSize(u8 *, int), CountObjectArts(u8 *, int);
-void DeleteObjectAnimation(u8 *, int, int),
-    /* (game, source object, destination object, source animation,
-     *  destination animation, 1, x offset, y offset) */
-    CopyObjectAnimation(u8 *, int, int, int, int, int, int, int),
-    PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
-    StartDisplayFade(void *, int, int, int, int);
+void PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord);
 }
 
 #define CALLBACK_AFTER_COPY 49 /* FinishArtCopy */

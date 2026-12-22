@@ -1,7 +1,7 @@
 #include "wwdiy/center.h"
+#include "wwdiy/decls/main_data.h"
 extern SceneCallback gCenterSteps[];
 extern SceneCallback gCenterStepReturnToCrateChoice_2;
-extern int gCenterCrateOwner;
 
 /* After an open crate was left, once the save manager is idle: back to the
  * choice between own and friends' crates, or to the list of friends. It

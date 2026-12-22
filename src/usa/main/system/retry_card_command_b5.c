@@ -1,10 +1,9 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 typedef unsigned int u32;
 typedef int s32;
 
 extern s32 SendCardCommandB5();
-extern s32 WaitCardReady();
-s32 CloseCardRead();
 
 #define CARD_ERROR_GAVE_UP 5
 

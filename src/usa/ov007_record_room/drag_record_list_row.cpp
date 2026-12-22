@@ -4,6 +4,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_graphics.h"
 
 struct Touch { u16 x, y; };
 /* The y fields of gRecordListLayout, from the symbol data_ov007_021e5f04
@@ -15,7 +16,6 @@ Touch *GetTouchPosition(u8 *tbl);
 extern u8 gTouchInput[];
 extern RecordLayout gRecordListLayout[];
 extern LayoutY target_021e5f04[];
-void SetControlVisibility(void *obj, s32 on);
 }
 
 /* Called every frame while a list row is dragged: moves the drag label with

@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_util.h"
+#include "wwdiy/decls/ov030_network.h"
 
-void DWCUtilApSearch_DisableButtons(void);
 void scenesetsearch_endScene2(void);
 void target_02238e50(void); /* scenesetsearch_procError1, below */
 void scenesetselectap_procInit1(void);

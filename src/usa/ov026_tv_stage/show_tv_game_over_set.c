@@ -1,8 +1,7 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern void LoadCharacterGraphicsMemory();
 extern void CopyWholeTilemap();
-extern void SetControlVisibility();
 
 /* Hides the sprites of the set (the score's digits twice, as the original
  * does; the dials and the message stay as they are) and shows the "Gameover"

@@ -1,7 +1,7 @@
 #include "wwdiy/mona_stage.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundIfEnabled();
-void SetControlVisibility();
 void MonaStage_SlideBannerIn();
 
 /* Hook onGameOver: slides the "GAME OVER" banner in over the dark

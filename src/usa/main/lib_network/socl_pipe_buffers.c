@@ -6,11 +6,11 @@
 #define CallSOCLi_GetCtrlPipe target_020785b0
 #define CallSOCLi_GetSizeCommandPipe target_02078918
 #define CallSOCLi_RoundUp4 target_0207a4d8
+#include "wwdiy/decls/main_lib_network.h"
 
 extern int SOCLi_SendCommandPacket();
 extern int SOCL_ReadFrom();
 extern int SOCL_WriteTo();
-extern int CPS_SocConsume();
 extern int OS_CreateThread();
 extern int OS_WakeupThreadDirect();
 extern int OS_InitMessageQueue();

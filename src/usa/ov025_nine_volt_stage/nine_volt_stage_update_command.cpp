@@ -1,7 +1,7 @@
 #include "wwdiy/nine_volt_stage.h"
+#include "wwdiy/decls/main_graphics.h"
 
-extern "C" void LoadCharacterGraphicsMemory(int target, const void *chars, int, int),
-    CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
+extern "C" void CopyWholeTilemap(BgLayer *layer, int, BgLayer *tilemap);
 
 /* updateCommand (slot 51): the zoom into the "?" block, a picture per tick
  * on both screens; the microgame shows through the growing hole. The street

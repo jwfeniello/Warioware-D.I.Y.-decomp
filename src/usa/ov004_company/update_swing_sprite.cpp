@@ -2,10 +2,10 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 #include "wwdiy/company.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 
-extern "C" s16 FX_SinCosTable_[];
-extern "C" s32 _s32_div_f(s32 a, s32 b);
-extern "C" void UpdateSpriteImageMatrix(void *p);
 extern "C" void TickDisplayObject(void *p, s32 arg);
 
 /* The swing's rotation, a halfword of the sprite image. */

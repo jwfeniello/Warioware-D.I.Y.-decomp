@@ -1,7 +1,7 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_graphics.h"
 
 extern int gScreens;
-void SetControlVisibility(void *, int);
 
 /* gScreens' main BG3 scroll x (DisplaySettings.main.scroll[3][0]). */
 #define MAIN_BG3_SCROLL_X (*(int *)((u8 *)&gScreens + 0xCC))

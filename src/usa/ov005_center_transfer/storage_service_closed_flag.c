@@ -1,4 +1,5 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_system.h"
 
 /* The entries of gCenterSteps used here, with the routine's address. */
 #define kStartStoreFiles gCenterSteps[379]  /* 021eaae8 */
@@ -12,7 +13,6 @@ extern int str_closed;                /* "closed" */
 extern CenterWork *gCenterWork;
 int GetTransferHolder();         /* the Wi-Fi worker */
 int Transfer_RequestOperationBEnabled();
-int Transfer_GetFileCount();                /* files that fit the last question */
 int Transfer_RequestOperationCEnabled();
 
 /* Steps of the NinSoft Store's download. */

@@ -1,7 +1,7 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 int ReadCardNandId(unsigned *, unsigned);
-int CloseCardRead();
 }
 
 #define CARD_TIMEOUT 20

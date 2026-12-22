@@ -1,19 +1,16 @@
 #include "generated/member_callback.h"
 typedef unsigned char u8;
 #include "wwdiy/graphics_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* the current game: GraphicsAppState.game of 021cad24 */
 extern u8 gMainBg1[]; /* the tilemap the cost summary is drawn into */
-extern int gGraphicsMenuObject;  /* object chosen on the object screen */
-extern int gGraphicsSelectorObject;  /* object shown in the animation selector */
 extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
-int GetFreeObjectTileCount(u8 *), CountArtBlocks(u8 *, int, int),
-    GetObjectSize(u8 *, int);
-void PlaySoundEffect(GraphicsSound *, int), CopyTilemap(u8 *, int, int, GraphicsImageC *),
-    DrawNumberAlt(u8 *, int, int, int, int, int), DrawNumber(u8 *, int, int, int, int, int),
-    DeleteObjectAnimation(u8 *, int, int),
-    PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
+void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
     SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),

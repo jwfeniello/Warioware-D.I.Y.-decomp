@@ -1,11 +1,10 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 gSaveManagerHigh[];
 extern SceneCallback gMakerCallbacks[];
-void SetMotionReverse(void *control, int active);
-void StartMotionDelay(void *control, int animation);
-void ShowButtonStateAndPlaySound(void *scene, void *button, int, int, int);
 }
 
 /* The length picker's cancel button (lengthWidgets[LENGTH_BUTTON_CANCEL]):

@@ -1,4 +1,7 @@
 #include "wwdiy/center_calls.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/main_wireless.h"
 
 /* Where the Big Names' picture texts go in OBJ VRAM, and the bytes of one
  * (20 tiles). */
@@ -6,12 +9,8 @@
 #define BIG_NAME_TILE_BYTES 0x280
 
 extern CenterWork *gCenterWork;
-extern MpMgr *gMpMgr;
-void CopyToVram(int target, void *pixels, int offset, int size);
-void ResetMpHandle(void *handle);
 void ReleaseChannelSlotByPointer(MpSRMgr *channel, void *handle);
 void CloseChannelSlotsForOwner(MpSRMgr *channel, void *handle);
-MpSRMgr *GetMpSRMgr(MpMgr *manager);
 void StopListeningForCommand(CenterLink *link);
 void *GetBigNameTiles(CenterScene *scene, int index);
 int GetStoreThemeNumber(CenterScene *scene, int index);

@@ -1,9 +1,9 @@
 typedef unsigned int u32;
 typedef int s32;
 #include "wwdiy/record_dj.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
-void PlaySoundEffect(void *, s32);
-void ShowButtonStateAndPlaySound(void *, void *, u8, s32, s32);
 
 /* Press handler of the loop button: on, the current pattern plays again
  * and again (nextPattern = pattern); off, the next pattern follows again

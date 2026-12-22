@@ -1,7 +1,8 @@
 #include "wwdiy/system.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_lib_c_runtime.h"
 extern "C" {
-extern char gVectorLengthErrorText[];     /* the vector length error message */
-void printf(const char *), abort();
+void abort();
 }
 
 /* The capacity a pointer vector grows to when it needs `extra` more

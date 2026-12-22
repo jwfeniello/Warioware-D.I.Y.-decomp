@@ -3,22 +3,18 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov019_microgame_editor.h"
 
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[];
 extern u8 gPalettes[];  /* a tile layer, probably main screen */
 /* Menu/GTC background files (see LoadEditorTabBackground). */
 extern s32 gMicrogameEditorFolder;
-extern s32 str_GTCEB1_NCLR;
-extern s32 str_GTCEO1_NCLR;
 /* IsWinConditionGroupUsed(game, group): the win-condition group is used. */
 s32 IsWinConditionGroupUsed(s32 game, s32 group);
-u32 JumpObjectMotionToEnd(EditorControl *);
 void SetRomDirectory(s32 *);
-void LoadPaletteFileForTarget(u8 *layer, s32, s32 *file, s32);
-void SetControlVisibility(EditorControl *, s32);
-void SetMotionReverse(EditorControl *, s32);
-void PlaceDisplayObject(EditorControl *, s16 x, s16 y);
 void DrawWinConditionGroupList(MicrogameEditor *);
 void LoadWinConditionsCornerIcon(MicrogameEditor *);
 void LoadWinGroupCornerIcon(MicrogameEditor *);

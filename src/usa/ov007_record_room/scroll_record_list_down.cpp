@@ -1,9 +1,9 @@
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 extern "C" {
 extern SceneCallback gRecordPlayerCallbacks[];
-void PlaySoundEffect(void *, int);
-void ShowButtonStateAndPlaySound(void *, void *, int, int, int);
 }
 
 /* Press handler of the list's down arrow: scrolls the list one row down,

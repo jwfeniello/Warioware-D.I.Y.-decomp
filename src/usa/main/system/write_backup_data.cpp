@@ -8,10 +8,7 @@ extern "C" s32 WriteCardData(...);
 extern "C" s32 RetryDeviceTransfer(...);
 extern "C" s32 RetryCardOperation(...);
 extern "C" void AcquireDeviceLock(...);
-extern "C" void OS_UnlockCard(...);
-extern "C" void OS_LockMutex(...);
-extern "C" void OS_UnlockMutex(...);
-extern "C" void MIi_CpuCopy32(...);
+#include "wwdiy/decls/main_lib_nitro.h"
 
 /* gCardSectorBuffer (data_0219f120), one 2 KB page. Calls that take it as
  * their first argument are written as member calls, which link under

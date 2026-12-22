@@ -1,7 +1,7 @@
 #include "wwdiy/scene_manager.h"
+#include "wwdiy/decls/main_game_systems.h"
+#include "wwdiy/decls/main_system.h"
 
-void ConstructTask();
-void ConstructSceneObjectBase();
 extern int ConstructBootScene_data_020c0d54;                /* the vtables of CBoot's base class */
 extern int gBootSceneVtable;                /* CBoot's vtable */
 extern int vtable_CBoot;                /* ... for its Task */

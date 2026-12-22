@@ -3,21 +3,16 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
+#include "wwdiy/decls/ov018_music_editor.h"
 
 extern "C" {
-extern u8 gMessageBank[];
-extern s32 gMusicEditTrack;
 extern MusicCallback gNoteEditorCallbacks[]; /* member-function table */
-s32 GetMessageString(void *p, int id);
 void ShowTimedBarText(void *self, int v, int z);
-void PlaySoundEffect(void *p, int v);
 void ShowButtonStateAndPlaySound(void *self, int a, int b, int c, int d);
-void ClearMotion(void *p);
-void PushShownMotionKeyframe(void *p, int a, int b, int c, int d, int e);
-void UpdateTrackSelectorSprite(void *self);
-void SetEntryAnimation(void *p, int a, int b);
-void SetSpriteAnimationIndex(void *p, s16 v);
-void SetControlVisibility(void *p, int on);
 }
 
 /* motionFlags as bits: bit 0 is read as a bitfield, as in the matched

@@ -1,11 +1,7 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 extern "C" {
-int IsObjectSlotUsed(u8 *game, int object);
-int GetObjectSize(u8 *game, int object);  // art size n
-// Pixel (x, y) of 4-bit tiles laid out `widthTiles` tiles to a row.
-int GetTiledPixel4bpp(u8 *tiles, int x, int y, int widthTiles);
-u8 *GetObjectFrameTiles_02031498(u8 *game, int object, int art, int frame);
 void SetCanvasPixel(CanvasSurface *canvas, int x, int y, int color);
 }
 

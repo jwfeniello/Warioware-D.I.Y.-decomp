@@ -1,12 +1,11 @@
 #include "wwdiy/tv_stage.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_system.h"
 
 extern "C" {
 void QueueObjCharFile(OamSystem *system, int target, const char *file, int offset, int compressed);
 void SetRomDirectory(char *folder);
-void LoadPaletteFile(PaletteBuffer *palette, char *file, int);
-int GetPaletteIndexForTarget(int target);
 void SetUpTvSprites(TvStage *stage);
-void AddDisplayChild(PlayList *list, StageSprite *sprite);
 }
 
 /* prepareSession (slot 46): the set before the first round: the style's

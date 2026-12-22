@@ -4,6 +4,8 @@ typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/record_player.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/main_system.h"
 
 /* A widget with MoveDisplayObjectTo (0x0200f084) as a member
  * function, called that way as the retail code does; the build links the
@@ -14,11 +16,7 @@ struct Object_0200f084 {
 };
 #define BANK_WIDGET(player, i) ((Object_0200f084 *)&(player)->banks[i])
 
-extern "C" s16 GetDisplayObjectX(RecordSprite *);
-extern "C" s16 GetDisplayObjectY(RecordSprite *);
-extern "C" u16 *GetTouchPosition(void *);
 extern "C" u8 gTouchInput[];
-extern "C" void PlaySoundEffect(void *, s32);
 extern "C" s16 *gRecordBankX[];
 
 /* Called every frame while a bank disc is dragged: moves the disc with the

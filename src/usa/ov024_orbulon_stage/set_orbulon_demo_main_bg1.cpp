@@ -1,6 +1,6 @@
 #include "wwdiy/orbulon_stage.h"
+#include "wwdiy/decls/itcm.h"
 
-extern "C" void QueueCanvasToVram(CanvasSurface *, int target, int);
 
 // Shows a picture of the broadcast (enum OrbulonDemoScreen) on main BG1, or
 // hides the layer for a negative number.

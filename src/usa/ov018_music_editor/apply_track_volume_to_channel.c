@@ -1,8 +1,8 @@
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-s32 NNS_SndPlayerSetVolume();
 extern u8 target_021fb128[]; /* volume for each volume index */
 extern s32 gMusicEditPatternIndex;
 extern MusicSong *gMusicEditSong;

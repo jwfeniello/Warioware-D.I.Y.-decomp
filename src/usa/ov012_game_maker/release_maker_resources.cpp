@@ -1,9 +1,9 @@
 typedef int s32;
 #include "wwdiy/microgame_maker.h"
+#include "wwdiy/decls/itcm.h"
+#include "wwdiy/decls/main_system.h"
 
 extern s32 gMessageBank;
-extern "C" void ReleaseImageBuffer(CanvasSurface *);
-extern "C" void FreeHeapLocked(void *);
 extern "C" void ReleaseTilemapCells(MakerTilemap *);
 extern "C" void FreeMessageBank(s32 *, s32);
 extern "C" void DestroySceneWidgetResources(void);

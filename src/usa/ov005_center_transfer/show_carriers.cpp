@@ -1,4 +1,6 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_graphics.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 // NOTE: `firstUsed` is only assigned in case 8 and is otherwise read uninitialized.
 // This reproduces retail byte-for-byte (the register CodeWarrior allocates for it
 // holds a leftover value on the other paths).
@@ -14,10 +16,7 @@ struct Flags {
 };
 extern "C" {
 extern const Pair target_022038e0[];   /* [24]: {-1, -1} */
-void SetControlVisibility(void *, int), SetSpriteAnimationIndex(void *, int),
-    UpdateSpriteImageMatrix(void *), JumpObjectMotionToStart(void *), SetMotionReverse(void *, int),
-    PlayCenterSoundLater(u8 *scene, int sound, int delay, int needsWindow);
-int IsInStore(u8 *);
+void PlayCenterSoundLater(u8 *scene, int sound, int delay, int needsWindow);
 }
 /* CenterScene offsets; the scene comes in as bytes. */
 #define CARRIERS 0x26610

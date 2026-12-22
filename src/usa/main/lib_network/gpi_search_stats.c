@@ -1,5 +1,6 @@
 /* GameSpy: searches of GP, its error text, and parts of gstats. */
 #include "wwdiy/gamespy.h"
+#include "wwdiy/decls/main_lib_network.h"
 
 /* Variables of gbucket.c; bint and bfloat return the addresses of two of them,
  * which have symbols of their own. */
@@ -9,9 +10,7 @@ extern int gBucketFloatValue[];
 extern GSStatsSocketData gStatsSocketData;
 extern GSStatsState gStatsState;
 
-void nonport_closesocket(int socket);
 void nonport_shutdown(int socket, int how);
-void gsifree(void *memory);
 char *strzcpy(char *destination, const char *source, int size);
 void ClosePendingCallbacks(void);
 int gpiStartProfileSearch(GPIConnection **connection, GPIOperation *operation);

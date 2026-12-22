@@ -1,10 +1,10 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/ov005_center_transfer.h"
 extern "C" {
 extern SceneCallback gCenterSteps[];
-extern int gCenterFriendRow, gCenterFriendPage;
 extern CenterWork *gCenterWork;
-void SetFooterButton(CenterScene *, int button, int shown, int atOnce),
-    JumpObjectMotionToMiddle(MenuSprite *);
+void JumpObjectMotionToMiddle(MenuSprite *);
 }
 
 /* &scene->footerButtons[button]; the plain form adds the offset in two steps

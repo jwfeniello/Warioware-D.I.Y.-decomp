@@ -1,10 +1,10 @@
 #include "wwdiy/title_screen.h"
+#include "wwdiy/decls/main_display.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 
 extern SceneCallback gNoCallback;
-void StartDisplayFade(void *, s32, s32, s32, u8);
 void SetUpTitleScene(void *);
 void ShowTitle(void *);
 

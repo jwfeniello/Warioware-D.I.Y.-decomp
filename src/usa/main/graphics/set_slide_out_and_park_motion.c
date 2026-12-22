@@ -1,8 +1,7 @@
 #include "wwdiy/display.h"
 #include "wwdiy/widget.h"
+#include "wwdiy/decls/main_graphics.h"
 
-void PushMotionKeyframe();                 /* (motion, time, animation, x, y, curve, flags) */
-void ClearMotion();
 
 #define PARKED_Y 1000                      /* far below the screen */
 

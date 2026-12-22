@@ -2,11 +2,11 @@ typedef unsigned int u32;
 typedef int s32;
 typedef unsigned char u8;
 #include "wwdiy/music_editor.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
 /* Input state: keys at +8 are read only while the byte at +0x78 is set. */
-extern u8 gKeyInput[];
 extern MusicCallback gNoteEditorCallbacks[]; /* member-function table */
-extern void ShowButtonStateAndPlaySound(), ShowTimedButtonHint();
 
 /* DS key bits. */
 #define KEY_A 0x1

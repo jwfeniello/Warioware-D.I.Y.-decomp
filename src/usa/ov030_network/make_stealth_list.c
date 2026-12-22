@@ -1,6 +1,6 @@
 #include "wwdiy/dwc_core.h"
+#include "wwdiy/decls/main_lib_nitro.h"
 
-void MI_CpuCopy8();
 extern u8 str_Wayport2FREESPOTNINTENDOWFC[];
 extern u8 str_NINTENDOWFC[];
 extern u8 str_NWCUSBAP_0224f1c0[];

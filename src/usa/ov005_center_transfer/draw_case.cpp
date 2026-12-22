@@ -1,11 +1,11 @@
 #include "wwdiy/center_exchange.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_graphics.h"
 typedef unsigned char u8;
 extern "C" {
-extern u8 *gCenterCrateHeaders;
-extern u8 gSaveWorkBuffer[];
 extern SceneCallback gNoCallback;
 u8 *GetStoreGameHeader(CenterScene *, int item);    /* the header of a game in the store's list */
-void SetControlVisibility(CreationCase *, int), DrawCreationCase(CreationCase *, int kind, u8 *header, int dateSource, int flag),
+void DrawCreationCase(CreationCase *, int kind, u8 *header, int dateSource, int flag),
     SlideCaseIn(CreationCase *);
 }
 

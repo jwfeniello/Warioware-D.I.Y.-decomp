@@ -3,16 +3,17 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned u32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/decls/main_display.h"
+#include "wwdiy/decls/main_graphics.h"
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* CurrentGame: the game being edited */
 extern MemberCallbackRecord gMicrogameEditorCallbacks[];  /* the editor's member callbacks */
-void RestartSpriteImageAnimation(u8 *), SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object),
-    SetMotionOffset(u8 *, short, short), SetControlVisibility(void *, int);
+void RestartSpriteImageAnimation(u8 *),
+    SetDisplaySpriteStartArt(EditorSprite *, u8 *game, int object);
 int IsObjectInFrontOf(u8 *, int, int), ClampRuleValue(int, int, int),
     ReadRuleBits(const void *bits, int start, int width);
 }
 extern "C" {
-void SetEntryAnimation(EditorControl *, int, int);
 int GetObjectSize(u8 *game, int object);
 }
 

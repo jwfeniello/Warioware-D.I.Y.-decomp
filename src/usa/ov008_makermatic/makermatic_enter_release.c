@@ -1,13 +1,11 @@
 #include "wwdiy/makermatic.h"
+#include "wwdiy/decls/main_data.h"
+#include "wwdiy/decls/main_game_systems.h"
 
-void ClearCreationHeader(void *buffer);
 void StartSceneBase(void);
 void SetUpMakerMaticScreen(MakerMatic *scene);
 void ReleaseSceneResources_021dfc30(MakerMatic *scene);
 
-/* gSaveManager.workBuffers[0] (wwdiy/save.h), where the shop hands back an
- * imported creation. */
-extern unsigned char gSaveWorkBuffer[];
 
 /* Releases the screen's resources (the scene's release entry). */
 void CallReleaseSceneResources_021dfc30(MakerMatic *scene) {
