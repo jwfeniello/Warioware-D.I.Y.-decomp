@@ -60,6 +60,16 @@ void WriteCanvasToEditTarget(GraphicsEditor *);
 /* The blank colour of the canvas, entry 17 of both BG palettes. */
 #define BLANK_PALETTE_ENTRY 17
 
+#pragma always_inline on
+static inline s32 IsComicPanelEdited(void) {
+    s32 isComic = 1;
+    if (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL && gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART) {
+        isComic = 0;
+    }
+    return isComic;
+}
+static inline s32 GetLargePieceOffset(s32 large) { return large ? 2 : 0; }
+
 /* Press handler of the piece edit button: starts "Palette Edit Mode" (a 16 x
  * 16 pattern of the colour buttons) or, with the stamp tool, "Stamp Edit
  * Mode" (a 64 x 64 stamp of the player's own), messages 0xF0031 and 0xF0032.
@@ -71,16 +81,12 @@ void WriteCanvasToEditTarget(GraphicsEditor *);
  * button gives way to the sprite toolCursors[4], which slides to the tool
  * panel, and other music plays. */
 void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button) {
-    s16 toY;
-    s32 toX;
     s16 tool;
     s32 isComic;
     s32 ownPages;
     s32 sound;
-    s32 isComicPattern;
-    s32 largeOffset;
     s32 color;
-    u32 rows;
+    s32 rows;
     u32 zoomMin;
     u8 large;
 
@@ -94,20 +100,17 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     FinishGraphicsToolStep_021f4ea4(editor);
     editor->toolStep = 0;
     if (editor->subEditLarge == 0) {
-        isComicPattern = 1;
         editor->savedOptionPage = editor->optionPage;
         editor->patternsChanged = 1;
-        if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
-            isComicPattern = 0;
-        }
+        isComic = IsComicPanelEdited();
         rows = editor->images2524[0].heightTiles;
-        if (isComicPattern != 0) {
+        if (isComic) {
             ownPages = 1;
         } else {
             ownPages = 2;
         }
         /* the own patterns are the last pages: one in a comic, else two */
-        editor->subEditItem = ((gGraphicsColorPage - (((s32) (rows + (rows >> 0x1F)) >> 1) - ownPages)) * COLORS_PER_PAGE) + gGraphicsEditColor;
+        editor->subEditItem = ((gGraphicsColorPage - (rows / 2 - ownPages)) * COLORS_PER_PAGE) + gGraphicsEditColor;
     } else {
         editor->savedStampPage = editor->stampPage;
         editor->stampsChanged = 1;
@@ -149,15 +152,15 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     }
     SelectRadioButton(&editor->toolGroup, tool);
     ApplyGraphicsEditorToolMode(editor);
-    toX = EnterGraphicsZoomedEditMode_data_02200628.x;
-    toY = EnterGraphicsZoomedEditMode_data_02200628.y;
-    if (editor->subEditLarge != 0) {
-        largeOffset = 2;
-    } else {
-        largeOffset = 0;
+    {
+        WidgetLayout *from = &EnterGraphicsZoomedEditMode_data_022042c4;
+        WidgetLayout *to = &EnterGraphicsZoomedEditMode_data_02200628;
+        u32 animation = 1 + from->animation + GetLargePieceOffset(editor->subEditLarge);
+        s16 x = from->x;
+        s16 toY = to->y;
+        /* from the button on the bottom screen (192 lines lower) to the top one */
+        StartWidgetMotionPath(&editor->toolCursors[4], animation, x, 192 + from->y, to->x, toY);
     }
-    /* from the button on the bottom screen (192 lines lower) to the top one */
-    StartWidgetMotionPath(&editor->toolCursors[4], (s16) (EnterGraphicsZoomedEditMode_data_022042c4.animation + 1 + largeOffset), EnterGraphicsZoomedEditMode_data_022042c4.x, (s16) (EnterGraphicsZoomedEditMode_data_022042c4.y + 0xC0), toX, toY);
     SetControlVisibility(button, 0);
     FLAGS20(button) |= 0x80;
     if (editor->subEditLarge != 0) {
@@ -185,18 +188,13 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
             PlayMusicOnce(gSound, 0x14C);
         }
     }
-    isComic = 1;
-    if ((gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL) && (gGraphicsEditTarget != GRAPHICS_EDIT_COMIC_PANEL_PART)) {
-        isComic = 0;
-    }
+    isComic = IsComicPanelEdited();
     if ((isComic != 0) && (editor->subEditLarge == 0)) {
-        color = 2;
-        do {
-            SetControlVisibility((void *) ((color * sizeof(GraphicsButton)) + (s32) editor->colorButtons), 0);
-            color += 1;
-        } while (color < COLORS_PER_PAGE);
+        for (color = 2; color < COLORS_PER_PAGE; color++) {
+            SetControlVisibility(&editor->colorButtons[color], 0);
+        }
     }
-    /* stored as signed: 0xFFF8, the blank colour of a piece */
-    *(s16 *) &gPalettes[PALETTE_MAIN_BG].colors[BLANK_PALETTE_ENTRY] = 0xFFF8;
-    *(s16 *) &gPalettes[PALETTE_SUB_BG].colors[BLANK_PALETTE_ENTRY] = 0xFFF8;
+    /* the blank colour of a piece */
+    gPalettes[PALETTE_MAIN_BG].colors[BLANK_PALETTE_ENTRY] = 0xFFF8;
+    gPalettes[PALETTE_SUB_BG].colors[BLANK_PALETTE_ENTRY] = 0xFFF8;
 }

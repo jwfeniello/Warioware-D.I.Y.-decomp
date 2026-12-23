@@ -495,7 +495,7 @@ extern unsigned char gAshleyMainCells[], gAshleyMainAnimations[], gAshleySubCell
     gAshleyBoutiqueCurtainTiles[];
 extern short gAshleyDigitX[], gAshleyDigitY[];
 extern int gAshleyStarX[], gAshleyStarY[], gAshleyStarSpeed[];
-extern AshleyPlace gAshleyMaskPlaces[], gAshleyOldMaskPlaces[];
+extern const AshleyPlace gAshleyMaskPlaces[], gAshleyOldMaskPlaces[];
 #ifndef STAGE_OWN_PROTOTYPES
 /* Helpers of ov023. The first five find the step of `steps` that `ticks`
  * falls in and show its pictures (loading them only when they change):

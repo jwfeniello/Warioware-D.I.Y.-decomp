@@ -9,9 +9,12 @@ extern u8 gSaveWorkBuffer[];  /* the other game (gMakerImportSource) */
 extern u8 gSaveWorkBufferTitle[];  /* its title: gSaveWorkBuffer + MAKER_TITLE_TEXT */
 extern u8 gMessageBank[];
 extern Callback gMakerCallbacks[], gNoCallback;
-void FillTilemapRange(BgLayer *, int tile), SetControlVisibility(void *, int visible),
-    InitTextStringBuffer(MessageText *), SetMessageArg(MessageText *, int marker, u8 *text),
-    ExpandTextMarkers(MessageText *, u8 *message), FreeTextStringBuffer(MessageText *),
+/* The first three are declared with an int result, which nothing uses: with
+ * void the compiler stores the last callback twice. */
+int FillTilemapRange(BgLayer *, int tile), InitTextStringBuffer(MessageText *),
+    ExpandTextMarkers(MessageText *, u8 *message);
+void SetControlVisibility(void *, int visible), SetMessageArg(MessageText *, int marker, u8 *text),
+    FreeTextStringBuffer(MessageText *),
     /* (scene, frame, text, first text tile, background, opening and closing
      * sounds, padding) */
     SizePromptToText(MicrogameMaker *, MakerTilemap *, u8 *, int, int, int, short, int),
@@ -48,14 +51,11 @@ extern "C" void AskImportMakerBackground(MicrogameMaker *scene) {
     ExpandTextMarkers(&text, GetMessageString(gMessageBank, MAKER_MSG_IMPORT_BACKGROUND));
     SizePromptToText(scene, &scene->promptTiles, text.text, PROMPT_TEXT_TILE, 1,
                      MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, 20);
-    Callback onFirst;
-    Callback onSecond;
+    Callback onFirst, onSecond;
     onSecond = gMakerCallbacks[MAKER_CB_IMPORT_TO_SOURCE_B];
     onSecond.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
-    /* Member by member, unlike onSecond: so does the retail code. */
-    onFirst.encodedThisAdjustment =
-        gMakerCallbacks[MAKER_CB_IMPORT_BACKGROUND].encodedThisAdjustment - SCENE_CALLBACK_ADJUST;
-    onFirst.functionAddress = gMakerCallbacks[MAKER_CB_IMPORT_BACKGROUND].functionAddress;
+    onFirst = gMakerCallbacks[MAKER_CB_IMPORT_BACKGROUND];
+    onFirst.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
     ShowPromptChoice2(scene, 0, onFirst, onSecond, gNoCallback, gNoCallback, gNoCallback);
     SetHelpText(MAKER_HELP_BAR(scene), GetMessageString(gMessageBank, MSG_HELP_IMPORT_BACKGROUND));
     FreeTextStringBuffer(&text);

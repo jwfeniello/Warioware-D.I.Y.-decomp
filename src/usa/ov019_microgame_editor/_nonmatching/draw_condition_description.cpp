@@ -4,6 +4,7 @@ typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/save_access.h"
 
 /* A text string buffer (InitTextStringBuffer): text is the built string. */
 struct TextArgs {
@@ -35,7 +36,6 @@ extern "C" void ShowDescriptionBalloon(void *self, s32 x, s32 y, s32 kind);
 
 extern "C" u8 gMessageBank[];
 extern "C" u8 gSaveManagerHigh[];
-extern "C" void *gSaveWriteRecord;
 extern "C" u8 DrawConditionDescription_data_0220f364[];  /* "%d-%d" */
 extern "C" u8 DrawConditionDescription_data_0220f36c[];  /* "%s" */
 extern "C" u8 target_021a0a50[];
@@ -43,6 +43,18 @@ extern "C" u8 target_021a0a50[];
 /* The game being edited and the object picked in it. */
 #define EDITED_GAME (*(void **)(gSaveManagerHigh + 0xb2c))
 #define EDITED_OBJECT(scene) (*(u32 *)((u8 *)(scene) + 0x2b768))
+
+/* `width` bits at `bit` of the condition, at most `most`. */
+#define FIELD(bit, width, most) ClampRuleValue(ReadRuleBits(condition, bit, width), 0, most)
+#define TIME_FIELD(bit) ReadSignedRuleBits(condition, bit, 8)
+#define SIGNED_FIELD(bit) ((s16)ReadSignedRuleBits(condition, bit, 10))
+#define MSG(id) GetMessageString(gMessageBank, id)
+/* Argument {i} of the text. */
+#define SET_ARG(i, v) SetMessageArg(&args, i, v)
+/* The width of the text up to its marker `n`, where the argument goes. */
+#define WIDTH(buf, src, n) \
+    (CopyTextUntilMarker(buf, src, n), ExpandTextMarkers(&args, buf), \
+     MeasureTextLine(target_021a0a50, 0, args.text, 0))
 
 /* ---- The saved bit fields of a condition (8 bytes), by kind -----------
  * The kind is bits 0-3 (RULE_KIND_BIT), the lesson state bits 52-53
@@ -91,201 +103,218 @@ extern "C" u8 target_021a0a50[];
 extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, void *canvas,
                                            void *icons, s32 x, s32 y, u8 color, void *ending, void *subject)
 {
+    u8 startTime[0x80];
+    u8 endTime[0x80];
     TextArgs args;
     u8 areaText[0x40];
-    u8 endTime[0x80];
-    u8 startTime[0x80];
     u8 *text;
     u8 *gap;
     u8 *iconGap;
-    s32 custom;
-    s32 value;
 
     MemClear(startTime, 0x80);
     MemClear(endTime, 0x80);
-    gap = GetMessageString(gMessageBank, 0x1401a8);  /* spaces */
-    iconGap = GetMessageString(gMessageBank, 0x1401a9);  /* room for a map */
+    gap = MSG(0x1401a8);      /* spaces */
+    iconGap = MSG(0x1401a9);  /* room for a map */
     InitTextStringBuffer(&args);
-    SetMessageArg(&args, 0, ending);
-    SetMessageArg(&args, 1, subject);
+    SET_ARG(0, ending);
+    SET_ARG(1, subject);
     text = GetRuleDescriptionMessage(scene, condition, color);
-    custom = ClampRuleValue(ReadRuleBits(condition, RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH), 0, 2) == RULE_LOCK_DISABLED;
-    if (custom) {
-        text = GetMessageString(gMessageBank, color + 0x1401ab);
-    }
+    int custom = FIELD(RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH, 2) == RULE_LOCK_DISABLED;
+    if (custom)
+        text = MSG(color + 0x1401ab);
 
-    switch (ClampRuleValue(ReadRuleBits(condition, RULE_KIND_BIT, 4), 0, 7)) {
+    switch (FIELD(RULE_KIND_BIT, 4, 7)) {
     case CONDITION_TOUCH:
-        value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
-        if (value == 0) {
-            SetMessageArg(&args, 2, GetObjectName(EDITED_GAME, EDITED_OBJECT(scene)));
-        } else if (value != 1) {
-            SetMessageArg(&args, 0, gap);
+        switch (FIELD(CONDITION_MODE_BIT, 2, 2)) {
+        case 0:
+            SET_ARG(2, GetObjectName(EDITED_GAME, EDITED_OBJECT(scene)));
+            break;
+        case 1:
+            break;
+        default:
+            SET_ARG(0, gap);
+            break;
         }
         break;
     case CONDITION_TIME:
-        value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2);
-        if (value == 0) {
-            if (ReadSignedRuleBits(condition, TIME_START_BIT, 8) == TIME_NOT_SET) {
-                SetMessageArg(&args, 0, gap);
-            } else {
+        switch (FIELD(CONDITION_MODE_BIT, 8, 2)) {
+        case 0:
+            if (TIME_FIELD(TIME_START_BIT) != TIME_NOT_SET) {
                 FormatTime(scene, condition, TIME_START_BIT, startTime);
-                SetMessageArg(&args, 6, startTime);
-            }
-        } else if (value == 1) {
-            if (ReadSignedRuleBits(condition, TIME_START_BIT, 8) == TIME_NOT_SET) {
-                SetMessageArg(&args, 0, gap);
-                ExpandTextMarkers(&args, text);
+                SET_ARG(6, startTime);
             } else {
+                SET_ARG(0, gap);
+            }
+            break;
+        case 1:
+            if (TIME_FIELD(TIME_START_BIT) != TIME_NOT_SET) {
                 FormatTime(scene, condition, TIME_START_BIT, startTime);
                 FormatTime(scene, condition, TIME_END_BIT, endTime);
-                SetMessageArg(&args, 6, startTime);
-                SetMessageArg(&args, 7, endTime);
+                SET_ARG(6, startTime);
+                SET_ARG(7, endTime);
+            } else {
+                SET_ARG(0, gap);
+                ExpandTextMarkers(&args, text);
             }
-        } else {
-            SetMessageArg(&args, 6, gap);
+            break;
+        default:
+            SET_ARG(6, gap);
+            break;
         }
         break;
     case CONDITION_CONTACT:
-        SetMessageArg(&args, 1, GetObjectName(gSaveWriteRecord, EDITED_OBJECT(scene)));
-        value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
-        if (value == 0 || value == 1) {
-            value = ClampRuleValue(ReadRuleBits(condition, CONTACT_CONDITION_SHAPE_BIT, 2), 0, 2);
-            if (value == 0) {
-                if (ClampRuleValue(ReadRuleBits(condition, CONTACT_OBJECT_BIT, 4), 0, 0xe) != NO_OBJECT) {
-                    value = ClampRuleValue(ReadRuleBits(condition, CONTACT_OBJECT_BIT, 4), 0, 0xe);
-                    SetMessageArg(&args, 2, GetObjectName(gSaveWriteRecord, value));
+        SET_ARG(1, GetObjectName(gSaveManager.EditedGame(), EDITED_OBJECT(scene)));
+        switch (FIELD(CONDITION_MODE_BIT, 2, 2)) {
+        case 0:
+        case 1:
+            switch (FIELD(CONTACT_CONDITION_SHAPE_BIT, 2, 2)) {
+            case 0:
+                if (FIELD(CONTACT_OBJECT_BIT, 4, 0xe) != NO_OBJECT) {
+                    int object = FIELD(CONTACT_OBJECT_BIT, 4, 0xe);
+                    SET_ARG(2, GetObjectName(gSaveManager.EditedGame(), object));
                 }
-            } else if (value == 1) {
-                SetMessageArg(&args, 8, iconGap);
-            } else {
-                SetMessageArg(&args, 2, gap);
+                break;
+            case 1:
+                SET_ARG(8, iconGap);
+                break;
+            default:
+                SET_ARG(2, gap);
+                break;
             }
-        } else {
-            SetMessageArg(&args, 2, gap);
+            break;
+        default:
+            SET_ARG(2, gap);
+            break;
         }
         break;
-    case CONDITION_SWITCH:
-        value = ClampRuleValue(ReadRuleBits(condition, SWITCH_CONDITION_OBJECT_BIT, 4), 0, NO_OBJECT);
-        if (value >= 0 && value < NO_OBJECT) {
-            value = ClampRuleValue(ReadRuleBits(condition, SWITCH_CONDITION_OBJECT_BIT, 4), 0, NO_OBJECT);
-            SetMessageArg(&args, 2, GetObjectName(EDITED_GAME, value));
+    case CONDITION_SWITCH: {
+        int chosen = FIELD(SWITCH_CONDITION_OBJECT_BIT, 4, NO_OBJECT);
+        if (chosen >= 0 && chosen < NO_OBJECT) {
+            int object = FIELD(SWITCH_CONDITION_OBJECT_BIT, 4, NO_OBJECT);
+            SET_ARG(2, GetObjectName(EDITED_GAME, object));
         }
         break;
+    }
     case CONDITION_ANIMATION:
-        value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2);
-        if (value == 0) {
-            if ((u32)ClampRuleValue(ReadRuleBits(condition, CONDITION_ART_BIT, 8), 0, 4) < 4) {
-                value = ClampRuleValue(ReadRuleBits(condition, CONDITION_ART_BIT, 8), 0, 3);
-                SetMessageArg(&args, 3, GetObjectArtName(EDITED_GAME, EDITED_OBJECT(scene), value));
+        switch (FIELD(CONDITION_MODE_BIT, 8, 2)) {
+        case 0:
+            if ((u32)FIELD(CONDITION_ART_BIT, 8, 4) < 4) {
+                int art = FIELD(CONDITION_ART_BIT, 8, 3);
+                SET_ARG(3, GetObjectArtName(EDITED_GAME, EDITED_OBJECT(scene), art));
             } else {
-                SetMessageArg(&args, 3, gap);
+                SET_ARG(3, gap);
             }
-        } else if (value != 1) {
-            SetMessageArg(&args, 3, gap);
+            break;
+        case 1:
+            break;
+        default:
+            SET_ARG(3, gap);
+            break;
         }
+        break;
+    case CONDITION_OUTCOME:
         break;
     }
 
     if (draw != 0 && text != 0) {
-        s32 base;
-        s32 gapBalloon;
-        s32 lineBalloon;
-        s32 marker;
-
         ExpandTextMarkers(&args, text);
-        base = DrawTaggedTextOptionallyCentered(canvas, x, y, 2, args.text, (void *)HandleTextColorTag, 0, color);
-        gapBalloon = 0;
-        lineBalloon = 0;
-        marker = 0;
+        int base = DrawTaggedTextOptionallyCentered(canvas, x, y, 2, args.text, (void *)HandleTextColorTag, 0, color);
+        bool gapBalloon = false;
+        bool lineBalloon = false;
+        int marker = 0;
         if (!custom) {
-            switch (ClampRuleValue(ReadRuleBits(condition, RULE_KIND_BIT, 4), 0, 7)) {
+            switch (FIELD(RULE_KIND_BIT, 4, 7)) {
             case CONDITION_TOUCH:
                 if (draw != 0 && text != 0) {
-                    value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
-                    if (value != 0 && value != 1) {
-                        gapBalloon = 1;
+                    switch (FIELD(CONDITION_MODE_BIT, 2, 2)) {
+                    case 0:
+                    case 1:
+                        break;
+                    default:
+                        gapBalloon = true;
+                        break;
                     }
                 }
                 break;
             case CONDITION_TIME:
-                value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2);
-                if (value == 0 || value == 1) {
-                    if (ReadSignedRuleBits(condition, TIME_START_BIT, 8) == TIME_NOT_SET) {
-                        gapBalloon = 1;
+                switch (FIELD(CONDITION_MODE_BIT, 8, 2)) {
+                case 0:
+                case 1:
+                    if (TIME_FIELD(TIME_START_BIT) == TIME_NOT_SET) {
+                        gapBalloon = true;
                         marker = 0;
                     }
-                } else {
-                    gapBalloon = 1;
+                    break;
+                default:
+                    gapBalloon = true;
                     marker = 6;
+                    break;
                 }
                 break;
             case CONDITION_CONTACT:
-                value = ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 2), 0, 2);
-                if (value == 0 || value == 1) {
-                    value = ClampRuleValue(ReadRuleBits(condition, CONTACT_CONDITION_SHAPE_BIT, 2), 0, 2);
-                    if (value == 0) {
+                switch (FIELD(CONDITION_MODE_BIT, 2, 2)) {
+                case 0:
+                case 1:
+                    switch (FIELD(CONTACT_CONDITION_SHAPE_BIT, 2, 2)) {
+                    case 0:
+                        break;
+                    case 1: {
+                        s16 bottom = SIGNED_FIELD(CONTACT_BOTTOM_BIT);
+                        s16 right = SIGNED_FIELD(CONTACT_RIGHT_BIT);
+                        s16 top = SIGNED_FIELD(CONTACT_TOP_BIT);
+                        s16 left = SIGNED_FIELD(CONTACT_LEFT_BIT);
+                        DrawRegionPreviewIcon(scene, left, top, right, bottom, icons, base + WIDTH(areaText, text, 8), y - 2);
                         break;
                     }
-                    if (value == 1) {
-                        s16 a = ReadSignedRuleBits(condition, CONTACT_BOTTOM_BIT, 10);
-                        s16 b = ReadSignedRuleBits(condition, CONTACT_RIGHT_BIT, 10);
-                        s16 c = ReadSignedRuleBits(condition, CONTACT_TOP_BIT, 10);
-                        s16 d = ReadSignedRuleBits(condition, CONTACT_LEFT_BIT, 10);
-                        s32 textWidth;
-                        CopyTextUntilMarker(areaText, text, 8);
-                        ExpandTextMarkers(&args, areaText);
-                        textWidth = MeasureTextLine(target_021a0a50, 0, args.text, 0);
-                        DrawRegionPreviewIcon(scene, d, c, b, a, icons, base + textWidth, y - 2);
-                    } else {
-                        gapBalloon = 1;
+                    default:
+                        gapBalloon = true;
                         marker = 2;
+                        break;
                     }
-                } else {
-                    gapBalloon = 1;
+                    break;
+                default:
+                    gapBalloon = true;
                     marker = 2;
+                    break;
                 }
                 break;
             case CONDITION_SWITCH:
-                if (ClampRuleValue(ReadRuleBits(condition, SWITCH_CONDITION_OBJECT_BIT, 4), 0, NO_OBJECT) == NO_OBJECT) {
-                    lineBalloon = 1;
-                } else if (ClampRuleValue(ReadRuleBits(condition, SWITCH_CONDITION_TEST_BIT, 8), 0, 4) == 4) {
-                    lineBalloon = 1;
+                if (FIELD(SWITCH_CONDITION_OBJECT_BIT, 4, NO_OBJECT) == NO_OBJECT) {
+                    lineBalloon = true;
+                } else if (FIELD(SWITCH_CONDITION_TEST_BIT, 8, 4) == 4) {
+                    lineBalloon = true;
                 }
                 break;
             case CONDITION_ANIMATION:
-                if (ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2) == 2) {
-                    lineBalloon = 1;
-                } else if (ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 2) == 0) {
-                    if (ClampRuleValue(ReadRuleBits(condition, CONDITION_ART_BIT, 8), 0, 4) == 4) {
-                        gapBalloon = 1;
+                if (FIELD(CONDITION_MODE_BIT, 8, 2) == 2) {
+                    lineBalloon = true;
+                } else if (FIELD(CONDITION_MODE_BIT, 8, 2) == 0) {
+                    if (FIELD(CONDITION_ART_BIT, 8, 4) == 4) {
+                        gapBalloon = true;
                         marker = 3;
                     }
                 }
                 break;
             case CONDITION_OUTCOME:
-                if (ClampRuleValue(ReadRuleBits(condition, CONDITION_MODE_BIT, 8), 0, 6) == 6) {
-                    lineBalloon = 1;
+                if (FIELD(CONDITION_MODE_BIT, 8, 6) == 6) {
+                    lineBalloon = true;
                 }
                 break;
             case CONDITION_BLANK:
-                lineBalloon = 1;
+                lineBalloon = true;
                 break;
             }
         }
         if (gapBalloon) {
-            s32 textWidth;
-            CopyTextUntilMarker(startTime, text, marker);
-            ExpandTextMarkers(&args, startTime);
-            textWidth = MeasureTextLine(target_021a0a50, 0, args.text, 0);
-            ShowDescriptionBalloon(scene, (s16)(textWidth + (base + 16)), (s16)(y + 53), 1);
+            int width = WIDTH(startTime, text, marker);
+            ShowDescriptionBalloon(scene, (s16)(width + (base + 16)), (s16)(y + 53), 1);
         }
         if (lineBalloon) {
             ShowDescriptionBalloon(scene, (s16)(x + 16), (s16)(y + 53), 2);
         }
     }
 
-    value = ClampRuleValue(ReadRuleBits(condition, RULE_KIND_BIT, 4), 0, 6) == 0 ? 0 : 2;
+    int lines = FIELD(RULE_KIND_BIT, 4, 6) == 0 ? 0 : 2;
     FreeTextStringBuffer(&args);
-    return value;
+    return lines;
 }

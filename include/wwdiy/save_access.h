@@ -19,6 +19,8 @@ struct GameSave : SaveManager {
   // EditedGameSlot is the pointer itself, for code that keeps its address.
   u8 *EditedGame() const { return (u8 *)writeRecord; }
   u8 *&EditedGameSlot() { return *(u8 **)&writeRecord; }
+  // The edited game's rules (GAME_RULES, the program of its objects).
+  u8 *EditedRules() { return EditedGameSlot() + 0xbb89; }
 
   // The record has changes that are not on the card yet.
   bool IsDirty() const { return dirty; }

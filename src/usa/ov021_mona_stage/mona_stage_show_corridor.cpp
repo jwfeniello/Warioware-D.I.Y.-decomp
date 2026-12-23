@@ -3,10 +3,10 @@
 extern "C" {
 extern MonaStageTables gMonaTables;
 extern u8 gMonaLightPalette[], gMonaLightChars[];
-int GetPaletteIndexForTarget(int);
-void LoadPaletteFromMemory(PaletteBuffer *, void *, int, int, int),
-    LoadCharacterGraphicsMemory(int, void *, int, int),
+/* The two int results are not used; with void other registers are chosen. */
+int GetPaletteIndexForTarget(int), LoadPaletteFromMemory(PaletteBuffer *, void *, int, int, int),
     CopyWholeTilemap(BgLayer *, int, Tilemap *);
+void LoadCharacterGraphicsMemory(int, void *, int, int);
 }
 
 /* Changes the view into the temple: the first picture of the corridor on

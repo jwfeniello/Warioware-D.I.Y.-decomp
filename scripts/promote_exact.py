@@ -55,6 +55,10 @@ def main():
         if not match:
             print("skip, bad name:", source)
             continue
+        # The name block belongs to build copies only; adopting the file would fail after it was moved.
+        if build_name(source) != source.name and "/* NAMES BEGIN" in source.read_text(encoding="utf-8", errors="replace"):
+            print("skip, carries a name block of its own:", source)
+            continue
         module, address, mode = match[1], int(match[2], 16), match[3]
         symbol, symbol_mode, size = symbols[(module, address)]
         result = exact_bytes(source, module, address, mode)

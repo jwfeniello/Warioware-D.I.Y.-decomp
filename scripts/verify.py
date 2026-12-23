@@ -96,14 +96,35 @@ class LocalData(str):
     so every existing use of the name is unchanged, but also carries the bytes
     the object holds at the referenced offset, with the address of each pointer
     already filled in (absolute_pointers). resolve_at only uses them when
-    given retail memory, to check the retail word points at identical bytes."""
-    def __new__(cls, name, data):
+    given retail memory, to check the retail word points at identical bytes.
+
+    `gaps` are the (start, end) parts of the data that a source leaves open
+    (OPEN_DATA); they are not compared."""
+    def __new__(cls, name, data, gaps=()):
         value = super().__new__(cls, name)
         value.data = data
+        value.gaps = tuple(gaps)
         return value
 
     def __reduce__(self):
-        return LocalData, (str(self), self.data)
+        return LocalData, (str(self), self.data, self.gaps)
+
+    def matches(self, retail):
+        """Whether retail holds these bytes, outside the gaps."""
+        if retail is None or len(retail) != len(self.data):
+            return False
+        at = 0
+        for start, end in (*self.gaps, (len(self.data),) * 2):
+            if retail[at:start] != self.data[at:start]:
+                return False
+            at = max(at, end)
+        return True
+
+# Arrays that keep the place of member-pointer literals of other functions in
+# CodeWarrior's table of a whole source file, where the function's own are not
+# next to each other (scripts/literal_pool.py). The source makes no statement
+# about what is there, so these words are left out of the comparison.
+OPEN_DATA = re.compile(r"sOtherLiterals\d+")
 
 # target_<address>, or a member function of that name (_ZN5Scene15target_0203f0acEv):
 # how a source names a retail function whose address it only stores.
@@ -128,8 +149,12 @@ def local_data_targets(elf, symbols, text_sections):
     least 4 bytes, and covers the whole referenced object. Pointers in a region
     (tables of functions, CodeWarrior's pool of member-pointer literals) count with
     the address their symbol names; a region with any other pointer is left out,
-    since its bytes prove nothing."""
+    since its bytes prove nothing. So is one that is all OPEN_DATA."""
     refs, data_relocs = {}, {}
+    opened = {}
+    for sym in symbols:
+        if isinstance(sym["st_shndx"],int) and OPEN_DATA.fullmatch(sym.name):
+            opened.setdefault(sym["st_shndx"],[]).append((sym["st_value"], sym["st_value"] + sym["st_size"]))
     for section in elf.iter_sections():
         if section["sh_type"] not in ("SHT_RELA","SHT_REL"):
             continue
@@ -170,8 +195,9 @@ def local_data_targets(elf, symbols, text_sections):
             held = data[start:end]
             if pointers:
                 held = None if any(p[3] is None for p in pointers) else absolute_pointers(held, start, pointers)
-            if held is not None:
-                result[index, offset - sym["st_value"]] = held
+            gaps = sorted((max(a, start) - start, min(b, end) - start) for a, b in opened.get(idx,[]) if a < end and b > start)
+            if held is not None and sum(b - a for a, b in gaps) < len(held):
+                result[index, offset - sym["st_value"]] = held, gaps
     return result
 
 def address_functions(path):
@@ -184,7 +210,7 @@ def address_functions(path):
         local = local_data_targets(elf, symbols, text_sections)
         def name(index, addend):
             sym = symbols[index].name
-            return LocalData(sym, local[index, addend]) if (index, addend) in local else sym
+            return LocalData(sym, *local[index, addend]) if (index, addend) in local else sym
         relocs = {}
         for section in elf.iter_sections():
             if section["sh_type"] not in ("SHT_RELA","SHT_REL") or section["sh_info"] not in text_sections:
@@ -240,7 +266,7 @@ def resolve_at(obj, address, memory=None, origin=None):
         if not target_name and kind == 2 and memory and isinstance(symbol, LocalData):
             word = memory((address if origin is None else origin) + off, 4)
             pointer = word and struct.unpack("<I", word)[0]
-            if not pointer or memory(pointer, len(symbol.data)) != symbol.data:
+            if not pointer or not symbol.matches(memory(pointer, len(symbol.data))):
                 return None
             struct.pack_into("<I", code, off, pointer)
             continue

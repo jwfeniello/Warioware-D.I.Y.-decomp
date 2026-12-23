@@ -19,7 +19,7 @@ from multiprocessing import Pool
 from pathlib import Path
 from modules import ROOT, modules
 import differential
-from src_layout import destination, nonmatching
+from src_layout import legacy_destination, nonmatching
 from src_layout import build_stem
 
 MANIFEST = ROOT / "data/differential_usa.tsv"
@@ -111,7 +111,7 @@ def test_function(job):
                 log.append((path.name, f"coverage {full['coverage']:.2f}"))
                 continue
             # Passing drafts go to their area's _nonmatching folder.
-            out = destination(Path("src/usa/nonmatching") / name)
+            out = legacy_destination(Path("src/usa/nonmatching") / name)[0] / name
             out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(staged, out)
             return {

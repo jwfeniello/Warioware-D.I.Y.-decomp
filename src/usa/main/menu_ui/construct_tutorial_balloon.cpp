@@ -5,11 +5,12 @@
 extern "C" {
 extern unsigned char DestructSprite[];
 extern unsigned char gTutorialBalloonVtable[]; /* the class's vtable (16CTutorialBalloon) */
-void ConstructImageBuffer(CanvasSurface *);
-void InitTextStringBuffer(MenuTextBuffer *);
+/* Constructors: each returns the object. */
+CanvasSurface *ConstructImageBuffer(CanvasSurface *);
+MenuTextBuffer *InitTextStringBuffer(MenuTextBuffer *);
 void ConstructDisplayContainer(MenuList *);  /* for a base class */
-void ConstructDisplayContainerB(MenuList *); /* for a member */
-void ConstructSpriteB(MenuSprite *);
+MenuList *ConstructDisplayContainerB(MenuList *); /* for a member */
+MenuSprite *ConstructSpriteB(MenuSprite *);
 void __cxa_vec_ctor(void *, int count, int size, void *construct, void *destruct);
 }
 
@@ -46,25 +47,17 @@ extern "C" TutorialBalloon *ConstructTutorialBalloon(TutorialBalloon *balloon) {
     balloon->width = 0;
     balloon->fullWidth = BALLOON_MAX_WIDTH;
     balloon->scrollFrames = 0;
-    {
-        /* Clears stopped, open, done, scrolling, paused and skip one by
-         * one, as the retail code does, probably from bit fields. */
-        unsigned char bits = balloon->flags;
-        bits &= ~1;
-        bits &= ~2;
-        balloon->flags = bits;
-        bits &= ~4;
-        bits &= ~8;
-        balloon->flags = bits;
-        bits &= ~16;
-        bits &= ~32;
-        balloon->flags = bits;
-    }
+    /* stopped, open, done, scrolling, paused and skip */
+    balloon->flags &= ~1;
+    balloon->flags &= ~2;
+    balloon->flags &= ~4;
+    balloon->flags &= ~8;
+    balloon->flags &= ~16;
+    balloon->flags &= ~32;
     balloon->entry = BALLOON_NO_ENTRY;
     balloon->nextEntry = BALLOON_NO_ENTRY;
     balloon->position = 0;
-    balloon->penStartX = 2;
-    balloon->penX = 2;
+    balloon->penX = balloon->penStartX = 2;
     balloon->penY = 0;
     balloon->color = 8;
     balloon->speaker = BALLOON_SPEAKER_LEFT;

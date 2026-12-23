@@ -1,18 +1,20 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/save_access.h"
 
 extern "C" {
-extern u8 gSaveManagerHigh[];
 int ReadRuleBits(u8 *bits, int first, int count),
     ClampRuleValue(int value, int minimum, int maximum);
 }
 
-/* The game being edited (SaveManagerHigh.writeRecord), and offsets from its
- * rules (SavedRules). */
-#define EDITED_GAME (*(u8 **)(gSaveManagerHigh + 0xb2c))
+/* Offsets from the edited game's rules (SavedRules). */
 #define RULES_LESSON_WIN_EDIT (GAME_LESSON_WIN_EDIT - GAME_RULES)
 #define RULES_WIN_CONDITIONS (GAME_WIN_CONDITIONS - GAME_RULES)
 #define RULE_ACTIONS (MICROGAME_RULE_ITEMS * GAME_CONDITION_SIZE)
 #define WIN_GROUP_CONDITIONS 6
+
+static inline u8 *RuleOf(u8 *rules, int object, int rule) {
+    return rules + object * GAME_RULES_PER_OBJECT + rule * GAME_RULE_SIZE;
+}
 
 /* Returns whether the player has put in everything a lesson asks for: at
  * least one win condition when the lesson has the win conditions edited
@@ -21,7 +23,7 @@ int ReadRuleBits(u8 *bits, int first, int count),
  * The lesson's exit button asks "Submit answer?" then. In an ordinary game
  * no entry is disabled, so it is always complete. */
 extern "C" int IsEditedGameComplete() {
-    u8 *rules = EDITED_GAME + GAME_RULES;
+    u8 *rules = gSaveManager.EditedRules();
     if (rules[RULES_LESSON_WIN_EDIT] == 1) {
         int any = 0;
         for (int group = 0; group < MICROGAME_WIN_GROUPS; group++)
@@ -34,14 +36,13 @@ extern "C" int IsEditedGameComplete() {
     }
     for (int object = 0; object < MICROGAME_OBJECTS; object++) {
         for (int i = 0; i < MICROGAME_RULES; i++) {
-            u8 *rule = rules + object * GAME_RULES_PER_OBJECT + i * GAME_RULE_SIZE;
             for (int k = 0; k < MICROGAME_RULE_ITEMS; k++)
-                if (ClampRuleValue(ReadRuleBits(rule + k * GAME_CONDITION_SIZE,
+                if (ClampRuleValue(ReadRuleBits(RuleOf(rules, object, i) + k * GAME_CONDITION_SIZE,
                                                         RULE_CONDITION_LOCK_BIT, RULE_LOCK_WIDTH),
                                            RULE_LOCK_NONE, RULE_LOCK_OPEN) == RULE_LOCK_DISABLED)
                     return 0;
             for (int k = 0; k < MICROGAME_RULE_ITEMS; k++)
-                if (ClampRuleValue(ReadRuleBits(rule + RULE_ACTIONS + k * GAME_ACTION_SIZE,
+                if (ClampRuleValue(ReadRuleBits(RuleOf(rules, object, i) + RULE_ACTIONS + k * GAME_ACTION_SIZE,
                                                         RULE_ACTION_LOCK_BIT, RULE_LOCK_WIDTH),
                                            RULE_LOCK_NONE, RULE_LOCK_OPEN) == RULE_LOCK_DISABLED)
                     return 0;

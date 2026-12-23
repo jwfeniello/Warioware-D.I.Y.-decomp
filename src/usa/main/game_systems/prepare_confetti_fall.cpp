@@ -8,7 +8,7 @@ extern u8 gTypeInfoCDisplayObject[], gTypeInfoCSprite[];
 extern RandomState gRandom;
 void StopMicrogameDisplayEffects(MicrogameDisplay *), SetControlVisibility(void *, int visible),
     TickSpriteImage(u8 *image, int ticks), ClearMotion(u8 *motion),
-    PushMotionKeyframe(u8 *motion, int time, int animation, int x, int y, int curve, int flags);
+    PushMotionKeyframe(u8 *motion, u16 time, short animation, short x, short y, u8 curve, u8 flags);
 int CountMicrogameObjectOams(MicrogameDisplay *);
 unsigned NextMicrogameRandomValue(RandomState *);
 DisplayObject *GetDisplayChild(DisplayContainer *, int);
@@ -31,15 +31,17 @@ DisplaySpriteControl *__dynamic_cast(DisplayObject *, void *from, void *to, int)
  * are used as the objects leave OAM entries for. */
 extern "C" void PrepareConfettiFall(MicrogameDisplay *display) {
     u16 startTime;
+    short startY;
+    int count;
+    long i;
     StopMicrogameDisplayEffects(display);
     if (!PARTICLES(display))
         return;
-    int i = 0;
     int budget = DISPLAY_OAM_BUDGET - CountMicrogameObjectOams(display);
     startTime = 1;
-    short startY = display->flipY == 0 ? 0 : SCREEN_BOTTOM;
+    startY = display->flipY == 0 ? 0 : SCREEN_BOTTOM;
     short endY = SCREEN_BOTTOM - startY;
-    int count = *(int *)&PARTICLES(display)->children.size;
+    count = *(int *)&PARTICLES(display)->children.size;
     if (count > budget)
         count = budget;
     u16 delay = FALL_TICKS / count;

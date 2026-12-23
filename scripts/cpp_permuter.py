@@ -1,7 +1,7 @@
 """Search for the source shape of a near-miss USA function by random rewrites.
 
 usage: python scripts/cpp_permuter.py main:201a870 ov012:21e43a8 ...
-           [--source FILE] [--seconds 60] [--jobs 5] [--seed N] [--resume]
+           [--source FILE] [--seconds 60] [--jobs 5] [--seed N] [--resume] [--every | --types]
 
 For each function this takes its draft (src/usa/<area>/_nonmatching, or
 --source), rewrites the function's body at random (statement order, where
@@ -10,6 +10,11 @@ inline accessors ...) and keeps what brings the compiled code closer to retail.
 A result with the retail bytes is right whatever the rewrite was, so nothing
 checks that a step keeps the meaning.
 
+It also changes how the called functions are declared: void or int results, and
+the parameter types of data/matches where a matched source defines the callee.
+A result that nothing uses still takes a temporary, which moves instructions
+and registers further on; often two declarations have to change together.
+
 tools/decomp-permuter does the same for C; this one reads the C++ drafts, and
 is much faster because it compiles about a hundred variants per run of the
 compiler: starting it takes far longer than compiling a function.
@@ -17,17 +22,23 @@ compiler: starting it takes far longer than compiling a function.
 The best source of each function is written to build/cpp-permuter/<function>/
 (best.cpp, macros expanded) with its score, and exact.cpp when it is exact.
 Carry the change over to the readable draft by hand. --resume goes on from the
-best.cpp of an earlier run (give another --seed).
+best.cpp of an earlier run (give another --seed). --every goes through all
+single rewrites of a state, nearest first, instead of random ones: better for
+drafts that differ in a few instructions. --types tries only declarations, up
+to three at a time: the called functions and the types of the integer locals
+(flags are often bool, and it can take two of them to see the difference).
 """
 import argparse
 import difflib
 import hashlib
+import itertools
 import os
 import random
 import re
 import struct
 import subprocess
 import sys
+import threading
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
@@ -384,12 +395,67 @@ def looks_like_type(piece):
     return not piece or piece[-1] in ("*", "&") or all(t in BUILTIN for t in piece)
 
 
+class Every:
+    """Stands in for random.Random and goes through all outcomes: each run of a
+    rewrite follows self.path, and advance() turns to the next path."""
+    FRACTIONS = (0.1, 0.45, 0.65, 0.95)
+
+    def __init__(self):
+        self.path, self.sizes, self.at = [], [], 0
+
+    def start(self):
+        self.at = 0
+
+    def advance(self):
+        del self.path[self.at:], self.sizes[self.at:]
+        while self.path:
+            self.path[-1] += 1
+            if self.path[-1] < self.sizes[-1]:
+                return True
+            self.path.pop()
+            self.sizes.pop()
+        return False
+
+    def one_of(self, n):
+        if self.at == len(self.path):
+            self.path.append(0)
+            self.sizes.append(n)
+        self.at += 1
+        return self.path[self.at - 1]
+
+    def choice(self, items):
+        try:
+            items = list(dict.fromkeys(items))
+        except TypeError:
+            items = list(items)
+        return items[self.one_of(len(items))]
+
+    def randrange(self, low, high=None):
+        low, high = (0, low) if high is None else (low, high)
+        if high <= low:
+            raise ValueError("empty range")
+        return low + self.one_of(high - low)
+
+    def random(self):
+        return self.FRACTIONS[self.one_of(len(self.FRACTIONS))]
+
+    def sample(self, items, n):
+        items, out = list(items), []
+        if n == len(items) and n != 2:
+            return items
+        for _ in range(n):
+            out.append(items.pop(self.one_of(len(items))))
+        return out
+
+
 class Rewriter:
-    def __init__(self, rng, cpp):
-        self.rng, self.cpp, self.fresh = rng, cpp, 0
+    def __init__(self, rng, cpp, twins):
+        self.rng, self.cpp, self.fresh, self.twins = rng, cpp, 0, twins
         weights = dict(move=16, split=8, merge=6, temp=12, inline=9, commute=9, flip=5, retype=8, swap_if=3,
                        loop=4, ternary=3, cast=5, compound=5, index=3, chain=3, unify=5, separate=3, group=4,
                        constant=3, hoist=6, order=8)
+        if twins:
+            weights.update(callee=18)
         if cpp:
             weights.update(value=4, read=6, ref=5, volatile=3, unwrap=3)
         self.kinds, self.weights = zip(*weights.items())
@@ -413,8 +479,33 @@ class Rewriter:
         items = list(items)
         return self.rng.choice(items) if items else None
 
+    def every(self, tree, limit):
+        """All single rewrites of a tree, at most `limit` of a kind."""
+        chance, out, seen = self.rng, [], {show(tree)}
+        for kind in self.kinds:
+            found, self.rng = [], Every()
+            for _ in range(limit * 4):
+                self.rng.start()
+                new = copy(tree)
+                try:
+                    changed = getattr(self, "do_" + kind)(new)
+                except (IndexError, ValueError):
+                    changed = False
+                if changed:
+                    text = show(new)
+                    if text not in seen and len(text) < 60000:
+                        seen.add(text)
+                        found.append((new, kind))
+                if not self.rng.advance():
+                    break
+            out += found if len(found) <= limit else chance.sample(found, limit)
+        self.rng = chance
+        return out
+
     def name(self, tree):
         text = show(tree)
+        if isinstance(self.rng, Every):
+            return next(f"v{n}" for n in range(1, 1000) if f"v{n}" not in text)
         while True:
             self.fresh = self.rng.randrange(1, 60)
             if f"v{self.fresh}" not in text:
@@ -941,6 +1032,70 @@ class Rewriter:
         return True
 
 
+    # declare a called function another way (a twin: see Problem.add_twins)
+    def do_callee(self, tree):
+        names = {t for h, k in expressions(tree) for t in h[k] if t in self.twins}
+        name = self.pick(sorted(names))
+        if name is None:
+            return False
+        other = self.pick(t for t in self.twins[name] if t != name)
+        if other is None:
+            return False
+        for h, k in expressions(tree):
+            h[k] = [other if t == name else t for t in h[k]]
+        return True
+
+
+# ---- callees ---------------------------------------------------------------
+
+DECLARATION = re.compile(
+    r"""(?:(?<=[;{}])|^)(\s*(?:extern\s+(?:"C"\s+)?)?)((?:const\s+)?(?:unsigned\s+|signed\s+)?\w+)"""
+    r"""((?:\s*\**\s*\w+\s*\((?:[^(){};]|\([^()]*\))*\)\s*,)*\s*\**\s*\w+\s*\((?:[^(){};]|\([^()]*\))*\)\s*);""", re.M)
+CALLEE = re.compile(r"\s*(\**)\s*(target_[0-9a-f]{8})\s*\((.*)\)\s*$", re.S)
+NARROW = {"unsigned char", "signed char", "char", "bool", "short", "unsigned short"}
+
+
+def commas(text):
+    out, depth, start = [], 0, 0
+    for i, c in enumerate(text):
+        depth += (c == "(") - (c == ")")
+        if c == "," and not depth:
+            out.append(text[start:i])
+            start = i + 1
+    return out + [text[start:]]
+
+
+def parameter_types(address, cache={}):
+    """The narrow integer parameters of a matched function: {index: type}."""
+    if not cache:
+        cache[None] = {}
+        with (ROOT / "data/link_names.tsv").open(encoding="utf-8") as table:
+            for line in table:
+                source, name, link = line.rstrip("\n").split("\t")[:3]
+                m = re.search(r"_([0-9a-f]{8})_usa", link)
+                if m and source.startswith("src/usa/") and "_nonmatching" not in source:
+                    cache[None].setdefault(int(m[1], 16), []).append((source, name))
+    if address in cache:
+        return cache[address]
+    result = {}
+    words = {"u8": "unsigned char", "s8": "signed char", "u16": "unsigned short", "s16": "short", "bool": "bool"}
+    for source, name in cache[None].get(address, []):
+        text = (ROOT / source).read_text(encoding="utf-8", errors="replace")
+        m = re.search(rf"\b{re.escape(name)}\s*\(((?:[^(){{}};]|\([^()]*\))*)\)\s*{{", text)
+        if not m:
+            continue
+        for i, piece in enumerate(commas(m[1])):
+            if "*" in piece or "[" in piece or "&" in piece:
+                continue
+            kind = " ".join(re.sub(r"\w+\s*$", "", piece).split()).replace("const ", "")
+            kind = words.get(kind, kind)
+            if kind in NARROW:
+                result[i] = kind
+        break
+    cache[address] = result
+    return result
+
+
 # ---- comparison ------------------------------------------------------------
 
 def normalize(words, literals, calls):
@@ -1119,6 +1274,7 @@ class Problem:
             raise ValueError("function not found in the preprocessed source")
         if self.cpp and "extern" not in self.header and self.prelude.count("{") > self.prelude.count("}"):
             pass            # inside an extern "C" block that `tail` closes
+        self.add_twins()
         raw = differential.image_bytes(module, address, size)
         words = struct.unpack(f"<{size // 4}I", raw)
         calls = {}
@@ -1128,6 +1284,60 @@ class Problem:
                 calls[i] = (address + 4 * i + 8 + 4 * off + (2 if w >> 24 == 0xfb else 0)) & 0xffffffff
         self.want = normalize(words, {}, calls)
 
+    def add_twins(self):
+        """Declare each callee again as target_<address>__<n>, one twin for
+        every other result and parameter type; the comparison reads only the
+        address. self.twins: name -> all the names of that callee."""
+        body = set(tokens(show(self.tree)))
+        self.twins, self.twin_text, self.declared, self.twin_lines = {}, {}, {}, ""
+        lines = []
+        for m in DECLARATION.finditer(self.prelude):
+            if m[2] in ("return", "else", "typedef"):
+                continue
+            for piece in commas(m[3]):
+                d = CALLEE.match(piece)
+                if not d or d[2] in self.twins or d[2] not in body:
+                    continue
+                name, base = d[2], m[2] + d[1]
+                results = ["void", "int"] if base == "void" or not d[1] and m[2] in BUILTIN | {"u32", "s32", "BOOL"} else [base]
+                if base not in results:
+                    results.insert(0, base)
+                forms = [d[3]]
+                real = parameter_types(int(name[7:], 16))
+                pieces = commas(d[3])
+                if real and d[3].strip() not in ("", "...", "void") and max(real) < len(pieces):
+                    forms.append(", ".join(real.get(i, p.strip()) for i, p in enumerate(pieces)))
+                names = [name]
+                for form in forms:
+                    for result in results:
+                        if result == base and form is d[3]:
+                            continue
+                        twin = f"{name}__{len(names)}"
+                        names.append(twin)
+                        lines.append(f"{result} {twin}({form});")
+                        self.twin_text[twin] = f"{result} {name}({form})"
+                self.declared[name] = (m[0], m[1], m[2], m[3])
+                for n in names:
+                    self.twins[n] = names
+        if lines:
+            inner = " ".join(lines)
+            self.twin_lines = f'extern "C" {{ {inner} }}\n' if self.cpp else inner + "\n"
+
+    def finished(self, tree):
+        """The prelude and the tree with the twins put back in their places."""
+        prelude, tree = self.prelude, copy(tree)
+        used = {t for h, k in expressions(tree) for t in h[k] if t in self.twin_text}
+        for twin in sorted(used):
+            name = twin.split("__")[0]
+            whole = next(m for m in DECLARATION.finditer(prelude)
+                         if any((d := CALLEE.match(p)) and d[2] == name for p in commas(m[3])))
+            rest = [p.strip() for p in commas(whole[3]) if CALLEE.match(p) is None or CALLEE.match(p)[2] != name]
+            new = "".join(f"{whole[1]}{whole[2]} {', '.join(rest)};" if rest else "") + f"{whole[1]}{self.twin_text[twin]};"
+            prelude = prelude[:whole.start()] + new + prelude[whole.end():]
+            for h, k in expressions(tree):
+                h[k] = [name if t == twin else t for t in h[k]]
+        return prelude, tree
+
     def text(self, tree, name=None):
         header = re.sub(rf"\b{self.function}\b", name or self.function, self.header)
         return header + " " + re.sub(rf"\b{self.function}\b", name or self.function, show(tree))
@@ -1135,11 +1345,13 @@ class Problem:
     def compile(self, trees):
         """[normalized code or None] for each tree."""
         # Helpers are templates, so they can't stand inside an extern "C" block.
-        start = (HELPERS if self.cpp else "") + self.prelude.rstrip("\n") + "\n"
+        start = (HELPERS if self.cpp else "") + self.prelude.rstrip("\n") + "\n" + self.twin_lines
         first = start.count("\n") + 1
         alive = list(range(len(trees)))
         texts = [self.text(t, f"PERM{i}_").replace("\n", " ") for i, t in enumerate(trees)]
-        path, obj = self.folder / f"batch{os.getpid()}.{'cpp' if self.cpp else 'c'}", self.folder / f"batch{os.getpid()}.o"
+        # Its own files per process and thread, so callers can compile batches side by side.
+        batch = f"batch{os.getpid()}_{threading.get_ident()}"
+        path, obj = self.folder / f"{batch}.{'cpp' if self.cpp else 'c'}", self.folder / f"{batch}.o"
         result = [None] * len(trees)
         for _ in range(6):
             if not alive:
@@ -1156,7 +1368,7 @@ class Problem:
                 for i in alive:
                     result[i] = functions.get(f"PERM{i}_")
                 return result
-            bad = {int(n) - first for n in re.findall(r"batch\d+\.cp*:(\d+):", run.stdout + run.stderr)}
+            bad = {int(n) - first for n in re.findall(r"batch\d+_\d+\.cp*:(\d+):", run.stdout + run.stderr)}
             keep = [x for k, x in enumerate(alive) if k not in bad]
             if len(keep) == len(alive):
                 if len(alive) == 1:
@@ -1180,14 +1392,153 @@ def find_draft(module, address):
     raise ValueError("no draft")
 
 
-def search(module, address, source, seconds, seed, resume):
+LOCAL_TYPES = ["int", "bool", "unsigned char", "short", "unsigned short", "long", "unsigned int", "unsigned long", "signed char"]
+
+
+def integer_locals(tree):
+    """[(declaring tokens, declaration)] of the locals of integer types."""
+    found = [(s[1], declaration(s[1])) for _, _, s in nodes(tree) if s[0] == "s"]
+    found += [(h[1], declaration(h[1])) for h, k in expressions(tree) if h[0] == "for" and k == 1]
+    return [(toks, d) for toks, d in found if d and all(t in BUILTIN or t[:1] in "us" and t[1:].isdigit() for t in d[0])
+            and "volatile" not in d[0]]
+
+
+def flags(tree):
+    """The places, in integer_locals(), of the locals that only ever become 0 or 1."""
+    locals_, out = integer_locals(tree), []
+    values = {}
+    for h, k in expressions(tree):
+        toks = h[k]
+        for i, t in enumerate(toks[:-2]):
+            if toks[i + 1] == "=" and IDENT.match(t) and (i == 0 or toks[i - 1] not in (".", "->")):
+                values.setdefault(t, []).append(toks[i + 2:] if len(toks) == i + 3 else ["?"])
+    for i, (_, d) in enumerate(locals_):
+        if d[1] in values and all(v in (["0"], ["1"], ["true"], ["false"]) for v in values[d[1]]):
+            out.append(i)
+    return out
+
+
+def declarations(problem, rng, base, seconds, with_locals=False):
+    """Try declarations by themselves: the twins of the called functions and,
+    with_locals, the types of the integer locals. Every combination when there
+    are few, otherwise one, two and three changes at a time from the best so
+    far. Returns [(score, code, tree)], best first."""
+    names = sorted({t for h, k in expressions(problem.tree) for t in h[k] if t in problem.twins})
+    options = [problem.twins[n] for n in names]
+    start = tuple(names)
+    if with_locals:
+        for _, d in integer_locals(problem.tree):
+            options.append([" ".join(d[0])] + [t for t in LOCAL_TYPES if t.split() != d[0]])
+            start += (options[-1][0],)
+    if not options:
+        return []
+    end = time.time() + seconds
+
+    def build(choice):
+        tree = copy(problem.tree)
+        for (toks, d), old, new in zip(integer_locals(tree) if with_locals else (), start[len(names):], choice[len(names):]):
+            if old != new:
+                toks[:len(d[0])] = new.split()
+        swap = {n: o for n, o in zip(names, choice) if n != o}
+        for h, k in expressions(tree) if swap else ():
+            h[k] = [swap.get(t, t) for t in h[k]]
+        return tree
+
+    results, seen = [], set()
+
+    def run(choices):
+        choices = [c for c in dict.fromkeys(choices) if c not in seen]
+        for i in range(0, len(choices), BATCH):
+            if time.time() > end or results and not results[0][0]:
+                return
+            part = choices[i:i + BATCH]
+            seen.update(part)
+            trees = [build(c) for c in part]
+            for choice, tree, code in zip(part, trees, problem.compile(trees)):
+                if code is not None:
+                    results.append((score(problem.want, code), choice, code, tree))
+            results.sort(key=lambda r: r[0])
+            del results[200:]
+
+    count = 1
+    for o in options:
+        count *= len(o)
+    if count <= 2000:
+        everything = list(itertools.product(*options))
+        rng.shuffle(everything)
+        run(everything)
+    else:
+        def changes(origin, n, limit):
+            spots = [(i, o) for i, group in enumerate(options) for o in group if o != origin[i]]
+            groups = list(itertools.combinations(spots, n)) if len(spots) ** n < 40000 or n < 3 and with_locals else \
+                [rng.sample(spots, n) for _ in range(limit * 2)]
+            rng.shuffle(groups)
+            out = []
+            for group in groups[:limit]:
+                choice = list(origin)
+                for i, o in group:
+                    choice[i] = o
+                out.append(tuple(choice))
+            return out
+        if with_locals:
+            # flags of one type, all combinations; then all locals of one type together
+            places = [len(names) + i for i in flags(problem.tree)][:7]
+            for new in ("bool", "unsigned char"):
+                run([tuple(new if i in chosen else o for i, o in enumerate(start))
+                     for n in range(1, len(places) + 1) for chosen in itertools.combinations(places, n)])
+            for old in set(start[len(names):]):
+                run([tuple(new if i >= len(names) and o == old else o for i, o in enumerate(start)) for new in LOCAL_TYPES])
+        origin = start
+        for _ in range(4):
+            before = results[0][0] if results else base
+            run(changes(origin, 1, 4000 if with_locals else 400))
+            run(changes(origin, 2, 20000 if with_locals else 900))
+            run(changes(origin, 3, 600))
+            if not results or not results[0][0] or results[0][0] >= before or time.time() > end:
+                break
+            origin = results[0][1]
+    return [(value, code, tree) for value, _, code, tree in results]
+
+
+def neighbours(problem, rewrite, rng, population, seen_code, end):
+    """Best-first search that tries every single rewrite of a state before it
+    turns to the next one. Returns (best state, tried)."""
+    waiting, best, tried, seen_text = list(population), min(population, key=lambda s: s[:2]), 0, set()
+    while waiting and best[0] and time.time() < end:
+        waiting.sort(key=lambda s: s[:2])
+        parent = waiting.pop(0)
+        edits = [e for e in rewrite.every(parent[2], 1500) if hash(show(e[0])) not in seen_text]
+        seen_text.update(hash(show(e[0])) for e in edits)
+        rng.shuffle(edits)
+        for i in range(0, len(edits), BATCH):
+            if time.time() > end or not best[0]:
+                break
+            part = edits[i:i + BATCH]
+            tried += len(part)
+            for (tree, kind), code in zip(part, problem.compile([e[0] for e in part])):
+                if code is None:
+                    continue
+                mark = hashlib.sha1(repr([x[0] for x in code]).encode()).digest()
+                if mark in seen_code:
+                    continue
+                value = seen_code[mark] = score(problem.want, code)
+                state = (value, parent[1] + 1, tree, parent[3] + (kind,))
+                if state[:2] < best[:2]:
+                    best = state
+                if value <= parent[0] + 12:
+                    waiting.append(state)
+        waiting = sorted(waiting, key=lambda s: s[:2])[:400]
+    return best, tried
+
+
+def search(module, address, source, seconds, seed, resume, every):
     label = f"{module} {address:x}"
     try:
         problem = Problem(module, address, source, resume)
     except (ValueError, IndexError, OSError) as error:
         return label, None, None, f"can't read the draft: {error}"
     rng = random.Random(seed)
-    rewrite = Rewriter(rng, problem.cpp)
+    rewrite = Rewriter(rng, problem.cpp, problem.twins)
     split_declarators(problem.tree)
     base = problem.compile([problem.tree])[0]
     if base is None:
@@ -1197,9 +1548,17 @@ def search(module, address, source, seconds, seed, resume):
     # state: score, edits, tree, history
     population = [(start_score, 0, problem.tree, ())]
     seen_code, seen_text = {digest(base): start_score}, set()
-    best, end, tried = population[0], time.time() + seconds, 0
+    types = every == "types"
+    for value, code, tree in declarations(problem, rng, start_score, seconds if types else seconds / 3, types)[:6]:
+        if value < start_score and digest(code) not in seen_code:
+            seen_code[digest(code)] = value
+            population.append((value, 1, tree, ("declarations",)))
+    population.sort(key=lambda s: s[:2])
+    best, end, tried = population[0], time.time() + (0 if types else seconds * 2 / 3), 0
     stale = 0
-    while time.time() < end and best[0]:
+    if every and best[0]:
+        best, tried = neighbours(problem, rewrite, rng, population, seen_code, end)
+    while not every and time.time() < end and best[0]:
         batch = []
         while len(batch) < BATCH:
             rank = min(int(rng.expovariate(0.45)), len(population) - 1)
@@ -1238,12 +1597,15 @@ def search(module, address, source, seconds, seed, resume):
         rest = population[POPULATION:]
         population = population[:POPULATION] + ([rng.choice(rest)] if rest and rng.random() < 0.5 else [])
     out = problem.folder / ("exact" + Path(problem.name).suffix if best[0] == 0 else "best" + Path(problem.name).suffix)
-    out.write_text((HELPERS if problem.cpp else "") + problem.prelude + problem.header + "\n" + pretty(best[2]) + problem.tail,
+    prelude, finished = problem.finished(best[2])
+    out.write_text((HELPERS if problem.cpp else "") + prelude + problem.header + "\n" + pretty(finished) + problem.tail,
                    encoding="latin-1", errors="replace")
     (problem.folder / "before.txt").write_text(problem.header + "\n" + pretty(problem.tree), encoding="latin-1", errors="replace")
-    (problem.folder / "after.txt").write_text(problem.header + "\n" + pretty(best[2]), encoding="latin-1", errors="replace")
+    (problem.folder / "after.txt").write_text(problem.header + "\n" + pretty(best[2]) + "\n"
+                                              + "".join(f"// {t}: {d}\n" for t, d in problem.twin_text.items() if t in show(best[2])),
+                                              encoding="latin-1", errors="replace")
     (problem.folder / "score.txt").write_text(f"{label} {start_score} -> {best[0]} {tried} tried; {' '.join(best[3])}\n")
-    for junk in problem.folder.glob(f"batch{os.getpid()}.*"):
+    for junk in problem.folder.glob(f"batch{os.getpid()}_*"):
         junk.unlink()
     return label, start_score, best[0], f"{tried} tried; {' '.join(best[3])}"
 
@@ -1256,13 +1618,16 @@ def main():
     ap.add_argument("--jobs", type=int, default=5)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--every", action="store_const", const="every", help="try every single rewrite in turn, not random ones")
+    ap.add_argument("--types", dest="every", action="store_const", const="types",
+                    help="change only declarations: the called functions and the types of the integer locals")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     tasks = []
     for item in args.functions:
         name, _, source = item.partition("=")
         module, address = name.split(":")
-        tasks.append((module, int(address, 16), source or args.source, args.seconds, args.seed, args.resume))
+        tasks.append((module, int(address, 16), source or args.source, args.seconds, args.seed, args.resume, args.every))
     with ProcessPoolExecutor(args.jobs) as pool:
         jobs = {pool.submit(search, *t): t for t in tasks}
         for future in as_completed(jobs):

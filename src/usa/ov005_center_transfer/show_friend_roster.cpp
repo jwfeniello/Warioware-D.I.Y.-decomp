@@ -4,13 +4,28 @@ typedef unsigned long long u64;
 
 struct Two { u8 a; u8 b; };
 
+/* The page's routines as the member functions of the scene that they are; its
+ * control base (at 0x38) is what the callbacks are called on. */
+struct CenterBase {
+    unsigned char data[0x38];
+};
+struct CenterControl {
+    int entry;
+};
+typedef void (CenterControl::*ControlStep)();
+struct CenterSteps : CenterBase, CenterControl {
+    void SelectFriendRow();
+    void PressRosterTab();
+    void PressFriendRosterBack();
+};
+typedef void (CenterSteps::*PageStep)();
+
 extern "C" CenterWork *gCenterWork;
 extern "C" int gCenterFriendPage;
 extern "C" int gCenterFriendRow;
 extern "C" u8 gCenterUserDataChanged;
 extern "C" u8 gMessageBank[];
 extern "C" u8 gPlayerName[];   /* gSaveManager.record.playerName */
-extern "C" SceneCallback gCenterSteps[];
 extern "C" void HandleTextColorModeTag(void);
 
 extern "C" void *GetTransferHolder(void);
@@ -28,8 +43,7 @@ extern "C" void ShowTopNoticeSprites(CenterScene *, int);
 extern "C" void CopyFriendFlags(CenterScene *);
 extern "C" void SetBoardScreen(CenterScene *, int);
 extern "C" void SetTopScreen(CenterScene *, int);
-extern "C" void LayOutFriendList(CenterScene *, SceneCallback pressTab,
-                                                    SceneCallback pressRow, int wide);
+extern "C" void LayOutFriendList(CenterScene *, ControlStep pressTab, ControlStep pressRow, int wide);
 extern "C" u64 Transfer_GetOwnFriendCode(void *worker);
 extern "C" void SetMessageArg(void *, int, void *);
 extern "C" void *GetMessageString(void *, unsigned int id);
@@ -40,7 +54,7 @@ extern "C" Extent MeasureCanvasText(void *, unsigned int text);
 extern "C" void DrawCenteredTaggedText(void *, int x, int y, int color, unsigned int text, void (*tags)(void), int);
 extern "C" void MemClear(void *, int);
 extern "C" void FormatFriendCodeText(void *text, unsigned int low, unsigned int high);
-extern "C" unsigned int NNSi_G2dGetTextDirection(const void *);
+extern "C" Two NNSi_G2dGetTextDirection(const void *);
 extern "C" void NNSi_G2dTextCanvasDrawTaggedText(void *, int x, int y, int color, void *, void (*tags)(void), int, Two);
 extern "C" void QueueCanvasToVram(void *, int target, int offset);
 extern "C" void Transfer_Release(void *worker);
@@ -52,10 +66,19 @@ extern "C" void FinishSpriteImageAnimation(void *);
 extern "C" void HideSelectionMarks(CenterScene *);
 extern "C" void SelectFriendRow(CenterScene *, void *row);
 
-/* The entries of the step table this page uses. */
-#define STEP_PRESS_ROSTER_TAB 155  /* 0x021f7ea8 */
-#define STEP_PRESS_ROSTER_ROW 154  /* 0x021f7ecc */
-#define STEP_PRESS_ROSTER_BACK 156 /* 0x021f7f50 */
+/* CodeWarrior keeps the member-pointer literals of a source file in one table
+ * (gCenterSteps). Each literal of this page has a function here; the array
+ * stands for the literals of the functions before it. */
+#pragma always_inline on
+static int sOtherLiterals1[154][2] = {1};
+static int (*OtherLiterals1())[2] { return sOtherLiterals1; }
+static inline PageStep SelectFriendRowStep() { return &CenterSteps::SelectFriendRow; }
+static inline PageStep PressRosterTabStep() { return &CenterSteps::PressRosterTab; }
+static inline PageStep PressFriendRosterBackStep() { return &CenterSteps::PressFriendRosterBack; }
+/* The cast through void * keeps the array's address apart from the element's
+ * offset; the plain &scene->noticeSprites[1] compiles differently. */
+#define CODE_BOXES(scene) (&((MenuSprite *)(void *)(scene)->noticeSprites)[1])
+#define FOOTER_STEP(scene, button) (*(PageStep *)&(scene)->footerCallbacks[button])
 
 /* Page function: the friend roster (the WFC menu's "friend settings"): the
  * list of friends with the buttons to change, delete and register, and on
@@ -74,16 +97,13 @@ extern "C" void ShowFriendRoster(CenterScene *scene, int show, int first, int pr
         signed char digits[40];        /* 12 digits of three bytes */
         volatile unsigned int size[2];
         signed char digitText[4];
-        SceneCallback pressTab, pressRow;
         Extent extent;
-        Two directionBytes;
         u64 friendCode;
         unsigned int low, high;
         int i;
         scene->heading = 8;
         DrawBoardHeading(scene);
-        scene->footerCallbacks[CENTER_BUTTON_BACK].function = gCenterSteps[STEP_PRESS_ROSTER_BACK].function;
-        scene->footerCallbacks[CENTER_BUTTON_BACK].adjust = gCenterSteps[STEP_PRESS_ROSTER_BACK].adjust;
+        FOOTER_STEP(scene, CENTER_BUTTON_BACK) = PressFriendRosterBackStep();
         SetFooterButton(scene, CENTER_BUTTON_BACK, 1, 0);
         SetFooterButton(scene, CENTER_BUTTON_OK, 0, first);
         SetSelectionMarkShape(scene, 5);
@@ -102,18 +122,12 @@ extern "C" void ShowFriendRoster(CenterScene *scene, int show, int first, int pr
         SetControlVisibility(&scene->noticeList, 1);
         ShowTopNoticeSprites(scene, 0);
         SetControlVisibility(&scene->noticeSprites[0], 1);
-        SetControlVisibility(&scene->noticeSprites[1], 1);
+        SetControlVisibility(CODE_BOXES(scene), 1);
         CopyFriendFlags(scene);
         if (first != 0)
             SetBoardScreen(scene, CENTER_LAYOUT_PAPER3);
         SetTopScreen(scene, 0);
-        {
-            pressRow.function = gCenterSteps[STEP_PRESS_ROSTER_ROW].function;
-            pressTab.function = gCenterSteps[STEP_PRESS_ROSTER_TAB].function;
-            pressTab.adjust = gCenterSteps[STEP_PRESS_ROSTER_TAB].adjust - SCENE_CALLBACK_ADJUST;
-            pressRow.adjust = gCenterSteps[STEP_PRESS_ROSTER_ROW].adjust - SCENE_CALLBACK_ADJUST;
-            LayOutFriendList(scene, pressTab, pressRow, 1);
-        }
+        LayOutFriendList(scene, (ControlStep)PressRosterTabStep(), (ControlStep)SelectFriendRowStep(), 1);
         friendCode = Transfer_GetOwnFriendCode(worker);
         low = (unsigned int)friendCode;
         high = (unsigned int)(friendCode >> 32);
@@ -130,27 +144,24 @@ extern "C" void ShowFriendRoster(CenterScene *scene, int show, int first, int pr
             size[1] = extent.height;
             size[0] = extent.width;
         }
-        DrawCenteredTaggedText(&scene->text28B88.textCanvas, 0x68, 0xf - (int)size[1] / 2, 1,
+        DrawCenteredTaggedText(&scene->text28B88.textCanvas, 0x68, 0xf - (int)extent.height / 2, 1,
                                (unsigned int)scene->textBuffer.text, HandleTextColorModeTag, 0);
         if (friendCode != 0) {
-            MenuSprite *boxes = &scene->noticeSprites[1];
+            MenuSprite *boxes = CODE_BOXES(scene);
             int x, y;
             MemClear(digitText, 4);
-            y = boxes->y - 0x34;
             x = boxes->x - 0x85;
+            y = boxes->y - 0x34;
             FormatFriendCodeText(digits, low, high);
             for (i = 0; i < 12; i++) {
                 int j;
-                unsigned int direction;
                 if (i % 4 == 0)
                     x += 8;
                 for (j = 0; j < 3; j++)
                     digitText[j] = digits[i * 3 + j];
-                direction = NNSi_G2dGetTextDirection(scene->text28B88.textCanvas.font);
-                directionBytes.a = (u8)direction;
-                directionBytes.b = (u8)(direction >> 8);
                 NNSi_G2dTextCanvasDrawTaggedText(&scene->text28B88.textCanvas, x, y, 1, digitText,
-                                                 HandleTextColorModeTag, 0, directionBytes);
+                                                 HandleTextColorModeTag, 0,
+                                                 NNSi_G2dGetTextDirection(scene->text28B88.textCanvas.font));
                 x += 0x10;
             }
         } else {
@@ -180,11 +191,11 @@ extern "C" void ShowFriendRoster(CenterScene *scene, int show, int first, int pr
     UnselectFriendPages(scene);
     UnselectFriendRows(scene);
     if (show != 0) {
-        int row = gCenterFriendRow;
         int page = gCenterFriendPage;
+        int row = gCenterFriendRow;
         u8 *tab;
-        gCenterFriendRow = -1;
         gCenterFriendPage = -1;
+        gCenterFriendRow = -1;
         if (page < 0)
             page = 0;
         tab = (u8 *)scene->friendPageTabs + page * sizeof(MenuSprite);

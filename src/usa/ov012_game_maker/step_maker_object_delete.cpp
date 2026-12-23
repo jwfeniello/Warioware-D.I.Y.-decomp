@@ -1,12 +1,9 @@
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "wwdiy/save_access.h"
+
 extern "C" {
-extern u8 *gSaveWriteRecord;
-extern u8 gWorkCreation[], gSaveManagerHigh[], gMainBg1[],
-    gBgLayers[];
-extern int gMakerObject, gMakerArtItem;
+extern u8 gBgLayers[];
+extern int gMakerArtItem;
 u16 GetFreeObjectTileCount(u8 *), CountObjectArtBlocks(u8 *, int);
-int CountArtBlocks(u8 *, int, int);
 void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
     DrawNumberAlt(u8 *, int, int, int, int, int),
     DrawNumber(u8 *, int, int, int, int, int), ShowArtCapacityDigits(u8 *, int),
@@ -20,11 +17,9 @@ void PlaySoundEffect(u8 *, int), CopyTilemap(u8 *, int, int, u8 *),
  * before. */
 extern "C" int StepMakerObjectDelete(u8 *scene,
                                                              u8 *animation) {
-  int amount;
-  u8 **owner = (u8 **)(gSaveManagerHigh + 0xb2c);
-  amount = *(int *)(animation + 12) >> 12;
-  u16 available = GetFreeObjectTileCount((*owner));
-  u16 needed = CountObjectArtBlocks((*owner), gMakerArtItem - 1);
+  int amount = *(int *)(animation + 12) >> 12;
+  u16 available = GetFreeObjectTileCount(gSaveManager.EditedGame());
+  int needed = CountObjectArtBlocks(gSaveManager.EditedGame(), gMakerArtItem - 1);
   if (needed >= amount && (amount & 1))
     PlaySoundEffect(scene + 0x285c, 39);
   if (amount > needed)
@@ -37,7 +32,7 @@ extern "C" int StepMakerObjectDelete(u8 *scene,
   ShowArtCapacityDigits(scene, available + amount);
   if (*(int *)(animation + 12) < (needed + 30) * 4096)
     return 0;
-  DeleteObjectArt((*owner), gMakerArtItem - 1);
+  DeleteObjectArt(gSaveManager.EditedGame(), gMakerArtItem - 1);
   DrawMakerObjectIcons(scene);
   RefreshMakerArtButtons(scene);
   LayoutMakerAnimationPreviews(scene, gMakerArtItem - 1, 0);

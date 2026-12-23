@@ -1,14 +1,17 @@
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/save_access.h"
 
 extern "C" {
-extern u8 *gSaveWriteRecord; /* the game being edited */
 int CountActiveMicrogameObjects(u8 *game);
 short GetDisplayObjectY(EditorControl *);
 void SetControlVisibility(EditorControl *, int visible), SetSpriteAnimationIndex(u8 *image, short),
     DrawObjectLabelText(MicrogameEditor *, int object, EditorControl *label, void *text, int color);
 void *GetObjectName(u8 *game, int object);
 }
+
+/* The game being edited. */
+#define EDITED_GAME ((u8 *)gSaveManager.writeRecord)
 
 /* The sprite attributes of a control (attr164). */
 struct SpriteAttributes {
@@ -48,47 +51,44 @@ MICROGAME_EDITOR_FIELD(MicrogameEditor, controls25E00, 0x25E00);
  * (probably because drawing is slow), in a colour that depends on the
  * place. Cards scrolled out of the list's area are hidden. */
 extern "C" void UpdateEditorObjectCards(MicrogameEditor *editor) {
-    int count = CountActiveMicrogameObjects(gSaveWriteRecord), selected;
-    {
-        selected = 0;
-        for (;;) {
-            if (!(selected < count))
-                break;
-            if (editor->object == editor->objectOrder[selected])
-                break;
-            ++selected;
-        }
+    int count = CountActiveMicrogameObjects(EDITED_GAME);
+    int selected;
+    for (selected = 0; selected < count; selected++) {
+        if (editor->object == editor->objectOrder[selected])
+            break;
     }
     unsigned redrawn = (*(unsigned *)&editor->control.time >> 12) % count;
+    int i = 0;
     if (count > 0)
-        for (int i = 0; i < count; ++i) {
-            signed char object = editor->objectOrder[i];
-            EditorControl *name = CARD_NAME(editor, object);
-            EditorControl *picture = CARD_PICTURE(editor, object);
-            if (i == selected)
-                SPRITE_PALETTE(CARD(editor, object)) = PALETTE_SELECTED;
-            else if (CARD_PICTURE_Y(editor, object) + picture->originY > NAME_COLOR_SPLIT_Y) {
-                SPRITE_PALETTE(CARD(editor, object)) = PALETTE_OTHER;
-                SetSpriteAnimationIndex(picture->image, ANIMATION_NOT_SELECTED);
-                if (redrawn == i)
-                    DrawObjectLabelText(editor, object, name,
-                                        GetObjectName(gSaveWriteRecord, object), NAME_COLOR_BELOW);
-            } else {
-                SPRITE_PALETTE(CARD(editor, object)) = PALETTE_OTHER;
-                SetSpriteAnimationIndex(picture->image, ANIMATION_NOT_SELECTED);
-                if (redrawn == i)
-                    DrawObjectLabelText(editor, object, name,
-                                        GetObjectName(gSaveWriteRecord, object), NAME_COLOR_ABOVE);
-            }
-            if (GetDisplayObjectY(CARD(editor, object)) < CARDS_TOP ||
-                GetDisplayObjectY(CARD(editor, object)) > CARDS_BOTTOM) {
-                SetControlVisibility(picture, 0);
-                SetControlVisibility(CARD(editor, object), 0);
-                SetControlVisibility(name, 0);
-            } else {
-                SetControlVisibility(picture, 1);
-                SetControlVisibility(CARD(editor, object), 1);
-                SetControlVisibility(name, 1);
-            }
+      for (; i < count; ++i) {
+        int object = editor->objectOrder[i];
+        EditorControl *card;
+        if (i == selected) {
+            card = CARD(editor, object);
+            SPRITE_PALETTE(card) = PALETTE_SELECTED;
+        } else if (CARD_PICTURE_Y(editor, object) + CARD_PICTURE(editor, object)->originY > NAME_COLOR_SPLIT_Y) {
+            card = CARD(editor, object);
+            SPRITE_PALETTE(card) = PALETTE_OTHER;
+            SetSpriteAnimationIndex(CARD_PICTURE(editor, object)->image, ANIMATION_NOT_SELECTED);
+            if (redrawn == i)
+                DrawObjectLabelText(editor, object, CARD_NAME(editor, object),
+                                    GetObjectName(EDITED_GAME, object), NAME_COLOR_BELOW);
+        } else {
+            card = CARD(editor, object);
+            SPRITE_PALETTE(card) = PALETTE_OTHER;
+            SetSpriteAnimationIndex(CARD_PICTURE(editor, object)->image, ANIMATION_NOT_SELECTED);
+            if (redrawn == i)
+                DrawObjectLabelText(editor, object, CARD_NAME(editor, object),
+                                    GetObjectName(EDITED_GAME, object), NAME_COLOR_ABOVE);
         }
+        if (GetDisplayObjectY(card) < CARDS_TOP || GetDisplayObjectY(card) > CARDS_BOTTOM) {
+            SetControlVisibility(CARD_PICTURE(editor, object), 0);
+            SetControlVisibility(card, 0);
+            SetControlVisibility(CARD_NAME(editor, object), 0);
+        } else {
+            SetControlVisibility(CARD_PICTURE(editor, object), 1);
+            SetControlVisibility(card, 1);
+            SetControlVisibility(CARD_NAME(editor, object), 1);
+        }
+    }
 }

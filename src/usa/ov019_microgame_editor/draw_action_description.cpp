@@ -119,19 +119,17 @@ void ShowDescriptionBalloon(u8 *, int, int, int);
  * marker `n`. */
 #define DRAW_POINT(buf, n, pa, pb) \
   do { \
-    int a_ = SIGNED_FIELD(pa); \
-    int b_ = SIGNED_FIELD(pb); \
-    int w_ = WIDTH(buf, text, n); \
-    DrawPositionPreviewIcon(scene, b_, a_, icons, base + w_, y - 2); \
+    s16 a_ = SIGNED_FIELD(pa); \
+    s16 b_ = SIGNED_FIELD(pb); \
+    DrawPositionPreviewIcon(scene, b_, a_, icons, base + WIDTH(buf, text, n), y - 2); \
   } while (0)
 #define DRAW_AREA(buf, n, pa, pb, pc, pd) \
   do { \
-    int a_ = SIGNED_FIELD(pa); \
-    int b_ = SIGNED_FIELD(pb); \
-    int c_ = SIGNED_FIELD(pc); \
-    int d_ = SIGNED_FIELD(pd); \
-    int w_ = WIDTH(buf, text, n); \
-    DrawRegionPreviewIcon(scene, d_, c_, b_, a_, icons, base + w_, y - 2); \
+    s16 a_ = SIGNED_FIELD(pa); \
+    s16 b_ = SIGNED_FIELD(pb); \
+    s16 c_ = SIGNED_FIELD(pc); \
+    s16 d_ = SIGNED_FIELD(pd); \
+    DrawRegionPreviewIcon(scene, d_, c_, b_, a_, icons, base + WIDTH(buf, text, n), y - 2); \
   } while (0)
 
 /* Draws one action of a rule as a sentence, "Go N-EAST", "Play Gong sound
@@ -157,8 +155,6 @@ extern "C" int DrawActionDescription(
   void *gap;
   void *iconGap;
   void *text;
-  int start;
-  int choice;
 
   MemClear(textBefore, 0x80);
   gap = MSG(0x1401a8);
@@ -316,13 +312,16 @@ extern "C" int DrawActionDescription(
         SET_ART(FIELD(START_ART_BIT, 8, 4));
         SET_ARG(1, gap);
       } else {
-        int c = FIELD(START_ART_BIT, 8, 4);
-        if (GetObjectArtFrameCount(EDITED_GAME, EDITED_OBJECT, c) >= 2) {
+        int art = FIELD(START_ART_BIT, 8, 4);
+        u32 *game = &EDITED_GAME;
+        if (GetObjectArtFrameCount(*game, EDITED_OBJECT, art) >= 2) {
           text = MSG(FIELD(START_PLAYBACK_BIT, 8, 2) + 0x1401ad);  /* "Set art to {3} and hold{0}" */
-          SET_ART(FIELD(START_ART_BIT, 8, 4));
+          art = FIELD(START_ART_BIT, 8, 4);
+          SET_ARG(3, GetObjectArtName(*game, EDITED_OBJECT, art));
         } else {
           text = MSG(0x1401b2);  /* "Set art to {3}{0}" */
-          SET_ART(FIELD(START_ART_BIT, 8, 4));
+          art = FIELD(START_ART_BIT, 8, 4);
+          SET_ARG(3, GetObjectArtName(*game, EDITED_OBJECT, art));
         }
       }
     } else {
@@ -408,41 +407,52 @@ extern "C" int DrawActionDescription(
     ExpandTextMarkers(&builder, text);
     int base = DrawTaggedTextOptionallyCentered(canvas, x, y, 2, builder.str, HandleTextColorTag,
                                0, color);
-    int gapBalloon = 0;
-    int iconBalloon = 0;
-    int lineBalloon = 0;
+    bool gapBalloon = false;
+    bool iconBalloon = false;
+    bool lineBalloon = false;
     int marker = 0;
     if (!custom) {
       switch (FIELD(RULE_KIND_BIT, 4, 8)) {
       case ACTION_MOVE:
         switch (FIELD(ACTION_MOVE_MODE_BIT, 4, 6)) {
         case MOVE_TRAVEL:
-          start = FIELD(GO_START_BIT, 2, 2);
-          if (start == 0 || start == 1) {
-            choice = FIELD(GO_DIRECTION_KIND_BIT, 2, 3);
-            if (choice != 0 && choice != 1) {
-              if (choice == 2) {
-                DRAW_POINT(targetText, 10, GO_TARGET_Y_BIT, GO_TARGET_X_BIT);
-              } else {
-                gapBalloon = 1;
-                marker = 9;
-              }
-            }
-          }
-          start = FIELD(GO_START_BIT, 2, 2);
-          if (start == 0)
-            break;
-          if (start == 1) {
-            choice = FIELD(GO_START_KIND_BIT, 2, 1);
-            if (choice == 0) {
-              DRAW_POINT(startText, 8, GO_START_Y_BIT, GO_START_X_BIT);
-            } else if (choice != 1) {
-              gapBalloon = 1;
+          switch (FIELD(GO_START_BIT, 2, 2)) {
+          case 0:
+          case 1:
+            switch (FIELD(GO_DIRECTION_KIND_BIT, 2, 3)) {
+            case 0:
+            case 1:
+              break;
+            case 2:
+              DRAW_POINT(targetText, 10, GO_TARGET_Y_BIT, GO_TARGET_X_BIT);
+              break;
+            default:
+              gapBalloon = true;
               marker = 9;
+              break;
             }
-          } else {
-            gapBalloon = 1;
+            break;
+          }
+          switch (FIELD(GO_START_BIT, 2, 2)) {
+          case 0:
+            break;
+          case 1:
+            switch (FIELD(GO_START_KIND_BIT, 2, 1)) {
+            case 0:
+              DRAW_POINT(startText, 8, GO_START_Y_BIT, GO_START_X_BIT);
+              break;
+            case 1:
+              break;
+            default:
+              gapBalloon = true;
+              marker = 9;
+              break;
+            }
+            break;
+          default:
+            gapBalloon = true;
             marker = 9;
+            break;
           }
           break;
         case MOVE_STOP:
@@ -452,44 +462,50 @@ extern "C" int DrawActionDescription(
           case 0:
             switch (FIELD(JUMP_SHAPE_BIT, 3, 1)) {
             case 0:
-              if (SIGNED_FIELD(JUMP_LEFT_BIT) == NOT_PLACED) {
-                iconBalloon = 1;
-                marker = 10;
-              } else {
+              switch (SIGNED_FIELD(JUMP_LEFT_BIT)) {
+              default:
                 DRAW_POINT(jumpText, 10, JUMP_TOP_BIT, JUMP_LEFT_BIT);
+                break;
+              case NOT_PLACED:
+                iconBalloon = true;
+                marker = 10;
+                break;
               }
               break;
             case 1:
-              if (SIGNED_FIELD(JUMP_LEFT_BIT) == NOT_PLACED) {
-                iconBalloon = 1;
-                marker = 10;
-              } else {
+              switch (SIGNED_FIELD(JUMP_LEFT_BIT)) {
+              default:
                 DRAW_AREA(jumpAreaText, 10, JUMP_BOTTOM_BIT, JUMP_RIGHT_BIT, JUMP_TOP_BIT, JUMP_LEFT_BIT);
+                break;
+              case NOT_PLACED:
+                iconBalloon = true;
+                marker = 10;
+                break;
               }
               break;
             }
             break;
           case 1:
             if (FIELD(JUMP_OBJECT_BIT, 4, NO_OBJECT) == NO_OBJECT) {
-              gapBalloon = 1;
+              gapBalloon = true;
               marker = 2;
             }
             break;
           default:
-            gapBalloon = 1;
+            gapBalloon = true;
             marker = 1;
             break;
           }
           break;
         case MOVE_SWAP:
           if (FIELD(MOVE_OBJECT_BIT, 4, NO_OBJECT) == NO_OBJECT) {
-            gapBalloon = 1;
+            gapBalloon = true;
             marker = 2;
           }
           break;
         case MOVE_IN_AREA:
           if (FIELD(ROAM_STYLE_BIT, 4, 4) == 4) {
-            gapBalloon = 1;
+            gapBalloon = true;
             marker = 8;
           } else {
             DRAW_AREA(roamText, 8, ROAM_BOTTOM_BIT, ROAM_RIGHT_BIT, ROAM_TOP_BIT, ROAM_LEFT_BIT);
@@ -497,55 +513,55 @@ extern "C" int DrawActionDescription(
           break;
         case MOVE_FOLLOW:
           if (FIELD(MOVE_OBJECT_BIT, 4, NO_OBJECT) == NO_OBJECT) {
-            gapBalloon = 1;
+            gapBalloon = true;
             marker = 2;
           }
           break;
         default:
-          lineBalloon = 1;
+          lineBalloon = true;
           break;
         }
         break;
       case ACTION_SWITCH:
         if (FIELD(ACTION_VALUE_BIT, 8, 2) == 2) {
-          gapBalloon = 1;
+          gapBalloon = true;
           marker = 1;
         }
         break;
       case ACTION_ANIMATION:
         if (rule == 0) {
           if (FIELD(START_ART_BIT, 8, 4) == 4) {
-            gapBalloon = 1;
+            gapBalloon = true;
             marker = 3;
           } else if (FIELD(START_PLAYBACK_BIT, 8, 3) == 3) {
-            gapBalloon = 1;
+            gapBalloon = true;
             marker = 1;
           }
         } else {
           switch (FIELD(ACTION_VALUE_BIT, 8, 2)) {
           case 0:
             if (FIELD(START_ART_BIT, 8, 4) == 4) {
-              gapBalloon = 1;
+              gapBalloon = true;
               marker = 3;
             }
             break;
           case 1:
             break;
           default:
-            lineBalloon = 1;
+            lineBalloon = true;
             break;
           }
         }
         break;
       case ACTION_SOUND:
         if (FIELD(SOUND_ENTRY_BIT, 8, 8) == 8) {
-          gapBalloon = 1;
+          gapBalloon = true;
           marker = 4;
         }
         break;
       case ACTION_EFFECT:
         if (FIELD(ACTION_VALUE_BIT, 8, 4) == 4) {
-          gapBalloon = 1;
+          gapBalloon = true;
           marker = 5;
         }
         break;
@@ -554,40 +570,46 @@ extern "C" int DrawActionDescription(
         case 0:
           switch (FIELD(START_SHAPE_BIT, 3, 2)) {
           case 0:
-            if (SIGNED_FIELD(START_X_BIT) == NOT_PLACED) {
-              iconBalloon = 1;
-              marker = 8;
-            } else {
+            switch (SIGNED_FIELD(START_X_BIT)) {
+            default:
               DRAW_POINT(placeText, 8, START_Y_BIT, START_X_BIT);
+              break;
+            case NOT_PLACED:
+              iconBalloon = true;
+              marker = 8;
+              break;
             }
             break;
           case 1:
-            if (SIGNED_FIELD(START_X_BIT) == NOT_PLACED) {
-              iconBalloon = 1;
-              marker = 8;
-            } else {
+            switch (SIGNED_FIELD(START_X_BIT)) {
+            default:
               DRAW_AREA(placeAreaText, 8, START_BOTTOM_BIT, START_RIGHT_BIT, START_Y_BIT, START_X_BIT);
+              break;
+            case NOT_PLACED:
+              iconBalloon = true;
+              marker = 8;
+              break;
             }
             break;
           default:
-            gapBalloon = 1;
+            gapBalloon = true;
             marker = 1;
             break;
           }
           break;
         case 1:
           if (FIELD(START_PARENT_BIT, 4, NO_OBJECT) == NO_OBJECT) {
-            gapBalloon = 1;
+            gapBalloon = true;
             marker = 2;
           }
           break;
         default:
-          lineBalloon = 1;
+          lineBalloon = true;
           break;
         }
         break;
       case NOT_A_KIND:
-        lineBalloon = 1;
+        lineBalloon = true;
         break;
       }
     }

@@ -2,9 +2,10 @@
 #include "wwdiy/ashley_stage.h"
 
 extern "C" {
+int SetControlVisibility(void *, int);
 void PlaySoundIfEnabled(void *, int), PlaySoundEffect(void *, int),
     SetSpriteAnimationIfChanged(void *, int), SetSpriteAnimationIndex(void *, int),
-    SetControlVisibility(void *, int), LoadPaletteFromBuffer(PaletteBuffer *, void *, int),
+    LoadPaletteFromBuffer(PaletteBuffer *, void *, int),
     QueueObjCharData(OamSystem *, int, void *, int, int),
     ShowAshleySceneryStep(AshleyStage *, int, AshleyStep *, int),
     ShowAshleyFigureStep(AshleyStage *, int, AshleyStep *, int),
@@ -122,15 +123,15 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
       SetSpriteAnimationIndex(stage->boutiqueHands.image, ASHLEY_BOUTIQUE_HANDS);
       SetControlVisibility(&stage->boutiqueHands, 1);
       stage->maskTimer = ASHLEY_MASK_CHANGE_FRAMES;
-      stage->masksShown = (stage->masksShown + 1);
+      stage->masksShown++;
       PlaySoundEffect(stage->sound, ASHLEY_SOUND_MASK);
     }
     if (boutiqueTicks >= BOUTIQUE_FADE_OUT) {
-      brightness = 0 - ((boutiqueTicks - BOUTIQUE_FADE_OUT) * 8);
+      brightness = -((boutiqueTicks - BOUTIQUE_FADE_OUT) * 8);
     }
     break;
   case ASHLEY_LEVEL_UP_BACK:
-    backTicks = ticks + 0xFFFFFE9A;  // - BOUTIQUE_END
+    backTicks = ticks - BOUTIQUE_END;
     ShowAshleySceneryStep(stage, backTicks, gAshleyIdleScenery, ASHLEY_IDLE_SCENERY_STEPS);
     ShowAshleyFigureStep(stage, backTicks, gAshleyIdleFigure, ASHLEY_IDLE_FIGURE_STEPS);
     if (ticks >= 361) {
@@ -147,23 +148,15 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
   switch (nextPhase) {
   case ASHLEY_LEVEL_UP_NAME:
     if (ticks >= BOUTIQUE_START) {
-      i = 0;
-      do {
+      for (i = 0; i < STAGE_SCORE_DIGITS; i++)
         SetControlVisibility(&stage->scoreDigits[i], 0);
-        i += 1;
-      } while (i < STAGE_SCORE_DIGITS);
-      j = 0;
-      do {
+      for (j = 0; j < STAGE_MAX_LIVES; j++)
         SetControlVisibility(&stage->books[j], 0);
-        j += 1;
-      } while (j < STAGE_MAX_LIVES);
       SetControlVisibility(&stage->red, 0);
       SetSpriteAnimationIndex(stage->name.image, ASHLEY_MAIN_NONE);
       SetControlVisibility(&stage->name, 0);
-      {
-        gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG1 | SCREEN_LAYER_BG2;
-        gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG1 | SCREEN_LAYER_BG2;
-      }
+      gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG1 | SCREEN_LAYER_BG2;
+      gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG1 | SCREEN_LAYER_BG2;
       LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_BG), gAshleyBoutiquePalette, 0);
       LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_SUB_BG), gAshleyBoutiqueSubPalette, 0);
       LoadCharacterGraphicsMemory(TARGET_MAIN_BG1, gAshleyBoutiqueAshleyTiles, 0, 1);
@@ -179,7 +172,7 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
       stage->shownMainBg1 = ASHLEY_NO_PICTURE;
       stage->shownSubBg1 = ASHLEY_NO_PICTURE;
       LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_OBJ), gAshleyBoutiquePalette, 0);
-      QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyBoutiqueSpriteTiles, 0, 1U);
+      QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyBoutiqueSpriteTiles, 0, 1);
       SetSpriteAnimationIndex(stage->boutiqueArms.image, ASHLEY_BOUTIQUE_ARMS);
       stage->boutiqueArms.x = 134;
       stage->boutiqueArms.y = 141;
@@ -210,11 +203,8 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
       SetControlVisibility(&stage->mask, 0);
       SetControlVisibility(&stage->oldMask, 0);
       SetControlVisibility(&stage->boutiqueRed, 0);
-      k = 0;
-      do {
+      for (k = 0; k < STAGE_SCORE_DIGITS; k++)
         SetControlVisibility(&stage->scoreDigits[k], 1);
-        k += 1;
-      } while (k < STAGE_SCORE_DIGITS);
       for (life = 0; life < gPlayMaxLives; life++) {
         book = &stage->books[life];
         SetControlVisibility(book, 1);
@@ -225,7 +215,7 @@ extern "C" void AshleyStage_UpdateLevelUp(AshleyStage *stage, int time) {
       }
       SetControlVisibility(&stage->red, 1);
       LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_OBJ), gAshleySpritePalette, 0);
-      QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyMainSpriteTiles, 0, 1U);
+      QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyMainSpriteTiles, 0, 1);
       PlaySoundIfEnabled(stage->play.music, ASHLEY_MUSIC_LEVEL_UP_END);
       stage->levelUpPhase = ASHLEY_LEVEL_UP_BACK;
     }

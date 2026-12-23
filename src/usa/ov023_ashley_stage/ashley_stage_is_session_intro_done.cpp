@@ -1,4 +1,21 @@
+#define STAGE_OWN_PROTOTYPES
 #include "wwdiy/ashley_stage.h"
+
+extern "C" {
+/* Declared with an int result, which nothing uses: with void results other
+ * registers are chosen. */
+int SetSpriteAnimationIndex(void *, short), SetSpriteAnimationIfChanged(void *, int);
+void SetControlVisibility(void *, int), PlaySoundIfEnabled(void *, int), PlaySoundEffect(void *, int),
+    StopSoundEffect(void *, int), SetRomDirectory(void *), LoadPaletteFile(PaletteBuffer *, void *, int),
+    LoadPaletteFromBuffer(PaletteBuffer *, void *, int), QueueObjCharData(OamSystem *, int, void *, int, int),
+    QueueObjCharFile(OamSystem *, int, void *, int, int),
+    ShowAshleySceneryStep(AshleyStage *, int, AshleyStep *, int),
+    ShowAshleyFigureStep(AshleyStage *, int, AshleyStep *, int),
+    ShowAshleyFilmNoiseStep(AshleyStage *, int, AshleyStep *, int),
+    ShowAshleyDemoStep(AshleyStage *, int, AshleyStep *, int),
+    ShowAshleyWipeStep(AshleyStage *, int, AshleyStep *, int);
+int GetPaletteIndexForTarget(int);
+}
 
 // Ticks at which the parts of the opening start and end.
 #define CLOSE_START 16
@@ -13,7 +30,6 @@
 // True when the session can start.
 extern "C" int AshleyStage_IsSessionIntroDone(AshleyStage *stage, int time) {
   int phase;
-  int elapsed;
   int ticks;
   int brightness;
   int i;
@@ -23,16 +39,16 @@ extern "C" int AshleyStage_IsSessionIntroDone(AshleyStage *stage, int time) {
   if ((stage->musicStarted == 0) && (ticks >= 16)) {
     StopSoundEffect(stage->play.music, 16);
     PlaySoundIfEnabled(stage->play.music, ASHLEY_MUSIC_SESSION);
-    stage->musicStarted = 1U;
+    stage->musicStarted = 1;
   }
   if ((stage->soundPlayed == 0) && (ticks >= 136)) {
     PlaySoundEffect(stage->sound, ASHLEY_SOUND_SESSION);
-    stage->soundPlayed = 1U;
+    stage->soundPlayed = 1;
   }
   phase = stage->sessionIntroPhase;
   switch (phase) {
   case ASHLEY_SESSION_FADE:
-    brightness = (0 - ticks) * 2;
+    brightness = -ticks * 2;
     if (ticks >= 8) {
       stage->sessionIntroPhase = ASHLEY_SESSION_CLOSE;
       i = 0;
@@ -45,8 +61,8 @@ extern "C" int AshleyStage_IsSessionIntroDone(AshleyStage *stage, int time) {
       SetRomDirectory(gAshleyFolder);
       LoadPaletteFile(STAGE_PALETTE(TARGET_MAIN_OBJ), gAshleyDemoPaletteFile, 0);
       LoadPaletteFile(STAGE_PALETTE(TARGET_SUB_OBJ), gAshleyDemoPaletteFile, 0);
-      QueueObjCharFile(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyDemoTilesFile, 0, 1U);
-      QueueObjCharFile(&gOamSystem, GRAPHICS_SUB_ENGINE, gAshleyDemoTilesFile, 0, 1U);
+      QueueObjCharFile(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyDemoTilesFile, 0, 1);
+      QueueObjCharFile(&gOamSystem, GRAPHICS_SUB_ENGINE, gAshleyDemoTilesFile, 0, 1);
       SetSpriteAnimationIndex(stage->demoAshley.image, ASHLEY_DEMO_DRESS_COLOR);
       stage->demoAshley.x = 87;
       stage->demoAshley.y = 55;
@@ -56,11 +72,8 @@ extern "C" int AshleyStage_IsSessionIntroDone(AshleyStage *stage, int time) {
       stage->demoAshleyHead.y = 148;
       SetControlVisibility(&stage->demoAshleyHead, 1);
       SetSpriteAnimationIndex(stage->demoAshleyEyes.image, ASHLEY_DEMO_EYE_COLOR);
-      {
-        short *place = &stage->demoAshleyEyes.x;
-        place[0] = 64;
-        place[1] = 147;
-      }
+      (&stage->demoAshleyEyes.x)[0] = 64;
+      (&stage->demoAshleyEyes.x)[1] = 147;
       SetControlVisibility(&stage->demoAshleyEyes, 1);
       SetSpriteAnimationIndex(stage->demoRed.image, ASHLEY_DEMO_RED_COLOR);
       ((AshleyPlace *)&stage->demoRed.x)->x = 207;
@@ -74,18 +87,17 @@ extern "C" int AshleyStage_IsSessionIntroDone(AshleyStage *stage, int time) {
     break;
   case ASHLEY_SESSION_CLOSE:
     if (ticks > CLOSE_FADE_OUT) {
-      brightness = 0 - ((ticks - CLOSE_FADE_OUT) * 2);
+      brightness = -((ticks - CLOSE_FADE_OUT) * 2);
     } else if (ticks <= 17) {
       brightness = ((ticks - 9) * 2) + STAGE_BLACK;
     } else {
       brightness = 0;
     }
     ShowAshleyDemoStep(stage, ticks - CLOSE_START, gAshleySessionScenery, ASHLEY_SESSION_STEPS);
-    elapsed = ticks - CLOSE_START;
-    if (elapsed <= 120) {
-      ShowAshleyWipeStep(stage, elapsed, gAshleySessionWipe, ASHLEY_SESSION_WIPE_STEPS);
+    phase = ticks - CLOSE_START;  // from here on, the ticks since the close-up began
+    if (phase <= 120) {
+      ShowAshleyWipeStep(stage, phase, gAshleySessionWipe, ASHLEY_SESSION_WIPE_STEPS);
     } else {
-
       ShowAshleyFilmNoiseStep(stage, ticks % ASHLEY_NOISE_TICKS, gAshleyFilmNoise,
                               ASHLEY_NOISE_STEPS);
     }
@@ -105,7 +117,7 @@ extern "C" int AshleyStage_IsSessionIntroDone(AshleyStage *stage, int time) {
       SetControlVisibility(&stage->demoAshleyHead, 0);
       SetControlVisibility(&stage->demoRed, 0);
       LoadPaletteFromBuffer(STAGE_PALETTE(TARGET_MAIN_OBJ), gAshleySpritePalette, 0);
-      QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyMainSpriteTiles, 0, 1U);
+      QueueObjCharData(&gOamSystem, GRAPHICS_MAIN_ENGINE, gAshleyMainSpriteTiles, 0, 1);
       stage->red.x = ASHLEY_RED_X;
       stage->red.y = ASHLEY_RED_Y;
       SetSpriteAnimationIndex(stage->red.image, ASHLEY_MAIN_RED_GREY);
