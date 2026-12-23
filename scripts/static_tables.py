@@ -11,6 +11,7 @@ from elftools.elf.elffile import ELFFile
 from member_initializers import pairs,merge_pages
 from m2c_listings import FUNCTION
 from modules import ROOT,modules
+from runtime_calls import HELPERS
 from sdk_matches import COLUMNS,other_claims
 from verify import address_functions,compile_c,resolve_at
 
@@ -38,6 +39,7 @@ def compiled_initializer(obj):
         if symbol.startswith(".wwdata."):symbol="target_"+symbol[8:]
         elif symbol in bases and len(bases[symbol])==1:symbol=f"target_{next(iter(bases[symbol])):08x}"
         elif symbol.startswith("callback_"):symbol="target_"+symbol[9:]
+        elif symbol=="__ptmf_null":symbol=f"target_{HELPERS[symbol]['_eur_' in obj.name]:08x}"
         if not re.fullmatch(r"target_[a-f0-9]{8}",symbol):return None
         fixed.append((off,kind,symbol,addend))
     return data,fixed

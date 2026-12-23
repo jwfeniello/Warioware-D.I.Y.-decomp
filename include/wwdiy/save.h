@@ -44,6 +44,7 @@ enum SaveKind {
 
 // Bits of SaveRecord.flags.
 #define SAVE_FLAG_SOUND_MODE 0x1       // sound output setting
+#define SAVE_FLAG_MAKER_MUSIC_OFF 0x2  // the MakerMatic's music is off (ov008)
 #define SAVE_FLAG_NEW_COMICS 0x100     // UpdateDailyRecords put the next comics on sale
 #define SAVE_FLAG_COUNTER_REWARDS 0x400  // lifetime counters award items
 // The D.I.Y. Data screen's "You've earned all the medals!" message was shown

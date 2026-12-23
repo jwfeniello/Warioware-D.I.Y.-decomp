@@ -48,6 +48,7 @@ def main():
     symbols = {(m.name, a): (n, mode, size) for m in modules("usa") for n, mode, size, a in m.symbols}
     rows = list(csv.DictReader(MANIFEST.open(encoding="utf-8"), delimiter="\t")) if MANIFEST.exists() else []
     fuzzy = list(csv.DictReader(FUZZY.open(encoding="utf-8"), delimiter="\t"))
+    stems = {}
     for arg in sys.argv[1:]:
         source = Path(arg)
         match = re.fullmatch(r"mw_calls_typed_size_(main|itcm|ov\d+)_([0-9a-f]{8})_usa_\w+_(arm|thumb)", build_stem(source))
@@ -67,6 +68,9 @@ def main():
         # The stem pattern for fuzzy sources no longer matches, so it is not counted twice.
         # The copy carries its build name and name block; tidy() below takes it in.
         shutil.copyfile(build_copy(source), destination)
+        # A draft that already has a readable file name keeps it.
+        if build_name(source) != source.name:
+            stems[src_layout.relative(destination)] = source.stem
         rows.append(dict(region="usa", module=module, symbol=symbol, address=hex(address),
                          mode=symbol_mode, size=size, implementation=implementation))
         relative = source.resolve().relative_to(ROOT).as_posix() if source.resolve().is_relative_to(ROOT) else None
@@ -92,7 +96,7 @@ def main():
         writer = csv.DictWriter(stream, list(fuzzy[0].keys()), delimiter="\t")
         writer.writeheader()
         writer.writerows(fuzzy)
-    src_layout.tidy()
+    src_layout.tidy(stems=stems)
 
 
 if __name__ == "__main__":

@@ -497,10 +497,17 @@ def adopt(paths, stems=None, dry_run=False, errors=None):
     return moved
 
 
+def expected(path):
+    """Whether `path` under src/ has to be registered: everything in the area
+    folders, and what a matching tool left under its build name in a folder of
+    its own (src/exact/usa, ...), which tidy() then moves to its area."""
+    top = path.relative_to(SRC).parts[0]
+    return top in ("usa", "eur") or top != "_older" and path.name.startswith(BUILD_PREFIXES)
+
+
 def tidy(dry_run=False, stems=None):
     build, _, links = _tables()
-    files = [p for p in SRC.rglob("*") if p.is_file() and p.suffix in (".c", ".cpp", ".py")
-             and p.relative_to(SRC).parts[0] in ("usa", "eur")]
+    files = [p for p in SRC.rglob("*") if p.is_file() and p.suffix in (".c", ".cpp", ".py") and expected(p)]
     new = [p for p in files if relative(p) not in build and p.name.startswith(BUILD_PREFIXES)
            or relative(p) not in build and p.suffix == ".py" and p.with_suffix(".c").exists() is False
            and any(q.name.startswith(BUILD_PREFIXES) and q.stem == p.stem for q in p.parent.iterdir())]
@@ -553,8 +560,7 @@ def move(pairs):
 
 def check():
     build, _, _ = _tables()
-    files = [relative(p) for p in SRC.rglob("*") if p.is_file() and p.suffix in (".c", ".cpp", ".py")
-             and p.relative_to(SRC).parts[0] in ("usa", "eur")]
+    files = [relative(p) for p in SRC.rglob("*") if p.is_file() and p.suffix in (".c", ".cpp", ".py") and expected(p)]
     missing = [f for f in files if f not in build]
     stale = [s for s in build if not (ROOT / s).exists()]
     names = list(build.values())

@@ -283,6 +283,24 @@ WWDIY_CHECK(CheckRuntimeWinConditions, OFFSET_OF(MicrogameRuntime, winConditions
 // (0x022063dc, 0x02206430, ...) report locked when it is set and the
 // editor mode is not 0 or 1.
 #define GAME_LOCKED 0xe615
+// The same bytes from GAME_RULES on: the game's AI, which the code handles as
+// an object of its own (it keeps a pointer to it and adds these offsets).
+typedef struct GameProgram {
+    u8 rules[15][GAME_RULES_PER_OBJECT];
+    u8 winConditions[6][6];              // 0x2a30
+    u8 command[GAME_COMMAND_BYTES];      // 0x2a54
+    u8 objectOrder[15];                  // 0x2a6d
+    u8 length;                           // 0x2a7c: GAME_LENGTH_SETTING
+    u8 objectRank[15];                   // 0x2a7d
+    u8 locked;                           // 0x2a8c
+} GameProgram;
+
+WWDIY_CHECK(CheckProgramWins, GAME_RULES + OFFSET_OF(GameProgram, winConditions) == GAME_WIN_CONDITIONS);
+WWDIY_CHECK(CheckProgramCommand, GAME_RULES + OFFSET_OF(GameProgram, command) == GAME_COMMAND);
+WWDIY_CHECK(CheckProgramOrder, GAME_RULES + OFFSET_OF(GameProgram, objectOrder) == GAME_OBJECT_ORDER);
+WWDIY_CHECK(CheckProgramLength, GAME_RULES + OFFSET_OF(GameProgram, length) == GAME_LENGTH_SETTING);
+WWDIY_CHECK(CheckProgramRank, GAME_RULES + OFFSET_OF(GameProgram, objectRank) == GAME_OBJECT_RANK);
+WWDIY_CHECK(CheckProgramLocked, GAME_RULES + OFFSET_OF(GameProgram, locked) == GAME_LOCKED);
 // Bit fields of rule 0, action 1 (the start position), as ReadRuleBits reads
 // them in IsObjectFollowChainClear: the placement (1 = attached to the
 // parent; RuleAction.mode once decoded) and the parent object (args[2]).

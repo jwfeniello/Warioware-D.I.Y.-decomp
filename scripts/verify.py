@@ -9,6 +9,7 @@ from pathlib import Path
 import struct
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from elftools.elf.elffile import ELFFile
 from modules import ROOT, modules
 
@@ -93,7 +94,8 @@ class LocalData(str):
 
     Compares and behaves exactly like the symbol name ("@11", ".rodata", ...),
     so every existing use of the name is unchanged, but also carries the bytes
-    the object holds at the referenced offset. resolve_at only uses them when
+    the object holds at the referenced offset, with the address of each pointer
+    already filled in (absolute_pointers). resolve_at only uses them when
     given retail memory, to check the retail word points at identical bytes."""
     def __new__(cls, name, data):
         value = super().__new__(cls, name)
@@ -103,12 +105,30 @@ class LocalData(str):
     def __reduce__(self):
         return LocalData, (str(self), self.data)
 
+# target_<address>, or a member function of that name (_ZN5Scene15target_0203f0acEv):
+# how a source names a retail function whose address it only stores.
+POINTER_TARGET = re.compile(r"(?:_ZNK?(?:\d+\w+?)?15)?target_([0-9a-f]{8})(?:E\w*)?")
+
+def absolute_pointers(data, start, pointers):
+    """data with its relocations [(offset, type, symbol name, addend)] applied for
+    absolute addresses, or None if one names no address."""
+    code = bytearray(data)
+    for offset, kind, symbol, addend in pointers:
+        target = POINTER_TARGET.fullmatch(symbol)
+        at = offset - start
+        if kind != 2 or not target or not 0 <= at <= len(code) - 4:
+            return None
+        struct.pack_into("<I", code, at, int(target[1], 16) + addend & 0xffffffff)
+    return bytes(code)
+
 def local_data_targets(elf, symbols, text_sections):
     """Map (symbol index, addend) of code relocations into the file's own initialised,
     non-executable sections to the bytes referenced there. The extent runs to the next
     offset any code relocation references in that section (or the section end), at
-    least 4 bytes, and covers the whole referenced object. Regions that themselves
-    contain relocations (pointers) are left out, since their bytes prove nothing."""
+    least 4 bytes, and covers the whole referenced object. Pointers in a region
+    (tables of functions, CodeWarrior's pool of member-pointer literals) count with
+    the address their symbol names; a region with any other pointer is left out,
+    since its bytes prove nothing."""
     refs, data_relocs = {}, {}
     for section in elf.iter_sections():
         if section["sh_type"] not in ("SHT_RELA","SHT_REL"):
@@ -127,7 +147,8 @@ def local_data_targets(elf, symbols, text_sections):
                 if isinstance(sym["st_shndx"],int):
                     refs.setdefault(sym["st_shndx"],set()).add(sym["st_value"]+addend)
             else:
-                data_relocs.setdefault(target,[]).append(r["r_offset"])
+                data_relocs.setdefault(target,[]).append((r["r_offset"], r["r_info_type"],
+                    symbols[r["r_info_sym"]].name, r["r_addend"] if section["sh_type"] == "SHT_RELA" else None))
     result = {}
     for index, sym in enumerate(symbols):
         idx = sym["st_shndx"]
@@ -145,9 +166,12 @@ def local_data_targets(elf, symbols, text_sections):
             if sym["st_info"]["type"] == "STT_OBJECT":
                 end = max(end, sym["st_value"] + sym["st_size"])
             end = min(len(data), max(end, start + 4))
-            if any(start - 3 <= o < end for o in data_relocs.get(idx,[])):
-                continue
-            result[index, offset - sym["st_value"]] = data[start:end]
+            pointers = [p for p in data_relocs.get(idx,[]) if start - 3 <= p[0] < end]
+            held = data[start:end]
+            if pointers:
+                held = None if any(p[3] is None for p in pointers) else absolute_pointers(held, start, pointers)
+            if held is not None:
+                result[index, offset - sym["st_value"]] = held
     return result
 
 def address_functions(path):
@@ -268,6 +292,46 @@ def rom_offsets(rom, parts):
             result[name] = offset
     return result
 
+@lru_cache(maxsize=None)
+def header_includes(path):
+    """(contents, included headers) of one header; the headers are None when
+    one of them can't be told from the text (another folder, a computed
+    include, use of the date)."""
+    data = path.read_bytes()
+    return data, include_paths(data, path.parent)
+
+def include_paths(source, folder):
+    if re.search(rb"\b__(?:DATE|TIME|TIMESTAMP)__\b", source):
+        return None
+    found = []
+    for line in re.findall(rb"(?m)^[ \t]*#[ \t]*(?:include|import)\b[^\n]*", source):
+        name = re.match(rb'[ \t]*#[ \t]*include[ \t]+"([\w./]+)"', line)
+        places = [folder / name[1].decode(), ROOT / "include" / name[1].decode()] if name else []
+        path = next((p for p in places if p.is_file()), None)
+        if path is None:
+            return None
+        found.append(path)
+    return found
+
+def included_headers(source, folder):
+    """Contents of every header `source` includes, directly or not, for the
+    cache key (None if one is unknown: the source is then always compiled)."""
+    waiting, seen = include_paths(source, folder), {}
+    if waiting is None:
+        return None
+    while waiting:
+        path = waiting.pop()
+        if path not in seen:
+            data, inner = header_includes(path)
+            if inner is None:
+                return None
+            seen[path] = data
+            waiting.extend(inner)
+    digest = hashlib.sha256()
+    for path in sorted(seen):
+        digest.update(str(path.relative_to(ROOT)).encode() + b"\0" + seen[path] + b"\0")
+    return digest.digest()
+
 def compile_catalog(out,include_transfers=True):
     functions = {}
     addressed = {}
@@ -298,9 +362,10 @@ def compile_catalog(out,include_transfers=True):
         obj=out/(path.stem+".o")
         source=path.read_bytes()
         previous=old.get(path.name,[])
-        cacheable=path.name.startswith("mw_") and not re.search(rb"(?m)^\s*#\s*(?:include|import)|\b__(?:DATE|TIME|TIMESTAMP)__\b",source)
+        headers=included_headers(source, path.parent) if path.name.startswith("mw_") else None
+        cacheable=headers is not None
         if cacheable:
-            key=hashlib.sha256(fingerprints[mw_version(path.name)]+path.name.encode()+source).hexdigest()
+            key=hashlib.sha256(fingerprints[mw_version(path.name)]+path.name.encode()+source+headers).hexdigest()
         if not (cacheable and len(previous)==2 and previous[0]==key and obj.is_file()
                 and hashlib.sha256(obj.read_bytes()).hexdigest()==previous[1]):
             compile_c(path, mode, obj)
@@ -319,7 +384,7 @@ def compile_catalog(out,include_transfers=True):
             from runtime_calls import bind_runtime
             return {}, {n:bind_runtime(n,o) for n,o in address_functions(obj).items()}
         return functions_in_object(obj), {}
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(6) as pool:
         for plain, relocated in pool.map(compile_one, paths):
             functions.update(plain)
             addressed.update(relocated)

@@ -13,7 +13,7 @@ The [microgame action dispatcher](src/usa/itcm/_nonmatching/execute_microgame_ru
 Curious what was hiding in the game? See the [interesting findings](docs/interesting_findings.md): a debug boot menu's buttons, test tutorials, a hidden button combination and a few bugs in the original.
 
 > **Project status: byte matching is finished as far as this project goes.**
-> The game builds from this source into a ROM that works the same as retail: 83.20% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
+> The game builds from this source into a ROM that works the same as retail: 84.59% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
 >
 > From here on, the work is organizing and naming: giving functions, structs and fields real names and adding comments so the code is easy to read.
 >
@@ -24,17 +24,17 @@ Curious what was hiding in the game? See the [interesting findings](docs/interes
 
 > **Native player:** [`player/`](player/README.md) builds a Windows program that plays microgames by compiling the decompiled engine natively (no emulator): `python player/build.py`, then run `build/player/wwdiy_player.exe` on a `.GP` microgame from your own ROM.
 
-> **Native port (work in progress):** [`port/`](port/README.md) runs the whole game on Windows. The game's code is compiled from this source to native x86, but the DS hardware underneath it is still emulated in software: the 2D graphics engines, timers, DMA, the game card and the sound driver. About 24% of the ARM9 code runs from the retail code in a small ARM interpreter: about a quarter of that is Nintendo's networking libraries, and the rest is functions whose decompiled C doesn't compile cleanly for x86 yet. 3D, the microphone and Wi-Fi aren't supported yet. The goal is to replace the emulated hardware with SDL/OpenGL by reimplementing Nintendo's graphics, sound and input libraries on top of it. The port is separate from the decomp: the decomp's accuracy is measured by byte-matching against the retail ROM, not by the port.
+> **Native port (work in progress):** [`port/`](port/README.md) runs the whole game on Windows. The game's code is compiled from this source to native x86, but the DS hardware underneath it is still emulated in software: the 2D graphics engines, timers, DMA, the game card and the sound driver. About 22% of the ARM9 code runs from the retail code in a small ARM interpreter: about a quarter of that is Nintendo's networking libraries, and the rest is functions whose decompiled C doesn't compile cleanly for x86 yet. 3D, the microphone and Wi-Fi aren't supported yet. The goal is to replace the emulated hardware with SDL/OpenGL by reimplementing Nintendo's graphics, sound and input libraries on top of it. The port is separate from the decomp: the decomp's accuracy is measured by byte-matching against the retail ROM, not by the port.
 
 ## Progress
 
 | USA ARM9 coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 1,823,990 (83.20%) | 10,012 |
-| Fuzzy-only | 368,420 (16.80%) | 295 |
+| Byte-matched | 1,854,642 (84.59%) | 10,046 |
+| Fuzzy-only | 337,768 (15.41%) | 261 |
 | **Combined** | **2,192,410 (100.00%)** | **10,307** |
 
-The same sources also give the exact bytes of 10,969 functions of the European version (77.0% of its function bytes).
+The same sources also give the exact bytes of 10,986 functions of the European version (77.9% of its function bytes).
 
 The denominator is 2,192,410 original function bytes. Each function counts once. Run `python scripts/count_usa_coverage.py` to reproduce the totals.
 
@@ -62,8 +62,8 @@ The rebuilt ROM is written to `build/matching/usa.nds`.
 
 The game runs on recovered source. `scripts/build_fuzzy_rom.py` takes the retail ROM and replaces the code of every function with code compiled from this repository:
 
-- 10,007 functions compile to the exact retail bytes (the verified build).
-- 298 of the 300 fuzzy functions compile to code that behaves like retail and fits in the retail function's space, so they are spliced in too.
+- 10,046 functions compile to the exact retail bytes (the verified build).
+- 259 of the 261 fuzzy functions compile to code that behaves like retail and fits in the retail function's space, so they are spliced in too.
 - Only two small networking helpers (`main 0x0208422c` and `main 0x02084240`, 48 bytes in all) still run retail code; CodeWarrior compiles them 8 bytes too large.
 
 ![The game running from the source build in melonDS: boot screen, D.I.Y. Shop, a microgame starting and the shop's game list](docs/screenshots.png)
