@@ -17,7 +17,7 @@ extern "C" {
 #endif
 
 /* Routines, by address. */
-void AddDisplayChild(void *container, void *child); /* 0x02010eb0 */
+int AddDisplayChild(void *container, void *child);  /* 0x02010eb0 */
 void AttachSpriteWidgetToVector(void *a, void *b, void *c, int d, void *e, int f, int g, int h); /* 0x020114b0 */
 void SetWidgetListVisibility(void *container, int visible); /* 0x020116a4 */
 void *ConstructSpriteB(void *); /* 0x02011758 */

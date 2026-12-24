@@ -124,7 +124,10 @@ typedef struct GraphicsWidget {
     unsigned char motion[8];           /* 0x24 animation (UpdateAnimationTimer, DestructMotion) */
     unsigned char active : 1;          /* 0x2C bit 0, written by SetAnimationActive; probably enables the control */
     unsigned char motionFlags : 7;
-    unsigned char pad2D[0x38 - 0x2D];
+    unsigned char pad2D[0x30 - 0x2D];
+    int motionSpeed;                   /* 0x30 probably 4.12 fixed point: ArrangeEditorFramePreviews
+                                        *      stores 0x1000000 / speed table entry */
+    unsigned char pad34[0x38 - 0x34];
     short originX;                     /* 0x38 added to x, y for the position on screen */
     short originY;                     /* 0x3A (MoveGraphicsToolHighlight) */
     unsigned char pad3C[0x40 - 0x3C];
@@ -151,9 +154,12 @@ typedef struct GraphicsWidget {
     unsigned char padBD[0xC0 - 0xBD];
     GraphicsSound sound;               /* 0xC0 DestructSoundPlayer */
     /* 0xC8 sprite image (GetSpriteTileNumber, SetSpriteAnimationIndex). The
-     * sprite object runs to the end of the widget; imageFrameTime and
-     * imageAnimation are members of it. */
-    unsigned char image[0xFC - 0xC8];
+     * sprite object runs to the end of the widget; imageTimer,
+     * imageFrameTime and imageAnimation are members of it. */
+    unsigned char image[0xF4 - 0xC8];
+    int imageTimer;                    /* 0xF4 probably the time into the sprite animation
+                                        *      (UpdateGraphicsMenuObjects restarts it) */
+    unsigned char padF8[0xFC - 0xF8];
     int imageFrameTime;                /* 0xFC probably the time per sprite frame: SetAnimationSpeedIcon
                                         *      stores 0xF000000 / speed table entry */
     unsigned char pad100[0x140 - 0x100];
@@ -164,7 +170,8 @@ typedef struct GraphicsWidget {
      * four bits. PopulateObjectAnimationSelector clears it, ConfigureObjectFrameGrid
      * sets palette 2 on an empty animation's button, RefreshObjectSlotIcons
      * palette 1 on the chosen object. */
-    unsigned short imageTile : 12;
+    unsigned short imageTile : 10;
+    unsigned short imagePriority : 2;  /*       (UpdateGraphicsMenuObjects) */
     unsigned short imagePalette : 4;
     unsigned char pad166[0x16C - 0x166];
     short imageEngine;                 /* 0x16C VRAM target bits of the sprite's engine: RefreshObjectSlotIcons
@@ -187,8 +194,10 @@ GRAPHICS_EDITOR_FIELD(GraphicsWidget, callbackA4, 0xA4);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, callback, 0xB4);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, id, 0xBC);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, sound, 0xC0);
+GRAPHICS_EDITOR_FIELD(GraphicsWidget, motionSpeed, 0x30);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, originX, 0x38);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, image, 0xC8);
+GRAPHICS_EDITOR_FIELD(GraphicsWidget, imageTimer, 0xF4);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, imageAnimation, 0x140);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, imageFrameTime, 0xFC);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, pad166, 0x166);
@@ -212,19 +221,26 @@ typedef struct GraphicsWidgetList {
     unsigned char pad10[0x14 - 0x10];
     short x;                           /* 0x14 */
     short y;                           /* 0x16 */
-    unsigned char pad18[0x20 - 0x18];
+    unsigned char pad18[0x1A - 0x18];
+    unsigned short halfWidth;          /* 0x1A half the touch area, as in GraphicsWidget */
+    unsigned short halfHeight;         /* 0x1C (RefreshGraphicsFramePreviews) */
+    unsigned char pad1E[0x20 - 0x1E];
     unsigned char flags20;             /* 0x20 bit 7 written by SetGraphicsEditorControlsFlag,
                                         *      as GraphicsWidget.touchDisabled */
     unsigned char pad21[0x2C - 0x21];
     unsigned char active : 1;          /* 0x2C bit 0 (SetAnimationActive) */
     unsigned char motionFlags : 7;
-    unsigned char pad2D[0x5C - 0x2D];
+    unsigned char pad2D[0x38 - 0x2D];
+    short originX;                     /* 0x38 as in GraphicsWidget; AnimateGraphicsFrameDeletion */
+    short originY;                     /* 0x3A moves those of playerFrames up */
+    unsigned char pad3C[0x5C - 0x3C];
     GraphicsCallback updateCallback;   /* 0x5C as GraphicsWidget.updateCallback; UpdateFrameAnimationControls
                                         *      clears playerList's */
     unsigned char pad64[0xD8 - 0x64];
 } GraphicsWidgetList;
 GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, timer, 0x0C);
 GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, flags20, 0x20);
+GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, originX, 0x38);
 GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, updateCallback, 0x5C);
 GRAPHICS_EDITOR_SIZE(GraphicsWidgetList, 0xD8);
 

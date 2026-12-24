@@ -115,7 +115,7 @@ void target_0200aa2c(void *image, short animation);             /* SetSpriteAnim
 void target_0200aa6c(void *image, short animation);             /* SetSpriteAnimationIfChanged */
 /* Gives a sprite its cell bank and animation bank. */
 void target_020118bc(void *sprite, int cells, int animations, int unknown); /* SetSpriteAnimParams */
-void target_02010eb0(void *list, void *sprite);                 /* AddDisplayChild */
+int target_02010eb0(void *list, void *sprite);                 /* AddDisplayChild */
 /* A sprite's motion: forget its keyframes; add one that shows the sprite
  * at (x, y) with cell animation `animation` (-1 keeps it) from `frame` on.
  * The second also takes MotionKeyframe.flags, the third a sound as well. */

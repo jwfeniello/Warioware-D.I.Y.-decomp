@@ -13,7 +13,7 @@ The [microgame action dispatcher](src/usa/itcm/_nonmatching/execute_microgame_ru
 Curious what was hiding in the game? See the [interesting findings](docs/interesting_findings.md): a debug boot menu's buttons, test tutorials, a hidden button combination and a few bugs in the original.
 
 > **Project status: byte matching is finished as far as this project goes.**
-> The game builds from this source into a ROM that works the same as retail: 86.39% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
+> The game builds from this source into a ROM that works the same as retail: 87.70% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
 >
 > From here on, the work is organizing and naming: giving functions, structs and fields real names and adding comments so the code is easy to read.
 >
@@ -30,8 +30,8 @@ Curious what was hiding in the game? See the [interesting findings](docs/interes
 
 | USA ARM9 coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 1,894,102 (86.39%) | 10,072 |
-| Fuzzy-only | 298,308 (13.61%) | 235 |
+| Byte-matched | 1,922,738 (87.70%) | 10,099 |
+| Fuzzy-only | 269,672 (12.30%) | 208 |
 | **Combined** | **2,192,410 (100.00%)** | **10,307** |
 
 The same sources also give the exact bytes of 10,986 functions of the European version (77.9% of its function bytes).
@@ -62,8 +62,8 @@ The rebuilt ROM is written to `build/matching/usa.nds`.
 
 The game runs on recovered source. `scripts/build_fuzzy_rom.py` takes the retail ROM and replaces the code of every function with code compiled from this repository:
 
-- 10,072 functions compile to the exact retail bytes (the verified build).
-- 233 of the 235 fuzzy functions compile to code that behaves like retail and fits in the retail function's space, so they are spliced in too.
+- 10,099 functions compile to the exact retail bytes (the verified build).
+- 206 of the 208 fuzzy functions compile to code that behaves like retail and fits in the retail function's space, so they are spliced in too.
 - Only two small networking helpers (`main 0x0208422c` and `main 0x02084240`, 48 bytes in all) still run retail code; CodeWarrior compiles them 8 bytes too large.
 
 ![The game running from the source build in melonDS: boot screen, D.I.Y. Shop, a microgame starting and the shop's game list](docs/screenshots.png)
@@ -113,5 +113,5 @@ Working tools:
 - `scripts/disasm_usa.py <module> <address>` prints retail disassembly.
 - `scripts/diff_exact.py <source>` shows instruction-level differences from retail when tuning a fuzzy source toward a byte match.
 - `scripts/promote_exact.py <source>` moves a source that now compiles to identical bytes into the byte-matched set; run `verify.py` and `index_matches.py` afterwards.
-- `scripts/build_fuzzy_rom.py` builds `build/matching/usa_fuzzy.nds`, a ROM that runs every fuzzy source that fits its retail slot (233 of 235; two small networking helpers still compile 8 bytes too large) and reports the rest. It boots and plays, but it is not part of the verified build.
+- `scripts/build_fuzzy_rom.py` builds `build/matching/usa_fuzzy.nds`, a ROM that runs every fuzzy source that fits its retail slot (206 of 208; two small networking helpers still compile 8 bytes too large) and reports the rest. It boots and plays, but it is not part of the verified build.
 - `scripts/asm_transcribe.py` and `scripts/install_asm_matches.py` produce the assembly matches. They accept only routines with assembly-only instructions, the CodeWarrior runtime, or an explicit SDK allowlist.

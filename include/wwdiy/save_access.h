@@ -26,7 +26,12 @@ struct GameSave : SaveManager {
   bool IsDirty() const { return dirty; }
   void SetDirty(u8 value) { dirty = value; }
 
+  // SaveRecord.medalState.
+  bool HasMedal(int medal) const { return record.medalState[medal] != 0; }
+  void SetMedal(int medal, u8 state) { record.medalState[medal] = state; }
+
   // SaveRecord.flags, by SAVE_FLAG_* mask.
+  unsigned &Flags() { return *(unsigned *)&record.flags; }
   bool HasFlag(unsigned mask) const { return (record.flags & mask) != 0; }
   void PutFlag(unsigned mask, unsigned value) {
     record.flags &= ~mask;

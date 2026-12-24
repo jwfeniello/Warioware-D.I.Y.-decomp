@@ -1,46 +1,40 @@
 #include "wwdiy/center_exchange.h"
 typedef unsigned char u8;
-typedef int s32;
-typedef short s16;
-struct Size {
-  s32 w, h;
-};
+
 struct Direction {
-  u8 a, b;
+  signed char x, y;
+};
+struct TextExtent {
+  int width, height;
 };
 extern "C" {
-extern s32 gCenterFriendPage;
+extern int gCenterFriendPage, gCenterFriendRow;
 extern CenterWork *gCenterWork;
-extern s32 gCenterFriendRow;
-extern u8 gMessageBank[];
-void HandleTextColorModeTag(void);
-void MemClear(void *, int);
-void HighlightControl(CenterScene *, MenuSprite *, int, int);
-void SetControlVisibility(void *, int);
-void MI_CpuCopy8(void *, void *, int);
-u8 *GetMessageString(void *, int);
-void SetEntryAnimation(void *, int, int);
+extern u8 gMessageBank[], HandleTextColorModeTag[];
+void MemClear(void *, int size);
+void HighlightControl(CenterScene *, MenuSprite *, int on, int quiet);
+void SetControlVisibility(MenuSprite *, int visible);
+void MI_CpuCopy8(const void *, void *, int size);
+const char *GetMessageString(u8 *, int message);
+void SetEntryAnimation(MenuSprite *, int state, int offset);
 void ShowFriendHint(CenterScene *);
-Size MeasureCanvasText(void *, void *);
+TextExtent MeasureCanvasText(SceneTextCanvas *, const char *);
 Direction NNSi_G2dGetTextDirection(const void *);
-void NNSi_G2dTextCanvasDrawTaggedText(void *, int x, int y, int color, void *, void (*)(void), int,
-                     Direction);
-void SetSpriteAnimationIndex(void *, int);
+void NNSi_G2dTextCanvasDrawTaggedText(SceneTextCanvas *, int x, int y, int color, const char *, u8 *, void *, Direction);
+void SetSpriteAnimationIndex(u8 *image, short animation);
 void DrawFriendNumber(CenterScene *, int row, int index, int wide);
 int IsInCatalog(CenterScene *, int kind, u8 *header, int);
-void QueueCanvasToVram(void *, int, int);
+void QueueCanvasToVram(CanvasSurface *, int, int);
 void HideSelectionMarks(CenterScene *);
 void MarkControl(CenterScene *, MenuSprite *);
 }
-#define NAME_BYTES SAVE_NAME_BYTES
-#define WORK_BYTES ((u8 *)gCenterWork)
-/* crates.slots[friend][kind][slot].filled and crates.headers[...] */
-#define CRATE_FILLED(n, kind, slot) (*(s32 *)(WORK_BYTES + (n) * 0xa8 + (kind) * 0x38 + (slot) * 0x1c + 0x1100))
-#define CRATE_HEADER(n, kind, slot) (WORK_BYTES + 0x31c8 + (n) * 0x600 + (kind) * 0x200 + (slot) * 0x100)
+#define CANVAS_METHODS(canvas) ((const MenuCharCanvasMethods *)(canvas).methods)
 #define ANIM_FRIEND_MUTUAL 0x9d        /* the green ring */
 #define ANIM_FRIEND_WAITING 0x9e       /* "?" */
 #define ANIM_CRATE_NEW 0xa1            /* 0xA1-0xA3 game, record, comic */
 #define ANIM_CRATE_OWNED 0xa4          /* the same, already in this save */
+#pragma always_inline on
+static inline void SetAnimation(MenuSprite *sprite, short animation) { SetSpriteAnimationIndex(sprite->image, animation); }
 
 /* DrawFriendList: draws a page of five friends, for the roster (`roster` set)
  * or for choosing whose Storage Crate to look in. Each row gets its number and
@@ -51,91 +45,86 @@ void MarkControl(CenterScene *, MenuSprite *);
  * in their crates, differently if this save has them. If no row is selected
  * yet, the first that can be is. */
 extern "C" void ov005_021fee74_usa_Function(CenterScene *scene, int roster) {
-  int i, kind, slot, index, mark, selectable, warehouse, shown, isNew, xOffset, color, visible, owned;
-  MenuSprite *row;
-  u8 *markSprite, *icon, *text;
-  char name[NAME_BYTES];
-  ((const MenuCharCanvasMethods *)scene->text28BD8.charCanvas.methods)->clear(&scene->text28BD8.charCanvas, 0);
-  warehouse = roster == 0;
-  for (i = 0; i < CENTER_FRIEND_PAGE; i++) {
-    row = &scene->friendRows[i];
-    MemClear(name, NAME_BYTES);
-    shown = 0;
-    selectable = 0;
-    index = i + gCenterFriendPage * CENTER_FRIEND_PAGE;
-    isNew = 0;
-    mark = -1;
+  CANVAS_METHODS(scene->text28BD8.charCanvas)->clear(&scene->text28BD8.charCanvas, 0);
+  for (int i = 0; i < CENTER_FRIEND_PAGE; i++) {
+    bool warehouse = !roster;
+        char name[SAVE_NAME_BYTES];
+    MenuSprite *row = &scene->friendRows[i];
+    MemClear(name, SAVE_NAME_BYTES);
+    short mark = -1;
+    bool shown = false;
+    bool selectable = false;
+    long index = i + gCenterFriendPage * CENTER_FRIEND_PAGE;
+    bool isNew = false;
     HighlightControl(scene, row, 0, 1);
     SetControlVisibility(row, 0);
-    MI_CpuCopy8(WORK_BYTES + CENTER_FRIEND_NAMES_OFFSET + index * NAME_BYTES, name, NAME_BYTES);
-    name[NAME_BYTES - 1] = 0;
-    if (WORK_BYTES[index + 0x69a] == 0) {                          /* friendUsed */
-      text = GetMessageString(gMessageBank, roster != 0 ? CENTER_MESSAGE(0xa2) : CENTER_MESSAGE(0x9e));
-      if (text != 0) {
-        MI_CpuCopy8(text, name, NAME_BYTES);
-        name[NAME_BYTES - 1] = 0;
+    MI_CpuCopy8(gCenterWork->friendNames[index], name, SAVE_NAME_BYTES);
+    name[SAVE_NAME_BYTES - 1] = 0;
+    if (!gCenterWork->friendFlag1[index]) {
+      const char *text = GetMessageString(gMessageBank, roster ? CENTER_MESSAGE(0xa2) : CENTER_MESSAGE(0x9e));
+      if (text) {
+        MI_CpuCopy8(text, name, SAVE_NAME_BYTES);
+        name[SAVE_NAME_BYTES - 1] = 0;
       }
-      if (roster != 0)
+      if (roster)
         isNew = 1;
-      if (roster != 0) {
+      if (roster) {
         selectable = 1;
         shown = 1;
       }
-    } else if (WORK_BYTES[index + 0x6cc] == 0) {                   /* friendMutual */
+    } else if (!gCenterWork->friendMutual[index]) {
       shown = 1;
       mark = ANIM_FRIEND_WAITING;
-      if (roster != 0)
+      if (roster)
         selectable = 1;
     } else {
       selectable = 1;
       shown = 1;
       mark = ANIM_FRIEND_MUTUAL;
     }
-    if (shown != 0) {
+    if (shown) {
       SetControlVisibility(row, 1);
-      if (selectable == 0)
+      if (!selectable)
         SetEntryAnimation(row, 2, 0);
-      if (gCenterFriendRow < 0 && selectable != 0) {
+      if (gCenterFriendRow < 0 && selectable) {
         HighlightControl(scene, row, 1, 0);
         gCenterFriendRow = i;
         scene->focused = 0;
-        if (roster != 0)
+        if (roster)
           ShowFriendHint(scene);
       }
     }
-    xOffset = -0x1e;
-    color = 1;
-    if (isNew != 0) {
-      Size size = MeasureCanvasText(&scene->text28BD8.textCanvas, name);
-      xOffset = -(size.w / 2);
+    int offset = -30;
+    int color = 1;
+    if (isNew) {
+      TextExtent size = MeasureCanvasText(&scene->text28BD8.textCanvas, name);
+      offset = -(size.width / 2);
       color = 3;
     }
-    {
-      int y = row->y - 5;
-      int x = row->x;
-      NNSi_G2dTextCanvasDrawTaggedText(&scene->text28BD8.textCanvas, x + xOffset, y, color, name,
-                      HandleTextColorModeTag, 0, NNSi_G2dGetTextDirection(scene->text28BD8.textCanvas.font));
-    }
-    markSprite = (u8 *)&scene->friendMarks[i];
+    int y = row->y - 5;
+    int x = offset + row->x;
+    NNSi_G2dTextCanvasDrawTaggedText(&scene->text28BD8.textCanvas, x, y, color, name, HandleTextColorModeTag, 0,
+                                     NNSi_G2dGetTextDirection(scene->text28BD8.textCanvas.font));
     if (mark >= 0)
-      SetSpriteAnimationIndex(markSprite + 0xc8, mark);
-    SetControlVisibility(markSprite, mark >= 0);
+      SetAnimation(&scene->friendMarks[i], mark);
+    SetControlVisibility(&scene->friendMarks[i], mark >= 0);
     DrawFriendNumber(scene, i, index, roster);
-    for (kind = 0; kind < CENTER_CRATE_KINDS; kind++) {
-      for (slot = 0; slot < CENTER_CRATE_SLOTS; slot++) {
-        u8 *icon = (u8 *)scene + 0xb804 + i * 0x8a0 + kind * 0x2e0 + slot * 0x170; /* friendCrateIcons[i][kind][slot] */
-        visible = 0; if (warehouse && selectable && CRATE_FILLED(index, kind, slot) != 0) visible = 1;
+    for (long kind = 0; kind < CENTER_CRATE_KINDS; kind++) {
+            for (int slot = 0; slot < CENTER_CRATE_SLOTS; slot++) {
+        bool visible = warehouse && selectable && gCenterWork->crates.slots[index][kind][slot].filled != 0;
+        MenuSprite *icon = &scene->friendCrateIcons[i][kind][slot];
         SetControlVisibility(icon, visible);
-        owned = 0;
-        if (warehouse) owned = CRATE_FILLED(index, kind, slot) != 0;
-        if (owned != 0)
-          owned = IsInCatalog(scene, kind, CRATE_HEADER(index, kind, slot), 0);
-        SetSpriteAnimationIndex(icon + 0xc8, (s16)((owned != 0 ? ANIM_CRATE_OWNED : ANIM_CRATE_NEW) + kind));
+        int owned = warehouse;
+        if (owned)
+          owned = gCenterWork->crates.slots[index][kind][slot].filled != 0;
+        if (owned)
+          owned = IsInCatalog(scene, kind, gCenterWork->crates.headers[index][kind][slot], 0);
+        SetSpriteAnimationIndex(icon->image, (owned ? ANIM_CRATE_OWNED : ANIM_CRATE_NEW) + kind);
       }
     }
   }
-  QueueCanvasToVram(&scene->text28BD8, 0x16, 0x20);
+  QueueCanvasToVram(&scene->text28BD8.image, 0x16, 0x20);
   HideSelectionMarks(scene);
   if (gCenterFriendRow >= 0)
-    MarkControl(scene, scene->friendRows + gCenterFriendRow);
+    MarkControl(scene, &scene->friendRows[gCenterFriendRow]);
 }

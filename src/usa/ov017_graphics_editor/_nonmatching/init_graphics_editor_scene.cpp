@@ -210,7 +210,7 @@ extern "C" void *gSaveWriteRecord;
 /* The game being edited. */
 #define EDITED_GAME FIELD_AT(&gSaveManagerHigh, s32 *, 0xB2C)
 
-/* OAM priority: bits 10-11 of GraphicsWidget.imageTile. */
+/* OAM priority: GraphicsWidget.imagePriority. */
 #define SET_PRIORITY(attr, priority) attr = (u16) ((attr & ~0xC00) | (priority) << 10)
 
 /* A keyframe of the hint text (fontWidgets[FONT_HINT_TEXT]); the arguments

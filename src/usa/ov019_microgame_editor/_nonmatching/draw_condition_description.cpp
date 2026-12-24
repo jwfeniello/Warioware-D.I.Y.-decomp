@@ -306,7 +306,7 @@ extern "C" s32 DrawConditionDescription(void *scene, s32 draw, void *condition, 
             }
         }
         if (gapBalloon) {
-            int width = WIDTH(startTime, text, marker);
+            int width = WIDTH(startTime, text, (u8)marker);
             ShowDescriptionBalloon(scene, (s16)(width + (base + 16)), (s16)(y + 53), 1);
         }
         if (lineBalloon) {

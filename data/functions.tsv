@@ -11030,6 +11030,7 @@ usa	main	0x202a80c	arm	2456	LoadLatestSave	main_0202a80c_usa_LoadLatestSave	src/
 usa	ov005	0x2204600	arm	2444	__sinit_ov005_02204600	ov005_02204600_usa_globalinit	src/usa/ov005_center_transfer/layout_tables.cpp#L1
 usa	main	0x2028c98	arm	2440	UpdateMedals	main_02028c98_usa_UpdateUnlockFlags	src/usa/main/game_systems/update_medals.cpp#L81
 usa	ov002	0x21eee1c	arm	2436	__sinit_ov002_021eee1c	ov002_021eee1c_usa_globalinit	src/usa/ov002_shop/layout_tables.cpp#L1
+usa	ov022	0x21e8af0	arm	2420	JimmyTStage_IsIntroDone	ov022_021e8af0_usa_UpdateIntroSequence	src/usa/ov022_jimmy_t_stage/jimmy_t_stage_is_intro_done.cpp#L30
 usa	ov017	0x21df994	arm	2348	DeletingDestructGraphicsEditorScene_021df994	ov017_021df994_usa_deleting	src/usa/ov017_graphics_editor/deleting_destruct_graphics_editor_scene_021df994.cpp#L54
 usa	ov017	0x21df070	arm	2340	DestructGraphicsEditorScene_021df070	ov017_021df070_usa_global_method	src/usa/ov017_graphics_editor/destruct_graphics_editor_scene_021df070.cpp#L56
 usa	ov019	0x22008d0	arm	2320	LoadEditorObjectPosition	ov019_022008d0_usa_LoadEditorObjectPosition	src/usa/ov019_microgame_editor/load_editor_object_position.cpp#L69
@@ -11045,13 +11046,17 @@ usa	ov030	0x2228900	thumb	2120	MD5Transform	ov030_02228900_usa_sdk	tools/pokebw2
 usa	main	0x20a3eb0	arm	2092	MBi_ChildCallback	main_020a3eb0_usa_sdk	tools/NitroSDK/libraries/mb/src/mb_wm_base.c#MBi_ChildCallback
 usa	ov006	0x21debac	arm	2088	InitFactoryDisplay	ov006_021debac_usa_register_args	src/usa/ov006_factory_settings/init_factory_display.c#L92
 usa	main	0x20aa648	arm	2084	__pformatter	main_020aa648_usa_sdk	tools/pokebw2/lib/msl/src/printf.c#__pformatter
+usa	main	0x204a69c	arm	2080	ScriptCmdFinishWork	main_0204a69c_usa_Function	src/usa/main/script/script_cmd_finish_work.cpp#L95
 usa	ov019	0x22051d8	arm	2064	RestoreEditorModeControls	ov019_022051d8_usa_RestoreEditorModeControls	src/usa/ov019_microgame_editor/restore_editor_mode_controls.cpp#L70
 usa	ov020	0x21e667c	arm	2040	SelectAllSetsRound	ov020_021e667c_usa_SelectAllPresetRoundEntry	src/usa/ov020_microgame_play/select_all_sets_round.cpp#L24
 usa	main	0x2063294	arm	2028	gpiProcessGetInfo	main_02063294_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiInfo.c#gpiProcessGetInfo
 usa	main	0x20640b8	arm	2024	gpiSetInfos	main_020640b8_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiInfo.c#gpiSetInfos
 usa	ov012	0x21de4e0	arm	1988	ConstructMicrogameMaker	ov012_021de4e0_usa_event_array	src/usa/ov012_game_maker/construct_microgame_maker.c#L39
+usa	ov018	0x21e8754	arm	1964	DragScoreNoteOrSelection	ov018_021e8754_usa_Function	src/usa/ov018_music_editor/drag_score_note_or_selection.cpp#L47
 usa	ov024	0x21e9340	arm	1964	OrbulonStage_StartIntro	ov024_021e9340_usa_optimizer_match	src/usa/ov024_orbulon_stage/orbulon_stage_start_intro.c#L17
+usa	ov020	0x21e11f0	arm	1932	StepPlayRoundIntro	ov020_021e11f0_usa_embedded_dispatch	src/usa/ov020_microgame_play/step_play_round_intro.cpp#L83
 usa	ov020	0x21e269c	arm	1932	StepPlayGameOver	ov020_021e269c_usa_ShowRoundScores	src/usa/ov020_microgame_play/step_play_game_over.cpp#L33
+usa	ov023	0x21e9844	arm	1932	AshleyStage_PrepareSession	ov023_021e9844_usa_InitializeStageActorWidgets	src/usa/ov023_ashley_stage/ashley_stage_prepare_session.cpp#L6
 usa	ov003	0x21de7e4	arm	1928	SetUpStudioScene	ov003_021de7e4_usa_InitializeCalendarScene	src/usa/ov003_diy_studio/set_up_studio_scene.cpp#L68
 usa	ov012	0x21ec558	arm	1924	__sinit_ov012_021ec558	ov012_021ec558_usa_globalinit	src/usa/ov012_game_maker/layout_tables.cpp#L1
 usa	ov025	0x21ea0d8	arm	1924	NineVoltStage_PrepareSession	ov025_021ea0d8_usa_field_method_members_raw	src/usa/ov025_nine_volt_stage/nine_volt_stage_prepare_session.cpp#L20
@@ -11089,21 +11094,25 @@ usa	ov018	0x21e7b4c	arm	1648	HandleScoreGridNoteTouch_021e7b4c	ov018_021e7b4c_us
 usa	ov019	0x21e4be0	arm	1648	PressEditorDeleteButton	ov019_021e4be0_usa_Function	src/usa/ov019_microgame_editor/press_editor_delete_button.cpp#L56
 usa	main	0x202b670	arm	1632	LoadCreation	main_0202b670_usa_Function	src/usa/main/game_systems/load_creation.cpp#L108
 usa	ov017	0x21e6d18	arm	1632	ApplyGraphicsEditorToolMode	ov017_021e6d18_usa_Function	src/usa/ov017_graphics_editor/apply_graphics_editor_tool_mode.cpp#L73
+usa	ov025	0x21e91e4	arm	1608	NineVoltStage_StartIntro	ov025_021e91e4_usa_boundedarrays_v0	src/usa/ov025_nine_volt_stage/nine_volt_stage_start_intro.c#L22
 usa	ov011	0x21e2b54	arm	1596	UpdateStaffBoard	ov011_021e2b54_usa_UpdateScrollingBackground	src/usa/ov011_staff_roll/update_staff_board.cpp#L48
 usa	ov023	0x21e9218	arm	1580	AshleyStage_IsIntroDone	ov023_021e9218_usa_AnimateStageEndingSprites	src/usa/ov023_ashley_stage/ashley_stage_is_intro_done.cpp#L29
 usa	main	0x20b0f78	arm	1572	__dec2num	main_020b0f78_usa_sdk	tools/pokebw2/lib/msl/src/ansi_fp.c#__dec2num
 usa	ov012	0x21df2ac	arm	1552	DeleteMicrogameMaker	ov012_021df2ac_usa_m2c_consensus_sweep_sp2p4_byte	src/usa/ov012_game_maker/microgame_maker_destruct.c#L105
 usa	ov012	0x21deca4	arm	1544	DestructMicrogameMaker	ov012_021deca4_usa_m2c_consensus_sweep_sp2p4_byte	src/usa/ov012_game_maker/microgame_maker_destruct.c#L27
+usa	ov017	0x21f489c	arm	1544	RefreshGraphicsFramePreviews	ov017_021f489c_usa_RefreshGraphicsFramePreviews	src/usa/ov017_graphics_editor/refresh_graphics_frame_previews.cpp#L42
 usa	ov019	0x21ffe5c	arm	1520	OpenEditorObjectChoice	ov019_021ffe5c_usa_recovered_types	src/usa/ov019_microgame_editor/open_editor_object_choice.c#L47
 usa	ov002	0x21e8550	arm	1516	DrawSalesRanking	ov002_021e8550_usa_Function	src/usa/ov002_shop/draw_sales_ranking.cpp#L48
 usa	ov019	0x21e5250	arm	1516	MoveEditorRuleEarlier	ov019_021e5250_usa_MoveEditorRuleEarlier	src/usa/ov019_microgame_editor/move_editor_rule_earlier.cpp#L10
 usa	ov019	0x21e5970	arm	1512	MoveEditorRuleLater	ov019_021e5970_usa_MoveEditorRuleLater	src/usa/ov019_microgame_editor/move_editor_rule_later.cpp#L10
 usa	ov005	0x21f78ac	arm	1508	ShowFriendRoster	ov005_021f78ac_usa_Function	src/usa/ov005_center_transfer/show_friend_roster.cpp#L89
+usa	ov018	0x21e48b0	arm	1504	ApplyNoteEditorTool	ov018_021e48b0_usa_Function	src/usa/ov018_music_editor/apply_note_editor_tool.cpp#L145
 usa	ov019	0x2201284	arm	1504	LoadEditorRegionBounds	ov019_02201284_usa_LoadEditorRegionBounds	src/usa/ov019_microgame_editor/load_editor_region_bounds.cpp#L35
 usa	ov019	0x21fd5b0	arm	1496	RefreshEditorObjectToolbar	ov019_021fd5b0_usa_RefreshEditorObjectToolbar	src/usa/ov019_microgame_editor/refresh_editor_object_toolbar.cpp#L67
 usa	ov005	0x21f0da8	arm	1480	ShowStoreMenu	ov005_021f0da8_usa_callback_parameter	src/usa/ov005_center_transfer/show_store_menu.cpp#L56
 usa	main	0x2055260	arm	1472	gsiXmlUtilParseElement	main_02055260_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsXML.c#gsiXmlUtilParseElement
 usa	ov004	0x21dee3c	arm	1472	ConstructCompanyScene	ov004_021dee3c_usa_m2c_consensus_sweep_sp2p4_byte	src/usa/ov004_company/company_scene_lifecycle.c#L43
+usa	main	0x2013c70	arm	1448	DrawDashedCanvasEllipse	main_02013c70_usa_DrawDashedCanvasEllipse	src/usa/main/display/draw_dashed_canvas_ellipse.cpp#L13
 usa	ov023	0x21ec55c	arm	1440	AshleyStage_OnGameOver	ov023_021ec55c_usa_StartStageGroupEntrance	src/usa/ov023_ashley_stage/ashley_stage_on_game_over.cpp#L7
 usa	ov017	0x21ef030	arm	1428	RefreshGraphicsCanvasControls	ov017_021ef030_usa_paired_context_v0	src/usa/ov017_graphics_editor/refresh_graphics_canvas_controls.c#L32
 usa	ov021	0x21ea394	arm	1428	MonaStage_UpdateLostOutro	ov021_021ea394_usa_Function	src/usa/ov021_mona_stage/mona_stage_update_lost_outro.cpp#L36
@@ -11123,6 +11132,7 @@ usa	main	0x20b4370	arm	1348	RuntimeDoubleDivide	main_020b4370_usa_runtime_ddiv	s
 usa	main	0x20581e8	arm	1344	ghiEncryptorGenerateEncryptionKeys	main_020581e8_usa_gamespy	tools/GameSpy/src/GameSpy/ghttp/ghttpEncryption.c#ghiEncryptorGenerateEncryptionKeys
 usa	ov022	0x21e9464	arm	1344	JimmyTStage_PrepareSession	ov022_021e9464_usa_global_method_raw	src/usa/ov022_jimmy_t_stage/jimmy_t_stage_prepare_session.cpp#L26
 usa	ov018	0x21f7fec	arm	1340	SetUpSongGeneratorControls	ov018_021f7fec_usa_SetUpSongGeneratorControls	src/usa/ov018_music_editor/set_up_song_generator_controls.cpp#L41
+usa	ov012	0x21e1d58	arm	1336	PressMakerEditButton	ov012_021e1d58_usa_Function	src/usa/ov012_game_maker/press_maker_edit_button.cpp#L44
 usa	main	0x2044578	arm	1332	UpdateTutorialBalloon	main_02044578_usa_Function	src/usa/main/menu_ui/update_tutorial_balloon.cpp#L43
 usa	ov024	0x21e8e14	arm	1324	OrbulonStage_SetUp	ov024_021e8e14_usa_recovered_operand	src/usa/ov024_orbulon_stage/orbulon_stage_set_up.c#L28
 usa	main	0x20775b4	arm	1320	sakeiReadOutputRecords	main_020775b4_usa_gamespy	tools/GameSpy/src/GameSpy/sake/sakeRequestRead.c#sakeiReadOutputRecords
@@ -11183,6 +11193,7 @@ usa	ov030	0x222bad0	arm	1080	keyboard_moveFocus	ov030_0222bad0_usa_sdk	tools/pok
 usa	main	0x204c030	arm	1076	PrepareSceneForScript	main_0204c030_usa_ConfigureScriptSceneAction	src/usa/main/script/prepare_scene_for_script.cpp#L50
 usa	ov018	0x21ec4d4	arm	1076	ConstructSongArrangementScene	ov018_021ec4d4_usa_m2c_abi_sweep_sp2p4_natural	src/usa/ov018_music_editor/construct_song_arrangement_scene.c#L32
 usa	ov019	0x220672c	arm	1076	PrepareLessonTemplateRules	ov019_0220672c_usa_recovered_types	src/usa/ov019_microgame_editor/prepare_lesson_template_rules.c#L22
+usa	ov019	0x21f125c	arm	1072	DragEditorOrderObject	ov019_021f125c_usa_Function	src/usa/ov019_microgame_editor/drag_editor_order_object.cpp#L41
 usa	main	0x201e4dc	arm	1068	UpdateMpSession	main_0201e4dc_usa_UpdateChannelState	src/usa/main/wireless/update_mp_session.cpp#L40
 usa	main	0x2045e6c	arm	1068	UpdateMask	main_02045e6c_usa_Function	src/usa/main/menu_ui/update_mask.cpp#L61
 usa	main	0x2075558	arm	1068	ProcessMainListData	main_02075558_usa_sdk	tools/pokebw2/lib/dwc/src/serverbrowsing/sb_serverlist.c#ProcessMainListData
@@ -11198,11 +11209,13 @@ usa	ov020	0x21e0d74	arm	1048	StepPlaySetIntro	ov020_021e0d74_usa_UpdateSceneScro
 usa	main	0x202df5c	arm	1044	IsMicrogameObjectReferenced	main_0202df5c_usa_IsMicrogameObjectReferenced	src/usa/main/game_systems/is_microgame_object_referenced.cpp#L18
 usa	ov018	0x21f0e64	arm	1044	DragArrangementPattern_021f0e64	ov018_021f0e64_usa_DragArrangementPattern_v0	src/usa/ov018_music_editor/drag_arrangement_pattern_021f0e64.cpp#L40
 usa	ov009	0x21e02ec	arm	1040	RunMessageBoardSequence	ov009_021e02ec_usa_Function	src/usa/ov009_message_board/run_message_board_sequence.cpp#L21
+usa	ov017	0x21f2d0c	arm	1040	DrawSelectionFrame	ov017_021f2d0c_usa_DrawSelectionFrame	src/usa/ov017_graphics_editor/draw_selection_frame.cpp#L37
 usa	ov008	0x21dfd6c	arm	1032	OpenCategorySelectionScreen	ov008_021dfd6c_usa_OpenCategorySelectionScreen	src/usa/ov008_makermatic/open_category_selection_screen.cpp#L53
 usa	ov017	0x21e94ac	arm	1028	ApplyGraphicsListSelection	ov017_021e94ac_usa_recovered_types	src/usa/ov017_graphics_editor/apply_graphics_list_selection.c#L46
 usa	ov023	0x21e8a2c	arm	1028	AshleyStage_SetUp	ov023_021e8a2c_usa_recovered_operand	src/usa/ov023_ashley_stage/ashley_stage_set_up.c#L33
 usa	ov017	0x21fd148	arm	1024	PopulateObjectAnimationSelector	ov017_021fd148_usa_PopulateObjectAnimationSelector	src/usa/ov017_graphics_editor/populate_object_animation_selector.cpp#L53
 usa	ov025	0x21e8864	arm	1024	DeletingDestructNineVoltStage	ov025_021e8864_usa_deleting	src/usa/ov025_nine_volt_stage/deleting_destruct_nine_volt_stage.c#L20
+usa	ov012	0x21e2290	arm	1016	PressMakerDeleteButton	ov012_021e2290_usa_Function	src/usa/ov012_game_maker/press_maker_delete_button.cpp#L37
 usa	ov025	0x21e846c	arm	1016	DestructNineVoltStage	ov025_021e846c_usa_ghidra	src/usa/ov025_nine_volt_stage/destruct_nine_volt_stage.c#L19
 usa	ov017	0x21e4ff0	arm	1012	ResetGraphicsCanvasForAssetType	ov017_021e4ff0_usa_event_modes	src/usa/ov017_graphics_editor/reset_graphics_canvas_for_asset_type.c#L26
 usa	ov021	0x21e8080	arm	1012	ConstructMonaStage	ov021_021e8080_usa_m2c_consensus_sweep_sp2p4_byte	src/usa/ov021_mona_stage/construct_mona_stage.c#L25
@@ -11306,6 +11319,7 @@ usa	ov030	0x220f920	arm	824	DWC_AC_ProcessGetWDSInfo	ov030_0220f920_usa_ProcessW
 usa	ov004	0x21e42a4	arm	820	DrawLobbyDoors	ov004_021e42a4_usa_DrawMenuStorageOptions	src/usa/ov004_company/draw_lobby_doors.cpp#L26
 usa	ov008	0x21e3244	arm	820	DrawMakerSlotContents	ov008_021e3244_usa_field_method_indexed_raw	src/usa/ov008_makermatic/draw_maker_slot_contents.cpp#L64
 usa	ov017	0x21e8968	arm	820	HandleGraphicsToolOptionButton	ov017_021e8968_usa_Function	src/usa/ov017_graphics_editor/handle_graphics_tool_option_button.cpp#L56
+usa	ov017	0x21ede5c	arm	816	AnimateGraphicsFrameDeletion	ov017_021ede5c_usa_Function	src/usa/ov017_graphics_editor/animate_graphics_frame_deletion.cpp#L32
 usa	ov018	0x21f1934	arm	816	AnimateArrangementUndoButton	ov018_021f1934_usa_AnimatePatternPlaybackButton	src/usa/ov018_music_editor/animate_arrangement_undo_button.cpp#L48
 usa	ov025	0x21ef944	arm	816	ScrollNineVoltStreet	ov025_021ef944_usa_PositionScrollingScene	src/usa/ov025_nine_volt_stage/scroll_nine_volt_street.cpp#L15
 usa	main	0x2064eec	arm	812	gpiSaveKeysToBuffer	main_02064eec_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiKeys.c#gpiSaveKeysToBuffer
@@ -11320,6 +11334,7 @@ usa	ov018	0x21eb670	arm	804	SelectMusicEditorTrack	ov018_021eb670_usa_SelectMusi
 usa	ov030	0x223f74c	arm	804	dwc_mov_mbp_ParentStateCallback	ov030_0223f74c_usa_sdk	tools/pokebw2/lib/dwcutil/src/dwc_mov_mbp.c#ParentStateCallback
 usa	main	0x20ae998	arm	800	__kernel_cos	main_020ae998_usa_sdk	tools/pokebw2/lib/msl/src/math/k_cos.c#__kernel_cos
 usa	ov004	0x21e30c0	arm	800	LoadCompanyTilemaps	ov004_021e30c0_usa_m2c_tables_sweep_sp2p4_array23_s	src/usa/ov004_company/load_company_tilemaps.c#L28
+usa	ov017	0x21e69cc	arm	800	UpdateCanvasEdgeScroll	ov017_021e69cc_usa_Function	src/usa/ov017_graphics_editor/update_canvas_edge_scroll.cpp#L29
 usa	ov005	0x21e4690	arm	796	ShowConnectMenu	ov005_021e4690_usa_ShowTransferModePanel	src/usa/ov005_center_transfer/show_connect_menu.cpp#L14
 usa	ov018	0x21ecc1c	arm	796	DeleteSongArrangementScene	ov018_021ecc1c_usa_m2c_consensus_sweep_sp2p4_byte	src/usa/ov018_music_editor/song_arrangement_destruct.c#L77
 usa	ov019	0x2201d1c	arm	796	OpenEditorSpeedChoice	ov019_02201d1c_usa_LoadEditorRegionMode	src/usa/ov019_microgame_editor/open_editor_speed_choice.cpp#L32
@@ -11383,6 +11398,7 @@ usa	main	0x208607c	arm	740	WcmWmcbScanEx	main_0208607c_usa_sdk	tools/NitroWiFi/l
 usa	ov002	0x21e501c	arm	740	EnterView	ov002_021e501c_usa_Function	src/usa/ov002_shop/enter_view.cpp#L55
 usa	ov005	0x21f43c0	arm	740	SelectStoreCell	ov005_021f43c0_usa_m2c_bulk_sweep_sp2p4_value_0_init_17_4_s	src/usa/ov005_center_transfer/select_store_cell.c#L25
 usa	ov017	0x21ea97c	arm	740	PressAddFrameButton	ov017_021ea97c_usa_CheckGraphicsSelectionCapacity	src/usa/ov017_graphics_editor/press_add_frame_button.cpp#L36
+usa	ov017	0x21fe9f0	arm	740	ArrangeEditorFramePreviews	ov017_021fe9f0_usa_ArrangeEditorFramePreviews	src/usa/ov017_graphics_editor/arrange_editor_frame_previews.cpp#L44
 usa	ov027	0x21e0990	arm	740	UpdateRecordDjPlayback	ov027_021e0990_usa_UpdatePatternPlaybackPosition	src/usa/ov027_record_dj/update_record_dj_playback.cpp#L20
 usa	main	0x20437b0	arm	736	UpdateMessageWindow	main_020437b0_usa_Function	src/usa/main/menu_ui/update_message_window.cpp#L27
 usa	main	0x2050878	arm	736	gsiDateToSeconds	main_02050878_usa_sdk	tools/pokebw2/lib/dwc/src/gscommon/gsPlatformUtil.c#gsiDateToSeconds
@@ -11434,6 +11450,8 @@ usa	ov007	0x21e30b0	arm	688	DrawRecordCardLabels	ov007_021e30b0_usa_DrawRecordCa
 usa	ov026	0x21e9078	arm	688	TvStage_PrepareSession	ov026_021e9078_usa_Setup	src/usa/ov026_tv_stage/tv_stage_prepare_session.cpp#L14
 usa	ov030	0x2210bc4	arm	688	DWC_Auth_GetCalInfoFromWiFiInfo	ov030_02210bc4_usa_AuthGetCalInfoFromWiFiInfo	src/usa/ov030_network/dwc_auth_get_cal_info_from_wi_fi_info.cpp#L29
 usa	main	0x2047e20	arm	684	ScriptCmdMask	main_02047e20_usa_RunWindowTransition	src/usa/main/menu_ui/script_cmd_mask.cpp#L63
+usa	ov017	0x21f45f0	arm	684	RefreshGraphicsSelectionPreviews	ov017_021f45f0_usa_RefreshGraphicsSelectionPreviews	src/usa/ov017_graphics_editor/refresh_graphics_selection_previews.cpp#L43
+usa	main	0x203956c	arm	680	ShowTimedBarText	main_0203956c_usa_AnimatePromptText	src/usa/main/menu_ui/show_timed_bar_text.cpp#L47
 usa	main	0x207f67c	arm	680	resolve_common	main_0207f67c_usa_sdk	tools/NitroWiFi/libraries/cps/src/network.c#resolve_common
 usa	ov004	0x21e3b8c	arm	680	CheckCompanyNotice	ov004_021e3b8c_usa_CheckMenuStorageNotifications	src/usa/ov004_company/check_company_notice.cpp#L59
 usa	ov015	0x21de4e0	arm	680	ConstructJobEditor	ov015_021de4e0_usa_m2c_sweep_sp2p4_byte	src/usa/ov015_job_editor/construct_job_editor.c#L31
@@ -11446,6 +11464,7 @@ usa	ov007	0x21debfc	arm	676	DeleteRecordPlayer	ov007_021debfc_usa_DestroySceneRe
 usa	ov011	0x21e2804	arm	676	UpdateHangingFigure	ov011_021e2804_usa_UpdateSlidingScenePanels	src/usa/ov011_staff_roll/update_hanging_figure.cpp#L21
 usa	ov026	0x21eb9d0	arm	676	PlaceTvScoreDigits	ov026_021eb9d0_usa_AlignStageScoreDigits	src/usa/ov026_tv_stage/place_tv_score_digits.cpp#L11
 usa	ov030	0x221a080	arm	676	DWCi_GPProfileSearchCallback	ov030_0221a080_usa_sdk	tools/pokebw2/lib/dwc/src/base/dwc_friend.c#DWCi_GPProfileSearchCallback
+usa	main	0x2000c50	arm	672	main	main_02000c50_usa_NitroMain	src/usa/main/system/main.cpp#L83
 usa	main	0x20440cc	arm	672	SetUpTutorialBalloon	main_020440cc_usa_InitializeWidgetGroups	src/usa/main/menu_ui/set_up_tutorial_balloon.cpp#L37
 usa	main	0x204b8f8	arm	672	ScriptCmdEditorPanel	main_0204b8f8_usa_stores	src/usa/main/script/script_cmd_editor_panel.c#L24
 usa	ov011	0x21e3190	arm	672	SetStaffRollPaused	ov011_021e3190_usa_recovered_types	src/usa/ov011_staff_roll/set_staff_roll_paused.c#L32
@@ -11459,9 +11478,11 @@ usa	ov007	0x21de960	arm	668	DestructRecordPlayer	ov007_021de960_usa_DestroyScene
 usa	main	0x206147c	arm	664	gpiCallCallback	main_0206147c_usa_gamespy	tools/GameSpy/src/GameSpy/GP/gpiCallback.c#gpiCallCallback
 usa	ov002	0x21eb5e4	arm	664	RankShopSales	ov002_021eb5e4_usa_m2c_abi_sweep_sp2p4_natural_s	src/usa/ov002_shop/rank_shop_sales.c#L30
 usa	ov012	0x21e75e4	arm	664	RenderObjectThumbnail	ov012_021e75e4_usa_RenderObjectThumbnail	src/usa/ov012_game_maker/render_object_thumbnail.cpp#L16
+usa	ov017	0x21edb4c	arm	664	AnimateGraphicsFrameCreation	ov017_021edb4c_usa_AnimateGraphicsFrameCreation	src/usa/ov017_graphics_editor/animate_graphics_frame_creation.cpp#L33
 usa	ov008	0x21e1d04	arm	660	ConfirmMakerName	ov008_021e1d04_usa_CommitTextEditorMode	src/usa/ov008_makermatic/confirm_maker_name.cpp#L29
 usa	ov016	0x21deab4	arm	660	DeleteShipScreen	ov016_021deab4_usa_m2c_consensus_sweep_sp2p4_byte	src/usa/ov016_ship/ship_screen_destruct.c#L72
 usa	ov017	0x21f20c4	arm	660	RenderColorButtonIcons	ov017_021f20c4_usa_Function	src/usa/ov017_graphics_editor/render_color_button_icons.cpp#L62
+usa	ov017	0x21f311c	arm	660	ShowEditedImageOnSubScreen	ov017_021f311c_usa_DrawGraphicsCanvasBorder_v0	src/usa/ov017_graphics_editor/show_edited_image_on_sub_screen.cpp#L44
 usa	ov019	0x220197c	arm	660	OpenEditorTimeCondition	ov019_0220197c_usa_RefreshEditorCoordinateControls	src/usa/ov019_microgame_editor/open_editor_time_condition.cpp#L47
 usa	ov026	0x21e8c38	arm	660	TvStage_StartIntro	ov026_021e8c38_usa_Start	src/usa/ov026_tv_stage/tv_stage_start_intro.cpp#L14
 usa	ov030	0x222686c	thumb	660	atermset_ScanAP	ov030_0222686c_usa_sdk	tools/pokebw2/lib/dwcutil/src/atermset.c#ScanAP
@@ -11511,6 +11532,7 @@ usa	ov018	0x21e54a0	arm	628	HandleNoteEditorPlayButton	ov018_021e54a0_usa_Select
 usa	ov030	0x2236c98	arm	628	scenesetlist_isPush	ov030_02236c98_usa_sdk	tools/pokebw2/lib/dwcutilui/src/scenesetlist.c#isPush
 usa	ov004	0x21e7068	arm	624	PressClassOk	ov004_021e7068_usa_SelectMenuStorageCategory	src/usa/ov004_company/press_class_ok.cpp#L39
 usa	ov007	0x21e0e78	arm	624	StartRecordRowDrag	ov007_021e0e78_usa_Function	src/usa/ov007_record_room/start_record_row_drag.cpp#L34
+usa	ov012	0x21e4c38	arm	624	OpenMakerImportAnimationChooser	ov012_021e4c38_usa_packed_v0	src/usa/ov012_game_maker/open_maker_import_animation_chooser.c#L38
 usa	ov017	0x21e675c	arm	624	OnGraphicsCanvasTouchDrag	ov017_021e675c_usa_variable_lifetimes	src/usa/ov017_graphics_editor/on_graphics_canvas_touch_drag.c#L32
 usa	ov029	0x21f2800	arm	624	RateShippedGame	ov029_021f2800_usa_CalculateRecordRating	src/usa/ov029_sales/rate_shipped_game.cpp#L31
 usa	ov030	0x22201a8	arm	624	DWCi_ProcessMatchSynTimeout	ov030_022201a8_usa_sdk	tools/NitroDWC/libraries/base/src/dwc_match.c#DWCi_ProcessMatchSynTimeout
@@ -12107,6 +12129,7 @@ usa	itcm	0x1ffdf44	arm	380	OS_IrqHandler_ThreadSwitch	itcm_01ffdf44_usa_asm	src/
 usa	main	0x206c698	arm	380	gt2Connect	main_0206c698_usa_sdk	tools/NitroDWC/libraries/gs/gt2/gt2Main.c#gt2Connect
 usa	ov004	0x21e57ac	arm	380	UpdateTechniqueButtons	ov004_021e57ac_usa_arithmetic	src/usa/ov004_company/update_technique_buttons.c#L18
 usa	ov007	0x21e3f40	arm	380	ScrollSelectedRecordIntoView	ov007_021e3f40_usa_ScrollSelectedRecordIntoView	src/usa/ov007_record_room/scroll_selected_record_into_view.c#L10
+usa	ov012	0x21e51d0	arm	380	AskImportMakerObject	ov012_021e51d0_usa_OpenNamedEditorRecordPrompt_v0	src/usa/ov012_game_maker/ask_import_maker_object.cpp#L35
 usa	ov013	0x21e32ac	arm	380	__sinit_ov013_021e32ac	ov013_021e32ac_usa_flat_globalinit	src/usa/ov013_record_maker/static_tables.cpp#L1
 usa	ov014	0x21e0084	arm	380	AskQuitComicHome	ov014_021e0084_usa_ShowRecordConfirmation	src/usa/ov014_comic_maker/ask_quit_comic_home.cpp#L21
 usa	ov018	0x21e50c4	arm	380	SelectSoundPanelEntry_021e50c4	ov018_021e50c4_usa_game_expression	src/usa/ov018_music_editor/select_sound_panel_entry_021e50c4.c#L30
@@ -12553,6 +12576,7 @@ usa	main	0x208b7c8	arm	292	NNSi_G2dTextCanvasDrawText	main_0208b7c8_usa_sdk	tool
 usa	main	0x2098710	arm	292	FS_LoadArchiveTables	main_02098710_usa_sdk	tools/NitroSDK/libraries/fs/src/fs_archive.c#FS_LoadArchiveTables
 usa	main	0x209af24	arm	292	TP_GetCalibratedPoint	main_0209af24_usa_sdk	tools/NitroSDK/libraries/spi/src/tp.c#TP_GetCalibratedPoint
 usa	main	0x20a9dc0	arm	292	round_decimal	main_020a9dc0_usa_RoundDecimal	src/usa/main/lib_c_runtime/round_decimal.cpp#L12
+usa	ov002	0x21e26b0	arm	292	UnlockFinalMenuEntries	ov002_021e26b0_usa_UnlockFinalMenuEntries	src/usa/ov002_shop/unlock_final_menu_entries.cpp#L18
 usa	ov002	0x21eb0c8	arm	292	DisplayMenuNumber	ov002_021eb0c8_usa_DisplayMenuNumber	src/usa/ov002_shop/display_menu_number.cpp#L14
 usa	ov004	0x21e5928	arm	292	ShowTechniqueDetails	ov004_021e5928_usa_ShowMenuPageLabel	src/usa/ov004_company/show_technique_details.cpp#L18
 usa	ov004	0x21e9c58	arm	292	StartSelectedLesson	ov004_021e9c58_usa_m2c_consensus_sweep_sp2p4_aggregate	src/usa/ov004_company/hint_page_lesson_start.c#L64
@@ -12806,6 +12830,7 @@ usa	main	0x2011e74	arm	260	OnRadioButtonPressed	main_02011e74_usa_selection_call
 usa	main	0x201321c	arm	260	DrawCanvasLine	main_0201321c_usa_DrawCanvasLine	src/usa/main/display/draw_canvas_line.cpp#L8
 usa	main	0x2013418	arm	260	DrawCanvasBrushLine	main_02013418_usa_DrawCanvasBrushLine	src/usa/main/display/draw_canvas_brush_line.cpp#L9
 usa	main	0x2019e60	arm	260	InitChannelBuffers	main_02019e60_usa_InitChannelBuffers	src/usa/main/wireless/init_channel_buffers.cpp#L23
+usa	main	0x203c7e0	arm	260	PlaceKeyboardCells	main_0203c7e0_usa_angr	src/usa/main/menu_ui/place_keyboard_cells.c#L35
 usa	main	0x2043694	arm	260	LoadMessageWindow	main_02043694_usa_flag_updates	src/usa/main/menu_ui/load_message_window.c#L26
 usa	main	0x20495b0	arm	260	ScriptCmdReadTouch	main_020495b0_usa_ReadTouchSampleToScriptVariables	src/usa/main/script/script_cmd_read_touch.cpp#L8
 usa	main	0x2053ae4	arm	260	_ReadUCS2CharFromUTF8String	main_02053ae4_usa_gamespy	tools/GameSpy/src/GameSpy/common/gsStringUtil.c#_ReadUCS2CharFromUTF8String
@@ -12993,6 +13018,7 @@ usa	main	0x20995d8	arm	244	FS_StartOverlay	main_020995d8_usa_sdk	tools/NitroSDK/
 usa	main	0x20a0474	arm	244	WmDataSharingReceiveCallback_Child	main_020a0474_usa_sdk	tools/NitroSDK/libraries/wm/src/wm_ds.c#WmDataSharingReceiveCallback_Child
 usa	ov000	0x21e1a88	arm	244	ShowTitle	ov000_021e1a88_usa_m2c_consensus_sweep_sp2p4_byte	src/usa/ov000_title/title_scene_destruct_show.c#L88
 usa	ov002	0x21e4164	arm	244	PlayShelfItem	ov002_021e4164_usa_ApplyMenuEntryStatusChange	src/usa/ov002_shop/play_shelf_item.cpp#L21
+usa	ov002	0x21e5b10	arm	244	SlideInBoothOptionDisplay	ov002_021e5b10_usa_InitializeMenuSlotDisplay	src/usa/ov002_shop/slide_in_booth_option_display.cpp#L15
 usa	ov002	0x21e9b38	arm	244	SetExitButtonEnabled	ov002_021e9b38_usa_SetPairedWidgetVisibility	src/usa/ov002_shop/set_exit_button_enabled.cpp#L22
 usa	ov002	0x21ebc28	arm	244	CollectScoredMenuEntries	ov002_021ebc28_usa_CollectScoredMenuEntries_v0	src/usa/ov002_shop/collect_scored_menu_entries.cpp#L13
 usa	ov004	0x21dea48	arm	244	DrawCenteredLabel	ov004_021dea48_usa_DrawCenteredLabel	src/usa/ov004_company/draw_centered_label.cpp#L25
@@ -13227,6 +13253,7 @@ usa	ov017	0x21f5f7c	arm	224	IsGraphicsEditLocked	ov017_021f5f7c_usa_CheckGraphic
 usa	ov017	0x21f944c	arm	224	StartAnimationSourceSelector	ov017_021f944c_usa_ResetSelectedGraphicsTool	src/usa/ov017_graphics_editor/start_animation_source_selector.cpp#L25
 usa	ov017	0x21fc6c0	arm	224	PressObjectSizeBack	ov017_021fc6c0_usa_ActivateGraphicsSelectionPanel	src/usa/ov017_graphics_editor/press_object_size_back.cpp#L28
 usa	ov018	0x21e95b0	arm	224	HandleNoteEditorUndoButton	ov018_021e95b0_usa_UpdateSceneControls	src/usa/ov018_music_editor/handle_note_editor_undo_button.cpp#L25
+usa	ov018	0x21e9b68	arm	224	ClearSelectedNoteRange	ov018_021e9b68_usa_ClearSelectedNoteRange	src/usa/ov018_music_editor/clear_selected_note_range.cpp#L21
 usa	ov018	0x21eec20	arm	224	ShowSoundPanelPrompt	ov018_021eec20_usa_ShowSoundPanelPrompt	src/usa/ov018_music_editor/show_sound_panel_prompt.cpp#L17
 usa	ov019	0x21efb48	arm	224	ShowEditorRuleListPanels	ov019_021efb48_usa_native_null	src/usa/ov019_microgame_editor/show_editor_rule_list_panels.cpp#L26
 usa	ov019	0x21f7b18	arm	224	LoadEditorPromptTilemap_021f7b18	ov019_021f7b18_usa_context	src/usa/ov019_microgame_editor/buffered_prompt_region_tilemaps.c#L35
