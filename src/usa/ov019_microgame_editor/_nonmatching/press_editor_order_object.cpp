@@ -1,159 +1,113 @@
-/* WarioWare D.I.Y., ARM946E-S. */
-typedef int s32;
-typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+#include "generated/member_callback.h"
+#include "wwdiy/microgame_editor.h"
+#include "wwdiy/save_access.h"
+#include "wwdiy/scene.h"
 
-struct Pad56_21f0d80 { int words[14]; };
-struct SceneBase_21f0d80 { int base; void Handle(); };
-struct SceneDerived_21f0d80 : Pad56_21f0d80, SceneBase_21f0d80 { void Handle(); };
-typedef void (SceneDerived_21f0d80::*DerivedFn)();
-typedef void (SceneBase_21f0d80::*BaseFn)();
+/* EditorControl.attr164 as bit fields. */
+struct SpriteAttributes {
+  unsigned short tile : 12, palette : 4;
+};
+struct ControlBits {
+  u8 visible : 1;
+};
+extern "C" {
+extern MemberCallbackRecord gMicrogameEditorCallbacks[];
+extern u8 gMicrogameEditorFolder[], str_GTCEPri1_NSCR[];
+u8 *GetObjectName(u8 *game, int object);
+int CountActiveMicrogameObjects(u8 *game);
+void PlaySoundEffect(void *, int), SetSpriteAnimationIndex(u8 *image, short animation), SetControlVisibility(void *, int),
+    MoveMotionIntoPosition(EditorControl *), PlaceDisplayObject(EditorControl *, short x, short y),
+    PlaceDisplayObjectAt(EditorControl *, EditorControl *other), PositionObjectSelectionCursor(MicrogameEditor *),
+    LoadEditorBackgrounds(MicrogameEditor *, int),
+    DrawObjectLabelText(MicrogameEditor *, int object, EditorControl *, u8 *name, int color),
+    ShowObjectInfoPanel(MicrogameEditor *), PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord),
+    SetRomDirectory(u8 *folder), LoadScreenTilemap(BgLayer *, u8 *name, int, int),
+    FillTilemapSequence(BgLayer *, int, int, int, int, int);
+}
+#define CALLBACK_PANEL_IN_PLACE 173
+#pragma always_inline on
+static inline void SetPalette(EditorControl *control, int palette) {
+  ((SpriteAttributes *)&control->attr164)->palette = palette;
+}
 
-struct Entry_21f0d80 {
-    u8 pad_0[0xc8];
-    u8 sub_c8[0xde - 0xc8];
-    u8 order;
-    u8 pad_df[0x164 - 0xdf];
-    u16 low : 12;
-    u16 mode : 4;
-    u8 pad_166[0x170 - 0x166];
-};
-
-struct Arg_21f0d80 {
-    u8 pad_0[0xbc];
-    u8 selection;
-};
-
-struct Scene_21f0d80 {
-    u8 pad_0[0x29d8];
-    u8 sound_29d8[0x21828 - 0x29d8];
-    Entry_21f0d80 a[15];
-    Entry_21f0d80 current;
-    u8 widget_22f28[0x40];
-    u8 active : 1;
-    u8 pad_22f69[0x232e0 - 0x22f69];
-    Entry_21f0d80 b[15];
-    Entry_21f0d80 c[15];
-    Entry_21f0d80 d[15];
-    u8 pad_27390[0x2b74d - 0x27390];
-    s8 ids[0x2b768 - 0x2b74d];
-    s32 selected;
-    u8 pad_2b76c[0x2b814 - 0x2b76c];
-    s32 selected2;
-};
-
-extern "C" void *GetObjectName(s32, s32);
-extern "C" s32 CountActiveMicrogameObjects(s32);
-extern "C" s32 gSaveWriteRecord;
-extern "C" DerivedFn gMicrogameEditorCallbacks[];
-extern "C" u8 str_GTCEPri1_NSCR[];
-extern "C" void PlaySoundEffect(void *, s32);
-extern "C" void SetSpriteAnimationIndex(void *, s32);
-extern "C" void SetControlVisibility(void *, s32);
-extern "C" void MoveMotionIntoPosition(void *);
-extern "C" void PlaceDisplayObject(void *, s32, s32);
-extern "C" void PlaceDisplayObjectAt(void *, void *);
-extern "C" void PositionObjectSelectionCursor(Scene_21f0d80 *);
-extern "C" void LoadEditorBackgrounds(Scene_21f0d80 *, s32);
-extern "C" void DrawObjectLabelText(Scene_21f0d80 *, s32, Entry_21f0d80 *, void *, s32);
-extern "C" void ShowObjectInfoPanel(Scene_21f0d80 *);
-extern "C" void PositionEditorPanel_02204278(Scene_21f0d80 *, BaseFn);
-
-struct Object_0220f170 {
-    void method_0200136c();
-};
-extern "C" Object_0220f170 gMicrogameEditorFolder;
-struct Object_021a0ad0 {
-    void method_02009380(void *, s32, s32);
-};
-extern "C" Object_021a0ad0 gBgLayers;
-struct Object_021a0b0c {
-    void method_02009770(s32, s32, s32, s32, s32);
-};
-extern "C" Object_021a0b0c target_021a0b0c;
+static inline void RefreshLabels(MicrogameEditor *editor) {
+  int count;
+  EditorControl *icon;
+  EditorControl *label;
+  int place;
+  EditorControl *plate;
+  int id;
+  int i;
+  count = CountActiveMicrogameObjects(gSaveManager.EditedGameSlot());
+  for (place = 0; place < count; place++) {
+    if (editor->object == editor->objectOrder[place])
+      break;
+  }
+  for (i = 0; i < count; i++) {
+    id = editor->objectOrder[i];
+    if (i == place) {
+      EditorControl *control = &editor->controls21828[id];
+      control->drawOrder = 0;
+      SetPalette(control, 0);
+      plate = &editor->controls24870[id];
+      SetSpriteAnimationIndex(plate->image, 0xdb);
+      plate->drawOrder = 0;
+      icon = &editor->controls232E0[id];
+      icon->drawOrder = 0;
+      label = &editor->controls25E00[id];
+      SetPalette(label, 0);
+      label->drawOrder = 0;
+      PlaceDisplayObjectAt(&editor->control22DB8, control);
+      editor->control22DB8.drawOrder = 0;
+    } else {
+      EditorControl *control = &editor->controls21828[id];
+      SetPalette(control, 2);
+      control->drawOrder = i + 1;
+      plate = &editor->controls24870[id];
+      plate->drawOrder = i + 1;
+      icon = &editor->controls232E0[id];
+      icon->drawOrder = i + 1;
+      label = &editor->controls25E00[id];
+      SetPalette(label, 2);
+      label->drawOrder = i + 1;
+      SetSpriteAnimationIndex(plate->image, 0xda);
+    }
+    int step = i - place;
+    short x = step + 93;
+    short y = 74 - (step + 1) * 14;
+    PlaceDisplayObject(plate, x, y);
+    PlaceDisplayObject(icon, x, y);
+    PlaceDisplayObject(label, x - 46, y);
+    DrawObjectLabelText(editor, id, label, GetObjectName(gSaveManager.EditedGameSlot(), id), i <= place ? 0xe : 0xc);
+  }
+}
 
 /* Press handler of an object's card in the layer order view: selects the
  * object, shows its name panel, brings its card and label to the front and
  * spreads the labels of the others around it. */
-extern "C" void PressEditorOrderObject(Scene_21f0d80 *self, Arg_21f0d80 *arg)
-{
-    Entry_21f0d80 *e;
-    s16 x;
-    Entry_21f0d80 *c;
-    s16 y;
-    Entry_21f0d80 *b;
-    s32 priority;
-    Entry_21f0d80 *d;
-    s32 sel;
-    s32 found;
-    s32 i;
-    s32 id;
-    s32 count;
-
-    self->active = 1;
-    SetControlVisibility(self->widget_22f28, 1);
-    gMicrogameEditorFolder.method_0200136c();
-    gBgLayers.method_02009380(str_GTCEPri1_NSCR, 0, 0);
-    target_021a0b0c.method_02009770(3, 4, 0x1e1, 0x20, 5);
-    PlaceDisplayObjectAt(&self->current, &self->a[self->selected]);
-    sel = arg->selection;
-    if (self->selected != sel) {
-        self->selected = sel;
-        self->selected2 = sel;
-        ShowObjectInfoPanel(self);
-        PositionEditorPanel_02204278(self, static_cast<BaseFn>(gMicrogameEditorCallbacks[173]));
-    }
-    MoveMotionIntoPosition(&self->a[self->selected]);
-    count = CountActiveMicrogameObjects(gSaveWriteRecord);
-    for (found = 0; found < count; found++) {
-        if (self->selected == self->ids[found]) {
-            break;
-        }
-    }
-    for (i = 0; i < count; i++) {
-        id = self->ids[i];
-        if (i == found) {
-            e = &self->a[id];
-            e->order = 0;
-            e->mode = 0;
-            c = &self->c[id];
-            SetSpriteAnimationIndex(c->sub_c8, 0xdb);
-            c->order = 0;
-            b = &self->b[id];
-            d = &self->d[id];
-            b->order = 0;
-            d->mode = 0;
-            d->order = 0;
-            PlaceDisplayObjectAt(&self->current, e);
-            self->current.order = 0;
-        } else {
-            e = &self->a[id];
-            e->mode = 2;
-            e->order = i + 1;
-            c = &self->c[id];
-            c->order = i + 1;
-            b = &self->b[id];
-            b->order = i + 1;
-            d = &self->d[id];
-            d->mode = 2;
-            d->order = i + 1;
-            SetSpriteAnimationIndex(c->sub_c8, 0xda);
-        }
-        x = i - found + 0x5d;
-        y = 0x4a - (x - 0x5d + 1) * 14;
-        PlaceDisplayObject(c, x, y);
-        PlaceDisplayObject(b, x, y);
-        PlaceDisplayObject(d, (s16)(x - 0x2e), y);
-        if (i <= found) {
-            priority = 0xe;
-        } else {
-            priority = 0xc;
-        }
-        DrawObjectLabelText(self, id, d, GetObjectName(gSaveWriteRecord, id), priority);
-    }
-    PositionObjectSelectionCursor(self);
-    LoadEditorBackgrounds(self, 0);
-    PlaySoundEffect(self->sound_29d8, 0xd4);
+extern "C" void PressEditorOrderObject(MicrogameEditor *editor, EditorControl *card) {
+  ((ControlBits *)&editor->panel22F28.flags40)->visible = 1;
+  SetControlVisibility(&editor->panel22F28, 1);
+  SetRomDirectory(gMicrogameEditorFolder);
+  LoadScreenTilemap(gBgLayers, str_GTCEPri1_NSCR, 0, 0);
+  FillTilemapSequence(&gMainBg3, 3, 4, 0x1e1, 0x20, 5);
+  PlaceDisplayObjectAt(&editor->control22DB8, &editor->controls21828[editor->object]);
+  int object = card->id;
+  if (editor->object != object) {
+    editor->object = object;
+    editor->chosenObject = object;
+    ShowObjectInfoPanel(editor);
+    MemberCallbackRecord callback = gMicrogameEditorCallbacks[CALLBACK_PANEL_IN_PLACE];
+    callback.encodedThisAdjustment -= 0x70;
+    PositionEditorPanel_02204278(editor, callback);
+  }
+  MoveMotionIntoPosition(&editor->controls21828[editor->object]);
+  RefreshLabels(editor);
+  PositionObjectSelectionCursor(editor);
+  LoadEditorBackgrounds(editor, 0);
+  PlaySoundEffect(editor->soundEffects, 0xd4);
 }

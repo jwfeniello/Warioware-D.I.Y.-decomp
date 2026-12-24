@@ -18,6 +18,49 @@ void DrawOrientedText(SceneTextCanvas *, int x, int y, int color, int flags, con
 /* A view entered as 5 + data_021a2be0 (see enum ShopView). */
 #define SHOP_VIEW_5 5
 
+#pragma always_inline on
+static inline void SplitNumber(unsigned *digits, unsigned count, unsigned number) {
+  for (unsigned i = 0; i < count; i++) {
+    int quotient = _s32_div_f(number, 10);
+    digits[i] = number - quotient * 10;
+    number = quotient;
+  }
+}
+void CopyWideSpace(char *), CopyWideDigit(char *, unsigned digit);
+static inline void FormatNumber(char *text, unsigned capacity, unsigned value, unsigned count, bool pad, bool ascii) {
+  int leading;
+  char *end;
+  unsigned digits[10];
+  if (count > 10) {
+    text[0] = 0;
+  } else {
+    end = text + capacity;
+    leading = 1;
+    SplitNumber(digits, count, value);
+    for (unsigned i = 0; i < count && text < end; i++) {
+      unsigned digit = digits[count - 1 - i];
+      if (digit || !leading || i == count - 1) {
+        if (ascii)
+          *text++ = '0' + digit;
+        else {
+          CopyWideDigit(text, digit);
+          text += 3;
+        }
+        leading = 0;
+      } else {
+        if (pad) {
+          CopyWideSpace(text);
+          text += 3;
+        }
+      }
+    }
+    if (text >= end)
+      text = end - 1;
+    while (text < end)
+      *text++ = 0;
+  }
+}
+
 /* Draws one line of the sales ranking (DrawRankingNames): the creation's
  * title and its maker, both centred in their columns, and the copies sold,
  * right-aligned without leading zeros. An empty rank shows "--------" for
@@ -48,33 +91,10 @@ extern "C" void DrawRankingLine(ShopScene *, SceneTextCanvas *canvas, ShopRankEn
         DrawOrientedText(canvas, titleX, y, TEXT_COLOR, MENU_TEXT_CENTERED, none);
         DrawOrientedText(canvas, makerX, y, TEXT_COLOR, MENU_TEXT_CENTERED, none);
     } else {
-        /* The number becomes text through a 10-byte buffer, probably an
-         * inlined routine. */
-        u8 text[10];
-        int digits[10];
-        unsigned i;
-        int number = *(volatile unsigned short *)&entry->value;
-        u8 *dest = text;
-        int leading = 1;
-        u8 *end = text + 10;
-        for (i = 0; i < SALES_DIGITS; i++) {
-            int quotient = _s32_div_f(number, 10);
-            digits[i] = number - quotient * 10;
-            number = quotient;
-        }
-        for (i = 0; i < SALES_DIGITS && dest < end; i++) {
-            int digit = digits[SALES_DIGITS - 1 - i];
-            if (digit == 0 && leading && i != SALES_DIGITS - 1)
-                continue;
-            leading = 0;
-            *dest++ = digit + '0';
-        }
-        if (dest >= end)
-            dest = end - 1;
-        while (dest < end)
-            *dest++ = 0;
+        char text[10];
+        FormatNumber(text, sizeof(text), entry->value, SALES_DIGITS, false, true);
         DrawOrientedText(canvas, titleX, y, TEXT_COLOR, MENU_TEXT_CENTERED, entry->name);
         DrawOrientedText(canvas, makerX, y, TEXT_COLOR, MENU_TEXT_CENTERED, entry->info);
-        DrawOrientedText(canvas, salesX, y, TEXT_COLOR, TEXT_RIGHT, text);
+        DrawOrientedText(canvas, salesX, y, TEXT_COLOR, TEXT_RIGHT, (u8 *)text);
     }
 }

@@ -32,7 +32,10 @@ extern "C" void FinishCrateShip(CenterScene *scene) {
     record->filled = 1;
     record->downloads = 0;
     u8 *header = GetSendBuffer(scene, gCenterCrateKind, 0);
-    MI_CpuCopy8(header, gCenterCrateHeaders + gCenterCrateKind * 512 + gCenterCrateSlot * 256, 256);
+    /* The address is built in steps to match. */
+    int row = gCenterCrateKind * (CENTER_CRATE_SLOTS * SAVE_HEADER_SIZE);
+    row += (int)gCenterCrateHeaders;
+    MI_CpuCopy8(header, (u8 *)row + gCenterCrateSlot * SAVE_HEADER_SIZE, SAVE_HEADER_SIZE);
     ShowWindowText(scene, GetMessageString(gMessageBank, CENTER_MESSAGE(0x4B)),
                    &scene->control28610, &scene->baseWindow1);
     SceneCallback onClose = gCenterSteps[CENTER_STEP_CLOSE_SHELF_AFTER_CRATE_SHIP];

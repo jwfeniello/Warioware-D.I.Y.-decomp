@@ -278,7 +278,9 @@ typedef struct MakerWidget {
     unsigned char pad22[0x24 - 0x22];
     unsigned char motion[8];       /* 0x24 its animation (UpdateAnimationTimer, PushAnimationChangeKeyframe) */
     unsigned char flags2C;         /* 0x2C MAKER_ACTIVE */
-    unsigned char pad2D[0x38 - 0x2D];
+    unsigned char pad2D[0x30 - 0x2D];
+    int motionSpeed;               /* 0x30 the motion's timer units per frame */
+    unsigned char pad34[0x38 - 0x34];
     short motionX;                 /* 0x38 the motion's x and y (motion + 0x14, + 0x16) */
     short motionY;                 /* 0x3A; the song overview sets -16 for a long game, probably 16 pixels up */
     unsigned char pad3C[0x58 - 0x3C];
@@ -286,7 +288,9 @@ typedef struct MakerWidget {
     SceneCallback step;            /* 0x5C called every frame while set */
     unsigned char pad64[0x6C - 0x64];
     SceneCallback onPress;         /* 0x6C press handler (scene, widget) */
-    unsigned char pad74[0xB4 - 0x74];
+    unsigned char pad74[0xA4 - 0x74];
+    SceneCallback callbackA4;      /* 0xA4 as MenuList's; set on the animation previews */
+    unsigned char padAC[0xB4 - 0xAC];
     SceneCallback done;            /* 0xB4 called when its animation ends */
     unsigned char id;              /* 0xBC button number: the art item, length option, ... */
     unsigned char padBD[0xC0 - 0xBD];
@@ -305,10 +309,12 @@ MAKER_FIELD(MakerWidget, x, 0x14);
 MAKER_FIELD(MakerWidget, flags, 0x20);
 MAKER_FIELD(MakerWidget, motion, 0x24);
 MAKER_FIELD(MakerWidget, flags2C, 0x2C);
+MAKER_FIELD(MakerWidget, motionSpeed, 0x30);
 MAKER_FIELD(MakerWidget, motionY, 0x3A);
 MAKER_FIELD(MakerWidget, receiver, 0x58);
 MAKER_FIELD(MakerWidget, step, 0x5C);
 MAKER_FIELD(MakerWidget, onPress, 0x6C);
+MAKER_FIELD(MakerWidget, callbackA4, 0xA4);
 MAKER_FIELD(MakerWidget, done, 0xB4);
 MAKER_FIELD(MakerWidget, id, 0xBC);
 MAKER_FIELD(MakerWidget, image, 0xC8);

@@ -1,6 +1,7 @@
-#include "wwdiy/saved_game_view.h"
+#include "wwdiy/saved_microgame.h"
 
 #define MESSAGE_OBJECT_NAME 0x25 /* "OBJECT", the default object name */
+#define OBJECT_SIZES 4
 
 /* The packed condition and action `i` of a rule (SavedRules). Written as one
  * byte sum each: through the structs the compiler shares the address
@@ -13,42 +14,47 @@
     ((u8 *)(game) + GAME_RULE_ACTIONS + RULE_OFFSET(object, rule) + (i) * GAME_ACTION_SIZE)
 
 extern "C" {
-extern char gMessageBank[];
-int IsObjectSlotUsed(SavedGameView *, signed char object),
-    IsMicrogameObjectNameTaken(SavedGameView *, char *name, int object);
-unsigned GetFreeObjectTileCount(SavedGameView *), strlen(const char *);
+extern u8 gMessageBank[];
+int IsObjectSlotUsed(SavedMicrogame *, int object),
+    IsMicrogameObjectNameTaken(SavedMicrogame *, u8 *name, int object);
+unsigned GetFreeObjectTileCount(SavedMicrogame *);
 char *GetMessageString(void *, int);
-void CopyNameWithCyclingSuffix(SavedGameView *, char *from, char *to, int addSuffix),
+void CopyNameWithCyclingSuffix(SavedMicrogame *, char *from, u8 *to, int addSuffix),
     WriteRuleBits(u8 *, unsigned bit, unsigned width, unsigned value);
+}
+
+static inline int IsObjectSize(int size) {
+    int valid = 0;
+    if (size < 0)
+        return valid;
+    if (size < OBJECT_SIZES)
+        valid = 1;
+    return valid;
 }
 
 /* Makes an empty object of size `size` (0-3) in the free slot `object`: named
  * "OBJECT" + a letter (the next free one), without rules or arts. Fails
  * (returns 0) when the slot is in use or the free art blocks do not hold
  * one frame of that size. */
-extern "C" int CreateMicrogameObject(SavedGameView *game, int object, int size) {
+extern "C" int CreateMicrogameObject(SavedMicrogame *game, int object, int size) {
     if (object < 0 || object >= MICROGAME_OBJECTS)
         return 0;
-    u8 valid = size >= 0 && size < 4 ? 1 : 0;
-    if (!(valid == 1))
+    if (!IsObjectSize(size))
         return 0;
     if (IsObjectSlotUsed(game, object))
         return 0;
     int side = size + 1;
     if (GetFreeObjectTileCount(game) < (u16)(side * side))
         return 0;
-    SavedObjectView &record = game->objects[object];
-    record.used = 1;
-    record.size = size;
+    SavedObject *record = &GAME_OBJECT(game, object);
+    record->used = 1;
+    record->size = size;
     CopyNameWithCyclingSuffix(game, GetMessageString(gMessageBank, MESSAGE_OBJECT_NAME),
-                              record.name, 1);
+                              record->name, 1);
     for (int i = 0; i < MICROGAME_OBJECTS; ++i) {
-        if (!IsMicrogameObjectNameTaken(game, record.name, object))
+        if (!IsMicrogameObjectNameTaken(game, record->name, object))
             break;
-        /* The suffix letter, reached from the record's start (+ 1, the
-         * name's offset less one). */
-        SavedObjectView *named = game->objects + object;
-        ((u8 *)named)[strlen(named->name) + 1]++;
+        NextObjectNameLetter(GetRecord(game, object));
     }
     for (int rule = 0; rule < MICROGAME_RULES; ++rule) {
         for (int i = 0; i < MICROGAME_RULE_ITEMS; ++i) {
@@ -57,12 +63,12 @@ extern "C" int CreateMicrogameObject(SavedGameView *game, int object, int size) 
                           RULE_LOCK_WIDTH, RULE_LOCK_NONE);
         }
         for (int i = 0; i < MICROGAME_RULE_ITEMS; ++i) {
-            u8 *action = ACTION_BITS(game, object, rule, i);
-            WriteRuleBits(action, RULE_KIND_BIT, RULE_KIND_WIDTH, 0);
-            WriteRuleBits(action, RULE_ACTION_LOCK_BIT, RULE_LOCK_WIDTH, RULE_LOCK_NONE);
+            WriteRuleBits(ACTION_BITS(game, object, rule, i), RULE_KIND_BIT, RULE_KIND_WIDTH, 0);
+            WriteRuleBits(ACTION_BITS(game, object, rule, i), RULE_ACTION_LOCK_BIT, RULE_LOCK_WIDTH,
+                          RULE_LOCK_NONE);
         }
     }
     for (int art = 0; art < MICROGAME_ARTS; ++art)
-        record.arts[art].frameCount = 0;
+        GAME_OBJECT(game, object).arts[art].frameCount = 0;
     return 1;
 }
