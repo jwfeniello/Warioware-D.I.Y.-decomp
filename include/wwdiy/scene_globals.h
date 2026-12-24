@@ -33,24 +33,24 @@ typedef struct SceneGlobals {
     unsigned char unknown02;            /* 0x002 data_021a2b5e, ov013 */
     unsigned char unknown03;            /* 0x003 gCenterFriendsChanged, ov005 */
     unsigned char unknown04;            /* 0x004 data_021a2b60, ov018 */
-    unsigned char unknown05;            /* 0x005 StartCompanyScene_bss_021a2b61, ov004 */
+    unsigned char unknown05;            /* 0x005 gCompanyJobGroups */
     unsigned char companyDojoResult;    /* 0x006 gCompanyDojoResult */
     unsigned char unknown07;            /* 0x007 data_021a2b63, ov015, ov017: skips the copy of the part being edited */
-    unsigned char unknown08;            /* 0x008 data_021a2b64, ov004 */
+    unsigned char unknown08;            /* 0x008 gRecordsMakerOpen */
     unsigned char unknown09;            /* 0x009 gCenterUserDataChanged, ov005 */
     unsigned char makerImporting;       /* 0x00A gMakerImporting */
     unsigned char unknown0B;            /* 0x00B gShopEntryHome, in entry mode 2 the shop opens its home view instead of a booth */
     unsigned char unknown0C;            /* 0x00C data_021a2b68, the shop: probably music timing; copied to Shelf.showSlotMark */
-    unsigned char unknown0D;            /* 0x00D StartCompanyScene_bss_021a2b69, ov004 */
+    unsigned char unknown0D;            /* 0x00D gCompanyTechniqueGroups */
     unsigned char unknown0E;            /* 0x00E data_021a2b6a, ov018 */
     unsigned char unknown0F;            /* 0x00F data_021a2b6b, ov018 */
-    unsigned char unknown10;            /* 0x010 data_021a2b6c, ov004 */
-    unsigned char unknown11;            /* 0x011 data_021a2b6d, ov004 */
+    unsigned char unknown10;            /* 0x010 gDojoOpen */
+    unsigned char unknown11;            /* 0x011 gGamesMakerOpen */
     unsigned char comicImporting;       /* 0x012 gComicImporting */
-    unsigned char unknown13;            /* 0x013 data_021a2b6f, ov004 */
+    unsigned char unknown13;            /* 0x013 gComicsMakerOpen */
     unsigned char unknown14;            /* 0x014 data_021a2b70, ov019: probably set when the editor opens for a lesson */
     unsigned char companyLesson;        /* 0x015 gCompanyLesson */
-    unsigned char unknown16;            /* 0x016 data_021a2b72, ov004: 1 shows the leave button in the problem room */
+    unsigned char unknown16;            /* 0x016 gCompanyEntryMode: 1 shows the leave button in the problem room */
     unsigned char companyLessonKind;    /* 0x017 gCompanyLessonKind */
     unsigned char unknown18;            /* 0x018 data_021a2b74, SceneHeapGlobals.largeFromTop */
     unsigned char unknown19;            /* 0x019 data_021a2b75, ov013, ov018 */

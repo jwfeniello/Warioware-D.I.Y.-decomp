@@ -11,7 +11,7 @@ extern "C" void BuildRecordBankPlaylist(RecordPlayer *player, int group) {
       for (int bank = 0; bank < RECORD_BANKS; bank++) {
         if (order == player->recordBanks[bank].position) {
           for (int slot = 0; slot < RECORD_BANK_SLOTS; slot++) {
-            if (player->slots[bank][slot].present) {
+            if (player->slots[bank][slot].length) {
               player->playlist[player->playlistCount].bank = bank;
               player->playlist[player->playlistCount].slot = slot;
               player->playlistCount++;
@@ -24,7 +24,7 @@ extern "C" void BuildRecordBankPlaylist(RecordPlayer *player, int group) {
   } else {
     int bank = group - 1;
     for (int slot = 0; slot < RECORD_BANK_SLOTS; slot++) {
-      if (player->slots[bank][slot].present) {
+      if (player->slots[bank][slot].length) {
         player->playlist[player->playlistCount].bank = bank;
         player->playlist[player->playlistCount].slot = slot;
         player->playlistCount++;

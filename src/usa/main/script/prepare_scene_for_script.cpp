@@ -28,7 +28,7 @@ extern u8 target_021a2b63;
 extern u8 target_021a2b68;
 extern u8 target_021a2b75;
 extern int gMusicEditPatternIndex;
-extern int target_021a2bbc;
+extern int gGraphicsPartNameMessage;
 extern int gGraphicsEditObject;
 extern u8 *target_021a2be8;
 extern int target_021a2c40;
@@ -36,7 +36,7 @@ extern u8 *gMusicEditSong;
 extern int gGraphicsEditAnimation;
 extern u8 target_020c0b56;
 extern int target_020c0b60;
-extern int target_020c0b6c;
+extern int gGraphicsPartSource;
 }
 
 /* Sets the global variables that the next screen starts from, before a script
@@ -76,8 +76,8 @@ extern "C" void PrepareSceneForScript(EventProc *proc, int mode, int option, int
         gGraphicsEditObject = 0;
         gGraphicsEditAnimation = 0;
         gGraphicsEditFrame = 0;
-        target_021a2bbc = MESSAGE_MONSTER;
-        target_020c0b6c = GetBuiltinGameBPath(SAVE_KIND_GAME, 0);
+        gGraphicsPartNameMessage = MESSAGE_MONSTER;
+        gGraphicsPartSource = GetBuiltinGameBPath(SAVE_KIND_GAME, 0);
         {
           void *volatile *manager = &gSaveWriteRecord;
           EraseObjectFrameRect(*manager, 0, 0, 0, 0, 0, 64, 64);

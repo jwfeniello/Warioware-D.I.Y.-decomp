@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 int ObjectRulesUseArt(u8 *, int, int);
 void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord), SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, int, int, int, int, int, int), ShowPromptChoice2(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord,
@@ -46,11 +46,11 @@ extern "C" void PressDeleteAnimationButton(GraphicsObjectMenu *menu,
     ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     SetLargePromptLayoutMessage(menu, PROMPT_CONFIRM_DELETE, &menu->tilemaps[2], 512);
     MemberCallbackRecord callback0, callback1, callback2;
-    callback2 = target_02205524[CALLBACK_DELETE_ANIMATION];
+    callback2 = gObjectMenuCallbacks[CALLBACK_DELETE_ANIMATION];
     callback2.encodedThisAdjustment -= 112;
-    callback1 = target_02205524[CALLBACK_REFRESH_PREVIEW];
+    callback1 = gObjectMenuCallbacks[CALLBACK_REFRESH_PREVIEW];
     callback1.encodedThisAdjustment -= 112;
-    callback0 = target_02205524[CALLBACK_PLAY_SOUND];
+    callback0 = gObjectMenuCallbacks[CALLBACK_PLAY_SOUND];
     callback0.encodedThisAdjustment -= 112;
     ShowPromptChoice2(menu, 0, callback0, gNoCallback, callback1, callback2,
                     gNoCallback);

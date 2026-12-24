@@ -9,7 +9,7 @@ extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern u8 gBgLayers[]; /* the tilemap DrawNumberAlt writes into */
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 /* (n + 1) squared: the 16x16 cells of one frame of an object of size n. */
 int GetArtBlocksPerFrame(int);
 int GetFreeObjectTileCount(u8 *);
@@ -44,7 +44,7 @@ extern "C" void AnimateObjectSizeCost(GraphicsObjectMenu *menu) {
     SetMotionReverse(&menu->nameEditor.buttons[1], 1);
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
     StartMotionDelay(&menu->vtable38, 8);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_ANIMATION_NAME];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_OPEN_ANIMATION_NAME];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->animationEndCallback = cb;
   }

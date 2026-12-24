@@ -131,9 +131,8 @@ end:
   u32 pal = ((u32)scene->base.control.timer >> 14 & 0xf) << 10;
   QueueCanvasToVramDmaCopy(&scene->image2640, GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, pal, tile, 0x400);
   QueueCanvasToVramDmaCopy(&scene->image2640, GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_OBJ, pal, tile + 0x400, 0x400);
-  /* promptSprite + 0x170 (scene + 0x1DE94): probably whether the prompt
-   * sprite is busy. */
-  if (*(s32 *)&scene->promptSprite[0x170] == 0) {
+  /* Not while the saving window is shown. */
+  if (scene->promptSprite.state == 0) {
     IncrementCounter(scene, 0);
   }
 }

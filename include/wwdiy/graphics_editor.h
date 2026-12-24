@@ -145,7 +145,13 @@ typedef struct GraphicsWidget {
     unsigned char pad64[0x6C - 0x64];
     GraphicsCallback pressCallback;    /* 0x6C press handler (editor, widget): the picker buttons
                                         *      get ShowFramePickerFrames and others */
-    unsigned char pad74[0xA4 - 0x74];
+    GraphicsCallback releaseCallback;  /* 0x74 MenuSprite.release: the resize cursor has one */
+    unsigned char pad7C[0x8C - 0x7C];
+    GraphicsCallback hold8C;           /* 0x8C and 0x94 as in MenuSprite: called while the widget is held */
+    GraphicsCallback hold94;           /*      (DragFrameResizeCursor for the resize cursor) */
+    GraphicsCallback callback9C;       /* 0x9C MenuSprite.callback9C, probably called on a repeat while
+                                        *      held: buttons 19, 20, 26 and 27 and the frame step
+                                        *      buttons have one */
     GraphicsCallback callbackA4;       /* 0xA4 set on a pressed button by SwapCanvasUndoBuffer;
                                         *      the callbacks clear it when they run */
     unsigned char padAC[0xB4 - 0xAC];
@@ -190,6 +196,9 @@ GRAPHICS_EDITOR_FIELD(GraphicsWidget, touchIndex, 0x1E);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, touchX, 0x54);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, pad22, 0x22);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, motion, 0x24);
+GRAPHICS_EDITOR_FIELD(GraphicsWidget, releaseCallback, 0x74);
+GRAPHICS_EDITOR_FIELD(GraphicsWidget, hold8C, 0x8C);
+GRAPHICS_EDITOR_FIELD(GraphicsWidget, callback9C, 0x9C);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, callbackA4, 0xA4);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, callback, 0xB4);
 GRAPHICS_EDITOR_FIELD(GraphicsWidget, id, 0xBC);
@@ -227,21 +236,30 @@ typedef struct GraphicsWidgetList {
     unsigned char pad1E[0x20 - 0x1E];
     unsigned char flags20;             /* 0x20 bit 7 written by SetGraphicsEditorControlsFlag,
                                         *      as GraphicsWidget.touchDisabled */
-    unsigned char pad21[0x2C - 0x21];
+    unsigned char flags21;             /* 0x21 bit 0 set for pickerAnimationPanel (InitGraphicsEditorScene) */
+    unsigned char pad22[0x2C - 0x22];
     unsigned char active : 1;          /* 0x2C bit 0 (SetAnimationActive) */
     unsigned char motionFlags : 7;
     unsigned char pad2D[0x38 - 0x2D];
     short originX;                     /* 0x38 as in GraphicsWidget; AnimateGraphicsFrameDeletion */
     short originY;                     /* 0x3A moves those of playerFrames up */
-    unsigned char pad3C[0x5C - 0x3C];
+    unsigned char pad3C[0x58 - 0x3C];
+    void *receiver;                    /* 0x58 as GraphicsWidget.receiver */
     GraphicsCallback updateCallback;   /* 0x5C as GraphicsWidget.updateCallback; UpdateFrameAnimationControls
                                         *      clears playerList's */
-    unsigned char pad64[0xD8 - 0x64];
+    unsigned char pad64[0x6C - 0x64];
+    GraphicsCallback pressCallback;    /* 0x6C as GraphicsWidget.pressCallback */
+    unsigned char pad74[0xBC - 0x74];
+    unsigned char id;                  /* 0xBC frame number (pickerFrameSlots) */
+    unsigned char padBD[0xD8 - 0xBD];
 } GraphicsWidgetList;
 GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, timer, 0x0C);
 GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, flags20, 0x20);
 GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, originX, 0x38);
+GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, receiver, 0x58);
 GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, updateCallback, 0x5C);
+GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, pressCallback, 0x6C);
+GRAPHICS_EDITOR_FIELD(GraphicsWidgetList, id, 0xBC);
 GRAPHICS_EDITOR_SIZE(GraphicsWidgetList, 0xD8);
 
 /* A 0x174-byte menu button (DestructDisplayButton): a widget with four
@@ -256,17 +274,29 @@ GRAPHICS_EDITOR_SIZE(GraphicsButton, 0x174);
  * (DestructRadioButtonContainer). It keeps the index of the chosen button
  * (SelectRadioButton sets it). */
 typedef struct GraphicsButtonGroup {
-    unsigned char head[0x20];
+    unsigned char head[0x14];
+    short x;                           /* 0x14 */
+    short y;                           /* 0x16 */
+    unsigned char pad18[2];
+    unsigned short halfWidth;          /* 0x1A half the touch area, as in GraphicsWidget */
+    unsigned short halfHeight;         /* 0x1C */
+    unsigned char pad1E[2];
     unsigned char flags20;             /* 0x20 bit 7 written by SetGraphicsEditorControlsFlag */
     unsigned char pad21[0x2C - 0x21];
     unsigned char active : 1;          /* 0x2C bit 0 (SetAnimationActive) */
     unsigned char motionFlags : 7;
     unsigned char pad2D[0xD6 - 0x2D];
     short selected;                    /* 0xD6 */
-    unsigned char pad[0xE8 - 0xD8];
+    unsigned char padD8[2];
+    unsigned char flagDA;              /* 0xDA 1 for colorGroup and pageItemGroup, the two groups with
+                                        *      a touch area; probably chooses by dragging too */
+    unsigned char padDB[0xE8 - 0xDB];
 } GraphicsButtonGroup;
 GRAPHICS_EDITOR_FIELD(GraphicsButtonGroup, flags20, 0x20);
+GRAPHICS_EDITOR_FIELD(GraphicsButtonGroup, x, 0x14);
+GRAPHICS_EDITOR_FIELD(GraphicsButtonGroup, halfWidth, 0x1A);
 GRAPHICS_EDITOR_FIELD(GraphicsButtonGroup, selected, 0xD6);
+GRAPHICS_EDITOR_FIELD(GraphicsButtonGroup, flagDA, 0xDA);
 GRAPHICS_EDITOR_SIZE(GraphicsButtonGroup, 0xE8);
 
 /* The 0x4B8-byte touch control over the canvas (GraphicsEditor at 0x1B970;
@@ -459,10 +489,10 @@ typedef struct GraphicsEditor {
                                           *        (HandleGraphicsToolOptionButton) */
     void *heap24D8;
     void *heap24DC;
-    unsigned char pad24E0[0x24E8 - 0x24E0];
+    int topSpriteParams[2];              /* 0x24E0 the same of the top screen (GTGET) */
     void *heap24E8;
     void *heap24EC;
-    unsigned char pad24F0[0x24F8 - 0x24F0];
+    int pictureSpriteParams[2];          /* 0x24F0 the same of the pictures of an object's frames (GTGE1) */
     void *fontFiles[3];                  /* 0x24F8 font files of fontSet (LoadGraphicsEditorResourceSet) */
     GraphicsFont fonts[3];               /* 0x2504 NNS_G2dFontInitAuto on fontFiles[i] */
     void *patternData;                   /* 0x251C heap block; from +4 the own 16x16 patterns, 0x80 bytes
@@ -1133,7 +1163,7 @@ typedef struct GraphicsObjectMenu {
     GraphicsWidget widgetsCDB0[4];
     GraphicsWidget animationPreviewSprites[4]; /* 0xD370 frame 0 of each animation
                                           *        (RefreshObjectAnimationPreviews) */
-    GraphicsWidget frameMarks[16];       /* 0xD930 four per animation: icon 0x86 + i for a frame, 0x8E + i
+    GraphicsWidget frameMarks[4][4];     /* 0xD930 [animation][frame]: icon 0x86 + i for a frame, 0x8E + i
                                           *        for none, 0x8A + frame for the one shown
                                           *        (UpdateAnimationFrameHighlight) */
     GraphicsWidgetList sizeIconList;     /* 0xF030 in front of sizeIcon; shown with the size picker */

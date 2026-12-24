@@ -6,7 +6,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsSelectorObject; /* object of the animation selector */
-extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
+extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
 void SetKeyboardPage(GraphicsTextEditor *, int),
     ResetKeyboardResult(GraphicsTextEditor *),
     SetKeyboardText(GraphicsTextEditor *, u8 *),
@@ -37,13 +37,13 @@ extern "C" void OpenAnimationNameEditor(GraphicsObjectMenu *menu) {
                   GetObjectArtName(gSaveManagerHigh.game, gGraphicsSelectorObject,
                                   menu->animation));
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_COMMIT_NAME].functionAddress,
-                              target_02205524[CALLBACK_COMMIT_NAME].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_COMMIT_NAME].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_COMMIT_NAME].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->nameEditor.confirmCallback = p;
   }
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_CANCEL_NAME].functionAddress,
-                              target_02205524[CALLBACK_CANCEL_NAME].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_CANCEL_NAME].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_CANCEL_NAME].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->nameEditor.cancelCallback = p;
   }
   ShowArtNameScreen(menu, 0);

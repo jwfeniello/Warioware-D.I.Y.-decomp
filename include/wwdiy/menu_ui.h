@@ -167,7 +167,11 @@ typedef struct MenuSprite {
     /* 0x9C the shelf's page arrows put their page change here (handlers
      * 10 and 25); probably called on a repeat while held. */
     SceneCallback callback9C;
-    unsigned char padA4[0xB4 - 0xA4];
+    /* 0xA4 SceneWidget.callbackA4; PressKeyboardKey puts the key's release
+     * handler here after the key's 8-frame motion, so called when the motion
+     * ends. */
+    SceneCallback callbackA4;
+    unsigned char padAC[0xB4 - 0xAC];
     SceneCallback done;            /* 0xB4 called when its animation ends */
     unsigned char id;              /* 0xBC the keyboard stores the key's index here */
     unsigned char padBD[0xC0 - 0xBD];
@@ -268,7 +272,9 @@ typedef struct MenuList {
     /* 0xA4 SceneWidget.callbackA4; the tutorial balloon calls it for its
      * message tags 19-21 (BALLOON_TAG_CALLBACK). */
     SceneCallback callbackA4;
-    unsigned char padAC[0xB4 - 0xAC];
+    /* 0xAC the comic player sets it to the same routine as `done` on its
+     * page list; probably called when a reversed motion ends. */
+    SceneCallback callbackAC;
     SceneCallback done;            /* 0xB4 */
     unsigned char padBC[0xC0 - 0xBC];
     unsigned char sound[8];        /* 0xC0 a sound handle (PlaySoundEffect) */
@@ -279,6 +285,7 @@ typedef struct MenuList {
 MENU_UI_FIELD(MenuList, parent, 0x08);
 MENU_UI_FIELD(MenuList, timer, 0x0C);
 MENU_UI_FIELD(MenuList, callbackA4, 0xA4);
+MENU_UI_FIELD(MenuList, callbackAC, 0xAC);
 MENU_UI_FIELD(MenuList, x, 0x14);
 MENU_UI_FIELD(MenuList, touchWidth, 0x1A);
 MENU_UI_FIELD(MenuList, flags, 0x20);
@@ -625,9 +632,12 @@ enum ShelfButton {
 enum ShelfHandler {
     SHELF_HANDLER_STRIP_STEP = 0,      /* 0203eaec UpdateKeyboardPageScroll: page keys, hover timer */
     SHELF_HANDLER_PAGE_TAB = 2,        /* 0203e504 UpdateKeyboardDragSprite (also 4, 6, 13, 16) */
+    SHELF_HANDLER_SWING = 3,           /* SwingShelfSprite9534 */
     SHELF_HANDLER_LOAD = 8,            /* 0203efcc LoadSaveRecordForPreview */
-    SHELF_HANDLER_EXTRA_SLOT_STEP = 9, /* 02040598 FollowShelfSprite9534 (also 12) */
+    SHELF_HANDLER_EXTRA_SLOT_STEP = 9, /* 02040598 FollowShelfSprite9534 */
     SHELF_HANDLER_PREVIOUS_PAGE = 10,  /* 0203e670 UpdateSliderControlDrag (also 18) */
+    SHELF_HANDLER_EXTRA_SLOT_STEP_B = 12,  /* the same */
+    SHELF_HANDLER_PREVIEW_B = 14,      /* RequestShelfLoad, as 27 */
     SHELF_HANDLER_LOAD_WAIT = 15,      /* 0203f0ac UpdatePreviewWorkerTask (also 5, 7, 19) */
     SHELF_HANDLER_SETTLE = 20,         /* 020405b0 ResetCastObjectMode (also 22) */
     SHELF_HANDLER_SETTLE_EXTRA = 21,   /* 02040604 ResetWidgetHighlightState (also 23) */
@@ -643,16 +653,23 @@ enum ShelfHandler {
  * constructor ConstructShelfMedia, destructor DestructShelfMedia):
  * a sprite whose image cell shows the creation's package, set from its
  * CreationHeader by SetShelfMediaLook (0x0203d36c). */
+/* ShelfMedia.lock, from CreationHeader.importLock: whether others may reuse
+ * the creation's parts. */
+enum ShelfLock {
+    SHELF_LOCK_NONE = 0,
+    SHELF_LOCK_OWN = 1,            /* locked, but made on this save (IsCreationFromThisSave) */
+    SHELF_LOCK_OTHER = 2
+};
 typedef struct ShelfMedia {
     MenuSprite sprite;             /* id = the slot it is in */
     unsigned char color;           /* 0x170 CreationHeader byte 0xA8, 0-7 */
     unsigned char accentColor;     /* 0x171 CreationHeader byte 0xA9, 0-7 */
     /* 0x172 bits; the constructor clears bits 0-6. */
-    unsigned char bit0 : 1;
-    unsigned char bits1 : 2;
-    unsigned char bit3 : 1;
+    unsigned char owned : 1;       /* bit 0: the player has it already, or may not take it (SetUpShelf) */
+    unsigned char lock : 2;        /* bits 1-2: enum ShelfLock */
+    unsigned char isNew : 1;       /* bit 3: a built-in item with the status ITEM_OBTAINED */
     unsigned char special : 1;     /* bit 4: design (byte 0xA6) is 8 or more: cell SHELF_CELL_SPECIAL */
-    unsigned char bit5 : 1;        /* bit 5: cell SHELF_CELL_BIT5; no setter in the matched code */
+    unsigned char unplayed : 1;    /* bit 5: ITEM_ARRIVED, in the shop but not played yet: cell SHELF_CELL_UNPLAYED */
     unsigned char bit6 : 1;
     unsigned char bit7 : 1;
     unsigned char unknown173;      /* 0x173 0 at construction */
@@ -667,7 +684,7 @@ MENU_UI_CHECK(sizeof(ShelfMedia) == 0x174);
 #define SHELF_CELL_FIRST 9             /* + (sticker + design * 8) * 2 + (color == accentColor) + kind * 128 */
 #define SHELF_CELL_KIND_STEP 128
 #define SHELF_CELL_SPECIAL 0x119
-#define SHELF_CELL_BIT5 0x11A
+#define SHELF_CELL_UNPLAYED 0x11A
 #define SHELF_MEDIA_MAX_VALUE 7        /* design, sticker and colours are clamped to 0-7 */
 
 /* The shelf (C++ class CShelf, vtable 020c1d70, 0x99E4 bytes;
@@ -683,7 +700,7 @@ typedef struct Shelf {
     int animations;                /* 0x00DC */
     unsigned short firstTile;      /* 0x00E0 first OBJ tile (SetSpriteAnimParams) */
     unsigned char pad00E2[2];
-    int unknownE4;                 /* 0x00E4 0 at construction */
+    int board;                     /* 0x00E4 the tilemap (BgLayer *) the shelf's pages are drawn in */
     ShelfMedia media[SHELF_ITEMS]; /* 0x00E8 item i: id = its slot, order i + 3 */
     /* 0x8524 marks the slot under a dragged item and the selected slot
      * (MoveShelfSlotCursor, animation 141); slides there when shown. */
@@ -716,13 +733,13 @@ typedef struct Shelf {
     int selected;                  /* 0x9990 the selected slot, SHELF_NO_SLOT (-1) for none */
     int hoverSlot;                 /* 0x9994 the slot under the dragged item (HandleControlTouchHit), -1 */
     int pageCount;                 /* 0x9998 pages; the extra slot is pageCount * 18 */
-    short unknown999C;             /* 0x999C 0 at construction */
+    short extraEntry;              /* 0x999C the extra slot's entry when the shelf was set up */
     unsigned char extraSlotEnabled; /* 0x999E see extraSlotButton and sprite9534 */
     unsigned char dragEnabled;     /* 0x999F 1 at construction; items can be dragged */
-    unsigned char unknown99A0;     /* 0x99A0 0 at construction */
-    unsigned char unknown99A1;     /* 0x99A1 */
+    unsigned char marksOwned;      /* 0x99A0 mark the products the player has already (SetUpShelf) */
+    unsigned char marksLessons;    /* 0x99A1 with marksOwned: mark D.I.Y. 101 lessons too (the Wii Shop) */
     unsigned char pad99A2[2];
-    int unknown99A4;               /* 0x99A4 0 at construction */
+    int markerStyle;               /* 0x99A4 added to the animation of the page marker */
     /* 0x99A8 frames the pressed item has been held, up to SHELF_DRAG_DELAY;
      * pressing the selected item again sets it to 2 at once. */
     int dragFrames;
@@ -746,7 +763,7 @@ typedef struct Shelf {
 } Shelf;
 MENU_UI_FIELD(Shelf, cells, 0x00D8);
 MENU_UI_FIELD(Shelf, firstTile, 0x00E0);
-MENU_UI_FIELD(Shelf, unknownE4, 0x00E4);
+MENU_UI_FIELD(Shelf, board, 0x00E4);
 MENU_UI_FIELD(Shelf, media, 0x00E8);
 MENU_UI_FIELD(Shelf, slotCursor, 0x8524);
 MENU_UI_FIELD(Shelf, originMark, 0x8694);
@@ -760,9 +777,9 @@ MENU_UI_FIELD(Shelf, kind, 0x9984);
 MENU_UI_FIELD(Shelf, page, 0x998C);
 MENU_UI_FIELD(Shelf, selected, 0x9990);
 MENU_UI_FIELD(Shelf, pageCount, 0x9998);
-MENU_UI_FIELD(Shelf, unknown999C, 0x999C);
+MENU_UI_FIELD(Shelf, extraEntry, 0x999C);
 MENU_UI_FIELD(Shelf, extraSlotEnabled, 0x999E);
-MENU_UI_FIELD(Shelf, unknown99A4, 0x99A4);
+MENU_UI_FIELD(Shelf, markerStyle, 0x99A4);
 MENU_UI_FIELD(Shelf, dragFrames, 0x99A8);
 MENU_UI_FIELD(Shelf, hoverButton, 0x99B0);
 MENU_UI_FIELD(Shelf, showSlotMark, 0x99B4);

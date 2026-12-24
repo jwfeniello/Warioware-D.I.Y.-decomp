@@ -9,7 +9,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 *gSaveWriteRecord;   /* the current game: GraphicsAppState.game of 021cad24 */
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord);
 /* Writes the size index (byte 0 of the object record). */
 void SetObjectSize(u8 *, int, int);
@@ -37,7 +37,7 @@ extern "C" void PressObjectSizeOk(GraphicsObjectMenu *menu, GraphicsWidget *butt
   if (!available) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
     SetLargePromptLayoutMessage(menu, PROMPT_SIZE_DOES_NOT_FIT, &menu->tilemaps[2], 512);
-    MemberCallbackRecord cb0 = target_02205524[CALLBACK_SHOW_COST];
+    MemberCallbackRecord cb0 = gObjectMenuCallbacks[CALLBACK_SHOW_COST];
     cb0.encodedThisAdjustment -= 112;
     ShowPromptSingleA(menu, gNoCallback, cb0);
   } else {
@@ -45,7 +45,7 @@ extern "C" void PressObjectSizeOk(GraphicsObjectMenu *menu, GraphicsWidget *butt
     SetObjectSize(*game, gGraphicsMenuObject, menu->objectSize);
     CreateObjectAnimation(*game, gGraphicsMenuObject, 0);
     menu->controlTimer = 0;
-    MemberCallbackRecord cb1 = target_02205524[CALLBACK_COUNT_SIZE_COST];
+    MemberCallbackRecord cb1 = gObjectMenuCallbacks[CALLBACK_COUNT_SIZE_COST];
     cb1.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->updateCallback = cb1;
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;

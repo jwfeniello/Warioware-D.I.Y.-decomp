@@ -5,7 +5,7 @@ typedef unsigned char u8;
 /* The object screen's callback table (pointers to member functions) and
  * the empty callback. */
 extern GraphicsCallback gNoCallback;
-extern GraphicsCallback target_02205524[];
+extern GraphicsCallback gObjectMenuCallbacks[];
 void PlayMotionWithCallback();
 void StartDisplayFade();
 void ShowButtonStateAndPlaySound();
@@ -23,7 +23,7 @@ void PressSourceSelectorCancel(GraphicsObjectMenu *menu, GraphicsWidget *button)
     PlayMotionWithCallback(&menu->sourceNameList, 0, gNoCallback);
     StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
     {
-        GraphicsCallback callback = target_02205524[CALLBACK_BACK_TO_OBJECT_SCREEN];
+        GraphicsCallback callback = gObjectMenuCallbacks[CALLBACK_BACK_TO_OBJECT_SCREEN];
         callback.thisAdjust = callback.thisAdjust - 0x70;
         menu->fadeCallback = callback;
     }

@@ -10,11 +10,11 @@ void * ConstructShelfMedia(ShelfMedia *media) {
     media->sprite.vtable = &gShelfMediaVtable;
     media->color = 0;
     media->accentColor = 0;
-    media->bit0 = 0;
-    media->bits1 = 0;
-    media->bit3 = 0;
+    media->owned = 0;
+    media->lock = 0;
+    media->isNew = 0;
     media->special = 0;
-    media->bit5 = 0;
+    media->unplayed = 0;
     media->bit6 = 0;
     media->unknown173 = 0;
     return media;

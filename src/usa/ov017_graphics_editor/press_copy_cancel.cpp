@@ -7,7 +7,7 @@ typedef unsigned char u8;
 
 extern "C" {
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     UpdateObjectMenuButtons(GraphicsObjectMenu *);
 }
@@ -36,8 +36,8 @@ extern "C" void PressCopyCancel(GraphicsObjectMenu *menu,
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;
   StartMotionDelay(&menu->vtable38, 8);
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_OPEN_OBJECT_SCREEN].functionAddress,
-                              target_02205524[CALLBACK_OPEN_OBJECT_SCREEN].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_OPEN_OBJECT_SCREEN].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_OPEN_OBJECT_SCREEN].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->animationEndCallback = p;
   }
 }

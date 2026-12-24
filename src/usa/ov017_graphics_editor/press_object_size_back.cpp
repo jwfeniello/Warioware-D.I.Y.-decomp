@@ -8,7 +8,7 @@ extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsMenuObject; /* object chosen on the object screen */
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void ResetKeyboardResult(GraphicsTextEditor *),
     SetKeyboardText(GraphicsTextEditor *, u8 *),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
@@ -32,8 +32,8 @@ extern "C" void PressObjectSizeBack(GraphicsObjectMenu *menu, GraphicsWidget *bu
   SetMotionReverse(&menu->nameEditor.buttons[1], 1);
   StartMotionDelay(&menu->vtable38, 8);
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_SET_UP_NAME_EDITOR].functionAddress,
-                              target_02205524[CALLBACK_SET_UP_NAME_EDITOR].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_SET_UP_NAME_EDITOR].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_SET_UP_NAME_EDITOR].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->animationEndCallback = p;
   }
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;

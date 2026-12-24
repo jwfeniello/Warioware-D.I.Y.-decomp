@@ -9,7 +9,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
     ShowObjectArtScreen(GraphicsObjectMenu *),
     UpdateObjectMenuButtons(GraphicsObjectMenu *),
@@ -54,12 +54,12 @@ extern "C" void SelectObjectAnimation(GraphicsObjectMenu *menu,
     MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_MARK], button, 8, 4);
     MoveDisplayObjectToObject(&menu->animationWidgets[ANIMATION_CURSOR], button, 8, 4);
     {
-      MemberCallbackRecord cb = target_02205524[CALLBACK_RESET_ANIM_CALLBACK];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_RESET_ANIM_CALLBACK];
       cb.encodedThisAdjustment -= 112;
       PlayMotionWithCallback(&menu->framePanel, 0, cb);
     }
     {
-      MemberCallbackRecord cb = target_02205524[CALLBACK_RESET_COUNTER_DISPLAY];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_RESET_COUNTER_DISPLAY];
       cb.encodedThisAdjustment -= 112;
       PlayMotionWithCallback(&menu->costList, 0, cb);
     }

@@ -17,6 +17,7 @@
 #ifndef WWDIY_RECORD_PLAYER_H
 #define WWDIY_RECORD_PLAYER_H
 #include "wwdiy/scene.h"
+#include "wwdiy/menu_ui.h"
 #include "wwdiy/music_editor.h"
 
 #define RECORD_PLAYER_CAT2(a, b) a##b
@@ -44,7 +45,10 @@ typedef struct RecordFile {
     /* 0x48 a text drawn on card[1]; probably the creator's name. 0x5A is
      * cleared first. */
     char text48[0x5B - 0x48];
-    unsigned char pad5B[0xA5 - 0x5B];
+    /* 0x5B a text the DJ screen draws on the sub screen as two lines
+     * (SetUpRecordDj); probably the description. 0xA3 is cleared first. */
+    char text5B[0xA4 - 0x5B];
+    unsigned char padA4;
     /* 0xA5 CreationHeader.state: the animation of card[2], and card[3]
      * (text35) is hidden when it is set. */
     unsigned char unknownA5;
@@ -98,8 +102,9 @@ RECORD_PLAYER_CHECK(sizeof(RecordBank) == 12);
 /* What the bank code knows of each record slot (filled by the scene's
  * setup, SetUpRecordPlayer). */
 typedef struct RecordSlotInfo {
-    char title[0x2C];              /* +0x00 drawn on the dragged list row (HandleRecordLabelTouch) */
-    unsigned char present;         /* +0x2C nonzero when the slot holds a record */
+    char title[0x19];              /* +0x00 RecordFile.title */
+    char author[0x13];             /* +0x19 RecordFile.text48 */
+    unsigned char length;          /* +0x2C CreationHeader.length in seconds; 0 for an empty slot */
 } RecordSlotInfo;
 RECORD_PLAYER_CHECK(sizeof(RecordSlotInfo) == 45);
 
@@ -172,6 +177,7 @@ enum RecordRepeatMode {
 #define RECORD_SOUND_THUMB_MOVE 46
 #define RECORD_SOUND_THUMB_GRAB 44
 #define RECORD_SOUND_ROW_GRAB 50
+#define RECORD_SOUND_ROW_DROP 51
 #define RECORD_SOUND_ON 52             /* shuffle on, repeat on, next, previous */
 #define RECORD_SOUND_OFF 53            /* shuffle off, repeat off */
 #define RECORD_SOUND_KNOB_GRAB 56
@@ -395,8 +401,7 @@ typedef struct RecordPlayer {
     RecordSprite card[RECORD_CARDS]; /* 0xE9AC enum RecordCard */
     /* 0xF24C the screen fade: the exit button shows it and its `done`
      * runs ShutdownSceneAndExit. */
-    SceneWidget fade;
-    unsigned char padF314[0xF328 - 0xF314];
+    SceneFade fade;
     /* 0xF328 sound handles of the four melodic tracks (sequence players
      * 11-14) and of the rhythm track (player 15). */
     unsigned char voices[MUSIC_MELODIC_TRACKS][8];
@@ -529,7 +534,7 @@ RECORD_PLAYER_FIELD(RecordPlayer, soundB, 0xF358);
 RECORD_PLAYER_FIELD(RecordPlayer, recordBanks, 0xF360);
 RECORD_PLAYER_FIELD(RecordPlayer, shownBanks, 0xF3D8);
 RECORD_PLAYER_FIELD(RecordPlayer, slots, 0xF3DC);
-RECORD_PLAYER_FIELD(RecordPlayer, slots[0][0].present, 0xF408);
+RECORD_PLAYER_FIELD(RecordPlayer, slots[0][0].length, 0xF408);
 RECORD_PLAYER_FIELD(RecordPlayer, selectedBank, 0x11380);
 RECORD_PLAYER_FIELD(RecordPlayer, playlistCount, 0x11384);
 RECORD_PLAYER_FIELD(RecordPlayer, playlist, 0x11388);

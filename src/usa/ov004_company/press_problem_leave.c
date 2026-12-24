@@ -9,7 +9,7 @@ extern unsigned char gSound[];   /* probably the menu music player */
 extern s32 gCompanyCallbacks[];
 
 /* problemSprites[6] (shown instead of the start and back buttons while
- * data_021a2b72 is 1): unless the start animation runs (pageStartTime),
+ * gCompanyEntryMode is COMPANY_ENTRY_PROBLEM): unless the start animation runs (pageStartTime),
  * fades out and leaves the scene (COMPANY_CALLBACK_PROBLEM_LEAVE:
  * ExitMenuSceneAndUpdateState, which makes the result room the next room
  * shown). */

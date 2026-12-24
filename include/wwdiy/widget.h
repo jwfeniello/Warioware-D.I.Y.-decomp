@@ -192,7 +192,16 @@ typedef struct SpriteImage {
     int animationActive;           /* 0x2C animation + 0xC; SetSpriteAnimationIndex sets 1 */
     unsigned char pad30[0x50 - 0x30];
     const void *currentCell;       /* 0x50 animation + 0x30, the cell the animation shows */
-    unsigned char pad54[0x78 - 0x54];
+    unsigned char pad54[0x60 - 0x54];
+    /* 0x60 the scale, offset and rotation of the animation's current frame
+     * (its SRT control), which DrawSpriteImageOnScreen adds to the image's
+     * own. */
+    int animationScaleX;           /* 0x60 20.12 */
+    int animationScaleY;           /* 0x64 */
+    short animationX;              /* 0x68 pixels */
+    short animationY;              /* 0x6A */
+    unsigned short animationRotation; /* 0x6C as `rotation` */
+    unsigned char pad6E[0x78 - 0x6E];
     short sequence;                /* 0x78 the animation sequence; negative hides the image */
     unsigned char pad7A[0x7C - 0x7A];
     /* 0x7C the rotation and scale matrix (MtxFx22) and 0x8C the same

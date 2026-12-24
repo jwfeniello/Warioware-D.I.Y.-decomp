@@ -10,7 +10,7 @@ extern GraphicsAppState gSaveManagerHigh;
 extern u8 gMessageBank[];
 extern u8 gObjectMenuDirectory[], gBgLayers[], str_GTOE1_NSCR[], target_021a0b0c[];
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 /* The size of an object and the frame count of animation (object, animation). */
 int GetObjectSize(u8 *, int), GetObjectArtFrameCount(u8 *, int, int);
 int GetSpriteTileNumber(u8 *), GetObjectFrameTiles_02031498(u8 *, int, int, int);
@@ -80,7 +80,7 @@ extern "C" void PopulateObjectAnimationSelector(GraphicsObjectMenu *menu, int ob
     }
     if (count) {
       SetSpriteAnimationIndex(icon->image, (short)(i + ICON_ANIMATION));
-      MemberCallbackRecord cb = target_02205524[CALLBACK_SELECT_ANIMATION];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_SELECT_ANIMATION];
       cb.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)&button->pressCallback = cb;
       unsigned short tile = GetSpriteTileNumber(icon->image);
@@ -95,7 +95,7 @@ extern "C" void PopulateObjectAnimationSelector(GraphicsObjectMenu *menu, int ob
       *(MemberCallbackRecord *)&button->pressCallback = gNoCallback;
     } else {
       SetSpriteAnimationIndex(icon->image, (short)(size + ICON_NEW));
-      MemberCallbackRecord cb = target_02205524[CALLBACK_SELECT_NEW_ANIMATION];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_SELECT_NEW_ANIMATION];
       cb.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)&button->pressCallback = cb;
     }

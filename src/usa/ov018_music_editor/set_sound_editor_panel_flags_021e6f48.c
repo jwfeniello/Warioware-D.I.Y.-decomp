@@ -15,6 +15,6 @@ void SetSoundEditorPanelFlags_021e6f48(NoteEditor *editor, unsigned int on) {
     SET_BIT7(editor->list3074.flags, on);
     SET_BIT7(editor->list43FC.flags, on);
     SET_BIT7(editor->panelList.flags, on);
-    SET_BIT7(editor->listControl21C0C[0x20], on);
-    SET_BIT7(editor->listControl21CD4[0x20], on);
+    SET_BIT7(editor->listControl21C0C.flags, on);
+    SET_BIT7(editor->listControl21CD4.flags, on);
 }

@@ -9,7 +9,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 *gSaveWriteRecord;  /* the current game: GraphicsAppState.game of 021cad24 */
 extern u8 gMainBg1[]; /* the tilemap the cost summary is drawn into */
-extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
+extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
 void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
     SetUpAnimationPlayer(GraphicsObjectMenu *, int),
@@ -58,10 +58,10 @@ extern "C" int AnimateAnimationDeletion(GraphicsObjectMenu *menu, GraphicsWidget
   RenderResizedAnimationFrames(menu, size, 0, 0);
   SetUpAnimationPlayer(menu, size);
   SetObjectCapacitySprite_021ff348(menu, GetFreeObjectTileCount(*game));
-  MemberCallbackRecord cb0 = target_02205524[CALLBACK_RESET_FRAME_PANEL];
+  MemberCallbackRecord cb0 = gObjectMenuCallbacks[CALLBACK_RESET_FRAME_PANEL];
   cb0.encodedThisAdjustment -= 112;
   PlayMotionWithCallback(&menu->framePanel, 0, cb0);
-  MemberCallbackRecord cb1 = target_02205524[CALLBACK_RESET_COST_DISPLAY];
+  MemberCallbackRecord cb1 = gObjectMenuCallbacks[CALLBACK_RESET_COST_DISPLAY];
   cb1.encodedThisAdjustment -= 112;
   PlayMotionWithCallback(&menu->costList, 0, cb1);
   return 1;

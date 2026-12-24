@@ -142,7 +142,9 @@ typedef struct RecordDjSprite {
     /* 0xDE MusicWidget.priority: the setup gives the pads 0-2, probably a
      * draw priority. */
     unsigned char priority;
-    unsigned char padDF[0x170 - 0xDF];
+    unsigned char affine : 1;      /* 0xDF SpriteImage.affine: drawn with its matrix (the disc) */
+    unsigned char flagsDF : 7;
+    unsigned char padE0[0x170 - 0xE0];
 } RecordDjSprite;
 RECORD_DJ_FIELD(RecordDjSprite, x, 0x14);
 RECORD_DJ_FIELD(RecordDjSprite, y, 0x16);

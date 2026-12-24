@@ -358,8 +358,10 @@ save record and stores the source and the selection).
 
 `ShelfMedia` (`CShelf::CMedia`, 0x174) is a `MenuSprite` with `color` 0x170
 and `accentColor` 0x171 (header bytes `0xA8` colour and `0xA9` logo colour,
-0-7), bit 4 of 0x172 `special` (shape >= 8) and bit 5 (cell 0x11A; nothing
-seen sets it). `SetShelfMediaLook` sets the cell to 9 + (logo style + shape *
+0-7), bit 4 of 0x172 `special` (shape >= 8) and bit 5
+`unplayed` (cell 0x11A: a game in the shop not played yet). The marks drawn
+over the package are bit 0 `owned`, bits 1-2 `lock` (`enum ShelfLock`, from
+the import setting) and bit 3 `isNew`; `SetUpShelf` sets them. `SetShelfMediaLook` sets the cell to 9 + (logo style + shape *
 8) * 2 + (color == accentColor) + kind * 128, or 0x119 for a special shape;
 comics always use shape 0.
 

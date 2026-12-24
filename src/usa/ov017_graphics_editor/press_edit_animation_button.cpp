@@ -6,7 +6,7 @@ typedef unsigned char u8;
 
 extern "C" {
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 /* Returns 1 when the animation may not be edited (edit lock 021a2c24). */
 int IsObjectAnimationEditLocked(GraphicsObjectMenu *, int, int);
 void ShowButtonStateAndPlaySound(GraphicsObjectMenu *, GraphicsWidget *, int, int, int),
@@ -30,8 +30,8 @@ extern "C" void PressEditAnimationButton(GraphicsObjectMenu *menu,
   PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
   StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_ENTER_PAINT_SCREEN].functionAddress,
-                              target_02205524[CALLBACK_ENTER_PAINT_SCREEN].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_ENTER_PAINT_SCREEN].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_ENTER_PAINT_SCREEN].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->fadeCallback = p;
   }
 }

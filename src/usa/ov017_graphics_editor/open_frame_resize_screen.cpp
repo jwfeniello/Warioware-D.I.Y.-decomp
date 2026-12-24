@@ -7,7 +7,7 @@ extern GraphicsAppState gSaveManagerHigh;
 extern u8 gMessageBank[];
 extern int gGraphicsMenuObject; /* object chosen on the object screen (the copy destination) */
 extern int gGraphicsSelectorObject; /* object of the animation selector (the copy source) */
-extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
+extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
 signed char GetObjectSize(u8 *, int); /* object size 0-3 */
 void SetMotionReverse(GraphicsWidget *, int);
 void ShowFrameResizePromptMsg0D(GraphicsObjectMenu *), ShowFrameResizePromptMsg11(GraphicsObjectMenu *),
@@ -58,7 +58,7 @@ extern "C" void OpenFrameResizeScreen(GraphicsObjectMenu *menu) {
   menu->resizeWidgets[RESIZE_CURSOR].halfWidth = extent;
   menu->resizeWidgets[RESIZE_CURSOR].halfHeight = extent;
   {
-    MemberCallbackRecord cb = target_02205524[CALLBACK_MOVE_CURSOR];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_MOVE_CURSOR];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->resizeWidgets[RESIZE_CURSOR].updateCallback = cb;
   }
@@ -70,12 +70,12 @@ extern "C" void OpenFrameResizeScreen(GraphicsObjectMenu *menu) {
   SetControlVisibility(&menu->animationList, 0);
   SetControlVisibility(&menu->resizePanel, 1);
   {
-    MemberCallbackRecord cb = target_02205524[CALLBACK_RESIZE_OK];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_RESIZE_OK];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_OK].pressCallback = cb;
   }
   {
-    MemberCallbackRecord cb = target_02205524[CALLBACK_RESIZE_BACK];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_RESIZE_BACK];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_BACK].pressCallback = cb;
   }

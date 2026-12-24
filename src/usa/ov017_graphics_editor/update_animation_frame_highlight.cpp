@@ -32,10 +32,7 @@ extern "C" void UpdateAnimationFrameHighlight(GraphicsObjectMenu *menu,
     widget = __dynamic_cast(widget, gTypeInfoCDisplayObject, gTypeInfoCSprite, -1);
   DrawObjectFrameTilePreview(widget, &menu->animationPreviews[animation], gGraphicsSelectorObject, animation,
                   frame);
-  /* the marks taken as rows of four: indexing frameMarks[animation * 4]
-   * compiles differently */
-  GraphicsWidget *marks =
-      ((GraphicsWidget (*)[FRAMES_PER_ANIMATION])menu->frameMarks)[animation];
+  GraphicsWidget *marks = menu->frameMarks[animation];
   for (int i = 0; i < FRAMES_PER_ANIMATION; ++i)
     SetSpriteAnimationIndex(marks[i].image, i < frames ? i + ICON_FRAME : i + ICON_NO_FRAME);
   SetSpriteAnimationIndex(marks[frame].image, frame + ICON_SHOWN_FRAME);

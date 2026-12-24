@@ -1,5 +1,6 @@
 typedef int s32;
 typedef signed char s8;
+#include "wwdiy/company.h"
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/decls/main_data.h"
 
@@ -7,13 +8,13 @@ typedef signed char s8;
  ReturnToPreviousScene();
  SetEditorPlaybackSpeedWidget();
 extern s8 target_021a2b70;
-extern s8 target_021a2b72;
+extern s8 gCompanyEntryMode;
 s32 IsEditedGameComplete();
 s32 CheckEditorLessonObjectives();
 
-/* Stores 2 in data_021a2b72 and asks the scene manager for scene mode 6. */
+/* Goes to the company (scene mode 6), into its hint room. */
 void ChangeSceneMode2(MicrogameEditor *editor) {
-    target_021a2b72 = 2;
+    gCompanyEntryMode = COMPANY_ENTRY_HINT;
     RequestSceneMode(editor->sceneManager, 6);
 }
 
@@ -22,9 +23,9 @@ void SetStageWidgetActive(MicrogameEditor *editor) {
     SetEditorPlaybackSpeedWidget(editor, 1);
 }
 
-/* Stores 1 in data_021a2b72 and asks the scene manager for scene mode 6. */
+/* Goes to the company (scene mode 6), into its problem room. */
 void ChangeSceneMode1(MicrogameEditor *editor) {
-    target_021a2b72 = 1;
+    gCompanyEntryMode = COMPANY_ENTRY_PROBLEM;
     RequestSceneMode(editor->sceneManager, 6);
 }
 

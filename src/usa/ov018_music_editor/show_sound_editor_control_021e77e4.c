@@ -7,7 +7,7 @@ typedef unsigned char u8;
 extern MusicCallback gNoteEditorCallbacks[]; /* the note editor's callback table */
 
 #define FIRST_TRACK_PLAYER 11  /* sequence players 11-15: probably the five tracks */
-#define LIST_CONTROL(editor) ((MusicListControl *)(editor)->listControl22B34)
+#define LIST_CONTROL(editor) (&(editor)->listControl22B34)
 
 /* Shows the list control at 0x22B34 with table callback 65 and stops the
  * sequences on players 11-15. StopPlaybackAndShowControl does the same with

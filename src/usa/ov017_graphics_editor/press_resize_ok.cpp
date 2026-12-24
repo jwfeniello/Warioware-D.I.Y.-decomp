@@ -7,7 +7,7 @@ typedef unsigned char u8;
 
 extern "C" {
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
@@ -27,8 +27,8 @@ extern "C" void PressResizeOk(GraphicsObjectMenu *menu,
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;
   StartMotionDelay(&menu->vtable38, 8);
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_OPEN_COPY_PROMPT].functionAddress,
-                              target_02205524[CALLBACK_OPEN_COPY_PROMPT].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_OPEN_COPY_PROMPT].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_OPEN_COPY_PROMPT].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->animationEndCallback = p;
   }
   *(MemberCallbackRecord *)&menu->resizeWidgets[RESIZE_CURSOR].updateCallback = gNoCallback;

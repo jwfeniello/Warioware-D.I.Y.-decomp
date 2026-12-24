@@ -6,7 +6,7 @@ typedef unsigned char u8;
 
 extern "C" {
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 extern u8 gSound[]; /* passed to StopMusic */
 void PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     SlideObjectNameLabel(GraphicsObjectMenu *, int);
@@ -25,8 +25,8 @@ extern "C" void LeaveGraphicsObjectMenu(GraphicsObjectMenu *menu) {
   PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
   StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_LEAVE_SCENE].functionAddress,
-                              target_02205524[CALLBACK_LEAVE_SCENE].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_LEAVE_SCENE].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_LEAVE_SCENE].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->fadeCallback = p;
   }
   StopMusic(gSound, 16);

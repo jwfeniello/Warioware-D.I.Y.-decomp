@@ -107,7 +107,8 @@ MICROGAME_EDITOR_FIELD(EditorWidget, inputFlags, 0x2C);
  * by ConstructSpriteB; the same size as MusicWidget in ov018). */
 typedef struct EditorControl {
     void *vtable;                  /* 0x00 */
-    unsigned char pad4[0x14 - 0x4];
+    unsigned char pad4[0x10 - 0x4];
+    short screenX, screenY;        /* 0x10 the touch handlers subtract them from the touch */
     short x;                       /* 0x14 */
     short y;                       /* 0x16 */
     unsigned char pad18[0x1A - 0x18];
@@ -935,8 +936,8 @@ typedef struct MicrogameEditor {
     int chosenSpeed;
     int pad2B824;
     /* 0x2B828 Counted up to 120 by NudgeEditorObjectPositionWithDpad,
-     * which runs ResetEditorStageControls when it gets there; 021eb874
-     * (nonmatching) also sets -1 and 120. */
+     * which runs ResetEditorStageControls when it gets there;
+     * UpdateEditorAreaSelection also sets -1 and 120. */
     int pad2B828;
     unsigned char motionPreview;         /* 0x2B82C a motion preview is placed */
     unsigned char pad2B82D;
@@ -953,7 +954,7 @@ typedef struct MicrogameEditor {
     short areaMoveStart[4];
     /* 0x2B83E Set while the motion-preview area is being moved (it moves
      * the object with it); cleared when it stops, which restarts the
-     * preview (021eb874, nonmatching). ScrollEditorObjectPreview skips the
+     * preview (UpdateEditorAreaSelection). ScrollEditorObjectPreview skips the
      * preview step while it is set. */
     unsigned char areaMoving;
     unsigned char pad2B83F;

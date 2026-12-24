@@ -9,7 +9,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void SetFrameCopySprite_021ff414(GraphicsObjectMenu *, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
     UpdateObjectMenuButtons(GraphicsObjectMenu *);
@@ -52,7 +52,7 @@ extern "C" void CompleteObjectAnimationCopy(GraphicsObjectMenu *menu) {
     menu->copySourceAnimation = -1;
     UpdateObjectMenuButtons(menu);
     StartMotionDelay(&menu->vtable38, 8);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_OBJECT_SCREEN];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_OPEN_OBJECT_SCREEN];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->animationEndCallback = cb;
     PlaySoundEffect(&menu->soundEffects, SOUND_DONE);

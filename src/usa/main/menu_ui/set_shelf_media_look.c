@@ -43,8 +43,8 @@ void SetShelfMediaLook(ShelfMedia *media, void *header, s32 kind) {
     ClampU8(&media->color, 0U, SHELF_MEDIA_MAX_VALUE);
     ClampU32(&sticker, 0U, SHELF_MEDIA_MAX_VALUE);
     ClampU8(&media->accentColor, 0U, SHELF_MEDIA_MAX_VALUE);
-    if (media->bit5) {
-        MENU_SPRITE_CELL(&media->sprite) = SHELF_CELL_BIT5;
+    if (media->unplayed) {
+        MENU_SPRITE_CELL(&media->sprite) = SHELF_CELL_UNPLAYED;
         return;
     }
     if (media->special) {

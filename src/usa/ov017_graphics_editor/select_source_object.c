@@ -8,7 +8,7 @@ typedef unsigned char u8;
 
 /* The object screen's callback table: pairs of words, a pointer to member
  * function each. */
-extern GraphicsCallback target_02205524[];
+extern GraphicsCallback gObjectMenuCallbacks[];
 void RefreshObjectAnimationPreviews(GraphicsObjectMenu *);
 void ArrangeEditorFramePreviews(GraphicsObjectMenu *);
 void PlayMotionWithCallback(GraphicsWidgetList *, s32, GraphicsCallback);
@@ -31,7 +31,7 @@ void SelectSourceObject(GraphicsObjectMenu *menu, GraphicsWidget *button) {
         RefreshObjectAnimationPreviews(menu);
         ArrangeEditorFramePreviews(menu);
         MoveDisplayObjectToObject(&menu->objectWidgets[OBJECT_CURSOR], button, 8U, 4);
-        callback = target_02205524[CALLBACK_UPDATE_CONTROLS];
+        callback = gObjectMenuCallbacks[CALLBACK_UPDATE_CONTROLS];
         callback.thisAdjust = callback.thisAdjust - 0x70;
         PlayMotionWithCallback(&menu->sourceNameList, 0, callback);
         PlaySoundEffect(&menu->soundEffects, SOUND_SELECT);

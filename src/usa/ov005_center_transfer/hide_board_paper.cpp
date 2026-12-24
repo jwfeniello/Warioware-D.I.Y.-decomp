@@ -7,6 +7,6 @@ typedef void (CallbackOwner::*Callback)();
  * callback at 0xAC, which scroll the board's screens with it. */
 extern "C" void HideBoardPaper(CenterScene *scene, MenuList *list) {
     *(Callback *)&list->step = 0;
-    *(Callback *)list->padAC = 0;
+    *(Callback *)&list->callbackAC = 0;
     SetControlVisibility((void *) list, 0);
 }

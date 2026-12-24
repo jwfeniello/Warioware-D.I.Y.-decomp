@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021cad24 */
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void StartAnimationSourceSelector(GraphicsObjectMenu *), ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord), SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, int, int, int, int, int, int), ShowPromptChoice2(GraphicsObjectMenu *, u8 *, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord,
                                     MemberCallbackRecord, MemberCallbackRecord);
@@ -43,7 +43,7 @@ extern "C" void PressCopyFromObjectButton(GraphicsObjectMenu *menu,
       !hasCapacity(*game, gGraphicsMenuObject)) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
     SetLargePromptLayoutMessage(menu, PROMPT_NO_ROOM, &menu->tilemaps[1], 512);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_REFRESH_VIEW];
     cb.encodedThisAdjustment -= 112;
     ShowPromptSingleA(menu, gNoCallback, cb);
   } else if (CountObjectArts(*game, gGraphicsMenuObject) == 1 &&
@@ -51,7 +51,7 @@ extern "C" void PressCopyFromObjectButton(GraphicsObjectMenu *menu,
     ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     int msg = GetMessageString(gMessageBank, PROMPT_CONFIRM_COPY);
     SizePromptToText(menu, &menu->tilemaps[1], msg, 512, 1, 11, 12, 20);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_START_SOURCE_SELECTOR];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_START_SOURCE_SELECTOR];
     cb.encodedThisAdjustment -= 112;
     ShowPromptChoice2(menu, 0, cb, gNoCallback, gNoCallback, gNoCallback,
                     gNoCallback);

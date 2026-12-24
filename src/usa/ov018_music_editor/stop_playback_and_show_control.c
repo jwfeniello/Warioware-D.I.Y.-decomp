@@ -8,7 +8,7 @@ typedef unsigned char u8;
 extern MusicCallback gNoteEditorCallbacks[]; /* the note editor's callback table */
 
 #define FIRST_TRACK_PLAYER 11  /* sequence players 11-15: probably the five tracks */
-#define LOCK_CONTROL(editor) ((MusicListControl *)(editor)->listControl22B34)
+#define LOCK_CONTROL(editor) (&(editor)->listControl22B34)
 
 /* Probably runs when an edit is refused because editing is locked: stops
  * sound23484, plays sound effect 0xAE, shows the list control at 0x22B34

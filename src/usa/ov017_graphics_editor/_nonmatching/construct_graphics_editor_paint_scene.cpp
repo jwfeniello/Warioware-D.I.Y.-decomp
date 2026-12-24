@@ -177,12 +177,12 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
   editor->spriteParams[1] = 0;
   editor->heap24D8 = 0;
   editor->heap24DC = 0;
-  *(int *)editor->pad24E0 = 0;
-  *(int *)&editor->pad24E0[4] = 0;
+  editor->topSpriteParams[0] = 0;
+  editor->topSpriteParams[1] = 0;
   editor->heap24E8 = 0;
   editor->heap24EC = 0;
-  *(int *)editor->pad24F0 = 0;
-  *(int *)&editor->pad24F0[4] = 0;
+  editor->pictureSpriteParams[0] = 0;
+  editor->pictureSpriteParams[1] = 0;
   editor->fontFiles[0] = 0;
   editor->fontFiles[1] = 0;
   editor->fontFiles[2] = 0;

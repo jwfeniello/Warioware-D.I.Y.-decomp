@@ -197,20 +197,46 @@ MUSIC_EDITOR_FIELD(MusicWidgetList, time, 0x0C);
 MUSIC_EDITOR_FIELD(MusicWidgetList, flags, 0x20);
 MUSIC_EDITOR_FIELD(MusicWidgetList, owner, 0x58);
 
-/* The 0xC0-byte list controls of both scenes (ConstructDisplayFade; the
- * destructors free their member at +0x24). The note editor keeps them as
- * byte arrays (listControl21C0C, listControl22B34); code that reaches the
- * callback casts them to this type. */
+/* The 0xC0-byte plain controls of both scenes: a touch area without an image
+ * (ConstructDisplayObjectB) or the screen fade (ConstructDisplayFade). The
+ * destructors free their motion at +0x24. The arrangement scene keeps its one
+ * as a byte array (listControl); code that reaches the callback casts it to
+ * this type. */
 typedef struct MusicListControl {
-    unsigned char head[0x20];
+    unsigned char head[0x14];
+    short x;                           /* 0x14 centre of the touch area */
+    short y;                           /* 0x16 */
+    unsigned char pad18[0x1A - 0x18];
+    short touchWidth;                  /* 0x1A half its size, as MenuSprite.touchWidth */
+    short touchHeight;                 /* 0x1C */
+    unsigned char pad1E[0x20 - 0x1E];
     unsigned char flags;               /* 0x20 bit 7 set and cleared by SetSoundEditorPanelFlags_021e6f48 */
-    unsigned char pad21[0xB4 - 0x21];
+    /* 0x21 Bit 0 is set for the fade, bit 3 for the two touch areas. */
+    unsigned char state0 : 1;
+    unsigned char state1 : 2;
+    unsigned char state3 : 1;
+    unsigned char state4 : 4;
+    unsigned char pad22[0x24 - 0x22];
+    unsigned char motion[0x58 - 0x24]; /* 0x24 (DestructMotion) */
+    void *owner;                       /* 0x58 receiver of its callbacks */
+    MusicCallback callback5C;          /* 0x5C to 0x94 as in MusicWidget and MenuSprite */
+    MusicCallback callback64;
+    MusicCallback callback6C;          /* 0x6C pressed */
+    MusicCallback callback74;          /* 0x74 let go */
+    MusicCallback callback7C;          /* 0x7C the touch left it */
+    MusicCallback callback84;
+    MusicCallback callback8C;          /* 0x8C, 0x94 probably while it is held */
+    MusicCallback callback94;
+    unsigned char pad9C[0xB4 - 0x9C];
     /* 0xB4 Set from the note editor's callback table before
      * StartDisplayFade shows the control. */
     MusicCallback callback;
     unsigned char padBC[0xC0 - 0xBC];
 } MusicListControl;
+MUSIC_EDITOR_FIELD(MusicListControl, touchWidth, 0x1A);
 MUSIC_EDITOR_FIELD(MusicListControl, flags, 0x20);
+MUSIC_EDITOR_FIELD(MusicListControl, owner, 0x58);
+MUSIC_EDITOR_FIELD(MusicListControl, callback94, 0x94);
 MUSIC_EDITOR_FIELD(MusicListControl, callback, 0xB4);
 typedef char music_list_control_size_check[sizeof(MusicListControl) == 0xC0 ? 1 : -1];
 
@@ -527,7 +553,7 @@ typedef struct MusicInstrumentPicker {
      * tab sets it to group * 8 (ShowInstrumentGroup). Read unsigned. */
     unsigned char instrument;
     /* 0x8275 Same encoding; read by AnimateSelectedSoundSlot and
-     * PositionSoundTrackSelection. Its writer is not known yet. */
+     * PositionSoundTrackSelection; PressRandomInstrumentButton writes it. */
     unsigned char instrument8275;
     /* 0x8276 Demo phrase enabled: the note editor sets it while its
      * playState is not 1; the constructor sets 1. */
@@ -585,6 +611,34 @@ enum NoteSelectState {
     NOTE_SELECT_SELECTED = 2,
     NOTE_SELECT_MOVING = 3,
     NOTE_SELECT_CLEARED = 4     /* ClearScoreSelection */
+};
+
+/* Entries of gNoteEditorCallbacks, the note editor's table of member
+ * functions: the ones InitNoteEditorScene stores in its controls. */
+enum NoteEditorCallback {
+    NOTE_CB_GENERATOR_STEP = 27,     /* StopSongPlayback */
+    NOTE_CB_PAN_MARKER = 29,         /* AnimateTrackSliderTowardValue */
+    NOTE_CB_GENERATOR_RESTORE = 57,  /* RestoreTrackSettingsFromBackup */
+    NOTE_CB_GENERATOR_COMPOSE = 58,  /* ComposeAndRefreshMusicTrack_021e794c */
+    NOTE_CB_GENERATOR_KEEP = 59,     /* KeepMusicSettings */
+    NOTE_CB_PICKER_GROUP = 61,       /* OpenPromptWithModeFlag_021e77bc */
+    NOTE_CB_PICKER_INSTRUMENT = 62,  /* SetMusicSettingAndApply */
+    NOTE_CB_SPRITE_2207C_DONE = 63,  /* HideControlAndSetEntryAnimation_021e96cc */
+    NOTE_CB_KEYS_84 = 66,            /* StartKeyboardTouch, as 67 */
+    NOTE_CB_KEYS_PRESS = 67,
+    NOTE_CB_GRID_LEAVE = 68,         /* DoNothing_021e8f00 */
+    NOTE_CB_GRID_HOLD_94 = 69,       /* DragScoreNoteOrSelection */
+    NOTE_CB_GRID_HOLD_8C = 70,       /* EraseScoreNoteAtTouch */
+    NOTE_CB_GRID_RELEASE = 71,       /* HandleScoreTouchRelease */
+    NOTE_CB_GRID_84 = 72,            /* HandleScoreGridNoteTouch_021e7b4c, as 73 */
+    NOTE_CB_GRID_PRESS = 73,
+    NOTE_CB_PANEL_HOLD_94 = 74,      /* HandleSoundPanelListTouch, as 75 */
+    NOTE_CB_PANEL_HOLD_8C = 75,
+    NOTE_CB_SELECT_PASTE = 76,       /* HandleSoundEditorPasteAction_021e4e90 */
+    NOTE_CB_SELECT_TOOL = 77,        /* ApplyNoteEditorTool */
+    NOTE_CB_SCRIPT_LEAVE = 117,      /* StopPlaybackAndShowControl */
+    NOTE_CB_KEYS_HOLD_8C = 134,      /* PlayTouchedKeyboardNote */
+    NOTE_CB_KEYS_RELEASE = 136       /* ForgetTouchedKey */
 };
 
 /* Note editor tools (NoteEditor.toolGroup.selected). */
@@ -712,11 +766,11 @@ typedef struct NoteEditor {
      * cursor, [1] a marker that takes the chosen option's x. */
     MusicWidgetList panPickerList;
     MusicWidget panPicker[8];
-    /* 0x21C0C, 0x21CD4 and 0x22B34 Objects like the arrangement scene's
-     * listControl: the destructor frees their member at +0x24. */
-    unsigned char listControl21C0C[0x21CCC - 0x21C0C];
+    /* 0x21C0C The score grid's touch area: ScrollScorePageLeft and Right
+     * hand it to DragScoreNoteOrSelection. */
+    MusicListControl listControl21C0C;
     MusicSound sound21CCC;
-    unsigned char listControl21CD4[0x21D94 - 0x21CD4];
+    MusicListControl listControl21CD4;   /* 0x21CD4 the touch area of the keyboard, left of the grid */
     MusicSound sound21D94;
     MusicWidget noteLabel;
     MusicWidget widget21F0C;
@@ -725,7 +779,7 @@ typedef struct NoteEditor {
      * by the frame update (021e14a4, not matched yet) when microphone
      * recording starts. */
     MusicParticle particles[2][3];
-    unsigned char listControl22B34[0x22BF4 - 0x22B34];
+    MusicListControl listControl22B34;   /* 0x22B34 the screen fade (StartDisplayFade) */
     MusicSound sound22BF4;
     unsigned char pad22BFC[0x22C10 - 0x22BFC];
     unsigned char sceneObject[0x23000 - 0x22C10]; /* 0x22C10 DestructMask */

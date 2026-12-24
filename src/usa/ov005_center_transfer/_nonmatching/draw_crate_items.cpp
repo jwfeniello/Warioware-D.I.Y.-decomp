@@ -85,13 +85,13 @@ extern "C" void DrawCrateItems(CenterScene *scene, int show, int resetDoors)
             record = GetOpenCrateSlot(scene, kind, slot);
             item = &scene->crateItems[kind][slot];
             SetControlVisibility(item, show != 0 && record->filled != 0);
-            item->bit0 = 0;
+            item->owned = 0;
             if (show != 0 && record->filled != 0) {
                 u8 *header = gCenterCrateHeaders + kind * 0x200 + slot * SAVE_HEADER_SIZE;
                 SetShelfMediaLook(item, header, GetKindIndex(kind));
                 if (gCenterCrateOwner != CENTER_CRATE_OWN) {
                     owned = IsInCatalog(scene, kind, header, 0);
-                    item->bit0 = owned;
+                    item->owned = owned;
                 }
             }
             SetControlVisibility(&scene->crateEmptyMarks[kind][slot], show != 0 && record->filled == 0);

@@ -6,7 +6,7 @@ typedef unsigned char u8;
 
 extern GraphicsAppState gSaveManagerHigh;
 extern s32 gGraphicsMenuObject;                /* object chosen on the object screen */
-extern GraphicsCallback target_02205524[]; /* the object screen's callback table */
+extern GraphicsCallback gObjectMenuCallbacks[]; /* the object screen's callback table */
 extern u8 gSound[];               /* passed to StopMusic */
 extern int DeleteObjectArt();
 
@@ -21,8 +21,8 @@ void CancelObjectName(GraphicsObjectMenu *menu, void *editor) {
     GraphicsCallback callback;
     DeleteObjectArt(gSaveManagerHigh.game, gGraphicsMenuObject);
     StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
-    callback.function = target_02205524[CALLBACK_LEAVE_SCENE].function;
-    callback.thisAdjust = target_02205524[CALLBACK_LEAVE_SCENE].thisAdjust - 0x70;
+    callback.function = gObjectMenuCallbacks[CALLBACK_LEAVE_SCENE].function;
+    callback.thisAdjust = gObjectMenuCallbacks[CALLBACK_LEAVE_SCENE].thisAdjust - 0x70;
     menu->fadeCallback = callback;
     StopMusic(gSound, 16);
 }

@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord);
 }
@@ -46,7 +46,7 @@ extern "C" void PressCopyAnimationButton(GraphicsObjectMenu *menu,
   if (!enough) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
     SetLargePromptLayoutMessage(menu, PROMPT_NO_ROOM_FOR_COPY, &menu->tilemaps[2], 512);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_REFRESH_VIEW];
     cb.encodedThisAdjustment -= 112;
     ShowPromptSingleA(menu, gNoCallback, cb);
     return;
@@ -67,19 +67,19 @@ extern "C" void PressCopyAnimationButton(GraphicsObjectMenu *menu,
   MoveDisplayObjectTo(&menu->digitList, 8, 0, 8, 4);
   MoveDisplayObjectTo(&menu->animationList, 30, 23, 8, 4);
   {
-    MemberCallbackRecord cb = target_02205524[CALLBACK_CONFIRM_COPY];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_CONFIRM_COPY];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_OK].pressCallback = cb;
   }
   {
-    MemberCallbackRecord cb = target_02205524[CALLBACK_CANCEL_COPY];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_CANCEL_COPY];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_CANCEL].pressCallback = cb;
   }
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;
   StartMotionDelay(&menu->vtable38, 8);
   {
-    MemberCallbackRecord cb = target_02205524[CALLBACK_SELECT_COPY_DESTINATION];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_SELECT_COPY_DESTINATION];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->animationEndCallback = cb;
   }

@@ -3,15 +3,15 @@
 extern CreationHeader gSaveWorkBuffer;
 int IsCreationFromThisSave(SaveRecord *, CreationHeader *, int);
 int IsCreationHeaderValid(CreationHeader *);
-int GetShelfItemBit0(int shelf, int slot);
+int IsShelfItemOwned(int shelf, int slot);
 int IsInWarehouse(CenterScene *);
 
 /* The buttons under the shelf for the product selected. Between two systems
  * (Wii or DS): Send over the own shelf, Request over the partner's catalog.
  * In the Warehouse OK for any product; in the NinSoft Store's design challenge
  * OK only for a game made on this save (CREATION_OWN and the like,
- * IsCreationFromThisSave), and only once it is `loaded`. Products marked with
- * bit 0 on the shelf and ones that failed to load cannot be chosen. */
+ * IsCreationFromThisSave), and only once it is `loaded`. Products marked
+ * as owned on the shelf and ones that failed to load cannot be chosen. */
 void UpdateShelfButtons(CenterScene *scene, int atOnce, int loaded) {
     int button;
     int ownProduct;
@@ -24,7 +24,7 @@ void UpdateShelfButtons(CenterScene *scene, int atOnce, int loaded) {
     void *data; int slot;
     slot = scene->shelf.selected;
     marked = 0;
-    if ((slot >= 0) && (GetShelfItemBit0((int) &scene->shelf, slot) != 0)) {
+    if ((slot >= 0) && (IsShelfItemOwned((int) &scene->shelf, slot) != 0)) {
         marked = 1;
     }
     damaged = 0;

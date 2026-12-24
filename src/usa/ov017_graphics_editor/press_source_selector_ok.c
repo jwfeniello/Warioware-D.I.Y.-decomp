@@ -5,7 +5,7 @@ typedef unsigned char u8;
 /* The object screen's callback table (pointers to member functions) and
  * the empty callback. */
 extern GraphicsCallback gNoCallback;
-extern GraphicsCallback target_02205524[];
+extern GraphicsCallback gObjectMenuCallbacks[];
 void SetMotionReverse();
 void PlayMotionWithCallback();
 void StartMotionDelay();
@@ -26,7 +26,7 @@ void PressSourceSelectorOk(GraphicsObjectMenu *menu, GraphicsWidget *button) {
     menu->animation = -1;
     StartMotionDelay(&menu->vtable38, 8);
     {
-        GraphicsCallback callback = target_02205524[CALLBACK_OPEN_FRAME_COPY_GRID];
+        GraphicsCallback callback = gObjectMenuCallbacks[CALLBACK_OPEN_FRAME_COPY_GRID];
         callback.thisAdjust = callback.thisAdjust - 0x70;
         menu->animationEndCallback = callback;
     }

@@ -13,9 +13,9 @@ void ShowDefaultButtonHint(GraphicsEditor *, void *, s32);
 void ResetEditorIdleTimer(GraphicsEditor *);
 void ApplyGraphicsSelection(GraphicsEditor *);
 void FinishGraphicsToolStep_021f4ea4(GraphicsEditor *);
-extern const u8 target_021ffa28[]; /* brush masks, see GraphicsEditor.brushMask */
-extern const u8 target_021ffb28[];
-extern const u8 target_021ffc28[];
+extern const u8 gBrushMask0[]; /* brush masks, see GraphicsEditor.brushMask */
+extern const u8 gBrushMask1[];
+extern const u8 gBrushMask2[];
 
 /* Sets editorPanelOpen, hides main button 1 and deactivates button 0; for
  * the shape, stamp and text tools (5-7) button 2 is activated. */
@@ -75,15 +75,15 @@ void OnGraphicsShapeOptionSelected(GraphicsEditor *editor) {
     case 0:
     case 3:
     case 6:
-        editor->brushMask = target_021ffa28;
+        editor->brushMask = gBrushMask0;
         break;
     case 1:
     case 4:
     case 7:
-        editor->brushMask = target_021ffb28;
+        editor->brushMask = gBrushMask1;
         break;
     case 2:
-        editor->brushMask = target_021ffc28;
+        editor->brushMask = gBrushMask2;
         break;
     }
     PlaySoundEffect(&editor->soundEffects, 5);

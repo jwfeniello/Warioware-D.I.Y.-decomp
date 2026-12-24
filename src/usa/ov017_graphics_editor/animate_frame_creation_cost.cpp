@@ -9,7 +9,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void SetFrameCopySprite_021ff414(GraphicsObjectMenu *, int),
     SetObjectCapacitySprite_021ff348(GraphicsObjectMenu *, int),
     PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord);
@@ -45,7 +45,7 @@ extern "C" void AnimateFrameCreationCost(GraphicsObjectMenu *menu) {
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
     StartMotionDelay(&menu->vtable38, 8);
     {
-      MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_NAME_EDITOR];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_OPEN_NAME_EDITOR];
       cb.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)&menu->animationEndCallback = cb;
     }
@@ -54,7 +54,7 @@ extern "C" void AnimateFrameCreationCost(GraphicsObjectMenu *menu) {
     SetMotionReverse(&menu->menuButtons[6], 0);
     PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
     {
-      MemberCallbackRecord cb = target_02205524[CALLBACK_RESET_COUNTER_DISPLAY];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_RESET_COUNTER_DISPLAY];
       cb.encodedThisAdjustment -= 112;
       PlayMotionWithCallback(&menu->costList, 0, cb);
     }

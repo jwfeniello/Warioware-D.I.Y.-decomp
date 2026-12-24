@@ -5,13 +5,13 @@ typedef unsigned char u8;
 #include "wwdiy/decls/main_system.h"
 
 /* Declared without parameters, as the matched code was built. */
-extern s8 target_021a2b72;
+extern s8 gCompanyEntryMode;
 
-/* Leaves the company scene: clears data_021a2b72, turns the problem and
+/* Leaves the company scene: clears gCompanyEntryMode, turns the problem and
  * hint rooms into the result room for the next visit, and tells the scene
  * manager (ReturnToPreviousScene). */
 void LeaveCompanyScene(CompanyScene *scene) {
-    target_021a2b72 = 0;
+    gCompanyEntryMode = COMPANY_ENTRY_MENU;
     if ((gCompanyRoom != COMPANY_ROOM_PROBLEM) && (gCompanyRoom != COMPANY_ROOM_HINT)) {
 
     } else {

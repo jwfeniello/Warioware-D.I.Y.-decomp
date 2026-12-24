@@ -347,7 +347,8 @@ extern const unsigned short gListedGames[PLAY_LISTED_GAMES];
  * sprite image at 0xC8. */
 typedef struct PlayWidget {
     void *vtable;
-    unsigned char pad4[0xC - 0x4];
+    unsigned char pad4[0x8 - 0x4];
+    void *parent;                  /* 0x08 the list it is attached to (MenuSprite.parent) */
     int timer;                     /* 0x0C probably its animation time; a quit button clears it */
     unsigned char pad10[0x14 - 0x10];
     short x;                       /* 0x14 */
@@ -382,7 +383,10 @@ typedef struct PlayWidget {
     /* 0x164 sprite attributes: the scene puts PLAY_WIDGET_PALETTE in bits
      * 12-15 (probably the OAM palette number). */
     unsigned short attributes;
-    unsigned char pad166[0x170 - 0x166];
+    unsigned char pad166[0x16C - 0x166];
+    short target;                  /* 0x16C the engine that shows it, as MenuSprite.target:
+                                    *       0x18 the main screen, 0x28 the sub screen */
+    unsigned char pad16E[2];
 } PlayWidget;
 MICROGAME_PLAY_FIELD(PlayWidget, timer, 0x0C);
 MICROGAME_PLAY_FIELD(PlayWidget, x, 0x14);
@@ -398,6 +402,7 @@ MICROGAME_PLAY_FIELD(PlayWidget, image, 0xC8);
 MICROGAME_PLAY_FIELD(PlayWidget, scaleX, 0xD4);
 MICROGAME_PLAY_FIELD(PlayWidget, imageF4, 0xF4);
 MICROGAME_PLAY_FIELD(PlayWidget, attributes, 0x164);
+MICROGAME_PLAY_FIELD(PlayWidget, target, 0x16C);
 MICROGAME_PLAY_CHECK(sizeof(PlayWidget) == 0x170);
 /* Widget flag bit 3: visible (SetControlVisibility). */
 #define PLAY_WIDGET_VISIBLE_BIT 3
@@ -422,7 +427,9 @@ typedef struct PlayList {
     unsigned char pad4[0xC - 0x4];
     int timer;                     /* 0x0C probably its animation time (GraphicsWidgetList.timer);
                                     *      cleared for the score panel on retry */
-    unsigned char pad10[0x58 - 0x10];
+    unsigned char pad10[0x24 - 0x10];
+    unsigned char motion[0x1C];    /* 0x24 its animation, which moves the whole list */
+    unsigned char pad40[0x58 - 0x40];
     void *receiver;                /* 0x58 the scene's control at +0x38 */
     PlayCallback step;             /* 0x5C called every frame while set */
     unsigned char pad64[0xB4 - 0x64];
@@ -430,6 +437,7 @@ typedef struct PlayList {
     unsigned char padBC[0xD8 - 0xBC];
 } PlayList;
 MICROGAME_PLAY_FIELD(PlayList, timer, 0x0C);
+MICROGAME_PLAY_FIELD(PlayList, motion, 0x24);
 MICROGAME_PLAY_FIELD(PlayList, receiver, 0x58);
 MICROGAME_PLAY_FIELD(PlayList, step, 0x5C);
 MICROGAME_PLAY_FIELD(PlayList, done, 0xB4);
@@ -544,7 +552,9 @@ typedef struct MicrogamePlay {
     PlayWidget scoreButtons[2];
     PlayList openingList;                             /* 0x703C the round buttons; hidden while paused */
     PlayWidget openingPictures[5];                     /* 0x7114 sprites[PLAY_SPRITES_SETS] */
-    PlayButton cartridges[48];                    /* 0x7844 */
+    /* 0x7844 the games of the set, which fall past the screens before it
+     * starts: a copy for each of the two screens. */
+    PlayButton cartridges[2][24];
     /* 0xBE04 up to 8 of cartridges, copied and shown at random x by
      * StartPlayRound for some round sets (ShowsRoundButtons). */
     PlayButton roundButtons[8];

@@ -9,7 +9,7 @@ extern "C" {
 extern int gGraphicsObjectExisted;
 extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
 extern GraphicsAppState gSaveManagerHigh;
-extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
+extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
 /* Returns the name of animation (object, animation). */
 u8 *GetObjectArtName(u8 *, int, int);
 void ResetKeyboardResult(GraphicsTextEditor *),
@@ -44,10 +44,10 @@ extern "C" void OpenNewAnimationNameEditor(GraphicsObjectMenu *menu) {
   SetKeyboardOriginalText(&menu->nameEditor,
                          GetObjectArtName(gSaveManagerHigh.game, gGraphicsMenuObject, gGraphicsMenuAnimation));
   menu->nameEditor.timer = 0;
-  MemberCallbackRecord commit = target_02205524[CALLBACK_COMMIT_NAME];
+  MemberCallbackRecord commit = gObjectMenuCallbacks[CALLBACK_COMMIT_NAME];
   commit.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&menu->nameEditor.confirmCallback = commit;
-  MemberCallbackRecord cancel = target_02205524[CALLBACK_CANCEL_NAME];
+  MemberCallbackRecord cancel = gObjectMenuCallbacks[CALLBACK_CANCEL_NAME];
   cancel.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&menu->nameEditor.cancelCallback = cancel;
   ShowArtNameScreen(menu, 0);

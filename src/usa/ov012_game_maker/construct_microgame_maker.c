@@ -127,11 +127,11 @@ MicrogameMaker * ConstructMicrogameMaker(MicrogameMaker *scene)
   ConstructDisplayContainerB(&scene->longPreviewList);
   __cxa_vec_ctor(scene->longPreview, 35, sizeof(MakerWidget), ConstructSpriteB, DestructSprite);
   ConstructSpriteB(&scene->commandSprite);
-  ConstructSavingWindow(scene->promptSprite);
+  ConstructSavingWindow(&scene->promptSprite);
   ConstructSpriteB(&scene->scriptSprite);
-  ConstructMask(scene->sceneText);
+  ConstructMask(&scene->sceneText);
   ConstructDisplayFade(&scene->fade);
-  ConstructEventProc(scene->scriptPanel);
+  ConstructEventProc(&scene->scriptPanel);
   InitTileLayer(&scene->previewLayer);
   ConstructTempoTiming(&scene->songTiming);
   ConstructKeyboard(&scene->textEditor);

@@ -6,9 +6,9 @@
 extern "C" {
 extern int gGraphicsEditObject, gGraphicsEditAnimation;
 /* The message the graphics editor shows for the part (its label). */
-extern int target_021a2bbc;
+extern int gGraphicsPartNameMessage;
 /* GetBuiltinGameBPath(0, job), kept for the graphics editor. */
-extern int target_020c0b6c;
+extern int gGraphicsPartSource;
 /* Set while the graphics editor must not copy the part's region
  * (docs/graphics_editor.md). */
 extern unsigned char target_021a2b63;
@@ -40,8 +40,8 @@ extern "C" void OpenJobPartPainter(JobEditor *editor) {
   gGraphicsEditObject = part->object;
   gGraphicsEditAnimation = part->animation;
   gGraphicsEditFrame = part->frame;
-  target_021a2bbc = gJobSelectedPart + (editor->job * JOB_PARTS + JOB_MSG_PART_LABELS);
-  target_020c0b6c = GetBuiltinGameBPath(0, editor->job);
+  gGraphicsPartNameMessage = gJobSelectedPart + (editor->job * JOB_PARTS + JOB_MSG_PART_LABELS);
+  gGraphicsPartSource = GetBuiltinGameBPath(0, editor->job);
   unsigned char **game = &gSaveWriteRecord;
   bool unpainted = IsGamePartPainted(*game, gJobSelectedPart) == 0;
   if (unpainted) {

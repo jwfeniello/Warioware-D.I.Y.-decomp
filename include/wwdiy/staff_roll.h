@@ -223,8 +223,8 @@ STAFF_FIELD(StaffTarget, hitsLeft, 0x50);
 STAFF_CHECK(sizeof(StaffTarget) == 0x54);
 
 /* Formations (0x28-byte records): SetupStaffSection picks one of three
- * per name count at random (tables SetupStaffSection_data_021e5ba0, 5b94, 5bb8, 5bac,
- * 5b70, 5bc4 for 1-6 names). Start and end are relative to the rest
+ * per name count at random (the tables gOneNameFormations to
+ * gSixNameFormations of setup_staff_section.cpp). Start and end are relative to the rest
  * position. */
 typedef struct StaffFormation {
     int restX;                     /* +0x00 */

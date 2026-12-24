@@ -96,7 +96,7 @@ extern "C" void StartPlayRound(MicrogamePlayScene *scene) {
     int x = (NextMicrogameRandomValue(&gRandom) & ROUND_BUTTON_X_RANGE) + ROUND_BUTTON_X;
     play->roundButtons[ROUND_BUTTONS - 1 - i].widget.x = x;
     play->roundButtons[ROUND_BUTTONS - 1 - i].widget.y = ROUND_BUTTON_Y;
-    CopyShelfMediaLook(&play->roundButtons[ROUND_BUTTONS - 1 - i], &play->cartridges[order[i]]);
+    CopyShelfMediaLook(&play->roundButtons[ROUND_BUTTONS - 1 - i], &play->cartridges[0][order[i]]);
     ((PlayButtonClass *)&play->roundButtons[ROUND_BUTTONS - 1 - i])->slot3(0);
   }
 }

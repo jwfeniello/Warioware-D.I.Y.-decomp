@@ -10,13 +10,13 @@ extern SaveManagerHigh gSaveManagerHigh;
 extern SaveManager gSaveManager;
 short GetShelfSlotEntry();
 
-/* Shelf.unknown999C, compared as an unsigned number with table entries. */
-#define SHELF_ENTRY_999C(shelf) (*(unsigned short *)&(shelf)->unknown999C)
+/* Shelf.extraEntry, compared as an unsigned number with table entries. */
+#define SHELF_ENTRY_999C(shelf) (*(unsigned short *)&(shelf)->extraEntry)
 #define SHELF_ROW_PITCH 34
 #define SHELF_FIRST_ROW_Y 81
 
 /* Whether slot `slot` of the shelf holds the creation the shelf remembers
- * (unknown999C, probably the one taken when the shelf was set up). */
+ * (extraEntry, the one in the extra slot when the shelf was set up). */
 int IsShelfEntryInSlot(Shelf *shelf, int slot) {
     if (SHELF_ENTRY_999C(shelf) == GetShelfSlotEntry(shelf->record, shelf->kind, slot)) {
         return 1;
@@ -83,10 +83,10 @@ void ClampInt_0203e654(int *value, int minimum, int maximum) {
     }
 }
 
-/* Bit 0 of byte 0x172 of shelf item `i` (ShelfMedia.bit0). The item is
+/* Whether the player has shelf item `i` already (ShelfMedia.owned). The item is
  * addressed as the shelf plus i * 0x174, as in the retail code. */
-int GetShelfItemBit0(int shelf, int i) {
-    if (((Shelf *)((i * sizeof(ShelfMedia)) + shelf))->media[0].bit0 != 0) {
+int IsShelfItemOwned(int shelf, int i) {
+    if (((Shelf *)((i * sizeof(ShelfMedia)) + shelf))->media[0].owned != 0) {
         return 1;
     }
     return 0;

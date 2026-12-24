@@ -5,7 +5,7 @@ typedef unsigned char u8;
 
 extern "C" {
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
 
@@ -17,8 +17,8 @@ void PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 extern "C" void CancelAnimationName(GraphicsObjectMenu *menu) {
   StartMotionDelay(&menu->nameEditor, 8);
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_CLOSE_NAME_EDITOR].functionAddress,
-                              target_02205524[CALLBACK_CLOSE_NAME_EDITOR].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_CLOSE_NAME_EDITOR].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_CLOSE_NAME_EDITOR].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->nameEditor.callback = p;
   }
   SetMotionReverse(&menu->nameEditor.buttons[0], 0);

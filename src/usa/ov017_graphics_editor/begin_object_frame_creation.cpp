@@ -9,7 +9,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord);
 }
 
@@ -37,7 +37,7 @@ extern "C" void BeginObjectFrameCreation(GraphicsObjectMenu *menu,
     if (!enough) {
       PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
       SetLargePromptLayoutMessage(menu, PROMPT_NO_ROOM_FOR_FRAME, &menu->tilemaps[1], 512);
-      MemberCallbackRecord cb = target_02205524[CALLBACK_REFRESH_VIEW];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_REFRESH_VIEW];
       cb.encodedThisAdjustment -= 112;
       ShowPromptSingleA(menu, gNoCallback, cb);
       return;
@@ -48,7 +48,7 @@ extern "C" void BeginObjectFrameCreation(GraphicsObjectMenu *menu,
   CreateObjectAnimation(*game, gGraphicsMenuObject, animation);
   ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
   menu->controlTimer = 0;
-  MemberCallbackRecord cb = target_02205524[CALLBACK_ANIMATE_FRAME_CREATION];
+  MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_ANIMATE_FRAME_CREATION];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&menu->updateCallback = cb;
   menu->controlFlags |= GRAPHICS_SCENE_BUSY;

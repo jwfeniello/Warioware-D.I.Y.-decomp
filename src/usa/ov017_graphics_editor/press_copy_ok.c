@@ -5,7 +5,7 @@ typedef unsigned char u8;
 
 /* The object screen's callback table: pairs of words, a pointer to member
  * function each. */
-extern GraphicsCallback target_02205524[];
+extern GraphicsCallback gObjectMenuCallbacks[];
 
 #define CALLBACK_COMPLETE_COPY 101 /* CompleteObjectAnimationCopy */
 
@@ -17,7 +17,7 @@ void PressCopyOk(GraphicsObjectMenu *menu, GraphicsWidget *button) {
     ShowButtonStateAndPlaySound(menu, button, 0, 1, 0);
     menu->controlTimer = 0;
     {
-        GraphicsCallback callback = target_02205524[CALLBACK_COMPLETE_COPY];
+        GraphicsCallback callback = gObjectMenuCallbacks[CALLBACK_COMPLETE_COPY];
         callback.thisAdjust -= 0x70;
         menu->updateCallback = callback;
     }

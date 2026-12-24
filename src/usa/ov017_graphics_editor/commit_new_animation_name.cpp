@@ -7,7 +7,7 @@ extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021ca
 extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
 extern u8 gMessageBank[];
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), StartMotionDelay(GraphicsTextEditor *, int),
     ResetKeyboardResult(GraphicsTextEditor *),
     SizePromptToText(GraphicsObjectMenu *, GraphicsImageC *, u8 *, int, int, int, int, int),
@@ -37,7 +37,7 @@ extern "C" void CommitNewAnimationName(GraphicsObjectMenu *menu) {
                              GetObjectArtName((*game), gGraphicsMenuObject, gGraphicsMenuAnimation), 0);
     *(MemberCallbackRecord *)&menu->nameEditor.updateCallback = gNoCallback;
     StartMotionDelay(&menu->nameEditor, 8);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_FADE_TO_PAINT_SCREEN];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_FADE_TO_PAINT_SCREEN];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->nameEditor.callback = cb;
   } else {

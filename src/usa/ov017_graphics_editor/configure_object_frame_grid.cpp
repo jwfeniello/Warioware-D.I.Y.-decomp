@@ -6,7 +6,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 /* The size of an object and the frame count of animation (object, animation). */
 u8 GetObjectSize(u8 *, int);
 int GetObjectArtFrameCount(u8 *, int, int);
@@ -38,7 +38,7 @@ extern "C" void ConfigureObjectFrameGrid(GraphicsObjectMenu *menu) {
     if (frames) {
       SetSpriteAnimationIndex(icon->image, i + ICON_ANIMATION);
       button->imagePalette = 0;
-      MemberCallbackRecord cb = target_02205524[CALLBACK_SELECT_COPY_SOURCE];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_SELECT_COPY_SOURCE];
       cb.encodedThisAdjustment -= 112;
       *(MemberCallbackRecord *)&button->pressCallback = cb;
       for (int j = 0; j < 4; j++)

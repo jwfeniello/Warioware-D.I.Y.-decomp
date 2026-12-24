@@ -4,7 +4,7 @@ typedef unsigned char u8;
 #include "wwdiy/decls/main_graphics.h"
 
 extern "C" {
-extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
+extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
 void SetScrollValueBottom_021fb984(GraphicsTextEditor *, int),
     ShowObjectNameScreen(GraphicsObjectMenu *),
     SlideObjectNameLabel(GraphicsObjectMenu *, int);
@@ -24,13 +24,13 @@ extern "C" void SetUpObjectNameEditor(GraphicsObjectMenu *menu) {
   JumpObjectMotionToStart(&menu->nameEditor.buttons[0]);
   JumpObjectMotionToStart(&menu->nameEditor.buttons[1]);
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_COMMIT_NAME].functionAddress,
-                              target_02205524[CALLBACK_COMMIT_NAME].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_COMMIT_NAME].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_COMMIT_NAME].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->nameEditor.confirmCallback = p;
   }
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_CANCEL_NAME].functionAddress,
-                              target_02205524[CALLBACK_CANCEL_NAME].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_CANCEL_NAME].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_CANCEL_NAME].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->nameEditor.cancelCallback = p;
   }
   ShowObjectNameScreen(menu);

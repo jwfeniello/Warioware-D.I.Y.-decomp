@@ -7,7 +7,7 @@ extern u8 *gSaveWriteRecord; /* the current game: GraphicsAppState.game of 021ca
 extern int gGraphicsMenuObject; /* object chosen on the object screen */
 extern u8 gMessageBank[];
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void GetKeyboardResult(GraphicsTextEditor *, u8 *, int), StartMotionDelay(void *, int),
     ResetKeyboardResult(GraphicsTextEditor *), SetMotionReverse(GraphicsWidget *, int),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord),
@@ -38,7 +38,7 @@ extern "C" void CommitObjectName(GraphicsObjectMenu *menu) {
     menu->objectSize = 0;
     GetKeyboardResult(&menu->nameEditor, GetObjectName((*game), gGraphicsMenuObject), 0);
     StartMotionDelay(&menu->nameEditor, 8);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_CLOSE_NAME_EDITOR];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_CLOSE_NAME_EDITOR];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->nameEditor.callback = cb;
     SetMotionReverse(&menu->nameEditor.buttons[1], 0);

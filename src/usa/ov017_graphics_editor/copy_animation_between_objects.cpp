@@ -8,7 +8,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord);
 }
 
@@ -54,7 +54,7 @@ extern "C" void CopyAnimationBetweenObjects(GraphicsObjectMenu *menu) {
   PlayMotionWithCallback(&menu->framePanel, 0, gNoCallback);
   PlayMotionWithCallback(&menu->costList, 0, gNoCallback);
   StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
-  MemberCallbackRecord cb = target_02205524[CALLBACK_AFTER_COPY];
+  MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_AFTER_COPY];
   cb.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&menu->fadeCallback = cb;
 }

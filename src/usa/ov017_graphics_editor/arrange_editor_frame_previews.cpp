@@ -13,7 +13,7 @@ struct SceneBases : SceneFirstBase, SceneControlBase {};
 
 extern "C" {
 extern int gGraphicsSelectorObject;       /* object shown in the animation selector */
-extern GraphicsCallback gNoCallback, target_02205524[]; /* the object screen's callback table */
+extern GraphicsCallback gNoCallback, gObjectMenuCallbacks[]; /* the object screen's callback table */
 extern int target_022010b8[];             /* timer units per frame for each animation speed */
 int GetObjectSize(u8 *, int), CountObjectArts(u8 *, int), GetObjectArtFrameCount(u8 *, int, int),
     GetObjectArtRate(u8 *, int, int);
@@ -55,7 +55,7 @@ extern "C" void ArrangeEditorFramePreviews(GraphicsObjectMenu *menu) {
         GraphicsWidgetList *panel = &menu->listsC490[i];
         GraphicsWidget *label = &menu->widgetsCDB0[i];
         GraphicsWidget *preview = &menu->animationPreviewSprites[i];
-        GraphicsWidget *marks = ((GraphicsWidget(*)[4])menu->frameMarks)[i];
+        GraphicsWidget *marks = menu->frameMarks[i];
         SetControlVisibility(panel, 0);
         *(SceneCallback *)&preview->callbackA4 = *(SceneCallback *)&gNoCallback;
         int frames = GetObjectArtFrameCount(EDITED_GAME, gGraphicsSelectorObject, i);
@@ -80,7 +80,7 @@ extern "C" void ArrangeEditorFramePreviews(GraphicsObjectMenu *menu) {
         for (int j = 0; j < frames; j++)
             PushMotionKeyframe(preview->motion, j + 1, -1, 0, 0, 0, 9);
         preview->receiver = static_cast<SceneControlBase *>((SceneBases *)menu);
-        GraphicsCallback motionEnd = target_02205524[CALLBACK_PREVIEW_MOTION_END];
+        GraphicsCallback motionEnd = gObjectMenuCallbacks[CALLBACK_PREVIEW_MOTION_END];
         motionEnd.thisAdjust -= 112;
         preview->callbackA4 = motionEnd;
         shown++;

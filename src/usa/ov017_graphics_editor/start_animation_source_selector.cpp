@@ -8,7 +8,7 @@ extern GraphicsAppState gSaveManagerHigh;
 extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
 extern int gGraphicsSelectorObject;                  /* object of the animation selector */
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 int GetObjectFrameTileCount(u8 *, int);
 void PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord);
 }
@@ -32,8 +32,8 @@ extern "C" void StartAnimationSourceSelector(GraphicsObjectMenu *menu) {
   gGraphicsSelectorObject = -1;
   StartDisplayFade(menu->fadeControl, 2, 16, 1, 1);
   {
-    MemberCallbackRecord p = {target_02205524[CALLBACK_OPEN_SOURCE_SELECTOR].functionAddress,
-                              target_02205524[CALLBACK_OPEN_SOURCE_SELECTOR].encodedThisAdjustment - 112};
+    MemberCallbackRecord p = {gObjectMenuCallbacks[CALLBACK_OPEN_SOURCE_SELECTOR].functionAddress,
+                              gObjectMenuCallbacks[CALLBACK_OPEN_SOURCE_SELECTOR].encodedThisAdjustment - 112};
     *(MemberCallbackRecord *)&menu->fadeCallback = p;
   }
 }

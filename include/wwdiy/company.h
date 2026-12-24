@@ -206,15 +206,25 @@ typedef struct CompanySprite {
     short screenY;
     short x;                       /* 0x14 */
     short y;                       /* 0x16 relative to its list */
-    unsigned char pad18[0x24 - 0x18];
+    unsigned char pad18[0x22 - 0x18];
+    /* 0x22 while the sprite is held `hold` is called again: probably after
+     * this many frames the first time, then every repeatRate frames. */
+    unsigned char repeatDelay : 5;
+    unsigned char flags22 : 3;
+    unsigned char repeatRate : 5;  /* 0x23 */
+    unsigned char flags23 : 3;
     unsigned char motion[0x2C - 0x24]; /* 0x24 its keyframe animation (start) */
     /* 0x2C bit 0: the button can be pressed (the hint page arrows, the job
      * buttons); cleared to disable it. */
     unsigned char enabled : 1;
     unsigned char flags2C : 7;
-    unsigned char pad2D[0x5C - 0x2D];
+    unsigned char pad2D[0x58 - 0x2D];
+    void *receiver;                /* 0x58 the object the callbacks run on */
     SceneCallback step;            /* 0x5C */
-    unsigned char pad64[0xBC - 0x64];
+    unsigned char pad64[0x9C - 0x64];
+    SceneCallback hold;            /* 0x9C called on a repeat while held (MenuSprite.callback9C) */
+    unsigned char padA4[0xB4 - 0xA4];
+    SceneCallback done;            /* 0xB4 called when its animation ends */
     unsigned char id;              /* 0xBC */
     unsigned char padBD[0xC8 - 0xBD];
     unsigned char image[0x164 - 0xC8]; /* 0xC8 the sprite image */
@@ -225,7 +235,10 @@ COMPANY_FIELD(CompanySprite, follow, 0x08);
 COMPANY_FIELD(CompanySprite, screenY, 0x12);
 COMPANY_FIELD(CompanySprite, y, 0x16);
 COMPANY_FIELD(CompanySprite, motion, 0x24);
+COMPANY_FIELD(CompanySprite, receiver, 0x58);
 COMPANY_FIELD(CompanySprite, step, 0x5C);
+COMPANY_FIELD(CompanySprite, hold, 0x9C);
+COMPANY_FIELD(CompanySprite, done, 0xB4);
 COMPANY_FIELD(CompanySprite, id, 0xBC);
 COMPANY_FIELD(CompanySprite, image, 0xC8);
 COMPANY_FIELD(CompanySprite, attributes, 0x164);
@@ -296,6 +309,13 @@ enum CompanyGroup {
 #define COMPANY_JOB_NUMBER 0       /* the job number (SetMenuRecordButtonState) */
 #define COMPANY_JOB_NAME 2         /* the job name label */
 #define COMPANY_JOB_MARK 3         /* animation 1 or 0 from ShowJobDetails_data_021ea6cc */
+/* CompanyScene.jobListSprites, by row i (0-5: the four rows shown and the
+ * one above and below them; DrawJobListRows). */
+#define COMPANY_JOB_LIST_NUMBER 0      /* [i * 2] the job's number, two digits */
+#define COMPANY_JOB_LIST_PICTURE 12    /* [12 + i] animation = job, + 16 for a locked one */
+#define COMPANY_JOB_LIST_ROW 17        /* [17 + i], i 1-4: the rows to touch */
+#define COMPANY_JOB_LIST_NAME 22       /* [22 + i] the name label */
+#define COMPANY_JOB_LIST_MARK 28       /* [28 + i] animation 0 new, 1 complete */
 /* Indexes in classSprites, each the first of three, one per
  * CompanyLessonKind (SetUpClassRoomKinds, AnimateClassKindButtons). */
 #define COMPANY_CLASS_KIND 4       /* 4-6 where the kinds are; the cursor moves there */
@@ -374,7 +394,7 @@ typedef struct CompanyScene {
     unsigned char dragging;
     /* 0x02B4A set by the steps room's back button (PressStepsBack):
      * the lessons room then keeps its selection instead of restoring it
-     * (func_ov004_021e0e38 clears it). 0 at construction. */
+     * (EnterCompanyRoom clears it). 0 at construction. */
     unsigned char unknown2B4A;
     /* 0x02B4B set once the result room's timer has reached 255 frames;
      * the timer then reads 1 (UpdateResultRoom). */
@@ -390,7 +410,7 @@ typedef struct CompanyScene {
     /* 0x02B5C the scroll bar's travel in pixels: the handle's y runs from
      * 50 to 50 + barTravel (UpdateListHandle). */
     short barTravel;
-    unsigned char pad2B5E[0x2B60 - 0x2B5E];
+    short unknown2B5E;             /* 0x02B5E 0 when a list room opens */
     /* 0x02B60 per-frame steps of the zoom (StartLobbyZoom):
      * gScreens[0] words 41 and 42 move by zoomStepX/Y, words 37 and 40
      * (the scale) by zoomStepScale. */
@@ -589,7 +609,22 @@ COMPANY_FIELD(CompanyScene, resourceVtable, 0x23EA4);
 #define gCompanyLesson target_021a2b71     /* data_021a2b71, the game lesson (0-2) */
 #define gCompanyLessonKind target_021a2b73 /* data_021a2b73, enum CompanyLessonKind */
 #define gCompanyEntry target_021a2b76      /* data_021a2b76, the job or technique chosen */
-/* data_021a2b72: cleared when the scene ends (LeaveCompanyScene). */
+/* data_021a2b72, enum CompanyEntryMode: how the company opens
+ * (StartCompanyScene); cleared when the scene ends (LeaveCompanyScene). The
+ * microgame editor sets 1 or 2 when it goes back to the company. */
+#define gCompanyEntryMode target_021a2b72
+enum CompanyEntryMode {
+    COMPANY_ENTRY_MENU = 0,        /* in the lobby */
+    COMPANY_ENTRY_PROBLEM = 1,     /* in COMPANY_ROOM_PROBLEM, with its leave button */
+    COMPANY_ENTRY_HINT = 2         /* in COMPANY_ROOM_HINT */
+};
+/* What was open and complete when the player came in from the menu. */
+#define gGamesMakerOpen target_021a2b6d    /* data_021a2b6d, SaveRecord.gameMakerOpen */
+#define gRecordsMakerOpen target_021a2b64  /* data_021a2b64, recordMakerOpen */
+#define gComicsMakerOpen target_021a2b6f   /* data_021a2b6f, comicMakerOpen */
+#define gDojoOpen target_021a2b6c          /* data_021a2b6c, progressFlags[7] */
+#define gCompanyJobGroups target_021a2b61  /* data_021a2b61, CountCompletedJobGroups */
+#define gCompanyTechniqueGroups target_021a2b69 /* data_021a2b69, CountCompletedTechniqueGroups */
 /* The two lists remember their selection and top row across visits
  * (SetCompanyListSelection and _2B7E_2B7C write them,
  * GetCompanyListSelection and _021ea4b8 read them back). The step

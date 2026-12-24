@@ -7,7 +7,7 @@ typedef unsigned char u8;
 class CallbackOwner;
 typedef void (CallbackOwner::*Callback)();
 extern "C" s32 RefreshReferenceNoteSprites(NoteEditor *);
-extern "C" void DragScoreNoteOrSelection(NoteEditor *, u8 *);
+extern "C" void DragScoreNoteOrSelection(NoteEditor *, MusicListControl *);
 extern "C" void PasteSelectedNotes(NoteEditor *);
 extern "C" void ShowTrackSelectionControls(NoteEditor *);
 extern "C" void DrawScoreGridTiles(NoteEditor *);
@@ -40,7 +40,7 @@ extern "C" void ScrollScorePageRight(NoteEditor *editor)
   editor->firstVisibleStep = editor->firstVisibleStep + 1;
   ClampInt_021de4e0(&editor->firstVisibleStep, 0, LAST_FIRST_STEP);
   DrawScoreGridTiles(editor);
-  DragScoreNoteOrSelection(editor, editor->listControl21C0C);
+  DragScoreNoteOrSelection(editor, &editor->listControl21C0C);
   if (editor->drawStep < editor->firstVisibleStep) {
     editor->drawStep = -1;
     UpdateScoreBlendStep(editor);

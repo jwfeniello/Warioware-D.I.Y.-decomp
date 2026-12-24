@@ -8,7 +8,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
-extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
+extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
 void PlayMotionWithCallback(GraphicsWidgetList *, int, MemberCallbackRecord),
     UpdateFrameCopyOkButton(GraphicsObjectMenu *),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
@@ -34,12 +34,12 @@ extern "C" void SelectFrameCopySource(GraphicsObjectMenu *menu,
       menu->animation != animation) {
     menu->animation = animation;
     {
-      MemberCallbackRecord cb = target_02205524[CALLBACK_RESET_ANIM_CALLBACK];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_RESET_ANIM_CALLBACK];
       cb.encodedThisAdjustment -= 112;
       PlayMotionWithCallback(&menu->framePanel, 0, cb);
     }
     {
-      MemberCallbackRecord cb = target_02205524[CALLBACK_SHOW_COUNTER];
+      MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_SHOW_COUNTER];
       cb.encodedThisAdjustment -= 112;
       PlayMotionWithCallback(&menu->costList, 0, cb);
     }

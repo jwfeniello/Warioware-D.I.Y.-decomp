@@ -15,7 +15,7 @@ struct Text {
 };
 extern "C" {
 /* The object screen's callback table and the empty callback. */
-extern CB target_02205524[], gNoCallback;
+extern CB gObjectMenuCallbacks[], gNoCallback;
 extern GraphicsAppState gSaveManagerHigh;
 extern u8 gObjectMenuDirectory[]; /* resources of the prompt screen */
 extern u8 gBgLayers[], target_021a0b0c[]; /* BG layer records */
@@ -71,13 +71,13 @@ extern "C" void OpenObjectFrameCopyPrompt(GraphicsObjectMenu *menu) {
   ExpandTextMarkers(&text, GetMessageString(gMessageBank, PROMPT_CONFIRM_COPY));
   SetLargePromptLayoutText(menu, text.buffer, &menu->tilemaps[1], 512);
   CB copy, back, drawCapacity, animateCapacity;
-  animateCapacity = target_02205524[CALLBACK_ANIMATE_CAPACITY];
+  animateCapacity = gObjectMenuCallbacks[CALLBACK_ANIMATE_CAPACITY];
   animateCapacity.encodedThisAdjustment -= 112;
-  drawCapacity = target_02205524[CALLBACK_DRAW_CAPACITY];
+  drawCapacity = gObjectMenuCallbacks[CALLBACK_DRAW_CAPACITY];
   drawCapacity.encodedThisAdjustment -= 112;
-  back = target_02205524[CALLBACK_BACK_TO_COPY];
+  back = gObjectMenuCallbacks[CALLBACK_BACK_TO_COPY];
   back.encodedThisAdjustment -= 112;
-  copy = target_02205524[CALLBACK_COPY];
+  copy = gObjectMenuCallbacks[CALLBACK_COPY];
   copy.encodedThisAdjustment -= 112;
   ShowPromptChoice2(menu, 0, copy, back, drawCapacity, animateCapacity, gNoCallback);
   FreeTextStringBuffer(&text);

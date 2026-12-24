@@ -26,6 +26,13 @@ struct GameSave : SaveManager {
   bool IsDirty() const { return dirty; }
   void SetDirty(u8 value) { dirty = value; }
 
+  // What LoadLatestSave found out about the date of the last save; the main
+  // menu warns about it once.
+  bool DayWentBack() const { return dayWentBack; }
+  void SetDayWentBack(u8 value) { dayWentBack = value; }
+  bool SavedLaterElsewhere() const { return savedLaterElsewhere; }
+  void SetSavedLaterElsewhere(u8 value) { savedLaterElsewhere = value; }
+
   // SaveRecord.medalState.
   bool HasMedal(int medal) const { return record.medalState[medal] != 0; }
   void SetMedal(int medal, u8 state) { record.medalState[medal] = state; }

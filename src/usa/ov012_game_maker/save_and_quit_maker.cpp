@@ -23,24 +23,21 @@ extern "C" void SaveAndQuitMaker(MicrogameMaker *scene) {
   int text = GetMessageString(gMessageBank, PickMakerSavingMessage(scene));
   SizePromptToText((u8 *)scene, (u8 *)&scene->promptTiles, text, PROMPT_TEXT_TILE, 1,
                    MENU_PROMPT_OPEN_SOUND, MENU_PROMPT_CLOSE_SOUND, 20);
-  ShowPromptPlain((u8 *)scene, scene->promptSprite, gNoCallback);
-  /* The sprite's image, addressed as byte 0xC8 of promptSprite: through
-   * MAKER_PROMPT_SPRITE(scene)->image the address is added up in another
-   * order. */
-  SetSpriteAnimationIndex(&scene->promptSprite[0xC8], MAKER_SAVING_ANIMATION);
+  ShowPromptPlain((u8 *)scene, (u8 *)&scene->promptSprite, gNoCallback);
+  SetSpriteAnimationIndex(scene->promptSprite.sprite.image, MAKER_SAVING_ANIMATION);
   MemberCallbackRecord done = gMakerCallbacks[MAKER_CB_SAVED_QUIT];
   done.encodedThisAdjustment -= SCENE_CALLBACK_ADJUST;
-  *(MemberCallbackRecord *)&MAKER_PROMPT_SPRITE(scene)->done = done;
+  *(MemberCallbackRecord *)&scene->promptSprite.sprite.done = done;
   switch (gEditLock) {
   case MAKER_EDIT_FREE:
   case MAKER_EDIT_LESSON:
-    StartSaveJob(scene->promptSprite, 2);
+    StartSaveJob((u8 *)&scene->promptSprite, 2);
     break;
   case MAKER_EDIT_2:
-    StartSaveJob(scene->promptSprite, 4);
+    StartSaveJob((u8 *)&scene->promptSprite, 4);
     break;
   case MAKER_EDIT_3:
-    StartSaveJob(scene->promptSprite, 3);
+    StartSaveJob((u8 *)&scene->promptSprite, 3);
     break;
   }
   PlaySoundEffect(scene->sound, MAKER_SOUND_SAVE);

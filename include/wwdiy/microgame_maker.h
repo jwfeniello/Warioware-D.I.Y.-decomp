@@ -198,6 +198,7 @@ enum MakerTab {
  * functions of the scene, stored with the adjustment lowered by
  * SCENE_CALLBACK_ADJUST (scene.h). */
 #define gMakerCallbacks target_021ecd00
+#define MAKER_CALLBACKS 142
 /* Entries of gMakerCallbacks (142, data_ov012_021ecd00; several functions
  * have more than one entry). __sinit_ov012_021ec558 also copies entries
  * into the widget layout tables as the buttons' press handlers. The
@@ -206,8 +207,8 @@ enum MakerCallback {
     MAKER_CB_IMPORT_TO_SOURCE_A = 4,       /* 021e4bd0 StartFadeAndSetCursor_021e4bd0 */
     MAKER_CB_SAVE_AND_QUIT = 8,            /* 021e63e0 OpenSceneModePrompt_021e63e0 */
     MAKER_CB_ASK_IMPORT_OBJECT = 19,       /* 021e51d0: "Import <object> from <game>?" */
-    MAKER_CB_QUIT = 23,
-    MAKER_CB_REDRAW_COST = 25,             /* 021e68d8 RedrawObjectCostStep */                    /* 021e6b58 CloseMicrogameMaker */
+    MAKER_CB_QUIT = 23,                    /* 021e6b58 CloseMicrogameMaker */
+    MAKER_CB_REDRAW_COST = 25,             /* 021e68d8 RedrawObjectCostStep */
     MAKER_CB_QUIT_WITHOUT_SAVING = 26,     /* 021e662c ResetCursorAndCheckStack */
     MAKER_CB_ASK_DISCARD = 28,             /* 021e6554 SetupPrompt_021e6554 */
     MAKER_CB_QUIT_CONFIRMED = 30,          /* 021e62bc ShowSceneStatePrompt_021e62bc */
@@ -230,9 +231,14 @@ enum MakerCallback {
     MAKER_CB_BACKGROUND_IMPORTED = 80,     /* 021e545c HandleCreationNameEntryPrompt (also 90) */
     MAKER_CB_IMPORT_TO_SOURCE_B = 83,      /* 021e5ad8 InitControlAnimAndPosition_Ov012 */
     MAKER_CB_IMPORT_BACKGROUND = 85,       /* 021e5a18 StartCreationRecordPreview */
-    MAKER_CB_TEST_PLAY = 88,
-    MAKER_CB_REDRAW_OBJECT_NAME = 89,      /* 021e68a4 RedrawObjectNameStep */               /* 021e6f24 RequestEditorSceneMode */
+    MAKER_CB_TEST_PLAY = 88,               /* 021e6f24 StartMakerTestPlay */
+    MAKER_CB_REDRAW_OBJECT_NAME = 89,      /* 021e68a4 RedrawObjectNameStep */
     MAKER_CB_OBJECT_IMPORTED = 90,         /* 021e545c HandleCreationNameEntryPrompt */
+    MAKER_CB_SCRIPT_LEAVE = 91,            /* 021e662c QuitMaker, for the scene script */
+    MAKER_CB_COST_MOVED = 92,              /* 021e68d8 RedrawObjectCostStep */
+    MAKER_CB_OBJECT_NAME_MOVED = 93,       /* 021e68a4 RedrawObjectNameStep */
+    MAKER_CB_ICON_MOVED = 94,              /* 021e6ae4 ShowMakerItemIconIfSet */
+    MAKER_CB_SELECT_TAB = 95,              /* 021e1a78 SelectMakerTab */
     MAKER_CB_IMPORT_OBJECT = 99,           /* 021e534c OpenCreationRecordPreview */
     MAKER_CB_RESTORE_PANELS = 100,         /* 021e44dc CallShowCreationModePanelB (also 118) */
     MAKER_CB_PICK_OTHER_SOURCE_B = 106,    /* 021e6e4c HandleCreationSceneModeRequest */
@@ -272,7 +278,8 @@ typedef struct MakerWidget {
     unsigned char pad10[0x14 - 0x10];
     short x;                       /* 0x14 */
     short y;                       /* 0x16 */
-    unsigned char pad18[0x20 - 0x18];
+    unsigned char order;           /* 0x18 drawing order; 1 for the script's sprite */
+    unsigned char pad19[0x20 - 0x19];
     unsigned char flags;           /* 0x20 MAKER_LOCKED */
     unsigned char flags21;
     unsigned char pad22[0x24 - 0x22];
@@ -302,7 +309,9 @@ typedef struct MakerWidget {
     int imageFrameTime;            /* 0xFC 0x2000 while the song plays */
     unsigned char pad100[0x164 - 0x100];
     unsigned short attributes;     /* 0x164 OAM attribute 2: MAKER_PALETTE_* */
-    unsigned char pad166[0x170 - 0x166];
+    unsigned char pad166[0x16C - 0x166];
+    short target;                  /* 0x16C VRAM target flags (GRAPHICS_* of wwdiy/canvas.h) */
+    unsigned char pad16E[0x170 - 0x16E];
 } MakerWidget;
 MAKER_FIELD(MakerWidget, timer, 0x0C);
 MAKER_FIELD(MakerWidget, x, 0x14);
@@ -321,6 +330,7 @@ MAKER_FIELD(MakerWidget, image, 0xC8);
 MAKER_FIELD(MakerWidget, imageF4, 0xF4);
 MAKER_FIELD(MakerWidget, imageFrameTime, 0xFC);
 MAKER_FIELD(MakerWidget, attributes, 0x164);
+MAKER_FIELD(MakerWidget, target, 0x16C);
 MAKER_CHECK(sizeof(MakerWidget) == 0x170);
 
 /* The 0xD8-byte widget list (ConstructDisplayContainerB,
@@ -571,6 +581,40 @@ enum MakerSongState {
 
 /* ---- The scene -------------------------------------------------------- */
 
+/* The text widget of the scene script (ConstructSceneTextWidget,
+ * DestructMask). */
+typedef struct MakerSceneText {
+    unsigned char pad0[0x58];
+    void *receiver;                /* 0x58 */
+    unsigned char pad5C[0x3F0 - 0x5C];
+} MakerSceneText;
+MAKER_CHECK(sizeof(MakerSceneText) == 0x3F0);
+
+/* The script panel (ConstructEventProc, DestructEventProc; JobScriptPanel in
+ * wwdiy/job_editor.h is the same class): set up only when
+ * ResumeTutorialScript says a script runs. */
+typedef struct MakerScriptPanel {
+    unsigned char pad0[0x58];
+    void *receiver;                /* 0x058 */
+    unsigned char pad5C[0xD8 - 0x5C];
+    unsigned short unknownD8;      /* 0x0D8 0x260 */
+    unsigned char padDA[0x110 - 0xDA];
+    void *promptFrame;             /* 0x110 MicrogameMaker.promptTiles */
+    void *promptList;              /* 0x114 SceneBase.promptList */
+    void *fade;                    /* 0x118 MicrogameMaker.fade */
+    void *panel;                   /* 0x11C SceneBase.panel */
+    void *sprite;                  /* 0x120 MicrogameMaker.scriptSprite */
+    void *text;                    /* 0x124 MicrogameMaker.sceneText */
+    unsigned char pad128[0x2E0 - 0x128];
+    SceneCallback leave;           /* 0x2E0 */
+    unsigned char pad2E8[0x30C - 0x2E8];
+} MakerScriptPanel;
+MAKER_FIELD(MakerScriptPanel, unknownD8, 0xD8);
+MAKER_FIELD(MakerScriptPanel, promptFrame, 0x110);
+MAKER_FIELD(MakerScriptPanel, text, 0x124);
+MAKER_FIELD(MakerScriptPanel, leave, 0x2E0);
+MAKER_CHECK(sizeof(MakerScriptPanel) == 0x30C);
+
 typedef struct MicrogameMaker {
     SceneBase base;                          /* 0x00000 */
     void *paletteFile;                       /* 0x024C8 LoadCellBankFile (heap block) */
@@ -666,15 +710,14 @@ typedef struct MicrogameMaker {
     MakerList longPreviewList;               /* 0x1A88C shown for the long length */
     MakerWidget longPreview[35];             /* 0x1A964 */
     MakerWidget commandSprite;               /* 0x1DBB4 shows commandImage */
-    unsigned char promptSprite[0x1DEB4 - 0x1DD24]; /* 0x1DD24 ConstructSavingWindow */
+    MenuPromptSprite promptSprite;           /* 0x1DD24 the saving window (ConstructSavingWindow) */
     MakerWidget scriptSprite;                /* 0x1DEB4 used by the scene script */
-    unsigned char sceneText[0x1E414 - 0x1E024];    /* 0x1E024 ConstructSceneTextWidget */
+    MakerSceneText sceneText;                /* 0x1E024 used by the scene script */
     /* 0x1E414 the screen fade: StartDisplayFade(&fade, 2, 16, 1, 1)
      * before leaving, (.., 1, 16, 1, 1) after arriving; its done callback
      * (fade + 0xB4) runs at the end. */
-    MakerList fade;
-    unsigned char fadeTail[0x1E4F0 - 0x1E4EC];
-    unsigned char scriptPanel[0x1E7FC - 0x1E4F0];  /* 0x1E4F0 InitPromptSprite, DestructEventProc */
+    SceneFade fade;
+    MakerScriptPanel scriptPanel;            /* 0x1E4F0 */
     int previousArtItem;                     /* 0x1E7FC SwitchCreationMode */
     int copySourceItem;                      /* 0x1E800 art item a copy starts from; MAKER_NO_ITEM */
     int previewFrame[4];                     /* 0x1E804 frame shown per animation */
@@ -747,9 +790,6 @@ MAKER_FIELD(MicrogameMaker, longPreviewList, 0x1A88C);
 MAKER_FIELD(MicrogameMaker, longPreview, 0x1A964);
 MAKER_FIELD(MicrogameMaker, commandSprite, 0x1DBB4);
 MAKER_FIELD(MicrogameMaker, promptSprite, 0x1DD24);
-/* The prompt sprite starts with a sprite control (its done callback runs
- * when the saving window's animation ends, SaveAndQuitMaker). */
-#define MAKER_PROMPT_SPRITE(scene) ((MakerWidget *)(scene)->promptSprite)
 MAKER_FIELD(MicrogameMaker, scriptSprite, 0x1DEB4);
 MAKER_FIELD(MicrogameMaker, sceneText, 0x1E024);
 MAKER_FIELD(MicrogameMaker, fade, 0x1E414);

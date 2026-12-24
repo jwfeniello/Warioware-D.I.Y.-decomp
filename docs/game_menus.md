@@ -697,9 +697,13 @@ y to `widgets[0].y`; past -36 or 28 it scrolls (`FinishListScroll` is
 `widgets[0]`'s done). Callbacks: `gCompanyCallbacks`
 (`0x021EB480`, 162 entries, enum `CompanyCallback`).
 
-Open questions: who enters room 7, and what save groups 8 and 9 hold
+`gCompanyEntryMode` (`data_021a2b72`) says where the scene opens
+(`StartCompanyScene`): 0 the lobby, 1 the problem room with its leave
+button, 2 the hint room. The microgame editor sets 1 or 2 before it asks for
+the company's scene (`ChangeSceneMode1`, `ChangeSceneMode2`).
+
+Open questions: what save groups 8 and 9 hold
 (*probably* the problem game and the worked example of each technique);
-who sets `data_021a2b72` (1 shows the leave button in the problem room);
 whether notice 1 is about the brand; `fade.unknownC8` values 48, 32, 16;
 `gScreens[1]` words 127-130 (`UpdateDetailsPanel`, *probably* a window).
 

@@ -31,6 +31,6 @@ extern "C" void ShowBoardPaper(CenterScene *scene, int paper) {
     break;
   }
   *(Binding *)&list->step = static_cast<Binding>(gCenterSteps[266] /* ScrollBoardScreens */);
-  *(Binding *)list->padAC = static_cast<Binding>(CENTER_STEPS2(605) /* FinishPageSlide */);
+  *(Binding *)&list->callbackAC = static_cast<Binding>(CENTER_STEPS2(605) /* FinishPageSlide */);
   SetControlVisibility(list, 1);
 }

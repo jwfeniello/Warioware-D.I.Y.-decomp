@@ -7,7 +7,7 @@ typedef unsigned char u8;
 
 /* The object screen's callback table: pairs of words, a pointer to member
  * function each. */
-extern GraphicsCallback target_02205524[];
+extern GraphicsCallback gObjectMenuCallbacks[];
 
 #define CALLBACK_OPEN_ANIMATION_NAME 71 /* RestoreGraphicsSelectionPanel */
 
@@ -31,7 +31,7 @@ void PressRenameAnimationButton(GraphicsObjectMenu *menu, GraphicsWidget *button
     menu->controlFlags |= GRAPHICS_SCENE_BUSY;
     StartMotionDelay(&menu->vtable38, 8);
     {
-        GraphicsCallback callback = target_02205524[CALLBACK_OPEN_ANIMATION_NAME];
+        GraphicsCallback callback = gObjectMenuCallbacks[CALLBACK_OPEN_ANIMATION_NAME];
         callback.thisAdjust -= 0x70;
         menu->animationEndCallback = callback;
     }

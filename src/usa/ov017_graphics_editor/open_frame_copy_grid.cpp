@@ -8,7 +8,7 @@ extern GraphicsAppState gSaveManagerHigh;
 extern u8 gMessageBank[];
 extern int gGraphicsMenuObject, gGraphicsMenuAnimation; /* object and animation chosen on the object screen */
 extern int gGraphicsSelectorObject;                  /* object of the animation selector */
-extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
+extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
 u8 *GetMessageString(u8 *, int);
 void PopulateObjectAnimationSelector(GraphicsObjectMenu *, int, int),
     RenderResizedAnimationFrames(GraphicsObjectMenu *, int, int, int),
@@ -65,12 +65,12 @@ extern "C" void OpenFrameCopyGrid(GraphicsObjectMenu *menu) {
   MoveDisplayObjectTo(&menu->digitList, 8, 0, 8, 4);
   PlaceDisplayObject(&menu->animationList, 30, 23);
   {
-    MemberCallbackRecord cb = target_02205524[CALLBACK_CONFIRM_SOURCE];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_CONFIRM_SOURCE];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_OK].pressCallback = cb;
   }
   {
-    MemberCallbackRecord cb = target_02205524[CALLBACK_BACK_TO_SOURCE];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_BACK_TO_SOURCE];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_BACK].pressCallback = cb;
   }

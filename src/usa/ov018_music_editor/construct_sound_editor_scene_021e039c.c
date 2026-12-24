@@ -104,13 +104,13 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
   __cxa_vec_ctor(editor->volumePicker, 8, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->panPickerList);
   __cxa_vec_ctor(editor->panPicker, 8, WIDGET_SIZE, ConstructSpriteB, DestructSprite);
-  ConstructDisplayObjectB(editor->listControl21C0C);
-  ConstructDisplayObjectB(editor->listControl21CD4);
+  ConstructDisplayObjectB(&editor->listControl21C0C);
+  ConstructDisplayObjectB(&editor->listControl21CD4);
   ConstructSpriteB(&editor->noteLabel);
   ConstructSpriteB(&editor->widget21F0C);
   ConstructSpriteB(&editor->widget2207C);
   __cxa_vec_ctor(editor->particles, 6, 0x18C, ConstructSpriteEx2, DestructSpriteEx2);
-  ConstructDisplayFade(editor->listControl22B34);
+  ConstructDisplayFade(&editor->listControl22B34);
   ConstructMask(editor->sceneObject);
   ConstructSpriteB(&editor->widget23000);
   ConstructEventProc(editor->textPanel);

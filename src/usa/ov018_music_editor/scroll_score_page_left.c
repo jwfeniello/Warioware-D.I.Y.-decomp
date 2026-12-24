@@ -6,7 +6,7 @@ typedef unsigned char u8;
 
 extern MusicCallback gNoCallback; /* empty callback */
 s32 RefreshReferenceNoteSprites(NoteEditor *);
-void DragScoreNoteOrSelection(NoteEditor *, u8 *);
+void DragScoreNoteOrSelection(NoteEditor *, MusicListControl *);
 void PasteSelectedNotes(NoteEditor *);
 void ShowTrackSelectionControls(NoteEditor *);
 void DrawScoreGridTiles(NoteEditor *);
@@ -37,7 +37,7 @@ void ScrollScorePageLeft(NoteEditor *editor) {
     editor->firstVisibleStep -= 1;
     ClampInt_021de4e0(&editor->firstVisibleStep, 0, MUSIC_STEPS - NOTE_EDITOR_VISIBLE_STEPS);
     DrawScoreGridTiles(editor);
-    DragScoreNoteOrSelection(editor, editor->listControl21C0C);
+    DragScoreNoteOrSelection(editor, &editor->listControl21C0C);
     if (editor->drawStep >= editor->firstVisibleStep + NOTE_EDITOR_VISIBLE_STEPS) {
         editor->drawStep = -1;
         UpdateScoreBlendStep(editor);

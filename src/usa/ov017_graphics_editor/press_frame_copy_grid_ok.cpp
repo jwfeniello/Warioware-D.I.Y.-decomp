@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern "C" {
 extern GraphicsAppState gSaveManagerHigh;
 /* The object screen's callback table and the empty callback. */
-extern MemberCallbackRecord target_02205524[], gNoCallback;
+extern MemberCallbackRecord gObjectMenuCallbacks[], gNoCallback;
 void ShowPromptSingleA(GraphicsObjectMenu *, MemberCallbackRecord, MemberCallbackRecord),
     PlayMotionWithCallback(void *, int, MemberCallbackRecord);
 }
@@ -43,7 +43,7 @@ extern "C" void PressFrameCopyGridOk(GraphicsObjectMenu *menu, GraphicsWidget *b
   if (space < menu->frameCost * frames) {
     PlaySoundEffect(&menu->soundEffects, SOUND_REFUSE);
     SetLargePromptLayoutMessage(menu, PROMPT_NO_ROOM, &menu->tilemaps[1], 512);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_DRAW_CAPACITY];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_DRAW_CAPACITY];
     cb.encodedThisAdjustment -= 112;
     ShowPromptSingleA(menu, gNoCallback, cb);
     return;
@@ -56,13 +56,13 @@ extern "C" void PressFrameCopyGridOk(GraphicsObjectMenu *menu, GraphicsWidget *b
   int size = GetObjectSize(*game, gGraphicsMenuObject);
   if (size == GetObjectSize(*game, gGraphicsSelectorObject)) {
     SetMotionReverse(&menu->menuButtons[MENU_BUTTON_CANCEL], 0);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_COPY_PROMPT];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_OPEN_COPY_PROMPT];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->animationEndCallback = cb;
   } else {
     SetMotionOffset(&menu->resizeWidgets[RESIZE_FRAME], 0, 0);
     SetMotionOffset(&menu->resizeWidgets[RESIZE_CURSOR], 0, 0);
-    MemberCallbackRecord cb = target_02205524[CALLBACK_OPEN_RESIZE_SCREEN];
+    MemberCallbackRecord cb = gObjectMenuCallbacks[CALLBACK_OPEN_RESIZE_SCREEN];
     cb.encodedThisAdjustment -= 112;
     *(MemberCallbackRecord *)&menu->animationEndCallback = cb;
   }

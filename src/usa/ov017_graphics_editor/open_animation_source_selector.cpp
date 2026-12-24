@@ -9,7 +9,7 @@ extern int gGraphicsMenuObject; /* object chosen on the object screen */
 extern GraphicsAppState gSaveManagerHigh;
 extern u8 gMessageBank[];
 extern int gScreens[]; /* main screen settings (ScreenSettings in wwdiy/microgame_play.h) */
-extern MemberCallbackRecord target_02205524[]; /* the object screen's callback table */
+extern MemberCallbackRecord gObjectMenuCallbacks[]; /* the object screen's callback table */
 int IsObjectSlotUsed(u8 *, int), GetMessageString(u8 *, int);
 void ShowAnimationSourcePrompt(GraphicsObjectMenu *),
     RefreshObjectSlotIcons(GraphicsObjectMenu *),
@@ -84,10 +84,10 @@ extern "C" void OpenAnimationSourceSelector(GraphicsObjectMenu *menu) {
   SetControlVisibility(&menu->sizeIconList, 0);
   SetHelpText(menu->helpText, GetMessageString(gMessageBank, HELP_SOURCE_SELECTOR));
   SetEntryAnimation(&menu->menuButtons[MENU_BUTTON_OK], 0, 0);
-  MemberCallbackRecord cb0 = target_02205524[CALLBACK_SOURCE_OK];
+  MemberCallbackRecord cb0 = gObjectMenuCallbacks[CALLBACK_SOURCE_OK];
   cb0.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_OK].pressCallback = cb0;
-  MemberCallbackRecord cb1 = target_02205524[CALLBACK_SOURCE_CANCEL];
+  MemberCallbackRecord cb1 = gObjectMenuCallbacks[CALLBACK_SOURCE_CANCEL];
   cb1.encodedThisAdjustment -= 112;
   *(MemberCallbackRecord *)&menu->menuButtons[MENU_BUTTON_CANCEL].pressCallback = cb1;
   if (gScreens[SCREEN_BUSY])

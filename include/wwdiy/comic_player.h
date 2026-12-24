@@ -108,20 +108,20 @@ typedef struct ComicPlayer {
         unsigned char *colors;               /* 0x2518 */
         int unknown8;
     } palette;
-    SceneList titleList;                     /* 0x2520 hidden from the first panel on */
+    MenuList titleList;                      /* 0x2520 hidden from the first panel on */
     MenuSprite titleSprite;                  /* 0x25F8 */
     /* 0x2768 the buttons (entries counted at +0xCC, buttonCount; they are
      * activated after the last panel). */
-    SceneList buttonList;
+    MenuList buttonList;
     MenuSprite buttons[2];                   /* 0x2840 [0] back, [1] replay (layout table 021dfb20) */
-    SceneWidget widget2B20;                  /* 0x2B20 hidden from the first panel on */
+    MenuWidget widget2B20;                   /* 0x2B20 hidden from the first panel on */
     MenuSprite pageNumber;                   /* 0x2BE8 entry animation = panel - 1 */
     /* 0x2D58 shown while a transfer runs: animation 17 minus a count of
      * the transfer (UpdateTransferCountDisplay). */
     MenuSprite transferCount;
     /* 0x2EC8 SetMotionReverse 1 after each page shown, 0 when the
      * comic is replayed; meaning unclear. */
-    SceneList list2EC8;
+    MenuList list2EC8;
     ComicText titleText;                     /* 0x2FA0 the comic's title */
     ComicText subtitleText;                  /* 0x307C the comic's subtitle */
     SceneFade fade;                          /* 0x3158 */

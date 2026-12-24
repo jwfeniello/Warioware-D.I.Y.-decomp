@@ -309,7 +309,11 @@ typedef struct SceneSprite {
     unsigned char flags;           /* 0x20 SCENE_CONTROL_LOCKED */
     unsigned char pad21[0x24 - 0x21];
     unsigned char motion[8];       /* 0x24 its keyframe animation (StartWidgetMotion) */
-    unsigned char pad2C[0xBC - 0x2C];
+    unsigned char pad2C[0x5C - 0x2C];
+    SceneCallback step;            /* 0x5C called every frame while set */
+    unsigned char pad64[0x6C - 0x64];
+    SceneCallback press;           /* 0x6C called with the sprite when it is touched */
+    unsigned char pad74[0xBC - 0x74];
     unsigned char id;              /* 0xBC */
     unsigned char padBD[0xC8 - 0xBD];
     unsigned char image[0x164 - 0xC8]; /* 0xC8 the sprite image (GetSpriteTileNumber) */
@@ -324,6 +328,8 @@ typedef struct SceneSprite {
 SCENE_FIELD(SceneSprite, y, 0x16);
 SCENE_FIELD(SceneSprite, flags, 0x20);
 SCENE_FIELD(SceneSprite, motion, 0x24);
+SCENE_FIELD(SceneSprite, step, 0x5C);
+SCENE_FIELD(SceneSprite, press, 0x6C);
 SCENE_FIELD(SceneSprite, id, 0xBC);
 SCENE_FIELD(SceneSprite, image, 0xC8);
 SCENE_FIELD(SceneSprite, attributes, 0x164);

@@ -41,10 +41,10 @@ void ResetEditorIdleTimer(GraphicsEditor *editor);
 extern u8 target_022007e8[]; /* 64 bytes per tool */
 extern u8 gSound[];
 extern u8 str_Menu_GTG_ov017[];
-extern u8 target_021ffa28[];
-extern u8 target_021ffb28[];
-extern u8 target_021ffc28[];
-extern u8 target_021ffd28[];
+extern u8 gBrushMask0[];
+extern u8 gBrushMask1[];
+extern u8 gBrushMask2[];
+extern u8 gBrushMask3[];
 extern u8 str_GTGEODir1_NCGR[];
 extern u8 str_GTGEODir2_NCGR[];
 extern u8 target_02202c6c[]; /* stamp sheet file per category, 5 per row; row 1 for record slots */
@@ -151,27 +151,27 @@ extern "C" void ApplyGraphicsEditorToolMode(GraphicsEditor *editor)
 
     switch (editor->toolGroup.selected) {
     case 0:
-        editor->brushMask = target_021ffa28;
+        editor->brushMask = gBrushMask0;
         break;
     case 1:
-        editor->brushMask = target_021ffb28;
+        editor->brushMask = gBrushMask1;
         break;
     case 2:
-        editor->brushMask = target_021ffc28;
+        editor->brushMask = gBrushMask2;
         break;
     case 3:
-        editor->brushMask = target_021ffd28;
+        editor->brushMask = gBrushMask3;
         break;
     case 5:
         switch (editor->shapeGroup.selected) {
         case 0: case 3: case 6:
-            editor->brushMask = target_021ffa28;
+            editor->brushMask = gBrushMask0;
             break;
         case 1: case 4: case 7:
-            editor->brushMask = target_021ffb28;
+            editor->brushMask = gBrushMask1;
             break;
         case 2:
-            editor->brushMask = target_021ffc28;
+            editor->brushMask = gBrushMask2;
             break;
         }
         break;

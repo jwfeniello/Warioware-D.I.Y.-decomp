@@ -13,7 +13,7 @@ int GetTilemapCellAddress();
 #define SHELF_HALF_BYTES 0x480     /* 32 x 18 cells */
 
 /* Scrolls the shelf's background with the strip: copies the two 32-tile
- * wide pieces of the shelf's tilemap (unknownE4) that are in view into the
+ * wide pieces of the shelf's tilemap (board) that are in view into the
  * two halves of main BG2, the even piece always left. Does nothing without
  * that tilemap. */
 void ScrollShelfBackground(Shelf *shelf) {
@@ -23,7 +23,7 @@ void ScrollShelfBackground(Shelf *shelf) {
     int leftHalf;
     int piece;
 
-    if (shelf->unknownE4 == 0) {
+    if (shelf->board == 0) {
         return;
     }
     leftHalf = GetTilemapCellAddress(&gMainBg2, 0, SHELF_TOP_ROW);
@@ -32,12 +32,12 @@ void ScrollShelfBackground(Shelf *shelf) {
     tiles = (scroll / 8) - 4;
     piece = tiles / 32;
     if (piece & 1) {
-        MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->unknownE4, 0, (piece + 1) * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
-        MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->unknownE4, 0, piece * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
+        MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->board, 0, (piece + 1) * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
+        MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->board, 0, piece * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
         return;
     }
-    MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->unknownE4, 0, piece * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
-    MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->unknownE4, 0, (piece + 1) * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
+    MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->board, 0, piece * SHELF_BG_ROWS), leftHalf, SHELF_HALF_BYTES);
+    MIi_CpuCopyFast((int *)GetTilemapCellAddress(shelf->board, 0, (piece + 1) * SHELF_BG_ROWS), rightHalf, SHELF_HALF_BYTES);
 }
 
 /* The x of slot `slot` of a page on the strip; the extra slot's when `page`
