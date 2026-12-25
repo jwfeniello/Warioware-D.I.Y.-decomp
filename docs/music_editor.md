@@ -495,5 +495,3 @@ files). The main ones:
 - Song generator: the meaning of the styles and levels on screen, of
   `GeneratorChord.kind`, `GeneratorPhrase.kind`, the scale table rows used
   by `altScale`, `widgets21FC` / `widgets2724` and the four callbacks.
-- `BuildGeneratorMelodicPhrase` and `RefreshPatternOverview` are not
-  matched yet; their sources in `src/usa/ov018_music_editor/_nonmatching` include these headers.

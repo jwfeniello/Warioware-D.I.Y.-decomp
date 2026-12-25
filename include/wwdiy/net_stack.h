@@ -556,7 +556,7 @@ typedef struct CpsConfig {
 
 typedef struct CpsWork {
     s8 sendFailed;            /* 0x00 */
-    u8 unknown01;
+    u8 ipCollision;           /* 0x01: another device has this address, probably */
     u16 maxSegmentSize;       /* 0x02 */
     u8 unused04[4];
     u16 nextLocalPort;        /* 0x08 */
@@ -567,9 +567,11 @@ typedef struct CpsWork {
     int netMask;              /* 0x1C */
     int dhcpServerIp;         /* 0x20 */
     int yieldWait;            /* 0x24: ms to sleep when idle, 0 only yields */
-    u32 unknown28;
+    /* Positions in the ring of received packets at lanBuffer: put_in_buffer
+     * writes at one, receive_packet reads at the other. */
+    u32 lanWritePosition;     /* 0x28 */
     int gatewayIp;            /* 0x2C */
-    u32 unknown30;
+    u32 lanReadPosition;      /* 0x30 */
     u32 requestedIp;          /* 0x34 */
     u32 leaseRetryTime;       /* 0x38: seconds */
     void *scavengerCallback;  /* 0x3C */
@@ -579,7 +581,7 @@ typedef struct CpsWork {
     u32 leaseTime;            /* 0x4C: seconds */
     int myIp;                 /* 0x50 */
     void *idleThread;         /* 0x54: woken when a packet comes in */
-    u32 lanBuffer;            /* 0x58 */
+    u32 lanBuffer;            /* 0x58: ring of received packets */
     u32 lanBufferLength;      /* 0x5C */
     int dnsIp[2];             /* 0x60 */
     u32 randomState[2];       /* 0x68: 64-bit linear congruential generator */

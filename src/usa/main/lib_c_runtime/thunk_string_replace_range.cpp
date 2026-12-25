@@ -1,16 +1,9 @@
-// CodeWarrior runtime library routine, transcribed from the retail code.
-extern "C" {
-void target_020b1ab8(void);
-}
+#include "wwdiy/msl/basic_string.h"
 
-extern "C" asm void main_020b1eac_usa_asm(void) {
-    stmdb sp!, {lr}
-    sub sp, sp, #0xc
-    ldr lr, [sp, #0x10]
-    ldrb r12, [sp, #8]
-    str lr, [sp]
-    strb r12, [sp, #4]
-    bl target_020b1ab8
-    add sp, sp, #0xc
-    ldmia sp!, {pc}
+/* basic_string<char>::replace for any iterators: picks the version that can
+ * go over the new characters more than once. */
+extern "C" String *Thunk_StringReplaceRange(String *self, u32 position, u32 count, const char *first, const char *last,
+                                            int) {
+    std::forward_iterator_tag kind;
+    return StringReplaceRange(self, position, count, first, last, kind);
 }

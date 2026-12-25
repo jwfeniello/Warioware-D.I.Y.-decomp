@@ -26,7 +26,8 @@ HASHES = {"usa":"0bb4eac0d9227db2739a4534abea71dc443f0e56e8a65ab861d2a3a9e6ee0bd
           "eur":"7d35fd5f26cdeffb85375d6327daeac63fc75191064b24db806134ae94e37316"}
 
 def mw_version(filename):
-    for marker,version in (("_sp1p2_","2.0/sp1p2"),("_sp2p3_","2.0/sp2p3"),("_sp1p5_","2.0/sp1p5"),("_dsi12_","dsi/1.2p2"),("_cw12_","1.2/sp4")):
+    for marker,version in (("_sp1p2_","2.0/sp1p2"),("_sp2p3_","2.0/sp2p3"),("_sp1p5_","2.0/sp1p5"),("_dsi12_","dsi/1.2p2"),("_cw12_","1.2/sp4"),
+                           ("_cw12p3_","1.2/sp2p3")):
         if marker in filename:
             return version
     return "2.0/sp2p4"
@@ -45,6 +46,8 @@ BACKEND_PROFILES={
     "copyprop":["-opt","noprop"],"invariants":["-opt","noloop"],
     "common":["-opt","nocse"],"strength":["-opt","nostrength"],
     "unusedstores":["-opt","nodeadstore"],"nointer":["-nointerworking"],
+    # The C++ library (std::string): the whole file is read before any code is made.
+    "wholefile":["-ipa","file"],
 }
 
 def backend_flags(filename):
@@ -200,6 +203,20 @@ def local_data_targets(elf, symbols, text_sections):
                 result[index, offset - sym["st_value"]] = held, gaps
     return result
 
+def own_variables(elf, symbols):
+    """{index of a .bss section: retail address of its start}, for a source that defines
+    its static variables itself (`static int x = 0;`), because CodeWarrior then reaches
+    all of them through one base address. Only if every variable of the section is named
+    by its retail address (target_<address>) and all of them lie as far apart as in retail."""
+    starts = {}
+    for sym in symbols:
+        idx = sym["st_shndx"]
+        if not isinstance(idx,int) or not sym["st_size"] or elf.get_section(idx)["sh_type"] != "SHT_NOBITS":
+            continue
+        address = re.fullmatch(r"target_([0-9a-f]{8})(?:_a\d+)?", sym.name)
+        starts.setdefault(idx,set()).add(int(address[1],16) - sym["st_value"] if address else None)
+    return {idx: next(iter(found)) for idx, found in starts.items() if len(found) == 1 and None not in found}
+
 def address_functions(path):
     """Extract Metrowerks code plus explicit call/address relocations."""
     result = {}
@@ -208,7 +225,10 @@ def address_functions(path):
         symbols = list(elf.get_section_by_name(".symtab").iter_symbols())
         text_sections={s["st_shndx"] for s in symbols if s["st_info"]["type"]=="STT_FUNC"}
         local = local_data_targets(elf, symbols, text_sections)
+        own = own_variables(elf, symbols)
         def name(index, addend):
+            if symbols[index]["st_info"]["type"] == "STT_SECTION" and symbols[index]["st_shndx"] in own:
+                return f"target_{own[symbols[index]['st_shndx']]:08x}"
             sym = symbols[index].name
             return LocalData(sym, *local[index, addend]) if (index, addend) in local else sym
         relocs = {}

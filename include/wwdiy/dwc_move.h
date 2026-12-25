@@ -464,7 +464,8 @@ typedef struct MovMbpState {
 
 /* The parent as the children see it. */
 typedef struct MbUser {
-    u8 colorAndPlayer;             /* bits 0-3: color, bits 4-7: player number */
+    u8 color : 4;
+    u8 player : 4;                 /* its number */
     u8 nameLength;
     u16 name[10];
 } MbUser;
@@ -683,8 +684,8 @@ typedef struct HttpHeaderBlock {
 } HttpHeaderBlock;
 
 typedef struct HttpResponse {
-    int headerLength;
-    int received;                  /* 0x04 bytes of the body */
+    volatile int headerLength;
+    volatile int received;         /* 0x04 bytes of the body */
     int complete;                  /* 0x08 */
     int bufferSize;                /* 0x0C */
     void *allHeaders;              /* 0x10 */
@@ -988,7 +989,7 @@ void MI_CpuCopy8(const void *source, void *dest, u32 size);
 void MIi_CpuClearFast(u32 value, void *dest, u32 size);
 void MIi_CpuClear16(u32 value, void *dest, u32 size);
 void MI_UncompressLZ8(const void *source, void *dest);
-int memcmp(const void *left, const void *right, u32 size);
+int memcmp(const void *left, const void *right, u32 size) __attribute__((pure)); /* only reads memory */
 int STD_GetStringLength(const char *text);
 int STD_CompareString(const char *left, const char *right);
 int STD_CompareNString(const char *left, const char *right, int count);
@@ -1249,7 +1250,11 @@ void DWCi_MOV_WH_StateOutEnd(void *arg);
 void DWCi_MOV_WH_SetGgid(u32 ggid);
 int DWCi_MOV_WH_GetSystemState(void);
 int DWCi_MOV_WH_StateInMeasureChannel(int channel);
-int DWCi_MOV_WH_Initialize(void);
+typedef enum MovInitResult {
+    MOV_INIT_FAILED,
+    MOV_INIT_OK
+} MovInitResult;
+MovInitResult DWCi_MOV_WH_Initialize(void);
 int DWCi_MOV_WH_StateInInitialize(void);
 void DWCi_MOV_WH_IndicateHandler(void *arg);
 void DWCi_MOV_WH_StateOutInitialize(void *arg);
@@ -1336,7 +1341,7 @@ int NHTTPi_strnicmp(const void *left, const void *right, int count);
 int NHTTPi_strlen(const char *text);
 void NHTTPi_memclr(void *dest, int size);
 void NHTTPi_memcpy(void *dest, const void *source, int size);
-void NHTTP_GetProgress(u32 *received, u32 *total);
+int NHTTP_GetProgress(u32 *received, u32 *total);
 int NHTTPi_SaveBuf(HttpRequest *request, int socket, int *used, const void *data, int size);
 int NHTTPi_SkipLineBuf(HttpRequest *request, int socket);
 void NHTTPi_FreeSSL(HttpSsl *ssl);
@@ -1462,15 +1467,15 @@ typedef struct UtilSize {
     u16 width, height;
 } UtilSize;
 extern u8 gDwcUtilWindowTextOffset[];         /* two u16, then the WindowPlanes */
-extern UtilRect gDwcUtilWindowTextArea;
-extern u8 gDwcUtilWindowButtonPlaces[5][2];
-extern u8 gDwcUtilWindowButtonCells[5][2];
-extern UtilSize gDwcUtilWindowTextSizes[];
-extern UtilPoint gDwcUtilWindowPositions[];
-extern UtilSize gDwcUtilWindowSizes[];
-extern UtilPoint gDwcUtilWindowButtonPositions[5][2];
-extern u8 gDwcUtilWindowFrameCells[];
-extern u8 gDwcUtilWindowButtonCounts[];
+extern const UtilRect gDwcUtilWindowTextArea;
+extern const u8 gDwcUtilWindowButtonPlaces[5][2];
+extern const u8 gDwcUtilWindowButtonCells[5][2];
+extern const UtilSize gDwcUtilWindowTextSizes[];
+extern const UtilPoint gDwcUtilWindowPositions[];
+extern const UtilSize gDwcUtilWindowSizes[];
+extern const UtilPoint gDwcUtilWindowButtonPositions[5][2];
+extern const u8 gDwcUtilWindowFrameCells[];
+extern const u8 gDwcUtilWindowButtonCounts[];
 extern const u8 gDwcUtilTaskCapacity[2];
 extern const char gDwcUtilArchiveName[];            /* "dwc" */
 extern const char str_sound_sound_data_sdat_l[];
@@ -1491,7 +1496,7 @@ extern int gNhttpError;                             /* enum NhttpError */
 extern NetAlloc gNhttpAlloc;
 extern NetFree gNhttpFree;
 extern HttpQueued *gNhttpCurrent;
-extern int gNhttpQuit;
+extern volatile int gNhttpQuit;
 extern int gNhttpNextId;
 extern HttpQueued *gNhttpQueue;
 extern u8 gNhttpCleanupThread[];
@@ -1500,7 +1505,7 @@ extern u8 gNhttpMutex[];
 extern u8 gNhttpMessageQueue[];
 extern u8 gNhttpThread[];
 extern u8 gNhttpSslSeed[];
-extern u32 gNhttpClosedRing[];                      /* enum ClosedRingIndex */
+extern u32 gNhttpClosedRing[2];                     /* enum ClosedRingIndex */
 extern ClosedSocket gNhttpClosedSockets[];
 /* gNhttpClosedSockets from its first `ssl` on, as retail reaches that. */
 typedef struct ClosedSslSlot {

@@ -148,8 +148,11 @@ def link(parts, funcs, units):
     objects = set()
     all_addresses = {}
     # Every library name with a known retail address: bindings of all matched
-    # functions, then the function names of the symbol lists.
-    for info in json.loads((ROOT / 'data/sdk_sources.json').read_text()).values():
+    # functions, then the function names of the symbol lists. The file also
+    # holds the European version's functions, whose addresses differ.
+    for impl, info in json.loads((ROOT / 'data/sdk_sources.json').read_text()).items():
+        if '_usa_' not in impl:
+            continue
         for n, a in info.get('bindings', {}).items():
             if not n.startswith(('.', '@')):
                 all_addresses.setdefault(n, a)

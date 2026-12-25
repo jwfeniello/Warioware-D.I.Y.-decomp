@@ -163,6 +163,11 @@ def build(source,mode="arm",version="2.0/sp2p4",force=False,debug=False,command_
         profile=profile.removeprefix("netcheck").removeprefix("-")
         profile=profile.removeprefix("mslclassic").removeprefix("-")
         profile=profile.removeprefix("online").removeprefix("-")
+    if profile=="dsmsl":
+        from msl_revision import ds_source
+        includes.insert(0,source.parent)
+        source=ds_source(source)
+        profile=""
     if profile=="ds-source":
         includes.insert(0,source.parent)
         source=ROOT/"sdk_layouts/ds-source"/source.relative_to(ROOT/"tools")

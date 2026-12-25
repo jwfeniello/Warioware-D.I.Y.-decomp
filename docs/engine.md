@@ -729,10 +729,11 @@ Builders the menus use:
 linear, 2 quadratic ease-in, 3 cubic ease-in, 4 and 5 the same mirrored
 (ease-out), 6 a cosine wobble settling on the end value
 (`InterpolateCosineEnvelope`), 7 the same with a squared phase, 8 an
-overshoot 3u^3 + 2u^2 + 1 (`EvaluateCubicCurve`), 9
-`InterpolateElasticOut` (not read), 10 bounce-out (floats), 11 and 12
-ease-in-out (their second half measures from 0, so they are right only for
-a start of 0).
+overshoot 3u^3 + 2u^2 + 1 (`EvaluateCubicCurve`), 9 elastic-out
+(`InterpolateElasticOut`, floats: swings around the end value with a period
+of a quarter of the time), 10 bounce-out (floats), 11 and 12 ease-in-out
+(their second half measures from 0, so they are right only for a start
+of 0).
 
 ### Sprites and the other classes
 

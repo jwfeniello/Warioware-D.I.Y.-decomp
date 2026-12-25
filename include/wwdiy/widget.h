@@ -265,7 +265,8 @@ typedef struct SpriteOam {
     unsigned int y : 8;            /* attribute 0 */
     unsigned int affineBits : 2;
     unsigned int mode : 2;         /* OBJ mode */
-    unsigned int attr0High : 4;
+    unsigned int attr0High : 2;    /* mosaic, 256 colours */
+    unsigned int shape : 2;        /* 0 square, 1 wide, 2 tall */
     unsigned int x : 9;            /* attribute 1 */
     unsigned int attr1Middle : 5;
     unsigned int size : 2;
@@ -477,7 +478,7 @@ enum MotionCurve {
     /* 8: 3u^3 + 2u^2 + 1 for u from -1 to 0 (EvaluateCubicCurve); passes
      * `last` and comes back, probably an overshoot. */
     MOTION_CURVE_OVERSHOOT = 8,
-    MOTION_CURVE_ELASTIC = 9,                /* InterpolateElasticOut, not read */
+    MOTION_CURVE_ELASTIC = 9,                /* InterpolateElasticOut */
     MOTION_CURVE_BOUNCE = 10,          /* InterpolateBounceOut */
     MOTION_CURVE_EASE_IN_OUT = 11,     /* curve 2 to the middle, then mirrored */
     MOTION_CURVE_EASE_IN_OUT_CUBIC = 12

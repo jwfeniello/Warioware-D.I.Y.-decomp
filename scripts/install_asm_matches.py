@@ -21,7 +21,9 @@ def main():
     symbols = {(m.name, a): (n, mode, size) for m in modules("usa") for n, mode, size, a in m.symbols}
     manifest = ROOT / "data/matches" / "asm_usa_matches.tsv"
     rows = list(csv.DictReader(manifest.open(encoding="utf-8"), delimiter="\t")) if manifest.exists() else []
-    have = {(r["module"], int(r["address"], 16)) for r in rows}
+    # The transcriptions stay in build/, also those of functions matched in C since.
+    have = {(r["module"], int(r["address"], 16)) for table in manifest.parent.glob("*_matches.tsv")
+            for r in csv.DictReader(table.open(encoding="utf-8"), delimiter="\t") if r["region"] == "usa"}
     out = ROOT / "src/asm/usa"
     out.mkdir(parents=True, exist_ok=True)
     added = 0
@@ -30,12 +32,12 @@ def main():
         if not match:
             continue
         module, address, mode = match[1], int(match[2], 16), match[3]
-        if (module, address) in have:
+        if (module, address) in have or (module, address) not in symbols:
             continue
         label = "runtime" + names[address] if address in names else "asm"
         implementation = f"{module}_{address:08x}_usa_{re.sub(r'\W', '', label)}"
         text = path.read_text().replace(f"{module}_{address:08x}_usa_RoutineAsm", implementation)
-        if 0x020B1E00 <= address < 0x020B4900 and module == "main":
+        if 0x020B1FD4 <= address < 0x020B4900 and module == "main":
             text = text.replace("// Hand-written assembly routine,", "// CodeWarrior runtime library routine,")
         destination = out / f"mw_calls_asm_{implementation}_{mode}.cpp"
         destination.write_text(text)
@@ -61,7 +63,9 @@ def main():
 def drop_fuzzy(exact):
     """Remove fuzzy sources for functions that are now byte-matched."""
     path = ROOT / "data/differential_usa.tsv"
-    fuzzy = list(csv.DictReader(path.open(encoding="utf-8"), delimiter="\t"))
+    with path.open(encoding="utf-8") as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        fields, fuzzy = reader.fieldnames, list(reader)
     kept = []
     for row in fuzzy:
         if (row["module"], int(row["address"], 16)) in exact:
@@ -72,7 +76,7 @@ def drop_fuzzy(exact):
         else:
             kept.append(row)
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, list(fuzzy[0].keys()), delimiter="\t")
+        writer = csv.DictWriter(stream, fields, delimiter="\t")
         writer.writeheader()
         writer.writerows(kept)
     for module, address in exact:

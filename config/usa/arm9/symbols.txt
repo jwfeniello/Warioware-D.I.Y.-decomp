@@ -3010,8 +3010,7 @@ SOCLi_ExecCommandPacket kind:function(arm,size=0x70) addr:0x02078628
 SOCLi_ExecCommandPacketInRecvPipe kind:function(arm,size=0x10) addr:0x02078698
 SOCLi_ExecCommandPacketInSendPipe kind:function(arm,size=0x10) addr:0x020786a8
 SOCLi_ExecCommandPacketInCtrlPipe kind:function(arm,size=0x18) addr:0x020786b8
-SOCLi_CommandPacketHandler kind:function(arm,size=0xa8) addr:0x020786d0
-SOCLi_CommandPacketHandler_end kind:function(arm,size=0x8) addr:0x02078778
+SOCLi_CommandPacketHandler kind:function(arm,size=0xb0) addr:0x020786d0
 SOCL_CreateSocket kind:function(arm,size=0x3c) addr:0x02078780
 SOCLi_CreateSocketCallBack kind:function(arm,size=0x74) addr:0x020787bc
 SOCLi_StartupSocket kind:function(arm,size=0x68) addr:0x02078830
@@ -4480,7 +4479,7 @@ strncmp kind:function(arm,size=0x34) addr:0x020ab684
 strchr kind:function(arm,size=0x3c) addr:0x020ab6b8
 strcspn kind:function(arm,size=0xc0) addr:0x020ab6f4
 strstr kind:function(arm,size=0x6c) addr:0x020ab7b4
-FormatFloatingPointNumber kind:function(arm,size=0x124c) addr:0x020ab820
+__strtold kind:function(arm,size=0x124c) addr:0x020ab820
 strtod kind:function(arm,size=0xe0) addr:0x020aca6c
 atof kind:function(arm,size=0x10) addr:0x020acb4c
 __strtoul kind:function(arm,size=0x3e8) addr:0x020acb5c
@@ -4591,8 +4590,7 @@ BinarySearch kind:function(arm,size=0x64) addr:0x020b4a94
 FindExceptionRecord kind:function(arm,size=0x108) addr:0x020b4af8
 GetUnwindAction kind:function(arm,size=0x1c) addr:0x020b4c00
 NextUnwindAction kind:function(arm,size=0x388) addr:0x020b4c1c
-ExecuteUnwindActions kind:function(arm,size=0x8a8) addr:0x020b4fa4
-RestoreStackAndReturn kind:function(arm,size=0x8) addr:0x020b584c
+ExecuteUnwindActions kind:function(arm,size=0x8b0) addr:0x020b4fa4
 FindMostRecentException kind:function(arm,size=0x154) addr:0x020b5854
 IsInSpecification kind:function(arm,size=0x84) addr:0x020b59a8
 __unexpected kind:function(arm,size=0xa8) addr:0x020b5a2c
@@ -6519,7 +6517,7 @@ gStdout kind:data(any) addr:0x020c806c
 data_020c80b8 kind:data(any) addr:0x020c80b8
 data_020c8104 kind:data(any) addr:0x020c8104
 gFloatNan kind:data(any) addr:0x020c8108
-FormatFloatingPointNumber_data_020c810c kind:data(any) addr:0x020c810c
+__strtold_data_020c810c kind:data(any) addr:0x020c810c
 data_020c8114 kind:data(any) addr:0x020c8114
 data_020c8118 kind:data(any) addr:0x020c8118
 str_AM_PM kind:data(any) addr:0x020c811c

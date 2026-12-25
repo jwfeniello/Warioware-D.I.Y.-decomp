@@ -25,9 +25,8 @@ file named in the `source` column of [data/functions.tsv](../data/functions.tsv)
 the ROM build and the port use only those. A few multi-function files hold
 functions that were later matched in another file; each such copy is marked
 with a comment starting `/* Older version, not used by the build` that names
-the current file. Each area's `_nonmatching/` folder holds drafts of
-functions that are not matched yet; the port compiles them, but they do not
-produce the retail code.
+the current file. A `_nonmatching/` folder in an area would hold drafts of functions that do
+not give the retail code; there are none now.
 
 The C and C++ files use the names from the symbol files. Behind each name is
 the link name the build uses, kept in

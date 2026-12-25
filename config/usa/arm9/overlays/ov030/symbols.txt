@@ -1825,10 +1825,10 @@ keyboard_disp_data_0224e60c kind:data(any) addr:0x0224e60c
 gKeyboardButtonSize kind:data(any) addr:0x0224e610
 gKeyboardCharKeySize kind:data(any) addr:0x0224e614
 gKeyboardButtonPositions kind:data(any) addr:0x0224e628
-data_ov030_0224e630 kind:data(any) addr:0x0224e630
+gKeyboardSpecialKeyPositions kind:data(any) addr:0x0224e630
 keyboard_touchRelease_data_0224e634 kind:data(any) addr:0x0224e634
 gKeyboardEditKeyPositions kind:data(any) addr:0x0224e638
-data_ov030_0224e640 kind:data(any) addr:0x0224e640
+gKeyboardSpecialKeySizes kind:data(any) addr:0x0224e640
 keyboard_touchRelease_data_0224e644 kind:data(any) addr:0x0224e644
 gKeyboardEditKeySizes kind:data(any) addr:0x0224e648
 data_ov030_0224e650 kind:data(any) addr:0x0224e650

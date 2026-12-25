@@ -30,6 +30,16 @@ HELPERS={
     "_dleq":(0x020b3164,0x020b3d88),"_dls":(0x020b3208,0x020b3e2c),
     "memcpy":(0x020a8c44,0x020a9868),
     "memset":(0x020a8cb0,0x020a98d4),
+    # C++ names the compiler makes itself, for sources with real classes.
+    "__throw":(0x020b67e8,0x020b740c),
+    "_Znwm":(0x02002840,0x020028e0),"_Znam":(0x0200285c,0x020028fc),
+    "_ZdlPv":(0x02002878,0x02002918),
+    "_ZTVSt11logic_error":(0x020c8638,0x020c9348),
+    "_ZTVSt12length_error":(0x020c8624,0x020c9334),
+    "_ZTVSt12out_of_range":(0x020c8610,0x020c9320),
+    "_ZNSt12length_errorD1Ev":(0x020b1f08,0x020b2b2c),
+    "_ZNSt12out_of_rangeD1Ev":(0x020b1f40,0x020b2b64),
+    "_ZNSt3tr110shared_ptrIcEC1IcNSt6detail14default_deleteIA0_cEEEEPT_T0_":(0x020b1764,0x020b2388),"_ZNSt3tr110shared_ptrIcEC2IcNSt6detail14default_deleteIA0_cEEEEPT_T0_":(0x020b1764,0x020b2388),
 }
 
 def runtime_signatures(region):

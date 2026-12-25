@@ -12,7 +12,7 @@ The full build uses the pinned Git submodules below. The function index records 
 | [aletheia](https://github.com/Project-Holon/aletheia/tree/47a6f2793f623d0ee27a646a9f88ac803ace7aec) | 36 | 3,180 |
 | [awds](https://github.com/sturmds/advance-wars-dual-strike-decomp/tree/47864817dc01b491422fe6e9f02c8be6752efa7e) | 1 | 52 |
 | [khdays](https://github.com/Yokimitsuro/khdays-decomp/tree/93535afd7ca082f3d856bbf1cadae65be16d44ba) | 9 | 2,112 |
-| [pokebw2](https://github.com/fuddlesworth/pokebw2/tree/0d9be105b563c48dbff260a1e8d2e127f91ae35b) | 774 | 191,228 |
+| [pokebw2](https://github.com/fuddlesworth/pokebw2/tree/0d9be105b563c48dbff260a1e8d2e127f91ae35b) | 775 | 195,912 |
 | [pokediamond](https://github.com/pret/pokediamond/tree/b623abef1b4dfe204ca50aab42447ac00c134290) | 1 | 92 |
 | [sonicrush](https://github.com/RushRE/SonicRushAdventure-Decomp/tree/fb9b7e4dd9b5babbc114d6165f0279352bd11ecc) | 3 | 1,928 |
 

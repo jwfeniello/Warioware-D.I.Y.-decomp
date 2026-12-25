@@ -22,9 +22,6 @@ usa	main	Entry	0x2000800	arm	340	main_02000800_usa_asm
 usa	main	func_02000970	0x2000970	arm	172	main_02000970_usa_asm
 usa	main	func_02000a1c	0x2000a1c	arm	144	main_02000a1c_usa_asm
 usa	main	func_02000ab0	0x2000ab0	arm	232	main_02000ab0_usa_asm
-usa	main	func_0200c734	0x200c734	arm	372	main_0200c734_usa_asm
-usa	main	func_0203cf00	0x203cf00	arm	1112	main_0203cf00_usa_asm
-usa	main	CPSi_big_sqr	0x20840dc	arm	308	main_020840dc_usa_asm
 usa	main	func_020938a4	0x20938a4	arm	76	main_020938a4_usa_asm
 usa	main	func_020938f0	0x20938f0	arm	68	main_020938f0_usa_asm
 usa	main	func_02093dbc	0x2093dbc	arm	52	main_02093dbc_usa_asm
@@ -51,9 +48,6 @@ usa	main	func_02094bac	0x2094bac	arm	24	main_02094bac_usa_asm
 usa	main	func_02094bc4	0x2094bc4	arm	12	main_02094bc4_usa_asm
 usa	main	func_02094bd0	0x2094bd0	arm	12	main_02094bd0_usa_asm
 usa	main	func_02094ed0	0x2094ed0	arm	12	main_02094ed0_usa_asm
-usa	main	func_020ab820	0x20ab820	arm	4684	main_020ab820_usa_asm
-usa	main	func_020b1e64	0x20b1e64	arm	72	main_020b1e64_usa_asm
-usa	main	func_020b1eac	0x20b1eac	arm	36	main_020b1eac_usa_asm
 usa	main	func_020b1fd4	0x20b1fd4	arm	792	main_020b1fd4_usa_runtime_dadd
 usa	main	func_020b22ec	0x20b22ec	arm	260	main_020b22ec_usa_runtime_d2f
 usa	main	func_020b23f0	0x20b23f0	arm	76	main_020b23f0_usa_runtime_dfix
@@ -93,8 +87,6 @@ usa	itcm	func_01ffdedc	0x1ffdedc	arm	104	itcm_01ffdedc_usa_asm
 usa	main	func_020b67b8	0x20b67b8	arm	48	main_020b67b8_usa_asm
 usa	main	func_020b67e8	0x20b67e8	arm	72	main_020b67e8_usa_asm
 usa	main	func_020b6830	0x20b6830	arm	76	main_020b6830_usa_runtime__rethrow
-usa	main	SOCLi_CommandPacketHandler_end	0x2078778	arm	8	main_02078778_usa_asm
-usa	main	func_020b584c	0x20b584c	arm	8	main_020b584c_usa_asm
 usa	main	func_02000954	0x2000954	arm	28	main_02000954_usa_asm
 usa	main	WcmCountBits	0x2085cb8	arm	44	main_02085cb8_usa_asm
 usa	main	WcmCountLeadingZero	0x2085ce4	arm	8	main_02085ce4_usa_asm
@@ -120,3 +112,6 @@ usa	main	func_0209561c	0x209561c	arm	188	main_0209561c_usa_asm
 usa	main	func_020956d8	0x20956d8	arm	384	main_020956d8_usa_asm
 usa	main	func_02092c0c	0x2092c0c	arm	104	main_02092c0c_usa_asm
 usa	main	func_0209a3e0	0x209a3e0	arm	640	main_0209a3e0_usa_asm
+usa	main	CRYPTO_RC4Encrypt	0x2078160	arm	120	main_02078160_usa_asm
+usa	main	get48bits_3	0x208422c	arm	20	main_0208422c_usa_asm
+usa	main	get64bits	0x2084240	arm	28	main_02084240_usa_asm

@@ -1334,6 +1334,8 @@ eur	main	func_020ac194	0x20ac194	arm	276	main_020ac194_eur_sdk
 eur	main	func_020ac2a8	0x20ac2a8	arm	52	main_020ac2a8_eur_sdk
 eur	main	func_020ac318	0x20ac318	arm	192	main_020ac318_eur_sdk
 eur	main	func_020ac3d8	0x20ac3d8	arm	108	main_020ac3d8_eur_sdk
+eur	main	func_020ac444	0x20ac444	arm	4684	main_020ac444_eur_sdk
+eur	main	func_020ad690	0x20ad690	arm	224	main_020ad690_eur_sdk
 eur	main	func_020ad780	0x20ad780	arm	1000	main_020ad780_eur_sdk
 eur	main	func_020adb68	0x20adb68	arm	152	main_020adb68_eur_sdk
 eur	main	func_020adc00	0x20adc00	arm	200	main_020adc00_eur_sdk
@@ -2476,6 +2478,7 @@ usa	main	dt_synack	0x207d108	arm	248	main_0207d108_usa_sdk
 usa	main	dt_ack	0x207d200	arm	792	main_0207d200_usa_sdk
 usa	main	dispatch_tcp	0x207d620	arm	288	main_0207d620_usa_sdk
 usa	main	dispatch_udp	0x207d740	arm	524	main_0207d740_usa_sdk
+usa	main	check_frag	0x207d94c	arm	716	main_0207d94c_usa_sdk
 usa	main	dispatch_ip	0x207dc18	arm	452	main_0207dc18_usa_sdk
 usa	main	cps_tcpip	0x207dddc	arm	112	main_0207dddc_usa_sdk
 usa	main	CPS_SocGetEport	0x207de4c	arm	168	main_0207de4c_usa_sdk
@@ -2559,6 +2562,7 @@ usa	main	CPSi_big_compare	0x2083f4c	arm	56	main_02083f4c_usa_sdk
 usa	main	CPSi_big_add_part	0x2083f84	arm	52	main_02083f84_usa_sdk
 usa	main	CPSi_big_mult	0x2083fb8	arm	172	main_02083fb8_usa_sdk
 usa	main	CPSi_big_mult_small	0x2084064	arm	120	main_02084064_usa_sdk
+usa	main	CPSi_big_div	0x208425c	arm	480	main_0208425c_usa_sdk
 usa	main	CPSi_big_power	0x208443c	arm	404	main_0208443c_usa_sdk
 usa	main	CPSi_big_modinv	0x20845d0	arm	332	main_020845d0_usa_sdk
 usa	main	CPSi_big_montmult	0x208471c	arm	296	main_0208471c_usa_sdk
@@ -3014,6 +3018,7 @@ usa	main	PMi_SetLEDAsync	0x209b9f0	arm	100	main_0209b9f0_usa_sdk
 usa	main	PM_SetBackLightAsync	0x209ba88	arm	136	main_0209ba88_usa_sdk
 usa	main	func_0209bc20	0x209bc20	arm	24	main_0209bc20_usa_sdk
 usa	main	func_0209bc38	0x209bc38	arm	48	main_0209bc38_usa_sdk
+usa	main	func_0209bd10	0x209bd10	arm	780	main_0209bd10_usa_sdk
 usa	main	func_0209c234	0x209c234	arm	32	main_0209c234_usa_sdk
 usa	main	PM_GetLCDPower	0x209c254	arm	28	main_0209c254_usa_sdk
 usa	main	PMi_PrependList	0x209c2c8	arm	20	main_0209c2c8_usa_sdk
@@ -3187,6 +3192,7 @@ usa	main	STDi_FillBitset	0x20a6808	arm	84	main_020a6808_usa_sdk
 usa	main	STD_TVSScanf	0x20a685c	arm	1820	main_020a685c_usa_sdk
 usa	main	string_fill_char	0x20a6fa8	arm	84	main_020a6fa8_usa_sdk
 usa	main	string_put_string	0x20a6ffc	arm	88	main_020a6ffc_usa_sdk
+usa	main	STD_TVSNPrintf	0x20a7054	arm	2172	main_020a7054_usa_sdk
 usa	main	__flush_line_buffered_output_files	0x20a7b54	arm	140	main_020a7b54_usa_sdk
 usa	main	__flush_all	0x20a7be0	arm	104	main_020a7be0_usa_sdk
 usa	main	__load_buffer	0x20a7c98	arm	140	main_020a7c98_usa_sdk
@@ -3220,6 +3226,8 @@ usa	main	func_020ab570	0x20ab570	arm	276	main_020ab570_usa_sdk
 usa	main	func_020ab684	0x20ab684	arm	52	main_020ab684_usa_sdk
 usa	main	strcspn	0x20ab6f4	arm	192	main_020ab6f4_usa_sdk
 usa	main	strstr	0x20ab7b4	arm	108	main_020ab7b4_usa_sdk
+usa	main	__strtold	0x20ab820	arm	4684	main_020ab820_usa_sdk
+usa	main	strtod	0x20aca6c	arm	224	main_020aca6c_usa_sdk
 usa	main	__strtoul	0x20acb5c	arm	1000	main_020acb5c_usa_sdk
 usa	main	strtoul	0x20acf44	arm	152	main_020acf44_usa_sdk
 usa	main	strtol	0x20acfdc	arm	200	main_020acfdc_usa_sdk
@@ -3509,6 +3517,7 @@ usa	ov030	aoss_MakeKey	0x2224d58	thumb	52	ov030_02224d58_usa_sdk
 usa	ov030	aoss_AddKey	0x2224d8c	thumb	36	ov030_02224d8c_usa_sdk
 usa	ov030	AOSS_SetIPAddr	0x2224e08	thumb	88	ov030_02224e08_usa_sdk
 usa	ov030	AOSS_Memcmp	0x2224e84	thumb	32	ov030_02224e84_usa_sdk
+usa	ov030	AOSS_Memset	0x2224eb4	thumb	12	ov030_02224eb4_usa_sdk
 usa	ov030	AOSS_Select	0x2224ed4	thumb	84	ov030_02224ed4_usa_sdk
 usa	ov030	AOSS_Htonl	0x2224f58	thumb	40	ov030_02224f58_usa_sdk
 usa	ov030	AOSS_Htons	0x2224f80	thumb	22	ov030_02224f80_usa_sdk
@@ -3559,6 +3568,8 @@ usa	ov030	atermset_rijndaelKeySetupEnc	0x2227c4c	thumb	696	ov030_02227c4c_usa_sd
 usa	ov030	atermset_rijndaelKeySetupDec	0x2227f04	thumb	400	ov030_02227f04_usa_sdk
 usa	ov030	atermset_rijndaelEncrypt	0x2228094	thumb	956	ov030_02228094_usa_sdk
 usa	ov030	atermset_rijndaelDecrypt	0x2228450	thumb	956	ov030_02228450_usa_sdk
+usa	ov030	MY_MD5Update	0x2228834	thumb	118	ov030_02228834_usa_sdk
+usa	ov030	MY_MD5Final	0x22288ac	thumb	84	ov030_022288ac_usa_sdk
 usa	ov030	MD5Transform	0x2228900	thumb	2120	ov030_02228900_usa_sdk
 usa	ov030	Encode	0x2229148	thumb	44	ov030_02229148_usa_sdk
 usa	ov030	Decode	0x2229174	thumb	42	ov030_02229174_usa_sdk
@@ -3646,6 +3657,7 @@ usa	ov030	sceneoptmenu_input	0x222fcf4	arm	244	ov030_0222fcf4_usa_sdk
 usa	ov030	sceneoptmenu_button	0x222fdec	arm	164	ov030_0222fdec_usa_sdk
 usa	ov030	sceneoptmenu_moveFocus	0x2230020	arm	144	ov030_02230020_usa_sdk
 usa	ov030	sceneoptmenu_dispPush	0x22300b0	arm	44	ov030_022300b0_usa_sdk
+usa	ov030	sceneoptmovconfirm1_button	0x2230950	arm	80	ov030_02230950_usa_sdk
 usa	ov030	sceneoptmovfailure_button	0x2230ea8	arm	88	ov030_02230ea8_usa_sdk
 usa	ov030	DWCi_SceneOptMovUser	0x223102c	arm	208	ov030_0223102c_usa_sdk
 usa	ov030	sceneoptmovuser_procScene	0x22311f8	arm	112	ov030_022311f8_usa_sdk
@@ -3723,6 +3735,7 @@ usa	ov030	scenesetselectway_moveFocus	0x223a21c	arm	244	ov030_0223a21c_usa_sdk
 usa	ov030	scenesetselectway_dispPush	0x223a310	arm	88	ov030_0223a310_usa_sdk
 usa	ov030	scenesettestcomp_wait	0x223a9b8	arm	112	ov030_0223a9b8_usa_sdk
 usa	ov030	scenesettestconfirm_procInit1	0x223ab40	arm	136	ov030_0223ab40_usa_sdk
+usa	ov030	scenesetusbready_button	0x223b088	arm	80	ov030_0223b088_usa_sdk
 usa	ov030	DWCi_SceneSetUsbReady1	0x223b234	arm	148	ov030_0223b234_usa_sdk
 usa	ov030	scenesetusbready1_cbUsb	0x223b614	arm	236	ov030_0223b614_usa_sdk
 usa	ov030	DWCi_SCREENlEnd	0x223b870	arm	44	ov030_0223b870_usa_sdk
@@ -3843,6 +3856,7 @@ usa	ov030	DWCi_TSKlDelete	0x2244c28	arm	32	ov030_02244c28_usa_sdk
 usa	ov030	DWCi_Acc_GetUserId	0x2244d68	arm	32	ov030_02244d68_usa_sdk
 usa	ov030	DWCi_Acc_GetFriendKey	0x2244d90	arm	20	ov030_02244d90_usa_sdk
 usa	ov030	DWCi_SetBuddyFriendData	0x2244f24	arm	44	ov030_02244f24_usa_sdk
+usa	ov030	DWC_Acc_CheckFriendKey	0x22450a8	arm	68	ov030_022450a8_usa_sdk
 usa	ov030	DWC_Acc_FriendKeyToGsProfileId	0x22450ec	arm	84	ov030_022450ec_usa_sdk
 usa	ov030	DWCi_Acc_U64ToString32	0x2245160	arm	112	ov030_02245160_usa_sdk
 usa	ov030	DWCi_Acc_LoginIdToUserName	0x22451d0	arm	144	ov030_022451d0_usa_sdk
@@ -3868,19 +3882,7 @@ usa	ov030	NHTTPi_loadFromHdrRecvBuf	0x2246354	arm	236	ov030_02246354_usa_sdk
 usa	ov030	NHTTPi_getUrlEncodedSize	0x22488d4	arm	104	ov030_022488d4_usa_sdk
 usa	ov030	NHTTPi_strtonum	0x2248c8c	arm	112	ov030_02248c8c_usa_sdk
 usa	ov030	NHTTPi_memfind	0x2248cfc	arm	132	ov030_02248cfc_usa_sdk
+usa	ov030	DWCi_Ndi_encodeBASE64	0x2248fcc	arm	248	ov030_02248fcc_usa_sdk
 usa	ov030	DWCi_Ndi_getMacAddress	0x224a6a8	arm	96	ov030_0224a6a8_usa_sdk
 usa	ov030	DWCi_Ndi_hexToStrFigure	0x224a83c	arm	88	ov030_0224a83c_usa_sdk
 usa	ov030	DWCi_GdbPrintf	0x224b108	arm	88	ov030_0224b108_usa_sdk
-usa	main	strtod	0x20aca6c	arm	224	main_020aca6c_usa_sdk
-eur	main	func_020ad690	0x20ad690	arm	224	main_020ad690_eur_sdk
-usa	main	STD_TVSNPrintf	0x20a7054	arm	2172	main_020a7054_usa_sdk
-usa	ov030	sceneoptmovconfirm1_button	0x2230950	arm	80	ov030_02230950_usa_sdk
-usa	ov030	scenesetusbready_button	0x223b088	arm	80	ov030_0223b088_usa_sdk
-usa	ov030	AOSS_Memset	0x2224eb4	thumb	12	ov030_02224eb4_usa_sdk
-usa	ov030	DWC_Acc_CheckFriendKey	0x22450a8	arm	68	ov030_022450a8_usa_sdk
-usa	main	CPSi_big_div	0x208425c	arm	480	main_0208425c_usa_sdk
-usa	ov030	DWCi_Ndi_encodeBASE64	0x2248fcc	arm	248	ov030_02248fcc_usa_sdk
-usa	ov030	MY_MD5Update	0x2228834	thumb	118	ov030_02228834_usa_sdk
-usa	ov030	MY_MD5Final	0x22288ac	thumb	84	ov030_022288ac_usa_sdk
-usa	main	check_frag	0x207d94c	arm	716	main_0207d94c_usa_sdk
-usa	main	func_0209bd10	0x209bd10	arm	780	main_0209bd10_usa_sdk

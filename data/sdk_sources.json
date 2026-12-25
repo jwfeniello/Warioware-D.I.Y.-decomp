@@ -46381,5 +46381,51 @@
     "mode": "arm",
     "source": "tools/pokebw2/lib/dwc/src/gdb/gdb.c",
     "version": "2.0/sp2p4+sdata0"
+  },
+  "main_020ac444_eur_sdk": {
+    "source": "tools/pokebw2/lib/msl/src/strtold.c",
+    "function": "__strtold",
+    "version": "2.0/sp2p4+dsmsl",
+    "mode": "arm",
+    "bindings": {
+      "_fsub": 34293484,
+      "_f2d": 34292736,
+      "nan": 34244448,
+      "_dsub": 34289280,
+      "__dec2num": 34282396,
+      "_dneq": 34291540,
+      "_dls": 34291244,
+      "@247": 34342617,
+      ".rodata": 34342612,
+      "__ctype_map": 34342356,
+      "__upper_map": 34342228,
+      "__float_huge": 34377236,
+      "__double_huge": 34377244,
+      "_dgr": 34290928
+    },
+    "preprocessed": true
+  },
+  "main_020ab820_usa_sdk": {
+    "source": "tools/pokebw2/lib/msl/src/strtold.c",
+    "function": "__strtold",
+    "version": "2.0/sp2p4+dsmsl",
+    "mode": "arm",
+    "bindings": {
+      "_fsub": 34290376,
+      "_f2d": 34289628,
+      "nan": 34241340,
+      "_dsub": 34286172,
+      "__dec2num": 34279288,
+      "_dneq": 34288432,
+      "_dls": 34288136,
+      "@247": 34339309,
+      ".rodata": 34339304,
+      "__ctype_map": 34339048,
+      "__upper_map": 34338920,
+      "__float_huge": 34373892,
+      "__double_huge": 34373900,
+      "_dgr": 34287820
+    },
+    "preprocessed": true
   }
 }

@@ -18,7 +18,7 @@ import differential
 
 ASM_ONLY = ("msr", "mrs", "mcr", "mrc", "swi", "svc", "swp", "swpb")
 # CodeWarrior floating-point and integer runtime, written in assembly.
-RUNTIME = range(0x020B1E00, 0x020B4900)
+RUNTIME = range(0x020B1FD4, 0x020B4900)
 REGS = {"sb": "r9", "sl": "r10", "fp": "r11", "ip": "r12"}
 SHIFTS = ("lsl", "lsr", "asr", "ror")
 
@@ -79,6 +79,31 @@ SDK_ASM = {
     ("main", 0x02094428): "OSi_GetAndDisplayContext (libraries/os/src/os_exception.c)",
     # Prebuilt SDK assembly object, declared in libraries/dgt/include/sha1_asm.h.
     ("main", 0x0209A3E0): "DGTi_hash2_arm4_small (libraries/dgt, sha1_asm.h)",
+    # NitroSDK's rc4.c has the ARM9 loop as an `asm` function; no C form in any
+    # compiler release gives its register use.
+    ("main", 0x02078160): "CRYPTO_RC4Encrypt (libraries/crypto/src/rc4.c)",
+    # NitroWiFi's digit readers: assembly in the original library according to
+    # pokebw2's biginteger.c. About 100 C forms, each in 10 compiler releases
+    # and 6 optimization levels, never gave these registers.
+    ("main", 0x0208422C): "get48bits_3 (NitroWiFi big numbers)",
+    ("main", 0x02084240): "get64bits (NitroWiFi big numbers)",
+    # `asm` functions without an assembly-only instruction, found by name.
+    ("main", 0x02000954): "INITi_CpuClear32 (libraries/init/src/crt0.c)",
+    ("main", 0x02085CB8): "WcmCountBits (NitroWiFi libraries/wcm/src/system.c)",
+    ("main", 0x02085CE4): "WcmCountLeadingZero (NitroWiFi libraries/wcm/src/system.c)",
+    ("main", 0x02091798): "GXi_NopClearFifo128_ (libraries/gx/src/g3x.c)",
+    ("main", 0x02092C74): "OS_ReleaseLockID (libraries/os/src/os_spinLock.c)",
+    ("main", 0x02093820): "OS_InitContext (libraries/os/src/os_context.c)",
+    ("main", 0x02093E80): "OSi_WaitVCount0 (libraries/os/src/os_init.c)",
+    ("main", 0x02094D2C): "OsCountZeroBits (libraries/os/src/os_vramExclusive.c)",
+    ("main", 0x020954C8): "MIi_CpuClear16 (libraries/mi/src/mi_memory.c)",
+    ("main", 0x02095524): "MIi_CpuClear32 (libraries/mi/src/mi_memory.c)",
+    ("main", 0x02095540): "MIi_CpuCopy32 (libraries/mi/src/mi_memory.c)",
+    ("main", 0x02095568): "MIi_CpuClearFast (libraries/mi/src/mi_memory.c)",
+    ("main", 0x0209A660): "CP_SaveContext (libraries/cp/src/cp_context.c)",
+    ("main", 0x0209A6A0): "CPi_RestoreContext (libraries/cp/src/cp_context.c)",
+    ("main", 0x0209B550): "MicWaitBusy (libraries/spi/src/mic.c)",
+    ("main", 0x0209CCF0): "RtcWaitBusy (libraries/rtc/src/external.c)",
     # CodeWarrior C++ exception runtime: save or restore raw registers and sp.
     ("main", 0x020B67B8): "CodeWarrior exception runtime register restore",
     ("main", 0x020B67E8): "CodeWarrior exception runtime register save",
@@ -118,8 +143,16 @@ def eligible(module, address, size, thumb):
     if not thumb and size == 12 and code[3] == 0xE5 and code[7] == 0xE1 and code[4:6] in (b"\x11\xff", b"\x1c\xff"):
         return "linker veneer"
     md = capstone.Cs(capstone.CS_ARCH_ARM, capstone.CS_MODE_THUMB if thumb else capstone.CS_MODE_ARM)
-    for insn in md.disasm(differential.image_bytes(module, address, size), address):
-        if insn.mnemonic.startswith(ASM_ONLY):
+    decoded = list(md.disasm(code, address))
+    # Constants in the literal pool can look like any instruction (a double's
+    # high word as MRC, text as SWI): they do not make a routine assembly.
+    constants = set()
+    for insn in decoded:
+        match = re.fullmatch(r"\w+, \[pc(?:, #(-?0x[0-9a-f]+|-?\d+))?\]", insn.op_str)
+        if insn.mnemonic.startswith("ldr") and match:
+            constants.add(((insn.address + (4 if thumb else 8)) & ~3) + int(match[1] or "0", 0))
+    for insn in decoded:
+        if insn.mnemonic.startswith(ASM_ONLY) and insn.address & ~3 not in constants:
             return insn.mnemonic
     return None
 

@@ -298,15 +298,21 @@ typedef struct AcBlocks {
 
 /* ---- Hotspot data in beacons (WDS) ---- */
 
+typedef struct WdsRecord {     /* what a hotspot's beacon carries, decrypted */
+    u8 data[0x6e];
+    u16 crc;                   /* 0x6E of `data`; 0: not checked */
+} WdsRecord;
+DWC_CORE_SIZE(WdsRecord, 0x70);
+
 typedef struct WdsWork {       /* work area of WDS_Initialize, 0x1DA0 bytes */
     u8 wmWork[0xf00];
     u8 scanBuffer[0x444];      /* 0xF00 */
     void *callback;            /* 0x1344 of WDS_StartScan or WDS_EndScan */
-    u8 info[16][0x70];         /* 0x1348 decrypted, a CRC in the last 2 bytes */
+    WdsRecord info[16];        /* 0x1348 */
     u16 rssi[16];              /* 0x1A48 */
     u16 ids[16];               /* 0x1A68 */
-    u32 count;                 /* 0x1A88 */
-    u32 next;                  /* 0x1A8C ring index */
+    s32 count;                 /* 0x1A88 */
+    s32 next;                  /* 0x1A8C ring index */
     s32 state;                 /* 0x1A90 */
     u16 crc;                   /* 0x1A94 */
     u8 crcTable[0x200];        /* 0x1A96 */

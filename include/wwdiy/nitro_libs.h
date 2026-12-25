@@ -575,8 +575,8 @@ enum UnwindAction {
 };
 
 /* The numbers an action has after its first byte, in the order of their place
- * on the stack of the two functions that read actions. "Offsets" are from the
- * frame base and can be negative. Most are followed by the function to call. */
+ * on the stack of NextUnwindAction. "Offsets" are from the frame base and can
+ * be negative. Most are followed by the function to call. */
 typedef struct UnwindOperands {
     struct { u32 value; } skip;
     struct { u32 array, length, size; } partialArray; /* length in bytes */

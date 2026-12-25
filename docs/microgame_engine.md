@@ -139,7 +139,7 @@ The layout is in [microgame.h](../include/wwdiy/microgame.h). Notes:
 - `reserved2` (`+0x02`) is cleared with `tapped` every rule pass; its use is
   unknown.
 - `hitFlags` (`+0x28F0`): set by the motion code when objects bump (each gets
-  the other's bit, *as far as the nonmatching source shows*), cleared before
+  the other's bit), cleared before
   each rule pass, read by object contact conditions.
 - `reserved2984` (`+0x2984`): a second 6 x 6 int table, initialised like
   `randomDelay` by `ResetMicrogameObjectState`; no matched code reads it.

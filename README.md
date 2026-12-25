@@ -12,8 +12,8 @@ The [microgame action dispatcher](src/usa/itcm/execute_microgame_rule_actions.cp
 
 Curious what was hiding in the game? See the [interesting findings](docs/interesting_findings.md): a debug boot menu's buttons, test tutorials, a hidden button combination and a few bugs in the original.
 
-> **Project status: byte matching is finished as far as this project goes.**
-> The game builds from this source into a ROM that works the same as retail: 97.95% of the code compiles to the exact retail bytes, and nearly all of the rest is C/C++ that behaves like retail and is tested against it (see [Playable build from source](#playable-build-from-source)). Only two small networking helpers, 48 bytes in all, still use retail code. For anyone reading, modding or studying the game, that is effectively as good as a 100% byte-matched ROM, so I have no plans to chase the remaining byte differences. The remaining fuzzy functions differ from retail in register use or instruction order, not in what they do.
+> **Project status: byte matching is finished.**
+> Every function of the ARM9 code, the game's own and the libraries linked into it, compiles to the exact retail bytes, and the ROM rebuilt with it is identical to the retail ROM (`scripts/verify.py` checks its SHA-256). The graphics, sound and other data are not part of this repository: they come from your own copy of the game.
 >
 > From here on, the work is organizing and naming: giving functions, structs and fields real names and adding comments so the code is easy to read.
 >
@@ -24,26 +24,21 @@ Curious what was hiding in the game? See the [interesting findings](docs/interes
 
 > **Native player:** [`player/`](player/README.md) builds a Windows program that plays microgames by compiling the decompiled engine natively (no emulator): `python player/build.py`, then run `build/player/wwdiy_player.exe` on a `.GP` microgame from your own ROM.
 
-> **Native port (work in progress):** [`port/`](port/README.md) runs the whole game on Windows. The game's code is compiled from this source to native x86, but the DS hardware underneath it is still emulated in software: the 2D graphics engines, timers, DMA, the game card and the sound driver. About 22% of the ARM9 code runs from the retail code in a small ARM interpreter: about a quarter of that is Nintendo's networking libraries, and the rest is functions whose decompiled C doesn't compile cleanly for x86 yet. 3D, the microphone and Wi-Fi aren't supported yet. The goal is to replace the emulated hardware with SDL/OpenGL by reimplementing Nintendo's graphics, sound and input libraries on top of it. The port is separate from the decomp: the decomp's accuracy is measured by byte-matching against the retail ROM, not by the port.
+> **Native port (work in progress):** [`port/`](port/README.md) runs the whole game on Windows. The game's code is compiled from this source to native x86, but the DS hardware underneath it is still emulated in software: the 2D graphics engines, timers, DMA, the game card and the sound driver. About 26% of the ARM9 code runs from the retail code in a small ARM interpreter: about a fifth of that is Nintendo's networking libraries, and the rest is functions whose decompiled C doesn't compile cleanly for x86 yet. 3D, the microphone and Wi-Fi aren't supported yet. The goal is to replace the emulated hardware with SDL/OpenGL by reimplementing Nintendo's graphics, sound and input libraries on top of it. The port is separate from the decomp: the decomp's accuracy is measured by byte-matching against the retail ROM, not by the port.
 
 ## Progress
 
 | USA ARM9 coverage | Original function bytes | Functions |
 | --- | ---: | ---: |
-| Byte-matched | 2,147,538 (97.95%) | 10,226 |
-| Fuzzy-only | 44,872 (2.05%) | 81 |
-| **Combined** | **2,192,410 (100.00%)** | **10,307** |
+| Byte-matched | 2,192,410 (100.00%) | 10,305 |
 
-The same sources also give the exact bytes of 10,986 functions of the European version (77.9% of its function bytes).
+The same sources also give the exact bytes of 11,267 functions of the European version (89.6% of its function bytes).
 
-The denominator is 2,192,410 original function bytes. Each function counts once. Run `python scripts/count_usa_coverage.py` to reproduce the totals.
+The total is 2,192,410 original function bytes. Each function counts once. Run `python scripts/count_usa_coverage.py` to reproduce the totals.
 
-- **Byte-matched** functions compile to the exact retail bytes. `scripts/verify.py` splices them into the original ROM and checks the SHA-256. 120 of them are assembly: NitroSDK and NitroWiFi routines that are `asm` in the SDK sources (found by matching instruction sequences with `scripts/find_sdk_asm.py`), CodeWarrior's floating-point and exception runtime, a linker veneer, and five compiler-emitted fragments (four epilogue tails and one exception landing pad) that the symbol list splits off as separate entries. These are listed in `asm_usa_matches.tsv`; their sources sit with the rest of their area (build names starting `mw_calls_asm_` in [data/sources.tsv](data/sources.tsv)). Fuzzy sources later tuned to identical bytes are listed in `exact_usa_matches.tsv`.
-- **Fuzzy-only** functions are C or C++ that behaves like retail but compiles to different bytes. They are not part of the verified (SHA-checked) build, but they are used in the [playable build from source](#playable-build-from-source). They are in the `_nonmatching` folder of their area under [src/usa](src/usa), listed in [data/differential_usa.tsv](data/differential_usa.tsv) with their case counts, retail code coverage and comparison strength. One function is accepted below the coverage gate, with its reason recorded in `data/differential_exceptions_usa.tsv`.
+Byte-matched functions compile to the exact retail bytes. `scripts/verify.py` splices them into the original ROM and checks the SHA-256. 116 of them are assembly: the BIOS calls, the start-up code, NitroSDK and NitroWiFi routines that are `asm` in the original libraries (most found by matching instruction sequences with `scripts/find_sdk_asm.py`), CodeWarrior's floating-point and exception runtime, and a linker veneer. These are listed in `asm_usa_matches.tsv`; their sources sit with the rest of their area (build names starting `mw_calls_asm_` in [data/sources.tsv](data/sources.tsv)).
 
-Fuzzy matches are behavioral evidence for each function on its own, not proof that the whole game runs from source.
-
-**Scope.** The decomp covers the ARM9 processor, which runs the game. The ARM7 side (sound, touch panel, power, Wi-Fi) is Nintendo's standard system component and is not decompiled. **The assembly sources are not undecompiled game code:** they hold only the 120 routines that were written in assembly in the original sources (NitroSDK/NitroWiFi `asm` routines and CodeWarrior's runtime, plus the five compiler fragments above), and all of them byte-match. Apart from the two 48-byte networking helpers mentioned above, every function has C/C++ or original-assembly source. The `asm/` folder a local build produces is a generated disassembly of the whole ROM, used only as reference.
+**Scope.** The decomp covers the ARM9 processor, which runs the game. The ARM7 side (sound, touch panel, power, Wi-Fi) is Nintendo's standard system component and is not decompiled. **The assembly sources are not undecompiled game code:** they hold only the 116 routines described above, and all of them byte-match. Every other function has C or C++ source. The `asm/` folder a local build produces is a generated disassembly of the whole ROM, used only as reference.
 
 The [progress report](https://github.com/jwfeniello/Warioware-D.I.Y.-decomp/actions/workflows/usa-report.yml) includes game code and the [SDK and middleware sources](docs/libraries.md).
 
@@ -60,11 +55,7 @@ The rebuilt ROM is written to `build/matching/usa.nds`.
 
 ## Playable build from source
 
-The game runs on recovered source. `scripts/build_fuzzy_rom.py` takes the retail ROM and replaces the code of every function with code compiled from this repository:
-
-- 10,226 functions compile to the exact retail bytes (the verified build).
-- 79 of the 81 fuzzy functions compile to code that behaves like retail and fits in the retail function's space, so they are spliced in too.
-- Only two small networking helpers (`main 0x0208422c` and `main 0x02084240`, 48 bytes in all) still run retail code; CodeWarrior compiles them 8 bytes too large.
+The game runs on recovered source: the ROM that `scripts/verify.py` puts together from this repository's code is byte for byte the retail ROM.
 
 ![The game running from the source build in melonDS: boot screen, D.I.Y. Shop, a microgame starting and the shop's game list](docs/screenshots.png)
 
@@ -93,7 +84,7 @@ The checks compare memory, return values, and helper calls on generated inputs. 
 
 ### Generic retail comparison
 
-Every source in `differential_usa.tsv` is re-checked with:
+Functions that behave like retail but compile to different bytes ("fuzzy" ones) were tested this way until their bytes matched too. The list, `differential_usa.tsv`, is empty now; the tools stay for changes that give up the exact bytes on purpose:
 
 ```sh
 python scripts/check_differential.py --workers 3
@@ -113,5 +104,5 @@ Working tools:
 - `scripts/disasm_usa.py <module> <address>` prints retail disassembly.
 - `scripts/diff_exact.py <source>` shows instruction-level differences from retail when tuning a fuzzy source toward a byte match.
 - `scripts/promote_exact.py <source>` moves a source that now compiles to identical bytes into the byte-matched set; run `verify.py` and `index_matches.py` afterwards.
-- `scripts/build_fuzzy_rom.py` builds `build/matching/usa_fuzzy.nds`, a ROM that runs every fuzzy source that fits its retail slot (79 of 81; two small networking helpers still compile 8 bytes too large) and reports the rest. It boots and plays, but it is not part of the verified build.
+- `scripts/build_fuzzy_rom.py` builds `build/matching/usa_fuzzy.nds`, a ROM that also runs fuzzy sources that fit their retail slot, and reports the rest. Without fuzzy sources it is the retail ROM.
 - `scripts/asm_transcribe.py` and `scripts/install_asm_matches.py` produce the assembly matches. They accept only routines with assembly-only instructions, the CodeWarrior runtime, or an explicit SDK allowlist.

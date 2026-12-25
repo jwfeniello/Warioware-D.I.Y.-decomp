@@ -294,6 +294,11 @@ typedef enum GHIRequestType {
     GHIPOST
 } GHIRequestType;
 
+typedef enum GHTTPBool {
+    GHTTPFalse,
+    GHTTPTrue
+} GHTTPBool;
+
 /* What ghiDoReceive returns. */
 typedef enum GHIRecvResult {
     GHIRecvData,
@@ -308,6 +313,13 @@ typedef enum GHITrySendResult {
     GHITrySendSent,
     GHITrySendBuffered
 } GHITrySendResult;
+
+/* What the functions that send one part of a post return. */
+typedef enum GHIPostingResult {
+    GHIPostingError,
+    GHIPostingDone,
+    GHIPostingWaitForContinue
+} GHIPostingResult;
 
 typedef enum GHIEncryptionResult {
     GHIEncryptionResult_None,
@@ -489,6 +501,11 @@ typedef enum GPResult {
     GP_NETWORK_ERROR,
     GP_SERVER_ERROR
 } GPResult;
+
+typedef enum GPIBool {
+    GPIFalse,
+    GPITrue
+} GPIBool;
 
 #define GP_FATAL 1
 

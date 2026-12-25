@@ -62,8 +62,12 @@ struct SavedMicrogameParts {
     u8 pad0[GAME_ART_BLOCKS];
     SavedArtData art; /* 0x3104 */
     SavedArtData *Art() { return &art; }
+    const SavedArtData *Art() const { return &art; }
 };
 #define GAME_ART(game) (((SavedMicrogameParts *)(game))->Art())
+/* The same for reading only. The compiler computes an address again when one
+ * place reads through this and another writes through GAME_ART. */
+#define GAME_ART_READ(game) (((const SavedMicrogameParts *)(game))->Art())
 
 /* Default names end with a letter ("OBJECTA", "ARTA"): these step it. */
 static inline void NextObjectNameLetter(SavedObject *record) {
