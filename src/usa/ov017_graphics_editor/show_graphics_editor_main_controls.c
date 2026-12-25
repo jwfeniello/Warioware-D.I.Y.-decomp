@@ -126,7 +126,7 @@ void ShowGraphicsEditorMainControls(GraphicsEditor *editor)
     frame += 1;
   }
   while (frame < GRAPHICS_CANVAS_FRAMES);
-  StartDisplayFade(editor->gridControl, 1, 0x10, 1, 1);
-  editor->gridControlCallback = gNoCallback;
+  StartDisplayFade(editor->fadeControl, 1, 0x10, 1, 1);
+  editor->fadeCallback = gNoCallback;
   RefreshGraphicsEditorState(editor);
 }

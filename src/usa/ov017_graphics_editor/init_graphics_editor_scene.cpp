@@ -88,7 +88,7 @@ struct SpriteVirtuals {
 #define SCENE(editor) ((SceneBase *)(editor))
 #define SCRIPT(editor) ((EventProc *)(editor)->textPanel)
 #define MASK(editor) ((MenuMask *)(editor)->canvasControl.object)
-#define FADE(editor) ((MenuList *)(editor)->gridControl)
+#define FADE(editor) ((MenuList *)(editor)->fadeControl)
 
 /* The sprite resources: cells and animations. */
 #define MAIN_SPRITES editor->spriteParams[0], editor->spriteParams[1]
@@ -368,8 +368,8 @@ extern "C" void InitGraphicsEditorScene(GraphicsEditor *editor) {
   LoadSceneExtendedPalettes();
   LoadGraphicsEditorResourceSet(editor);
   SetRomDirectory(str_Menu_Misc_02205438);
-  LoadCanvasCharFileWithFormat(&editor->promptImages[0], str_MBaseBWindow0_NCGR_02205444, 0, 0);
-  LoadCanvasCharFileWithFormat(&editor->promptImages[1], str_MBaseOCanvasBg_NCGR_P_02205458, 0, 1);
+  LoadCanvasCharFileWithFormat(&editor->promptImage, str_MBaseBWindow0_NCGR_02205444, 0, 0);
+  LoadCanvasCharFileWithFormat(&editor->objectBackdrop, str_MBaseOCanvasBg_NCGR_P_02205458, 0, 1);
   LoadScreenTilemap(&editor->tilemaps[8], str_MBaseWindow0_NSCR_02205470, 0, 0);
   LoadScreenTilemap(&editor->tilemaps[9], str_MBaseWindow1_NSCR_02205484, 0, 0);
   LoadScreenTilemap(&editor->tilemaps[10], str_MBaseWindow2_NSCR_02205498, 0, 0);
@@ -641,10 +641,10 @@ extern "C" void InitGraphicsEditorScene(GraphicsEditor *editor) {
 
   for (int i = 0; i < GRAPHICS_CANVAS_FRAMES; i++) {
     /* The animation player on the top screen. */
-    SetSpriteAnimParams(&editor->widgetsF358[i], TOP_SPRITES, 0);
-    SetAnimation(&editor->widgetsF358[i], 0x66);
-    SetPriority(&editor->widgetsF358[i], 3);
-    editor->widgetsF358[i].imageEngine = 0x28;
+    SetSpriteAnimParams(&editor->backdropSprites[i], TOP_SPRITES, 0);
+    SetAnimation(&editor->backdropSprites[i], 0x66);
+    SetPriority(&editor->backdropSprites[i], 3);
+    editor->backdropSprites[i].imageEngine = 0x28;
     {
       SpriteImage picture;
       InitSpriteImage(&picture);
@@ -667,7 +667,7 @@ extern "C" void InitGraphicsEditorScene(GraphicsEditor *editor) {
     SetAnimation(&editor->widgets10498[i], i + 0x88);
     editor->widgets10498[i].imageEngine = 0x28;
     MoveGraphicsWidget(&editor->widgets10498[i], -12 - (editor->objectSize + 1) * 8, -12);
-    AddDisplayChild(&editor->playerFrames[i], &editor->widgetsF358[i]);
+    AddDisplayChild(&editor->playerFrames[i], &editor->backdropSprites[i]);
     AddDisplayChild(&editor->playerFrames[i], &editor->widgetsFED8[i]);
     AddDisplayChild(&editor->playerFrames[i], &editor->objectFrameSprites[i]);
     AddDisplayChild(&editor->playerFrames[i], &editor->widgets10498[i]);
@@ -703,7 +703,7 @@ extern "C" void InitGraphicsEditorScene(GraphicsEditor *editor) {
   editor->widgets11018[3].imageEngine = 0x28;
   AddDisplayChild(&editor->playerList, &editor->widgets11018[3]);
   FADE(editor)->receiver = RECEIVER(editor);
-  SetBit0(&editor->gridControl[0x21], 1);
+  SetBit0(&editor->fadeControl[0x21], 1);
 
   /* The scene draws its controls in this order. */
   AddDisplayChild(&SCENE(editor)->control, &editor->canvasControl);

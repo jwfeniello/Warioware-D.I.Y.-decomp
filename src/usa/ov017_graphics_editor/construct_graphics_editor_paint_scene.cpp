@@ -47,8 +47,8 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
   ConstructImageBuffer(&editor->images2524[1]);
   ConstructImageBuffer(&editor->glyphSurface);
   ConstructImageBuffer(&editor->onionSkin);
-  ConstructImageBuffer(editor->promptImages);
-  ConstructImageBuffer(&editor->promptImages[1]);
+  ConstructImageBuffer(&editor->promptImage);
+  ConstructImageBuffer(&editor->objectBackdrop);
   ConstructImageBuffer(&editor->stampSheet);
   ConstructImageBuffer(&editor->stampImage);
   __cxa_vec_ctor(editor->colorIcons, 14, sizeof(GraphicsSurface), ConstructImageBuffer, DestructImageBuffer);
@@ -103,7 +103,7 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
   __cxa_vec_ctor(editor->slideWidgets, 6, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   ConstructDisplayContainerB(&editor->playerList);
   __cxa_vec_ctor(editor->playerFrames, 4, sizeof(GraphicsWidgetList), ConstructDisplayContainerB, DestructDisplayContainer);
-  __cxa_vec_ctor(editor->widgetsF358, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
+  __cxa_vec_ctor(editor->backdropSprites, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   __cxa_vec_ctor(editor->objectFrameSprites, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   __cxa_vec_ctor(editor->widgetsFED8, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
   __cxa_vec_ctor(editor->widgets10498, 4, sizeof(GraphicsWidget), ConstructSpriteB, DestructSprite);
@@ -138,7 +138,7 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
   ConstructSpriteB(&editor->widget1B800);
   ConstructDisplayObjectB(&editor->canvasControl);
   ConstructMask(editor->canvasControl.object);
-  ConstructDisplayFade(editor->gridControl);
+  ConstructDisplayFade(editor->fadeControl);
   ConstructSpriteB(&editor->widget1BF04);
   ConstructEventProc(editor->textPanel);
   ConstructSpriteB(editor->toolCursors);
@@ -216,12 +216,12 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
   editor->pickerAnimation = 0;
   editor->pickerFrame = 0;
   editor->isMarioPaint = 0;
-  *(int *)&editor->pad1CDC5[3] = 0;
+  editor->frameCounter = 0;
   editor->patternsChanged = 0;
   editor->stampsChanged = 0;
   editor->zoomChanged = 0;
   editor->flag1CDCF = 0;
-  *(int *)editor->pad1CDD0 = -1;
+  editor->backdropFrame = -1;
 
   /* the view: a whole background at zoom 1 until a picture is loaded */
   editor->canvasBuffer = 0;
@@ -288,7 +288,7 @@ extern "C" GraphicsEditor *ConstructGraphicsEditorPaintScene(GraphicsEditor *edi
   editor->textToggle = 0;
   editor->textValue = 0;
   editor->fontSet = 0;
-  editor->textCharSet = 0;
+  editor->textSize = 0;
   editor->textColor = 1;
   editor->hintText = 0;
   editor->hintTextX = 0;

@@ -5934,7 +5934,7 @@ eur	main	0x2031f28	arm	80	func_02031f28	main_02031f28_eur_call	src/eur/_several_
 eur	main	0x2032d44	arm	80	func_02032d44	main_02032d44_eur_shared	src/usa/main/game_systems/is_comic_panel_drawn.c#L13
 eur	main	0x2035788	arm	80	func_02035788	main_02035788_eur_shared	src/usa/main/game_systems/tutorial_file_calls.c#L14
 eur	main	0x20397cc	arm	80	func_020397cc	main_020397cc_eur_shared	src/usa/main/menu_ui/help_text_slide.c#L21
-eur	main	0x203a870	arm	80	func_0203a870	main_0203a870_eur_shared	src/usa/main/menu_ui/increment_counter.cpp#L20
+eur	main	0x203a870	arm	80	func_0203a870	main_0203a870_eur_shared	src/usa/main/menu_ui/increment_counter.cpp#L21
 eur	main	0x203d5e8	arm	80	func_0203d5e8	main_0203d5e8_eur_shared	src/usa/main/menu_ui/clear_keyboard_text.c#L6
 eur	main	0x203e83c	arm	80	func_0203e83c	main_0203e83c_eur_cppvirtual	src/eur/main/menu_ui/func_0203e83c.cpp#L73
 eur	main	0x20469cc	arm	80	func_020469cc	main_020469cc_eur_shared	src/usa/main/menu_ui/mask_destruct.c#L8
@@ -10993,10 +10993,13 @@ usa	ov018	0x21e2770	arm	8244	InitNoteEditorScene	ov018_021e2770_usa_Function	src
 usa	ov000	0x21de96c	arm	7880	UpdateTitleSequence	ov000_021de96c_usa_Function	src/usa/ov000_title/update_title_sequence.cpp#L115
 usa	ov019	0x21f4abc	arm	7120	DrawActionDescription	ov019_021f4abc_usa_DrawCommandDescription	src/usa/ov019_microgame_editor/draw_action_description.cpp#L147
 usa	ov024	0x21e9aec	arm	6528	OrbulonStage_IsIntroDone	ov024_021e9aec_usa_Function	src/usa/ov024_orbulon_stage/orbulon_stage_is_intro_done.cpp#L54
+usa	ov019	0x21edf18	arm	6416	StepBackEditorRuleWizard	ov019_021edf18_usa_Function	src/usa/ov019_microgame_editor/step_back_editor_rule_wizard.cpp#L106
 usa	ov002	0x21e0124	arm	6184	SetUpShopScene	ov002_021e0124_usa_SceneInit	src/usa/ov002_shop/set_up_shop_scene.cpp#L189
 usa	ov012	0x21e00d8	arm	6172	SetUpMicrogameMaker	ov012_021e00d8_usa_Function	src/usa/ov012_game_maker/set_up_microgame_maker.cpp#L181
 usa	ov019	0x2206ca4	arm	6040	CheckEditorLessonObjectives	ov019_02206ca4_usa_CheckEditorLessonObjectives	src/usa/ov019_microgame_editor/check_editor_lesson_objectives.cpp#L90
+usa	ov017	0x21e30ac	arm	5560	UpdateGraphicsEditorFrame	ov017_021e30ac_usa_Function	src/usa/ov017_graphics_editor/update_graphics_editor_frame.cpp#L197
 usa	ov020	0x21df314	arm	5512	InitPlayScene	ov020_021df314_usa_Function	src/usa/ov020_microgame_play/init_play_scene.cpp#L160
+usa	ov019	0x21f9724	arm	5168	StartEditorExample	ov019_021f9724_usa_cppvirtual	src/usa/ov019_microgame_editor/start_editor_example.cpp#L77
 usa	ov016	0x21df020	arm	4896	SetUpShipScreen	ov016_021df020_usa_Function	src/usa/ov016_ship/set_up_ship_screen.cpp#L147
 usa	ov019	0x21ecc10	arm	4872	AdvanceEditorRuleWizardState	ov019_021ecc10_usa_editor_setup	src/usa/ov019_microgame_editor/advance_editor_rule_wizard_state.c#L80
 usa	ov004	0x21e0e38	arm	4740	EnterCompanyRoom	ov004_021e0e38_usa_Function	src/usa/ov004_company/enter_company_room.cpp#L127
@@ -16664,7 +16667,7 @@ usa	main	0x2031408	arm	80	CountObjectArts	main_02031408_usa_call	src/usa/main/ga
 usa	main	0x2032224	arm	80	IsComicPanelDrawn	main_02032224_usa_control_value	src/usa/main/game_systems/is_comic_panel_drawn.c#L13
 usa	main	0x2034c58	arm	80	StartTutorialFile	main_02034c58_usa_m2c_consensus_sweep_sp2p4_byte	src/usa/main/game_systems/tutorial_file_calls.c#L14
 usa	main	0x2038ca0	arm	80	DrawPromptTextLayer	main_02038ca0_usa_m2c	src/usa/main/menu_ui/help_text_slide.c#L21
-usa	main	0x2039d4c	arm	80	IncrementCounter	main_02039d4c_usa_IncrementCounter	src/usa/main/menu_ui/increment_counter.cpp#L20
+usa	main	0x2039d4c	arm	80	IncrementCounter	main_02039d4c_usa_IncrementCounter	src/usa/main/menu_ui/increment_counter.cpp#L21
 usa	main	0x203ca04	arm	80	ClearKeyboardText	main_0203ca04_usa_m2c_sweep_sp2p4_natural_s	src/usa/main/menu_ui/clear_keyboard_text.c#L6
 usa	main	0x203dc58	arm	80	ReleaseShelf	main_0203dc58_usa_cppvirtual	src/usa/main/menu_ui/release_shelf.cpp#L26
 usa	main	0x2045da8	arm	80	DestructMask	main_02045da8_usa_m2c_sweep_sp2p4_byte	src/usa/main/menu_ui/mask_destruct.c#L8

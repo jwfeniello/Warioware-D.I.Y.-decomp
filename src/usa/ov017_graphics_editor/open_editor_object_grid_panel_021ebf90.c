@@ -19,7 +19,7 @@ void WriteCanvasToEditTarget(GraphicsEditor *);
 
 /* Opens the frame picker grid: writes the canvas back to the edited data,
  * clears the picked animation, opens the grid panel, shows the animation
- * name, finishes the control at 0xC84, shows gridControl and clears its
+ * name, finishes the control at 0xC84, starts the fade in with no
  * callback, then shows layers 0x16 (BG1, BG2, OBJ) on the main screen and
  * 0x10 (OBJ) on the sub screen. */
 void OpenEditorObjectGridPanel_021ebf90(GraphicsEditor *editor) {
@@ -28,8 +28,8 @@ void OpenEditorObjectGridPanel_021ebf90(GraphicsEditor *editor) {
     OpenEditorGridPanel(editor);
     DrawPickerAnimationName(editor);
     JumpObjectMotionToEnd(editor->controlC84);
-    StartDisplayFade(editor->gridControl, 1, 0x10, 1, 1U);
-    editor->gridControlCallback = gNoCallback;
+    StartDisplayFade(editor->fadeControl, 1, 0x10, 1, 1U);
+    editor->fadeCallback = gNoCallback;
     SCREEN_SETTINGS_WORD(SCREEN_LAYERS) = 0x16;
     SCREEN_SETTINGS_WORD(SCREEN_SETTINGS_SIZE + SCREEN_LAYERS) = 0x10;
 }

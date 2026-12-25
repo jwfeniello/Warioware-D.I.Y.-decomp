@@ -419,6 +419,12 @@ enum GraphicsToolStep {
 #define FRAME_BACKGROUND_BUTTON 10  /* ToggleBackgroundLayerButton */
 #define FRAME_ONION_SKIN_BUTTON 11  /* ToggleFrameOverlayButton */
 #define FRAME_STEP_BUTTONS 12       /* [12] and [13], shown when there are 2+ frames */
+/* The arrows that move the object on the microgame's screen
+ * (UpdateGraphicsEditorFrame); held ones set arrowDirX/Y. */
+#define FRAME_OBJECT_UP 14
+#define FRAME_OBJECT_DOWN 15
+#define FRAME_OBJECT_LEFT 16
+#define FRAME_OBJECT_RIGHT 17
 
 /* Indexes into GraphicsEditor.pickerWidgets (the frame picker). */
 #define PICKER_CURSOR 32            /* moved onto the touched animation or frame */
@@ -507,8 +513,11 @@ typedef struct GraphicsEditor {
     GraphicsSurface glyphSurface;        /* 0x2574 text tool glyph (InitCanvasTextCursor, DrawEditorGlyphWithSprite);
                                           *        BuildRotatedStampImage puts the stamp's 16x16 icon at (8, 8) */
     GraphicsSurface onionSkin;           /* 0x259C previous animation frame (RenderPreviousFrameOnionSkin) */
-    GraphicsSurface promptImages[2];     /* 0x25C4 [0] the frame picker's prompt (DrawPromptTextLayer,
+    GraphicsSurface promptImage;         /* 0x25C4 the frame picker's prompt (DrawPromptTextLayer,
                                           *        message 0xE001B) */
+    GraphicsSurface objectBackdrop;      /* 0x25EC MBaseOCanvasBg.NCGR: the pattern behind the transparent
+                                          *        pixels of an object, 16 pictures of 0x800 bytes that
+                                          *        UpdateGraphicsEditorFrame shows in turn (backdropFrame) */
     GraphicsSurface stampSheet;          /* 0x2614 stamp sheet of the stamp category (SelectGraphicsStampCategory) */
     GraphicsSurface stampImage;          /* 0x263C the chosen stamp (BuildRotatedStampImage) */
     GraphicsSurface colorIcons[14];      /* 0x2664 icons of the colour buttons on the shown page, sent to
@@ -563,7 +572,7 @@ typedef struct GraphicsEditor {
      * callback; shown only for a whole object (021eb960). */
     GraphicsWidgetList playerList;
     GraphicsWidgetList playerFrames[4];  /* 0xEFF8 shown by 021f3944 */
-    GraphicsWidget widgetsF358[4];
+    GraphicsWidget backdropSprites[4];   /* 0xF358 show objectBackdrop behind objectFrameSprites */
     GraphicsWidget objectFrameSprites[4]; /* 0xF918 their sprite tiles back the object canvas layers */
     GraphicsWidget widgetsFED8[4];
     GraphicsWidget widgets10498[4];
@@ -597,14 +606,18 @@ typedef struct GraphicsEditor {
     GraphicsWidget widgets1B240[4];
     GraphicsWidget widget1B800;
     GraphicsCanvasControl canvasControl; /* 0x1B970 */
-    /* 0x1BE28 a 0xDC-byte list control (as GraphicsObjectMenu.fadeControl),
-     * shown by OpenEditorObjectGridPanel_021ebf90; destructor inlined. */
-    unsigned char gridControl[0x24];
-    unsigned char gridControlMotion[0xB4 - 0x24]; /* 0x1BE4C */
-    GraphicsCallback gridControlCallback; /* 0x1BEDC */
+    /* 0x1BE28 The screen fade (SceneFade in wwdiy/menu_ui.h, 0xDC bytes;
+     * as GraphicsObjectMenu.fadeControl): StartDisplayFade fades out before
+     * the scene ends or the frame picker closes. */
+    unsigned char fadeControl[0x24];
+    unsigned char fadeMotion[0xB4 - 0x24]; /* 0x1BE4C */
+    GraphicsCallback fadeCallback;       /* 0x1BEDC called when the fade ends */
     unsigned char pad1BEE4[4];
-    GraphicsSound gridControlSound;      /* 0x1BEE8 */
-    unsigned char pad1BEF0[0x1BF04 - 0x1BEF0];
+    GraphicsSound fadeSound;             /* 0x1BEE8 */
+    int fadeEngines;                     /* 0x1BEF0 SceneFade.engines */
+    int fadeMode;                        /* 0x1BEF4 SceneFade.mode; the buttons and the d-pad do nothing
+                                          *         while it is not 0 (UpdateGraphicsEditorFrame) */
+    unsigned char pad1BEF8[0x1BF04 - 0x1BEF8];
     GraphicsWidget widget1BF04;          /* 0x1BF04 */
     unsigned char textPanel[0x1C380 - 0x1C074]; /* 0x1C074 DestructEventProc; the size of
                                           *         GraphicsObjectMenu.promptSprite */
@@ -667,14 +680,15 @@ typedef struct GraphicsEditor {
     int pickerAnimation;                 /* 0x1CDBC animation chosen in the frame picker, -1 for none */
     int pickerFrame;                     /* 0x1CDC0 frame chosen in the frame picker */
     unsigned char isMarioPaint;             /* 0x1CDC4 picks the sound CancelGraphicsSubTool starts */
-    unsigned char pad1CDC5[0x1CDCC - 0x1CDC5];
+    unsigned char pad1CDC5[3];
+    unsigned int frameCounter;           /* 0x1CDC8 moves the dashed outlines and slows the edge scrolling */
     unsigned char patternsChanged;       /* 0x1CDCC patternData must be saved (SaveOwnPatternsAndStamps) */
     unsigned char stampsChanged;         /* 0x1CDCD the same for stampData */
     unsigned char zoomChanged;           /* 0x1CDCE set when the zoom changes; at a zoom limit the zoom
                                           *         buttons pass one more press on (it plays the refusal
                                           *         sound) and clear it (PressZoomInButton/Prev) */
     unsigned char flag1CDCF;             /* 0x1CDCF RefreshGraphicsEditorState animates buttons[1] when set */
-    unsigned char pad1CDD0[0x1CDD4 - 0x1CDD0];
+    int backdropFrame;                   /* 0x1CDD0 picture of objectBackdrop being shown, -1 at first */
     /* 0x1CDD4 Per frame, the tile layers that show mainCanvas[frame] on the
      * main engine (BG3, VRAM target 0x17) and subCanvas[frame] on the sub
      * engine (BG3, 0x27; for objects the sprite tiles of objectFrameSprites[frame],
@@ -781,8 +795,9 @@ typedef struct GraphicsEditor {
     int fontSet;                         /* 0x1DE34 font set: LoadGraphicsEditorResourceSet loads
                                           *         target_0220313c[fontSet][0..2]; the option buttons of
                                           *         fontWidgets set it (ConfigureSelectionPrompt 021ea6e4) */
-    int textCharSet;                     /* 0x1DE38 0-2, cycled by CycleGraphicsSubModeButton; probably
-                                          *         the text tool's character set */
+    int textSize;                        /* 0x1DE38 size of the text tool's letters: 0-2 for 16, 24 and
+                                          *         32 pixels, each with its font in fonts[]; cycled by
+                                          *         CycleGraphicsSubModeButton */
     unsigned char textColor;             /* 0x1DE3C text colour 1-14: the text image builder 021f0d50 writes it
                                           *         as the glyph pixels; 1 + id of the button chosen in
                                           *         textColorWidgets (SelectGraphicsTextColor); copied
@@ -802,7 +817,7 @@ typedef struct GraphicsEditor {
                                           *         which tests it: set while the loaded record is the
                                           *         current game */
     /* 0x23E55 Shows loadedFrames[0] as a guide under the drawing: while it
-     * is set outside a piece edit, the canvas refresh 021e30ac puts that
+     * is set outside a piece edit, UpdateGraphicsEditorFrame puts that
      * picture into the high nibbles of the shown image, where it otherwise
      * puts the onion skin or the background under the object. Toggled by
      * ToggleGuideButton; 1 after InitScene. The scene script
@@ -855,7 +870,7 @@ GRAPHICS_EDITOR_FIELD(GraphicsEditor, frameWidgets, 0xBE00);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, toolPanel, 0xD8B8);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, slidePanel, 0xE5A8);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, playerList, 0xEF20);
-GRAPHICS_EDITOR_FIELD(GraphicsEditor, widgetsF358, 0xF358);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, backdropSprites, 0xF358);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, widgets11018, 0x11018);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, subPanelList, 0x115D8);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, subPanelWidgets, 0x116B0);
@@ -877,12 +892,15 @@ GRAPHICS_EDITOR_FIELD(GraphicsEditor, widgets1A100, 0x1A100);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, pickerFrames, 0x1A6C0);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, widget1B800, 0x1B800);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, canvasControl, 0x1B970);
-GRAPHICS_EDITOR_FIELD(GraphicsEditor, gridControl, 0x1BE28);
-GRAPHICS_EDITOR_FIELD(GraphicsEditor, gridControlMotion, 0x1BE4C);
-GRAPHICS_EDITOR_FIELD(GraphicsEditor, gridControlSound, 0x1BEE8);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, fadeControl, 0x1BE28);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, fadeMotion, 0x1BE4C);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, fadeSound, 0x1BEE8);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, fadeMode, 0x1BEF4);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, frameCounter, 0x1CDC8);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, backdropFrame, 0x1CDD0);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, widget1BF04, 0x1BF04);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, textPanel, 0x1C074);
-GRAPHICS_EDITOR_FIELD(GraphicsEditor, gridControlCallback, 0x1BEDC);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, fadeCallback, 0x1BEDC);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, toolCursors, 0x1C380);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, sweepWidgets, 0x1CAB0);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, objectSize, 0x1CD90);
@@ -957,7 +975,7 @@ GRAPHICS_EDITOR_FIELD(GraphicsEditor, textPage, 0x1DE28);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, textToggle, 0x1DE2C);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, textValue, 0x1DE30);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, fontSet, 0x1DE34);
-GRAPHICS_EDITOR_FIELD(GraphicsEditor, textCharSet, 0x1DE38);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, textSize, 0x1DE38);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, textColor, 0x1DE3C);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, hintText, 0x1DE40);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, hintTextX, 0x1DE44);

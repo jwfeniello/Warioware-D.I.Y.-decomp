@@ -41,7 +41,7 @@ groups (0xE8), each followed by 0x174-byte buttons, 0x28-byte surfaces,
 heap blocks. The arrays tile the object without gaps, so the header lists
 every member; `GRAPHICS_EDITOR_FIELD` and `GRAPHICS_EDITOR_SIZE` check the
 offsets and sizes at compile time. Members whose use is not shown by any
-ov017 function keep their offset in the name (`widgetsF358`,
+ov017 function keep their offset in the name (`widgets18458`,
 `widgets10A58`, `listC3B8`).
 
 Both scenes share a base: vtables at 0 and 0x38 (the scene's own control,
@@ -131,12 +131,13 @@ frame count and `GetObjectArtRate` its speed.
 | `0x14A18` / `0x14AF0` | `pickerList`, `pickerWidgets[37]` | the frame picker, `PICKER_*` |
 | `0x18020`, `0x19CC8` | `pickerAnimationPanel`, `pickerFramePanel` | the picker's two stages; `pickerFrameSlots[4]` (0x19DA0) hold the cursor positions of the frames, `framePreviewSprites[4]` (0x18A18) and `pickerFrames[4]` (0x1A6C0) the frame previews |
 | `0x1B970` | `canvasControl` | `GraphicsCanvasControl` |
-| `0x1BE28` | `gridControl`, callback 0x1BEDC | a 0xDC-byte list control shown by `OpenEditorObjectGridPanel_021ebf90` |
+| `0x1BE28` | `fadeControl`, callback 0x1BEDC | the screen fade (`SceneFade`); no input while `fadeMode` (0x1BEF4) is set |
 | `0x1C380` | `toolCursors[5]` | [2] moved to the chosen tool, [3] `TOOL_HIGHLIGHT` on the chosen colour, stamp or glyph, [4] slid in by `ExitGraphicsZoomedEditMode` |
 | `0x1CAB0` | `sweepWidgets[2]` | the animated canvas clear (see "Canvas clear effects") |
 | `0x2A4C` | `tilemaps[14]` | [0] `CopyWholeTilemap`, [5]/[6] window frames, [9]/[10] prompt windows, [12]/[13] the tile cost panel (`DrawObjectSizeChange_021eda54`) |
 | `0x2524` | `images2524[2]` | [0] the colour icons, one 16 px row a page, with the button frame in column 15; [1] the stamp category's icons, 11 a row, one row a page |
-| `0x25C4` | `promptImages[2]` | [0] the frame picker's prompt |
+| `0x25C4` | `promptImage` | the frame picker's prompt |
+| `0x25EC` | `objectBackdrop` | the moving pattern behind an object's transparent pixels, shown by `backdropSprites` (0xF358) |
 | `0x2664` / `0x2894` | `colorIcons[14]` / `pageItemIcons[11]` | the icons sent to the colour and page item buttons |
 
 Main buttons: [1] `BUTTON_PANEL` (hidden while `editorPanelOpen`), [1]-[3]
@@ -201,8 +202,8 @@ pages; `BuildRotatedStampImage` loads stamp page * 11 + item, flips and
 rotates it into `stampImage` and `selectionPixels`.
 
 Text: `fontSet` (0x1DE34) picks `target_0220313c[fontSet][0..2]` for
-`fontFiles`/`fonts`; `textCharSet` (0x1DE38, 0-2) is *probably the
-character set*; `textColor` (0x1DE3C, 1-14) is written as the glyph
+`fontFiles`/`fonts`; `textSize` (0x1DE38, 0-2) is the size of the
+letters, 16, 24 or 32 pixels, each with its own font; `textColor` (0x1DE3C, 1-14) is written as the glyph
 pixels. `SelectGraphicsFontSet` (really the font set button) picks hint
 message 0xE0008 + random 0-9 and `DrawGraphicsEditorHintText` draws it
 character by character (`hintText`, `hintTextX`).
@@ -290,7 +291,7 @@ Five loaders read a 64 KB microgame record from a file into `loadedRecord`
 part region into `loadedFrames[4]` (0x1D940). Two things use them:
 
 - `guideShown` (0x23E55) / `subEditGuideShown` (0x23E56): while set
-  (outside / inside a piece edit) the canvas refresh 021e30ac puts
+  (outside / inside a piece edit) `UpdateGraphicsEditorFrame` puts
   `loadedFrames[0]` into the high nibbles of the shown image, the place
   where it otherwise puts the onion skin or `backgroundUnderObject`. So it
   is a picture shown under the drawing as a guide, not a grid.

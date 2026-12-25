@@ -1584,7 +1584,7 @@ From the notes; not applied to those files yet.
   and 5 (not matched).
 - `SpriteImage.screenGap` and the 0x9E bits; the 5th argument of
   `UploadSpriteTilesToVram`; who uses `TextTagState`.
-- Display object slot 3's users; flags21 bits 1 and 3 (who sets them);
+- `DisplayObject.flags21` bits 1 and 3 (who sets them);
   CActiveMessage's constructor and size; CDisplayObjectFade's size;
   `DeleteWidgetAt` frees a character without running its destructor
   (to verify).

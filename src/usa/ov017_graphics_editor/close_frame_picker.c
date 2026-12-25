@@ -16,10 +16,10 @@ extern GraphicsCallback gPaintScreenCallbacks[]; /* the callback table */
  * with the this adjustment of the scene's control at 0x38). */
 void CloseFramePicker(GraphicsEditor *editor, GraphicsWidget *button) {
     ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
-    StartDisplayFade(editor->gridControl, 2, 0x10, 0x10, 1);
+    StartDisplayFade(editor->fadeControl, 2, 0x10, 0x10, 1);
     {
         GraphicsCallback callback = gPaintScreenCallbacks[CALLBACK_SHOW_MAIN_CONTROLS];
         callback.thisAdjust -= 0x70;
-        editor->gridControlCallback = callback;
+        editor->fadeCallback = callback;
     }
 }

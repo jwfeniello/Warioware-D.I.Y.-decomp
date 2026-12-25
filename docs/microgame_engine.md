@@ -931,7 +931,7 @@ runtime decodes. The layout is in [microgame.h](../include/wwdiy/microgame.h)
 | `0xE606` | 15 | `GAME_OBJECT_RANK`: each object's place in the order | `RebuildObjectOrder` |
 | `0xE615` | 1 | `GAME_LOCKED`: nonzero makes the ov019 lock checks (`0x022063DC`, `0x02206430`, ...) report locked unless the editor mode is 0 or 1 | |
 | `0xE619` | 1 | `GAME_LESSON_WIN_EDIT`: *probably* allows win-condition edits in a lesson | ov019 `IsWinConditionsLocked` reports locked in a lesson while it is 0; `PrepareLessonTemplateRules` sets it for lessons 8, 16, 24, 32, which clear every win condition |
-| `0xEA6C` | 5 words | `GAME_EDIT_STATS`: editing frames (`[2]`, capped at 648000) and preview plays (halfword `+0xE`, capped at 800) | docs/microgame_editor.md |
+| `0xEA6C` | 5 words | `GAME_EDIT_STATS`: frames spent in the graphics, music and microgame editors (`[0]`-`[2]`) and preview plays (halfword `+0xE`, capped at 800) | docs/microgame_editor.md |
 | `0xEA80` | `0xC00` | `GAME_PREVIEW`: 96 x 64 thumbnail, 12 x 8 4-bit tiles | `BuildGamePreviewTiles` |
 | `0xF680` | 5 | `GAME_PART_UNPAINTED`: 1 while a part of a job's game is unpainted | `InitMicrogameArchive`, ov015 |
 

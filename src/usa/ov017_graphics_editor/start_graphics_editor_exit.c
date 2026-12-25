@@ -24,11 +24,11 @@ void StartGraphicsEditorExit(GraphicsEditor *editor)
   StopSoundPlayer(&editor->strokeSound, 0);
   StopSoundPlayer(&editor->canvasScrollSound, 0);
   editor->controlFlags = editor->controlFlags | GRAPHICS_SCENE_BUSY;
-  StartDisplayFade(editor->gridControl, 2, 0x10, 1, 1);
+  StartDisplayFade(editor->fadeControl, 2, 0x10, 1, 1);
   {
       GraphicsCallback callback = gPaintScreenCallbacks[CALLBACK_EXIT_SCENE];
       callback.thisAdjust -= 0x70;
-      editor->gridControlCallback = callback;
+      editor->fadeCallback = callback;
   }
   if (gGraphicsEditTarget != GRAPHICS_EDIT_OBJECT) {
     StopMusic(gSound, 0x10);

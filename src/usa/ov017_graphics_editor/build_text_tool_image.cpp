@@ -25,7 +25,7 @@ void SetCanvasPixel(GraphicsSurface *surface, int x, int y, int value);
 
 extern u8 gMessageBank[];
 extern int gGraphicsEditTarget;
-extern const u16 gTextBrushSizes[3][3];      /* [fontSet][textCharSet] */
+extern const u16 gTextBrushSizes[3][3];      /* [fontSet][textSize] */
 extern const u8 gTextIconBackgrounds[];      /* by textColor - 1: a colour the glyph shows on */
 }
 
@@ -46,8 +46,8 @@ extern const u8 gTextIconBackgrounds[];      /* by textColor - 1: a colour the g
  * keeps its size, so the outline ends at its edges. */
 extern "C" void BuildTextToolImage(GraphicsEditor *editor, int vramTarget)
 {
-    u16 size = gTextBrushSizes[editor->fontSet][editor->textCharSet];
-    Font *font = (Font *)&editor->fonts[editor->textCharSet];
+    u16 size = gTextBrushSizes[editor->fontSet][editor->textSize];
+    Font *font = (Font *)&editor->fonts[editor->textSize];
 
     editor->selectionWidth = size;
     editor->selectionHeight = size;

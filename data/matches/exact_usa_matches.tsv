@@ -521,3 +521,6 @@ usa	main	ScrollBalloonTextRows	0x20431e0	arm	612	main_020431e0_usa_Function
 usa	ov019	InitMicrogameEditorScene	0x21e078c	arm	10820	ov019_021e078c_usa_SceneInit
 usa	ov000	UpdateTitleSequence	0x21de96c	arm	7880	ov000_021de96c_usa_Function
 usa	ov018	UpdateNoteEditorFrame	0x21e14a4	arm	4128	ov018_021e14a4_usa_Function
+usa	ov017	UpdateGraphicsEditorFrame	0x21e30ac	arm	5560	ov017_021e30ac_usa_Function
+usa	ov019	StartEditorExample	0x21f9724	arm	5168	ov019_021f9724_usa_cppvirtual
+usa	ov019	StepBackEditorRuleWizard	0x21edf18	arm	6416	ov019_021edf18_usa_Function

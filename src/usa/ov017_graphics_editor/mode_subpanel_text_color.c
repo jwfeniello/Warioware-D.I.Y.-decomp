@@ -18,7 +18,7 @@ typedef signed char s8;
 void RefreshGraphicsEditorState(GraphicsEditor *);
 void DrawPatternToolIcon(GraphicsEditor *, s32); /* tool image builder for tools other than 6 and 7 */
 void BuildRotatedStampImage(GraphicsEditor *, s32);
-void BuildTextToolImage(GraphicsEditor *, s32); /* text tool image builder (reads textOptionGroup, textCharSet) */
+void BuildTextToolImage(GraphicsEditor *, s32); /* text tool image builder (reads textOptionGroup, textSize) */
 void UpdateOptionToolIcon(GraphicsEditor *);
 void UpdateTextToolIcon(GraphicsEditor *);
 void UpdateStampToolIcon(GraphicsEditor *);

@@ -61,7 +61,10 @@ enum DisplaySlot {
     /* 2 ResetDisplayObject: the constructor calls it; RELEASE calls
      * it again. Probably resets the object to its initial state. */
     DISPLAY_SLOT_RESET = 2,
-    DISPLAY_SLOT_3 = 3,             /* CallVirtualSetupSequence; unknown */
+    /* 3 (object, delta): RunDisplayObjectFrame, one whole frame of a tree:
+     * TICK, TOUCH, UPDATE and LAYOUT. The editors' frame updates call it on
+     * the scene's own control with the frame time. */
+    DISPLAY_SLOT_RUN_FRAME = 3,
     /* 4 (object, delta): TickDisplayObject adds delta to `timer`
      * while DISPLAY_RUNNING and calls ANIMATE; the container also ticks its
      * children (TickDisplayContainer). */
@@ -104,7 +107,7 @@ typedef struct DisplayMethods {
     void *(*destruct)(DisplayObject *object);
     void *(*destructAndDelete)(DisplayObject *object);
     void (*reset)(DisplayObject *object);
-    void (*slot3)(DisplayObject *object);
+    void (*runFrame)(DisplayObject *object, int delta);
     void (*tick)(DisplayObject *object, int delta);
     int (*touch)(DisplayObject *object, int handled, int blocked);
     void (*update)(DisplayObject *object);
@@ -137,7 +140,7 @@ struct DisplayVirtual {
     virtual void *Destruct();
     virtual void *DestructAndDelete();
     virtual void Reset();
-    virtual void Slot3();
+    virtual void RunFrame(int delta);
     virtual void Tick(int delta);
     virtual int Touch(int handled, int blocked);
     virtual void Update();

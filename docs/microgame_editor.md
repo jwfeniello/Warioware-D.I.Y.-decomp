@@ -3,7 +3,7 @@
 ov019 is the microgame editor: objects and their art, animation frames,
 rules (conditions and actions), win conditions, the preview player and the
 lessons. All of it is one scene object, about 0x5FEE0 bytes, built by
-`ConstructMicrogameEditorScene` (`021de4e0`, nonmatching). That constructor
+`ConstructMicrogameEditorScene` (`021de4e0`). That constructor
 gives the whole layout: it constructs every panel, control array and sprite
 in order, and the two destructors (`021df03c`, `021df938`) destroy them in
 reverse.
@@ -139,7 +139,7 @@ animation.
 | `0x2B748` | `playbackSpeed`, 0-2, starts at 1 | Index into `022089c4` |
 | `0x2B74C` | `switchGuide`, probably "show the switch markers" | `ToggleSwitchGuide`, `RebuildEditorObjectDrawList` |
 | `0x2B74D` | `objectOrder[15]` | Written into the game's object order (`ApplyEditorObjectOrder`) |
-| `0x2B75C` | `example`, -1 for none | Set from the picked option in states 31, 37, 49 (021f9724); caption message 0x150032 + example |
+| `0x2B75C` | `example`, -1 for none | Set from the picked option in states 31, 37, 49 by `StartEditorExample`, which also scripts the animation; caption message 0x150032 + example |
 | `0x2B760` | `musicVolume`, 0-0x7F in steps of 4 | Faded to 0, 63 (states 60, 61) or 127 by `UpdateMicrogameEditorFrame` |
 | `0x2B764` | `pad2B764`: `runtime.won`, stored when a preview ends | |
 | `0x2B765` | `cursorShown` | `InitLessonCursorShown` sets it from the lesson table `data_02208a1c`; when 0 `stageDisplay.cursorX/Y` are -1 |
@@ -338,7 +338,7 @@ Notes on single states, all probable:
 | game byte `0xE605` | `GAME_LENGTH_SETTING`: 1 long |
 | game byte `0xE615` | `GAME_LOCKED`: nonzero locks every rule part |
 | game byte `0xE619` | `GAME_LESSON_WIN_EDIT`: allows win-condition edits in a lesson |
-| game words at `0xEA6C` | `[2]` counts frames spent editing, up to 648000; the halfword at +0xE counts preview plays, up to 800 |
+| game words at `0xEA6C` | frames spent in the graphics (`[0]`), music (`[1]`) and microgame editor (`[2]`), up to 648000, 216000 and 648000; the halfword at +0xE counts preview plays, up to 800 |
 | `SavedObject` bytes `0x85`/`0x86` | Read signed as the object's default start offset (state 8). Proposed for microgame.h |
 | messages `0x14xxxx`, `0x15xxxx` | The editor's message groups: set-up titles and row labels (0x14005B-0x1401BB), captions and help texts (0x15003F-0x1500D6) |
 

@@ -744,10 +744,10 @@ typedef struct ShopRatedGame {
     unsigned short aspect;
     unsigned char padEE[0xEA6C - 0xEE];
     /* 0xEA6C GAME_EDIT_STATS (wwdiy/microgame.h): frames spent editing,
-     * capped by the rating at 3 hours ([0], [2]) or 1 hour ([1]). [2] is the
-     * microgame editor's (docs/microgame_editor.md); [0] goes with the art
-     * score and [1] alone makes the second score, so probably the graphics
-     * and the music editors. */
+     * capped by the rating at 3 hours ([0], [2]) or 1 hour ([1]). [0] is the
+     * graphics editor's (UpdateGraphicsEditorFrame), [1] the music editor's
+     * (UpdateNoteEditorFrame) and [2] the microgame editor's
+     * (UpdateMicrogameEditorFrame). */
     unsigned int editFrames[3];
     unsigned short unknownEA78;
     unsigned short previewPlays;   /* 0xEA7A preview plays, capped at 800 */

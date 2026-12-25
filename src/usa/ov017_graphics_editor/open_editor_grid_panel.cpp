@@ -19,7 +19,7 @@ void RefreshGraphicsSelectionPreviews(GraphicsEditor *),
  * (ResetGraphicsSelectionPanel, entry 86) and [34] close the picker
  * (StartFadeAndSetCursor_021ec3d4, entry 39); places the two picker lists,
  * clears the tilemap at 021a0af8, shows the control at 0xC84 with message
- * 0xE001B on promptImages[0], refreshes the previews and clears
+ * 0xE001B on promptImage, refreshes the previews and clears
  * GRAPHICS_SCENE_BUSY. */
 extern "C" void OpenEditorGridPanel(GraphicsEditor *editor) {
   SetControlVisibility(&editor->toolGroup, 0);
@@ -64,7 +64,7 @@ extern "C" void OpenEditorGridPanel(GraphicsEditor *editor) {
   PlaceDisplayObject(&editor->pickerFramePanel, -22, -192);
   FillTilemapRange(target_021a0af8, 0);
   SetControlVisibility(editor->controlC84, 1);
-  DrawPromptTextLayer(editor, &editor->promptImages[0], GetMessageString(gMessageBank, 0xe001b));
+  DrawPromptTextLayer(editor, &editor->promptImage, GetMessageString(gMessageBank, 0xe001b));
   RefreshGraphicsSelectionPreviews(editor);
   RefreshGraphicsFramePreviews(editor, 0);
   editor->controlFlags &= ~GRAPHICS_SCENE_BUSY;

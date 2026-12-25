@@ -50,12 +50,9 @@ main	0x0205ce00	1312	src/usa/main/lib_network/_nonmatching/ghi_do_receiving_head
 main	0x020a98e4	1244	src/usa/main/lib_c_runtime/_nonmatching/double2hex.cpp	80	80	0	0	0.733	64	32
 main	0x020722ec	1024	src/usa/main/lib_network/_nonmatching/qr2_parse_query_a.cpp	80	80	0	0	0.949	64	32
 ov017	0x021f131c	344	src/usa/ov017_graphics_editor/_nonmatching/rotate_selection_buffer.cpp	80	79	0	1	0.988	64	32
-ov019	0x021f9724	5168	src/usa/ov019_microgame_editor/_nonmatching/start_editor_example.cpp	80	75	0	5	0.601	64	32
-ov019	0x021edf18	6416	src/usa/ov019_microgame_editor/_nonmatching/step_back_editor_rule_wizard.cpp	80	80	0	0	0.625	64	32
 itcm	0x01ffc2e4	3580	src/usa/itcm/_nonmatching/update_microgame_object_motion.cpp	80	80	0	0	0.755	64	32
 main	0x020b18dc	476	src/usa/main/lib_c_runtime/_nonmatching/string_reserve.cpp	80	80	0	0	0.824	64	32
 main	0x020b1ab8	940	src/usa/main/lib_c_runtime/_nonmatching/string_replace_range.cpp	80	76	4	0	0.843	64	32
-ov017	0x021e30ac	5560	src/usa/ov017_graphics_editor/_nonmatching/update_graphics_editor_frame.cpp	80	80	0	0	0.948	64	32
 ov030	0x022475d4	4864	src/usa/ov030_network/_nonmatching/nhtt_pi_comm_thread_proc.cpp	80	21	59	0	0.878	64	8
 main	0x020b6154	560	src/usa/main/lib_c_runtime/_nonmatching/dynamic_cast_search.cpp	80	54	0	26	0.964	64	32
 main	0x02058728	520	src/usa/main/lib_network/_nonmatching/ghi_encryptor_ssl_init_func.cpp	80	77	0	3	0.985	64	32

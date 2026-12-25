@@ -367,9 +367,10 @@ WWDIY_CHECK(CheckProgramLocked, GAME_RULES + OFFSET_OF(GameProgram, locked) == G
 // PrepareLessonTemplateRules sets it for the win-condition lessons (8, 16,
 // 24, 32), which also clear every win condition.
 #define GAME_LESSON_WIN_EDIT 0xe619
-// Editing statistics, five words (docs/microgame_editor.md): [2] counts
-// frames spent editing (capped at 648000), the halfword at +0xe counts
-// preview plays (capped at 800).
+// Editing statistics, five words (docs/microgame_editor.md): [0]-[2] count
+// the frames spent in the graphics, music and microgame editors (capped at
+// 648000, 216000 and 648000), the halfword at +0xe counts preview plays
+// (capped at 800).
 #define GAME_EDIT_STATS 0xea6c
 // The thumbnail: 96 x 64 pixels, 12 x 8 4-bit tiles (BuildGamePreviewTiles
 // draws the start state at half size and copies the canvas here).

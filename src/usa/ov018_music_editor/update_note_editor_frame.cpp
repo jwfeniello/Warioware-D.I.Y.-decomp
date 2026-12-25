@@ -1,3 +1,4 @@
+#include "wwdiy/display.h"
 #include "wwdiy/menu_ui.h"
 #include "wwdiy/music.h"
 #include "wwdiy/music_editor.h"
@@ -28,13 +29,6 @@ typedef void (NoteScene::*NoteStep)();
 #define SET_STEP(field, index) (*(ControlStep *)&(field) = NOTE_STEP(index))
 
 /* The scene's control seen through its virtual functions. */
-struct ControlVirtuals {
-  virtual void slot0();
-  virtual void slot1();
-  virtual void slot2();
-  virtual void Update(int frameTime);
-};
-
 struct TouchPoint {
   u16 x, y, touching;
 };
@@ -450,7 +444,7 @@ extern "C" void UpdateNoteEditorFrame(NoteEditor *editor) {
       StopSoundPlayer(&editor->sound23484, 0);
   }
 
-  ((ControlVirtuals *)&editor->vtable38)->Update(FRAME_TIME);
+  DISPLAY_VIRTUAL(&editor->vtable38)->RunFrame(FRAME_TIME);
   UpdateMicPitchLevel(editor->micInput);
   DrawNextMessageGlyph(editor);
   UpdatePromptPaletteCycle(editor, GRAPHICS_SUB_ENGINE, FRAME_TIME);

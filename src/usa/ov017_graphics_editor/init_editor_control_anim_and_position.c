@@ -13,10 +13,10 @@ extern GraphicsCallback gPaintScreenCallbacks[]; /* the callback table */
  * callback. Entry 45 of the callback table, the first action of the prompt
  * of ConfigureSelectionPrompt_021eae30. */
 void InitEditorControlAnimAndPosition(GraphicsEditor *editor) {
-    StartDisplayFade(editor->gridControl, 2, 0x10, 0x10, 1);
+    StartDisplayFade(editor->fadeControl, 2, 0x10, 0x10, 1);
     {
         GraphicsCallback callback = gPaintScreenCallbacks[CALLBACK_OPEN_OBJECT_GRID];
         callback.thisAdjust -= 0x70;
-        editor->gridControlCallback = callback;
+        editor->fadeCallback = callback;
     }
 }

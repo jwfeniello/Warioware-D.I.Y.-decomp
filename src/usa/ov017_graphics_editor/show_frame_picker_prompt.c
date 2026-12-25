@@ -36,7 +36,7 @@ void ShowFramePickerPrompt(GraphicsEditor *editor) {
   SetControlVisibility(&editor->pickerWidgets[PICKER_CURSOR], 1);
   SetMotionReverse(&editor->pickerWidgets[PICKER_BACK_BUTTON], 1);
   SetEntryAnimation(&editor->pickerWidgets[PICKER_BACK_BUTTON], 1, 0);
-  DrawPromptTextLayer(editor, &editor->promptImages[0],
+  DrawPromptTextLayer(editor, &editor->promptImage,
       (s32)GetMessageString(&gMessageBank, 0xE001C));
   RefreshGraphicsFramePreviews(editor, 1);
   s32 *context = &gSaveWriteRecord;

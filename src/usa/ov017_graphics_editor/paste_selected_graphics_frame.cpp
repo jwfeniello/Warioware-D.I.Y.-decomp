@@ -36,10 +36,10 @@ extern "C" void PasteSelectedGraphicsFrame(GraphicsEditor *editor,
     return;
   }
   ShowButtonStateAndPlaySound(editor, button, 0, 1, 0);
-  StartDisplayFade(editor->gridControl, 2, 16, 16, 1);
+  StartDisplayFade(editor->fadeControl, 2, 16, 16, 1);
   MemberCallbackRecord cb = gPaintScreenCallbacks[73];
   cb.encodedThisAdjustment -= 112;
-  *(MemberCallbackRecord *)&editor->gridControlCallback = cb;
+  *(MemberCallbackRecord *)&editor->fadeCallback = cb;
   CommitCanvasRectFill(editor);
   SaveCanvasUndoSnapshot(editor);
   if (!(gGraphicsEditAnimation == editor->pickerAnimation &&

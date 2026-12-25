@@ -101,8 +101,8 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
   target_02012898_a1(&editor->toolCursors[0]);
   DestructEventProc(editor->textPanel);
   target_02012898_a1(&editor->widget1BF04);
-  DestructSoundPlayer(&editor->gridControlSound);
-  DestructMotion(editor->gridControlMotion);
+  DestructSoundPlayer(&editor->fadeSound);
+  DestructMotion(editor->fadeMotion);
   DestructMask(editor->canvasControl.object);
   DestructSoundPlayer(&editor->canvasControl.sound);
   DestructMotion(editor->canvasControl.motion);
@@ -138,7 +138,7 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
   __cxa_vec_cleanup(editor->widgets10498, 4, 0x170, DestructSprite);
   __cxa_vec_cleanup(editor->widgetsFED8, 4, 0x170, DestructSprite);
   __cxa_vec_cleanup(editor->objectFrameSprites, 4, 0x170, DestructSprite);
-  __cxa_vec_cleanup(editor->widgetsF358, 4, 0x170, DestructSprite);
+  __cxa_vec_cleanup(editor->backdropSprites, 4, 0x170, DestructSprite);
   __cxa_vec_cleanup(editor->playerFrames, 4, 0xd8, target_02012908);
   DestructDisplayContainer(&editor->playerList);
   __cxa_vec_cleanup(editor->slideWidgets, 6, 0x170, DestructSprite);
@@ -190,8 +190,8 @@ extern "C" void * DeletingDestructGraphicsEditorScene_021df994(GraphicsEditor *e
   __cxa_vec_cleanup(editor->colorIcons, 0xe, 0x28, target_01ff81fc);
   DestructImageBuffer(&editor->stampImage);
   DestructImageBuffer(&editor->stampSheet);
-  DestructImageBuffer(&editor->promptImages[1]);
-  DestructImageBuffer(&editor->promptImages[0]);
+  DestructImageBuffer(&editor->objectBackdrop);
+  DestructImageBuffer(&editor->promptImage);
   DestructImageBuffer(&editor->onionSkin);
   DestructImageBuffer(&editor->glyphSurface);
   DestructImageBuffer(&editor->images2524[1]);
