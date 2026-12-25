@@ -22,7 +22,7 @@ void ShowTimedButtonHint(GraphicsEditor *, GraphicsWidget *, int, int),
  * button and shows the prompt for the new state, restarts the timer of
  * playerList, redraws the canvas view, frame and border, the play button icon
  * (UpdatePlayButtonIcon), the menu objects and the zoom icon, and hides
- * widgets10A58. */
+ * playerNumbers. */
 extern "C" void ToggleAnimationPlayback(GraphicsEditor *editor,
                                                              GraphicsWidget *button) {
   if (GetObjectArtFrameCount(gSaveManagerHigh.game, gGraphicsEditObject,
@@ -42,5 +42,5 @@ extern "C" void ToggleAnimationPlayback(GraphicsEditor *editor,
   UpdateGraphicsMenuObjects(editor, 0);
   SetZoomLevelIcon(editor);
   for (int i = 0; i < 4; i++)
-    SetControlVisibility(&editor->widgets10A58[i], 0);
+    SetControlVisibility(&editor->playerNumbers[i], 0);
 }

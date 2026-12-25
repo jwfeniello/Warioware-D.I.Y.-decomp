@@ -418,6 +418,11 @@ enum GraphicsToolStep {
 #define FRAME_PLAY_BUTTON 9         /* icon by animationPlaying and speed (UpdatePlayButtonIcon) */
 #define FRAME_BACKGROUND_BUTTON 10  /* ToggleBackgroundLayerButton */
 #define FRAME_ONION_SKIN_BUTTON 11  /* ToggleFrameOverlayButton */
+/* GraphicsEditor.playerWidgets. */
+#define PLAYER_SPEED 0              /* the animation's speed (GetObjectArtRate) */
+#define PLAYER_PLAYING 1            /* shown while the animation plays */
+#define PLAYER_EDITED_MARK 2        /* beside the cel being edited */
+#define PLAYER_CURSOR 3             /* on the cel being edited, or on the object's place on the background */
 #define FRAME_STEP_BUTTONS 12       /* [12] and [13], shown when there are 2+ frames */
 /* The arrows that move the object on the microgame's screen
  * (UpdateGraphicsEditorFrame); held ones set arrowDirX/Y. */
@@ -566,18 +571,21 @@ typedef struct GraphicsEditor {
                                           *        the text glyph's sprite; [7] shows subEditLarge */
     GraphicsWidgetList slidePanel;       /* 0xE5A8 slid to y -32 and back (SlideOutListE5A8) */
     GraphicsWidget slideWidgets[6];      /* 0xE680 */
-    /* 0xEF20 Probably the animation player of a whole object, as
-     * GraphicsObjectMenu.previewList: ToggleAnimationPlayback sets its timer
-     * to -0x8000, UpdateFrameAnimationControls clears its per-frame
-     * callback; shown only for a whole object (021eb960). */
+    /* 0xEF20 The animation player of a whole object on the top screen, as
+     * GraphicsObjectMenu.previewList; its timer (StepAnimationPlayer) starts
+     * at -0x8000. UpdateGraphicsMenuObjects lays it out: the four cels side
+     * by side, one in the middle while the animation plays, or one in its
+     * place on the background. */
     GraphicsWidgetList playerList;
-    GraphicsWidgetList playerFrames[4];  /* 0xEFF8 shown by 021f3944 */
+    GraphicsWidgetList playerFrames[4];  /* 0xEFF8 one per cel: the widgets below move with it */
     GraphicsWidget backdropSprites[4];   /* 0xF358 show objectBackdrop behind objectFrameSprites */
     GraphicsWidget objectFrameSprites[4]; /* 0xF918 their sprite tiles back the object canvas layers */
-    GraphicsWidget widgetsFED8[4];
-    GraphicsWidget widgets10498[4];
-    GraphicsWidget widgets10A58[4];
-    GraphicsWidget widgets11018[4];      /* 0x11018 four single widgets */
+    GraphicsWidget frameBorders[4];      /* 0xFED8 probably a border, by object size; others on the
+                                          *        background and for cels not used */
+    GraphicsWidget frameNumbers[4];      /* 0x10498 at the top left of each cel; another picture for the cel
+                                          *         being edited and for cels not used */
+    GraphicsWidget playerNumbers[4];     /* 0x10A58 the row of cel numbers while the animation plays */
+    GraphicsWidget playerWidgets[4];     /* 0x11018 PLAYER_* */
     GraphicsWidgetList subPanelList;     /* 0x115D8 the tool's sub-panel prompt (ShowGraphicsModePrompt) */
     GraphicsWidget subPanelWidgets[3];   /* 0x116B0 [2] shows the tool icon */
     GraphicsWidgetList textColorList;    /* 0x11B00 text colour prompt (OpenTextColorPrompt) */
@@ -871,7 +879,7 @@ GRAPHICS_EDITOR_FIELD(GraphicsEditor, toolPanel, 0xD8B8);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, slidePanel, 0xE5A8);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, playerList, 0xEF20);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, backdropSprites, 0xF358);
-GRAPHICS_EDITOR_FIELD(GraphicsEditor, widgets11018, 0x11018);
+GRAPHICS_EDITOR_FIELD(GraphicsEditor, playerWidgets, 0x11018);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, subPanelList, 0x115D8);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, subPanelWidgets, 0x116B0);
 GRAPHICS_EDITOR_FIELD(GraphicsEditor, textColorWidgets, 0x11BD8);

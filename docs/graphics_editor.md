@@ -42,7 +42,7 @@ heap blocks. The arrays tile the object without gaps, so the header lists
 every member; `GRAPHICS_EDITOR_FIELD` and `GRAPHICS_EDITOR_SIZE` check the
 offsets and sizes at compile time. Members whose use is not shown by any
 ov017 function keep their offset in the name (`widgets18458`,
-`widgets10A58`, `listC3B8`).
+`listC3B8`).
 
 Both scenes share a base: vtables at 0 and 0x38 (the scene's own control,
 whose flags byte is 0x58, timer 0x44, per-frame callback 0x94 and
@@ -122,7 +122,9 @@ frame count and `GetObjectArtRate` its speed.
 | `0xBD28` / `0xBE00` | `frameList`, `frameWidgets[18]` | the frame panel, `FRAME_*` |
 | `0xD7E0` / `0xD8B8` | `toolPanelList`, `toolPanel[9]` | the tool panel; [3] the tool icon and the text glyph sprite, [4] cleared by `CancelGraphicsSubTool`, [6] shown for stamps 3+ tiles wide, [7] shows `subEditLarge` |
 | `0xE5A8` | `slidePanel` | slid to y -32 and back (`SlideOutListE5A8` / `SlideInListE5A8`) |
-| `0xEF20` / `0xEFF8` | `playerList`, `playerFrames[4]` | *probably* the animation player of a whole object (as the object screen's `previewList`): `ToggleAnimationPlayback` sets its timer to -0x8000 |
+| `0xEF20` / `0xEFF8` | `playerList`, `playerFrames[4]` | the animation player of a whole object on the top screen (as the object screen's `previewList`); `UpdateGraphicsMenuObjects` shows the four cels side by side, one in the middle while it plays, or one in its place on the background |
+| `0xFED8` / `0x10498` | `frameBorders[4]`, `frameNumbers[4]` | the border (*probably*) and the number of each cel |
+| `0x10A58` / `0x11018` | `playerNumbers[4]`, `playerWidgets[4]` | the row of cel numbers while it plays; speed, playing sign, mark and cursor (`PLAYER_*`) |
 | `0xF918` | `objectFrameSprites[4]` | their sprite tiles show the object frames on the sub engine |
 | `0x115D8` / `0x116B0` | `subPanelList`, `subPanelWidgets[3]` | the tool's sub-panel prompt (`ShowGraphicsModePrompt`) |
 | `0x11B00` / `0x11BD8` | `textColorList`, `textColorWidgets[15]` | text colour prompt (message 0xE0012): 14 colours and `TEXT_COLOR_CURSOR` |
@@ -577,8 +579,6 @@ and 4 with pointers to members.
   known; both may belong to the lessons.
 - `GraphicsEditor.controlC84` / `GraphicsObjectMenu.controlC84`: a control
   of unknown size and role.
-- `playerList` and the widgets after it (0xEF20-0x115D8) are only partly
-  shown; the name assumes the same layout as the object screen's player.
 - `SetAnimationCallback`'s second argument (0 almost everywhere,
   `UpdateAnimationCostDisplay` passes its own argument).
 - The scene scripts that call `ScriptCmdShowGuide` are assumed to be the

@@ -18,47 +18,54 @@ void DrawOrientedText(SceneTextCanvas *, int x, int y, int color, int flags, con
 /* A view entered as 5 + data_021a2be0 (see enum ShopView). */
 #define SHOP_VIEW_5 5
 
-#pragma always_inline on
-static inline void SplitNumber(unsigned *digits, unsigned count, unsigned number) {
-  for (unsigned i = 0; i < count; i++) {
-    int quotient = _s32_div_f(number, 10);
-    digits[i] = number - quotient * 10;
-    number = quotient;
-  }
-}
 void CopyWideSpace(char *), CopyWideDigit(char *, unsigned digit);
-static inline void FormatNumber(char *text, unsigned capacity, unsigned value, unsigned count, bool pad, bool ascii) {
-  int leading;
-  char *end;
-  unsigned digits[10];
-  if (count > 10) {
-    text[0] = 0;
-  } else {
-    end = text + capacity;
+
+#pragma always_inline on
+/* FormatNumberText of the center (ov005): writes a number of up to `count`
+ * digits (at most 10) as text, with ASCII or full-width digits, and clears
+ * the rest of the buffer. Leading zeros are left out or, with `pad`, become
+ * full-width spaces. */
+static inline void FormatNumber(char *buffer, unsigned capacity, unsigned value, unsigned count,
+                                bool pad, bool ascii) {
+    unsigned rest = value;
+    unsigned i, place;
+    int digit, leading;
+    char *end, *text;
+    unsigned digits[10];
+    if (count > 10) {
+        buffer[0] = 0;
+        return;
+    }
+    text = buffer;
+    end = buffer + capacity;
     leading = 1;
-    SplitNumber(digits, count, value);
-    for (unsigned i = 0; i < count && text < end; i++) {
-      unsigned digit = digits[count - 1 - i];
-      if (digit || !leading || i == count - 1) {
-        if (ascii)
-          *text++ = '0' + digit;
-        else {
-          CopyWideDigit(text, digit);
-          text += 3;
+    for (i = 0; i < count; i++) {
+        int quotient = _s32_div_f(rest, 10);
+        digits[i] = rest - quotient * 10;
+        rest = quotient;
+    }
+    for (place = 0; place < count && text < end; place++) {
+        digit = digits[count - 1 - place];
+        if (!digit && leading && place != count - 1) {
+            if (pad) {
+                CopyWideSpace(text);
+                text += 3;
+            }
+        } else {
+            if (ascii) {
+                *text = '0' + digit;
+                text++;
+            } else {
+                CopyWideDigit(text, digit);
+                text += 3;
+            }
+            leading = 0;
         }
-        leading = 0;
-      } else {
-        if (pad) {
-          CopyWideSpace(text);
-          text += 3;
-        }
-      }
     }
     if (text >= end)
-      text = end - 1;
-    while (text < end)
-      *text++ = 0;
-  }
+        text = end - 1;
+    for (; text < end; text++)
+        *text = 0;
 }
 
 /* Draws one line of the sales ranking (DrawRankingNames): the creation's

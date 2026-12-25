@@ -29,8 +29,10 @@ int RandomRangeInclusive_01ff80b4(int *, int, int);
  * picture, an empty image and, for a quarter of the canvas, a random distance
  * for each pixel. `mode` is the blank
  * colour (CanvasBitmap.fillColor). */
-extern "C" void InitCanvasDisplacementField(Effect *s,
-                                                              int mode) {
+extern "C" void InitCanvasDisplacementField(Effect *s, int mode) {
+  long index;
+  int vx, vy;
+  int y;
   if (s->imageA) {
     FreeHeapLocked(s->imageA);
     s->imageA = 0;
@@ -68,14 +70,11 @@ extern "C" void InitCanvasDisplacementField(Effect *s,
   s->work = AllocWithFlags((s->width / 2 + 1) * (s->height / 2 + 1) * 4, 0);
   int x;
   int denom;
-  int vx;
-  int vy;
-  int y;
   for (y = 0; y <= s->height / 2; ++y)
     for (x = 0; x <= s->width / 2; ++x) {
       int yy;
       int xx;
-      int index = y * (s->width / 2 + 1) + x;
+      index = y * (s->width / 2 + 1) + x;
       xx = x + 1;
       yy = y + 1;
       denom = (xx * xx + yy * yy) << 12;

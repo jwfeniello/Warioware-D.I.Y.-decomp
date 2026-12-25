@@ -21,7 +21,7 @@ extern MemberCallbackRecord gNoCallback; /* the empty callback */
 /* Per-frame callback of sweepWidgets[1] during the sweeping canvas clear
  * (set by ActivateGraphicsTool_021e9c0c). Sets the widget's origin: for a
  * whole object, the object's offset while the background is shown, or
- * widgets11018[3]'s origin less (128, 96) while the animation is not
+ * playerWidgets[PLAYER_CURSOR]'s origin less (128, 96) while the animation is not
  * playing; (0, 0) otherwise. Places sweepWidgets[0] on screen over the
  * canvas point under sweepWidgets[1] (through the scroll position and
  * zoomScale), then moves sweepWidgets[1] up one line. When its canvas row
@@ -40,8 +40,8 @@ extern "C" void MoveCanvasSweepWidgets(GraphicsEditor *editor) {
       editor->sweepWidgets[1].originX = 0;
       editor->sweepWidgets[1].originY = 0;
     } else {
-      editor->sweepWidgets[1].originX = editor->widgets11018[3].originX - 128;
-      editor->sweepWidgets[1].originY = editor->widgets11018[3].originY - 96;
+      editor->sweepWidgets[1].originX = editor->playerWidgets[PLAYER_CURSOR].originX - 128;
+      editor->sweepWidgets[1].originY = editor->playerWidgets[PLAYER_CURSOR].originY - 96;
     }
   } else {
     editor->sweepWidgets[1].originX = 0;
