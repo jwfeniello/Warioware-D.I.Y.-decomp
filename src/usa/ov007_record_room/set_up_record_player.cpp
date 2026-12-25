@@ -120,13 +120,13 @@ extern "C" void SetUpRecordPlayer(RecordPlayer *player) {
   InitializeScenePromptControls(player);
   ResetScreenSettings(gScreens);
   SCREEN_WORD(SCREEN_SUB, 0x08) = 0;
-  gScreens[SCREEN_SUB].unknown60 = 1;
+  gScreens[SCREEN_SUB].bg3CharBase = 1;
   SCREEN_WORD(SCREEN_SUB, 0x24) = 0;
   gScreens[SCREEN_SUB].bg1CharBase = 4;
   SCREEN_WORD(SCREEN_SUB, 0x68) = 1;
-  gScreens[SCREEN_MAIN].unknown64 = 1;
+  gScreens[SCREEN_MAIN].bgPriority[0] = 1;
   SCREEN_WORD(SCREEN_SUB, 0x4c) = 0;
-  gScreens[SCREEN_MAIN].unknown60 = 1;
+  gScreens[SCREEN_MAIN].bg3CharBase = 1;
   SCREEN_WORD(SCREEN_MAIN, 0x70) = 3;
   gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_BG3 | SCREEN_LAYER_OBJ;
   gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ;

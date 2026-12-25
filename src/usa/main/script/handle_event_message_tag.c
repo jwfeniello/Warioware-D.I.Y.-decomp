@@ -10,7 +10,7 @@ void ShowEventPicture();
 /* MenuMessageCommand.kind once the tag has been handled. */
 #define MESSAGE_TAG_DONE 24
 /* Argument i (1-3) of a tag; argument 0 is `value`. */
-#define TAG_ARGUMENT(command, i) (((unsigned int *)(command)->data)[(i) - 1])
+#define TAG_ARGUMENT(command, i) ((command)->arguments[(i) - 1])
 
 /* EVENT_CB_MESSAGE_TAG: the speech moves the stage. Called by the tutorial
  * balloon for the message tags

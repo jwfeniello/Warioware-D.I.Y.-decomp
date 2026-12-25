@@ -63,11 +63,11 @@ struct SceneClass : SceneBytes, SceneControlBase {};
 extern "C" void InitializeScenePromptControls(SceneBase *scene) {
   DestroySceneWidgetResources(scene);
   SetRomDirectory(target_020c1a88);
-  int mainBusy = gScreens[SCREEN_MAIN].busy;
-  int subBusy = gScreens[SCREEN_SUB].busy;
+  int mainBrightness = gScreens[SCREEN_MAIN].brightness;
+  int subBrightness = gScreens[SCREEN_SUB].brightness;
   ResetScreenSettings(gScreens);
-  gScreens[SCREEN_MAIN].busy = mainBusy;
-  gScreens[SCREEN_SUB].busy = subBusy;
+  gScreens[SCREEN_MAIN].brightness = mainBrightness;
+  gScreens[SCREEN_SUB].brightness = subBrightness;
   ApplyDisplaySettings(gScreens);
   LoadObjCharFile(GRAPHICS_MAIN_ENGINE, target_020c1a94, 0, 1);
   LoadObjCharFile(GRAPHICS_SUB_ENGINE, target_020c1a94, 0, 1);

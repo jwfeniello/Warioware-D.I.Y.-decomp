@@ -203,7 +203,7 @@ extern "C" void SetUpObjectMenuScene(GraphicsObjectMenu *menu) {
   SCREEN_WORD(SCREEN_SUB, 0x68) = 1;
   SCREEN_WORD(SCREEN_SUB, 0x24) = 1;
   gScreens[SCREEN_SUB].bg1CharBase = 4;
-  gScreens[SCREEN_SUB].unknown60 = 5;
+  gScreens[SCREEN_SUB].bg3CharBase = 5;
   if (gEditLock == 1)
     gScreens[SCREEN_SUB].layers &= ~2;
   ApplyDisplaySettings(gScreens);

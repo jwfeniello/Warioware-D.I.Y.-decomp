@@ -81,9 +81,9 @@ extern "C" void SetUpStudioScene(DiyStudio *studio)
     ResetScreenSettings(gScreens);
     gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ;
     gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2 | SCREEN_LAYER_OBJ;
-    gScreens[SCREEN_SUB].unknown48 = 3;
-    gScreens[SCREEN_SUB].unknown64 = 2;
-    gScreens[SCREEN_SUB].unknown6C = 0;
+    gScreens[SCREEN_SUB].bg2CharBase = 3;
+    gScreens[SCREEN_SUB].bgPriority[0] = 2;
+    gScreens[SCREEN_SUB].bgPriority[2] = 0;
     ApplyDisplaySettings(gScreens);
     SetRomDirectory(target_021dffe8);
 

@@ -78,8 +78,10 @@
 #define SHIP_MSG_SHIPPED 0x90000
 #define SHIP_MSG_SHIPPED_JOB 0x90003   /* "... from Job No. [arg 6]." */
 #define SHIP_MSG_DESCRIPTION 0x90004   /* "Write a brief description." */
+#define SHIP_MSG_LOGO 0x90005          /* + gShipKind: "Select the color and style of the logo." */
 #define SHIP_MSG_IMPORT_SETTING 0x90008 /* "Select an Import Setting." */
 /* + kind: "Lock this game and prevent other people from importing it." */
+#define SHIP_MSG_PACKAGE 0x90009       /* + gShipKind: "Select the cartridge shape and color." */
 #define SHIP_MSG_LOCK 0x1C0000
 #define SHIP_MSG_LOCK_LESSON 0x1C0003  /* "... prevent anyone but Wario ..." */
 #define SHIP_MSG_UNLOCKED 0x1C0006     /* "Other people can freely import this ..." */
@@ -524,8 +526,10 @@ enum ShipCallback {
     SHIP_CB_FADE_IN_DONE = 11,     /* 021e27dc ResetWidgetMotion_021e27dc */
     SHIP_CB_OPEN_PAGE_NEXT = 13,   /* 021e2688 */
     SHIP_CB_BACK_TO_LOGO = 14,     /* 021e0ed0 OpenRecordSelectionAndHideControls */
+    SHIP_CB_COLOR_PRESS = 15,      /* 021e1020 PressShipColor */
     SHIP_CB_BACK_TO_PACKAGE = 16,  /* 021e0ed0 */
     SHIP_CB_RETURN_TO_EDITOR = 41, /* 021e2834 SetWidgetSpriteAnimation */
+    SHIP_CB_LOGO_COLOR_PRESS = 22, /* 021e10a0 PressShipLogoColor */
     SHIP_CB_FINALE_SCROLL = 23,    /* 021e1868 UpdateWidgetAbsoluteYAnimation */
     SHIP_CB_FINALE_LIFT_DONE = 25, /* 021e1b58 StartSceneWidgetPulse */
     SHIP_CB_NEXT_TO_LOGO = 26,     /* 021e0f70 UpdateSceneWidgetVisibility */

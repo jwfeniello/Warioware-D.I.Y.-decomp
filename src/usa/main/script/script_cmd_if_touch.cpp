@@ -2,7 +2,7 @@
 extern "C" {
 int WasTouchPressed(TouchInput *);          /* it went down this frame */
 int WasTouchReleased(TouchInput *); /* it was lifted this frame */
-TouchPoint *GetTouchPosition(TouchInput *);
+TouchSample *GetTouchPosition(TouchInput *);
 }
 
 /* SCRIPT_OP_IF_TOUCH: jumps to a label when the pen is down, or up, as asked.

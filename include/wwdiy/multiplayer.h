@@ -138,14 +138,15 @@ MP_CHECK(sizeof(MpSRHandle) == 0x28);
 typedef struct MpSendHandle {
     MpSRHandle base;
     unsigned port;                 /* 0x28 MP_PORT_... or a user port 0-12 */
-    unsigned aid;                  /* 0x2C */
-    /* 0x30 1 after construction; BuildSimpleSendPacket asserts it is at
-     * least 1 (unknown) */
-    unsigned field30;
+    unsigned aid;                  /* 0x2C the lowest goes first (SelectMpSender) */
+    /* 0x30 how many rounds the sender waits between two packets when
+     * others want to send too: 1 after construction; BuildSimpleSendPacket
+     * asserts it is at least 1 (SelectMpSender) */
+    unsigned interval;
     /* 0x34 AIDs to send to: 0xFFFF after construction, 255 for the
      * managers' record senders */
     unsigned destMask;
-    unsigned char pad38[4];
+    unsigned waited;               /* 0x38 how many of them have passed */
     /* 0x3C AIDs that confirmed the current window with an MP_RECORD_9 once
      * nothing was left to send; when it covers every AID still served,
      * AckMpSendWindow (0x0201c868) sets finished */
@@ -176,7 +177,7 @@ MP_FIELD(MpSimpleSendHandle, data, 0x44);
 typedef struct MpRecvHandle {
     MpSRHandle base;
     unsigned port;                 /* 0x28 */
-    unsigned aid;                  /* 0x2C */
+    unsigned aid;                  /* 0x2C the lowest goes first (SelectMpSender) */
     /* 0x30 tag of the transfer, set by SetMpRecvTag (not while
      * ACTIVE); QueueOpenChannelRecord announces it to the peer */
     unsigned tag;

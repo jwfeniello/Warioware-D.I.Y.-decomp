@@ -7,9 +7,9 @@ void QueueCanvasToVram(CanvasSurface *, int, int), FillTilemapRange(BgLayer *, i
     CopyTilemapCellRange(BgLayer *, int, void *, int, int), StartPlayIntro(MicrogamePlay *);
 }
 
-/* How the set intro sets up the screens: ScreenSettings.unknown14 and
+/* How the set intro sets up the screens: BG0 with a map of 256 x 512 pixels and
  * the visible layers (BG0 and OBJ). */
-#define SET_INTRO_SCREEN_MODE 2
+#define SET_INTRO_MAP_SIZE 2
 #define SET_INTRO_LAYERS (SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ)
 
 /* Starts the scene's opening (called by the scene's init, 021df314). In
@@ -23,8 +23,8 @@ extern "C" void StartPlayOpening(MicrogamePlay *play) {
     play->time = 0;
     play->previousTime = 0;
     PLAY_SET_CALLBACK(play->stepList.step, PLAY_STEP_SET_INTRO);
-    gScreens[SCREEN_MAIN].unknown14 = SET_INTRO_SCREEN_MODE;
-    gScreens[SCREEN_SUB].unknown14 = SET_INTRO_SCREEN_MODE;
+    gScreens[SCREEN_MAIN].bg0ScreenSize = SET_INTRO_MAP_SIZE;
+    gScreens[SCREEN_SUB].bg0ScreenSize = SET_INTRO_MAP_SIZE;
     gScreens[SCREEN_MAIN].layers = SET_INTRO_LAYERS;
     gScreens[SCREEN_SUB].layers = SET_INTRO_LAYERS;
     {

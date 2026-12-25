@@ -1,7 +1,7 @@
 #include "wwdiy/script_commands.h"
 #include "wwdiy/decls/main_system.h"
 
-/* A pen recording of the tutorials (a .TP file of TouchPoints). */
+/* A pen recording of the tutorials (a .TP file of touch samples). */
 struct TouchRecording {
   const char *file;
   unsigned samplesPerFrame;

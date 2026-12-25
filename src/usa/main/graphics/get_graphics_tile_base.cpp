@@ -21,9 +21,9 @@ extern "C" u8 *GetGraphicsTileBase(unsigned target) {
       case 1:
         return (u8 *)(VRAM_MAIN_BG + offset + CHAR_BASE(SCREEN_MAIN, bg1CharBase));
       case 2:
-        return (u8 *)(VRAM_MAIN_BG + offset + CHAR_BASE(SCREEN_MAIN, unknown48));
+        return (u8 *)(VRAM_MAIN_BG + offset + CHAR_BASE(SCREEN_MAIN, bg2CharBase));
       case 3:
-        return (u8 *)(VRAM_MAIN_BG + offset + CHAR_BASE(SCREEN_MAIN, unknown60));
+        return (u8 *)(VRAM_MAIN_BG + offset + CHAR_BASE(SCREEN_MAIN, bg3CharBase));
       }
       break;
     }
@@ -40,9 +40,9 @@ extern "C" u8 *GetGraphicsTileBase(unsigned target) {
       case 1:
         return (u8 *)(VRAM_SUB_BG + CHAR_BASE(SCREEN_SUB, bg1CharBase));
       case 2:
-        return (u8 *)(VRAM_SUB_BG + CHAR_BASE(SCREEN_SUB, unknown48));
+        return (u8 *)(VRAM_SUB_BG + CHAR_BASE(SCREEN_SUB, bg2CharBase));
       case 3:
-        return (u8 *)(VRAM_SUB_BG + CHAR_BASE(SCREEN_SUB, unknown60));
+        return (u8 *)(VRAM_SUB_BG + CHAR_BASE(SCREEN_SUB, bg3CharBase));
       }
       break;
     }

@@ -43,7 +43,7 @@ int OpenEditorObjectChoice(u8 *, int);
 int OpenEditorArtChoice(u8 *, int);
 int ShowSlidingEditorControl_02203498(u8 *, u8 *, int, int);
 int ShowEditorModeButtons(u8 *);
-int SetEditorBgMode2(u8 *);
+int SetEditorTallMaps(u8 *);
 int IsFirstEmptyConditionItem(u8 *, int);
 int IsFirstEmptyActionItem(u8 *, int);
 int IsNewRuleLocked(u8 *);
@@ -199,7 +199,7 @@ extern "C" void OpenEditorModePanel(u8 *editor, u8 *panel) {
         ClampRuleValue(ReadRuleBits(startRule + START_ACTION, 0x1C, 8), 0, 4);
     ED->startX = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x11, 0xA);
     ED->startY = ReadSignedRuleBits(startRule + START_POSITION_ACTION, 0x1B, 0xA);
-    SetEditorBgMode2(editor);
+    SetEditorTallMaps(editor);
     SetControlVisibility(AT(ruleButtons[6]), 1);
     PlaceDisplayObjectAt(
         AT(ruleButtons[6]),

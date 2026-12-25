@@ -127,7 +127,7 @@ found (`MENU_SCENE_STEP_CLOSE_SINGLE_ALT`).
 
 - `SetPromptLayout` (`0x02038880`) sets every layout field `0x130`-`0x198`
   of the scene base in one call.
-- `SizePromptToText(scene, tiles, message, textFirstTile, unknown198,
+- `SizePromptToText(scene, tiles, message, textFirstTile, darkenBehindPrompt,
   openSound, closeSound, extraHeight)` (`0x020388FC`) computes the window
   from the message's text size and calls `SetPromptLayout`. The screens call
   it as `SizePromptToText(scene, frame, message, 512 / 640 / 768, 1, 11, 12,

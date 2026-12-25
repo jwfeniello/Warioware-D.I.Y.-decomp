@@ -12,8 +12,8 @@ void CopyWholeTilemap(BgLayer *, int, BgLayer *), ShipCreation(ShipScreen *);
  * SHIP_CB_FINALE_START, and ships the creation (saving starts; saveDone is
  * set when it ends). */
 extern "C" void StartShippingAnimation(ShipScreen *ship) {
-  gScreens[SCREEN_SUB].unknown64 = 1;
-  *(int *)((u8 *)&gScreens[SCREEN_MAIN] + 0x114) = 0;
+  gScreens[SCREEN_SUB].bgPriority[0] = 1;
+  gScreens[SCREEN_MAIN].windowEnable = 0;
   CopyWholeTilemap(&gSubBg0, 0, &ship->tilemaps[SHIP_TILEMAP_TCT0]);
   CopyWholeTilemap(gBgLayers, 0, &ship->tilemaps[SHIP_TILEMAP_TCB0]);
   SetControlVisibility(&ship->finaleList, 1);

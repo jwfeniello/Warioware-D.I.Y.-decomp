@@ -198,5 +198,13 @@ int target_0209fa44(MpWmCallback callback);         /* WM_EndMP */
 
 #ifdef __cplusplus
 }
+
+/* The original has an object with a destructor in each block that runs with
+ * interrupts disabled, probably a scoped lock. Only its unused stack slot is
+ * left, so what its members did is a guess. */
+struct InterruptLock {
+    unsigned long mode;
+    ~InterruptLock() {}
+};
 #endif
 #endif

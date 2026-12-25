@@ -26,8 +26,8 @@ extern "C" void StepPlayResult(MicrogamePlayScene *scene) {
     scene->updateResult(time);
     return;
   }
-  gScreens[SCREEN_MAIN].unknown64 = 0;
-  gScreens[SCREEN_SUB].unknown64 = 0;
+  gScreens[SCREEN_MAIN].bgPriority[0] = 0;
+  gScreens[SCREEN_SUB].bgPriority[0] = 0;
   QueueCanvasToVram(&play->surfaces[2], GRAPHICS_MAIN_ENGINE | GRAPHICS_SUB_ENGINE | GRAPHICS_BG, 0);
   CopyTilemapCellRange(gBgLayers, 0, play->bgResources[2], 0x780, 0x600);
   CopyTilemapCellRange(&gSubBg0, 0, play->bgResources[2], 0x180, 0x600);

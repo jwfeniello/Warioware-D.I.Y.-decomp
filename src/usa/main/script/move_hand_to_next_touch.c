@@ -5,7 +5,6 @@ TouchSample *GetTouchPosition(TouchInput *touch);
 void MoveDisplayObjectTo(MenuSprite *object, short x, short y, unsigned short frames, unsigned char curve);
 
 #define SUB_SCREEN_Y 192               /* the touch screen starts at y 192 for the hand */
-#define PEN_DOWN(sample) (*(unsigned short *)(sample)->rest)
 /* Word 0xF4 of the hand, cleared while it moves (EventProc.control120). */
 #define HAND_WORD_F4(hand) (*(int *)((unsigned char *)(hand) + 0xF4))
 
@@ -22,7 +21,7 @@ void MoveHandToNextTouch(EventProc *proc)
     sample = GetTouchPosition(&gTouchInput);
     frames = 1;
     while (sample != 0) {
-      if (PEN_DOWN(sample) != 0) {
+      if (sample->down != 0) {
         HAND_WORD_F4(proc->control120) = 0;
         MoveDisplayObjectTo(proc->control120, sample->x, sample->y + SUB_SCREEN_Y, frames, 1);
         return;

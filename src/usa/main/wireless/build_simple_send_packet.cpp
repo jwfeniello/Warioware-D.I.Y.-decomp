@@ -29,7 +29,7 @@ extern "C" int BuildSimpleSendPacket(MpSimpleSendHandle *sender, u8 *packet, U c
   U offset = GetSimpleSendOffset(sender, GetMpHandlePacketNumber(sender));
   U amount = clampAvailable(base->size - offset, U(base->packetSize));
   amount = smaller(capacity, amount);
-  if (sender->send.field30 < 1)
+  if (sender->send.interval < 1)
     MpAssertFailed(696);
   MI_CpuCopy8(sender->data + offset, packet, amount);
   ++base->packetIndex;

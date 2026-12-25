@@ -57,16 +57,16 @@ TouchInput *ConstructTouchInput(TouchInput *input) {
     int i;
 
     input->newest = -1;
-    CopyTouchSample(input->pad808, &gEmptyTouchSample);
+    CopyTouchSample(&input->latest, &gEmptyTouchSample);
     i = 0;
     do {
         CopyTouchSample(&input->history[i], &gEmptyTouchSample);
         i += 1;
     } while (i < TOUCH_HISTORY);
-    input->pad808[8] = 0;
-    input->pad808[9] = 0;
-    input->pad808[10] = 0;
-    input->pad808[11] = 0;
+    input->pressed = 0;
+    input->released = 0;
+    input->paused = 0;
+    input->sampling = 0;
     input->playing = 0;
     input->untouchedFrames = 0;
     input->playback = 0;

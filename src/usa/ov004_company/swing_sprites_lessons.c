@@ -188,10 +188,6 @@ void PressGameLesson3(CompanyScene *scene, CompanySprite *button)
 
 /* ---- Other ---------------------------------------------------------------- */
 
-/* The sample of this frame, or of the recording while one is played;
- * wwdiy/system.h does not name the field yet (TouchInput + 0x808). */
-#define TOUCH_CURRENT(input) ((TouchSample *)(input)->pad808)
-
 /* The y of the touch now: the list's scroll handle follows it. */
 int GetCurrentTouchY(TouchInput *input)
 {
@@ -200,7 +196,7 @@ int GetCurrentTouchY(TouchInput *input)
     if (input->playing == 1)
         sample = GetTouchHistoryEntry(input, 0);
     else
-        sample = TOUCH_CURRENT(input);
+        sample = &input->latest;
     return sample->y;
 }
 

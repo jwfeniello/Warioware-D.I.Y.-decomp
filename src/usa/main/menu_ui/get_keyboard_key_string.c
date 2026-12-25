@@ -1,4 +1,4 @@
-﻿/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
+/* WarioWare D.I.Y., ARM946E-S. Types reflect observed access widths. */
 #include "wwdiy/menu_ui.h"
 
 /* Messages (bank 0) holding the keys of each page, one character per key;

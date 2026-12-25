@@ -3,11 +3,12 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/scene.h"
 #include "wwdiy/decls/main_graphics.h"
 
 /* Background layer settings; +0xB4 is the main-screen scroll x. */
-extern int gScreens;
-#define MAIN_SCROLL_X (*(s32 *)((u8 *)&gScreens + 0xb4))
+extern ScreenSettings gScreens[2];
+#define MAIN_SCROLL_X (gScreens[SCREEN_MAIN].bgScroll[0][0])
 /* The editor's member callbacks (8 bytes each). */
 extern EditorCallback gMicrogameEditorCallbacks[];
 /* A callback taken from the table is made a member of the scene control

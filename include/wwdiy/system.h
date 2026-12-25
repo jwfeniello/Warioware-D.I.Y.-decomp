@@ -387,17 +387,22 @@ SYSTEM_FIELD(BackupDevice, mutex, 0x10D4);
  * The touch history (data_020c97d8, updated once a frame by
  * UpdateTouchSamples): a ring of the last 256 samples, or a recorded
  * sequence played back in its place (StartTouchPlayback). */
-typedef struct TouchSample {
+typedef struct TouchSample {       /* the SDK's TPData */
     unsigned short x;
     unsigned short y;
-    unsigned char rest[4];
+    unsigned short down;           /* 0x4 the pen touches */
+    unsigned short invalid;        /* 0x6 bits 0 and 1: x and y are not measured; 3 while the pen is up */
 } TouchSample;
 #define TOUCH_HISTORY 256
 typedef struct TouchInput {
     int newest;                    /* 0x000 the ring index of the newest sample */
     int newSamples;                /* 0x004 samples added this frame */
     TouchSample history[TOUCH_HISTORY]; /* 0x008 */
-    unsigned char pad808[0x814 - 0x808];
+    TouchSample latest;            /* 0x808 the newest sample, filtered */
+    unsigned char pressed;         /* 0x810 the pen went down this frame */
+    unsigned char released;        /* 0x811 the pen went up this frame */
+    unsigned char paused;          /* 0x812 while set UpdateTouchSamples does nothing */
+    unsigned char sampling;        /* 0x813 the touch panel is being sampled */
     int playing;                   /* 0x814 1 while a recorded sequence plays */
     int untouchedFrames;           /* 0x818 frames since the last touch */
     TouchSample *playback;         /* 0x81C the recorded samples */
@@ -406,6 +411,8 @@ typedef struct TouchInput {
     int samplesPerFrame;              /* 0x828 recorded samples played per frame */
 } TouchInput;
 SYSTEM_FIELD(TouchInput, history, 0x008);
+SYSTEM_FIELD(TouchInput, latest, 0x808);
+SYSTEM_FIELD(TouchInput, paused, 0x812);
 SYSTEM_FIELD(TouchInput, playing, 0x814);
 SYSTEM_FIELD(TouchInput, playback, 0x81C);
 SYSTEM_FIELD(TouchInput, samplesPerFrame, 0x828);

@@ -96,7 +96,7 @@ extern "C" void * ConstructSceneBase(SceneBase *scene, SceneVtables *vtables)
   CLEAR_CALLBACK(scene->confirmOther);
   scene->closeSound = 12;
   scene->openSound = 11;
-  scene->unknown198 = 1;
+  scene->darkenBehindPrompt = 1;
   scene->paletteCycleTime = 0;
   scene->unknown2338 = 0;
   scene->barMessage = 0;

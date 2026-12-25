@@ -32,14 +32,14 @@ extern "C" void UpdateDisplayFade(DisplayFade *fade, int delta) {
     ClampInt_0201217c(&level, 0, DISPLAY_BRIGHTNESS_MAX);
   switch (fade->screens & DISPLAY_FADE_BOTH) {
   case DISPLAY_FADE_MAIN:
-    gScreens[SCREEN_MAIN].busy = level;
+    gScreens[SCREEN_MAIN].brightness = level;
     break;
   case DISPLAY_FADE_SUB:
-    gScreens[SCREEN_SUB].busy = level;
+    gScreens[SCREEN_SUB].brightness = level;
     break;
   case DISPLAY_FADE_BOTH:
-    gScreens[SCREEN_MAIN].busy = level;
-    gScreens[SCREEN_SUB].busy = level;
+    gScreens[SCREEN_MAIN].brightness = level;
+    gScreens[SCREEN_SUB].brightness = level;
     break;
   }
   if (fade->object.timer < ((fade->duration + fade->hold) << 12))

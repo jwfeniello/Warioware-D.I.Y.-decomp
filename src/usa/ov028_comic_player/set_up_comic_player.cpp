@@ -129,18 +129,18 @@ extern "C" void SetUpComicPlayer(ComicPlayer *scene) {
   ResetScreenSettings(gScreens);
   SCREEN_WORD(SCREEN_SUB, 0x08) = 0;
   gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG2 | SCREEN_LAYER_OBJ;
-  gScreens[SCREEN_MAIN].unknown6C = 1;
-  gScreens[SCREEN_SUB].unknown48 = 3;
-  gScreens[SCREEN_SUB].unknown60 = 5;
+  gScreens[SCREEN_MAIN].bgPriority[2] = 1;
+  gScreens[SCREEN_SUB].bg2CharBase = 3;
+  gScreens[SCREEN_SUB].bg3CharBase = 5;
   SCREEN_WORD(SCREEN_SUB, 0x34) = 2;
   SCREEN_WORD(SCREEN_MAIN, 0x04) = 0;
   gScreens[SCREEN_MAIN].layers =
       SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2 | SCREEN_LAYER_BG3 | SCREEN_LAYER_OBJ;
-  gScreens[SCREEN_MAIN].unknown64 = 3;
-  gScreens[SCREEN_MAIN].unknown6C = 0;
+  gScreens[SCREEN_MAIN].bgPriority[0] = 3;
+  gScreens[SCREEN_MAIN].bgPriority[2] = 0;
   SCREEN_WORD(SCREEN_MAIN, 0x70) = 2;
-  gScreens[SCREEN_MAIN].unknown48 = 3;
-  gScreens[SCREEN_MAIN].unknown60 = 5;
+  gScreens[SCREEN_MAIN].bg2CharBase = 3;
+  gScreens[SCREEN_MAIN].bg3CharBase = 5;
   SCREEN_WORD(SCREEN_MAIN, 0x34) = 2;
   ApplyDisplaySettings(gScreens);
 

@@ -15,7 +15,7 @@ void SetupHelpTextLayer(SceneHelpText *help, int target, int firstTile, const vo
 void ScrollHelpText(SceneHelpText *help, int steps);
 void SetPromptLayout(SceneBase *scene, int x, int y, int width, int height, int textX, int textY,
                      int textWidth, int textHeight, void *tiles, int text, int textFirstTile,
-                     int textTop, int unknown198, int textBackground, int openSound, int closeSound);
+                     int textTop, int darkenBehindPrompt, int textBackground, int openSound, int closeSound);
 void ShowMessageBarText(SceneBase *scene, const char *text);
 void ShowTimedBarText(SceneBase *scene, const char *text, int hold);
 void DrawKeyboardText(Keyboard *keyboard, const void *font);

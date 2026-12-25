@@ -7,8 +7,8 @@ void SetMotionReverse();
 void ShowButtonStateAndPlaySound();
 void SlideEditorControl_022030bc();
 void PositionEditorPanel_02204278();
-void SetEditorBgMode1();
-void SetEditorBgMode2();
+void SetEditorWideMaps();
+void SetEditorTallMaps();
 extern EditorCallback gNoCallback;   /* the empty callback */
 extern u8 gSaveManagerHigh[];
 s32 CountActiveMicrogameObjects();
@@ -35,11 +35,11 @@ void PressEditorListBackButton(MicrogameEditor *editor, EditorControl *button) {
     state = editor->state.current;
     switch (state) {
     case EDITOR_OBJECT_RULE:
-        SetEditorBgMode2(editor);
+        SetEditorTallMaps(editor);
         SlideEditorControl_022030bc(editor, &editor->rulePanel, 0);
         break;
     case EDITOR_WIN_GROUP:
-        SetEditorBgMode1(editor);
+        SetEditorWideMaps(editor);
         SlideEditorControl_022030bc(editor, &editor->rulePanel, 1);
         break;
     }

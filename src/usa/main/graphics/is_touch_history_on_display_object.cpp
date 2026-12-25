@@ -4,14 +4,11 @@ extern "C" {
 TouchSample *GetTouchHistoryEntry(TouchInput *, int);
 }
 
-/* Byte 4 of a touch sample: nonzero while the pen is down. */
-#define TOUCH_DOWN(sample) (*(unsigned short *)(sample)->rest)
-
 /* CDisplayObject's slot 12: as TOUCHED for the touch history entry
  * `index` instead of the newest sample: whether the pen was down there
  * and CONTAINS that position. */
 extern "C" int IsTouchHistoryOnDisplayObject(DisplayObject *object, int index) {
-  if (!(TOUCH_DOWN(GetTouchHistoryEntry(&gTouchInput, index)) != 0 ? 1 : 0))
+  if (!(GetTouchHistoryEntry(&gTouchInput, index)->down != 0 ? 1 : 0))
     return 0;
   short y = object->screenY;
   y = GetTouchHistoryEntry(&gTouchInput, index)->y - y;

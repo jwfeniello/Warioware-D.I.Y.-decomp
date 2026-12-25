@@ -32,32 +32,48 @@
 /* gScreens: the settings of the two screens, [0] main and [1] sub
  * engine, 0x128 bytes each. */
 typedef struct ScreenSettings {
-    unsigned char pad0[0xC];
-    int busy;                      /* 0x0C probably a fade in progress: the intro steps
-                                    *      ignore skip input while it is set */
+    unsigned char pad0[4];
+    /* 0x04 the brightness (0 to -8, the BLDY of `blend` mode 2) of the
+     * screen BEFORE this one: the last field of a screen's settings lies in
+     * the next record, see `blend`. */
+    int previousBrightness;
+    /* 0x08 of the sub screen: its BG mode; of the main screen: whether BG0 is
+     * 2D or 3D (DisplaySettings in wwdiy/system.h). */
+    int subBgMode;
+    int brightness;                /* 0x0C master brightness, -16 to 16: not 0 while the
+                                    *      screen fades (the intros can't be skipped then) */
     /* 0x10 the visible layers, as DISPCNT bits 8-12 (1 BG0, 4 BG2, 8 BG3,
      * 0x10 OBJ): 0x1D in play, 0x10 while paused, 0x11 in the set intro. */
     int layers;
-    int unknown14;                 /* 0x14 2 in the set intro, 0 after it */
-    unsigned char pad18[0x20 - 0x18];
-    /* 0x20 and 0x30 the character base blocks (16 KB) of BG0 and BG1;
-     * unknown48 and unknown60 are those of BG2 and BG3
-     * (GetGraphicsTileBase). */
-    int bg0CharBase;
-    unsigned char pad24[0x30 - 0x24];
+    /* 0x14 The BGs, as ApplyDisplaySettings passes them to the NitroSDK's
+     * G2_SetBG...Control: the size (of BG2 and BG3 one for each kind, the BG
+     * mode picks which is used), 16 or 256 colours, and the blocks of video
+     * memory with the map (2 KB) and the tiles (16 KB; GetGraphicsTileBase). */
+    int bg0ScreenSize;
+    int bg0ColorMode;
+    int bg0ScreenBase;
+    int bg0CharBase;               /* 0x20 */
+    int bg1ScreenSize;
+    int bg1ColorMode;
+    int bg1ScreenBase;
     int bg1CharBase;               /* 0x30 */
-    unsigned char pad34[0x48 - 0x34];
-    int unknown48;                 /* 0x48 4 in play; BG2's character base */
-    unsigned char pad4C[0x60 - 0x4C];
-    int unknown60;                 /* 0x60 6 in play; BG3's character base */
-    /* 0x64 and 0x6C: probably BG priorities. 0 in play and after the
-     * result; the shop sets 3 and 0 or 2, and the staff roll (ov011) swaps
-     * 2 and 3 between them as its layers swap. Which BG each one is has
-     * not been confirmed. */
-    int unknown64;
-    unsigned char pad68[0x6C - 0x68];
-    int unknown6C;                 /* 0x6C see unknown64 */
-    unsigned char pad70[0xB4 - 0x70];
+    int bg2TextSize;
+    int bg2AffineSize;
+    int bg2ExtendedSize;
+    int bg2ColorMode;
+    int bg2ScreenBase;
+    int bg2CharBase;               /* 0x48 4 in play */
+    int bg3TextSize;
+    int bg3AffineSize;
+    int bg3BitmapSize;
+    int bg3ColorMode;
+    int bg3ScreenBase;
+    int bg3CharBase;               /* 0x60 6 in play */
+    /* 0x64 the priorities of BG0-BG3 (0 in front; ApplyDisplaySettings writes
+     * them to the BG control registers). The staff roll swaps 2 and 3 between
+     * BG0 and BG2 as its layers swap. */
+    int bgPriority[4];
+    unsigned char bgAffine[2][0x20]; /* 0x74 BG2 and BG3: DisplayAffine in wwdiy/system.h */
     int bgScroll[4][2];            /* 0xB4 x and y of BG0-BG3 */
     /* 0xD4 the display windows' rectangles in pixels: window 0, window 1,
      * each {left, top, right, bottom} (ov016 SetShipPageWindow,
@@ -65,12 +81,13 @@ typedef struct ScreenSettings {
      * ScrollCase). */
     int windows[2][4];
     /* 0xF4 the layers shown inside window 0, as DISPCNT bits like `layers`
-     * (ov016 writes 31). The mask code also writes bytes at 0xF8, 0x100 and
-     * 0x110 (see MenuDisplayWindows). */
+     * (ov016 writes 31). */
     int windowInside;
-    unsigned char padF8[0x10C - 0xF8];
+    unsigned char windowInsideEffect; /* 0xF8 nonzero: the colour effect also works inside window 0 */
+    unsigned char padF9[0x10C - 0xF9]; /* 0xFC and 0x100 the same for window 1 (see MenuDisplayWindows) */
     int windowOutside;             /* 0x10C the layers shown outside the windows (ov016: 15 or 11) */
-    unsigned char pad110[0x114 - 0x110];
+    unsigned char windowOutsideEffect; /* 0x110 nonzero: the colour effect works outside the windows */
+    unsigned char pad111[0x114 - 0x111];
     int windowEnable;              /* 0x114 bit 0 window 0, bit 1 window 1 */
     /* 0x118 probably the colour effect registers (BLDCNT, BLDALPHA): the
      * mode (ov011 writes 1, the mask 2), the two layer masks at 0x11C and
@@ -79,13 +96,13 @@ typedef struct ScreenSettings {
      * probably do not start exactly at gScreens (see MenuDisplayWindows). */
     int blend[4];
 } ScreenSettings;
-SCENE_FIELD(ScreenSettings, busy, 0x0C);
+SCENE_FIELD(ScreenSettings, brightness, 0x0C);
 SCENE_FIELD(ScreenSettings, layers, 0x10);
 SCENE_FIELD(ScreenSettings, bg0CharBase, 0x20);
 SCENE_FIELD(ScreenSettings, bg1CharBase, 0x30);
-SCENE_FIELD(ScreenSettings, unknown48, 0x48);
-SCENE_FIELD(ScreenSettings, unknown64, 0x64);
-SCENE_FIELD(ScreenSettings, unknown6C, 0x6C);
+SCENE_FIELD(ScreenSettings, bg2CharBase, 0x48);
+SCENE_FIELD(ScreenSettings, bg3CharBase, 0x60);
+SCENE_FIELD(ScreenSettings, bgPriority, 0x64);
 SCENE_FIELD(ScreenSettings, bgScroll, 0xB4);
 SCENE_FIELD(ScreenSettings, windows, 0xD4);
 SCENE_FIELD(ScreenSettings, windowInside, 0xF4);
@@ -525,7 +542,9 @@ typedef struct SceneBase {
     int textBackground;            /* 0x0190 the colour the text area is cleared to */
     short openSound;               /* 0x0194 played when a window opens; 11 */
     short closeSound;              /* 0x0196 played when a button is chosen; 12 */
-    unsigned char unknown198;      /* 0x0198 1 at construction */
+    /* 0x0198 nonzero (at construction): a prompt window darkens the main
+     * screen around it (SetCircleWindow). */
+    unsigned char darkenBehindPrompt;
     unsigned char pad199[3];
     /* 0x019C the prompt window's list: its `step` runs the opening and
      * closing (timer counts the frames), and the buttons are attached to it. */
@@ -601,7 +620,7 @@ SCENE_FIELD(SceneBase, confirmFirst, 0x0180);
 SCENE_FIELD(SceneBase, confirmOther, 0x0188);
 SCENE_FIELD(SceneBase, textBackground, 0x0190);
 SCENE_FIELD(SceneBase, openSound, 0x0194);
-SCENE_FIELD(SceneBase, unknown198, 0x0198);
+SCENE_FIELD(SceneBase, darkenBehindPrompt, 0x0198);
 SCENE_FIELD(SceneBase, promptList, 0x019C);
 SCENE_FIELD(SceneBase, promptList.timer, 0x01A8);
 SCENE_FIELD(SceneBase, promptList.step, 0x01F8);

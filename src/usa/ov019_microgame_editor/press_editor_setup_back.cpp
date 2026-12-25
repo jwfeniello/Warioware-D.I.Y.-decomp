@@ -15,7 +15,7 @@ void ShowButtonStateAndPlaySound(MicrogameEditor *, u32 button, int, int, int);
 void RemoveEditorDrawnArea(MicrogameEditor *);
 void RefreshEditorObjectToolbar(MicrogameEditor *, int, int, int);
 void SetMotionReverse(void *control, int active), StartMotionDelay(void *control, int animation);
-void SetEditorBlendMode2(MicrogameEditor *);
+void SetEditorTallMapsShifted(MicrogameEditor *);
 EditorPanel *GetEditorModePanel(MicrogameEditor *);
 void SlideEditorControl_02203174(MicrogameEditor *, EditorPanel *, int);
 void SlideEditorControl_022030bc(MicrogameEditor *, EditorPanel *, int);
@@ -76,7 +76,7 @@ extern "C" void PressEditorSetupBack(MicrogameEditor *editor, u32 button) {
     case EDITOR_RULE_ITEM:
     case EDITOR_WIN_CONDITION: {
         editor->control.flags |= CONTROL_BUSY;
-        SetEditorBlendMode2(editor);
+        SetEditorTallMapsShifted(editor);
         EditorPanel *panel = GetEditorModePanel(editor);
         if (panel != 0)
             SlideEditorControl_02203174(editor, panel, 0);

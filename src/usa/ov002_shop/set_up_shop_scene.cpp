@@ -199,35 +199,35 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
      * by byte offset from gScreens[0] (0x128 and up: the sub screen). */
     ResetScreenSettings(gScreens);
     gScreens[SCREEN_SUB].layers = 0x15;
-    gScreens[SCREEN_SUB].unknown6C = 0;
+    gScreens[SCREEN_SUB].bgPriority[2] = 0;
     SHOP_SCREEN_WORD(0x190) = 1;
     SHOP_SCREEN_WORD(0x198) = 2;
-    gScreens[SCREEN_SUB].unknown64 = 3;
-    gScreens[SCREEN_SUB].unknown14 = 0;
+    gScreens[SCREEN_SUB].bgPriority[0] = 3;
+    gScreens[SCREEN_SUB].bg0ScreenSize = 0;
     SHOP_SCREEN_WORD(0x14c) = 1;
     SHOP_SCREEN_WORD(0x15c) = 0;
     SHOP_SCREEN_WORD(0x174) = 0;
     SHOP_SCREEN_WORD(0x148) = 1;
     SHOP_SCREEN_WORD(0x158) = 5;
-    gScreens[SCREEN_SUB].unknown48 = 3;
-    gScreens[SCREEN_SUB].unknown60 = 7;
+    gScreens[SCREEN_SUB].bg2CharBase = 3;
+    gScreens[SCREEN_SUB].bg3CharBase = 7;
     SHOP_SCREEN_WORD(0x224) = 0x1f;
     SHOP_SCREEN_WORD(0x234) = 0x1d;
     SHOP_SCREEN_WORD(0x4) = 2;
     gScreens[SCREEN_MAIN].layers = 0x13;
     SHOP_SCREEN_WORD(0x68) = 0;
     SHOP_SCREEN_WORD(0x70) = 1;
-    gScreens[SCREEN_MAIN].unknown6C = 2;
-    gScreens[SCREEN_MAIN].unknown64 = 3;
-    gScreens[SCREEN_MAIN].unknown14 = 0;
+    gScreens[SCREEN_MAIN].bgPriority[2] = 2;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 3;
+    gScreens[SCREEN_MAIN].bg0ScreenSize = 0;
     SHOP_SCREEN_WORD(0x24) = 0;
     SHOP_SCREEN_WORD(0x34) = 2;
     SHOP_SCREEN_WORD(0x38) = 1;
     SHOP_SCREEN_WORD(0x50) = 1;
     SHOP_SCREEN_WORD(0x20) = 1;
     SHOP_SCREEN_WORD(0x30) = 1;
-    gScreens[SCREEN_MAIN].unknown48 = 5;
-    gScreens[SCREEN_MAIN].unknown60 = 3;
+    gScreens[SCREEN_MAIN].bg2CharBase = 5;
+    gScreens[SCREEN_MAIN].bg3CharBase = 3;
     SHOP_SCREEN_WORD(0x114) = 0;
     SHOP_SCREEN_WORD(0xd4) = 0;
     SHOP_SCREEN_WORD(0xdc) = 0;
@@ -526,14 +526,14 @@ extern "C" void SetUpShopScene(ShopScene *scene) {
 
     /* Draws the message bar's text with main layer 4 settings, then puts
      * the old value back. */
-    saved = gScreens[SCREEN_MAIN].unknown60;
-    gScreens[SCREEN_MAIN].unknown60 = 4;
+    saved = gScreens[SCREEN_MAIN].bg3CharBase;
+    gScreens[SCREEN_MAIN].bg3CharBase = 4;
     ApplyDisplaySettings(gScreens);
     SetupHelpTextLayer(scene->base.helpText, 0x17, 1, gFont, 2, 0x15);
     gBgLayers[3].visible = 1;
     scene->base.helpText[0x2334 - 0x22e4] = 1;
     SetHelpTextAndRestart(scene->base.helpText, 0);
-    gScreens[SCREEN_MAIN].unknown60 = saved;
+    gScreens[SCREEN_MAIN].bg3CharBase = saved;
     ApplyDisplaySettings(gScreens);
 
     ((ShopFlagBits *)&scene->flags)->bit5 = 1;

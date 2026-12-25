@@ -11,8 +11,8 @@ extern "C" s32 RuntimeU32Div(s32 a, s32 b);
 extern "C" void StopSoundEffect(void *p, s32 a);
 
 /* Sub BG3's scroll, the street. */
-#define STREET_SCROLL_X (*(s32 *)((u8 *)gScreens + 0x1f4))
-#define STREET_SCROLL_Y (*(s32 *)((u8 *)gScreens + 0x1f8))
+#define STREET_SCROLL_X (gScreens[SCREEN_SUB].bgScroll[3][0])
+#define STREET_SCROLL_Y (gScreens[SCREEN_SUB].bgScroll[3][1])
 #define PIXELS(n) ((n) * CENTER_DELIVERY_PIXEL)
 
 /* A frame of the delivery on the top screen. The street scrolls half a pixel,

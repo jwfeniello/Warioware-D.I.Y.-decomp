@@ -256,11 +256,11 @@ extern "C" void InitNoteEditorScene(NoteEditor *editor) {
   SCREEN_WORD(SCREEN_MAIN, 0x04) = 3;
   gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | 0x02 | SCREEN_LAYER_BG2 | SCREEN_LAYER_OBJ;
   SCREEN_WORD(SCREEN_MAIN, 0x34) = 1;
-  gScreens[SCREEN_MAIN].unknown60 = 5;
+  gScreens[SCREEN_MAIN].bg3CharBase = 5;
   gScreens[SCREEN_SUB].bg1CharBase = 3;
-  gScreens[SCREEN_SUB].unknown48 = 3;
-  gScreens[SCREEN_MAIN].unknown64 = 1;
-  gScreens[SCREEN_MAIN].unknown6C = 3;
+  gScreens[SCREEN_SUB].bg2CharBase = 3;
+  gScreens[SCREEN_MAIN].bgPriority[0] = 1;
+  gScreens[SCREEN_MAIN].bgPriority[2] = 3;
   SCREEN_WORD(SCREEN_MAIN, 0x70) = 0;
   gScreens[SCREEN_SUB].blend[1] = 0xf;
   editor->blendLevel = 0;

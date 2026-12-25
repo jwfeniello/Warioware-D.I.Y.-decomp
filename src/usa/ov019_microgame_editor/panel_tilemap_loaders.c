@@ -37,8 +37,8 @@ void LoadEditorListTilemap_021f7bf8(void) {
     LoadScreenTilemap(&gSubBg0, str_GTCERollT0_NSCR, 0, 0);
     FillTilemapRange(gSubBg3, 0);
     FillTilemapSequence(gSubBg3, 2, 6, 0xA001, 0x1C, 0x12);
-    gScreens[SCREEN_SUB].unknown64 = 2;
-    *(s32 *)((u8 *)&gScreens[SCREEN_SUB] + 0x70) = 3;
+    gScreens[SCREEN_SUB].bgPriority[0] = 2;
+    gScreens[SCREEN_SUB].bgPriority[3] = 3;
     gScreens[SCREEN_SUB].bgScroll[0][0] = 0;
     gScreens[SCREEN_SUB].bgScroll[0][1] = 0;
     gScreens[SCREEN_SUB].bgScroll[3][0] = 0;
@@ -52,8 +52,8 @@ void LoadEditorModePanelTilemapC(void) {
     LoadScreenTilemap(gBgLayers, str_GTCESel3_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);
     FillTilemapSequence(&gMainBg3, 2, 4, 0xB001, 0x1C, 0x14);
-    gScreens[SCREEN_MAIN].unknown64 = 2;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 1;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 2;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 1;
 }
 
 /* Loads the sub-screen tilemap GTCEPrev2.NSCR with no scroll and clears the second
@@ -62,8 +62,8 @@ void LoadEditorPanelBackground(void) {
     SetRomDirectory(gMicrogameEditorFolder);
     gScreens[SCREEN_SUB].bgScroll[3][0] = 0;
     gScreens[SCREEN_SUB].bgScroll[3][1] = 0;
-    gScreens[SCREEN_SUB].unknown64 = 3;
-    *(s32 *)((u8 *)&gScreens[SCREEN_SUB] + 0x70) = 3;
+    gScreens[SCREEN_SUB].bgPriority[0] = 3;
+    gScreens[SCREEN_SUB].bgPriority[3] = 3;
     LoadScreenTilemap(&gSubBg0, str_GTCEPrev2_NSCR, 0, 0);
     FillTilemapRange(gSubBg3, 0);
 }
@@ -73,11 +73,11 @@ void LoadEditorPanelBackground(void) {
  * buffer 2 into it at (4, 4). */
 void LoadEditorPanelTilemaps_021f7a04(MicrogameEditor *editor) {
     SetRomDirectory(gMicrogameEditorFolder);
-    gScreens[SCREEN_SUB].unknown60 = 1;
+    gScreens[SCREEN_SUB].bg3CharBase = 1;
     gScreens[SCREEN_SUB].bgScroll[3][0] = 0;
     gScreens[SCREEN_SUB].bgScroll[3][1] = -0x18;
-    gScreens[SCREEN_SUB].unknown64 = 2;
-    *(s32 *)((u8 *)&gScreens[SCREEN_SUB] + 0x70) = 3;
+    gScreens[SCREEN_SUB].bgPriority[0] = 2;
+    gScreens[SCREEN_SUB].bgPriority[3] = 3;
     LoadScreenTilemap(&gSubBg0, str_GTCEPrev1_NSCR, 0, 0);
     LoadScreenTilemap(&gSubBg0, str_GTCEFill_NSCR, 0x800, 0);
     CopyTilemapRectangle(gSubBg3, 4, 4, 0x18, 0x10, &editor->tilemaps[2], 0, 0);
@@ -90,8 +90,8 @@ void LoadEditorTimelineTilemapA_021f82e4(void) {
     LoadScreenTilemap(gBgLayers, str_GTCERollB2_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);
     FillTilemapSequence(&gMainBg3, 2, 4, 0xA001, 0x1C, 0x11);
-    gScreens[SCREEN_MAIN].unknown64 = 1;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 1;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 2;
 }
 
 /* Loads the main-screen tilemap GTCERollB1.NSCR and fills a 28 x 17 tile sequence. */
@@ -101,16 +101,16 @@ void LoadEditorTimelineTilemapB_021f8378(void) {
     LoadScreenTilemap(gBgLayers, str_GTCERollB1_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);
     FillTilemapSequence(&gMainBg3, 2, 4, 0xA001, 0x1C, 0x11);
-    gScreens[SCREEN_MAIN].unknown64 = 1;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 1;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 2;
 }
 
 /* Loads tilemap buffer 4 onto the main screen and clears the second layer. */
 void LoadEditorFrameTilemap(MicrogameEditor *editor) {
     CopyWholeTilemap(gBgLayers, 0, &editor->tilemaps[4]);
     FillTilemapRange(&gMainBg3, 0);
-    gScreens[SCREEN_MAIN].unknown64 = 3;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 3;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 2;
 }
 
 /* Loads the main-screen tilemap GTCESel2.NSCR and fills a 28 x 20 tile sequence
@@ -120,8 +120,8 @@ void LoadEditorModePanelTilemapB(void) {
     LoadScreenTilemap(gBgLayers, str_GTCESel2_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);
     FillTilemapSequence(&gMainBg3, 2, 4, 0xB001, 0x1C, 0x14);
-    gScreens[SCREEN_MAIN].unknown64 = 2;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 1;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 2;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 1;
 }
 
 /* Loads main-screen tilemap GTCEParam0.NSCR when `option` is set, otherwise
@@ -135,8 +135,8 @@ void LoadEditorOptionTilemap_021f80f8(MicrogameEditor *editor) {
     }
     FillTilemapRange(&gMainBg3, 0);
     FillTilemapSequence(&gMainBg3, 2, 4, 0xB001, 0x1C, 0x14);
-    gScreens[SCREEN_MAIN].unknown64 = 3;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 3;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 2;
 }
 
 /* Loads the two halves of the sub-screen tilemap (GTCEPrev1.NSCR, GTCEFill.NSCR),
@@ -145,8 +145,8 @@ void LoadEditorCursorTilemap_021f7950(MicrogameEditor *editor, s32 graphic) {
     SetRomDirectory(gMicrogameEditorFolder);
     gScreens[SCREEN_SUB].bgScroll[3][0] = 0;
     gScreens[SCREEN_SUB].bgScroll[3][1] = -0x18;
-    gScreens[SCREEN_SUB].unknown64 = 2;
-    *(s32 *)((u8 *)&gScreens[SCREEN_SUB] + 0x70) = 3;
+    gScreens[SCREEN_SUB].bgPriority[0] = 2;
+    gScreens[SCREEN_SUB].bgPriority[3] = 3;
     LoadScreenTilemap(&gSubBg0, str_GTCEPrev1_NSCR, 0, 0);
     LoadScreenTilemap(&gSubBg0, str_GTCEFill_NSCR, 0x800, 0);
     FillTilemapRange(gSubBg3, 0);
@@ -159,8 +159,8 @@ void LoadEditorModePanelTilemapA(void) {
     LoadScreenTilemap(gBgLayers, str_GTCE3_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);
     FillTilemapSequence(&gMainBg3, 2, 4, 0xA001, 0x1C, 0x14);
-    gScreens[SCREEN_MAIN].unknown64 = 2;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 1;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 2;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 1;
 }
 
 /* Loads the main-screen tilemap GTCERollB0.NSCR, fills a 28 x 21 tile sequence and
@@ -170,8 +170,8 @@ void LoadEditorPanelTilemap_021f7c94(void) {
     LoadScreenTilemap(gBgLayers, str_GTCERollB0_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);
     FillTilemapSequence(&gMainBg3, 2, 0, 0xA001, 0x1C, 0x15);
-    gScreens[SCREEN_MAIN].unknown64 = 2;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 3;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 2;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 3;
     gScreens[SCREEN_MAIN].bgScroll[0][0] = 0x10;
     gScreens[SCREEN_MAIN].bgScroll[0][1] = -0xC0;
     gScreens[SCREEN_MAIN].bgScroll[3][0] = 0;

@@ -658,7 +658,9 @@ typedef struct GraphicsEditor {
                                           *         set once by CommitCanvasRectFill. ApplyGraphicsSelection
                                           *         draws the selection only while it is set. Probably
                                           *         "the selection has left its place" */
-    unsigned char pad1CDAC[0x1CDB4 - 0x1CDAC];
+    int selectionMadeFrame;              /* 0x1CDAC gGraphicsEditFrame when the selection was made
+                                          *         (OnGraphicsCanvasTouchUp); selectionFrame is the one used */
+    int unknown1CDB0;                    /* 0x1CDB0 cleared by the constructor */
     int subPanelToggle;                  /* 0x1CDB4 copied to the toggle of the tool's sub-panel; also written
                                           *         as the animation byte by CancelAnimationSpeed */
     int subPanelValue;                   /* 0x1CDB8 */

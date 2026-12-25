@@ -19,7 +19,7 @@ static inline MemberCallbackRecord cursorCallback(int i) {
 extern "C" {
 /* data_021cad24 + 0xB2C is the game being edited (CurrentGame). */
 extern u8 gSaveManagerHigh[];
-void SetEditorBgMode1(MicrogameEditor *),
+void SetEditorWideMaps(MicrogameEditor *),
     RebuildEditorObjectDrawList(MicrogameEditor *),
     ShowObjectInfoPanel(MicrogameEditor *),
     PlayMotionWithCallback(EditorPanel *, int, MemberCallbackRecord),
@@ -67,7 +67,7 @@ int GetEditorToolbarOffset(MicrogameEditor *),
 extern "C" void RefreshEditorObjectToolbar(MicrogameEditor *editor, int reset,
                                            int refresh, int mode) {
   editor->control.flags &= ~CONTROL_BUSY;
-  SetEditorBgMode1(editor);
+  SetEditorWideMaps(editor);
   int selected = editor->chosenObject != -1;
   int empty = 0;
   if (selected && !IsObjectRuleSlotUsed(EDITED_GAME, editor->chosenObject, 0))

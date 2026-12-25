@@ -19,7 +19,13 @@ void ResetCompanyGlobals();
 /* Gives the globals the screens keep between them (SceneGlobals and
  * SceneGlobalDefaults, wwdiy/scene_globals.h) their start values: some here,
  * the rest in one function per group of screens. Runs at start-up and when the
- * boot scene starts, so also after a soft reset. */
+ * boot scene starts, so also after a soft reset.
+ *
+ * One pair of instructions comes out swapped (jobEditorTab's store). With the
+ * variables defined one by one in this file instead of declared as one block,
+ * the compiler gives exactly the retail code: they were separate variables
+ * of this source file. Their order in memory depends on their names, which
+ * are not known, so the block stays declared. */
 extern "C" void InitSceneGlobals(void) {
   ResetUnusedSceneGlobals();
   *(s32 *)((u8 *)&gCompanyDoor + 0xC8) = 0;

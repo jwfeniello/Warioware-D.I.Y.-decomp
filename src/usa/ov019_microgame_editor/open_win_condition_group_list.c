@@ -21,7 +21,7 @@ void LoadWinGroupCornerIcon(MicrogameEditor *);
 void LoadEditorMenuRowsTilemap(MicrogameEditor *);
 void RefreshWinGroupToolbar(MicrogameEditor *);
 void ShowSlidingEditorControl_02203498(MicrogameEditor *, EditorPanel *, s32 reverse, s32 horizontal);
-void SetEditorBgMode1(MicrogameEditor *);
+void SetEditorWideMaps(MicrogameEditor *);
 
 #define EDITED_GAME (*(s32 *)(gSaveManagerHigh + 0xb2c))
 #define TOOLBAR(i) controls2AC8[i]
@@ -40,7 +40,7 @@ void OpenWinConditionGroupList(MicrogameEditor *editor, s32 reverse) {
     editor->item = 0;
     editor->savedListScroll = 0;
     editor->control.flags = (u8) (editor->control.flags | CONTROL_BUSY);
-    SetEditorBgMode1(editor);
+    SetEditorWideMaps(editor);
     SetControlVisibility(&editor->GROUP_CURSOR, 1);
     button = &editor->ruleButtons[editor->rule];
     PlaceDisplayObject(&editor->GROUP_CURSOR, button->x, button->y);

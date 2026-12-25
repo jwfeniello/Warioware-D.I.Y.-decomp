@@ -112,7 +112,7 @@ MpSendHandle *ConstructMpSendHandle(MpSendHandle *sender)
   sender->base.vtable = &gMpSendHandleVtable;
   sender->port = 0;
   sender->aid = 0;
-  sender->field30 = 1;
+  sender->interval = 1;
   sender->destMask = 0xFFFF;
   target_02018850(sender);                          /* ResetMpSendHandle, below */
   return sender;
@@ -121,7 +121,7 @@ MpSendHandle *ConstructMpSendHandle(MpSendHandle *sender)
 /* A sender's reset: no window acknowledged, the resend timer at 0. */
 void ResetMpSendHandle(MpSendHandle *sender)
 {
-  *(unsigned *)sender->pad38 = 0;
+  sender->waited = 0;
   sender->windowAckMask = 0;
   sender->retryTimer = 0;
 }

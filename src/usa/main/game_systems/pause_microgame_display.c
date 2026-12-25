@@ -1,10 +1,11 @@
 #include "wwdiy/microgame_engine.h"
+#include "wwdiy/scene.h"
 #include "wwdiy/decls/main_graphics.h"
 
-extern int gScreens;
+extern ScreenSettings gScreens[2];
 
 /* gScreens' main BG3 scroll x (DisplaySettings.main.scroll[3][0]). */
-#define MAIN_BG3_SCROLL_X (*(int *)((u8 *)&gScreens + 0xCC))
+#define MAIN_BG3_SCROLL_X (gScreens[SCREEN_MAIN].bgScroll[3][0])
 
 /* Display slot 5, called when the microgame is paused: puts the background
  * and the sprites back where they are when the screen does not shake and

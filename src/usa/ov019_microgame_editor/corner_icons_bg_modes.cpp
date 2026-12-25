@@ -81,26 +81,27 @@ extern "C" void RemoveEditorDrawnArea(MicrogameEditor *editor) {
   PlaySoundEffect(editor->soundEffects, 6);
 }
 
-/* Sets up the main screen's backgrounds for the editor's pages: all four
- * unscrolled apart from BG1 and BG2, and BG2 and BG3 as text layers (1,
- * the question pages) or as affine ones (2, the object view), which is
- * probably what the two fields choose. */
-extern "C" void SetEditorBgMode1(void) {
+/* Gives BG0 and BG3 of the main screen maps of 512 x 256 pixels or of
+ * 256 x 512, both unscrolled. */
+/* Text BG sizes (GX_BG_SCRSIZE_TEXT_...). */
+#define MAP_WIDE 1
+#define MAP_TALL 2
+extern "C" void SetEditorWideMaps(void) {
   volatile ScreenSettings *screen = &gScreens[SCREEN_MAIN];
   screen->bgScroll[0][0] = 0;
   screen->bgScroll[0][1] = 0;
   screen->bgScroll[3][0] = 0;
   screen->bgScroll[3][1] = 0;
-  screen->unknown14 = 1;
-  *(volatile int *)screen->pad4C = 1;
+  screen->bg0ScreenSize = MAP_WIDE;
+  screen->bg3TextSize = MAP_WIDE;
 }
 
-extern "C" void SetEditorBgMode2(void) {
+extern "C" void SetEditorTallMaps(void) {
   volatile ScreenSettings *screen = &gScreens[SCREEN_MAIN];
   screen->bgScroll[0][0] = 0;
   screen->bgScroll[0][1] = 0;
   screen->bgScroll[3][0] = 0;
   screen->bgScroll[3][1] = 0;
-  screen->unknown14 = 2;
-  *(volatile int *)screen->pad4C = 2;
+  screen->bg0ScreenSize = MAP_TALL;
+  screen->bg3TextSize = MAP_TALL;
 }

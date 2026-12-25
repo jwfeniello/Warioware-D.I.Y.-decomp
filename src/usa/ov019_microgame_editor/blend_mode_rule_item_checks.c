@@ -19,25 +19,25 @@ s32 IsLessonConditionOpened();
 #define SELECTED_SAVED_RULE(editor) \
     (&((SavedRules *)(EDITED_GAME + GAME_RULES))->objects[(editor)->object].rules[(editor)->rule])
 
-/* Scrolls both main-screen layers to (12, 0) and sets words 0x14 and 0x4C
- * of the layer settings to 2. */
-void SetEditorBlendMode2(void) {
+/* As SetEditorTallMaps, but with both layers scrolled 12 pixels to the side:
+ * maps of 256 x 512 pixels (size 2) for BG0 and BG3 of the main screen. */
+void SetEditorTallMapsShifted(void) {
     gScreens[SCREEN_MAIN].bgScroll[0][0] = 0xC;
     gScreens[SCREEN_MAIN].bgScroll[0][1] = 0;
     gScreens[SCREEN_MAIN].bgScroll[3][0] = 0xC;
     gScreens[SCREEN_MAIN].bgScroll[3][1] = 0;
-    gScreens[SCREEN_MAIN].unknown14 = 2;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x4C) = 2;
+    gScreens[SCREEN_MAIN].bg0ScreenSize = 2;
+    gScreens[SCREEN_MAIN].bg3TextSize = 2;
 }
 
-/* As SetEditorBlendMode2, setting words 0x14 and 0x4C to 1. */
-void SetEditorBlendMode1(void) {
+/* The same with maps of 512 x 256 pixels (size 1), as SetEditorWideMaps. */
+void SetEditorWideMapsShifted(void) {
     gScreens[SCREEN_MAIN].bgScroll[0][0] = 0xC;
     gScreens[SCREEN_MAIN].bgScroll[0][1] = 0;
     gScreens[SCREEN_MAIN].bgScroll[3][0] = 0xC;
     gScreens[SCREEN_MAIN].bgScroll[3][1] = 0;
-    gScreens[SCREEN_MAIN].unknown14 = 1;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x4C) = 1;
+    gScreens[SCREEN_MAIN].bg0ScreenSize = 1;
+    gScreens[SCREEN_MAIN].bg3TextSize = 1;
 }
 
 /* Returns 1 when rule item `item` is the first empty action slot of the

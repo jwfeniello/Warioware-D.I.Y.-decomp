@@ -3,6 +3,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned u32;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/scene.h"
 #include "wwdiy/decls/itcm.h"
 #include "wwdiy/decls/main_graphics.h"
 #include "wwdiy/decls/main_lib_nitro.h"
@@ -15,12 +16,12 @@ int CountActiveMicrogameObjects(int);
 int ShowButtonStateAndPlaySound(MicrogameEditor *, void *, int, int, int);
 int ShowPassingButtonHint(MicrogameEditor *, void *, int);
 int ResetEditorIdleTimer(MicrogameEditor *);
-extern int target_020c94f4;   /* background layer settings */
+extern ScreenSettings gScreens[2];
 extern int gSaveManagerHigh;
 extern int gSaveWriteRecord;   /* CurrentGame */
 int SetTrialPlayTempo(MicrogameRuntime *, int);
 int SelectEditorStageTab(MicrogameEditor *, int);
-int SetEditorBgMode1(MicrogameEditor *);
+int SetEditorWideMaps(MicrogameEditor *);
 }
 
 /* Game words at 0xEA6C (see UpdateMicrogameEditorFrame); the halfword at
@@ -122,11 +123,11 @@ extern "C" void ToggleTrialPlay(MicrogameEditor *editor,
     } while (channel < 4);
     NNS_SndPlayerStopSeqByPlayerNo(0xF, 0);
   }
-  SetEditorBgMode1(editor);
+  SetEditorWideMaps(editor);
   objectIndex = 0;
-  /* gScreens[SCREEN_MAIN].unknown14 and the word at 0x4C (wwdiy/microgame_play.h). */
-  *(s32 *)((u8 *)&target_020c94f4 + 0x14) = 0;
-  *(s32 *)((u8 *)&target_020c94f4 + 0x4C) = 0;
+  /* BG0 and BG3 get maps of the screen's own size again. */
+  gScreens[SCREEN_MAIN].bg0ScreenSize = 0;
+  gScreens[SCREEN_MAIN].bg3TextSize = 0;
   do {
     /* CONTROL_VISIBLE of controls9468[objectIndex], read with shifts. */
     if ((editor->runtime.paused != 0) ||

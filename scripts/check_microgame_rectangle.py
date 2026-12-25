@@ -21,7 +21,7 @@ stop = sp + 0x100
 m = next(m for m in modules("usa") if m.name == "itcm")
 original = bytes(m.data[a - m.base : a - m.base + 400])
 symbol = "itcm_01ff9a30_usa_TestMicrogameObjectInRectangle"
-source = find(f"mw_calls_typed_size_{symbol}_arm.cpp")
+source = find("test_microgame_object_in_rectangle.cpp")
 with TemporaryDirectory() as folder:
     artifact = compile_c(source, "arm", Path(folder) / "rectangle.o", True)
     compiled = resolve_at(bind_runtime(symbol, address_functions(artifact)[symbol]), a)

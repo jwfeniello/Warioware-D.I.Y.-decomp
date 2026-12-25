@@ -115,18 +115,18 @@ extern "C" void SetUpMainMenu(MainMenu *menu) {
   SCREEN_WORD(SCREEN_SUB, 0x08) = 2;
   gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | 0x02 | SCREEN_LAYER_OBJ;
   gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | 0x02 | SCREEN_LAYER_BG3 | SCREEN_LAYER_OBJ;
-  gScreens[SCREEN_SUB].unknown64 = 0;
+  gScreens[SCREEN_SUB].bgPriority[0] = 0;
   SCREEN_WORD(SCREEN_SUB, 0x68) = 1;
-  gScreens[SCREEN_SUB].unknown6C = 2;
+  gScreens[SCREEN_SUB].bgPriority[2] = 2;
   SCREEN_WORD(SCREEN_SUB, 0x70) = 3;
-  gScreens[SCREEN_SUB].unknown14 = 1;
+  gScreens[SCREEN_SUB].bg0ScreenSize = 1;
   SCREEN_WORD(SCREEN_SUB, 0x24) = 1;
   SCREEN_WORD(SCREEN_SUB, 0x38) = 1;
   SCREEN_WORD(SCREEN_SUB, 0x50) = 1;
   gScreens[SCREEN_SUB].bg0CharBase = 1;
   gScreens[SCREEN_SUB].bg1CharBase = 5;
-  gScreens[SCREEN_SUB].unknown48 = 3;
-  gScreens[SCREEN_SUB].unknown60 = 7;
+  gScreens[SCREEN_SUB].bg2CharBase = 3;
+  gScreens[SCREEN_SUB].bg3CharBase = 7;
   ApplyDisplaySettings(gScreens);
   SetRomDirectory(str_Menu_MainMenu);
 

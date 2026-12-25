@@ -47,8 +47,8 @@ int RedrawEditorOptionButtons(void *);
 int RefreshRowButtonLabels(void *);
 int DrawEditorRegionPreviewBox(void *);
 int ShowObjectInfoPanel(void *);
-int SetEditorBgMode1(void *);
-int SetEditorBgMode2(void *);
+int SetEditorWideMaps(void *);
+int SetEditorTallMaps(void *);
 /* Returns 1 when the rule may not be edited (see the lock tests). */
 int IsRuleLocked(void *, int object, int rule);
 /* Returns 1 when the rule item may not be edited. */
@@ -112,7 +112,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     RefreshEditorObjectToolbar(editor, 1, 0, 0);
     return;
   case EDITOR_OBJECT_RULE:
-    SetEditorBgMode2(editor);
+    SetEditorTallMaps(editor);
     IsObjectRuleSlotUsed(EDITED_GAME, editor->object, editor->rule);
     SetMotionReverse(&editor->controls2AC8[2], 1);
     if (IsRuleLocked(editor, editor->chosenObject, editor->rule) == 0) {
@@ -129,7 +129,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     RefreshObjectSlotEditButtons(editor);
     return;
   case EDITOR_LAYER_ORDER:
-    SetEditorBgMode2(editor);
+    SetEditorTallMaps(editor);
     SetMotionReverse(&editor->sceneControlC84, 1);
     ((EditorFlags *)&editor->controls2AC8[29].inputFlags)->enabled = 1;
     ((EditorFlags *)&editor->controls2AC8[28].inputFlags)->enabled = 1;
@@ -148,7 +148,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     FillTilemapSequence(&target_021a0b0c, 3, 4, 0x1E1, 0x20, 5);
     return;
   case EDITOR_WIN_GROUP:
-    SetEditorBgMode2(editor);
+    SetEditorTallMaps(editor);
     ((EditorFlags *)&editor->controls2AC8[2].inputFlags)->enabled = 1;
     ((EditorFlags *)&editor->controls2AC8[6].inputFlags)->enabled =
         !(IsRuleItemLocked(editor, editor->object, editor->rule, editor->item));
@@ -161,7 +161,7 @@ extern "C" void RestoreEditorModeControls(MicrogameEditor *editor) {
     RefreshWinGroupToolbar(editor);
     return;
   default:
-    SetEditorBgMode1(editor);
+    SetEditorWideMaps(editor);
     SetMotionReverse(&editor->sceneControlC84, 1);
     ((EditorFlags *)&editor->controls2AC8[11].inputFlags)->enabled = 1;
     ((EditorFlags *)&editor->controls2AC8[9].inputFlags)->enabled = 1;

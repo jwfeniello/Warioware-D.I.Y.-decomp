@@ -1,153 +1,116 @@
+#include "wwdiy/music_editor.h"
+#include "wwdiy/decls/itcm.h"
 typedef unsigned char u8;
 typedef signed char s8;
-typedef unsigned int u32;
-
-struct Chord {
-    u8 root;
-    u8 kind;
-    s8 notes[5];
-};
-
-struct Fragment {
-    u8 count;
-    u8 type;
-    u8 flags;
-    s8 degrees[4];
-};
-
-struct Generator {
-    u8 pad[0x350e];
-    u8 style;          /* 0x350e */
-    u8 length;
-    u8 mode;
-    s8 sequence[8];
-    s8 bass;
-    s8 low;            /* 0x351a */
-    s8 high;           /* 0x351b */
-    Chord chords[8];
-    u8 count;          /* 0x3554 */
-    u8 current;
-    s8 notes[8];       /* 0x3556 */
-    u8 spare[2];
-    Chord *roots;      /* 0x3560 */
-    u8 gap[28];
-    Fragment *fragments; /* 0x3580 */
-};
 
 extern "C" {
+/* Semitones of the 7 scale degrees per style; -1 for a degree not used. */
 extern const s8 target_02200504[][7];
 extern u8 gRandom[];
-u32 NextMicrogameRandomValue(void *rng);
-s8 ChooseGeneratorChordTone(Generator *s, Chord chord, int previous, int last);
-int GetScaleDegreeForPitch(Generator *s, int note);
-int ComputeOctaveShiftTowardPitch(Generator *s, int note, int target, int range);
-int FindMatchingGeneratorPhrases(Generator *s, int *out, int max, u8 root, u8 remaining, s8 degree, int position);
-s8 GetScaleNotePitch(Generator *s, int base, int degree);
-s8 FitPitchToEditorRange(Generator *s, int previous, int note, int range);
+s8 ChooseGeneratorChordTone(SongGeneratorPanel *, GeneratorChord chord, int previous, int skipFourth);
+u8 GetScaleDegreeForPitch(SongGeneratorPanel *, s8 pitch);
+s8 GetScaleNotePitch(SongGeneratorPanel *, int note, int steps);
+s8 FitPitchToEditorRange(SongGeneratorPanel *, int pitch, int base, int range);
+s8 ComputeOctaveShiftTowardPitch(SongGeneratorPanel *, int pitch, int base, int range);
+int FindMatchingGeneratorPhrases(SongGeneratorPanel *, int *out, int capacity, u8 chordBit,
+                                 unsigned limit, s8 degree, int flag);
 }
 
-#define FRAG(i) (&s->fragments[(i)])
-#define OCTAVE(f) ((((f)->degrees[0]) - 1) / 7 * -12)
+#define MAX_CANDIDATES 128
+#define PHRASE_REPEATS_NOTE 0x20 /* kind: not used right after a repeated note */
+#define LAST_POSITION 4          /* the end of the melody: phrases ending on the key note count twice */
 
-/* Song generator: composes a phrase of `length` notes over a chord into
- * `notes`. The first note is a chord tone near `previous`. After it, phrases
- * from the table that start on the same scale degree are tried, those that
- * leave the editor's range or the style's scale are dropped, and one of the
- * rest is taken at random, until the phrase is full. At position 4, probably
- * the end of the song, phrases that end on the chord's root count twice. */
-extern "C" int BuildGeneratorMelodicPhrase(Generator *s, Chord chord, u32 length, int previous, int position)
-{
-    int melodic = 0;
-    if (s->style == 2 || s->style == 3 || s->style == 4)
-        melodic = 1;
-    int root = chord.notes[0];
-    int base = root;
-
-    int first = ChooseGeneratorChordTone(s, chord, previous, (position == 4 || length == 1) ? 1 : 0);
-    if (!melodic)
-        first = GetScaleNotePitch(s, first, 1);
-
-    int adjust = 0;
-    if (previous != -1) {
-        for (int range = 4; range < 12; range += 2) {
-            adjust = FitPitchToEditorRange(s, previous, first, range);
-            if (adjust != -1)
-                break;
-        }
+/* Draft, not matching yet (the order of a few loads differs). Writes a melody of
+ * `length` notes for one chord into panel->phraseNotes: the first is a tone of the
+ * chord near `previous` (-1 for none), the others are phrases of phraseTable that
+ * start on the scale degree of the last note. A phrase counts when all of its notes
+ * are in slots 0-24, within 17 of the highest and lowest note so far and on degrees
+ * the style uses. When none fits, the last note is repeated. In the styles 2-4 the
+ * phrases move with the key, in the others with the chord. */
+extern "C" int BuildGeneratorMelodicPhrase(SongGeneratorPanel *panel, GeneratorChord chord,
+                                           unsigned length, int previous, int position) {
+  int total;
+  int melodic = 0;
+  switch (panel->style) {
+  case 2:
+  case 3:
+  case 4:
+    melodic = 1;
+  }
+  int base = (unsigned)chord.notes[0];
+  s8 adjust = 0; /* the octave shift of the first note; later the last note */
+  int first = ChooseGeneratorChordTone(panel, chord, previous,
+                                       (position == LAST_POSITION || length == 1) ? 1 : 0);
+  if (!melodic)
+    first = GetScaleNotePitch(panel, first, 1);
+  if (previous != -1) {
+    for (int range = 4; range < 12; range += 2) {
+      adjust = FitPitchToEditorRange(panel, previous, first, range);
+      if (adjust != -1)
+        break;
     }
+  }
+  panel->phraseNotes[0] = first + adjust;
+  panel->phraseNoteCount = 1;
+  bool repeated = previous == panel->phraseNotes[0];
+  u8 scale = 1;
+  if (melodic)
+    base = panel->chordTable[0].notes[0];
+  else
+    scale = GetScaleDegreeForPitch(panel, chord.notes[0]);
 
-    s->notes[0] = (s8)(first + adjust);
-    int repeated = 1;
-    s->count = 1;
-    if (previous != s->notes[0])
-        repeated = 0;
-
-    int scale = 1;
-    if (melodic)
-        base = s->roots->notes[0];
-    else
-        scale = GetScaleDegreeForPitch(s, root);
-
-    int tonic = root % 12;
-
-    for (;;) {
-        if (s->count >= length) break;
-        /* frame order as in retail: chosen at sp+0x54, candidates right above it */
-        int lists[2 + 128 + 128];
-        int *chosen = lists + 2;
-        int *candidates = lists + 2 + 128;
-        lists[1] = -1; /* retail keeps its -1 constant in the slot just below chosen[] */
-        int last = s->notes[s->count - 1];
-        int degree = (GetScaleDegreeForPitch(s, last) + 7 - scale) % 7 + 1;
-        u8 remaining = (u8)(length - (s->count - 1));
-        int total = FindMatchingGeneratorPhrases(s, candidates, 128, chord.root, remaining, (s8)degree, position);
-        int shift = ComputeOctaveShiftTowardPitch(s, last, GetScaleNotePitch(s, base, degree), 11);
-        int found = 0;
-
-        for (int i = 0; i < total; i++) {
-            int index = candidates[i];
-            if (repeated && FRAG(index)->type == 0x20)
-                continue;
-            Fragment *p = FRAG(index);
-            int oct = OCTAVE(p);
-            int invalid = 0;
-            int ends = 0;
-            for (int j = 1; j < p->count; j++) {
-                int n = oct + (shift + GetScaleNotePitch(s, base, p->degrees[j]));
-                u8 d = (u8)((GetScaleDegreeForPitch(s, (s8)n) - 1) % 7);
-                if (n < 0 || n > 24 || n < s->high - 17 || n > s->low + 17 ||
-                    target_02200504[s->style][d] == -1) {
-                    invalid = 1;
-                    break;
-                }
-                p = FRAG(index);
-                if (j == p->count - 1 && remaining == p->count && n % 12 == tonic)
-                    ends = 1;
-            }
-            if (!invalid) {
-                chosen[found++] = index;
-                if (ends && position == 4)
-                    chosen[found++] = index;
-            }
+  while (panel->phraseNoteCount < length) {
+    int candidates[MAX_CANDIDATES];
+    int chosen[MAX_CANDIDATES];
+    adjust = panel->phraseNotes[panel->phraseNoteCount - 1];
+    int degree = (GetScaleDegreeForPitch(panel, adjust) + 7 - scale) % 7 + 1;
+    u8 remaining = length - (panel->phraseNoteCount - 1);
+    total = FindMatchingGeneratorPhrases(panel, candidates, MAX_CANDIDATES, chord.bit, remaining,
+                                         degree, position);
+    s8 shift = ComputeOctaveShiftTowardPitch(panel, adjust, GetScaleNotePitch(panel, base, degree), 11);
+    int found = 0;
+    for (int i = 0; i < total; i++) {
+      int index = candidates[i];
+      if (repeated && panel->phraseTable[index].kind == PHRASE_REPEATS_NOTE)
+        continue;
+      int octave = (panel->phraseTable[index].degrees[0] - 1) / 7 * -12;
+      bool invalid = false;
+      bool ends = false;
+      for (int j = 1; j < panel->phraseTable[index].count; j++) {
+        int note = octave + (shift + GetScaleNotePitch(panel, base, panel->phraseTable[index].degrees[j]));
+        u8 step = (GetScaleDegreeForPitch(panel, note) - 1) % 7;
+        if (note < 0 || note > MUSIC_NOTE_SLOTS - 1 || note < panel->highestNote - 17 ||
+            note > panel->lowestNote + 17 || target_02200504[panel->style][step] == -1) {
+          invalid = 1;
+          break;
         }
-
-        if (found != 0) {
-            int index = chosen[NextMicrogameRandomValue(gRandom) % (u32)found];
-            int oct = OCTAVE(FRAG(index));
-            for (int j = 1; j < FRAG(index)->count; j++) {
-                int n = oct + (shift + GetScaleNotePitch(s, base, FRAG(index)->degrees[j]));
-                s->notes[s->count++] = (s8)n;
-            }
-            repeated = 0;
-            if (s->count >= 2 && s->notes[s->count - 1] == s->notes[s->count - 2])
-                repeated = 1;
-        } else {
-            for (;;) {
-        if (s->count >= length) break;
-                s->notes[s->count] = s->notes[s->count - 1];
-                s->count++;
-            }
-        }
+        if (j == panel->phraseTable[index].count - 1 && remaining == panel->phraseTable[index].count &&
+            note % 12 == chord.notes[0] % 12)
+          ends = 1;
+      }
+      if (!invalid) {
+        chosen[found++] = index;
+        if (ends && position == LAST_POSITION)
+          chosen[found++] = index;
+      }
     }
-    return 0;
+    if (found != 0) {
+      int index = chosen[NextMicrogameRandomValue(gRandom) % found];
+      int octave = (panel->phraseTable[index].degrees[0] - 1) / 7 * -12;
+      for (int j = 1; j < panel->phraseTable[index].count; j++) {
+        panel->phraseNotes[panel->phraseNoteCount++] =
+            octave + (shift + GetScaleNotePitch(panel, base, panel->phraseTable[index].degrees[j]));
+      }
+      repeated = 0;
+      if (panel->phraseNoteCount >= 2 &&
+          panel->phraseNotes[panel->phraseNoteCount - 1] == panel->phraseNotes[panel->phraseNoteCount - 2])
+        repeated = 1;
+    } else {
+      while (panel->phraseNoteCount < length) {
+        panel->phraseNotes[panel->phraseNoteCount] = panel->phraseNotes[panel->phraseNoteCount - 1];
+        panel->phraseNoteCount++;
+      }
+    }
+  }
+  return 0;
 }

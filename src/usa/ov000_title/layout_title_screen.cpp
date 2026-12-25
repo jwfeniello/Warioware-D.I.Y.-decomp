@@ -55,7 +55,7 @@ extern "C" void LayoutTitleScreen(TitleScreen *title) {
     gScreens[SCREEN_MAIN].layers = 0x12;   /* BG1, OBJ */
     gScreens[SCREEN_SUB].layers = 0x13;    /* BG0, BG1, OBJ */
     SCREEN_WORD(SCREEN_MAIN, 0x68) = 0;
-    gScreens[SCREEN_SUB].unknown14 = 1;
+    gScreens[SCREEN_SUB].bg0ScreenSize = 1;
     SCREEN_WORD(SCREEN_SUB, 0x24) = 1;
     SetTilemapFormatAndSize(&gSubBg0, 3, 0);
     FillTilemapRange(&gSubBg0, 0U);

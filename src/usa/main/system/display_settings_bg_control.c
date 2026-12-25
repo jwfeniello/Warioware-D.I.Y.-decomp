@@ -177,9 +177,9 @@ int InitTouchInput(TouchInput *touch)
   TP_GetUserInfo(calibration);
   TP_SetCalibrateParam(calibration);
   target_02005a70(touch);
-  TOUCH_STATE(touch)->pressed = 0;
-  TOUCH_STATE(touch)->released = 0;
-  TOUCH_STATE(touch)->paused = 0;
+  touch->pressed = 0;
+  touch->released = 0;
+  touch->paused = 0;
   touch->playing = 0;
   touch->untouchedFrames = 0;            /* frames without a touch */
   return 0;
@@ -194,35 +194,35 @@ void EndTouchInput(void)
 /* Whether the pen went down this frame (not whether it is down now). */
 int WasTouchPressed(TouchInput *touch)
 {
-  return TOUCH_STATE(touch)->pressed;
+  return touch->pressed;
 }
 
 /* Whether the pen was lifted this frame. */
 int WasTouchReleased(TouchInput *touch)
 {
-  return TOUCH_STATE(touch)->released;
+  return touch->released;
 }
 
 /* Starts sampling the panel into the history ring, four times a frame,
  * unless it already runs. */
 void StartTouchSampling(TouchInput *touch)
 {
-  if (TOUCH_STATE(touch)->sampling == 0) {
+  if (touch->sampling == 0) {
     TP_RequestAutoSamplingStartAsync(0, TOUCH_SAMPLES_PER_FRAME, touch->history, TOUCH_HISTORY);
     TP_WaitBusy(TOUCH_REQUEST_START);
     TP_CheckError(TOUCH_REQUEST_START);
-    TOUCH_STATE(touch)->sampling = 1;
+    touch->sampling = 1;
   }
 }
 
 /* Stops it; the Center does that while it starts the network. */
 void StopTouchSampling(TouchInput *touch)
 {
-  if (TOUCH_STATE(touch)->sampling != 0) {
+  if (touch->sampling != 0) {
     TP_RequestAutoSamplingStopAsync();
     TP_WaitBusy(TOUCH_REQUEST_STOP);
     TP_CheckError(TOUCH_REQUEST_STOP);
-    TOUCH_STATE(touch)->sampling = 0;
+    touch->sampling = 0;
   }
 }
 

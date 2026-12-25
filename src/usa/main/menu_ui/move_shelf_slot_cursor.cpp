@@ -1,4 +1,4 @@
-﻿#include "wwdiy/menu_ui.h"
+#include "wwdiy/menu_ui.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;

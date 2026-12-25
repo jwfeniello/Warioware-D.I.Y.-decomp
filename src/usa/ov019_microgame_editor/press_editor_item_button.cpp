@@ -25,8 +25,8 @@ int SlideEditorControl_02202ecc(...);
 int GetEditorToolbarOffset(MicrogameEditor *);
 int PositionEditorPanel_0220421c(MicrogameEditor *, MemberCallbackRecord);
 int PositionEditorPanel_02204278(MicrogameEditor *, MemberCallbackRecord);
-int SetEditorBgMode1(MicrogameEditor *);
-int SetEditorBlendMode1(MicrogameEditor *);
+int SetEditorWideMaps(MicrogameEditor *);
+int SetEditorWideMapsShifted(MicrogameEditor *);
 }
 /* Callback `i` of the table as a member of the scene control at 0x38:
  * the this adjustment is stored doubled, so 2 x 0x38 = 112. */
@@ -108,7 +108,7 @@ extern "C" void PressEditorItemButton(MicrogameEditor *editor,
     ShowButtonStateAndPlaySound(editor, panel, 0, 1, 0);
     editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
     StopSoundPlayer(editor->sound29E0, 0);
-    SetEditorBgMode1(editor);
+    SetEditorWideMaps(editor);
     SetupSuspendPanelSlide(editor, &editor->rulePanel);
     MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);
@@ -130,7 +130,7 @@ extern "C" void PressEditorItemButton(MicrogameEditor *editor,
     editor->control.flags = (u8)(editor->control.flags | CONTROL_BUSY);
     StopSoundPlayer(editor->sound29E0, 0);
     editor->savedListScroll = (s32)editor->listScroll;
-    SetEditorBlendMode1(editor);
+    SetEditorWideMapsShifted(editor);
     SlideEditorControl_02202ecc(editor, &editor->ruleItemPanel);
     MoveDisplayObjectTo(&editor->objectInfoPanel, 0x100, GetEditorToolbarOffset(editor), 8, 4);
     PlayMotionWithCallback(&editor->objectInfoPanel, 0, gNoCallback);

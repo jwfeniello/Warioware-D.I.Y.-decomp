@@ -60,15 +60,15 @@ extern "C" void OpenCategorySelectionScreen(MakerMatic *scene) {
   ResetScreenSettings(gScreens);
   /* Byte offsets from gScreens: most of these fields are not named in
    * wwdiy/scene.h yet. */
-  *(s32 *)((u8 *)gScreens + 0x10) = SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ;   /* [0].layers */
-  *(s32 *)((u8 *)gScreens + 0x138) = 0x17;                                 /* [1].layers */
-  *(s32 *)((u8 *)gScreens + 0x14C) = 1;
-  *(s32 *)((u8 *)gScreens + 0x158) = 4;
-  *(s32 *)((u8 *)gScreens + 0x170) = 1;
-  *(s32 *)((u8 *)gScreens + 0x18C) = 2;
-  *(s32 *)((u8 *)gScreens + 0x190) = 1;
-  *(s32 *)((u8 *)gScreens + 0x194) = 0;
-  *(s32 *)((u8 *)gScreens + 0x1E8) = 8;
+  gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ;   /* [0].layers */
+  gScreens[SCREEN_SUB].layers = 0x17;                                 /* [1].layers */
+  gScreens[SCREEN_SUB].bg1ScreenSize = 1;
+  gScreens[SCREEN_SUB].bg1CharBase = 4;
+  gScreens[SCREEN_SUB].bg2CharBase = 1;
+  gScreens[SCREEN_SUB].bgPriority[0] = 2;
+  gScreens[SCREEN_SUB].bgPriority[1] = 1;
+  gScreens[SCREEN_SUB].bgPriority[2] = 0;
+  gScreens[SCREEN_SUB].bgScroll[1][1] = 8;
   ApplyDisplaySettings(gScreens);
   SetRomDirectory(str_Menu_Studio);
   LoadPaletteFile((0xC * GetPaletteIndexForTarget(0x14)) + (u8 *)gPalettes,

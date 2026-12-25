@@ -4,7 +4,7 @@
 
 #define WAIT_SAMPLES 30            /* before the pen goes down and after it is lifted */
 #define EMPTY_SAMPLES 8
-#define PEN_UP 3                   /* TouchPoint.invalid of a sample without a touch */
+#define PEN_UP 3                   /* TouchSample.invalid of a sample without a touch */
 extern "C" {
 void StartTouchPlayback(TouchInput *, void *samples, unsigned count, int samplesPerFrame, int dx, int dy);
 void StopTouchPlayback(TouchInput *);
@@ -27,7 +27,7 @@ extern "C" int ScriptCmdPlayDrag(EventProc *proc) {
     ReadScriptS32(proc, &y1, SCRIPT_OPERAND(command, 3));
     ReadScriptBoolean(proc, &drag, SCRIPT_OPERAND(command, 4));
     if (drag) {
-      TouchPoint *sample;
+      TouchSample *sample;
       int step;
       int length;
       int dx = x1 - x0, dy = y1 - y0;
@@ -44,10 +44,10 @@ extern "C" int ScriptCmdPlayDrag(EventProc *proc) {
         SCRIPT_RECORDING(proc) = 0;
       }
       SCRIPT_RECORDING(proc) =
-          AllocWithFlags(count * sizeof(TouchPoint), 0);
+          AllocWithFlags(count * sizeof(TouchSample), 0);
       SCRIPT_RECORDING_STEP(proc) = 1;
       SCRIPT_RECORDING_LENGTH(proc) = count;
-      sample = (TouchPoint *)SCRIPT_RECORDING(proc);
+      sample = (TouchSample *)SCRIPT_RECORDING(proc);
       for (int i = 0; i < WAIT_SAMPLES; i++) {
         sample->x = x0;
         sample->y = y0;
@@ -79,10 +79,10 @@ extern "C" int ScriptCmdPlayDrag(EventProc *proc) {
         FreeHeapLocked(SCRIPT_RECORDING(proc));
         SCRIPT_RECORDING(proc) = 0;
       }
-      SCRIPT_RECORDING(proc) = AllocWithFlags(EMPTY_SAMPLES * sizeof(TouchPoint), 0);
+      SCRIPT_RECORDING(proc) = AllocWithFlags(EMPTY_SAMPLES * sizeof(TouchSample), 0);
       SCRIPT_RECORDING_STEP(proc) = 1;
       SCRIPT_RECORDING_LENGTH(proc) = EMPTY_SAMPLES;
-      TouchPoint *sample = (TouchPoint *)SCRIPT_RECORDING(proc);
+      TouchSample *sample = (TouchSample *)SCRIPT_RECORDING(proc);
       for (int i = 1; i < EMPTY_SAMPLES; i++) {
         sample->x = 0;
         sample->y = 0;

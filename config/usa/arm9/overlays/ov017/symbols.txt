@@ -390,7 +390,7 @@ Thunk_RefreshSelectedObjectAnimationInfo kind:function(arm,size=0x10) addr:0x021
 Thunk_DestructGraphicsEditorPanel kind:function(arm,size=0x10) addr:0x021ff898
 Thunk_DeletingDestructGraphicsEditorPanel_021ff8a8 kind:function(arm,size=0x10) addr:0x021ff8a8
 Thunk_DestructGraphicsEditorPanel_021ff8b8 kind:function(arm,size=0x10) addr:0x021ff8b8
-OnGraphicsCanvasTouchUp_data_021ff8c8 kind:data(any) addr:0x021ff8c8
+gRectangleLineWidths kind:data(any) addr:0x021ff8c8
 UpdateGraphicsEditorFrame_data_021ff8d4 kind:data(any) addr:0x021ff8d4
 ZoomOutGraphicsCanvas_data_021ff8da kind:data(any) addr:0x021ff8da
 ZoomInGraphicsCanvas_data_021ff8e4 kind:data(any) addr:0x021ff8e4

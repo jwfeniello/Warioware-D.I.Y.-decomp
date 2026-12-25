@@ -17,7 +17,7 @@ void ClearMotion(u8 *),
 extern "C" void StartShipFinaleTiles(ShipScreen *ship,
                                            ShipWidget *timer) {
   int i;
-  gScreens[SCREEN_SUB].unknown6C = 0;
+  gScreens[SCREEN_SUB].bgPriority[2] = 0;
   gScreens[SCREEN_SUB].layers |= SCREEN_LAYER_BG2;
   gScreens[SCREEN_MAIN].layers |= SCREEN_LAYER_BG2;
   CopyWholeTilemap(&gSubBg0, 0, &ship->tilemaps[SHIP_TILEMAP_TCT2]);

@@ -411,12 +411,6 @@ src/eur/ov054/func_0223b3ec.c	mw_calls_typed_bounded_names_ov054_0223b3ec_eur_ty
 src/eur/ov054/func_02246dc8.c	mw_calls_typed_ghidra_ov054_02246dc8_eur_ghidra_stack_proto_syntax_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/_several_areas/array_exception_handlers.cpp	mw_calls_array_exception_handlers_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ ARM
 src/usa/_several_areas/imenu_destructors.cpp	mw_calls_imenu_destructors_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ ARM
-src/usa/itcm/_nonmatching/decode_microgame_rules_and_initialize_objects.cpp	mw_calls_typed_size_itcm_01ff9e48_usa_DecodeMicrogameRulesAndInitializeObjects_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/itcm/_nonmatching/execute_microgame_rule_actions.cpp	mw_calls_typed_size_itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/itcm/_nonmatching/extract_surface_pixel_mask.cpp	mw_calls_typed_size_itcm_01ff8d74_usa_ExtractSurfacePixelMask_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/itcm/_nonmatching/reset_microgame_object_state.cpp	mw_calls_typed_size_itcm_01ff90e4_usa_ResetMicrogameObjectState_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/itcm/_nonmatching/test_microgame_object_in_rectangle.cpp	mw_calls_typed_size_itcm_01ff9a30_usa_TestMicrogameObjectInRectangle_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/itcm/_nonmatching/test_microgame_object_overlap.cpp	mw_calls_typed_size_itcm_01ff97f0_usa_TestMicrogameObjectOverlap_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/_nonmatching/update_microgame_object_motion.cpp	mw_calls_typed_size_itcm_01ffc2e4_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/_nonmatching/update_microgame_object_motion.py	mw_calls_typed_size_itcm_01ffc2e4_usa_Function_arm.py	differential test setup
 src/usa/itcm/advance_microgame_simulation.cpp	mw_calls_typed_size_itcm_01ffb108_usa_AdvanceMicrogameSimulation_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -432,9 +426,12 @@ src/usa/itcm/compute_object_vector_length.cpp	mw_calls_typed_o2p_itcm_01ff909c_u
 src/usa/itcm/construct_microgame_runtime_01ff9bc0.c	mw_calls_typed_sweep_sp2p4_size_usa_m2c_itcm_00040_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/copy_buffer_range.c	mw_calls_m2c_context_usa_itcm_00000_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/itcm/copy_surface_pixel_region.cpp	mw_calls_typed_size_itcm_01ff84c8_usa_CopySurfacePixelRegion_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/itcm/decode_microgame_rules_and_initialize_objects.cpp	mw_calls_typed_size_exact_itcm_01ff9e48_usa_DecodeMicrogameRulesAndInitializeObjects_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/draw_microgame_object_frame.cpp	mw_calls_typed_size_itcm_01ffdbdc_usa_DrawMicrogameObjectFrame_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/draw_scaled_tile_mask.cpp	mw_calls_typed_size_exact_itcm_01ff8f88_usa_DrawScaledTileMask_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/evaluate_microgame_win_conditions.cpp	mw_calls_typed_size_itcm_01ffc0bc_usa_EvaluateMicrogameWinConditions_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/itcm/execute_microgame_rule_actions.cpp	mw_calls_typed_size_exact_itcm_01ffb8ac_usa_ExecuteMicrogameRuleActions_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/itcm/extract_surface_pixel_mask.cpp	mw_calls_typed_size_exact_itcm_01ff8d74_usa_ExtractSurfacePixelMask_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/fill_canvas_range.c	mw_calls_typed_sp1p5_size_itcm_01ff83b0_usa_layout_values_arm.c	mwccarm 2.0/sp1p5 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/fill_canvas_rect.c	mw_calls_typed_size_itcm_usa_0_1_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/find_animation_contact_bounds.cpp	mw_calls_typed_size_exact_itcm_01ff94c8_usa_FindAnimationContactBounds_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -458,6 +455,7 @@ src/usa/itcm/queue_canvas_to_vram_dma_copy.c	mw_calls_m2c_size_usa_itcm_00000_ar
 src/usa/itcm/random_range_inclusive.c	mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_abi_itcm_00000_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/read_packed_tile_region.cpp	mw_calls_typed_size_itcm_01ff8ab0_usa_ReadPackedTileRegion_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/render_all_microgame_objects.cpp	mw_calls_typed_size_itcm_01ffdb48_usa_idavirtual_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/itcm/reset_microgame_object_state.cpp	mw_calls_typed_size_exact_itcm_01ff90e4_usa_ResetMicrogameObjectState_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/reset_microgame_runtime.c	mw_calls_typed_sweep_sp2p4_o2p_usa_m2c_stackargs_optlevels_itcm_00040_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/restart_microgame_runtime.c	mw_calls_typed_ghidra_itcm_01ff9d5c_usa_ghidra_virtual_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/run_microgame_object_rules.cpp	mw_calls_typed_size_itcm_01ffb374_usa_RunMicrogameObjectRules_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -465,6 +463,8 @@ src/usa/itcm/seed_microgame_random_state.cpp	mw_calls_typed_size_itcm_01ff813c_u
 src/usa/itcm/set_canvas_pixel.c	mw_calls_typed_size_itcm_01ff89bc_usa_forwarded_arg_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/start_microgame_bounded_motion.cpp	mw_calls_typed_size_exact_itcm_01ffd948_usa_StartMicrogameBoundedMotion_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/submit_microgame_object_position.cpp	mw_calls_typed_size_itcm_01ffdcbc_usa_SubmitMicrogameObjectPosition_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/itcm/test_microgame_object_in_rectangle.cpp	mw_calls_typed_size_exact_itcm_01ff9a30_usa_TestMicrogameObjectInRectangle_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/itcm/test_microgame_object_overlap.cpp	mw_calls_typed_size_exact_itcm_01ff97f0_usa_TestMicrogameObjectOverlap_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/test_object_pixel_at_point.cpp	mw_calls_typed_size_itcm_01ff9700_usa_TestObjectPixelAtPoint_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/update_attached_object_positions.cpp	mw_calls_typed_size_itcm_01ffd420_usa_UpdateAttachedObjectPositions_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/itcm/update_microgame_input_and_simulation.cpp	mw_calls_typed_size_itcm_01ffae8c_usa_UpdateMicrogameInputAndSimulation_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -474,7 +474,6 @@ src/usa/itcm/update_rule_contact_edge.cpp	mw_calls_typed_size_itcm_01ff96b8_usa_
 src/usa/itcm/write_packed_tile_region.cpp	mw_calls_typed_size_itcm_01ff8bc4_usa_WritePackedTileRegion_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/_nonmatching/advance_widget_motion.cpp	mw_calls_typed_size_main_02011a18_usa_AdvanceWidgetMotion_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/_nonmatching/init_canvas_displacement_field.cpp	mw_calls_typed_size_main_02015bb4_usa_InitCanvasDisplacementField_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/display/_nonmatching/insert_child.cpp	mw_calls_typed_size_main_0201108c_usa_InsertChild_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/_nonmatching/update_burst_particles.cpp	mw_calls_typed_size_main_020164bc_usa_UpdateBurstParticles_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/add_display_child.cpp	mw_calls_typed_size_main_02010eb0_usa_AttachChildToVector_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/add_radio_button.cpp	mw_calls_typed_size_main_02011c68_usa_AttachWidgetWithCallbacks_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -528,6 +527,7 @@ src/usa/main/display/init_canvas_flood_fill.c	mw_calls_typed_sweep_sp2p4_usa_m2c
 src/usa/main/display/init_canvas_pattern_ellipse.cpp	mw_calls_typed_size_main_02014a08_usa_InitAlternateCanvasShapeBounds_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/init_mic_sampling.cpp	mw_calls_typed_size_main_02017760_usa_InitSampleBuffer_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/init_pitch_detector.cpp	mw_calls_typed_size_main_02017ab4_usa_InitWaveCurve_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/display/insert_child.cpp	mw_calls_typed_size_exact_main_0201108c_usa_InsertChild_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/map_tile_layer_to_bg.cpp	mw_calls_typed_size_main_020169b0_usa_DrawTileGraphicToLayers_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/mic_tile_help_text.c	mw_calls_typed_small_main_020167d0_usa_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/display/on_radio_button_pressed.cpp	mw_calls_typed_size_main_02011e74_usa_selection_callback_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -575,9 +575,7 @@ src/usa/main/display/upload_tile_layer.c	mw_calls_typed_o2p_main_02016860_usa_as
 src/usa/main/display/widget_children_visibility.c	mw_calls_typed_size_main_usa_240_1_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/_nonmatching/copy_object_animation.cpp	mw_calls_typed_size_main_0202f5e8_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/_nonmatching/copy_object_animation.py	mw_calls_typed_size_main_0202f5e8_usa_Function_arm.py	differential test setup
-src/usa/main/game_systems/_nonmatching/draw_number.cpp	mw_calls_typed_size_main_02037970_usa_DrawNumber_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/_nonmatching/init_scene_globals.cpp	mw_calls_typed_size_main_02028050_usa_InitializeSceneRuntime_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/game_systems/_nonmatching/set_circle_window.cpp	mw_calls_typed_size_main_02037f5c_usa_SetCircleWindow_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/add_collected_item.cpp	mw_calls_typed_size_main_0202a6d0_usa_AddCollectedItem_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/advance_script_command.c	mw_calls_typed_size_main_02034ec0_usa_ast_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/append_animation_frame.cpp	mw_calls_typed_size_exact_main_0202eed8_usa_AppendAnimationFrame_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -652,6 +650,7 @@ src/usa/main/game_systems/destruct_scene_base.c	mw_calls_typed_main_0203553c_usa
 src/usa/main/game_systems/display_sprite_records.c	mw_calls_typed_small_main_020315e4_usa_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/draw_message_bar_text.cpp	mw_calls_typed_size_main_0203724c_usa_DrawPromptMessage_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/draw_microgame_thumbnail.cpp	mw_calls_typed_size_exact_main_0202c934_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/game_systems/draw_number.cpp	mw_calls_typed_size_exact_main_02037970_usa_DrawNumber_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/draw_number_alt.cpp	mw_calls_typed_size_exact_main_02037ad4_usa_DrawNumberAlt_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/draw_object_art_icon.c	mw_calls_typed_size_main_0202cce8_usa_refined_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/draw_prompt_window_text.c	mw_calls_typed_o2p_main_02037ebc_usa_ast_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
@@ -765,6 +764,7 @@ src/usa/main/game_systems/save_manager_sales_scores.c	mw_calls_typed_size_small_
 src/usa/main/game_systems/saved_art_info.c	mw_calls_m2c_size_usa_main_01400_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 ARM
 src/usa/main/game_systems/scene_globals_reset.c	mw_calls_typed_small_main_020280f4_usa_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/seek_tempo_timing.c	mw_calls_typed_main_02034728_usa_branches_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/game_systems/set_circle_window.cpp	mw_calls_typed_size_exact_main_02037f5c_usa_SetCircleWindow_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/set_display_sprite_frame.c	mw_calls_m2c_context_usa_main_01520_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/main/game_systems/set_item_status.c	mw_calls_typed_size_main_0202a478_usa_game_accessor_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/set_lesson_progress.c	mw_calls_typed_size_main_0202a4a0_usa_game_accessor_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
@@ -805,10 +805,8 @@ src/usa/main/game_systems/write_checksummed_save_block.c	mw_calls_typed_main_usa
 src/usa/main/game_systems/write_creation_to_pair_slot.c	mw_calls_typed_o2p_main_0202c52c_usa_related_routine_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/write_creation_to_shelf.c	mw_calls_typed_sweep_sp2p4_o2p_usa_m2c_stackargs_optlevels_main_01360_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/game_systems/write_rule_bits.cpp	mw_calls_typed_size_main_0202d610_usa_WriteRuleBits_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/graphics/_nonmatching/advance_keyframes.cpp	mw_calls_typed_size_main_0200cdc4_usa_AdvanceKeyframes_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/graphics/_nonmatching/parse_message.cpp	mw_calls_typed_size_main_0200ba7c_usa_ParseMessage_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/graphics/_nonmatching/parse_message.py	mw_calls_typed_size_main_0200ba7c_usa_ParseMessage_arm.py	differential test setup
 src/usa/main/graphics/add_tilemap_cell_palette.c	mw_calls_typed_sweep_sp2p4_size_usa_m2c_context_main_00280_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/graphics/advance_keyframes.cpp	mw_calls_typed_size_exact_main_0200cdc4_usa_AdvanceKeyframes_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/graphics/advance_track_to_midpoint.cpp	mw_calls_typed_backend_arm7ej_size_main_0200d420_usa_AdvanceTrackToMidpoint_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto -proc arm7ej ARM
 src/usa/main/graphics/alloc_tilemap_buffer.c	mw_calls_typed_main_02008cb4_usa_ast_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/graphics/allocate_tilemap_cells.c	mw_calls_typed_size_main_02008d08_usa_value_layout_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
@@ -902,6 +900,7 @@ src/usa/main/graphics/move_display_object_to_object.c	mw_calls_typed_sweep_sp2p4
 src/usa/main/graphics/notify_motion_at_end.cpp	mw_calls_typed_size_exact_main_0200e9b4_usa_NotifyAnimationEnd_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/graphics/notify_motion_at_start.cpp	mw_calls_typed_size_main_0200e960_usa_callback_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/graphics/oam_affine_capacity.c	mw_calls_m2c_usa_main_00320_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
+src/usa/main/graphics/parse_message.cpp	mw_calls_typed_size_exact_main_0200ba7c_usa_ParseMessage_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/graphics/play_motion_with_callback.cpp	mw_calls_typed_size_main_0200ee5c_usa_SetAnimationCallback_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/graphics/push_animation_keyframe.c	mw_calls_typed_sweep_sp2p4_usa_m2c_frames_main_00400_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/graphics/push_motion_keyframe.c	mw_calls_typed_ghidra_main_0200d78c_usa_ghidra_infer_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
@@ -1332,7 +1331,6 @@ src/usa/main/lib_nitro/wm_parent_init.c	mw_calls_m2c_usa_main_04240_arm.c	mwccar
 src/usa/main/menu_ui/_nonmatching/load_keyboard.cpp	mw_calls_typed_size_main_0203ac8c_usa_InitializeNameKeyboardLayout_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/_nonmatching/scroll_balloon_text_rows.cpp	mw_calls_typed_size_main_020431e0_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/_nonmatching/scroll_balloon_text_rows.py	mw_calls_typed_size_main_020431e0_usa_Function_arm.py	differential test setup
-src/usa/main/menu_ui/_nonmatching/size_prompt_to_text.cpp	mw_calls_typed_size_main_020388fc_usa_SizePromptToText_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/_nonmatching/upload_sprite_frame.cpp	mw_calls_typed_size_main_02045a08_usa_UploadSpriteFrame_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/balloon_message_show.c	mw_calls_m2c_usa_main_01920_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/main/menu_ui/balloon_panel_event_proc.c	mw_calls_typed_small_main_02044cf8_usa_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
@@ -1533,6 +1531,7 @@ src/usa/main/menu_ui/show_prompt_single_a.cpp	mw_calls_typed_size_main_02038514_
 src/usa/main/menu_ui/show_prompt_single_b.cpp	mw_calls_typed_size_main_02038600_usa_ConfigurePromptWindow_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/show_sized_prompt_choice2.cpp	mw_calls_typed_size_main_02038a28_usa_ConfigurePromptPositions_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/show_timed_bar_text.cpp	mw_calls_typed_size_exact_main_0203956c_usa_AnimatePromptText_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/menu_ui/size_prompt_to_text.cpp	mw_calls_typed_size_exact_main_020388fc_usa_SizePromptToText_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/slide_case_in.c	mw_calls_typed_main_02042694_usa_related_routine_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/slide_case_out.c	mw_calls_typed_sweep_sp2p4_usa_m2c_aggregate_main_01880_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/start_shelf_load.cpp	mw_calls_typed_size_main_0203efcc_usa_callback_request_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -1551,7 +1550,6 @@ src/usa/main/menu_ui/wait_shelf_load.cpp	mw_calls_typed_size_exact_main_0203f0ac
 src/usa/main/menu_ui/wait_shelf_load_quietly.c	mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_main_01800_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/menu_ui/widget_hop_message_bar.c	mw_calls_m2c_context_usa_main_01680_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/main/menu_ui/write_shelf_record.cpp	mw_calls_typed_size_exact_main_020401b0_usa_SaveData_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/script/_nonmatching/script_cmd_wait_control.cpp	mw_calls_typed_size_main_020486d4_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/script/array_free_error.c	mw_calls_m2c_usa_main_02120_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/main/script/array_map_getsockname.c	mw_calls_typed_main_usa_1140_1_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/script/change_event_object.cpp	mw_calls_typed_size_main_0204eee8_usa_ConfigureSceneEntrySprites_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -1634,6 +1632,7 @@ src/usa/main/script/script_cmd_slot_flags.cpp	mw_calls_typed_size_main_02048528_
 src/usa/main/script/script_cmd_slot_position.cpp	mw_calls_typed_size_main_02048cbc_usa_ReadSlotCoordinates_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/script/script_cmd_stage_picture.cpp	mw_calls_typed_size_main_0204b790_usa_SetSceneScriptParameters_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/script/script_cmd_touch_flag.cpp	mw_calls_typed_size_main_02049104_usa_SetScriptFlag_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/script/script_cmd_wait_control.cpp	mw_calls_typed_size_exact_main_020486d4_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/script/script_cmd_wait_prompt.c	mw_calls_typed_sweep_sp2p4_size_usa_m2c_abi_main_02000_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/script/script_cmd_window_message.c	mw_calls_typed_sp1p5_size_main_0204bdcc_usa_ast_arm.c	mwccarm 2.0/sp1p5 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/script/script_instruments_flags.c	mw_calls_typed_sweep_sp2p4_usa_m2c_abi_main_02040_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
@@ -1647,9 +1646,6 @@ src/usa/main/script/show_event_picture.c	mw_calls_typed_size_main_0204f318_usa_t
 src/usa/main/script/start_event_script.cpp	mw_calls_typed_size_main_0204ed34_usa_BindSceneScriptControls_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/script/unload_event_scene.cpp	mw_calls_typed_main_0204e794_usa_cppvirtual_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/script/update_event_scene.cpp	mw_calls_typed_main_0204d774_usa_cppvirtual_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/system/_nonmatching/delete_all_children.cpp	mw_calls_typed_size_main_02001a88_usa_cppvirtual_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/system/_nonmatching/update_touch_samples.cpp	mw_calls_typed_size_main_02005070_usa_UpdateTouchSamples_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/system/_nonmatching/update_touch_samples.py	mw_calls_typed_size_main_02005070_usa_UpdateTouchSamples_arm.py	differential test setup
 src/usa/main/system/acquire_device_lock.cpp	mw_calls_typed_size_main_02007780_usa_AcquireDeviceLock_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/alloc_sound_heaps.cpp	mw_calls_typed_size_exact_main_02005dc0_usa_AllocateWorkBuffers_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/allocate_scene_memory.cpp	mw_calls_typed_size_main_02027ae0_usa_AllocateSceneMemory_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -1680,6 +1676,7 @@ src/usa/main/system/cpu_set.cpp	mw_calls_asm_main_0200013e_usa_asm_thumb.cpp	mwc
 src/usa/main/system/create_scene.cpp	mw_calls_typed_size_main_02026e10_usa_CreateScene_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/create_scene_for_mode.c	mw_calls_typed_o2p_main_02002620_usa_object_state_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/create_scene_manager.cpp	mw_calls_typed_size_main_02027ff8_usa_AttachSceneResource_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/system/delete_all_children.cpp	mw_calls_typed_size_exact_main_02001a88_usa_cppvirtual_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/deleting_destruct_scene_manager.c	mw_calls_typed_size_main_020020c0_usa_control_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/destruct_scene_manager.c	mw_calls_typed_size_main_02001f60_usa_related_routine_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/dispatch_collection_items.cpp	mw_calls_typed_size_main_02001750_usa_DispatchCollectionItems_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -1787,6 +1784,7 @@ src/usa/main/system/update_positive_priority_children.cpp	mw_calls_typed_size_ma
 src/usa/main/system/update_scene_stack.cpp	mw_calls_typed_size_main_020022d0_usa_UpdateSceneStack_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/update_sound_volume_fade.cpp	mw_calls_typed_size_main_02005ec8_usa_UpdateSoundVolumeFade_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/update_task.cpp	mw_calls_typed_main_020013c4_usa_cppvirtual_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/system/update_touch_samples.cpp	mw_calls_typed_size_exact_main_02005070_usa_UpdateTouchSamples_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/system/utf8_irq_handlers.c	mw_calls_m2c_usa_main_00000_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/main/system/v_blank_intr_wait.cpp	mw_calls_asm_main_020001cc_usa_asm_thumb.cpp	mwccarm 2.0/sp2p4 -O4,p C++ Thumb
 src/usa/main/system/wait_by_loop.cpp	mw_calls_asm_main_0200066c_usa_asm_thumb.cpp	mwccarm 2.0/sp2p4 -O4,p C++ Thumb
@@ -1887,11 +1885,6 @@ src/usa/main/wifi/update_transfer_worker.cpp	mw_calls_typed_size_main_02021090_u
 src/usa/main/wifi/user_data_nd_control.c	mw_calls_m2c_usa_main_01080_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/main/wifi/user_data_nd_count.c	mw_calls_typed_sweep_sp2p4_usa_m2c_main_01080_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wifi/wireless_parent_callbacks.c	mw_calls_m2c_usa_main_00960_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
-src/usa/main/wireless/_nonmatching/select_mp_sender.cpp	mw_calls_typed_size_main_0201c9d4_usa_SelectNextItem_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/wireless/_nonmatching/select_mp_sender.py	mw_calls_typed_size_main_0201c9d4_usa_SelectNextItem_arm.py	differential test setup
-src/usa/main/wireless/_nonmatching/update_mp_connections.cpp	mw_calls_typed_size_main_0201f048_usa_UpdateChannelStates_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/main/wireless/_nonmatching/update_mp_connections.py	mw_calls_typed_size_main_0201f048_usa_UpdateChannelStates_arm.py	differential test setup
-src/usa/main/wireless/_nonmatching/wireless_update.cpp	mw_calls_typed_size_main_0201a108_usa_WirelessUpdate_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/ack_mp_send_window.cpp	mw_calls_typed_main_0201c868_usa_m2cvirtual_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/add_channel_entry.cpp	mw_calls_typed_size_main_0201afa8_usa_AddChannelEntry_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/advance_mp_recv_window.c	mw_calls_size_main_0201ce00_usa_call_args_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 ARM
@@ -2016,6 +2009,7 @@ src/usa/main/wireless/reset_mp_state_machine.cpp	mw_calls_typed_size_main_0201e9
 src/usa/main/wireless/reset_packet_ring.cpp	mw_calls_typed_size_main_0201a9e8_usa_ResetSlotQueue_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/run_mp_steps.cpp	mw_calls_typed_size_exact_main_0201ec24_usa_RunChannelHandlers_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/select_mp_packet_data_size.cpp	mw_calls_typed_size_main_0201d820_usa_SelectChannelTransferSize_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/wireless/select_mp_sender.cpp	mw_calls_typed_size_exact_main_0201c9d4_usa_SelectNextItem_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/service_send_queue.cpp	mw_calls_typed_size_exact_main_0201b56c_usa_ServiceSendQueue_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/set_channel_active.cpp	mw_calls_typed_size_main_0201a75c_usa_SetChannelActive_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/set_mp_connection.c	mw_calls_typed_o2p_main_0201f248_usa_return_path_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
@@ -2037,8 +2031,10 @@ src/usa/main/wireless/update_channel_retry_timer.cpp	mw_calls_typed_main_0201886
 src/usa/main/wireless/update_child_states.cpp	mw_calls_typed_size_exact_main_0201ace4_usa_UpdateChildStates_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/update_mic_pitch_level.c	mw_calls_typed_size_main_02018410_usa_recovered_types_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/update_mp_busy_flag.cpp	mw_calls_typed_size_main_0201ebe0_usa_UpdateChannelPendingFlag_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/wireless/update_mp_connections.cpp	mw_calls_typed_size_exact_main_0201f048_usa_UpdateChannelStates_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/update_mp_receivers.c	mw_calls_typed_size_main_0201cce4_usa_arithmetic_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/update_mp_session.cpp	mw_calls_typed_size_main_0201e4dc_usa_UpdateChannelState_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/main/wireless/wireless_update.cpp	mw_calls_typed_size_exact_main_0201a108_usa_WirelessUpdate_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/main/wireless/wireless_wm_callbacks.c	mw_calls_m2c_usa_main_00920_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/ov000_title/_nonmatching/update_title_sequence.cpp	mw_calls_typed_size_ov000_021de96c_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov000_title/_nonmatching/update_title_sequence.py	mw_calls_typed_size_ov000_021de96c_usa_Function_arm.py	differential test setup
@@ -2088,8 +2084,6 @@ src/usa/ov001_main_menu/update_main_menu_scene.cpp	mw_calls_typed_cw12_size_ov00
 src/usa/ov001_main_menu/zoom_main_menu_pictures.c	mw_calls_size_ov001_021dfb54_usa_recovered_operand_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 ARM
 src/usa/ov002_shop/_nonmatching/draw_ranking_line.cpp	mw_calls_typed_size_ov002_021e8dd8_usa_DrawMenuRecordTextRow_sampled_fields_trial_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov002_shop/_nonmatching/load_ranking_entry_names.cpp	mw_calls_typed_size_ov002_021ebb80_usa_CopyMenuRecordText_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov002_shop/_nonmatching/update_daily_records.cpp	mw_calls_typed_size_ov002_021ebeec_usa_UpdateDailyRecords_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov002_shop/_nonmatching/update_daily_records.py	mw_calls_typed_size_ov002_021ebeec_usa_UpdateDailyRecords_arm.py	differential test setup
 src/usa/ov002_shop/activate_menu_cursor_selection.cpp	mw_calls_typed_size_ov002_021e1b58_usa_ActivateMenuCursorSelection_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov002_shop/announce_stage_themes.cpp	mw_calls_typed_size_ov002_021e5884_usa_OpenSelectedEntryPrompt_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov002_shop/apply_stage_theme.c	mw_calls_typed_ghidra_ov002_021e46d4_usa_ghidra_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
@@ -2247,6 +2241,7 @@ src/usa/ov002_shop/toggle_menu_panel_mode.cpp	mw_calls_typed_size_ov002_021e2ff4
 src/usa/ov002_shop/unlock_final_menu_entries.cpp	mw_calls_typed_size_exact_ov002_021e26b0_usa_UnlockFinalMenuEntries_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov002_shop/unlock_stage5.c	mw_calls_typed_size_ov002_021e249c_usa_point_update_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov002_shop/unlock_stage6.c	mw_calls_typed_size_ov002_021e2604_usa_point_update_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov002_shop/update_daily_records.cpp	mw_calls_typed_size_exact_ov002_021ebeec_usa_UpdateDailyRecords_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov002_shop/update_menu_cursor_selection.cpp	mw_calls_typed_size_ov002_021e1c28_usa_UpdateMenuCursorSelection_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov002_shop/update_preview_music.cpp	mw_calls_typed_size_ov002_021ec888_usa_AdvanceMenuMusicSequence_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov002_shop/update_shop_frame.cpp	mw_calls_typed_size_ov002_021dfe30_usa_UpdateMenuPageScroll_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -2390,13 +2385,7 @@ src/usa/ov004_company/update_result_room.cpp	mw_calls_typed_size_ov004_021e98b8_
 src/usa/ov004_company/update_swing_sprite.cpp	mw_calls_typed_size_exact_ov004_021deccc_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov004_company/update_technique_buttons.c	mw_calls_typed_size_ov004_021e57ac_usa_arithmetic_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/_nonmatching/count_registered_friend.cpp	mw_calls_typed_size_ov005_021f8634_usa_IncrementTransferCounter_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov005_center_transfer/_nonmatching/draw_crate_items.cpp	mw_calls_typed_size_ov005_021eda80_usa_field_method_indexed_raw_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov005_center_transfer/_nonmatching/draw_friend_number.cpp	mw_calls_typed_size_ov005_021fed60_usa_DisplayTransferEntryNumber_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov005_center_transfer/_nonmatching/draw_store_rows.cpp	mw_calls_typed_size_ov005_021f478c_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/_nonmatching/sort_store_games_by_key.cpp	mw_calls_typed_size_ov005_021f543c_usa_SortTransferRecordsByKey_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov005_center_transfer/_nonmatching/step_store_download.cpp	mw_calls_typed_size_ov005_021f2db0_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov005_center_transfer/_nonmatching/step_store_download.py	mw_calls_typed_size_ov005_021f2db0_usa_Function_arm.py	differential test setup
-src/usa/ov005_center_transfer/_nonmatching/try_product.cpp	mw_calls_typed_size_ov005_02202d18_usa_OpenTransferredItemScene_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/accept_friend_code.cpp	mw_calls_typed_size_ov005_021f90c4_usa_CommitFriendCode_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/accept_friend_name.cpp	mw_calls_typed_size_ov005_021f8b58_usa_CommitSavedEntryText_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/accept_partner.cpp	mw_calls_typed_size_ov005_021fe554_usa_ShowSceneCallbackPrompt_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -2489,8 +2478,11 @@ src/usa/ov005_center_transfer/draw_center_scene.cpp	mw_calls_typed_ov005_021e0fe
 src/usa/ov005_center_transfer/draw_centered_board_text.cpp	mw_calls_typed_size_exact_ov005_021fc768_usa_DrawSceneText_nearprofiles_trial_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/draw_challenge_theme.cpp	mw_calls_typed_size_exact_ov005_021f031c_usa_DrawTransferRecordDates_knownproto_trial_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/draw_challenge_time_left.cpp	mw_calls_typed_size_ov005_021f0680_usa_DrawTransferTimeRemaining_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov005_center_transfer/draw_crate_items.cpp	mw_calls_typed_size_exact_ov005_021eda80_usa_field_method_indexed_raw_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/draw_friend_list.cpp	mw_calls_typed_size_exact_ov005_021fee74_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov005_center_transfer/draw_friend_number.cpp	mw_calls_typed_size_exact_ov005_021fed60_usa_DisplayTransferEntryNumber_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/draw_notice_page.c	mw_calls_typed_size_ov005_021e452c_usa_stack_layout_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov005_center_transfer/draw_store_rows.cpp	mw_calls_typed_size_exact_ov005_021f478c_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/draw_theme_dates.cpp	mw_calls_typed_size_exact_ov005_021f57c4_usa_UpdateTransferRecordDigits_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/draw_theme_flag_numbers.cpp	mw_calls_typed_size_exact_ov005_021f5654_usa_UpdateTransferRecordDigits_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/draw_theme_title.cpp	mw_calls_typed_size_ov005_021f5970_usa_DrawSceneText_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -2882,6 +2874,7 @@ src/usa/ov005_center_transfer/start_wii_shelf.c	mw_calls_typed_size_ov005_021e88
 src/usa/ov005_center_transfer/step_bio_request.c	mw_calls_typed_sweep_sp2p4_usa_m2c_aggregate_ov005_00520_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/step_blocked_screen.c	mw_calls_typed_ov005_usa_600_1_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/step_delivery.cpp	mw_calls_typed_size_exact_ov005_021fb390_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov005_center_transfer/step_store_download.cpp	mw_calls_typed_size_exact_ov005_021f2db0_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/step_store_game_request.c	mw_calls_typed_sweep_sp2p4_usa_m2c_aggregate_ov005_00480_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/step_wifi_progress.cpp	mw_calls_typed_size_ov005_02200e60_usa_AdvanceTimedTransferPrompt_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/stock_product.c	mw_calls_typed_sweep_sp2p4_usa_m2c_stackargs_objects_ov005_00560_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
@@ -2903,6 +2896,7 @@ src/usa/ov005_center_transfer/store_shelf_tabs.c	mw_calls_m2c_usa_ov005_00440_ar
 src/usa/ov005_center_transfer/swap_catalogs.c	mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_aggregate_ov005_00080_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/tabs_box_choice.c	mw_calls_m2c_usa_ov005_00080_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/ov005_center_transfer/theme_files_crate_friends.c	mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov005_00280_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov005_center_transfer/try_product.cpp	mw_calls_typed_size_exact_ov005_02202d18_usa_OpenTransferredItemScene_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/turn_case.c	mw_calls_typed_o2p_ov005_021fd1e0_usa_call_args_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/unpack_bio.c	mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov005_00520_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov005_center_transfer/unpack_crate_item.c	mw_calls_typed_sp1p5_size_ov005_021ee960_usa_pair_copy_arm.c	mwccarm 2.0/sp1p5 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
@@ -3104,7 +3098,6 @@ src/usa/ov008_makermatic/start_maker_slot_screen.cpp	mw_calls_typed_size_ov008_0
 src/usa/ov008_makermatic/toggle_maker_matic_music.cpp	mw_calls_typed_size_exact_ov008_021e0238_usa_ToggleRecordMenuMusic_knownproto_trial_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov008_makermatic/update_maker_matic_frame.cpp	mw_calls_typed_dsi12_o2p_ov008_021deca4_usa_embedded_dispatch_arm.cpp	mwccarm dsi/1.2p2 -O2,p C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov008_makermatic/update_maker_slot_buttons.cpp	mw_calls_typed_size_ov008_021e2f18_usa_UpdateRecordSlotActions_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov009_message_board/_nonmatching/position_board_scroll_bar.cpp	mw_calls_typed_size_ov009_021e01c4_usa_PositionMenuScrollBar_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov009_message_board/begin_scroll_bar_drag.cpp	mw_calls_typed_size_ov009_021dfd90_usa_BeginScrollBarDrag_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov009_message_board/construct_message_board.c	mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_control_ov009_00000_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov009_message_board/draw_message_board.cpp	mw_calls_typed_ov009_021deafc_usa_cppvirtual_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ -gccext,on -char signed -inline on,noauto ARM
@@ -3116,6 +3109,7 @@ src/usa/ov009_message_board/message_board_destruct.c	mw_calls_typed_sweep_sp2p4_
 src/usa/ov009_message_board/message_board_start_leave.c	mw_calls_m2c_usa_ov009_00000_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/ov009_message_board/message_board_thunks.c	clang_calls_thunks_ov009_021e0ef0_usa_arm.c	clang -O2 ARM
 src/usa/ov009_message_board/page_scroll_bar_at_touch.cpp	mw_calls_typed_size_ov009_021dfaf4_usa_PageScrollBarAtTouch_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov009_message_board/position_board_scroll_bar.cpp	mw_calls_typed_size_exact_ov009_021e01c4_usa_PositionMenuScrollBar_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov009_message_board/press_message_board_back.c	mw_calls_typed_sp1p5_size_ov009_021dffdc_usa_point_update_arm.c	mwccarm 2.0/sp1p5 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov009_message_board/refresh_thread_rows.cpp	mw_calls_typed_size_ov009_021e0bc0_usa_RefreshMenuListEntrySprites_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov009_message_board/release_message_board_resources.cpp	mw_calls_typed_ov009_021df5ac_usa_cppvirtual_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ -gccext,on -char signed -inline on,noauto ARM
@@ -3460,8 +3454,6 @@ src/usa/ov015_job_editor/show_job_editor_tab.cpp	mw_calls_typed_size_ov015_021df
 src/usa/ov015_job_editor/update_job_delete_button.c	mw_calls_typed_sweep_sp2p4_usa_m2c_ov015_00040_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov015_job_editor/update_job_editor.cpp	mw_calls_typed_size_ov015_021ded20_usa_ScrollSceneLayerDiagonally_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov015_job_editor/warn_job_changes_lost.cpp	mw_calls_typed_size_ov015_021e0ac8_usa_SetupPrompt_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov016_ship/_nonmatching/open_ship_logo_page.cpp	mw_calls_typed_size_ov016_021e3470_usa_OpenScenePaletteScreen_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov016_ship/_nonmatching/open_ship_package_page.cpp	mw_calls_typed_size_ov016_021e2ffc_usa_OpenRecordSelectionScreen_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/advance_lesson_and_start_saving_window.cpp	mw_calls_typed_size_ov016_021e0810_usa_UpdateSceneRecordProgress_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/bring_ship_truck.c	mw_calls_typed_size_ov016_021e2094_usa_point_update_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/call_release_scene_resources_ov016.c	mw_calls_m2c_usa_ov016_00000_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
@@ -3489,6 +3481,8 @@ src/usa/ov016_ship/load_ship_truck.cpp	mw_calls_typed_size_ov016_021e2140_usa_St
 src/usa/ov016_ship/make_ship_code.cpp	mw_calls_typed_size_ov016_021e05c4_usa_SelectFourCharacterLabel_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/open_ship_description_page.cpp	mw_calls_typed_size_ov016_021e3dec_usa_OpenTextPreviewEditor_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/open_ship_lock_page.c	mw_calls_typed_size_ov016_021e390c_usa_ast_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov016_ship/open_ship_logo_page.cpp	mw_calls_typed_size_exact_ov016_021e3470_usa_OpenScenePaletteScreen_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov016_ship/open_ship_package_page.cpp	mw_calls_typed_size_exact_ov016_021e2ffc_usa_OpenRecordSelectionScreen_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/open_ship_page_after_fade.c	mw_calls_typed_o2s_ov016_021e2688_usa_point_update_arm.c	mwccarm 2.0/sp2p4 -O2,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/play_ship_intro_first.cpp	mw_calls_typed_size_ov016_021e1258_usa_ActivateSelectedSceneWidget_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/play_ship_intro_second.cpp	mw_calls_typed_size_ov016_021e1304_usa_ActivateSelectedSceneWidget_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -3525,12 +3519,6 @@ src/usa/ov016_ship/start_ship_zoom.c	mw_calls_m2c_context_usa_ov016_00040_arm.c	
 src/usa/ov016_ship/start_shipping_animation.cpp	mw_calls_typed_size_ov016_021e2abc_usa_InitializeSceneSelectionWidgets_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/update_ship_screen.cpp	mw_calls_typed_size_ov016_021deecc_usa_AdvanceSceneScrollPosition_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov016_ship/wait_for_ship_save.cpp	mw_calls_typed_ov016_021e1fcc_usa_game_callback_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov017_graphics_editor/_nonmatching/build_text_tool_image.cpp	mw_calls_typed_size_ov017_021f0d50_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov017_graphics_editor/_nonmatching/construct_graphics_editor_paint_scene.cpp	mw_calls_typed_size_ov017_021de4e0_usa_ConstructSceneWidgetArrays_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov017_graphics_editor/_nonmatching/draw_pattern_tool_icon.cpp	mw_calls_typed_size_ov017_021efc38_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov017_graphics_editor/_nonmatching/draw_pattern_tool_icon.py	mw_calls_typed_size_ov017_021efc38_usa_Function_arm.py	differential test setup
-src/usa/ov017_graphics_editor/_nonmatching/on_graphics_canvas_touch_up.cpp	mw_calls_typed_size_ov017_021e5df8_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov017_graphics_editor/_nonmatching/on_graphics_canvas_touch_up.py	mw_calls_typed_size_ov017_021e5df8_usa_Function_arm.py	differential test setup
 src/usa/ov017_graphics_editor/_nonmatching/rotate_selection_buffer.cpp	mw_calls_typed_size_ov017_021f131c_usa_RotateSelectionClockwise_nearprofiles_trial_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/_nonmatching/rotate_selection_buffer.py	mw_calls_typed_size_ov017_021f131c_usa_RotateSelectionClockwise_nearprofiles_trial_tested_arm.py	differential test setup
 src/usa/ov017_graphics_editor/_nonmatching/step_animation_player.cpp	mw_calls_typed_size_ov017_021ee86c_usa_field_method_indexed_raw_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -3556,6 +3544,7 @@ src/usa/ov017_graphics_editor/apply_graphics_selection.cpp	mw_calls_typed_size_o
 src/usa/ov017_graphics_editor/arrange_editor_frame_previews.cpp	mw_calls_typed_size_exact_ov017_021fe9f0_usa_ArrangeEditorFramePreviews_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/begin_object_frame_creation.cpp	mw_calls_typed_size_ov017_021f8e94_usa_BeginObjectFrameCreation_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/build_rotated_stamp_image.cpp	mw_calls_typed_size_exact_ov017_021f0180_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov017_graphics_editor/build_text_tool_image.cpp	mw_calls_typed_size_exact_ov017_021f0d50_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/cancel_animation_name.cpp	mw_calls_typed_size_ov017_021fbb44_usa_PositionGraphicsPanel_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/cancel_graphics_sub_tool.c	mw_calls_typed_sweep_sp2p4_size_usa_m2c_records_members_ov017_00040_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/cancel_new_animation_name.cpp	mw_calls_typed_size_ov017_021fc2f0_usa_CloseObjectNameEditor_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -3581,6 +3570,7 @@ src/usa/ov017_graphics_editor/commit_object_name.cpp	mw_calls_typed_size_ov017_0
 src/usa/ov017_graphics_editor/complete_object_animation_copy.cpp	mw_calls_typed_size_ov017_021fb6a8_usa_CompleteObjectAnimationCopy_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/configure_object_frame_grid.cpp	mw_calls_typed_size_ov017_021fecd4_usa_ConfigureObjectFrameGrid_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/configure_selection_prompt_021eae30.cpp	mw_calls_typed_size_ov017_021eae30_usa_ConfigureSelectionPrompt_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov017_graphics_editor/construct_graphics_editor_paint_scene.cpp	mw_calls_typed_size_exact_ov017_021de4e0_usa_ConstructSceneWidgetArrays_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/construct_graphics_editor_scene_021f669c.c	mw_calls_typed_sweep_sp2p4_usa_m2c_ov017_00240_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/copy_animation_between_objects.cpp	mw_calls_typed_size_ov017_021fb010_usa_CopyAnimationBetweenObjects_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/copy_background_under_object.cpp	mw_calls_typed_size_ov017_021f2b74_usa_DrawEditorBackgroundTiles_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -3598,6 +3588,7 @@ src/usa/ov017_graphics_editor/draw_graphics_editor_brush_panel_021f33b0.c	mw_cal
 src/usa/ov017_graphics_editor/draw_graphics_editor_hint_text.cpp	mw_calls_typed_size_ov017_021eed38_usa_DrawGraphicsEditorHintText_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/draw_object_size_change_021eda54.cpp	mw_calls_typed_size_ov017_021eda54_usa_DrawObjectSizeChange_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/draw_object_tile_cost_summary.c	mw_calls_typed_ov017_021fc968_usa_local_context_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov017_graphics_editor/draw_pattern_tool_icon.cpp	mw_calls_typed_size_exact_ov017_021efc38_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/draw_picker_animation_name.c	mw_calls_typed_sweep_sp2p4_o2p_usa_m2c_stackargs_optlevels_ov017_00080_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/draw_scene_controls_021e469c.cpp	mw_calls_typed_ov017_021e469c_usa_cppvirtual_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/draw_scene_controls_021f75ac.cpp	mw_calls_typed_ov017_021f75ac_usa_cppvirtual_arm.cpp	mwccarm 2.0/sp2p4 -O4,p C++ -gccext,on -char signed -inline on,noauto ARM
@@ -3644,6 +3635,7 @@ src/usa/ov017_graphics_editor/object_lock_copy_data.c	mw_calls_m2c_context_usa_o
 src/usa/ov017_graphics_editor/object_menu_frame_preview.c	mw_calls_m2c_usa_ov017_00320_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
 src/usa/ov017_graphics_editor/on_graphics_canvas_touch_down.cpp	mw_calls_typed_size_exact_ov017_021e53e4_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/on_graphics_canvas_touch_drag.c	mw_calls_typed_sp1p5_size_ov017_021e675c_usa_variable_lifetimes_arm.c	mwccarm 2.0/sp1p5 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov017_graphics_editor/on_graphics_canvas_touch_up.cpp	mw_calls_typed_size_exact_ov017_021e5df8_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/open_animation_name_editor.cpp	mw_calls_typed_size_ov017_021fb87c_usa_RestoreGraphicsSelectionPanel_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/open_animation_source_selector.cpp	mw_calls_typed_size_ov017_021f9a68_usa_OpenAnimationSourceSelector_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov017_graphics_editor/open_animation_source_selector_and_refresh.c	mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_aggregate_ov017_00280_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
@@ -3791,9 +3783,6 @@ src/usa/ov017_graphics_editor/zoom_overlay_tool_icons.c	mw_calls_typed_sweep_sp2
 src/usa/ov018_music_editor/_nonmatching/build_generator_melodic_phrase.cpp	mw_calls_typed_size_ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/_nonmatching/build_generator_melodic_phrase.py	mw_calls_typed_size_ov018_021fa5a8_usa_BuildGeneratorMelodicPhrase_arm.py	differential test setup
 src/usa/ov018_music_editor/_nonmatching/drop_arrangement_pattern.cpp	mw_calls_typed_size_ov018_021f1278_usa_DropArrangementPattern_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov018_music_editor/_nonmatching/open_track_setting_picker.cpp	mw_calls_typed_size_ov018_021f1fd4_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov018_music_editor/_nonmatching/open_track_setting_picker.py	mw_calls_typed_size_ov018_021f1fd4_usa_Function_arm.py	differential test setup
-src/usa/ov018_music_editor/_nonmatching/paste_selected_notes.cpp	mw_calls_typed_size_ov018_021e9dac_usa_PasteSelectedNotes_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/_nonmatching/refresh_pattern_overview.cpp	mw_calls_typed_size_ov018_021eac94_usa_RefreshPatternOverview_nearprofiles_trial_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/_nonmatching/update_note_editor_frame.cpp	mw_calls_typed_size_ov018_021e14a4_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/_nonmatching/update_note_editor_frame.py	mw_calls_typed_size_ov018_021e14a4_usa_Function_arm.py	differential test setup
@@ -3918,9 +3907,11 @@ src/usa/ov018_music_editor/open_song_generator.c	mw_calls_typed_sweep_sp2p4_usa_
 src/usa/ov018_music_editor/open_sound_control_selection_prompt_021f1c64.c	mw_calls_typed_ov018_usa_120_1_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/open_sound_editor_prompt.cpp	mw_calls_typed_size_ov018_021e24e4_usa_OpenSoundEditorPrompt_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/open_sound_options.cpp	mw_calls_typed_size_ov018_021f95d0_usa_OpenSoundOptions_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov018_music_editor/open_track_setting_picker.cpp	mw_calls_typed_size_exact_ov018_021f1fd4_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/open_volume_picker_prompt.cpp	mw_calls_typed_size_ov018_021e5be4_usa_ShowSoundSelectionPrompt_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/paste_copied_sound_pattern.c	mw_calls_typed_ov018_021ef8f4_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/paste_notes_panel_activate.c	mw_calls_typed_sweep_sp2p4_usa_m2c_ov018_00040_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov018_music_editor/paste_selected_notes.cpp	mw_calls_typed_size_exact_ov018_021e9dac_usa_PasteSelectedNotes_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/play_arrangement_drum_preview.c	mw_calls_typed_size_ov018_021f42e8_usa_tables_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/play_channel_pattern_preview_021f41a4.cpp	mw_calls_typed_size_ov018_021f41a4_usa_PlayChannelPatternPreview_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/play_drum_pattern_preview.c	mw_calls_typed_size_ov018_021de614_usa_lines_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
@@ -4058,13 +4049,9 @@ src/usa/ov018_music_editor/update_track_indicator_sprite.c	mw_calls_typed_ov018_
 src/usa/ov018_music_editor/update_track_note_indicator.c	mw_calls_typed_ov018_021f706c_usa_refined_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/upload_drum_preview_tiles.cpp	mw_calls_typed_size_ov018_021def24_usa_UploadDrumPreviewTiles_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov018_music_editor/visible_toggles_exit_prompt.c	mw_calls_m2c_usa_ov018_00240_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
-src/usa/ov019_microgame_editor/_nonmatching/draw_condition_description.cpp	mw_calls_typed_size_ov019_021f3fd4_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov019_microgame_editor/_nonmatching/draw_condition_description.py	mw_calls_typed_size_ov019_021f3fd4_usa_Function_arm.py	differential test setup
 src/usa/ov019_microgame_editor/_nonmatching/init_microgame_editor_scene.cpp	mw_calls_typed_size_ov019_021e078c_usa_SceneInit_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov019_microgame_editor/_nonmatching/open_editor_object_order.cpp	mw_calls_typed_size_ov019_021e3a68_usa_global_method_raw_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/_nonmatching/place_editor_list_panels.cpp	mw_calls_typed_size_ov019_021fbc8c_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/_nonmatching/press_editor_order_object.cpp	mw_calls_typed_size_ov019_021f0d80_usa_global_method_raw_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov019_microgame_editor/_nonmatching/redraw_editor_option_buttons.cpp	mw_calls_typed_size_ov019_021fe774_usa_RefreshEditorItemFocus_nearprofiles_trial_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/_nonmatching/start_editor_example.cpp	mw_calls_typed_size_ov019_021f9724_usa_cppvirtual_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/_nonmatching/step_back_editor_rule_wizard.cpp	mw_calls_typed_size_ov019_021edf18_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/_nonmatching/step_back_editor_rule_wizard.py	mw_calls_typed_size_ov019_021edf18_usa_Function_arm.py	differential test setup
@@ -4114,6 +4101,7 @@ src/usa/ov019_microgame_editor/draw_action_description.cpp	mw_calls_typed_size_e
 src/usa/ov019_microgame_editor/draw_all_object_slot_previews.c	mw_calls_typed_sweep_sp2p4_size_usa_m2c_frames_ov019_00120_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/draw_animation_slot_object_name.c	mw_calls_typed_o2p_ov019_021f1740_usa_related_routine_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/draw_art_playback_labels.cpp	mw_calls_typed_size_exact_ov019_021f6f14_usa_DrawMenuLabels_nearprofiles_trial_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov019_microgame_editor/draw_condition_description.cpp	mw_calls_typed_size_exact_ov019_021f3fd4_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/draw_edited_rule_text.cpp	mw_calls_typed_size_exact_ov019_021f1b0c_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/draw_editor_example_caption.cpp	mw_calls_typed_size_ov019_021f19e4_usa_DrawSceneMessage_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/draw_editor_option_caption.c	mw_calls_typed_sweep_sp2p4_usa_m2c_stackargs_integers_ov019_00240_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
@@ -4181,6 +4169,7 @@ src/usa/ov019_microgame_editor/open_editor_direction_choice.c	mw_calls_typed_o2s
 src/usa/ov019_microgame_editor/open_editor_list_panel.c	mw_calls_typed_size_ov019_021fde10_usa_menu_arguments_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/open_editor_mode_panel.cpp	mw_calls_typed_size_ov019_021ec05c_usa_OpenEditorModePanel_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/open_editor_object_choice.c	mw_calls_typed_o2p_ov019_021ffe5c_usa_recovered_types_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov019_microgame_editor/open_editor_object_order.cpp	mw_calls_typed_size_exact_ov019_021e3a68_usa_global_method_raw_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/open_editor_row_choice.cpp	mw_calls_typed_size_ov019_021feafc_usa_LoadEditorActionChoices_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/open_editor_setup_confirmation.cpp	mw_calls_typed_size_ov019_02202038_usa_LoadEditorRecordTimeline_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/open_editor_speed_choice.cpp	mw_calls_typed_size_ov019_02201d1c_usa_LoadEditorRegionMode_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -4209,6 +4198,7 @@ src/usa/ov019_microgame_editor/press_lesson_exit_button.c	mw_calls_typed_size_ov
 src/usa/ov019_microgame_editor/press_setup_exit_button.cpp	mw_calls_typed_o2p_ov019_021e7f18_usa_SetupPanelPrompt_arm.cpp	mwccarm 2.0/sp2p4 -O2,p C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/press_win_conditions_button.c	mw_calls_typed_o2p_ov019_021e38b0_usa_point_update_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/rebuild_editor_object_draw_list.cpp	mw_calls_typed_size_exact_ov019_021fcaf0_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov019_microgame_editor/redraw_editor_option_buttons.cpp	mw_calls_typed_size_exact_ov019_021fe774_usa_RefreshEditorItemFocus_nearprofiles_trial_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/redraw_setup_text_and_lower_preview.cpp	mw_calls_typed_size_ov019_02204984_usa_TransitionEditorMode_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/refresh_animation_frame_controls.cpp	mw_calls_typed_size_ov019_021f9654_usa_RefreshAnimationFrameControls_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov019_microgame_editor/refresh_art_speed_buttons.cpp	mw_calls_typed_size_ov019_021fb548_usa_UpdateFrameSelectionControls_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -4380,10 +4370,6 @@ src/usa/ov020_microgame_play/toggle_play_pause.cpp	mw_calls_typed_ov020_021e4354
 src/usa/ov020_microgame_play/touch_panel_music_tempo.c	mw_calls_typed_sweep_sp2p4_usa_m2c_ov020_00040_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov020_microgame_play/update_play_palette_cycle.c	mw_calls_typed_o2p_ov020_021e45ac_usa_operand_order_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov020_microgame_play/zoom_command_text.cpp	mw_calls_typed_size_ov020_021e3014_usa_UpdateSceneSpriteScale_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov021_mona_stage/_nonmatching/mona_stage_set_up_session.cpp	mw_calls_typed_size_ov021_021ec50c_usa_field_method_members_raw_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov021_mona_stage/_nonmatching/mona_stage_start_film.cpp	mw_calls_typed_size_ov021_021ebbb4_usa_InitializeAffineSceneIntro_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov021_mona_stage/_nonmatching/mona_stage_update_level_up.cpp	mw_calls_typed_size_ov021_021eacc8_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov021_mona_stage/_nonmatching/mona_stage_update_level_up.py	mw_calls_typed_size_ov021_021eacc8_usa_Function_arm.py	differential test setup
 src/usa/ov021_mona_stage/construct_mona_stage.c	mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov021_00000_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/destruct_mona_stage.c	mw_calls_typed_ghidra_ov021_021e8474_usa_ghidra_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_command_result_update.c	mw_calls_typed_sweep_sp2p4_size_usa_m2c_consensus_tables_ov021_00000_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
@@ -4403,13 +4389,16 @@ src/usa/ov021_mona_stage/mona_stage_open_light.c	mw_calls_m2c_usa_ov021_00040_ar
 src/usa/ov021_mona_stage/mona_stage_prepare_session.cpp	mw_calls_typed_size_ov021_021e90e4_usa_ReloadSceneResources_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_set_score_digits.c	mw_calls_typed_sweep_sp2p4_usa_m2c_abi_ov021_00000_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_set_up.c	mw_calls_typed_ghidra_o2p_ov021_021e8c54_usa_ghidra_dwarf_records_proto_relocated_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov021_mona_stage/mona_stage_set_up_session.cpp	mw_calls_typed_size_exact_ov021_021ec50c_usa_field_method_members_raw_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_show_corridor.cpp	mw_calls_typed_size_exact_ov021_021ece94_usa_ConfigureSceneBackgroundBanks_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_show_product.cpp	mw_calls_typed_size_ov021_021ed1b4_usa_ApplySpriteLayout_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_slide_banner_out.c	mw_calls_typed_sweep_sp2p4_usa_m2c_consensus_ov021_00040_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov021_mona_stage/mona_stage_start_film.cpp	mw_calls_typed_size_exact_ov021_021ebbb4_usa_InitializeAffineSceneIntro_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_start_session_intro.cpp	mw_calls_typed_size_ov021_021eb834_usa_InitializeSceneLayerWidgets_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_thunks.c	clang_calls_thunks_ov021_021ed29c_usa_arm.c	clang -O2 ARM
 src/usa/ov021_mona_stage/mona_stage_update_film.cpp	mw_calls_typed_size_exact_ov021_021ec054_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_update_game_over.cpp	mw_calls_typed_size_ov021_021eb548_usa_UpdateStageLayerTransition_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov021_mona_stage/mona_stage_update_level_up.cpp	mw_calls_typed_size_exact_ov021_021eacc8_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_update_lost_outro.cpp	mw_calls_typed_size_exact_ov021_021ea394_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_update_round_start.cpp	mw_calls_typed_size_ov021_021e9464_usa_UpdateOpeningBackgroundFrames_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov021_mona_stage/mona_stage_update_won_life_outro.cpp	mw_calls_typed_size_ov021_021ea928_usa_UpdateSceneSpriteEntrance_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
@@ -4528,9 +4517,6 @@ src/usa/ov024_orbulon_stage/set_orbulon_sub_bg1.cpp	mw_calls_typed_size_ov024_02
 src/usa/ov024_orbulon_stage/set_orbulon_sub_bg2.cpp	mw_calls_typed_size_ov024_021ef2e0_usa_UpdateLowerBackgroundLayer_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov024_orbulon_stage/show_orbulon_height.c	mw_calls_typed_sweep_sp2p4_o2p_usa_m2c_stackargs_optlevels_ov024_00000_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov024_orbulon_stage/show_orbulon_overlay.c	mw_calls_m2c_size_usa_ov024_00040_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 ARM
-src/usa/ov025_nine_volt_stage/_nonmatching/nine_volt_stage_start_session_intro.cpp	mw_calls_typed_size_ov025_021eeacc_usa_StartScoreDisplayTracks_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov025_nine_volt_stage/_nonmatching/nine_volt_stage_update_level_up.cpp	mw_calls_typed_size_ov025_021edacc_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
-src/usa/ov025_nine_volt_stage/_nonmatching/nine_volt_stage_update_level_up.py	mw_calls_typed_size_ov025_021edacc_usa_Function_arm.py	differential test setup
 src/usa/ov025_nine_volt_stage/deleting_destruct_nine_volt_stage.c	mw_calls_typed_ov025_021e8864_usa_deleting_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov025_nine_volt_stage/destruct_nine_volt_stage.c	mw_calls_typed_ghidra_ov025_021e846c_usa_ghidra_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov025_nine_volt_stage/nine_volt_boss_timeup.c	mw_calls_m2c_usa_ov025_00000_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 ARM
@@ -4553,8 +4539,10 @@ src/usa/ov025_nine_volt_stage/nine_volt_stage_on_won_life.cpp	mw_calls_typed_siz
 src/usa/ov025_nine_volt_stage/nine_volt_stage_prepare_session.cpp	mw_calls_typed_size_exact_ov025_021ea0d8_usa_field_method_members_raw_tested_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov025_nine_volt_stage/nine_volt_stage_set_up.c	mw_calls_typed_ghidra_o2p_ov025_021e8c64_usa_ghidra_dwarf_records_proto_relocated_arm.c	mwccarm 2.0/sp2p4 -O2,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov025_nine_volt_stage/nine_volt_stage_start_intro.c	mw_calls_typed_size_exact_ov025_021e91e4_usa_boundedarrays_tested_arm.c	mwccarm 2.0/sp2p4 -O4,s C99 -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov025_nine_volt_stage/nine_volt_stage_start_session_intro.cpp	mw_calls_typed_size_exact_ov025_021eeacc_usa_StartScoreDisplayTracks_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov025_nine_volt_stage/nine_volt_stage_thunks.c	clang_calls_thunks_ov025_021efcc4_usa_arm.c	clang -O2 ARM
 src/usa/ov025_nine_volt_stage/nine_volt_stage_update_command.cpp	mw_calls_typed_size_ov025_021eafc0_usa_SetSceneTransitionFrames_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
+src/usa/ov025_nine_volt_stage/nine_volt_stage_update_level_up.cpp	mw_calls_typed_size_exact_ov025_021edacc_usa_Function_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov025_nine_volt_stage/nine_volt_stage_update_result.c	mw_calls_typed_ov025_021eb1bc_usa_ast_arm.c	mwccarm 2.0/sp2p4 -O4,p C99 -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov025_nine_volt_stage/nine_volt_stage_update_round_start.cpp	mw_calls_typed_size_ov025_021eac88_usa_UpdateTimedSceneScroll_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM
 src/usa/ov025_nine_volt_stage/nine_volt_stage_update_score_screen.cpp	mw_calls_typed_size_ov025_021ee8ec_usa_UpdateSceneScroll_arm.cpp	mwccarm 2.0/sp2p4 -O4,s C++ -gccext,on -char signed -inline on,noauto ARM

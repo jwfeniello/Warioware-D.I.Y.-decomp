@@ -51,11 +51,11 @@ void LoadEventScene(EventScene *scene) {
     UnloadEventScene(scene);
     InitializeScenePromptControls(scene);
     ResetScreenSettings(gScreens);
-    *(int *)&gScreens[SCREEN_SUB].pad0[8] = 0;
+    gScreens[SCREEN_SUB].subBgMode = 0;
     gScreens[SCREEN_SUB].layers = SUB_LAYERS;
-    gScreens[SCREEN_SUB].unknown64 = 3;
-    *(int *)gScreens[SCREEN_SUB].pad68 = 2;
-    *(int *)&gScreens[SCREEN_MAIN].pad0[4] = 0;
+    gScreens[SCREEN_SUB].bgPriority[0] = 3;
+    gScreens[SCREEN_SUB].bgPriority[1] = 2;
+    gScreens[SCREEN_MAIN].previousBrightness = 0;
     gScreens[SCREEN_MAIN].layers = MAIN_LAYERS;
     gScreens[SCREEN_MAIN].bg1CharBase = 3;
     ApplyDisplaySettings(gScreens);

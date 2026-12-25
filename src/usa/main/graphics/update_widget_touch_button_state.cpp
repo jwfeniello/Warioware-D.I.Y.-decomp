@@ -14,9 +14,6 @@ extern "C" int UpdateButton(...);
 extern "C" TouchSample * GetTouchHistoryEntry(...);
 extern "C" TouchSample * GetTouchPosition(...);
 
-/* Byte 4 of a touch sample: nonzero while the pen is down. */
-#define TOUCH_DOWN(sample) (*(unsigned short *)(sample)->rest)
-
 /* The TOUCHED and slot 12 virtual calls, declared with the variadic
  * signatures the code was matched with. */
 struct TouchedVirtual {
@@ -59,12 +56,12 @@ extern "C" int UpdateWidgetTouchButtonState(DisplayObject *object, int handled, 
             result = (result | DidTouchMove(&gTouchInput, i)) != 0;
         int inside = 0;
         int touched = 0;
-        int down = TOUCH_DOWN(GetTouchPosition(&gTouchInput)) != 0;
+        int down = GetTouchPosition(&gTouchInput)->down != 0;
         if (down && ((TouchedVirtual *)object)->Touched() != 0)
             touched = 1;
         if (touched && blocked == 0)
             inside = 1;
-        down = TOUCH_DOWN(GetTouchPosition(&gTouchInput)) != 0;
+        down = GetTouchPosition(&gTouchInput)->down != 0;
         int pressed = WasTouchPressed(&gTouchInput);
         result = (handled | UpdateButton(object, down, inside, pressed, WasTouchReleased(&gTouchInput), result, handled)) != 0;
     } else {
@@ -78,12 +75,12 @@ extern "C" int UpdateWidgetTouchButtonState(DisplayObject *object, int handled, 
             inside = 0;
             object->touchIndex = i;
             int touched = 0;
-            int down = TOUCH_DOWN(GetTouchHistoryEntry(&gTouchInput, i)) != 0;
+            int down = GetTouchHistoryEntry(&gTouchInput, i)->down != 0;
             if (down && ((TouchedVirtual *)object)->TouchedAt(i) != 0)
                 touched = 1;
             if (touched && unblocked)
                 inside = 1;
-            down = TOUCH_DOWN(GetTouchHistoryEntry(&gTouchInput, i)) != 0;
+            down = GetTouchHistoryEntry(&gTouchInput, i)->down != 0;
             int pressed = WasTouchPressedAt(&gTouchInput, i);
             int released = WasTouchReleasedAt(&gTouchInput, i);
             result = (result | UpdateButton(object, down, inside, pressed, released, DidTouchMove(&gTouchInput, (unsigned int)i), handled)) != 0;

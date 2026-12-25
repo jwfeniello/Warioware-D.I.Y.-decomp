@@ -188,18 +188,18 @@ extern "C" void SetUpMicrogameMaker(MicrogameMaker *maker) {
   case MAKER_TAB_ART:
   case MAKER_TAB_ASSEMBLY:
     SCREEN_WORD(SCREEN_SUB, 0x08) = 0;
-    gScreens[SCREEN_SUB].unknown60 = 5;
+    gScreens[SCREEN_SUB].bg3CharBase = 5;
     break;
   case MAKER_TAB_MUSIC:
     SCREEN_WORD(SCREEN_SUB, 0x08) = 0;
-    gScreens[SCREEN_SUB].unknown60 = 1;
+    gScreens[SCREEN_SUB].bg3CharBase = 1;
     break;
   }
   SCREEN_WORD(SCREEN_SUB, 0x24) = 1;
   gScreens[SCREEN_SUB].bg1CharBase = 4;
-  gScreens[SCREEN_SUB].unknown64 = 2;
+  gScreens[SCREEN_SUB].bgPriority[0] = 2;
   SCREEN_WORD(SCREEN_SUB, 0x68) = 1;
-  gScreens[SCREEN_SUB].unknown6C = 3;
+  gScreens[SCREEN_SUB].bgPriority[2] = 3;
   if (gEditLock == MAKER_EDIT_READ_ONLY) {
     gScreens[SCREEN_SUB].layers &= ~2;
   }

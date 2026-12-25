@@ -1,7 +1,7 @@
 #include "wwdiy/menu_ui.h"
 extern "C" {
 extern SceneCallback gNoCallback;
-// (scene, tiles, message, textFirstTile, unknown198, openSound, closeSound,
+// (scene, tiles, message, textFirstTile, darkenBehindPrompt, openSound, closeSound,
 // extra height in pixels): sizes and centres the prompt window around the
 // message's text (SetSelectionPromptLayout).
 void SizePromptToText(SceneBase *, void *, int, int, int, int, int, int);

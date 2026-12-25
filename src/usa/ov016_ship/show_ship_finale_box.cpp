@@ -21,7 +21,7 @@ struct Attribute {
  * and starts list8A58 and the truck the same way. */
 extern "C" void ShowShipFinaleBox(ShipScreen *ship,
                                              ShipWidget *timer) {
-  gScreens[SCREEN_SUB].unknown6C = 2;
+  gScreens[SCREEN_SUB].bgPriority[2] = 2;
   gScreens[SCREEN_SUB].layers &= ~SCREEN_LAYER_BG2;
   gScreens[SCREEN_MAIN].layers &= ~SCREEN_LAYER_BG2;
   CopyWholeTilemap(&gSubBg0, 0, &ship->tilemaps[SHIP_TILEMAP_TCT0]);

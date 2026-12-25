@@ -110,11 +110,11 @@ extern "C" void SetUpRecordDj(RecordDj *dj) {
   InitializeScenePromptControls(dj);
   ResetScreenSettings(gScreens);
   SCREEN_WORD(SCREEN_SUB, 0x08) = 0;
-  gScreens[SCREEN_SUB].unknown60 = 1;
+  gScreens[SCREEN_SUB].bg3CharBase = 1;
   SCREEN_WORD(SCREEN_SUB, 0x24) = 0;
   SCREEN_WORD(SCREEN_SUB, 0x30) = 4;
   SCREEN_WORD(SCREEN_SUB, 0x68) = 1;
-  gScreens[SCREEN_MAIN].unknown64 = 1;
+  gScreens[SCREEN_MAIN].bgPriority[0] = 1;
   gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | 0x02 | SCREEN_LAYER_OBJ;
   gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ;
   ApplyDisplaySettings(gScreens);

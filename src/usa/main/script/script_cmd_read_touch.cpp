@@ -1,6 +1,6 @@
 #include "wwdiy/script_commands.h"
 extern "C" {
-TouchPoint *GetTouchPosition(TouchInput *);
+TouchSample *GetTouchPosition(TouchInput *);
 }
 
 /* SCRIPT_OP_READ_TOUCH: puts the touch position and whether the pen is down into

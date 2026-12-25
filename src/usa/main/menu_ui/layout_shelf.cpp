@@ -24,7 +24,7 @@ void ReleaseShelf(Shelf *), AllocateTilemapCells(BgLayer *, int),
 extern "C" void LayoutShelf(Shelf *shelf) {
   ReleaseShelf(shelf);
   /* gScreens[0] + 0x34: not named in wwdiy/scene.h. */
-  *(int *)((u8 *)gScreens + 0x34) = 1;
+  gScreens[SCREEN_MAIN].bg2TextSize = 1;
   AllocateTilemapCells(&gMainBg2, 3);
   PlaceDisplayObject(&shelf->strip, 0, -2);
   shelf->strip.receiver = shelf;

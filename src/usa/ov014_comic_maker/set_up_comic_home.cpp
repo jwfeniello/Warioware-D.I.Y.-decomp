@@ -124,10 +124,10 @@ extern "C" void SetUpComicHome(ComicHome *home) {
     SCREEN_WORD(screens[SCREEN_SUB], 0x68) = 1;
     SCREEN_WORD(screens[SCREEN_SUB], 0x24) = 1;
     screens[SCREEN_SUB].bg1CharBase = 4;
-    screens[SCREEN_SUB].unknown60 = 5;
+    screens[SCREEN_SUB].bg3CharBase = 5;
     SCREEN_WORD(screens[SCREEN_MAIN], 0x04) = 0;
     screens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_BG1 | SCREEN_LAYER_BG2 | SCREEN_LAYER_OBJ;
-    screens[SCREEN_MAIN].unknown48 = 3;
+    screens[SCREEN_MAIN].bg2CharBase = 3;
     ApplyDisplaySettings(screens);
 
     SetRomDirectory(str_Menu_MTH);

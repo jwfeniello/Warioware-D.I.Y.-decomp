@@ -172,7 +172,7 @@ COMIC_HOME_CHECK(sizeof(ComicData) == COMIC_BYTES);
 #define COMIC_BREAK_FRAMES 108000      /* 30 minutes */
 
 /* The arguments every prompt here passes to SizePromptToText after the
- * message: SceneBase.textFirstTile, unknown198, the open and close sounds
+ * message: SceneBase.textFirstTile, darkenBehindPrompt, the open and close sounds
  * and the extra height (the menu_ui notes). ShowPromptChoice2
  * then opens it as a two-button choice (yes, no), ShowPromptSingleA
  * with one button and ShowPromptPlain with none (the

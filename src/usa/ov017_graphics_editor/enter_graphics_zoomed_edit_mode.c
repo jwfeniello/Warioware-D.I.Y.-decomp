@@ -178,7 +178,7 @@ void EnterGraphicsZoomedEditMode(GraphicsEditor *editor, GraphicsWidget *button)
     editor->toolCursors[0].x = 128;
     editor->toolCursors[0].y = 96;
     DrawGraphicsEditorBrushPanel_021f33b0(editor);
-    *(s32 *)((u8 *)&gScreens[SCREEN_SUB] + 0x70) = 1;
+    gScreens[SCREEN_SUB].bgPriority[3] = 1;
     if (IsSaveFlag2ClearOrEditLocked() != 0) {
         StopMusic(gSound, 0x10);
         /* isMarioPaint: the game is named "Mario Paint" */

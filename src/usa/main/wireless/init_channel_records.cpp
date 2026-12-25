@@ -5,7 +5,7 @@ void ClearMpRecord(MpSRMgr *, MpRecord *);
 }
 
 /* Clears the record queue and sets up the manager's record handles: the
- * two record senders (ports 13 and 14, AID 0, field30 1, all AIDs as
+ * two record senders (ports 13 and 14, AID 0, interval 1, all AIDs as
  * destinations) and one record receiver per AID and port. Every handle is
  * reset and must not be busy while its fields are set. */
 extern "C" void InitChannelRecords(MpSRMgr *manager) {
@@ -21,7 +21,7 @@ extern "C" void InitChannelRecords(MpSRMgr *manager) {
   AssertMpHandleBusy(&manager->recordSender, 0);
   manager->recordSender.send.aid = 0;
   AssertMpHandleBusy(&manager->recordSender, 0);
-  manager->recordSender.send.field30 = 1;
+  manager->recordSender.send.interval = 1;
   AssertMpHandleBusy(&manager->recordSender, 0);
   manager->recordSender.send.destMask = 255;
   manager->recordSender.manager = manager;
@@ -31,7 +31,7 @@ extern "C" void InitChannelRecords(MpSRMgr *manager) {
   AssertMpHandleBusy(&manager->recordSender14, 0);
   manager->recordSender14.send.aid = 0;
   AssertMpHandleBusy(&manager->recordSender14, 0);
-  manager->recordSender14.send.field30 = 1;
+  manager->recordSender14.send.interval = 1;
   AssertMpHandleBusy(&manager->recordSender14, 0);
   manager->recordSender14.send.destMask = 255;
   manager->recordSender14.manager = manager;

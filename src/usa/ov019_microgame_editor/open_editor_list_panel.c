@@ -27,8 +27,8 @@ void PlaceEditorListPanels(MicrogameEditor *, s32, s32);
 void RefreshEditorListEntryButtons(MicrogameEditor *);
 void ShowSlidingEditorControl_022033b4(MicrogameEditor *, EditorPanel *, s32 reverse, s32 horizontal);
 void PositionEditorPanel_0220421c(MicrogameEditor *, EditorCallback onFinish);
-void SetEditorBgMode1(void *);
-void SetEditorBgMode2(void *);
+void SetEditorWideMaps(void *);
+void SetEditorTallMaps(void *);
 
 #define TOOLBAR(i) controls2AC8[i]
 #define ITEM_CURSOR ruleItemButtons[12]
@@ -86,10 +86,10 @@ void OpenEditorListPanel(MicrogameEditor *editor, s32 reverse) {
     editor->listScrollTarget = editor->savedListScroll;
     LoadEditorPanelTiles_Surface25A0(editor, 0x17, 1, (s32) editor->listScroll, LIST_ROWS);
     if (reverse != 0) {
-        SetEditorBgMode1(editor);
+        SetEditorWideMaps(editor);
         ShowSlidingEditorControl_022033b4(editor, &editor->ruleItemPanel, reverse, 1);
     } else {
-        SetEditorBgMode2(editor);
+        SetEditorTallMaps(editor);
         ShowSlidingEditorControl_022033b4(editor, &editor->ruleItemPanel, reverse, 0);
     }
     PlaceEditorListPanels(editor, 0, 0);

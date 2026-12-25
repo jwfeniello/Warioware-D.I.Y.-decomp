@@ -5,11 +5,12 @@ typedef short s16;
 typedef unsigned char u8;
 typedef signed char s8;
 #include "wwdiy/microgame_editor.h"
+#include "wwdiy/scene.h"
 #include "wwdiy/decls/main_menu_ui.h"
 #include "wwdiy/decls/ov019_microgame_editor.h"
 
 extern s32 gNoCallback;             /* the empty callback (two words) */
-extern s32 gScreens;             /* background layer settings */
+extern ScreenSettings gScreens[2];
 extern s32 gSaveManagerHigh;
 s32 GetObjectArtFrameCount(s32, s32, s32);
 u32 ReadRuleBits(s32, s32, s32);
@@ -50,7 +51,7 @@ typedef struct { u32 first, second; } EditorPair;
 
 /* The game being edited (data_021cad24 + 0xB2C, CurrentGame). */
 #define EDITED_GAME (*(s32 *)((u8 *)&gSaveManagerHigh + 0xB2C))
-#define LAYER_SETTING_188 (*(s32 *)((u8 *)&gScreens + 0x188))
+#define LAYER_SETTING_188 (gScreens[SCREEN_SUB].bg3CharBase)
 /* newRule, read unsigned as in the retail code. */
 #define NEW_RULE (*(u8 *)&editor->newRule)
 

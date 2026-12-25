@@ -154,29 +154,29 @@ extern "C" void SetUpShipScreen(ShipScreen *ship) {
   SCREEN_WORD(SCREEN_SUB, 0x08) = 1;
   screens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ;
   SCREEN_WORD(SCREEN_SUB, 0x68) = 0;
-  screens[SCREEN_SUB].unknown6C = 1;
+  screens[SCREEN_SUB].bgPriority[2] = 1;
   SCREEN_WORD(SCREEN_SUB, 0x70) = 2;
-  screens[SCREEN_SUB].unknown64 = 3;
+  screens[SCREEN_SUB].bgPriority[0] = 3;
   switch (gShipPlaced) {
   case 0:
-    screens[SCREEN_SUB].unknown14 = 0;
+    screens[SCREEN_SUB].bg0ScreenSize = 0;
     SCREEN_WORD(SCREEN_SUB, 0x24) = 0;
     SCREEN_WORD(SCREEN_SUB, 0x34) = 0;
     SCREEN_WORD(SCREEN_SUB, 0x50) = 1;
     screens[SCREEN_SUB].bg0CharBase = 1;
     screens[SCREEN_SUB].bg1CharBase = 1;
-    screens[SCREEN_SUB].unknown48 = 3;
-    screens[SCREEN_SUB].unknown60 = 5;
+    screens[SCREEN_SUB].bg2CharBase = 3;
+    screens[SCREEN_SUB].bg3CharBase = 5;
     break;
   case 1:
-    screens[SCREEN_SUB].unknown14 = 2;
+    screens[SCREEN_SUB].bg0ScreenSize = 2;
     SCREEN_WORD(SCREEN_SUB, 0x24) = 0;
     SCREEN_WORD(SCREEN_SUB, 0x34) = 0;
     SCREEN_WORD(SCREEN_SUB, 0x50) = 1;
     screens[SCREEN_SUB].bg0CharBase = 1;
     screens[SCREEN_SUB].bg1CharBase = 1;
-    screens[SCREEN_SUB].unknown48 = 5;
-    screens[SCREEN_SUB].unknown60 = 5;
+    screens[SCREEN_SUB].bg2CharBase = 5;
+    screens[SCREEN_SUB].bg3CharBase = 5;
     break;
   }
 
@@ -188,17 +188,17 @@ extern "C" void SetUpShipScreen(ShipScreen *ship) {
   screens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_OBJ;
   SCREEN_WORD(SCREEN_MAIN, 0x68) = 0;
   SCREEN_WORD(SCREEN_MAIN, 0x70) = 1;
-  screens[SCREEN_MAIN].unknown6C = 2;
-  screens[SCREEN_MAIN].unknown64 = 3;
+  screens[SCREEN_MAIN].bgPriority[2] = 2;
+  screens[SCREEN_MAIN].bgPriority[0] = 3;
   switch (gShipPlaced) {
   case 1:
-    screens[SCREEN_MAIN].unknown14 = 2;
+    screens[SCREEN_MAIN].bg0ScreenSize = 2;
     SCREEN_WORD(SCREEN_MAIN, 0x24) = 0;
     SCREEN_WORD(SCREEN_MAIN, 0x34) = 0;
     SCREEN_WORD(SCREEN_MAIN, 0x4c) = 2;
     break;
   case 0:
-    screens[SCREEN_MAIN].unknown14 = 0;
+    screens[SCREEN_MAIN].bg0ScreenSize = 0;
     SCREEN_WORD(SCREEN_MAIN, 0x24) = 0;
     SCREEN_WORD(SCREEN_MAIN, 0x34) = 0;
     SCREEN_WORD(SCREEN_MAIN, 0x4c) = 0;
@@ -206,8 +206,8 @@ extern "C" void SetUpShipScreen(ShipScreen *ship) {
   }
   screens[SCREEN_MAIN].bg0CharBase = 1;
   screens[SCREEN_MAIN].bg1CharBase = 1;
-  screens[SCREEN_MAIN].unknown48 = 3;
-  screens[SCREEN_MAIN].unknown60 = 5;
+  screens[SCREEN_MAIN].bg2CharBase = 3;
+  screens[SCREEN_MAIN].bg3CharBase = 5;
   screens[SCREEN_MAIN].windowEnable = 0;
   ApplyDisplaySettings(screens);
   SetRomDirectory(str_Menu_Ship);

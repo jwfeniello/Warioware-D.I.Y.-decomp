@@ -3,12 +3,12 @@ typedef unsigned char u8;
 #include "wwdiy/microgame_editor.h"
 #include "wwdiy/decls/main_graphics.h"
 /* data_020c94f4, the screen settings: gScreens of wwdiy/microgame_play.h,
- * whose word at 0x188 is gScreens[SCREEN_SUB].unknown60 (6 in play). That
+ * whose word at 0x188 is gScreens[SCREEN_SUB].bg3CharBase (6 in play). That
  * header declares data_020bfc00 with another type, so this file keeps a
  * view of its own. */
 struct ScreenSettingsView {
   u8 pad[0x188];
-  int subUnknown60;
+  int subBg3CharBase;
 };
 extern "C" {
 extern ScreenSettingsView target_020c94f4;
@@ -33,7 +33,7 @@ void MovePositionIntoMotion(EditorPanel *);
  * from (-12, 147) up to (-12, 0) by frame 8, with onFinish callback 8 and
  * onUpdate callback 157; pad2B854 is flipped. */
 extern "C" void ResetEditorPanel(MicrogameEditor *editor) {
-  target_020c94f4.subUnknown60 = 5;
+  target_020c94f4.subBg3CharBase = 5;
   *(MemberCallbackRecord *)&editor->panelF370.onUpdate = gNoCallback;
   *(MemberCallbackRecord *)&editor->panelF7E8.onUpdate = gNoCallback;
   *(MemberCallbackRecord *)&editor->examplePanel.onUpdate = gNoCallback;

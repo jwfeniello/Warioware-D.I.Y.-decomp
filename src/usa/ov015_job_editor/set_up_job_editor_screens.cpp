@@ -141,11 +141,11 @@ extern "C" void SetUpJobEditorScreens(JobEditor *editor) {
     ResetScreenSettings(screens);
     /* Sub screen words 0x08, 0x24, 0x30 and 0x68 are not named in scene.h. */
     *(u32 *)((u8 *)&screens[SCREEN_SUB] + 0x08) = 0;
-    screens[SCREEN_SUB].unknown60 = 7;
+    screens[SCREEN_SUB].bg3CharBase = 7;
     *(u32 *)((u8 *)&screens[SCREEN_SUB] + 0x24) = 1;
     *(u32 *)((u8 *)&screens[SCREEN_SUB] + 0x30) = 4;
     *(u32 *)((u8 *)&screens[SCREEN_SUB] + 0x68) = 1;
-    screens[SCREEN_SUB].unknown64 = 2;
+    screens[SCREEN_SUB].bgPriority[0] = 2;
     screens[SCREEN_MAIN].layers = SCREEN_LAYER_OBJ | SCREEN_LAYER_BG2 | 3;  /* BG0-2 and OBJ */
     screens[SCREEN_SUB].layers = SCREEN_LAYER_OBJ | SCREEN_LAYER_BG3 | 3;   /* BG0, 1, 3 and OBJ */
     ApplyDisplaySettings(screens);

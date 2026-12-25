@@ -26,19 +26,19 @@ void LoadEditorBufferedTilemap(MicrogameEditor *editor, s32 drawGraphic) {
     } else {
         FillTilemapRange(&gMainBg3, 0U);
     }
-    gScreens[SCREEN_MAIN].unknown64 = 3;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 3;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 2;
 }
 
 /* Loads sub-screen tilemap GTCEExpl0.NSCR (`alternate` set) or GTCEExpl1.NSCR and fills
  * two tile sequences on the second sub-screen layer. */
 void LoadEditorPromptTilemap_021f7b18(MicrogameEditor *editor, s32 alternate) {
     SetRomDirectory(&gMicrogameEditorFolder);
-    gScreens[SCREEN_SUB].unknown60 = 5;
+    gScreens[SCREEN_SUB].bg3CharBase = 5;
     gScreens[SCREEN_SUB].bgScroll[3][0] = 0;
     gScreens[SCREEN_SUB].bgScroll[3][1] = 0;
-    gScreens[SCREEN_SUB].unknown64 = 1;
-    *(s32 *)((u8 *)&gScreens[SCREEN_SUB] + 0x70) = 3;
+    gScreens[SCREEN_SUB].bgPriority[0] = 1;
+    gScreens[SCREEN_SUB].bgPriority[3] = 3;
     if (alternate != 0) {
         LoadScreenTilemap(&gSubBg0, (s32) str_GTCEExpl0_NSCR, 0, 0);
     } else {
@@ -61,7 +61,7 @@ void LoadEditorRegionTilemap_021f81ac(MicrogameEditor *editor, s32 drawGraphic) 
     } else {
         FillTilemapRange(&gMainBg3, 0U);
     }
-    gScreens[SCREEN_MAIN].unknown64 = 3;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 3;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 2;
 }
 

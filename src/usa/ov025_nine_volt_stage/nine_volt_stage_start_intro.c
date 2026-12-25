@@ -25,8 +25,8 @@ void NineVoltStage_StartIntro(NineVoltStage *stage) {
     SetRomDirectory(gNineVoltFolder);
     gScreens[SCREEN_MAIN].bg1CharBase = 7;
     gScreens[SCREEN_SUB].bg1CharBase = 7;
-    gScreens[SCREEN_MAIN].unknown48 = 6; /* BG2's character base */
-    gScreens[SCREEN_SUB].unknown48 = 6;
+    gScreens[SCREEN_MAIN].bg2CharBase = 6; /* BG2's character base */
+    gScreens[SCREEN_SUB].bg2CharBase = 6;
     gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2 | SCREEN_LAYER_OBJ;
     gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | SCREEN_LAYER_BG2 | SCREEN_LAYER_OBJ;
     gScreens[SCREEN_MAIN].bgScroll[1][0] = 0;

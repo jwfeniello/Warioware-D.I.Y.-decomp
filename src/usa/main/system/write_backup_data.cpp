@@ -1,4 +1,4 @@
-﻿#include "wwdiy/system.h"
+#include "wwdiy/system.h"
 typedef unsigned int u32;
 typedef int s32;
 typedef unsigned short u16;

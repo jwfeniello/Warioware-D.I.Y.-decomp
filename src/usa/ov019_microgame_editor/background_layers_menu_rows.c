@@ -17,8 +17,8 @@ void RestoreEditorBackgroundLayers(void) {
     SetRomDirectory(gMicrogameEditorFolder);
     LoadScreenTilemap(gBgLayers, str_GTCEParam3_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);
-    gScreens[SCREEN_MAIN].unknown64 = 3;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 3;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 2;
 }
 
 /* Loads the main-screen tilemap GTCE4.NSCR and fills a 28 x 20 tile sequence. */
@@ -27,8 +27,8 @@ void LoadEditorMenuRowsTilemap(void) {
     LoadScreenTilemap(gBgLayers, str_GTCE4_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);
     FillTilemapSequence(&gMainBg3, 2, 4, 0xA001, 0x1C, 0x14);
-    gScreens[SCREEN_MAIN].unknown64 = 2;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 1;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 2;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 1;
 }
 
 /* Loads the main-screen tilemap GTCEParam2.NSCR and fills a 28 x 20 tile sequence
@@ -38,7 +38,7 @@ void LoadEditorRegionModeTilemap(void) {
     LoadScreenTilemap(gBgLayers, str_GTCEParam2_NSCR, 0, 0);
     FillTilemapRange(&gMainBg3, 0);
     FillTilemapSequence(&gMainBg3, 2, 4, 0xB001, 0x1C, 0x14);
-    gScreens[SCREEN_MAIN].unknown64 = 3;
-    *(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x70) = 2;
+    gScreens[SCREEN_MAIN].bgPriority[0] = 3;
+    gScreens[SCREEN_MAIN].bgPriority[3] = 2;
 }
 

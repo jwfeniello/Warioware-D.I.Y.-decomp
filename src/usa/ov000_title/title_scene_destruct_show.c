@@ -25,10 +25,6 @@ void LoadTitlePanelMainBg0(void *, s32);
 void LoadTitlePanelSubBg0(void *, s32);
 void LoadTitlePanelMainBg1(void *, s32);
 
-/* gScreens[SCREEN_MAIN] + 0x68, a word wwdiy/scene.h pads (2 in the
- * opening, 0 at the title). */
-#define MAIN_SCREEN_WORD_68 (*(s32 *)((u8 *)&gScreens[SCREEN_MAIN] + 0x68))
-
 /* The title scene's destructor: frees what the scene loaded, then its
  * members in reverse order of construction, then the scene base. */
 void * DestructTitleScene(TitleScreen *title) {
@@ -96,7 +92,7 @@ void ShowTitle(TitleScreen *title) {
     gScreens[SCREEN_SUB].bgScroll[1][0] = 0;
     gScreens[SCREEN_MAIN].layers = 0x13;   /* BG0, BG1, OBJ */
     gScreens[SCREEN_SUB].layers = 0x11;    /* BG0, OBJ */
-    MAIN_SCREEN_WORD_68 = 0;
+    gScreens[SCREEN_MAIN].bgPriority[1] = 0;
     LoadTitlePanelMainBg0(title, TITLE_PANEL_TITLE_TOP);
     LoadTitlePanelMainBg1(title, TITLE_PANEL_TITLE_TOP_1);
     LoadTitlePanelSubBg0(title, TITLE_PANEL_TITLE_BOTTOM);

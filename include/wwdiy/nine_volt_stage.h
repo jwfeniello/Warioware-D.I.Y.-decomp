@@ -331,7 +331,8 @@ extern unsigned char gNineVoltStreetPalette[], gNineVoltObjPalette[], gNineVoltO
     gNineVoltMainAnimations[], gNineVoltSubCells[], gNineVoltSubAnimations[],
     gNineVoltCastleCells[], gNineVoltCastleAnimations[];
 extern const void *gNineVoltOpenMainChars[], *gNineVoltOpenSubChars[];
-extern short gNineVoltFireworkX[], gNineVoltFireworkY[];
+/* volatile is needed for the exact match: each burst reads its position again */
+extern const volatile short gNineVoltFireworkX[4], gNineVoltFireworkY[4];
 extern void *gNineVoltConstructionTables[], *gNineVoltStageVtable[],
     *gNineVoltStageControlVtable[], *gNineVoltStageVirtualBaseVtable[];
 #ifdef __cplusplus

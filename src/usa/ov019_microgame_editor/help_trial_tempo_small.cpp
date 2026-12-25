@@ -13,7 +13,7 @@ int IsRuleItemLocked(MicrogameEditor *editor, int object, int rule, int item);
 void RefreshEditorFrameButtons(MicrogameEditor *editor, int);
 void LoadEditorOptionTilemap_021f80f8(MicrogameEditor *editor);
 void RefreshArtSpeedButtons(MicrogameEditor *editor);
-void SetEditorBgMode1(MicrogameEditor *editor);
+void SetEditorWideMaps(MicrogameEditor *editor);
 void LoadRuleCornerIcon(MicrogameEditor *editor);
 void LoadEditorPanelTiles3480(MicrogameEditor *editor);
 void AdvanceStepSequence(EditorStateMachine *state, int);
@@ -104,7 +104,7 @@ extern "C" void SelectArtPlaybackSpeed(MicrogameEditor *editor, EditorControl *b
  * game (Start). Ready?": opens the first question, "Set to which art?",
  * and starts the setup music if the music is on. */
 extern "C" void BeginEditorStartSetup(MicrogameEditor *editor) {
-  SetEditorBgMode1(editor);
+  SetEditorWideMaps(editor);
   LoadRuleCornerIcon(editor);
   LoadEditorPanelTiles3480(editor);
   editor->state.next = EDITOR_START_ART;

@@ -101,11 +101,11 @@ extern "C" void SetUpMessageBoard(MessageBoard *board) {
   ResetScreenSettings(gScreens);
   SCREEN_WORD(SCREEN_SUB, 0x08) = 0;
   SCREEN_WORD(SCREEN_MAIN, 0x24) = 2;
-  gScreens[SCREEN_MAIN].unknown64 = 1;
+  gScreens[SCREEN_MAIN].bgPriority[0] = 1;
   SCREEN_WORD(SCREEN_MAIN, 0x68) = 2;
-  gScreens[SCREEN_MAIN].unknown6C = 0;
+  gScreens[SCREEN_MAIN].bgPriority[2] = 0;
   SCREEN_WORD(SCREEN_SUB, 0x14) = 2;
-  gScreens[SCREEN_SUB].unknown64 = 2;
+  gScreens[SCREEN_SUB].bgPriority[0] = 2;
   SCREEN_WORD(SCREEN_SUB, 0x68) = 3;
   gScreens[SCREEN_MAIN].layers = SCREEN_LAYER_BG0 | 0x02 | SCREEN_LAYER_BG2 | SCREEN_LAYER_OBJ;
   gScreens[SCREEN_SUB].layers = SCREEN_LAYER_BG0 | 0x02 | SCREEN_LAYER_OBJ;

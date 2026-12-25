@@ -929,7 +929,8 @@ typedef struct MenuMessageCommand {
     unsigned short kind;           /* MESSAGE_NO_COMMAND when no tag was read */
     unsigned char pad2[2];
     int value;                     /* 0x04 the tag's argument */
-    unsigned char data[0x1C];      /* 0x08 */
+    int arguments[3];              /* 0x08 its further ones (ParseMessage) */
+    unsigned char unknown14[0x10];
     /* 0x24 set when reading goes on in the same frame (the tag took no
      * time); the balloon's tag handler sets it for the speaker commands
      * that finish at once. */

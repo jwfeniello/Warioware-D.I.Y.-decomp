@@ -9,7 +9,7 @@ int ReadRuleBits(const void *bits, int start, int width),
     ClampRuleValue(int, int, int),
     ReadSignedRuleBits(const void *bits, int start, int width),
     IsObjectRuleSlotUsed(u8 *game, int object, int rule);
-void SetEditorBgMode1(MicrogameEditor *),
+void SetEditorWideMaps(MicrogameEditor *),
     ShowSlidingEditorControl_02203498(MicrogameEditor *, EditorPanel *, int reverse, int horizontal),
     ShowObjectInfoPanel(MicrogameEditor *),
     LoadEditorBackgrounds(MicrogameEditor *, int),
@@ -68,7 +68,7 @@ extern "C" void LoadEditorRecordControls(MicrogameEditor *editor, int refresh) {
   editor->savedListScroll = 0;
   editor->chosenObject = *object;
   editor->control.flags |= CONTROL_BUSY;
-  SetEditorBgMode1(editor);
+  SetEditorWideMaps(editor);
   SetControlVisibility(&editor->RULE_CURSOR, 1);
   PlaceDisplayObjectAt(&editor->RULE_CURSOR, &editor->ruleButtons[editor->rule]);
   ShowSlidingEditorControl_02203498(editor, &editor->rulePanel, refresh, 1);

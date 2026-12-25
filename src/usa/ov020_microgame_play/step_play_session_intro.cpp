@@ -14,6 +14,6 @@ extern "C" void StepPlaySessionIntro(MicrogamePlayScene *scene) {
   play->time += PLAY_TICK;
   int time = play->time;
   if (scene->sessionIntroDone(time) ||
-      (!gScreens[SCREEN_MAIN].busy && IsPlayIntroSkipped(play)))
+      (!gScreens[SCREEN_MAIN].brightness && IsPlayIntroSkipped(play)))
     StartPlaySession(play);
 }

@@ -89,11 +89,10 @@ STAGE_CHECK(sizeof(StageSpriteSet) == 0x10);
 #define STAGE_LAYER_BG1 2
 #define STAGE_LAYER_BG2 4
 
-/* The drawing priorities of BG0-BG3 in ScreenSettings, 0x64 to 0x70
- * (unknown64 and unknown6C are those of BG0 and BG2). */
-#define STAGE_BG_PRIORITY(screen, bg) (((int *)&gScreens[screen].unknown64)[bg])
+/* The drawing priority of a BG (0 in front). */
+#define STAGE_BG_PRIORITY(screen, bg) (gScreens[screen].bgPriority[bg])
 /* ScreenSettings + 0x24: the screen size of BG1; 1 is 64 x 32 tiles. */
-#define STAGE_BG1_SIZE(screen) (*(int *)gScreens[screen].pad24)
+#define STAGE_BG1_SIZE(screen) (gScreens[screen].bg1ScreenSize)
 /* The colour effect of a screen: its mode, the layers it applies to and, at
  * +0x12C (in the next record as ScreenSettings cuts them), the brightness:
  * 0 normal, -16 black. */

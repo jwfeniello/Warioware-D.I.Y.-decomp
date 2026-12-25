@@ -12,7 +12,7 @@ extern EditorCallback gNoCallback;  /* the empty callback */
 s16 GetEditorToolbarOffset(MicrogameEditor *);
 void PlayMotionWithCallback(EditorPanel *, s32 slot, EditorCallback callback);
 void PlaceEditorListPanels(MicrogameEditor *, s32, s32 closingSetup);
-void SetEditorBgMode2(MicrogameEditor *);
+void SetEditorTallMaps(MicrogameEditor *);
 void AnimateEditorPanel(MicrogameEditor *);
 void RedrawSetupTextAndLowerPreview(MicrogameEditor *);
 void AnimateEditorControl(MicrogameEditor *);
@@ -44,7 +44,7 @@ void BeginEditorPanelCloseTransition(MicrogameEditor *editor) {
         closingSetup = 0;
     }
     editor->control.flags |= CONTROL_BUSY;
-    SetEditorBgMode2(editor);
+    SetEditorTallMaps(editor);
     switch (editor->state.current) {
     case EDITOR_START_ATTACH_OBJECT:
     case EDITOR_CONTACT_OBJECT:

@@ -2,13 +2,13 @@
 
 /* Sets the whole layout of the prompt window: the window and text areas in
  * tiles, the frame tilemap, the message, the text's first BG1 character
- * and top line, unknown198, the text background colour and the opening
+ * and top line, darkenBehindPrompt, the text background colour and the opening
  * and closing sounds. */
 void SetPromptLayout(SceneBase *scene,
     short x, short y, short width, unsigned short height,
     short textX, short textY, unsigned short textWidth, unsigned short textHeight,
     void *tiles, int message, unsigned short textFirstTile, int textTop,
-    unsigned char unknown198, int textBackground, short openSound, short closeSound) {
+    unsigned char darkenBehindPrompt, int textBackground, short openSound, short closeSound) {
     scene->promptX = x;
     scene->promptY = y;
     scene->promptWidth = width;
@@ -21,7 +21,7 @@ void SetPromptLayout(SceneBase *scene,
     scene->promptMessage = message;
     scene->textFirstTile = textFirstTile;
     scene->textTop = textTop;
-    scene->unknown198 = unknown198;
+    scene->darkenBehindPrompt = darkenBehindPrompt;
     scene->textBackground = textBackground;
     scene->openSound = openSound;
     scene->closeSound = closeSound;
