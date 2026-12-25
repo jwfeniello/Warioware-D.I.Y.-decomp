@@ -12,17 +12,17 @@ void CopyTilemapRectangle(BgLayer *, int, int, int, int, TitleTilemap *, int, in
 #define SCROLL_ACTOR_BOTTOM 26
 
 /* Scrolls one opening scene across both screens' BG1: x from
- * (scroll9814 - scroll981C) >> 12 + 256 (at most 256), y from
- * scroll9818 >> 12. The pixel part of y goes to the BG1 y scroll of both
+ * (scrollStartX - scrollX) >> 12 + 256 (at most 256), y from
+ * scrollY >> 12. The pixel part of y goes to the BG1 y scroll of both
  * screens; tilemap 6 is copied into sub BG1 from tile row y / 8 down and
  * its rows from 24 - y / 8 on into main BG1 from the top, so it runs on
  * from one screen to the other; two actors follow at (x + 104, y - 99)
  * and (x + 104, y + 93). */
 extern "C" void ScrollIntroScreenLayers(TitleScreen *title) {
-  int x = ((title->scroll9814 - title->scroll981C) >> 12) + 256;
+  int x = ((title->scrollStartX - title->scrollX) >> 12) + 256;
   if (x > 256)
     x = 256;
-  int y = title->scroll9818 >> 12;
+  int y = title->scrollY >> 12;
   int off = (-y) % 8 + 8;
   gScreens[SCREEN_MAIN].bgScroll[1][1] = off;
   int rows = y / 8;

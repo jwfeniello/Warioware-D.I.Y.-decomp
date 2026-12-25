@@ -97,6 +97,16 @@ that uses it.
 - **The certificate check that always says yes.** GameSpy's web code has a function
   to check a server's certificates. In this version it returns "valid" without
   looking.
+- **A sprite is missing from the opening.** In the black scene of the opening,
+  sprites pop up one after the other. The code shows number 4 twice and number 5
+  never, although it tidies number 5 up with the others afterwards. It looks like a
+  copied line where one number was not changed.
+- **A missing pair of brackets.** The code that finds all pixels of one colour in a
+  16-colour picture says `pixel & 0xf == color`. C reads that as
+  `pixel & (0xf == color)`, so the test works for hardly any colour.
+- **The balloon text scrolls unevenly.** The speech balloons of the lessons scroll
+  their text up by two pixels at a time, but columns that do not fill a whole tile
+  move by one row only, so the edges of the text lag behind the middle.
 
 ## How things really work
 

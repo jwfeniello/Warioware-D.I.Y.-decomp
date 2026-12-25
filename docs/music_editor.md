@@ -54,7 +54,7 @@ and `SetUpSongGeneratorControls`.
 | `MusicMenuControl` | 0xD8 | The picker's base (`ConstructDisplayContainer`): +0 vtable, +0x20 flags, +0x58 owner (receiver of the picker callbacks), +0xC0 sound effect player |
 | `MusicImage` | 0x14 | +4 data, +8 u16 size (`CopyGraphicsDataToVram`) |
 | `MusicListControl` | 0xC0 | The list controls built by `ConstructListControl` (note editor 0x21C0C, 0x21CD4, 0x22B34; arrangement 0x1BC84): +0x20 flags (bit 7 set and cleared with the panel flags), +0xB4 callback (set before `ShowControlWithParams`). The note editor keeps them as byte arrays, so code casts them. 0x21C0C is passed to the grid drag handler `021e8754` where the grid touch handlers take the touched control, so it is probably the score grid's touch control. |
-| `MusicParticle` | 0x18C | A widget followed by x (+0x170) and y (+0x174), 20.12 fixed point, and words up to +0x188 that the frame update (`021e14a4`, not matched) fills as a velocity. The note editor's six at 0x221EC fly out when microphone recording starts; `HideOffscreenParticles` hides those with y <= -32 px. |
+| `MusicParticle` | 0x18C | A widget that flies by itself (`AdvanceWidgetMotion`): x, y, speed, acceleration, angle, angular speed and angular acceleration at +0x170 to +0x188, 20.12 fixed point. The note editor's six at 0x221EC fly out when microphone recording starts, three on each screen, the second three a screen height lower, so they seem to fly from one screen into the other (`UpdateNoteEditorFrame`); `HideOffscreenParticles` hides those with y <= -32 px. |
 | `MusicSound` | 8 | Sound handle (`DestructSoundPlayer`) |
 | `MusicCallback` | 8 | Member-function pointer, copied whole from tables such as the empty callback at `020bfc00`: word[0] function, word[1] encoded `this` adjustment (`MemberCallbackRecord`). Handlers from the tables at `02207820` (note editor) and `0220A244` (arrangement) get 112 subtracted from word[1]; the C++ sources produce the same with `static_cast` to a member pointer of the base at 0x38, so the tables probably hold scene member functions. The generator calls its callbacks on its parent as `(parent->*callback)(panel)`. |
 | `MusicTiming` | 0x1C | +4 option, +8 BPM, +0xC step (negative during the mic count-in), +0x14 position (0x7800 per step), +0x18 step reached |
@@ -96,7 +96,7 @@ and `SetUpSongGeneratorControls`.
 | `0x2B75C` | `lastTouchedNote` | |
 | `0x2B760` / `0x2B761` | `undoAvailable` / `undone` | Undo for the note editor. `SaveUndoPattern` saves backups[0] before each edit; `MarkNoteEditorEdited` runs after it, sets `undoAvailable` (and lights the undo button widgets314C[9]) and clears `undone`. The undo button (`AnimateUndoButton`, then `HandleNoteEditorUndoButton`) flips `undone`: when set, the pattern goes to backups[1] and backups[0] is restored (undo, sound 15); when clear, backups[1] is restored (redo, sound 16). While `undoAvailable` is 0 the button only plays its press animation. |
 | `0x2B762` | `editPending` | Set by `ShowTrackSelectionControls`; `RevertPendingScoreEdit` then copies backups[3] over backups[0]. Read unsigned. |
-| `0x2B764` | `blinkTime` | The frame update (`021e14a4`, not matched) adds the frame time, wraps at 0x1E000 and shows `drawSprite` while it is <= 0xA000; drawing a drum resets it |
+| `0x2B764` | `blinkTime` | `UpdateNoteEditorFrame` adds the frame time, wraps at 0x1E000 (30 frames) and shows `drawSprite` while it is <= 0xA000; drawing a drum resets it |
 | `0x2B768` / `0x2B769` | `blendLevel` / `blendStep` | *Probably a blend weight* 0-12 that the frame update moves by `blendStep` and writes, with 16 minus it, to `gScreens` +0x124/+0x128. `UpdateScoreBlendStep` sets the step to 1 while a selection is made, moved or shown or a note is drawn, else -1. Together with the window that `ConfigureScoreWindow` sets over the selection this probably dims the rest of the score. |
 | `0x2B76C` | `pickerValue` | Instrument, volume or pan chosen |
 | `0x2B770` | `eraseBackedUp` | Set once `SaveUndoPattern` (undo point) ran during an erase stroke; the touch release then calls `MarkNoteEditorEdited` and clears it. Read unsigned. |
@@ -112,7 +112,7 @@ and `SetUpSongGeneratorControls`.
 | `0x2BEF8`-`0x2BF20` | selection | Touch x/y, left, top, right, probably bottom (12 px per step), move x/y, track (-1 none), first step, end step |
 | `0x2BF24` | `audioStream` | `InitAudioStreamFields` |
 | `0x2BF78` | `micInput` | Destructor; also passed to `StopMicInputSampling` / `StartMicInputSampling` |
-| `0x2CFB0` | `value2CFB0` | Set to -1 by the constructor (`ConstructSoundEditorScene_021e039c`) |
+| `0x2CFB0` | `lastSungNote` | The note slot last recorded from the microphone, -1 for none: `UpdateNoteEditorFrame` leaves a step empty while the same note goes on |
 | `0x2CFB4` | `generator` | `SongGeneratorPanel`, 0x3590 bytes up to the next member |
 | `0x30544` | `list174E4Visible` | `SetSoundPanelVisible` stores it and shows or hides list174E4 with it; the constructor clears it. Read unsigned. |
 
@@ -486,7 +486,7 @@ files). The main ones:
 ## Open questions
 
 - `NoteEditor`: `flag24C4`, `value2B750`, `flag2B778` / `flag2B779` (the
-  state of widgets314C[1]), `value2CFB0`, `list174E4` and its 32 widgets,
+  state of widgets314C[1]), `list174E4` and its 32 widgets,
   `widgets44D4` (playback buttons?), the microphone lists.
 - `ArrangementScene`: the writer of `value1BD50`, the reader of
   `drag22454`, `flags22458`, `flag1C5E0`, `widgetsA90C[2]`/`[3]`,
@@ -495,6 +495,5 @@ files). The main ones:
 - Song generator: the meaning of the styles and levels on screen, of
   `GeneratorChord.kind`, `GeneratorPhrase.kind`, the scale table rows used
   by `altScale`, `widgets21FC` / `widgets2724` and the four callbacks.
-- `BuildGeneratorMelodicPhrase`, `BuildSoundPatternBeatMasks`, the note
-  editor's frame update (`021e14a4`) and several drag handlers are not
+- `BuildGeneratorMelodicPhrase` and `RefreshPatternOverview` are not
   matched yet; their sources in `src/usa/ov018_music_editor/_nonmatching` include these headers.

@@ -549,9 +549,9 @@ zoom, the ship zoom), `0x34` set to 1 by the shelf's layout code.
   music editor's arrangement bars.
 - `DrawRemappedSpriteText` (`0x02039BD8`): centred text into a sprite's 32 x
   4 OBJ characters, with an optional colour remap through `DrawRemappedSpriteText_data_020b7f0c`.
-- `IncrementCounter` (`0x02039D4C`): a saturating counter
-  `IncrementCounter_bss_021a59d4[index]` = `SaveRecord.editTime[index]`, skipped while
-  `gEditLock` is set or the touch input word `0x818` is >= 0x2A30.
+- `IncrementCounter` (`0x02039D4C`): counts a frame of editing in
+  `IncrementCounter_bss_021a59d4[kind]` = `SaveRecord.editTime[kind]` (`SAVE_KIND_*`), but not
+  while `gEditLock` is set or the screen was not touched for three minutes.
 
 ## Matching notes
 

@@ -87,13 +87,13 @@ extern "C" void LayoutTitleScreen(TitleScreen *title) {
     ((TitleSprite *)&title->actors[28])->position(0x78000);
     title->actors[29].attributes &= ~SCENE_SPRITE_PRIORITY_MASK;
     title->rowScroll = 0;
-    title->unknown9824 = 0;
-    title->unknown9828 = 0;
-    title->unknown982C = 0;
-    title->unknown982D = 0;
+    title->rowSpeed = 0;
+    title->bounces = 0;
+    title->touching = 0;
+    title->tapped = 0;
     ScrollIntroBackgroundRows(title);
     SetTitleBrightnessDark(title, 0x13, 0);
-    title->unknown983A = 0;
-    title->unknown983B = 0;
+    title->subPictureLoaded = 0;
+    title->mainPictureLoaded = 0;
     title->sequence.next = TITLE_STEP_TITLE;
 }

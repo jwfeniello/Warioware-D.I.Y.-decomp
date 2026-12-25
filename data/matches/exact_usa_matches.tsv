@@ -514,3 +514,10 @@ usa	ov002	UpdateDailyRecords	0x21ebeec	arm	1904	ov002_021ebeec_usa_UpdateDailyRe
 usa	ov017	OnGraphicsCanvasTouchUp	0x21e5df8	arm	2404	ov017_021e5df8_usa_Function
 usa	ov018	OpenTrackSettingPicker	0x21f1fd4	arm	2392	ov018_021f1fd4_usa_Function
 usa	ov019	OpenEditorObjectOrder	0x21e3a68	arm	1604	ov019_021e3a68_usa_global_method_raw
+usa	ov019	PlaceEditorListPanels	0x21fbc8c	arm	2776	ov019_021fbc8c_usa_Function
+usa	ov019	PressEditorOrderObject	0x21f0d80	arm	904	ov019_021f0d80_usa_global_method_raw
+usa	ov018	DropArrangementPattern	0x21f1278	arm	1300	ov018_021f1278_usa_DropArrangementPattern
+usa	main	ScrollBalloonTextRows	0x20431e0	arm	612	main_020431e0_usa_Function
+usa	ov019	InitMicrogameEditorScene	0x21e078c	arm	10820	ov019_021e078c_usa_SceneInit
+usa	ov000	UpdateTitleSequence	0x21de96c	arm	7880	ov000_021de96c_usa_Function
+usa	ov018	UpdateNoteEditorFrame	0x21e14a4	arm	4128	ov018_021e14a4_usa_Function

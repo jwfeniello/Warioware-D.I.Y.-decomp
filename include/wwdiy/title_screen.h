@@ -5,7 +5,7 @@
  * Menu/Title. Leaving it goes to the main menu (scene mode 2).
  *
  * The scene runs a 16-step sequence (TitleScreen.sequence, steps 0-15,
- * func_ov000_021de96c, not matched yet); LayoutTitleScreen starts step 14
+ * UpdateTitleSequence); LayoutTitleScreen starts step 14
  * and ShowTitle step 15, which SkipOpening jumps to from
  * any step but 0 and 15 (probably skipping the opening).
  *
@@ -48,14 +48,14 @@
 #define TITLE_TILEMAPS 39
 /* The panels (LoadTitlePanelMainBg0 and its variants): panel k shows tilemap
  * k with image data_ov000_021e1ee8[k] and palette data_ov000_021e1f84[k]. */
-#define TITLE_PANEL_TITLE_TOP 0x25     /* main BG0 at step 15 */
-#define TITLE_PANEL_TITLE_TOP_1 0x24   /* main BG1 at step 15 */
-#define TITLE_PANEL_TITLE_BOTTOM 0x26  /* sub BG0 at step 15 */
+#define TITLE_PANEL_TITLE_MAIN_BG0 0x25  /* TitleB1, at step 15 */
+#define TITLE_PANEL_TITLE_MAIN_BG1 0x24  /* TitleB0 */
+#define TITLE_PANEL_TITLE_SUB_BG0 0x26   /* TitleT, the upper screen */
 
 /* The sequence steps (TitleScreen.sequence). */
 #define TITLE_STEP_FIRST 0
 #define TITLE_STEP_TITLE 14            /* LayoutTitleScreen */
-#define TITLE_STEP_TITLE_PANELS 15     /* LoadMenuTilePanels */
+#define TITLE_STEP_TITLE_PANELS 15     /* ShowTitle */
 
 /* The fade level: SetTitleBrightnessDark clamps to -16..0, SetTitleBrightnessLight
  * to 0..16, and both pass it to SetBothScreensBrightness with the layers. */
@@ -137,6 +137,18 @@ TITLE_SCREEN_CHECK(sizeof(TitleWidget) == 0xC8);
 #define TITLE_ACTOR_FIRST_LOGO 27      /* 27-32 shown at the title */
 #define TITLE_PARTICLES 32
 
+/* A spark of step 4, drawn by the particle of the same index: from step 3 on
+ * it waits `delay` frames, then flies off and grows by 1/32 a frame. */
+typedef struct TitleSpark {
+    int x;                         /* +0x00 20.12 pixels */
+    int y;                         /* +0x04 */
+    int speedX;                    /* +0x08 20.12 pixels a frame at full size */
+    int speedY;                    /* +0x0C */
+    int scale;                     /* +0x10 20.12; 1/8 at the start */
+    int delay;                     /* +0x14 */
+} TitleSpark;
+TITLE_SCREEN_CHECK(sizeof(TitleSpark) == 0x18);
+
 typedef struct TitleScreen {
     SceneBase base;                /* 0x0000 */
     /* 0x24C8 the files of the sprites: [0] Op.NCER/.NANR (the actors),
@@ -155,23 +167,32 @@ typedef struct TitleScreen {
     SceneSprite logo[1];           /* 0x9030 */
     TitleWidget widget;            /* 0x91A0 */
     SceneFade fade;                /* 0x9268 */
-    unsigned char pad9344[0x9644 - 0x9344];
+    TitleSpark sparks[TITLE_PARTICLES];      /* 0x9344 */
     TitleCaption captions[2];      /* 0x9644 */
     TitleSequence sequence;        /* 0x97FC */
     int caption;                   /* 0x9810 the caption number shown last */
-    /* 0x9814-0x981C ScrollIntroScreenLayers: x scroll = (scroll9814 -
-     * scroll981C) >> 12 + 256, at most 256; y scroll = scroll9818 >> 12. */
-    int scroll9814;
-    int scroll9818;
-    int scroll981C;
+    /* 0x9814-0x981C ScrollIntroScreenLayers: x scroll = (scrollStartX -
+     * scrollX) >> 12 + 256, at most 256; y scroll = scrollY >> 12. */
+    int scrollStartX;
+    int scrollY;
+    int scrollX;
     int rowScroll;                 /* 0x9820 ScrollIntroBackgroundRows, 20.12 pixels */
-    int unknown9824;
-    int unknown9828;
-    unsigned char unknown982C;
-    unsigned char unknown982D;
-    unsigned char pad982E[0x983A - 0x982E];
-    unsigned char unknown983A;
-    unsigned char unknown983B;
+    int rowSpeed;                  /* 0x9824 added to rowScroll every frame of step 14 */
+    int bounces;                   /* 0x9828 how often the title bounced; only counted */
+    unsigned char touching;        /* 0x982C 1 while the title is touched (step 15) */
+    unsigned char tapped;          /* 0x982D 1 once the stylus was lifted: leaving */
+    unsigned char pad982E[2];
+    int leaveFrames;               /* 0x9830 frames since the title was tapped */
+    unsigned char leaving;         /* 0x9834 1 once the fade to the main menu runs */
+    /* 0x9835 1 for the sounds already played: 245-247 at frames 160, 186 and
+     * 212 of step 12, 248 when actors 30 and 31 move apart in it, and 306
+     * after the title was tapped. */
+    unsigned char soundPlayed[3];
+    unsigned char splitSoundPlayed;          /* 0x9838 */
+    unsigned char leaveSoundPlayed;          /* 0x9839 */
+    /* 0x983A step 14 loads the title's picture for one screen a frame. */
+    unsigned char subPictureLoaded;
+    unsigned char mainPictureLoaded;
     /* 0x983C the scene's virtual base (ConstructTask); its field
      * +0x1C (probably the frame time) advances the sequence. */
     void *virtualBaseVtable;
@@ -191,13 +212,16 @@ TITLE_SCREEN_FIELD(TitleScreen, logo, 0x9030);
 TITLE_SCREEN_FIELD(TitleScreen, widget, 0x91A0);
 TITLE_SCREEN_FIELD(TitleScreen, fade, 0x9268);
 TITLE_SCREEN_FIELD(TitleScreen, fade.done, 0x931C);
+TITLE_SCREEN_FIELD(TitleScreen, sparks, 0x9344);
 TITLE_SCREEN_FIELD(TitleScreen, captions, 0x9644);
 TITLE_SCREEN_FIELD(TitleScreen, sequence, 0x97FC);
 TITLE_SCREEN_FIELD(TitleScreen, sequence.time, 0x9808);
 TITLE_SCREEN_FIELD(TitleScreen, caption, 0x9810);
 TITLE_SCREEN_FIELD(TitleScreen, rowScroll, 0x9820);
-TITLE_SCREEN_FIELD(TitleScreen, unknown982C, 0x982C);
-TITLE_SCREEN_FIELD(TitleScreen, unknown983A, 0x983A);
+TITLE_SCREEN_FIELD(TitleScreen, touching, 0x982C);
+TITLE_SCREEN_FIELD(TitleScreen, leaveFrames, 0x9830);
+TITLE_SCREEN_FIELD(TitleScreen, soundPlayed, 0x9835);
+TITLE_SCREEN_FIELD(TitleScreen, subPictureLoaded, 0x983A);
 TITLE_SCREEN_FIELD(TitleScreen, virtualBaseVtable, 0x983C);
 TITLE_SCREEN_CHECK(sizeof(TitleScreen) == 0x9860);
 

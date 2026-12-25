@@ -129,7 +129,8 @@ typedef struct MusicWidget {
     unsigned char image142[0x164 - 0x142];
     unsigned short tile : 12;          /* 0x164 */
     unsigned short palette : 4;        /*       colour set */
-    unsigned char pad166[0x16E - 0x166];
+    unsigned char pad166[0x16C - 0x166];
+    short target;                      /* 0x16C VRAM target flags (GRAPHICS_* of wwdiy/canvas.h) */
     /* 0x16E Added to animation numbers (SelectTrackInstrument,
      * ShowInstrumentGroup), probably a per-widget colour variant. */
     short animationOffset;
@@ -157,21 +158,28 @@ MUSIC_EDITOR_FIELD(MusicWidget, priority, 0xDE);
 MUSIC_EDITOR_FIELD(MusicWidget, imageF4, 0xF4);
 MUSIC_EDITOR_FIELD(MusicWidget, imageFC, 0xFC);
 MUSIC_EDITOR_FIELD(MusicWidget, animation, 0x140);
+MUSIC_EDITOR_FIELD(MusicWidget, target, 0x16C);
 MUSIC_EDITOR_FIELD(MusicWidget, animationOffset, 0x16E);
 typedef char music_widget_size_check[sizeof(MusicWidget) == 0x170 ? 1 : -1];
 
-/* A 0x18C-byte widget with a position and a velocity (ConstructSpriteEx2,
- * DestructSpriteEx2), used for particles. The frame update
- * (021e14a4, not matched yet) starts them with x, y and the words up to
- * 0x188; HideOffscreenParticles hides those that rose above the
- * screen. */
+/* A 0x18C-byte widget that flies by itself (ConstructSpriteEx2,
+ * DestructSpriteEx2): AdvanceWidgetMotion adds the accelerations to the
+ * speeds every frame and moves it the way its angle points. Used for the
+ * particles UpdateNoteEditorFrame starts as a microphone recording begins;
+ * HideOffscreenParticles hides those that rose above the screen. All words
+ * are 20.12 fixed point; an angle of 0x10000 is a full turn, 0 is up. */
 typedef struct MusicParticle {
     MusicWidget widget;
-    int x;                             /* 0x170 20.12 fixed point */
-    int y;                             /* 0x174 20.12 fixed point */
-    unsigned char pad178[0x18C - 0x178];
+    int x;                             /* 0x170 */
+    int y;                             /* 0x174 */
+    int speed;                         /* 0x178 */
+    int acceleration;                  /* 0x17C */
+    int angle;                         /* 0x180 */
+    int angularSpeed;                  /* 0x184 */
+    int angularAcceleration;           /* 0x188 */
 } MusicParticle;
 MUSIC_EDITOR_FIELD(MusicParticle, y, 0x174);
+MUSIC_EDITOR_FIELD(MusicParticle, angularAcceleration, 0x188);
 typedef char music_particle_size_check[sizeof(MusicParticle) == 0x18C ? 1 : -1];
 
 /* The 0xD8-byte list object in front of each widget array (freed with
@@ -211,11 +219,14 @@ typedef struct MusicListControl {
     short touchHeight;                 /* 0x1C */
     unsigned char pad1E[0x20 - 0x1E];
     unsigned char flags;               /* 0x20 bit 7 set and cleared by SetSoundEditorPanelFlags_021e6f48 */
-    /* 0x21 Bit 0 is set for the fade, bit 3 for the two touch areas. */
+    /* 0x21 Bit 0 is set for the fade, bit 3 for the two touch areas; `held`
+     * is MusicWidget.held. */
     unsigned char state0 : 1;
     unsigned char state1 : 2;
     unsigned char state3 : 1;
-    unsigned char state4 : 4;
+    unsigned char state4 : 2;
+    unsigned char held : 1;
+    unsigned char state7 : 1;
     unsigned char pad22[0x24 - 0x22];
     unsigned char motion[0x58 - 0x24]; /* 0x24 (DestructMotion) */
     void *owner;                       /* 0x58 receiver of its callbacks */
@@ -636,6 +647,7 @@ enum NoteEditorCallback {
     NOTE_CB_PANEL_HOLD_8C = 75,
     NOTE_CB_SELECT_PASTE = 76,       /* HandleSoundEditorPasteAction_021e4e90 */
     NOTE_CB_SELECT_TOOL = 77,        /* ApplyNoteEditorTool */
+    NOTE_CB_PARTICLES = 79,          /* HideOffscreenParticles */
     NOTE_CB_SCRIPT_LEAVE = 117,      /* StopPlaybackAndShowControl */
     NOTE_CB_KEYS_HOLD_8C = 134,      /* PlayTouchedKeyboardNote */
     NOTE_CB_KEYS_RELEASE = 136       /* ForgetTouchedKey */
@@ -775,13 +787,16 @@ typedef struct NoteEditor {
     MusicWidget noteLabel;
     MusicWidget widget21F0C;
     MusicWidget widget2207C;
-    /* 0x221EC Two rows of three particles (DestructSpriteEx2), shown
-     * by the frame update (021e14a4, not matched yet) when microphone
-     * recording starts. */
+    /* 0x221EC Two rows of three particles (DestructSpriteEx2), shown by
+     * UpdateNoteEditorFrame when microphone recording starts: row 0 on the
+     * main screen, row 1 a screen height lower on the other one, so they
+     * seem to fly from one screen into the other. */
     MusicParticle particles[2][3];
     MusicListControl listControl22B34;   /* 0x22B34 the screen fade (StartDisplayFade) */
     MusicSound sound22BF4;
-    unsigned char pad22BFC[0x22C10 - 0x22BFC];
+    unsigned char pad22BFC[4];
+    int value22C00;                      /* 0x22C00 the frame update plays no notes while it is not 0 */
+    unsigned char pad22C04[0x22C10 - 0x22C04];
     unsigned char sceneObject[0x23000 - 0x22C10]; /* 0x22C10 DestructMask */
     MusicWidget widget23000;
     unsigned char textPanel[0x2347C - 0x23170];   /* 0x23170 DestructEventProc */
@@ -816,9 +831,9 @@ typedef struct NoteEditor {
     unsigned char undone;
     unsigned char editPending;           /* 0x2B762 set by ShowTrackSelectionControls; RevertPendingScoreEdit then restores backups[3] */
     unsigned char pad2B763;
-    /* 0x2B764 Blink timer of drawSprite: the frame update (021e14a4, not
-     * matched yet) adds the frame time, wraps it at 0x1E000 and shows the
-     * sprite while it is <= 0xA000. Drawing a drum resets it. */
+    /* 0x2B764 Blink timer of drawSprite: UpdateNoteEditorFrame adds the
+     * frame time, wraps it at 0x1E000 (30 frames) and shows the sprite while
+     * it is <= 0xA000. Drawing a drum resets it. */
     int blinkTime;
     /* 0x2B768 Probably a blend weight, 0-12: the frame update moves it by
      * blendStep and writes it, and 16 minus it, to the layer settings at
@@ -875,7 +890,7 @@ typedef struct NoteEditor {
     /* 0x2BF78 ConstructMicInput / DestructMicInput / StopMicInput;
      * StopMicInputSampling and StartMicInputSampling take it. */
     unsigned char micInput[0x2CFB0 - 0x2BF78];
-    signed char value2CFB0;              /* 0x2CFB0 the constructor sets -1 */
+    signed char lastSungNote;            /* 0x2CFB0 note slot last recorded from the microphone, -1 for none */
     unsigned char pad2CFB1[3];
     /* 0x2CFB4 Freed by DestructSongGenerator; ComposeAndRefreshMusicTrack
      * hands it to ComposeSongWithCurrentSettings. */
@@ -953,7 +968,7 @@ MUSIC_EDITOR_FIELD(NoteEditor, selectTrack, 0x2BF18);
 MUSIC_EDITOR_FIELD(NoteEditor, selectEndStep, 0x2BF20);
 MUSIC_EDITOR_FIELD(NoteEditor, audioStream, 0x2BF24);
 MUSIC_EDITOR_FIELD(NoteEditor, micInput, 0x2BF78);
-MUSIC_EDITOR_FIELD(NoteEditor, value2CFB0, 0x2CFB0);
+MUSIC_EDITOR_FIELD(NoteEditor, lastSungNote, 0x2CFB0);
 MUSIC_EDITOR_FIELD(NoteEditor, list174E4Visible, 0x30544);
 MUSIC_EDITOR_FIELD(NoteEditor, generator, 0x2CFB4);
 MUSIC_EDITOR_FIELD(NoteEditor, vtable30548, 0x30548);

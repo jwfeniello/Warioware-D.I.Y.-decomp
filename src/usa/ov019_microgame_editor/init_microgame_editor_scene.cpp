@@ -70,6 +70,11 @@ void MoveDisplayObjectSidewaysThen(void *, short dx, unsigned short frames, void
 void JumpMotionToEnd(void *motion);
 int InsertChild(EditorPanel *, void *child, int index);
 int AddDisplayChild(void *container, void *child);
+/* AddDisplayChild again, declared without its result. An unused result
+ * still takes part in the register allocation; the retail code of the
+ * layer order view comes out only when the call that adds the diagonal
+ * card has none, that of the scene's own children only with it. */
+void AddDiagonalCard(void *container, void *child);
 void SetSpriteAnimParams(EditorControl *, int cells, int animations, int character);
 void SetSpriteAnimationIndex(void *image, short sequence);
 void ClearMotion(void *motion);
@@ -113,7 +118,7 @@ extern int gEditLock;
 extern u8 gSound[], gMessageBank[], gRandom[];
 extern BgLayer gBgLayers[], gMainBg1, gMainBg2, gMainBg3, gSubBg0, gSubBg1, gSubBg3;
 extern ScreenSettings gScreens[];
-extern u8 gMicrogameEditorCallbacks[];
+extern u8 gMicrogameEditorCallbacks[0x874];
 /* Layout tables of the panels' controls (EditorButtonLayout records). */
 extern u8 InitMicrogameEditorScene_data_02208a3c[], InitMicrogameEditorScene_data_02208abc[],
     InitMicrogameEditorScene_data_02208afc[], InitMicrogameEditorScene_data_02208b3c[],
@@ -573,7 +578,6 @@ extern "C" void InitMicrogameEditorScene(MicrogameEditor *editor) {
     editor->controls23000[0].drawOrder = 20;
     SET_CALLBACK(editor->controls23000[0].onUpdate, 147);
     for (int i = 0; i < EDITOR_OBJECTS; i++) {
-        int y = 74 - i * 14; /* of the row in the list on the left */
         SetSpriteAnimParams(&editor->controls21828[i], BOTTOM_CELLS, 0);
         SetAnimation(&editor->controls21828[i], i + 0x38);
         editor->controls21828[i].x = i * 11 + 54;
@@ -586,23 +590,24 @@ extern "C" void InitMicrogameEditorScene(MicrogameEditor *editor) {
         SET_CALLBACK(editor->controls21828[i].callback74, 145);
         SET_CALLBACK(editor->controls21828[i].hold8C, 144);
         SET_CALLBACK(editor->controls21828[i].hold94, 143);
-        AddDisplayChild(&editor->panel21750, &editor->controls21828[i]);
+        AddDiagonalCard(&editor->panel21750, &editor->controls21828[i]);
+        /* The row in the list on the left. */
         SetSpriteAnimParams(&editor->controls24870[i], BOTTOM_CELLS, 0);
         SetAnimation(&editor->controls24870[i], 0xda);
         SetPriority(&editor->controls24870[i], 2);
         editor->controls24870[i].x = i + 92;
-        editor->controls24870[i].y = y;
+        editor->controls24870[i].y = 74 - i * 14;
         SetSpriteAnimParams(&editor->controls232E0[i], BOTTOM_CELLS, 0);
         SetAnimation(&editor->controls232E0[i], i + 0x38);
         SetPriority(&editor->controls232E0[i], 2);
         editor->controls232E0[i].x = i + 92;
-        editor->controls232E0[i].y = y;
+        editor->controls232E0[i].y = 74 - i * 14;
         SetSpriteAnimParams(&editor->controls25E00[i], BOTTOM_CELLS, 0);
         SetAnimation(&editor->controls25E00[i], 0x2b);
         SetLabelTile(&editor->controls25E00[i], i * 4);
         SetPriority(&editor->controls25E00[i], 2);
         editor->controls25E00[i].x = i + 52;
-        editor->controls25E00[i].y = y;
+        editor->controls25E00[i].y = 74 - i * 14;
         AddDisplayChild(&editor->panel22F28, &editor->controls24870[i]);
         AddDisplayChild(&editor->panel22F28, &editor->controls232E0[i]);
         AddDisplayChild(&editor->panel22F28, &editor->controls25E00[i]);

@@ -333,7 +333,8 @@ MICROGAME_EDITOR_FIELD(EditorSprite, size, 0x114);
  * x + halfWidth. The DrawMenuLabels functions centre the labels at
  * (x - 16 or 17, y - 37). */
 typedef struct EditorButtonLayout {
-    short field0;
+    unsigned char engine;          /* 0x00 GRAPHICS_MAIN_ENGINE or GRAPHICS_SUB_ENGINE (PlaceEditorListPanels) */
+    unsigned char pad1;
     short x;                       /* 0x02 */
     short y;                       /* 0x04 */
     unsigned char halfWidth;       /* 0x06 */

@@ -93,15 +93,15 @@ void ShowTitle(TitleScreen *title) {
     gScreens[SCREEN_MAIN].layers = 0x13;   /* BG0, BG1, OBJ */
     gScreens[SCREEN_SUB].layers = 0x11;    /* BG0, OBJ */
     gScreens[SCREEN_MAIN].bgPriority[1] = 0;
-    LoadTitlePanelMainBg0(title, TITLE_PANEL_TITLE_TOP);
-    LoadTitlePanelMainBg1(title, TITLE_PANEL_TITLE_TOP_1);
-    LoadTitlePanelSubBg0(title, TITLE_PANEL_TITLE_BOTTOM);
+    LoadTitlePanelMainBg0(title, TITLE_PANEL_TITLE_MAIN_BG0);
+    LoadTitlePanelMainBg1(title, TITLE_PANEL_TITLE_MAIN_BG1);
+    LoadTitlePanelSubBg0(title, TITLE_PANEL_TITLE_SUB_BG0);
     SetControlVisibility(&title->actorList, 0);
     SetControlVisibility(&title->particleList, 0);
     SetControlVisibility(&title->logoList, 1);
     SetControlVisibility(title->logo, 0);
-    title->unknown982C = 0;
-    title->unknown982D = 0;
+    title->touching = 0;
+    title->tapped = 0;
     SetTitleBrightnessDark(title, 0x13, 0);
     title->sequence.next = TITLE_STEP_TITLE_PANELS;
     StopMusic(&gSound, 0);

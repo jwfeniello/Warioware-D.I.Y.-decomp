@@ -176,7 +176,7 @@ NoteEditor *ConstructSoundEditorScene_021e039c(NoteEditor *editor)
   editor->selectTrack = -1;
   editor->selectFirstStep = 0;
   editor->selectEndStep = 0;
-  editor->value2CFB0 = -1;
+  editor->lastSungNote = -1;
   editor->list174E4Visible = 0;
   SetKeyRepeat(gKeyInput, 0xC, 1);
   return editor;
