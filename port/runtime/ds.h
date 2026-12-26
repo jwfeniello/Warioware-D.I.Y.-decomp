@@ -61,6 +61,8 @@ void io_write(u32 addr, u32 value, int size);
 void io_raise_irq(u32 mask);
 extern volatile u32 io_ime, io_ie, io_if;
 extern u64 emu_cycles;  // ARM9 bus cycles (33.5 MHz) since boot
+extern u64 frame_count;
+enum { CYCLES_PER_LINE = 2130, LINES = 263, CYCLES_PER_FRAME = CYCLES_PER_LINE * LINES };
 
 // OS / threads (os.c)
 void os_boot(void);

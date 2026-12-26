@@ -24,7 +24,7 @@ Curious what was hiding in the game? See the [interesting findings](docs/interes
 
 > **Native player:** [`player/`](player/README.md) builds a Windows program that plays microgames by compiling the decompiled engine natively (no emulator): `python player/build.py`, then run `build/player/wwdiy_player.exe` on a `.GP` microgame from your own ROM.
 
-> **Native port (work in progress):** [`port/`](port/README.md) runs the whole game on Windows. The game's code is compiled from this source to native x86, but the DS hardware underneath it is still emulated in software: the 2D graphics engines, timers, DMA, the game card and the sound driver. About 26% of the ARM9 code runs from the retail code in a small ARM interpreter: about a fifth of that is Nintendo's networking libraries, and the rest is functions whose decompiled C doesn't compile cleanly for x86 yet. 3D, the microphone and Wi-Fi aren't supported yet. The goal is to replace the emulated hardware with SDL/OpenGL by reimplementing Nintendo's graphics, sound and input libraries on top of it. The port is separate from the decomp: the decomp's accuracy is measured by byte-matching against the retail ROM, not by the port.
+> **Native port (work in progress):** [`port/`](port/README.md) runs the whole game on Windows. The game's code is compiled from this source to native x86, but the DS hardware underneath it is still emulated in software: the 2D graphics engines, timers, DMA, the game card and the sound driver. About 93% of the ARM9 code runs natively, including nearly all of the game's own; the other 6.5% runs from the retail code in a small ARM interpreter. More than half of that is GameSpy's networking library, and the rest is mostly static initialisers, the C runtime and routines written in assembly. 3D, the microphone and Wi-Fi aren't supported yet. The goal is to replace the emulated hardware with SDL/OpenGL by reimplementing Nintendo's graphics, sound and input libraries on top of it. The port is separate from the decomp: the decomp's accuracy is measured by byte-matching against the retail ROM, not by the port.
 
 ## Progress
 
@@ -94,7 +94,7 @@ python scripts/check_differential.py --workers 3
 
 - Module images are loaded, and other memory is filled lazily with the same seeded data for both copies.
 - Every call out of the function is answered by a recording stub. Stubs fill any stack buffer passed to them identically on both sides.
-- A case passes when both copies make the same calls with the same arguments (only registers the real callee reads, found by running each callee's retail code and cached in `build/callee_inputs_usa.json`), leave the same bytes outside their frames, restore saved registers and return the same value.
+- A case passes when both copies make the same calls with the same arguments (only registers the real callee reads, found by running each callee's retail code and cached in `build/callee_inputs_exact_usa.json`), leave the same bytes outside their frames, restore saved registers and return the same value.
 - Results record how much of the retail code the cases reached. Each result also records the comparison strength: stub buffer fill size and bytes of stack data compared at each call.
 - A source can have a setup file at `setups/<same name>.py` that shapes inputs and callee results to reach guarded code. Setups never weaken the comparison.
 

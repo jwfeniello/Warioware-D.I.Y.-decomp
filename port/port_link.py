@@ -26,6 +26,7 @@ ZIG = ROOT / 'tools/python/ziglang/zig.exe'
 TARGET = 'x86-windows-gnu'
 MODULE_ID = {'main': 0, 'itcm': 1, 'dtcm': 2}
 TARGET_RE = re.compile(r'(?:target|method)_([0-9a-f]{8})')
+TYPE_INFO = re.compile(r'_ZTI\d+Rtti_([0-9a-f]{8})$')  # the game's own type information, for dynamic_cast
 # Standard C names the library code also uses: the host C library serves them
 # (same behaviour), so they are not redirected to the game's copies.
 LIBC = set('''memcpy memmove memset memcmp memchr strlen strcpy strncpy strcmp strncmp strcat strncat strchr
@@ -140,11 +141,12 @@ def runtime_hle_names():
     return names
 
 
-def link(parts, funcs, units):
+def link(parts, funcs, units, arity):
     sys.path.insert(0, str(ROOT / 'scripts'))
     rebound = OUT / 'rebound'
     rebound.mkdir(exist_ok=True)
     symbol_of = {}       # (module, addr) -> native symbol
+    object_of = {}       # (module, addr) -> object file
     objects = set()
     all_addresses = {}
     # Every library name with a known retail address: bindings of all matched
@@ -189,7 +191,8 @@ def link(parts, funcs, units):
         for f in fs:
             if f.impl in natives:
                 sym = natives[f.impl]
-                symbol_of[(f.module, f.addr)] = sym if not sym.startswith('_port_') else sym
+                symbol_of[(f.module, f.addr)] = sym
+                object_of[(f.module, f.addr)] = out
     # ---- per-function units ----
     for f in funcs:
         if f.kind != 'function' or not f.unit:
@@ -211,6 +214,16 @@ def link(parts, funcs, units):
             out.write_bytes(c.save())
         objects.add(out)
         symbol_of[(f.module, f.addr)] = sym
+        object_of[(f.module, f.addr)] = out
+    # What check_native.py needs to compare each native function with the
+    # retail code: its object and symbol, what it returns, and the addresses
+    # behind the names the objects leave undefined.
+    (OUT / 'units.json').write_text(json.dumps({
+        'units': [(f'{f.module}:{f.addr:x} {f.name}', f.module, f.addr, f.size, f.mode, symbol_of[(f.module, f.addr)],
+                   str(object_of[(f.module, f.addr)]), f.returns, f.params) for f in funcs if (f.module, f.addr) in symbol_of],
+        'narrow': {f'{f.addr:x}': f.returns for f in funcs if f.returns not in (0, 1, 2)},
+        'declared': {f'{a:x}': n for (m, a), n in arity.items()},
+        'names': {n: a for n, a in all_addresses.items() if n not in LIBC}}))
     # ---- runtime ----
     hle = runtime_hle_names()
     name_index = defaultdict(list)
@@ -341,7 +354,7 @@ def link(parts, funcs, units):
     lines = []
     unresolved = []
     for name in sorted(undefined - defined):
-        m = TARGET_RE.search(name)
+        m = TARGET_RE.search(name) or TYPE_INFO.search(name)
         bare = name[1:] if name.startswith('_') else name
         if m:
             addr = int(m.group(1), 16)

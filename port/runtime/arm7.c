@@ -53,10 +53,16 @@ void arm7_frame(void) {
     sample_carry -= n;
     if (n > MAX_SAMPLES) n = MAX_SAMPLES;
     WAVEHDR *h = &headers[next_buffer];
-    if (wave && (h->dwFlags & WHDR_PREPARED)) {
-        if (!(h->dwFlags & WHDR_DONE)) return;  // output is behind: drop this frame's audio
-        waveOutUnprepareHeader(wave, h, sizeof *h);
+    static int stuck = -1;
+    if (stuck < 0) stuck = getenv("WWDIY_NOAUDIO") != 0;
+    if (stuck || (wave && (h->dwFlags & WHDR_PREPARED) && !(h->dwFlags & WHDR_DONE))) {
+        // Output is behind, or its device is gone: this frame's audio is
+        // dropped, but the driver runs, since the game waits for it.
+        static short dropped[MAX_SAMPLES * 2];
+        snd7_render(dropped, n);
+        return;
     }
+    if (wave && (h->dwFlags & WHDR_PREPARED)) waveOutUnprepareHeader(wave, h, sizeof *h);
     snd7_render(samples[next_buffer], n);
     if (!wave) return;
     memset(h, 0, sizeof *h);

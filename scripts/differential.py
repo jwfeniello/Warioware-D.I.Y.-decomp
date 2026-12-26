@@ -141,25 +141,63 @@ def image_bytes(module, address, size):
     return None
 
 
-def callee_inputs(module, address, depth=0):
+def callee_inputs(module, address):
     """Argument registers and stack words a callee reads before writing them.
 
-    Follows the callee's own branches and the calls it makes. Unknown targets
-    report only r0, since their arity cannot be read from code."""
-    key = module, address & ~1
-    if key in _INPUTS:
-        return _INPUTS[key]
+    Follows the callee's own branches and the calls it makes: an argument
+    register it has not written when it calls another function is read if that
+    function reads it. The answer is the smallest one that holds for all the
+    functions reached this way, so it does not depend on which is asked for
+    first. Unknown targets report only r0, since their arity cannot be read
+    from code."""
+    def place(target):  # main is the same whichever overlay is loaded
+        return "main" if target in function_table("main") else module, target
+
+    first = place(address & ~1)
+    if first in _INPUTS:
+        return _INPUTS[first]
+    module = first[0]
+    found, work = {}, [first]
+    while work:
+        key = work.pop()
+        if key not in found and key not in _INPUTS:
+            found[key] = _own_inputs(*key)
+            work += [place(target) for target, _, _ in found[key][2]]
+    inputs = {key: (set(used), words) for key, (used, words, _) in found.items()}
+    changed = True
+    while changed:
+        changed = False
+        for key, (_, _, calls) in found.items():
+            used, words = inputs[key]
+            for target, untouched, same_stack in calls:
+                inner, inner_words = inputs.get(place(target)) or _INPUTS[place(target)]
+                more = used | inner & untouched
+                deeper = max(words, inner_words) if same_stack else words
+                if more != used or deeper != words:
+                    used, words, changed = more, deeper, True
+            inputs[key] = used, words
+    _INPUTS.update(inputs)
+    return _INPUTS[first]
+
+
+def _own_inputs(module, start):
+    """What the function at `start` itself reads: registers, stack words, and
+    its calls as (target, registers it has not written by then, whether the
+    stack pointer is still where it was on entry)."""
     table = function_table(module)
-    start = address & ~1
-    if start not in table or depth > 3:
-        return {0}, 0
+    if start not in table:
+        return {0}, 0, ()
     end, thumb = table[start]
     code = image_bytes(module, start, end - start)
     if code is None:
-        return {0}, 0
-    # Recursion guard: a branch back into a function already being scanned adds
-    # no reads of its own; its other paths are scanned where they start.
-    _INPUTS[key] = set(), 0
+        return {0}, 0, ()
+    calls = set()
+
+    def call(target, written, same_stack):
+        untouched = frozenset(range(4)) - written
+        if untouched or same_stack:
+            calls.add((target & ~1, untouched, same_stack))
+
     md = capstone.Cs(
         capstone.CS_ARCH_ARM, capstone.CS_MODE_THUMB if thumb else capstone.CS_MODE_ARM
     )
@@ -171,9 +209,10 @@ def callee_inputs(module, address, depth=0):
     literals = {}
     work = [(start, frozenset(), 0)]
     steps = 0
-    while work and steps < 3000:
+    while work and steps < 30000:
         pc, written, delta = work.pop()
-        while pc in decoded and steps < 3000:
+        half = set()  # registers written under one condition only
+        while pc in decoded and steps < 30000:
             steps += 1
             if (pc, written, delta) in seen:
                 break
@@ -200,10 +239,7 @@ def callee_inputs(module, address, depth=0):
                 if value:
                     literals[literal[1]] = int.from_bytes(value, "little")
             if mnemonic == "bx" and ops in literals and insn.cc == capstone.arm.ARM_CC_AL:
-                inner, inner_words = callee_inputs(module, literals[ops], depth + 1)
-                used |= {r for r in inner if r not in written}
-                if delta == 0:
-                    words = max(words, inner_words)
+                call(literals[ops], written, delta == 0)
                 break
             # Stack arguments: [sp, #n] above the callee's own frame.
             for m in re.finditer(r"\[sp(?:, #(0x[0-9a-f]+|\d+))?\]", ops):
@@ -222,26 +258,29 @@ def callee_inputs(module, address, depth=0):
             elif mnemonic == "sub" and ops.startswith("sp, sp, #"):
                 delta += int(ops.split("#")[1], 0)
             conditional = insn.cc not in (capstone.arm.ARM_CC_AL, capstone.arm.ARM_CC_INVALID)
+            sets = {names[insn.reg_name(r)] for r in writes if insn.reg_name(r) in names}
             if not conditional:
-                written = written | {
-                    names[insn.reg_name(r)] for r in writes if insn.reg_name(r) in names
-                }
+                written = written | sets
+            else:  # `moveq r1, #1` and `movne r1, #0` together write r1
+                opposite = ((insn.cc - 1) ^ 1) + 1
+                written = written | {r for r in sets if (r, opposite) in half}
+                half |= {(r, insn.cc) for r in sets}
+            if insn.update_flags or mnemonic.startswith("bl"):
+                half.clear()
             if mnemonic in ("bl", "blx") and insn.operands and insn.operands[0].type == capstone.arm.ARM_OP_IMM:
-                inner, inner_words = callee_inputs(module, insn.operands[0].imm | (mnemonic == "blx" and not thumb), depth + 1)
-                used |= {r for r in inner if r not in written}
-                written = written | {0, 1, 2, 3}
+                call(insn.operands[0].imm, written, False)
+                if not conditional:
+                    written = written | {0, 1, 2, 3}
             elif mnemonic in ("bl", "blx"):
-                written = written | {0, 1, 2, 3}
+                if not conditional:
+                    written = written | {0, 1, 2, 3}
             elif mnemonic == "b" or (mnemonic.startswith("b") and len(mnemonic) == 3 and mnemonic not in ("bic", "bkpt")):
                 if insn.operands and insn.operands[0].type == capstone.arm.ARM_OP_IMM:
                     target = insn.operands[0].imm
                     if start <= target < end:
                         work.append((target, written, delta))
                     else:
-                        inner, inner_words = callee_inputs(module, target, depth + 1)
-                        used |= {r for r in inner if r not in written}
-                        if delta == 0:
-                            words = max(words, inner_words)
+                        call(target, written, delta == 0)
                 if not conditional:
                     break
             elif mnemonic in ("bx", "pop", "ldm", "ldmia") and ("pc" in ops or mnemonic == "bx") and not conditional:
@@ -249,12 +288,16 @@ def callee_inputs(module, address, depth=0):
             elif re.match(r"(mov|ldr|add)\w*$", mnemonic) and ops.startswith("pc,") and not conditional:
                 break
             pc += insn.size
-    _INPUTS[key] = used, words
-    return used, words
+    return used, words, tuple(sorted(calls, key=repr))
 
 
 _DYNAMIC = None
-DYNAMIC_PATH = Path(__file__).resolve().parent.parent / "build" / "callee_inputs_usa.json"
+DYNAMIC_PATH = Path(__file__).resolve().parent.parent / "build" / "callee_inputs_exact_usa.json"
+PROBE_DEPTH = 8
+# {function address: parameters of its decompiled definition}, if the caller
+# knows them. A parameter the scan sees being read counts even when no random
+# state gets far enough to use it.
+DECLARED = {}
 _PROBING = set()
 
 
@@ -295,28 +338,37 @@ def inputs_of(module, address):
     never take, so it over-reports. Each register it reports is then checked by
     running the callee's own retail code on seeded states twice, changing only
     that register. A register counts only if changing it changes the callee's
-    calls, writes or result. Results are cached in build/callee_inputs_usa.json.
-    Without a usable run the static answer stands."""
+    calls, writes or result. The callee's own calls are settled the same way
+    first, PROBE_DEPTH deep. Results are cached (DYNAMIC_PATH). Without a
+    usable run the static answer stands."""
     used, words = callee_inputs(module, address)
-    if len(used) <= 1:
+    if used <= {0}:
         return used, words
     start = address & ~1
-    key = f"{module}:{start:08x}"
+    declared = {k for k in used if k < DECLARED.get(start, 0)}
+    if declared == used:
+        return used, words
+    if start in function_table("main"):
+        module = "main"  # the same code whichever overlay is loaded
+    key = f"{module}:{start:08x}:{''.join(map(str, sorted(used)))}"
     cache = _dynamic_cache()
     if key in cache:
-        return set(cache[key]) | ({0} & used if not cache[key] else set()), words
+        return set(cache[key]) | declared | ({0} & used if not cache[key] else set()), words
     table = function_table(module)
-    if start not in table or key in _PROBING or len(_PROBING) >= 2:
+    if start not in table or key in _PROBING or len(_PROBING) >= PROBE_DEPTH:
         return used, words
     _PROBING.add(key)
     try:
+        known = len(cache)
         found = _probe(module, start, table[start], used)
+        if len(cache) != known:  # the first run settled its callees; now they are known
+            found = _probe(module, start, table[start], used)
     finally:
         _PROBING.discard(key)
     if found is None:
         return used, words
     _dynamic_save(key, sorted(found))
-    return found, words
+    return found | declared, words
 
 
 def _probe(module, start, info, used):
@@ -361,6 +413,22 @@ def normal(value):
     return value
 
 
+_CLOSED = 0
+
+
+def map_pages(u, mapped, start, end):
+    """Map the pages of a range that are not mapped yet, in as few pieces as possible."""
+    p = start
+    while p < end:
+        q = p
+        while q < end and q not in mapped:
+            mapped.add(q)
+            q += PAGE
+        if q > p:
+            u.mem_map(p, q - p, UC_PROT_ALL)
+        p = q + PAGE if q == p else q
+
+
 class Run:
     def __init__(self, module, address, code, length, thumb, seed, returns, fill=64, snap=32, setup=None):
         self.seed = seed
@@ -378,10 +446,7 @@ class Run:
         u = self.u = Uc(UC_ARCH_ARM, UC_MODE_ARM)
         for base, data in images(module):
             start, end = base & ~(PAGE - 1), (base + len(data) + PAGE - 1) & ~(PAGE - 1)
-            pages = [p for p in range(start, end, PAGE) if p not in self.mapped]
-            for p in pages:
-                u.mem_map(p, PAGE, UC_PROT_ALL)
-                self.mapped.add(p)
+            map_pages(u, self.mapped, start, end)
             u.mem_write(base, data)
         u.mem_map(STACK_LOW, STACK_TOP - STACK_LOW)
         u.mem_map(SENTINEL, PAGE)
@@ -484,7 +549,11 @@ class Run:
         for base, size in [(r[0], r[1] - r[0] + 1) for r in u.mem_regions()]:
             u.mem_unmap(base, size)
         del u
-        gc.collect()
+        # The hooks keep the emulator alive until a collection.
+        global _CLOSED
+        _CLOSED += 1
+        if _CLOSED % 16 == 0:
+            gc.collect()
 
     def go(self):
         try:

@@ -3,10 +3,12 @@
 Runs WarioWare: D.I.Y. on Windows from this repository's decompiled source.
 Each ARM9 function of the game, and of the Nintendo libraries it links, is
 compiled as native x86 code where its source compiles cleanly for x86: in
-the current build that is 7,182 functions (about 74% of the code). The other
-1,288 (about 26%; about a fifth of that is Nintendo's networking
-libraries) run from the retail code in a small ARM interpreter. The DS hardware is emulated in
-software: the 2D engines, timers, DMA, the game card and the sound driver.
+the current build that is 8,217 functions (about 93% of the code), including
+nearly all of the game's own. The other 253 (about 6.5%) run from the retail
+code in a small ARM interpreter; more than half of those bytes are GameSpy's
+networking library (see "What is not native" below). The DS hardware is
+emulated in software: the 2D engines, timers, DMA, the game card and the
+sound driver.
 3D, the microphone and Wi-Fi are not supported yet. The long-term goal is to
 replace the emulated hardware with SDL/OpenGL, by reimplementing the
 graphics, sound and input libraries on top of it.
@@ -85,6 +87,30 @@ through a pointer, a vtable or a direct reference therefore lands in native
 code whichever way it is made. Overlays get their jumps when the SDK starts
 them (`runtime/overlay.c`).
 
+**What x86 does differently.** Sources that match the cartridge byte for
+byte can still depend on the ARM calling convention or on CodeWarrior:
+
+- A call can leave out an argument that is already in its register. On x86
+  arguments are on the stack, so the value has to be passed.
+  `arm_flow.py` follows r0-r3 and the stack through the retail code and says
+  what each call passes: the caller's own argument, a constant, or the result
+  of the call before. How many arguments a function takes comes from its
+  definition and from the registers its retail code reads
+  (`callee_inputs` in `scripts/differential.py`).
+- CodeWarrior keeps the virtual flag of a pointer to a member function in the
+  adjustment word, x86 compilers in the pointer. The game's tables hold the
+  first kind.
+- A struct of two words is returned through a pointer the caller passes, one
+  of a single word in r0. x86 has other rules for both.
+
+Such functions are compiled to LLVM's intermediate code, where every type and
+call is explicit; `ir.py` rewrites these places there and has the result
+compiled. In both ways of compiling, a function widens a narrow result to the
+whole register and its caller uses the register as it is, whatever type it
+declares: some callers declare `u8` for a function that returns more. With
+arguments it is the other way round: the caller cuts a value down to the type
+it declares, and the function uses the whole register.
+
 **Nintendo's libraries from the reconstructions.** Library functions come
 from the library sources under `tools/` that byte-match the cartridge, each
 file compiled whole. `port_link.py` points their globals and statics at the
@@ -93,9 +119,9 @@ library and game share state exactly as on the DS.
 
 **What is not native.** A small ARM interpreter (`runtime/arm.c`) runs, from
 the retail code itself, the functions that have no native build: hand-written
-assembly, networking code that has no source, and decompiled sources that do
-not compile natively yet (mostly calls whose arguments the C gets wrong, and
-C++ pointers to members, whose layout differs between ARM and x86). Routines
+assembly, the functions that come from GameSpy's published source (73 KB, for
+online services that no longer exist), the static initialisers (they run once
+when an overlay loads), and a few routines of the C and C++ runtime. Routines
 that are assembly on the DS and touch the CPU itself (thread contexts,
 interrupt bits, Halt, BIOS calls, memory copies, caches) are replaced by
 native code in `runtime/` (`HLE_FN`). Division by zero in native code is
@@ -110,7 +136,20 @@ are Windows fibers driven by the SDK's own scheduler (`runtime/os.c`). The
 2D engines are drawn from VRAM, OAM and registers (`runtime/ppu.c`). The
 ARM7's services answer over the IPC FIFO (`runtime/arm7.c`): sound through
 Nintendo's ARM7 sound driver (`snd7.dll` from the player build), touch panel,
-power management, RTC and card backup.
+power management, RTC and card backup. The sound driver also runs when
+Windows takes no audio (its output is behind, or the device is gone): the game
+waits for its replies.
+
+## Checking the native code
+
+`python port/check_native.py` runs every natively compiled function next to
+the retail ARM code, in two emulators with the same random memory and
+arguments, and compares the calls they make, what they write and what they
+return (`--part K/N` for a share of them, or `MODULE:ADDRESS` for single
+ones). It needs a finished build. A difference is not always a mistake: with
+random data a function also gets values that never occur, such as a shift by
+more than 31 or an index past the end of a table on the stack, and there ARM
+and x86 behave differently.
 
 ## Debugging
 
@@ -128,6 +167,7 @@ Environment variables (addresses in hex):
 - `WWDIY_WATCH=ADDR` logs interpreted stores to a word;
   `WWDIY_CHANGE=ADDR` logs at the next interpreted branch whenever the word
   has changed, whoever wrote it.
+- `WWDIY_NOAUDIO=1` drops all audio, as when the output device has stopped.
 - `WWDIY_CARDTRACE=1` logs card commands (2: also page reads and DMA).
 - `WWDIY_EFFECT=frame:effect,...` starts a microgame screen effect (0
   flash, 1 shake, 2 confetti, 3 freeze) on the running scene through the

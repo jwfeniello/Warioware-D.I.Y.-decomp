@@ -31,7 +31,6 @@ static u8 *slot(u32 addr) {
 }
 u64 emu_cycles;
 
-enum { CYCLES_PER_LINE = 2130, LINES = 263, CYCLES_PER_FRAME = CYCLES_PER_LINE * LINES };
 
 // ---- timers ----
 typedef struct {
@@ -417,17 +416,7 @@ static LONG divide_fault(CONTEXT *c, int overflow) {
         if (mod == 1) len += 1;
         if (mod == 2) len += 4;
     }
-    u32 n = c->Eax;
-    if (overflow) {  // INT_MIN / -1
-        c->Eax = n;
-        c->Edx = 0;
-    } else if (op == 7) {  // idiv
-        c->Eax = (s32)n < 0 ? 1u : 0xffffffffu;
-        c->Edx = n;
-    } else {  // div
-        c->Eax = 0xffffffffu;
-        c->Edx = n;
-    }
+    c->Edx = 0;  // the remainder; in both cases the quotient is the dividend, already in eax
     if (port_verbose) {
         int describe(u32 pc, char *out, size_t n);
         char where[300] = "?";

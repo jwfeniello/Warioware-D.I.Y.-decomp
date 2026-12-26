@@ -133,7 +133,7 @@ def link_names(path):
 
 
 SHARED_INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"wwdiy/decls/(\w+)\.h"[^\n]*$', re.M)
-SHARED_LINE = re.compile(r'^(.*?;) /\* 0x[0-9a-f]{8} \*/', re.M)
+SHARED_LINE = re.compile(r'^(.*?;) */\* 0x[0-9a-f]{8} \*/', re.M)
 
 
 @lru_cache(maxsize=None)

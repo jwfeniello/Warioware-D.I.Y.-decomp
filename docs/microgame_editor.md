@@ -441,14 +441,12 @@ when one fails. Shapes that matter there:
   `(TagCallback)` cast.
 - The port counts call arguments in the source text: a call whose bit and
   width come from one `bit, width` macro looks like a call with too few
-  arguments and sends the function to the interpreter. Seven sources read
-  such fields through `READ_FIELD` / `READ_SIGNED_FIELD`.
-- Still interpreted: callers of `PlaceDisplayObject` (`0200ef44`)
-  and `RestartControlAnimation` (`0200f274`), whose decompiled definitions in
-  main take four parameters; callers of `021f7b18`, `021e9ab0` and
-  `02201c10`, whose addresses other overlays use too (the port's parameter
-  counts are keyed by address only); generated m2c sources that call with
-  no arguments; functions using pointers to members.
+  arguments. Seven sources read such fields through `READ_FIELD` /
+  `READ_SIGNED_FIELD`.
+- Functions whose calls do pass too few arguments (`PlaceDisplayObject`,
+  `RestartControlAnimation`) or that use pointers to members go through the
+  port's LLVM step, which reads the missing arguments from the retail code
+  ([port/README.md](../port/README.md#how-it-works)).
 
 ## Open questions
 

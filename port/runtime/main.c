@@ -459,7 +459,7 @@ static void dump_bmp(const char *path) {
     fclose(f);
 }
 
-enum { CYCLES_PER_FRAME = 560190, VBLANK_START = 192 * 2130 };
+enum { VBLANK_START = 192 * CYCLES_PER_LINE };
 
 // Scripted input for headless runs, one event per line:
 //   <frame> tap <x> <y> [frames]     touch the lower screen

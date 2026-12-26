@@ -564,11 +564,10 @@ return) now also declare those functions under their plain names; the
 plain `__cxa_vec_cleanup` is variadic because the destructors passed to it have
 different types. `UpdateCanvasZoom` and `ClampCanvasScrollAndUpdateArrows`
 had lost their `/* NAMES END */` line, which hid their definitions from the
-port; it is back. With these, every ov017 function compiles natively
-except 61 that the port runs in the interpreter on purpose ("call drops
-arguments": a call passes fewer arguments than the callee's definition
-has, mostly `RestartControlAnimation` and `PlaceDisplayObject`)
-and 4 with pointers to members.
+port; it is back. With these, every ov017 function compiles natively. The
+61 whose calls pass fewer arguments than the callee takes and the 4 with
+pointers to members go through the port's LLVM step
+([port/README.md](../port/README.md#how-it-works)).
 
 ## Open questions
 

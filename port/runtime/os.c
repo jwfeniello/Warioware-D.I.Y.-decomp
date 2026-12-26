@@ -144,7 +144,13 @@ u32 HLE_FN(OS_RestoreInterrupts_IrqAndFiq)(u32 state) {
 }
 u32 HLE_FN(OS_GetCpsrIrq)(void) { return os_cpsr & 0x80; }
 u32 HLE_FN(OS_GetProcMode)(void) { return os_cpsr & 0x1f; }
-void HLE_FN(OS_SpinWait)(u32 cycles) { emu_cycles += cycles; }
+void HLE_FN(OS_Halt)(void);
+void HLE_FN(OS_SpinWait)(u32 cycles) {
+    emu_cycles += cycles;
+    // Loops that wait for the ARM7 this way (SND_RecvCommandReply) can last
+    // longer than a frame: the hardware goes on meanwhile.
+    if (!os_irq_mode && !(os_cpsr & 0x80) && emu_cycles >= (frame_count + 1) * CYCLES_PER_FRAME) HLE_FN(OS_Halt)();
+}
 
 // ---- IRQ dispatch (OS_IrqHandler + OS_IrqHandler_ThreadSwitch) ----
 enum { TI_RESCHEDULE = 0, TI_IRQDEPTH = 2, TI_CURRENT = 4, TI_LIST = 8, TI_SWITCHCB = 12 };

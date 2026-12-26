@@ -10,17 +10,17 @@ void hle_OS_Halt(void);
 // ---- CodeWarrior runtime: integer division and 64-bit helpers ----
 u64 HLE_FN(_s32_div_f)(s32 n, s32 d) {
     s32 q, r;
-    if (d == 0) { q = n < 0 ? 1 : -1; r = n; }  // what the retail routine leaves (sign only)
+    if (d == 0) { q = n; r = 0; }  // what the retail routine returns
     else if (n == (s32)0x80000000 && d == -1) { q = n; r = 0; }
     else { q = n / d; r = n % d; }
     return (u64)(u32)r << 32 | (u32)q;
 }
 u64 HLE_FN(RuntimeU32Div)(u32 n, u32 d) {
-    u32 q = d ? n / d : 0xffffffffu, r = d ? n % d : n;
+    u32 q = d ? n / d : n, r = d ? n % d : 0;
     return (u64)r << 32 | q;
 }
 u64 HLE_FN(Mul64)(u64 a, u64 b) { return a * b; }
-u64 HLE_FN(UnsignedLongLongDivide)(u64 a, u64 b) { return b ? a / b : 0; }
+u64 HLE_FN(UnsignedLongLongDivide)(u64 a, u64 b) { return b ? a / b : a; }
 s64 HLE_FN(RuntimeLongLongMod)(s64 a, s64 b) { return b ? a % b : a; }
 
 // ---- MI memory routines (assembly in the SDK) ----
